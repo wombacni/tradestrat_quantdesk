@@ -16,7 +16,9 @@ import re
 from pathlib import Path
 
 _HTML = re.compile(r'((?:href|src)=")(assets/[\w./-]+\.(?:css|js))(?:\?v=[\w.-]+)?(")')
-_IMPORT = re.compile(r'(\bfrom\s*"|\bimport\s*\(\s*"|\bimport\s*")(\./[\w./-]+\.js)(?:\?v=[\w.-]+)?(")')
+_IMPORT = re.compile(
+    r'(\bfrom\s*"|\bimport\s*\(\s*"|\bimport\s*")(\./[\w./-]+\.js)(?:\?v=[\w.-]+)?(")'
+)
 
 
 def stamp_html(text: str, version: str) -> str:
@@ -28,7 +30,7 @@ def stamp_js(text: str, version: str) -> str:
 
 
 def stamp_site(site: Path, version: str) -> int:
-    """Stamp ``index.html`` and every module under ``assets``; return the number of files changed."""
+    """Stamp ``index.html`` and the modules under ``assets``; return how many files changed."""
     changed = 0
     jobs = [(site / "index.html", stamp_html)]
     jobs += [(p, stamp_js) for p in sorted((site / "assets").glob("*.js"))]

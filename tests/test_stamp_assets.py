@@ -10,11 +10,13 @@ _spec.loader.exec_module(stamp)
 
 
 def test_html_and_imports_are_stamped_once():
-    html = '<link rel="stylesheet" href="assets/style.css"><script type="module" src="assets/app.js"></script>'
+    html = ('<link rel="stylesheet" href="assets/style.css">'
+            '<script type="module" src="assets/app.js"></script>')
     out = stamp.stamp_html(html, "abc123")
     assert 'href="assets/style.css?v=abc123"' in out and 'src="assets/app.js?v=abc123"' in out
     assert stamp.stamp_html(out, "def456").count("?v=") == 2          # re-stamping replaces
-    js = 'import { a } from "./util.js";\nconst m = await import("./charts.js");\nimport "./x.js";\nfetch("data/a.json");'
+    js = ('import { a } from "./util.js";\nconst m = await import("./charts.js");\n'
+          'import "./x.js";\nfetch("data/a.json");')
     out = stamp.stamp_js(js, "abc123")
     assert out.count("?v=abc123") == 3 and '"data/a.json"' in out
 
