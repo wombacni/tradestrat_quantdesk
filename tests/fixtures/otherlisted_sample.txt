@@ -1,0 +1,7 @@
+ACT Symbol|Security Name|Exchange|CQS Symbol|ETF|Round Lot Size|Test Issue|NASDAQ Symbol
+BRK.B|Berkshire Hathaway Inc. New Common Stock|N|BRK.B|N|100|N|BRK.B
+ABR$D|Arbor Realty Trust 6.375% Series D Cumulative Redeemable Preferred Stock|N|ABRpD|N|100|N|ABR-D
+SPY|SPDR S&P 500 ETF Trust|P|SPY|Y|100|N|SPY
+XOM|Exxon Mobil Corporation Common Stock|N|XOM|N|100|N|XOM
+ACHR.WS|Archer Aviation Warrants|N|ACHR.WS|N|100|N|ACHR+
+File Creation Time: 1212202619:01|||||||
