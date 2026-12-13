@@ -2,6 +2,7 @@
 import { lineChart, cssVar, fmtDate } from "./charts.js";
 import { $, $$, getJSON, pct, sgnPct, num, fix1, cls, esc, stat, head, bindInfo, seg, bindSeg, spark, heatStyle, barList, haptic } from "./util.js";
 import { marketView } from "./market.js";
+import { startGlobe } from "./globe.js";
 
 const REPO = "https://github.com/wombacni/tradestrat_quantdesk";
 const FAMILY = { pairs: "Pairs", momentum: "Momentum", etf_tracking: "ETF basket" };
@@ -285,6 +286,7 @@ async function route() {
 }
 
 async function init() {
+  try { startGlobe(document.getElementById("globe")); } catch (e) { console.warn("globe", e); }
   $("#theme").onclick = () => {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = next;
