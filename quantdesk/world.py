@@ -54,7 +54,8 @@ def parse_treasury(text: str, column: str) -> pd.Series:
     if column not in df.columns:
         return pd.Series(dtype=float)
     s = pd.to_numeric(df[column], errors="coerce")
-    return pd.Series(s.values, index=pd.to_datetime(df["Date"], format="%m/%d/%Y")).dropna()
+    idx = pd.to_datetime(df["Date"], format="%m/%d/%Y")
+    return pd.Series(s.values, index=idx).dropna().sort_index()  # file is newest-first
 
 
 def _treasury(column: str, start: str) -> pd.Series:
