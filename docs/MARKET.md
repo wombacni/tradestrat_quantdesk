@@ -1,0 +1,94 @@
+# Market overview: methods
+
+The home page answers two questions every trading day:
+
+1. **Where is money rotating?** Which sectors and styles are attracting capital, and which are losing it.
+2. **How unusual is today?** For each asset: is today's move, and the current volatility,
+   inside the range that is normal *for that asset right now*?
+
+Everything is descriptive statistics, recomputed on every run, with parameters in
+`config/market.yaml`. Code: `quantdesk/market.py`.
+
+---
+
+## 1. Volatility ranges
+
+### Is "2 sigma" the right standard?
+Mostly yes, with two caveats the dashboard handles explicitly:
+
+- **σ has to be estimated, and it changes.** A fixed σ from the last 10 years would call every
+  day in 2020 a 4σ event and every day in a calm year a non-event. We use an **EWMA**
+  (exponentially weighted) estimate, the RiskMetrics standard with λ = 0.94. It gives the
+  last ~20 days most of the weight, so the ranges adapt within days when the regime shifts.
+  That is the "constantly adapting" behaviour you asked for.
+- **Markets have fat tails.** If returns were normal, about 4.6% of days (roughly one day a month)
+  would move more than 2σ. Real assets usually do so more often, and 4σ+ days happen far more
+  than a normal curve predicts. So the volatility table shows both the 2σ flag and the
+  **empirical** count of 2σ days over the past year, next to the theoretical 4.6%.
+
+Rules of thumb used across the page: |z| < 1 is ordinary, 1-2 is notable, ≥ 2 is unusual
+(flagged in orange), ≥ 3 is rare.
+
+### The measures
+
+| Measure | Definition | Answers |
+|---|---|---|
+| **σ move** | today's log return ÷ yesterday's EWMA daily σ | "Was today a big day *for this asset*?" Uses yesterday's σ so the shock doesn't hide itself. |
+| **Expected daily range** | ±1σ and ±2σ in %, from the current EWMA σ | "How much should I expect it to move tomorrow?" |
+| **Realized volatility** | 20-day standard deviation of daily log returns, annualised | Current volatility level |
+| **Normal volatility range** | 1-year mean of realized vol ± 2 standard deviations | "How far off its mean volatility is the asset trading?" Shown as the range bar and the shaded band. |
+| **Vol z-score / percentile** | (current − 1y mean) / 1y SD; rank vs past 1y and 5y | Same question as one number. Percentiles don't assume normality. |
+| **Bollinger bands** | 20-day mean ± 1σ and ± 2σ of price | Whether price is stretched relative to its recent average ("Band pos." column) |
+| **Expected-move cone** | price × exp(± k · σ · √h) for the next 21 trading days | Forward 1σ / 2σ price range, the same logic options traders use for implied moves |
+| **Volatility cone** | realized vol at 10/20/60/120 days vs its 5-year min, quartiles and max | Whether volatility is cheap or rich at each horizon (Burghardt & Lane) |
+
+Implied volatility: VIX (30-day S&P 500 implied vol) and VIX3M. **VIX / VIX3M > 1** (inverted
+term structure) means markets price more near-term than medium-term risk, a classic stress signal.
+Per-stock implied vol is not freely available; this is a planned upgrade.
+
+---
+
+## 2. Rotation: where the money goes
+
+True "money flow" (who bought and who sold) is not observable from public data: every share
+bought is a share sold. What *is* observable, and what professionals use as proxies:
+
+| Measure | Definition | Reading |
+|---|---|---|
+| **Relative performance** | sector return − S&P 500 return (1D, 5D, 20D) | Price is where flows show up first |
+| **Dollar-volume share shift** | sector's share of total sector-ETF dollar volume today − its 20-day average share | Where trading activity concentrates today, in percentage points |
+| **Relative volume (RVOL)** | volume ÷ 20-day average; intraday it is **time-of-day adjusted**: volume so far ÷ average volume by the same time on prior days | Volume is U-shaped through the day, so an unadjusted 11:00 RVOL is meaningless |
+| **Up/down volume balance** | (dollar volume on up-bars − on down-bars) ÷ total, 5-minute bars | A rough buying vs selling pressure proxy (tick rule) |
+| **Rotation map (RRG-style)** | x = trend of relative strength vs SPY (RS-Ratio), y = momentum of that trend (RS-Momentum), both normalised to 100 | Sectors typically rotate clockwise: Improving → Leading → Weakening → Lagging |
+| **Risk-appetite spreads** | long-short returns: cyclicals − defensives, tech − industrials, growth − value, small − large, equal − cap weight, stocks − bonds, credit − Treasuries, gold − dollar | z-score of the 5-day spread vs its 1-year distribution says whether a rotation is unusual |
+| **Sector correlation and breadth** | average pairwise 60-day correlation of sector returns; share of assets above their 50/200-day averages | High correlation = macro-driven market where rotation matters less |
+
+The **"What stands out"** box ranks sectors by a composite (cross-sectional z of relative return +
+z of volume-share shift) and writes plain sentences only when a statistic crosses a threshold.
+It is a reading aid, not a signal.
+
+The rotation map follows the public idea of Relative Rotation Graphs (RRG®, Julius de Kempenaer).
+The exact JdK formulas are proprietary; ours is a documented approximation:
+`RS-Ratio = 100 + z(rs / EMA50(rs) − 1)`, `RS-Momentum = 100 + z(ΔRS-Ratio over 10 days)`,
+z-scores over a trailing year per sector.
+
+---
+
+## 3. Data and refresh
+
+- **Daily**: adjusted close and volume, 6 years, from Yahoo Finance.
+- **Intraday**: 5-minute bars for the 11 sector ETFs and SPY, last 30 days (Yahoo serves up to 60),
+  used only on the Market page.
+- **Refresh**: hourly during US market hours (14:15-20:15 UTC on weekdays) plus the close run at
+  22:30 UTC. GitHub's scheduler is best-effort and can start runs 10-30 minutes late. "Intraday"
+  therefore means "as of the last run", shown in the top bar. For a truly live view, the next step
+  would be a small always-on service or browser-side polling of a data API with a key.
+- **Sector ETFs as the lens.** Sector ETF volume includes creation/redemption and hedging activity,
+  so it is a proxy for sector demand, not a census of it.
+
+## 4. Caveats
+
+- Statistics describe the past; a 2σ range is not a forecast that price will stay inside it.
+- Volume on the latest daily bar is partial while the market is open. The rotation table uses the
+  time-of-day adjusted intraday RVOL when intraday data is available.
+- Yahoo data is unofficial and can contain errors or gaps.

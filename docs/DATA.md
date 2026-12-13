@@ -8,6 +8,7 @@
 | Momentum | adjusted closes for the universe | daily (decisions monthly) |
 | ETF vs basket | adjusted closes for the ETF and its largest holdings | daily |
 | All | benchmark (SPY), later the risk-free rate | daily |
+| Market page | adjusted close + volume for ~30 ETFs and VIX/VIX3M (6 years); 5-minute bars for sector ETFs + SPY (30 days) | daily + intraday |
 
 Everything runs on **daily adjusted closes** (split- and dividend-adjusted), which is what free
 sources provide reliably and what a once-a-day static build can use.

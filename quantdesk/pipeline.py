@@ -19,9 +19,10 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from . import market as mkt
 from . import metrics
 from .backtest import run_backtest
-from .data import load_prices
+from .data import load_intraday, load_ohlcv, load_prices
 from .strategies import REGISTRY
 
 log = logging.getLogger("quantdesk")
@@ -51,7 +52,9 @@ def series_payload(series: dict[str, pd.Series], index: pd.DatetimeIndex) -> dic
 
 
 def config_hash(cfg: dict) -> str:
-    return hashlib.sha1(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:10]
+    """Version id of a strategy: changes only when its logic family or parameters change."""
+    key = {"family": cfg["family"], "params": cfg["params"]}
+    return hashlib.sha1(json.dumps(key, sort_keys=True, default=str).encode()).hexdigest()[:10]
 
 
 def git_sha() -> str | None:
@@ -111,6 +114,8 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None)
 
         detail = {
             "id": s["id"], "name": s["name"], "family": s["family"],
+            "status": s.get("status", "research"),
+            "added": str(s["added"]) if s.get("added") else None,
             "params": s["params"], "config_hash": config_hash(s),
             "generated_at": now, "git_sha": sha, "data_source": source,
             "benchmark": bt["benchmark"], "cost_bps": bt["cost_bps"],
@@ -131,6 +136,7 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None)
         weekly = bt_res.equity.resample("W-FRI").last()
         summaries.append({
             "id": s["id"], "name": s["name"], "family": s["family"],
+            "status": s.get("status", "research"),
             "config_hash": config_hash(s), "metrics": stats,
             "spark": [round(float(v), 4) for v in weekly.iloc[-104:].values],
         })
@@ -162,6 +168,38 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None)
     return manifest
 
 
+# ------------------------------------------------------------------------ market
+def safe_name(ticker: str) -> str:
+    return ticker.replace("^", "_").replace("/", "_")
+
+
+def build_market_data(config_path: str, out_dir: str, source: str) -> dict:
+    cfg = yaml.safe_load(Path(config_path).read_text())
+    tickers = [t for g in cfg["groups"].values() for t in g]
+    start = (pd.Timestamp.today() - pd.DateOffset(years=cfg["history_years"])).strftime("%Y-%m-%d")
+    daily = load_ohlcv(tickers, start, source=source)
+    intra = None
+    try:
+        ic = cfg["intraday"]
+        intra = load_intraday([*cfg["sectors"], cfg["benchmark"]], ic["interval"], ic["period"],
+                              source=source)
+    except Exception as exc:
+        log.warning("intraday data unavailable: %s", exc)
+    payload, charts = mkt.build_market(cfg, daily, intra)
+    payload["generated_at"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    payload["synthetic"] = source == "synthetic"
+    out = Path(out_dir)
+    (out / "market").mkdir(parents=True, exist_ok=True)
+    for sp in payload["spreads"]:
+        sp["series"] = series_payload({"value": sp["series"]}, sp["series"].index)
+    for t, ch in charts.items():
+        doc = {"ticker": t, "series": series_payload(ch["series"], ch["index"]),
+               "cone": ch["cone"], "vol_cone": ch["vol_cone"]}
+        (out / "market" / f"{safe_name(t)}.json").write_text(json.dumps(_clean(doc)))
+    (out / "market.json").write_text(json.dumps(_clean(payload)))
+    return payload
+
+
 # ------------------------------------------------------------------------ history
 HISTORY_COLS = ["date", "strategy_id", "config_hash", "git_sha",
                 "total_return", "cagr", "sharpe", "max_drawdown", "ytd"]
@@ -191,12 +229,26 @@ def main():
     ap.add_argument("--config", default="config/strategies.yaml")
     ap.add_argument("--out", default="site/data")
     ap.add_argument("--source", default="yahoo", choices=["yahoo", "synthetic"])
+    ap.add_argument("--market-config", default="config/market.yaml")
+    ap.add_argument("--skip-market", action="store_true")
+    ap.add_argument("--skip-strategies", action="store_true",
+                    help="refresh only the market overview (used by intraday runs)")
     ap.add_argument("--record-history", metavar="CSV", default=None,
                     help="append headline metrics to this CSV (used by the daily job)")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if args.source == "synthetic" and args.record_history:
         ap.error("refusing to record history from synthetic data")
+    if not args.skip_market:
+        try:
+            mk = build_market_data(args.market_config, args.out, args.source)
+            log.info("market overview: %d assets, %d notes", len(mk["assets"]), len(mk["notes"]))
+        except Exception as exc:  # the strategies must still publish if market data fails
+            log.error("market overview failed: %s", exc)
+            if args.skip_strategies:
+                raise
+    if args.skip_strategies:
+        return
     m = build(args.config, args.out, args.source, args.record_history)
     for s in m["strategies"]:
         mt = s["metrics"]

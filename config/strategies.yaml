@@ -15,6 +15,8 @@ strategies:
     name: Pairs · Classic pairs
     family: pairs
     enabled: true
+    status: research          # research | testing | paper | live | retired
+    added: 2026-12-13
     params:
       pairs:                    # [leg A, leg B] - long A / short B when spread is cheap
         - [KO, PEP]
@@ -36,6 +38,8 @@ strategies:
     name: Momentum · Sector rotation
     family: momentum
     enabled: true
+    status: research
+    added: 2026-12-13
     params:
       mode: cross_sectional
       universe: [XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY]
@@ -49,6 +53,8 @@ strategies:
     name: Momentum · Multi-asset trend
     family: momentum
     enabled: true
+    status: research
+    added: 2026-12-13
     params:
       mode: time_series
       universe: [SPY, EFA, EEM, TLT, IEF, GLD, DBC, VNQ]
@@ -65,6 +71,8 @@ strategies:
     name: ETF vs basket · XLK
     family: etf_tracking
     enabled: true
+    status: research
+    added: 2026-12-13
     params:
       etf: XLK
       constituents: [AAPL, MSFT, NVDA, AVGO, ORCL, CRM, CSCO, AMD, ADBE, ACN, IBM, QCOM, TXN, INTU, NOW]
@@ -79,6 +87,8 @@ strategies:
     name: ETF vs basket · XLE
     family: etf_tracking
     enabled: true
+    status: research
+    added: 2026-12-13
     params:
       etf: XLE
       constituents: [XOM, CVX, COP, EOG, WMB, SLB, KMI, PSX, MPC, OKE, VLO, OXY, BKR, FANG, HAL]

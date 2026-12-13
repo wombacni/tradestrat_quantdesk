@@ -3,6 +3,20 @@
 Human-written release notes. Every individual commit is also listed on the dashboard's
 Changelog page, and `history/metrics.csv` records how results change run by run.
 
+## 0.2.0 · 2026-12-13
+
+Market overview becomes the home page; strategies move to their own tab.
+
+- Market page: adaptive volatility ranges (EWMA σ moves with 2σ flags, realized vol vs its
+  1-year normal range, percentiles, Bollinger bands, forward expected-move cone, volatility cone),
+  sector rotation (RRG-style map, dollar-volume share shift, time-of-day adjusted RVOL,
+  intraday leaders/laggards), risk-appetite spreads with z-scores, regime tiles (VIX, VIX term
+  structure, correlation, breadth), and a rule-based "What stands out" summary
+- Strategies tab: lifecycle status per strategy and an Evolution card with config versions
+- Hourly refresh during US market hours; metric history is still recorded once a day
+- Config hash now changes only when a strategy's family or parameters change
+- Docs: `docs/MARKET.md`
+
 ## 0.1.0 · 2026-12-13
 
 Initial foundation.

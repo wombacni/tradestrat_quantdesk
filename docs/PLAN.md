@@ -4,7 +4,12 @@ _Last updated: 13 Dec 2026_
 
 ## 1. Goal
 
-One place to **build, test and track** systematic strategies over time:
+Two halves, one app:
+
+- **Market** (home page): a statistical market overview. Where money is rotating (sectors,
+  styles, risk appetite, intraday leaders and laggards) and how unusual today's moves and
+  volatility are relative to adaptive ranges. Details in [MARKET.md](MARKET.md).
+- **Strategies**: one place to **create, test, evaluate and refine** systematic strategies over time:
 
 - start with three families: **pairs trading**, **momentum**, **ETF vs constituent basket**
 - every strategy is a config entry plus a small Python module, so adding one is cheap
@@ -12,7 +17,7 @@ One place to **build, test and track** systematic strategies over time:
 - every change (code, parameters, design) is a git commit and is visible on the dashboard
 - the dashboard is a fast, minimal static site on GitHub Pages: no server, no database, no cost
 
-Non-goals for now: live trading, intraday/tick data, paid data feeds. Each is a later phase
+Non-goals for now: live trading, tick data, paid data feeds (intraday bars are used only for the market page). Each is a later phase
 (see roadmap) and the architecture leaves room for it.
 
 ## 2. Architecture
@@ -20,8 +25,9 @@ Non-goals for now: live trading, intraday/tick data, paid data feeds. Each is a 
 ```
                 ┌──────────────────────── GitHub Actions (pages.yml) ───────────────────────┐
  push to main   │                                                                           │
- or weekday ──► │  1. restore price cache (actions/cache)                                   │
- 22:30 UTC      │  2. quantdesk.pipeline                                                    │
+ or schedule ──►│  1. restore price cache (actions/cache)                                   │
+ (hourly + close)│  2. quantdesk.pipeline                                                    │
+                │       config/market.yaml → market.build_market() → market.json, market/*  │
                 │       config/strategies.yaml                                              │
                 │          → data.load_prices()   Yahoo (yfinance), Stooq fallback          │
                 │          → strategies.<family>.run()  → target weights                    │
@@ -85,10 +91,24 @@ synthetic smoke run. Merge to `main` and the dashboard rebuilds with real data.
 
 ## 5. Roadmap
 
-### Phase 0: foundation ✅ (this commit)
+### Phase 0.5: market overview ✅
+- Market home page: volatility ranges (EWMA σ, 2σ flags, normal vol range, vol cone, expected-move
+  cone), sector rotation (RRG-style map, volume share, time-of-day RVOL, intraday leaders),
+  risk-appetite spreads, regime (VIX term structure, correlation, breadth)
+- Hourly intraday refresh during US hours
+- Strategy lifecycle status (research → testing → paper → live → retired) and per-strategy
+  version history
+
+### Phase 0: foundation ✅
 - Engine, backtester, metrics, three strategy families, five configured strategies
 - Static dashboard, Actions pipeline, daily refresh, metric history, changelog page
 - Plan and documentation
+
+### Next for the market page
+- Per-stock drill-down inside a sector (which constituents drive the rotation)
+- Implied-vol data per asset (needs a paid or keyed source) to compare implied vs realized
+- Alerts (e-mail / Telegram) when a ≥ 2σ move or a volatility regime break happens
+- Live intraday via browser-side polling of a keyed data API, if hourly is not enough
 
 ### Phase 1: make the research trustworthy
 - Risk-free rate from FRED: excess-return Sharpe, cash earns T-bill yield

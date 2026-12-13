@@ -1,22 +1,10 @@
 // QuantDesk dashboard: hash router + views. Reads the JSON the pipeline writes to ./data.
 import { lineChart, sparkline, cssVar, fmtDate } from "./charts.js";
+import { $, getJSON, pct, sgnPct, num, fix1, cls, esc, kpi, heatStyle, barList } from "./util.js";
+import { marketView } from "./market.js";
 
 const REPO = "https://github.com/wombacni/tradestrat_quantdesk";
 const FAMILY = { pairs: "Pairs", momentum: "Momentum", etf_tracking: "ETF tracking" };
-const $ = (s, r = document) => r.querySelector(s);
-const cache = {};
-const getJSON = async (p) => (cache[p] ??= fetch(p, { cache: "no-cache" }).then((r) => {
-  if (!r.ok) throw new Error(`${p}: ${r.status}`);
-  return r.json();
-}));
-
-// ------------------------------------------------------------------ formatting
-const pct = (v, d = 1) => (v == null ? "–" : `${(v * 100).toFixed(d)}%`);
-const sgnPct = (v, d = 1) => (v == null ? "–" : `${v > 0 ? "+" : ""}${(v * 100).toFixed(d)}%`);
-const num = (v, d = 2) => (v == null ? "–" : v.toFixed(d));
-const fix1 = (v) => (Math.abs(v) < 0.05 ? "0.0" : v.toFixed(1));
-const cls = (v) => (v == null || v === 0 ? "" : v > 0 ? "up" : "down");
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const series = (i) => cssVar(`--s${(i % 8) + 1}`);
 
 let manifest;
@@ -26,24 +14,25 @@ const colorOf = (id) => series(manifest.strategies.findIndex((s) => s.id === id)
 function renderShell() {
   const groups = {};
   for (const s of manifest.strategies) (groups[s.family] ??= []).push(s);
-  let html = `<a href="#/" data-route="/">Overview</a>`;
+  let html = `<a class="primary" href="#/" data-route="/"><span class="nav-ico">◉</span><span class="nav-name">Market</span></a>
+    <a class="primary" href="#/strategies" data-route="/strategies"><span class="nav-ico">◆</span><span class="nav-name">Strategies</span></a>`;
   for (const [fam, list] of Object.entries(groups)) {
     html += `<div class="nav-label">${FAMILY[fam] || fam}</div>`;
     for (const s of list)
       html += `<a href="#/s/${s.id}" data-route="/s/${s.id}"><span class="dot" style="background:${colorOf(s.id)}"></span><span class="nav-name">${esc(shortName(s.name))}</span></a>`;
   }
-  html += `<div class="nav-label">Project</div><a href="#/changelog" data-route="/changelog">Changelog</a><a href="${REPO}/tree/main/docs" target="_blank" rel="noopener">Docs ↗</a>`;
+  html += `<div class="nav-label">Project</div><a href="#/changelog" data-route="/changelog">Changelog &amp; history</a><a href="${REPO}/tree/main/docs" target="_blank" rel="noopener">Docs ↗</a>`;
   $("#nav").innerHTML = html;
   $("#foot").innerHTML = `Build <span class="mono">${manifest.git_sha || "local"}</span><br>${fmtDate(manifest.generated_at.slice(0, 10))}`;
+  strategyBadges();
+}
+function strategyBadges() {
   $("#badges").innerHTML =
     (manifest.synthetic ? `<span class="pill warn">Synthetic data</span> ` : "") +
     `<span class="pill">Data through ${fmtDate(manifest.data_end)}</span> <span class="pill">${manifest.cost_bps} bps costs</span>`;
 }
 const shortName = (n) => n.split("·").pop().trim();
 
-function kpi(label, value, extra = "", klass = "") {
-  return `<div class="kpi"><div class="label">${label}</div><div class="value ${klass}">${value}</div>${extra ? `<div class="delta">${extra}</div>` : ""}</div>`;
-}
 
 function syntheticBanner() {
   return manifest.synthetic
@@ -75,16 +64,20 @@ function bindRange(id, onPick) {
   });
 }
 
-// ------------------------------------------------------------------ overview
+// ------------------------------------------------------------------ strategies overview
+const STATUS = { research: "Research", testing: "Testing", paper: "Paper trading", live: "Live", retired: "Retired" };
+const statusTag = (s) => `<span class="tag status-${s || "research"}">${STATUS[s] || s || "Research"}</span>`;
+
 async function overview(view) {
+  $("#crumb").textContent = "Strategies";
   const p = manifest.portfolio;
   const m = p.metrics;
   const bench = manifest.strategies[0] ? (await getJSON(`data/strategies/${manifest.strategies[0].id}.json`)).benchmark_metrics : {};
   view.innerHTML = `
     ${syntheticBanner()}
     <div class="page-head"><div>
-      <h1>Overview</h1>
-      <p class="sub">Equal-weight portfolio of ${manifest.strategies.length} strategies, rebalanced daily, versus ${manifest.benchmark}. Net of ${manifest.cost_bps} bps transaction costs, no cash yield.</p>
+      <h1>Strategies</h1>
+      <p class="sub">Create, test, evaluate and refine. Each strategy is a config entry with a lifecycle status; every change is versioned (see Changelog &amp; history). Below: equal-weight portfolio of ${manifest.strategies.length} strategies, rebalanced daily, versus ${manifest.benchmark}. Net of ${manifest.cost_bps} bps transaction costs, no cash yield.</p>
     </div></div>
     <div class="kpis">
       ${kpi("CAGR", pct(m.cagr), `${manifest.benchmark} ${pct(bench.cagr)}`, cls(m.cagr))}
@@ -101,11 +94,12 @@ async function overview(view) {
     <div class="card" style="margin-bottom:16px">
       <div class="card-head"><h2>Strategies</h2><span class="hint">Click a row for details</span></div>
       <div class="table-wrap"><table>
-        <thead><tr><th>Strategy</th><th>Family</th><th>2y trend</th><th class="r">CAGR</th><th class="r">Sharpe</th><th class="r">Max DD</th><th class="r">Vol</th><th class="r">YTD</th><th class="r">1M</th><th class="r">Exposure</th></tr></thead>
+        <thead><tr><th>Strategy</th><th>Status</th><th>Family</th><th>2y trend</th><th class="r">CAGR</th><th class="r">Sharpe</th><th class="r">Max DD</th><th class="r">Vol</th><th class="r">YTD</th><th class="r">1M</th><th class="r">Exposure</th></tr></thead>
         <tbody>${manifest.strategies.map((s) => {
           const t = s.metrics;
           return `<tr class="link" data-id="${s.id}">
             <td><span class="swatch" style="background:${colorOf(s.id)}"></span>${esc(s.name)}</td>
+            <td>${statusTag(s.status)}</td>
             <td><span class="tag">${FAMILY[s.family] || s.family}</span></td>
             <td>${sparkline(s.spark, colorOf(s.id))}</td>
             <td class="r num ${cls(t.cagr)}">${pct(t.cagr)}</td>
@@ -149,12 +143,6 @@ async function overview(view) {
   }</tbody></table>`;
 }
 
-function heatStyle(v, scale) {
-  if (v == null) return "";
-  const a = Math.min(1, Math.abs(v) / scale) * 0.85;
-  const rgb = v >= 0 ? cssVar("--div-pos") : cssVar("--div-neg");
-  return `background: color-mix(in srgb, rgb(${rgb}) ${(a * 100).toFixed(0)}%, ${cssVar("--div-mid")})`;
-}
 
 // ------------------------------------------------------------------ strategy
 async function strategy(view, id) {
@@ -166,7 +154,7 @@ async function strategy(view, id) {
     ${syntheticBanner()}
     <div class="page-head"><div>
       <h1><span class="swatch" style="background:${color};width:14px;height:14px;border-radius:4px"></span>${esc(d.name)}</h1>
-      <p class="sub">${m.start ? `${fmtDate(m.start)} to ${fmtDate(m.end)}` : ""} · config <span class="mono">${d.config_hash}</span> · <a href="${REPO}/blob/main/docs/STRATEGIES.md" target="_blank" rel="noopener" style="text-decoration:underline">How it works</a></p>
+      <p class="sub">${statusTag(d.status)} ${m.start ? `${fmtDate(m.start)} to ${fmtDate(m.end)}` : ""} · config <span class="mono">${d.config_hash}</span> · <a href="${REPO}/blob/main/docs/STRATEGIES.md" target="_blank" rel="noopener" style="text-decoration:underline">How it works</a></p>
     </div></div>
     <div class="kpis">
       ${kpi("CAGR", pct(m.cagr), `${d.benchmark} ${pct(b.cagr)}`, cls(m.cagr))}
@@ -191,7 +179,12 @@ async function strategy(view, id) {
     </div>
     <div class="card" style="margin-top:16px">
       <details class="params"><summary>Parameters</summary><pre>${esc(JSON.stringify(d.params, null, 2))}</pre></details>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="card-head"><h2>Evolution</h2><span class="hint">headline metrics per daily run; a new config version marks a refinement</span></div>
+      <div id="st-evo"></div>
     </div>`;
+  evolution(id, d);
 
   const s = d.series;
   const drawEq = (days) => {
@@ -222,6 +215,24 @@ async function strategy(view, id) {
   else if (d.extras.kind === "etf_tracking") etfPanel(fam, d);
 }
 
+async function evolution(id, d) {
+  const hist = (await getJSON("data/history.json").catch(() => [])).filter((h) => h.strategy_id === id);
+  const box = $("#st-evo");
+  if (!box) return;
+  const versions = [];
+  for (const h of hist) if (!versions.length || versions.at(-1).config_hash !== h.config_hash) versions.push(h);
+  const table = versions.length ? `<div class="table-wrap"><table><thead><tr><th>From</th><th>Config version</th><th>Build</th><th class="r">Sharpe at change</th><th class="r">CAGR at change</th></tr></thead><tbody>${
+    versions.slice().reverse().map((v) => `<tr><td class="num">${fmtDate(v.date)}</td><td class="mono">${v.config_hash}${v.config_hash === d.config_hash ? " (current)" : ""}</td><td class="mono"><a href="${REPO}/commit/${v.git_sha}" target="_blank" rel="noopener">${v.git_sha || "–"}</a></td><td class="r num">${num(v.sharpe)}</td><td class="r num">${pct(v.cagr)}</td></tr>`).join("")
+  }</tbody></table></div>` : "";
+  if (hist.length < 2) {
+    box.innerHTML = `<div class="empty">Recorded after each daily run. Current config version <span class="mono">${d.config_hash}</span>.</div>${table}`;
+    return;
+  }
+  box.innerHTML = `<div id="st-evo-chart"></div>${table}`;
+  lineChart($("#st-evo-chart"), { dates: hist.map((h) => h.date), height: 180, legend: false, yFormat: (v) => v.toFixed(2),
+    series: [{ name: "Sharpe", values: hist.map((h) => h.sharpe), color: colorOf(id) }] });
+}
+
 function monthlyTable(rows) {
   const years = [...new Set(rows.map((r) => r.y))].sort((a, b) => b - a);
   const by = Object.fromEntries(rows.map((r) => [`${r.y}-${r.m}`, r.r]));
@@ -239,16 +250,6 @@ function monthlyTable(rows) {
   return `<table class="heat"><thead>${head}</thead><tbody>${body}</tbody></table>`;
 }
 
-function barList(items, color, fmt) {
-  const max = Math.max(...items.map((i) => Math.abs(i.value)), 1e-9);
-  const hasNeg = items.some((i) => i.value < 0);
-  return `<div class="bars">${items.map((i) => {
-    const w = (Math.abs(i.value) / max) * (hasNeg ? 50 : 100);
-    const left = hasNeg ? (i.value >= 0 ? 50 : 50 - w) : 0;
-    const c = hasNeg && i.value < 0 ? cssVar("--down") : color;
-    return `<div class="bar-row"><span class="mono">${esc(i.label)}</span><div class="bar-track"><div class="bar-fill" style="left:${left}%;width:${w}%;background:${c}"></div></div><span class="num" style="text-align:right">${fmt(i.value)}</span></div>`;
-  }).join("")}</div>`;
-}
 
 // ---------------------------------------------------------------- family panels
 function pairsPanel(root, d) {
@@ -380,11 +381,16 @@ async function route() {
   const view = $("#view");
   const path = location.hash.replace(/^#/, "") || "/";
   document.querySelectorAll("#nav a[data-route]").forEach((a) => a.classList.toggle("active", a.dataset.route === path));
-  $("#crumb").textContent = "Overview";
+  $("#crumb").textContent = "Market";
   try {
-    if (path.startsWith("/s/")) await strategy(view, path.slice(3));
-    else if (path === "/changelog") await changelog(view);
-    else await overview(view);
+    if (path === "/" || path.startsWith("/?")) { await marketView(view); }
+    else if (!manifest) view.innerHTML = `<div class="empty">No strategy data in this build yet.</div>`;
+    else {
+      strategyBadges();
+      if (path.startsWith("/s/")) await strategy(view, path.slice(3));
+      else if (path === "/changelog") await changelog(view);
+      else await overview(view);
+    }
   } catch (e) {
     view.innerHTML = `<div class="empty">Could not load this view: ${esc(e.message)}</div>`;
     console.error(e);
@@ -397,15 +403,12 @@ async function init() {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("qd-theme", next); } catch (e) {}
-    renderShell(); route();
+    if (manifest) renderShell();
+    route();
   };
-  try {
-    manifest = await getJSON("data/manifest.json");
-  } catch (e) {
-    $("#view").innerHTML = `<div class="empty">No data yet. Run <code>python -m quantdesk.pipeline</code> or wait for the GitHub Actions build.</div>`;
-    return;
-  }
-  renderShell();
+  manifest = await getJSON("data/manifest.json").catch(() => null);
+  if (manifest) renderShell();
+  else $("#nav").innerHTML = `<a class="primary" href="#/" data-route="/">Market</a>`;
   window.addEventListener("hashchange", route);
   route();
 }

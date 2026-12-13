@@ -1,8 +1,13 @@
 # QuantDesk
 
-A research dashboard for systematic trading strategies: **pairs trading**, **momentum** and
-**ETF-vs-basket tracking-error** strategies, backtested daily on free market data and published
-as a static site on GitHub Pages.
+A quant research dashboard with two halves:
+
+- **Market** (home): statistical market overview. Sector rotation and risk appetite, intraday
+  leaders/laggards, and adaptive volatility ranges (2σ moves, normal volatility range, vol cones).
+- **Strategies**: **pairs trading**, **momentum** and **ETF-vs-basket tracking-error** strategies,
+  backtested on free market data, with lifecycle status and version history.
+
+Published as a static site on GitHub Pages, refreshed hourly during US market hours.
 
 ```
 config/strategies.yaml ──► quantdesk (Python) ──► site/data/*.json ──► site/ (static dashboard)
@@ -15,6 +20,7 @@ config/strategies.yaml ──► quantdesk (Python) ──► site/data/*.json �
 
 | Path | What it is |
 |---|---|
+| `config/market.yaml` | Market-page universe, spreads and statistical settings. |
 | `config/strategies.yaml` | Every strategy and its parameters. Change a number here, push, and the dashboard rebuilds. |
 | `quantdesk/` | Python engine: data loading, backtester, metrics, strategies, JSON export. |
 | `quantdesk/strategies/` | One module per strategy family (`pairs`, `momentum`, `etf_tracking`). |
@@ -44,6 +50,7 @@ Tests and lint: `pytest -q && ruff check .`
 ## Documentation
 
 - [`docs/PLAN.md`](docs/PLAN.md): vision, architecture, roadmap
+- [`docs/MARKET.md`](docs/MARKET.md): market-page statistics, best practices and caveats
 - [`docs/DATA.md`](docs/DATA.md): data sources, their limits, and how data flows
 - [`docs/STRATEGIES.md`](docs/STRATEGIES.md): how each strategy works, its biases, and which other
   strategies (arbitrage, market making, ...) fit this setup
