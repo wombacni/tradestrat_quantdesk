@@ -3,6 +3,11 @@
 Human-written release notes. Every individual commit is also listed on the dashboard's
 Changelog page, and `history/metrics.csv` records how results change run by run.
 
+## 0.6.1 · 2026-12-13
+
+- Globe: continents at 1° resolution (~7,000 dots sized to read as solid shapes), smooth 60 fps animation,
+  dots batched per depth band; card backdrop blur removed so the page stays fluid over the animation
+
 ## 0.6.0 · 2026-12-13
 
 - Background: a slowly turning globe made of data points, with arcs and pulses between financial centres
