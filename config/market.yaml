@@ -4,10 +4,35 @@
 benchmark: SPY
 history_years: 6            # enough for 5-year volatility percentiles
 
+# World markets board at the top of the Overview, by category. Equities and commodities come
+# from Yahoo (indices, front-month futures); yields from the first source that answers:
+# yahoo (CBOE yield indices, live), treasury / fred (US Treasury, daily, ~1 day lag) or bundesbank
+# (daily term structure of German Federal securities, ~1 day lag). Swap for Bloomberg later.
+world:
+  Equities:
+    ^GSPC: {name: S&P 500, sub: US}
+    ^NDX: {name: Nasdaq 100, sub: US}
+    ^STOXX50E: {name: Euro Stoxx 50, sub: Eurozone}
+    ^GDAXI: {name: DAX, sub: Germany}
+    ^FTSE: {name: FTSE 100, sub: UK}
+    ^N225: {name: Nikkei 225, sub: Japan}
+    EEM: {name: Emerging mkts, sub: MSCI EM ETF}
+  Commodities:
+    GC=F: {name: Gold, sub: $/oz · future}
+    SI=F: {name: Silver, sub: $/oz · future}
+    BZ=F: {name: Brent crude, sub: $/bbl · future}
+    CL=F: {name: WTI crude, sub: $/bbl · future}
+  Bonds:
+    US2Y: {name: US 2Y, sub: Treasury yield, yield: ["treasury:2 Yr", fred:DGS2]}
+    US10Y: {name: US 10Y, sub: Treasury yield, yield: ["yahoo:^TNX", "treasury:10 Yr", fred:DGS10]}
+    US30Y: {name: US 30Y, sub: Treasury yield, yield: ["yahoo:^TYX", "treasury:30 Yr", fred:DGS30]}
+    DE2Y: {name: Bund 2Y, sub: German yield, yield: [bundesbank:D.I.ZST.ZI.EUR.S1311.B.A604.R02XX.R.A.A._Z._Z.A]}
+    DE10Y: {name: Bund 10Y, sub: German yield, yield: [bundesbank:D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A]}
+
 groups:
-  Indices:
-    SPY: S&P 500
-    QQQ: Nasdaq 100
+  US ETFs:
+    SPY: S&P 500 ETF
+    QQQ: Nasdaq 100 ETF
     IWM: Russell 2000
     DIA: Dow 30
     RSP: S&P 500 equal weight
@@ -32,7 +57,6 @@ groups:
     USO: Crude oil
     UUP: US dollar
     EFA: Developed ex-US
-    EEM: Emerging markets
   Style:
     IVW: S&P 500 growth
     IVE: S&P 500 value

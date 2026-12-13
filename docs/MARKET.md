@@ -11,6 +11,23 @@ Everything is descriptive statistics, recomputed on every run, with parameters i
 
 ---
 
+## 0. World markets board
+
+The Overview opens with a board of the major markets, grouped by category (config: `world` in
+`config/market.yaml`):
+
+| Category | Instruments | Source |
+|---|---|---|
+| Equities | S&P 500, Nasdaq 100, Euro Stoxx 50, DAX, FTSE 100, Nikkei 225, Emerging markets (EEM) | Yahoo index quotes |
+| Commodities | Gold, silver, Brent, WTI (front-month futures) | Yahoo |
+| Bonds | US 2Y / 10Y / 30Y, Bund 2Y / 10Y yields | Yahoo ^TNX/^TYX (live), US Treasury par yield CSV, Bundesbank daily term structure (end of day) |
+
+Prices get the same statistics as every other asset (normal day, ranges, levels) and a page on the
+Volatility tab. Yields are levels: changes are in basis points, and the normal day is the EWMA standard
+deviation of daily yield changes. Each yield lists sources in order and falls back to the next one;
+FRED is a last resort because it times out from GitHub's runners. The data layer is built so a
+Bloomberg feed can replace these sources later.
+
 ## 1. Volatility ranges
 
 ### Is "2 sigma" the right standard?

@@ -3,6 +3,15 @@
 Human-written release notes. Every individual commit is also listed on the dashboard's
 Changelog page, and `history/metrics.csv` records how results change run by run.
 
+## 0.5.0 · 2026-12-13
+
+World markets board on the Overview.
+
+- Markets card by category: Equities (S&P 500, Nasdaq 100, Euro Stoxx 50, DAX, FTSE 100, Nikkei 225,
+  Emerging markets), Commodities (gold, silver, Brent, WTI), Bonds (US 2Y/10Y/30Y, Bund 2Y/10Y)
+- 1D / 1W / 1M / YTD switch; yields in % with changes in basis points; 2× normal-day badge
+- Indices and commodities get full volatility pages; new yield sources: US Treasury CSV, Bundesbank
+
 ## 0.4.0 · 2026-12-13
 
 Polish: usable statistics, written-out names, haptic design.
