@@ -48,7 +48,7 @@ DTYPE = "float32"
 
 # Regular sessions in exchange-local time (same hours as quantdesk/strategies/opening.py).
 MARKETS = {
-    "US": {"tz": "America/New_York", "open": "09:30", "close": "16:00"},
+    "US": {"tz": "America/New_York", "open": "09:30", "close": "16:00", "early_close": "13:00"},
     "EU": {"tz": "Europe/Berlin", "open": "09:00", "close": "17:30"},
 }
 
@@ -191,12 +191,81 @@ def canonical_intraday(df: pd.DataFrame, market: str) -> pd.DataFrame:
 
 
 def session_filter(df: pd.DataFrame, market: str) -> pd.DataFrame:
-    """Keep bars that START inside the regular session [open, close) on weekdays."""
+    """Keep bars that START inside the regular session [open, close) on trading days.
+
+    US: on NYSE early-close days (13:00) the bars after the close are extended-hours trading
+    and are dropped. EU: the DAX CFD is also quoted on Xetra holidays (24/26/31 Dec, Easter
+    Monday, 1 May, ...); those days have no cash session and are dropped.
+    """
     if df.empty:
         return df
     m = MARKETS[market]
     out = df.between_time(m["open"], m["close"], inclusive="left")
-    return out[out.index.dayofweek < 5]
+    out = out[out.index.day_of_week < 5]
+    if out.empty:
+        return out
+    days = out.index.normalize()
+    years = range(days.min().year, days.max().year + 1)
+    if market == "US":
+        early = days.isin(sorted(us_early_closes(years)))
+        eh, em = (int(x) for x in m["early_close"].split(":"))
+        minute = out.index.hour * 60 + out.index.minute
+        out = out[~(early & (minute >= eh * 60 + em))]
+    elif market == "EU":
+        out = out[~days.isin(sorted(xetra_holidays(years)))]
+    return out
+
+
+# ----------------------------------------------------------------------- trading calendars
+def _easter(year: int) -> pd.Timestamp:
+    """Gregorian Easter Sunday (anonymous Gregorian algorithm)."""
+    a, b, c = year % 19, year // 100, year % 100
+    d, e = b // 4, b % 4
+    g = (8 * b + 13) // 25
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    j = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * j) // 451
+    month, day = divmod(h + j - 7 * m + 114, 31)
+    return pd.Timestamp(year, month, day + 1)
+
+
+def us_early_closes(years: Iterable[int]) -> set[pd.Timestamp]:
+    """NYSE 13:00 closes: 3 July and 24 December when they fall Monday-Thursday, and the day
+    after Thanksgiving (matches Alpaca SIP bar counts 2016-2026)."""
+    out = set()
+    for y in years:
+        for d in (pd.Timestamp(y, 7, 3), pd.Timestamp(y, 12, 24)):
+            if d.day_of_week <= 3:
+                out.add(d)
+        nov1 = pd.Timestamp(y, 11, 1)
+        thanksgiving = nov1 + pd.Timedelta(days=(3 - nov1.day_of_week) % 7 + 21)
+        out.add(thanksgiving + pd.Timedelta(days=1))
+    return out
+
+
+# Xetra closures that are not every year (checked against Yahoo ^GDAXI daily bars 2013-2026)
+XETRA_WHIT_MONDAY_CLOSED = range(2015, 2022)
+XETRA_UNITY_DAY_CLOSED = range(2000, 2020)        # 3 October
+XETRA_EXTRA_CLOSED = {pd.Timestamp("2017-10-31")}  # 500 years of the Reformation
+
+
+def xetra_holidays(years: Iterable[int]) -> set[pd.Timestamp]:
+    """Weekdays without a Xetra session: 1 Jan, Good Friday, Easter Monday, 1 May, 24-26 Dec,
+    31 Dec, plus Whit Monday / 3 October in the years they were closed."""
+    years = list(years)
+    out = set()
+    for y in years:
+        e = _easter(y)
+        out |= {pd.Timestamp(y, 1, 1), e - pd.Timedelta(days=2), e + pd.Timedelta(days=1),
+                pd.Timestamp(y, 5, 1), pd.Timestamp(y, 12, 24), pd.Timestamp(y, 12, 25),
+                pd.Timestamp(y, 12, 26), pd.Timestamp(y, 12, 31)}
+        if y in XETRA_WHIT_MONDAY_CLOSED:
+            out.add(e + pd.Timedelta(days=50))
+        if y in XETRA_UNITY_DAY_CLOSED:
+            out.add(pd.Timestamp(y, 10, 3))
+    out |= {d for d in XETRA_EXTRA_CLOSED if d.year in set(years)}
+    return {d for d in out if d.day_of_week < 5}
 
 
 # --------------------------------------------------------------------------------- daily
@@ -311,7 +380,8 @@ def write_intraday(symbol: str, df: pd.DataFrame, market: str, store=None) -> in
     for year, part in df.groupby(df.index.year):
         path = d / f"{year}.parquet"
         if path.exists():
-            old = _read_parquet(path).astype("float64")
+            # re-filter stored rows too, so files written before a calendar fix are cleaned
+            old = session_filter(_read_parquet(path).astype("float64"), market)
             part = pd.concat([old[~old.index.isin(part.index)], part]).sort_index()
         _atomic_write_parquet(part[INTRADAY_COLS].astype(DTYPE), path)
     return len(df)
@@ -359,7 +429,8 @@ def read_intraday_1min(symbol: str, start=None, end=None, store=None) -> pd.Data
         e = pd.Timestamp(end)
         # a plain date includes that whole day
         df = df[df.index < e + pd.Timedelta(days=1)] if e == e.normalize() else df[df.index <= e]
-    return df.sort_index()
+    # the trading calendar is applied on read as well (files from before a calendar fix)
+    return session_filter(df, intraday_market(symbol, store)).sort_index()
 
 
 def resample_session(df: pd.DataFrame, interval: str, market: str) -> pd.DataFrame:
@@ -410,23 +481,36 @@ def write_universe(df: pd.DataFrame, store=None) -> None:
     atomic_write_csv(df[UNIVERSE_COLS], meta_dir(store) / "universe.csv", index=False)
 
 
-def read_membership(store=None) -> pd.DataFrame:
-    """S&P 500 membership intervals: ``ticker, start, end`` (end exclusive; NaT = still in)."""
+def read_membership(store=None, raw: bool = False) -> pd.DataFrame:
+    """S&P 500 membership intervals: ``ticker, start, end, orig`` (end exclusive; NaT = still in).
+
+    ``ticker`` is the symbol the data store (Yahoo) serves for that company in that interval:
+    the membership file's label translated with ``config/ticker_changes.yaml`` (renames) and
+    cleaned of reused symbols; ``orig`` is the file's own label (for display). ``raw=True``
+    returns the file as stored (``orig == ticker``)."""
     p = meta_dir(store) / "sp500_membership.csv"
     if not p.exists():
-        return pd.DataFrame(columns=MEMBERSHIP_COLS)
+        return pd.DataFrame(columns=[*MEMBERSHIP_COLS, "orig"])
     df = pd.read_csv(p, dtype={"ticker": str}, keep_default_na=False)
     df["start"] = pd.to_datetime(df["start"])
     df["end"] = pd.to_datetime(df["end"].replace("", None))
-    return df
+    if raw:
+        df["orig"] = df["ticker"]
+        return df
+    from .refdata import apply_ticker_changes
+    return apply_ticker_changes(df)
 
 
-def members_on(date, membership: pd.DataFrame | None = None, store=None) -> list[str]:
-    """Tickers in the S&P 500 on ``date`` (point in time)."""
+def members_on(date, membership: pd.DataFrame | None = None, store=None,
+               original: bool = False) -> list[str]:
+    """Tickers in the S&P 500 on ``date`` (point in time), as store tickers.
+
+    ``original=True`` returns the membership file's own labels instead (ANTM instead of ELV)."""
     m = read_membership(store) if membership is None else membership
     d = pd.Timestamp(date)
     live = (m["start"] <= d) & (m["end"].isna() | (m["end"] > d))
-    return sorted(m.loc[live, "ticker"])
+    col = "orig" if original and "orig" in m.columns else "ticker"
+    return sorted(set(m.loc[live, col]))
 
 
 def read_rates(store=None) -> pd.Series:

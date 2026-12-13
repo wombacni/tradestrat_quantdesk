@@ -17,9 +17,11 @@ import io
 import json
 import logging
 import re
+from pathlib import Path
 from urllib.parse import quote
 
 import pandas as pd
+import yaml
 
 from .providers import normalise_ticker
 
@@ -30,13 +32,16 @@ SP500_RAW = "https://raw.githubusercontent.com/fja05680/sp500/master/{name}"
 SP500_FALLBACK_NAMES = ["S&P 500 Historical Components & Changes (Updated).csv",
                         "S&P 500 Historical Components & Changes.csv"]
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={id}"
-UA = {"User-Agent": "quantdesk-data/1.0"}
 
 
 def http_get(url: str, timeout: int = 60) -> str:
+    """GET with requests' default User-Agent. Do not set a custom one: FRED's edge silently
+    drops requests with an unknown agent (read timeout) and resets HTTP/2 streams for a faked
+    browser agent, while the default ``python-requests/x`` agent is served (checked Dec 2026).
+    GitHub, iShares and NASDAQ Trader accept it too."""
     import requests
 
-    r = requests.get(url, timeout=timeout, headers=UA)
+    r = requests.get(url, timeout=timeout)
     r.raise_for_status()
     return r.text
 
@@ -104,6 +109,82 @@ def parse_membership(text: str) -> pd.DataFrame:
     rows += [(t, s, pd.NaT) for t, s in open_.items()]
     out = pd.DataFrame(rows, columns=["ticker", "start", "end"])
     return out.sort_values(["ticker", "start"]).reset_index(drop=True)
+
+
+# ------------------------------------------------------------ ticker changes (resolution)
+TICKER_CHANGES_PATH = Path(__file__).resolve().parent.parent / "config" / "ticker_changes.yaml"
+
+
+def load_ticker_changes(path: str | Path | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Read ``config/ticker_changes.yaml`` -> (changes, symbol_reuse) frames.
+
+    ``changes``: ``old, new, start, end`` (``end`` exclusive, yaml keys ``from`` / ``to``);
+    ``symbol_reuse``: ``ticker, start, end``.
+    Missing file or section gives empty frames, so the raw membership is returned unchanged.
+    """
+    p = Path(path) if path else TICKER_CHANGES_PATH
+    cfg = yaml.safe_load(p.read_text()) if p.exists() else {}
+    cfg = cfg or {}
+
+    def frame(rows, cols):
+        df = pd.DataFrame(rows or [], columns=None)
+        for c in cols:
+            if c not in df.columns:
+                df[c] = pd.Series(dtype=object)
+        df = df[cols].rename(columns={"from": "start", "to": "end"})
+        for c in ("start", "end"):
+            df[c] = pd.to_datetime(df[c])
+        return df
+
+    return (frame(cfg.get("changes"), ["old", "new", "from", "to"]),
+            frame(cfg.get("symbol_reuse"), ["ticker", "from", "to"]))
+
+
+_FAR = pd.Timestamp("2200-01-01")        # stand-in for "still a member" while cutting
+
+
+def _cut(rows: pd.DataFrame, lo, hi) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Split membership rows into the part inside [lo, hi) and the parts outside it."""
+    end = rows["end"].astype("datetime64[ns]").fillna(_FAR)
+    inner_s, inner_e = rows["start"].clip(lower=lo), end.clip(upper=hi)
+    has = inner_s < inner_e
+    inner = rows[has].copy()
+    inner["start"], inner["end"] = inner_s[has], inner_e[has]
+    inner.loc[inner["end"] == _FAR, "end"] = pd.NaT
+    before = rows[rows["start"] < lo].copy()
+    before["end"] = [min(e, lo) if pd.notna(e) else lo for e in before["end"]]
+    after = rows[end > hi].copy()
+    after["start"] = after["start"].clip(lower=hi)
+    return inner, pd.concat([before, after])
+
+
+def apply_ticker_changes(m: pd.DataFrame, changes: pd.DataFrame | None = None,
+                         reuse: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Translate membership labels to the ticker Yahoo/the store serves.
+
+    Adds the column ``orig`` (label in the membership file; for display). A row is renamed only
+    for the part of its interval inside the change's ``[from, to)``; the rest keeps its label.
+    Rows of a reused symbol inside its ``symbol_reuse`` range are dropped (another company).
+    """
+    if changes is None or reuse is None:
+        c0, r0 = load_ticker_changes()
+        changes = c0 if changes is None else changes
+        reuse = r0 if reuse is None else reuse
+    m = m.copy()
+    m["orig"] = m["ticker"]
+    for r in reuse.itertuples(index=False):
+        sel = m["ticker"] == r.ticker
+        _, rest = _cut(m[sel], r.start, r.end)
+        m = pd.concat([m[~sel], rest])
+    for r in changes.itertuples(index=False):
+        sel = m["ticker"] == r.old
+        if not sel.any():
+            continue
+        inner, rest = _cut(m[sel], r.start, r.end)
+        inner["ticker"] = r.new
+        m = pd.concat([m[~sel], rest, inner])
+    cols = ["ticker", "start", "end", "orig"]
+    return m[cols].sort_values(["ticker", "start"]).reset_index(drop=True)
 
 
 def fetch_membership(get=http_get) -> tuple[pd.DataFrame, str]:

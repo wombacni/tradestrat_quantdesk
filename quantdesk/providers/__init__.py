@@ -25,6 +25,11 @@ INTRADAY_US = "intraday_us"
 INTRADAY_EU = "intraday_eu"
 
 
+class MissingCredentials(RuntimeError):
+    """A provider needs keys/login that are not configured. Callers skip the step (it is not
+    marked done, so a later run with credentials picks it up) instead of retrying."""
+
+
 @runtime_checkable
 class Provider(Protocol):
     name: str

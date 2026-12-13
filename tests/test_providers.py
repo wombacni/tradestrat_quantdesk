@@ -3,11 +3,11 @@ import pandas as pd
 import pytest
 
 from quantdesk import store
-from quantdesk.providers import get_provider, month_chunks, normalise_ticker
-from quantdesk.providers.alpaca import AlpacaProvider
+from quantdesk.providers import MissingCredentials, get_provider, month_chunks, normalise_ticker
+from quantdesk.providers.alpaca import AlpacaProvider, bars_to_frame
 from quantdesk.providers.bloomberg import bdh_to_canonical, bdh_to_wide, bdib_to_frame, to_bbg
 from quantdesk.providers.csvdir import CsvDirProvider, parse_mapping
-from quantdesk.providers.dukascopy import DukascopyProvider
+from quantdesk.providers.dukascopy import DukascopyProvider, candles_to_frame
 from quantdesk.providers.yahoo import YahooProvider, yahoo_to_canonical
 
 
@@ -106,7 +106,7 @@ class FakeAlpaca(AlpacaProvider):
         if timeframe == "1Min":
             idx = pd.date_range(start.tz_convert("UTC"), end.tz_convert("UTC"), freq="1min",
                                 inclusive="left")
-            idx = idx[(idx.dayofweek < 5)]
+            idx = idx[(idx.day_of_week < 5)]
             idx = idx[::7]                       # keep it light
             df = pd.DataFrame({"open": 1.0, "high": 1.0, "low": 1.0, "close": 1.0,
                                "volume": 10.0, "trade_count": 1.0, "vwap": 1.0},
@@ -161,6 +161,47 @@ def test_alpaca_requires_keys(monkeypatch):
     monkeypatch.delenv("ALPACA_SECRET_KEY", raising=False)
     with pytest.raises(RuntimeError, match="ALPACA_API_KEY"):
         AlpacaProvider()._client()
+    with pytest.raises(MissingCredentials):
+        AlpacaProvider().check_ready()
+    AlpacaProvider(api_key="k", secret_key="s").check_ready()
+
+
+@pytest.mark.parametrize("exc,calls", [
+    (MissingCredentials("no keys"), 1),
+    (RuntimeError('{"message": "forbidden."}'), 1),
+    (RuntimeError("subscription does not permit querying recent SIP data"), 1),
+    (TimeoutError("read timed out"), 3),           # transient: retried, then raised
+])
+def test_alpaca_retries_only_transient_errors(exc, calls):
+    sleeps = []
+
+    class Failing(AlpacaProvider):
+        n = 0
+
+        def _get_bars(self, *a):
+            Failing.n += 1
+            raise exc
+    p = Failing(api_key="k", secret_key="s", max_retries=2, sleep=sleeps.append)
+    with pytest.raises(type(exc)):
+        p._get_with_retry(["QQQ"], None, None, "1Min", "split")
+    assert Failing.n == calls and len(sleeps) == calls - 1
+
+
+def test_alpaca_bars_real_layout_premarket_dropped_by_store(tmp_path):
+    """BarSet.df as returned live: MultiIndex (symbol, timestamp UTC), extra trade_count/vwap,
+    extended hours from 04:00 to 20:00 New York time."""
+    ts = pd.date_range("2024-11-01 08:00", "2024-11-02 00:59", freq="1min", tz="UTC")
+    df = pd.DataFrame({"open": 486.0, "high": 486.5, "low": 485.5, "close": 486.2,
+                       "volume": 100.0, "trade_count": 3.0, "vwap": 486.1},
+                      index=pd.MultiIndex.from_product([["QQQ"], ts],
+                                                       names=["symbol", "timestamp"]))
+    out = bars_to_frame(df, "QQQ")
+    assert list(out.columns) == ["open", "high", "low", "close", "volume"]
+    store.write_intraday("QQQ", out, "US", tmp_path)
+    b = store.read_intraday_1min("QQQ", store=tmp_path)
+    assert len(b) == 390
+    assert b.index[0] == pd.Timestamp("2024-11-01 09:30") and \
+        b.index[-1] == pd.Timestamp("2024-11-01 15:59")
 
 
 # --------------------------------------------------------------------------- dukascopy
@@ -188,7 +229,7 @@ def test_dukascopy_instrument_tz_and_session(tmp_path):
     for d in ("2024-03-28", "2024-04-02"):      # either side of the EU DST switch
         g = b[b.index.normalize() == pd.Timestamp(d)]
         assert g.index[0].strftime("%H:%M") == "09:00" and g.index[-1].strftime("%H:%M") == "17:25"
-    assert b.index.dayofweek.max() < 5
+    assert b.index.day_of_week.max() < 5
     assert "CFD" in p.notes["intraday_eu"]
 
 
@@ -272,3 +313,19 @@ def test_bloomberg_gives_install_hint_when_unavailable():
         p._blp()
     except RuntimeError as exc:
         assert "pip install xbbg" in str(exc)
+
+
+def test_dukascopy_real_frame_layout():
+    """dukascopy_python.to_dataframe output as seen live: index 'timestamp' datetime64[us, UTC],
+    extra time_unit/interval columns, fractional volume, prices at index level."""
+    idx = pd.DatetimeIndex(["2024-10-25 06:59", "2024-10-25 07:00", "2024-10-28 08:00"],
+                           tz="UTC", name="timestamp").as_unit("us")
+    raw = pd.DataFrame({"open": [19410.6, 19401.6, 19525.7], "high": [19411.0, 19413.0, 19530.0],
+                        "low": [19400.0, 19399.0, 19520.0], "close": [19403.1, 19412.1, 19528.8],
+                        "volume": [0.0028, 0.0049, 0.0012], "time_unit": "TimeUnit.MINUTE",
+                        "interval": 1}, index=idx)
+    out = candles_to_frame(raw)
+    assert list(out.columns) == ["open", "high", "low", "close", "volume"]
+    local = out.tz_convert("Europe/Berlin").index.strftime("%Y-%m-%d %H:%M").tolist()
+    # summer time on 25 Oct (UTC+2), winter time on 28 Oct (UTC+1): both are the 09:00 open
+    assert local == ["2024-10-25 08:59", "2024-10-25 09:00", "2024-10-28 09:00"]

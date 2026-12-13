@@ -5,7 +5,8 @@ constant ``dukascopy_python.instruments.I_DEU_IDX_EUR`` = ``"DEU.IDX-EUR"``, map
 v1 feed name ``"DEU.IDX/EUR"``; the old ``INSTRUMENT_IDX_EUROPE_E_DAAX`` = ``"E_DAAX"`` code is
 only kept in ``dukascopy_python.compat``). It is a broker CFD quote that tracks the cash DAX,
 not the official Xetra index; the manifest records this. Candles are on the BID side, the
-``volume`` column is Dukascopy's tick volume as given (not exchange volume).
+``volume`` column is Dukascopy's own CFD volume figure as given (small fractions such as 0.003
+per minute; not exchange volume, not a tick count).
 
 Times come back as UTC; the store converts them to Europe/Berlin and keeps 09:00-17:30. Bars
 are requested month by month so an interrupted download resumes at the last stored month.
@@ -55,7 +56,7 @@ class DukascopyProvider:
         self.now = now or (lambda: pd.Timestamp.now(tz="UTC"))
         self.errors: dict[str, str] = {}
         self.notes = {INTRADAY_EU: f"Dukascopy DEU.IDX/EUR (Germany 40 CFD quote, {side} side, "
-                                   "tick volume), NOT the Xetra cash index"}
+                                   "Dukascopy CFD volume), NOT the Xetra cash index"}
 
     # ------------------------------------------------------------------ network (only here)
     def _fetch(self, instrument: str, start: pd.Timestamp, end: pd.Timestamp) -> pd.DataFrame:

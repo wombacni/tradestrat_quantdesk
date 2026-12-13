@@ -23,12 +23,14 @@ from collections.abc import Callable, Iterator
 
 import pandas as pd
 
-from . import DAILY, INTRADAY_US, month_chunks, normalise_ticker
+from . import DAILY, INTRADAY_US, MissingCredentials, month_chunks, normalise_ticker
 
 log = logging.getLogger(__name__)
 
 NY = "America/New_York"
 SIP_DELAY = pd.Timedelta(minutes=20)    # free plan: no SIP data for the last 15 minutes
+# errors that a retry cannot fix (bad keys, plan does not include the feed / range)
+NO_RETRY_MARKERS = ("forbidden", "unauthorized", "not authorized", "subscription", "401", "403")
 
 
 def bars_to_frame(df: pd.DataFrame, symbol: str) -> pd.DataFrame:
@@ -82,11 +84,16 @@ class AlpacaProvider:
                       DAILY: "Alpaca daily bars, adjustment=all; close_raw from adjustment=raw"}
         self._client_obj = None
 
+    def check_ready(self) -> None:
+        """Raise ``MissingCredentials`` before any request if the keys are not set."""
+        if not (self.api_key and self.secret_key):
+            raise MissingCredentials("ALPACA_API_KEY / ALPACA_SECRET_KEY are not set "
+                                     "(see docs/DATA.md)")
+
     # ------------------------------------------------------------------ network (only here)
     def _client(self):
         if self._client_obj is None:
-            if not (self.api_key and self.secret_key):
-                raise RuntimeError("set ALPACA_API_KEY and ALPACA_SECRET_KEY (see docs/DATA.md)")
+            self.check_ready()
             from alpaca.data.historical import StockHistoricalDataClient
 
             self._client_obj = StockHistoricalDataClient(self.api_key, self.secret_key)
@@ -111,8 +118,11 @@ class AlpacaProvider:
         for attempt in range(self.max_retries + 1):
             try:
                 return self._get_bars(*args)
+            except MissingCredentials:
+                raise
             except Exception as exc:
-                if attempt == self.max_retries or "forbidden" in str(exc).lower():
+                text = str(exc).lower()
+                if attempt == self.max_retries or any(m in text for m in NO_RETRY_MARKERS):
                     raise
                 wait = self.backoff * 2 ** attempt
                 log.warning("alpaca request failed (%s); retry in %.0fs", exc, wait)

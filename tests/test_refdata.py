@@ -56,11 +56,36 @@ def test_fred_parser_both_headers_and_missing(header):
     assert list(df["dtb3"]) == [5.20, 5.21]
 
 
+def test_http_get_keeps_the_default_user_agent(monkeypatch):
+    """FRED silently drops requests with a custom User-Agent; http_get must not set one."""
+    requests = pytest.importorskip("requests")
+    seen = {}
+
+    class Resp:
+        text = "observation_date,DTB3\n2024-11-01,4.44\n"
+
+        def raise_for_status(self):
+            pass
+
+    def fake_get(url, **kw):
+        seen.update(kw)
+        return Resp()
+    monkeypatch.setattr(requests, "get", fake_get)
+    assert refdata.fetch_rates("DTB3", refdata.http_get)["dtb3"].item() == 4.44
+    assert "User-Agent" not in (seen.get("headers") or {})
+    assert seen.get("timeout")
+
+
 # ---------------------------------------------------------------------------- universe
 def test_universe_parsers():
     ish = universe.parse_ishares((FIX / "ishares_iwv_sample.csv").read_text())
-    assert list(ish["ticker"]) == ["AAPL", "BRKB", "MSFT"]          # equity rows only
+    # equity rows only; escrow / unlisted placeholder ids and '-' (CVRs) dropped
+    assert list(ish["ticker"]) == ["AAPL", "BRKB", "HEI A", "MSFT"]
     assert ish.loc[ish["ticker"] == "AAPL", "sector"].item() == "Information Technology"
+    # the live file writes share classes with a space; merging normalises to Yahoo style
+    assert "HEI-A" in set(universe.merge_sources([ish])["ticker"])
+    with pytest.raises(ValueError, match="ishares_url"):            # old link: HTML page
+        universe.parse_ishares("<!DOCTYPE html>\n<html><head><title>iShares</title></head>")
     nq = universe.parse_nasdaqtrader((FIX / "nasdaqlisted_sample.txt").read_text(), "nasdaq")
     assert set(nq["ticker"]) == {"AAPL", "QQQ", "GOOGL"}             # no warrant, unit, test
     assert nq.loc[nq["ticker"] == "QQQ", "type"].item() == "etf"

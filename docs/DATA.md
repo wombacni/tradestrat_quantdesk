@@ -17,7 +17,7 @@ was chosen. Swapping the data vendor therefore means writing one provider adapte
 | Strategy | Data | Frequency |
 |---|---|---|
 | Pairs | adjusted closes for both legs | daily |
-| Trend pullback | adjusted closes for 60 US large caps | daily |
+| Momentum pullback | adjusted closes for 60 US large caps and SPY (Pages); on the local store point-in-time S&P 500 members with close, `close_raw` and volume | daily |
 | Opening (ORB) | 5-minute OHLC for QQQ and the DAX (built from 1-minute bars in the local store; Yahoo keeps only 60 days) | intraday |
 | All | benchmark (SPY), risk-free rate (`meta/rates.csv`) | daily |
 | Market page | adjusted close + volume for ~30 ETFs and VIX/VIX3M; 5-minute bars for sector ETFs | daily + intraday |
@@ -45,7 +45,12 @@ split-adjusted; `close_raw` is the unadjusted close, for "price > $5" and dollar
 
 **Intraday bars.** 1-minute, naive **exchange-local** timestamps (US: America/New_York, DAX:
 Europe/Berlin), each bar labelled by its **start** time, regular session only (US 09:30-16:00,
-DAX 09:00-17:30). `store.read_intraday(symbol, interval="5min")` aggregates inside each session
+DAX 09:00-17:30). Trading calendars (`store.us_early_closes`, `store.xetra_holidays`): on NYSE
+13:00 early-close days (3 July and 24 December when Monday-Thursday, the day after Thanksgiving)
+the bars after 13:00 are extended-hours trades and are dropped; the DAX CFD is quoted on Xetra
+holidays too (24-26 and 31 December, Easter Monday, 1 May, ...), so those days are dropped. Both rules were checked against the live data (Alpaca SIP bar counts
+2024-2026, Yahoo `^GDAXI` trading days 2013-2026). The filter runs on write and on read, so
+files written before the rule existed are cleaned as well. `store.read_intraday(symbol, interval="5min")` aggregates inside each session
 (bins anchored at the open, first/max/min/last/sum) and returns exactly the layout the opening
 strategies already use.
 
@@ -61,7 +66,8 @@ new rows reveals the new factor and older stored rows are rescaled to match.
 
 **Reader API** (`quantdesk/store.py`): `read_daily(tickers, start, fields) -> {field: wide df}`,
 `read_intraday(symbol, start, end, interval)`, `read_universe()`, `read_membership()`,
-`members_on(date)`, `read_rates()`, `list_daily()`, `coverage()`, `read_manifest()`.
+`members_on(date, original=False)`, `read_rates()`, `list_daily()`, `coverage()`,
+`read_manifest()`. `read_membership()` resolves renamed tickers (see Known data biases).
 
 ## Providers (`quantdesk/providers/`)
 
@@ -72,18 +78,24 @@ Network calls sit in one or two small methods per provider; everything else is u
 | Provider | Supports | Notes |
 |---|---|---|
 | `yahoo` (yfinance) | daily | `auto_adjust=False, actions=True`; adjusted OHLC = OHLC x Adj Close / Close (yfinance's own auto-adjust arithmetic), `close_raw` rebuilt from split ratios. Batches of 100, exponential backoff on rate limits, polite pause between batches, `BRK.B` -> `BRK-B`. |
-| `alpaca` (alpaca-py) | 1-minute US, daily | Keys from `ALPACA_API_KEY` / `ALPACA_SECRET_KEY`. `feed=sip`, intraday `adjustment="split"` (dividends not adjusted: the ORB is flat overnight), end capped at now - 20 min (free plan has no SIP data for the last 15 min), month-by-month. Daily: `adjustment="all"` + a `raw` request for `close_raw`. History starts 2016. |
-| `dukascopy` (dukascopy-python) | 1-minute DAX | Instrument `DEU.IDX/EUR` (Germany 40 **CFD**, bid side, tick volume), UTC -> Berlin, month-by-month, stored as `^GDAXI`. The manifest notes that it is a CFD quote, not the Xetra cash index. |
+| `alpaca` (alpaca-py) | 1-minute US, daily | Keys from `ALPACA_API_KEY` / `ALPACA_SECRET_KEY`; without keys the step is skipped at once with a warning (listed in `meta/failures.csv` as `skipped: ...`, not marked done), the rest of `all` continues and a later run with keys fetches the full range. Auth / plan errors (401, 403, "forbidden", "subscription") are not retried. `feed=sip`, intraday `adjustment="split"` (dividends not adjusted: the ORB is flat overnight), end capped at now - 20 min (free plan has no SIP data for the last 15 min), month-by-month. Daily: `adjustment="all"` + a `raw` request for `close_raw`. History starts 2016. |
+| `dukascopy` (dukascopy-python) | 1-minute DAX | Instrument `DEU.IDX/EUR` (Germany 40 **CFD**, bid side, Dukascopy's own fractional volume figure, not exchange volume), UTC -> Berlin, month-by-month, stored as `^GDAXI`. The manifest notes that it is a CFD quote, not the Xetra cash index. |
 | `csvdir` | daily, intraday | Import a folder of CSV/TXT/Parquet/XLSX (one file per ticker, or a long file with a ticker column). Column mapping, time zone, "already adjusted" vs `adj_close` options. Route for Stooq packs, FirstRate, Norgate/EODHD and Bloomberg exports. |
 | `bloomberg` (xbbg/blpapi) | daily, intraday | **Untested (no terminal available).** BDH `PX_OPEN/HIGH/LOW/LAST/VOLUME` with split + normal + abnormal cash adjustment, unadjusted `PX_LAST` for `close_raw`; BDIB 1-minute bars (Bloomberg keeps only ~140 days). `AAPL` -> `AAPL US Equity`, `^GDAXI` -> `DAX Index`, overridable with a mapping CSV. |
 
 Reference data (`quantdesk/refdata.py`, `quantdesk/universe.py`):
 
-- **Universe** = iShares Russell 3000 (IWV) holdings (with sectors) + NASDAQ Trader symbol
+- **Universe** = iShares Russell 3000 (IWV) holdings (with sectors; `latest-holdings.csv`, the
+  old `.ajax?fileType=csv` link now returns the HTML product page) + NASDAQ Trader symbol
   directory (all listed common stocks; test issues, warrants, units, rights, preferreds dropped;
   ETFs only from the curated list unless `universe.include_listed_etfs`) + every ticker ever in
   the S&P 500 + the curated ETF/index/extra lists in `config/data.yaml` + an optional user CSV.
-  Each source fails soft. Expect roughly 6,000-8,000 tickers (estimate).
+  Each source fails soft. Measured 13 Dec 2026: 6,589 tickers (6,419 stocks, 158 ETFs,
+  12 indices); iShares 2,587 equities, NASDAQ Trader 3,421 + 2,478 stocks, 1,209 tickers ever
+  in the S&P 500 (499 of them only there, mostly delisted: they fail on Yahoo, about 10 % of
+  all tickers). The config lists add the futures and indices of the market page's world board.
+- **HTTP**: reference files are fetched with requests' default User-Agent. FRED drops requests
+  with a custom agent (read timeout) and resets them for a faked browser agent.
 - **S&P 500 membership** from [fja05680/sp500](https://github.com/fja05680/sp500) ("S&P 500
   Historical Components & Changes" CSV, file found through the GitHub contents API), stored as
   intervals.
@@ -112,7 +124,8 @@ Reference data (`quantdesk/refdata.py`, `quantdesk/universe.py`):
    python scripts/fetch_data.py status
    ```
    The full run later back-fills the earlier history of these series automatically
-   (`meta/requested_starts.json` remembers what was asked for).
+   (`meta/requested_starts.json` remembers what was asked for). Without Alpaca keys the US
+   1-minute step is skipped with a warning and everything else runs.
 5. **Full run.** Keep the Mac awake; safe to interrupt (Ctrl-C) and re-run, it continues where
    it stopped and skips what is up to date:
    ```bash
@@ -144,18 +157,20 @@ Optional: `intraday.stocks.enabled: true` in `config/data.yaml` (or `fetch_data.
 --region stocks`) pulls 1-minute bars for the 200 most liquid stocks (median dollar volume from
 the daily store) for a stocks-in-play ORB study. Off by default because of its size.
 
-### Expected duration and size (estimates, not measured)
+### Expected duration and size
 
-These are rough estimates from request counts and typical file sizes; nothing was downloaded
-in the environment where this code was written.
+Extrapolated from runs on a Mac on 13 Dec 2026 (smoke test, one 100-ticker Yahoo batch from 2000,
+QQQ 1-minute 2016-2026, DAX 1-minute Nov 2024-Dec 2026). Yahoo rate limits were not hit in
+those runs; if they are, each retry waits 30 s, 60 s, ... up to 8 min.
 
-| Step | Time (estimate) | Disk (estimate) |
+| Step | Time | Disk |
 |---|---|---|
-| meta + universe | < 1 min | < 5 MB |
-| daily, ~7,000 tickers from 2000 via Yahoo | 1-3 h (longer if Yahoo rate-limits) | 0.3-0.8 GB |
-| intraday QQQ + SPY, 1-min from 2016 via Alpaca | 10-30 min | 30-60 MB |
-| intraday DAX CFD, 1-min from 2013-10 via Dukascopy | 0.5-2 h | 30-60 MB |
-| optional: 200 stocks, 1-min from 2018 | 5-15 h | 3-6 GB |
+| meta + universe | ~20 s | ~1 MB |
+| daily, ~6,600 tickers from 2000 via Yahoo (67 batches of 100, ~6 s each + 2 s pause) | ~10 min without rate limits; 30-60 min with some | ~0.7 GB (~115 KB per ticker) |
+| intraday QQQ + SPY, 1-min from 2016 via Alpaca (~1.1 s per month per symbol) | ~5 min | ~50 MB (24 MB per symbol) |
+| intraday DAX CFD, 1-min from 2013-10 via Dukascopy (~4 s per month) | ~10-12 min | ~40 MB |
+| quality + status | ~1-2 min (estimate) | - |
+| optional: 200 stocks, 1-min from 2018 | ~7 h (200 x 108 months at the QQQ rate) | ~4 GB |
 | bundle (`pack`) | a few minutes | about the size of the store |
 
 ## Swapping in Bloomberg or a paid survivorship-free vendor
@@ -194,10 +209,42 @@ than 250 rows. Thresholds are in `config/data.yaml`.
   every past S&P 500 member, but Yahoo has no history for most delisted names, so they fail
   and stay out. Backtests on "today's" universe overstate returns. Use `members_on(date)` for
   point-in-time S&P 500 universes, and a survivorship-free vendor for serious stock selection.
+  Share of point-in-time members with a price on the day (monthly samples, 13 Dec 2026), raw
+  membership file -> with the ticker-change map below: 2000 47 % -> 49 %, 2001-07 53 % -> 56 %,
+  2008-09 62 % -> 65 %, 2010-19 74 % -> 78 %, 2020-26 93 % -> 94 %
+  (`history/snapshots/local-2026-12/_data/coverage.csv`, per year as well).
+- **Ticker changes (fixed for 31 companies).** The membership file labels a company with the
+  ticker it had when it left the index (`ANTM`, `BLL`, `FB`, `BK`), Yahoo serves the whole history
+  under the current one (`ELV`, `BALL`, `META`, `BNY`). `config/ticker_changes.yaml` maps old ->
+  current symbol with the date range in which it applies and a source per entry (31 renames and
+  re-tickers: same company continuing, never an acquired company to its acquirer).
+  `store.read_membership()` applies it, so `members_on(date)` returns store tickers;
+  `members_on(date, original=True)` and the `orig` column keep the file's label for display,
+  `read_membership(raw=True)` returns the file untouched. A map entry changes only the part of a
+  membership interval inside its date range. It recovered 31 labels, a net 24 more member-intervals
+  with prices (660 -> 684 of 1,262 in the file); the `symbol_reuse` section also drops six
+  intervals (net 1,261 after resolving) whose symbol today belongs to an unrelated company.
+- **What remains missing** (563 of the file's 1,209 tickers, 443 with membership after 2000): almost
+  all acquired, merged away, bankrupt or taken private, which Yahoo no longer serves and which
+  are not renames (Wyeth, Merrill Lynch, Bear Stearns, Lehman, Wachovia, Time Warner, Monsanto,
+  Aetna, Express Scripts, Celgene, Anadarko, Raytheon, Xilinx, Activision, Twitter, Hess,
+  Marathon Oil, Walgreens, Juniper ...). Re-fetching all 449 failed tickers on 13 Dec 2026 wrote
+  nothing, so the failures are not transient; the 'live' ones are acquired companies (Hanesbrands
+  by Gildan 2025-12-01, Sealed Air by CD&R 2026-04-09, Coterra by Devon 2026-05-07, Organon by Sun
+  Pharma 2026-12-11) or renames (`BK` -> `BNY` on 2026-05-21, `MMC` -> `MRSH` on 2026-01-14,
+  `FI` -> `FISV`). Known renames whose new ticker Yahoo no longer serves (COG -> CTRA, Discovery
+  -> WBD, Ceridian -> DAY, ViacomCBS -> PARA) are listed under `unresolved:` in the map file.
 - **Ticker reuse.** Membership is by ticker symbol. A symbol that was reused (e.g. `AAL` in 1996
-  was not American Airlines) maps to today's company on Yahoo.
-- **DAX is a CFD.** Dukascopy's Germany 40 is a broker CFD quote (bid side, tick volume, quoted
+  was not American Airlines, `TT` 2002-08 was Trane Inc, `IR` after 2020 is Gardner Denver) maps to
+  today's company on Yahoo. The map cuts such labels at the rename date (`IR` -> `TT` only until
+  2020-03-02) and drops a few documented reuses (`symbol_reuse`), but reuse in general is not
+  detected: a ticker whose store series starts long after the membership interval began may
+  still hold another company's prices (e.g. `FOXA`, `CNC`); the six cases checked are in the file.
+- **DAX is a CFD.** Dukascopy's Germany 40 is a broker CFD quote (bid side, CFD volume, quoted
   around the clock), close to but not identical with the Xetra cash index; no real volume.
+- **US intraday volume excludes the closing auction.** The 16:00 bar (closing cross) is outside
+  the stored session, so the summed 1-minute volume is ~80-87 % of the consolidated daily
+  volume (QQQ, SPY, Nov 2024-Dec 2026). The 09:30 bar's open equals the official open.
 - **Alpaca intraday starts in 2016**, so the US ORB history is ~10 years; it is split- but not
   dividend-adjusted (fine for intraday-only strategies).
 - **Adjusted-close artefacts.** Dividend adjustment rewrites past prices. Fine for returns, wrong

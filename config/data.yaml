@@ -36,7 +36,9 @@ quality:
 universe:
   sources: [ishares, nasdaqtrader, sp500, config]   # merged in this order
   include_listed_etfs: false   # true = every ETF on NASDAQ Trader (~4,000); false = list below
-  ishares_url: "https://www.ishares.com/us/products/239714/ishares-russell-3000-etf/1467271812596.ajax?fileType=csv&fileName=IWV_holdings&dataType=fund"
+  # the old ".ajax?fileType=csv&fileName=IWV_holdings&dataType=fund" link now returns the HTML
+  # product page (Dec 2026); the product page links to this file instead
+  ishares_url: "https://www.ishares.com/us/products/239714/ishares-russell-3000-etf/latest-holdings.csv"
   nasdaqlisted_url: "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt"
   otherlisted_url: "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt"
   aliases:                     # iShares share classes without separator
@@ -71,6 +73,8 @@ etfs:
   - IWV
   - IWF
   - IWD
+  - IVE
+  - IVW
   - IWN
   - IWO
   - MDY
@@ -236,6 +240,14 @@ indices:
   - "^STOXX50E"
   - "^TNX"
   - "^IRX"
+  # world board of the market page (config/market.yaml), so it also works with --source local
+  - "^FTSE"
+  - "^N225"
+  - "^TYX"
+  - "GC=F"
+  - "SI=F"
+  - "BZ=F"
+  - "CL=F"
 
 # Share-class twins and other tickers the free universe sources may miss.
 extra_tickers:

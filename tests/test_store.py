@@ -180,3 +180,46 @@ def test_meta_readers_and_manifest(tmp_path):
     assert man["datasets"]["daily"]["end"] == "2024-01-05"
     s = store.manifest_summary(tmp_path)
     assert s["datasets"]["daily"]["tickers"] == 3
+
+
+def test_us_early_closes_match_alpaca_half_days():
+    got = {str(d.date()) for d in store.us_early_closes(range(2020, 2027))}
+    assert got == {"2020-11-27", "2020-12-24", "2021-11-26", "2022-11-25", "2023-07-03",
+                   "2023-11-24", "2024-07-03", "2024-11-29", "2024-12-24", "2025-07-03",
+                   "2025-11-28", "2025-12-24", "2026-11-27", "2026-12-24"}
+
+
+def test_xetra_holidays_match_cash_index_gaps():
+    # weekdays without a Yahoo ^GDAXI bar (checked live, Dec 2026)
+    gaps = {"2016-01-01", "2016-03-25", "2016-03-28", "2016-05-16", "2016-10-03", "2016-12-26",
+            "2017-04-14", "2017-04-17", "2017-05-01", "2017-06-05", "2017-10-03", "2017-10-31",
+            "2017-12-25", "2017-12-26", "2024-01-01", "2024-03-29", "2024-04-01", "2024-05-01",
+            "2024-12-24", "2024-12-25", "2024-12-26", "2024-12-31", "2025-01-01",
+            "2025-04-18", "2025-04-21", "2025-05-01", "2025-12-24", "2025-12-25", "2025-12-26",
+            "2025-12-31"}
+    got = {str(d.date()) for d in store.xetra_holidays([2016, 2017, 2024, 2025])}
+    assert got == gaps
+    assert pd.Timestamp("2023-05-29") not in store.xetra_holidays([2023])   # Whit Monday open
+
+
+def test_session_filter_drops_half_day_after_hours_and_xetra_holidays(tmp_path):
+    us = pd.date_range("2024-11-29 09:30", "2024-11-29 15:59", freq="1min")  # 13:00 close
+    df = pd.DataFrame({"open": 1.0, "high": 1.0, "low": 1.0, "close": 1.0, "volume": 1.0},
+                      index=us)
+    out = store.session_filter(df, "US")
+    assert len(out) == 210 and out.index[-1] == pd.Timestamp("2024-11-29 12:59")
+    eu = pd.date_range("2024-12-23 09:00", "2024-12-27 17:29", freq="1min")
+    df = pd.DataFrame({"open": 1.0, "high": 1.0, "low": 1.0, "close": 1.0, "volume": 1.0},
+                      index=eu)
+    days = sorted({str(d.date()) for d in store.session_filter(df, "EU").index})
+    assert days == ["2024-12-23", "2024-12-27"]                 # 24/25/26 Dec: no Xetra
+    # bars stored before the calendar fix are cleaned on the next write and hidden on read
+    store._atomic_write_parquet(df.astype("float32"), store.intraday_dir("^GDAXI", tmp_path)
+                                / "2024.parquet")
+    store.update_manifest("intraday/^GDAXI", {"market": "EU"}, tmp_path)
+    assert {str(d.date()) for d in store.read_intraday_1min("^GDAXI", store=tmp_path).index} \
+        == {"2024-12-23", "2024-12-27"}
+    store.write_intraday("^GDAXI", df.iloc[:5], "EU", tmp_path)
+    raw = pd.read_parquet(store.intraday_dir("^GDAXI", tmp_path) / "2024.parquet")
+    assert not pd.DatetimeIndex(raw.index).normalize().isin(
+        [pd.Timestamp("2024-12-24"), pd.Timestamp("2024-12-26")]).any()

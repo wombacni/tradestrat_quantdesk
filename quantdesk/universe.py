@@ -45,7 +45,9 @@ def parse_ishares(text: str) -> pd.DataFrame:
     try:
         h = next(i for i, ln in enumerate(lines) if ln.strip().strip('"').startswith("Ticker"))
     except StopIteration:
-        raise ValueError("no 'Ticker' header in iShares file") from None
+        hint = " (got an HTML page: check universe.ishares_url in config/data.yaml)" \
+            if text.lstrip().lower().startswith(("<!doctype", "<html")) else ""
+        raise ValueError(f"no 'Ticker' header in iShares file{hint}") from None
     body = []
     for ln in lines[h:]:
         if not ln.strip() or ln.strip().startswith("\xa0"):
@@ -55,7 +57,9 @@ def parse_ishares(text: str) -> pd.DataFrame:
     df.columns = [c.strip() for c in df.columns]
     if "Asset Class" in df.columns:
         df = df[df["Asset Class"].str.strip() == "Equity"]
-    df = df[df["Ticker"].str.strip().ne("") & df["Ticker"].ne("-")]
+    # real tickers, incl. share classes written with a space ("BRK B"); drops placeholder ids
+    # for untradeable lines such as "P5N994" or "2200964D"
+    df = df[df["Ticker"].str.strip().str.fullmatch(r"[A-Z]{1,6}(?:[ ./-][A-Z]{1,2})?")]
     return pd.DataFrame({
         "ticker": df["Ticker"].str.strip(), "name": df.get("Name", "").str.strip(),
         "sector": df.get("Sector", pd.Series("", index=df.index)).str.strip(),

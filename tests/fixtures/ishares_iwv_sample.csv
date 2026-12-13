@@ -12,6 +12,10 @@ Ticker,Name,Sector,Asset Class,Market Value,Weight (%),Notional Value,Quantity,P
 "BRKB","BERKSHIRE HATHAWAY INC CLASS B","Financials","Equity","500.00","1.50","500.00","1.00","500.00","United States","New York Stock Exchange Inc.","USD","1.00","USD","-"
 "XTSLA","BLK CSH FND TREASURY SL AGENCY","Cash and/or Derivatives","Money Market","10.00","0.10","10.00","10.00","1.00","United States","-","USD","1.00","USD","-"
 "ESZ6","S&P500 EMINI DEC 26","Cash and/or Derivatives","Futures","0.00","0.05","200.00","1.00","6000.00","United States","Chicago Mercantile Exchange","USD","1.00","USD","-"
+"HEI A","HEICO CLASS A","Industrials","Equity","5.00","0.03","5.00","2.00","264.76","United States","NYSE","USD","1.00","USD","-"
+"P5N994","Petrocorp Inc Escrow","Energy","Equity","0.01","0.00","0.01","1,248.00","0.00","United States","Non-Nms Quotation Service (Nnqs)","USD","1.00","USD","-"
+"2200964D","OMNIAB INC $15.00 VESTING Prvt","Health Care","Equity","0.02","0.00","0.02","1,502.00","0.00","United States","NO MARKET (E.G. UNLISTED)","USD","1.00","USD","-"
+"-","ARCELLX INC CVR","Health Care","Equity","747.95","0.00","747.95","10,685.00","0.07","United States","NO MARKET (E.G. UNLISTED)","USD","1.00","USD","-"
 "MSFT","MICROSOFT CORP","Information Technology","Equity","900.00","5.50","900.00","2.00","450.00","United States","NASDAQ","USD","1.00","USD","-"
  
 "The content contained herein is owned or licensed by BlackRock and/or its third-party information providers and is protected by applicable copyrights, trademarks, service marks, and/or other intellectual property rights."

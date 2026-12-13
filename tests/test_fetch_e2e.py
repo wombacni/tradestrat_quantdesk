@@ -275,3 +275,56 @@ def test_intraday_resume_and_backfill(tmp_path):
                               (last.strftime("%Y-%m-%d"), None)]
     fetch.cmd_intraday(cfg, ["us"], tmp_path, lambda name, **kw: rec)
     assert rec.ranges[-1] == (last.strftime("%Y-%m-%d"), None) and len(rec.ranges) == 4
+
+
+def test_intraday_without_credentials_is_skipped_not_marked_done(tmp_path, monkeypatch):
+    """No Alpaca keys: the US region is skipped at once (no retries), other regions run, the
+    skip is listed in failures.csv, and a later run with keys fetches the full range."""
+    from quantdesk.providers.alpaca import AlpacaProvider
+
+    monkeypatch.delenv("ALPACA_API_KEY", raising=False)
+    monkeypatch.delenv("ALPACA_SECRET_KEY", raising=False)
+    sleeps = []
+    eu = FakeProvider(sessions=3)
+
+    def factory(name, **kw):
+        if name == "alpaca":
+            return AlpacaProvider(sleep=sleeps.append, **kw)
+        return eu
+    cfg = {"intraday": {"us": {"provider": "alpaca", "feed": "sip", "start": "2024-11-01",
+                               "symbols": ["QQQ", "SPY"]},
+                        "eu": {"provider": "dukascopy", "start": "2024-11-01",
+                               "symbols": ["^GDAXI"]}}}
+    res = fetch.cmd_intraday(cfg, ["us", "eu"], tmp_path, factory)
+    assert sleeps == [] and "QQQ" not in res and res["^GDAXI"] > 0
+    assert store.list_intraday(tmp_path) == ["^GDAXI"]
+    fails = pd.read_csv(tmp_path / "meta" / "failures.csv")
+    skipped = fails[fails["reason"].str.startswith("skipped")]
+    assert set(skipped["ticker"]) == {"QQQ", "SPY"}
+    assert set(fetch.load_starts(tmp_path)) == {"intraday/^GDAXI"}
+
+    class Keyed(FakeProvider):                 # keys present now
+        def __init__(self):
+            super().__init__(sessions=3)
+            self.ranges = []
+
+        def check_ready(self):
+            pass
+
+        def intraday(self, symbol, start, end, market):
+            self.ranges.append((symbol, start, end))
+            yield from super().intraday(symbol, start, end, market)
+    us = Keyed()
+    fetch.cmd_intraday(cfg, ["us"], tmp_path, lambda name, **kw: us)
+    assert us.ranges == [("QQQ", "2024-11-01", None), ("SPY", "2024-11-01", None)]
+    fails = pd.read_csv(tmp_path / "meta" / "failures.csv")
+    assert not fails["ticker"].isin(["QQQ", "SPY"]).any()      # cleared by the success
+
+
+def test_daily_without_credentials_is_skipped(tmp_path, monkeypatch):
+    from quantdesk.providers.alpaca import AlpacaProvider
+
+    monkeypatch.delenv("ALPACA_API_KEY", raising=False)
+    monkeypatch.delenv("ALPACA_SECRET_KEY", raising=False)
+    res = fetch.cmd_daily({}, ["AAPL"], tmp_path, provider=AlpacaProvider())
+    assert res["missing_credentials"] and res["ok"] == [] and store.list_daily(tmp_path) == []

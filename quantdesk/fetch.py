@@ -23,7 +23,14 @@ import pandas as pd
 import yaml
 
 from . import bundle, quality, refdata, store
-from .providers import DAILY, INTRADAY_EU, INTRADAY_US, get_provider, normalise_ticker
+from .providers import (
+    DAILY,
+    INTRADAY_EU,
+    INTRADAY_US,
+    MissingCredentials,
+    get_provider,
+    normalise_ticker,
+)
 from .universe import build_universe, from_user_file
 
 log = logging.getLogger("quantdesk.fetch")
@@ -179,6 +186,11 @@ def cmd_daily(cfg: dict, tickers: list[str], store_root=None, provider=None,
                                     pause=dcfg.get("pause_seconds", 2.0))
     if DAILY not in prov.supports:
         raise ValueError(f"provider {prov.name} has no daily data")
+    try:
+        _check_ready(prov)
+    except MissingCredentials as exc:
+        log.warning("daily via %s SKIPPED: %s", prov.name, exc)
+        return {"ok": [], "failed": [], "skipped": len(tickers), "missing_credentials": True}
     start = start or dcfg.get("start", "2000-01-01")
     today = (today or pd.Timestamp.today()).normalize()
     fresh_cutoff = today - pd.offsets.BDay(1)
@@ -238,6 +250,13 @@ def cmd_daily(cfg: dict, tickers: list[str], store_root=None, provider=None,
     return {"ok": sorted(ok), "failed": failed, "skipped": skipped}
 
 
+def _check_ready(prov) -> None:
+    """Providers that need credentials expose ``check_ready()`` (raises MissingCredentials)."""
+    check = getattr(prov, "check_ready", None)
+    if callable(check):
+        check()
+
+
 def _first_daily(ticker: str, store_root=None) -> pd.Timestamp | None:
     path = store.daily_path(ticker, store_root)
     if not path.exists():
@@ -280,6 +299,16 @@ def cmd_intraday(cfg: dict, regions: list[str], store_root=None,
             continue
         syms = symbols or (top_liquid(rcfg.get("top_n", 200), store_root) if region == "stocks"
                            else rcfg.get("symbols", []))
+        try:
+            _check_ready(prov)
+        except MissingCredentials as exc:
+            # skip, do not mark done: a later run with credentials fetches the full range
+            log.warning("intraday %s SKIPPED (%s): %s. The other steps continue; re-run "
+                        "`fetch_data.py intraday --region %s` once the keys are set.",
+                        region, ", ".join(syms[:limit] if limit else syms), exc, region)
+            fails += [_fail("intraday", s, prov.name, f"skipped: {exc}")
+                      for s in (syms[:limit] if limit else syms)]
+            continue
         if region == "stocks":
             log.warning("stocks intraday: %d symbols of 1-minute bars; expect many hours and "
                         "several GB (estimate 3-6 GB for 200 symbols)", len(syms))
