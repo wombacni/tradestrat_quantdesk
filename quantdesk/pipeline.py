@@ -23,6 +23,7 @@ from . import market as mkt
 from . import metrics, research, world
 from .backtest import run_backtest
 from .data import load_intraday, load_intraday_store, load_ohlcv, load_prices
+from .store import manifest_summary
 from .strategies import REGISTRY
 
 log = logging.getLogger("quantdesk")
@@ -97,6 +98,8 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
     prices = prices.ffill(limit=5)
 
     bench_ret = prices[bt["benchmark"]].pct_change(fill_method=None).fillna(0.0)
+    # local store: record which provider / coverage produced these numbers
+    store_info = manifest_summary() if source == "local" else None
     out = Path(out_dir)
     (out / "strategies").mkdir(parents=True, exist_ok=True)
     now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -172,6 +175,7 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
             "added": str(s["added"]) if s.get("added") else None,
             "params": s["params"], "config_hash": config_hash(s),
             "generated_at": now, "git_sha": sha, "data_source": source,
+            **({"data_store": _store_for(store_info, s, intraday)} if store_info else {}),
             "benchmark": bt["benchmark"],
             "cost_bps": s["params"].get("cost_bps", bt["cost_bps"]) if intraday else bt["cost_bps"],
             "metrics": stats, "benchmark_metrics": bench_stats,
@@ -205,6 +209,7 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
     manifest = {
         "generated_at": now, "git_sha": sha, "data_source": source,
         "synthetic": source == "synthetic",
+        **({"data_store": store_info} if store_info else {}),
         "benchmark": bt["benchmark"], "cost_bps": bt["cost_bps"],
         "data_end": prices.index[-1].strftime("%Y-%m-%d"),
         "strategies": summaries,
@@ -225,6 +230,14 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
         record_history(history_file, prices.index[-1], summaries, sha)
     write_history_json(history_file or "history/metrics.csv", out / "history.json")
     return manifest
+
+
+def _store_for(info: dict, s: dict, intraday: bool) -> dict:
+    """The part of the store summary a strategy used (its intraday symbol or the daily set)."""
+    ds = info.get("datasets", {})
+    key = f"intraday/{s['params']['ticker']}" if intraday else "daily"
+    return {"root": info.get("root"), "updated_at": info.get("updated_at"),
+            "dataset": key, **ds.get(key, {})}
 
 
 # ------------------------------------------------------------------------ market
@@ -258,8 +271,12 @@ def build_market_data(config_path: str, out_dir: str, source: str) -> dict:
     for items in wcfg.values():
         for k, m in items.items():
             if "yield" in m:
-                yields[k] = ((world.synthetic_yield(k, start), "synthetic") if source == "synthetic"
-                             else world.load_yield(m["yield"], start))
+                if source == "synthetic":
+                    yields[k] = (world.synthetic_yield(k, start), "synthetic")
+                elif source == "local":      # yields are not part of the local store
+                    yields[k] = (pd.Series(dtype=float), None)
+                else:
+                    yields[k] = world.load_yield(m["yield"], start)
     board, wrows, wcharts = world.build_world(cfg, wclose, yields, cfg["volatility"])
     payload["world"] = board
     payload["assets"] = [*wrows.values(), *payload["assets"]]
@@ -268,6 +285,7 @@ def build_market_data(config_path: str, out_dir: str, source: str) -> dict:
     charts.update(wcharts)
     payload["generated_at"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     payload["synthetic"] = source == "synthetic"
+    payload["data_source"] = source
     out = Path(out_dir)
     (out / "market").mkdir(parents=True, exist_ok=True)
     for sp in payload["spreads"]:
@@ -308,7 +326,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="config/strategies.yaml")
     ap.add_argument("--out", default="site/data")
-    ap.add_argument("--source", default="yahoo", choices=["yahoo", "synthetic"])
+    ap.add_argument("--source", default="yahoo", choices=["yahoo", "synthetic", "local"],
+                    help="local = the Parquet store from scripts/fetch_data.py "
+                         "($QUANTDESK_STORE or data/store)")
     ap.add_argument("--market-config", default="config/market.yaml")
     ap.add_argument("--skip-market", action="store_true")
     ap.add_argument("--skip-strategies", action="store_true",
