@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Temporary: check that every world-board source answers from GitHub Actions."""
 import yaml
 

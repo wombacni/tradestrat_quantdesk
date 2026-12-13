@@ -55,3 +55,11 @@ def test_build_world_synthetic(cfg):
 def test_missing_yield_is_flagged(cfg):
     board, _, _ = world.build_world(cfg, pd.DataFrame(), {}, cfg["volatility"])
     assert all(i["missing"] for c in board for i in c["items"])
+
+
+def test_parse_treasury():
+    text = 'Date,"1 Mo","2 Yr","10 Yr"\n12/11/2026,4.1,3.95,4.20\n12/10/2026,4.1,3.90,N/A\n'
+    s = world.parse_treasury(text, "2 Yr")
+    assert s.index[-1] == pd.Timestamp("2026-12-11") and s.iloc[-1] == 3.95
+    assert len(world.parse_treasury(text, "10 Yr")) == 1
+    assert world.parse_treasury(text, "7 Yr").empty

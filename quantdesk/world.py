@@ -8,7 +8,8 @@ standard deviation of daily yield changes, also in basis points. Each yield list
 order; the first that returns data wins:
 
 - ``yahoo:<symbol>``     CBOE yield indices (^TNX, ^TYX), live during US hours
-- ``fred:<series>``      US Treasury constant-maturity yields from FRED (no key, ~1 day lag)
+- ``treasury:<column>``  US Treasury daily par yield curve CSV, e.g. ``treasury:2 Yr`` (~1 day lag)
+- ``fred:<series>``      the same yields via FRED (no key; times out from some cloud runners)
 - ``bundesbank:<key>``   daily term structure of listed German Federal securities (~1 day lag)
 """
 
@@ -25,6 +26,9 @@ from . import market as mkt
 log = logging.getLogger(__name__)
 
 FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={id}"
+TSY_URL = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+           "daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve"
+           "&field_tdr_date_value={year}&page&_format=csv")
 BBK_URL = "https://api.statistiken.bundesbank.de/rest/data/BBSIS/{key}?format=csv&lang=en"
 UA = {"User-Agent": "quantdesk/0.5 (market dashboard)"}
 
@@ -33,7 +37,7 @@ UA = {"User-Agent": "quantdesk/0.5 (market dashboard)"}
 def _get(url: str) -> str:
     import requests
 
-    r = requests.get(url, timeout=30, headers=UA)
+    r = requests.get(url, timeout=20, headers=UA)
     r.raise_for_status()
     return r.text
 
@@ -43,6 +47,23 @@ def parse_fred(text: str) -> pd.Series:
     df.columns = ["date", "value"]
     s = pd.to_numeric(df["value"], errors="coerce")
     return pd.Series(s.values, index=pd.to_datetime(df["date"])).dropna()
+
+
+def parse_treasury(text: str, column: str) -> pd.Series:
+    df = pd.read_csv(io.StringIO(text))
+    if column not in df.columns:
+        return pd.Series(dtype=float)
+    s = pd.to_numeric(df[column], errors="coerce")
+    return pd.Series(s.values, index=pd.to_datetime(df["Date"], format="%m/%d/%Y")).dropna()
+
+
+def _treasury(column: str, start: str) -> pd.Series:
+    """One CSV per calendar year; the last three years are plenty for the board."""
+    this = pd.Timestamp.today().year
+    years = range(max(pd.Timestamp(start).year, this - 2), this + 1)
+    parts = [parse_treasury(_get(TSY_URL.format(year=y)), column) for y in years]
+    parts = [p for p in parts if len(p)]
+    return pd.concat(parts).sort_index() if parts else pd.Series(dtype=float)
 
 
 def parse_bundesbank(text: str) -> pd.Series:
@@ -82,6 +103,8 @@ def load_yield(sources: list[str], start: str) -> tuple[pd.Series, str | None]:
         try:
             if kind == "yahoo":
                 s = _yahoo_series(ref, start)
+            elif kind == "treasury":
+                s = _treasury(ref, start)
             elif kind == "fred":
                 s = parse_fred(_get(FRED_URL.format(id=ref)))
             elif kind == "bundesbank":

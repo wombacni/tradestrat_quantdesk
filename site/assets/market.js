@@ -4,8 +4,7 @@
 import { lineChart, rotationChart, cssVar, fmtDate } from "./charts.js";
 import { $, $$, getJSON, pct, sgnPct, num, sgn, cls, esc, price, stat, head, bindInfo, seg, bindSeg, chips, level, spark, heatStyle, zbar } from "./util.js";
 
-const state = { days: 252, group: "All", window: "1d", asset: null };
-const PULSE = ["SPY", "QQQ", "IWM", "^VIX", "TLT", "GLD"];
+const state = { days: 252, group: "All", window: "1d", asset: null, per: "1d" };
 const TABS = [["overview", "Overview"], ["rotation", "Rotation"], ["vol", "Volatility"]];
 const SQ252 = Math.sqrt(252);
 const QCOLOR = () => ({ Leading: cssVar("--up"), Weakening: cssVar("--s4"), Lagging: cssVar("--down"), Improving: cssVar("--s1") });
@@ -57,14 +56,14 @@ export async function marketView(view, sub = "overview", arg = null) {
 function overview(root, m) {
   const by = Object.fromEntries(m.assets.map((a) => [a.ticker, a]));
   const r = m.regime;
-  const spy = by[m.benchmark] || {};
+  const spy = by["^GSPC"] || by[m.benchmark] || {};
   const vixDay = r.vix == null ? null : r.vix / 100 / SQ252;
   const corrWord = r.avg_corr_pct_1y == null ? "" : r.avg_corr_pct_1y >= 0.8 ? "Moving together: macro drives prices" : r.avg_corr_pct_1y <= 0.2 ? "Moving independently: stock picker's market" : "Usual co-movement";
   const breadthWord = r.breadth_50 == null ? "" : r.breadth_50 >= 0.7 ? "Broad rally" : r.breadth_50 <= 0.3 ? "Broad weakness" : "Mixed participation";
   const unusual = [...m.assets].filter((a) => a.sigma_move != null)
     .sort((a, b) => Math.abs(b.sigma_move) - Math.abs(a.sigma_move)).slice(0, 6);
   root.innerHTML = `
-    <div class="pulse">${PULSE.filter((t) => by[t]).map((t) => tickCard(by[t])).join("")}</div>
+    ${m.world?.length ? `<div class="card">${head("Markets", { right: seg("wb-per", [["1d", "1D"], ["5d", "1W"], ["20d", "1M"], ["ytd", "YTD"]], state.per, true), info: "Major indices, commodities (front-month futures) and 2/10/30-year government bond yields. Changes for yields are in basis points (0.01 percentage points). An orange badge marks a move beyond 2× the asset's normal day. US 2Y and Bund yields are official end-of-day values and can lag by a day; their date is shown when older." })}<div class="wboard" id="wboard"></div></div>` : ""}
     <div class="stats mt">
       ${stat("S&P 500 normal day", pm(spy.sigma_day, 2), `${level(r.bench_rv_pct_1y)[1]} · month ${pm(spy.sigma_month, 1)}`, { meter: r.bench_rv_pct_1y, meterColor: volColor(r.bench_rv_pct_1y) })}
       ${r.vix != null ? stat("VIX", num(r.vix, 1), `implies ${pm(vixDay, 1)}/day${r.vix_term > 1 ? " · curve inverted" : ""}`, { meter: r.vix_pct_1y, meterColor: volColor(r.vix_pct_1y), klass: r.vix_term > 1 ? "down" : "" }) : ""}
@@ -95,15 +94,33 @@ function overview(root, m) {
   };
   drawTiles();
   bindSeg("ov-win", (k) => { state.window = k; drawTiles(); });
+  if (m.world?.length) {
+    drawBoard(m);
+    bindSeg("wb-per", (k) => { state.per = k; drawBoard(m); });
+  }
 }
 
-function tickCard(a) {
-  const c = (a.ret_1d ?? 0) >= 0 ? cssVar("--up") : cssVar("--down");
-  return `<a class="tick-card" href="${volHref(a.ticker)}">
-    <div class="t-top"><span class="nm-main" style="font-size:12.5px">${esc(a.name)}</span>${Math.abs(a.sigma_move ?? 0) >= 2 ? `<span class="sig">${xNormal(a.sigma_move)}</span>` : `<span class="chg ${cls(a.ret_1d)}">${sgnPct(a.ret_1d, 2)}</span>`}</div>
-    <div class="nm mono">${esc(tk(a.ticker))}</div>
-    <div class="px">${price(a.last)}</div>
-    ${spark(a.spark || [], c, 26)}</a>`;
+// ------------------------------------------------------------------ world board
+const fmtLevel = (v) => (v == null ? "–" : v.toLocaleString("en-US", { minimumFractionDigits: v >= 10000 ? 0 : 2, maximumFractionDigits: v >= 10000 ? 0 : 2 }));
+const sgnBp = (v) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(Math.abs(v) >= 10 ? 0 : 1)} bp`);
+function drawBoard(m) {
+  const k = state.per;
+  const shortDate = (d) => fmtDate(d).replace(/ \d{4}$/, "");
+  $("#wboard").innerHTML = m.world.map((c) => `<div class="wcat"><div class="wcat-h">${esc(c.name)}</div><div class="rows">${c.items.map((i) => {
+    if (i.missing) return `<div class="wrow"><div style="min-width:0"><div class="nm-main">${esc(i.name)}</div><div class="sub">${esc(i.sub)} · no data</div></div><span></span><span class="r faint">–</span><span class="r faint">–</span></div>`;
+    const y = i.kind === "yield";
+    const v = y ? i[{ "1d": "chg_1d", "5d": "chg_5d", "20d": "chg_20d", ytd: "chg_ytd" }[k]] : i[{ "1d": "ret_1d", "5d": "ret_5d", "20d": "ret_20d", ytd: "ret_ytd" }[k]];
+    const stale = i.date && i.date < m.asof ? ` · ${shortDate(i.date)}` : "";
+    const big = k === "1d" && Math.abs(i.sigma_move ?? 0) >= 2;
+    const sp = i.spark || [];
+    const col = (sp.at(-1) ?? 0) >= (sp[0] ?? 0) ? cssVar("--up") : cssVar("--down");
+    const tag = y ? "div" : "a";
+    return `<${tag} class="wrow ${y ? "" : "link"}" ${y ? "" : `href="${volHref(i.ticker)}"`}>
+      <div style="min-width:0"><div class="nm-main">${esc(i.name)}</div><div class="sub">${esc(i.sub)}${stale}</div></div>
+      <span class="wspark">${spark(sp, col, 22)}</span>
+      <span class="r mono">${y ? `${i.last.toFixed(2)}%` : fmtLevel(i.last)}</span>
+      <span class="r mono ${cls(v)}">${y ? sgnBp(v) : sgnPct(v, k === "1d" ? 2 : 1)}${big ? `<small><span class="sig">${xNormal(i.sigma_move)}</span></small>` : ""}</span></${tag}>`;
+  }).join("")}</div></div>`).join("");
 }
 
 // ------------------------------------------------------------------ rotation

@@ -428,3 +428,16 @@ h1 { font-size: clamp(24px, 6.4vw, 32px); }
 .stat .s { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
 .legend > span { display: inline-flex; align-items: center; gap: 5px; }
 .legend > span > i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+/* world markets board */
+.wboard { display: grid; gap: 14px; }
+.wcat-h { font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 4px 2px; }
+.wrow { display: grid; grid-template-columns: minmax(0, 1fr) 52px 78px 70px; gap: 10px; align-items: center; padding: 9px 4px; border-top: 1px solid var(--line); border-radius: 10px; color: inherit; text-decoration: none; min-height: 48px; }
+.rows .wrow:first-child { border-top: 0; }
+.wrow.link:hover { background: var(--hover); }
+.wrow.link:active { transform: scale(.985); }
+.wrow .r { text-align: right; white-space: nowrap; font-size: 13px; }
+.wrow .r small { display: block; margin-top: 2px; }
+.wspark svg { width: 100%; height: 22px; display: block; }
+@media (max-width: 370px) { .wrow { grid-template-columns: minmax(0, 1fr) 74px 66px; } .wspark { display: none; } }
+@media (min-width: 1000px) { .wboard { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } .wrow { grid-template-columns: minmax(0, 1fr) 44px 76px 66px; } }

@@ -6,7 +6,7 @@ history_years: 6            # enough for 5-year volatility percentiles
 
 # World markets board at the top of the Overview, by category. Equities and commodities come
 # from Yahoo (indices, front-month futures); yields from the first source that answers:
-# yahoo (CBOE yield indices, live), fred (US Treasury, daily, ~1 day lag) or bundesbank
+# yahoo (CBOE yield indices, live), treasury / fred (US Treasury, daily, ~1 day lag) or bundesbank
 # (daily term structure of German Federal securities, ~1 day lag). Swap for Bloomberg later.
 world:
   Equities:
@@ -23,9 +23,9 @@ world:
     BZ=F: {name: Brent crude, sub: $/bbl · future}
     CL=F: {name: WTI crude, sub: $/bbl · future}
   Bonds:
-    US2Y: {name: US 2Y, sub: Treasury yield, yield: [fred:DGS2]}
-    US10Y: {name: US 10Y, sub: Treasury yield, yield: ["yahoo:^TNX", fred:DGS10]}
-    US30Y: {name: US 30Y, sub: Treasury yield, yield: ["yahoo:^TYX", fred:DGS30]}
+    US2Y: {name: US 2Y, sub: Treasury yield, yield: ["treasury:2 Yr", "yahoo:2YY=F", fred:DGS2]}
+    US10Y: {name: US 10Y, sub: Treasury yield, yield: ["yahoo:^TNX", "treasury:10 Yr", fred:DGS10]}
+    US30Y: {name: US 30Y, sub: Treasury yield, yield: ["yahoo:^TYX", "treasury:30 Yr", fred:DGS30]}
     DE2Y: {name: Bund 2Y, sub: German yield, yield: [bundesbank:D.I.ZST.ZI.EUR.S1311.B.A604.R02XX.R.A.A._Z._Z.A]}
     DE10Y: {name: Bund 10Y, sub: German yield, yield: [bundesbank:D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A]}
 
