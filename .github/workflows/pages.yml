@@ -4,7 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # weekdays 22:30 UTC, after the US close
+    # intraday refresh of the market overview, hourly during US hours (UTC)
+    - cron: "15 14-20 * * 1-5"
+    # daily close run: also records metric history
     - cron: "30 22 * * 1-5"
   workflow_dispatch:
 
@@ -39,18 +41,20 @@ jobs:
           key: prices-${{ github.run_id }}
           restore-keys: prices-
 
-      - name: Run strategies on market data
+      - name: Build market overview and strategies
         env:
           STOOQ_API_KEY: ${{ secrets.STOOQ_API_KEY }}
+          CLOSE_RUN: ${{ github.event.schedule == '30 22 * * 1-5' || github.event_name == 'workflow_dispatch' }}
         run: |
-          python -m quantdesk.pipeline --source yahoo --out site/data \
-            --record-history history/metrics.csv
+          EXTRA=""
+          if [[ "$CLOSE_RUN" == "true" ]]; then EXTRA="--record-history history/metrics.csv"; fi
+          python -m quantdesk.pipeline --source yahoo --out site/data $EXTRA
 
       - name: Build changelog
         run: python scripts/build_changelog.py
 
       - name: Commit metric history
-        if: github.event_name != 'push'
+        if: github.event.schedule == '30 22 * * 1-5' || github.event_name == 'workflow_dispatch'
         run: |
           if [[ -n "$(git status --porcelain history/)" ]]; then
             git config user.name "quantdesk-bot"

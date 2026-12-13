@@ -146,3 +146,81 @@ def load_prices(tickers: Iterable[str], start: str, source: str = "yahoo",
         log.warning("no data for: %s", ", ".join(still_missing))
     cols = [t for t in tickers if t in fresh.columns]
     return fresh.loc[fresh.index >= pd.Timestamp(start), cols]
+
+
+# ------------------------------------------------------------------ market data
+def _split_fields(raw: pd.DataFrame, tickers: list[str]) -> dict[str, pd.DataFrame]:
+    out = {}
+    for field in ("Close", "Volume"):
+        if isinstance(raw.columns, pd.MultiIndex):
+            f = raw[field]
+        else:  # single ticker
+            f = raw[[field]].rename(columns={field: tickers[0]})
+        f.index = pd.to_datetime(f.index)
+        out[field.lower()] = f.dropna(how="all", axis=1)
+    return out
+
+
+def load_ohlcv(tickers: Iterable[str], start: str,
+               source: str = "yahoo") -> dict[str, pd.DataFrame]:
+    """Daily adjusted close and volume, as ``{"close": df, "volume": df}``."""
+    tickers = sorted(set(tickers))
+    if source == "synthetic":
+        close = synthetic_prices(tickers, start)
+        rng = np.random.default_rng(11)
+        rets = close.pct_change().abs().fillna(0)
+        base = rng.uniform(5e6, 5e7, len(tickers))
+        vol = base * np.exp(rng.normal(0, 0.25, close.shape)) * (1 + 40 * rets.values)
+        volume = pd.DataFrame(vol, index=close.index, columns=tickers)
+        for t in tickers:
+            if t.startswith("^"):
+                volume[t] = np.nan
+        return {"close": close, "volume": volume}
+
+    import yfinance as yf
+
+    raw = yf.download(tickers, start=start, auto_adjust=True, progress=False,
+                      group_by="column", threads=True)
+    if raw is None or raw.empty:
+        raise RuntimeError("market download returned no data")
+    out = _split_fields(raw, tickers)
+    out["close"].index = out["close"].index.tz_localize(None)
+    out["volume"].index = out["volume"].index.tz_localize(None)
+    return out
+
+
+def load_intraday(tickers: Iterable[str], interval: str = "5m", period: str = "30d",
+                  source: str = "yahoo") -> dict[str, pd.DataFrame]:
+    """Intraday bars (US/Eastern timestamps) as ``{"close": df, "volume": df}``.
+
+    Yahoo serves 5-minute bars for roughly the last 60 days. Intraday data is
+    only used for the market overview, never for backtests.
+    """
+    tickers = sorted(set(tickers))
+    if source == "synthetic":
+        days = pd.bdate_range(end=pd.Timestamp.today().normalize(), periods=20)
+        idx = pd.DatetimeIndex([d + pd.Timedelta(hours=9, minutes=30) + pd.Timedelta(minutes=5 * k)
+                                for d in days for k in range(78)])
+        rng = np.random.default_rng(3)
+        mkt = rng.normal(0, 0.0007, len(idx))
+        rets = np.column_stack([0.9 * mkt + rng.normal(0.00001 * (i - 5), 0.0006, len(idx))
+                                for i in range(len(tickers))])
+        close = pd.DataFrame(100 * np.exp(np.cumsum(rets, axis=0)), index=idx, columns=tickers)
+        u = np.tile(np.r_[np.linspace(3, 1, 39), np.linspace(1, 2.5, 39)], len(days))
+        vol = pd.DataFrame(np.outer(u, rng.uniform(2e4, 2e5, len(tickers)))
+                           * np.exp(rng.normal(0, 0.3, close.shape)), index=idx, columns=tickers)
+        return {"close": close, "volume": vol}
+
+    import yfinance as yf
+
+    raw = yf.download(tickers, interval=interval, period=period, auto_adjust=True,
+                      progress=False, group_by="column", threads=True, prepost=False)
+    if raw is None or raw.empty:
+        raise RuntimeError("intraday download returned no data")
+    out = _split_fields(raw, tickers)
+    for df in out.values():
+        idx = df.index
+        if idx.tz is not None:
+            idx = idx.tz_convert("America/New_York").tz_localize(None)
+        df.index = idx
+    return out

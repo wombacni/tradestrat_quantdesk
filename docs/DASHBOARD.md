@@ -33,12 +33,20 @@ Type: system UI sans; tabular figures in tables and axes.
 
 ## Pages
 
-**Overview** · KPI tiles for the equal-weight portfolio (with SPY underneath for context),
+**Market (home)** · "What stands out" sentences; regime tiles (S&P move in σ, VIX and its
+percentile, VIX term structure, S&P realized vol, sector correlation, breadth); sector rotation map
+next to the "where the money is going" table; intraday sector-vs-S&P chart; risk-appetite spreads
+with z-scores; volatility monitor (all assets, range bars for the normal volatility range, 2σ
+flags); asset drill-down with Bollinger bands, a forward expected-move cone, daily σ-move bars,
+realized vol against its normal range, and the volatility cone. Methods: [MARKET.md](MARKET.md).
+
+**Strategies** · KPI tiles for the equal-weight portfolio (with SPY underneath for context),
 growth-of-$1 chart for portfolio + benchmark + every strategy, strategy table with 2-year
 sparklines, correlation heatmap.
 
-**Strategy** · KPI tiles, equity vs benchmark, drawdown, rolling 6-month Sharpe, a family panel,
-monthly-returns heatmap, current positions, raw parameters.
+**Strategy** · lifecycle status tag, KPI tiles, equity vs benchmark, drawdown, rolling 6-month Sharpe, a family panel,
+monthly-returns heatmap, current positions, raw parameters, and an Evolution card (Sharpe per
+daily run and every config version the strategy went through).
 
 | Family | Panel |
 |---|---|
@@ -53,7 +61,7 @@ with tags.
 
 Plain HTML + ES modules, no framework, no build step. `charts.js` is a ~250-line SVG line/area
 chart with crosshair tooltip and a sparkline helper. Data is fetched from `site/data/*.json`.
-Hash routing (`#/`, `#/s/<id>`, `#/changelog`) works on GitHub Pages without server rewrites.
+Hash routing (`#/` market, `#/strategies`, `#/s/<id>`, `#/changelog`) works on GitHub Pages without server rewrites.
 
 If the dashboard outgrows this (e.g. interactive parameter sweeps in the browser), the upgrade path
 is Vite + a small framework, with the same JSON contract.

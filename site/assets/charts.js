@@ -27,8 +27,7 @@ function niceTicks(min, max, count = 5) {
 function dateTicks(dates, width) {
   const n = dates.length;
   const target = Math.max(2, Math.floor(width / 110));
-  const years = new Set(dates.map((d) => d.slice(0, 4)));
-  const useYears = years.size >= 3;
+  const useYears = n > 600;
   const ticks = [];
   let last = "";
   for (let i = 0; i < n; i++) {
@@ -37,6 +36,13 @@ function dateTicks(dates, width) {
   }
   const stride = Math.ceil(ticks.length / target);
   return ticks.filter((_, k) => k % stride === 0);
+}
+
+function timeTicks(labels, width) {
+  const out = [];
+  labels.forEach((l, i) => { if (l.endsWith(":00")) out.push({ i, label: l }); });
+  const stride = Math.ceil(out.length / Math.max(2, Math.floor(width / 70)));
+  return out.filter((_, k) => k % stride === 0);
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -91,6 +97,8 @@ export function lineChart(container, opts) {
 
     let lo = Infinity, hi = -Infinity;
     for (const s of series) for (const v of s.values) if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    for (const r of opts.ranges || []) for (const arr of [r.upper, r.lower]) for (const v of arr) if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    if (opts.yMin != null) lo = Math.min(lo, opts.yMin);
     for (const b of opts.bands || []) { lo = Math.min(lo, b.y); hi = Math.max(hi, b.y); }
     if (opts.zeroLine || series.some((s) => s.area)) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
     if (!isFinite(lo)) { lo = 0; hi = 1; }
@@ -105,7 +113,8 @@ export function lineChart(container, opts) {
       el("line", { x1: M.l, x2: W - M.r, y1: y(t), y2: y(t), class: "gridline" }, svg);
       el("text", { x: M.l - 8, y: y(t) + 4, "text-anchor": "end", class: "tick" }, svg).textContent = fmt(t);
     }
-    for (const t of dateTicks(dates, W - M.l - M.r)) {
+    const xt = opts.timeAxis ? timeTicks(dates, W - M.l - M.r) : dateTicks(dates, W - M.l - M.r);
+    for (const t of xt) {
       el("text", { x: x(t.i), y: H - 6, "text-anchor": "middle", class: "tick" }, svg).textContent = t.label;
     }
     if (opts.zeroLine && lo < 0 && hi > 0)
@@ -115,10 +124,36 @@ export function lineChart(container, opts) {
       if (b.label) el("text", { x: W - M.r + 4, y: y(b.y) + 3, class: "band-label" }, svg).textContent = b.label;
     }
 
+    // shaded ranges (e.g. +/-2 sigma bands): filled between upper and lower, split at gaps
+    for (const r of opts.ranges || []) {
+      let seg = [];
+      const flush = () => {
+        if (seg.length > 1) {
+          const top = seg.map((i) => `${x(i).toFixed(1)},${y(r.upper[i]).toFixed(1)}`);
+          const bot = seg.slice().reverse().map((i) => `${x(i).toFixed(1)},${y(r.lower[i]).toFixed(1)}`);
+          el("path", { d: `M${top.join("L")}L${bot.join("L")}Z`, fill: r.color, "fill-opacity": r.opacity ?? 0.12, stroke: "none" }, svg);
+        }
+        seg = [];
+      };
+      for (let i = 0; i < n; i++) (r.upper[i] == null || r.lower[i] == null) ? flush() : seg.push(i);
+      flush();
+    }
+
+    // bars (e.g. daily sigma moves), drawn from zero
+    for (const s of series.filter((q) => q.bars)) {
+      const bw = Math.max(1, (W - M.l - M.r) / n - 1);
+      s.values.forEach((v, i) => {
+        if (v == null) return;
+        const y0 = y(0), y1 = y(v);
+        el("rect", { x: x(i) - bw / 2, y: Math.min(y0, y1), width: bw, height: Math.max(1, Math.abs(y1 - y0)),
+          fill: s.colorFn ? s.colorFn(v) : s.color, rx: Math.min(2, bw / 2) }, svg);
+      });
+    }
+
     // decimate to ~2 points per pixel for long histories
     const stride = Math.max(1, Math.floor(n / ((W - M.l - M.r) * 2)));
     const endLabels = [];
-    for (const s of series) {
+    for (const s of series.filter((q) => !q.bars)) {
       let d = "", started = false, lastI = -1;
       for (let i = 0; i < n; i += stride) {
         const v = s.values[i];
@@ -168,7 +203,9 @@ export function lineChart(container, opts) {
         dots[k].setAttribute("cx", x(i)); dots[k].setAttribute("cy", y(v)); dots[k].setAttribute("visibility", "visible");
         rows += `<div class="t-row"><span><span class="swatch" style="background:${s.color}"></span>${s.name}</span><b class="num">${fmt(v)}</b></div>`;
       });
-      tip.innerHTML = `<div class="t-date">${fmtDate(dates[i])}</div>${rows}`;
+      for (const r of opts.ranges || []) if (r.name && r.upper[i] != null)
+        rows += `<div class="t-row"><span>${r.name}</span><b class="num">${fmt(r.lower[i])} – ${fmt(r.upper[i])}</b></div>`;
+      tip.innerHTML = `<div class="t-date">${opts.timeAxis ? dates[i] + " ET" : fmtDate(dates[i])}</div>${rows}`;
       tip.style.opacity = 1;
       const tx = (x(i) / W) * rect.width;
       const tw = tip.offsetWidth;
@@ -189,4 +226,72 @@ export function sparkline(values, color, w = 120, h = 28) {
   const lo = Math.min(...v), hi = Math.max(...v);
   const pts = v.map((p, i) => `${((i / (v.length - 1)) * (w - 4) + 2).toFixed(1)},${(h - 2 - ((p - lo) / (hi - lo || 1)) * (h - 4)).toFixed(1)}`);
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.join(" ")}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+
+/**
+ * rotationChart(container, { points: [{label, x, y, tail:[[x,y]], color}], height })
+ * Quadrant scatter centred on (100, 100) with a tail per point.
+ */
+export function rotationChart(container, opts) {
+  container.classList.add("chart");
+  container.innerHTML = "";
+  const tip = document.createElement("div");
+  tip.className = "tooltip";
+  container.appendChild(tip);
+  const svg = el("svg", {}, container);
+  const H = opts.height || 360;
+  const M = { t: 12, r: 16, b: 30, l: 44 };
+
+  function draw() {
+    const W = container.clientWidth || 600;
+    svg.innerHTML = "";
+    if (W < 120) return;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("height", H);
+    let ext = 1.5;
+    for (const p of opts.points) for (const [a, b] of [...p.tail, [p.x, p.y]]) ext = Math.max(ext, Math.abs(a - 100), Math.abs(b - 100));
+    ext *= 1.12;
+    const x = (v) => M.l + ((v - (100 - ext)) / (2 * ext)) * (W - M.l - M.r);
+    const y = (v) => M.t + (1 - (v - (100 - ext)) / (2 * ext)) * (H - M.t - M.b);
+    const q = [
+      { name: "Improving", x0: 100 - ext, x1: 100, y0: 100, y1: 100 + ext, c: opts.colors.Improving },
+      { name: "Leading", x0: 100, x1: 100 + ext, y0: 100, y1: 100 + ext, c: opts.colors.Leading },
+      { name: "Lagging", x0: 100 - ext, x1: 100, y0: 100 - ext, y1: 100, c: opts.colors.Lagging },
+      { name: "Weakening", x0: 100, x1: 100 + ext, y0: 100 - ext, y1: 100, c: opts.colors.Weakening },
+    ];
+    for (const r of q) {
+      el("rect", { x: x(r.x0), y: y(r.y1), width: x(r.x1) - x(r.x0), height: y(r.y0) - y(r.y1), fill: r.c, "fill-opacity": 0.06 }, svg);
+      const lx = r.x0 < 100 ? x(r.x0) + 8 : x(r.x1) - 8;
+      const ly = r.y0 < 100 ? y(r.y0) - 8 : y(r.y1) + 16;
+      el("text", { x: lx, y: ly, "text-anchor": r.x0 < 100 ? "start" : "end", class: "tick", fill: r.c, style: `fill:${r.c};font-weight:600` }, svg).textContent = r.name;
+    }
+    el("line", { x1: x(100), x2: x(100), y1: M.t, y2: H - M.b, class: "baseline" }, svg);
+    el("line", { x1: M.l, x2: W - M.r, y1: y(100), y2: y(100), class: "baseline" }, svg);
+    el("text", { x: (M.l + W - M.r) / 2, y: H - 6, "text-anchor": "middle", class: "tick" }, svg).textContent = "Relative-strength trend (RS-Ratio) →";
+    const yl = el("text", { x: 12, y: (M.t + H - M.b) / 2, "text-anchor": "middle", class: "tick", transform: `rotate(-90 12 ${(M.t + H - M.b) / 2})` }, svg);
+    yl.textContent = "Momentum of trend (RS-Momentum) →";
+
+    for (const p of opts.points) {
+      const pts = [...p.tail, [p.x, p.y]];
+      el("polyline", { points: pts.map(([a, b]) => `${x(a).toFixed(1)},${y(b).toFixed(1)}`).join(" "), fill: "none", stroke: p.color, "stroke-width": 1.25, "stroke-opacity": 0.35, "stroke-linejoin": "round" }, svg);
+      pts.slice(0, -1).forEach(([a, b]) => el("circle", { cx: x(a), cy: y(b), r: 1.75, fill: p.color, "fill-opacity": 0.4 }, svg));
+      const head = el("circle", { cx: x(p.x), cy: y(p.y), r: 5, fill: p.color, stroke: cssVar("--surface"), "stroke-width": 2 }, svg);
+      const lbl = el("text", { x: x(p.x) + 8, y: y(p.y) + 4, class: "end-label", style: "font-weight:600" }, svg);
+      lbl.textContent = p.label;
+      for (const node of [head, lbl]) {
+        node.style.cursor = "default";
+        node.addEventListener("mouseenter", () => {
+          tip.innerHTML = `<div class="t-date">${p.label} · ${p.name || ""}</div><div class="t-row"><span>Quadrant</span><b>${p.quadrant}</b></div><div class="t-row"><span>RS-Ratio</span><b class="num">${p.x.toFixed(2)}</b></div><div class="t-row"><span>RS-Momentum</span><b class="num">${p.y.toFixed(2)}</b></div>`;
+          tip.style.opacity = 1;
+          const rect = svg.getBoundingClientRect();
+          const tx = (x(p.x) / W) * rect.width;
+          tip.style.left = `${tx + 14 + 170 > rect.width ? tx - 184 : tx + 14}px`;
+          tip.style.top = `${(y(p.y) / H) * rect.height}px`;
+        });
+        node.addEventListener("mouseleave", () => (tip.style.opacity = 0));
+      }
+    }
+  }
+  draw();
+  new ResizeObserver(() => draw()).observe(container);
 }

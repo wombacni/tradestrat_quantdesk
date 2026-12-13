@@ -1,0 +1,75 @@
+# Market overview configuration (home page).
+# Changes here are versioned like strategy changes and appear on the Changelog page.
+
+benchmark: SPY
+history_years: 6            # enough for 5-year volatility percentiles
+
+groups:
+  Indices:
+    SPY: S&P 500
+    QQQ: Nasdaq 100
+    IWM: Russell 2000
+    DIA: Dow 30
+    RSP: S&P 500 equal weight
+  Sectors:
+    XLK: Technology
+    XLC: Communication
+    XLY: Consumer discretionary
+    XLF: Financials
+    XLI: Industrials
+    XLB: Materials
+    XLE: Energy
+    XLV: Health care
+    XLP: Consumer staples
+    XLU: Utilities
+    XLRE: Real estate
+  Cross-asset:
+    TLT: Treasuries 20y+
+    IEF: Treasuries 7-10y
+    HYG: High-yield credit
+    GLD: Gold
+    SLV: Silver
+    USO: Crude oil
+    UUP: US dollar
+    EFA: Developed ex-US
+    EEM: Emerging markets
+  Style:
+    IVW: S&P 500 growth
+    IVE: S&P 500 value
+  Volatility:
+    ^VIX: VIX (30d implied)
+    ^VIX3M: VIX 3-month
+
+sectors: [XLK, XLC, XLY, XLF, XLI, XLB, XLE, XLV, XLP, XLU, XLRE]
+cyclicals: [XLK, XLC, XLY, XLF, XLI, XLB, XLE]
+defensives: [XLV, XLP, XLU, XLRE]
+
+# Long-short "risk appetite" spreads: [name, long leg(s), short leg(s)]
+spreads:
+  - [Cyclicals vs defensives, cyclicals, defensives]
+  - [Tech vs industrials, [XLK], [XLI]]
+  - [Growth vs value, [IVW], [IVE]]
+  - [Small vs large caps, [IWM], [SPY]]
+  - [Equal vs cap weight, [RSP], [SPY]]
+  - [Stocks vs bonds, [SPY], [TLT]]
+  - [Credit vs Treasuries, [HYG], [IEF]]
+  - [Gold vs dollar, [GLD], [UUP]]
+
+volatility:
+  ewma_lambda: 0.94         # RiskMetrics decay for the EWMA volatility estimate
+  realized_window: 20       # days for realized volatility
+  baseline_window: 252      # trailing window that defines "normal" volatility
+  band_window: 20           # Bollinger-band window
+  band_sigmas: [1, 2]
+  cone_horizon: 21          # trading days for the forward expected-move cone
+  cone_windows: [10, 20, 60, 120]
+
+rotation:
+  rs_smoothing: 50          # EMA of relative strength used for RS-Ratio
+  momentum_lag: 10          # rate-of-change lag used for RS-Momentum
+  zscore_window: 252
+  tail_points: 8            # weekly points shown as the tail on the rotation map
+
+intraday:
+  interval: 5m
+  period: 30d               # history used for time-of-day volume baselines
