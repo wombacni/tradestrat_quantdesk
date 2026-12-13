@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## 0.8.0 · 2026-12-13
 
+- Deployment versions every CSS and JavaScript reference with the commit id, so a browser never mixes old and new files after a release.
 - **Dashboard re-skin** to the approved "calm terminal" design: headline sentence generated from the data, one market table at a time (Unusual, Equities, Commodities, Rates, Sectors) with a Selected panel and Backdrop gauges, plain text tabs, Geist and Geist Mono, graphite palette with one blue note colour (no orange), light and dark. The background globe is back and shows the ten exchanges (green while open); the Trading hours card is replaced by a status button ("5 open") with a list in Berlin time (popover on a laptop, bottom sheet on a phone). Strategies page is evidence first (result dot on its 95% range) and every strategy page opens with an Evidence block. See docs/DASHBOARD.md
 - **Research results on the site:** `summary.json` per snapshot folder, an append-only `history/lab_log.csv` (`python -m quantdesk.lab record`) and `site/data/lab.json` written by the pipeline; the five finished runs (pairs, pullback, US and DAX opening range) are the first entries, weak ones included
 - **Local data store** for research (`data/store/`, Parquet): daily OHLCV with split- and
