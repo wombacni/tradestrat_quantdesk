@@ -6,6 +6,9 @@ __pycache__/
 .ruff_cache/
 # price cache (restored by actions/cache in CI)
 data/cache/
+# local market data store and transfer bundle (scripts/fetch_data.py; never committed)
+data/store/
+data/bundle/
 # generated dashboard data (built by the Pages workflow)
 site/data/**/*.json
 !site/data/.gitkeep

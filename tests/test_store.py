@@ -1,0 +1,182 @@
+import numpy as np
+import pandas as pd
+import pytest
+
+from quantdesk import store
+
+
+def _daily(dates, px=100.0, step=1.0, raw_mult=1.0, vol=1e6):
+    idx = pd.DatetimeIndex(pd.to_datetime(dates))
+    c = px + step * np.arange(len(idx))
+    return pd.DataFrame({"open": c - 0.5, "high": c + 1, "low": c - 1, "close": c,
+                         "volume": vol, "close_raw": c * raw_mult}, index=idx)
+
+
+@pytest.mark.parametrize("t", ["AAPL", "BRK-B", "BRK.B", "^GSPC", "GC=F", "EURUSD=X", "A/B",
+                               "X_Y", "abc", "SAP.DE", "^VIX3M", "Ü"])
+def test_ticker_file_names_round_trip(t):
+    name = store.ticker_to_file(t)
+    assert store.file_to_ticker(name) == t
+    assert store.is_safe_file_stem(name)
+
+
+def test_ticker_file_names_do_not_collide_case_insensitively():
+    names = [store.ticker_to_file(t) for t in ["BRK.B", "BRK-B", "BRK_B", "brk.b", "^BRKB"]]
+    assert len({n.lower() for n in names}) == len(names)
+
+
+def test_daily_round_trip_and_incremental_merge(tmp_path):
+    a = _daily(pd.bdate_range("2024-01-01", periods=30))
+    store.write_daily("AAPL", a, tmp_path)
+    got = store.read_daily_one("AAPL", tmp_path)
+    pd.testing.assert_frame_equal(got, a.astype("float32").astype("float64"),
+                                  check_names=False, check_freq=False, check_index_type=False)
+    # new rows overlapping the end: history before the overlap must survive
+    b = _daily(pd.bdate_range(a.index[25], periods=10), px=a["close"].iloc[25])
+    merged = store.write_daily("AAPL", b, tmp_path)
+    assert merged.index.min() == a.index.min()
+    assert merged.index.max() == b.index.max()
+    assert len(merged) == 25 + 10
+    assert not list((tmp_path / "daily").glob(".*tmp"))      # no temp files left behind
+    assert store.list_daily(tmp_path) == ["AAPL"]
+    assert store.last_daily_date("AAPL", tmp_path) == b.index.max()
+
+
+def test_merge_rescales_old_history_after_a_new_dividend_and_split(tmp_path):
+    a = _daily(pd.bdate_range("2024-01-01", periods=20))
+    store.write_daily("X", a, tmp_path)
+    # provider re-adjusted history: prices x0.5 (2:1 split + nothing else), volume x2
+    b = a.iloc[15:].copy()
+    b[["open", "high", "low", "close"]] *= 0.5
+    b["volume"] *= 2
+    merged = store.write_daily("X", b, tmp_path)
+    assert merged["close"].iloc[0] == pytest.approx(a["close"].iloc[0] * 0.5, rel=1e-6)
+    assert merged["volume"].iloc[0] == pytest.approx(2e6, rel=1e-6)
+    r = merged["close"].pct_change().dropna()
+    assert r.abs().max() < 0.02                       # no artificial jump at the seam
+    # a dividend re-adjustment scales prices only
+    c = merged.iloc[-5:].copy()
+    c[["open", "high", "low", "close"]] *= 0.99
+    merged2 = store.write_daily("X", c, tmp_path)
+    assert merged2["close"].iloc[0] == pytest.approx(merged["close"].iloc[0] * 0.99, rel=1e-5)
+    assert merged2["volume"].iloc[0] == pytest.approx(merged["volume"].iloc[0], rel=1e-6)
+
+
+def test_read_daily_wide_frames(tmp_path):
+    store.write_daily("A", _daily(pd.bdate_range("2024-01-01", periods=5)), tmp_path)
+    store.write_daily("^GSPC", _daily(pd.bdate_range("2024-01-03", periods=5), px=50), tmp_path)
+    out = store.read_daily(["A", "^GSPC", "MISSING"], start="2024-01-02",
+                           fields=("close", "close_raw"), store=tmp_path)
+    assert set(out) == {"close", "close_raw"}
+    assert list(out["close"].columns) == ["A", "^GSPC"]
+    assert out["close"].index.min() == pd.Timestamp("2024-01-02")
+    assert out["close"].dtypes.eq("float64").all()
+    with pytest.raises(ValueError):
+        store.read_daily(["A"], fields=("adj",), store=tmp_path)
+
+
+def test_canonical_daily_requires_close_raw():
+    df = _daily(pd.bdate_range("2024-01-01", periods=3)).drop(columns="close_raw")
+    with pytest.raises(ValueError):
+        store.canonical_daily(df)
+
+
+# ------------------------------------------------------------------------------ intraday
+def _minutes_utc(day: str, tz: str, start="04:00", end="20:00"):
+    idx = pd.date_range(f"{day} {start}", f"{day} {end}", freq="1min", inclusive="left", tz=tz)
+    return idx.tz_convert("UTC")
+
+
+def test_intraday_tz_session_filter_and_5min_resample(tmp_path):
+    idx = _minutes_utc("2024-03-08", "America/New_York")        # Friday before US DST
+    n = len(idx)
+    px = 100 + np.arange(n) * 0.01
+    df = pd.DataFrame({"open": px, "high": px + 0.05, "low": px - 0.05, "close": px + 0.01,
+                       "volume": 1.0}, index=idx)
+    store.write_intraday("QQQ", df, "US", tmp_path)
+    one = store.read_intraday_1min("QQQ", store=tmp_path)
+    assert one.index.min() == pd.Timestamp("2024-03-08 09:30")
+    assert one.index.max() == pd.Timestamp("2024-03-08 15:59")
+    assert len(one) == 390
+    five = store.read_intraday("QQQ", interval="5min", market="US", store=tmp_path)
+    assert len(five) == 78
+    assert five.index[0] == pd.Timestamp("2024-03-08 09:30")
+    assert five.index[-1] == pd.Timestamp("2024-03-08 15:55")
+    first = one.iloc[:5]
+    b = five.iloc[0]
+    assert b["open"] == pytest.approx(first["open"].iloc[0])
+    assert b["high"] == pytest.approx(first["high"].max())
+    assert b["low"] == pytest.approx(first["low"].min())
+    assert b["close"] == pytest.approx(first["close"].iloc[-1])
+    assert b["volume"] == 5
+    assert list(five.columns) == ["open", "high", "low", "close", "volume"]
+
+
+def test_intraday_dst_change_day_keeps_local_session(tmp_path):
+    # US DST starts Sun 2024-03-10: the open is 14:30 UTC before and 13:30 UTC after
+    days = ["2024-03-08", "2024-03-11"]
+    idx = _minutes_utc(days[0], "America/New_York").append(
+        _minutes_utc(days[1], "America/New_York"))
+    df = pd.DataFrame({"open": 1.0, "high": 1.0, "low": 1.0, "close": 1.0, "volume": 1.0},
+                      index=idx)
+    assert idx[0].hour != idx[len(idx) // 2].hour        # UTC offsets differ
+    store.write_intraday("SPY", df, "US", tmp_path)
+    bars = store.read_intraday("SPY", interval="5min", market="US", store=tmp_path)
+    for d in days:
+        g = bars[bars.index.normalize() == pd.Timestamp(d)]
+        assert g.index[0].strftime("%H:%M") == "09:30" and len(g) == 78
+    # EU: DST starts Sun 2024-03-31 in Europe; DAX session 09:00-17:30 local both days
+    eu = _minutes_utc("2024-03-28", "Europe/Berlin", "07:00", "20:00").append(
+        _minutes_utc("2024-04-02", "Europe/Berlin", "07:00", "20:00"))
+    df = pd.DataFrame({"open": 1.0, "high": 1.0, "low": 1.0, "close": 1.0, "volume": 1.0},
+                      index=eu)
+    store.write_intraday("^GDAXI", df, "EU", tmp_path)
+    b = store.read_intraday("^GDAXI", interval="15min", market="EU", store=tmp_path)
+    for d in ("2024-03-28", "2024-04-02"):
+        g = b[b.index.normalize() == pd.Timestamp(d)]
+        assert g.index[0].strftime("%H:%M") == "09:00"
+        assert g.index[-1].strftime("%H:%M") == "17:15" and len(g) == 34
+
+
+def test_resample_never_spans_sessions_and_anchors_at_open():
+    idx = pd.date_range("2024-01-02 09:30", "2024-01-02 15:59", freq="1min").append(
+        pd.date_range("2024-01-03 09:30", "2024-01-03 15:59", freq="1min"))
+    df = pd.DataFrame({"open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 2.0},
+                      index=idx)
+    h = store.resample_session(df, "60min", "US")
+    day1 = h[h.index.normalize() == pd.Timestamp("2024-01-02")]
+    assert [t.strftime("%H:%M") for t in day1.index] == [
+        "09:30", "10:30", "11:30", "12:30", "13:30", "14:30", "15:30"]
+    assert day1["volume"].iloc[-1] == 60       # 15:30-15:59 only, nothing from the next day
+
+
+def test_intraday_merge_is_incremental(tmp_path):
+    idx = pd.date_range("2023-12-29 09:30", periods=30, freq="1min")
+    df = pd.DataFrame({"open": 1.0, "high": 1.0, "low": 1.0, "close": 1.0, "volume": 1.0},
+                      index=idx)
+    store.write_intraday("QQQ", df, "US", tmp_path)
+    idx2 = pd.date_range("2023-12-29 09:50", periods=20, freq="1min").append(
+        pd.date_range("2024-01-02 09:30", periods=10, freq="1min"))
+    df2 = pd.DataFrame({"open": 2.0, "high": 2.0, "low": 2.0, "close": 2.0, "volume": 2.0},
+                       index=idx2)
+    store.write_intraday("QQQ", df2, "US", tmp_path)
+    assert store.intraday_years("QQQ", tmp_path) == [2023, 2024]
+    allb = store.read_intraday_1min("QQQ", store=tmp_path)
+    assert len(allb) == 20 + 20 + 10
+    assert allb.loc["2023-12-29 09:49", "close"] == 1.0
+    assert allb.loc["2023-12-29 09:50", "close"] == 2.0
+    assert store.last_intraday_ts("QQQ", tmp_path) == pd.Timestamp("2024-01-02 09:39")
+    cov = store.coverage(tmp_path)
+    assert cov.iloc[0]["rows"] == 50 and cov.iloc[0]["kind"] == "intraday"
+
+
+def test_meta_readers_and_manifest(tmp_path):
+    assert store.read_universe(tmp_path).empty
+    assert store.read_rates(tmp_path).empty
+    store.update_manifest("daily", {"provider": "fake", "tickers": 3}, tmp_path)
+    store.update_manifest("daily", {"end": "2024-01-05"}, tmp_path)
+    man = store.read_manifest(tmp_path)
+    assert man["datasets"]["daily"]["provider"] == "fake"
+    assert man["datasets"]["daily"]["end"] == "2024-01-05"
+    s = store.manifest_summary(tmp_path)
+    assert s["datasets"]["daily"]["tickers"] == 3

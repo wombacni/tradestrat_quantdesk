@@ -1,0 +1,510 @@
+"""Local, provider-agnostic market data store (one canonical format, Parquet files).
+
+Layout under the store root (env ``QUANTDESK_STORE``, default ``data/store/``)::
+
+    daily/<TICKER>.parquet            one file per ticker, see DAILY_COLS
+    intraday/<SYMBOL>/<YYYY>.parquet  1-minute bars, one file per symbol and calendar year
+    meta/universe.csv                 ticker,name,sector,industry,type,source
+    meta/sp500_membership.csv         ticker,start,end  (point-in-time S&P 500 intervals)
+    meta/rates.csv                    date,dtb3  (3-month T-bill, % p.a., FRED DTB3)
+    meta/manifest.json                per dataset: provider, fetch time, start/end, rows, failures
+    meta/failures.csv, meta/quality.csv
+
+Conventions
+-----------
+- **Daily**: naive DatetimeIndex (trading date). ``open, high, low, close`` are split- AND
+  dividend-adjusted with one common factor per day, ``volume`` is split-adjusted and
+  ``close_raw`` is the unadjusted close (for price and dollar-volume filters).
+- **Intraday**: naive exchange-local timestamps (US: America/New_York, EU: Europe/Berlin), each
+  bar labelled by its START time, regular session only (US 09:30-16:00, DAX 09:00-17:30).
+- Values are stored as float32 (relative precision ~6e-8, far below any price tick) so that the
+  transfer bundle (``quantdesk.bundle``) round-trips bit for bit. Readers return float64.
+- Writers merge into existing files and replace them atomically (temp file + ``os.replace``):
+  an interrupted run never leaves a half-written file and never loses existing history.
+
+Strategies never read files directly; they go through ``quantdesk.data`` (``source="local"``).
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+import re
+from collections.abc import Iterable
+from datetime import UTC, datetime
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+log = logging.getLogger(__name__)
+
+DAILY_COLS = ["open", "high", "low", "close", "volume", "close_raw"]
+INTRADAY_COLS = ["open", "high", "low", "close", "volume"]
+UNIVERSE_COLS = ["ticker", "name", "sector", "industry", "type", "source"]
+MEMBERSHIP_COLS = ["ticker", "start", "end"]
+DTYPE = "float32"
+
+# Regular sessions in exchange-local time (same hours as quantdesk/strategies/opening.py).
+MARKETS = {
+    "US": {"tz": "America/New_York", "open": "09:30", "close": "16:00"},
+    "EU": {"tz": "Europe/Berlin", "open": "09:00", "close": "17:30"},
+}
+
+
+# ------------------------------------------------------------------------------ paths
+def root(path: str | os.PathLike | None = None) -> Path:
+    """Store root: explicit argument, else env ``QUANTDESK_STORE``, else ``data/store``."""
+    return Path(path or os.environ.get("QUANTDESK_STORE", "data/store"))
+
+
+def meta_dir(store: str | os.PathLike | None = None) -> Path:
+    return root(store) / "meta"
+
+
+# File-name-safe ticker encoding. Upper-case letters, digits and '-' are kept; everything else is
+# an escape that starts with '_' and is lower-case, so names never collide on case-insensitive
+# file systems (macOS) and decoding is unambiguous.
+_ESC = {"_": "__", "^": "_i", "=": "_e", "/": "_s", ".": "_d"}
+_UNESC = {v[1]: k for k, v in _ESC.items()}
+
+
+def ticker_to_file(ticker: str) -> str:
+    out = []
+    for ch in ticker:
+        if ch in _ESC:
+            out.append(_ESC[ch])
+        elif ch.isascii() and (ch.isupper() or ch.isdigit() or ch == "-"):
+            out.append(ch)
+        elif ch.isascii() and ch.islower():
+            out.append("_l" + ch)
+        else:
+            out.append(f"_x{ord(ch):04x}")
+    return "".join(out)
+
+
+def file_to_ticker(name: str) -> str:
+    out, i = [], 0
+    while i < len(name):
+        ch = name[i]
+        if ch != "_":
+            out.append(ch)
+            i += 1
+            continue
+        code = name[i + 1]
+        if code in _UNESC:
+            out.append(_UNESC[code])
+            i += 2
+        elif code == "l":
+            out.append(name[i + 2])
+            i += 3
+        elif code == "x":
+            out.append(chr(int(name[i + 2:i + 6], 16)))
+            i += 6
+        else:
+            raise ValueError(f"bad escape in store file name {name!r}")
+    return "".join(out)
+
+
+def daily_path(ticker: str, store=None) -> Path:
+    return root(store) / "daily" / f"{ticker_to_file(ticker)}.parquet"
+
+
+def intraday_dir(symbol: str, store=None) -> Path:
+    return root(store) / "intraday" / ticker_to_file(symbol)
+
+
+# ------------------------------------------------------------------------- low-level io
+def _atomic_write_parquet(df: pd.DataFrame, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    df = df.copy()
+    df.index = pd.DatetimeIndex(df.index).as_unit("ns")   # one time unit across pandas versions
+    try:
+        df.to_parquet(tmp, engine="pyarrow", compression="zstd", index=True)
+        os.replace(tmp, path)
+    finally:
+        if tmp.exists():
+            tmp.unlink()
+
+
+def atomic_write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(text)
+    os.replace(tmp, path)
+
+
+def atomic_write_csv(df: pd.DataFrame, path: Path, **kw) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    df.to_csv(tmp, **kw)
+    os.replace(tmp, path)
+
+
+def _read_parquet(path: Path) -> pd.DataFrame:
+    df = pd.read_parquet(path, engine="pyarrow")
+    df.index = pd.DatetimeIndex(df.index)
+    df.index.name = "date" if "daily" in path.parts else "dt"
+    return df
+
+
+# ------------------------------------------------------------------------ canonical form
+def canonical_daily(df: pd.DataFrame) -> pd.DataFrame:
+    """Validate and normalise a daily frame to the store layout (raises on missing columns)."""
+    df = df.copy()
+    df.columns = [str(c).lower() for c in df.columns]
+    if "close_raw" not in df.columns and "close" in df.columns:
+        raise ValueError("daily frame needs close_raw (unadjusted close)")
+    missing = [c for c in DAILY_COLS if c not in df.columns]
+    if missing:
+        raise ValueError(f"daily frame is missing columns {missing}")
+    idx = pd.DatetimeIndex(pd.to_datetime(df.index))
+    if idx.tz is not None:
+        idx = idx.tz_localize(None)
+    df.index = idx.normalize()
+    df.index.name = "date"
+    df = df[DAILY_COLS].apply(pd.to_numeric, errors="coerce").astype("float64")
+    df = df[df["close"].notna()]
+    df = df[~df.index.duplicated(keep="last")].sort_index()
+    return df
+
+
+def canonical_intraday(df: pd.DataFrame, market: str) -> pd.DataFrame:
+    """Normalise 1-minute bars: tz-aware input is converted to exchange time; regular session."""
+    df = df.copy()
+    df.columns = [str(c).lower() for c in df.columns]
+    if "volume" not in df.columns:
+        df["volume"] = np.nan
+    missing = [c for c in INTRADAY_COLS if c not in df.columns]
+    if missing:
+        raise ValueError(f"intraday frame is missing columns {missing}")
+    idx = pd.DatetimeIndex(pd.to_datetime(df.index))
+    if idx.tz is not None:
+        idx = idx.tz_convert(MARKETS[market]["tz"]).tz_localize(None)
+    df.index = idx
+    df.index.name = "dt"
+    df = df[INTRADAY_COLS].apply(pd.to_numeric, errors="coerce").astype("float64")
+    df = session_filter(df.dropna(subset=["close"]), market)
+    return df[~df.index.duplicated(keep="last")].sort_index()
+
+
+def session_filter(df: pd.DataFrame, market: str) -> pd.DataFrame:
+    """Keep bars that START inside the regular session [open, close) on weekdays."""
+    if df.empty:
+        return df
+    m = MARKETS[market]
+    out = df.between_time(m["open"], m["close"], inclusive="left")
+    return out[out.index.dayofweek < 5]
+
+
+# --------------------------------------------------------------------------------- daily
+def _rescale_old(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
+    """Bring old rows onto the adjustment basis of ``new`` using their overlapping dates.
+
+    A provider re-adjusts the whole history after every dividend or split. If the overlap shows
+    a different adjustment factor, old prices are multiplied by the median price ratio and old
+    volume by the median volume ratio (a split changes both, a dividend only prices).
+    """
+    common = old.index.intersection(new.index)
+    if len(common) == 0:
+        return old
+    o, n = old.loc[common], new.loc[common]
+    pr = (n["close"] / o["close"]).replace([np.inf, -np.inf], np.nan).dropna()
+    vr = (n["volume"] / o["volume"]).replace([np.inf, -np.inf], np.nan)
+    vr = vr[(o["volume"] > 0) & (n["volume"] > 0)].dropna()
+    old = old.copy()
+    if len(pr) and abs(pr.median() - 1) > 1e-5:
+        k = float(pr.median())
+        old[["open", "high", "low", "close"]] *= k
+        log.info("rescaled stored prices by %.6f to the new adjustment basis", k)
+    # ignore volume noise from a partial last day: only act on clear split-like ratios
+    if len(vr) >= 2 and abs(vr.median() - 1) > 0.05:
+        old["volume"] *= float(vr.median())
+    return old
+
+
+def merge_daily(old: pd.DataFrame | None, new: pd.DataFrame) -> pd.DataFrame:
+    """New rows win on overlapping dates; old rows outside the new range are kept (rescaled)."""
+    new = canonical_daily(new)
+    if old is None or old.empty:
+        return new
+    old = _rescale_old(old.astype("float64"), new)
+    merged = pd.concat([old[~old.index.isin(new.index)], new]).sort_index()
+    return merged[DAILY_COLS]
+
+
+def write_daily(ticker: str, df: pd.DataFrame, store=None) -> pd.DataFrame:
+    """Merge ``df`` into ``daily/<ticker>.parquet`` and return the merged frame."""
+    path = daily_path(ticker, store)
+    old = _read_parquet(path) if path.exists() else None
+    merged = merge_daily(old, df)
+    _atomic_write_parquet(merged.astype(DTYPE), path)
+    return merged
+
+
+def list_daily(store=None) -> list[str]:
+    d = root(store) / "daily"
+    if not d.exists():
+        return []
+    return sorted(file_to_ticker(p.stem) for p in d.glob("*.parquet") if not p.name.startswith("."))
+
+
+def read_daily_one(ticker: str, store=None) -> pd.DataFrame:
+    path = daily_path(ticker, store)
+    if not path.exists():
+        return pd.DataFrame(columns=DAILY_COLS, dtype="float64")
+    return _read_parquet(path).astype("float64")
+
+
+def last_daily_date(ticker: str, store=None) -> pd.Timestamp | None:
+    path = daily_path(ticker, store)
+    if not path.exists():
+        return None
+    idx = pd.read_parquet(path, columns=["close"]).index
+    return pd.Timestamp(idx.max()) if len(idx) else None
+
+
+def read_daily(tickers: Iterable[str] | None = None, start: str | None = None,
+               fields: Iterable[str] = ("close",), store=None) -> dict[str, pd.DataFrame]:
+    """Wide frames per field: ``{"close": DataFrame(date x ticker), ...}``.
+
+    Tickers without a file are left out (with a log warning).
+    """
+    fields = list(fields)
+    bad = [f for f in fields if f not in DAILY_COLS]
+    if bad:
+        raise ValueError(f"unknown fields {bad}; choose from {DAILY_COLS}")
+    tickers = list(dict.fromkeys(tickers)) if tickers is not None else list_daily(store)
+    cols: dict[str, dict[str, pd.Series]] = {f: {} for f in fields}
+    missing = []
+    for t in tickers:
+        path = daily_path(t, store)
+        if not path.exists():
+            missing.append(t)
+            continue
+        df = pd.read_parquet(path, columns=fields, engine="pyarrow")
+        df.index = pd.DatetimeIndex(df.index)
+        if start is not None:
+            df = df[df.index >= pd.Timestamp(start)]
+        for f in fields:
+            cols[f][t] = df[f].astype("float64")
+    if missing:
+        log.warning("not in store (%d): %s", len(missing), ", ".join(missing[:20])
+                    + (" ..." if len(missing) > 20 else ""))
+    out = {}
+    for f in fields:
+        frame = pd.DataFrame(cols[f]) if cols[f] else pd.DataFrame(dtype="float64")
+        frame.index = pd.DatetimeIndex(frame.index, name="date")
+        out[f] = frame.sort_index()
+    return out
+
+
+# ------------------------------------------------------------------------------ intraday
+def write_intraday(symbol: str, df: pd.DataFrame, market: str, store=None) -> int:
+    """Merge canonical 1-minute bars into the per-year files; returns rows written."""
+    df = canonical_intraday(df, market)
+    if df.empty:
+        return 0
+    d = intraday_dir(symbol, store)
+    for year, part in df.groupby(df.index.year):
+        path = d / f"{year}.parquet"
+        if path.exists():
+            old = _read_parquet(path).astype("float64")
+            part = pd.concat([old[~old.index.isin(part.index)], part]).sort_index()
+        _atomic_write_parquet(part[INTRADAY_COLS].astype(DTYPE), path)
+    return len(df)
+
+
+def list_intraday(store=None) -> list[str]:
+    d = root(store) / "intraday"
+    if not d.exists():
+        return []
+    return sorted(file_to_ticker(p.name) for p in d.iterdir() if p.is_dir())
+
+
+def intraday_years(symbol: str, store=None) -> list[int]:
+    d = intraday_dir(symbol, store)
+    return sorted(int(p.stem) for p in d.glob("*.parquet")) if d.exists() else []
+
+
+def last_intraday_ts(symbol: str, store=None) -> pd.Timestamp | None:
+    years = intraday_years(symbol, store)
+    if not years:
+        return None
+    df = _read_parquet(intraday_dir(symbol, store) / f"{years[-1]}.parquet")
+    return pd.Timestamp(df.index.max()) if len(df) else None
+
+
+def intraday_market(symbol: str, store=None) -> str:
+    """Market of a stored intraday symbol, from the manifest (default US)."""
+    info = read_manifest(store).get("datasets", {}).get(f"intraday/{symbol}", {})
+    return info.get("market", "EU" if symbol in ("^GDAXI", "DAX") else "US")
+
+
+def read_intraday_1min(symbol: str, start=None, end=None, store=None) -> pd.DataFrame:
+    years = intraday_years(symbol, store)
+    if start is not None:
+        years = [y for y in years if y >= pd.Timestamp(start).year]
+    if end is not None:
+        years = [y for y in years if y <= pd.Timestamp(end).year]
+    if not years:
+        return pd.DataFrame(columns=INTRADAY_COLS, dtype="float64")
+    d = intraday_dir(symbol, store)
+    df = pd.concat([_read_parquet(d / f"{y}.parquet") for y in years]).astype("float64")
+    if start is not None:
+        df = df[df.index >= pd.Timestamp(start)]
+    if end is not None:
+        e = pd.Timestamp(end)
+        # a plain date includes that whole day
+        df = df[df.index < e + pd.Timedelta(days=1)] if e == e.normalize() else df[df.index <= e]
+    return df.sort_index()
+
+
+def resample_session(df: pd.DataFrame, interval: str, market: str) -> pd.DataFrame:
+    """Aggregate 1-minute bars to ``interval`` inside each session, anchored at the open.
+
+    Bins start at the session open (09:30, 09:35, ... for US 5-minute bars) and are labelled by
+    their start time. A bar never spans two sessions. OHLC = first/max/min/last, volume = sum.
+    """
+    if df.empty:
+        return df.copy()
+    step = pd.Timedelta(interval)
+    if step == pd.Timedelta("1min"):
+        return session_filter(df, market).copy()
+    df = session_filter(df, market)
+    m = MARKETS[market]
+    oh, om = (int(x) for x in m["open"].split(":"))
+    day = df.index.normalize()
+    open_ts = day + pd.Timedelta(hours=oh, minutes=om)
+    k = (df.index - open_ts) // step
+    label = open_ts + k * step
+    g = df.groupby(label)
+    out = pd.DataFrame({
+        "open": g["open"].first(), "high": g["high"].max(), "low": g["low"].min(),
+        "close": g["close"].last(), "volume": g["volume"].sum(min_count=1),
+    })
+    out.index = pd.DatetimeIndex(out.index, name="dt")
+    return out
+
+
+def read_intraday(symbol: str, start=None, end=None, interval: str = "5min",
+                  market: str | None = None, store=None) -> pd.DataFrame:
+    """Bars of ``interval`` (default 5 minutes) in exchange-local naive time, columns
+    ``open, high, low, close, volume``: the layout of ``quantdesk.data.load_intraday_store``."""
+    market = market or intraday_market(symbol, store)
+    df = read_intraday_1min(symbol, start, end, store)
+    return resample_session(df, interval, market)
+
+
+# --------------------------------------------------------------------------------- meta
+def read_universe(store=None) -> pd.DataFrame:
+    p = meta_dir(store) / "universe.csv"
+    if not p.exists():
+        return pd.DataFrame(columns=UNIVERSE_COLS)
+    return pd.read_csv(p, dtype=str, keep_default_na=False)
+
+
+def write_universe(df: pd.DataFrame, store=None) -> None:
+    atomic_write_csv(df[UNIVERSE_COLS], meta_dir(store) / "universe.csv", index=False)
+
+
+def read_membership(store=None) -> pd.DataFrame:
+    """S&P 500 membership intervals: ``ticker, start, end`` (end exclusive; NaT = still in)."""
+    p = meta_dir(store) / "sp500_membership.csv"
+    if not p.exists():
+        return pd.DataFrame(columns=MEMBERSHIP_COLS)
+    df = pd.read_csv(p, dtype={"ticker": str}, keep_default_na=False)
+    df["start"] = pd.to_datetime(df["start"])
+    df["end"] = pd.to_datetime(df["end"].replace("", None))
+    return df
+
+
+def members_on(date, membership: pd.DataFrame | None = None, store=None) -> list[str]:
+    """Tickers in the S&P 500 on ``date`` (point in time)."""
+    m = read_membership(store) if membership is None else membership
+    d = pd.Timestamp(date)
+    live = (m["start"] <= d) & (m["end"].isna() | (m["end"] > d))
+    return sorted(m.loc[live, "ticker"])
+
+
+def read_rates(store=None) -> pd.Series:
+    """3-month T-bill rate in % p.a. (FRED DTB3), indexed by date."""
+    p = meta_dir(store) / "rates.csv"
+    if not p.exists():
+        return pd.Series(dtype=float, name="dtb3")
+    df = pd.read_csv(p, parse_dates=["date"])
+    return df.set_index("date")["dtb3"].astype(float)
+
+
+def read_manifest(store=None) -> dict:
+    p = meta_dir(store) / "manifest.json"
+    return json.loads(p.read_text()) if p.exists() else {"datasets": {}}
+
+
+def update_manifest(key: str, info: dict, store=None) -> dict:
+    """Merge ``info`` into ``manifest["datasets"][key]`` (adds a fetch time)."""
+    man = read_manifest(store)
+    ds = man.setdefault("datasets", {})
+    ds[key] = {**ds.get(key, {}), **info,
+               "fetched_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    man["updated_at"] = ds[key]["fetched_at"]
+    atomic_write_text(meta_dir(store) / "manifest.json", json.dumps(man, indent=1, default=str))
+    return man
+
+
+def manifest_summary(store=None) -> dict:
+    """Short description of the store for pipeline outputs (providers and coverage)."""
+    man = read_manifest(store)
+    out = {"root": str(root(store)), "updated_at": man.get("updated_at"), "datasets": {}}
+    for k, v in man.get("datasets", {}).items():
+        if k.startswith("intraday/") or k in ("daily", "universe", "sp500_membership", "rates"):
+            out["datasets"][k] = {f: v.get(f) for f in
+                                  ("provider", "start", "end", "tickers", "rows", "note")
+                                  if v.get(f) is not None}
+    return out
+
+
+# ----------------------------------------------------------------------------- coverage
+def _dir_size(p: Path) -> int:
+    return sum(f.stat().st_size for f in p.rglob("*") if f.is_file()) if p.exists() else 0
+
+
+def coverage(store=None, gap_days: int = 7) -> pd.DataFrame:
+    """One row per stored series: kind, symbol, rows, first, last, max gap (days), bytes."""
+    rows = []
+    for t in list_daily(store):
+        path = daily_path(t, store)
+        idx = pd.read_parquet(path, columns=["close"]).index
+        idx = pd.DatetimeIndex(idx)
+        gaps = idx.to_series().diff().dt.days
+        rows.append({"kind": "daily", "symbol": t, "rows": len(idx),
+                     "first": idx.min() if len(idx) else None,
+                     "last": idx.max() if len(idx) else None,
+                     "max_gap_days": int(gaps.max()) if len(idx) > 1 else 0,
+                     "gaps": int((gaps > gap_days).sum()), "bytes": path.stat().st_size})
+    for s in list_intraday(store):
+        d = intraday_dir(s, store)
+        df = read_intraday_1min(s, store=store)
+        days = pd.DatetimeIndex(df.index.normalize().unique())
+        gaps = days.to_series().diff().dt.days
+        rows.append({"kind": "intraday", "symbol": s, "rows": len(df),
+                     "first": df.index.min() if len(df) else None,
+                     "last": df.index.max() if len(df) else None,
+                     "max_gap_days": int(gaps.max()) if len(days) > 1 else 0,
+                     "gaps": int((gaps > gap_days).sum()), "bytes": _dir_size(d)})
+    cols = ["kind", "symbol", "rows", "first", "last", "max_gap_days", "gaps", "bytes"]
+    return pd.DataFrame(rows, columns=cols)
+
+
+def disk_usage(store=None) -> dict[str, int]:
+    r = root(store)
+    return {k: _dir_size(r / k) for k in ("daily", "intraday", "meta")}
+
+
+_SAFE_RE = re.compile(r"^[A-Za-z0-9_\-]+$")
+
+
+def is_safe_file_stem(stem: str) -> bool:
+    return bool(_SAFE_RE.match(stem))
