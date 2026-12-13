@@ -16,14 +16,14 @@ world:
     ^GDAXI: {name: DAX, sub: Germany}
     ^FTSE: {name: FTSE 100, sub: UK}
     ^N225: {name: Nikkei 225, sub: Japan}
-    EEM: {name: Emerging markets, sub: MSCI EM ETF}
+    EEM: {name: Emerging mkts, sub: MSCI EM ETF}
   Commodities:
     GC=F: {name: Gold, sub: $/oz · future}
     SI=F: {name: Silver, sub: $/oz · future}
     BZ=F: {name: Brent crude, sub: $/bbl · future}
     CL=F: {name: WTI crude, sub: $/bbl · future}
   Bonds:
-    US2Y: {name: US 2Y, sub: Treasury yield, yield: ["treasury:2 Yr", "yahoo:2YY=F", fred:DGS2]}
+    US2Y: {name: US 2Y, sub: Treasury yield, yield: ["treasury:2 Yr", fred:DGS2]}
     US10Y: {name: US 10Y, sub: Treasury yield, yield: ["yahoo:^TNX", "treasury:10 Yr", fred:DGS10]}
     US30Y: {name: US 30Y, sub: Treasury yield, yield: ["yahoo:^TYX", "treasury:30 Yr", fred:DGS30]}
     DE2Y: {name: Bund 2Y, sub: German yield, yield: [bundesbank:D.I.ZST.ZI.EUR.S1311.B.A604.R02XX.R.A.A._Z._Z.A]}
