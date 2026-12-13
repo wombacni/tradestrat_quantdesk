@@ -3,6 +3,14 @@
 Human-written release notes. Every individual commit is also listed on the dashboard's
 Changelog page, and `history/metrics.csv` records how results change run by run.
 
+## 0.8.0 · 2026-12-13
+
+- **Local data store** for research (`data/store/`, Parquet): daily OHLCV with split- and
+  dividend-adjusted prices plus the raw close, 1-minute intraday bars in exchange time, universe,
+  point-in-time S&P 500 membership and T-bill rates. Built once with `scripts/fetch_data.py`
+  (Yahoo, Alpaca, Dukascopy; CSV and Bloomberg adapters), packed into GitHub release assets and
+  used with `python -m quantdesk.pipeline --source local`. See docs/DATA.md
+
 ## 0.7.1 · 2026-12-13
 
 - Removed the strategies **Trend pullback · Indices (long-term)**, **Opening · US intraday momentum**

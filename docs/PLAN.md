@@ -78,7 +78,8 @@ synthetic smoke run. Merge to `main` and the dashboard rebuilds with real data.
 | Fallback prices | Stooq CSV | Per-ticker fallback when Yahoo misses a ticker. |
 | ETF holdings | Fitted from returns (NNLS) | Avoids look-ahead from today's holdings file. Issuer CSVs (iShares, SPDR) are an optional later input. |
 | Risk-free rate | FRED `DTB3` (planned) | For excess-return Sharpe and cash yield. |
-| Upgrade path | Tiingo / Alpaca / Polygon / EODHD | Free tiers with an API key, stored as an Actions secret. |
+| Research store (local) | Yahoo daily (~7,000 US tickers from 2000), Alpaca 1-min QQQ/SPY (2016+), Dukascopy 1-min DAX CFD (2013+), S&P 500 membership, FRED DTB3 | Downloaded once on a PC with `scripts/fetch_data.py`, moved via a GitHub release, read with `--source local`. Provider-agnostic Parquet format; Bloomberg / CSV adapters for later. |
+| Upgrade path | Bloomberg / Norgate / Polygon / EODHD | Plug in as a provider of the local store (`quantdesk/providers/`). |
 
 ## 4. Dashboard (summary, details in [DASHBOARD.md](DASHBOARD.md))
 
@@ -117,7 +118,8 @@ synthetic smoke run. Merge to `main` and the dashboard rebuilds with real data.
 - Walk-forward / out-of-sample split shown on every strategy (in-sample shaded)
 - Parameter-sensitivity heatmaps (e.g. entry z × lookback) to spot overfitting
 - Trade list per strategy (entry/exit, holding period, P&L), and realistic short-borrow cost
-- Survivorship-bias-aware universes (point-in-time index membership where obtainable)
+- Survivorship-bias-aware universes (point-in-time index membership where obtainable;
+  S&P 500 membership is in the local store since Dec 2026, delisted prices still need a paid vendor)
 
 ### Phase 2: more strategies
 - **Pairs:** automated pair *discovery* (cointegration screen within sectors), Kalman-filter
