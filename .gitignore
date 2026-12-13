@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+# price cache (restored by actions/cache in CI)
+data/cache/
+# generated dashboard data (built by the Pages workflow)
+site/data/*.json
+!site/data/.gitkeep
+.DS_Store

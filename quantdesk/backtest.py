@@ -1,0 +1,54 @@
+"""Vectorised daily backtester.
+
+Convention (the one rule that prevents look-ahead bias):
+a strategy returns *target weights* computed with information up to and
+including the close of day ``t``. Those weights are held from the close of ``t``
+to the close of ``t+1``, so they earn day ``t+1``'s return. Costs are charged on
+the change in weights (turnover) at the moment of trading.
+
+Weights are fractions of capital: +0.5 = long half the book, -0.5 = short half.
+Unallocated capital earns zero (no cash yield modelled yet - see roadmap).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import pandas as pd
+
+
+@dataclass
+class BacktestResult:
+    returns: pd.Series                 # daily net strategy returns
+    gross_returns: pd.Series
+    weights: pd.DataFrame              # weights actually held each day
+    turnover: pd.Series
+    costs: pd.Series
+    extras: dict = field(default_factory=dict)
+
+    @property
+    def equity(self) -> pd.Series:
+        return (1 + self.returns).cumprod()
+
+
+def run_backtest(prices: pd.DataFrame, target_weights: pd.DataFrame,
+                 cost_bps: float = 5.0) -> BacktestResult:
+    prices = prices.sort_index()
+    asset_rets = prices.pct_change(fill_method=None).fillna(0.0)
+    w = target_weights.reindex(prices.index).reindex(columns=prices.columns).fillna(0.0)
+
+    held = w.shift(1).fillna(0.0)                      # weights decided at t-1 close
+    gross = (held * asset_rets).sum(axis=1)
+
+    turnover = w.diff().abs().sum(axis=1)
+    turnover.iloc[0] = w.iloc[0].abs().sum()
+    costs = turnover * cost_bps / 1e4
+    # cost of trading at close t is realised in day t's P&L
+    net = gross - costs
+
+    first = w.abs().sum(axis=1).gt(0).idxmax() if w.abs().values.any() else w.index[0]
+    sl = slice(first, None)
+    return BacktestResult(
+        returns=net.loc[sl], gross_returns=gross.loc[sl], weights=held.loc[sl],
+        turnover=turnover.loc[sl], costs=costs.loc[sl],
+    )

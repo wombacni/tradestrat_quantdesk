@@ -1,0 +1,90 @@
+# QuantDesk strategy configuration.
+# Every change to this file is versioned in git and shows up on the dashboard's
+# "Changelog" page, so parameter changes are traceable over time.
+
+backtest:
+  start: "2012-01-01"          # first date of price history requested
+  benchmark: SPY
+  cost_bps: 5                  # one-way transaction cost per unit of turnover, basis points
+  initial_capital: 100000
+
+strategies:
+
+  # ---------------------------------------------------------------- pairs
+  - id: pairs_classic
+    name: Pairs · Classic pairs
+    family: pairs
+    enabled: true
+    params:
+      pairs:                    # [leg A, leg B] - long A / short B when spread is cheap
+        - [KO, PEP]
+        - [XOM, CVX]
+        - [V, MA]
+        - [EWA, EWC]
+        - [HD, LOW]
+      hedge_lookback: 120       # rolling OLS window for the hedge ratio (days)
+      z_lookback: 60            # window for spread mean / std
+      entry_z: 2.0
+      exit_z: 0.5
+      stop_z: 4.0
+      coint_lookback: 252       # Engle-Granger test window
+      coint_pvalue: 0.10        # trade a pair only while p-value is below this
+      max_hold_days: 60
+
+  # ------------------------------------------------------------- momentum
+  - id: momentum_sectors_xs
+    name: Momentum · Sector rotation
+    family: momentum
+    enabled: true
+    params:
+      mode: cross_sectional
+      universe: [XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY]
+      lookback: 252             # 12-month formation period
+      skip: 21                  # skip the most recent month (short-term reversal)
+      top_n: 3
+      rebalance: monthly
+      absolute_filter: true     # hold cash instead of a winner whose own return is < 0
+
+  - id: momentum_multiasset_ts
+    name: Momentum · Multi-asset trend
+    family: momentum
+    enabled: true
+    params:
+      mode: time_series
+      universe: [SPY, EFA, EEM, TLT, IEF, GLD, DBC, VNQ]
+      lookback: 252
+      skip: 0
+      vol_target: 0.10          # annualised target volatility per sleeve
+      vol_lookback: 63
+      max_leverage: 1.0         # cap on gross exposure
+      long_only: false
+      rebalance: monthly
+
+  # --------------------------------------------------------- ETF tracking
+  - id: etf_xlk_basket
+    name: ETF vs basket · XLK
+    family: etf_tracking
+    enabled: true
+    params:
+      etf: XLK
+      constituents: [AAPL, MSFT, NVDA, AVGO, ORCL, CRM, CSCO, AMD, ADBE, ACN, IBM, QCOM, TXN, INTU, NOW]
+      fit_lookback: 126         # rolling window for the replicating-basket fit (days)
+      refit_every: 21           # re-estimate weights monthly
+      z_lookback: 60
+      entry_z: 2.0
+      exit_z: 0.5
+      max_hold_days: 20
+
+  - id: etf_xle_basket
+    name: ETF vs basket · XLE
+    family: etf_tracking
+    enabled: true
+    params:
+      etf: XLE
+      constituents: [XOM, CVX, COP, EOG, WMB, SLB, KMI, PSX, MPC, OKE, VLO, OXY, BKR, FANG, HAL]
+      fit_lookback: 126
+      refit_every: 21
+      z_lookback: 60
+      entry_z: 2.0
+      exit_z: 0.5
+      max_hold_days: 20
