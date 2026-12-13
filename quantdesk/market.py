@@ -103,6 +103,14 @@ def asset_stats(close: pd.Series, volume: pd.Series | None, cfg: dict) -> tuple[
         "date": c.index[-1].strftime("%Y-%m-%d"),
         "ret_1d": ret(1), "ret_5d": ret(5), "ret_20d": ret(20), "ret_ytd": ytd,
         "sigma_move": _f(moves.iloc[-1]),
+        # EWMA daily sigma and what it means over a week / month (square-root-of-time)
+        "sigma_day": _f(sig.iloc[-1]),
+        "sigma_week": _f(sig.iloc[-1] * np.sqrt(5)),
+        "sigma_month": _f(sig.iloc[-1] * np.sqrt(21)),
+        "range_month_1s": [_f(last * np.exp(-sig.iloc[-1] * np.sqrt(21))),
+                           _f(last * np.exp(sig.iloc[-1] * np.sqrt(21)))],
+        "range_month_2s": [_f(last * np.exp(-2 * sig.iloc[-1] * np.sqrt(21))),
+                           _f(last * np.exp(2 * sig.iloc[-1] * np.sqrt(21)))],
         "ewma_vol": _f(sig.iloc[-1] * np.sqrt(TD)),
         "rv": _f(rv.iloc[-1]),
         "rv_mean": _f(rv_mean.iloc[-1]),
@@ -113,6 +121,7 @@ def asset_stats(close: pd.Series, volume: pd.Series | None, cfg: dict) -> tuple[
         "rv_pct_5y": percentile_rank(rv.iloc[-5 * base:], rv.iloc[-1]),
         "two_sigma_rate_1y": float((last_moves.abs() > 2).mean()) if len(last_moves) else None,
         "two_sigma_days_1y": int((last_moves.abs() > 2).sum()),
+        "two_sigma_days_expected": round(0.0455 * len(last_moves), 1),
         "spark": [round(float(v), 4) for v in c.iloc[-60:].values],
         "above_sma50": bool(last > c.iloc[-50:].mean()) if len(c) >= 50 else None,
         "above_sma200": bool(last > c.iloc[-200:].mean()) if len(c) >= 200 else None,
@@ -329,6 +338,7 @@ def narrative(sectors_tbl: list[dict], spreads: list[dict], reg: dict, intraday:
 
     Only statistics that cross a threshold produce a note, so a quiet day shows few.
     """
+    nm = lambda t: names.get(t, t)  # noqa: E731
     out = []
     ranked = sorted([s for s in sectors_tbl if s.get("rel_1d") is not None],
                     key=lambda s: s["score"], reverse=True)
@@ -338,33 +348,37 @@ def narrative(sectors_tbl: list[dict], spreads: list[dict], reg: dict, intraday:
         if inflow and outflow:
             out.append({
                 "kind": "rotation",
-                "title": "Into " + ", ".join(names.get(s["ticker"], s["ticker"]) for s in inflow),
-                "detail": " · ".join(f"{s['ticker']} {s['rel_1d'] * 100:+.1f}%" for s in inflow)
-                + " vs SPY  ←  out of "
-                + ", ".join(f"{s['ticker']} {s['rel_1d'] * 100:+.1f}%" for s in outflow),
+                "title": "Rotation into " + " & ".join(nm(s["ticker"]) for s in inflow),
+                "detail": ", ".join(f"{nm(s['ticker'])} {s['rel_1d'] * 100:+.1f}%" for s in inflow)
+                + " vs S&P 500. Lagging: "
+                + ", ".join(f"{nm(s['ticker'])} {s['rel_1d'] * 100:+.1f}%" for s in outflow),
             })
     for sp in spreads:
         if sp.get("z5") is not None and abs(sp["z5"]) >= 1.5:
-            lead = sp["name"].split(" vs ")
-            winner = lead[0] if sp["z5"] > 0 else (lead[1] if len(lead) > 1 else lead[0])
-            out.append({"kind": "spread", "title": f"{sp['name']}: {sp['z5']:+.1f}σ",
-                        "detail": f"5-day move favours {winner.lower()}, unusual vs past year"})
+            legs = sp["name"].split(" vs ")
+            winner = legs[0] if sp["z5"] > 0 else (legs[1] if len(legs) > 1 else legs[0])
+            out.append({"kind": "spread", "title": f"{sp['name']}: unusual 5-day move",
+                        "detail": f"{sp['d5'] * 100:+.1f}% in favour of {winner.lower()}, "
+                                  f"{abs(sp['z5']):.1f}σ vs the past year"})
     if reg.get("vix_term") is not None and reg["vix_term"] > 1:
         out.append({"kind": "vol", "title": "VIX curve inverted",
-                    "detail": f"VIX/VIX3M {reg['vix_term']:.2f}: near-term stress priced"})
+                    "detail": f"Near-term fear above 3-month (ratio {reg['vix_term']:.2f}): "
+                              "typical of stress"})
     pct = reg.get("avg_corr_pct_1y")
     if pct is not None and pct > 0.8:
-        out.append({"kind": "corr", "title": "Macro-driven tape",
-                    "detail": f"Sector correlation in the top {100 - pct * 100:.0f}% of the year"})
+        out.append({"kind": "corr", "title": "Sectors moving together",
+                    "detail": "Correlation near a 1-year high: macro news drives the tape"})
     elif pct is not None and pct < 0.2:
-        out.append({"kind": "corr", "title": "Low correlation",
-                    "detail": "Sectors move independently: rotation market"})
+        out.append({"kind": "corr", "title": "Sectors moving independently",
+                    "detail": "Correlation near a 1-year low: a rotation / stock-picker's market"})
     if intraday:
         hot = [t for t, v in intraday["tod_rvol"].items() if v and v >= 1.5]
         if hot:
-            out.append({"kind": "volume", "title": "Heavy volume in " + ", ".join(hot[:3]),
-                        "detail": " · ".join(f"{t} {intraday['tod_rvol'][t]:.1f}× normal for "
-                                             "this time" for t in hot[:3])})
+            top = hot[0]
+            out.append({"kind": "volume",
+                        "title": "Heavy trading in " + ", ".join(nm(t) for t in hot[:3]),
+                        "detail": f"{nm(top)}: {intraday['tod_rvol'][top]:.1f}× its usual volume "
+                                  "for this time of day"})
     return out
 
 
@@ -436,6 +450,7 @@ def build_market(cfg: dict, daily: dict[str, pd.DataFrame],
         "notes": narrative(sectors_tbl, spreads, reg, intraday, names),
         "assets": list(rows.values()),
         "groups": list(cfg["groups"].keys()),
+        "short_names": cfg.get("short_names", {}),
         "sectors": sectors_tbl,
         "rotation": list(rmap.values()),
         "spreads": spreads,

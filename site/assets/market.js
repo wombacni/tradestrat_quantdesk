@@ -1,10 +1,13 @@
-// Market (home): Overview · Rotation · Volatility. Details live behind tabs and (i) toggles.
+// Market (home): Overview · Rotation · Volatility.
+// Volatility is shown the way a trader uses it: "how big is a normal day / month, and is today unusual?"
+// Annualized numbers stay available as secondary detail.
 import { lineChart, rotationChart, cssVar, fmtDate } from "./charts.js";
-import { $, $$, getJSON, pct, sgnPct, num, sgn, cls, esc, price, stat, head, bindInfo, seg, bindSeg, spark, heatStyle, zbar } from "./util.js";
+import { $, $$, getJSON, pct, sgnPct, num, sgn, cls, esc, price, stat, head, bindInfo, seg, bindSeg, chips, level, spark, heatStyle, zbar } from "./util.js";
 
 const state = { days: 252, group: "All", window: "1d", asset: null };
 const PULSE = ["SPY", "QQQ", "IWM", "^VIX", "TLT", "GLD"];
 const TABS = [["overview", "Overview"], ["rotation", "Rotation"], ["vol", "Volatility"]];
+const SQ252 = Math.sqrt(252);
 const QCOLOR = () => ({ Leading: cssVar("--up"), Weakening: cssVar("--s4"), Lagging: cssVar("--down"), Improving: cssVar("--s1") });
 const ICON = {
   rotation: '<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
@@ -15,27 +18,31 @@ const ICON = {
 };
 const icon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k] || ICON.spread}</svg>`;
 
-function regimeOf(p) {
-  if (p == null) return ["normal", "–"];
-  if (p < 0.25) return ["calm", "Calm"];
-  if (p < 0.65) return ["normal", "Normal"];
-  if (p < 0.85) return ["elevated", "Elevated"];
-  return ["stress", "Stressed"];
-}
+let M = null; // current payload, for name lookups
+const tk = (t) => t.replace("^", "");
+const fullName = (t) => M?.assets.find((a) => a.ticker === t)?.name || tk(t);
+const shortName = (t) => M?.short_names?.[t] || fullName(t);
+const pm = (v, d = 1) => (v == null ? "–" : `±${(v * 100).toFixed(d)}%`);
+const volHref = (t) => `#/m/vol/${encodeURIComponent(t)}`;
+const volColor = (p) => (p == null ? cssVar("--accent") : p >= 0.95 ? cssVar("--down") : p >= 0.8 ? cssVar("--warn") : cssVar("--accent"));
+const lvlBadge = (p) => { const [k, l] = level(p); return `<span class="lvl ${k}">${l}</span>`; };
+const xNormal = (v) => (v == null ? "–" : `${Math.abs(v).toFixed(1)}×`);
+const nameCell = (t, name = fullName(t)) => `<div style="min-width:0"><div class="nm-main">${esc(name)}<span class="tk">${esc(tk(t))}</span></div></div>`;
 
 export async function marketView(view, sub = "overview", arg = null) {
   let m;
   try { m = await getJSON("data/market.json"); }
   catch (e) { view.innerHTML = `<div class="empty">No market data in this build yet.</div>`; return; }
+  M = m;
   if (!TABS.some(([k]) => k === sub)) sub = "overview";
   const intra = m.intraday;
   const fresh = intra ? `${intra.last_bar} ET` : fmtDate(m.asof);
   $("#status").innerHTML = `${m.synthetic ? '<span class="pill-warn">Synthetic</span>' : ""}<span class="live-dot ${intra ? "" : "stale"}"></span><span>${intra ? fmtDate(intra.session).replace(/ \d{4}$/, "") + " · " + fresh : fresh}</span>`;
-  const [rk, rl] = regimeOf(m.regime.bench_rv_pct_1y);
+  const [rk, rl] = level(m.regime.bench_rv_pct_1y);
 
   view.innerHTML = `
     ${m.synthetic ? `<div class="banner"><b>Synthetic data</b> · offline test build</div>` : ""}
-    <div class="page-head"><div><div class="eyebrow">${fmtDate(m.asof)}</div><h1>Market</h1></div><span class="badge ${rk}" title="S&P 500 realized-volatility regime">${rl} volatility</span></div>
+    <div class="page-head"><div><div class="eyebrow">${fmtDate(m.asof)}</div><h1>Market</h1></div><span class="lvl ${rk}" style="font-size:12px;padding:4px 10px" title="S&P 500 volatility vs its past year">${rl} volatility</span></div>
     <div class="subnav">${seg("mk-tabs", TABS, sub)}</div>
     <div id="mk-body"></div>`;
   bindSeg("mk-tabs", (k) => { location.hash = k === "overview" ? "#/" : `#/m/${k}`; });
@@ -46,37 +53,36 @@ export async function marketView(view, sub = "overview", arg = null) {
   bindInfo(body);
 }
 
-const ord = (p) => (p == null ? "–" : `${Math.round(p * 100)}th pct`);
-const volColor = (p) => (p == null ? cssVar("--accent") : p > 0.85 ? cssVar("--down") : p > 0.65 ? cssVar("--warn") : cssVar("--accent"));
-const sigma = (v) => (v == null ? "–" : Math.abs(v) >= 2 ? `<span class="sig">${sgn(v)}σ</span>` : `${sgn(v)}σ`);
-const volHref = (t) => `#/m/vol/${encodeURIComponent(t)}`;
-
 // ------------------------------------------------------------------ overview
 function overview(root, m) {
   const by = Object.fromEntries(m.assets.map((a) => [a.ticker, a]));
   const r = m.regime;
+  const spy = by[m.benchmark] || {};
+  const vixDay = r.vix == null ? null : r.vix / 100 / SQ252;
+  const corrWord = r.avg_corr_pct_1y == null ? "" : r.avg_corr_pct_1y >= 0.8 ? "Moving together: macro drives prices" : r.avg_corr_pct_1y <= 0.2 ? "Moving independently: stock picker's market" : "Usual co-movement";
+  const breadthWord = r.breadth_50 == null ? "" : r.breadth_50 >= 0.7 ? "Broad rally" : r.breadth_50 <= 0.3 ? "Broad weakness" : "Mixed participation";
   const unusual = [...m.assets].filter((a) => a.sigma_move != null)
     .sort((a, b) => Math.abs(b.sigma_move) - Math.abs(a.sigma_move)).slice(0, 6);
   root.innerHTML = `
     <div class="pulse">${PULSE.filter((t) => by[t]).map((t) => tickCard(by[t])).join("")}</div>
     <div class="stats mt">
-      ${stat("S&P vol", pct(r.bench_rv, 0), `${ord(r.bench_rv_pct_1y)} of past year`, { meter: r.bench_rv_pct_1y, meterColor: volColor(r.bench_rv_pct_1y) })}
-      ${r.vix != null ? stat("VIX", num(r.vix, 1), r.vix_term > 1 ? "curve inverted · stress" : "curve normal", { meter: r.vix_pct_1y, meterColor: volColor(r.vix_pct_1y), klass: r.vix_term > 1 ? "down" : "" }) : ""}
-      ${stat("Correlation", num(r.avg_corr), `${ord(r.avg_corr_pct_1y)} · sectors 60d`, { meter: r.avg_corr_pct_1y })}
-      ${stat("Breadth", pct(r.breadth_50, 0), `above 50d · ${pct(r.breadth_200, 0)} above 200d`, { meter: r.breadth_50, meterColor: cssVar("--up") })}
+      ${stat("S&P 500 normal day", pm(spy.sigma_day, 2), `${level(r.bench_rv_pct_1y)[1]} · month ${pm(spy.sigma_month, 1)}`, { meter: r.bench_rv_pct_1y, meterColor: volColor(r.bench_rv_pct_1y) })}
+      ${r.vix != null ? stat("VIX", num(r.vix, 1), `implies ${pm(vixDay, 1)}/day${r.vix_term > 1 ? " · curve inverted" : ""}`, { meter: r.vix_pct_1y, meterColor: volColor(r.vix_pct_1y), klass: r.vix_term > 1 ? "down" : "" }) : ""}
+      ${stat("Sector correlation", level(r.avg_corr_pct_1y)[1], corrWord, { meter: r.avg_corr_pct_1y })}
+      ${stat("Breadth", pct(r.breadth_50, 0), `${breadthWord} · above 50-day avg`, { meter: r.breadth_50, meterColor: cssVar("--up") })}
     </div>
     <div class="split mt">
-      <div class="card">${head("Signals", { meta: `${m.notes.length}`, info: "Generated only when a statistic crosses a threshold: sector flows, unusual spread moves (|z| ≥ 1.5), VIX curve inversion, extreme correlation, heavy volume for the time of day." })}
+      <div class="card">${head("Signals", { meta: `${m.notes.length}`, info: "Only shown when a statistic crosses a threshold: sector flows, unusual spread moves (beyond 1.5σ), VIX curve inversion, extreme correlation, heavy volume for the time of day." })}
         ${m.notes.length ? `<div class="signals">${m.notes.map((n) => `<div class="signal"><span class="ico">${icon(n.kind)}</span><div style="min-width:0"><div class="t">${esc(n.title)}</div><div class="d">${esc(n.detail)}</div></div></div>`).join("")}</div>` : `<div class="empty">Quiet tape. Nothing unusual.</div>`}
       </div>
-      <div class="card">${head("Sectors vs S&P", { right: seg("ov-win", [["1d", "1D"], ["5d", "5D"], ["20d", "20D"]], state.window, true), info: "Tile colour = sector return minus S&P 500 return. Small number = change in the sector's share of traded dollar volume vs its 20-day average: where trading activity is moving." })}
+      <div class="card">${head("Sectors vs S&P 500", { right: seg("ov-win", [["1d", "1D"], ["5d", "5D"], ["20d", "20D"]], state.window, true), info: "Big number and colour = sector return minus S&P 500 return. Small line = change in the sector's share of traded dollar volume vs its 20-day average: where trading activity is moving." })}
         <div class="tiles" id="ov-tiles"></div>
       </div>
     </div>
-    <div class="card mt">${head("Biggest moves vs normal", { meta: "σ · EWMA", info: "Today's return divided by yesterday's expected daily volatility. Beyond ±2σ is unusual: a normal distribution puts ~4.6% of days there. Tap a row for bands and history." })}
-      <div class="rows">${unusual.map((a) => `<a class="row link" href="${volHref(a.ticker)}" style="grid-template-columns:minmax(0,1fr) 72px 72px">
-        <div style="min-width:0"><div class="sym">${esc(a.ticker.replace("^", ""))}</div><div class="nm">${esc(a.name)}</div></div>
-        <div class="r">${sigma(a.sigma_move)}</div>
+    <div class="card mt">${head("Unusual moves today", { meta: "vs normal day", info: "Today's move divided by the asset's normal daily move (EWMA volatility). 1× is an ordinary day; beyond 2× happens on roughly 1 day in 20. Tap for ranges and history." })}
+      <div class="rows">${unusual.map((a) => `<a class="row link" href="${volHref(a.ticker)}" style="grid-template-columns:minmax(0,1fr) auto 64px">
+        <div style="min-width:0"><div class="nm-main">${esc(a.name)}<span class="tk">${esc(tk(a.ticker))}</span></div><div class="sub">normal day ${pm(a.sigma_day, 1)}</div></div>
+        <div class="r">${Math.abs(a.sigma_move) >= 2 ? `<span class="sig">${xNormal(a.sigma_move)}</span>` : xNormal(a.sigma_move)}</div>
         <div class="r ${cls(a.ret_1d)}">${sgnPct(a.ret_1d, 2)}</div></a>`).join("")}</div>
     </div>`;
   const drawTiles = () => {
@@ -84,8 +90,8 @@ function overview(root, m) {
     const scale = { "1d": 0.015, "5d": 0.035, "20d": 0.07 }[state.window];
     $("#ov-tiles").innerHTML = [...m.sectors].sort((a, b) => (b[key] ?? 0) - (a[key] ?? 0)).map((s) => `
       <a class="tile" href="${volHref(s.ticker)}" style="${heatStyle(s[key], scale)}">
-        <div style="min-width:0"><div class="sym">${s.ticker}</div><div class="nm">${esc(s.name)}</div></div>
-        <div><div class="v">${sgnPct(s[key], 2)}</div><div class="flow">${s.shift == null ? "" : `vol ${s.shift > 0 ? "+" : "−"}${Math.abs(s.shift * 100).toFixed(1)}pp`}</div></div></a>`).join("");
+        <div style="min-width:0"><div class="nm-main">${esc(shortName(s.ticker))}</div><div class="sym" style="font-size:10.5px;opacity:.7">${s.ticker}</div></div>
+        <div><div class="v">${sgnPct(s[key], 2)}</div><div class="flow">${s.shift == null ? "" : `volume ${s.shift > 0 ? "+" : "−"}${Math.abs(s.shift * 100).toFixed(1)}pp`}</div></div></a>`).join("");
   };
   drawTiles();
   bindSeg("ov-win", (k) => { state.window = k; drawTiles(); });
@@ -94,8 +100,8 @@ function overview(root, m) {
 function tickCard(a) {
   const c = (a.ret_1d ?? 0) >= 0 ? cssVar("--up") : cssVar("--down");
   return `<a class="tick-card" href="${volHref(a.ticker)}">
-    <div class="t-top"><span class="sym">${esc(a.ticker.replace("^", ""))}</span>${Math.abs(a.sigma_move ?? 0) >= 2 ? `<span class="sig">${sgn(a.sigma_move)}σ</span>` : `<span class="chg ${cls(a.ret_1d)}">${sgnPct(a.ret_1d, 2)}</span>`}</div>
-    <div class="nm">${esc(a.name)}</div>
+    <div class="t-top"><span class="nm-main" style="font-size:12.5px">${esc(a.name)}</span>${Math.abs(a.sigma_move ?? 0) >= 2 ? `<span class="sig">${xNormal(a.sigma_move)}</span>` : `<span class="chg ${cls(a.ret_1d)}">${sgnPct(a.ret_1d, 2)}</span>`}</div>
+    <div class="nm mono">${esc(tk(a.ticker))}</div>
     <div class="px">${price(a.last)}</div>
     ${spark(a.spark || [], c, 26)}</a>`;
 }
@@ -105,36 +111,38 @@ function rotation(root, m) {
   const qc = QCOLOR();
   const intra = m.intraday;
   const sectors = [...m.sectors].sort((a, b) => b.score - a.score);
-  const cols = "minmax(0,1fr) 70px 62px 50px";
+  const cols = "minmax(0,1fr) 68px 56px 44px";
+  const leg = (list) => (list.length > 3 ? (list.includes("XLV") ? "Defensives" : "Cyclicals") : list.map(fullName).join(" + "));
   root.innerHTML = `
     <div class="split-wide">
-      <div class="card">${head("Rotation map", { meta: "vs SPY · 8w", info: "RRG-style map. x: is the sector's relative strength vs the S&P 500 trending up (right) or down (left)? y: is that trend accelerating (up) or fading (down)? Sectors typically move clockwise: Improving → Leading → Weakening → Lagging." })}<div id="rt-map"></div></div>
-      <div class="card">${head("Flows", { meta: "ranked", info: "Ranked by relative return plus change in share of sector dollar volume (pp vs 20-day average). RVOL = volume vs normal; intraday it is compared with the same time of day. Dot colour = rotation quadrant." })}
-        <div class="rows-head" style="grid-template-columns:${cols}"><span>Sector</span><span class="r">vs SPY</span><span class="r">Share</span><span class="r">RVOL</span></div>
+      <div class="card">${head("Rotation map", { meta: "vs S&P 500 · 8 weeks", info: "Right = the sector is beating the S&P 500 on trend. Up = that lead is growing. Sectors usually cycle clockwise: Improving → Leading → Weakening → Lagging. The faint trail shows the past weeks." })}
+        <div class="legend" style="margin:-4px 0 6px">${Object.entries(qc).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join("")}</div>
+        <div id="rt-map"></div></div>
+      <div class="card">${head("Flows", { meta: "ranked", info: "Ranked by return vs the S&P 500 plus the change in share of sector dollar volume (percentage points vs 20-day average). Activity = volume vs normal for this time of day. Dot colour = rotation phase." })}
+        <div class="rows-head" style="grid-template-columns:${cols}"><span>Sector</span><span class="r">vs S&P</span><span class="r">Share</span><span class="r">Activity</span></div>
         <div class="rows">${sectors.map((s) => `<a class="row link" href="${volHref(s.ticker)}" style="grid-template-columns:${cols}">
-          <div class="title-row"><span class="dot" style="background:${qc[s.quadrant] || cssVar("--ink-3")}"></span><div style="min-width:0"><div class="sym">${s.ticker}</div><div class="nm">${esc(s.name)}</div></div></div>
+          <div class="title-row" style="min-width:0"><span class="dot" style="background:${qc[s.quadrant] || cssVar("--ink-3")}"></span><div style="min-width:0"><div class="nm-main">${esc(shortName(s.ticker))}</div><div class="sub mono">${s.ticker} · ${s.quadrant}</div></div></div>
           <div class="r ${cls(s.rel_1d)}">${sgnPct(s.rel_1d, 2)}<small>5D ${sgnPct(s.rel_5d)}</small></div>
           <div class="r ${cls(s.shift)}">${s.shift == null ? "–" : `${sgn(s.shift * 100)}pp`}</div>
           <div class="r ${(s.tod_rvol ?? s.rvol) >= 1.5 ? "hot" : ""}">${num(s.tod_rvol ?? s.rvol, 1)}×</div></a>`).join("")}</div>
       </div>
     </div>
-    <div class="card mt">${head("Intraday vs S&P 500", { meta: intra ? `${intra.last_bar} ET` : "", info: "Each sector's return since the prior close minus the S&P 500's, for today's three leaders and three laggards. Refreshed hourly during US trading hours." })}<div id="rt-intra"></div></div>
-    <div class="card mt">${head("Risk appetite", { meta: "5D · z vs 1y", info: "Long-short spreads. The z-score compares the spread's 5-day move with its distribution over the past year; beyond ±2 is unusual." })}
-      <div class="rows">${m.spreads.map((s) => `<div class="row" style="grid-template-columns:minmax(0,1fr) 64px 64px 36px">
-        <div style="min-width:0"><div>${esc(s.name)}</div><div class="nm mono">${s.long.length > 3 ? "cyclicals" : s.long.join("+")} / ${s.short.length > 3 ? "defensives" : s.short.join("+")}</div></div>
+    <div class="card mt">${head("Today vs S&P 500", { meta: intra ? `${intra.last_bar} ET` : "", info: "Each sector's return since yesterday's close minus the S&P 500's, for today's three leaders and three laggards. Refreshed hourly during US trading hours." })}<div id="rt-intra"></div></div>
+    <div class="card mt">${head("Risk appetite", { meta: "5 days", info: "Long/short spreads. The bar shows how unusual the 5-day move is compared with the past year (centre = typical, ends = 3σ). Beyond 2σ is rare." })}
+      <div class="rows">${m.spreads.map((s) => `<div class="row" style="grid-template-columns:minmax(0,1fr) 62px 60px">
+        <div style="min-width:0"><div class="nm-main">${esc(s.name)}</div><div class="sub">${esc(leg(s.long))} vs ${esc(leg(s.short))}</div></div>
         <div class="r ${cls(s.d5)}">${sgnPct(s.d5)}<small>1D ${sgnPct(s.d1)}</small></div>
-        ${zbar(s.z5)}
-        <div class="r ${Math.abs(s.z5 ?? 0) >= 2 ? "hot" : ""}">${sgn(s.z5)}</div></div>`).join("")}</div>
+        <div>${zbar(s.z5)}<div class="sub r ${Math.abs(s.z5 ?? 0) >= 2 ? "hot" : ""}" style="text-align:center;margin-top:3px">${Math.abs(s.z5 ?? 0) >= 2 ? "rare" : Math.abs(s.z5 ?? 0) >= 1 ? "notable" : "typical"}</div></div></div>`).join("")}</div>
     </div>`;
   rotationChart($("#rt-map"), {
-    height: 400, colors: qc,
-    points: m.rotation.map((p) => ({ ...p, label: p.ticker, name: m.sectors.find((s) => s.ticker === p.ticker)?.name, color: qc[p.quadrant] })),
+    height: 420, colors: qc,
+    points: m.rotation.map((p) => ({ ...p, label: shortName(p.ticker), name: fullName(p.ticker), color: qc[p.quadrant] })),
   });
   if (intra) {
     const pick = [...intra.leaders, ...intra.laggards];
     lineChart($("#rt-intra"), {
       dates: intra.times, timeAxis: true, height: 240, zeroLine: true, endLabels: true, yFormat: (v) => sgnPct(v, 2),
-      series: pick.map((t, i) => ({ name: t, values: intra.rel[t], color: cssVar(`--s${i + 1}`) })),
+      series: pick.map((t, i) => ({ name: shortName(t), values: intra.rel[t], color: cssVar(`--s${i + 1}`) })),
     });
   } else $("#rt-intra").innerHTML = `<div class="empty">No intraday bars in this build.</div>`;
 }
@@ -143,27 +151,25 @@ function rotation(root, m) {
 function volatility(root, m, ticker) {
   if (!m.assets.some((a) => a.ticker === ticker)) ticker = m.benchmark;
   state.asset = ticker;
-  const cols = "minmax(0,1fr) 58px minmax(64px,1.1fr) 48px";
   root.innerHTML = `
     <div class="card" id="vd">
       <div class="card-head" style="align-items:flex-start"><div style="min-width:0"><div class="eyebrow" id="vd-name"></div><h2 style="font-size:18px;letter-spacing:-.02em;margin-top:2px" id="vd-title"></h2></div>${seg("vd-days", [[126, "6M"], [252, "1Y"], [504, "2Y"]], state.days, true)}</div>
       <div class="stats" id="vd-stats"></div>
-      <div class="mt">${headInline("Price · σ bands · 21d cone", "Blue bands: 20-day mean ±1σ and ±2σ of price (Bollinger). Orange cone: the range price would stay within with 68% (1σ) and 95% (2σ) probability over the next 21 trading days, from today's EWMA volatility, if returns were normal.")}<div id="vd-price"></div></div>
+      <div class="mt">${headInline("Price with expected ranges", "Blue bands: 20-day average ±1σ and ±2σ (Bollinger). Orange cone: where price should stay over the next month with 68% (inner) and 95% (outer) probability, based on today's volatility.")}<div id="vd-price"></div></div>
       <div class="split mt">
-        <div>${headInline("Daily move in σ", "Each bar is the day's return in units of the previous day's EWMA volatility. Orange = beyond ±2σ.")}<div id="vd-moves"></div></div>
-        <div>${headInline("Volatility vs normal", "20-day realized volatility (line) against its 1-year mean (dashed) ± 2 standard deviations (band). Outside the band = an unusual volatility regime.")}<div id="vd-rv"></div></div>
+        <div>${headInline("Each day vs a normal day", "Each bar is that day's move divided by the normal daily move at the time. Orange bars are beyond 2× normal: about 1 day in 20 if markets behaved normally.")}<div id="vd-moves"></div></div>
+        <div>${headInline("Normal daily move over time", "Typical daily move (20-day realized volatility, shown per day) against its 1-year average (dashed) and normal range of ±2 standard deviations (band). Above the band = unusually turbulent.")}<div id="vd-rv"></div></div>
       </div>
-      <details class="more mt"><summary>Volatility cone</summary><div id="vd-cone"></div></details>
+      <details class="more mt"><summary>Volatility by horizon</summary><div id="vd-cone"></div></details>
     </div>
     <div class="card mt">
-      ${head("All assets", { info: "Bar = normal range of 20-day realized volatility (1-year mean ± 2 SD), tick = mean, dot = now (orange above, blue below). Move = today's return in σ. Vol = realized vol and its 1-year percentile." })}
-      <div style="margin:-2px 0 10px">${seg("vm-group", [["All", "All"], ...m.groups.map((g) => [g, g])], state.group, true)}</div>
-      <div class="rows-head" style="grid-template-columns:${cols}"><span>Asset</span><span class="r">Move</span><span>Vol range</span><span class="r">Vol</span></div>
+      ${head("All assets", { info: "Line 1: today's move and how big it is compared with a normal day. Line 2: bar = normal range of volatility over the past year, tick = average, dot = now (orange above, blue below). Right: normal daily move." })}
+      <div style="margin:-2px 0 12px">${chips("vm-group", [["All", "All"], ...m.groups.map((g) => [g, g])], state.group)}</div>
       <div class="rows" id="vm-rows"></div>
     </div>`;
   bindSeg("vd-days", (k) => { state.days = +k; detail(m, state.asset); });
-  bindSeg("vm-group", (k) => { state.group = k; rowsList(m, cols); });
-  rowsList(m, cols);
+  bindSeg("vm-group", (k) => { state.group = k; rowsList(m); });
+  rowsList(m);
   detail(m, ticker);
 }
 
@@ -173,14 +179,13 @@ function headInline(title, info) {
   return `<div class="title-row" style="margin-bottom:8px"><h2>${title}</h2><button class="info-btn" data-info="${id}" aria-label="Explain">i</button></div><div class="info" id="${id}">${info}</div>`;
 }
 
-function rowsList(m, cols) {
+function rowsList(m) {
   const rows = m.assets.filter((a) => state.group === "All" || a.group === state.group);
-  $("#vm-rows").innerHTML = rows.map((a) => `<div class="row link ${a.ticker === state.asset ? "sel" : ""}" data-a="${esc(a.ticker)}" style="grid-template-columns:${cols}">
-    <div style="min-width:0"><div class="sym">${esc(a.ticker.replace("^", ""))}</div><div class="nm">${esc(a.name)}</div></div>
-    <div class="r">${sigma(a.sigma_move)}</div>
-    ${rangeBar(a)}
-    <div class="r">${pct(a.rv, 0)}<small>${a.rv_pct_1y == null ? "" : Math.round(a.rv_pct_1y * 100) + "p"}</small></div></div>`).join("");
-  $$("#vm-rows .row").forEach((r) => (r.onclick = () => {
+  $("#vm-rows").innerHTML = rows.map((a) => `<div class="vrow ${a.ticker === state.asset ? "sel" : ""}" data-a="${esc(a.ticker)}">
+    <div class="l1"><div class="nm-main">${esc(a.name)}<span class="tk">${esc(tk(a.ticker))}</span>${lvlBadge(a.rv_pct_1y)}</div>
+      <div class="r"><span class="${cls(a.ret_1d)}">${sgnPct(a.ret_1d, 2)}</span> <span class="faint">·</span> ${Math.abs(a.sigma_move ?? 0) >= 2 ? `<span class="sig">${xNormal(a.sigma_move)}</span>` : xNormal(a.sigma_move)}</div></div>
+    <div class="l2">${rangeBar(a)}<span class="cap">${pm(a.sigma_day, 2)}/day</span></div></div>`).join("");
+  $$("#vm-rows .vrow").forEach((r) => (r.onclick = () => {
     history.replaceState(null, "", volHref(r.dataset.a));
     detail(m, r.dataset.a);
     $("#vd").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -198,18 +203,22 @@ function rangeBar(a) {
 
 async function detail(m, ticker) {
   state.asset = ticker;
-  $$("#vm-rows .row").forEach((r) => r.classList.toggle("sel", r.dataset.a === ticker));
+  $$("#vm-rows .vrow").forEach((r) => r.classList.toggle("sel", r.dataset.a === ticker));
   const a = m.assets.find((x) => x.ticker === ticker);
   const d = await getJSON(`data/market/${ticker.replace("^", "_")}.json`);
-  $("#vd-name").textContent = a.name;
-  $("#vd-title").innerHTML = `${esc(a.ticker.replace("^", ""))} <span class="mono" style="font-weight:500">${price(a.last)}</span> <span class="mono ${cls(a.ret_1d)}" style="font-size:13px">${sgnPct(a.ret_1d, 2)}</span>`;
-  const daily = a.ewma_vol == null ? null : a.ewma_vol / Math.sqrt(252);
-  const rvState = a.rv == null ? "" : a.rv > a.rv_high ? "above normal" : a.rv < a.rv_low ? "below normal" : "normal";
+  $("#vd-name").textContent = tk(a.ticker);
+  $("#vd-title").innerHTML = `${esc(a.name)} <span class="mono" style="font-weight:500">${price(a.last)}</span> <span class="mono ${cls(a.ret_1d)}" style="font-size:13px">${sgnPct(a.ret_1d, 2)}</span>`;
+  const big = Math.abs(a.sigma_move ?? 0) >= 2;
+  const r1 = a.range_month_1s || [], r2 = a.range_month_2s || [];
+  const rvDay = a.rv == null ? null : a.rv / SQ252;
+  const lv = level(a.rv_pct_1y)[1];
+  const vsNormal = a.rv == null || a.rv_mean == null ? "" : a.rv > a.rv_high ? "above normal range" : a.rv < a.rv_low ? "below normal range" : `${Math.round((a.rv / a.rv_mean - 1) * 100) >= 0 ? "+" : "−"}${Math.abs(Math.round((a.rv / a.rv_mean - 1) * 100))}% vs 1y avg`;
   $("#vd-stats").innerHTML = `
-    ${stat("Today", a.sigma_move == null ? "–" : `${sgn(a.sigma_move, 2)}σ`, Math.abs(a.sigma_move ?? 0) >= 2 ? "outside 2σ" : "inside 2σ", { klass: Math.abs(a.sigma_move ?? 0) >= 2 ? "hot" : "" })}
-    ${stat("Exp. range", daily == null ? "–" : `±${(daily * 100).toFixed(2)}%`, daily == null ? "" : `1σ/day · 2σ ±${(2 * daily * 100).toFixed(1)}%`)}
-    ${stat("Realized vol", pct(a.rv, 1), `${rvState} · z ${sgn(a.rv_z)}`, { meter: a.rv_pct_1y, meterColor: volColor(a.rv_pct_1y) })}
-    ${stat("2<span style=\"text-transform:none\">σ</span> days · 1y", `${a.two_sigma_days_1y}`, `${pct(a.two_sigma_rate_1y, 1)} vs 4.6%`)}`;
+    ${stat("Today", xNormal(a.sigma_move), big ? "a big day: beyond 2× normal" : "an ordinary day", { klass: big ? "hot" : "" })}
+    ${stat("Normal move", pm(a.sigma_day, 2), `per day · week ${pm(a.sigma_week, 1)} · month ${pm(a.sigma_month, 1)}`)}
+    ${stat("Next month, 68%", r1.length ? `${price(r1[0])}–${price(r1[1])}` : "–", r2.length ? `95%: ${price(r2[0])}–${price(r2[1])}` : "")}
+    ${stat("Volatility level", lv, `${pm(rvDay, 2)}/day · ${vsNormal} · ${pct(a.rv, 0)} p.a.`, { meter: a.rv_pct_1y, meterColor: volColor(a.rv_pct_1y) })}
+    ${stat("Big days · 1y", `${a.two_sigma_days_1y ?? "–"}`, `vs ~${a.two_sigma_days_expected ?? "–"} expected${(a.two_sigma_days_1y ?? 0) > 1.5 * (a.two_sigma_days_expected ?? 99) ? " · fat tails" : ""}`)}`;
 
   const s = d.series;
   const n = Math.min(state.days, s.dates.length), st = s.dates.length - n;
@@ -217,31 +226,32 @@ async function detail(m, ticker) {
   const fut = d.cone.dates.length;
   const pad = (arr) => [...arr, ...Array(fut).fill(null)];
   const lead = (arr) => [...Array(n - 1).fill(null), cut(s.close).at(-1), ...arr];
+  const daily = (arr) => arr.map((v) => (v == null ? null : v / SQ252));
   const accent = cssVar("--accent"), orange = cssVar("--hot");
   lineChart($("#vd-price"), {
     dates: [...cut(s.dates), ...d.cone.dates], height: 300, yFormat: price, legend: false,
     ranges: [
       { name: "±2σ band", upper: pad(cut(s.up2)), lower: pad(cut(s.lo2)), color: accent, opacity: 0.07 },
       { name: "±1σ band", upper: pad(cut(s.up1)), lower: pad(cut(s.lo1)), color: accent, opacity: 0.11 },
-      { name: "2σ cone", upper: lead(d.cone.up2), lower: lead(d.cone.lo2), color: orange, opacity: 0.10 },
-      { name: "1σ cone", upper: lead(d.cone.up1), lower: lead(d.cone.lo1), color: orange, opacity: 0.16 },
+      { name: "95% next month", upper: lead(d.cone.up2), lower: lead(d.cone.lo2), color: orange, opacity: 0.10 },
+      { name: "68% next month", upper: lead(d.cone.up1), lower: lead(d.cone.lo1), color: orange, opacity: 0.16 },
     ],
     series: [
-      { name: a.ticker.replace("^", ""), values: pad(cut(s.close)), color: cssVar("--ink"), width: 1.75 },
-      { name: "20d mean", values: pad(cut(s.mid)), color: accent, width: 1, dash: "3 4" },
+      { name: a.name, values: pad(cut(s.close)), color: cssVar("--ink"), width: 1.75 },
+      { name: "20-day avg", values: pad(cut(s.mid)), color: accent, width: 1, dash: "3 4" },
     ],
   });
   lineChart($("#vd-moves"), {
-    dates: cut(s.dates), height: 180, legend: false, yFormat: (v) => `${v.toFixed(0)}σ`,
-    bands: [{ y: 2, label: "+2" }, { y: -2, label: "−2" }],
-    series: [{ name: "Move", values: cut(s.move), bars: true, color: cssVar("--axis"), colorFn: (v) => (Math.abs(v) >= 2 ? orange : cssVar("--axis")) }],
+    dates: cut(s.dates), height: 180, legend: false, yFormat: (v) => `${v.toFixed(0)}×`,
+    bands: [{ y: 2, label: "+2×" }, { y: -2, label: "−2×" }],
+    series: [{ name: "vs normal", values: cut(s.move), bars: true, color: cssVar("--axis"), colorFn: (v) => (Math.abs(v) >= 2 ? orange : cssVar("--axis")) }],
   });
   lineChart($("#vd-rv"), {
-    dates: cut(s.dates), height: 180, legend: false, yFormat: (v) => pct(v, 0), yMin: 0,
-    ranges: [{ name: "Normal", upper: cut(s.rv_high), lower: cut(s.rv_low), color: accent, opacity: 0.13 }],
+    dates: cut(s.dates), height: 180, legend: false, yFormat: (v) => pct(v, 1), yMin: 0,
+    ranges: [{ name: "Normal range", upper: daily(cut(s.rv_high)), lower: daily(cut(s.rv_low)), color: accent, opacity: 0.13 }],
     series: [
-      { name: "Realized", values: cut(s.rv), color: accent },
-      { name: "1y mean", values: cut(s.rv_mean), color: cssVar("--ink-3"), width: 1, dash: "3 4" },
+      { name: "Normal day", values: daily(cut(s.rv)), color: accent },
+      { name: "1y avg", values: daily(cut(s.rv_mean)), color: cssVar("--ink-3"), width: 1, dash: "3 4" },
     ],
   });
   cone(d.vol_cone);
@@ -249,11 +259,12 @@ async function detail(m, ticker) {
 
 function cone(c) {
   if (!c?.length) { $("#vd-cone").innerHTML = ""; return; }
+  const dd = (v) => v / SQ252;
   const max = Math.max(...c.map((x) => Math.max(x.max, x.current))) * 1.05;
   const pos = (v) => `${(v / max) * 100}%`;
-  $("#vd-cone").innerHTML = `<p class="faint" style="font-size:12px;margin:0 0 8px">Realized vol per horizon, past 5 years: line = min–max, box = middle 50%, tick = median, dot = now.</p><div class="rows">${c.map((x) => `
-    <div class="row" style="grid-template-columns:44px minmax(0,1fr) 52px">
+  $("#vd-cone").innerHTML = `<p class="faint" style="font-size:12px;margin:0 0 8px">Normal daily move measured over different windows, past 5 years. Line = min–max, box = middle half, tick = median, dot = now.</p><div class="rows">${c.map((x) => `
+    <div class="row" style="grid-template-columns:44px minmax(0,1fr) 60px">
       <span class="sym">${x.window}d</span>
       <span class="cone"><span class="c-range" style="left:${pos(x.min)};width:calc(${pos(x.max)} - ${pos(x.min)})"></span><span class="c-iqr" style="left:${pos(x.p25)};width:calc(${pos(x.p75)} - ${pos(x.p25)})"></span><span class="c-med" style="left:${pos(x.median)}"></span><span class="rb-dot ${x.current > x.p75 ? "above" : x.current < x.p25 ? "below" : "inside"}" style="left:${pos(x.current)}"></span></span>
-      <span class="r">${pct(x.current, 0)}<small>${Math.round(x.percentile * 100)}p</small></span></div>`).join("")}</div>`;
+      <span class="r">${pm(dd(x.current), 2)}<small>${Math.round(x.percentile * 100)}th pct</small></span></div>`).join("")}</div>`;
 }

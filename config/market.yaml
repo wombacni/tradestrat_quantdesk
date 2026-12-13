@@ -13,7 +13,7 @@ groups:
     RSP: S&P 500 equal weight
   Sectors:
     XLK: Technology
-    XLC: Communication
+    XLC: Communication services
     XLY: Consumer discretionary
     XLF: Financials
     XLI: Industrials
@@ -39,6 +39,23 @@ groups:
   Volatility:
     ^VIX: VIX (30d implied)
     ^VIX3M: VIX 3-month
+
+# compact labels for charts (full names are in groups above)
+short_names:
+  XLK: Tech
+  XLC: Comm. services
+  XLY: Discretionary
+  XLF: Financials
+  XLI: Industrials
+  XLB: Materials
+  XLE: Energy
+  XLV: Health care
+  XLP: Staples
+  XLU: Utilities
+  XLRE: Real estate
+  RSP: Equal weight
+  IVW: Growth
+  IVE: Value
 
 sectors: [XLK, XLC, XLY, XLF, XLI, XLB, XLE, XLV, XLP, XLU, XLRE]
 cyclicals: [XLK, XLC, XLY, XLF, XLI, XLB, XLE]

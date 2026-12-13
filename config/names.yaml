@@ -1,0 +1,59 @@
+# Display names for tickers used by strategies (the dashboard shows name first, ticker second).
+# Market-overview assets take their names from config/market.yaml.
+SPY: S&P 500
+EFA: Developed ex-US
+EEM: Emerging markets
+TLT: Long Treasuries
+IEF: 7-10y Treasuries
+GLD: Gold
+DBC: Commodities
+VNQ: US real estate
+XLB: Materials
+XLC: Comm. services
+XLE: Energy
+XLF: Financials
+XLI: Industrials
+XLK: Tech
+XLP: Staples
+XLRE: Real estate
+XLU: Utilities
+XLV: Health care
+XLY: Discretionary
+KO: Coca-Cola
+PEP: PepsiCo
+XOM: Exxon Mobil
+CVX: Chevron
+V: Visa
+MA: Mastercard
+EWA: Australia
+EWC: Canada
+HD: Home Depot
+LOW: Lowe's
+AAPL: Apple
+MSFT: Microsoft
+NVDA: Nvidia
+AVGO: Broadcom
+ORCL: Oracle
+CRM: Salesforce
+CSCO: Cisco
+AMD: AMD
+ADBE: Adobe
+ACN: Accenture
+IBM: IBM
+QCOM: Qualcomm
+TXN: Texas Instruments
+INTU: Intuit
+NOW: ServiceNow
+COP: ConocoPhillips
+EOG: EOG Resources
+WMB: Williams
+SLB: SLB
+KMI: Kinder Morgan
+PSX: Phillips 66
+MPC: Marathon Petroleum
+OKE: ONEOK
+VLO: Valero
+OXY: Occidental
+BKR: Baker Hughes
+FANG: Diamondback
+HAL: Halliburton

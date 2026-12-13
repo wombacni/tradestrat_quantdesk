@@ -51,6 +51,11 @@ def series_payload(series: dict[str, pd.Series], index: pd.DatetimeIndex) -> dic
     return out
 
 
+def _names(path: Path) -> dict:
+    """Ticker -> display name map for the dashboard (optional file)."""
+    return yaml.safe_load(path.read_text()) if path.exists() else {}
+
+
 def config_hash(cfg: dict) -> str:
     """Version id of a strategy: changes only when its logic family or parameters change."""
     key = {"family": cfg["family"], "params": cfg["params"]}
@@ -150,6 +155,7 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None)
         "benchmark": bt["benchmark"], "cost_bps": bt["cost_bps"],
         "data_end": prices.index[-1].strftime("%Y-%m-%d"),
         "strategies": summaries,
+        "names": _names(Path(config_path).with_name("names.yaml")),
         "correlation": {"ids": list(corr.columns), "matrix": corr.values.tolist()},
         "portfolio": {
             "metrics": metrics.summary(combined, benchmark=bench_ret),
