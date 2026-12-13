@@ -20,7 +20,7 @@ import pandas as pd
 import yaml
 
 from . import market as mkt
-from . import metrics
+from . import metrics, world
 from .backtest import run_backtest
 from .data import load_intraday, load_ohlcv, load_prices
 from .strategies import REGISTRY
@@ -192,6 +192,27 @@ def build_market_data(config_path: str, out_dir: str, source: str) -> dict:
     except Exception as exc:
         log.warning("intraday data unavailable: %s", exc)
     payload, charts = mkt.build_market(cfg, daily, intra)
+
+    # world board: loaded separately so foreign holidays never leave gaps in the US frames
+    wcfg = cfg.get("world", {})
+    priced = [t for items in wcfg.values() for t, m in items.items() if "yield" not in m]
+    wclose = pd.DataFrame()
+    try:
+        wclose = load_ohlcv(priced, start, source=source)["close"] if priced else wclose
+    except Exception as exc:
+        log.warning("world prices unavailable: %s", exc)
+    yields = {}
+    for items in wcfg.values():
+        for k, m in items.items():
+            if "yield" in m:
+                yields[k] = ((world.synthetic_yield(k, start), "synthetic") if source == "synthetic"
+                             else world.load_yield(m["yield"], start))
+    board, wrows, wcharts = world.build_world(cfg, wclose, yields, cfg["volatility"])
+    payload["world"] = board
+    payload["assets"] = [*wrows.values(), *payload["assets"]]
+    payload["groups"] = [*(c for c in wcfg if any(r["group"] == c for r in wrows.values())),
+                         *payload["groups"]]
+    charts.update(wcharts)
     payload["generated_at"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     payload["synthetic"] = source == "synthetic"
     out = Path(out_dir)
