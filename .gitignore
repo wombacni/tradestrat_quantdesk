@@ -7,6 +7,6 @@ __pycache__/
 # price cache (restored by actions/cache in CI)
 data/cache/
 # generated dashboard data (built by the Pages workflow)
-site/data/*.json
+site/data/**/*.json
 !site/data/.gitkeep
 .DS_Store
