@@ -439,6 +439,213 @@ needs a vendor with delisted symbols (Polygon, Norgate, Bloomberg).
 
 ---
 
+## 3b. Qullamaggie swing setups (`quantdesk/strategies/qullamaggie.py`)
+
+Family `qullamaggie`, three strategies: **`qm_breakout`**, **`qm_episodic_pivot`** and
+**`qm_parabolic_short`**, each evaluated and judged on its own. A daily-bar approximation of
+Kristjan Kullamägi's swing setups ("My 3 timeless setups that have made me tens of millions",
+qullamaggie.com, 2021, and his FAQ; both checked 13 Dec 2026).
+
+**Why this family.** The rebuilt momentum pullback (section 2) found no edge in S&P 500 large
+caps and pointed at two leads: moving-average timing pays mainly in volatile, smaller stocks
+(Han, Yang & Zhou 2013), and buying at the close after an up day fights short-term reversal.
+This family trades volatile small and mid caps and enters with a buy-stop above a prior high,
+with a hard stop at the entry day's low.
+
+**What comes from his site, what is ours.**
+
+| | His rule (site) | Our daily-bar version / our parameter |
+|---|---|---|
+| Leaders | top 1-2% by 1, 3 or 6-month return | cross-sectional percentile among eligible stocks every day, `top_pct` 2%, any of 21/63/126 days |
+| Prior move | 30-100%+ within 1-3 months | pivot ≥ 30% above the lowest low of the last 63 days |
+| Consolidation | 2 weeks to 2 months, higher lows, tightening, surfing the rising 10/20-day | highest high of the last 40 days set ≥ 10 days ago; lowest low since then ≤ 3 ADR below it and in the older half of the base; close within 1 ADR of the high, above a rising 20-day average |
+| Entry | opening-range high (1/5/60-minute) | buy-stop at the consolidation high for the next day, fill at max(open, trigger) |
+| EP | gap ≥ 10% on heavy volume, best if no rally in 3-6 months, entry at the opening-range high | gap ≥ 10% (open / prior close), volume ≥ **3x** 50-day average (ours), ≤ +30% over the prior 126 days (ours, adopted), entry at the **gap day's close** (proxy, see below) |
+| Stop | low of the day, not wider than the ADR | see fill model; skip if wider than 1 ADR; a stop closer than 0.25 ADR is widened to 0.25 ADR (ours) |
+| Exits | sell 1/3-1/2 after 3-5 days, stop to break-even, trail on the first close below the 10/20-day; EP has no partial rule | partial third at the close of day 3, break-even stop, first close below the 10-day average exits at the next open; EP: trail only |
+| Parabolic short | +50-100% (large caps) / +300-1000% (small caps), 3-5+ up days, short the opening-range low or first red 5-minute candle, stop at the high of the day, cover at the 10/20-day | +50% if 50-day dollar volume ≥ $250M (our size proxy, no market caps in the store) else +300% from the 20-day low, ≥ 3 up closes in a row; short the close of the first down day, stop at its high, cover with a limit at the 10-day average |
+| Sizing | risk mostly 0.3-0.5% (rarely > 1%), positions generally 5-25% | 0.5% risk, position cap 20%, gross ≤ 100%, ≤ 10 positions |
+| Universe | none stated | raw close ≥ $5, 50-day average dollar volume ≥ $5M ($20M for the EP, adopted), ADR% ≥ 5, common stocks only: **all ours** |
+| Market filter | none stated | QQQ 10-day above 20-day, both rising (secondary sources): tested, off |
+
+**Fill model** (`simulate`, an event-driven loop over candidate events; signals are a
+vectorised scan over all stocks; about 2-5 s per variant on 5,886 stocks x 27 years).
+Orders are placed after the close of day t for day t+1. A buy-stop fills at max(open, trigger)
+if the high reaches the trigger, otherwise not; if the open gaps so far above the trigger that
+the stop would be wider than 1 ADR, the order is cancelled at the open. **The entry-day stop:**
+his stop is the low of the day *at the moment of the fill*, which daily bars cannot show. The
+default stand-in is the prior day's low during the entry day, switching to the entry day's own
+low from the next day; a bar that touches both trigger and stop counts as stopped (at the
+stop). Alternatives tested: 1 ADR below the fill, and an "oracle" that uses the entry day's
+final low and never stops out on the entry day (look-ahead, reported only as an upper bound).
+Stops fill at the stop or at the open when the open gaps through. The EP and the parabolic short
+enter at the close (a market-on-close order placed minutes before the close, when the gap and
+nearly all the day's volume are known), so their stop (that day's low / high) is exact. Exits on
+a close below the average are executed at the next open. Equity is marked to the close every
+day; returns go to `StrategyOutput.returns`, the `weights` are end-of-day position weights for
+display only. Orders of one day are filled in priority order (momentum percentile; EPs by
+volume ratio) until capacity runs out, not in time order. Idle cash earns nothing; the reports
+also show the book with idle capital in SPY.
+
+**Costs** (per fill, all x `cost_mult`; double cost = 2x everything). Half spread =
+max(half a cent on the raw price, 10 bp x (dollar volume / $10M)^-0.5), clipped to 1-50 bp:
+about 10 bp a side at $10M a day, 3 bp at $100M, 1 bp at $1B. The shape follows the evidence
+that spreads fall steeply with liquidity (e.g. Corwin & Schultz 2012); the level is our
+assumption. Stop orders slip a further 3% of the ADR (about 18 bp at ADR 6%), market and close
+orders 2 bp. Commission IBKR fixed ($0.005 a share, min $1, max 1% of value) on a $100,000
+account. Check: on breakout signal days the median Corwin-Schultz two-day estimate is a 1.4%
+full spread against our model's 0.15%; that estimator reads intraday volatility as spread and is
+known to be biased upward for volatile stocks, so it is an upper bound, but it says our base
+cost may be low; the double-cost results matter. Typical round trip: 0.1-0.2R of cost.
+Parabolic short: borrow 30% a year on the short notional (punitive for most names, cheap for
+true hard-to-borrow ones), sensitivity 10% and 100%. **Borrow availability is not modelled:
+the hardest-to-borrow parabolic names may not have been shortable at all.**
+
+**Data guards** (`guards`). Bars with zero volume or an inconsistent range are dropped (850,510
+ticker-days, almost all zero-volume days of illiquid names); a ticker is locked for 60 days after
+an unconfirmed jump (|move| > 50% on volume below 2x its average, the shape of a missed split
+adjustment) or a spike-and-reverse print (known the next day). Signals removed by the locks:
+breakout 53 of 8,220 signal-days, EP 202 of 7,229, parabolic 191 of 3,251. A random sample of 12
+of the 40 best trades per setup was checked by hand against the raw bars (adjusted and raw
+close, volume): all were real moves (earnings gaps such as BBY Aug 2015, MELI May 2020, REGN Jan
+2012, SMCI Jul 2022; meme and momentum spikes such as KODK Sep 2020, AI May 2023, ASST May 2025),
+with raw/adjusted ratios consistent with later splits; no bad print was found among them.
+
+### Research (`scripts/research_qullamaggie.py`, results in `history/snapshots/local-2026-12/qm_*/`)
+
+Universe: every common stock in the local store (5,886 tickers, 2000-2026), point-in-time
+filters. Development window 2001-2023; **held out 2024-01-01 to 2026-12-11**, read once after
+the design was frozen in the config. Design questions were answered one at a time on the
+development window; the pre-stated rule adopts an alternative only if it raises the selection
+information ratio (book minus SPY on the capital it occupies) on 2001-2023 and on 2010-2023 and
+beats the incumbent in at least half of the years. After a first pass showed that this rule
+rewards trading less when a book loses (it adopted a 2-trade variant), two conditions were
+added before continuing: the net expectancy per trade must rise and at least max(100, half the
+incumbent's) trades must remain. All runs are counted. The breakout consolidation was also
+redefined after a first pass (a fixed 10/20/40-day window whose depth included the lows of the
+prior advance, so only 10-day "bases" ever qualified); both first-pass rounds are counted.
+Final grids (walk-forward with an expanding window, 3-year burn-in, 1-year folds, plateau
+selection, switch cost scaled by gross): breakout base_min {5, 10} x depth {2, 3, 4, 5 ADR} x
+trail {10, 20} = 16; EP volume {2, 3, 5}x x trail {10, 20} x prior-rally cap {0, 30%, 100%} = 18;
+parabolic small-cap move {200, 300, 400%} x up days {3, 4, 5} x large-cap move {50, 100%} = 18.
+Trials counted for the deflated Sharpe (distinct variants): **breakout 113, EP 39, parabolic
+short 29**. Re-run: `python scripts/research_qullamaggie.py design` and `... report` (`diag`
+for the survivorship and guard diagnostics, `inspect` prints bars of top trades to the console).
+
+**Design answers (development window, observed).**
+- *Setups.* Breakout alone vs both: "both" is dominated by the EP's volume of trades and was
+  worse (selection IR -0.45 vs -0.10); breakout and EP are reported separately.
+- *Universe thresholds (ours).* Breakout: none passed the rule. A $20M dollar-volume floor
+  looked better on 40 trades; ADR cutoffs of 3-4% raised IR and expectancy slightly but beat
+  the 5% cutoff in under half the years; 8% was worse (-0.31R). Results vary smoothly, no
+  spike. EP: the $20M floor
+  was adopted (IR -0.03 vs -0.12, expectancy +0.07R vs +0.05R); $10 minimum price was similar.
+- *Momentum window.* 1, 3, 6 months alone and top 1/5/10%: none adopted; wider slices trade
+  more and lose more (top 10%: -0.16R).
+- *Consolidation.* Minimum age 5 days: 478 trades at -0.25R; 20 days: 1 trade. Depth 2 / 4 ADR,
+  10/50-day averages, no higher-low rule, a contraction filter, a 50% prior move: none better.
+  Under the first (fixed-window) definition the breakout traded 300-830 times at -0.17R to
+  +0.02R net (gross -0.06R to +0.13R): no version of the setup had a positive net edge.
+- *Exits.* 20-day trail, no partial, partial after 5 days, half instead of a third, no
+  break-even: all within 0.05R of each other on 95 trades; none adopted. EP: the 20-day trail
+  raised expectancy from +0.07R to +0.27R but beat the 10-day in only 39% of years (not adopted;
+  it is in the final grid).
+- *Entry-day stop.* 1 ADR stand-in: -0.25R; oracle (look-ahead): -0.13R on 187 trades. The
+  stand-in matters for trade count more than for the sign. In the first-pass breakout the oracle
+  lifted expectancy from +0.02R to +0.41R: much of whatever edge the setup has lies in intraday
+  information daily bars do not contain.
+- *EP entry proxy.* Gap-day close -0.08R vs next-day buy-stop above the gap-day high -0.20R
+  (107 trades) vs next open -0.12R (first question, before the later choices); close kept.
+- *Market filter (QQQ 10/20).* Breakout: better IR and expectancy (-0.04R) but only 52 trades
+  in 23 years (fails the trade floor). EP: lower IR. Not adopted for any setup.
+- *Parabolic short.* +100% / +200% small-cap thresholds traded more and earned less; 5 up days
+  and a +100% large-cap threshold looked better (+0.36R, +0.54R) but on too few trades to pass
+  the rule; low-break entry -0.13R; covering at the 20-day average -0.05R.
+
+### Results (local store; observed)
+
+| | Breakout | Episodic pivot | Parabolic short |
+|---|---|---|---|
+| Walk-forward OOS Sharpe 2004-2023 (95% CI) | **-0.41** [-0.87, -0.01] | **0.16** [-0.28, 0.56] | **0.44** [0.06, 0.70] |
+| same at double cost | -0.45 | 0.02 | 0.30 [-0.14, 0.58] |
+| Walk-forward OOS IR vs SPY (selection) | -0.39 [-0.78, -0.05] | 0.19 [-0.23, 0.54] | 0.44 (overlay on SPY) |
+| Deflated Sharpe (chosen set, dev) / trials | 0.00 / 113 | 0.16 / 39 | 0.24 / 29 |
+| Chosen set dev 2001-2023: CAGR / Sharpe / max DD | -0.2% / -0.11 / -5% | 0.7% / 0.11 / -33% | 0.7% / 0.14 / -25% |
+| same at double cost: CAGR / Sharpe | -0.4% / -0.25 | -1.1% / -0.03 | -0.9% / -0.12 |
+| Alpha / beta vs SPY (dev) | -0.2% / 0.01 | 0.2% / 0.13 | 1.3% / -0.05 |
+| Idle capital in SPY: excess CAGR over SPY, dev | -0.2% | -1.0% | +0.9% (SPY + shorts) |
+| Share of years beating SPY (idle in SPY), dev | 26% | 30% | 57% |
+| Average gross exposure / days flat (dev) | 0.5% / 94% | 14% / 57% | 2.5% / 87% |
+| Trades per year (dev) | 4 | 43 | 29 |
+| Win rate | 32% | 25% | 45% |
+| Average win / loss | +1.07R / -0.65R | +4.0R / -1.25R | +1.64R / -1.23R |
+| Expectancy net (gross) | -0.10R (0.00R) | +0.07R (+0.19R) | +0.08R (+0.20R) |
+| Without the best 10 trades | -0.39R | -0.16R | -0.03R |
+| Top 5% of trades / total net profit | n/a (loss) | 958% | 348% |
+| Holding: median / winners / losers (days) | 2 / 9.1 / 1.7 | 2 / 12.9 / 2.1 | 1 / 2.6 / 1.7 |
+| 2001-2007 / 2008-09 / 2010-19 / 2020-23 Sharpe | -0.70 / -1.53 / 0.14 / -0.15 | -0.59 / -0.25 / 0.44 / 0.25 | 0.07 / 0.52 / 0.39 / 0.11 |
+| **Held out 2024-2026**: Sharpe (95% CI) | -0.63 [-2.07, 0.55] | -0.57 [-1.82, 0.47] | **-1.39 [-2.46, -0.45]** |
+| held out: CAGR / max DD / expectancy | -1.5% / -6% / -0.30R | -11.9% / -42% / -0.18R | -19.3% / -54% / -0.22R |
+| held out, double cost: CAGR | -2.0% | -17.3% | -27.9% |
+| held out, idle in SPY: CAGR (SPY 15.6%) | 14.0% | -6.7% | -6.4% |
+| Walk-forward continued into 2024-26: Sharpe | 0.21 | -0.41 | -0.17 |
+
+Baselines on the same universe (dev 2001-2023, SPY 7.8% CAGR, Sharpe 0.48): equal weight of the
+eligible universe (price, dollar volume, ADR ≥ 5%) 1.1% CAGR, Sharpe 0.22, max drawdown -75%;
+top-10 momentum held monthly in it -7.1% CAGR, max drawdown -95% (held out: -52% a year); the
+momentum pullback snapshot (S&P 500) -0.2% excess over SPY on 2001-2021. Volatile small-cap
+leaders, held without a setup, lose badly even in a survivor-only store.
+
+In the market drawdowns (2000-02, 2007-09, 2011, 2015-16, Q4 2018, Feb-Mar 2020, 2022, Aug-Oct
+2023, Feb-Apr 2025) the breakout and parabolic books were almost flat (-5% to +3.5%) because they
+were mostly in cash; the EP lost up to 13% (Feb-Apr 2025 at 27% exposure, SPY -19%). With idle
+capital in SPY all three track SPY within about 1-7 points.
+
+**Verdict, per setup.**
+- **Breakout: no edge.** Negative out of sample (interval excludes zero on the wrong side),
+  negative in the held-out years, negative gross of costs. On daily bars the setup is rare (4
+  trades a year) once the stop must fit inside one ADR, and its result depends on the intraday
+  stop that daily bars cannot show. Because survivorship flatters a long book, a negative answer
+  here is informative.
+- **Episodic pivot: no credible edge.** A small positive development result (+0.07R net,
+  Sharpe 0.11-0.16, intervals wide across zero, deflated Sharpe 0.16), carried by a handful of
+  outliers (the best 10 trades are more than the total), gone at double cost, and clearly
+  negative in the held-out years, the period with the least survivorship bias.
+- **Parabolic short: no credible edge.** The development walk-forward was positive at base cost
+  (0.44, interval above zero) but the deflated Sharpe is 0.24, double cost removes significance,
+  100% borrow turns it negative, and the held-out years lost 19% a year with an interval below
+  zero. Its sample is also almost entirely 2020 onward (6 trades a year before 2020, 100-200
+  after), a survivorship signature: earlier pump-and-dumps that collapsed and delisted are
+  missing. Status of all three stays `research`.
+
+**Survivorship diagnostics.** Of the tickers with prices in year Y (1,702 in 2000, 4,885 in
+2023), none are gone one, three or five years later through 2011, and at most 4 in any later
+year (0.0-0.14% within five years); only 6 of 5,886 stock tickers end before the store's last
+date. In reality a material share of small listed companies disappears every year (failures,
+mergers, delistings; Shumway 1997 documents the large negative delisting returns that such
+data omits). The store is therefore survivor-only, and the bias is strongest in the early years
+and for exactly the small, volatile names this family trades. Inference: long results here are
+an upper bound; the breakout's and the EP's held-out losses are the most trustworthy numbers in
+this section. For the short side the sign of the bias is unknown (collapsed names would have
+been winning shorts, bought-out names losing ones).
+
+**Known biases.** Survivorship (above); intraday entry and stop approximated (the oracle
+sensitivity shows how much this can matter); spread model not measured (Corwin-Schultz suggests
+it may be low for these names); no borrow availability; dollar volume understated by the
+dividend factor; size proxy for the parabolic thresholds is dollar volume, not market cap; trade
+counts rise with the store's coverage (more young listings after 2020), so recent years weigh
+more in trade statistics. **What would make the answer trustworthy:** a survivorship-free daily
+history with delisting returns (CRSP, Norgate, Polygon with delisted symbols), 1- or 5-minute
+bars around each signal for the opening-range entry and the true low of day, and historical
+borrow availability and fees for the short.
+
+**References.** Kullamägi (2021, site and FAQ); Jegadeesh & Titman (1993); George & Hwang
+(2004); Han, Yang & Zhou (2013); Bernard & Thomas (1989); Gervais, Kaniel & Mingelgrin (2001);
+Bali, Cakici & Whitelaw (2011); D'Avolio (2002); Shumway (1997); Corwin & Schultz (2012); Bailey &
+López de Prado (2014). Links in the module's `REFERENCES`.
+
+---
+
 ## 3c. Mean reversion A: next-day reversal in index ETFs (`quantdesk/strategies/meanrev_index.py`)
 
 Family `meanrev_index`, id `meanrev_index_etf`. Pre-registered on 13 Dec 2026: rules,

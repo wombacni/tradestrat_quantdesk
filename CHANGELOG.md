@@ -55,6 +55,16 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
   (`history/snapshots/local-2026-12/open_*`): no credible edge after costs on QQQ, SPY or the
   DAX; status research. New `scripts/orb_research.py`; the dashboard shows the strategy's own
   cost per side
+- **Qullamaggie swing setups** (family `qullamaggie`: `qm_breakout`, `qm_episodic_pivot`,
+  `qm_parabolic_short`, status research): daily-bar version of Kullamägi's breakout, episodic
+  pivot and parabolic short with its own event-driven fill simulator (buy-stops, entry-day stop
+  stand-in, partial sale, break-even, 10-day trail, spread/slippage/commission model, borrow
+  cost), judged on all 5,886 stocks in the local store with a 2024-2026 holdout
+  (`scripts/research_qullamaggie.py`, snapshots `qm_*`). Verdict: no credible edge over SPY
+  after costs for any setup; all three lose in the held-out years, and the store's
+  survivorship bias favours the long setups. Dashboard panel with the trade profile in R; the
+  pipeline passes daily OHLCV to families that need it (`PANEL = True`) and runs their own
+  returns. See docs/STRATEGIES.md 3b
 - **Mean reversion**, two new research families, each with rules and pass/fail criteria fixed
   before any result (`scripts/research_meanrev.py index | stocks`, snapshots
   `meanrev_index_etf/`, `resid_reversal_sp500/`):

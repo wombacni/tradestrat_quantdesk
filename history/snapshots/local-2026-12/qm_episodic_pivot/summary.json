@@ -1,0 +1,26 @@
+{
+ "id": "qm_episodic_pivot",
+ "name": "Episodic pivot",
+ "family": "qullamaggie",
+ "verdict": "no_edge",
+ "verdict_text": "Indistinguishable from zero, and the small gain comes from a handful of outlier trades; it lost in the held-out years 2024-2026.",
+ "metric": "sharpe",
+ "benchmark": null,
+ "point": 0.15801160052724772,
+ "lo": -0.27838528780129324,
+ "hi": 0.5572919565922911,
+ "double_cost": 0.023871079651850893,
+ "deflated_sharpe": 0.16084945715324106,
+ "n_trials": 39,
+ "period": [
+  "2004-01-02",
+  "2023-12-29"
+ ],
+ "source": "Local store, Yahoo daily bars",
+ "run_date": "2026-12-13T18:19:37Z",
+ "caveats": [
+  "No delisted stocks in the data: results for buying are an upper bound",
+  "Daily bars only: his intraday opening-range entries are approximated",
+  "Held-out years 2024-2026 were read once and are reported in the strategy notes"
+ ]
+}
