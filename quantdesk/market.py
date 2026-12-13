@@ -113,6 +113,7 @@ def asset_stats(close: pd.Series, volume: pd.Series | None, cfg: dict) -> tuple[
         "rv_pct_5y": percentile_rank(rv.iloc[-5 * base:], rv.iloc[-1]),
         "two_sigma_rate_1y": float((last_moves.abs() > 2).mean()) if len(last_moves) else None,
         "two_sigma_days_1y": int((last_moves.abs() > 2).sum()),
+        "spark": [round(float(v), 4) for v in c.iloc[-60:].values],
         "above_sma50": bool(last > c.iloc[-50:].mean()) if len(c) >= 50 else None,
         "above_sma200": bool(last > c.iloc[-200:].mean()) if len(c) >= 200 else None,
     }
@@ -323,40 +324,47 @@ def intraday_stats(intra: dict[str, pd.DataFrame], sectors: list[str], bench: st
 
 # ------------------------------------------------------------------ narrative
 def narrative(sectors_tbl: list[dict], spreads: list[dict], reg: dict, intraday: dict | None,
-              names: dict) -> list[str]:
-    """Plain-language observations, rule-based and conservative."""
+              names: dict) -> list[dict]:
+    """Short, rule-based observations: ``{"kind", "title", "detail"}``.
+
+    Only statistics that cross a threshold produce a note, so a quiet day shows few.
+    """
     out = []
     ranked = sorted([s for s in sectors_tbl if s.get("rel_1d") is not None],
                     key=lambda s: s["score"], reverse=True)
     if len(ranked) >= 4:
-        def fmt(s):
-            parts = [f"{s['rel_1d'] * 100:+.1f}% vs SPY"]
-            if s.get("shift") is not None:
-                parts.append(f"volume share {s['shift'] * 100:+.1f} pp")
-            return f"{names.get(s['ticker'], s['ticker'])} ({', '.join(parts)})"
         inflow = [s for s in ranked[:2] if s["score"] > 0]
-        outflow = [s for s in ranked[-2:] if s["score"] < 0]
+        outflow = [s for s in ranked[-2:][::-1] if s["score"] < 0]
         if inflow and outflow:
-            out.append("Money is rotating toward " + " and ".join(fmt(s) for s in inflow)
-                       + ", away from " + " and ".join(fmt(s) for s in outflow[::-1]) + ".")
+            out.append({
+                "kind": "rotation",
+                "title": "Into " + ", ".join(names.get(s["ticker"], s["ticker"]) for s in inflow),
+                "detail": " · ".join(f"{s['ticker']} {s['rel_1d'] * 100:+.1f}%" for s in inflow)
+                + " vs SPY  ←  out of "
+                + ", ".join(f"{s['ticker']} {s['rel_1d'] * 100:+.1f}%" for s in outflow),
+            })
     for sp in spreads:
         if sp.get("z5") is not None and abs(sp["z5"]) >= 1.5:
-            direction = "favouring" if sp["z5"] > 0 else "against"
-            out.append(f"{sp['name']}: 5-day move is {sp['z5']:+.1f}σ versus the past year, "
-                       f"{direction} the first leg.")
+            lead = sp["name"].split(" vs ")
+            winner = lead[0] if sp["z5"] > 0 else (lead[1] if len(lead) > 1 else lead[0])
+            out.append({"kind": "spread", "title": f"{sp['name']}: {sp['z5']:+.1f}σ",
+                        "detail": f"5-day move favours {winner.lower()}, unusual vs past year"})
     if reg.get("vix_term") is not None and reg["vix_term"] > 1:
-        out.append(f"VIX term structure is inverted ({reg['vix_term']:.2f}): the market prices "
-                   "more near-term than 3-month risk, typical of stress.")
-    if reg.get("avg_corr_pct_1y") is not None and reg["avg_corr_pct_1y"] > 0.8:
-        out.append("Sector correlations are in the top 20% of the past year: moves are macro-"
-                   "driven, so sector rotation matters less than overall direction.")
-    elif reg.get("avg_corr_pct_1y") is not None and reg["avg_corr_pct_1y"] < 0.2:
-        out.append("Sector correlations are unusually low: a stock-picker's / rotation market.")
+        out.append({"kind": "vol", "title": "VIX curve inverted",
+                    "detail": f"VIX/VIX3M {reg['vix_term']:.2f}: near-term stress priced"})
+    pct = reg.get("avg_corr_pct_1y")
+    if pct is not None and pct > 0.8:
+        out.append({"kind": "corr", "title": "Macro-driven tape",
+                    "detail": f"Sector correlation in the top {100 - pct * 100:.0f}% of the year"})
+    elif pct is not None and pct < 0.2:
+        out.append({"kind": "corr", "title": "Low correlation",
+                    "detail": "Sectors move independently: rotation market"})
     if intraday:
         hot = [t for t, v in intraday["tod_rvol"].items() if v and v >= 1.5]
         if hot:
-            out.append("Unusual intraday volume for the time of day in "
-                       + ", ".join(f"{t} ({intraday['tod_rvol'][t]:.1f}×)" for t in hot[:4]) + ".")
+            out.append({"kind": "volume", "title": "Heavy volume in " + ", ".join(hot[:3]),
+                        "detail": " · ".join(f"{t} {intraday['tod_rvol'][t]:.1f}× normal for "
+                                             "this time" for t in hot[:3])})
     return out
 
 

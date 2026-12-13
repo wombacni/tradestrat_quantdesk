@@ -1,401 +1,280 @@
-// QuantDesk dashboard: hash router + views. Reads the JSON the pipeline writes to ./data.
-import { lineChart, sparkline, cssVar, fmtDate } from "./charts.js";
-import { $, getJSON, pct, sgnPct, num, fix1, cls, esc, kpi, heatStyle, barList } from "./util.js";
+// QuantDesk: hash router + Strategies and History views. Market lives in market.js.
+import { lineChart, cssVar, fmtDate } from "./charts.js";
+import { $, $$, getJSON, pct, sgnPct, num, fix1, cls, esc, stat, head, bindInfo, seg, bindSeg, spark, heatStyle, barList } from "./util.js";
 import { marketView } from "./market.js";
 
 const REPO = "https://github.com/wombacni/tradestrat_quantdesk";
-const FAMILY = { pairs: "Pairs", momentum: "Momentum", etf_tracking: "ETF tracking" };
+const FAMILY = { pairs: "Pairs", momentum: "Momentum", etf_tracking: "ETF basket" };
+const STATUS = { research: "Research", testing: "Testing", paper: "Paper", live: "Live", retired: "Retired" };
+const RANGES = [["252", "1Y"], ["756", "3Y"], ["1260", "5Y"], ["all", "All"]];
+
+let manifest = null;
 const series = (i) => cssVar(`--s${(i % 8) + 1}`);
-
-let manifest;
-const colorOf = (id) => series(manifest.strategies.findIndex((s) => s.id === id));
-
-// ------------------------------------------------------------------ shell
-function renderShell() {
-  const groups = {};
-  for (const s of manifest.strategies) (groups[s.family] ??= []).push(s);
-  let html = `<a class="primary" href="#/" data-route="/"><span class="nav-ico">◉</span><span class="nav-name">Market</span></a>
-    <a class="primary" href="#/strategies" data-route="/strategies"><span class="nav-ico">◆</span><span class="nav-name">Strategies</span></a>`;
-  for (const [fam, list] of Object.entries(groups)) {
-    html += `<div class="nav-label">${FAMILY[fam] || fam}</div>`;
-    for (const s of list)
-      html += `<a href="#/s/${s.id}" data-route="/s/${s.id}"><span class="dot" style="background:${colorOf(s.id)}"></span><span class="nav-name">${esc(shortName(s.name))}</span></a>`;
-  }
-  html += `<div class="nav-label">Project</div><a href="#/changelog" data-route="/changelog">Changelog &amp; history</a><a href="${REPO}/tree/main/docs" target="_blank" rel="noopener">Docs ↗</a>`;
-  $("#nav").innerHTML = html;
-  $("#foot").innerHTML = `Build <span class="mono">${manifest.git_sha || "local"}</span><br>${fmtDate(manifest.generated_at.slice(0, 10))}`;
-  strategyBadges();
-}
-function strategyBadges() {
-  $("#badges").innerHTML =
-    (manifest.synthetic ? `<span class="pill warn">Synthetic data</span> ` : "") +
-    `<span class="pill">Data through ${fmtDate(manifest.data_end)}</span> <span class="pill">${manifest.cost_bps} bps costs</span>`;
-}
+const colorOf = (id) => series(Math.max(0, manifest.strategies.findIndex((s) => s.id === id)));
 const shortName = (n) => n.split("·").pop().trim();
+const statusTag = (s) => `<span class="status-tag">${STATUS[s] || "Research"}</span>`;
 
-
-function syntheticBanner() {
-  return manifest.synthetic
-    ? `<div class="banner"><b>Synthetic data.</b> These numbers come from randomly generated prices used for offline development. The published site is built from real market data by the daily GitHub Actions job.</div>`
-    : "";
+function setStatus() {
+  if (!manifest) return;
+  $("#status").innerHTML = `${manifest.synthetic ? '<span class="pill-warn">Synthetic</span>' : ""}<span class="live-dot stale"></span><span>${fmtDate(manifest.data_end)}</span>`;
 }
 
-// range control: slices + rebases growth-of-$1 series
-const RANGES = [["1Y", 252], ["3Y", 756], ["5Y", 1260], ["All", Infinity]];
-function rangeSeg(id, active) {
-  return `<div class="seg" id="${id}">${RANGES.map(([k]) => `<button data-k="${k}" class="${k === active ? "on" : ""}">${k}</button>`).join("")}</div>`;
-}
-function sliceRebase(dates, lists, days, perWeek = false) {
+function sliceRebase(dates, lists, k, perWeek = false) {
+  const days = k === "all" ? Infinity : +k;
   const n = perWeek ? Math.ceil(days / 5) : days;
   const start = Math.max(0, dates.length - n);
-  const out = { dates: dates.slice(start), lists: lists.map((l) => l.slice(start)) };
-  out.lists = out.lists.map((l) => {
-    const b = l.find((v) => v != null);
-    return l.map((v) => (v == null || !b ? null : v / b));
-  });
-  return out;
-}
-function bindRange(id, onPick) {
-  $(`#${id}`).addEventListener("click", (e) => {
-    const k = e.target.dataset.k;
-    if (!k) return;
-    [...e.currentTarget.children].forEach((b) => b.classList.toggle("on", b.dataset.k === k));
-    onPick(RANGES.find((r) => r[0] === k)[1]);
-  });
+  return {
+    dates: dates.slice(start),
+    lists: lists.map((l) => {
+      const s = l.slice(start);
+      const b = s.find((v) => v != null);
+      return s.map((v) => (v == null || !b ? null : v / b));
+    }),
+  };
 }
 
-// ------------------------------------------------------------------ strategies overview
-const STATUS = { research: "Research", testing: "Testing", paper: "Paper trading", live: "Live", retired: "Retired" };
-const statusTag = (s) => `<span class="tag status-${s || "research"}">${STATUS[s] || s || "Research"}</span>`;
-
-async function overview(view) {
-  $("#crumb").textContent = "Strategies";
-  const p = manifest.portfolio;
-  const m = p.metrics;
-  const bench = manifest.strategies[0] ? (await getJSON(`data/strategies/${manifest.strategies[0].id}.json`)).benchmark_metrics : {};
+// ------------------------------------------------------------------ strategies list
+async function strategies(view) {
+  setStatus();
+  const p = manifest.portfolio, m = p.metrics;
   view.innerHTML = `
-    ${syntheticBanner()}
-    <div class="page-head"><div>
-      <h1>Strategies</h1>
-      <p class="sub">Create, test, evaluate and refine. Each strategy is a config entry with a lifecycle status; every change is versioned (see Changelog &amp; history). Below: equal-weight portfolio of ${manifest.strategies.length} strategies, rebalanced daily, versus ${manifest.benchmark}. Net of ${manifest.cost_bps} bps transaction costs, no cash yield.</p>
-    </div></div>
-    <div class="kpis">
-      ${kpi("CAGR", pct(m.cagr), `${manifest.benchmark} ${pct(bench.cagr)}`, cls(m.cagr))}
-      ${kpi("Sharpe", num(m.sharpe), `${manifest.benchmark} ${num(bench.sharpe)}`)}
-      ${kpi("Max drawdown", pct(m.max_drawdown), `${manifest.benchmark} ${pct(bench.max_drawdown)}`, "down")}
-      ${kpi("Volatility", pct(m.vol), `${manifest.benchmark} ${pct(bench.vol)}`)}
-      ${kpi("YTD", sgnPct(m.ytd), "", cls(m.ytd))}
-      ${kpi("Corr. to " + manifest.benchmark, num(m.correlation), `beta ${num(m.beta)}`)}
+    ${manifest.synthetic ? `<div class="banner"><b>Synthetic data</b> · offline test build</div>` : ""}
+    <div class="page-head"><div><div class="eyebrow">${manifest.strategies.length} strategies · ${manifest.cost_bps} bps costs</div><h1>Strategies</h1></div></div>
+    <div class="stats">
+      ${stat("Portfolio CAGR", pct(m.cagr), "equal weight, net", { klass: cls(m.cagr) })}
+      ${stat("Sharpe", num(m.sharpe), `vol ${pct(m.vol)}`)}
+      ${stat("Max drawdown", pct(m.max_drawdown), "", { klass: "down" })}
+      ${stat("Corr. to SPY", num(m.correlation), `beta ${num(m.beta)}`)}
     </div>
-    <div class="card" style="margin-bottom:16px">
-      <div class="card-head"><h2>Growth of $1</h2>${rangeSeg("ov-range", "All")}</div>
-      <div id="ov-equity"></div>
-    </div>
-    <div class="card" style="margin-bottom:16px">
-      <div class="card-head"><h2>Strategies</h2><span class="hint">Click a row for details</span></div>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Strategy</th><th>Status</th><th>Family</th><th>2y trend</th><th class="r">CAGR</th><th class="r">Sharpe</th><th class="r">Max DD</th><th class="r">Vol</th><th class="r">YTD</th><th class="r">1M</th><th class="r">Exposure</th></tr></thead>
-        <tbody>${manifest.strategies.map((s) => {
-          const t = s.metrics;
-          return `<tr class="link" data-id="${s.id}">
-            <td><span class="swatch" style="background:${colorOf(s.id)}"></span>${esc(s.name)}</td>
-            <td>${statusTag(s.status)}</td>
-            <td><span class="tag">${FAMILY[s.family] || s.family}</span></td>
-            <td>${sparkline(s.spark, colorOf(s.id))}</td>
-            <td class="r num ${cls(t.cagr)}">${pct(t.cagr)}</td>
-            <td class="r num">${num(t.sharpe)}</td>
-            <td class="r num">${pct(t.max_drawdown)}</td>
-            <td class="r num">${pct(t.vol)}</td>
-            <td class="r num ${cls(t.ytd)}">${sgnPct(t.ytd)}</td>
-            <td class="r num ${cls(t.last_1m)}">${sgnPct(t.last_1m)}</td>
-            <td class="r num">${pct(t.avg_gross_exposure, 0)}</td></tr>`;
-        }).join("")}</tbody>
-      </table></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><h2>Correlation of daily returns</h2><span class="hint">Low correlation = diversification</span></div>
-      <div class="table-wrap" id="ov-corr"></div>
-    </div>`;
-
-  view.querySelectorAll("tr.link").forEach((tr) => (tr.onclick = () => (location.hash = `#/s/${tr.dataset.id}`)));
+    <div class="card mt">${head("Growth of $1", { right: seg("pf-range", RANGES, "all", true), info: "Each strategy and the equal-weight portfolio of all strategies, rebased to 1 at the start of the range, after costs. Dashed: S&P 500 (SPY)." })}<div id="pf-chart"></div></div>
+    <div class="scards mt">${manifest.strategies.map((s) => {
+      const t = s.metrics;
+      return `<a class="scard" href="#/s/${s.id}">
+        <div class="top"><span class="dot" style="background:${colorOf(s.id)}"></span><span class="name">${esc(shortName(s.name))}</span><span class="fam">${FAMILY[s.family] || s.family}</span></div>
+        ${spark(s.spark, colorOf(s.id), 44)}
+        <div class="kv"><div class="${cls(t.cagr)}"><span>CAGR</span>${pct(t.cagr)}</div><div><span>Sharpe</span>${num(t.sharpe)}</div><div><span>Max DD</span>${pct(t.max_drawdown, 0)}</div></div>
+        <div style="display:flex;gap:6px;margin-top:10px;align-items:center">${statusTag(s.status)}<span class="faint mono" style="font-size:11px;margin-left:auto">YTD <span class="${cls(t.ytd)}">${sgnPct(t.ytd)}</span></span></div>
+      </a>`;
+    }).join("")}</div>
+    <details class="card more mt"><summary>Correlation between strategies</summary><div class="scroll-x" id="pf-corr"></div></details>`;
 
   const ps = p.series;
-  const names = [
-    { key: "equity", name: "Portfolio", color: cssVar("--ink"), width: 2.5 },
-    { key: "benchmark", name: manifest.benchmark, color: cssVar("--ink-3"), dash: "4 4" },
-    ...manifest.strategies.map((s) => ({ key: s.id, name: shortName(s.name), color: colorOf(s.id), width: 1.5 })),
+  const lines = [
+    { key: "equity", name: "Portfolio", color: cssVar("--ink"), width: 2.25 },
+    { key: "benchmark", name: manifest.benchmark, color: cssVar("--ink-3"), dash: "3 4", width: 1.25 },
+    ...manifest.strategies.map((s) => ({ key: s.id, name: shortName(s.name), color: colorOf(s.id), width: 1.25 })),
   ];
-  const draw = (days) => {
-    const r = sliceRebase(ps.dates, names.map((n) => ps[n.key]), days, true);
-    lineChart($("#ov-equity"), {
-      dates: r.dates, height: 320, yFormat: (v) => `${v.toFixed(2)}×`,
-      series: names.map((n, i) => ({ ...n, values: r.lists[i] })),
-    });
+  const draw = (k) => {
+    const r = sliceRebase(ps.dates, lines.map((l) => ps[l.key]), k, true);
+    lineChart($("#pf-chart"), { dates: r.dates, height: 280, yFormat: (v) => `${v.toFixed(2)}×`, series: lines.map((l, i) => ({ ...l, values: r.lists[i] })) });
   };
-  draw(Infinity);
-  bindRange("ov-range", draw);
+  draw("all");
+  bindSeg("pf-range", draw);
 
-  // correlation matrix, diverging blue (+) / red (-) around a gray midpoint
   const { ids, matrix } = manifest.correlation;
-  const name = (id) => shortName(manifest.strategies.find((s) => s.id === id)?.name || id);
-  $("#ov-corr").innerHTML = `<table class="heat" style="table-layout:fixed"><thead><tr><th></th>${ids.map((id) => `<th>${esc(name(id))}</th>`).join("")}</tr></thead><tbody>${
-    matrix.map((row, i) => `<tr><td class="year">${esc(name(ids[i]))}</td>${row.map((v) => `<td style="${heatStyle(v, 1)}" title="${num(v)}">${num(v)}</td>`).join("")}</tr>`).join("")
+  const nm = (id) => shortName(manifest.strategies.find((s) => s.id === id)?.name || id);
+  $("#pf-corr").innerHTML = `<table class="heat"><thead><tr><th></th>${ids.map((id) => `<th><span class="dot" style="background:${colorOf(id)}"></span></th>`).join("")}</tr></thead><tbody>${
+    matrix.map((row, i) => `<tr><td class="lbl"><span class="dot" style="background:${colorOf(ids[i])};margin-right:6px"></span>${esc(nm(ids[i]))}</td>${row.map((v) => `<td style="${heatStyle(v, 1)}">${num(v)}</td>`).join("")}</tr>`).join("")
   }</tbody></table>`;
+  bindInfo(view);
 }
 
+// ------------------------------------------------------------------ strategy detail
+const STABS = [["perf", "Performance"], ["signals", "Signals"], ["returns", "Returns"], ["setup", "Setup"]];
 
-// ------------------------------------------------------------------ strategy
-async function strategy(view, id) {
+async function strategy(view, id, tab = "perf") {
+  setStatus();
   const d = await getJSON(`data/strategies/${id}.json`);
-  const m = d.metrics, b = d.benchmark_metrics;
-  const color = colorOf(id);
-  $("#crumb").textContent = `${FAMILY[d.family] || d.family} / ${shortName(d.name)}`;
+  if (!STABS.some(([k]) => k === tab)) tab = "perf";
+  const m = d.metrics, color = colorOf(id);
   view.innerHTML = `
-    ${syntheticBanner()}
-    <div class="page-head"><div>
-      <h1><span class="swatch" style="background:${color};width:14px;height:14px;border-radius:4px"></span>${esc(d.name)}</h1>
-      <p class="sub">${statusTag(d.status)} ${m.start ? `${fmtDate(m.start)} to ${fmtDate(m.end)}` : ""} · config <span class="mono">${d.config_hash}</span> · <a href="${REPO}/blob/main/docs/STRATEGIES.md" target="_blank" rel="noopener" style="text-decoration:underline">How it works</a></p>
-    </div></div>
-    <div class="kpis">
-      ${kpi("CAGR", pct(m.cagr), `${d.benchmark} ${pct(b.cagr)}`, cls(m.cagr))}
-      ${kpi("Sharpe", num(m.sharpe), `Sortino ${num(m.sortino)}`)}
-      ${kpi("Max drawdown", pct(m.max_drawdown), `Calmar ${num(m.calmar)}`, "down")}
-      ${kpi("Volatility", pct(m.vol), `beta ${num(m.beta)} · corr ${num(m.correlation)}`)}
-      ${kpi("Time in market", pct(m.time_in_market, 0), `avg gross ${pct(m.avg_gross_exposure, 0)}`)}
-      ${kpi("Turnover / yr", `${num(m.annual_turnover, 1)}×`, `hit rate ${pct(m.hit_rate, 0)}`)}
+    <div class="page-head"><div style="min-width:0">
+      <div class="eyebrow"><a href="#/strategies">Strategies</a> / ${FAMILY[d.family] || d.family}</div>
+      <h1 class="title-row"><span class="dot" style="background:${color};width:10px;height:10px"></span>${esc(shortName(d.name))}</h1>
+    </div>${statusTag(d.status)}</div>
+    <div class="stats">
+      ${stat("CAGR", pct(m.cagr), `${d.benchmark} ${pct(d.benchmark_metrics.cagr)}`, { klass: cls(m.cagr) })}
+      ${stat("Sharpe", num(m.sharpe), `Sortino ${num(m.sortino)}`)}
+      ${stat("Max drawdown", pct(m.max_drawdown), `Calmar ${num(m.calmar)}`, { klass: "down" })}
+      ${stat("Volatility", pct(m.vol), `in market ${pct(m.time_in_market, 0)}`)}
     </div>
-    <div class="card" style="margin-bottom:16px">
-      <div class="card-head"><h2>Growth of $1</h2>${rangeSeg("st-range", "All")}</div>
-      <div id="st-equity"></div>
-    </div>
-    <div class="grid cols-2" style="margin-bottom:16px">
-      <div class="card"><div class="card-head"><h2>Drawdown</h2></div><div id="st-dd"></div></div>
-      <div class="card"><div class="card-head"><h2>Rolling 6-month Sharpe</h2></div><div id="st-rs"></div></div>
-    </div>
-    <div id="family"></div>
-    <div class="grid cols-3" style="margin-top:16px">
-      <div class="card"><div class="card-head"><h2>Monthly returns</h2><span class="hint">% per month · year total</span></div><div class="table-wrap" id="st-monthly"></div></div>
-      <div class="card"><div class="card-head"><h2>Current positions</h2><span class="hint">% of capital</span></div><div id="st-pos"></div></div>
-    </div>
-    <div class="card" style="margin-top:16px">
-      <details class="params"><summary>Parameters</summary><pre>${esc(JSON.stringify(d.params, null, 2))}</pre></details>
-    </div>
-    <div class="card" style="margin-top:16px">
-      <div class="card-head"><h2>Evolution</h2><span class="hint">headline metrics per daily run; a new config version marks a refinement</span></div>
-      <div id="st-evo"></div>
-    </div>`;
-  evolution(id, d);
-
-  const s = d.series;
-  const drawEq = (days) => {
-    const r = sliceRebase(s.dates, [s.equity, s.benchmark], days);
-    lineChart($("#st-equity"), {
-      dates: r.dates, height: 300, endLabels: true, yFormat: (v) => `${v.toFixed(2)}×`,
-      series: [
-        { name: shortName(d.name), values: r.lists[0], color },
-        { name: d.benchmark, values: r.lists[1], color: cssVar("--ink-3"), dash: "4 4" },
-      ],
-    });
-  };
-  drawEq(Infinity);
-  bindRange("st-range", drawEq);
-  lineChart($("#st-dd"), { dates: s.dates, height: 200, yFormat: (v) => pct(v, 0),
-    series: [{ name: "Drawdown", values: s.drawdown, color: cssVar("--down"), area: true }] });
-  lineChart($("#st-rs"), { dates: s.dates, height: 200, zeroLine: true, yFormat: (v) => v.toFixed(1),
-    series: [{ name: "Sharpe", values: s.rolling_sharpe, color }] });
-
-  $("#st-monthly").innerHTML = monthlyTable(d.monthly);
-  $("#st-pos").innerHTML = d.positions.length
-    ? barList(d.positions.map((p) => ({ label: p.ticker, value: p.weight })), color, (v) => pct(v, 1))
-    : `<div class="empty">Flat - no open positions</div>`;
-
-  const fam = $("#family");
-  if (d.extras.kind === "pairs") pairsPanel(fam, d);
-  else if (d.extras.kind === "momentum") momentumPanel(fam, d);
-  else if (d.extras.kind === "etf_tracking") etfPanel(fam, d);
+    <div class="subnav mt">${seg("st-tabs", STABS, tab)}</div>
+    <div id="st-body"></div>`;
+  bindSeg("st-tabs", (k) => { history.replaceState(null, "", `#/s/${id}/${k}`); renderTab(d, k); });
+  renderTab(d, tab);
 }
 
-async function evolution(id, d) {
-  const hist = (await getJSON("data/history.json").catch(() => [])).filter((h) => h.strategy_id === id);
+function renderTab(d, tab) {
+  const root = $("#st-body");
+  const color = colorOf(d.id);
+  const s = d.series;
+  if (tab === "perf") {
+    root.innerHTML = `
+      <div class="card">${head("Growth of $1", { right: seg("st-range", RANGES, "all", true), info: `Net of ${d.cost_bps} bps costs per unit of turnover. Dashed: ${d.benchmark}.` })}<div id="st-eq"></div></div>
+      <div class="split mt">
+        <div class="card">${head("Drawdown")}<div id="st-dd"></div></div>
+        <div class="card">${head("Rolling Sharpe", { meta: "6 months" })}<div id="st-rs"></div></div>
+      </div>`;
+    const draw = (k) => {
+      const r = sliceRebase(s.dates, [s.equity, s.benchmark], k);
+      lineChart($("#st-eq"), { dates: r.dates, height: 280, endLabels: true, legend: false, yFormat: (v) => `${v.toFixed(2)}×`,
+        series: [{ name: shortName(d.name), values: r.lists[0], color }, { name: d.benchmark, values: r.lists[1], color: cssVar("--ink-3"), dash: "3 4", width: 1.25 }] });
+    };
+    draw("all");
+    bindSeg("st-range", draw);
+    lineChart($("#st-dd"), { dates: s.dates, height: 170, legend: false, yFormat: (v) => pct(v, 0), series: [{ name: "Drawdown", values: s.drawdown, color: cssVar("--down"), area: true, width: 1.25 }] });
+    lineChart($("#st-rs"), { dates: s.dates, height: 170, legend: false, zeroLine: true, yFormat: (v) => v.toFixed(1), series: [{ name: "Sharpe", values: s.rolling_sharpe, color, width: 1.25 }] });
+  } else if (tab === "signals") {
+    if (d.extras.kind === "pairs") pairsPanel(root, d);
+    else if (d.extras.kind === "momentum") momentumPanel(root, d);
+    else etfPanel(root, d);
+  } else if (tab === "returns") {
+    root.innerHTML = `<div class="card">${head("Monthly returns", { meta: "%" })}<div class="scroll-x">${monthlyTable(d.monthly)}</div></div>
+      <div class="card mt">${head("Positions now", { meta: "% of capital" })}${d.positions.length ? barList(d.positions.map((p) => ({ label: p.ticker, value: p.weight })), color, (v) => pct(v, 1)) : `<div class="empty">Flat</div>`}</div>`;
+  } else {
+    root.innerHTML = `<div class="card">${head("Evolution", { meta: `config ${d.config_hash}`, info: "Headline metrics recorded after each daily close run. A new config version marks a refinement of the strategy's parameters or logic." })}<div id="st-evo"></div></div>
+      <div class="card mt">${head("Parameters", { right: `<a class="meta" href="${REPO}/blob/main/config/strategies.yaml" target="_blank" rel="noopener">edit ↗</a>` })}<pre class="code">${esc(JSON.stringify(d.params, null, 2))}</pre></div>
+      <div class="card mt"><div class="rows">
+        <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Turnover / year</span><span class="r">${num(d.metrics.annual_turnover, 1)}×</span></div>
+        <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Hit rate (days)</span><span class="r">${pct(d.metrics.hit_rate, 0)}</span></div>
+        <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Avg gross exposure</span><span class="r">${pct(d.metrics.avg_gross_exposure, 0)}</span></div>
+        <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Backtest</span><span class="r">${fmtDate(d.metrics.start)} – ${fmtDate(d.metrics.end)}</span></div>
+        <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Method</span><a class="r" href="${REPO}/blob/main/docs/STRATEGIES.md" target="_blank" rel="noopener" style="color:var(--accent)">docs ↗</a></div>
+      </div></div>`;
+    evolution(d);
+  }
+  bindInfo(root);
+}
+
+async function evolution(d) {
+  const hist = (await getJSON("data/history.json").catch(() => [])).filter((h) => h.strategy_id === d.id);
   const box = $("#st-evo");
   if (!box) return;
   const versions = [];
   for (const h of hist) if (!versions.length || versions.at(-1).config_hash !== h.config_hash) versions.push(h);
-  const table = versions.length ? `<div class="table-wrap"><table><thead><tr><th>From</th><th>Config version</th><th>Build</th><th class="r">Sharpe at change</th><th class="r">CAGR at change</th></tr></thead><tbody>${
-    versions.slice().reverse().map((v) => `<tr><td class="num">${fmtDate(v.date)}</td><td class="mono">${v.config_hash}${v.config_hash === d.config_hash ? " (current)" : ""}</td><td class="mono"><a href="${REPO}/commit/${v.git_sha}" target="_blank" rel="noopener">${v.git_sha || "–"}</a></td><td class="r num">${num(v.sharpe)}</td><td class="r num">${pct(v.cagr)}</td></tr>`).join("")
-  }</tbody></table></div>` : "";
-  if (hist.length < 2) {
-    box.innerHTML = `<div class="empty">Recorded after each daily run. Current config version <span class="mono">${d.config_hash}</span>.</div>${table}`;
-    return;
-  }
-  box.innerHTML = `<div id="st-evo-chart"></div>${table}`;
-  lineChart($("#st-evo-chart"), { dates: hist.map((h) => h.date), height: 180, legend: false, yFormat: (v) => v.toFixed(2),
-    series: [{ name: "Sharpe", values: hist.map((h) => h.sharpe), color: colorOf(id) }] });
+  const list = versions.length ? `<div class="rows mt">${versions.slice().reverse().map((v) => `<div class="row" style="grid-template-columns:1fr auto auto"><span class="mono">${v.config_hash}${v.config_hash === d.config_hash ? ' <span class="faint">current</span>' : ""}</span><span class="r faint">${fmtDate(v.date)}</span><span class="r">${num(v.sharpe)}</span></div>`).join("")}</div>` : "";
+  if (hist.length < 2) { box.innerHTML = `<div class="empty">Builds up with each daily close run.</div>${list}`; return; }
+  box.innerHTML = `<div id="st-evo-chart"></div>${list}`;
+  lineChart($("#st-evo-chart"), { dates: hist.map((h) => h.date), height: 160, legend: false, yFormat: (v) => v.toFixed(2), series: [{ name: "Sharpe", values: hist.map((h) => h.sharpe), color: colorOf(d.id) }] });
 }
 
 function monthlyTable(rows) {
   const years = [...new Set(rows.map((r) => r.y))].sort((a, b) => b - a);
   const by = Object.fromEntries(rows.map((r) => [`${r.y}-${r.m}`, r.r]));
-  const head = `<tr><th></th>${"JFMAMJJASOND".split("").map((c) => `<th>${c}</th>`).join("")}<th>Year</th></tr>`;
-  const body = years.map((y) => {
+  const headRow = `<tr><th></th>${"JFMAMJJASOND".split("").map((c) => `<th>${c}</th>`).join("")}<th>Y</th></tr>`;
+  return `<table class="heat"><thead>${headRow}</thead><tbody>${years.map((y) => {
     let tot = 1;
     const cells = Array.from({ length: 12 }, (_, i) => {
       const v = by[`${y}-${i + 1}`];
       if (v == null) return "<td></td>";
       tot *= 1 + v;
-      return `<td style="${heatStyle(v, 0.06)}" title="${pct(v, 2)}">${fix1(v * 100)}</td>`;
+      return `<td style="${heatStyle(v, 0.06)}">${fix1(v * 100)}</td>`;
     }).join("");
-    return `<tr><td class="year">${y}</td>${cells}<td style="${heatStyle(tot - 1, 0.25)}"><b>${fix1((tot - 1) * 100)}</b></td></tr>`;
-  }).join("");
-  return `<table class="heat"><thead>${head}</thead><tbody>${body}</tbody></table>`;
+    return `<tr><td class="lbl">${y}</td>${cells}<td style="${heatStyle(tot - 1, 0.25)};font-weight:600">${fix1((tot - 1) * 100)}</td></tr>`;
+  }).join("")}</tbody></table>`;
 }
 
-
 // ---------------------------------------------------------------- family panels
+function bandChart(el, dates, z, bands, color, days) {
+  const n = Math.min(days, dates.length), st = dates.length - n;
+  lineChart(el, { dates: dates.slice(st), height: 220, legend: false, yFormat: (v) => v.toFixed(1),
+    bands: [{ y: bands.entry, label: `+${bands.entry}` }, { y: -bands.entry, label: `−${bands.entry}` }, { y: bands.exit }, { y: -bands.exit }],
+    series: [{ name: "z", values: z.slice(st), color }] });
+}
+
 function pairsPanel(root, d) {
-  const x = d.extras;
-  const posLabel = (p) => (p === 1 ? "Long spread" : p === -1 ? "Short spread" : "Flat");
+  const x = d.extras, color = colorOf(d.id);
+  const pos = (p) => (p === 1 ? '<span class="up">Long</span>' : p === -1 ? '<span class="down">Short</span>' : '<span class="faint">Flat</span>');
+  const cols = "minmax(0,1fr) 52px 56px 52px";
   root.innerHTML = `
-    <div class="card" style="margin-bottom:16px">
-      <div class="card-head"><h2>Pairs</h2><span class="hint">Trades only while cointegration p &lt; ${d.params.coint_pvalue}</span></div>
-      <div class="table-wrap"><table><thead><tr><th>Pair</th><th class="r">z-score</th><th class="r">Hedge β</th><th class="r">Coint. p</th><th class="r">Half-life</th><th>Position</th><th class="r">Trades</th><th class="r">P&amp;L</th></tr></thead>
-      <tbody>${x.pairs.map((p, i) => `<tr class="link" data-i="${i}">
-        <td class="mono">${p.pair}</td><td class="r num">${num(p.z)}</td><td class="r num">${num(p.beta)}</td>
-        <td class="r num">${num(p.coint_pvalue, 3)}</td><td class="r num">${p.half_life_days ? p.half_life_days.toFixed(0) + "d" : "–"}</td>
-        <td>${posLabel(p.position)}</td><td class="r num">${p.trades}</td><td class="r num ${cls(p.pnl)}">${sgnPct(p.pnl)}</td></tr>`).join("")}</tbody></table></div>
+    <div class="card">${head("Pairs", { meta: `coint. p < ${d.params.coint_pvalue}`, info: "z = how stretched the spread is vs its 60-day mean. Trades open beyond ±" + x.bands.entry + " and close inside ±" + x.bands.exit + ", only while the Engle-Granger cointegration p-value is below the threshold. Tap a pair for its chart." })}
+      <div class="rows-head" style="grid-template-columns:${cols}"><span>Pair</span><span class="r">z</span><span class="r">p-value</span><span class="r">P&amp;L</span></div>
+      <div class="rows">${x.pairs.map((p, i) => `<div class="row link ${i === 0 ? "sel" : ""}" data-i="${i}" style="grid-template-columns:${cols}">
+        <div><div class="sym">${p.pair}</div><div class="nm">${pos(p.position)} · β ${num(p.beta)} · ${p.trades} trades</div></div>
+        <div class="r ${Math.abs(p.z ?? 0) >= x.bands.entry ? "hot" : ""}">${num(p.z, 1)}</div>
+        <div class="r ${p.coint_pvalue < d.params.coint_pvalue ? "up" : "faint"}">${num(p.coint_pvalue, 2)}</div>
+        <div class="r ${cls(p.pnl)}">${sgnPct(p.pnl, 1)}</div></div>`).join("")}</div>
     </div>
-    <div class="grid cols-2">
-      <div class="card"><div class="card-head"><h2 id="pz-title">Spread z-score</h2>${rangeSeg("pz-range", "1Y")}</div><div id="pz"></div></div>
-      <div class="card"><div class="card-head"><h2 id="pp-title">Pair P&amp;L</h2></div><div id="pp"></div></div>
-    </div>`;
+    <div class="card mt">${head(`<span id="pz-t"></span>`, { right: seg("pz-range", [["252", "1Y"], ["756", "3Y"], ["100000", "All"]], "252", true) })}<div id="pz"></div></div>`;
   let sel = 0, days = 252;
   const draw = () => {
     const p = x.pairs[sel];
-    if (!p) return;
-    root.querySelectorAll("tr.link").forEach((tr) => tr.classList.toggle("selected", +tr.dataset.i === sel));
-    $("#pz-title").textContent = `Spread z-score · ${p.pair}`;
-    $("#pp-title").textContent = `P&L contribution · ${p.pair}`;
-    const n = Math.min(days, p.series.dates.length), st = p.series.dates.length - n;
-    const b = x.bands;
-    lineChart($("#pz"), {
-      dates: p.series.dates.slice(st), height: 240, yFormat: (v) => v.toFixed(1), legend: false,
-      bands: [{ y: b.entry, label: `+${b.entry}` }, { y: -b.entry, label: `−${b.entry}` }, { y: b.exit }, { y: -b.exit }],
-      series: [{ name: "z", values: p.series.z.slice(st), color: colorOf(d.id) }],
-    });
-    lineChart($("#pp"), {
-      dates: p.series.dates, height: 240, yFormat: (v) => `${v.toFixed(2)}×`,
-      series: [{ name: "P&L", values: p.series.pnl, color: colorOf(d.id) }],
-    });
+    $$(".row[data-i]", root).forEach((r) => r.classList.toggle("sel", +r.dataset.i === sel));
+    $("#pz-t").textContent = `Spread z · ${p.pair}`;
+    bandChart($("#pz"), p.series.dates, p.series.z, x.bands, color, days);
   };
-  root.querySelectorAll("tr.link").forEach((tr) => (tr.onclick = () => { sel = +tr.dataset.i; draw(); }));
-  bindRange("pz-range", (k) => { days = k; draw(); });
+  $$(".row[data-i]", root).forEach((r) => (r.onclick = () => { sel = +r.dataset.i; draw(); }));
+  bindSeg("pz-range", (k) => { days = +k; draw(); });
   draw();
 }
 
 function momentumPanel(root, d) {
-  const x = d.extras;
-  const color = colorOf(d.id);
+  const x = d.extras, color = colorOf(d.id);
   root.innerHTML = `
-    <div class="grid cols-2">
-      <div class="card"><div class="card-head"><h2>Momentum ranking</h2><span class="hint">${x.mode === "cross_sectional" ? `${d.params.lookback}d return, skipping ${d.params.skip}d` : `${d.params.lookback}d trend`}</span></div>
-        ${barList(x.ranking.map((r) => ({ label: r.ticker, value: r.score })), color, (v) => sgnPct(v, 1))}
-      </div>
-      <div class="card"><div class="card-head"><h2>Rebalance history</h2><span class="hint">last 12 month-ends</span></div>
-        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Holdings</th></tr></thead><tbody>
-          ${x.rebalances.slice(-12).reverse().map((r) => `<tr><td class="num">${fmtDate(r.date)}</td><td class="mono" style="white-space:normal">${r.holdings.join(" · ") || "cash"}</td></tr>`).join("")}
-        </tbody></table></div>
-      </div>
-    </div>`;
+    <div class="card">${head("Ranking", { meta: x.mode === "cross_sectional" ? `${d.params.lookback}d − ${d.params.skip}d` : `${d.params.lookback}d trend`, info: x.mode === "cross_sectional" ? `Return over the formation window, skipping the most recent month. The top ${d.params.top_n} are held, equally weighted, rebalanced monthly.` : "Sign of the trailing return decides long or short; each position is sized to the volatility target." })}
+      ${barList(x.ranking.map((r) => ({ label: r.ticker, value: r.score })), color, (v) => sgnPct(v, 1))}</div>
+    <div class="card mt">${head("Rebalances", { meta: "last 12" })}
+      <div class="rows">${x.rebalances.slice(-12).reverse().map((r) => `<div class="row" style="grid-template-columns:96px minmax(0,1fr)"><span class="faint mono" style="font-size:12px">${fmtDate(r.date)}</span><span class="mono" style="font-size:12px">${r.holdings.join("  ") || "cash"}</span></div>`).join("")}</div></div>`;
 }
 
 function etfPanel(root, d) {
-  const x = d.extras, s = x.series;
-  const color = colorOf(d.id);
+  const x = d.extras, s = x.series, color = colorOf(d.id);
   root.innerHTML = `
-    <div class="kpis">
-      ${kpi("Basket fit R²", num(x.fit_r2), "last refit")}
-      ${kpi("Tracking error", pct(x.tracking_error), "ETF vs basket, 3m annualised")}
-      ${kpi("Spread z-score", num(x.z), x.position === 1 ? "long ETF / short basket" : x.position === -1 ? "short ETF / long basket" : "flat")}
-      ${kpi("Basket weight sum", num(x.basket_weight_sum), `${x.basket.length} names`)}
+    <div class="stats">
+      ${stat("Spread z", num(x.z), x.position === 1 ? "long ETF" : x.position === -1 ? "short ETF" : "flat", { klass: Math.abs(x.z ?? 0) >= x.bands.entry ? "hot" : "" })}
+      ${stat("Tracking error", pct(x.tracking_error), "3m, annualised")}
+      ${stat("Fit R²", num(x.fit_r2), "last refit")}
+      ${stat("Basket", `${x.basket.length}`, `weights sum ${num(x.basket_weight_sum)}`)}
     </div>
-    <div class="grid cols-2" style="margin-bottom:16px">
-      <div class="card"><div class="card-head"><h2>Spread z-score · ${x.etf} vs basket</h2>${rangeSeg("ez-range", "1Y")}</div><div id="ez"></div></div>
-      <div class="card"><div class="card-head"><h2>${x.etf} vs replicating basket</h2></div><div id="eb"></div></div>
-    </div>
-    <div class="grid cols-2">
-      <div class="card"><div class="card-head"><h2>Replicating basket</h2><span class="hint">NNLS weights, refit every ${d.params.refit_every}d</span></div>
-        ${barList(x.basket.map((b) => ({ label: b.ticker, value: b.weight })), color, (v) => pct(v, 1))}</div>
-      <div class="card"><div class="card-head"><h2>Rolling tracking error</h2></div><div id="ete"></div></div>
+    <div class="card mt">${head(`Spread z · ${x.etf} vs basket`, { right: seg("ez-range", [["252", "1Y"], ["756", "3Y"], ["100000", "All"]], "252", true), info: "z of the cumulative return gap between the ETF and its replicating basket. Above +" + x.bands.entry + ": ETF rich (short ETF, long basket). Below −" + x.bands.entry + ": the reverse." })}<div id="ez"></div></div>
+    <div class="split mt">
+      <div class="card">${head("Replicating basket", { meta: `refit ${d.params.refit_every}d` })}${barList(x.basket.map((b) => ({ label: b.ticker, value: b.weight })), color, (v) => pct(v, 1))}</div>
+      <div class="card">${head(`${x.etf} vs basket`)}<div id="eb"></div></div>
     </div>`;
-  const drawZ = (days) => {
-    const n = Math.min(days, s.dates.length), st = s.dates.length - n;
-    lineChart($("#ez"), {
-      dates: s.dates.slice(st), height: 240, legend: false, yFormat: (v) => v.toFixed(1),
-      bands: [{ y: x.bands.entry, label: `+${x.bands.entry}` }, { y: -x.bands.entry, label: `−${x.bands.entry}` }, { y: x.bands.exit }, { y: -x.bands.exit }],
-      series: [{ name: "z", values: s.z.slice(st), color }],
-    });
-  };
+  const drawZ = (k) => bandChart($("#ez"), s.dates, s.z, x.bands, color, +k);
   drawZ(252);
-  bindRange("ez-range", drawZ);
-  lineChart($("#eb"), { dates: s.dates, height: 240, yFormat: (v) => `${v.toFixed(2)}×`,
-    series: [{ name: x.etf, values: s.etf, color: cssVar("--ink") }, { name: "Basket", values: s.basket, color }] });
-  lineChart($("#ete"), { dates: s.dates, height: 200, yFormat: (v) => pct(v, 0),
-    series: [{ name: "Tracking error", values: s.tracking_error, color }] });
+  bindSeg("ez-range", drawZ);
+  lineChart($("#eb"), { dates: s.dates, height: 200, yFormat: (v) => `${v.toFixed(2)}×`,
+    series: [{ name: x.etf, values: s.etf, color: cssVar("--ink"), width: 1.5 }, { name: "Basket", values: s.basket, color, width: 1.5 }] });
 }
 
-// ------------------------------------------------------------------ changelog
-async function changelog(view) {
-  $("#crumb").textContent = "Changelog";
-  const [commits, history] = await Promise.all([
-    getJSON("data/changelog.json").catch(() => []),
-    getJSON("data/history.json").catch(() => []),
-  ]);
+// ------------------------------------------------------------------ history
+async function historyView(view) {
+  setStatus();
+  const [commits, hist] = await Promise.all([getJSON("data/changelog.json").catch(() => []), getJSON("data/history.json").catch(() => [])]);
   view.innerHTML = `
-    <div class="page-head"><div><h1>Changelog</h1>
-      <p class="sub">Every change to the code, the strategy configuration and the dashboard, straight from the git history. Tags show what a commit touched; <b>config</b> and <b>strategy</b> changes alter results.</p></div></div>
-    <div class="card" style="margin-bottom:16px"><div class="card-head"><h2>Sharpe ratio over time</h2><span class="hint">recorded by the daily run</span></div><div id="hist"></div></div>
-    <div class="card"><div class="timeline">${commits.length ? commits.map((c) => `
-      <div class="commit"><div class="when">${fmtDate(c.date.slice(0, 10))}</div><div>
+    <div class="page-head"><div><div class="eyebrow">${commits.length} changes</div><h1>History</h1></div></div>
+    <div class="card">${head("Sharpe per run", { info: "Recorded after each daily close run, so you can see how strategies and their parameters evolve over time." })}<div id="hs"></div></div>
+    <div class="card mt">${head("Changes", { info: "Every commit to the repository. Tags show what changed; config and strategy changes alter results." })}
+      ${commits.length ? commits.map((c) => `<div class="commit"><span class="rail"></span><div style="min-width:0">
         <div class="subject">${esc(c.subject)}</div>
-        ${c.body ? `<pre>${esc(c.body)}</pre>` : ""}
-        <div class="meta"><a class="mono" href="${REPO}/commit/${c.full_sha}" target="_blank" rel="noopener">${c.sha}</a>${c.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
-      </div></div>`).join("") : `<div class="empty">No commit history in this build.</div>`}</div></div>`;
-
-  const dates = [...new Set(history.map((h) => h.date))].sort();
-  if (dates.length < 2) {
-    $("#hist").innerHTML = `<div class="empty">The daily job records headline metrics each run. The chart appears after the second run.</div>`;
-    return;
-  }
-  const ids = manifest.strategies.map((s) => s.id);
-  lineChart($("#hist"), {
-    dates, height: 240, yFormat: (v) => v.toFixed(2),
-    series: ids.map((id) => ({
-      name: shortName(manifest.strategies.find((s) => s.id === id).name), color: colorOf(id),
-      values: dates.map((dt) => history.find((h) => h.date === dt && h.strategy_id === id)?.sharpe ?? null),
-    })),
-  });
+        <div class="meta"><span>${fmtDate(c.date.slice(0, 10))}</span><a href="${REPO}/commit/${c.full_sha}" target="_blank" rel="noopener">${c.sha}</a>${c.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+      </div></div>`).join("") : `<div class="empty">No history in this build.</div>`}</div>`;
+  bindInfo(view);
+  const dates = [...new Set(hist.map((h) => h.date))].sort();
+  if (dates.length < 2 || !manifest) { $("#hs").innerHTML = `<div class="empty">Appears after the second daily run.</div>`; return; }
+  lineChart($("#hs"), { dates, height: 220, yFormat: (v) => v.toFixed(2),
+    series: manifest.strategies.map((s) => ({ name: shortName(s.name), color: colorOf(s.id),
+      values: dates.map((dt) => hist.find((h) => h.date === dt && h.strategy_id === s.id)?.sharpe ?? null) })) });
 }
 
 // ------------------------------------------------------------------ router
 async function route() {
   const view = $("#view");
-  const path = location.hash.replace(/^#/, "") || "/";
-  document.querySelectorAll("#nav a[data-route]").forEach((a) => a.classList.toggle("active", a.dataset.route === path));
-  $("#crumb").textContent = "Market";
+  const parts = (location.hash.replace(/^#\/?/, "") || "").split("/").filter(Boolean).map(decodeURIComponent);
+  const tab = parts[0] === "strategies" || parts[0] === "s" ? "strategies" : parts[0] === "history" ? "history" : "market";
+  $$("[data-tab]").forEach((a) => a.classList.toggle("active", a.dataset.tab === tab));
   try {
-    if (path === "/" || path.startsWith("/?")) { await marketView(view); }
+    if (tab === "market") await marketView(view, parts[0] === "m" ? parts[1] : "overview", parts[2]);
     else if (!manifest) view.innerHTML = `<div class="empty">No strategy data in this build yet.</div>`;
-    else {
-      strategyBadges();
-      if (path.startsWith("/s/")) await strategy(view, path.slice(3));
-      else if (path === "/changelog") await changelog(view);
-      else await overview(view);
-    }
+    else if (parts[0] === "s") await strategy(view, parts[1], parts[2]);
+    else if (tab === "history") await historyView(view);
+    else await strategies(view);
   } catch (e) {
-    view.innerHTML = `<div class="empty">Could not load this view: ${esc(e.message)}</div>`;
+    view.innerHTML = `<div class="empty">Could not load this view.</div>`;
     console.error(e);
   }
-  window.scrollTo(0, 0);
+  if (!route.keepScroll) window.scrollTo(0, 0);
 }
 
 async function init() {
@@ -403,12 +282,9 @@ async function init() {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("qd-theme", next); } catch (e) {}
-    if (manifest) renderShell();
-    route();
+    route.keepScroll = true; route().then(() => (route.keepScroll = false));
   };
   manifest = await getJSON("data/manifest.json").catch(() => null);
-  if (manifest) renderShell();
-  else $("#nav").innerHTML = `<a class="primary" href="#/" data-route="/">Market</a>`;
   window.addEventListener("hashchange", route);
   route();
 }

@@ -81,11 +81,13 @@ export function lineChart(container, opts) {
   }
 
   const fmt = opts.yFormat || ((v) => v.toFixed(2));
-  const H = opts.height || 260;
-  const M = { t: 10, r: opts.endLabels ? 64 : 12, b: 24, l: 48 };
+  const baseH = opts.height || 260;
+  const M = { t: 10, r: opts.endLabels ? 56 : 10, b: 22, l: 44 };
+  let H = baseH;
 
   function draw() {
     const W = container.clientWidth || 600;
+    H = W < 520 ? Math.round(baseH * 0.8) : baseH;
     svg.innerHTML = "";
     if (W < M.l + M.r + 40) return; // container not laid out yet
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -190,8 +192,10 @@ export function lineChart(container, opts) {
     const dots = series.map((s) => el("circle", { r: 4, fill: s.color, stroke: cssVar("--surface"), "stroke-width": 2, visibility: "hidden" }, svg));
     const hit = el("rect", { x: M.l, y: 0, width: W - M.l - M.r, height: H, fill: "transparent" }, svg);
     const hide = () => { cross.setAttribute("visibility", "hidden"); dots.forEach((d) => d.setAttribute("visibility", "hidden")); tip.style.opacity = 0; };
-    hit.addEventListener("mouseleave", hide);
-    hit.addEventListener("mousemove", (ev) => {
+    hit.addEventListener("pointerleave", hide);
+    hit.addEventListener("pointercancel", hide);
+    hit.addEventListener("pointerup", (ev) => { if (ev.pointerType !== "mouse") setTimeout(hide, 1600); });
+    const onMove = (ev) => {
       const rect = svg.getBoundingClientRect();
       const px = ((ev.clientX - rect.left) / rect.width) * W;
       const i = Math.max(0, Math.min(n - 1, Math.round(((px - M.l) / (W - M.l - M.r)) * (n - 1))));
@@ -210,8 +214,10 @@ export function lineChart(container, opts) {
       const tx = (x(i) / W) * rect.width;
       const tw = tip.offsetWidth;
       tip.style.left = `${tx + 14 + tw > rect.width ? tx - tw - 14 : tx + 14}px`;
-      tip.style.top = `${(svg.offsetTop || 0) + 8}px`;
-    });
+      tip.style.top = `${(svg.offsetTop || 0) + 4}px`;
+    };
+    hit.addEventListener("pointermove", onMove);
+    hit.addEventListener("pointerdown", onMove);
   }
 
   draw();
@@ -239,11 +245,13 @@ export function rotationChart(container, opts) {
   tip.className = "tooltip";
   container.appendChild(tip);
   const svg = el("svg", {}, container);
-  const H = opts.height || 360;
-  const M = { t: 12, r: 16, b: 30, l: 44 };
+  const baseH = opts.height || 360;
+  const M = { t: 12, r: 16, b: 30, l: 30 };
+  let H = baseH;
 
   function draw() {
     const W = container.clientWidth || 600;
+    H = Math.min(baseH, Math.round(W * 0.95));
     svg.innerHTML = "";
     if (W < 120) return;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -280,7 +288,7 @@ export function rotationChart(container, opts) {
       lbl.textContent = p.label;
       for (const node of [head, lbl]) {
         node.style.cursor = "default";
-        node.addEventListener("mouseenter", () => {
+        node.addEventListener("pointerenter", () => {
           tip.innerHTML = `<div class="t-date">${p.label} · ${p.name || ""}</div><div class="t-row"><span>Quadrant</span><b>${p.quadrant}</b></div><div class="t-row"><span>RS-Ratio</span><b class="num">${p.x.toFixed(2)}</b></div><div class="t-row"><span>RS-Momentum</span><b class="num">${p.y.toFixed(2)}</b></div>`;
           tip.style.opacity = 1;
           const rect = svg.getBoundingClientRect();
@@ -288,7 +296,7 @@ export function rotationChart(container, opts) {
           tip.style.left = `${tx + 14 + 170 > rect.width ? tx - 184 : tx + 14}px`;
           tip.style.top = `${(y(p.y) / H) * rect.height}px`;
         });
-        node.addEventListener("mouseleave", () => (tip.style.opacity = 0));
+        node.addEventListener("pointerleave", () => (tip.style.opacity = 0));
       }
     }
   }

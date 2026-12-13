@@ -25,7 +25,7 @@ config/strategies.yaml ──► quantdesk (Python) ──► site/data/*.json �
 | `quantdesk/` | Python engine: data loading, backtester, metrics, strategies, JSON export. |
 | `quantdesk/strategies/` | One module per strategy family (`pairs`, `momentum`, `etf_tracking`). |
 | `site/` | The dashboard: plain HTML/CSS/JS, no build step, dependency-free SVG charts. |
-| `scripts/build_changelog.py` | Turns git history into the dashboard's Changelog page. |
+| `scripts/build_changelog.py` | Turns git history into the dashboard's History page. |
 | `history/metrics.csv` | Headline metrics recorded by every scheduled run, so you can see how results evolve. |
 | `.github/workflows/` | `ci.yml` (lint, tests, smoke run) and `pages.yml` (data build + Pages deploy). |
 | `docs/` | The plan and the reasoning behind every choice. Start with [`docs/PLAN.md`](docs/PLAN.md). |
