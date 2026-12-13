@@ -1,0 +1,8 @@
+date,id,metric,point,lo,hi,double_cost,verdict,source,note
+2026-12-13,open_eu_orb,sharpe,0.5099,-0.1017,1.1444,-0.1580,inconclusive,"Local store, Dukascopy DAX CFD 1-minute quotes",first result
+2026-12-13,open_us_orb,sharpe,-0.2769,-1.0976,0.5562,-0.1821,no_edge,"Local store, Alpaca 1-minute bars (QQQ)",first result
+2026-12-13,pairs_coint,sharpe,0.3451,0.0268,0.6672,0.1415,inconclusive,"Local store, Yahoo daily bars",first result
+2026-12-13,pairs_distance,sharpe,-0.1834,-0.5776,0.1393,-0.5087,loses,"Local store, Yahoo daily bars",first result
+2026-12-13,pullback_stocks_st,information_ratio,-0.2826,-0.6776,0.1140,,lags_benchmark,"Local store, Yahoo daily bars",first result
+2026-12-13,meanrev_index_etf,sharpe,0.7800,0.4690,1.0750,0.5870,inconclusive,"Local store, Yahoo daily bars; 1-minute bars for the 15:50 signal check",first result
+2026-12-13,resid_reversal_sp500,sharpe,-0.3370,-1.0460,0.2720,-1.1120,loses,"Local store, Yahoo daily bars",first result
