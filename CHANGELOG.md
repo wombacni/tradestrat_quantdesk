@@ -3,6 +3,13 @@
 Human-written release notes. Every individual commit is also listed on the dashboard's
 Changelog page, and `history/metrics.csv` records how results change run by run.
 
+## 0.6.0 · 2026-12-13
+
+- Background: a slowly turning globe made of data points, with arcs and pulses between financial centres
+  (Natural Earth land mask, canvas, ~30 fps, paused in background tabs, still frame for reduced motion)
+- Rotation map: tap a sector to keep it selected (trail highlighted, others dimmed); tap elsewhere to clear
+- Tech accents: dot-matrix backdrop, glowing active controls, translucent cards
+
 ## 0.5.0 · 2026-12-13
 
 World markets board on the Overview.

@@ -248,6 +248,10 @@ export function rotationChart(container, opts) {
   const baseH = opts.height || 360;
   const M = { t: 12, r: 16, b: 30, l: 30 };
   let H = baseH;
+  let sel = null; // tapped sector stays selected until a tap elsewhere
+  let apply = () => {};
+  svg.addEventListener("click", () => { sel = null; apply(); });
+  document.addEventListener("click", (e) => { if (sel && !container.contains(e.target)) { sel = null; apply(); } });
 
   function draw() {
     const W = container.clientWidth || 600;
@@ -297,10 +301,11 @@ export function rotationChart(container, opts) {
 
     for (const { p, cx, cy } of pts0) {
       const pts = [...p.tail.slice(-4), [p.x, p.y]];
-      el("polyline", { points: pts.map(([a, b]) => `${x(a).toFixed(1)},${y(b).toFixed(1)}`).join(" "), fill: "none", stroke: p.color, "stroke-width": 1.25, "stroke-opacity": 0.3, "stroke-linejoin": "round" }, tails);
-      pts.slice(0, -1).forEach(([a, b], i) => el("circle", { cx: x(a), cy: y(b), r: 1.5, fill: p.color, "fill-opacity": 0.12 + 0.05 * i }, tails));
-      const head = el("circle", { cx, cy, r: 5, fill: p.color, stroke: cssVar("--surface"), "stroke-width": 2 }, heads);
-      bindTip(head, p);
+      const t = p.ticker || p.label;
+      el("polyline", { points: pts.map(([a, b]) => `${x(a).toFixed(1)},${y(b).toFixed(1)}`).join(" "), fill: "none", stroke: p.color, "stroke-width": 1.25, "stroke-opacity": 0.3, "stroke-linejoin": "round", "data-t": t, class: "rt-tail" }, tails);
+      pts.slice(0, -1).forEach(([a, b], i) => el("circle", { cx: x(a), cy: y(b), r: 1.5, fill: p.color, "fill-opacity": 0.12 + 0.05 * i, "data-t": t, class: "rt-dot" }, tails));
+      el("circle", { cx, cy, r: 5, fill: p.color, stroke: cssVar("--surface"), "stroke-width": 2, "data-t": t, class: "rt-head" }, heads);
+      bindTip(el("circle", { cx, cy, r: 16, fill: "transparent", "data-t": t }, heads), p); // finger-sized hit area
     }
     for (const { p, cx, cy } of order) {
       const w = p.label.length * fs * 0.58 + 4, h = fs + 2;
@@ -317,24 +322,34 @@ export function rotationChart(container, opts) {
       }
       if (!best) continue; // tooltip still names it
       placed.push(best.b);
-      if (best.far) el("line", { x1: cx, y1: cy, x2: (best.b.x0 + best.b.x1) / 2, y2: best.ly, stroke: p.color, "stroke-opacity": 0.5, "stroke-width": 1 }, labels);
-      const lbl = el("text", { x: best.lx, y: best.ly + fs * 0.36, "text-anchor": best.anchor, class: "end-label", style: `font-weight:600;font-size:${fs}px;paint-order:stroke;stroke:${cssVar("--surface")};stroke-width:3px` }, labels);
+      if (best.far) el("line", { x1: cx, y1: cy, x2: (best.b.x0 + best.b.x1) / 2, y2: best.ly, stroke: p.color, "stroke-opacity": 0.5, "stroke-width": 1, "data-t": p.ticker || p.label }, labels);
+      const lbl = el("text", { x: best.lx, y: best.ly + fs * 0.36, "text-anchor": best.anchor, class: "end-label", "data-t": p.ticker || p.label, style: `font-weight:600;font-size:${fs}px;paint-order:stroke;stroke:${cssVar("--surface")};stroke-width:3px` }, labels);
       lbl.textContent = p.label;
       bindTip(lbl, p);
     }
 
-    function bindTip(node, p) {
-      node.style.cursor = "default";
-      node.addEventListener("pointerenter", () => {
+    const byT = Object.fromEntries(opts.points.map((p) => [p.ticker || p.label, p]));
+    function show(p) {
         tip.innerHTML = `<div class="t-date">${p.name || p.label} · ${p.ticker || ""}</div><div class="t-row"><span>Phase</span><b>${p.quadrant}</b></div><div class="t-row"><span>Rel. strength</span><b class="num">${(p.x - 100).toFixed(2)}</b></div><div class="t-row"><span>Momentum</span><b class="num">${(p.y - 100).toFixed(2)}</b></div>`;
         tip.style.opacity = 1;
         const rect = svg.getBoundingClientRect();
         const tx = (x(p.x) / W) * rect.width;
         tip.style.left = `${tx + 14 + 170 > rect.width ? Math.max(0, tx - 184) : tx + 14}px`;
         tip.style.top = `${(y(p.y) / H) * rect.height}px`;
-      });
-      node.addEventListener("pointerleave", () => (tip.style.opacity = 0));
     }
+    function bindTip(node, p) {
+      const t = p.ticker || p.label;
+      node.style.cursor = "pointer";
+      node.addEventListener("pointerenter", (e) => { if (!sel && e.pointerType === "mouse") show(p); });
+      node.addEventListener("pointerleave", (e) => { if (!sel && e.pointerType === "mouse") tip.style.opacity = 0; });
+      node.addEventListener("click", (e) => { e.stopPropagation(); sel = sel === t ? null : t; apply(); });
+    }
+    apply = () => {
+      svg.classList.toggle("has-sel", !!sel);
+      svg.querySelectorAll("[data-t]").forEach((n) => n.classList.toggle("on", n.dataset.t === sel));
+      if (sel && byT[sel]) show(byT[sel]); else tip.style.opacity = 0;
+    };
+    apply();
   }
   draw();
   new ResizeObserver(() => draw()).observe(container);

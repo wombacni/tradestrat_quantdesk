@@ -1,5 +1,12 @@
 # Dashboard design
 
+## v0.6 globe
+
+- `site/assets/globe.js` draws the background: land dots from a 2° Natural Earth mask (public domain,
+  embedded as a 2.7 kB bitmask), great-circle arcs between 14 financial centres with travelling pulses.
+  Canvas 2D at ~30 fps, paused when the tab is hidden, a single still frame with reduced motion.
+- Rotation map selection is click/tap based (works the same on touch and mouse), cleared by a tap outside.
+
 ## v0.4 polish
 
 - **Fixed viewport.** Pinch and double-tap zoom are disabled (viewport meta plus iOS gesture
