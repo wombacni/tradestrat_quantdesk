@@ -224,3 +224,74 @@ def load_intraday(tickers: Iterable[str], interval: str = "5m", period: str = "3
             idx = idx.tz_convert("America/New_York").tz_localize(None)
         df.index = idx
     return out
+
+
+# ----------------------------------------------------------------- intraday OHLC store
+INTRADAY_DIR = Path(os.environ.get("QUANTDESK_INTRADAY", "history/intraday"))
+_TZ = {"US": "America/New_York", "EU": "Europe/Berlin"}
+
+
+def synthetic_intraday_ohlc(
+    ticker: str, market: str, days: int = 160, seed: int = 21
+) -> pd.DataFrame:
+    """Random-walk 5-minute bars with a mild opening-momentum effect, for offline tests."""
+    rng = np.random.default_rng(seed + sum(map(ord, ticker)))
+    o_h, o_m, n_bars = (9, 30, 78) if market == "US" else (9, 0, 102)
+    sessions = pd.bdate_range(end=pd.Timestamp.today().normalize(), periods=days)
+    rows, px = [], 100.0
+    for d in sessions:
+        px *= np.exp(rng.normal(0, 0.006))                      # overnight gap
+        drift = rng.normal(0, 0.0004)
+        start = d + pd.Timedelta(hours=o_h, minutes=o_m)
+        for k in range(n_bars):
+            r = rng.normal(drift if k < 6 or k >= n_bars - 6 else 0, 0.0012)
+            o, c = px, px * np.exp(r)
+            hi = max(o, c) * (1 + abs(rng.normal(0, 0.0005)))
+            lo = min(o, c) * (1 - abs(rng.normal(0, 0.0005)))
+            rows.append((start + pd.Timedelta(minutes=5 * k), o, hi, lo, c, rng.uniform(1e4, 1e5)))
+            px = c
+    cols = ["dt", "open", "high", "low", "close", "volume"]
+    return pd.DataFrame(rows, columns=cols).set_index("dt")
+
+
+def _download_intraday_ohlc(ticker: str, market: str) -> pd.DataFrame:
+    import yfinance as yf
+
+    raw = yf.download(ticker, interval="5m", period="60d", auto_adjust=False, progress=False,
+                      prepost=False)
+    if raw is None or raw.empty:
+        return pd.DataFrame()
+    if isinstance(raw.columns, pd.MultiIndex):
+        raw.columns = raw.columns.get_level_values(0)
+    df = raw.rename(columns=str.lower)[["open", "high", "low", "close", "volume"]]
+    idx = df.index
+    if idx.tz is not None:
+        idx = idx.tz_convert(_TZ[market]).tz_localize(None)
+    df.index = idx
+    return df.dropna(subset=["close"])
+
+
+def load_intraday_store(ticker: str, market: str, source: str = "yahoo",
+                        save: bool = False) -> pd.DataFrame:
+    """5-minute OHLC bars in exchange-local time: stored history merged with a fresh download.
+
+    Yahoo serves only ~60 days of 5-minute bars, so the daily close run appends them to
+    ``history/intraday/<ticker>.csv.gz`` (committed) and the sample grows every day.
+    """
+    if source == "synthetic":
+        return synthetic_intraday_ohlc(ticker, market)
+    f = INTRADAY_DIR / f"{ticker.replace('^', '_').replace('=', '_')}.csv.gz"
+    old = pd.read_csv(f, index_col=0, parse_dates=True) if f.exists() else pd.DataFrame()
+    try:
+        new = _download_intraday_ohlc(ticker, market)
+    except Exception as exc:
+        log.warning("intraday download failed for %s: %s", ticker, exc)
+        new = pd.DataFrame()
+    df = pd.concat([old, new]) if len(old) and len(new) else (new if len(new) else old)
+    if df.empty:
+        return df
+    df = df[~df.index.duplicated(keep="last")].sort_index()
+    if save:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(f, float_format="%.4f", compression="gzip")
+    return df

@@ -1,16 +1,20 @@
-"""Strategy registry: ``family`` in config -> module with ``tickers()`` and ``run()``.
+"""Strategy registry: ``family`` in config -> module.
 
-To add a strategy family, write a module exposing
-``tickers(params) -> list[str]`` and ``run(prices, params) -> StrategyOutput``
-and register it here.
+Every module exposes ``SUMMARY`` (short plain-language description, or a dict per mode),
+``REFERENCES`` (papers behind it), ``rules(params)`` (the parameters that drive entries and
+exits, for the Setup tab) and either
+
+- ``tickers(params)`` + ``run(prices, params) -> StrategyOutput`` (daily, weights), or
+- ``INTRADAY = True``, ``intraday_tickers(params)`` + ``run_intraday(bars, params)``
+  (intraday, daily P&L in ``StrategyOutput.returns``).
 """
 
-from . import etf_tracking, momentum, pairs
+from . import opening, pairs, pullback
 
 REGISTRY = {
     "pairs": pairs,
-    "momentum": momentum,
-    "etf_tracking": etf_tracking,
+    "trend_pullback": pullback,
+    "opening": opening,
 }
 
 __all__ = ["REGISTRY"]

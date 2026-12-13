@@ -109,3 +109,38 @@ export function level(p) {
 
 /** Light haptic tick where the platform supports it (Android); a no-op elsewhere. */
 export const haptic = () => { try { navigator.vibrate?.(8); } catch { /* unsupported */ } };
+
+// ------------------------------------------------------------------ time zones
+// Everything the user reads is in Berlin time (CET/CEST); data arrives in exchange time.
+export const HOME_TZ = "Europe/Berlin";
+const fmtCache = {};
+const partsFmt = (tz) => (fmtCache[tz] ??= new Intl.DateTimeFormat("en-US", {
+  timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", second: "2-digit", weekday: "short",
+}));
+/** Wall-clock parts of an instant in a time zone. */
+export function tzParts(ms, tz) {
+  const p = Object.fromEntries(partsFmt(tz).formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+  return { y: +p.year, mo: +p.month, d: +p.day, h: +p.hour, mi: +p.minute, s: +p.second, wd: p.weekday };
+}
+const offset = (ms, tz) => { const p = tzParts(ms, tz); return Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s) - Math.floor(ms / 1000) * 1000; };
+/** Instant (ms) of a wall-clock time in a time zone. */
+export function zonedToUtc(y, mo, d, h, mi, tz) {
+  const guess = Date.UTC(y, mo - 1, d, h, mi);
+  return guess - offset(guess - offset(guess, tz), tz);
+}
+const two = (n) => String(n).padStart(2, "0");
+/** "HH:MM" of an instant in Berlin. */
+export const homeTime = (ms) => { const p = tzParts(ms, HOME_TZ); return `${two(p.h)}:${two(p.mi)}`; };
+/** "CET" or "CEST" for an instant (default now). */
+export const homeZone = (ms = Date.now()) =>
+  new Intl.DateTimeFormat("en-GB", { timeZone: HOME_TZ, timeZoneName: "short" }).formatToParts(new Date(ms))
+    .find((x) => x.type === "timeZoneName")?.value.replace("GMT+1", "CET").replace("GMT+2", "CEST") || "CET";
+/** Convert an exchange wall time ("2026-12-11", "15:55") to Berlin "HH:MM". */
+export function toHome(date, hhmm, tz = "America/New_York") {
+  const [y, mo, d] = date.split("-").map(Number);
+  const [h, mi] = hhmm.split(":").map(Number);
+  return homeTime(zonedToUtc(y, mo, d, h, mi, tz));
+}
+/** ISO UTC timestamp -> "HH:MM" Berlin. */
+export const isoHome = (iso) => (iso ? homeTime(Date.parse(iso)) : "");

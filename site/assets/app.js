@@ -1,11 +1,11 @@
 // QuantDesk: hash router + Strategies and History views. Market lives in market.js.
 import { lineChart, cssVar, fmtDate } from "./charts.js";
-import { $, $$, getJSON, pct, sgnPct, num, fix1, cls, esc, stat, head, bindInfo, seg, bindSeg, spark, heatStyle, barList, haptic } from "./util.js";
+import { $, $$, getJSON, pct, sgnPct, num, fix1, cls, esc, stat, head, bindInfo, seg, bindSeg, spark, heatStyle, barList, haptic, chips, isoHome, homeZone } from "./util.js";
 import { marketView } from "./market.js";
 import { startGlobe } from "./globe.js";
 
 const REPO = "https://github.com/wombacni/tradestrat_quantdesk";
-const FAMILY = { pairs: "Pairs", momentum: "Momentum", etf_tracking: "ETF basket" };
+const FAMILY = { pairs: "Pairs", trend_pullback: "Momentum", opening: "Opening" };
 const STATUS = { research: "Research", testing: "Testing", paper: "Paper", live: "Live", retired: "Retired" };
 const RANGES = [["252", "1Y"], ["756", "3Y"], ["1260", "5Y"], ["all", "All"]];
 
@@ -15,11 +15,13 @@ const colorOf = (id) => series(Math.max(0, manifest.strategies.findIndex((s) => 
 const shortName = (n) => n.split("·").pop().trim();
 const nameOf = (t) => manifest?.names?.[t] || t;
 const legs = (pair) => pair.split("/").map(nameOf).join(" / ");
+const firstSentence = (t) => (String(t).match(/^.*?[.!?](\s|$)/) || [t])[0].trim();
 const statusTag = (s) => `<span class="status-tag">${STATUS[s] || "Research"}</span>`;
 
 function setStatus() {
   if (!manifest) return;
-  $("#status").innerHTML = `${manifest.synthetic ? '<span class="pill-warn">Synthetic</span>' : ""}<span class="live-dot stale"></span><span>${fmtDate(manifest.data_end)}</span>`;
+  const at = manifest.generated_at ? ` · ${isoHome(manifest.generated_at)} ${homeZone(Date.parse(manifest.generated_at))}` : "";
+  $("#status").innerHTML = `${manifest.synthetic ? '<span class="pill-warn">Synthetic</span>' : ""}<span class="live-dot stale"></span><span>${fmtDate(manifest.data_end).replace(/ \d{4}$/, "")}${at}</span>`;
 }
 
 function sliceRebase(dates, lists, k, perWeek = false) {
@@ -54,6 +56,7 @@ async function strategies(view) {
       const t = s.metrics;
       return `<a class="scard" href="#/s/${s.id}">
         <div class="top"><span class="dot" style="background:${colorOf(s.id)}"></span><span class="name">${esc(shortName(s.name))}</span><span class="fam">${FAMILY[s.family] || s.family}</span></div>
+        ${s.summary ? `<div class="sum">${esc(firstSentence(s.summary))}</div>` : ""}
         ${spark(s.spark, colorOf(s.id), 44)}
         <div class="kv"><div class="${cls(t.cagr)}"><span>CAGR</span>${pct(t.cagr)}</div><div><span>Sharpe</span>${num(t.sharpe)}</div><div><span>Max DD</span>${pct(t.max_drawdown, 0)}</div></div>
         <div style="display:flex;gap:6px;margin-top:10px;align-items:center">${statusTag(s.status)}<span class="faint mono" style="font-size:11px;margin-left:auto">YTD <span class="${cls(t.ytd)}">${sgnPct(t.ytd)}</span></span></div>
@@ -83,7 +86,7 @@ async function strategies(view) {
 }
 
 // ------------------------------------------------------------------ strategy detail
-const STABS = [["perf", "Performance"], ["signals", "Signals"], ["returns", "Returns"], ["setup", "Setup"]];
+const STABS = [["perf", "Performance"], ["signals", "Signals"], ["setup", "Setup"], ["research", "Research"], ["returns", "Returns"]];
 
 async function strategy(view, id, tab = "perf") {
   setStatus();
@@ -101,7 +104,8 @@ async function strategy(view, id, tab = "perf") {
       ${stat("Max drawdown", pct(m.max_drawdown), `Calmar ${num(m.calmar)}`, { klass: "down" })}
       ${stat("Volatility", pct(m.vol), `in market ${pct(m.time_in_market, 0)}`)}
     </div>
-    <div class="subnav mt">${seg("st-tabs", STABS, tab)}</div>
+    ${d.summary ? `<div class="how mt"><span class="how-k">How it works</span><p>${esc(d.summary)}</p>${d.intraday ? `<span class="how-tag">Intraday · flat overnight</span>` : ""}</div>` : ""}
+    <div class="subnav mt st-tabs">${seg("st-tabs", STABS, tab)}</div>
     <div id="st-body"></div>`;
   bindSeg("st-tabs", (k) => { history.replaceState(null, "", `#/s/${id}/${k}`); renderTab(d, k); });
   renderTab(d, tab);
@@ -129,21 +133,37 @@ function renderTab(d, tab) {
     lineChart($("#st-rs"), { dates: s.dates, height: 170, legend: false, zeroLine: true, yFormat: (v) => v.toFixed(1), series: [{ name: "Sharpe", values: s.rolling_sharpe, color, width: 1.25 }] });
   } else if (tab === "signals") {
     if (d.extras.kind === "pairs") pairsPanel(root, d);
-    else if (d.extras.kind === "momentum") momentumPanel(root, d);
-    else etfPanel(root, d);
+    else if (d.extras.kind === "pullback") pullbackPanel(root, d);
+    else if (d.extras.kind === "opening") openingPanel(root, d);
+    else root.innerHTML = `<div class="empty">No signal view for this strategy yet.</div>`;
+  } else if (tab === "research") {
+    researchPanel(root, d);
   } else if (tab === "returns") {
     root.innerHTML = `<div class="card">${head("Monthly returns", { meta: "%" })}<div class="scroll-x">${monthlyTable(d.monthly)}</div></div>
-      <div class="card mt">${head("Positions now", { meta: "% of capital" })}${d.positions.length ? barList(d.positions.map((p) => ({ label: p.ticker, value: p.weight })), color, (v) => pct(v, 1)) : `<div class="empty">Flat</div>`}</div>`;
+      <div class="card mt">${head("Positions now", { meta: "% of capital" })}${d.intraday ? `<div class="empty">Intraday only: no position is held overnight.</div>` : d.positions.length ? barList(d.positions.map((p) => ({ label: p.ticker, value: p.weight })), color, (v) => pct(v, 1)) : `<div class="empty">Flat</div>`}</div>`;
   } else {
-    root.innerHTML = `<div class="card">${head("Evolution", { meta: `config ${d.config_hash}`, info: "Headline metrics recorded after each daily close run. A new config version marks a refinement of the strategy's parameters or logic." })}<div id="st-evo"></div></div>
-      <div class="card mt">${head("Parameters", { right: `<a class="meta" href="${REPO}/blob/main/config/strategies.yaml" target="_blank" rel="noopener">edit ↗</a>` })}<pre class="code">${esc(JSON.stringify(d.params, null, 2))}</pre></div>
+    root.innerHTML = `
+      <div class="card">${head("Rules", { meta: "what triggers a trade", info: "The full rule set, step by step, with the parameters that drive it. Parameters live in config/strategies.yaml; the Research tab shows how alternatives would have done." })}
+        <ol class="steps">${(d.rules || []).map((r, i) => `<li class="step">
+          <span class="st-n">${String(i + 1).padStart(2, "0")}</span>
+          <div class="st-b"><div class="st-k">${esc(r.step)}</div><div class="st-l">${esc(r.label)}</div>
+            <div class="st-v">${String(r.value).split(" · ").map((v) => `<span>${esc(v)}</span>`).join("")}</div></div>
+        </li>`).join("")}</ol></div>
+      ${d.references?.length ? `<div class="card mt">${head("Research basis", { meta: `${d.references.length} papers` })}
+        <div class="refs">${d.references.map((r) => `<a class="ref" href="${esc(r.url || "#")}" target="_blank" rel="noopener">
+          <div class="ref-top"><span class="ref-y">${r.year}</span><span class="ref-v">${esc(r.venue || "")}</span><span class="ref-go">↗</span></div>
+          <div class="ref-t">${esc(r.title)}</div><div class="ref-a">${esc(r.authors)}</div>
+          ${r.takeaway ? `<div class="ref-k">${esc(r.takeaway)}</div>` : ""}</a>`).join("")}</div></div>` : ""}
+      <div class="card mt">${head("Evolution", { meta: `config ${d.config_hash}`, info: "Headline metrics recorded after each daily close run. A new config version marks a refinement of the strategy's parameters or logic." })}<div id="st-evo"></div></div>
       <div class="card mt"><div class="rows">
-        <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Turnover / year</span><span class="r">${num(d.metrics.annual_turnover, 1)}×</span></div>
+        ${d.intraday ? "" : `<div class="row" style="grid-template-columns:1fr auto"><span class="muted">Turnover / year</span><span class="r">${num(d.metrics.annual_turnover, 1)}×</span></div>`}
         <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Hit rate (days)</span><span class="r">${pct(d.metrics.hit_rate, 0)}</span></div>
-        <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Avg gross exposure</span><span class="r">${pct(d.metrics.avg_gross_exposure, 0)}</span></div>
+        <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Costs</span><span class="r">${d.cost_bps} bps</span></div>
         <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Backtest</span><span class="r">${fmtDate(d.metrics.start)} – ${fmtDate(d.metrics.end)}</span></div>
         <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Method</span><a class="r" href="${REPO}/blob/main/docs/STRATEGIES.md" target="_blank" rel="noopener" style="color:var(--accent)">docs ↗</a></div>
-      </div></div>`;
+      </div></div>
+      <details class="card more mt"><summary>Raw parameters</summary><pre class="code">${esc(JSON.stringify(d.params, null, 2))}</pre>
+        <a class="meta" href="${REPO}/blob/main/config/strategies.yaml" target="_blank" rel="noopener" style="color:var(--accent)">edit in config ↗</a></details>`;
     evolution(d);
   }
   bindInfo(root);
@@ -211,34 +231,132 @@ function pairsPanel(root, d) {
   draw();
 }
 
-function momentumPanel(root, d) {
-  const x = d.extras, color = colorOf(d.id);
-  root.innerHTML = `
-    <div class="card">${head("Ranking", { meta: x.mode === "cross_sectional" ? `${d.params.lookback}d − ${d.params.skip}d` : `${d.params.lookback}d trend`, info: x.mode === "cross_sectional" ? `Return over the formation window, skipping the most recent month. The top ${d.params.top_n} are held, equally weighted, rebalanced monthly.` : "Sign of the trailing return decides long or short; each position is sized to the volatility target." })}
-      ${barList(x.ranking.map((r) => ({ label: nameOf(r.ticker), sub: r.ticker, value: r.score })), color, (v) => sgnPct(v, 1))}</div>
-    <div class="card mt">${head("Rebalances", { meta: "last 12" })}
-      <div class="rows">${x.rebalances.slice(-12).reverse().map((r) => `<div class="row" style="grid-template-columns:96px minmax(0,1fr)"><span class="faint mono" style="font-size:12px">${fmtDate(r.date)}</span><span style="font-size:12px;min-width:0">${r.holdings.map((h) => esc((h[0] === "-" ? "Short " : "") + nameOf(h.replace(/^[+-]/, "")))).join(" · ") || "Cash"}</span></div>`).join("")}</div></div>`;
-}
-
-function etfPanel(root, d) {
-  const x = d.extras, s = x.series, color = colorOf(d.id);
+// pullback: watchlist of every asset in the universe with its stage in the setup
+const PB_STATUS = {
+  in: ["Holding", "in"], triggered: ["Crossed", "go"], armed: ["Armed", "armed"],
+  extended: ["No pullback", "idle"], broken: ["Too deep", "idle"], no_trend: ["No trend", "idle"],
+};
+function pullbackPanel(root, d) {
+  const x = d.extras, st = x.stats, p = d.params, color = colorOf(d.id);
+  const active = x.assets.filter((a) => ["in", "triggered", "armed"].includes(a.status));
+  const count = (k) => x.assets.filter((a) => a.status === k).length;
+  const zone = (r) => {
+    const lo = Math.min(1, p.retrace) * 100, hi = Math.min(1, p.max_retrace ?? 1) * 100;
+    const v = Math.max(0, Math.min(1, r ?? 0)) * 100;
+    return `<span class="rzone" title="Pullback ${pct(r, 0)} · zone ${pct(p.retrace, 0)}–${pct(p.max_retrace ?? 1, 0)}"><b style="left:${lo}%;width:${hi - lo}%"></b><i style="left:${v}%"></i></span>`;
+  };
+  const cols = "minmax(0,1fr) 78px 64px";
+  const rowsFor = (list) => list.length ? list.map((a) => {
+    const [lbl, k] = PB_STATUS[a.status] || [a.status, "idle"];
+    const stopGap = a.last && a.stop ? a.last / a.stop - 1 : null;
+    return `<div class="row" style="grid-template-columns:${cols}">
+      <div style="min-width:0"><div class="nm-main">${esc(nameOf(a.ticker))}<span class="tk">${esc(a.ticker)}</span></div>
+        <div class="sub">up ${sgnPct(a.up_move, 0)} · ${a.status === "in" ? `since ${fmtDate(a.entry_date).replace(/^\d+ /, "")} · stop ${sgnPct(-stopGap, 0)} away` : `MA gap ${sgnPct(a.ma_gap, 1)}`}</div></div>
+      <div class="r">${zone(a.retrace)}<div class="sub mono">${pct(a.retrace, 0)}</div></div>
+      <div class="r"><span class="pb ${k}">${lbl}</span></div></div>`;
+  }).join("") : `<div class="empty">Nothing in a setup right now.</div>`;
   root.innerHTML = `
     <div class="stats">
-      ${stat("Spread z", num(x.z), x.position === 1 ? "long ETF" : x.position === -1 ? "short ETF" : "flat", { klass: Math.abs(x.z ?? 0) >= x.bands.entry ? "hot" : "" })}
-      ${stat("Tracking error", pct(x.tracking_error), "3m, annualised")}
-      ${stat("Fit R²", num(x.fit_r2), "last refit")}
-      ${stat("Basket", `${x.basket.length}`, `weights sum ${num(x.basket_weight_sum)}`)}
+      ${stat("Holding", `${count("in")}`, `of max ${p.max_positions}`, { meter: count("in") / p.max_positions, meterColor: color })}
+      ${stat("Setups", `${count("triggered") + count("armed")}`, `${count("armed")} armed · ${count("triggered")} crossed`)}
+      ${stat("Win rate", pct(st.win_rate, 0), `${st.trades} trades · ${st.open ?? 0} open`)}
+      ${stat("Avg win / loss", `${sgnPct(st.avg_win, 0)}`, `loss ${sgnPct(st.avg_loss, 0)} · ${num(st.avg_days, 0)} days held`)}
     </div>
-    <div class="card mt">${head(`Spread z · ${nameOf(x.etf)} vs basket`, { right: seg("ez-range", [["252", "1Y"], ["756", "3Y"], ["100000", "All"]], "252", true), info: "z of the cumulative return gap between the ETF and its replicating basket. Above +" + x.bands.entry + ": ETF rich (short ETF, long basket). Below −" + x.bands.entry + ": the reverse." })}<div id="ez"></div></div>
-    <div class="split mt">
-      <div class="card">${head("Replicating basket", { meta: `refit ${d.params.refit_every}d` })}${barList(x.basket.map((b) => ({ label: nameOf(b.ticker), sub: b.ticker, value: b.weight })), color, (v) => pct(v, 1))}</div>
-      <div class="card">${head(`${x.etf} vs basket`)}<div id="eb"></div></div>
-    </div>`;
-  const drawZ = (k) => bandChart($("#ez"), s.dates, s.z, x.bands, color, +k);
-  drawZ(252);
-  bindSeg("ez-range", drawZ);
-  lineChart($("#eb"), { dates: s.dates, height: 200, yFormat: (v) => `${v.toFixed(2)}×`,
-    series: [{ name: x.etf, values: s.etf, color: cssVar("--ink"), width: 1.5 }, { name: "Basket", values: s.basket, color, width: 1.5 }] });
+    <div class="card mt">${head("Watchlist", { right: chips("pb-f", [["active", "Active"], ["all", `All ${x.assets.length}`]], "active"), info: `Every asset in the universe and where it stands. <b>No trend</b>: up-move below ${pct(p.min_return, 0)}. <b>No pullback</b>: correction smaller than ${pct(p.retrace, 0)} of the move. <b>Too deep</b>: more than ${pct(p.max_retrace ?? 1, 0)}. <b>Armed</b>: in the zone, waiting for the ${p.fast}-day MA to cross above the ${p.slow}-day. <b>Crossed</b>: signal fired but no free slot or already past entry. The bar shows the pullback with the buy zone shaded. Win rate counts open trades at today's price, because the stop-only exit closes mostly losers.` })}
+      <div class="rows-head" style="grid-template-columns:${cols}"><span>Asset</span><span class="r">Pullback</span><span class="r">Stage</span></div>
+      <div class="rows" id="pb-rows"></div></div>
+    <div class="card mt">${head("Trades", { meta: "latest 15" })}
+      <div class="rows">${x.trades.map((t) => `<div class="row" style="grid-template-columns:minmax(0,1fr) auto 64px">
+        <div style="min-width:0"><div class="nm-main">${esc(nameOf(t.ticker))}<span class="tk">${esc(t.ticker)}</span></div>
+          <div class="sub">${fmtDate(t.entry)} → ${t.exit ? fmtDate(t.exit) : '<span class="up">open</span>'}</div></div>
+        <span class="r faint mono" style="font-size:12px">${t.days}d</span><span class="r ${cls(t.ret)}">${sgnPct(t.ret, 1)}</span></div>`).join("") || `<div class="empty">No trades yet.</div>`}</div></div>`;
+  const draw = (k) => { $("#pb-rows").innerHTML = rowsFor(k === "all" ? x.assets : active); };
+  draw("active");
+  bindSeg("pb-f", draw);
+}
+
+// opening: session log and the stats that matter for a small intraday sample
+function openingPanel(root, d) {
+  const x = d.extras, st = x.stats;
+  const orb = x.mode === "orb";
+  const arrow = (v) => (v > 0 ? '<span class="up">▲</span>' : v < 0 ? '<span class="down">▼</span>' : '<span class="faint">·</span>');
+  const sig = st.t_stat == null ? "" : Math.abs(st.t_stat) >= 2 ? "significant" : "not significant yet";
+  const cols = "84px 34px minmax(0,1fr) 64px";
+  root.innerHTML = `
+    <div class="stats">
+      ${stat("Hit rate", pct(st.hit_rate, 0), `${st.trades} trades in ${st.sessions} sessions`, { meter: st.hit_rate, meterColor: colorOf(d.id) })}
+      ${stat("Profit factor", num(st.profit_factor), `win ${sgnPct(st.avg_win, 2)} · loss ${sgnPct(st.avg_loss, 2)}`, { klass: st.profit_factor > 1 ? "up" : st.profit_factor != null ? "down" : "" })}
+      ${stat("t-stat", num(st.t_stat), sig, { klass: Math.abs(st.t_stat ?? 0) >= 2 ? "hot" : "" })}
+      ${stat(orb ? "Bias holds" : "Direction holds", pct(st.bias_holds, 0), orb ? "first candle → close" : "first 30 min → last 30 min", { meter: st.bias_holds })}
+    </div>
+    <div class="note mt">${st.first_date ? `Sample ${fmtDate(st.first_date)} – ${fmtDate(st.last_date)}.` : ""} Free 5-minute data reaches back about 60 days; every close run stores the new day, so the sample grows over time. Treat results under ~250 sessions or with |t| &lt; 2 as unproven.</div>
+    <div class="card mt">${head("Sessions", { meta: "latest 20", info: orb ? "Bias = direction of the opening-range candle. Rest = move from the end of the range to the close. Result = trade P&L after costs; blank when the range was never broken in the bias direction." : "Bias = move from yesterday's close to the end of the first 30 minutes. Rest = move over the rest of the day. Result = P&L of trading the final window in the bias direction, after costs." })}
+      <div class="rows-head" style="grid-template-columns:${cols}"><span>Date</span><span>Bias</span><span class="r">First · rest</span><span class="r">Result</span></div>
+      <div class="rows">${x.sessions.map((r) => `<div class="row" style="grid-template-columns:${cols}">
+        <span class="faint mono" style="font-size:12px">${fmtDate(r.date).replace(/ \d{4}$/, "")}</span>
+        <span>${arrow(r.side || r.first)}</span>
+        <span class="r mono" style="font-size:12px"><span class="${cls(r.first)}">${sgnPct(r.first, 2)}</span> <span class="faint">·</span> <span class="${cls(r.rest)}">${sgnPct(r.rest, 2)}</span></span>
+        <span class="r ${cls(r.ret)}">${r.side ? sgnPct(r.ret, 2) : '<span class="faint">no trade</span>'}</span></div>`).join("")}</div></div>`;
+}
+
+// research: parameter grid, in-sample vs out-of-sample, deflated Sharpe
+function researchPanel(root, d) {
+  const rs = d.research;
+  if (!rs || !rs.trials?.length) {
+    root.innerHTML = `<div class="card"><div class="empty">No parameter research yet. It runs after each daily close and is saved to history/research.</div></div>`;
+    return;
+  }
+  const same = (a, b) => Object.keys(a).every((k) => JSON.stringify(a[k]) === JSON.stringify(b?.[k]));
+  const cur = rs.trials.find((t) => same(t.params, rs.current));
+  const best = rs.best;
+  const keys = Object.keys(best.params);
+  const fmtP = (k, v) => (typeof v === "boolean" ? (v ? "MA cross" : "low") : Array.isArray(v) ? v.join("/") : typeof v === "number" && v > 0 && v < 1 && !/_z$|stop_atr/.test(k) ? pct(v, 0) : String(v));
+  const LBL = { min_return: "trend", retrace: "pullback", fast__slow: "MA", fast: "fast MA", exit_on_cross_down: "exit", entry_z: "entry z", z_lookback: "window", max_half_life: "max HL", min_move: "min move", last_minutes: "trade last", or_minutes: "range", stop_atr: "stop ATR" };
+  const label = (k) => LBL[k] || k.replace(/_/g, " ");
+  const dsr = rs.deflated_sharpe;
+  const split = typeof rs.split === "string" && /^\d{4}-/.test(rs.split) ? fmtDate(rs.split.slice(0, 10)) : rs.split;
+  root.innerHTML = `
+    <div class="stats">
+      ${stat("Best in-sample", num(best.is_sharpe), "Sharpe, training period")}
+      ${stat("Same, out-of-sample", num(best.oos_sharpe), "Sharpe, unseen data", { klass: cls(best.oos_sharpe) })}
+      ${stat("Deflated Sharpe", dsr == null ? "–" : pct(dsr, 0), dsr == null ? "" : dsr >= 0.95 ? "likely real" : "could be luck", { meter: dsr, meterColor: dsr >= 0.95 ? cssVar("--up") : cssVar("--warn") })}
+      ${stat("Trials", `${rs.n_trials}`, `split ${split}`)}
+    </div>
+    <div class="card mt">${head("In-sample vs out-of-sample", { meta: "Sharpe", info: `Each dot is one parameter set from the grid. Parameters are scored on data before the split (x) and then checked on data after it (y). Dots near the diagonal hold up; dots far right but low are overfit. The deflated Sharpe (Bailey &amp; López de Prado 2014) is the probability that the best in-sample Sharpe is real after accounting for ${rs.n_trials} trials. Live parameters are never switched automatically.` })}
+      <div class="chart" id="rs-sc"></div>
+      <div class="legend"><span><i style="background:${cssVar("--accent")}"></i>Best</span><span><i style="background:${colorOf(d.id)}"></i>Live config</span><span><i style="background:${cssVar("--ink-3")}"></i>Other</span></div></div>
+    <div class="card mt">${head("Parameter sets", { meta: `ranked by in-sample · run ${fmtDate(String(rs.run_at).slice(0, 10))}` })}
+      <div class="rows-head" style="grid-template-columns:minmax(0,1fr) 48px 48px 44px"><span>Parameters</span><span class="r">IS</span><span class="r">OOS</span><span class="r">Trades</span></div>
+      <div class="rows">${rs.trials.map((t, i) => `<div class="row ${t === cur ? "sel" : ""}" style="grid-template-columns:minmax(0,1fr) 48px 48px 44px">
+        <div class="pchips">${i === 0 ? '<span class="pc best">best</span>' : ""}${t === cur ? '<span class="pc live">live</span>' : ""}${keys.map((k) => `<span class="pc" title="${esc(label(k))}"><em>${esc(label(k))}</em>${esc(fmtP(k, t.params[k]))}</span>`).join("")}</div>
+        <span class="r">${num(t.is_sharpe)}</span><span class="r ${cls(t.oos_sharpe)}">${num(t.oos_sharpe)}</span><span class="r faint">${t.trades ?? "–"}</span></div>`).join("")}</div></div>`;
+  scatter($("#rs-sc"), rs.trials, best, cur, colorOf(d.id));
+}
+
+function scatter(el, trials, best, cur, liveColor) {
+  const pts = trials.filter((t) => t.is_sharpe != null && t.oos_sharpe != null);
+  const W = Math.max(280, el.clientWidth || 320), H = 220, M = { l: 36, r: 10, t: 10, b: 26 };
+  const vals = pts.flatMap((t) => [t.is_sharpe, t.oos_sharpe]);
+  let lo = Math.min(0, ...vals), hi = Math.max(0.5, ...vals);
+  const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+  const X = (v) => M.l + ((v - lo) / (hi - lo)) * (W - M.l - M.r);
+  const Y = (v) => H - M.b - ((v - lo) / (hi - lo)) * (H - M.t - M.b);
+  const step = (hi - lo) > 4 ? 1 : 0.5;
+  const ticks = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(+v.toFixed(2));
+  const dot = (t) => {
+    const c = t === best ? cssVar("--accent") : t === cur ? liveColor : cssVar("--ink-3");
+    const r = t === best || t === cur ? 5.5 : 4;
+    const tip = Object.entries(t.params).map(([k, v]) => `${k}=${v}`).join(", ");
+    return `<circle cx="${X(t.is_sharpe).toFixed(1)}" cy="${Y(t.oos_sharpe).toFixed(1)}" r="${r}" fill="${c}" fill-opacity="${t === best || t === cur ? 1 : 0.55}" stroke="${cssVar("--surface")}" stroke-width="2"><title>${esc(tip)} · IS ${num(t.is_sharpe)} · OOS ${num(t.oos_sharpe)}</title></circle>`;
+  };
+  const ordered = [...pts.filter((t) => t !== best && t !== cur), ...[cur, best].filter(Boolean)];
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="In-sample versus out-of-sample Sharpe">
+    ${ticks.map((v) => `<line class="gridline" x1="${M.l}" x2="${W - M.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tick" x="${M.l - 6}" y="${Y(v) + 3}" text-anchor="end">${v}</text><text class="tick" x="${X(v)}" y="${H - 8}" text-anchor="middle">${v}</text>`).join("")}
+    <line class="baseline" x1="${X(lo)}" y1="${Y(lo)}" x2="${X(hi)}" y2="${Y(hi)}" stroke-dasharray="3 4"/>
+    <line class="baseline" x1="${M.l}" x2="${W - M.r}" y1="${Y(0)}" y2="${Y(0)}"/>
+    ${ordered.map(dot).join("")}
+    <text class="tick" x="${W - M.r}" y="${Y(hi) + 12}" text-anchor="end">OOS = IS</text></svg>`;
 }
 
 // ------------------------------------------------------------------ history

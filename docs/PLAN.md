@@ -12,6 +12,8 @@ Two halves, one app:
 - **Strategies**: one place to **create, test, evaluate and refine** systematic strategies over time:
 
 - start with three families: **pairs trading**, **momentum**, **ETF vs constituent basket**
+  (Dec 2026: momentum and ETF basket replaced by **trend pullback** and **opening** strategies, plus a
+  parameter-research layer; see STRATEGIES.md)
 - every strategy is a config entry plus a small Python module, so adding one is cheap
 - results are recomputed automatically every trading day on free data
 - every change (code, parameters, design) is a git commit and is visible on the dashboard

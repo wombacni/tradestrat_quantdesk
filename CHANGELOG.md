@@ -3,6 +3,20 @@
 Human-written release notes. Every individual commit is also listed on the dashboard's
 Changelog page, and `history/metrics.csv` records how results change run by run.
 
+## 0.7.0 · 2026-12-13
+
+- New strategies: **trend pullback** on index ETFs (long-term, 50/200 MA) and on US large caps
+  (short-term, 20/50 MA): strong run, correction of at least a third, MA cross back up, exit below
+  the correction low
+- New **opening strategies** for the US and European open: intraday momentum (first 30 minutes →
+  last 30 minutes) and opening range breakout, on 5-minute bars stored day by day
+- Removed: sector-rotation momentum, multi-asset trend and both ETF-vs-basket strategies
+- Pairs: mean-reversion half-life filter on top of the cointegration gate
+- **Parameter research** after every close: grid search, out-of-sample check, deflated Sharpe ratio,
+  saved to `history/research/`; new Research tab
+- Strategy pages: "How it works", visual rule stepper on Setup with the papers behind each strategy
+- All times in Berlin time; new **Trading hours** card on the Overview
+
 ## 0.6.1 · 2026-12-13
 
 - Globe: continents at 1° resolution (~7,000 dots sized to read as solid shapes), smooth 60 fps animation,
