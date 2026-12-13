@@ -1,0 +1,30 @@
+{
+ "Q1_entry": {
+  "pick": "base",
+  "over": {}
+ },
+ "Q2_event": {
+  "pick": "flat30",
+  "over": {
+   "ep_flat_max": 0.3
+  }
+ },
+ "Q3_universe": {
+  "pick": "dv20m",
+  "over": {
+   "min_dollar_volume": 20000000.0
+  }
+ },
+ "Q4_exits": {
+  "pick": "base",
+  "over": {}
+ },
+ "Q5_market": {
+  "pick": "base",
+  "over": {}
+ },
+ "Q6_portfolio": {
+  "pick": "base",
+  "over": {}
+ }
+}

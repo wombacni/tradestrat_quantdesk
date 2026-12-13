@@ -1,0 +1,25 @@
+{
+  "id": "pairs_coint",
+  "name": "Pairs · Cointegration discovery",
+  "family": "Pairs",
+  "verdict": "inconclusive",
+  "verdict_text": "Positive at normal cost (Sharpe 0.35, range 0.03 to 0.67), but only 0.14 when trading costs are doubled, and the deflated Sharpe is 0.89, short of 0.95.",
+  "metric": "sharpe",
+  "benchmark": null,
+  "point": 0.3450771238510209,
+  "lo": 0.0268065579539388,
+  "hi": 0.6671833711382502,
+  "double_cost": 0.14153645511320034,
+  "deflated_sharpe": 0.889651394583788,
+  "n_trials": 41,
+  "period": [
+    "2004-01-02",
+    "2026-12-11"
+  ],
+  "source": "Local store, Yahoo daily bars",
+  "run_date": "2026-12-13",
+  "caveats": [
+    "Survivorship: delisted stocks are missing from the store, so pairs results are likely biased up.",
+    "No short-borrow fees and no interest on unused cash."
+  ]
+}

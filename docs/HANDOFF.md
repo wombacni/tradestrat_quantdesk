@@ -69,6 +69,24 @@ a look-ahead test per strategy (CLAUDE.md contract: weights at close t applied t
    **Read https://qullamaggie.com first** ("My 3 timeless setups...") and correct the numbers
    below; they come from memory and secondary write-ups, the site was not reachable from the
    cloud session.
+   - **Checked against the site on 13 Dec 2026** (article "My 3 timeless setups", 2021, and the
+     FAQ). Confirmed: top 1-2% by 1/3/6-month return; prior move 30-100%+ over days to weeks
+     within the past 1-3 months; consolidation 2 weeks to 2 months with higher lows, surfing the
+     rising 10/20-day (sometimes 50-day); stop = low of the day, not wider than ADR/ATR; sell
+     1/3-1/2 after 3-5 days and move the stop to break-even; trail on the first close below the
+     10- or 20-day average (10-day for faster stocks); EP gap >= 10%, best if the stock has not
+     rallied in the past 3-6 months; ADR% formula as below (20 sessions).
+     Corrections: parabolic short is +50-100% for large caps but **+300-1000%** for small caps
+     (not +200%), up 3-5+ days in a row; risk per trade 0.25-1% (FAQ: mostly 0.3-0.5%);
+     positions mostly 10-20%, never more than 30% overnight; the EP has no partial-sell rule
+     (trail on the 10/20-day only); entry is the opening-range high (1/5/60-minute), so the
+     daily buy-stop above the consolidation high is our approximation.
+     **Not on the site, so these are our own parameters and must be tested as such:** minimum
+     price, dollar-volume floor, the ADR% >= 5 cutoff, the EP volume multiple (he says the best
+     trade their average daily volume in the first 15-30 minutes), and any market filter (the
+     QQQ 10/20-day rule comes from secondary sources).
+     **Decided:** an event-driven simulator inside the strategy module returning daily returns
+     via `StrategyOutput.returns`, as the opening family does; no engine extension.
    - Universe: raw close > $5, 50-day average dollar volume > about $5-10M,
      ADR% = 100 * (mean(high/low, 20) - 1) >= 5.
    - Breakout: top 1-2% by 1/3/6-month return (or +30-100% in 1-3 months); tight consolidation

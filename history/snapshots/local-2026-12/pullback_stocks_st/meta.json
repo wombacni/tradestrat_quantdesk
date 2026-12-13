@@ -1,0 +1,308 @@
+{
+ "strategy_id": "pullback_stocks_st",
+ "family": "trend_pullback",
+ "data_source": "local store: Yahoo daily (adjusted closes, close_raw, volume)",
+ "date_range": [
+  "2000-01-03",
+  "2026-12-11"
+ ],
+ "evaluation_range": [
+  "2001-01-01",
+  "2026-12-11"
+ ],
+ "design_window": [
+  "2001-01-01",
+  "2021-12-31"
+ ],
+ "held_out_from": "2022-01-01",
+ "universe": "point-in-time S&P 500 members with prices in the store, liquidity floor (raw close, 50-day median dollar volume)",
+ "n_tickers": 769,
+ "coverage_by_year": [
+  {
+   "year": 2000,
+   "members": 488,
+   "with_price": 304
+  },
+  {
+   "year": 2001,
+   "members": 491,
+   "with_price": 315
+  },
+  {
+   "year": 2002,
+   "members": 489,
+   "with_price": 315
+  },
+  {
+   "year": 2003,
+   "members": 488,
+   "with_price": 324
+  },
+  {
+   "year": 2004,
+   "members": 489,
+   "with_price": 324
+  },
+  {
+   "year": 2005,
+   "members": 490,
+   "with_price": 325
+  },
+  {
+   "year": 2006,
+   "members": 491,
+   "with_price": 335
+  },
+  {
+   "year": 2007,
+   "members": 490,
+   "with_price": 339
+  },
+  {
+   "year": 2008,
+   "members": 491,
+   "with_price": 350
+  },
+  {
+   "year": 2009,
+   "members": 493,
+   "with_price": 361
+  },
+  {
+   "year": 2010,
+   "members": 493,
+   "with_price": 368
+  },
+  {
+   "year": 2011,
+   "members": 494,
+   "with_price": 376
+  },
+  {
+   "year": 2012,
+   "members": 495,
+   "with_price": 386
+  },
+  {
+   "year": 2013,
+   "members": 497,
+   "with_price": 395
+  },
+  {
+   "year": 2014,
+   "members": 498,
+   "with_price": 401
+  },
+  {
+   "year": 2015,
+   "members": 500,
+   "with_price": 410
+  },
+  {
+   "year": 2016,
+   "members": 504,
+   "with_price": 429
+  },
+  {
+   "year": 2017,
+   "members": 505,
+   "with_price": 442
+  },
+  {
+   "year": 2018,
+   "members": 505,
+   "with_price": 447
+  },
+  {
+   "year": 2019,
+   "members": 505,
+   "with_price": 457
+  },
+  {
+   "year": 2020,
+   "members": 505,
+   "with_price": 467
+  },
+  {
+   "year": 2021,
+   "members": 505,
+   "with_price": 473
+  },
+  {
+   "year": 2022,
+   "members": 503,
+   "with_price": 480
+  },
+  {
+   "year": 2023,
+   "members": 503,
+   "with_price": 488
+  },
+  {
+   "year": 2024,
+   "members": 503,
+   "with_price": 491
+  },
+  {
+   "year": 2025,
+   "members": 503,
+   "with_price": 495
+  },
+  {
+   "year": 2026,
+   "members": 503,
+   "with_price": 503
+  }
+ ],
+ "cost_bps": [
+  5.0,
+  10.0
+ ],
+ "benchmark": "SPY (adjusted close, total return)",
+ "validation_settings": {
+  "train_years": 3,
+  "test_years": 1,
+  "expanding": true,
+  "embargo_days": 5,
+  "selection": "plateau",
+  "plateau_stat": "mean",
+  "switch_cost_bps": 10,
+  "min_train_obs": 126,
+  "min_test_obs": 21,
+  "bootstrap_resamples": 2000,
+  "block_length": "auto",
+  "ci": 0.95,
+  "seed": 0
+ },
+ "n_trials_counted": 85,
+ "base_params": {
+  "universe_label": "US large caps (today's list; research uses point-in-time S&P 500)",
+  "universe": [
+   "AAPL",
+   "MSFT",
+   "NVDA",
+   "AMZN",
+   "GOOGL",
+   "META",
+   "TSLA",
+   "AVGO",
+   "JPM",
+   "V",
+   "MA",
+   "UNH",
+   "XOM",
+   "LLY",
+   "JNJ",
+   "PG",
+   "HD",
+   "COST",
+   "MRK",
+   "ABBV",
+   "CVX",
+   "PEP",
+   "KO",
+   "WMT",
+   "BAC",
+   "ORCL",
+   "CRM",
+   "ADBE",
+   "AMD",
+   "NFLX",
+   "TMO",
+   "ACN",
+   "MCD",
+   "CSCO",
+   "ABT",
+   "LIN",
+   "DHR",
+   "TXN",
+   "NKE",
+   "PM",
+   "INTU",
+   "QCOM",
+   "AMGN",
+   "IBM",
+   "CAT",
+   "GE",
+   "HON",
+   "UNP",
+   "LOW",
+   "SBUX",
+   "GS",
+   "MS",
+   "BLK",
+   "AMAT",
+   "ISRG",
+   "NOW",
+   "BKNG",
+   "LRCX",
+   "MU",
+   "DE"
+  ],
+  "min_price": 5,
+  "min_dollar_volume": 10000000.0,
+  "score": "high52",
+  "top_pct": 0.2,
+  "trend_filter": "sma200",
+  "beat_market": false,
+  "market": "SPY",
+  "high_window": 20,
+  "min_days_from_high": 3,
+  "depth_unit": "atr",
+  "depth_min": 2.0,
+  "depth_max": 8.0,
+  "shock_filter": false,
+  "shock_atr": 3.0,
+  "shock_vol": 2.0,
+  "no_break_200": false,
+  "max_abs_move": 0.4,
+  "spike_guard": true,
+  "trigger": "ema_10_20",
+  "n_below": 2,
+  "breakout_days": 5,
+  "max_days_from_low": 10,
+  "lag": 1,
+  "stop": "low",
+  "stop_atr": 2.0,
+  "fail_days": 5,
+  "fail_atr": 0.0,
+  "work_atr": 1.0,
+  "trail": "ema10",
+  "chand_atr": 3.0,
+  "breakeven": false,
+  "max_hold": 120,
+  "slots": 20,
+  "rank_by": "momentum",
+  "max_new_per_day": 5,
+  "sizing": "equal",
+  "regime": "none",
+  "regime_exit": "hold",
+  "vol_target": null,
+  "idle_asset": "SPY"
+ },
+ "grid": {
+  "fail_days": [
+   3,
+   5,
+   8
+  ],
+  "depth_min": [
+   1.5,
+   2.0,
+   3.0
+  ],
+  "top_pct": [
+   0.1,
+   0.2,
+   0.3
+  ]
+ },
+ "run_date": "2026-12-13T17:49:17Z",
+ "known_biases": [
+  "Survivorship: the store has no delisted stocks. Share of point-in-time S&P 500 members with prices: about 47% in 2000, 53% in 2001-07, 62% in 2008-09, 74% in 2010-19, 93% in 2020-26. Collapsed and acquired names are missing, which flatters a long-only stock strategy and its downturn results most before 2010; treat pre-2010 numbers as indicative only.",
+  "Ticker reuse and renames in the membership file: some old members map to a different company in the store, some renamed members are missing.",
+  "Yahoo adjusted closes; dollar volume = adjusted close x split-adjusted volume (understated by the dividend factor). Single-day spike-and-reverse prints exist (e.g. BRK-A/BRK-B).",
+  "Fills at the signal-day close; a real order fills next day. Costs are the engine's rate per unit of turnover; no cash yield on unused capital."
+ ],
+ "command": "python scripts/research_pullback.py report"
+}

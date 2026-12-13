@@ -1,0 +1,249 @@
+{
+ "survivorship": [
+  {
+   "year": 2000,
+   "alive": 1702,
+   "eligible_any_day": 484,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 0,
+   "gone_by_Y+5": 0,
+   "share_gone_5y": 0.0
+  },
+  {
+   "year": 2001,
+   "alive": 1753,
+   "eligible_any_day": 559,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 0,
+   "gone_by_Y+5": 0,
+   "share_gone_5y": 0.0
+  },
+  {
+   "year": 2002,
+   "alive": 1821,
+   "eligible_any_day": 589,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 0,
+   "gone_by_Y+5": 0,
+   "share_gone_5y": 0.0
+  },
+  {
+   "year": 2003,
+   "alive": 1918,
+   "eligible_any_day": 644,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 0,
+   "gone_by_Y+5": 0,
+   "share_gone_5y": 0.0
+  },
+  {
+   "year": 2004,
+   "alive": 2014,
+   "eligible_any_day": 774,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 0,
+   "gone_by_Y+5": 0,
+   "share_gone_5y": 0.0
+  },
+  {
+   "year": 2005,
+   "alive": 2120,
+   "eligible_any_day": 862,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 0,
+   "gone_by_Y+5": 0,
+   "share_gone_5y": 0.0
+  },
+  {
+   "year": 2006,
+   "alive": 2224,
+   "eligible_any_day": 976,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 0,
+   "gone_by_Y+5": 0,
+   "share_gone_5y": 0.0
+  },
+  {
+   "year": 2007,
+   "alive": 2346,
+   "eligible_any_day": 1119,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 0,
+   "gone_by_Y+5": 0,
+   "share_gone_5y": 0.0
+  },
+  {
+   "year": 2008,
+   "alive": 2413,
+   "eligible_any_day": 1129,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 0,
+   "gone_by_Y+5": 0,
+   "share_gone_5y": 0.0
+  },
+  {
+   "year": 2009,
+   "alive": 2460,
+   "eligible_any_day": 1034,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 0,
+   "gone_by_Y+5": 0,
+   "share_gone_5y": 0.0
+  },
+  {
+   "year": 2010,
+   "alive": 2574,
+   "eligible_any_day": 1084,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 0,
+   "gone_by_Y+5": 0,
+   "share_gone_5y": 0.0
+  },
+  {
+   "year": 2011,
+   "alive": 2641,
+   "eligible_any_day": 1157,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 0,
+   "gone_by_Y+5": 0,
+   "share_gone_5y": 0.0
+  },
+  {
+   "year": 2012,
+   "alive": 2763,
+   "eligible_any_day": 1161,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 0,
+   "gone_by_Y+5": 2,
+   "share_gone_5y": 0.0007238508867173362
+  },
+  {
+   "year": 2013,
+   "alive": 2886,
+   "eligible_any_day": 1297,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 0,
+   "gone_by_Y+5": 4,
+   "share_gone_5y": 0.001386001386001386
+  },
+  {
+   "year": 2014,
+   "alive": 3046,
+   "eligible_any_day": 1440,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 3,
+   "gone_by_Y+5": 4,
+   "share_gone_5y": 0.0013131976362442547
+  },
+  {
+   "year": 2015,
+   "alive": 3184,
+   "eligible_any_day": 1522,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 4,
+   "gone_by_Y+5": 4,
+   "share_gone_5y": 0.001256281407035176
+  },
+  {
+   "year": 2016,
+   "alive": 3280,
+   "eligible_any_day": 1584,
+   "gone_by_Y+1": 3,
+   "gone_by_Y+3": 4,
+   "gone_by_Y+5": 4,
+   "share_gone_5y": 0.0012195121951219512
+  },
+  {
+   "year": 2017,
+   "alive": 3428,
+   "eligible_any_day": 1699,
+   "gone_by_Y+1": 4,
+   "gone_by_Y+3": 4,
+   "gone_by_Y+5": 4,
+   "share_gone_5y": 0.0011668611435239206
+  },
+  {
+   "year": 2018,
+   "alive": 3627,
+   "eligible_any_day": 1826,
+   "gone_by_Y+1": 1,
+   "gone_by_Y+3": 1,
+   "gone_by_Y+5": 2,
+   "share_gone_5y": 0.0005514199062586159
+  },
+  {
+   "year": 2019,
+   "alive": 3804,
+   "eligible_any_day": 1888,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 1,
+   "gone_by_Y+5": 1,
+   "share_gone_5y": 0.0002628811777076761
+  },
+  {
+   "year": 2020,
+   "alive": 4076,
+   "eligible_any_day": 2163,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 1,
+   "gone_by_Y+5": 1,
+   "share_gone_5y": 0.0002453385672227674
+  },
+  {
+   "year": 2021,
+   "alive": 4567,
+   "eligible_any_day": 2633,
+   "gone_by_Y+1": 1,
+   "gone_by_Y+3": 1,
+   "gone_by_Y+5": 2,
+   "share_gone_5y": 0.0004379242391066346
+  },
+  {
+   "year": 2022,
+   "alive": 4725,
+   "eligible_any_day": 2494,
+   "gone_by_Y+1": 1,
+   "gone_by_Y+3": 1,
+   "gone_by_Y+5": 2,
+   "share_gone_5y": 0.0004232804232804233
+  },
+  {
+   "year": 2023,
+   "alive": 4885,
+   "eligible_any_day": 2400,
+   "gone_by_Y+1": 0,
+   "gone_by_Y+3": 1,
+   "gone_by_Y+5": 1,
+   "share_gone_5y": 0.00020470829068577277
+  }
+ ],
+ "guards": {
+  "n_bad_bars_dropped": 850510,
+  "ticker_days_locked": 371598,
+  "breakout": {
+   "signals_with_guards": 8167,
+   "signals_without": 8220,
+   "removed": 53
+  },
+  "ep": {
+   "signals_with_guards": 7027,
+   "signals_without": 7229,
+   "removed": 202
+  },
+  "parabolic_short": {
+   "signals_with_guards": 3060,
+   "signals_without": 3251,
+   "removed": 191
+  }
+ },
+ "spread_check": {
+  "n": 8167,
+  "cs_median_full_spread": 0.014355777008263721,
+  "cs_mean_full_spread": 0.018370200046000026,
+  "model_median_full_spread": 0.0014842132375893799,
+  "model_mean_full_spread": 0.0015021828331122722,
+  "note": "Corwin-Schultz is biased upward for volatile stocks (it reads intraday volatility as spread); it is an upper-bound check."
+ },
+ "store_tickers": 5886,
+ "tickers_ending_before_store_end": 6
+}

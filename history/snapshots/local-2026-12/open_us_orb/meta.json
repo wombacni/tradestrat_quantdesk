@@ -1,0 +1,128 @@
+{
+ "strategy_id": "open_us_orb",
+ "family": "opening",
+ "stage": "final",
+ "data_source": "local store: Alpaca SIP 1-minute bars (split-adjusted, regular session)",
+ "instruments": {
+  "QQQ": {
+   "sessions": 2752,
+   "first": "2016-01-04",
+   "last": "2026-12-11",
+   "bar_minutes": 1,
+   "skipped_days": 4
+  },
+  "SPY": {
+   "sessions": 2752,
+   "first": "2016-01-04",
+   "last": "2026-12-11",
+   "bar_minutes": 1,
+   "skipped_days": 4
+  }
+ },
+ "holdout_start": "2024-01-01",
+ "holdout_read": true,
+ "cost_model": {
+  "per_side": {
+   "spread": 0.01,
+   "slip_market": 0.005,
+   "slip_stop": 0.01,
+   "commission": 0.0035
+  },
+  "units": "dollars per share",
+  "levels": {
+   "base": 1.0,
+   "double": 2.0
+  },
+  "paper_costs": {
+   "spread": 0,
+   "slip_market": 0,
+   "slip_stop": 0,
+   "commission": 0.0005
+  }
+ },
+ "sizing": {
+  "unit": "one unlevered position, notional = equity",
+  "risk": "1% of equity to the stop, max 4x"
+ },
+ "validation_settings": {
+  "train_years": 3,
+  "test_years": 1,
+  "expanding": false,
+  "embargo_days": 5,
+  "selection": "plateau",
+  "plateau_stat": "mean",
+  "switch_cost_bps": 0.0,
+  "min_train_obs": 126,
+  "min_test_obs": 21,
+  "bootstrap_resamples": 2000,
+  "block_length": "auto",
+  "ci": 0.95,
+  "seed": 0
+ },
+ "grid": {
+  "or_minutes": [
+   5,
+   15,
+   30,
+   60
+  ],
+  "entry": [
+   "open",
+   "break",
+   "either"
+  ],
+  "stop_atr": [
+   null,
+   0.05,
+   0.1,
+   0.25,
+   0.5
+  ],
+  "exit": [
+   "eod",
+   "target",
+   "trail"
+  ]
+ },
+ "filters": {
+  "gap_min_atr": 0.25,
+  "atr_rank_min": 0.5,
+  "rvol_min": 1.0
+ },
+ "n_trials_counted": 185,
+ "base_params": {
+  "market": "US",
+  "ticker": "QQQ",
+  "label": "Nasdaq 100 (QQQ)",
+  "mode": "orb",
+  "or_minutes": 5,
+  "entry": "break",
+  "stop_atr": 0.1,
+  "exit": "eod",
+  "target_r": 10,
+  "trail_atr": 0.5,
+  "side": "both",
+  "gap_min_atr": null,
+  "rvol_min": null,
+  "atr_rank_min": null,
+  "sizing": "unit",
+  "risk_pct": 0.01,
+  "max_leverage": 4,
+  "costs": {
+   "spread": 0.01,
+   "slip_market": 0.005,
+   "slip_stop": 0.01,
+   "commission": 0.0035
+  }
+ },
+ "git_commit": "0770f77",
+ "run_date": "2026-12-13T17:33:52Z",
+ "runtime_seconds": 24.6,
+ "known_biases": [
+  "US bars are Alpaca SIP consolidated trade prints, not executable quotes; the 16:00 closing auction is not in the data, the end-of-day exit uses the 15:59 bar's close.",
+  "DAX bars are the Dukascopy Germany 40 CFD bid quote, not the Xetra index or the future; its volume is a broker figure, so volume filters are not used on the DAX.",
+  "No market impact, no partial fills, no queue position; stop orders assumed to fill at the trigger (or the gap-through open) plus a fixed slippage.",
+  "Days with data holes are skipped (decided with the whole day's data), a small selection effect; their number is reported."
+ ],
+ "command": "scripts/orb_research.py final"
+}

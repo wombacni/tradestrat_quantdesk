@@ -1,0 +1,130 @@
+{
+ "strategy_id": "meanrev_index_etf",
+ "family": "meanrev_index",
+ "run_at": "2026-12-13T17:59:22.331495+00:00",
+ "git_sha": "0770f77",
+ "data_source": "local store: Yahoo daily OHLC (adjusted), ^VIX, FRED DTB3; Alpaca SIP 1-minute SPY/QQQ from 2016",
+ "date_range": [
+  "2000-01-03",
+  "2026-12-11"
+ ],
+ "evaluation_window": [
+  "2008-01-01",
+  "2026-12-31"
+ ],
+ "universe": [
+  "SPY",
+  "QQQ",
+  "IWM",
+  "DIA"
+ ],
+ "costs_bps_per_side": {
+  "SPY": 2,
+  "QQQ": 2,
+  "DIA": 2,
+  "IWM": 4
+ },
+ "cost_levels": [
+  1,
+  2
+ ],
+ "cash": "engine pays nothing on cash; here idle capital (1 - gross held) earns the T-bill rate (DTB3); both versions reported",
+ "params": {
+  "universe": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "DIA"
+  ],
+  "variant": "rsi2",
+  "ibs_entry": 0.2,
+  "rsi_len": 2,
+  "rsi_entry": 10,
+  "trend_len": 200,
+  "exit_ma": 5,
+  "ret_window": 5,
+  "vix": "^VIX",
+  "vix_window": 252,
+  "vix_cap": 2.0,
+  "max_gross": 1.0
+ },
+ "criteria": {
+  "window": [
+   "2008-01-01",
+   "2026-12-31"
+  ],
+  "returns": "net of costs, idle cash at the T-bill rate, in excess of the T-bill rate; regressed on SPY's excess return",
+  "alpha_t_min": 2.0,
+  "alpha_boot_lo_gt": 0.0,
+  "dsr_min": 0.95,
+  "subperiod_alpha_positive": [
+   [
+    "2008-01-01",
+    "2016-12-31"
+   ],
+   [
+    "2017-01-01",
+    "2026-12-31"
+   ]
+  ],
+  "random_entry": "net Sharpe and net mean return above the 95th percentile of 1,000 random schedules (same trades per ETF, same holding lengths, signs and sizes), 2008-2026",
+  "late_signal": "15:50-signal Sharpe (SPY+QQQ, 2016-2026, fill at the 15:59 bar close) >= 70% of the close-signal Sharpe on the same sample, and > 0",
+  "double_cost": "alpha t > 2 at double cost (2008-2026)",
+  "fail_if": "alpha disappears against the exposure-matched and random-entry baselines",
+  "pass_rule": "A passes if at least one of the four variants meets every criterion; the deflated Sharpe counts all trials",
+  "fixed_on": "2026-12-13, before any result was computed"
+ },
+ "outcome": "FAIL",
+ "criteria_outcome": {
+  "A1": {
+   "alpha_t_gt_2": true,
+   "alpha_boot_ci_above_0": true,
+   "deflated_sharpe_ge_0.95": true,
+   "alpha_positive_2008_2016_and_2017_2026": true,
+   "beats_random_entry_p95": true,
+   "survives_1550_signal": true,
+   "survives_double_cost": false
+  },
+  "A2": {
+   "alpha_t_gt_2": false,
+   "alpha_boot_ci_above_0": false,
+   "deflated_sharpe_ge_0.95": false,
+   "alpha_positive_2008_2016_and_2017_2026": true,
+   "beats_random_entry_p95": false,
+   "survives_1550_signal": true,
+   "survives_double_cost": false
+  },
+  "A3": {
+   "alpha_t_gt_2": false,
+   "alpha_boot_ci_above_0": false,
+   "deflated_sharpe_ge_0.95": false,
+   "alpha_positive_2008_2016_and_2017_2026": false,
+   "beats_random_entry_p95": true,
+   "survives_1550_signal": true,
+   "survives_double_cost": false
+  },
+  "A4": {
+   "alpha_t_gt_2": false,
+   "alpha_boot_ci_above_0": false,
+   "deflated_sharpe_ge_0.95": false,
+   "alpha_positive_2008_2016_and_2017_2026": true,
+   "beats_random_entry_p95": true,
+   "survives_1550_signal": true,
+   "survives_double_cost": false
+  }
+ },
+ "store_state": {
+  "n_daily_files": 6149,
+  "membership_sha256": "8e189cf5071b7a37",
+  "ticker_changes_sha256": "239d31ad7b32f946",
+  "manifest_updated_at": "2026-12-13T17:45:27Z"
+ },
+ "known_biases": [
+  "Signal and fill at the same close: IBS and RSI use the close they trade at. A real order must be sent before the close; the research tests a 15:50 signal on SPY/QQQ 1-minute bars.",
+  "Yahoo adjusted daily OHLC; early IWM/DIA highs and lows are less reliable than SPY's.",
+  "No market impact; costs are a flat rate per unit of turnover. Engine cash earns nothing; the research adds the T-bill rate and reports both.",
+  "IWM starts 2000-05-26; its slot is cash before then.",
+  "15:50 test: SIP 1-minute trade prints (not quotes); the 15:59 bar's close stands in for the closing auction; dividend adjustment from the daily close / close_raw ratio."
+ ],
+ "series_columns": "daily net returns (no cash) at 1x/2x cost and gross exposure held"
+}

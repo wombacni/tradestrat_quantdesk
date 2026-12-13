@@ -24,37 +24,14 @@ import logging
 from datetime import UTC, datetime
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
-from scipy.stats import kurtosis, norm, skew
 
 from . import metrics
 from .backtest import run_backtest
+from .strategies.base import count_openings
+from .validation import EULER, deflated_sharpe, expected_max_sharpe  # noqa: F401  (moved)
 
 log = logging.getLogger(__name__)
-
-EULER = 0.5772156649
-
-
-def expected_max_sharpe(sr_var: float, n_trials: int) -> float:
-    """Expected maximum of N Sharpe estimates under the null of zero skill (per period)."""
-    if n_trials < 2 or sr_var <= 0:
-        return 0.0
-    return float(np.sqrt(sr_var) * ((1 - EULER) * norm.ppf(1 - 1 / n_trials)
-                                    + EULER * norm.ppf(1 - 1 / (n_trials * np.e))))
-
-
-def deflated_sharpe(returns: pd.Series, trial_sharpes: list[float]) -> float | None:
-    """Probability that the strategy's true (per-period) Sharpe exceeds the selection hurdle."""
-    r = returns.dropna()
-    if len(r) < 30 or r.std() == 0:
-        return None
-    sr = r.mean() / r.std()
-    srs = np.array([s for s in trial_sharpes if s is not None and np.isfinite(s)]) / np.sqrt(252)
-    sr0 = expected_max_sharpe(float(srs.var()) if len(srs) > 1 else 0.0, len(srs))
-    g3, g4 = skew(r), kurtosis(r, fisher=False)
-    denom = np.sqrt(max(1e-12, 1 - g3 * sr + (g4 - 1) / 4 * sr ** 2))
-    return float(norm.cdf((sr - sr0) * np.sqrt(len(r) - 1) / denom))
 
 
 def _grid(spec: dict) -> list[dict]:
@@ -79,6 +56,18 @@ def _stats(r: pd.Series) -> dict:
     return {"sharpe": m.get("sharpe"), "cagr": m.get("cagr"), "max_dd": m.get("max_drawdown")}
 
 
+def _trades(out, daily: bool, r: pd.Series) -> int:
+    """Round trips: the strategy's own count if it reports one, else derived.
+
+    Daily fallback: position openings from the weights (zero to non-zero or a sign flip, per
+    asset; resizing is not a trade). Intraday fallback: sessions with non-zero P&L.
+    """
+    n = (out.extras or {}).get("n_trades")
+    if n is not None:
+        return int(n)
+    return count_openings(out.weights) if daily else int((r != 0).sum())
+
+
 def run_research(
     strategy: dict, run_fn, prices_or_bars, cost_bps: float, daily: bool = True
 ) -> dict:
@@ -91,10 +80,9 @@ def run_research(
         out = run_fn(prices_or_bars, params)
         if daily:
             r = run_backtest(prices_or_bars, out.weights, cost_bps).returns
-            trades = int((out.weights.diff().abs().sum(axis=1) > 1e-9).sum())
         else:
             r = out.returns
-            trades = int((r != 0).sum())
+        trades = _trades(out, daily, r)
         if split is None:  # a date, or a fraction of the sample (for short intraday histories)
             sp = spec["split"]
             split = (r.index[min(len(r) - 1, int(len(r) * float(sp)))] if isinstance(sp, float)

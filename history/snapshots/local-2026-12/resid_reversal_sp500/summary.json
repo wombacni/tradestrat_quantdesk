@@ -1,0 +1,27 @@
+{
+ "id": "resid_reversal_sp500",
+ "name": "Weekly residual reversal, S&P 500",
+ "family": "residual_reversal",
+ "verdict": "loses",
+ "verdict_text": "Fails every test fixed in advance: trading costs of about 4% a year exceed a gross return of under 3%, and it is worse than plain 5-day reversal.",
+ "metric": "sharpe",
+ "benchmark": null,
+ "point": -0.337,
+ "lo": -1.046,
+ "hi": 0.272,
+ "double_cost": -1.112,
+ "deflated_sharpe": 0.01,
+ "n_trials": 10,
+ "period": [
+  "2012-01-01",
+  "2026-12-11"
+ ],
+ "source": "Local store, Yahoo daily bars",
+ "run_date": "2026-12-13",
+ "caveats": [
+  "Pre-specified rule, not a walk-forward selection",
+  "2020 alone made +16%; the other years lost",
+  "No delisted stocks in the data",
+  "Overnight-gap screen is a crude stand-in for an earnings filter"
+ ]
+}

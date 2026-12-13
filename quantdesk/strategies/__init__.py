@@ -9,12 +9,16 @@ exits, for the Setup tab) and either
   (intraday, daily P&L in ``StrategyOutput.returns``).
 """
 
-from . import opening, pairs, pullback
+from . import meanrev_index, opening, pairs, pairs_auto, pullback, qullamaggie, residual_reversal
 
 REGISTRY = {
     "pairs": pairs,
+    "pairs_auto": pairs_auto,
     "trend_pullback": pullback,
     "opening": opening,
+    "qullamaggie": qullamaggie,
+    "meanrev_index": meanrev_index,
+    "residual_reversal": residual_reversal,
 }
 
 __all__ = ["REGISTRY"]

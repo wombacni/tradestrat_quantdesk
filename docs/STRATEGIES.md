@@ -39,30 +39,252 @@ compared; cointegration holds up best in volatile periods. Krauss (2017, JES) su
 - Rolling OLS β lags regime changes. Next: Kalman-filter β.
 - Pairs break permanently (mergers, business-model shifts). The stop and the cointegration gate
   limit damage, but do not prevent it.
+- On the local store (2006-2026, see 1b) it made 5 round trips in 20 years, Sharpe -0.04: the
+  combined entry gate almost never opens. Kept for comparison; 1b replaces it.
 
 ---
 
-## 2. Trend pullback (`quantdesk/strategies/pullback.py`)
+## 1b. Pairs with discovery (`quantdesk/strategies/pairs_auto.py`)
 
-**Idea.** Buy strength after a rest: an asset that ran up strongly, corrected by a meaningful
-share of that run, and then shows momentum again. The exit is the correction low: if the low
-breaks, the setup has failed.
+Two configured strategies of the family `pairs_auto`: **`pairs_coint`** (cointegration
+selection) and **`pairs_distance`** (the Gatev distance baseline).
 
-**Mechanics (per asset, decided at the close of day t).**
-1. **Trend:** the up-move from the lowest close to the highest close inside the `lookback`
-   window (252d), with the low before the high, is at least `min_return`.
-2. **Correction:** since that high, price has fallen by at least `retrace` (e.g. 1/3) and at most
-   `max_retrace` of the up-move. The lowest close after the high is the *correction low*.
-3. **Entry:** the `fast` moving average crosses above the `slow` one after the correction low.
-4. **Exit:** a close below the correction low (optionally also on the MA cross back down,
-   `exit_on_cross_down`, which research tests as a variant).
-5. **Sizing:** equal weight, `1 / max_positions` per position; when more signals fire than
-   slots, earlier entries keep their slot and new ones are ranked by the up-move.
+**Idea.** Let the data choose the pairs, from information available at the time, and fix
+everything about a pair when it is chosen, so the spread can only "revert" when the prices
+actually converge. Formation 12 months, trading 6 months (Gatev, Goetzmann & Rouwenhorst
+2006).
 
-Configuration:
+**Mechanics.**
+1. **Schedule.** A new portfolio is formed at every month end (`step_months: 1`, Gatev's
+   staggered overlapping portfolios: six live at a time, each with 1/6 of the capital;
+   `step_months: 6` = one portfolio at a time). Formation window: the 12 calendar months up to
+   the formation date F; trading window: the next 6 months.
+2. **Candidates at F.** Local store: point-in-time S&P 500 members on F (raw close ≥ $5, median
+   dollar volume ≥ $5M over the window), curated ETFs (config/data.yaml) grouped by the theme
+   headers of that list, and share-class twins derived from `extra_tickers` (GOOG/GOOGL,
+   BRK-A/BRK-B, ...). Complete price history over the formation window. Stock pairs only
+   within a sector (today's iShares classification). Daily Yahoo build and synthetic data: the
+   `groups` in config (the tickers the job already downloads), no price or liquidity filter.
+3. **Selection, cointegration (`method: coint`).** Per group, a pre-filter on the correlation
+   of daily log returns (≥ 0.5, at most 200 pairs per group) keeps the tests tractable (about
+   1,900 per date). Engle-Granger on log prices (OLS of the alphabetically first leg on the
+   second, ADF with one lagged difference, MacKinnon p-value; matches statsmodels' `coint`),
+   then **Benjamini-Hochberg FDR at 5%** across all tests of that date (`selection: tstat` with
+   `t_threshold` is the alternative). Survivors need a formation half-life of 2-40 days, a
+   hedge ratio β of 0.2-5 and a spread sigma of at least 20 bp per unit of gross (drops index
+   trackers whose spread cannot pay for its round trip). Ranked by the t-statistic, top
+   `max_pairs`.
+4. **Selection, distance (`method: distance`).** Prices normalised to 1 at the start of the
+   formation window; pairs ranked by the sum of squared deviations; same sigma floor.
+5. **Trading.** Hedge ratio, spread mean and sigma come from the formation window and stay
+   fixed. Spread = log A − β log B − α (coint) or A/A_F − B/B_F (distance, mean 0). Enter at
+   |z| ≥ `entry_z`, exit when z is back within `exit_z` of the mean, time stop after
+   `time_stop_hl_mult` × formation half-life (coint; the distance baseline has none, as in
+   Gatev, `max_hold_days` is available), optional `stop_z` (off). A pair that hit a time or z
+   stop is not re-opened in the same window. Everything closes at the end of the window; a leg
+   without a price closes the pair at the last available price.
+6. **Sizing.** Committed capital: each portfolio has `max_pairs` equal slots, unused slots stay
+   in cash. A trade puts 2 × slot gross into its legs (1 : β in dollars, 1 : 1 for distance)
+   and then holds the shares, so the weights move only with prices. Gross capped at 2.
+7. **Speed.** The per-date statistics (candidates, tests, β, sigma, half-life) do not depend on
+   the trading parameters and are cached, so a grid over entry, exit, FDR level and slot count
+   reuses them. On the local store (946 tickers, 312 formation dates, 2000-2026): about 9 s
+   for the first run, then about 0.5 s per parameter set including the backtest.
 
-| id | Universe | Trend | Correction | Cross |
+**Research grid** (`research.grid`). coint: entry_z {1.5, 2, 2.5} × max_pairs {10, 20, 40} ×
+fdr_alpha {5%, 10%} × exit_z {0, 0.5} = 36; distance: entry_z × max_pairs × exit_z = 18.
+
+### Results on the local store (run 13 Dec 2026, `history/snapshots/local-2026-12/`)
+
+Yahoo daily data 2000-2026, returns from 2001; walk-forward with an **expanding** training
+window (3-year burn-in, 1-year test windows, out of sample 2004-2026), plateau selection,
+switch cost scaled by gross. Costs 5 bp per unit of turnover and double (10 bp). Deflated
+Sharpe counts the grid plus five reported variants (coint 41, distance 23 trials).
+
+| | coint 5 bp | coint 10 bp | distance 5 bp | distance 10 bp | old 5 pairs 5 bp |
+|---|---|---|---|---|---|
+| Walk-forward OOS Sharpe | **0.35** | 0.11 | −0.26 | −0.61 | −0.04 (2006-26) |
+| 95% bootstrap CI | [0.02, 0.71] | [−0.23, 0.40] | [−0.65, 0.05] | [−1.08, −0.30] | |
+| P(Sharpe ≤ 0) | 0.019 | 0.25 | 0.95 | 1.00 | |
+| OOS CAGR | 0.13% | 0.04% | −0.23% | −0.55% | −0.02% |
+| Deflated Sharpe (full sample, chosen set) | 0.84 | 0.23 | 0.31 | 0.01 | |
+| Rolling 3-year training instead | 0.18 [−0.16, 0.56] | −0.02 | −0.31 | −0.62 | |
+| Max drawdown (OOS) | −0.9% | −1.4% | −6.1% | −12.3% | −2.3% |
+| Average gross exposure | 2% | | 46% | | 0.7% |
+| Round trips (chosen set, 2001-26) | 1,909 | | 4,514 | | 5 |
+| Win rate (before / after cost) | 56% / 51% | | 57% / 51% | | |
+| Average holding | 9 days | | 48 days | | |
+| Exits: mean crossing / time stop / window end | 5% / 94% / 1% | | 31% / – / 69% | | |
+
+Chosen set (plateau on the full sample): coint entry 2.5, FDR 10%, 40 slots, exit at the mean;
+distance entry 2.5, 20 slots, exit band 0.5. Plateau stability (neighbours' Sharpe / chosen)
+0.63 for coint, 0.30 for distance.
+
+Walk-forward OOS Sharpe by period (5 bp; 2001-2003 is burn-in, so the first column is 2004-07):
+
+| | 2001-2007 | 2008-2009 | 2010-2019 | 2020-2026 |
 |---|---|---|---|---|
+| coint | 0.23 | 0.99 | −0.01 | 0.43 |
+| distance | −0.86 | 0.43 | −0.42 | −0.35 |
+
+**FDR survivors per formation date** (coint, from about 1,900 tests): median 11.5, mean 19;
+after the half-life, β and sigma filters a median of 3 pairs are tradable. 1-8 per date in
+2000-2006, about 47 in 2009, 70-76 in 2020-21, and one extreme: 596 at Feb 2021, whose
+formation year holds the COVID crash and rebound. A single common V-shaped swing makes
+hundreds of log-price pairs look cointegrated, so the weak-dependence assumption behind
+BH fails exactly then.
+
+**Sensitivities** (chosen set, same OOS period, 5 / 10 bp): one portfolio every 6 months 0.38 /
+0.25; wide z stop at 4: 0.41 / 0.13; time stop 4 × half-life 0.46 / 0.27; trading one day
+after each signal (bid-ask bounce check) 0.32 / 0.07; stock pairs only 0.45 / 0.26. Distance:
+without the sigma floor (pure Gatev) 0.50 / −0.63 (ETF-clone pairs earn tiny spreads; cost
+doubles kill them), 63-day max hold −0.34 / −0.74, one-day delay −0.55 / −0.93, stocks only
+0.05 / −0.15.
+
+**Reading.** The cointegration version earns a positive but small and fragile out-of-sample
+Sharpe: significant at 5 bp only under the expanding window, not at 10 bp, not under the
+rolling window, and the deflated Sharpe (0.84) is below 0.95. Its profit comes from 2008-09
+and 2020-21 (turbulent markets, as Do & Faff found); 2010-2019 is flat. It is economically
+tiny as specified: few pairs pass the FDR filter, trades last about 9 days and average gross
+exposure is 2%, so CAGR is 0.1% a year on committed capital. 94% of trades end at the time
+stop: the formation half-life (selected for speed of reversion) overstates the reversion that
+follows. The distance baseline, filled with ETF trackers and twins, loses after costs; its
+stock pairs alone earn about +1.6% per trade net, but they are only a tenth of its trades.
+Verdict: **not a credible edge after costs**; status stays `research`.
+
+**Known biases (results likely too good).** No delisted stocks: the store covers 47% of
+point-in-time S&P 500 members in 2000, 53% in 2001-07, 62% in 2008-09, 74% in 2010-19 and
+93% in 2020-26 (the rest are delisted, acquired or renamed). Pairs whose losing leg collapsed
+are missing, and a long-loser / short-winner strategy would have held them. Sector map is
+today's, not point in time. Yahoo adjusted prices; non-synchronous or stale closes in thinly
+traded twins (BRK-A moves ±3-6% against BRK-B for one day and reverses) create profits no one
+could trade. Ticker reuse in old membership data. No short-borrow fees, no hard-to-borrow
+limits, no interest on cash. Engine costs include the price drift of held legs (3-8% of
+turnover): a small cost overstatement. No earnings filter: the store has no earnings calendar,
+and a proxy from price gaps would not be sound.
+
+**Research basis.** Gatev, Goetzmann & Rouwenhorst (2006); Do & Faff (2010, 2012); Rad, Low &
+Faff (2016); Engle & Granger (1987); Benjamini & Hochberg (1995); Krauss (2017).
+
+---
+
+## 2. Momentum pullback, short-term (`quantdesk/strategies/pullback.py`)
+
+Rebuilt in Dec 2026 (family `trend_pullback`, id `pullback_stocks_st`). The old version (strong
+run, one-third retrace, 20/50 MA cross, exit only below the correction low) never sold winners:
+on its own list of 60 of today's large caps it made 20 round trips from 2012 to 2026, 10 still
+open, median holding 5 years, and more than 100% of its profit came from positions held longer
+than a year. It was buy-and-hold of a hindsight list: simply holding the 60 names equally earned
+21.9% a year against its 16.0% (SPY 14.1%). Table: `history/snapshots/local-2026-12/
+pullback_stocks_st/before.csv`.
+
+**Idea.** A simple, self-made cousin of Qullamaggie-style swing trading: own the market's
+leaders, buy them after a pullback that leaves the trend intact, cut trades that do not get going
+within days, and let working trades run on a trailing exit.
+
+**Mechanics (decided at the close of day t, filled at the next close, `lag: 1`).**
+1. **Leaders.** Eligible stocks are ranked every day against each other on `score` (default
+   nearness to the 52-week high; also 12-1 month return, 6-month return or a rank composite).
+   The top `top_pct` (20%) above their 200-day average are leaders. The ranking is
+   cross-sectional, so in a falling market the leaders are the stocks that hold up best; no
+   market uptrend is required.
+2. **Pullback.** A closing high inside the last `high_window` (20) days, at least 3 days old,
+   and a correction low since then `depth_min`–`depth_max` (2–8) ATR below it. ATR here is the
+   20-day mean absolute close-to-close change, so the strategy runs the same on the close-only
+   Yahoo feed. Optional filters: no news-like crash day (a fall beyond `shock_atr` ATR on volume
+   above `shock_vol` x its 50-day average; off, it did not help), no close below the 200-day
+   average (off). Data guards: no |1-day move| over 40% and no spike-and-reverse bar in the past
+   year.
+3. **Trigger.** The 10-day EMA crosses above the 20-day EMA (`trigger: ema_10_20`) within 10 days
+   of the correction low. Alternatives: `ema_10_50`, `reclaim_ema10` (close back above the
+   10-day EMA after 2 closes below it), `breakout` (close above the highest close of the last 5
+   days), `none` (control).
+4. **Exits.** Stop: a close below the correction low. Failure exit: a trade that is not
+   *working* (best close since entry less than 1 ATR above the entry) is closed once it has been
+   held `fail_days` (5) days and is not above the entry. Working trades are managed only by the
+   trailing exit, a close below the 10-day EMA. `max_hold` (120 days) is a backstop.
+5. **Portfolio.** 20 slots of 5%, signals ranked by momentum, at most 5 new entries a day.
+   Unused slots hold SPY (`idle_asset`), so the book is "market plus stock selection".
+   Switchable: market regime filter on entries (SPY above its 200- or 50-day average, SPY 10/20
+   EMA, breadth), inverse-volatility sizing, book volatility targeting.
+
+On the local store the universe is point-in-time S&P 500 members with a raw close of at least $5
+and a 50-day median dollar volume of at least $10M (`research_data`). The daily Pages build has no
+membership file and uses the configured 60-name list (today's large caps, so it inherits the
+hindsight bias above; read its numbers as a demo of the rules, not as evidence).
+
+**Dashboard:** watchlist of the leaders with their stage (Not a leader, Near high, Pulling back,
+Too deep / news, Signal, Holding), the pullback in ATR against the buy zone, stop distance and
+"working" flag for holdings, win rate and holding days of winners and losers, the latest trades
+with their exit reason.
+
+**How it was researched** (`scripts/research_pullback.py`, results in
+`history/snapshots/local-2026-12/pullback_stocks_st/`). Five design questions were answered one
+at a time on 2001-2021 only, judged on the *selection return* (the stock book's net return minus
+SPY's return on the capital it occupies) and its information ratio, with a pre-stated rule: adopt
+an alternative only if it improves the selection IR on 2001-2021 and on 2010-2021 and beats the
+incumbent in at least half of the years. 2022-2026 stayed untouched until the design was frozen
+and was then read once. All 58 design variants and the 27-combination final grid (85 trials) are
+counted in the deflated Sharpe (`design_trials.csv`).
+
+- **Trigger:** none of the triggers produced a positive selection return. The slow crosses
+  looked best mainly because they trade least (10/50 EMA: 4.5% average exposure); 10/20 EMA was
+  kept as the owner's choice with more signals. Entries come about 4 ATR above the correction low
+  and 1-2% below the prior high. Buying the leaders with no pullback at all (same exits) was the
+  worst variant: the fast exits themselves cost about 7% a year per unit invested.
+- **Exits:** a 5-day failure rule beat 2 and 3 days; trailing variants, ATR stops, break-even and
+  the working threshold made little difference.
+- **Filters:** the news-like crash filter did not help (turned off); the 52-week-high score beat
+  momentum returns; the data guards helped. **Next-day execution** (`lag: 1`) was adopted for
+  realism and was also better, consistent with short-term reversal (Lehmann 1990, Jegadeesh 1990):
+  a close-triggered buy after an up day and a close-triggered sell after a down day both trade
+  against next-day reversal.
+- **Portfolio:** slots, ranking, daily entry caps and inverse-volatility sizing changed little.
+  The SPY 200-day regime filter improved the selection IR but failed the yearly-consistency test;
+  it is reported as an alternative, not switched on.
+
+**Results (local store, 5 bp per unit of turnover; observed).**
+
+| | 2001-2021 | 2010-2021 | held out 2022-2026 |
+|---|---|---|---|
+| Strategy with idle SPY: CAGR / excess over SPY | 8.1% / -0.2% | 15.2% / +0.1% | 6.2% / -3.5% |
+| Same at 10 bp: excess over SPY | -1.3% | -1.0% | -5.2% |
+| Stock book alone (idle cash): CAGR / Sharpe / max DD | 2.1% / 0.44 / -11% | 2.9% / 0.55 / -9% | -0.5% / -0.05 / -9% |
+| Top-20 momentum held monthly: excess over SPY | -3.3% | -4.6% | -9.1% |
+
+Walk-forward out of sample (expanding window, 3-year burn-in, 2004-2026, selection on the active
+return): information ratio -0.38, 95% bootstrap interval -0.76 to +0.02, probability that the
+active return is not above zero 97%; deflated Sharpe of the active return 0.01 with 85 trials.
+The total-return Sharpe of the idle-SPY book (0.56 out of sample) is SPY's, not the strategy's.
+Trades: about 120 a year, win rate 46%, average win +4.1% (+1.1 R), average loss -2.6% (-0.9 R),
+losers held 5.7 days and winners 13.7 days on average, median 6 days, 99th percentile 37 days,
+none longer than 70. Average 4.4 positions of 20; no position on 16% of days. In market
+drawdowns the idle-SPY book tracks SPY (2022: -16% vs -24%; Q4 2018: -14% vs -19%; 2008: equal);
+the stock book alone lost little in every drawdown because it was mostly in cash, and the leaders
+lagged SPY by 8 points in the three months after the March 2020 low (Daniel & Moskowitz 2016).
+
+**Verdict: no credible edge after costs.** The trade profile is what was asked for (small, fast
+losses; winners held two to three weeks), but the expectancy per trade (+0.06 R) is about the
+market's drift over the holding period, and it turned negative in the held-out years. Status
+stays `research`.
+
+**Literature.** Jegadeesh & Titman (1993) and George & Hwang (2004) for stage 1; Jegadeesh (1990)
+and Lehmann (1990) for short-term reversal (the dip that should bounce, and the reason a
+next-day fill helps); Da, Liu & Schaumburg (2014), Bernard & Thomas (1989) and Medhat & Schmeling
+(2022) for rejecting news-driven, heavy-volume declines (tested, no help here); Han, Yang & Zhou
+(2013) and Han, Zhou & Zhu (2016) for moving-average signals (strongest in volatile,
+information-uncertain stocks, not S&P 500 large caps); Barroso & Santa-Clara (2015) and Daniel &
+Moskowitz (2016) for volatility scaling and momentum crashes; Sullivan, Timmermann & White (1999)
+for data snooping. Links in the module's `REFERENCES`.
+
+**Known biases.** Survivorship: the share of point-in-time S&P 500 members with prices in the
+store is about 47% in 2000, 53% in 2001-07, 62% in 2008-09, 74% in 2010-19 and 93% in 2020-26, so
+pre-2010 results (and downturn results) are indicative only and likely flattered. Ticker reuse
+and renames in the membership file. Fills at the close after the signal, costs only per unit of
+turnover, no cash yield. Re-run after a data repair with
+`python scripts/research_pullback.py design` and `python scripts/research_pullback.py report`.
+
+---|---|---|---|---|
 | `pullback_stocks_st` (short-term) | 60 US large caps | ≥ 20% in 12 m | 33–80% | 20 over 50 |
 
 **Dashboard:** a watchlist of every asset with its stage (No trend → No pullback → Armed →
@@ -83,26 +305,396 @@ the correction-low stop can sit far below price after a long run.
 
 ## 3. Opening strategies (`quantdesk/strategies/opening.py`)
 
-Intraday strategies on 5-minute bars, flat every night. They return daily P&L directly instead
-of weights. Sessions: US 09:30–16:00 New York (15:30–22:00 Berlin), Europe 09:00–17:30 Berlin.
+Intraday strategies, flat every night. They return daily P&L directly instead of weights (their
+own fill simulation). Sessions in exchange-local time: US 09:30–16:00 New York, Europe
+09:00–17:30 Berlin, so daylight-saving shifts between the two do not move either rule (the US
+open falls into the DAX afternoon at 15:30 Berlin, 14:30 in the 2-3 weeks a year when the
+clocks differ).
 
 ### Opening range breakout (`mode: orb`)
-The first `or_minutes` candle sets the range and the bias (up candle = long only, down = short
-only). Enter on a break of the range in the bias direction, stop at `stop_atr` × 14-day ATR,
-optional target in multiples of risk, otherwise exit at the close.
-*Zarattini, Barbon & Aziz (2024, SSRN 4729284)*: a 5-minute ORB on the 20 "stocks in play" with
-the highest relative volume each day earned a Sharpe of 2.81 (2016-2023); the same rule on all
-stocks only 0.48, and longer ranges were weaker. *Zarattini & Aziz (2023)* show a positive but
-smaller edge on QQQ alone. Crabel (1990) is the practitioner origin.
 
-**What we run.** Yahoo has no relative-volume screen across thousands of stocks, so the
-stocks-in-play version is not feasible yet (a Bloomberg upgrade). We test the breakout on index
-proxies: QQQ for the US open and the DAX (^GDAXI) for Europe.
+**Rule.** The first `or_minutes` define the range (high, low) and the bias (range candle up =
+long, down = short, unchanged = no trade). `entry`: `open` = market order at the open of the
+first bar after the range in the bias direction (Zarattini & Aziz 2023), `break` = stop order at
+the range high or low in the bias direction (Zarattini, Barbon & Aziz 2024), `either` = stop
+orders on both sides, no bias. Stop: `stop_atr` × 14-session ATR from the fill, or `null` = the
+opposite side of the range. `exit`: `eod` (last bar's close), `target` (`target_r` × initial
+risk) or `trail` (stop trails `trail_atr` × ATR behind the best close). Switches: `gap_min_atr`
+(|overnight gap| ≥ x ATR), `rvol_min` (range volume / its 14-session average, US only),
+`atr_rank_min` (ATR/price percentile over 252 sessions), `side`. `sizing`: `unit` (one
+unlevered position) or `risk` (`risk_pct` = 1% of equity to the stop, at most `max_leverage` =
+4x, the papers' sizing).
 
-**Data limits.** Yahoo serves only ~60 days of 5-minute bars. Every close run appends the new day
-to `history/intraday/*.csv.gz`, so the sample grows by one session per day. Results with fewer than
-~250 sessions or |t| < 2 are not evidence. The Signals tab shows hit rate, profit factor, t-stat,
-how often the opening bias held to the close, and the latest 20 sessions.
+**Fill model** (`simulate`, checked bar by bar against an independent loop in
+`tests/test_opening.py` and on 17,000 real day-variants): on the local store fills are simulated
+on 1-minute bars and the range is the 5/15/30/60-minute candle; on Yahoo the same code runs on
+5-minute bars. Range and bias use only the range's bars; ATR, gap, regime and relative-volume
+averages use prior sessions only. A stop entry fills at the level or at the open of a bar that
+gaps through it; a stop loss at the stop or the gap-through open. A touch of the stop in the
+entry bar counts as stopped (order inside a bar is unknown); stop and target in one bar = stop;
+no target fill in the entry bar and no price improvement on targets; a trailing stop for bar t
+uses closes up to t-1. Days with data holes (missing range bars, session ending early, < 90% of
+bars) are skipped and counted (QQQ 4, SPY 4, DAX 45 of 2,752 / 2,752 / 3,345 sessions); US half
+days are traded and exit at 12:59.
+
+**Costs** (`costs`, per side, price units, all × `cost_mult`): half the quoted spread on every
+fill, `slip_market` on market orders (open entry, close exit), `slip_stop` on stop orders
+(breakout entries, stop losses), `commission`. QQQ/SPY: spread $0.01 (QQQ's usual quote),
+$0.005 / $0.01 slippage, $0.0035 commission (IBKR fixed) = about $0.03 per share round trip.
+DAX: the data is the Dukascopy Germany 40 CFD bid, so the trade is a CFD: 1.5-point spread (IG
+lists 1.2 in core hours, 1.4-1.5 in other regions; the FDAX/FDXM future is cheaper: 1 tick plus
+about 0.1-0.2 points commission), 0.5 / 1.0 point slippage, no commission = about 3 points round
+trip (1.5 bp at 20,000). Every result is shown at this base cost and at double cost, with the
+break-even cost and cost as a share of the initial risk (R). Tight stops make cost large in R:
+the paper rule's median risk is $0.43 per QQQ share, so $0.03 is 0.07R (mean 0.12R).
+
+**Research** (`scripts/orb_research.py dev | final`, grid in `research.local`, results in
+`history/snapshots/local-2026-12/open_us_orb/` and `open_eu_orb/`). Development sample
+QQQ/SPY Jan 2016–Dec 2023 (Alpaca SIP 1-minute), DAX Oct 2013–Dec 2023; held-out
+2024-01-01–2026-12-11, read once after the design was frozen in the config. Grid: range
+{5, 15, 30, 60} × entry {open, break, either} × stop {range, 0.05, 0.10, 0.25, 0.5 ATR} × exit
+{eod, 10R target, 0.5-ATR trail} = 180; the 60-minute range and the 0.5 ATR stop were added after
+a first development pass picked the edge of the 108-set grid (counted). Filters and sides are
+on/off switches on the chosen set. Trials counted for the deflated Sharpe: 185 (US), 184 (DAX).
+Walk-forward: rolling 3-year training, 1-year tests, plateau selection, no switch cost (flat
+every night). SPY runs the same procedure as a robustness check, not a separate fit.
+
+**Replication of Zarattini & Aziz (2023)** (checked on SSRN 4416622 summaries: enter at 09:35 in
+the first candle's direction, stop at its other end, 10R or the close, 1% risk, 4x cap,
+$0.0005/share commission, no spread or slippage, 1 Jan 2016–17 Feb 2023; +676% vs +169% buy and
+hold, 24% hit rate, +0.13R per trade). Ours, same period and costs, risk-sized: **+603%**, CAGR
+31.5%, hit rate 24.1%, +0.18R gross, Sharpe 1.09 [0.42, 1.70], max drawdown −23%, average
+leverage 3.5x (cap binding on 60% of trades). The gross result replicates. With our base costs:
+Sharpe 0.61 [−0.09, 1.24], +162%; double cost 0.12. After the paper (18 Feb 2023–Dec 2026, the
+true out-of-sample): Sharpe 0.52 [−0.45, 1.39] at the paper's costs, 0.31 [−0.68, 1.21] at ours,
+gross +0.10R per trade. Break-even cost $0.075 per share round trip (3.7 bp).
+
+**Results** (Sharpe with stationary-bootstrap 95% interval; unit = unlevered, risk = 1% / 4x).
+
+| | QQQ | SPY | DAX CFD |
+|---|---|---|---|
+| Walk-forward OOS (dev) unit, base cost | −0.28 [−1.10, 0.56] | −0.04 [−0.86, 0.85] | 0.51 [−0.10, 1.14], P(≤0) 0.05 |
+| same, double cost | −0.18 | −0.24 | −0.16 |
+| same, risk-sized base / double | 0.33 [−0.51, 1.05] / 0.01 | 0.51 [−0.35, 1.32] / 0.42 | −0.13 / −0.49 |
+| OOS CAGR / max DD (unit, base) | −4.2% / −38% | −1.1% / −22% | 5.3% / −22% |
+| OOS CAGR / max DD (risk, base) | 5.3% / −28% | 8.7% / −35% | −3.2% / −38% |
+| First pass (108 sets), unit / risk | 0.57 / 0.50 | 0.27 / 0.58 | 0.32 / 0.26 |
+| Deflated Sharpe, cross-trial / null variance | 0.001 / 0.24 | 0.000 / 0.09 | 0.000 / 0.03 |
+| Chosen set (plateau, dev) | 30 min, open, 0.5 ATR, 10R (≈ close) | 5 min, open, 0.5 ATR, trail | 60 min, either, 0.5 ATR, trail |
+| its dev Sharpe unit base / double | 0.72 [0.11, 1.31] / 0.47 | 0.50 [−0.01, 1.01] / 0.25 | 0.26 [−0.15, 0.66] / −0.38 |
+| trades a year, win rate | 249, 49% | 247, 44% | 243, 43% |
+| avg win / loss, gross per trade | +0.85R / −0.72R, +0.063R | +0.84R / −0.60R, +0.051R | +0.77R / −0.56R, +0.055R |
+| cost per trade (mean, median), break-even | 0.023R, 0.015R, 3.8x base | 0.021R, 0.016R, 3.0x | 0.041R, 0.038R, 1.4x |
+| Plateau stability (neighbours / chosen) | 0.76 | 0.68 | 0.79 |
+| **Holdout 2024–Dec 2026**, chosen set, unit | 0.21 [−0.90, 1.22] | 0.44 [−0.62, 1.56] | 0.41 [−0.76, 1.46] |
+| holdout, double cost / risk-sized | 0.11 / 0.33 | 0.29 / 0.35 | −0.01 / 0.41 |
+| holdout, walk-forward continued, unit | 0.36 [−0.77, 1.42] | −0.05 | 0.60 [−0.59, 1.62] (double −0.07) |
+| holdout by year (chosen, unit) | 2024 0.5, 2025 0.8, 2026 −0.8 | −0.2, 1.0, 0.3 | −0.9, 0.9, 0.8 |
+| Paper rule in the holdout, risk base | 0.30 [−0.79, 1.28] | | |
+
+**Research questions** (walk-forward restricted to one value, unit sizing, base cost, dev OOS):
+1. *Range length.* QQQ 5 / 15 / 30 / 60 min: −0.52, 0.17, 0.58, 0.93 [0.21, 1.59]; SPY 0.29,
+   0.38, −0.14, 0.23; DAX 0.36, −0.09, 0.05, 0.00. Full-sample averages are flat. The longer
+   range only helps on QQQ, one of 16 restricted views: not evidence.
+2. *Direction.* Entering at the end of the range in the first candle's direction ranks first on
+   every instrument (plateau means QQQ 0.31 vs 0.12 break vs −0.17 either; DAX −0.16 vs −0.38 vs
+   −0.42), but no walk-forward difference is significant.
+3. *Stop.* 0.05 ATR loses everywhere (means −1.0 to −1.4: cost is 0.1-0.3R a trade); 0.25-0.5
+   ATR or the range's other side are the better region. Tight stops are a cost trap, not an edge.
+4. *Exit.* Close, 10R target and trailing stop are indistinguishable (QQQ 0.26 / 0.28 / 0.31);
+   with wide stops the 10R target is never reached.
+5. *Filters* (on the chosen set, two-column walk-forward vs always off): QQQ gap 0.61 vs 0.63,
+   ATR regime 0.46, relative volume never selected (fixed on 0.18 vs 0.63: a busy opening
+   **hurts** the index ETF, unlike the stocks-in-play result). The gap filter helped SPY (0.77 vs
+   0.37) but not QQQ or the DAX (0.07 vs 0.24): inconsistent, so nothing was adopted. Day of the
+   week was not tested (no prior reason).
+6. *Long vs short.* The long side carries the result (QQQ dev OOS period long-only 0.83, short
+   0.08; holdout long 0.56, short −0.33): mostly the equity drift, not the breakout.
+
+**Verdict: no credible out-of-sample edge after costs on QQQ, SPY or the DAX.** The published
+QQQ rule replicates gross on its own period, but costs that the paper left out take about two
+thirds of its return, and after publication its Sharpe is 0.3-0.5 with intervals wide across
+zero. Walk-forward results change sign with a one-step change of the grid, the chosen
+parameters move between folds, no deflated Sharpe is near 0.95, and no holdout interval excludes
+zero. Status stays `research`; live params are the development-sample plateau choice.
+
+**Known biases.** US bars are SIP consolidated trade prints, not executable quotes, and the
+16:00 closing auction is missing (the close exit uses the 15:59 bar). The DAX series is a
+broker CFD bid quote, not the Xetra index or the future; its volume is a broker figure (no
+volume filter on the DAX). No market impact, partial fills or queue position. Skipped data-hole
+days are chosen with the whole day's data. The 2024 paper's details (10% ATR stop, all-stock
+Sharpe 0.48) are from our earlier notes; its PDF could not be read here.
+
+**Stocks in play (Zarattini, Barbon & Aziz 2024: top 20 by opening relative volume, Sharpe 2.81
+net, 2016-2023) is not tested.** It needs 1-minute bars (or at least the first 5-minute bar's
+volume plus a 1-minute path for the day's top 20) for all ~7,000 US stocks from 2016 including
+delisted ones, the 14-session average opening volume per stock, and point-in-time price, volume
+and ATR filters. With Alpaca SIP that is roughly 7,000 × 130 months ≈ 1 million monthly
+requests (about 280 hours at 1 s each) and on the order of 100+ GB; a cheaper route is daily
+opening-volume screening first, then 1-minute bars only for each day's candidates. Survivorship
+needs a vendor with delisted symbols (Polygon, Norgate, Bloomberg).
+
+**References.** Zarattini & Aziz (2023), SSRN 4416622; Zarattini, Barbon & Aziz (2024), SSRN
+4729284; Crabel (1990).
+
+---
+
+## 3c. Mean reversion A: next-day reversal in index ETFs (`quantdesk/strategies/meanrev_index.py`)
+
+Family `meanrev_index`, id `meanrev_index_etf`. Pre-registered on 13 Dec 2026: rules,
+thresholds and pass/fail criteria were fixed before any result was computed, with no
+parameter search. Reproduce with `python scripts/research_meanrev.py index` (about 10 s).
+Results are in `history/snapshots/local-2026-12/meanrev_index_etf/`.
+The daily dashboard build loads closes only, so it runs A2 (RSI(2)). A1 and A4 need
+highs and lows; without them they hold nothing and the Signals tab says "needs OHLC".
+
+**Idea.** Since about 2000, index returns have been negatively autocorrelated. Baltussen, van
+Bekkum & Da (2019) link this to the growth of indexing. Buying an index ETF after a weak close
+should earn a premium on the next day. The risk is that a long-only "buy weakness" rule only
+earns the equity premium on volatile days. So the baselines decide the result, not the
+headline Sharpe.
+
+**Rules** (SPY, QQQ, IWM, DIA; equal capital of 1/4 per ETF, gross at most 1; decided and
+filled at the close of day t, held over t+1):
+- **A1** IBS = (close − low) / (high − low) < 0.2: long for the next session. The position
+  is closed at the next close unless IBS is again below 0.2.
+- **A2** (Connors & Alvarez 2009, a practitioner book): long when RSI(2) < 10 (Wilder) and
+  the close is above its 200-day average. Exit when the close is above its 5-day average.
+- **A3** (after Baltussen et al.): weight = −sign(sum of the last 5 daily returns), long or
+  short, always invested.
+- **A4** A1 scaled by VIX / its 252-day median, capped at 2 (after Nagel 2012), then cut to
+  gross 1.
+
+**Cost model.** 2 bp per side for SPY, QQQ and DIA, 4 bp for IWM, charged on turnover, and
+the same at double. The engine pays nothing on idle cash. The research adds the T-bill rate
+(FRED DTB3) on 1 − gross held and reports both versions. The criteria use returns net of
+costs, with cash, in excess of the T-bill rate.
+
+**Execution checks.** (1) *15:50 signal*: on SPY and QQQ 1-minute bars from 2016, the signal
+uses the 15:50 price and the day's high and low up to 15:50 (RSI and averages with today's
+close replaced by that price; VIX at the previous close). The fill is the 15:59 bar's close,
+dividend-adjusted with the daily close / close_raw ratio. (2) *Next open*: the order is
+filled at the next day's open. The old position earns the overnight move, the new one the
+session.
+
+**Pre-registered pass criteria** (2008-2026; all must hold for at least one variant):
+1. Alpha against SPY (Newey-West) has t > 2.
+2. The block-bootstrap 95% interval of the alpha lies above 0.
+3. The deflated Sharpe is at least 0.95, with 12 trials: the 4 rules, their 4 next-open
+   executions and 4 for the surveyor's earlier unvalidated look at this data.
+4. The alpha is positive in both 2008-2016 and 2017-2026.
+5. The strategy beats the 95th percentile of 1,000 random-entry schedules on both Sharpe and
+   mean return. Each schedule has the same trades per ETF, holding lengths, signs and sizes,
+   placed at random dates.
+6. The 15:50-signal Sharpe is at least 70% of the close-signal Sharpe on the same 2016-2026
+   sample, and positive. The 70% figure was defined before any result, borrowing B's skip
+   threshold.
+7. At double cost, the alpha still has t > 2.
+
+### Results (local store, run 13 Dec 2026; observed)
+
+2008-2026, base cost unless stated. Sharpe values have stationary-bootstrap 95% intervals.
+"Excess" means with cash at the T-bill rate, minus the T-bill rate. Alpha is annualised,
+on excess returns.
+
+| | A1 IBS | A2 RSI(2) | A3 5-day L/S | A4 IBS × VIX |
+|---|---|---|---|---|
+| Sharpe, no cash | **0.78** [0.47, 1.08] | 0.52 [0.15, 0.96] | 0.07 [−0.24, 0.36] | 0.68 [0.41, 0.96] |
+| Sharpe, excess with cash | 0.75 [0.44, 1.05] | 0.49 [0.13, 0.94] | −0.01 [−0.33, 0.28] | 0.66 [0.38, 0.94] |
+| Alpha vs SPY (NW t) | 4.3% (2.24) | 1.8% (1.53) | −2.8% (−0.75) | 3.7% (1.79) |
+| Alpha bootstrap 95% | [0.3%, 9.3%] | [−0.5%, 3.7%] | [−8.7%, 3.1%] | [−0.1%, 8.3%] |
+| Beta to SPY | 0.29 | 0.12 | 0.25 | 0.33 |
+| CAGR no cash / with cash | 7.5% / 8.7% | 3.1% / 4.4% | −0.4% / −0.4% | 7.1% / 8.3% |
+| Max drawdown (with cash) | −13% | −15% | −48% | −18% |
+| Average exposure | 19% | 12% | 100% | 19% |
+| Turnover a year | 76× | 16× | 100× | 78× |
+| Trades a year (all ETFs) | 152 | 33 | 200 | 152 |
+| Gross / net per trade | +0.25% / +0.20% | +0.43% / +0.38% | +0.08% / +0.03% | +0.25% / +0.20% |
+| Break-even cost per side | 12.6 bp (5.0× base) | 22 bp (9.0×) | 3.8 bp (1.5×) | 12.1 bp (4.8×) |
+| Double cost: Sharpe no cash, alpha t | 0.59, **1.25** | 0.46, 1.19 | −0.07, −1.43 | 0.50, 0.82 |
+| Deflated Sharpe (12 trials) | 0.952 | 0.66 | 0.04 | 0.88 |
+| Alpha 2008-16 / 2017-26 (t) | 7.2% (2.5) / 1.8% (0.7) | 2.1% / 1.4% | 1.8% / −7.2% | 6.1% (2.0) / 1.4% (0.5) |
+| Exposure-matched buy-and-hold: CAGR with cash | 3.5% | 2.8% | 11.1% | 3.5% |
+| Strategy minus that baseline (NW t) | +5.3% a year (2.7) | +1.7% (1.6) | −11.4% (−2.2) | +5.0% (2.4) |
+| Random entries: 95th pct Sharpe, strategy's rank | 0.39, 100th | 0.58, 91st | −0.01, 98th | 0.40, 99.9th |
+| 15:50 test, SPY+QQQ 2016-26: close → 15:50 Sharpe | 0.89 → 0.75 (84%) | 0.65 → 0.56 (87%) | 0.02 → 0.08 | 0.83 → 0.78 (94%) |
+| Next open: excess Sharpe, alpha t (base / double) | 0.59, 1.54 / 0.40, 0.42 | 0.47, 1.41 / 0.41, 1.07 | 0.19, 0.27 / 0.05 | 0.55, 1.32 / 0.37, 0.24 |
+| **Criteria met** | 6 of 7 (fails 7) | 2 of 7 | 2 of 7 | 4 of 7 |
+
+For context, SPY's excess Sharpe over 2008-2026 was 0.54 (CAGR 10.6%). Buy-and-hold of the
+four ETFs has an excess Sharpe of 0.55 at any exposure. The 15:50 and close signals agree
+on 91% of days for A1 and A4, and on 98% for A2 and A3.
+
+Sharpe by period (no cash, base cost):
+
+| | 2000-2007 | 2008-2009 | 2010-2019 | 2020-2026 |
+|---|---|---|---|---|
+| A1 | 0.66 | 1.37 | 0.57 | 0.81 |
+| A2 | 0.72 | 0.96 | 0.34 | 0.75 |
+| A3 | 0.15 | 0.05 | 0.06 | 0.10 |
+| A4 | 0.62 | 1.01 | 0.58 | 0.72 |
+| SPY | 0.18 | −0.15 | 0.93 | 0.73 |
+
+**Verdict: FAIL.** No variant meets every criterion. A1 comes closest. It beats exposure-matched
+buy-and-hold by 5.3% a year (t 2.7) and every random-entry schedule, keeps 84% of its Sharpe
+with a 15:50 signal, and reaches a deflated Sharpe of 0.952. But at double cost its alpha
+t-statistic falls to 1.25, and its 2017-2026 alpha is small (1.8% a year, t 0.7). Next-open
+execution loses about a quarter of the Sharpe. The VIX scaling (A4) did not help. The
+Baltussen-style long-short rule (A3) earns nothing after costs: the long-short version has no
+edge. Status stays `research`.
+
+*Inference, not a criterion:* A1 looks like a real but modest conditional premium for buying
+weakness. It is concentrated in 2008-2016 and in turbulent years, and its size is close to
+plausible retail costs. The pre-registered costs (2 bp per side) are above SPY's quoted
+half-spread, so real costs may be lower. Whether A1 survives depends mainly on the cost of
+trading at the close, which this data cannot measure.
+
+**Known biases.** A1 and A4 signal and fill at the same close (a real order must be sent
+before the close; test 6 measures this on 2016-2026 only). The highs and lows are Yahoo
+adjusted daily bars. Early IWM bars have IBS exactly 0 or 1 on 5-8% of days in 2000-2007,
+against below 2% later, which suggests poor early high/low data. Daily IBS matches IBS from
+1-minute bars closely in 2016-2026 (correlation 0.993). There is no market impact. The 15:59
+bar stands in for the closing auction. Index ETFs have no survivorship problem.
+
+**References.** Baltussen, van Bekkum & Da (2019, JFE), "Indexing and stock market serial
+dependence around the world"; Nagel (2012, RFS), "Evaporating liquidity"; Connors & Alvarez
+(2009), *Short Term Trading Strategies That Work* (practitioner, no peer-reviewed test).
+Links in the module's `REFERENCES`.
+
+---
+
+## 3d. Mean reversion B: weekly residual reversal in S&P 500 stocks (`quantdesk/strategies/residual_reversal.py`)
+
+Family `residual_reversal`, id `resid_reversal_sp500`. Pre-registered on 13 Dec 2026, with no
+parameter search. Reproduce with `python scripts/research_meanrev.py stocks` (about 1 min).
+Results are in `history/snapshots/local-2026-12/resid_reversal_sp500/`.
+The daily build runs B1 on the configured 60 large caps (today's list, hindsight, demo
+only) with the sector ETFs it downloads. It has no opening prices, so the gap screen is
+off, and no membership or liquidity filter applies.
+
+**Idea.** Stocks whose returns over a week were unusually low *relative to the market and
+their sector* tend to bounce. The reason is that the move was likely a liquidity shock, not
+news (Blitz, Huij, Lansdorp & Verbeek 2013; Dai, Medhat, Novy-Marx & Rizova 2024). Raw
+short-term reversal has almost vanished, and turnover is high. The deciding question is
+whether the residual version clears costs.
+
+**Mechanics** (everything at the close of t uses data up to t):
+1. **Universe.** Point-in-time S&P 500 members with a raw close above $5 and a 60-day median
+   dollar volume above $20M. Primary evaluation is 2012-2026, with 2010-2011 as warm-up.
+2. **Sector ETF.** At each month end, each stock gets the SPDR sector ETF whose regression on
+   SPY plus that ETF has the highest R² over the previous 252 days. This replaces today's
+   (not point-in-time) sector labels. The choice is used from the next day. An ETF needs a
+   full window to qualify (XLRE from late 2016, XLC from mid 2019). A stock needs a year of
+   history.
+3. **Residual.** The day-t return minus the fitted value (intercept, SPY, sector ETF) of an
+   OLS over the 60 days ending at t−1. The residual is therefore out of sample.
+4. **Signal.** The sum of the last 5 residuals divided by the 60-day residual standard
+   deviation.
+5. **News screen.** A crude stand-in for an earnings calendar, which the store does not have:
+   a stock gets no new entry if any day in t−5..t had an overnight gap larger than 3 × its
+   60-day daily volatility. Results are reported with and without it.
+6. **Portfolio.** Five overlapping tranches. Tranche *i* mod 5 is re-formed on day *i*: long
+   the bottom decile and short the top decile, equal weight, 0.5 gross per side, 1/5 of the
+   capital. A buy/hold band keeps a name while it stays in the extreme quintile. Between
+   re-formations a tranche holds its shares and lets the weights drift. Daily rebalancing to
+   constant weights would itself be a free reversal trade.
+7. **Variants.** B1 is as above. B2 scales the tranche gross by VIX / its 1-year median,
+   capped at 2. B3 holds the long side only, hedged with short SPY × the long basket's
+   trailing 60-day beta (what a small account can do). B4 is the same book on the raw 5-day
+   return: the naive baseline. The bid-ask bounce check ranks on the signal of t−1.
+
+**Cost model.** 5 bp per side on all turnover, plus 50 bp a year borrow on every short
+position (the SPY hedge included). Everything is also run at 10 bp. There is no cash yield;
+the book is dollar-neutral.
+
+**Pre-registered pass criteria** (B1, out of sample 2012-2026; all must hold):
+1. Net Sharpe at least 0.5 at 5 bp.
+2. Net Sharpe above 0 at 10 bp.
+3. Bootstrap 95% lower bound above 0.
+4. Deflated Sharpe at least 0.95, with 10 trials: B1-B4 with and without the gap screen, plus
+   B1 and B4 with the skip.
+5. Sharpe excluding 2020 at least 0.3.
+6. B1 beats B4, with a paired-bootstrap interval of the Sharpe difference that excludes zero.
+7. The skip result is at least 70% of the no-skip result.
+
+### Results (local store, run 13 Dec 2026; observed)
+
+The store state was 6,149 daily files, membership file sha256 `8e189cf5…`, and
+`config/ticker_changes.yaml` sha256 `239d31ad…`. The ticker-rename repair was in progress, so
+the universe can shift slightly on a rerun. 768 member tickers have prices. Eligible names at
+mid-year were 110 in 2000, 295 in 2009, 348 in 2012 and 480 in 2024. Figures are for
+2012-2026 at 5 bp unless stated.
+
+| | B1 residual | B2 × VIX | B3 long + SPY hedge | B4 raw 5-day |
+|---|---|---|---|---|
+| Net Sharpe [95% CI] | **−0.34** [−1.05, 0.27] | −0.03 [−0.86, 0.55] | −0.30 [−0.81, 0.15] | 0.10 [−0.37, 0.54] |
+| Net Sharpe at 10 bp | −1.11 | −0.56 | −0.84 | −0.34 |
+| Alpha vs SPY (NW t), beta | −2.5% (−1.6), 0.05 | −1.4% (−0.5), 0.08 | −1.7% (−1.5), 0.03 | −1.3% (−0.6), 0.15 |
+| CAGR / max drawdown | −1.9% / −35% | −0.6% / −44% | −1.3% / −26% | +0.5% / −32% |
+| Gross exposure / turnover a year | 0.97 / 83× | 1.02 / 88× | 0.98 / 45× | 0.94 / 80× |
+| Positions opened a year, average days held | 17,600, 6.2 | 17,600, 6.2 | 8,700, 6.2 | 17,000, 6.5 |
+| Gross / net per position | +0.05% / −0.05% | +0.05% / −0.05% | +0.41% / +0.31% (long leg, before hedge) | +0.12% / +0.01% |
+| Gross return / costs / borrow a year | 2.6% / 4.1% / 0.2% | 4.4% / 4.4% / 0.3% | 1.3% / 2.3% / 0.2% | 5.1% / 4.0% / 0.2% |
+| Break-even cost per side | 2.8 bp | 4.7 bp | 2.3 bp | 6.1 bp |
+| Deflated Sharpe (10 trials) | 0.01 | 0.11 | 0.01 | 0.23 |
+| Sharpe excluding 2020 | −0.76 | −0.61 | −0.44 | −0.04 |
+| Without gap screen | −0.45 | −0.09 | −0.34 | 0.06 |
+| One-day skip | −0.33 | | | −0.10 |
+
+Sharpe by period at 5 bp. The pre-2010 columns are flagged: survivorship-biased. In this run
+62% of members had prices in 2000, 68% in 2006 and 73% in 2009, against 98% in 2024.
+
+| | 2000-2007 ⚠ | 2008-2009 ⚠ | 2010-2019 | 2020-2026 |
+|---|---|---|---|---|
+| B1 | 0.30 | 0.14 | −0.75 | −0.09 |
+| B2 | 0.42 | 0.48 | −0.54 | 0.21 |
+| B3 | 0.57 | 0.80 | −0.48 | −0.17 |
+| B4 | 1.15 | 0.79 | 0.02 | 0.26 |
+
+**Criteria (B1):**
+1. Sharpe at 5 bp −0.34: fail.
+2. Sharpe at 10 bp −1.11: fail.
+3. Bootstrap lower bound −1.05: fail.
+4. Deflated Sharpe 0.01: fail.
+5. Sharpe excluding 2020 −0.76: fail.
+6. B1 − B4 Sharpe −0.44 [−0.94, −0.09]: fail. The residual version is *significantly worse*
+   than raw reversal.
+7. Skip ratio undefined, because B1's Sharpe is not positive: fail.
+
+**Verdict: FAIL**, clearly. Weekly gross spreads are far below costs: B1 earns about 2.6% a
+year gross against 4.1% of trading costs, and break-even is 2.8 bp per side. The decile spread
+of the forward 5-day return was 9 bp a week for the residual signal against 18 bp for the raw
+signal (2012-2026, eligible names). Removing the sector and market component removed more
+signal than noise in these large caps. 2020 alone made +16% for B1. The other fourteen years
+of 2012-2026 together lost 43%, and 2008-09 made +2% net. The gap screen excluded 3% of
+candidate name-days and raised Sharpe by about 0.1 throughout. That is a small effect, and
+the screen is a crude proxy. VIX scaling (B2) helps, which matches Nagel's liquidity story,
+but it stays below zero. The hedged long-only version (B3) fails like B1. The book is
+market-neutral in practice (beta 0.05) and sector-neutral (average net weight per sector ETF
+group within ±0.3%). Today's pairs result (`pairs_coint`, walk-forward OOS Sharpe 0.23 over
+2012-2026) is better than any B variant but also fails. The correlation with B1 is 0.17.
+Status stays `research`.
+
+*Inference:* the published residual edge (Blitz et al., 1990-2008) and the industry-relative
+edge (Dai et al., 58 bp a month gross, May 2001-2021) do not carry over to a weekly,
+equal-weighted, S&P 500-only book after 2012 at realistic costs. Dai et al. form portfolios
+monthly, value-weighted, across all stocks, and remove earnings-announcement returns using
+actual dates. This test has none of that.
+
+**Known biases.** Survivorship: no delisted stocks, and before 2010 the losers that collapsed
+are missing (the long side would have bought them). The gap screen is not an earnings
+filter. There is ticker reuse in the membership file. Shorts are assumed always borrowable at
+50 bp, with no recalls. Fills are at the signal close, with no impact. The sector ETF choice
+by R² sometimes gives unexpected labels (over the last year AAPL and HD fit XLP better than
+XLK/XLY, because SPY already holds their own weight). This is part of the pre-registered
+definition, not tuned.
+
+**References.** Blitz, Huij, Lansdorp & Verbeek (2013, J. Financial Markets), "Short-term
+residual reversal"; Dai, Medhat, Novy-Marx & Rizova (2024, FAJ), "Reversals and the returns to
+liquidity provision" (headline numbers checked in the PDF: IRRX 58 bp/month, t 3.29, against
+REV 18 bp, t 0.62, May 2001-Dec 2021, value-weighted, monthly); Nagel (2012, RFS); Novy-Marx &
+Velikov (2016, RFS), "A taxonomy of anomalies and their trading costs". Links in the module's
+`REFERENCES`.
 
 ---
 
@@ -120,6 +712,40 @@ combination is backtested after each daily close (`--research`).
   every run is kept. The Research tab plots in-sample vs out-of-sample Sharpe for each set.
 - **Live parameters are never switched automatically.** Promoting a set is a config change, which
   creates a new config version visible in the Evolution card.
+
+### Validation standard (`quantdesk/validation.py`)
+
+Every strategy change is judged out of sample, never by its best in-sample number. The same
+yardstick applies to every strategy; defaults are in the `validation:` section of the config.
+
+- **Walk-forward.** Each parameter combination is backtested once over the full history (allowed
+  because of the no-look-ahead contract). Time is cut into consecutive test windows (1 year);
+  before each, a combination is chosen using only the preceding training window (3 years
+  rolling, or everything before it), with an embargo of 5 trading days between the two. The
+  chosen combination's test-window returns are stitched into one out-of-sample series. When the
+  chosen set changes at a fold boundary, a switching cost (10 bps) is charged, because the
+  stitched series would otherwise assume the book changes for free. Given each combination's
+  daily gross exposure (`gross=`), the charge scales with it: half the rate on outgoing plus
+  incoming gross. Without it the flat 10 bps assumes gross 1, which can dominate the result of
+  a low-exposure book (seen with the pairs families, average gross 2-46%).
+- **Runner.** `scripts/run_validation.py <id> --source local` runs a strategy's grid at the
+  configured cost and at double it and writes `validate()`, the trials, the daily OOS and
+  chosen-set returns and a `meta.json` (source, dates, universe, costs, commit, biases) to
+  `history/snapshots/local-2026-12/<id>/`. Families can supply `research_data()` (their own
+  universe), `validation_report()` (family statistics) and `KNOWN_BIASES`.
+- **Plateaus, not peaks.** The selection rule scores each combination by the average training
+  Sharpe of itself and its grid neighbours (one step up or down on one parameter). A broad region
+  of good values beats a single lucky spike. The plateau report shows the metric per parameter
+  value and the neighbours' mean relative to the chosen set (about 1 = plateau, near 0 = spike).
+- **Uncertainty.** A stationary block bootstrap (Politis & Romano 1994; block length from the
+  Politis-White rule on returns and squared returns) gives a 95% interval for the out-of-sample
+  Sharpe and the probability that it is not above zero.
+- **Multiple testing.** The deflated Sharpe ratio (Bailey & López de Prado 2014) discounts the
+  full-sample Sharpe for the number of combinations tried, their spread, skewness and fat tails.
+  Count every combination ever tried for a strategy, not just the current grid.
+- A strategy is worth promoting when the walk-forward Sharpe is positive with a bootstrap
+  interval mostly above zero, most folds are positive, the choice sits on a plateau and the
+  deflated Sharpe is high (above 95% counts as significant).
 
 ---
 

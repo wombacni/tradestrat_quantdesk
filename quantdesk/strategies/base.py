@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+import numpy as np
 import pandas as pd
 
 
@@ -83,3 +84,15 @@ def band_positions(z: pd.Series, entry: float, exit_: float, stop: float | None 
 
 def count_trades(pos: pd.Series) -> int:
     return int(((pos != 0) & (pos.shift(1).fillna(0) != pos)).sum())
+
+
+def count_openings(weights: pd.DataFrame, tol: float = 1e-9) -> int:
+    """Position openings in a weights frame, per asset: zero to non-zero, or a sign flip.
+
+    Resizing an open position (weight changes, same sign) is not a trade.
+    """
+    if weights.empty:
+        return 0
+    sign = np.sign(weights.where(weights.abs() > tol, 0.0).fillna(0.0))
+    prev = sign.shift(1).fillna(0.0)
+    return int(((sign != 0) & (sign != prev)).to_numpy().sum())
