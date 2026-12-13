@@ -65,6 +65,11 @@ jobs:
               || echo "::warning::could not push history (main moved); will retry next run"
           fi
 
+      # browsers cache CSS and JS for ten minutes or longer: version every reference so a
+      # release is never rendered with a mix of old and new files (deployed copy only)
+      - name: Version asset references
+        run: python scripts/stamp_assets.py site --version "${GITHUB_SHA::10}"
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
