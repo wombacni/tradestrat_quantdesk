@@ -1,35 +1,36 @@
 # Dashboard design
 
-## Principles
+## Principles (v0.3 redesign)
 
-- **Minimal, quiet chrome; data is the loudest thing on the page.** Hairline borders, no shadows
-  except on tooltips, one accent per strategy.
-- **Dark by default**, light as a selected theme (toggle in the top bar, remembered per browser).
-  Dark values are chosen for the dark surface, not inverted from light.
-- **One colour = one strategy, everywhere.** A strategy keeps its colour in the sidebar, tables,
-  and every chart, assigned in config order and never by rank.
-- **Every chart is interactive:** crosshair and tooltip on hover, toggleable legend, 1Y/3Y/5Y/All
-  range on long histories (rebased to 1.00 at the start of the range).
-- **Never colour alone.** Legends and end-of-line value labels on multi-series charts; the
-  strategy table doubles as the text view of the overview chart.
-- **One y-axis per chart.** Different units (equity, drawdown, Sharpe) get separate charts.
+Based on current dashboard and mobile fintech practice: the 5-second rule (the most important
+state is visible without scrolling), progressive disclosure, and cards or list rows instead of wide
+tables on phones.
+
+- **Mobile-first.** On iPhone there is a bottom tab bar (Market · Strategies · History) with
+  safe-area insets, plus sticky segmented sub-tabs so nothing important sits far down the page.
+  On desktop the same tabs move to the top bar. The site can be added to the home screen
+  (web manifest and Apple touch icon).
+- **At a glance first, detail on demand.** Each page opens with a pulse strip or stat tiles. Deeper
+  views sit behind tabs (Overview / Rotation / Volatility; Performance / Signals / Returns /
+  Setup). Explanations are hidden behind small (i) buttons instead of paragraphs.
+- **Techy but quiet.** Near-black canvas with a faint grid fading out under the header, hairline
+  borders, no heavy shadows, one accent blue. Geist for UI text and **Geist Mono for every number**
+  (tabular figures, so columns align). Both fonts are self-hosted (SIL OFL).
+- **One colour = one strategy, everywhere.** Status colours are reserved: orange = beyond 2σ,
+  green/red = up/down.
+- **Touch-ready charts.** Tap and drag anywhere on a chart for the crosshair and tooltip; vertical
+  scrolling still works. Charts shrink on narrow screens.
+- **One y-axis per chart.** Different units get separate charts.
 
 ## Tokens (`site/assets/style.css`)
 
 | Role | Dark | Light |
 |---|---|---|
-| Page | `#0b0b0c` | `#f6f6f7` |
-| Card surface | `#141416` | `#ffffff` |
-| Primary ink | `#efefef` | `#191919` |
-| Secondary ink | `#9c9c9c` | `#666666` |
-| Up / down | `#53c556` / `#eb6263` | `#006c10` / `#c93536` |
-| Series 1-8 | blue, orange, aqua, yellow, magenta, green, violet, red | same hues, stepped for light |
-
-The categorical palette was checked with a colour-vision-deficiency validator against both card
-surfaces (adjacent-pair ΔE ≥ 10 for all CVD types). Heatmaps (monthly returns, correlation) use a
-diverging blue (positive) / red (negative) scale around a neutral grey.
-
-Type: system UI sans; tabular figures in tables and axes.
+| Canvas / card / raised | `#07080a` / `#0e1013` / `#15181c` | `#f5f6f8` / `#ffffff` / `#f2f3f5` |
+| Ink / secondary / faint | `#eceef1` / `#9097a1` / `#5c636e` | `#0d0f12` / `#5d6470` / `#9aa0aa` |
+| Accent | `#4c9bff` | `#1f6fe5` |
+| Up / down / unusual | `#3ecf6e` / `#f2555a` / `#ff8a4c` | `#0f8a3c` / `#d23b40` / `#d9621f` |
+| Series 1-8 | validated categorical palette (blue, orange, aqua, yellow, magenta, green, violet, red) | same hues, stepped for light |
 
 ## Pages
 
@@ -61,7 +62,7 @@ with tags.
 
 Plain HTML + ES modules, no framework, no build step. `charts.js` is a ~250-line SVG line/area
 chart with crosshair tooltip and a sparkline helper. Data is fetched from `site/data/*.json`.
-Hash routing (`#/` market, `#/strategies`, `#/s/<id>`, `#/changelog`) works on GitHub Pages without server rewrites.
+Hash routing (`#/`, `#/m/rotation`, `#/m/vol/<ticker>`, `#/strategies`, `#/s/<id>/<tab>`, `#/history`) works on GitHub Pages without server rewrites.
 
 If the dashboard outgrows this (e.g. interactive parameter sweeps in the browser), the upgrade path
 is Vite + a small framework, with the same JSON contract.

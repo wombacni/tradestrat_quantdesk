@@ -58,10 +58,10 @@ Why this shape:
 
 Three layers, from fine to coarse:
 
-1. **Git history** of code and config. The Changelog page renders it with tags
+1. **Git history** of code and config. The History page renders it with tags
    (`config`, `strategy`, `engine`, `dashboard`, `docs`, `ci`, `data`).
 2. **`history/metrics.csv`**, appended by every scheduled run: date, strategy, config hash, git
-   sha, CAGR, Sharpe, max drawdown, YTD. The Changelog page charts Sharpe over time. A jump
+   sha, CAGR, Sharpe, max drawdown, YTD. The History page charts Sharpe over time. A jump
    that lines up with a config hash change is a parameter change, not the market.
 3. **`CHANGELOG.md`**, short human release notes for meaningful milestones.
 

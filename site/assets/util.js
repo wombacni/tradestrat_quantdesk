@@ -2,6 +2,7 @@
 import { cssVar } from "./charts.js";
 
 export const $ = (s, r = document) => r.querySelector(s);
+export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const cache = {};
 export const getJSON = async (p) => (cache[p] ??= fetch(p, { cache: "no-cache" }).then((r) => {
   if (!r.ok) throw new Error(`${p}: ${r.status}`);
@@ -9,32 +10,85 @@ export const getJSON = async (p) => (cache[p] ??= fetch(p, { cache: "no-cache" }
 }));
 
 export const pct = (v, d = 1) => (v == null ? "–" : `${(v * 100).toFixed(d)}%`);
-export const sgnPct = (v, d = 1) => (v == null ? "–" : `${v > 0 ? "+" : ""}${(v * 100).toFixed(d)}%`);
+export const sgnPct = (v, d = 1) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(d)}%`);
 export const num = (v, d = 2) => (v == null ? "–" : v.toFixed(d));
+export const sgn = (v, d = 1) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}`);
 export const fix1 = (v) => (Math.abs(v) < 0.05 ? "0.0" : v.toFixed(1));
-export const cls = (v) => (v == null || v === 0 ? "" : v > 0 ? "up" : "down");
+export const cls = (v) => (v == null || Math.abs(v) < 1e-9 ? "" : v > 0 ? "up" : "down");
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 export const price = (v) => (v == null ? "–" : v >= 1000 ? v.toFixed(0) : v >= 10 ? v.toFixed(2) : v.toFixed(3));
+export const ordinal = (p) => (p == null ? "–" : `${Math.round(p * 100)}th pct`);
 
-export function kpi(label, value, extra = "", klass = "") {
-  return `<div class="kpi"><div class="label">${label}</div><div class="value ${klass}">${value}</div>${extra ? `<div class="delta">${extra}</div>` : ""}</div>`;
+/** Stat tile: label, value, sub line; optional meter (0..1) and badge html. */
+export function stat(k, v, s = "", { klass = "", meter = null, meterColor = null, badge = "" } = {}) {
+  const m = meter == null ? "" : `<div class="meter"><i style="width:${Math.max(2, Math.min(100, meter * 100))}%;background:${meterColor || cssVar("--accent")}"></i></div>`;
+  return `<div class="stat"><div class="k">${k}</div><div class="v ${klass}">${v}${badge}</div>${s ? `<div class="s">${s}</div>` : ""}${m}</div>`;
 }
 
-// diverging blue (+) / red (-) around a neutral midpoint
+/** Card header with an optional (i) toggle that reveals an explanation. */
+let infoId = 0;
+export function head(title, { meta = "", info = "", right = "" } = {}) {
+  const id = `info-${++infoId}`;
+  return `<div class="card-head"><div class="title-row"><h2>${title}</h2>${info ? `<button class="info-btn" data-info="${id}" aria-label="Explain">i</button>` : ""}</div>${right || (meta ? `<span class="meta">${meta}</span>` : "")}</div>${info ? `<div class="info" id="${id}">${info}</div>` : ""}`;
+}
+export function bindInfo(root = document) {
+  $$("[data-info]", root).forEach((b) => (b.onclick = () => {
+    b.classList.toggle("on");
+    document.getElementById(b.dataset.info)?.classList.toggle("show");
+  }));
+}
+
+/** Segmented control. items: [[key, label]] */
+export function seg(id, items, active, small = false) {
+  return `<div class="seg ${small ? "sm" : ""}" id="${id}">${items.map(([k, l]) => `<button data-k="${k}" class="${String(k) === String(active) ? "on" : ""}">${l}</button>`).join("")}</div>`;
+}
+export function bindSeg(id, onPick) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-k]");
+    if (!b) return;
+    $$("button", el).forEach((x) => x.classList.toggle("on", x === b));
+    onPick(b.dataset.k);
+  });
+}
+
+/** Area sparkline that fills its container width. */
+export function spark(values, color, h = 28) {
+  const v = values.filter((x) => x != null);
+  if (v.length < 2) return "";
+  const w = 100;
+  const lo = Math.min(...v), hi = Math.max(...v);
+  const pts = v.map((p, i) => [(i / (v.length - 1)) * w, h - 2 - ((p - lo) / (hi - lo || 1)) * (h - 4)]);
+  const line = pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
+  const id = `g${Math.random().toString(36).slice(2, 8)}`;
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    <polygon points="0,${h} ${line} ${w},${h}" fill="url(#${id})"/>
+    <polyline points="${line}" fill="none" stroke="${color}" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+
+// diverging scale around a neutral midpoint (green +, red -)
 export function heatStyle(v, scale) {
   if (v == null) return "";
-  const a = Math.min(1, Math.abs(v) / scale) * 0.85;
+  const a = Math.min(1, Math.abs(v) / scale) * 0.6;
   const rgb = v >= 0 ? cssVar("--div-pos") : cssVar("--div-neg");
   return `background: color-mix(in srgb, rgb(${rgb}) ${(a * 100).toFixed(0)}%, ${cssVar("--div-mid")})`;
+}
+
+export function zbar(z, max = 3) {
+  if (z == null) return "";
+  const w = (Math.min(Math.abs(z), max) / max) * 50;
+  return `<span class="zbar"><i style="left:${z >= 0 ? 50 : 50 - w}%;width:${w}%;background:${z >= 0 ? cssVar("--up") : cssVar("--down")}"></i></span>`;
 }
 
 export function barList(items, color, fmt) {
   const max = Math.max(...items.map((i) => Math.abs(i.value)), 1e-9);
   const hasNeg = items.some((i) => i.value < 0);
-  return `<div class="bars">${items.map((i) => {
+  return `<div class="rows">${items.map((i) => {
     const w = (Math.abs(i.value) / max) * (hasNeg ? 50 : 100);
     const left = hasNeg ? (i.value >= 0 ? 50 : 50 - w) : 0;
     const c = hasNeg && i.value < 0 ? cssVar("--down") : color;
-    return `<div class="bar-row"><span class="mono">${esc(i.label)}</span><div class="bar-track"><div class="bar-fill" style="left:${left}%;width:${w}%;background:${c}"></div></div><span class="num" style="text-align:right">${fmt(i.value)}</span></div>`;
+    return `<div class="row" style="grid-template-columns:56px 1fr 64px;min-height:36px;padding:6px 4px"><span class="sym">${esc(i.label)}</span><span class="bartrack"><i style="left:${left}%;width:${w}%;background:${c}"></i></span><span class="r">${fmt(i.value)}</span></div>`;
   }).join("")}</div>`;
 }

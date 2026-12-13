@@ -3,6 +3,17 @@
 Human-written release notes. Every individual commit is also listed on the dashboard's
 Changelog page, and `history/metrics.csv` records how results change run by run.
 
+## 0.3.0 · 2026-12-13
+
+Redesign: mobile-first, minimal and technical.
+
+- Bottom tab bar on iPhone (Market · Strategies · History), sticky sub-tabs, home-screen install
+- Market split into Overview (pulse strip, regime tiles, signals, sector heatmap, biggest σ moves),
+  Rotation and Volatility tabs; explanations moved behind (i) buttons
+- Strategies as cards with sparklines; strategy pages split into Performance / Signals / Returns / Setup
+- Geist and Geist Mono (self-hosted), new colour tokens, touch-enabled chart crosshair
+- Shorter rule-based signals (title + one data line)
+
 ## 0.2.0 · 2026-12-13
 
 Market overview becomes the home page; strategies move to their own tab.
