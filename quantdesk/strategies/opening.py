@@ -1,13 +1,7 @@
 """Opening strategies: read the first minutes of the US or European session, trade the bias.
 
-Two variants, both evaluated on 5-minute bars in the exchange's local time:
-
-``intraday_momentum`` (Gao, Han, Li & Zhou 2018; Li, Sakkas & Urquhart 2022)
-    The return from the previous close to the end of the first ``first_minutes`` predicts the
-    direction of the last half hour. Trade that direction from ``last_minutes`` before the close
-    to the close. Optional ``min_move``: skip days with a tiny opening move.
-
-``orb`` - opening range breakout (Zarattini, Barbon & Aziz 2024)
+Mode ``orb`` - opening range breakout (Zarattini, Barbon & Aziz 2024), evaluated on 5-minute
+bars in the exchange's local time:
     The first ``or_minutes`` define the range and the bias (range candle up = long only, down =
     short only). Enter on a break of the range high/low in the bias direction, stop at
     ``stop_atr`` x the 14-day ATR, optional profit target at ``target_r`` x the risk, otherwise
@@ -32,24 +26,11 @@ SESSIONS = {  # local exchange time
 }
 
 SUMMARY = {
-    "intraday_momentum": ("Measures the move from yesterday's close to the end of the first "
-                          "30 minutes. "
-                          "The last 30 minutes of the day are traded in that direction, because "
-                          "late traders tend to follow the opening information."),
     "orb": ("The first minutes set an opening range and a bias. A break of the range in the bias "
             "direction is traded with a tight ATR stop and closed by the end of the day."),
 }
 
 REFERENCES = [
-    {"authors": "Gao, Han, Li & Zhou", "year": 2018, "venue": "Journal of Financial Economics",
-     "title": "Market Intraday Momentum", "url": "https://doi.org/10.1016/j.jfineco.2018.05.009",
-     "takeaway": "On SPY the first half-hour return (from the prior close) predicts the last "
-                 "half-hour return; stronger on volatile and news days."},
-    {"authors": "Li, Sakkas & Urquhart", "year": 2022, "venue": "Journal of Financial Markets",
-     "title": "Intraday Time Series Momentum: Global Evidence and Links to Market Characteristics",
-     "url": "https://doi.org/10.1016/j.finmar.2021.100619",
-     "takeaway": "Holds in 12 of 16 developed markets; Germany, France and the UK show Sharpe "
-                 "ratios of about 0.9-1.2, larger in crises and on illiquid days."},
     {"authors": "Zarattini, Barbon & Aziz", "year": 2024, "venue": "SSRN 4729284",
      "title": "A Profitable Day Trading Strategy for the U.S. Equity Market",
      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4729284",
@@ -78,19 +59,6 @@ def intraday_tickers(params: dict) -> list[str]:
 def rules(params: dict) -> list[dict]:
     p = params
     sess = SESSIONS[p["market"]]
-    if p["mode"] == "intraday_momentum":
-        return [
-            {"step": "Market", "label": f"{p.get('label', p['ticker'])} · {sess['label']}",
-             "value": f"{sess['open']}-{sess['close']} local"},
-            {"step": "Bias", "label": f"Prior close → first {p['first_minutes']} min",
-             "value": "sign = direction"},
-            {"step": "Filter", "label": "Minimum opening move",
-             "value": f"|move| ≥ {p.get('min_move', 0):.2%}"},
-            {"step": "Entry", "label": f"{p['last_minutes']} min before the close",
-             "value": "in bias direction"},
-            {"step": "Exit", "label": "At the close", "value": "no overnight"},
-            {"step": "Costs", "label": "Per side", "value": f"{p.get('cost_bps', 1)} bps"},
-        ]
     return [
         {"step": "Market", "label": f"{p.get('label', p['ticker'])} · {sess['label']}",
          "value": f"{sess['open']}-{sess['close']} local"},
@@ -132,55 +100,40 @@ def run_intraday(bars: pd.DataFrame, params: dict) -> StrategyOutput:
     days = _sessions(bars, p["market"])
     cost = p.get("cost_bps", 1) / 1e4
     rows = []
-    prev_close = None
-    atr = _daily_atr(days) if p["mode"] == "orb" else {}
+    atr = _daily_atr(days)
     for d, g in days:
         step = _bar_minutes(g)
         o = g["open"].iloc[0]
         rec = {"date": d.strftime("%Y-%m-%d"), "ret": 0.0, "side": 0}
-        if p["mode"] == "intraday_momentum":
-            k = p["first_minutes"] // step
-            j = p["last_minutes"] // step
-            if prev_close is not None and len(g) > k + j:
-                first_px = g["close"].iloc[k - 1]
-                r1 = first_px / prev_close - 1
-                rest = g["close"].iloc[-1] / first_px - 1
-                entry = g["close"].iloc[-j - 1]
-                last = g["close"].iloc[-1] / entry - 1
-                side = int(np.sign(r1)) if abs(r1) >= p.get("min_move", 0.0) else 0
-                rec.update(first=r1, rest=rest, side=side,
-                           ret=side * last - (2 * cost if side else 0.0))
-        else:
-            k = max(1, p["or_minutes"] // step)
-            rng = g.iloc[:k]
-            hi, lo, c_or = rng["high"].max(), rng["low"].min(), rng["close"].iloc[-1]
-            bias = int(np.sign(c_or - o))
-            a = atr.get(d)
-            rec.update(first=c_or / o - 1, rest=g["close"].iloc[-1] / c_or - 1, bias=bias)
-            if bias and a and np.isfinite(a):
-                after = g.iloc[k:]
-                lvl = hi if bias > 0 else lo
-                hit = after["high"] >= lvl if bias > 0 else after["low"] <= lvl
-                if hit.any():
-                    i0 = int(np.argmax(hit.values))
-                    bar = after.iloc[i0]
-                    entry = max(bar["open"], lvl) if bias > 0 else min(bar["open"], lvl)
-                    risk = p["stop_atr"] * a
-                    stop = entry - bias * risk
-                    tgt = entry + bias * p["target_r"] * risk if p.get("target_r") else None
-                    exit_px = after["close"].iloc[-1]
-                    for _, b in after.iloc[i0:].iterrows():
-                        if (bias > 0 and b["low"] <= stop) or (bias < 0 and b["high"] >= stop):
-                            exit_px = stop
-                            break
-                        if tgt is not None and ((bias > 0 and b["high"] >= tgt)
-                                                or (bias < 0 and b["low"] <= tgt)):
-                            exit_px = tgt
-                            break
-                    rec.update(side=bias, entry=float(entry), exit=float(exit_px),
-                               ret=bias * (exit_px / entry - 1) - 2 * cost)
+        k = max(1, p["or_minutes"] // step)
+        rng = g.iloc[:k]
+        hi, lo, c_or = rng["high"].max(), rng["low"].min(), rng["close"].iloc[-1]
+        bias = int(np.sign(c_or - o))
+        a = atr.get(d)
+        rec.update(first=c_or / o - 1, rest=g["close"].iloc[-1] / c_or - 1, bias=bias)
+        if bias and a and np.isfinite(a):
+            after = g.iloc[k:]
+            lvl = hi if bias > 0 else lo
+            hit = after["high"] >= lvl if bias > 0 else after["low"] <= lvl
+            if hit.any():
+                i0 = int(np.argmax(hit.values))
+                bar = after.iloc[i0]
+                entry = max(bar["open"], lvl) if bias > 0 else min(bar["open"], lvl)
+                risk = p["stop_atr"] * a
+                stop = entry - bias * risk
+                tgt = entry + bias * p["target_r"] * risk if p.get("target_r") else None
+                exit_px = after["close"].iloc[-1]
+                for _, b in after.iloc[i0:].iterrows():
+                    if (bias > 0 and b["low"] <= stop) or (bias < 0 and b["high"] >= stop):
+                        exit_px = stop
+                        break
+                    if tgt is not None and ((bias > 0 and b["high"] >= tgt)
+                                            or (bias < 0 and b["low"] <= tgt)):
+                        exit_px = tgt
+                        break
+                rec.update(side=bias, entry=float(entry), exit=float(exit_px),
+                           ret=bias * (exit_px / entry - 1) - 2 * cost)
         rows.append(rec)
-        prev_close = g["close"].iloc[-1]
 
     df = pd.DataFrame(rows)
     if df.empty:

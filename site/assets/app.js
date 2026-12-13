@@ -15,7 +15,6 @@ const colorOf = (id) => series(Math.max(0, manifest.strategies.findIndex((s) => 
 const shortName = (n) => n.split("·").pop().trim();
 const nameOf = (t) => manifest?.names?.[t] || t;
 const legs = (pair) => pair.split("/").map(nameOf).join(" / ");
-const firstSentence = (t) => (String(t).match(/^.*?[.!?](\s|$)/) || [t])[0].trim();
 const statusTag = (s) => `<span class="status-tag">${STATUS[s] || "Research"}</span>`;
 
 function setStatus() {
@@ -56,7 +55,6 @@ async function strategies(view) {
       const t = s.metrics;
       return `<a class="scard" href="#/s/${s.id}">
         <div class="top"><span class="dot" style="background:${colorOf(s.id)}"></span><span class="name">${esc(shortName(s.name))}</span><span class="fam">${FAMILY[s.family] || s.family}</span></div>
-        ${s.summary ? `<div class="sum">${esc(firstSentence(s.summary))}</div>` : ""}
         ${spark(s.spark, colorOf(s.id), 44)}
         <div class="kv"><div class="${cls(t.cagr)}"><span>CAGR</span>${pct(t.cagr)}</div><div><span>Sharpe</span>${num(t.sharpe)}</div><div><span>Max DD</span>${pct(t.max_drawdown, 0)}</div></div>
         <div style="display:flex;gap:6px;margin-top:10px;align-items:center">${statusTag(s.status)}<span class="faint mono" style="font-size:11px;margin-left:auto">YTD <span class="${cls(t.ytd)}">${sgnPct(t.ytd)}</span></span></div>
@@ -278,7 +276,6 @@ function pullbackPanel(root, d) {
 // opening: session log and the stats that matter for a small intraday sample
 function openingPanel(root, d) {
   const x = d.extras, st = x.stats;
-  const orb = x.mode === "orb";
   const arrow = (v) => (v > 0 ? '<span class="up">▲</span>' : v < 0 ? '<span class="down">▼</span>' : '<span class="faint">·</span>');
   const sig = st.t_stat == null ? "" : Math.abs(st.t_stat) >= 2 ? "significant" : "not significant yet";
   const cols = "84px 34px minmax(0,1fr) 64px";
@@ -287,10 +284,10 @@ function openingPanel(root, d) {
       ${stat("Hit rate", pct(st.hit_rate, 0), `${st.trades} trades in ${st.sessions} sessions`, { meter: st.hit_rate, meterColor: colorOf(d.id) })}
       ${stat("Profit factor", num(st.profit_factor), `win ${sgnPct(st.avg_win, 2)} · loss ${sgnPct(st.avg_loss, 2)}`, { klass: st.profit_factor > 1 ? "up" : st.profit_factor != null ? "down" : "" })}
       ${stat("t-stat", num(st.t_stat), sig, { klass: Math.abs(st.t_stat ?? 0) >= 2 ? "hot" : "" })}
-      ${stat(orb ? "Bias holds" : "Direction holds", pct(st.bias_holds, 0), orb ? "first candle → close" : "first 30 min → last 30 min", { meter: st.bias_holds })}
+      ${stat("Bias holds", pct(st.bias_holds, 0), "first candle → close", { meter: st.bias_holds })}
     </div>
     <div class="note mt">${st.first_date ? `Sample ${fmtDate(st.first_date)} – ${fmtDate(st.last_date)}.` : ""} Free 5-minute data reaches back about 60 days; every close run stores the new day, so the sample grows over time. Treat results under ~250 sessions or with |t| &lt; 2 as unproven.</div>
-    <div class="card mt">${head("Sessions", { meta: "latest 20", info: orb ? "Bias = direction of the opening-range candle. Rest = move from the end of the range to the close. Result = trade P&L after costs; blank when the range was never broken in the bias direction." : "Bias = move from yesterday's close to the end of the first 30 minutes. Rest = move over the rest of the day. Result = P&L of trading the final window in the bias direction, after costs." })}
+    <div class="card mt">${head("Sessions", { meta: "latest 20", info: "Bias = direction of the opening-range candle. Rest = move from the end of the range to the close. Result = trade P&L after costs; blank when the range was never broken in the bias direction." })}
       <div class="rows-head" style="grid-template-columns:${cols}"><span>Date</span><span>Bias</span><span class="r">First · rest</span><span class="r">Result</span></div>
       <div class="rows">${x.sessions.map((r) => `<div class="row" style="grid-template-columns:${cols}">
         <span class="faint mono" style="font-size:12px">${fmtDate(r.date).replace(/ \d{4}$/, "")}</span>
@@ -311,7 +308,7 @@ function researchPanel(root, d) {
   const best = rs.best;
   const keys = Object.keys(best.params);
   const fmtP = (k, v) => (typeof v === "boolean" ? (v ? "MA cross" : "low") : Array.isArray(v) ? v.join("/") : typeof v === "number" && v > 0 && v < 1 && !/_z$|stop_atr/.test(k) ? pct(v, 0) : String(v));
-  const LBL = { min_return: "trend", retrace: "pullback", fast__slow: "MA", fast: "fast MA", exit_on_cross_down: "exit", entry_z: "entry z", z_lookback: "window", max_half_life: "max HL", min_move: "min move", last_minutes: "trade last", or_minutes: "range", stop_atr: "stop ATR" };
+  const LBL = { min_return: "trend", retrace: "pullback", fast__slow: "MA", fast: "fast MA", exit_on_cross_down: "exit", entry_z: "entry z", z_lookback: "window", max_half_life: "max HL", or_minutes: "range", stop_atr: "stop ATR" };
   const label = (k) => LBL[k] || k.replace(/_/g, " ");
   const dsr = rs.deflated_sharpe;
   const split = typeof rs.split === "string" && /^\d{4}-/.test(rs.split) ? fmtDate(rs.split.slice(0, 10)) : rs.split;

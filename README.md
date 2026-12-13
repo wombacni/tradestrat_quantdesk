@@ -4,8 +4,8 @@ A quant research dashboard with two halves:
 
 - **Market** (home): statistical market overview. Sector rotation and risk appetite, intraday
   leaders/laggards, and adaptive volatility ranges (2σ moves, normal volatility range, vol cones).
-- **Strategies**: **pairs trading**, **trend pullback** (indices long-term, stocks short-term) and
-  **US / European opening** strategies (intraday momentum, opening range breakout), backtested on
+- **Strategies**: **pairs trading**, **trend pullback** (US large caps, short-term) and
+  **US / European opening** strategies (opening range breakout), backtested on
   free market data, with parameter research (out-of-sample, deflated Sharpe), lifecycle status and
   version history.
 

@@ -59,11 +59,10 @@ breaks, the setup has failed.
 5. **Sizing:** equal weight, `1 / max_positions` per position; when more signals fire than
    slots, earlier entries keep their slot and new ones are ranked by the up-move.
 
-Two configurations:
+Configuration:
 
 | id | Universe | Trend | Correction | Cross |
 |---|---|---|---|---|
-| `pullback_indices_lt` (long-term) | 18 country / index ETFs | ≥ 15% in 12 m | 33–100% | 50 over 200 |
 | `pullback_stocks_st` (short-term) | 60 US large caps | ≥ 20% in 12 m | 33–80% | 20 over 50 |
 
 **Dashboard:** a watchlist of every asset with its stage (No trend → No pullback → Armed →
@@ -87,14 +86,6 @@ the correction-low stop can sit far below price after a long run.
 Intraday strategies on 5-minute bars, flat every night. They return daily P&L directly instead
 of weights. Sessions: US 09:30–16:00 New York (15:30–22:00 Berlin), Europe 09:00–17:30 Berlin.
 
-### Intraday momentum (`mode: intraday_momentum`)
-Signal = return from yesterday's close to the end of the first 30 minutes. Trade the last 30
-(or 60) minutes in that direction; skip days where the signal is smaller than `min_move`.
-*Gao, Han, Li & Zhou (2018, JFE)*: on SPY 1993-2013 the first half-hour predicts the last
-half-hour, more strongly on volatile, high-volume and news days. *Li, Sakkas & Urquhart (2022,
-JFM)* find the effect in 16 international index markets (Sharpe ≈ 0.9 Germany, 1.2 France / UK),
-strongest in crises and on illiquid days.
-
 ### Opening range breakout (`mode: orb`)
 The first `or_minutes` candle sets the range and the bias (up candle = long only, down = short
 only). Enter on a break of the range in the bias direction, stop at `stop_atr` × 14-day ATR,
@@ -105,8 +96,8 @@ stocks only 0.48, and longer ranges were weaker. *Zarattini & Aziz (2023)* show 
 smaller edge on QQQ alone. Crabel (1990) is the practitioner origin.
 
 **What we run.** Yahoo has no relative-volume screen across thousands of stocks, so the
-stocks-in-play version is not feasible yet (a Bloomberg upgrade). We test both modes on index
-proxies: SPY / QQQ for the US open and the DAX (^GDAXI) for Europe.
+stocks-in-play version is not feasible yet (a Bloomberg upgrade). We test the breakout on index
+proxies: QQQ for the US open and the DAX (^GDAXI) for Europe.
 
 **Data limits.** Yahoo serves only ~60 days of 5-minute bars. Every close run appends the new day
 to `history/intraday/*.csv.gz`, so the sample grows by one session per day. Results with fewer than

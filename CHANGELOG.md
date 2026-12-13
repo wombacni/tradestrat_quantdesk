@@ -3,6 +3,13 @@
 Human-written release notes. Every individual commit is also listed on the dashboard's
 Changelog page, and `history/metrics.csv` records how results change run by run.
 
+## 0.7.1 · 2026-12-13
+
+- Removed the strategies **Trend pullback · Indices (long-term)**, **Opening · US intraday momentum**
+  and **Opening · DAX intraday momentum**; the opening family now only has the range breakout
+- Strategies overview: the one-sentence description under each name is gone (still on the strategy
+  page under "How it works")
+
 ## 0.7.0 · 2026-12-13
 
 - New strategies: **trend pullback** on index ETFs (long-term, 50/200 MA) and on US large caps

@@ -99,10 +99,8 @@ def test_opening_strategies_on_synthetic_bars():
     from quantdesk.data import synthetic_intraday_ohlc
     bars = synthetic_intraday_ohlc("SPY", "US", days=60)
     mod = REGISTRY["opening"]
-    for params in ({"market": "US", "ticker": "SPY", "mode": "intraday_momentum",
-                    "first_minutes": 30, "last_minutes": 30, "min_move": 0.0, "cost_bps": 1},
-                   {"market": "US", "ticker": "SPY", "mode": "orb", "or_minutes": 5,
-                    "stop_atr": 0.1, "target_r": None, "cost_bps": 1}):
+    for params in ({"market": "US", "ticker": "SPY", "mode": "orb", "or_minutes": 5,
+                    "stop_atr": 0.1, "target_r": None, "cost_bps": 1},):
         out = mod.run_intraday(bars, params)
         assert len(out.returns) >= 55 and out.returns.abs().max() < 0.1
         assert out.extras["stats"]["trades"] > 0
@@ -110,19 +108,18 @@ def test_opening_strategies_on_synthetic_bars():
 
 
 def test_opening_bias_uses_only_first_minutes():
-    # changing the last hour must not change the trade direction
+    # changing the last hour must not change the opening range or its bias
     from quantdesk.data import synthetic_intraday_ohlc
     bars = synthetic_intraday_ohlc("SPY", "US", days=30)
-    p = {"market": "US", "ticker": "SPY", "mode": "intraday_momentum", "first_minutes": 30,
-         "last_minutes": 30, "min_move": 0.0, "cost_bps": 0}
+    p = {"market": "US", "ticker": "SPY", "mode": "orb", "or_minutes": 5, "stop_atr": 0.1,
+         "target_r": None, "cost_bps": 0}
     a = REGISTRY["opening"].run_intraday(bars, p).extras["sessions"]
     b2 = bars.copy()
     last_day = b2.index.normalize().max()
     late = (b2.index.normalize() == last_day) & (b2.index.time >= pd.Timestamp("15:55").time())
     b2.loc[late, ["open", "high", "low", "close"]] *= 1.03
     b = REGISTRY["opening"].run_intraday(b2, p).extras["sessions"]
-    assert a[0]["date"] == b[0]["date"] and a[0]["side"] == b[0]["side"]
-    assert a[0]["ret"] != b[0]["ret"]
+    assert a[0]["date"] == b[0]["date"] and a[0]["first"] == b[0]["first"]
 
 
 def test_deflated_sharpe_penalises_many_trials():

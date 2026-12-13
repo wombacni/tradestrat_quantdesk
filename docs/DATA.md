@@ -5,8 +5,8 @@
 | Strategy | Data | Frequency |
 |---|---|---|
 | Pairs | adjusted closes for both legs | daily |
-| Trend pullback | adjusted closes for 18 index ETFs and 60 US large caps | daily |
-| Opening | 5-minute OHLC bars for SPY, QQQ and the DAX, stored in `history/intraday/` (Yahoo keeps 60 days) | each close run |
+| Trend pullback | adjusted closes for 60 US large caps | daily |
+| Opening | 5-minute OHLC bars for QQQ and the DAX, stored in `history/intraday/` (Yahoo keeps 60 days) | each close run |
 | All | benchmark (SPY), later the risk-free rate | daily |
 | Market page | adjusted close + volume for ~30 ETFs and VIX/VIX3M (6 years); 5-minute bars for sector ETFs + SPY (30 days) | daily + intraday |
 
