@@ -24,6 +24,15 @@ drift apart temporarily and then converge. Buy the cheap leg, short the rich leg
 reversion (from an AR(1) fit on the spread), open position, trade count, P&L per pair, the z-score
 chart with entry/exit bands.
 
+**Half-life filter.** The spread's mean-reversion half-life (from an AR(1) / Ornstein-Uhlenbeck fit,
+re-estimated monthly) must lie between `min_half_life` and `max_half_life` days. Too fast is noise,
+too slow ties up capital beyond the holding limit (Avellaneda & Lee 2010).
+
+**Research basis.** Gatev, Goetzmann & Rouwenhorst (2006, RFS): ~11% a year 1962-2002, the
+benchmark study. Do & Faff (2010, FAJ): profits fell after 2002 but survive in turbulent markets
+and within industries. Rad, Low & Faff (2016, QF): distance, cointegration and copula methods
+compared; cointegration holds up best in volatile periods. Krauss (2017, JES) surveys the field.
+
 **Known weaknesses / next steps.**
 - Hand-picked pairs carry hindsight. Next: automated screening within sectors, re-run yearly,
   with out-of-sample evaluation.
@@ -33,61 +42,97 @@ chart with entry/exit bands.
 
 ---
 
-## 2. Momentum (`quantdesk/strategies/momentum.py`)
+## 2. Trend pullback (`quantdesk/strategies/pullback.py`)
 
-### Cross-sectional: sector rotation
-Rank the 11 SPDR sector ETFs on 12-month return skipping the last month (the "12-1" signal; the
-skip avoids short-term reversal). Hold the top 3 equally weighted, rebalance at month-end.
-`absolute_filter` (dual momentum) moves a slot to cash when the winner's own return is negative,
-which historically cuts crash drawdowns.
+**Idea.** Buy strength after a rest: an asset that ran up strongly, corrected by a meaningful
+share of that run, and then shows momentum again. The exit is the correction low: if the low
+breaks, the setup has failed.
 
-### Time-series: multi-asset trend
-For SPY, EFA, EEM, TLT, IEF, GLD, DBC, VNQ: long if the 12-month return is positive, short if
-negative. Each sleeve is sized to a 10% volatility target from 63-day realised vol, gross capped
-at 1×. This is the classic managed-futures trend recipe using ETFs.
+**Mechanics (per asset, decided at the close of day t).**
+1. **Trend:** the up-move from the lowest close to the highest close inside the `lookback`
+   window (252d), with the low before the high, is at least `min_return`.
+2. **Correction:** since that high, price has fallen by at least `retrace` (e.g. 1/3) and at most
+   `max_retrace` of the up-move. The lowest close after the high is the *correction low*.
+3. **Entry:** the `fast` moving average crosses above the `slow` one after the correction low.
+4. **Exit:** a close below the correction low (optionally also on the MA cross back down,
+   `exit_on_cross_down`, which research tests as a variant).
+5. **Sizing:** equal weight, `1 / max_positions` per position; when more signals fire than
+   slots, earlier entries keep their slot and new ones are ranked by the up-move.
 
-**Diagnostics:** current ranking with scores, rebalance history, holdings.
+Two configurations:
 
-**Known weaknesses / next steps.** Sector ETFs only start in 1998 (XLRE 2015, XLC 2018), so the
-universe grows over time. Momentum crashes in sharp reversals (2009, 2020). Next: single-stock
-momentum on a broad universe with volatility scaling, and residual (factor-neutral) momentum.
+| id | Universe | Trend | Correction | Cross |
+|---|---|---|---|---|
+| `pullback_indices_lt` (long-term) | 18 country / index ETFs | ≥ 15% in 12 m | 33–100% | 50 over 200 |
+| `pullback_stocks_st` (short-term) | 60 US large caps | ≥ 20% in 12 m | 33–80% | 20 over 50 |
 
----
+**Dashboard:** a watchlist of every asset with its stage (No trend → No pullback → Armed →
+Crossed → Holding, or Too deep), its pullback inside the buy zone, the stop distance for open
+positions, and the latest trades. The win rate counts open trades at the last close, because a
+stop-only exit closes mainly the losers while the winners keep running.
 
-## 3. ETF vs basket: tracking-error stat-arb (`quantdesk/strategies/etf_tracking.py`)
+**Research basis.** Jegadeesh & Titman (1993) for 3-12 month winners continuing; Moskowitz, Ooi &
+Pedersen (2012) for time-series momentum across asset classes; George & Hwang (2004): nearness to
+the 52-week high predicts returns; Brock, Lakonishok & LeBaron (1992) for MA crossover rules;
+Sullivan, Timmermann & White (1999) for why rule variants must be tested for data snooping.
 
-**Idea (your original one).** An ETF and its holdings should move together. When the ETF
-temporarily diverges from a basket of its main constituents, bet on convergence.
-
-**Mechanics.**
-1. Every 21 days, fit non-negative weights so that the basket of the 15 largest holdings best
-   replicates the ETF's daily returns over the last 126 days (NNLS regression).
-   Fitting weights from returns, instead of loading today's holdings file, avoids look-ahead
-   bias and adapts automatically to index rebalances.
-2. The fitted weights are only used **from the next day on** (tested in `tests/`).
-3. Residual = ETF return − basket return; spread = cumulative residual; z-score over 60 days.
-4. z > 2 → ETF rich → short ETF, long basket. z < −2 → the reverse. Exit at |z| < 0.5 or after
-   20 days. Each side is half the book; the basket leg uses the fitted weights (beta-matched).
-
-**Diagnostics:** basket weights, fit R², weight sum, rolling tracking error, ETF vs basket growth,
-spread z-score with bands.
-
-**Honest assessment.**
-- The *textbook* ETF arbitrage (ETF price vs its NAV) is done intraday by authorised
-  participants who can create/redeem shares. Premiums on liquid US ETFs like XLK close within
-  seconds to minutes. On daily closes we cannot capture that, and we should not pretend to.
-- What daily data *can* capture is slower divergence between the ETF and a partial basket:
-  the ETF's remaining holdings, index reweights, and sector-internal dispersion. It's a
-  stat-arb trade, not riskless arbitrage, and it carries basket-vs-rest-of-index risk.
-- Concentrated ETFs (XLK, XLE, SMH) are better candidates because a 15-name basket covers most of
-  the index. Broad ETFs (SPY) need hundreds of names to replicate.
-- Better versions for later: (a) daily NAV premium/discount from issuer files, on less liquid ETFs
-  (international, fixed income) where premiums persist; (b) intraday data (Alpaca minute bars) for
-  the real ETF-vs-basket arbitrage.
+**Known weaknesses.** The stock universe is today's large caps, so the backtest carries
+survivorship bias (yesterday's losers that dropped out are missing). Crossover signals lag, and
+the correction-low stop can sit far below price after a long run.
 
 ---
 
-## 4. Should we add arbitrage, market making, or others?
+## 3. Opening strategies (`quantdesk/strategies/opening.py`)
+
+Intraday strategies on 5-minute bars, flat every night. They return daily P&L directly instead
+of weights. Sessions: US 09:30–16:00 New York (15:30–22:00 Berlin), Europe 09:00–17:30 Berlin.
+
+### Intraday momentum (`mode: intraday_momentum`)
+Signal = return from yesterday's close to the end of the first 30 minutes. Trade the last 30
+(or 60) minutes in that direction; skip days where the signal is smaller than `min_move`.
+*Gao, Han, Li & Zhou (2018, JFE)*: on SPY 1993-2013 the first half-hour predicts the last
+half-hour, more strongly on volatile, high-volume and news days. *Li, Sakkas & Urquhart (2022,
+JFM)* find the effect in 16 international index markets (Sharpe ≈ 0.9 Germany, 1.2 France / UK),
+strongest in crises and on illiquid days.
+
+### Opening range breakout (`mode: orb`)
+The first `or_minutes` candle sets the range and the bias (up candle = long only, down = short
+only). Enter on a break of the range in the bias direction, stop at `stop_atr` × 14-day ATR,
+optional target in multiples of risk, otherwise exit at the close.
+*Zarattini, Barbon & Aziz (2024, SSRN 4729284)*: a 5-minute ORB on the 20 "stocks in play" with
+the highest relative volume each day earned a Sharpe of 2.81 (2016-2023); the same rule on all
+stocks only 0.48, and longer ranges were weaker. *Zarattini & Aziz (2023)* show a positive but
+smaller edge on QQQ alone. Crabel (1990) is the practitioner origin.
+
+**What we run.** Yahoo has no relative-volume screen across thousands of stocks, so the
+stocks-in-play version is not feasible yet (a Bloomberg upgrade). We test both modes on index
+proxies: SPY / QQQ for the US open and the DAX (^GDAXI) for Europe.
+
+**Data limits.** Yahoo serves only ~60 days of 5-minute bars. Every close run appends the new day
+to `history/intraday/*.csv.gz`, so the sample grows by one session per day. Results with fewer than
+~250 sessions or |t| < 2 are not evidence. The Signals tab shows hit rate, profit factor, t-stat,
+how often the opening bias held to the close, and the latest 20 sessions.
+
+---
+
+## 4. Parameter research (`quantdesk/research.py`)
+
+Each strategy's `research.grid` in the config lists alternative parameter values; every
+combination is backtested after each daily close (`--research`).
+
+- **Out-of-sample split:** parameters are ranked on data before `research.split` (a date, or a
+  fraction such as 0.7 for the short intraday sample) and then checked on the data after it.
+- **Deflated Sharpe ratio** (Bailey & López de Prado 2014): the probability that the best
+  in-sample Sharpe is real after accounting for the number of trials, skewness and kurtosis.
+  Above 95% counts as significant.
+- Results are appended to `history/research/<id>.csv` with the config hash, so the history of
+  every run is kept. The Research tab plots in-sample vs out-of-sample Sharpe for each set.
+- **Live parameters are never switched automatically.** Promoting a set is a config change, which
+  creates a new config version visible in the Evolution card.
+
+---
+
+## 5. Should we add arbitrage, market making, or others?
 
 Rule of thumb: on **free daily data, published as a static site**, a strategy fits if its edge
 plays out over **days to months** and needs only prices (and maybe slowly changing fundamentals).
@@ -121,9 +166,11 @@ data and live infrastructure.
 
 ## Adding a strategy
 
-1. Create `quantdesk/strategies/<family>.py` with `tickers(params)` and
-   `run(prices, params) -> StrategyOutput`.
+1. Create `quantdesk/strategies/<family>.py` with `SUMMARY`, `REFERENCES`, `rules(params)`,
+   `tickers(params)` and `run(prices, params) -> StrategyOutput` (intraday: `INTRADAY = True`,
+   `intraday_tickers(params)` and `run_intraday(bars, params)` returning daily returns).
 2. Register it in `quantdesk/strategies/__init__.py`.
 3. Add an entry to `config/strategies.yaml`.
 4. Add a test in `tests/` (at minimum: runs, finite weights, no look-ahead).
-5. Optionally add a family panel in `site/assets/app.js` (`extras.kind` picks the panel).
+5. Add a `research.grid` to test alternatives out of sample.
+6. Optionally add a family panel in `site/assets/app.js` (`extras.kind` picks the panel).

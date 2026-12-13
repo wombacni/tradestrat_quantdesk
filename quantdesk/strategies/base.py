@@ -16,6 +16,7 @@ import pandas as pd
 class StrategyOutput:
     weights: pd.DataFrame                 # target weights, decided at each close
     extras: dict = field(default_factory=dict)   # strategy-specific diagnostics for the UI
+    returns: pd.Series | None = None      # intraday strategies report daily P&L directly
 
 
 def month_end_dates(index: pd.DatetimeIndex) -> pd.DatetimeIndex:

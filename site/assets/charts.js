@@ -209,7 +209,7 @@ export function lineChart(container, opts) {
       });
       for (const r of opts.ranges || []) if (r.name && r.upper[i] != null)
         rows += `<div class="t-row"><span>${r.name}</span><b class="num">${fmt(r.lower[i])} – ${fmt(r.upper[i])}</b></div>`;
-      tip.innerHTML = `<div class="t-date">${opts.timeAxis ? dates[i] + " ET" : fmtDate(dates[i])}</div>${rows}`;
+      tip.innerHTML = `<div class="t-date">${opts.timeAxis ? dates[i] + (opts.timeSuffix ? ` ${opts.timeSuffix}` : "") : fmtDate(dates[i])}</div>${rows}`;
       tip.style.opacity = 1;
       const tx = (x(i) / W) * rect.width;
       const tw = tip.offsetWidth;

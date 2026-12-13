@@ -1,6 +1,11 @@
 # QuantDesk strategy configuration.
 # Every change to this file is versioned in git and shows up on the dashboard's
 # "Changelog" page, so parameter changes are traceable over time.
+#
+# A `research` block makes the daily close run backtest every combination in `grid`,
+# judge it on data before `split` only (in-sample) and report the rest as out-of-sample.
+# All trials are kept in history/research/<id>.csv. Live params are NOT changed
+# automatically: promote a better set here by hand after checking out-of-sample results.
 
 backtest:
   start: "2012-01-01"          # first date of price history requested
@@ -31,70 +36,151 @@ strategies:
       stop_z: 4.0
       coint_lookback: 252       # Engle-Granger test window
       coint_pvalue: 0.10        # trade a pair only while p-value is below this
+      min_half_life: 2          # OU half-life of the spread, days (Avellaneda & Lee 2010)
+      max_half_life: 40
       max_hold_days: 60
+    research:
+      split: "2020-01-01"
+      grid:
+        entry_z: [1.5, 2.0, 2.5]
+        z_lookback: [40, 60]
+        max_half_life: [20, 40, 80]
 
-  # ------------------------------------------------------------- momentum
-  - id: momentum_sectors_xs
-    name: Momentum · Sector rotation
-    family: momentum
+  # ------------------------------------------------------- trend pullback
+  - id: pullback_indices_lt
+    name: Trend pullback · Indices (long-term)
+    family: trend_pullback
     enabled: true
     status: research
     added: 2026-12-13
     params:
-      mode: cross_sectional
-      universe: [XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY]
-      lookback: 252             # 12-month formation period
-      skip: 21                  # skip the most recent month (short-term reversal)
-      top_n: 3
-      rebalance: monthly
-      absolute_filter: true     # hold cash instead of a winner whose own return is < 0
+      universe_label: index ETFs
+      universe: [SPY, QQQ, IWM, DIA, EFA, EEM, EWG, EWU, EWJ, EWQ, EWL, FXI, EWZ, INDA, EWY, EWT, EWC, EWA]
+      lookback: 252             # window for the prior up-move (days)
+      min_return: 0.15          # up-move of at least 15 %
+      retrace: 0.33             # correction of at least 1/3 of the up-move
+      max_retrace: 1.0          # deeper than the whole move = trend broken
+      fast: 50
+      slow: 200
+      exit_on_cross_down: false # exit only below the correction low
+      max_positions: 6
+    research:
+      split: "2020-01-01"
+      grid:
+        min_return: [0.10, 0.15, 0.20]
+        retrace: [0.25, 0.33, 0.50]
+        fast__slow: [[50, 200], [50, 100], [20, 100]]
+        exit_on_cross_down: [false, true]
 
-  - id: momentum_multiasset_ts
-    name: Momentum · Multi-asset trend
-    family: momentum
+  - id: pullback_stocks_st
+    name: Momentum pullback · Stocks (short-term)
+    family: trend_pullback
     enabled: true
     status: research
     added: 2026-12-13
     params:
-      mode: time_series
-      universe: [SPY, EFA, EEM, TLT, IEF, GLD, DBC, VNQ]
+      universe_label: US large caps
+      universe: [AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA, AVGO, JPM, V, MA, UNH, XOM, LLY, JNJ,
+                 PG, HD, COST, MRK, ABBV, CVX, PEP, KO, WMT, BAC, ORCL, CRM, ADBE, AMD, NFLX,
+                 TMO, ACN, MCD, CSCO, ABT, LIN, DHR, TXN, NKE, PM, INTU, QCOM, AMGN, IBM, CAT,
+                 GE, HON, UNP, LOW, SBUX, GS, MS, BLK, AMAT, ISRG, NOW, BKNG, LRCX, MU, DE]
       lookback: 252
-      skip: 0
-      vol_target: 0.10          # annualised target volatility per sleeve
-      vol_lookback: 63
-      max_leverage: 1.0         # cap on gross exposure
-      long_only: false
-      rebalance: monthly
+      min_return: 0.20          # at least +20 % in the last 12 months
+      retrace: 0.33
+      max_retrace: 0.80
+      fast: 20
+      slow: 50
+      exit_on_cross_down: false
+      max_positions: 10
+    research:
+      split: "2020-01-01"
+      grid:
+        min_return: [0.10, 0.20, 0.30, 0.50]
+        retrace: [0.25, 0.33, 0.50]
+        fast: [10, 20]
+        exit_on_cross_down: [false, true]
 
-  # --------------------------------------------------------- ETF tracking
-  - id: etf_xlk_basket
-    name: ETF vs basket · XLK
-    family: etf_tracking
+  # ------------------------------------------------------------- opening
+  - id: open_us_momentum
+    name: Opening · US intraday momentum
+    family: opening
     enabled: true
     status: research
     added: 2026-12-13
     params:
-      etf: XLK
-      constituents: [AAPL, MSFT, NVDA, AVGO, ORCL, CRM, CSCO, AMD, ADBE, ACN, IBM, QCOM, TXN, INTU, NOW]
-      fit_lookback: 126         # rolling window for the replicating-basket fit (days)
-      refit_every: 21           # re-estimate weights monthly
-      z_lookback: 60
-      entry_z: 2.0
-      exit_z: 0.5
-      max_hold_days: 20
+      market: US
+      ticker: SPY
+      label: S&P 500 (SPY)
+      mode: intraday_momentum
+      first_minutes: 30
+      last_minutes: 30
+      min_move: 0.0
+      cost_bps: 1
+    research:
+      split: 0.7               # first 70 % of the stored sessions
+      grid:
+        min_move: [0.0, 0.002, 0.005]
+        last_minutes: [30, 60]
 
-  - id: etf_xle_basket
-    name: ETF vs basket · XLE
-    family: etf_tracking
+  - id: open_us_orb
+    name: Opening · US range breakout
+    family: opening
     enabled: true
     status: research
     added: 2026-12-13
     params:
-      etf: XLE
-      constituents: [XOM, CVX, COP, EOG, WMB, SLB, KMI, PSX, MPC, OKE, VLO, OXY, BKR, FANG, HAL]
-      fit_lookback: 126
-      refit_every: 21
-      z_lookback: 60
-      entry_z: 2.0
-      exit_z: 0.5
-      max_hold_days: 20
+      market: US
+      ticker: QQQ
+      label: Nasdaq 100 (QQQ)
+      mode: orb
+      or_minutes: 5
+      stop_atr: 0.10
+      target_r: null
+      cost_bps: 1
+    research:
+      split: 0.7               # first 70 % of the stored sessions
+      grid:
+        or_minutes: [5, 15, 30]
+        stop_atr: [0.05, 0.10, 0.25]
+
+  - id: open_eu_momentum
+    name: Opening · DAX intraday momentum
+    family: opening
+    enabled: true
+    status: research
+    added: 2026-12-13
+    params:
+      market: EU
+      ticker: ^GDAXI
+      label: DAX
+      mode: intraday_momentum
+      first_minutes: 30
+      last_minutes: 30
+      min_move: 0.0
+      cost_bps: 1
+    research:
+      split: 0.7               # first 70 % of the stored sessions
+      grid:
+        min_move: [0.0, 0.002, 0.005]
+        last_minutes: [30, 60]
+
+  - id: open_eu_orb
+    name: Opening · DAX range breakout
+    family: opening
+    enabled: true
+    status: research
+    added: 2026-12-13
+    params:
+      market: EU
+      ticker: ^GDAXI
+      label: DAX
+      mode: orb
+      or_minutes: 15
+      stop_atr: 0.10
+      target_r: null
+      cost_bps: 1
+    research:
+      split: 0.7               # first 70 % of the stored sessions
+      grid:
+        or_minutes: [5, 15, 30]
+        stop_atr: [0.05, 0.10, 0.25]

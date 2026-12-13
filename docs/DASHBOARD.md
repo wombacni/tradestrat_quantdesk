@@ -67,15 +67,25 @@ realized vol against its normal range, and the volatility cone. Methods: [MARKET
 growth-of-$1 chart for portfolio + benchmark + every strategy, strategy table with 2-year
 sparklines, correlation heatmap.
 
-**Strategy** · lifecycle status tag, KPI tiles, equity vs benchmark, drawdown, rolling 6-month Sharpe, a family panel,
-monthly-returns heatmap, current positions, raw parameters, and an Evolution card (Sharpe per
+**Strategy** · lifecycle status tag, KPI tiles, how it works, equity vs benchmark, drawdown, rolling 6-month Sharpe, a family panel,
+monthly-returns heatmap, current positions, rules, research, and an Evolution card (Sharpe per
 daily run and every config version the strategy went through).
 
 | Family | Panel |
 |---|---|
 | Pairs | pair table (z, β, cointegration p, half-life, position, trades, P&L); click a row for its z-score chart with entry/exit bands and its P&L |
-| Momentum | ranking bars with scores, last 12 rebalances |
-| ETF tracking | fit R², tracking error, z, basket weight sum; z-score with bands; ETF vs basket; basket weights; rolling tracking error |
+| Trend pullback | holding / setup counts, win rate (open trades marked to market), watchlist with stage pills and a pullback bar against the buy zone, latest trades |
+| Opening | hit rate, profit factor, t-stat, how often the opening bias held, sample-size note, latest 20 sessions |
+
+Every strategy page opens with a one-paragraph **How it works**. Tabs: Performance · Signals ·
+**Setup** (the rules as a numbered stepper with the trigger values as chips, the research papers
+behind it, the Evolution card, raw parameters collapsed) · **Research** (best in-sample vs
+out-of-sample Sharpe, deflated Sharpe, an IS-vs-OOS scatter of every parameter set, ranked table
+with the live set marked) · Returns.
+
+All times are shown in Berlin time (CET/CEST). The Overview has a **Trading hours** card: ten
+major exchanges on a 24-hour timeline for today, with a now-line, open/closed state and the next
+open or close (regular sessions incl. Asian lunch breaks; public holidays are not modelled).
 
 **Changelog** · Sharpe of each strategy over successive daily runs, and the git commit timeline
 with tags.

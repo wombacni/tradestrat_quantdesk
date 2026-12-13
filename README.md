@@ -4,8 +4,10 @@ A quant research dashboard with two halves:
 
 - **Market** (home): statistical market overview. Sector rotation and risk appetite, intraday
   leaders/laggards, and adaptive volatility ranges (2σ moves, normal volatility range, vol cones).
-- **Strategies**: **pairs trading**, **momentum** and **ETF-vs-basket tracking-error** strategies,
-  backtested on free market data, with lifecycle status and version history.
+- **Strategies**: **pairs trading**, **trend pullback** (indices long-term, stocks short-term) and
+  **US / European opening** strategies (intraday momentum, opening range breakout), backtested on
+  free market data, with parameter research (out-of-sample, deflated Sharpe), lifecycle status and
+  version history.
 
 Published as a static site on GitHub Pages, refreshed hourly during US market hours.
 
@@ -23,7 +25,7 @@ config/strategies.yaml ──► quantdesk (Python) ──► site/data/*.json �
 | `config/market.yaml` | Market-page universe, spreads and statistical settings. |
 | `config/strategies.yaml` | Every strategy and its parameters. Change a number here, push, and the dashboard rebuilds. |
 | `quantdesk/` | Python engine: data loading, backtester, metrics, strategies, JSON export. |
-| `quantdesk/strategies/` | One module per strategy family (`pairs`, `momentum`, `etf_tracking`). |
+| `quantdesk/strategies/` | One module per strategy family (`pairs`, `pullback`, `opening`); `quantdesk/research.py` runs the parameter grids. |
 | `site/` | The dashboard: plain HTML/CSS/JS, no build step, dependency-free SVG charts. |
 | `scripts/build_changelog.py` | Turns git history into the dashboard's History page. |
 | `history/metrics.csv` | Headline metrics recorded by every scheduled run, so you can see how results evolve. |

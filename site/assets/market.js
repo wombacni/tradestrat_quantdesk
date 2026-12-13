@@ -2,7 +2,7 @@
 // Volatility is shown the way a trader uses it: "how big is a normal day / month, and is today unusual?"
 // Annualized numbers stay available as secondary detail.
 import { lineChart, rotationChart, cssVar, fmtDate } from "./charts.js";
-import { $, $$, getJSON, pct, sgnPct, num, sgn, cls, esc, price, stat, head, bindInfo, seg, bindSeg, chips, level, spark, heatStyle, zbar } from "./util.js";
+import { $, $$, getJSON, pct, sgnPct, num, sgn, cls, esc, price, stat, head, bindInfo, seg, bindSeg, chips, level, spark, heatStyle, zbar, toHome, homeZone, homeTime, tzParts, zonedToUtc, HOME_TZ } from "./util.js";
 
 const state = { days: 252, group: "All", window: "1d", asset: null, per: "1d" };
 const TABS = [["overview", "Overview"], ["rotation", "Rotation"], ["vol", "Volatility"]];
@@ -35,7 +35,11 @@ export async function marketView(view, sub = "overview", arg = null) {
   M = m;
   if (!TABS.some(([k]) => k === sub)) sub = "overview";
   const intra = m.intraday;
-  const fresh = intra ? `${intra.last_bar} ET` : fmtDate(m.asof);
+  if (intra && !intra.home) {
+    // bars arrive in New York time; show them in Berlin time
+    intra.home = { last: toHome(intra.session, intra.last_bar.slice(-5)), times: intra.times.map((x) => toHome(intra.session, x)), zone: homeZone(Date.parse(intra.session)) };
+  }
+  const fresh = intra ? `${intra.home.last} ${intra.home.zone}` : fmtDate(m.asof);
   $("#status").innerHTML = `${m.synthetic ? '<span class="pill-warn">Synthetic</span>' : ""}<span class="live-dot ${intra ? "" : "stale"}"></span><span>${intra ? fmtDate(intra.session).replace(/ \d{4}$/, "") + " · " + fresh : fresh}</span>`;
   const [rk, rl] = level(m.regime.bench_rv_pct_1y);
 
@@ -52,6 +56,69 @@ export async function marketView(view, sub = "overview", arg = null) {
   bindInfo(body);
 }
 
+// ------------------------------------------------------------------ trading hours
+// Regular cash sessions (local exchange time). Holidays are not modelled.
+const EXCHANGES = [
+  { id: "NYSE", city: "New York", tz: "America/New_York", s: [["09:30", "16:00"]] },
+  { id: "Xetra", city: "Frankfurt", tz: "Europe/Berlin", s: [["09:00", "17:30"]] },
+  { id: "LSE", city: "London", tz: "Europe/London", s: [["08:00", "16:30"]] },
+  { id: "Euronext", city: "Paris", tz: "Europe/Paris", s: [["09:00", "17:30"]] },
+  { id: "SIX", city: "Zurich", tz: "Europe/Zurich", s: [["09:00", "17:30"]] },
+  { id: "JPX", city: "Tokyo", tz: "Asia/Tokyo", s: [["09:00", "11:30"], ["12:30", "15:30"]] },
+  { id: "HKEX", city: "Hong Kong", tz: "Asia/Hong_Kong", s: [["09:30", "12:00"], ["13:00", "16:00"]] },
+  { id: "SSE", city: "Shanghai", tz: "Asia/Shanghai", s: [["09:30", "11:30"], ["13:00", "15:00"]] },
+  { id: "NSE", city: "Mumbai", tz: "Asia/Kolkata", s: [["09:15", "15:30"]] },
+  { id: "ASX", city: "Sydney", tz: "Australia/Sydney", s: [["10:00", "16:00"]] },
+];
+const DAY = 86400000;
+let hoursTimer = null;
+
+/** Session intervals [open, close] in ms for an exchange's local dates around `ms`. */
+function sessionsNear(x, ms, back = 1, ahead = 8) {
+  const p = tzParts(ms, x.tz);
+  const out = [];
+  for (let k = -back; k <= ahead; k++) {
+    const day = new Date(Date.UTC(p.y, p.mo - 1, p.d) + k * DAY);
+    const wd = day.getUTCDay();
+    if (wd === 0 || wd === 6) continue;
+    for (const [o, c] of x.s) {
+      const [oh, om] = o.split(":").map(Number), [ch, cm] = c.split(":").map(Number);
+      const y = day.getUTCFullYear(), mo = day.getUTCMonth() + 1, d = day.getUTCDate();
+      out.push([zonedToUtc(y, mo, d, oh, om, x.tz), zonedToUtc(y, mo, d, ch, cm, x.tz)]);
+    }
+  }
+  return out;
+}
+const dur = (ms) => { const m = Math.round(ms / 60000), h = Math.floor(m / 60); return h ? `${h}h ${String(m % 60).padStart(2, "0")}m` : `${m}m`; };
+
+function drawHours() {
+  const box = document.getElementById("xh");
+  if (!box) return;
+  const now = Date.now();
+  const b = tzParts(now, HOME_TZ);
+  const d0 = zonedToUtc(b.y, b.mo, b.d, 0, 0, HOME_TZ), d1 = zonedToUtc(b.y, b.mo, b.d + 1, 0, 0, HOME_TZ);
+  const pos = (t) => ((t - d0) / (d1 - d0)) * 100;
+  const rows = EXCHANGES.map((x) => {
+    const ss = sessionsNear(x, now);
+    const cur = ss.find(([o, c]) => o <= now && now < c);
+    const next = ss.find(([o]) => o > now);
+    const today = ss.filter(([o, c]) => c > d0 && o < d1).map(([o, c]) => [Math.max(o, d0), Math.min(c, d1)]);
+    const sameDay = (t) => { const q = tzParts(t, HOME_TZ); return q.d === b.d && q.mo === b.mo; };
+    const when = (t) => (sameDay(t) ? homeTime(t) : `${tzParts(t, HOME_TZ).wd} ${homeTime(t)}`);
+    return { x, cur, next, today, when, start: today.length ? today[0][0] : Infinity };
+  }).sort((a, c) => a.start - c.start || a.x.id.localeCompare(c.x.id));
+  const open = rows.filter((r) => r.cur).length;
+  const nowPct = pos(now);
+  $("#xh-now").textContent = `${open} open · ${homeTime(now)} ${homeZone(now)}`;
+  box.innerHTML = `<div class="xh">
+    <div class="xh-axis"><span></span><div class="xh-ticks">${[0, 6, 12, 18].map((h) => `<i style="left:${(h / 24) * 100}%">${String(h).padStart(2, "0")}</i>`).join("")}</div><span></span></div>
+    ${rows.map((r) => `<div class="xh-row ${r.cur ? "on" : ""}" title="${r.today.map(([o, c]) => `${homeTime(o)}–${homeTime(c)}`).join(", ") || "closed today"} ${homeZone(now)}">
+      <div class="xh-nm"><span class="xh-dot"></span><div style="min-width:0"><div class="nm-main">${r.x.id}</div><div class="sub">${r.x.city}</div></div></div>
+      <div class="xh-track">${r.today.map(([o, c]) => `<b style="left:${pos(o)}%;width:${Math.max(0.6, pos(c) - pos(o))}%"></b>`).join("")}<u style="left:${nowPct}%"></u></div>
+      <div class="xh-st">${r.cur ? `<div class="up">Open</div><div class="sub">closes ${homeTime(r.cur[1])}</div>` : `<div class="faint">Closed</div><div class="sub">${r.next ? (r.when(r.next[0]).length > 5 ? r.when(r.next[0]) : `opens ${r.next && homeTime(r.next[0])}`) : ""}</div>`}</div>
+    </div>`).join("")}</div>`;
+}
+
 // ------------------------------------------------------------------ overview
 function overview(root, m) {
   const by = Object.fromEntries(m.assets.map((a) => [a.ticker, a]));
@@ -64,6 +131,7 @@ function overview(root, m) {
     .sort((a, b) => Math.abs(b.sigma_move) - Math.abs(a.sigma_move)).slice(0, 6);
   root.innerHTML = `
     ${m.world?.length ? `<div class="card">${head("Markets", { right: seg("wb-per", [["1d", "1D"], ["5d", "1W"], ["20d", "1M"], ["ytd", "YTD"]], state.per, true), info: "Major indices, commodities (front-month futures) and 2/10/30-year government bond yields. Changes for yields are in basis points (0.01 percentage points). An orange badge marks a move beyond 2× the asset's normal day. US 2Y and Bund yields are official end-of-day values and can lag by a day; their date is shown when older." })}<div class="wboard" id="wboard"></div></div>` : ""}
+    <div class="card mt">${head("Trading hours", { right: `<span class="meta" id="xh-now"></span>`, info: "Regular cash sessions of the main exchanges, in Berlin time, for today. The line marks now. Lunch breaks in Asia are shown as gaps. Public holidays are not included, so an exchange can show open on a holiday." })}<div id="xh"></div></div>
     <div class="stats mt">
       ${stat("S&P 500 normal day", pm(spy.sigma_day, 2), `${level(r.bench_rv_pct_1y)[1]} · month ${pm(spy.sigma_month, 1)}`, { meter: r.bench_rv_pct_1y, meterColor: volColor(r.bench_rv_pct_1y) })}
       ${r.vix != null ? stat("VIX", num(r.vix, 1), `implies ${pm(vixDay, 1)}/day${r.vix_term > 1 ? " · curve inverted" : ""}`, { meter: r.vix_pct_1y, meterColor: volColor(r.vix_pct_1y), klass: r.vix_term > 1 ? "down" : "" }) : ""}
@@ -92,6 +160,9 @@ function overview(root, m) {
         <div style="min-width:0"><div class="nm-main">${esc(shortName(s.ticker))}</div><div class="sym" style="font-size:10.5px;opacity:.7">${s.ticker}</div></div>
         <div><div class="v">${sgnPct(s[key], 2)}</div><div class="flow">${s.shift == null ? "" : `volume ${s.shift > 0 ? "+" : "−"}${Math.abs(s.shift * 100).toFixed(1)}pp`}</div></div></a>`).join("");
   };
+  drawHours();
+  clearInterval(hoursTimer);
+  hoursTimer = setInterval(() => (document.getElementById("xh") ? drawHours() : clearInterval(hoursTimer)), 30000);
   drawTiles();
   bindSeg("ov-win", (k) => { state.window = k; drawTiles(); });
   if (m.world?.length) {
@@ -144,7 +215,7 @@ function rotation(root, m) {
           <div class="r ${(s.tod_rvol ?? s.rvol) >= 1.5 ? "hot" : ""}">${num(s.tod_rvol ?? s.rvol, 1)}×</div></a>`).join("")}</div>
       </div>
     </div>
-    <div class="card mt">${head("Today vs S&P 500", { meta: intra ? `${intra.last_bar} ET` : "", info: "Each sector's return since yesterday's close minus the S&P 500's, for today's three leaders and three laggards. Refreshed hourly during US trading hours." })}<div id="rt-intra"></div></div>
+    <div class="card mt">${head("Today vs S&P 500", { meta: intra ? `${intra.home.last} ${intra.home.zone}` : "", info: "Each sector's return since yesterday's close minus the S&P 500's, for today's three leaders and three laggards. Refreshed hourly during US trading hours." })}<div id="rt-intra"></div></div>
     <div class="card mt">${head("Risk appetite", { meta: "5 days", info: "Long/short spreads. The bar shows how unusual the 5-day move is compared with the past year (centre = typical, ends = 3σ). Beyond 2σ is rare." })}
       <div class="rows">${m.spreads.map((s) => `<div class="row" style="grid-template-columns:minmax(0,1fr) 62px 60px">
         <div style="min-width:0"><div class="nm-main">${esc(s.name)}</div><div class="sub">${esc(leg(s.long))} vs ${esc(leg(s.short))}</div></div>
@@ -158,7 +229,7 @@ function rotation(root, m) {
   if (intra) {
     const pick = [...intra.leaders, ...intra.laggards];
     lineChart($("#rt-intra"), {
-      dates: intra.times, timeAxis: true, height: 240, zeroLine: true, endLabels: true, yFormat: (v) => sgnPct(v, 2),
+      dates: intra.home.times, timeAxis: true, timeSuffix: intra.home.zone, height: 240, zeroLine: true, endLabels: true, yFormat: (v) => sgnPct(v, 2),
       series: pick.map((t, i) => ({ name: shortName(t), values: intra.rel[t], color: cssVar(`--s${i + 1}`) })),
     });
   } else $("#rt-intra").innerHTML = `<div class="empty">No intraday bars in this build.</div>`;

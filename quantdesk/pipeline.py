@@ -20,9 +20,9 @@ import pandas as pd
 import yaml
 
 from . import market as mkt
-from . import metrics, world
+from . import metrics, research, world
 from .backtest import run_backtest
-from .data import load_intraday, load_ohlcv, load_prices
+from .data import load_intraday, load_intraday_store, load_ohlcv, load_prices
 from .strategies import REGISTRY
 
 log = logging.getLogger("quantdesk")
@@ -74,7 +74,17 @@ def git_sha() -> str | None:
 
 
 # ----------------------------------------------------------------------- building
-def build(config_path: str, out_dir: str, source: str, history_file: str | None) -> dict:
+def _meta(mod, params: dict) -> dict:
+    """Plain-language description, trigger parameters and literature for the app."""
+    summ = getattr(mod, "SUMMARY", "")
+    if isinstance(summ, dict):
+        summ = summ.get(params.get("mode"), "")
+    return {"summary": summ, "rules": mod.rules(params) if hasattr(mod, "rules") else [],
+            "references": getattr(mod, "REFERENCES", [])}
+
+
+def build(config_path: str, out_dir: str, source: str, history_file: str | None,
+          research_dir: str | None = None, run_research: bool = False) -> dict:
     cfg = yaml.safe_load(Path(config_path).read_text())
     bt = cfg["backtest"]
     strategies = [s for s in cfg["strategies"] if s.get("enabled", True)]
@@ -96,11 +106,30 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None)
     for s in strategies:
         mod = REGISTRY[s["family"]]
         log.info("running %s", s["id"])
-        res = mod.run(prices, s["params"])
-        bt_res = run_backtest(prices, res.weights, bt["cost_bps"])
-        r = bt_res.returns
+        intraday = getattr(mod, "INTRADAY", False)
+        if intraday:
+            p = s["params"]
+            bars = load_intraday_store(p["ticker"], p["market"], source=source,
+                                       save=history_file is not None)
+            if bars.empty:
+                log.warning("no intraday bars for %s; skipped", s["id"])
+                continue
+            res = mod.run_intraday(bars, p)
+            r = res.returns
+            if r is None or r.empty:
+                log.warning("no sessions for %s; skipped", s["id"])
+                continue
+            exposure = (r != 0).astype(float)
+            bt_res = None
+        else:
+            res = mod.run(prices, s["params"])
+            bt_res = run_backtest(prices, res.weights, bt["cost_bps"])
+            r = bt_res.returns
+            exposure = bt_res.weights.abs().sum(axis=1)
         b = bench_ret.reindex(r.index).fillna(0.0)
-        stats = metrics.summary(r, bt_res.weights, bt_res.turnover, b)
+        stats = (metrics.summary(r, bt_res.weights, bt_res.turnover, b) if bt_res is not None
+                 else {**metrics.summary(r, benchmark=b),
+                       "time_in_market": float((r != 0).mean())})
         bench_stats = metrics.summary(b)
         all_returns[s["id"]] = r
         idx = r.index
@@ -113,24 +142,45 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None)
         elif "series" in extras:
             extras["series"] = series_payload(extras["series"], idx)
 
-        held = bt_res.weights.iloc[-1]
-        positions = [{"ticker": t, "weight": float(w)}
-                     for t, w in held[held.abs() > 1e-6].sort_values().items()]
+        positions = []
+        if bt_res is not None:
+            held = bt_res.weights.iloc[-1]
+            positions = [{"ticker": t, "weight": float(w)}
+                         for t, w in held[held.abs() > 1e-6].sort_values().items()]
+
+        rs = None
+        if s.get("research") and research_dir:
+            rdir = Path(research_dir)
+            if run_research:
+                log.info("research grid for %s", s["id"])
+                fn = mod.run_intraday if intraday else mod.run
+                data = bars if intraday else prices
+                rs = research.run_research(s, fn, data, bt["cost_bps"], daily=not intraday)
+                if source != "synthetic":
+                    research.save_research(rdir, s["id"], rs, config_hash(s))
+            else:
+                rs = research.load_research(rdir, s["id"])
+            if rs is not None:
+                rs["current"] = {k: s["params"].get(k) for k in
+                                 research._expand({k: None for k in s["research"]["grid"]})}
+                rs["grid"] = s["research"]["grid"]
 
         detail = {
-            "id": s["id"], "name": s["name"], "family": s["family"],
+            "id": s["id"], "name": s["name"], "family": s["family"], **_meta(mod, s["params"]),
+            "intraday": intraday, "research": rs,
             "status": s.get("status", "research"),
             "added": str(s["added"]) if s.get("added") else None,
             "params": s["params"], "config_hash": config_hash(s),
             "generated_at": now, "git_sha": sha, "data_source": source,
-            "benchmark": bt["benchmark"], "cost_bps": bt["cost_bps"],
+            "benchmark": bt["benchmark"],
+            "cost_bps": s["params"].get("cost_bps", bt["cost_bps"]) if intraday else bt["cost_bps"],
             "metrics": stats, "benchmark_metrics": bench_stats,
             "series": series_payload({
-                "equity": bt_res.equity,
+                "equity": (1 + r).cumprod(),
                 "benchmark": (1 + b).cumprod(),
                 "drawdown": metrics.drawdown(r),
                 "rolling_sharpe": metrics.rolling_sharpe(r),
-                "gross_exposure": bt_res.weights.abs().sum(axis=1),
+                "gross_exposure": exposure,
             }, idx),
             "monthly": metrics.monthly_returns(r),
             "positions": positions,
@@ -138,17 +188,20 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None)
         }
         (out / "strategies" / f"{s['id']}.json").write_text(json.dumps(_clean(detail)))
 
-        weekly = bt_res.equity.resample("W-FRI").last()
+        weekly = (1 + r).cumprod().resample("W-FRI").last()
         summaries.append({
             "id": s["id"], "name": s["name"], "family": s["family"],
+            "summary": _meta(mod, s["params"])["summary"], "intraday": intraday,
             "status": s.get("status", "research"),
             "config_hash": config_hash(s), "metrics": stats,
             "spark": [round(float(v), 4) for v in weekly.iloc[-104:].values],
         })
 
-    rets = pd.DataFrame(all_returns).dropna(how="all").fillna(0.0)
-    corr = rets.corr().round(3)
-    combined = rets.mean(axis=1)  # equal-weight portfolio of all strategies
+    raw = pd.DataFrame(all_returns).sort_index().dropna(how="all")
+    corr = raw.corr(min_periods=20).round(3).fillna(0.0)
+    # equal weight across the strategies that exist on each day (intraday ones start later)
+    combined = raw.mean(axis=1, skipna=True).fillna(0.0)
+    rets = raw.fillna(0.0)
     manifest = {
         "generated_at": now, "git_sha": sha, "data_source": source,
         "synthetic": source == "synthetic",
@@ -262,6 +315,9 @@ def main():
                     help="refresh only the market overview (used by intraday runs)")
     ap.add_argument("--record-history", metavar="CSV", default=None,
                     help="append headline metrics to this CSV (used by the daily job)")
+    ap.add_argument("--research", action="store_true",
+                    help="re-run the parameter grids and append results to --research-dir")
+    ap.add_argument("--research-dir", default="history/research")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if args.source == "synthetic" and args.record_history:
@@ -276,7 +332,8 @@ def main():
                 raise
     if args.skip_strategies:
         return
-    m = build(args.config, args.out, args.source, args.record_history)
+    m = build(args.config, args.out, args.source, args.record_history,
+              research_dir=args.research_dir, run_research=args.research)
     for s in m["strategies"]:
         mt = s["metrics"]
         log.info("%-24s CAGR %6.1f%%  Sharpe %5.2f  MaxDD %6.1f%%", s["id"],
