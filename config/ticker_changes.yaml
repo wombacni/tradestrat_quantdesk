@@ -1,0 +1,93 @@
+# Ticker changes of S&P 500 members: old symbol -> symbol that Yahoo serves today.
+#
+# Why: the point-in-time membership file labels a company with the ticker it had when it left
+# the index (ANTM, BLL, FB, ...), while Yahoo serves the whole history of a continuing company
+# under its CURRENT ticker (ELV, BALL, META). `store.read_membership()` translates these
+# labels (see quantdesk/refdata.py, apply_ticker_changes) so that `members_on(date)` returns
+# tickers that exist in the data store. The raw file stays untouched (read_membership(raw=True)).
+#
+# Rules for an entry (quality over quantity):
+#  - Only the SAME company continuing under a new symbol: rename, re-ticker, holding-company
+#    reorganisation where the listing continues 1:1 (HollyFrontier -> HF Sinclair), or the
+#    legal survivor of a merger of equals (BB&T -> Truist, Harris -> L3Harris, UTC -> RTX).
+#  - NEVER an acquired company -> its acquirer (that would splice two stocks' returns).
+#  - `from` / `to` is the date range in which `old` denoted this company: `from` = first
+#    date the data supports (Yahoo serves the series from there), `to` = first day the new
+#    symbol is in use (exclusive). Membership intervals are cut at both ends; the part outside
+#    stays under the old label and is therefore unresolved.
+#  - `source` says how the date was checked. All dates were checked against company
+#    press releases / SEC filings / exchange or OCC notices on 13 Dec 2026 unless marked
+#    "inferred".
+#
+# `symbol_reuse`: the symbol belonged to a DIFFERENT company in this range than the one Yahoo
+# serves under it today. Membership rows of that ticker in the range are dropped from the
+# resolved membership (they cannot be priced), so one company's prices never fill another's slot.
+#
+# `unresolved`: members that were looked at and cannot be fixed with free data (documentation
+# only, not read by the code). Acquired / bankrupt / taken-private companies are not listed
+# one by one here: Yahoo has no history for them and they are not renames.
+
+changes:
+  - {old: ANTM, new: ELV,  from: 2002-07-25, to: 2022-06-28, note: "Anthem Inc renamed Elevance Health", source: "SEC 10-K FY2022 (trading as ELV from 2022-06-28)"}
+  - {old: BLL,  new: BALL, from: 1996-01-02, to: 2022-05-10, note: "Ball Corp ticker change", source: "Ball press release 2022-04-27"}
+  - {old: FB,   new: META, from: 2013-12-23, to: 2022-06-09, note: "Facebook renamed Meta Platforms", source: "Meta press release 2022-05-31"}
+  - {old: ABC,  new: COR,  from: 2001-08-30, to: 2023-08-30, note: "AmerisourceBergen renamed Cencora", source: "Cencora 8-K 2023-08-30"}
+  - {old: ADS,  new: BFH,  from: 2001-06-15, to: 2022-04-04, note: "Alliance Data Systems renamed Bread Financial; same CUSIP", source: "Bread Financial 10-K FY2022 (NYSE ticker changed 2022-04-04)"}
+  - {old: ARNC, new: HWM,  from: 2016-11-01, to: 2020-04-01, note: "Arconic Inc renamed Howmet Aerospace; new Arconic Corp took the symbol ARNC. Before 2016-11-01 the label ARNC means Alcoa Inc (symbol AA), not on Yahoo under HWM", source: "Howmet 8-K / BusinessWire 2020-04-01"}
+  - {old: BBT,  new: TFC,  from: 1997-12-04, to: 2019-12-09, note: "BB&T was the legal survivor of the merger with SunTrust and renamed Truist (SunTrust STI is NOT mapped)", source: "Truist 8-K 2019-12-06, press release 2019-12-09"}
+  - {old: FBHS, new: FBIN, from: 2011-09-16, to: 2022-12-15, note: "Fortune Brands Home & Security renamed Fortune Brands Innovations (MasterBrand cabinets spun off)", source: "FBIN investor notice, 8-K 2022-12-15"}
+  - {old: FI,   new: FISV, from: 2023-06-07, to: 2025-11-11, note: "Fiserv traded as FI on the NYSE in this range, otherwise FISV on Nasdaq", source: "Fiserv press releases 2023-06-07 and Nasdaq trader notice DTN2025-32"}
+  - {old: FLT,  new: CPAY, from: 2010-12-15, to: 2024-03-25, note: "FLEETCOR renamed Corpay", source: "Corpay 10-Q Q1 2024"}
+  - {old: GPS,  new: GAP,  from: 1996-01-02, to: 2024-08-22, note: "Gap Inc ticker change", source: "Gap Inc press release 2024-08-08"}
+  - {old: HFC,  new: DINO, from: 2011-07-01, to: 2022-03-15, note: "HollyFrontier holders received HF Sinclair (new parent) shares 1:1; listing continues", source: "BusinessWire 2022-03-13, MOEX notice"}
+  - {old: LB,   new: BBWI, from: 1996-01-02, to: 2021-08-03, note: "L Brands (Limited Brands) renamed Bath & Body Works; Victoria's Secret spun off (adjusted by Yahoo)", source: "L Brands press release 2021-07-09 / 8-K"}
+  - {old: WLTW, new: WTW,  from: 2016-01-05, to: 2022-01-10, note: "Willis Towers Watson ticker change", source: "WTW press release / 8-K 2022-01-07"}
+  - {old: PKI,  new: RVTY, from: 2000-01-01, to: 2023-05-16, note: "PerkinElmer renamed Revvity", source: "Revvity 10-K FY2023, press release 2023-05-09"}
+  - {old: RE,   new: EG,   from: 1996-01-02, to: 2023-07-10, note: "Everest Re Group renamed Everest Group", source: "Everest press release 2023-05-18"}
+  - {old: UTX,  new: RTX,  from: 1996-01-02, to: 2020-04-03, note: "United Technologies (legal survivor of the Raytheon merger) renamed Raytheon Technologies; Raytheon RTN is NOT mapped", source: "UTC/Raytheon completion 2020-04-03"}
+  - {old: SYMC, new: GEN,  from: 2000-01-01, to: 2019-11-05, note: "Symantec renamed NortonLifeLock (NLOK), later Gen Digital", source: "Gen Digital press release 2022-11-07; SYMC->NLOK date from the membership file (2019-11-05), inferred"}
+  - {old: NLOK, new: GEN,  from: 2019-11-05, to: 2022-11-08, note: "NortonLifeLock renamed Gen Digital", source: "Gen Digital press release 2022-11-07"}
+  - {old: CTL,  new: LUMN, from: 1999-03-25, to: 2020-09-18, note: "CenturyLink renamed Lumen Technologies", source: "CenturyLink 8-K 2020-09-14"}
+  - {old: HCP,  new: DOC,  from: 2000-01-01, to: 2019-11-05, note: "HCP Inc renamed Healthpeak (PEAK) in Nov 2019, took the symbol DOC from Physicians Realty after the March 2024 merger. Yahoo serves Healthpeak's history under DOC (price level checked)", source: "Healthpeak 10-Q Q1 2024; HCP->PEAK date from the membership file, inferred"}
+  - {old: PEAK, new: DOC,  from: 2019-11-05, to: 2024-03-04, note: "Healthpeak ticker PEAK -> DOC (Healthpeak, not Physicians Realty, is the continuing company)", source: "Healthpeak 10-Q Q1 2024"}
+  - {old: BHGE, new: BKR,  from: 2017-07-03, to: 2019-10-18, note: "Baker Hughes, a GE company (BHGE) became BKR in Oct 2019. The label BHGE before 2017-07-03 stands for the old Baker Hughes Inc (BHI) and is left unmapped", source: "membership file dates; Yahoo BKR series; date of the rename taken from the file, inferred"}
+  - {old: HRS,  new: LHX,  from: 1996-01-02, to: 2019-07-01, note: "Harris Corp (legal survivor of the L3 merger) renamed L3Harris; L3 (LLL) is NOT mapped", source: "L3Harris merger completed 2019-06-29, trading as LHX 2019-07-01 (press reports)"}
+  - {old: KORS, new: CPRI, from: 2011-12-15, to: 2019-01-02, note: "Michael Kors Holdings renamed Capri Holdings", source: "Capri press release 2018-12-31"}
+  - {old: TMK,  new: GL,   from: 1996-01-02, to: 2019-08-09, note: "Torchmark renamed Globe Life", source: "Globe Life news release Aug 2019"}
+  - {old: WYND, new: TNL,  from: 2006-07-19, to: 2021-02-17, note: "Wyndham Worldwide -> Wyndham Destinations (symbol WYND) -> Travel + Leisure Co (TNL); Wyndham Hotels (WH) spun off 2018 (adjusted by Yahoo)", source: "Travel + Leisure 10-K FY2020 / BusinessWire 2021-01-25"}
+  - {old: JEC,  new: J,    from: 1996-01-02, to: 2019-12-10, note: "Jacobs Engineering ticker JEC -> J (later renamed Jacobs Solutions)", source: "Jacobs press release 2019-11-24, OCC memo"}
+  - {old: IR,   new: TT,   from: 1996-01-02, to: 2020-03-02, note: "Ingersoll-Rand plc renamed Trane Technologies. After the Gardner Denver merger the symbol IR belongs to Ingersoll Rand Inc, a different company, so the old IR label is cut at the change", source: "Trane press release 2020 / 8-K 2020-02-29; first-trading date inferred from the membership file (TT from 2020-03-03)"}
+  - {old: BK,   new: BNY,  from: 1996-01-02, to: 2026-05-21, note: "Bank of New York Mellon ticker BK -> BNY", source: "BNY press release 2026-05-11, OCC memo"}
+  - {old: MMC,  new: MRSH, from: 1996-01-02, to: 2026-01-14, note: "Marsh McLennan ticker MMC -> MRSH", source: "Marsh McLennan press release 2025-12-29"}
+
+symbol_reuse:
+  - {ticker: TT, from: 2002-05-13, to: 2008-06-06, note: "American Standard / Trane Inc (acquired by Ingersoll-Rand in June 2008); today's Yahoo TT is Ingersoll-Rand / Trane Technologies", source: "inferred from the membership file (IR is a member in the same years)"}
+  # Later listings that reuse the symbol of a company that no longer exists (acquired / taken
+  # private on the dates given), so a series that runs to today cannot be that company. All
+  # inferred from the acquisition dates, not checked on Yahoo.
+  - {ticker: GENZ, from: 2001-12-14, to: 2011-04-04, note: "Genzyme (acquired by Sanofi, Apr 2011); the store's GENZ is a later, different listing", source: "inferred"}
+  - {ticker: KG,   from: 2000-10-03, to: 2010-12-20, note: "King Pharmaceuticals (acquired by Pfizer, early 2011); the store's KG is a different company", source: "inferred"}
+  - {ticker: SII,  from: 2006-10-02, to: 2010-08-27, note: "Smith International (acquired by Schlumberger, Aug 2010); the store's SII is a different company", source: "inferred"}
+  - {ticker: SUN,  from: 1996-01-02, to: 2012-10-05, note: "Sunoco Inc (acquired by Energy Transfer, Oct 2012); the store's SUN is Sunoco LP (IPO Sep 2012)", source: "inferred"}
+  - {ticker: GR,   from: 1996-01-02, to: 2012-07-27, note: "Goodrich (acquired by United Technologies, Jul 2012); the store's GR is a different company", source: "inferred"}
+  - {ticker: CPWR, from: 1999-01-04, to: 2012-01-03, note: "Compuware (taken private in Dec 2014); the store's CPWR runs to 2026, so it is a different company", source: "inferred"}
+
+unresolved:
+  # Looked at, would be a rename or continuation, but Yahoo no longer serves the target symbol
+  - {ticker: COG,   target: CTRA, reason: "Cabot O&G -> Coterra (2021-10-04); Coterra merged into Devon May 2026, Yahoo has no CTRA history"}
+  - {ticker: DISCA, target: WBD,  reason: "Discovery -> Warner Bros. Discovery (2022-04-11); Yahoo keeps one row for WBD (delisted 2026)"}
+  - {ticker: DISCK, target: WBD,  reason: "as DISCA, and a different share class"}
+  - {ticker: CDAY,  target: DAY,  reason: "Ceridian -> Dayforce (2024-02-01); taken private in 2026, Yahoo has no DAY history"}
+  - {ticker: VIAC,  target: PARA, reason: "ViacomCBS -> Paramount Global; Yahoo's PARA series starts 2021-02-12 only; CBS (to 2019) likewise"}
+  # Same label, wrong company before the mapped range
+  - {ticker: ARNC,  target: HWM,  reason: "before 2016-11-01 the label ARNC is Alcoa Inc (AA); Yahoo has no such series"}
+  - {ticker: BHGE,  target: BKR,  reason: "before 2017-07-03 the label stands for the old Baker Hughes Inc (BHI); mapping it would splice a different listing"}
+  # Not renames: acquired, merged away, bankrupt or taken private; Yahoo has no history. Largest
+  # post-2000 names: Wyeth, Merrill Lynch, Bear Stearns, Lehman, Washington Mutual, Wachovia,
+  # Time Warner, Monsanto, Aetna, Express Scripts, Celgene, Anadarko, EMC, Dell (old), Kraft
+  # Foods Group, Medco, Genzyme, Allergan, Raytheon, Xilinx, Activision, Twitter, SVB, First Republic,
+  # Signature, Discover, Hess, Marathon Oil, Pioneer, Juniper, Walgreens, Hologic, Kellanova, Coterra.
+  # Companies that were still live in 2026 but acquired / taken private since Yahoo's last row:
+  # Hanesbrands (Gildan, 2025-12-01), Sealed Air (CD&R, 2026-04-09), Organon (Sun Pharma, 2026-12-11),
+  # Coterra (Devon, 2026-05-07). Re-fetching the 449 failures on 13 Dec 2026 changed nothing:
+  # all 449 are genuinely not served (0 written).

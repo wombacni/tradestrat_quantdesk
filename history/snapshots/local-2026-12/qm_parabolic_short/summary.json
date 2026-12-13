@@ -1,0 +1,26 @@
+{
+ "id": "qm_parabolic_short",
+ "name": "Parabolic short",
+ "family": "qullamaggie",
+ "verdict": "inconclusive",
+ "verdict_text": "Positive in 2004-2023 but not after adjusting for the number of variants tried, and it lost in the held-out years 2024-2026. Borrow availability is not modelled.",
+ "metric": "sharpe",
+ "benchmark": null,
+ "point": 0.44009091206391115,
+ "lo": 0.06336988614764842,
+ "hi": 0.7049710887603997,
+ "double_cost": 0.29955535396890803,
+ "deflated_sharpe": 0.2419635663657176,
+ "n_trials": 29,
+ "period": [
+  "2004-01-02",
+  "2023-12-29"
+ ],
+ "source": "Local store, Yahoo daily bars",
+ "run_date": "2026-12-13T18:20:44Z",
+ "caveats": [
+  "No delisted stocks in the data: results for buying are an upper bound",
+  "Daily bars only: his intraday opening-range entries are approximated",
+  "Held-out years 2024-2026 were read once and are reported in the strategy notes"
+ ]
+}

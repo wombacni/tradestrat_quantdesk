@@ -1,0 +1,27 @@
+{
+ "id": "meanrev_index_etf",
+ "name": "Index ETFs, buy after a weak close",
+ "family": "meanrev_index",
+ "verdict": "inconclusive",
+ "verdict_text": "Passes six of seven tests fixed in advance, including beating random entries and an exposure-matched buy-and-hold, but its advantage over SPY is no longer significant when trading costs are doubled.",
+ "metric": "sharpe",
+ "benchmark": null,
+ "point": 0.78,
+ "lo": 0.469,
+ "hi": 1.075,
+ "double_cost": 0.587,
+ "deflated_sharpe": 0.952,
+ "n_trials": 12,
+ "period": [
+  "2008-01-01",
+  "2026-12-11"
+ ],
+ "source": "Local store, Yahoo daily bars; 1-minute bars for the 15:50 signal check",
+ "run_date": "2026-12-13",
+ "caveats": [
+  "Pre-specified rule (IBS < 0.2 on SPY, QQQ, IWM, DIA), not a walk-forward selection",
+  "Most of the advantage was earned in 2008-2016",
+  "Result depends on the real cost of trading at the close, which this data cannot measure",
+  "Early IWM high/low data is poor"
+ ]
+}

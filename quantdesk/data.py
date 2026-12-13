@@ -8,6 +8,8 @@ Providers
 - ``synthetic`` : reproducible fake prices for tests and offline development.
                   Everything built from it is flagged ``synthetic`` in the output and
                   the dashboard shows a banner, so it is never mistaken for real data.
+- ``local``     : the local Parquet store built by ``scripts/fetch_data.py``
+                  (``quantdesk.store``, root ``$QUANTDESK_STORE`` or ``data/store``).
 
 All prices are adjusted closes (splits and dividends), one column per ticker,
 indexed by trading date.
@@ -104,13 +106,18 @@ def load_prices(tickers: Iterable[str], start: str, source: str = "yahoo",
                 use_cache: bool = True) -> pd.DataFrame:
     """Return adjusted closes for ``tickers`` from ``start``.
 
-    ``source`` is ``yahoo`` (with Stooq fallback per missing ticker) or ``synthetic``.
-    Downloaded data is cached in ``data/cache/prices.csv``; the cache is merged with
-    fresh downloads so a partial outage does not wipe history.
+    ``source`` is ``yahoo`` (with Stooq fallback per missing ticker), ``synthetic`` or
+    ``local`` (the Parquet store). Downloaded data is cached in ``data/cache/prices.csv``; the
+    cache is merged with fresh downloads so a partial outage does not wipe history.
     """
     tickers = sorted(set(tickers))
     if source == "synthetic":
         return synthetic_prices(tickers, start)
+    if source == "local":
+        close = _local_daily(tickers, start, ("close",))["close"]
+        if close.empty:
+            raise RuntimeError("No price data in the local store; run scripts/fetch_data.py.")
+        return close[[t for t in tickers if t in close.columns]]
 
     cache_file = CACHE_DIR / "prices.csv"
     cached = pd.DataFrame()
@@ -165,6 +172,11 @@ def load_ohlcv(tickers: Iterable[str], start: str,
                source: str = "yahoo") -> dict[str, pd.DataFrame]:
     """Daily adjusted close and volume, as ``{"close": df, "volume": df}``."""
     tickers = sorted(set(tickers))
+    if source == "local":
+        d = _local_daily(tickers, start, ("close", "volume"))
+        if d["close"].empty:
+            raise RuntimeError("none of the requested tickers is in the local store")
+        return d
     if source == "synthetic":
         close = synthetic_prices(tickers, start)
         rng = np.random.default_rng(11)
@@ -197,6 +209,8 @@ def load_intraday(tickers: Iterable[str], interval: str = "5m", period: str = "3
     only used for the market overview, never for backtests.
     """
     tickers = sorted(set(tickers))
+    if source == "local":
+        return _local_intraday_panel(tickers, interval, period)
     if source == "synthetic":
         days = pd.bdate_range(end=pd.Timestamp.today().normalize(), periods=20)
         idx = pd.DatetimeIndex([d + pd.Timedelta(hours=9, minutes=30) + pd.Timedelta(minutes=5 * k)
@@ -280,6 +294,10 @@ def load_intraday_store(ticker: str, market: str, source: str = "yahoo",
     """
     if source == "synthetic":
         return synthetic_intraday_ohlc(ticker, market)
+    if source == "local":
+        from . import store
+
+        return store.read_intraday(ticker, interval="5min", market=market)
     f = INTRADAY_DIR / f"{ticker.replace('^', '_').replace('=', '_')}.csv.gz"
     old = pd.read_csv(f, index_col=0, parse_dates=True) if f.exists() else pd.DataFrame()
     try:
@@ -295,3 +313,86 @@ def load_intraday_store(ticker: str, market: str, source: str = "yahoo",
         f.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(f, float_format="%.4f", compression="gzip")
     return df
+
+
+# ------------------------------------------------------------------- local store & panels
+PANEL_FIELDS = ("open", "high", "low", "close", "volume", "close_raw")
+
+
+def _local_daily(tickers: list[str], start: str, fields) -> dict[str, pd.DataFrame]:
+    from . import store
+
+    out = store.read_daily(tickers, start=start, fields=fields)
+    return {f: df.sort_index() for f, df in out.items()}
+
+
+def _local_intraday_panel(tickers: list[str], interval: str, period: str
+                          ) -> dict[str, pd.DataFrame]:
+    """Close/volume of intraday bars from the store, last ``period`` (e.g. ``30d``)."""
+    from . import store
+
+    step = interval.replace("m", "min") if interval.endswith("m") else interval
+    have = set(store.list_intraday())
+    close, volume = {}, {}
+    for t in tickers:
+        if t not in have:
+            continue
+        bars = store.read_intraday(t, interval=step)
+        if bars.empty:
+            continue
+        days = bars.index.normalize().unique()
+        n = int(period.rstrip("d")) if period.endswith("d") else len(days)
+        bars = bars[bars.index.normalize() >= days[-min(n, len(days))]]
+        close[t], volume[t] = bars["close"], bars["volume"]
+    if not close:
+        raise RuntimeError("no intraday bars for these tickers in the local store")
+    return {"close": pd.DataFrame(close).sort_index(), "volume": pd.DataFrame(volume).sort_index()}
+
+
+def synthetic_panel(tickers: Iterable[str], start: str, seed: int = 13
+                    ) -> dict[str, pd.DataFrame]:
+    """Plausible daily OHLCV + close_raw built around ``synthetic_prices`` (offline/CI)."""
+    tickers = list(dict.fromkeys(tickers))
+    close = synthetic_prices(tickers, start)
+    rng = np.random.default_rng(seed)
+    shape = close.shape
+    prev = close.shift().bfill()
+    open_ = prev * np.exp(rng.normal(0, 0.004, shape))
+    hi = np.maximum(open_, close) * (1 + np.abs(rng.normal(0, 0.006, shape)))
+    lo = np.minimum(open_, close) * (1 - np.abs(rng.normal(0, 0.006, shape)))
+    rets = close.pct_change().abs().fillna(0)
+    vol = rng.uniform(1e6, 3e7, len(tickers)) * np.exp(rng.normal(0, 0.3, shape)) \
+        * (1 + 30 * rets.values)
+    # unadjusted close sits above the adjusted one in the past (about 1.5 % dividends a year)
+    years_left = np.arange(len(close))[::-1][:, None] / 252
+    raw = close * np.exp(0.015 * years_left)
+    frames = {"open": open_, "high": hi, "low": lo, "close": close,
+              "volume": pd.DataFrame(vol, index=close.index, columns=tickers),
+              "close_raw": raw}
+    for t in tickers:
+        if t.startswith("^"):
+            frames["volume"][t] = np.nan
+    return {k: pd.DataFrame(v, index=close.index, columns=tickers) for k, v in frames.items()}
+
+
+def load_panel(tickers: Iterable[str], start: str, source: str = "yahoo"
+               ) -> dict[str, pd.DataFrame]:
+    """Daily OHLCV panel ``{"open","high","low","close","volume","close_raw": wide frame}``.
+
+    open/high/low/close are split- and dividend-adjusted, volume split-adjusted, close_raw is
+    the unadjusted close (for price and dollar-volume filters).
+    """
+    tickers = sorted(set(tickers))
+    if source == "synthetic":
+        return synthetic_panel(tickers, start)
+    if source == "local":
+        return _local_daily(tickers, start, PANEL_FIELDS)
+    from .providers.yahoo import YahooProvider
+
+    cols: dict[str, dict[str, pd.Series]] = {f: {} for f in PANEL_FIELDS}
+    for t, df in YahooProvider().daily(tickers, start):
+        for f in PANEL_FIELDS:
+            cols[f][t] = df[f]
+    if not cols["close"]:
+        raise RuntimeError("panel download returned no data")
+    return {f: pd.DataFrame(v).sort_index() for f, v in cols.items()}

@@ -1,0 +1,26 @@
+{
+ "id": "qm_breakout",
+ "name": "Breakout",
+ "family": "qullamaggie",
+ "verdict": "loses",
+ "verdict_text": "Loses even before trading costs; the whole plausible range is below zero. Because the data lacks delisted stocks, which flatters a strategy that buys, this negative result can be trusted.",
+ "metric": "sharpe",
+ "benchmark": null,
+ "point": -0.41370741789945004,
+ "lo": -0.8672420487711854,
+ "hi": -0.011410791975441988,
+ "double_cost": -0.44542619747016743,
+ "deflated_sharpe": 0.00010492976752130955,
+ "n_trials": 113,
+ "period": [
+  "2004-01-02",
+  "2023-12-29"
+ ],
+ "source": "Local store, Yahoo daily bars",
+ "run_date": "2026-12-13T18:18:34Z",
+ "caveats": [
+  "No delisted stocks in the data: results for buying are an upper bound",
+  "Daily bars only: his intraday opening-range entries are approximated",
+  "Held-out years 2024-2026 were read once and are reported in the strategy notes"
+ ]
+}

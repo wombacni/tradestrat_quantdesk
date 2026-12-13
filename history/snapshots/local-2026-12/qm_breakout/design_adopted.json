@@ -1,0 +1,34 @@
+{
+ "Q1_universe": {
+  "pick": "base",
+  "over": {}
+ },
+ "Q2_momentum": {
+  "pick": "base",
+  "over": {}
+ },
+ "Q3_base": {
+  "pick": "base",
+  "over": {}
+ },
+ "Q4_exits": {
+  "pick": "base",
+  "over": {}
+ },
+ "Q5_stop": {
+  "pick": "base",
+  "over": {}
+ },
+ "Q6_market": {
+  "pick": "base",
+  "over": {}
+ },
+ "Q7_portfolio": {
+  "pick": "base",
+  "over": {}
+ },
+ "Q8_setups": {
+  "pick": "base",
+  "over": {}
+ }
+}

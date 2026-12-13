@@ -47,8 +47,8 @@ def test_metrics_basic():
     assert set(["cagr", "vol", "sortino", "calmar"]) <= set(m)
 
 
-PULLBACK = {"universe": ["A", "B", "C", "D"], "lookback": 120, "min_return": 0.05, "retrace": 0.2,
-            "max_retrace": 1.0, "fast": 10, "slow": 30, "max_positions": 2}
+PULLBACK = {"universe": ["A", "B", "C", "D"], "top_pct": 0.5, "trend_filter": "none",
+            "trigger": "breakout", "slots": 2, "min_history": 200}
 
 
 @pytest.mark.parametrize("family,params", [
@@ -78,31 +78,15 @@ def test_pullback_trades_and_no_lookahead(prices):
     pd.testing.assert_frame_equal(base.weights.loc[before], alt.loc[before])
 
 
-def test_pullback_exits_below_correction_low():
-    idx = pd.bdate_range("2020-01-01", periods=400)
-    up = np.linspace(100, 160, 200)                    # +60 % trend
-    down = np.linspace(160, 130, 60)                   # 50 % retrace
-    rec = np.linspace(130, 150, 80)                    # recovery: fast MA crosses up
-    crash = np.linspace(150, 120, 60)                  # breaks the low at 130
-    px = pd.DataFrame({"X": np.r_[up, down, rec, crash]}, index=idx)
-    p = {**PULLBACK, "universe": ["X"], "lookback": 300, "min_return": 0.3, "retrace": 0.33,
-         "fast": 10, "slow": 30, "max_positions": 1}
-    w = REGISTRY["trend_pullback"].run(px, p).weights["X"]
-    assert w.max() == 1.0
-    first_in = w[w > 0].index[0]
-    assert px.loc[first_in, "X"] > 130                 # entered after the low
-    exit_day = w[(w.shift(1) > 0) & (w == 0)].index[0]
-    assert px.loc[exit_day, "X"] < 130                 # left on the close below the low
+# constructed-path tests of the pullback rules: tests/test_pullback.py
 
 
 def test_opening_strategies_on_synthetic_bars():
     from quantdesk.data import synthetic_intraday_ohlc
     bars = synthetic_intraday_ohlc("SPY", "US", days=60)
     mod = REGISTRY["opening"]
-    for params in ({"market": "US", "ticker": "SPY", "mode": "intraday_momentum",
-                    "first_minutes": 30, "last_minutes": 30, "min_move": 0.0, "cost_bps": 1},
-                   {"market": "US", "ticker": "SPY", "mode": "orb", "or_minutes": 5,
-                    "stop_atr": 0.1, "target_r": None, "cost_bps": 1}):
+    for params in ({"market": "US", "ticker": "SPY", "mode": "orb", "or_minutes": 5,
+                    "stop_atr": 0.1, "target_r": None, "cost_bps": 1},):
         out = mod.run_intraday(bars, params)
         assert len(out.returns) >= 55 and out.returns.abs().max() < 0.1
         assert out.extras["stats"]["trades"] > 0
@@ -110,19 +94,18 @@ def test_opening_strategies_on_synthetic_bars():
 
 
 def test_opening_bias_uses_only_first_minutes():
-    # changing the last hour must not change the trade direction
+    # changing the last hour must not change the opening range or its bias
     from quantdesk.data import synthetic_intraday_ohlc
     bars = synthetic_intraday_ohlc("SPY", "US", days=30)
-    p = {"market": "US", "ticker": "SPY", "mode": "intraday_momentum", "first_minutes": 30,
-         "last_minutes": 30, "min_move": 0.0, "cost_bps": 0}
+    p = {"market": "US", "ticker": "SPY", "mode": "orb", "or_minutes": 5, "stop_atr": 0.1,
+         "target_r": None, "cost_bps": 0}
     a = REGISTRY["opening"].run_intraday(bars, p).extras["sessions"]
     b2 = bars.copy()
     last_day = b2.index.normalize().max()
     late = (b2.index.normalize() == last_day) & (b2.index.time >= pd.Timestamp("15:55").time())
     b2.loc[late, ["open", "high", "low", "close"]] *= 1.03
     b = REGISTRY["opening"].run_intraday(b2, p).extras["sessions"]
-    assert a[0]["date"] == b[0]["date"] and a[0]["side"] == b[0]["side"]
-    assert a[0]["ret"] != b[0]["ret"]
+    assert a[0]["date"] == b[0]["date"] and a[0]["first"] == b[0]["first"]
 
 
 def test_deflated_sharpe_penalises_many_trials():
@@ -147,3 +130,54 @@ def test_month_end_skips_unfinished_month():
     idx = pd.bdate_range("2024-01-01", "2024-03-13")
     ends = month_end_dates(idx)
     assert list(ends.strftime("%Y-%m-%d")) == ["2024-01-31", "2024-02-29"]
+
+
+def test_count_openings_weights_fallback():
+    from quantdesk.strategies.base import count_openings
+    idx = pd.bdate_range("2024-01-01", periods=9)
+    w = pd.DataFrame({"A": [0, 0.1, 0.2, 0.3, 0, 0, -0.1, -0.2, 0.0],
+                      "B": 0.0}, index=idx)
+    # A: entry, resize, resize, exit, short entry, resize, exit -> 2 openings
+    assert count_openings(w) == 2
+    flip = pd.DataFrame({"A": [0.1, 0.1, -0.1, -0.1]}, index=idx[:4])
+    assert count_openings(flip) == 2  # opening on day one, then a sign flip
+    assert count_openings(pd.DataFrame()) == 0
+
+
+def test_pairs_like_daily_drift_is_one_trade():
+    from quantdesk import research
+    from quantdesk.strategies.base import StrategyOutput
+    idx = pd.bdate_range("2024-01-01", periods=30)
+    wa = pd.Series(0.0, index=idx)
+    wa.iloc[5:20] = 0.3 + 0.01 * np.arange(15)   # hedge ratio drifts every day while open
+    w = pd.DataFrame({"A": wa, "B": -wa * 0.8})
+    px = pd.DataFrame(100.0, index=idx, columns=["A", "B"])
+    out = StrategyOutput(weights=w)
+    assert int((w.diff().abs().sum(axis=1) > 1e-9).sum()) > 10  # the old, misleading count
+    s = {"params": {}, "research": {"split": "2024-01-20", "grid": {"x": [1]}}}
+    res = research.run_research(s, lambda p, q: out, px, 5)
+    assert res["trials"][0]["trades"] == 2  # one per leg: the weights fallback counts per asset
+
+
+def test_research_uses_strategy_reported_trades():
+    from quantdesk import research
+    from quantdesk.strategies.base import StrategyOutput
+    idx = pd.bdate_range("2024-01-01", periods=30)
+    w = pd.DataFrame({"A": 0.1, "B": -0.1}, index=idx)
+    px = pd.DataFrame(100.0, index=idx, columns=["A", "B"])
+    s = {"params": {}, "research": {"split": "2024-01-20", "grid": {"x": [1]}}}
+    res = research.run_research(
+        s, lambda p, q: StrategyOutput(weights=w, extras={"n_trades": 7}), px, 5)
+    assert res["trials"][0]["trades"] == 7
+
+
+def test_strategies_report_n_trades(prices):
+    pp = {"pairs": [["A", "B"]], "hedge_lookback": 60, "z_lookback": 30, "entry_z": 1.5,
+          "exit_z": 0.5, "stop_z": 4, "coint_lookback": 120, "coint_pvalue": 1.0,
+          "min_half_life": 0, "max_half_life": 1e9, "max_hold_days": 30}
+    out = REGISTRY["pairs"].run(prices, pp)
+    # one entry into a spread (two legs) is one trade, however much the weights drift
+    assert out.extras["n_trades"] == out.extras["pairs"][0]["trades"] > 0
+    assert out.extras["n_trades"] < int((out.weights.diff().abs().sum(axis=1) > 1e-9).sum())
+    pb = REGISTRY["trend_pullback"].run(prices, PULLBACK)
+    assert pb.extras["n_trades"] == pb.extras["stats"]["trades"]

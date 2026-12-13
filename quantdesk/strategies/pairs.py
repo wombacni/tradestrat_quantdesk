@@ -158,7 +158,9 @@ def run(prices: pd.DataFrame, params: dict) -> StrategyOutput:
 
     return StrategyOutput(
         weights=weights,
+        # one entry into a spread (both legs) is one trade
         extras={"kind": "pairs", "pairs": pair_info,
+                "n_trades": int(sum(p["trades"] for p in pair_info)),
                 "bands": {"entry": params["entry_z"], "exit": params["exit_z"],
                           "stop": params.get("stop_z")}},
     )

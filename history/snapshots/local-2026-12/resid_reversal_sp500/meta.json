@@ -1,0 +1,381 @@
+{
+ "strategy_id": "resid_reversal_sp500",
+ "family": "residual_reversal",
+ "run_at": "2026-12-13T18:06:09.485694+00:00",
+ "git_sha": "0770f77",
+ "data_source": "local store: Yahoo daily (adjusted open/close, close_raw, volume), point-in-time S&P 500 membership, ^VIX",
+ "date_range": [
+  "2000-01-03",
+  "2026-12-11"
+ ],
+ "evaluation_window": [
+  "2012-01-01",
+  "2026-12-31"
+ ],
+ "warm_up": [
+  "2010-01-01",
+  "2011-12-31"
+ ],
+ "pre_2010": "reported, survivorship-biased",
+ "universe": "point-in-time S&P 500 members with prices in the store, raw close > $5, 60-day median dollar volume (adjusted close x volume) > $20M",
+ "universe_info": {
+  "n_member_tickers_in_store": 768,
+  "coverage_by_year": [
+   {
+    "year": 2000,
+    "members": 488,
+    "with_price": 304,
+    "eligible_mid_year": 110
+   },
+   {
+    "year": 2001,
+    "members": 491,
+    "with_price": 315,
+    "eligible_mid_year": 150
+   },
+   {
+    "year": 2002,
+    "members": 489,
+    "with_price": 315,
+    "eligible_mid_year": 158
+   },
+   {
+    "year": 2003,
+    "members": 488,
+    "with_price": 324,
+    "eligible_mid_year": 182
+   },
+   {
+    "year": 2004,
+    "members": 489,
+    "with_price": 324,
+    "eligible_mid_year": 192
+   },
+   {
+    "year": 2005,
+    "members": 490,
+    "with_price": 325,
+    "eligible_mid_year": 217
+   },
+   {
+    "year": 2006,
+    "members": 491,
+    "with_price": 335,
+    "eligible_mid_year": 242
+   },
+   {
+    "year": 2007,
+    "members": 490,
+    "with_price": 339,
+    "eligible_mid_year": 278
+   },
+   {
+    "year": 2008,
+    "members": 491,
+    "with_price": 350,
+    "eligible_mid_year": 287
+   },
+   {
+    "year": 2009,
+    "members": 493,
+    "with_price": 361,
+    "eligible_mid_year": 295
+   },
+   {
+    "year": 2010,
+    "members": 493,
+    "with_price": 368,
+    "eligible_mid_year": 326
+   },
+   {
+    "year": 2011,
+    "members": 494,
+    "with_price": 376,
+    "eligible_mid_year": 331
+   },
+   {
+    "year": 2012,
+    "members": 495,
+    "with_price": 386,
+    "eligible_mid_year": 348
+   },
+   {
+    "year": 2013,
+    "members": 497,
+    "with_price": 395,
+    "eligible_mid_year": 357
+   },
+   {
+    "year": 2014,
+    "members": 498,
+    "with_price": 401,
+    "eligible_mid_year": 373
+   },
+   {
+    "year": 2015,
+    "members": 500,
+    "with_price": 410,
+    "eligible_mid_year": 380
+   },
+   {
+    "year": 2016,
+    "members": 504,
+    "with_price": 429,
+    "eligible_mid_year": 405
+   },
+   {
+    "year": 2017,
+    "members": 505,
+    "with_price": 442,
+    "eligible_mid_year": 420
+   },
+   {
+    "year": 2018,
+    "members": 505,
+    "with_price": 447,
+    "eligible_mid_year": 431
+   },
+   {
+    "year": 2019,
+    "members": 505,
+    "with_price": 457,
+    "eligible_mid_year": 442
+   },
+   {
+    "year": 2020,
+    "members": 505,
+    "with_price": 467,
+    "eligible_mid_year": 455
+   },
+   {
+    "year": 2021,
+    "members": 505,
+    "with_price": 473,
+    "eligible_mid_year": 462
+   },
+   {
+    "year": 2022,
+    "members": 503,
+    "with_price": 480,
+    "eligible_mid_year": 467
+   },
+   {
+    "year": 2023,
+    "members": 503,
+    "with_price": 488,
+    "eligible_mid_year": 476
+   },
+   {
+    "year": 2024,
+    "members": 503,
+    "with_price": 491,
+    "eligible_mid_year": 480
+   },
+   {
+    "year": 2025,
+    "members": 503,
+    "with_price": 495,
+    "eligible_mid_year": 485
+   },
+   {
+    "year": 2026,
+    "members": 503,
+    "with_price": 503,
+    "eligible_mid_year": 494
+   }
+  ]
+ },
+ "costs_bps_per_side": [
+  5.0,
+  10.0
+ ],
+ "borrow_bps_year_on_shorts": 50.0,
+ "params": {
+  "universe": [
+   "AAPL",
+   "MSFT",
+   "NVDA",
+   "AMZN",
+   "GOOGL",
+   "META",
+   "TSLA",
+   "AVGO",
+   "JPM",
+   "V",
+   "MA",
+   "UNH",
+   "XOM",
+   "LLY",
+   "JNJ",
+   "PG",
+   "HD",
+   "COST",
+   "MRK",
+   "ABBV",
+   "CVX",
+   "PEP",
+   "KO",
+   "WMT",
+   "BAC",
+   "ORCL",
+   "CRM",
+   "ADBE",
+   "AMD",
+   "NFLX",
+   "TMO",
+   "ACN",
+   "MCD",
+   "CSCO",
+   "ABT",
+   "LIN",
+   "DHR",
+   "TXN",
+   "NKE",
+   "PM",
+   "INTU",
+   "QCOM",
+   "AMGN",
+   "IBM",
+   "CAT",
+   "GE",
+   "HON",
+   "UNP",
+   "LOW",
+   "SBUX",
+   "GS",
+   "MS",
+   "BLK",
+   "AMAT",
+   "ISRG",
+   "NOW",
+   "BKNG",
+   "LRCX",
+   "MU",
+   "DE"
+  ],
+  "universe_label": "US large caps (today's list; research uses point-in-time S&P 500)",
+  "variant": "b1",
+  "market": "SPY",
+  "sector_etfs": [
+   "XLB",
+   "XLC",
+   "XLE",
+   "XLF",
+   "XLI",
+   "XLK",
+   "XLP",
+   "XLRE",
+   "XLU",
+   "XLV",
+   "XLY"
+  ],
+  "beta_window": 60,
+  "sector_window": 252,
+  "signal_days": 5,
+  "gap_screen": true,
+  "gap_sigma": 3.0,
+  "gap_lookback": 5,
+  "decile": 0.1,
+  "keep_quantile": 0.2,
+  "tranches": 5,
+  "gross_per_side": 0.5,
+  "min_names": 20,
+  "skip": 0,
+  "vix": "^VIX",
+  "vix_window": 252,
+  "vix_cap": 2.0,
+  "min_price": 5,
+  "min_dollar_volume": 20000000.0
+ },
+ "runs": {
+  "B1": [
+   "b1",
+   true,
+   0
+  ],
+  "B2": [
+   "b2",
+   true,
+   0
+  ],
+  "B3": [
+   "b3",
+   true,
+   0
+  ],
+  "B4": [
+   "b4",
+   true,
+   0
+  ],
+  "B1-nogap": [
+   "b1",
+   false,
+   0
+  ],
+  "B2-nogap": [
+   "b2",
+   false,
+   0
+  ],
+  "B3-nogap": [
+   "b3",
+   false,
+   0
+  ],
+  "B4-nogap": [
+   "b4",
+   false,
+   0
+  ],
+  "B1-skip": [
+   "b1",
+   true,
+   1
+  ],
+  "B4-skip": [
+   "b4",
+   true,
+   1
+  ]
+ },
+ "criteria": {
+  "window": [
+   "2012-01-01",
+   "2026-12-31"
+  ],
+  "returns": "net of 5 bp per side and 50 bp a year borrow on shorts, no cash yield (dollar-neutral book)",
+  "sharpe_5bp_min": 0.5,
+  "sharpe_10bp_gt": 0.0,
+  "boot_lo_gt": 0.0,
+  "dsr_min": 0.95,
+  "sharpe_ex2020_min": 0.3,
+  "b1_minus_b4": "paired block-bootstrap 95% interval of Sharpe(B1) - Sharpe(B4) above zero",
+  "skip_ratio_min": 0.7,
+  "pass_rule": "B passes if B1 meets every criterion (B2/B3 reported; B4 is the baseline)",
+  "fixed_on": "2026-12-13, before any result was computed"
+ },
+ "outcome": "FAIL",
+ "criteria_outcome": {
+  "sharpe_5bp_ge_0.5": false,
+  "sharpe_10bp_gt_0": false,
+  "bootstrap_lo_gt_0": false,
+  "deflated_sharpe_ge_0.95": false,
+  "sharpe_ex_2020_ge_0.3": false,
+  "b1_beats_b4_ci_excludes_0": false,
+  "skip_ge_70pct": false
+ },
+ "store_state": {
+  "n_daily_files": 6149,
+  "membership_sha256": "8e189cf5071b7a37",
+  "ticker_changes_sha256": "239d31ad7b32f946",
+  "manifest_updated_at": "2026-12-13T17:45:27Z"
+ },
+ "known_biases": [
+  "Survivorship: no delisted stocks. Share of point-in-time S&P 500 members with prices about 53% in 2001-07, 62% in 2008-09, 74% in 2010-19, 93% in 2020-26. Losers that collapsed are missing, and the long side would have bought them: results before 2010 are flagged.",
+  "The gap screen is a crude stand-in for an earnings calendar, not an earnings filter.",
+  "Ticker reuse and renames in the membership file; the data layer is being repaired.",
+  "Short positions assumed always borrowable at 50 bp a year (research only), no hard-to-borrow names, no recalls. Fills at the signal-day close, no market impact."
+ ],
+ "series_columns": "daily net returns at 5/10 bp and gross exposure held"
+}

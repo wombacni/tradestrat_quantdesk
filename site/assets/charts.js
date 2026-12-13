@@ -1,5 +1,5 @@
 // Dependency-free SVG charts: line/area with crosshair tooltip, sparkline.
-// Thin 2px lines, recessive grid, one y-axis, hover layer by default.
+// Thin lines, recessive grid, one y-axis; the crosshair works by mouse and by touch (vertical scroll still works).
 
 const NS = "http://www.w3.org/2000/svg";
 const el = (tag, attrs = {}, parent) => {
@@ -82,7 +82,7 @@ export function lineChart(container, opts) {
 
   const fmt = opts.yFormat || ((v) => v.toFixed(2));
   const baseH = opts.height || 260;
-  const M = { t: 10, r: opts.endLabels ? 56 : 10, b: 22, l: 44 };
+  const M = { t: 10, r: opts.endLabels ? 56 : 10, b: 22, l: 52 };
   let H = baseH;
 
   function draw() {
@@ -189,7 +189,7 @@ export function lineChart(container, opts) {
 
     // hover layer
     const cross = el("line", { y1: M.t, y2: H - M.b, class: "crosshair", visibility: "hidden" }, svg);
-    const dots = series.map((s) => el("circle", { r: 4, fill: s.color, stroke: cssVar("--surface"), "stroke-width": 2, visibility: "hidden" }, svg));
+    const dots = series.map((s) => el("circle", { r: 4, fill: s.color, stroke: cssVar("--pane"), "stroke-width": 2, visibility: "hidden" }, svg));
     const hit = el("rect", { x: M.l, y: 0, width: W - M.l - M.r, height: H, fill: "transparent" }, svg);
     const hide = () => { cross.setAttribute("visibility", "hidden"); dots.forEach((d) => d.setAttribute("visibility", "hidden")); tip.style.opacity = 0; };
     hit.addEventListener("pointerleave", hide);
@@ -213,7 +213,8 @@ export function lineChart(container, opts) {
       tip.style.opacity = 1;
       const tx = (x(i) / W) * rect.width;
       const tw = tip.offsetWidth;
-      tip.style.left = `${tx + 14 + tw > rect.width ? tx - tw - 14 : tx + 14}px`;
+      const left = tx + 14 + tw > rect.width ? tx - tw - 14 : tx + 14;
+      tip.style.left = `${Math.max(0, Math.min(left, rect.width - tw))}px`;
       tip.style.top = `${(svg.offsetTop || 0) + 4}px`;
     };
     hit.addEventListener("pointermove", onMove);
@@ -304,7 +305,7 @@ export function rotationChart(container, opts) {
       const t = p.ticker || p.label;
       el("polyline", { points: pts.map(([a, b]) => `${x(a).toFixed(1)},${y(b).toFixed(1)}`).join(" "), fill: "none", stroke: p.color, "stroke-width": 1.25, "stroke-opacity": 0.3, "stroke-linejoin": "round", "data-t": t, class: "rt-tail" }, tails);
       pts.slice(0, -1).forEach(([a, b], i) => el("circle", { cx: x(a), cy: y(b), r: 1.5, fill: p.color, "fill-opacity": 0.12 + 0.05 * i, "data-t": t, class: "rt-dot" }, tails));
-      el("circle", { cx, cy, r: 5, fill: p.color, stroke: cssVar("--surface"), "stroke-width": 2, "data-t": t, class: "rt-head" }, heads);
+      el("circle", { cx, cy, r: 5, fill: p.color, stroke: cssVar("--pane"), "stroke-width": 2, "data-t": t, class: "rt-head" }, heads);
       bindTip(el("circle", { cx, cy, r: 16, fill: "transparent", "data-t": t }, heads), p); // finger-sized hit area
     }
     for (const { p, cx, cy } of order) {
@@ -323,7 +324,7 @@ export function rotationChart(container, opts) {
       if (!best) continue; // tooltip still names it
       placed.push(best.b);
       if (best.far) el("line", { x1: cx, y1: cy, x2: (best.b.x0 + best.b.x1) / 2, y2: best.ly, stroke: p.color, "stroke-opacity": 0.5, "stroke-width": 1, "data-t": p.ticker || p.label }, labels);
-      const lbl = el("text", { x: best.lx, y: best.ly + fs * 0.36, "text-anchor": best.anchor, class: "end-label", "data-t": p.ticker || p.label, style: `font-weight:600;font-size:${fs}px;paint-order:stroke;stroke:${cssVar("--surface")};stroke-width:3px` }, labels);
+      const lbl = el("text", { x: best.lx, y: best.ly + fs * 0.36, "text-anchor": best.anchor, class: "end-label", "data-t": p.ticker || p.label, style: `font-weight:600;font-size:${fs}px;paint-order:stroke;stroke:${cssVar("--pane")};stroke-width:3px` }, labels);
       lbl.textContent = p.label;
       bindTip(lbl, p);
     }
@@ -334,7 +335,8 @@ export function rotationChart(container, opts) {
         tip.style.opacity = 1;
         const rect = svg.getBoundingClientRect();
         const tx = (x(p.x) / W) * rect.width;
-        tip.style.left = `${tx + 14 + 170 > rect.width ? Math.max(0, tx - 184) : tx + 14}px`;
+        const tw = tip.offsetWidth || 170;
+        tip.style.left = `${Math.max(0, Math.min(tx + 14 + tw > rect.width ? tx - tw - 14 : tx + 14, rect.width - tw))}px`;
         tip.style.top = `${(y(p.y) / H) * rect.height}px`;
     }
     function bindTip(node, p) {
@@ -353,4 +355,34 @@ export function rotationChart(container, opts) {
   }
   draw();
   new ResizeObserver(() => draw()).observe(container);
+}
+
+/**
+ * miniChart(container, { values, dates?, label, fmt? })
+ * The calm one-line chart of the Selected panel: no axes, a caption with the range, and a scrub
+ * reading (mouse or touch; vertical scrolling still works) that replaces the caption while held.
+ */
+export function miniChart(container, { values, dates = null, label = "", fmt = (v) => v.toLocaleString("en-US", { maximumFractionDigits: v >= 1000 ? 0 : 2 }) }) {
+  const s = values.filter((v) => v != null);
+  if (s.length < 2) { container.innerHTML = ""; return; }
+  const lo = Math.min(...s), hi = Math.max(...s), W = 600, H = 150;
+  const x = (i) => (i / (values.length - 1)) * W, y = (v) => 6 + ((hi - v) / (hi - lo || 1)) * (H - 12);
+  const d = values.map((v, i) => (v == null ? "" : `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`)).join("");
+  const rest = `<span>${label}</span><span>low ${fmt(lo)} · high ${fmt(hi)}</span>`;
+  container.innerHTML = `<div class="mini-wrap"><svg class="mini" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${label}"><path d="${d} L${W} ${H} L0 ${H} Z" fill="var(--ink)" opacity=".05"/><path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><i class="dotm"></i></div><div class="cap">${rest}</div>`;
+  const svg = container.querySelector("svg"), dot = container.querySelector(".dotm"), cap = container.querySelector(".cap");
+  const move = (ev) => {
+    const r = svg.getBoundingClientRect();
+    const i = Math.max(0, Math.min(values.length - 1, Math.round(((ev.clientX - r.left) / r.width) * (values.length - 1))));
+    const v = values[i];
+    if (v == null) return;
+    dot.style.opacity = 1; dot.style.left = `${(i / (values.length - 1)) * 100}%`; dot.style.top = `${(y(v) / H) * 100}%`;
+    cap.innerHTML = `<span>${dates ? fmtDate(dates[i]) : ""}</span><span class="n">${fmt(v)}</span>`;
+  };
+  const end = () => { dot.style.opacity = 0; cap.innerHTML = rest; };
+  svg.addEventListener("pointerdown", move);
+  svg.addEventListener("pointermove", move);
+  svg.addEventListener("pointerleave", end);
+  svg.addEventListener("pointercancel", end);
+  svg.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") setTimeout(end, 1500); });
 }

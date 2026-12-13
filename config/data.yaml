@@ -1,0 +1,295 @@
+# Local data store: what `scripts/fetch_data.py` downloads (see docs/DATA.md).
+# Changes here are versioned like strategy changes. Store root: env QUANTDESK_STORE or data/store.
+
+daily:
+  provider: yahoo              # yahoo | alpaca | bloomberg (csvdir via `fetch_data.py import-csv`)
+  start: "2000-01-01"
+  batch_size: 100              # tickers per Yahoo request
+  pause_seconds: 2             # polite sleep between batches
+  overlap_days: 14             # incremental updates re-fetch this many days to detect re-adjustment
+
+intraday:
+  us:
+    provider: alpaca           # needs ALPACA_API_KEY / ALPACA_SECRET_KEY in the environment
+    feed: sip
+    start: "2016-01-01"        # Alpaca SIP history begins in 2016
+    symbols: [QQQ, SPY]
+  eu:
+    provider: dukascopy        # Germany 40 CFD quote, stored as ^GDAXI (see docs/DATA.md)
+    start: "2013-10-01"
+    symbols: ["^GDAXI"]
+  stocks:                      # optional: 1-minute bars for the most liquid stocks (stocks-in-play ORB)
+    enabled: false             # big: ~200 symbols x 9 years, est. 3-6 GB and 5-15 h; opt in
+    provider: alpaca
+    top_n: 200                 # ranked by median dollar volume (close_raw x volume, last 252 days)
+    start: "2018-01-01"
+
+meta:
+  rates_series: DTB3           # FRED 3-month T-bill
+
+quality:
+  max_abs_return: 0.80         # daily |adjusted return| above this is flagged
+  zero_volume_run: 10          # consecutive zero-volume days flagged (stocks/ETFs only)
+  stale_business_days: 5       # last date older than the store's newest date by more than this
+  min_rows: 250
+
+universe:
+  sources: [ishares, nasdaqtrader, sp500, config]   # merged in this order
+  include_listed_etfs: false   # true = every ETF on NASDAQ Trader (~4,000); false = list below
+  # the old ".ajax?fileType=csv&fileName=IWV_holdings&dataType=fund" link now returns the HTML
+  # product page (Dec 2026); the product page links to this file instead
+  ishares_url: "https://www.ishares.com/us/products/239714/ishares-russell-3000-etf/latest-holdings.csv"
+  nasdaqlisted_url: "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt"
+  otherlisted_url: "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt"
+  aliases:                     # iShares share classes without separator
+    BRKB: BRK-B
+    BFB: BF-B
+    BFA: BF-A
+    LENB: LEN-B
+    HEIA: HEI-A
+    MOGA: MOG-A
+    CWENA: CWEN-A
+    UHALB: UHAL-B
+
+bundle:
+  dir: data/bundle
+  part_size_gb: 1.9            # GitHub release assets must be < 2 GiB each
+  repo: wombacni/tradestrat_quantdesk
+  tag: data-v1
+
+# Curated ETFs for ETF pairs and regime filters (~140) plus regime indices.
+etfs:
+  # broad US
+  - SPY
+  - IVV
+  - VOO
+  - VTI
+  - ITOT
+  - QQQ
+  - QQQM
+  - DIA
+  - IWM
+  - IWB
+  - IWV
+  - IWF
+  - IWD
+  - IVE
+  - IVW
+  - IWN
+  - IWO
+  - MDY
+  - IJH
+  - IJR
+  - RSP
+  - SPLG
+  - VUG
+  - VTV
+  - VB
+  - VO
+  - MTUM
+  - QUAL
+  - USMV
+  - SPLV
+  - SPHB
+  - VIG
+  - SCHD
+  - DVY
+  - ARKK
+  # SPDR sectors
+  - XLK
+  - XLF
+  - XLE
+  - XLV
+  - XLI
+  - XLY
+  - XLP
+  - XLU
+  - XLB
+  - XLRE
+  - XLC
+  # industries
+  - XBI
+  - IBB
+  - SMH
+  - SOXX
+  - KRE
+  - KBE
+  - IAI
+  - XOP
+  - OIH
+  - XES
+  - XHB
+  - ITB
+  - XRT
+  - XME
+  - GDX
+  - GDXJ
+  - SIL
+  - XAR
+  - ITA
+  - IYT
+  - JETS
+  - IGV
+  - SKYY
+  - HACK
+  - CIBR
+  - FDN
+  - TAN
+  - ICLN
+  - LIT
+  - URA
+  - PAVE
+  - KWEB
+  - VNQ
+  - IYR
+  - REM
+  - PBW
+  - IHI
+  - XPH
+  - AMLP
+  - MOO
+  # country / region
+  - EFA
+  - VEA
+  - IEFA
+  - EEM
+  - VWO
+  - IEMG
+  - ACWI
+  - VEU
+  - EZU
+  - VGK
+  - FEZ
+  - EWA
+  - EWC
+  - EWG
+  - EWU
+  - EWJ
+  - EWQ
+  - EWL
+  - EWP
+  - EWI
+  - EWD
+  - EWN
+  - EWH
+  - EWS
+  - EWT
+  - EWY
+  - EWZ
+  - EWW
+  - FXI
+  - MCHI
+  - ASHR
+  - INDA
+  - EZA
+  - TUR
+  - EIDO
+  - EPHE
+  - THD
+  - ECH
+  - ARGT
+  # bonds
+  - TLT
+  - IEF
+  - IEI
+  - SHY
+  - BIL
+  - SHV
+  - GOVT
+  - TIP
+  - AGG
+  - BND
+  - LQD
+  - VCIT
+  - HYG
+  - JNK
+  - EMB
+  - MUB
+  - MBB
+  - BKLN
+  - TLH
+  - ZROZ
+  # commodities / currencies
+  - GLD
+  - IAU
+  - SLV
+  - PPLT
+  - USO
+  - BNO
+  - UNG
+  - DBC
+  - DBA
+  - CPER
+  - PDBC
+  - UUP
+  - FXE
+  - FXY
+  # volatility and other regime inputs (indices)
+  - VIXY
+
+indices:
+  - "^VIX"
+  - "^VIX3M"
+  - "^VIX9D"
+  - "^VVIX"
+  - "^GSPC"
+  - "^NDX"
+  - "^RUT"
+  - "^DJI"
+  - "^GDAXI"
+  - "^STOXX50E"
+  - "^TNX"
+  - "^IRX"
+  # world board of the market page (config/market.yaml), so it also works with --source local
+  - "^FTSE"
+  - "^N225"
+  - "^TYX"
+  - "GC=F"
+  - "SI=F"
+  - "BZ=F"
+  - "CL=F"
+
+# Share-class twins and other tickers the free universe sources may miss.
+extra_tickers:
+  - GOOG
+  - GOOGL
+  - BRK-A
+  - BRK-B
+  - FOX
+  - FOXA
+  - NWS
+  - NWSA
+  - UA
+  - UAA
+  - BF-A
+  - BF-B
+  - LEN
+  - LEN-B
+  - HEI
+  - HEI-A
+  - LBRDA
+  - LBRDK
+  - LSXMA
+  - LSXMK
+  - FWONA
+  - FWONK
+  - ZG
+  - Z
+  - CMCSA
+  - DISCA
+  - VIAC
+  - PARA
+  - PARAA
+  - MKC
+  - MKC-V
+  - GEF
+  - GEF-B
+  - MOG-A
+  - MOG-B
+  - CWEN
+  - CWEN-A
+  - UHAL
+  - UHAL-B
+  - RDS-A
+  - RDS-B
+  - SHEL

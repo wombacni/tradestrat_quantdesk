@@ -1,0 +1,25 @@
+{
+  "id": "pairs_distance",
+  "name": "Pairs · Distance baseline (Gatev)",
+  "family": "Pairs",
+  "verdict": "loses",
+  "verdict_text": "Loses money after costs: Sharpe −0.18 (range −0.58 to 0.14), and −0.51 when trading costs are doubled.",
+  "metric": "sharpe",
+  "benchmark": null,
+  "point": -0.18343222866751016,
+  "lo": -0.577606816149164,
+  "hi": 0.1392545291149933,
+  "double_cost": -0.5086675528693533,
+  "deflated_sharpe": 0.3660708900392782,
+  "n_trials": 23,
+  "period": [
+    "2004-01-02",
+    "2026-12-11"
+  ],
+  "source": "Local store, Yahoo daily bars",
+  "run_date": "2026-12-13",
+  "caveats": [
+    "Survivorship: delisted stocks are missing from the store, so pairs results are likely biased up.",
+    "No short-borrow fees and no interest on unused cash."
+  ]
+}

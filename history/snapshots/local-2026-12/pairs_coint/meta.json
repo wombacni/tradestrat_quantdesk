@@ -1,0 +1,428 @@
+{
+ "strategy_id": "pairs_coint",
+ "family": "pairs_auto",
+ "data_source": "local store: Yahoo daily",
+ "date_range": [
+  "2000-01-03",
+  "2026-12-11"
+ ],
+ "returns_range": [
+  "2001-01-02",
+  "2026-12-11"
+ ],
+ "oos_range": [
+  "2004-01-02",
+  "2026-12-11"
+ ],
+ "universe": "point-in-time S&P 500 members (sector = today's iShares IWV classification), curated ETFs grouped by theme (config/data.yaml), share-class twins from extra_tickers",
+ "universe_info": {
+  "universe": "point-in-time S&P 500 members (sector = today's iShares IWV classification), curated ETFs grouped by theme (config/data.yaml), share-class twins from extra_tickers",
+  "n_tickers": 942,
+  "n_member_tickers_ever": 1182,
+  "n_member_tickers_in_store": 768,
+  "n_etfs": 159,
+  "n_twin_pairs": 15,
+  "twins": [
+   "BF-A/BF-B",
+   "BRK-A/BRK-B",
+   "FOX/FOXA",
+   "FWONA/FWONK",
+   "GEF/GEF-B",
+   "GOOG/GOOGL",
+   "HEI/HEI-A",
+   "LBRDA/LBRDK",
+   "LEN/LEN-B",
+   "MKC/MKC-V",
+   "MOG-A/MOG-B",
+   "NWS/NWSA",
+   "UA/UAA",
+   "UHAL/UHAL-B",
+   "Z/ZG"
+  ],
+  "membership_coverage_by_year": [
+   {
+    "year": 2000,
+    "members": 488.833,
+    "with_price": 241.5,
+    "with_sector": 237.083,
+    "share_with_price": 0.494,
+    "share_with_sector": 0.485
+   },
+   {
+    "year": 2001,
+    "members": 491.167,
+    "with_price": 251.833,
+    "with_sector": 247.833,
+    "share_with_price": 0.513,
+    "share_with_sector": 0.505
+   },
+   {
+    "year": 2002,
+    "members": 488.917,
+    "with_price": 258.833,
+    "with_sector": 254.833,
+    "share_with_price": 0.529,
+    "share_with_sector": 0.521
+   },
+   {
+    "year": 2003,
+    "members": 488.0,
+    "with_price": 266.25,
+    "with_sector": 261.417,
+    "share_with_price": 0.546,
+    "share_with_sector": 0.536
+   },
+   {
+    "year": 2004,
+    "members": 488.75,
+    "with_price": 270.5,
+    "with_sector": 265.5,
+    "share_with_price": 0.553,
+    "share_with_sector": 0.543
+   },
+   {
+    "year": 2005,
+    "members": 490.0,
+    "with_price": 275.333,
+    "with_sector": 270.333,
+    "share_with_price": 0.562,
+    "share_with_sector": 0.552
+   },
+   {
+    "year": 2006,
+    "members": 490.75,
+    "with_price": 288.833,
+    "with_sector": 283.833,
+    "share_with_price": 0.589,
+    "share_with_sector": 0.578
+   },
+   {
+    "year": 2007,
+    "members": 490.0,
+    "with_price": 301.083,
+    "with_sector": 295.583,
+    "share_with_price": 0.614,
+    "share_with_sector": 0.603
+   },
+   {
+    "year": 2008,
+    "members": 491.0,
+    "with_price": 315.417,
+    "with_sector": 310.583,
+    "share_with_price": 0.642,
+    "share_with_sector": 0.633
+   },
+   {
+    "year": 2009,
+    "members": 492.833,
+    "with_price": 328.083,
+    "with_sector": 325.667,
+    "share_with_price": 0.666,
+    "share_with_sector": 0.661
+   },
+   {
+    "year": 2010,
+    "members": 492.5,
+    "with_price": 338.333,
+    "with_sector": 336.333,
+    "share_with_price": 0.687,
+    "share_with_sector": 0.683
+   },
+   {
+    "year": 2011,
+    "members": 493.75,
+    "with_price": 345.167,
+    "with_sector": 342.917,
+    "share_with_price": 0.699,
+    "share_with_sector": 0.695
+   },
+   {
+    "year": 2012,
+    "members": 495.75,
+    "with_price": 356.75,
+    "with_sector": 353.917,
+    "share_with_price": 0.72,
+    "share_with_sector": 0.714
+   },
+   {
+    "year": 2013,
+    "members": 497.0,
+    "with_price": 367.5,
+    "with_sector": 364.5,
+    "share_with_price": 0.739,
+    "share_with_sector": 0.733
+   },
+   {
+    "year": 2014,
+    "members": 498.167,
+    "with_price": 376.333,
+    "with_sector": 373.333,
+    "share_with_price": 0.755,
+    "share_with_sector": 0.749
+   },
+   {
+    "year": 2015,
+    "members": 500.75,
+    "with_price": 387.333,
+    "with_sector": 384.333,
+    "share_with_price": 0.774,
+    "share_with_sector": 0.768
+   },
+   {
+    "year": 2016,
+    "members": 504.417,
+    "with_price": 407.0,
+    "with_sector": 403.667,
+    "share_with_price": 0.807,
+    "share_with_sector": 0.8
+   },
+   {
+    "year": 2017,
+    "members": 504.917,
+    "with_price": 424.0,
+    "with_sector": 421.0,
+    "share_with_price": 0.84,
+    "share_with_sector": 0.834
+   },
+   {
+    "year": 2018,
+    "members": 504.75,
+    "with_price": 433.833,
+    "with_sector": 430.833,
+    "share_with_price": 0.86,
+    "share_with_sector": 0.854
+   },
+   {
+    "year": 2019,
+    "members": 505.0,
+    "with_price": 446.667,
+    "with_sector": 443.667,
+    "share_with_price": 0.884,
+    "share_with_sector": 0.879
+   },
+   {
+    "year": 2020,
+    "members": 505.0,
+    "with_price": 457.167,
+    "with_sector": 454.25,
+    "share_with_price": 0.905,
+    "share_with_sector": 0.9
+   },
+   {
+    "year": 2021,
+    "members": 505.0,
+    "with_price": 463.167,
+    "with_sector": 461.083,
+    "share_with_price": 0.917,
+    "share_with_sector": 0.913
+   },
+   {
+    "year": 2022,
+    "members": 503.667,
+    "with_price": 469.417,
+    "with_sector": 465.5,
+    "share_with_price": 0.932,
+    "share_with_sector": 0.924
+   },
+   {
+    "year": 2023,
+    "members": 503.0,
+    "with_price": 477.083,
+    "with_sector": 473.167,
+    "share_with_price": 0.948,
+    "share_with_sector": 0.941
+   },
+   {
+    "year": 2024,
+    "members": 503.083,
+    "with_price": 482.167,
+    "with_sector": 478.833,
+    "share_with_price": 0.958,
+    "share_with_sector": 0.952
+   },
+   {
+    "year": 2025,
+    "members": 503.0,
+    "with_price": 488.417,
+    "with_sector": 484.833,
+    "share_with_price": 0.971,
+    "share_with_sector": 0.964
+   },
+   {
+    "year": 2026,
+    "members": 503.0,
+    "with_price": 495.182,
+    "with_sector": 492.091,
+    "share_with_price": 0.984,
+    "share_with_sector": 0.978
+   }
+  ]
+ },
+ "n_tickers": 942,
+ "cost_bps": [
+  5.0,
+  10.0
+ ],
+ "cost_note": "engine cost per unit of turnover (one way); first entry is the primary level",
+ "validation_settings": {
+  "train_years": 3,
+  "test_years": 1,
+  "expanding": true,
+  "embargo_days": 5,
+  "selection": "plateau",
+  "plateau_stat": "mean",
+  "switch_cost_bps": 10,
+  "min_train_obs": 126,
+  "min_test_obs": 21,
+  "bootstrap_resamples": 2000,
+  "block_length": "auto",
+  "ci": 0.95,
+  "seed": 0
+ },
+ "n_grid": 36,
+ "n_trials_counted": 41,
+ "base_params": {
+  "method": "coint",
+  "groups": {
+   "Information Technology": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AVGO",
+    "ORCL",
+    "CRM",
+    "ADBE",
+    "AMD",
+    "CSCO",
+    "TXN",
+    "INTU",
+    "QCOM",
+    "IBM",
+    "NOW",
+    "AMAT",
+    "LRCX",
+    "MU",
+    "ACN"
+   ],
+   "Communication": [
+    "GOOGL",
+    "META",
+    "NFLX"
+   ],
+   "Consumer Discretionary": [
+    "AMZN",
+    "TSLA",
+    "HD",
+    "LOW",
+    "MCD",
+    "NKE",
+    "SBUX",
+    "BKNG"
+   ],
+   "Financials": [
+    "JPM",
+    "V",
+    "MA",
+    "BAC",
+    "GS",
+    "MS",
+    "BLK"
+   ],
+   "Health Care": [
+    "UNH",
+    "LLY",
+    "JNJ",
+    "MRK",
+    "ABBV",
+    "TMO",
+    "ABT",
+    "DHR",
+    "AMGN",
+    "ISRG"
+   ],
+   "Consumer Staples": [
+    "PG",
+    "COST",
+    "PEP",
+    "KO",
+    "WMT",
+    "PM"
+   ],
+   "Energy": [
+    "XOM",
+    "CVX"
+   ],
+   "Industrials": [
+    "CAT",
+    "GE",
+    "HON",
+    "UNP",
+    "DE"
+   ],
+   "ETF country": [
+    "EWA",
+    "EWC"
+   ]
+  },
+  "explicit_pairs": [],
+  "formation_months": 12,
+  "trade_months": 6,
+  "step_months": 1,
+  "min_formation_days": 200,
+  "prefilter_min_corr": 0.5,
+  "prefilter_max_per_group": 200,
+  "adf_lags": 1,
+  "selection": "fdr",
+  "fdr_alpha": 0.05,
+  "t_threshold": -4.0,
+  "min_half_life": 2,
+  "max_half_life": 40,
+  "beta_min": 0.2,
+  "beta_max": 5.0,
+  "min_sigma_bps": 20,
+  "max_pairs": 20,
+  "entry_z": 2.0,
+  "exit_z": 0.0,
+  "time_stop_hl_mult": 2.0,
+  "max_hold_days": null,
+  "stop_z": null,
+  "gross_per_pair": 2.0,
+  "max_gross": 2.0,
+  "min_price": 5,
+  "min_dollar_volume": 5000000.0
+ },
+ "grid": {
+  "entry_z": [
+   1.5,
+   2.0,
+   2.5
+  ],
+  "max_pairs": [
+   10,
+   20,
+   40
+  ],
+  "fdr_alpha": [
+   0.05,
+   0.1
+  ],
+  "exit_z": [
+   0.0,
+   0.5
+  ]
+ },
+ "git_commit": "0770f77",
+ "git_dirty_code": true,
+ "run_date": "2026-12-13T17:49:54Z",
+ "runtime_seconds_total": 33.4,
+ "known_biases": [
+  "Yahoo daily data (adjusted closes); survivorship: delisted securities are missing from the store.",
+  "Survivorship: the store has no delisted stocks. Point-in-time S&P 500 members that later delisted are missing from the candidates; for pairs this drops legs that collapsed, which a long-loser / short-winner strategy would have held, so results are likely biased up.",
+  "Sector map is today's iShares (IWV) classification, not point in time.",
+  "Yahoo adjusted prices (splits and dividends back-adjusted with today's factors); dollar volume = adjusted close x split-adjusted volume, understated by the dividend factor.",
+  "Ticker reuse in old S&P 500 membership data: an old member's ticker can map to a different, current company in the store.",
+  "No short-borrow fees, no hard-to-borrow constraints, no cash yield on unused capital or short proceeds; costs are the engine's per-turnover rate only.",
+  "Engine costs are charged on the daily weight change, which includes the price drift of held legs (no actual trade): a small overstatement of costs."
+ ],
+ "command": "scripts/run_validation.py pairs_coint --source local --expanding --alt-window --compare pairs_classic --variant nonoverlap:step_months=6 --variant zstop:stop_z=4 --variant timestop4:time_stop_hl_mult=4 --variant delay1:_delay=1 --variant stocks_only:pair_types=[stock]"
+}

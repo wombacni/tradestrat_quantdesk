@@ -19,10 +19,11 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from . import lab, metrics, research, world
 from . import market as mkt
-from . import metrics, research, world
 from .backtest import run_backtest
-from .data import load_intraday, load_intraday_store, load_ohlcv, load_prices
+from .data import load_intraday, load_intraday_store, load_ohlcv, load_panel, load_prices
+from .store import manifest_summary
 from .strategies import REGISTRY
 
 log = logging.getLogger("quantdesk")
@@ -97,6 +98,8 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
     prices = prices.ffill(limit=5)
 
     bench_ret = prices[bt["benchmark"]].pct_change(fill_method=None).fillna(0.0)
+    # local store: record which provider / coverage produced these numbers
+    store_info = manifest_summary() if source == "local" else None
     out = Path(out_dir)
     (out / "strategies").mkdir(parents=True, exist_ok=True)
     now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -122,16 +125,25 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
             exposure = (r != 0).astype(float)
             bt_res = None
         else:
-            res = mod.run(prices, s["params"])
-            bt_res = run_backtest(prices, res.weights, bt["cost_bps"])
-            r = bt_res.returns
-            exposure = bt_res.weights.abs().sum(axis=1)
+            data = prices
+            if getattr(mod, "PANEL", False):     # needs daily OHLCV (qullamaggie)
+                data = _load_panel_safe(mod.tickers(s["params"]), bt["start"], source, prices)
+            res = mod.run(data, s["params"])
+            if res.returns is not None:          # own fill simulation on daily bars
+                r = res.returns
+                bt_res = None
+                exposure = res.weights.abs().sum(axis=1).reindex(r.index).fillna(0.0)
+            else:
+                bt_res = run_backtest(prices, res.weights, bt["cost_bps"])
+                r = bt_res.returns
+                exposure = bt_res.weights.abs().sum(axis=1)
         b = bench_ret.reindex(r.index).fillna(0.0)
         stats = (metrics.summary(r, bt_res.weights, bt_res.turnover, b) if bt_res is not None
                  else {**metrics.summary(r, benchmark=b),
                        "time_in_market": float((r != 0).mean())})
         bench_stats = metrics.summary(b)
-        all_returns[s["id"]] = r
+        if not res.extras.get("local_only"):     # flat placeholder, not a strategy result
+            all_returns[s["id"]] = r
         idx = r.index
 
         extras = dict(res.extras)
@@ -143,8 +155,8 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
             extras["series"] = series_payload(extras["series"], idx)
 
         positions = []
-        if bt_res is not None:
-            held = bt_res.weights.iloc[-1]
+        if bt_res is not None or (not intraday and len(res.weights)):
+            held = (bt_res.weights if bt_res is not None else res.weights).iloc[-1]
             positions = [{"ticker": t, "weight": float(w)}
                          for t, w in held[held.abs() > 1e-6].sort_values().items()]
 
@@ -172,8 +184,11 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
             "added": str(s["added"]) if s.get("added") else None,
             "params": s["params"], "config_hash": config_hash(s),
             "generated_at": now, "git_sha": sha, "data_source": source,
+            **({"data_store": _store_for(store_info, s, intraday)} if store_info else {}),
             "benchmark": bt["benchmark"],
-            "cost_bps": s["params"].get("cost_bps", bt["cost_bps"]) if intraday else bt["cost_bps"],
+            # intraday: the strategy's own average cost per side (bps of notional)
+            "cost_bps": (extras.get("cost_bps") or s["params"].get("cost_bps", bt["cost_bps"]))
+            if intraday else bt["cost_bps"],
             "metrics": stats, "benchmark_metrics": bench_stats,
             "series": series_payload({
                 "equity": (1 + r).cumprod(),
@@ -205,6 +220,7 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
     manifest = {
         "generated_at": now, "git_sha": sha, "data_source": source,
         "synthetic": source == "synthetic",
+        **({"data_store": store_info} if store_info else {}),
         "benchmark": bt["benchmark"], "cost_bps": bt["cost_bps"],
         "data_end": prices.index[-1].strftime("%Y-%m-%d"),
         "strategies": summaries,
@@ -225,6 +241,24 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
         record_history(history_file, prices.index[-1], summaries, sha)
     write_history_json(history_file or "history/metrics.csv", out / "history.json")
     return manifest
+
+
+def _load_panel_safe(tickers, start: str, source: str, prices: pd.DataFrame):
+    """Daily OHLCV for a PANEL family; on any failure its closes (the family then reports
+    itself as local data only)."""
+    try:
+        return load_panel(tickers, start, source=source) if tickers else prices
+    except Exception as exc:
+        log.warning("OHLCV panel unavailable (%s); closes only", exc)
+        return prices
+
+
+def _store_for(info: dict, s: dict, intraday: bool) -> dict:
+    """The part of the store summary a strategy used (its intraday symbol or the daily set)."""
+    ds = info.get("datasets", {})
+    key = f"intraday/{s['params']['ticker']}" if intraday else "daily"
+    return {"root": info.get("root"), "updated_at": info.get("updated_at"),
+            "dataset": key, **ds.get(key, {})}
 
 
 # ------------------------------------------------------------------------ market
@@ -258,8 +292,12 @@ def build_market_data(config_path: str, out_dir: str, source: str) -> dict:
     for items in wcfg.values():
         for k, m in items.items():
             if "yield" in m:
-                yields[k] = ((world.synthetic_yield(k, start), "synthetic") if source == "synthetic"
-                             else world.load_yield(m["yield"], start))
+                if source == "synthetic":
+                    yields[k] = (world.synthetic_yield(k, start), "synthetic")
+                elif source == "local":      # yields are not part of the local store
+                    yields[k] = (pd.Series(dtype=float), None)
+                else:
+                    yields[k] = world.load_yield(m["yield"], start)
     board, wrows, wcharts = world.build_world(cfg, wclose, yields, cfg["volatility"])
     payload["world"] = board
     payload["assets"] = [*wrows.values(), *payload["assets"]]
@@ -268,6 +306,7 @@ def build_market_data(config_path: str, out_dir: str, source: str) -> dict:
     charts.update(wcharts)
     payload["generated_at"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     payload["synthetic"] = source == "synthetic"
+    payload["data_source"] = source
     out = Path(out_dir)
     (out / "market").mkdir(parents=True, exist_ok=True)
     for sp in payload["spreads"]:
@@ -308,7 +347,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="config/strategies.yaml")
     ap.add_argument("--out", default="site/data")
-    ap.add_argument("--source", default="yahoo", choices=["yahoo", "synthetic"])
+    ap.add_argument("--source", default="yahoo", choices=["yahoo", "synthetic", "local"],
+                    help="local = the Parquet store from scripts/fetch_data.py "
+                         "($QUANTDESK_STORE or data/store)")
     ap.add_argument("--market-config", default="config/market.yaml")
     ap.add_argument("--skip-market", action="store_true")
     ap.add_argument("--skip-strategies", action="store_true",
@@ -322,6 +363,11 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if args.source == "synthetic" and args.record_history:
         ap.error("refusing to record history from synthetic data")
+    try:  # committed research results only (history/): works for every source and on Pages
+        n_lab = len(lab.write_lab_json(args.out)["strategies"])
+        log.info("research results: %d strategies", n_lab)
+    except Exception as exc:
+        log.error("lab.json failed: %s", exc)
     if not args.skip_market:
         try:
             mk = build_market_data(args.market_config, args.out, args.source)

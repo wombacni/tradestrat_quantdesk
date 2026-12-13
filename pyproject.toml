@@ -11,10 +11,15 @@ dependencies = [
   "pyyaml>=6",
   "yfinance>=0.2.54",
   "requests>=2.31",
+  "pyarrow>=15",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
+# one-off local download of the data store (scripts/fetch_data.py)
+data = ["alpaca-py>=0.40", "dukascopy-python>=7.0", "openpyxl>=3.1"]
+# optional Bloomberg adapter (needs a Terminal / blpapi runtime)
+bloomberg = ["xbbg>=1.0"]
 
 [build-system]
 requires = ["setuptools>=68"]

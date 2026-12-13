@@ -19,9 +19,9 @@ export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "
 export const price = (v) => (v == null ? "–" : v >= 1000 ? v.toFixed(0) : v >= 10 ? v.toFixed(2) : v.toFixed(3));
 export const ordinal = (p) => (p == null ? "–" : `${Math.round(p * 100)}th pct`);
 
-/** Stat tile: label, value, sub line; optional meter (0..1) and badge html. */
+/** Figure with a plain label, optional sub line and optional meter (0..1). */
 export function stat(k, v, s = "", { klass = "", meter = null, meterColor = null, badge = "" } = {}) {
-  const m = meter == null ? "" : `<div class="meter"><i style="width:${Math.max(2, Math.min(100, meter * 100))}%;background:${meterColor || cssVar("--accent")}"></i></div>`;
+  const m = meter == null ? "" : `<div class="meter"><i style="width:${Math.max(2, Math.min(100, meter * 100))}%;${meterColor ? `background:${meterColor}` : ""}"></i></div>`;
   return `<div class="stat"><div class="k">${k}</div><div class="v ${klass}">${v}${badge}</div>${s ? `<div class="s">${s}</div>` : ""}${m}</div>`;
 }
 
@@ -38,9 +38,9 @@ export function bindInfo(root = document) {
   }));
 }
 
-/** Segmented control. items: [[key, label]] */
-export function seg(id, items, active, small = false) {
-  return `<div class="seg ${small ? "sm" : ""}" id="${id}">${items.map(([k, l]) => `<button data-k="${k}" class="${String(k) === String(active) ? "on" : ""}">${l}</button>`).join("")}</div>`;
+/** Plain text tabs (the selected one on a raised chip). items: [[key, label]] */
+export function seg(id, items, active, small = false, extra = "") {
+  return `<div class="tabs ${small ? "sm" : ""} ${extra}" id="${id}" role="tablist">${items.map(([k, l]) => `<button role="tab" data-k="${k}" class="${String(k) === String(active) ? "on" : ""}" aria-selected="${String(k) === String(active)}">${l}</button>`).join("")}</div>`;
 }
 export function bindSeg(id, onPick) {
   const el = document.getElementById(id);
@@ -48,32 +48,26 @@ export function bindSeg(id, onPick) {
   el.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-k]");
     if (!b) return;
-    $$("button", el).forEach((x) => x.classList.toggle("on", x === b));
+    $$("button", el).forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
     onPick(b.dataset.k);
   });
 }
 
-/** Area sparkline that fills its container width. */
-export function spark(values, color, h = 28) {
+/** Neutral line sparkline that fills its container width (colour is only for series identity). */
+export function spark(values, color = "var(--mute)", h = 28) {
   const v = values.filter((x) => x != null);
   if (v.length < 2) return "";
   const w = 100;
   const lo = Math.min(...v), hi = Math.max(...v);
-  const pts = v.map((p, i) => [(i / (v.length - 1)) * w, h - 2 - ((p - lo) / (hi - lo || 1)) * (h - 4)]);
-  const line = pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
-  const id = `g${Math.random().toString(36).slice(2, 8)}`;
-  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
-    <polygon points="0,${h} ${line} ${w},${h}" fill="url(#${id})"/>
-    <polyline points="${line}" fill="none" stroke="${color}" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+  const line = v.map((p, i) => `${((i / (v.length - 1)) * w).toFixed(2)},${(h - 2 - ((p - lo) / (hi - lo || 1)) * (h - 4)).toFixed(2)}`).join(" ");
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${line}" fill="none" stroke="${color}" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
 }
 
-// diverging scale around a neutral midpoint (green +, red -)
+// diverging scale around a neutral midpoint (green +, red -), mixed from the theme tokens
 export function heatStyle(v, scale) {
   if (v == null) return "";
-  const a = Math.min(1, Math.abs(v) / scale) * 0.6;
-  const rgb = v >= 0 ? cssVar("--div-pos") : cssVar("--div-neg");
-  return `background: color-mix(in srgb, rgb(${rgb}) ${(a * 100).toFixed(0)}%, ${cssVar("--div-mid")})`;
+  const a = Math.min(1, Math.abs(v) / scale) * 0.55;
+  return `background: color-mix(in srgb, var(${v >= 0 ? "--up" : "--down"}) ${(a * 100).toFixed(0)}%, var(--raise))`;
 }
 
 export function zbar(z, max = 3) {
@@ -89,7 +83,7 @@ export function barList(items, color, fmt) {
     const w = (Math.abs(i.value) / max) * (hasNeg ? 50 : 100);
     const left = hasNeg ? (i.value >= 0 ? 50 : 50 - w) : 0;
     const c = hasNeg && i.value < 0 ? cssVar("--down") : color;
-    return `<div class="row" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 58px;min-height:36px;padding:6px 4px"><div style="min-width:0"><div class="nm-main">${esc(i.label)}</div>${i.sub ? `<div class="sub mono">${esc(i.sub)}</div>` : ""}</div><span class="bartrack"><i style="left:${left}%;width:${w}%;background:${c}"></i></span><span class="r">${fmt(i.value)}</span></div>`;
+    return `<div class="row" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 58px;min-height:44px;padding:6px 0"><div style="min-width:0"><div class="nm-main">${esc(i.label)}</div>${i.sub ? `<div class="sub mono">${esc(i.sub)}</div>` : ""}</div><span class="bartrack"><i style="left:${left}%;width:${w}%;background:${c}"></i></span><span class="r">${fmt(i.value)}</span></div>`;
   }).join("")}</div>`;
 }
 
@@ -144,3 +138,23 @@ export function toHome(date, hhmm, tz = "America/New_York") {
 }
 /** ISO UTC timestamp -> "HH:MM" Berlin. */
 export const isoHome = (iso) => (iso ? homeTime(Date.parse(iso)) : "");
+
+
+// ------------------------------------------------------------------ small graphics
+/** A result (dot) on its 95% range (line) against a zero mark. Shared axis [min, max]. */
+export function dotRange({ point, lo, hi }, min, max, big = false) {
+  const pos = (v) => Math.max(0, Math.min(100, ((v - min) / (max - min)) * 100));
+  const l = lo ?? point, h = hi ?? point;
+  return `<span class="iv ${big ? "big" : ""}" style="--zero:${pos(0).toFixed(2)}%"><u style="left:${pos(l).toFixed(2)}%;width:${(pos(h) - pos(l)).toFixed(2)}%"></u><i style="left:${pos(point).toFixed(2)}%"></i></span>`;
+}
+/** Position gauge: where a reading sits in its past year (p = 0..1); the grey band is the middle half. */
+export function gauge(p) {
+  const far = p >= 0.95 || p <= 0.05;
+  return `<span class="gg" role="img" aria-label="${Math.round(p * 100)}th percentile of the past year"><u></u><i class="${far ? "far" : ""}" style="left:${(Math.max(0, Math.min(1, p)) * 100).toFixed(1)}%"></i></span>`;
+}
+
+/** Page head: optional breadcrumb, the headline sentence, a small meta (date) and the page tabs. */
+export const pageHead = ({ h1, meta = "", crumb = "", tabs = "", wide = false }) =>
+  `<div class="say">${crumb ? `<div class="crumb">${crumb}</div>` : ""}<h1 class="${wide ? "wide" : ""}">${h1}</h1>${meta ? `<div class="meta-line">${meta}</div>` : ""}${tabs}</div>`;
+/** "Fri 11 Dec 2026" from an ISO date. */
+export const longDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).replace(",", "");

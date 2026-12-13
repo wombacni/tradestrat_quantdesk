@@ -13,6 +13,23 @@ backtest:
   cost_bps: 5                  # one-way transaction cost per unit of turnover, basis points
   initial_capital: 100000
 
+# Shared validation standard (quantdesk/validation.py, see docs/STRATEGIES.md section 4).
+# Read by validation.load_settings(); the pipeline ignores this section.
+validation:
+  train_years: 3               # rolling training window for walk-forward selection
+  test_years: 1                # each out-of-sample window; windows are stitched together
+  expanding: false             # true: train on all data before the test window
+  embargo_days: 5              # trading days left out between training end and test start
+  selection: plateau           # plateau (combination + grid neighbours) | best (top Sharpe)
+  plateau_stat: mean           # mean | median over the neighbourhood
+  switch_cost_bps: 10          # charged at a fold boundary when the chosen parameters change
+  min_train_obs: 126
+  min_test_obs: 21
+  bootstrap_resamples: 2000
+  block_length: auto           # mean block length in days, or auto (Politis-White)
+  ci: 0.95
+  seed: 0
+
 strategies:
 
   # ---------------------------------------------------------------- pairs
@@ -46,82 +63,167 @@ strategies:
         z_lookback: [40, 60]
         max_half_life: [20, 40, 80]
 
-  # ------------------------------------------------------- trend pullback
-  - id: pullback_indices_lt
-    name: Trend pullback · Indices (long-term)
-    family: trend_pullback
+  # ------------------------------------------------- pairs with discovery
+  # Formation 12 m / trading 6 m, new portfolio every month (Gatev et al. 2006), see
+  # docs/STRATEGIES.md section 2. On the local store (scripts/run_validation.py) the candidates
+  # are point-in-time S&P 500 members by sector, ETF themes and share-class twins; the
+  # `groups` below are the fallback for the daily Yahoo build (tickers it already downloads).
+  - id: pairs_coint
+    name: Pairs · Cointegration discovery
+    family: pairs_auto
     enabled: true
     status: research
     added: 2026-12-13
     params:
-      universe_label: index ETFs
-      universe: [SPY, QQQ, IWM, DIA, EFA, EEM, EWG, EWU, EWJ, EWQ, EWL, FXI, EWZ, INDA, EWY, EWT, EWC, EWA]
-      lookback: 252             # window for the prior up-move (days)
-      min_return: 0.15          # up-move of at least 15 %
-      retrace: 0.33             # correction of at least 1/3 of the up-move
-      max_retrace: 1.0          # deeper than the whole move = trend broken
-      fast: 50
-      slow: 200
-      exit_on_cross_down: false # exit only below the correction low
-      max_positions: 6
+      method: coint
+      groups: &pairs_auto_groups
+        Information Technology: [AAPL, MSFT, NVDA, AVGO, ORCL, CRM, ADBE, AMD, CSCO, TXN, INTU,
+                                 QCOM, IBM, NOW, AMAT, LRCX, MU, ACN]
+        Communication: [GOOGL, META, NFLX]
+        Consumer Discretionary: [AMZN, TSLA, HD, LOW, MCD, NKE, SBUX, BKNG]
+        Financials: [JPM, V, MA, BAC, GS, MS, BLK]
+        Health Care: [UNH, LLY, JNJ, MRK, ABBV, TMO, ABT, DHR, AMGN, ISRG]
+        Consumer Staples: [PG, COST, PEP, KO, WMT, PM]
+        Energy: [XOM, CVX]
+        Industrials: [CAT, GE, HON, UNP, DE]
+        ETF country: [EWA, EWC]
+      explicit_pairs: []        # e.g. share-class twins; the local run adds them from data.yaml
+      formation_months: 12
+      trade_months: 6
+      step_months: 1            # 1 = monthly-staggered overlapping portfolios, 6 = one at a time
+      min_formation_days: 200   # trading days required in the formation window
+      prefilter_min_corr: 0.5   # daily log-return correlation over the formation window
+      prefilter_max_per_group: 200
+      adf_lags: 1
+      selection: fdr            # fdr (Benjamini-Hochberg) | tstat
+      fdr_alpha: 0.05
+      t_threshold: -4.0         # used when selection: tstat
+      min_half_life: 2          # formation-window AR(1) half-life of the spread, days
+      max_half_life: 40
+      beta_min: 0.2             # hedge ratio band (log A on log B)
+      beta_max: 5.0
+      min_sigma_bps: 20         # spread sigma per unit of gross: a 2-sigma entry must be worth
+                                # several round trips of cost (drops index-tracker clones)
+      max_pairs: 20             # slots per portfolio; unused slots stay in cash
+      entry_z: 2.0
+      exit_z: 0.0               # exit when the spread is back within this of its mean
+      time_stop_hl_mult: 2.0    # time stop = 2 x formation half-life
+      max_hold_days: null
+      stop_z: null              # optional wide z stop (null = none)
+      gross_per_pair: 2.0       # $1 long + $1 short per $1 of slot capital (Gatev)
+      max_gross: 2.0
+      min_price: 5              # local store only: raw close at formation
+      min_dollar_volume: 5.0e+6 # local store only: median over the formation window
     research:
       split: "2020-01-01"
       grid:
-        min_return: [0.10, 0.15, 0.20]
-        retrace: [0.25, 0.33, 0.50]
-        fast__slow: [[50, 200], [50, 100], [20, 100]]
-        exit_on_cross_down: [false, true]
+        entry_z: [1.5, 2.0, 2.5]
+        max_pairs: [10, 20, 40]
+        fdr_alpha: [0.05, 0.10]
+        exit_z: [0.0, 0.5]
 
+  - id: pairs_distance
+    name: Pairs · Distance baseline (Gatev)
+    family: pairs_auto
+    enabled: true
+    status: research
+    added: 2026-12-13
+    params:
+      method: distance
+      groups: *pairs_auto_groups
+      explicit_pairs: []
+      formation_months: 12
+      trade_months: 6
+      step_months: 1
+      min_formation_days: 200
+      min_sigma_bps: 20
+      max_pairs: 20
+      entry_z: 2.0
+      exit_z: 0.0
+      time_stop_hl_mult: null   # Gatev: no time stop, positions run to crossing or window end
+      max_hold_days: null
+      stop_z: null
+      gross_per_pair: 2.0
+      max_gross: 2.0
+      min_price: 5
+      min_dollar_volume: 5.0e+6
+    research:
+      split: "2020-01-01"
+      grid:
+        entry_z: [1.5, 2.0, 2.5]
+        max_pairs: [10, 20, 40]
+        exit_z: [0.0, 0.5]
+
+  # ------------------------------------------------------- trend pullback
   - id: pullback_stocks_st
     name: Momentum pullback · Stocks (short-term)
     family: trend_pullback
     enabled: true
     status: research
     added: 2026-12-13
+    # Rebuilt Dec 2026 (docs/STRATEGIES.md section 2). On the local store
+    # (scripts/research_pullback.py) the universe is point-in-time S&P 500 members with a
+    # liquidity floor; the `universe` list below is only the fallback for the daily Yahoo build
+    # (today's large caps: hindsight, see the docs).
     params:
-      universe_label: US large caps
+      universe_label: US large caps (today's list; research uses point-in-time S&P 500)
       universe: [AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA, AVGO, JPM, V, MA, UNH, XOM, LLY, JNJ,
                  PG, HD, COST, MRK, ABBV, CVX, PEP, KO, WMT, BAC, ORCL, CRM, ADBE, AMD, NFLX,
                  TMO, ACN, MCD, CSCO, ABT, LIN, DHR, TXN, NKE, PM, INTU, QCOM, AMGN, IBM, CAT,
                  GE, HON, UNP, LOW, SBUX, GS, MS, BLK, AMAT, ISRG, NOW, BKNG, LRCX, MU, DE]
-      lookback: 252
-      min_return: 0.20          # at least +20 % in the last 12 months
-      retrace: 0.33
-      max_retrace: 0.80
-      fast: 20
-      slow: 50
-      exit_on_cross_down: false
-      max_positions: 10
+      min_price: 5              # local store only: raw close
+      min_dollar_volume: 1.0e+7 # local store only: 50-day median
+      # 1 leaders
+      score: high52             # mom_12_1 | mom_6 | high52 | composite (rank average)
+      top_pct: 0.2              # top slice of the cross-sectional ranking
+      trend_filter: sma200      # sma200 | none
+      beat_market: false        # also require a 6-month return above SPY's
+      market: SPY
+      # 2 pullback
+      high_window: 20           # the high must lie inside the last 20 days
+      min_days_from_high: 3
+      depth_unit: atr           # atr (20-day mean absolute close change) | pct
+      depth_min: 2.0
+      depth_max: 8.0
+      shock_filter: false       # reject pullbacks with a crash day on heavy volume (did not help)
+      shock_atr: 3.0
+      shock_vol: 2.0
+      no_break_200: false
+      max_abs_move: 0.4         # data guard: no |1-day move| > 40 % in the last year
+      spike_guard: true         # data guard: no spike-and-reverse bar in the last year
+      # 3 trigger
+      trigger: ema_10_20        # ema_10_20 | ema_10_50 | reclaim_ema10 | breakout | none
+      n_below: 2
+      breakout_days: 5
+      max_days_from_low: 10
+      lag: 1                    # act at the close after the signal (next-day fill)
+      # exits
+      stop: low                 # low | atr | tighter
+      stop_atr: 2.0
+      fail_days: 5              # cut a trade that is not working after 5 days
+      fail_atr: 0.0
+      work_atr: 1.0             # "working" = highest close >= entry + 1 ATR
+      trail: ema10              # ema10 | ema20 | cross | chandelier (working trades only)
+      chand_atr: 3.0
+      breakeven: false
+      max_hold: 120             # backstop only
+      # portfolio
+      slots: 20
+      rank_by: momentum         # momentum | tightness
+      max_new_per_day: 5
+      sizing: equal             # equal | inv_vol
+      regime: none              # none | sma200 | sma50 | ema_10_20 | breadth (entries only)
+      regime_exit: hold         # hold | close
+      vol_target: null
+      idle_asset: SPY           # unused slots hold SPY: market plus stock selection
     research:
       split: "2020-01-01"
       grid:
-        min_return: [0.10, 0.20, 0.30, 0.50]
-        retrace: [0.25, 0.33, 0.50]
-        fast: [10, 20]
-        exit_on_cross_down: [false, true]
+        fail_days: [3, 5, 8]
+        depth_min: [1.5, 2.0, 3.0]
+        top_pct: [0.1, 0.2, 0.3]
 
   # ------------------------------------------------------------- opening
-  - id: open_us_momentum
-    name: Opening · US intraday momentum
-    family: opening
-    enabled: true
-    status: research
-    added: 2026-12-13
-    params:
-      market: US
-      ticker: SPY
-      label: S&P 500 (SPY)
-      mode: intraday_momentum
-      first_minutes: 30
-      last_minutes: 30
-      min_move: 0.0
-      cost_bps: 1
-    research:
-      split: 0.7               # first 70 % of the stored sessions
-      grid:
-        min_move: [0.0, 0.002, 0.005]
-        last_minutes: [30, 60]
-
   - id: open_us_orb
     name: Opening · US range breakout
     family: opening
@@ -133,36 +235,52 @@ strategies:
       ticker: QQQ
       label: Nasdaq 100 (QQQ)
       mode: orb
-      or_minutes: 5
-      stop_atr: 0.10
-      target_r: null
-      cost_bps: 1
+      or_minutes: 30            # development-sample plateau choice (no credible edge, see docs)
+      entry: open               # open (next bar, Zarattini & Aziz 2023) | break | either
+      stop_atr: 0.5             # x 14-day ATR from the fill; null = opposite side of the range
+      exit: target              # eod | target (target_r x risk) | trail (trail_atr x ATR)
+      target_r: 10
+      trail_atr: 0.5
+      side: both                # both | long | short
+      gap_min_atr: null         # filters (null = off): |overnight gap| >= x ATR
+      rvol_min: null            # range volume / its 14-session average (US only)
+      atr_rank_min: null        # ATR/price percentile over 252 sessions
+      sizing: unit              # unit (one unlevered position) | risk (risk_pct, max_leverage)
+      risk_pct: 0.01
+      max_leverage: 4
+      costs:                    # per side, dollars per share (see docs/STRATEGIES.md 3)
+        spread: 0.01            # quoted spread, half paid per side
+        slip_market: 0.005      # open entry, end-of-day exit
+        slip_stop: 0.01         # breakout entries and stop losses
+        commission: 0.0035      # per share (IBKR fixed); targets pay half spread + commission
     research:
-      split: 0.7               # first 70 % of the stored sessions
+      split: 0.7               # daily job, short Yahoo sample: first 70 % of the sessions
       grid:
         or_minutes: [5, 15, 30]
-        stop_atr: [0.05, 0.10, 0.25]
-
-  - id: open_eu_momentum
-    name: Opening · DAX intraday momentum
-    family: opening
-    enabled: true
-    status: research
-    added: 2026-12-13
-    params:
-      market: EU
-      ticker: ^GDAXI
-      label: DAX
-      mode: intraday_momentum
-      first_minutes: 30
-      last_minutes: 30
-      min_move: 0.0
-      cost_bps: 1
-    research:
-      split: 0.7               # first 70 % of the stored sessions
-      grid:
-        min_move: [0.0, 0.002, 0.005]
-        last_minutes: [30, 60]
+        stop_atr: [null, 0.10]
+      local:                   # scripts/orb_research.py on the 1-minute store
+        holdout_start: "2024-01-01"   # untouched until `frozen` is set
+        robustness: [SPY]       # same procedure on a second instrument, not a second fit
+        grid:
+          or_minutes: [5, 15, 30, 60]   # 60 and 0.5 added after the first development pass (edge choices)
+          entry: [open, break, either]
+          stop_atr: [null, 0.05, 0.10, 0.25, 0.5]
+          exit: [eod, target, trail]
+        filters:                # each tested as an on/off switch on the chosen design
+          gap_min_atr: 0.25
+          atr_rank_min: 0.5
+          rvol_min: 1.0         # US only (DAX CFD volume is not exchange volume)
+        paper:                  # Zarattini & Aziz (2023)
+          rule: {or_minutes: 5, entry: open, stop_atr: null, exit: target, target_r: 10}
+          period: ["2016-01-01", "2023-02-17"]
+          costs: {spread: 0, slip_market: 0, slip_stop: 0, commission: 0.0005}
+        frozen:                 # set 13 Dec 2026 from the development sample, before the holdout
+          note: >-
+            No filter or side restriction adopted (none raised the walk-forward OOS Sharpe on
+            QQQ). Fixed set = plateau choice on 2016-2023. First development pass (grid without
+            60 min and 0.5 ATR) gave walk-forward OOS Sharpe 0.57 unit / 0.50 risk at base cost.
+          QQQ: {filters: {}}
+          SPY: {filters: {}}
 
   - id: open_eu_orb
     name: Opening · DAX range breakout
@@ -175,12 +293,229 @@ strategies:
       ticker: ^GDAXI
       label: DAX
       mode: orb
-      or_minutes: 15
-      stop_atr: 0.10
-      target_r: null
-      cost_bps: 1
+      or_minutes: 60            # development-sample plateau choice (no credible edge, see docs)
+      entry: either
+      stop_atr: 0.5
+      exit: trail
+      target_r: 10
+      trail_atr: 0.5
+      side: both
+      gap_min_atr: null
+      rvol_min: null            # never on the DAX: the CFD's volume is a broker figure
+      atr_rank_min: null
+      sizing: unit
+      risk_pct: 0.01
+      max_leverage: 4
+      costs:                    # index points per side; Germany 40 CFD (IG: 1.2-1.5 pt spread)
+        spread: 1.5
+        slip_market: 0.5
+        slip_stop: 1.0
+        commission: 0.0
     research:
-      split: 0.7               # first 70 % of the stored sessions
+      split: 0.7               # daily job, short Yahoo sample: first 70 % of the sessions
       grid:
         or_minutes: [5, 15, 30]
-        stop_atr: [0.05, 0.10, 0.25]
+        stop_atr: [null, 0.10]
+      local:
+        holdout_start: "2024-01-01"
+        robustness: []
+        grid:
+          or_minutes: [5, 15, 30, 60]   # 60 and 0.5 added after the first development pass (edge choices)
+          entry: [open, break, either]
+          stop_atr: [null, 0.05, 0.10, 0.25, 0.5]
+          exit: [eod, target, trail]
+        filters:
+          gap_min_atr: 0.25
+          atr_rank_min: 0.5
+        frozen:
+          note: >-
+            No filter or side restriction adopted (long-only +0.12 walk-forward Sharpe on the
+            DAX is within noise). Fixed set = plateau choice on Oct 2013-2023. First pass:
+            walk-forward OOS Sharpe 0.32 unit / 0.26 risk at base cost.
+          ^GDAXI: {filters: {}}
+
+  # ------------------------------------------------------- mean reversion
+  # Pre-registered on 13 Dec 2026 (docs/STRATEGIES.md 3c, 3d): no parameter search, the
+  # values below are literature thresholds and stay fixed. scripts/research_meanrev.py index |
+  # stocks evaluates every variant on the local store against criteria fixed in that script.
+  - id: meanrev_index_etf
+    name: Mean reversion · Index ETFs (next day)
+    family: meanrev_index
+    enabled: true
+    status: research
+    added: 2026-12-13
+    # The daily build loads closes only, so it runs A2 (RSI(2), close-only); the IBS variants
+    # A1/A4 need high and low and report "needs OHLC" there. The research runs all four.
+    params:
+      universe: [SPY, QQQ, IWM, DIA]
+      variant: rsi2             # ibs (A1) | rsi2 (A2) | ret5_ls (A3) | ibs_vix (A4)
+      ibs_entry: 0.2            # A1/A4: long when IBS = (close - low) / (high - low) < 0.2
+      rsi_len: 2                # A2: Connors RSI(2) < 10 above the 200-day average,
+      rsi_entry: 10             #     exit when the close is above the 5-day average
+      trend_len: 200
+      exit_ma: 5
+      ret_window: 5             # A3: weight = -sign(sum of the last 5 daily returns)
+      vix: ^VIX                 # A4: x VIX / its 252-day median, capped at 2
+      vix_window: 252
+      vix_cap: 2.0
+      max_gross: 1.0            # equal capital per ETF (1/4 each), gross at most 1
+    research_local:
+      cost_bps: {SPY: 2, QQQ: 2, DIA: 2, IWM: 4}   # per side; also run at double
+
+  - id: resid_reversal_sp500
+    name: Mean reversion · Residual reversal (S&P 500)
+    family: residual_reversal
+    enabled: true
+    status: research
+    added: 2026-12-13
+    # Local store: point-in-time S&P 500 members with the floors below. The `universe` list is
+    # the fallback for the daily Yahoo build (today's large caps: hindsight, demo only; no
+    # opens there, so the gap screen is off).
+    params:
+      universe_label: US large caps (today's list; research uses point-in-time S&P 500)
+      universe: [AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA, AVGO, JPM, V, MA, UNH, XOM, LLY, JNJ,
+                 PG, HD, COST, MRK, ABBV, CVX, PEP, KO, WMT, BAC, ORCL, CRM, ADBE, AMD, NFLX,
+                 TMO, ACN, MCD, CSCO, ABT, LIN, DHR, TXN, NKE, PM, INTU, QCOM, AMGN, IBM, CAT,
+                 GE, HON, UNP, LOW, SBUX, GS, MS, BLK, AMAT, ISRG, NOW, BKNG, LRCX, MU, DE]
+      variant: b1               # b1 | b2 (VIX-scaled) | b3 (long losers, short SPY x beta) | b4 (raw)
+      market: SPY
+      sector_etfs: [XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY]
+      beta_window: 60           # OLS on SPY + best sector ETF over the 60 days to t-1
+      sector_window: 252        # sector ETF re-chosen at month ends by R-squared over 252 days
+      signal_days: 5            # sum of 5 residuals / 60-day residual sd
+      gap_screen: true          # no new entry after an overnight gap > 3 x 60-day vol in t-5..t
+      gap_sigma: 3.0
+      gap_lookback: 5
+      decile: 0.1               # enter bottom / top decile
+      keep_quantile: 0.2        # keep while in the extreme quintile (buy/hold band)
+      tranches: 5               # five overlapping daily tranches, each re-formed every 5 days
+      gross_per_side: 0.5
+      min_names: 20
+      skip: 0                   # 1 = rank on the signal of t-1 (bid-ask bounce check)
+      vix: ^VIX
+      vix_window: 252
+      vix_cap: 2.0
+      min_price: 5              # local store only: raw close
+      min_dollar_volume: 2.0e+7 # local store only: 60-day median
+    research_local:
+      cost_bps: 5               # per side; also run at 10
+      borrow_bps_year: 50       # on short positions
+
+  # ------------------------------------------------------- qullamaggie swing
+  # Daily-bar approximation of Kullamägi's setups (docs/STRATEGIES.md section 3b), own fill
+  # simulator, research on the full local stock store (scripts/research_qullamaggie.py).
+  # Universe floors, ADR cutoff, EP volume multiple and the market filter are OUR parameters,
+  # not his. The daily Pages build runs the rules on the `universe` list below (today's large
+  # caps, hindsight; demo only) or, without OHLCV, reports "local data only".
+  - id: qm_breakout
+    name: Qullamaggie · Breakout
+    family: qullamaggie
+    enabled: true
+    status: research
+    added: 2026-12-13
+    params: &qm_base
+      mode: breakout
+      snapshot: history/snapshots/local-2026-12/qm_breakout
+      universe_label: US stocks (local store); Pages demo on 60 large caps
+      universe: [AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA, AVGO, JPM, V, MA, UNH, XOM, LLY,
+                 JNJ, PG, HD, COST, MRK, ABBV, CVX, PEP, KO, WMT, BAC, ORCL, CRM, ADBE, AMD,
+                 NFLX, TMO, ACN, MCD, CSCO, ABT, LIN, DHR, TXN, NKE, PM, INTU, QCOM, AMGN, IBM,
+                 CAT, GE, HON, UNP, LOW, SBUX, GS, MS, BLK, AMAT, ISRG, NOW, BKNG, LRCX, MU, DE]
+      # universe (ours)
+      min_price: 5              # raw close, point in time
+      min_dollar_volume: 5.0e+6 # 50-day average, point in time
+      adr_min: 5.0              # ADR% = 100 (mean(high/low, 20) - 1)
+      guards: true              # drop bad bars, lock tickers after unconfirmed jumps / spikes
+      guard_days: 60
+      # leaders (his: top 1-2% by 1/3/6-month return)
+      mom_windows: [21, 63, 126]
+      top_pct: 0.02
+      # consolidation (his: 2 weeks - 2 months, higher lows, rising 10/20-day)
+      base_min: 10              # the high was set at least 10 days ago ...
+      base_max: 40              # ... and is the highest of the last 40 days
+      base_depth_adr: 3.0
+      near_adr: 1.0
+      higher_lows: true
+      ma: 20
+      prior_move: 0.30          # his: 30-100%+ within 1-3 months
+      prior_window: 63
+      # entry and stop
+      entry_stop: prior_low     # prior_low | adr | oracle (look-ahead, sensitivity only)
+      max_stop_adr: 1.0         # his: stop not wider than the ADR
+      min_stop_adr: 0.25        # ours: a closer stop is widened to this
+      # exits (his: sell 1/3-1/2 after 3-5 days, stop to break-even, trail 10/20-day)
+      partial: true
+      partial_days: 3
+      partial_frac: 0.3333
+      breakeven: true
+      trail_ma: 10
+      # portfolio (his FAQ: risk mostly 0.3-0.5%, positions 5-25%)
+      risk_pct: 0.005
+      pos_cap: 0.20
+      max_gross: 1.0
+      max_positions: 10
+      market_filter: none       # none | qqq_10_20 (secondary sources, not his rule)
+      capital: 100000
+      costs:
+        hs_10m_bps: 10          # half spread at $10M daily volume, scales with (dv/$10M)^-0.5
+        hs_min_bps: 1
+        hs_max_bps: 50
+        tick: 0.01              # at least half a cent on the raw price
+        slip_stop_adr: 0.03     # stop orders slip 3% of the ADR
+        slip_market_bps: 2
+        comm_share: 0.005       # IBKR fixed: $0.005/share, min $1, max 1% of value
+        comm_min: 1.0
+        comm_max_pct: 0.01
+        borrow_bps_year: 3000
+    local_research:
+      grid:                     # design 2001-2023: no alternative adopted (docs 3b)
+        base_min: [5, 10]
+        base_depth_adr: [2.0, 3.0, 4.0, 5.0]
+        trail_ma: [10, 20]
+
+  - id: qm_episodic_pivot
+    name: Qullamaggie · Episodic pivot
+    family: qullamaggie
+    enabled: true
+    status: research
+    added: 2026-12-13
+    params:
+      <<: *qm_base
+      mode: ep
+      snapshot: history/snapshots/local-2026-12/qm_episodic_pivot
+      ep_gap: 0.10              # his: gap up 10%+
+      ep_vol_mult: 3.0          # ours: gap-day volume / 50-day average
+      ep_flat_max: 0.3          # ours: max return over the prior 126 days (his: best if flat);
+                                # adopted on 2001-2023 (design Q2)
+      ep_entry: close           # close | next_high | next_open (opening-range proxies)
+      min_dollar_volume: 2.0e+7 # adopted on 2001-2023 (design Q3)
+      partial: false            # his EP has no partial-sell rule
+    local_research:
+      grid:
+        ep_vol_mult: [2.0, 3.0, 5.0]
+        trail_ma: [10, 20]
+        ep_flat_max: [0.0, 0.3, 1.0]
+
+  - id: qm_parabolic_short
+    name: Qullamaggie · Parabolic short
+    family: qullamaggie
+    enabled: true
+    status: research
+    added: 2026-12-13
+    params:
+      <<: *qm_base
+      mode: parabolic_short
+      snapshot: history/snapshots/local-2026-12/qm_parabolic_short
+      ps_window: 20
+      ps_move_small: 3.0        # his: +300-1000% for small caps
+      ps_move_large: 0.5        # his: +50-100% for large caps
+      ps_large_dv: 2.5e+8       # ours: size proxy, 50-day dollar volume
+      ps_up_days: 3             # his: up 3-5+ days in a row
+      ps_entry: red_close       # red_close | low_break
+      ps_target: 10             # cover at the 10-day average (his: 10/20-day)
+      partial: false
+    local_research:
+      grid:
+        ps_move_small: [2.0, 3.0, 4.0]
+        ps_up_days: [3, 4, 5]
+        ps_move_large: [0.5, 1.0]
