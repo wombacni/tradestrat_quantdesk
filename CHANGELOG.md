@@ -3,6 +3,17 @@
 Human-written release notes. Every individual commit is also listed on the dashboard's
 Changelog page, and `history/metrics.csv` records how results change run by run.
 
+## 0.4.0 · 2026-12-13
+
+Polish: usable statistics, written-out names, haptic design.
+
+- Volatility shown as a normal daily / weekly / monthly move, today's move as a multiple of a normal day,
+  next-month 68% / 95% price ranges, Low–Extreme levels, big days vs expected, VIX implied daily move
+- Sector and ticker names written out everywhere (market and strategy pages)
+- Rotation map without overlapping labels; volatility list as two-line rows with wrapping filter chips
+- No pinch zoom, no horizontal overflow, no layout jump when switching tabs
+- Animated background, card depth, press feedback and view transitions
+
 ## 0.3.0 · 2026-12-13
 
 Redesign: mobile-first, minimal and technical.

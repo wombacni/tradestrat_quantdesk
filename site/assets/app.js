@@ -1,6 +1,6 @@
 // QuantDesk: hash router + Strategies and History views. Market lives in market.js.
 import { lineChart, cssVar, fmtDate } from "./charts.js";
-import { $, $$, getJSON, pct, sgnPct, num, fix1, cls, esc, stat, head, bindInfo, seg, bindSeg, spark, heatStyle, barList } from "./util.js";
+import { $, $$, getJSON, pct, sgnPct, num, fix1, cls, esc, stat, head, bindInfo, seg, bindSeg, spark, heatStyle, barList, haptic } from "./util.js";
 import { marketView } from "./market.js";
 
 const REPO = "https://github.com/wombacni/tradestrat_quantdesk";
@@ -12,6 +12,8 @@ let manifest = null;
 const series = (i) => cssVar(`--s${(i % 8) + 1}`);
 const colorOf = (id) => series(Math.max(0, manifest.strategies.findIndex((s) => s.id === id)));
 const shortName = (n) => n.split("·").pop().trim();
+const nameOf = (t) => manifest?.names?.[t] || t;
+const legs = (pair) => pair.split("/").map(nameOf).join(" / ");
 const statusTag = (s) => `<span class="status-tag">${STATUS[s] || "Research"}</span>`;
 
 function setStatus() {
@@ -190,7 +192,7 @@ function pairsPanel(root, d) {
     <div class="card">${head("Pairs", { meta: `coint. p < ${d.params.coint_pvalue}`, info: "z = how stretched the spread is vs its 60-day mean. Trades open beyond ±" + x.bands.entry + " and close inside ±" + x.bands.exit + ", only while the Engle-Granger cointegration p-value is below the threshold. Tap a pair for its chart." })}
       <div class="rows-head" style="grid-template-columns:${cols}"><span>Pair</span><span class="r">z</span><span class="r">p-value</span><span class="r">P&amp;L</span></div>
       <div class="rows">${x.pairs.map((p, i) => `<div class="row link ${i === 0 ? "sel" : ""}" data-i="${i}" style="grid-template-columns:${cols}">
-        <div><div class="sym">${p.pair}</div><div class="nm">${pos(p.position)} · β ${num(p.beta)} · ${p.trades} trades</div></div>
+        <div style="min-width:0"><div class="nm-main">${esc(legs(p.pair))}</div><div class="sub"><span class="mono">${p.pair}</span> · ${pos(p.position)} · β ${num(p.beta)} · ${p.trades} trades</div></div>
         <div class="r ${Math.abs(p.z ?? 0) >= x.bands.entry ? "hot" : ""}">${num(p.z, 1)}</div>
         <div class="r ${p.coint_pvalue < d.params.coint_pvalue ? "up" : "faint"}">${num(p.coint_pvalue, 2)}</div>
         <div class="r ${cls(p.pnl)}">${sgnPct(p.pnl, 1)}</div></div>`).join("")}</div>
@@ -200,7 +202,7 @@ function pairsPanel(root, d) {
   const draw = () => {
     const p = x.pairs[sel];
     $$(".row[data-i]", root).forEach((r) => r.classList.toggle("sel", +r.dataset.i === sel));
-    $("#pz-t").textContent = `Spread z · ${p.pair}`;
+    $("#pz-t").textContent = `Spread z · ${legs(p.pair)}`;
     bandChart($("#pz"), p.series.dates, p.series.z, x.bands, color, days);
   };
   $$(".row[data-i]", root).forEach((r) => (r.onclick = () => { sel = +r.dataset.i; draw(); }));
@@ -212,9 +214,9 @@ function momentumPanel(root, d) {
   const x = d.extras, color = colorOf(d.id);
   root.innerHTML = `
     <div class="card">${head("Ranking", { meta: x.mode === "cross_sectional" ? `${d.params.lookback}d − ${d.params.skip}d` : `${d.params.lookback}d trend`, info: x.mode === "cross_sectional" ? `Return over the formation window, skipping the most recent month. The top ${d.params.top_n} are held, equally weighted, rebalanced monthly.` : "Sign of the trailing return decides long or short; each position is sized to the volatility target." })}
-      ${barList(x.ranking.map((r) => ({ label: r.ticker, value: r.score })), color, (v) => sgnPct(v, 1))}</div>
+      ${barList(x.ranking.map((r) => ({ label: nameOf(r.ticker), sub: r.ticker, value: r.score })), color, (v) => sgnPct(v, 1))}</div>
     <div class="card mt">${head("Rebalances", { meta: "last 12" })}
-      <div class="rows">${x.rebalances.slice(-12).reverse().map((r) => `<div class="row" style="grid-template-columns:96px minmax(0,1fr)"><span class="faint mono" style="font-size:12px">${fmtDate(r.date)}</span><span class="mono" style="font-size:12px">${r.holdings.join("  ") || "cash"}</span></div>`).join("")}</div></div>`;
+      <div class="rows">${x.rebalances.slice(-12).reverse().map((r) => `<div class="row" style="grid-template-columns:96px minmax(0,1fr)"><span class="faint mono" style="font-size:12px">${fmtDate(r.date)}</span><span style="font-size:12px;min-width:0">${r.holdings.map((h) => esc((h[0] === "-" ? "Short " : "") + nameOf(h.replace(/^[+-]/, "")))).join(" · ") || "Cash"}</span></div>`).join("")}</div></div>`;
 }
 
 function etfPanel(root, d) {
@@ -226,9 +228,9 @@ function etfPanel(root, d) {
       ${stat("Fit R²", num(x.fit_r2), "last refit")}
       ${stat("Basket", `${x.basket.length}`, `weights sum ${num(x.basket_weight_sum)}`)}
     </div>
-    <div class="card mt">${head(`Spread z · ${x.etf} vs basket`, { right: seg("ez-range", [["252", "1Y"], ["756", "3Y"], ["100000", "All"]], "252", true), info: "z of the cumulative return gap between the ETF and its replicating basket. Above +" + x.bands.entry + ": ETF rich (short ETF, long basket). Below −" + x.bands.entry + ": the reverse." })}<div id="ez"></div></div>
+    <div class="card mt">${head(`Spread z · ${nameOf(x.etf)} vs basket`, { right: seg("ez-range", [["252", "1Y"], ["756", "3Y"], ["100000", "All"]], "252", true), info: "z of the cumulative return gap between the ETF and its replicating basket. Above +" + x.bands.entry + ": ETF rich (short ETF, long basket). Below −" + x.bands.entry + ": the reverse." })}<div id="ez"></div></div>
     <div class="split mt">
-      <div class="card">${head("Replicating basket", { meta: `refit ${d.params.refit_every}d` })}${barList(x.basket.map((b) => ({ label: b.ticker, value: b.weight })), color, (v) => pct(v, 1))}</div>
+      <div class="card">${head("Replicating basket", { meta: `refit ${d.params.refit_every}d` })}${barList(x.basket.map((b) => ({ label: nameOf(b.ticker), sub: b.ticker, value: b.weight })), color, (v) => pct(v, 1))}</div>
       <div class="card">${head(`${x.etf} vs basket`)}<div id="eb"></div></div>
     </div>`;
   const drawZ = (k) => bandChart($("#ez"), s.dates, s.z, x.bands, color, +k);
@@ -264,6 +266,9 @@ async function route() {
   const parts = (location.hash.replace(/^#\/?/, "") || "").split("/").filter(Boolean).map(decodeURIComponent);
   const tab = parts[0] === "strategies" || parts[0] === "s" ? "strategies" : parts[0] === "history" ? "history" : "market";
   $$("[data-tab]").forEach((a) => a.classList.toggle("active", a.dataset.tab === tab));
+  // keep the page height while the next view renders, so the screen does not collapse and jump
+  view.style.minHeight = `${view.offsetHeight}px`;
+  const animate = !route.keepScroll;
   try {
     if (tab === "market") await marketView(view, parts[0] === "m" ? parts[1] : "overview", parts[2]);
     else if (!manifest) view.innerHTML = `<div class="empty">No strategy data in this build yet.</div>`;
@@ -274,7 +279,9 @@ async function route() {
     view.innerHTML = `<div class="empty">Could not load this view.</div>`;
     console.error(e);
   }
+  if (animate) { view.classList.remove("view-enter"); void view.offsetWidth; view.classList.add("view-enter"); }
   if (!route.keepScroll) window.scrollTo(0, 0);
+  requestAnimationFrame(() => (view.style.minHeight = ""));
 }
 
 async function init() {
@@ -286,6 +293,7 @@ async function init() {
   };
   manifest = await getJSON("data/manifest.json").catch(() => null);
   window.addEventListener("hashchange", route);
+  document.addEventListener("click", (e) => { if (e.target.closest("button, .tabbar a, .tick-card, .tile, .scard, .row.link, .vrow")) haptic(); });
   route();
 }
 

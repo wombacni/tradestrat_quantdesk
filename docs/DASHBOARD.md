@@ -1,5 +1,20 @@
 # Dashboard design
 
+## v0.4 polish
+
+- **Fixed viewport.** Pinch and double-tap zoom are disabled (viewport meta plus iOS gesture
+  blocking); horizontal overflow is clipped and every page is checked at 320–430 px widths.
+  The view keeps its height while the next tab renders, so the screen no longer jumps.
+- **Names first.** Sectors and tickers are written out (Technology, Health care, Coca-Cola / PepsiCo);
+  the ticker follows in small mono type. Chart labels use the short names in `config/market.yaml`
+  (`short_names`); strategy tickers are named in `config/names.yaml`.
+- **Statistics in usable units.** See docs/MARKET.md, "Units: per day and per month".
+- **Rotation map** zooms to where sectors are now, clips old trails and places labels without overlaps.
+- **Haptic feel.** Cards have depth and press feedback (scale on tap, lift on hover), views fade in,
+  Android devices get a short vibration on taps (iOS Safari does not allow it).
+- **Living background.** Slowly drifting light and a gliding grid, GPU-only transforms; switched off
+  when the system asks for reduced motion.
+
 ## Principles (v0.3 redesign)
 
 Based on current dashboard and mobile fintech practice: the 5-second rule (the most important

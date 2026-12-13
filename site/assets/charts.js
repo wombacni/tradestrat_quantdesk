@@ -256,48 +256,84 @@ export function rotationChart(container, opts) {
     if (W < 120) return;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.setAttribute("height", H);
-    let ext = 1.5;
-    for (const p of opts.points) for (const [a, b] of [...p.tail, [p.x, p.y]]) ext = Math.max(ext, Math.abs(a - 100), Math.abs(b - 100));
-    ext *= 1.12;
-    const x = (v) => M.l + ((v - (100 - ext)) / (2 * ext)) * (W - M.l - M.r);
-    const y = (v) => M.t + (1 - (v - (100 - ext)) / (2 * ext)) * (H - M.t - M.b);
+    // Extent from where sectors are NOW (tails may leave the box and are clipped), separate per axis
+    // so a cluster spreads out; never tighter than ±0.6 so noise does not look like a trend.
+    const spread = (k) => Math.max(0.6, ...opts.points.map((p) => Math.abs(p[k] - 100))) * 1.35;
+    const ex = spread("x"), ey = spread("y");
+    const x = (v) => M.l + ((v - (100 - ex)) / (2 * ex)) * (W - M.l - M.r);
+    const y = (v) => M.t + (1 - (v - (100 - ey)) / (2 * ey)) * (H - M.t - M.b);
     const q = [
-      { name: "Improving", x0: 100 - ext, x1: 100, y0: 100, y1: 100 + ext, c: opts.colors.Improving },
-      { name: "Leading", x0: 100, x1: 100 + ext, y0: 100, y1: 100 + ext, c: opts.colors.Leading },
-      { name: "Lagging", x0: 100 - ext, x1: 100, y0: 100 - ext, y1: 100, c: opts.colors.Lagging },
-      { name: "Weakening", x0: 100, x1: 100 + ext, y0: 100 - ext, y1: 100, c: opts.colors.Weakening },
+      { name: "Improving", x0: 100 - ex, x1: 100, y0: 100, y1: 100 + ey, c: opts.colors.Improving },
+      { name: "Leading", x0: 100, x1: 100 + ex, y0: 100, y1: 100 + ey, c: opts.colors.Leading },
+      { name: "Lagging", x0: 100 - ex, x1: 100, y0: 100 - ey, y1: 100, c: opts.colors.Lagging },
+      { name: "Weakening", x0: 100, x1: 100 + ex, y0: 100 - ey, y1: 100, c: opts.colors.Weakening },
     ];
+    const cid = `rclip${Math.random().toString(36).slice(2, 7)}`;
+    el("rect", { x: M.l, y: M.t, width: W - M.l - M.r, height: H - M.t - M.b }, el("clipPath", { id: cid }, el("defs", {}, svg)));
     for (const r of q) {
       el("rect", { x: x(r.x0), y: y(r.y1), width: x(r.x1) - x(r.x0), height: y(r.y0) - y(r.y1), fill: r.c, "fill-opacity": 0.06 }, svg);
       const lx = r.x0 < 100 ? x(r.x0) + 8 : x(r.x1) - 8;
       const ly = r.y0 < 100 ? y(r.y0) - 8 : y(r.y1) + 16;
-      el("text", { x: lx, y: ly, "text-anchor": r.x0 < 100 ? "start" : "end", class: "tick", fill: r.c, style: `fill:${r.c};font-weight:600` }, svg).textContent = r.name;
+      el("text", { x: lx, y: ly, "text-anchor": r.x0 < 100 ? "start" : "end", class: "tick", style: `fill:${r.c};font-weight:600;opacity:.8` }, svg).textContent = r.name;
     }
     el("line", { x1: x(100), x2: x(100), y1: M.t, y2: H - M.b, class: "baseline" }, svg);
     el("line", { x1: M.l, x2: W - M.r, y1: y(100), y2: y(100), class: "baseline" }, svg);
-    el("text", { x: (M.l + W - M.r) / 2, y: H - 6, "text-anchor": "middle", class: "tick" }, svg).textContent = "Relative-strength trend (RS-Ratio) →";
+    el("text", { x: (M.l + W - M.r) / 2, y: H - 6, "text-anchor": "middle", class: "tick" }, svg).textContent = "Relative strength vs S&P 500 →";
     const yl = el("text", { x: 12, y: (M.t + H - M.b) / 2, "text-anchor": "middle", class: "tick", transform: `rotate(-90 12 ${(M.t + H - M.b) / 2})` }, svg);
-    yl.textContent = "Momentum of trend (RS-Momentum) →";
+    yl.textContent = "Gaining momentum →";
 
-    for (const p of opts.points) {
-      const pts = [...p.tail, [p.x, p.y]];
-      el("polyline", { points: pts.map(([a, b]) => `${x(a).toFixed(1)},${y(b).toFixed(1)}`).join(" "), fill: "none", stroke: p.color, "stroke-width": 1.25, "stroke-opacity": 0.35, "stroke-linejoin": "round" }, svg);
-      pts.slice(0, -1).forEach(([a, b]) => el("circle", { cx: x(a), cy: y(b), r: 1.75, fill: p.color, "fill-opacity": 0.4 }, svg));
-      const head = el("circle", { cx: x(p.x), cy: y(p.y), r: 5, fill: p.color, stroke: cssVar("--surface"), "stroke-width": 2 }, svg);
-      const lbl = el("text", { x: x(p.x) + 8, y: y(p.y) + 4, class: "end-label", style: "font-weight:600" }, svg);
-      lbl.textContent = p.label;
-      for (const node of [head, lbl]) {
-        node.style.cursor = "default";
-        node.addEventListener("pointerenter", () => {
-          tip.innerHTML = `<div class="t-date">${p.label} · ${p.name || ""}</div><div class="t-row"><span>Quadrant</span><b>${p.quadrant}</b></div><div class="t-row"><span>RS-Ratio</span><b class="num">${p.x.toFixed(2)}</b></div><div class="t-row"><span>RS-Momentum</span><b class="num">${p.y.toFixed(2)}</b></div>`;
-          tip.style.opacity = 1;
-          const rect = svg.getBoundingClientRect();
-          const tx = (x(p.x) / W) * rect.width;
-          tip.style.left = `${tx + 14 + 170 > rect.width ? tx - 184 : tx + 14}px`;
-          tip.style.top = `${(y(p.y) / H) * rect.height}px`;
-        });
-        node.addEventListener("pointerleave", () => (tip.style.opacity = 0));
+    const tails = el("g", { "clip-path": `url(#${cid})` }, svg);
+    const heads = el("g", {}, svg);
+    const labels = el("g", {}, svg);
+    const fs = W < 480 ? 10.5 : 11.5;
+    const placed = []; // label boxes and dots, to avoid overlaps
+    const pts0 = opts.points.map((p) => ({ p, cx: x(p.x), cy: y(p.y) }));
+    pts0.forEach(({ cx, cy }) => placed.push({ x0: cx - 6, x1: cx + 6, y0: cy - 6, y1: cy + 6 }));
+    const hit = (b) => b.x0 < M.l || b.x1 > W - M.r || b.y0 < M.t || b.y1 > H - M.b ||
+      placed.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
+    // place the most crowded points first
+    const order = [...pts0].sort((a, b) => crowd(b) - crowd(a));
+    function crowd(a) { return pts0.filter((o) => Math.hypot(o.cx - a.cx, o.cy - a.cy) < 40).length; }
+
+    for (const { p, cx, cy } of pts0) {
+      const pts = [...p.tail.slice(-4), [p.x, p.y]];
+      el("polyline", { points: pts.map(([a, b]) => `${x(a).toFixed(1)},${y(b).toFixed(1)}`).join(" "), fill: "none", stroke: p.color, "stroke-width": 1.25, "stroke-opacity": 0.3, "stroke-linejoin": "round" }, tails);
+      pts.slice(0, -1).forEach(([a, b], i) => el("circle", { cx: x(a), cy: y(b), r: 1.5, fill: p.color, "fill-opacity": 0.12 + 0.05 * i }, tails));
+      const head = el("circle", { cx, cy, r: 5, fill: p.color, stroke: cssVar("--surface"), "stroke-width": 2 }, heads);
+      bindTip(head, p);
+    }
+    for (const { p, cx, cy } of order) {
+      const w = p.label.length * fs * 0.58 + 4, h = fs + 2;
+      let best = null;
+      for (let ring = 0; ring < 6 && !best; ring++) {
+        const d = 8 + ring * 9;
+        const cands = [[d, 0, "start"], [-d, 0, "end"], [0, -d - 2, "middle"], [0, d + 4, "middle"], [d * 0.8, -d * 0.8, "start"], [-d * 0.8, -d * 0.8, "end"], [d * 0.8, d * 0.8, "start"], [-d * 0.8, d * 0.8, "end"]];
+        for (const [dx, dy, anchor] of cands) {
+          const lx = cx + dx, ly = cy + dy;
+          const x0 = anchor === "start" ? lx : anchor === "end" ? lx - w : lx - w / 2;
+          const b = { x0, x1: x0 + w, y0: ly - h / 2, y1: ly + h / 2 };
+          if (!hit(b)) { best = { lx, ly, anchor, b, far: ring > 0 }; break; }
+        }
       }
+      if (!best) continue; // tooltip still names it
+      placed.push(best.b);
+      if (best.far) el("line", { x1: cx, y1: cy, x2: (best.b.x0 + best.b.x1) / 2, y2: best.ly, stroke: p.color, "stroke-opacity": 0.5, "stroke-width": 1 }, labels);
+      const lbl = el("text", { x: best.lx, y: best.ly + fs * 0.36, "text-anchor": best.anchor, class: "end-label", style: `font-weight:600;font-size:${fs}px;paint-order:stroke;stroke:${cssVar("--surface")};stroke-width:3px` }, labels);
+      lbl.textContent = p.label;
+      bindTip(lbl, p);
+    }
+
+    function bindTip(node, p) {
+      node.style.cursor = "default";
+      node.addEventListener("pointerenter", () => {
+        tip.innerHTML = `<div class="t-date">${p.name || p.label} · ${p.ticker || ""}</div><div class="t-row"><span>Phase</span><b>${p.quadrant}</b></div><div class="t-row"><span>Rel. strength</span><b class="num">${(p.x - 100).toFixed(2)}</b></div><div class="t-row"><span>Momentum</span><b class="num">${(p.y - 100).toFixed(2)}</b></div>`;
+        tip.style.opacity = 1;
+        const rect = svg.getBoundingClientRect();
+        const tx = (x(p.x) / W) * rect.width;
+        tip.style.left = `${tx + 14 + 170 > rect.width ? Math.max(0, tx - 184) : tx + 14}px`;
+        tip.style.top = `${(y(p.y) / H) * rect.height}px`;
+      });
+      node.addEventListener("pointerleave", () => (tip.style.opacity = 0));
     }
   }
   draw();

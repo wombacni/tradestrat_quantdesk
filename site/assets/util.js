@@ -89,6 +89,23 @@ export function barList(items, color, fmt) {
     const w = (Math.abs(i.value) / max) * (hasNeg ? 50 : 100);
     const left = hasNeg ? (i.value >= 0 ? 50 : 50 - w) : 0;
     const c = hasNeg && i.value < 0 ? cssVar("--down") : color;
-    return `<div class="row" style="grid-template-columns:56px 1fr 64px;min-height:36px;padding:6px 4px"><span class="sym">${esc(i.label)}</span><span class="bartrack"><i style="left:${left}%;width:${w}%;background:${c}"></i></span><span class="r">${fmt(i.value)}</span></div>`;
+    return `<div class="row" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 58px;min-height:36px;padding:6px 4px"><div style="min-width:0"><div class="nm-main">${esc(i.label)}</div>${i.sub ? `<div class="sub mono">${esc(i.sub)}</div>` : ""}</div><span class="bartrack"><i style="left:${left}%;width:${w}%;background:${c}"></i></span><span class="r">${fmt(i.value)}</span></div>`;
   }).join("")}</div>`;
 }
+
+/** Wrapping filter chips (same binding as seg). */
+export function chips(id, items, active) {
+  return `<div class="chips" id="${id}">${items.map(([k, l]) => `<button data-k="${k}" class="${String(k) === String(active) ? "on" : ""}">${l}</button>`).join("")}</div>`;
+}
+
+/** Plain-word level from a 1-year percentile. */
+export function level(p) {
+  if (p == null) return ["normal", "–"];
+  if (p < 0.2) return ["low", "Low"];
+  if (p < 0.8) return ["normal", "Normal"];
+  if (p < 0.95) return ["high", "High"];
+  return ["extreme", "Extreme"];
+}
+
+/** Light haptic tick where the platform supports it (Android); a no-op elsewhere. */
+export const haptic = () => { try { navigator.vibrate?.(8); } catch { /* unsupported */ } };

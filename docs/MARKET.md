@@ -29,6 +29,23 @@ Mostly yes, with two caveats the dashboard handles explicitly:
 Rules of thumb used across the page: |z| < 1 is ordinary, 1-2 is notable, ≥ 2 is unusual
 (flagged in orange), ≥ 3 is rare.
 
+### Units: per day and per month, not per year
+
+Annualized volatility (e.g. "20%") is the industry convention, but it is hard to act on. Since v0.4
+the dashboard leads with the units a trader uses and keeps the annualized number as secondary detail:
+
+- **Normal move**: the current EWMA σ per day, and scaled by √5 and √21 to a week and a month
+  (square-root-of-time rule). "S&P 500 normal day ±1.3%" means a typical day moves about that much.
+- **Today vs normal**: the σ move written as a multiple, e.g. "2.3×" = 2.3 times a normal day.
+  Beyond 2× happens on roughly 1 day in 20 if returns were normal.
+- **Next-month range**: price × exp(±σ·√21), the 68% (1σ) and 95% (2σ) range for the next 21 trading days.
+- **Volatility level**: Low / Normal / High / Extreme from the 1-year percentile (<20%, 20–80%, 80–95%, ≥95%).
+- **Big days**: count of beyond-2σ days in the past year vs the ~4.6% a normal distribution would give.
+  Many more than expected = fat tails, so the 2σ ranges understate risk.
+- **VIX implied daily move**: VIX / 100 / √252, e.g. VIX 16 implies about ±1.0% per day for the S&P 500.
+
+The realized-volatility chart is plotted per day (annualized value ÷ √252).
+
 ### The measures
 
 | Measure | Definition | Answers |
