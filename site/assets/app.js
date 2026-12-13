@@ -326,7 +326,7 @@ function researchPanel(root, d) {
       <div class="chart" id="rs-sc"></div>
       <div class="legend"><span><i style="background:${cssVar("--accent")}"></i>Best</span><span><i style="background:${colorOf(d.id)}"></i>Live config</span><span><i style="background:${cssVar("--ink-3")}"></i>Other</span></div></div>
     <div class="card mt">${head("Parameter sets", { meta: `ranked by in-sample · run ${fmtDate(String(rs.run_at).slice(0, 10))}` })}
-      <div class="rows-head" style="grid-template-columns:minmax(0,1fr) 48px 48px 44px"><span>Parameters</span><span class="r">IS</span><span class="r">OOS</span><span class="r">Trades</span></div>
+      <div class="rows-head" style="grid-template-columns:minmax(0,1fr) 48px 48px 44px"><span>Parameters</span><span class="r">IS</span><span class="r">OOS</span><span class="r">${d.intraday ? "Trades" : "Moves"}</span></div>
       <div class="rows">${rs.trials.map((t, i) => `<div class="row ${t === cur ? "sel" : ""}" style="grid-template-columns:minmax(0,1fr) 48px 48px 44px">
         <div class="pchips">${i === 0 ? '<span class="pc best">best</span>' : ""}${t === cur ? '<span class="pc live">live</span>' : ""}${keys.map((k) => `<span class="pc" title="${esc(label(k))}"><em>${esc(label(k))}</em>${esc(fmtP(k, t.params[k]))}</span>`).join("")}</div>
         <span class="r">${num(t.is_sharpe)}</span><span class="r ${cls(t.oos_sharpe)}">${num(t.oos_sharpe)}</span><span class="r faint">${t.trades ?? "–"}</span></div>`).join("")}</div></div>`;

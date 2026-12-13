@@ -75,7 +75,7 @@ def _expand(combo: dict) -> dict:
 
 
 def _stats(r: pd.Series) -> dict:
-    m = metrics.summary(r) if len(r.dropna()) > 20 else {}
+    m = metrics.summary(r) if len(r.dropna()) >= 10 else {}
     return {"sharpe": m.get("sharpe"), "cagr": m.get("cagr"), "max_dd": m.get("max_drawdown")}
 
 
