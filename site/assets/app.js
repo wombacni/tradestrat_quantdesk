@@ -3,6 +3,9 @@ import { lineChart, cssVar, fmtDate } from "./charts.js";
 import { $, $$, getJSON, pct, sgnPct, num, fix1, cls, esc, stat, head, bindInfo, seg, bindSeg, spark, heatStyle, barList, haptic, chips, dotRange, pageHead } from "./util.js";
 import { marketView, marketFind, marketKeys } from "./market.js";
 import { startGlobe } from "./globe.js";
+import { labDesk } from "./lab.js";
+import { tearsheet } from "./tearsheet.js";
+import { paperDetail } from "./paper.js";
 import { initExchangeList } from "./exchange-list.js";
 
 const REPO = "https://github.com/wombacni/tradestrat_quantdesk";
@@ -47,30 +50,21 @@ function axisOf(items) {
 const zeroPos = (lo, hi) => ((0 - lo) / (hi - lo)) * 100;
 const oneLine = (e) => `${VSHORT[e.verdict]}${e.double_cost != null ? ` · ${sg2(e.double_cost)} at double cost` : ""}`;
 
+/** The desk (#/strategies) lives in lab.js; this hands it what only the live config knows. */
 async function strategies(view) {
   const lab = await getJSON("data/lab.json").catch(() => ({ strategies: [] }));
-  const ev = lab.strategies || [], live = liveIds();
-  const notYet = (manifest?.strategies || []).filter((s) => !ev.some((e) => e.id === s.id));
-  const n = ev.length, pass = ev.filter((e) => e.verdict === "pass").length;
-  const h1 = n === 0 ? "No strategy has been tested on the large data set yet." : pass === 0 ? `No strategy has shown a reliable edge yet. ${n} tested on unseen years, after costs.` : `${pass} of ${n} tested strategies passed on unseen years, after costs.`;
-  const [amin, amax] = axisOf(ev);
-  const p = manifest?.portfolio;
-  view.innerHTML = `
-    ${pageHead({ h1: esc(h1), wide: true, meta: manifest?.synthetic ? '<span class="synth">Synthetic data</span>' : "" })}
-    <div class="narrow"><section class="pane" aria-label="Evidence">
-      <div class="ph"><h2>Evidence</h2><span class="r">scored on unseen years, after costs</span><button class="info-btn" data-info="info-ev" aria-label="Explain">i</button></div>
-      <div class="info" id="info-ev"><b>Dot</b> = the result on years the strategy never saw. <b>Line</b> = the 95% range: if it covers zero, luck explains the result as well as skill. <b>Tick</b> = zero, no edge. <b>Sharpe ratio</b> = return per unit of risk (zero means no gain; above about 0.5 is decent). Rows tagged <b>vs SPY</b> show the <b>information ratio</b>: the same measure for what the strategy earned beyond simply holding the S&amp;P 500 (SPY); zero means no better than holding SPY. <b>At double cost</b> = the same figure if trading costs were twice as high. Weak results stay on this list on purpose.</div>
-      <div class="rows">${ev.map((e) => {
-        const inner = `<span class="nm">${esc(shortName(e.name))}${e.benchmark ? `<span class="tagb">vs ${esc(e.benchmark)}</span>` : ""}<small>${esc(oneLine(e))}</small></span><span>${dotRange(e, amin, amax)}</span><span class="n" title="${MET[e.metric]}">${sg2(e.point)}</span>`;
-        return live.has(e.id) ? `<a class="st" href="#/s/${e.id}">${inner}</a>` : `<div class="st">${inner}</div>`;
-      }).join("")}${notYet.map((s) => `<a class="st none" href="#/s/${s.id}"><span class="nm">${esc(shortName(s.name))}<small>Not yet evaluated on the large data set</small></span><span></span><span class="n">–</span></a>`).join("")}</div>
-      ${n ? `<div class="legendline"><span>● result</span><span>— 95% range</span><span>| zero = no edge</span><span>Sharpe ratio; vs SPY: information ratio</span></div>` : ""}
-    </section>
-    ${manifest ? `<section class="card mt">${head("Growth of $1 in this build's backtest", { right: seg("pf-range", RANGES, "all", true), info: `Each strategy replayed over this build's data, after costs, rebased to 1 at the start of the range. Dashed: S&P 500 (${manifest.benchmark}). This is a simulation on the same data the strategy was designed on, not an out-of-sample test: use the Evidence list above to judge a strategy. Strategies with only a few weeks of intraday data are short lines.` })}<div id="pf-chart"></div></section>
-    <details class="pane more mt"><summary>Correlation between strategies</summary><div class="scroll-x" id="pf-corr"></div></details>` : ""}</div>`;
-  bindInfo(view);
-  if (!manifest) return;
-  const ps = p.series;
+  const ids = new Set((lab.strategies || []).map((e) => e.id));
+  await labDesk(view, {
+    notYet: (manifest?.strategies || []).filter((s) => !ids.has(s.id)),
+    liveGrowth: manifest ? liveGrowth : null,
+  });
+}
+
+/** Growth of $1 in the daily live backtests (a simulation on the data the strategies were designed on). */
+function liveGrowth(box) {
+  const ps = manifest.portfolio.series;
+  box.innerHTML = `${head("Growth of $1 in this build's backtest", { right: seg("pf-range", RANGES, "all", true), info: `Each strategy replayed over this build's data, after costs, rebased to 1 at the start of the range. Dashed: S&P 500 (${manifest.benchmark}). This is a simulation on the same data the strategy was designed on, not an out-of-sample test: use the leaderboard to judge a strategy.` })}<div id="pf-chart"></div>`;
+  bindInfo(box);
   const lines = [
     { key: "benchmark", name: manifest.benchmark, color: cssVar("--mute"), dash: "3 4", width: 1.25 },
     ...manifest.strategies.map((s) => ({ key: s.id, name: shortName(s.name), color: colorOf(s.id), width: 1.5 })),
@@ -81,11 +75,6 @@ async function strategies(view) {
   };
   draw("all");
   bindSeg("pf-range", draw);
-  const { ids, matrix } = manifest.correlation;
-  const nm = (id) => shortName(manifest.strategies.find((s) => s.id === id)?.name || id);
-  $("#pf-corr").innerHTML = `<table class="heat"><thead><tr><th></th>${ids.map((id) => `<th><span class="dot" style="background:${colorOf(id)}"></span></th>`).join("")}</tr></thead><tbody>${
-    matrix.map((row, i) => `<tr><td class="lbl"><span class="dot" style="background:${colorOf(ids[i])};margin-right:6px"></span>${esc(nm(ids[i]))}</td>${row.map((v) => `<td style="${heatStyle(v, 1)}">${num(v)}</td>`).join("")}</tr>`).join("")
-  }</tbody></table>`;
 }
 
 // ------------------------------------------------------------------ strategy detail
@@ -96,13 +85,28 @@ async function strategy(view, id, tab = "perf") {
   const lab = await getJSON("data/lab.json").catch(() => ({ strategies: [] }));
   const e = (lab.strategies || []).find((x) => x.id === id);
   if (!STABS.some(([k]) => k === tab)) tab = "perf";
-  const m = d.metrics, color = colorOf(id);
+  const color = colorOf(id);
   view.innerHTML = `
     ${pageHead({ crumb: `<a href="#/strategies">Strategies</a> / ${FAMILY[d.family] || d.family}`, h1: `<span class="title-row"><span class="dot" style="background:${color};width:12px;height:12px"></span>${esc(shortName(d.name))}</span>`, meta: statusTag(d.status), wide: true })}
     <div class="stackv">
       ${evidence(e, d)}
+      <div id="live-root"></div>
+    </div>`;
+  bindInfo(view);
+  liveContent($("#live-root"), d, tab, `#/s/${id}`);
+}
+
+/** The live build (backtest of this build, signals, setup, research, returns): the old page and the tearsheet's Live build tab. */
+async function liveInto(box, id, sub = "perf") {
+  const d = await getJSON(`data/strategies/${id}.json`);
+  liveContent(box, d, sub, `#/s/${id}/live`);
+}
+function liveContent(box, d, tab, base) {
+  if (!STABS.some(([k]) => k === tab)) tab = "perf";
+  const m = d.metrics;
+  box.innerHTML = `<div class="stackv">
       ${d.summary ? `<section class="card"><div class="how"><span class="how-k">How it works</span><p>${esc(d.summary)}</p>${d.intraday ? `<span class="how-tag">Intraday · flat overnight</span>` : ""}</div></section>` : ""}
-      <section class="card">${head("Backtest in this build", { meta: `${fmtDate(m.start)} – ${fmtDate(m.end)}`, info: `This strategy replayed over this build's data, after ${d.cost_bps} bps costs per unit of turnover. It is a simulation on the data the strategy was designed on, not a test on unseen years: for that, see Evidence above. CAGR = average yearly growth; Sharpe ratio = return per unit of risk; max drawdown = the worst fall from a peak.` })}
+      <section class="card">${head("Backtest in this build", { meta: `${fmtDate(m.start)} – ${fmtDate(m.end)}`, info: `This strategy replayed over this build's data, after ${d.cost_bps} bps costs per unit of turnover. It is a simulation on the data the strategy was designed on, not a test on unseen years: for that, see the evidence on the strategy page. CAGR = average yearly growth; Sharpe ratio = return per unit of risk; max drawdown = the worst fall from a peak.` })}
         <div class="stats">
           ${stat("CAGR", pct(m.cagr), `${d.benchmark} ${pct(d.benchmark_metrics.cagr)}`, { klass: cls(m.cagr) })}
           ${stat("Sharpe ratio", num(m.sharpe), `Sortino ${num(m.sortino)}`)}
@@ -112,8 +116,8 @@ async function strategy(view, id, tab = "perf") {
     </div>
     ${seg("st-tabs", STABS, tab, false, "page")}
     <div id="st-body" class="mt"></div>`;
-  bindInfo(view);
-  bindSeg("st-tabs", (k) => { history.replaceState(null, "", `#/s/${id}/${k}`); renderTab(d, k); });
+  bindInfo(box);
+  bindSeg("st-tabs", (k) => { history.replaceState(null, "", `${base}/${k}`); renderTab(d, k); });
   renderTab(d, tab);
 }
 
@@ -491,7 +495,7 @@ async function historyView(view) {
   const [commits, hist, lab] = await Promise.all([getJSON("data/changelog.json").catch(() => []), getJSON("data/history.json").catch(() => []), getJSON("data/lab.json").catch(() => ({ strategies: [] }))]);
   const rows = (lab.strategies || []).flatMap((s) => (s.history || []).map((h) => ({ ...h, id: s.id, name: s.name, metric: s.metric }))).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   const h1 = rows.length ? `${rows.length} research results recorded so far. The latest: ${shortName(rows[0].name)}, ${fmtDate(rows[0].date)}.` : commits.length ? `${commits.length} changes so far. The latest: ${commits[0].subject}` : "Nothing has been recorded yet.";
-  const live = liveIds();
+  const live = new Set([...liveIds(), ...(lab.strategies || []).map((s) => s.id)]);
   view.innerHTML = `
     ${pageHead({ h1: esc(h1), wide: true })}
     <div class="stackv narrow">
@@ -513,16 +517,29 @@ async function historyView(view) {
 }
 
 // ------------------------------------------------------------------ router
+/** A strategy with a research record gets the tearsheet (with a Live build tab if it is in the live config); a live-only one keeps its page. */
+async function strategyRoute(view, id, rest) {
+  const lab = await getJSON("data/lab.json").catch(() => ({ strategies: [] }));
+  const hasRecord = (lab.strategies || []).some((e) => e.id === id);
+  const hasLive = (sid) => !!manifest?.strategies?.some((x) => x.id === sid);
+  if (hasRecord) {
+    let tab = rest.join("/");
+    if (["perf", "signals", "setup", "research"].includes(rest[0])) tab = `live/${rest[0]}`; // links from before the tearsheet
+    await tearsheet(view, id, tab, { hasLive, liveInto });
+  } else if (hasLive(id)) await strategy(view, id, rest[0]);
+  else view.innerHTML = `<div class="empty">No strategy called "${esc(id)}" in this build.</div>`;
+}
 async function route() {
   const view = $("#view");
   const parts = (location.hash.replace(/^#\/?/, "") || "").split("/").filter(Boolean).map(decodeURIComponent);
-  const tab = parts[0] === "strategies" || parts[0] === "s" ? "strategies" : parts[0] === "history" ? "history" : "market";
+  const tab = parts[0] === "strategies" || parts[0] === "s" || parts[0] === "paper" ? "strategies" : parts[0] === "history" ? "history" : "market";
   $$("[data-tab]").forEach((a) => { a.classList.toggle("active", a.dataset.tab === tab); a.toggleAttribute("aria-current", a.dataset.tab === tab); });
   // keep the page height while the next view renders, so the screen does not collapse and jump
   view.style.minHeight = `${view.offsetHeight}px`;
   try {
     if (tab === "market") await marketView(view, parts[0] === "m" ? parts[1] : "overview", parts[2]);
-    else if (parts[0] === "s") { if (!manifest) view.innerHTML = `<div class="empty">No strategy data in this build yet.</div>`; else await strategy(view, parts[1], parts[2]); }
+    else if (parts[0] === "paper") await paperDetail(view, parts[1]);
+    else if (parts[0] === "s") await strategyRoute(view, parts[1], parts.slice(2));
     else if (tab === "history") await historyView(view);
     else await strategies(view);
   } catch (e) {
@@ -542,7 +559,7 @@ async function findAnywhere(q) {
   const hit = (manifest?.strategies || []).find((x) => x.name.toLowerCase().includes(s) || x.id.includes(s));
   if (hit) { location.hash = `#/s/${hit.id}`; return; }
   const ev = (lab.strategies || []).find((x) => x.name.toLowerCase().includes(s) || x.id.includes(s));
-  if (ev) location.hash = "#/strategies";
+  if (ev) location.hash = `#/s/${ev.id}`;
 }
 
 async function init() {

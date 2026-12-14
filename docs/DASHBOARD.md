@@ -76,30 +76,61 @@ today vs S&P 500, risk-appetite spreads. *Volatility*: per-asset drill-down (`#/
 expected ranges, daily moves against a normal day, normal-move history, volatility by horizon, and
 the list of all assets. Methods: [MARKET.md](MARKET.md).
 
-**Strategies** · "evidence first". One row per strategy: the dot (result on unseen years) on a line
-(95% range) against a zero mark, a one-line verdict ("Not proven · +0.14 at double cost"), the figure,
-and a **vs SPY** tag where the figure is an information ratio against the benchmark. Fed by
-`data/lab.json` (below). Strategies in the live config without a result show "Not yet evaluated on
-the large data set"; a result whose id is not in the live config still appears, without a link. Below:
-growth of $1 in this build's backtest (SPY dashed) and the correlation matrix. The old portfolio KPI
-tiles that averaged unlike strategies were removed.
+**Strategies** · the research desk (`#/strategies`, `assets/lab.js`), fed by `data/lab.json`. Top to bottom:
+a headline sentence from the data (how many strategies were tested, how many passed; the closest one and
+which of the three checks it misses by how much) and a facts line (trials run, last research run, benchmarks);
+the **Paper book** (`assets/paper.js`, from `data/paper.json`; one compact card per book with the return since
+start of the model, the Alpaca paper account and the benchmark, holdings with weights, today's signals and the
+implementation shortfall; before the first close it says "Started <date>, first close pending", and without
+`paper.json` the section is not shown; a tap opens `#/paper/<book>`: NAV since start of model, Alpaca paper and
+benchmark, holdings, signals, the fills table with slippage in bp, and for the momentum book the top-20 leaders
+with 6-1 return, 52-week-high proximity and which are held; everything is labelled paper trading, not real
+money); the **leaderboard** (one row per strategy, most credible first; tap a column title to sort and read what the
+column means; filters: verdict chips, family and universe; columns: name with family and universe, verdict
+pill, the out-of-sample figure as dot on its 95% range against a zero mark, CAGR, excess CAGR versus the
+benchmark, max drawdown, figure at double cost, deflated Sharpe, trials, a neutral out-of-sample growth
+sparkline, last change; on a phone name, verdict, dot-range and figure only, plus a sort picker); the
+**risk and return map** (volatility against CAGR, or max drawdown against Sharpe; SPY and QQQ as hollow
+reference points; hover or tap for numbers, a second tap opens the strategy; points hidden by the filters
+are greyed); the **correlation matrix** of out-of-sample daily returns (blank below `min_overlap_days`,
+tap or hover for the pair and its shared days, with a sentence naming the most and least alike pair);
+the **research pipeline** (strategies per stage) and **verdicts** (distribution, tap to filter); the
+**research log** (newest first, before and after figure, ten shown then "Show all"). A strategy in the live
+config without a research record is listed under "Live config, not yet evaluated" and keeps its old page;
+the daily-backtest growth chart sits in a collapsed block at the bottom.
 
-**Strategy** · the **Evidence** block first (verdict sentence, the dot-and-range graphic, the figure,
-95% range, figure at doubled costs, variants tried, deflated Sharpe, unseen years, source and run
-date, caveats, and "how this result changed" once the log has more than one row), then How it works,
-the backtest figures of this build, and tabs Performance · Signals · Setup · Research · Returns.
+**Strategy** · `#/s/<id>/<tab>` (`assets/tearsheet.js`). Strategies with a research record get the
+tearsheet, fetched from `data/lab/<id>.json` when the page opens; each tab renders when opened. Header: name,
+verdict pill, stage, the verdict sentence, universe, benchmark, out-of-sample span, run date; a **key
+figures** strip (Sharpe with range, CAGR against the benchmark, excess return, max drawdown against the
+benchmark, information ratio with range, deflated Sharpe with trials; each has an (i) explanation) and a
+period selector (out of sample, holdout, since 2010, full) that switches the figures, the side-by-side
+table and the Risk tiles. Tabs: **Overview** (growth of $1 on a log scale with strategy, benchmark,
+equal-weight universe and double-cost path and the out-of-sample and holdout spans labelled; underwater
+drawdown; calendar-year bars; side-by-side statistics), **Returns** (monthly heat map, calendar-year table,
+rolling 12-month return, Sharpe and excess, histogram of monthly returns), **Risk** (five deepest drawdowns,
+regimes: market up or down, calm or stormy, named stress windows; VaR, CVaR, capture, beta, alpha),
+**Robustness** (walk-forward folds with changed parameters highlighted and training against test bars,
+parameter sensitivity heat map with selectable axes and the chosen cell outlined, in-sample against
+out-of-sample scatter with the diagonal, cost curve with break-even, deflated Sharpe explained), **Trades**
+(only with a trade log: statistics, R-multiple histogram, exit reasons, recent trades), **History** (the
+runs with their ranges over time and the strategy's log entries), **Method** (data source, universe, costs,
+benchmark, caveats and known biases, data notes, the command to reproduce). A strategy that is also in the
+live config has a **Live build** tab with the daily backtest, signals, setup, research and returns of this
+build (`#/s/<id>/live/<perf|signals|setup|research|returns>`; old links such as `#/s/<id>/signals` redirect
+there). Strategies without a research record keep the previous page (evidence block, backtest, tabs).
+Where a field is null the element is hidden or says why (no benchmark prices, no trade log, regimes need 60
+headline days); a synthetic benchmark shows a banner. `components.json` of portfolio records is not shown.
 
-| Family | Panel |
+| Family | Panel (Live build) |
 |---|---|
 | Pairs | pair table (z, β, cointegration p, half-life, position, trades, P&L); click a row for its z-score chart with entry/exit bands and its P&L |
 | Momentum pullback | holding / setup counts, win rate, holding days of winners and losers, watchlist of the leaders with stage pills and the pullback (in ATR) against the buy zone, latest trades with exit reason |
 | Opening | hit rate, profit factor, t-stat, how often the opening bias held, sample-size note, latest 20 sessions |
 
-Every strategy page opens with a one-paragraph **How it works**. Tabs: Performance · Signals ·
-**Setup** (the rules as a numbered stepper with the trigger values as chips, the research papers
-behind it, the Evolution card, raw parameters collapsed) · **Research** (best in-sample vs
-out-of-sample Sharpe, deflated Sharpe, an IS-vs-OOS scatter of every parameter set, ranked table
-with the live set marked) · Returns.
+The live-build tabs: Performance · Signals · **Setup** (the rules as a numbered stepper, the research
+papers, the Evolution card, raw parameters collapsed) · **Research** (best in-sample vs out-of-sample
+Sharpe, deflated Sharpe, IS-vs-OOS scatter of every parameter set) · Returns.
 
 **History** · research results over time (every row of `history/lab_log.csv`), Sharpe of each
 strategy's backtest per daily run, and the git commit timeline with tags.
@@ -131,22 +162,310 @@ needs no local data store. Weak results are kept on purpose.
    | `caveats` | short list of strings (survivorship, costs not modelled, ...) |
 
    A strategy that appears in several snapshot folders uses the newest `run_date`.
+   Optional fields (`universe`, `benchmark`, `stage`, `holdout`, ...) and the other files of a run
+   folder (`returns.csv`, `trades.csv`, `sensitivity.json`, `folds.json`, `costs.json`) are defined in
+   [RESULTS.md](RESULTS.md); `quantdesk/report.py` writes and reads them.
 2. **`python -m quantdesk.lab record`** scans the snapshot folders and appends a row to
    **`history/lab_log.csv`** (`date,id,metric,point,lo,hi,double_cost,verdict,source,note`) when a
    summary is new or its numbers or verdict changed since the strategy's last row; it does nothing
    when nothing changed. Commit the log with the snapshots: it is how the development is shown.
 3. **`python -m quantdesk.pipeline`** (every source, also the GitHub build) writes
-   **`site/data/lab.json`**: `{generated_at, strategies: [summary + history rows]}`, most credible
-   first (verdict, then lower bound). `python -m quantdesk.lab build` writes only that file.
-   `history/metrics.csv` and `history/research/` keep their own roles.
+   **`site/data/lab.json`** (the index) and **`site/data/lab/<id>.json`** (one tearsheet per
+   strategy that has a `returns.csv`); `python -m quantdesk.lab build` writes the same files without
+   benchmark prices (relative statistics are then null). The files are generated, not committed.
+   `history/metrics.csv` and `history/research/` keep their own roles. The file contract of a result
+   folder (what a research run must write) is [RESULTS.md](RESULTS.md); the schema of the two
+   generated files is below.
+
+## `lab.json` and `lab/<id>.json` (schema version 2)
+
+Written by `quantdesk/lab.py` and `quantdesk/tearsheet.py`. Conventions that hold everywhere:
+
+- **Units.** Returns, drawdowns, alphas, volatility, tracking error, VaR and capture ratios are
+  **decimals** (0.05 = 5%); never percent. Sharpe, Sortino, information ratio, Calmar and beta are
+  plain ratios. Annualisation uses 252 trading days, **no risk-free rate**. CAGR is
+  `prod(1 + r)^(252 / n_days) - 1`.
+- **Dates** are ISO strings `YYYY-MM-DD`. A "month" or "year" is a calendar month or year of the
+  daily series, partial first and last periods included.
+- **Null.** No value is ever NaN or infinite; anything not available is `null`. Every field marked
+  "may be null" below must be handled; arrays of numbers may contain `null` (for example the first
+  12 months of a rolling series).
+- **Out of sample.** `oos_*` fields and the block `periods.oos` describe the **headline period**:
+  the days with `oos` = 1 and `holdout` = 0 (if there is no holdout, `oos` = 1; if no day is flagged, all days). For walk-forward strategies these
+  are the stitched test years. `holdout` is the untouched final period.
+- Files are compact JSON. Sizes with ten strategies: `lab.json` about 35 KB, a tearsheet 75 to 140 KB.
+
+### `lab.json`
+
+| Field | Type | Meaning |
+|---|---|---|
+| `schema_version` | int | 2 |
+| `generated_at` | string | UTC time of the build, `YYYY-MM-DDTHH:MM:SSZ` |
+| `benchmark_source` | string, may be null | `yahoo`, `local` or `synthetic`: where SPY and QQQ came from |
+| `benchmark_synthetic` | bool | true when the benchmark prices are synthetic: **show a banner, relative numbers are not real** |
+| `strategies` | array | one row per strategy (below), most credible first (verdict, then lower bound) |
+| `correlation` | object | `{ids: [string], names: [string], matrix: [[number or null]], overlap_days: [[int]], min_overlap_days: 60, basis: string}`. Correlation of the headline-period daily returns on the dates both strategies have a return; the diagonal is 1; `null` where fewer than `min_overlap_days` days overlap. Rows and columns follow `ids` (alphabetical). |
+| `risk_return` | object | `{points: [...], reference_period: [start, end]}`. Each point: `id`, `name`, `kind` (`strategy` or `reference`; the references are `SPY` and `QQQ` over `reference_period`, the union of the strategies' headline periods, and are absent when no benchmark prices were loaded), `oos_cagr`, `oos_vol_ann`, `oos_sharpe`, `oos_max_drawdown`, `start`, `end`, `n_days`. Plot volatility on x, CAGR on y. |
+| `stage_counts` | object | `{idea, research, candidate, paper, live, retired: int}` |
+| `verdict_counts` | object | `{pass, inconclusive, no_edge, lags_benchmark, loses: int}` |
+| `total_trials` | int | sum of `n_trials` over the strategies (variants looked at) |
+| `log` | array | the research log, every row of `history/lab_log.csv`, oldest first: `{date, id, metric, point, lo, hi, double_cost (number or null), verdict, source, note}` |
+
+**`strategies[]` row.** Fields of the result summary: `id`, `name`, `family` (free text, as the
+author wrote it), `universe` (string, may be empty), `stage` (`idea`, `research`, `candidate`,
+`paper`, `live`, `retired`), `verdict` (`pass`, `inconclusive`, `no_edge`, `lags_benchmark`,
+`loses`), `verdict_text` (one sentence), `metric` (`sharpe` or `information_ratio`: what `point`
+is), `benchmark` (string, may be null: the benchmark the author declared), `point`, `lo`, `hi` (the
+out-of-sample figure and its 95% bootstrap interval; `lo` and `hi` may be null), `double_cost`
+(same figure at double costs, may be null), `deflated_sharpe` (may be null), `n_trials` (int, may be
+null), `period` (`[start, end]` of the headline period, may be null), `source` (string),
+`run_date`, `caveats` (array of strings), `holdout` (object or null, as in RESULTS.md).
+Added by the build:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `run` | string | name of the run folder the shown record comes from |
+| `runs` | array | every run of this id, oldest first: `{run, run_date, point, lo, hi, verdict, is_latest}` (for the development view) |
+| `n_runs` | int | `runs.length` |
+| `history` | array | this strategy's rows of the research log: `{date, point, lo, hi, double_cost, verdict, note}` |
+| `last_change` | object or null | the last log row: `{date, note, verdict, previous_verdict (may be null), verdict_changed (bool), point, previous_point (may be null)}` |
+| `benchmark_id` | string | benchmark actually used (`benchmark` or `SPY` by default) |
+| `benchmark_is_default` | bool | true when the summary names no benchmark and SPY was assumed |
+| `has_tearsheet` | bool | `lab/<id>.json` exists |
+| `tearsheet_error` | string or null | why the tearsheet could not be built |
+| `spark_oos_growth` | array of 52 numbers, or null | growth of 1 over the headline period, evenly spaced, last point exact |
+| `oos_cagr`, `oos_vol_ann`, `oos_sharpe`, `oos_max_drawdown` | number or null | headline-period statistics of `returns.csv` (decimals; drawdown is negative) |
+| `oos_excess_cagr` | number or null | headline-period CAGR minus the benchmark's CAGR |
+| `oos_information_ratio` | number or null | information ratio against the benchmark, computed from the returns. For a `metric` of `information_ratio` it equals `point`; otherwise it is an extra |
+| `oos_days` | int or null | number of days in the headline period |
+| `benchmark_oos_cagr` | number or null | benchmark CAGR over the same days |
+
+The headline figure on the overview is `point` with its range `lo`..`hi`; `oos_*` come from the
+returns and can differ slightly from `point` because the summary is rounded or was made by the
+author's own code (the build checks them against each other when the files are converted).
+
+### `lab/<id>.json` (the tearsheet)
+
+Top-level keys: `schema_version`, `id`, `info`, `meta`, `benchmark`, `windows`, `headline_block`,
+`periods`, `curves`, `tables`, `regimes`, `trades`, `sensitivity`, `folds`, `costs`, `data_notes`,
+`runs`, `history`, `last_change` (the last three as in the index row).
+
+**`info`**: the summary fields listed for the index row (`id` to `holdout`) as the author wrote them.
+
+**`meta`** (any key may be missing): `command` (string, how to reproduce), `known_biases` (array of
+strings), `data_source`, `returns_source` (which series `ret` is), `trades_scope` (string),
+`cost_note`, `cash`, `git_sha` or `git_commit`, `run_date` or `run_at`, `universe`.
+
+**`benchmark`**: `{id, label, source, synthetic (bool), is_default (bool), available (bool), reason
+(string or null, why it is unavailable)}`. When `available` is false every `benchmark`, `relative`
+and `regimes` field is null and `curves` benchmark series are null.
+
+**`windows`**: `{full: [start, end], oos: [start, end] or null, holdout: [start, end] or null,
+headline_period: [start, end] or null, oos_start, holdout_start}` (dates or null).
+
+**`headline_block`**: `"oos"` (or `"full"` when there are no out-of-sample days): which entry of
+`periods` is the headline.
+
+**`periods`**: four blocks, `full` (all rows), `oos` (headline period), `holdout`, `since_2010`
+(2010 onward; `note` carries the survivorship warning: stock-level results before 2010 are
+survivorship-biased). Each block:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `name`, `label`, `note` | string, string, string or null | key, display label, explanation |
+| `available` | bool | false when the block has fewer than 20 days; then `strategy`, `benchmark`, `bench_ew`, `relative`, `start`, `end` are null |
+| `n_days`, `start`, `end` | int, date, date | extent |
+| `strategy` | stats object | the strategy |
+| `benchmark` | stats object or null | the benchmark on the same days |
+| `bench_ew` | stats object or null | the equal-weight holding of the same point-in-time universe (only when `returns.csv` has `bench_ew`) |
+| `relative` | relative object or null | strategy against the benchmark |
+
+*Stats object* (all may be null when undefined): `start`, `end`, `n_days`, `years`, `total_return`,
+`cagr`, `vol_ann`, `sharpe`, `sharpe_lo95`, `sharpe_hi95` (stationary block bootstrap, 95%, 2000
+resamples for the strategy in `oos`, 1000 elsewhere; the benchmark has the interval in `full` and
+`oos` only), `sortino` (mean over downside deviation, target 0), `max_drawdown` (negative),
+`max_drawdown_start` (the peak day), `max_drawdown_trough`, `calmar` (cagr / |max drawdown|),
+`best_day`, `worst_day`, `best_month`, `worst_month`, `positive_months_share`, `skew_daily`,
+`excess_kurtosis_daily`, `var95_daily` and `cvar95_daily` (5th percentile of daily returns and the
+mean of the days at or below it; negative numbers), `avg_exposure` (mean gross exposure; null for
+benchmarks or without an `exposure` column), `time_in_market` (share of days with exposure above
+zero, or with a non-zero return if there is no exposure column), `time_in_market_basis`
+(`"exposure"` or `"nonzero_return"`).
+
+*Relative object*: `n_days`, `beta` (OLS on daily returns), `alpha_ann` (intercept times 252),
+`alpha_t` (t statistic of the intercept, null for a perfect fit), `tracking_error_ann`,
+`active_return_ann` (mean daily active return times 252), `excess_cagr` (CAGR difference),
+`information_ratio` with `information_ratio_lo95` and `information_ratio_hi95` (annualised Sharpe of
+the active return and its bootstrap interval), `up_capture` and `down_capture` (mean strategy
+return over mean benchmark return on benchmark up days and down days; ratios, daily arithmetic
+means), `correlation`, `n_months`, `months_beating_share`, `n_years`, `years_beating_share` (share
+of calendar months and years in which the strategy beat the benchmark; partial years count).
+
+**`curves`** (weekly: the last trading day of each week, the final day always included). All arrays
+have the length of `dates`:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `dates` | array of date | |
+| `sampling` | string | description of the sampling |
+| `oos_start`, `holdout_start` | date or null | first out-of-sample and first holdout day: draw vertical markers |
+| `growth.strategy`, `growth.benchmark`, `growth.bench_ew`, `growth.strategy_2x_cost` | array of number, or null | growth of 1 from the first date of the file (the strategy at base costs; at double costs; the benchmark; the equal-weight universe). Null as a whole when the input is missing. |
+| `drawdown.strategy`, `drawdown.benchmark` | array of number (0 or negative) | underwater curves |
+| `rolling_return_12m.strategy`, `.benchmark` | array of number or null | trailing 252-day compounded return; null for the first year |
+| `rolling_sharpe_12m.strategy`, `.benchmark` | array of number or null | trailing 252-day Sharpe; null for the first year |
+| `rolling_excess_return_12m` | array of number or null, or null | strategy minus benchmark rolling return |
+
+**`tables`**:
+
+- `calendar_years[]`: `{year, strategy, benchmark, bench_ew, excess_vs_benchmark, n_days, partial}`
+  (returns are compounded daily returns; `partial` marks a first or last year with under 240 days;
+  `benchmark`, `bench_ew` and `excess_vs_benchmark` may be null).
+- `monthly_grid`: `{months: ["Jan", ... "Dec"], years: [int], returns: [[number or null] x 12 per
+  year], year_total: [number]}`; `returns[i][m]` is the compounded return of month `m` (0 = Jan) of
+  `years[i]`, null where the file has no data.
+- `drawdowns[]`: up to five deepest episodes, deepest first: `{start (the peak day), trough,
+  recovery (date or null), recovered (bool), depth (negative), length_days (calendar days from the
+  peak to the recovery, or to the last date when not recovered), days_to_trough, days_to_recover
+  (int or null)}`. Show "not recovered" when `recovered` is false.
+- `monthly_histogram`: `{bin_width, bins: [{bin_lo, bin_hi, strategy_count, benchmark_count (null
+  without a benchmark)}]}` over all months of the file, common bins.
+
+**`regimes`** (null without a benchmark or with under 60 headline days; computed on the headline
+period): `direction` and `volatility` are arrays of two rows, `stress` of seven.
+Direction rows are the months in which the benchmark was up or down; volatility rows are the months
+with benchmark realised volatility above or below the median month (`volatility_median_ann` is that
+median). Row: `{regime, n_months, strategy_ann_return, benchmark_ann_return, strategy_hit_rate,
+benchmark_hit_rate, strategy_avg_month, benchmark_avg_month}` (annual returns compound the monthly
+returns; hit rate is the share of months above zero). `stress[]`: `{window, start, end, covered
+(bool), n_days, strategy_return, benchmark_return, strategy_max_drawdown, benchmark_max_drawdown}`;
+windows are 2000-03 to 2002-10, 2007-10 to 2009-03, 2011-05 to 2011-10, 2015-08 to 2016-02, 2018-10
+to 2018-12, 2020-02 to 2020-03 and 2022-01 to 2022-10; when `covered` is false (the headline
+period does not span the window) the numbers are null.
+
+**`trades`** (null without a trade log): `{scope_note (string or null: what the log belongs to),
+basis ("ret" or "r_multiple": the unit of avg_win, avg_loss, expectancy and the extremes),
+basis_note, n_trades, trades_per_year, first_entry, last_exit, win_rate, avg_win, avg_loss
+(negative), payoff_ratio (avg_win / |avg_loss|), expectancy, median_trade, best_trade, worst_trade,
+avg_holding_days_winners, avg_holding_days_losers, avg_holding_days, r_multiple (object or absent),
+exit_reasons, recent}`. `r_multiple`: `{n, mean, median, share_at_least_1r, share_at_least_3r, p10,
+p90, bins: [{bin_lo, bin_hi, count}] (0.5 R wide from -3 to +6, the tails clipped into the end
+bins), bins_note}`. `exit_reasons[]`: `{exit_reason, count, share, avg_result (in `basis` units),
+win_rate}`. `recent[]`: the 20 most recent trades by exit date, newest first, with the columns of
+`trades.csv` (`id, symbol, side, entry_date, exit_date, days, ret, r_multiple, exit_reason, setup`;
+any may be null).
+
+**`sensitivity`** (null without `sensitivity.json`): `{metric, period, axes: {name: [values]},
+chosen: {name: value}, n_trials_total, n_rows, rows: [{params, is, oos (may be null), ...}], grids,
+is_vs_oos_points, is_summary}`. `rows` is `sensitivity.json` as written (extra keys such as `cagr`,
+`max_dd`, `trades` may be present). `grids[]` is one heat map per pair of axes that have two or more
+values: `{x_axis, y_axis, x_values, y_values, is_mean, n_rows, oos_mean (or null), chosen_x_index,
+chosen_y_index}`; `is_mean[y][x]` is the mean in-sample `metric` of the rows with those two
+values (the other axes averaged), null where there is no row; `chosen_*_index` locate the chosen
+parameter set (null if not on the axes). `is_vs_oos_points` is `[{params, is, oos}]` for rows that
+have both, else null. `is_summary`: `{min, median, max, share_positive, chosen, chosen_percentile}`
+of the in-sample values (null without values); `chosen_percentile` is the share of rows at or below
+the chosen one (a chosen set near 1.0 is the best of its grid).
+
+**`folds`** (null without `folds.json`): `{folds (as in folds.json: train, test, params,
+train_metric, test_metric, metric), points: [{test_start, test_end, train_metric, test_metric,
+params}], n_folds, mean_train_metric, mean_test_metric, share_positive_test, n_param_changes}`.
+Plot `train_metric` against `test_metric` per fold for the in-sample vs out-of-sample view.
+
+**`costs`** (null without `costs.json`): `{x_key ("bps_per_side" or "cost_mult"), x_label, levels:
+[{<x_key>, sharpe, cagr, ...}] sorted by cost, breakeven_sharpe, breakeven_cagr}`. Each break-even
+is `{breakeven (number or null), extrapolated (bool), note}`: the cost level at which the metric
+crosses zero, interpolated between two measured levels, or extrapolated linearly from the last two
+when all are positive; null with a `note` when it is already non-positive at the lowest level.
+
+**`data_notes`**: array of strings the page should show as small print (assumed benchmark,
+synthetic benchmark, missing columns).
+
+## Paper book: `paper.json` (schema version 1)
+
+A forward paper-trading book for two frozen research results, started 2026-12-14, so their
+development is measured on data no backtest has seen. Code `quantdesk/paper.py`, parameters
+`config/paper.yaml`, committed files `history/paper/`, generated file `site/data/paper.json`
+(not committed). Two layers per book:
+
+- **Model book**: the rules applied exactly at daily closes from free (Yahoo) daily bars, as the
+  backtests assume, no execution risk. Costs: 5 bp per side on stocks, 2 bp on SPY, QQQ, DIA and
+  4 bp on IWM (the research assumptions). Runs in the daily close build, needs no keys.
+- **Alpaca book**: the same signals sent as market-on-close orders to an Alpaca PAPER account
+  (`.github/workflows/paper.yml`, 15:38 ET), valued from the fills and the official closes. The
+  difference between the two books is the **implementation shortfall**.
+
+Books (`id`): `mom_rot_ndx100` (Nasdaq-100 momentum, 6-1 month return, top 5 equal weight,
+monthly rebalance on the last trading day, built once on the start date, benchmark QQQ) and
+`meanrev_etf_opt` (SPY, QQQ, IWM, DIA, long when IBS < 0.15, sell when IBS > 0.5, no regime
+filter, benchmark SPY). Each takes 50% of the account (momentum 5 x 10%, ETFs 4 x 12.5%).
+
+**Committed files** (append-only, one row per date, idempotent):
+
+| File | Columns |
+|---|---|
+| `model_<id>.csv` | `date, ret, nav, gross_ret, cost, turnover, exposure, n_pos, holdings`. `nav` is 100 at the close before the first row's costs; `holdings` are the weights after that close's decision (`SYM:0.2000|SYM:...`, share of the sleeve) |
+| `alpaca_<id>.csv` | `date, sleeve_equity, ret, nav, pnl, exposure, n_pos, account_equity, holdings` (`SYM:qty`). Daily P&L = shares held x close change + for each fill shares x (close - fill price); the sleeve starts at 50% of the account's previous equity |
+| `alpaca_fills.csv` | `date, sleeve, symbol, side, qty, fill_price, fill_time (ET), ref_close, slippage_bp`. `slippage_bp` is positive when the fill is worse than the official close (buy above, sell below). No account number or order ids |
+| `state.json` | `asof, start, members` (today's Nasdaq-100 list), `signals` (per book, as of `asof`), `leaders`, `model` and `alpaca` holdings per book |
+
+**`paper.json`** (`python -m quantdesk.paper build --out site/data`, every run of the Pages build;
+built from the committed files, benchmarks fetched at build time):
+
+```json
+{ "version": 1, "generated": "2026-12-15T22:41:00Z", "start": "2026-12-14", "asof": "2026-12-14",
+  "members_source": "wikipedia",
+  "alpaca_feed": { "intraday": "iex", "history": "sip" },
+  "notes": ["..."],
+  "books": [ {
+    "id": "mom_rot_ndx100", "name": "...", "benchmark": "QQQ", "sleeve": 0.5,
+    "record": "mom_rot_ndx100",
+    "start": "2026-12-14", "alpaca_start": "2026-12-14" | null,
+    "status": "running" | "waiting for the first close",
+    "model": { "nav": [{ "date", "nav", "ret" }], "holdings": [{ "symbol", "weight" }],
+               "trades": [{ "date", "symbol", "side", "weight_change", "sleeve" }],
+               "cost_bps": 5 },
+    "alpaca": null | { "nav": [{ "date", "nav", "ret" }],
+               "holdings": [{ "symbol", "qty", "weight" }], "sleeve_equity": 50012.3,
+               "account_equity": 100024.6,
+               "fills": [{ "date", "symbol", "side", "qty", "fill_price", "fill_time",
+                           "ref_close", "slippage_bp" }] },
+    "benchmark_nav": [{ "date", "nav" }],
+    "return_since_start": { "model": 0.012, "alpaca": 0.010 | null, "benchmark": 0.008 | null },
+    "signals": { ... },
+    "implementation_shortfall": null | { "since": "2026-12-14", "cumulative": -0.0021,
+        "series": [{ "date", "model_nav", "alpaca_nav", "diff" }], "avg_slippage_bp": 3.2,
+        "n_fills_with_reference": 12,
+        "per_trade": [{ "date", "symbol", "side", "slippage_bp" }] },
+    "leaders": null | [{ "rank", "symbol", "score_6_1", "high_52w", "in_book" }]
+  } ] }
+```
+
+- NAVs are 100 at the first row; `benchmark_nav` is rebased to 100 at the model's first date and
+  runs to its last date. Weights in `model.holdings` are shares of the SLEEVE (0.2 = 20% of the
+  sleeve = 10% of the account); in `alpaca.holdings` they are market value over the sleeve equity.
+- `signals` of the momentum book: `{ "rebalance_today", "next_rebalance" (approximate, holidays
+  ignored), "target": [{ "symbol", "weight" }], "universe_size" }`; of the ETF book:
+  `{ "signals": [{ "symbol", "ibs", "entry", "hold", "weight" }] }` (`weight` is the sleeve share
+  the rule asks for after the last close: 0 or 0.25).
+- `leaders` (momentum book only): the 20 best Nasdaq-100 names by the 6-1 month return, with the
+  52-week-high proximity (1.0 = at the high). The universe is TODAY's membership, which is the
+  point-in-time membership today.
+- `implementation_shortfall.cumulative` is Alpaca NAV over its first common close minus the model's
+  over the same span (negative: the real book trailed the model). Both books start the comparison
+  at the first date both have a row, so a later Alpaca start does not distort it.
+- Missing pieces are `null` or empty lists; with no history yet every book has
+  `status: "waiting for the first close"` and empty series.
+- The Alpaca book's intraday signal uses the IEX feed (free plan), whose high and low can differ
+  from the consolidated tape; the model book uses the consolidated daily bar.
 
 ## Tech
 
 Plain HTML + ES modules, no framework, no build step. `charts.js` is a dependency-free SVG
-line/area chart with crosshair tooltip (mouse and touch), a rotation scatter and the Selected
+line/area chart (linear or log, with labelled spans) with crosshair tooltip (mouse and touch), grouped bar and
+histogram chart, labelled scatter with reference lines and diagonal, heat-map table, a rotation scatter and the Selected
 panel's one-line chart. Data is fetched from `site/data/*.json`. Hash routing (`#/`, `#/m/rotation`,
-`#/m/vol/<ticker>`, `#/strategies`, `#/s/<id>/<tab>`, `#/history`) works on GitHub Pages without
-server rewrites. Modules: `app.js` (router, Strategies, Strategy, History), `market.js`,
+`#/m/vol/<ticker>`, `#/strategies`, `#/s/<id>/<tab>`, `#/paper/<book>`, `#/history`) works on GitHub Pages without
+server rewrites. Modules: `app.js` (router, live-build panels, History), `lab.js` (research desk), `tearsheet.js` (tearsheet tabs), `paper.js` (paper book), `lab-kit.js` (formats, pills, figure strips, tables), `market.js`,
 `exchanges.js` (sessions, shared), `exchange-list.js` (status button and list), `globe.js`, `util.js`.
 
 If the dashboard outgrows this (e.g. interactive parameter sweeps in the browser), the upgrade path

@@ -17,7 +17,7 @@
   <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <script>
-    try { const t = localStorage.getItem("qd-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    try { const t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("qd-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
   <link rel="stylesheet" href="assets/style.css">
 </head>
