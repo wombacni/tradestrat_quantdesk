@@ -218,3 +218,121 @@ def parse_fred_csv(text: str, name: str = "dtb3") -> pd.DataFrame:
 
 def fetch_rates(series: str = "DTB3", get=http_get) -> pd.DataFrame:
     return parse_fred_csv(get(FRED_CSV.format(id=series)), series.lower())
+
+
+# ------------------------------------------------------------- Nasdaq-100 membership
+# Source: Wikipedia, "Historical components of the Nasdaq-100": one row per change (effective
+# date, ticker added, ticker removed) from 2007-02-01 on, each row citing a Nasdaq press
+# release. Intervals are rebuilt BACKWARDS from today's member list ("List of NASDAQ-100
+# companies"): the set before a change is the set after it minus the additions plus the
+# removals. There is no free point-in-time list before 2007, so none is invented: the first
+# date is the first logged change (``NDX_FIRST_DATE`` in the output's ``start`` column).
+NDX_CHANGES_URL = ("https://en.wikipedia.org/w/api.php?action=parse&format=json&formatversion=2"
+                   "&prop=wikitext&page=Historical_components_of_the_Nasdaq-100")
+NDX_CURRENT_URL = ("https://en.wikipedia.org/w/api.php?action=parse&format=json&formatversion=2"
+                   "&prop=wikitext&page=List_of_NASDAQ-100_companies")
+# The change log names an entity by the ticker it had on the day (PCLN, then BKNG), today's list
+# by its current one; both must give one label, the one Yahoo serves for the whole history.
+NDX_ALIASES = {"PCLN": "BKNG", "KFT": "MDLZ", "NWSA": "FOXA", "NLOK": "GEN", "FI": "FISV"}
+# Gaps of the change log found by comparing the rebuilt sets with dated revisions of Wikipedia's
+# own member lists (2009-06-30, 2012-12-31, 2016-12-28, 2019-12-31, 2021-12-27, 2023-12-29).
+# (ticker, start, end): "first" = the first logged change; a start/end None keeps the rebuilt one.
+NDX_PATCHES = [
+    ("CMCSA", "first", None),            # in the 2009 and 2012 lists; the log adds it in 2014
+    ("DISCK", "2014-12-22", None),       # multi-class members of the Dec 2014 rule change are
+    ("LMCK", "2014-12-22", None),        # missing in the log (their removals are logged)
+    ("BRCM", "first", "2016-02-01"),     # Broadcom Corp: in the 2009 list, never removed in the log
+]
+
+
+def _ndx_ticker(cell: str) -> str:
+    m = re.search(r"[A-Z][A-Z0-9.\-]*", cell)
+    return NDX_ALIASES.get(m.group(0), m.group(0)) if m else ""
+
+
+def parse_ndx_changes(wikitext: str) -> pd.DataFrame:
+    """Change table of the 'Historical components' page -> ``date, added, removed`` (one
+    ticker per column and row; a row with only one side leaves the other empty)."""
+    start = wikitext.index("!Ticker")
+    end = wikitext.index("\n|}", start)
+    rows = []
+    for block in re.split(r"\n\|-\s*(?=\n)", wikitext[start:end])[1:]:
+        cells = [c.strip() for c in re.split(r"\n\|", "\n" + block.strip())][1:]
+        if len(cells) != 6:
+            continue
+        d = pd.to_datetime(cells[0], errors="coerce")
+        if pd.isna(d):
+            continue
+        rows.append((d, _ndx_ticker(cells[1]), _ndx_ticker(cells[3])))
+    out = pd.DataFrame(rows, columns=["date", "added", "removed"])
+    return out.sort_values("date", kind="stable").reset_index(drop=True)
+
+
+def parse_ndx_current(wikitext: str) -> list[str]:
+    """Tickers of today's constituents table (first column ``| TICKER || Company ...``)."""
+    return sorted({_ndx_ticker(t) for t in re.findall(r"^\|\s*([A-Z][A-Z0-9.\-]*)\s*\|\|",
+                                                      wikitext, re.M)})
+
+
+def build_ndx_membership(changes: pd.DataFrame, current: list[str],
+                         patches=NDX_PATCHES) -> pd.DataFrame:
+    """Intervals ``ticker, start, end`` (end exclusive, NaT = still a member), from walking the
+    change log back from the current member list. Members of the set before the first logged
+    change start on that change's date. Additions that are not in the running set (a log
+    inconsistency) are ignored on the way back and counted in ``attrs["inconsistencies"]``."""
+    ch = changes.sort_values("date", kind="stable")
+    members = set(current)
+    start = {t: None for t in members}                      # None = member since before ...
+    rows: list[tuple] = []
+    problems = []
+    for d, a, r in ch.iloc[::-1][["date", "added", "removed"]].itertuples(index=False):
+        if a:
+            if a in members:
+                members.discard(a)
+                rows.append((a, d, start.pop(a)))
+            else:
+                problems.append((d, "added but not a member after", a))
+        if r:
+            if r in members:
+                problems.append((d, "removed but already a member before", r))
+            else:
+                members.add(r)
+                start[r] = d                                # left on d: interval ends there
+    first = ch["date"].min()
+    rows += [(t, first, e) for t, e in start.items()]
+    # NB: `start` holds the END date of each interval walked back so far (None = open)
+    out = pd.DataFrame(rows, columns=["ticker", "start", "end"])
+    out["start"], out["end"] = pd.to_datetime(out["start"]), pd.to_datetime(out["end"])
+    for t, s0, e0 in patches:
+        s_ = first if s0 == "first" else pd.Timestamp(s0)
+        sel = out["ticker"] == t
+        if sel.any():
+            i = out[sel]["start"].idxmin()
+            out.loc[i, "start"] = s_
+        else:
+            out.loc[len(out)] = [t, s_, pd.Timestamp(e0) if e0 else pd.NaT]
+    out = out[out["end"].isna() | (out["start"] < out["end"])]   # removed on the first date: gone
+    out = out.sort_values(["ticker", "start"]).reset_index(drop=True)
+    out.attrs["inconsistencies"] = problems
+    return out
+
+
+def wikipedia_get(url: str, timeout: int = 60) -> str:
+    """GET with a descriptive agent: Wikipedia's API refuses python-requests' default (403)."""
+    import requests
+
+    r = requests.get(url, timeout=timeout, headers={"User-Agent": "quantdesk-research/0.1"})
+    r.raise_for_status()
+    return r.text
+
+
+def fetch_ndx_membership(get=wikipedia_get) -> tuple[pd.DataFrame, dict]:
+    """Download both Wikipedia pages and build the intervals; returns (intervals, info)."""
+    changes = parse_ndx_changes(json.loads(get(NDX_CHANGES_URL))["parse"]["wikitext"])
+    current = parse_ndx_current(json.loads(get(NDX_CURRENT_URL))["parse"]["wikitext"])
+    m = build_ndx_membership(changes, current)
+    info = {"url": NDX_CHANGES_URL, "changes": len(changes), "current": len(current),
+            "first_date": str(changes["date"].min().date()),
+            "inconsistencies": [(str(d.date()), why, t) for d, why, t in
+                                m.attrs.get("inconsistencies", [])]}
+    return m, info

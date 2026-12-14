@@ -1,0 +1,42 @@
+{
+ "id": "swing_sp500",
+ "name": "Momentum swing, S&P 500 members as of each date",
+ "family": "momentum_swing",
+ "stage": "research",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Out-of-sample information ratio of the book against SPY: -0.55 (95% interval -1.05 to -0.17); it earned 1.5% a year against 10.5% for SPY because it is invested about 10% of the time. With idle cash in SPY (selection return) the ratio is -0.01 (interval -0.43 to +0.36); does not pass the tests fixed in advance.",
+ "metric": "information_ratio",
+ "benchmark": "SPY",
+ "benchmarks": [
+  "ew:sp500"
+ ],
+ "universe": "S&P 500 members as of each date",
+ "point": -0.5501989292176285,
+ "lo": -1.046505458991879,
+ "hi": -0.16649751688446823,
+ "double_cost": -0.5707036556922892,
+ "deflated_sharpe": 3.69729705669281e-08,
+ "n_trials": 101,
+ "period": [
+  "2004-01-12",
+  "2021-12-31"
+ ],
+ "source": "Local store, Yahoo daily bars",
+ "run_date": "2026-12-14",
+ "holdout": {
+  "period": [
+   "2022-01-01",
+   "2026-12-11"
+  ],
+  "point": -0.557244623391081,
+  "lo": -1.3911581477851538,
+  "hi": 0.2090253741057996,
+  "read_count": 1
+ },
+ "caveats": [
+  "No delisted stocks in the data: long results are flattered, mostly before 2010",
+  "Daily bars: the intraday path after a fill is not known",
+  "Information ratio of ret (idle cash at the T-bill rate) minus the benchmark; the book is mostly in cash, so it lags in CAGR by construction",
+  "With idle cash in the benchmark: -0.01, at double cost -0.12"
+ ]
+}

@@ -1,0 +1,211 @@
+[
+ {
+  "train": [
+   "2013-10-01",
+   "2016-09-23"
+  ],
+  "test": [
+   "2016-10-04",
+   "2017-09-29"
+  ],
+  "params": {
+   "or_minutes": 30,
+   "entry": "open",
+   "stop_atr": null,
+   "exit": "trail"
+  },
+  "train_metric": 0.6133967560657768,
+  "test_metric": 0.2522313121698407,
+  "holdout": false
+ },
+ {
+  "train": [
+   "2014-10-01",
+   "2017-09-22"
+  ],
+  "test": [
+   "2017-10-02",
+   "2018-09-28"
+  ],
+  "params": {
+   "or_minutes": 5,
+   "entry": "open",
+   "stop_atr": 0.1,
+   "exit": "eod"
+  },
+  "train_metric": 0.7073285973308553,
+  "test_metric": 0.3107709949087805,
+  "holdout": false
+ },
+ {
+  "train": [
+   "2015-10-01",
+   "2018-09-21"
+  ],
+  "test": [
+   "2018-10-01",
+   "2019-09-30"
+  ],
+  "params": {
+   "or_minutes": 15,
+   "entry": "open",
+   "stop_atr": 0.5,
+   "exit": "target"
+  },
+  "train_metric": 0.8982067109791492,
+  "test_metric": 1.0986181498767396,
+  "holdout": false
+ },
+ {
+  "train": [
+   "2016-10-04",
+   "2019-09-23"
+  ],
+  "test": [
+   "2019-10-01",
+   "2020-09-30"
+  ],
+  "params": {
+   "or_minutes": 30,
+   "entry": "break",
+   "stop_atr": 0.5,
+   "exit": "target"
+  },
+  "train_metric": 0.8161163452004434,
+  "test_metric": 0.3803577163726907,
+  "holdout": false
+ },
+ {
+  "train": [
+   "2017-10-02",
+   "2020-09-23"
+  ],
+  "test": [
+   "2020-10-01",
+   "2021-09-30"
+  ],
+  "params": {
+   "or_minutes": 30,
+   "entry": "break",
+   "stop_atr": 0.5,
+   "exit": "trail"
+  },
+  "train_metric": 1.0304559202427113,
+  "test_metric": -1.2803954012750258,
+  "holdout": false
+ },
+ {
+  "train": [
+   "2018-10-01",
+   "2021-09-23"
+  ],
+  "test": [
+   "2021-10-01",
+   "2022-09-30"
+  ],
+  "params": {
+   "or_minutes": 5,
+   "entry": "open",
+   "stop_atr": 0.5,
+   "exit": "trail"
+  },
+  "train_metric": 0.9516844685969896,
+  "test_metric": 0.8917692683077306,
+  "holdout": false
+ },
+ {
+  "train": [
+   "2019-10-01",
+   "2022-09-23"
+  ],
+  "test": [
+   "2022-10-03",
+   "2023-09-29"
+  ],
+  "params": {
+   "or_minutes": 30,
+   "entry": "either",
+   "stop_atr": 0.25,
+   "exit": "trail"
+  },
+  "train_metric": 1.0549007354903004,
+  "test_metric": 1.6228939833298786,
+  "holdout": false
+ },
+ {
+  "train": [
+   "2020-10-01",
+   "2023-09-22"
+  ],
+  "test": [
+   "2023-10-02",
+   "2024-09-30"
+  ],
+  "params": {
+   "or_minutes": 60,
+   "entry": "either",
+   "stop_atr": 0.25,
+   "exit": "target"
+  },
+  "train_metric": 1.2838470609239268,
+  "test_metric": -0.7217163723474905,
+  "holdout": false
+ },
+ {
+  "train": [
+   "2021-10-01",
+   "2024-09-23"
+  ],
+  "test": [
+   "2024-10-01",
+   "2025-09-30"
+  ],
+  "params": {
+   "or_minutes": 30,
+   "entry": "either",
+   "stop_atr": 0.25,
+   "exit": "target"
+  },
+  "train_metric": 1.200237783019939,
+  "test_metric": 1.5763249578487826,
+  "holdout": true
+ },
+ {
+  "train": [
+   "2022-10-03",
+   "2025-09-23"
+  ],
+  "test": [
+   "2025-10-01",
+   "2026-09-30"
+  ],
+  "params": {
+   "or_minutes": 30,
+   "entry": "either",
+   "stop_atr": 0.25,
+   "exit": "trail"
+  },
+  "train_metric": 0.8506881560591332,
+  "test_metric": 0.3575886173192889,
+  "holdout": true
+ },
+ {
+  "train": [
+   "2023-10-02",
+   "2026-09-23"
+  ],
+  "test": [
+   "2026-10-01",
+   "2026-12-11"
+  ],
+  "params": {
+   "or_minutes": 60,
+   "entry": "open",
+   "stop_atr": 0.1,
+   "exit": "trail"
+  },
+  "train_metric": 1.0244228844243248,
+  "test_metric": 2.6252510517727012,
+  "holdout": true
+ }
+]

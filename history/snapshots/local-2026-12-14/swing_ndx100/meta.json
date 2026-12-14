@@ -1,0 +1,41 @@
+{
+ "source": "Local store (Yahoo daily bars, no delisted stocks); S&P 500 membership file (fja05680) / Nasdaq-100 membership (see universe note)",
+ "universe": "Nasdaq-100 members as of each date",
+ "benchmark": "QQQ",
+ "benchmarks": [
+  "ew:ndx100"
+ ],
+ "dates": {
+  "first_oos": "2010-02-01",
+  "dev_end": "2021-12-31",
+  "holdout": [
+   "2022-01-01",
+   "2026-12-11"
+  ]
+ },
+ "costs": "5.0 bp per side plus 5.0 bp slippage on stop entries and stop exits; double cost in ret_2x",
+ "idle_cash": "T-bill rate (FRED DTB3) in ret; the variant with idle cash in the benchmark is reported in the docs and summary, not in returns.csv",
+ "run_date": "2026-12-14",
+ "family": "momentum_swing",
+ "command": "python scripts/research_momentum_swing.py design ndx100 && python scripts/research_momentum_swing.py final ndx100",
+ "frozen_params": {
+  "setups": [
+   "S4"
+  ],
+  "s4_volume": 3.0,
+  "fail_days": 8,
+  "top_pct": 0.1,
+  "stop_atr": 2.5
+ },
+ "n_trials": 101,
+ "n_design_trials": 20,
+ "n_grid": 81,
+ "costs_note": "costs.json: the frozen parameters over the development period (in sample), cost per side in bp with the stop slippage scaled alike",
+ "returns_note": "ret = stitched walk-forward out-of-sample path 2004 to 2021 (each year from parameters chosen on earlier years only), then the frozen parameters on the holdout (holdout=1). exposure and n_pos as of the end of the day.",
+ "known_biases": [
+  "no delisted stocks in the store (members that were later acquired or delisted are missing): long results are flattered, mostly before 2010",
+  "membership file ticker reuse and renames",
+  "daily bars: entry-day stop uses the setup low/ATR, not the intraday path; a bar touching trigger and stop counts as stopped",
+  "costs are flat bps, not a measured spread"
+ ]
+}

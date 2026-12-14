@@ -1,0 +1,408 @@
+{
+ "strategy_id": "dual_momentum_etf",
+ "family": "momentum_rotation",
+ "run_at": "2026-12-14T08:58:27.649809+00:00",
+ "git_sha": "50f2d99",
+ "command": "python scripts/research_momentum_rotation.py --only dual_momentum_etf",
+ "config": "config/research/momentum_rotation.yaml",
+ "data_source": "local store: Yahoo daily (adjusted close), T-bill DTB3 (FRED)",
+ "universe": "Global equity, bond and real-asset ETFs",
+ "universe_rule": "ETFs with a price on the day; defensive asset AGG",
+ "date_range": [
+  "2000-01-03",
+  "2026-12-11"
+ ],
+ "evaluation_start": "2005-01-01",
+ "development_end": "2021-12-31",
+ "holdout_start": "2022-01-01",
+ "execution": "weights decided at the close of t earn t+1 (backtest contract); trades at the close of the decision day",
+ "costs": "5 bp per unit of turnover (5 bp per side), applied to the real trades (target minus drifted weight); ret_2x at double",
+ "idle_cash": "earns the 3-month T-bill rate (FRED DTB3, rate known at the previous close)",
+ "benchmarks": {
+  "primary": "SPY",
+  "equal_weight": "bench_ew in returns.csv: daily-rebalanced equal weight of the point-in-time members with prices"
+ },
+ "returns_csv": "ret = walk-forward out-of-sample path on test-fold days (oos=1), frozen parameters on days before the first test fold and on the holdout (holdout=1, oos=1)",
+ "design_answers": {
+  "signal": "voladj_12",
+  "top_n": 1,
+  "risk_set": "gem",
+  "abs_lookback": 126,
+  "weighting": "equal",
+  "rebalance": "monthly",
+  "buffer": 1.0,
+  "overlay": "none"
+ },
+ "final_grid_axes": {
+  "signal": [
+   "mom_6",
+   "voladj_12"
+  ],
+  "top_n": [
+   1,
+   2,
+   3
+  ],
+  "abs_lookback": [
+   126,
+   252
+  ],
+  "overlay": [
+   "none",
+   "trend_200"
+  ]
+ },
+ "frozen_params": {
+  "signal": "voladj_12",
+  "top_n": 1,
+  "abs_lookback": 126,
+  "overlay": "none"
+ },
+ "in_sample_optimum": {
+  "params": {
+   "signal": "voladj_12",
+   "top_n": 1,
+   "abs_lookback": 252,
+   "overlay": "none"
+  },
+  "is_ir": -0.0650850839783727,
+  "is_sharpe": 0.7011900117060977
+ },
+ "walk_forward": {
+  "oos_sharpe": {
+   "sharpe": 0.6138930511048875,
+   "lo": 0.2034674307146557,
+   "hi": 1.1343419384250866,
+   "ci": 0.95,
+   "se": 0.2442421276752093,
+   "p_le_zero": 0.001,
+   "n_obs": 3525,
+   "n_boot": 2000,
+   "block_length": 47.64968869580062,
+   "block_rule": "politis_white_max(r, r^2)"
+  },
+  "oos_ir_vs_benchmark": {
+   "sharpe": -0.22249605992976432,
+   "lo": -0.8178040937541151,
+   "hi": 0.17227774539204196,
+   "ci": 0.95,
+   "se": 0.2658605334944231,
+   "p_le_zero": 0.849,
+   "n_obs": 3525,
+   "n_boot": 2000,
+   "block_length": 112.07678035147312,
+   "block_rule": "politis_white_max(r, r^2)"
+  },
+  "oos_ir_vs_equal_weight": {
+   "sharpe": 0.09681334181963823,
+   "lo": -0.3574473728867502,
+   "hi": 0.5442006924339493,
+   "ci": 0.95,
+   "se": 0.23485334711341868,
+   "p_le_zero": 0.3445,
+   "n_obs": 3525,
+   "n_boot": 2000,
+   "block_length": 108.18012397461568,
+   "block_rule": "politis_white_max(r, r^2)"
+  },
+  "oos_perf": {
+   "sharpe": 0.6138930511048875,
+   "cagr": 0.08299881939314413,
+   "max_dd": -0.33717265401236196,
+   "vol": 0.1477994560808592,
+   "ir": -0.22249605992976432,
+   "bench_cagr": 0.11044275855037,
+   "excess_cagr": -0.027443939157225872,
+   "bench_sharpe": 0.6142492370390544,
+   "bench_max_dd": -0.5185048916321549,
+   "beta": 0.4648537821877911,
+   "ir_ew": 0.09681334181963823,
+   "ew_cagr": 0.07382323282188152,
+   "excess_cagr_ew": 0.009175586571262606,
+   "ew_sharpe": 0.6491301797543052,
+   "ew_max_dd": -0.34308474322463156
+  },
+  "oos_ir_double_cost": -0.23610448103882714,
+  "n_folds": 14,
+  "n_distinct_params": 2,
+  "avg_n_pos": 1.0,
+  "avg_exposure": 1.0,
+  "turnover_per_year": 4.146382978723404,
+  "post_2010": {
+   "sharpe": 0.627647855076574,
+   "cagr": 0.08418245465803476,
+   "max_dd": -0.33717265401236174,
+   "vol": 0.14584423674753275,
+   "ir": -0.6777638808420232,
+   "bench_cagr": 0.15057482499048835,
+   "excess_cagr": -0.0663923703324536,
+   "bench_sharpe": 0.9131319617872399,
+   "bench_max_dd": -0.33717265401236185,
+   "beta": 0.7191258247898856,
+   "ir_ew": 0.06049760485401474,
+   "ew_cagr": 0.08441795566486943,
+   "excess_cagr_ew": -0.0002355010068346708,
+   "ew_sharpe": 0.8980736297948096,
+   "ew_max_dd": -0.207987832773739,
+   "ir_ci": {
+    "sharpe": -0.6777638808420232,
+    "lo": -1.0849324052454885,
+    "hi": -0.3476829040494538,
+    "ci": 0.95,
+    "se": 0.18892389207329183,
+    "p_le_zero": 0.9995,
+    "n_obs": 3021,
+    "n_boot": 2000,
+    "block_length": 99.34246355335901,
+    "block_rule": "politis_white_max(r, r^2)"
+   }
+  },
+  "other_benchmarks": {}
+ },
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "params": {
+   "signal": "voladj_12",
+   "top_n": 1,
+   "abs_lookback": 126,
+   "overlay": "none"
+  },
+  "read_count": 1,
+  "sharpe": 0.5081755328351321,
+  "cagr": 0.059953141645406216,
+  "max_dd": -0.256159142510169,
+  "vol": 0.1316605288326926,
+  "ir": -0.32359866237490004,
+  "bench_cagr": 0.09763302213204184,
+  "excess_cagr": -0.03767988048663562,
+  "bench_sharpe": 0.6178670172684492,
+  "bench_max_dd": -0.24496364963219497,
+  "beta": 0.512285557794827,
+  "ir_ew": 0.1284672429071215,
+  "ew_cagr": 0.05010706227835304,
+  "excess_cagr_ew": 0.009846079367053173,
+  "ew_sharpe": 0.5137949108940759,
+  "ew_max_dd": -0.20302415572145893,
+  "ir_ci": {
+   "sharpe": -0.32359866237490004,
+   "lo": -1.0074448168232895,
+   "hi": 0.3251984399933541,
+   "ci": 0.95,
+   "se": 0.3435049798209607,
+   "p_le_zero": 0.8255,
+   "n_obs": 1241,
+   "n_boot": 2000,
+   "block_length": 18.93866469011701,
+   "block_rule": "politis_white_max(r, r^2)"
+  },
+  "ir_double_cost": -0.34711038866902255,
+  "turnover_py": 6.091861402095084,
+  "post_freeze_overlay_drawdowns_2022": {
+   "none": {
+    "2022": -0.256159142510169
+   },
+   "trend_200": {
+    "2022": -0.152288386140355
+   },
+   "voltarget": {
+    "2022": -0.2516029231125235
+   },
+   "trend_200_voltarget": {
+    "2022": -0.15070258576774453
+   },
+   "benchmark": {
+    "2022": -0.24496364963219497
+   }
+  },
+  "note": "read once for the frozen parameters; the 2022 overlay table is information after the freeze, not used for any choice"
+ },
+ "trials": {
+  "design": 19,
+  "final_grid": 24,
+  "total": 36
+ },
+ "top_contributors": [
+  {
+   "symbol": "SPY",
+   "contribution_pts": 1.052805383467481,
+   "share_of_total": 0.4774368815129887,
+   "n_spells": 20,
+   "first_held": "2007-05-01",
+   "last_held": "2026-10-30",
+   "spells": [
+    [
+     "2007-05-01",
+     "2007-06-29"
+    ],
+    [
+     "2010-01-04",
+     "2010-05-28"
+    ],
+    [
+     "2010-08-02",
+     "2010-08-31"
+    ],
+    [
+     "2010-12-01",
+     "2011-08-31"
+    ],
+    [
+     "2012-02-01",
+     "2012-12-31"
+    ],
+    [
+     "2013-03-01",
+     "2014-06-30"
+    ]
+   ],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "EFA",
+   "contribution_pts": 0.9285830672372652,
+   "share_of_total": 0.421103283483751,
+   "n_spells": 13,
+   "first_held": "2005-02-01",
+   "last_held": "2026-11-30",
+   "spells": [
+    [
+     "2005-02-01",
+     "2005-05-31"
+    ],
+    [
+     "2005-08-01",
+     "2006-10-31"
+    ],
+    [
+     "2006-12-01",
+     "2007-04-30"
+    ],
+    [
+     "2007-07-02",
+     "2007-11-30"
+    ],
+    [
+     "2009-06-01",
+     "2009-12-31"
+    ],
+    [
+     "2013-01-02",
+     "2013-02-28"
+    ]
+   ],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "AGG",
+   "contribution_pts": 0.22373106191262893,
+   "share_of_total": 0.10145983500326043,
+   "n_spells": 18,
+   "first_held": "2005-06-01",
+   "last_held": "2026-12-11",
+   "spells": [
+    [
+     "2005-06-01",
+     "2005-07-29"
+    ],
+    [
+     "2006-11-01",
+     "2006-11-30"
+    ],
+    [
+     "2007-12-03",
+     "2009-05-29"
+    ],
+    [
+     "2010-06-01",
+     "2010-07-30"
+    ],
+    [
+     "2010-09-01",
+     "2010-11-30"
+    ],
+    [
+     "2011-09-01",
+     "2012-01-31"
+    ]
+   ],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "DBC",
+   "contribution_pts": 0.0,
+   "share_of_total": 0.0,
+   "n_spells": 0,
+   "first_held": null,
+   "last_held": null,
+   "spells": [],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "EEM",
+   "contribution_pts": 0.0,
+   "share_of_total": 0.0,
+   "n_spells": 0,
+   "first_held": null,
+   "last_held": null,
+   "spells": [],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "GLD",
+   "contribution_pts": 0.0,
+   "share_of_total": 0.0,
+   "n_spells": 0,
+   "first_held": null,
+   "last_held": null,
+   "spells": [],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "HYG",
+   "contribution_pts": 0.0,
+   "share_of_total": 0.0,
+   "n_spells": 0,
+   "first_held": null,
+   "last_held": null,
+   "spells": [],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "IEF",
+   "contribution_pts": 0.0,
+   "share_of_total": 0.0,
+   "n_spells": 0,
+   "first_held": null,
+   "last_held": null,
+   "spells": [],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "IWM",
+   "contribution_pts": 0.0,
+   "share_of_total": 0.0,
+   "n_spells": 0,
+   "first_held": null,
+   "last_held": null,
+   "spells": [],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "LQD",
+   "contribution_pts": 0.0,
+   "share_of_total": 0.0,
+   "n_spells": 0,
+   "first_held": null,
+   "last_held": null,
+   "spells": [],
+   "member_on_decision_day": true
+  }
+ ],
+ "known_biases": [
+  "ETF histories differ in length; all ETF results use the ETFs alive on each day",
+  "Parameters chosen on 2007/2002-2021 only; holdout 2022 onward read once"
+ ]
+}

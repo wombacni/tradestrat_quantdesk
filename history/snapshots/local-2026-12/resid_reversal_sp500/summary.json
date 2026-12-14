@@ -23,5 +23,7 @@
   "2020 alone made +16%; the other years lost",
   "No delisted stocks in the data",
   "Overnight-gap screen is a crude stand-in for an earnings filter"
- ]
+ ],
+ "stage": "research",
+ "universe": "S&P 500 members as of each date, long-short weekly residual reversal"
 }

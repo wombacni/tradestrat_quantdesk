@@ -1,0 +1,372 @@
+{
+ "metric": "information_ratio",
+ "period": [
+  "2005-01-03",
+  "2021-12-31"
+ ],
+ "axes": {
+  "signal": [
+   "mom_6",
+   "voladj_12"
+  ],
+  "top_n": [
+   1,
+   2,
+   3
+  ],
+  "abs_lookback": [
+   126,
+   252
+  ],
+  "overlay": [
+   "none",
+   "trend_200"
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 1,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "is": -0.13843295485470306,
+   "oos": -0.20754923171023665,
+   "cagr": 0.09111508427460402,
+   "max_dd": -0.3371726540123622,
+   "trades": null,
+   "turnover_per_year": 4.886915887850467
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 1,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "is": -0.23032456755117395,
+   "oos": -0.233233710381045,
+   "cagr": 0.07652239186313814,
+   "max_dd": -0.183203752507482,
+   "trades": null,
+   "turnover_per_year": 9.950467289719626
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 1,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "is": -0.11861038412806918,
+   "oos": -0.19637591824771472,
+   "cagr": 0.0943574703338308,
+   "max_dd": -0.33717265401236196,
+   "trades": null,
+   "turnover_per_year": 4.298130841121496
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 1,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "is": -0.2638043554324139,
+   "oos": -0.27625724547529074,
+   "cagr": 0.07102327347230375,
+   "max_dd": -0.22099123269068854,
+   "trades": null,
+   "turnover_per_year": 9.714953271028037
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 2,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "is": -0.22091553989991167,
+   "oos": -0.284163484199578,
+   "cagr": 0.0797274496072542,
+   "max_dd": -0.33463742691675213,
+   "trades": null,
+   "turnover_per_year": 3.5396591050233304
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 2,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "is": -0.30439570021820006,
+   "oos": -0.2993260977734449,
+   "cagr": 0.06507818973117341,
+   "max_dd": -0.2060831479261741,
+   "trades": null,
+   "turnover_per_year": 8.663474514956794
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 2,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "is": -0.2288993467473694,
+   "oos": -0.3152351294292656,
+   "cagr": 0.0807992262423618,
+   "max_dd": -0.23706067263948527,
+   "trades": null,
+   "turnover_per_year": 1.908124207834664
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 2,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "is": -0.3421528978466793,
+   "oos": -0.3507289505239915,
+   "cagr": 0.05907654631573411,
+   "max_dd": -0.24721947898620056,
+   "trades": null,
+   "turnover_per_year": 7.438525728022888
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 3,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "is": -0.3849863696626991,
+   "oos": -0.43447859084233503,
+   "cagr": 0.05789417939376085,
+   "max_dd": -0.23002367457827944,
+   "trades": null,
+   "turnover_per_year": 2.3758389122360875
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 3,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "is": -0.41504384565862334,
+   "oos": -0.420414588368772,
+   "cagr": 0.04812521532686631,
+   "max_dd": -0.14079558484206522,
+   "trades": null,
+   "turnover_per_year": 5.780804243935182
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 3,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "is": -0.3902840048824741,
+   "oos": -0.45208697510888796,
+   "cagr": 0.05853715748265054,
+   "max_dd": -0.16221480103415675,
+   "trades": null,
+   "turnover_per_year": 1.2909982486151896
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 3,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "is": -0.4386203432152625,
+   "oos": -0.45218909796215545,
+   "cagr": 0.04412179068945998,
+   "max_dd": -0.1707316684299406,
+   "trades": null,
+   "turnover_per_year": 4.960861393908248
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 1,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "is": -0.07581088897366366,
+   "oos": -0.17854726063493806,
+   "cagr": 0.10170250332307562,
+   "max_dd": -0.33717265401236185,
+   "trades": null,
+   "turnover_per_year": 4.180373831775701
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 1,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "is": -0.17066488711347677,
+   "oos": -0.20326713430874643,
+   "cagr": 0.08760817327502757,
+   "max_dd": -0.1777960395585363,
+   "trades": null,
+   "turnover_per_year": 9.24392523364486
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 1,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "is": -0.0650850839783727,
+   "oos": -0.1935276764697991,
+   "cagr": 0.10259585544762184,
+   "max_dd": -0.33717265401236207,
+   "trades": null,
+   "turnover_per_year": 2.7672897196261683
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 1,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "is": -0.21102471085851704,
+   "oos": -0.2633490301645464,
+   "cagr": 0.08069414758713433,
+   "max_dd": -0.20947545691400848,
+   "trades": null,
+   "turnover_per_year": 8.301869158878505
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 2,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "is": -0.22091553989991167,
+   "oos": -0.284163484199578,
+   "cagr": 0.0797274496072542,
+   "max_dd": -0.33463742691675213,
+   "trades": null,
+   "turnover_per_year": 3.5396591050233304
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 2,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "is": -0.30439570021820006,
+   "oos": -0.2993260977734449,
+   "cagr": 0.06507818973117341,
+   "max_dd": -0.2060831479261741,
+   "trades": null,
+   "turnover_per_year": 8.663474514956794
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 2,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "is": -0.2288993467473694,
+   "oos": -0.3152351294292656,
+   "cagr": 0.0807992262423618,
+   "max_dd": -0.23706067263948527,
+   "trades": null,
+   "turnover_per_year": 1.908124207834664
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 2,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "is": -0.3421528978466793,
+   "oos": -0.3507289505239915,
+   "cagr": 0.05907654631573411,
+   "max_dd": -0.24721947898620056,
+   "trades": null,
+   "turnover_per_year": 7.438525728022888
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 3,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "is": -0.3849863696626991,
+   "oos": -0.43447859084233503,
+   "cagr": 0.05789417939376085,
+   "max_dd": -0.23002367457827944,
+   "trades": null,
+   "turnover_per_year": 2.3758389122360875
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 3,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "is": -0.41504384565862334,
+   "oos": -0.420414588368772,
+   "cagr": 0.04812521532686631,
+   "max_dd": -0.14079558484206522,
+   "trades": null,
+   "turnover_per_year": 5.780804243935182
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 3,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "is": -0.3902840048824741,
+   "oos": -0.45208697510888796,
+   "cagr": 0.05853715748265054,
+   "max_dd": -0.16221480103415675,
+   "trades": null,
+   "turnover_per_year": 1.2909982486151896
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 3,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "is": -0.4386203432152625,
+   "oos": -0.45218909796215545,
+   "cagr": 0.04412179068945998,
+   "max_dd": -0.1707316684299406,
+   "trades": null,
+   "turnover_per_year": 4.960861393908248
+  }
+ ],
+ "chosen": {
+  "signal": "voladj_12",
+  "top_n": 1,
+  "abs_lookback": 126,
+  "overlay": "none"
+ },
+ "n_trials_total": 36,
+ "note": "is = information ratio vs the benchmark over the development period; oos = the same over the union of the walk-forward test folds (the variants' own paths)"
+}

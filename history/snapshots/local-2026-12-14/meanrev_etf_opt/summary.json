@@ -1,0 +1,67 @@
+{
+ "id": "meanrev_etf_opt",
+ "name": "Index ETF reversal, walk-forward optimised",
+ "family": "mean_reversion",
+ "parent": "meanrev_index_etf",
+ "stage": "research",
+ "verdict": "no_edge",
+ "verdict_text": "Walk-forward selection over threshold, exit and regime filter gives a net Sharpe of 0.80 out of sample (2011-2021) against 0.61 for the unchanged rule over the same days; alpha vs SPY +2.2% a year (t 0.87). The in-sample optimum reached 1.03 in 2008-2021 and 0.70 after; the walk-forward path in the holdout 2022-2026 gives 0.98.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "universe": "SPY, QQQ, IWM, DIA, equal slot 1/4",
+ "point": 0.7951673145335596,
+ "lo": 0.31212515534007246,
+ "hi": 1.2409192843902528,
+ "double_cost": 0.642859276978559,
+ "deflated_sharpe": 0.9212763125226765,
+ "n_trials": 72,
+ "period": [
+  "2011-01-03",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-14",
+ "alpha_vs_spy_ann": 0.022167226196205654,
+ "alpha_t": 0.8678490683763008,
+ "alpha_lo": -0.021894203442355088,
+ "alpha_hi": 0.07235104424226153,
+ "beta_vs_spy": 0.2900677516589351,
+ "alpha_t_double_cost": 0.35824052809508217,
+ "holdout": {
+  "period": [
+   "2022-01-01",
+   "2026-12-11"
+  ],
+  "point": 0.9812082218603897,
+  "lo": 0.18760536438829054,
+  "hi": 1.8100649678064957,
+  "read_count": 1,
+  "fixed_plateau_choice_sharpe": 0.8663690760689443,
+  "alpha_ann": 0.059407415828049454,
+  "alpha_t": 2.04962309885528
+ },
+ "overfit_gap": {
+  "mean_train_sharpe_per_fold": 1.0909691164314554,
+  "mean_test_sharpe_per_fold": 0.9894062470791332,
+  "in_sample_optimum_dev": 1.028448807053568,
+  "in_sample_optimum_holdout": 0.7027030251985701,
+  "plateau_choice_dev": 1.0209183979174752,
+  "plateau_choice_holdout": 0.8663690760689443,
+  "a1_dev": 0.8282821305933133,
+  "a1_holdout": 0.6267387193863293,
+  "best_in_hindsight_oos_window": 0.9722746086245712,
+  "wf_oos_window": 0.8547841228923265,
+  "a1_oos_window": 0.6142429458106133,
+  "mean_dev_sharpe_all_60": 0.733030660294892,
+  "mean_holdout_sharpe_all_60": 0.7223248076992153,
+  "n_distinct_params_in_walk_forward": 3,
+  "n_folds": 16,
+  "n_folds_dev": 11
+ },
+ "source": "Local store, Yahoo daily bars; 1-minute SPY/QQQ for 15:50",
+ "caveats": [
+  "60 variants plus yesterday's 12 counted as trials",
+  "Walk-forward folds are 1 year, expanding from a 3-year start: the first test year is 2011",
+  "Switching between variants costs 4 bp per unit of gross exchanged",
+  "Costs 2 bp per side (IWM 4 bp)"
+ ]
+}

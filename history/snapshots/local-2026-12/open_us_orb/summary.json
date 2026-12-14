@@ -1,26 +1,28 @@
 {
-  "id": "open_us_orb",
-  "name": "Opening · US range breakout",
-  "family": "Opening range",
-  "metric": "sharpe",
-  "benchmark": null,
-  "point": -0.27687660028940486,
-  "lo": -1.0976300134265649,
-  "hi": 0.5561743795887901,
-  "double_cost": -0.18209101128086191,
-  "deflated_sharpe": 0.0008833027849643912,
-  "n_trials": 185,
-  "period": [
-    "2019-01-04",
-    "2023-12-29"
-  ],
-  "source": "Local store, Alpaca 1-minute bars (QQQ)",
-  "run_date": "2026-12-13",
-  "verdict": "no_edge",
-  "verdict_text": "No edge on the Nasdaq 100 (QQQ): Sharpe −0.28, range −1.10 to 0.56, −0.18 at double cost. The S&P 500 (SPY) version is no different from zero either (Sharpe −0.04).",
-  "caveats": [
-    "Years since 2024, read once: QQQ Sharpe 0.36 (range −0.77 to 1.42).",
-    "Bars are consolidated trade prints, not executable quotes; no market impact.",
-    "Sized as one unlevered position; the risk-sized version is in validation.json."
-  ]
+ "id": "open_us_orb",
+ "name": "Opening · US range breakout",
+ "family": "Opening range",
+ "metric": "sharpe",
+ "benchmark": null,
+ "point": -0.27687660028940486,
+ "lo": -1.0976300134265649,
+ "hi": 0.5561743795887901,
+ "double_cost": -0.18209101128086191,
+ "deflated_sharpe": 0.0008833027849643912,
+ "n_trials": 185,
+ "period": [
+  "2019-01-04",
+  "2023-12-29"
+ ],
+ "source": "Local store, Alpaca 1-minute bars (QQQ)",
+ "run_date": "2026-12-13",
+ "verdict": "no_edge",
+ "verdict_text": "No edge on the Nasdaq 100 (QQQ): Sharpe −0.28, range −1.10 to 0.56, −0.18 at double cost. The S&P 500 (SPY) version is no different from zero either (Sharpe −0.04).",
+ "caveats": [
+  "Years since 2024, read once: QQQ Sharpe 0.36 (range −0.77 to 1.42).",
+  "Bars are consolidated trade prints, not executable quotes; no market impact.",
+  "Sized as one unlevered position; the risk-sized version is in validation.json."
+ ],
+ "stage": "research",
+ "universe": "Nasdaq-100 ETF (QQQ), 1-minute bars, one unlevered position"
 }

@@ -1,0 +1,42 @@
+{
+ "id": "orb_dax_futures",
+ "name": "DAX range breakout at futures costs",
+ "family": "opening",
+ "parent": "open_eu_orb",
+ "stage": "research",
+ "verdict": "inconclusive",
+ "verdict_text": "At futures costs (about 1.5 index points a round trip instead of 3) the walk-forward Sharpe is 0.49 (range -0.10 to 1.09), 0.23 at double cost; the range still includes zero and the deflated Sharpe is 0.05.",
+ "metric": "sharpe",
+ "benchmark": null,
+ "universe": "DAX index (Dukascopy CFD bid quote) traded at FDXM-like costs, one unlevered position",
+ "point": 0.4873279280881932,
+ "lo": -0.10480374110587648,
+ "hi": 1.0866953564414858,
+ "double_cost": 0.22748545858795566,
+ "deflated_sharpe": 0.04844198428967629,
+ "n_trials": 364,
+ "period": [
+  "2016-10-04",
+  "2023-12-31"
+ ],
+ "run_date": "2026-12-14",
+ "source": "Local store, Dukascopy DAX CFD 1-minute bid quotes",
+ "holdout": {
+  "period": [
+   "2024-01-01",
+   "2026-12-11"
+  ],
+  "point": 0.8092502396755236,
+  "lo": -0.30733983664035036,
+  "hi": 1.751753499570276,
+  "read_count": 2,
+  "double_cost": 0.6172625694436444,
+  "fixed_yesterday_set": 0.6360284210291994
+ },
+ "caveats": [
+  "Prices are the broker CFD bid quote, not the future: basis, roll and the future's 01:00-22:00 session are not modelled",
+  "Costs are an assumption: 1 tick spread, 0.25 point commission; the broker fee was not verified",
+  "The 2024-2026 holdout was read before (yesterday, at CFD costs): only the cost model changed, read count 2",
+  "Same grid as yesterday re-simulated at futures costs, counted as 180 further trials"
+ ]
+}

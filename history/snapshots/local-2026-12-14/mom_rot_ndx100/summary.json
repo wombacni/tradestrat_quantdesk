@@ -1,0 +1,44 @@
+{
+ "id": "mom_rot_ndx100",
+ "name": "Momentum rotation, Nasdaq-100 members as of each date",
+ "family": "momentum_rotation",
+ "verdict": "no_edge",
+ "verdict_text": "Information ratio is positive but its 95% interval includes zero: no demonstrated edge over the benchmark.",
+ "metric": "information_ratio",
+ "benchmark": "QQQ",
+ "benchmarks": [
+  "SPY",
+  "ew:ndx100"
+ ],
+ "point": 0.2719307411715752,
+ "lo": -0.38412471208831195,
+ "hi": 0.8680013592450915,
+ "double_cost": 0.23194054450554305,
+ "deflated_sharpe": 0.1669034695543477,
+ "n_trials": 36,
+ "period": [
+  "2010-03-01",
+  "2021-12-31"
+ ],
+ "source": "Local store, Yahoo daily bars (adjusted), point-in-time membership",
+ "run_date": "2026-12-14",
+ "universe": "Nasdaq-100 members as of each date (2007-02 on)",
+ "stage": "research",
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.6285919055558917,
+  "lo": -0.2746277883660535,
+  "hi": 1.4336602330543236,
+  "read_count": 1
+ },
+ "caveats": [
+  "No delisted stocks in the store: members without prices are missing from the universe and from the equal-weight benchmark alike",
+  "No point-in-time Nasdaq-100 list before 2007-02-01, so none is used",
+  "Nasdaq-100 change log from Wikipedia, patched in four places (docs/DATA.md)",
+  "Members with prices: 57% in 2007, 78% in 2016, 93% in 2021 (see meta)",
+  "Parameters chosen on 2007/2002-2021 only; holdout 2022 onward read once"
+ ]
+}

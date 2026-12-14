@@ -1,0 +1,38 @@
+{
+ "id": "mom_rot_sectors",
+ "name": "Sector and industry ETF rotation",
+ "family": "momentum_rotation",
+ "verdict": "no_edge",
+ "verdict_text": "Information ratio is positive but its 95% interval includes zero: no demonstrated edge over the benchmark.",
+ "metric": "information_ratio",
+ "benchmark": "SPY",
+ "benchmarks": [],
+ "point": 0.05330505782665373,
+ "lo": -0.31784355728459285,
+ "hi": 0.4413475333885546,
+ "double_cost": 0.03224940649245958,
+ "deflated_sharpe": 0.19793835294645684,
+ "n_trials": 34,
+ "period": [
+  "2005-01-03",
+  "2021-12-31"
+ ],
+ "source": "Local store, Yahoo daily bars (adjusted), point-in-time membership",
+ "run_date": "2026-12-14",
+ "universe": "SPDR sector and industry ETFs",
+ "stage": "research",
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.16494275853655513,
+  "lo": -0.6347903443804105,
+  "hi": 0.9176211692154692,
+  "read_count": 1
+ },
+ "caveats": [
+  "ETF histories differ in length; all ETF results use the ETFs alive on each day",
+  "Parameters chosen on 2007/2002-2021 only; holdout 2022 onward read once"
+ ]
+}

@@ -1,26 +1,28 @@
 {
-  "id": "pullback_stocks_st",
-  "name": "Momentum pullback · Stocks (short-term)",
-  "family": "Momentum pullback",
-  "verdict": "lags_benchmark",
-  "verdict_text": "Positive on its own (Sharpe 0.55) but it trails the S&P 500: information ratio versus SPY −0.28 (range −0.68 to 0.11).",
-  "metric": "information_ratio",
-  "benchmark": "SPY",
-  "point": -0.2825696489304445,
-  "lo": -0.6775613783206875,
-  "hi": 0.11400133170623344,
-  "double_cost": null,
-  "deflated_sharpe": 0.011966132771984678,
-  "n_trials": 85,
-  "period": [
-    "2004-01-02",
-    "2026-12-11"
-  ],
-  "source": "Local store, Yahoo daily bars",
-  "run_date": "2026-12-13",
-  "caveats": [
-    "Survivorship: collapsed and acquired stocks are missing, which flatters a long-only stock strategy, mostly before 2010.",
-    "Years since 2022, read once: information ratio −0.62 (range −1.65 to 0.36).",
-    "Double-cost information ratio was not computed."
-  ]
+ "id": "pullback_stocks_st",
+ "name": "Momentum pullback, S&P 500",
+ "family": "Momentum pullback",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Positive on its own (Sharpe 0.55) but it trails the S&P 500: information ratio versus SPY −0.28 (range −0.68 to 0.11).",
+ "metric": "information_ratio",
+ "benchmark": "SPY",
+ "point": -0.2825696489304445,
+ "lo": -0.6775613783206875,
+ "hi": 0.11400133170623344,
+ "double_cost": null,
+ "deflated_sharpe": 0.011966132771984678,
+ "n_trials": 85,
+ "period": [
+  "2004-01-02",
+  "2026-12-11"
+ ],
+ "source": "Local store, Yahoo daily bars",
+ "run_date": "2026-12-13",
+ "caveats": [
+  "Survivorship: collapsed and acquired stocks are missing, which flatters a long-only stock strategy, mostly before 2010.",
+  "Years since 2022, read once: information ratio −0.62 (range −1.65 to 0.36).",
+  "Double-cost information ratio was not computed."
+ ],
+ "stage": "research",
+ "universe": "S&P 500 members as of each date (large caps)"
 }

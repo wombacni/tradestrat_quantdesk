@@ -1,0 +1,38 @@
+{
+ "id": "dual_momentum_etf",
+ "name": "Dual momentum, global equity ETFs with a bond switch",
+ "family": "momentum_rotation",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Does not beat its benchmark out of sample after costs.",
+ "metric": "information_ratio",
+ "benchmark": "SPY",
+ "benchmarks": [],
+ "point": -0.22249605992976432,
+ "lo": -0.8178040937541151,
+ "hi": 0.17227774539204196,
+ "double_cost": -0.23610448103882714,
+ "deflated_sharpe": 0.03117643581701378,
+ "n_trials": 36,
+ "period": [
+  "2008-01-03",
+  "2021-12-31"
+ ],
+ "source": "Local store, Yahoo daily bars (adjusted), point-in-time membership",
+ "run_date": "2026-12-14",
+ "universe": "Global equity, bond and real-asset ETFs",
+ "stage": "research",
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": -0.32359866237490004,
+  "lo": -1.0074448168232895,
+  "hi": 0.3251984399933541,
+  "read_count": 1
+ },
+ "caveats": [
+  "ETF histories differ in length; all ETF results use the ETFs alive on each day",
+  "Parameters chosen on 2007/2002-2021 only; holdout 2022 onward read once"
+ ]
+}

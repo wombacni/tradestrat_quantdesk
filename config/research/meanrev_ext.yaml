@@ -1,0 +1,71 @@
+# Pre-registration for the 14 Dec 2026 follow-up on the index-ETF reversal (strategy
+# meanrev_index_etf, rule A1) and the DAX opening range breakout at futures costs.
+# Written BEFORE any result for the new ETFs, the optimisation grid, the book or the futures
+# costs was computed. Only non-return facts (history start, median dollar volume 2008-2012 for
+# the cost classes) were looked at. Read by scripts/research_meanrev_ext.py.
+preregistered_at: "2026-12-14T08:41:00Z"
+run: local-2026-12-14
+
+# ----------------------------------------------------------------------------------- A1
+fresh_oos:
+  record_id: meanrev_etf_fresh
+  rule: "A1 unchanged: long when IBS=(close-low)/(high-low) < 0.2 at the close, sell at the next close (kept while IBS stays low); equal capital slot 1/N per ETF, gross <= 1, idle cash at T-bill"
+  ibs_entry: 0.2
+  window: ["2008-01-01", "2026-12-31"]
+  groups:
+    sectors: [XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB]
+    countries: [EWJ, EWG, EWU, EWZ, FXI, EFA, EEM]
+    bonds_commodities: [TLT, IEF, LQD, HYG, GLD, SLV]
+  # all have daily history from before 2008 (HYG: April 2007).
+  cost_bps_per_side:      # 4 bp where the median daily dollar volume 2008-2012 was below USD 100m
+    default: 2
+    four_bp: [EWU, EWG, EWJ, IEF, HYG]
+  criteria:               # same as yesterday's A1 criteria (history/snapshots/local-2026-12/meanrev_index_etf/validation.json), evaluated on the equal-slot book of ALL fresh ETFs
+    alpha_t_min: 2.0                    # Newey-West t of alpha vs SPY excess return, net, cash at T-bill
+    alpha_boot_lo_gt: 0.0               # stationary block bootstrap 95% interval of alpha above 0
+    dsr_min: 0.95                       # n_trials=13 (yesterday's 12 plus this rule on a new sample), trial Sharpe variance from yesterday's 12 trials
+    subperiod_alpha_positive: [["2008-01-01", "2016-12-31"], ["2017-01-01", "2026-12-31"]]
+    random_entry: "net Sharpe and net mean return above the 95th percentile of 1,000 random schedules (same trades per ETF, holding lengths, signs, sizes), 2008-2026"
+    double_cost: "alpha t > 2 at double cost"
+    exposure_matched_bh: "excess Sharpe of the rule above that of exposure-matched buy-and-hold of the same ETFs"
+    late_signal: "not testable on the fresh ETFs (1-minute bars exist only for SPY and QQQ); not part of the pass rule for A1; checked for SPY/QQQ on the final variants of A2"
+    groups_positive: "mean net return per trade positive in at least two of the three groups (sectors, countries, bonds_commodities), each group run as its own equal-slot book over 2008-2026"
+  pass_rule: "PASS only if every criterion above is met; FAIL otherwise; the per-ETF and per-group tables are descriptive and never used to change the rule"
+
+# ----------------------------------------------------------------------------------- A2
+optimisation:
+  record_id: meanrev_etf_opt
+  universe: [SPY, QQQ, IWM, DIA]
+  cost_bps_per_side: {SPY: 2, QQQ: 2, DIA: 2, IWM: 4}
+  grid:                   # axis order is the neighbour order for plateau selection
+    ibs_entry: [0.1, 0.15, 0.2, 0.25, 0.3]
+    exit: [next_close, above_prior_high, ibs_gt_0.5, max_3d]
+    regime: [none, spy_above_200d, vix_above_1y_median]
+  definitions:
+    next_close: "hold one session; kept while the entry signal is still on (this is A1)"
+    above_prior_high: "exit at the first close after entry that is above the previous day's high"
+    ibs_gt_0.5: "exit at the first close after entry with IBS > 0.5"
+    max_3d: "exit at the first close above the previous day's high, or at the close of the 3rd session held, whichever is first"
+    spy_above_200d: "entry only if SPY close_t > its 200-day mean including t (applies to all four ETFs)"
+    vix_above_1y_median: "entry only if VIX close_t > median of the last 252 VIX closes including t"
+    re_entry: "a fresh entry signal while in a position keeps the position and restarts the hold counter; regime filters gate entries only"
+  trials: {grid_variants: 60, yesterday: 12, total: 72}
+  walk_forward: {expanding: true, train_years: 3, test_years: 1, embargo_days: 5, selection: plateau, plateau_stat: mean, selection_metric: "net Sharpe of the 4-ETF equal-slot book, no cash", switch_cost_bps: 4}
+  development: ["2008-01-01", "2021-12-31"]
+  holdout: ["2022-01-01", "2026-12-31"]
+  holdout_rule: "the final variant is the plateau choice on the full development period; it is run on the holdout once. The walk-forward path continues through the holdout with each fold trained on earlier data only (flag holdout=1 in returns.csv)."
+  headline: "walk-forward OOS net returns 2011-2026, alpha vs SPY"
+
+# ----------------------------------------------------------------------------------- A3
+book:
+  record_id: meanrev_etf_book
+  rule: "A1 unchanged (IBS < 0.2, next close) on the original four ETFs plus every fresh ETF in a group that meets the groups_positive criterion (group-level inclusion, no per-ETF selection)"
+  sizing: "each signal gets weight = 0.0025 / vol_i, vol_i = 60-session std of daily returns up to t (equal risk per signal: 0.25% of NAV daily vol, the size of a 25% slot in a 1%-vol ETF); weight per ETF capped at 0.5; if the sum exceeds 1, all weights are scaled so the gross is exactly 1; cash earns the T-bill rate"
+  costs: "per-ETF bp as above, double reported"
+  secondary: "same book with the A2 final variant, reported next to it, counted as one more trial"
+
+# ----------------------------------------------------------------------------------- B
+dax_futures:
+  record_id: orb_dax_futures
+  parent: open_eu_orb
+  note: "yesterday's frozen DAX configuration and its walk-forward, same grid, costs only changed; no new parameter search"

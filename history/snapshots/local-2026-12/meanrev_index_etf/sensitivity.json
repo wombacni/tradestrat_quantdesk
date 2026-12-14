@@ -1,0 +1,98 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2008-01-01",
+  "2026-12-11"
+ ],
+ "axes": {
+  "variant": [
+   "A1",
+   "A2",
+   "A3",
+   "A4"
+  ],
+  "execution": [
+   "close",
+   "next open"
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "variant": "A1",
+    "execution": "close"
+   },
+   "is": 0.780202,
+   "oos": null,
+   "alpha_t": 2.23607
+  },
+  {
+   "params": {
+    "variant": "A1",
+    "execution": "next open"
+   },
+   "is": 0.618977,
+   "oos": null,
+   "alpha_t": 1.53543
+  },
+  {
+   "params": {
+    "variant": "A2",
+    "execution": "close"
+   },
+   "is": 0.52151,
+   "oos": null,
+   "alpha_t": 1.53187
+  },
+  {
+   "params": {
+    "variant": "A2",
+    "execution": "next open"
+   },
+   "is": 0.500724,
+   "oos": null,
+   "alpha_t": 1.4056
+  },
+  {
+   "params": {
+    "variant": "A3",
+    "execution": "close"
+   },
+   "is": 0.06818,
+   "oos": null,
+   "alpha_t": -0.750175
+  },
+  {
+   "params": {
+    "variant": "A3",
+    "execution": "next open"
+   },
+   "is": 0.264269,
+   "oos": null,
+   "alpha_t": 0.26646
+  },
+  {
+   "params": {
+    "variant": "A4",
+    "execution": "close"
+   },
+   "is": 0.682584,
+   "oos": null,
+   "alpha_t": 1.78783
+  },
+  {
+   "params": {
+    "variant": "A4",
+    "execution": "next open"
+   },
+   "is": 0.57963,
+   "oos": null,
+   "alpha_t": 1.31708
+  }
+ ],
+ "chosen": {
+  "variant": "A1",
+  "execution": "close"
+ },
+ "n_trials_total": 12
+}

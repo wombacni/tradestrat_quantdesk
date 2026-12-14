@@ -1,0 +1,45 @@
+{
+ "id": "meanrev_etf_fresh",
+ "name": "Index ETF reversal, unchanged rule on new ETFs",
+ "family": "mean_reversion",
+ "parent": "meanrev_index_etf",
+ "stage": "research",
+ "verdict": "inconclusive",
+ "verdict_text": "The unchanged rule on 22 ETFs it was never fitted to does not meet every test fixed in advance: 4 of 8 pass; alpha vs SPY +2.4% a year (t 1.96), 2 of 3 groups have a positive mean return per trade.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "universe": "22 ETFs not used before: SPDR sectors, country/region ETFs, bond and commodity ETFs; equal capital slot per ETF",
+ "point": 0.7264715229593286,
+ "lo": 0.3558975719491772,
+ "hi": 1.0606297817809704,
+ "double_cost": 0.4302024657939232,
+ "deflated_sharpe": 0.8959430502676317,
+ "n_trials": 13,
+ "period": [
+  "2008-01-02",
+  "2026-12-11"
+ ],
+ "run_date": "2026-12-14",
+ "alpha_vs_spy_ann": 0.024031428499759346,
+ "alpha_t": 1.9626822003237476,
+ "alpha_lo": -0.002186908438994369,
+ "alpha_hi": 0.05624010083657129,
+ "beta_vs_spy": 0.19278724315379056,
+ "alpha_t_double_cost": 0.3712335166702753,
+ "criteria_passed": {
+  "alpha_t_gt_2": false,
+  "alpha_boot_ci_above_0": false,
+  "deflated_sharpe_ge_0.95": false,
+  "alpha_positive_2008_2016_and_2017_2026": true,
+  "beats_random_entry_p95": true,
+  "alpha_t_gt_2_at_double_cost": false,
+  "beats_exposure_matched_buy_and_hold": true,
+  "mean_net_per_trade_positive_in_2_of_3_groups": true
+ },
+ "source": "Local store, Yahoo daily bars",
+ "caveats": [
+  "Rule fixed before the run (A1: IBS < 0.2, sell at the next close); the 15:50 check is not possible without 1-minute bars",
+  "Out of sample across ETFs only: same calendar period (2008-2026) as the rule's own development",
+  "Costs 2 bp per side, 4 bp for the five least liquid ETFs"
+ ]
+}

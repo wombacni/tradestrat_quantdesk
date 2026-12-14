@@ -1,0 +1,552 @@
+{
+ "strategy_id": "mom_rot_ndx100",
+ "family": "momentum_rotation",
+ "run_at": "2026-12-14T08:56:03.517607+00:00",
+ "git_sha": "50f2d99",
+ "command": "python scripts/research_momentum_rotation.py --only mom_rot_ndx100",
+ "config": "config/research/momentum_rotation.yaml",
+ "data_source": "local store: Yahoo daily (adjusted close), T-bill DTB3 (FRED)",
+ "universe": "Nasdaq-100 members as of each date (2007-02 on)",
+ "universe_rule": "members per meta/ndx100_membership.csv (Wikipedia change log, 2007-02-01 on) with a price in the store on the day; rank on the decision day among members only",
+ "date_range": [
+  "2000-01-03",
+  "2026-12-11"
+ ],
+ "evaluation_start": "2007-03-01",
+ "development_end": "2021-12-31",
+ "holdout_start": "2022-01-01",
+ "execution": "weights decided at the close of t earn t+1 (backtest contract); trades at the close of the decision day",
+ "costs": "5 bp per unit of turnover (5 bp per side), applied to the real trades (target minus drifted weight); ret_2x at double",
+ "idle_cash": "earns the 3-month T-bill rate (FRED DTB3, rate known at the previous close)",
+ "benchmarks": {
+  "primary": "QQQ",
+  "equal_weight": "bench_ew in returns.csv: daily-rebalanced equal weight of the point-in-time members with prices"
+ },
+ "returns_csv": "ret = walk-forward out-of-sample path on test-fold days (oos=1), frozen parameters on days before the first test fold and on the holdout (holdout=1, oos=1)",
+ "design_answers": {
+  "signal": "mom_6_1",
+  "top_n": 5,
+  "weighting": "equal",
+  "rebalance": "monthly",
+  "buffer": 2.0,
+  "overlay": "none"
+ },
+ "final_grid_axes": {
+  "signal": [
+   "mom_6_1",
+   "mom_3_1"
+  ],
+  "top_n": [
+   5,
+   10,
+   20
+  ],
+  "overlay": [
+   "none",
+   "trend_210"
+  ],
+  "buffer": [
+   1.0,
+   2.0
+  ]
+ },
+ "frozen_params": {
+  "signal": "mom_6_1",
+  "top_n": 5,
+  "overlay": "none",
+  "buffer": 1.0
+ },
+ "in_sample_optimum": {
+  "params": {
+   "signal": "mom_6_1",
+   "top_n": 5,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "is_ir": 0.6893841651652439,
+  "is_sharpe": 1.0028610000391667
+ },
+ "walk_forward": {
+  "oos_sharpe": {
+   "sharpe": 0.9029710989546277,
+   "lo": 0.3884407284135788,
+   "hi": 1.3806118158041123,
+   "ci": 0.95,
+   "se": 0.2555474053224506,
+   "p_le_zero": 0.0,
+   "n_obs": 2983,
+   "n_boot": 2000,
+   "block_length": 81.29054898117597,
+   "block_rule": "politis_white_max(r, r^2)"
+  },
+  "oos_ir_vs_benchmark": {
+   "sharpe": 0.2719307411715752,
+   "lo": -0.38412471208831195,
+   "hi": 0.8680013592450915,
+   "ci": 0.95,
+   "se": 0.31866288395520354,
+   "p_le_zero": 0.2005,
+   "n_obs": 2983,
+   "n_boot": 2000,
+   "block_length": 68.04013554642893,
+   "block_rule": "politis_white_max(r, r^2)"
+  },
+  "oos_ir_vs_equal_weight": {
+   "sharpe": 0.343990464117809,
+   "lo": -0.3371591954716116,
+   "hi": 0.9312782822300987,
+   "ci": 0.95,
+   "se": 0.3240256324503337,
+   "p_le_zero": 0.1575,
+   "n_obs": 2983,
+   "n_boot": 2000,
+   "block_length": 71.80396313967131,
+   "block_rule": "politis_white_max(r, r^2)"
+  },
+  "oos_perf": {
+   "sharpe": 0.9029710989546277,
+   "cagr": 0.2468635393878824,
+   "max_dd": -0.3873210853386777,
+   "vol": 0.2916942577068813,
+   "ir": 0.2719307411715752,
+   "bench_cagr": 0.21445110244574872,
+   "excess_cagr": 0.03241243694213369,
+   "bench_sharpe": 1.0923918594213158,
+   "bench_max_dd": -0.2855939664403634,
+   "beta": 1.1735455071591343,
+   "ir_ew": 0.343990464117809,
+   "ew_cagr": 0.1982436984597773,
+   "excess_cagr_ew": 0.04861984092810512,
+   "ew_sharpe": 1.017211564429067,
+   "ew_max_dd": -0.32304124883223273
+  },
+  "oos_ir_double_cost": 0.23194054450554305,
+  "n_folds": 12,
+  "n_distinct_params": 5,
+  "avg_n_pos": 5.792826014079785,
+  "avg_exposure": 0.9896077774052967,
+  "turnover_per_year": 13.434605465383758,
+  "post_2010": {
+   "sharpe": 0.9029710989546277,
+   "cagr": 0.2468635393878824,
+   "max_dd": -0.3873210853386777,
+   "vol": 0.2916942577068813,
+   "ir": 0.2719307411715752,
+   "bench_cagr": 0.21445110244574872,
+   "excess_cagr": 0.03241243694213369,
+   "bench_sharpe": 1.0923918594213158,
+   "bench_max_dd": -0.2855939664403634,
+   "beta": 1.1735455071591343,
+   "ir_ew": 0.343990464117809,
+   "ew_cagr": 0.1982436984597773,
+   "excess_cagr_ew": 0.04861984092810512,
+   "ew_sharpe": 1.017211564429067,
+   "ew_max_dd": -0.32304124883223273,
+   "ir_ci": {
+    "sharpe": 0.2719307411715752,
+    "lo": -0.38412471208831195,
+    "hi": 0.8680013592450915,
+    "ci": 0.95,
+    "se": 0.31866288395520354,
+    "p_le_zero": 0.2005,
+    "n_obs": 2983,
+    "n_boot": 2000,
+    "block_length": 68.04013554642893,
+    "block_rule": "politis_white_max(r, r^2)"
+   }
+  },
+  "other_benchmarks": {
+   "SPY": {
+    "sharpe": 0.9029710989546277,
+    "cagr": 0.2468635393878824,
+    "max_dd": -0.3873210853386777,
+    "vol": 0.2916942577068813,
+    "ir": 0.4985014986125345,
+    "bench_cagr": 0.15324620116491938,
+    "excess_cagr": 0.09361733822296303,
+    "bench_sharpe": 0.9268124715292956,
+    "bench_max_dd": -0.33717265401236185,
+    "beta": 1.1891212637056179
+   }
+  }
+ },
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "params": {
+   "signal": "mom_6_1",
+   "top_n": 5,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "read_count": 1,
+  "sharpe": 0.7476350154502216,
+  "cagr": 0.2609366993023141,
+  "max_dd": -0.4176174820790651,
+  "vol": 0.4391633626849325,
+  "ir": 0.6285919055558917,
+  "bench_cagr": 0.10796506204350176,
+  "excess_cagr": 0.15297163725881235,
+  "bench_sharpe": 0.5495706639129471,
+  "bench_max_dd": -0.34827981663031427,
+  "beta": 1.3306185879770358,
+  "ir_ew": 0.702239636743026,
+  "ew_cagr": 0.06869763490502279,
+  "excess_cagr_ew": 0.19223906439729133,
+  "ew_sharpe": 0.4120633082478448,
+  "ew_max_dd": -0.30293240462465854,
+  "ir_ci": {
+   "sharpe": 0.6285919055558917,
+   "lo": -0.2746277883660535,
+   "hi": 1.4336602330543236,
+   "ci": 0.95,
+   "se": 0.45227683911635586,
+   "p_le_zero": 0.0945,
+   "n_obs": 1241,
+   "n_boot": 2000,
+   "block_length": 60.38412142299338,
+   "block_rule": "politis_white_max(r, r^2)"
+  },
+  "ir_double_cost": 0.6091272843243807,
+  "turnover_py": 12.269746610081743,
+  "post_freeze_overlay_drawdowns_2022": {
+   "none": {
+    "2022": -0.2931827841142757
+   },
+   "trend_200": {
+    "2022": -0.23594634073310672
+   },
+   "trend_210": {
+    "2022": -0.2455511521855348
+   },
+   "voltarget": {
+    "2022": -0.1324521989798344
+   },
+   "trend_200_voltarget": {
+    "2022": -0.10444324632170776
+   },
+   "benchmark": {
+    "2022": -0.34827981663031427
+   }
+  },
+  "note": "read once for the frozen parameters; the 2022 overlay table is information after the freeze, not used for any choice"
+ },
+ "trials": {
+  "design": 18,
+  "final_grid": 24,
+  "total": 36
+ },
+ "top_contributors": [
+  {
+   "symbol": "TSLA",
+   "contribution_pts": 0.7003705020532509,
+   "share_of_total": 0.10971361890132947,
+   "n_spells": 11,
+   "first_held": "2013-08-01",
+   "last_held": "2025-03-31",
+   "spells": [
+    [
+     "2013-08-01",
+     "2013-12-31"
+    ],
+    [
+     "2014-06-02",
+     "2014-07-31"
+    ],
+    [
+     "2015-08-03",
+     "2015-10-30"
+    ],
+    [
+     "2017-06-01",
+     "2017-08-31"
+    ],
+    [
+     "2019-02-01",
+     "2019-02-28"
+    ],
+    [
+     "2019-12-02",
+     "2021-03-31"
+    ]
+   ],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "NVDA",
+   "contribution_pts": 0.6733540940843113,
+   "share_of_total": 0.105481476229276,
+   "n_spells": 13,
+   "first_held": "2007-09-04",
+   "last_held": "2025-10-31",
+   "spells": [
+    [
+     "2007-09-04",
+     "2007-11-30"
+    ],
+    [
+     "2010-05-03",
+     "2010-05-28"
+    ],
+    [
+     "2011-02-01",
+     "2011-06-30"
+    ],
+    [
+     "2015-12-01",
+     "2016-05-31"
+    ],
+    [
+     "2016-07-01",
+     "2017-05-31"
+    ],
+    [
+     "2017-09-01",
+     "2017-12-29"
+    ]
+   ],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "STX",
+   "contribution_pts": 0.45246632275303217,
+   "share_of_total": 0.07087922400312303,
+   "n_spells": 9,
+   "first_held": "2009-07-01",
+   "last_held": "2026-09-30",
+   "spells": [
+    [
+     "2009-07-01",
+     "2009-12-31"
+    ],
+    [
+     "2010-03-01",
+     "2010-04-30"
+    ],
+    [
+     "2012-03-01",
+     "2012-07-31"
+    ],
+    [
+     "2012-10-01",
+     "2012-10-31"
+    ],
+    [
+     "2013-05-01",
+     "2013-06-28"
+    ],
+    [
+     "2016-11-01",
+     "2017-01-31"
+    ]
+   ],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "MU",
+   "contribution_pts": 0.4187825078186327,
+   "share_of_total": 0.06560262651076515,
+   "n_spells": 18,
+   "first_held": "2011-03-01",
+   "last_held": "2026-11-30",
+   "spells": [
+    [
+     "2011-03-01",
+     "2011-06-30"
+    ],
+    [
+     "2012-05-01",
+     "2012-05-31"
+    ],
+    [
+     "2013-04-01",
+     "2014-03-31"
+    ],
+    [
+     "2014-05-01",
+     "2014-05-30"
+    ],
+    [
+     "2014-07-01",
+     "2014-10-31"
+    ],
+    [
+     "2016-10-03",
+     "2016-11-30"
+    ]
+   ],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "WDC",
+   "contribution_pts": 0.37741097996815265,
+   "share_of_total": 0.059121742426346366,
+   "n_spells": 5,
+   "first_held": "2013-05-01",
+   "last_held": "2026-06-30",
+   "spells": [
+    [
+     "2013-05-01",
+     "2013-06-28"
+    ],
+    [
+     "2017-02-01",
+     "2017-03-31"
+    ],
+    [
+     "2017-05-01",
+     "2017-06-30"
+    ],
+    [
+     "2019-12-02",
+     "2019-12-31"
+    ],
+    [
+     "2026-01-02",
+     "2026-06-30"
+    ]
+   ],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "MRNA",
+   "contribution_pts": 0.2508166253021088,
+   "share_of_total": 0.03929063197527536,
+   "n_spells": 5,
+   "first_held": "2020-08-03",
+   "last_held": "2026-12-11",
+   "spells": [
+    [
+     "2020-08-03",
+     "2020-09-30"
+    ],
+    [
+     "2021-01-04",
+     "2021-01-29"
+    ],
+    [
+     "2021-03-01",
+     "2021-12-31"
+    ],
+    [
+     "2024-06-03",
+     "2024-07-31"
+    ],
+    [
+     "2026-11-02",
+     "2026-12-11"
+    ]
+   ],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "ISRG",
+   "contribution_pts": 0.24902824018330177,
+   "share_of_total": 0.039010479966019716,
+   "n_spells": 7,
+   "first_held": "2007-06-01",
+   "last_held": "2016-06-30",
+   "spells": [
+    [
+     "2007-06-01",
+     "2008-02-29"
+    ],
+    [
+     "2008-04-01",
+     "2008-04-30"
+    ],
+    [
+     "2009-09-01",
+     "2010-01-29"
+    ],
+    [
+     "2010-03-01",
+     "2010-04-30"
+    ],
+    [
+     "2011-12-01",
+     "2012-01-31"
+    ],
+    [
+     "2015-01-02",
+     "2015-01-30"
+    ]
+   ],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "ZM",
+   "contribution_pts": 0.24190818688771606,
+   "share_of_total": 0.03789511772340823,
+   "n_spells": 1,
+   "first_held": "2020-05-01",
+   "last_held": "2020-12-31",
+   "spells": [
+    [
+     "2020-05-01",
+     "2020-12-31"
+    ]
+   ],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "AMD",
+   "contribution_pts": 0.23509710337724535,
+   "share_of_total": 0.0368281558533949,
+   "n_spells": 10,
+   "first_held": "2019-01-02",
+   "last_held": "2026-09-30",
+   "spells": [
+    [
+     "2019-01-02",
+     "2019-01-31"
+    ],
+    [
+     "2019-07-01",
+     "2019-07-31"
+    ],
+    [
+     "2020-02-03",
+     "2020-05-29"
+    ],
+    [
+     "2021-01-04",
+     "2021-01-29"
+    ],
+    [
+     "2022-01-03",
+     "2022-01-31"
+    ],
+    [
+     "2023-05-01",
+     "2023-05-31"
+    ]
+   ],
+   "member_on_decision_day": true
+  },
+  {
+   "symbol": "PLTR",
+   "contribution_pts": 0.22224218778146937,
+   "share_of_total": 0.03481442268423796,
+   "n_spells": 1,
+   "first_held": "2025-01-02",
+   "last_held": "2025-10-31",
+   "spells": [
+    [
+     "2025-01-02",
+     "2025-10-31"
+    ]
+   ],
+   "member_on_decision_day": true
+  }
+ ],
+ "known_biases": [
+  "No delisted stocks in the store: members without prices are missing from the universe and from the equal-weight benchmark alike",
+  "No point-in-time Nasdaq-100 list before 2007-02-01, so none is used",
+  "Nasdaq-100 change log from Wikipedia, patched in four places (docs/DATA.md)",
+  "Members with prices: 57% in 2007, 78% in 2016, 93% in 2021 (see meta)",
+  "Parameters chosen on 2007/2002-2021 only; holdout 2022 onward read once"
+ ]
+}

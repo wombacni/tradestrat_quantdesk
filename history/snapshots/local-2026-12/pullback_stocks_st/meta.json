@@ -304,5 +304,7 @@
   "Yahoo adjusted closes; dollar volume = adjusted close x split-adjusted volume (understated by the dividend factor). Single-day spike-and-reverse prints exist (e.g. BRK-A/BRK-B).",
   "Fills at the signal-day close; a real order fills next day. Costs are the engine's rate per unit of turnover; no cash yield on unused capital."
  ],
- "command": "python scripts/research_pullback.py report"
+ "command": "python scripts/research_pullback.py report",
+ "returns_source": "rebuilt walk-forward path selected on the active return (strategy minus SPY), see scripts/normalize_snapshots.py",
+ "normalised": "contract files written by scripts/normalize_snapshots.py from the files next to them; originals are kept"
 }

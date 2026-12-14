@@ -1,0 +1,342 @@
+[
+ {
+  "train": [
+   "2002-01-02",
+   "2004-12-23"
+  ],
+  "test": [
+   "2005-01-03",
+   "2005-12-30"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 4,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "train_metric": 0.7221749458287773,
+  "test_metric": 1.260000036303798,
+  "test_strategy_cagr": 0.21434134543435324,
+  "test_benchmark_cagr": 0.048282712928247706
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2005-12-22"
+  ],
+  "test": [
+   "2006-01-03",
+   "2006-12-29"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 4,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "train_metric": 0.8537345296481811,
+  "test_metric": -0.0750809847056126,
+  "test_strategy_cagr": 0.14022085543064922,
+  "test_benchmark_cagr": 0.15913113450661198
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2006-12-21"
+  ],
+  "test": [
+   "2007-01-03",
+   "2007-12-31"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 4,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "train_metric": 0.6828618987111155,
+  "test_metric": 0.6039008857950442,
+  "test_strategy_cagr": 0.12252573075036421,
+  "test_benchmark_cagr": 0.05167249757704373
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2007-12-21"
+  ],
+  "test": [
+   "2008-01-02",
+   "2008-12-31"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 4,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "train_metric": 0.6576107667979056,
+  "test_metric": 0.31524770681175157,
+  "test_strategy_cagr": -0.3069904642358843,
+  "test_benchmark_cagr": -0.3668026628528701
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2008-12-23"
+  ],
+  "test": [
+   "2009-01-02",
+   "2009-12-31"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 2,
+   "overlay": "trend_200",
+   "buffer": 2.0
+  },
+  "train_metric": 0.5868700761032083,
+  "test_metric": -0.2956575383410131,
+  "test_strategy_cagr": 0.175009815787045,
+  "test_benchmark_cagr": 0.2635175529056353
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2009-12-23"
+  ],
+  "test": [
+   "2010-01-04",
+   "2010-12-31"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 2,
+   "overlay": "trend_200",
+   "buffer": 2.0
+  },
+  "train_metric": 0.44031050416465983,
+  "test_metric": -0.9148699514734092,
+  "test_strategy_cagr": -0.021485823856837838,
+  "test_benchmark_cagr": 0.15056156939632892
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2010-12-23"
+  ],
+  "test": [
+   "2011-01-03",
+   "2011-12-30"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 2,
+   "overlay": "none",
+   "buffer": 2.0
+  },
+  "train_metric": 0.3917662679975915,
+  "test_metric": -0.06612944289986089,
+  "test_strategy_cagr": -0.007262156816587484,
+  "test_benchmark_cagr": 0.018949908461980858
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2011-12-22"
+  ],
+  "test": [
+   "2012-01-03",
+   "2012-12-31"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 2,
+   "overlay": "none",
+   "buffer": 2.0
+  },
+  "train_metric": 0.35562601990553394,
+  "test_metric": 1.3171310336549353,
+  "test_strategy_cagr": 0.454809336155541,
+  "test_benchmark_cagr": 0.16128078785690092
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2012-12-21"
+  ],
+  "test": [
+   "2013-01-02",
+   "2013-12-31"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 2,
+   "overlay": "none",
+   "buffer": 2.0
+  },
+  "train_metric": 0.43635833417224573,
+  "test_metric": 0.09680358219046217,
+  "test_strategy_cagr": 0.31873254352789115,
+  "test_benchmark_cagr": 0.3230777283702668
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2013-12-23"
+  ],
+  "test": [
+   "2014-01-02",
+   "2014-12-31"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 2,
+   "overlay": "none",
+   "buffer": 2.0
+  },
+  "train_metric": 0.42259488159603575,
+  "test_metric": -0.4196295119332628,
+  "test_strategy_cagr": 0.05588014814257192,
+  "test_benchmark_cagr": 0.13463753473589857
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2014-12-23"
+  ],
+  "test": [
+   "2015-01-02",
+   "2015-12-31"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 2,
+   "overlay": "none",
+   "buffer": 2.0
+  },
+  "train_metric": 0.36174744091315775,
+  "test_metric": 0.4952208885803041,
+  "test_strategy_cagr": 0.08802969075192513,
+  "test_benchmark_cagr": 0.012343122905508652
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2015-12-23"
+  ],
+  "test": [
+   "2016-01-04",
+   "2016-12-30"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 2,
+   "overlay": "none",
+   "buffer": 2.0
+  },
+  "train_metric": 0.3781781755819638,
+  "test_metric": 0.7862488873088546,
+  "test_strategy_cagr": 0.36673502166286687,
+  "test_benchmark_cagr": 0.11997888582217353
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2016-12-22"
+  ],
+  "test": [
+   "2017-01-03",
+   "2017-12-29"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 2,
+   "overlay": "none",
+   "buffer": 2.0
+  },
+  "train_metric": 0.4189320688838404,
+  "test_metric": -1.0399214241114776,
+  "test_strategy_cagr": 0.0476740095122512,
+  "test_benchmark_cagr": 0.21800675102240774
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2017-12-21"
+  ],
+  "test": [
+   "2018-01-02",
+   "2018-12-31"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 3,
+   "overlay": "none",
+   "buffer": 2.0
+  },
+  "train_metric": 0.3775656644043707,
+  "test_metric": -1.2607148135421637,
+  "test_strategy_cagr": -0.17728421138467276,
+  "test_benchmark_cagr": -0.04586780777577226
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2018-12-21"
+  ],
+  "test": [
+   "2019-01-02",
+   "2019-12-31"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 3,
+   "overlay": "none",
+   "buffer": 2.0
+  },
+  "train_metric": 0.32236001325232205,
+  "test_metric": -1.1410494363628445,
+  "test_strategy_cagr": 0.1234677348162645,
+  "test_benchmark_cagr": 0.3122389598824131
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2019-12-23"
+  ],
+  "test": [
+   "2020-01-02",
+   "2020-12-31"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 3,
+   "overlay": "none",
+   "buffer": 2.0
+  },
+  "train_metric": 0.24201381082237217,
+  "test_metric": -0.17283667382293746,
+  "test_strategy_cagr": 0.12498786238041415,
+  "test_benchmark_cagr": 0.1825289444895295
+ },
+ {
+  "train": [
+   "2002-01-02",
+   "2020-12-23"
+  ],
+  "test": [
+   "2021-01-04",
+   "2021-12-31"
+  ],
+  "params": {
+   "signal": "mom_6",
+   "top_n": 4,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "train_metric": 0.17575078204886133,
+  "test_metric": 0.054528754322910156,
+  "test_strategy_cagr": 0.2684116372460985,
+  "test_benchmark_cagr": 0.2872878252926905
+ }
+]

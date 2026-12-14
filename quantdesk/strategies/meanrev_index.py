@@ -312,3 +312,101 @@ def _table(close, high, low, pos, p) -> dict:
                         {"key": "ret5", "label": f"{p['ret_window']}-day", "fmt": "pct1"},
                         {"key": "position", "label": "Signal", "fmt": "pos"}],
             "rows": rows}
+
+
+# ------------------------------------------------------------------------------------------
+# Follow-up 14 Dec 2026 (config/research/meanrev_ext.yaml): exits and regime filters on the IBS
+# rule, and a risk-sized multi-ETF book. Additions only: nothing above changes. ``run`` does not
+# use them; they serve scripts/research_meanrev_ext.py. Every value at row t uses rows up to t.
+# ------------------------------------------------------------------------------------------
+EXIT_RULES = ("next_close", "above_prior_high", "ibs_gt_0.5", "max_3d")
+REGIMES = ("none", "spy_above_200d", "vix_above_1y_median")
+
+
+def regime_gate(regime: str, index: pd.DatetimeIndex, spy_close: pd.Series | None = None,
+                vix: pd.Series | None = None) -> pd.Series:
+    """Boolean Series: may a new entry be taken at the close of each day?
+
+    ``spy_above_200d``: SPY close > its 200-day mean including today; ``vix_above_1y_median``:
+    VIX close > the median of the last 252 closes including today (at least 126 needed).
+    Missing inputs or history give False (no entry).
+    """
+    if regime == "none":
+        return pd.Series(True, index=index)
+    if regime == "spy_above_200d":
+        s = spy_close.reindex(index)
+        return (s > s.rolling(200).mean()).fillna(False)
+    if regime == "vix_above_1y_median":
+        v = vix.reindex(index)
+        return (v > v.rolling(252, min_periods=126).median()).fillna(False)
+    raise ValueError(f"unknown regime {regime!r}; choose from {REGIMES}")
+
+
+def hold_state(entry: np.ndarray, exit_: np.ndarray, valid: np.ndarray,
+               max_days: int | None = None) -> np.ndarray:
+    """Long/flat state per column with a hold counter.
+
+    ``entry`` at t switches (or keeps) the position on and restarts the counter; otherwise a
+    position is closed at t when ``exit_`` is true (checked from the day after entry) or, with
+    ``max_days``, when t is ``max_days`` rows after the entry. A value of 1 at row t is held
+    over t+1 (the engine's contract). Flat wherever ``valid`` is False.
+    """
+    pos = np.zeros(entry.shape)
+    T, N = entry.shape
+    for j in range(N):
+        on, age = False, 0
+        for t in range(T):
+            if not valid[t, j]:
+                on, age = False, 0
+            elif entry[t, j]:
+                on, age = True, 0
+            elif on:
+                age += 1
+                if exit_[t, j] or (max_days is not None and age >= max_days):
+                    on = False
+            pos[t, j] = 1.0 if on else 0.0
+    return pos
+
+
+def ibs_positions(px: pd.DataFrame, hi: pd.DataFrame, lo: pd.DataFrame,
+                  prev_high: pd.DataFrame, ibs_entry: float = 0.2, exit_rule: str = "next_close",
+                  gate: pd.Series | None = None, valid: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Unit long positions of the IBS rule with an exit rule and an entry gate.
+
+    ``px``, ``hi``, ``lo``: today's close, high, low as known at the decision (official values,
+    or the 15:50 price and the high/low up to 15:50 for the late-signal test); ``prev_high``:
+    the previous session's official high; ``gate``: may a new entry be taken (see
+    :func:`regime_gate`). ``next_close`` reproduces rule A1 exactly.
+    """
+    if exit_rule not in EXIT_RULES:
+        raise ValueError(f"unknown exit {exit_rule!r}; choose from {EXIT_RULES}")
+    x = ibs(px, hi, lo)
+    entry = (x < ibs_entry).fillna(False)
+    if gate is not None:
+        entry = entry & pd.DataFrame(np.repeat(gate.reindex(px.index).fillna(False)
+                                               .to_numpy()[:, None], px.shape[1], axis=1),
+                                     index=px.index, columns=px.columns)
+    v = px.notna() if valid is None else valid
+    if exit_rule == "next_close":
+        ex, md = np.ones(px.shape, dtype=bool), None
+    elif exit_rule == "ibs_gt_0.5":
+        ex, md = (x > 0.5).to_numpy(), None
+    else:
+        ex = (px > prev_high).fillna(False).to_numpy()
+        md = 3 if exit_rule == "max_3d" else None
+    pos = hold_state(entry.to_numpy(), ex, v.to_numpy(), md)
+    return pd.DataFrame(pos, index=px.index, columns=px.columns)
+
+
+def risk_weights(pos: pd.DataFrame, rets: pd.DataFrame, risk: float = 0.0025,
+                 vol_window: int = 60, w_cap: float = 0.5, max_gross: float = 1.0) -> pd.DataFrame:
+    """Equal risk per signal: weight = ``risk`` / trailing daily volatility of that ETF.
+
+    Volatility is the std of the last ``vol_window`` daily returns up to and including t (at
+    least 20). Each weight is capped at ``w_cap``; if the weights sum above ``max_gross`` they
+    are scaled down together so the gross is exactly ``max_gross``.
+    """
+    vol = rets.reindex_like(pos).rolling(vol_window, min_periods=20).std()
+    w = (pos * risk / vol.where(vol > 0)).fillna(0.0).clip(upper=w_cap)
+    g = w.sum(axis=1)
+    return w.mul((max_gross / g).where(g > max_gross, 1.0), axis=0)

@@ -1,0 +1,43 @@
+# Forward paper-trading book (docs/DASHBOARD.md "Paper book"; code quantdesk/paper.py).
+# Two strategies with FROZEN research parameters, run in two layers: a model book (rules applied at
+# the daily close from free data, no execution risk) and an Alpaca PAPER book (the same signals as
+# real market-on-close orders). Do not tune anything here after the start date.
+start: "2026-12-14"
+
+alpaca:
+  paper_base_url: "https://paper-api.alpaca.markets"   # the live API is never used
+  data_url: "https://data.alpaca.markets"
+  intraday_feed: iex          # free plan real-time feed; IEX high/low can differ from the tape
+  history_feed: sip           # free plan: consolidated daily history older than 15 minutes
+  window_minutes: [12, 25]    # act only when the market is open and the close is this far away (12: room before the MOC cutoff)
+  moc_cutoff_minutes: 10      # Alpaca accepts market-on-close orders until 15:50 ET (10 min)
+
+books:
+  mom_rot_ndx100:
+    name: "Momentum rotation, Nasdaq-100"
+    record: mom_rot_ndx100    # history/snapshots/local-2026-12-14/mom_rot_ndx100 (frozen_params)
+    benchmark: QQQ
+    sleeve: 0.5               # share of account equity
+    top_n: 5                  # 5 x 10% of the account (20% of the sleeve each)
+    lookback: 126             # 6-1 month return: close[t-21] / close[t-126] - 1
+    skip: 21
+    high_window: 252          # 52-week-high proximity (leaders list only, not the score)
+    buffer: 1.0
+    overlay: none
+    rebalance: monthly        # last trading day of the month, at the close
+    initial_rebalance: true   # also build the book once on the first day (else 2.5 weeks in cash)
+    cost_bps: 5               # per side, research assumption
+    trade_tolerance: 0.05     # on a rebalance day, resize a holding only if it is off target by 5%
+    leaders: 20
+  meanrev_etf_opt:
+    name: "Index-ETF reversal, IBS 0.15 / exit above 0.5"
+    record: meanrev_etf_opt   # history/snapshots/local-2026-12-14/meanrev_etf_opt (walk-forward choice)
+    benchmark: SPY
+    sleeve: 0.5
+    universe: [SPY, QQQ, IWM, DIA]
+    ibs_entry: 0.15
+    ibs_exit: 0.5             # exit at the first close with IBS above this
+    regime: none
+    slot: 0.25                # equal capital per ETF within the sleeve (12.5% of the account)
+    cost_bps: {SPY: 2, QQQ: 2, DIA: 2, IWM: 4}   # per side, research assumption (meanrev_ext.yaml)
+    trade_tolerance: 0.25     # held ETFs are not resized for drift smaller than 25% of the slot

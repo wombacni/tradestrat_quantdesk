@@ -111,5 +111,7 @@
   "No market impact, no partial fills, no queue position; stop orders assumed to fill at the trigger (or the gap-through open) plus a fixed slippage.",
   "Days with data holes are skipped (decided with the whole day's data), a small selection effect; their number is reported."
  ],
- "command": "scripts/orb_research.py final"
+ "command": "scripts/orb_research.py final",
+ "returns_source": "series.csv: ^GDAXI_oos_unit_base (walk-forward out-of-sample path, one unlevered position, base costs), ^GDAXI_oos_unit_double (double)",
+ "normalised": "contract files written by scripts/normalize_snapshots.py from the files next to them; originals are kept"
 }

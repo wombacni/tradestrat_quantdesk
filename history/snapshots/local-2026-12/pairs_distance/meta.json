@@ -410,5 +410,7 @@
   "No short-borrow fees, no hard-to-borrow constraints, no cash yield on unused capital or short proceeds; costs are the engine's per-turnover rate only.",
   "Engine costs are charged on the daily weight change, which includes the price drift of held legs (no actual trade): a small overstatement of costs."
  ],
- "command": "scripts/run_validation.py pairs_distance --source local --expanding --alt-window --compare pairs_classic --variant nonoverlap:step_months=6 --variant gatev_pure:min_sigma_bps=0 --variant maxhold:max_hold_days=63 --variant delay1:_delay=1 --variant stocks_only:pair_types=[stock]"
+ "command": "scripts/run_validation.py pairs_distance --source local --expanding --alt-window --compare pairs_classic --variant nonoverlap:step_months=6 --variant gatev_pure:min_sigma_bps=0 --variant maxhold:max_hold_days=63 --variant delay1:_delay=1 --variant stocks_only:pair_types=[stock]",
+ "returns_source": "series.csv: oos_net_5bp (walk-forward out-of-sample path, 5 bp per side), oos_net_10bp (10 bp)",
+ "normalised": "contract files written by scripts/normalize_snapshots.py from the files next to them; originals are kept"
 }

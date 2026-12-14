@@ -1,0 +1,32 @@
+[
+ {
+  "bps_per_side": 0.0,
+  "sharpe": 1.0216186921599264,
+  "cagr": 0.06685704068040699,
+  "note": "uniform cost on every ETF"
+ },
+ {
+  "bps_per_side": 2.0,
+  "sharpe": 0.7800000284657087,
+  "cagr": 0.05005095034400919,
+  "note": "uniform cost on every ETF"
+ },
+ {
+  "bps_per_side": 4.0,
+  "sharpe": 0.5375887052858312,
+  "cagr": 0.03350804627283899,
+  "note": "uniform cost on every ETF"
+ },
+ {
+  "bps_per_side": 8.0,
+  "sharpe": 0.0507174013606412,
+  "cagr": 0.0011954715426707452,
+  "note": "uniform cost on every ETF"
+ },
+ {
+  "bps_per_side": 13.0,
+  "sharpe": -0.5608417048484563,
+  "cagr": -0.037786471957970136,
+  "note": "uniform cost on every ETF"
+ }
+]

@@ -1,0 +1,42 @@
+{
+ "id": "mom_rot_sp500",
+ "name": "Momentum rotation, S&P 500 members as of each date",
+ "family": "momentum_rotation",
+ "verdict": "no_edge",
+ "verdict_text": "Information ratio is positive but its 95% interval includes zero: no demonstrated edge over the benchmark.",
+ "metric": "information_ratio",
+ "benchmark": "SPY",
+ "benchmarks": [
+  "QQQ",
+  "ew:sp500"
+ ],
+ "point": 0.1630401766881029,
+ "lo": -0.26789802783267813,
+ "hi": 0.6092702770646411,
+ "double_cost": 0.1292197567013065,
+ "deflated_sharpe": 0.19577125148052077,
+ "n_trials": 38,
+ "period": [
+  "2005-01-03",
+  "2021-12-31"
+ ],
+ "source": "Local store, Yahoo daily bars (adjusted), point-in-time membership",
+ "run_date": "2026-12-14",
+ "universe": "S&P 500 members as of each date",
+ "stage": "research",
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.7099355822659343,
+  "lo": -0.17445303777151902,
+  "hi": 1.5321800494589468,
+  "read_count": 1
+ },
+ "caveats": [
+  "No delisted stocks in the store: members without prices are missing from the universe and from the equal-weight benchmark alike",
+  "Share of S&P 500 members with prices: 47% in 2000, 62% in 2008, 92% in 2021; 2010 onward is the cleaner window",
+  "Parameters chosen on 2007/2002-2021 only; holdout 2022 onward read once"
+ ]
+}

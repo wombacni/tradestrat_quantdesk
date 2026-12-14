@@ -377,5 +377,7 @@
   "Ticker reuse and renames in the membership file; the data layer is being repaired.",
   "Short positions assumed always borrowable at 50 bp a year (research only), no hard-to-borrow names, no recalls. Fills at the signal-day close, no market impact."
  ],
- "series_columns": "daily net returns at 5/10 bp and gross exposure held"
+ "series_columns": "daily net returns at 5/10 bp and gross exposure held",
+ "returns_source": "series.csv: B1_net_5bp, B1_net_10bp, B1_exposure (pre-specified rule; rows before 2012 are warm-up / survivorship-biased)",
+ "normalised": "contract files written by scripts/normalize_snapshots.py from the files next to them; originals are kept"
 }

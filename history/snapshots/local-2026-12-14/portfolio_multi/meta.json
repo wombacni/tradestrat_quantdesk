@@ -1,0 +1,90 @@
+{
+ "command": ".venv/bin/python scripts/research_portfolio.py",
+ "run_date": "2026-12-14",
+ "git_sha": "50f2d99",
+ "design": "config/research/portfolio.yaml (pre-registered 2026-12-14T09:04Z, before any combined result)",
+ "data_source": "Component records' returns.csv; SPY, QQQ, IEF adjusted closes from the local store (in memory only, not saved)",
+ "returns_source": "P2 (inverse volatility, monthly) unlevered, net of component costs and 5 bp per unit of weight traded between components",
+ "components": {
+  "mom_ndx": {
+   "record": "history/snapshots/local-2026-12-14/mom_rot_ndx100",
+   "run_date": "2026-12-14",
+   "id": "mom_rot_ndx100",
+   "first_oos_day": "2010-03-01",
+   "trials": 36,
+   "command": "python scripts/research_momentum_rotation.py --only mom_rot_ndx100"
+  },
+  "mom_sp": {
+   "record": "history/snapshots/local-2026-12-14/mom_rot_sp500",
+   "run_date": "2026-12-14",
+   "id": "mom_rot_sp500",
+   "first_oos_day": "2005-01-03",
+   "trials": 38,
+   "command": "python scripts/research_momentum_rotation.py --only mom_rot_sp500"
+  },
+  "etf_rev": {
+   "record": "history/snapshots/local-2026-12-14/meanrev_etf_opt",
+   "run_date": "2026-12-14",
+   "id": "meanrev_etf_opt",
+   "first_oos_day": "2011-01-03",
+   "trials": 72,
+   "command": "python scripts/research_meanrev_ext.py opt"
+  },
+  "dax_orb": {
+   "record": "history/snapshots/local-2026-12-14/orb_dax_futures",
+   "run_date": "2026-12-14",
+   "id": "orb_dax_futures",
+   "first_oos_day": "2016-10-04",
+   "trials": 364,
+   "command": "python scripts/research_meanrev_ext.py dax"
+  },
+  "pairs": {
+   "record": "history/snapshots/local-2026-12/pairs_coint",
+   "run_date": "2026-12-13",
+   "id": "pairs_coint",
+   "first_oos_day": "2004-01-02",
+   "trials": 41,
+   "command": "scripts/run_validation.py pairs_coint --source local --expanding --alt-window --compare pairs_classic --variant nonoverlap:step_months=6 --variant zstop:stop_z=4 --variant timestop4:time_stop_hl_mult=4 --variant delay1:_delay=1 --variant stocks_only:pair_types=[stock]"
+  }
+ },
+ "windows": {
+  "A_headline": [
+   "2010-09-01",
+   "2021-12-31"
+  ],
+  "A_holdout": [
+   "2022-01-01",
+   "2026-12-11"
+  ],
+  "A_all": [
+   "2010-09-01",
+   "2026-12-11"
+  ],
+  "B_union": [
+   "2004-08-02",
+   "2026-12-11"
+  ]
+ },
+ "stress_windows": {
+  "2008 crisis (2008-09-01 to 2009-03-09)": [
+   "2008-09-01",
+   "2009-03-09"
+  ],
+  "2020 crash (2020-02-19 to 2020-03-23)": [
+   "2020-02-19",
+   "2020-03-23"
+  ],
+  "2022 bear (2022-01-03 to 2022-10-12)": [
+   "2022-01-03",
+   "2022-10-12"
+  ]
+ },
+ "record_flags": "oos = 1 from the first day three components are in the P2 book (2010-09-01); holdout = 1 from 2022-01-01. Days before the book's first weights are not in the file; earlier days in the file (oos = 0) are the full-union view with fewer components",
+ "cash": "Idle cash is not modelled: the book is fully allocated among available components; the components handle their own cash. The volatility-matched view earns the T-bill rate on unlevered cash and pays T-bill + 0.5% on borrowing.",
+ "costs": "Component paths already net of their costs (ret; ret_2x at double). Rebalancing 5 bp per unit of weight traded (10 bp in the double-cost version).",
+ "known_biases": [
+  "The components were picked after their results were seen: the combination is optimistic (selection bias), and its deflated Sharpe counts only the trials we know of",
+  "Inherits each component's biases: survivorship (no delisted stocks) in the momentum books and pairs, CFD quote instead of the future for the DAX",
+  "Component out-of-sample paths are walk-forward with parameters re-chosen each fold; the book adds one more layer of choice (scheme) on top"
+ ]
+}

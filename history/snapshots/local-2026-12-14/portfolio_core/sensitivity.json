@@ -1,0 +1,58 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2010-09-01",
+  "2021-12-31"
+ ],
+ "axes": {
+  "scheme": [
+   "P3"
+  ],
+  "view": [
+   "unlevered",
+   "vol_matched"
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "scheme": "P3",
+    "view": "unlevered"
+   },
+   "is": 0.5923035805938692,
+   "oos": 0.9701592124224725,
+   "cagr": 0.1306841912589103,
+   "max_dd": -0.20096972206179475,
+   "vol": 0.13615940077936153,
+   "ir_vs_spy": -0.3092221023789995,
+   "ir_lo": -0.8688531291307482,
+   "ir_hi": 0.2322536659464197,
+   "holdout_sharpe": 1.0727375566758874,
+   "holdout_ir": 0.3963539692875037,
+   "trades": null
+  },
+  {
+   "params": {
+    "scheme": "P3",
+    "view": "vol_matched"
+   },
+   "is": 0.7565804701381257,
+   "oos": 1.0170361899269529,
+   "cagr": 0.16028104231351037,
+   "max_dd": -0.20248909651911495,
+   "vol": 0.15851531482562564,
+   "ir_vs_spy": -0.033766096624568996,
+   "ir_lo": -0.7246490362461058,
+   "ir_hi": 0.6356422879267956,
+   "holdout_sharpe": 1.0786009724958554,
+   "holdout_ir": 0.6646292320781941,
+   "trades": null
+  }
+ ],
+ "chosen": {
+  "scheme": "P3",
+  "view": "unlevered"
+ },
+ "n_trials_total": 554,
+ "note": "is = Sharpe over the full union window (every day the book holds a component, from 2004, fewer components early); oos = Sharpe over the headline window (at least three components in the P2 book, development period). P1 equal weight, P2 inverse volatility (headline of portfolio_multi), P3 inverse volatility without DAX and pairs (portfolio_core). vol_matched = LEVERED view (SPY's trailing volatility, cap 2x, financing T-bill + 0.5%), not the record's return path"
+}

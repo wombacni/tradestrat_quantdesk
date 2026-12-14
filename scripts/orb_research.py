@@ -49,6 +49,26 @@ log = logging.getLogger("orb_research")
 STRATS = ["open_us_orb", "open_eu_orb"]
 SIZINGS = ("unit", "risk")
 COSTS = {"base": 1.0, "double": 2.0}
+# Cost scenarios for the DAX (index points per side, same fields as ``params.costs``). ``cfd`` =
+# the config as it is (Germany 40 CFD, about 3 points a round trip). The futures scenarios price
+# the FDXM Mini-DAX future (tick = 1 point = EUR 5; Eurex fee about EUR 0.2-0.3 per contract and
+# side, a retail broker adds roughly EUR 0.5-1; 0.25 point is about EUR 1.25): ``futures`` = one
+# tick of spread (half crossed on each fill), no extra slippage, 0.25 point commission, about
+# 1.5 points a round trip; ``futures_slip`` adds half a tick of slippage on stop orders.
+COST_SCENARIOS = {
+    "cfd": None,
+    "futures": {"spread": 1.0, "slip_market": 0.0, "slip_stop": 0.0, "commission": 0.25},
+    "futures_slip": {"spread": 1.0, "slip_market": 0.0, "slip_stop": 0.5, "commission": 0.25},
+}
+
+
+def apply_cost_scenario(base: dict, scenario: str | None) -> dict:
+    """``base`` params with the scenario's costs (``cfd``/None: unchanged)."""
+    if scenario in (None, "cfd"):
+        return dict(base)
+    if scenario not in COST_SCENARIOS:
+        raise ValueError(f"unknown cost scenario {scenario!r}; choose from {list(COST_SCENARIOS)}")
+    return {**base, "costs": {**(base.get("costs") or {}), **COST_SCENARIOS[scenario]}}
 
 
 # ------------------------------------------------------------------------- helpers
@@ -376,6 +396,10 @@ def main(argv=None) -> int:
     ap.add_argument("--config", default=str(ROOT / "config" / "strategies.yaml"))
     ap.add_argument("--out", default=None)
     ap.add_argument("--only", nargs="*", default=STRATS)
+    ap.add_argument("--cost-scenario", default="cfd", choices=list(COST_SCENARIOS),
+                    help="cost model for the run (default: the config's own costs)")
+    ap.add_argument("--record-id", default=None,
+                    help="write to <out>/<record-id> instead of <strategy_id> (one --only id)")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
                         datefmt="%H:%M:%S")
@@ -395,7 +419,7 @@ def main(argv=None) -> int:
             raise SystemExit(f"{sid}: set research.local.frozen before reading the holdout")
         end = None if args.stage == "final" else str(
             (pd.Timestamp(hold) - pd.Timedelta(days=1)).date())
-        base = {k: v for k, v in st["params"].items()}
+        base = apply_cost_scenario({k: v for k, v in st["params"].items()}, args.cost_scenario)
         grid = loc["grid"]
         filters = {k: v for k, v in (loc.get("filters") or {}).items()
                    if not (k == "rvol_min" and st["params"]["market"] != "US")}
@@ -457,7 +481,7 @@ def main(argv=None) -> int:
                     for sz in SIZINGS:
                         sec["primary_chosen_applied"][f"holdout_{sz}_base"] = series_stats(
                             returns_from_log(lgp, sz, 1.0).loc[hold:], True, s)
-        d = out_root / sid
+        d = out_root / (args.record_id or sid)
         d.mkdir(parents=True, exist_ok=True)
         (d / "validation.json").write_text(json.dumps(validation.json_safe(doc), indent=1))
         pd.concat(trials_rows).to_csv(d / "trials.csv", index=False, float_format="%.6g")
@@ -471,7 +495,7 @@ def main(argv=None) -> int:
                             "local store: Dukascopy Germany 40 CFD 1-minute bid quotes"),
             "instruments": meta_inst, "holdout_start": hold,
             "holdout_read": args.stage == "final",
-            "cost_model": {"per_side": st["params"]["costs"],
+            "cost_model": {"scenario": args.cost_scenario, "per_side": base["costs"],
                            "units": "dollars per share" if st["params"]["market"] == "US"
                            else "index points",
                            "levels": COSTS,

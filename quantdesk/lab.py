@@ -5,7 +5,12 @@ Each finished research run writes ``summary.json`` next to its other result file
 ``history/lab_log.csv`` whenever a strategy's summary is new or its numbers or verdict changed,
 and the pipeline calls :func:`write_lab_json` to publish ``site/data/lab.json``. Only committed
 files under ``history/`` are read, so the Pages build needs no local data store. The contract is
-described in docs/DASHBOARD.md ("Research results").
+described in docs/DASHBOARD.md ("Research results") and docs/RESULTS.md.
+
+Since schema 2 the build writes ``lab.json`` (an index with one row per strategy, the correlation
+matrix, the risk/return scatter, stage counts and the research log) and ``lab/<id>.json`` (the
+full tearsheet, see ``quantdesk.tearsheet``). Per strategy id the record with the latest
+``run_date`` across all run folders is shown; older runs feed the ``runs`` list.
 """
 
 from __future__ import annotations
@@ -13,15 +18,23 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import logging
 import math
 from datetime import UTC, datetime
 from pathlib import Path
 
+from . import report, tearsheet
+
+log = logging.getLogger("quantdesk.lab")
+
 SNAP_DIR = Path("history/snapshots")
 LOG_PATH = Path("history/lab_log.csv")
 LOG_COLS = ["date", "id", "metric", "point", "lo", "hi", "double_cost", "verdict", "source", "note"]
-VERDICTS = ("pass", "inconclusive", "no_edge", "lags_benchmark", "loses")  # most to least credible
-METRICS = ("sharpe", "information_ratio")
+VERDICTS = report.VERDICTS  # most to least credible
+METRICS = report.METRICS
+STAGES = report.STAGES
+DEFAULT_BENCHMARK = "SPY"
+SCHEMA_VERSION = tearsheet.SCHEMA_VERSION
 _NUM = ("point", "lo", "hi", "double_cost", "deflated_sharpe")
 
 
@@ -62,13 +75,20 @@ def normalise(raw: object) -> dict | None:
         else None,
         "source": str(raw.get("source") or ""),
         "run_date": str(raw.get("run_date") or "")[:10],
+        "stage": raw.get("stage") if raw.get("stage") in STAGES else "research",
+        "universe": str(raw.get("universe") or ""),
+        "holdout": raw["holdout"] if isinstance(raw.get("holdout"), dict) else None,
         "caveats": [str(c) for c in raw["caveats"]] if isinstance(raw.get("caveats"), list) else [],
     }
 
 
-def load_summaries(snap_dir: Path | str = SNAP_DIR) -> list[dict]:
-    """Latest usable summary per strategy id. Folders without a (valid) summary.json are skipped."""
-    best: dict[str, tuple[tuple[str, str], dict]] = {}
+def scan_runs(snap_dir: Path | str = SNAP_DIR) -> dict[str, list[dict]]:
+    """Every usable record folder per strategy id, oldest first (by run_date, then folder name).
+
+    Each entry: ``{"run", "run_date", "folder", "summary"}`` with ``summary`` the normalised
+    summary. Folders without a valid summary.json are skipped.
+    """
+    found: dict[str, list[dict]] = {}
     for p in sorted(Path(snap_dir).glob("*/*/summary.json")):
         try:
             s = normalise(json.loads(p.read_text()))
@@ -76,13 +96,23 @@ def load_summaries(snap_dir: Path | str = SNAP_DIR) -> list[dict]:
             s = None
         if s is None:
             continue
-        key = (
-            s["run_date"],
-            p.parent.parent.name,
-        )  # newest run wins, then the later snapshot folder
-        if s["id"] not in best or key >= best[s["id"]][0]:
-            best[s["id"]] = (key, s)
-    return [v[1] for v in best.values()]
+        found.setdefault(s["id"], []).append(
+            {
+                "run": p.parent.parent.name,
+                "run_date": s["run_date"],
+                "folder": p.parent,
+                "summary": s,
+            }
+        )
+    for runs in found.values():
+        runs.sort(key=lambda x: (x["run_date"], x["run"]))  # newest last; later folder wins a tie
+    return found
+
+
+def load_summaries(snap_dir: Path | str = SNAP_DIR) -> list[dict]:
+    """Latest usable summary per strategy id (the newest ``run_date`` wins, then the later run
+    folder). Folders without a (valid) summary.json are skipped."""
+    return [runs[-1]["summary"] for runs in scan_runs(snap_dir).values()]
 
 
 # ------------------------------------------------------------------------ log
@@ -156,30 +186,219 @@ def _history(rows: list[dict]) -> list[dict]:
     ]
 
 
-def build_lab(snap_dir: Path | str = SNAP_DIR, log_path: Path | str = LOG_PATH) -> dict:
-    """Payload for lab.json: latest summary and log rows per strategy, most credible first."""
-    log = read_log(log_path)
-    items = []
-    for s in load_summaries(snap_dir):
-        items.append({**s, "history": _history([r for r in log if r["id"] == s["id"]])})
-    items.sort(
+def _log_rows(rows: list[dict]) -> list[dict]:
+    return [
+        {
+            "date": r["date"],
+            "id": r["id"],
+            "metric": r["metric"],
+            **{k: _num(r[k]) for k in ("point", "lo", "hi", "double_cost")},
+            "verdict": r["verdict"],
+            "source": r.get("source", ""),
+            "note": r.get("note", ""),
+        }
+        for r in rows
+    ]
+
+
+def _last_change(hist: list[dict]) -> dict | None:
+    if not hist:
+        return None
+    last = hist[-1]
+    prev = hist[-2] if len(hist) > 1 else None
+    return {
+        "date": last["date"],
+        "note": last["note"],
+        "verdict": last["verdict"],
+        "previous_verdict": prev["verdict"] if prev else None,
+        "verdict_changed": bool(prev and prev["verdict"] != last["verdict"]),
+        "point": last["point"],
+        "previous_point": prev["point"] if prev else None,
+    }
+
+
+def _runs_list(runs: list[dict]) -> list[dict]:
+    last = len(runs) - 1
+    return [
+        {
+            "run": r["run"],
+            "run_date": r["run_date"],
+            "point": r["summary"]["point"],
+            "lo": r["summary"]["lo"],
+            "hi": r["summary"]["hi"],
+            "verdict": r["summary"]["verdict"],
+            "is_latest": i == last,
+        }
+        for i, r in enumerate(runs)
+    ]
+
+
+def _row_returns_fields(ts: dict | None) -> dict:
+    """Leaderboard fields taken from a tearsheet's headline (out-of-sample) block."""
+    keys = (
+        "oos_cagr",
+        "oos_vol_ann",
+        "oos_sharpe",
+        "oos_max_drawdown",
+        "oos_excess_cagr",
+        "oos_information_ratio",
+        "oos_days",
+        "benchmark_oos_cagr",
+    )
+    out = dict.fromkeys(keys)
+    if not ts:
+        return out
+    blk = ts["periods"].get(ts["headline_block"]) or {}
+    st = blk.get("strategy") or {}
+    rel = blk.get("relative") or {}
+    bst = blk.get("benchmark") or {}
+    out.update(
+        oos_cagr=st.get("cagr"),
+        oos_vol_ann=st.get("vol_ann"),
+        oos_sharpe=st.get("sharpe"),
+        oos_max_drawdown=st.get("max_drawdown"),
+        oos_excess_cagr=rel.get("excess_cagr"),
+        oos_information_ratio=rel.get("information_ratio"),
+        oos_days=st.get("n_days"),
+        benchmark_oos_cagr=bst.get("cagr"),
+    )
+    return out
+
+
+def build_all(
+    snap_dir: Path | str = SNAP_DIR,
+    log_path: Path | str = LOG_PATH,
+    benchmarks: dict | None = None,
+    n_boot: int = 1000,
+) -> tuple[dict, dict[str, dict]]:
+    """``(index, tearsheets)``: the lab.json payload and ``{id: tearsheet}`` (see module docstring).
+
+    ``benchmarks``: ``{"series": {"SPY": daily returns, "QQQ": ...}, "source": "local",
+    "synthetic": False}`` or None (the relative blocks are then null).
+    """
+    bsrc = benchmarks or {}
+    bseries = bsrc.get("series") or {}
+    log_rows = read_log(log_path)
+    runs_by_id = scan_runs(snap_dir)
+    rows, sheets, oos_ret = [], {}, {}
+    for sid, runs in runs_by_id.items():
+        latest = runs[-1]
+        s = latest["summary"]
+        hist = _history([r for r in log_rows if r["id"] == sid])
+        bid = s["benchmark"] or DEFAULT_BENCHMARK
+        bench = bseries.get(bid)
+        reason = None
+        if bench is None:
+            reason = (
+                f"benchmark {bid} is not an index series the build loads (SPY, QQQ)"
+                if bid not in ("SPY", "QQQ")
+                else "benchmark prices were not loaded"
+            )
+        binfo = {
+            "id": bid,
+            "label": bid,
+            "source": bsrc.get("source"),
+            "synthetic": bool(bsrc.get("synthetic")),
+            "is_default": s["benchmark"] is None,
+            "reason": reason,
+        }
+        row = {
+            **s,
+            "history": hist,
+            "run": latest["run"],
+            "runs": _runs_list(runs),
+            "n_runs": len(runs),
+            "benchmark_id": bid,
+            "benchmark_is_default": s["benchmark"] is None,
+            "last_change": _last_change(hist),
+            "has_tearsheet": False,
+            "tearsheet_error": None,
+            "spark_oos_growth": None,
+            **_row_returns_fields(None),
+        }
+        rec = report.read_record(latest["folder"])
+        if "returns" in rec:
+            try:
+                rec["summary"] = s
+                ts = tearsheet.build_tearsheet(rec, bench, binfo, n_boot=n_boot)
+                ts["runs"] = row["runs"]
+                ts["history"] = hist
+                ts["last_change"] = row["last_change"]
+                sheets[sid] = ts
+                x = tearsheet.oos_series(rec)
+                if x is not None:
+                    oos_ret[sid] = x
+                row.update(
+                    has_tearsheet=True,
+                    spark_oos_growth=tearsheet.sparkline(x),
+                    **_row_returns_fields(ts),
+                )
+            except Exception as exc:  # one bad record must not stop the others
+                log.warning("tearsheet for %s failed: %s", sid, exc)
+                row["tearsheet_error"] = str(exc)
+        elif rec.get("errors", {}).get("returns.csv"):
+            row["tearsheet_error"] = "returns.csv: " + rec["errors"]["returns.csv"]
+        rows.append(row)
+    rows.sort(
         key=lambda s: (
             VERDICTS.index(s["verdict"]),
             -(s["lo"] if s["lo"] is not None else s["point"]),
             s["id"],
         )
     )
-    return {"generated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), "strategies": items}
+    cross = tearsheet.cross_strategy(oos_ret, {r["id"]: r["name"] for r in rows}, bseries)
+    stage_counts = {st: sum(1 for r in rows if r["stage"] == st) for st in STAGES}
+    verdict_counts = {v: sum(1 for r in rows if r["verdict"] == v) for v in VERDICTS}
+    index = tearsheet.json_safe(
+        {
+            "schema_version": SCHEMA_VERSION,
+            "generated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "benchmark_source": bsrc.get("source"),
+            "benchmark_synthetic": bool(bsrc.get("synthetic")),
+            "strategies": rows,
+            **cross,
+            "stage_counts": stage_counts,
+            "verdict_counts": verdict_counts,
+            "total_trials": int(sum(r["n_trials"] or 0 for r in rows)),
+            "log": _log_rows(log_rows),
+        }
+    )
+    return index, sheets
+
+
+def build_lab(
+    snap_dir: Path | str = SNAP_DIR, log_path: Path | str = LOG_PATH, benchmarks: dict | None = None
+) -> dict:
+    """Payload for lab.json (index only): latest record and log rows per strategy, most credible
+    first."""
+    return build_all(snap_dir, log_path, benchmarks)[0]
+
+
+def _dump(path: Path, obj) -> int:
+    text = json.dumps(obj, separators=(",", ":"), allow_nan=False)
+    path.write_text(text)
+    return len(text.encode())
 
 
 def write_lab_json(
-    out_dir: Path | str, snap_dir: Path | str = SNAP_DIR, log_path: Path | str = LOG_PATH
+    out_dir: Path | str,
+    snap_dir: Path | str = SNAP_DIR,
+    log_path: Path | str = LOG_PATH,
+    benchmarks: dict | None = None,
 ) -> dict:
-    payload = build_lab(snap_dir, log_path)
+    """Write ``<out_dir>/lab.json`` and ``<out_dir>/lab/<id>.json``; returns the index payload.
+    The file sizes in bytes are returned as ``payload["_sizes"]`` (not written to the files)."""
+    index, sheets = build_all(snap_dir, log_path, benchmarks)
     out = Path(out_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "lab.json").write_text(json.dumps(payload))
-    return payload
+    (out / "lab").mkdir(parents=True, exist_ok=True)
+    sizes = {"lab.json": _dump(out / "lab.json", index)}
+    for sid, ts in sheets.items():
+        sizes[f"lab/{sid}.json"] = _dump(out / "lab" / f"{sid}.json", ts)
+    for old in (out / "lab").glob("*.json"):  # tearsheets of strategies that no longer exist
+        if old.stem not in sheets:
+            old.unlink()
+    log.info("lab files: %s", ", ".join(f"{k} {v / 1024:.0f} KB" for k, v in sizes.items()))
+    return {**index, "_sizes": sizes}
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -201,7 +420,12 @@ def main(argv: list[str] | None = None) -> None:
         )
     else:
         p = write_lab_json(a.out, a.snapshots, a.log)
-        print(f"{len(p['strategies'])} strategies -> {a.out}/lab.json")
+        print(
+            f"{len(p['strategies'])} strategies -> {a.out}/lab.json (no benchmarks: run the "
+            "pipeline for the relative statistics)"
+        )
+        for k, v in p["_sizes"].items():
+            print(f"  {k}: {v / 1024:.0f} KB")
 
 
 if __name__ == "__main__":

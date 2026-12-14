@@ -1,0 +1,247 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2001-01-02",
+  "2026-12-11"
+ ],
+ "axes": {
+  "entry_z": [
+   1.5,
+   2.0,
+   2.5
+  ],
+  "exit_z": [
+   0.0,
+   0.5
+  ],
+  "max_pairs": [
+   10,
+   20,
+   40
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "entry_z": 1.5,
+    "exit_z": 0.0,
+    "max_pairs": 10
+   },
+   "is": -0.148613,
+   "oos": null,
+   "cagr": -0.00194728,
+   "max_dd": -0.0772699,
+   "trades": 3966
+  },
+  {
+   "params": {
+    "entry_z": 1.5,
+    "exit_z": 0.5,
+    "max_pairs": 10
+   },
+   "is": -0.116728,
+   "oos": null,
+   "cagr": -0.0015095,
+   "max_dd": -0.0709358,
+   "trades": 4634
+  },
+  {
+   "params": {
+    "entry_z": 1.5,
+    "exit_z": 0.0,
+    "max_pairs": 20
+   },
+   "is": -0.194664,
+   "oos": null,
+   "cagr": -0.0026334,
+   "max_dd": -0.111071,
+   "trades": 7755
+  },
+  {
+   "params": {
+    "entry_z": 1.5,
+    "exit_z": 0.5,
+    "max_pairs": 20
+   },
+   "is": -0.160872,
+   "oos": null,
+   "cagr": -0.00216029,
+   "max_dd": -0.101613,
+   "trades": 8994
+  },
+  {
+   "params": {
+    "entry_z": 1.5,
+    "exit_z": 0.0,
+    "max_pairs": 40
+   },
+   "is": -0.137103,
+   "oos": null,
+   "cagr": -0.00197987,
+   "max_dd": -0.114588,
+   "trades": 15131
+  },
+  {
+   "params": {
+    "entry_z": 1.5,
+    "exit_z": 0.5,
+    "max_pairs": 40
+   },
+   "is": -0.129252,
+   "oos": null,
+   "cagr": -0.00182926,
+   "max_dd": -0.114011,
+   "trades": 17369
+  },
+  {
+   "params": {
+    "entry_z": 2.0,
+    "exit_z": 0.0,
+    "max_pairs": 10
+   },
+   "is": -0.0431101,
+   "oos": null,
+   "cagr": -0.000575843,
+   "max_dd": -0.0569324,
+   "trades": 2927
+  },
+  {
+   "params": {
+    "entry_z": 2.0,
+    "exit_z": 0.5,
+    "max_pairs": 10
+   },
+   "is": 0.0171359,
+   "oos": null,
+   "cagr": 0.000130712,
+   "max_dd": -0.0528223,
+   "trades": 3151
+  },
+  {
+   "params": {
+    "entry_z": 2.0,
+    "exit_z": 0.0,
+    "max_pairs": 20
+   },
+   "is": -0.124077,
+   "oos": null,
+   "cagr": -0.00158811,
+   "max_dd": -0.0873128,
+   "trades": 5758
+  },
+  {
+   "params": {
+    "entry_z": 2.0,
+    "exit_z": 0.5,
+    "max_pairs": 20
+   },
+   "is": -0.062151,
+   "oos": null,
+   "cagr": -0.000816709,
+   "max_dd": -0.0794428,
+   "trades": 6206
+  },
+  {
+   "params": {
+    "entry_z": 2.0,
+    "exit_z": 0.0,
+    "max_pairs": 40
+   },
+   "is": -0.0873869,
+   "oos": null,
+   "cagr": -0.00120083,
+   "max_dd": -0.0840716,
+   "trades": 11260
+  },
+  {
+   "params": {
+    "entry_z": 2.0,
+    "exit_z": 0.5,
+    "max_pairs": 40
+   },
+   "is": -0.0537216,
+   "oos": null,
+   "cagr": -0.000754051,
+   "max_dd": -0.0837353,
+   "trades": 12070
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "exit_z": 0.0,
+    "max_pairs": 10
+   },
+   "is": 0.0272997,
+   "oos": null,
+   "cagr": 0.000237405,
+   "max_dd": -0.0491551,
+   "trades": 2158
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "exit_z": 0.5,
+    "max_pairs": 10
+   },
+   "is": 0.0908687,
+   "oos": null,
+   "cagr": 0.000904192,
+   "max_dd": -0.0445027,
+   "trades": 2257
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "exit_z": 0.0,
+    "max_pairs": 20
+   },
+   "is": -0.0286909,
+   "oos": null,
+   "cagr": -0.000383866,
+   "max_dd": -0.0662681,
+   "trades": 4360
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "exit_z": 0.5,
+    "max_pairs": 20
+   },
+   "is": 0.0158903,
+   "oos": null,
+   "cagr": 0.000114304,
+   "max_dd": -0.0597073,
+   "trades": 4548
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "exit_z": 0.0,
+    "max_pairs": 40
+   },
+   "is": 0.0222232,
+   "oos": null,
+   "cagr": 0.000190546,
+   "max_dd": -0.058049,
+   "trades": 8668
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "exit_z": 0.5,
+    "max_pairs": 40
+   },
+   "is": 0.0475922,
+   "oos": null,
+   "cagr": 0.000478028,
+   "max_dd": -0.0564721,
+   "trades": 8999
+  }
+ ],
+ "chosen": {
+  "entry_z": 2.5,
+  "max_pairs": 10,
+  "exit_z": 0.5
+ },
+ "n_trials_total": 23
+}

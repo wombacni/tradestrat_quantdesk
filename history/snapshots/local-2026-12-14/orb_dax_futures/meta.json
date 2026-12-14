@@ -1,0 +1,643 @@
+{
+ "source": "local store: Dukascopy Germany 40 CFD 1-minute bid quotes (^GDAXI)",
+ "dates": [
+  "2013-10-01",
+  "2026-12-11"
+ ],
+ "holdout_start": "2024-01-01",
+ "instruments": {
+  "^GDAXI": "DAX CFD bid quote"
+ },
+ "cost_model": {
+  "units": "index points per side",
+  "headline": "futures",
+  "scenarios": {
+   "cfd": {
+    "spread": 1.5,
+    "slip_market": 0.5,
+    "slip_stop": 1.0,
+    "commission": 0.0
+   },
+   "futures": {
+    "spread": 1.0,
+    "slip_market": 0.0,
+    "slip_stop": 0.0,
+    "commission": 0.25
+   },
+   "futures_slip": {
+    "spread": 1.0,
+    "slip_market": 0.0,
+    "slip_stop": 0.5,
+    "commission": 0.25
+   }
+  },
+  "levels": {
+   "base": 1.0,
+   "double": 2.0
+  },
+  "sources": [
+   "https://www.eurex.com/ex-en/markets/idx/dax/Mini-DAX-Futures-34666",
+   "https://www.eurex.com/resource/blob/2826120/1a6f5ea8d1f4c585c8e4c7551e1afbc3/data/factsheet-dax-derivatives.pdf",
+   "https://www.eurexchange.com/resource/blob/4800556/d5e8d771a75421dc4d21c631ff6750f3/data/ec_094_25_Attach1.pdf"
+  ],
+  "fdxm": {
+   "contract_value_eur_per_point": 5,
+   "tick_points": 1,
+   "tick_value_eur": 5,
+   "session_cet": "01:00-22:00"
+  }
+ },
+ "results": {
+  "cfd": {
+   "costs": {
+    "spread": 1.5,
+    "slip_market": 0.5,
+    "slip_stop": 1.0,
+    "commission": 0.0
+   },
+   "fixed": {
+    "base": {
+     "dev": {
+      "start": "2013-10-01",
+      "end": "2023-12-29",
+      "total_return": 0.2451783700099157,
+      "cagr": 0.021522462902933137,
+      "vol": 0.10200561757847484,
+      "sharpe": 0.25949663469572287,
+      "max_drawdown": -0.15277407907375962,
+      "n_obs": 2595,
+      "ci_lo": -0.14773682496910823,
+      "ci_hi": 0.6578786349294629,
+      "p_le_zero": 0.1155,
+      "block_length": 55.40693241842474
+     },
+     "holdout": {
+      "start": "2024-01-02",
+      "end": "2026-12-11",
+      "total_return": 0.09988876623005738,
+      "cagr": 0.032507429878717575,
+      "vol": 0.08752220721453446,
+      "sharpe": 0.4090010548087234,
+      "max_drawdown": -0.09841960850113396,
+      "n_obs": 750,
+      "ci_lo": -0.7590003735057278,
+      "ci_hi": 1.4553199582410772,
+      "p_le_zero": 0.224,
+      "block_length": 4.522490834484449
+     },
+     "trades_dev": {
+      "trades": 2500,
+      "trades_per_year": 242.77456647398844,
+      "long_share": 0.4972,
+      "win_rate": 0.4304,
+      "avg_win_r": 0.7713383571829463,
+      "avg_loss_r": -0.557525534634093,
+      "avg_r_gross": 0.05497115510320763,
+      "avg_r_net": 0.014417484403960654,
+      "avg_cost_r": 0.04055367069924698,
+      "median_cost_r": 0.037892294198579,
+      "avg_risk_bps": 75.98219427818167,
+      "avg_gross_bps": 3.7711173346409215,
+      "avg_cost_bps": 2.6808007143243873,
+      "avg_cost_price": 3.2366,
+      "avg_gross_price": 4.692244740513392,
+      "breakeven_cost_mult": 1.4067130445357685,
+      "breakeven_cost_price": 4.692244740513392,
+      "breakeven_cost_bps": 3.7711173346409215,
+      "avg_leverage": 1.5348740193609154,
+      "exit_reasons": {
+       "close": 1317,
+       "stop": 1183
+      }
+     }
+    },
+    "double": {
+     "dev": {
+      "start": "2013-10-01",
+      "end": "2023-12-29",
+      "total_return": -0.36310182567561755,
+      "cagr": -0.04286483582251899,
+      "vol": 0.10217511512032831,
+      "sharpe": -0.3779091278260846,
+      "max_drawdown": -0.43181643008523585,
+      "n_obs": 2595,
+      "ci_lo": -0.8203659292291378,
+      "ci_hi": 0.04807253321150901,
+      "p_le_zero": 0.9595,
+      "block_length": 55.44927636328839
+     },
+     "holdout": {
+      "start": "2024-01-02",
+      "end": "2026-12-11",
+      "total_return": -0.014507759287318511,
+      "cagr": -0.004898276815898828,
+      "vol": 0.08763115518968383,
+      "sharpe": -0.012504549817333704,
+      "max_drawdown": -0.13481149860938257,
+      "n_obs": 750,
+      "ci_lo": -1.2033084257613482,
+      "ci_hi": 1.0497276475009032,
+      "p_le_zero": 0.499,
+      "block_length": 4.523696695461993
+     },
+     "trades_dev": {
+      "trades": 2500,
+      "trades_per_year": 242.77456647398844,
+      "long_share": 0.4972,
+      "win_rate": 0.418,
+      "avg_win_r": 0.7554568368504433,
+      "avg_loss_r": -0.5874865018879237,
+      "avg_r_gross": 0.05497115510320763,
+      "avg_r_net": -0.026136186295286325,
+      "avg_cost_r": 0.08110734139849396,
+      "median_cost_r": 0.075784588397158,
+      "avg_risk_bps": 75.98219427818167,
+      "avg_gross_bps": 3.7711173346409215,
+      "avg_cost_bps": 5.3616014286487745,
+      "avg_cost_price": 6.4732,
+      "avg_gross_price": 4.692244740513392,
+      "breakeven_cost_mult": 1.4067130445357685,
+      "breakeven_cost_price": 4.692244740513392,
+      "breakeven_cost_bps": 3.7711173346409215,
+      "avg_leverage": 1.5348740193609154,
+      "exit_reasons": {
+       "close": 1317,
+       "stop": 1183
+      }
+     }
+    }
+   },
+   "wf_dev": {
+    "start": "2016-10-04",
+    "end": "2023-12-29",
+    "total_return": 0.4557314286146723,
+    "cagr": 0.052832652191075136,
+    "vol": 0.11355757509051741,
+    "sharpe": 0.509944030426219,
+    "max_drawdown": -0.22029095256094633,
+    "n_obs": 1838,
+    "ci_lo": -0.1016743274398528,
+    "ci_hi": 1.1443633771460258,
+    "p_le_zero": 0.051,
+    "block_length": 61.48609102221661
+   },
+   "wf_holdout": {
+    "start": "2024-01-02",
+    "end": "2026-12-11",
+    "total_return": 0.15797705651988525,
+    "cagr": 0.05051724184065409,
+    "vol": 0.08855848288222301,
+    "sharpe": 0.6002307218374939,
+    "max_drawdown": -0.07330035402344992,
+    "n_obs": 750,
+    "ci_lo": -0.592776003757653,
+    "ci_hi": 1.6152407953795702,
+    "p_le_zero": 0.153,
+    "block_length": 5.287863439047238
+   },
+   "wf_params_distinct": 9,
+   "wf_trades": {
+    "trades": 2558,
+    "trades_per_year": 249.07882534775888,
+    "long_share": 0.5074276778733385,
+    "win_rate": 0.4034401876465989,
+    "avg_win_r": 1.3507852927512736,
+    "avg_loss_r": -0.8313983518355773,
+    "avg_r_gross": 0.10223535270183004,
+    "avg_r_net": 0.04898222721588091,
+    "avg_cost_r": 0.053253125485949133,
+    "median_cost_r": 0.04216235565177244,
+    "avg_risk_bps": 53.92111891921765,
+    "avg_gross_bps": 4.230595614237412,
+    "avg_cost_bps": 1.961003183802744,
+    "avg_cost_price": 2.9579749804534794,
+    "avg_gross_price": 6.783222900581514,
+    "breakeven_cost_mult": 2.157362950341321,
+    "breakeven_cost_price": 6.783222900581514,
+    "breakeven_cost_bps": 4.230595614237412,
+    "avg_leverage": 2.4585157181917894,
+    "exit_reasons": {
+     "stop": 1342,
+     "close": 1214,
+     "target": 2
+    }
+   }
+  },
+  "futures": {
+   "costs": {
+    "spread": 1.0,
+    "slip_market": 0.0,
+    "slip_stop": 0.0,
+    "commission": 0.25
+   },
+   "fixed": {
+    "base": {
+     "dev": {
+      "start": "2013-10-01",
+      "end": "2023-12-29",
+      "total_return": 0.7844778964130112,
+      "cagr": 0.057850282535423014,
+      "vol": 0.10184505121869693,
+      "sharpe": 0.6029060699703247,
+      "max_drawdown": -0.11853236554355784,
+      "n_obs": 2595,
+      "ci_lo": 0.2035994887936284,
+      "ci_hi": 1.0112188557006123,
+      "p_le_zero": 0.0015,
+      "block_length": 55.37800524277196
+     },
+     "holdout": {
+      "start": "2024-01-02",
+      "end": "2026-12-11",
+      "total_return": 0.16669443315305466,
+      "cagr": 0.053167853071818705,
+      "vol": 0.08742278402199119,
+      "sharpe": 0.6360284210291994,
+      "max_drawdown": -0.08937373590227182,
+      "n_obs": 750,
+      "ci_lo": -0.5161054176803167,
+      "ci_hi": 1.6729924254500894,
+      "p_le_zero": 0.125,
+      "block_length": 4.521239063971503
+     },
+     "trades_dev": {
+      "trades": 2500,
+      "trades_per_year": 242.77456647398844,
+      "long_share": 0.4972,
+      "win_rate": 0.442,
+      "avg_win_r": 0.7706062793072004,
+      "avg_loss_r": -0.5454659388104882,
+      "avg_r_gross": 0.05497115510320763,
+      "avg_r_net": 0.03623798159753013,
+      "avg_cost_r": 0.01873317350567751,
+      "median_cost_r": 0.01760867856336335,
+      "avg_risk_bps": 75.98219427818167,
+      "avg_gross_bps": 3.7711173346409215,
+      "avg_cost_bps": 1.2418985425740066,
+      "avg_cost_price": 1.5,
+      "avg_gross_price": 4.692244740513392,
+      "breakeven_cost_mult": 3.0365744103578374,
+      "breakeven_cost_price": 4.692244740513392,
+      "breakeven_cost_bps": 3.7711173346409215,
+      "avg_leverage": 1.5348740193609154,
+      "exit_reasons": {
+       "close": 1317,
+       "stop": 1183
+      }
+     }
+    },
+    "double": {
+     "dev": {
+      "start": "2013-10-01",
+      "end": "2023-12-29",
+      "total_return": 0.3082563231627278,
+      "cagr": 0.02643634538039419,
+      "vol": 0.10184437138675437,
+      "sharpe": 0.3068688148675381,
+      "max_drawdown": -0.14449330806497063,
+      "n_obs": 2595,
+      "ci_lo": -0.09551756726338718,
+      "ci_hi": 0.7079722713429237,
+      "p_le_zero": 0.074,
+      "block_length": 55.3929958413159
+     },
+     "holdout": {
+      "start": "2024-01-02",
+      "end": "2026-12-11",
+      "total_return": 0.10885734453772211,
+      "cagr": 0.03532863918539797,
+      "vol": 0.08743014272135917,
+      "sharpe": 0.44055300703601963,
+      "max_drawdown": -0.09708374232217043,
+      "n_obs": 750,
+      "ci_lo": -0.7262352287764405,
+      "ci_hi": 1.4860975480224758,
+      "p_le_zero": 0.202,
+      "block_length": 4.521233987980044
+     },
+     "trades_dev": {
+      "trades": 2500,
+      "trades_per_year": 242.77456647398844,
+      "long_share": 0.4972,
+      "win_rate": 0.4316,
+      "avg_win_r": 0.7705046281809432,
+      "avg_loss_r": -0.5542663431228755,
+      "avg_r_gross": 0.05497115510320763,
+      "avg_r_net": 0.01750480809185262,
+      "avg_cost_r": 0.03746634701135502,
+      "median_cost_r": 0.0352173571267267,
+      "avg_risk_bps": 75.98219427818167,
+      "avg_gross_bps": 3.7711173346409215,
+      "avg_cost_bps": 2.483797085148013,
+      "avg_cost_price": 3.0,
+      "avg_gross_price": 4.692244740513392,
+      "breakeven_cost_mult": 3.0365744103578374,
+      "breakeven_cost_price": 4.692244740513392,
+      "breakeven_cost_bps": 3.7711173346409215,
+      "avg_leverage": 1.5348740193609154,
+      "exit_reasons": {
+       "close": 1317,
+       "stop": 1183
+      }
+     }
+    }
+   },
+   "wf_dev": {
+    "start": "2016-10-04",
+    "end": "2023-12-29",
+    "total_return": 0.3963676826857656,
+    "cagr": 0.046839920392166334,
+    "vol": 0.1052578132727859,
+    "sharpe": 0.4873279280881932,
+    "max_drawdown": -0.2239999583090717,
+    "n_obs": 1838,
+    "ci_lo": -0.10480374110587648,
+    "ci_hi": 1.0866953564414858,
+    "p_le_zero": 0.054,
+    "block_length": 60.94899988611734
+   },
+   "wf_holdout": {
+    "start": "2024-01-02",
+    "end": "2026-12-11",
+    "total_return": 0.22534296728861603,
+    "cagr": 0.07066738832620745,
+    "vol": 0.08923491340710875,
+    "sharpe": 0.8092502396755236,
+    "max_drawdown": -0.05790654297056119,
+    "n_obs": 750,
+    "ci_lo": -0.30733983664035036,
+    "ci_hi": 1.751753499570276,
+    "p_le_zero": 0.079,
+    "block_length": 5.231760395240812
+   },
+   "wf_params_distinct": 10,
+   "wf_trades": {
+    "trades": 2484,
+    "trades_per_year": 241.87326120556412,
+    "long_share": 0.5080515297906603,
+    "win_rate": 0.3780193236714976,
+    "avg_win_r": 1.5743235664187127,
+    "avg_loss_r": -0.8488641512627847,
+    "avg_r_gross": 0.10231893917746335,
+    "avg_r_net": 0.06714763090425478,
+    "avg_cost_r": 0.03517130827320857,
+    "median_cost_r": 0.023950677065293566,
+    "avg_risk_bps": 48.347456637307296,
+    "avg_gross_bps": 3.3796669774457055,
+    "avg_cost_bps": 1.0082937804460048,
+    "avg_cost_price": 1.5,
+    "avg_gross_price": 5.61634204163342,
+    "breakeven_cost_mult": 3.351867325761701,
+    "breakeven_cost_price": 5.61634204163342,
+    "breakeven_cost_bps": 3.3796669774457055,
+    "avg_leverage": 2.7015908202971186,
+    "exit_reasons": {
+     "stop": 1433,
+     "close": 1049,
+     "target": 2
+    }
+   }
+  },
+  "futures_slip": {
+   "costs": {
+    "spread": 1.0,
+    "slip_market": 0.0,
+    "slip_stop": 0.5,
+    "commission": 0.25
+   },
+   "fixed": {
+    "base": {
+     "dev": {
+      "start": "2013-10-01",
+      "end": "2023-12-29",
+      "total_return": 0.5314901586882022,
+      "cagr": 0.04226081163936146,
+      "vol": 0.10200553289067484,
+      "sharpe": 0.45654588707579113,
+      "max_drawdown": -0.12618614693683194,
+      "n_obs": 2595,
+      "ci_lo": 0.05706053708351587,
+      "ci_hi": 0.8560446579174319,
+      "p_le_zero": 0.011,
+      "block_length": 55.397066446239116
+     },
+     "holdout": {
+      "start": "2024-01-02",
+      "end": "2026-12-11",
+      "total_return": 0.13781085320531128,
+      "cagr": 0.04433430492692736,
+      "vol": 0.08751718353729107,
+      "sharpe": 0.5391762146667599,
+      "max_drawdown": -0.09329438043474603,
+      "n_obs": 750,
+      "ci_lo": -0.6220022839604963,
+      "ci_hi": 1.580552123210121,
+      "p_le_zero": 0.162,
+      "block_length": 4.52249638073642
+     },
+     "trades_dev": {
+      "trades": 2500,
+      "trades_per_year": 242.77456647398844,
+      "long_share": 0.4972,
+      "win_rate": 0.436,
+      "avg_win_r": 0.773670875406475,
+      "avg_loss_r": -0.5503798491775606,
+      "avg_r_gross": 0.05497115510320763,
+      "avg_r_net": 0.02690626674107899,
+      "avg_cost_r": 0.028064888362128636,
+      "median_cost_r": 0.02623191171323384,
+      "avg_risk_bps": 75.98219427818167,
+      "avg_gross_bps": 3.7711173346409215,
+      "avg_cost_bps": 1.8528683526083825,
+      "avg_cost_price": 2.2366,
+      "avg_gross_price": 4.692244740513392,
+      "breakeven_cost_mult": 2.035286170942537,
+      "breakeven_cost_price": 4.692244740513392,
+      "breakeven_cost_bps": 3.7711173346409215,
+      "avg_leverage": 1.5348740193609154,
+      "exit_reasons": {
+       "close": 1317,
+       "stop": 1183
+      }
+     }
+    },
+    "double": {
+     "dev": {
+      "start": "2013-10-01",
+      "end": "2023-12-29",
+      "total_return": -0.03644338996151164,
+      "cagr": -0.003598618315958757,
+      "vol": 0.10216913529490881,
+      "sharpe": 0.0155357622616945,
+      "max_drawdown": -0.25484147050594697,
+      "n_obs": 2595,
+      "ci_lo": -0.4025432800183406,
+      "ci_hi": 0.4212515960593273,
+      "p_le_zero": 0.492,
+      "block_length": 55.430408390761755
+     },
+     "holdout": {
+      "start": "2024-01-02",
+      "end": "2026-12-11",
+      "total_return": 0.05462875384757204,
+      "cagr": 0.018032090930037548,
+      "vol": 0.08761988229723507,
+      "sharpe": 0.24749210592200538,
+      "max_drawdown": -0.1048424980526581,
+      "n_obs": 750,
+      "ci_lo": -0.9191373154067556,
+      "ci_hi": 1.2907418344260109,
+      "p_le_zero": 0.315,
+      "block_length": 4.523729111659687
+     },
+     "trades_dev": {
+      "trades": 2500,
+      "trades_per_year": 242.77456647398844,
+      "long_share": 0.4972,
+      "win_rate": 0.4252,
+      "avg_win_r": 0.7670753901395837,
+      "avg_loss_r": -0.569448638671539,
+      "avg_r_gross": 0.05497115510320763,
+      "avg_r_net": -0.0011586216210496517,
+      "avg_cost_r": 0.05612977672425727,
+      "median_cost_r": 0.05246382342646768,
+      "avg_risk_bps": 75.98219427818167,
+      "avg_gross_bps": 3.7711173346409215,
+      "avg_cost_bps": 3.705736705216765,
+      "avg_cost_price": 4.4732,
+      "avg_gross_price": 4.692244740513392,
+      "breakeven_cost_mult": 2.035286170942537,
+      "breakeven_cost_price": 4.692244740513392,
+      "breakeven_cost_bps": 3.7711173346409215,
+      "avg_leverage": 1.5348740193609154,
+      "exit_reasons": {
+       "close": 1317,
+       "stop": 1183
+      }
+     }
+    }
+   },
+   "wf_dev": {
+    "start": "2016-10-04",
+    "end": "2023-12-29",
+    "total_return": 0.6567369609390104,
+    "cagr": 0.07166952281055972,
+    "vol": 0.11144009433084778,
+    "sharpe": 0.6766640608191573,
+    "max_drawdown": -0.2191643796566869,
+    "n_obs": 1838,
+    "ci_lo": 0.08614807739115403,
+    "ci_hi": 1.2866169219084176,
+    "p_le_zero": 0.0125,
+    "block_length": 62.22518733503432
+   },
+   "wf_holdout": {
+    "start": "2024-01-02",
+    "end": "2026-12-11",
+    "total_return": 0.1979509051007562,
+    "cagr": 0.06256501028347805,
+    "vol": 0.08854784920667345,
+    "sharpe": 0.7290983063876431,
+    "max_drawdown": -0.0665362982585288,
+    "n_obs": 750,
+    "ci_lo": -0.43364669073288964,
+    "ci_hi": 1.7207498411126494,
+    "p_le_zero": 0.107,
+    "block_length": 5.287480052294959
+   },
+   "wf_params_distinct": 9,
+   "wf_trades": {
+    "trades": 2556,
+    "trades_per_year": 248.8840803709428,
+    "long_share": 0.5082159624413145,
+    "win_rate": 0.3955399061032864,
+    "avg_win_r": 1.4811986806844621,
+    "avg_loss_r": -0.8484020642638289,
+    "avg_r_gross": 0.11409168054607838,
+    "avg_r_net": 0.07304799565116414,
+    "avg_cost_r": 0.04104368489491423,
+    "median_cost_r": 0.03109448404515256,
+    "avg_risk_bps": 50.85819379556051,
+    "avg_gross_bps": 4.201296083384718,
+    "avg_cost_bps": 1.2977783316941685,
+    "avg_cost_price": 1.9722222222222223,
+    "avg_gross_price": 6.785221889060059,
+    "breakeven_cost_mult": 3.237298682510894,
+    "breakeven_cost_price": 6.785221889060059,
+    "breakeven_cost_bps": 4.201296083384718,
+    "avg_leverage": 2.606325149477992,
+    "exit_reasons": {
+     "stop": 1411,
+     "close": 1143,
+     "target": 2
+    }
+   }
+  }
+ },
+ "walk_forward_settings": {
+  "train_years": 3,
+  "test_years": 1,
+  "expanding": false,
+  "embargo_days": 5,
+  "selection": "plateau",
+  "plateau_stat": "mean",
+  "switch_cost_bps": 0.0,
+  "switch_cost_scaled_by_gross": false
+ },
+ "ret_2x": "same walk-forward path (parameters chosen at base cost) at double cost",
+ "n_trials_counted": 364,
+ "yesterday_trials": 184,
+ "deflated_sharpe_null_variance": 0.04844198428967629,
+ "cost_sweep": [
+  {
+   "cost_mult": 0.0,
+   "points_round_trip": 0.0,
+   "sharpe": 0.8396527721489454,
+   "fixed_yesterday_set_sharpe_dev": 0.8989183963455044,
+   "note": "walk-forward re-selects at each cost level; base = futures scenario"
+  },
+  {
+   "cost_mult": 0.5,
+   "points_round_trip": 0.75,
+   "sharpe": 0.5552923282280366,
+   "fixed_yesterday_set_sharpe_dev": 0.7509166442785862,
+   "note": "walk-forward re-selects at each cost level; base = futures scenario"
+  },
+  {
+   "cost_mult": 1.0,
+   "points_round_trip": 1.5,
+   "sharpe": 0.4873279280881932,
+   "fixed_yesterday_set_sharpe_dev": 0.6029060699703247,
+   "note": "walk-forward re-selects at each cost level; base = futures scenario"
+  },
+  {
+   "cost_mult": 2.0,
+   "points_round_trip": 3.0,
+   "sharpe": 0.20774155085266655,
+   "fixed_yesterday_set_sharpe_dev": 0.3068688148675381,
+   "note": "walk-forward re-selects at each cost level; base = futures scenario"
+  },
+  {
+   "cost_mult": 3.0,
+   "points_round_trip": 4.5,
+   "sharpe": -0.03589335734966021,
+   "fixed_yesterday_set_sharpe_dev": 0.0108273548502282,
+   "note": "walk-forward re-selects at each cost level; base = futures scenario"
+  },
+  {
+   "cost_mult": 4.0,
+   "points_round_trip": 6.0,
+   "sharpe": -0.2586297271104653,
+   "fixed_yesterday_set_sharpe_dev": -0.2851975860062324,
+   "note": "walk-forward re-selects at each cost level; base = futures scenario"
+  }
+ ],
+ "run_at": "2026-12-14T08:48:47.711606+00:00",
+ "command": "python scripts/research_meanrev_ext.py dax",
+ "known_biases": [
+  "The data is the Dukascopy CFD bid quote, not FDXM: the future trades at a basis to the index (financing less dividends, converging at the quarterly expiry), has its own session from 01:00 CET (the 09:00 Xetra opening range is not the future's opening) and its own liquidity; futures prices are not in the store",
+  "Entries and stops are simulated on bid-only 1-minute bars; a short is filled on the bid like a long",
+  "No market impact, partial fills or queue position; per-side cost is a flat number of points",
+  "Skipped data-hole days are chosen with the whole day's data"
+ ]
+}

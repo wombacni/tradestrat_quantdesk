@@ -1,0 +1,356 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2001-01-01",
+  "2026-12-11"
+ ],
+ "axes": {
+  "depth_min": [
+   1.5,
+   2.0,
+   3.0
+  ],
+  "fail_days": [
+   3,
+   5,
+   8
+  ],
+  "top_pct": [
+   0.1,
+   0.2,
+   0.3
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "depth_min": 1.5,
+    "fail_days": 3,
+    "top_pct": 0.1
+   },
+   "is": 0.502069,
+   "oos": null,
+   "cagr": 0.0793305,
+   "max_dd": -0.55941,
+   "trades": 1237
+  },
+  {
+   "params": {
+    "depth_min": 1.5,
+    "fail_days": 3,
+    "top_pct": 0.2
+   },
+   "is": 0.496256,
+   "oos": null,
+   "cagr": 0.0774092,
+   "max_dd": -0.5552,
+   "trades": 3224
+  },
+  {
+   "params": {
+    "depth_min": 1.5,
+    "fail_days": 3,
+    "top_pct": 0.3
+   },
+   "is": 0.48341,
+   "oos": null,
+   "cagr": 0.0746933,
+   "max_dd": -0.56267,
+   "trades": 5215
+  },
+  {
+   "params": {
+    "depth_min": 2.0,
+    "fail_days": 3,
+    "top_pct": 0.1
+   },
+   "is": 0.5033,
+   "oos": null,
+   "cagr": 0.0795797,
+   "max_dd": -0.557529,
+   "trades": 1232
+  },
+  {
+   "params": {
+    "depth_min": 2.0,
+    "fail_days": 3,
+    "top_pct": 0.2
+   },
+   "is": 0.495613,
+   "oos": null,
+   "cagr": 0.077296,
+   "max_dd": -0.552532,
+   "trades": 3209
+  },
+  {
+   "params": {
+    "depth_min": 2.0,
+    "fail_days": 3,
+    "top_pct": 0.3
+   },
+   "is": 0.481511,
+   "oos": null,
+   "cagr": 0.0743286,
+   "max_dd": -0.560047,
+   "trades": 5189
+  },
+  {
+   "params": {
+    "depth_min": 3.0,
+    "fail_days": 3,
+    "top_pct": 0.1
+   },
+   "is": 0.508264,
+   "oos": null,
+   "cagr": 0.0806162,
+   "max_dd": -0.556226,
+   "trades": 1209
+  },
+  {
+   "params": {
+    "depth_min": 3.0,
+    "fail_days": 3,
+    "top_pct": 0.2
+   },
+   "is": 0.501658,
+   "oos": null,
+   "cagr": 0.0785643,
+   "max_dd": -0.551821,
+   "trades": 3140
+  },
+  {
+   "params": {
+    "depth_min": 3.0,
+    "fail_days": 3,
+    "top_pct": 0.3
+   },
+   "is": 0.489379,
+   "oos": null,
+   "cagr": 0.0759435,
+   "max_dd": -0.560571,
+   "trades": 5067
+  },
+  {
+   "params": {
+    "depth_min": 1.5,
+    "fail_days": 5,
+    "top_pct": 0.1
+   },
+   "is": 0.485429,
+   "oos": null,
+   "cagr": 0.0757586,
+   "max_dd": -0.560726,
+   "trades": 1225
+  },
+  {
+   "params": {
+    "depth_min": 1.5,
+    "fail_days": 5,
+    "top_pct": 0.2
+   },
+   "is": 0.494313,
+   "oos": null,
+   "cagr": 0.0767385,
+   "max_dd": -0.553034,
+   "trades": 3156
+  },
+  {
+   "params": {
+    "depth_min": 1.5,
+    "fail_days": 5,
+    "top_pct": 0.3
+   },
+   "is": 0.476115,
+   "oos": null,
+   "cagr": 0.0730683,
+   "max_dd": -0.559392,
+   "trades": 4996
+  },
+  {
+   "params": {
+    "depth_min": 2.0,
+    "fail_days": 5,
+    "top_pct": 0.1
+   },
+   "is": 0.486754,
+   "oos": null,
+   "cagr": 0.0760249,
+   "max_dd": -0.55869,
+   "trades": 1220
+  },
+  {
+   "params": {
+    "depth_min": 2.0,
+    "fail_days": 5,
+    "top_pct": 0.2
+   },
+   "is": 0.494953,
+   "oos": null,
+   "cagr": 0.0768757,
+   "max_dd": -0.550622,
+   "trades": 3142
+  },
+  {
+   "params": {
+    "depth_min": 2.0,
+    "fail_days": 5,
+    "top_pct": 0.3
+   },
+   "is": 0.476631,
+   "oos": null,
+   "cagr": 0.0731774,
+   "max_dd": -0.556587,
+   "trades": 4972
+  },
+  {
+   "params": {
+    "depth_min": 3.0,
+    "fail_days": 5,
+    "top_pct": 0.1
+   },
+   "is": 0.490695,
+   "oos": null,
+   "cagr": 0.0768541,
+   "max_dd": -0.55739,
+   "trades": 1197
+  },
+  {
+   "params": {
+    "depth_min": 3.0,
+    "fail_days": 5,
+    "top_pct": 0.2
+   },
+   "is": 0.499745,
+   "oos": null,
+   "cagr": 0.0778873,
+   "max_dd": -0.550685,
+   "trades": 3077
+  },
+  {
+   "params": {
+    "depth_min": 3.0,
+    "fail_days": 5,
+    "top_pct": 0.3
+   },
+   "is": 0.485642,
+   "oos": null,
+   "cagr": 0.0749946,
+   "max_dd": -0.556771,
+   "trades": 4866
+  },
+  {
+   "params": {
+    "depth_min": 1.5,
+    "fail_days": 8,
+    "top_pct": 0.1
+   },
+   "is": 0.476231,
+   "oos": null,
+   "cagr": 0.0737937,
+   "max_dd": -0.564776,
+   "trades": 1216
+  },
+  {
+   "params": {
+    "depth_min": 1.5,
+    "fail_days": 8,
+    "top_pct": 0.2
+   },
+   "is": 0.489436,
+   "oos": null,
+   "cagr": 0.0755831,
+   "max_dd": -0.555936,
+   "trades": 3091
+  },
+  {
+   "params": {
+    "depth_min": 1.5,
+    "fail_days": 8,
+    "top_pct": 0.3
+   },
+   "is": 0.475873,
+   "oos": null,
+   "cagr": 0.0728827,
+   "max_dd": -0.558631,
+   "trades": 4837
+  },
+  {
+   "params": {
+    "depth_min": 2.0,
+    "fail_days": 8,
+    "top_pct": 0.1
+   },
+   "is": 0.477548,
+   "oos": null,
+   "cagr": 0.0740575,
+   "max_dd": -0.562758,
+   "trades": 1211
+  },
+  {
+   "params": {
+    "depth_min": 2.0,
+    "fail_days": 8,
+    "top_pct": 0.2
+   },
+   "is": 0.490267,
+   "oos": null,
+   "cagr": 0.0757549,
+   "max_dd": -0.553661,
+   "trades": 3077
+  },
+  {
+   "params": {
+    "depth_min": 2.0,
+    "fail_days": 8,
+    "top_pct": 0.3
+   },
+   "is": 0.477187,
+   "oos": null,
+   "cagr": 0.0731382,
+   "max_dd": -0.555822,
+   "trades": 4812
+  },
+  {
+   "params": {
+    "depth_min": 3.0,
+    "fail_days": 8,
+    "top_pct": 0.1
+   },
+   "is": 0.481677,
+   "oos": null,
+   "cagr": 0.0749177,
+   "max_dd": -0.561471,
+   "trades": 1189
+  },
+  {
+   "params": {
+    "depth_min": 3.0,
+    "fail_days": 8,
+    "top_pct": 0.2
+   },
+   "is": 0.49523,
+   "oos": null,
+   "cagr": 0.0767878,
+   "max_dd": -0.554021,
+   "trades": 3022
+  },
+  {
+   "params": {
+    "depth_min": 3.0,
+    "fail_days": 8,
+    "top_pct": 0.3
+   },
+   "is": 0.490944,
+   "oos": null,
+   "cagr": 0.0758567,
+   "max_dd": -0.558605,
+   "trades": 4712
+  }
+ ],
+ "chosen": {
+  "fail_days": 5,
+  "depth_min": 2.0,
+  "top_pct": 0.2
+ },
+ "n_trials_total": 85
+}

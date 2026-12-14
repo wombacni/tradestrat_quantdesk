@@ -1,0 +1,14 @@
+[
+ {
+  "cost_mult": 1,
+  "sharpe": 1.0817523787037924,
+  "cagr": 0.006958483462005782,
+  "note": "components at their base cost, 5 bp rebalancing"
+ },
+ {
+  "cost_mult": 2,
+  "sharpe": 0.8528382788011989,
+  "cagr": 0.005478126205113565,
+  "note": "components' ret_2x, 10 bp rebalancing"
+ }
+]

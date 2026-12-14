@@ -1,0 +1,247 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2001-01-01",
+  "2023-12-31"
+ ],
+ "axes": {
+  "ep_flat_max": [
+   0.0,
+   0.3,
+   1.0
+  ],
+  "ep_vol_mult": [
+   2.0,
+   3.0,
+   5.0
+  ],
+  "trail_ma": [
+   10,
+   20
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "ep_flat_max": 0.0,
+    "ep_vol_mult": 2.0,
+    "trail_ma": 10
+   },
+   "is": -0.0905916,
+   "oos": null,
+   "cagr": -0.0177136,
+   "max_dd": -0.570319,
+   "trades": 981
+  },
+  {
+   "params": {
+    "ep_flat_max": 0.3,
+    "ep_vol_mult": 2.0,
+    "trail_ma": 10
+   },
+   "is": 0.0193368,
+   "oos": null,
+   "cagr": -0.006884,
+   "max_dd": -0.492317,
+   "trades": 1309
+  },
+  {
+   "params": {
+    "ep_flat_max": 1.0,
+    "ep_vol_mult": 2.0,
+    "trail_ma": 10
+   },
+   "is": 0.0891475,
+   "oos": null,
+   "cagr": 0.00205987,
+   "max_dd": -0.525536,
+   "trades": 1580
+  },
+  {
+   "params": {
+    "ep_flat_max": 0.0,
+    "ep_vol_mult": 2.0,
+    "trail_ma": 20
+   },
+   "is": 0.235354,
+   "oos": null,
+   "cagr": 0.0248868,
+   "max_dd": -0.477507,
+   "trades": 965
+  },
+  {
+   "params": {
+    "ep_flat_max": 0.3,
+    "ep_vol_mult": 2.0,
+    "trail_ma": 20
+   },
+   "is": 0.279421,
+   "oos": null,
+   "cagr": 0.0361669,
+   "max_dd": -0.586774,
+   "trades": 1282
+  },
+  {
+   "params": {
+    "ep_flat_max": 1.0,
+    "ep_vol_mult": 2.0,
+    "trail_ma": 20
+   },
+   "is": 0.215882,
+   "oos": null,
+   "cagr": 0.0235483,
+   "max_dd": -0.634634,
+   "trades": 1534
+  },
+  {
+   "params": {
+    "ep_flat_max": 0.0,
+    "ep_vol_mult": 3.0,
+    "trail_ma": 10
+   },
+   "is": 0.060357,
+   "oos": null,
+   "cagr": 0.00123869,
+   "max_dd": -0.375213,
+   "trades": 697
+  },
+  {
+   "params": {
+    "ep_flat_max": 0.3,
+    "ep_vol_mult": 3.0,
+    "trail_ma": 10
+   },
+   "is": 0.113871,
+   "oos": null,
+   "cagr": 0.00651603,
+   "max_dd": -0.325336,
+   "trades": 984
+  },
+  {
+   "params": {
+    "ep_flat_max": 1.0,
+    "ep_vol_mult": 3.0,
+    "trail_ma": 10
+   },
+   "is": -0.00224305,
+   "oos": null,
+   "cagr": -0.00881618,
+   "max_dd": -0.400372,
+   "trades": 1212
+  },
+  {
+   "params": {
+    "ep_flat_max": 0.0,
+    "ep_vol_mult": 3.0,
+    "trail_ma": 20
+   },
+   "is": 0.371418,
+   "oos": null,
+   "cagr": 0.0408012,
+   "max_dd": -0.380448,
+   "trades": 692
+  },
+  {
+   "params": {
+    "ep_flat_max": 0.3,
+    "ep_vol_mult": 3.0,
+    "trail_ma": 20
+   },
+   "is": 0.348971,
+   "oos": null,
+   "cagr": 0.0427392,
+   "max_dd": -0.324739,
+   "trades": 968
+  },
+  {
+   "params": {
+    "ep_flat_max": 1.0,
+    "ep_vol_mult": 3.0,
+    "trail_ma": 20
+   },
+   "is": 0.230076,
+   "oos": null,
+   "cagr": 0.0246594,
+   "max_dd": -0.402291,
+   "trades": 1179
+  },
+  {
+   "params": {
+    "ep_flat_max": 0.0,
+    "ep_vol_mult": 5.0,
+    "trail_ma": 10
+   },
+   "is": -0.158879,
+   "oos": null,
+   "cagr": -0.00950678,
+   "max_dd": -0.294011,
+   "trades": 305
+  },
+  {
+   "params": {
+    "ep_flat_max": 0.3,
+    "ep_vol_mult": 5.0,
+    "trail_ma": 10
+   },
+   "is": 0.0237218,
+   "oos": null,
+   "cagr": -0.00143224,
+   "max_dd": -0.254207,
+   "trades": 451
+  },
+  {
+   "params": {
+    "ep_flat_max": 1.0,
+    "ep_vol_mult": 5.0,
+    "trail_ma": 10
+   },
+   "is": -0.0265367,
+   "oos": null,
+   "cagr": -0.00675591,
+   "max_dd": -0.320272,
+   "trades": 582
+  },
+  {
+   "params": {
+    "ep_flat_max": 0.0,
+    "ep_vol_mult": 5.0,
+    "trail_ma": 20
+   },
+   "is": 0.227034,
+   "oos": null,
+   "cagr": 0.0182097,
+   "max_dd": -0.341844,
+   "trades": 305
+  },
+  {
+   "params": {
+    "ep_flat_max": 0.3,
+    "ep_vol_mult": 5.0,
+    "trail_ma": 20
+   },
+   "is": 0.257815,
+   "oos": null,
+   "cagr": 0.0242453,
+   "max_dd": -0.32387,
+   "trades": 451
+  },
+  {
+   "params": {
+    "ep_flat_max": 1.0,
+    "ep_vol_mult": 5.0,
+    "trail_ma": 20
+   },
+   "is": 0.135371,
+   "oos": null,
+   "cagr": 0.00934479,
+   "max_dd": -0.423236,
+   "trades": 581
+  }
+ ],
+ "chosen": {
+  "ep_vol_mult": 3.0,
+  "trail_ma": 10,
+  "ep_flat_max": 0.3
+ },
+ "n_trials_total": 39
+}

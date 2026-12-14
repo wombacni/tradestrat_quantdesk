@@ -1,0 +1,511 @@
+{
+ "source": "local store: Yahoo daily OHLC (adjusted), FRED DTB3",
+ "dates": [
+  "2000-01-03",
+  "2026-12-11"
+ ],
+ "evaluation_window": [
+  "2008-01-01",
+  "2026-12-31"
+ ],
+ "universe": [
+  "SPY",
+  "QQQ",
+  "IWM",
+  "DIA",
+  "XLK",
+  "XLF",
+  "XLE",
+  "XLV",
+  "XLI",
+  "XLY",
+  "XLP",
+  "XLU",
+  "XLB",
+  "EWJ",
+  "EWG",
+  "EWU",
+  "EWZ",
+  "FXI",
+  "EFA",
+  "EEM"
+ ],
+ "added_from_groups": [
+  "XLK",
+  "XLF",
+  "XLE",
+  "XLV",
+  "XLI",
+  "XLY",
+  "XLP",
+  "XLU",
+  "XLB",
+  "EWJ",
+  "EWG",
+  "EWU",
+  "EWZ",
+  "FXI",
+  "EFA",
+  "EEM"
+ ],
+ "costs_bps_per_side": {
+  "SPY": 2.0,
+  "QQQ": 2.0,
+  "IWM": 4.0,
+  "DIA": 2.0,
+  "XLK": 2.0,
+  "XLF": 2.0,
+  "XLE": 2.0,
+  "XLV": 2.0,
+  "XLI": 2.0,
+  "XLY": 2.0,
+  "XLP": 2.0,
+  "XLU": 2.0,
+  "XLB": 2.0,
+  "EWJ": 4.0,
+  "EWG": 4.0,
+  "EWU": 4.0,
+  "EWZ": 2.0,
+  "FXI": 2.0,
+  "EFA": 2.0,
+  "EEM": 2.0
+ },
+ "cost_levels": [
+  1,
+  2
+ ],
+ "cash": "ret has no interest on idle cash; T-bill-inclusive and excess results below",
+ "sizing": "each signal gets weight = 0.0025 / vol_i, vol_i = 60-session std of daily returns up to t (equal risk per signal: 0.25% of NAV daily vol, the size of a 25% slot in a 1%-vol ETF); weight per ETF capped at 0.5; if the sum exceeds 1, all weights are scaled so the gross is exactly 1; cash earns the T-bill rate",
+ "oos_note": "oos = 0 on every day (see caveats)",
+ "preregistration": {
+  "file": "config/research/meanrev_ext.yaml",
+  "at": "2026-12-14T08:41:00Z"
+ },
+ "results": {
+  "1x": {
+   "sharpe_no_cash": 0.5875093732110199,
+   "ci": {
+    "sharpe": 0.5875093732110199,
+    "lo": 0.1972767588535513,
+    "hi": 0.937196808741163,
+    "ci": 0.95,
+    "se": 0.1922775276251261,
+    "p_le_zero": 0.0005,
+    "n_obs": 4770,
+    "n_boot": 2000,
+    "block_length": 82.6381925694053,
+    "block_rule": "politis_white_max(r, r^2)"
+   },
+   "sharpe_excess_with_cash": 0.5326045069519161,
+   "ci_excess": {
+    "sharpe": 0.5326045069519161,
+    "lo": 0.14161549863957648,
+    "hi": 0.8917750611748319,
+    "ci": 0.95,
+    "se": 0.19627526183025903,
+    "p_le_zero": 0.0045,
+    "n_obs": 4770,
+    "n_boot": 2000,
+    "block_length": 82.63872956948568,
+    "block_rule": "politis_white_max(r, r^2)"
+   },
+   "cagr_no_cash": 0.0662771232337287,
+   "cagr_with_cash": 0.07452418301170938,
+   "max_dd_with_cash": -0.18691346995549418,
+   "exposure": 0.43020923588845955,
+   "turnover_per_year": 187.07602397120772,
+   "alpha_vs_spy": {
+    "alpha_ann": 0.022035171140606692,
+    "alpha_t_nw": 0.9684104911195444,
+    "beta": 0.40260212287761066,
+    "beta_t_nw": 18.024327510255276,
+    "nw_lags": 9,
+    "n_obs": 4770,
+    "alpha_lo": -0.0276224694844889,
+    "alpha_hi": 0.0784488060153331,
+    "alpha_p_le_zero": 0.211,
+    "block_length": 82.63872956948568
+   },
+   "alpha_subperiods": {
+    "2008-2016": {
+     "alpha_ann": 0.0570616742631094,
+     "alpha_t_nw": 1.6827063975781913,
+     "beta": 0.39422998849725965,
+     "beta_t_nw": 11.034660063640045,
+     "nw_lags": 8,
+     "n_obs": 2267
+    },
+    "2017-2026": {
+     "alpha_ann": -0.010305605479041403,
+     "alpha_t_nw": -0.33908078482879295,
+     "beta": 0.41311457845720095,
+     "beta_t_nw": 18.080188353645433,
+     "nw_lags": 8,
+     "n_obs": 2503
+    }
+   },
+   "break_even_bps_per_side": 6.193494679248582
+  },
+  "2x": {
+   "sharpe_no_cash": 0.22330439648115355,
+   "ci": {
+    "sharpe": 0.22330439648115355,
+    "lo": -0.19991341566609214,
+    "hi": 0.6121348024999063,
+    "ci": 0.95,
+    "se": 0.20894347536324462,
+    "p_le_zero": 0.1555,
+    "n_obs": 4770,
+    "n_boot": 2000,
+    "block_length": 82.59733880504311,
+    "block_rule": "politis_white_max(r, r^2)"
+   },
+   "sharpe_excess_with_cash": 0.16840750742242985,
+   "ci_excess": {
+    "sharpe": 0.16840750742242985,
+    "lo": -0.2687157070054016,
+    "hi": 0.5632085932298598,
+    "ci": 0.95,
+    "se": 0.21393763865419746,
+    "p_le_zero": 0.2325,
+    "n_obs": 4770,
+    "n_boot": 2000,
+    "block_length": 82.5976796331002,
+    "block_rule": "politis_white_max(r, r^2)"
+   },
+   "cagr_no_cash": 0.020037480404808683,
+   "cagr_with_cash": 0.02792793297216467,
+   "max_dd_with_cash": -0.34778913821297874,
+   "exposure": 0.43020923588845955,
+   "turnover_per_year": 187.07602397120772,
+   "alpha_vs_spy": {
+    "alpha_ann": -0.022535461100529165,
+    "alpha_t_nw": -0.9902072501070264,
+    "beta": 0.40482045856930376,
+    "beta_t_nw": 18.1534667084015,
+    "nw_lags": 9,
+    "n_obs": 4770,
+    "alpha_lo": -0.07323706612728938,
+    "alpha_hi": 0.034949404260333744,
+    "alpha_p_le_zero": 0.8025,
+    "block_length": 82.5976796331002
+   },
+   "alpha_subperiods": {
+    "2008-2016": {
+     "alpha_ann": 0.01659088824798582,
+     "alpha_t_nw": 0.4898098283802547,
+     "beta": 0.3964318272987014,
+     "beta_t_nw": 11.107430901444351,
+     "nw_lags": 8,
+     "n_obs": 2267
+    },
+    "2017-2026": {
+     "alpha_ann": -0.0585925574198777,
+     "alpha_t_nw": -1.9277963252788035,
+     "beta": 0.41536848301477364,
+     "beta_t_nw": 18.266218734244127,
+     "nw_lags": 8,
+     "n_obs": 2503
+    }
+   },
+   "break_even_bps_per_side": 6.193494679248582
+  },
+  "exposure_matched_bh": {
+   "exposure": 0.43020923588845955,
+   "sharpe_excess": 0.4164782659455951,
+   "alpha": {
+    "alpha_ann": -0.009033417203379437,
+    "alpha_t_nw": -1.848495947563576,
+    "beta": 0.4253127717462783,
+    "beta_t_nw": 86.73616228889107,
+    "nw_lags": 9,
+    "n_obs": 4770
+   },
+   "strategy_minus_bh_ann": 0.02865367203409759,
+   "strategy_minus_bh_t_nw": 1.2544643298650107,
+   "beats": true
+  },
+  "random_entry": {
+   "n": 1000,
+   "strategy_sharpe": 0.5875093732110199,
+   "strategy_mean_ann": 0.07153068838663347,
+   "p95_sharpe": 0.25568265625767905,
+   "p95_mean_ann": 0.025537065904611765,
+   "median_sharpe": 0.04697415054278019,
+   "pct_rank_sharpe": 1.0,
+   "pct_rank_mean": 1.0,
+   "beats": true
+  },
+  "mean_gross": 0.43020923588845955,
+  "share_of_days_gross_at_cap": 0.28071278825995805,
+  "max_gross": 1.0000000000000004,
+  "original_four_slot_rule_1x": {
+   "sharpe_no_cash": 0.7802022195293109,
+   "ci": {
+    "sharpe": 0.7802022195293109,
+    "lo": 0.4688186974469884,
+    "hi": 1.0753125751108126,
+    "ci": 0.95,
+    "se": 0.1539648291885173,
+    "p_le_zero": 0.0,
+    "n_obs": 4770,
+    "n_boot": 2000,
+    "block_length": 83.67714795512423,
+    "block_rule": "politis_white_max(r, r^2)"
+   },
+   "sharpe_excess_with_cash": 0.7527333426250474,
+   "ci_excess": {
+    "sharpe": 0.7527333426250474,
+    "lo": 0.4372547478624507,
+    "hi": 1.0532488425539817,
+    "ci": 0.95,
+    "se": 0.15580166616147476,
+    "p_le_zero": 0.0,
+    "n_obs": 4770,
+    "n_boot": 2000,
+    "block_length": 83.6791437913079,
+    "block_rule": "politis_white_max(r, r^2)"
+   },
+   "cagr_no_cash": 0.0745025294207049,
+   "cagr_with_cash": 0.08711675563367627,
+   "max_dd_with_cash": -0.12791849634963415,
+   "exposure": 0.18584905660377357,
+   "turnover_per_year": 75.87735849056604,
+   "alpha_vs_spy": {
+    "alpha_ann": 0.04326162066416771,
+    "alpha_t_nw": 2.2360685622752627,
+    "beta": 0.28823424579499707,
+    "beta_t_nw": 13.953899475148768,
+    "nw_lags": 9,
+    "n_obs": 4770,
+    "alpha_lo": 0.0030357556446734242,
+    "alpha_hi": 0.09285269827573374,
+    "alpha_p_le_zero": 0.019,
+    "block_length": 83.6791437913079
+   },
+   "alpha_subperiods": {
+    "2008-2016": {
+     "alpha_ann": 0.07147353750151011,
+     "alpha_t_nw": 2.4628333107809954,
+     "beta": 0.29145433914860674,
+     "beta_t_nw": 9.218282670133677,
+     "nw_lags": 8,
+     "n_obs": 2267
+    },
+    "2017-2026": {
+     "alpha_ann": 0.017928137528493905,
+     "alpha_t_nw": 0.6964782968415298,
+     "beta": 0.2843445562806675,
+     "beta_t_nw": 11.835049503483475,
+     "nw_lags": 8,
+     "n_obs": 2503
+    }
+   },
+   "break_even_bps_per_side": 12.622626867226527
+  },
+  "secondary_a2_variant": {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "1x": {
+    "sharpe_no_cash": 0.7203645539850877,
+    "ci": {
+     "sharpe": 0.7203645539850877,
+     "lo": 0.3300917587867396,
+     "hi": 1.1128261832343056,
+     "ci": 0.95,
+     "se": 0.20075778293536148,
+     "p_le_zero": 0.0,
+     "n_obs": 4770,
+     "n_boot": 2000,
+     "block_length": 86.76441387115327,
+     "block_rule": "politis_white_max(r, r^2)"
+    },
+    "sharpe_excess_with_cash": 0.6610910861748442,
+    "ci_excess": {
+     "sharpe": 0.6610910861748442,
+     "lo": 0.2594063318701871,
+     "hi": 1.0682188844043736,
+     "ci": 0.95,
+     "se": 0.20546467436958551,
+     "p_le_zero": 0.0005,
+     "n_obs": 4770,
+     "n_boot": 2000,
+     "block_length": 86.75279404602487,
+     "block_rule": "politis_white_max(r, r^2)"
+    },
+    "cagr_no_cash": 0.08712526800487885,
+    "cagr_with_cash": 0.09460820485562893,
+    "max_dd_with_cash": -0.1956383982876978,
+    "exposure": 0.47431543690961764,
+    "turnover_per_year": 150.62078106338373,
+    "alpha_vs_spy": {
+     "alpha_ann": 0.036178293632973646,
+     "alpha_t_nw": 1.4556920028710605,
+     "beta": 0.45001102930954423,
+     "beta_t_nw": 23.048300653548452,
+     "nw_lags": 9,
+     "n_obs": 4770,
+     "alpha_lo": -0.019195644261749727,
+     "alpha_hi": 0.10024769973552307,
+     "alpha_p_le_zero": 0.114,
+     "block_length": 86.75279404602487
+    },
+    "alpha_subperiods": {
+     "2008-2016": {
+      "alpha_ann": 0.07164381090267695,
+      "alpha_t_nw": 2.1920315089686677,
+      "beta": 0.45248319030361667,
+      "beta_t_nw": 16.47693761862698,
+      "nw_lags": 8,
+      "n_obs": 2267
+     },
+     "2017-2026": {
+      "alpha_ann": 0.0042181637814740075,
+      "alpha_t_nw": 0.11476126925092632,
+      "beta": 0.44707567941423126,
+      "beta_t_nw": 15.553171676144286,
+      "nw_lags": 8,
+      "n_obs": 2503
+     }
+    },
+    "break_even_bps_per_side": 8.450446583511878
+   },
+   "2x": {
+    "sharpe_no_cash": 0.43996624448637234,
+    "ci": {
+     "sharpe": 0.43996624448637234,
+     "lo": 0.029488889033279262,
+     "hi": 0.8545471128771778,
+     "ci": 0.95,
+     "se": 0.21000375706658997,
+     "p_le_zero": 0.021,
+     "n_obs": 4770,
+     "n_boot": 2000,
+     "block_length": 86.73722631463589,
+     "block_rule": "politis_white_max(r, r^2)"
+    },
+    "sharpe_excess_with_cash": 0.3806076266868281,
+    "ci_excess": {
+     "sharpe": 0.3806076266868281,
+     "lo": -0.04215417511800416,
+     "hi": 0.8080230730039742,
+     "ci": 0.95,
+     "se": 0.21563243283677588,
+     "p_le_zero": 0.0365,
+     "n_obs": 4770,
+     "n_boot": 2000,
+     "block_length": 86.72562493996374,
+     "block_rule": "politis_white_max(r, r^2)"
+    },
+    "cagr_no_cash": 0.04900973137281084,
+    "cagr_with_cash": 0.05623108203881988,
+    "max_dd_with_cash": -0.23549075586913937,
+    "exposure": 0.47431543690961764,
+    "turnover_per_year": 150.62078106338373,
+    "alpha_vs_spy": {
+     "alpha_ann": 0.0003507052266120845,
+     "alpha_t_nw": 0.01412728330428116,
+     "beta": 0.4510120503279682,
+     "beta_t_nw": 23.120206426305344,
+     "nw_lags": 9,
+     "n_obs": 4770,
+     "alpha_lo": -0.05545845582828876,
+     "alpha_hi": 0.06503117147565247,
+     "alpha_p_le_zero": 0.514,
+     "block_length": 86.72562493996374
+    },
+    "alpha_subperiods": {
+     "2008-2016": {
+      "alpha_ann": 0.039437784298649685,
+      "alpha_t_nw": 1.2111041143460857,
+      "beta": 0.45360461482571585,
+      "beta_t_nw": 16.55565995092624,
+      "nw_lags": 8,
+      "n_obs": 2267
+     },
+     "2017-2026": {
+      "alpha_ann": -0.03488251242080464,
+      "alpha_t_nw": -0.9495231199977068,
+      "beta": 0.44794071869283153,
+      "beta_t_nw": 15.57246480146286,
+      "nw_lags": 8,
+      "n_obs": 2503
+     }
+    },
+    "break_even_bps_per_side": 8.450446583511878
+   }
+  },
+  "net_return_by_year": {
+   "2008": {
+    "net_return": 0.19865165132829454
+   },
+   "2009": {
+    "net_return": 0.2902388732515413
+   },
+   "2010": {
+    "net_return": 0.1521694313814057
+   },
+   "2011": {
+    "net_return": 0.13083101147524046
+   },
+   "2012": {
+    "net_return": 0.011233905130431543
+   },
+   "2013": {
+    "net_return": 0.018567263381961796
+   },
+   "2014": {
+    "net_return": 0.038960929737425376
+   },
+   "2015": {
+    "net_return": -0.09458308696536888
+   },
+   "2016": {
+    "net_return": 0.09609208328559737
+   },
+   "2017": {
+    "net_return": 0.10164016589871028
+   },
+   "2018": {
+    "net_return": -0.1041547609311183
+   },
+   "2019": {
+    "net_return": 0.01364179188854897
+   },
+   "2020": {
+    "net_return": 0.3713717251181028
+   },
+   "2021": {
+    "net_return": 0.0941957526372621
+   },
+   "2022": {
+    "net_return": -0.06988188670798545
+   },
+   "2023": {
+    "net_return": -0.042794174497700066
+   },
+   "2024": {
+    "net_return": -0.0002409778812536567
+   },
+   "2025": {
+    "net_return": 0.17659005323553
+   },
+   "2026": {
+    "net_return": 0.0015121888194100652
+   }
+  }
+ },
+ "run_at": "2026-12-14T08:55:45.719445+00:00",
+ "command": "python scripts/research_meanrev_ext.py book",
+ "known_biases": [
+  "Signal and fill at the same close (IBS uses the close it trades at); the 15:50 check covers SPY and QQQ only.",
+  "Yahoo adjusted daily OHLC; high/low of the less liquid ETFs are less reliable than SPY's.",
+  "Flat cost per side, no market impact; costs are 2 bp per side for liquid ETFs and 4 bp where the median daily dollar volume 2008-2012 was below USD 100m (and IWM, as yesterday).",
+  "ETF universe is the survivors list of config/data.yaml (ETFs that still trade).",
+  "Fresh ETFs are untouched by the rule's design in the cross-section only: the rule was chosen on SPY/QQQ/IWM/DIA over 2008-2026, the same calendar period.",
+  "ret is the net return without interest on idle cash; T-bill interest and the excess return over the T-bill are in meta.json."
+ ]
+}

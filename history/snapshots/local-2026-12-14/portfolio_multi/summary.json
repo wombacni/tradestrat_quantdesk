@@ -1,0 +1,56 @@
+{
+ "id": "portfolio_multi",
+ "name": "Strategy book: momentum, reversal, DAX and pairs (inverse volatility)",
+ "family": "portfolio",
+ "stage": "research",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Effectively a pairs book because of the weighting rule: inverse volatility gives the cointegration pairs 95% of the weight, so it earns almost nothing. 2010-09-01 to 2021-12-31: Sharpe 1.08 [0.64, 1.52] against SPY 0.99 (difference +0.09, interval -0.40 to +0.47); CAGR 0.7% against SPY 16.3% at volatility 0.6%; information ratio vs SPY -0.97 [-1.55, -0.53] (-0.98 at double cost). Holdout 2022 onward: Sharpe 0.89, IR -0.59 [-1.45, +0.15]. Deflated Sharpe 0.75 with 554 trials. It does not lose money; it trails SPY on return. The components were chosen after their results were seen, so this is optimistic.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "benchmarks": [
+  "QQQ"
+ ],
+ "universe": "Five out-of-sample research records combined: Nasdaq-100 and S&P 500 momentum rotation, index-ETF reversal, DAX opening range (futures costs), cointegration pairs; monthly inverse-volatility weights",
+ "point": 1.0817523787037924,
+ "lo": 0.6350471626227542,
+ "hi": 1.5224622577187925,
+ "double_cost": 0.8528382788011989,
+ "deflated_sharpe": 0.7523658422957118,
+ "n_trials": 554,
+ "period": [
+  "2010-09-01",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-14",
+ "source": "Component records' returns.csv (days with oos = 1); SPY, QQQ, IEF from the local store, Yahoo daily bars (adjusted)",
+ "holdout": {
+  "period": [
+   "2022-01-01",
+   "2026-12-11"
+  ],
+  "point": 0.8878775730296521,
+  "lo": 0.3016153591900658,
+  "hi": 1.5306457809240404,
+  "read_count": 1,
+  "information_ratio": -0.591313922465986,
+  "ir_lo": -1.4450066637582601,
+  "ir_hi": 0.15131854689825877
+ },
+ "information_ratio": {
+  "point": -0.9725272233634485,
+  "lo": -1.5488763077977552,
+  "hi": -0.5268908716367283,
+  "double_cost": -0.9816424757047547
+ },
+ "alpha_vs_spy_ann": 0.0028041211404099256,
+ "alpha_t": 1.942767757953272,
+ "beta_vs_spy": 0.025170972926464114,
+ "caveats": [
+  "Selection bias: the components were picked after their results were seen; the combination is optimistic. The deflated Sharpe counts 554 trials (3 schemes plus the components' own trials) and is a lower bound, since other records were looked at and not used",
+  "Weights are inverse volatility: the cointegration pairs stream has about 2% gross exposure and very low volatility, so it takes 95% of the P2 weight and the book is effectively a pairs book; P3 (momentum and reversal only) is the record portfolio_core",
+  "Headline window starts 2010-09-01, the first day three components are in the P2 book (a component enters after 126 out-of-sample days); the full union from 2004 (fewer components) is in sensitivity.json and components.json",
+  "The 2022-2026 holdout belongs to the momentum and reversal components and was read before by each of them (DAX holdout 2024 onward read twice); the book's read is not an independent test of those components",
+  "The volatility-matched view is levered (cap 2x, T-bill + 0.5% on borrowing); the cap binds, so the book does not reach SPY's volatility",
+  "Inherited biases: survivorship (no delisted stocks) in the momentum books and pairs, the DAX series is a CFD quote traded at assumed futures costs"
+ ]
+}

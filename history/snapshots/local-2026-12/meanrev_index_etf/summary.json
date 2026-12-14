@@ -23,5 +23,7 @@
   "Most of the advantage was earned in 2008-2016",
   "Result depends on the real cost of trading at the close, which this data cannot measure",
   "Early IWM high/low data is poor"
- ]
+ ],
+ "stage": "research",
+ "universe": "US index ETFs: SPY, QQQ, IWM, DIA"
 }
