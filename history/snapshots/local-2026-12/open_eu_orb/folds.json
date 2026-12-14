@@ -1,0 +1,154 @@
+[
+ {
+  "train": [
+   "2013-10-01",
+   "2016-09-23"
+  ],
+  "test": [
+   "2016-10-04",
+   "2017-09-29"
+  ],
+  "params": {
+   "or_minutes": 30,
+   "entry": "open",
+   "stop_atr": null,
+   "exit": "trail"
+  },
+  "train_metric": 0.30023121977228706,
+  "test_metric": -0.20593234949718825,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2014-10-01",
+   "2017-09-22"
+  ],
+  "test": [
+   "2017-10-02",
+   "2018-09-28"
+  ],
+  "params": {
+   "or_minutes": 15,
+   "entry": "open",
+   "stop_atr": 0.5,
+   "exit": "target"
+  },
+  "train_metric": 0.470797368215164,
+  "test_metric": 0.18790339122483637,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2015-10-01",
+   "2018-09-21"
+  ],
+  "test": [
+   "2018-10-01",
+   "2019-09-30"
+  ],
+  "params": {
+   "or_minutes": 15,
+   "entry": "open",
+   "stop_atr": 0.5,
+   "exit": "target"
+  },
+  "train_metric": 0.6731756320227622,
+  "test_metric": 0.8712251012114549,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2016-10-04",
+   "2019-09-23"
+  ],
+  "test": [
+   "2019-10-01",
+   "2020-09-30"
+  ],
+  "params": {
+   "or_minutes": 30,
+   "entry": "open",
+   "stop_atr": 0.5,
+   "exit": "eod"
+  },
+  "train_metric": 0.4061681884297599,
+  "test_metric": 0.43858641250906594,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2017-10-02",
+   "2020-09-23"
+  ],
+  "test": [
+   "2020-10-01",
+   "2021-09-30"
+  ],
+  "params": {
+   "or_minutes": 5,
+   "entry": "open",
+   "stop_atr": 0.5,
+   "exit": "trail"
+  },
+  "train_metric": 0.6592026670942317,
+  "test_metric": 0.6134255579462183,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2018-10-01",
+   "2021-09-23"
+  ],
+  "test": [
+   "2021-10-01",
+   "2022-09-30"
+  ],
+  "params": {
+   "or_minutes": 5,
+   "entry": "open",
+   "stop_atr": 0.5,
+   "exit": "trail"
+  },
+  "train_metric": 0.7486583626040351,
+  "test_metric": 0.7256081291908983,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2019-10-01",
+   "2022-09-23"
+  ],
+  "test": [
+   "2022-10-03",
+   "2023-09-29"
+  ],
+  "params": {
+   "or_minutes": 30,
+   "entry": "either",
+   "stop_atr": 0.25,
+   "exit": "trail"
+  },
+  "train_metric": 0.7633169318851917,
+  "test_metric": 1.2604939127713757,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2020-10-01",
+   "2023-09-22"
+  ],
+  "test": [
+   "2023-10-02",
+   "2023-12-29"
+  ],
+  "params": {
+   "or_minutes": 60,
+   "entry": "either",
+   "stop_atr": 0.25,
+   "exit": "target"
+  },
+  "train_metric": 0.974751279580894,
+  "test_metric": -1.5938592252563013,
+  "metric": "sharpe"
+ }
+]

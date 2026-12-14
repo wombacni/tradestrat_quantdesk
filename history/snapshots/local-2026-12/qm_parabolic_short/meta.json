@@ -192,5 +192,8 @@
   "Yahoo adjusted OHLC; dollar volume = adjusted close x split-adjusted volume (understated by the dividend factor). Bad prints and missed split adjustments in small caps are only partly caught by the guards.",
   "Spread and slippage are a stated model, not measured quotes; no market impact beyond it, no partial fills; orders of one day are filled in priority order, not time order."
  ],
- "command": "python scripts/research_qullamaggie.py report parabolic_short"
+ "command": "python scripts/research_qullamaggie.py report parabolic_short",
+ "returns_source": "series.csv: oos_net_base (walk-forward out-of-sample path), oos_net_double (all costs doubled)",
+ "trades_scope": "trades of the chosen (full-sample) parameter set over the whole period; not the walk-forward path that `ret` follows",
+ "normalised": "contract files written by scripts/normalize_snapshots.py from the files next to them; originals are kept"
 }

@@ -1,0 +1,2021 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2013-10-01",
+  "2023-12-31"
+ ],
+ "axes": {
+  "entry": [
+   "break",
+   "either",
+   "open"
+  ],
+  "exit": [
+   "eod",
+   "target",
+   "trail"
+  ],
+  "or_minutes": [
+   5,
+   15,
+   30,
+   60
+  ],
+  "stop_atr": [
+   0.05,
+   0.1,
+   0.25,
+   0.5,
+   null
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 5,
+    "stop_atr": null
+   },
+   "is": -0.0155126,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 5,
+    "stop_atr": null
+   },
+   "is": -0.217407,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 5,
+    "stop_atr": null
+   },
+   "is": -0.0108249,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 5,
+    "stop_atr": 0.05
+   },
+   "is": -0.0207638,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 5,
+    "stop_atr": 0.05
+   },
+   "is": -0.39013,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 5,
+    "stop_atr": 0.05
+   },
+   "is": -0.192173,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 5,
+    "stop_atr": 0.1
+   },
+   "is": -0.00974948,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 5,
+    "stop_atr": 0.1
+   },
+   "is": -0.0872669,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 5,
+    "stop_atr": 0.1
+   },
+   "is": -0.0977703,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 5,
+    "stop_atr": 0.25
+   },
+   "is": 0.19406,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 5,
+    "stop_atr": 0.25
+   },
+   "is": 0.195218,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 5,
+    "stop_atr": 0.25
+   },
+   "is": 0.18744,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 5,
+    "stop_atr": 0.5
+   },
+   "is": 0.20582,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 5,
+    "stop_atr": 0.5
+   },
+   "is": 0.20582,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 5,
+    "stop_atr": 0.5
+   },
+   "is": 0.28519,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 5,
+    "stop_atr": null
+   },
+   "is": -0.124893,
+   "oos": null,
+   "trades": 2389
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 5,
+    "stop_atr": null
+   },
+   "is": -0.135105,
+   "oos": null,
+   "trades": 2389
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 5,
+    "stop_atr": null
+   },
+   "is": -0.0354902,
+   "oos": null,
+   "trades": 2389
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 5,
+    "stop_atr": 0.05
+   },
+   "is": -1.68175,
+   "oos": null,
+   "trades": 2389
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 5,
+    "stop_atr": 0.05
+   },
+   "is": -1.95365,
+   "oos": null,
+   "trades": 2389
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 5,
+    "stop_atr": 0.05
+   },
+   "is": -1.69773,
+   "oos": null,
+   "trades": 2389
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 5,
+    "stop_atr": 0.1
+   },
+   "is": -0.089719,
+   "oos": null,
+   "trades": 2389
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 5,
+    "stop_atr": 0.1
+   },
+   "is": -0.21783,
+   "oos": null,
+   "trades": 2389
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 5,
+    "stop_atr": 0.1
+   },
+   "is": -0.15211,
+   "oos": null,
+   "trades": 2389
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 5,
+    "stop_atr": 0.25
+   },
+   "is": 0.0325254,
+   "oos": null,
+   "trades": 2389
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 5,
+    "stop_atr": 0.25
+   },
+   "is": 0.0292108,
+   "oos": null,
+   "trades": 2389
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 5,
+    "stop_atr": 0.25
+   },
+   "is": 0.0206933,
+   "oos": null,
+   "trades": 2389
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 5,
+    "stop_atr": 0.5
+   },
+   "is": 0.0341377,
+   "oos": null,
+   "trades": 2389
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 5,
+    "stop_atr": 0.5
+   },
+   "is": 0.0341377,
+   "oos": null,
+   "trades": 2389
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 5,
+    "stop_atr": 0.5
+   },
+   "is": 0.149925,
+   "oos": null,
+   "trades": 2389
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 5,
+    "stop_atr": null
+   },
+   "is": -0.374277,
+   "oos": null,
+   "trades": 2540
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 5,
+    "stop_atr": null
+   },
+   "is": -0.354176,
+   "oos": null,
+   "trades": 2540
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 5,
+    "stop_atr": null
+   },
+   "is": -0.294199,
+   "oos": null,
+   "trades": 2540
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 5,
+    "stop_atr": 0.05
+   },
+   "is": -2.21279,
+   "oos": null,
+   "trades": 2544
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 5,
+    "stop_atr": 0.05
+   },
+   "is": -2.57165,
+   "oos": null,
+   "trades": 2544
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 5,
+    "stop_atr": 0.05
+   },
+   "is": -2.29457,
+   "oos": null,
+   "trades": 2544
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 5,
+    "stop_atr": 0.1
+   },
+   "is": -0.404436,
+   "oos": null,
+   "trades": 2544
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 5,
+    "stop_atr": 0.1
+   },
+   "is": -0.529356,
+   "oos": null,
+   "trades": 2544
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 5,
+    "stop_atr": 0.1
+   },
+   "is": -0.483103,
+   "oos": null,
+   "trades": 2544
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 5,
+    "stop_atr": 0.25
+   },
+   "is": -0.187697,
+   "oos": null,
+   "trades": 2544
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 5,
+    "stop_atr": 0.25
+   },
+   "is": -0.202174,
+   "oos": null,
+   "trades": 2544
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 5,
+    "stop_atr": 0.25
+   },
+   "is": -0.134609,
+   "oos": null,
+   "trades": 2544
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 5,
+    "stop_atr": 0.5
+   },
+   "is": -0.090983,
+   "oos": null,
+   "trades": 2544
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 5,
+    "stop_atr": 0.5
+   },
+   "is": -0.090983,
+   "oos": null,
+   "trades": 2544
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 5,
+    "stop_atr": 0.5
+   },
+   "is": 0.0213246,
+   "oos": null,
+   "trades": 2544
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 15,
+    "stop_atr": null
+   },
+   "is": -0.2134,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 15,
+    "stop_atr": null
+   },
+   "is": -0.216166,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 15,
+    "stop_atr": null
+   },
+   "is": -0.126418,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 15,
+    "stop_atr": 0.05
+   },
+   "is": -0.25862,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 15,
+    "stop_atr": 0.05
+   },
+   "is": -0.449144,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 15,
+    "stop_atr": 0.05
+   },
+   "is": -0.208277,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 15,
+    "stop_atr": 0.1
+   },
+   "is": -0.0983457,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 15,
+    "stop_atr": 0.1
+   },
+   "is": -0.144103,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 15,
+    "stop_atr": 0.1
+   },
+   "is": 0.0408258,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 15,
+    "stop_atr": 0.25
+   },
+   "is": -0.0196825,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 15,
+    "stop_atr": 0.25
+   },
+   "is": -0.0201489,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 15,
+    "stop_atr": 0.25
+   },
+   "is": 0.0471335,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 15,
+    "stop_atr": 0.5
+   },
+   "is": -0.0647043,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 15,
+    "stop_atr": 0.5
+   },
+   "is": -0.0647043,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 15,
+    "stop_atr": 0.5
+   },
+   "is": 0.0164919,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 15,
+    "stop_atr": null
+   },
+   "is": -0.0628818,
+   "oos": null,
+   "trades": 2263
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 15,
+    "stop_atr": null
+   },
+   "is": -0.0809351,
+   "oos": null,
+   "trades": 2263
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 15,
+    "stop_atr": null
+   },
+   "is": 0.00176346,
+   "oos": null,
+   "trades": 2263
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 15,
+    "stop_atr": 0.05
+   },
+   "is": -1.36429,
+   "oos": null,
+   "trades": 2263
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 15,
+    "stop_atr": 0.05
+   },
+   "is": -1.51556,
+   "oos": null,
+   "trades": 2263
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 15,
+    "stop_atr": 0.05
+   },
+   "is": -1.27908,
+   "oos": null,
+   "trades": 2263
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 15,
+    "stop_atr": 0.1
+   },
+   "is": -0.553953,
+   "oos": null,
+   "trades": 2263
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 15,
+    "stop_atr": 0.1
+   },
+   "is": -0.607412,
+   "oos": null,
+   "trades": 2263
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 15,
+    "stop_atr": 0.1
+   },
+   "is": -0.44706,
+   "oos": null,
+   "trades": 2263
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 15,
+    "stop_atr": 0.25
+   },
+   "is": -0.0746146,
+   "oos": null,
+   "trades": 2263
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 15,
+    "stop_atr": 0.25
+   },
+   "is": -0.0746146,
+   "oos": null,
+   "trades": 2263
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 15,
+    "stop_atr": 0.25
+   },
+   "is": 0.00336227,
+   "oos": null,
+   "trades": 2263
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 15,
+    "stop_atr": 0.5
+   },
+   "is": -0.0728583,
+   "oos": null,
+   "trades": 2263
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 15,
+    "stop_atr": 0.5
+   },
+   "is": -0.0728583,
+   "oos": null,
+   "trades": 2263
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 15,
+    "stop_atr": 0.5
+   },
+   "is": 0.0375623,
+   "oos": null,
+   "trades": 2263
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 15,
+    "stop_atr": null
+   },
+   "is": -0.0502692,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 15,
+    "stop_atr": null
+   },
+   "is": -0.0445257,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 15,
+    "stop_atr": null
+   },
+   "is": 0.0856207,
+   "oos": null,
+   "trades": 2539
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 15,
+    "stop_atr": 0.05
+   },
+   "is": -1.39149,
+   "oos": null,
+   "trades": 2542
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 15,
+    "stop_atr": 0.05
+   },
+   "is": -1.9459,
+   "oos": null,
+   "trades": 2542
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 15,
+    "stop_atr": 0.05
+   },
+   "is": -1.40847,
+   "oos": null,
+   "trades": 2542
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 15,
+    "stop_atr": 0.1
+   },
+   "is": -0.360215,
+   "oos": null,
+   "trades": 2542
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 15,
+    "stop_atr": 0.1
+   },
+   "is": -0.46292,
+   "oos": null,
+   "trades": 2542
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 15,
+    "stop_atr": 0.1
+   },
+   "is": -0.355268,
+   "oos": null,
+   "trades": 2542
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 15,
+    "stop_atr": 0.25
+   },
+   "is": -0.0962777,
+   "oos": null,
+   "trades": 2542
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 15,
+    "stop_atr": 0.25
+   },
+   "is": -0.0958796,
+   "oos": null,
+   "trades": 2542
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 15,
+    "stop_atr": 0.25
+   },
+   "is": -0.0250856,
+   "oos": null,
+   "trades": 2542
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 15,
+    "stop_atr": 0.5
+   },
+   "is": -0.223506,
+   "oos": null,
+   "trades": 2542
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 15,
+    "stop_atr": 0.5
+   },
+   "is": -0.223506,
+   "oos": null,
+   "trades": 2542
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 15,
+    "stop_atr": 0.5
+   },
+   "is": -0.112903,
+   "oos": null,
+   "trades": 2542
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 30,
+    "stop_atr": null
+   },
+   "is": -0.112133,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 30,
+    "stop_atr": null
+   },
+   "is": -0.130064,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 30,
+    "stop_atr": null
+   },
+   "is": -0.0232092,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 30,
+    "stop_atr": 0.05
+   },
+   "is": -0.202324,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 30,
+    "stop_atr": 0.05
+   },
+   "is": -0.368942,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 30,
+    "stop_atr": 0.05
+   },
+   "is": -0.259564,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 30,
+    "stop_atr": 0.1
+   },
+   "is": 0.00474639,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 30,
+    "stop_atr": 0.1
+   },
+   "is": -0.224911,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 30,
+    "stop_atr": 0.1
+   },
+   "is": -0.0229382,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 30,
+    "stop_atr": 0.25
+   },
+   "is": -0.120061,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 30,
+    "stop_atr": 0.25
+   },
+   "is": -0.106321,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 30,
+    "stop_atr": 0.25
+   },
+   "is": -0.173348,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 30,
+    "stop_atr": 0.5
+   },
+   "is": -0.026675,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 30,
+    "stop_atr": 0.5
+   },
+   "is": -0.026675,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 30,
+    "stop_atr": 0.5
+   },
+   "is": -0.0889297,
+   "oos": null,
+   "trades": 2535
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 30,
+    "stop_atr": null
+   },
+   "is": 0.0857451,
+   "oos": null,
+   "trades": 2150
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 30,
+    "stop_atr": null
+   },
+   "is": 0.0799439,
+   "oos": null,
+   "trades": 2150
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 30,
+    "stop_atr": null
+   },
+   "is": 0.169913,
+   "oos": null,
+   "trades": 2150
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 30,
+    "stop_atr": 0.05
+   },
+   "is": -1.58287,
+   "oos": null,
+   "trades": 2150
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 30,
+    "stop_atr": 0.05
+   },
+   "is": -2.03306,
+   "oos": null,
+   "trades": 2150
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 30,
+    "stop_atr": 0.05
+   },
+   "is": -1.54855,
+   "oos": null,
+   "trades": 2150
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 30,
+    "stop_atr": 0.1
+   },
+   "is": -0.37252,
+   "oos": null,
+   "trades": 2150
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 30,
+    "stop_atr": 0.1
+   },
+   "is": -0.4687,
+   "oos": null,
+   "trades": 2150
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 30,
+    "stop_atr": 0.1
+   },
+   "is": -0.275467,
+   "oos": null,
+   "trades": 2150
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 30,
+    "stop_atr": 0.25
+   },
+   "is": 0.138763,
+   "oos": null,
+   "trades": 2150
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 30,
+    "stop_atr": 0.25
+   },
+   "is": 0.141663,
+   "oos": null,
+   "trades": 2150
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 30,
+    "stop_atr": 0.25
+   },
+   "is": 0.203782,
+   "oos": null,
+   "trades": 2150
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 30,
+    "stop_atr": 0.5
+   },
+   "is": 0.0900761,
+   "oos": null,
+   "trades": 2150
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 30,
+    "stop_atr": 0.5
+   },
+   "is": 0.0900761,
+   "oos": null,
+   "trades": 2150
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 30,
+    "stop_atr": 0.5
+   },
+   "is": 0.0452012,
+   "oos": null,
+   "trades": 2150
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 30,
+    "stop_atr": null
+   },
+   "is": 0.248206,
+   "oos": null,
+   "trades": 2531
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 30,
+    "stop_atr": null
+   },
+   "is": 0.243111,
+   "oos": null,
+   "trades": 2531
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 30,
+    "stop_atr": null
+   },
+   "is": 0.303565,
+   "oos": null,
+   "trades": 2531
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 30,
+    "stop_atr": 0.05
+   },
+   "is": -1.31885,
+   "oos": null,
+   "trades": 2533
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 30,
+    "stop_atr": 0.05
+   },
+   "is": -1.81852,
+   "oos": null,
+   "trades": 2533
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 30,
+    "stop_atr": 0.05
+   },
+   "is": -1.29256,
+   "oos": null,
+   "trades": 2533
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 30,
+    "stop_atr": 0.1
+   },
+   "is": -0.176455,
+   "oos": null,
+   "trades": 2533
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 30,
+    "stop_atr": 0.1
+   },
+   "is": -0.306285,
+   "oos": null,
+   "trades": 2533
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 30,
+    "stop_atr": 0.1
+   },
+   "is": -0.102857,
+   "oos": null,
+   "trades": 2533
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 30,
+    "stop_atr": 0.25
+   },
+   "is": 0.239009,
+   "oos": null,
+   "trades": 2533
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 30,
+    "stop_atr": 0.25
+   },
+   "is": 0.241631,
+   "oos": null,
+   "trades": 2533
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 30,
+    "stop_atr": 0.25
+   },
+   "is": 0.256863,
+   "oos": null,
+   "trades": 2533
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 30,
+    "stop_atr": 0.5
+   },
+   "is": 0.2018,
+   "oos": null,
+   "trades": 2533
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 30,
+    "stop_atr": 0.5
+   },
+   "is": 0.2018,
+   "oos": null,
+   "trades": 2533
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 30,
+    "stop_atr": 0.5
+   },
+   "is": 0.148145,
+   "oos": null,
+   "trades": 2533
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 60,
+    "stop_atr": null
+   },
+   "is": -0.121756,
+   "oos": null,
+   "trades": 2543
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 60,
+    "stop_atr": null
+   },
+   "is": -0.0647725,
+   "oos": null,
+   "trades": 2543
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 60,
+    "stop_atr": null
+   },
+   "is": -0.0753416,
+   "oos": null,
+   "trades": 2543
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 60,
+    "stop_atr": 0.05
+   },
+   "is": -0.678576,
+   "oos": null,
+   "trades": 2543
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 60,
+    "stop_atr": 0.05
+   },
+   "is": -0.929275,
+   "oos": null,
+   "trades": 2543
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 60,
+    "stop_atr": 0.05
+   },
+   "is": -0.621854,
+   "oos": null,
+   "trades": 2543
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 60,
+    "stop_atr": 0.1
+   },
+   "is": -0.608605,
+   "oos": null,
+   "trades": 2543
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 60,
+    "stop_atr": 0.1
+   },
+   "is": -0.692588,
+   "oos": null,
+   "trades": 2543
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 60,
+    "stop_atr": 0.1
+   },
+   "is": -0.532179,
+   "oos": null,
+   "trades": 2543
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 60,
+    "stop_atr": 0.25
+   },
+   "is": -0.215259,
+   "oos": null,
+   "trades": 2543
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 60,
+    "stop_atr": 0.25
+   },
+   "is": -0.215259,
+   "oos": null,
+   "trades": 2543
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 60,
+    "stop_atr": 0.25
+   },
+   "is": -0.194264,
+   "oos": null,
+   "trades": 2543
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "eod",
+    "or_minutes": 60,
+    "stop_atr": 0.5
+   },
+   "is": -0.377205,
+   "oos": null,
+   "trades": 2543
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "target",
+    "or_minutes": 60,
+    "stop_atr": 0.5
+   },
+   "is": -0.377205,
+   "oos": null,
+   "trades": 2543
+  },
+  {
+   "params": {
+    "entry": "open",
+    "exit": "trail",
+    "or_minutes": 60,
+    "stop_atr": 0.5
+   },
+   "is": -0.307347,
+   "oos": null,
+   "trades": 2543
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 60,
+    "stop_atr": null
+   },
+   "is": 0.114953,
+   "oos": null,
+   "trades": 2029
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 60,
+    "stop_atr": null
+   },
+   "is": 0.114953,
+   "oos": null,
+   "trades": 2029
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 60,
+    "stop_atr": null
+   },
+   "is": 0.124241,
+   "oos": null,
+   "trades": 2029
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 60,
+    "stop_atr": 0.05
+   },
+   "is": -1.82699,
+   "oos": null,
+   "trades": 2029
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 60,
+    "stop_atr": 0.05
+   },
+   "is": -2.53396,
+   "oos": null,
+   "trades": 2029
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 60,
+    "stop_atr": 0.05
+   },
+   "is": -1.8199,
+   "oos": null,
+   "trades": 2029
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 60,
+    "stop_atr": 0.1
+   },
+   "is": -0.254216,
+   "oos": null,
+   "trades": 2029
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 60,
+    "stop_atr": 0.1
+   },
+   "is": -0.249054,
+   "oos": null,
+   "trades": 2029
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 60,
+    "stop_atr": 0.1
+   },
+   "is": -0.253407,
+   "oos": null,
+   "trades": 2029
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 60,
+    "stop_atr": 0.25
+   },
+   "is": 0.107943,
+   "oos": null,
+   "trades": 2029
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 60,
+    "stop_atr": 0.25
+   },
+   "is": 0.107943,
+   "oos": null,
+   "trades": 2029
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 60,
+    "stop_atr": 0.25
+   },
+   "is": 0.140478,
+   "oos": null,
+   "trades": 2029
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "eod",
+    "or_minutes": 60,
+    "stop_atr": 0.5
+   },
+   "is": 0.173641,
+   "oos": null,
+   "trades": 2029
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "target",
+    "or_minutes": 60,
+    "stop_atr": 0.5
+   },
+   "is": 0.173641,
+   "oos": null,
+   "trades": 2029
+  },
+  {
+   "params": {
+    "entry": "break",
+    "exit": "trail",
+    "or_minutes": 60,
+    "stop_atr": 0.5
+   },
+   "is": 0.134712,
+   "oos": null,
+   "trades": 2029
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 60,
+    "stop_atr": null
+   },
+   "is": 0.212449,
+   "oos": null,
+   "trades": 2499
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 60,
+    "stop_atr": null
+   },
+   "is": 0.212449,
+   "oos": null,
+   "trades": 2499
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 60,
+    "stop_atr": null
+   },
+   "is": 0.341777,
+   "oos": null,
+   "trades": 2499
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 60,
+    "stop_atr": 0.05
+   },
+   "is": -2.263,
+   "oos": null,
+   "trades": 2500
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 60,
+    "stop_atr": 0.05
+   },
+   "is": -2.69811,
+   "oos": null,
+   "trades": 2500
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 60,
+    "stop_atr": 0.05
+   },
+   "is": -2.09232,
+   "oos": null,
+   "trades": 2500
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 60,
+    "stop_atr": 0.1
+   },
+   "is": -0.312006,
+   "oos": null,
+   "trades": 2500
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 60,
+    "stop_atr": 0.1
+   },
+   "is": -0.243917,
+   "oos": null,
+   "trades": 2500
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 60,
+    "stop_atr": 0.1
+   },
+   "is": -0.225021,
+   "oos": null,
+   "trades": 2500
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 60,
+    "stop_atr": 0.25
+   },
+   "is": 0.233627,
+   "oos": null,
+   "trades": 2500
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 60,
+    "stop_atr": 0.25
+   },
+   "is": 0.233627,
+   "oos": null,
+   "trades": 2500
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 60,
+    "stop_atr": 0.25
+   },
+   "is": 0.338464,
+   "oos": null,
+   "trades": 2500
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "eod",
+    "or_minutes": 60,
+    "stop_atr": 0.5
+   },
+   "is": 0.195659,
+   "oos": null,
+   "trades": 2500
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "target",
+    "or_minutes": 60,
+    "stop_atr": 0.5
+   },
+   "is": 0.195659,
+   "oos": null,
+   "trades": 2500
+  },
+  {
+   "params": {
+    "entry": "either",
+    "exit": "trail",
+    "or_minutes": 60,
+    "stop_atr": 0.5
+   },
+   "is": 0.259497,
+   "oos": null,
+   "trades": 2500
+  }
+ ],
+ "chosen": {
+  "or_minutes": 60,
+  "entry": "either",
+  "stop_atr": 0.5,
+  "exit": "trail"
+ },
+ "n_trials_total": 184
+}

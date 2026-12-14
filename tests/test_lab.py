@@ -136,3 +136,84 @@ def test_write_lab_json_without_anything(tmp_path):
     payload = lab.write_lab_json(tmp_path / "out", tmp_path / "nothing", tmp_path / "no.csv")
     assert payload["strategies"] == []
     assert json.loads((tmp_path / "out" / "lab.json").read_text())["strategies"] == []
+
+
+# ----------------------------------------------------------- run selection and schema 2
+def _returns_csv(folder, n=400, seed=0):
+    import numpy as np
+    import pandas as pd
+
+    idx = pd.bdate_range("2019-01-01", periods=n)
+    r = np.random.default_rng(seed).normal(0.0003, 0.01, n)
+    pd.DataFrame({"date": idx.strftime("%Y-%m-%d"), "ret": r, "oos": 1}).to_csv(
+        folder / "returns.csv", index=False
+    )
+
+
+def test_latest_run_date_wins_across_run_folders_and_older_runs_are_listed(tmp_path):
+    _write(tmp_path, "local-2026-12", "a", _summary("a", run_date="2026-12-13", point=0.1))
+    _write(tmp_path, "local-2026-12-14", "a", _summary("a", run_date="2026-12-14", point=0.4))
+    # a folder name that sorts last but carries an older run_date must not win
+    _write(tmp_path, "zz-old", "a", _summary("a", run_date="2026-12-01", point=-0.2))
+    _write(tmp_path, "local-2026-12", "b", _summary("b"))
+    best = {s["id"]: s for s in lab.load_summaries(tmp_path)}
+    assert best["a"]["point"] == 0.4 and best["b"]["point"] == 0.35
+    index, sheets = lab.build_all(tmp_path, tmp_path / "none.csv")
+    row = next(r for r in index["strategies"] if r["id"] == "a")
+    assert row["point"] == 0.4 and row["run"] == "local-2026-12-14" and row["n_runs"] == 3
+    assert [r["run_date"] for r in row["runs"]] == ["2026-12-01", "2026-12-13", "2026-12-14"]
+    assert [r["is_latest"] for r in row["runs"]] == [False, False, True]
+    assert set(row["runs"][0]) == {"run", "run_date", "point", "lo", "hi", "verdict", "is_latest"}
+    assert sheets == {} and row["has_tearsheet"] is False and row["oos_cagr"] is None
+
+
+def test_build_all_writes_index_and_tearsheets(tmp_path):
+    import numpy as np
+    import pandas as pd
+
+    snaps = tmp_path / "snaps"
+    d = _write(snaps, "run1", "a", _summary("a", period=["2019-03-01", "2020-06-30"]))
+    _returns_csv(d)
+    _write(snaps, "run1", "b", _summary("b"))  # no returns.csv: summary-only row
+    log = tmp_path / "log.csv"
+    assert len(lab.record(snaps, log)) == 2
+    idx = pd.bdate_range("1999-01-01", "2021-12-31")
+    bench = pd.Series(np.random.default_rng(1).normal(0.0003, 0.01, len(idx)), index=idx)
+    bench = bench.iloc[1:]
+    out = tmp_path / "out"
+    payload = lab.write_lab_json(
+        out,
+        snaps,
+        log,
+        benchmarks={"series": {"SPY": bench}, "source": "synthetic", "synthetic": True},
+    )
+    index = json.loads((out / "lab.json").read_text())
+    assert {r["id"] for r in index["strategies"]} == {"a", "b"}
+    assert sorted(p.stem for p in (out / "lab").glob("*.json")) == ["a"]
+    a = next(r for r in index["strategies"] if r["id"] == "a")
+    assert a["has_tearsheet"] and len(a["spark_oos_growth"]) == 52 and a["oos_days"] > 100
+    assert (
+        a["benchmark_id"] == "SPY"
+        and a["benchmark_is_default"]
+        and a["oos_excess_cagr"] is not None
+    )
+    assert a["last_change"]["note"] == "first result" and a["stage"] == "research"
+    assert index["benchmark_synthetic"] is True and index["total_trials"] == 82
+    assert index["correlation"]["ids"] == ["a"] and len(index["log"]) == 2
+    assert index["stage_counts"]["research"] == 2 and index["verdict_counts"]["inconclusive"] == 2
+    sheet = json.loads((out / "lab" / "a.json").read_text())
+    assert sheet["benchmark"]["synthetic"] is True and sheet["runs"][0]["is_latest"]
+    assert payload["_sizes"]["lab/a.json"] == (out / "lab" / "a.json").stat().st_size
+    # a tearsheet of a strategy that disappeared is removed
+    for f in (snaps / "run1" / "a").iterdir():
+        f.unlink()
+    (snaps / "run1" / "a").rmdir()
+    lab.write_lab_json(out, snaps, log)
+    assert list((out / "lab").glob("*.json")) == []
+
+
+def test_bad_returns_do_not_break_the_build(tmp_path):
+    d = _write(tmp_path, "run1", "a", _summary("a"))
+    (d / "returns.csv").write_text("date,ret\nnot,a-date\n")
+    index, sheets = lab.build_all(tmp_path, tmp_path / "none.csv")
+    assert sheets == {} and index["strategies"][0]["tearsheet_error"]

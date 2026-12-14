@@ -126,5 +126,7 @@
   "IWM starts 2000-05-26; its slot is cash before then.",
   "15:50 test: SIP 1-minute trade prints (not quotes); the 15:59 bar's close stands in for the closing auction; dividend adjustment from the daily close / close_raw ratio."
  ],
- "series_columns": "daily net returns (no cash) at 1x/2x cost and gross exposure held"
+ "series_columns": "daily net returns (no cash) at 1x/2x cost and gross exposure held",
+ "returns_source": "series.csv: A1_net_1x, A1_net_2x, A1_exposure (pre-specified rule IBS < 0.2; idle cash earns nothing; rows before 2008 are outside the evaluation window)",
+ "normalised": "contract files written by scripts/normalize_snapshots.py from the files next to them; originals are kept"
 }

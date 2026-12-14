@@ -1,0 +1,141 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2012-01-01",
+  "2026-12-11"
+ ],
+ "axes": {
+  "variant": [
+   "b1",
+   "b2",
+   "b3",
+   "b4"
+  ],
+  "gap_screen": [
+   false,
+   true
+  ],
+  "skip": [
+   0,
+   1
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "variant": "b1",
+    "gap_screen": true,
+    "skip": 0
+   },
+   "is": -0.337251,
+   "oos": null,
+   "cagr": -0.0192803,
+   "max_dd": -0.346033
+  },
+  {
+   "params": {
+    "variant": "b2",
+    "gap_screen": true,
+    "skip": 0
+   },
+   "is": -0.0330426,
+   "oos": null,
+   "cagr": -0.00620188,
+   "max_dd": -0.438924
+  },
+  {
+   "params": {
+    "variant": "b3",
+    "gap_screen": true,
+    "skip": 0
+   },
+   "is": -0.297724,
+   "oos": null,
+   "cagr": -0.0130579,
+   "max_dd": -0.260847
+  },
+  {
+   "params": {
+    "variant": "b4",
+    "gap_screen": true,
+    "skip": 0
+   },
+   "is": 0.099898,
+   "oos": null,
+   "cagr": 0.00497399,
+   "max_dd": -0.323281
+  },
+  {
+   "params": {
+    "variant": "b1",
+    "gap_screen": false,
+    "skip": 0
+   },
+   "is": -0.449497,
+   "oos": null,
+   "cagr": -0.0225146,
+   "max_dd": -0.34645
+  },
+  {
+   "params": {
+    "variant": "b2",
+    "gap_screen": false,
+    "skip": 0
+   },
+   "is": -0.0902915,
+   "oos": null,
+   "cagr": -0.00884438,
+   "max_dd": -0.407477
+  },
+  {
+   "params": {
+    "variant": "b3",
+    "gap_screen": false,
+    "skip": 0
+   },
+   "is": -0.343879,
+   "oos": null,
+   "cagr": -0.0138058,
+   "max_dd": -0.24396
+  },
+  {
+   "params": {
+    "variant": "b4",
+    "gap_screen": false,
+    "skip": 0
+   },
+   "is": 0.0594703,
+   "oos": null,
+   "cagr": 0.00144347,
+   "max_dd": -0.329358
+  },
+  {
+   "params": {
+    "variant": "b1",
+    "gap_screen": true,
+    "skip": 1
+   },
+   "is": -0.332216,
+   "oos": null,
+   "cagr": -0.0175507,
+   "max_dd": -0.285957
+  },
+  {
+   "params": {
+    "variant": "b4",
+    "gap_screen": true,
+    "skip": 1
+   },
+   "is": -0.0997258,
+   "oos": null,
+   "cagr": -0.0124861,
+   "max_dd": -0.348242
+  }
+ ],
+ "chosen": {
+  "variant": "b1",
+  "gap_screen": true,
+  "skip": 0
+ },
+ "n_trials_total": 10
+}

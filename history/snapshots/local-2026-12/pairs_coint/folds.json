@@ -1,0 +1,439 @@
+[
+ {
+  "train": [
+   "2001-01-02",
+   "2003-12-23"
+  ],
+  "test": [
+   "2004-01-02",
+   "2004-12-31"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 20,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.409278746335038,
+  "test_metric": 0.041395662377101156,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2004-12-23"
+  ],
+  "test": [
+   "2005-01-03",
+   "2005-12-30"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 20,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.3381706965579755,
+  "test_metric": 0.6869000877913838,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2005-12-22"
+  ],
+  "test": [
+   "2006-01-03",
+   "2006-12-29"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 20,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.343905643280318,
+  "test_metric": 0.3352223344093578,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2006-12-21"
+  ],
+  "test": [
+   "2007-01-03",
+   "2007-12-31"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 20,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.3393216997863061,
+  "test_metric": 0.10134154371271564,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2007-12-21"
+  ],
+  "test": [
+   "2008-01-02",
+   "2008-12-31"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 10,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.34446970230500457,
+  "test_metric": 1.3475090858885954,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2008-12-23"
+  ],
+  "test": [
+   "2009-01-02",
+   "2009-12-31"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 20,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.5646050087888518,
+  "test_metric": 0.3211575394085279,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2009-12-23"
+  ],
+  "test": [
+   "2010-01-04",
+   "2010-12-31"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.6687650697168469,
+  "test_metric": 0.4510443386870623,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2010-12-23"
+  ],
+  "test": [
+   "2011-01-03",
+   "2011-12-30"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.6535858425202475,
+  "test_metric": 0.8390991150469731,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2011-12-22"
+  ],
+  "test": [
+   "2012-01-03",
+   "2012-12-31"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.6520668410860827,
+  "test_metric": -0.34365553716250474,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2012-12-21"
+  ],
+  "test": [
+   "2013-01-02",
+   "2013-12-31"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.6110889632452473,
+  "test_metric": -0.5018173496937539,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2013-12-23"
+  ],
+  "test": [
+   "2014-01-02",
+   "2014-12-31"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.5618283801467975,
+  "test_metric": 0.6835253864129018,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2014-12-23"
+  ],
+  "test": [
+   "2015-01-02",
+   "2015-12-31"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.5530062895954234,
+  "test_metric": 0.903908217643036,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2015-12-23"
+  ],
+  "test": [
+   "2016-01-04",
+   "2016-12-30"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.5460950511570806,
+  "test_metric": -0.884971200157648,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2016-12-22"
+  ],
+  "test": [
+   "2017-01-03",
+   "2017-12-29"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.5030108151689129,
+  "test_metric": 0.07254663733559655,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2017-12-21"
+  ],
+  "test": [
+   "2018-01-02",
+   "2018-12-31"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.4870929995680192,
+  "test_metric": 0.09646312324598508,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2018-12-21"
+  ],
+  "test": [
+   "2019-01-02",
+   "2019-12-31"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.4607876931851293,
+  "test_metric": -0.41840121532009156,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2019-12-23"
+  ],
+  "test": [
+   "2020-01-02",
+   "2020-12-31"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.4330561085251423,
+  "test_metric": 0.2815507536561848,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2020-12-23"
+  ],
+  "test": [
+   "2021-01-04",
+   "2021-12-31"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.5
+  },
+  "train_metric": 0.40238183861528715,
+  "test_metric": 2.227985890649986,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2021-12-23"
+  ],
+  "test": [
+   "2022-01-03",
+   "2022-12-30"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.0
+  },
+  "train_metric": 0.5330218142952989,
+  "test_metric": -0.12444107616289321,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2022-12-22"
+  ],
+  "test": [
+   "2023-01-03",
+   "2023-12-29"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.0
+  },
+  "train_metric": 0.5158623307599671,
+  "test_metric": -0.9221556385253777,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2023-12-21"
+  ],
+  "test": [
+   "2024-01-02",
+   "2024-12-31"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.0
+  },
+  "train_metric": 0.48945813867572086,
+  "test_metric": 0.23089779625936724,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2024-12-23"
+  ],
+  "test": [
+   "2025-01-02",
+   "2025-12-31"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.0
+  },
+  "train_metric": 0.4827584132707008,
+  "test_metric": 0.3693550095910634,
+  "metric": "sharpe"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2025-12-23"
+  ],
+  "test": [
+   "2026-01-02",
+   "2026-12-11"
+  ],
+  "params": {
+   "entry_z": 2.5,
+   "max_pairs": 40,
+   "fdr_alpha": 0.1,
+   "exit_z": 0.0
+  },
+  "train_metric": 0.47674826553832556,
+  "test_metric": -0.5188215641375032,
+  "metric": "sharpe"
+ }
+]

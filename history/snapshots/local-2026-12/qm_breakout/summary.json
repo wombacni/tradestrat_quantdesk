@@ -22,5 +22,7 @@
   "No delisted stocks in the data: results for buying are an upper bound",
   "Daily bars only: his intraday opening-range entries are approximated",
   "Held-out years 2024-2026 were read once and are reported in the strategy notes"
- ]
+ ],
+ "stage": "research",
+ "universe": "US common stocks in the local store, filtered point-in-time by price, dollar volume and average daily range"
 }

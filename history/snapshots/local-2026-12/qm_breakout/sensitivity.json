@@ -1,0 +1,223 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2001-01-01",
+  "2023-12-31"
+ ],
+ "axes": {
+  "base_depth_adr": [
+   2.0,
+   3.0,
+   4.0,
+   5.0
+  ],
+  "base_min": [
+   5,
+   10
+  ],
+  "trail_ma": [
+   10,
+   20
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "base_depth_adr": 2.0,
+    "base_min": 5,
+    "trail_ma": 10
+   },
+   "is": -0.576748,
+   "oos": null,
+   "cagr": -0.0130572,
+   "max_dd": -0.265473,
+   "trades": 221
+  },
+  {
+   "params": {
+    "base_depth_adr": 2.0,
+    "base_min": 5,
+    "trail_ma": 20
+   },
+   "is": -0.562226,
+   "oos": null,
+   "cagr": -0.0136081,
+   "max_dd": -0.274829,
+   "trades": 221
+  },
+  {
+   "params": {
+    "base_depth_adr": 3.0,
+    "base_min": 5,
+    "trail_ma": 10
+   },
+   "is": -0.701044,
+   "oos": null,
+   "cagr": -0.0253699,
+   "max_dd": -0.445626,
+   "trades": 478
+  },
+  {
+   "params": {
+    "base_depth_adr": 3.0,
+    "base_min": 5,
+    "trail_ma": 20
+   },
+   "is": -0.694449,
+   "oos": null,
+   "cagr": -0.0274091,
+   "max_dd": -0.47165,
+   "trades": 478
+  },
+  {
+   "params": {
+    "base_depth_adr": 4.0,
+    "base_min": 5,
+    "trail_ma": 10
+   },
+   "is": -0.744867,
+   "oos": null,
+   "cagr": -0.0312097,
+   "max_dd": -0.516463,
+   "trades": 603
+  },
+  {
+   "params": {
+    "base_depth_adr": 4.0,
+    "base_min": 5,
+    "trail_ma": 20
+   },
+   "is": -0.727776,
+   "oos": null,
+   "cagr": -0.0335574,
+   "max_dd": -0.542658,
+   "trades": 601
+  },
+  {
+   "params": {
+    "base_depth_adr": 5.0,
+    "base_min": 5,
+    "trail_ma": 10
+   },
+   "is": -0.689945,
+   "oos": null,
+   "cagr": -0.0308287,
+   "max_dd": -0.514259,
+   "trades": 659
+  },
+  {
+   "params": {
+    "base_depth_adr": 5.0,
+    "base_min": 5,
+    "trail_ma": 20
+   },
+   "is": -0.693676,
+   "oos": null,
+   "cagr": -0.0338895,
+   "max_dd": -0.548277,
+   "trades": 657
+  },
+  {
+   "params": {
+    "base_depth_adr": 2.0,
+    "base_min": 10,
+    "trail_ma": 10
+   },
+   "is": -0.0708048,
+   "oos": null,
+   "cagr": -0.000406712,
+   "max_dd": -0.0248046,
+   "trades": 18
+  },
+  {
+   "params": {
+    "base_depth_adr": 2.0,
+    "base_min": 10,
+    "trail_ma": 20
+   },
+   "is": -0.166237,
+   "oos": null,
+   "cagr": -0.000975485,
+   "max_dd": -0.0334485,
+   "trades": 18
+  },
+  {
+   "params": {
+    "base_depth_adr": 3.0,
+    "base_min": 10,
+    "trail_ma": 10
+   },
+   "is": -0.112551,
+   "oos": null,
+   "cagr": -0.00189764,
+   "max_dd": -0.0542845,
+   "trades": 95
+  },
+  {
+   "params": {
+    "base_depth_adr": 3.0,
+    "base_min": 10,
+    "trail_ma": 20
+   },
+   "is": -0.111821,
+   "oos": null,
+   "cagr": -0.002119,
+   "max_dd": -0.0597515,
+   "trades": 95
+  },
+  {
+   "params": {
+    "base_depth_adr": 4.0,
+    "base_min": 10,
+    "trail_ma": 10
+   },
+   "is": -0.192729,
+   "oos": null,
+   "cagr": -0.00449809,
+   "max_dd": -0.111702,
+   "trades": 179
+  },
+  {
+   "params": {
+    "base_depth_adr": 4.0,
+    "base_min": 10,
+    "trail_ma": 20
+   },
+   "is": -0.183493,
+   "oos": null,
+   "cagr": -0.00492791,
+   "max_dd": -0.128786,
+   "trades": 179
+  },
+  {
+   "params": {
+    "base_depth_adr": 5.0,
+    "base_min": 10,
+    "trail_ma": 10
+   },
+   "is": -0.218564,
+   "oos": null,
+   "cagr": -0.00588868,
+   "max_dd": -0.146249,
+   "trades": 231
+  },
+  {
+   "params": {
+    "base_depth_adr": 5.0,
+    "base_min": 10,
+    "trail_ma": 20
+   },
+   "is": -0.228457,
+   "oos": null,
+   "cagr": -0.00688966,
+   "max_dd": -0.173552,
+   "trades": 231
+  }
+ ],
+ "chosen": {
+  "base_min": 10,
+  "base_depth_adr": 3.0,
+  "trail_ma": 10
+ },
+ "n_trials_total": 113
+}

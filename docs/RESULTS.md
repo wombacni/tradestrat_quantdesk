@@ -1,0 +1,149 @@
+# Research results: file contract and research protocol
+
+Every research run writes its results into the repo so the dashboard can show them, and so the
+development of each strategy stays visible over time. Results only: never prices, price-derived
+series of a single instrument, or anything else from which market data could be rebuilt
+(the repo is public). Raw data stays in `data/store/` (git-ignored).
+
+## Folder layout
+
+```
+history/snapshots/<run>/<strategy_id>/
+```
+
+- `<run>` is `local-YYYY-MM-DD` (the date the run was made, e.g. `local-2026-12-14`). Older runs
+  stay untouched; a new run of the same strategy goes into a new run folder. The dashboard shows,
+  per `strategy_id`, the summary with the latest `run_date`; older runs feed the history.
+- `strategy_id`: lower-case `snake_case`, unique across the project, stable once published.
+
+## Files
+
+| File | Required | Content |
+|---|---|---|
+| `summary.json` | yes | Headline result, the existing contract in docs/DASHBOARD.md, plus the optional fields below. |
+| `returns.csv` | yes | Daily net returns of the evaluated strategy. |
+| `meta.json` | yes | Source, dates, universe, costs, run date, command to reproduce, known biases. |
+| `trades.csv` | if the strategy has discrete trades | One row per round trip. |
+| `sensitivity.json` | if parameters were searched | The parameter grid and its results. |
+| `folds.json` | if walk-forward was used | One entry per fold. |
+| `costs.json` | recommended | The headline metric at several cost levels. |
+
+### `summary.json`: optional fields added to the existing contract
+
+- `universe`: plain-language universe, e.g. "Nasdaq-100 members as of each date".
+- `benchmark`: the benchmark the strategy must beat: `SPY`, `QQQ`, `RSP`, an equal-weight universe
+  id such as `ew:ndx100`, or null. `benchmarks`: optional list of further comparisons.
+- `stage`: `idea`, `research`, `candidate`, `paper`, `live` or `retired`.
+- `family`: research family, e.g. `momentum_rotation`, `momentum_swing`, `mean_reversion`.
+- `parent`: id of the strategy this one improves on, if any.
+- `holdout`: `{ "period": [start, end], "point": ..., "lo": ..., "hi": ..., "read_count": 1 }`.
+
+### `returns.csv`
+
+Columns, in this order; the first two are required:
+
+| Column | Meaning |
+|---|---|
+| `date` | Trading day, `YYYY-MM-DD`. |
+| `ret` | Daily net return after costs, decimal (0.0123 = +1.23%). The path the headline is computed on. |
+| `oos` | 1 if that day is out of sample (walk-forward test window or untouched holdout), else 0. |
+| `holdout` | 1 if that day belongs to the untouched holdout period, else 0. |
+| `exposure` | Gross exposure that day (sum of absolute weights, 1.0 = fully invested). |
+| `ret_2x` | Same path at double trading costs. |
+| `ret_gross` | Same path before costs. |
+| `n_pos` | Number of open positions. |
+| `bench_ew` | Daily return of the equal-weight holding of the same point-in-time universe (a basket, so it reveals no single price). |
+
+Single-instrument benchmarks (SPY, QQQ) are not stored here: the dashboard build fetches them.
+
+Which rows, and the flags (the dashboard's tearsheet depends on these rules):
+
+- **Walk-forward strategies:** the file starts at the first out-of-sample day (`oos` = 1 on every
+  row); the training years before it are not part of `ret`. **Pre-specified rules** (no parameter
+  selection): the file may start earlier (warm-up, development years) with `oos` = 0 up to the start
+  of the evaluation window.
+- `holdout` = 1 from the first day of the untouched holdout; those days are also `oos` = 1.
+- **Headline rule.** The headline (`point`, `lo`, `hi`) is computed on the days with `oos` = 1 and
+  `holdout` = 0 (the walk-forward development path); the holdout is reported separately. Where no
+  day has `holdout` = 1, it is the days with `oos` = 1; where no day has `oos` = 1, all days. The
+  tearsheet's out-of-sample block uses exactly this rule (not `period`, which is for display), and
+  its Sharpe must reproduce `point` (for `information_ratio`: the Sharpe of `ret` minus the
+  benchmark). Do not flag years as holdout if the headline includes them.
+- `exposure`, `n_pos`, `ret_2x` and `ret_gross` must describe the same path as `ret`. Leave a
+  column out rather than fill it from a different parameter set. Without `exposure`, time in market
+  is estimated from the days with a non-zero return.
+- Do not drop flat days: a day without a position is a row with `ret` = 0 (NaN is rejected).
+
+Idle cash: state in `meta.json` whether idle cash earns nothing, the T-bill rate, or sits in the
+benchmark. Do not add the benchmark's return into `ret` unless the strategy really holds it.
+
+### `meta.json`: keys the dashboard shows
+
+Free-form, but these keys are displayed when present: `command` (how to reproduce), `known_biases`
+(list of strings), `data_source`, `returns_source` (which series `ret` is), `trades_scope`, `cash`,
+`git_sha`, `run_date`.
+
+### `trades.csv`
+
+`id, symbol, side, entry_date, exit_date, days, ret, r_multiple, exit_reason, setup`. `ret` is the
+trade's net return on its own capital; `r_multiple` its result in units of initial risk (empty if
+the strategy has no stop). No entry or exit prices.
+`entry_date` and `exit_date` are required, and at least one of `ret` and `r_multiple` must be filled
+(when `ret` is empty the tearsheet computes win rate and payoff in R). `side` is `long` or `short`.
+If the log belongs to a different parameter set than the `ret` path (for example the full-sample
+choice, while `ret` is the walk-forward path), say so in `meta.json` as `trades_scope`.
+
+### `sensitivity.json`
+
+```json
+{ "metric": "sharpe", "period": ["2004-01-01", "2021-12-31"],
+  "axes": { "lookback": [63, 126, 252], "top_n": [10, 20, 30] },
+  "rows": [ { "params": {"lookback": 126, "top_n": 10}, "is": 0.81, "oos": 0.55,
+              "cagr": 0.14, "max_dd": -0.31, "trades": 412 } ],
+  "chosen": { "lookback": 126, "top_n": 20 }, "n_trials_total": 48 }
+```
+
+`is` is the in-sample value of `metric`, `oos` the out-of-sample value where one exists, else null.
+At most a few hundred rows.
+
+### `folds.json`
+
+`[ { "train": [start, end], "test": [start, end], "params": {...}, "train_metric": 0.9,
+"test_metric": 0.4 } ]`.
+
+`train` is the training window actually used (after the embargo), `test` the out-of-sample window;
+both are required. `metric` (optional) names what `train_metric` and `test_metric` measure, normally
+`sharpe`.
+
+### `costs.json`
+
+`[ { "bps_per_side": 0, "sharpe": 0.9, "cagr": 0.15 }, { "bps_per_side": 5, ... } ]`, covering at
+least 0, the base cost, double and a level where the result turns negative if there is one.
+
+Where costs are not in basis points (per-share fees, several cost terms) use `cost_mult` (1 = the
+base cost, 2 = double) instead of `bps_per_side`; each entry needs one of the two. `sharpe` and `cagr`
+are measured on the headline period. The tearsheet derives the break-even cost (where the Sharpe or
+CAGR crosses zero) by linear interpolation, or extrapolation from the last two levels.
+
+## Research protocol (applies to every new result)
+
+1. Point-in-time universes only. A stock may be traded on a date only if it was a member of the
+   universe on that date. Today's index members are never used for the past.
+2. Decide on the close of day t, trade no earlier than the close of t (weights strategies) or the
+   open of t+1 (event strategies with stop orders). Look-ahead tests for every new module.
+3. Development period and untouched holdout: develop on data up to 2021-12-31; the holdout
+   2022-01-01 to the last date is read once, after the design is frozen, and reported as such.
+4. Parameters are chosen by walk-forward (expanding window, 1-year test folds, plateau selection
+   from `quantdesk/validation.py`) on the development period. The in-sample optimum is also
+   reported, so the gap between in-sample and out-of-sample is visible.
+5. Every variant looked at counts as a trial; the deflated Sharpe uses the total.
+6. Costs: 5 bp per side on equities and ETFs as the base, plus stop-order slippage where stops are
+   used; every headline also at double cost.
+7. Benchmarks: the strategy must be compared with the benchmark of its universe (SPY for S&P 500
+   and broad US, QQQ for Nasdaq-100) AND with an equal-weight holding of the same universe, so that
+   gains from the choice of universe are not mistaken for skill.
+8. Survivorship: the store has no delisted stocks. Report results for 2010 onward separately; treat
+   earlier stock-level results as indicative.
+9. Verdicts (`summary.json` `verdict`): `pass` only if the out-of-sample metric's 95% bootstrap
+   interval is above zero (for a benchmark-relative metric: above the benchmark), it survives
+   double cost, and the deflated Sharpe is at least 0.95.

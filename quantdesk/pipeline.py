@@ -22,7 +22,15 @@ import yaml
 from . import lab, metrics, research, world
 from . import market as mkt
 from .backtest import run_backtest
-from .data import load_intraday, load_intraday_store, load_ohlcv, load_panel, load_prices
+from .data import (
+    CACHE_DIR,
+    load_intraday,
+    load_intraday_store,
+    load_ohlcv,
+    load_panel,
+    load_prices,
+    synthetic_prices,
+)
 from .store import manifest_summary
 from .strategies import REGISTRY
 
@@ -319,6 +327,63 @@ def build_market_data(config_path: str, out_dir: str, source: str) -> dict:
     return payload
 
 
+# ------------------------------------------------------------------ lab benchmarks
+LAB_BENCH_TICKERS = ("SPY", "QQQ")
+LAB_BENCH_START = "1999-01-01"      # the research results start in 2000; the live build only 2012
+
+
+def _lab_bench_yahoo(cache_file: Path) -> pd.DataFrame:
+    """SPY and QQQ total-return closes from 1999 on: one small yfinance call, cached in
+    ``data/cache``; a fresh enough cache (last date within 4 days) needs no call."""
+    import yfinance as yf
+
+    cached = pd.read_csv(cache_file, index_col=0, parse_dates=True) if cache_file.exists() \
+        else pd.DataFrame()
+    if len(cached) and cached.index[-1] >= pd.Timestamp.today().normalize() - pd.Timedelta(days=4):
+        return cached
+    try:
+        raw = yf.download(list(LAB_BENCH_TICKERS), start=LAB_BENCH_START, auto_adjust=True,
+                          progress=False, group_by="column", threads=True)
+        close = raw["Close"] if raw is not None and not raw.empty else pd.DataFrame()
+        close.index = pd.to_datetime(close.index).tz_localize(None)
+        close = close.dropna(how="all", axis=1)
+    except Exception as exc:
+        log.warning("benchmark download failed: %s", exc)
+        return cached
+    if close.empty:
+        return cached
+    merged = close.combine_first(cached) if len(cached) else close
+    merged = merged.sort_index()
+    cache_file.parent.mkdir(parents=True, exist_ok=True)
+    merged.to_csv(cache_file)
+    return merged
+
+
+def load_lab_benchmarks(source: str) -> dict:
+    """Daily total-return series of SPY and QQQ for the research tearsheets, from 1999 on.
+
+    Returns ``{"series": {"SPY": returns, ...}, "source": source, "synthetic": bool}``. These are
+    fetched at build time and never committed. An unavailable source gives an empty ``series``
+    (the tearsheets then say why their relative block is null).
+    """
+    try:
+        if source == "synthetic":
+            close = synthetic_prices(LAB_BENCH_TICKERS, LAB_BENCH_START)
+        elif source == "local":
+            from . import store
+
+            close = store.read_daily(list(LAB_BENCH_TICKERS), start=LAB_BENCH_START,
+                                     fields=("close",))["close"]
+        else:
+            close = _lab_bench_yahoo(CACHE_DIR / "lab_benchmarks.csv")
+    except Exception as exc:
+        log.warning("lab benchmarks unavailable: %s", exc)
+        close = pd.DataFrame()
+    series = {t: close[t].dropna().pct_change(fill_method=None).dropna()
+              for t in LAB_BENCH_TICKERS if t in close.columns and close[t].notna().sum() > 250}
+    return {"series": series, "source": source, "synthetic": source == "synthetic"}
+
+
 # ------------------------------------------------------------------------ history
 HISTORY_COLS = ["date", "strategy_id", "config_hash", "git_sha",
                 "total_return", "cagr", "sharpe", "max_drawdown", "ytd"]
@@ -364,8 +429,11 @@ def main():
     if args.source == "synthetic" and args.record_history:
         ap.error("refusing to record history from synthetic data")
     try:  # committed research results only (history/): works for every source and on Pages
-        n_lab = len(lab.write_lab_json(args.out)["strategies"])
-        log.info("research results: %d strategies", n_lab)
+        t0 = datetime.now(UTC)
+        n_lab = len(lab.write_lab_json(args.out, benchmarks=load_lab_benchmarks(args.source))
+                    ["strategies"])
+        log.info("research results: %d strategies in %.0fs", n_lab,
+                 (datetime.now(UTC) - t0).total_seconds())
     except Exception as exc:
         log.error("lab.json failed: %s", exc)
     if not args.skip_market:

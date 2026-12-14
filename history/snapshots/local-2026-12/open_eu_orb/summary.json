@@ -1,26 +1,28 @@
 {
-  "id": "open_eu_orb",
-  "name": "Opening · DAX range breakout",
-  "family": "Opening range",
-  "metric": "sharpe",
-  "benchmark": null,
-  "point": 0.509944030426219,
-  "lo": -0.1016743274398528,
-  "hi": 1.1443633771460258,
-  "double_cost": -0.15800493435169485,
-  "deflated_sharpe": 3.7225869586285987e-07,
-  "n_trials": 184,
-  "period": [
-    "2016-10-04",
-    "2023-12-29"
-  ],
-  "source": "Local store, Dukascopy DAX CFD 1-minute quotes",
-  "run_date": "2026-12-13",
-  "verdict": "inconclusive",
-  "verdict_text": "Positive at normal cost (Sharpe 0.51) but the range −0.10 to 1.14 includes zero, and it turns negative (−0.16) when trading costs are doubled.",
-  "caveats": [
-    "Years since 2024, read once: Sharpe 0.60 (range −0.59 to 1.62).",
-    "Prices are a broker CFD quote on the DAX, not the Xetra index or the future.",
-    "Sized as one unlevered position; no market impact."
-  ]
+ "id": "open_eu_orb",
+ "name": "Opening · DAX range breakout",
+ "family": "Opening range",
+ "metric": "sharpe",
+ "benchmark": null,
+ "point": 0.509944030426219,
+ "lo": -0.1016743274398528,
+ "hi": 1.1443633771460258,
+ "double_cost": -0.15800493435169485,
+ "deflated_sharpe": 3.7225869586285987e-07,
+ "n_trials": 184,
+ "period": [
+  "2016-10-04",
+  "2023-12-29"
+ ],
+ "source": "Local store, Dukascopy DAX CFD 1-minute quotes",
+ "run_date": "2026-12-13",
+ "verdict": "inconclusive",
+ "verdict_text": "Positive at normal cost (Sharpe 0.51) but the range −0.10 to 1.14 includes zero, and it turns negative (−0.16) when trading costs are doubled.",
+ "caveats": [
+  "Years since 2024, read once: Sharpe 0.60 (range −0.59 to 1.62).",
+  "Prices are a broker CFD quote on the DAX, not the Xetra index or the future.",
+  "Sized as one unlevered position; no market impact."
+ ],
+ "stage": "research",
+ "universe": "DAX index CFD (^GDAXI), 1-minute quotes, one unlevered position"
 }
