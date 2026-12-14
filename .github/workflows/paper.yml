@@ -1,0 +1,64 @@
+name: Paper trading (market-on-close orders)
+
+# Sends the paper book's orders to the Alpaca PAPER account shortly before the close
+# (docs/DASHBOARD.md "Paper book", quantdesk/paper.py). Two crons because GitHub schedules in
+# UTC: 19:38 UTC is 15:38 ET in summer (EDT), 20:38 UTC is 15:38 ET in winter (EST). The other
+# one fires outside US market hours or too early/late; `trade` asks Alpaca's clock and only acts
+# when the market is open with 8 to 25 minutes to the close, so the wrong one logs
+# "skipped: outside window" and exits 0. The clock also handles half days (13:00 close).
+#
+# GitHub may start a scheduled job late (minutes, sometimes much more under load). A start that
+# lands after the window means no orders that day: the job logs "skipped: outside window" and
+# the day is simply not traded (it is never made up later). Alpaca's market-on-close cutoff is
+# 15:50 ET, which is why the job starts at 15:38.
+#
+# Without the repository secrets ALPACA_API_KEY and ALPACA_SECRET_KEY the job only logs a note.
+# It never commits anything: the fills are recorded by the daily close run (pages.yml).
+on:
+  schedule:
+    - cron: "38 19 * * 1-5"
+    - cron: "38 20 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: print the orders, send nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paper-trade
+  cancel-in-progress: false
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -e .
+
+      - name: Trade at the close
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [[ -z "$ALPACA_API_KEY" || -z "$ALPACA_SECRET_KEY" ]]; then
+            echo "No Alpaca secrets configured: nothing to do."
+            exit 0
+          fi
+          MODE="--execute"
+          if [[ "$DRY_RUN" == "true" ]]; then MODE="--dry-run"; fi
+          # a manual dry run may be started outside the window to see the orders
+          EXTRA=""
+          if [[ "$DRY_RUN" == "true" ]]; then EXTRA="--ignore-window"; fi
+          python -m quantdesk.paper trade $MODE $EXTRA

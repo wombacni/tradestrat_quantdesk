@@ -53,13 +53,29 @@ jobs:
       - name: Build changelog
         run: python scripts/build_changelog.py
 
+      # paper book (quantdesk/paper.py): after the close, append the model book's and the Alpaca
+      # paper account's rows to history/paper/ (idempotent per date). Without the Alpaca secrets
+      # the Alpaca part is skipped with a note and the model book still runs. A failure here
+      # must not stop the site from deploying.
+      - name: Record paper book
+        if: github.event.schedule == '30 22 * * 1-5' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python -m quantdesk.paper record
+
+      - name: Build paper book data
+        continue-on-error: true
+        run: python -m quantdesk.paper build --out site/data
+
       - name: Commit metric history
         if: github.event.schedule == '30 22 * * 1-5' || github.event_name == 'workflow_dispatch'
         run: |
           if [[ -n "$(git status --porcelain history/)" ]]; then
             git config user.name "quantdesk-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add history/
+            git add history/ history/paper/
             git commit -m "data: daily metrics, parameter research, intraday bars $(date -u +%F)"
             git pull --rebase --autostash origin main && git push origin HEAD:main \
               || echo "::warning::could not push history (main moved); will retry next run"
