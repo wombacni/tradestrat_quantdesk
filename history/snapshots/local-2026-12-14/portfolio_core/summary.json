@@ -1,0 +1,57 @@
+{
+ "id": "portfolio_core",
+ "name": "Core book: momentum and ETF reversal (inverse volatility)",
+ "family": "portfolio",
+ "stage": "research",
+ "verdict": "lags_benchmark",
+ "verdict_text": "P3 of the pre-registered schemes (inverse volatility over Nasdaq-100 momentum, S&P 500 momentum and index-ETF reversal), promoted to its own record after P2 turned out to be 95% pairs. 2010-09-01 to 2021-12-31: Sharpe 0.97 [0.51, 1.45] against SPY 0.99 (difference -0.02, interval -0.51 to +0.42); CAGR 13.1% against SPY 16.3% at volatility 13.6%; information ratio vs SPY -0.31 [-0.87, +0.23] (-0.41 at double cost). Holdout 2022 onward: Sharpe 1.07, IR +0.40 [-0.43, +1.25]. Deflated Sharpe 0.62 with 554 trials. The components were chosen after their results were seen, so this is optimistic.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "benchmarks": [
+  "QQQ"
+ ],
+ "universe": "Nasdaq-100 and S&P 500 momentum rotation and index-ETF reversal (out-of-sample records), monthly inverse-volatility weights",
+ "point": 0.9701592124224725,
+ "lo": 0.5134964772060664,
+ "hi": 1.4459502405111864,
+ "double_cost": 0.8894003705431522,
+ "deflated_sharpe": 0.6201127280870066,
+ "n_trials": 554,
+ "period": [
+  "2010-09-01",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-14",
+ "source": "Component records' returns.csv (days with oos = 1); SPY, QQQ, IEF from the local store, Yahoo daily bars (adjusted)",
+ "holdout": {
+  "period": [
+   "2022-01-01",
+   "2026-12-11"
+  ],
+  "point": 1.0727375566758874,
+  "lo": 0.2811094959578327,
+  "hi": 1.8753907955712916,
+  "read_count": 1,
+  "information_ratio": 0.3963539692875037,
+  "ir_lo": -0.42560695194108134,
+  "ir_hi": 1.2450414297560528
+ },
+ "information_ratio": {
+  "point": -0.3092221023789995,
+  "lo": -0.8688531291307482,
+  "hi": 0.2322536659464197,
+  "double_cost": -0.41486850588474294
+ },
+ "alpha_vs_spy_ann": 0.02800663845259365,
+ "alpha_t": 1.0930074726215804,
+ "beta_vs_spy": 0.6311794458148372,
+ "caveats": [
+  "Selection bias: the components were picked after their results were seen; the combination is optimistic. The deflated Sharpe counts 554 trials (3 schemes plus the components' own trials) and is a lower bound, since other records were looked at and not used",
+  "Promoted to its own record after seeing that P2 (the headline of portfolio_multi) is 95% pairs by weight. P3 was one of the three pre-registered schemes (config/research/portfolio.yaml), but being singled out after the P2 result makes it a selected outcome; its deflated Sharpe uses the same trial count as P2's",
+  "Headline window starts 2010-09-01, the first day three components are in the P2 book (a component enters after 126 out-of-sample days); the full union from 2004 (fewer components) is in sensitivity.json and components.json",
+  "The 2022-2026 holdout belongs to the momentum and reversal components and was read before by each of them; the book's read is not an independent test of those components",
+  "The volatility-matched view is levered (cap 2x, T-bill + 0.5% on borrowing)",
+  "Inherited biases: survivorship (no delisted stocks) in the momentum books"
+ ],
+ "parent": "portfolio_multi"
+}

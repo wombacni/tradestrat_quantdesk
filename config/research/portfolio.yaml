@@ -1,0 +1,66 @@
+# Pre-registration for the strategy book (record portfolio_multi, section 5 of docs/STRATEGIES.md).
+# Written BEFORE any combined result (weights, return path, Sharpe, correlation) was computed.
+# Only the component records' date spans (first/last out-of-sample day, holdout start) and the
+# aggregate facts already in their summaries (pairs: gross exposure about 2%, max drawdown
+# -0.9%) were looked at. Read by scripts/research_portfolio.py.
+preregistered_at: "2026-12-14T09:04:00Z"
+run: local-2026-12-14
+record_id: portfolio_multi
+
+components:            # each record's returns.csv, column ret; only days with oos == 1
+  mom_ndx: {record: history/snapshots/local-2026-12-14/mom_rot_ndx100,   trials: 36}
+  mom_sp: {record: history/snapshots/local-2026-12-14/mom_rot_sp500,    trials: 38}
+  etf_rev: {record: history/snapshots/local-2026-12-14/meanrev_etf_opt,  trials: 72}
+  dax_orb: {record: history/snapshots/local-2026-12-14/orb_dax_futures,  trials: 364}
+  pairs: {record: history/snapshots/local-2026-12/pairs_coint,         trials: 41}
+# A component is absent (weight 0, not a zero return) on days with oos == 0. Where a component
+# has no row on a date of the union calendar (its own holidays) its return is 0 that day.
+
+schemes:               # three, no others; the number of schemes is 3 in the deflated Sharpe
+  P1: {name: equal weight, members: all}
+  P2: {name: inverse volatility, members: all}          # the headline
+  P3: {name: inverse volatility, members: [mom_ndx, mom_sp, etf_rev]}
+rules:
+  rebalance: month end          # last trading day of the union calendar; decided on the close of
+                                # t from data up to and including t, trading cost charged on t+1,
+                                # new weights earn from t+1; weights drift between rebalances
+  vol_window: 252               # trailing days of the component's own returns (oos days only)
+  vol_min_obs: 126              # a component enters at the first month end with >= 126 oos days
+  P1: equal weight among components available (oos, >= 126 days of history) at the month end
+  P2/P3: w_i proportional to 1/vol_i among available members, weights sum to 1, no leverage
+  rebalance_cost_bp_per_unit: 5  # per unit of weight traded between components (entry from 0 too)
+  rebalance_cost_double: 10      # for the double-cost version, with the components' ret_2x
+  expected_issue: >-
+    pairs_coint is a very low-volatility stream (about 2% gross exposure), so inverse
+    volatility will give it most of the P2 weight. P2 stays the headline as specified; P3
+    (no pairs, no DAX) is the sensitivity that shows the book without it. Not tuned.
+
+volatility_matched_view:
+  base: P2 (also shown for P1 and P3 as a derived view, not extra schemes)
+  target: SPY trailing 252-day realised volatility, same month-end timing
+  leverage: L = clip(target_vol / own trailing 252-day vol of the unlevered book, 0, 2)
+  financing: borrowed amount max(L - 1, 0) pays T-bill + 0.5% a year (store.read_rates);
+             L < 1 leaves the rest in T-bills (earns the rate)
+  cost: 5 bp per unit of leverage changed
+  label: levered
+
+windows:
+  A_common: first date with >= 3 components in the book, to the last date
+  A_holdout: 2022-01-01 onward (untouched holdout for momentum and reversal components)
+  A_headline: "A_common with holdout == 0 (record rule: oos == 1 and holdout == 0)"
+  B_union: every day the book holds at least one component
+  record_flags: oos = 1 where >= 3 components in the book; holdout = 1 from 2022-01-01
+
+benchmarks: [SPY, QQQ, "60/40 SPY/IEF monthly rebalanced, no costs"]   # adjusted closes, in memory
+statistics:
+  sharpe: raw (no risk-free subtracted), as everywhere in the repo, stationary bootstrap interval
+  information_ratio: Sharpe of ret minus SPY return, bootstrap interval; alpha, beta vs SPY
+  risk_contribution: cov(w_i r_i, r_book) / var(r_book), gross of rebalancing cost
+  stress: [2008-09-01..2009-03-09, 2020-02-19..2020-03-23, 2022-01-03..2022-10-14]  # where covered
+  deflated_sharpe: >-
+    n_trials = 3 schemes + 36 + 38 + 72 + 364 + 41 = 554 (lower bound: other records were looked
+    at and dropped); variance across the 3 schemes' and 5 components' Sharpes
+  verdict: docs/RESULTS.md section 9 with the information ratio vs SPY as the relative test
+selection_bias: >-
+  The five components were chosen after their results were seen; the combination is therefore
+  optimistic. State in summary caveats.

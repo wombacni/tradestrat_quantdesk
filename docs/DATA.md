@@ -99,6 +99,21 @@ Reference data (`quantdesk/refdata.py`, `quantdesk/universe.py`):
 - **S&P 500 membership** from [fja05680/sp500](https://github.com/fja05680/sp500) ("S&P 500
   Historical Components & Changes" CSV, file found through the GitHub contents API), stored as
   intervals.
+- **Nasdaq-100 membership** (`python scripts/fetch_data.py ndx` -> `meta/ndx100_membership.csv`,
+  intervals, end exclusive; read by `quantdesk/universes.py`). Source: Wikipedia, "Historical
+  components of the Nasdaq-100" (one row per change with effective date, ticker added and removed,
+  each citing a Nasdaq press release; 2007-02-01 on), walked backwards from today's list. No free
+  point-in-time list exists before 2007-02-01, so the universe starts there and nothing earlier is
+  filled with today's members. Checked against dated Wikipedia revisions of the member list
+  (2009-06, 2012-12, 2016-12, 2019-12, 2021-12, 2023-12: 98-100% agreement) and against 98 daily
+  scrapes of the current list (89 days identical, 9 differ by a few days of timing). The log is
+  patched in four places found that way (`NDX_PATCHES` in `refdata.py`: CMCSA, DISCK, LMCK, BRCM)
+  and three ticker aliases for the same company (PCLN=BKNG, KFT=MDLZ, NWSA=FOXA) plus NLOK=GEN and
+  FI=FISV; the patches were fitted to those same snapshots, so only 2016-2023 is an independent
+  check. Share of members with prices in the store (year-end): 57% 2007, 63% 2010, 69% 2013, 78%
+  2016, 88% 2018, 93% 2021, 100% 2026; the rest (about 70 tickers, e.g. CELG, XLNX, ATVI, YHOO,
+  DISH, SPLK) are delisted and not served by Yahoo, as for the S&P 500 file. No prices were
+  downloaded for them. Wikipedia's API needs a descriptive User-Agent (`refdata.wikipedia_get`).
 - **Rates**: FRED `DTB3`.
 
 ## One-off local download (macOS, step by step)

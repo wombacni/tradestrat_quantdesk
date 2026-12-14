@@ -437,6 +437,56 @@ needs a vendor with delisted symbols (Polygon, Norgate, Bloomberg).
 **References.** Zarattini & Aziz (2023), SSRN 4416622; Zarattini, Barbon & Aziz (2024), SSRN
 4729284; Crabel (1990).
 
+### Follow-up 14 Dec 2026: the DAX rule at futures costs (`orb_dax_futures`)
+
+Question: does the DAX result change sign with the cheaper instrument? Same data, same grid
+(180 sets), same walk-forward; only the cost model changes
+(`python scripts/orb_research.py final --only open_eu_orb --cost-scenario futures`, record built
+by `python scripts/research_meanrev_ext.py dax`, results in
+`history/snapshots/local-2026-12-14/orb_dax_futures/`). No new parameter search.
+
+*Cost assumption (checked against Eurex pages found by search, 14 Dec 2026).* FDXM (Mini-DAX
+future): EUR 5 per index point, minimum price change 1 point = EUR 5, trading 01:00-22:00 CET
+(Eurex contract specifications and DAX factsheet). Eurex order-book fee from 1 Jan 2026 about
+EUR 0.18-0.30 per contract and side (circular 094/25; the table layout could not be read
+unambiguously). The broker's fee was not verified from a broker page; EUR 1.25 per side (0.25
+point) is an assumption. Scenario `futures`: 1 tick of spread (half crossed per fill), no extra
+slippage, 0.25 point commission = **1.5 points per round trip** (CFD: 3.2 measured). Scenario
+`futures_slip` adds 0.5 point of slippage on stop orders (2.2 points). Both also at double.
+
+Observed (Sharpe, unit sizing, development Oct 2013-2023 walk-forward out of sample; interval =
+stationary bootstrap):
+
+| | CFD (yesterday) | futures 1.5 pt | futures + stop slippage 2.2 pt |
+|---|---|---|---|
+| Walk-forward, base cost | 0.51 [-0.10, 1.14] | 0.49 [-0.10, 1.09] | 0.68 [0.09, 1.29] |
+| Walk-forward path at double cost | -0.16 (re-selected) | 0.23 | 0.16 (re-selected) |
+| Yesterday's fixed set (60 min, either, 0.5 ATR, trail), development | 0.26 [-0.15, 0.66] | 0.60 [0.20, 1.01] | 0.46 [0.06, 0.86] |
+| same, double cost | -0.38 | 0.31 [-0.10, 0.71] | 0.02 |
+| same, break-even cost multiple | 1.4x | 3.0x | 2.0x |
+| Holdout 2024-Dec 2026, fixed set / walk-forward | 0.41 / 0.60 | 0.64 / 0.81 | 0.54 / 0.73 |
+
+The walk-forward path barely moves although the cost is halved, because every fold re-selects from
+a noisy grid (9-10 distinct sets in 16 folds); the fixed set gains 0.34. Gross (zero cost) the
+walk-forward Sharpe is only 0.84: at most this strategy has a modest raw edge. Deflated Sharpe
+with 364 trials (184 + the grid re-run at new costs): 0.05. The 2024-2026 holdout was read
+yesterday; this is its second read (costs only), so it counts as confirmation of nothing.
+
+*What this means (inference).* At futures costs the sign at base cost is no longer in doubt for
+the fixed set (interval above zero in development), and it survives double cost with an interval
+that touches zero. But the walk-forward interval still includes zero, the deflated Sharpe is
+near zero, and the realised futures cost depends on the broker, on the stop-order slippage of a
+trailing rule, and on the points above, none of which this data measures. Verdict stays
+`inconclusive`.
+
+*The data is not the future.* The series is the Dukascopy Germany 40 CFD bid quote. The future
+trades at a basis to the index (financing less dividends, converging to zero at the quarterly
+expiry, with a roll), has its own session from 01:00 CET so the 09:00 Xetra opening range is
+not the future's opening range (the overnight move is already priced in the future before 09:00),
+and has its own spread and depth. A real test needs FDXM 1-minute bars (Eurex, or a broker
+export) with the roll handled. The result above is the CFD's price path at the future's cost, an
+upper-bound-style approximation, not a test of the future.
+
 ---
 
 ## 3b. Qullamaggie swing setups (`quantdesk/strategies/qullamaggie.py`)
@@ -768,6 +818,86 @@ dependence around the world"; Nagel (2012, RFS), "Evaporating liquidity"; Connor
 (2009), *Short Term Trading Strategies That Work* (practitioner, no peer-reviewed test).
 Links in the module's `REFERENCES`.
 
+### Follow-up 14 Dec 2026: ETFs never used, optimisation, one book
+
+Criteria, universes, grid and sizing were written to `config/research/meanrev_ext.yaml` before
+any result for the new ETFs, the grid or the book was computed (timestamp 2026-12-14T08:41Z).
+Code: `scripts/research_meanrev_ext.py fresh | opt | book` (about 25 s together; additions
+`ibs_positions`, `regime_gate`, `hold_state`, `risk_weights` in `meanrev_index.py`). Records in
+`history/snapshots/local-2026-12-14/meanrev_etf_{fresh,opt,book}/`. Trials: yesterday's 12, plus
+1 (rule on new ETFs, 13), plus 60 grid variants (72), plus 2 for the book (15 for the book).
+
+**A1: the unchanged rule on 22 ETFs it was never fitted to** (9 SPDR sectors, EWJ, EWG, EWU,
+EWZ, FXI, EFA, EEM, TLT, IEF, LQD, HYG, GLD, SLV; 2008-2026, equal slot 1/22, 2 bp per side and
+4 bp for EWU, EWG, EWJ, IEF, HYG, which had under USD 100m median daily volume in 2008-2012).
+Observed: net Sharpe 0.73 [0.36, 1.06], alpha vs SPY +2.4% a year (t 1.96, interval -0.2% to
++5.6%), exposure 20%. Pre-registered criteria, 4 of 8 met:
+
+| criterion | value | |
+|---|---|---|
+| alpha t > 2 | 1.96 | fail |
+| alpha bootstrap interval above 0 | [-0.2%, +5.6%] | fail |
+| deflated Sharpe >= 0.95 (13 trials) | 0.90 | fail |
+| alpha positive in 2008-2016 and 2017-2026 | +4.4% / +0.7% | pass (second half t 0.49) |
+| beats random entries (95th percentile) | rank 100% / 100% | pass |
+| alpha t > 2 at double cost | 0.37 | fail |
+| beats exposure-matched buy-and-hold | Sharpe 0.68 vs 0.44 | pass |
+| mean net per trade > 0 in 2 of 3 groups | sectors +15 bp, countries +19 bp, bonds/commodities -1.4 bp | pass |
+
+By group (book Sharpe, alpha t): sectors 0.73 (1.90), countries 0.76 (2.38), bonds and
+commodities -0.13 (-1.13). By ETF the equity ETFs are positive (XLK, FXI, EEM, EWJ best, 25-32 bp
+per trade) and the bond ETFs IEF, HYG and SLV negative. The 15:50 check could not be run (no
+1-minute bars). Verdict: `inconclusive`. Inference: the effect is real in the sense that it
+shows up in equity ETFs the rule was not fitted to, with the same sign and about the same
+size, and it is absent in bonds and gold; it is not strong enough to meet the criteria written
+for the original four. Caveat: same calendar period as the development sample, so this is
+out of sample across instruments, not across time. The edge also fades: second-half alpha is
+small in both samples.
+
+**A2: parameter optimisation on SPY, QQQ, IWM, DIA** (grid: IBS threshold {0.1, 0.15, 0.2,
+0.25, 0.3} x exit {next close, close above the prior high, IBS > 0.5, up to 3 days} x regime
+{none, SPY above its 200-day mean, VIX above its 1-year median} = 60; walk-forward expanding
+from a 3-year start, 1-year folds, plateau selection; development 2008-2021, holdout
+2022-2026). Observed:
+
+- Walk-forward out of sample, development 2011-2021 (headline, days with oos 1 and holdout 0): net
+  Sharpe **0.80** [0.31, 1.24], alpha vs SPY +2.2% (t 0.87, interval -2.2% to +7.2%), 0.64 at
+  double cost (alpha t 0.36), deflated Sharpe 0.92 with 72 trials. The unchanged rule over the
+  same days: 0.61. The same walk-forward path continued through the holdout 2022-Dec 2026 (each
+  fold trained on earlier data only): 0.98 [0.19, 1.81], alpha +5.9% (t 2.05).
+- It picked the same set in 14 of 16 folds: IBS < 0.15, exit when IBS > 0.5, no regime filter.
+  Both regime filters were never selected. The gain comes from the exit (holding longer
+  after deep dips cut turnover from 74 to 52 a year, in units of capital), not from the
+  threshold.
+- In-sample optimum (IBS < 0.2, IBS > 0.5, no filter): 1.03 in 2008-2021, **0.70** in the
+  holdout 2022-2026 (gap -0.33). Plateau choice on the development period (0.15, IBS > 0.5): 1.02 then 0.87. Unchanged rule: 0.83 then
+  0.63. Mean train Sharpe per fold 1.09 against test 0.99. The mean of all 60 variants is 0.73
+  in development and 0.72 in the holdout, so the grid as a whole has no decay; selection
+  within it adds about 0.15-0.25.
+- 15:50 signal on SPY and QQQ 2016-2026, fill at the 15:59 bar: survival 0.84 (unchanged), 0.89
+  (plateau choice), 0.89 (in-sample best); all pass the 70% rule.
+- Overfitting inference: the walk-forward gain over the original rule is 0.19 Sharpe in development, with
+  intervals that overlap, one grid of 60 related variants and one exit rule doing the work.
+  It is suggestive, not proven; development alpha vs SPY is far below t 2 and the double-cost alpha
+  is not significant. Verdict `no_edge` on the development days (the holdout path looks better,
+  but is one 5-year read).
+
+**A3: one risk-sized book** (unchanged rule, original four plus the 16 equity ETFs of the two
+groups with positive mean per trade; each signal sized to 0.25% daily volatility of NAV,
+60-day vol, cap 0.5 per ETF, gross at most 1, cash at the T-bill). Observed: 20 ETFs, average
+exposure 43% (gross at the cap on 28% of days), net Sharpe 0.59 [0.20, 0.94], CAGR with cash
+7.5%, max drawdown -19%, alpha vs SPY +2.2% (t 0.97), -0.99 at double cost, break-even 6.2 bp per
+side, turnover 187 per year. It beats random entries but not by a margin that survives
+costs: sector ETFs are mostly SPY beta (beta 0.41 vs 0.29 for the four ETFs), so alpha per unit
+of risk is lower, and the book trades more (turnover 187 a year), so costs take more. The A2 final
+variant on the same book: 0.72, alpha t 1.46. The groups were chosen on the same 2008-2026
+results (no clean out-of-sample). Verdict `no_edge` against SPY, status stays `research`.
+
+**Overall (inference).** Rule A1 is probably a real, equity-specific, shrinking effect, but
+as a stand-alone strategy it still does not clear alpha t > 2 net of realistic cost; the
+walk-forward exit variant (IBS > 0.5) is the most promising change and needs data it has not
+seen. More ETFs in one book do not help.
+
 ---
 
 ## 3d. Mean reversion B: weekly residual reversal in S&P 500 stocks (`quantdesk/strategies/residual_reversal.py`)
@@ -905,6 +1035,224 @@ Velikov (2016, RFS), "A taxonomy of anomalies and their trading costs". Links in
 
 ---
 
+## 3e. Momentum swing on index leaders (`quantdesk/swing.py`, research only)
+
+Family `momentum_swing`, records `swing_ndx100` (benchmark QQQ) and `swing_sp500` (SPY), run 14 Dec 2026.
+Not registered as a strategy. The fair version of the owner's idea after sections 2 and 3b failed on
+the wrong ground: stop-order entries (not a close after an up day) on momentum leaders among large,
+liquid, point-in-time index members (Nasdaq-100 from 2007-02-01, the first date with a logged
+membership; S&P 500 from 2000), tested against the index and against the equal-weight holding of the
+same members.
+
+**Mechanics** (decided at the close of t, acting from the open of t+1; `config/research/momentum_swing.yaml`).
+Leaders: members with raw close of at least $5 and 50-day dollar volume of at least $20M, top 20% of an
+average rank of 6-1 and 12-1 month return and 52-week-high proximity, close above a rising 50-day
+average that is above the 200-day, 3- and 6-month return above the benchmark's. Setups: S1 buy-stop above
+the 20- or 50-day high (optionally after a tight 10-day base), S2 leader closing below its 10-day EMA after
+a run, buy-stop above that day's high, S3 inside day or NR7, S4 gap of 3% and 1.5 ATR on twice the average
+volume, buy-stop above the gap-day high for 3 days. Fill at max(open, trigger); a bar touching trigger and
+stop counts as stopped; gaps through the stop fill at the open. Stop: the higher of the setup low and 2.5 ATR
+below the fill, at least 1 ATR away; failure exit if below +0.5R at the close of day N; chandelier (3 ATR
+below the highest close) or 20-day EMA trail; optional half off at 2R with break-even; 120-day backstop.
+Sizing 0.75% of equity at risk, 20% position cap, 8 positions, 100% gross, priority by momentum rank.
+Costs 5 bp a side plus 5 bp on stop entries and stop exits; double cost reported. Idle cash earns the
+T-bill rate in `ret`; the variant with idle cash in the benchmark is the "selection return".
+
+**Method.** `scripts/research_momentum_swing.py design|final|inspect <universe>`. Design questions were
+answered one at a time on the development period (to 2021-12-31): an alternative is adopted only if the
+selection information ratio rises over the full period and over 2010-2021, the net expectancy rises, at
+least 100 trades remain and it beats the incumbent in half the years (20 variants per universe). Then an 81-combination grid
+(volume multiple 1.5/2/3, failure day 3/5/8, top share 10/20/30%, stop 2/2.5/3.5 ATR), walk-forward with an
+expanding window, 1-year test folds and plateau selection on the selection return. Trials counted: 101 per universe
+(20 design + 81 grid; the controls are reported, not counted). The holdout 2022-01-01 to 2026-12-11 was read
+with the frozen parameters. Disclosure: the first run of `final` for the S&P 500 read the holdout while I was
+testing the code path; the design and the grid were not changed afterwards (later runs repeat the same
+frozen parameters), but the S&P 500 holdout is not a pristine single read.
+
+**Design answers (development period, observed).**
+- *Setups.* S1, S2, S3 and their combination lose to the benchmark in the capital they occupy in both
+  universes (selection IR S&P 500 -0.9 to -1.4, Nasdaq-100 -0.3 to -0.8); S1 is invested 60-85% of the time
+  with turnover of about 20 times a year and costs of about 4.7% a year. Only S4 (gap continuation) is
+  positive: selection IR -0.09 and +0.20 (466 and 140 trades), expectancy +0.08R and +0.17R. Adopted.
+- *Exits.* Chandelier vs 20-day EMA, failure after 3/5/8 days, partial at 2R: no variant met the rule in
+  either universe (differences within noise on 140-470 trades).
+- *Leaders.* Without the trend filter, without the relative-strength filter or with 30%: no better. Top 10%
+  adopted for the S&P 500 only (+0.03 vs -0.09).
+- *Market filter.* Benchmark above its 50- or 200-day average raised the IR slightly in the S&P 500 but cut the
+  expectancy; not adopted.
+- *Timing vs plain holding* (dev, monthly rebalance, 5 bp): top-20 holding of the leader definition, S&P 500
+  Sharpe 0.52, 8.1% a year; Nasdaq-100 0.96, 11.4% (top-20 of all members 19.9%).
+
+**Results (walk-forward out of sample 2004-2021 for the S&P 500, 2010-2021 for the Nasdaq-100; holdout
+2022-2026; observed).**
+
+| | S&P 500 (SPY) | Nasdaq-100 (QQQ) |
+|---|---|---|
+| Frozen parameters | S4, top 10%, volume 3x, failure 5 d, stop 2.5 ATR | S4, top 10%, volume 3x, failure 8 d, stop 2.5 ATR |
+| IR of `ret` vs benchmark (95% interval) | -0.55 [-1.05, -0.17] | -1.05 [-1.50, -0.64] |
+| at double cost / deflated Sharpe (101 trials) | -0.57 / 0.00 | -1.06 / 0.00 |
+| IR with idle cash in the benchmark | -0.01 [-0.43, +0.36]; 2x -0.12 | +0.18 [-0.39, +0.75]; 2x +0.11 |
+| CAGR of `ret` / benchmark / equal weight | 1.5% / 10.5% / 13.2% | 1.3% / 21.8% / 20.1% |
+| CAGR with idle cash in the benchmark | 10.4% | 22.4% |
+| Sharpe of `ret` (interval) / max drawdown / beta | 0.39 [0.00, 0.75] / -12.6% / 0.04 | 0.38 [-0.21, 0.93] / -9.3% / 0.03 |
+| Exposure / trades a year / win rate | 10% / 13.7 / 43% | 6% / 7.0 / 45% |
+| Average win / loss, expectancy | +0.93R / -0.67R, +0.02R | +1.55R / -0.93R, +0.18R |
+| Holding days: winners / losers (median) | 17.2 / 6.1 (6) | 20.0 / 6.5 (9) |
+| Top 5% of trades / profit; best 10 removed | 598%; -0.17R | 199%; -0.43R |
+| Plain top-20 holding (monthly) CAGR / Sharpe, same days | 8.5% / 0.49 (leaders only 10.1% / 0.61) | 26.5% / 1.16 (leaders only 13.2% / 1.04) |
+| Swing (idle in benchmark) minus top-20 holding, IR | +0.11 [-0.25, +0.48] | -0.45 [-0.82, -0.07] |
+| 2010 onward: CAGR of `ret` / benchmark | 0.7% / 13.5% | 1.3% / 21.8% |
+| Mean training vs test IR over the folds / in-sample best | 0.32 vs -0.16 / 0.12 | 0.57 vs 0.23 / 0.36 |
+| **Holdout 2022-26**: IR of `ret` | -0.56 [-1.39, +0.21] | -0.40 [-1.10, +0.49] |
+| holdout: CAGR of `ret` / benchmark / equal weight | 1.2% / 9.8% / 8.3% | 3.7% / 10.8% / 6.9% |
+| holdout: trades / win rate / expectancy | 69 / 35% / -0.25R | 18 / 39% / -0.10R |
+| holdout: top-20 holding CAGR | 8.6% | 9.6% |
+
+Cost sweep of the frozen set on the development period (Sharpe of `ret` at 0 / 5 / 10 / 20 / 40 bp a side):
+S&P 500 0.67 / 0.59 / 0.50 / 0.33 / 0.00; Nasdaq-100 0.63 / 0.58 / 0.53 / 0.43 / 0.23.
+
+**Verdict, both universes: `lags_benchmark`, stage `research`.** Observed: no variant of the swing book
+beat its benchmark out of sample; the swing book is invested 6-10% of the time, so it lags in CAGR by
+construction, and with idle cash in the benchmark it is indistinguishable from the benchmark (intervals
+straddle zero, deflated Sharpe 0.00 and 0.12 on the selection return). In the held-out years it lost money on
+average per trade. The breakout, pullback and contraction setups, the ones the owner has in mind, are
+negative on the development period in both universes. Swing timing did not add anything over simply holding
+the leaders: in the S&P 500 the difference to plain top-20 holding is not significant; in the Nasdaq-100 plain
+momentum holding was better, 26.5% a year against QQQ's 21.8% in 2010-2021, but it earned less than QQQ in
+2022-2026. Inference: stop-order swing entries add turnover and cost, and the only positive setup (large-cap
+gaps on volume, a post-earnings drift) is too rare to matter and rests on a few winners. Hand check: the five
+biggest winners per universe (BIDU Feb 2010, MU Sep 2017, BIIB Apr 2011, AAPL Aug 2018 and Oct 2004, QCOM May
+2024, TSN Feb 2010, ATI Jan 2006) are real earnings or news gaps in members on the entry date.
+
+**Known biases.** No delisted stocks (survivorship; Nasdaq-100 members before 2007 are unknown, so that
+universe has 12 out-of-sample years); the design rule favours low-exposure books, which is why the grid was
+judged by walk-forward; the intraday path after a fill is unknown; flat bps costs; the S&P 500 holdout caveat
+above. Needed from the shared modules: nothing (the composite rank is computed in `swing.py`).
+
+---
+
+## 3f. Momentum rotation: the best-running stocks and ETFs (`quantdesk/strategies/momentum_rotation.py`, research only)
+
+Family `momentum_rotation`, records `mom_rot_ndx100`, `mom_rot_sp500`, `mom_rot_sectors`,
+`dual_momentum_etf` in `history/snapshots/local-2026-12-14/`. Not registered as a live strategy.
+Reproduce: `python scripts/research_momentum_rotation.py` (parameters and grids in
+`config/research/momentum_rotation.yaml`).
+
+**Question.** Does buying the best-running stocks, especially among the Nasdaq-100, beat the
+market? Tested in its best-documented form: monthly cross-sectional rotation into the top N of a
+universe ranked by past return, with risk rules, in universes taken as of each date (Nasdaq-100
+from 2007-02, S&P 500, SPDR sector and industry ETFs, global ETFs with an absolute-momentum switch
+to bonds). Judged against the universe's cap-weighted benchmark (QQQ, SPY) AND an equal-weight
+holding of the same point-in-time members (`bench_ew`), so that "the Nasdaq-100 beat the market"
+is not mistaken for skill.
+
+**Mechanics (decided at the close of t, earns t+1; 5 bp per unit of turnover on real trades; idle
+cash earns the T-bill rate).** Rank the members on a signal, hold the top N (equal or
+inverse-volatility weights), rebalance monthly or every second week, optional rank buffer (keep a
+holding while it ranks inside 2N), optional trend filter (benchmark above its 200-day average, else
+T-bills), optional volatility target (Barroso & Santa-Clara: 15% a year, 126-day window, never above
+1x). Dual momentum: a selected ETF whose own return over the lookback does not beat T-bills is
+replaced by AGG. Signals (higher is better): total return 12-1, 6-1, 3-1; distance to the 52-week
+high; residual momentum (Blitz et al.); volatility-adjusted return; frog-in-the-pan continuity
+(among names with a positive 12-1 return); a composite of four of them (`quantdesk/signals.py`).
+
+**Universes** (`quantdesk/universes.py`). A ticker counts only on days it was a member AND has a
+price. Nasdaq-100 membership (`scripts/fetch_data.py ndx`, see docs/DATA.md) exists from 2007-02-01
+only; nothing is filled before that. The store has no delisted stocks, so members without prices
+are missing from the universe and from the equal-weight benchmark alike. Share of members with
+prices (year-end): Nasdaq-100 57% (2007), 63% (2010), 78% (2016), 93% (2021), 100% (2026);
+S&P 500 about 47% (2000), 62% (2008), 92% (2021).
+
+**Design questions** (development period to 2021-12-31 only, one question at a time, the winner
+stays; every variant is a trial; ranking on the union of the walk-forward test years; observed).
+Information ratio (IR) against the primary benchmark in that window:
+
+| Question | Nasdaq-100 (QQQ) | S&P 500 (SPY) | Sectors (SPY) |
+|---|---|---|---|
+| Signal | 6-1 +0.46, 3-1 +0.40, FIP +0.29, composite +0.23, 12-1 +0.22, 52w-high +0.14, resid. +0.13 | 3-1 +0.19, 6-1 +0.13, 12-1 -0.03, 52w-high -0.44 | 6m +0.07, 12m -0.13, vol-adj. -0.39 |
+| Top N | 5 +0.68, 10 +0.52, 20 +0.46, 30 +0.19 | 10 +0.24, 20 +0.19, 5 +0.17, 30 +0.13 | 1 to 4 all +0.02 to +0.08 |
+| Weighting | equal = inverse vol | equal = inverse vol | equal better |
+| Overlay | none +0.68; trend +0.21; vol-target -0.33 | none +0.25; trend +0.08; vol-target -0.20 | none +0.08; all others negative |
+| Rebalance | monthly +0.68, biweekly +0.49 | monthly +0.25, biweekly +0.15 | monthly +0.08, biweekly -0.04 |
+| Buffer 2N | +0.73 vs +0.68 (turnover 7.5 vs 10.7 a year) | +0.23 vs +0.25 | +0.21 vs +0.08 (turnover 4.9 vs 8.6) |
+
+- The signal ranking is not stable across universes: 6-1 and 3-1 lead in both stock universes, but
+  the 52-week high has the best Sharpe among the Nasdaq-100 books (1.19) and the worst information
+  ratio in the S&P 500 (-0.44). 12-1, the textbook signal, is mid-table or negative everywhere. Differences between
+  signals are within sampling noise (intervals are about +-0.6 on 12 years). Inference.
+- More concentration helped in the Nasdaq-100, made little difference in sectors and the S&P 500,
+  and deepens drawdowns (S&P 500 top 5: -79%).
+- Trend filter and volatility targeting did what they are meant to do for risk and nothing for
+  return. Drawdown in 2008 / March 2020 against the benchmark (-49% / -29% for QQQ): Nasdaq-100
+  book -52% / -39% unprotected; with the trend filter -21% / -27%; trend plus volatility target
+  -9% / -18%. In the S&P 500 the trend filter cut the 2008 drawdown from -67% to -3% (benchmark
+  -47%). But the information ratio fell in every universe, because the filter sits in cash through
+  rebounds and raises turnover (Nasdaq-100 16 against 11 a year). The 2022 drawdown (read once, after
+  the freeze, not used for any choice): Nasdaq-100 -29% unprotected, -24% trend, -13% vol target,
+  -10% both, against QQQ -35%.
+- Dual momentum: the absolute-momentum switch is what matters (without it the 2008 drawdown is
+  -49%, with it -13% to -18%); relative momentum alone adds nothing. The broad risk set is worse
+  than SPY/EFA only.
+
+**Results** (walk-forward out of sample = expanding window, 1-year test folds, plateau selection
+on the information ratio against the benchmark; development period; 5 bp per side; observed):
+
+| | Nasdaq-100 | S&P 500 | Sectors+industries | Dual momentum |
+|---|---|---|---|---|
+| Out-of-sample span | 2010-03 to 2021 | 2005 to 2021 | 2005 to 2021 | 2008 to 2021 |
+| IR vs benchmark, 95% interval | +0.27 [-0.38, +0.87] vs QQQ | +0.16 [-0.27, +0.61] vs SPY | +0.05 [-0.32, +0.44] vs SPY | -0.22 [-0.82, +0.17] vs SPY |
+| IR vs equal-weight universe | +0.34 [-0.34, +0.93] | +0.03 [-0.36, +0.45] | +0.06 [-0.31, +0.47] | +0.10 [-0.36, +0.54] |
+| Sharpe (strategy / benchmark) | 0.90 / 1.09 | 0.52 / 0.62 | 0.50 / 0.62 | 0.61 / 0.61 |
+| CAGR (strategy / benchmark / equal weight) | 24.7% / 21.4% / 19.8% | 11.5% / 10.5% / 12.8% | 10.0% / 10.5% / 9.7% | 8.3% / 11.0% / 7.4% |
+| Max drawdown (strategy / benchmark) | -39% / -29% | -66% / -55% | -48% / -55% | -34% / -52% |
+| Beta, holdings, turnover (a year) | 1.17, 5.8, 13x | 1.12, 7.1, 13x | 0.92, 2.7, 7x | 0.47, 1.0, 4x |
+| In-sample optimum IR / walk-forward IR | +0.69 / +0.27 | +0.49 / +0.16 | +0.27 / +0.05 | -0.07 / -0.22 |
+| IR at double cost | +0.23 | +0.13 | +0.03 | -0.24 |
+| 2010 onward: IR | +0.27 | +0.19 [-0.26, +0.66] | -0.03 [-0.55, +0.42] | -0.68 [-1.08, -0.35] |
+| Deflated Sharpe / trials | 0.17 / 36 | 0.20 / 38 | 0.20 / 34 | 0.03 / 36 |
+| Frozen parameters | 6-1, top 5, no overlay | 6-1, top 5, no overlay | 6m, top 3, buffer 2N | volatility-adjusted 12m, top 1, 6m switch |
+| Holdout 2022-01 to 2026-12 (read once): IR [95%] | +0.63 [-0.27, +1.43] | +0.71 [-0.17, +1.53] | +0.17 [-0.63, +0.92] | -0.32 [-1.01, +0.33] |
+| Holdout CAGR: strategy / benchmark / equal weight | 26.1% / 10.8% / 6.9% | 31.0% / 9.8% / 8.1% | 10.9% / 9.8% / 10.6% | 6.0% / 9.8% / 5.0% |
+
+Out of sample against SPY (not QQQ), the Nasdaq-100 book has IR +0.50 and +9.4 points of CAGR
+(24.7% against SPY's 15.3% over the same days): most of that comes from the
+Nasdaq-100 being a better universe than the S&P 500 (QQQ itself beat SPY), not from the ranking;
+against QQQ the excess is +3.2 points with an interval that includes zero, and 4.9 points against
+the equal-weight Nasdaq-100. The ranking did not demonstrably add anything.
+
+**Where the return comes from** (observed). The top ten contributors in the Nasdaq-100 book
+(TSLA, NVDA, STX, MU, WDC, MRNA, ISRG, ZM, AMD, PLTR) supplied 64% of total contribution; all were
+members on the decision day of every holding spell. It is a five-name book at 1.2 beta: it earns
+the Nasdaq-100's own factor tilt (semiconductors, a few mega-winners) with more risk, so Sharpe
+(0.90) is below QQQ's (1.09) although CAGR is higher. In the S&P 500 book the top ten are WDC,
+SNDK, NFLX, MU, PLTR, FCX, NVDA, ADSK, DVN, GNW (also all members when bought), 45% of the total.
+Sectors: XME, SMH, GDX, XLE, IBB (industry ETFs bring the single best-contributing holdings).
+
+**Verdict (relative to the benchmark: pass needs an IR interval above zero, double cost, deflated
+Sharpe at least 0.95): no demonstrated edge for any of the four; stage stays `research`.**
+Nasdaq-100, S&P 500 and sectors are `no_edge` (positive point estimates, intervals include zero,
+deflated Sharpe 0.2 at best); dual momentum `lags_benchmark`. The honest reading of the owner's
+belief: buying the best-running Nasdaq-100 names earned more than QQQ and the equal-weight
+Nasdaq-100 on average in 2010-2021 (+3 and +5 points a year) and again in the holdout (+15 and
++19 points), but the walk-forward interval is wide, the optimised book is five stocks with a
+-39% drawdown, and the in-sample optimum (IR +0.69) shrank to +0.27 out of sample. The holdout is
+a single five-year path (interval -0.27 to +1.43) dominated by a few names. Evidence of
+direction, not of significance. Dual momentum worked as risk control (drawdown -34% against -52%
+for SPY) but not as return. The 5 bp cost is not the problem: at 20 bp the Nasdaq-100 excess
+over QQQ falls to +0.5 points.
+
+**Known biases.** Survivorship (shares above) flatters stock results before about 2015, and
+equally flatters `bench_ew`; 2010-onward is reported separately (for the Nasdaq-100 the whole
+out-of-sample span is after 2010). The Nasdaq-100 membership is Wikipedia's change log patched in
+four places (docs/DATA.md). The 2022 drawdown table above is information after the freeze. The
+`mid` days between the last full test fold and 2021-12-31 use the frozen parameters.
+
+**Literature.** Jegadeesh & Titman (1993); George & Hwang (2004); Blitz, Huij & Martens (2011);
+Da, Gurun & Warachka (2014); Barroso & Santa-Clara (2015); Daniel & Moskowitz (2016); Moskowitz &
+Grinblatt (1999); Antonacci (2014). Links in the module's `REFERENCES`.
+
+---
+
 ## 4. Parameter research (`quantdesk/research.py`)
 
 Each strategy's `research.grid` in the config lists alternative parameter values; every
@@ -956,7 +1304,136 @@ yardstick applies to every strategy; defaults are in the `validation:` section o
 
 ---
 
-## 5. Should we add arbitrage, market making, or others?
+## 5. Strategy book (`quantdesk/portfolio.py`, research only)
+
+Records `portfolio_multi` (P2, five components) and `portfolio_core` (P3, parent `portfolio_multi`;
+promoted to its own record after P2 turned out to be 95% pairs) in
+`history/snapshots/local-2026-12-14/`, family `portfolio`. Reproduce:
+`python scripts/research_portfolio.py`. Design, weights, windows and statistics were written to
+`config/research/portfolio.yaml` (timestamp 2026-12-14T09:04Z) before any combined result was
+computed; nothing was tuned afterwards. The file was re-saved once at 10:08 local time only to
+fix YAML quoting (content unchanged; the first run crashed on the parse error before any result).
+
+**Question.** Momentum rotation and short-term reversal come from different sources of return.
+Does a book of the five records with positive but uncertain out-of-sample results beat its best
+component and SPY, risk-adjusted and at equal volatility?
+
+**Components** (each record's `ret`, only days with `oos` = 1; before that a component is absent,
+not zero): Nasdaq-100 momentum (`mom_rot_ndx100`, from 2010-03), S&P 500 momentum
+(`mom_rot_sp500`, 2005), index-ETF reversal (`meanrev_etf_opt`, 2011), DAX opening range at
+futures costs (`orb_dax_futures`, 2016-10), cointegration pairs (`pairs_coint`, 2004).
+
+**Weights** (decided on the last trading day of a month from data up to that day, charged and
+effective from the next day, drifting in between; a component enters at the first month end with
+126 out-of-sample days, volatility = trailing 252 days of its own returns; 5 bp per unit of
+weight traded between components, entry included): P1 equal weight; **P2 inverse volatility
+(headline)**; P3 inverse volatility of Nasdaq-100 momentum, S&P 500 momentum and ETF reversal
+only. No other scheme was run. Volatility-matched view: the book scaled to SPY's trailing
+252-day volatility at month ends (cap 2x), borrowing at T-bill + 0.5%, unlevered cash at the
+T-bill rate; labelled levered. Benchmarks SPY, QQQ, 60/40 SPY/IEF (monthly, no cost), computed in
+memory.
+
+**Windows.** Common: from 2010-09-01, the first day three components are in the book (the
+record's `oos` = 1 from there); headline = to 2021-12-31 (2,887 days), holdout 2022-01-03 to
+2026-12-11 (1,278 days, the untouched holdout of the momentum and reversal components, read
+before by each of them); union from 2004-08 (fewer components early). Sharpe is raw, intervals
+are stationary bootstrap (2,000 draws).
+
+**Observed, headline window 2010-09 to 2021-12** (Sharpe [95%]; IR = Sharpe of the book minus
+SPY; beta vs SPY):
+
+| | P1 equal | P2 inv. vol (headline) | P3 mom+ETF | SPY | QQQ | 60/40 |
+|---|---|---|---|---|---|---|
+| Sharpe | 0.99 [0.54, 1.45] | 1.08 [0.64, 1.52] | 0.97 [0.51, 1.45] | 0.99 | 1.15 | 1.22 |
+| CAGR / volatility | 12.2% / 12.5% | 0.7% / 0.6% | 13.1% / 13.6% | 16.3% / 16.7% | 22.5% / 19.3% | 11.2% / 9.1% |
+| Max drawdown | -19% | -0.9% | -20% | -34% | -29% | -19% |
+| IR vs SPY [95%] | -0.40 [-0.87, 0.03] | -0.97 [-1.55, -0.53] | -0.31 [-0.87, 0.23] | | | |
+| Beta vs SPY | 0.58 | 0.03 | 0.63 | 1 | | |
+| Sharpe at double cost | 0.92 | 0.85 | 0.89 | | | |
+| Holdout 2022-26: Sharpe | 0.98 | 0.89 | 1.07 | 0.61 | 0.54 | 0.52 |
+| Holdout IR vs SPY [95%] | +0.44 [-0.65, 1.37] | -0.59 [-1.45, 0.15] | +0.40 [-0.43, 1.25] | | | |
+
+- Against its components on the same days, P2's Sharpe difference: Nasdaq-100 momentum (Sharpe
+  1.00) +0.08 [-0.27, +0.46]; S&P 500 momentum (0.69) +0.39 [-0.01, +0.78]; ETF reversal (0.79)
+  +0.23 [-0.28, +0.77]; DAX (0.26 over 2016-2021) +1.02; pairs (0.38) +0.70 [0.21, 1.19]. P3 vs
+  Nasdaq-100 momentum: -0.03 [-0.33, +0.28]. P2 minus SPY: +0.09 [-0.40, +0.47]. So the book is
+  not better than its best component (Nasdaq-100 momentum) or than SPY on Sharpe in the
+  development period; the data cannot tell them apart.
+- **P2 is a pairs book.** Pairs earns a 0.3% volatility on committed capital, so inverse
+  volatility gives it 95% of the weight (DAX 1%, ETF reversal 3%, each momentum book under 1%).
+  Pairs still supplies 18% of the variance (momentum 27% each, ETF reversal 22%, DAX 6%). Its
+  Sharpe 1.08 is the diversification of five weakly related streams, but its return is 0.7% a
+  year. This is the pre-registered scheme, reported as such; it is not the interesting book.
+- **Volatility-matched (levered).** P2 cannot be matched: the cap binds on every day
+  (leverage 2.0, volatility 1.3%), and borrowing at T-bill + 0.5% costs more than the book
+  earns: levered Sharpe 0.28 in the headline window, -3.0 in the holdout. P3 reaches SPY's
+  risk (mean leverage 1.18, volatility 15.9% against 16.7%): Sharpe 1.02, CAGR 16.0% against
+  SPY 16.3%, IR -0.03 [-0.73, +0.64], Sharpe difference +0.03 [-0.50, +0.49]; holdout CAGR
+  18.9% against 9.5%, IR +0.67 [-0.14, +1.51]. P1 levered: Sharpe 1.00, IR -0.02
+  [-0.58, +0.51]; holdout IR +0.58 [-0.25, +1.33]. At equal risk the book matches SPY in
+  development and beats it in the holdout with intervals that include zero.
+- **How much rests on 2022 onward.** P2's Sharpe is 1.08 before and 0.89 in the holdout, and
+  SPY's 0.99 and 0.61, so the gap to SPY widens after 2021 (+0.28 [-0.47, +0.98] over the
+  holdout days). For P3 and P1 the IR against SPY is negative in development (-0.31, -0.40) and
+  positive in the holdout (+0.40, +0.44), and the levered P3 CAGR edge is -0.3 points before and
+  +9.4 points after. The case for a book beating SPY at equal risk rests on the 2022-26 path,
+  which is one five-year read driven by the two momentum books (each 27-48% of the variance of
+  P1 and P3).
+- **Correlations** (daily, days both exist, 2010-09 to 2021; the five on common days
+  2016-10 to 2026, 2,632 days, are in the record): Nasdaq-100 vs S&P 500 momentum 0.71
+  (0.78 on all common days), momentum vs ETF reversal 0.39 and 0.44, DAX against everything -0.04
+  to -0.13, pairs against everything 0.05 to 0.08. The momentum and reversal streams are
+  positively correlated (0.3-0.4), not negatively. The diversifiers (DAX, pairs) are
+  uncorrelated, but weak.
+- **Risk contribution** (share of return variance, headline window): P1: Nasdaq-100 momentum
+  47%, S&P 500 momentum 45%, ETF reversal 8%, DAX 0.4%, pairs 0%. P3: 38%, 36%, 27%. P2: 27%,
+  27%, 22%, 6%, 18%.
+- **Stress** (return over the exact windows below; book against SPY, QQQ, 60/40; windows are
+  also in each record's `meta.json` as `stress_windows`). 2008-09-01 to 2009-03-09 (only S&P 500
+  momentum and pairs in the book): P2 -1.0%, P1 -30%, P3 (S&P 500 momentum only) -53%, SPY -46%,
+  60/40 -28%. 2020-02-19 to 2020-03-23 (the crash, all five in the book): P2 -0.8%, P1 -14%, P3
+  -7.1%, SPY -33%, QQQ -27%, 60/40 -19%. 2022-01-03 to 2022-10-12 (SPY peak to trough): P2 0.0%,
+  P1 -3.2%, P3 -6.1%, SPY -24%, QQQ -34%, 60/40 -21%. Checked against the components over the 2020
+  window: Nasdaq-100 momentum -33.5%, S&P 500 momentum -38.7%, ETF reversal +7.2%, DAX -0.4%,
+  pairs -0.3%. P3 held about 75% ETF reversal then (inverse volatility: momentum volatility is
+  high), so its -7.1% is mostly the weighting, not protection by the momentum books. Why the ETF
+  reversal gained was not analysed. The pre-registration listed the 2022 window as ending 14 Oct;
+  it was changed to 12 Oct (SPY's trough) after the first run, a descriptive change that affects no
+  headline number. 2008 shows that without pairs the book had no protection.
+- **Double cost:** components' `ret_2x` and 10 bp rebalancing: Sharpe 0.85 (P2), 0.92 (P1), 0.89
+  (P3); IR vs SPY unchanged in sign (P2 -0.98, P1 -0.48, P3 -0.41).
+- **Deflated Sharpe:** 0.75 for P2 with 554 trials (3 schemes plus 36 + 38 + 72 + 364 + 41 of
+  the components; a lower bound, since other records were looked at and not used; variance across
+  the eight Sharpes of the three schemes and five components). It would be 1.00 counting only the
+  three schemes, which is not the relevant count.
+- **Full union 2004-2026:** P2 Sharpe 0.81 [0.47, 1.15] against SPY 0.63; P3 0.59, IR 0.00
+  [-0.40, +0.41]; P1 0.74 (the early years hold fewer components).
+
+**Verdict (docs/RESULTS.md section 9, information ratio vs SPY as the relative test): `lags_benchmark`
+for the headline P2** (IR upper bound below zero), because it earns 0.7% against SPY's 16%; it
+does not lose money, and it is effectively a pairs book because of the weighting rule. That is a
+statement about return, not risk: P2's Sharpe is level with SPY's. `portfolio_core` (P3) is also
+`lags_benchmark` (IR -0.31 [-0.87, +0.23]; deflated Sharpe 0.62 with the same 554 trials). For the schemes that hold the
+return-bearing components, IR is negative in development and positive in the holdout with
+intervals including zero (`no_edge` territory). Stage stays `research`.
+
+**What this means (inference).** Combining the records does not improve on its best component in
+the development period, and not demonstrably on SPY. What combining adds is drawdown control
+(-19% to -20% against SPY's -34% development; 2020 and 2022 losses a third to a fifth of SPY's)
+at lower return; at SPY's risk the book matches SPY before 2022 and leads after. The book is
+mostly the two momentum books, which are 0.71-0.78 correlated. Inverse volatility is the wrong
+rule when one component is a near-cash stream; P3 or a capped version would be the next question
+(not run: it would be a fourth scheme chosen after seeing this result).
+
+**Selection bias.** The five components were picked after their results were seen, from a larger
+set (the swing, sector, dual-momentum, ETF-book and other records were dropped), so every number
+above is optimistic. The deflated Sharpe counts only trials we know of. The components' own
+biases carry over: survivorship in the momentum books and pairs, the DAX CFD quote at assumed
+futures costs. The holdout was read before by every component; the book's read is not independent.
+
+---
+
+## 6. Should we add arbitrage, market making, or others?
 
 Rule of thumb: on **free daily data, published as a static site**, a strategy fits if its edge
 plays out over **days to months** and needs only prices (and maybe slowly changing fundamentals).

@@ -1,0 +1,119 @@
+# Cross-sectional momentum rotation research (docs/STRATEGIES.md section 2b).
+# Read by scripts/research_momentum_rotation.py; the strategy code is
+# quantdesk/strategies/momentum_rotation.py (research only, not registered).
+
+run: local-2026-12-14            # snapshot folder history/snapshots/<run>/<strategy_id>/
+dev_end: "2021-12-31"            # development period ends here; the holdout starts the next day
+holdout_start: "2022-01-01"
+cost_bps: 5                      # per unit of turnover (5 bp per side)
+seed: 0
+
+validation:                      # quantdesk/validation.py settings for the walk-forward
+  train_years: 3.0
+  test_years: 1.0
+  expanding: true
+  embargo_days: 5
+  selection: plateau
+  plateau_stat: mean
+  switch_cost_bps: 10.0
+  bootstrap_resamples: 2000
+
+# Risk overlays (design question 4). Trend: benchmark close above its N-day average (200 days;
+# 210 ~ 10 months), else T-bills. Volatility target: Barroso & Santa-Clara scaling of the book,
+# realised volatility of the model portfolio over vol_window days, never above vol_cap.
+overlays:
+  none: {}
+  trend_200: {trend: 200}
+  trend_210: {trend: 210}
+  voltarget: {vol_target: 0.15, vol_window: 126, vol_cap: 1.0}
+  trend_200_voltarget: {trend: 200, vol_target: 0.15, vol_window: 126, vol_cap: 1.0}
+
+# Signals (design question 1). Higher is better. Lookbacks in trading days (252 ~ 12 months).
+signals:
+  mom_12_1:    {kind: total_return, lookback: 252, skip: 21}
+  mom_6_1:     {kind: total_return, lookback: 126, skip: 21}
+  mom_3_1:     {kind: total_return, lookback: 63, skip: 21}
+  high_52w:    {kind: high_proximity, window: 252}
+  resid_12_1:  {kind: residual_momentum, lookback: 252, skip: 21, beta_window: 252}
+  voladj_12_1: {kind: vol_adjusted, lookback: 252, skip: 21, vol_window: 63}
+  fip_12_1:    {kind: fip, lookback: 252, skip: 21}     # ranked among names with a positive 12-1 return
+  composite:   {kind: composite, parts: [mom_12_1, high_52w, resid_12_1, voladj_12_1]}
+  # ETF signals (no skip month: Antonacci uses the plain 12-month return)
+  mom_12:      {kind: total_return, lookback: 252, skip: 0}
+  mom_6:       {kind: total_return, lookback: 126, skip: 0}
+  mom_3:       {kind: total_return, lookback: 63, skip: 0}
+  voladj_12:   {kind: vol_adjusted, lookback: 252, skip: 0, vol_window: 63}
+  mom_avg:     {kind: composite, parts: [mom_12, mom_6, mom_3]}
+
+# Defaults the design questions start from (each question changes one thing, the winner stays).
+base_params: {weighting: equal, rebalance: monthly, buffer: 1.0, overlay: none}
+
+strategies:
+  mom_rot_ndx100:
+    name: "Momentum rotation, Nasdaq-100 members as of each date"
+    universe: ndx100
+    benchmark: QQQ
+    extra_benchmarks: [SPY]
+    start: "2007-03-01"          # membership list starts 2007-02-01 (no earlier point-in-time data)
+    trend_bench: QQQ
+    base: {signal: mom_12_1, top_n: 20}
+    design:
+      signal: [mom_12_1, mom_6_1, mom_3_1, high_52w, resid_12_1, voladj_12_1, fip_12_1, composite]
+      top_n: [5, 10, 20, 30]
+      weighting: [equal, inv_vol]
+      overlay: [none, trend_200, trend_210, voltarget, trend_200_voltarget]
+      rebalance: [monthly, biweekly]
+      buffer: [1.0, 2.0]
+    final_axes: {top_n_steps: 1}     # final grid = best signal and runner-up x 3 top_n x 2 overlay x 2 buffer
+  mom_rot_sp500:
+    name: "Momentum rotation, S&P 500 members as of each date"
+    universe: sp500
+    benchmark: SPY
+    extra_benchmarks: [QQQ]
+    start: "2002-01-01"
+    trend_bench: SPY
+    base: {signal: mom_12_1, top_n: 20}
+    design:
+      signal: [mom_12_1, mom_6_1, mom_3_1, high_52w, resid_12_1, voladj_12_1, fip_12_1, composite]
+      top_n: [5, 10, 20, 30]
+      weighting: [equal, inv_vol]
+      overlay: [none, trend_200, trend_210, voltarget, trend_200_voltarget]
+      rebalance: [monthly, biweekly]
+      buffer: [1.0, 2.0]
+  mom_rot_sectors:
+    name: "Sector and industry ETF rotation"
+    universe: [sector_etfs, industry_etfs]
+    benchmark: SPY
+    extra_benchmarks: []
+    start: "2002-01-01"
+    trend_bench: SPY
+    base: {signal: mom_12, top_n: 2}
+    design:
+      signal: [mom_12, mom_6, mom_3, mom_12_1, voladj_12, mom_avg]
+      top_n: [1, 2, 3, 4]
+      weighting: [equal, inv_vol]
+      overlay: [none, trend_200, trend_210, voltarget, trend_200_voltarget]
+      rebalance: [monthly, biweekly]
+      buffer: [1.0, 2.0]
+  dual_momentum_etf:
+    name: "Dual momentum, global equity ETFs with a bond switch"
+    universe: multi_asset
+    benchmark: SPY
+    extra_benchmarks: []
+    start: "2005-01-01"
+    trend_bench: SPY
+    defensive: AGG                 # slot goes here when the asset fails absolute momentum
+    risk_sets:                     # design question 0: what may be held
+      gem: [SPY, EFA]
+      gem_em: [SPY, EFA, EEM]
+      broad: [SPY, QQQ, IWM, EFA, EEM, VNQ, GLD, DBC]
+    base: {signal: mom_12, top_n: 1, risk_set: gem, abs_lookback: 252}
+    design:
+      risk_set: [gem, gem_em, broad]
+      signal: [mom_12, mom_6, mom_3, mom_12_1, voladj_12, mom_avg]
+      top_n: [1, 2, 3, 4]
+      weighting: [equal, inv_vol]
+      abs_lookback: [null, 126, 252]   # null: relative momentum only, no switch to bonds
+      overlay: [none, trend_200, voltarget, trend_200_voltarget]
+      rebalance: [monthly, biweekly]
+      buffer: [1.0, 2.0]

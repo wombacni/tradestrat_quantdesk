@@ -1,0 +1,44 @@
+[
+ {
+  "cost_mult": 0.0,
+  "points_round_trip": 0.0,
+  "sharpe": 0.8396527721489454,
+  "fixed_yesterday_set_sharpe_dev": 0.8989183963455044,
+  "note": "walk-forward re-selects at each cost level; base = futures scenario"
+ },
+ {
+  "cost_mult": 0.5,
+  "points_round_trip": 0.75,
+  "sharpe": 0.5552923282280366,
+  "fixed_yesterday_set_sharpe_dev": 0.7509166442785862,
+  "note": "walk-forward re-selects at each cost level; base = futures scenario"
+ },
+ {
+  "cost_mult": 1.0,
+  "points_round_trip": 1.5,
+  "sharpe": 0.4873279280881932,
+  "fixed_yesterday_set_sharpe_dev": 0.6029060699703247,
+  "note": "walk-forward re-selects at each cost level; base = futures scenario"
+ },
+ {
+  "cost_mult": 2.0,
+  "points_round_trip": 3.0,
+  "sharpe": 0.20774155085266655,
+  "fixed_yesterday_set_sharpe_dev": 0.3068688148675381,
+  "note": "walk-forward re-selects at each cost level; base = futures scenario"
+ },
+ {
+  "cost_mult": 3.0,
+  "points_round_trip": 4.5,
+  "sharpe": -0.03589335734966021,
+  "fixed_yesterday_set_sharpe_dev": 0.0108273548502282,
+  "note": "walk-forward re-selects at each cost level; base = futures scenario"
+ },
+ {
+  "cost_mult": 4.0,
+  "points_round_trip": 6.0,
+  "sharpe": -0.2586297271104653,
+  "fixed_yesterday_set_sharpe_dev": -0.2851975860062324,
+  "note": "walk-forward re-selects at each cost level; base = futures scenario"
+ }
+]

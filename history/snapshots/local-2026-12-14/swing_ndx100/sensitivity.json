@@ -1,0 +1,1092 @@
+{
+ "metric": "information_ratio_selection",
+ "period": [
+  "2007-02-01",
+  "2021-12-31"
+ ],
+ "axes": {
+  "s4_volume": [
+   1.5,
+   2.0,
+   3.0
+  ],
+  "fail_days": [
+   3,
+   5,
+   8
+  ],
+  "top_pct": [
+   0.1,
+   0.2,
+   0.3
+  ],
+  "stop_atr": [
+   2.0,
+   2.5,
+   3.5
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 3,
+    "top_pct": 0.1,
+    "stop_atr": 2.0
+   },
+   "is": 0.0986710031681868,
+   "oos": null,
+   "cagr": 0.015469491209699981,
+   "max_dd": -0.07364044773107359,
+   "trades": 123
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 3,
+    "top_pct": 0.1,
+    "stop_atr": 2.5
+   },
+   "is": 0.09939020596674335,
+   "oos": null,
+   "cagr": 0.01449187331355506,
+   "max_dd": -0.07114307031305056,
+   "trades": 123
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 3,
+    "top_pct": 0.1,
+    "stop_atr": 3.5
+   },
+   "is": 0.09278763070563044,
+   "oos": null,
+   "cagr": 0.014020242126266735,
+   "max_dd": -0.07090630385631869,
+   "trades": 123
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 3,
+    "top_pct": 0.2,
+    "stop_atr": 2.0
+   },
+   "is": 0.05197772784393109,
+   "oos": null,
+   "cagr": 0.01566421345394864,
+   "max_dd": -0.07923543188948101,
+   "trades": 153
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 3,
+    "top_pct": 0.2,
+    "stop_atr": 2.5
+   },
+   "is": 0.04775944446334787,
+   "oos": null,
+   "cagr": 0.01450236663060922,
+   "max_dd": -0.07430960551722932,
+   "trades": 153
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 3,
+    "top_pct": 0.2,
+    "stop_atr": 3.5
+   },
+   "is": 0.04075946198793464,
+   "oos": null,
+   "cagr": 0.014038617922627283,
+   "max_dd": -0.07248878679557214,
+   "trades": 153
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 3,
+    "top_pct": 0.3,
+    "stop_atr": 2.0
+   },
+   "is": -0.04982446803062552,
+   "oos": null,
+   "cagr": 0.02041287155905036,
+   "max_dd": -0.07968485186068097,
+   "trades": 198
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 3,
+    "top_pct": 0.3,
+    "stop_atr": 2.5
+   },
+   "is": -0.008995678229223349,
+   "oos": null,
+   "cagr": 0.02090893302809893,
+   "max_dd": -0.07971115591970446,
+   "trades": 198
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 3,
+    "top_pct": 0.3,
+    "stop_atr": 3.5
+   },
+   "is": -0.009525366686895976,
+   "oos": null,
+   "cagr": 0.02073448150190993,
+   "max_dd": -0.08021830773982597,
+   "trades": 198
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 5,
+    "top_pct": 0.1,
+    "stop_atr": 2.0
+   },
+   "is": 0.19227156317374952,
+   "oos": null,
+   "cagr": 0.019959415962737204,
+   "max_dd": -0.08793783100439068,
+   "trades": 123
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 5,
+    "top_pct": 0.1,
+    "stop_atr": 2.5
+   },
+   "is": 0.20801647659078415,
+   "oos": null,
+   "cagr": 0.019283214141910587,
+   "max_dd": -0.08384096661460883,
+   "trades": 123
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 5,
+    "top_pct": 0.1,
+    "stop_atr": 3.5
+   },
+   "is": 0.18373065309700176,
+   "oos": null,
+   "cagr": 0.017651042216657364,
+   "max_dd": -0.07934638216638368,
+   "trades": 123
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 5,
+    "top_pct": 0.2,
+    "stop_atr": 2.0
+   },
+   "is": 0.15300680295118624,
+   "oos": null,
+   "cagr": 0.020623180178918288,
+   "max_dd": -0.08393153750160354,
+   "trades": 152
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 5,
+    "top_pct": 0.2,
+    "stop_atr": 2.5
+   },
+   "is": 0.1685295662947802,
+   "oos": null,
+   "cagr": 0.019937076596869163,
+   "max_dd": -0.08532290945443655,
+   "trades": 152
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 5,
+    "top_pct": 0.2,
+    "stop_atr": 3.5
+   },
+   "is": 0.15380611042043107,
+   "oos": null,
+   "cagr": 0.018728577986496298,
+   "max_dd": -0.0846288877005521,
+   "trades": 152
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 5,
+    "top_pct": 0.3,
+    "stop_atr": 2.0
+   },
+   "is": 0.24763596671652602,
+   "oos": null,
+   "cagr": 0.0329799000992379,
+   "max_dd": -0.0864638427583595,
+   "trades": 194
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 5,
+    "top_pct": 0.3,
+    "stop_atr": 2.5
+   },
+   "is": 0.2718272413972518,
+   "oos": null,
+   "cagr": 0.03201610130712362,
+   "max_dd": -0.08541144670830603,
+   "trades": 194
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 5,
+    "top_pct": 0.3,
+    "stop_atr": 3.5
+   },
+   "is": 0.26367107779501475,
+   "oos": null,
+   "cagr": 0.031091252997636376,
+   "max_dd": -0.08520304440628446,
+   "trades": 194
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 8,
+    "top_pct": 0.1,
+    "stop_atr": 2.0
+   },
+   "is": 0.1887911939506869,
+   "oos": null,
+   "cagr": 0.02106609044018115,
+   "max_dd": -0.08053154488732595,
+   "trades": 123
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 8,
+    "top_pct": 0.1,
+    "stop_atr": 2.5
+   },
+   "is": 0.18635902520691228,
+   "oos": null,
+   "cagr": 0.01964554049183409,
+   "max_dd": -0.08256331562792851,
+   "trades": 123
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 8,
+    "top_pct": 0.1,
+    "stop_atr": 3.5
+   },
+   "is": 0.18739679778572146,
+   "oos": null,
+   "cagr": 0.019417220250021572,
+   "max_dd": -0.08171161610658018,
+   "trades": 123
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 8,
+    "top_pct": 0.2,
+    "stop_atr": 2.0
+   },
+   "is": 0.0797295185219717,
+   "oos": null,
+   "cagr": 0.01939613649953209,
+   "max_dd": -0.09009235509766322,
+   "trades": 152
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 8,
+    "top_pct": 0.2,
+    "stop_atr": 2.5
+   },
+   "is": 0.07610250488899832,
+   "oos": null,
+   "cagr": 0.0179656338824421,
+   "max_dd": -0.0916992270117587,
+   "trades": 152
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 8,
+    "top_pct": 0.2,
+    "stop_atr": 3.5
+   },
+   "is": 0.09513150086298118,
+   "oos": null,
+   "cagr": 0.018793860736792345,
+   "max_dd": -0.09075233886341783,
+   "trades": 152
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 8,
+    "top_pct": 0.3,
+    "stop_atr": 2.0
+   },
+   "is": 0.1662062696834581,
+   "oos": null,
+   "cagr": 0.03264843584912813,
+   "max_dd": -0.10497700195798876,
+   "trades": 195
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 8,
+    "top_pct": 0.3,
+    "stop_atr": 2.5
+   },
+   "is": 0.17665514780167046,
+   "oos": null,
+   "cagr": 0.03190376327321509,
+   "max_dd": -0.10420963705452246,
+   "trades": 195
+  },
+  {
+   "params": {
+    "s4_volume": 1.5,
+    "fail_days": 8,
+    "top_pct": 0.3,
+    "stop_atr": 3.5
+   },
+   "is": 0.1932773330689677,
+   "oos": null,
+   "cagr": 0.03290614959231708,
+   "max_dd": -0.10349703782989883,
+   "trades": 195
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 3,
+    "top_pct": 0.1,
+    "stop_atr": 2.0
+   },
+   "is": 0.06882044711729221,
+   "oos": null,
+   "cagr": 0.011767313602957685,
+   "max_dd": -0.07079657268338169,
+   "trades": 110
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 3,
+    "top_pct": 0.1,
+    "stop_atr": 2.5
+   },
+   "is": 0.06877833437565754,
+   "oos": null,
+   "cagr": 0.010829126104149545,
+   "max_dd": -0.06425447235411763,
+   "trades": 110
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 3,
+    "top_pct": 0.1,
+    "stop_atr": 3.5
+   },
+   "is": 0.05998421504685009,
+   "oos": null,
+   "cagr": 0.010374937496538283,
+   "max_dd": -0.06494851370506616,
+   "trades": 110
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 3,
+    "top_pct": 0.2,
+    "stop_atr": 2.0
+   },
+   "is": 0.021380370539305502,
+   "oos": null,
+   "cagr": 0.011646077909907238,
+   "max_dd": -0.08983733558681295,
+   "trades": 140
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 3,
+    "top_pct": 0.2,
+    "stop_atr": 2.5
+   },
+   "is": 0.01588153631648844,
+   "oos": null,
+   "cagr": 0.010524574937714304,
+   "max_dd": -0.0849676074558372,
+   "trades": 140
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 3,
+    "top_pct": 0.2,
+    "stop_atr": 3.5
+   },
+   "is": 0.006718409623309208,
+   "oos": null,
+   "cagr": 0.010078218082360202,
+   "max_dd": -0.08190297204192076,
+   "trades": 140
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 3,
+    "top_pct": 0.3,
+    "stop_atr": 2.0
+   },
+   "is": 0.01159792436836596,
+   "oos": null,
+   "cagr": 0.018951545149550553,
+   "max_dd": -0.07703137319501951,
+   "trades": 180
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 3,
+    "top_pct": 0.3,
+    "stop_atr": 2.5
+   },
+   "is": 0.027963920140532707,
+   "oos": null,
+   "cagr": 0.01899172632088808,
+   "max_dd": -0.07705775309464702,
+   "trades": 180
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 3,
+    "top_pct": 0.3,
+    "stop_atr": 3.5
+   },
+   "is": 0.02157156149556888,
+   "oos": null,
+   "cagr": 0.0186841441925778,
+   "max_dd": -0.07756636714923992,
+   "trades": 180
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 5,
+    "top_pct": 0.1,
+    "stop_atr": 2.0
+   },
+   "is": 0.19857480025550864,
+   "oos": null,
+   "cagr": 0.016981583553065782,
+   "max_dd": -0.09049521020362528,
+   "trades": 110
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 5,
+    "top_pct": 0.1,
+    "stop_atr": 2.5
+   },
+   "is": 0.21540992425130917,
+   "oos": null,
+   "cagr": 0.016374275759178047,
+   "max_dd": -0.0864320251452646,
+   "trades": 110
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 5,
+    "top_pct": 0.1,
+    "stop_atr": 3.5
+   },
+   "is": 0.18795188605318944,
+   "oos": null,
+   "cagr": 0.014782032703677617,
+   "max_dd": -0.07504391444709246,
+   "trades": 110
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 5,
+    "top_pct": 0.2,
+    "stop_atr": 2.0
+   },
+   "is": 0.1846902091909927,
+   "oos": null,
+   "cagr": 0.018604936379811976,
+   "max_dd": -0.0864588021826801,
+   "trades": 140
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 5,
+    "top_pct": 0.2,
+    "stop_atr": 2.5
+   },
+   "is": 0.1962985632821248,
+   "oos": null,
+   "cagr": 0.017780755786209967,
+   "max_dd": -0.08417480510136455,
+   "trades": 140
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 5,
+    "top_pct": 0.2,
+    "stop_atr": 3.5
+   },
+   "is": 0.1738665328728102,
+   "oos": null,
+   "cagr": 0.01637346393753991,
+   "max_dd": -0.07533369924780753,
+   "trades": 140
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 5,
+    "top_pct": 0.3,
+    "stop_atr": 2.0
+   },
+   "is": 0.210661917005494,
+   "oos": null,
+   "cagr": 0.02668478220850168,
+   "max_dd": -0.08464480471764302,
+   "trades": 179
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 5,
+    "top_pct": 0.3,
+    "stop_atr": 2.5
+   },
+   "is": 0.22804439392341372,
+   "oos": null,
+   "cagr": 0.025498263119414943,
+   "max_dd": -0.08359031313099319,
+   "trades": 179
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 5,
+    "top_pct": 0.3,
+    "stop_atr": 3.5
+   },
+   "is": 0.21603245899557294,
+   "oos": null,
+   "cagr": 0.02456166290198092,
+   "max_dd": -0.08338149585720556,
+   "trades": 179
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 8,
+    "top_pct": 0.1,
+    "stop_atr": 2.0
+   },
+   "is": 0.18951184238318955,
+   "oos": null,
+   "cagr": 0.017855354279080027,
+   "max_dd": -0.07106407648352608,
+   "trades": 110
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 8,
+    "top_pct": 0.1,
+    "stop_atr": 2.5
+   },
+   "is": 0.18686260470617871,
+   "oos": null,
+   "cagr": 0.01648627488896315,
+   "max_dd": -0.07443612688220158,
+   "trades": 110
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 8,
+    "top_pct": 0.1,
+    "stop_atr": 3.5
+   },
+   "is": 0.18632617736976284,
+   "oos": null,
+   "cagr": 0.016259279634189605,
+   "max_dd": -0.07512261651202956,
+   "trades": 110
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 8,
+    "top_pct": 0.2,
+    "stop_atr": 2.0
+   },
+   "is": 0.10280145769646783,
+   "oos": null,
+   "cagr": 0.017136636431429153,
+   "max_dd": -0.08500133606379845,
+   "trades": 140
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 8,
+    "top_pct": 0.2,
+    "stop_atr": 2.5
+   },
+   "is": 0.09395024605198224,
+   "oos": null,
+   "cagr": 0.015550445147880732,
+   "max_dd": -0.0831773785116331,
+   "trades": 140
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 8,
+    "top_pct": 0.2,
+    "stop_atr": 3.5
+   },
+   "is": 0.1060851143386691,
+   "oos": null,
+   "cagr": 0.01614143178182359,
+   "max_dd": -0.08375291678838459,
+   "trades": 140
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 8,
+    "top_pct": 0.3,
+    "stop_atr": 2.0
+   },
+   "is": 0.034121763393576934,
+   "oos": null,
+   "cagr": 0.02223261847514557,
+   "max_dd": -0.09950876719265,
+   "trades": 180
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 8,
+    "top_pct": 0.3,
+    "stop_atr": 2.5
+   },
+   "is": 0.035731178029230835,
+   "oos": null,
+   "cagr": 0.02125193941080239,
+   "max_dd": -0.09873671399463657,
+   "trades": 180
+  },
+  {
+   "params": {
+    "s4_volume": 2.0,
+    "fail_days": 8,
+    "top_pct": 0.3,
+    "stop_atr": 3.5
+   },
+   "is": 0.05021799425372925,
+   "oos": null,
+   "cagr": 0.022191015620387278,
+   "max_dd": -0.09801976107198984,
+   "trades": 180
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 3,
+    "top_pct": 0.1,
+    "stop_atr": 2.0
+   },
+   "is": 0.11317336019636484,
+   "oos": null,
+   "cagr": 0.009533742405767986,
+   "max_dd": -0.06290448591890874,
+   "trades": 72
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 3,
+    "top_pct": 0.1,
+    "stop_atr": 2.5
+   },
+   "is": 0.12808518553417367,
+   "oos": null,
+   "cagr": 0.009174908480442001,
+   "max_dd": -0.06177978750129276,
+   "trades": 72
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 3,
+    "top_pct": 0.1,
+    "stop_atr": 3.5
+   },
+   "is": 0.13142458382774808,
+   "oos": null,
+   "cagr": 0.009070436782905977,
+   "max_dd": -0.06191777818941213,
+   "trades": 72
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 3,
+    "top_pct": 0.2,
+    "stop_atr": 2.0
+   },
+   "is": -0.07333648953132307,
+   "oos": null,
+   "cagr": 0.007707996990855337,
+   "max_dd": -0.07355727275365098,
+   "trades": 92
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 3,
+    "top_pct": 0.2,
+    "stop_atr": 2.5
+   },
+   "is": -0.07534493894633855,
+   "oos": null,
+   "cagr": 0.007173713182889951,
+   "max_dd": -0.07152484348765309,
+   "trades": 92
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 3,
+    "top_pct": 0.2,
+    "stop_atr": 3.5
+   },
+   "is": -0.0769661197102209,
+   "oos": null,
+   "cagr": 0.007082828928594687,
+   "max_dd": -0.07103287724895191,
+   "trades": 92
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 3,
+    "top_pct": 0.3,
+    "stop_atr": 2.0
+   },
+   "is": -0.059514128630417926,
+   "oos": null,
+   "cagr": 0.00985797226802676,
+   "max_dd": -0.07006270690708116,
+   "trades": 118
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 3,
+    "top_pct": 0.3,
+    "stop_atr": 2.5
+   },
+   "is": -0.04026909731634238,
+   "oos": null,
+   "cagr": 0.010188572253027717,
+   "max_dd": -0.07107308335962426,
+   "trades": 118
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 3,
+    "top_pct": 0.3,
+    "stop_atr": 3.5
+   },
+   "is": -0.039867222323500935,
+   "oos": null,
+   "cagr": 0.010239725996829208,
+   "max_dd": -0.07193460241976457,
+   "trades": 118
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 5,
+    "top_pct": 0.1,
+    "stop_atr": 2.0
+   },
+   "is": 0.31697804850284594,
+   "oos": null,
+   "cagr": 0.014512679882759283,
+   "max_dd": -0.07578832878678088,
+   "trades": 72
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 5,
+    "top_pct": 0.1,
+    "stop_atr": 2.5
+   },
+   "is": 0.3545429756830457,
+   "oos": null,
+   "cagr": 0.014530121534899187,
+   "max_dd": -0.0756512241008429,
+   "trades": 72
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 5,
+    "top_pct": 0.1,
+    "stop_atr": 3.5
+   },
+   "is": 0.35887901565964697,
+   "oos": null,
+   "cagr": 0.014349499052089154,
+   "max_dd": -0.07453221893879614,
+   "trades": 72
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 5,
+    "top_pct": 0.2,
+    "stop_atr": 2.0
+   },
+   "is": 0.2254750245905131,
+   "oos": null,
+   "cagr": 0.013000110498617268,
+   "max_dd": -0.08548710747203758,
+   "trades": 92
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 5,
+    "top_pct": 0.2,
+    "stop_atr": 2.5
+   },
+   "is": 0.2545519311504453,
+   "oos": null,
+   "cagr": 0.012809272049444598,
+   "max_dd": -0.08391633424837275,
+   "trades": 92
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 5,
+    "top_pct": 0.2,
+    "stop_atr": 3.5
+   },
+   "is": 0.26130616903440723,
+   "oos": null,
+   "cagr": 0.012824830094250617,
+   "max_dd": -0.08174451234147884,
+   "trades": 92
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 5,
+    "top_pct": 0.3,
+    "stop_atr": 2.0
+   },
+   "is": 0.17774585897038164,
+   "oos": null,
+   "cagr": 0.01516873606378355,
+   "max_dd": -0.09078336149960153,
+   "trades": 118
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 5,
+    "top_pct": 0.3,
+    "stop_atr": 2.5
+   },
+   "is": 0.19498419702883957,
+   "oos": null,
+   "cagr": 0.014122401838787546,
+   "max_dd": -0.08967002682578507,
+   "trades": 118
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 5,
+    "top_pct": 0.3,
+    "stop_atr": 3.5
+   },
+   "is": 0.20121559410875536,
+   "oos": null,
+   "cagr": 0.014379665976246958,
+   "max_dd": -0.08863342076072234,
+   "trades": 118
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 8,
+    "top_pct": 0.1,
+    "stop_atr": 2.0
+   },
+   "is": 0.31787555718045457,
+   "oos": null,
+   "cagr": 0.016291031684255275,
+   "max_dd": -0.04944347140191396,
+   "trades": 72
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 8,
+    "top_pct": 0.1,
+    "stop_atr": 2.5
+   },
+   "is": 0.32897799738867217,
+   "oos": null,
+   "cagr": 0.01552446389479134,
+   "max_dd": -0.04923235341946852,
+   "trades": 72
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 8,
+    "top_pct": 0.1,
+    "stop_atr": 3.5
+   },
+   "is": 0.3413042769459807,
+   "oos": null,
+   "cagr": 0.015635760018086753,
+   "max_dd": -0.04891723310841445,
+   "trades": 72
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 8,
+    "top_pct": 0.2,
+    "stop_atr": 2.0
+   },
+   "is": 0.1673727350406706,
+   "oos": null,
+   "cagr": 0.013328831659949802,
+   "max_dd": -0.0577512583939086,
+   "trades": 92
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 8,
+    "top_pct": 0.2,
+    "stop_atr": 2.5
+   },
+   "is": 0.1682018098225133,
+   "oos": null,
+   "cagr": 0.012367547033475201,
+   "max_dd": -0.05714608008806876,
+   "trades": 92
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 8,
+    "top_pct": 0.2,
+    "stop_atr": 3.5
+   },
+   "is": 0.19632059562195148,
+   "oos": null,
+   "cagr": 0.013292684573645852,
+   "max_dd": -0.05444301978126731,
+   "trades": 92
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 8,
+    "top_pct": 0.3,
+    "stop_atr": 2.0
+   },
+   "is": 0.04986865785598645,
+   "oos": null,
+   "cagr": 0.013488793898272622,
+   "max_dd": -0.11140684745930685,
+   "trades": 118
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 8,
+    "top_pct": 0.3,
+    "stop_atr": 2.5
+   },
+   "is": 0.04361963103080055,
+   "oos": null,
+   "cagr": 0.012580189752525506,
+   "max_dd": -0.1110424354296945,
+   "trades": 118
+  },
+  {
+   "params": {
+    "s4_volume": 3.0,
+    "fail_days": 8,
+    "top_pct": 0.3,
+    "stop_atr": 3.5
+   },
+   "is": 0.0640768404017175,
+   "oos": null,
+   "cagr": 0.013651610766311828,
+   "max_dd": -0.10988756115564424,
+   "trades": 118
+  }
+ ],
+ "chosen": {
+  "s4_volume": 3.0,
+  "fail_days": 8,
+  "top_pct": 0.1,
+  "stop_atr": 2.5
+ },
+ "n_trials_total": 101,
+ "note": "metric = information ratio of the book with idle cash in the benchmark, minus the benchmark (the selection return); the headline is the T-bill version. oos is null per row: out-of-sample values exist only for the stitched walk-forward path (folds.json)."
+}

@@ -1,0 +1,13 @@
+{
+ "frozen": {
+  "setups": [
+   "S4"
+  ],
+  "top_pct": 0.1,
+  "s4_volume": 3.0,
+  "fail_days": 5,
+  "stop_atr": 2.5
+ },
+ "frozen_at": "2026-12-14T08:56:03+00:00",
+ "n_trials": 101
+}

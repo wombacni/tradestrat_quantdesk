@@ -1,0 +1,109 @@
+# Momentum swing research (quantdesk/swing.py, scripts/research_momentum_swing.py).
+# Research only: not registered in config/strategies.yaml. Section "defaults" holds every
+# parameter of the simulator; "design" lists the one-at-a-time design questions (each variant is
+# a trial); "grid" is the final walk-forward grid; "frozen" is written by the driver when the
+# design is frozen, before the holdout is read.
+
+dev_end: "2021-12-31"            # development period ends here; the holdout starts the day after
+holdout_start: "2022-01-01"
+store_start: "2000-01-01"
+
+universes:
+  ndx100: {benchmark: QQQ, name: "Nasdaq-100 members as of each date"}
+  sp500: {benchmark: SPY, name: "S&P 500 members as of each date"}
+
+defaults:
+  # --- universe filters (point in time, on top of index membership)
+  min_price: 5.0                 # raw close
+  min_dollar_volume: 20000000     # 50-day mean of close x volume
+  min_history: 260               # valid bars before a stock may be ranked
+  # --- leaders
+  top_pct: 0.20                  # top share by composite momentum
+  trend_filter: true             # close > rising 50-day average > 200-day average
+  ma_rise_days: 10               # "rising": 50-day average above its value this many days ago
+  rs_filter: true                # 3- and 6-month return above the benchmark's
+  # --- setups: any of S1, S2, S3, S4 (decided at the close of t, entry from t+1)
+  setups: [S1]
+  s1_len: 20                     # buy-stop above the highest high of the last N days
+  s1_near: 0.05                  # only if the close is within this share of that high
+  s1_base: false                 # require a tight base ...
+  s1_base_len: 10                # ... the range of the last 10 days ...
+  s1_base_atr: 4.0               # ... below this many ATR
+  s2_ema: 10                     # pullback: leader closes below its 10-day EMA
+  s2_run_atr: 6.0                # after a run: (highest close of 15 days - lowest low of 40 days) / ATR
+  s2_depth_min: 0.5              # depth below the highest close of 15 days, in ATR
+  s2_depth_max: 4.0
+  s3_nr: 7                       # NR7 (narrowest range of N days) or an inside day
+  s4_gap: 0.03                   # gap up at least 3% ...
+  s4_gap_atr: 1.5                # ... and 1.5 ATR ...
+  s4_volume: 2.0                 # ... on at least twice the 50-day average volume
+  s4_days: 3                     # buy-stop above the gap day's high for this many days
+  s4_leader: true
+  cooldown: 5                    # days before the same stock may be re-entered after an exit
+  # --- exits
+  stop_atr: 2.5                  # initial stop: the higher of the setup low and entry - this many ATR
+  min_risk_atr: 1.0              # floor: the stop is at least this many ATR below the fill
+  fail_days: 5                   # failure exit: not up fail_r R at the close of day N
+  fail_r: 0.5
+  trail: chandelier              # chandelier | ema20
+  chandelier_atr: 3.0            # stop at the highest close less 3 ATR
+  partial: false                 # sell half at 2R, stop to break-even
+  partial_r: 2.0
+  partial_frac: 0.5
+  max_hold: 120
+  # --- market filter on new entries
+  market_filter: none            # none | 50 | 200 (benchmark close above its N-day average)
+  # --- portfolio
+  risk_pct: 0.0075               # of equity per trade
+  pos_cap: 0.20
+  max_positions: 8
+  max_gross: 1.0
+  min_pos: 0.01                  # smaller positions are not opened
+  max_stale: 5                   # days without a bar before a position is closed at the last close
+  # --- costs
+  cost_bps: 5.0                  # per side
+  slip_stop_bps: 5.0             # extra on stop entries and stop exits
+  cost_mult: 1.0                 # 2.0 = double cost
+
+# Design questions: answered one at a time on the development period, each variant a trial.
+# A variant is adopted only if the dev-period selection information ratio (book + benchmark on
+# idle cash, minus benchmark) and the 2010-2021 one both rise against the incumbent.
+design:
+  setups:
+    S1_20: {setups: [S1], s1_len: 20}
+    S1_50: {setups: [S1], s1_len: 50}
+    S1_20_base: {setups: [S1], s1_len: 20, s1_base: true}
+    S2: {setups: [S2]}
+    S3: {setups: [S3]}
+    S4: {setups: [S4]}
+    S1_base_S4: {setups: [S1, S4], s1_base: true}
+    ALL: {setups: [S1, S2, S3, S4]}
+  exits:
+    ema20: {trail: ema20}
+    fail3: {fail_days: 3}
+    fail8: {fail_days: 8}
+    partial: {partial: true}
+  leaders:
+    no_trend: {trend_filter: false}
+    no_rs: {rs_filter: false}
+    no_trend_no_rs: {trend_filter: false, rs_filter: false}
+    top10: {top_pct: 0.10}
+    top30: {top_pct: 0.30}
+  market:
+    m50: {market_filter: "50"}
+    m200: {market_filter: "200"}
+
+# Controls: plain momentum holding of the same leaders, monthly rebalance, same costs.
+control:
+  slots: [10, 20]
+
+# Final grid (walk-forward, expanding window, plateau selection) around the adopted design.
+# Axes marked ``needs`` apply only if that setup is traded.
+grid_axes:
+  s1_len: {values: [20, 50], needs: S1}
+  s4_volume: {values: [1.5, 2.0, 3.0], needs: S4}
+  fail_days: {values: [3, 5, 8]}
+  top_pct: {values: [0.10, 0.20, 0.30]}
+  stop_atr: {values: [2.0, 2.5, 3.5]}
+
+bootstrap_resamples: 2000

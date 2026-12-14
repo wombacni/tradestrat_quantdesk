@@ -166,6 +166,21 @@ def cmd_meta(cfg: dict, store_root=None, get=refdata.http_get) -> dict:
     return out
 
 
+def cmd_ndx(store_root=None, get=refdata.wikipedia_get) -> dict:
+    """Point-in-time Nasdaq-100 membership -> ``meta/ndx100_membership.csv`` (end exclusive)."""
+    m, info = refdata.fetch_ndx_membership(get)
+    store.atomic_write_csv(refdata.membership_to_csv(m),
+                           store.meta_dir(store_root) / "ndx100_membership.csv", index=False)
+    store.update_manifest("ndx100_membership", {
+        "provider": "wikipedia:Historical_components_of_the_Nasdaq-100", "url": info["url"],
+        "rows": len(m), "tickers": int(m["ticker"].nunique()), "start": info["first_date"],
+        "note": "change log from 2007-02-01 walked back from today's list, "
+                f"{len(info['inconsistencies'])} log inconsistencies"}, store_root)
+    log.info("Nasdaq-100 membership: %d intervals, %d tickers, first date %s",
+             len(m), m["ticker"].nunique(), info["first_date"])
+    return info
+
+
 def cmd_universe(cfg: dict, store_root=None, user_file: str | None = None,
                  get=refdata.http_get) -> pd.DataFrame:
     uni = build_universe(cfg, store_root, user_file, get)
@@ -433,7 +448,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="fetch_data.py", description="Download / maintain the local QuantDesk data store.")
     ap.add_argument("command", nargs="?", default="all",
                     choices=["all", "universe", "daily", "intraday", "meta", "quality", "status",
-                             "pack", "unpack", "import-csv"])
+                             "pack", "unpack", "import-csv", "ndx"])
     ap.add_argument("--config", default="config/data.yaml")
     ap.add_argument("--store", default=None, help="store root (default $QUANTDESK_STORE or "
                                                   "data/store)")
@@ -493,6 +508,8 @@ def main(argv: list[str] | None = None, provider_factory: Callable | None = None
 
     if cmd in ("meta", "all"):
         cmd_meta(cfg, root, get)
+    if cmd == "ndx":
+        cmd_ndx(root, *([get] if get is not refdata.http_get else []))
     if cmd in ("universe", "all"):
         cmd_universe(cfg, root, args.universe_file, get)   # a user file is merged in
     if cmd in ("daily", "all"):

@@ -1,0 +1,128 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2010-09-01",
+  "2021-12-31"
+ ],
+ "axes": {
+  "scheme": [
+   "P1",
+   "P2",
+   "P3"
+  ],
+  "view": [
+   "unlevered",
+   "vol_matched"
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "scheme": "P1",
+    "view": "unlevered"
+   },
+   "is": 0.7383087035890821,
+   "oos": 0.9860156181970843,
+   "cagr": 0.12221915153159668,
+   "max_dd": -0.1873906212467772,
+   "vol": 0.12488633566533974,
+   "ir_vs_spy": -0.3989771072558539,
+   "ir_lo": -0.8725548736899016,
+   "ir_hi": 0.03132700517530088,
+   "holdout_sharpe": 0.9788080839101803,
+   "holdout_ir": 0.4404535336272967,
+   "trades": null
+  },
+  {
+   "params": {
+    "scheme": "P1",
+    "view": "vol_matched"
+   },
+   "is": 0.7317103469421603,
+   "oos": 0.9993929423800664,
+   "cagr": 0.16125467821549977,
+   "max_dd": -0.21452237057677093,
+   "vol": 0.16292696006834487,
+   "ir_vs_spy": -0.01845930981099393,
+   "ir_lo": -0.5800193404421489,
+   "ir_hi": 0.5125016029274851,
+   "holdout_sharpe": 1.0596069356299367,
+   "holdout_ir": 0.5793471747607873,
+   "trades": null
+  },
+  {
+   "params": {
+    "scheme": "P2",
+    "view": "unlevered"
+   },
+   "is": 0.8080295748582245,
+   "oos": 1.0817523787037924,
+   "cagr": 0.006958483462005782,
+   "max_dd": -0.008799193347408862,
+   "vol": 0.0064295123773419225,
+   "ir_vs_spy": -0.9725272233634485,
+   "ir_lo": -1.5488763077977552,
+   "ir_hi": -0.5268908716367283,
+   "holdout_sharpe": 0.8878775730296521,
+   "holdout_ir": -0.591313922465986,
+   "trades": null
+  },
+  {
+   "params": {
+    "scheme": "P2",
+    "view": "vol_matched"
+   },
+   "is": -0.7623667952113069,
+   "oos": 0.27772520685944097,
+   "cagr": 0.003499551831039449,
+   "max_dd": -0.06108158633700589,
+   "vol": 0.012877244326229479,
+   "ir_vs_spy": -1.0182213295422509,
+   "ir_lo": -1.6045676523799817,
+   "ir_hi": -0.5570190639748579,
+   "holdout_sharpe": -2.996734453700362,
+   "holdout_ir": -0.8419502151282378,
+   "trades": null
+  },
+  {
+   "params": {
+    "scheme": "P3",
+    "view": "unlevered"
+   },
+   "is": 0.5923035805938692,
+   "oos": 0.9701592124224725,
+   "cagr": 0.1306841912589103,
+   "max_dd": -0.20096972206179475,
+   "vol": 0.13615940077936153,
+   "ir_vs_spy": -0.3092221023789995,
+   "ir_lo": -0.8688531291307482,
+   "ir_hi": 0.2322536659464197,
+   "holdout_sharpe": 1.0727375566758874,
+   "holdout_ir": 0.3963539692875037,
+   "trades": null
+  },
+  {
+   "params": {
+    "scheme": "P3",
+    "view": "vol_matched"
+   },
+   "is": 0.7565804701381257,
+   "oos": 1.0170361899269529,
+   "cagr": 0.16028104231351037,
+   "max_dd": -0.20248909651911495,
+   "vol": 0.15851531482562564,
+   "ir_vs_spy": -0.033766096624568996,
+   "ir_lo": -0.7246490362461058,
+   "ir_hi": 0.6356422879267956,
+   "holdout_sharpe": 1.0786009724958554,
+   "holdout_ir": 0.6646292320781941,
+   "trades": null
+  }
+ ],
+ "chosen": {
+  "scheme": "P2",
+  "view": "unlevered"
+ },
+ "n_trials_total": 554,
+ "note": "is = Sharpe over the full union window (every day the book holds a component, from 2004, fewer components early); oos = Sharpe over the headline window (at least three components in the P2 book, development period). P1 equal weight, P2 inverse volatility (headline of portfolio_multi), P3 inverse volatility without DAX and pairs (portfolio_core). vol_matched = LEVERED view (SPY's trailing volatility, cap 2x, financing T-bill + 0.5%), not the record's return path"
+}

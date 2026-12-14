@@ -1,0 +1,163 @@
+{
+ "command": ".venv/bin/python scripts/research_portfolio.py",
+ "run_date": "2026-12-14",
+ "git_sha": "50f2d99",
+ "design": "config/research/portfolio.yaml (pre-registered 2026-12-14T09:04Z, before any combined result)",
+ "data_source": "Component records' returns.csv; SPY, QQQ, IEF adjusted closes from the local store (in memory only, not saved)",
+ "returns_source": "P3 (inverse volatility, monthly) unlevered, net of component costs and 5 bp per unit of weight traded between components",
+ "components": {
+  "mom_ndx": {
+   "record": "history/snapshots/local-2026-12-14/mom_rot_ndx100",
+   "run_date": "2026-12-14",
+   "id": "mom_rot_ndx100",
+   "first_oos_day": "2010-03-01",
+   "trials": 36,
+   "command": "python scripts/research_momentum_rotation.py --only mom_rot_ndx100"
+  },
+  "mom_sp": {
+   "record": "history/snapshots/local-2026-12-14/mom_rot_sp500",
+   "run_date": "2026-12-14",
+   "id": "mom_rot_sp500",
+   "first_oos_day": "2005-01-03",
+   "trials": 38,
+   "command": "python scripts/research_momentum_rotation.py --only mom_rot_sp500"
+  },
+  "etf_rev": {
+   "record": "history/snapshots/local-2026-12-14/meanrev_etf_opt",
+   "run_date": "2026-12-14",
+   "id": "meanrev_etf_opt",
+   "first_oos_day": "2011-01-03",
+   "trials": 72,
+   "command": "python scripts/research_meanrev_ext.py opt"
+  }
+ },
+ "windows": {
+  "A_headline": [
+   "2010-09-01",
+   "2021-12-31"
+  ],
+  "A_holdout": [
+   "2022-01-01",
+   "2026-12-11"
+  ],
+  "A_all": [
+   "2010-09-01",
+   "2026-12-11"
+  ],
+  "B_union": [
+   "2004-08-02",
+   "2026-12-11"
+  ]
+ },
+ "stress_windows": {
+  "2008 crisis (2008-09-01 to 2009-03-09)": [
+   "2008-09-01",
+   "2009-03-09"
+  ],
+  "2020 crash (2020-02-19 to 2020-03-23)": [
+   "2020-02-19",
+   "2020-03-23"
+  ],
+  "2022 bear (2022-01-03 to 2022-10-12)": [
+   "2022-01-03",
+   "2022-10-12"
+  ]
+ },
+ "record_flags": "oos = 1 from the first day three components are in the P2 book (2010-09-01); holdout = 1 from 2022-01-01. Days before the book's first weights are not in the file; earlier days in the file (oos = 0) are the full-union view with fewer components",
+ "cash": "Idle cash is not modelled: the book is fully allocated among available components; the components handle their own cash. The volatility-matched view earns the T-bill rate on unlevered cash and pays T-bill + 0.5% on borrowing.",
+ "costs": "Component paths already net of their costs (ret; ret_2x at double). Rebalancing 5 bp per unit of weight traded (10 bp in the double-cost version).",
+ "known_biases": [
+  "The components were picked after their results were seen: the combination is optimistic (selection bias), and its deflated Sharpe counts only the trials we know of",
+  "Inherits each component's biases: survivorship (no delisted stocks) in the momentum books",
+  "Component out-of-sample paths are walk-forward with parameters re-chosen each fold; the book adds one more layer of choice (scheme) on top"
+ ],
+ "vol_matched_levered": {
+  "label": "LEVERED view, not the record's return path: P3 scaled to SPY's trailing 252-day volatility at month ends, cap 2x, borrowing at T-bill + 0.5%, unlevered cash at the T-bill rate, 5 bp per unit of leverage changed",
+  "windows": {
+   "A_headline": {
+    "sharpe": 1.0170361899269529,
+    "cagr": 0.16028104231351037,
+    "vol": 0.15851531482562564,
+    "max_dd": -0.20248909651911495,
+    "sharpe_lo": 0.5447520466677992,
+    "sharpe_hi": 1.4567378687252746,
+    "ir": -0.033766096624568996,
+    "ir_lo": -0.7246490362461058,
+    "ir_hi": 0.6356422879267956,
+    "bench_cagr": 0.1629239017291504,
+    "bench_vol": 0.16653868816157913,
+    "mean_leverage": 1.1827169123431203,
+    "share_at_cap": 0.0,
+    "sharpe_diff_vs_spy": {
+     "diff": 0.026798170137203953,
+     "lo": -0.497991631228111,
+     "hi": 0.48686097594183003,
+     "n": 2887
+    }
+   },
+   "A_holdout": {
+    "sharpe": 1.0786009724958554,
+    "cagr": 0.18903394910451254,
+    "vol": 0.17467053171004168,
+    "max_dd": -0.1684923826510345,
+    "sharpe_lo": 0.24788895310517328,
+    "sharpe_hi": 1.9018448645255603,
+    "ir": 0.6646292320781941,
+    "ir_lo": -0.13777228896959567,
+    "ir_hi": 1.514049962489745,
+    "bench_cagr": 0.09467668712603228,
+    "bench_vol": 0.17315540087086614,
+    "mean_leverage": 1.2306003565721484,
+    "share_at_cap": 0.0,
+    "sharpe_diff_vs_spy": {
+     "diff": 0.4697499848586332,
+     "lo": -0.10074164764015153,
+     "hi": 1.087543042827207,
+     "n": 1278
+    }
+   },
+   "A_all": {
+    "sharpe": 1.0362673717401074,
+    "cagr": 0.16902893173585887,
+    "vol": 0.1636228520170329,
+    "max_dd": -0.20248909651911495,
+    "sharpe_lo": 0.6467937450211295,
+    "sharpe_hi": 1.4179864957725252,
+    "ir": 0.20009122826536418,
+    "ir_lo": -0.3766728160407456,
+    "ir_hi": 0.7432367227193822,
+    "bench_cagr": 0.1415421214866579,
+    "bench_vol": 0.16858459248301308,
+    "mean_leverage": 1.1974095994318832,
+    "share_at_cap": 0.0,
+    "sharpe_diff_vs_spy": {
+     "diff": 0.16631981113570943,
+     "lo": -0.24444843122467563,
+     "hi": 0.5269311875575741,
+     "n": 4165
+    }
+   },
+   "B_union": {
+    "sharpe": 0.7565804701381257,
+    "cagr": 0.13058049729671128,
+    "vol": 0.18477759557909057,
+    "max_dd": -0.5440253284721808,
+    "sharpe_lo": 0.33414611766567087,
+    "sharpe_hi": 1.1947572045584134,
+    "ir": 0.1797884008881175,
+    "ir_lo": -0.256976908780611,
+    "ir_hi": 0.6184867533603137,
+    "bench_cagr": 0.1040280788770227,
+    "bench_vol": 0.1913080089103637,
+    "mean_leverage": 1.0804519747745718,
+    "share_at_cap": 0.0,
+    "sharpe_diff_vs_spy": {
+     "diff": 0.143456112693151,
+     "lo": -0.15729574105930183,
+     "hi": 0.4113332129862071,
+     "n": 5319
+    }
+   }
+  }
+ }
+}
