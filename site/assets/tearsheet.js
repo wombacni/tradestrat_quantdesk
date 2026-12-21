@@ -6,6 +6,7 @@ import {
   isNum, fNum, fSg, fPct, fSgnPct, dir, MONTHS, dShort, dLong, yr, dur, thousands, VLABEL, METRIC,
   pill, stagePill, famLabel, figStrip, bindFigs, table, bindTable, more, bindMore, pairBars, copyText,
 } from "./lab-kit.js";
+import { NOTES } from "./strategy-notes.js";
 
 const PERIODS = [["oos", "Out of sample"], ["holdout", "Holdout"], ["since_2010", "Since 2010"], ["full", "Full period"]];
 const periodPick = {}; // remembered per strategy while the page stays open
@@ -80,7 +81,7 @@ export async function tearsheet(view, id, tab, ctx) {
   function render() {
     root.innerHTML = "";
     if (cur === "live") { root.innerHTML = `<div id="live-root"></div>`; ctx.liveInto($("#live-root"), id, sub); return; }
-    RENDER[cur](root, t, { P: P(), pk, bmName, info });
+    RENDER[cur](root, t, { P: P(), pk, bmName, info, id });
     bindInfo(root); bindTable(root); bindMore(root);
   }
   $("#ts-tabs").addEventListener("click", (e) => {
@@ -511,9 +512,11 @@ function historyTab(root, t) {
 }
 
 // ------------------------------------------------------------------ method
-function method(root, t, { bmName, info }) {
+function method(root, t, { bmName, info, id }) {
   const m = t.meta || {}, bm = t.benchmark || {}, w = t.windows || {};
   const list = (a) => (Array.isArray(a) ? a.join(", ") : a);
+  const note = NOTES[id];
+  const how = note ? card("How it works", `<p class="lede-s">${esc(note.summary)}</p><ul class="caveats">${note.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><dl class="kvl"><div><dt>Why it may work</dt><dd>${esc(note.why)}</dd></div><div><dt>Main risk</dt><dd>${esc(note.risks)}</dd></div></dl>`, {}) : "";
   const kv = [
     ["Data source", m.data_source || info.source], ["Universe", info.universe || list(m.universe)], ["Result series", m.returns_source],
     ["Costs", m.cost_note], ["Idle cash", m.cash], ["Trade log", m.trades_scope || t.trades?.scope_note],
@@ -524,7 +527,8 @@ function method(root, t, { bmName, info }) {
   ].filter(([, v]) => v);
   const cav = [...new Set([...(info.caveats || []), ...(m.known_biases || [])])];
   root.innerHTML = `
-    ${card("How this was measured", `<dl class="kvl">${kv.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`, {})}
+    ${how}
+    ${card("How this was measured", `<dl class="kvl">${kv.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`, { cls: note ? "mt" : "" })}
     <div class="mt">${card("Caveats and known biases", cav.length ? `<ul class="caveats">${cav.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : none("None recorded."), { meta: `${cav.length}` })}</div>
     ${(t.data_notes || []).length ? `<div class="mt">${card("Data notes", `<ul class="caveats">${t.data_notes.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>`, {})}</div>` : ""}
     ${m.command ? `<div class="mt">${card("Reproduce", `<pre class="code" id="me-cmd">${esc(m.command)}</pre><button class="more-btn" id="me-copy">Copy command</button>`, { meta: "" })}</div>` : ""}`;
