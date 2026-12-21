@@ -1,0 +1,42 @@
+name: Market clock
+
+# Starts the timed runs on time (scripts/market_clock.py). GitHub delays `schedule:` runs by
+# hours, but starts dispatched runs within seconds, so one job waits through the day and
+# dispatches the data refresh, the 15:38 ET paper job and the close run. Several start times,
+# because any one of them may come late: a second clock waits in the queue, and a clock that
+# starts when the day is done ends at once. Before the 6-hour job limit it hands over to a new one.
+on:
+  schedule:
+    - cron: "11 */2 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Set by the clock at a handover: time of the last event it started"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  actions: write             # to start pages.yml, paper.yml and itself
+
+concurrency:
+  group: market-clock
+  cancel-in-progress: false
+
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Run the clock
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SINCE: ${{ github.event.inputs.since }}
+        run: python scripts/market_clock.py --since "$SINCE"

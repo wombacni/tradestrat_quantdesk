@@ -19,6 +19,7 @@ def test_crons_and_close_run_string():
     assert "github.event.schedule == '7,37 6-21 * * 1-5'" in text
     inputs = doc[True]["workflow_dispatch"]["inputs"]
     assert inputs["refresh"]["default"] is False                    # dispatch spends nothing by default
+    assert inputs["close"]["default"] is False and "inputs.close == 'true'" in text
 
 
 def test_data_secrets_on_exactly_one_step():

@@ -51,7 +51,8 @@ good enough for this book.
    `trade_tolerance` per book and symbol, no shorts, sells first). The core book plans per
    sub-sleeve; at a month end it first moves capital between sub-sleeves to the new
    inverse-volatility weights (cash transfers inside the ledger, positions resized).
-2. The trade job (`paper.yml`, 15:38 ET, window 12 to 25 minutes before the close) adds the books'
+2. The trade job (`paper.yml`, 15:38 ET, window 12 to 25 minutes before the close; started by the
+   market clock, `market-clock.yml`, because GitHub runs crons hours late) adds the books'
    signed share intents per symbol into **one net market-on-close order per symbol**
    (`client_order_id` `qd-<day>-n-<symbol>`, idempotent: a symbol with an order today is never
    planned again; a failed order is retried as `-r1`). It writes the books' own intents to

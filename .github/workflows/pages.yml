@@ -4,6 +4,9 @@ name: Build data & deploy dashboard
 # cache (orphan branch `market-cache`), then build the static site from that cache. The browser
 # never calls a data API, so opening the page costs zero credits.
 #
+# GitHub starts scheduled runs hours late, so the crons are a backup. The market clock
+# (market-clock.yml) dispatches this workflow at the same minutes: refresh=true or close=true.
+#
 #  - intraday  `7,37 6-21 * * 1-5`: refetch only stale items of open markets, within the Twelve
 #              Data budget (640 of 800 credits a day). Offsets avoid the top-of-hour congestion.
 #              A run with nothing open and nothing due sets noop=true and skips build and deploy.
@@ -21,6 +24,10 @@ on:
     inputs:
       refresh:
         description: "Fetch fresh market data (spends Twelve Data credits)"
+        type: boolean
+        default: false
+      close:
+        description: "Close run: fetch, record metrics and the paper book, commit history"
         type: boolean
         default: false
 
@@ -63,7 +70,7 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           # the close cron: keep this expression in step with `schedule:` above
-          CLOSE_RUN: ${{ github.event.schedule == '30 22 * * 1-5' }}
+          CLOSE_RUN: ${{ github.event.schedule == '30 22 * * 1-5' || github.event.inputs.close == 'true' }}
           INTRADAY_RUN: ${{ github.event.schedule == '7,37 6-21 * * 1-5' }}
           REFRESH: ${{ github.event.inputs.refresh }}
         run: |

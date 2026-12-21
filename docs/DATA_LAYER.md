@@ -342,6 +342,12 @@ Top-level fields:
 | Push to main, `workflow_dispatch` | | `cache-only` (zero credits) unless the dispatch input `refresh: true` | 0 |
 | Smoke test (WP0) | `workflow_dispatch` only, separate workflow | `smoke` | ≤ 24 |
 
+- **Market clock.** GitHub started this repo's scheduled runs 1 to more than 10 hours late (15 to 18
+  Dec 2026), while dispatched runs start within seconds. `market-clock.yml` therefore keeps one job up
+  during the day (`scripts/market_clock.py`) that dispatches the refresh at :07 and :37, the paper job
+  22 minutes before the NYSE close and the close run (`close=true`) at 22:30 UTC. The crons above stay
+  as a backup; a double start does no harm. Its own start still depends on GitHub's scheduler, so it
+  has a start time every two hours and hands over to a new job before the 6-hour limit.
 - **Offsets.** `:07` and `:37` avoid the top-of-hour congestion. A late run is harmless because the
   TTLs, not the clock, decide.
 - **Concurrency.** Keep the group `pages` with `cancel-in-progress: false`; at most one run is queued.

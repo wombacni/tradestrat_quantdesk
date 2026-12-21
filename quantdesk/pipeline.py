@@ -12,7 +12,7 @@ import logging
 import math
 import os
 import subprocess
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -514,8 +514,10 @@ def main():
             from .feeds.cache import Cache
             from .feeds.run import close_rollup
 
-            n = close_rollup(Cache(cfgmod_cache_dir("config/data_sources.yaml")),
-                             datetime.now(UTC).strftime("%Y-%m-%d"))
+            # a close run may start after midnight UTC: roll up yesterday's comparisons as well
+            cache, today = Cache(cfgmod_cache_dir("config/data_sources.yaml")), datetime.now(UTC)
+            n = sum(close_rollup(cache, d.strftime("%Y-%m-%d"))
+                    for d in (today - timedelta(days=1), today))
             log.info("data quality: %d deviation rows rolled up", n)
         except Exception as exc:
             log.warning("deviation roll-up skipped: %s", exc)

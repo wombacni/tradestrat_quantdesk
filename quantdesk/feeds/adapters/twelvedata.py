@@ -150,7 +150,8 @@ class TwelveData(AdapterBase):
             df.index = pd.to_datetime(df["datetime"].str[:10])
             for c in ("open", "high", "low", "close", "volume"):
                 df[c] = pd.to_numeric(df.get(c), errors="coerce")
-            out[s.id] = df[["open", "high", "low", "close", "volume"]].sort_index()
+            df = df[["open", "high", "low", "close", "volume"]].sort_index(kind="stable")
+            out[s.id] = df[~df.index.duplicated(keep="last")]       # some dates come twice
         return out
 
     def daily(self, spec: Spec, outputsize: int = 5,
