@@ -69,11 +69,11 @@ export const NOTES = {
     risks: "Momentum crashes when past winners reverse sharply (Daniel and Moskowitz 2016), and five names make the book concentrated.",
   },
   mom_rot_sp500: {
-    summary: "Holds the five S&P 500 members with the best 6-month return, skipping the last month, rebalanced monthly, using each date's real membership.",
+    summary: "Holds the five S&P 500 members with the best 6-month return, skipping the last month, weighted by inverse volatility and rebalanced monthly, using each date's real membership.",
     steps: [
       "Universe: S&P 500 members on each date, counting only names with a price in the store.",
       "Signal: 6-month return skipping the last month (126-day lookback, 21-day skip).",
-      "Holds the top 5, with no rank buffer and no trend or volatility overlay.",
+      "Holds the top 5 weighted by inverse volatility (calmer names get more; one name can reach about 40%), with no rank buffer and no trend or volatility overlay.",
       "Weights are set at the close of day t and earn from t+1. Costs are 5 bp per unit of turnover.",
     ],
     why: "It is the same cross-sectional momentum effect as the Nasdaq-100 version (Jegadeesh and Titman 1993), on a broader universe.",
