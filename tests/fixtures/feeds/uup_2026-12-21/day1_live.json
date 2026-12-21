@@ -1,0 +1,4 @@
+{"note": "hand-built from the 21 Dec 2026 probe values: UUP went ex-distribution on 21 Dec, Yahoo had Dividends = 0 and Adj Close == Close",
+ "id": "UUP", "prev_close": 30.49, "live": 29.6952, "proxy": "DX-Y.NYB", "proxy_ret": 0.0005,
+ "beta": 0.85, "resid_sigma": 0.003, "month": 12, "distribution_months": [12],
+ "yahoo": {"dividends": 0.0, "adj_close_equals_close": true}}
