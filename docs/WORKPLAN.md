@@ -1,6 +1,6 @@
 # Work plan: 21 Dec 2026 (owner away; work runs autonomously)
 
-last_update: 2026-12-21T20:15+01:00 by main session (T4b running)
+last_update: 2026-12-21T22:23+01:00 by main session (resumed; merging T4b, then smoke test and T6)
 status: in progress
 
 The owner asked, on 21 Dec 2026 at 18:13 CET, for the following, to be pushed and merged without asking:
