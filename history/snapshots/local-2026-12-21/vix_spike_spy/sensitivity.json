@@ -1,0 +1,138 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2002-01-11",
+  "2021-12-31"
+ ],
+ "axes": {
+  "W": [
+   504
+  ],
+  "q": [
+   90,
+   95,
+   97.5
+  ],
+  "H": [
+   5,
+   10,
+   21
+  ]
+ },
+ "chosen": {
+  "W": 504,
+  "q": 97.5,
+  "H": 5
+ },
+ "n_trials_total": 106,
+ "rows": [
+  {
+   "params": {
+    "W": 504,
+    "q": 90,
+    "H": 5
+   },
+   "is": 0.1833691535068854,
+   "oos": null,
+   "cagr": null,
+   "max_dd": null,
+   "trades": null
+  },
+  {
+   "params": {
+    "W": 504,
+    "q": 90,
+    "H": 10
+   },
+   "is": 0.18380311300778746,
+   "oos": null,
+   "cagr": null,
+   "max_dd": null,
+   "trades": null
+  },
+  {
+   "params": {
+    "W": 504,
+    "q": 90,
+    "H": 21
+   },
+   "is": 0.2284708897409564,
+   "oos": null,
+   "cagr": null,
+   "max_dd": null,
+   "trades": null
+  },
+  {
+   "params": {
+    "W": 504,
+    "q": 95,
+    "H": 5
+   },
+   "is": 0.22423253126246023,
+   "oos": null,
+   "cagr": null,
+   "max_dd": null,
+   "trades": null
+  },
+  {
+   "params": {
+    "W": 504,
+    "q": 95,
+    "H": 10
+   },
+   "is": 0.16475729965758296,
+   "oos": null,
+   "cagr": null,
+   "max_dd": null,
+   "trades": null
+  },
+  {
+   "params": {
+    "W": 504,
+    "q": 95,
+    "H": 21
+   },
+   "is": 0.2015366784634593,
+   "oos": null,
+   "cagr": null,
+   "max_dd": null,
+   "trades": null
+  },
+  {
+   "params": {
+    "W": 504,
+    "q": 97.5,
+    "H": 5
+   },
+   "is": 0.2049940228522823,
+   "oos": null,
+   "cagr": null,
+   "max_dd": null,
+   "trades": null
+  },
+  {
+   "params": {
+    "W": 504,
+    "q": 97.5,
+    "H": 10
+   },
+   "is": 0.20587171101195428,
+   "oos": null,
+   "cagr": null,
+   "max_dd": null,
+   "trades": null
+  },
+  {
+   "params": {
+    "W": 504,
+    "q": 97.5,
+    "H": 21
+   },
+   "is": 0.1958660178862828,
+   "oos": null,
+   "cagr": null,
+   "max_dd": null,
+   "trades": null
+  }
+ ]
+}

@@ -245,3 +245,63 @@ export const NOTES = {
     risks: "Futures prices are not in the store, so the basis, the roll and the future's own session are not modelled, and the costs are unverified.",
   },
 };
+
+// VIX research of 21 Dec 2026 (docs/research/vix-plan.md, results in docs/research/vix-results.md).
+// Standalone S&P 500 / cash rules and overlays on six existing strategies. Lag 1 throughout: the
+// weight decided at the close of t uses SPY, VIX and VIX3M through t-1.
+Object.assign(NOTES, {
+  vix_term_regime: {
+    summary: "Holds SPY while the VIX is not above its three-month counterpart (VIX/VIX3M at or below a threshold), otherwise cash (BIL).",
+    steps: [
+      "Signal: ratio VIX/VIX3M of the previous day; threshold chosen each year from 0.95, 1.00 and 1.05 using earlier years only.",
+      "Long SPY when the ratio is at or below the threshold, otherwise BIL; the weight is set at the close of t from data through t-1 and earns from t+1.",
+      "Costs: 5 bp per side on SPY and 1 bp on BIL; data from 2006-07 (when VIX3M starts).",
+      "Compared with SPY and with a constant SPY/cash blend that has the same average exposure.",
+    ],
+    why: "A VIX above its three-month level (backwardation) has historically marked stress that tends to persist for days to weeks.",
+    risks: "The cash index ratio is not a futures basis, whipsaws around the threshold, and a slow grind lower (2022) gives little warning.",
+  },
+  vix_spike_spy: {
+    summary: "Buys SPY for 5 to 21 days after the VIX reaches an extreme percentile of its last two years, otherwise holds cash.",
+    steps: [
+      "Event: VIX of the previous day at or above the 90th, 95th or 97.5th percentile of its trailing 504 days.",
+      "Hold SPY for 5, 10 or 21 trading days after the event (a new event restarts the clock), otherwise BIL.",
+      "Parameters chosen each year by walk-forward from earlier years; weights set at the close of t and earn from t+1.",
+      "Judged by Sharpe and by return per unit of exposure against a matched-exposure SPY/cash blend; a bootstrap over episodes is reported next to the daily one.",
+    ],
+    why: "Very high implied volatility has often been followed by positive short-horizon equity returns (Copeland and Copeland 1999; Giot).",
+    risks: "Only about 15 independent episodes, mostly crises; the market is often still falling in the first days after a spike.",
+  },
+  vix_vrp_spy: {
+    summary: "Holds SPY for a month when the variance risk premium (squared VIX minus recent realised variance) is high relative to its own history, otherwise cash.",
+    steps: [
+      "Month-end signal: VIX squared over 252 minus the mean squared daily SPY return over 21 or 63 days.",
+      "Hold SPY next month if the expanding-window percentile of that premium is at or above 0.33 or 0.5, otherwise BIL.",
+      "Parameters chosen each year by walk-forward; the signal uses data through t-1 and earns from t+1.",
+      "Judged against SPY and a matched-exposure SPY/cash blend.",
+    ],
+    why: "The variance risk premium predicts equity returns at quarterly horizons (Bollerslev, Tauchen and Zhou 2009).",
+    risks: "Daily-return realised variance is a rough proxy, there are about 190 monthly observations, and the effect is weak out of sample.",
+  },
+});
+
+const OVERLAY_NOTES = {
+  o1: ["term structure", "Cuts exposure to 0% or 50% while VIX/VIX3M is above a threshold (0.95, 1.00 or 1.05), back to full when it falls 0.03 below it."],
+  o2: ["VIX percentile", "Halves exposure while the VIX is at or above the 80th, 90th or 95th percentile of its trailing 252 or 756 days."],
+  o3: ["volatility targeting", "Scales exposure by target over recent volatility (21, 42 or 63 days) of the strategy's own returns, never above 1; the target is the expanding median of that volatility."],
+};
+for (const base of ["mom_rot_ndx100", "mom_rot_sp500", "mom_rot_sectors", "dual_momentum_etf", "meanrev_etf_opt", "portfolio_core"]) {
+  for (const [k, [label, rule]] of Object.entries(OVERLAY_NOTES)) {
+    NOTES[`${base}__ov_${k}`] = {
+      summary: `Test of a VIX overlay (${label}) on ${base}: ${rule} The removed exposure sits in T-bills (BIL).`,
+      steps: [
+        "Overlay return = m x the strategy's stored daily return + (1 - m) x BIL return; m is decided at the close of t from VIX, VIX3M and the strategy's returns through t-1 and applies to the return of t+1.",
+        "Cost: 5 bp per side on every change of m (10 bp at double cost).",
+        "One parameter set for all six strategies, chosen each year by walk-forward on the five momentum and book strategies (meanrev_etf_opt excluded from the choice).",
+        "Judged against the unchanged strategy on the same days with a paired bootstrap; acceptance criteria were fixed before the run.",
+      ],
+      why: "Reducing exposure when volatility is high can limit drawdowns of momentum strategies (Barroso and Santa-Clara 2015; Daniel and Moskowitz 2016).",
+      risks: "Out of sample, volatility management often does not pay for itself (Cederburg et al. 2020): de-risked rebounds and the cost of switching can outweigh the saved drawdown. This is a test, not applied to the strategy.",
+    };
+  }
+}
