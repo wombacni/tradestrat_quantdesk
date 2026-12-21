@@ -1,0 +1,235 @@
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from quantdesk.feeds import calendar, planner, run
+from quantdesk.feeds import config as cfgmod
+from quantdesk.feeds.adapters.finnhub import Finnhub
+from quantdesk.feeds.adapters.official import Official
+from quantdesk.feeds.adapters.twelvedata import TwelveData
+from quantdesk.feeds.adapters.yahoo import Yahoo
+from quantdesk.feeds.budget import DailyLedger
+from quantdesk.feeds.cache import Cache
+from quantdesk.feeds.schema import Quote
+
+SRC = cfgmod.load()
+KEY = "0123456789abcdef0123456789abcdef"
+
+
+def ts(s):
+    return pd.Timestamp(s, tz="UTC")
+
+
+def hist(n, last, final=True, base=100.0):
+    idx = pd.bdate_range(end=last, periods=n)
+    px = base * np.exp(np.cumsum(np.random.default_rng(1).normal(0, 0.01, n)))
+    return pd.DataFrame({"open": px, "high": px, "low": px, "close_raw": px, "close_adj": px,
+                         "volume": 1e6, "final": final}, index=idx)
+
+
+def warm(cache: Cache, now, fetched_ago_min=600):
+    """A cache as the previous run left it: full histories, final quotes of the last session."""
+    now = ts(now)
+    for a in SRC.assets.values():
+        last = pd.Timestamp(planner.last_closed_session(planner.mic_of(a), now))
+        if a.td:
+            cache.write_daily("twelvedata", a.id, hist(1300, last))
+        if "yahoo" in a.daily:
+            cache.write_daily("yahoo", a.id, hist(1300, last))
+    for source in ("twelvedata", "yahoo", "finnhub"):
+        qs = {}
+        for a in [*SRC.assets.values(), *SRC.yield_live()]:
+            if source not in a.live or (source == "twelvedata" and not a.td):
+                continue
+            mic = planner.mic_of(a)
+            d = planner.last_closed_session(mic, now)
+            close = calendar.session(mic, d)[1]
+            qs[a.id] = Quote(id=a.id, source=source, source_symbol=a.id, price=100.0,
+                             prev_close=99.0, asset_class=a.cls, mic=mic, session_date=str(d),
+                             ts_utc=close.strftime("%Y-%m-%dT%H:%M:%SZ"), is_final=True,
+                             fetched_utc=(now - pd.Timedelta(minutes=fetched_ago_min))
+                             .strftime("%Y-%m-%dT%H:%M:%SZ"))
+        cache.write_quotes(source, qs)
+    for y in SRC.yields.values():
+        for spec in [y["history"], *y.get("checks", [])]:
+            exp = planner.expected_date(spec, now)
+            idx = pd.bdate_range(end=pd.Timestamp(exp), periods=60)
+            cache.write_official(planner._official_name(spec),
+                                 pd.Series(4.0 + np.arange(60) * 0.001, index=idx))
+    cache.save_state()
+
+
+def mk(tmp_path, now, spent=0):
+    cache = Cache(tmp_path / "c")
+    warm(cache, now)
+    ledger = DailyLedger(tmp_path / "c" / "budget.json", 640, 40, today=str(ts(now).date()))
+    if spent:
+        ledger.spend(spent)
+    return cache, ledger
+
+
+AVAIL = {"twelvedata": True, "yahoo": True, "finnhub": False}
+
+
+def test_plan_us_afternoon(tmp_path):
+    cache, ledger = mk(tmp_path, "2026-12-21 15:37")
+    p = planner.plan(SRC, cache, ts("2026-12-21 15:37"), "intraday", ledger, AVAIL)
+    assert len([a for a in p.td_quotes if a.cls == "etf"]) == 27
+    assert len([a for a in p.td_quotes if a.cls == "fx"]) == 3
+    assert p.td_credits == 30 and not p.td_backfill and not p.td_final
+    ids = {a.id for a in p.yahoo_live}
+    assert {"^GSPC", "SPY", "^VIX", "^GDAXI", "GC=F"} <= ids and "^N225" not in ids
+    assert "US10Y" in ids                     # Yahoo CBOE yield index
+    assert not p.official and not p.noop
+
+
+def test_plan_europe_morning_only_fx_on_td(tmp_path):
+    cache, ledger = mk(tmp_path, "2026-12-21 09:07")
+    p = planner.plan(SRC, cache, ts("2026-12-21 09:07"), "intraday", ledger, AVAIL)
+    assert {a.cls for a in p.td_quotes} == {"fx"} and p.td_credits == 3
+    ids = {a.id for a in p.yahoo_live}
+    assert {"^STOXX50E", "^GDAXI", "^FTSE"} <= ids and "SPY" not in ids and "^N225" not in ids
+
+
+@pytest.mark.parametrize("now", ["2026-12-19 15:37", "2026-12-25 15:37", "2026-12-20 08:07"])
+def test_plan_weekend_and_holiday_is_noop(tmp_path, now):
+    cache, ledger = mk(tmp_path, now)
+    p = planner.plan(SRC, cache, ts(now), "intraday", ledger, AVAIL)
+    assert p.noop, (p.td_quotes[:3], [a.id for a in p.yahoo_live][:5], p.official)
+
+
+def test_full_day_budget_under_cap(tmp_path):
+    cache, ledger = mk(tmp_path, "2026-12-21 06:00")
+    total, runs = 0, 0
+    t = ts("2026-12-21 06:07")
+    while t <= ts("2026-12-21 21:37"):
+        p = planner.plan(SRC, cache, t, "intraday", ledger, AVAIL)
+        total += p.td_credits
+        ledger.spend(p.td_credits)
+        for source, assets in (("twelvedata", p.td_quotes), ("yahoo", p.yahoo_live)):
+            qs = cache.read_quotes(source)
+            for a in assets:
+                mic = planner.mic_of(a)
+                d = calendar.last_session(mic, t)
+                q = Quote(id=a.id, source=source, source_symbol=a.id, price=100, mic=mic,
+                          session_date=str(d), ts_utc=t.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                          fetched_utc=t.strftime("%Y-%m-%dT%H:%M:%SZ"))
+                qs[a.id] = run.mark_final(q, mic, t)
+            cache.write_quotes(source, qs)
+        runs += 1
+        t += pd.Timedelta(minutes=30)
+    assert runs == 32 and total <= 640
+    assert 350 <= total <= 560, total        # design arithmetic: about 480 plus post-close quotes
+
+
+def test_ledger_near_cap_keeps_priority_only(tmp_path):
+    cache, ledger = mk(tmp_path, "2026-12-21 15:37", spent=630)
+    p = planner.plan(SRC, cache, ts("2026-12-21 15:37"), "intraday", ledger, AVAIL)
+    assert p.td_credits <= 10 and p.dropped
+    assert not p.td_backfill
+
+
+def test_backfill_when_history_missing_is_low_priority(tmp_path):
+    cache = Cache(tmp_path / "c")
+    ledger = DailyLedger(tmp_path / "c" / "budget.json", 640, 40, today="2026-12-21")
+    p = planner.plan(SRC, cache, ts("2026-12-21 15:37"), "intraday", ledger, AVAIL)
+    assert len(p.td_backfill) == planner.BACKFILL_PER_RUN and p.td_credits >= 30
+
+
+class Boom:
+    def __getattr__(self, name):
+        raise AssertionError(f"adapter touched: {name}")
+
+
+def test_cache_only_makes_zero_adapter_calls(tmp_path):
+    cache, ledger = mk(tmp_path, "2026-12-21 15:37")
+    ad = run.Adapters(td=Boom(), yahoo=Boom(), finnhub=Boom(), official=Boom())
+    p = run.refresh(SRC, cache, ad, ts("2026-12-21 15:37"), "cache-only", ledger)
+    assert p.noop
+
+
+def test_missing_key_means_no_td_plan(tmp_path):
+    cache, ledger = mk(tmp_path, "2026-12-21 15:37")
+    p = planner.plan(SRC, cache, ts("2026-12-21 15:37"), "intraday", ledger,
+                     {"twelvedata": False, "yahoo": True, "finnhub": False})
+    assert p.td_credits == 0 and p.yahoo_live
+
+
+# ------------------------------------------------------------------ refresh end to end (fakes)
+class FakeTD(TwelveData):
+    def __init__(self):
+        super().__init__(env={"TWELVEDATA_API_KEY": KEY})
+        self.calls = []
+
+    def quotes(self, specs, now=None):
+        self.calls.append([s.id for s in specs])
+        return {s.id: Quote(id=s.id, source="twelvedata", source_symbol=s.symbol, price=101.0,
+                            prev_close=100.0, asset_class=s.asset_class, mic=s.mic,
+                            ts_utc="2026-12-21T15:36:00Z", session_date="2026-12-21",
+                            fetched_utc="2026-12-21T15:37:30Z") for s in specs}
+
+
+class FakeYahoo(Yahoo):
+    def quotes(self, specs, now=None):
+        self.last_daily = None
+        return {s.id: Quote(id=s.id, source="yahoo", source_symbol=s.symbol, price=101.02,
+                            prev_close=100.0, asset_class=s.asset_class, mic=s.mic,
+                            ts_utc="2026-12-21T15:35:00Z", session_date="2026-12-21",
+                            fetched_utc="2026-12-21T15:37:40Z") for s in specs}
+
+
+def test_refresh_writes_cache_ledger_and_no_key(tmp_path, monkeypatch):
+    monkeypatch.setenv("TWELVEDATA_API_KEY", KEY)
+    cache, ledger = mk(tmp_path, "2026-12-21 15:37")
+    td = FakeTD()
+    ad = run.Adapters(td=td, yahoo=FakeYahoo(env={}), finnhub=Finnhub(env={}),
+                      official=Official(env={}))
+    p = run.refresh(SRC, cache, ad, ts("2026-12-21 15:37"), "intraday", ledger)
+    assert sum(len(c) for c in td.calls) == 30 and p.td_credits == 30
+    assert DailyLedger(tmp_path / "c" / "budget.json", 640, 40, today="2026-12-21").used() == 30
+    q = cache.read_quotes("twelvedata")["SPY"]
+    assert q.price == 101.0 and not q.is_final
+    # the deviations log has one row per compared pair, none carries a key
+    dev = cache.read_deviations("2026-12-21")
+    assert len(dev) > 20 and (dev["a"] == "twelvedata").any()
+    res, _ = run.resolve_all(SRC, cache, ts("2026-12-21 15:40"))
+    assert res["SPY"].quote.source == "twelvedata" and res["SPY"].flag == "ok"
+    assert res["SPY"].n == 2 and res["^GSPC"].flag == "single_source"
+    blob = "".join(p.read_text() for p in (tmp_path / "c").rglob("*") if p.is_file()
+                   and p.suffix in (".json", ".csv"))
+    assert KEY not in blob
+
+
+def test_market_frames_overlay_and_quality(tmp_path, monkeypatch):
+    monkeypatch.setenv("TWELVEDATA_API_KEY", KEY)
+    import yaml
+    mk_cfg = yaml.safe_load(open("config/market.yaml"))
+    cache, ledger = mk(tmp_path, "2026-12-21 15:37")
+    ad = run.Adapters(td=FakeTD(), yahoo=FakeYahoo(env={}), finnhub=Finnhub(env={}),
+                      official=Official(env={}))
+    run.refresh(SRC, cache, ad, ts("2026-12-21 15:37"), "intraday", ledger)
+    fr = run.market_frames(mk_cfg, SRC, cache, ts("2026-12-21 15:40"))
+    close = fr["daily"]["close"]
+    assert close.index[-1] == pd.Timestamp("2026-12-21") and close["SPY"].iloc[-1] == 101.0
+    assert "EURUSD=X" in fr["world_close"] and "^GSPC" in fr["world_close"]
+    assert set(fr["yields"]) == {"US2Y", "US10Y", "US30Y", "DE2Y", "DE10Y"}
+    assert fr["src"]["SPY"]["id"] == "twelvedata" and fr["src"]["SPY"]["vs"] == ["yahoo"]
+    dq = fr["data_quality"]
+    assert dq["primary"] == "twelvedata" and "twelvedata" in dq["live"] and dq["td_status"] == "ok"
+    assert dq["inactive"].get("finnhub") == "no key" or "FINNHUB_API_KEY" in __import__("os").environ
+    json.dumps(dq)
+
+
+def test_display_false_never_shows_twelvedata(tmp_path, monkeypatch):
+    import copy
+    monkeypatch.setenv("TWELVEDATA_API_KEY", KEY)
+    src = copy.deepcopy(SRC)
+    src.raw["twelvedata"]["display"] = False
+    cache, ledger = mk(tmp_path, "2026-12-21 15:37")
+    ad = run.Adapters(td=FakeTD(), yahoo=FakeYahoo(env={}), finnhub=Finnhub(env={}),
+                      official=Official(env={}))
+    run.refresh(src, cache, ad, ts("2026-12-21 15:37"), "intraday", ledger)
+    res, _ = run.resolve_all(src, cache, ts("2026-12-21 15:40"))
+    assert res["SPY"].quote.source == "yahoo" and "twelvedata" in res["SPY"].vs

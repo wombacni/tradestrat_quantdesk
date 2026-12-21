@@ -26,11 +26,12 @@ class Asset:
     roll_check: bool = False
     check: dict = field(default_factory=dict)
     plan: str = "basic"              # plan needed on Twelve Data
+    ysym: str = ""                   # Yahoo symbol when it differs from the id (yield indices)
 
     def spec(self, source: str) -> Spec:
         if source == "twelvedata":
             return Spec(self.id, self.td or self.id, self.td_mic, self.cls)
-        return Spec(self.id, self.id, self.mic, self.cls)
+        return Spec(self.id, self.ysym or self.id, self.mic, self.cls)
 
 
 @dataclass
@@ -45,6 +46,15 @@ class Sources:
     @property
     def td(self) -> dict:
         return self.raw["twelvedata"]
+
+    def yield_live(self) -> list[Asset]:
+        """Yahoo CBOE yield indices (^TNX, ^TYX) as pseudo-assets keyed by the yield id."""
+        out = []
+        for k, y in self.yields.items():
+            if str(y.get("live", "")).startswith("yahoo:"):
+                out.append(Asset(id=k, cls="yield", mic="XNYS", live=["yahoo"], daily=[],
+                                 ysym=y["live"].split(":", 1)[1]))
+        return out
 
     def td_assets(self) -> list[Asset]:
         """Assets Twelve Data may be asked for on the configured plan."""

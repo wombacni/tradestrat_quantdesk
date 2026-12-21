@@ -116,14 +116,18 @@ class TwelveData(AdapterBase):
         out: dict[str, pd.DataFrame] = {}
         if not self.available:
             return out
-        for i in range(0, len(specs), 6):
-            chunk = specs[i:i + 6]
-            params = {"symbol": ",".join(s.symbol for s in chunk), "interval": "1day",
-                      "outputsize": outputsize, "adjust": adjust, "order": "ASC"}
-            if chunk[0].mic:
-                params["mic_code"] = chunk[0].mic
-            data = self._call("/time_series", params, self.cost("time_series", len(chunk)))
-            out.update(self.parse_series(data, chunk))
+        by_mic: dict[str, list[Spec]] = {}
+        for s in specs:
+            by_mic.setdefault(s.mic, []).append(s)
+        for mic, group in by_mic.items():
+            for i in range(0, len(group), 6):
+                chunk = group[i:i + 6]
+                params = {"symbol": ",".join(s.symbol for s in chunk), "interval": "1day",
+                          "outputsize": outputsize, "adjust": adjust, "order": "ASC"}
+                if mic:
+                    params["mic_code"] = mic
+                data = self._call("/time_series", params, self.cost("time_series", len(chunk)))
+                out.update(self.parse_series(data, chunk))
         return out
 
     def parse_series(self, data: dict, specs: list[Spec]) -> dict[str, pd.DataFrame]:

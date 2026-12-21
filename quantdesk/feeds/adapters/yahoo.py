@@ -83,6 +83,7 @@ class Yahoo(AdapterBase):
     def __init__(self, env=None, downloader=None):
         super().__init__(env)
         self._dl = downloader
+        self.last_daily: pd.DataFrame | None = None     # the 10-day tail fetched by quotes()
 
     def _download(self, symbols, **kw) -> pd.DataFrame:
         if self._dl:
@@ -96,6 +97,7 @@ class Yahoo(AdapterBase):
         daily = self._download(syms, period="10d", interval="1d", auto_adjust=False)
         if intra is None or intra.empty or daily is None or daily.empty:
             return {}
+        self.last_daily = daily
         return parse_quotes(intra, daily, specs, now)
 
     def daily_many(self, symbols: list[str], start: str | None = None,

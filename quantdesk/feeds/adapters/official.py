@@ -49,9 +49,13 @@ class Official(AdapterBase):
     def __init__(self, env=None, getter=None):
         super().__init__(env)
         self._get = getter or http.get
+        self._memo: dict[str, str] = {}      # one fetch per URL and run (Treasury CSV per year)
 
     def _text(self, url, **kw) -> str:
-        return self._get(url, source="official", **kw).text
+        key = url + repr(sorted(kw.get("params", {}).items()))
+        if key not in self._memo:
+            self._memo[key] = self._get(url, source="official", **kw).text
+        return self._memo[key]
 
     def fetch_treasury(self, column: str, start: str, kind: str = "daily_treasury_yield_curve"):
         this = pd.Timestamp.today().year
