@@ -4,7 +4,7 @@ Resume: read docs/DATA_LAYER.md section 6, continue with the first WP not marked
 Do not push; the coordinator reviews and merges. No live network calls in tests, never write a key.
 
 - [ ] WP0 smoke test workflow + scripts/data_smoke.py
-- [ ] WP1 core (schema, http, budget, calendar)
+- [x] WP1 core (schema, http, budget, calendar)
 - [ ] WP2 adapters
 - [ ] WP3 config (data_sources.yaml, market.yaml FX group)
 - [ ] WP4 cache, planner, run

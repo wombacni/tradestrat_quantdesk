@@ -6,7 +6,6 @@ import pytest
 
 from quantdesk.feeds import budget, calendar, http
 
-
 # ------------------------------------------------------------------ redaction and http
 KEY = "0123456789abcdef0123456789abcdef"
 
