@@ -28,6 +28,17 @@
   "Sector labels are today's, not point-in-time; 15% of priced members have no label",
   "No delisted stocks in the store; 2001-2009 flagged, 2010 onward is the cleaner window",
   "No earnings calendar: the gap screen is a crude stand-in",
-  "Short legs assume 50 bp a year borrow and no hard-to-borrow names"
- ]
+  "Short legs assume 50 bp a year borrow and no hard-to-borrow names",
+  "Parameters frozen before the holdout (2022 onward), read once"
+ ],
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.5852618012158776,
+  "lo": -0.17774269543726806,
+  "hi": 1.4574640622572805,
+  "read_count": 1
+ }
 }

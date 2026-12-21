@@ -406,7 +406,7 @@ def dev(c: Ctx, cand: str) -> dict:
     vd = verdict_for(hd["sharpe"], hd["lo"], hd["hi"], dsr30, all_pass, bench_sh)
 
     sens_rows = []
-    for i, (cb, k) in enumerate(zip(combos, keys, strict=True)):
+    for cb, k in zip(combos, keys, strict=True):
         mm = res[1][k]["net"][BASE]
         sens_rows.append({"params": cb, "is": rm.sharpe(sl(mm, "2010-01-01", de)),
                           "oos": rm.sharpe(sl(mm, w0, w1)), "cagr": rm.cagr(sl(mm, w0, w1)),
@@ -557,7 +557,6 @@ def write_meta(cand, spec, v, c: Ctx):
 
 # ----------------------------------------------------------------------------- holdout
 def holdout(c: Ctx, cand: str) -> dict:
-    spec = CFG["candidates"][cand]
     d = OUT / spec_id(cand)
     fz = json.loads((d / "frozen.json").read_text())
     summ = json.loads((d / "summary.json").read_text())

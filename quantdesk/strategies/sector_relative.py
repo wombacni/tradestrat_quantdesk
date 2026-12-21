@@ -2,7 +2,8 @@
 
 Pre-registered in ``docs/research/sector-relative-plan.md`` (amended 21 Dec: lag 1 headline).
 Pure numpy building blocks; nothing here reads files or prices from the store, and the module is
-not registered in the daily dashboard. The research script is ``scripts/research_sector_relative.py``.
+not registered in the daily dashboard. The research script is
+``scripts/research_sector_relative.py``.
 
 Timing contract
 ---------------
@@ -196,7 +197,7 @@ def a1_targets(C: np.ndarray, ok: np.ndarray, labels: np.ndarray, gap: np.ndarra
         if tradable is not None:
             use &= tradable[t]
         sectors = []
-        for g, idx in sector_counts(use, labels, t).items():
+        for idx in sector_counts(use, labels, t).values():
             n = len(idx)
             k = int(np.floor(q * n))
             if k < k_min:
@@ -281,7 +282,7 @@ def b1_targets(C: np.ndarray, ok: np.ndarray, labels: np.ndarray, gap: np.ndarra
         held = np.zeros(N, dtype=bool)
         w = np.zeros(N)
         gp = gap[t] if p["gap_screen"] else np.zeros(N, dtype=bool)
-        for g, idx in secs.items():
+        for idx in secs.values():
             n = len(idx)
             k, k2 = max(1, int(np.floor(q * n))), max(1, int(np.floor(2 * q * n)))
             order = idx[np.argsort(-rel[t, idx], kind="stable")]
