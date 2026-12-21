@@ -11,8 +11,9 @@ For every book of ``config/paper.yaml`` whose config hash differs from the one o
    universe and costs; for the core book the pre-registered scheme,
 4. change ``CHANGELOG.md``,
 
-and nobody may edit ``history/paper/approved.json`` in a pull request (only the paper-approve
-workflow writes it).
+and a pull request that edits ``history/paper/approved.json`` (the owner agreed in chat, written
+with ``python -m quantdesk.paper approve``) must leave every entry it changes equal to the version
+and hash of this config, name who agreed, and log it in ``versions.csv``.
 
     python scripts/check_paper_change.py --base-ref origin/main
 """
@@ -34,6 +35,7 @@ from quantdesk import paper as P  # noqa: E402
 from quantdesk import paper_books as PB  # noqa: E402
 
 APPROVED = "history/paper/approved.json"
+VERSIONS = "history/paper/versions.csv"
 
 
 def expected_rotation(bcfg: dict, root: Path) -> dict:
@@ -100,12 +102,31 @@ def check_book(book: str, head: dict, base: dict | None, root: Path = ROOT) -> l
     return errs
 
 
-def check(head: dict, base: dict | None, changed_files: list[str], root: Path = ROOT
-          ) -> list[str]:
+def check_approvals(head: dict, new: dict, old: dict, changed_files: list[str]) -> list[str]:
+    """Entries of approved.json that this change adds or edits: they must be exactly what the
+    config on this branch holds, so nothing else than the reviewed version can be switched on."""
+    errs = []
+    for book, a in new.items():
+        if a == old.get(book):
+            continue
+        if book not in head["books"]:
+            errs.append(f"{APPROVED}: {book} is not a book")
+        elif a.get("hash") != P.book_hash(head, book) or \
+                int(a.get("version", -1)) != int(head["books"][book]["version"]):
+            errs.append(f"{APPROVED}: {book} does not match this config's version and hash; "
+                        f"write it with `python -m quantdesk.paper approve`")
+        elif not str(a.get("approved_by") or "").strip():
+            errs.append(f"{APPROVED}: {book} does not say who agreed")
+    if VERSIONS not in changed_files:
+        errs.append(f"{APPROVED} changed but {VERSIONS} has no new line")
+    return errs
+
+
+def check(head: dict, base: dict | None, changed_files: list[str], root: Path = ROOT,
+          approved: dict | None = None, approved_base: dict | None = None) -> list[str]:
     errs: list[str] = []
     if APPROVED in changed_files:
-        errs.append(f"{APPROVED} is written only by the paper-approve workflow; remove it from "
-                    f"this pull request")
+        errs += check_approvals(head, approved or {}, approved_base or {}, changed_files)
     changed = []
     for book in head["books"]:
         h = P.book_hash(head, book)
@@ -134,7 +155,13 @@ def main(argv=None) -> int:
     except subprocess.CalledProcessError:
         base = None
     changed_files = git("diff", "--name-only", f"{a.base_ref}...HEAD").split()
-    errs = check(head, base, changed_files)
+    p = ROOT / APPROVED
+    approved = json.loads(p.read_text()) if p.exists() else {}
+    try:
+        approved_base = json.loads(git("show", f"{a.base_ref}:{APPROVED}"))
+    except subprocess.CalledProcessError:
+        approved_base = {}
+    errs = check(head, base, changed_files, approved=approved, approved_base=approved_base)
     if errs:
         print("paper book change check FAILED:")
         for e in errs:

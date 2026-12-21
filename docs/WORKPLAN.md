@@ -1,7 +1,7 @@
 # Work plan: 21 Dec 2026 (owner away; work runs autonomously)
 
-last_update: 2026-12-21T22:34+01:00 by main session (T4b merged; smoke test running, then T6)
-status: in progress
+last_update: 2026-12-21T23:35+01:00 by main session (all tasks merged and checked live)
+status: complete
 
 The owner asked, on 21 Dec 2026 at 18:13 CET, for the following, to be pushed and merged without asking:
 1. Run the sector-relative and VIX research plans (`docs/research/sector-relative-plan.md`, `docs/research/vix-plan.md`).
@@ -36,12 +36,13 @@ Exception: rules that use an intraday price observed before 15:40 (1-minute bars
 | T4b | Data layer build per T4a (WP0 smoke test first; 30-min cadence; cache on branch market-cache) | Sonnet | PR #16 | DONE, merged 22:33; fixes from the first live run in PR #19 |
 | T6 | Paper model book: replay the ETF reversal from the 15:38 inputs (or label it a lag-0 upper bound); compare the IEX and SIP high/low (see docs/research/realism-lag1.md) | Sonnet | PR #18 | DONE, merged 22:41 (the IEX and official IBS are logged daily in `ibs_check.csv` from 4 Jan) |
 | T7 | Strategies page: overlay tests listed apart, method notes for the sector strategies | main session | PR #17 | DONE, merged 22:36 |
-| T5 | Opus review of each, feedback, merge PRs after green CI, update this file | main session | | ongoing |
+| T8 | Market clock: timed runs start on time; close run 45 minutes after the NYSE close; chat consent replaces the GitHub approval | main session | PR #20, #21 and the one after | DONE |
+| T5 | Opus review of each, feedback, merge PRs after green CI, update this file | main session | | DONE |
 
 ## Open after this batch
 Owner decisions and setup:
 - Twelve Data Basic is licensed for internal, non-display use and the site is public: keep `display` on, upgrade, or switch it off in `config/data_sources.yaml`.
-- Paper book: flatten the Alpaca paper account, create the `paper-approval` environment with yourself as reviewer, then run "Paper book approval" per book. Until then the books only record as models from 4 Jan 2027.
+- Paper book: the Alpaca paper account must be flat (no positions, no open orders) before 4 Jan 2027. All six books were approved by the owner in chat on 21 Dec 2026.
 - Optional free keys `FINNHUB_API_KEY` and `FRED_API_KEY` add a third quote source and a yield check.
 - If a held reversal ETF has no 15:38 snapshot value, the live book sells it while the model book holds it. Holding in both would be more consistent; it changes trading behaviour, so it waits for the owner.
 

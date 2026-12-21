@@ -688,7 +688,7 @@ VERSION_COLS = ["approved_at", "book", "version", "hash", "approved_by", "git_sh
 def approve(cfg: dict, books: list[str], by: str, sha: str, hist: Path | None = None,
             now: datetime | None = None) -> list[dict]:
     """Write the CURRENT version and hash of ``books`` into approved.json and append them to
-    versions.csv. Run only by the paper-approve workflow (docs/PAPER_WORKFLOW.md)."""
+    versions.csv. Run once the owner has agreed in chat (docs/PAPER_WORKFLOW.md)."""
     hist = Path(hist or HISTORY)
     when = (now or now_utc()).strftime("%Y-%m-%dT%H:%M:%SZ")
     approved = load_approved(hist)
@@ -1898,7 +1898,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("record", help="after the close: append model rows, book the ledger")
     b = sub.add_parser("build", help="write paper.json from history/paper/")
     b.add_argument("--out", default="site/data")
-    a = sub.add_parser("approve", help="write approved.json (used by the paper-approve workflow)")
+    a = sub.add_parser("approve", help="write approved.json after the owner agreed in chat")
     a.add_argument("--books", required=True, help='comma-separated book ids or "all"')
     a.add_argument("--by", required=True)
     a.add_argument("--sha", required=True)

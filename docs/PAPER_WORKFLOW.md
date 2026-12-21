@@ -95,17 +95,17 @@ are off by about 3 to 4 points on average and the core book by about 10 (worst m
 Every book block in `config/paper.yaml` has a `version`. Its **config hash** is the SHA-256 of the
 block as JSON with sorted keys (`paper.book_hash`; the core book's hash also covers the blocks of
 its components). `history/paper/approved.json` holds, per book, `{version, hash, approved_at,
-approved_by, git_sha}`. It is written only by the workflow `paper-approve.yml` (and
-`history/paper/versions.csv` gets one line per approval). `paper trade` treats a book whose current
+approved_by, git_sha}`. It is written with `python -m quantdesk.paper approve` once the owner has
+said yes in chat (`history/paper/versions.csv` gets one line per approval); nothing has to be
+clicked on GitHub. `paper trade` treats a book whose current
 version and hash are not in `approved.json` as **PENDING**: the model book still records it as a
 shadow (same rows, same dashboard), but no order is planned for it and its virtual positions stay
 as they are, while the other books trade normally. The log prints `PENDING` for it. With no
-`approved.json` all six books are pending: nothing trades until the owner approves after the merge.
+`approved.json` all six books are pending: nothing trades until the owner has agreed.
 
 ## Change pipeline (a change to a book that is forward-tested)
 
-1. **Branch.** Edit the book's block in `config/paper.yaml`; bump `version`; never edit
-   `approved.json`.
+1. **Branch.** Edit the book's block in `config/paper.yaml`; bump `version`.
 2. **Research rerun.** Rerun the research script for the new parameters; the result is a new frozen
    record under `history/snapshots/<run>/<id>/` (and `docs/RESULTS.md` protocol). Point `record` to
    it. The paper parameters must equal the record's (composed set).
@@ -113,13 +113,14 @@ as they are, while the other books trade normally. The log prints `PENDING` for 
    look-ahead tests for new rules.
 4. **PR + CI.** `ruff`, `pytest`, the pipeline smoke test and `scripts/check_paper_change.py`: for
    every book whose hash differs from the base branch it requires a version bump, an existing
-   record, parameters equal to the record's composed set, a `CHANGELOG.md` line; and it fails if
-   `approved.json` is edited in the PR.
+   record, parameters equal to the record's composed set, a `CHANGELOG.md` line; and an edit of
+   `approved.json` must match the config's version and hash.
 5. **Merge to main.** Nothing changes at Alpaca yet: the changed book is PENDING.
-6. **Approve.** The owner opens Actions, "Paper book approval", Run workflow (`books`: the ids,
-   comma-separated, or `all`), and clicks **Approve** in the environment `paper-approval`
-   (required reviewer). The job writes `approved.json` and `versions.csv` for the config on main
-   and commits them.
+6. **Owner's yes.** The owner sees the results of the change and says in chat, explicitly, that it
+   should go into the forward test. Then `python -m quantdesk.paper approve --books <ids> --by
+   "owner (chat)" --sha <commit>` writes `approved.json` and `versions.csv`, in the same PR or a
+   small one after it. CI accepts only entries that match the config's version and hash. Without
+   that yes the change stays a research result.
 7. **Effect.** At the next close (15:38 ET) the book trades with the new version.
 
 History of a change: `versions.csv` (one line per approval with hash, user, git sha, record), the
@@ -132,12 +133,8 @@ History of a change: `versions.csv` (one line per approval with hash, user, git 
    ledger starts from the account's cash and nothing else.
 2. Repository secrets `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` (paper keys only; the code refuses
    any other base URL).
-3. GitHub, Settings, Environments: create `paper-approval`, enable **Required reviewers**, add
-   yourself (and untick "Allow administrators to bypass" if you want a hard stop).
-4. Optional: branch protection on `main` requiring the `CI` check, so a PR cannot merge before the
+3. Optional: branch protection on `main` requiring the `CI` check, so a PR cannot merge before the
    change gate passes.
-5. After the first merge: run "Paper book approval" with `all` once, approve, and the six books go
-   live at the next close on or after 2027-01-04.
 
 ## Generation 1 to 2 (migration)
 
