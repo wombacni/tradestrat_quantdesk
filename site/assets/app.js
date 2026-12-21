@@ -1,6 +1,7 @@
 // QuantDesk: hash router + Strategies and History views. Market lives in market.js.
 import { lineChart, cssVar, fmtDate } from "./charts.js";
 import { $, $$, getJSON, pct, sgnPct, num, fix1, cls, esc, stat, head, bindInfo, seg, bindSeg, spark, heatStyle, barList, haptic, chips, dotRange, pageHead } from "./util.js";
+import { unmountTicker } from "./ticker.js";
 import { marketView, marketFind, marketKeys } from "./market.js";
 import { startGlobe } from "./globe.js";
 import { labDesk } from "./lab.js";
@@ -536,6 +537,7 @@ async function route() {
   $$("[data-tab]").forEach((a) => { a.classList.toggle("active", a.dataset.tab === tab); a.toggleAttribute("aria-current", a.dataset.tab === tab); });
   // keep the page height while the next view renders, so the screen does not collapse and jump
   view.style.minHeight = `${view.offsetHeight}px`;
+  if (tab !== "market") unmountTicker(); // the ticker belongs to the Market pages only
   try {
     if (tab === "market") await marketView(view, parts[0] === "m" ? parts[1] : "overview", parts[2]);
     else if (parts[0] === "paper") await paperDetail(view, parts[1]);
