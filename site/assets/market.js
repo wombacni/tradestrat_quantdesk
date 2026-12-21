@@ -266,7 +266,10 @@ function overview(root, m) {
 
 /** "Today" strip: the main indices, VIX, the 10-year yield and how many sectors are up. Figures come straight from market.json. */
 function todayStrip(m, by) {
-  const tile = (key, label, val, chg, txt, sub) => `<button class="tt" ${key ? `data-pick="${esc(key)}"` : "tabindex=\"-1\""}><span class="tl">${label}</span><span class="n tv">${val}</span><span class="n ${cls(chg)}">${txt}</span>${sub ? `<small>${sub}</small>` : ""}</button>`;
+  const tile = (key, label, val, chg, txt, sub) => {
+    const inner = key === "" ? `<span class="th2"><span class="tl">${label}</span><span class="n tv">${val}</span></span>${sub}` : `<span class="tl">${label}</span><span class="n tv">${val}</span>${txt ? `<span class="n ${cls(chg)}">${txt}</span>` : ""}${sub || ""}`;
+    return key ? `<button class="tt" data-pick="${esc(key)}">${inner}</button>` : `<div class="tt">${inner}</div>`;
+  };
   const px = (t, label) => { const a = by[t]; return a && a.ret_1d != null ? tile(t, label, fmtLevel(a.last), a.ret_1d, sgnPct(a.ret_1d, 2)) : ""; };
   const r = m.regime || {};
   const vix = r.vix != null ? tile("^VIX", "VIX", num(r.vix, 1), r.vix_change_1d, r.vix_change_1d == null ? "–" : `${sgn(r.vix_change_1d, 1)} pt`) : "";
@@ -276,9 +279,9 @@ function todayStrip(m, by) {
   let breadth = "";
   if (sec.length >= 4) {
     const up = sec.filter((a) => a.ret_1d > 0).length;
-    breadth = tile("", "Sectors up", `${up} of ${sec.length}`, up - sec.length / 2, `top ${esc(shortName(sec[0].ticker))} ${sgnPct(sec[0].ret_1d, 1)}`, `lowest: ${esc(shortName(sec.at(-1).ticker))} ${sgnPct(sec.at(-1).ret_1d, 1)}`);
+    breadth = tile("", "Sectors", `${up}/${sec.length} up`, null, "", `<small class="${cls(sec[0].ret_1d)}">${esc(shortName(sec[0].ticker))} ${sgnPct(sec[0].ret_1d, 1)}</small><small class="${cls(sec.at(-1).ret_1d)}">${esc(shortName(sec.at(-1).ticker))} ${sgnPct(sec.at(-1).ret_1d, 1)}</small>`);
   }
-  const tiles = [px("^GSPC", "S&amp;P 500"), px("^NDX", "Nasdaq-100"), px("DIA", "Dow"), px("IWM", "Russell 2000"), vix, rate, breadth].filter(Boolean).join("");
+  const tiles = [px("^GSPC", "S&amp;P 500"), px("^NDX", "Nasdaq-100"), px("DIA", "Dow (DIA)"), px("IWM", "Russell 2000 (IWM)"), vix, rate, breadth].filter(Boolean).join("");
   return tiles ? `<section class="today" aria-label="Today in the markets">${tiles}</section>` : "";
 }
 
