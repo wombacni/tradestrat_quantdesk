@@ -1,0 +1,14 @@
+{
+  "SPY": {"symbol": "SPY", "name": "SPDR S&P 500 ETF Trust", "exchange": "NYSE", "mic_code": "ARCX",
+          "currency": "USD", "datetime": "2026-12-21", "timestamp": 1797867420,
+          "last_quote_at": 1797867420, "open": "595.10", "high": "598.00", "low": "594.20",
+          "close": "597.45", "volume": "2314550", "previous_close": "594.30", "change": "3.15",
+          "percent_change": "0.53", "average_volume": "52000000", "is_market_open": true},
+  "UUP": {"symbol": "UUP", "name": "Invesco DB US Dollar Index Bullish Fund", "exchange": "NYSE",
+          "mic_code": "ARCX", "currency": "USD", "datetime": "2026-12-21", "timestamp": 1797867400,
+          "last_quote_at": 1797867400, "open": "30.40", "high": "30.45", "low": "29.65",
+          "close": "29.6952", "volume": "812000", "previous_close": "30.49",
+          "is_market_open": true},
+  "XLK": {"code": 403, "message": "This symbol is available starting with the Grow plan.",
+          "status": "error"}
+}

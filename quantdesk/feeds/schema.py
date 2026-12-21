@@ -81,3 +81,13 @@ class Resolved:
         return {"id": q.source, "asof": q.ts_utc or q.fetched_utc, "final": q.is_final,
                 "vs": self.vs, "dev_bp": None if self.dev_bp is None else round(self.dev_bp, 2),
                 "flag": self.flag, "n": self.n, "flags": self.extra_flags}
+
+
+@dataclass
+class Spec:
+    """What the planner asks an adapter for: canonical id plus the vendor symbol."""
+    id: str
+    symbol: str
+    mic: str = ""
+    asset_class: str = "etf"
+    currency: str = "USD"

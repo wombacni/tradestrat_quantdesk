@@ -5,7 +5,7 @@ Do not push; the coordinator reviews and merges. No live network calls in tests,
 
 - [ ] WP0 smoke test workflow + scripts/data_smoke.py
 - [x] WP1 core (schema, http, budget, calendar)
-- [ ] WP2 adapters
+- [x] WP2 adapters
 - [ ] WP3 config (data_sources.yaml, market.yaml FX group)
 - [ ] WP4 cache, planner, run
 - [ ] WP5 validate, consensus
