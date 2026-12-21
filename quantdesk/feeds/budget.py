@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 class TokenBucket:
-    """Never more than ``per_min`` credits in any rolling 60 s window (clock and sleep injectable)."""
+    """At most ``per_min`` credits in any rolling 60 s window (clock, sleep injectable)."""
 
     def __init__(self, per_min: int, clock=time.monotonic, sleep=time.sleep):
         self.per_min, self.clock, self.sleep = per_min, clock, sleep
@@ -23,7 +23,7 @@ class TokenBucket:
     def acquire(self, cost: int = 1) -> float:
         """Block until ``cost`` credits fit in the window; returns seconds waited."""
         if cost > self.per_min:
-            raise ValueError(f"request of {cost} credits exceeds the per-minute budget {self.per_min}")
+            raise ValueError(f"{cost} credits exceed the per-minute budget {self.per_min}")
         waited = 0.0
         while True:
             now = self.clock()

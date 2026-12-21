@@ -148,7 +148,7 @@ def is_open(mic: str, ts) -> bool:
 
 
 def last_session(mic: str, ts) -> date:
-    """Most recent trading date whose session has opened at ``ts`` (the date the price belongs to)."""
+    """Most recent trading date whose session has opened at ``ts``."""
     ts = pd.Timestamp(ts)
     ts = ts.tz_localize("UTC") if ts.tzinfo is None else ts.tz_convert("UTC")
     d = ts.tz_convert(tz_of(mic)).date()
