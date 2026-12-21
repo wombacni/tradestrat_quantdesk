@@ -1,0 +1,62 @@
+name: Paper book approval
+
+# The ONLY writer of history/paper/approved.json. A book of config/paper.yaml trades on Alpaca only
+# while approved.json holds its current version and config hash (docs/PAPER_WORKFLOW.md). The job
+# runs in the GitHub environment `paper-approval`, which the owner protects with required
+# reviewers: the job waits until the owner clicks Approve. It then records the hashes of the
+# config on main (the code that is merged and has passed CI), appends history/paper/versions.csv
+# and commits both to main. The change takes effect at the next close (paper.yml, 15:38 ET).
+on:
+  workflow_dispatch:
+    inputs:
+      books:
+        description: 'Comma-separated book ids to approve, or "all"'
+        required: true
+        default: all
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-approve
+  cancel-in-progress: false
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    environment: paper-approval
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -e .
+
+      - name: Show what is about to be approved
+        run: python -m quantdesk.paper hashes
+
+      - name: Write approved.json and versions.csv
+        env:
+          BOOKS: ${{ inputs.books }}
+          ACTOR: ${{ github.actor }}
+        run: python -m quantdesk.paper approve --books "$BOOKS" --by "$ACTOR" --sha "$(git rev-parse HEAD)"
+
+      - name: Commit to main
+        env:
+          BOOKS: ${{ inputs.books }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          git config user.name "quantdesk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history/paper/approved.json history/paper/versions.csv
+          git commit -m "paper: approve ${BOOKS} (by ${ACTOR})" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break || sleep 5
+          done

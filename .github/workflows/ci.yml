@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the paper-book change check diffs against the base branch
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -21,3 +23,8 @@ jobs:
         run: pytest -q
       - name: Pipeline smoke test (synthetic data, no network)
         run: python -m quantdesk.pipeline --source synthetic --out /tmp/site-data
+      # forward paper book (docs/PAPER_WORKFLOW.md): a changed book needs a version bump, its
+      # research record, matching frozen parameters and a CHANGELOG line
+      - name: Paper book change gate
+        if: github.event_name == 'pull_request'
+        run: python scripts/check_paper_change.py --base-ref origin/${{ github.base_ref }}

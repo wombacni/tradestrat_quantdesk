@@ -102,6 +102,35 @@ def tbill_daily(rates: pd.Series, index: pd.DatetimeIndex) -> pd.Series:
 
 
 # ------------------------------------------------------------------------------ weights
+def decision_weights(score_row: pd.Series, member_row: pd.Series, cand_mask: pd.Series, prev,
+                     params: dict, cols, vol_row: pd.Series | None = None,
+                     abs_ok_row: pd.Series | None = None) -> tuple[pd.Series, list[str]]:
+    """The rules 1 to 4 of the module docstring at ONE decision day: base weights (share of the
+    book) and the selected names (the ``prev`` of the next decision). ``rotation_weights`` calls
+    this for every decision day and the forward paper book (``quantdesk.paper_books``) calls it
+    on the last row, so both apply the same code."""
+    n = int(params["top_n"])
+    defensive = params.get("defensive")
+    s = score_row.where(member_row & cand_mask)
+    hold = select_holdings(s, prev, n, float(params.get("buffer", 1.0)))
+    w = pd.Series(0.0, index=cols)
+    if hold:
+        if params.get("weighting", "equal") == "inv_vol":
+            iv = 1.0 / vol_row[hold]
+            iv = iv.fillna(iv.mean() if iv.notna().any() else 1.0)
+            w[hold] = iv / iv.sum() * (len(hold) / n)
+        else:
+            w[hold] = 1.0 / n
+        if abs_ok_row is not None:
+            fail = [t for t in hold if not bool(abs_ok_row[t])]
+            if fail:
+                slot = w[fail].sum()
+                w[fail] = 0.0
+                if defensive is not None and defensive in w.index:
+                    w[defensive] += slot
+    return w, hold
+
+
 @dataclass
 class Rotation:
     targets: pd.DataFrame     # target weights on decision days, NaN elsewhere
@@ -123,7 +152,6 @@ def rotation_weights(close: pd.DataFrame, member: pd.DataFrame, score: pd.DataFr
     ``bench`` is needed for ``trend``, ``rf`` (daily T-bill return) for ``abs_lookback``.
     """
     idx = close.index
-    n = int(params["top_n"])
     cols = list(close.columns)
     defensive = params.get("defensive")
     cand = list(params.get("candidates") or [c for c in cols if c != defensive])
@@ -143,24 +171,11 @@ def rotation_weights(close: pd.DataFrame, member: pd.DataFrame, score: pd.DataFr
     base = pd.DataFrame(np.nan, index=idx, columns=cols)
     prev: list[str] = []
     for d in reb:
-        s = score.loc[d].where(member.loc[d] & cand_mask)
-        hold = select_holdings(s, prev, n, float(params.get("buffer", 1.0)))
+        w, hold = decision_weights(
+            score.loc[d], member.loc[d], cand_mask, prev, params, cols,
+            vol_row=vol.loc[d] if inv_vol else None,
+            abs_ok_row=abs_ok.loc[d] if abs_ok is not None else None)
         prev = hold
-        w = pd.Series(0.0, index=cols)
-        if hold:
-            if inv_vol:
-                iv = 1.0 / vol.loc[d, hold]
-                iv = iv.fillna(iv.mean() if iv.notna().any() else 1.0)
-                w[hold] = iv / iv.sum() * (len(hold) / n)
-            else:
-                w[hold] = 1.0 / n
-            if abs_ok is not None:
-                fail = [t for t in hold if not bool(abs_ok.loc[d, t])]
-                if fail:
-                    slot = w[fail].sum()
-                    w[fail] = 0.0
-                    if defensive is not None and defensive in w.index:
-                        w[defensive] += slot
         base.loc[d] = w
     base_ff = base.ffill().fillna(0.0)
 
