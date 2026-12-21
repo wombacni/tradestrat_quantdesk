@@ -1,6 +1,6 @@
 # Work plan: 21 Dec 2026 (owner away; work runs autonomously)
 
-last_update: 2026-12-21T22:23+01:00 by main session (resumed; merging T4b, then smoke test and T6)
+last_update: 2026-12-21T22:34+01:00 by main session (T4b merged; smoke test running, then T6)
 status: in progress
 
 The owner asked, on 21 Dec 2026 at 18:13 CET, for the following, to be pushed and merged without asking:
@@ -33,7 +33,7 @@ Exception: rules that use an intraday price observed before 15:40 (1-minute bars
 | T2 | Sector-relative research per plan, lag-1 headline | Sonnet | PR #14 | DONE, merged: null result, all 5 fail |
 | T3 | VIX research per plan, lag-1 headline | Sonnet | PR #15 | DONE, merged: no overlay passes; S1 research-only |
 | T4a | Data layer design + API-limit research -> `docs/DATA_LAYER.md` | Opus | main | DONE 19:40 |
-| T4b | Data layer build per T4a (WP0 smoke test first; 30-min cadence; cache on branch market-cache) | Sonnet | worktree branch, PR | started 19:42 |
+| T4b | Data layer build per T4a (WP0 smoke test first; 30-min cadence; cache on branch market-cache) | Sonnet | PR #16 | DONE, merged 22:33; live check running |
 | T6 | Paper model book: replay the ETF reversal from the 15:38 inputs (or label it a lag-0 upper bound); compare the IEX and SIP high/low (see docs/research/realism-lag1.md) | Sonnet | | pending, after T4b |
 | T5 | Opus review of each, feedback, merge PRs after green CI, update this file | main session | | ongoing |
 
