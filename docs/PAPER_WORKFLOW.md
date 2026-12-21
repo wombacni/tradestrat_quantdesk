@@ -1,0 +1,138 @@
+# Paper book: change pipeline, approval and netting
+
+The forward paper book (`quantdesk/paper.py`, parameters `config/paper.yaml`, files
+`history/paper/`) runs six frozen research results from 2027-01-04 ("generation 2"). This page is
+the rulebook: how a change reaches Alpaca, how six books share one account, and how to start over.
+The dashboard side is in `docs/DASHBOARD.md` ("Paper book").
+
+## The books
+
+| Book | Rule (frozen research record) | Sleeve |
+|---|---|---|
+| `mom_rot_ndx100` | Nasdaq-100 members, 6-1 month return, top 5, equal weight, monthly | 1/6 |
+| `mom_rot_sp500` | S&P 500 members, 6-1 month return, top 5, **inverse volatility** (63 days), monthly | 1/6 |
+| `mom_rot_sectors` | 11 SPDR sector + 15 industry ETFs, 6 month return, top 3, a holding stays while in the top 6 | 1/6 |
+| `dual_momentum_etf` | SPY or EFA (higher vol-adjusted 12 month return); if its 126-day return does not beat the T-bill (FRED DTB3) the slot goes to AGG | 1/6 |
+| `meanrev_etf_opt` | SPY, QQQ, IWM, DIA: buy at the close when IBS < 0.15, sell above 0.5 | 1/6 |
+| `portfolio_core` | month-end inverse-volatility mix (252 days, at least 126 observations, sum 1, no leverage) of `mom_rot_ndx100`, `mom_rot_sp500`, `meanrev_etf_opt` (scheme P3 of `config/research/portfolio.yaml`), run as three sub-sleeves | 1/6 |
+
+The core book trades **on top of** its components: its three sub-sleeves hold the same kind of
+positions as the stand-alone books, so the account is heavily overlapped (this is what the netting
+removes). The dashboard shows the overlap and the net positions. Sleeves are equal at the start
+only; each book then runs on its own virtual equity (no re-equalising between books), as in its
+research record.
+
+**Rules identical to the research.** The rotation books call
+`strategies.momentum_rotation.decision_weights`, the function `rotation_weights` runs at every
+decision day (the research function was refactored to share it, results unchanged), with the
+scores of `quantdesk.signals`. The core book uses `portfolio.trailing_vol` and the rule of
+`portfolio.target_weights`. Parameters are the record's COMPLETE composed set (research
+`base_params` + strategy `base` + `design_answers`, overridden by `frozen_params`, exactly as
+`scripts/research_momentum_rotation.py` composes it); `scripts/check_paper_change.py` and
+`tests/test_paper_books.py` check `config/paper.yaml` against the records. Parity tests (every month
+end on synthetic prices) and look-ahead tests exist for each new book; a local-only test replays the
+2022+ holdout on the data store and matches each record's `returns.csv` to 1e-8 per day.
+
+## Netting and the virtual ledger
+
+1. Each book decides its own target at the close (month end for the momentum books, daily for the
+   reversal book) and plans whole-share changes inside its own sleeve (`plan_sleeve_orders`:
+   `trade_tolerance` per book and symbol, no shorts, sells first). The core book plans per
+   sub-sleeve; at a month end it first moves capital between sub-sleeves to the new
+   inverse-volatility weights (cash transfers inside the ledger, positions resized).
+2. The trade job (`paper.yml`, 15:38 ET, window 12 to 25 minutes before the close) adds the books'
+   signed share intents per symbol into **one net market-on-close order per symbol**
+   (`client_order_id` `qd-<day>-n-<symbol>`, idempotent: a symbol with an order today is never
+   planned again; a failed order is retried as `-r1`). It writes the books' own intents to
+   `history/paper/gen2/intents/<day>.json` and commits that file.
+3. The close job (`pages.yml`, `record`) books the day into `gen2/ledger.json` (shares and cash
+   per book and per core sub-sleeve):
+   - **crossing**: shares one book buys and another sells on the same day move between the two
+     books at the day's official close, with no market order and no slippage;
+   - the **net** quantity that went to the market is split over the books on the net side in
+     proportion to what each still needed, at the order's average fill price (largest-remainder
+     rounding, whole shares);
+   - a partial fill or rejected order leaves the books short; they plan again at the next close.
+4. **Reconciliation** every run: broker shares minus the sum over all books, per symbol. The
+   difference (partial fills, manual trades, positions that existed before the start) is written
+   to `gen2/reconcile.csv` and is the ledger's explicit `unallocated` line, shown on the dashboard.
+   Nothing absorbs it silently.
+
+Files: `ledger.json`, `intents/<day>.json`, `allocations.csv` (every book-level execution and
+cross), `alpaca_<book>.csv` (equity per book from the ledger), `alpaca_fills.csv` (the net orders'
+fills, sleeve `net`), `reconcile.csv`, `model_<book>.csv`, `state.json`. Rows carry `generation`
+and `version`.
+
+**Fractional shares.** Alpaca does not accept fractional quantities for market-on-close orders,
+so every book and every order is whole-share (`floor(target value / price)`); the remainder stays
+as the book's cash. This is the behaviour of the first generation, unchanged.
+
+**Minimum account size** (whole-share rounding keeps each 1/6 sleeve within 2 percentage points of
+its target weights, summed over the positions). Measured on the 2022-26 month-end targets of every
+book with the local data store: on average over the months a sleeve is within 2% from about
+USD 11k (sectors, dual momentum) / 27k to 35k (stock books) / 40k (reversal) / 94k (core book); in
+the worst month from 40k to 108k (stock books) / 81k (reversal) / 216k (core). That is an account
+of about **USD 0.56 million for the typical month and USD 1.3 million for every month** (the core
+book binds, because its stock positions are about 2% of its sleeve each); without the core book
+about USD 0.24 million and 0.65 million. At the usual USD 100,000 paper account the stock books
+are off by about 3 to 4 points on average and the core book by about 10 (worst month 25).
+`paper_books.rounding_deviation` computes the figure.
+
+## Approval gate
+
+Every book block in `config/paper.yaml` has a `version`. Its **config hash** is the SHA-256 of the
+block as JSON with sorted keys (`paper.book_hash`; the core book's hash also covers the blocks of
+its components). `history/paper/approved.json` holds, per book, `{version, hash, approved_at,
+approved_by, git_sha}`. It is written only by the workflow `paper-approve.yml` (and
+`history/paper/versions.csv` gets one line per approval). `paper trade` treats a book whose current
+version and hash are not in `approved.json` as **PENDING**: the model book still records it as a
+shadow (same rows, same dashboard), but no order is planned for it and its virtual positions stay
+as they are, while the other books trade normally. The log prints `PENDING` for it. With no
+`approved.json` all six books are pending: nothing trades until the owner approves after the merge.
+
+## Change pipeline (a change to a book that is forward-tested)
+
+1. **Branch.** Edit the book's block in `config/paper.yaml`; bump `version`; never edit
+   `approved.json`.
+2. **Research rerun.** Rerun the research script for the new parameters; the result is a new frozen
+   record under `history/snapshots/<run>/<id>/` (and `docs/RESULTS.md` protocol). Point `record` to
+   it. The paper parameters must equal the record's (composed set).
+3. **Review.** Read the record's `meta.json`, the diff of `config/paper.yaml`, and the parity and
+   look-ahead tests for new rules.
+4. **PR + CI.** `ruff`, `pytest`, the pipeline smoke test and `scripts/check_paper_change.py`: for
+   every book whose hash differs from the base branch it requires a version bump, an existing
+   record, parameters equal to the record's composed set, a `CHANGELOG.md` line; and it fails if
+   `approved.json` is edited in the PR.
+5. **Merge to main.** Nothing changes at Alpaca yet: the changed book is PENDING.
+6. **Approve.** The owner opens Actions, "Paper book approval", Run workflow (`books`: the ids,
+   comma-separated, or `all`), and clicks **Approve** in the environment `paper-approval`
+   (required reviewer). The job writes `approved.json` and `versions.csv` for the config on main
+   and commits them.
+7. **Effect.** At the next close (15:38 ET) the book trades with the new version.
+
+History of a change: `versions.csv` (one line per approval with hash, user, git sha, record), the
+`version` column of every model and Alpaca row, the PR, the CHANGELOG line and the record.
+
+## One-time owner setup
+
+1. Alpaca: create or **reset** the paper account before 2027-01-04. It must be flat (no positions
+   or open orders) when generation 2 starts: the trade job refuses to start otherwise, because the
+   ledger starts from the account's cash and nothing else.
+2. Repository secrets `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` (paper keys only; the code refuses
+   any other base URL).
+3. GitHub, Settings, Environments: create `paper-approval`, enable **Required reviewers**, add
+   yourself (and untick "Allow administrators to bypass" if you want a hard stop).
+4. Optional: branch protection on `main` requiring the `CI` check, so a PR cannot merge before the
+   change gate passes.
+5. After the first merge: run "Paper book approval" with `all` once, approve, and the six books go
+   live at the next close on or after 2027-01-04.
+
+## Generation 1 to 2 (migration)
+
+Generation 1 (14 Dec 2026, two books at 50% each: `mom_rot_ndx100` and `meanrev_etf_opt`) wrote
+`history/paper/model_<book>.csv`, `alpaca_<book>.csv`, `alpaca_fills.csv`, `state.json`. Those files
+stay exactly where they are and are not edited again; they appear in `paper.json` as `archive`
+(return per book). Generation 2 writes only into `history/paper/gen2/`, with a `generation` column
+and NAV 100 at its first row, so the two never mix. The old books' positions in the Alpaca account
+must be closed (reset the account) before the start; the old `client_order_id` ids (`-m-`, `-e-`)
+are not used any more.

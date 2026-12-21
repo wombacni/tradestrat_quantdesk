@@ -1,28 +1,36 @@
-"""Forward paper-trading book for two frozen research results (config/paper.yaml).
+"""Forward paper-trading book for frozen research results (config/paper.yaml).
 
-Two books, each run in two layers:
+Six books, each run in two layers (generation 2, from 2027-01-04, equal sleeves of 1/6):
 
-- ``mom_rot_ndx100``: Nasdaq-100 momentum rotation (6-1 month return, top 5, equal weight, monthly
-  rebalance on the last trading day of the month), benchmark QQQ. 50% of the account.
-- ``meanrev_etf_opt``: next-day reversal in SPY, QQQ, IWM, DIA (long at the close when
-  IBS < 0.15, sell at the close when IBS > 0.5), benchmark SPY. 50% of the account.
+- ``mom_rot_ndx100``: Nasdaq-100 momentum rotation (6-1 month return, top 5, equal weight).
+- ``mom_rot_sp500``: S&P 500 momentum rotation (6-1, top 5, inverse volatility).
+- ``mom_rot_sectors``: SPDR sector and industry ETF rotation (6 month return, top 3, buffer 2).
+- ``dual_momentum_etf``: SPY or EFA by vol-adjusted 12 month momentum; AGG if it fails the
+  T-bill test.
+- ``meanrev_etf_opt``: next-day reversal in SPY, QQQ, IWM, DIA (IBS < 0.15 in, > 0.5 out).
+- ``portfolio_core``: inverse-volatility mix of ``mom_rot_ndx100``, ``mom_rot_sp500`` and
+  ``meanrev_etf_opt`` (scheme P3 of the portfolio research), run as three sub-sleeves.
 
 Layers: the MODEL book applies the rules exactly at daily closes from free data (what the backtests
 assume, no execution risk; ``record``). The ALPACA book sends the same signals as market-on-close
-orders to an Alpaca PAPER account (``trade``) and is measured from its fills (``record``). The
-difference between the two is the implementation shortfall. ``build`` writes
-``site/data/paper.json`` from the committed ``history/paper/`` files.
+orders to ONE Alpaca PAPER account (``trade``): every book decides its own share changes, the
+orders are NETTED per symbol, and a virtual ledger (``paper_ledger``) gives each book its shares
+and cash, crossing shares that two books swap at the official close and listing every
+difference to the broker as unallocated. A book whose config version and hash are not in
+``history/paper/approved.json`` is PENDING: modelled, but no orders (docs/PAPER_WORKFLOW.md).
+``build`` writes ``site/data/paper.json`` from the committed ``history/paper/`` files.
 
 Safety: only the Alpaca paper API is ever used; ``trade --dry-run`` cannot reach the order
-endpoint; orders are whole-share, long-only, market-on-close, only in the symbols of the two
-books; keys come from ``ALPACA_API_KEY`` / ``ALPACA_SECRET_KEY`` and are never logged or written.
+endpoint; orders are whole-share, long-only, market-on-close, only in the symbols of the books;
+keys come from ``ALPACA_API_KEY`` / ``ALPACA_SECRET_KEY`` and are never logged or written.
 
-CLI: ``python -m quantdesk.paper signals | trade --dry-run|--execute | record | build``.
+CLI: ``python -m quantdesk.paper signals | trade --dry-run|--execute | record | build | approve``.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
 import math
@@ -37,6 +45,8 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from . import paper_books as PB
+from . import paper_ledger as L
 from . import signals as sig
 
 log = logging.getLogger("quantdesk.paper")
@@ -46,17 +56,26 @@ CONFIG_PATH = ROOT / "config" / "paper.yaml"
 HISTORY = ROOT / "history" / "paper"
 ET = ZoneInfo("America/New_York")
 MOM, ETF = "mom_rot_ndx100", "meanrev_etf_opt"
-BOOKS = (MOM, ETF)
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 CID_PREFIX = "qd"
 FAILED_STATES = {"canceled", "expired", "rejected"}
 
 MODEL_COLS = ["date", "ret", "nav", "gross_ret", "cost", "turnover", "exposure", "n_pos",
-              "holdings"]
+              "holdings", "sub", "generation", "version"]
 ALPACA_COLS = ["date", "sleeve_equity", "ret", "nav", "pnl", "exposure", "n_pos",
-               "account_equity", "holdings"]
+               "account_equity", "holdings", "generation", "version"]
 FILL_COLS = ["date", "sleeve", "symbol", "side", "qty", "fill_price", "fill_time", "ref_close",
              "slippage_bp"]
+ALLOC_COLS = ["date", "unit", "book", "symbol", "side", "qty", "price", "kind", "slippage_bp"]
+RECON_COLS = ["date", "symbol", "ledger_qty", "broker_qty", "residual"]
+
+
+def client_order_id(day: str, sleeve: str, symbol: str, attempt: int = 0) -> str:
+    """One id per day and symbol (orders are netted across books); a retry after a failed order
+    gets the suffix ``-r<n>``."""
+    tag = {MOM: "m", ETF: "e"}.get(sleeve, "n")
+    base = f"{CID_PREFIX}-{day}-{tag}-{symbol}"
+    return base if attempt == 0 else f"{base}-r{attempt}"
 
 
 def load_config(path: Path | None = None) -> dict:
@@ -261,11 +280,6 @@ class Order:
                 f"{self.sleeve}; {self.reason})")
 
 
-def client_order_id(day: str, sleeve: str, symbol: str, attempt: int = 0) -> str:
-    base = f"{CID_PREFIX}-{day}-{'m' if sleeve == MOM else 'e'}-{symbol}"
-    return base if attempt == 0 else f"{base}-r{attempt}"
-
-
 def blocked_symbols(orders_today: list[dict], open_orders: list[dict]) -> tuple[set, dict]:
     """Symbols that must not get a new order: an open order of any kind, or an order of ours
     created today that is not in a failed state (so a rerun never doubles). Also returns the
@@ -384,85 +398,9 @@ def append_rows(path: Path, rows: list[dict], cols: list[str], key: list[str]) -
     return len(new)
 
 
-def replay_model(book: str, cfg: dict, frames: dict, members: list[str], model_rows: pd.DataFrame,
-                 later_sessions) -> list[dict]:
-    """Rows to append to ``model_<book>.csv``: every close from the start date (or the day after
-    the last recorded row) to the last bar in ``frames``.
-
-    ``frames``: ``{"close","high","low"}`` frames (adjusted, dates x tickers). ``later_sessions``:
-    ``f(day) -> sessions after day in its month`` (used only on the last bar).
-    """
-    bcfg = cfg["books"][book]
-    close = frames["close"]
-    start = pd.Timestamp(cfg["start"])
-    last = pd.Timestamp(model_rows["date"].iloc[-1]) if len(model_rows) else None
-    idx = close.index
-    todo = [d for d in idx if d >= start and (last is None or d > last)]
-    if not todo:
-        return []
-    if len(model_rows):
-        held = parse_holdings(model_rows["holdings"].iloc[-1])
-        nav = float(model_rows["nav"].iloc[-1])
-    else:
-        held, nav = {}, 100.0
-    first_ever = not len(model_rows)
-    rets = close.pct_change(fill_method=None)
-    out = []
-    for d in todo:
-        i = idx.get_loc(d)
-        r = {s: float(rets.iloc[i][s]) for s in held if s in rets.columns
-             and np.isfinite(rets.iloc[i][s])} if i > 0 else {}
-        target = None
-        if book == ETF:
-            x = {}
-            for s in bcfg["universe"]:
-                if s in close.columns:
-                    x[s] = ibs_value(float(close.iloc[i][s]), float(frames["high"].iloc[i][s]),
-                                     float(frames["low"].iloc[i][s]))
-            t = etf_targets(x, set(held), bcfg)
-            target = {s: v["weight"] for s, v in t.items() if v["weight"] > 0}
-            cost = lambda s: float(bcfg["cost_bps"][s])  # noqa: E731
-        else:
-            if i < len(idx) - 1:
-                month_end = idx[i + 1].month != d.month
-            else:
-                month_end = is_last_session_of_month(d, later_sessions(d))
-            if month_end or (first_ever and bcfg.get("initial_rebalance")):
-                table = momentum_table(close.iloc[:i + 1], members, bcfg)
-                target = momentum_targets(table, bcfg)
-            cost = float(bcfg["cost_bps"])
-        st = model_step(held, r, target, cost)
-        held = st["new"]
-        first_ever = False
-        nav *= 1 + st["ret"]
-        out.append({"date": d.strftime("%Y-%m-%d"), "ret": st["ret"], "nav": nav,
-                    "gross_ret": st["gross"], "cost": st["cost"], "turnover": st["turnover"],
-                    "exposure": sum(held.values()), "n_pos": len(held),
-                    "holdings": fmt_holdings(held)})
-    return out
-
-
 # ------------------------------------------------------------------------------- data I/O
 def clean_members(tickers: list[str], etfs: set) -> list[str]:
     return sorted({t for t in tickers if t and t not in etfs})
-
-
-def fetch_members(state: dict | None) -> tuple[list[str], str]:
-    """Today's Nasdaq-100 members from Wikipedia (the builder in ``refdata``); on failure the
-    list of the last committed state, labelled as such."""
-    from . import refdata
-
-    try:
-        cur = refdata.parse_ndx_current(json.loads(refdata.wikipedia_get(
-            refdata.NDX_CURRENT_URL))["parse"]["wikitext"])
-        if len(cur) >= 90:
-            return cur, "wikipedia"
-        log.warning("wikipedia member list too short (%d)", len(cur))
-    except Exception as exc:
-        log.warning("could not fetch Nasdaq-100 members: %s", exc)
-    if state and state.get("members"):
-        return list(state["members"]), f"state.json of {state.get('asof')}"
-    return [], "unavailable"
 
 
 def load_yahoo(tickers: list[str], start: str) -> tuple[dict, dict]:
@@ -493,8 +431,8 @@ def history_start(days: int = 440) -> str:
     return (pd.Timestamp.now() - pd.Timedelta(days=days)).strftime("%Y-%m-%d")
 
 
-def load_state() -> dict | None:
-    p = HISTORY / "state.json"
+def load_state(cfg: dict | None = None, hist: Path | None = None) -> dict | None:
+    p = (gen_dir(cfg, hist) if cfg else Path(hist or HISTORY)) / "state.json"
     return json.loads(p.read_text()) if p.exists() else None
 
 
@@ -515,232 +453,7 @@ def _f(x):
     return None if x is None or (isinstance(x, float) and not math.isfinite(x)) else float(x)
 
 
-# ------------------------------------------------------------------------ signals command
-def compute_signals(cfg: dict, frames: dict, members: list[str], held_etf: set,
-                    later_sessions, force_rebalance: bool = False) -> dict:
-    """Signals from the last complete bar of ``frames`` (what ``signals`` prints, what ``record``
-    stores in state.json)."""
-    close = frames["close"]
-    d = close.index[-1]
-    mc, ec = cfg["books"][MOM], cfg["books"][ETF]
-    table = momentum_table(close, members, mc)
-    reb = force_rebalance or is_last_session_of_month(d, later_sessions(d))
-    mom_t = momentum_targets(table, mc)
-    leaders = [{"rank": i + 1, "symbol": s, "score_6_1": _f(r.score), "high_52w": _f(r.high52),
-                "in_book": s in mom_t}
-               for i, (s, r) in enumerate(table.head(mc["leaders"]).iterrows())]
-    x = {s: ibs_value(float(close[s].iloc[-1]), float(frames["high"][s].iloc[-1]),
-                      float(frames["low"][s].iloc[-1])) for s in ec["universe"]
-         if s in close.columns}
-    et = etf_targets(x, held_etf, ec)
-    return {
-        "asof": d.strftime("%Y-%m-%d"),
-        MOM: {"rebalance_today": bool(reb), "next_rebalance": str(next_month_end_session(d).date()),
-              "target": [{"symbol": s, "weight": w} for s, w in mom_t.items()],
-              "universe_size": int(table.shape[0])},
-        ETF: {"signals": [{"symbol": s, **v} for s, v in et.items()]},
-        "leaders": leaders,
-    }
-
-
-def cmd_signals(cfg: dict, args) -> int:
-    state = load_state()
-    members, src = fetch_members(state)
-    etfs = set(cfg["books"][ETF]["universe"])
-    members = clean_members(members, etfs)
-    if not members:
-        print("no Nasdaq-100 member list available; momentum signals skipped")
-    frames, errors = load_yahoo(members + sorted(etfs), history_start())
-    if frames["close"].empty:
-        print("no price data")
-        return 1
-    held = set()
-    mr = read_rows(HISTORY / f"model_{ETF}.csv", MODEL_COLS)
-    if len(mr):
-        held = set(parse_holdings(mr["holdings"].iloc[-1]))
-    out = compute_signals(cfg, frames, members, held, approx_later_sessions)
-    print(f"signals as of the close of {out['asof']} (Yahoo daily bars; members: {src}, "
-          f"{len(members)} names, {len(errors)} without data)")
-    m = out[MOM]
-    print(f"\n{MOM}: rebalance day: {m['rebalance_today']} (next about {m['next_rebalance']}); "
-          f"initial build on the start date: {cfg['books'][MOM]['initial_rebalance']}")
-    print("  top 5 (target 20% of the sleeve each):", ", ".join(t["symbol"] for t in m["target"]))
-    print("  leaders: rank symbol 6-1 return, 52-week-high proximity")
-    for r in out["leaders"]:
-        print(f"   {r['rank']:>2d} {r['symbol']:<6s} {r['score_6_1']:+7.1%}  {r['high_52w']:6.1%}"
-              f"{'  <- in book' if r['in_book'] else ''}")
-    print(f"\n{ETF}: IBS entry < {cfg['books'][ETF]['ibs_entry']}, exit > "
-          f"{cfg['books'][ETF]['ibs_exit']} (held now, per the model book: "
-          f"{sorted(held) or 'none'})")
-    for r in out[ETF]["signals"]:
-        ibs = "n/a" if r["ibs"] is None else f"{r['ibs']:.3f}"
-        print(f"   {r['symbol']:<4s} IBS {ibs}  entry={r['entry']}  held={r['hold']}  "
-              f"target weight in sleeve {r['weight']:.2f}")
-    return 0
-
-
-# ---------------------------------------------------------------------------- trade command
-def now_utc() -> datetime:
-    return datetime.now(UTC)
-
-
-def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
-    """Send (or, with ``--dry-run``, print) the market-on-close orders of today."""
-    execute = bool(args.execute)
-    if execute and (args.ignore_window or args.now):
-        out("refused: --ignore-window and --now are for dry runs only")
-        return 2
-    client = client or Alpaca.from_env(cfg, read_only=not execute)
-    if client is None:
-        out("skipped: no Alpaca keys (ALPACA_API_KEY / ALPACA_SECRET_KEY); nothing to do")
-        return 0
-    if execute and client.read_only:
-        out("refused: --execute needs a client that may write")
-        return 2
-    acfg = cfg["alpaca"]
-    clock = client.clock()
-    now = pd.Timestamp(args.now) if args.now else None
-    ok, minutes, why = window_ok(clock, *acfg["window_minutes"], now=now)
-    if not ok and not args.ignore_window:
-        out(f"skipped: outside window ({why}; need the market open with "
-            f"{acfg['window_minutes'][0]} to {acfg['window_minutes'][1]} minutes to the close)")
-        return 0
-    if not ok:
-        out(f"note: window check overridden for this dry run ({why})")
-    mode = "EXECUTE" if execute else "DRY RUN"
-    ts = pd.Timestamp(clock["timestamp"]).tz_convert(ET)
-    today = ts.strftime("%Y-%m-%d")
-    if args.ignore_window and not clock.get("is_open"):
-        today = pd.Timestamp(clock["next_open"]).tz_convert(ET).strftime("%Y-%m-%d")
-    out(f"[{mode}] clock {ts:%Y-%m-%d %H:%M} ET, market open: {clock.get('is_open')}, "
-        f"minutes to close: {minutes if minutes is None else round(minutes, 1)}")
-    if (minutes is not None and minutes < acfg["moc_cutoff_minutes"]) and ok:
-        out(f"warning: only {minutes:.1f} min to the close; Alpaca's MOC cutoff is 15:50 ET")
-    etfs = set(cfg["books"][ETF]["universe"])
-    state = load_state()
-    members, src = fetch_members(state)
-    members = clean_members(members, etfs)
-    prev_members = set((state or {}).get("members", []))
-    mom_ok = len(members) >= 90
-    if not mom_ok:
-        out("warning: no usable Nasdaq-100 member list; the momentum sleeve is not traded")
-    allowed = etfs | (set(members) | prev_members if mom_ok else set())
-    mom_syms = (set(members) | prev_members) - etfs if mom_ok else set()
-
-    acct = client.account()
-    if str(acct.get("status")).upper() != "ACTIVE" or acct.get("trading_blocked"):
-        out("skipped: account not active or trading blocked")
-        return 0
-    equity = float(acct["equity"])
-    positions = {p["symbol"]: float(p["qty"]) for p in client.positions()}
-    foreign = sorted(set(positions) - allowed)
-    if foreign:
-        out(f"note: positions outside the two books are left alone: {', '.join(foreign)}")
-    day0 = pd.Timestamp(today, tz=ET)
-    orders_today = client.orders(after=day0.isoformat())
-    open_orders = client.orders(after=(day0 - pd.Timedelta(days=5)).isoformat(), status="open")
-    blocked, attempts = blocked_symbols(orders_today, open_orders)
-
-    # prices: intraday snapshot (IEX), history from consolidated daily bars
-    feed = acfg["intraday_feed"]
-    symbols = sorted(etfs | (set(members) if mom_ok else set()))
-    snaps = client.snapshots(symbols, feed)
-    last, hi, lo = {}, {}, {}
-    for s, v in snaps.items():
-        try:
-            last[s] = float(v["latestTrade"]["p"])
-            db = v.get("dailyBar") or {}
-            hi[s], lo[s] = float(db["h"]), float(db["l"])
-        except (KeyError, TypeError):
-            continue
-    mc, ec = cfg["books"][MOM], cfg["books"][ETF]
-    all_orders: list[Order] = []
-    notes: list[str] = []
-
-    # --- ETF sleeve
-    held = {s for s in etfs if positions.get(s, 0) > 0}
-    ibs = {s: ibs_value(last.get(s), hi.get(s), lo.get(s)) if s in last and s in hi else None
-           for s in etfs}
-    et = etf_targets(ibs, held, ec)
-    out(f"\n{ETF}: IBS from today's {feed.upper()} bars so far (feed {feed}; IEX high/low can "
-        f"differ from the consolidated tape)")
-    for s, v in et.items():
-        ibs_s = "n/a" if v["ibs"] is None else f"{v['ibs']:.3f}"
-        out(f"  {s:<4s} IBS {ibs_s}  entry={v['entry']}  held={v['hold']}  "
-            f"target {v['weight'] * ec['sleeve']:.3%} of the account")
-    o, n = plan_sleeve_orders(
-        ETF, {s: v["weight"] for s, v in et.items() if v["weight"] > 0}, etfs, allowed, equity,
-        ec["sleeve"], positions, last, ec["trade_tolerance"], blocked, attempts, today,
-        "IBS rule")
-    all_orders += o
-    notes += n
-
-    # --- momentum sleeve
-    if mom_ok:
-        sessions_later = [pd.Timestamp(c["date"]) for c in client.calendar(
-            today, (pd.Timestamp(today) + pd.offsets.MonthEnd(0)).strftime("%Y-%m-%d"))]
-        reb = is_last_session_of_month(pd.Timestamp(today), sessions_later)
-        mom_hist = read_rows(HISTORY / f"alpaca_{MOM}.csv", ALPACA_COLS)
-        sleeve_pos = {s: q for s, q in positions.items() if s in mom_syms}
-        initial = bool(mc.get("initial_rebalance")) and not sleeve_pos and not len(mom_hist) \
-            and not any(o_["symbol"] in mom_syms for o_ in orders_today)
-        out(f"\n{MOM}: last trading day of the month: {reb}; initial build (empty sleeve, no "
-            f"history): {initial}")
-        if reb or initial:
-            prev_day = (pd.Timestamp(today) - pd.Timedelta(days=1)).strftime("%Y-%m-%d")
-            bars = client.daily_bars(sorted(members), history_start(), prev_day,
-                                     acfg["history_feed"])
-            close = bars["close"].copy()
-            close.loc[pd.Timestamp(today)] = pd.Series(last)
-            table = momentum_table(close.sort_index(), members, mc)
-            tgt = momentum_targets(table, mc)
-            out(f"  history {acfg['history_feed']} daily bars to the previous close, today's price "
-                f"= last trade ({feed}) as the close proxy; {len(table)} scored names")
-            for i, (s, r) in enumerate(table.head(8).iterrows(), 1):
-                out(f"   {i:>2d} {s:<6s} 6-1 {r.score:+7.1%} 52w-high {r.high52:6.1%}"
-                    f"{'  <- target' if s in tgt else ''}")
-            o, n = plan_sleeve_orders(MOM, tgt, mom_syms, allowed, equity, mc["sleeve"],
-                                      positions, last, mc["trade_tolerance"], blocked, attempts,
-                                      today, "rebalance" if reb else "initial build")
-            all_orders += o
-            notes += n
-        else:
-            out("  no rebalance today")
-    for n in notes:
-        out(f"  note: {n}")
-
-    # --- orders
-    bad = [o_ for o_ in all_orders if o_.symbol not in allowed or o_.qty <= 0
-           or o_.side not in ("buy", "sell")]
-    if bad:
-        out(f"refused: invalid orders {bad}")
-        return 2
-    out(f"\n{len(all_orders)} order(s) {'to send' if execute else 'it would send'} "
-        f"(account equity {equity:,.0f} USD, sleeves {mc['sleeve']:.0%}/{ec['sleeve']:.0%}):")
-    for o_ in all_orders:
-        out("  " + o_.describe())
-    if not execute or not all_orders:
-        return 0
-    failures = 0
-    for o_ in all_orders:
-        try:
-            r = client.submit(o_)
-            out(f"  submitted {o_.side} {o_.qty} {o_.symbol} -> {r.get('status')}")
-        except Exception as exc:       # logged, never silent; the exit code turns the job red
-            failures += 1
-            out(f"  FAILED {o_.side} {o_.qty} {o_.symbol}: {exc}")
-    return 1 if failures else 0
-
-
 # --------------------------------------------------------------------------- record command
-@dataclass
-class RecordResult:
-    model_rows: dict = field(default_factory=dict)
-    alpaca_rows: dict = field(default_factory=dict)
-    fills: int = 0
-    notes: list = field(default_factory=list)
-
-
 def alpaca_in_sync(day: pd.Timestamp, now: datetime | None = None) -> bool:
     """Do the account's positions still describe the close of ``day``? True until the next
     weekday's open (holidays ignored)."""
@@ -749,13 +462,14 @@ def alpaca_in_sync(day: pd.Timestamp, now: datetime | None = None) -> bool:
     return now_et.tz_localize(None) < nxt.normalize() + pd.Timedelta(hours=9, minutes=30)
 
 
-def fills_from_orders(orders: list[dict], sleeve_of: dict, raw_close: pd.DataFrame) -> list[dict]:
+def fills_from_orders(orders: list[dict], sleeve_of: dict | None,
+                      raw_close: pd.DataFrame) -> list[dict]:
     """Fill rows (one per order with filled shares; a partial fill is recorded as filled)."""
     rows = []
     for o in orders:
         q = float(o.get("filled_qty") or 0)
         s = o.get("symbol")
-        if q <= 0 or s not in sleeve_of or not o.get("filled_at"):
+        if q <= 0 or (sleeve_of is not None and s not in sleeve_of) or not o.get("filled_at"):
             continue
         t = pd.Timestamp(o["filled_at"]).tz_convert(ET)
         d = t.strftime("%Y-%m-%d")
@@ -766,199 +480,12 @@ def fills_from_orders(orders: list[dict], sleeve_of: dict, raw_close: pd.DataFra
             ref = float(v) if np.isfinite(v) else None
         sign = 1 if o["side"] == "buy" else -1
         slip = None if not ref else sign * (p - ref) / ref * 1e4
-        rows.append({"date": d, "sleeve": sleeve_of[s], "symbol": s, "side": o["side"],
+        rows.append({"date": d, "sleeve": sleeve_of[s] if sleeve_of else "net", "symbol": s,
+                     "side": o["side"],
                      "qty": q, "fill_price": p,
                      "fill_time": t.strftime("%H:%M:%S"), "ref_close": ref,
                      "slippage_bp": slip})
     return rows
-
-
-def alpaca_sleeve_row(book: str, cfg: dict, day: pd.Timestamp, prev: pd.Series | None,
-                      fills: list[dict], positions: dict, raw_close: pd.DataFrame,
-                      account: dict) -> tuple[dict | None, list[str]]:
-    """One row of ``alpaca_<book>.csv`` from the fills, the positions and the official closes.
-
-    P&L of the sleeve since its last row = sum over held shares of (close_t - close_last) plus,
-    for each fill, shares x (close_t - fill price) (a buy above the close loses the difference).
-    """
-    notes = []
-    share = cfg["books"][book]["sleeve"]
-    c_now = raw_close.loc[day]
-    if prev is not None:
-        prev_day = pd.Timestamp(prev["date"])
-        prev_q = parse_holdings(prev["holdings"])
-        base_eq, base_nav = float(prev["sleeve_equity"]), float(prev["nav"])
-        c_prev = raw_close.loc[prev_day] if prev_day in raw_close.index else None
-        if c_prev is None and prev_q:
-            return None, [f"{book}: no close for {prev_day.date()}, row skipped"]
-    else:
-        prev_q, c_prev = {}, None
-        base_eq, base_nav = share * float(account["last_equity"]), 100.0
-    pnl = 0.0
-    for s, q in prev_q.items():
-        pnl += q * (float(c_now[s]) - float(c_prev[s]))
-    net = dict(prev_q)
-    for f in fills:
-        sign = 1 if f["side"] == "buy" else -1
-        pnl += sign * f["qty"] * (float(c_now[f["symbol"]]) - f["fill_price"])
-        net[f["symbol"]] = net.get(f["symbol"], 0.0) + sign * f["qty"]
-    held = {s: q for s, q in positions.items() if q}
-    mism = {s for s in set(held) | {k for k, v in net.items() if abs(v) > 1e-9}
-            if abs(held.get(s, 0.0) - net.get(s, 0.0)) > 1e-6}
-    if mism:
-        notes.append(f"{book}: positions differ from previous holdings plus fills in "
-                     f"{sorted(mism)}; P&L may miss manual trades")
-    ret = pnl / base_eq if base_eq else 0.0
-    eq = base_eq + pnl
-    mv = sum(q * float(c_now[s]) for s, q in held.items())
-    return {"date": day.strftime("%Y-%m-%d"), "sleeve_equity": eq, "ret": ret,
-            "nav": base_nav * (1 + ret), "pnl": pnl,
-            "exposure": mv / eq if eq else 0.0, "n_pos": len(held),
-            "account_equity": float(account["equity"]),
-            "holdings": fmt_holdings(held, nd=0)}, notes
-
-
-def run_record(cfg: dict, client=None, now: datetime | None = None, frames: dict | None = None,
-               members: list[str] | None = None, hist: Path | None = None) -> RecordResult:
-    hist = Path(hist or HISTORY)
-    res = RecordResult()
-    etfs = set(cfg["books"][ETF]["universe"])
-    state = load_state() if hist == HISTORY else (
-        json.loads((hist / "state.json").read_text()) if (hist / "state.json").exists() else None)
-    src = "given"
-    if members is None:
-        members, src = fetch_members(state)
-    members = clean_members(members, etfs)
-    if len(members) < 90:
-        res.notes.append("no usable Nasdaq-100 member list: momentum book not recorded")
-        members = []
-    if frames is None:
-        frames, errors = load_yahoo(members + sorted(etfs), history_start())
-        if errors:
-            res.notes.append(f"{len(errors)} tickers without Yahoo data")
-    frames = drop_incomplete(frames, now)
-    if frames["close"].empty or frames["close"].index[-1] < pd.Timestamp(cfg["start"]):
-        res.notes.append("no completed close on or after the start date yet")
-        return res
-    day = frames["close"].index[-1]
-
-    def later(d):
-        if client is not None:
-            try:
-                return [pd.Timestamp(c["date"]) for c in client.calendar(
-                    d.strftime("%Y-%m-%d"), (d + pd.offsets.MonthEnd(0)).strftime("%Y-%m-%d"))
-                    if pd.Timestamp(c["date"]) > d]
-            except Exception as exc:
-                res.notes.append(f"calendar unavailable ({exc}); month end approximated")
-        return approx_later_sessions(d)
-
-    held_etf = set()
-    for book in BOOKS:
-        if book == MOM and not members:
-            continue
-        path = hist / f"model_{book}.csv"
-        old = read_rows(path, MODEL_COLS)
-        sub = {k: (v[[c for c in v.columns if c in (members if book == MOM else etfs)]])
-               for k, v in frames.items() if k in ("close", "high", "low")}
-        rows = replay_model(book, cfg, sub, members, old, later)
-        res.model_rows[book] = append_rows(path, rows, MODEL_COLS, ["date"])
-        if book == ETF:
-            cur = read_rows(path, MODEL_COLS)
-            held_etf = set(parse_holdings(cur["holdings"].iloc[-1])) if len(cur) else set()
-    # state.json: holdings and today's signals
-    sigs = compute_signals(cfg, {k: frames[k] for k in ("close", "high", "low")},
-                           members or [], held_etf, later) if members else None
-    mstate = {}
-    for book in BOOKS:
-        mr = read_rows(hist / f"model_{book}.csv", MODEL_COLS)
-        if len(mr):
-            h = parse_holdings(mr["holdings"].iloc[-1])
-            mstate[book] = {"asof": mr["date"].iloc[-1], "nav": float(mr["nav"].iloc[-1]),
-                            "holdings": [{"symbol": s, "weight": w} for s, w in h.items()]}
-    astate = {}
-    # Alpaca book
-    if client is None:
-        res.notes.append("no Alpaca keys: the Alpaca book is skipped, the model book is recorded")
-    elif not alpaca_in_sync(day, now):
-        res.notes.append("account no longer describes the close of that day: Alpaca book skipped")
-    else:
-        try:
-            astate = _record_alpaca(cfg, client, day, frames, members, hist, res)
-        except Exception as exc:
-            res.notes.append(f"Alpaca record failed: {exc}")
-    prev = state or {}
-    new_state = {
-        "version": SCHEMA_VERSION, "updated": (now or now_utc()).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "asof": day.strftime("%Y-%m-%d"), "start": cfg["start"], "members": members or
-        prev.get("members", []), "members_source": src,
-        "signals": {k: v for k, v in (sigs or prev.get("signals") or {}).items()
-                    if k != "leaders"},
-        "leaders": (sigs or {}).get("leaders", prev.get("leaders", [])),
-        "model": mstate, "alpaca": astate or prev.get("alpaca", {}),
-    }
-    jdump(hist / "state.json", new_state)
-    return res
-
-
-def _record_alpaca(cfg: dict, client, day: pd.Timestamp, frames: dict, members: list[str],
-                   hist: Path, res: RecordResult) -> dict:
-    etfs = set(cfg["books"][ETF]["universe"])
-    sleeve_of = {s: ETF for s in etfs} | {s: MOM for s in members}
-    acct = client.account()
-    positions = {p["symbol"]: float(p["qty"]) for p in client.positions()}
-    raw = frames["raw"]
-    last_rows = {b: read_rows(hist / f"alpaca_{b}.csv", ALPACA_COLS) for b in BOOKS}
-    done = [pd.Timestamp(r["date"].iloc[-1]) for r in last_rows.values() if len(r)]
-    after = (max(done) if done else pd.Timestamp(cfg["start"])) - pd.Timedelta(days=1)
-    orders = client.orders(after=pd.Timestamp(after, tz=ET).isoformat())
-    fills = fills_from_orders([o for o in orders if o.get("status") != "canceled"
-                               or float(o.get("filled_qty") or 0) > 0], sleeve_of, raw)
-    fills = [f for f in fills if pd.Timestamp(f["date"]) >= pd.Timestamp(cfg["start"])]
-    res.fills = append_rows(hist / "alpaca_fills.csv", fills, FILL_COLS,
-                            ["date", "sleeve", "symbol", "side", "qty", "fill_time"])
-    book_state = {}
-    for book in BOOKS:
-        old = last_rows[book]
-        if len(old) and pd.Timestamp(old["date"].iloc[-1]) >= day:
-            continue
-        mine = {s for s, b in sleeve_of.items() if b == book}
-        if not len(old) and not any(f["sleeve"] == book for f in fills) \
-                and not any(s in mine for s in positions):
-            res.notes.append(f"{book}: no Alpaca activity yet")
-            continue
-        bf = [f for f in fills if f["sleeve"] == book
-              and (not len(old) or pd.Timestamp(f["date"]) > pd.Timestamp(old["date"].iloc[-1]))]
-        row, notes = alpaca_sleeve_row(book, cfg, day, old.iloc[-1] if len(old) else None, bf,
-                                       {s: q for s, q in positions.items() if s in mine},
-                                       raw, acct)
-        res.notes += notes
-        if row:
-            res.alpaca_rows[book] = append_rows(hist / f"alpaca_{book}.csv", [row], ALPACA_COLS,
-                                                ["date"])
-    for book in BOOKS:
-        cur = read_rows(hist / f"alpaca_{book}.csv", ALPACA_COLS)
-        if len(cur):
-            r = cur.iloc[-1]
-            h = parse_holdings(r["holdings"])
-            px = raw.loc[pd.Timestamp(r["date"])] if pd.Timestamp(r["date"]) in raw.index else None
-            book_state[book] = {
-                "asof": r["date"], "nav": float(r["nav"]),
-                "sleeve_equity": float(r["sleeve_equity"]),
-                "holdings": [{"symbol": s, "qty": q,
-                              "weight": (q * float(px[s]) / float(r["sleeve_equity"]))
-                              if px is not None and s in px.index else None}
-                             for s, q in h.items()]}
-    return book_state
-
-
-def cmd_record(cfg: dict, args) -> int:
-    client = Alpaca.from_env(cfg, read_only=True)
-    res = run_record(cfg, client=client)
-    print(f"model rows appended: {res.model_rows}; alpaca rows: {res.alpaca_rows}; "
-          f"fills: {res.fills}")
-    for n in res.notes:
-        print("note:", n)
-    return 0
 
 
 # ----------------------------------------------------------------------------- build command
@@ -993,21 +520,1113 @@ def _nav_series(df: pd.DataFrame) -> list[dict]:
             for r in df.itertuples()]
 
 
+
+
+
+# =========================================================================== books, approval
+def book_ids(cfg: dict) -> list[str]:
+    return list(cfg["books"])
+
+
+def btype(cfg: dict, book: str) -> str:
+    return cfg["books"][book]["type"]
+
+
+def gen_dir(cfg: dict, hist: Path | None = None) -> Path:
+    """Committed files of this generation (``history/paper/gen<N>/``); the files of the 14 Dec
+    generation stay in ``history/paper/`` itself, untouched."""
+    return Path(hist or HISTORY) / f"gen{cfg['generation']}"
+
+
+def canonical_hash(obj) -> str:
+    """SHA-256 of the JSON form with sorted keys: the config hash of a book block."""
+    txt = json.dumps(obj, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(txt.encode()).hexdigest()
+
+
+def book_hash(cfg: dict, book: str) -> str:
+    """Config hash of a book. The core book's hash also covers the blocks of its components,
+    because a change to a component changes what the core trades."""
+    block = cfg["books"][book]
+    if block.get("type") == "portfolio":
+        return canonical_hash({"block": block, "components": {
+            c: canonical_hash(cfg["books"][c]) for c in block["components"]}})
+    return canonical_hash(block)
+
+
+def load_approved(hist: Path | None = None) -> dict:
+    p = Path(hist or HISTORY) / "approved.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def book_status(cfg: dict, approved: dict) -> dict:
+    """``{book: {version, hash, active, status, approved_at, approved_by}}``. A book is ACTIVE
+    only when approved.json holds exactly its current version and hash; otherwise PENDING."""
+    out = {}
+    for b in book_ids(cfg):
+        h, v = book_hash(cfg, b), int(cfg["books"][b]["version"])
+        a = approved.get(b) or {}
+        ok = a.get("hash") == h and int(a.get("version", -1)) == v
+        out[b] = {"version": v, "hash": h, "active": ok,
+                  "status": "active" if ok else "awaiting approval",
+                  "approved_at": a.get("approved_at") if ok else None,
+                  "approved_by": a.get("approved_by") if ok else None,
+                  "approved_version": a.get("version")}
+    return out
+
+
+VERSION_COLS = ["approved_at", "book", "version", "hash", "approved_by", "git_sha", "record",
+                "generation"]
+
+
+def approve(cfg: dict, books: list[str], by: str, sha: str, hist: Path | None = None,
+            now: datetime | None = None) -> list[dict]:
+    """Write the CURRENT version and hash of ``books`` into approved.json and append them to
+    versions.csv. Run only by the paper-approve workflow (docs/PAPER_WORKFLOW.md)."""
+    hist = Path(hist or HISTORY)
+    when = (now or now_utc()).strftime("%Y-%m-%dT%H:%M:%SZ")
+    approved = load_approved(hist)
+    rows = []
+    for b in books:
+        if b not in cfg["books"]:
+            raise SystemExit(f"unknown book {b!r}")
+        entry = {"version": int(cfg["books"][b]["version"]), "hash": book_hash(cfg, b),
+                 "approved_at": when, "approved_by": by, "git_sha": sha}
+        approved[b] = entry
+        rows.append({"approved_at": when, "book": b, "version": entry["version"],
+                     "hash": entry["hash"], "approved_by": by, "git_sha": sha,
+                     "record": cfg["books"][b]["record"], "generation": cfg["generation"]})
+    jdump(hist / "approved.json", dict(sorted(approved.items())))
+    append_rows(hist / "versions.csv", rows, VERSION_COLS, ["book", "version", "hash"])
+    return rows
+
+
+# ============================================================================ universes
+def universe_of(cfg: dict, book: str, ndx: list[str], sp: list[str]) -> list[str]:
+    """Tickers a book may rank or hold: its member list or its fixed ETF list."""
+    b = cfg["books"][book]
+    t = b["type"]
+    if t == "ndx_momentum":
+        return list(ndx)
+    if t == "etf_reversal":
+        return list(b["universe"])
+    if t == "rotation":
+        u = b["universe"]
+        return list(sp) if u["kind"] == "sp500" else list(u["symbols"])
+    return []
+
+
+def etf_symbols(cfg: dict) -> set:
+    """Fixed ETF tickers of all books (never ranked as stocks in a stock book)."""
+    out: set = set()
+    for b in cfg["books"].values():
+        if b["type"] == "etf_reversal":
+            out |= set(b["universe"])
+        elif b["type"] == "rotation" and b["universe"]["kind"] == "etfs":
+            out |= set(b["universe"]["symbols"])
+    return out
+
+
+def universes(cfg: dict, ndx: list[str], sp: list[str]) -> dict:
+    return {b: universe_of(cfg, b, ndx, sp) for b in book_ids(cfg)}
+
+
+def needs_rates(cfg: dict) -> bool:
+    return any(b.get("abs_lookback") for b in cfg["books"].values())
+
+
+def components_of(cfg: dict, book: str) -> list[str]:
+    return list(cfg["books"][book].get("components") or [])
+
+
+def units_of(cfg: dict, book: str) -> list[str]:
+    """Ledger units of a book: itself, plus one sub-ledger per component for the core book."""
+    return [book] + [f"{book}{L.SEP}{c}" for c in components_of(cfg, book)]
+
+
+# ================================================================================ model book
+def is_month_end_at(idx: pd.DatetimeIndex, i: int, later_sessions) -> bool:
+    d = idx[i]
+    if i < len(idx) - 1:
+        return idx[i + 1].month != d.month
+    return is_last_session_of_month(d, later_sessions(d))
+
+
+def rule_target(cfg: dict, book: str, close: pd.DataFrame, members: list[str], held: dict,
+                rates: pd.Series | None, first: bool = False) -> dict:
+    """Target weights (shares of the sleeve) that a momentum-type book decides at the last row of
+    ``close``: the single place the model replay, the signals and the trade job share."""
+    bcfg = cfg["books"][book]
+    if bcfg["type"] == "ndx_momentum":
+        return momentum_targets(momentum_table(close, members, bcfg), bcfg)
+    cols = [c for c in members if c in close.columns]
+    sub = close[cols]
+    names = [s for s in held if s != bcfg.get("defensive")]
+    prev = PB.seed_prev(sub, bcfg, rates, members) if first else names
+    return PB.rotation_decision(sub, bcfg, prev, rates, members)[0]
+
+
+def replay_model(book: str, cfg: dict, frames: dict, members: list[str], model_rows: pd.DataFrame,
+                 later_sessions, rates: pd.Series | None = None, notes: list | None = None
+                 ) -> list[dict]:
+    """Rows to append to ``model_<book>.csv``: every close from the start date (or the day after
+    the last recorded row) to the last bar in ``frames``.
+
+    ``frames``: ``{"close","high","low"}`` frames (adjusted, dates x tickers). ``members``:
+    the tickers the book may use (for a stock book today's member list). ``later_sessions``:
+    ``f(day) -> sessions after day in its month`` (used only on the last bar).
+    """
+    bcfg = cfg["books"][book]
+    typ = bcfg["type"]
+    close = frames["close"]
+    start = pd.Timestamp(cfg["start"])
+    last = pd.Timestamp(model_rows["date"].iloc[-1]) if len(model_rows) else None
+    idx = close.index
+    todo = [d for d in idx if d >= start and (last is None or d > last)]
+    if not todo:
+        return []
+    if len(model_rows):
+        held = parse_holdings(model_rows["holdings"].iloc[-1])
+        nav = float(model_rows["nav"].iloc[-1])
+    else:
+        held, nav = {}, 100.0
+    first_ever = not len(model_rows)
+    rets = close.pct_change(fill_method=None)
+    out = []
+    for d in todo:
+        i = idx.get_loc(d)
+        r = {s: float(rets.iloc[i][s]) for s in held if s in rets.columns
+             and np.isfinite(rets.iloc[i][s])} if i > 0 else {}
+        target = None
+        if typ == "etf_reversal":
+            x = {}
+            for s in bcfg["universe"]:
+                if s in close.columns:
+                    x[s] = ibs_value(float(close.iloc[i][s]), float(frames["high"].iloc[i][s]),
+                                     float(frames["low"].iloc[i][s]))
+            t = etf_targets(x, set(held), bcfg)
+            target = {s: v["weight"] for s, v in t.items() if v["weight"] > 0}
+            cost = lambda s: float(bcfg["cost_bps"][s])  # noqa: E731
+        else:
+            if is_month_end_at(idx, i, later_sessions) or (first_ever
+                                                            and bcfg.get("initial_rebalance")):
+                try:
+                    target = rule_target(cfg, book, close.iloc[:i + 1], members, held, rates,
+                                         first_ever)
+                except ValueError as exc:
+                    if notes is not None:
+                        notes.append(f"{book}: no decision on {d.date()} ({exc})")
+            cost = float(bcfg["cost_bps"])
+        st = model_step(held, r, target, cost)
+        held = st["new"]
+        first_ever = False
+        nav *= 1 + st["ret"]
+        out.append({"date": d.strftime("%Y-%m-%d"), "ret": st["ret"], "nav": nav,
+                    "gross_ret": st["gross"], "cost": st["cost"], "turnover": st["turnover"],
+                    "exposure": sum(held.values()), "n_pos": len(held),
+                    "holdings": fmt_holdings(held), "sub": "",
+                    "generation": cfg["generation"], "version": bcfg["version"]})
+    return out
+
+
+def replay_core(book: str, cfg: dict, comp_rows: dict, model_rows: pd.DataFrame, later_sessions,
+                root: Path | None = None) -> list[dict]:
+    """Rows of the core book's model file. Its capital sits in sub-sleeves, one per component;
+    the shares drift with the components' returns (``comp_rows``: the component books' own model
+    rows) and are reset to inverse-volatility weights at the month ends (and once at the start);
+    the symbol holdings are the shares times each component's holdings."""
+    bcfg = cfg["books"][book]
+    comps = bcfg["components"]
+    start = pd.Timestamp(cfg["start"])
+    cr = {c: comp_rows[c].set_index("date") for c in comps if len(comp_rows.get(c, []))}
+    if len(cr) < len(comps):
+        return []
+    dates = sorted(set.intersection(*[set(r.index) for r in cr.values()]))
+    last = model_rows["date"].iloc[-1] if len(model_rows) else None
+    todo = [d for d in dates if pd.Timestamp(d) >= start and (last is None or d > last)]
+    if not todo:
+        return []
+    mret = {c: pd.Series({pd.Timestamp(d): float(v) for d, v in cr[c]["ret"].items()})
+            for c in comps}
+    idx = pd.DatetimeIndex([pd.Timestamp(d) for d in dates])
+    if len(model_rows):
+        held = {k: float(v) for k, v in
+                (p.split(":") for p in str(model_rows["sub"].iloc[-1]).split("|") if p)}
+        nav = float(model_rows["nav"].iloc[-1])
+    else:
+        held, nav = {}, 100.0
+    first_ever = not len(model_rows)
+    out = []
+    for d in todo:
+        i = idx.get_loc(pd.Timestamp(d))
+        r = {c: float(cr[c].at[d, "ret"]) for c in comps}
+        target = None
+        if is_month_end_at(idx, i, later_sessions) or (first_ever
+                                                        and bcfg.get("initial_rebalance")):
+            R = PB.core_matrix(bcfg, cfg["start"], {c: s[s.index <= pd.Timestamp(d)]
+                                                    for c, s in mret.items()}, root)
+            target = PB.core_weights(R, bcfg) or None
+        st = model_step(held, r, target, float(bcfg["cost_bps"]))
+        held = st["new"]
+        first_ever = False
+        nav *= 1 + st["ret"]
+        sym: dict = {}
+        for c, sh in held.items():
+            for s, w in parse_holdings(cr[c].at[d, "holdings"]).items():
+                sym[s] = sym.get(s, 0.0) + sh * w
+        out.append({"date": d, "ret": st["ret"], "nav": nav, "gross_ret": st["gross"],
+                    "cost": st["cost"], "turnover": st["turnover"], "exposure": sum(sym.values()),
+                    "n_pos": len(sym), "holdings": fmt_holdings(sym),
+                    "sub": fmt_holdings(held), "generation": cfg["generation"],
+                    "version": bcfg["version"]})
+    return out
+
+
+# ================================================================================ data / state
+def fetch_members(state: dict | None) -> tuple[list[str], str]:
+    """Today's Nasdaq-100 members from Wikipedia (the builder in ``refdata``); on failure the
+    list of the last committed state, labelled as such."""
+    from . import refdata
+
+    try:
+        cur = refdata.parse_ndx_current(json.loads(refdata.wikipedia_get(
+            refdata.NDX_CURRENT_URL))["parse"]["wikitext"])
+        if len(cur) >= 90:
+            return cur, "wikipedia"
+        log.warning("wikipedia member list too short (%d)", len(cur))
+    except Exception as exc:
+        log.warning("could not fetch Nasdaq-100 members: %s", exc)
+    if state and state.get("members"):
+        return list(state["members"]), f"state.json of {state.get('asof')}"
+    return [], "unavailable"
+
+
+def fetch_sp500(state: dict | None) -> tuple[list[str], str]:
+    cur, src = PB.fetch_sp500_members()
+    if cur:
+        return cur, src
+    if state and state.get("members_sp500"):
+        return list(state["members_sp500"]), f"state.json of {state.get('asof')}"
+    return [], "unavailable"
+
+
+def load_members(cfg: dict, state: dict | None) -> tuple[dict, dict]:
+    """(``{"ndx": [...], "sp500": [...]}``, sources). Only the lists the config needs."""
+    types = {(b["type"], b["universe"]["kind"] if b["type"] == "rotation" else None)
+             for b in cfg["books"].values()}
+    etfs = etf_symbols(cfg)
+    ndx, sp, src = [], [], {}
+    if any(t == "ndx_momentum" for t, _ in types):
+        ndx, src["ndx"] = fetch_members(state)
+        ndx = clean_members(ndx, etfs)
+    if ("rotation", "sp500") in types:
+        sp, src["sp500"] = fetch_sp500(state)
+        sp = clean_members(sp, etfs)
+    return {"ndx": ndx, "sp500": sp}, src
+
+
+def rates_cache(cfg: dict, hist: Path | None = None) -> Path:
+    return gen_dir(cfg, hist) / "rates_dtb3.csv"
+
+
+def load_rates(cfg: dict, hist: Path | None = None, given: pd.Series | None = None,
+               fetch=None) -> tuple[pd.Series | None, str]:
+    """T-bill series (FRED DTB3, % p.a.) for the books with an absolute-momentum switch: fetched,
+    cached in the generation folder, the cache used if FRED is unreachable."""
+    if not needs_rates(cfg):
+        return None, "not needed"
+    p = rates_cache(cfg, hist)
+    if given is not None:
+        return given, "given"
+    try:
+        s = (fetch or PB.fetch_dtb3)()
+        s = s[s.index >= pd.Timestamp(cfg["start"]) - pd.Timedelta(days=900)]
+        p.parent.mkdir(parents=True, exist_ok=True)
+        s.rename("dtb3").rename_axis("date").to_csv(p)
+        return s, "FRED DTB3"
+    except Exception as exc:
+        log.warning("T-bill series unavailable: %s", exc)
+    if p.exists():
+        df = pd.read_csv(p, parse_dates=["date"])
+        return df.set_index("date")["dtb3"], "cache"
+    return None, "unavailable"
+
+
+def load_ledger(cfg: dict, hist: Path | None = None) -> dict | None:
+    p = gen_dir(cfg, hist) / "ledger.json"
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def save_ledger(cfg: dict, led: dict, hist: Path | None = None) -> None:
+    jdump(gen_dir(cfg, hist) / "ledger.json", led)
+
+
+def intents_path(cfg: dict, day: str, hist: Path | None = None) -> Path:
+    return gen_dir(cfg, hist) / "intents" / f"{day}.json"
+
+
+def load_intents(cfg: dict, hist: Path | None = None) -> dict:
+    d = gen_dir(cfg, hist) / "intents"
+    return {p.stem: json.loads(p.read_text()) for p in sorted(d.glob("*.json"))} \
+        if d.exists() else {}
+
+
+# ================================================================================ signals command
+def next_rebalance_str(d: pd.Timestamp) -> str:
+    return str(next_month_end_session(d).date())
+
+
+def compute_signals(cfg: dict, frames: dict, ctx: dict, held: dict, later_sessions,
+                    force_rebalance: bool = False, core_now: dict | None = None) -> dict:
+    """Signals from the last complete bar of ``frames`` (what ``signals`` prints, what ``record``
+    stores in state.json). ``held``: model holdings per book (share of the sleeve)."""
+    close = frames["close"]
+    d = close.index[-1]
+    reb = force_rebalance or is_last_session_of_month(d, later_sessions(d))
+    out: dict = {"asof": d.strftime("%Y-%m-%d"), "leaders": {}}
+    for b in book_ids(cfg):
+        bc = cfg["books"][b]
+        t = bc["type"]
+        if t == "etf_reversal":
+            x = {s: ibs_value(float(close[s].iloc[-1]), float(frames["high"][s].iloc[-1]),
+                              float(frames["low"][s].iloc[-1])) for s in bc["universe"]
+                 if s in close.columns}
+            et = etf_targets(x, set(held.get(b, {})), bc)
+            out[b] = {"signals": [{"symbol": s, **v} for s, v in et.items()]}
+        elif t in ("ndx_momentum", "rotation"):
+            mem = ctx["members"].get(b) or []
+            try:
+                tgt = rule_target(cfg, b, close, mem, held.get(b, {}),
+                                  ctx.get("rates")) if mem else {}
+            except ValueError:
+                tgt = {}
+            cols = [c for c in mem if c in close.columns]
+            out[b] = {"rebalance_today": bool(reb), "next_rebalance": next_rebalance_str(d),
+                      "target": [{"symbol": s, "weight": w} for s, w in tgt.items()],
+                      "universe_size": len(cols)}
+            if bc.get("leaders") and cols:
+                sc = PB.signal_score(bc.get("signal_def") or {"kind": "total_return",
+                                                              "lookback": bc["lookback"],
+                                                              "skip": bc["skip"]},
+                                     close[cols]).iloc[-1].dropna()
+                sc = sc.to_frame("score").assign(_s=sc.index).sort_values(
+                    ["score", "_s"], ascending=[False, True], kind="mergesort")
+                prox = sig.high_proximity(close[cols], 252).iloc[-1]
+                out["leaders"][b] = [{"rank": i + 1, "symbol": s, "score": _f(r.score),
+                                      "high_52w": _f(prox.get(s)), "in_book": s in tgt}
+                                     for i, (s, r) in enumerate(sc.head(bc["leaders"]).iterrows())]
+        elif t == "portfolio":
+            w = core_now or {}
+            out[b] = {"rebalance_today": bool(reb), "next_rebalance": next_rebalance_str(d),
+                      "weights": [{"component": c, "weight": v} for c, v in w.items()]}
+    return out
+
+
+def cmd_signals(cfg: dict, args) -> int:
+    state = load_state(cfg)
+    members, src = load_members(cfg, state)
+    syms = sorted({s for u in universes(cfg, members["ndx"], members["sp500"]).values()
+                   for s in u})
+    frames, errors = load_yahoo(syms, history_start())
+    if frames["close"].empty:
+        print("no price data")
+        return 1
+    rates, rsrc = load_rates(cfg)
+    held = {}
+    for b in book_ids(cfg):
+        mr = read_rows(gen_dir(cfg) / f"model_{b}.csv", MODEL_COLS)
+        held[b] = parse_holdings(mr["holdings"].iloc[-1]) if len(mr) else {}
+    ctx = {"members": universes(cfg, members["ndx"], members["sp500"]), "rates": rates}
+    out = compute_signals(cfg, frames, ctx, held, approx_later_sessions)
+    print(f"signals as of the close of {out['asof']} (Yahoo daily bars; members: {src}; "
+          f"T-bill: {rsrc}; {len(errors)} tickers without data)")
+    for b in book_ids(cfg):
+        o = out.get(b) or {}
+        print(f"\n{b} (version {cfg['books'][b]['version']}):")
+        if "target" in o:
+            print("  target:", ", ".join(f"{t['symbol']} {t['weight']:.0%}" for t in o["target"])
+                  or "cash", f"| rebalance today: {o['rebalance_today']} "
+                  f"(next about {o['next_rebalance']})")
+        for r in o.get("signals", []):
+            ibs = "n/a" if r["ibs"] is None else f"{r['ibs']:.3f}"
+            print(f"   {r['symbol']:<4s} IBS {ibs}  entry={r['entry']}  held={r['hold']}")
+        for w in o.get("weights", []):
+            print(f"   {w['component']:<18s} {w['weight']:.1%}")
+    return 0
+
+
+# ================================================================================ trade command
+def now_utc() -> datetime:
+    return datetime.now(UTC)
+
+
+class TradeEnv:
+    """Prices and rule inputs of one trade run (intraday snapshots, daily history, calendar)."""
+
+    def __init__(self, cfg, client, today, last, hi, lo, reb, ctx_members, rates):
+        self.cfg, self.client, self.today = cfg, client, today
+        self.last, self.hi, self.lo, self.reb = last, hi, lo, reb
+        self.members, self.rates = ctx_members, rates
+        self._close: dict = {}
+
+    def close(self, symbols) -> pd.DataFrame:
+        key = tuple(sorted(symbols))
+        if key not in self._close:
+            a = self.cfg["alpaca"]
+            prev_day = (pd.Timestamp(self.today) - pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+            bars = self.client.daily_bars(list(key), history_start(), prev_day, a["history_feed"])
+            c = bars["close"].copy()
+            c.loc[pd.Timestamp(self.today)] = pd.Series(self.last)
+            self._close[key] = c.sort_index()
+        return self._close[key]
+
+
+def unit_rule_target(env: TradeEnv, book: str, pos: dict, force: bool
+                     ) -> tuple[dict | None, list[str]]:
+    """What a book's rule asks for today, as weights of the sleeve; None = no decision today."""
+    cfg = env.cfg
+    bc = cfg["books"][book]
+    lines: list[str] = []
+    if bc["type"] == "etf_reversal":
+        etfs = bc["universe"]
+        held = {s for s in etfs if pos.get(s, 0) > 0}
+        ibs = {s: ibs_value(env.last.get(s), env.hi.get(s), env.lo.get(s))
+               if s in env.last and s in env.hi else None for s in etfs}
+        et = etf_targets(ibs, held, bc)
+        for s, v in et.items():
+            ibs_s = "n/a" if v["ibs"] is None else f"{v['ibs']:.3f}"
+            lines.append(f"  {s:<4s} IBS {ibs_s}  entry={v['entry']}  held={v['hold']}  "
+                         f"target {v['weight']:.0%} of the sleeve")
+        return {s: v["weight"] for s, v in et.items() if v["weight"] > 0}, lines
+    if not (env.reb or force):
+        return None, ["  no rebalance today"]
+    mem = env.members[book]
+    if len(mem) < (90 if bc["type"] == "ndx_momentum" else 5):
+        return None, [f"  warning: no usable member list ({len(mem)} names); not traded"]
+    try:
+        close = env.close(mem)
+        held_w = {s: 1.0 for s in pos if pos[s] > 0}
+        tgt = rule_target(cfg, book, close, mem, held_w, env.rates, first=force and not pos)
+    except ValueError as exc:
+        return None, [f"  no decision: {exc}"]
+    lines.append(f"  {'initial build' if force and not env.reb else 'rebalance'}; target: "
+                 + (", ".join(f"{s} {w:.0%}" for s, w in sorted(tgt.items(),
+                                                                key=lambda x: -x[1])) or "cash"))
+    return tgt, lines
+
+
+def net_orders(intents: dict, today: str, attempts: dict, positions: dict, prices: dict
+               ) -> tuple[list[Order], list[str]]:
+    """One market-on-close order per symbol from the books' signed share intents."""
+    per: dict = {}
+    for d in intents.values():
+        for s, q in d.items():
+            per[s] = per.get(s, 0) + int(q)
+    orders, notes = [], []
+    for s, n in sorted(per.items()):
+        if n == 0:
+            notes.append(f"{s}: intents cancel between books, no order (crossed at the close)")
+            continue
+        qty = abs(n)
+        if n < 0 and qty > float(positions.get(s, 0.0)):
+            notes.append(f"{s}: net sell {qty} exceeds the account position "
+                         f"{positions.get(s, 0):g}; reduced")
+            qty = int(max(0, math.floor(float(positions.get(s, 0.0)))))
+            if qty == 0:
+                continue
+        orders.append(Order("net", s, "buy" if n > 0 else "sell", qty, float(prices.get(s) or 0.0),
+                            client_order_id(today, "net", s, attempts.get(s, 0)), "net of books"))
+    orders.sort(key=lambda o: (o.side != "sell", o.symbol))
+    return orders, notes
+
+
+def plan_core(env: TradeEnv, led: dict, book: str, allowed: set, blocked: set, attempts: dict,
+              px: dict, status_ok: bool, out) -> tuple[dict, dict]:
+    """Intents and cash transfers of the core book's sub-sleeves for today."""
+    cfg = env.cfg
+    bc = cfg["books"][book]
+    comps = bc["components"]
+    subs = {c: f"{book}{L.SEP}{c}" for c in comps}
+    eq = {c: L.unit_equity(led, u, px) for c, u in subs.items()}
+    total = L.unit_equity(led, book, px) + sum(eq.values())
+    flat = all(not led["units"][u]["pos"] and not led["units"][u]["ever_traded"]
+               for u in subs.values())
+    core_reb = env.reb or (bool(bc.get("initial_rebalance")) and flat)
+    weights = None
+    if core_reb:
+        mr_rows = {c: read_rows(gen_dir(cfg) / f"model_{c}.csv", MODEL_COLS) for c in comps}
+        mrets = {c: pd.Series({pd.Timestamp(r.date): float(r.ret) for r in df.itertuples()})
+                 for c, df in mr_rows.items()}
+        R = PB.core_matrix(bc, cfg["start"], mrets)
+        weights = PB.core_weights(R, bc) or None
+        out(f"  core weights (inverse volatility to {R.index[-1].date()}): "
+            + (", ".join(f"{c} {w:.1%}" for c, w in (weights or {}).items()) or "none yet"))
+    intents: dict = {}
+    transfers: dict = {}
+    if not status_ok:
+        return intents, transfers
+    for c, u in subs.items():
+        cbc = cfg["books"][c]
+        pos = led["units"][u]["pos"]
+        force = bool(cbc.get("initial_rebalance")) and not pos and \
+            not led["units"][u]["ever_traded"]
+        tgt, lines = unit_rule_target(env, c, pos, force)
+        for ln in lines:
+            out(f"  [{c}] {ln.strip()}")
+        equity = eq[c]
+        if core_reb and weights and c in weights:
+            equity = weights[c] * total
+            transfers[u] = equity - eq[c]
+        elif core_reb and weights is not None and c not in weights:
+            equity = 0.0
+            transfers[u] = -eq[c]
+        if tgt is None:
+            if core_reb and pos and eq[c] > 0:       # resize the held positions to the new share
+                tgt = {s: q * px.get(s, 0.0) / eq[c] for s, q in pos.items() if q > 0}
+            else:
+                continue
+        syms = set(env.members.get(c) or universe_of(cfg, c, [], [])) | set(pos)
+        o, n = plan_sleeve_orders(u, tgt, syms, allowed, equity, 1.0, pos, env.last,
+                                  cbc["trade_tolerance"], blocked, attempts, env.today,
+                                  "core rebalance" if core_reb else "component rule")
+        for x in o:
+            intents.setdefault(u, {})[x.symbol] = x.qty if x.side == "buy" else -x.qty
+        for m in n:
+            out(f"  note: {m}")
+    if transfers:
+        transfers[book] = -sum(transfers.values())
+    return intents, transfers
+
+
+def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
+    """Send (or, with ``--dry-run``, print) the netted market-on-close orders of today."""
+    execute = bool(args.execute)
+    if execute and (args.ignore_window or args.now):
+        out("refused: --ignore-window and --now are for dry runs only")
+        return 2
+    client = client or Alpaca.from_env(cfg, read_only=not execute)
+    if client is None:
+        out("skipped: no Alpaca keys (ALPACA_API_KEY / ALPACA_SECRET_KEY); nothing to do")
+        return 0
+    if execute and client.read_only:
+        out("refused: --execute needs a client that may write")
+        return 2
+    acfg = cfg["alpaca"]
+    clock = client.clock()
+    now = pd.Timestamp(args.now) if args.now else None
+    ok, minutes, why = window_ok(clock, *acfg["window_minutes"], now=now)
+    if not ok and not args.ignore_window:
+        out(f"skipped: outside window ({why}; need the market open with "
+            f"{acfg['window_minutes'][0]} to {acfg['window_minutes'][1]} minutes to the close)")
+        return 0
+    if not ok:
+        out(f"note: window check overridden for this dry run ({why})")
+    mode = "EXECUTE" if execute else "DRY RUN"
+    ts = pd.Timestamp(clock["timestamp"]).tz_convert(ET)
+    today = ts.strftime("%Y-%m-%d")
+    if args.ignore_window and not clock.get("is_open"):
+        today = pd.Timestamp(clock["next_open"]).tz_convert(ET).strftime("%Y-%m-%d")
+    out(f"[{mode}] clock {ts:%Y-%m-%d %H:%M} ET, market open: {clock.get('is_open')}, "
+        f"minutes to close: {minutes if minutes is None else round(minutes, 1)}")
+    if (minutes is not None and minutes < acfg["moc_cutoff_minutes"]) and ok:
+        out(f"warning: only {minutes:.1f} min to the close; Alpaca's MOC cutoff is 15:50 ET")
+    if pd.Timestamp(today) < pd.Timestamp(cfg["start"]):
+        out(f"skipped: generation {cfg['generation']} starts {cfg['start']}")
+        return 0
+
+    approved = load_approved()
+    status = book_status(cfg, approved)
+    for b in book_ids(cfg):
+        out(f"  {b}: version {status[b]['version']}, {status[b]['status']}"
+            + ("" if status[b]["active"] else "  -> PENDING: recorded as a shadow, no orders"))
+    acct = client.account()
+    if str(acct.get("status")).upper() != "ACTIVE" or acct.get("trading_blocked"):
+        out("skipped: account not active or trading blocked")
+        return 0
+    equity = float(acct["equity"])
+    positions = {p["symbol"]: float(p["qty"]) for p in client.positions()}
+    day0 = pd.Timestamp(today, tz=ET)
+    orders_today = client.orders(after=day0.isoformat())
+    open_orders = client.orders(after=(day0 - pd.Timedelta(days=5)).isoformat(), status="open")
+    blocked, attempts = blocked_symbols(orders_today, open_orders)
+
+    # ledger: the last committed one, or a fresh one in a flat account
+    led = load_ledger(cfg)
+    init = None
+    sess = [pd.Timestamp(c["date"]) for c in client.calendar(
+        (pd.Timestamp(today) - pd.Timedelta(days=10)).strftime("%Y-%m-%d"), today)]
+    prev_sessions = [s for s in sess if s < pd.Timestamp(today)]
+    if led is None:
+        if any(abs(q) > 1e-9 for q in positions.values()) or open_orders:
+            out("skipped: generation 2 needs a flat Alpaca paper account to start (no ledger yet "
+                "and the account holds positions or open orders). Reset the paper account "
+                "(docs/PAPER_WORKFLOW.md, one-time setup).")
+            return 0
+        cash = {}
+        for b in book_ids(cfg):
+            cash[b] = float(cfg["books"][b]["sleeve"]) * equity
+        units = [u for b in book_ids(cfg) for u in units_of(cfg, b)]
+        led = L.new_ledger(units, {u: cash.get(u, 0.0) for u in units}, cfg["generation"],
+                           today, equity)
+        led["asof"] = None
+        init = {"equity": equity, "cash": {u: led["units"][u]["cash"] for u in units}}
+        out(f"new ledger: account equity {equity:,.0f} USD split into "
+            f"{len(book_ids(cfg))} sleeves of {1 / len(book_ids(cfg)):.2%}")
+    elif prev_sessions and (led.get("asof") is None
+                            or pd.Timestamp(led["asof"]) < max(prev_sessions)):
+        # the intents of the last sessions may not be booked yet (the close job did not run)
+        pend = [d for d in load_intents(cfg) if d < today
+                and (led.get("asof") is None or d > led["asof"])]
+        if pend:
+            out(f"skipped: the ledger is booked to {led.get('asof')} but intents of "
+                f"{', '.join(pend)} are not booked yet; run the close job (record) first")
+            return 0
+
+    # data for the rules
+    state = load_state(cfg)
+    members, _src = load_members(cfg, state)
+    umap = universes(cfg, members["ndx"], members["sp500"])
+    sessions_later = [pd.Timestamp(c["date"]) for c in client.calendar(
+        today, (pd.Timestamp(today) + pd.offsets.MonthEnd(0)).strftime("%Y-%m-%d"))]
+    reb = is_last_session_of_month(pd.Timestamp(today), sessions_later)
+    rates, rsrc = load_rates(cfg)
+    held_syms = {s for st in led["units"].values() for s in st["pos"]}
+    first_flat = [b for b in book_ids(cfg) if cfg["books"][b].get("initial_rebalance")
+                  and not any(led["units"][u]["ever_traded"] or led["units"][u]["pos"]
+                              for u in units_of(cfg, b))]
+    need_all = reb or bool(first_flat)
+    syms = set(held_syms) | etf_symbols(cfg)
+    if need_all:
+        for b in book_ids(cfg):
+            syms |= set(umap[b])
+    feed = acfg["intraday_feed"]
+    snaps = client.snapshots(sorted(syms), feed)
+    last, hi, lo = {}, {}, {}
+    for s, v in snaps.items():
+        try:
+            last[s] = float(v["latestTrade"]["p"])
+            db = v.get("dailyBar") or {}
+            hi[s], lo[s] = float(db["h"]), float(db["l"])
+        except (KeyError, TypeError):
+            continue
+    env = TradeEnv(cfg, client, today, last, hi, lo, reb, umap, rates)
+    allowed = set(syms) | held_syms
+    out(f"\nlast trading day of the month: {reb}; T-bill series: {rsrc}")
+
+    intents: dict = {}
+    transfers: dict = {}
+    for b in book_ids(cfg):
+        bc = cfg["books"][b]
+        out(f"\n{b}:")
+        if bc["type"] == "portfolio":
+            i2, t2 = plan_core(env, led, b, allowed, blocked, attempts, led["px"] | last,
+                               status[b]["active"], out)
+            intents.update(i2)
+            transfers.update(t2)
+            continue
+        pos = led["units"][b]["pos"]
+        force = bool(bc.get("initial_rebalance")) and not pos and not led["units"][b]["ever_traded"]
+        tgt, lines = unit_rule_target(env, b, pos, force)
+        for ln in lines:
+            out(ln)
+        if tgt is None or not status[b]["active"]:
+            continue
+        eq = L.unit_equity(led, b, led["px"] | last)
+        syms_b = set(umap[b]) | set(pos)
+        o, n = plan_sleeve_orders(b, tgt, syms_b, allowed, eq, 1.0, pos, last,
+                                  bc["trade_tolerance"], blocked, attempts, today,
+                                  "rebalance" if reb else "rule")
+        for x in o:
+            intents.setdefault(b, {})[x.symbol] = x.qty if x.side == "buy" else -x.qty
+        for m in n:
+            out(f"  note: {m}")
+
+    all_orders, notes = net_orders(intents, today, attempts, positions, last)
+    for m in notes:
+        out(f"  note: {m}")
+    bad = [o_ for o_ in all_orders if o_.symbol not in allowed or o_.qty <= 0
+           or o_.side not in ("buy", "sell")]
+    if bad:
+        out(f"refused: invalid orders {bad}")
+        return 2
+    gross = sum(abs(q) for d in intents.values() for q in d.values())
+    out(f"\n{len(all_orders)} net order(s) {'to send' if execute else 'it would send'} from "
+        f"{gross} gross intended shares in {sum(len(d) for d in intents.values())} book lines "
+        f"(account equity {equity:,.0f} USD):")
+    for o_ in all_orders:
+        out("  " + o_.describe())
+    if not execute:
+        return 0
+    doc = {"version": 1, "generation": cfg["generation"], "date": today, "init": init,
+           "books": {b: {"version": status[b]["version"], "hash": status[b]["hash"],
+                         "active": status[b]["active"]} for b in book_ids(cfg)},
+           "intents": intents, "cash_transfers": transfers,
+           "ref_prices": {s: last[s] for d in intents.values() for s in d if s in last},
+           "orders": [{"symbol": o_.symbol, "side": o_.side, "qty": o_.qty,
+                       "client_order_id": o_.client_order_id} for o_ in all_orders]}
+    p = intents_path(cfg, today)
+    if p.exists():                      # a rerun keeps the first run's intents (symbols with an
+        old = json.loads(p.read_text())  # order today are blocked and not planned again)
+        for u, d in old.get("intents", {}).items():
+            doc["intents"].setdefault(u, {}).update({s: q for s, q in d.items()
+                                                     if s not in doc["intents"].get(u, {})})
+        doc["init"] = old.get("init") or doc["init"]
+        doc["cash_transfers"] = {**old.get("cash_transfers", {}), **doc["cash_transfers"]}
+        doc["ref_prices"] = {**old.get("ref_prices", {}), **doc["ref_prices"]}
+        doc["orders"] = old.get("orders", []) + doc["orders"]
+    if doc["intents"] or doc["init"] or doc["cash_transfers"]:
+        jdump(p, doc)
+    failures = 0
+    for o_ in all_orders:
+        try:
+            r = client.submit(o_)
+            out(f"  submitted {o_.side} {o_.qty} {o_.symbol} -> {r.get('status')}")
+        except Exception as exc:       # logged, never silent; the exit code turns the job red
+            failures += 1
+            out(f"  FAILED {o_.side} {o_.qty} {o_.symbol}: {exc}")
+    return 1 if failures else 0
+
+
+# ================================================================================ record command
+@dataclass
+class RecordResult:
+    model_rows: dict = field(default_factory=dict)
+    alpaca_rows: dict = field(default_factory=dict)
+    fills: int = 0
+    allocations: int = 0
+    residual: dict = field(default_factory=dict)
+    notes: list = field(default_factory=list)
+
+
+def fills_by_day(rows: list[dict]) -> dict:
+    """``{date: {symbol: (signed shares, average price)}}`` from fill rows."""
+    acc: dict = {}
+    for r in rows:
+        sign = 1 if r["side"] == "buy" else -1
+        a = acc.setdefault(r["date"], {}).setdefault(r["symbol"], [0.0, 0.0])
+        a[0] += sign * float(r["qty"])
+        a[1] += float(r["qty"]) * float(r["fill_price"])
+    return {d: {s: (q, (v / abs(q) if q else 0.0)) for s, (q, v) in m.items()}
+            for d, m in acc.items()}
+
+
+def _sym_ok(x) -> bool:
+    return x is not None and np.isfinite(x) and x > 0
+
+
+def update_ledger(cfg: dict, client, day: pd.Timestamp, frames: dict, hist: Path,
+                  res: RecordResult, now: datetime | None) -> dict:
+    """Book the trade jobs' intents and the broker's fills into the virtual ledger (netting,
+    crossing, reconciliation: ``paper_ledger``), write the per-book rows of the Alpaca layer.
+    Returns the per-book state for state.json."""
+    gd = gen_dir(cfg, hist)
+    intents = load_intents(cfg, hist)
+    led = load_ledger(cfg, hist)
+    raw = frames["raw"]
+    if led is None:
+        first = next((d for d, doc in intents.items() if doc.get("init")), None)
+        if first is None:
+            res.notes.append("no ledger yet: the trade job has not started this generation")
+            return {}
+        init = intents[first]["init"]
+        led = L.new_ledger(list(init["cash"]), init["cash"], cfg["generation"], None,
+                           init["equity"])
+        led["initial"] = {b: sum(v for u, v in init["cash"].items() if L.unit_book(u) == b)
+                          for b in book_ids(cfg)}
+        start_from = pd.Timestamp(first)
+    else:
+        start_from = pd.Timestamp(led["asof"]) + pd.Timedelta(days=1)
+    dates = [d for d in raw.index if start_from <= d <= day]
+    if not dates:
+        return _alpaca_state(cfg, gd, raw, led)
+    after = pd.Timestamp(dates[0] - pd.Timedelta(days=1), tz=ET).isoformat()
+    orders = [o for o in client.orders(after=after)
+              if str(o.get("client_order_id", "")).startswith(CID_PREFIX + "-")
+              and (o.get("status") != "canceled" or float(o.get("filled_qty") or 0) > 0)]
+    frows = [f for f in fills_from_orders(orders, None, raw)
+             if pd.Timestamp(f["date"]) >= pd.Timestamp(cfg["start"])]
+    res.fills = append_rows(gd / "alpaca_fills.csv", frows, FILL_COLS,
+                            ["date", "sleeve", "symbol", "side", "qty", "fill_time"])
+    fb = fills_by_day(frows)
+    slip = {(f["date"], f["symbol"]): f["slippage_bp"] for f in frows}
+    acct = client.account()
+    for d in dates:
+        ds = d.strftime("%Y-%m-%d")
+        close_px = {s: float(v) for s, v in raw.loc[d].items() if _sym_ok(v)}
+        doc = intents.get(ds)
+        if doc:
+            arows, notes = L.apply_day(led, ds, doc, fb.get(ds, {}), close_px)
+            res.notes += [f"{ds} {n}" for n in notes]
+            for r in arows:
+                r["slippage_bp"] = 0.0 if r["kind"] == "cross" else _f(slip.get((ds, r["symbol"])))
+            res.allocations += append_rows(gd / "allocations.csv", arows, ALLOC_COLS,
+                                           ["date", "unit", "symbol", "side", "kind"])
+        elif fb.get(ds):
+            res.notes.append(f"{ds}: fills without intents of the trade job; they are residual")
+        led["px"].update(close_px)
+        led["asof"] = ds
+        for b in book_ids(cfg):
+            old = read_rows(gd / f"alpaca_{b}.csv", ALPACA_COLS)
+            eq = L.book_equity(led, b, close_px)
+            pos = L.book_positions(led, b)
+            if len(old):
+                base, nav0 = float(old["sleeve_equity"].iloc[-1]), float(old["nav"].iloc[-1])
+            else:
+                base, nav0 = float(led["initial"].get(b) or led["initial_equity"]
+                                   * cfg["books"][b]["sleeve"]), 100.0
+            ret = eq / base - 1.0 if base else 0.0
+            mv = sum(q * float(close_px.get(s, led["px"].get(s, 0.0))) for s, q in pos.items())
+            row = {"date": ds, "sleeve_equity": eq, "ret": ret, "nav": nav0 * (1 + ret),
+                   "pnl": eq - base, "exposure": mv / eq if eq else 0.0, "n_pos": len(pos),
+                   "account_equity": float(acct["equity"]) if d == day else None,
+                   "holdings": fmt_holdings(pos, nd=0), "generation": cfg["generation"],
+                   "version": cfg["books"][b]["version"]}
+            res.alpaca_rows[b] = res.alpaca_rows.get(b, 0) + append_rows(
+                gd / f"alpaca_{b}.csv", [row], ALPACA_COLS, ["date"])
+    if alpaca_in_sync(day, now):
+        broker = {p["symbol"]: float(p["qty"]) for p in client.positions()}
+        resid = L.reconcile(led, broker)
+        led["unallocated"] = resid
+        res.residual = resid
+        tot = L.ledger_totals(led)
+        append_rows(gd / "reconcile.csv",
+                    [{"date": led["asof"], "symbol": s, "ledger_qty": tot.get(s, 0.0),
+                      "broker_qty": broker.get(s, 0.0), "residual": q} for s, q in resid.items()],
+                    RECON_COLS, ["date", "symbol"])
+        if resid:
+            res.notes.append("unallocated shares (broker minus books): "
+                             + ", ".join(f"{s} {q:+g}" for s, q in resid.items()))
+    else:
+        res.notes.append("account no longer describes the close of that day: no reconciliation")
+    save_ledger(cfg, led, hist)
+    return _alpaca_state(cfg, gd, raw, led)
+
+
+def _alpaca_state(cfg: dict, gd: Path, raw: pd.DataFrame, led: dict) -> dict:
+    out = {}
+    for b in book_ids(cfg):
+        cur = read_rows(gd / f"alpaca_{b}.csv", ALPACA_COLS)
+        if not len(cur):
+            continue
+        r = cur.iloc[-1]
+        h = parse_holdings(r["holdings"])
+        px = raw.loc[pd.Timestamp(r["date"])] if pd.Timestamp(r["date"]) in raw.index else None
+        out[b] = {"asof": r["date"], "nav": float(r["nav"]),
+                  "sleeve_equity": float(r["sleeve_equity"]),
+                  "holdings": [{"symbol": s, "qty": q,
+                                "weight": (q * float(px[s]) / float(r["sleeve_equity"]))
+                                if px is not None and s in px.index
+                                and float(r["sleeve_equity"]) else None}
+                               for s, q in h.items()]}
+    return out
+
+
+def run_record(cfg: dict, client=None, now: datetime | None = None, frames: dict | None = None,
+               members=None, hist: Path | None = None, rates: pd.Series | None = None
+               ) -> RecordResult:
+    hist = Path(hist or HISTORY)
+    gd = gen_dir(cfg, hist)
+    res = RecordResult()
+    sp = gd / "state.json"
+    state = json.loads(sp.read_text()) if sp.exists() else None
+    src = {}
+    if members is None:
+        members, src = load_members(cfg, state)
+    elif isinstance(members, (list, tuple)):
+        members = {"ndx": list(members), "sp500": []}
+    etfs = etf_symbols(cfg)
+    members = {k: clean_members(v, etfs) for k, v in members.items()}
+    umap = universes(cfg, members.get("ndx", []), members.get("sp500", []))
+    skip = set()
+    for b in book_ids(cfg):
+        t = btype(cfg, b)
+        stock = t == "ndx_momentum" or (t == "rotation"
+                                        and cfg["books"][b]["universe"]["kind"] == "sp500")
+        if stock and len(umap[b]) < 90:
+            res.notes.append(f"{b}: no usable member list, book not recorded")
+            skip.add(b)
+    syms = sorted({s for b in book_ids(cfg) if b not in skip for s in umap[b]})
+    if frames is None:
+        frames, errors = load_yahoo(syms, history_start())
+        if errors:
+            res.notes.append(f"{len(errors)} tickers without Yahoo data")
+    frames = drop_incomplete(frames, now)
+    if frames["close"].empty or frames["close"].index[-1] < pd.Timestamp(cfg["start"]):
+        res.notes.append("no completed close on or after the start date yet")
+        return res
+    day = frames["close"].index[-1]
+    rates, rsrc = load_rates(cfg, hist, given=rates)
+    if rates is None and needs_rates(cfg):
+        res.notes.append("no T-bill series: books with an absolute-momentum switch not recorded")
+        skip |= {b for b in book_ids(cfg) if cfg["books"][b].get("abs_lookback")}
+
+    def later(d):
+        if client is not None:
+            try:
+                return [pd.Timestamp(c["date"]) for c in client.calendar(
+                    d.strftime("%Y-%m-%d"), (d + pd.offsets.MonthEnd(0)).strftime("%Y-%m-%d"))
+                    if pd.Timestamp(c["date"]) > d]
+            except Exception as exc:
+                res.notes.append(f"calendar unavailable ({exc}); month end approximated")
+        return approx_later_sessions(d)
+
+    order = [b for b in book_ids(cfg) if btype(cfg, b) != "portfolio"] + \
+        [b for b in book_ids(cfg) if btype(cfg, b) == "portfolio"]
+    for book in order:
+        if book in skip:
+            continue
+        path = gd / f"model_{book}.csv"
+        old = read_rows(path, MODEL_COLS)
+        if btype(cfg, book) == "portfolio":
+            comp = {c: read_rows(gd / f"model_{c}.csv", MODEL_COLS)
+                    for c in cfg["books"][book]["components"]}
+            rows = replay_core(book, cfg, comp, old, later)
+        else:
+            cols = [c for c in umap[book] if c in frames["close"].columns]
+            sub = {k: v[[c for c in cols if c in v.columns]]
+                   for k, v in frames.items() if k in ("close", "high", "low")}
+            rows = replay_model(book, cfg, sub, umap[book], old, later, rates, res.notes)
+        res.model_rows[book] = append_rows(path, rows, MODEL_COLS, ["date"])
+    held, mstate = {}, {}
+    for book in book_ids(cfg):
+        mr = read_rows(gd / f"model_{book}.csv", MODEL_COLS)
+        held[book] = parse_holdings(mr["holdings"].iloc[-1]) if len(mr) else {}
+        if len(mr):
+            mstate[book] = {"asof": mr["date"].iloc[-1], "nav": float(mr["nav"].iloc[-1]),
+                            "holdings": [{"symbol": s, "weight": w}
+                                         for s, w in held[book].items()]}
+    core_now = None
+    for b in book_ids(cfg):
+        if btype(cfg, b) == "portfolio" and len(read_rows(gd / f"model_{b}.csv", MODEL_COLS)):
+            mr = read_rows(gd / f"model_{b}.csv", MODEL_COLS)
+            core_now = {k: float(v) for k, v in
+                        (p.split(":") for p in str(mr["sub"].iloc[-1]).split("|") if p)}
+    ctx = {"members": umap, "rates": rates}
+    sigs = compute_signals(cfg, {k: frames[k] for k in ("close", "high", "low")}, ctx, held,
+                           later, core_now=core_now)
+    astate = {}
+    if client is None:
+        res.notes.append("no Alpaca keys: the Alpaca book is skipped, the model book is recorded")
+    else:
+        try:
+            astate = update_ledger(cfg, client, day, frames, hist, res, now)
+        except Exception as exc:
+            res.notes.append(f"Alpaca record failed: {exc}")
+    prev = state or {}
+    new_state = {
+        "version": SCHEMA_VERSION, "updated": (now or now_utc()).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "asof": day.strftime("%Y-%m-%d"), "start": cfg["start"], "generation": cfg["generation"],
+        "members": members.get("ndx") or prev.get("members", []),
+        "members_sp500": members.get("sp500") or prev.get("members_sp500", []),
+        "members_source": src.get("ndx", prev.get("members_source", "given")),
+        "rates_source": rsrc,
+        "signals": {k: v for k, v in sigs.items() if k not in ("leaders", "asof")},
+        "leaders": sigs.get("leaders", {}),
+        "model": mstate, "alpaca": astate or prev.get("alpaca", {}),
+    }
+    jdump(sp, new_state)
+    return res
+
+
+def cmd_record(cfg: dict, args) -> int:
+    client = Alpaca.from_env(cfg, read_only=True)
+    res = run_record(cfg, client=client)
+    print(f"model rows appended: {res.model_rows}; alpaca rows: {res.alpaca_rows}; "
+          f"fills: {res.fills}; allocations: {res.allocations}")
+    for n in res.notes:
+        print("note:", n)
+    return 0
+
+
+def cmd_approve(cfg: dict, args) -> int:
+    books = book_ids(cfg) if args.books.strip().lower() == "all" else \
+        [b.strip() for b in args.books.split(",") if b.strip()]
+    rows = approve(cfg, books, args.by, args.sha)
+    for r in rows:
+        print(f"approved {r['book']} version {r['version']} hash {r['hash'][:12]} "
+              f"by {r['approved_by']}")
+    return 0
+
+
+
+
+def archive_gen1(hist: Path) -> dict | None:
+    """The 14 Dec generation, read from the files that stayed in ``history/paper/`` (it ran two
+    books at 50% each). Not part of generation 2."""
+    out = []
+    for b in (MOM, ETF):
+        p = Path(hist) / f"model_{b}.csv"
+        if p.exists():
+            df = read_rows(p, MODEL_COLS[:9])
+            if len(df):
+                out.append({"id": b, "first": df["date"].iloc[0], "last": df["date"].iloc[-1],
+                            "rows": len(df), "return": float(df["nav"].iloc[-1] / 100.0 - 1)})
+    return {"generation": 1, "note": "Two books at 50% each from 2026-12-14, ended when "
+            "generation 2 started; kept unchanged in history/paper/.", "books": out} if out \
+        else None
+
+
+def account_view(cfg: dict, gd: Path, books_state: dict, led: dict | None) -> dict:
+    """The NET view of the shared account: what the books want together, where they overlap."""
+    exp: dict = {}
+    for bid, st in books_state.items():
+        for h in st.get("holdings", []):
+            exp.setdefault(h["symbol"], {})[bid] = h["weight"] * float(cfg["books"][bid]["sleeve"])
+    overlap = [{"symbol": s, "total": sum(v.values()), "books": v}
+               for s, v in exp.items() if len(v) > 1]
+    overlap.sort(key=lambda x: -x["total"])
+    net = sorted(({"symbol": s, "total": sum(v.values()), "books": v} for s, v in exp.items()),
+                 key=lambda x: -x["total"])
+    intents = load_intents(cfg, gd.parent)
+    cross = []
+    if intents:
+        day, doc = sorted(intents.items())[-1]
+        per: dict = {}
+        for u, d in (doc.get("intents") or {}).items():
+            for s, q in d.items():
+                per.setdefault(s, []).append((L.unit_book(u), q))
+        for s, lst in per.items():
+            b = sum(q for _, q in lst if q > 0)
+            sl = -sum(q for _, q in lst if q < 0)
+            if b and sl:
+                cross.append({"date": day, "symbol": s, "buy": b, "sell": sl,
+                              "crossed": min(b, sl), "net": b - sl})
+    out = {"net": net, "overlap": overlap, "crossing_last_run": cross,
+           "unallocated": [], "ledger_asof": None, "equity": None}
+    if led:
+        out["ledger_asof"] = led.get("asof")
+        out["initial_equity"] = led.get("initial_equity")
+        out["unallocated"] = [{"symbol": s, "qty": q}
+                              for s, q in led.get("unallocated", {}).items()]
+        px = led.get("px", {})
+        out["unallocated_value"] = sum(abs(q) * float(px.get(s, 0.0))
+                                       for s, q in led.get("unallocated", {}).items())
+        out["equity"] = sum(L.unit_equity(led, u, px) for u in led["units"])
+        out["positions"] = [{"symbol": s, "qty": q,
+                             "books": {b: L.book_positions(led, b).get(s, 0.0)
+                                       for b in book_ids(cfg)
+                                       if L.book_positions(led, b).get(s)}}
+                            for s, q in sorted(L.ledger_totals(led).items())]
+    return out
+
+
 def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
                 now: datetime | None = None) -> dict:
     hist = Path(hist or HISTORY)
-    state = json.loads((hist / "state.json").read_text()) if (hist / "state.json").exists() \
-        else {}
-    fills = read_rows(hist / "alpaca_fills.csv", FILL_COLS)
+    gd = gen_dir(cfg, hist)
+    state = json.loads((gd / "state.json").read_text()) if (gd / "state.json").exists() else {}
+    alloc = read_rows(gd / "allocations.csv", ALLOC_COLS)
+    status = book_status(cfg, load_approved(hist))
+    led = load_ledger(cfg, hist)
     if bench is None:
         bench = fetch_benchmarks(sorted({b["benchmark"] for b in cfg["books"].values()}),
                                  (pd.Timestamp(cfg["start"]) - pd.Timedelta(days=10))
                                  .strftime("%Y-%m-%d"))
     books = []
-    for bid in BOOKS:
+    for bid in book_ids(cfg):
         bc = cfg["books"][bid]
-        mr = read_rows(hist / f"model_{bid}.csv", MODEL_COLS)
-        ar = read_rows(hist / f"alpaca_{bid}.csv", ALPACA_COLS)
+        mr = read_rows(gd / f"model_{bid}.csv", MODEL_COLS)
+        ar = read_rows(gd / f"alpaca_{bid}.csv", ALPACA_COLS)
         b = bench.get(bc["benchmark"])
         since = {"model": None, "alpaca": None, "benchmark": None}
         bnav = []
@@ -1024,6 +1643,7 @@ def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
                                                - 1)
         if len(ar):
             since["alpaca"] = float(ar["nav"].iloc[-1] / 100.0 - 1)
+        ba = alloc[alloc["book"] == bid] if len(alloc) else alloc
         short = None
         if len(mr) and len(ar):
             m = mr.set_index("date")["nav"]
@@ -1035,23 +1655,30 @@ def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
                            "alpaca_nav": round(float(a[d]) / a0 * 100, 4),
                            "diff": round(float(a[d]) / a0 - float(m[d]) / m0, 6)}
                           for d in common]
-                fb = fills[fills["sleeve"] == bid] if len(fills) else fills
-                slip = [float(x) for x in fb["slippage_bp"] if pd.notna(x)] if len(fb) else []
+                slip = [float(x) for x in ba["slippage_bp"] if pd.notna(x)] if len(ba) else []
                 short = {"since": common[0], "cumulative": series[-1]["diff"], "series": series,
                          "avg_slippage_bp": float(np.mean(slip)) if slip else None,
                          "n_fills_with_reference": len(slip),
                          "per_trade": [{"date": r.date, "symbol": r.symbol, "side": r.side,
-                                        "slippage_bp": _f(r.slippage_bp)} for r in fb.itertuples()]}
+                                        "slippage_bp": _f(r.slippage_bp)}
+                                       for r in ba.itertuples()]}
         st_m = (state.get("model") or {}).get(bid) or {}
         st_a = (state.get("alpaca") or {}).get(bid) or {}
         sig_ = (state.get("signals") or {}).get(bid)
         trades_a = [{"date": r.date, "symbol": r.symbol, "side": r.side, "qty": float(r.qty),
-                     "fill_price": float(r.fill_price), "fill_time": r.fill_time,
-                     "ref_close": _f(r.ref_close), "slippage_bp": _f(r.slippage_bp)}
-                    for r in (fills[fills["sleeve"] == bid].itertuples() if len(fills) else [])]
+                     "fill_price": float(r.price), "kind": r.kind, "fill_time": None,
+                     "ref_close": None, "slippage_bp": _f(r.slippage_bp)}
+                    for r in ba.itertuples()]
+        sub = None
+        if bc["type"] == "portfolio" and len(mr):
+            sub = [{"component": k, "weight": float(v)} for k, v in
+                   parse_holdings(mr["sub"].iloc[-1]).items()]
+        stt = status[bid]
         books.append({
-            "id": bid, "name": bc["name"], "benchmark": bc["benchmark"], "sleeve": bc["sleeve"],
-            "record": bc["record"],
+            "id": bid, "name": bc["name"], "type": bc["type"], "benchmark": bc["benchmark"],
+            "sleeve": bc["sleeve"], "record": bc["record"], "version": stt["version"],
+            "hash": stt["hash"][:12], "approval": stt["status"],
+            "approved_at": stt["approved_at"], "approved_by": stt["approved_by"],
             "start": mr["date"].iloc[0] if len(mr) else None,
             "alpaca_start": ar["date"].iloc[0] if len(ar) else None,
             "status": "running" if len(mr) else "waiting for the first close",
@@ -1059,27 +1686,39 @@ def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
                       "trades": model_trades(mr, bid), "cost_bps": bc["cost_bps"]},
             "alpaca": ({"nav": _nav_series(ar), "holdings": st_a.get("holdings", []),
                         "sleeve_equity": st_a.get("sleeve_equity"),
-                        "account_equity": float(ar["account_equity"].iloc[-1]),
+                        "account_equity": _f(ar["account_equity"].dropna().iloc[-1])
+                        if ar["account_equity"].notna().any() else None,
                         "fills": trades_a} if len(ar) else None),
             "benchmark_nav": bnav,
             "return_since_start": since,
             "signals": sig_,
+            "sub_sleeves": sub,
             "implementation_shortfall": short,
-            "leaders": state.get("leaders", []) if bid == MOM else None,
+            "leaders": (state.get("leaders") or {}).get(bid),
         })
-    return {"version": SCHEMA_VERSION,
+    bstate = {b["id"]: {"holdings": b["model"]["holdings"]} for b in books}
+    return {"version": SCHEMA_VERSION, "generation": cfg["generation"],
             "generated": (now or now_utc()).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "start": cfg["start"], "asof": state.get("asof"),
             "members_source": state.get("members_source"),
             "alpaca_feed": {"intraday": cfg["alpaca"]["intraday_feed"],
                             "history": cfg["alpaca"]["history_feed"]},
-            "notes": ["Model book: rules applied at daily closes, costs 5 bp per side on stocks "
-                      "and 2 bp (IWM 4 bp) on ETFs, no execution risk.",
+            "approval": {"approved_books": sum(1 for s in status.values() if s["active"]),
+                         "books": len(status)},
+            "account": account_view(cfg, gd, bstate, led),
+            "archive": archive_gen1(hist),
+            "notes": ["Six books share ONE Alpaca paper account, each with an equal sleeve at the "
+                      "start (1/6). Orders are netted per symbol; a virtual ledger gives every "
+                      "book its own shares and cash.",
+                      "Model book: rules applied at daily closes, 5 bp per side on stocks and "
+                      "ETF rotation, 2 bp (IWM 4 bp) on the reversal ETFs, no execution risk.",
                       "Alpaca book: market-on-close orders in a paper account; the intraday "
                       "signal uses IEX bars, whose high and low can differ from the "
-                      "consolidated tape.",
+                      "consolidated tape. A book awaiting approval is recorded as a model "
+                      "shadow and sends no orders.",
                       "Implementation shortfall = Alpaca NAV minus model NAV (both 100 at the "
-                      "first common close)."],
+                      "first common close). Shares that two books swap on the same day cross "
+                      "inside the ledger at the official close, without slippage."],
             "books": books}
 
 
@@ -1098,22 +1737,33 @@ def main(argv: list[str] | None = None) -> int:
                                  description=__doc__.split("\n")[0])
     ap.add_argument("--config", default=str(CONFIG_PATH))
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("signals", help="print today's signals of both strategies (Yahoo daily bars)")
-    t = sub.add_parser("trade", help="market-on-close orders for today (Alpaca paper)")
+    sub.add_parser("signals", help="print today's signals of all books (Yahoo daily bars)")
+    t = sub.add_parser("trade", help="netted market-on-close orders for today (Alpaca paper)")
     g = t.add_mutually_exclusive_group(required=True)
     g.add_argument("--dry-run", action="store_true", help="print the orders, send nothing")
     g.add_argument("--execute", action="store_true", help="send the orders")
     t.add_argument("--ignore-window", action="store_true",
                    help="dry run only: skip the clock window check")
     t.add_argument("--now", default=None, help="dry run only: ISO time to use for the window")
-    sub.add_parser("record", help="after the close: append model and Alpaca rows to history/paper/")
+    sub.add_parser("record", help="after the close: append model rows, book the ledger")
     b = sub.add_parser("build", help="write paper.json from history/paper/")
     b.add_argument("--out", default="site/data")
+    a = sub.add_parser("approve", help="write approved.json (used by the paper-approve workflow)")
+    a.add_argument("--books", required=True, help='comma-separated book ids or "all"')
+    a.add_argument("--by", required=True)
+    a.add_argument("--sha", required=True)
+    h = sub.add_parser("hashes", help="print version and config hash of every book")
+    h.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     cfg = load_config(args.config)
+    if args.cmd == "hashes":
+        st = book_status(cfg, load_approved())
+        for k, v in st.items():
+            print(f"{k:<20s} v{v['version']} {v['hash'][:16]} {v['status']}")
+        return 0
     return {"signals": cmd_signals, "trade": cmd_trade, "record": cmd_record,
-            "build": cmd_build}[args.cmd](cfg, args)
+            "build": cmd_build, "approve": cmd_approve}[args.cmd](cfg, args)
 
 
 if __name__ == "__main__":

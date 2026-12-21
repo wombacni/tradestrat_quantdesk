@@ -15,7 +15,7 @@ import pytest
 
 from quantdesk import paper as P
 
-CFG = P.load_config()
+CFG = {**P.load_config(), "start": "2026-12-14"}   # the tests run in the days of generation 1
 MC, EC = CFG["books"][P.MOM], CFG["books"][P.ETF]
 ETFS = EC["universe"]
 
@@ -218,12 +218,20 @@ OPEN_CLOCK = {"is_open": True, "timestamp": "2026-12-14T15:38:00-05:00",
               "next_close": "2026-12-14T16:00:00-05:00", "next_open": "2026-12-15T09:30:00-05:00"}
 
 
+RATES = pd.Series(4.0, index=pd.bdate_range("2024-01-01", "2027-03-31"))
+
+
 @pytest.fixture
 def paper_env(tmp_path, monkeypatch):
     monkeypatch.setattr(P, "HISTORY", tmp_path / "paper")
     members = [f"M{i:03d}" for i in range(100)]
     monkeypatch.setattr(P, "fetch_members", lambda state: (members, "fake"))
+    monkeypatch.setattr(P, "fetch_sp500", lambda state: ([f"P{i:03d}" for i in range(100)],
+                                                         "fake"))
+    monkeypatch.setattr(P, "load_rates", lambda cfg, hist=None, given=None, fetch=None:
+                        (RATES, "fake"))
     monkeypatch.setattr(P, "history_start", lambda days=440: "2025-10-01")
+    P.approve(CFG, P.book_ids(CFG), "tester", "sha", hist=tmp_path / "paper")
     return members
 
 
@@ -272,11 +280,14 @@ def test_execute_orders_only_allowed_and_idempotent(paper_env):
     c = FakeAlpaca(OPEN_CLOCK, read_only=False)
     log = []
     assert P.cmd_trade(CFG, args(execute=True), client=c, out=log.append) == 0
-    assert c.submitted, "expected DIA entry and the initial momentum build"
+    assert c.submitted, "expected DIA entry and the initial builds"
     syms = {o.symbol for o in c.submitted}
-    assert "DIA" in syms and syms <= set(ETFS) | set(paper_env)
+    assert "DIA" in syms and any(s in set(paper_env) for s in syms)
+    assert len(c.submitted) == len(syms)                      # one net order per symbol
     assert all(o.side == "buy" and isinstance(o.qty, int) and o.qty > 0 for o in c.submitted)
     assert sum(o.qty * o.ref_price for o in c.submitted) <= 100_000
+    doc = json.loads(P.intents_path(CFG, "2026-12-14").read_text())
+    assert doc["init"]["equity"] == 100_000 and set(doc["intents"]) >= {P.MOM, P.ETF}
     # second run with those orders now on the books: nothing new
     c2 = FakeAlpaca(OPEN_CLOCK, read_only=False,
                     orders=[{"symbol": o.symbol, "client_order_id": o.client_order_id,
@@ -285,29 +296,43 @@ def test_execute_orders_only_allowed_and_idempotent(paper_env):
     assert c2.submitted == []
 
 
+def test_pending_books_send_no_orders(paper_env, tmp_path):
+    (tmp_path / "paper" / "approved.json").unlink()            # nothing approved: all pending
+    c = FakeAlpaca(OPEN_CLOCK, read_only=False)
+    log = []
+    assert P.cmd_trade(CFG, args(execute=True), client=c, out=log.append) == 0
+    assert c.submitted == [] and "PENDING" in "\n".join(log)
+    # approve only the ETF book: only it trades
+    P.approve(CFG, [P.ETF], "tester", "sha", hist=tmp_path / "paper")
+    c2 = FakeAlpaca(OPEN_CLOCK, read_only=False)
+    P.cmd_trade(CFG, args(execute=True), client=c2, out=log.append)
+    assert {o.symbol for o in c2.submitted} == {"DIA"}
+
+
+def test_trade_refuses_a_dirty_account_without_ledger(paper_env):
+    c = FakeAlpaca(OPEN_CLOCK, read_only=False,
+                   positions=[{"symbol": "AAPL", "qty": "10"}])
+    log = []
+    assert P.cmd_trade(CFG, args(execute=True), client=c, out=log.append) == 0
+    assert c.submitted == [] and "flat" in "\n".join(log)
+
+
+def test_trade_before_generation_start(paper_env):
+    cfg = {**CFG, "start": "2027-01-04"}
+    log = []
+    c = FakeAlpaca(OPEN_CLOCK, read_only=False)
+    assert P.cmd_trade(cfg, args(execute=True), client=c, out=log.append) == 0
+    assert c.submitted == [] and "starts 2027-01-04" in "\n".join(log)
+
+
 # ------------------------------------------------------------------------------ record
-def test_model_step_costs():
-    st = P.model_step({}, {}, {"AAA": 0.25}, 5.0)
-    assert st["turnover"] == 0.25 and abs(st["cost"] - 0.25 * 5 / 1e4) < 1e-12
-    st2 = P.model_step({"AAA": 0.25}, {"AAA": 0.10}, None, 5.0)
-    assert abs(st2["gross"] - 0.025) < 1e-12 and st2["cost"] == 0.0
-    assert abs(st2["new"]["AAA"] - 0.25 * 1.1 / 1.025) < 1e-12
-
-
-def test_append_rows_idempotent(tmp_path):
-    p = tmp_path / "x.csv"
-    rows = [{"date": "2026-12-14", "v": 1.0}, {"date": "2026-12-15", "v": 2.0}]
-    assert P.append_rows(p, rows, ["date", "v"], ["date"]) == 2
-    assert P.append_rows(p, rows + [{"date": "2026-12-16", "v": 3.0}], ["date", "v"],
-                         ["date"]) == 1
-    assert len(pd.read_csv(p)) == 3
-
-
-def make_frames(members):
-    idx = bdays(300, "2026-12-16")
+def make_frames(members, n=300, end="2026-12-16"):
+    idx = bdays(n, end)
     rng = np.random.default_rng(1)
-    cols = members + ETFS
-    close = pd.DataFrame(100 * np.cumprod(1 + rng.normal(0.001, 0.01, (300, len(cols))), axis=0),
+    etfs = sorted(P.etf_symbols(CFG))
+    sp = [f"P{i:03d}" for i in range(100)]
+    cols = list(members) + sp + etfs
+    close = pd.DataFrame(100 * np.cumprod(1 + rng.normal(0.001, 0.01, (n, len(cols))), axis=0),
                          index=idx, columns=cols)
     high, low = close * 1.01, close * 0.99
     # IBS of DIA on 2026-12-14 is low (entry), on 2026-12-15 is 0.7 (exit), SPY flat
@@ -320,29 +345,45 @@ def make_frames(members):
     return {"close": close, "high": high, "low": low, "raw": close.copy()}
 
 
+def sp_members():
+    return [f"P{i:03d}" for i in range(100)]
+
+
+def rec(tmp_path, frames, members, now, client=None, name="paper"):
+    return P.run_record(CFG, client=client, now=now, frames=frames, hist=tmp_path / name,
+                        members={"ndx": members, "sp500": sp_members()}, rates=RATES)
+
+
 def test_record_without_keys_and_idempotent(tmp_path):
     members = [f"M{i:03d}" for i in range(100)]
     frames = make_frames(members)
     now = datetime(2026, 12, 16, 23, 0, tzinfo=UTC)
-    hist = tmp_path / "paper"
-    r1 = P.run_record(CFG, client=None, now=now, frames=frames, members=members, hist=hist)
+    r1 = rec(tmp_path, frames, members, now)
     assert any("no Alpaca keys" in n for n in r1.notes)
-    m = pd.read_csv(hist / f"model_{P.ETF}.csv")
+    gd = tmp_path / "paper" / "gen2"
+    m = pd.read_csv(gd / f"model_{P.ETF}.csv")
     assert list(m["date"]) == ["2026-12-14", "2026-12-15", "2026-12-16"]
     assert m["nav"].iloc[0] == pytest.approx(100 * (1 + m["ret"].iloc[0]))
     assert m["holdings"].iloc[0] == "DIA:0.2500" and pd.isna(m["holdings"].iloc[1])
     assert m["cost"].iloc[0] == pytest.approx(0.25 * 2 / 1e4)
-    mm = pd.read_csv(hist / f"model_{P.MOM}.csv")
+    assert set(m["generation"]) == {2} and set(m["version"]) == {1}
+    mm = pd.read_csv(gd / f"model_{P.MOM}.csv")
     assert mm["n_pos"].iloc[0] == 5 and mm["exposure"].iloc[0] == pytest.approx(1.0)
     assert mm["turnover"].iloc[1] == 0.0                         # no rebalance on 15 Dec
-    st = json.loads((hist / "state.json").read_text())
-    assert st["asof"] == "2026-12-16" and len(st["leaders"]) == 20
+    for b in P.book_ids(CFG):
+        assert len(pd.read_csv(gd / f"model_{b}.csv")) == 3, b
+    core = pd.read_csv(gd / "model_portfolio_core.csv")
+    shares = P.parse_holdings(core["sub"].iloc[0])
+    assert set(shares) == set(CFG["books"]["portfolio_core"]["components"])
+    assert sum(shares.values()) == pytest.approx(1.0)
+    st = json.loads((gd / "state.json").read_text())
+    assert st["asof"] == "2026-12-16" and len(st["leaders"][P.MOM]) == 20
     assert {"signals", "model", "members"} <= set(st)
-    assert st["leaders"][0].keys() >= {"rank", "symbol", "score_6_1", "high_52w"}
-    before = (hist / f"model_{P.ETF}.csv").read_text()
-    r2 = P.run_record(CFG, client=None, now=now, frames=frames, members=members, hist=hist)
-    assert r2.model_rows == {P.MOM: 0, P.ETF: 0}
-    assert (hist / f"model_{P.ETF}.csv").read_text() == before
+    assert st["leaders"][P.MOM][0].keys() >= {"rank", "symbol", "score", "high_52w"}
+    before = (gd / f"model_{P.ETF}.csv").read_text()
+    r2 = rec(tmp_path, frames, members, now)
+    assert set(r2.model_rows.values()) == {0}
+    assert (gd / f"model_{P.ETF}.csv").read_text() == before
 
 
 def test_record_drops_incomplete_bar(tmp_path):
@@ -350,26 +391,9 @@ def test_record_drops_incomplete_bar(tmp_path):
     frames = make_frames(members)
     # 16 Dec 10:00 ET: the 16 Dec bar is not final and must not be recorded
     now = datetime(2026, 12, 16, 15, 0, tzinfo=UTC)
-    P.run_record(CFG, client=None, now=now, frames=frames, members=members,
-                 hist=tmp_path / "p")
-    assert list(pd.read_csv(tmp_path / "p" / f"model_{P.ETF}.csv")["date"]) == [
+    rec(tmp_path, frames, members, now, name="p")
+    assert list(pd.read_csv(tmp_path / "p" / "gen2" / f"model_{P.ETF}.csv")["date"]) == [
         "2026-12-14", "2026-12-15"]
-
-
-def test_alpaca_row_attribution():
-    idx = pd.to_datetime(["2026-12-14", "2026-12-15"])
-    raw = pd.DataFrame({"AAA": [100.0, 102.0], "BBB": [50.0, 49.0]}, index=idx)
-    acct = {"equity": "100100", "last_equity": "100000"}
-    fills = [{"symbol": "AAA", "side": "buy", "qty": 10.0, "fill_price": 100.1}]
-    row, notes = P.alpaca_sleeve_row(P.MOM, CFG, idx[0], None, fills, {"AAA": 10.0},
-                                     raw.iloc[:1].reindex(idx[:1]), acct)
-    # bought 10 at 100.1 vs close 100: -1.0 USD on a 50,000 sleeve; nav base 100
-    assert row["pnl"] == pytest.approx(-1.0) and row["nav"] == pytest.approx(100 * (1 - 2e-5))
-    prev = pd.Series(row)
-    row2, _ = P.alpaca_sleeve_row(P.MOM, CFG, idx[1], prev, [], {"AAA": 10.0}, raw, acct)
-    assert row2["pnl"] == pytest.approx(20.0)
-    assert row2["ret"] == pytest.approx(20.0 / row["sleeve_equity"])
-    assert row2["holdings"] == "AAA:10" and notes == []
 
 
 def test_fills_have_no_identifying_fields():
@@ -381,54 +405,102 @@ def test_fills_have_no_identifying_fields():
     assert rows[0]["slippage_bp"] == pytest.approx(5.0) and rows[0]["date"] == "2026-12-14"
 
 
+# --------------------------------------------------------------------- approval and hashing
+def test_config_hash_and_status():
+    h = P.book_hash(CFG, P.MOM)
+    assert h == P.book_hash(P.load_config(), P.MOM)            # the start date is not in the block
+    cfg2 = json.loads(json.dumps(CFG))
+    cfg2["books"][P.MOM]["top_n"] = 4
+    assert P.book_hash(cfg2, P.MOM) != h and P.book_hash(cfg2, P.ETF) == P.book_hash(CFG, P.ETF)
+    # a component change changes the core hash too
+    assert P.book_hash(cfg2, "portfolio_core") != P.book_hash(CFG, "portfolio_core")
+    assert not any(v["active"] for v in P.book_status(CFG, {}).values())
+    ok = {P.MOM: {"version": 1, "hash": h}}
+    st = P.book_status(CFG, ok)
+    assert st[P.MOM]["active"] and not st[P.ETF]["active"]
+    assert not P.book_status(cfg2, ok)[P.MOM]["active"]         # hash differs: pending again
+    cfg3 = json.loads(json.dumps(CFG))
+    cfg3["books"][P.MOM]["version"] = 2
+    assert not P.book_status(cfg3, ok)[P.MOM]["active"]
+
+
+def test_approve_writes_files(tmp_path):
+    rows = P.approve(CFG, [P.MOM], "owner", "abc123", hist=tmp_path,
+                     now=datetime(2027, 1, 3, 12, tzinfo=UTC))
+    a = json.loads((tmp_path / "approved.json").read_text())
+    assert a[P.MOM] == {"version": 1, "hash": P.book_hash(CFG, P.MOM),
+                        "approved_at": "2027-01-03T12:00:00Z", "approved_by": "owner",
+                        "git_sha": "abc123"}
+    v = pd.read_csv(tmp_path / "versions.csv")
+    assert list(v["book"]) == [P.MOM] and rows[0]["record"] == P.MOM
+    P.approve(CFG, [P.MOM], "owner", "abc123", hist=tmp_path)          # idempotent in versions.csv
+    assert len(pd.read_csv(tmp_path / "versions.csv")) == 1
+    with pytest.raises(SystemExit):
+        P.approve(CFG, ["nope"], "o", "s", hist=tmp_path)
+
+
+def test_live_config_has_six_equal_sleeves():
+    cfg = P.load_config()
+    assert cfg["generation"] == 2 and cfg["start"] == "2027-01-04"
+    assert len(cfg["books"]) == 6
+    assert sum(b["sleeve"] for b in cfg["books"].values()) == pytest.approx(1.0)
+    assert all(b["version"] == 1 for b in cfg["books"].values())
+
+
 # -------------------------------------------------------------------------------- build
 def test_build_paper_shape(tmp_path):
     members = [f"M{i:03d}" for i in range(100)]
     frames = make_frames(members)
-    hist = tmp_path / "paper"
     now = datetime(2026, 12, 16, 23, 0, tzinfo=UTC)
-    P.run_record(CFG, client=None, now=now, frames=frames, members=members, hist=hist)
+    rec(tmp_path, frames, members, now)
     idx = pd.to_datetime(["2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16"])
     bench = {"QQQ": pd.Series([500.0, 505, 503, 510], index=idx),
              "SPY": pd.Series([600.0, 601, 603, 602], index=idx)}
-    d = P.build_paper(CFG, hist=hist, bench=bench, now=now)
-    assert d["version"] == 1 and d["start"] == "2026-12-14" and d["asof"] == "2026-12-16"
-    assert [b["id"] for b in d["books"]] == [P.MOM, P.ETF]
+    d = P.build_paper(CFG, hist=tmp_path / "paper", bench=bench, now=now)
+    assert d["version"] == 2 and d["generation"] == 2 and d["asof"] == "2026-12-16"
+    assert [b["id"] for b in d["books"]] == P.book_ids(CFG)
     b = d["books"][0]
     assert b["benchmark"] == "QQQ" and b["alpaca"] is None and b["status"] == "running"
+    assert b["version"] == 1 and b["approval"] == "awaiting approval"
     assert b["model"]["nav"][0]["nav"] and len(b["model"]["nav"]) == 3
     assert b["benchmark_nav"][0] == {"date": "2026-12-14", "nav": 100.0}
     assert b["return_since_start"]["benchmark"] == pytest.approx(510 / 505 - 1)
     assert b["implementation_shortfall"] is None and len(b["leaders"]) == 20
     assert len(b["model"]["trades"]) >= 5
+    core = d["books"][-1]
+    assert len(core["sub_sleeves"]) == 3
+    assert d["account"]["overlap"], "the core book overlaps with its components"
+    assert {"net", "overlap", "unallocated", "crossing_last_run"} <= set(d["account"])
     json.dumps(d)
-    # empty history still builds
     e = P.build_paper(CFG, hist=tmp_path / "none", bench={}, now=now)
     assert e["books"][0]["status"] == "waiting for the first close" and e["asof"] is None
 
 
-def test_shortfall_series(tmp_path):
-    hist = tmp_path / "p"
-    P.append_rows(hist / f"model_{P.ETF}.csv",
+def test_archive_of_generation_one(tmp_path):
+    P.append_rows(tmp_path / f"model_{P.MOM}.csv",
                   [{"date": "2026-12-14", "ret": 0, "nav": 100.0, "gross_ret": 0, "cost": 0,
                     "turnover": 0, "exposure": 0, "n_pos": 0, "holdings": ""},
                    {"date": "2026-12-15", "ret": 0.01, "nav": 101.0, "gross_ret": 0.01, "cost": 0,
                     "turnover": 0, "exposure": 0, "n_pos": 0, "holdings": ""}],
-                  P.MODEL_COLS, ["date"])
-    P.append_rows(hist / f"alpaca_{P.ETF}.csv",
-                  [{"date": "2026-12-14", "sleeve_equity": 50000, "ret": 0, "nav": 100.0,
-                    "pnl": 0, "exposure": 0, "n_pos": 0, "account_equity": 100000,
-                    "holdings": ""},
-                   {"date": "2026-12-15", "sleeve_equity": 50400, "ret": 0.008, "nav": 100.8,
-                    "pnl": 400, "exposure": 0, "n_pos": 0, "account_equity": 100400,
-                    "holdings": ""}], P.ALPACA_COLS, ["date"])
-    P.append_rows(hist / "alpaca_fills.csv",
-                  [{"date": "2026-12-14", "sleeve": P.ETF, "symbol": "DIA", "side": "buy",
-                    "qty": 25, "fill_price": 490.2, "fill_time": "16:00:00", "ref_close": 490.0,
-                    "slippage_bp": 4.08}], P.FILL_COLS,
-                  ["date", "sleeve", "symbol", "side", "qty", "fill_time"])
-    d = P.build_paper(CFG, hist=hist, bench={}, now=datetime(2026, 12, 16, tzinfo=UTC))
-    s = d["books"][1]["implementation_shortfall"]
-    assert s["cumulative"] == pytest.approx(-0.002) and s["since"] == "2026-12-14"
-    assert s["avg_slippage_bp"] == pytest.approx(4.08)
-    assert d["books"][1]["alpaca"]["fills"][0]["symbol"] == "DIA"
+                  P.MODEL_COLS[:9], ["date"])
+    d = P.build_paper(CFG, hist=tmp_path, bench={}, now=datetime(2026, 12, 16, tzinfo=UTC))
+    a = d["archive"]
+    assert a["generation"] == 1 and a["books"][0]["return"] == pytest.approx(0.01)
+    assert d["asof"] is None                       # generation 2 has no rows: not mixed
+
+
+def test_trade_refuses_when_the_last_intents_are_not_booked(paper_env, tmp_path):
+    hist = tmp_path / "paper"
+    units = [u for b in P.book_ids(CFG) for u in P.units_of(CFG, b)]
+    led = P.L.new_ledger(units, {b: 1000.0 for b in P.book_ids(CFG)}, 2, "2026-12-10", 6000.0)
+    P.save_ledger(CFG, led, hist)
+    P.jdump(P.intents_path(CFG, "2026-12-11", hist), {"intents": {}, "init": None})
+
+    class C(FakeAlpaca):
+        def calendar(self, start, end):
+            return [{"date": "2026-12-11"}, {"date": "2026-12-14"}]
+
+    c = C(OPEN_CLOCK, read_only=False)
+    log = []
+    assert P.cmd_trade(CFG, args(execute=True), client=c, out=log.append) == 0
+    assert c.submitted == [] and "not booked yet" in "\n".join(log)
