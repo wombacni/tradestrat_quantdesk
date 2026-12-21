@@ -648,3 +648,50 @@ def test_future_start_makes_no_download(tmp_path, monkeypatch):
     assert P.build_paper(cfg, hist=tmp_path, now=now)["asof"] is None
     res = P.run_record(cfg, now=now, hist=tmp_path)
     assert "starts 2027-01-04" in res.notes[0]
+
+
+class ShareClassHttp:
+    """Alpaca's behaviour: dots in share classes, 400 for a batch with one unknown symbol."""
+
+    def __init__(self):
+        self.sent = []
+
+    def request(self, method, url, headers=None, timeout=None, params=None, json=None):
+        class R:
+            status_code, text = 200, ""
+
+            def __init__(self, body):
+                self.body = body
+
+            def json(self):
+                return self.body
+        if method == "POST":
+            self.sent.append(json)
+            return R({"status": "accepted"})
+        if url.endswith("/positions"):
+            return R([{"symbol": "BRK.B", "qty": "3"}])
+        if url.endswith("/orders"):
+            return R([{"symbol": "BF.B", "status": "filled"}])
+        syms = params["symbols"].split(",")
+        bad = [s for s in syms if "-" in s or s == "GONE"]
+        if bad:
+            r = R(None)
+            r.status_code, r.text = 400, f'{{"message":"code=400, message=invalid symbol: {bad[0]}"}}'
+            return r
+        if url.endswith("/bars"):
+            return R({"bars": {s: [{"t": "2026-12-21T05:00:00Z", "o": 1, "h": 2, "l": 1, "c": 2}]
+                               for s in syms}, "next_page_token": None})
+        return R({s: {"latestTrade": {"p": 1.0}} for s in syms})
+
+
+def test_share_classes_and_unknown_symbols_at_the_alpaca_boundary():
+    http = ShareClassHttp()
+    c = P.Alpaca("k", "s", CFG, read_only=False, http=http)
+    want = ["AAPL", "BF-B", "BRK-B", "GONE"]
+    assert set(c.snapshots(want, "iex")) == {"AAPL", "BF-B", "BRK-B"}
+    bars = c.daily_bars(want, "2026-12-01", "2026-12-21", "sip")
+    assert set(bars["close"].columns) == {"AAPL", "BF-B", "BRK-B"}
+    assert c.positions()[0]["symbol"] == "BRK-B"
+    assert c.orders(after="2026-12-21")[0]["symbol"] == "BF-B"
+    c.submit(P.Order("net", "BRK-B", "buy", 2, "qd-x", "test"))
+    assert http.sent[0]["symbol"] == "BRK.B"
