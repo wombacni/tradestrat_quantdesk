@@ -1,0 +1,36 @@
+# Work plan: 21 Dec 2026 (owner away; work runs autonomously)
+
+last_update: 2026-12-21T18:35+01:00 by main session
+status: in progress
+
+The owner asked, on 21 Dec 2026 at 18:13 CET, for the following, to be pushed and merged without asking:
+1. Run the sector-relative and VIX research plans (`docs/research/sector-relative-plan.md`, `docs/research/vix-plan.md`).
+2. Remove timing advantages that cannot be traded in real life (the realism rule below) from tests.
+3. Make the changes live: PR #12 merged at 18:30 CET, Pages deploy started.
+4. Overhaul the data layer: multi-source aggregation (Twelve Data, Yahoo, optional Finnhub), cross-checks, deviation tracking, API-limit budgeting, hourly market refresh. The Twelve Data key goes into the GitHub secret `TWELVEDATA_API_KEY`, which the OWNER sets: never write a key into the repo, a file, a log or a URL.
+5. Work in parallel on cheaper models (Sonnet/Haiku), with Opus for design and review. Merge after review and green CI.
+
+## Realism rule (applies to every new or rerun test)
+An order for the close of day t must be submitted by 15:50 ET (Alpaca market-on-close cutoff), so a decision can
+only use information available by about 15:40 ET on day t. In daily-bar tests that means: **signals use data
+through the close of t-1; the position is entered at the close of t and earns from t+1** (one more day than the
+engine contract in CLAUDE.md, "lag 1"). The VIX closes at 16:15 ET, so VIX(t-1) is the latest usable value.
+Report lag 1 as the headline and the same-close version (lag 0) only as a labelled, non-implementable upper bound.
+Exception: rules that use an intraday price observed before 15:40 (1-minute bars) may use it, stated explicitly.
+
+## Tasks
+| # | Task | Model | Branch / location | Status |
+|---|---|---|---|---|
+| T1 | Realism: lag option in the engine and research scripts, RESULTS.md protocol, lag-1 rerun of the paper-book records, report | Sonnet | worktree branch, PR | started |
+| T2 | Sector-relative research per plan, lag-1 headline | Sonnet | worktree branch, PR | started |
+| T3 | VIX research per plan, lag-1 headline | Sonnet | worktree branch, PR | started |
+| T4a | Data layer design + API-limit research -> `docs/DATA_LAYER.md` | Opus | worktree branch | started |
+| T4b | Data layer build per T4a, hourly market refresh | Sonnet | worktree branch, PR | waits for T4a |
+| T5 | Opus review of each, feedback, merge PRs after green CI, update this file | main session | | ongoing |
+
+## How to resume (for a fresh session)
+`git fetch && gh pr list && git branch -a | grep worktree-agent && git worktree list`. Each agent branch has a
+`STATUS-<task>.md` at its root with what is done and what is left. Continue unfinished tasks from there, review
+(correctness, look-ahead, the realism rule, no secrets), open or update the PR, merge after green CI, mark the
+task done here, and set `status: complete` when all are merged. Owner preferences: memory files in
+~/.claude/projects/-Users-wombacni-Documents-tradestrat-quantdesk/memory/.
