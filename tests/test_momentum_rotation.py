@@ -216,7 +216,7 @@ def test_lag_one_uses_only_data_through_the_day_before_the_decision():
     a, b = tgt(close, 1), tgt(shocked, 1)
     pd.testing.assert_frame_equal(a.loc[:d], b.loc[:d])
     assert not tgt(close, 0).loc[d].equals(tgt(shocked, 0).loc[d])
-    # lag 1 on the original score = lag 0 on the score of the previous day (equal weights, no overlay)
+    # lag 1 on the score = lag 0 on the previous day's score (equal weights, no overlay)
     p = {"top_n": 3, "buffer": 1.0}
     lagged = MR.rotation_weights(close, member, score, {**p, "lag": 1}).targets
     shifted = MR.rotation_weights(close, member, score.shift(1), {**p, "lag": 0}).targets
@@ -228,7 +228,6 @@ def test_lag_one_trend_and_vol_scale_are_lagged_too():
     close, member, score = _setup()
     bench = close.mean(axis=1)
     p = {"top_n": 3, "trend": 100, "vol_target": 0.12, "vol_window": 60}
-    r0 = MR.rotation_weights(close, member, score, p, bench=bench)
     r1 = MR.rotation_weights(close, member, score, {**p, "lag": 1}, bench=bench)
     t = close.index[400]
     later = close.copy()
