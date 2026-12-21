@@ -76,7 +76,7 @@ export async function tearsheet(view, id, tab, ctx) {
   });
 
   const root = $("#ts-body");
-  const RENDER = { overview, returns, risk, robustness, trades, history, method };
+  const RENDER = { overview, returns, risk, robustness, trades, history: historyTab, method };
   function render() {
     root.innerHTML = "";
     if (cur === "live") { root.innerHTML = `<div id="live-root"></div>`; ctx.liveInto($("#live-root"), id, sub); return; }
@@ -495,7 +495,7 @@ function trades(root, t) {
 }
 
 // ------------------------------------------------------------------ history
-function history(root, t) {
+function historyTab(root, t) {
   const runs = t.runs || [], log = (t.history || []).slice().reverse(), info = t.info || {};
   const isIr = info.metric === "information_ratio", f = (v) => (isIr ? fSg(v) : fNum(v));
   const lo = Math.min(0, ...runs.map((r) => (isNum(r.lo) ? r.lo : r.point))), hi = Math.max(0, ...runs.map((r) => (isNum(r.hi) ? r.hi : r.point)));
