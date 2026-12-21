@@ -1,6 +1,6 @@
 # Work plan: 21 Dec 2026 (owner away; work runs autonomously)
 
-last_update: 2026-12-21T19:42+01:00 by main session (T2, T3, T4b running)
+last_update: 2026-12-21T19:58+01:00 by main session (T3, T4b running)
 status: in progress
 
 The owner asked, on 21 Dec 2026 at 18:13 CET, for the following, to be pushed and merged without asking:
@@ -30,7 +30,7 @@ Exception: rules that use an intraday price observed before 15:40 (1-minute bars
 | # | Task | Model | Branch / location | Status |
 |---|---|---|---|---|
 | T1 | Realism: lag option in the engine and research scripts, RESULTS.md protocol, lag-1 rerun of the paper-book records, report | Sonnet | PR #13 | DONE, merged 19:25 |
-| T2 | Sector-relative research per plan, lag-1 headline | Sonnet | worktree branch, PR | started |
+| T2 | Sector-relative research per plan, lag-1 headline | Sonnet | PR #14 | DONE, merged: null result, all 5 fail |
 | T3 | VIX research per plan, lag-1 headline | Sonnet | worktree branch, PR | started |
 | T4a | Data layer design + API-limit research -> `docs/DATA_LAYER.md` | Opus | main | DONE 19:40 |
 | T4b | Data layer build per T4a (WP0 smoke test first; 30-min cadence; cache on branch market-cache) | Sonnet | worktree branch, PR | started 19:42 |
