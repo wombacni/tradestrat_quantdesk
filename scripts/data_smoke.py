@@ -76,7 +76,8 @@ def run(env, td=None, yahoo=None, finnhub=None, official=None, now=None) -> dict
         t0 = time.perf_counter()
         try:                                    # one /batch-like multi-symbol call of 2
             got = td.quotes([TD_SPECS[0], TD_SPECS[2]])
-            rows.append(_row("twelvedata", "multi:SPY,UUP", "ok" if len(got) == 2 else "no_data", t0))
+            status = "ok" if len(got) == 2 else "no_data"
+            rows.append(_row("twelvedata", "multi:SPY,UUP", status, t0))
         except Exception as e:  # noqa: BLE001
             rows.append(_row("twelvedata", "multi:SPY,UUP", "error", t0, note=str(e)))
         try:
