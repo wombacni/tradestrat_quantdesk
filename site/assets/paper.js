@@ -11,7 +11,7 @@ const statusPill = (b) => `<span class="pill stage${pending(b) ? "" : " held"}">
 const pcts = (x, nd = 1) => `${(100 * x).toFixed(nd)}%`;
 const hasRows = (b) => (b.model?.nav?.length || 0) > 0;
 const startWord = (day) => `${String(day) > new Date().toISOString().slice(0, 10) ? "Starts" : "Started"} ${dLong(day)}`;
-const sourceLine = (src) => src ? `Reversal signals come from the ${esc(src.time)} snapshot (${esc(String(src.feed).toUpperCase())}), not the official close; ${src.days_without} ${src.days_without === 1 ? "day" : "days"} had none, with the reversal holding left unchanged.` : "";
+const sourceLine = (src) => src ? `Reversal signals come from the ${esc(src.time)} snapshot (${esc(String(src.feed).toUpperCase())}), not the official close.${src.days_without ? ` ${src.days_without} ${src.days_without === 1 ? "day" : "days"} had no snapshot; the reversal holding was left unchanged.` : ""}` : "";
 const load = () => getJSON("data/paper.json").catch(() => null);
 
 function holdChips(list, basis) {
@@ -70,7 +70,7 @@ function accountBlock(d) {
   const pos = (a.net || []).length;
   return `<div class="ph2">Net account <span class="mu">(share of the whole account; ${pos} names after netting)</span></div>
     <div class="pchips">${ov.length ? ov.map(chip).join("") : `<span class="mu">${pos ? "No name is wanted by more than one book." : "No positions yet."}</span>`}</div>
-    <p class="pl mu">${ov.length ? `Overlap: ${ov.length} names are held by several books (hover for the split by book); one net order per name is sent, and ` : ""}${cross.length ? `${cross.map((c) => `${esc(c.symbol)} ${thousands(c.crossed)} sh`).join(", ")} crossed between books at the last close without a market order.` : "nothing crossed between books at the last close."}</p>
+    <p class="pl mu">${ov.length ? `Overlap: ${ov.length} names are held by several books (hover for the split by book); one net order per name is sent, and ` : ""}${cross.length ? `${cross.map((c) => `${esc(c.symbol)} ${thousands(c.crossed)} sh`).join(", ")} crossed between books at the last close without a market order.` : `${ov.length ? "nothing" : "Nothing"} crossed between books at the last close.`}</p>
     <p class="pl mu">Unallocated (broker minus books): ${un.length ? `<b class="n down">${un.map((u) => `${esc(u.symbol)} ${u.qty > 0 ? "+" : ""}${thousands(u.qty)}`).join(", ")}</b>` : "none"}${a.ledger_asof ? ` · ledger as of ${dLong(a.ledger_asof)}` : ""}.</p>`;
 }
 
