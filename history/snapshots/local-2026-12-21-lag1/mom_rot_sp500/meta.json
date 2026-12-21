@@ -1,0 +1,140 @@
+{
+ "strategy_id": "mom_rot_sp500",
+ "family": "momentum_rotation",
+ "run_date": "2026-12-21",
+ "git_sha": "3dc3c99",
+ "lag": 1,
+ "command": "python scripts/realism_lag1.py --only mom_rot_sp500",
+ "data_source": "local store: Yahoo daily (adjusted close), T-bill DTB3 (FRED)",
+ "universe": "S&P 500 members as of each date",
+ "universe_rule": "members per meta/sp500_membership.csv (renames resolved) with a price in the store on the day",
+ "execution": "LAG 1: the signal uses data through the close of t-1, the trade is filled at the close of t (market-on-close order, in by 15:50 ET), earns from t+1",
+ "costs": "5 bp per unit of turnover (5 bp per side), applied to the real trades (target minus drifted weight); ret_2x at double",
+ "idle_cash": "earns the 3-month T-bill rate (FRED DTB3, rate known at the previous close)",
+ "frozen_params": {
+  "signal": "mom_6_1",
+  "top_n": 5,
+  "overlay": "none",
+  "buffer": 1.0
+ },
+ "composed_params": {
+  "signal": "mom_6_1",
+  "top_n": 5,
+  "weighting": "inv_vol",
+  "rebalance": "monthly",
+  "buffer": 1.0,
+  "overlay": "none"
+ },
+ "returns_csv": "ret = frozen parameters, lag 1, on every day; oos and holdout flags copied from the 14 Dec record (history/snapshots/local-2026-12-14/mom_rot_sp500); headline = oos 1 and holdout 0",
+ "lag_comparison": {
+  "lag0": {
+   "headline": {
+    "n": 4280,
+    "cagr": 0.12374741639417697,
+    "sharpe": 0.5332068575368148,
+    "sharpe_lo": 0.12298226182504468,
+    "sharpe_hi": 0.966648237153183,
+    "max_dd": -0.6926149965144165,
+    "vol": 0.30838086754328053,
+    "ir": 0.2133559481158003,
+    "ir_lo": -0.18940732224177803,
+    "ir_hi": 0.6251872881234347,
+    "bench_cagr": 0.105339486928135,
+    "bench_sharpe": 0.615811451498173,
+    "bench_max_dd": -0.5518943347045902,
+    "dsr": 0.2772242127063321,
+    "ir_double_cost": 0.17948279472389464,
+    "ir_ew": 0.09469155487051348,
+    "turnover_py": 14.482462757727072
+   },
+   "holdout": {
+    "n": 1241,
+    "cagr": 0.30996229885582394,
+    "sharpe": 0.8342470297029446,
+    "sharpe_lo": 0.036059250072012834,
+    "sharpe_hi": 1.6379969688701614,
+    "max_dd": -0.4125735321731243,
+    "vol": 0.4398687978128858,
+    "ir": 0.7099355822659343,
+    "ir_lo": -0.17445303777151902,
+    "ir_hi": 1.5321800494589468,
+    "bench_cagr": 0.09763302213204184,
+    "bench_sharpe": 0.6178670172684492,
+    "bench_max_dd": -0.24496364963219497,
+    "dsr": 0.7827739745866962,
+    "ir_double_cost": 0.6900899094990309,
+    "ir_ew": 0.702974810999001,
+    "turnover_py": 14.535109328449341
+   }
+  },
+  "lag1": {
+   "headline": {
+    "n": 4280,
+    "cagr": 0.1532415018271409,
+    "sharpe": 0.6185257243480434,
+    "sharpe_lo": 0.19730554685972326,
+    "sharpe_hi": 1.0455594179139398,
+    "max_dd": -0.6740367234459483,
+    "vol": 0.3069109896517428,
+    "ir": 0.3310858520394579,
+    "ir_lo": -0.049771727270379734,
+    "ir_hi": 0.7167741205947089,
+    "bench_cagr": 0.105339486928135,
+    "bench_sharpe": 0.615811451498173,
+    "bench_max_dd": -0.5518943347045902,
+    "dsr": 0.4575967595459784,
+    "ir_double_cost": 0.2973182348530245,
+    "ir_ew": 0.20942838663928298,
+    "turnover_py": 14.46621475908448
+   },
+   "holdout": {
+    "n": 1241,
+    "cagr": 0.2243397842652699,
+    "sharpe": 0.6812454444546463,
+    "sharpe_lo": -0.07601279804986666,
+    "sharpe_hi": 1.4572966478023353,
+    "max_dd": -0.4161309167100251,
+    "vol": 0.4388043870527316,
+    "ir": 0.5252472271951228,
+    "ir_lo": -0.27492855461658683,
+    "ir_hi": 1.314411286199782,
+    "bench_cagr": 0.09763302213204184,
+    "bench_sharpe": 0.6178670172684492,
+    "bench_max_dd": -0.24496364963219497,
+    "dsr": 0.6453107580770163,
+    "ir_double_cost": 0.5065133226227412,
+    "ir_ew": 0.5298999903594596,
+    "turnover_py": 13.641931223255598
+   }
+  },
+  "record_14dec_walk_forward": {
+   "headline": {
+    "n": 4280,
+    "cagr": 0.11451837504093354,
+    "sharpe": 0.5220351142369581,
+    "sharpe_lo": 0.06640939334060113,
+    "sharpe_hi": 1.0033541823367684,
+    "max_dd": -0.6583708531410877,
+    "vol": 0.2866829564706824,
+    "ir": 0.16304018314145327,
+    "ir_lo": -0.26789802417400127,
+    "ir_hi": 0.6092702797791582,
+    "bench_cagr": 0.105339486928135,
+    "bench_sharpe": 0.615811451498173,
+    "bench_max_dd": -0.5518943347045902,
+    "dsr": 0.21229369236961415
+   },
+   "holdout": {
+    "sharpe": 0.8342470297029446,
+    "cagr": 0.30996229885582394,
+    "max_dd": -0.4125735321731243,
+    "ir": 0.7099355822659343
+   }
+  }
+ },
+ "known_biases": [
+  "No delisted stocks in the store: members without prices are missing from the universe and from the equal-weight benchmark alike",
+  "Share of S&P 500 members with prices: 47% in 2000, 62% in 2008, 92% in 2021; 2010 onward is the cleaner window",
+  "Parameters chosen on 2007/2002-2021 only; holdout 2022 onward read once"
+ ]
+}
