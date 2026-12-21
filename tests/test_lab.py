@@ -217,3 +217,23 @@ def test_bad_returns_do_not_break_the_build(tmp_path):
     (d / "returns.csv").write_text("date,ret\nnot,a-date\n")
     index, sheets = lab.build_all(tmp_path, tmp_path / "none.csv")
     assert sheets == {} and index["strategies"][0]["tearsheet_error"]
+
+
+def test_overlay_records_are_marked_as_variants_with_readable_names(tmp_path):
+    _write(tmp_path, "r1", "portfolio_core", _summary("portfolio_core"))
+    _write(tmp_path, "r1", "portfolio_core__ov_o1", _summary("portfolio_core__ov_o1"))
+    rows = {r["id"]: r for r in lab.build_lab(tmp_path, tmp_path / "log.csv")["strategies"]}
+    assert rows["portfolio_core"]["variant_of"] is None
+    assert rows["portfolio_core__ov_o1"]["variant_of"] == "portfolio_core"
+    assert rows["portfolio_core__ov_o1"]["name"] == "Core book with VIX term structure"
+
+
+def test_every_committed_record_has_method_notes():
+    """The Method tab must never be empty: each record id needs an entry in strategy-notes.js."""
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    notes = (root / "site/assets/strategy-notes.js").read_text()
+    missing = [sid for sid in lab.scan_runs(root / "history/snapshots")
+               if f"  {sid}: {{" not in notes and "__ov_" not in sid]
+    assert missing == []
