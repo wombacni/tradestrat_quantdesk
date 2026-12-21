@@ -98,7 +98,8 @@ def sig_s2(p: pd.DataFrame, W: int, q: float, H: int) -> pd.Series:
     """1 for H trading days after a day on which the VIX percentile (trailing W) is >= q; events
     restart the clock. The weight decided at t (lag 0) holds SPY over the next H days only if an
     event happened in the H days ending at t."""
-    ev = (pct_rank(p["vix"], int(W)) >= q).astype(float)
+    pc = pct_rank(p["vix"], int(W))
+    ev = (pc >= q).astype(float).where(pc.notna())
     return ev.rolling(int(H), min_periods=1).max().rename("w")
 
 
@@ -165,16 +166,17 @@ def path_returns(
     cost_bps: float = 0.0,
     cost_mult: float = 1.0,
 ) -> pd.DataFrame:
-    """Return of ``w`` in the asset and ``1 - w`` in cash, less ``cost_bps`` per side on |change in
-    w|
-    (charged on the day the new weight starts to earn; no cost on the first day).
+    """Return of ``w`` in the asset and ``1 - w`` in cash, less ``cost_bps`` per side on
+    |change in w| (charged on the day the new weight starts to earn; no cost on the first day).
+    The result is indexed like ``w_held``.
 
     Columns: ``ret`` (net at ``cost_mult`` x cost), ``ret_gross``, ``ret_2x`` (double the base cost,
     whatever ``cost_mult``), ``exposure`` (= w), ``turnover`` (|change in w|)."""
-    idx = asset_ret.index
-    w = w_held.reindex(idx)
+    idx = w_held.index
+    w = w_held
+    asset = asset_ret.reindex(idx)
     cash = cash_ret.reindex(idx).fillna(0.0)
-    gross = w * asset_ret + (1.0 - w) * cash
+    gross = w * asset + (1.0 - w) * cash
     turn = w.diff().abs().fillna(0.0)
     c = cost_bps / 1e4
     return pd.DataFrame(
@@ -224,14 +226,17 @@ def paired_sharpe_ci(
     if n < 30:
         return out
     rng = np.random.default_rng(seed)
-    ix = stationary_bootstrap_indices(n, n_boot, block, rng)
 
     def sh(m):
         sd = m.std(axis=1, ddof=1)
         with np.errstate(divide="ignore", invalid="ignore"):
             return np.where(sd > 0, m.mean(axis=1) / sd, 0.0) * np.sqrt(TRADING_DAYS)
 
-    diff = sh(x[ix]) - sh(y[ix])
+    parts = []
+    for s0 in range(0, n_boot, 500):
+        ix = stationary_bootstrap_indices(n, min(500, n_boot - s0), block, rng)
+        parts.append(sh(x[ix]) - sh(y[ix]))
+    diff = np.concatenate(parts)
     al = (1 - ci) / 2
     out.update(lo=float(np.quantile(diff, al)), hi=float(np.quantile(diff, 1 - al)))
     return out
