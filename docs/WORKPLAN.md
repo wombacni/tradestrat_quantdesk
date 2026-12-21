@@ -41,7 +41,7 @@ Exception: rules that use an intraday price observed before 15:40 (1-minute bars
 
 ## Open after this batch
 Owner decisions and setup:
-- Paper book: the Alpaca paper account must be flat (no positions, no open orders) before 4 Jan 2027. All six books were approved by the owner in chat on 21 Dec 2026.
+- Paper book: the Alpaca paper account must be flat at the start; the owner moved the start up to 22 Dec 2026. All six books were approved by the owner in chat on 21 Dec 2026.
 - Optional free keys `FINNHUB_API_KEY` and `FRED_API_KEY` add a third quote source and a yield check.
 - If a held reversal ETF has no 15:38 snapshot value, the live book sells it while the model book holds it. Holding in both would be more consistent; it changes trading behaviour, so it waits for the owner.
 

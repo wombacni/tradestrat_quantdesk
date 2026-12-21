@@ -444,7 +444,7 @@ def test_approve_writes_files(tmp_path):
 
 def test_live_config_has_six_equal_sleeves():
     cfg = P.load_config()
-    assert cfg["generation"] == 2 and cfg["start"] == "2027-01-04"
+    assert cfg["generation"] == 2 and cfg["start"] == "2026-12-22"
     assert len(cfg["books"]) == 6
     assert sum(b["sleeve"] for b in cfg["books"].values()) == pytest.approx(1.0)
     assert all(b["version"] == 1 for b in cfg["books"].values())

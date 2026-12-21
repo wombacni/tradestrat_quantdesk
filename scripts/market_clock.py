@@ -2,7 +2,8 @@
 
 GitHub starts `schedule:` runs hours late (15 to 18 Dec 2026: 2.5 to more than 10 hours), which
 misses the 15:50 ET cutoff for market-on-close orders. Runs started by `workflow_dispatch` begin
-within seconds. So one job stays up during the day and dispatches each event at its minute:
+within seconds. So one job stays up from Monday to Friday, nights included (it hands over to a new
+job every 5 hours), and dispatches each event at its minute:
 
 - the data refresh (pages.yml, refresh=true) at :07 and :37 from 06:07 to 21:37 UTC
 - the paper trade job (paper.yml) 22 minutes before the NYSE close, early closes included
@@ -20,7 +21,7 @@ import subprocess
 import sys
 import time
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 
 import pandas as pd
 
@@ -97,12 +98,16 @@ def run(now_fn, sleep_fn, start_fn, since: pd.Timestamp | None = None) -> None:
         since = begin
     last = since
     while True:
-        todo = [e for e in events(begin.date()) if e.at > last]
+        days = (begin.date(), begin.date() + timedelta(days=1))
+        todo = [e for d in days for e in events(d) if e.at > last]
         if not todo:
-            print("the day is done", flush=True)
+            print("the week is done", flush=True)
             return
         e = todo[0]
-        if e.at > begin + RUN_FOR:                # hand over to a fresh job before the time limit
+        limit = begin + RUN_FOR
+        if e.at > limit:                          # hand over to a fresh job at the time limit
+            while (left := (limit - now_fn()).total_seconds()) > 0:
+                sleep_fn(min(left, 60))
             start_fn("chain", last)
             return
         while (left := (e.at - now_fn()).total_seconds()) > 0:

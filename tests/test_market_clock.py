@@ -70,8 +70,10 @@ class Sim:
 @pytest.mark.parametrize("first", ["05:50", "05:20", "03:05", "04:43"])
 @pytest.mark.parametrize("gap", [0, 70])          # seconds until the next clock is up
 def test_a_day_of_clocks_covers_every_event_once(first, gap):
-    log, begin, since = [], f"2027-01-04 {first}", None
-    for _ in range(6):
+    """From Monday to Friday, handovers and nights included."""
+    log, begin, since, jobs = [], f"2027-01-04 {first}", None, 0
+    for _ in range(60):
+        jobs += 1
         sim = Sim(begin).go(since)
         log += [x for x in sim.log if x[1] != "chain"]
         assert sim.now - ts(begin) <= mc.RUN_FOR
@@ -80,9 +82,10 @@ def test_a_day_of_clocks_covers_every_event_once(first, gap):
         since = sim.since
         begin = (sim.now + pd.Timedelta(seconds=gap)).strftime("%Y-%m-%d %H:%M:%S")
     paper = [t for t, n in log if n == "paper"]
-    assert len(paper) == 1 and "20:38" <= paper[0] <= "20:40"
-    assert log[-1] == ("21:45", "close")
-    assert len([1 for _, n in log if n == "refresh"]) == 31
+    assert len(paper) == 5 and all("20:38" <= t <= "20:40" for t in paper)
+    assert log[-1] == ("21:45", "close") and len([1 for _, n in log if n == "close"]) == 5
+    assert len([1 for _, n in log if n == "refresh"]) == 5 * 31
+    assert jobs <= 24                        # about one job per 5 hours, never a rapid chain
 
 
 @pytest.mark.parametrize("begin,first", [
