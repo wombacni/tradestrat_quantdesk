@@ -1,0 +1,44 @@
+{
+ "id": "sector_rel_resid_mom",
+ "name": "Sector-relative residual momentum, S&P 500",
+ "family": "sector_relative",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Sector-relative residual momentum, lag 1: net Sharpe 0.91 (95% interval 0.40 to 1.45); fails 2 of 8 pre-registered criteria.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "benchmarks": [
+  "ew:sp500"
+ ],
+ "point": 0.9067057598869748,
+ "lo": 0.40066615216879947,
+ "hi": 1.4525533807203408,
+ "double_cost": 0.8896255729339849,
+ "deflated_sharpe": 0.992056553936141,
+ "n_trials": 30,
+ "period": [
+  "2013-01-04",
+  "2021-12-31"
+ ],
+ "source": "Local store, Yahoo daily bars (adjusted), point-in-time membership",
+ "run_date": "2026-12-21",
+ "universe": "S&P 500 members as of each date, sector-relative within iShares sectors",
+ "stage": "research",
+ "caveats": [
+  "Lag 1: signal on data to the close of t-1, filled at the close of t (realism rule)",
+  "Sector labels are today's, not point-in-time; 15% of priced members have no label",
+  "No delisted stocks in the store; 2001-2009 flagged, 2010 onward is the cleaner window",
+  "No earnings calendar: the gap screen is a crude stand-in",
+  "Short legs assume 50 bp a year borrow and no hard-to-borrow names",
+  "Parameters frozen before the holdout (2022 onward), read once"
+ ],
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.5884030585428726,
+  "lo": -0.19657415889520516,
+  "hi": 1.513227035306452,
+  "read_count": 1
+ }
+}

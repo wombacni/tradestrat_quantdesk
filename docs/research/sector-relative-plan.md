@@ -1,5 +1,14 @@
 # Sector-relative strategies: pre-registration plan
 
+> **Amendment 21 Dec: lag 1 headline, decided before any result.** Per the realism rule in
+> `docs/WORKPLAN.md`, every candidate below is run with signals using data through the close of
+> t-1, entered at the close of t, earning from t+1 (lag 1). That is the headline. The same-close
+> version of the section 3 rules (signal at the close of t, filled at that close: lag 0) is reported
+> only as a labelled upper bound that cannot be traded. Everything else in this plan (rules, grids,
+> trial counts, validation protocol, order of work) is unchanged. "Rebalance at the last trading day
+> of the month" now means: signal rows are month ends, orders are filled at the close of the next
+> trading day. No result of any new rule had been looked at when this was written.
+
 Status: pre-registration, written 21 Dec 2026. No backtest has been run and no return of any new
 rule has been looked at. Only data coverage was inspected. Every rule below is frozen once this file
 is committed; changes after the first run are new trials and must be logged as such.

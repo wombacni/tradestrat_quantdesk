@@ -1,0 +1,44 @@
+{
+ "id": "sector_rel_high_leaders",
+ "name": "Sector-relative 52-week-high leaders, S&P 500",
+ "family": "sector_relative",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Sector-relative 52-week-high leaders, lag 1: net Sharpe 0.81 (95% interval 0.24 to 1.49); fails 3 of 8 pre-registered criteria.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "benchmarks": [
+  "ew:sp500"
+ ],
+ "point": 0.8144689480197528,
+ "lo": 0.2351241238797036,
+ "hi": 1.4903621288244326,
+ "double_cost": 0.7767577835695794,
+ "deflated_sharpe": 0.2751395145385468,
+ "n_trials": 30,
+ "period": [
+  "2013-01-04",
+  "2021-12-31"
+ ],
+ "source": "Local store, Yahoo daily bars (adjusted), point-in-time membership",
+ "run_date": "2026-12-21",
+ "universe": "S&P 500 members as of each date, sector-relative within iShares sectors",
+ "stage": "research",
+ "caveats": [
+  "Lag 1: signal on data to the close of t-1, filled at the close of t (realism rule)",
+  "Sector labels are today's, not point-in-time; 15% of priced members have no label",
+  "No delisted stocks in the store; 2001-2009 flagged, 2010 onward is the cleaner window",
+  "No earnings calendar: the gap screen is a crude stand-in",
+  "Short legs assume 50 bp a year borrow and no hard-to-borrow names",
+  "Parameters frozen before the holdout (2022 onward), read once"
+ ],
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.5852618012158776,
+  "lo": -0.17774269543726806,
+  "hi": 1.4574640622572805,
+  "read_count": 1
+ }
+}
