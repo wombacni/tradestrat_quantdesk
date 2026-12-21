@@ -45,14 +45,18 @@ jobs:
       - name: Write approved.json and versions.csv
         env:
           BOOKS: ${{ inputs.books }}
-        run: python -m quantdesk.paper approve --books "$BOOKS" --by "${{ github.actor }}" --sha "$(git rev-parse HEAD)"
+          ACTOR: ${{ github.actor }}
+        run: python -m quantdesk.paper approve --books "$BOOKS" --by "$ACTOR" --sha "$(git rev-parse HEAD)"
 
       - name: Commit to main
+        env:
+          BOOKS: ${{ inputs.books }}
+          ACTOR: ${{ github.actor }}
         run: |
           git config user.name "quantdesk-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add history/paper/approved.json history/paper/versions.csv
-          git commit -m "paper: approve ${{ inputs.books }} (by ${{ github.actor }})" || exit 0
+          git commit -m "paper: approve ${BOOKS} (by ${ACTOR})" || exit 0
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && break || sleep 5
           done
