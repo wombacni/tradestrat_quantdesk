@@ -285,19 +285,83 @@ Object.assign(NOTES, {
   },
 });
 
+const SECTOR_COMMON = "Universe: S&P 500 members as of each date, price above $5 and 60-day median dollar volume above $20M; a sector needs at least 15 such names. Sector labels are today's.";
+const SECTOR_TIMING = "Signals use data through the close of t-1, orders fill at the close of t, and the position earns from t+1. Costs are 5 bp per side, plus 50 bp a year on shorts. The parameters shown are the frozen choice; the unseen years use the choice made each year from earlier data.";
+Object.assign(NOTES, {
+  sector_rel_resid_mom: {
+    summary: "Holds S&P 500 stocks that have beaten the median stock of their own sector over the past year by a wide margin relative to how much they normally differ from it.",
+    steps: [
+      SECTOR_COMMON,
+      "Signal at month end: return from 12 months to 1 month ago minus the sector median, divided by the stock's tracking difference to its sector over the same days (z).",
+      "Enter when z is at or above 0.75 and leave when z falls below 0. Equal weights, at most 5% per name, the rest in cash.",
+      SECTOR_TIMING,
+    ],
+    why: "Blitz, Huij and Martens (2011) find that momentum measured on residual returns has far less factor exposure than plain momentum. Here the sector median replaces their factor model.",
+    risks: "It behaves like the S&P 500 with a momentum tilt: Sharpe 0.91 against 1.00 for SPY in 2013-2021, and no reliable gain over plain momentum. It is long only, so it falls with the market.",
+  },
+  sector_rel_high_leaders: {
+    summary: "Holds, in every sector, the stocks closest to their 52-week high compared with their sector peers.",
+    steps: [
+      SECTOR_COMMON,
+      "Signal at month end: price divided by its 52-week high, minus the sector median of the same ratio.",
+      "Buy the top 20% of each sector if the price is within 10% of its high; keep a name while it is in the top 40% and within 20% of its high.",
+      "Equal capital per sector; a sector without a qualifying name stays in cash. " + SECTOR_TIMING,
+    ],
+    why: "George and Hwang (2004) find that nearness to the 52-week high predicts returns, which they explain by investors anchoring on the high.",
+    risks: "Almost all of the return is market exposure: with a beta hedge the Sharpe drops to about zero. It trailed SPY (0.81 against 1.00) in 2013-2021.",
+  },
+  sector_rel_reversal_monthly: {
+    summary: "Buys the stocks that lagged their sector most over the last month and shorts those that led it most, equal amounts in every sector.",
+    steps: [
+      SECTOR_COMMON,
+      "Signal at month end: 21-day return minus the sector median.",
+      "Long the lowest 10% and short the highest 10% in each sector, half of the capital per side; a name is kept while it stays in the extreme 20%.",
+      SECTOR_TIMING,
+    ],
+    why: "Short-term reversal is stronger when returns are measured against industry peers (Hameed and Mian 2015).",
+    risks: "The effect has faded: about 0.5% a year before costs in 2013-2021 with 23 times yearly turnover, so it loses after costs. Shorting single stocks also needs borrow that may not be available.",
+  },
+  sector_rel_reversal_event: {
+    summary: "Buys a stock after an unusually sharp 10-day fall against its sector and shorts the sector ETF for the same amount, until the gap closes or 10 days pass.",
+    steps: [
+      SECTOR_COMMON,
+      "Signal: 10-day return minus the sector median, in units of the stock's own volatility. Buy at -2.5 or lower.",
+      "No entry when the whole sector has crashed or right after a large overnight gap, which usually means news.",
+      "Exit when the deviation is back above -0.25 or after 10 trading days; 1% of capital per position, at most 40 positions, hedged with the sector ETF. " + SECTOR_TIMING,
+    ],
+    why: "A sharp fall that peers do not share can be selling pressure rather than news, and then tends to reverse.",
+    risks: "There was no return before costs in 2013-2021. Only about three positions were open on average, so the result rests on few trades; many sharp falls are news and do not reverse.",
+  },
+  sector_rel_reversal_conditioned: {
+    summary: "The monthly sector-relative reversal, limited to stocks that trade less than their sector peers.",
+    steps: [
+      SECTOR_COMMON,
+      "Only names whose 60-day dollar volume is below their sector median qualify.",
+      "Signal at month end: 21-day return minus the sector median. Long the lowest 20%, short the highest 20% of the qualifying names in each sector.",
+      SECTOR_TIMING,
+    ],
+    why: "Published work finds stronger reversal in stocks with lower turnover (Dai et al.; see the research plan).",
+    risks: "Break-even costs are 4.9 bp per side, just below the 5 bp assumed, so nothing is left. Less traded names also cost more in reality.",
+  },
+});
+
 const OVERLAY_NOTES = {
   o1: ["term structure", "Cuts exposure to 0% or 50% while VIX/VIX3M is above a threshold (0.95, 1.00 or 1.05), back to full when it falls 0.03 below it."],
   o2: ["VIX percentile", "Halves exposure while the VIX is at or above the 80th, 90th or 95th percentile of its trailing 252 or 756 days."],
   o3: ["volatility targeting", "Scales exposure by target over recent volatility (21, 42 or 63 days) of the strategy's own returns, never above 1; the target is the expanding median of that volatility."],
 };
-for (const base of ["mom_rot_ndx100", "mom_rot_sp500", "mom_rot_sectors", "dual_momentum_etf", "meanrev_etf_opt", "portfolio_core"]) {
+const BASE_NAME = {
+  mom_rot_ndx100: "Nasdaq-100 momentum rotation", mom_rot_sp500: "S&P 500 momentum rotation", mom_rot_sectors: "sector rotation",
+  dual_momentum_etf: "dual momentum", meanrev_etf_opt: "the index ETF reversal", portfolio_core: "the core book",
+};
+for (const base of Object.keys(BASE_NAME)) {
   for (const [k, [label, rule]] of Object.entries(OVERLAY_NOTES)) {
     NOTES[`${base}__ov_${k}`] = {
-      summary: `Test of a VIX overlay (${label}) on ${base}: ${rule} The removed exposure sits in T-bills (BIL).`,
+      summary: `Test of a VIX overlay (${label}) on ${BASE_NAME[base]}: ${rule} The removed exposure sits in T-bills (BIL).`,
       steps: [
         "Overlay return = m x the strategy's stored daily return + (1 - m) x BIL return; m is decided at the close of t from VIX, VIX3M and the strategy's returns through t-1 and applies to the return of t+1.",
         "Cost: 5 bp per side on every change of m (10 bp at double cost).",
-        "One parameter set for all six strategies, chosen each year by walk-forward on the five momentum and book strategies (meanrev_etf_opt excluded from the choice).",
+        "One parameter set for all six strategies, chosen each year by walk-forward on the five momentum and book strategies (the index ETF reversal was excluded from the choice).",
         "Judged against the unchanged strategy on the same days with a paired bootstrap; acceptance criteria were fixed before the run.",
       ],
       why: "Reducing exposure when volatility is high can limit drawdowns of momentum strategies (Barroso and Santa-Clara 2015; Daniel and Moskowitz 2016).",
