@@ -39,6 +39,7 @@ import json
 import logging
 import math
 import os
+import re
 import sys
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -93,6 +94,15 @@ class ReadOnlyError(RuntimeError):
     """Raised when a read-only client is asked to write (dry run)."""
 
 
+def to_alpaca(symbol: str) -> str:
+    """Share classes: Yahoo and the member lists write BF-B, Alpaca BF.B."""
+    return symbol.replace("-", ".")
+
+
+def from_alpaca(symbol: str) -> str:
+    return symbol.replace(".", "-")
+
+
 class Alpaca:
     """Minimal Alpaca REST client (paper trading API and market data) on ``requests``.
 
@@ -143,39 +153,60 @@ class Alpaca:
         return self.get("/v2/account")
 
     def positions(self) -> list[dict]:
-        return self.get("/v2/positions")
+        return [{**p, "symbol": from_alpaca(p["symbol"])} for p in self.get("/v2/positions")]
 
     def orders(self, after: str, until: str | None = None, status: str = "all") -> list[dict]:
         p = {"status": status, "after": after, "limit": 500, "direction": "asc"}
         if until:
             p["until"] = until
-        return self.get("/v2/orders", **p)
+        return [{**o, "symbol": from_alpaca(o["symbol"])} if o.get("symbol") else o
+                for o in self.get("/v2/orders", **p)]
 
     def submit(self, o: Order) -> dict:
-        body = {"symbol": o.symbol, "qty": str(o.qty), "side": o.side, "type": "market",
+        body = {"symbol": to_alpaca(o.symbol), "qty": str(o.qty), "side": o.side, "type": "market",
                 "time_in_force": "cls", "client_order_id": o.client_order_id}
         return self._req("POST", f"{self.base}/v2/orders", json=body)
+
+    def _get_symbols(self, path: str, symbols: list[str], **params):
+        """GET for a batch of symbols. Alpaca answers 400 for the whole batch when it does not
+        know one of them: that one is left out and logged, the others are still served."""
+        left = [to_alpaca(s) for s in symbols]
+        while left:
+            try:
+                return self.get_data(path, symbols=",".join(left), **params)
+            except RuntimeError as exc:
+                m = re.search(r"invalid symbol: ([A-Za-z0-9.\-/]+)", str(exc))
+                if not m or m[1] not in left:
+                    raise
+                log.warning("alpaca does not know %s; left out", m[1])
+                left.remove(m[1])
+        return {}
 
     def snapshots(self, symbols: list[str], feed: str) -> dict:
         out: dict = {}
         for i in range(0, len(symbols), 100):
-            out.update(self.get_data("/v2/stocks/snapshots", symbols=",".join(symbols[i:i + 100]),
-                                     feed=feed))
+            got = self._get_symbols("/v2/stocks/snapshots", symbols[i:i + 100], feed=feed)
+            out.update({from_alpaca(s): v for s, v in got.items()})
         return out
 
     def daily_bars(self, symbols: list[str], start: str, end: str, feed: str) -> pd.DataFrame:
-        """Split- and dividend-adjusted daily bars, columns (field, symbol)."""
+        """Split- and dividend-adjusted daily bars to the session ``end`` (included), columns
+        (field, symbol). The free plan refuses consolidated data of the last 15 minutes, also when
+        only the end of the range reaches into them, so the range stops 16 minutes ago."""
+        stop = min(pd.Timestamp(end, tz=ET) + pd.Timedelta(hours=23, minutes=59),
+                   pd.Timestamp(now_utc()).tz_convert(ET) - pd.Timedelta(minutes=16))
+        end = stop.tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
         rows = []
         for i in range(0, len(symbols), 100):
             tok = None
             while True:
-                p = {"symbols": ",".join(symbols[i:i + 100]), "timeframe": "1Day", "start": start,
-                     "end": end, "adjustment": "all", "feed": feed, "limit": 10000}
+                p = {"timeframe": "1Day", "start": start, "end": end,
+                     "adjustment": "all", "feed": feed, "limit": 10000}
                 if tok:
                     p["page_token"] = tok
-                d = self.get_data("/v2/stocks/bars", **p)
+                d = self._get_symbols("/v2/stocks/bars", symbols[i:i + 100], **p)
                 for s, bars in (d.get("bars") or {}).items():
-                    rows += [(s, b["t"], b["o"], b["h"], b["l"], b["c"]) for b in bars]
+                    rows += [(from_alpaca(s), b["t"], b["o"], b["h"], b["l"], b["c"]) for b in bars]
                 tok = d.get("next_page_token")
                 if not tok:
                     break
@@ -1125,7 +1156,9 @@ def unit_rule_target(env: TradeEnv, book: str, pos: dict, force: bool
     if not (env.reb or force):
         return None, ["  no rebalance today"]
     mem = env.members[book]
-    if len(mem) < (90 if bc["type"] == "ndx_momentum" else 5):
+    u = bc.get("universe") or {}
+    # an ETF book needs its whole configured list (dual momentum has three), a stock book an index
+    if len(mem) < (len(u["symbols"]) if isinstance(u, dict) and u.get("kind") == "etfs" else 90):
         return None, [f"  warning: no usable member list ({len(mem)} names); not traded"]
     try:
         close = env.close(mem)
