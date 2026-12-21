@@ -1156,7 +1156,9 @@ def unit_rule_target(env: TradeEnv, book: str, pos: dict, force: bool
     if not (env.reb or force):
         return None, ["  no rebalance today"]
     mem = env.members[book]
-    if len(mem) < (90 if bc["type"] == "ndx_momentum" else 5):
+    u = bc.get("universe") or {}
+    # an ETF book needs its whole configured list (dual momentum has three), a stock book an index
+    if len(mem) < (len(u["symbols"]) if isinstance(u, dict) and u.get("kind") == "etfs" else 90):
         return None, [f"  warning: no usable member list ({len(mem)} names); not traded"]
     try:
         close = env.close(mem)

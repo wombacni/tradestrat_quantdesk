@@ -702,3 +702,23 @@ def test_share_classes_and_unknown_symbols_at_the_alpaca_boundary():
     assert c.orders(after="2026-12-21")[0]["symbol"] == "BF-B"
     c.submit(P.Order("net", "BRK-B", "buy", 2, "qd-x", "test"))
     assert http.sent[0]["symbol"] == "BRK.B"
+
+
+def test_every_rotation_book_gets_past_the_member_check(monkeypatch):
+    """Dual momentum has three ETFs by design; a floor of five names kept it from ever trading."""
+    monkeypatch.setattr(P, "rule_target", lambda *a, **k: {"X": 1.0})
+    stocks = [f"S{i}" for i in range(120)]
+    umap = P.universes(CFG, stocks, stocks)
+
+    class Env:
+        cfg, reb, rates, last, hi, lo = CFG, True, None, {}, {}, {}
+        members = umap
+
+        def close(self, mem):
+            return None
+    for b in P.book_ids(CFG):
+        if CFG["books"][b]["type"] in ("ndx_momentum", "rotation"):
+            assert P.unit_rule_target(Env(), b, {}, False)[0] == {"X": 1.0}, b
+            Env.members = {**umap, b: umap[b][:-1] if len(umap[b]) < 90 else stocks[:50]}
+            assert P.unit_rule_target(Env(), b, {}, False)[0] is None, b
+            Env.members = umap

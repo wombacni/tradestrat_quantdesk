@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Paper trading, fixes from the first dry run on the real account:** share classes such as BF-B are sent the way Alpaca writes them, one unknown symbol no longer stops the job, price history respects the free plan's 15-minute limit, and dual momentum is no longer skipped for having only three ETFs.
 - **Paper book starts on 22 Dec 2026** instead of 4 Jan 2027, at the owner's request. The market clock now also runs through the night, so a trading day does not depend on when GitHub starts it in the morning.
 - **Paper book, approval:** the owner's explicit yes in chat is enough to take a change into the forward test; the GitHub approval workflow is gone. Version, research record, tests and the log of versions stay. All six books are approved.
 - **Market clock:** GitHub started scheduled runs hours late, too late for the 15:50 ET order cutoff and the half-hourly refresh. A small job now stays up during the day and starts the refresh, the 15:38 ET paper job and the close run at the right minute. The close run now comes 45 minutes after the New York close (22:45 in Frankfurt) instead of 22:30 UTC. Early closes are respected; the approval gate is unchanged.
