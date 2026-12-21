@@ -75,7 +75,9 @@ def test_close_rollup_and_quality_json(tmp_path):
 
 
 def test_site_never_references_a_data_api_or_key():
-    bad = re.compile(r"(?i)twelvedata|finnhub|apikey|api_key|token=")
+    # source ids are display labels; no API host, key name or credential parameter may appear
+    bad = re.compile(r"(?i)api\.twelvedata|twelvedata\.com|finnhub\.io|apikey|api_key|token=|"
+                     r"x-finnhub|TWELVEDATA_API_KEY")
     hits = []
     for f in Path("site").rglob("*"):
         if f.suffix in (".js", ".html", ".css", ".webmanifest") and f.is_file():
