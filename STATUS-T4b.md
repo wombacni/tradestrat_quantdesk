@@ -9,6 +9,6 @@ Do not push; the coordinator reviews and merges. No live network calls in tests,
 - [x] WP3 config (data_sources.yaml, market.yaml FX group)
 - [x] WP4 (also: run.py market_frames/resolve_all) cache, planner, run
 - [x] WP5 validate, consensus
-- [ ] WP6 pipeline and site
+- [x] WP6 pipeline and site
 - [ ] WP7 workflow
 - [ ] WP8 docs, changelog

@@ -274,11 +274,51 @@ def safe_name(ticker: str) -> str:
     return ticker.replace("^", "_").replace("/", "_")
 
 
-def build_market_data(config_path: str, out_dir: str, source: str) -> dict:
+def _feeds_frames(cfg: dict, source: str, sources_path: str = "config/data_sources.yaml"):
+    """Frames from the multi-source cache (docs/DATA_LAYER.md), or None to use the legacy path.
+
+    Only for the live source: ``synthetic`` and ``local`` never touch the feeds layer. A missing
+    or empty cache (local development, first run) also returns None."""
+    if source != "yahoo":
+        return None
+    try:
+        from .feeds import config as fcfg
+        from .feeds.cache import Cache
+        from .feeds.run import market_frames
+
+        src = fcfg.load(sources_path)
+        cache = Cache(src["cache"]["dir"])
+        if cache.is_empty():
+            return None
+        fr = market_frames(cfg, src, cache)
+        if fr["daily"]["close"].empty:
+            return None
+        return fr
+    except Exception as exc:
+        log.warning("feeds layer unavailable, using the direct Yahoo path: %s", exc)
+        return None
+
+
+def cfgmod_cache_dir(sources_path: str) -> str:
+    from .feeds import config as fcfg
+
+    return fcfg.load(sources_path)["cache"]["dir"]
+
+
+def _legacy_quality(source: str, wyields: dict) -> dict:
+    live = [source] + sorted({s for _, s in wyields.values() if s and s != source})
+    return {"primary": source, "live": live, "inactive": {}, "legacy": True, "checked": 0, "ok": 0,
+            "flagged": {}, "asof_newest": None, "asof_oldest_live": None,
+            "td_credits_today": 0, "td_status": "not used" if source != "synthetic" else "n/a"}
+
+
+def build_market_data(config_path: str, out_dir: str, source: str,
+                      sources_path: str = "config/data_sources.yaml") -> dict:
     cfg = yaml.safe_load(Path(config_path).read_text())
     tickers = [t for g in cfg["groups"].values() for t in g]
     start = (pd.Timestamp.today() - pd.DateOffset(years=cfg["history_years"])).strftime("%Y-%m-%d")
-    daily = load_ohlcv(tickers, start, source=source)
+    fr = _feeds_frames(cfg, source, sources_path)
+    daily = fr["daily"] if fr else load_ohlcv(tickers, start, source=source)
     intra = None
     try:
         ic = cfg["intraday"]
@@ -292,15 +332,20 @@ def build_market_data(config_path: str, out_dir: str, source: str) -> dict:
     wcfg = cfg.get("world", {})
     priced = [t for items in wcfg.values() for t, m in items.items() if "yield" not in m]
     wclose = pd.DataFrame()
-    try:
-        wclose = load_ohlcv(priced, start, source=source)["close"] if priced else wclose
-    except Exception as exc:
-        log.warning("world prices unavailable: %s", exc)
+    if fr and not fr["world_close"].empty:
+        wclose = fr["world_close"]
+    else:
+        try:
+            wclose = load_ohlcv(priced, start, source=source)["close"] if priced else wclose
+        except Exception as exc:
+            log.warning("world prices unavailable: %s", exc)
     yields = {}
     for items in wcfg.values():
         for k, m in items.items():
             if "yield" in m:
-                if source == "synthetic":
+                if fr and k in fr["yields"]:
+                    yields[k] = fr["yields"][k]
+                elif source == "synthetic":
                     yields[k] = (world.synthetic_yield(k, start), "synthetic")
                 elif source == "local":      # yields are not part of the local store
                     yields[k] = (pd.Series(dtype=float), None)
@@ -312,6 +357,31 @@ def build_market_data(config_path: str, out_dir: str, source: str) -> dict:
     payload["groups"] = [*(c for c in wcfg if any(r["group"] == c for r in wrows.values())),
                          *payload["groups"]]
     charts.update(wcharts)
+    srcmap = fr["src"] if fr else {}
+    for row in payload["assets"]:
+        s = srcmap.get(row["ticker"])
+        if s:
+            row["src"] = s
+            if "suspected_distribution" in s.get("flags", []):
+                row["sigma_move"] = None      # the reported move is mostly a distribution
+    for cat in payload["world"]:
+        for item in cat["items"]:
+            s = srcmap.get(item.get("ticker") or item.get("key"))
+            if s and not item.get("missing"):
+                item["src"] = s
+                if "suspected_distribution" in s.get("flags", []):
+                    item["sigma_move"] = None
+    payload["data_quality"] = fr["data_quality"] if fr else _legacy_quality(source, yields)
+    if fr:
+        try:
+            from .feeds.cache import Cache
+            from .feeds.run import quality_json
+
+            qj = quality_json(Cache(cfgmod_cache_dir(sources_path)), pd.Timestamp.now(tz="UTC"))
+            Path(out_dir).mkdir(parents=True, exist_ok=True)
+            (Path(out_dir) / "data_quality.json").write_text(json.dumps(_clean(qj)))
+        except Exception as exc:
+            log.warning("data_quality.json failed: %s", exc)
     payload["generated_at"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     payload["synthetic"] = source == "synthetic"
     payload["data_source"] = source
@@ -436,6 +506,16 @@ def main():
                  (datetime.now(UTC) - t0).total_seconds())
     except Exception as exc:
         log.error("lab.json failed: %s", exc)
+    if args.record_history and args.source == "yahoo":
+        try:                      # close run: roll the day's source comparisons up into main
+            from .feeds.cache import Cache
+            from .feeds.run import close_rollup
+
+            n = close_rollup(Cache(cfgmod_cache_dir("config/data_sources.yaml")),
+                             datetime.now(UTC).strftime("%Y-%m-%d"))
+            log.info("data quality: %d deviation rows rolled up", n)
+        except Exception as exc:
+            log.warning("deviation roll-up skipped: %s", exc)
     if not args.skip_market:
         try:
             mk = build_market_data(args.market_config, args.out, args.source)

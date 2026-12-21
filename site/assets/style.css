@@ -176,6 +176,8 @@ button.mrow.sel .ax i, button.mrow.sel .dv i { background: var(--sel-ink) !impor
 .tabrow .tabs { flex: 1; min-width: 0; padding: 12px 12px 6px; }
 .tabrow .info-btn { margin-top: 6px; }
 .meta-row { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; font: 13px var(--mono); color: var(--mute); }
+.dq { margin: 0; padding: 4px 4px 0; color: var(--mute); font-size: 12px; line-height: 1.5; }
+.dqm { font-style: normal; font-size: 10px; color: var(--note); border: 1px solid currentColor; border-radius: 50%; width: 13px; height: 13px; display: inline-grid; place-items: center; margin-left: 5px; vertical-align: 1px; opacity: .8; }
 .foot { display: flex; gap: 18px; flex-wrap: wrap; padding: 22px 4px 0; color: var(--mute); font-size: 13px; }
 .th .short { display: none; }
 /* selected panel */

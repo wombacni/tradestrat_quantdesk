@@ -13,3 +13,6 @@ data/bundle/
 site/data/**/*.json
 !site/data/.gitkeep
 .DS_Store
+
+# data-layer cache: an orphan branch checkout (market-cache), never committed to main
+history/market_cache/

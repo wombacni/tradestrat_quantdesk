@@ -15,6 +15,7 @@ import os
 import sys
 from dataclasses import dataclass
 from datetime import timedelta
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -308,8 +309,7 @@ def _distribution_and_roll(src, cache, out: dict[str, Resolved], now, sig: dict)
                                         beta, rs, now.month, a.distribution_months, z) \
             if res.quote.prev_close else None
         if d and not res.quote.is_final:
-            res.extra_flags.append("suspected_distribution")
-            res.quote.flags.append(f"est_distribution={d['est_amount']:.2f}")
+            res.extra_flags += ["suspected_distribution", f"est_distribution:{d['est_amount']:.2f}"]
 
 
 def daily_checks(src: Sources, cache: Cache, now) -> list[dict]:
@@ -483,6 +483,46 @@ def data_quality(src: Sources, cache: Cache, resolved: dict, srcs: dict, used: s
             "asof_newest": stamps[-1] if stamps else None, "checked": checked, "ok": ok,
             "flagged": counts, "td_credits_today": ledger.used(), "td_status": td_status,
             "display": bool(td["display"])}
+
+
+# ===================================================================== deviation reporting
+HISTORY_CSV = "history/data_quality/deviations.csv"
+
+
+def close_rollup(cache: Cache, date: str, csv_path: str = HISTORY_CSV) -> int:
+    """Aggregate the day's comparisons into one row per (date, id, pair) on main (close run)."""
+    day = cache.read_deviations(date)
+    if day.empty:
+        return 0
+    new = consensus.rollup(day, date)
+    p = Path(csv_path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    old = pd.read_csv(p) if p.exists() else pd.DataFrame(columns=new.columns)
+    old = old[old["date"] != date]
+    pd.concat([old, new], ignore_index=True).sort_values(["date", "id", "pair"]).to_csv(
+        p, index=False, float_format="%.3f")
+    return len(new)
+
+
+def quality_json(cache: Cache, now, days: int = 30, review_rate: float = 0.10) -> dict:
+    """Last ``days`` of comparisons per source pair: median deviation and breach rate."""
+    now = _utc(now)
+    frames = []
+    for d in pd.date_range(end=now.normalize().tz_localize(None), periods=days):
+        df = cache.read_deviations(str(d.date()))
+        if not df.empty:
+            frames.append(df)
+    pairs = []
+    if frames:
+        df = pd.concat(frames)
+        df["pair"] = df["a"] + "~" + df["b"] + " " + df["kind"]
+        for pair, g in df.groupby("pair"):
+            pairs.append({"pair": pair, "n": int(len(g)), "median_bp": round(float(
+                g["dev_bp"].median()), 3), "breach_rate": round(float((~g["ok"]).mean()), 4)})
+            if len(g) >= 20 and (~g["ok"]).mean() > review_rate:
+                log.warning("data quality: %s breach rate %.0f%% over %d comparisons; review",
+                            pair, 100 * (~g["ok"]).mean(), len(g))
+    return {"generated_at": _iso(now), "days": days, "pairs": pairs}
 
 
 # ===================================================================== command line
