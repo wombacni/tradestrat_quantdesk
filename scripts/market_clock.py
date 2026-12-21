@@ -6,7 +6,8 @@ within seconds. So one job stays up during the day and dispatches each event at 
 
 - the data refresh (pages.yml, refresh=true) at :07 and :37 from 06:07 to 21:37 UTC
 - the paper trade job (paper.yml) 22 minutes before the NYSE close, early closes included
-- the close run (pages.yml, close=true) at 22:30 UTC
+- the close run (pages.yml, close=true) 45 minutes after the NYSE close (22:45 in Frankfurt, half an
+  hour after the VIX stops); 21:45 UTC on a weekday without a NYSE session
 
 It decides nothing else: the trade job keeps its own window, account and approval checks, and a
 refresh only fetches what is stale. Every event may be started twice without harm.
@@ -27,6 +28,7 @@ from quantdesk.feeds import calendar
 
 RUN_FOR = pd.Timedelta(hours=5, minutes=15)      # a job may last 6 hours
 PAPER_BEFORE_CLOSE = pd.Timedelta(minutes=22)    # 15:38 ET
+CLOSE_AFTER = pd.Timedelta(minutes=45)
 PAPER_LATEST = pd.Timedelta(minutes=14)          # later than this the window (12 min) is missed
 COMMANDS = {
     "refresh": ["workflow", "run", "pages.yml", "-f", "refresh=true"],
@@ -47,12 +49,16 @@ def events(day: date) -> list[Event]:
     if day.weekday() >= 5:
         return []
     t0 = pd.Timestamp(day, tz="UTC")
-    out = [Event(t0 + pd.Timedelta(hours=h, minutes=m), "refresh")
-           for h in range(6, 22) for m in (7, 37)]
     s = calendar.session("XNYS", day)
+    close = s[1] + CLOSE_AFTER if s else t0 + pd.Timedelta(hours=21, minutes=45)
+    out = [Event(close, "close")]
     if s is not None:
         out.append(Event(s[1] - PAPER_BEFORE_CLOSE, "paper"))
-    out.append(Event(t0 + pd.Timedelta(hours=22, minutes=30), "close"))
+    for h in range(6, 22):
+        for m in (7, 37):
+            at = t0 + pd.Timedelta(hours=h, minutes=m)
+            if not pd.Timedelta(0) <= close - at <= pd.Timedelta(minutes=15):   # the close run
+                out.append(Event(at, "refresh"))                                # fetches anyway
     return sorted(out)
 
 
