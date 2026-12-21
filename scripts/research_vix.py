@@ -943,7 +943,7 @@ def run_standalone(rule: str, stage: str) -> dict:
             "upper bound only",
             "SPY and cash only; no VIX products, no futures basis",
             "Few independent volatility episodes: confidence intervals are wide",
-            f"Walk-forward from {d['start'][:4]}, holdout 2022 on read once with the frozen choice",
+            f"Walk-forward from {d['start'][:4]}, holdout from 2022 read once with the frozen choice",
         ],
     }
     meta = {

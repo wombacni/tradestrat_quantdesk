@@ -41,6 +41,6 @@
   "Weight at the close of t uses SPY, VIX and VIX3M through t-1 (lag 1); same-close results are an upper bound only",
   "SPY and cash only; no VIX products, no futures basis",
   "Few independent volatility episodes: confidence intervals are wide",
-  "Walk-forward from 2005, holdout 2022 on read once with the frozen choice"
+  "Walk-forward from 2005, holdout from 2022 read once with the frozen choice"
  ]
 }
