@@ -14,7 +14,7 @@ The owner asked, on 21 Dec 2026 at 18:13 CET, for the following, to be pushed an
 - Twelve Data is primary wherever it is at least as good; Yahoo only fills coverage gaps or cross-checks.
 - The browser never calls a data API. Scheduled Actions runs fetch server-side into static JSON, so page views cost no credits.
 - A small quote/history cache is committed to the repo (allowed by the owner) with per-asset-class TTLs. Runs refetch only stale items of open markets, within the credit budget with 20% headroom. Every value carries an "as of".
-- The key is NOT stored in the repo (it would be public; the owner was told). It lives only in the GitHub secret `TWELVEDATA_API_KEY`, which the owner sets. Until then the build degrades and the footer says so.
+- The key is NOT stored in the repo (it would be public; the owner was told). It lives only in the GitHub secret `TWELVEDATA_API_KEY`, which the owner CREATED on 21 Dec at 18:26 CET (confirmed by name). The build degrades without it, and the footer says which source is live. A workflow_dispatch smoke test confirms real free-plan coverage before the schedule relies on it.
 
 ## Realism rule (applies to every new or rerun test)
 An order for the close of day t must be submitted by 15:50 ET (Alpaca market-on-close cutoff), so a decision can
