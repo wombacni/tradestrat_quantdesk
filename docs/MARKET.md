@@ -123,7 +123,7 @@ z-scores over a trailing year per sector.
 - **Intraday**: 5-minute bars for the 11 sector ETFs and SPY, last 30 days (Yahoo serves up to 60),
   used only on the Market page.
 - **Refresh**: every 30 minutes, 06:07-21:37 UTC on weekdays (cron `7,37 6-21 * * 1-5`), plus the
-  close run at 22:30 UTC. A run refetches only stale items of markets that are open, within the
+  close run 45 minutes after the NYSE close (22:45 in Frankfurt; backup cron 22:30 UTC). A run refetches only stale items of markets that are open, within the
   Twelve Data budget of 640 of 800 daily credits (about 480 used on a US trading day); weekends
   and holidays fetch nothing and skip the deploy. The cache is committed (orphan branch
   `market-cache`), so a page view or a build never costs a credit and the browser never calls a

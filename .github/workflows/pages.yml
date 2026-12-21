@@ -5,7 +5,8 @@ name: Build data & deploy dashboard
 # never calls a data API, so opening the page costs zero credits.
 #
 # GitHub starts scheduled runs hours late, so the crons are a backup. The market clock
-# (market-clock.yml) dispatches this workflow at the same minutes: refresh=true or close=true.
+# (market-clock.yml) dispatches this workflow at :07 and :37 (refresh=true) and
+# 45 minutes after the NYSE close (close=true).
 #
 #  - intraday  `7,37 6-21 * * 1-5`: refetch only stale items of open markets, within the Twelve
 #              Data budget (640 of 800 credits a day). Offsets avoid the top-of-hour congestion.

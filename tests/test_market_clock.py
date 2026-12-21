@@ -32,6 +32,17 @@ def test_paper_time_follows_dst_early_closes_and_holidays():
     assert mc.events(date(2026, 12, 26)) == []            # Saturday
 
 
+def test_close_run_follows_the_nyse_close():
+    def close_at(day):
+        return [e.at.tz_convert("Europe/Berlin").strftime("%H:%M") for e in mc.events(day)
+                if e.name == "close"]
+    assert close_at(date(2027, 1, 4)) == ["22:45"]
+    assert close_at(date(2027, 7, 1)) == ["22:45"]
+    assert close_at(date(2027, 3, 22)) == ["21:45"]       # US summer time already, Europe not
+    assert close_at(date(2026, 11, 27)) == ["19:45"]      # early close
+    assert close_at(date(2027, 1, 18)) == ["22:45"]       # NYSE holiday, Europe open
+
+
 def test_paper_start_lies_inside_the_trade_window():
     lo, hi = yaml.safe_load((ROOT / "config/paper.yaml").read_text())["alpaca"]["window_minutes"]
     assert lo < mc.PAPER_LATEST / pd.Timedelta(minutes=1) < mc.PAPER_BEFORE_CLOSE / pd.Timedelta(
@@ -70,8 +81,8 @@ def test_a_day_of_clocks_covers_every_event_once(first, gap):
         begin = (sim.now + pd.Timedelta(seconds=gap)).strftime("%Y-%m-%d %H:%M:%S")
     paper = [t for t, n in log if n == "paper"]
     assert len(paper) == 1 and "20:38" <= paper[0] <= "20:40"
-    assert log[-1] == ("22:30", "close")
-    assert len([1 for _, n in log if n == "refresh"]) == 32
+    assert log[-1] == ("21:45", "close")
+    assert len([1 for _, n in log if n == "refresh"]) == 31
 
 
 @pytest.mark.parametrize("begin,first", [
