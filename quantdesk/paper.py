@@ -190,7 +190,12 @@ class Alpaca:
         return out
 
     def daily_bars(self, symbols: list[str], start: str, end: str, feed: str) -> pd.DataFrame:
-        """Split- and dividend-adjusted daily bars, columns (field, symbol)."""
+        """Split- and dividend-adjusted daily bars to the session ``end`` (included), columns
+        (field, symbol). The free plan refuses consolidated data of the last 15 minutes, also when
+        only the end of the range reaches into them, so the range stops 16 minutes ago."""
+        stop = min(pd.Timestamp(end, tz=ET) + pd.Timedelta(hours=23, minutes=59),
+                   pd.Timestamp(now_utc()).tz_convert(ET) - pd.Timedelta(minutes=16))
+        end = stop.tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
         rows = []
         for i in range(0, len(symbols), 100):
             tok = None

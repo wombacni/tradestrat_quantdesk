@@ -676,9 +676,11 @@ class ShareClassHttp:
         bad = [s for s in syms if "-" in s or s == "GONE"]
         if bad:
             r = R(None)
-            r.status_code, r.text = 400, f'{{"message":"code=400, message=invalid symbol: {bad[0]}"}}'
+            r.status_code = 400
+            r.text = f'{{"message":"code=400, message=invalid symbol: {bad[0]}"}}'
             return r
         if url.endswith("/bars"):
+            self.end = params["end"]
             return R({"bars": {s: [{"t": "2026-12-21T05:00:00Z", "o": 1, "h": 2, "l": 1, "c": 2}]
                                for s in syms}, "next_page_token": None})
         return R({s: {"latestTrade": {"p": 1.0}} for s in syms})
@@ -691,6 +693,11 @@ def test_share_classes_and_unknown_symbols_at_the_alpaca_boundary():
     assert set(c.snapshots(want, "iex")) == {"AAPL", "BF-B", "BRK-B"}
     bars = c.daily_bars(want, "2026-12-01", "2026-12-21", "sip")
     assert set(bars["close"].columns) == {"AAPL", "BF-B", "BRK-B"}
+    # the free plan refuses ranges that reach into the last 15 minutes
+    c.daily_bars(["AAPL"], "2026-12-01", "2099-01-01", "sip")
+    assert pd.Timestamp(http.end) <= pd.Timestamp.now(tz="UTC") - pd.Timedelta(minutes=15)
+    c.daily_bars(["AAPL"], "2020-12-01", "2020-12-21", "sip")
+    assert http.end == "2020-12-22T04:59:00Z"
     assert c.positions()[0]["symbol"] == "BRK-B"
     assert c.orders(after="2026-12-21")[0]["symbol"] == "BF-B"
     c.submit(P.Order("net", "BRK-B", "buy", 2, "qd-x", "test"))
