@@ -127,7 +127,8 @@ z-scores over a trailing year per sector.
   Twelve Data budget of 640 of 800 daily credits (about 480 used on a US trading day); weekends
   and holidays fetch nothing and skip the deploy. The cache is committed (orphan branch
   `market-cache`), so a page view or a build never costs a credit and the browser never calls a
-  data API. GitHub's scheduler is best-effort and can start runs 10-30 minutes late; every value
+  data API. GitHub's scheduler can start runs hours late, so `market-clock.yml` starts them at
+  the right minute (docs/DATA_LAYER.md section 4); every value
   carries its own "as of", and "intraday" means "as of the last run".
 - **Sector ETFs as the lens.** Sector ETF volume includes creation/redemption and hedging activity,
   so it is a proxy for sector demand, not a census of it.

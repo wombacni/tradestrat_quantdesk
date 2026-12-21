@@ -7,8 +7,9 @@ name: Paper trading (market-on-close orders)
 # when the market is open with 8 to 25 minutes to the close, so the wrong one logs
 # "skipped: outside window" and exits 0. The clock also handles half days (13:00 close).
 #
-# GitHub may start a scheduled job late (minutes, sometimes much more under load). A start that
-# lands after the window means no orders that day: the job logs "skipped: outside window" and
+# GitHub starts scheduled jobs late, here by hours (15 to 18 Dec 2026), so these crons are only a
+# backup: the market clock (market-clock.yml) starts this job at 15:38 ET with dry_run=false. A start
+# that lands after the window means no orders that day: the job logs "skipped: outside window" and
 # the day is simply not traded (it is never made up later). Alpaca's market-on-close cutoff is
 # 15:50 ET, which is why the job starts at 15:38.
 #

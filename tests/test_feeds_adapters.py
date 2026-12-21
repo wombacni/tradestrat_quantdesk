@@ -133,3 +133,16 @@ def test_fixtures_contain_no_key_shaped_strings():
     for f in FX.rglob("*"):
         if f.is_file():
             assert not pat.search(f.read_text()), f
+
+
+def test_dates_served_twice_keep_one_row():
+    """Twelve Data returned 157 EEM dates twice (equal closes, high or volume a hair apart)."""
+    from quantdesk.feeds.schema import daily_frame
+    spec = Spec(id="EEM", symbol="EEM", mic="ARCX", asset_class="etf", currency="USD")
+    row = {"open": "52.4", "high": "53.32", "low": "52.16", "close": "53.27", "volume": "142402800"}
+    data = {"values": [{"datetime": "2021-03-25", **row}, {"datetime": "2021-03-26", **row},
+                       {"datetime": "2021-03-26", **row, "volume": "142402751"}]}
+    raw = TwelveData(env={}).parse_series(data, [spec])["EEM"]
+    assert list(raw.index.strftime("%m-%d")) == ["03-25", "03-26"]
+    twice = pd.concat([raw, raw]).rename(columns={"close": "close_raw"})
+    assert daily_frame(twice).index.is_unique

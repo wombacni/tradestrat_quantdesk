@@ -55,14 +55,16 @@ def empty_daily() -> pd.DataFrame:
 
 
 def daily_frame(df: pd.DataFrame) -> pd.DataFrame:
-    """Coerce to the DailySeries layout: DatetimeIndex ``date`` and ``DAILY_COLUMNS[1:]``."""
+    """Coerce to the DailySeries layout: DatetimeIndex ``date`` and ``DAILY_COLUMNS[1:]``, one row
+    per date (Twelve Data served 157 EEM dates twice, with equal closes)."""
     out = df.copy()
     out.index = pd.to_datetime(out.index).tz_localize(None).normalize()
     out.index.name = "date"
     for c in DAILY_COLUMNS[1:]:
         if c not in out:
             out[c] = float("nan") if c != "final" else False
-    return out[DAILY_COLUMNS[1:]].sort_index()
+    out = out[DAILY_COLUMNS[1:]].sort_index(kind="stable")
+    return out[~out.index.duplicated(keep="last")]
 
 
 @dataclass
