@@ -1,0 +1,33 @@
+{
+ "id": "sector_rel_reversal_monthly",
+ "name": "Monthly sector-relative reversal, S&P 500",
+ "family": "sector_relative",
+ "verdict": "loses",
+ "verdict_text": "Sector-relative monthly reversal, lag 1: net Sharpe -0.22 (95% interval -0.79 to 0.32); fails 7 of 7 pre-registered criteria.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "benchmarks": [
+  "ew:sp500"
+ ],
+ "point": -0.22121366700434553,
+ "lo": -0.7919696809749678,
+ "hi": 0.31888588743947305,
+ "double_cost": -0.3863801592651909,
+ "deflated_sharpe": 0.07813437154011899,
+ "n_trials": 30,
+ "period": [
+  "2013-01-04",
+  "2021-12-31"
+ ],
+ "source": "Local store, Yahoo daily bars (adjusted), point-in-time membership",
+ "run_date": "2026-12-21",
+ "universe": "S&P 500 members as of each date, sector-relative within iShares sectors",
+ "stage": "research",
+ "caveats": [
+  "Lag 1: signal on data to the close of t-1, filled at the close of t (realism rule)",
+  "Sector labels are today's, not point-in-time; 15% of priced members have no label",
+  "No delisted stocks in the store; 2001-2009 flagged, 2010 onward is the cleaner window",
+  "No earnings calendar: the gap screen is a crude stand-in",
+  "Short legs assume 50 bp a year borrow and no hard-to-borrow names"
+ ]
+}

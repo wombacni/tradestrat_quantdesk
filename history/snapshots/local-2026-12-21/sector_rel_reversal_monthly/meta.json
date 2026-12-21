@@ -1,0 +1,207 @@
+{
+ "strategy_id": "sector_rel_reversal_monthly",
+ "family": "sector_relative",
+ "candidate": "a1",
+ "run_at": "2026-12-21T17:27:51.176242+00:00",
+ "git_sha": "30e9742",
+ "command": "python scripts/research_sector_relative.py dev a1",
+ "config": "config/research/sector_relative.yaml",
+ "plan": "docs/research/sector-relative-plan.md (amended 21 Dec: lag 1 headline)",
+ "data_source": "local store: Yahoo daily (adjusted open/close, close_raw, volume), point-in-time S&P 500 membership, iShares sector labels",
+ "date_range": [
+  "2000-01-03",
+  "2026-12-11"
+ ],
+ "development_end": "2021-12-31",
+ "holdout_start": "2022-01-01",
+ "execution": "lag 1: signals use data to the close of t-1, orders filled at the close of t, earning from t+1; lag 0 (same-close) reported only as an upper bound",
+ "costs": "5 bp per side on all turnover (ret_2x at 10); 50 bp a year on shorts (stress 150); idle cash earns nothing",
+ "universe": "point-in-time S&P 500 members, raw close > $5, 60-day median dollar volume > $20M, 252 days of history, labelled, sector-date with >= 15 names",
+ "universe_info": {
+  "n_member_tickers_in_store": 768,
+  "coverage_by_year": [
+   {
+    "year": 2000,
+    "members": 488,
+    "with_price": 304,
+    "eligible_mid_year": 110
+   },
+   {
+    "year": 2001,
+    "members": 491,
+    "with_price": 315,
+    "eligible_mid_year": 150
+   },
+   {
+    "year": 2002,
+    "members": 489,
+    "with_price": 315,
+    "eligible_mid_year": 158
+   },
+   {
+    "year": 2003,
+    "members": 488,
+    "with_price": 324,
+    "eligible_mid_year": 182
+   },
+   {
+    "year": 2004,
+    "members": 489,
+    "with_price": 324,
+    "eligible_mid_year": 192
+   },
+   {
+    "year": 2005,
+    "members": 490,
+    "with_price": 325,
+    "eligible_mid_year": 217
+   },
+   {
+    "year": 2006,
+    "members": 491,
+    "with_price": 335,
+    "eligible_mid_year": 242
+   },
+   {
+    "year": 2007,
+    "members": 490,
+    "with_price": 339,
+    "eligible_mid_year": 278
+   },
+   {
+    "year": 2008,
+    "members": 491,
+    "with_price": 350,
+    "eligible_mid_year": 287
+   },
+   {
+    "year": 2009,
+    "members": 493,
+    "with_price": 361,
+    "eligible_mid_year": 295
+   },
+   {
+    "year": 2010,
+    "members": 493,
+    "with_price": 368,
+    "eligible_mid_year": 326
+   },
+   {
+    "year": 2011,
+    "members": 494,
+    "with_price": 376,
+    "eligible_mid_year": 331
+   },
+   {
+    "year": 2012,
+    "members": 495,
+    "with_price": 386,
+    "eligible_mid_year": 348
+   },
+   {
+    "year": 2013,
+    "members": 497,
+    "with_price": 395,
+    "eligible_mid_year": 357
+   },
+   {
+    "year": 2014,
+    "members": 498,
+    "with_price": 401,
+    "eligible_mid_year": 373
+   },
+   {
+    "year": 2015,
+    "members": 500,
+    "with_price": 410,
+    "eligible_mid_year": 380
+   },
+   {
+    "year": 2016,
+    "members": 504,
+    "with_price": 429,
+    "eligible_mid_year": 405
+   },
+   {
+    "year": 2017,
+    "members": 505,
+    "with_price": 442,
+    "eligible_mid_year": 420
+   },
+   {
+    "year": 2018,
+    "members": 505,
+    "with_price": 447,
+    "eligible_mid_year": 431
+   },
+   {
+    "year": 2019,
+    "members": 505,
+    "with_price": 457,
+    "eligible_mid_year": 442
+   },
+   {
+    "year": 2020,
+    "members": 505,
+    "with_price": 467,
+    "eligible_mid_year": 455
+   },
+   {
+    "year": 2021,
+    "members": 505,
+    "with_price": 473,
+    "eligible_mid_year": 462
+   },
+   {
+    "year": 2022,
+    "members": 503,
+    "with_price": 480,
+    "eligible_mid_year": 467
+   },
+   {
+    "year": 2023,
+    "members": 503,
+    "with_price": 488,
+    "eligible_mid_year": 476
+   },
+   {
+    "year": 2024,
+    "members": 503,
+    "with_price": 491,
+    "eligible_mid_year": 480
+   },
+   {
+    "year": 2025,
+    "members": 503,
+    "with_price": 495,
+    "eligible_mid_year": 485
+   },
+   {
+    "year": 2026,
+    "members": 503,
+    "with_price": 503,
+    "eligible_mid_year": 494
+   }
+  ]
+ },
+ "frozen_params": {
+  "L": 21,
+  "q": 0.1
+ },
+ "returns_csv": "ret = walk-forward out-of-sample path (oos=1), plateau choice per fold; holdout rows (holdout=1) use the parameters frozen on the development period",
+ "criteria_outcome": {
+  "sharpe_5bp_ge_0.5": false,
+  "sharpe_10bp_gt_0": false,
+  "bootstrap_lo_gt_0": false,
+  "deflated_sharpe_30_ge_0.95": false,
+  "sharpe_ex_2020_ge_0.3": false,
+  "beats_baseline_ci_excludes_0": false,
+  "since_2010_not_30pct_below_full": false
+ },
+ "known_biases": [
+  "Survivorship: no delisted stocks; 2001-2009 flagged, 2010 onward reported",
+  "Sector labels are today's (reclassified names mislabelled in the past)",
+  "No earnings calendar or analyst data; gap screen is a weak proxy",
+  "Short legs optimistic: borrow, recalls and hard-to-borrow names not modelled"
+ ]
+}
