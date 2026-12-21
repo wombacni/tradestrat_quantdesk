@@ -1,0 +1,44 @@
+name: Data smoke test
+
+# Manual only. Calls each data source once for a handful of symbols (at most 24 Twelve Data
+# credits) and records what the free plan serves in history/data_quality/smoke-<date>.json.
+# The schedule in pages.yml relies on this result (config/data_sources.yaml `plans`).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Smoke test
+        env:
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          STOOQ_API_KEY: ${{ secrets.STOOQ_API_KEY }}
+        run: python scripts/data_smoke.py
+      - name: Commit result
+        run: |
+          if [[ -n "$(git status --porcelain history/data_quality)" ]]; then
+            git config user.name "quantdesk-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add history/data_quality
+            git commit -m "data: smoke test $(date -u +%F)"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" \
+              && git push origin "HEAD:${GITHUB_REF_NAME}" \
+              || echo "::warning::could not push the smoke result; see the job log table"
+          fi

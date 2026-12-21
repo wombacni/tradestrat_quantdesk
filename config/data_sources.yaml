@@ -1,0 +1,121 @@
+# Data layer configuration for the market overview (docs/DATA_LAYER.md). Keys never go here: they
+# come from the environment (GitHub secrets TWELVEDATA_API_KEY, optional FINNHUB_API_KEY,
+# FRED_API_KEY). Changes here are versioned like strategy changes.
+
+twelvedata:
+  plan: basic              # basic | grow | pro. `grow` unlocks per_min 55, no daily cap, 15-min runs
+  per_min: 8               # plan limit, credits per minute
+  per_day: 800             # plan limit, credits per day (basic only)
+  headroom: 0.2            # keep at least 20 % of both limits unused
+  bucket_per_min: 6        # = floor(per_min * (1 - headroom)) rounded to the 75 % design value
+  daily_cap: 640           # = per_day * (1 - headroom)
+  reserve: 40              # low-priority work stops this many credits before the cap
+  # OWNER DECISION (21 Dec 2026): show Twelve Data values on the public site. The Basic licence says
+  # "internal non-display usage"; set false to keep TD as a non-display cross-check only (it still
+  # votes in the consensus, the shown value then comes from the next source).
+  display: true
+
+finnhub:
+  bucket_per_min: 45       # free tier is about 60 calls a minute; optional source (needs a key)
+
+yahoo:
+  max_batches_per_run: 4
+
+cache:
+  dir: history/market_cache      # checkout of the orphan branch `market-cache`
+  branch: market-cache
+
+ttl_min:                          # minutes before an item counts as stale while its market is open
+  twelvedata: 25
+  yahoo: 25
+  finnhub: 25
+  official_poll: 120              # official feeds: poll interval until today's value is present
+stale_grace_min: 15               # added to ttl and the vendor delay before a quote is flagged stale
+breaker: {fails: 3, hours: 6}     # source failing 3 runs in a row is skipped for 6 hours
+
+# Whitelist of symbols the free plan serves (from the WP0 smoke test: history/data_quality/smoke-*.json).
+# A TD symbol outside this list needs `plan: grow|pro` in its asset entry or it is never requested.
+basic_symbols: [SPY, QQQ, IWM, DIA, RSP, XLK, XLC, XLY, XLF, XLI, XLB, XLE, XLV, XLP, XLU, XLRE,
+                TLT, IEF, HYG, GLD, SLV, USO, UUP, EFA, IVW, IVE, EEM, EUR/USD, USD/JPY, GBP/USD]
+
+# Tolerances in basis points unless the unit says otherwise (docs/DATA_LAYER.md section 3).
+tolerance:
+  etf_live_bp: 8
+  etf_final_bp: 2
+  index_final_bp: 2
+  vix_final_pts: 0.05
+  fx_live_bp: 5
+  fx_ecb_bp: 25
+  yield_official_bp: 0.5
+  yield_tnx_bp: 5
+  yield_ecb_bp: 40
+  proxy_return_bp: {default: 15, UUP: 30, GLD: 60, SLV: 80, USO: 80}
+
+# Per-asset defaults by class; an entry under `assets` overrides any key.
+defaults:
+  etf: {cls: etf, mic: ARCX, td: true, live: [twelvedata, yahoo, finnhub],
+        daily: [twelvedata, yahoo], volume: yahoo}
+  index: {cls: index, td: false, live: [yahoo], daily: [yahoo], volume: yahoo}
+  future: {cls: future, td: false, live: [yahoo], daily: [yahoo], volume: yahoo}
+  fx: {cls: fx, mic: FX, td: true, live: [twelvedata, yahoo], daily: [twelvedata, yahoo]}
+  vol: {cls: vol, mic: XNYS, td: false, live: [yahoo], daily: [yahoo]}
+
+assets:
+  # US ETFs on Twelve Data Basic (ARCX; QQQ, TLT, IEF on XNMS)
+  SPY: {cls: etf, proxy: ^GSPC}
+  QQQ: {cls: etf, mic: XNMS, proxy: ^NDX}
+  IWM: {cls: etf}
+  DIA: {cls: etf}
+  RSP: {cls: etf}
+  XLK: {cls: etf}
+  XLC: {cls: etf}
+  XLY: {cls: etf}
+  XLF: {cls: etf}
+  XLI: {cls: etf}
+  XLB: {cls: etf}
+  XLE: {cls: etf}
+  XLV: {cls: etf}
+  XLP: {cls: etf}
+  XLU: {cls: etf}
+  XLRE: {cls: etf}
+  TLT: {cls: etf, mic: XNMS}
+  IEF: {cls: etf, mic: XNMS}
+  HYG: {cls: etf}
+  GLD: {cls: etf, proxy: GC=F}
+  SLV: {cls: etf, proxy: SI=F}
+  USO: {cls: etf, proxy: CL=F}
+  UUP: {cls: etf, proxy: DX-Y.NYB, distribution_months: [12]}
+  EFA: {cls: etf}
+  IVW: {cls: etf}
+  IVE: {cls: etf}
+  EEM: {cls: etf}
+  # indices: Yahoo primary; official daily closes are cross-checks (FRED needs a key)
+  ^GSPC: {cls: index, mic: XNYS, check: {fred: SP500}}
+  ^NDX: {cls: index, mic: XNMS, check: {fred: NASDAQ100}}
+  ^STOXX50E: {cls: index, mic: XETR}
+  ^GDAXI: {cls: index, mic: XETR}
+  ^FTSE: {cls: index, mic: XLON}
+  ^N225: {cls: index, mic: XTKS, check: {fred: NIKKEI225}}
+  # futures: compare returns only (basis, roll)
+  GC=F: {cls: future, mic: CME, roll_check: true}
+  SI=F: {cls: future, mic: CME, roll_check: true}
+  BZ=F: {cls: future, mic: CME, roll_check: true, check: {fred: DCOILBRENTEU}}
+  CL=F: {cls: future, mic: CME, roll_check: true, check: {fred: DCOILWTICO}}
+  # volatility
+  ^VIX: {cls: vol, check: {fred: VIXCLS}}
+  ^VIX3M: {cls: vol}
+  # FX: Twelve Data is real time on Basic
+  EURUSD=X: {cls: fx, td_symbol: EUR/USD, check: {ecb: "EXR/D.USD.EUR.SP00.A"}}
+  JPY=X: {cls: fx, td_symbol: USD/JPY}
+  GBPUSD=X: {cls: fx, td_symbol: GBP/USD}
+  DX-Y.NYB: {cls: index, mic: FX, live: [yahoo], daily: [yahoo], td: false}
+
+# Yields: official daily history is primary, Yahoo CBOE yield indices are provisional live
+# overlays, FRED republishes the Treasury series (identical, 0.5 bp) and is skipped without a key.
+yields:
+  US2Y: {history: "treasury:2 Yr", checks: ["fred:DGS2"]}
+  US10Y: {history: "treasury:10 Yr", live: "yahoo:^TNX", checks: ["fred:DGS10"]}
+  US30Y: {history: "treasury:30 Yr", live: "yahoo:^TYX", checks: ["fred:DGS30"]}
+  DE2Y: {history: "bundesbank:D.I.ZST.ZI.EUR.S1311.B.A604.R02XX.R.A.A._Z._Z.A"}
+  DE10Y: {history: "bundesbank:D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A",
+          checks: ["ecb:YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y"]}

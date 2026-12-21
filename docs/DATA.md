@@ -273,9 +273,27 @@ than 250 rows. Thresholds are in `config/data.yaml`.
 - **Yahoo Finance via `yfinance`**: one batched download per run, cached in `data/cache/` and
   merged with fresh data so a failed day keeps the last good history. Yahoo can rate-limit cloud
   IPs.
-- **Stooq**: CSV fallback per ticker Yahoo did not return (`STOOQ_API_KEY` secret if required).
-- **Yields for the market page**: Yahoo / US Treasury / FRED / Bundesbank (see `world.py`);
-  skipped under `--source local`.
+- **Stooq**: CSV fallback per ticker Yahoo did not return (`STOOQ_API_KEY` secret if required). Stooq
+  now serves a JavaScript proof-of-work page to scripts; this is not bypassed, so treat it as
+  unavailable unless the key works. The build step no longer receives the secret.
+- **Market overview (multi-source data layer, `quantdesk/feeds/`, `docs/DATA_LAYER.md`)**:
+
+  | Source | Role | Key (GitHub secret) | Limit |
+  |---|---|---|---|
+  | Twelve Data Basic | primary for 27 US ETFs and FX; raw and adjusted daily history | `TWELVEDATA_API_KEY` | 8 credits/min, 800/day; used 6/min and 640/day |
+  | Yahoo (yfinance) | indices, futures, VIX, DXY, volume; cross-check | none | no published limit; at most 4 batches a run |
+  | Finnhub | optional third live quote for ETFs | `FINNHUB_API_KEY` | about 60/min; used 45/min |
+  | US Treasury, Bundesbank, ECB, NY Fed | official yields and rates, final daily values | none | polite polling |
+  | FRED | cross-check of closes and yields | `FRED_API_KEY` (API key, query parameter only) | skipped without a key |
+
+  The keyless `fredgraph.csv` endpoint is blocked (HTTP 403) and is no longer used. Keys come only
+  from the environment, go in headers where the API allows it, and are redacted from every log and
+  file. `display: true` in `config/data_sources.yaml` shows Twelve Data values on the public site;
+  its Basic licence says "internal non-display usage", so set `false` to keep it a non-display
+  cross-check (owner decision, 21 Dec 2026). Without keys the build degrades to Yahoo and the
+  official feeds.
+- **Yields for the market page** (legacy path, used only when the cache is empty): Yahoo / US
+  Treasury / FRED / Bundesbank (see `world.py`); skipped under `--source local`.
 
 ```
 yfinance / Stooq ──► data/cache/prices.csv (actions/cache, not in git)

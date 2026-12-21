@@ -28,6 +28,48 @@ const sgnBp = (v) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${
 const lvlWord = (p) => level(p)[1].toLowerCase();
 const safeFile = (t) => t.replace("^", "_");
 
+// ------------------------------------------------------------------ data provenance (quiet: footer line, tooltips, a small marker)
+const SRC_NAME = { twelvedata: "Twelve Data", yahoo: "Yahoo", finnhub: "Finnhub", treasury: "US Treasury", bundesbank: "Bundesbank", fred: "FRED", ecb: "ECB", synthetic: "Synthetic" };
+const srcName = (id) => SRC_NAME[id] || id;
+const FLAG_NOTE = { disputed: "sources disagree", stale: "older than expected", unconfirmed: "not confirmed by a second source", suspected_distribution: "probably ex-distribution", fallback: "fallback source in use", roll_suspected: "possible futures roll" };
+const utcWhen = (iso) => {
+  if (!iso) return "";
+  const d = new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso);
+  if (isNaN(d)) return iso;
+  const hm = iso.length === 10 ? "" : `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")} UTC`;
+  const today = new Date().toISOString().slice(0, 10) === d.toISOString().slice(0, 10);
+  return today && hm ? hm : `${d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}${hm ? ` ${hm}` : ""}`;
+};
+const srcFlags = (s) => {
+  if (!s) return [];
+  const f = [s.flag, ...(s.flags || [])].map((x) => String(x).split(":")[0]);
+  return [...new Set(f.filter((x) => FLAG_NOTE[x]))];
+};
+function srcTip(s) {
+  if (!s) return "";
+  const est = (s.flags || []).find((x) => String(x).startsWith("est_distribution:"));
+  const bits = [`${srcName(s.id)}${s.final ? " (final)" : ""}`, s.asof ? `as of ${utcWhen(s.asof)}` : ""];
+  if (s.vs?.length) bits.push(`checked against ${s.vs.map(srcName).join(", ")}${s.dev_bp != null ? `, ${s.dev_bp.toFixed(1)} bp apart` : ""}`);
+  for (const f of srcFlags(s)) bits.push(f === "suspected_distribution" && est ? `probably ex-distribution, est. $${est.split(":")[1]}` : FLAG_NOTE[f]);
+  return bits.filter(Boolean).join(" · ");
+}
+const srcMark = (s) => (srcFlags(s).length ? ` <i class="dqm" aria-hidden="true">!</i>` : "");
+function dqLine(m) {
+  const d = m.data_quality;
+  if (!d) return "";
+  if (m.synthetic) return `<p class="dq">Data: synthetic, for layout checks only</p>`;
+  const live = d.live || [], parts = [];
+  if (live.includes("twelvedata")) parts.push("Twelve Data (US ETFs, FX)");
+  else if (d.inactive?.twelvedata) parts.push(`Twelve Data inactive (${d.inactive.twelvedata})`);
+  if (live.includes("yahoo")) parts.push(live.includes("twelvedata") ? "Yahoo (indices, futures, VIX)" : "Yahoo live");
+  const off = ["treasury", "bundesbank", "fred"].filter((k) => live.includes(k)).map(srcName);
+  if (off.length) parts.push(off.join(", "));
+  const c = d.flagged || {}, fl = ["disputed", "stale", "unconfirmed", "fallback"].filter((k) => c[k]).map((k) => `${c[k]} ${k}`);
+  const when = d.asof_newest ? ` · as of ${utcWhen(d.asof_newest)}` : "";
+  const chk = d.checked ? ` · ${d.checked} checked${fl.length ? `, ${fl.join(", ")}` : ""}` : "";
+  return `<p class="dq">Data: ${esc(parts.join(" · ") || "Yahoo")}${esc(when)}${esc(chk)}</p>`;
+}
+
 export async function marketView(view, sub = "overview", arg = null) {
   let m;
   try { m = await getJSON("data/market.json"); }
@@ -92,12 +134,12 @@ function overview(root, m) {
   const by = Object.fromEntries(m.assets.map((a) => [a.ticker, a]));
   const worldCat = (name, yields) => m.world?.find((c) => (yields ? c.items.some((i) => i.kind === "yield") : c.name === name));
   const price1 = (a, kind = "price") => ({
-    key: a.ticker, kind, ticker: a.ticker, name: a.name, sub: SUB[a.group] || "", last: fmtLevel(a.last), x: a.sigma_move, day: a.sigma_day,
+    key: a.ticker, kind, ticker: a.ticker, name: a.name, sub: SUB[a.group] || "", last: fmtLevel(a.last), x: a.sigma_move, day: a.sigma_day, src: a.src,
     chg: { "1d": a.ret_1d, "5d": a.ret_5d, "20d": a.ret_20d, ytd: a.ret_ytd }, spark: a.spark || [],
   });
   const wrow = (i) => i.missing ? null : i.kind === "yield"
-    ? { key: i.key, kind: "yield", name: i.name, sub: i.sub, last: `${i.last.toFixed(2)}%`, x: i.sigma_move, day: i.sigma_day, spark: i.spark || [], chg: { "1d": i.chg_1d, "5d": i.chg_5d, "20d": i.chg_20d, ytd: i.chg_ytd } }
-    : { key: i.ticker, kind: "price", ticker: i.ticker, name: i.name, sub: i.sub, last: fmtLevel(i.last), x: i.sigma_move, day: i.sigma_day, spark: i.spark || [], chg: { "1d": i.ret_1d, "5d": i.ret_5d, "20d": i.ret_20d, ytd: i.ret_ytd } };
+    ? { key: i.key, kind: "yield", name: i.name, sub: i.sub, src: i.src, last: `${i.last.toFixed(2)}%`, x: i.sigma_move, day: i.sigma_day, spark: i.spark || [], chg: { "1d": i.chg_1d, "5d": i.chg_5d, "20d": i.chg_20d, ytd: i.chg_ytd } }
+    : { key: i.ticker, kind: "price", ticker: i.ticker, name: i.name, sub: i.sub, src: i.src, last: fmtLevel(i.last), x: i.sigma_move, day: i.sigma_day, spark: i.spark || [], chg: { "1d": i.ret_1d, "5d": i.ret_5d, "20d": i.ret_20d, ytd: i.ret_ytd } };
   const cat = (c) => (c ? c.items.map(wrow).filter(Boolean) : []);
   const unusualAll = m.assets.filter((a) => a.sigma_move != null).sort((a, b) => Math.abs(b.sigma_move) - Math.abs(a.sigma_move));
   const nBig = unusualAll.filter((a) => Math.abs(a.sigma_move) >= 2).length;
@@ -108,6 +150,7 @@ function overview(root, m) {
     { id: "equities", label: "Equities", rows: cat(worldCat("Equities")) },
     { id: "commodities", label: "Commodities", rows: cat(worldCat("Commodities")) },
     { id: "rates", label: "Rates", rows: cat(worldCat("", true)), rates: true },
+    { id: "fx", label: "FX", rows: cat(worldCat("FX")) },
     { id: "sectors", label: "Sectors", rows: sectors, sectors: true },
   ].filter((t) => t.rows.length);
   if (!TAB.some((t) => t.id === state.tab)) state.tab = TAB[0].id;
@@ -132,7 +175,8 @@ function overview(root, m) {
           ${facts}</section>
       </div>
     </div>
-    <div class="foot"><span><kbd>/</kbd> find</span><span><kbd>←</kbd> <kbd>→</kbd> switch table</span><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>esc</kbd> clear</span></div>`;
+    <div class="foot"><span><kbd>/</kbd> find</span><span><kbd>←</kbd> <kbd>→</kbd> switch table</span><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>esc</kbd> clear</span></div>
+    ${dqLine(m)}`;
 
   root.querySelector(".today")?.addEventListener("click", (e) => { const b = e.target.closest("button[data-pick]"); if (b) ctx.pick(b.dataset.pick); });
   const tabsEl = $("#mk-t"), table = $("#mk-table"), selEl = $("#sel");
@@ -159,12 +203,12 @@ function overview(root, m) {
         list.map((r, i) => { const v = r.s[key], w = Math.min(50, (Math.abs(v ?? 0) / top) * 50); return `<button class="mrow sec" data-i="${i}"><span class="nm">${esc(r.name)}</span><span class="dv"><i style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:var(--${v >= 0 ? "up" : "down"})"></i></span><span class="n ${cls(v)}">${sgnPct(v, 2)}</span></button>`; }).join("");
     } else if (t.rates) {
       table.innerHTML = `<div class="mrow rate th"><span>Yield</span><span class="n">Now</span><span class="n"><button data-cycle="per" aria-label="Change the period">${perLabel} ▾</button></span></div>` +
-        list.map((r, i) => { const d = move(r, state.per); return `<button class="mrow rate" data-i="${i}"><span class="nm">${esc(r.name)}${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span><span class="n">${r.last}</span><span class="n ${cls(d.v)}">${d.txt}</span></button>`; }).join("");
+        list.map((r, i) => { const d = move(r, state.per); return `<button class="mrow rate" data-i="${i}" title="${esc(srcTip(r.src))}"><span class="nm">${esc(r.name)}${srcMark(r.src)}${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span><span class="n">${r.last}</span><span class="n ${cls(d.v)}">${d.txt}</span></button>`; }).join("");
     } else {
       const today = t.id === "unusual";
       table.innerHTML = `<div class="mrow q th"><span>Market</span><span class="n">Last</span><span class="n">${today ? "Today" : `<button data-cycle="per" aria-label="Change the period">${perLabel} ▾</button>`}</span><span class="n" style="text-align:center"><span class="long">vs a normal day</span><span class="short">vs normal</span></span><span class="n x"></span></div>` +
         list.map((r, i) => { const d = move(r, today ? "1d" : state.per), x = Math.abs(r.x ?? 0), far = x >= 2, s = Math.max(-4, Math.min(4, r.x ?? 0));
-          return `<button class="mrow q" data-i="${i}"><span class="nm">${esc(r.name)}${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span><span class="n">${r.last}</span><span class="n ${cls(d.v)}">${d.txt}</span><span class="ax" aria-hidden="true"><i class="${far ? "far" : ""}" style="left:${50 + s * 12.5}%"></i></span><span class="n x ${far ? "far" : "mu"}">${r.x == null ? "–" : `${x.toFixed(1)}×`}</span></button>`; }).join("") +
+          return `<button class="mrow q" data-i="${i}" title="${esc(srcTip(r.src))}"><span class="nm">${esc(r.name)}${srcMark(r.src)}${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span><span class="n">${r.last}</span><span class="n ${cls(d.v)}">${d.txt}</span><span class="ax" aria-hidden="true"><i class="${far ? "far" : ""}" style="left:${50 + s * 12.5}%"></i></span><span class="n x ${far ? "far" : "mu"}">${r.x == null ? "–" : `${x.toFixed(1)}×`}</span></button>`; }).join("") +
         (t.quiet ? `<div class="more-row">Nothing moved beyond twice a normal day. The largest moves are shown.</div>` : "");
     }
   };

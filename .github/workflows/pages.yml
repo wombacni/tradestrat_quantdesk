@@ -1,17 +1,31 @@
 name: Build data & deploy dashboard
 
+# Data layer (docs/DATA_LAYER.md): scheduled runs fetch market data server-side into a committed
+# cache (orphan branch `market-cache`), then build the static site from that cache. The browser
+# never calls a data API, so opening the page costs zero credits.
+#
+#  - intraday  `7,37 6-21 * * 1-5`: refetch only stale items of open markets, within the Twelve
+#              Data budget (640 of 800 credits a day). Offsets avoid the top-of-hour congestion.
+#              A run with nothing open and nothing due sets noop=true and skips build and deploy.
+#  - close     `30 22 * * 1-5`: final quotes, full Yahoo history, official yields, deviation
+#              roll-up, metrics history, paper book.
+#  - push to main and workflow_dispatch: cache-only (zero credits) unless the dispatch input
+#              `refresh` is true.
 on:
   push:
     branches: [main]
   schedule:
-    # intraday refresh of the market overview, hourly during US hours (UTC)
-    - cron: "15 14-20 * * 1-5"
-    # daily close run: also records metric history
+    - cron: "7,37 6-21 * * 1-5"
     - cron: "30 22 * * 1-5"
   workflow_dispatch:
+    inputs:
+      refresh:
+        description: "Fetch fresh market data (spends Twelve Data credits)"
+        type: boolean
+        default: false
 
 permissions:
-  contents: write      # commit history/metrics.csv on scheduled runs
+  contents: write      # commit history/ on the close run, push the market-cache branch
   pages: write
   id-token: write
 
@@ -22,6 +36,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20            # a run paces Twelve Data at 6 credits a minute: about 6-8 min
+    outputs:
+      noop: ${{ steps.fetch.outputs.noop }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,16 +58,72 @@ jobs:
           key: prices-${{ github.run_id }}
           restore-keys: prices-
 
-      - name: Build market overview and strategies
+      - name: Decide the run mode
+        id: mode
         env:
-          STOOQ_API_KEY: ${{ secrets.STOOQ_API_KEY }}
-          CLOSE_RUN: ${{ github.event.schedule == '30 22 * * 1-5' || github.event_name == 'workflow_dispatch' }}
+          EVENT: ${{ github.event_name }}
+          # the close cron: keep this expression in step with `schedule:` above
+          CLOSE_RUN: ${{ github.event.schedule == '30 22 * * 1-5' }}
+          INTRADAY_RUN: ${{ github.event.schedule == '7,37 6-21 * * 1-5' }}
+          REFRESH: ${{ github.event.inputs.refresh }}
+        run: |
+          mode=cache-only
+          if [[ "$CLOSE_RUN" == "true" ]]; then mode=close
+          elif [[ "$INTRADAY_RUN" == "true" ]]; then mode=intraday
+          elif [[ "$EVENT" == "workflow_dispatch" && "$REFRESH" == "true" ]]; then mode=intraday
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
+      # the committed cache lives on an orphan branch; it does not exist before the first run
+      - name: Restore market cache
+        id: cache_branch
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: market-cache
+          path: history/market_cache
+
+      # The ONLY step that sees the data secrets. Keys come from the environment, are sent in
+      # headers, and are redacted from every log line and stored file (quantdesk/feeds/http.py).
+      # Without the secrets the run degrades to Yahoo and the official feeds.
+      - name: Fetch market data
+        id: fetch
+        env:
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          mkdir -p history/market_cache
+          python -m quantdesk.feeds.run --mode "${{ steps.mode.outputs.mode }}"
+
+      - name: Save market cache
+        if: always() && steps.mode.outputs.mode != 'cache-only' && steps.fetch.outputs.noop != 'true'
+        working-directory: history/market_cache
+        run: |
+          [[ -d .git ]] || { git init -q; git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"; }
+          # reuse the credentials actions/checkout stored for the main repository
+          hdr="$(git -C "$GITHUB_WORKSPACE" config --local --get http.https://github.com/.extraheader || true)"
+          [[ -z "$hdr" ]] || git config http.https://github.com/.extraheader "$hdr"
+          git config user.name "quantdesk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # one commit, replaced every run: neither main nor the changelog gets 30 commits a day
+          git checkout -q --orphan snapshot
+          git add -A
+          git commit -q -m "market cache $(date -u +%FT%TZ)" || exit 0
+          git push -q --force origin HEAD:refs/heads/market-cache \
+            || echo "::warning::could not push the market cache; the next run starts from the old one"
+
+      - name: Build market overview and strategies
+        if: steps.fetch.outputs.noop != 'true'
+        env:
+          MODE: ${{ steps.mode.outputs.mode }}
         run: |
           EXTRA=""
-          if [[ "$CLOSE_RUN" == "true" ]]; then EXTRA="--record-history history/metrics.csv --research"; fi
+          if [[ "$MODE" == "close" ]]; then EXTRA="--record-history history/metrics.csv --research"; fi
           python -m quantdesk.pipeline --source yahoo --out site/data $EXTRA
 
       - name: Build changelog
+        if: steps.fetch.outputs.noop != 'true'
         run: python scripts/build_changelog.py
 
       # paper book (quantdesk/paper.py): after the close, append the model book's and the Alpaca
@@ -58,7 +131,7 @@ jobs:
       # the Alpaca part is skipped with a note and the model book still runs. A failure here
       # must not stop the site from deploying.
       - name: Record paper book
-        if: github.event.schedule == '30 22 * * 1-5' || github.event_name == 'workflow_dispatch'
+        if: steps.mode.outputs.mode == 'close'
         continue-on-error: true
         env:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
@@ -66,17 +139,18 @@ jobs:
         run: python -m quantdesk.paper record
 
       - name: Build paper book data
+        if: steps.fetch.outputs.noop != 'true'
         continue-on-error: true
         run: python -m quantdesk.paper build --out site/data
 
       - name: Commit metric history
-        if: github.event.schedule == '30 22 * * 1-5' || github.event_name == 'workflow_dispatch'
+        if: steps.mode.outputs.mode == 'close'
         run: |
           if [[ -n "$(git status --porcelain history/)" ]]; then
             git config user.name "quantdesk-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add history/ history/paper/
-            git commit -m "data: daily metrics, parameter research, intraday bars $(date -u +%F)"
+            git commit -m "data: daily metrics, parameter research, intraday bars, source deviations $(date -u +%F)"
             git pull --rebase --autostash origin main && git push origin HEAD:main \
               || echo "::warning::could not push history (main moved); will retry next run"
           fi
@@ -84,15 +158,19 @@ jobs:
       # browsers cache CSS and JS for ten minutes or longer: version every reference so a
       # release is never rendered with a mix of old and new files (deployed copy only)
       - name: Version asset references
+        if: steps.fetch.outputs.noop != 'true'
         run: python scripts/stamp_assets.py site --version "${GITHUB_SHA::10}"
 
       - uses: actions/configure-pages@v5
+        if: steps.fetch.outputs.noop != 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.fetch.outputs.noop != 'true'
         with:
           path: site
 
   deploy:
     needs: build
+    if: needs.build.outputs.noop != 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

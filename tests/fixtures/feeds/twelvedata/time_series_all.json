@@ -1,0 +1,7 @@
+{"meta": {"symbol": "UUP", "interval": "1day", "currency": "USD", "exchange_timezone": "America/New_York",
+          "exchange": "NYSE", "mic_code": "ARCX", "type": "ETF"},
+ "values": [
+  {"datetime": "2026-12-18", "open": "30.40", "high": "30.55", "low": "30.35", "close": "29.69", "volume": "700000"},
+  {"datetime": "2026-12-17", "open": "30.30", "high": "30.45", "low": "30.28", "close": "29.60", "volume": "650000"},
+  {"datetime": "2026-12-16", "open": "30.25", "high": "30.35", "low": "30.20", "close": "29.51", "volume": "640000"}],
+ "status": "ok"}
