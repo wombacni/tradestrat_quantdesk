@@ -50,7 +50,8 @@ def check_book(book: str, head: dict, base: dict | None, root: Path = ROOT) -> l
     errs: list[str] = []
     b = head["books"][book]
     if base is not None and book in base["books"]:
-        bv = int(base["books"][book]["version"])
+        # a base block without a version predates the gate (generation 1): it counts as version 0
+        bv = int(base["books"][book].get("version", 0))
         if int(b["version"]) <= bv:
             errs.append(f"{book}: the block changed but version is still {b['version']}; "
                         f"bump it above {bv}")

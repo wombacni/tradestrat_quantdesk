@@ -276,6 +276,15 @@ def test_check_paper_change_gate(tmp_path):
     assert any("universe" in e for e in C.check(h5, head, ["CHANGELOG.md"]))
     # new book on a branch without a base file
     assert C.check(head, None, ["CHANGELOG.md"]) == []
+    # a base config from before the gate (no version keys) counts as version 0
+    old = json.loads(json.dumps(head))
+    for blk in old["books"].values():
+        blk.pop("version", None)
+        blk["top_n"] = blk.get("top_n", 0) + 1                      # every block differs
+    assert C.check(head, old, ["CHANGELOG.md"]) == []
+    unbumped = json.loads(json.dumps(head))
+    unbumped["books"]["mom_rot_sp500"]["version"] = 0
+    assert any("version is still 0" in e for e in C.check(unbumped, old, ["CHANGELOG.md"]))
 
 
 # ---------------------------------------- local replay of the holdout (skipped in CI)
