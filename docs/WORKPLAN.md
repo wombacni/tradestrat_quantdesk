@@ -10,6 +10,12 @@ The owner asked, on 21 Dec 2026 at 18:13 CET, for the following, to be pushed an
 4. Overhaul the data layer: multi-source aggregation (Twelve Data, Yahoo, optional Finnhub), cross-checks, deviation tracking, API-limit budgeting, hourly market refresh. The Twelve Data key goes into the GitHub secret `TWELVEDATA_API_KEY`, which the OWNER sets: never write a key into the repo, a file, a log or a URL.
 5. Work in parallel on cheaper models (Sonnet/Haiku), with Opus for design and review. Merge after review and green CI.
 
+## Data layer decisions (owner, 21 Dec 18:50)
+- Twelve Data is primary wherever it is at least as good; Yahoo only fills coverage gaps or cross-checks.
+- The browser never calls a data API. Scheduled Actions runs fetch server-side into static JSON, so page views cost no credits.
+- A small quote/history cache is committed to the repo (allowed by the owner) with per-asset-class TTLs. Runs refetch only stale items of open markets, within the credit budget with 20% headroom. Every value carries an "as of".
+- The key is NOT stored in the repo (it would be public; the owner was told). It lives only in the GitHub secret `TWELVEDATA_API_KEY`, which the owner sets. Until then the build degrades and the footer says so.
+
 ## Realism rule (applies to every new or rerun test)
 An order for the close of day t must be submitted by 15:50 ET (Alpaca market-on-close cutoff), so a decision can
 only use information available by about 15:40 ET on day t. In daily-bar tests that means: **signals use data
