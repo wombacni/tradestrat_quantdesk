@@ -18,9 +18,10 @@ The Overview opens with a board of the major markets, grouped by category (confi
 
 | Category | Instruments | Source |
 |---|---|---|
-| Equities | S&P 500, Nasdaq 100, Euro Stoxx 50, DAX, FTSE 100, Nikkei 225, Emerging markets (EEM) | Yahoo index quotes |
-| Commodities | Gold, silver, Brent, WTI (front-month futures) | Yahoo |
-| Bonds | US 2Y / 10Y / 30Y, Bund 2Y / 10Y yields | Yahoo ^TNX/^TYX (live), US Treasury par yield CSV, Bundesbank daily term structure (end of day) |
+| Equities | S&P 500, Nasdaq 100, Euro Stoxx 50, DAX, FTSE 100, Nikkei 225, Emerging markets (EEM) | Yahoo index quotes (EEM: Twelve Data first); FRED closes as cross-check when a key exists |
+| Commodities | Gold, silver, Brent, WTI (front-month futures) | Yahoo (returns checked against GLD, SLV, USO and FRED) |
+| Bonds | US 2Y / 10Y / 30Y, Bund 2Y / 10Y yields | US Treasury par yield CSV and Bundesbank term structure (official, final), Yahoo ^TNX/^TYX as a provisional live overlay, FRED as an identical-republication check |
+| FX | EUR/USD, USD/JPY, GBP/USD, dollar index | Twelve Data (real time on the free plan), Yahoo as cross-check; ECB reference rates daily |
 
 Prices get the same statistics as every other asset (normal day, ranges, levels) and a page on the
 Volatility tab. Yields are levels: changes are in basis points, and the normal day is the EWMA standard
@@ -110,13 +111,24 @@ z-scores over a trailing year per sector.
 
 ## 3. Data and refresh
 
-- **Daily**: adjusted close and volume, 6 years, from Yahoo Finance.
+- **Sources** (`config/data_sources.yaml`, design in `docs/DATA_LAYER.md`): Twelve Data is primary for
+  the 27 US ETFs and FX (real-time quotes, raw and adjusted daily history); Yahoo carries indices,
+  futures, VIX and the dollar index and supplies consolidated volume; official feeds (Treasury,
+  Bundesbank, ECB, NY Fed, optionally FRED) carry yields. Several sources are compared on every
+  run; deviations are logged and one value is chosen by fixed rules, never averaged. The footer of
+  the Overview says which sources are live, the age of the newest value and how many checks
+  passed; each row's tooltip names its source, time and deviation. Without a Twelve Data key the
+  page runs on Yahoo and says so.
+- **Daily**: adjusted close (Twelve Data `adjust=all`, Yahoo as cross-check and for volume), 6 years.
 - **Intraday**: 5-minute bars for the 11 sector ETFs and SPY, last 30 days (Yahoo serves up to 60),
   used only on the Market page.
-- **Refresh**: hourly during US market hours (14:15-20:15 UTC on weekdays) plus the close run at
-  22:30 UTC. GitHub's scheduler is best-effort and can start runs 10-30 minutes late. "Intraday"
-  therefore means "as of the last run", shown in the top bar. For a truly live view, the next step
-  would be a small always-on service or browser-side polling of a data API with a key.
+- **Refresh**: every 30 minutes, 06:07-21:37 UTC on weekdays (cron `7,37 6-21 * * 1-5`), plus the
+  close run at 22:30 UTC. A run refetches only stale items of markets that are open, within the
+  Twelve Data budget of 640 of 800 daily credits (about 480 used on a US trading day); weekends
+  and holidays fetch nothing and skip the deploy. The cache is committed (orphan branch
+  `market-cache`), so a page view or a build never costs a credit and the browser never calls a
+  data API. GitHub's scheduler is best-effort and can start runs 10-30 minutes late; every value
+  carries its own "as of", and "intraday" means "as of the last run".
 - **Sector ETFs as the lens.** Sector ETF volume includes creation/redemption and hedging activity,
   so it is a proxy for sector demand, not a census of it.
 

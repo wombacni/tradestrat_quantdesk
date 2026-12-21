@@ -1,6 +1,6 @@
 # Data layer for the market overview (design, T4a)
 
-Status: design, 21 Dec 2026. Builder: T4b. Scope: the market overview (`config/market.yaml`, ~44 series)
+Status: built (T4b, 21 Dec 2026; see "Implementation notes" at the end). Builder: T4b. Scope: the market overview (`config/market.yaml`, ~44 series)
 and the official rate feeds. The research store (`data/store`, `quantdesk/store.py`, `scripts/fetch_data.py`)
 is not redesigned; it may reuse the adapters, the HTTP/redaction helper and the validators (WP2, WP5).
 
@@ -415,3 +415,25 @@ for ETFs and FX with provenance and the footer. WP5's distribution and proxy rul
 2. Free `FRED_API_KEY` and `FINNHUB_API_KEY` secrets. Recommended; everything works without them, with
    fewer cross-checks.
 3. Rotate the TD key that was pasted in chat.
+
+## Implementation notes (T4b)
+
+Built as designed, with these differences:
+
+- **Calendars** (`feeds/calendar.py`): no `exchange_calendars` dependency. The standing holiday and
+  early-close rules for XNYS, XETR, XLON, XTKS, TARGET and FX/CME are coded (Easter computed), with
+  tests for 25 Dec, 24 Dec early close and DST. One-off closures are not modelled.
+- **Cron**: the workflow decides the mode (`intraday`, `close`, `cache-only`) from the schedule;
+  `workflow_dispatch` is `cache-only` unless the input `refresh` is true. Only the close run commits
+  to main (metrics, paper book, `history/data_quality/deviations.csv`).
+- **STOOQ_API_KEY** is no longer passed to the build step (only the fetch step sees data secrets);
+  the Stooq fallback in `data.py` therefore runs keyless.
+- **Distribution days** keep the reported change but lose their sigma-move (`sigma_move: null`), with
+  the marker and tooltip; the estimated amount is in `src.flags` (`est_distribution:<amount>`).
+- **Yields**: official daily history (Treasury, Bundesbank) with the Yahoo ^TNX/^TYX value as a
+  provisional newer row; FRED and ECB series are cached as cross-checks and compared in
+  `daily_checks`. With an empty cache the legacy `world.load_yield` path runs.
+- **Back-fill**: at most 10 Twelve Data assets (2 credits each) per run until each has 1,200 rows;
+  a changed adjustment factor in the morning finalisation re-queues an asset.
+- **First run**: an empty cache fetches every open or never-fetched asset once (bootstrap), then the
+  TTL rules apply. The first intraday runs therefore spend the back-fill credits from the reserve.

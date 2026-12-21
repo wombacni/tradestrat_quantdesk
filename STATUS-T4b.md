@@ -10,5 +10,7 @@ Do not push; the coordinator reviews and merges. No live network calls in tests,
 - [x] WP4 (also: run.py market_frames/resolve_all) cache, planner, run
 - [x] WP5 validate, consensus
 - [x] WP6 pipeline and site
-- [ ] WP7 workflow
-- [ ] WP8 docs, changelog
+- [x] WP7 workflow
+- [x] WP8 docs, changelog
+
+ALL DONE. Final gate (ruff, pytest, synthetic pipeline, browser check of the market page) passed.

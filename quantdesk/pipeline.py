@@ -496,6 +496,9 @@ def main():
     ap.add_argument("--research-dir", default="history/research")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    from .feeds.http import install_log_redaction
+
+    install_log_redaction()               # a key can never reach a log line
     if args.source == "synthetic" and args.record_history:
         ap.error("refusing to record history from synthetic data")
     try:  # committed research results only (history/): works for every source and on Pages
