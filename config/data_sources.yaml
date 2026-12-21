@@ -57,7 +57,7 @@ defaults:
         daily: [twelvedata, yahoo], volume: yahoo}
   index: {cls: index, td: false, live: [yahoo], daily: [yahoo], volume: yahoo}
   future: {cls: future, td: false, live: [yahoo], daily: [yahoo], volume: yahoo}
-  fx: {cls: fx, mic: FX, td: true, live: [twelvedata, yahoo], daily: [twelvedata, yahoo]}
+  fx: {cls: fx, mic: FX, td: true, live: [twelvedata, yahoo], daily: [yahoo]}  # one vendor's day boundary for the history
   vol: {cls: vol, mic: XNYS, td: false, live: [yahoo], daily: [yahoo]}
 
 assets:

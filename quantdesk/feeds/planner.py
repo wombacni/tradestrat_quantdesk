@@ -94,7 +94,8 @@ def plan(src: Sources, cache: Cache, now, mode: str, ledger: DailyLedger,
         td_q = cache.read_quotes("twelvedata")
         td_assets = [a for a in src.td_assets() if a.td not in cache.state["not_on_plan"]]
         # 1. morning finalisation: consolidated EOD of the last closed session, from 05:00 UTC
-        for a in td_assets:
+        td_daily = [a for a in td_assets if "twelvedata" in a.daily]
+        for a in td_daily:
             target = last_closed_session(mic_of(a), now)
             p.final_target[mic_of(a)] = target
             ready = now >= pd.Timestamp(target, tz="UTC") + timedelta(days=1, hours=5) \
@@ -109,7 +110,7 @@ def plan(src: Sources, cache: Cache, now, mode: str, ledger: DailyLedger,
         quotes = [a for a in td_assets if quote_due(a, "twelvedata", td_q, now, ttl["twelvedata"])]
         p.td_quotes = sorted(quotes, key=lambda a: a.cls != "etf")
         # 4. back-fills (low priority)
-        need = [a for a in td_assets if len(cache.read_daily("twelvedata", a.id)) < BACKFILL_ROWS
+        need = [a for a in td_daily if len(cache.read_daily("twelvedata", a.id)) < BACKFILL_ROWS
                 or cache.item("twelvedata", a.id).get("backfill")]
         p.td_backfill = need[:BACKFILL_PER_RUN]
         _cut_to_budget(p, ledger)

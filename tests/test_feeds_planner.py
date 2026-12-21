@@ -233,3 +233,71 @@ def test_display_false_never_shows_twelvedata(tmp_path, monkeypatch):
     run.refresh(src, cache, ad, ts("2026-12-21 15:37"), "intraday", ledger)
     res, _ = run.resolve_all(src, cache, ts("2026-12-21 15:40"))
     assert res["SPY"].quote.source == "yahoo" and "twelvedata" in res["SPY"].vs
+
+
+def test_fx_session_is_the_london_date_whatever_the_vendor_label():
+    f = calendar.fx_session_date
+    assert str(f("2026-12-21T21:38:00Z")) == "2026-12-21"      # after 17:00 New York, same day
+    assert str(f("2026-12-22T00:05:00Z")) == "2026-12-22"
+    assert str(f("2026-12-20T22:30:00Z")) == "2026-12-21"      # Sunday evening belongs to Monday
+    assert str(f("2026-07-01T23:30:00Z")) == "2026-07-02"      # London summer time
+    spec = SRC.assets["EURUSD=X"].spec("twelvedata")
+    stamp = int(ts("2026-12-21 21:38").timestamp())
+    q = TwelveData(env={}).parse_quotes({"symbol": "EUR/USD", "close": "1.06992",
+                                         "previous_close": "1.07034", "datetime": "2026-12-22",
+                                         "timestamp": stamp}, [spec])["EURUSD=X"]
+    assert q.session_date == "2026-12-21"
+
+
+def test_fx_history_has_one_vendor_and_spends_no_backfill_credits(tmp_path):
+    cache = Cache(tmp_path / "c")
+    ledger = DailyLedger(tmp_path / "c" / "budget.json", 640, 40, today="2026-12-21")
+    p = planner.plan(SRC, cache, ts("2026-12-21 15:37"), "intraday", ledger, AVAIL)
+    assert SRC.assets["EURUSD=X"].daily == ["yahoo"]
+    assert all(a.cls != "fx" for a in [*p.td_backfill, *p.td_final])
+    assert any(a.id == "EURUSD=X" for a in p.td_quotes)
+
+
+def _uup_day(cache, adjusted):
+    """21 Dec 2026: UUP pays out, falls 2.6 % while the dollar index is flat; close is final."""
+    now = ts("2026-12-21 22:30")
+    d = pd.Timestamp("2026-12-21")
+    for sym, px in (("UUP", 29.69), ("DX-Y.NYB", 106.19)):
+        h = hist(1300, d, base=30.0 if sym == "UUP" else 106.0)
+        prev = 30.49 if sym == "UUP" else 106.29
+        h.iloc[-2, h.columns.get_indexer(["close_raw", "close_adj"])] = prev
+        h.iloc[-1, h.columns.get_indexer(["close_raw", "close_adj"])] = px
+        if sym == "UUP" and adjusted:
+            h.iloc[:-1, h.columns.get_loc("close_adj")] *= 1 - 0.77 / 30.49
+        cache.write_daily("yahoo", sym, h)
+        cache.write_daily("twelvedata", sym, h.iloc[:0])
+        for source in SRC.assets[sym].live:
+            if source == "finnhub":
+                continue
+            qs = cache.read_quotes(source)
+            qs[sym] = Quote(id=sym, source=source, source_symbol=sym, price=px, prev_close=prev,
+                            asset_class=SRC.assets[sym].cls, mic=planner.mic_of(SRC.assets[sym]),
+                            ts_utc="2026-12-21T21:00:00Z", session_date="2026-12-21",
+                            is_final=True, fetched_utc="2026-12-21T22:25:00Z")
+            cache.write_quotes(source, qs)
+    return run.resolve_all(SRC, cache, now)[0]["UUP"]
+
+
+def test_final_close_on_a_payout_day_is_flagged_until_the_history_is_adjusted(tmp_path):
+    cache, _ = mk(tmp_path, "2026-12-21 22:20")
+    assert "suspected_distribution" in _uup_day(cache, adjusted=False).extra_flags
+    assert "suspected_distribution" not in _uup_day(cache, adjusted=True).extra_flags
+
+
+def test_build_step_without_secrets_reports_the_last_runs_sources(tmp_path, monkeypatch):
+    import yaml
+    monkeypatch.delenv("TWELVEDATA_API_KEY", raising=False)
+    cache, ledger = mk(tmp_path, "2026-12-21 15:37")
+    ad = run.Adapters(td=FakeTD(), yahoo=FakeYahoo(env={}), finnhub=Finnhub(env={}),
+                      official=Official(env={}))
+    run.refresh(SRC, cache, ad, ts("2026-12-21 15:37"), "intraday", ledger)
+    fr = run.market_frames(yaml.safe_load(open("config/market.yaml")), SRC,
+                           Cache(tmp_path / "c"), ts("2026-12-21 15:40"))
+    dq = fr["data_quality"]
+    assert dq["td_status"] == "ok" and "twelvedata" not in dq["inactive"]
+    assert dq["inactive"]["finnhub"] == "no key"

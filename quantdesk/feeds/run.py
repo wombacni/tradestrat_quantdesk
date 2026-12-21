@@ -85,6 +85,8 @@ def refresh(src: Sources, cache: Cache, ad: Adapters, now, mode: str,
     td_cfg = src.td
     ledger = ledger or DailyLedger(cache.root / "budget.json", td_cfg["daily_cap"],
                                    td_cfg["reserve"], today=str(now.date()))
+    # the build step has no secrets: it learns from the cache which sources the last run could use
+    cache.state["available"] = {**ad.available(), "fred": ad.official.has_fred}
     plan = planner.plan(src, cache, now, mode, ledger, ad.available())
     log.info("plan %s: td credits %d (final %d, quotes %d, backfill %d), yahoo %d, finnhub %d, "
              "official %d, dropped %d", mode, plan.td_credits, len(plan.td_final),
@@ -283,6 +285,17 @@ def resolve_all(src: Sources, cache: Cache, now) -> tuple[dict[str, Resolved], l
     return out, rows
 
 
+def _adjusted_on(h: pd.DataFrame, day: str, tol: float = 5e-4) -> bool:
+    """Whether the history already carries a dividend adjustment for ``day``: the adjustment
+    factor (adjusted / raw close) steps between the previous bar and that day. Vendors add it
+    hours after the close, so a final quote alone does not mean the return is adjusted."""
+    d = pd.Timestamp(day) if day else None
+    if d is None or d not in h.index:
+        return False
+    f = (h["close_adj"] / h["close_raw"]).loc[:d].dropna()
+    return len(f) >= 2 and abs(f.iloc[-1] / f.iloc[-2] - 1) > tol
+
+
 def _distribution_and_roll(src, cache, out: dict[str, Resolved], now, sig: dict) -> None:
     for a in src.assets.values():
         res = out.get(a.id)
@@ -308,7 +321,7 @@ def _distribution_and_roll(src, cache, out: dict[str, Resolved], now, sig: dict)
         d = validate.distribution_check(res.quote.price, res.quote.prev_close or 0, proxy_ret,
                                         beta, rs, now.month, a.distribution_months, z) \
             if res.quote.prev_close else None
-        if d and not res.quote.is_final:
+        if d and not _adjusted_on(h, res.quote.session_date):
             res.extra_flags += ["suspected_distribution", f"est_distribution:{d['est_amount']:.2f}"]
 
 
@@ -443,15 +456,18 @@ def data_quality(src: Sources, cache: Cache, resolved: dict, srcs: dict, used: s
     td = src.td
     ledger = DailyLedger(cache.root / "budget.json", td["daily_cap"], td["reserve"],
                          today=str(now.date()))
-    env = os.environ
+    can = cache.state.get("available") or {
+        "twelvedata": bool(os.environ.get("TWELVEDATA_API_KEY")),
+        "finnhub": bool(os.environ.get("FINNHUB_API_KEY")),
+        "fred": bool(os.environ.get("FRED_API_KEY"))}
     inactive: dict[str, str] = {}
-    if not env.get("TWELVEDATA_API_KEY"):
+    if not can.get("twelvedata"):
         inactive["twelvedata"] = "no key"
     elif cache.breaker_open("twelvedata", now):
         inactive["twelvedata"] = "circuit breaker"
-    if not env.get("FINNHUB_API_KEY"):
+    if not can.get("finnhub"):
         inactive["finnhub"] = "no key"
-    if not env.get("FRED_API_KEY"):
+    if not can.get("fred"):
         inactive["fred"] = "no key"
     shown = [r.quote for r in resolved.values()]
     live_sources = sorted({q.source for q in shown})

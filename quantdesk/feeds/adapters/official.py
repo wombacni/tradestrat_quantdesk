@@ -51,6 +51,10 @@ class Official(AdapterBase):
         self._get = getter or http.get
         self._memo: dict[str, str] = {}      # one fetch per URL and run (Treasury CSV per year)
 
+    @property
+    def has_fred(self) -> bool:
+        return bool(self.env.get("FRED_API_KEY"))
+
     def _text(self, url, **kw) -> str:
         key = url + repr(sorted(kw.get("params", {}).items()))
         if key not in self._memo:

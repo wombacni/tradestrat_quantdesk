@@ -45,7 +45,8 @@ def parse_quotes(intra: pd.DataFrame, daily: pd.DataFrame, specs: list[Spec],
         ts = px.index[-1]
         ts = ts.tz_localize("UTC") if ts.tzinfo is None else ts.tz_convert("UTC")
         tzname = YAHOO_TZ.get(s.symbol) or calendar.tz_of(s.mic) or "UTC"
-        sdate = ts.tz_convert(tzname).date()
+        sdate = calendar.fx_session_date(ts) if s.asset_class == "fx" \
+            else ts.tz_convert(tzname).date()
         dcn = dc.copy()
         dcn.index = pd.to_datetime(dcn.index).tz_localize(None) if dcn.index.tz is None \
             else dcn.index.tz_convert(tzname).tz_localize(None)
