@@ -1,0 +1,225 @@
+{
+ "generated_utc": "2026-12-21T21:27:25Z",
+ "rows": [
+  {
+   "source": "twelvedata",
+   "symbol": "SPY",
+   "status": "ok",
+   "latency_s": 0.28,
+   "asof": "2026-12-21T20:59:00Z",
+   "price": 731.55,
+   "note": "volume_scope=partial_venue"
+  },
+  {
+   "source": "twelvedata",
+   "symbol": "QQQ",
+   "status": "ok",
+   "latency_s": 0.22,
+   "asof": "2026-12-21T20:59:00Z",
+   "price": 678.05,
+   "note": "volume_scope=partial_venue"
+  },
+  {
+   "source": "twelvedata",
+   "symbol": "UUP",
+   "status": "ok",
+   "latency_s": 0.22,
+   "asof": "2026-12-21T20:59:00Z",
+   "price": 29.69,
+   "note": "volume_scope=partial_venue"
+  },
+  {
+   "source": "twelvedata",
+   "symbol": "EUR/USD",
+   "status": "ok",
+   "latency_s": 0.24,
+   "asof": "2026-12-21T21:27:00Z",
+   "price": 1.06981,
+   "note": "volume_scope=none"
+  },
+  {
+   "source": "twelvedata",
+   "symbol": "XAU/USD",
+   "status": "ok",
+   "latency_s": 0.24,
+   "asof": "2026-12-21T21:27:00Z",
+   "price": 3619.52491,
+   "note": "volume_scope=none"
+  },
+  {
+   "source": "twelvedata",
+   "symbol": "XAG/USD",
+   "status": "error",
+   "latency_s": 0.14,
+   "asof": "",
+   "price": null,
+   "note": "twelvedata api.twelvedata.com/quote: HTTP 404"
+  },
+  {
+   "source": "twelvedata",
+   "symbol": "GDAXI",
+   "status": "error",
+   "latency_s": 58.81,
+   "asof": "",
+   "price": null,
+   "note": "twelvedata api.twelvedata.com/quote: HTTP 404"
+  },
+  {
+   "source": "twelvedata",
+   "symbol": "FTSE",
+   "status": "error",
+   "latency_s": 0.3,
+   "asof": "",
+   "price": null,
+   "note": "twelvedata api.twelvedata.com/quote: HTTP 404"
+  },
+  {
+   "source": "twelvedata",
+   "symbol": "STOXX50E",
+   "status": "error",
+   "latency_s": 0.2,
+   "asof": "",
+   "price": null,
+   "note": "twelvedata api.twelvedata.com/quote: HTTP 404"
+  },
+  {
+   "source": "twelvedata",
+   "symbol": "N225",
+   "status": "error",
+   "latency_s": 0.2,
+   "asof": "",
+   "price": null,
+   "note": "twelvedata api.twelvedata.com/quote: HTTP 404"
+  },
+  {
+   "source": "twelvedata",
+   "symbol": "multi:SPY,UUP",
+   "status": "ok",
+   "latency_s": 0.69,
+   "asof": "",
+   "price": null,
+   "note": ""
+  },
+  {
+   "source": "yahoo",
+   "symbol": "^GSPC",
+   "status": "ok",
+   "latency_s": 0.9,
+   "asof": "2026-12-21T20:55:00Z",
+   "price": 7348.5400390625,
+   "note": "volume_scope=none"
+  },
+  {
+   "source": "yahoo",
+   "symbol": "^VIX",
+   "status": "ok",
+   "latency_s": 0.18,
+   "asof": "2026-12-21T21:10:00Z",
+   "price": 17.010000228881836,
+   "note": "volume_scope=none"
+  },
+  {
+   "source": "yahoo",
+   "symbol": "GC=F",
+   "status": "ok",
+   "latency_s": 0.23,
+   "asof": "2026-12-21T21:15:00Z",
+   "price": 3636.0,
+   "note": "volume_scope=none"
+  },
+  {
+   "source": "yahoo",
+   "symbol": "DX-Y.NYB",
+   "status": "ok",
+   "latency_s": 0.2,
+   "asof": "2026-12-21T21:15:00Z",
+   "price": 106.19599914550781,
+   "note": "volume_scope=none"
+  },
+  {
+   "source": "yahoo",
+   "symbol": "^TNX",
+   "status": "ok",
+   "latency_s": 0.18,
+   "asof": "2026-12-21T19:55:00Z",
+   "price": 5.009999752044678,
+   "note": "volume_scope=none"
+  },
+  {
+   "source": "treasury",
+   "symbol": "10 Yr",
+   "status": "ok",
+   "latency_s": 0.15,
+   "asof": "2026-12-21",
+   "price": 5.02,
+   "note": ""
+  },
+  {
+   "source": "ecb",
+   "symbol": "EXR USD",
+   "status": "ok",
+   "latency_s": 4.01,
+   "asof": "2026-12-21",
+   "price": 1.0707,
+   "note": ""
+  },
+  {
+   "source": "ecb",
+   "symbol": "EST",
+   "status": "ok",
+   "latency_s": 3.22,
+   "asof": "2026-12-18",
+   "price": 2.447,
+   "note": ""
+  },
+  {
+   "source": "ecb",
+   "symbol": "DFR",
+   "status": "ok",
+   "latency_s": 3.15,
+   "asof": "2026-12-21",
+   "price": 2.5,
+   "note": ""
+  },
+  {
+   "source": "bundesbank",
+   "symbol": "Bund 10Y",
+   "status": "ok",
+   "latency_s": 1.4,
+   "asof": "2026-12-21",
+   "price": 3.28,
+   "note": ""
+  },
+  {
+   "source": "nyfed",
+   "symbol": "EFFR",
+   "status": "ok",
+   "latency_s": 0.29,
+   "asof": "2026-12-18",
+   "price": 4.14,
+   "note": ""
+  },
+  {
+   "source": "cboe",
+   "symbol": "VIX_History.csv",
+   "status": "ok",
+   "latency_s": 0.12,
+   "asof": "2026-12-18",
+   "price": 17.39,
+   "note": ""
+  }
+ ],
+ "td_credits_planned": 12,
+ "twelvedata_api_usage": {
+  "timestamp": "2026-12-21 21:28:27",
+  "current_usage": 7,
+  "plan_limit": 8,
+  "daily_usage": 13,
+  "plan_category": "basic"
+ },
+ "twelvedata_credit_headers": {
+  "Api-Credits-Left": "1",
+  "Api-Credits-Request": "1",
+  "Api-Credits-Used": "7"
+ }
+}
