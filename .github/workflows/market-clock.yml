@@ -1,10 +1,10 @@
 name: Market clock
 
 # Starts the timed runs on time (scripts/market_clock.py). GitHub delays `schedule:` runs by
-# hours, but starts dispatched runs within seconds, so one job waits through the day and
-# dispatches the data refresh, the 15:38 ET paper job and the close run. Several start times,
-# because any one of them may come late: a second clock waits in the queue, and a clock that
-# starts when the day is done ends at once. Before the 6-hour job limit it hands over to a new one.
+# hours, but starts dispatched runs within seconds, so one job waits through the week and
+# dispatches the data refresh, the 15:38 ET paper job and the close run. Before the 6-hour job limit
+# it hands over to a new one, also at night; it stops after Friday's last event. The start times
+# below begin the week and replace a clock that failed; an extra one waits in the queue.
 on:
   schedule:
     - cron: "11 */2 * * 1-5"

@@ -1,7 +1,7 @@
 # Paper book: change pipeline, approval and netting
 
 The forward paper book (`quantdesk/paper.py`, parameters `config/paper.yaml`, files
-`history/paper/`) runs six frozen research results from 2027-01-04 ("generation 2"). This page is
+`history/paper/`) runs six frozen research results from 2026-12-22 ("generation 2"). This page is
 the rulebook: how a change reaches Alpaca, how six books share one account, and how to start over.
 The dashboard side is in `docs/DASHBOARD.md` ("Paper book").
 
@@ -128,7 +128,7 @@ History of a change: `versions.csv` (one line per approval with hash, user, git 
 
 ## One-time owner setup
 
-1. Alpaca: create or **reset** the paper account before 2027-01-04. It must be flat (no positions
+1. Alpaca: the paper account must be flat (no positions
    or open orders) when generation 2 starts: the trade job refuses to start otherwise, because the
    ledger starts from the account's cash and nothing else.
 2. Repository secrets `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` (paper keys only; the code refuses

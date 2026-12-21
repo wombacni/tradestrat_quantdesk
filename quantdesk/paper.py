@@ -1,6 +1,6 @@
 """Forward paper-trading book for frozen research results (config/paper.yaml).
 
-Six books, each run in two layers (generation 2, from 2027-01-04, equal sleeves of 1/6):
+Six books, each run in two layers (generation 2, from 2026-12-22, equal sleeves of 1/6):
 
 - ``mom_rot_ndx100``: Nasdaq-100 momentum rotation (6-1 month return, top 5, equal weight).
 - ``mom_rot_sp500``: S&P 500 momentum rotation (6-1, top 5, inverse volatility).

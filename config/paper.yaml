@@ -11,10 +11,10 @@
 # history/paper/approved.json holds this block's version and hash the book is PENDING: it is
 # recorded in the model book but sends no Alpaca orders. Do not tune anything after the start.
 #
-# Generation 2 starts 2027-01-04 with six equal sleeves (1/6 of the account each). Rows of the 14 Dec
+# Generation 2 starts 2026-12-22 (moved up from 2027-01-04 by the owner before the first order) with six equal sleeves (1/6 of the account each). Rows of the 14 Dec
 # generation (history/paper/model_*.csv, state.json) are kept as they are and not mixed in.
 generation: 2
-start: "2027-01-04"
+start: "2026-12-22"
 
 alpaca:
   paper_base_url: "https://paper-api.alpaca.markets"   # the live API is never used

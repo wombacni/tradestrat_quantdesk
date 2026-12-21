@@ -344,7 +344,7 @@ Top-level fields:
 
 - **Market clock.** GitHub started this repo's scheduled runs 1 to more than 10 hours late (15 to 18
   Dec 2026), while dispatched runs start within seconds. `market-clock.yml` therefore keeps one job up
-  during the day (`scripts/market_clock.py`) that dispatches the refresh at :07 and :37, the paper job
+  from Monday to Friday, nights included (`scripts/market_clock.py`), that dispatches the refresh at :07 and :37, the paper job
   22 minutes before the NYSE close and the close run (`close=true`) 45 minutes after it. The crons above stay
   as a backup; a double start does no harm. Its own start still depends on GitHub's scheduler, so it
   has a start time every two hours and hands over to a new job before the 6-hour limit.

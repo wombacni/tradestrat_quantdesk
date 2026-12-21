@@ -385,7 +385,7 @@ synthetic benchmark, missing columns).
 
 ## Paper book: `paper.json` (schema version 2)
 
-A forward paper-trading book for six frozen research results, generation 2 from 2027-01-04 (the
+A forward paper-trading book for six frozen research results, generation 2 from 2026-12-22 (the
 14 Dec generation is archived), so their development is measured on data no backtest has seen.
 Code `quantdesk/paper.py` (rules in `paper_books.py`, ledger in `paper_ledger.py`), parameters
 `config/paper.yaml`, committed files `history/paper/gen2/`, generated file `site/data/paper.json`
@@ -434,7 +434,7 @@ In `history/paper/` itself: `approved.json` (written after the owner agreed in c
 built from the committed files, benchmarks fetched at build time):
 
 ```json
-{ "version": 2, "generation": 2, "generated": "...", "start": "2027-01-04", "asof": "2027-01-04",
+{ "version": 2, "generation": 2, "generated": "...", "start": "2026-12-22", "asof": "2026-12-22",
   "members_source": "wikipedia", "alpaca_feed": { "intraday": "iex", "history": "sip" },
   "approval": { "approved_books": 6, "books": 6 },
   "account": {
