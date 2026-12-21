@@ -1,0 +1,41 @@
+{
+ "id": "dual_momentum_etf",
+ "name": "Dual momentum, global equity ETFs with a bond switch (lag 1)",
+ "family": "momentum_rotation",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Does not beat its benchmark out of sample after costs. Lag 1: signal on data through t-1, filled at the close of t (frozen parameters; lag 0 on the same days: IR -0.18).",
+ "metric": "information_ratio",
+ "benchmark": "SPY",
+ "benchmarks": [],
+ "point": -0.16771930578175914,
+ "lo": -0.827279307856677,
+ "hi": 0.23125097190811883,
+ "double_cost": -0.18210943357939693,
+ "deflated_sharpe": 0.04717141069651739,
+ "n_trials": 36,
+ "period": [
+  "2008-01-03",
+  "2021-12-31"
+ ],
+ "source": "Local store, Yahoo daily bars (adjusted), point-in-time membership",
+ "run_date": "2026-12-21",
+ "universe": "Global equity, bond and real-asset ETFs",
+ "stage": "research",
+ "lag": 1,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": -0.2966330494993871,
+  "lo": -0.9678902967362909,
+  "hi": 0.35010681654570136,
+  "read_count": 2
+ },
+ "caveats": [
+  "LAG 1: signal on data through the close of t-1, filled at the close of t; frozen parameters of the 14 Dec record, no re-tuning, the walk-forward path is replaced by the frozen parameters on every day",
+  "Holdout read a second time (lag 1 rerun of the same frozen parameters)",
+  "ETF histories differ in length; all ETF results use the ETFs alive on each day",
+  "Parameters chosen on 2007/2002-2021 only; holdout 2022 onward read once"
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "meanrev_etf_opt",
+ "name": "Index ETF reversal, walk-forward optimised (lag 1)",
+ "family": "mean_reversion",
+ "parent": "meanrev_index_etf",
+ "stage": "research",
+ "verdict": "no_edge",
+ "verdict_text": "Sharpe is positive but its 95% interval includes zero. Lag 1 (IBS of the previous day's bar, filled at the close of t; frozen IBS < 0.15 / exit above 0.5); lag 0 on the same days: Sharpe 0.86.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "universe": "SPY, QQQ, IWM, DIA, equal slot 1/4",
+ "point": 0.43676697135818976,
+ "lo": -0.03055021293491527,
+ "hi": 1.0928337140755746,
+ "double_cost": 0.29313844217103074,
+ "deflated_sharpe": 0.5221032950809638,
+ "n_trials": 72,
+ "run_date": "2026-12-21",
+ "lag": 1,
+ "period": [
+  "2011-01-03",
+  "2021-12-31"
+ ],
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.7414543754207898,
+  "lo": -0.08784412177911294,
+  "hi": 1.6035874614502255,
+  "read_count": 2
+ },
+ "source": "Local store, Yahoo daily bars; 1-minute SPY/QQQ for the 15:40 variant",
+ "caveats": [
+  "LAG 1: IBS of the previous day's bar, filled at the close of t; frozen parameters, no re-tuning; the walk-forward path is replaced by the frozen choice on every day",
+  "Holdout read a second time",
+  "The rule's own information (the day's close) is what carries the edge; see intraday_1540.json for the variant that trades the live way",
+  "60 variants plus yesterday's 12 counted as trials",
+  "Walk-forward folds are 1 year, expanding from a 3-year start: the first test year is 2011",
+  "Switching between variants costs 4 bp per unit of gross exchanged",
+  "Costs 2 bp per side (IWM 4 bp)"
+ ]
+}

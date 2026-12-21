@@ -24,6 +24,13 @@ Rules, in the order they act at a decision day t:
 6. Volatility targeting (Barroso & Santa-Clara 2015): the book is scaled by
    ``target / realised volatility`` of the model portfolio over ``vol_window`` days, capped at
    ``vol_cap`` (1.0: no leverage), updated at each rebalance.
+
+Execution lag (``params["lag"]``, default 0). With ``lag=1`` every input of the decision (score,
+membership, volatility, absolute-momentum test, trend state, volatility scale) is the row of the
+trading day before the decision day: the decision is made on data through the close of t-1 and the
+trade is filled at the close of t (the day's order must be in by 15:50 ET, so the day-t close is
+not usable). The schedule is unchanged (the last trading day of the month); the book earns from
+t+1 as before. ``lag=0`` is the same-close contract and is not implementable for these rules.
 """
 
 from __future__ import annotations
@@ -167,23 +174,32 @@ def rotation_weights(close: pd.DataFrame, member: pd.DataFrame, score: pd.DataFr
         cum = (1.0 + rf.reindex(idx).fillna(0.0)).cumprod()
         abs_ok = (close / close.shift(abs_lb) - 1.0).gt(cum / cum.shift(abs_lb) - 1.0,
                                                                 axis=0)
+    lag = int(params.get("lag", 0))
+    if lag < 0:
+        raise ValueError("lag must be >= 0")
     reb = rebalance_dates(idx, params.get("rebalance", "monthly"))
     base = pd.DataFrame(np.nan, index=idx, columns=cols)
     prev: list[str] = []
     for d in reb:
+        # information date: the decision day itself (lag 0) or lag trading days before it
+        k = idx[max(idx.get_loc(d) - lag, 0)]
         w, hold = decision_weights(
-            score.loc[d], member.loc[d], cand_mask, prev, params, cols,
-            vol_row=vol.loc[d] if inv_vol else None,
-            abs_ok_row=abs_ok.loc[d] if abs_ok is not None else None)
+            score.loc[k], member.loc[k], cand_mask, prev, params, cols,
+            vol_row=vol.loc[k] if inv_vol else None,
+            abs_ok_row=abs_ok.loc[k] if abs_ok is not None else None)
         prev = hold
         base.loc[d] = w
     base_ff = base.ffill().fillna(0.0)
 
     on = trend_on(bench, params.get("trend")) if params.get("trend") else pd.Series(True, index=idx)
     on = on.reindex(idx).fillna(False)
+    if lag and params.get("trend"):
+        on = on.shift(lag, fill_value=False)       # the filter state known at the close of t-lag
     if params.get("vol_target"):
         sc = vol_scale(base_ff, rets, float(params["vol_target"]),
                        int(params.get("vol_window", 126)), float(params.get("vol_cap", 1.0)))
+        if lag:
+            sc = sc.shift(lag).fillna(float(params.get("vol_cap", 1.0)))
         sc = sc.where(idx.isin(reb)).ffill().fillna(float(params.get("vol_cap", 1.0)))
     else:
         sc = pd.Series(1.0, index=idx)

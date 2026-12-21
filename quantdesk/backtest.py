@@ -6,6 +6,12 @@ including the close of day ``t``. Those weights are held from the close of ``t``
 to the close of ``t+1``, so they earn day ``t+1``'s return. Costs are charged on
 the change in weights (turnover) at the moment of trading.
 
+Execution lag (``lag``, default 0): ``lag=1`` is the implementable version for any rule whose signal
+needs the day-t close (an order for the close must be in by 15:50 ET, see docs/RESULTS.md). The
+weights computed at the close of ``t`` are then traded at the close of ``t+1`` (the signal used data
+through ``t`` only, the fill is one day later) and earn from ``t+2``. ``lag=1`` is exactly the
+``lag=0`` weights shifted one more trading day.
+
 Weights are fractions of capital: +0.5 = long half the book, -0.5 = short half.
 Unallocated capital earns zero (no cash yield modelled yet - see roadmap).
 """
@@ -32,10 +38,14 @@ class BacktestResult:
 
 
 def run_backtest(prices: pd.DataFrame, target_weights: pd.DataFrame,
-                 cost_bps: float = 5.0) -> BacktestResult:
+                 cost_bps: float = 5.0, lag: int = 0) -> BacktestResult:
+    if lag < 0:
+        raise ValueError("lag must be >= 0")
     prices = prices.sort_index()
     asset_rets = prices.pct_change(fill_method=None).fillna(0.0)
     w = target_weights.reindex(prices.index).reindex(columns=prices.columns).fillna(0.0)
+    if lag:
+        w = w.shift(lag).fillna(0.0)                   # signal at t, fill at the close of t+lag
 
     held = w.shift(1).fillna(0.0)                      # weights decided at t-1 close
     gross = (held * asset_rets).sum(axis=1)

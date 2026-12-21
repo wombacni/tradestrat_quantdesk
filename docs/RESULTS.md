@@ -37,6 +37,7 @@ history/snapshots/<run>/<strategy_id>/
 - `family`: research family, e.g. `momentum_rotation`, `momentum_swing`, `mean_reversion`.
 - `parent`: id of the strategy this one improves on, if any.
 - `holdout`: `{ "period": [start, end], "point": ..., "lo": ..., "hi": ..., "read_count": 1 }`.
+- `lag`: execution lag in trading days (1 = implementable, see the protocol); absent means 0.
 
 ### `returns.csv`
 
@@ -131,6 +132,17 @@ CAGR crosses zero) by linear interpolation, or extrapolation from the last two l
    universe on that date. Today's index members are never used for the past.
 2. Decide on the close of day t, trade no earlier than the close of t (weights strategies) or the
    open of t+1 (event strategies with stop orders). Look-ahead tests for every new module.
+   **Execution lag.** An order for the close must be in by 15:50 ET, so a decision can use data
+   only up to about 15:40 ET on day t. For any rule whose signal needs the day-t close (daily
+   high/low/close, a 6-1 score that includes t, a trailing volatility through t) the implementable
+   headline is **lag 1**: signal on data through the close of t-1, filled at the close of t, earning
+   from t+1 (`run_backtest(..., lag=1)`, `params["lag"] = 1` in `momentum_rotation`, `--lag 1` in the
+   research scripts). Lag 0 may be reported only beside it, labelled "same-close upper bound, not
+   tradable". A rule may instead use an intraday price observed before 15:40 ET (1-minute bars, high
+   and low of the day so far, last price at 15:40, fill at the official close) if the data has it;
+   say so in `meta.json` (`execution`) and give the lag-1 result next to it. Records of the lag-1
+   rerun carry `lag: 1` in `summary.json` and `meta.json`. The VIX closes at 16:15 ET, so VIX(t-1)
+   is the latest usable value.
 3. Development period and untouched holdout: develop on data up to 2021-12-31; the holdout
    2022-01-01 to the last date is read once, after the design is frozen, and reported as such.
 4. Parameters are chosen by walk-forward (expanding window, 1-year test folds, plateau selection

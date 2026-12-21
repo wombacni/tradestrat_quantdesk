@@ -1,0 +1,140 @@
+{
+ "source": "local store: Yahoo daily OHLC (adjusted), ^VIX, FRED DTB3; Alpaca SIP 1-minute SPY/QQQ from 2016 for the 15:50 check",
+ "run_date": "2026-12-21",
+ "git_sha": "3dc3c99",
+ "lag": 1,
+ "command": "python scripts/realism_lag1.py --only meanrev_etf_opt",
+ "universe": [
+  "SPY",
+  "QQQ",
+  "IWM",
+  "DIA"
+ ],
+ "costs_bps_per_side": {
+  "SPY": 2.0,
+  "QQQ": 2.0,
+  "IWM": 4.0,
+  "DIA": 2.0
+ },
+ "cost_levels": [
+  1,
+  2
+ ],
+ "cash": "ret has no interest on idle cash; excess-over-T-bill results below",
+ "frozen_params": {
+  "ibs_entry": 0.15,
+  "exit": "ibs_gt_0.5",
+  "regime": "none"
+ },
+ "execution": "LAG 1: position at the close of t from the IBS of day t-1's bar; the same-close version (lag 0) uses today's high, low and close and cannot be traded; see intraday_1540.json",
+ "returns_csv": "ret = frozen parameters, lag 1, no interest on idle cash; oos/holdout flags copied from the 14 Dec record",
+ "lag_comparison": {
+  "lag0": {
+   "headline": {
+    "n": 2769,
+    "cagr": 0.07173989822451787,
+    "sharpe": 0.8553278361004569,
+    "sharpe_lo": 0.36211338422057615,
+    "sharpe_hi": 1.290538335128882,
+    "max_dd": -0.12300882682242775,
+    "vol": 0.08522470657597613,
+    "ir": -0.5983935509181703,
+    "ir_lo": -1.329549454531075,
+    "ir_hi": -0.0271198906555656,
+    "bench_cagr": 0.15057603135766873,
+    "bench_sharpe": 0.9171030778085767,
+    "bench_max_dd": -0.3371726540123622,
+    "dsr": 0.934976089134677,
+    "sharpe_double_cost": 0.7016179221890887,
+    "turnover_py": 53.193932827735644
+   },
+   "holdout": {
+    "n": 1244,
+    "cagr": 0.0751210276523282,
+    "sharpe": 0.8663690760689443,
+    "sharpe_lo": 0.07068752522772616,
+    "sharpe_hi": 1.660420879522343,
+    "max_dd": -0.10145874405396904,
+    "vol": 0.0880823439184108,
+    "ir": -0.22025470821388393,
+    "ir_lo": -1.0547455356774895,
+    "ir_hi": 0.6132541242114097,
+    "bench_cagr": 0.09738646340220725,
+    "bench_sharpe": 0.6171210229695681,
+    "bench_max_dd": -0.24496364963219497,
+    "dsr": 0.8408537291233447,
+    "sharpe_double_cost": 0.7050773925972067,
+    "turnover_py": 57.53054662379421
+   }
+  },
+  "lag1": {
+   "headline": {
+    "n": 2769,
+    "cagr": 0.03696919357940187,
+    "sharpe": 0.43676697135818976,
+    "sharpe_lo": -0.03055021293491527,
+    "sharpe_hi": 1.0928337140755746,
+    "max_dd": -0.20186552494295273,
+    "vol": 0.09316771997519065,
+    "ir": -0.8352803105100429,
+    "ir_lo": -1.3704544605350353,
+    "ir_hi": -0.4007306472167817,
+    "bench_cagr": 0.15057603135766873,
+    "bench_sharpe": 0.9171030778085767,
+    "bench_max_dd": -0.3371726540123622,
+    "dsr": 0.5221032950809638,
+    "sharpe_double_cost": 0.29313844217103074,
+    "turnover_py": 53.21668472372697
+   },
+   "holdout": {
+    "n": 1244,
+    "cagr": 0.06036797083467804,
+    "sharpe": 0.7414543754207898,
+    "sharpe_lo": -0.08784412177911294,
+    "sharpe_hi": 1.6035874614502255,
+    "max_dd": -0.13140966816838018,
+    "vol": 0.08379062624273043,
+    "ir": -0.30895059972944566,
+    "ir_lo": -1.1822571183712893,
+    "ir_hi": 0.5345039824442228,
+    "bench_cagr": 0.09738646340220725,
+    "bench_sharpe": 0.6171210229695681,
+    "bench_max_dd": -0.24496364963219497,
+    "dsr": 0.7630710952943321,
+    "sharpe_double_cost": 0.5683065161635464,
+    "turnover_py": 57.53054662379421
+   }
+  },
+  "record_14dec_walk_forward": {
+   "headline": {
+    "n": 2769,
+    "cagr": 0.06492493610509609,
+    "sharpe": 0.7951673224301493,
+    "sharpe_lo": 0.31212516525181777,
+    "sharpe_hi": 1.2409192967420921,
+    "max_dd": -0.1262297339944728,
+    "vol": 0.0834627074744138,
+    "ir": -0.6416797583488422,
+    "ir_lo": -1.3649976694111647,
+    "ir_hi": -0.06793688763001365,
+    "bench_cagr": 0.15057603135766873,
+    "bench_sharpe": 0.9171030778085767,
+    "bench_max_dd": -0.3371726540123622,
+    "dsr": 0.9037390117185502
+   },
+   "holdout": {
+    "sharpe": 0.9812082218603897,
+    "lo": 0.18760536438829054,
+    "hi": 1.8100649678064957
+   }
+  }
+ },
+ "known_biases": [
+  "Signal and fill at the same close (IBS uses the close it trades at); the 15:50 check covers SPY and QQQ only.",
+  "Yahoo adjusted daily OHLC; high/low of the less liquid ETFs are less reliable than SPY's.",
+  "Flat cost per side, no market impact; costs are 2 bp per side for liquid ETFs and 4 bp where the median daily dollar volume 2008-2012 was below USD 100m (and IWM, as yesterday).",
+  "ETF universe is the survivors list of config/data.yaml (ETFs that still trade).",
+  "Fresh ETFs are untouched by the rule's design in the cross-section only: the rule was chosen on SPY/QQQ/IWM/DIA over 2008-2026, the same calendar period.",
+  "ret is the net return without interest on idle cash; T-bill interest and the excess return over the T-bill are in meta.json."
+ ]
+}
