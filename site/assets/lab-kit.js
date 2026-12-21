@@ -50,6 +50,7 @@ const FAMILY = {
   opening: "Opening range", "opening range": "Opening range",
   qullamaggie: "Breakout swing", "breakout swing": "Breakout swing",
   "momentum swing": "Momentum", "momentum pullback": "Momentum", "trend pullback": "Momentum", "momentum rotation": "Momentum", momentum: "Momentum",
+  "vix overlay": "VIX", "vix regime": "VIX", "vix spike": "VIX", "vix vrp": "VIX",
 };
 export function famLabel(f) {
   const k = String(f || "").toLowerCase().replace(/_/g, " ").trim();

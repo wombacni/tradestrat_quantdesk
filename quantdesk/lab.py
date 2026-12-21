@@ -20,6 +20,7 @@ import csv
 import json
 import logging
 import math
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -265,6 +266,31 @@ def _row_returns_fields(ts: dict | None) -> dict:
     return out
 
 
+_OVERLAY_ID = re.compile(r"^(?P<parent>.+)__ov_(?P<rule>o[123])$")
+_OVERLAY_RULE = {"o1": "VIX term structure", "o2": "VIX percentile", "o3": "volatility targeting"}
+_OVERLAY_PARENT = {
+    "mom_rot_ndx100": "Nasdaq-100 momentum",
+    "mom_rot_sp500": "S&P 500 momentum",
+    "mom_rot_sectors": "Sector rotation",
+    "dual_momentum_etf": "Dual momentum",
+    "meanrev_etf_opt": "Index ETF reversal",
+    "portfolio_core": "Core book",
+}
+
+
+def variant_fields(sid: str, name: str) -> dict:
+    """``variant_of`` (the strategy an overlay test modifies, else None) and a readable name.
+
+    Overlay records are tests of a change to another strategy; the desk lists them apart so the
+    leaderboard shows strategies."""
+    m = _OVERLAY_ID.match(sid)
+    if not m:
+        return {"variant_of": None, "name": name}
+    parent = m["parent"]
+    label = _OVERLAY_PARENT.get(parent, parent)
+    return {"variant_of": parent, "name": f"{label} with {_OVERLAY_RULE[m['rule']]}"}
+
+
 def build_all(
     snap_dir: Path | str = SNAP_DIR,
     log_path: Path | str = LOG_PATH,
@@ -283,7 +309,7 @@ def build_all(
     rows, sheets, oos_ret = [], {}, {}
     for sid, runs in runs_by_id.items():
         latest = runs[-1]
-        s = latest["summary"]
+        s = {**latest["summary"], **variant_fields(sid, latest["summary"]["name"])}
         hist = _history([r for r in log_rows if r["id"] == sid])
         bid = s["benchmark"] or DEFAULT_BENCHMARK
         bench = bseries.get(bid)

@@ -10,7 +10,7 @@ import {
 
 const shortName = (n) => String(n).split("·").pop().trim();
 const trunc = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
-const ui = { verdict: "all", family: "all", uni: "all", sort: { key: "cred", dir: 1 }, map: "rv" };
+const ui = { variants: false, verdict: "all", family: "all", uni: "all", sort: { key: "cred", dir: 1 }, map: "rv" };
 
 const COLS = [
   { key: "name", label: "Strategy", info: "The strategy, with its family and the universe it trades. Tap a row for its full tearsheet." },
@@ -46,10 +46,11 @@ function dotRangeAxis(s, [min, max]) {
 }
 
 // ------------------------------------------------------------------ headline
-function headlineOf(strats) {
+function headlineOf(strats, nVar) {
   const n = strats.length, pass = strats.filter((s) => s.verdict === "pass").length;
   if (!n) return { h1: "No strategy has been tested on the large data set yet.", lede: "" };
   const h1 = pass === 0 ? `${n} strategies tested on unseen years, none has passed yet.` : `${pass} of ${n} strategies passed on unseen years, after costs.`;
+  const extra = nVar ? ` ${nVar} VIX overlay tests on existing strategies are listed separately.` : "";
   const best = strats.find((s) => s.verdict !== "pass");
   let lede = "";
   if (best) {
@@ -59,7 +60,7 @@ function headlineOf(strats) {
       ? `Closest: ${shortName(best.name)}. ${fails.length} of ${checks.length} checks fall short: ${fails.map((c) => c.text).join("; ")}.`
       : `Closest: ${shortName(best.name)}. ${best.verdict_text || ""}`;
   }
-  return { h1, lede };
+  return { h1, lede: lede + extra };
 }
 
 function factsLine(lab) {
@@ -74,8 +75,10 @@ function factsLine(lab) {
 }
 
 // ------------------------------------------------------------------ leaderboard
+/** Overlay tests (variant_of set) stay out of the list until asked for, or when their family is chosen. */
+const pool = (rows) => (ui.variants ? rows : rows.filter((r) => !r.s.variant_of));
 function visible(rows) {
-  return rows.filter((r) => (ui.verdict === "all" || r.s.verdict === ui.verdict) && (ui.family === "all" || r.fam === ui.family) && (ui.uni === "all" || r.uni === ui.uni));
+  return pool(rows).filter((r) => (ui.verdict === "all" || r.s.verdict === ui.verdict) && (ui.family === "all" || r.fam === ui.family) && (ui.uni === "all" || r.uni === ui.uni));
 }
 function sorted(rows) {
   const { key, dir: d } = ui.sort, f = ACC[key] || ACC.cred;
@@ -110,12 +113,17 @@ function headRow() {
 
 export async function labDesk(view, ctx) {
   const lab = await getJSON("data/lab.json").catch(() => null);
-  const strats = lab?.strategies || [];
-  const rows = strats.map((s, i) => ({ s, i, fam: famLabel(s.family), uni: uniLabel(s.universe) }));
-  const { h1, lede } = headlineOf(strats);
+  const all = lab?.strategies || [];
+  const strats = all.filter((s) => !s.variant_of), nVar = all.length - strats.length;
+  const rows = all.map((s, i) => ({ s, i, fam: famLabel(s.family), uni: uniLabel(s.universe) }));
+  const { h1, lede } = headlineOf(strats, nVar);
   const fams = [...new Set(rows.map((r) => r.fam))].sort();
   const unis = [...new Set(rows.map((r) => r.uni))].sort();
   const counts = Object.fromEntries(VORDER.map((v) => [v, strats.filter((s) => s.verdict === v).length]));
+  const chips = () => {
+    const p = pool(rows);
+    return `<button data-k="all">All ${p.length}</button>${VORDER.map((v) => [v, p.filter((r) => r.s.verdict === v).length]).filter(([, n]) => n).map(([v, n]) => `<button data-k="${v}">${VLABEL[v]} ${n}</button>`).join("")}`;
+  };
   if (ui.family !== "all" && !fams.includes(ui.family)) ui.family = "all";
   if (ui.uni !== "all" && !unis.includes(ui.uni)) ui.uni = "all";
   const axis = axisOf(strats.filter((s) => isNum(s.point)).map((s) => ({ point: s.point, lo: s.lo, hi: s.hi })));
@@ -130,12 +138,13 @@ export async function labDesk(view, ctx) {
     <section class="pane lb" aria-label="Leaderboard">
       <div class="ph"><h2>Leaderboard</h2><span class="r" id="lb-count"></span></div>
       <div class="lb-tools">
-        <div class="chips" id="lb-verdicts" role="group" aria-label="Filter by verdict"><button data-k="all" class="on">All ${strats.length}</button>${VORDER.filter((v) => counts[v]).map((v) => `<button data-k="${v}">${VLABEL[v]} ${counts[v]}</button>`).join("")}</div>
+        <div class="chips" id="lb-verdicts" role="group" aria-label="Filter by verdict"></div>
         <div class="lb-sel">${sel("lb-fam", "Family", "All families", fams, ui.family)}${sel("lb-uni", "Universe", "All universes", unis, ui.uni)}<label class="selw lb-sortsel"><span class="sr">Sort by</span><select id="lb-sort" aria-label="Sort by">${SORTS.map(([k, l]) => `<option value="${k}">Sort: ${l}</option>`).join("")}</select></label></div>
       </div>
       <div class="info lb-info" id="lb-colinfo"></div>
       ${headRow()}
       <div id="lb-rows"></div>
+      ${nVar ? `<div class="more-wrap"><button class="linkb" id="lb-variants" aria-pressed="${ui.variants}"></button></div>` : ""}
       <div class="legendline"><span><i class="lg-dot"></i> result</span><span><i class="lg-line"></i> 95% range</span><span><i class="lg-zero"></i> zero = no edge</span><span>IR = information ratio against the benchmark</span><span class="hint">Tap a column title to sort and see what it means.</span></div>
     </section>
 
@@ -178,9 +187,12 @@ export async function labDesk(view, ctx) {
   // ---- leaderboard
   const body = $("#lb-rows");
   const paint = () => {
+    $("#lb-verdicts").innerHTML = chips();
+    const vb = $("#lb-variants");
+    if (vb) { vb.textContent = ui.variants ? `Hide the ${nVar} VIX overlay tests` : `Show ${nVar} VIX overlay tests`; vb.setAttribute("aria-pressed", ui.variants); }
     const shown = sorted(visible(rows));
     body.innerHTML = shown.length ? shown.map((r) => rowHtml(r, axis)).join("") : `<div class="empty">No strategy matches these filters. <button class="linkb" id="lb-reset">Show all</button></div>`;
-    $("#lb-count").textContent = shown.length === rows.length ? `${rows.length} strategies` : `${shown.length} of ${rows.length}`;
+    $("#lb-count").textContent = shown.length === pool(rows).length ? `${shown.length} ${ui.variants ? "records" : "strategies"}` : `${shown.length} of ${pool(rows).length}`;
     $$("[data-key]", view).forEach((b) => { const on = b.dataset.key === ui.sort.key; b.classList.toggle("on", on); b.querySelector("em").textContent = on ? (ui.sort.dir === 1 ? "↑" : "↓") : ""; });
     $("#lb-sort").value = ACC[ui.sort.key] && SORTS.some(([k]) => k === ui.sort.key) ? ui.sort.key : "cred";
     $$("#lb-verdicts button", view).forEach((b) => b.classList.toggle("on", b.dataset.k === ui.verdict));
@@ -188,7 +200,8 @@ export async function labDesk(view, ctx) {
     drawMap();
   };
   $("#lb-verdicts").addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (b) { ui.verdict = b.dataset.k; paint(); } });
-  $("#lb-fam").onchange = (e) => { ui.family = e.target.value; paint(); };
+  $("#lb-variants")?.addEventListener("click", () => { ui.variants = !ui.variants; if (!ui.variants && !strats.some((s) => famLabel(s.family) === ui.family)) { ui.family = "all"; $("#lb-fam").value = "all"; } paint(); });
+  $("#lb-fam").onchange = (e) => { ui.family = e.target.value; if (ui.family !== "all" && !strats.some((s) => famLabel(s.family) === ui.family)) ui.variants = true; paint(); };
   $("#lb-uni").onchange = (e) => { ui.uni = e.target.value; paint(); };
   $("#lb-sort").onchange = (e) => { ui.sort = { key: e.target.value, dir: FIRST_DIR[e.target.value] ?? -1 }; paint(); };
   const colInfo = $("#lb-colinfo");
@@ -205,7 +218,8 @@ export async function labDesk(view, ctx) {
   const mapEl = $("#map-chart");
   function drawMap() {
     const keep = new Set(visible(rows).map((r) => r.s.id));
-    const pts = (lab.risk_return?.points || []).filter((p) => isNum(p.oos_cagr) || isNum(p.oos_sharpe));
+    const inPool = new Set(pool(rows).map((r) => r.s.id));
+    const pts = (lab.risk_return?.points || []).filter((p) => p.kind === "reference" || inPool.has(p.id)).filter((p) => isNum(p.oos_cagr) || isNum(p.oos_sharpe));
     const rv = ui.map === "rv";
     const ref = lab.risk_return?.reference_period;
     const tip = (p) => `<div class="t-date">${esc(p.name)}</div><div class="t-row"><span>CAGR</span><b class="num">${fPct(p.oos_cagr)}</b></div><div class="t-row"><span>Volatility</span><b class="num">${fPct(p.oos_vol_ann)}</b></div><div class="t-row"><span>Sharpe</span><b class="num">${fNum(p.oos_sharpe)}</b></div><div class="t-row"><span>Max drawdown</span><b class="num">${fPct(p.oos_max_drawdown)}</b></div><div class="t-row"><span>Period</span><b class="num">${p.start ? p.start.slice(0, 4) : ""}–${p.end ? p.end.slice(0, 4) : ""}</b></div>`;
@@ -232,8 +246,8 @@ export async function labDesk(view, ctx) {
   });
   paint();
 
-  corrBlock(lab, rows);
-  pipelineBlock(lab, counts, paint);
+  corrBlock(lab, rows.filter((r) => !r.s.variant_of));
+  pipelineBlock({ stage_counts: Object.fromEntries(STAGES.map((x) => [x, strats.filter((s) => s.stage === x).length])) }, counts, paint);
   logBlock(lab);
 
   const lg = $("#live-growth");
