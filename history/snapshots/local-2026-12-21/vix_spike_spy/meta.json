@@ -1,8 +1,8 @@
 {
  "strategy_id": "vix_spike_spy",
  "family": "vix_spike",
- "run_at": "2026-12-21T17:31:41.074083+00:00",
- "git_sha": "fae943f",
+ "run_at": "2026-12-21T17:32:05.615662+00:00",
+ "git_sha": "9276427",
  "command": "python scripts/research_vix.py s2 final",
  "config": "config/research/vix.yaml",
  "data_source": "local store (Yahoo daily adjusted close): SPY, ^VIX, ^VIX3M, BIL (SHY before 2007-05)",

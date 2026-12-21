@@ -764,6 +764,7 @@ def run_standalone(rule: str, stage: str) -> dict:
                 continue
             x = df[sel]
             bm = bench(x["exposure"], zero)
+            csx = cash.reindex(x.index).fillna(0.0)
             ci = va.sharpe_ci(x["ret"], n_boot=CFG["sharpe_boot"], seed=CFG["seed"])
             diff = vs.paired_sharpe_ci(x["ret"], bm["matched"], nb, blk, seed=CFG["seed"])
             o[tag] = {
@@ -777,6 +778,9 @@ def run_standalone(rule: str, stage: str) -> dict:
                 "turnover_per_year": float(x["turnover"].mean() * 252),
                 "sharpe_2x": sharpe(x["ret_2x"]),
                 "cagr_2x": vs.cagr(x["ret_2x"]),
+                "ex_sharpe": sharpe(x["ret"] - csx),
+                "spy_ex_sharpe": sharpe(bm["spy"] - csx),
+                "matched_ex_sharpe": sharpe(bm["matched"] - csx),
                 "spy_sharpe": sharpe(bm["spy"]),
                 "spy_cagr": vs.cagr(bm["spy"]),
                 "spy_max_dd": vs.max_drawdown(bm["spy"]),
@@ -1062,31 +1066,45 @@ def show(res: dict) -> None:
         for tag in ("dev", "hold"):
             if tag in h["pool"]:
                 p = h["pool"][tag]
-                print(f"POOL {tag}: sharpe {p['sharpe_base']:.2f}->{p['sharpe_over']:.2f} diff {p['sharpe_diff']:+.2f} "
-                      f"[{p['diff_lo']:+.2f},{p['diff_hi']:+.2f}] dd {p['dd_base']:.1%}->{p['dd_over']:.1%} "
-                      f"({p['dd_rel_reduction']:+.0%}) cagr cost {p['cagr_cost'] * 100:+.2f}pp")
+                print(
+                    f"POOL {tag}: sharpe {p['sharpe_base']:.2f}->{p['sharpe_over']:.2f} diff {p['sharpe_diff']:+.2f} "
+                    f"[{p['diff_lo']:+.2f},{p['diff_hi']:+.2f}] dd {p['dd_base']:.1%}->{p['dd_over']:.1%} "
+                    f"({p['dd_rel_reduction']:+.0%}) cagr cost {p['cagr_cost'] * 100:+.2f}pp"
+                )
         for sid, v in h["per"].items():
             for tag in ("dev", "hold"):
                 if tag in v:
                     p = v[tag]
-                    print(f"  {sid:20s} {tag:4s} sharpe {p['sharpe_base']:.2f}->{p['sharpe_over']:.2f} "
-                          f"diff {p['sharpe_diff']:+.2f} [{p['diff_lo']:+.2f},{p['diff_hi']:+.2f}] "
-                          f"dd {p['dd_base']:.1%}->{p['dd_over']:.1%} cagr cost {p['cagr_cost'] * 100:+.2f}pp")
+                    print(
+                        f"  {sid:20s} {tag:4s} sharpe {p['sharpe_base']:.2f}->{p['sharpe_over']:.2f} "
+                        f"diff {p['sharpe_diff']:+.2f} [{p['diff_lo']:+.2f},{p['diff_hi']:+.2f}] "
+                        f"dd {p['dd_base']:.1%}->{p['dd_over']:.1%} cagr cost {p['cagr_cost'] * 100:+.2f}pp"
+                    )
         for k, v in h["stress"].items():
             if "pool" in v:
-                print(f"  stress {k}: pool dd {v['pool']['base']:.1%}->{v['pool']['over']:.1%}"
-                      f" improved={v['pool']['improved']} in_sample={v['in_sample']}")
+                print(
+                    f"  stress {k}: pool dd {v['pool']['base']:.1%}->{v['pool']['over']:.1%}"
+                    f" improved={v['pool']['improved']} in_sample={v['in_sample']}"
+                )
         print("criteria:", {k: v["pass"] for k, v in h["criteria"].items()})
         if "acceptance" in res:
             print("acceptance:", res["acceptance"])
         for name, v in res.get("variants", {}).items():
-            print(f"variant {name}:", {k: c["pass"] for k, c in v["criteria"].items()},
-                  "pool dev dd rel", round(v["pool"]["dev"]["dd_rel_reduction"], 3),
-                  "diff", round(v["pool"]["dev"]["sharpe_diff"], 3))
+            print(
+                f"variant {name}:",
+                {k: c["pass"] for k, c in v["criteria"].items()},
+                "pool dev dd rel",
+                round(v["pool"]["dev"]["dd_rel_reduction"], 3),
+                "diff",
+                round(v["pool"]["dev"]["sharpe_diff"], 3),
+            )
     else:
         for tag in ("dev", "hold"):
             if tag in h:
-                print(tag, {k: (round(v, 3) if isinstance(v, float) else v) for k, v in h[tag].items()})
+                print(
+                    tag,
+                    {k: (round(v, 3) if isinstance(v, float) else v) for k, v in h[tag].items()},
+                )
         for name, v in res.get("variants", {}).items():
             print("variant", name, {t: round(v[t]["sharpe"], 3) for t in v})
         if "verdict" in res:

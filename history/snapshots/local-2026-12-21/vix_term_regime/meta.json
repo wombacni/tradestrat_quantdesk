@@ -1,8 +1,8 @@
 {
  "strategy_id": "vix_term_regime",
  "family": "vix_regime",
- "run_at": "2026-12-21T17:29:52.503869+00:00",
- "git_sha": "d56bf1e",
+ "run_at": "2026-12-21T17:32:21.091118+00:00",
+ "git_sha": "9276427",
  "command": "python scripts/research_vix.py s1 final",
  "config": "config/research/vix.yaml",
  "data_source": "local store (Yahoo daily adjusted close): SPY, ^VIX, ^VIX3M, BIL (SHY before 2007-05)",
