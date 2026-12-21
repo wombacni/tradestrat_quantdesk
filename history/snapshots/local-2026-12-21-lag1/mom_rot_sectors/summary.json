@@ -1,0 +1,41 @@
+{
+ "id": "mom_rot_sectors",
+ "name": "Sector and industry ETF rotation (lag 1)",
+ "family": "momentum_rotation",
+ "verdict": "no_edge",
+ "verdict_text": "Information ratio is positive but its 95% interval includes zero: no demonstrated edge over the benchmark. Lag 1: signal on data through t-1, filled at the close of t (frozen parameters; lag 0 on the same days: IR +0.19).",
+ "metric": "information_ratio",
+ "benchmark": "SPY",
+ "benchmarks": [],
+ "point": 0.13073061104460337,
+ "lo": -0.24515937297413723,
+ "hi": 0.4786978926413283,
+ "double_cost": 0.11355078351391039,
+ "deflated_sharpe": 0.2952704458953852,
+ "n_trials": 34,
+ "period": [
+  "2005-01-03",
+  "2021-12-31"
+ ],
+ "source": "Local store, Yahoo daily bars (adjusted), point-in-time membership",
+ "run_date": "2026-12-21",
+ "universe": "SPDR sector and industry ETFs",
+ "stage": "research",
+ "lag": 1,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.2291723112393149,
+  "lo": -0.6025898989818543,
+  "hi": 1.0106139790351216,
+  "read_count": 2
+ },
+ "caveats": [
+  "LAG 1: signal on data through the close of t-1, filled at the close of t; frozen parameters of the 14 Dec record, no re-tuning, the walk-forward path is replaced by the frozen parameters on every day",
+  "Holdout read a second time (lag 1 rerun of the same frozen parameters)",
+  "ETF histories differ in length; all ETF results use the ETFs alive on each day",
+  "Parameters chosen on 2007/2002-2021 only; holdout 2022 onward read once"
+ ]
+}

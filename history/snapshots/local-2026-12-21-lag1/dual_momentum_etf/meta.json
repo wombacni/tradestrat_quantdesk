@@ -1,0 +1,141 @@
+{
+ "strategy_id": "dual_momentum_etf",
+ "family": "momentum_rotation",
+ "run_date": "2026-12-21",
+ "git_sha": "3dc3c99",
+ "lag": 1,
+ "command": "python scripts/realism_lag1.py --only dual_momentum_etf",
+ "data_source": "local store: Yahoo daily (adjusted close), T-bill DTB3 (FRED)",
+ "universe": "Global equity, bond and real-asset ETFs",
+ "universe_rule": "ETFs with a price on the day; defensive asset AGG",
+ "execution": "LAG 1: the signal uses data through the close of t-1, the trade is filled at the close of t (market-on-close order, in by 15:50 ET), earns from t+1",
+ "costs": "5 bp per unit of turnover (5 bp per side), applied to the real trades (target minus drifted weight); ret_2x at double",
+ "idle_cash": "earns the 3-month T-bill rate (FRED DTB3, rate known at the previous close)",
+ "frozen_params": {
+  "signal": "voladj_12",
+  "top_n": 1,
+  "abs_lookback": 126,
+  "overlay": "none"
+ },
+ "composed_params": {
+  "signal": "voladj_12",
+  "top_n": 1,
+  "risk_set": "gem",
+  "abs_lookback": 126,
+  "weighting": "equal",
+  "rebalance": "monthly",
+  "buffer": 1.0,
+  "overlay": "none"
+ },
+ "returns_csv": "ret = frozen parameters, lag 1, on every day; oos and holdout flags copied from the 14 Dec record (history/snapshots/local-2026-12-14/dual_momentum_etf); headline = oos 1 and holdout 0",
+ "lag_comparison": {
+  "lag0": {
+   "headline": {
+    "n": 3525,
+    "cagr": 0.09063277510534018,
+    "sharpe": 0.6660212257310636,
+    "sharpe_lo": 0.25230523763151413,
+    "sharpe_hi": 1.1949606344183359,
+    "max_dd": -0.3371726540123622,
+    "vol": 0.14649125579586628,
+    "ir": -0.17854726063493806,
+    "ir_lo": -0.7759303699698294,
+    "ir_hi": 0.22070476254662044,
+    "bench_cagr": 0.11044275855037,
+    "bench_sharpe": 0.6142492370390544,
+    "bench_max_dd": -0.5185048916321549,
+    "dsr": 0.04333629109387054,
+    "ir_double_cost": -0.19120688034546465,
+    "ir_ew": 0.15165867158816265,
+    "turnover_py": 4.003404255319149
+   },
+   "holdout": {
+    "n": 1241,
+    "cagr": 0.059953141645406216,
+    "sharpe": 0.5081755328351321,
+    "sharpe_lo": -0.31575242719338203,
+    "sharpe_hi": 1.4144006456980687,
+    "max_dd": -0.256159142510169,
+    "vol": 0.1316605288326926,
+    "ir": -0.32359866237490004,
+    "ir_lo": -1.0074448168232895,
+    "ir_hi": 0.3251984399933541,
+    "bench_cagr": 0.09763302213204184,
+    "bench_sharpe": 0.6178670172684492,
+    "bench_max_dd": -0.24496364963219497,
+    "dsr": 0.08821750348606472,
+    "ir_double_cost": -0.34711038866902255,
+    "ir_ew": 0.1284672429071215,
+    "turnover_py": 6.091861402095084
+   }
+  },
+  "lag1": {
+   "headline": {
+    "n": 3525,
+    "cagr": 0.09262956290852031,
+    "sharpe": 0.6656866898465925,
+    "sharpe_lo": 0.24171969584179817,
+    "sharpe_hi": 1.1840115995770113,
+    "max_dd": -0.33717265401236185,
+    "vol": 0.15012327086336671,
+    "ir": -0.16771930578175914,
+    "ir_lo": -0.827279307856677,
+    "ir_hi": 0.23125097190811883,
+    "bench_cagr": 0.11044275855037,
+    "bench_sharpe": 0.6142492370390544,
+    "bench_max_dd": -0.5185048916321549,
+    "dsr": 0.04717141069651739,
+    "ir_double_cost": -0.18210943357939693,
+    "ir_ew": 0.17264524301315326,
+    "turnover_py": 4.4323404255319145
+   },
+   "holdout": {
+    "n": 1241,
+    "cagr": 0.06389478161937667,
+    "sharpe": 0.531091089551356,
+    "sharpe_lo": -0.2826098322975558,
+    "sharpe_hi": 1.4177130900782726,
+    "max_dd": -0.256159142510169,
+    "vol": 0.13341184825404073,
+    "ir": -0.2966330494993871,
+    "ir_lo": -0.9678902967362909,
+    "ir_hi": 0.35010681654570136,
+    "bench_cagr": 0.09763302213204184,
+    "bench_sharpe": 0.6178670172684492,
+    "bench_max_dd": -0.24496364963219497,
+    "dsr": 0.09834523084320901,
+    "ir_double_cost": -0.31886648657747,
+    "ir_ew": 0.16746862883104677,
+    "turnover_py": 5.685737308622079
+   }
+  },
+  "record_14dec_walk_forward": {
+   "headline": {
+    "n": 3525,
+    "cagr": 0.08299881994523606,
+    "sharpe": 0.6138930550926874,
+    "sharpe_lo": 0.20346744169271858,
+    "sharpe_hi": 1.1343419351167523,
+    "max_dd": -0.3371726498577805,
+    "vol": 0.14779945589949772,
+    "ir": -0.22249605695583977,
+    "ir_lo": -0.8178040920784563,
+    "ir_hi": 0.1722777467992479,
+    "bench_cagr": 0.11044275855037,
+    "bench_sharpe": 0.6142492370390544,
+    "bench_max_dd": -0.5185048916321549,
+    "dsr": 0.030321754723138566
+   },
+   "holdout": {
+    "sharpe": 0.5081755328351321,
+    "cagr": 0.059953141645406216,
+    "max_dd": -0.256159142510169,
+    "ir": -0.32359866237490004
+   }
+  }
+ },
+ "known_biases": [
+  "ETF histories differ in length; all ETF results use the ETFs alive on each day",
+  "Parameters chosen on 2007/2002-2021 only; holdout 2022 onward read once"
+ ]
+}

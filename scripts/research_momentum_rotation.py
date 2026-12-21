@@ -742,8 +742,14 @@ def final_stage(
         "evaluation_start": spec["start"],
         "development_end": cfg["dev_end"],
         "holdout_start": cfg["holdout_start"],
-        "execution": "weights decided at the close of t earn t+1 (backtest contract); trades at "
-        "the close of the decision day",
+        "execution": (
+            "weights decided at the close of t earn t+1 (backtest contract); trades at "
+            "the close of the decision day"
+            if not cfg["base_params"].get("lag")
+            else f"LAG {cfg['base_params']['lag']}: signal on data through the close of "
+            f"t-{cfg['base_params']['lag']}, filled at the close of t, earns from t+1"
+        ),
+        "lag": int(cfg["base_params"].get("lag", 0)),
         "costs": f"{cfg['cost_bps']} bp per unit of turnover (5 bp per side), applied to the real "
         "trades (target minus drifted weight); ret_2x at double",
         "idle_cash": "earns the 3-month T-bill rate (FRED DTB3, rate known at the previous close)",
@@ -929,8 +935,16 @@ def main(argv=None) -> int:
     ap.add_argument("--only", default=None, help="comma list of strategy ids")
     ap.add_argument("--config", default=str(CONFIG))
     ap.add_argument("--out", default=str(ROOT / "history" / "snapshots"))
+    ap.add_argument("--lag", type=int, default=0,
+                    help="execution lag in trading days (1 = signal on data through t-1, filled "
+                    "at the close of t; the implementable version, docs/RESULTS.md)")
+    ap.add_argument("--run", default=None, help="run folder name (default: from the config)")
     args = ap.parse_args(argv)
     cfg = yaml.safe_load(Path(args.config).read_text())
+    if args.lag:
+        cfg["base_params"]["lag"] = args.lag
+    if args.run:
+        cfg["run"] = args.run
     ids = args.only.split(",") if args.only else list(cfg["strategies"])
     allres = {}
     for sid in ids:

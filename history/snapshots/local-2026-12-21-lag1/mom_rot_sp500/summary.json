@@ -1,0 +1,45 @@
+{
+ "id": "mom_rot_sp500",
+ "name": "Momentum rotation, S&P 500 members as of each date (lag 1)",
+ "family": "momentum_rotation",
+ "verdict": "no_edge",
+ "verdict_text": "Information ratio is positive but its 95% interval includes zero: no demonstrated edge over the benchmark. Lag 1: signal on data through t-1, filled at the close of t (frozen parameters; lag 0 on the same days: IR +0.21).",
+ "metric": "information_ratio",
+ "benchmark": "SPY",
+ "benchmarks": [
+  "QQQ",
+  "ew:sp500"
+ ],
+ "point": 0.3310858520394579,
+ "lo": -0.049771727270379734,
+ "hi": 0.7167741205947089,
+ "double_cost": 0.2973182348530245,
+ "deflated_sharpe": 0.4575967595459784,
+ "n_trials": 38,
+ "period": [
+  "2005-01-03",
+  "2021-12-31"
+ ],
+ "source": "Local store, Yahoo daily bars (adjusted), point-in-time membership",
+ "run_date": "2026-12-21",
+ "universe": "S&P 500 members as of each date",
+ "stage": "research",
+ "lag": 1,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.5252472271951228,
+  "lo": -0.27492855461658683,
+  "hi": 1.314411286199782,
+  "read_count": 2
+ },
+ "caveats": [
+  "LAG 1: signal on data through the close of t-1, filled at the close of t; frozen parameters of the 14 Dec record, no re-tuning, the walk-forward path is replaced by the frozen parameters on every day",
+  "Holdout read a second time (lag 1 rerun of the same frozen parameters)",
+  "No delisted stocks in the store: members without prices are missing from the universe and from the equal-weight benchmark alike",
+  "Share of S&P 500 members with prices: 47% in 2000, 62% in 2008, 92% in 2021; 2010 onward is the cleaner window",
+  "Parameters chosen on 2007/2002-2021 only; holdout 2022 onward read once"
+ ]
+}

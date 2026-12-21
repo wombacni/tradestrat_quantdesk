@@ -1,6 +1,6 @@
 # Work plan: 21 Dec 2026 (owner away; work runs autonomously)
 
-last_update: 2026-12-21T18:35+01:00 by main session
+last_update: 2026-12-21T19:58+01:00 by main session (T3, T4b running)
 status: in progress
 
 The owner asked, on 21 Dec 2026 at 18:13 CET, for the following, to be pushed and merged without asking:
@@ -9,6 +9,14 @@ The owner asked, on 21 Dec 2026 at 18:13 CET, for the following, to be pushed an
 3. Make the changes live: PR #12 merged at 18:30 CET, Pages deploy started.
 4. Overhaul the data layer: multi-source aggregation (Twelve Data, Yahoo, optional Finnhub), cross-checks, deviation tracking, API-limit budgeting, hourly market refresh. The Twelve Data key goes into the GitHub secret `TWELVEDATA_API_KEY`, which the OWNER sets: never write a key into the repo, a file, a log or a URL.
 5. Work in parallel on cheaper models (Sonnet/Haiku), with Opus for design and review. Merge after review and green CI.
+
+## Data layer decisions (owner, 21 Dec 18:50)
+- Twelve Data is primary wherever it is at least as good; Yahoo only fills coverage gaps or cross-checks.
+- The browser never calls a data API. Scheduled Actions runs fetch server-side into static JSON, so page views cost no credits.
+- A small quote/history cache is committed to the repo (allowed by the owner) with per-asset-class TTLs. Runs refetch only stale items of open markets, within the credit budget with 20% headroom. Every value carries an "as of".
+- The key is NOT stored in the repo (it would be public; the owner was told). It lives only in the GitHub secret `TWELVEDATA_API_KEY`, which the owner CREATED on 21 Dec at 18:26 CET (confirmed by name). The build degrades without it, and the footer says which source is live. A workflow_dispatch smoke test confirms real free-plan coverage before the schedule relies on it.
+
+Owner decision pending: Twelve Data Basic is licensed for internal non-display use; the site is public. The `display` switch stays ON (owner wants TD shown); raise it in the final summary.
 
 ## Realism rule (applies to every new or rerun test)
 An order for the close of day t must be submitted by 15:50 ET (Alpaca market-on-close cutoff), so a decision can
@@ -21,11 +29,12 @@ Exception: rules that use an intraday price observed before 15:40 (1-minute bars
 ## Tasks
 | # | Task | Model | Branch / location | Status |
 |---|---|---|---|---|
-| T1 | Realism: lag option in the engine and research scripts, RESULTS.md protocol, lag-1 rerun of the paper-book records, report | Sonnet | worktree branch, PR | started |
-| T2 | Sector-relative research per plan, lag-1 headline | Sonnet | worktree branch, PR | started |
+| T1 | Realism: lag option in the engine and research scripts, RESULTS.md protocol, lag-1 rerun of the paper-book records, report | Sonnet | PR #13 | DONE, merged 19:25 |
+| T2 | Sector-relative research per plan, lag-1 headline | Sonnet | PR #14 | DONE, merged: null result, all 5 fail |
 | T3 | VIX research per plan, lag-1 headline | Sonnet | worktree branch, PR | started |
-| T4a | Data layer design + API-limit research -> `docs/DATA_LAYER.md` | Opus | worktree branch | started |
-| T4b | Data layer build per T4a, hourly market refresh | Sonnet | worktree branch, PR | waits for T4a |
+| T4a | Data layer design + API-limit research -> `docs/DATA_LAYER.md` | Opus | main | DONE 19:40 |
+| T4b | Data layer build per T4a (WP0 smoke test first; 30-min cadence; cache on branch market-cache) | Sonnet | worktree branch, PR | started 19:42 |
+| T6 | Paper model book: replay the ETF reversal from the 15:38 inputs (or label it a lag-0 upper bound); compare the IEX and SIP high/low (see docs/research/realism-lag1.md) | Sonnet | | pending, after T4b |
 | T5 | Opus review of each, feedback, merge PRs after green CI, update this file | main session | | ongoing |
 
 ## How to resume (for a fresh session)
