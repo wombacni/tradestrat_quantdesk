@@ -3,6 +3,10 @@
 - Read `docs/PLAN.md` first; strategy logic is explained in `docs/STRATEGIES.md`.
 - Backtest contract: strategies return target weights at the close of day t; the engine applies them
   to t+1 returns. Never use data after t inside `run()`. Add a look-ahead test for new strategies.
+  Orders for the close must be in by 15:50 ET, so a rule whose signal needs the day-t close is only
+  implementable with `lag=1` (signal on data through t-1, filled at the close of t): lag 1 is the
+  headline, lag 0 only a labelled upper bound; an intraday price seen before 15:40 ET may replace
+  the close if the data has it (state it). See `docs/RESULTS.md`, "Execution lag".
 - Parameters belong in `config/strategies.yaml`, not in code. Research-only parameters and grids live in
   `config/research/<family>.yaml`.
 - Research results follow the file contract and protocol in `docs/RESULTS.md`.
