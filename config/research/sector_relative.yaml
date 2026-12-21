@@ -1,0 +1,69 @@
+# Sector-relative research (docs/research/sector-relative-plan.md, amended 21 Dec: lag 1 headline).
+# Read by scripts/research_sector_relative.py; code in quantdesk/strategies/sector_relative.py.
+# Frozen at the end of step 1 of the plan, before any return of a new rule was looked at.
+
+run: local-2026-12-21
+dev_end: "2021-12-31"            # development period ends here; the holdout starts the next day
+holdout_start: "2022-01-01"
+series_start: "2001-01-01"       # earliest day reported (2001-2009 flagged: survivorship)
+matrix_start: "2010-01-01"       # walk-forward matrix; first test fold 2013-01-01 (3 training years)
+seed: 0
+lag: 1                           # headline: signals to the close of t-1, filled at the close of t
+cost_bps: 5                      # per side; also run at 2x
+borrow_bps_year: 50              # on shorts; stress at 150
+borrow_stress_bps_year: 150
+programme_trials: 30             # deflated Sharpe is also computed with this count
+
+validation:                      # quantdesk/validation.py settings for the walk-forward
+  train_years: 3.0
+  test_years: 1.0
+  expanding: true
+  embargo_days: 5
+  selection: plateau
+  plateau_stat: mean
+  switch_cost_bps: 10.0
+  bootstrap_resamples: 2000
+
+common:
+  min_history: 252
+  min_sector: 15                 # a sector-date needs this many eligible names
+  gap_screen: true
+  gap_sigma: 3.0
+  gap_lookback: 5
+
+# Pass criteria (plan section 5.5), all of them.
+criteria:
+  sharpe_5bp_min: 0.5
+  sharpe_10bp_gt: 0.0
+  boot_lo_gt: 0.0
+  dsr30_min: 0.95
+  sharpe_ex2020_min: 0.3
+  baseline_diff_lo_gt: 0.0
+  since_2010_vs_full_max_drop: 0.30
+  alpha_t_min: 2.0               # B1, B2 only, on mom_rot_sp500
+
+candidates:
+  b2:
+    name: Sector-relative residual momentum, S&P 500
+    grid: {theta: [0.75, 1.0, 1.5], theta_exit: [0.0, 0.5]}
+    fixed: {lookback: 252, skip: 21, cap: 0.05}
+  b1:
+    name: Sector-relative 52-week-high leaders, S&P 500
+    grid: {q: [0.20, 0.33], hedge: [false, true]}
+    fixed: {near_enter: 0.90, near_keep: 0.80, beta_window: 60}
+  a1:
+    name: Monthly sector-relative reversal, S&P 500
+    grid: {L: [10, 21], q: [0.10, 0.20]}
+    fixed: {gross: 1.0, min_side: 3}
+  a2:
+    name: Event-triggered sector-relative reversal, ETF-hedged
+    grid: {theta: [1.5, 2.0, 2.5], H: [5, 10]}
+    fixed: {exit_z: -0.25, pos_size: 0.01, max_pos: 40, crash_sigma: 2.0, z_days: 10, sd_days: 60}
+  a3:
+    name: Conditioned sector-relative reversal, S&P 500
+    grid: {cond: [C1, C2, C3]}
+    fixed: {L: 21, q: 0.20, gross: 1.0, min_side: 3}
+
+baselines:
+  a: {name: Plain 21-day reversal, L: 21, q: 0.20}
+  b: {name: Plain 12-1 momentum top quintile, lookback: 252, skip: 21}

@@ -1,0 +1,84 @@
+{
+ "id": "portfolio_core__ov_o2",
+ "name": "portfolio_core with VIX overlay O2 (VIX percentile)",
+ "family": "vix_overlay",
+ "parent": "portfolio_core",
+ "stage": "research",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Overlay VIX percentile (W=756, q=80) on portfolio_core against the unchanged strategy on the same days (lag 1): Sharpe 0.97 to 0.85 (diff -0.12, 95% CI -0.26 to +0.03), max drawdown -20.1% to -20.4%, CAGR cost +3.6 pp. Rule acceptance not passed (see docs/research/vix-results.md); not proposed.",
+ "metric": "sharpe",
+ "benchmark": null,
+ "point": 0.8501166580269269,
+ "lo": 0.33536534223297165,
+ "hi": 1.3995894920418563,
+ "double_cost": 0.825524154425965,
+ "deflated_sharpe": 0.9946312674687947,
+ "n_trials": 106,
+ "period": [
+  "2010-09-01",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-21",
+ "universe": "overlay on the stored daily returns of portfolio_core",
+ "source": "Local store (SPY, VIX, VIX3M, BIL/SHY) and the base record returns",
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.8247602918338928,
+  "lo": -0.03472790867963416,
+  "hi": 1.6729358946074844,
+  "read_count": 1
+ },
+ "vs_base": {
+  "dev": {
+   "n": 2887,
+   "start": "2010-09-01",
+   "end": "2021-12-31",
+   "sharpe_base": 0.9701592173029052,
+   "sharpe_over": 0.8501166580269269,
+   "sharpe_diff": -0.12004255927597829,
+   "diff_lo": -0.2586383856548195,
+   "diff_hi": 0.025940349523653112,
+   "dd_base": -0.20096972335963237,
+   "dd_over": -0.20388179172647725,
+   "dd_rel_reduction": -0.01449008496485699,
+   "dd_improved": false,
+   "cagr_base": 0.1306841921500692,
+   "cagr_over": 0.09443238481229677,
+   "cagr_cost": 0.036251807337772446,
+   "avg_exposure": 0.9089019743678559
+  },
+  "holdout": {
+   "n": 1278,
+   "start": "2022-01-03",
+   "end": "2026-12-11",
+   "sharpe_base": 1.0727375563890416,
+   "sharpe_over": 0.8247602918338928,
+   "sharpe_diff": -0.2479772645551488,
+   "diff_lo": -0.4301105093014915,
+   "diff_hi": -0.07992168408767612,
+   "dd_base": -0.1486681535288078,
+   "dd_over": -0.1443666362279874,
+   "dd_rel_reduction": 0.02893368350059507,
+   "dd_improved": true,
+   "cagr_base": 0.1512981972556784,
+   "cagr_over": 0.09984951109464935,
+   "cagr_cost": 0.051448686161029045,
+   "avg_exposure": null
+  },
+  "rule_pass": false,
+  "proposed": false,
+  "frozen_params": {
+   "W": 756,
+   "q": 80
+  }
+ },
+ "caveats": [
+  "Overlay applied to stored daily returns: m * ret + (1 - m) * BIL, exact for long-only fully invested books up to costs",
+  "Lag 1: weight at the close of t uses SPY, VIX and VIX3M through t-1",
+  "Parameters from the pooled five momentum/book targets, one set for all six",
+  "Not applied to the strategy: recommendation only"
+ ]
+}

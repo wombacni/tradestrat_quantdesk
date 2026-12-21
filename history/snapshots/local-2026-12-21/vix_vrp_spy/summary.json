@@ -1,0 +1,46 @@
+{
+ "id": "vix_vrp_spy",
+ "name": "S&P 500 / cash by variance risk premium (S3)",
+ "family": "vix_vrp",
+ "stage": "research",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Walk-forward 2006-2021 (lag 1): Sharpe 0.55 (95% CI 0.16 to 1.03) against 0.62 for SPY and 0.65 for a matched-exposure SPY/cash blend (64% in SPY on average); paired difference to the blend -0.10 (CI -0.39 to +0.19); deflated Sharpe 0.91 over 106 pooled trials; holdout Sharpe 0.66.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "point": 0.5471900667978742,
+ "lo": 0.1630724217634022,
+ "hi": 1.0304038570614633,
+ "double_cost": 0.5309098996337043,
+ "deflated_sharpe": 0.9127617357527629,
+ "n_trials": 106,
+ "period": [
+  "2006-01-03",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-21",
+ "universe": "SPY and cash (BIL), long only, no leverage",
+ "source": "Local store (SPY, VIX, VIX3M, BIL/SHY), lag 1",
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.662651048455808,
+  "lo": -0.029343196281958608,
+  "hi": 1.4448729953776036,
+  "read_count": 1
+ },
+ "matched_exposure": {
+  "avg_exposure": 0.6439920556107249,
+  "sharpe": 0.6495306288915063,
+  "diff": -0.10234056209363207,
+  "diff_lo": -0.3919734820329777,
+  "diff_hi": 0.19241257860153593
+ },
+ "caveats": [
+  "Weight at the close of t uses SPY, VIX and VIX3M through t-1 (lag 1); same-close results are an upper bound only",
+  "SPY and cash only; no VIX products, no futures basis",
+  "Few independent volatility episodes: confidence intervals are wide",
+  "Walk-forward from 2006, holdout from 2022 read once with the frozen choice"
+ ]
+}

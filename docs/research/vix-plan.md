@@ -1,3 +1,5 @@
+Amendment 21 Dec: lag 1 for all inputs, decided before any result. (Weight decided at the close of t uses SPY, VIX and VIX3M through t-1, is entered at the close of t and earns from t+1; lag 0 only as a labelled upper bound; docs/WORKPLAN.md realism rule.)
+
 # VIX research plan (pre-registration)
 
 Status: **plan only, nothing run.** No backtest, return or performance number for any rule below has been

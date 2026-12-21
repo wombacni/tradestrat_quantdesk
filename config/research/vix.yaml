@@ -1,0 +1,79 @@
+# VIX research (docs/research/vix-plan.md, amended 21 Dec: lag 1 for all inputs).
+# Read by scripts/research_vix.py; signals in quantdesk/vix_signals.py. Rules, grids and criteria are the
+# pre-registered ones; nothing here was tuned on a result.
+
+run: local-2026-12-21            # snapshot folder history/snapshots/<run>/<id>/
+dev_end: "2021-12-31"            # development ends here; holdout from the next day, read once per rule
+holdout_start: "2022-01-01"
+lag: 1                           # headline; 0 = labelled upper bound, 2 = criterion 6
+base_run: local-2026-12-14       # base returns files of the six targets (parameter: --base-run)
+embargo_days: 5
+seed: 0
+n_boot: 5000                     # paired block bootstrap draws (overlays)
+boot_block: 21                   # mean block length, days
+sharpe_boot: 2000                # Sharpe CI of standalone paths (validation.sharpe_ci)
+
+costs:
+  overlay_bps_per_side: 5        # on |change in m|; 2x = 10
+  spy_bps_per_side: 5            # standalone: SPY side
+  cash_bps_per_side: 1           # standalone: BIL side
+
+pooled_trials:                   # trials entered into one deflated-Sharpe pool (plan section 3)
+  overlays: 90
+  standalone: 16
+
+targets: [mom_rot_ndx100, mom_rot_sp500, mom_rot_sectors, dual_momentum_etf, meanrev_etf_opt, portfolio_core]
+pool: [mom_rot_ndx100, mom_rot_sp500, mom_rot_sectors, dual_momentum_etf, portfolio_core]   # meanrev_etf_opt excluded from the choice
+
+overlays:
+  o1:
+    name: term structure (VIX/VIX3M)
+    first_test_year: 2010        # VIX3M starts 2006-07
+    hysteresis: 0.03
+    grid: {th: [0.95, 1.00, 1.05], s: [0.0, 0.5]}
+  o2:
+    name: VIX percentile
+    first_test_year: 2010
+    level: 0.5
+    grid: {W: [252, 756], q: [80, 90, 95]}
+  o3:
+    name: volatility targeting
+    first_test_year: 2010
+    min_obs: 252                 # expanding median of sigma_hat needs this many values
+    grid: {L: [21, 42, 63]}
+
+standalone:
+  s1:
+    id: vix_term_regime
+    family: vix_regime
+    name: "S&P 500 / cash by VIX term structure (S1)"
+    first_test_year: 2010
+    grid: {th: [0.95, 1.00, 1.05]}
+  s2:
+    id: vix_spike_spy
+    family: vix_spike
+    name: "S&P 500 spike buyer after VIX percentile spikes (S2)"
+    first_test_year: 2005
+    grid: {W: [504], q: [90, 95, 97.5], H: [5, 10, 21]}
+  s3:
+    id: vix_vrp_spy
+    family: vix_vrp
+    name: "S&P 500 / cash by variance risk premium (S3)"
+    first_test_year: 2006
+    min_hist: 756
+    grid: {RW: [21, 63], c: [0.33, 0.5]}
+
+# acceptance criteria for overlays (plan section 2)
+acceptance:
+  dd_reduction_rel: 0.20         # C1: max drawdown reduced by at least 20% relative
+  sharpe_diff_ci_lo: -0.15       # C1: paired CI lower bound of the Sharpe difference
+  cagr_cost_pp: 0.015            # C2: CAGR cost at most 1.5 pp
+  min_strategies: 4              # C2: of 6
+  stress_min: 3                  # C3: of 4 windows (and both of the two left after dropping 2008 and 2020)
+  holdout_sharpe_diff: -0.10     # C4
+
+stress_windows:
+  "2008-09_2009-03": ["2008-09-01", "2009-03-31"]
+  "2018-02": ["2018-02-01", "2018-02-28"]
+  "2020-02_2020-04": ["2020-02-01", "2020-04-30"]
+  "2022": ["2022-01-01", "2022-12-31"]

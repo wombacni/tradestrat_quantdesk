@@ -1,0 +1,46 @@
+{
+ "id": "vix_spike_spy",
+ "name": "S&P 500 spike buyer after VIX percentile spikes (S2)",
+ "family": "vix_spike",
+ "stage": "research",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Walk-forward 2005-2021 (lag 1): Sharpe 0.13 (95% CI -0.16 to 0.66) against 0.62 for SPY and 0.98 for a matched-exposure SPY/cash blend (11% in SPY on average); paired difference to the blend -0.85 (CI -1.22 to -0.49); deflated Sharpe 0.63 over 106 pooled trials; holdout Sharpe 1.18.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "point": 0.12999542161592115,
+ "lo": -0.16315938922373063,
+ "hi": 0.658713824195288,
+ "double_cost": 0.11582357374736978,
+ "deflated_sharpe": 0.6316585295815046,
+ "n_trials": 106,
+ "period": [
+  "2005-01-03",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-21",
+ "universe": "SPY and cash (BIL), long only, no leverage",
+ "source": "Local store (SPY, VIX, VIX3M, BIL/SHY), lag 1",
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 1.18411371522973,
+  "lo": 0.7063827594801185,
+  "hi": 2.1502636893836398,
+  "read_count": 1
+ },
+ "matched_exposure": {
+  "avg_exposure": 0.1147196261682243,
+  "sharpe": 0.9773297721175696,
+  "diff": -0.8473343505016484,
+  "diff_lo": -1.2202097004459194,
+  "diff_hi": -0.4860506233284023
+ },
+ "caveats": [
+  "Weight at the close of t uses SPY, VIX and VIX3M through t-1 (lag 1); same-close results are an upper bound only",
+  "SPY and cash only; no VIX products, no futures basis",
+  "Few independent volatility episodes: confidence intervals are wide",
+  "Walk-forward from 2005, holdout from 2022 read once with the frozen choice"
+ ]
+}
