@@ -32,7 +32,8 @@ def is_stale(q: Quote, now, ttl_min: float, mic: str | None = None, grace_min: f
             return True
         age = (now - _utc(q.ts_utc)).total_seconds() / 60
         return age > ttl_min + q.delay_min + grace_min
-    return pd.Timestamp(q.session_date or "1970-01-01") < pd.Timestamp(calendar.last_session(mic, now))
+    last = pd.Timestamp(calendar.last_session(mic, now))
+    return pd.Timestamp(q.session_date or "1970-01-01") < last
 
 
 def sane(q: Quote) -> bool:
