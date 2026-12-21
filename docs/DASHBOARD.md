@@ -401,6 +401,13 @@ Code `quantdesk/paper.py` (rules in `paper_books.py`, ledger in `paper_ledger.py
   `version` and config hash are not in `history/paper/approved.json` has the status **awaiting
   approval**: shadow only, no orders.
 
+**Reversal signal timing.** Market-on-close orders must be in by 15:50 ET, so the reversal cannot
+decide on the official close. Its model book (and the core book's reversal leg) decides on the
+15:38 ET inputs the trade job records and fills at the official close. A day without them is not
+decided: the holding stays (`signal_src` = `none`), never replaced by the daily bar. `paper.json`
+carries `signal_source: {time, feed, days_without}` for these two books (null for the others) and
+their detail pages say so.
+
 Books (`id`, `version`, `type`): `mom_rot_ndx100`, `mom_rot_sp500`, `mom_rot_sectors`,
 `dual_momentum_etf`, `meanrev_etf_opt`, `portfolio_core` (sub-sleeves of the first, second and fifth);
 each starts with 1/6 of the account.
@@ -409,11 +416,13 @@ each starts with 1/6 of the account.
 
 | File | Columns / content |
 |---|---|
-| `model_<id>.csv` | `date, ret, nav, gross_ret, cost, turnover, exposure, n_pos, holdings, sub, generation, version`. `holdings` are the weights after that close's decision (`SYM:0.2000|...`, share of the sleeve); `sub` is the core book's share per component |
+| `model_<id>.csv` | `date, ret, nav, gross_ret, cost, turnover, exposure, n_pos, holdings, sub, generation, version, signal_src`. `signal_src` is `snapshot` or `none` (reversal and core) or `daily` (rule on daily bars). `holdings` are the weights after that close's decision (`SYM:0.2000|...`, share of the sleeve); `sub` is the core book's share per component |
 | `alpaca_<id>.csv` | `date, sleeve_equity, ret, nav, pnl, exposure, n_pos, account_equity, holdings (SYM:qty), generation, version`; equity from the ledger at the official close |
 | `alpaca_fills.csv` | the NET orders' fills: `date, sleeve (net), symbol, side, qty, fill_price, fill_time (ET), ref_close, slippage_bp` |
 | `allocations.csv` | every booking of a book: `date, unit, book, symbol, side, qty, price, kind (exec at the fill price, cross at the close), slippage_bp` |
 | `intents/<day>.json` | the trade job's share intents per book and the net orders of the day (committed by `paper.yml`) |
+| `signals/<day>.json` | 15:38 inputs of the reversal universe: `date, generation, timestamp, feed, symbols {last, high, low, ibs}`; written by the trade job in every executing run in the window, never overwritten |
+| `ibs_check.csv` | `date, symbol, feed, ibs_snapshot, ibs_daily, snapshot_entry, snapshot_exit, daily_entry, daily_exit`: IEX 15:38 against the official daily bar |
 | `ledger.json` | shares and cash per book (and core sub-sleeve), `unallocated`, last prices |
 | `reconcile.csv` | broker minus ledger per symbol when not zero |
 | `state.json` | `asof, start, generation, members, members_sp500, signals, leaders (per book), model, alpaca` |

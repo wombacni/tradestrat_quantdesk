@@ -13,11 +13,13 @@ name: Paper trading (market-on-close orders)
 # 15:50 ET, which is why the job starts at 15:38.
 #
 # Without the repository secrets ALPACA_API_KEY and ALPACA_SECRET_KEY the job only logs a note.
-# Six books share one account and their orders are netted per symbol. The job commits ONE file:
-# history/paper/gen<N>/intents/<day>.json, the books' own share intents of the day (the split the
-# close run needs to allocate the net fills back to the books). Fills, ledger and rows are
-# recorded by the daily close run (pages.yml). Books awaiting approval send no orders
-# (history/paper/approved.json, docs/PAPER_WORKFLOW.md).
+# Six books share one account and their orders are netted per symbol. The job commits up to TWO
+# files: history/paper/gen<N>/signals/<day>.json, the reversal's 15:38 inputs (written even when
+# nothing is sent: the model book decides on them), and history/paper/gen<N>/intents/<day>.json,
+# the books' own share intents of the day (the split the close run needs to allocate the net
+# fills back to the books). Fills, ledger and rows are recorded by the daily close run
+# (pages.yml). Books awaiting approval send no orders (history/paper/approved.json,
+# docs/PAPER_WORKFLOW.md).
 on:
   schedule:
     - cron: "38 19 * * 1-5"
@@ -67,8 +69,9 @@ jobs:
           if [[ "$DRY_RUN" == "true" ]]; then EXTRA="--ignore-window"; fi
           python -m quantdesk.paper trade $MODE $EXTRA
 
-      - name: Commit the day's intents
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+      - name: Commit the day's signals and intents
+        # also after a failed order: the files of the day must not be lost
+        if: ${{ !cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
         run: |
           if [[ -n "$(git status --porcelain history/paper)" ]]; then
             git config user.name "quantdesk-bot"
