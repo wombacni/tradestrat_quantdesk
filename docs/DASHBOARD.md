@@ -79,9 +79,12 @@ the list of all assets. Methods: [MARKET.md](MARKET.md).
 **Strategies** · the research desk (`#/strategies`, `assets/lab.js`), fed by `data/lab.json`. Top to bottom:
 a headline sentence from the data (how many strategies were tested, how many passed; the closest one and
 which of the three checks it misses by how much) and a facts line (trials run, last research run, benchmarks);
-the **Paper book** (`assets/paper.js`, from `data/paper.json`; one compact card per book with the return since
-start of the model, the Alpaca paper account and the benchmark, holdings with weights, today's signals and the
-implementation shortfall; before the first close it says "Started <date>, first close pending", and without
+the **Paper book** (`assets/paper.js`, from `data/paper.json`; six cards, one per book, each with its version and
+status (active or awaiting approval), the return since start of the model, the Alpaca paper account and the
+benchmark, holdings with weights, today's signals and the implementation shortfall; above the cards the net
+account view: net exposure per symbol and the overlap between books, the shares that crossed between books at
+the last close, and the unallocated line (broker minus books); before the first close it says "Started <date>,
+first close pending", and without
 `paper.json` the section is not shown; a tap opens `#/paper/<book>`: NAV since start of model, Alpaca paper and
 benchmark, holdings, signals, the fills table with slippage in bp, and for the momentum book the top-20 leaders
 with 6-1 return, 52-week-high proximity and which are held; everything is labelled paper trading, not real
@@ -380,83 +383,94 @@ when all are positive; null with a `note` when it is already non-positive at the
 **`data_notes`**: array of strings the page should show as small print (assumed benchmark,
 synthetic benchmark, missing columns).
 
-## Paper book: `paper.json` (schema version 1)
+## Paper book: `paper.json` (schema version 2)
 
-A forward paper-trading book for two frozen research results, started 2026-12-14, so their
-development is measured on data no backtest has seen. Code `quantdesk/paper.py`, parameters
-`config/paper.yaml`, committed files `history/paper/`, generated file `site/data/paper.json`
-(not committed). Two layers per book:
+A forward paper-trading book for six frozen research results, generation 2 from 2027-01-04 (the
+14 Dec generation is archived), so their development is measured on data no backtest has seen.
+Code `quantdesk/paper.py` (rules in `paper_books.py`, ledger in `paper_ledger.py`), parameters
+`config/paper.yaml`, committed files `history/paper/gen2/`, generated file `site/data/paper.json`
+(not committed). The rules, the change pipeline, the approval gate and the netting are described in
+`docs/PAPER_WORKFLOW.md`. Two layers per book:
 
 - **Model book**: the rules applied exactly at daily closes from free (Yahoo) daily bars, as the
-  backtests assume, no execution risk. Costs: 5 bp per side on stocks, 2 bp on SPY, QQQ, DIA and
-  4 bp on IWM (the research assumptions). Runs in the daily close build, needs no keys.
-- **Alpaca book**: the same signals sent as market-on-close orders to an Alpaca PAPER account
-  (`.github/workflows/paper.yml`, 15:38 ET), valued from the fills and the official closes. The
-  difference between the two books is the **implementation shortfall**.
+  backtests assume, no execution risk, research-assumed costs (5 bp per side, reversal ETFs 2 bp,
+  IWM 4 bp). Runs in the daily close build, needs no keys, also for a book awaiting approval.
+- **Alpaca book**: the same signals as market-on-close orders in ONE Alpaca PAPER account, netted per
+  symbol, valued per book from a virtual ledger (`paper.yml` 15:38 ET trade job; the close job books
+  the fills). The difference to the model book is the **implementation shortfall**. A book whose
+  `version` and config hash are not in `history/paper/approved.json` has the status **awaiting
+  approval**: shadow only, no orders.
 
-Books (`id`): `mom_rot_ndx100` (Nasdaq-100 momentum, 6-1 month return, top 5 equal weight,
-monthly rebalance on the last trading day, built once on the start date, benchmark QQQ) and
-`meanrev_etf_opt` (SPY, QQQ, IWM, DIA, long when IBS < 0.15, sell when IBS > 0.5, no regime
-filter, benchmark SPY). Each takes 50% of the account (momentum 5 x 10%, ETFs 4 x 12.5%).
+Books (`id`, `version`, `type`): `mom_rot_ndx100`, `mom_rot_sp500`, `mom_rot_sectors`,
+`dual_momentum_etf`, `meanrev_etf_opt`, `portfolio_core` (sub-sleeves of the first, second and fifth);
+each starts with 1/6 of the account.
 
-**Committed files** (append-only, one row per date, idempotent):
+**Committed files** (`history/paper/gen2/`, append-only, idempotent):
 
-| File | Columns |
+| File | Columns / content |
 |---|---|
-| `model_<id>.csv` | `date, ret, nav, gross_ret, cost, turnover, exposure, n_pos, holdings`. `nav` is 100 at the close before the first row's costs; `holdings` are the weights after that close's decision (`SYM:0.2000|SYM:...`, share of the sleeve) |
-| `alpaca_<id>.csv` | `date, sleeve_equity, ret, nav, pnl, exposure, n_pos, account_equity, holdings` (`SYM:qty`). Daily P&L = shares held x close change + for each fill shares x (close - fill price); the sleeve starts at 50% of the account's previous equity |
-| `alpaca_fills.csv` | `date, sleeve, symbol, side, qty, fill_price, fill_time (ET), ref_close, slippage_bp`. `slippage_bp` is positive when the fill is worse than the official close (buy above, sell below). No account number or order ids |
-| `state.json` | `asof, start, members` (today's Nasdaq-100 list), `signals` (per book, as of `asof`), `leaders`, `model` and `alpaca` holdings per book |
+| `model_<id>.csv` | `date, ret, nav, gross_ret, cost, turnover, exposure, n_pos, holdings, sub, generation, version`. `holdings` are the weights after that close's decision (`SYM:0.2000|...`, share of the sleeve); `sub` is the core book's share per component |
+| `alpaca_<id>.csv` | `date, sleeve_equity, ret, nav, pnl, exposure, n_pos, account_equity, holdings (SYM:qty), generation, version`; equity from the ledger at the official close |
+| `alpaca_fills.csv` | the NET orders' fills: `date, sleeve (net), symbol, side, qty, fill_price, fill_time (ET), ref_close, slippage_bp` |
+| `allocations.csv` | every booking of a book: `date, unit, book, symbol, side, qty, price, kind (exec at the fill price, cross at the close), slippage_bp` |
+| `intents/<day>.json` | the trade job's share intents per book and the net orders of the day (committed by `paper.yml`) |
+| `ledger.json` | shares and cash per book (and core sub-sleeve), `unallocated`, last prices |
+| `reconcile.csv` | broker minus ledger per symbol when not zero |
+| `state.json` | `asof, start, generation, members, members_sp500, signals, leaders (per book), model, alpaca` |
+
+In `history/paper/` itself: `approved.json` (written only by the `paper-approve` workflow),
+`versions.csv`, and the untouched files of generation 1.
 
 **`paper.json`** (`python -m quantdesk.paper build --out site/data`, every run of the Pages build;
 built from the committed files, benchmarks fetched at build time):
 
 ```json
-{ "version": 1, "generated": "2026-12-15T22:41:00Z", "start": "2026-12-14", "asof": "2026-12-14",
-  "members_source": "wikipedia",
-  "alpaca_feed": { "intraday": "iex", "history": "sip" },
+{ "version": 2, "generation": 2, "generated": "...", "start": "2027-01-04", "asof": "2027-01-04",
+  "members_source": "wikipedia", "alpaca_feed": { "intraday": "iex", "history": "sip" },
+  "approval": { "approved_books": 6, "books": 6 },
+  "account": {
+    "net": [{ "symbol", "total", "books": { "<book>": 0.0123 } }],
+    "overlap": [{ "symbol", "total", "books": { ... } }],
+    "crossing_last_run": [{ "date", "symbol", "buy", "sell", "crossed", "net" }],
+    "unallocated": [{ "symbol", "qty" }], "unallocated_value": 0.0,
+    "ledger_asof": "...", "equity": 100000.0, "initial_equity": 100000.0,
+    "positions": [{ "symbol", "qty", "books": { "<book>": 10 } }] },
+  "archive": null | { "generation": 1, "note": "...", "books": [{ "id", "first", "last", "rows", "return" }] },
   "notes": ["..."],
   "books": [ {
-    "id": "mom_rot_ndx100", "name": "...", "benchmark": "QQQ", "sleeve": 0.5,
-    "record": "mom_rot_ndx100",
-    "start": "2026-12-14", "alpaca_start": "2026-12-14" | null,
-    "status": "running" | "waiting for the first close",
+    "id", "name", "type", "benchmark", "sleeve", "record",
+    "version": 1, "hash": "12 hex", "approval": "active" | "awaiting approval",
+    "approved_at", "approved_by",
+    "start", "alpaca_start", "status": "running" | "waiting for the first close",
     "model": { "nav": [{ "date", "nav", "ret" }], "holdings": [{ "symbol", "weight" }],
-               "trades": [{ "date", "symbol", "side", "weight_change", "sleeve" }],
-               "cost_bps": 5 },
-    "alpaca": null | { "nav": [{ "date", "nav", "ret" }],
-               "holdings": [{ "symbol", "qty", "weight" }], "sleeve_equity": 50012.3,
-               "account_equity": 100024.6,
-               "fills": [{ "date", "symbol", "side", "qty", "fill_price", "fill_time",
-                           "ref_close", "slippage_bp" }] },
+               "trades": [{ "date", "symbol", "side", "weight_change", "sleeve" }], "cost_bps" },
+    "alpaca": null | { "nav": [...], "holdings": [{ "symbol", "qty", "weight" }],
+               "sleeve_equity", "account_equity",
+               "fills": [{ "date", "symbol", "side", "qty", "fill_price", "kind", "slippage_bp" }] },
     "benchmark_nav": [{ "date", "nav" }],
-    "return_since_start": { "model": 0.012, "alpaca": 0.010 | null, "benchmark": 0.008 | null },
-    "signals": { ... },
-    "implementation_shortfall": null | { "since": "2026-12-14", "cumulative": -0.0021,
-        "series": [{ "date", "model_nav", "alpaca_nav", "diff" }], "avg_slippage_bp": 3.2,
-        "n_fills_with_reference": 12,
-        "per_trade": [{ "date", "symbol", "side", "slippage_bp" }] },
-    "leaders": null | [{ "rank", "symbol", "score_6_1", "high_52w", "in_book" }]
+    "return_since_start": { "model", "alpaca", "benchmark" },
+    "signals": { ... }, "sub_sleeves": null | [{ "component", "weight" }],
+    "implementation_shortfall": null | { "since", "cumulative", "series": [...], "avg_slippage_bp",
+        "n_fills_with_reference", "per_trade": [...] },
+    "leaders": null | [{ "rank", "symbol", "score", "high_52w", "in_book" }]
   } ] }
 ```
 
-- NAVs are 100 at the first row; `benchmark_nav` is rebased to 100 at the model's first date and
-  runs to its last date. Weights in `model.holdings` are shares of the SLEEVE (0.2 = 20% of the
-  sleeve = 10% of the account); in `alpaca.holdings` they are market value over the sleeve equity.
-- `signals` of the momentum book: `{ "rebalance_today", "next_rebalance" (approximate, holidays
-  ignored), "target": [{ "symbol", "weight" }], "universe_size" }`; of the ETF book:
-  `{ "signals": [{ "symbol", "ibs", "entry", "hold", "weight" }] }` (`weight` is the sleeve share
-  the rule asks for after the last close: 0 or 0.25).
-- `leaders` (momentum book only): the 20 best Nasdaq-100 names by the 6-1 month return, with the
-  52-week-high proximity (1.0 = at the high). The universe is TODAY's membership, which is the
-  point-in-time membership today.
+- NAVs are 100 at the first row; weights in `model.holdings` are shares of the SLEEVE; in
+  `alpaca.holdings` market value over the book's equity. `account.net` / `overlap` are in shares of
+  the ACCOUNT from the model holdings times each sleeve: where several books want the same
+  name (the core book overlaps its components by design) the totals show what the netted account
+  holds and `crossing_last_run` which shares swapped between books at the close.
+- `signals`: momentum and rotation books `{ rebalance_today, next_rebalance, target: [{symbol,
+  weight}], universe_size }`; reversal book `{ signals: [{symbol, ibs, entry, hold, weight}] }`; core
+  book `{ rebalance_today, next_rebalance, weights: [{component, weight}] }`.
+- `leaders`: top names by the book's own score for the stock books (Nasdaq-100 and S&P 500, 20 each)
+  and the sectors book (10), `score` is the 6-1 (or 6 month) return.
 - `implementation_shortfall.cumulative` is Alpaca NAV over its first common close minus the model's
-  over the same span (negative: the real book trailed the model). Both books start the comparison
-  at the first date both have a row, so a later Alpaca start does not distort it.
+  over the same span (negative: the real book trailed the model); crossed shares count with 0 bp.
 - Missing pieces are `null` or empty lists; with no history yet every book has
-  `status: "waiting for the first close"` and empty series.
-- The Alpaca book's intraday signal uses the IEX feed (free plan), whose high and low can differ
-  from the consolidated tape; the model book uses the consolidated daily bar.
+  `status: "waiting for the first close"`. The Alpaca book's intraday signal uses the IEX feed, whose
+  high and low can differ from the consolidated tape; the model book uses the consolidated daily bar.
 
 ## Tech
 

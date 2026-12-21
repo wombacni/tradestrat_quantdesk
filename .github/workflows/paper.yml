@@ -13,7 +13,11 @@ name: Paper trading (market-on-close orders)
 # 15:50 ET, which is why the job starts at 15:38.
 #
 # Without the repository secrets ALPACA_API_KEY and ALPACA_SECRET_KEY the job only logs a note.
-# It never commits anything: the fills are recorded by the daily close run (pages.yml).
+# Six books share one account and their orders are netted per symbol. The job commits ONE file:
+# history/paper/gen<N>/intents/<day>.json, the books' own share intents of the day (the split the
+# close run needs to allocate the net fills back to the books). Fills, ledger and rows are
+# recorded by the daily close run (pages.yml). Books awaiting approval send no orders
+# (history/paper/approved.json, docs/PAPER_WORKFLOW.md).
 on:
   schedule:
     - cron: "38 19 * * 1-5"
@@ -26,7 +30,7 @@ on:
         default: true
 
 permissions:
-  contents: read
+  contents: write            # only to commit the day's intents file
 
 concurrency:
   group: paper-trade
@@ -62,3 +66,16 @@ jobs:
           EXTRA=""
           if [[ "$DRY_RUN" == "true" ]]; then EXTRA="--ignore-window"; fi
           python -m quantdesk.paper trade $MODE $EXTRA
+
+      - name: Commit the day's intents
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        run: |
+          if [[ -n "$(git status --porcelain history/paper)" ]]; then
+            git config user.name "quantdesk-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add history/paper
+            git commit -m "data: paper intents $(date -u +%F)"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && break || sleep 5
+            done
+          fi
