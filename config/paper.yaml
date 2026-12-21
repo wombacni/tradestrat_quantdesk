@@ -6,7 +6,8 @@
 #
 # CHANGE GATE: every block below has a `version` and a hash (paper.canonical_hash). A change to a
 # block needs a version bump, a new research record, a CHANGELOG line, a PR with green CI
-# (scripts/check_paper_change.py) and then the owner's click on the paper-approve workflow; until
+# (scripts/check_paper_change.py) and the owner's explicit yes in chat, recorded with
+# `python -m quantdesk.paper approve` (no click on GitHub needed); until
 # history/paper/approved.json holds this block's version and hash the book is PENDING: it is
 # recorded in the model book but sends no Alpaca orders. Do not tune anything after the start.
 #

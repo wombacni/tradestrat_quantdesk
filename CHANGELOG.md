@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Paper book, approval:** the owner's explicit yes in chat is enough to take a change into the forward test; the GitHub approval workflow is gone. Version, research record, tests and the log of versions stay. All six books are approved for the start on 4 Jan 2027.
 - **Market clock:** GitHub started scheduled runs hours late, too late for the 15:50 ET order cutoff and the half-hourly refresh. A small job now stays up during the day and starts the refresh, the 15:38 ET paper job and the close run at the right minute. The close run now comes 45 minutes after the New York close (22:45 in Frankfurt) instead of 22:30 UTC. Early closes are respected; the approval gate is unchanged.
 - **Market data:** dates that Twelve Data delivers twice no longer make the build fall back to Yahoo alone.
 - **Market data, fixes from the first live run:** evening FX quotes keep today's date, so the day change is measured against yesterday and is checked against Yahoo; a fund's payout is marked as such after the close too (UUP on 21 Dec) instead of showing as a 6-sigma fall; the data line no longer says a key is missing when it was used.

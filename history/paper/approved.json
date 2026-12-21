@@ -1,0 +1,44 @@
+{
+ "dual_momentum_etf": {
+  "version": 1,
+  "hash": "ba86454d5e2e391d96052ab19ad612a9e64fc3d6dbcf1d574b4346d99777da14",
+  "approved_at": "2026-12-21T22:29:34Z",
+  "approved_by": "owner (chat, 21 Dec 2026)",
+  "git_sha": "16946ce3ab5e55d7284d583797ed752c171a0cd3"
+ },
+ "meanrev_etf_opt": {
+  "version": 1,
+  "hash": "1be9834965100d00a4760d57eb65174fece3d0b1a89640d78c9e72d0e94199a5",
+  "approved_at": "2026-12-21T22:29:34Z",
+  "approved_by": "owner (chat, 21 Dec 2026)",
+  "git_sha": "16946ce3ab5e55d7284d583797ed752c171a0cd3"
+ },
+ "mom_rot_ndx100": {
+  "version": 1,
+  "hash": "ca1c74fedcb62cd3aff6319678b3753e0582e8528e54e6572aff69d00705c899",
+  "approved_at": "2026-12-21T22:29:34Z",
+  "approved_by": "owner (chat, 21 Dec 2026)",
+  "git_sha": "16946ce3ab5e55d7284d583797ed752c171a0cd3"
+ },
+ "mom_rot_sectors": {
+  "version": 1,
+  "hash": "8fee3086b54a9b2a4b2f10faf57036f30eed23984e5ecb8db687b1fdea4a9866",
+  "approved_at": "2026-12-21T22:29:34Z",
+  "approved_by": "owner (chat, 21 Dec 2026)",
+  "git_sha": "16946ce3ab5e55d7284d583797ed752c171a0cd3"
+ },
+ "mom_rot_sp500": {
+  "version": 1,
+  "hash": "f7912ed5387e0e780575c74233d4af5b054292cda6f3c419f4805b4fc9503fc8",
+  "approved_at": "2026-12-21T22:29:34Z",
+  "approved_by": "owner (chat, 21 Dec 2026)",
+  "git_sha": "16946ce3ab5e55d7284d583797ed752c171a0cd3"
+ },
+ "portfolio_core": {
+  "version": 1,
+  "hash": "a77092a22ea117e814a90f4448f7b65c61314fcff338d4fd2cc3708bbff71ae3",
+  "approved_at": "2026-12-21T22:29:34Z",
+  "approved_by": "owner (chat, 21 Dec 2026)",
+  "git_sha": "16946ce3ab5e55d7284d583797ed752c171a0cd3"
+ }
+}

@@ -268,8 +268,15 @@ def test_check_paper_change_gate(tmp_path):
     h4 = json.loads(json.dumps(head))
     h4["books"]["mom_rot_sp500"].update(version=2, record="does_not_exist")
     assert any("not found" in e for e in C.check(h4, head, ["CHANGELOG.md"]))
-    # approved.json may not be edited in a pull request
-    assert any("approved.json" in e for e in C.check(head, head, [C.APPROVED]))
+    # approved.json may be edited, but only to this config's version and hash, and logged
+    book = next(iter(head["books"]))
+    good = {book: {"version": head["books"][book]["version"], "hash": P.book_hash(head, book),
+                   "approved_by": "owner (chat)"}}
+    files = [C.APPROVED, C.VERSIONS]
+    assert C.check(head, head, files, approved=good) == []
+    assert any("versions.csv" in e for e in C.check(head, head, [C.APPROVED], approved=good))
+    for bad in ({"hash": "0" * 64}, {"version": 99}, {"approved_by": ""}):
+        assert C.check(head, head, files, approved={book: {**good[book], **bad}})
     # reversal book: universe must match its record
     h5 = json.loads(json.dumps(head))
     h5["books"][P.ETF].update(version=2, universe=["SPY", "QQQ"])

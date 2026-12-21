@@ -427,7 +427,7 @@ each starts with 1/6 of the account.
 | `reconcile.csv` | broker minus ledger per symbol when not zero |
 | `state.json` | `asof, start, generation, members, members_sp500, signals, leaders (per book), model, alpaca` |
 
-In `history/paper/` itself: `approved.json` (written only by the `paper-approve` workflow),
+In `history/paper/` itself: `approved.json` (written after the owner agreed in chat),
 `versions.csv`, and the untouched files of generation 1.
 
 **`paper.json`** (`python -m quantdesk.paper build --out site/data`, every run of the Pages build;
