@@ -181,3 +181,25 @@ def test_strategies_report_n_trades(prices):
     assert out.extras["n_trades"] < int((out.weights.diff().abs().sum(axis=1) > 1e-9).sum())
     pb = REGISTRY["trend_pullback"].run(prices, PULLBACK)
     assert pb.extras["n_trades"] == pb.extras["stats"]["trades"]
+
+
+def test_lag_one_is_lag_zero_weights_shifted_one_more_day(prices):
+    rng = np.random.default_rng(3)
+    w = pd.DataFrame(rng.uniform(0, 0.25, size=prices.shape), index=prices.index,
+                     columns=prices.columns)
+    r0 = run_backtest(prices, w, cost_bps=5, lag=0)
+    r1 = run_backtest(prices, w, cost_bps=5, lag=1)
+    r0s = run_backtest(prices, w.shift(1), cost_bps=5, lag=0)
+    pd.testing.assert_series_equal(r1.returns, r0s.returns)
+    common = r1.weights.index.intersection(r0.weights.index)[1:]
+    pd.testing.assert_frame_equal(r1.weights.loc[common], r0.weights.shift(1).loc[common])
+    # a weight set on day t is filled at the close of t+1 and earns from t+2
+    w2 = pd.DataFrame(0.0, index=prices.index, columns=prices.columns)
+    t = prices.index[100]
+    w2.loc[t, "A"] = 1.0
+    res = run_backtest(prices, w2, cost_bps=0, lag=1)
+    ra = prices["A"].pct_change()
+    assert res.gross_returns.loc[prices.index[101]] == 0
+    assert res.gross_returns.loc[prices.index[102]] == pytest.approx(ra.loc[prices.index[102]])
+    with pytest.raises(ValueError):
+        run_backtest(prices, w2, lag=-1)

@@ -197,3 +197,43 @@ def test_equal_weight_benchmark_uses_point_in_time_members_only():
     assert ew.iloc[0] == 0.0
     ew2 = MR.ew_returns(close.assign(H=close["H"] * 5.0), member)
     pd.testing.assert_series_equal(ew, ew2)  # a non-member's prices never matter
+
+
+def test_lag_one_uses_only_data_through_the_day_before_the_decision():
+    close, member, score = _setup()
+    params = {"top_n": 3, "buffer": 2.0, "weighting": "inv_vol", "lag": 1}
+    reb = MR.rebalance_dates(close.index, "monthly")
+    d = reb[12]
+    pos = close.index.get_loc(d)
+    # perturb ONLY the close of the decision day: lag 1 must not move, lag 0 may
+    shocked = close.copy()
+    shocked.loc[d] *= np.array([0.5, 2.0, 1.0, 1.0, 1.0, 1.0])
+
+    def tgt(c, lag):
+        sc = c.shift(21) / c.shift(126) - 1
+        return MR.rotation_weights(c, member, sc, {**params, "lag": lag}).targets
+
+    a, b = tgt(close, 1), tgt(shocked, 1)
+    pd.testing.assert_frame_equal(a.loc[:d], b.loc[:d])
+    assert not tgt(close, 0).loc[d].equals(tgt(shocked, 0).loc[d])
+    # lag 1 on the original score = lag 0 on the score of the previous day (equal weights, no overlay)
+    p = {"top_n": 3, "buffer": 1.0}
+    lagged = MR.rotation_weights(close, member, score, {**p, "lag": 1}).targets
+    shifted = MR.rotation_weights(close, member, score.shift(1), {**p, "lag": 0}).targets
+    pd.testing.assert_frame_equal(lagged, shifted)
+    assert pos > 1
+
+
+def test_lag_one_trend_and_vol_scale_are_lagged_too():
+    close, member, score = _setup()
+    bench = close.mean(axis=1)
+    p = {"top_n": 3, "trend": 100, "vol_target": 0.12, "vol_window": 60}
+    r0 = MR.rotation_weights(close, member, score, p, bench=bench)
+    r1 = MR.rotation_weights(close, member, score, {**p, "lag": 1}, bench=bench)
+    t = close.index[400]
+    later = close.copy()
+    later.loc[later.index == t] *= 0.3                 # shock the close of t only
+    b2 = later.mean(axis=1)
+    r2 = MR.rotation_weights(later, member, later.shift(21) / later.shift(126) - 1,
+                             {**p, "lag": 1}, bench=b2)
+    pd.testing.assert_frame_equal(r1.targets.loc[:t], r2.targets.loc[:t])
