@@ -16,7 +16,7 @@ The owner asked, on 21 Dec 2026 at 18:13 CET, for the following, to be pushed an
 - A small quote/history cache is committed to the repo (allowed by the owner) with per-asset-class TTLs. Runs refetch only stale items of open markets, within the credit budget with 20% headroom. Every value carries an "as of".
 - The key is NOT stored in the repo (it would be public; the owner was told). It lives only in the GitHub secret `TWELVEDATA_API_KEY`, which the owner CREATED on 21 Dec at 18:26 CET (confirmed by name). The build degrades without it, and the footer says which source is live. A workflow_dispatch smoke test confirms real free-plan coverage before the schedule relies on it.
 
-Owner decision pending: Twelve Data Basic is licensed for internal non-display use; the site is public. The `display` switch stays ON (owner wants TD shown); raise it in the final summary.
+Owner decision (21 Dec 2026): Twelve Data values stay visible on the public site (`display: true`), knowing that the Basic plan is licensed for internal, non-display use.
 
 ## Realism rule (applies to every new or rerun test)
 An order for the close of day t must be submitted by 15:50 ET (Alpaca market-on-close cutoff), so a decision can
@@ -41,7 +41,6 @@ Exception: rules that use an intraday price observed before 15:40 (1-minute bars
 
 ## Open after this batch
 Owner decisions and setup:
-- Twelve Data Basic is licensed for internal, non-display use and the site is public: keep `display` on, upgrade, or switch it off in `config/data_sources.yaml`.
 - Paper book: the Alpaca paper account must be flat (no positions, no open orders) before 4 Jan 2027. All six books were approved by the owner in chat on 21 Dec 2026.
 - Optional free keys `FINNHUB_API_KEY` and `FRED_API_KEY` add a third quote source and a yield check.
 - If a held reversal ETF has no 15:38 snapshot value, the live book sells it while the model book holds it. Holding in both would be more consistent; it changes trading behaviour, so it waits for the owner.
