@@ -1,6 +1,6 @@
 # Work plan: 21 Dec 2026 (owner away; work runs autonomously)
 
-last_update: 2026-12-21T18:35+01:00 by main session
+last_update: 2026-12-21T19:05+01:00 by main session (agents T1, T2, T3, T4a running)
 status: in progress
 
 The owner asked, on 21 Dec 2026 at 18:13 CET, for the following, to be pushed and merged without asking:
