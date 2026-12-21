@@ -417,3 +417,95 @@ def basket_beta(C: np.ndarray, mkt: np.ndarray, rows: np.ndarray, targets: np.nd
         if np.isfinite(x).all() and x.std() > 0:
             out[j] = float(np.cov(rb, x)[0, 1] / x.var(ddof=1))
     return out
+
+
+# --------------------------------------------------------------------------- A2 (event driven)
+SECTOR_ETF = {"Communication": "XLC", "Consumer Discretionary": "XLY", "Consumer Staples": "XLP",
+              "Energy": "XLE", "Financials": "XLF", "Health Care": "XLV", "Industrials": "XLI",
+              "Information Technology": "XLK", "Materials": "XLB", "Real Estate": "XLRE",
+              "Utilities": "XLU"}
+
+
+def a2_signals(C: np.ndarray, ok: np.ndarray, labels: np.ndarray,
+               params: dict) -> tuple[np.ndarray, np.ndarray]:
+    """A2 score ``z`` and the sector-crash flag per name, every row, data to that row only.
+
+    ``z = (R(t-9..t) - leave-one-out sector median) / (sd_i * sqrt(10))``, ``sd_i`` the stock's
+    daily return sd over the 60 days ending t-1. The crash flag is true when the sector's
+    equal-weight 10-day return is below ``-crash_sigma`` times the sector's 60-day daily sd
+    (ending t-1) times ``sqrt(10)``."""
+    p = _p(params)
+    n, sdn = int(p["z_days"]), int(p["sd_days"])
+    T, N = C.shape
+    r = C / _shift(C, 1) - 1
+    R = C / _shift(C, n) - 1
+    rel = R - loo_median(R, labels, ok)
+    sd_i = _shift(pd.DataFrame(r).rolling(sdn, min_periods=int(0.75 * sdn)).std().to_numpy(), 1)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        z = rel / (sd_i * np.sqrt(n))
+    lab = np.broadcast_to(labels, (T, N)) if labels.ndim == 1 else labels
+    crash = np.zeros((T, N), dtype=bool)
+    for g in np.unique(lab[lab >= 0]):
+        m = ok & (lab == g) & np.isfinite(R) & np.isfinite(r)
+        cnt = np.maximum(m.sum(axis=1), 1)
+        sec_r10 = np.where(m, R, 0.0).sum(axis=1) / cnt
+        sec_r1 = np.where(m, r, 0.0).sum(axis=1) / cnt
+        sd_g = _shift(pd.Series(sec_r1).rolling(sdn, min_periods=int(0.75 * sdn)).std()
+                      .to_numpy().reshape(-1, 1), 1).ravel()
+        gate = (m.sum(axis=1) > 0) & (sec_r10 < -float(p["crash_sigma"]) * sd_g * np.sqrt(n))
+        crash |= (lab == g) & gate.reshape(-1, 1)
+    return z, crash
+
+
+def a2_simulate(C: np.ndarray, E: np.ndarray, z: np.ndarray, crash: np.ndarray, gap: np.ndarray,
+                ok: np.ndarray, etf_idx: np.ndarray, params: dict, lag: int) -> np.ndarray:
+    """Weights (T x (N + K)): stocks first, then the K sector ETFs (shorts).
+
+    Entry at signal row ``s`` if ``z <= -theta``, no crash, no gap, the sector has an ETF; filled
+    at the close of ``s + lag``. Exit at the close of ``s' + lag`` for the first ``s'`` with
+    ``z >= exit_z``, or at the close of ``entry + H`` (time stop). 1% of capital per position
+    (capital fixed at 1), at most ``max_pos`` open (lowest z first), each hedged by a short of
+    its sector ETF for the same dollar amount. Shares are held between trades."""
+    p = _p(params)
+    T, N = C.shape
+    K = E.shape[1]
+    Pc = pd.DataFrame(C).ffill(limit=5).to_numpy()
+    Pe = pd.DataFrame(E).ffill(limit=5).to_numpy()
+    size, H, maxp = float(p["pos_size"]), int(p["H"]), int(p["max_pos"])
+    theta, exit_z = float(p["theta"]), float(p["exit_z"])
+    sh = np.zeros(N)
+    she = np.zeros(K)
+    pos_she = np.zeros(N)
+    open_e = np.full(N, -1)
+    open_k = np.full(N, -1)
+    W = np.zeros((T, N + K))
+    for e in range(T):
+        s = e - int(lag)
+        if s >= 0:
+            isopen = open_e >= 0
+            if isopen.any():
+                zs = z[s]
+                ex = isopen & ((np.isfinite(zs) & (zs >= exit_z)) | ((e - open_e) >= H))
+                for i in np.nonzero(ex)[0]:
+                    she[open_k[i]] -= pos_she[i]
+                    sh[i], pos_she[i], open_e[i], open_k[i] = 0.0, 0.0, -1, -1
+            n_open = int((open_e >= 0).sum())
+            slots = maxp - n_open
+            if slots > 0:
+                kk = etf_idx if etf_idx.ndim == 1 else etf_idx[s]
+                kk_safe = np.where(kk >= 0, kk, 0)
+                cand = (ok[s] & np.isfinite(z[s]) & (z[s] <= -theta) & ~gap[s] & ~crash[s]
+                        & (open_e < 0) & np.isfinite(Pc[e]) & (kk >= 0)
+                        & np.isfinite(Pe[e, kk_safe]) & np.isfinite(E[max(e - 1, 0), kk_safe]))
+                idx = np.nonzero(cand)[0]
+                if len(idx):
+                    idx = idx[np.argsort(z[s, idx], kind="stable")][:slots]
+                    for i in idx:
+                        k = int(kk[i])
+                        sh[i] = size / Pc[e, i]
+                        pos_she[i] = size / Pe[e, k]
+                        she[k] += pos_she[i]
+                        open_e[i], open_k[i] = e, k
+        W[e, :N] = np.nan_to_num(sh * Pc[e])
+        W[e, N:] = -np.nan_to_num(she * Pe[e])
+    return W

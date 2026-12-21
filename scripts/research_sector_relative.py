@@ -94,6 +94,16 @@ class Ctx:
         px = self.close_df[[*self.cols, self.mk]]
         self.rets = px.where(px > 0).pct_change(fill_method=None)
         self.rets_cols = [*self.cols, self.mk]
+        self.etfs = [e for e in self.etf_secs if e in self.close_df.columns]
+        ex = self.close_df[self.etfs]
+        self.E = ex.where(ex > 0).to_numpy(dtype=float)
+        self.rets_all = pd.concat([self.rets, ex.where(ex > 0).pct_change(fill_method=None)],
+                                  axis=1)
+        self.etf_idx_static = np.array([
+            self.etfs.index(sr.SECTOR_ETF[self.sector_names[g]])
+            if g >= 0 and sr.SECTOR_ETF[self.sector_names[g]] in self.etfs else -1
+            for g in lab])
+        self.etf_idx_r2 = np.where(self.choice >= 0, self.choice, -1)
         self.rows = sr.month_end_rows(self.idx)
         self._panel: dict = {}
         self._sig: dict = {}
@@ -157,30 +167,48 @@ def targets_for(c: Ctx, cand: str, p: dict, variant: str = "static"):
     raise ValueError(cand)
 
 
-def simulate(c: Ctx, W: np.ndarray, borrow: float) -> dict:
-    """Backtest of a weight matrix (T x (N+1)) at every cost level; borrow on shorts."""
-    Wd = pd.DataFrame(W, index=c.idx, columns=c.rets_cols)
+def simulate(c: Ctx, W: np.ndarray, borrow: float, rets: pd.DataFrame | None = None) -> dict:
+    """Backtest of a weight matrix (T x columns of ``rets``, default stocks + SPY) at every
+    cost level; borrow on shorts. ``n_pos`` counts stock positions only."""
+    rets = c.rets if rets is None else rets
+    Wd = pd.DataFrame(W, index=c.idx, columns=rets.columns)
     out = {"net": {}, "borrow": borrow}
     for bp in COST_LEVELS:
-        b = rm.backtest(Wd, c.rets, bp, borrow)
+        b = rm.backtest(Wd, rets, bp, borrow)
         out["net"][bp] = b["net"]
         if bp == BASE:
             out["gross"] = b["gross"] - b["borrow"]
             out["costs"], out["turnover"] = b["costs"], b["turnover"]
             out["exposure"] = b["exposure"]
-            out["n_pos"] = (Wd.shift(1).fillna(0.0).abs() > 1e-9).sum(axis=1)
+            out["n_pos"] = (Wd.shift(1).fillna(0.0).iloc[:, :c.N].abs() > 1e-9).sum(axis=1)
             out["gross_exposure_held"] = b["exposure"]
             out["long"], out["short"] = b["long"], b["exposure"] - b["long"]
-    stress = rm.backtest(Wd, c.rets, BASE, float(CFG["borrow_stress_bps_year"]))
+    stress = rm.backtest(Wd, rets, BASE, float(CFG["borrow_stress_bps_year"]))
     out["net_borrow_stress"] = stress["net"]
     return out
 
 
 def run_combo(c: Ctx, cand: str, params: dict, lag: int, variant: str = "static") -> dict:
+    if cand == "a2":
+        return run_a2(c, params, lag, variant)
     rows, tg = targets_for(c, cand, params, variant)
     Cx = np.hstack([c.C, c.spy.reshape(-1, 1)])
     W = sr.hold_weights(Cx, rows, tg, lag)
     return simulate(c, W, float(CFG["borrow_bps_year"]))
+
+
+def run_a2(c: Ctx, params: dict, lag: int, variant: str) -> dict:
+    pan = c.panel(variant)
+    lab = c.labels_for(variant)
+    key = ("a2", variant)
+    if key not in c._sig:
+        c._sig[key] = sr.a2_signals(c.C, pan["ok"], lab, params)
+    z, crash = c._sig[key]
+    eidx = c.etf_idx_static if variant == "static" else c.etf_idx_r2
+    gap = c.gap if CFG["common"]["gap_screen"] else np.zeros_like(c.gap)
+    Wa = sr.a2_simulate(c.C, c.E, z, crash, gap, pan["ok"], eidx, params, lag)
+    W = np.hstack([Wa[:, :c.N], np.zeros((c.T, 1)), Wa[:, c.N:]])
+    return simulate(c, W, float(CFG["borrow_bps_year"]), c.rets_all)
 
 
 def combos_of(grid: dict) -> list[dict]:

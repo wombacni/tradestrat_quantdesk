@@ -147,3 +147,33 @@ def test_a1_is_dollar_and_sector_neutral():
     assert np.allclose(np.abs(tg).sum(axis=1), 1.0)
     for g in range(G):
         assert np.allclose(tg[:, labels == g].sum(axis=1), 0.0, atol=1e-12)
+
+
+def test_a2_no_lookahead_and_hedge():
+    C, labels, idx, elig = _panel()
+    pan = _setup(C, labels, elig)
+    rng = np.random.default_rng(5)
+    E = 100 * np.exp(np.cumsum(rng.normal(0, 0.01, (T, G)), axis=0))
+    etf_idx = labels.copy()
+    gap = np.zeros(C.shape, dtype=bool)
+    params = {"theta": 1.0, "H": 5, "exit_z": -0.25, "pos_size": 0.01, "max_pos": 40,
+              "crash_sigma": 2.0, "z_days": 10, "sd_days": 60}
+
+    def build(Cx, Ex, lag):
+        z, cr = sr.a2_signals(Cx, pan["ok"], labels, params)
+        return sr.a2_simulate(Cx, Ex, z, cr, gap, pan["ok"], etf_idx, params, lag)
+
+    for lag in (0, 1):
+        W = build(C, E, lag)
+        t0 = 480
+        C2, E2 = C.copy(), E.copy()
+        C2[t0 + 1:] *= np.exp(rng.normal(0, 0.3, (T - t0 - 1, N)))
+        E2[t0 + 1:] *= 1.7
+        W2 = build(C2, E2, lag)
+        assert np.allclose(W[:t0 + 1], W2[:t0 + 1])
+        assert not np.allclose(W[t0 + 1:], W2[t0 + 1:])
+        assert (W[:, :N] >= 0).all() and (W[:, N:] <= 1e-9).all()
+        # every long dollar is hedged by about the same short dollar (at entry)
+        assert W[:, :N].sum() > 0
+        assert np.abs(W[:, N:].sum(axis=1) + W[:, :N].sum(axis=1)).max() < 0.2
+        assert (np.count_nonzero(W[:, :N], axis=1) <= 40).all()

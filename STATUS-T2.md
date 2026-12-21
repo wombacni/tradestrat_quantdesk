@@ -14,7 +14,7 @@ Branch: worktree-agent-aa3616d6505a8a374. Realism rule: lag 1 headline, lag 0 up
   python -W ignore scripts/research_sector_relative.py dev b2 (the panel cache is rebuilt if SR_CACHE is empty, ~2 min)
 
 ## Left
-1. A3 dev (then A2 engine + dev if time)
+1. DONE: A3 and A2 dev (all five candidates run in dev; A2 engine in module)
 2. Holdout read ONCE at the end: scripts/research_sector_relative.py holdout b2 b1 a1 [a3 a2]
    (refuses a second read: summary.json gets holdout.read_count = 1)
 3. docs/research/sector-relative-results.md, CHANGELOG line, ruff + pytest + pipeline, site check
