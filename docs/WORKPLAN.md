@@ -1,6 +1,6 @@
 # Work plan: 21 Dec 2026 (owner away; work runs autonomously)
 
-last_update: 2026-12-21T19:05+01:00 by main session (agents T1, T2, T3, T4a running)
+last_update: 2026-12-21T19:27+01:00 by main session (T1 merged; T2, T3, T4a running)
 status: in progress
 
 The owner asked, on 21 Dec 2026 at 18:13 CET, for the following, to be pushed and merged without asking:
@@ -27,11 +27,12 @@ Exception: rules that use an intraday price observed before 15:40 (1-minute bars
 ## Tasks
 | # | Task | Model | Branch / location | Status |
 |---|---|---|---|---|
-| T1 | Realism: lag option in the engine and research scripts, RESULTS.md protocol, lag-1 rerun of the paper-book records, report | Sonnet | worktree branch, PR | started |
+| T1 | Realism: lag option in the engine and research scripts, RESULTS.md protocol, lag-1 rerun of the paper-book records, report | Sonnet | PR #13 | DONE, merged 19:25 |
 | T2 | Sector-relative research per plan, lag-1 headline | Sonnet | worktree branch, PR | started |
 | T3 | VIX research per plan, lag-1 headline | Sonnet | worktree branch, PR | started |
 | T4a | Data layer design + API-limit research -> `docs/DATA_LAYER.md` | Opus | worktree branch | started |
 | T4b | Data layer build per T4a, hourly market refresh | Sonnet | worktree branch, PR | waits for T4a |
+| T6 | Paper model book: replay the ETF reversal from the 15:38 inputs (or label it a lag-0 upper bound); compare the IEX and SIP high/low (see docs/research/realism-lag1.md) | Sonnet | | pending, after T4b |
 | T5 | Opus review of each, feedback, merge PRs after green CI, update this file | main session | | ongoing |
 
 ## How to resume (for a fresh session)
