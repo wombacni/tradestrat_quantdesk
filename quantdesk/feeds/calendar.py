@@ -169,3 +169,14 @@ def session_closed(mic: str, ts) -> bool:
 
 def any_open(mics, ts) -> bool:
     return any(is_open(m, ts) for m in mics)
+
+
+def fx_session_date(ts) -> date:
+    """Trading date of an FX quote: the London calendar date, a weekend quote counts as Monday.
+
+    Vendors label the hours after 17:00 New York differently (Twelve Data already uses the next
+    day, Yahoo's daily bars the London date), so the label is derived from the timestamp. The
+    history comes from Yahoo and uses the same dates."""
+    t = pd.Timestamp(ts)
+    d = (t.tz_localize("UTC") if t.tzinfo is None else t).tz_convert("Europe/London")
+    return (d + pd.Timedelta(days=7 - d.day_of_week if d.day_of_week >= 5 else 0)).date()

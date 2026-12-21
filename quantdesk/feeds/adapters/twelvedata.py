@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from .. import http
+from .. import calendar, http
 from ..schema import Quote, Spec, daily_frame
 from . import AdapterBase
 
@@ -97,6 +97,9 @@ class TwelveData(AdapterBase):
             ts_utc = ""
             if ts:
                 ts_utc = pd.Timestamp(ts, unit="s", tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ")
+            session = str(d.get("datetime", ""))[:10]
+            if s.asset_class == "fx" and ts_utc:
+                session = str(calendar.fx_session_date(ts_utc))
             out[s.id] = Quote(
                 id=s.id, source=self.name, source_symbol=s.symbol, price=price,
                 asset_class=s.asset_class, prev_close=_f(d.get("previous_close")),
@@ -104,7 +107,7 @@ class TwelveData(AdapterBase):
                 volume_scope="none" if s.asset_class == "fx" else "partial_venue",
                 currency=d.get("currency") or s.currency, mic=d.get("mic_code") or s.mic,
                 exchange_tz="America/New_York" if s.mic in ("ARCX", "XNMS") else "UTC",
-                ts_utc=ts_utc, session_date=str(d.get("datetime", ""))[:10], is_final=False,
+                ts_utc=ts_utc, session_date=session, is_final=False,
                 adjusted="raw", delay_min=0,
                 fetched_utc=(now or pd.Timestamp.now(tz="UTC")).strftime("%Y-%m-%dT%H:%M:%SZ"))
         return out
