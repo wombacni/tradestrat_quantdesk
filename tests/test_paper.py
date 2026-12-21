@@ -358,6 +358,9 @@ def test_record_without_keys_and_idempotent(tmp_path):
     members = [f"M{i:03d}" for i in range(100)]
     frames = make_frames(members)
     now = datetime(2026, 12, 16, 23, 0, tzinfo=UTC)
+    # 15:38 inputs: DIA enters on the 14th and exits on the 15th
+    for day, x in zip(DAYS, (0.05, 0.7, 0.3), strict=True):
+        sig_file(tmp_path, day, flat(DIA=x))
     r1 = rec(tmp_path, frames, members, now)
     assert any("no Alpaca keys" in n for n in r1.notes)
     gd = tmp_path / "paper" / "gen2"
@@ -504,3 +507,144 @@ def test_trade_refuses_when_the_last_intents_are_not_booked(paper_env, tmp_path)
     log = []
     assert P.cmd_trade(CFG, args(execute=True), client=c, out=log.append) == 0
     assert c.submitted == [] and "not booked yet" in "\n".join(log)
+
+
+# ----------------------------------------------------------------- 15:38 signal inputs
+DAYS = ["2026-12-14", "2026-12-15", "2026-12-16"]
+
+
+def sig_file(tmp_path, day, ibs, name="paper"):
+    P.jdump(P.signals_path(CFG, day, tmp_path / name),
+            {"date": day, "feed": "iex", "symbols": {s: {"ibs": x} for s, x in ibs.items()}})
+
+
+def flat(x=0.3, **kw):
+    return {**{s: x for s in ETFS}, **kw}
+
+
+def replay_etf(frames, signals):
+    sub = {k: frames[k][ETFS] for k in ("close", "high", "low")}
+    return P.replay_model(P.ETF, CFG, sub, ETFS, pd.DataFrame(columns=P.MODEL_COLS),
+                          P.approx_later_sessions, signals=signals)
+
+
+def docs_of(by_day):
+    return {d: {"symbols": {s: {"ibs": x} for s, x in v.items()}} for d, v in by_day.items()}
+
+
+@pytest.mark.parametrize("case", ["not flat", "pending", "blocked"])
+def test_signal_inputs_recorded_whatever_the_account_says(paper_env, tmp_path, case):
+    c = FakeAlpaca(OPEN_CLOCK, read_only=False,
+                   positions=[{"symbol": "AAPL", "qty": "10"}] if case == "not flat" else [])
+    if case == "pending":
+        (tmp_path / "paper" / "approved.json").unlink()
+    if case == "blocked":
+        c.account = lambda: {"status": "ACTIVE", "trading_blocked": True}
+    assert P.cmd_trade(CFG, args(execute=True), client=c, out=lambda *_: None) == 0
+    assert c.submitted == []
+    doc = json.loads(P.signals_path(CFG, "2026-12-14").read_text())
+    assert doc["feed"] == "iex" and doc["timestamp"].startswith("2026-12-14T15:38")
+    assert set(doc["symbols"]) == set(ETFS)
+    assert doc["symbols"]["DIA"] == {"last": 438.1, "high": 442.0, "low": 438.0,
+                                     "ibs": pytest.approx(0.025)}
+
+
+def test_signal_inputs_are_never_overwritten_and_not_written_by_dry_runs(paper_env):
+    p = P.signals_path(CFG, "2026-12-14")
+    P.cmd_trade(CFG, args(), client=FakeAlpaca(OPEN_CLOCK), out=lambda *_: None)
+    assert not p.exists()
+    P.jdump(p, {"first": True})
+    P.cmd_trade(CFG, args(execute=True), client=FakeAlpaca(OPEN_CLOCK, read_only=False),
+                out=lambda *_: None)
+    assert json.loads(p.read_text()) == {"first": True}
+
+
+def test_signal_recording_failure_does_not_stop_trading(paper_env, monkeypatch):
+    def boom(*a, **k):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(P, "signals_path", boom)
+    c = FakeAlpaca(OPEN_CLOCK, read_only=False)
+    log = []
+    assert P.cmd_trade(CFG, args(execute=True), client=c, out=log.append) == 0
+    assert c.submitted and "not recorded: disk full" in "\n".join(log)
+
+
+def test_replay_uses_the_snapshot_and_holds_without_one():
+    # the official bar says DIA enters on the 14th; the snapshot says QQQ does
+    frames = make_frames([])
+    rows = replay_etf(frames, docs_of({"2026-12-14": flat(QQQ=0.05, DIA=0.9)}))
+    assert [r["signal_src"] for r in rows] == ["snapshot", "none", "none"]
+    assert rows[0]["holdings"] == "QQQ:0.2500"
+    assert [set(P.parse_holdings(r["holdings"])) for r in rows] == [{"QQQ"}] * 3
+    assert rows[1]["turnover"] == rows[2]["turnover"] == 0.0
+    nothing = replay_etf(frames, {})
+    assert all(r["holdings"] == "" and r["signal_src"] == "none" for r in nothing)
+    # a symbol without a value is held, not sold
+    part = replay_etf(frames, docs_of({"2026-12-14": flat(QQQ=0.05),
+                                       "2026-12-15": {"SPY": 0.05}}))
+    assert set(P.parse_holdings(part[1]["holdings"])) == {"QQQ", "SPY"}
+
+
+def test_replay_snapshot_no_lookahead():
+    frames = make_frames([])
+    sigs = docs_of({d: flat(QQQ=0.05) for d in DAYS})
+    base = replay_etf(frames, sigs)
+    changed = {k: v.copy() for k, v in frames.items()}
+    for k in changed:
+        changed[k].iloc[-1] *= 1.3
+    later = {**sigs, **docs_of({DAYS[-1]: flat(0.9)})}
+    assert replay_etf(changed, later)[:2] == base[:2]
+
+
+def test_record_signal_src_check_log_and_build(tmp_path):
+    members = [f"M{i:03d}" for i in range(100)]
+    frames = make_frames(members)
+    sig_file(tmp_path, DAYS[0], flat(QQQ=0.05, DIA=0.9))
+    sig_file(tmp_path, DAYS[1], flat())
+    now = datetime(2026, 12, 16, 23, 0, tzinfo=UTC)
+    rec(tmp_path, frames, members, now)
+    gd = tmp_path / "paper" / "gen2"
+    assert list(pd.read_csv(gd / f"model_{P.ETF}.csv")["signal_src"]) == ["snapshot", "snapshot",
+                                                                          "none"]
+    assert list(pd.read_csv(gd / "model_portfolio_core.csv")["signal_src"])[-1] == "none"
+    assert set(pd.read_csv(gd / f"model_{P.MOM}.csv")["signal_src"]) == {"daily"}
+    log = pd.read_csv(gd / "ibs_check.csv")
+    assert len(log) == 2 * len(ETFS)
+    dia = log[(log["date"] == DAYS[0]) & (log["symbol"] == "DIA")].iloc[0]
+    assert dia["ibs_snapshot"] == 0.9 and dia["ibs_daily"] < 0.15
+    assert dia["snapshot_exit"] and dia["daily_entry"] and not dia["snapshot_entry"]
+    before = (gd / "ibs_check.csv").read_text()
+    rec(tmp_path, frames, members, now)
+    assert (gd / "ibs_check.csv").read_text() == before
+    st = json.loads((gd / "state.json").read_text())
+    assert st["signals"][P.ETF]["source"] == "none"
+    d = P.build_paper(CFG, hist=tmp_path / "paper", bench={}, now=now)
+    by = {b["id"]: b["signal_source"] for b in d["books"]}
+    assert by[P.ETF]["days_without"] == by["portfolio_core"]["days_without"] == 1
+    assert by[P.MOM] is None
+
+
+def test_new_column_keeps_old_rows_readable(tmp_path):
+    p = tmp_path / "m.csv"
+    P.append_rows(p, [dict.fromkeys(P.MODEL_COLS[:-1], 1) | {"date": "2026-12-14"}],
+                  P.MODEL_COLS[:-1], ["date"])
+    P.append_rows(p, [dict.fromkeys(P.MODEL_COLS, 2) | {"date": "2026-12-15",
+                                                        "signal_src": "none"}],
+                  P.MODEL_COLS, ["date"])
+    df = P.read_rows(p, P.MODEL_COLS)
+    assert list(df["date"]) == ["2026-12-14", "2026-12-15"] and list(df["version"]) == [1, 2]
+    assert pd.isna(df["signal_src"].iloc[0]) and df["signal_src"].iloc[1] == "none"
+
+
+def test_future_start_makes_no_download(tmp_path, monkeypatch):
+    def boom(*a, **k):
+        raise AssertionError("network request before the start date")
+
+    for f in ("fetch_benchmarks", "load_yahoo", "load_members"):
+        monkeypatch.setattr(P, f, boom)
+    cfg = {**CFG, "start": "2027-01-04"}
+    now = datetime(2026, 12, 21, 23, 0, tzinfo=UTC)
+    assert P.build_paper(cfg, hist=tmp_path, now=now)["asof"] is None
+    res = P.run_record(cfg, now=now, hist=tmp_path)
+    assert "starts 2027-01-04" in res.notes[0]

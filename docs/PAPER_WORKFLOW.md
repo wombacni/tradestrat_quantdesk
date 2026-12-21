@@ -33,6 +33,17 @@ scores of `quantdesk.signals`. The core book uses `portfolio.trailing_vol` and t
 end on synthetic prices) and look-ahead tests exist for each new book; a local-only test replays the
 2022+ holdout on the data store and matches each record's `returns.csv` to 1e-8 per day.
 
+## Signal inputs of the reversal
+
+Before any other check, an executing trade run inside the window on or after the start date writes
+`gen2/signals/<day>.json` (15:38 ET last price, day high and low so far, IBS, feed). It does so
+whether or not the books are approved, the account is usable or there are orders; a failure is
+logged and trading goes on. The model books of `meanrev_etf_opt` and the core leg replay from these
+files and fill at the official close; a day without a file keeps the holding (no decision). The
+close job logs the same IBS against the official daily bar in `gen2/ibs_check.csv`: if entry or
+exit flags disagree on more than a few percent of days after some weeks, the free IEX feed is not
+good enough for this book.
+
 ## Netting and the virtual ledger
 
 1. Each book decides its own target at the close (month end for the momentum books, daily for the

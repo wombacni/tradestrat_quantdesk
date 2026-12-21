@@ -12,7 +12,11 @@ Six books, each run in two layers (generation 2, from 2027-01-04, equal sleeves 
   ``meanrev_etf_opt`` (scheme P3 of the portfolio research), run as three sub-sleeves.
 
 Layers: the MODEL book applies the rules exactly at daily closes from free data (what the backtests
-assume, no execution risk; ``record``). The ALPACA book sends the same signals as market-on-close
+assume, no execution risk; ``record``). One exception: the ETF reversal cannot trade on the
+official close, so its model book (and the core book's reversal leg) decides on the 15:38 ET
+inputs that ``trade`` records in ``gen<N>/signals/<day>.json`` and fills at the close; a day without
+that file is a day without a decision. ``record`` also logs those IBS values against the official
+daily bar (``gen<N>/ibs_check.csv``). The ALPACA book sends the same signals as market-on-close
 orders to ONE Alpaca PAPER account (``trade``): every book decides its own share changes, the
 orders are NETTED per symbol, and a virtual ledger (``paper_ledger``) gives each book its shares
 and cash, crossing shares that two books swap at the official close and listing every
@@ -61,7 +65,9 @@ CID_PREFIX = "qd"
 FAILED_STATES = {"canceled", "expired", "rejected"}
 
 MODEL_COLS = ["date", "ret", "nav", "gross_ret", "cost", "turnover", "exposure", "n_pos",
-              "holdings", "sub", "generation", "version"]
+              "holdings", "sub", "generation", "version", "signal_src"]
+IBS_CHECK_COLS = ["date", "symbol", "feed", "ibs_snapshot", "ibs_daily", "snapshot_entry",
+                  "snapshot_exit", "daily_entry", "daily_exit"]
 ALPACA_COLS = ["date", "sleeve_equity", "ret", "nav", "pnl", "exposure", "n_pos",
                "account_equity", "holdings", "generation", "version"]
 FILL_COLS = ["date", "sleeve", "symbol", "side", "qty", "fill_price", "fill_time", "ref_close",
@@ -391,11 +397,111 @@ def append_rows(path: Path, rows: list[dict], cols: list[str], key: list[str]) -
     new = [r for r in rows if tuple(str(r[k]) for k in key) not in have]
     if not new:
         return 0
+    if len(old.columns) < len(cols) and list(old.columns) == cols[:len(old.columns)] \
+            and path.exists():
+        _add_columns(path, cols)
     path.parent.mkdir(parents=True, exist_ok=True)
     df = pd.DataFrame(new)[cols]
     df.to_csv(path, mode="a", header=not path.exists() or path.stat().st_size == 0,
               index=False, float_format="%.8g")
     return len(new)
+
+
+def _add_columns(path: Path, cols: list[str]) -> None:
+    """Extend a file written before ``cols`` grew: new header, empty trailing fields, the old
+    values untouched."""
+    head, *body = path.read_text().splitlines()
+    pad = "," * (len(cols) - len(head.split(",")))
+    path.write_text("\n".join([",".join(cols)] + [ln + pad for ln in body]) + "\n")
+
+
+# ------------------------------------------------------------------- 15:38 signal inputs
+def reversal_universe(cfg: dict) -> list[str]:
+    return list(dict.fromkeys(s for b in cfg["books"].values() if b["type"] == "etf_reversal"
+                              for s in b["universe"]))
+
+
+def signals_path(cfg: dict, day: str, hist: Path | None = None) -> Path:
+    return gen_dir(cfg, hist) / "signals" / f"{day}.json"
+
+
+def load_signals(cfg: dict, hist: Path | None = None) -> dict:
+    """``{day: recorded inputs}``; an unreadable file counts as missing."""
+    out = {}
+    for p in sorted((gen_dir(cfg, hist) / "signals").glob("*.json")):
+        try:
+            out[p.stem] = json.loads(p.read_text())
+        except (OSError, ValueError) as exc:
+            log.warning("unreadable signal file %s: %s", p.name, exc)
+    return out
+
+
+def snapshot_ibs(doc: dict | None, symbols) -> dict:
+    """``{symbol: IBS}`` of the symbols the day's file has a value for."""
+    got = (doc or {}).get("symbols") or {}
+    return {s: float(got[s]["ibs"]) for s in symbols
+            if s in got and got[s].get("ibs") is not None}
+
+
+def record_signals(cfg: dict, client, ts: pd.Timestamp, out=print) -> dict:
+    """Write the reversal universe's 15:38 inputs of today, once (never overwritten). Returns the
+    fetched inputs so the trade decides on the same numbers. A failure is logged, never raised."""
+    today = ts.strftime("%Y-%m-%d")
+    rows: dict = {}
+    try:
+        feed = cfg["alpaca"]["intraday_feed"]
+        syms = reversal_universe(cfg)
+        snaps = client.snapshots(syms, feed)
+        for s in syms:
+            try:
+                trade, bar = snaps[s]["latestTrade"], snaps[s]["dailyBar"]
+                stale = any("t" in x and pd.Timestamp(x["t"]).tz_convert(ET).strftime("%Y-%m-%d")
+                            != today for x in (trade, bar))
+                last, high, low = float(trade["p"]), float(bar["h"]), float(bar["l"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            x = None if stale else ibs_value(last, high, low)
+            if x is not None:
+                rows[s] = {"last": last, "high": high, "low": low, "ibs": x}
+        if not rows:
+            out("  warning: no usable 15:38 snapshot; signal inputs not recorded")
+            return rows
+        p = signals_path(cfg, today)
+        if p.exists():
+            out(f"  signal inputs of {today} already recorded, kept")
+            return rows
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with p.open("x") as fh:
+            json.dump({"date": today, "generation": cfg["generation"],
+                       "timestamp": ts.isoformat(), "feed": feed, "symbols": rows}, fh, indent=1)
+            fh.write("\n")
+        missing = [s for s in syms if s not in rows]
+        out(f"  signal inputs recorded ({len(rows)} symbols"
+            + (f"; missing {', '.join(missing)}" if missing else "") + ")")
+    except Exception as exc:          # recording must not stop trading
+        out(f"  warning: signal inputs not recorded: {exc}")
+    return rows
+
+
+def ibs_check_rows(cfg: dict, frames: dict, signals: dict) -> list[dict]:
+    """Recorded 15:38 IBS against the IBS of the official daily bar, per day and symbol."""
+    bc = next((b for b in cfg["books"].values() if b["type"] == "etf_reversal"), None)
+    out = []
+    for day, doc in signals.items():
+        d = pd.Timestamp(day)
+        if bc is None or d not in frames["close"].index:
+            continue
+        for s, x in snapshot_ibs(doc, reversal_universe(cfg)).items():
+            if s not in frames["close"].columns:
+                continue
+            y = ibs_value(*(float(frames[k].at[d, s]) for k in ("close", "high", "low")))
+            if y is None:             # no official bar yet: try again at the next run
+                continue
+            out.append({"date": day, "symbol": s, "feed": doc.get("feed"), "ibs_snapshot": x,
+                        "ibs_daily": y, "snapshot_entry": x < bc["ibs_entry"],
+                        "snapshot_exit": x > bc["ibs_exit"], "daily_entry": y < bc["ibs_entry"],
+                        "daily_exit": y > bc["ibs_exit"]})
+    return out
 
 
 # ------------------------------------------------------------------------------- data I/O
@@ -667,14 +773,17 @@ def rule_target(cfg: dict, book: str, close: pd.DataFrame, members: list[str], h
 
 
 def replay_model(book: str, cfg: dict, frames: dict, members: list[str], model_rows: pd.DataFrame,
-                 later_sessions, rates: pd.Series | None = None, notes: list | None = None
-                 ) -> list[dict]:
+                 later_sessions, rates: pd.Series | None = None, notes: list | None = None,
+                 signals: dict | None = None) -> list[dict]:
     """Rows to append to ``model_<book>.csv``: every close from the start date (or the day after
     the last recorded row) to the last bar in ``frames``.
 
     ``frames``: ``{"close","high","low"}`` frames (adjusted, dates x tickers). ``members``:
     the tickers the book may use (for a stock book today's member list). ``later_sessions``:
-    ``f(day) -> sessions after day in its month`` (used only on the last bar).
+    ``f(day) -> sessions after day in its month`` (used only on the last bar). ``signals``:
+    the recorded 15:38 inputs (``load_signals``). The ETF reversal decides ONLY on those, never
+    on the official bar, and fills at the official close; a symbol or day without them is held
+    unchanged.
     """
     bcfg = cfg["books"][book]
     typ = bcfg["type"]
@@ -698,14 +807,16 @@ def replay_model(book: str, cfg: dict, frames: dict, members: list[str], model_r
         r = {s: float(rets.iloc[i][s]) for s in held if s in rets.columns
              and np.isfinite(rets.iloc[i][s])} if i > 0 else {}
         target = None
+        src = "daily"
         if typ == "etf_reversal":
-            x = {}
-            for s in bcfg["universe"]:
-                if s in close.columns:
-                    x[s] = ibs_value(float(close.iloc[i][s]), float(frames["high"].iloc[i][s]),
-                                     float(frames["low"].iloc[i][s]))
-            t = etf_targets(x, set(held), bcfg)
-            target = {s: v["weight"] for s, v in t.items() if v["weight"] > 0}
+            x = snapshot_ibs((signals or {}).get(d.strftime("%Y-%m-%d")), bcfg["universe"])
+            src = "snapshot" if x else "none"
+            if x:
+                t = etf_targets(x, set(held), bcfg)
+                target = {s: v["weight"] for s, v in t.items() if v["weight"] > 0}
+                gross = sum(w * r.get(s, 0.0) for s, w in held.items())
+                target.update({s: w * (1 + r.get(s, 0.0)) / (1 + gross)
+                               for s, w in held.items() if s not in x})
             cost = lambda s: float(bcfg["cost_bps"][s])  # noqa: E731
         else:
             if is_month_end_at(idx, i, later_sessions) or (first_ever
@@ -725,7 +836,8 @@ def replay_model(book: str, cfg: dict, frames: dict, members: list[str], model_r
                     "gross_ret": st["gross"], "cost": st["cost"], "turnover": st["turnover"],
                     "exposure": sum(held.values()), "n_pos": len(held),
                     "holdings": fmt_holdings(held), "sub": "",
-                    "generation": cfg["generation"], "version": bcfg["version"]})
+                    "generation": cfg["generation"], "version": bcfg["version"],
+                    "signal_src": src})
     return out
 
 
@@ -757,9 +869,12 @@ def replay_core(book: str, cfg: dict, comp_rows: dict, model_rows: pd.DataFrame,
         held, nav = {}, 100.0
     first_ever = not len(model_rows)
     out = []
+    reversal = [c for c in comps if cfg["books"][c]["type"] == "etf_reversal"]
     for d in todo:
         i = idx.get_loc(pd.Timestamp(d))
         r = {c: float(cr[c].at[d, "ret"]) for c in comps}
+        srcs = [cr[c].at[d, "signal_src"] for c in reversal if "signal_src" in cr[c].columns]
+        src = ("none" if "none" in srcs else "snapshot") if reversal else "daily"
         target = None
         if is_month_end_at(idx, i, later_sessions) or (first_ever
                                                         and bcfg.get("initial_rebalance")):
@@ -778,7 +893,7 @@ def replay_core(book: str, cfg: dict, comp_rows: dict, model_rows: pd.DataFrame,
                     "cost": st["cost"], "turnover": st["turnover"], "exposure": sum(sym.values()),
                     "n_pos": len(sym), "holdings": fmt_holdings(sym),
                     "sub": fmt_holdings(held), "generation": cfg["generation"],
-                    "version": bcfg["version"]})
+                    "version": bcfg["version"], "signal_src": src})
     return out
 
 
@@ -888,11 +1003,20 @@ def compute_signals(cfg: dict, frames: dict, ctx: dict, held: dict, later_sessio
         bc = cfg["books"][b]
         t = bc["type"]
         if t == "etf_reversal":
-            x = {s: ibs_value(float(close[s].iloc[-1]), float(frames["high"][s].iloc[-1]),
-                              float(frames["low"][s].iloc[-1])) for s in bc["universe"]
-                 if s in close.columns}
+            if "snapshots" in ctx:          # record: the 15:38 inputs, as the books decided
+                got = snapshot_ibs(ctx["snapshots"].get(out["asof"]), bc["universe"])
+                x = {s: got.get(s) for s in bc["universe"]}
+                source = "snapshot" if got else "none"
+            else:                           # `signals` preview from daily bars
+                x = {s: ibs_value(float(close[s].iloc[-1]), float(frames["high"][s].iloc[-1]),
+                                  float(frames["low"][s].iloc[-1])) for s in bc["universe"]
+                     if s in close.columns}
+                source = "daily"
             et = etf_targets(x, set(held.get(b, {})), bc)
-            out[b] = {"signals": [{"symbol": s, **v} for s, v in et.items()]}
+            for v in et.values():
+                if source != "daily" and v["ibs"] is None and v["hold"]:
+                    v["weight"] = float(bc["slot"])        # no decision: still held
+            out[b] = {"source": source, "signals": [{"symbol": s, **v} for s, v in et.items()]}
         elif t in ("ndx_momentum", "rotation"):
             mem = ctx["members"].get(b) or []
             try:
@@ -1134,6 +1258,9 @@ def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
         out(f"skipped: generation {cfg['generation']} starts {cfg['start']}")
         return 0
 
+    # before any early exit: the model book needs the inputs whatever the account or approval says
+    recorded = record_signals(cfg, client, ts, out) if execute and ok else {}
+
     approved = load_approved()
     status = book_status(cfg, approved)
     for b in book_ids(cfg):
@@ -1209,6 +1336,8 @@ def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
             hi[s], lo[s] = float(db["h"]), float(db["l"])
         except (KeyError, TypeError):
             continue
+    for s, v in recorded.items():          # trade on exactly the numbers that were recorded
+        last[s], hi[s], lo[s] = v["last"], v["high"], v["low"]
     env = TradeEnv(cfg, client, today, last, hi, lo, reb, umap, rates)
     allowed = set(syms) | held_syms
     out(f"\nlast trading day of the month: {reb}; T-bill series: {rsrc}")
@@ -1427,6 +1556,10 @@ def run_record(cfg: dict, client=None, now: datetime | None = None, frames: dict
     hist = Path(hist or HISTORY)
     gd = gen_dir(cfg, hist)
     res = RecordResult()
+    today = pd.Timestamp(now or now_utc()).tz_convert(ET).strftime("%Y-%m-%d")
+    if today < str(cfg["start"]):          # nothing to record yet: no downloads either
+        res.notes.append(f"generation {cfg['generation']} starts {cfg['start']}")
+        return res
     sp = gd / "state.json"
     state = json.loads(sp.read_text()) if sp.exists() else None
     src = {}
@@ -1470,6 +1603,7 @@ def run_record(cfg: dict, client=None, now: datetime | None = None, frames: dict
                 res.notes.append(f"calendar unavailable ({exc}); month end approximated")
         return approx_later_sessions(d)
 
+    signals = load_signals(cfg, hist)
     order = [b for b in book_ids(cfg) if btype(cfg, b) != "portfolio"] + \
         [b for b in book_ids(cfg) if btype(cfg, b) == "portfolio"]
     for book in order:
@@ -1485,7 +1619,8 @@ def run_record(cfg: dict, client=None, now: datetime | None = None, frames: dict
             cols = [c for c in umap[book] if c in frames["close"].columns]
             sub = {k: v[[c for c in cols if c in v.columns]]
                    for k, v in frames.items() if k in ("close", "high", "low")}
-            rows = replay_model(book, cfg, sub, umap[book], old, later, rates, res.notes)
+            rows = replay_model(book, cfg, sub, umap[book], old, later, rates, res.notes,
+                                signals)
         res.model_rows[book] = append_rows(path, rows, MODEL_COLS, ["date"])
     held, mstate = {}, {}
     for book in book_ids(cfg):
@@ -1501,7 +1636,11 @@ def run_record(cfg: dict, client=None, now: datetime | None = None, frames: dict
             mr = read_rows(gd / f"model_{b}.csv", MODEL_COLS)
             core_now = {k: float(v) for k, v in
                         (p.split(":") for p in str(mr["sub"].iloc[-1]).split("|") if p)}
-    ctx = {"members": umap, "rates": rates}
+    append_rows(gd / "ibs_check.csv",
+                ibs_check_rows(cfg, frames, {k: v for k, v in signals.items()
+                                             if k >= str(cfg["start"])}),
+                IBS_CHECK_COLS, ["date", "symbol"])
+    ctx = {"members": umap, "rates": rates, "snapshots": signals}
     sigs = compute_signals(cfg, {k: frames[k] for k in ("close", "high", "low")}, ctx, held,
                            later, core_now=core_now)
     astate = {}
@@ -1618,6 +1757,10 @@ def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
     alloc = read_rows(gd / "allocations.csv", ALLOC_COLS)
     status = book_status(cfg, load_approved(hist))
     led = load_ledger(cfg, hist)
+    started = pd.Timestamp(now or now_utc()).tz_convert(ET).strftime("%Y-%m-%d") \
+        >= str(cfg["start"])
+    if bench is None and not started:      # nothing to compare with yet
+        bench = {}
     if bench is None:
         bench = fetch_benchmarks(sorted({b["benchmark"] for b in cfg["books"].values()}),
                                  (pd.Timestamp(cfg["start"]) - pd.Timedelta(days=10))
@@ -1674,6 +1817,11 @@ def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
             sub = [{"component": k, "weight": float(v)} for k, v in
                    parse_holdings(mr["sub"].iloc[-1]).items()]
         stt = status[bid]
+        source = None
+        if any(btype(cfg, c) == "etf_reversal" for c in [bid, *components_of(cfg, bid)]):
+            src = mr["signal_src"] if "signal_src" in mr.columns else pd.Series(dtype=object)
+            source = {"time": "15:38 ET", "feed": cfg["alpaca"]["intraday_feed"],
+                      "days_without": int((src == "none").sum())}
         books.append({
             "id": bid, "name": bc["name"], "type": bc["type"], "benchmark": bc["benchmark"],
             "sleeve": bc["sleeve"], "record": bc["record"], "version": stt["version"],
@@ -1692,6 +1840,7 @@ def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
             "benchmark_nav": bnav,
             "return_since_start": since,
             "signals": sig_,
+            "signal_source": source,
             "sub_sleeves": sub,
             "implementation_shortfall": short,
             "leaders": (state.get("leaders") or {}).get(bid),
@@ -1711,7 +1860,8 @@ def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
                       "start (1/6). Orders are netted per symbol; a virtual ledger gives every "
                       "book its own shares and cash.",
                       "Model book: rules applied at daily closes, 5 bp per side on stocks and "
-                      "ETF rotation, 2 bp (IWM 4 bp) on the reversal ETFs, no execution risk.",
+                      "ETF rotation, 2 bp (IWM 4 bp) on the reversal ETFs, no execution risk. "
+                      "The reversal decides on the 15:38 ET snapshot and fills at the close.",
                       "Alpaca book: market-on-close orders in a paper account; the intraday "
                       "signal uses IEX bars, whose high and low can differ from the "
                       "consolidated tape. A book awaiting approval is recorded as a model "

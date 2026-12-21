@@ -10,6 +10,8 @@ const pending = (b) => b.approval && b.approval !== "active";
 const statusPill = (b) => `<span class="pill stage${pending(b) ? "" : " held"}">v${esc(b.version ?? 1)} · ${pending(b) ? "awaiting approval" : "active"}</span>`;
 const pcts = (x, nd = 1) => `${(100 * x).toFixed(nd)}%`;
 const hasRows = (b) => (b.model?.nav?.length || 0) > 0;
+const startWord = (day) => `${String(day) > new Date().toISOString().slice(0, 10) ? "Starts" : "Started"} ${dLong(day)}`;
+const sourceLine = (src) => src ? `Reversal signals come from the ${esc(src.time)} snapshot (${esc(String(src.feed).toUpperCase())}), not the official close; ${src.days_without} ${src.days_without === 1 ? "day" : "days"} had none, with the reversal holding left unchanged.` : "";
 const load = () => getJSON("data/paper.json").catch(() => null);
 
 function holdChips(list, basis) {
@@ -28,6 +30,7 @@ function signalLine(b) {
     return s.rebalance_today ? `Rebalance today. Target: ${esc(t)}.` : `No trade today. Next rebalance about ${s.next_rebalance ? dLong(s.next_rebalance) : "at month end"}.`;
   }
   if (s.signals) {
+    if (s.source === "none") return "No 15:38 ET snapshot for the last close: no decision, holdings unchanged.";
     const ent = s.signals.filter((x) => x.entry).map((x) => x.symbol), held = s.signals.filter((x) => x.weight > 0).map((x) => x.symbol);
     return `${held.length ? `Long ${esc(held.join(", "))}.` : "Flat."}${ent.length ? ` New entry signal: ${esc(ent.join(", "))}.` : " No new entry signal."}`;
   }
@@ -45,7 +48,7 @@ function card(b, start) {
   const fig = (k, v) => `<div class="pf"><div class="pk">${k}</div><div class="pv n ${isNum(v) ? dir(v) : ""}">${isNum(v) ? fSgnPct(v, 2) : "–"}</div></div>`;
   if (!hasRows(b)) {
     return `<a class="pcard" href="#/paper/${esc(b.id)}"><div class="pt"><b>${esc(short(b.name))}</b><span class="mu">vs ${esc(b.benchmark)}</span></div>
-      <p class="pl">${statusPill(b)}</p><p class="mu pwait">Started ${dLong(b.start || start)}, first close pending.</p></a>`;
+      <p class="pl">${statusPill(b)}</p><p class="mu pwait">${startWord(b.start || start)}, first close pending.</p></a>`;
   }
   return `<a class="pcard" href="#/paper/${esc(b.id)}"><div class="pt"><b>${esc(short(b.name))}</b><span class="mu">vs ${esc(b.benchmark)}</span></div>
     <p class="pl">${statusPill(b)}</p>
@@ -77,7 +80,7 @@ export async function paperSection(slot) {
   if (!d?.books?.length) { slot.innerHTML = ""; return; }
   const waiting = d.books.every((b) => !hasRows(b));
   slot.innerHTML = `<section class="pane paper" aria-label="Paper book">
-    <div class="ph"><h2>Paper book</h2><span class="r">${waiting ? `Started ${dLong(d.start)}, first close pending` : `since ${dLong(d.start)} · as of ${dLong(d.asof)}`}</span><button class="info-btn" data-info="info-paper" aria-label="Explain">i</button></div>
+    <div class="ph"><h2>Paper book</h2><span class="r">${waiting ? `${startWord(d.start)}, first close pending` : `since ${dLong(d.start)} · as of ${dLong(d.asof)}`}</span><button class="info-btn" data-info="info-paper" aria-label="Explain">i</button></div>
     <div class="info" id="info-paper">${NOTE} Six frozen research results are run forward from ${dLong(d.start)} (generation ${esc(d.generation ?? 2)}), with nothing tuned afterwards; a change needs a new research record, a pull request and the owner's approval before it reaches Alpaca, and a book awaiting approval is only modelled. The six share <b>one account</b>, with equal sleeves at the start; their orders are netted per symbol, and a virtual ledger gives each book its own shares. The <b>model</b> applies the rules exactly at each close from free data. The <b>Alpaca paper</b> account sends the same signals as real market-on-close orders to a paper account. Their gap is the <b>implementation shortfall</b>: what fills, slippage and timing cost compared with the rules on paper.</div>
     <div class="pad">${accountBlock(d)}<div class="pgrid">${d.books.map((b) => card(b, d.start)).join("")}</div>
     <p class="foot-note">${NOTE}</p></div></section>`;
@@ -104,7 +107,7 @@ export async function paperDetail(view, id) {
     <div class="say"><div class="crumb"><a href="#/strategies">Strategies</a> / Paper book</div>
       <h1 class="wide">${esc(b.name)}</h1>
       <div class="ts-pills"><span class="pill stage">Paper trading</span><span class="pill stage">vs ${esc(b.benchmark)}</span>${statusPill(b)}<span class="pill stage">${b.status === "running" ? "running" : "first close pending"}</span></div>
-      <p class="lede">${NOTE} Started ${dLong(b.start || d.start)}${hasRows(b) ? `, ${n} ${n === 1 ? "close" : "closes"} recorded, as of ${dLong(d.asof)}` : ", first close pending"}. <a class="linkb" href="#/s/${esc(b.record)}">Research record</a></p></div>
+      <p class="lede">${NOTE} ${startWord(b.start || d.start)}${hasRows(b) ? `, ${n} ${n === 1 ? "close" : "closes"} recorded, as of ${dLong(d.asof)}` : ", first close pending"}. <a class="linkb" href="#/s/${esc(b.record)}">Research record</a></p>${b.signal_source ? `<p class="foot-note">${sourceLine(b.signal_source)}</p>` : ""}</div>
     <section class="pane ts-strip"><div class="ph"><h2>Return since start</h2></div><div id="pp-figs"></div></section>
     <div class="ts-body" style="margin-top:16px">
       <section class="card"><div class="card-head"><div class="title-row"><h2>NAV since start</h2></div><span class="meta">model, Alpaca paper, ${esc(b.benchmark)}</span></div><div id="pp-nav"></div><p class="foot-note" id="pp-nnote"></p></section>
@@ -125,7 +128,7 @@ export async function paperDetail(view, id) {
   const m = nav(b.model?.nav), a = nav(al?.nav), bm = nav(b.benchmark_nav);
   const dates = [...new Set([...Object.keys(m), ...Object.keys(a), ...Object.keys(bm)])].sort();
   const col = (k) => cssVar(`--s${k}`);
-  if (dates.length < 2) $nav(view, `<div class="empty">${hasRows(b) ? "The chart appears after the second close." : `Started ${dLong(b.start || d.start)}, first close pending.`}</div>`);
+  if (dates.length < 2) $nav(view, `<div class="empty">${hasRows(b) ? "The chart appears after the second close." : `${startWord(b.start || d.start)}, first close pending.`}</div>`);
   else {
     lineChart(view.querySelector("#pp-nav"), { dates, height: 280, zeroLine: true, yFormat: (v) => fSgnPct(v, 1), series: [
       { name: "Model", values: dates.map((x) => m[x] ?? null), color: col(1), width: 2 },
@@ -144,7 +147,7 @@ export async function paperDetail(view, id) {
   // signals
   const sg = b.signals || {};
   view.querySelector("#pp-sig").innerHTML = `<p class="lede-s" style="color:var(--ink)">${signalLine(b)}</p>` + (sg.signals
-    ? table({ head: ["ETF", "IBS", "Rule says"], rows: sg.signals.map((x) => ({ cells: [`<b>${esc(x.symbol)}</b>`, fNum(x.ibs, 2), x.entry ? `<span class="hot">buy (IBS below the entry level)</span>` : x.hold ? "hold" : "flat"] })) }) + `<p class="foot-note">IBS = where the close sits in the day's range (0 = at the low). The rule buys when it is below 0.15 and sells above 0.5.</p>`
+    ? table({ head: ["ETF", "IBS", "Rule says"], rows: sg.signals.map((x) => ({ cells: [`<b>${esc(x.symbol)}</b>`, fNum(x.ibs, 2), x.entry ? `<span class="hot">buy (IBS below the entry level)</span>` : x.hold ? "hold" : "flat"] })) }) + `<p class="foot-note">IBS = where the 15:38 ET price sits in the day's range so far (0 = at the low). The rule buys when it is below 0.15 and sells above 0.5.</p>`
     : sg.target ? table({ head: ["Target symbol", "Weight"], rows: sg.target.map((x) => ({ cells: [`<b>${esc(x.symbol)}</b>`, fPct(x.weight, 0)] })) }) : "");
   if (b.sub_sleeves?.length) {
     view.querySelector("#pp-sig").insertAdjacentHTML("beforeend", table({ head: ["Sub-sleeve", "Share of the book"], align: ["l", "r"], rows: b.sub_sleeves.map((x) => ({ cells: [`<b>${esc(x.component)}</b>`, fPct(x.weight, 1)] })) }) + `<p class="foot-note">The core book holds each component as its own sub-sleeve: the shares drift with the components' returns and are reset to inverse-volatility weights at each month end.</p>`);
