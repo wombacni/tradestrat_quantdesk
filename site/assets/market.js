@@ -3,6 +3,7 @@
 // and a chart, the Backdrop (where today's readings sit in the past year) and what stands out.
 // Volatility is shown the way a trader uses it: "how big is a normal day / month, and is today unusual?"
 import { lineChart, rotationChart, miniChart, cssVar, fmtDate } from "./charts.js";
+import { mountTicker, unmountTicker } from "./ticker.js";
 import { $, $$, getJSON, pct, sgnPct, num, sgn, cls, esc, price, stat, head, bindInfo, seg, bindSeg, chips, level, zbar, toHome, homeZone, pageHead, longDate, gauge } from "./util.js";
 
 const state = { days: 252, group: "All", window: "1d", asset: null, per: "1d", tab: "unusual" };
@@ -30,7 +31,7 @@ const safeFile = (t) => t.replace("^", "_");
 export async function marketView(view, sub = "overview", arg = null) {
   let m;
   try { m = await getJSON("data/market.json"); }
-  catch (e) { view.innerHTML = `<div class="empty">No market data in this build yet.</div>`; return; }
+  catch (e) { unmountTicker(); view.innerHTML = `<div class="empty">No market data in this build yet.</div>`; return; }
   M = m; ctx = null;
   if (!TABS.some(([k]) => k === sub)) sub = "overview";
   const intra = m.intraday;
@@ -55,6 +56,7 @@ export async function marketView(view, sub = "overview", arg = null) {
   else if (sub === "rotation") rotation(body, m);
   else volatility(body, m, arg || state.asset || m.benchmark);
   bindInfo(body);
+  mountTicker(m);
 }
 
 // ------------------------------------------------------------------ headlines (generated from the data)
@@ -112,6 +114,7 @@ function overview(root, m) {
   const facts = backdrop(m, by);
 
   root.innerHTML = `
+    ${todayStrip(m, by)}
     <div class="grid">
       <div class="stack">
         <section class="pane p-mkts" aria-label="Markets">
@@ -131,6 +134,7 @@ function overview(root, m) {
     </div>
     <div class="foot"><span><kbd>/</kbd> find</span><span><kbd>←</kbd> <kbd>→</kbd> switch table</span><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>esc</kbd> clear</span></div>`;
 
+  root.querySelector(".today")?.addEventListener("click", (e) => { const b = e.target.closest("button[data-pick]"); if (b) ctx.pick(b.dataset.pick); });
   const tabsEl = $("#mk-t"), table = $("#mk-table"), selEl = $("#sel");
   let list = [], token = 0;
 
@@ -232,6 +236,16 @@ function overview(root, m) {
   ctx = {
     next: (d) => { const o = order(), i = (o.indexOf(state.tab) + d + o.length) % o.length; show(o[i]); },
     move: (d) => { const rows = $$("button.mrow[data-i]", table), i = rows.findIndex((r) => r.classList.contains("sel")); const n = Math.max(0, Math.min(rows.length - 1, i + d)); select(n, true); },
+    pick: (key) => {
+      for (const t of TAB) {
+        const k = t.rows.findIndex((r) => r.key === key);
+        if (k < 0) continue;
+        if (t.sectors) { state.tab = t.id; drawTabs(); drawTable(); select(Math.max(0, list.findIndex((r) => r.key === key))); } else show(t.id, k);
+        $("#sel")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        return true;
+      }
+      return false;
+    },
     find: (q) => {
       const s = q.trim().toLowerCase(); if (!s) return false;
       for (const t of TAB) {
@@ -248,6 +262,24 @@ function overview(root, m) {
   // the biggest move is selected first, like the mock-up
   select(0);
   if (pendingFind) { const q = pendingFind; pendingFind = null; ctx.find(q); }
+}
+
+/** "Today" strip: the main indices, VIX, the 10-year yield and how many sectors are up. Figures come straight from market.json. */
+function todayStrip(m, by) {
+  const tile = (key, label, val, chg, txt, sub) => `<button class="tt" ${key ? `data-pick="${esc(key)}"` : "tabindex=\"-1\""}><span class="tl">${label}</span><span class="n tv">${val}</span><span class="n ${cls(chg)}">${txt}</span>${sub ? `<small>${sub}</small>` : ""}</button>`;
+  const px = (t, label) => { const a = by[t]; return a && a.ret_1d != null ? tile(t, label, fmtLevel(a.last), a.ret_1d, sgnPct(a.ret_1d, 2)) : ""; };
+  const r = m.regime || {};
+  const vix = r.vix != null ? tile("^VIX", "VIX", num(r.vix, 1), r.vix_change_1d, r.vix_change_1d == null ? "–" : `${sgn(r.vix_change_1d, 1)} pt`) : "";
+  const y10 = (m.world || []).flatMap((c) => c.items).find((i) => i.kind === "yield" && i.key === "US10Y" && !i.missing);
+  const rate = y10 ? tile("US10Y", "US 10Y yield", `${y10.last.toFixed(2)}%`, y10.chg_1d, sgnBp(y10.chg_1d)) : "";
+  const sec = m.assets.filter((a) => a.group === "Sectors" && a.ret_1d != null).sort((a, b) => b.ret_1d - a.ret_1d);
+  let breadth = "";
+  if (sec.length >= 4) {
+    const up = sec.filter((a) => a.ret_1d > 0).length;
+    breadth = tile("", "Sectors up", `${up} of ${sec.length}`, up - sec.length / 2, `top ${esc(shortName(sec[0].ticker))} ${sgnPct(sec[0].ret_1d, 1)}`, `lowest: ${esc(shortName(sec.at(-1).ticker))} ${sgnPct(sec.at(-1).ret_1d, 1)}`);
+  }
+  const tiles = [px("^GSPC", "S&amp;P 500"), px("^NDX", "Nasdaq-100"), px("DIA", "Dow"), px("IWM", "Russell 2000"), vix, rate, breadth].filter(Boolean).join("");
+  return tiles ? `<section class="today" aria-label="Today in the markets">${tiles}</section>` : "";
 }
 
 /** Backdrop rows: value + where it sits in the past year (gauge only when the data has a range). */
