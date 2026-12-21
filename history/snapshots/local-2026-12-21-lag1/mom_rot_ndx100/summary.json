@@ -1,0 +1,47 @@
+{
+ "id": "mom_rot_ndx100",
+ "name": "Momentum rotation, Nasdaq-100 members as of each date (lag 1)",
+ "family": "momentum_rotation",
+ "verdict": "no_edge",
+ "verdict_text": "Information ratio is positive but its 95% interval includes zero: no demonstrated edge over the benchmark. Lag 1: signal on data through t-1, filled at the close of t (frozen parameters; lag 0 on the same days: IR +0.68).",
+ "metric": "information_ratio",
+ "benchmark": "QQQ",
+ "benchmarks": [
+  "SPY",
+  "ew:ndx100"
+ ],
+ "point": 0.4956995274000129,
+ "lo": -0.007431452715350662,
+ "hi": 0.9799571423383105,
+ "double_cost": 0.4667708469280517,
+ "deflated_sharpe": 0.3848407146169449,
+ "n_trials": 36,
+ "period": [
+  "2010-03-01",
+  "2021-12-31"
+ ],
+ "source": "Local store, Yahoo daily bars (adjusted), point-in-time membership",
+ "run_date": "2026-12-21",
+ "universe": "Nasdaq-100 members as of each date (2007-02 on)",
+ "stage": "research",
+ "lag": 1,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.5638981783792718,
+  "lo": -0.37649256886767074,
+  "hi": 1.4265251411509325,
+  "read_count": 2
+ },
+ "caveats": [
+  "LAG 1: signal on data through the close of t-1, filled at the close of t; frozen parameters of the 14 Dec record, no re-tuning, the walk-forward path is replaced by the frozen parameters on every day",
+  "Holdout read a second time (lag 1 rerun of the same frozen parameters)",
+  "No delisted stocks in the store: members without prices are missing from the universe and from the equal-weight benchmark alike",
+  "No point-in-time Nasdaq-100 list before 2007-02-01, so none is used",
+  "Nasdaq-100 change log from Wikipedia, patched in four places (docs/DATA.md)",
+  "Members with prices: 57% in 2007, 78% in 2016, 93% in 2021 (see meta)",
+  "Parameters chosen on 2007/2002-2021 only; holdout 2022 onward read once"
+ ]
+}

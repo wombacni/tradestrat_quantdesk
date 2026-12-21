@@ -47,6 +47,7 @@ OUT = ROOT / "history" / "snapshots" / RUN
 ORIG = ["SPY", "QQQ", "IWM", "DIA"]
 ORIG_COSTS = CFG["optimisation"]["cost_bps_per_side"]
 TD = rm.TD
+LAG = 0  # execution lag (--lag): 1 = decided on the bar of t-1, filled at the close of t
 sl, sharpe, cagr, max_dd = rm.sl, rm.sharpe, rm.cagr, rm.max_dd
 PRIOR_TRIALS = 12
 YESTERDAY = ROOT / "history" / "snapshots" / "local-2026-12" / "meanrev_index_etf"
@@ -92,7 +93,8 @@ def gates(d: dict) -> dict:
 
 def positions(d, cols, ibs_entry=0.2, exit_rule="next_close", gate=None) -> pd.DataFrame:
     c, h, lo = d["close"][cols], d["high"][cols], d["low"][cols]
-    return mi.ibs_positions(c, h, lo, h.shift(1), ibs_entry, exit_rule, gate)
+    pos = mi.ibs_positions(c, h, lo, h.shift(1), ibs_entry, exit_rule, gate)
+    return pos.shift(LAG).fillna(0.0) if LAG else pos
 
 
 def slot_weights(pos: pd.DataFrame) -> pd.DataFrame:
@@ -916,7 +918,18 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("stage", choices=["fresh", "opt", "book", "dax", "all"])
+    ap.add_argument("--lag", type=int, default=0,
+                    help="execution lag (1 = IBS of the previous day's bar, filled at today's "
+                    "close). Re-runs the walk-forward, so it needs --run (never overwrite a run)")
+    ap.add_argument("--run", default=None, help="output run folder name under history/snapshots")
     args = ap.parse_args(argv)
+    if args.lag:
+        global LAG, OUT
+        if not args.run:
+            ap.error("--lag needs --run so that the existing records are not overwritten")
+        LAG = args.lag
+    if args.run:
+        OUT = ROOT / "history" / "snapshots" / args.run
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
                         datefmt="%H:%M:%S")
     if args.stage in ("fresh", "all"):

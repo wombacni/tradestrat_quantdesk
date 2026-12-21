@@ -1,0 +1,44 @@
+{
+ "id": "portfolio_core",
+ "name": "Core book: momentum and ETF reversal (inverse volatility) (lag 1)",
+ "family": "portfolio",
+ "stage": "research",
+ "verdict": "lags_benchmark",
+ "verdict_text": "P3 inverse-volatility book of the three LAG-1 component paths (frozen parameters). Headline 2010-09-01 to 2021-12-31: Sharpe 0.89 [0.42, 1.46] against SPY 1.00; IR vs SPY -0.31 [-0.69, +0.03]. Holdout 2022 onward: Sharpe 0.85. Lag 0 on the same days: Sharpe 1.09.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "benchmarks": [
+  "QQQ"
+ ],
+ "universe": "Nasdaq-100 and S&P 500 momentum rotation and index-ETF reversal (out-of-sample records), monthly inverse-volatility weights",
+ "point": 0.8934714351563319,
+ "lo": 0.4244337638758934,
+ "hi": 1.4563353629629052,
+ "double_cost": 0.8205088805930494,
+ "deflated_sharpe": 0.7334946449152182,
+ "n_trials": 554,
+ "period": [
+  "2010-09-01",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-21",
+ "lag": 1,
+ "source": "Lag-1 component records in this run folder; SPY from the local store",
+ "holdout": {
+  "period": [
+   "2022-01-01",
+   "2026-12-11"
+  ],
+  "point": 0.8467891454543486,
+  "lo": 0.035478694846535264,
+  "hi": 1.7871919481810667,
+  "read_count": 2,
+  "information_ratio": 0.057566730112157245,
+  "ir_lo": -0.840686351594001,
+  "ir_hi": 0.9198966195781978
+ },
+ "caveats": [
+  "LAG 1 components (frozen parameters, no re-tuning); the components were chosen after their results were seen, so the combination is optimistic",
+  "Components' walk-forward paths replaced by frozen-parameter paths; oos flags of the 14 Dec records"
+ ]
+}
