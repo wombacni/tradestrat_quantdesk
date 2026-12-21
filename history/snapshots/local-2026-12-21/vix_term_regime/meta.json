@@ -1,0 +1,19 @@
+{
+ "strategy_id": "vix_term_regime",
+ "family": "vix_regime",
+ "run_at": "2026-12-21T17:29:52.503869+00:00",
+ "git_sha": "d56bf1e",
+ "command": "python scripts/research_vix.py s1 final",
+ "config": "config/research/vix.yaml",
+ "data_source": "local store (Yahoo daily adjusted close): SPY, ^VIX, ^VIX3M, BIL (SHY before 2007-05)",
+ "run_date": "2026-12-21",
+ "cash": "idle weight earns BIL (SHY before 2007-05-30)",
+ "execution": "weight decided at the close of t from inputs through t-1, entered at the close of t, earns from t+1",
+ "costs": "5 bp per side on SPY and 1 bp on BIL, on |change in weight|; ret_2x at double",
+ "returns_csv": "ret = walk-forward out-of-sample path (calendar-year folds, plateau choice); holdout rows use the frozen choice",
+ "known_biases": [
+  "VIX/VIX3M ratio is a cash-index proxy for term structure, not a futures basis",
+  "Daily-return realised variance proxy for VRP (S3)",
+  "Few independent stress episodes"
+ ]
+}
