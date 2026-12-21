@@ -33,9 +33,19 @@ Exception: rules that use an intraday price observed before 15:40 (1-minute bars
 | T2 | Sector-relative research per plan, lag-1 headline | Sonnet | PR #14 | DONE, merged: null result, all 5 fail |
 | T3 | VIX research per plan, lag-1 headline | Sonnet | PR #15 | DONE, merged: no overlay passes; S1 research-only |
 | T4a | Data layer design + API-limit research -> `docs/DATA_LAYER.md` | Opus | main | DONE 19:40 |
-| T4b | Data layer build per T4a (WP0 smoke test first; 30-min cadence; cache on branch market-cache) | Sonnet | PR #16 | DONE, merged 22:33; live check running |
-| T6 | Paper model book: replay the ETF reversal from the 15:38 inputs (or label it a lag-0 upper bound); compare the IEX and SIP high/low (see docs/research/realism-lag1.md) | Sonnet | | pending, after T4b |
+| T4b | Data layer build per T4a (WP0 smoke test first; 30-min cadence; cache on branch market-cache) | Sonnet | PR #16 | DONE, merged 22:33; fixes from the first live run in PR #19 |
+| T6 | Paper model book: replay the ETF reversal from the 15:38 inputs (or label it a lag-0 upper bound); compare the IEX and SIP high/low (see docs/research/realism-lag1.md) | Sonnet | PR #18 | DONE, merged 22:41 (the IEX and official IBS are logged daily in `ibs_check.csv` from 4 Jan) |
+| T7 | Strategies page: overlay tests listed apart, method notes for the sector strategies | main session | PR #17 | DONE, merged 22:36 |
 | T5 | Opus review of each, feedback, merge PRs after green CI, update this file | main session | | ongoing |
+
+## Open after this batch
+Owner decisions and setup:
+- Twelve Data Basic is licensed for internal, non-display use and the site is public: keep `display` on, upgrade, or switch it off in `config/data_sources.yaml`.
+- Paper book: flatten the Alpaca paper account, create the `paper-approval` environment with yourself as reviewer, then run "Paper book approval" per book. Until then the books only record as models from 4 Jan 2027.
+- Optional free keys `FINNHUB_API_KEY` and `FRED_API_KEY` add a third quote source and a yield check.
+- If a held reversal ETF has no 15:38 snapshot value, the live book sells it while the model book holds it. Holding in both would be more consistent; it changes trading behaviour, so it waits for the owner.
+
+Small follow-ups: rerun the VIX overlays on the lag-1 base records; complete `frozen_params` in the research records.
 
 ## How to resume (for a fresh session)
 `git fetch && gh pr list && git branch -a | grep worktree-agent && git worktree list`. Each agent branch has a
