@@ -4,8 +4,10 @@
 benchmark: SPY
 history_years: 6            # enough for 5-year volatility percentiles
 
-# World markets board at the top of the Overview, by category. Equities and commodities come
-# from Yahoo (indices, front-month futures); yields from the first source that answers:
+# World markets board at the top of the Overview, by category. Which source feeds each item is
+# decided by config/data_sources.yaml (Twelve Data first where the plan serves it, Yahoo for
+# indices and futures, official feeds for yields; docs/DATA_LAYER.md). The legacy rule below
+# still applies in degraded mode: yields from the first source that answers:
 # yahoo (CBOE yield indices, live), treasury / fred (US Treasury, daily, ~1 day lag) or bundesbank
 # (daily term structure of German Federal securities, ~1 day lag). Swap for Bloomberg later.
 world:
@@ -28,6 +30,12 @@ world:
     US30Y: {name: US 30Y, sub: Treasury yield, yield: ["yahoo:^TYX", "treasury:30 Yr", fred:DGS30]}
     DE2Y: {name: Bund 2Y, sub: German yield, yield: [bundesbank:D.I.ZST.ZI.EUR.S1311.B.A604.R02XX.R.A.A._Z._Z.A]}
     DE10Y: {name: Bund 10Y, sub: German yield, yield: [bundesbank:D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A]}
+
+  FX:
+    EURUSD=X: {name: EUR/USD, sub: Euro per dollar}
+    JPY=X: {name: USD/JPY, sub: Yen per dollar}
+    GBPUSD=X: {name: GBP/USD, sub: Pound per dollar}
+    DX-Y.NYB: {name: Dollar index, sub: DXY}
 
 groups:
   US ETFs:
