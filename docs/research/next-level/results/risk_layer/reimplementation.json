@@ -1,0 +1,296 @@
+{
+ "tech_momentum|bare": {
+  "correlation": 1.0,
+  "sharpe_gap": 1.1657341758564144e-15,
+  "largest_daily_difference": 1.6653345369377348e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "tech_momentum|headline": {
+  "correlation": 1.0,
+  "sharpe_gap": 2.4424906541753444e-15,
+  "largest_daily_difference": 1.942890293094024e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "tech_momentum|R2": {
+  "correlation": 1.0,
+  "sharpe_gap": 4.996003610813204e-16,
+  "largest_daily_difference": 1.942890293094024e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "tech_momentum|R4": {
+  "correlation": 1.0,
+  "sharpe_gap": 2.9976021664879227e-15,
+  "largest_daily_difference": 2.498001805406602e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "tech_momentum|R5": {
+  "correlation": 0.9999999999999999,
+  "sharpe_gap": 6.8833827526759706e-15,
+  "largest_daily_difference": 2.220446049250313e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "tech_momentum|R8": {
+  "correlation": 1.0,
+  "sharpe_gap": 1.27675647831893e-14,
+  "largest_daily_difference": 1.942890293094024e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_ndx100|bare": {
+  "correlation": 1.0,
+  "sharpe_gap": -2.6645352591003757e-15,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_ndx100|headline": {
+  "correlation": 1.0,
+  "sharpe_gap": 1.4432899320127035e-15,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_ndx100|R2": {
+  "correlation": 1.0,
+  "sharpe_gap": -1.2212453270876722e-15,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_ndx100|R4": {
+  "correlation": 0.9999999999999999,
+  "sharpe_gap": 1.9984014443252818e-15,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_ndx100|R5": {
+  "correlation": 1.0,
+  "sharpe_gap": 1.887379141862766e-15,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_ndx100|R8": {
+  "correlation": 1.0,
+  "sharpe_gap": 5.773159728050814e-15,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_sp500|bare": {
+  "correlation": 0.9999999999999998,
+  "sharpe_gap": 3.3306690738754696e-16,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_sp500|headline": {
+  "correlation": 0.9999999999999999,
+  "sharpe_gap": 2.3869795029440866e-15,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_sp500|R2": {
+  "correlation": 1.0,
+  "sharpe_gap": 1.7763568394002505e-15,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_sp500|R4": {
+  "correlation": 1.0,
+  "sharpe_gap": 8.881784197001252e-16,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_sp500|R5": {
+  "correlation": 0.9999999999999998,
+  "sharpe_gap": 3.608224830031759e-15,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_sp500|R8": {
+  "correlation": 1.0,
+  "sharpe_gap": 7.105427357601002e-15,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_sectors|bare": {
+  "correlation": 0.9999999999999998,
+  "sharpe_gap": -6.661338147750939e-16,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_sectors|headline": {
+  "correlation": 1.0,
+  "sharpe_gap": 2.3869795029440866e-15,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_sectors|R2": {
+  "correlation": 1.0,
+  "sharpe_gap": -1.4988010832439613e-15,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_sectors|R4": {
+  "correlation": 1.0,
+  "sharpe_gap": 3.885780586188048e-16,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_sectors|R5": {
+  "correlation": 0.9999999999999998,
+  "sharpe_gap": 3.7192471324942744e-15,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "mom_rot_sectors|R8": {
+  "correlation": 0.9999999999999998,
+  "sharpe_gap": 1.0727529975440575e-14,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "dual_momentum_etf|bare": {
+  "correlation": 0.9999999999999998,
+  "sharpe_gap": -2.220446049250313e-16,
+  "largest_daily_difference": 2.220446049250313e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "dual_momentum_etf|headline": {
+  "correlation": 1.0,
+  "sharpe_gap": 5.88418203051333e-15,
+  "largest_daily_difference": 2.220446049250313e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "dual_momentum_etf|R2": {
+  "correlation": 1.0,
+  "sharpe_gap": 1.2212453270876722e-15,
+  "largest_daily_difference": 2.220446049250313e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "dual_momentum_etf|R4": {
+  "correlation": 1.0,
+  "sharpe_gap": 1.887379141862766e-15,
+  "largest_daily_difference": 3.3306690738754696e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "dual_momentum_etf|R5": {
+  "correlation": 0.9999999999999998,
+  "sharpe_gap": 1.326716514427062e-14,
+  "largest_daily_difference": 2.220446049250313e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "dual_momentum_etf|R8": {
+  "correlation": 0.9999999999999998,
+  "sharpe_gap": 2.6978419498391304e-14,
+  "largest_daily_difference": 2.220446049250313e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "xa_trend|bare": {
+  "correlation": 1.0,
+  "sharpe_gap": 9.958700530887654e-14,
+  "largest_daily_difference": 1.850733108432756e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "xa_trend|headline": {
+  "correlation": 1.0,
+  "sharpe_gap": 1.1601830607332886e-13,
+  "largest_daily_difference": 1.850733108432756e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "xa_trend|R2": {
+  "correlation": 1.0,
+  "sharpe_gap": 1.0225154056797692e-13,
+  "largest_daily_difference": 1.8503773545949093e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "xa_trend|R4": {
+  "correlation": 0.9999999999999997,
+  "sharpe_gap": 1.0591527654923993e-13,
+  "largest_daily_difference": 1.942890293094024e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "xa_trend|R5": {
+  "correlation": 1.0,
+  "sharpe_gap": 1.5265566588595902e-13,
+  "largest_daily_difference": 1.942890293094024e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "xa_trend|R8": {
+  "correlation": 1.0,
+  "sharpe_gap": 1.9099999359895037e-13,
+  "largest_daily_difference": 1.7574917215990027e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "meanrev_etf_opt|bare": {
+  "correlation": 1.0,
+  "sharpe_gap": 3.269606807521086e-14,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "meanrev_etf_opt|headline": {
+  "correlation": 1.0,
+  "sharpe_gap": 3.8219427622721014e-14,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "meanrev_etf_opt|R2": {
+  "correlation": 1.0,
+  "sharpe_gap": 3.397282455352979e-14,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "meanrev_etf_opt|R4": {
+  "correlation": 1.0,
+  "sharpe_gap": 3.9745984281580604e-14,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "meanrev_etf_opt|R5": {
+  "correlation": 1.0,
+  "sharpe_gap": 3.430589146091734e-14,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ },
+ "meanrev_etf_opt|R8": {
+  "correlation": 1.0,
+  "sharpe_gap": 3.6359804056473877e-14,
+  "largest_daily_difference": 4.440892098500626e-16,
+  "missing": 0,
+  "last_day": "2018-12-31"
+ }
+}

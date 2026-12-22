@@ -1,0 +1,110 @@
+{
+ "tight": {
+  "passed": true,
+  "reacts": true,
+  "cuts": [
+   "1988-12-28",
+   "1992-03-31",
+   "1995-02-01",
+   "1997-03-31",
+   "2002-12-31",
+   "2006-03-10",
+   "2010-05-21",
+   "2011-10-31"
+  ],
+  "first_difference": null,
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "price": false,
+   "changed": false,
+   "step": false
+  },
+  "warnings": [
+   "extra 'price' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'changed' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'step' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ]
+ },
+ "wide": {
+  "passed": true,
+  "reacts": true,
+  "cuts": [
+   "1988-12-28",
+   "1992-03-31",
+   "1995-02-01",
+   "1997-03-31",
+   "2002-12-31",
+   "2006-03-10",
+   "2010-05-21",
+   "2011-10-31"
+  ],
+  "first_difference": null,
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "price": false,
+   "changed": false,
+   "step": false
+  },
+  "warnings": [
+   "extra 'price' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'changed' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'step' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ]
+ },
+ "X1": {
+  "passed": true,
+  "reacts": true,
+  "cuts": [
+   "1988-12-28",
+   "1992-03-31",
+   "1995-02-01",
+   "1997-03-31",
+   "2002-12-31",
+   "2006-03-10",
+   "2010-05-21",
+   "2011-10-31"
+  ],
+  "first_difference": null,
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "price": false,
+   "changed": false,
+   "step": false
+  },
+  "warnings": [
+   "extra 'price' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'changed' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'step' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ]
+ },
+ "benchmark": {
+  "passed": true,
+  "reacts": true,
+  "cuts": [
+   "1988-12-28",
+   "1992-03-31",
+   "1995-02-01",
+   "1997-03-31",
+   "2002-12-31",
+   "2006-03-10",
+   "2010-05-21",
+   "2011-10-31"
+  ],
+  "first_difference": null,
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "price": false,
+   "changed": false,
+   "step": false
+  },
+  "warnings": [
+   "extra 'price' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'changed' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'step' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ]
+ }
+}

@@ -822,6 +822,7 @@ body.has-ticker .shell { padding-bottom: calc(48px + 30px + env(safe-area-inset-
 .prog { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 13.5px; line-height: 1.45; }
 .prog th { text-align: left; font-weight: 500; color: var(--mute); padding: 0 14px 8px 0; white-space: nowrap; }
 .prog td { padding: 10px 14px 10px 0; border-top: 1px solid var(--hair); vertical-align: top; }
+.prog-h { margin: 28px 0 6px; font-size: 15px; font-weight: 600; }
 .lede-s a.go { color: var(--ink); border-bottom: 1px solid currentColor; white-space: nowrap; }
 .prog td small { display: block; color: var(--mute); font-size: 12.5px; }
 .prog .r { text-align: right; white-space: nowrap; }

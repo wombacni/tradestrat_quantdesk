@@ -16,3 +16,12 @@ export const PROGRAMME = [
   {"id": "eq_composite", "name": "Ten stock signals", "idea": "Many weak signals, equally weighted", "dev": -0.2, "later": 0.23, "check": "11 countries, before costs: 0.99", "why": "Trails the market in large US stocks"},
   {"id": "xs_premia", "name": "Market-neutral premia", "idea": "Value, momentum and yield on 40 funds", "dev": -0.71, "later": -0.42, "check": "Futures: 0.38", "why": "Loses with exchange-traded funds"},
 ];
+
+// Four follow-up tests, 22 December 2026. Sources: results/{tech_momentum,risk_layer,trend_restart}/RESULT.md;
+// the stock pairs are described here only. later: null = not opened, because the idea had already failed.
+export const FOLLOWUPS = [
+  {"name": "Technical momentum", "idea": "S&P 500 stocks whose monthly, weekly and daily trends agree", "dev": 0.40, "later": 0.29, "check": "Five countries: 0.62, plain momentum there 0.78", "why": "Did not beat plain momentum or the index with a trend filter. A moving-average crossing alone did no better than owning the shares"},
+  {"name": "Restart after a correction", "idea": "Buy an uptrend again when price breaks its last high", "dev": 0.85, "later": null, "check": "Simply holding the uptrends: 1.09", "why": "The money came from the uptrend, not from the pattern. Random price levels worked as well"},
+  {"name": "Stock pairs", "idea": "Two shares whose prices move together, bought and sold against each other", "dev": 0.30, "later": -0.66, "check": "60 funds: -0.48", "why": "Most ties are chance and do not last. Unrelated made-up prices pass the same test as often"},
+  {"name": "Common risk rules", "idea": "Stop-loss, sizing by volatility and less exposure in turbulent markets, on seven strategies", "dev": 0.02, "later": -0.04, "check": "Abroad: -0.05", "why": "Tight stops cost about 4 points of return a year. Holding a smaller share cut losses about as well", "change": true},
+];

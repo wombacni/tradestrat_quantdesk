@@ -52,13 +52,14 @@ def signal(panel, **params):
 
 def terms_of(where, main):
     costs = where.costs if where.costs != "text" else {"bps": 5.0}
-    costs = {k: v for k, v in costs.items() if k in ("bps", "borrow_bps", "financing_spread")}
+    costs = {"bps": 5.0} | {k: v for k, v in costs.items()
+                            if k in ("bps", "borrow_bps", "financing_spread")}
     return dict(costs=engine.Costs(**costs), cash=where.cash if where.cash != "text" else "zero",
                 lag=where.lag, execution=where.execution)
 
 
 def test_every_file_is_there_and_parses():
-    assert len(IDS) == 13
+    assert len(IDS) >= 13  # the thirteen of December 2026; later ones follow the same rules
     entries = yaml.safe_load(prereg.TERMS.read_text())
     assert set(entries) <= set(IDS)
 
@@ -68,21 +69,23 @@ def test_nothing_of_the_front_matter_is_lost(programme, name):
     raw = yaml.safe_load(prereg._FRONT.match((REAL / f"{name}.md").read_text()).group(1))
     got = prereg.load(name)
     for key, value in raw.items():
-        if key == "replication":
-            for one, item in zip(got.replication, value, strict=False):
+        if key in ("replication", "side_reads"):
+            assert len(getattr(got, key)) >= len(value)
+            for one, item in zip(getattr(got, key), value, strict=False):
                 assert {k: getattr(one, k) for k in item} == item
         elif key == "costs":
             for part, number in value.items():
                 have = got.costs[part]
                 assert have == number or number.items() <= have.items()
         else:
-            assert getattr(got, key) == value, key
+            have = getattr(got, key)
+            assert (list(have) if isinstance(value, list) else have) == value, key
 
 
 def test_freeze_all_and_refuse_a_changed_term(programme, capsys, monkeypatch, tmp_path):
     prereg.main(["freeze-all", "HEAD"])
     assert len(prereg._frozen_rows("eq_composite")) == 1
-    assert len(registry.read_csv_rows(prereg.frozen_path(), prereg.FROZEN_HEADER)) == 13
+    assert len(registry.read_csv_rows(prereg.frozen_path(), prereg.FROZEN_HEADER)) == len(IDS)
     other = tmp_path / "terms.yaml"
     other.write_text(prereg.TERMS.read_text().replace("lag: 0", "lag: 1", 1))
     monkeypatch.setattr(prereg, "TERMS", other)
@@ -107,7 +110,8 @@ def test_the_whole_path_of_every_candidate(programme, name):
     digest = prereg.freeze(name, "HEAD")["sha256"]
     pre = prereg.load(name)
     info = engine.RunInfo("3X", name, "h1", "dev", {})
-    priced = pre.costs["bps"] if isinstance(pre.costs["bps"], dict) else {}
+    bps = pre.costs.get("bps")  # futures state ticks per side instead
+    priced = bps if isinstance(bps, dict) else {}
     names = [n for n in priced if n not in ("*", "CRYPTO_SLEEVE")][:3] or NAMES
 
     def load(where):

@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Four follow-up tests, 22 Dec 2026, none passed:** technical momentum on several time frames, buying after a correction, stock pairs, and common risk rules with stop-losses. The Strategies page lists them; rules, rulings and results are in `docs/research/next-level/` (`tech_momentum`, `trend_restart`, `risk_layer`). No live book changes.
 - **Review and direction, 22 Dec 2026:** eight teams reviewed the best strategies, the December programme and five new directions. No strategy is proven; the best records are mostly market exposure. The owner set the direction: a two-part book (return-seeking plus uncorrelated), momentum and technical work stays open, three new research lines (small-cap quality, futures trend and carry, closed-end fund discounts). Record, 13-page report and all team files: `docs/research/department-review-2026-12/`. No strategy, paper book or test result changed.
 - **Market page, clearer prices:** sectors and outliers have their own tab "Sectors & stocks", marked as closing prices of the last session. On the Overview every price says when it is from: a clock time while its market trades, otherwise the day of the close. The headline is one short sentence on the most relevant move.
 - **Fund payouts no longer look like losses:** when only Yahoo has recorded a payout, it is applied to the Twelve Data prices too. On 21 Dec the page had shown consumer staples at -2.1% (really -1.1%), and utilities and real estate as down although they rose.

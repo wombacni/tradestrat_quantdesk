@@ -1,0 +1,1589 @@
+{
+ "candidate": "risk_layer",
+ "tier": "C",
+ "falsified": true,
+ "falsifiers": {
+  "development_d_not_positive": false,
+  "foreign_d_not_positive": true
+ },
+ "d": {
+  "development_2008_2018": {
+   "trend": {
+    "books": [
+     "tech_momentum",
+     "mom_rot_ndx100",
+     "mom_rot_sp500",
+     "mom_rot_sectors",
+     "dual_momentum_etf",
+     "xa_trend"
+    ],
+    "point": 0.01765975003496577,
+    "lo": -0.10232585210659316,
+    "hi": 0.1391093363176103,
+    "p_le_zero": 0.4198
+   },
+   "control": {
+    "books": [
+     "meanrev_etf_opt"
+    ],
+    "point": -0.023962181084650758,
+    "lo": -0.17328042794555212,
+    "hi": 0.15160592084798372,
+    "p_le_zero": 0.6272
+   }
+  },
+  "locked": {
+   "trend": {
+    "books": [
+     "tech_momentum",
+     "mom_rot_ndx100",
+     "mom_rot_sp500",
+     "mom_rot_sectors",
+     "dual_momentum_etf",
+     "xa_trend"
+    ],
+    "point": -0.03823204361501394,
+    "lo": -0.23961945222318076,
+    "hi": 0.18665555964616493,
+    "p_le_zero": 0.6812
+   },
+   "control": {
+    "books": [
+     "meanrev_etf_opt"
+    ],
+    "point": 0.0697042673405448,
+    "lo": -0.15040199367143026,
+    "hi": 0.2218846413659955,
+    "p_le_zero": 0.3054
+   }
+  },
+  "foreign": {
+   "foreign": {
+    "books": [
+     "frozen",
+     "b3"
+    ],
+    "point": -0.04897839339179266,
+    "lo": -0.1788716292376318,
+    "hi": 0.074363443241154,
+    "p_le_zero": 0.787
+   }
+  }
+ },
+ "d_by_variant": {
+  "headline": {
+   "development": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": 0.01765975003496577,
+     "lo": -0.10232585210659316,
+     "hi": 0.1391093363176103,
+     "p_le_zero": 0.4198
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": -0.023962181084650758,
+     "lo": -0.17328042794555212,
+     "hi": 0.15160592084798372,
+     "p_le_zero": 0.6272
+    }
+   },
+   "locked": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.03823204361501394,
+     "lo": -0.23961945222318076,
+     "hi": 0.18665555964616493,
+     "p_le_zero": 0.6812
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": 0.0697042673405448,
+     "lo": -0.15040199367143026,
+     "hi": 0.2218846413659955,
+     "p_le_zero": 0.3054
+    }
+   }
+  },
+  "R1": {
+   "development": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.006884903153969131,
+     "lo": -0.026262588598726055,
+     "hi": 0.01291800833733317,
+     "p_le_zero": 0.755
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": -0.008814146074582432,
+     "lo": -0.022530066102599434,
+     "hi": 0.003643549831512998,
+     "p_le_zero": 0.9128
+    }
+   },
+   "locked": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.020761677466124423,
+     "lo": -0.04923369755892957,
+     "hi": 0.00940804554813308,
+     "p_le_zero": 0.902
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": 0.00024877985850579876,
+     "lo": -0.019388116495496197,
+     "hi": 0.030472388114093828,
+     "p_le_zero": 0.4382
+    }
+   }
+  },
+  "R2": {
+   "development": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.030683890873940568,
+     "lo": -0.11563221665114398,
+     "hi": 0.0429263696373857,
+     "p_le_zero": 0.7974
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": -0.02140366930567121,
+     "lo": -0.04986321949119299,
+     "hi": -0.0016851085757813575,
+     "p_le_zero": 0.996
+    }
+   },
+   "locked": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": 0.0008166152724745727,
+     "lo": -0.16858361314388634,
+     "hi": 0.18648260322680438,
+     "p_le_zero": 0.5602
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": -0.003540309739336722,
+     "lo": -0.012612509987485743,
+     "hi": 0.0,
+     "p_le_zero": 0.9856
+    }
+   }
+  },
+  "R3": {
+   "development": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": 0.0668257699431114,
+     "lo": -0.005289439247053304,
+     "hi": 0.15133502551863282,
+     "p_le_zero": 0.0372
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": 0.012400862687342959,
+     "lo": -0.13784558222188242,
+     "hi": 0.1825639471458657,
+     "p_le_zero": 0.4542
+    }
+   },
+   "locked": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": 0.007168644211304846,
+     "lo": -0.11396755001476248,
+     "hi": 0.12264637906404396,
+     "p_le_zero": 0.504
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": 0.06975465490099875,
+     "lo": -0.1579527542870969,
+     "hi": 0.22820255838730655,
+     "p_le_zero": 0.3114
+    }
+   }
+  },
+  "R4": {
+   "development": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": 0.0569407822890313,
+     "lo": -0.017855843880365613,
+     "hi": 0.14471434421955373,
+     "p_le_zero": 0.0832
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": 0.0029239604706568223,
+     "lo": -0.14638595911550978,
+     "hi": 0.1726545903201929,
+     "p_le_zero": 0.5052
+    }
+   },
+   "locked": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.008302441672668665,
+     "lo": -0.12802526304502373,
+     "hi": 0.10396762611197087,
+     "p_le_zero": 0.6012
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": 0.07258912636556858,
+     "lo": -0.14701419459103623,
+     "hi": 0.22457289446210707,
+     "p_le_zero": 0.2942
+    }
+   }
+  },
+  "R5": {
+   "development": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.15888598585161315,
+     "lo": -0.3228521333964766,
+     "hi": -0.011688658351125912,
+     "p_le_zero": 0.9808
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": -0.09430900044878174,
+     "lo": -0.20714728073069366,
+     "hi": -0.016351948038260126,
+     "p_le_zero": 0.995
+    }
+   },
+   "locked": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.04264153894604053,
+     "lo": -0.3215554061907882,
+     "hi": 0.23696260900711924,
+     "p_le_zero": 0.664
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": 0.19603585309343374,
+     "lo": -0.1530620876648326,
+     "hi": 0.5796502554962909,
+     "p_le_zero": 0.3476
+    }
+   }
+  },
+  "R7": {
+   "development": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": 0.00952526554926291,
+     "lo": -0.07079298862861168,
+     "hi": 0.08098564289337341,
+     "p_le_zero": 0.4442
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p_le_zero": 1.0
+    }
+   },
+   "locked": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.025537476757004973,
+     "lo": -0.21400201550305073,
+     "hi": 0.15601827831876827,
+     "p_le_zero": 0.6458
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "p_le_zero": 1.0
+    }
+   }
+  },
+  "R8": {
+   "development": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.24772792612474218,
+     "lo": -0.42441005627843387,
+     "hi": -0.09282437996377375,
+     "p_le_zero": 0.999
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": -0.12353778846512362,
+     "lo": -0.2529935128792913,
+     "hi": -0.03426388426248953,
+     "p_le_zero": 0.9994
+    }
+   },
+   "locked": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.08407432173554634,
+     "lo": -0.36115885262236164,
+     "hi": 0.17320394175315076,
+     "p_le_zero": 0.761
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": 0.10383867410432002,
+     "lo": -0.14830765146256106,
+     "hi": 0.3265037307107513,
+     "p_le_zero": 0.3822
+    }
+   }
+  },
+  "R9": {
+   "development": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": 0.01475599760250774,
+     "lo": -0.10463073476215608,
+     "hi": 0.13352704399109347,
+     "p_le_zero": 0.4362
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": -0.023962181084650758,
+     "lo": -0.17328042794555212,
+     "hi": 0.15160592084798372,
+     "p_le_zero": 0.6272
+    }
+   },
+   "locked": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.03187734707532291,
+     "lo": -0.2325527497932069,
+     "hi": 0.1917226101585758,
+     "p_le_zero": 0.6646
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": 0.0697042673405448,
+     "lo": -0.15040199367143026,
+     "hi": 0.2218846413659955,
+     "p_le_zero": 0.3054
+    }
+   }
+  },
+  "R10": {
+   "development": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.0128589146062661,
+     "lo": -0.11585315542734786,
+     "hi": 0.07947322169738825,
+     "p_le_zero": 0.6314
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": -0.05187289537245774,
+     "lo": -0.1737408528501154,
+     "hi": 0.09007284349615713,
+     "p_le_zero": 0.7852
+    }
+   },
+   "locked": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.01704125212536627,
+     "lo": -0.20968698364730345,
+     "hi": 0.17323853133992062,
+     "p_le_zero": 0.615
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": -0.0793003636919184,
+     "lo": -0.20507196620679757,
+     "hi": 0.05346367548975694,
+     "p_le_zero": 0.8674
+    }
+   }
+  },
+  "R11": {
+   "development": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.052463453837294484,
+     "lo": -0.16143460024279938,
+     "hi": 0.05275766013776486,
+     "p_le_zero": 0.8406
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": -0.07987327139193538,
+     "lo": -0.2012853996841415,
+     "hi": 0.040580174370994704,
+     "p_le_zero": 0.911
+    }
+   },
+   "locked": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.06465377007536834,
+     "lo": -0.23198256816694215,
+     "hi": 0.11630797752846808,
+     "p_le_zero": 0.7938
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": -0.04722723650625971,
+     "lo": -0.11649851514540538,
+     "hi": 0.008950194807027086,
+     "p_le_zero": 0.9434
+    }
+   }
+  },
+  "headline_double_cost": {
+   "development": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": 0.011267561090439063,
+     "lo": -0.10829133981393738,
+     "hi": 0.13195306290189063,
+     "p_le_zero": 0.46
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": -0.045876457535766815,
+     "lo": -0.19246132431677637,
+     "hi": 0.12341488733024546,
+     "p_le_zero": 0.7126
+    }
+   },
+   "locked": {
+    "trend": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "point": -0.04672944013618039,
+     "lo": -0.2477470228248767,
+     "hi": 0.17649038512309162,
+     "p_le_zero": 0.7094
+    },
+    "control": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "point": 0.048797460190925124,
+     "lo": -0.15858878157532125,
+     "hi": 0.19840065496037215,
+     "p_le_zero": 0.3638
+    }
+   }
+  }
+ },
+ "cutting_sooner": {
+  "development": {
+   "trend": {
+    "R5": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "return": 0.052483589058130664,
+     "return_minus_bare": -0.03856108101342041,
+     "sharpe_minus_bare": -0.15848312236684894,
+     "largest_loss_at_bare_vol": 0.4721186796998777,
+     "bare_largest_loss": 0.41788192567008925
+    },
+    "R2": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "return": 0.07342579656007238,
+     "return_minus_bare": -0.01761887351147869,
+     "sharpe_minus_bare": -0.05340591560354735,
+     "largest_loss_at_bare_vol": 0.4322650346106543,
+     "bare_largest_loss": 0.41788192567008925
+    },
+    "R4": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "return": 0.09580067012228022,
+     "return_minus_bare": 0.004756000050729144,
+     "sharpe_minus_bare": 0.042449031737800645,
+     "largest_loss_at_bare_vol": 0.38056547873740637,
+     "bare_largest_loss": 0.41788192567008925
+    },
+    "headline": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "return": 0.07724992992688107,
+     "return_minus_bare": -0.013794740144670007,
+     "sharpe_minus_bare": -0.017707890907256524,
+     "largest_loss_at_bare_vol": 0.39875053548006417,
+     "bare_largest_loss": 0.41788192567008925
+    }
+   },
+   "reversal": {
+    "R5": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "return": 0.005867189884172008,
+     "return_minus_bare": -0.008484908385214318,
+     "sharpe_minus_bare": -0.08462764712314735,
+     "largest_loss_at_bare_vol": 0.24660656818106297,
+     "bare_largest_loss": 0.23862347444650356
+    },
+    "R2": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "return": 0.012555691340107922,
+     "return_minus_bare": -0.0017964069292784046,
+     "sharpe_minus_bare": -0.01773337658634333,
+     "largest_loss_at_bare_vol": 0.23928107310135782,
+     "bare_largest_loss": 0.23862347444650356
+    },
+    "R4": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "return": 0.013813206113593823,
+     "return_minus_bare": -0.000538892155792503,
+     "sharpe_minus_bare": 0.01915042569122344,
+     "largest_loss_at_bare_vol": 0.2535515075023247,
+     "bare_largest_loss": 0.23862347444650356
+    },
+    "headline": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "return": 0.012036885790992047,
+     "return_minus_bare": -0.0023152124783942796,
+     "sharpe_minus_bare": -0.002480389700233926,
+     "largest_loss_at_bare_vol": 0.2547772200339642,
+     "bare_largest_loss": 0.23862347444650356
+    }
+   }
+  },
+  "locked": {
+   "trend": {
+    "R5": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "return": 0.08226401331151056,
+     "return_minus_bare": -0.04568620579732208,
+     "sharpe_minus_bare": -0.04264153894604053,
+     "largest_loss_at_bare_vol": 0.41671134877300237,
+     "bare_largest_loss": 0.3329546712760376
+    },
+    "R2": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "return": 0.1058764457882307,
+     "return_minus_bare": -0.022073773320601935,
+     "sharpe_minus_bare": 0.0008166152724745727,
+     "largest_loss_at_bare_vol": 0.37370767575266667,
+     "bare_largest_loss": 0.3329546712760376
+    },
+    "R4": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "return": 0.10628813477934484,
+     "return_minus_bare": -0.021662084329487796,
+     "sharpe_minus_bare": -0.008302441672668665,
+     "largest_loss_at_bare_vol": 0.34566002820724967,
+     "bare_largest_loss": 0.3329546712760376
+    },
+    "headline": {
+     "books": [
+      "tech_momentum",
+      "mom_rot_ndx100",
+      "mom_rot_sp500",
+      "mom_rot_sectors",
+      "dual_momentum_etf",
+      "xa_trend"
+     ],
+     "return": 0.08461849846474238,
+     "return_minus_bare": -0.043331720644090264,
+     "sharpe_minus_bare": -0.03823204361501394,
+     "largest_loss_at_bare_vol": 0.37540571567112835,
+     "bare_largest_loss": 0.3329546712760376
+    }
+   },
+   "reversal": {
+    "R5": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "return": 0.06925463517039732,
+     "return_minus_bare": 0.0029657838565917416,
+     "sharpe_minus_bare": 0.19603585309343374,
+     "largest_loss_at_bare_vol": 0.1681514314141117,
+     "bare_largest_loss": 0.19326589720263854
+    },
+    "R2": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "return": 0.0659107906075278,
+     "return_minus_bare": -0.0003780607062777719,
+     "sharpe_minus_bare": -0.003540309739336722,
+     "largest_loss_at_bare_vol": 0.19329519871618728,
+     "bare_largest_loss": 0.19326589720263854
+    },
+    "R4": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "return": 0.058450076835770526,
+     "return_minus_bare": -0.007838774478035049,
+     "sharpe_minus_bare": 0.07258912636556858,
+     "largest_loss_at_bare_vol": 0.15550871006931533,
+     "bare_largest_loss": 0.19326589720263854
+    },
+    "headline": {
+     "books": [
+      "meanrev_etf_opt"
+     ],
+     "return": 0.058211580256692264,
+     "return_minus_bare": -0.008077271057113311,
+     "sharpe_minus_bare": 0.0697042673405448,
+     "largest_loss_at_bare_vol": 0.15552119678629805,
+     "bare_largest_loss": 0.19326589720263854
+    }
+   }
+  }
+ },
+ "recommendation": {
+  "any_book": false,
+  "group_condition_1": {
+   "d_dev": 0.01765975003496577,
+   "d_locked": -0.03823204361501394,
+   "falsifier_1_met": false,
+   "d_locked_not_negative": false
+  },
+  "books": {
+   "tech_momentum": {
+    "book": "tech_momentum",
+    "2_sharpe_both_periods_and_costs": true,
+    "3_smaller_loss_than_twin": false,
+    "3_losses_smaller_point": false,
+    "4_whole_shares": false
+   },
+   "mom_rot_ndx100": {
+    "book": "mom_rot_ndx100",
+    "2_sharpe_both_periods_and_costs": false,
+    "3_smaller_loss_than_twin": false,
+    "3_losses_smaller_point": false,
+    "4_whole_shares": true
+   },
+   "mom_rot_sp500": {
+    "book": "mom_rot_sp500",
+    "2_sharpe_both_periods_and_costs": false,
+    "3_smaller_loss_than_twin": false,
+    "3_losses_smaller_point": false,
+    "4_whole_shares": true
+   },
+   "mom_rot_sectors": {
+    "book": "mom_rot_sectors",
+    "2_sharpe_both_periods_and_costs": false,
+    "3_smaller_loss_than_twin": false,
+    "3_losses_smaller_point": false,
+    "4_whole_shares": true
+   },
+   "dual_momentum_etf": {
+    "book": "dual_momentum_etf",
+    "2_sharpe_both_periods_and_costs": false,
+    "3_smaller_loss_than_twin": false,
+    "3_losses_smaller_point": false,
+    "4_whole_shares": true
+   },
+   "xa_trend": {
+    "book": "xa_trend",
+    "2_sharpe_both_periods_and_costs": false,
+    "3_smaller_loss_than_twin": false,
+    "3_losses_smaller_point": false,
+    "4_whole_shares": true
+   },
+   "meanrev_etf_opt": {
+    "book": "meanrev_etf_opt",
+    "2_sharpe_both_periods_and_costs": false,
+    "3_smaller_loss_than_twin": false,
+    "3_losses_smaller_point": false,
+    "4_whole_shares": true
+   }
+  }
+ },
+ "books": {
+  "tech_momentum": {
+   "development": {
+    "bare": {
+     "days": 3523,
+     "return": 0.05746219530404861,
+     "vol": 0.1778968426018583,
+     "sharpe": 0.4033534381554641,
+     "largest_loss": 0.4742667912714923,
+     "es_day": 0.027830953577345642,
+     "es_21d": 0.1104335496332034
+    },
+    "layered": {
+     "days": 3523,
+     "return": 0.059749824205134194,
+     "vol": 0.15296383186786197,
+     "sharpe": 0.45612385995304294,
+     "largest_loss": 0.39443503460356666,
+     "es_day": 0.023974799336461444,
+     "es_21d": 0.09580259528468078,
+     "sharpe_diff": 0.05277042179757885
+    },
+    "same_volatility": {
+     "share": 0.8598456815234343,
+     "base": {
+      "days": 3523,
+      "return": 0.051230608439628345,
+      "vol": 0.15296383186786197,
+      "sharpe": 0.40335343815546426,
+      "largest_loss": 0.42029515592785816,
+      "es_day": 0.023930325246159834,
+      "es_21d": 0.09529297144219616
+     },
+     "double_cost": {
+      "days": 3523,
+      "return": 0.04850232152085332,
+      "vol": 0.15295361572583624,
+      "sharpe": 0.3863792144771401,
+      "largest_loss": 0.4266592969608135,
+      "es_day": 0.023949294550180293,
+      "es_21d": 0.09572097945299732
+     }
+    }
+   },
+   "locked": {
+    "bare": {
+     "days": 1998,
+     "return": 0.03931684792335988,
+     "vol": 0.22028403921607856,
+     "sharpe": 0.28609678891420853,
+     "largest_loss": 0.3330276131034765,
+     "es_day": 0.0353953737081622,
+     "es_21d": 0.14955732052696472
+    },
+    "layered": {
+     "days": 1998,
+     "return": 0.041965298387228955,
+     "vol": 0.16645757540400885,
+     "sharpe": 0.33044129300498576,
+     "largest_loss": 0.24199195413546837,
+     "es_day": 0.026081851988223728,
+     "es_21d": 0.09343898578646463,
+     "sharpe_diff": 0.044344504090777226
+    },
+    "same_volatility": {
+     "share": 0.7556497329374333,
+     "base": {
+      "days": 1998,
+      "return": 0.03426095403622109,
+      "vol": 0.16645757540400885,
+      "sharpe": 0.2860967889142086,
+      "largest_loss": 0.2603026619280545,
+      "es_day": 0.026746504689793414,
+      "es_21d": 0.11433934374868523
+     },
+     "double_cost": {
+      "days": 1998,
+      "return": 0.031732995196577685,
+      "vol": 0.16646842622113422,
+      "sharpe": 0.27138904700922917,
+      "largest_loss": 0.26082750535011323,
+      "es_day": 0.026761941803733275,
+      "es_21d": 0.11472730123009578
+     }
+    }
+   }
+  },
+  "mom_rot_ndx100": {
+   "development": {
+    "bare": {
+     "days": 2981,
+     "return": 0.1906125959420959,
+     "vol": 0.28666390639344924,
+     "sharpe": 0.7522393953586451,
+     "largest_loss": 0.5328496213851371,
+     "es_day": 0.04184098879812711,
+     "es_21d": 0.1528277678577897
+    },
+    "layered": {
+     "days": 2981,
+     "return": 0.17312741082815641,
+     "vol": 0.2355570470267611,
+     "sharpe": 0.7959995615599661,
+     "largest_loss": 0.3909198935144451,
+     "es_day": 0.03484925531717366,
+     "es_21d": 0.1253297122084996,
+     "sharpe_diff": 0.04376016620132095
+    },
+    "same_volatility": {
+     "share": 0.8217185413759646,
+     "base": {
+      "days": 2981,
+      "return": 0.16113650038161587,
+      "vol": 0.2355570470267611,
+      "sharpe": 0.7522393953586451,
+      "largest_loss": 0.45616897273913226,
+      "es_day": 0.03438151628492508,
+      "es_21d": 0.12631807182061852
+     },
+     "double_cost": {
+      "days": 2981,
+      "return": 0.15595289614877816,
+      "vol": 0.2355918958343967,
+      "sharpe": 0.7331612178092702,
+      "largest_loss": 0.4587288648654695,
+      "es_day": 0.03438967531904783,
+      "es_21d": 0.12667119394473142
+     }
+    }
+   },
+   "locked": {
+    "bare": {
+     "days": 1998,
+     "return": 0.32644293141990244,
+     "vol": 0.42848811242793594,
+     "sharpe": 0.8740917021239536,
+     "largest_loss": 0.4596326310530576,
+     "es_day": 0.06439933060316413,
+     "es_21d": 0.23013580621795662
+    },
+    "layered": {
+     "days": 1998,
+     "return": 0.14676048817490406,
+     "vol": 0.3417235086030012,
+     "sharpe": 0.5721596555116232,
+     "largest_loss": 0.5257134441789253,
+     "es_day": 0.05413412291781412,
+     "es_21d": 0.21408670923441597,
+     "sharpe_diff": -0.3019320466123304
+    },
+    "same_volatility": {
+     "share": 0.7975098927872193,
+     "base": {
+      "days": 1998,
+      "return": 0.2714831622620726,
+      "vol": 0.3417235086030012,
+      "sharpe": 0.8740917021239535,
+      "largest_loss": 0.37734106403961676,
+      "es_day": 0.05135910324489814,
+      "es_21d": 0.18531451088473494
+     },
+     "double_cost": {
+      "days": 1998,
+      "return": 0.26565546859219125,
+      "vol": 0.3417316204778942,
+      "sharpe": 0.860625129727156,
+      "largest_loss": 0.37868717880269764,
+      "es_day": 0.05137278344567102,
+      "es_21d": 0.18559354638454975
+     }
+    }
+   }
+  },
+  "mom_rot_sp500": {
+   "development": {
+    "bare": {
+     "days": 3523,
+     "return": 0.11508780073009017,
+     "vol": 0.29928506929966553,
+     "sharpe": 0.5140294854494853,
+     "largest_loss": 0.6806606059691702,
+     "es_day": 0.044697060461071435,
+     "es_21d": 0.16166884098660175
+    },
+    "layered": {
+     "days": 3523,
+     "return": 0.09743240788003393,
+     "vol": 0.2555275759444528,
+     "sharpe": 0.4920443222738994,
+     "largest_loss": 0.5972326830337971,
+     "es_day": 0.038607260232206626,
+     "es_21d": 0.1415126804609658,
+     "sharpe_diff": -0.021985163175585964
+    },
+    "same_volatility": {
+     "share": 0.8537932632001779,
+     "base": {
+      "days": 3523,
+      "return": 0.10365437030500657,
+      "vol": 0.2555275759444528,
+      "sharpe": 0.5140294854494855,
+      "largest_loss": 0.614858213633452,
+      "es_day": 0.03816204910651383,
+      "es_21d": 0.1387884852561569
+     },
+     "double_cost": {
+      "days": 3523,
+      "return": 0.09691897592178966,
+      "vol": 0.25557544929299203,
+      "sharpe": 0.49002112839686607,
+      "largest_loss": 0.6182210732081864,
+      "es_day": 0.038176347655171715,
+      "es_21d": 0.13920877338365056
+     }
+    }
+   },
+   "locked": {
+    "bare": {
+     "days": 1998,
+     "return": 0.21997937244404575,
+     "vol": 0.3988388922896158,
+     "sharpe": 0.6986383669831728,
+     "largest_loss": 0.41924313726646345,
+     "es_day": 0.060600693275256017,
+     "es_21d": 0.22884759869255616
+    },
+    "layered": {
+     "days": 1998,
+     "return": 0.16063614072418408,
+     "vol": 0.33281021971856045,
+     "sharpe": 0.6149261154956758,
+     "largest_loss": 0.39065732996975044,
+     "es_day": 0.051848002187137594,
+     "es_21d": 0.19639946431489547,
+     "sharpe_diff": -0.08371225148749706
+    },
+    "same_volatility": {
+     "share": 0.8344477586124958,
+     "base": {
+      "days": 1998,
+      "return": 0.19360395661775365,
+      "vol": 0.33281021971856045,
+      "sharpe": 0.6986383669831728,
+      "largest_loss": 0.36167501654517065,
+      "es_day": 0.050568112673900704,
+      "es_21d": 0.19286322510302611
+     },
+     "double_cost": {
+      "days": 1998,
+      "return": 0.18661816271469633,
+      "vol": 0.3327829798320969,
+      "sharpe": 0.6810206951503018,
+      "largest_loss": 0.3621824311175208,
+      "es_day": 0.050576256172756205,
+      "es_21d": 0.19323827985405964
+     }
+    }
+   }
+  },
+  "mom_rot_sectors": {
+   "development": {
+    "bare": {
+     "days": 3523,
+     "return": 0.0802426384634396,
+     "vol": 0.25252058066880684,
+     "sharpe": 0.4323467442631076,
+     "largest_loss": 0.554926205811133,
+     "es_day": 0.03817772807813176,
+     "es_21d": 0.13971805311011162
+    },
+    "layered": {
+     "days": 3523,
+     "return": 0.06050006251123041,
+     "vol": 0.1948982960310693,
+     "sharpe": 0.3992195407410965,
+     "largest_loss": 0.3693047218156189,
+     "es_day": 0.030165565797083422,
+     "es_21d": 0.11574938418107238,
+     "sharpe_diff": -0.033127203522011095
+    },
+    "same_volatility": {
+     "share": 0.7718115312220354,
+     "base": {
+      "days": 3523,
+      "return": 0.06739647445327313,
+      "vol": 0.1948982960310693,
+      "sharpe": 0.4323467442631077,
+      "largest_loss": 0.4559755623577676,
+      "es_day": 0.029466010766561367,
+      "es_21d": 0.1084693262804375
+     },
+     "double_cost": {
+      "days": 3523,
+      "return": 0.06501518187375788,
+      "vol": 0.19490328554992487,
+      "sharpe": 0.42087902667354005,
+      "largest_loss": 0.45670421865080024,
+      "es_day": 0.029471830675430393,
+      "es_21d": 0.10866835542962856
+     }
+    }
+   },
+   "locked": {
+    "bare": {
+     "days": 1998,
+     "return": 0.1238526117163794,
+     "vol": 0.2875955105130923,
+     "sharpe": 0.5509530079788005,
+     "largest_loss": 0.3916963935982939,
+     "es_day": 0.04315809434328481,
+     "es_21d": 0.1743462477006217
+    },
+    "layered": {
+     "days": 1998,
+     "return": 0.10142380778894733,
+     "vol": 0.21036798651774827,
+     "sharpe": 0.5648507153563854,
+     "largest_loss": 0.3956225883889648,
+     "es_day": 0.03168244344993118,
+     "es_21d": 0.1144856582281349,
+     "sharpe_diff": 0.01389770737758489
+    },
+    "same_volatility": {
+     "share": 0.7314717331381,
+     "base": {
+      "days": 1998,
+      "return": 0.09817317444664875,
+      "vol": 0.21036798651774827,
+      "sharpe": 0.5509530079788005,
+      "largest_loss": 0.29824608035864164,
+      "es_day": 0.03156892606822018,
+      "es_21d": 0.1290012505508832
+     },
+     "double_cost": {
+      "days": 1998,
+      "return": 0.09576451624600968,
+      "vol": 0.21036309343180173,
+      "sharpe": 0.540521004681436,
+      "largest_loss": 0.2997352890678999,
+      "es_day": 0.03157832860855496,
+      "es_21d": 0.1291712768134521
+     }
+    }
+   }
+  },
+  "dual_momentum_etf": {
+   "development": {
+    "bare": {
+     "days": 3523,
+     "return": 0.0877726004220396,
+     "vol": 0.13711515776689853,
+     "sharpe": 0.6824224926458087,
+     "largest_loss": 0.21474568084245804,
+     "es_day": 0.021436398724991097,
+     "es_21d": 0.07578372496225781
+    },
+    "layered": {
+     "days": 3523,
+     "return": 0.05905905723878324,
+     "vol": 0.11842187935528106,
+     "sharpe": 0.5439442671431339,
+     "largest_loss": 0.24026063334300263,
+     "es_day": 0.019160737541980204,
+     "es_21d": 0.07563598556360608,
+     "sharpe_diff": -0.13847822550267475
+    },
+    "same_volatility": {
+     "share": 0.8636673091723615,
+     "base": {
+      "days": 3523,
+      "return": 0.0765657736070593,
+      "vol": 0.11842187935528108,
+      "sharpe": 0.6824224926458087,
+      "largest_loss": 0.18662466744533712,
+      "es_day": 0.0185139168051589,
+      "es_21d": 0.06555172836748363
+     },
+     "double_cost": {
+      "days": 3523,
+      "return": 0.07407076449487415,
+      "vol": 0.11842613518343628,
+      "sharpe": 0.6628045212643334,
+      "largest_loss": 0.18943285035832624,
+      "es_day": 0.018518714859812314,
+      "es_21d": 0.0657558069296581
+     }
+    }
+   },
+   "locked": {
+    "bare": {
+     "days": 1998,
+     "return": 0.04608269927724762,
+     "vol": 0.15930258028978284,
+     "sharpe": 0.36297405118781345,
+     "largest_loss": 0.3376405667041724,
+     "es_day": 0.024676768770885326,
+     "es_21d": 0.1040318303901785
+    },
+    "layered": {
+     "days": 1998,
+     "return": 0.046306321271459616,
+     "vol": 0.11943623901693748,
+     "sharpe": 0.4389133481641555,
+     "largest_loss": 0.21090645530217889,
+     "es_day": 0.019443919126257786,
+     "es_21d": 0.07675751548640765,
+     "sharpe_diff": 0.07593929697634205
+    },
+    "same_volatility": {
+     "share": 0.7497445352088734,
+     "base": {
+      "days": 1998,
+      "return": 0.03684976840639931,
+      "vol": 0.11943623901693746,
+      "sharpe": 0.3629740511878134,
+      "largest_loss": 0.26152676351733584,
+      "es_day": 0.018501272532584254,
+      "es_21d": 0.07826840302685314
+     },
+     "double_cost": {
+      "days": 1998,
+      "return": 0.0351831894246486,
+      "vol": 0.11947329618157947,
+      "sharpe": 0.34943318693894015,
+      "largest_loss": 0.2615267635173355,
+      "es_day": 0.01851587859921181,
+      "es_21d": 0.07850334948776871
+     }
+    }
+   }
+  },
+  "xa_trend": {
+   "development": {
+    "bare": {
+     "days": 2769,
+     "return": 0.01509018956759256,
+     "vol": 0.027671281212292013,
+     "sharpe": 0.5551114586752357,
+     "largest_loss": 0.049842648741144524,
+     "es_day": 0.004165334057367886,
+     "es_21d": 0.01489578967036286
+    },
+    "layered": {
+     "days": 2769,
+     "return": 0.013630816897948206,
+     "vol": 0.025390684954162256,
+     "sharpe": 0.5459241174330686,
+     "largest_loss": 0.05119307972252629,
+     "es_day": 0.003893129758231612,
+     "es_21d": 0.01362826671869279,
+     "sharpe_diff": -0.009187341242167135
+    },
+    "same_volatility": {
+     "share": 0.9175825564189388,
+     "base": {
+      "days": 2769,
+      "return": 0.013867310423151924,
+      "vol": 0.025390684954162256,
+      "sharpe": 0.5551114586752358,
+      "largest_loss": 0.045801191780113326,
+      "es_day": 0.0038220378726984963,
+      "es_21d": 0.01367262192089887
+     },
+     "double_cost": {
+      "days": 2769,
+      "return": 0.012495571948553996,
+      "vol": 0.02539448632883129,
+      "sharpe": 0.501715062194616,
+      "largest_loss": 0.04663780205156964,
+      "es_day": 0.0038284863745263725,
+      "es_21d": 0.013808875477150987
+     }
+    }
+   },
+   "locked": {
+    "bare": {
+     "days": 1998,
+     "return": 0.012026851872060762,
+     "vol": 0.02732793627495169,
+     "sharpe": 0.4511504058921747,
+     "largest_loss": 0.05648768593076181,
+     "es_day": 0.004288725732669561,
+     "es_21d": 0.017105338838118718
+    },
+    "layered": {
+     "days": 1998,
+     "return": 0.010618934441730232,
+     "vol": 0.02287481332472131,
+     "sharpe": 0.47322093385721437,
+     "largest_loss": 0.04294201439142309,
+     "es_day": 0.0036271255076683957,
+     "es_21d": 0.013156394430980527,
+     "sharpe_diff": 0.022070527965039666
+    },
+    "same_volatility": {
+     "share": 0.83704869239204,
+     "base": {
+      "days": 1998,
+      "return": 0.010108800656751793,
+      "vol": 0.02287481332472131,
+      "sharpe": 0.45115040589217464,
+      "largest_loss": 0.047448939374441834,
+      "es_day": 0.0035898722665591493,
+      "es_21d": 0.014328796115531964
+     },
+     "double_cost": {
+      "days": 1998,
+      "return": 0.008848866987792414,
+      "vol": 0.022875279671086667,
+      "sharpe": 0.39657850463273664,
+      "largest_loss": 0.048750425406659414,
+      "es_day": 0.003595183063001574,
+      "es_21d": 0.014455667667635005
+     }
+    }
+   }
+  },
+  "meanrev_etf_opt": {
+   "development": {
+    "bare": {
+     "days": 3523,
+     "return": 0.014352098269386326,
+     "vol": 0.09877770797600502,
+     "sharpe": 0.19346055081599936,
+     "largest_loss": 0.23862347444650356,
+     "es_day": 0.01504452353610379,
+     "es_21d": 0.06904878518348814
+    },
+    "layered": {
+     "days": 3523,
+     "return": 0.012036885790992047,
+     "vol": 0.07906128019999331,
+     "sharpe": 0.19098016111576543,
+     "largest_loss": 0.1935067728951536,
+     "es_day": 0.01280151679509614,
+     "es_21d": 0.058091573370962,
+     "sharpe_diff": -0.002480389700233926
+    },
+    "same_volatility": {
+     "share": 0.8003959782018711,
+     "base": {
+      "days": 3523,
+      "return": 0.012254833109184737,
+      "vol": 0.07906128019999331,
+      "sharpe": 0.1934605508159994,
+      "largest_loss": 0.19274369585728757,
+      "es_day": 0.012041576132260867,
+      "es_21d": 0.05536619879235953
+     },
+     "double_cost": {
+      "days": 3523,
+      "return": 0.0006832001742127503,
+      "vol": 0.07908202741081216,
+      "sharpe": 0.048048423735239244,
+      "largest_loss": 0.22202833727255034,
+      "es_day": 0.012144905429708714,
+      "es_21d": 0.0569954978907573
+     }
+    }
+   },
+   "locked": {
+    "bare": {
+     "days": 1998,
+     "return": 0.06628885131380557,
+     "vol": 0.09754957074186645,
+     "sharpe": 0.7073572330930468,
+     "largest_loss": 0.19326589720263854,
+     "es_day": 0.01311110508029089,
+     "es_21d": 0.05838540186004277
+    },
+    "layered": {
+     "days": 1998,
+     "return": 0.058211580256692264,
+     "vol": 0.07660430073770369,
+     "sharpe": 0.7770615004335916,
+     "largest_loss": 0.12249459248853656,
+     "es_day": 0.01098131258546494,
+     "es_21d": 0.04139206400361338,
+     "sharpe_diff": 0.0697042673405448
+    },
+    "same_volatility": {
+     "share": 0.7852858823993426,
+     "base": {
+      "days": 1998,
+      "return": 0.05255825363846589,
+      "vol": 0.07660430073770369,
+      "sharpe": 0.7073572330930467,
+      "largest_loss": 0.15350219729893022,
+      "es_day": 0.010295965722206734,
+      "es_21d": 0.04573539834137444
+     },
+     "double_cost": {
+      "days": 1998,
+      "return": 0.04077968388505293,
+      "vol": 0.07660542494302199,
+      "sharpe": 0.5604261327405939,
+      "largest_loss": 0.154721514867883,
+      "es_day": 0.01038979068904352,
+      "es_21d": 0.04675574653863381
+     }
+    }
+   }
+  }
+ },
+ "confirmatory_p": 0.4198,
+ "prereg_sha256": "0dfaf08b7fa7af083fceefff1233ffda73a083fd8109902e59164d54e26ce079",
+ "code_frozen_at": "34b81ea",
+ "disclosures": [
+  "The developer of the layer saw old, published figures of bare books after 2018. No layered figure was involved. Accepted by ruling M3, 22 December 2026."
+ ],
+ "record": {
+  "tradable": "a rule for other strategies, no strategy of its own",
+  "statistics_only": false,
+  "foreign_set_statistics_only": true,
+  "daily_series_and_weights": "data/store/nl_results/risk_layer/"
+ }
+}
