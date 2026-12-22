@@ -68,7 +68,7 @@ reload work.
 | Headline of the day (sentence from `lead.js`) | text above the grid | the market it names |
 | S&P 500, Nasdaq 100, Dow, Russell 2000, VIX, US 10Y: last, 1-day change, sparkline, dot against a normal day | 6 small (one snapping row on the phone) | that market |
 | Nasdaq 100, expected range (close, 20-day average, ±1σ, ±2σ, cone for the next month) | large | Nasdaq 100 |
-| Biggest move against a normal day (filled with the accent only when it is 2× or more) | medium | that market |
+| Biggest move against a normal day (always filled with the accent: the one coloured tile of the board) | medium | that market |
 | Rotation (four quadrants, eleven dots) | medium | Rotation |
 | Exchanges (dotted globe, open and closed) | medium | trading hours |
 | Paper book (six lines, or "first close pending") | large | Paper board |
@@ -138,7 +138,7 @@ Every address of the current site keeps working in the new one and opens the mat
   6x2. Tiles of one row have equal height; a board has no holes. Phone: 2 columns; wide and large tiles span
   both; the six index tiles are one snapping row.
 - Depth by surface tone, not borders or shadows. Radius 20 px for tiles, 14 px inside. Neutral dark first,
-  light theme kept. The accent (`--note`) marks only what is unusual (2× a normal day or more).
+  light theme kept. The accent (`--note`) marks what is unusual (2× a normal day or more); the one exception is the Desk's "biggest move" tile, which is always filled with it (owner, 22 Dec 2026).
 - A board is at most about two screens on the laptop and five on the phone.
 - A tile grows from its own place into its full view and shrinks back to it. Esc, the close button, Back and
   a pull on the header close it. The page behind does not scroll. No animation under reduced motion.

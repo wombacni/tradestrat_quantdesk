@@ -88,12 +88,13 @@ async function fillRange(el, item) {
 function biggestTile(m) {
   const item = biggestMove(m);
   if (!item || item.x == null) return "";
-  const signal = item.x >= 2;
+  // The one filled tile of the Desk: it always carries the accent (owner's wish of 22 Dec 2026, so the board is
+  // not all grey on a quiet day). Whether the move is unusual is read from the figure and the scale below it.
   return tile({
-    key: "biggest", title: item.name, size: "half", phone: [2, 2], at: [1, 7], href: item.href, cls: signal ? "signal" : "",
+    key: "biggest", title: item.name, size: "half", phone: [2, 2], at: [1, 7], href: item.href, cls: "signal",
     label: [`Biggest move: ${item.name}`, item.d1Text, times(item.x), item.t?.label].filter(Boolean).join(", "),
     // a long name needs the room of the small words; the link still says them
-    right: `${item.name.length <= 16 ? '<span class="d-what">Biggest move</span>' : ""}<span class="mono ${signal ? "" : cls(item.d1)}">${item.d1Text}</span>${flag(item)}`,
+    right: `${item.name.length <= 16 ? '<span class="d-what">Biggest move</span>' : ""}<span class="mono">${item.d1Text}</span>${flag(item)}`,
     body: viz((w, h) => bigMove(w, h, item.x, item.d1)),
   });
 }

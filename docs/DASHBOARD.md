@@ -56,7 +56,7 @@ Theme: `?theme=light|dark`, else the saved choice, else the system's (followed w
 
 `tiles.js` builds them: a header (title, optional small value on the right) and a body, usually one drawing made
 at real pixels (`viz.js`). A tile's title link covers the whole tile; rows inside it (`rowlink`) and (i) buttons
-are targets of their own. A tile filled with `--note` (`signal`) is the Desk's "biggest move" at 2× or more.
+are targets of their own. One tile is always filled with `--note` (`signal`): the Desk's "biggest move", so that a board is not all grey on a quiet day (owner, 22 Dec 2026). Whether that move is unusual is read from its figure and its scale, not from the fill.
 
 **Grid.** Below 1080 px: 2 columns in reading order, rows of `--row`. From 1080 px: 12 columns, and each tile is
 placed by column and row (`at`). Heights are counted in rows:
