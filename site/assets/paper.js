@@ -1,8 +1,8 @@
 // The paper book: a compact card per book on the desk (#/strategies) and a detail page (#/paper/<book>).
 // Fed by data/paper.json (schema in docs/DASHBOARD.md, "Paper book"). Paper trading only: no real money.
-import { getJSON, esc, bindInfo } from "./util.js";
+import { getJSON, esc, tip, clamp } from "./util.js";
 import { lineChart, cssVar } from "./charts.js";
-import { isNum, fNum, fPct, fSgnPct, dir, dLong, dShort, thousands, figStrip, bindFigs, table, bindTable, more, bindMore } from "./lab-kit.js";
+import { isNum, fNum, fPct, fSgnPct, dir, dLong, dShort, thousands, figStrip, table, more, capCls } from "./lab-kit.js";
 
 const NOTE = "Paper trading: simulated and paper-account results only, no real money.";
 const short = (n) => String(n || "").replace(/^Index-ETF reversal.*/, "Index-ETF reversal").replace(/^Core book:.*/, "Core book").replace(/ members as of each date$/, "").replace(/^Dual momentum, .*/, "Dual momentum");
@@ -43,19 +43,20 @@ function shortfallLine(b) {
   return `Alpaca minus model: <b class="n ${dir(sf.cumulative)}">${fSgnPct(sf.cumulative, 2)}</b> since ${dLong(sf.since)}`;
 }
 
-function card(b, start) {
+/** `cut`: the class of a card that a phone only shows after "Show all". */
+function card(b, start, cut) {
   const r = b.return_since_start || {};
   const fig = (k, v) => `<div class="pf"><div class="pk">${k}</div><div class="pv n ${isNum(v) ? dir(v) : ""}">${isNum(v) ? fSgnPct(v, 2) : "–"}</div></div>`;
   if (!hasRows(b)) {
-    return `<a class="pcard" href="#/paper/${esc(b.id)}"><div class="pt"><b>${esc(short(b.name))}</b><span class="mu">vs ${esc(b.benchmark)}</span></div>
+    return `<a class="pcard ${cut}" data-grp="pbooks" href="#/paper/${esc(b.id)}"><div class="pt"><b>${esc(short(b.name))}</b><span class="mu">vs ${esc(b.benchmark)}</span></div>
       <p class="pl">${statusPill(b)}</p><p class="mu pwait">${startWord(b.start || start)}, first close pending.</p></a>`;
   }
-  return `<a class="pcard" href="#/paper/${esc(b.id)}"><div class="pt"><b>${esc(short(b.name))}</b><span class="mu">vs ${esc(b.benchmark)}</span></div>
+  return `<a class="pcard ${cut}" data-grp="pbooks" href="#/paper/${esc(b.id)}"><div class="pt"><b>${esc(short(b.name))}</b><span class="mu">vs ${esc(b.benchmark)}</span></div>
     <p class="pl">${statusPill(b)}</p>
     <div class="pfs">${fig("Model", r.model)}${fig("Alpaca paper", r.alpaca)}${fig(esc(b.benchmark), r.benchmark)}</div>
-    <div class="ph2">Holding <span class="mu">(share of this book)</span></div><div class="pchips">${holdChips(b.model.holdings)}</div>
+    <div class="pmore"><div class="ph2">Holding <span class="mu">(share of this book)</span></div><div class="pchips">${holdChips(b.model.holdings)}</div>
     <p class="pl">${signalLine(b)}</p>
-    <p class="pl mu">${shortfallLine(b)}</p></a>`;
+    <p class="pl mu">${shortfallLine(b)}</p></div></a>`;
 }
 
 /** The netted view of the shared account: where books overlap, what crossed, what is unallocated. */
@@ -63,14 +64,14 @@ function accountBlock(d) {
   const a = d.account;
   if (!a) return "";
   const nm = (k) => esc(k.replace(/^mom_rot_/, "").replace(/^meanrev_etf_opt$/, "etf_rev").replace(/^portfolio_core$/, "core").replace(/^dual_momentum_etf$/, "dual"));
-  const chip = (o) => `<span class="pc" title="${esc(Object.entries(o.books).map(([k, v]) => `${k} ${pcts(v)}`).join(", "))}"><em>${esc(o.symbol)}</em>${pcts(o.total)}</span>`;
+  const chip = (o) => tip(Object.entries(o.books).map(([k, v]) => `${k} ${pcts(v)}`).join("\n"), `<em>${esc(o.symbol)}</em>${pcts(o.total)}`, { title: `${o.symbol}, split by book`, cls: "plain pc" });
   const ov = (a.overlap || []).slice(0, 12);
   const cross = (a.crossing_last_run || []).filter((c) => c.crossed > 0);
   const un = a.unallocated || [];
   const pos = (a.net || []).length;
   return `<div class="ph2">Net account <span class="mu">(share of the whole account; ${pos} names after netting)</span></div>
     <div class="pchips">${ov.length ? ov.map(chip).join("") : `<span class="mu">${pos ? "No name is wanted by more than one book." : "No positions yet."}</span>`}</div>
-    <p class="pl mu">${ov.length ? `Overlap: ${ov.length} names are held by several books (hover for the split by book); one net order per name is sent, and ` : ""}${cross.length ? `${cross.map((c) => `${esc(c.symbol)} ${thousands(c.crossed)} sh`).join(", ")} crossed between books at the last close without a market order.` : `${ov.length ? "nothing" : "Nothing"} crossed between books at the last close.`}</p>
+    ${clamp(`${ov.length ? `Overlap: ${ov.length} names are held by several books (tap or hover for the split by book); one net order per name is sent, and ` : ""}${cross.length ? `${cross.map((c) => `${esc(c.symbol)} ${thousands(c.crossed)} sh`).join(", ")} crossed between books at the last close without a market order.` : `${ov.length ? "nothing" : "Nothing"} crossed between books at the last close.`}`, { lines: 2, cls: "pl mu" })}
     <p class="pl mu">Unallocated (broker minus books): ${un.length ? `<b class="n down">${un.map((u) => `${esc(u.symbol)} ${u.qty > 0 ? "+" : ""}${thousands(u.qty)}`).join(", ")}</b>` : "none"}${a.ledger_asof ? ` · ledger as of ${dLong(a.ledger_asof)}` : ""}.</p>`;
 }
 
@@ -82,9 +83,9 @@ export async function paperSection(slot) {
   slot.innerHTML = `<section class="pane paper" aria-label="Paper book">
     <div class="ph"><h2>Paper book</h2><span class="r">${waiting ? `${startWord(d.start)}, first close pending` : `since ${dLong(d.start)} · as of ${dLong(d.asof)}`}</span><button class="info-btn" data-info="info-paper" aria-label="Explain">i</button></div>
     <div class="info" id="info-paper">${NOTE} Six frozen research results are run forward from ${dLong(d.start)} (generation ${esc(d.generation ?? 2)}), with nothing tuned afterwards; a change needs a new research record, a pull request and the owner's approval before it reaches Alpaca, and a book awaiting approval is only modelled. The six share <b>one account</b>, with equal sleeves at the start; their orders are netted per symbol, and a virtual ledger gives each book its own shares. The <b>model</b> applies the rules exactly at each close from free data. The <b>Alpaca paper</b> account sends the same signals as real market-on-close orders to a paper account. Their gap is the <b>implementation shortfall</b>: what fills, slippage and timing cost compared with the rules on paper.</div>
-    <div class="pad">${accountBlock(d)}<div class="pgrid">${d.books.map((b) => card(b, d.start)).join("")}</div>
+    <div class="pad">${accountBlock(d)}<div class="pgrid">${d.books.map((b, k) => card(b, d.start, capCls(k, d.books.length, 3))).join("")}</div>
+    ${d.books.length > 3 ? `<div class="more-wrap">${more("pbooks", d.books.length, d.books.length, { phone: 3 })}</div>` : ""}
     <p class="foot-note">${NOTE}</p></div></section>`;
-  bindInfo(slot);
 }
 
 // ------------------------------------------------------------------ detail
@@ -119,9 +120,7 @@ export async function paperDetail(view, id) {
       ${b.leaders?.length ? `<section class="card mt"><div class="card-head"><div class="title-row"><h2>Momentum leaders</h2></div><span class="meta">top ${b.leaders.length} by the book's momentum score</span></div><div id="pp-lead"></div></section>` : ""}
       ${(d.notes || []).length ? `<section class="card mt"><div class="card-head"><div class="title-row"><h2>Notes</h2></div></div><ul class="caveats">${d.notes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
     </div>`;
-  const root = view.querySelector("#pp-figs");
-  root.innerHTML = figStrip("kf-paper", items, "k4");
-  bindFigs(view, "kf-paper", items);
+  view.querySelector("#pp-figs").innerHTML = figStrip("kf-paper", items, "k4");
 
   // NAV chart: percent since start, three lines on the union of dates
   const nav = (a) => Object.fromEntries((a || []).map((x) => [x.date, x.nav / 100 - 1]));
@@ -146,7 +145,7 @@ export async function paperDetail(view, id) {
     : `<div class="empty">${hasRows(b) ? "No positions: the book is in cash." : "Nothing held yet."}</div>`;
   // signals
   const sg = b.signals || {};
-  view.querySelector("#pp-sig").innerHTML = `<p class="lede-s" style="color:var(--ink)">${signalLine(b)}</p>` + (sg.signals
+  view.querySelector("#pp-sig").innerHTML = `<p class="lede-s ink">${signalLine(b)}</p>` + (sg.signals
     ? table({ head: ["ETF", "IBS", "Rule says"], rows: sg.signals.map((x) => ({ cells: [`<b>${esc(x.symbol)}</b>`, fNum(x.ibs, 2), x.entry ? `<span class="hot">buy (IBS below the entry level)</span>` : x.hold ? "hold" : "flat"] })) }) + `<p class="foot-note">IBS = where the 15:38 ET price sits in the day's range so far (0 = at the low). The rule buys when it is below 0.15 and sells above 0.5.</p>`
     : sg.target ? table({ head: ["Target symbol", "Weight"], rows: sg.target.map((x) => ({ cells: [`<b>${esc(x.symbol)}</b>`, fPct(x.weight, 0)] })) }) : "");
   if (b.sub_sleeves?.length) {
@@ -158,15 +157,12 @@ export async function paperDetail(view, id) {
   // fills
   const fills = (al?.fills || []).slice().reverse();
   view.querySelector("#pp-fills").innerHTML = fills.length
-    ? table({ head: ["Date", "Symbol", "Side", "Qty", "How", "Slippage"], align: ["l", "l", "l", "r", "l", "r"], rows: fills.map((f, i) => ({ cls: i >= 10 ? "hid" : "", cells: [dShort(f.date), `<b>${esc(f.symbol)}</b>`, esc(f.side), thousands(f.qty), f.kind === "cross" ? "crossed at the close" : "market order", isNum(f.slippage_bp) ? `${fNum(f.slippage_bp, 1)} bp` : "–"] })) }) + `<div class="more-wrap">${more("fills", fills.length, 10)}</div><p class="foot-note">Slippage is positive when the fill was worse than the official close (a buy above it, a sell below). Shares that this book swapped with another book on the same day cross inside the ledger at the official close, with no market order and 0 bp.</p>`
+    ? table({ head: ["Date", "Symbol", "Side", "Qty", "How", "Slippage"], align: ["l", "l", "l", "r", "l", "r"], rows: fills.map((f, i) => ({ cls: capCls(i, 10), grp: "fills", cells: [dShort(f.date), `<b>${esc(f.symbol)}</b>`, esc(f.side), thousands(f.qty), f.kind === "cross" ? "crossed at the close" : "market order", isNum(f.slippage_bp) ? `${fNum(f.slippage_bp, 1)} bp` : "–"] })) }) + `<div class="more-wrap">${more("fills", fills.length, 10)}</div><p class="foot-note">Slippage is positive when the fill was worse than the official close (a buy above it, a sell below). Shares that this book swapped with another book on the same day cross inside the ledger at the official close, with no market order and 0 bp.</p>`
     : `<div class="empty">No fills yet. Orders go in as market-on-close orders in the last minutes of each session.</div>`;
-  view.querySelectorAll("#pp-fills tr.hid").forEach((tr) => { tr.dataset.grp = "fills"; });
-  const mb = view.querySelector("#pp-fills [data-more]"); if (mb) mb.dataset.total = `${fills.length}`;
   // leaders
   if (b.leaders?.length) {
-    view.querySelector("#pp-lead").innerHTML = table({ head: ["#", "Symbol", "Momentum score", "Near 52-week high", "In the book"], align: ["l", "l", "r", "r", "r"], rows: b.leaders.map((l) => ({ cls: l.in_book ? "heldrow" : "", cells: [String(l.rank), `<b>${esc(l.symbol)}</b>`, `<span class="${dir(l.score ?? l.score_6_1)}">${fSgnPct(l.score ?? l.score_6_1, 0)}</span>`, `<span class="hibar"><i style="width:${Math.max(2, Math.min(100, (l.high_52w ?? 0) * 100))}%"></i></span> <span class="n">${isNum(l.high_52w) ? fPct(l.high_52w, 0) : "–"}</span>`, l.in_book ? `<span class="pill stage held">held</span>` : ""] })) })
+    view.querySelector("#pp-lead").innerHTML = table({ cls: "lead", head: ["#", "Symbol", "Momentum score", "Near 52-week high", "In the book"], align: ["l", "l", "r", "r", "r"], rows: b.leaders.map((l) => ({ cls: l.in_book ? "heldrow" : "", cells: [String(l.rank), `<b>${esc(l.symbol)}</b>`, `<span class="${dir(l.score ?? l.score_6_1)}">${fSgnPct(l.score ?? l.score_6_1, 0)}</span>`, `<span class="hibar"><i style="width:${Math.max(2, Math.min(100, (l.high_52w ?? 0) * 100))}%"></i></span> <span class="n">${isNum(l.high_52w) ? fPct(l.high_52w, 0) : "–"}</span>`, l.in_book ? `<span class="pill stage held">held</span>` : ""] })) })
       + `<p class="foot-note">At each month-end rebalance the strategy buys the best-ranked names by its score (the 6-1 month return: the past six months, skipping the latest one; the sector book uses the plain six-month return). 52-week-high proximity (100% = at the high) is shown for context and is not part of the score.</p>`;
   }
-  bindInfo(view); bindTable(view); bindMore(view);
 }
 function $nav(view, html) { view.querySelector("#pp-nav").innerHTML = html; }

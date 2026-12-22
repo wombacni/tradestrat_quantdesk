@@ -1,4 +1,4 @@
-// Market ticker: a thin tape fixed to the bottom of the viewport, on the Market pages only.
+// Market ticker: a thin tape in the dock at the bottom of the viewport, on the Market pages only.
 // Built from market.json; scrolls right to left at a constant speed (the duration follows the measured width).
 import { esc, cls, sgnPct } from "./util.js";
 import { priceTime } from "./lead.js";
@@ -44,12 +44,11 @@ export function mountTicker(m) {
     el.className = "ticker";
     el.setAttribute("role", "marquee");
     el.setAttribute("aria-label", "Market ticker: latest values and one-day change");
-    document.body.appendChild(el);
+    document.getElementById("dock").prepend(el);
     ro = new ResizeObserver(fit);
     ro.observe(el);
   }
-  el.innerHTML = `<div class="tk-track"><div class="tk-half">${body}</div><div class="tk-half" aria-hidden="true">${body}</div></div>`;
-  document.body.classList.add("has-ticker");
+  el.innerHTML = `<div class="tk-win"><div class="tk-track"><div class="tk-half">${body}</div><div class="tk-half" aria-hidden="true">${body}</div></div></div>`;
   requestAnimationFrame(fit);
   document.fonts?.ready.then(fit);
 }
@@ -57,5 +56,4 @@ export function mountTicker(m) {
 export function unmountTicker() {
   ro?.disconnect(); ro = null;
   el?.remove(); el = null;
-  document.body.classList.remove("has-ticker");
 }
