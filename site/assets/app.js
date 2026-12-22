@@ -2,7 +2,7 @@
 import { lineChart, cssVar, fmtDate } from "./charts.js";
 import { $, $$, getJSON, pct, sgnPct, num, fix1, cls, esc, stat, head, bindInfo, seg, bindSeg, heatStyle, barList, haptic, chips, pageHead } from "./util.js";
 import { unmountTicker } from "./ticker.js";
-import { marketView, marketFind, marketKeys } from "./market.js";
+import { marketView, marketFind, marketKeys, isMarketWord } from "./market.js";
 import { radarFind } from "./radar.js";
 import { startGlobe } from "./globe.js";
 import { labDesk } from "./lab.js";
@@ -504,15 +504,35 @@ async function strategyRoute(view, id, rest) {
   } else if (hasLive(id)) await strategy(view, id, rest[0]);
   else view.innerHTML = `<div class="empty">No strategy called "${esc(id)}" in this build.</div>`;
 }
+/** A broken %-escape in an address stays as typed, so the view can answer it. */
+const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
+
+/** Back from a sector or stock returns to where the overview was scrolled to; nothing else changes. */
+const spot = { kind: "", entry: null, y: new Map() };
+function overviewScroll(kind) {
+  const radar = (k) => k === "sector" || k === "stock";
+  if (spot.kind === "overview" && radar(kind)) spot.y.set(spot.entry, window.scrollY); // the old view is still on screen
+  let y = 0;
+  if (kind === "overview") {
+    let entry = history.state?.overview; // set on this history entry before: we have been here
+    if (entry && radar(spot.kind)) y = spot.y.get(entry) ?? 0;
+    if (!entry) history.replaceState({ overview: (entry = Date.now()) }, "");
+    spot.entry = entry;
+  }
+  spot.kind = kind;
+  return y;
+}
+
 async function route() {
   const view = $("#view");
-  const parts = (location.hash.replace(/^#\/?/, "") || "").split("/").filter(Boolean).map(decodeURIComponent);
+  const parts = (location.hash.replace(/^#\/?/, "") || "").split("/").filter(Boolean).map(decode);
   const tab = parts[0] === "strategies" || parts[0] === "s" || parts[0] === "paper" ? "strategies" : parts[0] === "history" ? "history" : "market";
   $$("[data-tab]").forEach((a) => { a.classList.toggle("active", a.dataset.tab === tab); a.toggleAttribute("aria-current", a.dataset.tab === tab); });
   // keep the page height while the next view renders, so the screen does not collapse and jump
   view.style.minHeight = `${view.offsetHeight}px`;
   if (tab !== "market") unmountTicker(); // the ticker belongs to the Market pages only
   document.title = "QuantDesk";
+  const y = overviewScroll(tab !== "market" ? tab : parts[0] === "m" ? parts[1] || "overview" : "overview");
   try {
     if (tab === "market") await marketView(view, parts[0] === "m" ? parts[1] : "overview", parts[2], parts.slice(2), { nav: !route.keepScroll });
     else if (parts[0] === "paper") await paperDetail(view, parts[1]);
@@ -523,7 +543,7 @@ async function route() {
     view.innerHTML = `<div class="empty">Could not load this view.</div>`;
     console.error(e);
   }
-  if (!route.keepScroll) window.scrollTo(0, 0);
+  if (!route.keepScroll) window.scrollTo(0, y);
   requestAnimationFrame(() => (view.style.minHeight = ""));
 }
 
@@ -531,14 +551,14 @@ async function route() {
 async function findAnywhere(q) {
   const s = q.trim().toLowerCase();
   if (!s) return;
-  if (await radarFind(q, "ticker")) return; // an exact stock ticker wins
+  if (!(await isMarketWord(q)) && (await radarFind(q, "ticker"))) return; // an exact stock ticker wins, unless it names a market ("dow")
   if (await marketFind(q, { commit: true, onOverview: true })) return;
   const lab = await getJSON("data/lab.json").catch(() => ({ strategies: [] }));
   const hit = (manifest?.strategies || []).find((x) => x.name.toLowerCase().includes(s) || x.id.includes(s));
   if (hit) { location.hash = `#/s/${hit.id}`; return; }
   const ev = (lab.strategies || []).find((x) => x.name.toLowerCase().includes(s) || x.id.includes(s));
   if (ev) { location.hash = `#/s/${ev.id}`; return; }
-  await radarFind(q, "name");
+  if (!(await radarFind(q, "ticker"))) await radarFind(q, "name");
 }
 
 async function init() {
@@ -567,6 +587,8 @@ async function init() {
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key) && marketKeys(e.key)) e.preventDefault();
   });
   manifest = await getJSON("data/manifest.json").catch(() => null);
+  // the router places every view itself; left to the browser, Back or Forward would scroll the old view before it is read
+  history.scrollRestoration = "manual";
   window.addEventListener("hashchange", route);
   document.addEventListener("click", (e) => { if (e.target.closest("button, .nav a, .row.link, .vrow")) haptic(); });
   route();

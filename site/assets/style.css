@@ -833,6 +833,7 @@ body.has-ticker .shell { padding-bottom: calc(48px + 30px + env(safe-area-inset-
 .rd-none { display: none; }
 .rd-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: stretch; }
 .rd-stale { color: var(--note); }
+.rd-when { font-size: 13px; }
 .rd-ctl { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 0 12px 10px; }
 .rd-seg { margin: 0; max-width: 100%; }
 .rd-seg.sm > button { justify-content: center; min-width: 36px; }
@@ -866,6 +867,8 @@ body.has-ticker .shell { padding-bottom: calc(48px + 30px + env(safe-area-inset-
 .rd-ax i.rd-r { margin-left: -5px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .rd-ax i.rd-l { margin-left: 0; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
 .rd-ax i.rd-hide { display: none; }
+.rd-ax em { position: absolute; top: calc(50% - 13px); font: 10px/11px var(--mono); font-style: normal; color: var(--mute); }
+.rd-ax em.rd-l { left: 0; } .rd-ax em.rd-r { right: 0; }
 .rd-anim .rd-ax b, .rd-anim .rd-ax i { transition: left .35s ease, width .35s ease; }
 .rd-fig { grid-area: fig; text-align: right; line-height: 1.25; }
 .rd-sr .rd-fig em { display: block; font-style: normal; }
@@ -906,7 +909,7 @@ body.has-ticker .shell { padding-bottom: calc(48px + 30px + env(safe-area-inset-
 .rd-step:hover { color: var(--ink); border-color: var(--mute); }
 .rd-page .card-head .rd-seg { margin-left: auto; }
 .rd-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.rd-tbl th, .rd-tbl td { padding: 8px 10px; border-top: 1px solid var(--hair); text-align: right; font-weight: 400; white-space: nowrap; vertical-align: top; }
+.rd-tbl th, .rd-tbl td { padding: 7px 10px; border-top: 1px solid var(--hair); text-align: right; font-weight: 400; white-space: nowrap; vertical-align: top; }
 .rd-tbl thead th, .rd-tbl thead td { border-top: 0; padding-top: 0; font: 12.5px var(--font); color: var(--mute); }
 .rd-tbl tr > :first-child { width: 22%; text-align: left; padding-left: 18px; font: 13px var(--font); color: var(--mute); }
 .rd-tbl tr > :last-child { padding-right: 18px; }
@@ -948,6 +951,7 @@ body.has-ticker .shell { padding-bottom: calc(48px + 30px + env(safe-area-inset-
 .rd-id b { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
 .rd-id > span { margin-right: 10px; }
 .rd-say { max-width: 70ch; color: var(--mute); }
+.rd-onlists { font-size: 13.5px; color: var(--mute); }
 .rd-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .rd-noline { margin: 6px 0 4px; }
 .rd-z { position: relative; display: block; width: 44px; max-width: 100%; height: 5px; margin: 5px 0 1px auto; border-radius: 3px; background: var(--raise); }

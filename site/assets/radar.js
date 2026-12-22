@@ -28,10 +28,22 @@ const whole = (v) => (v == null ? "–" : `${Math.round(v * 100)}%`);
 const fixed = (v, d = 2) => (v == null ? "–" : v.toFixed(d));
 const dir = (v) => (v == null || Math.abs(v) < 0.0005 ? "" : v > 0 ? "up" : "down");
 const far = (z) => z != null && Math.abs(z) >= FAR;
-const times = (z) => (z == null ? "–" : `${Math.abs(z).toFixed(1)}×`);
+const usual = (z) => `${Math.abs(z).toFixed(1)}× its usual size`;
+const signedTimes = (z) => (z == null ? "–" : `${signed(z)}×`);
 const less = (a, b) => (a == null || b == null ? null : a - b);
 const day = (iso) => longDate(iso).replace(/ \d{4}$/, "");
-const sym = (t) => t.trim().toLowerCase().replaceAll(".", "-"); // BRK.B and BRK-B are the same share
+// how a typed or addressed name is compared: BRK.B = BRK B = brk-b, McDonald's = mcdonalds
+const norm = (s) => String(s).toLowerCase().replace(/[\s.\-'’]/g, "");
+const NICKNAMES = { google: "alphabet", facebook: "meta" };
+/** Position of a ticker in the index; a merged share class (GOOG) leads to the one kept. */
+function byTicker(idx, q) {
+  const s = norm(q);
+  if (!s) return -1;
+  const i = idx.stocks.t.findIndex((t) => norm(t) === s);
+  if (i >= 0) return i;
+  const kept = Object.entries(idx.alias || {}).find(([k]) => norm(k) === s)?.[1];
+  return kept ? idx.stocks.t.indexOf(kept) : -1;
+}
 const stockHref = (t) => `#/m/stock/${encodeURIComponent(t)}`;
 const sectorHref = (id, tab, h) => `#/m/sector/${encodeURIComponent(id)}${tab && (tab !== "unusual" || h !== 2) ? `/${tab}/${HZ[h]}` : ""}`;
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -51,6 +63,10 @@ function prepare(d) {
   return d;
 }
 const loadFile = (id) => getJSON(`data/radar/${id}.json`).catch(() => null);
+
+/** "over the past month"; old data names its date instead of "the last session" and "the past". */
+const over = (idx, h) => (idx.stale ? `${["on", "in the week to", "in the month to", "in the 3 months to", "in the year to"][h]} ${day(idx.asof)}` : OVER[h]);
+const was = (idx) => (idx.stale ? "was" : "is");
 
 /** "end of day Mon 21 Dec", or a note that a newer session exists than the one shown. */
 function asofText(idx, long = false) {
@@ -126,14 +142,14 @@ function drawOverview(slot, idx) {
     <div class="rd-grid">
       <section class="pane rd-sec" id="rd-sec" aria-labelledby="rd-sec-h">
         <div class="ph"><h2 id="rd-sec-h" tabindex="-1">Sectors</h2><span class="r">${asofText(idx)}${idx.synthetic ? ' <span class="synth">Synthetic data</span>' : ""}</span>${infoButton("rd-i-sec", "Explain the sector rows")}</div>
-        <div class="info" id="rd-i-sec">One row per sector, sorted by the figure shown. The bar is the sector fund from zero; every small tick below it is one of its S&amp;P 500 stocks on the same scale, blue when it moved more than twice its usual size. A marker at the edge means off the scale. <b>Against S&amp;P 500</b> shows the difference to the index in percentage points, <b>absolute</b> the plain return. Strongest and weakest are measured against the sector fund.</div>
+        <div class="info" id="rd-i-sec">One row per sector, sorted by the figure shown. The bar is the sector fund from zero; every small tick below it is one of its S&amp;P 500 stocks on the same scale, blue when its own move (what is left after allowing for how strongly it usually moves with the market) is more than twice its usual size. A marker at the edge stands for stocks beyond the scale, with their number when there are several. <b>Against S&amp;P 500</b> shows the difference to the index in percentage points, <b>absolute</b> the plain return. Strongest and weakest are measured against the sector fund.</div>
         <div class="rd-ctl">${control("rd-hz", hzItems, state.h, "Time span")}${control("rd-mode", [["rel", "against S&P 500"], ["abs", "absolute"]], state.abs ? "abs" : "rel", "Figures", { radio: true })}</div>
         <div class="rd-shead" aria-hidden="true"><span>Sector</span><span class="rd-scale" id="rd-scale"></span><span class="rd-fig" id="rd-fighead"></span><span class="rd-ex">vs sector</span></div>
-        <ul class="rd-rows" id="rd-rows" role="list">${idx.sectors.map((s, si) => `<li data-si="${si}"><a class="rd-sr" href="${sectorHref(s.id)}"><span class="rd-nm" title="${esc(s.name)}">${esc(s.short || s.name)}<small></small></span><span class="rd-ax" aria-hidden="true"><u></u><b></b>${idx.members[si].map(() => "<i></i>").join("")}</span><span class="rd-fig n"><em></em><small></small></span><span class="rd-ex n" aria-hidden="true"><span></span><span></span></span></a></li>`).join("")}</ul>
+        <ul class="rd-rows" id="rd-rows" role="list">${idx.sectors.map((s, si) => `<li data-si="${si}"><a class="rd-sr" href="${sectorHref(s.id)}"><span class="rd-nm" title="${esc(s.name)}">${esc(s.short || s.name)}<small></small></span><span class="rd-ax" aria-hidden="true"><u></u><b></b>${idx.members[si].map(() => "<i></i>").join("")}<em class="rd-l"></em><em class="rd-r"></em></span><span class="rd-fig n"><em></em><small></small></span><span class="rd-ex n" aria-hidden="true"><span></span><span></span></span></a></li>`).join("")}</ul>
         <div class="rd-key" aria-hidden="true"><span><i class="k-bar"></i>sector</span><span><i class="k-tick"></i>its stocks</span><span><i class="k-tick far"></i>unusual</span></div>
       </section>
       <section class="pane rd-outp" aria-labelledby="rd-out-h">
-        <div class="ph"><h2 id="rd-out-h">Outliers</h2><a class="rd-all" href="${sectorHref("market")}">Whole market →</a></div>
+        <div class="ph"><h2 id="rd-out-h">Outliers</h2>${idx.stale ? `<span class="rd-stale rd-when">data of ${day(idx.asof)}</span>` : ""}<a class="rd-all" href="${sectorHref("market")}">Whole market →</a></div>
         <div class="rd-ctl">${control("rd-outt", [["unusual", "Unusual"], ["leaders", "Leaders"], ["laggards", "Laggards"]], state.out, "Which stocks", { controls: "rd-outl" })}<span class="rd-vs">vs S&amp;P 500</span></div>
         <ul class="rd-orows" id="rd-outl" role="list"></ul>
       </section>
@@ -190,12 +206,15 @@ function drawSectors(slot, idx) {
     bar.style.left = `${v < 0 ? 50 - w : 50}%`;
     bar.style.width = `${w}%`;
     bar.className = v < 0 ? "down" : "up";
+    const off = [0, 0]; // stocks beyond the scale, left and right: they share one marker, so they are counted
     $$(".rd-ax i", row).forEach((tick, k) => {
       const i = idx.members[si][k], x = values[i];
       if (x == null) { tick.className = "rd-hide"; return; }
+      if (Math.abs(x) > scale) off[x > 0 ? 1 : 0] += 1;
       tick.style.left = `${50 + half(x)}%`;
       tick.className = `${(st.u[i] >> (5 + h)) & 1 ? "far" : ""}${Math.abs(x) > scale ? (x > 0 ? " out rd-r" : " out rd-l") : ""}`;
     });
+    $$(".rd-ax em", row).forEach((el, k) => { el.textContent = off[k] > 1 ? off[k] : ""; });
     const share = abs ? `${whole(s.up?.[h])} up` : `${whole(s.ahead?.[h])} ahead`;
     const fig = $(".rd-fig em", row);
     fig.textContent = fmt(v);
@@ -207,33 +226,36 @@ function drawSectors(slot, idx) {
       const x = k ? worst : best;
       el.innerHTML = x ? `${esc(x.t)} <em class="${dir(x.v)}">${pts(x.v)}</em>` : "–";
     });
-    const figure = v == null ? "no figure" : abs ? `${chg(v)} ${OVER[h]}` : `${pts(v)} points against the S&P 500 ${OVER[h]}`;
+    const figure = v == null ? "no figure" : abs ? `${chg(v)} ${over(idx, h)}` : `${pts(v)} points against the S&P 500 ${over(idx, h)}`;
     const tail = [best ? `Strongest against the sector: ${best.t} ${pts(best.v)}` : "", worst ? `weakest: ${worst.t} ${pts(worst.v)}` : ""].filter(Boolean).join(", ");
     a.setAttribute("aria-label", `${s.name}: ${figure}. ${abs ? `${whole(s.up?.[h])} of its stocks rose` : `${whole(s.ahead?.[h])} of its stocks ahead of the sector`}.${tail ? ` ${tail}.` : ""} Open the sector.`);
     a.setAttribute("href", sectorHref(s.id, "unusual", h));
   });
 }
 
-function reasonText(note) {
-  const why = note?.why || "", tag = note?.tags?.[0] || "";
+/** Why a stock is shown: on Leaders and Laggards the size of its move for that very list and span, else its reason. */
+function reasonText(note, listed, z) {
+  const why = listed ? (z == null ? "" : usual(z)) : note?.why || "", tag = note?.tags?.[0] || "";
   return [why, tag && tag !== why ? tag : ""].filter(Boolean).join(" · ");
 }
 
 function drawOutliers(slot, idx) {
   const h = state.h, st = idx.stocks;
-  const list = (state.out === "unusual" ? idx.lists.unusual : idx.lists[state.out]?.[HZ[h]]) || [];
-  const rows = list.filter((t) => idx.at.has(t)).slice(0, 8);
-  const empty = state.out === "unusual" ? "Nothing stands out on this day." : `No stock is more than its usual swing ${state.out === "leaders" ? "ahead of" : "behind"} the index ${OVER[h]}.`;
-  slot.querySelector("#rd-outl").innerHTML = rows.length ? rows.map((t) => {
+  const listed = state.out !== "unusual";
+  const list = (listed ? idx.lists[state.out]?.[HZ[h]] : idx.lists.unusual) || [];
+  const zs = listed ? idx.listz?.[state.out]?.[HZ[h]] : null; // parallel to the list
+  const rows = list.map((t, k) => ({ t, z: zs?.[k] })).filter((x) => idx.at.has(x.t)).slice(0, 8);
+  const empty = listed ? `No stock is more than its usual swing ${state.out === "leaders" ? "ahead of" : "behind"} the index ${over(idx, h)}.` : "Nothing stands out on this day.";
+  slot.querySelector("#rd-outl").innerHTML = rows.length ? rows.map(({ t, z }) => {
     const i = idx.at.get(t), sec = idx.sectors[st.s[i]], v = less(st.r[i][h], idx.market.ret[h]);
     const blue = (st.u[i] >> (5 + h)) & 1;
-    const why = [sec?.short || sec?.name, reasonText(idx.notes?.[t])].filter(Boolean).join(" · ");
+    const why = [sec?.short || sec?.name, reasonText(idx.notes?.[t], listed, z)].filter(Boolean).join(" · ");
     return `<li><a class="rd-o" href="${stockHref(t)}"><span class="rd-onm"><b>${esc(st.n[i])}</b><span class="tk">${esc(t)}</span></span><span class="n rd-ofig ${blue ? "hot" : dir(v)}"><span class="sr">${HZL[h]} against the S&amp;P 500, points: </span>${pts(v)}${blue ? '<span class="sr">, unusual</span>' : ""}</span><span class="rd-why">${esc(why)}</span></a></li>`;
   }).join("") : `<li class="empty">${empty}</li>`;
 
   const c = idx.chance || {}, found = c.found?.[h], typ = c.typical?.[h], el = slot.querySelector("#rd-chance");
   el.textContent = found == null || c.theory == null ? "" :
-    `${found} of ${idx.universe?.used ?? st.t.length} stocks moved more than twice their usual size against their sector ${OVER[h]}; about ${Math.round(c.theory)} would by pure chance${typ == null ? "" : `, ${Math.round(typ)} on a typical day`}.`;
+    `${found} of ${idx.universe?.used ?? st.t.length} stocks moved more than twice their usual size against their sector ${over(idx, h)}; ${typ == null ? "" : `${Math.round(typ)} on a typical day, `}about ${Math.round(c.theory)} if moves followed a bell curve. Some always look unusual by chance.`;
 }
 
 // ================================================================== sector and stock views
@@ -250,7 +272,8 @@ function focusHead(view, opts) {
   if (opts.nav) h1.focus({ preventScroll: true });
 }
 /** Still on the view that was asked for (a later click wins over a slow file). */
-const here = (path) => `${decodeURIComponent(location.hash)}/`.startsWith(`${path}/`);
+const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
+const here = (path) => `${location.hash.split("/").map(decode).join("/")}/`.startsWith(`${path}/`);
 const address = (hash) => { if (location.hash !== hash) history.replaceState(null, "", hash); };
 const metaLine = (idx) => `<span class="meta-row"><time datetime="${esc(idx.asof)}">${asofText(idx, true)}</time>${idx.synthetic ? ' <span class="synth">Synthetic data</span>' : ""}</span>`;
 
@@ -268,6 +291,11 @@ function spanTable(rows, h, caption) {
   return `<table class="rd-tbl n"><caption class="sr">${esc(caption)}</caption><thead><tr><td></td>${HZL.map((l, i) => `<th scope="col" class="${i === h ? "on" : ""}">${l}</th>`).join("")}</tr></thead><tbody>${rows.map(([label, cell, extra = ""]) =>
     `<tr class="${extra}"><th scope="row">${label}</th>${HZL.map((_, i) => { const [c, html] = cell(i); return `<td class="${c}${i === h ? " on" : ""}">${html}</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
 }
+
+/** The row "own move" for a benchmark, only when the data carries it. */
+const ownRow = (own) => (own ? [["own move", (i) => [dir(own[i]), pts(own[i])]]] : []);
+/** The explanation under both span tables. */
+const howSized = (bench) => `The difference is a simple subtraction. The own move is what is left after allowing for how strongly it usually moves with ${bench}. × usual is the size of the own move, with its sign: 1× is one standard deviation of it (about two of three spans stay within that), beyond 2× (blue) is unusual.`;
 
 // ------------------------------------------------------------------ sector
 async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
@@ -304,7 +332,7 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
       <div class="ph"><h2>Five time spans</h2><span class="r">${isMkt ? `${sec.n} stocks` : `${esc(sec.etf || sec.id)} against SPY`}</span>${infoButton("rd-i-five", "Explain these figures")}</div>
       <div class="info" id="rd-i-five">${isMkt
         ? "1D, 1W, 1M, 3M and 1Y are 1, 5, 21, 63 and 252 trading days. Returns include dividends. “Rose” is the share of stocks with a gain, “beat the index” the share that did better than the S&amp;P 500 fund."
-        : "1D, 1W, 1M, 3M and 1Y are 1, 5, 21, 63 and 252 trading days. Returns include dividends. The difference is in percentage points. × usual says how large that difference is against its own usual swing over the same span: 1× is ordinary, beyond 2× (blue) is unusual."}</div>
+        : `1D, 1W, 1M, 3M and 1Y are 1, 5, 21, 63 and 252 trading days. Returns include dividends. Differences and own moves are in percentage points. ${howSized("the market")}`}</div>
       <div id="rd-fivet"></div>
     </section>
     <div class="split mt${isMkt ? " rd-one" : ""}">
@@ -312,7 +340,7 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
         <div class="info" id="rd-i-line">The sector fund divided by the S&amp;P 500 fund, set to 100 at the start of the span shown. Rising means the sector did better than the index. It compounds day by day, so it can differ slightly from the simple difference in the table.</div>
         <div id="rd-line" role="img"></div></section>`}
       <section class="card"><div class="card-head"><div class="title-row"><h2>Short against long</h2>${infoButton("rd-i-scat", "Explain this chart")}</div>${control("rd-scat", [["sector", isMkt ? "own sector" : "sector"], ["market", "market"]], scatPick, "Compare against", { radio: true })}</div>
-        <div class="info" id="rd-i-scat">Each dot is a stock: to the right, ahead over 3 months; up, ahead over the past week. Both as the difference in percentage points. Blue dots moved more than twice their usual size in one of the two spans. Point at or tap a dot, then tap again to open the stock. The list below has the same stocks.</div>
+        <div class="info" id="rd-i-scat">Each dot is a stock: to the right, ahead over 3 months; up, ahead over the past week. Both as the difference in percentage points. A dot is blue when the stock’s own move in one of the two spans is more than twice its usual size. Point at or tap a dot, then tap again to open the stock.</div>
         <div id="rd-scatter" role="figure"></div><p class="sr" id="rd-scattext"></p></section>
     </div>
     <section class="pane rd-list mt" aria-label="Stocks">
@@ -327,11 +355,11 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
     if (isMkt) {
       const r = sec.ret[h];
       t = r == null ? "The whole market: no figure for this span yet." :
-        `The S&P 500 is ${r >= 0 ? "up" : "down"} ${Math.abs(r * 100).toFixed(1)}% ${OVER[h]}. ${whole(sec.beat?.[h])} of ${sec.n} stocks did better than the index.`;
+        `The S&P 500 ${was(idx)} ${r >= 0 ? "up" : "down"} ${Math.abs(r * 100).toFixed(1)}% ${over(idx, h)}. ${whole(sec.beat?.[h])} of ${sec.n} stocks did better than the index.`;
     } else {
       const d = sec.rel[h], n = d == null ? null : Math.abs(d * 100).toFixed(1);
       t = d == null ? `${sec.name}: no figure for this span yet.` :
-        `${sec.name} is ${n === "0.0" ? "level with" : `${n} points ${d > 0 ? "ahead of" : "behind"}`} the S&P 500 ${OVER[h]}. ${whole(sec.ahead?.[h])} of its stocks kept up with the sector.`;
+        `${sec.name} ${was(idx)} ${n === "0.0" ? "level with" : `${n} points ${d > 0 ? "ahead of" : "behind"}`} the S&P 500 ${over(idx, h)}. ${whole(sec.ahead?.[h])} of its stocks kept up with the sector.`;
     }
     $("#rd-h1", view).textContent = t;
   };
@@ -348,15 +376,16 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
         ["Beat index", (i) => ["", whole(sec.beat?.[i])]]]
       : [["Sector", (i) => [dir(sec.ret[i]), chg(sec.ret[i])]],
         ["S&amp;P 500", (i) => [dir(file.mret?.[i]), chg(file.mret?.[i])]],
-        ["Difference", (i) => [far(sec.z?.[i]) ? "hot" : dir(sec.rel[i]), pts(sec.rel[i])]],
-        ["× usual", (i) => [far(sec.z?.[i]) ? "hot" : "mu", times(sec.z?.[i])]]];
+        ["Difference", (i) => [dir(sec.rel[i]), pts(sec.rel[i])]],
+        ...ownRow(sec.own || file.own),
+        ["× usual", (i) => [far(sec.z?.[i]) ? "hot" : "mu", signedTimes(sec.z?.[i])]]];
     $("#rd-fivet", view).innerHTML = spanTable(rows, state.h, isMkt ? "The market over five time spans" : `${sec.name} and the S&P 500 over five time spans`);
   };
 
   const line = () => {
     const el = $("#rd-line", view);
     if (!el) return;
-    const h = state.h, s = shownSpan(h, file);
+    const h = state.h, s = shownSpan(h, file, idx);
     const vals = rebase(s.of(file.line));
     if (!vals) { el.innerHTML = `<div class="empty">No line in this build.</div>`; return; }
     const last = vals.filter((v) => v != null).at(-1);
@@ -369,30 +398,41 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
     });
   };
 
+  /** Every stock of the view with its 3-month and 1-week difference; the whole market comes from the index. */
+  const dots = (market) => (isMkt
+    ? idx.stocks.t.map((t, i) => {
+      const home = idx.sectors[idx.stocks.s[i]], r = idx.stocks.r[i], b = market ? sec.ret : home?.ret;
+      // bits: 0-4 unusual against the sector, 5-9 against the market; bit 1 = a week, 3 = three months
+      return b && { t, n: idx.stocks.n[i], x: less(r[3], b[3]), y: less(r[1], b[1]), odd: (idx.stocks.u[i] >> (market ? 5 : 0)) & 0b1010 };
+    })
+    : file.rows.map((r) => {
+      const b = market ? file.mret : bySector[r.s]?.ret, z = market ? r.zm : r.z;
+      return b && { t: r.t, n: r.n, x: less(r.ret[3], b[3]), y: less(r.ret[1], b[1]), odd: far(z?.[1]) || far(z?.[3]) };
+    })).filter((p) => p && p.x != null && p.y != null);
+
   const scatter = () => {
     const market = scatPick === "market";
-    const rows = file.rows.map((r) => {
-      const b = market ? file.mret : bySector[r.s]?.ret, z = market ? r.zm : r.z;
-      if (!b) return null;
-      const x = less(r.ret[3], b[3]), y = less(r.ret[1], b[1]);
-      return x == null || y == null ? null : { r, x, y, odd: far(z?.[1]) || far(z?.[3]) };
-    }).filter(Boolean);
+    const rows = dots(market);
     const against = market ? "market" : "sector";
     const el = $("#rd-scatter", view);
     if (!rows.length) { el.innerHTML = `<div class="empty">No figures in this build.</div>`; return; }
     const mute = cssVar("--mute"), note = cssVar("--note");
+    // name the unusual ones; among hundreds of stocks only the furthest out
+    const reach = (p) => Math.hypot(p.x / 3, p.y);
+    const odd = rows.filter((p) => p.odd).sort((a, b) => reach(b) - reach(a)).slice(0, 12);
+    const named = new Set(isMkt ? odd : rows.filter((p) => p.odd));
+    const many = rows.length > 150;
     xyChart(el, {
-      height: 340, labels: true, xLabel: `3 months vs ${against}, points →`, yLabel: `1 week vs ${against}, points ↑`,
+      height: 340, labels: true, hit: many ? 7 : 17, xLabel: `3 months vs ${against}, points →`, yLabel: `1 week vs ${against}, points ↑`,
       xFormat: (v) => signed(v, 0), yFormat: (v) => signed(v, 0),
       quads: ["strong week, weak quarter", "strong week, strong quarter", "weak week, weak quarter", "weak week, strong quarter"],
-      points: rows.map(({ r, x, y, odd }) => ({
-        x: x * 100, y: y * 100, color: odd ? note : mute, r: odd ? 5 : 3.6, label: odd ? r.t : "", accent: odd,
-        tip: `<div class="t-date">${esc(r.n)} · ${esc(r.t)}</div><div class="t-row"><span>3 months</span><b class="num">${pts(x)}</b></div><div class="t-row"><span>1 week</span><b class="num">${pts(y)}</b></div>`,
-        onOpen: () => { location.hash = stockHref(r.t); },
+      points: rows.map((p) => ({
+        x: p.x * 100, y: p.y * 100, color: p.odd ? note : mute, r: p.odd ? (many ? 3.6 : 5) : many ? 2.4 : 3.6, label: named.has(p) ? p.t : "", accent: !!p.odd,
+        tip: `<div class="t-date">${esc(p.n)} · ${esc(p.t)}</div><div class="t-row"><span>3 months</span><b class="num">${pts(p.x)}</b></div><div class="t-row"><span>1 week</span><b class="num">${pts(p.y)}</b></div>`,
+        onOpen: () => { location.hash = stockHref(p.t); },
       })),
     });
-    const odd = rows.filter((p) => p.odd).sort((a, b) => Math.abs(b.y) - Math.abs(a.y)).slice(0, 12);
-    const text = `${rows.length} stocks, 3-month and 1-week difference to the ${against} in points. ${odd.length ? `Unusual: ${odd.map((p) => `${p.r.t} ${pts(p.x)} and ${pts(p.y)}`).join("; ")}.` : "None is unusual."}`;
+    const text = `${rows.length} stocks, 3-month and 1-week difference to the ${against} in points. ${odd.length ? `Unusual, furthest out first: ${odd.map((p) => `${p.t} ${pts(p.x)} and ${pts(p.y)}`).join("; ")}.` : "None is unusual."}`;
     el.setAttribute("aria-label", text);
     $("#rd-scattext", view).textContent = text;
   };
@@ -408,7 +448,7 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
   const zOf = (r) => (state[vsKey] === "market" ? r.zm : r.z) || [];
   const relLine = (r) => {
     if (!r.line) return null;
-    const s = shownSpan(state.h, file);
+    const s = shownSpan(state.h, file, idx);
     let vals = s.of(r.line);
     // stock/market = stock/sector x sector/market; the market file already holds stock/market
     if (!isMkt && state[vsKey] === "market") vals = times2(vals, s.of(file.line));
@@ -429,11 +469,18 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
     }
     const note = {
       unusual: "Behaving unlike themselves: a large move, heavy volume or a jump in volatility.",
-      leaders: `Furthest ahead of the ${isMkt ? "S&P 500" : "sector"} ${OVER[h]}, by at least their usual swing.`,
-      laggards: `Furthest behind the ${isMkt ? "S&P 500" : "sector"} ${OVER[h]}, by at least their usual swing.`,
+      leaders: `Furthest ahead of the ${isMkt ? "S&P 500" : "sector"} ${over(idx, h)}, by at least their usual swing.`,
+      laggards: `Furthest behind the ${isMkt ? "S&P 500" : "sector"} ${over(idx, h)}, by at least their usual swing.`,
       largest: "The largest companies by index weight.",
     }[tab];
     const lineVs = isMkt ? "market" : vs;
+    // a leader or laggard is described by its own list, span and benchmark (the sector, or the market for the whole market)
+    const listed = tab === "leaders" || tab === "laggards", home = isMkt ? "market" : "sector";
+    const reason = (r) => {
+      if (!listed) return r.why || "";
+      const z = (isMkt ? r.zm : r.z)?.[h];
+      return z == null ? "" : `${usual(z)}${vs === home ? "" : ` against the ${home}`}`;
+    };
     $("#rd-note", view).textContent = `${note} Figures are differences to the ${vs} in points.`;
     $("#rd-sort", view).value = sort ? sort.key : "";
 
@@ -443,7 +490,7 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
     };
     const el = $("#rd-table", view);
     if (!rows.length) {
-      el.innerHTML = `<div class="empty">No stock ${isMkt ? "in the index" : "in this sector"} meets this ${OVER[h]}.</div>`;
+      el.innerHTML = `<div class="empty">No stock ${isMkt ? "in the index" : "in this sector"} meets this ${over(idx, h)}.</div>`;
       return;
     }
     el.innerHTML = `<div class="rd-t h${h}" role="table" aria-label="${esc(sec.name)}: ${tab}">
@@ -456,7 +503,7 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
           ${HZL.map((l, i) => { const v = less(r.ret[i], b[i]); return `<span role="cell" class="n c-h c-${HZ[i]}${i === h ? " cur" : ""} ${far(z[i]) ? "hot" : dir(v)}" data-l="${l}">${pts(v)}${far(z[i]) ? '<span class="sr"> unusual</span>' : ""}</span>`; }).join("")}
           <span role="cell" class="n c-rv${r.rv >= FAR ? " hot" : ""}">${r.rv == null ? "–" : `${r.rv.toFixed(1)}×`}</span>
           <span role="cell" class="c-vol">${r.volp == null ? '<span class="n mu">–</span>' : gauge(r.volp)}</span>
-          <span role="cell" class="c-why">${esc(r.why || "")}</span></div>`;
+          <span role="cell" class="c-why">${esc(reason(r))}</span></div>`;
       }).join("")}</div></div>`;
   };
 
@@ -492,14 +539,14 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
 
 // ------------------------------------------------------------------ lines
 /** The dates and the slice of a {d, w} line that a span shows; short spans show the last month with the span marked. */
-function shownSpan(h, file) {
+function shownSpan(h, file, idx) {
   const weekly = h === 4;
   const dates = weekly ? file.weeks : file.days;
   const n = weekly || h === 3 ? dates.length : Math.min(dates.length, 21 + 1); // a month at the least
   const from = dates.length - n;
   const span = h < 2 ? { from: dates[dates.length - 1 - SESSIONS[h]], to: dates.at(-1), label: SPAN[h], color: cssVar("--mute"), opacity: 0.1 } : null;
   return {
-    dates: dates.slice(from), span, words: h < 2 ? `the past month, ${SPAN[h]} marked` : `the past ${SPAN[h]}`,
+    dates: dates.slice(from), span, words: `${idx.stale ? `the ${h < 2 ? "month" : SPAN[h]} to ${day(idx.asof)}` : `the past ${h < 2 ? "month" : SPAN[h]}`}${h < 2 ? `, ${SPAN[h]} marked` : ""}`,
     of: (l) => (l ? (weekly ? l.w : l.d)?.slice(from) : null),
   };
 }
@@ -527,9 +574,26 @@ function miniLine(vals) {
   return `<svg class="rd-mini" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${W}" y1="${y(v[0]).toFixed(1)}" y2="${y(v[0]).toFixed(1)}"/><path d="${d}"/></svg>`;
 }
 
+/** "On the lists: leader over 1 year, laggard over 1 week; in the whole market: unusual." */
+function onLists(entries) {
+  const words = (list) => {
+    const out = [];
+    if (list.includes("unusual")) out.push("unusual");
+    for (const [key, word] of [["leaders", "leader"], ["laggards", "laggard"]]) {
+      const spans = HZ.filter((h) => list.includes(`${key}:${h}`)).map((h) => ["1 day", "1 week", "1 month", "3 months", "1 year"][HZ.indexOf(h)]);
+      if (spans.length) out.push(`${word} over ${spans.length > 1 ? `${spans.slice(0, -1).join(", ")} and ${spans.at(-1)}` : spans[0]}`);
+    }
+    if (list.includes("largest")) out.push("among the largest");
+    return out.join(", ");
+  };
+  const home = words(entries.filter((e) => !e.startsWith("market:")));
+  const market = words(entries.filter((e) => e.startsWith("market:")).map((e) => e.slice(7)));
+  return [home && `On the lists: ${home}`, market && `${home ? "in" : "In"} the whole market: ${market}`].filter(Boolean).join("; ") + ".";
+}
+
 // ------------------------------------------------------------------ stock
 async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
-  const i = idx.at.get(ticker) ?? idx.stocks.t.findIndex((x) => sym(x) === sym(ticker));
+  const i = idx.at.get(ticker) ?? byTicker(idx, ticker);
   if (i < 0) { document.title = "Unknown stock · QuantDesk"; return missing(view, ticker ? `No stock called “${ticker}” in the radar.` : "This address names no stock.", opts); }
   const t = idx.stocks.t[i], name = idx.stocks.n[i], sec = idx.sectors[idx.stocks.s[i]];
   const file = await loadFile(sec.id);
@@ -545,6 +609,7 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
     <div class="rd-about">
       <p class="rd-id"><b>${esc(name)}</b> <span class="tk">${esc(t)}</span>${row.last == null ? "" : ` <span class="mu">last close</span> <span class="n">$${price(row.last)}</span>`}${row.w == null ? "" : ` <span class="mu">${row.w.toFixed(row.w < 1 ? 2 : 1)}% of the index</span>`}</p>
       ${row.say ? `<p class="rd-say">${esc(row.say)}</p>` : ""}
+      ${row.in?.length ? `<p class="rd-onlists">${esc(onLists(row.in))}</p>` : ""}
       ${row.tags?.length ? `<p class="rd-tags">${row.tags.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</p>` : ""}
     </div>
     <div class="rd-bar">${control("rd-hz", hzItems, state.h, "Time span")}</div>
@@ -552,16 +617,16 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
       <div class="info" id="rd-i-rel">The share price divided by the sector fund (solid) and by the S&amp;P 500 fund (dashed), both set to 100 at the start of the span shown. Rising means the stock did better. It compounds day by day, so it can differ from the simple differences in the table.</div>
       <div id="rd-line" role="group"></div></section>
     <section class="pane mt" aria-label="Five time spans"><div class="ph"><h2>Five time spans</h2><span class="r">differences in points</span>${infoButton("rd-i-five", "Explain these figures")}</div>
-      <div class="info" id="rd-i-five">1D, 1W, 1M, 3M and 1Y are 1, 5, 21, 63 and 252 trading days; returns include dividends. × usual says how large the difference is against the stock’s own usual swing over the same span, after allowing for how strongly it normally follows: 1× is ordinary, beyond 2× (blue) is unusual. The bar runs to 4×, with marks at 2×.</div>
+      <div class="info" id="rd-i-five">1D, 1W, 1M, 3M and 1Y are 1, 5, 21, 63 and 252 trading days; returns include dividends. Differences and own moves are in percentage points. ${howSized("its sector (or the market)")} The small bar runs to 4×, with marks at 2×.</div>
       <div id="rd-fivet"></div></section>
     <section class="card mt"><div class="card-head"><div class="title-row"><h2>Risk</h2>${infoButton("rd-i-risk", "Short definitions")}</div></div>
-      <div class="info" id="rd-i-risk"><b>A normal day</b>: the typical daily swing, weighted to recent days, against the past year. <b>Volatility</b>: where the past month’s swings sit among the past year’s. <b>Beta</b>: how far it usually moves when the market (or sector) moves 1%. <b>Drawdown</b>: distance below the highest close of the past year. <b>Daily range</b>: average high-to-low distance. <b>95% one-day loss</b>: on 19 days in 20 the loss was smaller. <b>Volume</b>: the past week against the 3 months before. <b>Averages</b>: distance to the 50 and 200 day average price, also counted in daily ranges. <b>52-week range</b>: 0% is the low, 100% the high.</div>
+      <div class="info" id="rd-i-risk"><b>A normal day</b>: the typical swing from one close to the next, weighted to recent days, against the past year. <b>Volatility</b>: where the past month’s swings sit among the past year’s. <b>Beta</b>: how far it usually moves when the market (or sector) moves 1%. <b>Drawdown</b>: distance below the highest close of the past year. <b>Daily range</b>: from the day’s low to its high (an overnight gap counts too), average of 14 days. <b>95% one-day loss</b>: on 19 days in 20 the loss was smaller. <b>Volume</b>: the past week against the 3 months before. <b>Averages</b>: distance to the 50 and 200 day average price, also counted in daily ranges. <b>52-week range</b>: 0% is the low, 100% the high.</div>
       <div class="stats rd-risk">
-        ${stat("A normal day now", row.ewma == null ? "–" : `±${(row.ewma * 100).toFixed(1)}%`, row.vol252 == null ? "" : `usually ±${(row.vol252 * 100).toFixed(1)}%`, { klass: row.vol252 != null && row.ewma >= FAR * row.vol252 ? "hot" : "" })}
+        ${stat("A normal day now", row.ewma == null ? "–" : `±${(row.ewma * 100).toFixed(1)}%`, `close to close${row.vol252 == null ? "" : ` · usually ±${(row.vol252 * 100).toFixed(1)}%`}`, { klass: row.vol252 != null && row.ewma >= FAR * row.vol252 ? "hot" : "" })}
         ${stat("Volatility, past year", row.volp == null ? "–" : whole(row.volp), "percentile of its own past year")}
         ${stat("Beta to the market", fixed(row.betam), `to the sector ${fixed(row.beta)}`)}
         ${stat("Drawdown now", chg(row.dd), `worst of the year ${chg(row.mdd)}`)}
-        ${stat("Average daily range", row.atr == null ? "–" : `${(row.atr * 100).toFixed(1)}%`, "high to low")}
+        ${stat("Average daily range", row.atr == null ? "–" : `${(row.atr * 100).toFixed(1)}%`, "from the day’s low to its high, average of 14 days")}
         ${stat("95% one-day loss", row.var95 == null ? "–" : `${(row.var95 * 100).toFixed(1)}%`, row.var95 == null ? "" : `on 1 day in 20 it lost more than ${(row.var95 * 100).toFixed(1)}%`)}
         ${stat("Relative volume", row.rv == null ? "–" : `${row.rv.toFixed(1)}×`, "past week against usual", { klass: row.rv >= FAR ? "hot" : "" })}
         ${stat("50-day average", chg(row.d50), row.a50 == null ? "" : `${signed(row.a50)} daily ranges`)}
@@ -572,9 +637,13 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
   if (row.volp != null) volStat.insertAdjacentHTML("beforeend", gauge(row.volp));
 
   const headline = () => {
-    const h = state.h, d = less(row.ret[h], file.ret[h]), n = d == null ? null : Math.abs(d * 100).toFixed(1);
-    $("#rd-h1", view).textContent = d == null ? `${name}: no figure for this span.` :
-      `${name} is ${n === "0.0" ? "level with" : `${n} points ${d > 0 ? "ahead of" : "behind"}`} its sector ${OVER[h]}.${far(row.z?.[h]) ? ` That is ${Math.abs(row.z[h]).toFixed(1)} times its usual swing.` : ""}`;
+    const h = state.h, d = less(row.ret[h], file.ret[h]), n = d == null ? null : Math.abs(d * 100).toFixed(1), z = row.z?.[h];
+    let t = d == null ? `${name}: no figure for this span.` :
+      `${name} ${was(idx)} ${n === "0.0" ? "level with" : `${n} points ${d > 0 ? "ahead of" : "behind"}`} its sector ${over(idx, h)}.`;
+    // the size belongs to the own move, which can differ from the plain difference, even in sign
+    if (d != null && far(z)) t += Math.sign(z) === Math.sign(d) ? ` Its own move ${was(idx)} ${usual(z)}.` :
+      ` Allowing for how it usually moves with the sector, that ${was(idx)} ${z > 0 ? "better" : "worse"} than expected, by ${Math.abs(z).toFixed(1)}× its usual size.`;
+    $("#rd-h1", view).textContent = t;
   };
 
   const line = () => {
@@ -584,7 +653,7 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
       $("#rd-linemeta", view).textContent = "";
       return;
     }
-    const s = shownSpan(h, file);
+    const s = shownSpan(h, file, idx);
     const vsSec = rebase(s.of(row.line)), vsMkt = rebase(times2(s.of(row.line), s.of(file.line)));
     const end = (v) => v?.filter((x) => x != null).at(-1);
     el.setAttribute("aria-label", `${name} relative line over ${s.words}: against the sector from 100 to ${fixed(end(vsSec), 1)}${vsMkt ? `, against the S&P 500 from 100 to ${fixed(end(vsMkt), 1)}` : ""}.`);
@@ -601,17 +670,20 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
   const zCell = (z) => {
     if (z == null) return ["mu", "–"];
     const w = (Math.min(Math.abs(z), 4) / 4) * 50;
-    return [far(z) ? "hot" : "", `${times(z)}<span class="rd-z" aria-hidden="true"><i class="${far(z) ? "far" : ""}" style="left:${z >= 0 ? 50 : 50 - w}%;width:${w}%"></i></span>`];
+    return [far(z) ? "hot" : "", `${signedTimes(z)}<span class="rd-z" aria-hidden="true"><i class="${far(z) ? "far" : ""}" style="left:${z >= 0 ? 50 : 50 - w}%;width:${w}%"></i></span>`];
   };
-  const diff = (base, z) => (k) => { const d = less(row.ret[k], base?.[k]); return [far(z?.[k]) ? "hot" : dir(d), pts(d)]; };
+  const diff = (base) => (k) => { const d = less(row.ret[k], base?.[k]); return [dir(d), pts(d)]; };
+  const own = (v, z) => (v ? [["own move", (k) => [far(z?.[k]) ? "hot" : dir(v[k]), pts(v[k])]]] : []);
   const five = () => {
     $("#rd-fivet", view).innerHTML = spanTable([
       ["Stock", (k) => [dir(row.ret[k]), chg(row.ret[k])]],
       ["Sector", (k) => [dir(file.ret[k]), chg(file.ret[k])]],
-      ["vs sector", diff(file.ret, row.z)],
+      ["vs sector", diff(file.ret)],
+      ...own(row.own, row.z),
       ["× usual", (k) => zCell(row.z?.[k])],
       ["S&amp;P 500", (k) => [dir(file.mret?.[k]), chg(file.mret?.[k])], "rule"],
-      ["vs market", diff(file.mret, row.zm)],
+      ["vs market", diff(file.mret)],
+      ...own(row.ownm, row.zm),
       ["× usual", (k) => zCell(row.zm?.[k])],
     ], state.h, `${name}, its sector and the S&P 500 over five time spans`);
   };
@@ -624,20 +696,20 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
 }
 
 // ------------------------------------------------------------------ find
-/** Open a stock from the find box: by exact ticker, or by name. */
+/** Open a stock from the find box: by exact ticker (or merged share class), or by name. */
 export async function radarFind(q, by) {
-  const s = q.trim().toLowerCase();
+  const s = norm(q);
   if (!s) return false;
   const idx = await loadIndex();
   if (!idx) return false;
-  const { t, n } = idx.stocks;
   let i = -1;
-  if (by === "ticker") i = t.findIndex((x) => sym(x) === sym(s));
+  if (by === "ticker") i = byTicker(idx, q);
   else {
-    i = n.findIndex((x) => x.toLowerCase().startsWith(s));
-    if (i < 0 && s.length >= 3) i = n.findIndex((x) => x.toLowerCase().includes(s));
+    const want = NICKNAMES[s] || s, names = idx.stocks.n.map(norm);
+    i = names.findIndex((x) => x.startsWith(want));
+    if (i < 0 && want.length >= 3) i = names.findIndex((x) => x.includes(want));
   }
   if (i < 0) return false;
-  location.hash = stockHref(t[i]);
+  location.hash = stockHref(idx.stocks.t[i]);
   return true;
 }

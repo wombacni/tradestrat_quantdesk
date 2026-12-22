@@ -75,7 +75,11 @@ function dqLine(m) {
 function dataMoment(m) {
   const stamp = m.data_quality?.asof_newest;
   let ms = stamp && stamp.length > 10 ? Date.parse(stamp) : NaN;
-  if (!Number.isFinite(ms)) ms = barInstant(m.intraday);
+  if (!Number.isFinite(ms)) {
+    // something on the page is newer than the last intraday bar: date the moment it was fetched
+    const newer = m.intraday?.session && m.asof > m.intraday.session;
+    ms = newer ? Date.parse(m.generated_at) : barInstant(m.intraday);
+  }
   if (!Number.isFinite(ms)) return { iso: m.asof, text: longDate(m.asof) };
   return { iso: new Date(ms).toISOString(), text: `${longDate(homeDate(ms))} · ${homeTime(ms)} ${homeZone(ms)}` };
 }
@@ -366,6 +370,15 @@ function backdrop(m, by) {
   if (r.avg_corr_pct_1y != null) rows.push(["Sectors moving together", level(r.avg_corr_pct_1y)[1], r.avg_corr_pct_1y, r.avg_corr_pct_1y >= 0.8 ? "macro drives prices" : r.avg_corr_pct_1y <= 0.2 ? "a stock picker's market" : "usual co-movement"]);
   if (r.breadth_50 != null) rows.push(["Above 50-day average", pct(r.breadth_50, 0), null, r.breadth_50 >= 0.7 ? "a broad rally" : r.breadth_50 <= 0.3 ? "broad weakness" : "mixed participation"]);
   return rows.map(([k, v, p, sub]) => `<div class="fact"><span>${k}<small>${sub}</small></span><span class="n">${v}</span>${p == null ? "<span></span>" : gauge(p)}</div>`).join("") + `<div class="ends"><span>lowest in a year</span><span>highest</span></div>`;
+}
+
+/** Is this the first word of a market's name on the page ("dow")? Then the market comes before a ticker. */
+export async function isMarketWord(q) {
+  const s = q.trim().toLowerCase();
+  let m = M;
+  try { m ||= await getJSON("data/market.json"); } catch { return false; }
+  const names = [...m.assets.map((a) => a.name), ...(m.world || []).flatMap((c) => c.items.map((i) => i.name)), ...Object.values(m.short_names || {})];
+  return names.some((n) => n && n.toLowerCase().split(/[\s(\-]/)[0] === s);
 }
 
 /** Find from the header: returns true when something was found / opened. */

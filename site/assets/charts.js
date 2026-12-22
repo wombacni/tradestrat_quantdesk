@@ -515,7 +515,7 @@ export function barChart(container, opts) {
 /**
  * xyChart(container, { points: [{id, label, x, y, tip, color, hollow, dim, r, onOpen}],
  *   lines: [{pts: [[x, y]], color, width, dash}], vlines: [{x, label, dash, color}], diag, xFormat, yFormat,
- *   xLabel, yLabel, height, labels, quads: [topLeft, topRight, bottomLeft, bottomRight] })
+ *   xLabel, yLabel, height, labels, quads: [topLeft, topRight, bottomLeft, bottomRight], hit (radius of a point's target) })
  * Scatter with labelled points (labels avoid each other), reference lines and an optional y = x diagonal.
  * Mouse: hover shows the tooltip, click opens. Touch: tap shows it, a second tap opens.
  */
@@ -618,7 +618,7 @@ export function xyChart(container, opts) {
         }
       }
       if (!p.tip && !p.onOpen) continue;
-      const hc = el("circle", { cx, cy, r: 17, fill: "transparent", style: "cursor:pointer" }, hg);
+      const hc = el("circle", { cx, cy, r: opts.hit || 17, fill: "transparent", style: "cursor:pointer" }, hg);
       hc.addEventListener("pointerdown", (e) => { lastType = e.pointerType || "mouse"; });
       hc.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && !sel) show(p); });
       hc.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !sel) hideTip(); });
