@@ -182,7 +182,7 @@ jobs:
       # release is never rendered with a mix of old and new files (deployed copy only)
       - name: Version asset references
         if: steps.fetch.outputs.noop != 'true'
-        run: python scripts/stamp_assets.py site --version "${GITHUB_SHA::10}" && python scripts/stamp_assets.py site/next --version "${GITHUB_SHA::10}"
+        run: python scripts/stamp_assets.py site --version "${GITHUB_SHA::10}"
 
       - uses: actions/configure-pages@v5
         if: steps.fetch.outputs.noop != 'true'

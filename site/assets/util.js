@@ -1,14 +1,17 @@
-// Shared helpers: data loading, number formatting, small HTML components.
-import { cssVar } from "./charts.js";
+// Shared helpers: data loading, number formats, and the one explanation sheet / popover of the site.
 import { icon } from "./icons.js";
 
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cache = {};
-export const getJSON = async (p) => (cache[p] ??= fetch(p, { cache: "no-cache" }).then((r) => {
-  if (!r.ok) throw new Error(`${p}: ${r.status}`);
-  return r.json();
-}));
+/** JSON once per page. A failed load is forgotten, so "Try again" really tries again. */
+export const getJSON = (p) => (cache[p] ??= fetch(p, { cache: "no-cache" })
+  .then((r) => {
+    if (!r.ok) throw new Error(`${p}: ${r.status}`);
+    return r.json();
+  })
+  .catch((e) => { delete cache[p]; throw e; }));
 
 export const pct = (v, d = 1) => (v == null ? "–" : `${(v * 100).toFixed(d)}%`);
 export const sgnPct = (v, d = 1) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(d)}%`);
@@ -20,75 +23,6 @@ export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "
 export const price = (v) => (v == null ? "–" : v >= 1000 ? v.toFixed(0) : v >= 10 ? v.toFixed(2) : v.toFixed(3));
 export const ordinal = (p) => (p == null ? "–" : `${Math.round(p * 100)}th pct`);
 
-/** Figure with a plain label, optional sub line and optional meter (0..1). */
-export function stat(k, v, s = "", { klass = "", meter = null, meterColor = null, badge = "" } = {}) {
-  const m = meter == null ? "" : `<div class="meter"><i style="width:${Math.max(2, Math.min(100, meter * 100))}%;${meterColor ? `background:${meterColor}` : ""}"></i></div>`;
-  return `<div class="stat"><div class="k">${k}</div><div class="v ${klass}">${v}${badge}</div>${s ? `<div class="s">${s}</div>` : ""}${m}</div>`;
-}
-
-/** Card header with an optional (i) toggle that reveals an explanation. */
-let infoId = 0;
-export function head(title, { meta = "", info = "", right = "" } = {}) {
-  const id = `info-${++infoId}`;
-  return `<div class="card-head"><div class="title-row"><h2>${title}</h2>${info ? `<button class="info-btn" data-info="${id}" aria-label="Explain">i</button>` : ""}</div>${right || (meta ? `<span class="meta">${meta}</span>` : "")}</div>${info ? `<div class="info" id="${id}">${info}</div>` : ""}`;
-}
-/** Kept so older callers do not break: every trigger is delegated (see initInfo below). */
-export function bindInfo() {}
-
-/** Plain text tabs (the selected one on a raised chip). items: [[key, label]] */
-export function seg(id, items, active, small = false, extra = "") {
-  return `<div class="tabs ${small ? "sm" : ""} ${extra}" id="${id}" role="tablist">${items.map(([k, l]) => `<button role="tab" data-k="${k}" class="${String(k) === String(active) ? "on" : ""}" aria-selected="${String(k) === String(active)}">${l}</button>`).join("")}</div>`;
-}
-export function bindSeg(id, onPick) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-k]");
-    if (!b) return;
-    $$("button", el).forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
-    onPick(b.dataset.k);
-  });
-}
-
-/** Neutral line sparkline that fills its container width (colour is only for series identity). */
-export function spark(values, color = "var(--mute)", h = 28) {
-  const v = values.filter((x) => x != null);
-  if (v.length < 2) return "";
-  const w = 100;
-  const lo = Math.min(...v), hi = Math.max(...v);
-  const line = v.map((p, i) => `${((i / (v.length - 1)) * w).toFixed(2)},${(h - 2 - ((p - lo) / (hi - lo || 1)) * (h - 4)).toFixed(2)}`).join(" ");
-  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${line}" fill="none" stroke="${color}" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
-}
-
-// diverging scale around a neutral midpoint (green +, red -), mixed from the theme tokens
-export function heatStyle(v, scale) {
-  if (v == null) return "";
-  const a = Math.min(1, Math.abs(v) / scale) * 0.55;
-  return `background: color-mix(in srgb, var(${v >= 0 ? "--up" : "--down"}) ${(a * 100).toFixed(0)}%, var(--raise))`;
-}
-
-export function zbar(z, max = 3) {
-  if (z == null) return "";
-  const w = (Math.min(Math.abs(z), max) / max) * 50;
-  return `<span class="zbar"><i style="left:${z >= 0 ? 50 : 50 - w}%;width:${w}%;background:${z >= 0 ? cssVar("--up") : cssVar("--down")}"></i></span>`;
-}
-
-export function barList(items, color, fmt) {
-  const max = Math.max(...items.map((i) => Math.abs(i.value)), 1e-9);
-  const hasNeg = items.some((i) => i.value < 0);
-  return `<div class="rows">${items.map((i) => {
-    const w = (Math.abs(i.value) / max) * (hasNeg ? 50 : 100);
-    const left = hasNeg ? (i.value >= 0 ? 50 : 50 - w) : 0;
-    const c = hasNeg && i.value < 0 ? cssVar("--down") : color;
-    return `<div class="row" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 58px;min-height:44px;padding:6px 0"><div style="min-width:0"><div class="nm-main">${esc(i.label)}</div>${i.sub ? `<div class="sub mono">${esc(i.sub)}</div>` : ""}</div><span class="bartrack"><i style="left:${left}%;width:${w}%;background:${c}"></i></span><span class="r">${fmt(i.value)}</span></div>`;
-  }).join("")}</div>`;
-}
-
-/** Wrapping filter chips (same binding as seg). */
-export function chips(id, items, active) {
-  return `<div class="chips" id="${id}">${items.map(([k, l]) => `<button data-k="${k}" class="${String(k) === String(active) ? "on" : ""}">${l}</button>`).join("")}</div>`;
-}
-
 /** Plain-word level from a 1-year percentile. */
 export function level(p) {
   if (p == null) return ["normal", "–"];
@@ -99,7 +33,10 @@ export function level(p) {
 }
 
 /** Light haptic tick where the platform supports it (Android); a no-op elsewhere. */
-export const haptic = () => { try { navigator.vibrate?.(8); } catch { /* unsupported */ } };
+export const haptic = () => {
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return; // the browser would log an error
+  try { navigator.vibrate?.(8); } catch { /* unsupported */ }
+};
 
 // ------------------------------------------------------------------ time zones
 // Everything the user reads is in Berlin time (CET/CEST); data arrives in exchange time.
@@ -137,22 +74,6 @@ export function toHome(date, hhmm, tz = "America/New_York") {
 export const isoHome = (iso) => (iso ? homeTime(Date.parse(iso)) : "");
 
 
-// ------------------------------------------------------------------ small graphics
-/** A result (dot) on its 95% range (line) against a zero mark. Shared axis [min, max]. */
-export function dotRange({ point, lo, hi }, min, max, big = false) {
-  const pos = (v) => Math.max(0, Math.min(100, ((v - min) / (max - min)) * 100));
-  const l = lo ?? point, h = hi ?? point;
-  return `<span class="iv ${big ? "big" : ""}" style="--zero:${pos(0).toFixed(2)}%"><u style="left:${pos(l).toFixed(2)}%;width:${(pos(h) - pos(l)).toFixed(2)}%"></u><i style="left:${pos(point).toFixed(2)}%"></i></span>`;
-}
-/** Position gauge: where a reading sits in its past year (p = 0..1); the grey band is the middle half. */
-export function gauge(p) {
-  const far = p >= 0.95 || p <= 0.05;
-  return `<span class="gg" role="img" aria-label="${Math.round(p * 100)}th percentile of the past year"><u></u><i class="${far ? "far" : ""}" style="left:${(Math.max(0, Math.min(1, p)) * 100).toFixed(1)}%"></i></span>`;
-}
-
-/** Page head: optional breadcrumb, the headline sentence, a small meta (date) and the page tabs. */
-export const pageHead = ({ h1, meta = "", crumb = "", tabs = "", wide = false }) =>
-  `<div class="say">${crumb ? `<div class="crumb">${crumb}</div>` : ""}<h1 class="${wide ? "wide" : ""}">${h1}</h1>${meta ? `<div class="meta-line">${meta}</div>` : ""}${tabs}</div>`;
 /** "Fri 11 Dec 2026" from an ISO date. */
 export const longDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).replace(",", "");
 
@@ -194,7 +115,7 @@ export function edgeFade(el) {
   if (fades.has(el)) return;
   const update = () => {
     const max = el.scrollWidth - el.clientWidth;
-    const pinned = el.querySelector(".tb, .hm, .stick1") || el.matches(".stick1"); // never fade a sticky first column
+    const pinned = el.querySelector(".stick1") || el.matches(".stick1"); // never fade a sticky first column
     const slack = 6; // enlarged hit areas stick out by a few pixels without anything to scroll to
     el.toggleAttribute("data-l", !pinned && max > slack && el.scrollLeft > slack);
     el.toggleAttribute("data-r", max > slack && el.scrollLeft < max - slack);
@@ -224,6 +145,18 @@ function fitClamp(el) {
   b.hidden = !cut;
 }
 
+// ------------------------------------------------------------------ long lists: "Show all N"
+/** Class of list item k when `n` items show, or only `phone` items on a phone. */
+export function capCls(k, n, phone) {
+  return k >= n ? "hid" : phone != null && k >= phone ? "hid-p" : "";
+}
+/** "Show all N" under a capped list; the items carry data-grp="id" and their capCls(). Empty when nothing is cut. */
+export function more(id, total, n, { phone, label = `Show all ${total}`, less = "Show fewer" } = {}) {
+  const wide = total > n;
+  if (!wide && !(phone != null && total > phone)) return "";
+  return `<button type="button" class="more-btn${wide ? "" : " p-only"}" data-more="${id}" data-total="${total}" data-label="${label}" data-less="${less}" aria-expanded="false">${label}</button>`;
+}
+
 // ------------------------------------------------------------------ one explanation: sheet on touch, popover with a mouse
 /** A small explained piece of text. `text` is plain; "\n" starts a new paragraph. `inner` is trusted html. */
 export function tip(text, inner, { title = "", cls = "", label = "" } = {}) {
@@ -231,9 +164,9 @@ export function tip(text, inner, { title = "", cls = "", label = "" } = {}) {
   return `<button type="button" class="tipb${cls ? ` ${cls}` : ""}" data-tip="${attr(text)}"${title ? ` data-tip-title="${attr(title)}"` : ""}${label ? ` aria-label="${attr(label)}"` : ""} aria-expanded="false">${inner}</button>`;
 }
 
-const TRIGGER = "[data-info], [data-fig], [data-tip], [data-tip-html]";
+const TRIGGER = "[data-info], [data-tip], [data-tip-html]";
 const HOVER_TRIGGER = "[data-tip], [data-tip-html]";
-const isSheet = () => matchMedia("(max-width: 760px), (pointer: coarse)").matches;
+const isSheet = () => matchMedia("(max-width: 759px), (pointer: coarse)").matches;
 let pop = null, scrim = null, cur = null; // cur: { anchor, sheet, hover }
 let hideTimer = 0, hoverTimer = 0, leaveTimer = 0, placeFrame = 0, wired = false;
 
@@ -414,7 +347,10 @@ function headingOf(t) {
       c.querySelectorAll("button.info-btn").forEach((x) => x.remove());
       return c.textContent.trim();
     }
-    if (n.matches(".card, .pane, section")) return n.querySelector('[role="tab"][aria-selected="true"]')?.textContent.trim() || "";
+    if (n.matches(".tile, .well, section")) {
+      const own = n.querySelector(":scope > header .tt, :scope > h3");
+      if (own) return own.textContent.trim();
+    }
   }
   return "";
 }
@@ -423,11 +359,7 @@ function headingOf(t) {
 function contentOf(t) {
   const d = t.dataset;
   let html = "", title = "";
-  if (d.fig != null) {
-    const tile = t.closest(".kf");
-    html = tile?.querySelector(".info")?.innerHTML || "";
-    title = tile?.querySelector(".kk > span")?.textContent.trim() || "";
-  } else if (d.info != null || d.tipHtml != null) {
+  if (d.info != null || d.tipHtml != null) {
     html = document.getElementById(d.info ?? d.tipHtml)?.innerHTML || "";
     title = d.infoTitle || d.tipTitle || headingOf(t);
   } else if (d.tip) {
@@ -442,17 +374,13 @@ function openFrom(t, hover = false) {
   if (c) openInfo({ ...c, anchor: t, hover });
 }
 
-/** "Show all N" / "Show fewer" (the buttons of more() in lab-kit.js). */
+/** "Show all N" / "Show fewer" (the buttons of more()). */
 function toggleMore(btn) {
   const open = btn.getAttribute("aria-expanded") !== "true";
   const sel = `[data-grp="${btn.dataset.more}"]`;
   let scope = btn.parentElement;
   while (scope && !scope.querySelector(sel)) scope = scope.parentElement;
   let items = scope ? [...scope.querySelectorAll(sel)] : [];
-  if (!items.length) { // older tables mark their rows "hid" only: take those of the list just above the button
-    items = [...(btn.closest(".more-wrap")?.previousElementSibling?.querySelectorAll(".hid, .hid-p") || [])];
-    items.forEach((n) => (n.dataset.grp = btn.dataset.more));
-  }
   const top = btn.getBoundingClientRect().top;
   items.forEach((n) => {
     if (open) {
@@ -493,7 +421,7 @@ function onKey(e) {
     return;
   }
   const inside = pop.contains(document.activeElement);
-  if (inside && e.key.startsWith("Arrow")) e.stopPropagation(); // the overview's arrow keys rest
+  if (inside && e.key.startsWith("Arrow")) e.stopPropagation(); // the page's arrow keys rest
   if (e.key !== "Tab" || (!cur.sheet && !inside)) return;
   const f = [...pop.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')].filter((x) => x.getClientRects().length);
   const first = f[0] || pop, last = f[f.length - 1] || pop, at = document.activeElement;
@@ -503,12 +431,26 @@ function onKey(e) {
   else { if (e.shiftKey) e.preventDefault(); closeInfo(); } // a popover is not modal: on to the next control
 }
 
+/** Arrows, Home and End move along a switch or a row of pills and choose. */
+function onSwitchKey(e) {
+  const b = e.target.closest?.(".seg button, .pills button");
+  if (!b || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+  const all = $$("button", b.closest(".seg, .pills")), i = all.indexOf(b);
+  const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
+  if (to == null) return;
+  e.preventDefault();
+  const next = all[(to + all.length) % all.length];
+  next.focus();
+  next.click(); // a view that draws its switch again gives the focus back itself
+}
+
 /** Bind the delegated listeners once (app.js init). Nothing has to be bound per view. */
 export function initInfo() {
   if (wired) return;
   wired = true;
   document.addEventListener("click", onClick, true);
   window.addEventListener("keydown", onKey, true);
+  document.addEventListener("keydown", onSwitchKey);
   document.addEventListener("pointerdown", (e) => {
     clearTimeout(hoverTimer);
     if (cur && !cur.sheet && !pop.contains(e.target) && !cur.anchor?.contains(e.target)) closeInfo({ focus: false });
@@ -532,11 +474,11 @@ export function initInfo() {
   document.addEventListener("touchstart", () => {}, { passive: true }); // iOS applies :active only with a touch listener
   window.addEventListener("scroll", follow, { capture: true, passive: true });
   window.addEventListener("resize", () => { if (cur && cur.sheet !== isSheet()) closeInfo({ focus: false }); else follow(); });
-  window.addEventListener("hashchange", () => closeInfo({ focus: false }));
+  window.addEventListener("hashchange", () => closeInfo({ focus: false })); // the router closes it too
 
   const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver((list) => list.forEach(({ target }) => (target.isConnected ? fitClamp(target) : ro.unobserve(target))));
   onMount(".clamp", (el) => (ro ? ro.observe(el) : fitClamp(el)));
-  onMount(".fade-x, .scroll-x, .tabs, .hmw, .cmw", edgeFade);
+  onMount(".fade-x, .scroll-x, .pills", edgeFade);
   document.fonts?.ready.then(() => document.querySelectorAll(".clamp").forEach(fitClamp));
   startWatch();
 }

@@ -23,7 +23,25 @@ ASSETS = ROOT / "site" / "assets"
 VERDICTS = {"pass", "inconclusive", "no_edge", "lags_benchmark", "loses"}
 AUDIT = {"improve", "hold", "retire"}
 # names after "s." in the scripts that are not fields of a strategy row (string and array methods)
-NOT_FIELDS = {"length", "slice", "split", "map", "find", "filter", "replace", "includes"}
+NOT_FIELDS = {"charAt", "length", "slice", "split", "map", "find", "filter", "replace", "includes"}
+# The scripts that read a row of lab.json's "strategies": the names they use for a row, and, where a
+# name also means something else in the file, a pattern for the part that is about rows.
+ROW_READERS = {
+    "lab-data.js": (("s", "r.s", "x"), None),
+    "lab-kit.js": (("s",), None),
+    "leaderboard-view.js": (("s", "r.s"), None),
+    "research-board.js": (("s", "best.s"), None),
+    "map-view.js": (("s",), None),
+    # elsewhere in the file "s" is a line of a chart or a strategy of the manifest
+    "log-view.js": (("s",), r"(?s)export function entriesHtml.*?\n// ----"),
+    # elsewhere in the file "s" is not used for a row; "x" is a position of a paper book
+    "desk.js": (("s",), r"(?s)// -+ research \(lab\.json\).*"),
+    # "s" is the statistics of a period, or the figure a record supersedes, except beside "rows."
+    "strategy-view.js": (("row", "s"), r"(?m)^.*(?:\brow\??\.|\brows\.).*$"),
+    "strategy-live.js": (("rec",), None),
+    # "x" is also a sector page or a paper book in the search
+    "shell.js": (("x",), r"(?m)^.*lab\?\.strategies.*$"),
+}
 
 
 @pytest.fixture(scope="module")
@@ -40,11 +58,13 @@ def _ids():
     return {p.parent.name for p in (ROOT / "history" / "snapshots").glob("*/*/summary.json")}
 
 
-def _reads(name: str, *objects: str) -> set[str]:
+def _reads(name: str, *objects: str, part: str | None = None) -> set[str]:
     """Field names a script reads from the given objects, e.g. ``info.lag`` or ``s?.audit``."""
     text = (ASSETS / name).read_text()
+    if part:
+        text = "\n".join(re.findall(part, text))
     obj = "|".join(re.escape(o) for o in objects)
-    return set(re.findall(rf"(?<![\w.$])(?:{obj})\??\.([a-z_][a-z_0-9]*)", text)) - NOT_FIELDS
+    return set(re.findall(rf"(?<![\w.$])(?:{obj})\??\.([a-z_][a-zA-Z_0-9]*)", text)) - NOT_FIELDS
 
 
 def test_every_strategy_loads_without_nan(built):
@@ -62,13 +82,33 @@ def test_every_strategy_loads_without_nan(built):
 def test_fields_the_scripts_read_exist(built):
     index, sheets = built
     rows = index["strategies"]
-    for name, objects in (("lab.js", ("s", "r.s")), ("lab-kit.js", ("s",))):
-        for key in _reads(name, *objects):
+    # a script that takes lab.json is listed, so its reads are checked; correlation-view.js only
+    # hands it to corrModel (lab-data.js)
+    takes = {
+        p.name for p in ASSETS.glob("*.js")
+        if re.search(r"\bloadLab\b|\blab\??\.strategies\b", p.read_text())
+    } - {"market-data.js"}  # where loadLab is defined
+    assert takes <= {*ROW_READERS, "correlation-view.js"}
+    assert not _reads("correlation-view.js", "s", "r.s")
+    for name, (objects, part) in ROW_READERS.items():
+        keys = _reads(name, *objects, part=part)
+        assert keys, f"{name}: no field found, the scan no longer matches the script"
+        for key in keys:
             assert all(key in row for row in rows), f"{name} reads {key}: not in every row"
     # a tearsheet's info holds the summary fields its record has; the newer ones may be absent
     known = set(tearsheet.SUMMARY_EXTRA).union(*(t["info"] for t in sheets.values()))
-    for key in _reads("tearsheet.js", "info"):
-        assert key in known, f"tearsheet.js reads info.{key}, which no record provides"
+    found = {}
+    for path in sorted(ASSETS.glob("strategy-*.js")):
+        found[path.name] = _reads(path.name, "info", "t.info")
+        for key in found[path.name]:
+            assert key in known, f"{path.name} reads info.{key}, which no record provides"
+    # strategy-robustness.js calls it "i" in places ("i" is an index or a chart item elsewhere)
+    found["robustness, as i"] = _reads("strategy-robustness.js", "i")
+    for key in found["robustness, as i"]:
+        assert key in known, f"strategy-robustness.js reads i.{key}, which no record provides"
+    for name in ("view", "overview", "method", "history", "risk"):
+        assert found[f"strategy-{name}.js"], f"strategy-{name}.js: no info field found"
+    assert found["robustness, as i"]
     for key in ("trials_counted_once", "total_trials", "correlation", "risk_return", "log"):
         assert key in index
 

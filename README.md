@@ -154,7 +154,7 @@ flowchart TB
         DEV["Deviation log: history/data_quality"]
         PIPE["Pipeline and sector radar"]
         JSON["Static JSON in site/data, built fresh, never committed"]
-        PAGES["GitHub Pages: Market, Strategies, History"]
+        PAGES["GitHub Pages: Desk, Markets, Research, Paper"]
     end
     subgraph RES["Research path, local only"]
         STORE[("Local store data/store: Parquet, never committed")]
@@ -320,7 +320,7 @@ Reference:
 | [`docs/DATA.md`](docs/DATA.md) | Data sources, the local store, external research sets, known biases |
 | [`docs/DATA_LAYER.md`](docs/DATA_LAYER.md) | Design of the multi-source feeds layer and its cross-checks |
 | [`docs/MARKET.md`](docs/MARKET.md), [`docs/SECTOR_RADAR.md`](docs/SECTOR_RADAR.md) | Statistics of the market page and the sector radar |
-| [`docs/DASHBOARD.md`](docs/DASHBOARD.md) | Design system, pages and JSON contracts of the site |
+| [`docs/DASHBOARD.md`](docs/DASHBOARD.md) | Design system, boards, views and JSON contracts of the site |
 | [`docs/PAPER_WORKFLOW.md`](docs/PAPER_WORKFLOW.md) | How the six paper books share one account and how a change is approved |
 | [`CHANGELOG.md`](CHANGELOG.md) | Release notes |
 | [`CLAUDE.md`](CLAUDE.md) | Rules for contributors and AI assistants |

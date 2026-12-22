@@ -1,76 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
   <title>QuantDesk</title>
-  <meta name="description" content="Market statistics and quant strategy research.">
-  <meta name="theme-color" content="#121212">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="QuantDesk">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preload" href="../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <script>
-    // the theme before the first paint: ?theme=, else the saved choice, else the system's
-    (function () {
-      var t = null;
-      try { t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("qd-theme"); } catch (e) {}
-      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      document.documentElement.dataset.theme = t;
-      document.querySelector('meta[name="theme-color"]').content = t === "light" ? "#efefed" : "#121212";
-    })();
-  </script>
-  <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/desk.css">
-  <link rel="stylesheet" href="assets/market.css">
-  <link rel="stylesheet" href="assets/markets.css">
-  <link rel="stylesheet" href="assets/radar.css">
-  <link rel="stylesheet" href="assets/rotation.css">
-  <link rel="stylesheet" href="assets/research.css">
-  <link rel="stylesheet" href="assets/charts-lab.css">
-  <link rel="stylesheet" href="assets/strategy.css">
-  <link rel="stylesheet" href="assets/strategy-deep.css">
-  <link rel="stylesheet" href="assets/research-views.css">
-  <link rel="stylesheet" href="assets/paper.css">
-  <link rel="stylesheet" href="assets/paper-views.css">
+  <script>location.replace("../" + location.search + location.hash)</script>
 </head>
 <body>
-  <div id="app">
-    <header class="bar">
-      <button type="button" class="brand" id="brand" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" aria-label="QuantDesk menu"><svg class="logo" viewBox="0 0 18 18" aria-hidden="true" fill="currentColor"><rect width="10" height="8" rx="2.5"/><rect x="12" width="6" height="8" rx="2.5" opacity=".45"/><rect y="10" width="6" height="8" rx="2.5" opacity=".45"/><rect x="8" y="10" width="10" height="8" rx="2.5"/></svg>QuantDesk<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
-      <nav class="nav" id="nav" aria-label="Boards"><i aria-hidden="true"></i><a href="#/" data-board="desk">Desk</a><a href="#/markets" data-board="markets">Markets</a><a href="#/research" data-board="research">Research</a><a href="#/paper" data-board="paper">Paper</a></nav>
-      <div class="end"><div class="when mono" id="when"></div></div>
-    </header>
-    <main id="boards"></main>
-  </div>
-
-  <div id="target"></div>
-  <div id="scrim"></div>
-  <section id="shell" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden>
-    <div id="ghost" aria-hidden="true"></div>
-    <div id="pane">
-      <header id="phead">
-        <button type="button" class="round" id="back" aria-label="Back" hidden><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
-        <h2 id="ptitle"></h2><div id="ptags"></div>
-        <button type="button" class="round" id="close" aria-label="Close"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button>
-      </header>
-      <div id="pbody"></div>
-    </div>
-  </section>
-
-  <div id="menuveil" hidden></div>
-  <div id="menu" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1" hidden></div>
-  <div id="notice" role="status"></div>
-
-  <script>
-    // iOS Safari ignores user-scalable=no; block pinch zoom explicitly (touch-action stops double-tap zoom)
-    ["gesturestart", "gesturechange", "gestureend"].forEach((t) => document.addEventListener(t, (e) => e.preventDefault(), { passive: false }));
-  </script>
-  <script type="module" src="assets/app.js"></script>
+  <p><a href="../">QuantDesk</a></p>
 </body>
 </html>

@@ -1,10 +1,10 @@
-// Shared helpers of the research desk (overview and tearsheet): number formats, labels, small components.
-// Nothing here ever prints "undefined" or "NaN": a missing figure is a dash.
-import { esc, tip } from "./util.js";
+// Shared helpers of the research views: number formats, labels, small components.
+// Nothing here ever prints "undefined" or "NaN": a missing figure is a dash. No DOM access, so lab-data.js can be tested in Node.
+import { $, $$, esc, tip, more, capCls, clamp } from "./util.js";
 import { icon } from "./icons.js";
-import { fmtDate } from "./charts.js";
 
-export { fmtDate };
+export { $, $$, esc, tip, more, capCls, clamp };
+
 export const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 const MINUS = "−";
 const sign = (v, s, plus) => (+s === 0 ? "" : v < 0 ? MINUS : plus ? "+" : "");
@@ -20,6 +20,8 @@ export const fSgnPct = (v, d = 1) => { if (!isNum(v)) return "–"; const s = Ma
 /** Colour class for a direction (green up, red down); empty for ~0 or missing. */
 export const dir = (v) => (!isNum(v) || Math.abs(v) < 5e-4 ? "" : v > 0 ? "up" : "down");
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "13 Dec 2026" from an ISO date (as fmtDate in the charts). */
+export const fmtDate = (d) => `${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
 /** "13 Dec" from an ISO date. */
 export const dShort = (d) => (d ? `${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]}` : "–");
 export const dLong = (d) => (d ? fmtDate(d) : "–");
@@ -39,10 +41,12 @@ export const VEXPLAIN = {
   lags_benchmark: "Trails benchmark: nothing is left beyond the market, or it did worse than its benchmark or than the unchanged strategy.",
   loses: "Loses: after costs it earned less than T-bills (older records: it lost money).",
 };
+export const VCOLOR = { pass: "var(--up)", inconclusive: "var(--text)", no_edge: "var(--sec)", lags_benchmark: "var(--faint)", loses: "var(--down)" };
 export const AUDIT = { improve: "worth further work", hold: "stays as it is, no further work planned", retire: "closed, no further work" };
 export const TWO_JUDGMENTS = "Test result: a fixed rule applied to the numbers. Audit: the advice of an independent review: improve (worth further work), hold (stays as it is) or retire (closed). Neither says a strategy is proven.";
+
 /**
- * The audit verdict as a small square tag: deliberately not a pill, so it cannot pass for the test result.
+ * The audit verdict as a small square tag: deliberately not like the test result, so it cannot pass for it.
  * A button that opens the verdict, its meaning, the reason, the date and the two judgments; `static: true` is a plain tag.
  */
 export function auditTag(a, { static: plain = false } = {}) {
@@ -50,7 +54,7 @@ export function auditTag(a, { static: plain = false } = {}) {
   const v = String(a.verdict), name = `Audit: ${v}`;
   if (plain) return `<span class="aud ${esc(v)}">${esc(name)}</span>`;
   const text = [AUDIT[v] ? `${v.charAt(0).toUpperCase()}${v.slice(1)}: ${AUDIT[v]}.` : "", a.reason, a.date ? `Audit dated ${dLong(a.date)}.` : "", TWO_JUDGMENTS].filter(Boolean).join("\n");
-  return tip(text, esc(name), { title: name, cls: `plain aud ${esc(v)}` });
+  return tip(text, esc(name), { title: name, cls: `aud ${esc(v)}` });
 }
 
 export const DSR_EXPLAIN = "The deflated Sharpe asks how likely the result is above zero once every setting tried is counted. It tests against zero, not against the market: simply holding SPY scores about 0.98 in the same kind of test. So a high value alone is not evidence of skill.";
@@ -64,10 +68,12 @@ export const NO_CURVE = "No daily curve: the daily returns of this book would gi
 
 export const STAGES = ["idea", "research", "candidate", "paper", "live", "retired"];
 export const STAGE_LABEL = { idea: "Idea", research: "Research", candidate: "Candidate", paper: "Paper", live: "Live", retired: "Retired" };
+export const PIPELINE_EXPLAIN = "A strategy moves right only after passing the checks of its stage. No stage before Live trades real money.";
 export const METRIC = { sharpe: "Sharpe ratio", information_ratio: "Information ratio" };
 
-export const pill = (v, prefix = "") => `<span class="pill ${esc(v)}"><i></i>${prefix}${esc(VLABEL[v] || v)}</span>`;
-export const stagePill = (s) => `<span class="pill stage">${esc(STAGE_LABEL[s] || s || "Research")}</span>`;
+/** The test result as a small tag with a colour dot (not a button: .pill is one in this design). */
+export const pill = (v, prefix = "") => `<span class="vt ${esc(v)}"><i></i>${prefix}${esc(VLABEL[v] || v)}</span>`;
+export const stagePill = (s) => `<span class="vt stage">${esc(STAGE_LABEL[s] || s || "Research")}</span>`;
 
 /** Research families are free text ("meanrev_index", "Pairs", ...): one display label per kind. */
 const FAMILY = {
@@ -96,71 +102,80 @@ export function uniLabel(u) {
   return w.length > 22 ? `${w.slice(0, 21)}…` : w;
 }
 
+/** "Book · Momentum rotation" is shown as "Momentum rotation". */
+export const shortName = (n) => String(n).split("·").pop().trim();
+
 /** The checks of a pass as quantdesk/evidence.py verdict() applies them, for the figures a record has. */
 export function checksOf(s) {
   const out = [];
   const m = metricName(s);
-  const add = (ok, text) => out.push({ ok, text });
-  if (isNum(s.point)) add(s.point > 0, `its ${m} is ${fSg(s.point)} (needs to be above 0)`);
-  if (isNum(s.against_base?.diff_lo)) add(s.against_base.diff_lo > 0, "its gain over the unchanged strategy is within what luck explains");
-  if (isNum(s.lo)) add(s.lo > 0, `the lower end of its 95% range is ${fSg(s.lo)} (needs to be above 0)`);
-  if (isNum(s.double_cost)) add(s.double_cost > 0, `at double cost its ${m} is ${fSg(s.double_cost)} (needs to stay above 0)`);
-  if (isNum(s.deflated_sharpe)) add(s.deflated_sharpe >= 0.95, `its deflated Sharpe is ${fNum(s.deflated_sharpe)} (needs 0.95)`);
-  if (isNum(s.alpha_t)) add(s.alpha_t >= 2, `its return beyond the market has t = ${fNum(s.alpha_t, 1)} (needs 2)`);
-  if (isNum(s.holdout?.point)) add(s.holdout.point > 0, `the later years do not confirm it (${fSg(s.holdout.point)})`);
-  if (s.tradable === false) add(false, "it cannot be traded as tested");
-  if (s.selection === "frozen_in_sample") add(false, "its settings were chosen on the years shown");
+  const add = (ok, text, key, value = "") => out.push({ ok, text, key, value });
+  if (isNum(s.point)) add(s.point > 0, `its ${m} is ${fSg(s.point)} (needs to be above 0)`, "zero", fSg(s.point));
+  if (isNum(s.against_base?.diff_lo)) add(s.against_base.diff_lo > 0, "its gain over the unchanged strategy is within what luck explains", "base", fSg(s.against_base.diff_lo));
+  if (isNum(s.lo)) add(s.lo > 0, `the lower end of its 95% range is ${fSg(s.lo)} (needs to be above 0)`, "range", fSg(s.lo));
+  if (isNum(s.double_cost)) add(s.double_cost > 0, `at double cost its ${m} is ${fSg(s.double_cost)} (needs to stay above 0)`, "cost", fSg(s.double_cost));
+  if (isNum(s.deflated_sharpe)) add(s.deflated_sharpe >= 0.95, `its deflated Sharpe is ${fNum(s.deflated_sharpe)} (needs 0.95)`, "dsr", fNum(s.deflated_sharpe));
+  if (isNum(s.alpha_t)) add(s.alpha_t >= 2, `its return beyond the market has t = ${fNum(s.alpha_t, 1)} (needs 2)`, "t", fNum(s.alpha_t, 1));
+  if (isNum(s.holdout?.point)) add(s.holdout.point > 0, `the later years do not confirm it (${fSg(s.holdout.point)})`, "later", fSg(s.holdout.point));
+  if (s.tradable === false) add(false, "it cannot be traded as tested", "tradable", "no");
+  if (s.selection === "frozen_in_sample") add(false, "its settings were chosen on the years shown", "settings", "in sample");
   return out;
 }
 
-// ------------------------------------------------------------------ figure grids, tables, long lists
+// ------------------------------------------------------------------ small components (css: research.css)
+let seq = 0;
 const plainText = (html) => String(html).replace(/<[^>]+>/g, "").replace(/"/g, "&quot;");
-const iButton = (label, attr) => `<button type="button" class="info-btn" ${attr} aria-label="Explain ${plainText(label)}" aria-expanded="false">i</button>`;
+
+/** The (i) that opens the html of the element `id`. `title` is plain text. */
+export const infoBtn = (id, title = "Explanation") =>
+  `<button type="button" class="info-btn" data-info="${esc(id)}" data-info-title="${esc(title)}" aria-label="Explain ${esc(title)}" aria-expanded="false">i</button>`;
+// same, for a label that is already html
+const iButton = (label, id) =>
+  `<button type="button" class="info-btn" data-info="${id}" data-info-title="${plainText(label)}" aria-label="Explain ${plainText(label)}" aria-expanded="false">i</button>`;
+
+/** Section head: title (plain text), an (i) when `info` (html) is given, then `meta` and `right` (html). */
+export function head(title, { meta = "", info = "", right = "" } = {}) {
+  const id = info ? `rs-i${++seq}` : "";
+  return `<div class="rs-h"><h3>${esc(title)}</h3>${info ? infoBtn(id, title) : ""}${meta || right ? `<span class="rs-meta">${meta ? `<span>${meta}</span>` : ""}${right}</span>` : ""}</div>` +
+    (info ? `<div class="info" id="${id}">${info}</div>` : "");
+}
+/** A surface inside a view: head and body (html). */
+export const card = (title, body, { meta = "", info = "", right = "", cls = "" } = {}) =>
+  `<section class="rs-card${cls ? ` ${cls}` : ""}">${head(title, { meta, info, right })}${body}</section>`;
+/** Quiet empty state. */
+export const none = (msg) => `<p class="rs-none">${esc(msg)}</p>`;
 
 /** Text one tap away: a "label" line that opens what is under it. */
-export function disclose(label, html, { cls = "" } = {}) {
-  return `<details class="disc${cls ? ` ${cls}` : ""}"><summary><span>${label}</span>${icon("chev-down", 16)}</summary><div class="disc-b">${html}</div></details>`;
+export function disclose(label, html, { cls = "", open = false } = {}) {
+  return `<details class="disc${cls ? ` ${cls}` : ""}"${open ? " open" : ""}><summary><span>${label}</span>${icon("chev-down", 16)}</summary><div class="disc-b">${html}</div></details>`;
 }
 
 /**
- * A strip of figures separated by hairlines. Each tile: label with an (i), the figure, a small line.
+ * A strip of figures. Each tile: label with an (i), the figure, a small line.
  * items: [{k, v, s, klass, info}]. cap: a phone shows that many tiles and a button for the rest. notes: html under "Notes".
  */
 export function figStrip(id, items, cols = "", { cap = 0, notes = "" } = {}) {
   const grp = `${id}-figs`;
   const tile = (it, i) => {
     const cut = capCls(i, items.length, cap || undefined);
-    return `<div class="kf${cut ? ` ${cut}" data-grp="${grp}` : ""}"><div class="kk"><span>${it.k}</span>${it.info ? iButton(it.k, `data-fig="${i}"`) : ""}</div><div class="kv ${it.klass || ""}">${it.v}</div>${it.s ? `<div class="ks">${it.s}</div>` : ""}${it.info ? `<div class="info">${it.info}</div>` : ""}</div>`;
+    const iid = `${id}-i${i}`;
+    return `<div class="kf${cut ? ` ${cut}" data-grp="${grp}` : ""}"><div class="kf-k"><span>${it.k}</span>${it.info ? iButton(it.k, iid) : ""}</div><div class="kf-v ${it.klass || ""}">${it.v}</div>${it.s ? `<div class="kf-s">${it.s}</div>` : ""}${it.info ? `<div class="info" id="${iid}">${it.info}</div>` : ""}</div>`;
   };
   const btn = cap ? more(grp, items.length, items.length, { phone: cap, label: `All figures (${items.length})`, less: "Fewer figures" }) : "";
   return `<div class="kfw" id="${id}"><div class="kfs ${cols}">${items.map(tile).join("")}</div>${btn ? `<div class="more-wrap kf-more">${btn}</div>` : ""}${notes ? disclose("Notes", notes, { cls: "kf-notes" }) : ""}</div>`;
 }
-export function bindFigs() {} // the (i) buttons are delegated (util.js)
 
 /** A table with optional per-row explanation behind an (i). rows: [{cells: [html], info?, cls?, grp?}] */
-let rowInfo = 0;
-export function table({ head, rows, cls = "", align = null }) {
+export function table({ head: cols, rows, cls = "", align = null }) {
   const al = (i) => (align ? align[i] : i === 0 ? "l" : "r");
   const cell = (r, c, i) => {
-    if (i || !r.info) return `<td class="t${al(i)} ${i ? "n" : ""}">${c}</td>`;
-    const id = `ti-${++rowInfo}`;
-    return `<td class="t${al(i)}">${c}${iButton(c, `data-info="${id}" data-info-title="${plainText(c)}"`)}<div class="info" id="${id}">${r.info}</div></td>`;
+    const first = i ? "" : " stick1";
+    if (i || !r.info) return `<td class="t${al(i)}${first} ${i ? "n" : ""}">${c}</td>`;
+    const id = `rs-t${++seq}`;
+    return `<td class="t${al(i)}${first}">${c}${iButton(c, id)}<div class="info" id="${id}">${r.info}</div></td>`;
   };
-  return `<div class="scroll-x tbw"><table class="tb ${cls}"><thead><tr>${head.map((h, i) => `<th class="t${al(i)}">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr class="${r.cls || ""}"${r.grp ? ` data-grp="${r.grp}"` : ""}>${r.cells.map((c, i) => cell(r, c, i)).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="scroll-x tbw"><table class="tb ${cls}"><thead><tr>${cols.map((h, i) => `<th class="t${al(i)}${i ? "" : " stick1"}">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr class="${r.cls || ""}"${r.grp ? ` data-grp="${r.grp}"` : ""}>${r.cells.map((c, i) => cell(r, c, i)).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
-export function bindTable() {} // the (i) buttons are delegated (util.js)
-
-/** Class of list item k when `n` items show, or only `phone` items on a phone. */
-export function capCls(k, n, phone) {
-  return k >= n ? "hid" : phone != null && k >= phone ? "hid-p" : "";
-}
-/** "Show all N" under a capped list; the items carry data-grp="id" and their capCls(). Empty when nothing is cut. */
-export function more(id, total, n, { phone, label = `Show all ${total}`, less = "Show fewer" } = {}) {
-  const wide = total > n;
-  if (!wide && !(phone != null && total > phone)) return "";
-  return `<button type="button" class="more-btn${wide ? "" : " p-only"}" data-more="${id}" data-total="${total}" data-label="${label}" data-less="${less}" aria-expanded="false">${label}</button>`;
-}
-export function bindMore() {} // delegated (util.js)
 
 /** Strategy vs benchmark as two thin bars on one scale, around a zero line. */
 export function pairBars(a, b, max) {
@@ -169,7 +184,25 @@ export function pairBars(a, b, max) {
   return `<span class="pb2" aria-hidden="true">${bar(a, "s")}${bar(b, "b")}</span>`;
 }
 
-/** Copy to clipboard; falls back to selecting the text. */
+/** Copy to clipboard; false when the browser refuses. */
 export async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
+}
+
+/** Neutral line sparkline that fills its container width. */
+export function spark(values, color = "var(--sec)", h = 28) {
+  const v = (values || []).filter((x) => x != null);
+  if (v.length < 2) return "";
+  const w = 100;
+  const lo = Math.min(...v), hi = Math.max(...v);
+  const line = v.map((p, i) => `${((i / (v.length - 1)) * w).toFixed(2)},${(h - 2 - ((p - lo) / (hi - lo || 1)) * (h - 4)).toFixed(2)}`).join(" ");
+  return `<svg class="spk" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${line}" fill="none" stroke="${color}" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+
+/** A result on a common axis: the dot, its 95% range and the zero mark. {point, lo, hi, metric?}, axis min and max. */
+export function dotRange(s, min, max, big = false) {
+  if (!isNum(s?.point) || !isNum(min) || !isNum(max) || max === min) return `<span class="iv${big ? " big" : ""}"></span>`;
+  const pos = (v) => Math.max(0, Math.min(100, ((v - min) / (max - min)) * 100));
+  const l = isNum(s.lo) ? s.lo : s.point, h = isNum(s.hi) ? s.hi : s.point;
+  return `<span class="iv${big ? " big" : ""}" style="--zero:${pos(0).toFixed(2)}%" role="img" aria-label="${esc(METRIC[s.metric] || "Result")} ${fNum(s.point)}, 95% range ${fNum(l)} to ${fNum(h)}"><u style="left:${pos(l).toFixed(2)}%;width:${(pos(h) - pos(l)).toFixed(2)}%"></u><i style="left:${pos(s.point).toFixed(2)}%"></i></span>`;
 }
