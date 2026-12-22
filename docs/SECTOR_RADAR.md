@@ -110,13 +110,15 @@ Sector files hold every used stock of the sector; `market.json` holds the listed
   `members` counts listed lines, `companies` merged ones. Falls are tagged "one-day drop".
 - `chance` text: the honest comparison is `typical`; `theory` is the bell curve only.
 
-## Status (keep current)
+- **Session calendar from the data**: the dates most stocks have, cross-checked with `feeds.calendar`; SPY or a sector ETF with a hole fails the build.
+- **`adjustments` in `config/radar.yaml`**: spin-offs and distributions Yahoo does not record (Aptiv/Versigent, Skydance warrants), restated on the ex-date. The build
+  log lists other suspicious gaps; add an entry there when one is confirmed.
 
-- [x] Contract agreed, sources measured
-- [x] risk_metrics.py + tests
-- [x] radar.py, config/radar.yaml, workflow step + tests
+## Status (22 Dec 2026): built and checked, not merged
+
+- [x] risk_metrics.py, radar.py, config, workflow step, tests
 - [x] page: overview panes, sector view, stock view, find, date line fix
-- [x] independent check, first round (13 findings, figures of all 499 stocks confirmed)
-- [ ] fixes from the check (data: worker A, page: worker B), second look
+- [x] independent check (13 findings, all fixed except the sort order that resets on Back or theme switch); new fields recomputed a second time
 - [x] docs (DASHBOARD.md, MARKET.md), CHANGELOG
-- [ ] final: ruff, pytest, synthetic pipeline, screenshots
+- [x] ruff (clean export), pytest, synthetic pipeline, screenshots
+- [ ] after the merge: look at the first close run in GitHub Actions (are iShares and Yahoo reachable from the runner, run time of the step)

@@ -293,7 +293,7 @@ function spanTable(rows, h, caption) {
 }
 
 /** The row "own move" for a benchmark, only when the data carries it. */
-const ownRow = (own) => (own ? [["own move", (i) => [dir(own[i]), pts(own[i])]]] : []);
+const ownRow = (own) => (own ? [["Own move", (i) => [dir(own[i]), pts(own[i])]]] : []);
 /** The explanation under both span tables. */
 const howSized = (bench) => `The difference is a simple subtraction. The own move is what is left after allowing for how strongly it usually moves with ${bench}. × usual is the size of the own move, with its sign: 1× is one standard deviation of it (about two of three spans stay within that), beyond 2× (blue) is unusual.`;
 
@@ -673,7 +673,7 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
     return [far(z) ? "hot" : "", `${signedTimes(z)}<span class="rd-z" aria-hidden="true"><i class="${far(z) ? "far" : ""}" style="left:${z >= 0 ? 50 : 50 - w}%;width:${w}%"></i></span>`];
   };
   const diff = (base) => (k) => { const d = less(row.ret[k], base?.[k]); return [dir(d), pts(d)]; };
-  const own = (v, z) => (v ? [["own move", (k) => [far(z?.[k]) ? "hot" : dir(v[k]), pts(v[k])]]] : []);
+  const own = (v, z) => (v ? [["Own move", (k) => [far(z?.[k]) ? "hot" : dir(v[k]), pts(v[k])]]] : []);
   const five = () => {
     $("#rd-fivet", view).innerHTML = spanTable([
       ["Stock", (k) => [dir(row.ret[k]), chg(row.ret[k])]],
