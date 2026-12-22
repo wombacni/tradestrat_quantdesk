@@ -1,0 +1,83 @@
+{
+ "id": "swing_ndx100",
+ "name": "Short swing trades in strong Nasdaq-100 stocks after a price jump",
+ "family": "momentum_swing",
+ "stage": "retired",
+ "verdict": "lags_benchmark",
+ "verdict_text": "It did worse than its benchmark after costs.",
+ "metric": "information_ratio",
+ "benchmark": "QQQ",
+ "universe": "Nasdaq-100 members at each date; the strongest ones after an unusual one-day jump",
+ "point": -1.0430526958813677,
+ "lo": -1.4872631238183387,
+ "hi": -0.6366545241123598,
+ "double_cost": -1.0557573052595108,
+ "deflated_sharpe": 8.803947640840423e-10,
+ "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+ "deflated_sharpe_trial_spread": 1.9604870859959196e-05,
+ "deflated_sharpe_null_variance": 8.803947640840423e-10,
+ "n_trials": 101,
+ "period": [
+  "2010-02-01",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), point-in-time index membership, T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.256302968267989,
+ "total_sharpe": 0.383143849789711,
+ "alpha_ann": 0.0025434922357214884,
+ "alpha_t": 0.2039384559182391,
+ "beta": 0.037291419259006746,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "Each year's settings were chosen from earlier years only, but the trade rules were picked on data that include those years, and the years since 2022 have been read before.",
+ "execution": "After the close it places a buy order above the jump day's high for the next days; stops and exits fill during the day or at the next open.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": -0.3980593488413988,
+  "lo": -1.212453128652029,
+  "hi": 0.3667949718050726,
+  "read_count": 2,
+  "double_cost": -0.4015271159329612,
+  "excess_sharpe": -0.16854241087737995,
+  "total_sharpe": 1.6606238824534991,
+  "alpha_ann": -0.004737042843365907,
+  "alpha_t": -0.4816456547990995
+ },
+ "upper_bound": null,
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "retire",
+  "reason": "Rarely invested and no return beyond the market."
+ },
+ "correction": "Costs and luck-adjusted score now describe the tested path, cash follows the common T-bill rule, and data errors and a size filter that saw later dividends are fixed.",
+ "supersedes": {
+  "run": "local-2026-12-14",
+  "metric": "information_ratio",
+  "point": -1.0516464307797104,
+  "lo": -1.5022235978440204,
+  "hi": -0.642630552197488,
+  "double_cost": -1.062651145751752,
+  "deflated_sharpe": 5.931829804514569e-08,
+  "verdict": "lags_benchmark",
+  "sharpe_basis": "total",
+  "holdout": -0.40057923685162966
+ },
+ "caveats": [
+  "On average only 7% of the money is in stocks, so the book falls far behind the Nasdaq-100 by construction; this figure is measured against the Nasdaq-100.",
+  "With the unused money in the Nasdaq-100 instead of T-bills the figure would be +0.13 (since 2022: -0.38).",
+  "The trade rules were picked on data up to 2021, which contains all the test years before 2022.",
+  "Stocks that later left the market are largely missing (prices for 61 of 99 members in 2010, 92 of 102 in 2021), which flatters results.",
+  "Only the day's open, high, low and close are known: a day that touched both the buy price and the stop counts as stopped out. Costs are a flat charge, not a measured spread.",
+  "No free list of Nasdaq-100 members exists before February 2007."
+ ]
+}

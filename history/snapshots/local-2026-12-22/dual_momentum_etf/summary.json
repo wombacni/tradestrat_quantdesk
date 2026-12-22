@@ -1,0 +1,87 @@
+{
+ "id": "dual_momentum_etf",
+ "name": "Dual momentum, global equity ETFs with a bond switch",
+ "family": "momentum_rotation",
+ "stage": "research",
+ "verdict": "lags_benchmark",
+ "verdict_text": "It did worse than its benchmark after costs.",
+ "metric": "information_ratio",
+ "benchmark": "SPY",
+ "universe": "Global equity, bond and real-asset ETFs",
+ "point": -0.29014049360220706,
+ "lo": -0.9498682430320816,
+ "hi": 0.13275960126092295,
+ "double_cost": -0.3046787688705025,
+ "deflated_sharpe": 0.0006151389449736831,
+ "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+ "deflated_sharpe_trial_spread": 0.031242565622444055,
+ "deflated_sharpe_null_variance": 0.0006151389449736831,
+ "n_trials": 37,
+ "period": [
+  "2008-01-03",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.5101373466828099,
+ "total_sharpe": 0.5477091204555952,
+ "alpha_ann": 0.01928915340858352,
+ "alpha_t": 0.6942740219178823,
+ "beta": 0.46016156602250335,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "Settings were re-chosen every year from earlier years only. The short list of settings was drawn up after seeing all years to 2021, so this is only partly unseen.",
+ "execution": "Decides on prices up to the previous day's close and trades at the close on the last trading day of each month (order in by 15:50 ET).",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": -0.2966330494993846,
+  "lo": -0.9678902967362855,
+  "hi": 0.3501068165457017,
+  "read_count": 3,
+  "double_cost": -0.3188664865774675,
+  "excess_sharpe": 0.2277376582632613,
+  "total_sharpe": 0.531091089551356,
+  "alpha_ann": -0.0054514978613046956,
+  "alpha_t": -0.14122297187507954
+ },
+ "upper_bound": {
+  "point": -0.22249605992976693,
+  "metric": "information_ratio",
+  "basis": "excess",
+  "holdout": -0.32359866237489754,
+  "label": "same-close fill, cannot be traded"
+ },
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "improve",
+  "reason": "In effect a trend rule on SPY that holds one fund at a time; nothing is left once the trend is counted."
+ },
+ "correction": "The 21 Dec figure (-0.17) used settings chosen on the years it was judged on. Settings are now re-chosen each year from earlier years only.",
+ "supersedes": {
+  "run": "local-2026-12-21-lag1",
+  "metric": "information_ratio",
+  "point": -0.16771930578175914,
+  "lo": -0.827279307856677,
+  "hi": 0.23125097190811883,
+  "double_cost": -0.18210943357939693,
+  "deflated_sharpe": 0.04717141069651739,
+  "verdict": "lags_benchmark",
+  "sharpe_basis": "total",
+  "holdout": -0.2966330494993871
+ },
+ "caveats": [
+  "If the whole design (which signal, how many positions, which filter) is also redone each year from earlier years only, the information ratio is -0.61 instead of -0.29.",
+  "The book holds one fund at a time, so no daily return file is published.",
+  "The result depends on which day of the month the book trades; only the month end is used here.",
+  "The years from 2022 had already been looked at twice before this run."
+ ]
+}

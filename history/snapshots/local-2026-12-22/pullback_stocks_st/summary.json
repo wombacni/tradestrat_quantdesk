@@ -1,0 +1,85 @@
+{
+ "id": "pullback_stocks_st",
+ "name": "Buy leading S&P 500 stocks on a dip, rest in SPY",
+ "family": "Momentum pullback",
+ "stage": "retired",
+ "verdict": "lags_benchmark",
+ "verdict_text": "It did worse than its benchmark after costs.",
+ "metric": "information_ratio",
+ "benchmark": "SPY",
+ "universe": "S&P 500 members as of each date (large caps); unused money sits in SPY",
+ "point": -0.1607343881595549,
+ "lo": -0.5238127649644823,
+ "hi": 0.2039398930684391,
+ "double_cost": -0.5663693574051746,
+ "deflated_sharpe": 0.0007975122316878307,
+ "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+ "deflated_sharpe_trial_spread": 0.0011342777278895125,
+ "deflated_sharpe_null_variance": 0.0007975122316878307,
+ "n_trials": 85,
+ "period": [
+  "2004-01-02",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.5394855423471921,
+ "total_sharpe": 0.6039318692835042,
+ "alpha_ann": -0.0017984054380615002,
+ "alpha_t": -0.21287705687875122,
+ "beta": 0.9579038830207264,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "Settings were re-chosen every year from earlier years only. The design choices were made on 2001-2021; only 2022 on was unseen by them, and those years had been read before this rerun.",
+ "execution": "Signals use closing prices; orders fill at the close of the next trading day.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": -0.6278549237116813,
+  "lo": -1.5680924147127506,
+  "hi": 0.26101604102295894,
+  "read_count": 2,
+  "double_cost": -0.920490088093615,
+  "excess_sharpe": 0.13315991979143935,
+  "total_sharpe": 0.3839111216281849,
+  "alpha_ann": -0.03521879250320694,
+  "alpha_t": -1.1376074881919718
+ },
+ "upper_bound": {
+  "point": -0.009472183822301155,
+  "metric": "information_ratio",
+  "basis": "versus SPY",
+  "holdout": -0.6751938938752509,
+  "label": "same-close fill, cannot be traded"
+ },
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "retire",
+  "reason": "It is 95% SPY, and the stock part takes return away."
+ },
+ "correction": "Double cost was missing and texts mixed paths. One path now, 2022 on apart; liquidity filter no longer sees later dividends; prices corrected.",
+ "supersedes": {
+  "run": "local-2026-12",
+  "metric": "information_ratio",
+  "point": -0.2825696489304445,
+  "lo": -0.6775613783206875,
+  "hi": 0.11400133170623344,
+  "double_cost": null,
+  "deflated_sharpe": 0.011966132771984678,
+  "verdict": "lags_benchmark",
+  "sharpe_basis": "total",
+  "holdout": null
+ },
+ "caveats": [
+  "The data misses many companies that collapsed or were bought, which flatters a strategy that buys stocks, above all before about 2019.",
+  "Most of the money sits in SPY most of the time, so the record mainly tests a small stock add-on to SPY."
+ ]
+}

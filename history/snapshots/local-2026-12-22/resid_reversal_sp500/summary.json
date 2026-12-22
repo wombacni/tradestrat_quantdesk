@@ -1,0 +1,71 @@
+{
+ "id": "resid_reversal_sp500",
+ "name": "Weekly reversal of single-stock moves, S&P 500",
+ "family": "residual_reversal",
+ "stage": "retired",
+ "verdict": "loses",
+ "verdict_text": "It earned less than T-bills after costs.",
+ "metric": "sharpe",
+ "benchmark": null,
+ "universe": "S&P 500 members as of each date: buys the stocks that fell most against the market and their sector over five days and sells short those that rose most",
+ "point": -0.4890533421766593,
+ "lo": -1.2899982416904807,
+ "hi": 0.15189125572850848,
+ "double_cost": -1.301104267924537,
+ "deflated_sharpe": 0.0005848512715845802,
+ "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+ "deflated_sharpe_trial_spread": 0.0020558682951393567,
+ "deflated_sharpe_null_variance": 0.0005848512715845802,
+ "n_trials": 10,
+ "period": [
+  "2012-01-03",
+  "2026-12-11"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Yahoo daily open, close (adjusted and as traded) and volume, corrected, S&P 500 members by date, T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": -0.4890533421766593,
+ "total_sharpe": -0.14863534958543076,
+ "alpha_ann": -0.029814698495161964,
+ "alpha_t": -2.0355518064892566,
+ "beta": 0.037658151191816154,
+ "in_sample": false,
+ "selection": "fixed_rule",
+ "out_of_sample": "The rule and its settings were taken from published studies and written down before any result; they were not tuned on these years.",
+ "execution": "It reads prices up to a day's close and trades at the close of the next trading day.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "holdout": null,
+ "upper_bound": {
+  "point": -0.5255102384661994,
+  "metric": "sharpe",
+  "basis": "excess",
+  "label": "same-close fill, cannot be traded"
+ },
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "retire",
+  "reason": "Trading costs are larger than what the rule earns."
+ },
+ "correction": "Trades a day after the signal; cash earns T-bills and Sharpe is above them; wrong-company series, broken prices and a size filter that saw later dividends are fixed.",
+ "supersedes": {
+  "run": "local-2026-12",
+  "metric": "sharpe",
+  "point": -0.337,
+  "lo": -1.046,
+  "hi": 0.272,
+  "double_cost": -1.112,
+  "deflated_sharpe": 0.01,
+  "verdict": "loses",
+  "sharpe_basis": "total",
+  "holdout": null
+ },
+ "caveats": [
+  "Before trading costs it made +2.5% a year on price moves (after the charge for borrowing shares); trading costs were 4.1% a year.",
+  "A large overnight price jump stands in for an earnings calendar.",
+  "Short sales are assumed always possible at 0.5% a year."
+ ]
+}

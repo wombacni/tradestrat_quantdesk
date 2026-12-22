@@ -728,8 +728,10 @@ KNOWN_BIASES = [
     "delisted are missing from the candidates; for pairs this drops legs that collapsed, which "
     "a long-loser / short-winner strategy would have held, so results are likely biased up.",
     "Sector map is today's iShares (IWV) classification, not point in time.",
-    "Yahoo adjusted prices (splits and dividends back-adjusted with today's factors); dollar "
-    "volume = adjusted close x split-adjusted volume, understated by the dividend factor.",
+    "Yahoo adjusted prices (splits and dividends back-adjusted with today's factors). The "
+    "liquidity floor uses the split-adjusted price without dividend adjustment x volume; with a "
+    "source that has no raw close it would use adjusted close x volume, which later dividends "
+    "shrink.",
     "Ticker reuse in old S&P 500 membership data: an old member's ticker can map to a "
     "different, current company in the store.",
     "No short-borrow fees, no hard-to-borrow constraints, no cash yield on unused capital or "
@@ -781,7 +783,8 @@ def research_data(params: dict, source: str = "local", start: str = "2000-01-01"
     # eligibility at month ends (information up to that date only)
     ends = month_end_dates(px.index)
     raw = panel["close_raw"].reindex(index=px.index, columns=cols)
-    dvol = (panel["close"] * panel["volume"]).reindex(index=px.index, columns=cols)
+    dvol = st.dollar_volume(panel["close"], panel["close_raw"], panel["volume"]) \
+        .reindex(index=px.index, columns=cols)
     fm = int(p["formation_months"])
     pos = px.index.get_indexer(ends)
     elig = np.zeros((len(ends), len(cols)), dtype=bool)

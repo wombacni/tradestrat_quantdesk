@@ -162,3 +162,31 @@ def test_interface_on_small_list():
     assert all(a["status"] in ("in", "triggered", "armed", "extended", "broken", "no_trend")
                for a in out.extras["assets"])
     assert len(pb.rules(p)) >= 6 and pb.SUMMARY and len(pb.REFERENCES) >= 8
+
+
+def test_a_dividend_paid_later_does_not_change_eligibility(tmp_path, monkeypatch):
+    """The liquidity floor must use the dollars traded at the time: the back-adjusted close of an
+    old day shrinks with every later dividend (30 x 200,000 = 6M would read as 5.4M)."""
+    from quantdesk import store
+
+    days = pd.bdate_range("2019-01-02", periods=200)
+    pay = days[150]
+
+    def eligible(root, dividend):
+        raw = pd.Series(30.0, days)
+        adj = raw.where(days >= pay, raw * 0.9) if dividend else raw
+        for t in ("AAA", "SPY"):
+            store.write_daily(t, pd.DataFrame(
+                {"open": adj, "high": adj, "low": adj, "close": adj, "volume": 2e5,
+                 "close_raw": raw}, index=days), store=root)
+        (root / "meta").mkdir(exist_ok=True)
+        pd.DataFrame({"ticker": ["AAA"], "start": "2019-01-02", "end": ""}).to_csv(
+            root / "meta" / "sp500_membership.csv", index=False)
+        p = {"min_price": 5, "min_dollar_volume": 5.5e6, "idle_asset": None}
+        return pb.research_data(p, "local", "2019-01-01", store=root)[1].eligible["AAA"]
+
+    plain, paid = eligible(tmp_path / "a", False), eligible(tmp_path / "b", True)
+    assert plain.iloc[30:].all() and not plain.iloc[:19].any()        # 20 days of history first
+    pd.testing.assert_series_equal(plain, paid)
+    monkeypatch.setattr(store, "dollar_volume", lambda c, r, v: c * v)     # the former rule
+    assert not eligible(tmp_path / "c", True).loc[:days[149]].any()

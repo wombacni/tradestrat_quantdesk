@@ -1,0 +1,537 @@
+{
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "data_source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/rotation.py --only dual_momentum_etf",
+ "universe": "Global equity, bond and real-asset ETFs",
+ "execution": "Decides on prices up to the previous day's close and trades at the close on the last trading day of each month (order in by 15:50 ET).",
+ "lag": 1,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost; ret_2x and ret_gross are the same path at double and at zero cost",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2008-01-03",
+   "end": "2021-12-31",
+   "n_days": 3525,
+   "point": -0.29014049360220706,
+   "lo": -0.9498682430320816,
+   "hi": 0.13275960126092295,
+   "double_cost": -0.3046787688705025,
+   "excess_sharpe": 0.5101373466828099,
+   "excess_lo": 0.10685365772013812,
+   "excess_hi": 1.0338969581084294,
+   "total_sharpe": 0.5477091204555952,
+   "information_ratio": -0.29014049360220706,
+   "cagr": 0.07181014838247735,
+   "vol_ann": 0.14628791117197945,
+   "max_drawdown": -0.3371726540123623,
+   "avg_exposure": 1.0,
+   "cost_per_year": 0.002287659574468085,
+   "interest_per_year": 0.0,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.5873924800431474,
+   "benchmark_cagr": 0.11044275855037,
+   "alpha_ann": 0.01928915340858352,
+   "alpha_t": 0.6942740219178823,
+   "beta": 0.46016156602250335,
+   "r2": 0.4147742154996845
+  },
+  "holdout": {
+   "start": "2022-01-03",
+   "end": "2026-12-11",
+   "n_days": 1241,
+   "point": -0.2966330494993846,
+   "lo": -0.9678902967362855,
+   "hi": 0.3501068165457017,
+   "double_cost": -0.3188664865774675,
+   "excess_sharpe": 0.2277376582632613,
+   "excess_lo": -0.567387412771249,
+   "excess_hi": 1.0791349199661444,
+   "total_sharpe": 0.531091089551356,
+   "information_ratio": -0.2966330494993846,
+   "cagr": 0.06389478161937667,
+   "vol_ann": 0.13341184825404073,
+   "max_drawdown": -0.256159142510169,
+   "avg_exposure": 1.0,
+   "cost_per_year": 0.0028428686543110395,
+   "interest_per_year": 0.0,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.38760270764739546,
+   "benchmark_cagr": 0.09763302213204139,
+   "alpha_ann": -0.0054514978613046956,
+   "alpha_t": -0.14122297187507954,
+   "beta": 0.5260714370927801,
+   "r2": 0.48031808247331753
+  }
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": "SPY",
+  "share_of_days": 0.6284095677717163,
+  "longest_run_days": 420,
+  "publish_daily": false,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row"
+ },
+ "known_biases": [
+  "Fund histories differ in length; each day uses only the funds that existed then.",
+  "If the whole design (which signal, how many positions, which filter) is also redone each year from earlier years only, the information ratio is -0.61 instead of -0.29.",
+  "The book holds one fund at a time, so no daily return file is published.",
+  "The result depends on which day of the month the book trades; only the month end is used here.",
+  "The years from 2022 had already been looked at twice before this run."
+ ],
+ "compare": {
+  "same_close_fill": {
+   "step": "same-close fill (cannot be traded)",
+   "ir": -0.22249605992976693,
+   "excess_sharpe": 0.5766799531870225,
+   "total_sharpe": 0.6138930511048875,
+   "holdout_ir": -0.32359866237489754,
+   "holdout_excess_sharpe": 0.2007551529768852
+  },
+  "frozen_settings_lag1_development": {
+   "start": "2008-01-03",
+   "end": "2021-12-31",
+   "n_days": 3525,
+   "point": -0.16771930578176178,
+   "lo": -0.8272793078566789,
+   "hi": 0.2312509719081173,
+   "double_cost": -0.1821094335793996,
+   "excess_sharpe": 0.6290763886430675,
+   "total_sharpe": 0.6656866898465925,
+   "cagr": 0.09262956290852031,
+   "benchmark_cagr": 0.11044275855037,
+   "max_drawdown": -0.33717265401236185,
+   "avg_exposure": 1.0,
+   "alpha_ann": 0.035998292001104694,
+   "alpha_t": 1.3088855946354296,
+   "beta": 0.485957267708782,
+   "label": "in sample: settings chosen on these years (the 21 Dec method)"
+  },
+  "plateau_choice_lag1_development": {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "voladj_12",
+    "top_n": 1,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "ir": -0.08139182473871341,
+   "equals_frozen_set": true,
+   "used": "no: the frozen 14 Dec set runs from 2022"
+  },
+  "nested_walk_forward_lag1": {
+   "start": "2008-01-03",
+   "end": "2021-12-31",
+   "n_days": 3525,
+   "point": -0.6082650702550388,
+   "lo": -1.2357064146922767,
+   "hi": -0.20388697140777517,
+   "double_cost": -0.6358056345914102,
+   "excess_sharpe": 0.2621665116865898,
+   "total_sharpe": 0.292347020274308,
+   "cagr": 0.03726473559849652,
+   "benchmark_cagr": 0.11044275855037,
+   "max_drawdown": -0.3936995838724875,
+   "avg_exposure": 0.963602787014555,
+   "alpha_ann": -0.039523430500683666,
+   "alpha_t": -1.5323805599150784,
+   "beta": 0.725299768570564,
+   "folds": [
+    {
+     "train": [
+      "2005-01-03",
+      "2007-12-24"
+     ],
+     "test": [
+      "2008-01-03",
+      "2009-01-02"
+     ],
+     "params": {
+      "risk_set": "gem_em",
+      "weighting": "equal",
+      "rebalance": "biweekly",
+      "buffer": 1.0,
+      "signal": "mom_3",
+      "top_n": 2,
+      "abs_lookback": null,
+      "overlay": "voltarget"
+     },
+     "train_metric": 1.4428734482226557
+    },
+    {
+     "train": [
+      "2005-01-03",
+      "2008-12-24"
+     ],
+     "test": [
+      "2009-01-05",
+      "2009-12-31"
+     ],
+     "params": {
+      "risk_set": "gem_em",
+      "weighting": "equal",
+      "rebalance": "monthly",
+      "buffer": 2.0,
+      "signal": "mom_12",
+      "top_n": 1,
+      "abs_lookback": 252,
+      "overlay": "none"
+     },
+     "train_metric": 1.0187362641575477
+    },
+    {
+     "train": [
+      "2005-01-03",
+      "2009-12-23"
+     ],
+     "test": [
+      "2010-01-04",
+      "2010-12-31"
+     ],
+     "params": {
+      "risk_set": "gem_em",
+      "weighting": "equal",
+      "rebalance": "monthly",
+      "buffer": 2.0,
+      "signal": "mom_12",
+      "top_n": 1,
+      "abs_lookback": 126,
+      "overlay": "none"
+     },
+     "train_metric": 0.6958839007314296
+    },
+    {
+     "train": [
+      "2005-01-03",
+      "2010-12-23"
+     ],
+     "test": [
+      "2011-01-03",
+      "2011-12-30"
+     ],
+     "params": {
+      "risk_set": "gem_em",
+      "weighting": "equal",
+      "rebalance": "biweekly",
+      "buffer": 2.0,
+      "signal": "mom_12",
+      "top_n": 1,
+      "abs_lookback": null,
+      "overlay": "none"
+     },
+     "train_metric": 0.7284219352732454
+    },
+    {
+     "train": [
+      "2005-01-03",
+      "2011-12-22"
+     ],
+     "test": [
+      "2012-01-03",
+      "2013-01-02"
+     ],
+     "params": {
+      "risk_set": "gem_em",
+      "weighting": "equal",
+      "rebalance": "biweekly",
+      "buffer": 1.0,
+      "signal": "mom_3",
+      "top_n": 1,
+      "abs_lookback": null,
+      "overlay": "none"
+     },
+     "train_metric": 0.9353095238041408
+    },
+    {
+     "train": [
+      "2005-01-03",
+      "2012-12-24"
+     ],
+     "test": [
+      "2013-01-03",
+      "2014-01-02"
+     ],
+     "params": {
+      "risk_set": "gem_em",
+      "weighting": "equal",
+      "rebalance": "biweekly",
+      "buffer": 1.0,
+      "signal": "mom_3",
+      "top_n": 1,
+      "abs_lookback": null,
+      "overlay": "none"
+     },
+     "train_metric": 0.8781292494583326
+    },
+    {
+     "train": [
+      "2005-01-03",
+      "2013-12-24"
+     ],
+     "test": [
+      "2014-01-03",
+      "2015-01-02"
+     ],
+     "params": {
+      "risk_set": "gem_em",
+      "weighting": "equal",
+      "rebalance": "biweekly",
+      "buffer": 1.0,
+      "signal": "mom_3",
+      "top_n": 1,
+      "abs_lookback": null,
+      "overlay": "none"
+     },
+     "train_metric": 0.7339296039467159
+    },
+    {
+     "train": [
+      "2005-01-03",
+      "2014-12-24"
+     ],
+     "test": [
+      "2015-01-05",
+      "2015-12-31"
+     ],
+     "params": {
+      "risk_set": "gem_em",
+      "weighting": "equal",
+      "rebalance": "biweekly",
+      "buffer": 1.0,
+      "signal": "voladj_12",
+      "top_n": 1,
+      "abs_lookback": null,
+      "overlay": "none"
+     },
+     "train_metric": 0.5059749235247829
+    },
+    {
+     "train": [
+      "2005-01-03",
+      "2015-12-23"
+     ],
+     "test": [
+      "2016-01-04",
+      "2016-12-30"
+     ],
+     "params": {
+      "risk_set": "gem_em",
+      "weighting": "equal",
+      "rebalance": "biweekly",
+      "buffer": 1.0,
+      "signal": "voladj_12",
+      "top_n": 1,
+      "abs_lookback": null,
+      "overlay": "none"
+     },
+     "train_metric": 0.4824407990860318
+    },
+    {
+     "train": [
+      "2005-01-03",
+      "2016-12-22"
+     ],
+     "test": [
+      "2017-01-03",
+      "2018-01-02"
+     ],
+     "params": {
+      "risk_set": "gem_em",
+      "weighting": "equal",
+      "rebalance": "biweekly",
+      "buffer": 1.0,
+      "signal": "voladj_12",
+      "top_n": 1,
+      "abs_lookback": null,
+      "overlay": "none"
+     },
+     "train_metric": 0.4085069743690865
+    },
+    {
+     "train": [
+      "2005-01-03",
+      "2017-12-22"
+     ],
+     "test": [
+      "2018-01-03",
+      "2019-01-02"
+     ],
+     "params": {
+      "risk_set": "gem_em",
+      "weighting": "equal",
+      "rebalance": "monthly",
+      "buffer": 2.0,
+      "signal": "mom_12_1",
+      "top_n": 1,
+      "abs_lookback": null,
+      "overlay": "none"
+     },
+     "train_metric": 0.3691893816312326
+    },
+    {
+     "train": [
+      "2005-01-03",
+      "2018-12-24"
+     ],
+     "test": [
+      "2019-01-03",
+      "2020-01-02"
+     ],
+     "params": {
+      "risk_set": "gem_em",
+      "weighting": "equal",
+      "rebalance": "monthly",
+      "buffer": 2.0,
+      "signal": "mom_12",
+      "top_n": 1,
+      "abs_lookback": 126,
+      "overlay": "none"
+     },
+     "train_metric": 0.18217578952763774
+    },
+    {
+     "train": [
+      "2005-01-03",
+      "2019-12-24"
+     ],
+     "test": [
+      "2020-01-03",
+      "2020-12-31"
+     ],
+     "params": {
+      "risk_set": "gem_em",
+      "weighting": "equal",
+      "rebalance": "monthly",
+      "buffer": 2.0,
+      "signal": "mom_12_1",
+      "top_n": 1,
+      "abs_lookback": null,
+      "overlay": "none"
+     },
+     "train_metric": 0.27105191046050275
+    },
+    {
+     "train": [
+      "2005-01-03",
+      "2020-12-23"
+     ],
+     "test": [
+      "2021-01-04",
+      "2021-12-31"
+     ],
+     "params": {
+      "risk_set": "gem_em",
+      "weighting": "equal",
+      "rebalance": "monthly",
+      "buffer": 1.0,
+      "signal": "mom_12",
+      "top_n": 1,
+      "abs_lookback": null,
+      "overlay": "none"
+     },
+     "train_metric": 0.21369062414530757
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": "old published (14 Dec)",
+    "ir": -0.22249605992976432,
+    "holdout_ir": -0.32359866237490004
+   },
+   {
+    "step": "old data, same-close fill (14 Dec method)",
+    "ir": -0.22249605992976693,
+    "excess_sharpe": 0.5766799531870225,
+    "total_sharpe": 0.6138930511048875,
+    "holdout_ir": -0.32359866237489754,
+    "holdout_excess_sharpe": 0.2007551529768852
+   },
+   {
+    "step": "old data, trade a day after the signal",
+    "ir": -0.29014049360220706,
+    "excess_sharpe": 0.5101373466828099,
+    "total_sharpe": 0.5477091204555952,
+    "holdout_ir": -0.2966330494993846,
+    "holdout_excess_sharpe": 0.2277376582632613
+   },
+   {
+    "step": "corrected data, trade a day after the signal",
+    "ir": -0.29014049360220706,
+    "excess_sharpe": 0.5101373466828099,
+    "total_sharpe": 0.5477091204555952,
+    "holdout_ir": -0.2966330494993846,
+    "holdout_excess_sharpe": 0.2277376582632613
+   },
+   {
+    "step": "idle cash interest and excess convention (final)",
+    "ir": -0.29014049360220706,
+    "excess_sharpe": 0.5101373466828099,
+    "total_sharpe": 0.5477091204555952,
+    "holdout_ir": -0.2966330494993846,
+    "holdout_excess_sharpe": 0.2277376582632613
+   }
+  ],
+  "old_reproduction": {
+   "14 Dec headline": {
+    "published": -0.22249605992976432,
+    "reproduced": -0.22249605992976693
+   },
+   "14 Dec holdout": {
+    "published": -0.32359866237490004,
+    "reproduced": -0.32359866237489754
+   },
+   "21 Dec headline": {
+    "published": -0.16771930578175914,
+    "reproduced": -0.16771930578176178
+   }
+  },
+  "paper_dates": null
+ },
+ "config": "config/research/momentum_rotation.yaml",
+ "git_sha": "610d9fb",
+ "design_answers": {
+  "signal": "voladj_12",
+  "top_n": 1,
+  "risk_set": "gem",
+  "abs_lookback": 126,
+  "weighting": "equal",
+  "rebalance": "monthly",
+  "buffer": 1.0,
+  "overlay": "none"
+ },
+ "final_grid_axes": {
+  "signal": [
+   "mom_6",
+   "voladj_12"
+  ],
+  "top_n": [
+   1,
+   2,
+   3
+  ],
+  "abs_lookback": [
+   126,
+   252
+  ],
+  "overlay": [
+   "none",
+   "trend_200"
+  ]
+ },
+ "frozen_params": {
+  "signal": "voladj_12",
+  "top_n": 1,
+  "abs_lookback": 126,
+  "overlay": "none"
+ },
+ "universe_rule": "ETFs with a price on the day; defensive asset AGG",
+ "trial_count": "37 distinct parameter sets (design variants and final grid); the 14 Dec record counted 36",
+ "costs": "5 bp per unit of turnover on the real trades; a change of settings between test years costs another 10 bp; ret_2x doubles both",
+ "returns_csv": "walk-forward test years (settings from earlier years only), then from 2022 the frozen 14 Dec settings; trade one day after the signal"
+}

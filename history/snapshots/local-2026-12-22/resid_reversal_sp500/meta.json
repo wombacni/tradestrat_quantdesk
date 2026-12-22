@@ -1,0 +1,694 @@
+{
+ "source": "Local store: Yahoo daily open, close (adjusted and as traded) and volume, corrected, S&P 500 members by date, T-bill rate FRED DTB3",
+ "data_source": "Local store: Yahoo daily open, close (adjusted and as traded) and volume, corrected, S&P 500 members by date, T-bill rate FRED DTB3",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/reversal.py",
+ "universe": "S&P 500 members as of each date: buys the stocks that fell most against the market and their sector over five days and sells short those that rose most",
+ "execution": "It reads prices up to a day's close and trades at the close of the next trading day.",
+ "lag": 1,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost; ret_2x and ret_gross are the same path at double and at zero cost",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2012-01-03",
+   "end": "2026-12-11",
+   "n_days": 3758,
+   "point": -0.4890533421766593,
+   "lo": -1.2899982416904807,
+   "hi": 0.15189125572850848,
+   "double_cost": -1.301104267924537,
+   "excess_sharpe": -0.4890533421766593,
+   "excess_lo": -1.2899982416904807,
+   "excess_hi": 0.15189125572850848,
+   "total_sharpe": -0.14863534958543076,
+   "information_ratio": -0.9203527621186381,
+   "cagr": -0.00883102120564283,
+   "vol_ann": 0.05099565777981221,
+   "max_drawdown": -0.28106250689159695,
+   "avg_exposure": 0.9665867626808052,
+   "cost_per_year": 0.0414074170493484,
+   "interest_per_year": 0.008977119401377503,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.7788588069342358,
+   "benchmark_cagr": 0.1420826654945384,
+   "alpha_ann": -0.029814698495161964,
+   "alpha_t": -2.0355518064892566,
+   "beta": 0.037658151191816154,
+   "r2": 0.015034466917233869
+  },
+  "holdout": null
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": null,
+  "share_of_days": 0.0,
+  "longest_run_days": 0,
+  "publish_daily": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row"
+ },
+ "known_biases": [
+  "Members without a price history are left out (79% to 100% of members have one from 2012), and losers that disappeared are the likeliest to be missing.",
+  "Changes of weight caused by price moves alone are charged as trades, which overstates costs a little (the original cost model).",
+  "Costs are a flat charge per trade and side; no price impact.",
+  "Before trading costs it made +2.5% a year on price moves (after the charge for borrowing shares); trading costs were 4.1% a year.",
+  "A large overnight price jump stands in for an earnings calendar.",
+  "Short sales are assumed always possible at 0.5% a year."
+ ],
+ "compare": {
+  "steps": [
+   {
+    "step": "old published",
+    "headline": -0.337
+   },
+   {
+    "step": "reproduced: stored prices, old calendar, same close, price only",
+    "headline": -0.3372505008610714,
+    "to_2021": -0.19180384239983583,
+    "from_2022": -0.6369868621792565
+   },
+   {
+    "step": "traded one day later",
+    "headline": -0.2971037271812379,
+    "to_2021": -0.09320870912038864,
+    "from_2022": -0.7183193431771232
+   },
+   {
+    "step": "current ticker map, corrected prices, NYSE days only",
+    "headline": -0.31526099385348477,
+    "to_2021": -0.11501184968817604,
+    "from_2022": -0.7294713446226448
+   },
+   {
+    "step": "T-bill interest on uninvested money (total return)",
+    "headline": -0.139260465057123,
+    "to_2021": -0.054919658166173696,
+    "from_2022": -0.3135315505764621
+   },
+   {
+    "step": "Sharpe above the T-bill",
+    "headline": -0.47958586504469375,
+    "to_2021": -0.17102211940019976,
+    "from_2022": -1.1184257164186127
+   },
+   {
+    "step": "size measured in the dollars traded at the time (final)",
+    "headline": -0.4890533421766593,
+    "to_2021": -0.18463685883716835,
+    "from_2022": -1.1190827727917243
+   }
+  ],
+  "old_figures_reproduced": {
+   "headline": {
+    "published": -0.337,
+    "reproduced": -0.3372505008610714
+   }
+  },
+  "by_period_one_day_late": {
+   "headline": {
+    "price_only": -0.3246806563435728,
+    "total": -0.14863534958543076,
+    "excess": -0.4890533421766593
+   },
+   "to_2021": {
+    "price_only": -0.12860533514370417,
+    "total": -0.06849322397980478,
+    "excess": -0.18463685883716835
+   },
+   "from_2022": {
+    "price_only": -0.730112073130326,
+    "total": -0.314168759138964,
+    "excess": -1.1190827727917243
+   }
+  },
+  "same_close": {
+   "headline": {
+    "price_only": -0.36766735502080516,
+    "total": -0.19861985549724712,
+    "excess": -0.5255102384661994
+   },
+   "to_2021": {
+    "price_only": -0.22435603560787953,
+    "total": -0.16664068824122458,
+    "excess": -0.27811066829557546
+   },
+   "from_2022": {
+    "price_only": -0.6638932801315821,
+    "total": -0.2645995483638493,
+    "excess": -1.0375122156863135
+   }
+  },
+  "all_ten_runs": {
+   "B1": {
+    "one_day_late": {
+     "headline": {
+      "price_only": -0.3246806563435728,
+      "total": -0.14863534958543076,
+      "excess": -0.4890533421766593
+     },
+     "to_2021": {
+      "price_only": -0.12860533514370417,
+      "total": -0.06849322397980478,
+      "excess": -0.18463685883716835
+     },
+     "from_2022": {
+      "price_only": -0.730112073130326,
+      "total": -0.314168759138964,
+      "excess": -1.1190827727917243
+     }
+    },
+    "same_close": {
+     "headline": {
+      "price_only": -0.36766735502080516,
+      "total": -0.19861985549724712,
+      "excess": -0.5255102384661994
+     },
+     "to_2021": {
+      "price_only": -0.22435603560787953,
+      "total": -0.16664068824122458,
+      "excess": -0.27811066829557546
+     },
+     "from_2022": {
+      "price_only": -0.6638932801315821,
+      "total": -0.2645995483638493,
+      "excess": -1.0375122156863135
+     }
+    }
+   },
+   "B2": {
+    "one_day_late": {
+     "headline": {
+      "price_only": 0.0019478735005394405,
+      "total": 0.1111200323436484,
+      "excess": -0.10807725446665692
+     },
+     "to_2021": {
+      "price_only": 0.2028223927605764,
+      "total": 0.23415104646778429,
+      "excess": 0.166060492922817
+     },
+     "from_2022": {
+      "price_only": -0.6063882029796951,
+      "total": -0.25463614594358713,
+      "excess": -0.9455757147104747
+     }
+    },
+    "same_close": {
+     "headline": {
+      "price_only": -0.050743636610802174,
+      "total": 0.05330731200808177,
+      "excess": -0.15552643833777424
+     },
+     "to_2021": {
+      "price_only": 0.12973358115342468,
+      "total": 0.15970778435343003,
+      "excess": 0.09459631437926466
+     },
+     "from_2022": {
+      "price_only": -0.5889106866444025,
+      "total": -0.25923385878357663,
+      "excess": -0.9065712776606066
+     }
+    }
+   },
+   "B3": {
+    "one_day_late": {
+     "headline": {
+      "price_only": -0.3605990310632983,
+      "total": -0.14269832507299532,
+      "excess": -0.5787812012373414
+     },
+     "to_2021": {
+      "price_only": -0.3559950728598155,
+      "total": -0.2790772139395372,
+      "excess": -0.43304922965152653
+     },
+     "from_2022": {
+      "price_only": -0.36982766599307954,
+      "total": 0.11240873670568745,
+      "excess": -0.8525756102983248
+     }
+    },
+    "same_close": {
+     "headline": {
+      "price_only": -0.3191750683560412,
+      "total": -0.10845775072244848,
+      "excess": -0.5302425140949358
+     },
+     "to_2021": {
+      "price_only": -0.30281970571784855,
+      "total": -0.2291923496410001,
+      "excess": -0.3765704811128509
+     },
+     "from_2022": {
+      "price_only": -0.3508178611844165,
+      "total": 0.12384873624592863,
+      "excess": -0.826397292499907
+     }
+    }
+   },
+   "B4": {
+    "one_day_late": {
+     "headline": {
+      "price_only": -0.1008839554101058,
+      "total": 0.004534286860012736,
+      "excess": -0.19503812549846095
+     },
+     "to_2021": {
+      "price_only": -0.11306962524735269,
+      "total": -0.0750636444592476,
+      "excess": -0.14716943294422927
+     },
+     "from_2022": {
+      "price_only": -0.08005574749094647,
+      "total": 0.14453944519230175,
+      "excess": -0.2804586732402633
+     }
+    },
+    "same_close": {
+     "headline": {
+      "price_only": 0.09640027717081517,
+      "total": 0.19811861277697318,
+      "excess": 0.005419745394867008
+     },
+     "to_2021": {
+      "price_only": 0.06497822686842913,
+      "total": 0.10189421061939322,
+      "excess": 0.03182498636983533
+     },
+     "from_2022": {
+      "price_only": 0.1516072324236876,
+      "total": 0.36640156903772464,
+      "excess": -0.0403531801981008
+     }
+    }
+   },
+   "B1-nogap": {
+    "one_day_late": {
+     "headline": {
+      "price_only": -0.4133675833527976,
+      "total": -0.2152809725586743,
+      "excess": -0.596615294945452
+     },
+     "to_2021": {
+      "price_only": -0.24397762777118387,
+      "total": -0.17317175486968997,
+      "excess": -0.30935857333642114
+     },
+     "from_2022": {
+      "price_only": -0.7222701917253533,
+      "total": -0.29240371486816336,
+      "excess": -1.1206280349425486
+     }
+    },
+    "same_close": {
+     "headline": {
+      "price_only": -0.46939548292551597,
+      "total": -0.2801386043089251,
+      "excess": -0.6443980899493513
+     },
+     "to_2021": {
+      "price_only": -0.35970544386314546,
+      "total": -0.2921637186903197,
+      "excess": -0.42198481862538
+     },
+     "from_2022": {
+      "price_only": -0.6706792172284582,
+      "total": -0.2592487900783386,
+      "excess": -1.0519953738250816
+     }
+    }
+   },
+   "B2-nogap": {
+    "one_day_late": {
+     "headline": {
+      "price_only": -0.042958822100693024,
+      "total": 0.08818741168730651,
+      "excess": -0.17383990018916515
+     },
+     "to_2021": {
+      "price_only": 0.1730732435272205,
+      "total": 0.21237446918344682,
+      "excess": 0.1275175561322197
+     },
+     "from_2022": {
+      "price_only": -0.5816834813224231,
+      "total": -0.21967979076330615,
+      "excess": -0.9276232079196581
+     }
+    },
+    "same_close": {
+     "headline": {
+      "price_only": -0.10193950006240543,
+      "total": 0.02187178902333964,
+      "excess": -0.22533724303086783
+     },
+     "to_2021": {
+      "price_only": 0.09063178963005135,
+      "total": 0.12788731442461673,
+      "excess": 0.0475169033951557
+     },
+     "from_2022": {
+      "price_only": -0.5750445537056285,
+      "total": -0.23741136973084706,
+      "excess": -0.8972807652104928
+     }
+    }
+   },
+   "B3-nogap": {
+    "one_day_late": {
+     "headline": {
+      "price_only": -0.36627649571108556,
+      "total": -0.13572629790940405,
+      "excess": -0.5970712300502868
+     },
+     "to_2021": {
+      "price_only": -0.3723187257852766,
+      "total": -0.28826396851729447,
+      "excess": -0.4565002136894441
+     },
+     "from_2022": {
+      "price_only": -0.35883870881346513,
+      "total": 0.12584815583233866,
+      "excess": -0.8439775588956683
+     }
+    },
+    "same_close": {
+     "headline": {
+      "price_only": -0.3609288471213592,
+      "total": -0.13454686442187488,
+      "excess": -0.5876330756067127
+     },
+     "to_2021": {
+      "price_only": -0.362339624719411,
+      "total": -0.27997407604696506,
+      "excess": -0.4448193642075043
+     },
+     "from_2022": {
+      "price_only": -0.361250540543562,
+      "total": 0.11586480266297167,
+      "excess": -0.8392429224718416
+     }
+    }
+   },
+   "B4-nogap": {
+    "one_day_late": {
+     "headline": {
+      "price_only": -0.12261497548299627,
+      "total": -0.010508207688395417,
+      "excess": -0.22181754780268031
+     },
+     "to_2021": {
+      "price_only": -0.14252747962508086,
+      "total": -0.10162634320552778,
+      "excess": -0.17890599696557002
+     },
+     "from_2022": {
+      "price_only": -0.08973772741093018,
+      "total": 0.14482032922735172,
+      "excess": -0.2970664686484428
+     }
+    },
+    "same_close": {
+     "headline": {
+      "price_only": 0.059685347135995645,
+      "total": 0.16764339940472137,
+      "excess": -0.03592905404360506
+     },
+     "to_2021": {
+      "price_only": 0.018369928090258753,
+      "total": 0.05793459129512502,
+      "excess": -0.016830963483052724
+     },
+     "from_2022": {
+      "price_only": 0.13017269631366815,
+      "total": 0.3548284389703901,
+      "excess": -0.06860648374889
+     }
+    }
+   },
+   "B1-skip": {
+    "one_day_late": {
+     "headline": {
+      "price_only": -0.43315815315485345,
+      "total": -0.24340695060344622,
+      "excess": -0.6106327726238292
+     },
+     "to_2021": {
+      "price_only": -0.22747394096196089,
+      "total": -0.16082748919136844,
+      "excess": -0.2896687353487019
+     },
+     "from_2022": {
+      "price_only": -0.8258405133282283,
+      "total": -0.4010099708310779,
+      "excess": -1.2237504441544405
+     }
+    },
+    "same_close": {
+     "headline": {
+      "price_only": -0.3664561995179763,
+      "total": -0.18383371109233249,
+      "excess": -0.5369639377962385
+     },
+     "to_2021": {
+      "price_only": -0.17336769678880276,
+      "total": -0.10985206424178602,
+      "excess": -0.2325791905204208
+     },
+     "from_2022": {
+      "price_only": -0.7443069468545994,
+      "total": -0.3284554485878992,
+      "excess": -1.1331686528122913
+     }
+    }
+   },
+   "B4-skip": {
+    "one_day_late": {
+     "headline": {
+      "price_only": -0.28634422203902116,
+      "total": -0.1778848364601322,
+      "excess": -0.38327444313022996
+     },
+     "to_2021": {
+      "price_only": -0.27913681393934264,
+      "total": -0.24010260584549442,
+      "excess": -0.31425697106985184
+     },
+     "from_2022": {
+      "price_only": -0.3007352039850344,
+      "total": -0.06930753557355664,
+      "excess": -0.5072060688455718
+     }
+    },
+    "same_close": {
+     "headline": {
+      "price_only": -0.1113676582126726,
+      "total": -0.006372754611405586,
+      "excess": -0.20507862785012643
+     },
+     "to_2021": {
+      "price_only": -0.12750292811410932,
+      "total": -0.08972577133436717,
+      "excess": -0.161396648268479
+     },
+     "from_2022": {
+      "price_only": -0.08349319748469128,
+      "total": 0.1407912631300405,
+      "excess": -0.28343967578120594
+     }
+    }
+   }
+  },
+  "coverage_by_year": [
+   {
+    "year": 2000,
+    "members": 483,
+    "with_price": 303,
+    "eligible_mid_year": 162
+   },
+   {
+    "year": 2001,
+    "members": 486,
+    "with_price": 314,
+    "eligible_mid_year": 194
+   },
+   {
+    "year": 2002,
+    "members": 484,
+    "with_price": 314,
+    "eligible_mid_year": 209
+   },
+   {
+    "year": 2003,
+    "members": 484,
+    "with_price": 324,
+    "eligible_mid_year": 225
+   },
+   {
+    "year": 2004,
+    "members": 484,
+    "with_price": 324,
+    "eligible_mid_year": 238
+   },
+   {
+    "year": 2005,
+    "members": 485,
+    "with_price": 325,
+    "eligible_mid_year": 254
+   },
+   {
+    "year": 2006,
+    "members": 486,
+    "with_price": 336,
+    "eligible_mid_year": 274
+   },
+   {
+    "year": 2007,
+    "members": 485,
+    "with_price": 340,
+    "eligible_mid_year": 298
+   },
+   {
+    "year": 2008,
+    "members": 486,
+    "with_price": 350,
+    "eligible_mid_year": 309
+   },
+   {
+    "year": 2009,
+    "members": 488,
+    "with_price": 362,
+    "eligible_mid_year": 319
+   },
+   {
+    "year": 2010,
+    "members": 488,
+    "with_price": 369,
+    "eligible_mid_year": 337
+   },
+   {
+    "year": 2011,
+    "members": 492,
+    "with_price": 380,
+    "eligible_mid_year": 345
+   },
+   {
+    "year": 2012,
+    "members": 494,
+    "with_price": 391,
+    "eligible_mid_year": 361
+   },
+   {
+    "year": 2013,
+    "members": 496,
+    "with_price": 399,
+    "eligible_mid_year": 367
+   },
+   {
+    "year": 2014,
+    "members": 497,
+    "with_price": 405,
+    "eligible_mid_year": 381
+   },
+   {
+    "year": 2015,
+    "members": 499,
+    "with_price": 414,
+    "eligible_mid_year": 389
+   },
+   {
+    "year": 2016,
+    "members": 503,
+    "with_price": 432,
+    "eligible_mid_year": 411
+   },
+   {
+    "year": 2017,
+    "members": 504,
+    "with_price": 444,
+    "eligible_mid_year": 425
+   },
+   {
+    "year": 2018,
+    "members": 505,
+    "with_price": 451,
+    "eligible_mid_year": 436
+   },
+   {
+    "year": 2019,
+    "members": 505,
+    "with_price": 459,
+    "eligible_mid_year": 445
+   },
+   {
+    "year": 2020,
+    "members": 505,
+    "with_price": 469,
+    "eligible_mid_year": 458
+   },
+   {
+    "year": 2021,
+    "members": 505,
+    "with_price": 474,
+    "eligible_mid_year": 464
+   },
+   {
+    "year": 2022,
+    "members": 503,
+    "with_price": 479,
+    "eligible_mid_year": 469
+   },
+   {
+    "year": 2023,
+    "members": 503,
+    "with_price": 487,
+    "eligible_mid_year": 478
+   },
+   {
+    "year": 2024,
+    "members": 503,
+    "with_price": 490,
+    "eligible_mid_year": 482
+   },
+   {
+    "year": 2025,
+    "members": 503,
+    "with_price": 494,
+    "eligible_mid_year": 487
+   },
+   {
+    "year": 2026,
+    "members": 503,
+    "with_price": 502,
+    "eligible_mid_year": 495
+   }
+  ],
+  "eligible_member_days": {
+   "before 2010": {
+    "before": 534115,
+    "after": 614231,
+    "become_eligible": 80116,
+    "drop_out": 0
+   },
+   "2010-2019": {
+    "before": 968490,
+    "after": 978350,
+    "become_eligible": 9860,
+    "drop_out": 0
+   },
+   "2020 on": {
+    "before": 830858,
+    "after": 830871,
+    "become_eligible": 13,
+    "drop_out": 0
+   }
+  },
+  "before_trading_cost_per_year": 0.024850540226529518,
+  "trading_cost_per_year": 0.0414074170493484
+ },
+ "config": "config/strategies.yaml (resid_reversal_sp500), run B1",
+ "costs": "5 bp per side; 50 bp a year borrow on short positions, not multiplied in the cost table",
+ "rows_before_2012": "warm-up, oos = 0"
+}

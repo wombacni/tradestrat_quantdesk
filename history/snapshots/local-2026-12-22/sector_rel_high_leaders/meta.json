@@ -1,0 +1,423 @@
+{
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), point-in-time S&P 500 membership, iShares sector labels, T-bill rate FRED DTB3",
+ "data_source": "Local store: Yahoo daily bars (adjusted, corrected), point-in-time S&P 500 membership, iShares sector labels, T-bill rate FRED DTB3",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/sector_relative.py",
+ "universe": "S&P 500 members at each date, each compared with the other stocks of its sector",
+ "execution": "Signals use prices up to one day's close; the orders are filled at the close of the next trading day.",
+ "lag": 1,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost; ret_2x and ret_gross are the same path at double and at zero cost",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2013-01-04",
+   "end": "2021-12-31",
+   "n_days": 2265,
+   "point": 0.7527150972397378,
+   "lo": 0.21287967986964815,
+   "hi": 1.4207778739603192,
+   "double_cost": 0.729305747761758,
+   "excess_sharpe": 0.7527150972397378,
+   "excess_lo": 0.21287967986964815,
+   "excess_hi": 1.4207778739603192,
+   "total_sharpe": 0.7986449563323959,
+   "information_ratio": -0.7710612758587234,
+   "cagr": 0.10907413079271522,
+   "vol_ann": 0.14241762775121808,
+   "max_drawdown": -0.3086403647810638,
+   "avg_exposure": 1.1013333880046245,
+   "cost_per_year": 0.0033498530141290563,
+   "interest_per_year": -9.511905074533822e-06,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.9578546451489385,
+   "benchmark_cagr": 0.16220285131992584,
+   "alpha_ann": -0.018268719550287377,
+   "alpha_t": -0.9935970518440161,
+   "beta": 0.7972128203434262,
+   "r2": 0.8459134581587848
+  },
+  "holdout": {
+   "start": "2022-01-03",
+   "end": "2026-12-11",
+   "n_days": 1241,
+   "point": 0.2930104815108487,
+   "lo": -0.5009450971172775,
+   "hi": 1.0739125961180267,
+   "double_cost": 0.2647301959206184,
+   "excess_sharpe": 0.2930104815108487,
+   "excess_lo": -0.5009450971172775,
+   "excess_hi": 1.0739125961180267,
+   "total_sharpe": 0.6005891383333715,
+   "information_ratio": -0.2877026146609159,
+   "cagr": 0.07288649165689942,
+   "vol_ann": 0.13159424973576406,
+   "max_drawdown": -0.18194467379373813,
+   "avg_exposure": 0.9939581533967577,
+   "cost_per_year": 0.003716559950934178,
+   "interest_per_year": 0.00019795989383222963,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.38760270764739546,
+   "benchmark_cagr": 0.09763302213204139,
+   "alpha_ann": -0.0029596588112524988,
+   "alpha_t": -0.0868509451612728,
+   "beta": 0.6096294252625831,
+   "r2": 0.6626051262167015
+  }
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": null,
+  "share_of_days": 0.0,
+  "longest_run_days": 0,
+  "publish_daily": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row"
+ },
+ "known_biases": [
+  "Stocks that later left the market are largely missing (prices for 374 of 496 index members in 2013, 465 of 505 in 2021), which flatters results.",
+  "Sector labels are today's, not those of the time; at most 1% of members with prices have none and are left out.",
+  "On the same test days all members in equal parts had Sharpe 0.88 and SPY 0.96.",
+  "There is no earnings calendar; large overnight price jumps are screened out instead."
+ ],
+ "compare": {
+  "steps": [
+   {
+    "step": "old published",
+    "dev": 0.8144689480197528,
+    "holdout": 0.5852618012158776,
+    "basis": "total return, old data handling"
+   },
+   {
+    "step": "current price corrections and ticker changes",
+    "dev": 0.8041771179546722,
+    "holdout": 0.5820596951802524,
+    "basis": "total return"
+   },
+   {
+    "step": "NYSE sessions only",
+    "dev": 0.8041771179546722,
+    "holdout": 0.5827631886820748,
+    "basis": "total return"
+   },
+   {
+    "step": "weights as shares of book value, cost on real trades only",
+    "dev": 0.7950158560957722,
+    "holdout": 0.5991568506031217,
+    "basis": "total return, cash earns nothing"
+   },
+   {
+    "step": "idle cash earns the T-bill rate",
+    "dev": 0.794945281637715,
+    "holdout": 0.6005891383333715,
+    "basis": "total return"
+   },
+   {
+    "step": "Sharpe above the T-bill",
+    "dev": 0.7490261155831275,
+    "holdout": 0.2930104815108487,
+    "basis": "excess return"
+   },
+   {
+    "step": "size measured in the dollars traded at the time (final)",
+    "dev": 0.7527150972397378,
+    "holdout": 0.2930104815108487,
+    "basis": "excess return"
+   }
+  ],
+  "old_figures_reproduced": {
+   "dev": 0.8144689480197528,
+   "holdout": 0.5852618012158776,
+   "choices": [
+    {
+     "q": 0.2,
+     "hedge": true
+    },
+    {
+     "q": 0.33,
+     "hedge": false
+    },
+    {
+     "q": 0.33,
+     "hedge": false
+    },
+    {
+     "q": 0.33,
+     "hedge": false
+    },
+    {
+     "q": 0.2,
+     "hedge": false
+    },
+    {
+     "q": 0.2,
+     "hedge": false
+    },
+    {
+     "q": 0.2,
+     "hedge": false
+    },
+    {
+     "q": 0.2,
+     "hedge": false
+    },
+    {
+     "q": 0.2,
+     "hedge": false
+    }
+   ],
+   "long_min_max": [
+    0.5454545454545454,
+    1.0818197080219738
+   ]
+  },
+  "eligible_member_days": {
+   "before 2010": {
+    "before": 534115,
+    "after": 614231,
+    "become_eligible": 80116,
+    "drop_out": 0
+   },
+   "2010-2019": {
+    "before": 968490,
+    "after": 978350,
+    "become_eligible": 9860,
+    "drop_out": 0
+   },
+   "2020 on": {
+    "before": 830858,
+    "after": 830871,
+    "become_eligible": 13,
+    "drop_out": 0
+   }
+  },
+  "same_close": {
+   "dev": {
+    "total": 0.8044040981258634,
+    "excess": 0.7583784622571316
+   },
+   "holdout": {
+    "total": 0.5987760767644383,
+    "excess": 0.2905386272863843
+   }
+  },
+  "against": {
+   "dev": {
+    "ew": 0.8789014489843178,
+    "spy": 0.9578546451489385,
+    "plain_baseline": 0.7766928254976818,
+    "sector_fund_labels": 0.9159686745883293
+   },
+   "holdout": {
+    "ew": 0.3194401509296871,
+    "spy": 0.38760270764739546,
+    "plain_baseline": 0.3800791985950345,
+    "sector_fund_labels": 0.2625911800596274
+   }
+  },
+  "fold_choices_changed": [
+   {
+    "year": 2017,
+    "old": {
+     "q": 0.2,
+     "hedge": false
+    },
+    "new": {
+     "q": 0.33,
+     "hedge": false
+    }
+   },
+   {
+    "year": 2018,
+    "old": {
+     "q": 0.2,
+     "hedge": false
+    },
+    "new": {
+     "q": 0.33,
+     "hedge": false
+    }
+   }
+  ],
+  "frozen_choice_used_from_2022": {
+   "q": 0.2,
+   "hedge": false
+  },
+  "choice_on_all_development_years_now": {
+   "q": 0.2,
+   "hedge": false
+  },
+  "with_short_rebate": {
+   "dev": 0.7531639132958766,
+   "holdout": 0.2930104815108487
+  },
+  "choice_with_interest_in_the_selection_series": {
+   "dev": {
+    "total": 0.7986449563323959,
+    "excess": 0.7527150972397378
+   },
+   "holdout": {
+    "total": 0.6005891383333715,
+    "excess": 0.2930104815108487
+   },
+   "choices": [
+    {
+     "q": 0.2,
+     "hedge": true
+    },
+    {
+     "q": 0.33,
+     "hedge": false
+    },
+    {
+     "q": 0.33,
+     "hedge": false
+    },
+    {
+     "q": 0.33,
+     "hedge": false
+    },
+    {
+     "q": 0.33,
+     "hedge": false
+    },
+    {
+     "q": 0.33,
+     "hedge": false
+    },
+    {
+     "q": 0.2,
+     "hedge": false
+    },
+    {
+     "q": 0.2,
+     "hedge": false
+    },
+    {
+     "q": 0.2,
+     "hedge": false
+    }
+   ]
+  },
+  "deflated_sharpe_grid_trials_only": 0.1974376305765717,
+  "old_deflated_sharpe_note": "old deflated Sharpe 0.275, recomputed 0.275 from the trial Sharpes of the walk-forward window in validation.json (the audit had used the 2010-2021 column of sensitivity.json)",
+  "label_coverage": [
+   {
+    "year": 2013,
+    "members": 496,
+    "with_price": 374,
+    "without_label": 5,
+    "share_without_label": 0.013368983957219251
+   },
+   {
+    "year": 2014,
+    "members": 497,
+    "with_price": 384,
+    "without_label": 5,
+    "share_without_label": 0.013020833333333334
+   },
+   {
+    "year": 2015,
+    "members": 499,
+    "with_price": 392,
+    "without_label": 5,
+    "share_without_label": 0.012755102040816327
+   },
+   {
+    "year": 2016,
+    "members": 503,
+    "with_price": 415,
+    "without_label": 4,
+    "share_without_label": 0.00963855421686747
+   },
+   {
+    "year": 2017,
+    "members": 504,
+    "with_price": 428,
+    "without_label": 4,
+    "share_without_label": 0.009345794392523364
+   },
+   {
+    "year": 2018,
+    "members": 505,
+    "with_price": 438,
+    "without_label": 4,
+    "share_without_label": 0.0091324200913242
+   },
+   {
+    "year": 2019,
+    "members": 505,
+    "with_price": 449,
+    "without_label": 4,
+    "share_without_label": 0.008908685968819599
+   },
+   {
+    "year": 2020,
+    "members": 505,
+    "with_price": 461,
+    "without_label": 4,
+    "share_without_label": 0.008676789587852495
+   },
+   {
+    "year": 2021,
+    "members": 505,
+    "with_price": 465,
+    "without_label": 3,
+    "share_without_label": 0.0064516129032258064
+   },
+   {
+    "year": 2022,
+    "members": 503,
+    "with_price": 470,
+    "without_label": 4,
+    "share_without_label": 0.00851063829787234
+   },
+   {
+    "year": 2023,
+    "members": 503,
+    "with_price": 479,
+    "without_label": 4,
+    "share_without_label": 0.008350730688935281
+   },
+   {
+    "year": 2024,
+    "members": 503,
+    "with_price": 483,
+    "without_label": 3,
+    "share_without_label": 0.006211180124223602
+   },
+   {
+    "year": 2025,
+    "members": 503,
+    "with_price": 488,
+    "without_label": 4,
+    "share_without_label": 0.00819672131147541
+   },
+   {
+    "year": 2026,
+    "members": 503,
+    "with_price": 496,
+    "without_label": 3,
+    "share_without_label": 0.006048387096774193
+   }
+  ],
+  "invested_share_old_min_max": [
+   0.5454545454545454,
+   1.0824869368710452
+  ],
+  "invested_share_new_min_max": [
+   0.5454545454545454,
+   1.0561192351475817
+  ]
+ },
+ "config": "config/research/sector_relative.yaml",
+ "costs": "5 bp per side on real trades (target minus drifted weight); a change of settings pays 5 bp on each book exchanged as before; borrow 0.5% a year on shorts, taken out of the gross return (double cost doubles trading costs only)",
+ "frozen_params": {
+  "near_enter": 0.9,
+  "near_keep": 0.8,
+  "beta_window": 60,
+  "q": 0.2,
+  "hedge": false
+ },
+ "selection_note": "the yearly choice uses the plateau rule on the Sharpe ratio of profit after cost, without interest, as in the original research; figures shown include interest on idle cash and are measured above the T-bill"
+}

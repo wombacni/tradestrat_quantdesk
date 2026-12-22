@@ -1,0 +1,83 @@
+{
+ "id": "portfolio_core",
+ "name": "Core book: momentum and ETF reversal (inverse volatility)",
+ "family": "portfolio",
+ "stage": "research",
+ "verdict": "inconclusive",
+ "verdict_text": "The 95% range is above zero, but the deflated Sharpe is below 0.95, and its return beyond the market is not significant (t below 2).",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "universe": "Nasdaq-100 and S&P 500 momentum rotation and index ETF reversal (their corrected records), monthly inverse-volatility weights",
+ "point": 0.9921909718943486,
+ "lo": 0.48618102794810886,
+ "hi": 1.527649322597008,
+ "double_cost": 0.9178172476800945,
+ "deflated_sharpe": 0.5349569276965119,
+ "deflated_sharpe_basis": "spread of the trial Sharpes in trials.json",
+ "deflated_sharpe_trial_spread": 0.5349569276965119,
+ "deflated_sharpe_null_variance": 0.5994437360073893,
+ "n_trials": 554,
+ "period": [
+  "2010-09-01",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Corrected component records of 22 Dec 2026; SPY and T-bill rate (FRED DTB3) from the local store",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.9921909718943486,
+ "total_sharpe": 1.0274802539147603,
+ "alpha_ann": 0.035618444695642286,
+ "alpha_t": 1.2904750570474226,
+ "beta": 0.7143315268467489,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "Each part re-chose its settings every year from earlier years only. Which parts and which weighting make the book was decided after their results were seen.",
+ "execution": "Weights are set on the last trading day of each month from returns up to the day before and traded at that close; each part trades as in its own record.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.5293539988803073,
+  "lo": -0.34751996444194677,
+  "hi": 1.3847236957075488,
+  "read_count": 3,
+  "double_cost": 0.45712041754193905,
+  "excess_sharpe": 0.5293539988803073,
+  "total_sharpe": 0.8392906169097747,
+  "alpha_ann": 0.03323567500325319,
+  "alpha_t": 0.8085261743426309
+ },
+ "upper_bound": null,
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "improve",
+  "reason": "Two of its three parts are the same bet on momentum, and the third is mostly in cash."
+ },
+ "correction": "The 21 Dec figure (0.89) used parts with settings chosen on the test years and no interest on idle cash. Parts are now walk-forward and the Sharpe is over T-bills.",
+ "supersedes": {
+  "run": "local-2026-12-21-lag1",
+  "metric": "sharpe",
+  "point": 0.8934714351563319,
+  "lo": 0.4244337638758934,
+  "hi": 1.4563353629629052,
+  "double_cost": 0.8205088805930494,
+  "deflated_sharpe": 0.7334946449152182,
+  "verdict": "lags_benchmark",
+  "sharpe_basis": "total",
+  "holdout": 0.8467891454543486
+ },
+ "caveats": [
+  "The parts were picked after their results were seen, so the combination is too optimistic.",
+  "Two of the three parts are momentum books that move together (correlation 0.68).",
+  "The reversal part here trades the day after the signal. The paper account trades it shortly before the close of the same day, which cannot be tested before 2016.",
+  "The reversal part gets about 53% of the money but holds a position on only 54% of days.",
+  "The count of 554 trials adds up the parts' own counters, some of which are shared; rejected ideas outside these parts are not counted.",
+  "The years from 2022 had already been read before, for the parts and for the book."
+ ]
+}

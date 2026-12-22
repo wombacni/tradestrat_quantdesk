@@ -446,8 +446,8 @@ pre.code { background: var(--raise); border-radius: 12px; padding: 12px; overflo
 .lb-sel { display: flex; gap: 8px; flex-wrap: wrap; }
 .lb-sortsel { display: none; }
 .lb-info { margin: 0 18px 10px; }
-.lb-row { display: grid; align-items: center; gap: 12px; padding: 0 18px; min-height: 60px; border-top: 1px solid var(--hair); color: inherit;
-  grid-template-columns: minmax(150px, 1.5fr) 140px minmax(100px, 160px) 52px 62px 66px 66px 66px 58px 54px 84px 62px; }
+.lb-row { display: grid; align-items: center; gap: 12px; padding: 8px 18px; min-height: 64px; border-top: 1px solid var(--hair); color: inherit;
+  grid-template-columns: minmax(150px, 1.5fr) 140px minmax(100px, 160px) 86px 62px 66px 66px 66px 58px 54px 84px 62px; }
 a.lb-row:hover { background: var(--raise); }
 .lb-row > * { min-width: 0; }
 .lb-name b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-weight: 500; overflow: hidden; line-height: 1.3; }
@@ -455,7 +455,27 @@ a.lb-row:hover { background: var(--raise); }
 .lb-fig { font-size: 15px; font-weight: 500; }
 .lb-fig .tagb { font-family: var(--font); }
 .lb-spark svg { display: block; width: 100%; height: 26px; }
-.lb-head { min-height: 38px; border-top: 1px solid var(--hair); }
+.lb-spark .mu { font-size: 12px; }
+/* The test result is a pill; the audit verdict is a square tag, so the two never read as one thing. */
+.aud { display: inline-block; padding: 0 6px; border: 1px solid var(--hair); border-radius: 4px; font: 11.5px/1.6 var(--mono); color: var(--mute); white-space: nowrap; }
+.aud.improve { color: var(--ink); }
+.aud.retire { border-style: dashed; }
+.lb-verdict { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.lb-row.retired .lb-name b { color: var(--mute); }
+.lb-sub { display: block; font: 400 12px/1.45 var(--mono); color: var(--mute); white-space: nowrap; }
+.lb-sub .insample { font-weight: 500; color: var(--note); }
+.lb-key { margin: 0; padding: 0 18px 12px; font-size: 13px; color: var(--mute); line-height: 1.5; max-width: 110ch; }
+.lg.old .lg-b b, .lg.old .lg-r .n, .run.old .run-f, .run.old .run-g { opacity: .55; }
+.ts-pills .aud { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; font-size: 12.5px; }
+.ts-audit { margin: 10px 0 0; max-width: 72ch; font-size: 14.5px; line-height: 1.5; }
+.ts-upper, .ts-corr { margin: 0; padding: 11px 18px; border-top: 1px solid var(--hair); }
+.ts-upper:empty, .ts-corr:empty { display: none; }
+.ts-base:empty { display: none; }
+.ts-base { padding: 4px 18px 14px; border-top: 1px solid var(--hair); }
+.ts-base h3 { margin: 12px 0 6px; font-size: 13.5px; font-weight: 500; }
+.run-v .mu { font-size: 13px; }
+.run-n { grid-column: 1 / -1; order: 4; margin: 0 0 10px; font-size: 13px; color: var(--mute); line-height: 1.45; }
+.lb-head { min-height: 38px; padding-top: 0; padding-bottom: 0; border-top: 1px solid var(--hair); }
 .lb-h { display: flex; align-items: center; justify-content: flex-end; gap: 4px; color: var(--mute); font-size: 13px; white-space: nowrap; }
 .lb-h.l { justify-content: flex-start; }
 .lb-h.sp2 { grid-column: span 2; }
@@ -624,8 +644,8 @@ dl.kvl dd { margin: 0; font-size: 14.5px; overflow-wrap: anywhere; line-height: 
 }
 @media (min-width: 1100px) { .kfs.k6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 @media (min-width: 941px) { .grid2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-@media (max-width: 1279px) { .c-w { display: none !important; } .lb-row { grid-template-columns: minmax(130px, 1.5fr) 140px minmax(100px, 160px) 52px 64px 64px 64px 66px 56px; } }
-@media (max-width: 999px) { .c-d { display: none !important; } .lb-row { grid-template-columns: minmax(130px, 1.5fr) 140px minmax(100px, 160px) 52px 64px 64px 64px; } }
+@media (max-width: 1279px) { .c-w { display: none !important; } .lb-row { grid-template-columns: minmax(130px, 1.5fr) 140px minmax(90px, 160px) 86px 64px 64px 64px 66px 56px; } }
+@media (max-width: 999px) { .c-d { display: none !important; } .lb-row { grid-template-columns: minmax(130px, 1.5fr) 140px minmax(80px, 160px) 86px 64px 64px 64px; } }
 @media (max-width: 760px) {
   .c-t { display: none !important; }
   .lb-head { display: none; }
@@ -635,6 +655,8 @@ dl.kvl dd { margin: 0; font-size: 14.5px; overflow-wrap: anywhere; line-height: 
   .lb-tools .chips::-webkit-scrollbar { display: none; }
   .lb-tools .chips button { flex: none; }
   .lb-info { margin: 0 14px 10px; }
+  .lb-key { padding: 0 14px 10px; }
+  .lb-fig { text-align: right; }
   .lb-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "name name fig" "verd dot dot"; gap: 8px 12px; padding: 12px 14px; min-height: 84px; }
   .lb-name { grid-area: name; } .lb-fig { grid-area: fig; align-self: start; padding-top: 2px; } .lb-verdict { grid-area: verd; } .lb-dot { grid-area: dot; padding-right: 6px; }
   .lb-verdict .pill { height: 24px; }
@@ -655,7 +677,7 @@ dl.kvl dd { margin: 0; font-size: 14.5px; overflow-wrap: anywhere; line-height: 
   .tbw, .card .kfw { margin: 0 -14px; }
   .tb td:first-child, .tb th:first-child { padding-left: 14px; }
   .tb td:last-child, .tb th:last-child { padding-right: 14px; }
-  .kfi, .ts-pnote, .tb tr.tx td { padding-left: 14px; padding-right: 14px; }
+  .kfi, .ts-pnote, .ts-upper, .ts-corr, .ts-base, .tb tr.tx td { padding-left: 14px; padding-right: 14px; }
   .pad .more-wrap, .pane .more-wrap { padding: 8px 14px 14px; }
   .periodsel { width: 100%; }
   .periodsel .tabs.sm { flex: 1; overflow-x: auto; }

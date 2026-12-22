@@ -1,0 +1,337 @@
+{
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "data_source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/pairs.py pairs_coint",
+ "universe": "S&P 500 members as of each date plus theme ETFs; pairs formed within sector or theme groups",
+ "execution": "It decides from closing prices; every change is traded at the close of the next trading day.",
+ "lag": 1,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost; ret_2x and ret_gross are the same path at double and at zero cost",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2004-01-05",
+   "end": "2026-12-11",
+   "n_days": 5772,
+   "point": 0.025379874074079725,
+   "lo": -0.3209734422103284,
+   "hi": 0.38629193307229615,
+   "double_cost": -0.18611009286980873,
+   "excess_sharpe": 0.025379874074079725,
+   "excess_lo": -0.3209734422103284,
+   "excess_hi": 0.38629193307229615,
+   "total_sharpe": 3.6752704318769855,
+   "information_ratio": -0.526633550945112,
+   "cagr": 0.01834825390561079,
+   "vol_ann": 0.004950616993507138,
+   "max_drawdown": -0.020976760563441,
+   "avg_exposure": 0.03196529372344566,
+   "cost_per_year": 0.000998896260158878,
+   "interest_per_year": 0.017847707735970234,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.526015856904522,
+   "benchmark_cagr": 0.10379027359481086,
+   "alpha_ann": -0.000146096764756732,
+   "alpha_t": -0.16129507141172145,
+   "beta": 0.0027115115864032226,
+   "r2": 0.01145987934440007
+  },
+  "holdout": null
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": null,
+  "share_of_days": 0.0,
+  "longest_run_days": 0,
+  "publish_daily": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row"
+ },
+ "known_biases": [
+  "Survivorship: S&P 500 members that later delisted are missing from the candidates, so legs that collapsed (which a buy-the-loser strategy would have held) are not there.",
+  "Sector map is today's iShares classification.",
+  "Yahoo adjusted prices; the liquidity floor uses the close without dividend adjustment times volume.",
+  "Cost is charged on every daily change of weight, including the drift of held legs that needs no trade: a small overstatement.",
+  "The data holds almost no delisted stocks, so results before about 2019 are too good.",
+  "Sectors are today's labels, not those of the time.",
+  "Borrowing shares to sell them short is assumed to be free and always possible."
+ ],
+ "compare": {
+  "steps": [
+   {
+    "step": "old published",
+    "sharpe": 0.3450771238510209,
+    "double_cost": 0.14153645511320034
+   },
+   {
+    "step": "reproduced with old data",
+    "sharpe": 0.3450771238510209,
+    "double_cost": 0.14153645511320034
+   },
+   {
+    "step": "old convention, one day later (lag 1)",
+    "sharpe": 0.20693814546891764,
+    "double_cost": 0.0017680113913484082
+   },
+   {
+    "step": "corrected data",
+    "sharpe": 0.1900560494007486,
+    "double_cost": -0.018870307167468743
+   },
+   {
+    "step": "liquidity filter without later dividends",
+    "sharpe": 0.08238827114443512,
+    "double_cost": -0.1317040964688829
+   },
+   {
+    "step": "cash earns T-bills, Sharpe above T-bills (final)",
+    "sharpe": 0.025379874074079725,
+    "double_cost": -0.18611009286980873
+   }
+  ],
+  "periods": {
+   "2004-2021": {
+    "start": "2004-01-05",
+    "end": "2021-12-31",
+    "n_days": 4531,
+    "point": 0.11486377095207304,
+    "lo": -0.26342376237337284,
+    "hi": 0.5389044813841529,
+    "double_cost": -0.0864836511771784,
+    "excess_sharpe": 0.11486377095207304,
+    "excess_lo": -0.26342376237337284,
+    "excess_hi": 0.5389044813841529,
+    "total_sharpe": 2.3872403497004315,
+    "information_ratio": -0.5596791315867067,
+    "cagr": 0.012587286861642122,
+    "vol_ann": 0.005245714855148752,
+    "max_drawdown": -0.020976760563441,
+    "avg_exposure": 0.03245036045822668,
+    "cost_per_year": 0.0010298869972609878,
+    "interest_per_year": 0.011812384546208496,
+    "benchmark": "SPY",
+    "benchmark_excess_sharpe": 0.5614374694838415,
+    "benchmark_cagr": 0.10548270657820424,
+    "alpha_ann": 0.0002936648319722542,
+    "alpha_t": 0.26407282173203245,
+    "beta": 0.002764737021403181,
+    "r2": 0.010473376352716168
+   },
+   "2022-2026": {
+    "start": "2022-01-03",
+    "end": "2026-12-11",
+    "n_days": 1241,
+    "point": -0.5538599796204319,
+    "lo": -1.2895243002486845,
+    "hi": 0.16655526220471953,
+    "double_cost": -0.8608399763881994,
+    "excess_sharpe": -0.5538599796204319,
+    "excess_lo": -1.2895243002486845,
+    "excess_hi": 0.16655526220471953,
+    "total_sharpe": 11.539430949859442,
+    "information_ratio": -0.39757594021168907,
+    "cagr": 0.03966174787152954,
+    "vol_ann": 0.0033714051517159177,
+    "max_drawdown": -0.0018298795809411628,
+    "avg_exposure": 0.03019427247018798,
+    "cost_per_year": 0.000885746357008467,
+    "interest_per_year": 0.039883202798670025,
+    "benchmark": "SPY",
+    "benchmark_excess_sharpe": 0.38760270764739546,
+    "benchmark_cagr": 0.09763302213204139,
+    "alpha_ann": -0.0017564335884763724,
+    "alpha_t": -1.5185436080804469,
+    "beta": 0.002477497195172195,
+    "r2": 0.023039845763235034
+   }
+  },
+  "design_variants_of_old_choice": {
+   "nonoverlap": {
+    "total": 3.536578485597421,
+    "excess": 0.37235597899559697,
+    "excess_double_cost": 0.2368701169474645,
+    "positions_only": 0.3960709543274836
+   },
+   "zstop": {
+    "total": 6.373967492204321,
+    "excess": 0.1650210431955307,
+    "excess_double_cost": -0.12045321071089045,
+    "positions_only": 0.22047889967898332
+   },
+   "timestop4": {
+    "total": 4.31772538834696,
+    "excess": 0.3950245846383629,
+    "excess_double_cost": 0.20775080320121206,
+    "positions_only": 0.46723710560466225
+   },
+   "stocks_only": {
+    "total": 6.021210945646928,
+    "excess": 0.5252337882727453,
+    "excess_double_cost": 0.3333919449005704,
+    "positions_only": 0.5589271125714895
+   }
+  },
+  "same_close_same_data": {
+   "total": 4.044470962360795,
+   "excess": 0.08089045123456398,
+   "excess_double_cost": -0.0922656469851058,
+   "positions_only": 0.11814250685989386
+  },
+  "choice_on_plain_position_return": {
+   "total": 3.661274432412561,
+   "excess": 0.030754630934137005,
+   "excess_double_cost": -0.18332499736193578,
+   "positions_only": 0.08238827114443512,
+   "params_by_year": [
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.05,
+     "exit_z": 0.0
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.05,
+     "exit_z": 0.0
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.05,
+     "exit_z": 0.0
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.05,
+     "exit_z": 0.0
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 10,
+     "fdr_alpha": 0.05,
+     "exit_z": 0.0
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 10,
+     "fdr_alpha": 0.05,
+     "exit_z": 0.5
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 40,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.5
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.0
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.5
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.5
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.5
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.5
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.5
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.5
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.5
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.5
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.5
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.05,
+     "exit_z": 0.0
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.0
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.0
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.0
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.0
+    },
+    {
+     "entry_z": 2.5,
+     "max_pairs": 20,
+     "fdr_alpha": 0.1,
+     "exit_z": 0.0
+    }
+   ]
+  },
+  "universe": {
+   "n_tickers": 939,
+   "n_etfs": 159,
+   "n_twin_pairs": 15,
+   "n_member_tickers_in_store": 766,
+   "n_member_tickers_ever": 1173
+  }
+ },
+ "n_trials_note": "41 and 23 are the counts of the old records; each includes one delay test that is now the headline timing itself.",
+ "trades_scope": "no trade list (the old record had none)"
+}

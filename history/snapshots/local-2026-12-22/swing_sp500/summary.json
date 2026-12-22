@@ -1,0 +1,82 @@
+{
+ "id": "swing_sp500",
+ "name": "Short swing trades in strong S&P 500 stocks after a price jump",
+ "family": "momentum_swing",
+ "stage": "retired",
+ "verdict": "lags_benchmark",
+ "verdict_text": "It did worse than its benchmark after costs.",
+ "metric": "information_ratio",
+ "benchmark": "SPY",
+ "universe": "S&P 500 members at each date; the strongest ones after an unusual one-day jump",
+ "point": -0.5687868054041842,
+ "lo": -1.0732032692158024,
+ "hi": -0.1799178595347228,
+ "double_cost": -0.589985873627062,
+ "deflated_sharpe": 4.1746626110431537e-07,
+ "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+ "deflated_sharpe_trial_spread": 0.00023722800345110515,
+ "deflated_sharpe_null_variance": 4.1746626110431537e-07,
+ "n_trials": 101,
+ "period": [
+  "2004-01-12",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), point-in-time index membership, T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.00017494453066782838,
+ "total_sharpe": 0.31136238374053044,
+ "alpha_ann": -0.004006892071793009,
+ "alpha_t": -0.47847680704906714,
+ "beta": 0.037915951214198856,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "Each year's settings were chosen from earlier years only, but the trade rules were picked on data that include those years, and the years since 2022 have been read before.",
+ "execution": "After the close it places a buy order above the jump day's high for the next days; stops and exits fill during the day or at the next open.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": -0.5557637186492834,
+  "lo": -1.3898429427144616,
+  "hi": 0.21234023570986924,
+  "read_count": 2,
+  "double_cost": -0.5743866174480822,
+  "excess_sharpe": -0.7109305563098252,
+  "total_sharpe": 0.31812062594637297,
+  "alpha_ann": -0.030755235377743627,
+  "alpha_t": -1.7893497480013176
+ },
+ "upper_bound": null,
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "retire",
+  "reason": "No return beyond the market, and it has lost since 2022."
+ },
+ "correction": "Costs and luck-adjusted score now describe the tested path, cash follows the common T-bill rule, and data errors and a size filter that saw later dividends are fixed.",
+ "supersedes": {
+  "run": "local-2026-12-14",
+  "metric": "information_ratio",
+  "point": -0.5501989292176285,
+  "lo": -1.046505458991879,
+  "hi": -0.16649751688446823,
+  "double_cost": -0.5707036556922892,
+  "deflated_sharpe": 3.69729705669281e-08,
+  "verdict": "lags_benchmark",
+  "sharpe_basis": "total",
+  "holdout": -0.557244623391081
+ },
+ "caveats": [
+  "On average only 9% of the money is in stocks, so the book falls far behind the S&P 500 by construction; this figure is measured against the S&P 500.",
+  "With the unused money in the S&P 500 instead of T-bills the figure would be -0.06 (since 2022: -0.63).",
+  "The trade rules were picked on data up to 2021, which contains all the test years before 2022.",
+  "Stocks that later left the market are largely missing (prices for 273 of 484 members in 2004, 465 of 505 in 2021), which flatters results.",
+  "Only the day's open, high, low and close are known: a day that touched both the buy price and the stop counts as stopped out. Costs are a flat charge, not a measured spread."
+ ]
+}

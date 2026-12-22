@@ -1,0 +1,29 @@
+{
+ "metric": "sharpe",
+ "basis": "headline metric on the headline window, same lag and conventions as the headline",
+ "window": [
+  "2010-01-04",
+  "2021-12-31"
+ ],
+ "n_trials_counted": 106,
+ "trials": [
+  {
+   "params": {
+    "th": 0.95
+   },
+   "sharpe": 0.9262567453926214
+  },
+  {
+   "params": {
+    "th": 1.0
+   },
+   "sharpe": 0.8035364057848786
+  },
+  {
+   "params": {
+    "th": 1.05
+   },
+   "sharpe": 0.9499098597058303
+  }
+ ]
+}

@@ -18,10 +18,16 @@
 #  - `source` says how the date was checked. All dates were checked against company
 #    press releases / SEC filings / exchange or OCC notices on 13 Dec 2026 unless marked
 #    "inferred".
+#  - Entries with `added: 2026-12-22` come from the store audit and were each checked against a
+#    public price or filing on 22 Dec 2026 (or against IEX closes, as noted). Every one of them
+#    has `to` <= 2026-12-14, so none can change a member list from that day on (the live paper
+#    account uses those lists; see tests/test_ticker_changes.py).
 #
 # `symbol_reuse`: the symbol belonged to a DIFFERENT company in this range than the one Yahoo
 # serves under it today. Membership rows of that ticker in the range are dropped from the
 # resolved membership (they cannot be priced), so one company's prices never fill another's slot.
+# It runs BEFORE `changes`, so a label that a change entry renames must not be listed here for
+# the same dates.
 #
 # `unresolved`: members that were looked at and cannot be fixed with free data (documentation
 # only, not read by the code). Acquired / bankrupt / taken-private companies are not listed
@@ -60,6 +66,24 @@ changes:
   - {old: BK,   new: BNY,  from: 1996-01-02, to: 2026-05-21, note: "Bank of New York Mellon ticker BK -> BNY", source: "BNY press release 2026-05-11, OCC memo"}
   - {old: MMC,  new: MRSH, from: 1996-01-02, to: 2026-01-14, note: "Marsh McLennan ticker MMC -> MRSH", source: "Marsh McLennan press release 2025-12-29"}
 
+  # ---- recovered or relabelled after the store audit (22 Dec 2026)
+  - {old: PX,   new: LIN,  from: 1996-01-02, to: 2018-10-31, added: 2026-12-22, note: "Praxair, continuing in Linde plc", source: "store audit: Praxair closes equal the LIN series (IEX 2013-2018)"}
+  - {old: DWDP, new: DD,   from: 2017-09-01, to: 2019-06-03, added: 2026-12-22, note: "DowDuPont; the store's DD series", source: "store audit: DowDuPont closes equal the DD series (IEX)"}
+  - {old: DOW,  new: DD,   from: 1996-01-02, to: 2017-09-01, added: 2026-12-22, note: "Dow Chemical: the store's DD series holds Dow's history before the merger. The label DOW from 2019 (new Dow Inc) is not mapped", source: "Dow close 54.91 on 2015-12-10 (SEC DEFM14A 0001193125-16-618408) equals the store's DD"}
+  - {old: ARNC, new: AA,   from: 1996-01-02, to: 2016-11-01, added: 2026-12-22, note: "Alcoa Inc, whose history is in the AA series", source: "store audit: Alcoa Inc closes before Nov 2016 equal AA (IEX)"}
+  - {old: MYL,  new: VTRS, from: 1996-01-02, to: 2020-11-17, added: 2026-12-22, note: "Mylan, continuing in Viatris", source: "store audit: Mylan closes equal VTRS (IEX)"}
+  - {old: CBS,  new: SKYD, from: 2005-12-05, to: 2019-12-05, added: 2026-12-22, note: "CBS Corp -> ViacomCBS -> Paramount Global -> Paramount Skydance -> Skydance Corp", source: "store audit: CBS closes equal SKYD (IEX)"}
+  - {old: VIAC, new: SKYD, from: 2019-12-05, to: 2022-02-17, added: 2026-12-22, note: "ViacomCBS, the link between CBS and PARA (not in the audit's recovery map)", source: "stored close 100.34 on 2021-03-22 equals ViacomCBS's record close (press reports)"}
+  - {old: PARA, new: SKYD, from: 2022-02-17, to: 2025-08-08, added: 2026-12-22, note: "Paramount Global class B; the store's PARA is Parabolic Technologies", source: "same series as VIAC above; rename chain PARA -> PSKY (Aug 2025) -> SKYD (UPI 2026-10-02)"}
+  - {old: EQR,  new: VMRK, from: 2001-12-03, to: 2026-08-18, added: 2026-12-22, note: "Equity Residential renamed", source: "store audit: EQR closes equal VMRK (IEX)"}
+  - {old: ATGE, new: CVSA, from: 2009-06-09, to: 2026-02-24, added: 2026-12-22, note: "DeVry, later Adtalem, renamed Covista", source: "DeVry 10-K FY2012 quarterly high/low equal the CVSA series in 7 of 8 quarters; NYSE ticker CVSA from 2026-02-24 (BusinessWire 2026-02-05)"}
+  - {old: VIP,  new: VEON, from: 2000-01-03, to: 2017-03-31, added: 2026-12-22, note: "VimpelCom renamed VEON; the store's VIP is Vulcan Infrastructure", source: "stored close 7.90 on 2014-05-21 equals VimpelCom's F-3ASR price; VEON from 2017-03-31 (6-K)"}
+  - {old: CCE,  new: CCEP, from: 1996-01-02, to: 2016-05-31, added: 2026-12-22, note: "Coca-Cola Enterprises, continuing in Coca-Cola European Partners (cash paid at the merger is in the adjustment)", source: "all 16 quarterly highs and lows of 2008-09 in the CCE 10-K FY2009 equal the CCEP series (fiscal quarters); the price breaks of Oct 2010 and May 2016 are the cash payments"}
+  - {old: NCR,  new: VYX,  from: 1996-01-02, to: 2023-10-17, added: 2026-12-22, note: "NCR renamed NCR Voyix", source: "NCR 10-K FY2007 quarterly high/low 2006-07 equal the VYX series (8 of 8); VYX from 2023-10-17"}
+  - {old: HANS, new: MNST, from: 1996-01-02, to: 2012-01-09, added: 2026-12-22, note: "Hansen Natural renamed Monster Beverage", source: "Hansen 10-K FY2009 quarterly high/low 2008-09 equal the MNST series (8 of 8); MNST from 2012-01-09 (8-K)"}
+  - {old: RIMM, new: BB,   from: 1999-01-01, to: 2013-02-04, added: 2026-12-22, note: "Research In Motion renamed BlackBerry", source: "stored close 147.55 on 2008-06-19 equals RIM's record high (Globe and Mail); renamed 2013-02-04"}
+  - {old: UAUA, new: UAL,  from: 2006-02-02, to: 2010-10-01, added: 2026-12-22, note: "UAL Corp (after bankruptcy), now United Airlines Holdings", source: "UAL 10-K FY2007 quarterly high/low 2006-07 equal the UAL series (8 of 8); UAL on NYSE from 2010-10-01"}
+
 symbol_reuse:
   - {ticker: TT, from: 2002-05-13, to: 2008-06-06, note: "American Standard / Trane Inc (acquired by Ingersoll-Rand in June 2008); today's Yahoo TT is Ingersoll-Rand / Trane Technologies", source: "inferred from the membership file (IR is a member in the same years)"}
   # Later listings that reuse the symbol of a company that no longer exists (acquired / taken
@@ -71,6 +95,23 @@ symbol_reuse:
   - {ticker: SUN,  from: 1996-01-02, to: 2012-10-05, note: "Sunoco Inc (acquired by Energy Transfer, Oct 2012); the store's SUN is Sunoco LP (IPO Sep 2012)", source: "inferred"}
   - {ticker: GR,   from: 1996-01-02, to: 2012-07-27, note: "Goodrich (acquired by United Technologies, Jul 2012); the store's GR is a different company", source: "inferred"}
   - {ticker: CPWR, from: 1999-01-04, to: 2012-01-03, note: "Compuware (taken private in Dec 2014); the store's CPWR runs to 2026, so it is a different company", source: "inferred"}
+  # ---- wrong-company series found by the store audit (22 Dec 2026). The member stays unpriced.
+  - {ticker: EP,   from: 1999-10-26, to: 2012-05-25, added: 2026-12-22, note: "member: El Paso Corp; store EP: Empire Petroleum", source: "store audit (name, price about 0.12 USD)"}
+  - {ticker: CCU,  from: 1997-09-02, to: 2008-07-31, added: 2026-12-22, note: "member: Clear Channel; store CCU: Cervecerias Unidas", source: "store audit (series goes on after the 2008 buyout)"}
+  - {ticker: CSR,  from: 1996-01-02, to: 2000-06-16, added: 2026-12-22, note: "member: Central and South West; store CSR: Centerspace", source: "store audit (name, volume)"}
+  - {ticker: WEN,  from: 1996-01-02, to: 2008-09-30, added: 2026-12-22, note: "member: Wendy's International; store WEN: Triarc until the merger", source: "store audit (volume jumps at the merger); `to` is the membership file's own end date"}
+  - {ticker: CNC,  from: 2001-12-13, to: 2002-07-25, added: 2026-12-22, note: "member: Conseco; store CNC: Centene", source: "store audit (Conseco 10-K)"}
+  # ACE (the store's CB) was itself a member 2002-01-30 to 2008-07-17 and again from 2010-07-15;
+  # the membership file has no label ACE but folds it into CB (ACE enters and leaves as a
+  # one-sided change on exactly those days). Kept there, dropped where only old Chubb was in.
+  - {ticker: CB,   from: 1996-01-02, to: 2002-01-30, added: 2026-12-22, note: "member: old Chubb; store CB: ACE, not yet in the index", source: "old Chubb close 95.14 vs stored 101.68 on 2015-06-30; ACE added 2002-01-30 (WRDS S&P 500 table; file drops MEA with no addition)"}
+  - {ticker: CB,   from: 2008-07-18, to: 2010-07-15, added: 2026-12-22, note: "member: old Chubb; ACE removed after its move to Switzerland", source: "WRDS S&P 500 table (ACE out 2008-07-17); S&P re-added ACE after the close of 2010-07-14"}
+  # Tyco (the store's JCI) was a member to 2009-03-16 and again from 2010-08-27; the file has
+  # no label TYC but folds it into JCI. Kept there, dropped where only old Johnson Controls was in.
+  - {ticker: JCI,  from: 2009-03-17, to: 2010-08-27, added: 2026-12-22, note: "member: old Johnson Controls; store JCI: Tyco, then outside the index", source: "Tyco out 2009-03-16 (WRDS table; RTTNews: Northeast Utilities replaces it), back after the close of 2010-08-26 (S&P, replacing Smith)"}
+  - {ticker: DD,   from: 1996-01-02, to: 2017-09-01, added: 2026-12-22, note: "member: E.I. du Pont; store DD: Dow Chemical (see the DOW change above)", source: "DuPont close 74.55 vs stored 54.91 on 2015-12-10"}
+  - {ticker: PLD,  from: 2003-07-17, to: 2011-06-03, added: 2026-12-22, note: "member: old ProLogis; store PLD: AMB Property", source: "ProLogis close 15.21 vs stored 32.93 on 2011-01-28"}
+  - {ticker: MNST, from: 2007-02-01, to: 2008-11-10, added: 2026-12-22, note: "Nasdaq-100 member: Monster Worldwide (NYSE MWW from 2008-11-10); store MNST: Hansen / Monster Beverage", source: "Nasdaq notice and Monster 10-K FY2008: ticker MNST -> MWW on 2008-11-10"}
 
 unresolved:
   # Looked at, would be a rename or continuation, but Yahoo no longer serves the target symbol
@@ -78,9 +119,7 @@ unresolved:
   - {ticker: DISCA, target: WBD,  reason: "Discovery -> Warner Bros. Discovery (2022-04-11); Yahoo keeps one row for WBD (delisted 2026)"}
   - {ticker: DISCK, target: WBD,  reason: "as DISCA, and a different share class"}
   - {ticker: CDAY,  target: DAY,  reason: "Ceridian -> Dayforce (2024-02-01); taken private in 2026, Yahoo has no DAY history"}
-  - {ticker: VIAC,  target: PARA, reason: "ViacomCBS -> Paramount Global; Yahoo's PARA series starts 2021-02-12 only; CBS (to 2019) likewise"}
   # Same label, wrong company before the mapped range
-  - {ticker: ARNC,  target: HWM,  reason: "before 2016-11-01 the label ARNC is Alcoa Inc (AA); Yahoo has no such series"}
   - {ticker: BHGE,  target: BKR,  reason: "before 2017-07-03 the label stands for the old Baker Hughes Inc (BHI); mapping it would splice a different listing"}
   # Not renames: acquired, merged away, bankrupt or taken private; Yahoo has no history. Largest
   # post-2000 names: Wyeth, Merrill Lynch, Bear Stearns, Lehman, Washington Mutual, Wachovia,

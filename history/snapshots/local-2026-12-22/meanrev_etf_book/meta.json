@@ -1,0 +1,204 @@
+{
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "data_source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/reversal.py",
+ "universe": "SPY, QQQ, IWM, DIA, nine US sector funds and seven country funds; each signal is sized by how much the fund moves, at most fully invested",
+ "execution": "It reads a day's high, low and close and trades at the close of the next trading day.",
+ "lag": 1,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost; ret_2x and ret_gross are the same path at double and at zero cost",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2008-01-02",
+   "end": "2026-12-11",
+   "n_days": 4767,
+   "point": -0.01817709701720691,
+   "lo": -0.41818747730419453,
+   "hi": 0.3993336775012125,
+   "double_cost": -0.381980023034758,
+   "excess_sharpe": -0.01817709701720691,
+   "excess_lo": -0.41818747730419453,
+   "excess_hi": 0.3993336775012125,
+   "total_sharpe": 0.10162082361878819,
+   "information_ratio": -0.7121998945630494,
+   "cagr": 0.00496478718510418,
+   "vol_ann": 0.1218925221464277,
+   "max_drawdown": -0.32841228688159874,
+   "avg_exposure": 0.43042075483657394,
+   "cost_per_year": 0.04435899397053626,
+   "interest_per_year": 0.007870179975837029,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.5375006757308428,
+   "benchmark_cagr": 0.10655484508801583,
+   "alpha_ann": -0.044010767323861236,
+   "alpha_t": -2.0280022183610003,
+   "beta": 0.3935595501486957,
+   "r2": 0.4068358440866221
+  },
+  "holdout": null
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": "EWZ",
+  "share_of_days": 0.026641493601846023,
+  "longest_run_days": 2,
+  "publish_daily": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row"
+ },
+ "known_biases": [
+  "The funds are ones that still trade today.",
+  "Yahoo adjusted daily open, high, low and close; highs and lows are the least exact of these fields.",
+  "Costs are a flat charge per trade and side; no price impact.",
+  "The fund groups were picked with 2008 to 2026 results of the same funds.",
+  "Costs are 2 basis points a side (4 for IWM and the less traded funds)."
+ ],
+ "compare": {
+  "steps": [
+   {
+    "step": "old published",
+    "headline": 0.5875093732110199
+   },
+   {
+    "step": "reproduced: stored prices, old calendar, same close, price only",
+    "headline": 0.5875093732110199,
+    "to_2021": 0.7225868336961588,
+    "from_2022": 0.1434069836497616
+   },
+   {
+    "step": "traded one day later",
+    "headline": 0.03294186482684487,
+    "to_2021": 0.07586472522289417,
+    "from_2022": -0.12056527160520833
+   },
+   {
+    "step": "corrected prices, NYSE days only",
+    "headline": 0.03705281682626261,
+    "to_2021": 0.07586472522289417,
+    "from_2022": -0.10177905260070447
+   },
+   {
+    "step": "T-bill interest on uninvested money (total return)",
+    "headline": 0.10162082361878819,
+    "to_2021": 0.09908546942264669,
+    "from_2022": 0.1129209063684439
+   },
+   {
+    "step": "Sharpe above the T-bill (final)",
+    "headline": -0.01817709701720691,
+    "to_2021": 0.0563009740739192,
+    "from_2022": -0.286449594000009
+   }
+  ],
+  "old_figures_reproduced": {
+   "headline": {
+    "published": 0.5875093732110199,
+    "reproduced": 0.5875093732110199
+   }
+  },
+  "by_period_one_day_late": {
+   "headline": {
+    "price_only": 0.03705281682626261,
+    "total": 0.10162082361878819,
+    "excess": -0.01817709701720691
+   },
+   "to_2021": {
+    "price_only": 0.07586472522289417,
+    "total": 0.09908546942264669,
+    "excess": 0.0563009740739192
+   },
+   "from_2022": {
+    "price_only": -0.10177905260070447,
+    "total": 0.1129209063684439,
+    "excess": -0.286449594000009
+   }
+  },
+  "same_close": {
+   "headline": {
+    "price_only": 0.5864745262566723,
+    "total": 0.6514459407715019,
+    "excess": 0.5314608295814001
+   },
+   "to_2021": {
+    "price_only": 0.7225868336961588,
+    "total": 0.7461708775558149,
+    "excess": 0.7026193393891749
+   },
+   "from_2022": {
+    "price_only": 0.1384554934172489,
+    "total": 0.34193247248877306,
+    "excess": -0.03420190266554713
+   }
+  },
+  "same_book_with_the_14_dec_tuned_settings_one_day_late": {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "headline": {
+    "price_only": 0.12722683607626167,
+    "total": 0.1824248936142858,
+    "excess": 0.06763291569477
+   },
+   "to_2021": {
+    "price_only": 0.20460415770091397,
+    "total": 0.2254370083431983,
+    "excess": 0.18398187358359602
+   },
+   "from_2022": {
+    "price_only": -0.13389123321557775,
+    "total": 0.038608114244348325,
+    "excess": -0.32643272553714137
+   }
+  }
+ },
+ "config": "config/research/meanrev_ext.yaml (book)",
+ "sizing": "each signal gets weight = 0.0025 / vol_i, vol_i = 60-session std of daily returns up to t (equal risk per signal: 0.25% of NAV daily vol, the size of a 25% slot in a 1%-vol ETF); weight per ETF capped at 0.5; if the sum exceeds 1, all weights are scaled so the gross is exactly 1; cash earns the T-bill rate (the finished weights are used one day late)",
+ "universe_funds": [
+  "SPY",
+  "QQQ",
+  "IWM",
+  "DIA",
+  "XLK",
+  "XLF",
+  "XLE",
+  "XLV",
+  "XLI",
+  "XLY",
+  "XLP",
+  "XLU",
+  "XLB",
+  "EWJ",
+  "EWG",
+  "EWU",
+  "EWZ",
+  "FXI",
+  "EFA",
+  "EEM"
+ ],
+ "costs_bps_per_side": {
+  "SPY": 2.0,
+  "QQQ": 2.0,
+  "IWM": 4.0,
+  "DIA": 2.0,
+  "XLK": 2.0,
+  "XLF": 2.0,
+  "XLE": 2.0,
+  "XLV": 2.0,
+  "XLI": 2.0,
+  "XLY": 2.0,
+  "XLP": 2.0,
+  "XLU": 2.0,
+  "XLB": 2.0,
+  "EWJ": 4.0,
+  "EWG": 4.0,
+  "EWU": 4.0,
+  "EWZ": 2.0,
+  "FXI": 2.0,
+  "EFA": 2.0,
+  "EEM": 2.0
+ }
+}

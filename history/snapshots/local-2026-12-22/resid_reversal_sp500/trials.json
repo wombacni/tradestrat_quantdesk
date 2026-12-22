@@ -1,0 +1,101 @@
+{
+ "metric": "sharpe",
+ "basis": "headline metric on the headline window, same lag and conventions as the headline",
+ "window": [
+  "2012-01-03",
+  "2026-12-11"
+ ],
+ "n_trials_counted": 10,
+ "trials": [
+  {
+   "params": {
+    "run": "B1",
+    "variant": "b1",
+    "gap_screen": true,
+    "skip": 0
+   },
+   "sharpe": -0.4890533421766593
+  },
+  {
+   "params": {
+    "run": "B2",
+    "variant": "b2",
+    "gap_screen": true,
+    "skip": 0
+   },
+   "sharpe": -0.10807725446665692
+  },
+  {
+   "params": {
+    "run": "B3",
+    "variant": "b3",
+    "gap_screen": true,
+    "skip": 0
+   },
+   "sharpe": -0.5787812012373414
+  },
+  {
+   "params": {
+    "run": "B4",
+    "variant": "b4",
+    "gap_screen": true,
+    "skip": 0
+   },
+   "sharpe": -0.19503812549846095
+  },
+  {
+   "params": {
+    "run": "B1-nogap",
+    "variant": "b1",
+    "gap_screen": false,
+    "skip": 0
+   },
+   "sharpe": -0.596615294945452
+  },
+  {
+   "params": {
+    "run": "B2-nogap",
+    "variant": "b2",
+    "gap_screen": false,
+    "skip": 0
+   },
+   "sharpe": -0.17383990018916515
+  },
+  {
+   "params": {
+    "run": "B3-nogap",
+    "variant": "b3",
+    "gap_screen": false,
+    "skip": 0
+   },
+   "sharpe": -0.5970712300502868
+  },
+  {
+   "params": {
+    "run": "B4-nogap",
+    "variant": "b4",
+    "gap_screen": false,
+    "skip": 0
+   },
+   "sharpe": -0.22181754780268031
+  },
+  {
+   "params": {
+    "run": "B1-skip",
+    "variant": "b1",
+    "gap_screen": true,
+    "skip": 1
+   },
+   "sharpe": -0.6106327726238292
+  },
+  {
+   "params": {
+    "run": "B4-skip",
+    "variant": "b4",
+    "gap_screen": true,
+    "skip": 1
+   },
+   "sharpe": -0.38327444313022996
+  }
+ ]
+}

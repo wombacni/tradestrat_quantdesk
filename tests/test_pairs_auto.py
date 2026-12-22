@@ -295,3 +295,33 @@ def test_share_class_twins_and_etf_themes():
                        ("LEN", "LEN-B")}
     th = pa.etf_themes()
     assert th["XLK"] == th["XLF"] and th["TLT"] == th["IEF"] and th["XLK"] != th["TLT"]
+
+
+def test_a_dividend_paid_later_does_not_change_eligibility(tmp_path, monkeypatch):
+    """The liquidity floor must use the dollars traded at the time: the back-adjusted close of an
+    old day shrinks with every later dividend (30 x 200,000 = 6M would read as 5.4M)."""
+    from quantdesk import store
+
+    days = pd.bdate_range("2019-01-02", periods=400)
+    pay = days[300]
+
+    def eligible(root, dividend):
+        raw = pd.Series(30.0, days)
+        adj = raw.where(days >= pay, raw * 0.9) if dividend else raw
+        for t in ("AAA", "BBB"):
+            store.write_daily(t, pd.DataFrame(
+                {"open": adj, "high": adj, "low": adj, "close": adj, "volume": 2e5,
+                 "close_raw": raw}, index=days), store=root)
+        store.write_universe(pd.DataFrame(
+            [{"ticker": t, "name": t, "sector": "s", "industry": "", "type": "stock",
+              "source": "x"} for t in ("AAA", "BBB")]), store=root)
+        pd.DataFrame({"ticker": ["AAA", "BBB"], "start": "2019-01-02", "end": ""}).to_csv(
+            root / "meta" / "sp500_membership.csv", index=False)
+        return pa.research_data({**BASE, "min_dollar_volume": 5.5e6}, "local", "2019-01-01",
+                                store=root)[1].eligible
+
+    plain, paid = eligible(tmp_path / "a", False), eligible(tmp_path / "b", True)
+    assert plain.loc[:pay].all().all() and len(plain.loc[:pay]) > 10
+    pd.testing.assert_frame_equal(plain, paid)
+    monkeypatch.setattr(store, "dollar_volume", lambda c, r, v: c * v)     # the former rule
+    assert not eligible(tmp_path / "c", True).loc[:pay].iloc[:-1].any().any()

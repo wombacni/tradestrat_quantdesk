@@ -1,0 +1,89 @@
+{
+ "id": "mom_rot_ndx100",
+ "name": "Momentum rotation, Nasdaq-100 members as of each date",
+ "family": "momentum_rotation",
+ "stage": "research",
+ "verdict": "no_edge",
+ "verdict_text": "Positive, but the 95% range includes zero: luck explains it as well.",
+ "metric": "information_ratio",
+ "benchmark": "QQQ",
+ "universe": "Nasdaq-100 members as of each date (2007-02 on)",
+ "point": 0.4165613830275407,
+ "lo": -0.08464804878787512,
+ "hi": 0.9342477446820333,
+ "double_cost": 0.36926760128908703,
+ "deflated_sharpe": 0.14905195160622053,
+ "deflated_sharpe_basis": "spread of the trial Sharpes in trials.json",
+ "deflated_sharpe_trial_spread": 0.14905195160622053,
+ "deflated_sharpe_null_variance": 0.23773923859782314,
+ "n_trials": 36,
+ "period": [
+  "2010-03-01",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.9943461401995505,
+ "total_sharpe": 1.0127095666518797,
+ "alpha_ann": 0.04255168270013913,
+ "alpha_t": 0.8897107040780828,
+ "beta": 1.145899586523892,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "Settings were re-chosen every year from earlier years only. The short list of settings was drawn up after seeing all years to 2021, so this is only partly unseen.",
+ "execution": "Decides on prices up to the previous day's close and trades at the close on the last trading day of each month (order in by 15:50 ET).",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.5638981783792707,
+  "lo": -0.3764925688676707,
+  "hi": 1.4265251411509312,
+  "read_count": 3,
+  "double_cost": 0.5447289093134869,
+  "excess_sharpe": 0.6065929535211212,
+  "total_sharpe": 0.698309315468632,
+  "alpha_ann": 0.14585864059775647,
+  "alpha_t": 1.0877247553523217
+ },
+ "upper_bound": {
+  "point": 0.478091714999346,
+  "metric": "information_ratio",
+  "basis": "excess",
+  "holdout": 0.6285919055558904,
+  "label": "same-close fill, cannot be traded"
+ },
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "improve",
+  "reason": "Real momentum exposure, but only five names, very high volatility, and gains that come from a handful of stocks."
+ },
+ "correction": "The 21 Dec figure (0.50) used settings chosen on the years it was judged on. Settings are now re-chosen each year from earlier years only. Wrong or missing price series fixed.",
+ "supersedes": {
+  "run": "local-2026-12-21-lag1",
+  "metric": "information_ratio",
+  "point": 0.4956995274000129,
+  "lo": -0.007431452715350662,
+  "hi": 0.9799571423383105,
+  "double_cost": 0.4667708469280517,
+  "deflated_sharpe": 0.3848407146169449,
+  "verdict": "no_edge",
+  "sharpe_basis": "total",
+  "holdout": 0.5638981783792718
+ },
+ "caveats": [
+  "If the whole design (which signal, how many positions, which filter) is also redone each year from earlier years only, the information ratio is 0.17 instead of 0.42.",
+  "Only a handful of shares are held, so a few names decide much of the result and the swings are large.",
+  "Delisted shares are missing from the price data, which makes the past look better than it was.",
+  "The result depends on which day of the month the book trades; only the month end is used here.",
+  "The years from 2022 had already been looked at twice before this run.",
+  "With the old price files the same test gave 0.27. The corrections changed the setting picked for 2010, and that year alone moves the result a lot."
+ ]
+}

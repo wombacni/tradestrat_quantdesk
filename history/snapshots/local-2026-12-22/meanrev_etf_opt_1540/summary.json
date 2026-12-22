@@ -1,0 +1,77 @@
+{
+ "id": "meanrev_etf_opt_1540",
+ "name": "Index ETF reversal, decided at 15:40 (SPY and QQQ)",
+ "family": "mean_reversion",
+ "stage": "research",
+ "verdict": "inconclusive",
+ "verdict_text": "The 95% range is above zero, but the deflated Sharpe is below 0.95, and its return beyond the market is not significant (t below 2).",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "universe": "SPY and QQQ only, a quarter of the money each, otherwise cash. The paper account also trades IWM and DIA and reads prices from the IEX exchange only; neither could be tested.",
+ "point": 0.804948530551105,
+ "lo": 0.24559579358976052,
+ "hi": 1.3828302542296493,
+ "double_cost": 0.7103549234392663,
+ "deflated_sharpe": 0.311725601981653,
+ "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+ "deflated_sharpe_trial_spread": 0.7115960931790446,
+ "deflated_sharpe_null_variance": 0.311725601981653,
+ "n_trials": 72,
+ "period": [
+  "2016-01-04",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), 1-minute bars of all US exchanges for SPY and QQQ from 2016, T-bill rate FRED DTB3",
+ "lag": 0,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.804948530551105,
+ "total_sharpe": 1.0134502606282865,
+ "alpha_ann": 0.014261874450720797,
+ "alpha_t": 0.880101268105659,
+ "beta": 0.13647101560008565,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "The settings are those chosen on earlier years with daily closing data, but the 15:40 form was first tested after all these years had been seen. Tested on SPY and QQQ only; the paper rule also covers IWM and DIA, uses the IEX feed and decides at 15:38.",
+ "execution": "At 15:40 New York time it reads each fund's price, high and low of the day so far and trades at that day's official close (20 minutes before the close on short days).",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.7681396916331766,
+  "lo": 0.2244390739636336,
+  "hi": 1.2971060744941028,
+  "read_count": 3,
+  "double_cost": 0.6643318767611074,
+  "excess_sharpe": 0.7681396916331766,
+  "total_sharpe": 1.463547694441061,
+  "alpha_ann": 0.030864034868237376,
+  "alpha_t": 1.798646126848032
+ },
+ "upper_bound": {
+  "point": 1.1716534278575021,
+  "metric": "sharpe",
+  "basis": "excess",
+  "label": "same-close fill, cannot be traded",
+  "holdout": 0.827209349929071
+ },
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "improve",
+  "reason": "The only rule with a visible effect that can be traded, but ten days supply all of its return beyond the market and it was tested on SPY and QQQ only."
+ },
+ "correction": "The 15:40 form that the paper account trades now has its own record; spare cash earns T-bills and Sharpe is measured above T-bills.",
+ "supersedes": null,
+ "caveats": [
+  "Tested on SPY and QQQ only; the paper account also trades IWM and DIA, which could not be tested.",
+  "The paper account reads the IEX exchange feed, whose high and low of the day can differ from the whole market; that could not be tested. Live it decides at 15:38.",
+  "Its 10 best days out of 2,752 supply 100% of its return beyond the market.",
+  "Costs are 2 basis points a side."
+ ],
+ "parent": "meanrev_etf_opt"
+}

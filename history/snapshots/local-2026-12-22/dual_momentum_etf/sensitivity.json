@@ -1,0 +1,372 @@
+{
+ "metric": "information_ratio",
+ "period": [
+  "2005-01-03",
+  "2021-12-31"
+ ],
+ "axes": {
+  "signal": [
+   "mom_6",
+   "voladj_12"
+  ],
+  "top_n": [
+   1,
+   2,
+   3
+  ],
+  "abs_lookback": [
+   126,
+   252
+  ],
+  "overlay": [
+   "none",
+   "trend_200"
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 1,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "is": -0.10234892802970766,
+   "oos": -0.14326524421039152,
+   "cagr": 0.0965761222067738,
+   "max_dd": -0.33717265401236196,
+   "trades": null,
+   "turnover_per_year": 5.357943925233645
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 1,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "is": -0.28417833252423774,
+   "oos": -0.28668629410971813,
+   "cagr": 0.06711581050144777,
+   "max_dd": -0.20839652530965935,
+   "trades": null,
+   "turnover_per_year": 10.185981308411215
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 1,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "is": -0.1797466744304124,
+   "oos": -0.26330629882177664,
+   "cagr": 0.0851553733692787,
+   "max_dd": -0.33717265401236163,
+   "trades": null,
+   "turnover_per_year": 4.651401869158878
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 1,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "is": -0.2864479663400147,
+   "oos": -0.3048497740396374,
+   "cagr": 0.06706132232668827,
+   "max_dd": -0.2209635636589239,
+   "trades": null,
+   "turnover_per_year": 9.950467289719626
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 2,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "is": -0.20824586671607262,
+   "oos": -0.25914556823775753,
+   "cagr": 0.0824065889158645,
+   "max_dd": -0.33463742691675225,
+   "trades": null,
+   "turnover_per_year": 3.6559774467684423
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 2,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "is": -0.32640794734189027,
+   "oos": -0.34125983815299377,
+   "cagr": 0.0614761109470463,
+   "max_dd": -0.17658099964870289,
+   "trades": null,
+   "turnover_per_year": 8.84077625590123
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 2,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "is": -0.24320211007647918,
+   "oos": -0.33118426889780384,
+   "cagr": 0.07862216393581822,
+   "max_dd": -0.23706067263948516,
+   "trades": null,
+   "turnover_per_year": 2.258460558901467
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 2,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "is": -0.34731786943810256,
+   "oos": -0.36888479595300566,
+   "cagr": 0.05824662787556023,
+   "max_dd": -0.2397601852825677,
+   "trades": null,
+   "turnover_per_year": 7.732162651208189
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 3,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "is": -0.3758265911002925,
+   "oos": -0.4172948681760901,
+   "cagr": 0.05968380176353838,
+   "max_dd": -0.23002367457827855,
+   "trades": null,
+   "turnover_per_year": 2.453615755414959
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 3,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "is": -0.4302346208205272,
+   "oos": -0.4488169631524817,
+   "cagr": 0.04578210357097401,
+   "max_dd": -0.12000244314940467,
+   "trades": null,
+   "turnover_per_year": 5.899714710994323
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 3,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "is": -0.39948108964742757,
+   "oos": -0.4623440730137911,
+   "cagr": 0.05711498190402797,
+   "max_dd": -0.16221480103415664,
+   "trades": null,
+   "turnover_per_year": 1.5244393418388813
+  },
+  {
+   "params": {
+    "signal": "mom_6",
+    "top_n": 3,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "is": -0.4422614623602088,
+   "oos": -0.46433094231418137,
+   "cagr": 0.04357990583134708,
+   "max_dd": -0.16556917618972378,
+   "trades": null,
+   "turnover_per_year": 5.158080107233479
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 1,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "is": -0.08139182473871341,
+   "oos": -0.16771930578175914,
+   "cagr": 0.10062810659041199,
+   "max_dd": -0.33717265401236196,
+   "trades": null,
+   "turnover_per_year": 4.7691588785046735
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 1,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "is": -0.24069091868719192,
+   "oos": -0.28009941820506196,
+   "cagr": 0.07536138206513221,
+   "max_dd": -0.2046830589877181,
+   "trades": null,
+   "turnover_per_year": 9.479439252336448
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 1,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "is": -0.05337083539812221,
+   "oos": -0.180352085673616,
+   "cagr": 0.10432031995887114,
+   "max_dd": -0.33717265401236185,
+   "trades": null,
+   "turnover_per_year": 3.0028037383177573
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 1,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "is": -0.20995961817415187,
+   "oos": -0.2677423896718285,
+   "cagr": 0.08097336698383417,
+   "max_dd": -0.21779488494230403,
+   "trades": null,
+   "turnover_per_year": 8.4196261682243
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 2,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "is": -0.20824586671607262,
+   "oos": -0.25914556823775753,
+   "cagr": 0.0824065889158645,
+   "max_dd": -0.33463742691675225,
+   "trades": null,
+   "turnover_per_year": 3.6559774467684423
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 2,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "is": -0.32640794734189027,
+   "oos": -0.34125983815299377,
+   "cagr": 0.0614761109470463,
+   "max_dd": -0.17658099964870289,
+   "trades": null,
+   "turnover_per_year": 8.84077625590123
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 2,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "is": -0.24320211007647918,
+   "oos": -0.33118426889780384,
+   "cagr": 0.07862216393581822,
+   "max_dd": -0.23706067263948516,
+   "trades": null,
+   "turnover_per_year": 2.258460558901467
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 2,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "is": -0.34731786943810256,
+   "oos": -0.36888479595300566,
+   "cagr": 0.05824662787556023,
+   "max_dd": -0.2397601852825677,
+   "trades": null,
+   "turnover_per_year": 7.732162651208189
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 3,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "is": -0.3758265911002925,
+   "oos": -0.4172948681760901,
+   "cagr": 0.05968380176353838,
+   "max_dd": -0.23002367457827855,
+   "trades": null,
+   "turnover_per_year": 2.453615755414959
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 3,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "is": -0.4302346208205272,
+   "oos": -0.4488169631524817,
+   "cagr": 0.04578210357097401,
+   "max_dd": -0.12000244314940467,
+   "trades": null,
+   "turnover_per_year": 5.899714710994323
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 3,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "is": -0.39948108964742757,
+   "oos": -0.4623440730137911,
+   "cagr": 0.05711498190402797,
+   "max_dd": -0.16221480103415664,
+   "trades": null,
+   "turnover_per_year": 1.5244393418388813
+  },
+  {
+   "params": {
+    "signal": "voladj_12",
+    "top_n": 3,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "is": -0.4422614623602088,
+   "oos": -0.46433094231418137,
+   "cagr": 0.04357990583134708,
+   "max_dd": -0.16556917618972378,
+   "trades": null,
+   "turnover_per_year": 5.158080107233479
+  }
+ ],
+ "chosen": {
+  "signal": "voladj_12",
+  "top_n": 1,
+  "abs_lookback": 126,
+  "overlay": "none"
+ },
+ "n_trials_total": 37,
+ "note": "Trade one day after the signal. is = information ratio over the whole development period, oos = over the walk-forward test years (each setting's own path). chosen = the 14 Dec frozen settings, which run from 2022."
+}

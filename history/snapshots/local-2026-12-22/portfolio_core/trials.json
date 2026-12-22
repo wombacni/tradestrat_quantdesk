@@ -1,0 +1,69 @@
+{
+ "metric": "sharpe",
+ "basis": "headline metric on the headline window, same lag and conventions as the headline",
+ "window": [
+  "2010-09-01",
+  "2021-12-31"
+ ],
+ "n_trials_counted": 554,
+ "trials": [
+  {
+   "params": {
+    "scheme": "P1",
+    "weights": "equal",
+    "parts": "all"
+   },
+   "sharpe": 1.0524476758419936
+  },
+  {
+   "params": {
+    "scheme": "P2",
+    "weights": "inverse_vol",
+    "parts": "all"
+   },
+   "sharpe": 1.1512109379019377
+  },
+  {
+   "params": {
+    "scheme": "P3",
+    "weights": "inverse_vol",
+    "parts": [
+     "mom_ndx",
+     "mom_sp",
+     "etf_rev"
+    ]
+   },
+   "sharpe": 0.9921909718943486
+  },
+  {
+   "params": {
+    "part": "mom_rot_ndx100"
+   },
+   "sharpe": 1.0284839758623074
+  },
+  {
+   "params": {
+    "part": "mom_rot_sp500"
+   },
+   "sharpe": 0.7828357533616386
+  },
+  {
+   "params": {
+    "part": "meanrev_etf_opt"
+   },
+   "sharpe": 0.785117943782992
+  },
+  {
+   "params": {
+    "part": "orb_dax_futures"
+   },
+   "sharpe": 0.26513571546593356
+  },
+  {
+   "params": {
+    "part": "pairs_coint"
+   },
+   "sharpe": 0.32878803562268594
+  }
+ ]
+}

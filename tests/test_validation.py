@@ -254,3 +254,12 @@ def test_validate_from_callable_and_config_defaults():
     assert out["chosen_by"].startswith("plateau") and out["settings"]["bootstrap_resamples"] == 200
     cfg = validation.load_settings()
     assert set(validation.DEFAULTS) <= set(cfg) and cfg["selection"] == "plateau"
+
+
+def test_deflated_sharpe_refuses_a_trial_count_without_a_spread():
+    """Counting trials without their Sharpes or a variance would deflate nothing."""
+    r = pd.Series(np.random.default_rng(5).normal(0.0005, 0.01, 1000))
+    assert deflated_sharpe(r, n_trials=100) is None
+    assert deflated_sharpe(r, [0.7, 0.7, 0.7]) is None
+    assert deflated_sharpe(r, n_trials=1) == pytest.approx(probabilistic_sharpe(r))
+    assert deflated_sharpe(r, n_trials=100, trial_sharpe_var=0.25) < probabilistic_sharpe(r)

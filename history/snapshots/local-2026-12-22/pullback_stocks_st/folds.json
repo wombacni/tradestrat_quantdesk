@@ -1,0 +1,416 @@
+[
+ {
+  "train": [
+   "2001-01-02",
+   "2003-12-23"
+  ],
+  "test": [
+   "2004-01-02",
+   "2004-12-31"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": 0.12788373371400552,
+  "test_metric": 0.5315420145996561,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2004-12-23"
+  ],
+  "test": [
+   "2005-01-03",
+   "2005-12-30"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": 0.20074778819868683,
+  "test_metric": -0.022729937662606742,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2005-12-22"
+  ],
+  "test": [
+   "2006-01-03",
+   "2006-12-29"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": 0.16914787931864853,
+  "test_metric": 0.9128213869074693,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2006-12-21"
+  ],
+  "test": [
+   "2007-01-03",
+   "2007-12-31"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": 0.24403866292667903,
+  "test_metric": 0.06664310814273174,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2007-12-21"
+  ],
+  "test": [
+   "2008-01-02",
+   "2008-12-31"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 2.0,
+   "top_pct": 0.3
+  },
+  "train_metric": 0.19053516665988046,
+  "test_metric": -0.5845715094743539,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2008-12-23"
+  ],
+  "test": [
+   "2009-01-02",
+   "2009-12-31"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": 0.11507635724157121,
+  "test_metric": -1.0232219010161643,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2009-12-23"
+  ],
+  "test": [
+   "2010-01-04",
+   "2010-12-31"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": 0.010211015433103666,
+  "test_metric": -0.5830741974327753,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2010-12-23"
+  ],
+  "test": [
+   "2011-01-03",
+   "2011-12-30"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": -0.031642177716081986,
+  "test_metric": 0.1285503998639118,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2011-12-22"
+  ],
+  "test": [
+   "2012-01-03",
+   "2012-12-31"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": -0.024613381645494724,
+  "test_metric": 0.38090080524099335,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2012-12-21"
+  ],
+  "test": [
+   "2013-01-02",
+   "2013-12-31"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": 0.008336123086385865,
+  "test_metric": -0.438814193160887,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2013-12-23"
+  ],
+  "test": [
+   "2014-01-02",
+   "2014-12-31"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": -0.0180262052945888,
+  "test_metric": 0.4410328024998453,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2014-12-23"
+  ],
+  "test": [
+   "2015-01-02",
+   "2015-12-31"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": 0.013623885147080744,
+  "test_metric": -0.13694913934787492,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2015-12-23"
+  ],
+  "test": [
+   "2016-01-04",
+   "2016-12-30"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": -0.007140240975490049,
+  "test_metric": -0.4539204467588403,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2016-12-22"
+  ],
+  "test": [
+   "2017-01-03",
+   "2017-12-29"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": -0.03900343679137179,
+  "test_metric": 0.04461816082756807,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2017-12-21"
+  ],
+  "test": [
+   "2018-01-02",
+   "2018-12-31"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": -0.034433789779706396,
+  "test_metric": 0.8081280617162674,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2018-12-21"
+  ],
+  "test": [
+   "2019-01-02",
+   "2019-12-31"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": 0.029787892294943663,
+  "test_metric": 0.1047631897042171,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2019-12-23"
+  ],
+  "test": [
+   "2020-01-02",
+   "2020-12-31"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": 0.03643724887717911,
+  "test_metric": -1.0963462297071318,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2020-12-23"
+  ],
+  "test": [
+   "2021-01-04",
+   "2021-12-31"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": -0.06304548222909476,
+  "test_metric": -0.8221514929139503,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2021-12-23"
+  ],
+  "test": [
+   "2022-01-03",
+   "2022-12-30"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": -0.10142781152510015,
+  "test_metric": 1.5836454844538346,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2022-12-22"
+  ],
+  "test": [
+   "2023-01-03",
+   "2023-12-29"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": 0.05881924652478002,
+  "test_metric": -1.978177122471613,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2023-12-21"
+  ],
+  "test": [
+   "2024-01-02",
+   "2024-12-31"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": -0.04909003718957547,
+  "test_metric": -1.1161457983372107,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2024-12-23"
+  ],
+  "test": [
+   "2025-01-02",
+   "2025-12-31"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": -0.09539885942730396,
+  "test_metric": -1.19455547886845,
+  "metric": "information_ratio"
+ },
+ {
+  "train": [
+   "2001-01-02",
+   "2025-12-23"
+  ],
+  "test": [
+   "2026-01-02",
+   "2026-12-11"
+  ],
+  "params": {
+   "fail_days": 8,
+   "depth_min": 3.0,
+   "top_pct": 0.3
+  },
+  "train_metric": -0.15777443893602577,
+  "test_metric": -1.3132795988338426,
+  "metric": "information_ratio"
+ }
+]

@@ -1,0 +1,364 @@
+{
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "data_source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/breakout.py qm_parabolic_short",
+ "universe": "US common stocks in the local store, filtered point-in-time by price, dollar volume and average daily range",
+ "execution": "The signal is the first down day after the rise; the stock is sold short at the close of the next trading day, stop at the signal day's high.",
+ "lag": 1,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost. The cost columns are left out: the costs hold a commission per share, so next to the trade list they would give away share prices.",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2004-01-02",
+   "end": "2023-12-29",
+   "n_days": 5033,
+   "point": -0.06384911171102646,
+   "lo": -0.5004184669287525,
+   "hi": 0.32963785271736235,
+   "double_cost": -0.258228547033704,
+   "excess_sharpe": -0.06384911171102646,
+   "excess_lo": -0.5004184669287525,
+   "excess_hi": 0.32963785271736235,
+   "total_sharpe": 0.35464894356962173,
+   "information_ratio": -0.4981061906863234,
+   "cagr": 0.011618102327265234,
+   "vol_ann": 0.03421906572297526,
+   "max_drawdown": -0.12713110648161963,
+   "avg_exposure": 0.009375322628829213,
+   "cost_per_year": 0.006826556312589923,
+   "interest_per_year": 0.014318317107093186,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.5034328399618605,
+   "benchmark_cagr": 0.09620604896851437,
+   "alpha_ann": -0.0004486442249190831,
+   "alpha_t": -0.06380138829097264,
+   "beta": -0.01813674615393781,
+   "r2": 0.01015197202027407
+  },
+  "holdout": {
+   "start": "2024-01-02",
+   "end": "2026-12-11",
+   "n_days": 740,
+   "point": -0.8209516908125661,
+   "lo": -1.998923125910756,
+   "hi": 0.34124816048173406,
+   "double_cost": -1.2806402373143195,
+   "excess_sharpe": -0.8209516908125661,
+   "excess_lo": -1.998923125910756,
+   "excess_hi": 0.34124816048173406,
+   "total_sharpe": 0.035989919781883366,
+   "information_ratio": -0.9147711736791283,
+   "cagr": 0.0005407110972153184,
+   "vol_ann": 0.05073798121428275,
+   "max_drawdown": -0.10376264986787342,
+   "avg_exposure": 0.027096666208141156,
+   "cost_per_year": 0.02538522952822741,
+   "interest_per_year": 0.04346214864864865,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.7123613776036439,
+   "benchmark_cagr": 0.15645264331199016,
+   "alpha_ann": -0.04009801776636316,
+   "alpha_t": -1.299465543150693,
+   "beta": -0.013389525617720017,
+   "r2": 0.0018123812856641885
+  }
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": "PHVS",
+  "share_of_days": 0.002425082279577343,
+  "longest_run_days": 12,
+  "publish_daily": false,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row",
+  "reason": "Commissions are charged per share, so on days with a single new position the daily return would give away the share price. The data licence does not allow that: only finished statistics are shown, no curve and no monthly table."
+ },
+ "known_biases": [
+  "Survivorship, at its worst here: the store has no delisted stocks (of the tickers alive in any year, essentially none stop trading later). Small, volatile momentum stocks that collapsed and were delisted are missing from the long side's losers, so a positive long result is not trustworthy evidence on this data; a negative or zero result is informative.",
+  "Parabolic short: stocks that collapsed and were delisted (profitable shorts) and stocks bought out at a premium (losing shorts) are both missing; the direction of the bias is unknown. Borrow availability is not modelled: hard-to-borrow names may not have been shortable at all.",
+  "Daily bars only: the opening-range-high entry and the low-of-day stop are approximated (buy-stop above the prior high, prior day's low as the entry-day stop, a bar touching both counts as stopped). Intraday order of high and low is unknown.",
+  "Yahoo adjusted OHLC. Dollar volume (filters, spread model) uses the close without dividend adjustment x split-adjusted volume; a source without a raw close falls back to adjusted close x volume, which later dividends shrink. Bad prints and missed split adjustments in small caps are only partly caught by the guards.",
+  "Spread and slippage are a stated model, not measured quotes; no market impact beyond it, no partial fills; orders of one day are filled in priority order, not time order.",
+  "Whether shares could be borrowed, and at what fee, is unknown; 30% a year is assumed.",
+  "The data holds almost no delisted stocks; which way that moves a short book is unknown."
+ ],
+ "compare": {
+  "steps": [
+   {
+    "step": "old published",
+    "sharpe": 0.44009091206391115,
+    "double_cost": 0.29955535396890803,
+    "holdout": null
+   },
+   {
+    "step": "reproduced with old data",
+    "sharpe": 0.44009091206391115,
+    "double_cost": 0.2995553349429586,
+    "holdout": -0.16476324203604314
+   },
+   {
+    "step": "old convention, filled one day later",
+    "sharpe": 0.12363522847877605,
+    "double_cost": -0.03174032227955212,
+    "holdout": -1.030680619981434
+   },
+   {
+    "step": "corrected data",
+    "sharpe": 0.12363522847877605,
+    "double_cost": -0.03174032227955212,
+    "holdout": -1.030680619981434
+   },
+   {
+    "step": "liquidity filter without later dividends",
+    "sharpe": -0.06384911171102646,
+    "double_cost": -0.258228547033704,
+    "holdout": -0.8209516908125661
+   },
+   {
+    "step": "cash earns T-bills, Sharpe above T-bills (final)",
+    "sharpe": -0.06384911171102646,
+    "double_cost": -0.258228547033704,
+    "holdout": -0.8209516908125661
+   }
+  ],
+  "periods": {
+   "2010-2023": {
+    "start": "2010-01-04",
+    "end": "2023-12-29",
+    "n_days": 3522,
+    "point": -0.008807974367425657,
+    "lo": -0.5027424060186441,
+    "hi": 0.44019403862436995,
+    "double_cost": -0.22283599725228032,
+    "excess_sharpe": -0.008807974367425657,
+    "excess_lo": -0.5027424060186441,
+    "excess_hi": 0.44019403862436995,
+    "total_sharpe": 0.24126183632178042,
+    "information_ratio": -0.7107951670965079,
+    "cagr": 0.008484163101897035,
+    "vol_ann": 0.0379974205708424,
+    "max_drawdown": -0.12713110648162007,
+    "avg_exposure": 0.011756431085810124,
+    "cost_per_year": 0.008244882554167686,
+    "interest_per_year": 0.009501814310051105,
+    "benchmark": "SPY",
+    "benchmark_excess_sharpe": 0.7396383140858442,
+    "benchmark_cagr": 0.13042432546348537,
+    "alpha_ann": 0.002258556804859155,
+    "alpha_t": 0.24117316226252844,
+    "beta": -0.020227409722367716,
+    "r2": 0.008522653834123761
+   },
+   "2019-2023": {
+    "start": "2019-01-02",
+    "end": "2023-12-29",
+    "n_days": 1258,
+    "point": -0.08750435376562377,
+    "lo": -0.9681267937179036,
+    "hi": 0.6315737878598002,
+    "double_cost": -0.41522544302056064,
+    "excess_sharpe": -0.08750435376562377,
+    "excess_lo": -0.9681267937179036,
+    "excess_hi": 0.6315737878598002,
+    "total_sharpe": 0.22428509475792005,
+    "information_ratio": -0.678613549357298,
+    "cagr": 0.012047635450799676,
+    "vol_ann": 0.06189916349511047,
+    "max_drawdown": -0.12713110648161907,
+    "avg_exposure": 0.02947444564163898,
+    "cost_per_year": 0.020628664928502616,
+    "interest_per_year": 0.01929651828298887,
+    "benchmark": "SPY",
+    "benchmark_excess_sharpe": 0.7051455491021034,
+    "benchmark_cagr": 0.15619188273015405,
+    "alpha_ann": 9.070879088504247e-06,
+    "alpha_t": 0.00035843215017122886,
+    "beta": -0.036637946129399884,
+    "r2": 0.01545097854459454
+   }
+  },
+  "trades": {
+   "2004-2023": {
+    "trades": 248,
+    "expectancy_r": -0.07479171131196763,
+    "expectancy_r_gross": 0.04608717366617413,
+    "win_rate": 0.4435483870967742
+   },
+   "2024 on": {
+    "trades": 145,
+    "expectancy_r": -0.1839353951850328,
+    "expectancy_r_gross": -0.07898432654850505,
+    "win_rate": 0.41379310344827586
+   }
+  },
+  "settings_chosen_on_all_years_to_2023_old": {
+   "params": {
+    "ps_move_small": 3.0,
+    "ps_up_days": 3,
+    "ps_move_large": 0.5
+   },
+   "excess": -0.15040301680019638,
+   "excess_double_cost": -0.41661847220700376,
+   "total": 0.17784123252761616,
+   "excess_holdout": -1.0603241928306686,
+   "positions_only": -0.15040301680019638,
+   "2004-2023": {
+    "trades": 447,
+    "expectancy_r": -0.09493765611226526,
+    "expectancy_r_gross": 0.025461185052036983,
+    "win_rate": 0.44966442953020136
+   },
+   "2024 on": {
+    "trades": 338,
+    "expectancy_r": -0.20841550483153418,
+    "expectancy_r_gross": -0.07762320907652163,
+    "win_rate": 0.39644970414201186
+   }
+  },
+  "same_close_same_data": {
+   "excess": 0.3753853912042561,
+   "excess_double_cost": 0.2306793841184886,
+   "total": 0.6911025794239036,
+   "excess_holdout": -0.16472854924548333,
+   "positions_only": 0.3753853912042561
+  },
+  "choice_on_plain_position_return": {
+   "excess": -0.06384911171102646,
+   "excess_double_cost": -0.258228547033704,
+   "total": 0.35464894356962173,
+   "excess_holdout": -0.8209516908125661,
+   "positions_only": -0.06384911171102646,
+   "params_by_fold": [
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 1.0
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 1.0
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 1.0
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 1.0
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 1.0
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 0.5
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 0.5
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 0.5
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 0.5
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 0.5
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 3,
+     "ps_move_large": 1.0
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 0.5
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 0.5
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 0.5
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 0.5
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 0.5
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 0.5
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 0.5
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 3,
+     "ps_move_large": 1.0
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 3,
+     "ps_move_large": 1.0
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 3,
+     "ps_move_large": 1.0
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 4,
+     "ps_move_large": 1.0
+    },
+    {
+     "ps_move_small": 2.0,
+     "ps_up_days": 3,
+     "ps_move_large": 1.0
+    }
+   ]
+  },
+  "design_variants_not_rerunnable": [],
+  "simulator_stats_all_years": {
+   "orders": 1827,
+   "filled": 823,
+   "skipped_wide": 0,
+   "cancelled_gap": 652,
+   "no_capacity": 48,
+   "stopped_entry_day": 0,
+   "beyond_stop": 304
+  }
+ },
+ "trades_scope": "trades of the reported path: entries in each test year with that year's settings",
+ "trials_note": "0 of the old design variants belong to a removed definition of the pause and cannot be run again; the old count of 29 is kept."
+}

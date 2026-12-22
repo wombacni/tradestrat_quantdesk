@@ -1,0 +1,90 @@
+{
+ "id": "sector_rel_reversal_event",
+ "name": "Buy stocks that fall far behind their sector, hedged (S&P 500)",
+ "family": "sector_relative",
+ "stage": "retired",
+ "verdict": "loses",
+ "verdict_text": "It earned less than T-bills after costs.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "universe": "S&P 500 members at each date, each compared with the other stocks of its sector",
+ "point": -0.3100270981595208,
+ "lo": -0.8476051234581811,
+ "hi": 0.21293298338803782,
+ "double_cost": -0.587665105168622,
+ "deflated_sharpe": 0.001333775088183131,
+ "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+ "deflated_sharpe_trial_spread": 0.024130425247963157,
+ "deflated_sharpe_null_variance": 0.001333775088183131,
+ "n_trials": 30,
+ "period": [
+  "2013-01-04",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), point-in-time S&P 500 membership, iShares sector labels, T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": -0.3100270981595208,
+ "total_sharpe": 0.7120777582155238,
+ "alpha_ann": -0.0017962077359047358,
+ "alpha_t": -0.9422451046354768,
+ "beta": -0.0011208912606563291,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "Settings were re-chosen every year from earlier years only. The rules and short lists of settings were written by someone who knew the market history, and the years since 2022 have been read before.",
+ "execution": "Signals use prices up to one day's close; the orders are filled at the close of the next trading day.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": -0.12622147918604307,
+  "lo": -0.7528745057653162,
+  "hi": 0.6022491317434124,
+  "read_count": 2,
+  "double_cost": -0.3256155672616797,
+  "excess_sharpe": -0.12622147918604307,
+  "total_sharpe": 3.2047094230456987,
+  "alpha_ann": -0.0014558834041467792,
+  "alpha_t": -0.3123824193776095
+ },
+ "upper_bound": {
+  "point": -0.5947104045328281,
+  "metric": "sharpe",
+  "basis": "excess",
+  "holdout": 0.07610460524176205,
+  "label": "same-close fill, cannot be traded"
+ },
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "retire",
+  "reason": "No edge even before costs."
+ },
+ "correction": "Position sizes and trading costs now follow the book's value; data errors and a size filter that saw later dividends are fixed; cash earns T-bills and Sharpe is above them.",
+ "supersedes": {
+  "run": "local-2026-12-21",
+  "metric": "sharpe",
+  "point": -0.27374602052833563,
+  "lo": -0.8234007177486034,
+  "hi": 0.26296885825871846,
+  "double_cost": -0.5611382644486538,
+  "deflated_sharpe": 0.030834761774313813,
+  "verdict": "loses",
+  "sharpe_basis": "total",
+  "holdout": 0.05917715510108232
+ },
+ "caveats": [
+  "Stocks that later left the market are largely missing (prices for 374 of 496 index members in 2013, 465 of 505 in 2021), which flatters results.",
+  "Sector labels are today's, not those of the time; at most 1% of members with prices have none and are left out.",
+  "On the same test days SPY had Sharpe 0.96.",
+  "There is no earnings calendar; large overnight price jumps are screened out instead.",
+  "Money from short sales earns no interest here; if it earned the T-bill rate the Sharpe would be -0.27 (since 2022: 0.01).",
+  "Short positions assume that any stock or fund can be borrowed at 0.5% a year.",
+  "Each position is 1% of the book, so most of the money sits in cash."
+ ]
+}

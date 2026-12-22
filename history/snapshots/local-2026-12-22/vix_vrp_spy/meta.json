@@ -1,0 +1,208 @@
+{
+ "source": "Local store: Yahoo daily bars (SPY, ^VIX, ^VIX3M, adjusted, corrected), T-bill rate FRED DTB3",
+ "data_source": "Local store: Yahoo daily bars (SPY, ^VIX, ^VIX3M, adjusted, corrected), T-bill rate FRED DTB3",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/vix.py",
+ "universe": "In the S&P 500 in months when option prices stand well above recent swings, otherwise in cash. SPY and cash only, long only, no borrowing",
+ "execution": "Uses S&P 500 and VIX values up to the previous day's close and trades SPY at the close of the decision day, one day after the signal.",
+ "lag": 1,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost; ret_2x and ret_gross are the same path at double and at zero cost",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2006-01-03",
+   "end": "2021-12-31",
+   "n_days": 4028,
+   "point": 0.3935636421533598,
+   "lo": 0.015894426260428505,
+   "hi": 0.9046851160732649,
+   "double_cost": 0.377861455614312,
+   "excess_sharpe": 0.3935636421533598,
+   "excess_lo": 0.015894426260428505,
+   "excess_hi": 0.9046851160732649,
+   "total_sharpe": 0.4573983833075967,
+   "information_ratio": -0.4398788742919812,
+   "cagr": 0.06395153070778448,
+   "vol_ann": 0.16546594485324534,
+   "max_drawdown": -0.43960965610708747,
+   "avg_exposure": 0.6643495531281033,
+   "cost_per_year": 0.0025900695134061574,
+   "interest_per_year": 0.006080511420059583,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.5699276690481195,
+   "benchmark_cagr": 0.10901058762442517,
+   "alpha_ann": -0.013954211319234147,
+   "alpha_t": -0.6678533654259111,
+   "beta": 0.7035841093664393,
+   "r2": 0.7030851390762611
+  },
+  "holdout": {
+   "start": "2022-01-03",
+   "end": "2026-12-11",
+   "n_days": 1241,
+   "point": 0.3885781411136741,
+   "lo": -0.2782542414458042,
+   "hi": 1.1260958600617663,
+   "double_cost": 0.36234871338425334,
+   "excess_sharpe": 0.3885781411136741,
+   "excess_lo": -0.2782542414458042,
+   "excess_hi": 1.1260958600617663,
+   "total_sharpe": 0.6692422937983032,
+   "information_ratio": -0.12028341281374175,
+   "cagr": 0.08994422016968207,
+   "vol_ann": 0.14418288866929244,
+   "max_drawdown": -0.18755234161457868,
+   "avg_exposure": 0.6269137792103142,
+   "cost_per_year": 0.0037769540692989523,
+   "interest_per_year": 0.015321482675261885,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.38760270764739546,
+   "benchmark_cagr": 0.09763302213204139,
+   "alpha_ann": 0.010165918095048805,
+   "alpha_t": 0.2785597002070951,
+   "beta": 0.6732870515380656,
+   "r2": 0.6732696293623859
+  }
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": "SPY",
+  "share_of_days": 0.6555323590814196,
+  "longest_run_days": 402,
+  "publish_daily": false,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row"
+ },
+ "known_biases": [
+  "The deflated Sharpe only tests against zero, not against the market; simply holding SPY scores 0.93 in the same test.",
+  "Against simply holding SPY: Sharpe 0.39 against 0.57 in the test years and 0.39 against 0.39 since 2022.",
+  "On average 66% of the money is in the S&P 500, so most of its return is the market's own.",
+  "One yearly choice weighs a lot: with the old T-bill fund as cash the test-year Sharpe is 0.48, because the choice for 2009 was then different.",
+  "Few separate crises lie in the data."
+ ],
+ "compare": {
+  "steps": [
+   {
+    "step": "old published",
+    "dev": 0.5471900667978742,
+    "holdout": 0.662651048455808,
+    "basis": "total return, rest in BIL/SHY, stored prices"
+   },
+   {
+    "step": "current data corrections",
+    "dev": 0.5471900667978742,
+    "holdout": 0.662651048455808,
+    "basis": "total return, BIL/SHY"
+   },
+   {
+    "step": "rest is idle cash at the T-bill rate, old yearly choices",
+    "dev": 0.5522782509927168,
+    "holdout": 0.6692422937983032,
+    "basis": "total return"
+   },
+   {
+    "step": "yearly choices redone on that series",
+    "dev": 0.4573983833075967,
+    "holdout": 0.6692422937983032,
+    "basis": "total return"
+   },
+   {
+    "step": "Sharpe above the T-bill (final)",
+    "dev": 0.3935636421533598,
+    "holdout": 0.3885781411136741,
+    "basis": "excess return"
+   }
+  ],
+  "old_figures_reproduced": {
+   "dev": {
+    "published": 0.5471900667978742,
+    "reproduced": 0.5471900667978742
+   },
+   "holdout": {
+    "published": 0.662651048455808,
+    "reproduced": 0.662651048455808
+   }
+  },
+  "bil_fund_version": {
+   "note": "same rule with the rest in the T-bill fund (BIL, SHY before), choices made on that series",
+   "dev": {
+    "total": 0.5471900667978742,
+    "excess": 0.4812162075881731
+   },
+   "holdout": {
+    "total": 0.662651048455808,
+    "excess": 0.38196954883553463
+   }
+  },
+  "idle_cash_version": {
+   "dev": {
+    "total": 0.4573983833075967,
+    "excess": 0.3935636421533598
+   },
+   "holdout": {
+    "total": 0.6692422937983032,
+    "excess": 0.3885781411136741
+   }
+  },
+  "fold_choices_changed": [
+   {
+    "year": 2009,
+    "old": {
+     "RW": 63,
+     "c": 0.33
+    },
+    "new": {
+     "RW": 21,
+     "c": 0.33
+    }
+   }
+  ],
+  "frozen_choice_used_from_2022": {
+   "RW": 21,
+   "c": 0.33
+  },
+  "choice_on_all_development_years_now": {
+   "RW": 21,
+   "c": 0.33
+  },
+  "same_close": {
+   "dev": {
+    "total": 0.5014122830546889,
+    "excess": 0.43752467193809574
+   },
+   "holdout": {
+    "total": 0.6861756288801875,
+    "excess": 0.4054447367458735
+   }
+  },
+  "against_spy": {
+   "dev": {
+    "sharpe": 0.3935636421533598,
+    "spy_sharpe": 0.5699276690481195,
+    "diff": -0.17636402689475972,
+    "diff_lo": -0.41624990630146735,
+    "diff_hi": 0.06774256745451125,
+    "max_drawdown": -0.43960965610708747,
+    "spy_max_drawdown": -0.5518943347045908,
+    "avg_exposure": 0.6643495531281033,
+    "days_in_market": 0.6643495531281033
+   },
+   "holdout": {
+    "sharpe": 0.3885781411136741,
+    "spy_sharpe": 0.38760270764739546,
+    "diff": 0.0009754334662786524,
+    "diff_lo": -0.5118594353409937,
+    "diff_hi": 0.5482908597560732,
+    "max_drawdown": -0.18755234161457868,
+    "spy_max_drawdown": -0.24496364963219486,
+    "avg_exposure": 0.6269137792103142,
+    "days_in_market": 0.6269137792103142
+   }
+  },
+  "spy_deflated_sharpe_same_test": 0.931518631925386
+ },
+ "config": "config/research/vix.yaml, config/research/vix_frozen.json",
+ "costs": "6 bp per unit of weight changed (5 bp SPY plus 1 bp for the cash leg), as in the original research; costs.json shows multiples of that",
+ "selection_note": "the yearly choice uses the plateau rule on the Sharpe ratio of the net daily return (with interest), as in the original research; the figures shown for it are measured above the T-bill"
+}

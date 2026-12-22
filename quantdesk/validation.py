@@ -28,6 +28,7 @@ values in :data:`DEFAULTS` are the fallback when that section (or the file) is m
 from __future__ import annotations
 
 import json
+import logging
 import math
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
@@ -39,6 +40,8 @@ import yaml
 from scipy.stats import kurtosis, norm, skew
 
 from . import metrics
+
+log = logging.getLogger("quantdesk.validation")
 
 TRADING_DAYS = metrics.TRADING_DAYS
 EULER = 0.5772156649
@@ -541,6 +544,10 @@ def deflated_sharpe(returns: pd.Series, trial_sharpes: list[float] | None = None
     overrides N (e.g. to count earlier research sessions too); ``trial_sharpe_var`` overrides
     the variance (annualised units). Everything is converted to per-period Sharpe inside the
     formula, as in the paper. Variance across trials uses ddof=0 (as before the move here).
+
+    Returns None (and logs why) when more than one trial is counted but nothing says how much the
+    trials' Sharpes spread: with a variance of zero the formula would deflate nothing and return
+    the plain probability that the Sharpe is above zero, under a name that promises more.
     """
     r = pd.Series(returns).dropna()
     if len(r) < 30 or r.std() == 0:
@@ -552,6 +559,10 @@ def deflated_sharpe(returns: pd.Series, trial_sharpes: list[float] | None = None
         var = float(trial_sharpe_var) / periods_per_year
     else:
         var = float(srs.var()) if len(srs) > 1 else 0.0
+    if n > 1 and not var > 0:
+        log.warning("deflated Sharpe not computed: %d trials counted, but no spread of their "
+                    "Sharpes (pass trial_sharpes or trial_sharpe_var)", n)
+        return None
     sr0 = expected_max_sharpe(var, n)
     return psr_from_stats(r.mean() / r.std(), len(r), skew(r), kurtosis(r, fisher=False), sr0)
 

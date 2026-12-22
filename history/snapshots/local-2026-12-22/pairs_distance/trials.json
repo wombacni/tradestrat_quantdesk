@@ -1,0 +1,197 @@
+{
+ "metric": "sharpe",
+ "basis": "headline metric on the headline window, same lag and conventions as the headline",
+ "window": [
+  "2004-01-05",
+  "2026-12-11"
+ ],
+ "n_trials_counted": 23,
+ "trials": [
+  {
+   "params": {
+    "entry_z": 1.5,
+    "max_pairs": 10,
+    "exit_z": 0.0
+   },
+   "sharpe": -1.5465161959461071
+  },
+  {
+   "params": {
+    "entry_z": 1.5,
+    "max_pairs": 10,
+    "exit_z": 0.5
+   },
+   "sharpe": -1.5885546155848442
+  },
+  {
+   "params": {
+    "entry_z": 1.5,
+    "max_pairs": 20,
+    "exit_z": 0.0
+   },
+   "sharpe": -1.5255089527090848
+  },
+  {
+   "params": {
+    "entry_z": 1.5,
+    "max_pairs": 20,
+    "exit_z": 0.5
+   },
+   "sharpe": -1.574696270319457
+  },
+  {
+   "params": {
+    "entry_z": 1.5,
+    "max_pairs": 40,
+    "exit_z": 0.0
+   },
+   "sharpe": -1.3265696920826275
+  },
+  {
+   "params": {
+    "entry_z": 1.5,
+    "max_pairs": 40,
+    "exit_z": 0.5
+   },
+   "sharpe": -1.364812365332757
+  },
+  {
+   "params": {
+    "entry_z": 2.0,
+    "max_pairs": 10,
+    "exit_z": 0.0
+   },
+   "sharpe": -1.3144470413174012
+  },
+  {
+   "params": {
+    "entry_z": 2.0,
+    "max_pairs": 10,
+    "exit_z": 0.5
+   },
+   "sharpe": -1.3260731428296908
+  },
+  {
+   "params": {
+    "entry_z": 2.0,
+    "max_pairs": 20,
+    "exit_z": 0.0
+   },
+   "sharpe": -1.3053323471485165
+  },
+  {
+   "params": {
+    "entry_z": 2.0,
+    "max_pairs": 20,
+    "exit_z": 0.5
+   },
+   "sharpe": -1.3141466720707584
+  },
+  {
+   "params": {
+    "entry_z": 2.0,
+    "max_pairs": 40,
+    "exit_z": 0.0
+   },
+   "sharpe": -1.1179589753326349
+  },
+  {
+   "params": {
+    "entry_z": 2.0,
+    "max_pairs": 40,
+    "exit_z": 0.5
+   },
+   "sharpe": -1.1286347277526185
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "max_pairs": 10,
+    "exit_z": 0.0
+   },
+   "sharpe": -1.121413977075154
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "max_pairs": 10,
+    "exit_z": 0.5
+   },
+   "sharpe": -1.1262477819794399
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "max_pairs": 20,
+    "exit_z": 0.0
+   },
+   "sharpe": -1.0922400008929722
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "max_pairs": 20,
+    "exit_z": 0.5
+   },
+   "sharpe": -1.0914028949699968
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "max_pairs": 40,
+    "exit_z": 0.0
+   },
+   "sharpe": -0.8805588086175526
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "max_pairs": 40,
+    "exit_z": 0.5
+   },
+   "sharpe": -0.8909784048670406
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "max_pairs": 10,
+    "exit_z": 0.5,
+    "variant": "nonoverlap",
+    "step_months": 6
+   },
+   "sharpe": -0.8420036688414771
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "max_pairs": 10,
+    "exit_z": 0.5,
+    "variant": "gatev_pure",
+    "min_sigma_bps": 0
+   },
+   "sharpe": -2.480608651254993
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "max_pairs": 10,
+    "exit_z": 0.5,
+    "variant": "maxhold",
+    "max_hold_days": 63
+   },
+   "sharpe": -1.1362747191870728
+  },
+  {
+   "params": {
+    "entry_z": 2.5,
+    "max_pairs": 10,
+    "exit_z": 0.5,
+    "variant": "stocks_only",
+    "pair_types": [
+     "stock"
+    ]
+   },
+   "sharpe": -0.3293878515232162
+  }
+ ]
+}

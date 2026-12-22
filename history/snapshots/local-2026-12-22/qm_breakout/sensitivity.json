@@ -1,0 +1,223 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2004-01-02",
+  "2023-12-29"
+ ],
+ "axes": {
+  "base_min": [
+   5,
+   10
+  ],
+  "base_depth_adr": [
+   2.0,
+   3.0,
+   4.0,
+   5.0
+  ],
+  "trail_ma": [
+   10,
+   20
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 2.0,
+    "trail_ma": 10
+   },
+   "is": -0.6279868868205163,
+   "oos": null,
+   "cagr": -0.0008268902839171366,
+   "max_dd": -0.15535340765844063,
+   "trades": 221
+  },
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 2.0,
+    "trail_ma": 20
+   },
+   "is": -0.6172362183410081,
+   "oos": null,
+   "cagr": -0.0017623726056805733,
+   "max_dd": -0.19207553282474576,
+   "trades": 221
+  },
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 3.0,
+    "trail_ma": 10
+   },
+   "is": -0.7569465980358695,
+   "oos": null,
+   "cagr": -0.014630914884065316,
+   "max_dd": -0.3252673264605569,
+   "trades": 466
+  },
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 3.0,
+    "trail_ma": 20
+   },
+   "is": -0.7555151285249445,
+   "oos": null,
+   "cagr": -0.017320400145739656,
+   "max_dd": -0.3559638102359982,
+   "trades": 466
+  },
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 4.0,
+    "trail_ma": 10
+   },
+   "is": -0.786627326001069,
+   "oos": null,
+   "cagr": -0.020733647875520456,
+   "max_dd": -0.3882698684541519,
+   "trades": 585
+  },
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 4.0,
+    "trail_ma": 20
+   },
+   "is": -0.7843081096111109,
+   "oos": null,
+   "cagr": -0.024101803342519323,
+   "max_dd": -0.4272555892293086,
+   "trades": 583
+  },
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 5.0,
+    "trail_ma": 10
+   },
+   "is": -0.7263742799341223,
+   "oos": null,
+   "cagr": -0.020282250495968435,
+   "max_dd": -0.41213143628026205,
+   "trades": 639
+  },
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 5.0,
+    "trail_ma": 20
+   },
+   "is": -0.744401101635606,
+   "oos": null,
+   "cagr": -0.02440679300054971,
+   "max_dd": -0.4606625481583665,
+   "trades": 637
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 2.0,
+    "trail_ma": 10
+   },
+   "is": -0.0009852734264435474,
+   "oos": null,
+   "cagr": 0.014393818450314289,
+   "max_dd": -0.013855480569902712,
+   "trades": 19
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 2.0,
+    "trail_ma": 20
+   },
+   "is": -0.14379633088516297,
+   "oos": null,
+   "cagr": 0.013435152050897958,
+   "max_dd": -0.016161293790817877,
+   "trades": 19
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 3.0,
+    "trail_ma": 10
+   },
+   "is": -0.10236430350792573,
+   "oos": null,
+   "cagr": 0.01246054324878787,
+   "max_dd": -0.028797604669120735,
+   "trades": 98
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 3.0,
+    "trail_ma": 20
+   },
+   "is": -0.11939910580868053,
+   "oos": null,
+   "cagr": 0.01188910387713693,
+   "max_dd": -0.031681921788376144,
+   "trades": 98
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 4.0,
+    "trail_ma": 10
+   },
+   "is": -0.20741172502116068,
+   "oos": null,
+   "cagr": 0.009107469719748185,
+   "max_dd": -0.05192057013610618,
+   "trades": 176
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 4.0,
+    "trail_ma": 20
+   },
+   "is": -0.22101384884742825,
+   "oos": null,
+   "cagr": 0.00804395893724763,
+   "max_dd": -0.05261985086495635,
+   "trades": 176
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 5.0,
+    "trail_ma": 10
+   },
+   "is": -0.24297876899162876,
+   "oos": null,
+   "cagr": 0.007280638768817127,
+   "max_dd": -0.07507055681271846,
+   "trades": 227
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 5.0,
+    "trail_ma": 20
+   },
+   "is": -0.27090684411918364,
+   "oos": null,
+   "cagr": 0.005636856628393527,
+   "max_dd": -0.07480376779727482,
+   "trades": 227
+  }
+ ],
+ "chosen": {
+  "base_min": 10,
+  "base_depth_adr": 2.0,
+  "trail_ma": 20
+ },
+ "n_trials_total": 113
+}

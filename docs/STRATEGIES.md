@@ -4,6 +4,51 @@ All strategies share one contract: given prices up to the close of day *t*, retu
 (fractions of capital, negative = short). The backtester holds those weights over day *t+1* and
 charges `cost_bps` on every unit of turnover. Parameters live in `config/strategies.yaml`.
 
+## Corrected results, 22 Dec 2026
+
+**These figures replace every result quoted further down.** The sections below describe the rules and keep the first results as history: many of
+those traded at the closing price that gave the signal, some used settings chosen on the years they were judged on, and their
+Sharpe ratios count the T-bill interest or leave it out, depending on the section. Here every strategy trades at a price it could have
+had, idle cash earns the T-bill, and the Sharpe ratio (SR) is measured above the T-bill; IR is the information ratio against the
+benchmark. No strategy passes. Details and reasons: `docs/research/next-level/corrections.md`; advice per strategy:
+`docs/research/next-level/audit/AUDIT.md`.
+
+<!-- T:main -->
+| Strategy | Published before | Corrected headline [95%] | At double cost | 2022 on (ORB, qm: 2024 on) | Same-close fill, impossible | Deflated Sharpe | Alpha a year (t) | Total-return Sharpe | Test result | Audit |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `dual_momentum_etf` | −0.17 (IR) | **−0.29** [−0.95, 0.13] (IR) | −0.30 | −0.30 | −0.22 | 0.00 | 1.9% (0.7) | 0.55 | trails benchmark | improve |
+| `meanrev_etf_opt_1540` | new record | **0.80** [0.25, 1.38] (SR) | 0.71 | 0.77 | 1.17 | 0.31 | 1.4% (0.9) | 1.01 | not proven | improve |
+| `mom_rot_ndx100` | 0.50 (IR) | **0.42** [−0.08, 0.93] (IR) | 0.37 | 0.56 | 0.48 | 0.15 | 4.3% (0.9) | 1.01 | no edge | improve |
+| `mom_rot_sp500` | 0.33 (IR) | **0.25** [−0.16, 0.68] (IR) | 0.21 | 0.53 | 0.28 | 0.12 | 4.7% (1.1) | 0.60 | no edge | improve |
+| `portfolio_core` | 0.89 (SR) | **0.99** [0.49, 1.53] (SR) | 0.92 | 0.53 | n/a | 0.53 | 3.6% (1.3) | 1.03 | not proven | improve |
+| `mom_rot_sectors` | 0.13 (IR) | **−0.04** [−0.41, 0.35] (IR) | −0.07 | 0.23 | 0.05 | 0.01 | 0.8% (0.2) | 0.45 | trails benchmark | hold |
+| `open_eu_orb` | 0.51 (SR) | **0.51** [−0.10, 1.14] (SR) | 0.04 | 0.60 | n/a | 0.00 | 6.3% (1.5) | 0.66 | no edge | hold |
+| `orb_dax_futures` | 0.49 (SR) | **0.49** [−0.10, 1.09] (SR) | 0.23 | 0.81 | n/a | 0.00 | 5.5% (1.4) | 0.65 | no edge | hold |
+| `pairs_coint` | 0.35 (SR) | **0.03** [−0.32, 0.39] (SR) | −0.19 | n/a | 0.08 | 0.01 | −0.0% (−0.2) | 3.68 | no edge | hold |
+| `meanrev_etf_book` (in sample) | 0.59 (SR) | **−0.02** [−0.42, 0.40] (SR) | −0.38 | n/a | 0.53 | 0.03 | −4.4% (−2.0) | 0.10 | loses | retire |
+| `meanrev_etf_fresh` | 0.73 (SR) | **−0.00** [−0.38, 0.40] (SR) | −0.29 | n/a | 0.68 | 0.04 | −2.1% (−1.7) | 0.22 | loses | retire |
+| `meanrev_etf_opt` | 0.44 (SR) | **0.79** [0.27, 1.33] (SR) | 0.65 | 0.26 | 0.78 | 0.57 | 2.3% (0.9) | 0.84 | not proven | retire |
+| `meanrev_index_etf` (in sample) | 0.78 (SR) | **0.30** [−0.05, 0.73] (SR) | 0.11 | n/a | 0.75 | 0.37 | 0.0% (0.0) | 0.45 | no edge | retire |
+| `open_us_orb` | −0.28 (SR) | **−0.28** [−1.10, 0.56] (SR) | −0.50 | 0.36 | n/a | 0.00 | −3.4% (−0.6) | −0.13 | loses | retire |
+| `pairs_distance` | −0.18 (SR) | **−0.89** [−1.36, −0.53] (SR) | −1.23 | n/a | −0.63 | 0.00 | −0.9% (−5.6) | 1.19 | loses | retire |
+| `portfolio_multi` | 1.08 (SR) | **1.15** [0.62, 1.68] (SR) | 0.94 | 0.49 | n/a | 0.73 | 0.5% (2.4) | 1.69 | not proven | retire |
+| `pullback_stocks_st` | −0.28 (IR) | **−0.16** [−0.52, 0.20] (IR) | −0.57 | −0.63 | −0.01 | 0.00 | −0.2% (−0.2) | 0.60 | trails benchmark | retire |
+| `qm_breakout` | −0.41 (SR) | **−0.33** [−0.80, 0.08] (SR) | −0.45 | 0.32 | n/a | 0.00 | −0.4% (−1.7) | 1.03 | loses | retire |
+| `qm_episodic_pivot` | 0.16 (SR) | **−0.21** [−0.70, 0.26] (SR) | −0.31 | −0.43 | 0.05 | 0.00 | −1.3% (−1.3) | 0.10 | loses | retire |
+| `qm_parabolic_short` | 0.44 (SR) | **−0.06** [−0.50, 0.33] (SR) | −0.26 | −0.82 | 0.38 | 0.01 | −0.0% (−0.1) | 0.35 | loses | retire |
+| `resid_reversal_sp500` | −0.34 (SR) | **−0.49** [−1.29, 0.15] (SR) | −1.30 | n/a | −0.53 | 0.00 | −3.0% (−2.0) | −0.15 | loses | retire |
+| `sector_rel_high_leaders` | 0.81 (SR) | **0.75** [0.21, 1.42] (SR) | 0.73 | 0.29 | 0.76 | 0.22 | −1.8% (−1.0) | 0.80 | trails benchmark | retire |
+| `sector_rel_resid_mom` | 0.91 (SR) | **0.82** [0.36, 1.41] (SR) | 0.81 | 0.37 | 0.83 | 0.65 | −1.8% (−1.1) | 0.86 | trails benchmark | retire |
+| `sector_rel_reversal_conditioned` | −0.02 (SR) | **0.04** [−0.38, 0.40] (SR) | −0.10 | −0.58 | 0.25 | 0.02 | −0.5% (−0.3) | 0.14 | trails benchmark | retire |
+| `sector_rel_reversal_event` | −0.27 (SR) | **−0.31** [−0.85, 0.21] (SR) | −0.59 | −0.13 | −0.59 | 0.00 | −0.2% (−0.9) | 0.71 | loses | retire |
+| `sector_rel_reversal_monthly` | −0.22 (SR) | **−0.27** [−0.81, 0.26] (SR) | −0.41 | −0.36 | −0.00 | 0.00 | −2.3% (−0.9) | −0.17 | loses | retire |
+| `swing_ndx100` | −1.05 (IR) | **−1.04** [−1.49, −0.64] (IR) | −1.06 | −0.40 | n/a | 0.00 | 0.3% (0.2) | 0.38 | trails benchmark | retire |
+| `swing_sp500` | −0.55 (IR) | **−0.57** [−1.07, −0.18] (IR) | −0.59 | −0.56 | n/a | 0.00 | −0.4% (−0.5) | 0.31 | trails benchmark | retire |
+| `vix_spike_spy` | 0.13 (SR) | **0.06** [−0.22, 0.53] (SR) | 0.04 | 0.67 | 0.10 | 0.01 | −4.1% (−1.8) | 0.15 | trails benchmark | retire |
+| `vix_term_regime` | 0.97 (SR) | **0.93** [0.45, 1.38] (SR) | 0.81 | 0.01 | 0.78 | 0.74 | 3.9% (1.5) | 0.97 | not proven | retire |
+| `vix_vrp_spy` | 0.55 (SR) | **0.39** [0.02, 0.90] (SR) | 0.38 | 0.39 | 0.44 | 0.16 | −1.4% (−0.7) | 0.46 | trails benchmark | retire |
+<!-- /T -->
+
 ---
 
 ## 1. Pairs trading (`quantdesk/strategies/pairs.py`)
@@ -96,20 +141,22 @@ fdr_alpha {5%, 10%} × exit_z {0, 0.5} = 36; distance: entry_z × max_pairs × e
 
 ### Results on the local store (run 13 Dec 2026, `history/snapshots/local-2026-12/`)
 
+*Superseded: first results, kept as history. Corrected figures are at the top of this page.*
+
 Yahoo daily data 2000-2026, returns from 2001; walk-forward with an **expanding** training
 window (3-year burn-in, 1-year test windows, out of sample 2004-2026), plateau selection,
-switch cost scaled by gross. Costs 5 bp per unit of turnover and double (10 bp). Deflated
+switch cost scaled by gross. (Table corrected on 22 Dec 2026 to the figures of the record; an earlier
+run was quoted before. Both trade at the close that gives the signal, see the top of this page.) Costs 5 bp per unit of turnover and double (10 bp). Deflated
 Sharpe counts the grid plus five reported variants (coint 41, distance 23 trials).
 
 | | coint 5 bp | coint 10 bp | distance 5 bp | distance 10 bp | old 5 pairs 5 bp |
 |---|---|---|---|---|---|
-| Walk-forward OOS Sharpe | **0.35** | 0.11 | −0.26 | −0.61 | −0.04 (2006-26) |
-| 95% bootstrap CI | [0.02, 0.71] | [−0.23, 0.40] | [−0.65, 0.05] | [−1.08, −0.30] | |
-| P(Sharpe ≤ 0) | 0.019 | 0.25 | 0.95 | 1.00 | |
+| Walk-forward OOS Sharpe | **0.35** | 0.14 | −0.18 | −0.51 | −0.04 (2006-26) |
+| 95% bootstrap CI | [0.03, 0.67] | | [−0.58, 0.14] | | |
 | OOS CAGR | 0.13% | 0.04% | −0.23% | −0.55% | −0.02% |
-| Deflated Sharpe (full sample, chosen set) | 0.84 | 0.23 | 0.31 | 0.01 | |
+| Deflated Sharpe (full sample, chosen set) | 0.89 | | 0.37 | | |
 | Rolling 3-year training instead | 0.18 [−0.16, 0.56] | −0.02 | −0.31 | −0.62 | |
-| Max drawdown (OOS) | −0.9% | −1.4% | −6.1% | −12.3% | −2.3% |
+| Max drawdown (OOS) | −0.9% | | −5.3% | | |
 | Average gross exposure | 2% | | 46% | | 0.7% |
 | Round trips (chosen set, 2001-26) | 1,909 | | 4,514 | | 5 |
 | Win rate (before / after cost) | 56% / 51% | | 57% / 51% | | |
@@ -143,7 +190,7 @@ doubles kill them), 63-day max hold −0.34 / −0.74, one-day delay −0.55 / �
 
 **Reading.** The cointegration version earns a positive but small and fragile out-of-sample
 Sharpe: significant at 5 bp only under the expanding window, not at 10 bp, not under the
-rolling window, and the deflated Sharpe (0.84) is below 0.95. Its profit comes from 2008-09
+rolling window, and the deflated Sharpe (0.89) is below 0.95. Its profit comes from 2008-09
 and 2020-21 (turbulent markets, as Do & Faff found); 2010-2019 is flat. It is economically
 tiny as specified: few pairs pass the FDR filter, trades last about 9 days and average gross
 exposure is 2%, so CAGR is 0.1% a year on committed capital. 94% of trades end at the time
@@ -243,6 +290,8 @@ counted in the deflated Sharpe (`design_trials.csv`).
   The SPY 200-day regime filter improved the selection IR but failed the yearly-consistency test;
   it is reported as an alternative, not switched on.
 
+*Superseded: first results, kept as history. Corrected figures are at the top of this page.*
+
 **Results (local store, 5 bp per unit of turnover; observed).**
 
 | | 2001-2021 | 2010-2021 | held out 2022-2026 |
@@ -253,9 +302,9 @@ counted in the deflated Sharpe (`design_trials.csv`).
 | Top-20 momentum held monthly: excess over SPY | -3.3% | -4.6% | -9.1% |
 
 Walk-forward out of sample (expanding window, 3-year burn-in, 2004-2026, selection on the active
-return): information ratio -0.38, 95% bootstrap interval -0.76 to +0.02, probability that the
-active return is not above zero 97%; deflated Sharpe of the active return 0.01 with 85 trials.
-The total-return Sharpe of the idle-SPY book (0.56 out of sample) is SPY's, not the strategy's.
+return): information ratio -0.28, 95% bootstrap interval -0.68 to +0.11, at double cost -0.62 (corrected on
+22 Dec 2026 to the figures of the record; -0.38 was another selection path); deflated Sharpe of the active return 0.01 with 85 trials.
+The total-return Sharpe of the idle-SPY book (0.57 out of sample) is SPY's, not the strategy's.
 Trades: about 120 a year, win rate 46%, average win +4.1% (+1.1 R), average loss -2.6% (-0.9 R),
 losers held 5.7 days and winners 13.7 days on average, median 6 days, 99th percentile 37 days,
 none longer than 70. Average 4.4 positions of 20; no position on 16% of days. In market
@@ -369,6 +418,8 @@ Sharpe 0.61 [−0.09, 1.24], +162%; double cost 0.12. After the paper (18 Feb 20
 true out-of-sample): Sharpe 0.52 [−0.45, 1.39] at the paper's costs, 0.31 [−0.68, 1.21] at ours,
 gross +0.10R per trade. Break-even cost $0.075 per share round trip (3.7 bp).
 
+*Superseded: first results, kept as history. Corrected figures are at the top of this page.*
+
 **Results** (Sharpe with stationary-bootstrap 95% interval; unit = unlevered, risk = 1% / 4x).
 
 | | QQQ | SPY | DAX CFD |
@@ -438,6 +489,8 @@ needs a vendor with delisted symbols (Polygon, Norgate, Bloomberg).
 4729284; Crabel (1990).
 
 ### Follow-up 14 Dec 2026: the DAX rule at futures costs (`orb_dax_futures`)
+
+*Superseded: first results, kept as history. Corrected figures are at the top of this page.*
 
 Question: does the DAX result change sign with the cheaper instrument? Same data, same grid
 (180 sets), same walk-forward; only the cost model changes
@@ -563,6 +616,8 @@ with raw/adjusted ratios consistent with later splits; no bad print was found am
 
 ### Research (`scripts/research_qullamaggie.py`, results in `history/snapshots/local-2026-12/qm_*/`)
 
+*Superseded: first results, kept as history. Corrected figures are at the top of this page.*
+
 Universe: every common stock in the local store (5,886 tickers, 2000-2026), point-in-time
 filters. Development window 2001-2023; **held out 2024-01-01 to 2026-12-11**, read once after
 the design was frozen in the config. Design questions were answered one at a time on the
@@ -613,6 +668,8 @@ for the survivorship and guard diagnostics, `inspect` prints bars of top trades 
   the rule; low-break entry -0.13R; covering at the 20-day average -0.05R.
 
 ### Results (local store; observed)
+
+*Superseded: first results, kept as history. Corrected figures are at the top of this page.*
 
 | | Breakout | Episodic pivot | Parabolic short |
 |---|---|---|---|
@@ -750,6 +807,8 @@ session.
 
 ### Results (local store, run 13 Dec 2026; observed)
 
+*Superseded: first results, kept as history. Corrected figures are at the top of this page.*
+
 2008-2026, base cost unless stated. Sharpe values have stationary-bootstrap 95% intervals.
 "Excess" means with cash at the T-bill rate, minus the T-bill rate. Alpha is annualised,
 on excess returns.
@@ -819,6 +878,8 @@ dependence around the world"; Nagel (2012, RFS), "Evaporating liquidity"; Connor
 Links in the module's `REFERENCES`.
 
 ### Follow-up 14 Dec 2026: ETFs never used, optimisation, one book
+
+*Superseded: first results, kept as history. Corrected figures are at the top of this page.*
 
 Criteria, universes, grid and sizing were written to `config/research/meanrev_ext.yaml` before
 any result for the new ETFs, the grid or the book was computed (timestamp 2026-12-14T08:41Z).
@@ -956,6 +1017,8 @@ the book is dollar-neutral.
 
 ### Results (local store, run 13 Dec 2026; observed)
 
+*Superseded: first results, kept as history. Corrected figures are at the top of this page.*
+
 The store state was 6,149 daily files, membership file sha256 `8e189cf5…`, and
 `config/ticker_changes.yaml` sha256 `239d31ad…`. The ticker-rename repair was in progress, so
 the universe can shift slightly on a rerun. 768 member tickers have prices. Eligible names at
@@ -1083,6 +1146,8 @@ frozen parameters), but the S&P 500 holdout is not a pristine single read.
 - *Timing vs plain holding* (dev, monthly rebalance, 5 bp): top-20 holding of the leader definition, S&P 500
   Sharpe 0.52, 8.1% a year; Nasdaq-100 0.96, 11.4% (top-20 of all members 19.9%).
 
+*Superseded: first results, kept as history. Corrected figures are at the top of this page.*
+
 **Results (walk-forward out of sample 2004-2021 for the S&P 500, 2010-2021 for the Nasdaq-100; holdout
 2022-2026; observed).**
 
@@ -1193,6 +1258,8 @@ Information ratio (IR) against the primary benchmark in that window:
 - Dual momentum: the absolute-momentum switch is what matters (without it the 2008 drawdown is
   -49%, with it -13% to -18%); relative momentum alone adds nothing. The broad risk set is worse
   than SPY/EFA only.
+
+*Superseded: first results, kept as history. Corrected figures are at the top of this page.*
 
 **Results** (walk-forward out of sample = expanding window, 1-year test folds, plateau selection
 on the information ratio against the benchmark; development period; 5 bp per side; observed):

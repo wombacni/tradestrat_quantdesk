@@ -8,8 +8,10 @@ in docs/DASHBOARD.md ("lab.json and lab/<id>.json").
 Conventions (all numbers):
 
 - Returns, drawdowns, alphas and capture ratios are decimals (0.05 = 5%); never percent.
-- Annualisation uses 252 trading days; Sharpe, Sortino and information ratio use no risk-free
-  rate (the project's convention). CAGR is ``prod(1 + r) ** (252 / n_days) - 1``.
+- Annualisation uses 252 trading days. ``sharpe`` and ``sortino`` use the total return; where
+  the record holds the T-bill return (column ``rf``) ``sharpe_excess`` is the Sharpe ratio above
+  the T-bill, which is the headline of records with ``sharpe_basis`` = ``excess``.
+  CAGR is ``prod(1 + r) ** (252 / n_days) - 1``.
 - A "month" is a calendar month of the daily series (partial first and last months are included
   as they are); a "year" is a calendar year.
 - Dates are ISO strings (``YYYY-MM-DD``); unavailable values are ``None`` (JSON ``null``).
@@ -150,7 +152,11 @@ def downsample_positions(index: pd.DatetimeIndex) -> np.ndarray:
 
 # --------------------------------------------------------------------------- headline stats
 def perf_stats(
-    r: pd.Series, exposure: pd.Series | None = None, ci: bool = False, n_boot: int = 1000
+    r: pd.Series,
+    exposure: pd.Series | None = None,
+    ci: bool = False,
+    n_boot: int = 1000,
+    rf: pd.Series | None = None,
 ) -> dict:
     """Headline statistics of one daily return series (keys documented in docs/DASHBOARD.md)."""
     r = r.dropna()
@@ -166,6 +172,9 @@ def perf_stats(
         "sharpe",
         "sharpe_lo95",
         "sharpe_hi95",
+        "sharpe_excess",
+        "sharpe_excess_lo95",
+        "sharpe_excess_hi95",
         "sortino",
         "max_drawdown",
         "max_drawdown_start",
@@ -234,19 +243,34 @@ def perf_stats(
     if ci:
         c = validation.sharpe_ci(r, n_boot=n_boot)
         out["sharpe_lo95"], out["sharpe_hi95"] = c.get("lo"), c.get("hi")
+    if rf is not None and rf.reindex(r.index).notna().all():
+        x_ = r - rf.reindex(r.index)
+        out["sharpe_excess"] = validation.annual_sharpe(x_)
+        if ci:
+            c = validation.sharpe_ci(x_, n_boot=n_boot)
+            out["sharpe_excess_lo95"], out["sharpe_excess_hi95"] = c.get("lo"), c.get("hi")
     return out
 
 
-def relative_stats(r: pd.Series, b: pd.Series, n_boot: int = 1000) -> dict | None:
-    """Strategy ``r`` against benchmark ``b`` (same index). None when fewer than MIN_DAYS days."""
+def relative_stats(
+    r: pd.Series, b: pd.Series, n_boot: int = 1000, rf: pd.Series | None = None
+) -> dict | None:
+    """Strategy ``r`` against benchmark ``b`` (same index). None when fewer than MIN_DAYS days.
+    With the T-bill return ``rf`` the alpha regression uses excess returns (``alpha_basis`` =
+    ``excess``); without it interest on idle cash would count as alpha (``total``)."""
     d = pd.concat([r, b], axis=1, keys=["r", "b"]).dropna()
     n = len(d)
     if n < MIN_DAYS:
         return None
     x, y = d["r"].to_numpy(float), d["b"].to_numpy(float)
+    xt, yt = x, y
+    on_excess = rf is not None and rf.reindex(d.index).notna().all()
+    if on_excess:
+        f = rf.reindex(d.index).to_numpy(float)
+        x, y = x - f, y - f
     vb = y.var(ddof=1)
     beta = float(np.cov(x, y, ddof=1)[0, 1] / vb) if vb > 0 else None
-    out: dict = {"n_days": n, "beta": beta}
+    out: dict = {"n_days": n, "beta": beta, "alpha_basis": "excess" if on_excess else "total"}
     if beta is not None:
         a = x.mean() - beta * y.mean()
         resid = x - a - beta * y
@@ -261,6 +285,7 @@ def relative_stats(r: pd.Series, b: pd.Series, n_boot: int = 1000) -> dict | Non
         out["alpha_t"] = _f(a / se) if se == se and se > 1e-9 else None  # 0: perfect fit
     else:
         out["alpha_ann"] = out["alpha_t"] = None
+    x, y = xt, yt
     act = d["r"] - d["b"]
     te = float(act.std(ddof=1) * math.sqrt(TD))
     out["tracking_error_ann"] = te
@@ -801,15 +826,50 @@ def costs_view(costs: list | None) -> dict | None:
 # ----------------------------------------------------------------------- build tearsheet
 def _oos_mask(df: pd.DataFrame, period=None) -> pd.Series:
     """Headline-period days. Rule (docs/RESULTS.md): ``oos == 1`` and ``holdout == 0``; where no day
-    has ``holdout == 1`` use ``oos == 1``; where no day has ``oos == 1`` use all days. ``period``
+    has ``holdout == 1`` use ``oos == 1``; where no day outside the holdout has ``oos == 1`` (frozen
+    or in-sample parameters) all days outside the holdout. ``period``
     is accepted for compatibility and ignored: the flags decide."""
     if "oos" in df.columns and (df["oos"] == 1).any():
         m = df["oos"] == 1
         if "holdout" in df.columns and (df["holdout"] == 1).any():
             m = m & (df["holdout"] != 1)
+            if not m.any():  # nothing but the holdout is unseen: the headline is in sample
+                m = df["holdout"] != 1
         return m
     return pd.Series(True, index=df.index)
 
+
+# honesty fields of a summary (docs/RESULTS.md) that travel to the site unchanged
+SUMMARY_EXTRA = (
+    "lag",
+    "tradable",
+    "not_tradable_reason",
+    "sharpe_basis",
+    "excess_sharpe",
+    "total_sharpe",
+    "alpha_ann",
+    "alpha_t",
+    "beta",
+    "in_sample",
+    "selection",
+    "out_of_sample",
+    "execution",
+    "cash_convention",
+    "daily_file",
+    "upper_bound",
+    "audit",
+    "correction",
+    "supersedes",
+    "against_base",
+    "deflated_sharpe_basis",
+    "deflated_sharpe_trial_spread",
+    "deflated_sharpe_null_variance",
+)
+WITHHELD_NOTE = (
+    "For long stretches this book holds a single security, so its daily returns would give away "
+    "that security's prices. The data licence does not allow that: only finished statistics are "
+    "shown, no curve and no monthly table."
+)
 
 _META_KEYS = (
     "command",
@@ -853,6 +913,7 @@ def _block(
         }
     r = df["ret"]
     expo = df["exposure"] if "exposure" in df.columns else None
+    rf = df["rf"] if "rf" in df.columns else None
     bb = b.reindex(r.index) if b is not None else None
     ee = ew.reindex(r.index).dropna() if ew is not None else None
     return {
@@ -865,13 +926,15 @@ def _block(
         "end": _iso(r.index[-1]),
         # the headline block uses the project default (2000 resamples, seed 0), so its interval is
         # identical to the lo/hi in summary.json when the summary was made the same way
-        "strategy": perf_stats(r, expo, ci=True, n_boot=2000 if name == "oos" else n_boot),
-        "benchmark": perf_stats(bb, ci=ci_bench, n_boot=n_boot) if bb is not None else None,
-        "bench_ew": perf_stats(ee, ci=ci_bench, n_boot=n_boot)
+        "strategy": perf_stats(
+            r, expo, ci=True, n_boot=2000 if name == "oos" else n_boot, rf=rf
+        ),
+        "benchmark": perf_stats(bb, ci=ci_bench, n_boot=n_boot, rf=rf) if bb is not None else None,
+        "bench_ew": perf_stats(ee, ci=ci_bench, n_boot=n_boot, rf=rf)
         if ee is not None and len(ee) >= 2
         else None,
         "relative": (
-            relative_stats(r, bb, 2000 if name == "oos" else n_boot) if bb is not None else None
+            relative_stats(r, bb, 2000 if name == "oos" else n_boot, rf) if bb is not None else None
         ),
     }
 
@@ -900,29 +963,40 @@ def build_tearsheet(
     ew_al = ew.reindex(r.index) if ew is not None else None
     r2x = df["ret_2x"] if "ret_2x" in df.columns and df["ret_2x"].notna().any() else None
 
+    in_sample = "oos" in df.columns and not ((df["oos"] == 1) & ~hold).any()
+    reads = (s.get("holdout") or {}).get("read_count")
+    hold_note = (
+        f"kept out of the design, but read {int(reads)} times since, so no longer untouched"
+        if reads and reads > 1
+        else "read once after the design was frozen"
+    )
     blocks = {
         "full": _block("full", "Full period", df, b, ew_al, True, n_boot),
         "oos": _block(
             "oos",
-            "Out of sample",
+            "In sample" if in_sample else "Out of sample",
             df[oos],
             b,
             ew_al,
             True,
             n_boot,
-            "walk-forward test days (the headline period)"
+            "the parameters were chosen on these years: not a test on unseen data"
+            if in_sample
+            else str(s["out_of_sample"])
+            if s.get("out_of_sample")
+            else "walk-forward test days (the headline period)"
             if "oos" in df.columns
             else "no out-of-sample flag in returns.csv: all days treated as out of sample",
         ),
         "holdout": _block(
             "holdout",
-            "Untouched holdout",
+            "Holdout",
             df[hold],
             b,
             ew_al,
             False,
             n_boot,
-            "read once after the design was frozen",
+            hold_note,
         ),
         "since_2010": _block(
             "since_2010",
@@ -1002,6 +1076,7 @@ def build_tearsheet(
                 "run_date",
                 "caveats",
                 "holdout",
+                *SUMMARY_EXTRA,
             )
         },
         "meta": meta_out,
@@ -1033,6 +1108,18 @@ def build_tearsheet(
     return json_safe(out)
 
 
+def without_daily(ts: dict, note: str | None = None) -> dict:
+    """A tearsheet without anything from which a daily or monthly path could be rebuilt: keeps the
+    statistics per period, calendar years and drawdown episodes, drops the curves, the monthly
+    grid and the monthly histogram."""
+    out = {**ts, "curves": None, "daily_withheld": True, "withheld_note": note or WITHHELD_NOTE}
+    out["tables"] = {**ts["tables"], "monthly_grid": None, "monthly_histogram": None}
+    if ts.get("regimes"):
+        out["regimes"] = {**ts["regimes"], "stress": []}
+    out["data_notes"] = [*ts.get("data_notes", []), note or WITHHELD_NOTE]
+    return out
+
+
 # ---------------------------------------------------------------------------- spark/index
 def oos_series(rec: dict) -> pd.Series | None:
     """The headline-period daily returns of a record (None when there is no returns table)."""
@@ -1059,6 +1146,8 @@ def cross_strategy(
     names: dict[str, str] | None = None,
     bench: dict[str, pd.Series] | None = None,
     min_overlap: int = 60,
+    stats_only: dict[str, dict] | None = None,
+    rf: pd.Series | None = None,
 ) -> dict:
     """Correlation matrix of out-of-sample daily returns on common dates and a risk/return
     scatter. ``oos``: id -> daily headline-period returns; ``bench``: {"SPY": ..., "QQQ": ...}
@@ -1080,7 +1169,7 @@ def cross_strategy(
     pts = []
     for sid in ids:
         r = oos[sid]
-        st = perf_stats(r)
+        st = perf_stats(r, rf=rf)
         pts.append(
             {
                 "id": sid,
@@ -1089,10 +1178,27 @@ def cross_strategy(
                 "oos_cagr": st["cagr"],
                 "oos_vol_ann": st["vol_ann"],
                 "oos_sharpe": st["sharpe"],
+                "oos_sharpe_excess": st["sharpe_excess"],
                 "oos_max_drawdown": st["max_drawdown"],
                 "start": st["start"],
                 "end": st["end"],
                 "n_days": st["n_days"],
+            }
+        )
+    for sid, st in sorted((stats_only or {}).items()):  # records without a daily file
+        pts.append(
+            {
+                "id": sid,
+                "name": names.get(sid, sid),
+                "kind": "strategy",
+                "oos_cagr": st.get("cagr"),
+                "oos_vol_ann": st.get("vol_ann"),
+                "oos_sharpe": st.get("sharpe"),
+                "oos_sharpe_excess": st.get("sharpe_excess"),
+                "oos_max_drawdown": st.get("max_drawdown"),
+                "start": st.get("start"),
+                "end": st.get("end"),
+                "n_days": st.get("n_days"),
             }
         )
     refs = []
@@ -1103,7 +1209,7 @@ def cross_strategy(
             if k in bench:
                 x = bench[k].loc[lo:hi].dropna()
                 if len(x) >= MIN_DAYS:
-                    st = perf_stats(x)
+                    st = perf_stats(x, rf=rf)
                     refs.append(
                         {
                             "id": k,
@@ -1112,6 +1218,7 @@ def cross_strategy(
                             "oos_cagr": st["cagr"],
                             "oos_vol_ann": st["vol_ann"],
                             "oos_sharpe": st["sharpe"],
+                            "oos_sharpe_excess": st["sharpe_excess"],
                             "oos_max_drawdown": st["max_drawdown"],
                             "start": st["start"],
                             "end": st["end"],

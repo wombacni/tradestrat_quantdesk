@@ -1,0 +1,66 @@
+{
+ "metric": "sharpe",
+ "basis": "headline metric on the headline window, same lag and conventions as the headline",
+ "window": [
+  "2008-01-02",
+  "2026-12-11"
+ ],
+ "n_trials_counted": 15,
+ "trials": [
+  {
+   "params": {
+    "variant": "A1",
+    "rule": "ibs",
+    "universe": "4 index ETFs"
+   },
+   "sharpe": 0.30377290028933535
+  },
+  {
+   "params": {
+    "variant": "A2",
+    "rule": "rsi2",
+    "universe": "4 index ETFs"
+   },
+   "sharpe": 0.49299804907333233
+  },
+  {
+   "params": {
+    "variant": "A3",
+    "rule": "ret5_ls",
+    "universe": "4 index ETFs"
+   },
+   "sharpe": 0.07188732321655088
+  },
+  {
+   "params": {
+    "variant": "A4",
+    "rule": "ibs_vix",
+    "universe": "4 index ETFs"
+   },
+   "sharpe": 0.300668708666745
+  },
+  {
+   "params": {
+    "rule": "A1 unchanged",
+    "universe": "22 other ETFs"
+   },
+   "sharpe": -0.0015394690806606296
+  },
+  {
+   "params": {
+    "rule": "A1 unchanged",
+    "universe": "20-fund book, risk sized"
+   },
+   "sharpe": -0.01817709701720691
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none",
+    "universe": "20-fund book, risk sized"
+   },
+   "sharpe": 0.06763291569477
+  }
+ ]
+}

@@ -41,6 +41,7 @@ RETURN_COLUMNS = (
     "ret_gross",
     "n_pos",
     "bench_ew",
+    "rf",
 )
 TRADE_COLUMNS = (
     "id",
@@ -352,12 +353,21 @@ def write_record(
     sensitivity: dict | None = None,
     folds: list | None = None,
     costs: list | None = None,
+    trials: dict | None = None,
+    publish_daily: bool = True,
+    bench: pd.Series | None = None,
+    bench_id: str | None = None,
+    withheld_note: str | None = None,
 ) -> Path:
     """Validate and write one result record into ``folder`` (``.../<run>/<strategy_id>``).
 
     ``returns``: DataFrame (``date`` index or column) with at least ``ret``; see docs/RESULTS.md.
     ``meta``: dict with source, dates, universe, costs, run date, command, known biases.
     Raises :class:`RecordError` before writing anything when something breaks the contract.
+    ``trials``: every configuration looked at with its headline metric (``trials.json``).
+    ``publish_daily=False``: the daily returns would reveal a single instrument's prices, so no
+    ``returns.csv`` is written; the finished statistics go into ``tearsheet.json`` instead, without
+    curves or monthly figures (``bench``: daily benchmark returns they are measured against).
     Returns the folder path.
     """
     folder = Path(folder)
@@ -373,6 +383,17 @@ def write_record(
     sens = validate_sensitivity(sensitivity) if sensitivity is not None else None
     fl = validate_folds(folds) if folds is not None else None
     co = validate_costs(costs) if costs is not None else None
+    if trials is not None:
+        _jsonable(trials, "trials")
+    withheld = None
+    if not publish_daily:
+        from . import tearsheet
+
+        parts = {"summary": summary, "returns": ret, "meta": meta, "sensitivity": sens,
+                 "folds": fl, "costs": co}
+        withheld = tearsheet.without_daily(tearsheet.build_tearsheet(
+            {k: v for k, v in parts.items() if v is not None}, bench,
+            {"id": bench_id, "label": bench_id, "source": "local store"}), withheld_note)
 
     folder.mkdir(parents=True, exist_ok=True)
     sp = folder / "summary.json"
@@ -382,9 +403,16 @@ def write_record(
         same = False
     if not same:
         _dump(sp, summary)
-    out = ret.copy()
-    out.index = out.index.strftime("%Y-%m-%d")
-    out.to_csv(folder / "returns.csv", index_label="date", float_format="%.8g")
+    if withheld is None:
+        out = ret.copy()
+        out.index = out.index.strftime("%Y-%m-%d")
+        out.to_csv(folder / "returns.csv", index_label="date", float_format="%.8g")
+        (folder / "tearsheet.json").unlink(missing_ok=True)
+    else:
+        (folder / "returns.csv").unlink(missing_ok=True)
+        _dump(folder / "tearsheet.json", withheld)
+    if trials is not None:
+        _dump(folder / "trials.json", trials)
     _dump(folder / "meta.json", meta)
     if tr is not None:
         tr.to_csv(folder / "trades.csv", index=False, float_format="%.6g")
@@ -415,6 +443,8 @@ def read_record(folder) -> dict:
         ("sensitivity", "sensitivity.json"),
         ("folds", "folds.json"),
         ("costs", "costs.json"),
+        ("trials", "trials.json"),
+        ("tearsheet", "tearsheet.json"),
     ):
         p = folder / name
         if p.exists():

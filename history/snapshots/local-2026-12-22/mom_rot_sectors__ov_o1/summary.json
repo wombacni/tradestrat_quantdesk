@@ -1,0 +1,93 @@
+{
+ "id": "mom_rot_sectors__ov_o1",
+ "name": "Sector fund rotation that holds less when near-term fear is high",
+ "family": "vix_overlay",
+ "stage": "retired",
+ "verdict": "lags_benchmark",
+ "verdict_text": "It did worse than the same strategy without this change.",
+ "metric": "sharpe",
+ "benchmark": null,
+ "universe": "The book of 'Sector and industry ETF rotation', held in full or in part",
+ "point": 0.4396539928221063,
+ "lo": -0.00973823775535048,
+ "hi": 0.8830337266962552,
+ "double_cost": 0.3967073792883887,
+ "deflated_sharpe": 0.15362716373783059,
+ "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+ "deflated_sharpe_trial_spread": 0.8349503898340488,
+ "deflated_sharpe_null_variance": 0.15362716373783059,
+ "n_trials": 106,
+ "period": [
+  "2010-01-04",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Corrected path of the base strategy; SPY, VIX and three-month VIX from the local store; T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.4396539928221063,
+ "total_sharpe": 0.4652843311243646,
+ "alpha_ann": -0.0008147554929044743,
+ "alpha_t": -0.01752362723827766,
+ "beta": 0.5943179713390072,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "The setting was re-chosen every year from earlier years only; the years since 2022 have been read before.",
+ "execution": "The share held is set from the ratio of the one-month to the three-month VIX up to the previous day and traded at the close.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.3096356546530722,
+  "lo": -0.4826314206042796,
+  "hi": 1.1592143298192292,
+  "read_count": 2,
+  "double_cost": 0.29600074218751005,
+  "excess_sharpe": 0.3096356546530722,
+  "total_sharpe": 0.45308704074589295,
+  "alpha_ann": 0.0230224178440205,
+  "alpha_t": 0.23260586702030056
+ },
+ "upper_bound": null,
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "retire",
+  "reason": "Overlays on existing strategies lowered the result in 16 of 18 cases since 2022."
+ },
+ "correction": "The base used a same-close fill that cannot be traded; the rule now runs on the corrected base, unused money earns T-bills, Sharpe is measured above them.",
+ "supersedes": {
+  "run": "local-2026-12-21",
+  "metric": "sharpe",
+  "point": 0.5286985124760272,
+  "lo": 0.06839414186872934,
+  "hi": 0.9674448162036065,
+  "double_cost": 0.5054239593907708,
+  "deflated_sharpe": 0.9140129263441941,
+  "verdict": "lags_benchmark",
+  "sharpe_basis": "total",
+  "holdout": 0.3860807180030703
+ },
+ "caveats": [
+  "Against the unchanged strategy on the same days: Sharpe 0.44 against 0.51 before 2022 and 0.31 against 0.42 since.",
+  "The difference before 2022 is -0.07 (95% range -0.33 to +0.19); since 2022 -0.11 (-0.22 to -0.02).",
+  "Largest fall before 2022: -28% against -38% unchanged; since 2022: -40% against -37%.",
+  "One setting is chosen for all books from five of them together; it is not fitted to this one.",
+  "A deflated Sharpe near 1 says nothing about this rule: it comes from the base strategy, and the settings tried are very alike.",
+  "Everything said about the unchanged strategy applies here too."
+ ],
+ "parent": "mom_rot_sectors",
+ "against_base": {
+  "id": "mom_rot_sectors",
+  "base_sharpe": 0.5108776116298657,
+  "diff": -0.07122361880775935,
+  "diff_lo": -0.33349071536978336,
+  "diff_hi": 0.18844505288681027,
+  "holdout_base_sharpe": 0.41838513144519274,
+  "holdout_diff": -0.10874947679212055
+ }
+}

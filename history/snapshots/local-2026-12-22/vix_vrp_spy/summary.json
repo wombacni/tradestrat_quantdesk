@@ -1,0 +1,88 @@
+{
+ "id": "vix_vrp_spy",
+ "name": "S&P 500 or cash, by the volatility premium",
+ "family": "vix_vrp",
+ "stage": "retired",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Nothing is left once its share of the market's return is removed.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "universe": "In the S&P 500 in months when option prices stand well above recent swings, otherwise in cash. SPY and cash only, long only, no borrowing",
+ "point": 0.3935636421533598,
+ "lo": 0.015894426260428505,
+ "hi": 0.9046851160732649,
+ "double_cost": 0.377861455614312,
+ "deflated_sharpe": 0.16415699665501737,
+ "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+ "deflated_sharpe_trial_spread": 0.7847419936986515,
+ "deflated_sharpe_null_variance": 0.16415699665501737,
+ "n_trials": 106,
+ "period": [
+  "2006-01-03",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Yahoo daily bars (SPY, ^VIX, ^VIX3M, adjusted, corrected), T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.3935636421533598,
+ "total_sharpe": 0.4573983833075967,
+ "alpha_ann": -0.013954211319234147,
+ "alpha_t": -0.6678533654259111,
+ "beta": 0.7035841093664393,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "Settings were re-chosen every year from earlier years only. The rule and its short list of settings were written by someone who knew the market history, and the years since 2022 have been read before.",
+ "execution": "Uses S&P 500 and VIX values up to the previous day's close and trades SPY at the close of the decision day, one day after the signal.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.3885781411136741,
+  "lo": -0.2782542414458042,
+  "hi": 1.1260958600617663,
+  "read_count": 2,
+  "double_cost": 0.36234871338425334,
+  "excess_sharpe": 0.3885781411136741,
+  "total_sharpe": 0.6692422937983032,
+  "alpha_ann": 0.010165918095048805,
+  "alpha_t": 0.2785597002070951
+ },
+ "upper_bound": {
+  "point": 0.43752467193809574,
+  "metric": "sharpe",
+  "basis": "excess",
+  "holdout": 0.4054447367458735,
+  "label": "same-close fill, cannot be traded"
+ },
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "retire",
+  "reason": "Holds two thirds of the market's risk and adds nothing to it."
+ },
+ "correction": "Idle money now earns the T-bill rate, not a T-bill fund, which changes one yearly choice; Sharpe is measured above T-bills. No daily file is published.",
+ "supersedes": {
+  "run": "local-2026-12-21",
+  "metric": "sharpe",
+  "point": 0.5471900667978742,
+  "lo": 0.1630724217634022,
+  "hi": 1.0304038570614633,
+  "double_cost": 0.5309098996337043,
+  "deflated_sharpe": 0.9127617357527629,
+  "verdict": "lags_benchmark",
+  "sharpe_basis": "total",
+  "holdout": 0.662651048455808
+ },
+ "caveats": [
+  "The deflated Sharpe only tests against zero, not against the market; simply holding SPY scores 0.93 in the same test.",
+  "Against simply holding SPY: Sharpe 0.39 against 0.57 in the test years and 0.39 against 0.39 since 2022.",
+  "On average 66% of the money is in the S&P 500, so most of its return is the market's own.",
+  "One yearly choice weighs a lot: with the old T-bill fund as cash the test-year Sharpe is 0.48, because the choice for 2009 was then different.",
+  "Few separate crises lie in the data."
+ ]
+}

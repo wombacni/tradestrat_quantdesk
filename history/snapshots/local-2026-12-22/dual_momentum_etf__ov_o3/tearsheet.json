@@ -1,0 +1,1235 @@
+{
+ "schema_version": 2,
+ "id": "dual_momentum_etf__ov_o3",
+ "info": {
+  "id": "dual_momentum_etf__ov_o3",
+  "name": "Dual momentum funds that holds less when its own swings grow",
+  "family": "vix_overlay",
+  "universe": "The book of 'Dual momentum, global equity ETFs with a bond switch', held in full or in part",
+  "stage": "retired",
+  "benchmark": null,
+  "verdict": "no_edge",
+  "verdict_text": "No better than the same strategy without this change: the difference is within what luck explains.",
+  "metric": "sharpe",
+  "point": 0.593776,
+  "lo": 0.120798,
+  "hi": 1.088981,
+  "double_cost": 0.567181,
+  "deflated_sharpe": 0.313236,
+  "n_trials": 106,
+  "period": [
+   "2010-01-04",
+   "2021-12-31"
+  ],
+  "source": "Corrected path of the base strategy; SPY, VIX and three-month VIX from the local store; T-bill rate FRED DTB3",
+  "run_date": "2026-12-22",
+  "caveats": [
+   "Against the unchanged strategy on the same days: Sharpe 0.59 against 0.57 before 2022 and 0.24 against 0.23 since.",
+   "The difference before 2022 is +0.02 (95% range -0.19 to +0.20); since 2022 +0.01 (-0.10 to +0.14).",
+   "Largest fall before 2022: -21% against -34% unchanged; since 2022: -21% against -26%.",
+   "One setting is chosen for all books from five of them together; it is not fitted to this one.",
+   "This rule needs about a year of the strategy's own results before it can act; here it first cut back on 2010-01-04.",
+   "A deflated Sharpe near 1 says nothing about this rule: it comes from the base strategy, and the settings tried are very alike.",
+   "Everything said about the unchanged strategy applies here too."
+  ],
+  "holdout": {
+   "period": [
+    "2022-01-03",
+    "2026-12-11"
+   ],
+   "point": 0.242294,
+   "lo": -0.55483,
+   "hi": 1.087373,
+   "read_count": 2,
+   "double_cost": 0.216579,
+   "excess_sharpe": 0.242294,
+   "total_sharpe": 0.589074,
+   "alpha_ann": -0.002779,
+   "alpha_t": -0.080187
+  },
+  "lag": 1,
+  "tradable": true,
+  "not_tradable_reason": null,
+  "sharpe_basis": "excess",
+  "excess_sharpe": 0.593776,
+  "total_sharpe": 0.640633,
+  "alpha_ann": -0.011298,
+  "alpha_t": -0.607405,
+  "beta": 0.510818,
+  "in_sample": false,
+  "selection": "walk_forward",
+  "out_of_sample": "The setting was re-chosen every year from earlier years only; the years since 2022 have been read before.",
+  "execution": "The share held is set from how much the book itself has moved lately up to the previous day and traded at the close.",
+  "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+  "daily_file": false,
+  "upper_bound": null,
+  "audit": {
+   "date": "2026-12-22",
+   "verdict": "retire",
+   "reason": "Overlays on existing strategies lowered the result in 16 of 18 cases since 2022."
+  },
+  "correction": "The base used a same-close fill that cannot be traded; the rule now runs on the corrected base, unused money earns T-bills, Sharpe is measured above them.",
+  "supersedes": {
+   "run": "local-2026-12-21",
+   "metric": "sharpe",
+   "point": 0.695796,
+   "lo": 0.191109,
+   "hi": 1.211768,
+   "double_cost": 0.69148,
+   "deflated_sharpe": 0.988322,
+   "verdict": "no_edge",
+   "sharpe_basis": "total",
+   "holdout": 0.566651
+  },
+  "against_base": {
+   "id": "dual_momentum_etf",
+   "base_sharpe": 0.570852,
+   "diff": 0.022924,
+   "diff_lo": -0.185051,
+   "diff_hi": 0.200473,
+   "holdout_base_sharpe": 0.227738,
+   "holdout_diff": 0.014556
+  },
+  "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+  "deflated_sharpe_trial_spread": 0.976231,
+  "deflated_sharpe_null_variance": 0.313236
+ },
+ "meta": {
+  "command": "python scripts/corrections/overlays.py",
+  "known_biases": [
+   "Against the unchanged strategy on the same days: Sharpe 0.59 against 0.57 before 2022 and 0.24 against 0.23 since.",
+   "The difference before 2022 is +0.02 (95% range -0.19 to +0.20); since 2022 +0.01 (-0.10 to +0.14).",
+   "Largest fall before 2022: -21% against -34% unchanged; since 2022: -21% against -26%.",
+   "One setting is chosen for all books from five of them together; it is not fitted to this one.",
+   "This rule needs about a year of the strategy's own results before it can act; here it first cut back on 2010-01-04.",
+   "A deflated Sharpe near 1 says nothing about this rule: it comes from the base strategy, and the settings tried are very alike.",
+   "Everything said about the unchanged strategy applies here too."
+  ],
+  "data_source": "Corrected path of the base strategy; SPY, VIX and three-month VIX from the local store; T-bill rate FRED DTB3",
+  "returns_source": "ret = positions + interest on idle cash - trading cost; ret_2x and ret_gross are the same path at double and at zero cost",
+  "cost_note": "costs.json is the headline path at multiples of its own cost",
+  "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+  "run_date": "2026-12-22",
+  "universe": "The book of 'Dual momentum, global equity ETFs with a bond switch', held in full or in part"
+ },
+ "benchmark": {
+  "id": "SPY",
+  "label": "SPY",
+  "source": "local store",
+  "synthetic": false,
+  "is_default": false,
+  "available": true,
+  "reason": null
+ },
+ "windows": {
+  "full": [
+   "2010-01-04",
+   "2026-12-11"
+  ],
+  "oos": [
+   "2010-01-04",
+   "2021-12-31"
+  ],
+  "holdout": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "headline_period": [
+   "2010-01-04",
+   "2021-12-31"
+  ],
+  "oos_start": "2010-01-04",
+  "holdout_start": "2022-01-03"
+ },
+ "headline_block": "oos",
+ "periods": {
+  "full": {
+   "name": "full",
+   "label": "Full period",
+   "available": true,
+   "note": null,
+   "n_days": 4262,
+   "start": "2010-01-04",
+   "end": "2026-12-11",
+   "strategy": {
+    "start": "2010-01-04",
+    "end": "2026-12-11",
+    "n_days": 4262,
+    "years": 16.912698,
+    "total_return": 1.928833,
+    "cagr": 0.0656,
+    "vol_ann": 0.111734,
+    "sharpe": 0.624766,
+    "sharpe_lo95": 0.189472,
+    "sharpe_hi95": 1.040178,
+    "sharpe_excess": 0.48675,
+    "sharpe_excess_lo95": 0.064469,
+    "sharpe_excess_hi95": 0.877064,
+    "sortino": 0.849716,
+    "max_drawdown": -0.211346,
+    "max_drawdown_start": "2022-01-03",
+    "max_drawdown_trough": "2022-10-20",
+    "calmar": 0.310393,
+    "best_day": 0.035625,
+    "worst_day": -0.044092,
+    "best_month": 0.090037,
+    "worst_month": -0.073659,
+    "positive_months_share": 0.647059,
+    "skew_daily": -0.721181,
+    "excess_kurtosis_daily": 4.176998,
+    "var95_daily": -0.011708,
+    "cvar95_daily": -0.017974,
+    "avg_exposure": 0.862953,
+    "time_in_market": 1.0,
+    "time_in_market_basis": "exposure"
+   },
+   "benchmark": {
+    "start": "2010-01-04",
+    "end": "2026-12-11",
+    "n_days": 4262,
+    "years": 16.912698,
+    "total_return": 7.501366,
+    "cagr": 0.134901,
+    "vol_ann": 0.171272,
+    "sharpe": 0.824883,
+    "sharpe_lo95": 0.436707,
+    "sharpe_hi95": 1.240415,
+    "sharpe_excess": 0.73484,
+    "sharpe_excess_lo95": 0.34979,
+    "sharpe_excess_hi95": 1.125109,
+    "sortino": 1.161855,
+    "max_drawdown": -0.337173,
+    "max_drawdown_start": "2020-02-19",
+    "max_drawdown_trough": "2020-03-23",
+    "calmar": 0.400095,
+    "best_day": 0.105019,
+    "worst_day": -0.109424,
+    "best_month": 0.126983,
+    "worst_month": -0.124871,
+    "positive_months_share": 0.676471,
+    "skew_daily": -0.327499,
+    "excess_kurtosis_daily": 11.817961,
+    "var95_daily": -0.016426,
+    "cvar95_daily": -0.026094,
+    "avg_exposure": null,
+    "time_in_market": 0.997184,
+    "time_in_market_basis": "nonzero_return"
+   },
+   "bench_ew": null,
+   "relative": {
+    "n_days": 4262,
+    "beta": 0.494006,
+    "alpha_basis": "excess",
+    "alpha_ann": -0.00779,
+    "alpha_t": -0.438511,
+    "tracking_error_ann": 0.113291,
+    "active_return_ann": -0.071472,
+    "excess_cagr": -0.069301,
+    "information_ratio": -0.630874,
+    "information_ratio_lo95": -0.963322,
+    "information_ratio_hi95": -0.355286,
+    "up_capture": 0.606839,
+    "down_capture": 0.625479,
+    "correlation": 0.757277,
+    "n_months": 204,
+    "months_beating_share": 0.357843,
+    "n_years": 17,
+    "years_beating_share": 0.117647
+   }
+  },
+  "oos": {
+   "name": "oos",
+   "label": "Out of sample",
+   "available": true,
+   "note": "The setting was re-chosen every year from earlier years only; the years since 2022 have been read before.",
+   "n_days": 3021,
+   "start": "2010-01-04",
+   "end": "2021-12-31",
+   "strategy": {
+    "start": "2010-01-04",
+    "end": "2021-12-31",
+    "n_days": 3021,
+    "years": 11.988095,
+    "total_return": 1.159011,
+    "cagr": 0.066307,
+    "vol_ann": 0.109644,
+    "sharpe": 0.640633,
+    "sharpe_lo95": 0.159068,
+    "sharpe_hi95": 1.133843,
+    "sharpe_excess": 0.593776,
+    "sharpe_excess_lo95": 0.120798,
+    "sharpe_excess_hi95": 1.088981,
+    "sortino": 0.862855,
+    "max_drawdown": -0.209028,
+    "max_drawdown_start": "2020-02-19",
+    "max_drawdown_trough": "2020-09-23",
+    "calmar": 0.317216,
+    "best_day": 0.032787,
+    "worst_day": -0.042107,
+    "best_month": 0.06956,
+    "worst_month": -0.070894,
+    "positive_months_share": 0.673611,
+    "skew_daily": -0.863391,
+    "excess_kurtosis_daily": 4.964435,
+    "var95_daily": -0.011231,
+    "cvar95_daily": -0.018171,
+    "avg_exposure": 0.852791,
+    "time_in_market": 1.0,
+    "time_in_market_basis": "exposure"
+   },
+   "benchmark": {
+    "start": "2010-01-04",
+    "end": "2021-12-31",
+    "n_days": 3021,
+    "years": 11.988095,
+    "total_return": 4.37345,
+    "cagr": 0.150575,
+    "vol_ann": 0.169435,
+    "sharpe": 0.913132,
+    "sharpe_lo95": 0.476676,
+    "sharpe_hi95": 1.438741,
+    "sharpe_excess": 0.882801,
+    "sharpe_excess_lo95": 0.445036,
+    "sharpe_excess_hi95": 1.3994,
+    "sortino": 1.274317,
+    "max_drawdown": -0.337173,
+    "max_drawdown_start": "2020-02-19",
+    "max_drawdown_trough": "2020-03-23",
+    "calmar": 0.446581,
+    "best_day": 0.090603,
+    "worst_day": -0.109424,
+    "best_month": 0.126983,
+    "worst_month": -0.124871,
+    "positive_months_share": 0.708333,
+    "skew_daily": -0.610317,
+    "excess_kurtosis_daily": 13.321035,
+    "var95_daily": -0.016161,
+    "cvar95_daily": -0.026254,
+    "avg_exposure": null,
+    "time_in_market": 0.99669,
+    "time_in_market_basis": "nonzero_return"
+   },
+   "bench_ew": null,
+   "relative": {
+    "n_days": 3021,
+    "beta": 0.510818,
+    "alpha_basis": "excess",
+    "alpha_ann": -0.011298,
+    "alpha_t": -0.579982,
+    "tracking_error_ann": 0.106793,
+    "active_return_ann": -0.084475,
+    "excess_cagr": -0.084268,
+    "information_ratio": -0.791017,
+    "information_ratio_lo95": -1.247244,
+    "information_ratio_hi95": -0.451291,
+    "up_capture": 0.610613,
+    "down_capture": 0.640887,
+    "correlation": 0.789268,
+    "n_months": 144,
+    "months_beating_share": 0.298611,
+    "n_years": 12,
+    "years_beating_share": 0.083333
+   }
+  },
+  "holdout": {
+   "name": "holdout",
+   "label": "Holdout",
+   "available": true,
+   "note": "kept out of the design, but read 2 times since, so no longer untouched",
+   "n_days": 1241,
+   "start": "2022-01-03",
+   "end": "2026-12-11",
+   "strategy": {
+    "start": "2022-01-03",
+    "end": "2026-12-11",
+    "n_days": 1241,
+    "years": 4.924603,
+    "total_return": 0.356562,
+    "cagr": 0.063882,
+    "vol_ann": 0.11671,
+    "sharpe": 0.589074,
+    "sharpe_lo95": -0.257797,
+    "sharpe_hi95": 1.461393,
+    "sharpe_excess": 0.242294,
+    "sharpe_excess_lo95": -0.583249,
+    "sharpe_excess_hi95": 1.104958,
+    "sortino": 0.818983,
+    "max_drawdown": -0.211346,
+    "max_drawdown_start": "2022-01-03",
+    "max_drawdown_trough": "2022-10-20",
+    "calmar": 0.302263,
+    "best_day": 0.035625,
+    "worst_day": -0.044092,
+    "best_month": 0.090037,
+    "worst_month": -0.073659,
+    "positive_months_share": 0.583333,
+    "skew_daily": -0.431641,
+    "excess_kurtosis_daily": 2.629996,
+    "var95_daily": -0.012356,
+    "cvar95_daily": -0.017304,
+    "avg_exposure": 0.887691,
+    "time_in_market": 1.0,
+    "time_in_market_basis": "exposure"
+   },
+   "benchmark": {
+    "start": "2022-01-03",
+    "end": "2026-12-11",
+    "n_days": 1241,
+    "years": 4.924603,
+    "total_return": 0.582106,
+    "cagr": 0.097633,
+    "vol_ann": 0.175716,
+    "sharpe": 0.617867,
+    "sharpe_lo95": null,
+    "sharpe_hi95": null,
+    "sharpe_excess": 0.387603,
+    "sharpe_excess_lo95": null,
+    "sharpe_excess_hi95": null,
+    "sortino": 0.889535,
+    "max_drawdown": -0.244964,
+    "max_drawdown_start": "2022-01-03",
+    "max_drawdown_trough": "2022-10-12",
+    "calmar": 0.398561,
+    "best_day": 0.105019,
+    "worst_day": -0.058543,
+    "best_month": 0.105053,
+    "worst_month": -0.092446,
+    "positive_months_share": 0.6,
+    "skew_daily": 0.29305,
+    "excess_kurtosis_daily": 8.687368,
+    "var95_daily": -0.016851,
+    "cvar95_daily": -0.025528,
+    "avg_exposure": null,
+    "time_in_market": 0.998388,
+    "time_in_market_basis": "nonzero_return"
+   },
+   "bench_ew": null,
+   "relative": {
+    "n_days": 1241,
+    "beta": 0.45592,
+    "alpha_basis": "excess",
+    "alpha_ann": -0.002779,
+    "alpha_t": -0.072674,
+    "tracking_error_ann": 0.127758,
+    "active_return_ann": -0.039818,
+    "excess_cagr": -0.033751,
+    "information_ratio": -0.311669,
+    "information_ratio_lo95": -1.037214,
+    "information_ratio_hi95": 0.359911,
+    "up_capture": 0.598368,
+    "down_capture": 0.593106,
+    "correlation": 0.686935,
+    "n_months": 60,
+    "months_beating_share": 0.5,
+    "n_years": 5,
+    "years_beating_share": 0.2
+   }
+  },
+  "since_2010": {
+   "name": "since_2010",
+   "label": "2010 onward",
+   "available": true,
+   "note": "Stock-level results before 2010 are survivorship-biased (the data has no delisted stocks); the block since 2010 is the more reliable one.",
+   "n_days": 4262,
+   "start": "2010-01-04",
+   "end": "2026-12-11",
+   "strategy": {
+    "start": "2010-01-04",
+    "end": "2026-12-11",
+    "n_days": 4262,
+    "years": 16.912698,
+    "total_return": 1.928833,
+    "cagr": 0.0656,
+    "vol_ann": 0.111734,
+    "sharpe": 0.624766,
+    "sharpe_lo95": 0.189472,
+    "sharpe_hi95": 1.040178,
+    "sharpe_excess": 0.48675,
+    "sharpe_excess_lo95": 0.064469,
+    "sharpe_excess_hi95": 0.877064,
+    "sortino": 0.849716,
+    "max_drawdown": -0.211346,
+    "max_drawdown_start": "2022-01-03",
+    "max_drawdown_trough": "2022-10-20",
+    "calmar": 0.310393,
+    "best_day": 0.035625,
+    "worst_day": -0.044092,
+    "best_month": 0.090037,
+    "worst_month": -0.073659,
+    "positive_months_share": 0.647059,
+    "skew_daily": -0.721181,
+    "excess_kurtosis_daily": 4.176998,
+    "var95_daily": -0.011708,
+    "cvar95_daily": -0.017974,
+    "avg_exposure": 0.862953,
+    "time_in_market": 1.0,
+    "time_in_market_basis": "exposure"
+   },
+   "benchmark": {
+    "start": "2010-01-04",
+    "end": "2026-12-11",
+    "n_days": 4262,
+    "years": 16.912698,
+    "total_return": 7.501366,
+    "cagr": 0.134901,
+    "vol_ann": 0.171272,
+    "sharpe": 0.824883,
+    "sharpe_lo95": null,
+    "sharpe_hi95": null,
+    "sharpe_excess": 0.73484,
+    "sharpe_excess_lo95": null,
+    "sharpe_excess_hi95": null,
+    "sortino": 1.161855,
+    "max_drawdown": -0.337173,
+    "max_drawdown_start": "2020-02-19",
+    "max_drawdown_trough": "2020-03-23",
+    "calmar": 0.400095,
+    "best_day": 0.105019,
+    "worst_day": -0.109424,
+    "best_month": 0.126983,
+    "worst_month": -0.124871,
+    "positive_months_share": 0.676471,
+    "skew_daily": -0.327499,
+    "excess_kurtosis_daily": 11.817961,
+    "var95_daily": -0.016426,
+    "cvar95_daily": -0.026094,
+    "avg_exposure": null,
+    "time_in_market": 0.997184,
+    "time_in_market_basis": "nonzero_return"
+   },
+   "bench_ew": null,
+   "relative": {
+    "n_days": 4262,
+    "beta": 0.494006,
+    "alpha_basis": "excess",
+    "alpha_ann": -0.00779,
+    "alpha_t": -0.438511,
+    "tracking_error_ann": 0.113291,
+    "active_return_ann": -0.071472,
+    "excess_cagr": -0.069301,
+    "information_ratio": -0.630874,
+    "information_ratio_lo95": -0.963322,
+    "information_ratio_hi95": -0.355286,
+    "up_capture": 0.606839,
+    "down_capture": 0.625479,
+    "correlation": 0.757277,
+    "n_months": 204,
+    "months_beating_share": 0.357843,
+    "n_years": 17,
+    "years_beating_share": 0.117647
+   }
+  }
+ },
+ "curves": null,
+ "tables": {
+  "calendar_years": [
+   {
+    "year": 2010,
+    "strategy": 0.000716,
+    "benchmark": 0.150562,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.149846,
+    "n_days": 252,
+    "partial": false
+   },
+   {
+    "year": 2011,
+    "strategy": -0.010301,
+    "benchmark": 0.01895,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.029251,
+    "n_days": 252,
+    "partial": false
+   },
+   {
+    "year": 2012,
+    "strategy": 0.092877,
+    "benchmark": 0.159904,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.067026,
+    "n_days": 250,
+    "partial": false
+   },
+   {
+    "year": 2013,
+    "strategy": 0.247241,
+    "benchmark": 0.323078,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.075837,
+    "n_days": 252,
+    "partial": false
+   },
+   {
+    "year": 2014,
+    "strategy": 0.09403,
+    "benchmark": 0.134638,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.040607,
+    "n_days": 252,
+    "partial": false
+   },
+   {
+    "year": 2015,
+    "strategy": -0.066077,
+    "benchmark": 0.012343,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.078421,
+    "n_days": 252,
+    "partial": false
+   },
+   {
+    "year": 2016,
+    "strategy": 0.095536,
+    "benchmark": 0.119979,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.024443,
+    "n_days": 252,
+    "partial": false
+   },
+   {
+    "year": 2017,
+    "strategy": 0.187174,
+    "benchmark": 0.217054,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.02988,
+    "n_days": 251,
+    "partial": false
+   },
+   {
+    "year": 2018,
+    "strategy": -0.009706,
+    "benchmark": -0.04569,
+    "bench_ew": null,
+    "excess_vs_benchmark": 0.035984,
+    "n_days": 251,
+    "partial": false
+   },
+   {
+    "year": 2019,
+    "strategy": 0.116636,
+    "benchmark": 0.312239,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.195603,
+    "n_days": 252,
+    "partial": false
+   },
+   {
+    "year": 2020,
+    "strategy": -0.078486,
+    "benchmark": 0.183316,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.261802,
+    "n_days": 253,
+    "partial": false
+   },
+   {
+    "year": 2021,
+    "strategy": 0.181029,
+    "benchmark": 0.287288,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.106259,
+    "n_days": 252,
+    "partial": false
+   },
+   {
+    "year": 2022,
+    "strategy": -0.174429,
+    "benchmark": -0.181754,
+    "bench_ew": null,
+    "excess_vs_benchmark": 0.007324,
+    "n_days": 251,
+    "partial": false
+   },
+   {
+    "year": 2023,
+    "strategy": 0.172134,
+    "benchmark": 0.261758,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.089624,
+    "n_days": 250,
+    "partial": false
+   },
+   {
+    "year": 2024,
+    "strategy": 0.21966,
+    "benchmark": 0.248865,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.029205,
+    "n_days": 252,
+    "partial": false
+   },
+   {
+    "year": 2025,
+    "strategy": 0.117732,
+    "benchmark": 0.177191,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.059458,
+    "n_days": 250,
+    "partial": false
+   },
+   {
+    "year": 2026,
+    "strategy": 0.028329,
+    "benchmark": 0.042349,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.01402,
+    "n_days": 238,
+    "partial": true
+   }
+  ],
+  "monthly_grid": null,
+  "drawdowns": [
+   {
+    "start": "2022-01-03",
+    "trough": "2022-10-20",
+    "recovery": "2024-02-02",
+    "recovered": true,
+    "depth": -0.211346,
+    "length_days": 760,
+    "days_to_trough": 290,
+    "days_to_recover": 470
+   },
+   {
+    "start": "2020-02-19",
+    "trough": "2020-09-23",
+    "recovery": "2021-08-12",
+    "recovered": true,
+    "depth": -0.209028,
+    "length_days": 540,
+    "days_to_trough": 217,
+    "days_to_recover": 323
+   },
+   {
+    "start": "2015-05-21",
+    "trough": "2016-01-20",
+    "recovery": "2017-01-06",
+    "recovered": true,
+    "depth": -0.169751,
+    "length_days": 596,
+    "days_to_trough": 244,
+    "days_to_recover": 352
+   },
+   {
+    "start": "2011-04-29",
+    "trough": "2011-08-08",
+    "recovery": "2012-03-19",
+    "recovered": true,
+    "depth": -0.125089,
+    "length_days": 325,
+    "days_to_trough": 101,
+    "days_to_recover": 224
+   },
+   {
+    "start": "2018-01-26",
+    "trough": "2018-10-29",
+    "recovery": "2019-11-25",
+    "recovered": true,
+    "depth": -0.118282,
+    "length_days": 668,
+    "days_to_trough": 276,
+    "days_to_recover": 392
+   }
+  ],
+  "monthly_histogram": null
+ },
+ "regimes": {
+  "direction": [
+   {
+    "regime": "benchmark up months",
+    "n_months": 102,
+    "strategy_ann_return": 0.237278,
+    "benchmark_ann_return": 0.453247,
+    "strategy_hit_rate": 0.911765,
+    "benchmark_hit_rate": 1.0,
+    "strategy_avg_month": 0.018038,
+    "benchmark_avg_month": 0.031937
+   },
+   {
+    "regime": "benchmark down months",
+    "n_months": 42,
+    "strategy_ann_return": -0.257086,
+    "benchmark_ann_return": -0.347785,
+    "strategy_hit_rate": 0.095238,
+    "benchmark_hit_rate": 0.0,
+    "strategy_avg_month": -0.02422,
+    "benchmark_avg_month": -0.03459
+   }
+  ],
+  "volatility": [
+   {
+    "regime": "high benchmark volatility",
+    "n_months": 72,
+    "strategy_ann_return": -0.073749,
+    "benchmark_ann_return": -0.015879,
+    "strategy_hit_rate": 0.513889,
+    "benchmark_hit_rate": 0.513889,
+    "strategy_avg_month": -0.005994,
+    "benchmark_avg_month": -0.000171
+   },
+   {
+    "regime": "low benchmark volatility",
+    "n_months": 72,
+    "strategy_ann_return": 0.227383,
+    "benchmark_ann_return": 0.344808,
+    "strategy_hit_rate": 0.833333,
+    "benchmark_hit_rate": 0.902778,
+    "strategy_avg_month": 0.01742,
+    "benchmark_avg_month": 0.025237
+   }
+  ],
+  "volatility_median_ann": 0.116432,
+  "stress": []
+ },
+ "trades": null,
+ "sensitivity": {
+  "metric": "sharpe",
+  "period": [
+   "2010-01-04",
+   "2021-12-31"
+  ],
+  "axes": {
+   "L": [
+    21,
+    42,
+    63
+   ]
+  },
+  "chosen": {
+   "L": 63
+  },
+  "n_trials_total": 106,
+  "n_rows": 3,
+  "rows": [
+   {
+    "params": {
+     "L": 21
+    },
+    "is": 0.520372,
+    "oos": 0.624416,
+    "cagr": null,
+    "max_dd": null,
+    "trades": null
+   },
+   {
+    "params": {
+     "L": 42
+    },
+    "is": 0.543924,
+    "oos": 0.634302,
+    "cagr": null,
+    "max_dd": null,
+    "trades": null
+   },
+   {
+    "params": {
+     "L": 63
+    },
+    "is": 0.549043,
+    "oos": 0.633705,
+    "cagr": null,
+    "max_dd": null,
+    "trades": null
+   }
+  ],
+  "grids": [],
+  "is_vs_oos_points": [
+   {
+    "params": {
+     "L": 21
+    },
+    "is": 0.520372,
+    "oos": 0.624416
+   },
+   {
+    "params": {
+     "L": 42
+    },
+    "is": 0.543924,
+    "oos": 0.634302
+   },
+   {
+    "params": {
+     "L": 63
+    },
+    "is": 0.549043,
+    "oos": 0.633705
+   }
+  ],
+  "is_summary": {
+   "min": 0.520372,
+   "median": 0.543924,
+   "max": 0.549043,
+   "share_positive": 1.0,
+   "chosen": 0.549043,
+   "chosen_percentile": 1.0
+  }
+ },
+ "folds": {
+  "folds": [
+   {
+    "train": [
+     "2008-01-03",
+     "2009-12-23"
+    ],
+    "test": [
+     "2010-01-04",
+     "2010-12-31"
+    ],
+    "params": {
+     "L": 42
+    },
+    "train_metric": 0.039922,
+    "test_metric": 0.035055,
+    "metric": "sharpe"
+   },
+   {
+    "train": [
+     "2008-01-03",
+     "2010-12-23"
+    ],
+    "test": [
+     "2011-01-03",
+     "2011-12-30"
+    ],
+    "params": {
+     "L": 42
+    },
+    "train_metric": 0.03291,
+    "test_metric": -0.041951,
+    "metric": "sharpe"
+   },
+   {
+    "train": [
+     "2008-01-03",
+     "2011-12-22"
+    ],
+    "test": [
+     "2012-01-03",
+     "2012-12-31"
+    ],
+    "params": {
+     "L": 42
+    },
+    "train_metric": 0.007314,
+    "test_metric": 0.872181,
+    "metric": "sharpe"
+   },
+   {
+    "train": [
+     "2008-01-03",
+     "2012-12-21"
+    ],
+    "test": [
+     "2013-01-02",
+     "2013-12-31"
+    ],
+    "params": {
+     "L": 42
+    },
+    "train_metric": 0.193857,
+    "test_metric": 2.05131,
+    "metric": "sharpe"
+   },
+   {
+    "train": [
+     "2008-01-03",
+     "2013-12-23"
+    ],
+    "test": [
+     "2014-01-02",
+     "2014-12-31"
+    ],
+    "params": {
+     "L": 42
+    },
+    "train_metric": 0.488671,
+    "test_metric": 0.864669,
+    "metric": "sharpe"
+   },
+   {
+    "train": [
+     "2008-01-03",
+     "2014-12-23"
+    ],
+    "test": [
+     "2015-01-02",
+     "2015-12-31"
+    ],
+    "params": {
+     "L": 63
+    },
+    "train_metric": 0.593831,
+    "test_metric": -0.5067,
+    "metric": "sharpe"
+   },
+   {
+    "train": [
+     "2008-01-03",
+     "2015-12-23"
+    ],
+    "test": [
+     "2016-01-04",
+     "2016-12-30"
+    ],
+    "params": {
+     "L": 63
+    },
+    "train_metric": 0.446797,
+    "test_metric": 0.866991,
+    "metric": "sharpe"
+   },
+   {
+    "train": [
+     "2008-01-03",
+     "2016-12-22"
+    ],
+    "test": [
+     "2017-01-03",
+     "2017-12-29"
+    ],
+    "params": {
+     "L": 63
+    },
+    "train_metric": 0.490022,
+    "test_metric": 2.412233,
+    "metric": "sharpe"
+   },
+   {
+    "train": [
+     "2008-01-03",
+     "2017-12-21"
+    ],
+    "test": [
+     "2018-01-02",
+     "2018-12-31"
+    ],
+    "params": {
+     "L": 63
+    },
+    "train_metric": 0.594606,
+    "test_metric": -0.182423,
+    "metric": "sharpe"
+   },
+   {
+    "train": [
+     "2008-01-03",
+     "2018-12-21"
+    ],
+    "test": [
+     "2019-01-02",
+     "2019-12-31"
+    ],
+    "params": {
+     "L": 63
+    },
+    "train_metric": 0.517544,
+    "test_metric": 1.006292,
+    "metric": "sharpe"
+   },
+   {
+    "train": [
+     "2008-01-03",
+     "2019-12-23"
+    ],
+    "test": [
+     "2020-01-02",
+     "2020-12-31"
+    ],
+    "params": {
+     "L": 63
+    },
+    "train_metric": 0.553924,
+    "test_metric": -0.488436,
+    "metric": "sharpe"
+   },
+   {
+    "train": [
+     "2008-01-03",
+     "2020-12-23"
+    ],
+    "test": [
+     "2021-01-04",
+     "2021-12-31"
+    ],
+    "params": {
+     "L": 21
+    },
+    "train_metric": 0.416819,
+    "test_metric": 1.631664,
+    "metric": "sharpe"
+   }
+  ],
+  "points": [
+   {
+    "test_start": "2010-01-04",
+    "test_end": "2010-12-31",
+    "train_metric": 0.039922,
+    "test_metric": 0.035055,
+    "params": {
+     "L": 42
+    }
+   },
+   {
+    "test_start": "2011-01-03",
+    "test_end": "2011-12-30",
+    "train_metric": 0.03291,
+    "test_metric": -0.041951,
+    "params": {
+     "L": 42
+    }
+   },
+   {
+    "test_start": "2012-01-03",
+    "test_end": "2012-12-31",
+    "train_metric": 0.007314,
+    "test_metric": 0.872181,
+    "params": {
+     "L": 42
+    }
+   },
+   {
+    "test_start": "2013-01-02",
+    "test_end": "2013-12-31",
+    "train_metric": 0.193857,
+    "test_metric": 2.05131,
+    "params": {
+     "L": 42
+    }
+   },
+   {
+    "test_start": "2014-01-02",
+    "test_end": "2014-12-31",
+    "train_metric": 0.488671,
+    "test_metric": 0.864669,
+    "params": {
+     "L": 42
+    }
+   },
+   {
+    "test_start": "2015-01-02",
+    "test_end": "2015-12-31",
+    "train_metric": 0.593831,
+    "test_metric": -0.5067,
+    "params": {
+     "L": 63
+    }
+   },
+   {
+    "test_start": "2016-01-04",
+    "test_end": "2016-12-30",
+    "train_metric": 0.446797,
+    "test_metric": 0.866991,
+    "params": {
+     "L": 63
+    }
+   },
+   {
+    "test_start": "2017-01-03",
+    "test_end": "2017-12-29",
+    "train_metric": 0.490022,
+    "test_metric": 2.412233,
+    "params": {
+     "L": 63
+    }
+   },
+   {
+    "test_start": "2018-01-02",
+    "test_end": "2018-12-31",
+    "train_metric": 0.594606,
+    "test_metric": -0.182423,
+    "params": {
+     "L": 63
+    }
+   },
+   {
+    "test_start": "2019-01-02",
+    "test_end": "2019-12-31",
+    "train_metric": 0.517544,
+    "test_metric": 1.006292,
+    "params": {
+     "L": 63
+    }
+   },
+   {
+    "test_start": "2020-01-02",
+    "test_end": "2020-12-31",
+    "train_metric": 0.553924,
+    "test_metric": -0.488436,
+    "params": {
+     "L": 63
+    }
+   },
+   {
+    "test_start": "2021-01-04",
+    "test_end": "2021-12-31",
+    "train_metric": 0.416819,
+    "test_metric": 1.631664,
+    "params": {
+     "L": 21
+    }
+   }
+  ],
+  "n_folds": 12,
+  "mean_train_metric": 0.364685,
+  "mean_test_metric": 0.710074,
+  "share_positive_test": 0.666667,
+  "n_param_changes": 2
+ },
+ "costs": {
+  "x_key": "cost_mult",
+  "x_label": "multiple of the base cost",
+  "levels": [
+   {
+    "cost_mult": 0.0,
+    "sharpe": 0.620288,
+    "cagr": 0.069412,
+    "headline_metric": 0.620288
+   },
+   {
+    "cost_mult": 0.5,
+    "sharpe": 0.607043,
+    "cagr": 0.067859,
+    "headline_metric": 0.607043
+   },
+   {
+    "cost_mult": 1.0,
+    "sharpe": 0.593776,
+    "cagr": 0.066307,
+    "headline_metric": 0.593776
+   },
+   {
+    "cost_mult": 2.0,
+    "sharpe": 0.567181,
+    "cagr": 0.063209,
+    "headline_metric": 0.567181
+   },
+   {
+    "cost_mult": 4.0,
+    "sharpe": 0.51379,
+    "cagr": 0.057033,
+    "headline_metric": 0.51379
+   },
+   {
+    "cost_mult": 8.0,
+    "sharpe": 0.406524,
+    "cagr": 0.044768,
+    "headline_metric": 0.406524
+   }
+  ],
+  "breakeven_sharpe": {
+   "breakeven": 23.159509,
+   "extrapolated": true,
+   "note": "extrapolated linearly beyond the highest measured cost level"
+  },
+  "breakeven_cagr": {
+   "breakeven": 22.599705,
+   "extrapolated": true,
+   "note": "extrapolated linearly beyond the highest measured cost level"
+  }
+ },
+ "data_notes": [
+  "For long stretches this book holds a single security, so its daily returns would give away that security's prices. The data licence does not allow that: only finished statistics are shown, no curve and no monthly table."
+ ],
+ "daily_withheld": true,
+ "withheld_note": "For long stretches this book holds a single security, so its daily returns would give away that security's prices. The data licence does not allow that: only finished statistics are shown, no curve and no monthly table."
+}

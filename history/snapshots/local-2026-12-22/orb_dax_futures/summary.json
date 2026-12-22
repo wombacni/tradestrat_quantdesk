@@ -1,0 +1,82 @@
+{
+ "id": "orb_dax_futures",
+ "name": "Opening range breakout, DAX at futures costs",
+ "family": "opening",
+ "stage": "research",
+ "verdict": "no_edge",
+ "verdict_text": "Positive, but the 95% range includes zero: luck explains it as well.",
+ "metric": "sharpe",
+ "benchmark": null,
+ "universe": "DAX at the assumed costs of a small DAX future, at most one trade a day with all the capital, closed the same day",
+ "point": 0.48732792808819314,
+ "lo": -0.10480374110587655,
+ "hi": 1.0866953564414858,
+ "double_cost": 0.22748545858795566,
+ "deflated_sharpe": 0.0025787142794656084,
+ "deflated_sharpe_basis": "spread of the trial Sharpes in trials.json",
+ "deflated_sharpe_trial_spread": 0.0025787142794656084,
+ "deflated_sharpe_null_variance": 0.04844198428967629,
+ "n_trials": 364,
+ "period": [
+  "2016-10-04",
+  "2023-12-29"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Dukascopy Germany 40 CFD 1-minute bid quotes, T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.48732792808819314,
+ "total_sharpe": 0.6518720884291644,
+ "alpha_ann": 0.05543046021746017,
+ "alpha_t": 1.4423672613919076,
+ "beta": -0.03294351881420178,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "Settings were re-chosen every year from earlier years only, but the lower cost level was tried after the result at higher cost was known, and the years from 2024 had been read before.",
+ "execution": "It watches the first minutes after the open, then buys or sells with a market or stop order and closes the same day; no closing price is used to decide.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "holdout": {
+  "period": [
+   "2024-01-02",
+   "2026-12-11"
+  ],
+  "point": 0.8092502396755233,
+  "lo": -0.3073398366403505,
+  "hi": 1.751753499570276,
+  "read_count": 3,
+  "double_cost": 0.6172625694436444,
+  "excess_sharpe": 0.8092502396755233,
+  "total_sharpe": 1.2898535020426938,
+  "alpha_ann": 0.07769625019809895,
+  "alpha_t": 1.3471865284968163
+ },
+ "upper_bound": null,
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "hold",
+  "reason": "The best result beyond the market of all, but about what the luckiest of 30 rules without skill would show, and Alpaca does not offer the DAX."
+ },
+ "correction": "The cost table now follows the same trades as the headline, spare cash earns T-bills, and the deflated Sharpe now uses the spread of the settings tried.",
+ "supersedes": {
+  "run": "local-2026-12-14",
+  "metric": "sharpe",
+  "point": 0.4873279280881932,
+  "lo": -0.10480374110587648,
+  "hi": 1.0866953564414858,
+  "double_cost": 0.22748545858795566,
+  "deflated_sharpe": 0.04844198428967629,
+  "verdict": "inconclusive",
+  "sharpe_basis": "total",
+  "holdout": 0.8092502396755236
+ },
+ "caveats": [
+  "Prices are a broker's bid quote for a contract on the DAX (CFD), not the Xetra index or the future.",
+  "The future's price gap to the index, its roll and its longer trading day are not modelled.",
+  "Costs are an assumption (about 1.5 index points for a buy and a sale); the broker fee was not verified.",
+  "The paper broker used here (Alpaca) does not offer the DAX."
+ ],
+ "parent": "open_eu_orb"
+}

@@ -1,0 +1,45 @@
+# Verdicts of the independent audit of 22 Dec 2026 (docs/research/next-level/audit/AUDIT.md), shown on
+# the strategies page. improve = worth further work; hold = record stays as it is; retire = closed, no
+# further work. The verdicts are the audit's; reasons were brought in line with the corrected figures on
+# 22 Dec 2026 (corrections.md). Copied into every record by quantdesk/evidence.py. Not a parameter of any strategy and
+# without effect on the paper account.
+
+# Configurations tried, each research programme counted once (audit/recompute_headlines.md, section 4).
+trial_programmes: {index and ETF reversal: 75, momentum rotation: 144, opening range: 549, pairs: 64, pullback: 85,
+                   breakout setups: 181, residual reversal: 10, momentum swing: 202, sector relative: 30, VIX: 106, books: 3}
+
+strategies:
+  meanrev_etf_opt_1540: {verdict: improve, reason: "The only rule with a visible effect that can be traded, but ten days supply all of its return beyond the market and it was tested on SPY and QQQ only."}
+  portfolio_core: {verdict: improve, reason: "Two of its three parts are the same bet on momentum, and the third is mostly in cash."}
+  mom_rot_ndx100: {verdict: improve, reason: "Real momentum exposure, but only five names, very high volatility, and gains that come from a handful of stocks."}
+  mom_rot_sp500: {verdict: improve, reason: "The same bet as the Nasdaq-100 book; it keeps up with SPY only on its own rebalancing day."}
+  dual_momentum_etf: {verdict: improve, reason: "In effect a trend rule on SPY that holds one fund at a time; nothing is left once the trend is counted."}
+  orb_dax_futures: {verdict: hold, reason: "The best result beyond the market of all, but about what the luckiest of 30 rules without skill would show, and Alpaca does not offer the DAX."}
+  open_eu_orb: {verdict: hold, reason: "The same rule as the DAX futures version at higher cost; almost nothing is left at double cost."}
+  mom_rot_sectors: {verdict: hold, reason: "Ordinary momentum exposure with nothing left beyond it, on a fund list chosen with hindsight."}
+  pairs_coint: {verdict: hold, reason: "Adds next to nothing to T-bills with about 3% of the capital at work, and has lost since 2022."}
+  portfolio_multi: {verdict: retire, reason: "Almost all of its weight sits in the pairs, so it hardly moves and earns almost nothing."}
+  meanrev_index_etf: {verdict: retire, reason: "The published result needed the closing price it traded at; one day later nothing is left beyond the market."}
+  meanrev_etf_opt: {verdict: retire, reason: "When it has to wait for the next close, nothing significant is left beyond the market. Only the 15:40 form, which the paper account trades, is worth keeping."}
+  vix_term_regime: {verdict: retire, reason: "A trend rule on SPY in disguise that lagged the market after 2022 with a deeper drawdown than SPY."}
+  vix_vrp_spy: {verdict: retire, reason: "Holds two thirds of the market's risk and adds nothing to it."}
+  open_us_orb: {verdict: retire, reason: "No edge on the US index funds."}
+  vix_spike_spy: {verdict: retire, reason: "Only about 15 episodes, and it lost heavily in 2008."}
+  sector_rel_high_leaders: {verdict: retire, reason: "Market exposure, with a return below what that exposure alone would give."}
+  sector_rel_resid_mom: {verdict: retire, reason: "Moves almost exactly like SPY and earns slightly less."}
+  meanrev_etf_fresh: {verdict: retire, reason: "Traded one day later, the rule shows no edge on the 22 other funds."}
+  swing_ndx100: {verdict: retire, reason: "Rarely invested and no return beyond the market."}
+  sector_rel_reversal_event: {verdict: retire, reason: "No edge even before costs."}
+  sector_rel_reversal_monthly: {verdict: retire, reason: "No edge even before costs."}
+  sector_rel_reversal_conditioned: {verdict: retire, reason: "Hardly any edge before costs and none after them."}
+  qm_episodic_pivot: {verdict: retire, reason: "Needed the closing price it traded at, lived off a few outliers, and has lost since 2024."}
+  pullback_stocks_st: {verdict: retire, reason: "It is 95% SPY, and the stock part takes return away."}
+  meanrev_etf_book: {verdict: retire, reason: "Traded one day later, the result falls to zero and trails the market."}
+  swing_sp500: {verdict: retire, reason: "No return beyond the market, and it has lost since 2022."}
+  qm_parabolic_short: {verdict: retire, reason: "The result came from selling at the closing price that gave the signal; one day later it loses, and the cost of borrowing is unknown."}
+  qm_breakout: {verdict: retire, reason: "Its trades lose money even before costs."}
+  resid_reversal_sp500: {verdict: retire, reason: "Trading costs are larger than what the rule earns."}
+  pairs_distance: {verdict: retire, reason: "Its trades lose money even before costs."}
+
+# all 18 VIX overlay tests (ids "<strategy>__ov_o1..o3")
+overlays: {verdict: retire, reason: "Overlays on existing strategies lowered the result in 16 of 18 cases since 2022."}

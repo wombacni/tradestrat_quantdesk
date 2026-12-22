@@ -1,0 +1,277 @@
+{
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), 1-minute bars of all US exchanges for SPY and QQQ from 2016, T-bill rate FRED DTB3",
+ "data_source": "Local store: Yahoo daily bars (adjusted, corrected), 1-minute bars of all US exchanges for SPY and QQQ from 2016, T-bill rate FRED DTB3",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/reversal.py",
+ "universe": "SPY and QQQ only, a quarter of the money each, otherwise cash. The paper account also trades IWM and DIA and reads prices from the IEX exchange only; neither could be tested.",
+ "execution": "At 15:40 New York time it reads each fund's price, high and low of the day so far and trades at that day's official close (20 minutes before the close on short days).",
+ "lag": 0,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost; ret_2x and ret_gross are the same path at double and at zero cost",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2016-01-04",
+   "end": "2021-12-31",
+   "n_days": 1511,
+   "point": 0.804948530551105,
+   "lo": 0.24559579358976052,
+   "hi": 1.3828302542296493,
+   "double_cost": 0.7103549234392663,
+   "excess_sharpe": 0.804948530551105,
+   "excess_lo": 0.24559579358976052,
+   "excess_hi": 1.3828302542296493,
+   "total_sharpe": 1.0134502606282865,
+   "information_ratio": -0.8060197172608524,
+   "cagr": 0.04649279763292813,
+   "vol_ann": 0.045873366603305626,
+   "max_drawdown": -0.05175892975974916,
+   "avg_exposure": 0.07412309728656519,
+   "cost_per_year": 0.0044446062210456655,
+   "interest_per_year": 0.00881673395102581,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.9222896738388393,
+   "benchmark_cagr": 0.1727681938768788,
+   "alpha_ann": 0.014261874450720797,
+   "alpha_t": 0.880101268105659,
+   "beta": 0.13647101560008565,
+   "r2": 0.2871178512642437
+  },
+  "holdout": {
+   "start": "2022-01-03",
+   "end": "2026-12-11",
+   "n_days": 1241,
+   "point": 0.7681396916331766,
+   "lo": 0.2244390739636336,
+   "hi": 1.2971060744941028,
+   "double_cost": 0.6643318767611074,
+   "excess_sharpe": 0.7681396916331766,
+   "excess_lo": 0.2244390739636336,
+   "excess_hi": 1.2971060744941028,
+   "total_sharpe": 1.463547694441061,
+   "information_ratio": -0.15922510224666414,
+   "cagr": 0.08695001281194048,
+   "vol_ann": 0.05812189306376069,
+   "max_drawdown": -0.039711855563416054,
+   "avg_exposure": 0.10535858178887994,
+   "cost_per_year": 0.006142626913779211,
+   "interest_per_year": 0.03652391015310234,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.38760270764739546,
+   "benchmark_cagr": 0.09763302213204139,
+   "alpha_ann": 0.030864034868237376,
+   "alpha_t": 1.798646126848032,
+   "beta": 0.20136341635671914,
+   "r2": 0.37148510822993486
+  }
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": "QQQ",
+  "share_of_days": 0.04251453488372093,
+  "longest_run_days": 4,
+  "publish_daily": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row"
+ },
+ "known_biases": [
+  "1-minute trade prices, not quotes; the official close stands in for the closing auction fill.",
+  "Yahoo adjusted daily open, high, low and close; highs and lows are the least exact of these fields.",
+  "Costs are a flat charge per trade and side; no price impact.",
+  "Tested on SPY and QQQ only; the paper account also trades IWM and DIA, which could not be tested.",
+  "The paper account reads the IEX exchange feed, whose high and low of the day can differ from the whole market; that could not be tested. Live it decides at 15:38.",
+  "Its 10 best days out of 2,752 supply 100% of its return beyond the market.",
+  "Costs are 2 basis points a side."
+ ],
+ "compare": {
+  "steps": [
+   {
+    "step": "old published",
+    "dev": 0.82,
+    "holdout": 0.83
+   },
+   {
+    "step": "reproduced: stored prices, old calendar, price only",
+    "dev": 0.8208434831970752,
+    "holdout": 0.8341809274149171
+   },
+   {
+    "step": "corrected prices, NYSE days only",
+    "dev": 0.8208434831970752,
+    "holdout": 0.8351905731704602
+   },
+   {
+    "step": "T-bill interest on uninvested money (total return)",
+    "dev": 1.0134502606282865,
+    "holdout": 1.463547694441061
+   },
+   {
+    "step": "Sharpe above the T-bill (final)",
+    "dev": 0.804948530551105,
+    "holdout": 0.7681396916331766
+   }
+  ],
+  "old_figures_reproduced": {
+   "dev": {
+    "published": 0.82,
+    "reproduced": 0.8208434831970752
+   },
+   "holdout": {
+    "published": 0.83,
+    "reproduced": 0.8341809274149171
+   }
+  },
+  "same_two_funds_daily_bars_same_close": {
+   "dev": {
+    "price_only": 1.1879422708864285,
+    "total": 1.3740848082195947,
+    "excess": 1.1716534278575021
+   },
+   "holdout": {
+    "price_only": 0.8992083580785495,
+    "total": 1.602304653869267,
+    "excess": 0.827209349929071
+   }
+  },
+  "same_two_funds_daily_bars_one_day_late": {
+   "dev": {
+    "price_only": 0.420156877622858,
+    "total": 0.5983767791426032,
+    "excess": 0.4059847925839295
+   },
+   "holdout": {
+    "price_only": 0.7956244843904202,
+    "total": 1.5339621902233098,
+    "excess": 0.7127993920581172
+   }
+  },
+  "best_10_days": {
+   "all": {
+    "days": 2752,
+    "share_of_return_above_t_bill": 0.7074806808751415,
+    "share_of_alpha": 1.003653646476771,
+    "sharpe_without_best_days": 0.2899919377286979,
+    "alpha_without_best_alpha_days": {
+     "alpha_ann": 0.0031253997134168075,
+     "alpha_t": 0.32781173833055005,
+     "beta": 0.13101402161302564,
+     "r2": 0.26105059280366494
+    }
+   },
+   "dev": {
+    "days": 1511,
+    "share_of_return_above_t_bill": 1.0603729207269288,
+    "share_of_alpha": 2.0975323828683314,
+    "sharpe_without_best_days": -0.07033257433310168,
+    "alpha_without_best_alpha_days": {
+     "alpha_ann": -0.010487207337531121,
+     "alpha_t": -0.8093516017579874,
+     "beta": 0.0977869856907206,
+     "r2": 0.21916502729500575
+    }
+   },
+   "holdout": {
+    "days": 1241,
+    "share_of_return_above_t_bill": 1.0321780800892446,
+    "share_of_alpha": 0.9754890236977819,
+    "sharpe_without_best_days": -0.03215984549617307,
+    "alpha_without_best_alpha_days": {
+     "alpha_ann": 0.0009658429324089341,
+     "alpha_t": 0.06172493043299871,
+     "beta": 0.14790750356658844,
+     "r2": 0.2800197757600721
+    }
+   }
+  },
+  "same_position_as_the_same_close_rule": 0.8615552325581395,
+  "days_with_a_data_hole": 0,
+  "settings_chosen_on_earlier_years_at_same_close": {
+   "2011": {
+    "ibs_entry": 0.1,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "2012": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "2013": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "2014": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "2015": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "2016": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "2017": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "2018": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "2019": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "2020": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "2021": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "2022": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "2023": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "2024": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "2025": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "2026": {
+    "ibs_entry": 0.1,
+    "exit": "max_3d",
+    "regime": "none"
+   }
+  },
+  "old_21_dec_file": {
+   "dev_2016_2021": 0.8208434831970752,
+   "holdout_2022_on": 0.8341809274149171
+  }
+ },
+ "costs": "2 bp per side on every unit of weight traded",
+ "selection_note": "the walk-forward choice of 14 Dec (daily bars, same close, earlier years only), re-derived on corrected data for every test year 2016-2021: the same setting in each"
+}
