@@ -173,7 +173,8 @@ parameters `config/radar.yaml`; design and file contract in `docs/SECTOR_RADAR.m
   (strongest signal at least 2×, ranked by score), **leaders** and **laggards** per horizon (at least
   1× usual in that direction, ranked by the gap), **largest** (by weight). A list can be short or empty.
 - Tags have fixed rules (`config/radar.yaml`), e.g. "strong week in a weak quarter" (1 week at least
-  +1×, 3 months at most −1×), "one-day jump" (a day beyond 4× usual in the last five sessions).
+  +1×, 3 months at most −1×), "one-day jump" or "drop" (a day in the last five sessions with a gap beyond 4× usual and an own
+  move of at least twice a usual day).
 
 ### Base rates: many unusual stocks are chance
 With a normal distribution 4.55% of stocks pass 2× on any day (about 23 of 500). The page shows that

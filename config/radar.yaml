@@ -131,7 +131,8 @@ tags:
   volume_times: 2.0
   calm_percentile: 0.05
   wild_percentile: 0.95
-  jump_z: 4.0                  # one day beyond this many times the stock's usual gap
+  jump_z: 4.0                  # one day beyond this many times the stock's usual gap ...
+  jump_own: 2.0                # ... with its own move at least this many usual daily moves
   jump_days: 5
 
 checks:

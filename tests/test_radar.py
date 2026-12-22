@@ -283,6 +283,19 @@ def test_tags():
     assert radar.tags_for(row(volp=None, dd=None, z={k: None for k in KEYS}), CFG, False) == []
 
 
+def test_one_day_jump_needs_the_stock_to_move():
+    idx = pd.bdate_range("2026-12-14", periods=7)
+    ret = pd.DataFrame(0.001, index=idx, columns=["up", "down", "flat", "old"])
+    z = ret * 0
+    ewma = ret * 0 + 0.01
+    for name, day, r, gap in (("up", 5, 0.10, 6.0), ("down", 4, -0.07, -4.5),
+                              ("flat", 5, 0.001, -5.0), ("old", 0, 0.2, 9.0)):
+        ret.loc[idx[day], name], z.loc[idx[day], name] = r, gap
+    jumps = radar.one_day_jumps(ret, z, ewma, CFG)
+    assert jumps == {"up": (0.10, "21 Dec"), "down": (-0.07, "18 Dec")}
+    assert radar.tags_for(row(jump=jumps["down"]), CFG, False) == ["one-day drop -7.0% on 18 Dec"]
+
+
 def say(r, on=(), market=False):
     why, text = radar.describe(r, list(on), CFG, market)
     assert not BANNED.search(why + " " + text), text

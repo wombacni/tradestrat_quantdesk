@@ -439,12 +439,28 @@ def _sessions_date(d) -> str:
     return f"{d.day} {d:%b}"
 
 
+def one_day_jumps(ret: pd.DataFrame, z: pd.DataFrame, ewma: pd.DataFrame, cfg: dict) -> dict:
+    """``{ticker: (return, date)}`` of the most unusual day of the last few sessions: the gap to
+    the sector at least ``jump_z`` times usual **and** the stock's own move large in the same
+    direction (a flat stock on a day its sector jumps did not itself jump)."""
+    t = cfg["tags"]
+    own = np.log1p(ret).abs() >= t["jump_own"] * ewma.shift(1)
+    big = (z.abs() >= t["jump_z"]) & own & (np.sign(ret) == np.sign(z))
+    recent = z.abs().where(big).iloc[-t["jump_days"]:]
+    out = {}
+    for name in recent.columns[recent.notna().any()]:
+        day = recent[name].idxmax()
+        out[name] = (float(ret.at[day, name]), _sessions_date(day))
+    return out
+
+
 def tags_for(row: dict, cfg: dict, new: bool) -> list[str]:
     """Tags in plain words, most telling first."""
     t = cfg["tags"]
     out = []
     if row.get("jump"):
-        out.append(f"one-day jump {row['jump'][0] * 100:+.1f}% on {row['jump'][1]}")
+        move, day = row["jump"]
+        out.append(f"one-day {'jump' if move > 0 else 'drop'} {move * 100:+.1f}% on {day}")
     z1w, z3m = row["z"]["1w"], row["z"]["3m"]
     if z1w is not None and z3m is not None:
         if z1w >= t["turn_z"] and z3m <= -t["turn_z"]:
@@ -612,7 +628,8 @@ def build_payload(members: list[dict], frames: dict, splits: dict, asof: date, c
     keys = list(cfg["windows"]["horizons"])
     sessions = [cfg["windows"]["horizons"][k] for k in keys]
     asof_ts = pd.Timestamp(asof)
-    frames = {t: f[f.index <= asof_ts] for t, f in frames.items() if f is not None}
+    frames = {t: f[(f.index <= asof_ts) & ~f.index.duplicated(keep="last")]
+              for t, f in frames.items() if f is not None and len(f)}
     bench = cfg["market"]["etf"]
     etfs = list(cfg["sectors"])
     for e in [bench, *etfs]:
@@ -679,14 +696,7 @@ def build_payload(members: list[dict], frames: dict, splits: dict, asof: date, c
     beta = rm.rolling_beta(m_["lr"], x_sec, cfg["windows"]["beta"], cfg["windows"]["beta_min"])[0]
     beta_h = {k: beta.iloc[-1 - h] if len(index) > h else pd.Series(np.nan, index=tickers)
               for k, h in zip(keys, sessions, strict=True)}
-    days = cfg["tags"]["jump_days"]
-    recent = m_["z_1d"].iloc[-days:]
-    jumps = {}
-    for t in tickers:
-        z = recent[t].abs()
-        if z.max(skipna=True) >= cfg["tags"]["jump_z"]:
-            d = z.idxmax()
-            jumps[t] = (float(m_["ret_1d"].at[d, t]), _sessions_date(d))
+    jumps = one_day_jumps(m_["ret_1d"], m_["z_1d"], m_["ewma"], cfg)
 
     sector_members = {e: [t for t in tickers if sector_of[t] == e] for e in etfs}
     lc = cfg["lists"]
