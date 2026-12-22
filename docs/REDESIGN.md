@@ -32,17 +32,18 @@ at once; none is removed.
   the 50-day average). They become small tiles on the Markets board ("Signals", "Backdrop"), with the list and
   the gauges in their full views.
 
-## Safety net (owner's request: the current design must not be thrown away)
+## Safety net (owner's decisions of 22 Dec 2026)
 
-- The current design is tagged `site-design-2026-12-22` in git.
-- The new site is built beside the current one, in `site/next/`, with its own `index.html` and `assets/`.
-  It reads the same `site/data/`. The live site at the root does not change while the new one is built;
-  the new one can be opened on the live address under `/next/` and tried on the phone as each stage lands.
+- The previous design is kept in git only: tag `site-design-2026-12-22`. The owner decided against a switch in
+  the site and against a `site/classic/` copy ("das sollte einfach nur im git gespeichert sein"). Going back
+  means restoring `site/` from that tag.
+- While it is being built, the new site lives beside the current one in `site/next/`, with its own
+  `index.html` and `assets/`, reading the same `site/data/`. It can be opened on the live address under
+  `/next/` as each stage lands.
 - `site/next/` is self-contained: it imports nothing from `site/assets/`. A module it needs is copied and then
   changed there. So work on the new site cannot break the current one, and the reverse.
-- At the switch (stage 5) the new site moves to the root and the current one moves to `site/classic/`. Both
-  carry a menu entry to open the other ("Classic design" / "New design"), and the choice is remembered on
-  the device. Switching back for everyone is one small change: which of the two the root `index.html` opens.
+- The new design goes live at the root as soon as stages 1 to 4 are complete, without a further go-ahead
+  (owner: "Bitte übernehme es auch dann direkt für Live"). His feedback comes afterwards and is worked in then.
 
 ## What goes where
 
@@ -119,7 +120,7 @@ Before the first close the board says "First close pending" once and shows the b
 
 ### Everywhere
 
-- Brand menu (top left): search ("Find"), theme, data sources and data quality, site changes, design switch.
+- Brand menu (top left): search ("Find"), theme, data sources and data quality, site changes.
 - Search finds markets, sectors, stocks, strategies and books and opens the full view.
 - The explanation sheet and popover, "More", "Show all" and the closed sections work as today.
 
@@ -145,7 +146,7 @@ Every address of the current site keeps working in the new one and opens the mat
 ## Stages
 
 Each stage is merged on its own and can be opened under `/next/` on the live site. The current site is not
-touched before stage 5. Each of stages 1 to 4 starts with its inventory (see "Nothing is dropped") and ends
+touched before stage 5, which follows stage 4 directly. Each of stages 1 to 4 starts with its inventory (see "Nothing is dropped") and ends
 with the row-by-row check against it.
 
 | Stage | Content | Done when |
@@ -155,7 +156,7 @@ with the row-by-row check against it.
 | 2 | **Markets** board and its full views (market list, Sectors with sector and stock, Rotation, volatility, trading hours) | every Markets content of the current site is reachable in the new one |
 | 3 | **Research** board, Leaderboard, Strategy (all tabs and record shapes), Log, new ideas, correlation | the same for Strategies and History |
 | 4 | **Paper** board and Book | the same for the paper book, before and after the first close |
-| 5 | Old addresses; the switch (new site to the root, current one to `site/classic/`, menu entries both ways); `docs/DASHBOARD.md` rewritten for the new design; tests for the new site's scripts; a pass on a real iPhone with the owner | owner's go-ahead for the switch |
+| 5 | The switch: the new site moves from `site/next/` to the root (`site/index.html`, `site/assets/`), the old front end is removed from the tree (it stays in the tag), `/next/` forwards to the root, old addresses are checked once more; the Pages workflow and `scripts/stamp_assets.py` call go back to one folder; the site tests run against the new modules; `docs/DASHBOARD.md` is rewritten for the new design | every address of the old site opens the matching view at the root; tests and the Pages build are green; the live site is checked on phone and laptop sizes |
 
 ## Not part of this
 

@@ -81,7 +81,7 @@ function menuHtml() {
     <div id="found" role="listbox" aria-label="Results"></div>
     <div class="m-theme"><span>Theme</span><div class="seg" role="group" aria-label="Theme">${["dark", "light"].map((t) => `<button type="button" data-set-theme="${t}" aria-pressed="${t === theme}"><span>${t === "dark" ? "Dark" : "Light"}</span></button>`).join("")}</div></div>
     <div class="m-data"><h3>Data sources</h3><p id="m-dq">–</p></div>
-    <div class="m-links"><a href="../#/history">Site changes${icon("external", 14)}</a><a href="../">Current design${icon("external", 14)}</a></div>`;
+    <div class="m-links"><a href="#/research/log/changes">Site changes</a><a href="../">Current design${icon("external", 14)}</a></div>`;
 }
 
 export function openMenu({ focus = false } = {}) {
@@ -171,7 +171,7 @@ function matches(q) {
       .forEach((x) => out.push({ name: x.name, kind: x.id === "market" ? "All stocks" : "Sector and stocks", href: `#/markets/sector/${encodeURIComponent(x.id)}` }));
   }
   rank((lab?.strategies || []).filter((x) => !x.variant_of && has(x.name, x.id)), (x) => x.name)
-    .forEach((x) => out.push({ name: x.name, kind: "Strategy", href: `../#/s/${encodeURIComponent(x.id)}` }));
+    .forEach((x) => out.push({ name: x.name, kind: "Strategy", href: `#/research/s/${encodeURIComponent(x.id)}` }));
   rank((paper?.books || []).filter((x) => has(x.name, x.id)), (x) => x.name)
     .forEach((x) => out.push({ name: x.name, kind: "Book", href: `../#/paper/${encodeURIComponent(x.id)}` }));
   if (radar) {

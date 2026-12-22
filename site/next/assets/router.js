@@ -45,9 +45,12 @@ function parse(hash) {
       : (b === "sector" || b === "stock") && c ? [b, ...rest].join("/") : "";
     return to ? { redirect: `#/markets/${to}` } : { board: "markets" };
   }
+  // addresses of the current site's research pages
+  if (a === "strategies") return { redirect: "#/research" };
+  if (a === "s") return { redirect: b ? `#/research/s/${parts.slice(1).map(enc).join("/")}` : "#/research" };
+  if (a === "history") return { redirect: "#/research/log" };
   if (BOARDS.includes(a) && parts.length === 1) return { board: a };
   if (findView(hash)) return { view: hash, board: BOARDS.includes(a) ? a : "desk" };
-  if (a === "strategies" || a === "s" || a === "history") return { board: "research", old: hash };
   if (a === "paper") return { board: "paper", old: hash };
   return null;
 }

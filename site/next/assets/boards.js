@@ -1,9 +1,8 @@
-// Research and Paper until their stages are built: the title and the way to the current pages.
+// Paper until its stage is built: the title and the way to the current pages.
 import { registerBoard } from "./router.js";
 import { icon } from "./icons.js";
 
 const PAGES = [
-  ["research", "Research", [["Strategies", "../#/strategies"], ["History", "../#/history"]]],
   ["paper", "Paper", [["Paper book", "../#/strategies"]]],
 ];
 
@@ -19,7 +18,7 @@ export function initBoards() {
         root.innerHTML = `<div class="lead"><h1>${title}</h1></div>
           <article class="tile soon"><header><span class="tt">Current site</span></header>
           <p class="soon-t">Opens in a later stage</p>
-          <div class="plain">${link("This page", "", " data-old-link hidden")}${links.map(([l, h]) => link(l.replace("&", "&amp;"), h)).join("")}</div></article>`;
+          <div class="plain">${link("This page", "", " data-old-link hidden")}${links.map(([l, h]) => link(l, h)).join("")}</div></article>`;
       },
     });
   }
