@@ -1,6 +1,8 @@
 # Data
 
-Two ways to get prices into QuantDesk:
+Three sources of prices, chosen with `--source`. The market page has its own multi-source layer on top
+(`quantdesk/feeds/`, [DATA_LAYER.md](DATA_LAYER.md)), and research uses further local sets (section "External research
+sets" below).
 
 | `--source` | Where the data comes from | Used by |
 |---|---|---|
@@ -68,6 +70,22 @@ new rows reveals the new factor and older stored rows are rescaled to match.
 `read_intraday(symbol, start, end, interval)`, `read_universe()`, `read_membership()`,
 `members_on(date, original=False)`, `read_rates()`, `list_daily()`, `coverage()`,
 `read_manifest()`. `read_membership()` resolves renamed tickers (see Known data biases).
+
+## External research sets (`data/store/ext/`)
+
+Research since 22 Dec 2026 also uses sets that are not part of the provider download: factor libraries (French, AQR,
+OSAP, JKP), 1,454 ETFs from inception, 54 indices, futures samples, Cboe indices and VIX futures, crypto, municipal
+closed-end funds, event calendars, and the sets added by the research lines. They live in `data/store/ext/<dataset>/`
+in the main checkout, are built by `scripts/nl/data/build_*.py`, read through `scripts/nl/data/loaders.py`, and are
+never committed. Each has a data sheet with source, terms, checks and a "do not use for" line:
+[research/next-level/data/INDEX.md](research/next-level/data/INDEX.md), and for the newer sets
+`docs/research/lines/<line>/data/`.
+
+Rules for adding data (owner, 22 Dec 2026, `docs/research/department-review-2026-12/DECISION.md` section 8): free
+sources only, no paid data for now; no contact address is given to the SEC, so nothing is fetched from sec.gov; a
+site that refuses automated access is not worked around; every set gets a data sheet and the checks of
+`docs/research/next-level/PROTOCOL.md` section 7 before a test uses it. Which test has read which set and period is
+recorded in [research/KNOWLEDGE_BASE.md](research/KNOWLEDGE_BASE.md): a set that was looked at is no longer unseen.
 
 ## Providers (`quantdesk/providers/`)
 
@@ -296,13 +314,18 @@ than 250 rows. Thresholds are in `config/data.yaml`.
   Treasury / FRED / Bundesbank (see `world.py`); skipped under `--source local`.
 
 ```
+feeds (Twelve Data, Yahoo, official) ──► history/market_cache/ (orphan branch market-cache, not on main)
 yfinance / Stooq ──► data/cache/prices.csv (actions/cache, not in git)
                  ──► site/data/manifest.json             overview payload
+                     site/data/market.json, market/*     market page
                      site/data/strategies/<id>.json      one file per strategy
+                     site/data/lab.json, lab/<id>.json   research records from history/snapshots/
+                     site/data/paper.json                paper book from history/paper/
                      site/data/history.json              from history/metrics.csv
                      site/data/changelog.json            from git log
 ```
 
-Generated JSON is not committed; it is built fresh on every deploy. Only `history/metrics.csv`
-(small, append-only) is committed, by scheduled runs. Outputs built from the local store carry
+Generated JSON is not committed; it is built fresh on every deploy. Only the close run commits to main:
+`history/metrics.csv`, the paper book files under `history/paper/` and `history/data_quality/deviations.csv`.
+The feed cache is committed to its own branch. Outputs built from the local store carry
 `data_source: "local"` and a `data_store` summary (provider, coverage, notes such as "CFD").

@@ -13,6 +13,8 @@ The full record is `docs/research/department-review-2026-12/DECISION.md`. In sho
   the 15:40 index reversal as the best single rule (mostly market exposure, alpha unproven); the core book as
   equity exposure with smaller drawdowns; Nasdaq-100 momentum as a return-seeking, high-beta book without proven
   skill beyond QQQ plus the momentum factor.
+- **Goal (restated by the owner, `DECISION.md` section 9):** strategies that outperform the market; for now a
+  momentum strategy with high returns, market exposure accepted and named, with rules that limit drawdowns.
 - **Direction:** a two-part book, return-seeking plus uncorrelated. Momentum and technical rules stay open.
   New lines: small-cap quality, futures trend and carry, closed-end fund discounts.
 - **Explored and not continued:** option selling, the VIX roll, carry through funds, overnight holding and
@@ -1516,6 +1518,14 @@ futures costs. The holdout was read before by every component; the book's read i
 
 ## 6. Should we add arbitrage, market making, or others?
 
+_Superseded on 22 Dec 2026, kept as history: this section is the first assessment of 13 Dec 2026. The direction is
+now set by "Verdicts and direction" at the top of this file and by
+`docs/research/department-review-2026-12/DECISION.md`. Since the table was written, short-term reversal, risk parity
+and the VIX rules were tested (none passed); the VIX roll and option selling were explored on real contracts and not
+continued; a scan of 17 further areas is in `docs/research/department-review-2026-12/teams/G_scan`. Not tested from
+this table: PCA residual reversal, ETF premium to net asset value, merger arbitrage. Every tested or considered idea
+is listed in `docs/research/KNOWLEDGE_BASE.md`. The recommendation at the end of this section no longer applies._
+
 Rule of thumb: on **free daily data, published as a static site**, a strategy fits if its edge
 plays out over **days to months** and needs only prices (and maybe slowly changing fundamentals).
 
@@ -1538,10 +1548,6 @@ Avellaneda-Stoikov model (inventory-skewed quotes), shown as an educational page
 would use recorded crypto order books (free from exchanges' public websockets, but you need an
 always-on recorder, which GitHub Actions is not). I'd keep it out of the core dashboard and add it,
 if at all, as a clearly labelled simulation in Phase 3 or later.
-
-_Superseded on 22 Dec 2026: see "Verdicts and direction" at the top of this file. Since this table was written,
-statistical arbitrage, short-term reversal, risk parity and the VIX strategies were tested (none passed), and a
-scan of 17 further areas is in `docs/research/department-review-2026-12/teams/G_scan`._
 
 **Recommendation:** next additions in this order: (1) PCA stat-arb on a sector universe,
 (2) short-term reversal, (3) risk-parity benchmark plus a portfolio layer, (4) ETF NAV

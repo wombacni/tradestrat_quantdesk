@@ -3,6 +3,12 @@
 - Read `docs/PLAN.md` first; strategy logic is explained in `docs/STRATEGIES.md`.
 - Direction of the research (owner's decision of 22 Dec 2026, verdicts on every strategy, what is and is not
   pursued): `docs/research/department-review-2026-12/DECISION.md`. Read it before proposing strategy work.
+  The goal (section 9 there): find strategies that beat the market, tested so that the result can be trusted.
+- Before proposing a test, search the knowledge base: `docs/research/knowledge_base.yaml` (one entry per
+  hypothesis tested or considered; guide and lessons in `docs/research/KNOWLEDGE_BASE.md`;
+  `python scripts/knowledge_base.py find <words>`). A result is not finished until its entry exists:
+  add it with the result, then `python scripts/knowledge_base.py render`. `tests/test_knowledge_base.py`
+  fails when a record, a result folder or a research line has no entry.
 - Backtest contract: strategies return target weights at the close of day t; the engine applies them
   to t+1 returns. Never use data after t inside `run()`. Add a look-ahead test for new strategies.
   Orders for the close must be in by 15:50 ET, so a rule whose signal needs the day-t close is only
