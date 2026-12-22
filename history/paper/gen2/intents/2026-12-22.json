@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "generation": 2,
+ "date": "2026-12-22",
+ "init": {
+  "equity": 100000.0,
+  "cash": {
+   "mom_rot_ndx100": 16666.66667,
+   "meanrev_etf_opt": 16666.66667,
+   "mom_rot_sp500": 16666.66667,
+   "mom_rot_sectors": 16666.66667,
+   "dual_momentum_etf": 16666.66667,
+   "portfolio_core": 16666.66667,
+   "portfolio_core:mom_rot_ndx100": 0.0,
+   "portfolio_core:mom_rot_sp500": 0.0,
+   "portfolio_core:meanrev_etf_opt": 0.0
+  }
+ },
+ "books": {
+  "mom_rot_ndx100": {
+   "version": 1,
+   "hash": "ca1c74fedcb62cd3aff6319678b3753e0582e8528e54e6572aff69d00705c899",
+   "active": true
+  },
+  "meanrev_etf_opt": {
+   "version": 1,
+   "hash": "1be9834965100d00a4760d57eb65174fece3d0b1a89640d78c9e72d0e94199a5",
+   "active": true
+  },
+  "mom_rot_sp500": {
+   "version": 1,
+   "hash": "f7912ed5387e0e780575c74233d4af5b054292cda6f3c419f4805b4fc9503fc8",
+   "active": true
+  },
+  "mom_rot_sectors": {
+   "version": 1,
+   "hash": "8fee3086b54a9b2a4b2f10faf57036f30eed23984e5ecb8db687b1fdea4a9866",
+   "active": true
+  },
+  "dual_momentum_etf": {
+   "version": 1,
+   "hash": "ba86454d5e2e391d96052ab19ad612a9e64fc3d6dbcf1d574b4346d99777da14",
+   "active": true
+  },
+  "portfolio_core": {
+   "version": 1,
+   "hash": "a77092a22ea117e814a90f4448f7b65c61314fcff338d4fd2cc3708bbff71ae3",
+   "active": true
+  }
+ },
+ "intents": {
+  "mom_rot_ndx100": {
+   "ADP": 10,
+   "MRNA": 13,
+   "REGN": 3,
+   "ROP": 7,
+   "WDAY": 20
+  },
+  "mom_rot_sp500": {
+   "ACN": 14,
+   "MRNA": 8,
+   "OKTA": 10,
+   "PTC": 13,
+   "VEEV": 22
+  },
+  "mom_rot_sectors": {
+   "IBB": 25,
+   "XLE": 90,
+   "XLV": 31
+  },
+  "dual_momentum_etf": {
+   "AGG": 174
+  },
+  "portfolio_core:mom_rot_ndx100": {
+   "ADP": 1,
+   "MRNA": 1,
+   "WDAY": 2
+  },
+  "portfolio_core:mom_rot_sp500": {
+   "ACN": 1,
+   "OKTA": 1,
+   "PTC": 1,
+   "VEEV": 2
+  }
+ },
+ "cash_transfers": {
+  "portfolio_core:mom_rot_ndx100": 1860.0921155508574,
+  "portfolio_core:mom_rot_sp500": 1839.032987094745,
+  "portfolio_core:meanrev_etf_opt": 12967.541567354396,
+  "portfolio_core": -16666.66667
+ },
+ "ref_prices": {
+  "ADP": 311.315,
+  "MRNA": 248.02,
+  "REGN": 1034.07,
+  "ROP": 452.15,
+  "WDAY": 164.06,
+  "ACN": 221.915,
+  "OKTA": 224.735,
+  "PTC": 196.7,
+  "VEEV": 271.45,
+  "IBB": 219.51,
+  "XLE": 61.485,
+  "XLV": 178.665,
+  "AGG": 95.345
+ },
+ "orders": [
+  {
+   "symbol": "ACN",
+   "side": "buy",
+   "qty": 15,
+   "client_order_id": "qd-2026-12-22-n-ACN"
+  },
+  {
+   "symbol": "ADP",
+   "side": "buy",
+   "qty": 11,
+   "client_order_id": "qd-2026-12-22-n-ADP"
+  },
+  {
+   "symbol": "AGG",
+   "side": "buy",
+   "qty": 174,
+   "client_order_id": "qd-2026-12-22-n-AGG"
+  },
+  {
+   "symbol": "IBB",
+   "side": "buy",
+   "qty": 25,
+   "client_order_id": "qd-2026-12-22-n-IBB"
+  },
+  {
+   "symbol": "MRNA",
+   "side": "buy",
+   "qty": 22,
+   "client_order_id": "qd-2026-12-22-n-MRNA"
+  },
+  {
+   "symbol": "OKTA",
+   "side": "buy",
+   "qty": 11,
+   "client_order_id": "qd-2026-12-22-n-OKTA"
+  },
+  {
+   "symbol": "PTC",
+   "side": "buy",
+   "qty": 14,
+   "client_order_id": "qd-2026-12-22-n-PTC"
+  },
+  {
+   "symbol": "REGN",
+   "side": "buy",
+   "qty": 3,
+   "client_order_id": "qd-2026-12-22-n-REGN"
+  },
+  {
+   "symbol": "ROP",
+   "side": "buy",
+   "qty": 7,
+   "client_order_id": "qd-2026-12-22-n-ROP"
+  },
+  {
+   "symbol": "VEEV",
+   "side": "buy",
+   "qty": 24,
+   "client_order_id": "qd-2026-12-22-n-VEEV"
+  },
+  {
+   "symbol": "WDAY",
+   "side": "buy",
+   "qty": 22,
+   "client_order_id": "qd-2026-12-22-n-WDAY"
+  },
+  {
+   "symbol": "XLE",
+   "side": "buy",
+   "qty": 90,
+   "client_order_id": "qd-2026-12-22-n-XLE"
+  },
+  {
+   "symbol": "XLV",
+   "side": "buy",
+   "qty": 31,
+   "client_order_id": "qd-2026-12-22-n-XLV"
+  }
+ ]
+}
