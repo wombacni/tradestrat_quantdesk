@@ -1,0 +1,202 @@
+{
+ "inputs": {
+  "candidate": "tech_momentum",
+  "role": "alpha",
+  "has_published_evidence": true,
+  "needs_factors": false,
+  "n_cells": 8,
+  "prior_confirmed": null,
+  "lag": 1,
+  "execution": null,
+  "intraday_probe": null,
+  "sharpe": 0.4033534381554643,
+  "sharpe_lo": -0.05384182471032345,
+  "sharpe_hi": 0.8774903821418487,
+  "sharpe_2x": 0.38637921447714013,
+  "alpha_t_benchmark": 0.25847128893383425,
+  "alpha_t_factors": -0.4067248057835369,
+  "mix_gain": null,
+  "mix_gain_lo": null,
+  "mix_gain_hi": null,
+  "mix_base": null,
+  "alpha_t_needed": null,
+  "dsr": 0.7140567462778304,
+  "n_trials": 86,
+  "dsr_programme": 2.761357311787359e-06,
+  "n_trials_programme": 2081,
+  "pbo": 0.4585081585081585,
+  "pbo_gate": false,
+  "locked_sharpe": 0.2860967889142085,
+  "locked_reads": 1,
+  "replications": [
+   {
+    "name": "large_stocks_five_countries",
+    "sharpe": 0.6175773487251298,
+    "t": 2.5050767882264617,
+    "counts": true
+   }
+  ],
+  "plateau_share": 1.0,
+  "total_excess": 1.1838683601261724,
+  "year_share": 0.3818344480478441,
+  "total_without_best": 0.4087925683098461,
+  "best_dropped": "10 days",
+  "unit": "year",
+  "tradable_declared": null,
+  "whole_share_sharpe": 0.40282363164083995,
+  "reimpl_correlation": null,
+  "reimpl_sharpe_gap": null,
+  "max_tier": null,
+  "conditions": []
+ },
+ "check": {
+  "candidate": "tech_momentum",
+  "tier": "C",
+  "tier_with_pbo_gate": "C",
+  "criteria": {
+   "1": {
+    "name": "economic reason and prior evidence",
+    "passed": null,
+    "numbers": {
+     "prior_confirmed": null,
+     "has_published_evidence": true
+    },
+    "threshold": "economic reason and evidence older than the test, or an equal prior",
+    "sentence": "Not shown (evidence missing): published evidence listed, judgement: None."
+   },
+   "2": {
+    "name": "net Sharpe interval above zero",
+    "passed": false,
+    "numbers": {
+     "sharpe": 0.4033534381554643,
+     "lo": -0.05384182471032345,
+     "hi": 0.8774903821418487,
+     "sharpe_double_cost": 0.38637921447714013,
+     "lag": 1,
+     "execution": null,
+     "intraday_probe": null
+    },
+    "threshold": "lag 1 (or a probed price from before 15:40), 95% interval above 0 and Sharpe at double cost above 0",
+    "sentence": "Failed: Sharpe 0.40 (95% -0.05 to 0.88), at double cost 0.39, lag 1."
+   },
+   "3": {
+    "name": "adds something",
+    "passed": false,
+    "numbers": {
+     "alpha_t_benchmark": 0.25847128893383425,
+     "alpha_t_factors": -0.4067248057835369,
+     "mix_gain": null,
+     "mix_gain_lo": null,
+     "mix_gain_hi": null,
+     "mix_base": null
+    },
+    "threshold": "Newey-West alpha t >= 2.0",
+    "sentence": "Failed: alpha t 0.26 against the benchmark (needed 2.0); reported only: -0.41 against the factors."
+   },
+   "4": {
+    "name": "survives the trial count",
+    "passed": false,
+    "numbers": {
+     "dsr": 0.7140567462778304,
+     "n_trials": 86,
+     "dsr_programme": 2.761357311787359e-06,
+     "n_trials_programme": 2081,
+     "n_cells": 8,
+     "pbo": 0.4585081585081585,
+     "pbo_applies": true,
+     "pbo_gate": false,
+     "passed_with_pbo_gate": false
+    },
+    "threshold": "deflated Sharpe >= 0.95",
+    "sentence": "Failed: deflated Sharpe 0.71 on 86 own trials (needed 0.95), overfitting probability 0.46 (reported only, the headline picks no cell; the gate of 0.2 would fail); for information, with all 2081 trials of the programme the deflated Sharpe is 0.00."
+   },
+   "5": {
+    "name": "locked period",
+    "passed": true,
+    "numbers": {
+     "locked_sharpe": 0.2860967889142085,
+     "development_sharpe": 0.4033534381554643,
+     "locked_reads": 1
+    },
+    "threshold": "same (positive) sign and at least 0.5 of the development Sharpe",
+    "sentence": "Passed: locked Sharpe 0.29 against 0.40 in development."
+   },
+   "6": {
+    "name": "replication",
+    "passed": true,
+    "numbers": {
+     "sets": [
+      {
+       "name": "large_stocks_five_countries",
+       "sharpe": 0.6175773487251298,
+       "t": 2.5050767882264617,
+       "passed": true
+      }
+     ]
+    },
+    "threshold": "at least one unused dataset with the same sign and t >= 1.5",
+    "sentence": "Passed: 1 of 1 replicate: large_stocks_five_countries (Sharpe 0.62, t 2.51)."
+   },
+   "7": {
+    "name": "plateau and concentration",
+    "passed": true,
+    "numbers": {
+     "plateau_share": 1.0,
+     "year_share": 0.3818344480478441,
+     "total_excess": 1.1838683601261724,
+     "total_without_best_days": 0.4087925683098461,
+     "unit": "year"
+    },
+    "threshold": "plateau >= 70%, largest year <= 50% of the total, positive without the best 10 days",
+    "sentence": "Passed: 100% of the grid positive, largest year 38% of the total excess growth, without the best 10 days +40.9%."
+   },
+   "8": {
+    "name": "tradable",
+    "passed": null,
+    "numbers": {
+     "declared": null,
+     "whole_share_sharpe": 0.40282363164083995
+    },
+    "threshold": "declared tradable on Alpaca, and positive with whole shares on 100,000 USD",
+    "sentence": "Not shown (evidence missing): declared: None, whole-share Sharpe 0.40."
+   },
+   "9": {
+    "name": "independent re-implementation",
+    "passed": null,
+    "numbers": {
+     "correlation": null,
+     "sharpe_gap": null
+    },
+    "threshold": "daily correlation >= 0.99 and Sharpe within 0.05",
+    "sentence": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+   }
+  },
+  "failed": [
+   2,
+   3,
+   4
+  ],
+  "missing": [
+   1,
+   8,
+   9
+  ],
+  "conditions": {},
+  "max_tier": null
+ },
+ "falsifiers": {
+  "development_not_above_plain_momentum": false,
+  "development_not_above_filtered_index": true,
+  "foreign_not_above_plain_momentum": true,
+  "foreign_not_above_filtered_basket": false,
+  "foreign_not_above_same_exposure": false
+ },
+ "falsified": true,
+ "criterion_6_both_t": {
+  "t_net_excess": 2.5050767882264617,
+  "t_above_b5": 0.1959746599156834,
+  "above_b5_ann": 0.004100610970490433
+ },
+ "note": "criterion 6 counts only if both t are 1.5 or more; the bench sees the first only",
+ "tier": "C"
+}

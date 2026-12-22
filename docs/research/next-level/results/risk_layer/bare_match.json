@@ -1,0 +1,362 @@
+{
+ "cut": "2018-12-31",
+ "books": {
+  "mom_rot_ndx100": {
+   "i": {
+    "days": 2981,
+    "first": "2007-03-01",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 0.999999996316538,
+    "sharpe": 0.7373377259807418,
+    "record_sharpe": 0.7373171974165694,
+    "max_abs_diff": 2.5466692319751905e-05,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.7114047849929734
+   },
+   "ii": {
+    "days": 2981,
+    "first": "2007-03-01",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 0.9852497763169513,
+    "sharpe": 0.778168924621914,
+    "record_sharpe": 0.7373171974165694,
+    "max_abs_diff": 0.04700159637889114,
+    "days_off_1bp": 517,
+    "sharpe_excess": 0.7522393953586451,
+    "delistings_held": 0,
+    "orders_not_filled": 0
+   },
+   "holdings": {
+    "decisions": 228,
+    "with_other_names": 25,
+    "only_in_i": {
+     "MNST": 4,
+     "NVDA": 2,
+     "BIDU": 2,
+     "PCAR": 1,
+     "ROST": 1,
+     "BIIB": 1,
+     "GRMN": 1,
+     "LOGI": 1
+    },
+    "only_in_ii": {
+     "BB": 11,
+     "MNST": 5,
+     "VTRS": 5,
+     "EXPE": 2,
+     "VEON": 2,
+     "UAL": 1
+    }
+   }
+  },
+  "mom_rot_sp500": {
+   "i": {
+    "days": 4279,
+    "first": "2002-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 0.9999999934101865,
+    "sharpe": 0.642860478733115,
+    "record_sharpe": 0.6428610799052864,
+    "max_abs_diff": 3.6663414874328615e-05,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.6006130653939548
+   },
+   "ii": {
+    "days": 4279,
+    "first": "2002-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 0.9783956792552525,
+    "sharpe": 0.6784032015508248,
+    "record_sharpe": 0.6428610799052864,
+    "max_abs_diff": 0.07181220908785971,
+    "days_off_1bp": 898,
+    "sharpe_excess": 0.6354812462476834,
+    "delistings_held": 0,
+    "orders_not_filled": 0
+   },
+   "holdings": {
+    "decisions": 228,
+    "with_other_names": 43,
+    "only_in_i": {
+     "EP": 25,
+     "DHR": 4,
+     "CB": 1,
+     "PPG": 1,
+     "ZBH": 1,
+     "WEN": 1,
+     "NEM": 1,
+     "BBY": 1
+    },
+    "only_in_ii": {
+     "AA": 5,
+     "SKYD": 4,
+     "VTRS": 3,
+     "CCEP": 2,
+     "BBY": 2,
+     "LPX": 2,
+     "NTAP": 2,
+     "BC": 1
+    }
+   }
+  },
+  "mom_rot_sectors": {
+   "i": {
+    "days": 4279,
+    "first": "2002-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 0.9999999979216935,
+    "sharpe": 0.48231246832985436,
+    "record_sharpe": 0.4823161771406354,
+    "max_abs_diff": 2.295230935100978e-05,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.43105098377961854
+   },
+   "ii": {
+    "days": 4279,
+    "first": "2002-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 0.999999997792057,
+    "sharpe": 0.4823123721231352,
+    "record_sharpe": 0.4823161771406354,
+    "max_abs_diff": 2.2727469126349042e-05,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.4310509125215833,
+    "delistings_held": 0,
+    "orders_not_filled": 0
+   }
+  },
+  "dual_momentum_etf": {
+   "i": {
+    "days": 3523,
+    "first": "2005-01-03",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 0.999999995484014,
+    "sharpe": 0.7741727226349238,
+    "record_sharpe": 0.7741971573573277,
+    "max_abs_diff": 2.4377676986649804e-05,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.6824226568855131
+   },
+   "ii": {
+    "days": 3523,
+    "first": "2005-01-03",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 0.999999994194894,
+    "sharpe": 0.7741725471955927,
+    "record_sharpe": 0.7741971573573277,
+    "max_abs_diff": 2.4611543164850674e-05,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.6824224926458087,
+    "delistings_held": 0,
+    "orders_not_filled": 0
+   }
+  },
+  "meanrev_etf_opt": {
+   "i": {
+    "days": 2012,
+    "first": "2011-01-03",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 0.9999999928003663,
+    "sharpe": 0.24270404976656168,
+    "record_sharpe": 0.24295048983749715,
+    "max_abs_diff": 1.2839287262582377e-05,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.18954783234298406
+   },
+   "ii": {
+    "days": 2012,
+    "first": "2011-01-03",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 0.9997248426327429,
+    "sharpe": 0.2783212035447161,
+    "record_sharpe": 0.24295048983749715,
+    "max_abs_diff": 0.0047145580937383025,
+    "days_off_1bp": 53,
+    "sharpe_excess": 0.22509577623019184,
+    "delistings_held": 0,
+    "orders_not_filled": 0
+   }
+  },
+  "xa_trend": {
+   "cell:{\"rule\": \"return_sign\", \"speed\": \"fast\", \"universe\": \"broad31\"}": {
+    "days": 2769,
+    "first": "2008-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 1.0,
+    "sharpe": 0.5582577092616323,
+    "record_sharpe": 0.558257709261633,
+    "max_abs_diff": 2.220446049250313e-16,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.40114629379635575,
+    "record_sharpe_excess": 0.40114629379635636
+   },
+   "cell:{\"rule\": \"return_sign\", \"speed\": \"slow\", \"universe\": \"broad31\"}": {
+    "days": 2769,
+    "first": "2008-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 1.0,
+    "sharpe": 0.5055220342890746,
+    "record_sharpe": 0.5055220342890753,
+    "max_abs_diff": 2.220446049250313e-16,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.36041906832319004,
+    "record_sharpe_excess": 0.3604190683231906
+   },
+   "cell:{\"rule\": \"moving_average\", \"speed\": \"fast\", \"universe\": \"broad31\"}": {
+    "days": 2769,
+    "first": "2008-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 1.0,
+    "sharpe": 0.42225058144498767,
+    "record_sharpe": 0.422250581444988,
+    "max_abs_diff": 2.220446049250313e-16,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.2638909580877324,
+    "record_sharpe_excess": 0.2638909580877327
+   },
+   "cell:{\"rule\": \"moving_average\", \"speed\": \"slow\", \"universe\": \"broad31\"}": {
+    "days": 2769,
+    "first": "2008-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 0.9999999999999999,
+    "sharpe": 0.5987028943547674,
+    "record_sharpe": 0.5987028943547671,
+    "max_abs_diff": 2.220446049250313e-16,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.45641934479149965,
+    "record_sharpe_excess": 0.4564193447914993
+   },
+   "cell:{\"rule\": \"breakout\", \"speed\": \"fast\", \"universe\": \"broad31\"}": {
+    "days": 2769,
+    "first": "2008-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 1.0,
+    "sharpe": 0.4600294158702501,
+    "record_sharpe": 0.4600294158702495,
+    "max_abs_diff": 2.220446049250313e-16,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.2663019422062172,
+    "record_sharpe_excess": 0.26630194220621645
+   },
+   "cell:{\"rule\": \"breakout\", \"speed\": \"slow\", \"universe\": \"broad31\"}": {
+    "days": 2769,
+    "first": "2008-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 1.0,
+    "sharpe": 0.5825623308820377,
+    "record_sharpe": 0.5825623308820377,
+    "max_abs_diff": 1.1102230246251565e-16,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.4162464628583557,
+    "record_sharpe_excess": 0.4162464628583557
+   },
+   "cell:{\"rule\": \"return_sign\", \"speed\": \"fast\", \"universe\": \"core12\"}": {
+    "days": 2769,
+    "first": "2008-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 1.0,
+    "sharpe": 0.8804031500240891,
+    "record_sharpe": 0.8804031500240883,
+    "max_abs_diff": 1.1102230246251565e-16,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.7278978884611141,
+    "record_sharpe_excess": 0.7278978884611137
+   },
+   "cell:{\"rule\": \"return_sign\", \"speed\": \"slow\", \"universe\": \"core12\"}": {
+    "days": 2769,
+    "first": "2008-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 0.9999999999999999,
+    "sharpe": 0.7224523162604879,
+    "record_sharpe": 0.7224523162604876,
+    "max_abs_diff": 1.1102230246251565e-16,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.5868991661138024,
+    "record_sharpe_excess": 0.5868991661138021
+   },
+   "cell:{\"rule\": \"moving_average\", \"speed\": \"fast\", \"universe\": \"core12\"}": {
+    "days": 2769,
+    "first": "2008-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 1.0,
+    "sharpe": 0.756381247950004,
+    "record_sharpe": 0.7563812479500039,
+    "max_abs_diff": 2.220446049250313e-16,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.6004733222434524,
+    "record_sharpe_excess": 0.6004733222434524
+   },
+   "cell:{\"rule\": \"moving_average\", \"speed\": \"slow\", \"universe\": \"core12\"}": {
+    "days": 2769,
+    "first": "2008-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 0.9999999999999999,
+    "sharpe": 0.8266042633014415,
+    "record_sharpe": 0.8266042633014414,
+    "max_abs_diff": 1.1102230246251565e-16,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.694284971481778,
+    "record_sharpe_excess": 0.6942849714817777
+   },
+   "cell:{\"rule\": \"breakout\", \"speed\": \"fast\", \"universe\": \"core12\"}": {
+    "days": 2769,
+    "first": "2008-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 1.0,
+    "sharpe": 0.6829986807962525,
+    "record_sharpe": 0.6829986807962527,
+    "max_abs_diff": 2.220446049250313e-16,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.5031429674131315,
+    "record_sharpe_excess": 0.5031429674131318
+   },
+   "cell:{\"rule\": \"breakout\", \"speed\": \"slow\", \"universe\": \"core12\"}": {
+    "days": 2769,
+    "first": "2008-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 0.9999999999999999,
+    "sharpe": 0.7597349685324856,
+    "record_sharpe": 0.7597349685324853,
+    "max_abs_diff": 1.1102230246251565e-16,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.6160707025738279,
+    "record_sharpe_excess": 0.6160707025738275
+   },
+   "average": {
+    "days": 2769,
+    "first": "2008-01-02",
+    "last": "2018-12-31",
+    "record_days_missing": 0,
+    "correlation": 1.0,
+    "sharpe": 0.7256048416163875,
+    "record_sharpe": 0.7256048416163875,
+    "max_abs_diff": 1.8648277366750676e-17,
+    "days_off_1bp": 0,
+    "sharpe_excess": 0.5551114586752357,
+    "record_sharpe_excess": 0.5551114586752356
+   }
+  }
+ }
+}

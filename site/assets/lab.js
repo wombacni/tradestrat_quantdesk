@@ -7,7 +7,7 @@ import {
   isNum, fNum, fSg, fPct, fSgnPct, dir, dShort, dLong, thousands, VLABEL, VORDER, VEXPLAIN, STAGES, STAGE_LABEL, METRIC,
   pill, famLabel, uniLabel, checksOf, more, bindMore, auditTag, AUDIT, TWO_JUDGMENTS, DSR_EXPLAIN, dsrHot, isExcess, sharpeName,
 } from "./lab-kit.js";
-import { PROGRAMME, REPORT } from "./programme-2026-12.js";
+import { PROGRAMME, FOLLOWUPS, REPORT } from "./programme-2026-12.js";
 
 const shortName = (n) => String(n).split("·").pop().trim();
 const trunc = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
@@ -134,11 +134,15 @@ function headRow() {
 /** The pre-registered ideas of December 2026: one line each. None passed, so none has a leaderboard row. */
 function programmePane() {
   const f = (v) => v.toFixed(2).replace("-", "−");
-  const row = (r) => `<tr><td><b>${esc(r.name)}</b><small>${esc(r.idea)}</small></td><td class="r n">${f(r.dev)}</td><td class="r n">${f(r.later)}</td><td>${esc(r.check).replace(": -", ": −")}</td><td>${esc(r.why)}</td></tr>`;
+  const g = (r, v) => (v == null ? "not opened" : `${r.change && v > 0 ? "+" : ""}${f(v)}${r.change ? "<small>change</small>" : ""}`);
+  const row = (r) => `<tr><td><b>${esc(r.name)}</b><small>${esc(r.idea)}</small></td><td class="r n">${g(r, r.dev)}</td><td class="r n">${g(r, r.later)}</td><td>${esc(r.check).replace(": -", ": −")}</td><td>${esc(r.why)}</td></tr>`;
   return `<section class="pane" aria-label="New ideas, December 2026">
       <div class="ph"><h2>New ideas, December 2026</h2><span class="r">${PROGRAMME.length} tested, none passed</span></div>
       <div class="pad"><p class="lede-s">Rules and requirements were fixed before the first test, and the later years stayed closed until each rule was final. No idea met every requirement, so none is traded. Worth watching: the premium portfolio, month-end Treasuries and the crypto trend. <a class="go" href="${REPORT}" target="_blank" rel="noopener">Read the report (PDF)</a></p>
-      <div class="scroll-x"><table class="prog"><thead><tr><th>Idea</th><th class="r">Sharpe before</th><th class="r">Sharpe later</th><th>Check elsewhere</th><th>Why it did not pass</th></tr></thead><tbody>${PROGRAMME.map(row).join("")}</tbody></table></div></div>
+      <div class="scroll-x"><table class="prog"><thead><tr><th>Idea</th><th class="r">Sharpe before</th><th class="r">Sharpe later</th><th>Check elsewhere</th><th>Why it did not pass</th></tr></thead><tbody>${PROGRAMME.map(row).join("")}</tbody></table></div>
+      <h3 class="prog-h">Four follow-up tests, 22 December</h3>
+      <p class="lede-s">Technical rules, a chart pattern, stock pairs and a common set of risk rules, tested the same way. None passed. The lesson from all four: something simpler did as well or better. For the risk rules the figures show the change of the Sharpe ratio.</p>
+      <div class="scroll-x"><table class="prog"><thead><tr><th>Idea</th><th class="r">Sharpe before</th><th class="r">Sharpe later</th><th>Check elsewhere</th><th>Why it did not pass</th></tr></thead><tbody>${FOLLOWUPS.map(row).join("")}</tbody></table></div></div>
     </section>`;
 }
 

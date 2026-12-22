@@ -26,10 +26,10 @@ Each line goes through the same stages. A stage is done only when its file exist
 |---|---|---|
 | `smallcap_quality` | return-seeking, long-only | **Closed as a return test (group verdict, 22 Dec).** An allocation choice a fund already delivers; the edge (0% to 1.9% a year, published) is below what any data within reach can detect. One optional question left for the owner: does a "junk" flag predict failures (no returns). `lines/smallcap_quality/EVIDENCE.md`, `PROPOSAL.md` |
 | `futures_trend_carry` | uncorrelated, modest | **Closed as a research line (group verdict, 22 Dec).** Trend is an allocation choice, not a question the desk can decide; benchmark fund named. One optional measurement of the fund against the momentum book. `lines/futures_trend_carry/EVIDENCE.md`, `PROPOSAL.md` |
-| `cef_discounts` | uncorrelated niche | Stage 1: literature, practitioner and sceptic notes done; data probe running; group verdict open |
+| `cef_discounts` | uncorrelated niche | **Parked (group verdict, 22 Dec).** No pre-registration now. Reopens only if two gates pass in order: an order preview at the owner's live broker (US closed-end funds are probably blocked for EU retail clients, unproven), then a two-hour Bloomberg check of net asset values for dead funds; if the data gate fails, stop. Unlike the other two lines a sound test could decide it (15 years detect a hedged net Sharpe of 0.72). Free data for living funds is in the store. `lines/cef_discounts/EVIDENCE.md`, `PROPOSAL.md` |
 
-Both verdicts are the groups' recommendations; the owner has not yet confirmed them. Neither line serves the
-return-seeking part of the book.
+All three verdicts are the groups' recommendations; the owner has not yet confirmed them. None of the three
+lines serves the return-seeking part of the book.
 
 Also done on 22 Dec: the volatility team's work rerun on the released Cboe indices and VIX futures
 (`department-review-2026-12/teams/E2_cboe_rerun`): option selling and the VIX roll stay "not worth it".
