@@ -432,12 +432,26 @@ function onKey(e) {
   else { if (e.shiftKey) e.preventDefault(); closeInfo(); } // a popover is not modal: on to the next control
 }
 
+/** Arrows, Home and End move along a switch or a row of pills and choose, as on the current site. */
+function onSwitchKey(e) {
+  const b = e.target.closest?.(".seg button, .pills button");
+  if (!b || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+  const all = $$("button", b.closest(".seg, .pills")), i = all.indexOf(b);
+  const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
+  if (to == null) return;
+  e.preventDefault();
+  const next = all[(to + all.length) % all.length];
+  next.focus();
+  next.click(); // a view that draws its switch again gives the focus back itself
+}
+
 /** Bind the delegated listeners once (app.js init). Nothing has to be bound per view. */
 export function initInfo() {
   if (wired) return;
   wired = true;
   document.addEventListener("click", onClick, true);
   window.addEventListener("keydown", onKey, true);
+  document.addEventListener("keydown", onSwitchKey);
   document.addEventListener("pointerdown", (e) => {
     clearTimeout(hoverTimer);
     if (cur && !cur.sheet && !pop.contains(e.target) && !cur.anchor?.contains(e.target)) closeInfo({ focus: false });

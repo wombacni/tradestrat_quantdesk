@@ -165,8 +165,10 @@ function matches(q) {
       .forEach((i) => out.push({ name: i.name, kind: marketKind(i), market: true, href: i.href }));
   }
   if (radar) {
-    rank(radar.sectors.filter((x) => has(x.name, x.short, x.id)), (x) => x.name)
-      .forEach((x) => out.push({ name: x.name, kind: "Sector", href: `../#/m/sector/${encodeURIComponent(x.id)}` }));
+    // the sector pages (stocks) beside the sector funds found above, and the page over all stocks
+    const pages = [...radar.sectors, ...(radar.market ? [radar.market] : [])];
+    rank(pages.filter((x) => has(x.name, x.short, x.id !== "market" && x.id)), (x) => x.name)
+      .forEach((x) => out.push({ name: x.name, kind: x.id === "market" ? "All stocks" : "Sector and stocks", href: `#/markets/sector/${encodeURIComponent(x.id)}` }));
   }
   rank((lab?.strategies || []).filter((x) => !x.variant_of && has(x.name, x.id)), (x) => x.name)
     .forEach((x) => out.push({ name: x.name, kind: "Strategy", href: `../#/s/${encodeURIComponent(x.id)}` }));
@@ -174,7 +176,7 @@ function matches(q) {
     .forEach((x) => out.push({ name: x.name, kind: "Book", href: `../#/paper/${encodeURIComponent(x.id)}` }));
   if (radar) {
     const { t, n } = radar.stocks;
-    const stock = (i) => ({ name: n[i], kind: `Stock · ${t[i]}`, href: `../#/m/stock/${encodeURIComponent(t[i])}`, i });
+    const stock = (i) => ({ name: n[i], kind: `Stock · ${t[i]}`, href: `#/markets/stock/${encodeURIComponent(t[i])}`, i });
     const want = NICKNAMES[s] || s, exact = byTicker(radar, q);
     const hits = [];
     for (let i = 0; i < t.length && hits.length < 24; i++) {
