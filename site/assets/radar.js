@@ -6,7 +6,7 @@ import { $, $$, getJSON, esc, longDate, pageHead, bindInfo, stat, gauge, price }
 export const HZ = ["1d", "1w", "1m", "3m", "1y"];
 const HZL = ["1D", "1W", "1M", "3M", "1Y"];
 const SESSIONS = [1, 5, 21, 63, 252];
-const OVER = ["on the last day", "over the past week", "over the past month", "over the past 3 months", "over the past year"];
+const OVER = ["in the last session", "over the past week", "over the past month", "over the past 3 months", "over the past year"];
 const SPAN = ["1 day", "1 week", "month", "3 months", "year"];
 const LTABS = [["unusual", "Unusual"], ["leaders", "Leaders"], ["laggards", "Laggards"], ["largest", "Largest"]];
 const FAR = 2; // beyond 2x its usual size = unusual
@@ -31,6 +31,7 @@ const far = (z) => z != null && Math.abs(z) >= FAR;
 const times = (z) => (z == null ? "–" : `${Math.abs(z).toFixed(1)}×`);
 const less = (a, b) => (a == null || b == null ? null : a - b);
 const day = (iso) => longDate(iso).replace(/ \d{4}$/, "");
+const sym = (t) => t.trim().toLowerCase().replaceAll(".", "-"); // BRK.B and BRK-B are the same share
 const stockHref = (t) => `#/m/stock/${encodeURIComponent(t)}`;
 const sectorHref = (id, tab, h) => `#/m/sector/${encodeURIComponent(id)}${tab && (tab !== "unusual" || h !== 2) ? `/${tab}/${HZ[h]}` : ""}`;
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -529,8 +530,8 @@ function miniLine(vals) {
 
 // ------------------------------------------------------------------ stock
 async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
-  const i = idx.at.get(ticker) ?? idx.at.get(ticker.toUpperCase());
-  if (i === undefined) { document.title = "Unknown stock · QuantDesk"; return missing(view, `No stock called “${ticker}” in the radar.`, opts); }
+  const i = idx.at.get(ticker) ?? idx.stocks.t.findIndex((x) => sym(x) === sym(ticker));
+  if (i < 0) { document.title = "Unknown stock · QuantDesk"; return missing(view, `No stock called “${ticker}” in the radar.`, opts); }
   const t = idx.stocks.t[i], name = idx.stocks.n[i], sec = idx.sectors[idx.stocks.s[i]];
   const file = await loadFile(sec.id);
   if (!here(prefix)) return;
@@ -633,7 +634,7 @@ export async function radarFind(q, by) {
   if (!idx) return false;
   const { t, n } = idx.stocks;
   let i = -1;
-  if (by === "ticker") i = t.findIndex((x) => x.toLowerCase() === s || x.toLowerCase().replace(".", "-") === s);
+  if (by === "ticker") i = t.findIndex((x) => sym(x) === sym(s));
   else {
     i = n.findIndex((x) => x.toLowerCase().startsWith(s));
     if (i < 0 && s.length >= 3) i = n.findIndex((x) => x.toLowerCase().includes(s));
