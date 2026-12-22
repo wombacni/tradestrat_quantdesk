@@ -152,6 +152,12 @@ def refresh(src: Sources, cache: Cache, ad: Adapters, now, mode: str,
             by_id = {a.id: a for a in plan.yahoo_live}
             cache.merge_quotes("yahoo", {k: mark_final(v, planner.mic_of(by_id[k]), now)
                                          for k, v in got.items()})
+            for k, v in got.items():
+                if v.contract_prev and v.session_date:
+                    known = cache.state.setdefault("contract_prev", {}).setdefault(k, {})
+                    known[v.session_date] = v.contract_prev
+                    for old in sorted(known)[:-400]:
+                        del known[old]
             tail = ad.yahoo.last_daily
             if tail is not None:
                 for a in plan.yahoo_live:
@@ -385,6 +391,26 @@ def with_recent_payouts(h: pd.DataFrame, other: pd.DataFrame, sessions: int = 10
     return out
 
 
+def join_contracts(px: pd.Series, prevs: dict[str, float], tol: float = 0.003,
+                   most: float = 0.15) -> pd.Series:
+    """Continuous future without the jump between two delivery months.
+
+    ``prevs``: per session date the previous settlement of the contract that traded on that day
+    (``Quote.contract_prev``). Where it differs from the close stored for the session before, the
+    contract changed: all earlier closes are scaled so that the day's return is that of one
+    contract. The latest prices stay as quoted; differences within ``tol`` are rounding."""
+    px = px.copy()
+    for day in sorted(prevs):
+        d = pd.Timestamp(day)
+        before = px.index[px.index < d]
+        if d not in px.index or not len(before):
+            continue
+        step = prevs[day] / px[before[-1]]
+        if tol < abs(step - 1) <= most:
+            px.loc[before] *= step
+    return px
+
+
 def _hist(cache: Cache, a: Asset) -> tuple[pd.DataFrame, str | None]:
     best, label = pd.DataFrame(), None
     for source in a.daily:
@@ -430,6 +456,8 @@ def market_frames(market_cfg: dict, src: Sources, cache: Cache, now=None) -> dic
             continue
         px = df["close_adj"].fillna(df["close_raw"]).dropna()
         px = _overlay(px, df["final"], resolved.get(t))
+        if a.cls == "future":
+            px = join_contracts(px, cache.state.get("contract_prev", {}).get(t, {}))
         close[t] = px
         vdf = cache.read_daily("yahoo", t)
         v = vdf["volume"] if not vdf.empty else df["volume"]
