@@ -1,0 +1,590 @@
+{
+ "generated_utc": "2026-12-22T05:07:03Z",
+ "verdicts": {
+  "good": "passed the section 7 checks, use as described",
+  "limits": "usable only as the sheet says",
+  "context": "for replication or description only",
+  "on_hold": "not used in any test until the owner decides on the terms"
+ },
+ "datasets": [
+  {
+   "dataset": "etf_daily",
+   "verdict": "good",
+   "enables": "cross-asset trend, carry and sector rules on tradable funds",
+   "main_limit": "closed funds are missing",
+   "tables": 4,
+   "rows": 4343434,
+   "range_table": "daily",
+   "first": "1986-04-03",
+   "last": "2026-12-21",
+   "size_mb": 484,
+   "sheet": "etf_daily.md"
+  },
+  {
+   "dataset": "index_daily",
+   "verdict": "limits",
+   "enables": "index rules on other markets and earlier decades",
+   "main_limit": "high and low are real only from the year in the sheet",
+   "tables": 4,
+   "rows": 927472,
+   "range_table": "daily",
+   "first": "1928-01-16",
+   "last": "2026-12-21",
+   "size_mb": 64,
+   "sheet": "index_daily.md"
+  },
+  {
+   "dataset": "futures_proxies",
+   "verdict": "limits",
+   "enables": "trend and carry on same-contract futures returns",
+   "main_limit": "prices are samples and end in March 2024; rights unclear",
+   "tables": 7,
+   "rows": 1954376,
+   "range_table": "carver_multiple",
+   "first": "1969-12-02",
+   "last": "2024-03-29",
+   "size_mb": 646,
+   "sheet": "futures_proxies.md"
+  },
+  {
+   "dataset": "fx_rates",
+   "verdict": "good",
+   "enables": "currencies, T-bill, yield curve, credit spreads",
+   "main_limit": "publication lags are assumed",
+   "tables": 3,
+   "rows": 814825,
+   "range_table": "fred",
+   "first": "1854-12-01",
+   "last": "2026-12-22",
+   "size_mb": 21,
+   "sheet": "fx_rates.md"
+  },
+  {
+   "dataset": "french",
+   "verdict": "good",
+   "enables": "factor regressions and replication back to 1926",
+   "main_limit": "published portfolios, gross, formed at the close they are bought at",
+   "tables": 444,
+   "rows": 28006702,
+   "range_table": "f-f_research_data_factors_daily__factors_daily",
+   "first": "1926-07-01",
+   "last": "2026-10-30",
+   "size_mb": 112,
+   "sheet": "french.md"
+  },
+  {
+   "dataset": "aqr",
+   "verdict": "good",
+   "enables": "replication of published factors across asset classes",
+   "main_limit": "gross; redistribution forbidden",
+   "tables": 59,
+   "rows": 13880490,
+   "range_table": "betting_against_beta_equity_factors_daily__bab_factors",
+   "first": "1930-12-01",
+   "last": "2026-10-30",
+   "size_mb": 155,
+   "sheet": "aqr.md"
+  },
+  {
+   "dataset": "osap",
+   "verdict": "good",
+   "enables": "212 published anomalies before and after publication",
+   "main_limit": "gross, formed at the close they are bought at",
+   "tables": 25,
+   "rows": 179693092,
+   "range_table": "ls_op_monthly",
+   "first": "1926-01-31",
+   "last": "2025-12-31",
+   "size_mb": 3792,
+   "sheet": "osap.md"
+  },
+  {
+   "dataset": "jkp",
+   "verdict": "context",
+   "enables": "the same factors by country",
+   "main_limit": "some small-country months are implausible",
+   "tables": 30,
+   "rows": 95773321,
+   "range_table": "all_countries_all_factors_monthly_vw_cap",
+   "first": "1926-01-31",
+   "last": "2025-12-31",
+   "size_mb": 2073,
+   "sheet": "jkp.md"
+  },
+  {
+   "dataset": "cboe_vix_futures",
+   "verdict": "on_hold",
+   "enables": "term structure and volatility carry by contract",
+   "main_limit": "terms: one personal copy, no test uses it until the owner decides",
+   "tables": 5,
+   "rows": 86319,
+   "range_table": "contracts",
+   "first": "2004-03-26",
+   "last": "2026-12-18",
+   "size_mb": 9,
+   "sheet": "cboe_vix_futures.md"
+  },
+  {
+   "dataset": "cboe_indices",
+   "verdict": "on_hold",
+   "enables": "VIX family and option strategy indices",
+   "main_limit": "terms: one personal copy, no test uses it until the owner decides",
+   "tables": 2,
+   "rows": 242433,
+   "range_table": "indices",
+   "first": "1975-01-02",
+   "last": "2026-12-21",
+   "size_mb": 20,
+   "sheet": "cboe_indices.md"
+  },
+  {
+   "dataset": "vol_etps",
+   "verdict": "limits",
+   "enables": "tradable volatility products",
+   "main_limit": "dead products are missing",
+   "tables": 1,
+   "rows": 32475,
+   "range_table": "etps",
+   "first": "1993-01-29",
+   "last": "2026-12-21",
+   "size_mb": 5,
+   "sheet": "vol_etps.md"
+  },
+  {
+   "dataset": "crypto",
+   "verdict": "limits",
+   "enables": "Bitcoin and Ether trend, old coins",
+   "main_limit": "old coins are thin with holes",
+   "tables": 761,
+   "rows": 12965940,
+   "range_table": "bitstamp_daily",
+   "first": "2011-08-18",
+   "last": "2026-12-21",
+   "size_mb": 11973,
+   "sheet": "crypto.md"
+  },
+  {
+   "dataset": "muni_cef",
+   "verdict": "limits",
+   "enables": "municipal closed-end funds in January",
+   "main_limit": "dead funds are missing",
+   "tables": 6,
+   "rows": 2132,
+   "range_table": null,
+   "first": null,
+   "last": null,
+   "size_mb": 70,
+   "sheet": "muni_cef.md"
+  },
+  {
+   "dataset": "store_audit",
+   "verdict": "good",
+   "enables": "which members and days of the old store can be trusted",
+   "main_limit": "reasons for missing names rest on Wikipedia",
+   "tables": 23,
+   "rows": 12251,
+   "range_table": null,
+   "first": null,
+   "last": null,
+   "size_mb": 20,
+   "sheet": "store_audit.md"
+  },
+  {
+   "dataset": "calendars",
+   "verdict": "good",
+   "enables": "event studies with real release times",
+   "main_limit": "see the sheet",
+   "tables": 11,
+   "rows": 52675,
+   "range_table": "events",
+   "first": "1949-04-22",
+   "last": "2028-11-30",
+   "size_mb": 96,
+   "sheet": "calendars.md"
+  }
+ ],
+ "unfinished": [
+  "us_stocks_delisted"
+ ],
+ "present_store": {
+  "by_class": [
+   {
+    "asset_class": "etf_bond",
+    "series": 20,
+    "earliest_first": "2002-07-30",
+    "median_first": "2007-03-28",
+    "with_data_2000": 0,
+    "with_data_2005": 6,
+    "with_data_2010": 18,
+    "with_data_2015": 20,
+    "with_data_2020": 20,
+    "with_data_2025": 20
+   },
+   {
+    "asset_class": "etf_commodity",
+    "series": 11,
+    "earliest_first": "2004-11-18",
+    "median_first": "2007-01-05",
+    "with_data_2000": 0,
+    "with_data_2005": 2,
+    "with_data_2010": 9,
+    "with_data_2015": 11,
+    "with_data_2020": 11,
+    "with_data_2025": 11
+   },
+   {
+    "asset_class": "etf_currency",
+    "series": 3,
+    "earliest_first": "2005-12-12",
+    "median_first": "2007-02-13",
+    "with_data_2000": 0,
+    "with_data_2005": 1,
+    "with_data_2010": 3,
+    "with_data_2015": 3,
+    "with_data_2020": 3,
+    "with_data_2025": 3
+   },
+   {
+    "asset_class": "etf_industry_theme",
+    "series": 37,
+    "earliest_first": "2000-06-05",
+    "median_first": "2006-06-22",
+    "with_data_2000": 1,
+    "with_data_2005": 7,
+    "with_data_2010": 30,
+    "with_data_2015": 36,
+    "with_data_2020": 37,
+    "with_data_2025": 37
+   },
+   {
+    "asset_class": "etf_international_equity",
+    "series": 40,
+    "earliest_first": "2000-01-03",
+    "median_first": "2002-12-14",
+    "with_data_2000": 18,
+    "with_data_2005": 25,
+    "with_data_2010": 33,
+    "with_data_2015": 40,
+    "with_data_2020": 40,
+    "with_data_2025": 40
+   },
+   {
+    "asset_class": "etf_us_equity_broad",
+    "series": 33,
+    "earliest_first": "2000-01-03",
+    "median_first": "2001-06-15",
+    "with_data_2000": 16,
+    "with_data_2005": 24,
+    "with_data_2010": 26,
+    "with_data_2015": 32,
+    "with_data_2020": 33,
+    "with_data_2025": 33
+   },
+   {
+    "asset_class": "etf_us_sector",
+    "series": 14,
+    "earliest_first": "2000-01-03",
+    "median_first": "2000-01-03",
+    "with_data_2000": 10,
+    "with_data_2005": 12,
+    "with_data_2010": 12,
+    "with_data_2015": 13,
+    "with_data_2020": 14,
+    "with_data_2025": 14
+   },
+   {
+    "asset_class": "etf_volatility",
+    "series": 1,
+    "earliest_first": "2011-01-04",
+    "median_first": "2011-01-04",
+    "with_data_2000": 0,
+    "with_data_2005": 0,
+    "with_data_2010": 0,
+    "with_data_2015": 1,
+    "with_data_2020": 1,
+    "with_data_2025": 1
+   },
+   {
+    "asset_class": "future_continuous",
+    "series": 4,
+    "earliest_first": "2000-08-23",
+    "median_first": "2000-08-30",
+    "with_data_2000": 3,
+    "with_data_2005": 3,
+    "with_data_2010": 4,
+    "with_data_2015": 4,
+    "with_data_2020": 4,
+    "with_data_2025": 4
+   },
+   {
+    "asset_class": "index_equity",
+    "series": 8,
+    "earliest_first": "2000-01-03",
+    "median_first": "2000-01-03",
+    "with_data_2000": 7,
+    "with_data_2005": 7,
+    "with_data_2010": 8,
+    "with_data_2015": 8,
+    "with_data_2020": 8,
+    "with_data_2025": 8
+   },
+   {
+    "asset_class": "index_rate",
+    "series": 3,
+    "earliest_first": "2000-01-03",
+    "median_first": "2000-01-03",
+    "with_data_2000": 3,
+    "with_data_2005": 3,
+    "with_data_2010": 3,
+    "with_data_2015": 3,
+    "with_data_2020": 3,
+    "with_data_2025": 3
+   },
+   {
+    "asset_class": "index_volatility",
+    "series": 4,
+    "earliest_first": "2000-01-03",
+    "median_first": "2006-10-10",
+    "with_data_2000": 1,
+    "with_data_2005": 1,
+    "with_data_2010": 3,
+    "with_data_2015": 4,
+    "with_data_2020": 4,
+    "with_data_2025": 4
+   },
+   {
+    "asset_class": "stock",
+    "series": 5971,
+    "earliest_first": "2000-01-03",
+    "median_first": "2014-07-18",
+    "with_data_2000": 1702,
+    "with_data_2005": 2120,
+    "with_data_2010": 2574,
+    "with_data_2015": 3184,
+    "with_data_2020": 4076,
+    "with_data_2025": 5525
+   }
+  ],
+  "survivorship": {
+   "sp500": {
+    "2000": {
+     "clean": 0.496,
+     "recovered": 0.506
+    },
+    "2001": {
+     "clean": 0.505,
+     "recovered": 0.517
+    },
+    "2002": {
+     "clean": 0.527,
+     "recovered": 0.539
+    },
+    "2003": {
+     "clean": 0.535,
+     "recovered": 0.547
+    },
+    "2004": {
+     "clean": 0.54,
+     "recovered": 0.554
+    },
+    "2005": {
+     "clean": 0.562,
+     "recovered": 0.578
+    },
+    "2006": {
+     "clean": 0.586,
+     "recovered": 0.602
+    },
+    "2007": {
+     "clean": 0.622,
+     "recovered": 0.637
+    },
+    "2008": {
+     "clean": 0.64,
+     "recovered": 0.654
+    },
+    "2009": {
+     "clean": 0.665,
+     "recovered": 0.682
+    },
+    "2010": {
+     "clean": 0.682,
+     "recovered": 0.702
+    },
+    "2011": {
+     "clean": 0.704,
+     "recovered": 0.725
+    },
+    "2012": {
+     "clean": 0.724,
+     "recovered": 0.742
+    },
+    "2013": {
+     "clean": 0.742,
+     "recovered": 0.761
+    },
+    "2014": {
+     "clean": 0.754,
+     "recovered": 0.772
+    },
+    "2015": {
+     "clean": 0.779,
+     "recovered": 0.797
+    },
+    "2016": {
+     "clean": 0.82,
+     "recovered": 0.828
+    },
+    "2017": {
+     "clean": 0.851,
+     "recovered": 0.859
+    },
+    "2018": {
+     "clean": 0.873,
+     "recovered": 0.881
+    },
+    "2019": {
+     "clean": 0.897,
+     "recovered": 0.901
+    },
+    "2020": {
+     "clean": 0.911,
+     "recovered": 0.913
+    },
+    "2021": {
+     "clean": 0.921,
+     "recovered": 0.923
+    },
+    "2022": {
+     "clean": 0.94,
+     "recovered": 0.944
+    },
+    "2023": {
+     "clean": 0.952,
+     "recovered": 0.956
+    },
+    "2024": {
+     "clean": 0.964,
+     "recovered": 0.968
+    },
+    "2025": {
+     "clean": 0.978,
+     "recovered": 0.98
+    },
+    "2026": {
+     "clean": 0.99,
+     "recovered": 0.99
+    }
+   },
+   "ndx100": {
+    "2007": {
+     "clean": 0.566,
+     "recovered": 0.586
+    },
+    "2008": {
+     "clean": 0.606,
+     "recovered": 0.626
+    },
+    "2009": {
+     "clean": 0.596,
+     "recovered": 0.616
+    },
+    "2010": {
+     "clean": 0.626,
+     "recovered": 0.646
+    },
+    "2011": {
+     "clean": 0.64,
+     "recovered": 0.66
+    },
+    "2012": {
+     "clean": 0.65,
+     "recovered": 0.66
+    },
+    "2013": {
+     "clean": 0.68,
+     "recovered": 0.7
+    },
+    "2014": {
+     "clean": 0.667,
+     "recovered": 0.686
+    },
+    "2015": {
+     "clean": 0.714,
+     "recovered": 0.724
+    },
+    "2016": {
+     "clean": 0.779,
+     "recovered": 0.788
+    },
+    "2017": {
+     "clean": 0.816,
+     "recovered": 0.825
+    },
+    "2018": {
+     "clean": 0.883,
+     "recovered": 0.893
+    },
+    "2019": {
+     "clean": 0.893,
+     "recovered": 0.893
+    },
+    "2020": {
+     "clean": 0.902,
+     "recovered": 0.902
+    },
+    "2021": {
+     "clean": 0.931,
+     "recovered": 0.931
+    },
+    "2022": {
+     "clean": 0.941,
+     "recovered": 0.941
+    },
+    "2023": {
+     "clean": 0.95,
+     "recovered": 0.95
+    },
+    "2024": {
+     "clean": 0.97,
+     "recovered": 0.97
+    },
+    "2025": {
+     "clean": 0.98,
+     "recovered": 0.98
+    },
+    "2026": {
+     "clean": 1.0,
+     "recovered": 1.0
+    }
+   },
+   "equal_weight_gap_vs_rsp_raw": {
+    "2001": null,
+    "2002": null,
+    "2003": null,
+    "2004": 0.0381,
+    "2005": 0.027,
+    "2006": 0.0141,
+    "2007": 0.0147,
+    "2008": 0.026,
+    "2009": 0.0139,
+    "2010": 0.0121,
+    "2011": 0.0212,
+    "2012": 0.0256,
+    "2013": 0.0151,
+    "2014": 0.0097,
+    "2015": 0.0127,
+    "2016": 0.0143,
+    "2017": 0.0236,
+    "2018": 0.0027,
+    "2019": 0.0185,
+    "2020": -0.0042,
+    "2021": 0.0063,
+    "2022": 0.0043,
+    "2023": 0.0256,
+    "2024": 0.003,
+    "2025": -0.0003
+   }
+  }
+ }
+}

@@ -1,6 +1,6 @@
 # Work plan: from 22 Dec 2026 (new research lines after the department review)
 
-last_update: 2026-12-22 by the review session
+last_update: 2026-12-22 (evening) by the documentation audit
 status: in progress
 
 The plan of 21 Dec 2026 (realism rule, sector and VIX research, data layer, paper generation 2) is complete; it is
@@ -34,8 +34,25 @@ return-seeking part of the book.
 Also done on 22 Dec: the volatility team's work rerun on the released Cboe indices and VIX futures
 (`department-review-2026-12/teams/E2_cboe_rerun`): option selling and the VIX roll stay "not worth it".
 
-Not part of these lines and running elsewhere: `tech_momentum`, `risk_layer`, `restart`, pairs (branches
-`research/technical`, `research/restart`). They continue; the owner keeps momentum and technical work open.
+## Four follow-up tests (finished, in a pull request)
+
+`tech_momentum` (technical momentum on three time frames), `risk_layer` (common risk rules with stop-losses),
+`trend_restart` (buying an uptrend again after a correction) and `pairs_vecm` (stock pairs after a published
+thesis) were pre-registered and run on 22 Dec in another session. **All four are Tier C.** Register rows, frozen
+files and results are in the pull request from the branch `publish/studies-2026-12`, which waits for the owner's
+merge; the pre-registration and result file of `pairs_vecm` are on the branch `research/technical` only. The owner
+keeps momentum and technical work open: these four results close four rules, not the area. Guidance for what a more
+sophisticated next test has to bring is in `docs/research/KNOWLEDGE_BASE.md`, section "Method ladder".
+
+## Documentation and knowledge base (22 Dec, evening)
+
+Done on the branch `docs/homepage-knowledge-base`: an audit of the documents
+(`docs/research/AUDIT-2026-12-22.md`), the history of the research direction (`docs/research/HISTORY.md`), the
+knowledge base of every tested or considered hypothesis (`docs/research/knowledge_base.yaml`,
+`docs/research/KNOWLEDGE_BASE.md`) and a new README. **Rule from now on: a result is not finished until its
+knowledge-base entry exists** (`PROTOCOL.md`, amendment A12). After the merge of `publish/studies-2026-12` the four
+follow-up entries lose their "awaiting merge" mark; when the closed-end fund line reports, its entry, the history
+and the README status are updated by the main session.
 
 ## Follow-ups from the review that need no new idea
 
@@ -44,14 +61,19 @@ Not part of these lines and running elsewhere: `tech_momentum`, `risk_layer`, `r
 | One next-open entry form of the index reversal, shadowed beside the live book | `teams/C_execution` | pre-registration, owner approval |
 | Eight missing log fields in the paper job; fix the IBS check that mixes timing with feed error | `teams/C_execution`, finding 8 | owner's yes (changes the paper job, not a book) |
 | Rebuild of the core book: momentum counted once, stated market exposure, sleeves sized on hedged residual risk | `teams/D_portfolio` | pre-registration, owner approval |
-| Momentum books rerun with delisted stocks | `teams/A_evidence`, `teams/C_execution` | free delisted set (about 49% of dead small filers, over 90% for 2019-2024) now usable, `DECISION.md` section 8; check first what the `research/technical` branch already did with it; full coverage waits for Bloomberg |
+| Momentum books rerun with delisted stocks | `teams/A_evidence`, `teams/C_execution` | free delisted set (about 49% of dead small filers, over 90% for 2019-2024) now usable, `DECISION.md` section 8; `tech_momentum` reports that 72 of the 505 index members of January 2019 still have no price file, so check its result file first; full coverage waits for Bloomberg |
 | Written stop rules for the six paper books | `teams/A_evidence` | owner decision |
 
 ## Open decisions for the owner
 
-See `DECISION.md` section 7.
+See `DECISION.md` section 7 (item 1 is settled: the Cboe data was released and the rerun is done). Added since:
+
+- Confirm or change the two group verdicts on `smallcap_quality` and `futures_trend_carry`.
+- Merge the pull request `publish/studies-2026-12` (four follow-up tests).
+- The points the documentation audit left open (`docs/research/AUDIT-2026-12-22.md`, "Left for the owner").
 
 ## How to resume (for a fresh session)
 
 `git fetch && gh pr list && git worktree list`. Read `DECISION.md`, then this file, then the newest file under
-`docs/research/lines/`. Do not start a backtest of a new idea without an approved pre-registration.
+`docs/research/lines/`. Before proposing a test, search `docs/research/knowledge_base.yaml` for the idea and its
+family. Do not start a backtest of a new idea without an approved pre-registration.

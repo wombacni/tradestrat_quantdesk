@@ -1516,6 +1516,14 @@ futures costs. The holdout was read before by every component; the book's read i
 
 ## 6. Should we add arbitrage, market making, or others?
 
+_Superseded on 22 Dec 2026, kept as history: this section is the first assessment of 13 Dec 2026. The direction is
+now set by "Verdicts and direction" at the top of this file and by
+`docs/research/department-review-2026-12/DECISION.md`. Since the table was written, short-term reversal, risk parity
+and the VIX rules were tested (none passed); the VIX roll and option selling were explored on real contracts and not
+continued; a scan of 17 further areas is in `docs/research/department-review-2026-12/teams/G_scan`. Not tested from
+this table: PCA residual reversal, ETF premium to net asset value, merger arbitrage. Every tested or considered idea
+is listed in `docs/research/KNOWLEDGE_BASE.md`. The recommendation at the end of this section no longer applies._
+
 Rule of thumb: on **free daily data, published as a static site**, a strategy fits if its edge
 plays out over **days to months** and needs only prices (and maybe slowly changing fundamentals).
 
@@ -1538,10 +1546,6 @@ Avellaneda-Stoikov model (inventory-skewed quotes), shown as an educational page
 would use recorded crypto order books (free from exchanges' public websockets, but you need an
 always-on recorder, which GitHub Actions is not). I'd keep it out of the core dashboard and add it,
 if at all, as a clearly labelled simulation in Phase 3 or later.
-
-_Superseded on 22 Dec 2026: see "Verdicts and direction" at the top of this file. Since this table was written,
-statistical arbitrage, short-term reversal, risk parity and the VIX strategies were tested (none passed), and a
-scan of 17 further areas is in `docs/research/department-review-2026-12/teams/G_scan`._
 
 **Recommendation:** next additions in this order: (1) PCA stat-arb on a sector universe,
 (2) short-term reversal, (3) risk-parity benchmark plus a portfolio layer, (4) ETF NAV
