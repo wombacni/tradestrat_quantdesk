@@ -1,0 +1,95 @@
+/* The Market full view (market-view.js). Shared pieces (hero, seg, cells, info) come from style.css. */
+
+.mv-top, .mv-cols { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.mv-cols { gap: 20px; }
+.mv-main { gap: 16px; }
+.mv-id { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mv-x { min-height: 44px; margin: -13px 0 -12px; font-size: 14px; font-weight: 520; color: var(--sec); white-space: nowrap; }
+.mv-x.note { color: var(--note); }
+.mv-when { display: flex; align-items: center; gap: 14px; min-height: 22px; font-size: 12.5px; color: var(--sec); }
+.mv-live { background: var(--up); margin-right: 6px; }
+.mv-link { min-height: 44px; min-width: 44px; margin: -11px 0; font-size: 12.5px; color: var(--sec); }
+.mv-say { font-size: 15px; line-height: 1.45; color: var(--sec); max-width: 70ch; }
+
+/* one block: a heading line and what belongs to it */
+.mv-block { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mv-h { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 22px; }
+.mv-h h3 { font-size: 13.5px; font-weight: 540; line-height: 18px; white-space: nowrap; }
+.mv-r { margin-left: auto; font-size: 12.5px; color: var(--sec); white-space: nowrap; }
+.mv-r b, b.mv-r { color: var(--text); font-weight: 500; }
+.mv-r b.note { color: var(--note); }
+
+/* readouts that are also the legend; figures keep their room while a finger moves */
+.mv-reads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.mv-reads .cell { min-height: 48px; padding: 6px 10px; }
+.mv-reads .cell b { margin-top: 1px; font-size: 13.5px; }
+.mv-legend { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 2px 14px; min-height: 18px; font-size: 12px; line-height: 18px; color: var(--sec); }
+.mv-legend span { white-space: nowrap; }
+.mv-legend b { font: 500 12px var(--mono); font-variant-numeric: tabular-nums; color: var(--text); }
+@media (max-width: 379px) { .mv-legend { min-height: 38px; } }
+
+.mv-key { display: inline-block; width: 10px; height: 8px; margin-right: 6px; border-radius: 2px; vertical-align: 0; }
+.mv-key.k-close { height: 2px; vertical-align: 3px; background: var(--text); }
+.mv-key.k-dash { height: 2px; vertical-align: 3px; background: repeating-linear-gradient(90deg, var(--sec) 0 4px, transparent 4px 6px); }
+.mv-key.k-s1 { background: color-mix(in srgb, var(--text) 30%, transparent); }
+.mv-key.k-s2 { background: color-mix(in srgb, var(--text) 14%, transparent); }
+.mv-key.k-cone { border-top: 1px dashed var(--sec); border-bottom: 1px dashed var(--sec); background: color-mix(in srgb, var(--text) 14%, transparent); }
+
+.mv-plot { position: relative; min-width: 0; overflow: hidden; }
+.mv-plot > svg { position: absolute; inset: 0; }
+.mv-p1 { height: 260px; }
+.mv-p2 { height: 92px; }
+.mv-p3 { height: 142px; }
+.mv-plot.wait, .mv-horizon.wait { border-radius: var(--r-in); background: var(--raised); animation: pulse 1.4s ease-in-out infinite; }
+.mv-horizon.wait { height: 140px; }
+.mv-under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; min-height: 18px; font-size: 12px; line-height: 18px; color: var(--sec); font-variant-numeric: tabular-nums; }
+
+/* figures: the sub lines wrap, they are never cut */
+.mv-side .cell { padding: 10px 12px; }
+.mv-side .cell small { white-space: normal; }
+.mv-side .cell.mv-wide { grid-column: 1 / -1; }
+.mv-sub { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--sec); overflow-wrap: break-word; }
+.mv-four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.mv-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.mv-side .mv-four .cell, .mv-side .mv-three .cell { padding: 8px 6px; text-align: center; }
+.mv-four .cell b, .mv-three .cell b { font-size: 13px; }
+.mv-three button.cell small { text-decoration: none; }
+.mv-three button.cell[aria-pressed="true"] { background: var(--press); }
+.mv-three button.cell[aria-pressed="true"] small { color: var(--text); }
+@media (max-width: 359px) { .mv-four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mv-text { font-size: 13px; line-height: 1.45; color: var(--sec); }
+
+/* volatility by horizon */
+.mv-rows { display: flex; flex-direction: column; }
+.mv-hz { display: grid; grid-template-columns: 34px minmax(0, 1fr) 52px 58px; align-items: center; gap: 8px; min-height: 30px; font-size: 12.5px; }
+.mv-bar { height: 20px; flex: none; }
+.mv-n { text-align: right; white-space: nowrap; }
+.mv-hz.above .mv-bar circle { fill: var(--text); r: 5.5px; }
+.mv-hz.inside .mv-bar circle { fill: var(--sec); }
+.mv-hz.below .mv-bar circle { fill: var(--surface); stroke: var(--text); stroke-width: 1.5px; }
+
+.mv-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--sec); }
+
+/* between phone and laptop: one column, but wide enough for rows */
+@media (min-width: 760px) and (max-width: 1079px) {
+  .mv-range { align-self: flex-start; width: 260px; }
+  .mv-price .mv-reads { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* dense, so that the cell after "Next month" fills the place beside the first two */
+  .mv-figs { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row dense; }
+  .mv-side .mv-figs .cell.mv-wide:not(:only-child) { grid-column: span 2; }
+}
+
+/* the laptop: figures beside the charts, the three charts fit the panel without scrolling */
+@media (min-width: 1080px) {
+  .mv-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px; }
+  .mv-say { font-size: 14px; line-height: 1.4; }
+  .mv-range { width: 220px; grid-column: 3; }
+  .mv-cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; gap: 24px; }
+  .mv-main { gap: 10px; }
+  .mv-main .mv-block { gap: 4px; }
+  .mv-price .mv-reads { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* the panel is min(window - 64, 800) high; the rest of the column takes about 600 */
+  .mv-p1 { height: clamp(200px, calc(min(100dvh - 64px, 800px) - 600px), 320px); }
+  .mv-p2 { height: 72px; }
+  .mv-p3 { height: 112px; }
+}

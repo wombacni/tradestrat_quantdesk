@@ -1,0 +1,74 @@
+/* The Desk board and the trading hours view. Grid, tiles and tokens come from style.css. */
+#board-desk .lead h1 a { display: block; border-radius: 8px; }
+#board-desk .lead .usnote { margin-bottom: 8px; font-size: 12px; }
+@media (min-width: 1080px) {
+  #board-desk .lead { justify-content: space-between; }
+  #board-desk .lead .usnote { order: 2; margin: 0; flex: none; }
+}
+
+/* index tiles */
+#board-desk .idx .px { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; white-space: nowrap; }
+.idx .px small { font: 500 11px var(--sans); letter-spacing: 0; color: var(--sec); }
+.idx .px .tipb { margin-right: auto; }
+/* narrow tiles: the whole title stays readable */
+@media (min-width: 1080px) and (max-width: 1239px) { #board-desk .idx { padding-left: 12px; padding-right: 12px; } }
+@media (max-width: 359px) { #board-desk .tile.deep .tt { font-size: 12.5px; } #board-desk .tile.deep .tv { font-size: 11px; } #board-desk .tile.deep > header { gap: 4px; } }
+.d-foot { display: flex; align-items: center; gap: 8px; margin-top: 4px; height: 14px; flex: none; }
+.d-foot .viz.nd { flex: 1; height: 10px; margin: 0; }
+.d-foot small { margin-left: auto; font-size: 11px; line-height: 14px; color: var(--sec); white-space: nowrap; }
+.d-foot small.live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: var(--up); vertical-align: 1px; }
+
+/* tiles filled after their own file has arrived */
+.d-fill { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.d-skel { flex: 1; display: block; border-radius: var(--r-in); background: var(--raised); animation: pulse 1.4s ease-in-out infinite; }
+.tile.high .d-skel { background: var(--press); }
+.d-none { margin: auto; font-size: 13px; color: var(--sec); text-align: center; }
+.d-small { flex: none; margin-top: 6px; font-size: 11px; line-height: 14px; color: var(--sec); }
+.d-what { font-size: 11px; margin-right: 8px; opacity: .8; }
+.d-flag { display: inline-flex; }
+
+/* paper book */
+#board-desk .d-chip { height: 18px; padding: 0 8px; font-size: 11px; }
+.d-day { margin-left: 8px; }
+.d-day:empty { display: none; }
+.d-pending { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.d-pending p { font-size: 13px; color: var(--sec); }
+.d-pending .big { font-size: 20px; line-height: 24px; font-weight: 560; letter-spacing: -.02em; color: var(--text); }
+.d-pending ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+@media (max-width: 1079px) {
+  /* half as high: the names become plain small words */
+  .d-pending { gap: 4px; }
+  .d-pending p { line-height: 16px; }
+  .d-pending ul { gap: 0 8px; }
+  .d-pending li.tag { height: 14px; padding: 0; border-radius: 0; background: none; font-size: 11px; }
+}
+@media (min-width: 1080px) { .d-pending .big { font-size: 24px; line-height: 28px; } }
+
+/* test results */
+#board-desk .units { margin-bottom: 8px; }
+#board-desk .units i { min-width: 0; }
+.d-five .units { min-height: 0; margin-bottom: 4px; }
+.d-five .legend { line-height: 14px; font-size: 11px; }
+
+/* closest to passing */
+#board-desk .d-close .rowlink { grid-template-columns: minmax(0, 1fr) auto; }
+#board-desk .d-close .rb { grid-column: 1 / -1; display: block; }
+.d-close .rb .viz { position: absolute; inset: 0; }
+.d-close .nm { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.d-close .nm > span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.d-close .nm small, .d-close .n small { flex: none; font: 500 10.5px var(--sans); letter-spacing: 0; color: var(--sec); }
+.d-close .n small { margin-right: 4px; }
+
+/* trading hours */
+.d-globe { position: relative; height: 280px; flex: none; }
+.d-globe canvas { touch-action: pan-y; cursor: grab; }
+.d-globe canvas:active { cursor: grabbing; }
+.d-time { font-size: 15px; font-weight: 560; margin-bottom: 4px; }
+.d-hours h4 { font-size: 12px; font-weight: 500; color: var(--sec); padding: 8px 10px 0; }
+.d-hours .d-x { grid-template-columns: 8px minmax(0, 1fr) auto; min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
+.d-x .dot { border-radius: 50%; background: var(--faint); }
+.d-x.on .dot { background: var(--up); }
+@media (min-width: 1080px) {
+  .d-globe { height: auto; min-height: 420px; }
+  .d-hours .col { overflow-y: auto; }
+}

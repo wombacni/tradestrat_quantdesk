@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<title>QuantDesk · Bento mock-up</title>
+<style>
+@font-face{font-family:"Geist";src:url("../site/assets/fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("../site/assets/fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --bg:#121212;--surface:#1b1b1b;--deep:#161616;--raised:#262626;--press:#303030;--line:#333333;
+  --text:#f4f4f4;--sec:#a8a8a8;--faint:#6a6a6a;--land:#5a5a5a;
+  --up:#58d39b;--down:#ff7b72;--hot:#9db2ff;--on-hot:#101321;
+  --band1:.13;--band2:.07;
+  --r:20px;--r-in:14px;--pad:16px;--gap:12px;--row:60px;--tp:14px;
+  --sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
+  --sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#efefed;--surface:#fbfbfa;--deep:#e6e6e3;--raised:#ececea;--press:#e0e0dd;--line:#d6d6d2;
+  --text:#161616;--sec:#5c5c5c;--faint:#8f8f8c;--land:#a3a3a0;
+  --up:#0f7a48;--down:#c2362c;--hot:#4257c9;--on-hot:#ffffff;
+  --band1:.12;--band2:.06;color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{background:var(--bg);color:var(--text);font:400 15px/1.35 var(--sans);-webkit-font-smoothing:antialiased;
+  min-height:100dvh;overflow-x:clip}
+html.lock{overflow:hidden;overscroll-behavior:none}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+svg{display:block}
+svg text{font:500 11px var(--mono);fill:var(--sec)}
+svg text.s{font-family:var(--sans)}
+svg text.t{fill:var(--text)}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.up{color:var(--up)}.down{color:var(--down)}.sec{color:var(--sec)}.hot{color:var(--hot)}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* ---------- frame ---------- */
+#app{max-width:860px;margin:0 auto;
+  padding:0 calc(var(--pad) + var(--sr)) calc(112px + var(--sb)) calc(var(--pad) + var(--sl))}
+.bar{display:flex;align-items:center;gap:12px;height:calc(56px + var(--st));padding-top:var(--st)}
+.brand{font-weight:620;font-size:16px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.brand svg{width:18px;height:18px}
+.when{margin-left:auto;font-size:12px;color:var(--sec)}
+.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;transition:background .16s,transform .16s}
+.bar .round{margin-right:-10px;color:var(--sec)}
+.nav{position:fixed;z-index:20;left:50%;bottom:calc(12px + var(--sb));transform:translateX(-50%);
+  width:min(420px,calc(100vw - 32px));display:grid;grid-template-columns:repeat(4,1fr);padding:4px;border-radius:26px;
+  background:color-mix(in srgb,var(--raised) 86%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3)}
+.nav button{position:relative;z-index:1;height:46px;border-radius:22px;text-align:center;font-size:14px;font-weight:540;color:var(--sec);transition:color .2s}
+.nav button[aria-current="page"]{color:var(--bg)}
+.nav i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:22px;background:var(--text);
+  transform:translateX(calc(var(--at,0)*100%));transition:transform .36s var(--ease)}
+.board[hidden]{display:none}
+.lead{padding:10px 0 20px;max-width:21ch}
+.lead h1{font-size:27px;line-height:1.13;font-weight:580;letter-spacing:-.032em;text-wrap:balance}
+.lead.wide{max-width:26ch}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:11px;background:var(--raised);font-size:11.5px;font-weight:520;color:var(--sec);white-space:nowrap}
+.lead .tag{margin-bottom:10px}
+.foot{padding:24px 0 0;text-align:center;font-size:12px;color:var(--faint)}
+
+/* ---------- the grid: fixed row unit, tiles span whole units ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:var(--row);gap:var(--gap)}
+.tile{position:relative;isolation:isolate;min-width:0;min-height:0;grid-column:span var(--pw,2);grid-row:span var(--ph,2);
+  display:flex;flex-direction:column;overflow:hidden;padding:var(--tp);border-radius:var(--r);
+  background:var(--surface);transition:background .18s,transform .22s var(--ease)}
+.tile>header{display:flex;align-items:baseline;gap:8px;height:18px;margin-bottom:10px;flex:none;white-space:nowrap}
+.tt{font-size:13.5px;line-height:18px;font-weight:540;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tt::after{content:"";position:absolute;inset:0;z-index:1;border-radius:var(--r)}
+.tt:focus-visible{outline:0}
+.tt:focus-visible::after{outline:2px solid var(--text);outline-offset:-3px}
+.tv{margin-left:auto;font-size:12px;color:var(--sec);flex:none}
+.viz{position:relative;flex:1;min-height:0;min-width:0;overflow:hidden}
+.viz>svg{position:absolute;inset:0}
+.tile.deep{background:var(--deep)}
+.tile.high{background:var(--raised)}
+.tile.signal{background:var(--hot);color:var(--on-hot)}
+.tile.signal .tv,.tile.signal svg text{color:inherit;fill:currentColor}
+.tile:active{transform:scale(.982)}
+.tile:has(.rowlink:active){transform:none}
+@media(hover:hover){
+  .tile:hover{background:color-mix(in srgb,var(--surface) 93%,var(--text))}
+  .tile.deep:hover{background:color-mix(in srgb,var(--deep) 94%,var(--text))}
+  .tile.high:hover{background:var(--press)}
+  .tile.signal:hover{background:color-mix(in srgb,var(--hot) 90%,var(--text))}
+  .round:hover{background:var(--raised)}
+  .nav button:not([aria-current]):hover{color:var(--text)}
+}
+
+/* index strip: one snapping row on the phone, plain grid cells on the laptop */
+.strip{grid-column:1/-1;grid-row:span 2;display:flex;gap:var(--gap);min-width:0;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;
+  margin:0 calc(-1*var(--pad));padding:0 var(--pad);scroll-padding:0 var(--pad)}
+.strip::-webkit-scrollbar{display:none}
+.strip .tile{flex:0 0 164px;scroll-snap-align:start}
+.idx>header{margin-bottom:6px}
+.idx .px{font-size:19px;line-height:24px;font-weight:520;margin-top:6px;flex:none}
+.idx .chg{font-size:12px;margin-left:auto}
+.idx .tt{font-size:13px}
+.idx .nd{height:10px;flex:none;margin-top:6px}
+
+/* rows inside tiles that are their own target */
+.rows{flex:1;min-height:0;display:flex;flex-direction:column;margin:0 -8px}
+.rowlink{position:relative;z-index:2;flex:1;min-height:0;display:grid;align-items:center;gap:0 10px;width:100%;padding:0 8px;border-radius:12px;background:var(--surface);transition:background .15s}
+.rowlink:active{background:var(--raised)}
+@media(hover:hover){.tile:hover .rowlink{background:transparent}.tile .rowlink:hover{background:var(--raised)}}
+.rowlink .nm{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rowlink .n{font-size:13px;text-align:right}
+.rowlink .rb{height:14px;position:relative}
+.top5 .rowlink{grid-template-columns:minmax(0,1fr) 40px}
+.top5 .rb{grid-column:1/-1}
+.top5 .rowlink{align-content:center;row-gap:3px}
+.forest .rowlink{grid-template-columns:minmax(0,1fr) 38% 40px}
+.big{font-size:26px;line-height:1;font-weight:520;letter-spacing:-.045em}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;font-size:12px;line-height:17px;color:var(--sec)}
+.legend.four{grid-template-columns:repeat(4,auto);justify-content:space-between}
+.legend span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.legend b{font:500 12px var(--mono);color:var(--text);margin-left:auto}
+.legend.four b{margin-left:0}
+.legend i,.dot{width:8px;height:8px;border-radius:3px;flex:none;display:inline-block}
+.stack{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.units{display:flex;gap:2px;flex:1;max-height:46px;min-height:20px;margin-bottom:10px}
+.units i{flex:1;border-radius:3px}
+.units i.g{margin-left:5px}
+canvas.globe{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tile canvas.globe{z-index:-1}
+
+/* ---------- laptop ---------- */
+@media(min-width:760px){
+  :root{--pad:24px;--gap:16px;--row:68px;--tp:18px}
+  .strip .tile{flex-basis:180px}
+}
+@media(min-width:1080px){
+  :root{--row:76px;--pad:32px}
+  #app{max-width:1384px;padding-bottom:40px}
+  .bar{height:72px}
+  .brand,.bar .end{flex:1}
+  .bar .end{display:flex;align-items:center;justify-content:flex-end;gap:14px}
+  .bar{position:sticky;top:0;z-index:20;margin:0 -8px;padding:0 8px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  .when{margin:0}
+  .nav{position:relative;left:auto;bottom:auto;transform:none;width:392px;flex:none;background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:22px}
+  .nav button{height:36px;border-radius:18px}
+  .nav i{border-radius:18px}
+  .lead,.lead.wide{padding:20px 0 26px;max-width:none;display:flex;align-items:center;gap:16px}
+  .lead h1{font-size:30px}
+  .lead .tag{order:2;margin:4px 0 0}
+  .grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .tile{grid-column:var(--c)/span var(--w);grid-row:var(--r0)/span var(--h)}
+  .strip{display:contents}
+  .idx .px{font-size:22px}
+}
+@media(max-width:1079px){.bar .end{display:contents}}
+
+/* ---------- the opened tile ---------- */
+#scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.62);opacity:0;pointer-events:none;transition:opacity .32s;touch-action:none}
+[data-theme="light"] #scrim{background:rgba(30,30,28,.4)}
+.focus #scrim{opacity:1;pointer-events:auto}
+#target,#shell.open{position:fixed;inset:0;border-radius:0}
+#target{visibility:hidden;pointer-events:none;z-index:-1}
+#shell{position:fixed;z-index:50;overflow:hidden;background:var(--surface)}
+#shell[hidden]{display:none}
+#ghost,#pane{position:absolute;left:0;top:0}
+#ghost{pointer-events:none;z-index:2;margin:0;display:block}
+#ghost .tile,#ghost .rowlink{visibility:visible!important;background:transparent;transform:none!important;animation:none!important;width:100%;height:100%}
+#pane{display:flex;flex-direction:column;width:100%;height:100%}
+#phead{display:flex;align-items:center;gap:8px;flex:none;height:calc(60px + var(--st));padding:var(--st) calc(12px + var(--sr)) 0 calc(var(--pad) + var(--sl));touch-action:none}
+#phead h2{font-size:18px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#phead .tag{flex:none}
+#phead .round{background:var(--raised)}
+#phead #close{margin-left:auto}
+#phead #back{margin-left:-6px}
+#phead #back[hidden]{display:none}
+#pbody{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:4px calc(var(--pad) + var(--sr)) calc(28px + var(--sb)) calc(var(--pad) + var(--sl))}
+.view{display:flex;flex-direction:column;gap:12px;min-height:100%}
+@media(min-width:760px){
+  #target,#shell.open{inset:32px;margin:auto;max-width:1180px;max-height:800px;border-radius:28px}
+  #phead{height:72px;padding:0 16px 0 28px}
+  #phead h2{font-size:20px}
+  #pbody{--pad:28px;padding:0 28px 28px}
+  .view{gap:16px}
+}
+
+/* pieces used inside an opened tile */
+.hero{display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 14px}
+.hero .p{font-size:38px;line-height:1;font-weight:520;letter-spacing:-.055em}
+.hero .d{font-size:16px;font-weight:520;line-height:1.3}
+.say{font-size:20px;line-height:1.22;font-weight:540;letter-spacing:-.022em;max-width:34ch;text-wrap:balance}
+.seg{display:flex;background:var(--raised);border-radius:22px;padding:4px;min-width:0}
+.seg button{flex:1;height:44px;margin:-4px 0;padding:0;font-size:13px;font-weight:540;color:var(--sec);white-space:nowrap;position:relative;text-align:center}
+.seg button span{display:grid;place-items:center;height:36px;border-radius:18px;padding:0 3px;transition:background .18s,color .18s}
+.seg button[aria-pressed="true"]{color:var(--text)}
+.seg button[aria-pressed="true"] span{background:var(--surface)}
+.seg button:active span{background:var(--press)}
+@media(hover:hover){.seg button:hover{color:var(--text)}}
+.cells{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cell{display:block;min-height:58px;padding:10px 12px;border-radius:var(--r-in);background:var(--raised);min-width:0;width:100%;transition:background .15s}
+.cell small{display:block;font-size:12px;line-height:16px;color:var(--sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.cell small{text-decoration:underline dotted var(--faint);text-underline-offset:3px}
+.cell b{display:block;margin-top:3px;font:520 15px/20px var(--mono);letter-spacing:-.035em;white-space:nowrap}
+button.cell:active{background:var(--press)}
+@media(hover:hover){button.cell:hover,.pill:hover,.lrow:hover{background:var(--press)}}
+.pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 15px;border-radius:22px;background:var(--raised);font-size:13.5px;font-weight:540;white-space:nowrap;flex:none;transition:background .15s,color .15s}
+.pill:active{background:var(--press)}
+.pill[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.pill .mono{font-size:12px;opacity:.7}
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:0 var(--pad);flex:none}
+.pills::-webkit-scrollbar{display:none}
+.plain{display:flex;flex-wrap:wrap;gap:8px}
+.q{border-bottom:0;text-decoration:underline dotted var(--faint);text-underline-offset:4px}
+.chart{touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none;outline-offset:4px;border-radius:8px}
+.plot{flex:1 0 auto;height:clamp(280px,44dvh,400px);position:relative;overflow:hidden}
+.plot>svg{position:absolute;inset:0}
+.well{background:var(--raised);border-radius:var(--r-in);padding:12px 14px;min-width:0}
+.well>h3{font-size:12px;line-height:16px;font-weight:500;color:var(--sec);margin-bottom:8px;display:flex;justify-content:space-between}
+.well .plot{flex:none}
+.cols{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.list{display:flex;flex-direction:column;gap:2px;margin:0 -10px}
+.lrow{display:grid;align-items:center;gap:2px 12px;width:100%;min-height:56px;padding:8px 10px;border-radius:12px;transition:background .15s}
+button.lrow:active{background:var(--press)}
+div.lrow:hover{background:none}
+.lrow .nm{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lrow .sub{font-size:12px;color:var(--sec);white-space:nowrap}
+.lrow .n{font-size:13.5px;text-align:right;white-space:nowrap}
+.lrow .rb{height:16px;position:relative;min-width:0}
+.l-mkt{grid-template-columns:minmax(0,1fr) 112px 72px}
+.l-st{grid-template-columns:minmax(0,1fr) 128px 44px}
+.l-pos{grid-template-columns:minmax(0,1fr) 72px 62px 66px}
+.l-x .wide{display:none}
+.lrow .nm .sub.slim{display:block}
+.none{padding:56px 0;text-align:center;color:var(--sec)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;font-size:16px;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--text)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--text)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:1080px){
+  .hero .p{font-size:44px}
+  .seg button{height:40px;margin:-2px 0}.seg{padding:3px}.seg button span{height:34px}
+  .pill{height:38px;border-radius:19px}
+  .cells.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cells.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .cols.side{grid-template-columns:minmax(0,1fr) 280px;gap:20px;flex:1;min-height:0}
+  .cols.half{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;flex:1;min-height:0}
+  .plot{flex:1 1 0;height:auto;min-height:260px}
+  .say{font-size:23px}
+  .l-mkt{grid-template-columns:minmax(0,1fr) 220px 100px 84px 60px}
+  .l-st{grid-template-columns:minmax(0,1.3fr) 118px 78px minmax(0,1fr) 52px 66px 70px;min-height:48px}
+  .l-x .wide{display:block}.l-x .slim{display:none!important}
+  .side .pills{flex-wrap:wrap;margin:0;padding:0}
+  .topline{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+  .topline .seg{width:340px}
+}
+@media(max-width:1079px){.topline{display:contents}.cells.five>:first-child{grid-column:1/-1}}
+
+/* ---------- explanation: sheet on the phone, popover on the laptop ---------- */
+#veil{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .22s}
+#veil.on{opacity:1;pointer-events:auto}
+#pop{position:fixed;z-index:61;left:0;right:0;bottom:0;background:var(--press);padding:22px calc(20px + var(--sr)) calc(26px + var(--sb)) calc(20px + var(--sl));border-radius:26px 26px 0 0;
+  transform:translateY(105%);visibility:hidden;transition:transform .34s var(--ease),visibility 0s .34s,opacity .16s}
+#pop.on{transform:none;visibility:visible;transition:transform .34s var(--ease),opacity .16s}
+#pop h4{font-size:18px;font-weight:600;letter-spacing:-.02em;padding-right:52px}
+#pop p{margin-top:8px;font-size:15.5px;line-height:1.45;color:var(--text);max-width:52ch}
+#pop .round{position:absolute;right:12px;top:10px;color:var(--sec)}
+@media(min-width:760px){
+  #veil{background:transparent}
+  #pop{right:auto;bottom:auto;width:330px;padding:18px 20px 20px;border-radius:20px;opacity:0;transform:translateY(6px) scale(.98)}
+  #pop.on{opacity:1}
+  #pop h4{font-size:15px}#pop p{font-size:14px}
+  #pop .round{top:4px;right:6px}
+}
+@keyframes tin{from{opacity:0;transform:translateY(10px) scale(.985)}}
+.arrive .tile,.arrive .lead{animation:tin .42s var(--ease) backwards;animation-delay:calc(var(--i,0)*22ms)}
+@keyframes vin{from{opacity:0;transform:translateX(calc(var(--dir,1)*18px))}}
+.view.swap{animation:vin .24s var(--ease)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="bar">
+    <div class="brand"><svg viewBox="0 0 18 18" aria-hidden="true" fill="currentColor"><rect width="10" height="8" rx="2.5"/><rect x="12" width="6" height="8" rx="2.5" opacity=".45"/><rect y="10" width="6" height="8" rx="2.5" opacity=".45"/><rect x="8" y="10" width="10" height="8" rx="2.5"/></svg>QuantDesk</div>
+    <nav class="nav" id="nav" aria-label="Boards"><i></i>
+      <button data-board="desk">Desk</button><button data-board="markets">Markets</button><button data-board="research">Research</button><button data-board="paper">Paper</button>
+    </nav>
+    <div class="end"><span class="when mono">Tue 9 Feb · 16:12 CET</span>
+      <button class="round" id="theme" aria-label="Switch between dark and light"><svg class="ico" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button></div>
+  </div>
+  <main id="boards"></main>
+  <p class="foot">Mock-up · illustrative figures</p>
+</div>
+
+<div id="target"></div>
+<div id="scrim"></div>
+<section id="shell" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden>
+  <div id="ghost" aria-hidden="true"></div>
+  <div id="pane">
+    <header id="phead">
+      <button class="round" id="back" aria-label="Back" hidden><svg class="ico" viewBox="0 0 20 20"><path d="M12 4.5 6.5 10l5.500 5.500"/></svg></button>
+      <h2 id="ptitle"></h2><span class="tag" id="ptag" hidden></span>
+      <button class="round" id="close" aria-label="Close"><svg class="ico" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+    </header>
+    <div id="pbody"></div>
+  </div>
+</section>
+<div id="veil"></div>
+<aside id="pop" role="dialog" aria-labelledby="popt"><h4 id="popt"></h4><p id="popp"></p>
+  <button class="round" id="popx" aria-label="Close explanation"><svg class="ico" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button></aside>
+<script>
+"use strict";
+/* ================= data (illustrative; strategy figures follow the project's own records) ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), sum=a=>a.reduce((x,y)=>x+y,0);
+const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wide=()=>matchMedia("(min-width:760px)").matches;
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gauss=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(6.28318*r());
+const hash=s=>[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619),2166136261);
+const fix=(v,d)=>{const[a,b]=Math.abs(v).toFixed(d).split("."),s=a.replace(/\B(?=(\d{3})+$)/g,",")+(b?"."+b:"");return(v<0&&Number(Math.abs(v).toFixed(d))?"−":"")+s};
+const sgn=(v,d=2,u="%")=>(Number(Math.abs(v).toFixed(d))?(v>0?"+":"−"):"")+Math.abs(v).toFixed(d)+u;
+const tone=v=>v>0?"up":v<0?"down":"sec";
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const END=new Date(Date.UTC(2027,1,9));
+function bdays(n,end=END){const o=[];const d=new Date(end);while(o.length<n){if(d.getUTCDay()%6)o.push(new Date(d));d.setUTCDate(d.getUTCDate()-1)}return o.reverse()}
+const dm=d=>d.getUTCDate()+" "+MON[d.getUTCMonth()], dmy=d=>dm(d)+" "+d.getUTCFullYear();
+
+/* id: name, last, decimals, change, unit, normal day (same unit), daily sd in %, drift, group */
+const MK={
+  spx:["S&amp;P 500",7310.03,2,-.53,"%",.75,.85,.0006], ndx:["Nasdaq 100",27467,0,-1.55,"%",1.1,1.15,.0009],
+  dji:["Dow",496.47,2,-.17,"%",.65,.72,.0004], rut:["Russell 2000",2486,0,-.9,"%",1.2,1.25,.0003],
+  vix:["VIX",17.8,1,1.2," pt",1.3,5.2,0], tnx:["US 10Y",4.21,2,3," bp",5,1.1,0],
+  wti:["WTI",84.35,2,3.1,"%",1.5,1.8,.0004], brent:["Brent",91.19,2,2.77,"%",1.45,1.7,.0004],
+  gold:["Gold",4312,0,.42,"%",.9,1,.0008], eur:["EUR/USD",1.1742,4,-.18,"%",.4,.42,.0001],
+  dax:["DAX",24610,0,-.62,"%",.85,.95,.0005], nky:["Nikkei",52180,0,.88,"%",1.2,1.2,.0006]};
+const MID=Object.keys(MK), ND=520, DAYS=bdays(ND);
+const mult=k=>Math.abs(MK[k][3])/MK[k][5];
+const chgTxt=k=>{const m=MK[k];return sgn(m[3],m[4]==="%"?2:m[4]===" bp"?0:1,m[4])};
+const pctToday=k=>{const m=MK[k];return m[4]==="%"?m[3]/100:m[4]===" bp"?m[3]/100/(m[1]-m[3]/100):m[3]/(m[1]-m[3])};
+const cache={};
+function mkt(k){
+  if(cache[k])return cache[k];
+  const m=MK[k],r=rng(hash(k)+11),c=[1],back=k==="vix"||k==="tnx"?.03:0;let v=1;
+  for(let i=1;i<ND-1;i++){v=.93*v+.07*(.55+.9*r());c.push(c[i-1]*Math.exp(m[7]+m[6]/100*v*1.02*gauss(r)-back*Math.log(c[i-1])))}
+  c.push(c[ND-2]*(1+pctToday(k)));
+  const f=m[1]/c[ND-1];for(let i=0;i<ND;i++)c[i]*=f;
+  const avg=[],sd=[];
+  for(let i=0;i<ND;i++){const w=c.slice(Math.max(0,i-19),i+1),a=sum(w)/w.length;avg.push(a);sd.push(Math.sqrt(sum(w.map(x=>(x-a)**2))/w.length))}
+  return cache[k]={c,avg,sd,dv:m[6]/100};
+}
+
+const SEC=[["XLK","Technology",-2.6,-3.4,-4.1],["XLC","Communication",-1.1,-1.2,.6],["XLY","Consumer cyclical",-.9,-.4,-1.8],["XLF","Financials",.4,1.3,2.2],["XLV","Health care",.7,1.6,3.1],["XLI","Industrials",-.1,.5,1.4],["XLP","Consumer staples",.9,1.9,1.2],["XLE","Energy",1.9,3.6,5.4],["XLU","Utilities",.6,.8,-.7],["XLRE","Real estate",.2,-.6,-1.5],["XLB","Materials",.1,.9,1.9]];
+const SPX=[-.53,-.4,1.1];
+const ROT={XLK:[-58,2.3],XLC:[-28,1.5],XLY:[-128,1.5],XLF:[14,1.6],XLV:[98,1.6],XLI:[62,1.1],XLP:[126,2.2],XLE:[33,2.5],XLU:[-158,1.4],XLRE:[-104,2.4],XLB:[4,1.0]};
+const STOCKS=[["SMCI","Super Micro",-11.8,3.4],["MRNA","Moderna",9.6,2.9],["AMD","AMD",-7.9,2.6],["OXY","Occidental",5.2,2.5],["MU","Micron",-7.1,2.3],["HAL","Halliburton",4.6,2.2],["NVDA","Nvidia",-4.9,2.1],["CVX","Chevron",2.9,2.1]];
+/* name, city, lat, lon, open and close in UTC hours */
+const EXC=[["New York","NYSE",40.7,-74,14.5,21],["London","LSE",51.5,-.1,8,16.5],["Frankfurt","Xetra",50.1,8.7,8,16.5],["São Paulo","B3",-23.5,-46.6,13,20],["Tokyo","JPX",35.7,139.7,0,6.5],["Hong Kong","HKEX",22.3,114.2,1.5,8],["Shanghai","SSE",31.2,121.5,1.5,7],["Mumbai","NSE",19,72.8,3.75,10],["Sydney","ASX",-33.9,151.2,23,5]];
+const NOW=15.2, isOpen=e=>e[4]<e[5]?NOW>=e[4]&&NOW<e[5]:NOW>=e[4]||NOW<e[5];
+const hm=h=>{h=(h+48)%24;const m=Math.round(h*60);return Math.floor(m/60)+" h"+(m%60?" "+m%60+" min":"")};
+
+/* id, name, result, audit, ratio kind, benchmark, ratio, low, high, variants, from, to, CAGR, volatility, max drawdown, odds, reason */
+const ST=[
+["portfolio_core", "Core book", "np", "improve", "S", "SPY", 0.99, 0.49, 1.53, 554, 2010, 2021, 15.6, 15.2, -21.6, 0.53, "Two of its three parts are the same bet on momentum, and the third is mostly in cash."],
+["meanrev_etf_opt_1540", "ETF reversal, 15:40", "np", "improve", "S", "SPY", 0.8, 0.25, 1.38, 72, 2016, 2021, 4.6, 4.6, -5.2, 0.31, "The only rule with a visible effect that can be traded, but ten days supply all of its return beyond the market and it was tested on SPY and QQQ only."],
+["portfolio_multi", "Strategy book, four parts", "np", "retire", "S", "SPY", 1.15, 0.62, 1.68, 554, 2010, 2021, 1.7, 1.0, -1.7, 0.73, "Almost all of its weight sits in the pairs, so it hardly moves and earns almost nothing."],
+["vix_term_regime", "VIX term structure", "np", "retire", "S", "SPY", 0.93, 0.45, 1.38, 106, 2010, 2021, 10.6, 11.0, -12.8, 0.74, "A trend rule on SPY in disguise that lagged the market after 2022 with a deeper drawdown than SPY."],
+["meanrev_etf_opt", "ETF reversal, yearly settings", "np", "retire", "S", "SPY", 0.79, 0.27, 1.33, 72, 2011, 2021, 8.3, 10.1, -17.4, 0.57, "When it has to wait for the next close, nothing significant is left beyond the market. Only the 15:40 form, which the paper account trades, is worth keeping."],
+["mom_rot_ndx100", "Momentum, Nasdaq-100", "ne", "improve", "I", "QQQ", 0.42, -0.08, 0.93, 36, 2010, 2021, 27.9, 28.3, -41.9, 0.15, "Real momentum exposure, but only five names, very high volatility, and gains that come from a handful of stocks."],
+["open_eu_orb", "Opening range, DAX", "ne", "hold", "S", null, 0.51, -0.1, 1.14, 184, 2016, 2023, 7.1, 11.4, -22.0, 0.0, "The same rule as the DAX futures version at higher cost; almost nothing is left at double cost."],
+["orb_dax_futures", "Opening range, DAX futures", "ne", "hold", "S", null, 0.49, -0.1, 1.09, 364, 2016, 2023, 6.5, 10.5, -22.4, 0.0, "The best result beyond the market of all, but about what the luckiest of 30 rules without skill would show, and Alpaca does not offer the DAX."],
+["mom_rot_sp500", "Momentum, S&amp;P 500", "ne", "improve", "I", "SPY", 0.25, -0.16, 0.68, 39, 2005, 2021, 13.7, 28.1, -65.2, 0.12, "The same bet as the Nasdaq-100 book; it keeps up with SPY only on its own rebalancing day."],
+["pairs_coint", "Pairs trading", "ne", "hold", "S", null, 0.03, -0.32, 0.39, 41, 2004, 2026, 1.8, 0.5, -2.1, 0.01, "Adds next to nothing to T-bills with about 3% of the capital at work, and has lost since 2022."],
+["meanrev_index_etf", "Buy a weak close", "ne", "retire", "S", "SPY", 0.3, -0.05, 0.73, 12, 2008, 2026, 4.1, 9.9, -22.5, 0.37, "The published result needed the closing price it traded at; one day later nothing is left beyond the market."],
+["mom_rot_sectors", "Sector ETF rotation", "tr", "hold", "I", "SPY", -0.04, -0.41, 0.35, 34, 2005, 2021, 8.3, 25.0, -48.9, 0.01, "Ordinary momentum exposure with nothing left beyond it, on a fund list chosen with hindsight."],
+["dual_momentum_etf", "Dual momentum, global", "tr", "improve", "I", "SPY", -0.29, -0.95, 0.13, 37, 2008, 2021, 7.2, 14.6, -33.7, 0.0, "In effect a trend rule on SPY that holds one fund at a time; nothing is left once the trend is counted."],
+["sector_rel_resid_mom", "Ahead of own sector", "tr", "retire", "S", "SPY", 0.82, 0.36, 1.41, 30, 2013, 2021, 14.4, 17.5, -37.7, 0.65, "Moves almost exactly like SPY and earns slightly less."],
+["sector_rel_high_leaders", "Near the 52-week high", "tr", "retire", "S", "SPY", 0.75, 0.21, 1.42, 30, 2013, 2021, 10.9, 14.2, -30.9, 0.22, "Market exposure, with a return below what that exposure alone would give."],
+["vix_vrp_spy", "Volatility premium switch", "tr", "retire", "S", "SPY", 0.39, 0.02, 0.9, 106, 2006, 2021, 6.4, 16.5, -44.0, 0.16, "Holds two thirds of the market's risk and adds nothing to it."],
+["vix_spike_spy", "Buy after a VIX spike", "tr", "retire", "S", "SPY", 0.06, -0.22, 0.53, 106, 2005, 2021, 1.1, 13.0, -39.2, 0.01, "Only about 15 episodes, and it lost heavily in 2008."],
+["sector_rel_reversal_conditioned", "Sector laggards, selected", "tr", "retire", "S", "SPY", 0.04, -0.38, 0.4, 30, 2013, 2021, 0.7, 6.4, -9.8, 0.02, "Hardly any edge before costs and none after them."],
+["pullback_stocks_st", "Buy leaders on a dip", "tr", "retire", "I", "SPY", -0.16, -0.52, 0.2, 85, 2004, 2021, 9.9, 18.5, -56.6, 0.0, "It is 95% SPY, and the stock part takes return away."],
+["swing_sp500", "Short swings, S&amp;P 500", "tr", "retire", "I", "SPY", -0.57, -1.07, -0.18, 101, 2004, 2021, 1.1, 3.8, -13.9, 0.0, "No return beyond the market, and it has lost since 2022."],
+["swing_ndx100", "Short swings, Nasdaq-100", "tr", "retire", "I", "QQQ", -1.04, -1.49, -0.64, 101, 2010, 2021, 1.5, 4.1, -9.8, 0.0, "Rarely invested and no return beyond the market."],
+["meanrev_etf_fresh", "ETF reversal, new funds", "lo", "retire", "S", "SPY", -0.0, -0.38, 0.4, 13, 2008, 2026, 1.2, 6.7, -19.1, 0.04, "Traded one day later, the rule shows no edge on the 22 other funds."],
+["meanrev_etf_book", "ETF reversal, 20 funds", "lo", "retire", "S", "SPY", -0.02, -0.42, 0.4, 15, 2008, 2026, 0.5, 12.2, -32.8, 0.03, "Traded one day later, the result falls to zero and trails the market."],
+["qm_parabolic_short", "Short a steep rise", "lo", "retire", "S", null, -0.06, -0.5, 0.33, 29, 2004, 2023, 1.2, 3.4, -12.7, 0.01, "The result came from selling at the closing price that gave the signal; one day later it loses, and the cost of borrowing is unknown."],
+["qm_episodic_pivot", "Buy a big price jump", "lo", "retire", "S", null, -0.21, -0.7, 0.26, 39, 2004, 2023, 0.4, 4.6, -22.6, 0.0, "Needed the closing price it traded at, lived off a few outliers, and has lost since 2024."],
+["qm_breakout", "Breakout from a pause", "lo", "retire", "S", null, -0.33, -0.8, 0.08, 113, 2004, 2023, 1.1, 1.1, -4.6, 0.0, "Its trades lose money even before costs."],
+["sector_rel_reversal_monthly", "Sector laggards, monthly", "lo", "retire", "S", "SPY", -0.27, -0.81, 0.26, 30, 2013, 2021, -1.4, 6.8, -25.3, 0.0, "No edge even before costs."],
+["sector_rel_reversal_event", "Far behind own sector", "lo", "retire", "S", "SPY", -0.31, -0.85, 0.21, 30, 2013, 2021, 0.5, 0.6, -1.8, 0.0, "No edge even before costs."],
+["open_us_orb", "Opening range, QQQ", "lo", "retire", "S", null, -0.28, -1.1, 0.56, 185, 2019, 2023, -2.4, 12.7, -36.9, 0.0, "No edge on the US index funds."],
+["resid_reversal_sp500", "Weekly stock reversal", "lo", "retire", "S", null, -0.49, -1.29, 0.15, 10, 2012, 2026, -0.9, 5.1, -28.1, 0.0, "Trading costs are larger than what the rule earns."],
+["pairs_distance", "Pairs by price path", "lo", "retire", "S", null, -0.89, -1.36, -0.53, 23, 2004, 2026, 1.0, 0.9, -2.4, 0.0, "Its trades lose money even before costs."]
+].map(a=>({id:a[0],name:a[1],res:a[2],aud:a[3],kind:a[4],bm:a[5],p:a[6],lo:a[7],hi:a[8],n:a[9],y0:a[10],y1:a[11],cagr:a[12],vol:a[13],mdd:a[14],odds:a[15]||0,why:a[16]}));
+const STM=Object.fromEntries(ST.map(s=>[s.id,s]));
+const RES={pa:["Passed","var(--up)"],np:["Not proven","var(--text)"],ne:["No edge","var(--sec)"],tr:["Trails benchmark","var(--faint)"],lo:["Loses","var(--down)"]};
+const RK=Object.keys(RES), AUD={improve:"Improve",hold:"Hold",retire:"Retire"};
+const cnt=f=>ST.filter(f).length;
+const PAPERED=["portfolio_core","meanrev_etf_opt_1540","mom_rot_ndx100","mom_rot_sp500","mom_rot_sectors","dual_momentum_etf"];
+const STAGE=[["Idea",[]],["Research",["orb_dax_futures","open_eu_orb","pairs_coint"]],["Candidate",[]],["Paper",PAPERED],["Live",[]]];
+const LOG=[["13","Opening range, DAX",0.51,"np"],["13","Opening range, QQQ",-0.28,"ne"],["13","Pairs trading",0.35,"np"],["13","Pairs by price path",-0.18,"lo"],["13","Buy leaders on a dip",-0.28,"tr"],["13","Buy a weak close",0.78,"np"],["13","Weekly stock reversal",-0.34,"lo"],["13","Breakout from a pause",-0.41,"lo"],["13","Buy a big price jump",0.16,"ne"],["13","Short a steep rise",0.44,"np"],["22","Dual momentum, global",-0.29,"tr"],["22","Dual momentum, global + VIX overlay",0.51,"tr"],["22","Dual momentum, global + VIX overlay",0.56,"tr"],["22","Dual momentum, global + VIX overlay",0.59,"ne"],["22","ETF reversal, 20 funds",-0.02,"lo"],["22","ETF reversal, new funds",-0.0,"lo"],["22","ETF reversal, yearly settings",0.79,"np"],["22","ETF reversal, 15:40",0.8,"np"],["22","ETF reversal, yearly settings + VIX overlay",0.56,"tr"],["22","ETF reversal, yearly settings + VIX overlay",0.75,"tr"],["22","ETF reversal, yearly settings + VIX overlay",0.75,"tr"],["22","Buy a weak close",0.3,"ne"],["22","Momentum, Nasdaq-100",0.42,"ne"],["22","Momentum, Nasdaq-100 + VIX overlay",0.91,"tr"],["22","Momentum, Nasdaq-100 + VIX overlay",1.02,"ne"],["22","Momentum, Nasdaq-100 + VIX overlay",1.01,"ne"],["22","Sector ETF rotation",-0.04,"tr"],["22","Sector ETF rotation + VIX overlay",0.44,"tr"],["22","Sector ETF rotation + VIX overlay",0.48,"tr"],["22","Sector ETF rotation + VIX overlay",0.48,"tr"],["22","Momentum, S&amp;P 500",0.25,"ne"],["22","Momentum, S&amp;P 500 + VIX overlay",0.59,"tr"],["22","Momentum, S&amp;P 500 + VIX overlay",0.66,"tr"],["22","Momentum, S&amp;P 500 + VIX overlay",0.68,"tr"],["22","Opening range, DAX",0.51,"ne"],["22","Opening range, QQQ",-0.28,"lo"],["22","Opening range, DAX futures",0.49,"ne"],["22","Pairs trading",0.03,"ne"],["22","Pairs by price path",-0.89,"lo"],["22","Core book",0.99,"np"],["22","Core book + VIX overlay",0.8,"tr"],["22","Core book + VIX overlay",0.96,"tr"],["22","Core book + VIX overlay",0.99,"tr"],["22","Strategy book, four parts",1.15,"np"],["22","Buy leaders on a dip",-0.16,"tr"],["22","Breakout from a pause",-0.33,"lo"],["22","Buy a big price jump",-0.21,"lo"],["22","Short a steep rise",-0.06,"lo"],["22","Weekly stock reversal",-0.49,"lo"],["22","Near the 52-week high",0.75,"tr"],["22","Ahead of own sector",0.82,"tr"],["22","Sector laggards, selected",0.04,"tr"],["22","Far behind own sector",-0.31,"lo"],["22","Sector laggards, monthly",-0.27,"lo"],["22","Short swings, Nasdaq-100",-1.04,"tr"],["22","Short swings, S&amp;P 500",-0.57,"tr"],["22","Buy after a VIX spike",0.06,"tr"],["22","VIX term structure",0.93,"np"],["22","Volatility premium switch",0.39,"tr"]];
+
+/* paper: strategy id, short label, model % , shortfall bp, share invested */
+const PN=33, PDAYS=(()=>{const hol=["25 Dec","1 Jan","18 Jan"];return bdays(36).filter(d=>!hol.includes(dm(d))).slice(-PN)})();
+const walk=(seed,end,sd,n=PN)=>{const r=rng(hash(seed)),w=[0];for(let i=1;i<n;i++)w.push(w[i-1]+gauss(r)*sd);const e=w[n-1];return w.map((v,i)=>v-(e-end)*i/(n-1))};
+const BM={SPY:walk("spyb",1.1,.62),QQQ:walk("qqqa",.7,.85)};
+const BOOK=[["portfolio_core","Core",1.8,12,.71],["meanrev_etf_opt_1540","15:40",.4,21,.25],["mom_rot_ndx100","NDX",3.1,18,1],["mom_rot_sp500","S&amp;P",.6,9,1],["mom_rot_sectors","Sector",-.9,7,1],["dual_momentum_etf","Dual",.9,3,1]]
+  .map(([id,s,v,gap,inv],i)=>{const b=BM[STM[id].bm],own=walk(id,0,[.5,.16,1.0,.75,.6,.12][i]),beta=[.6,.2,1,.9,.8,1][i],
+    m=b.map((x,j)=>x*beta+own[j]+(v-b[PN-1]*beta)*j/(PN-1));
+    return{id,s,name:STM[id].name,m,a:m.map((x,j)=>x-gap/100*Math.min(1,(j+3)/(PN+2))),b,bm:STM[id].bm,gap,inv}});
+const LAST=PN-1, ACC=1e6*(1+sum(BOOK.map(b=>b.a[LAST]))/600);
+const POS=[["SPY","Dual, Core",17.4,.9],["PLTR","NDX, Core",5.9,6.8],["NVDA","NDX, S&amp;P",5.6,-2.4],["OIH","Sector",5.5,3.2],["XME","Sector",5.4,-1.1],["GDX","Sector",5.3,-4.7],["WDC","S&amp;P, Core",4.8,3.9],["MU","NDX, S&amp;P",4.6,1.7],["AVGO","NDX",3.3,.8],["APP","NDX",3.2,5.1],["GEV","S&amp;P",3.1,-.6],["QQQ","15:40",2.1,-.3]];
+const FILLS=(()=>{const r=rng(77);return Array.from({length:28},(_,i)=>+(4.2+gauss(r)*4.6).toFixed(1))})();
+
+const X={
+  normal:["A normal day","The average size of this market's daily move over the past year. 1× is an ordinary day; beyond 2× is unusual and is the only thing shown in colour."],
+  close:["Close","The latest price. Before the exchange closes, it is the price at the time shown at the top."],
+  avg:["20-day average","The mean of the last 20 closes. The bands around it widen when the market moves more."],
+  s1:["±1σ range","About two of three closes fall inside this range if the past 20 days are a fair guide. To the right of today it becomes the 68% range for the coming month."],
+  s2:["±2σ range","About 19 of 20 closes fall inside this range. Outside it, the price has moved unusually far. To the right of today it becomes the 95% range."],
+  sharpe:["Sharpe ratio","Return beyond cash for each unit of risk. The dot is the measured value; the bar is where the true value lies with 95% confidence. A bar that touches zero is not evidence of skill."],
+  ir:["Ratio against the benchmark","Return beyond the benchmark for each unit of deviation from it. The bar is the 95% range. Below zero, the benchmark did better."],
+  cagr:["Growth per year","The compound yearly return in the test, after trading costs."],
+  mdd:["Maximum drawdown","The deepest fall from a high to the following low during the test."],
+  variants:["Variants tried","How many settings were tested in this family. The more are tried, the better the best one looks by luck alone, so the bar for proof rises with this number."],
+  odds:["Odds it is not luck","The chance that the ratio is real after counting every variant tried. A strategy needs 95% to pass."],
+  short:["Shortfall","The model's return minus what the paper account achieved. 1 bp is one hundredth of a percent. It comes from fills away from the closing price and from orders sent before the close."],
+  bench:["Benchmark","What the same money would have made in one index fund: QQQ for the Nasdaq 100, SPY for the S&P 500."],
+  model:["Model","The rule set's return if every order had filled at the closing price."],
+  account:["Account","What the paper-money account made with the fills it received."],
+  rot:["How to read the map","Right means stronger than the S&P 500, up means getting stronger. Sectors tend to travel clockwise, from Improving to Leading, Weakening and Lagging."],
+  dd:["Drawdown","How far the strategy stood below its own previous high on each date."],
+};
+
+/* ================= drawing ================= */
+const L=(x1,y1,x2,y2,c="var(--line)",e="")=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" ${e}/>`;
+const T=(x,y,s,a="start",c="",e="")=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" class="${c}" ${e}>${s}</text>`;
+const C=(x,y,r,f,e="")=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${f}" ${e}/>`;
+const R=(x,y,w,h,r,f,e="")=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0,w).toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" rx="${r}" fill="${f}" ${e}/>`;
+const pts=a=>a.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L");
+const PL=(a,c,w=1.6,e="")=>`<path d="M${pts(a)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
+const AR=(a,b,f,o)=>`<path d="M${pts(a)}L${pts([...b].reverse())}Z" fill="${f}" style="fill-opacity:${o}"/>`;
+const svg=(w,h,s)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}<g class="xh"></g></svg>`;
+function step(lo,hi,n){const r=(hi-lo)/n,p=10**Math.floor(Math.log10(r));return p*[1,2,2.5,5,10].find(k=>k*p>=r)}
+function ticks(lo,hi,n){const s=step(lo,hi,n),o=[];for(let v=Math.ceil(lo/s)*s;v<=hi+1e-9;v+=s)o.push(+v.toFixed(8));return o}
+function dateTicks(dates,x,min=58){
+  const o=[];let last=-1e9;const short=dates.length<80,yr=dates[dates.length-1]-dates[0]>1100*864e5;
+  dates.forEach((d,i)=>{const p=dates[i-1];if(!p)return;
+    const hit=yr?d.getUTCFullYear()!==p.getUTCFullYear():short?(d.getUTCDay()<p.getUTCDay()):d.getUTCMonth()!==p.getUTCMonth();
+    if(hit&&x(i)>=20&&x(i)-last>=min){o.push([x(i),yr?d.getUTCFullYear():short?dm(d):MON[d.getUTCMonth()]+(d.getUTCMonth()===0?" "+String(d.getUTCFullYear()).slice(2):"")]);last=x(i)}});
+  return o}
+
+/* the owner's favourite: close, average, bands, and the cone for the next month */
+function ranges(w,h,k,n,big){
+  const s=mkt(k),d=MK[k][2],F=21,a=ND-n,last=s.c[ND-1],pr=big?60:52,pt=8,pb=big?26:6;
+  const c=s.c.slice(a),av=s.avg.slice(a),sd=s.sd.slice(a);
+  const cone=Array.from({length:F+1},(_,i)=>{const u=s.dv*Math.sqrt(i);return[last*Math.exp(-1.96*u),last*Math.exp(-u),last*Math.exp(u),last*Math.exp(1.96*u)]});
+  let lo=Math.min(...c,...av.map((v,i)=>v-2*sd[i]),cone[F][0]),hi=Math.max(...c,...av.map((v,i)=>v+2*sd[i]),cone[F][3]);
+  const m=(hi-lo)*.03;lo-=m;hi+=m;
+  const N=n+F,xw=w-pr,x=i=>i*xw/(N-1),y=v=>pt+(hi-v)/(hi-lo)*(h-pt-pb);
+  const dates=DAYS.slice(a),band=z=>av.map((v,i)=>[x(i),y(v+z*sd[i])]),cn=j=>cone.map((v,i)=>[x(n-1+i),y(v[j])]);
+  let o="";
+  if(big){ticks(lo,hi,Math.max(3,Math.floor(h/64))).forEach(v=>{if(Math.abs(y(v)-y(last))>15)o+=T(w,y(v)+4,fix(v,d),"end");o+=L(0,y(v),xw,y(v))});
+    dateTicks(dates,x).forEach(([p,t])=>{if(p<x(n-1)-34)o+=T(p,h-6,t,"middle")});o+=T(x(N-1),h-6,big&&w>520?"in a month":"","end","s")}
+  o+=AR(band(2),band(-2),"var(--text)","var(--band2)")+AR(band(1),band(-1),"var(--text)","var(--band1)");
+  o+=AR(cn(3),cn(0),"var(--text)","var(--band2)")+AR(cn(2),cn(1),"var(--text)","var(--band1)");
+  [0,3].forEach(j=>o+=PL(cn(j),"var(--sec)",1,'stroke-dasharray="2 4"'));
+  o+=PL(av.map((v,i)=>[x(i),y(v)]),"var(--sec)",1.2);
+  o+=L(x(n-1),pt,x(n-1),h-pb,"var(--faint)",'stroke-dasharray="2 4"');
+  o+=PL(c.map((v,i)=>[x(i),y(v)]),"var(--text)",big?1.8:1.7)+C(x(n-1),y(last),3.5,"var(--text)",'stroke="var(--surface)" stroke-width="2"');
+  if(!big)[0,3].forEach(j=>o+=T(w,clamp(y(cone[F][j])+4,12,h-4),fix(cone[F][j],d),"end"));
+  o+=T(w,y(last)+4,fix(last,d),"end","t");
+  return{svg:svg(w,h,o),geo:{n:N,x,inv:p=>p/xw*(N-1),top:pt,bot:h-pb,w:xw,
+    dots:i=>i<n?[[y(c[i]),"var(--text)"],[y(av[i]),"var(--sec)"]]:[[y(cone[i-n+1][3]),"var(--sec)"],[y(cone[i-n+1][0]),"var(--sec)"]],
+    lab:i=>i<n?dmy(dates[i]):"in "+(i-n+1)+(i===n?" day":" days"),
+    at:i=>i<n?{c:c[i],a:av[i],l1:av[i]-sd[i],h1:av[i]+sd[i],l2:av[i]-2*sd[i],h2:av[i]+2*sd[i]}:(q=>({f:1,l1:q[1],h1:q[2],l2:q[0],h2:q[3]}))(cone[i-n+1])}};
+}
+
+/* plain line chart with an optional log scale and end labels */
+function lines(w,h,o){
+  const S=o.series,n=o.dates.length,f=o.log?Math.log:v=>v,pr=o.pr??54,pt=8,pb=o.mini?4:26;
+  let lo=Math.min(...S.flatMap(s=>s.v)),hi=Math.max(...S.flatMap(s=>s.v));
+  if(o.base!==undefined){lo=Math.min(lo,o.base);hi=Math.max(hi,o.base)}
+  const pad=(f(hi)-f(lo))*.04||1,a=f(lo)-pad,b=f(hi)+pad,xw=w-pr,x=i=>i*xw/(n-1),y=v=>pt+(b-f(v))/(b-a)*(h-pt-pb);
+  let s="";
+  if(!o.mini){
+    let tk=o.log?[.25,.5,.75,1,1.25,1.5,2,3,4,6,8,12,16,24,32,64,128,256].filter(v=>v>=lo*.98&&v<=hi*1.02):ticks(lo,hi,Math.max(3,Math.floor(h/60)));
+    let ly=1e9;if(o.log&&tk.length<2)tk=ticks(lo,hi,4);
+    tk.forEach(v=>{const p=y(v);if(ly-p<22&&ly!==1e9)return;ly=p;s+=L(0,p,xw,p)+(o.ends?"":T(w,p+4,o.fmt(v),"end"))});
+    dateTicks(o.dates,x).forEach(([p,t])=>{if(p<xw-16)s+=T(p,h-6,t,"middle")})}
+  if(o.base!==undefined)s+=L(0,y(o.base),xw,y(o.base),"var(--faint)",'stroke-dasharray="2 4"');
+  S.forEach(q=>{const p=q.v.map((v,i)=>[x(i),y(v)]);
+    if(q.fill)s+=AR(p,p.map(z=>[z[0],y(o.base)]),q.c,.16);
+    s+=PL(p,q.c,q.w||1.5,q.dash?'stroke-dasharray="4 4"':"");if(q.end)s+=C(p[n-1][0],p[n-1][1],3,q.c)});
+  if(o.ends){ // end labels pushed apart so that none overlap
+    const e=S.filter(q=>q.lab).map(q=>({t:q.lab,c:q.lc,y:y(q.v[n-1])})).sort((p,q)=>p.y-q.y),g=15;
+    e.forEach((q,i)=>{q.y=Math.max(q.y,i?e[i-1].y+g:pt+4)});
+    for(let i=e.length-1,m=h-pb-2;i>=0;i--){e[i].y=Math.min(e[i].y,m);m=e[i].y-g}
+    e.forEach(q=>s+=T(xw+9,q.y+4,q.t,"start",q.c||""))}
+  return{svg:svg(w,h,s),geo:{n,x,inv:p=>p/xw*(n-1),top:pt,bot:h-pb,w:xw,dots:i=>S.filter(q=>!q.quiet).map(q=>[y(q.v[i]),q.c]),lab:i=>dmy(o.dates[i])}};
+}
+
+const vm=s=>s.res==="lo"?"var(--down)":"var(--text)";
+function rangeBar(w,h,s,big){ // ratio with its 95% range on a fixed scale
+  const a=-1.6,b=1.8,x=v=>(v-a)/(b-a)*w,m=big?h/2-6:h/2,t=big?12:6,dim=s.aud==="retire"&&!big?.55:1;
+  let o=L(0,m,w,m)+L(x(0),m-t*.9,x(0),m+t*.9,"var(--faint)");
+  o+=R(x(s.lo),m-t/2,x(s.hi)-x(s.lo),t,t/2,vm(s),`opacity="${.3*dim+.05}"`);
+  o+=s.aud==="retire"&&!big?C(x(s.p),m,3.5,"var(--surface)",`stroke="${vm(s)}" stroke-width="1.6" opacity=".8"`):C(x(s.p),m,big?7:4,vm(s));
+  if(big)[-1,0,1].forEach(v=>o+=T(x(v),h-1,v<0?"−1":v,"middle"));
+  return svg(w,h,o)}
+function rotation(w,h,wk,sel,big){
+  const g=4,cx=w/2,cy=h/2,q=big?14:10,k=Math.min(w,h)/2/3.35,sx=w/2/3.35*.98,sy=h/2/3.35*.94;let o="";
+  [[0,0,"Improving",.05],[1,0,"Leading",.12],[0,1,"Lagging",.03],[1,1,"Weakening",.07]].forEach(([i,j,t,a])=>{
+    const x=i?cx+g/2:0,y=j?cy+g/2:0;o+=R(x,y,cx-g/2,cy-g/2,q,"var(--text)",`style="fill-opacity:${a}"`);
+    o+=T(i?w-9:9,j?h-9:18,t,i?"end":"start","s")});
+  const at=(s,t)=>{const[a,r]=ROT[s],th=(a+t*7.5)*Math.PI/180,rr=r*(1-.13*Math.sin(t*.7+a));return[cx+rr*Math.cos(th)*sx,cy-rr*Math.sin(th)*sy]};
+  SEC.map(s=>s[0]).sort((a,b)=>(a===sel)-(b===sel)).forEach(s=>{const on=sel?s===sel:true,p=at(s,wk),tail=[];for(let t=(big?5:4);t>=0;t-=.5)tail.push(at(s,wk+t));
+    o+=`<g opacity="${on?1:.28}">`+PL(tail,"var(--sec)",big?1.6:1.2,'opacity=".7"')+C(p[0],p[1],big?6:4.5,"var(--text)");
+    if(big?(w>430||s===sel||!sel):(s==="XLK"||s==="XLE"))o+=T(clamp(p[0],18,w-18),p[1]-(big?11:9),s,"middle","t");o+="</g>"});
+  return svg(w,h,o)}
+function normalMeter(w,h,k,ink){ // how today's move compares with a normal day
+  const v=mult(k),x=m=>m/2.6*w,c=ink||(v>2?"var(--hot)":"var(--text)"),b=ink||"var(--sec)",m=h/2;
+  return svg(w,h,R(0,m-1.5,w,3,1.5,b,'opacity=".22"')+R(0,m-1.5,x(1),3,1.5,b,'opacity=".55"')+R(x(2)-.5,m-4,1,8,0,b)+C(clamp(x(v),4,w-4),m,4,c))}
+function diverge(w,h,v,max,opt={}){
+  const c=w/2,x=clamp(v/max,-1,1)*c,m=h/2;return svg(w,h,(opt.band?R(c-c/max,0,2*c/max,h,4,"var(--text)",'style="fill-opacity:.06"'):"")+L(c,1,c,h-1,"var(--faint)")+R(Math.min(c,c+x),m-3.5,Math.abs(x),7,2.5,opt.c||(v<0?"var(--down)":"var(--up)")))}
+
+/* every small instrument, by name; w and h are the pixels the tile gives it */
+const V={
+  spark(w,h,k){const c=mkt(k).c.slice(-44),lo=Math.min(...c),hi=Math.max(...c),x=i=>i*(w-4)/43,y=v=>3+(hi-v)/(hi-lo)*(h-6);
+    return svg(w,h,L(0,y(c[42]),w,y(c[42]),"var(--faint)",'stroke-dasharray="2 4"')+PL(c.map((v,i)=>[x(i),y(v)]),"var(--sec)",1.5)+C(x(43),y(c[43]),3,MK[k][3]<0?"var(--down)":"var(--up)"))},
+  nd:(w,h,k)=>normalMeter(w,h,k),
+  ranges:(w,h,k)=>ranges(w,h,k,w>430?126:84,false).svg,
+  hot(w,h,k){const f=h>90?64:52,x=v=>v/2.6*w,b=h-17,v=mult(k);
+    return svg(w,h,`<text x="-3" y="${f*.78}" style="font-size:${f}px;font-weight:540;letter-spacing:-.07em">${v.toFixed(1)}×</text>`
+      +R(0,b-2,w,4,2,"currentColor",'opacity=".25"')+R(0,b-2,x(v),4,2,"currentColor")+C(x(v),b,6,"currentColor")
+      +[1,2].map(m=>L(x(m),b-7,x(m),b+5,"currentColor",'opacity=".6"')).join("")+T(x(1),h-1,"normal day","middle","s")+T(x(2),h-1,"unusual","middle","s"))},
+  rot:(w,h)=>rotation(w,h,0,null,false),
+  rb:(w,h,id)=>rangeBar(w,h,STM[id]),
+  rbig:(w,h,id)=>rangeBar(w,h,STM[id],true),
+  mkm:(w,h,k)=>diverge(w,h,Math.sign(MK[k][3])*mult(k),2.6,{band:1,c:mult(k)>2?"var(--hot)":"var(--sec)"}),
+  results(w,h){const u=ST.length;let s=`<div class="stack"><div class="units">`,first=1;
+    RK.forEach(r=>{for(let i=0,n=cnt(x=>x.res===r);i<n;i++){s+=`<i class="${!i&&!first?"g":""}" style="background:${RES[r][1]}"></i>`;first=0}});
+    return s+`</div><div class="legend${w>420?" four":""}">`+RK.slice(1).map(r=>`<span><i style="background:${RES[r][1]}"></i>${w<310?RES[r][0].replace(" benchmark",""):RES[r][0]}<b>${cnt(x=>x.res===r)}</b></span>`).join("")+`</div></div>`},
+  pipe(w,h){const g=6,cw=(w-g*4)/5,base=h-20,rise=(h-20-34)/4;let o="";
+    STAGE.forEach(([t,ids],i)=>{const x=i*(cw+g),top=base-6-rise*i*.8;o+=R(x,top,cw,base-top,5,"var(--text)",`style="fill-opacity:${ids.length?.2:.08}"`)+T(x,h-3,t,"start","s");
+      const per=Math.max(3,Math.floor(cw/13));ids.forEach((_,j)=>o+=C(x+5+(j%per)*12,top-9-Math.floor(j/per)*12,4.500,"var(--text)"));
+      if(!ids.length)o+=T(x+1,top-6,"0")});return svg(w,h,o)},
+  odds(w,h){const s=STM.portfolio_core,r=Math.min(w/2,h/1.72)-9,cx=w/2,cy=r+9+(h-r*1.72-9)/2,a0=.75*Math.PI,sw=1.5*Math.PI,
+      p=(t,q=r)=>[cx+q*Math.cos(a0+sw*t),cy+q*Math.sin(a0+sw*t)],arc=(t)=>`M${pts([p(0)])}A${r} ${r} 0 ${sw*t>Math.PI?1:0} 1 ${pts([p(t)])}`,t1=p(.95,r-11),t2=p(.95,r+8);
+    return svg(w,h,`<path d="${arc(1)}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/><path d="${arc(s.odds)}" fill="none" stroke="var(--text)" stroke-width="10" stroke-linecap="round"/>`
+      +L(t1[0],t1[1],t2[0],t2[1],"var(--text)",'stroke-width="2"')+`<text class="t" x="${cx}" y="${cy+6}" text-anchor="middle" style="font-size:${r>70?34:25}px;letter-spacing:-.05em">${Math.round(s.odds*100)}%</text>`+T(cx,cy+(r>70?30:24),"needs 95%","middle","s"))},
+  scatter:(w,h)=>scatter(w,h,null,false),
+  audit(w,h){const g=h/3;let o="";Object.keys(AUD).forEach((a,i)=>{const n=cnt(s=>s.aud===a),y=g*i+g/2;o+=T(0,y+4,AUD[a],"start","s t")+T(w,y+4,n,"end","t");
+      const per=11,q=Math.min(8,(w-84)/per-2);for(let j=0;j<n;j++){const rows=Math.ceil(n/per);o+=R(56+(j%per)*(q+2),y-(rows*(q+2)-2)/2+Math.floor(j/per)*(q+2),q,q,1.5,"var(--text)",`opacity="${a==="retire"?.32:a==="hold"?.62:1}"`)}});return svg(w,h,o)},
+  log(w,h){const m=h*.55,k=Math.min(m/1.2,(h-m)/1.1),st=w/LOG.length;return svg(w,h,L(0,m,w,m)+LOG.map((l,i)=>R(i*st,l[2]>0?m-Math.max(2,l[2]*k):m,Math.max(1.4,st-1.6),Math.max(2,Math.abs(l[2])*k),.8,l[2]<0?"var(--down)":"var(--text)",l[2]<0?"":'opacity=".75"')).join(""))},
+  moves(w,h){const g=h/12,a=74,b=40,c=a+(w-a-b)/2,q=(w-a-b)/2-4;let o=R(c-q/2.6,0,2*q/2.6,h,6,"var(--text)",'style="fill-opacity:.07"')+L(c,0,c,h,"var(--faint)");
+    [...MID].sort((p,r)=>mult(r)-mult(p)).forEach((k,i)=>{const y=g*i+g/2,v=mult(k),d=Math.sign(MK[k][3])*v/2.6*q,hot=v>2;
+      o+=T(0,y+4,w<260?MK[k][0].replace("Russell 2000","Russell"):MK[k][0],"start","s"+(hot?" t":""))+R(Math.min(c,c+d),y-3.5,Math.abs(d),7,2.5,hot?"var(--hot)":"var(--sec)")+T(w,y+4,v.toFixed(1)+"×","end",hot?"t":"")});return svg(w,h,o)},
+  sectors(w,h){const n=SEC.length,cw=w/n,s=[...SEC].sort((a,b)=>b[2]-a[2]),mx=2.7,lab=16,H=h-lab,up=H*(2.1/(2.1+mx)),k=H/(2.1+mx);let o=L(0,up-SPX[0]*k,w,up-SPX[0]*k,"var(--sec)",'stroke-dasharray="2 4"');
+    s.forEach((e,i)=>{const v=e[2],bw=Math.min(34,cw-6),x=cw*i+(cw-bw)/2;o+=R(x,v>0?up-v*k:up,bw,Math.max(2,Math.abs(v)*k),3,v>0?"var(--up)":"var(--down)",`opacity="${.45+Math.abs(v)/2.6*.55}"`)+T(cw*i+cw/2,h-2,e[0],"middle")});return svg(w,h,o)},
+  hours(w,h){const e=[4,5,2,1,0,3].map(i=>EXC[i]),g=h/6,a=70,x=t=>a+(t%24)/24*(w-a);let o="";
+    e.forEach((q,i)=>{const y=g*i+g/2,on=isOpen(q);o+=T(0,y+4,q[0],"start","s"+(on?" t":""))+R(a,y-3.5,w-a,7,3.5,"var(--text)",'style="fill-opacity:.06"')+R(x(q[4]),y-3.5,x(q[5])-x(q[4]),7,3.5,on?"var(--up)":"var(--faint)",on?"":'opacity=".6"')});
+    return svg(w,h,o+L(x(NOW),0,x(NOW),h,"var(--text)",'stroke-width="1.5"'))},
+  vol(w,h){const k=["vix","wti","brent","rut","ndx","gold","dax","eur"],g=h/8,a=74,b=44;return svg(w,h,k.map((id,i)=>{const y=g*i+g/2,r=volOf(id),W=w-a-b;
+      return T(0,y+4,w<260?MK[id][0].replace("Russell 2000","Russell"):MK[id][0],"start","s")+R(a,y-2,W,4,2,"var(--text)",'style="fill-opacity:.12"')+R(a+W*.25,y-2,W*.5,4,2,"var(--text)",'style="fill-opacity:.2"')+C(a+W*r.pos,y,4.500,"var(--text)")+T(w,y+4,r.now.toFixed(0)+"%","end","t")}).join(""))},
+  stocks(w,h){const g=h/5,sm=w<200;return svg(w,h,STOCKS.slice(0,5).map((s,i)=>{const y=g*i+g/2,a=sm?46:92,W=w-a-(sm?36:42);
+      return T(0,y+(sm?4:-2),s[0],"start","t")+(sm?"":T(0,y+13,s[1],"start","s"))+R(a,y-3.5,W*s[3]/3.6,7,2.5,"var(--hot)")+T(w,y+4,s[3].toFixed(1)+"×","end","t")}).join(""))},
+  paper(w,h){const top=[...BOOK].sort((a,b)=>b.m[LAST]-a.m[LAST]);
+    return lines(w,h,{mini:w<420,dates:PDAYS,ends:1,pr:98,base:0,series:[...top].reverse().map(b=>{const f=b.m[LAST]>b.b[LAST];return{v:b.m,c:f?"var(--text)":"var(--faint)",w:f?2:1.4,end:1,lab:`${b.s} ${sgn(b.m[LAST],1)}`,lc:f?"t":""}})}).svg},
+  mini(w,h,id){const b=BOOK.find(x=>x.id===id),a=[...b.m,...b.b],lo=Math.min(...a),hi=Math.max(...a),x=i=>i*(w-5)/LAST,y=v=>4+(hi-v)/(hi-lo)*(h-8);
+    return svg(w,h,PL(b.b.map((v,i)=>[x(i),y(v)]),"var(--sec)",1.2,'stroke-dasharray="3 3"')+PL(b.m.map((v,i)=>[x(i),y(v)]),"var(--text)",1.8)+C(x(LAST),y(b.m[LAST]),3,"var(--text)"))},
+  gap:(w,h)=>dumbbell(w,h),
+  pos(w,h){const n=Math.min(9,Math.floor(h/26)),g=h/n;return svg(w,h,POS.slice(0,n).map((p,i)=>{const y=g*i+g/2,a=48,W=w-a-50;return T(0,y+4,p[0],"start","t")+R(a,y-3.5,Math.max(3,W*p[2]/17.4),7,2.5,"var(--text)",'opacity=".55"')+T(w,y+4,sgn(p[3],1),"end","",`style="fill:var(--${tone(p[3])})"`)}).join(""))},
+  work(w,h){const g=8,cw=(w-g*5)/6,H=h-18;return svg(w,h,BOOK.map((b,i)=>{const x=i*(cw+g);return R(x,0,cw,H,8,"var(--text)",'style="fill-opacity:.07"')+`<clipPath id="wk${i}w${w}"><rect x="${x}" y="0" width="${cw}" height="${H}" rx="8"/></clipPath><g clip-path="url(#wk${i}w${w})">`+R(x,H*(1-b.inv),cw,H*b.inv,0,"var(--text)",'opacity=".45"')+"</g>"
+      +T(x+7,16,Math.round(b.inv*100)+(cw>42?"%":""),"start","t")+T(x+cw/2,h-3,b.s,"middle","s")}).join(""))},
+  fills(w,h){const a=-8,b=18,x=v=>(clamp(v,a,b)-a)/(b-a)*(w-10)+5,bin={},m=h-19;return svg(w,h,L(0,m+5,w,m+5)+L(x(0),2,x(0),m+5,"var(--sec)")+T(x(0),h-2,"close","middle","s")+T(w,h-2,"+18 bp","end")
+      +FILLS.map(v=>{const q=Math.round(x(v)/8);bin[q]=(bin[q]||0)+1;return C(q*8,m-(bin[q]-1)*8,3.2,"var(--text)",'opacity=".8"')}).join(""))},
+};
+function volOf(k){const r=rng(hash(k)+5),now=MK[k][6]*15.87*(.86+.3*r());return{now,pos:.12+.76*r()}}
+function dumbbell(w,h){const g=h/6,a=56,b=52,W=w-a-b,vals=BOOK.flatMap(q=>[q.m[LAST],q.a[LAST]]),lo=Math.min(...vals)-.3,hi=Math.max(...vals)+.3,x=v=>a+(v-lo)/(hi-lo)*W;
+  return svg(w,h,L(x(0),0,x(0),h,"var(--faint)",'stroke-dasharray="2 4"')+BOOK.map((q,i)=>{const y=g*i+g/2,m=x(q.m[LAST]),c=x(q.a[LAST]);
+    return T(0,y+4,q.s,"start","s t")+L(a,y,a+W,y)+R(c,y-2,m-c,4,2,"var(--down)")+C(m,y,4.500,"var(--text)")+C(c,y,4,"var(--surface)",'stroke="var(--text)" stroke-width="1.6"')+T(w,y+4,"−"+q.gap+" bp","end")}).join(""))}
+function scatter(w,h,sel,big){
+  const pl=big?40:4,pb=big?30:16,pt=big?10:4,x=v=>pl+(-v)/70*(w-pl-10),y=v=>pt+(30-v)/33*(h-pt-pb);let o="";
+  if(big){[0,10,20,30].forEach(v=>o+=L(pl,y(v),w,y(v),v?"var(--line)":"var(--faint)")+T(0,y(v)+4,v+"%"));[-20,-40,-60].forEach(v=>o+=T(x(v),h-14,"−"+-v+"%","middle"));o+=T(w,h-1,"deepest fall","end","s")}
+  else o+=L(0,y(0),w,y(0),"var(--faint)")+T(w,h-2,"deeper falls","end","s");
+  ST.forEach(s=>{const on=s===sel,live=s.aud!=="retire";o+=C(x(s.mdd),y(s.cagr),on?8:big?6:4,live?vm(s):"transparent",`stroke="${vm(s)}" stroke-width="1.5" opacity="${sel&&!on?.35:live?1:.6}"`)});
+  return Object.assign({svg:svg(w,h,o)},{toString(){return this.svg},near(px,py){return ST.reduce((b,s)=>{const d=Math.hypot(x(s.mdd)-px,y(s.cagr)-py);return d<b[0]?[d,s]:b},[1e9])[1]}})}
+
+const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
+function draw(el,force){
+  const w=el.clientWidth,h=el.clientHeight,k=w+"x"+h;if(w<8||h<6||(!force&&el._k===k))return;el._k=k;
+  if(el._build){const r=el._build(w,h);el.innerHTML=r.svg;el._g=r.geo}
+  else el.innerHTML=String(V[el.dataset.viz](w,h,el.dataset.arg));
+}
+const watch=root=>$$("[data-viz]",root).forEach(e=>{ro.observe(e);draw(e)});
+
+/* a chart with a crosshair: pointer, touch scrub and arrow keys share one path */
+function chart(el,label,build,on){
+  let cur=null;el.classList.add("chart");el.tabIndex=0;el.setAttribute("role","img");el.setAttribute("aria-label",label);el._build=build;
+  const set=i=>{const g=el._g,x=$(".xh",el);cur=i;if(!g||!x)return;
+    if(i===null)x.innerHTML="";else{const p=g.x(i),t=g.lab(i),bw=t.length*6.8+16,bx=clamp(p-bw/2,0,g.w-bw);
+      x.innerHTML=L(p,g.top,p,g.bot,"var(--text)",'stroke-width="1" opacity=".7"')+g.dots(i).map(([y,c])=>C(p,y,4.500,c,'stroke="var(--surface)" stroke-width="2"')).join("")+(g.bot-g.top>80?R(bx,g.bot+3,bw,20,10,"var(--text)")+T(bx+bw/2,g.bot+17,t,"middle","",'style="fill:var(--bg)"'):"")}
+    on(i,g)};
+  const at=e=>{const g=el._g;if(g)set(clamp(Math.round(g.inv(e.clientX-el.getBoundingClientRect().left)),0,g.n-1))};
+  el.onpointerdown=e=>{el._d=1;at(e)};el.onpointermove=e=>{if(e.pointerType==="mouse"||el._d)at(e)};
+  el.onpointerup=e=>{el._d=0;if(e.pointerType!=="mouse")set(null)};el.onpointerleave=el.onpointercancel=el.onblur=()=>{el._d=0;set(null)};
+  el.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d||!el._g)return;e.preventDefault();set(clamp((cur??el._g.n-1)+d*(e.shiftKey?10:1),0,el._g.n-1))};
+  ro.observe(el);el.redraw=()=>{draw(el,true);set(null)};el.redraw();
+}
+
+/* ================= globe ================= */
+const LAND="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADf//8AAf///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////D//////n/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gf/x////////wAAAAAbgAAB4AAAAAAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAf//8A///////+AAAAB/ngAAAAAAAAAAH8AAAAAAAAAAAAAAAAAAAAAAAAcH3Hv/5////////8AAAAA/gAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAcIAAQP/AH///////+AAAAAPCAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAADwDAc+f+AP///////4AAAAAAAAAAAAAB4AAAAB/8AAAAAAAAAAAAAAAAAAAAAH9wc374AAAf/////8AAAAAAAAAAAAH4AAAA////AAAB/gAAAAAAAAAAAAAAAAwAAA/QAAAH/////8AAAAAAAAAAAAOAAAAP///wAAAAAAAAAAAAAAAAAAAAP8AYe+c3AAAD/////4AAAAAAAAAAAA4AAAH////++HgAOAAAAAAAAAAAAAAAfv+4+w/4gAAB/////wAAAAAAAAAAADwAHgH///////4AfgAAAAAgAAAAAAAAPf/4O4//9AAB/////wAAAAAAAAAAADwAPb////////4m//gAAAAAAAf+AAAAAA/+A8f//4AB////8gAAAAAAA/gAAAAAfv/////////////8AAAAAB///+H//H/+PeDwf+AA3////AAAAAAA//4AAAA8fv///////////////P8gAf////////A4CPz4H8AAP///wAAAAAAD///wADH/n3/////////////////8AD////////////34Z/wA///4AAAAAAAP///+M////n/////////////////+4E/////////////gD/8Af//gAAAAAAAf//5+P////f/////////////////fw/////////////6AD8YAf/wAAf8AAAA/8f+D///////////////////////AgEf///////////zw7/AAP/gAAP4AAAB/4/+f//////////////////////8AMAf//////////+DIA/gAH/gAAAAAAAH/z/////////////////////////+AAH///////////8AwgOAAD+AAAAAAAA//H/////////////////////////6AAP///////////wAA/AAAB+AAAAAAAB/+H//////////////////////nP+AAAH//z////////wAA/wAAAOAAAAAAAB//D/////////////////////+A/4AAAA/zAD///////gAA/4wAAAAAAAAAAB//Ab///////////////////+eDgAAAAABwAA///////4AA/94AAAAAAAAAYA5+A///////////////////4AAHAAAAAADcAAD//////4AAf/8AAAAAAAAA8AC+C///////////////////wAAfgAAAAAMAAAA///////wAf/8AAAAAAAAA4AO8H///////////////////AAA/gAAAABgAAAA///////8A///AAAAAAAAA8ANwH//////////////////8AAB/AAAAAEAAAAAf///////z///4AAAAAAAHOAEDv//////////////////+AAA+AAAAAAAAAABH///////x///8AAAAAAAHHAf/////////////////////6AA8AAAAAAAAAAAD///////x///8AAAAAAAGPz//////////////////////6AAwAAAAAAAAAAAD///////9///6AAAAAAAAPj//////////////////////6AAQAAAAAAAAAAAC///////////MAAAAAAAAYf//////////////////////7AAAAAAAAAAAAAABv////////+MNAAAAAAAAD///////////////////////zAAAAAAAAAAAAAAAH////////7gfgAAAAAAAf///////////////////////yAAAAAAAAAAAAAAAL/////////gCgAAAAAAAH///////////////////////iAAAAAAAAAAAAAAAP/////////pAAAAAAAAAD/////uP////////////////DAAAAAAAAAAAAAAAP/////////+AAAAAAAAAB//v//Gf///////////////+AAAAAAAAAAAAAAAAP////////8wAAAAAAAAAB//H/+AP///////////////8CAAAAAAAAAAAAAAAP////////wAAAAAAAAADj/jz/8AD///////////////4HgAAAAAAAAAAAAAAP////////gAAAAAAAAAH/4Bw/8AA//////////////+APAAAAAAAAAAAAAAAP////////gAAAAAAAAAH/wA8f8Ph//////////////8AAAAAAAAAAAAAAAAAP///////8AAAAAAAAAAH/gMHfJ///////////////v4AMAAAAAAAAAAAAAAAP///////8AAAAAAAAAAH/AMCOP//////////////+JwAMAAAAAAAAAAAAAAAH///////4AAAAAAAAAAH/AAAHH//////////////8BwAIAAAAAAAAAAAAAAAH///////wAAAAAAAAAAH+AAYGH//////////////+w4A4AAAAAAAAAAAAAAAD///////wAAAAAAAAAAAgf+ACBs//////////////g4D4AAAAAAAAAAAAAAAB///////wAAAAAAAAAAAj/+AAAA//////////////AYf4AAAAAAAAAAAAAAAA///////gAAAAAAAAAAB//8AAAA//////////////Ah2AAAAAAAAAAAAAAAAAP/////+AAAAAAAAAAAD//+AAAB//////////////gDwAAAAAAAAAAAAAAAAAH/////8AAAAAAAAAAAH///4GAB//////////////gDAAAAAAAAAAAAAAAAAAG/////4AAAAAAAAAAAP///8P4h//////////////wCAAAAAAAAAAAAAAAAAACf////4AAAAAAAAAAAP////v////////////////gAAAAAAAAAAAAAAAAAAABP//hgYAAAAAAAAAAAP//////3//P///////////wAAAAAAAAAAAAAAAAAAAAv//AAYAAAAAAAAAAAf//////9//H///////////wAAAAAAAAAAAAAAAAAAAB3/+AAcAAAAAAAAAAB///////4//h///////////gAAAAAAAAAAAAAAAAAAAAR/+AANAAAAAAAAAAD///////8//wH//////////AAAAAAAAAAAAAAAAAAAAAJ/+AAEAAAAAAAAAAH///////+f/0B/////////+AAAAAAAAAAAAAAAAAAAAAI/8AAAAAAAAAAAAAH///////+f/44Af///////+QAAAAAAAAAAAAAAAAAAAAAf8AAAAAAAAAAAAAP////////H//+AP///////4gAAAAAAAAAAAAAAAAAAAAAP8AAuAAAAAAAAAAP////////H///AD///v///ggAAAAAAAAAAAAAAAAAAAAAH+AABgAAAAAAAAAf////////n//+AD//4P//YAAAAAAAAAAAAAAAAAAAAAAAP+A4AYAAAAAAAAAP////////j//+AAf/4H/+AAAAAAAAAAAAAAAAgAAAAAAAH/B4ABwAAAAAAAAP////////h//8AAf/gD/8YAAAAAAAAAAAAAAAAAAAAAAAD/nwAD9AAAAAAAAP////////x//4AAf/AD/8QAAAAAAAAAAAAAAAAAAAAAAAAf/wAAAAAAAAAAAP////////4//gAAf+AD/+AAwAAAAAAAAAAAAAAAAAAAAAAH/wAAAAAAAAAAAf////////4f+AAAf8AD//AAwAAAAAAAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAf////////8f8AAAPwAAP/gAwAAAAAAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAf////////+fgAAAPwAAP/gAwAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAf/////////eAAAAHwAAP/gAMAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAf/////////gAAAAHwAAM/gACAAAAAAAAAAAAAAAAAAAAAAAADABAAAAAAAAAP/////////gYAAADwAAEfgAJAAAAAAAAAAAAAAAAAAAAAAAADgPfKAAAAAAAH/////////34AAADwAAIOABAAAAAAAAAAAAAAAAAAAAAAAAAAyPf+AAAAAAAD//////////4AAADoAAIEACBAAAAAAAAAAAAAAAAAAAAAAAAA8///AAAAAAAB//////////wAAABIAAMAAAFAAAAAAAAAAAAAAAAAAAAAAAAAE///gAAAAAAB//////////wAAAAMAAEAAALgAAAAAAAAAAAAAAAAAAAAAAAAAf//wAAAAAAAf/////////gAAAAMAADAAMCAAAAAAAAAAAAAAAAAAAAAAAAAA////gAAAAAAP/B///////gAAAAAAADgAOAAAAAAAAAAAAAAAAAAAAAAAAAAAf///wAAAAAACAA///////AAAAAAAAxgA+AAAAAAAAAAAAAAAAAAAAAAAAAAAf///4AAAAAAAAAD/////+AAAAAAAAZgB4AAAAAAAAAAAAAAAAAAAAAAAAAAB////4AAAAAAAAAD/////8AAAAAAAAMwH8AAAAAAAAAAAAAAAAAAAAAAAAAAB////8AAAAAAAAAH/////4AAAAAAAAHQf8AIAAAAAAAAAAAAAAAAAAAAAAAAD////8AAAAAAAAAH/////gAAAAAAAAHgf88IAAAAAAAAAAAAAAAAAAAAAAAAD////+AAAAAAAAAH/////AAAAAAAAADwf8AAgAAAAAAAAAAAAAAAAAAAAAAAH/////4AAAAAAAAH/////AAAAAAAAABwP5wBwAAAAAAAAAAAAAAAAAAAAAAAH/////6AAAAAAAAD////+AAAAAAAAAB8P5wATwAAAAAAAAAAAAAAAAAAAAAAD//////4AAAAAAAB////8AAAAAAAAAA8AxQif+AAAAAAAAAAAAAAAAAAAAAAH//////8AAAAAAAB////4AAAAAAAAAAcAAIAD/gAAAAAAAAAAAAAAAAAAAAAH///////gAAAAAAA////4AAAAAAAAAAMAAIAI/ywAAAAAAAAAAAAAAAAAAAAH///////gAAAAAAA////4AAAAAAAAAADgAAAI/8BAAAAAAAAAAAAAAAAAAAAD///////gAAAAAAAf///4AAAAAAAAAAB+AAAA/4AIAAAAAAAAAAAAAAAAAAAB///////gAAAAAAAf///4AAAAAAAAAAAAmogAOMAAAAAAAAAAAAAAAAAAAAAB///////AAAAAAAAf///8AAAAAAAAAAAABCAAAGADAAAAAAAAAAAAAAAAAAAA///////AAAAAAAAf///8AAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAf/////+AAAAAAAAP///8AAAAAAAAAAAAAAAgCAAAAAAAAAAAAAAAAAAAAAAAf/////8AAAAAAAAf///+AQAAAAAAAAAAAAB+CAAAAAAAAAAAAAAAAAAAAAAAP/////4AAAAAAAAf///+AQAAAAAAAAAAAAD8DAAAAAAAAAAAAAAAAAAAAAAAP/////4AAAAAAAA////+AwAAAAAAAAAAAA38DgAAAAAAAAAAAAAAAAAAAAAAH/////4AAAAAAAA////8BwAAAAAAAAAAAD/8DgAAAAAAAAAAAAAAAAAAAAAAB/////4AAAAAAAA////8PwAAAAAAAAAAAD//HwAABABAAAAAAAAAAAAAAAAAAf////4AAAAAAAA////wPgAAAAAAAAAAAP//3wAAAACAAAAAAAAAAAAAAAAAAP////wAAAAAAAA////APgAAAAAAAAAAAP///wAAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAAf//+APgAAAAAAAAAAAf///4AAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAAf//+APgAAAAAAAAAAD////+AAIAAAAAAAAAAAAAAAAAAAAP////gAAAAAAAAP//+AfAAAAAAAAAAAf////+AAEAAAAAAAAAAAAAAAAAAAAP////AAAAAAAAAP///AfAAAAAAAAAAA//////AAAAAAAAAAAAAAAAAAAAAAAP///4AAAAAAAAAP//+APAAAAAAAAAAA//////gAAAAAAAAAAAAAAAAAAAAAAf///gAAAAAAAAAH//+AOAAAAAAAAAAB//////wAAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAH//4AEAAAAAAAAAAA//////4AAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAH//4AAAAAAAAAAAAB//////4AAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAH//4AAAAAAAAAAAAA//////4AAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAD//wAAAAAAAAAAAAAf/////8AAAAAAAAAAAAAAAAAAAAAAf//8AAAAAAAAAAB//gAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAA///8AAAAAAAAAAB//gAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAA///4AAAAAAAAAAA//AAAAAAAAAAAAAAP/////4AAAAAAAAAAAAAAAAAAAAAAf//wAAAAAAAAAAA/+AAAAAAAAAAAAAAP/AP//wAAAAAAAAAAAAAAAAAAAAAA///gAAAAAAAAAAA/4AAAAAAAAAAAAAAf8AG//gAAAAAAAAAAAAAAAAAAAAAA//3AAAAAAAAAAAAYAAAAAAAAAAAAAAAOAAF//gAAAAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//AAABAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAgAAAAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAQAAAAAAAAAAAAAAAAAB//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYAAAAcAAAAAAAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAADQAAAAAAAAAAAAAAAAAD/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAHAAAAAAAAAAAAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAOAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAH4AAAAAAB4HgAD8AAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAA//AAAD//////////wAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAf///4Af///////////AAAAAAAAAAAAAAAAAAAAAAAz4AAAAAAAAAAAAAAAPz////8B/////////////wAAAAAAAAAAAAAAAAAAAAA78AAAAAAAAAAA8/8///////wf/////////////+AAAAAAAAAAAAAAAAAAAAH9+AAAAAAAAZ////////////w////////////////4AAAAAAAAAAAAAAAAAAAB+AAAAAAAB//////////////////////////////4AAAAAAAAABmAAB8f+HB/+AAAAAAAP//////////////////////////////gAAAAAAAAP/c/oAf/////4AAAAAAAP/////////////////////////////8AAAAAAAD/////////////gAAAAAAB//////////////////////////////wAAAAAAAD////////////wAAAAAAP///////////////////////////////wAAAAAD/////////////4AAAAAAD////////////////////////////////wAAAADh/////////////AAAAB8A/////////////////////////////////+AAAAA4Af///////////gAAAH+AA///////////////////////////////+AAAAAAAAH///////////+A/A/wAA///////////////////////////////8AAAAAAAf//////////////gAAAf////////////////////////////////+AAAAAAAH///////////////h////////////////////////////////////wAAAAAAP/////////////////////////////////////////////////////gA+/gAAH/////////////////////////////////////////////////////8/////v//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////";
+const Globe=(()=>{
+  const bits=Uint8Array.from(atob(LAND),c=>c.charCodeAt(0)),rad=Math.PI/180;
+  const vec=(la,lo)=>[Math.cos(la*rad)*Math.sin(lo*rad),Math.sin(la*rad),Math.cos(la*rad)*Math.cos(lo*rad)];
+  const make=N=>{const o=[],ga=Math.PI*(3-Math.sqrt(5));for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),t=ga*i,la=Math.asin(y)/rad,lo=((Math.atan2(r*Math.sin(t),r*Math.cos(t))/rad+540)%360)-180;
+    const j=Math.min(179,Math.floor(90-la))*360+Math.min(359,Math.floor(lo+180));if(bits[j>>3]>>(7-(j&7))&1)o.push(vec(la,lo))}return o};
+  const sets={},dots=n=>sets[n]||=make(n),pos=EXC.map(e=>vec(e[2],e[3])),tilt=.5,ct=Math.cos(tilt),st=Math.sin(tilt);
+  let col={},spin=.5,prev=0,items=new Set(),raf=0;
+  const colors=()=>{const c=getComputedStyle(document.documentElement);col={land:c.getPropertyValue("--land").trim(),sec:c.getPropertyValue("--sec").trim(),up:c.getPropertyValue("--up").trim(),text:c.getPropertyValue("--text").trim()}};
+  function paint(cv){
+    const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const dpr=Math.min(2,devicePixelRatio||1),big=cv.dataset.globe==="big";
+    if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+    const g=cv.getContext("2d"),R=big?Math.min(w,h)/2-14:Math.min(w*.56,h*.5),cx=w/2,cy=big?h/2:h-R*.74,s=spin+(cv._turn||0),cs=Math.cos(s),sn=Math.sin(s);
+    const pr=p=>{const x=p[0]*cs+p[2]*sn,z=-p[0]*sn+p[2]*cs;return[cx+x*R,cy-(p[1]*ct-z*st)*R,p[1]*st+z*ct]};
+    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);g.fillStyle=col.land;
+    const z0=Math.max(1.2,R*.0125),bands=[[],[],[],[],[],[]];
+    for(const p of dots(big?14000:8000)){const q=pr(p);if(q[2]>.02)bands[Math.min(5,q[2]*6|0)].push(q)}
+    bands.forEach((b,i)=>{g.globalAlpha=.3+.7*(i+.5)/6;const z=z0*(.6+.4*(i+.5)/6);g.beginPath();for(const q of b)g.rect(q[0]-z/2,q[1]-z/2,z,z);g.fill()});
+    EXC.forEach((e,i)=>{const q=pr(pos[i]);if(q[2]<.04)return;const on=isOpen(e),r=big?4.5:3.5;
+      if(on){g.globalAlpha=.22;g.fillStyle=col.up;g.beginPath();g.arc(q[0],q[1],r*2.6,0,7);g.fill()}
+      g.globalAlpha=1;g.fillStyle=on?col.up:col.sec;g.beginPath();g.arc(q[0],q[1],on?r:r*.75,0,7);g.fill();
+      if(big&&q[2]>.3){g.globalAlpha=(q[2]-.3)*1.4;g.fillStyle=col.text;g.font='500 12px "Geist",sans-serif';const lx=e[0]==="Frankfurt"||e[0]==="Shanghai"?1:0;g.textAlign=lx?"left":"right";g.fillText(e[0],q[0]+(lx?11:-11),q[1]+4)}});
+    g.globalAlpha=1}
+  function loop(t){raf=requestAnimationFrame(loop);if(t-prev<32)return;const dt=Math.min(100,t-prev);prev=t;if(document.hidden)return;spin+=dt*.00006;items.forEach(c=>c._see&&paint(c))}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{e.target._see=e.isIntersecting;if(e.isIntersecting)paint(e.target)}));
+  return{add(cv){colors();items.add(cv);io.observe(cv);if(cv.dataset.globe==="big"){let x=null;cv.style.touchAction="pan-y";cv.style.cursor="grab";cv.onpointerdown=e=>{x=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(x===null)return;cv._turn=(cv._turn||0)+(e.clientX-x)*.008;x=e.clientX;paint(cv)};cv.onpointerup=cv.onpointercancel=()=>x=null}
+      if(!raf&&!calm())raf=requestAnimationFrame(loop)},
+    drop(cv){items.delete(cv);io.unobserve(cv)},recolor(){colors();items.forEach(paint)},paint}
+})();
+
+/* ================= the four boards ================= */
+/* place: [column, row, width, height] on the laptop, [width, height] on the phone */
+const tile=(open,title,p,q,body,o={})=>`<article class="tile ${o.cls||""}" data-tile="${open}" style="--c:${p[0]};--r0:${p[1]};--w:${p[2]};--h:${p[3]};--pw:${q[0]};--ph:${q[1]}">
+  <header><button class="tt" data-open="${open}">${title}</button>${o.right?`<span class="tv">${o.right}</span>`:""}</header>${body}</article>`;
+const viz=(n,a="")=>`<div class="viz" data-viz="${n}" data-arg="${a}"></div>`;
+const idx=(k,c,r)=>tile("m:"+k,MK[k][0],[c,r,2,2],[1,2],`${viz("spark",k)}<div class="px mono">${fix(MK[k][1],MK[k][2])}</div><div class="nd" data-viz="nd" data-arg="${k}"></div>`,{cls:"idx",right:`<span class="chg mono ${tone(MK[k][3])}">${chgTxt(k)}</span>`});
+const strip=(ks,r,f=idx)=>`<div class="strip">${ks.map((k,i)=>f(k,1+i*2,r)).join("")}</div>`;
+const book=(b,c,r)=>tile("paper:perf:"+b.id,b.s==="Core"?"Core book":b.s==="15:40"?"ETF 15:40":b.s==="Dual"?"Dual mom.":b.s==="Sector"?"Sectors":b.s+" mom.",[c,r,2,2],[1,2],`${viz("mini",b.id)}<div class="px mono" style="font-size:17px">${sgn(b.a[LAST],2)}</div>`,{cls:"idx",right:`<span class="mono">${b.bm}</span>`});
+const byP=[...ST].sort((a,b)=>b.p-a.p);
+const rlink=s=>`<button class="rowlink" data-open="st:${s.id}"><span class="nm">${s.name}</span>`;
+const paperTag=`<span class="tag">Paper money</span>`;
+const openN=EXC.filter(isOpen).length;
+const BOARDS={
+  desk:["The Nasdaq 100 is down 1.5% today, with technology the weakest sector (−2.6%).","",
+    strip(["spx","ndx","dji","rut","vix","tnx"],1)
+    +tile("m:ndx","Nasdaq 100, expected range",[1,3,6,4],[2,4],viz("ranges","ndx"),{right:"next month"})
+    +tile("m:wti","WTI crude",[1,7,3,2],[2,2],viz("hot","wti"),{cls:"signal",right:`<span class="mono">${chgTxt("wti")}</span>`})
+    +tile("rot","Rotation",[7,3,3,4],[1,3],viz("rot"))
+    +tile("world","Exchanges",[10,3,3,4],[1,3],`<canvas class="globe" data-globe="small"></canvas>`,{cls:"deep",right:`<span class="up mono">${openN} open</span>`})
+    +tile("paper:perf","Paper book",[4,7,6,4],[2,4],viz("paper"),{right:"day 33, paper money"})
+    +tile("list:all","Test results",[1,9,3,2],[2,2],viz("results"),{cls:"high",right:`<span class="mono">0 of 31 passed</span>`})
+    +tile("list:all","Highest Sharpe",[10,7,3,4],[2,5],`<div class="rows top5">${byP.slice(0,5).map(s=>rlink(s)+`<span class="n mono">${fix(s.p,2)}</span><span class="rb" data-viz="rb" data-arg="${s.id}"></span></button>`).join("")}</div>`,{right:"none proven"})],
+  markets:["One of twelve markets is moving unusually today: WTI crude.","wide",
+    tile("m:ndx","Nasdaq 100, expected range",[4,1,6,4],[2,4],viz("ranges","ndx"),{right:"next month"})
+    +strip(["wti","brent","gold","eur","dax","nky"],5)
+    +tile("moves","Against a normal day",[1,1,3,4],[2,5],viz("moves"))
+    +tile("rot","Rotation",[10,1,3,4],[1,3],viz("rot"))
+    +tile("stocks","Unusual stocks",[7,7,3,4],[1,3],viz("stocks"),{cls:"high"})
+    +tile("sectors","Sectors today",[1,7,6,2],[2,3],viz("sectors"),{right:"S&amp;P 500 dashed"})
+    +tile("vol","Volatility",[10,7,3,4],[2,4],viz("vol"),{right:"in its 1-year range"})
+    +tile("world","Trading hours",[1,9,6,2],[2,3],viz("hours"),{cls:"deep",right:`<span class="up mono">${openN} open</span>`})],
+  research:["31 strategies tested after costs, and none has passed.","wide",
+    tile("list:all","Test results",[1,1,6,2],[2,2],viz("results"),{cls:"high",right:`<span class="mono">0 passed</span>`})
+    +tile("list:all","Strategies by Sharpe",[1,3,6,6],[2,7],`<div class="rows forest">${byP.slice(0,9).map(s=>rlink(s)+`<span class="rb" data-viz="rb" data-arg="${s.id}"></span><span class="n mono">${fix(s.p,2)}</span></button>`).join("")}</div>`,{right:"all 31"})
+    +tile("st:portfolio_core","Core book",[7,3,3,4],[1,3],viz("odds"),{right:"not luck"})
+    +tile("scatter","Return, risk",[10,3,3,4],[1,3],viz("scatter"),{cls:"deep"})
+    +tile("stage","Pipeline",[7,1,6,2],[2,2],viz("pipe"),{right:"22 retired"})
+    +tile("list:improve","Audit",[7,7,3,2],[1,2],viz("audit"))
+    +tile("log","Log",[10,7,3,2],[1,2],viz("log"),{right:"59 entries"})],
+  paper:[`After 33 days, ${["none","one","two","three","four","five","six"][BOOK.filter(b=>b.m[LAST]>b.b[LAST]).length]} of six rule sets are ahead of their benchmark.`,"wide",
+    tile("paper:perf","Six rule sets",[1,1,6,4],[2,4],viz("paper"),{right:"since 22 Dec"})
+    +tile("paper:perf","Account",[1,7,3,2],[1,2],`<div class="stack"><span></span><div><div class="big mono" style="font-size:clamp(20px,2vw,28px)">$${fix(ACC,0)}</div><div class="mono up" style="font-size:13px;margin-top:8px">${sgn(ACC/1e4-100,2)}</div></div></div>`,{cls:"high"})
+    +tile("paper:fills","Fills",[10,7,3,2],[1,2],viz("fills"),{right:"28"})
+    +strip(BOOK,5,book)
+    +tile("paper:gap","Model against account",[7,1,3,4],[2,4],viz("gap"))
+    +tile("paper:work","Money at work",[4,7,6,2],[2,2],viz("work"))
+    +tile("paper:pos","Positions",[10,1,3,4],[2,4],viz("pos"),{cls:"deep",right:"since entry"})]
+};
+$("#boards").innerHTML=Object.entries(BOARDS).map(([k,[h,c,g]])=>`<section class="board" id="b-${k}" hidden><div class="lead ${c}">${k==="paper"?paperTag:""}<h1>${h}</h1></div><div class="grid">${g}</div></section>`).join("");
+$$(".board").forEach(b=>$$(".tile",b).forEach((t,i)=>t.style.setProperty("--i",i)));
+
+/* ================= what a tile opens into ================= */
+const seg=(items,on,name)=>`<div class="seg" data-seg="${name}">${items.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===on}"><span>${t}</span></button>`).join("")}</div>`;
+const onSeg=(root,name,f)=>{const s=$(`[data-seg="${name}"]`,root);s.onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("button",s).forEach(x=>x.setAttribute("aria-pressed",x===b));f(b.dataset.k)}};
+const cell=(l,v,x,id="")=>x?`<button class="cell" data-x="${x}"><small>${l}</small><b ${id?`id="${id}"`:""}>${v}</b></button>`:`<div class="cell"><small>${l}</small><b ${id?`id="${id}"`:""}>${v}</b></div>`;
+const dotOf=r=>`<i class="dot" style="background:${RES[r][1]}"></i>`;
+
+function vMarket(k){
+  const m=MK[k],s=mkt(k),c=s.c,v=mult(k),d=m[2],ret=n=>(c[ND-1]/c[ND-1-n]-1)*100,yr=c.slice(-252),lo=Math.min(...yr),hi=Math.max(...yr);
+  const names={"1":"1M","3":"3M","6":"6M","12":"1Y","24":"2Y"};
+  return{title:m[0],html:`
+    <div class="topline"><div class="hero"><span class="p mono">${fix(m[1],d)}${k==="tnx"?"%":""}</span><span class="d mono ${tone(m[3])}">${chgTxt(k)}</span><button class="d q ${v>2?"hot":"sec"}" data-x="normal" style="font-size:14px;min-height:44px;margin:-14px 0 -12px">${v.toFixed(1)}× a normal day</button></div>
+    ${seg(Object.entries(names),"6","rg")}</div>
+    <div class="cells four">${cell("Close","","close","r-c")}${cell("20-day average","","avg","r-a")}${cell("±1σ range","","s1","r-1")}${cell("±2σ range","","s2","r-2")}</div>
+    <div class="cols side"><div class="col"><div class="plot" id="pl"></div></div>
+      <div class="col"><div class="well"><h3><span>Daily moves, past year</span><span>today</span></h3><div data-viz="hist" data-arg="${k}" style="height:92px;position:relative"></div></div>
+      <div class="well"><h3><span>1-year range</span></h3><div data-viz="yr" data-arg="${k}" style="height:34px"></div></div>
+      <div class="kv">${[["Week",5],["Month",21],["3 months",63],["Year",252]].map(([l,n])=>cell(l,`<span class="${tone(ret(n))}">${sgn(ret(n),1)}</span>`)).join("")}</div></div></div>`,
+    mount(el){let mo=6;const p=$("#pl",el),set=(q)=>{const z=(a,b)=>fix(a,d)+"–"+fix(b,d);$("#r-c",el).textContent=q.f?"–":fix(q.c,d);$("#r-a",el).textContent=q.f?"–":fix(q.a,d);$("#r-1",el).textContent=z(q.l1,q.h1);$("#r-2",el).textContent=z(q.l2,q.h2)};
+      chart(p,m[0].replace("&amp;","&")+" with expected ranges. Use the arrow keys to move the crosshair.",(w,h)=>ranges(w,h,k,mo*21,true),(i,g)=>g&&set(g.at(i===null?mo*21-1:i)));
+      onSeg(el,"rg",x=>{mo=+x;p.redraw()})}}}
+V.hist=(w,h,k)=>{const c=mkt(k).c.slice(-253),r=c.slice(1).map((v,i)=>(v/c[i]-1)*100),mx=Math.max(...r.map(Math.abs))*1.02,n=Math.floor(w/8)|1,b=Array(n).fill(0),ix=v=>clamp(Math.floor((v+mx)/(2*mx)*n),0,n-1);r.forEach(v=>b[ix(v)]++);
+  const t=ix(r[251]),k2=(h-20)/Math.max(...b),hot=mult(k)>2;return svg(w,h,b.map((v,i)=>R(i*w/n,h-16-Math.max(1.5,v*k2),w/n-2,Math.max(1.5,v*k2),2,i===t?(hot?"var(--hot)":"var(--text)"):"var(--faint)",i===t?"":'opacity=".55"')).join("")+C((t+.5)*w/n-1,Math.max(5,h-24-b[t]*k2),3.5,hot?"var(--hot)":"var(--text)")+T(0,h-2,"−"+mx.toFixed(1)+"%")+T(w,h-2,"+"+mx.toFixed(1)+"%","end"))};
+V.yr=(w,h,k)=>{const c=mkt(k).c.slice(-252),lo=Math.min(...c),hi=Math.max(...c),d=MK[k][2];return svg(w,h,R(0,6,w,4,2,"var(--faint)",'opacity=".5"')+C(5+(c[251]-lo)/(hi-lo)*(w-10),8,5.5,"var(--text)")+T(0,h-2,fix(lo,d))+T(w,h-2,fix(hi,d),"end"))};
+
+/* weekly path that matches the recorded growth, volatility and roughly the drawdown */
+const paths={};
+function path(s){
+  if(paths[s.id])return paths[s.id];
+  const n=(s.y1-s.y0+1)*52,mr=rng(hash("mkt"+(s.bm||""))),mz=Array.from({length:n},()=>gauss(mr));
+  const shape=(z,g,vol)=>{const a=sum(z)/n,sd=Math.sqrt(sum(z.map(x=>(x-a)**2))/n),u=vol/100/Math.sqrt(52),mu=Math.log(1+g/100)/52;let e=0;return z.map(x=>Math.exp(e+=mu+u*(x-a)/sd))};
+  const dd=v=>{let p=1;return v.map(x=>(p=Math.max(p,x),(x/p-1)*100))};
+  let best=null;for(let t=0;t<40;t++){const r=rng(hash(s.id)+t*977),z=mz.map(m=>(s.kind==="I"?.8:.45)*m+gauss(r)*.75),v=shape(z,s.cagr,s.vol),q=Math.abs(Math.min(...dd(v))-s.mdd);if(!best||q<best.q)best={q,v}}
+  const b=s.bm?shape(mz,s.bm==="QQQ"?17.8:s.y0<2009?9.8:14.6,s.bm==="QQQ"?19.5:16.5):null;
+  const d0=Date.UTC(s.y0,0,4),dates=Array.from({length:n},(_,i)=>new Date(d0+i*7.024*864e5));
+  return paths[s.id]={v:best.v,b,dd:dd(best.v),dates}}
+function vStrategy(id){
+  const s=STM[id],P=path(s),R0=RES[s.res];
+  return{title:s.name,html:`
+    <p class="say">${s.why}</p>
+    <div class="plain"><span class="pill">${dotOf(s.res)}${R0[0]}</span><button class="pill" data-go="list:${s.aud}">Audit: ${AUD[s.aud].toLowerCase()}</button>${PAPERED.includes(id)?`<button class="pill" data-go="paper:perf:${id}">On paper since 22 Dec</button>`:""}</div>
+    <div class="cells five">
+      <button class="cell" data-x="${s.kind==="S"?"sharpe":"ir"}" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:center"><span><small>${s.kind==="S"?"Sharpe ratio":"Ratio against "+s.bm}</small><b style="font-size:24px;line-height:28px">${fix(s.p,2)}</b></span><span data-viz="rbig" data-arg="${id}" style="height:46px;display:block"></span></button>
+      ${cell("95% range",fix(s.lo,2)+" to "+fix(s.hi,2),s.kind==="S"?"sharpe":"ir")}${cell("Growth per year",sgn(s.cagr,1),"cagr")}${cell("Max drawdown",sgn(s.mdd,1),"mdd")}${cell("Odds not luck",Math.round(s.odds*100)+"%, needs 95%","odds")}</div>
+    ${seg([["grow","Growth"],["dd","Drawdown"],["yr","Years"],["var","Variants"],["how","Method"]],"grow","tab")}
+    <div class="col" id="tabbox" style="flex:1"></div>`,
+    mount(el){const box=$("#tabbox",el),show=t=>{
+      const head=(a)=>`<div class="hero" style="gap:4px 20px;min-height:22px;font-size:13px">${a}</div>`;
+      if(t==="grow"){const S=[...(P.b?[{v:P.b,c:"var(--sec)",w:1.3}]:[]),{v:P.v,c:"var(--text)",w:1.9,end:1}],n=P.v.length-1;
+        box.innerHTML=head(`<span>Strategy <b class="mono" id="g1"></b></span>${P.b?`<button class="q sec" data-x="bench">${s.bm} <b class="mono" id="g2"></b></button>`:""}<span class="sec">growth of $1</span>`)+`<div class="plot"></div>`;
+        chart($(".plot",box),"Growth of one dollar",(w,h)=>lines(w,h,{dates:P.dates,log:1,fmt:v=>"$"+v,series:S}),i=>{const j=i??n;$("#g1",box).textContent="$"+P.v[j].toFixed(2);if(P.b)$("#g2",box).textContent="$"+P.b[j].toFixed(2)})}
+      if(t==="dd"){box.innerHTML=head(`<button class="q" data-x="dd">Below the last high <b class="mono" id="g1"></b></button>`)+`<div class="plot"></div>`;
+        chart($(".plot",box),"Drawdown",(w,h)=>lines(w,h,{dates:P.dates,base:0,fmt:v=>fix(v,0)+"%",series:[{v:P.dd,c:"var(--down)",w:1.4,fill:1}]}),i=>$("#g1",box).textContent=sgn(i===null?Math.min(...P.dd):P.dd[i],1))}
+      if(t==="yr"){box.innerHTML=head(`<span>Strategy</span>${s.bm?`<span class="sec">${s.bm} outlined</span>`:""}`)+`<div class="plot" data-viz="years" data-arg="${id}"></div>`;watch(box)}
+      if(t==="var"){box.innerHTML=head(`<button class="q" data-x="variants">${s.n} variants tried</button><span class="sec">best by luck, dashed</span>`)+`<div class="plot" data-viz="variants" data-arg="${id}"></div>`;watch(box)}
+      if(t==="how"){box.innerHTML=`<div class="cells four">${[["Test period",s.y0+"–"+s.y1],["Benchmark",s.bm||"Cash"],["Decided",id.includes("1540")?"15:40":"Day before"],["Filled","At the close"],["Costs","Included"],["Variants",s.n],["Volatility",s.vol+"%"],["Seen again",s.y1<2026?"2022–2026":"No holdout"]].map(([a,b])=>cell(a,b)).join("")}</div>`}
+      };show("grow");onSeg(el,"tab",show)}}}
+V.years=(w,h,id)=>{const s=STM[id],P=path(s),ny=s.y1-s.y0+1,yr=v=>Array.from({length:ny},(_,i)=>(v[i*52+51]/(i?v[i*52-1]:1)-1)*100),a=yr(P.v),b=P.b?yr(P.b):[],hi=Math.max(1,...a,...b),lo=Math.min(-1,...a,...b),k=(h-52)/(hi-lo),z=20+hi*k,cw=w/ny;
+  return svg(w,h,L(0,z,w,z,"var(--faint)")+a.map((v,i)=>{const x=i*cw,bw=Math.min(40,cw-5),q=x+(cw-bw)/2;return(b.length?R(q,b[i]>0?z-b[i]*k:z,bw,Math.abs(b[i])*k,3,"none",'stroke="var(--faint)"'):"")+R(q+bw*.2,v>0?z-v*k:z,bw*.6,Math.max(1.5,Math.abs(v)*k),2,v>0?"var(--text)":"var(--down)")+(cw>34||i%Math.ceil(34/cw)===1?T(x+cw/2,h-3,cw>40?s.y0+i:"’"+String(s.y0+i).slice(2),"middle"):"")+(cw>44?T(x+cw/2,(v>0?z-Math.max(v,b[i]||0)*k-6:z+Math.max(-v,-(b[i]||0))*k+14),fix(v,Math.abs(v)<10?1:0),"middle","t"):"")}).join(""))};
+V.variants=(w,h,id)=>{const s=STM[id],r=rng(hash(id)+3),sd=.3,luck=sd*Math.sqrt(2*Math.log(s.n))*.86,n=Math.floor(w/11),a=-1.7,b=1.9,bin=Array(n).fill(0),x=v=>(v-a)/(b-a)*w;
+  for(let i=0;i<s.n-1;i++)bin[clamp(Math.floor((Math.min(s.p-.02,gauss(r)*sd+Math.min(.05,s.p-.3))-a)/(b-a)*n),0,n-1)]++;const k=(h-60)/Math.max(...bin,4);
+  return svg(w,h,bin.map((v,i)=>v?R(i*w/n,h-26-v*k,w/n-2,v*k,2,"var(--faint)",'opacity=".6"'):"").join("")+L(0,h-25,w,h-25)+[-1,0,1].map(v=>T(x(v),h-6,v<0?"−1":v,"middle")).join("")+L(x(luck),16,x(luck),h-26,"var(--sec)",'stroke-dasharray="3 4"')+L(x(s.p),40,x(s.p),h-26,vm(s),'stroke-width="2"')+C(x(s.p),36,6,vm(s))+T(clamp(x(s.p)-11,40,w),40,fix(s.p,2),"end","t"))};
+
+function vList(f0="all"){
+  const F=[["all","All",()=>1],...RK.map(r=>[r,RES[r][0],s=>s.res===r]),...Object.keys(AUD).map(a=>[a,AUD[a],s=>s.aud===a])];
+  return{title:"Strategies",tag:"none passed",html:`<div class="pills">${F.map(([k,t,f])=>`<button class="pill" data-f="${k}" aria-pressed="${k===f0}">${t}<span class="mono">${cnt(f)}</span></button>`).join("")}</div><div class="list l-x" id="sl"></div>`,
+    mount(el){const show=k=>{const f=F.find(x=>x[0]===k)[2],a=byP.filter(f);$$(".pill",el).forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===k));
+      $("#sl",el).innerHTML=a.length?a.map(s=>`<button class="lrow l-st" data-go="st:${s.id}"><span class="nm">${s.name}<span class="sub slim" style="font-weight:400">${dotOf(s.res)}&ensp;${RES[s.res][0]}</span></span><span class="sub wide">${dotOf(s.res)}&ensp;${RES[s.res][0].replace(" benchmark","")}</span><span class="sub wide">${AUD[s.aud]}</span><span class="rb" data-viz="rb" data-arg="${s.id}"></span><span class="n mono">${fix(s.p,2)}</span><span class="n mono wide ${tone(s.cagr)}">${sgn(s.cagr,1)}</span><span class="n mono wide sec">${sgn(s.mdd,1)}</span></button>`).join(""):`<p class="none">None yet</p>`;
+      $("#pbody").scrollTop=0;watch($("#sl",el))};
+      el.onclick=e=>{const b=e.target.closest("[data-f]");if(b){show(b.dataset.f);history.replaceState&&remember("list:"+b.dataset.f)}};show(f0);
+      const p=$(`[data-f="${f0}"]`,el),box=$(".pills",el);if(f0!=="all")box.scrollLeft=p.offsetLeft-box.offsetLeft-20}}}
+
+function vMoves(){return{title:"Against a normal day",html:`<div class="list l-x">${[...MID].sort((a,b)=>mult(b)-mult(a)).map(k=>`<button class="lrow l-mkt" data-go="m:${k}"><span class="nm">${MK[k][0]}<br class="slim"><span class="sub slim mono" style="font-weight:400">${fix(MK[k][1],MK[k][2])}</span></span><span class="rb" data-viz="mkm" data-arg="${k}"></span><span class="n mono wide">${fix(MK[k][1],MK[k][2])}</span><span class="n mono ${tone(MK[k][3])}">${chgTxt(k)}<br class="slim"><span class="slim ${mult(k)>2?"hot":"sec"}" style="font-size:12px">${mult(k).toFixed(1)}×</span></span><span class="n mono wide ${mult(k)>2?"hot":"sec"}">${mult(k).toFixed(1)}×</span></button>`).join("")}</div>`}}
+function vSectors(){return{title:"Sectors",html:`${seg([["2","Today"],["3","Week"],["4","Month"]],"2","sp")}<div class="list" id="se"></div>`,
+  mount(el){const show=c=>{const mx=Math.max(...SEC.map(s=>Math.abs(s[c]-SPX[c-2])));$("#se",el).innerHTML=[...SEC].sort((a,b)=>b[c]-a[c]).map(s=>{const v=s[c]-SPX[c-2];return`<div class="lrow l-mkt" style="grid-template-columns:minmax(0,1fr) 42% 66px;min-height:48px"><span class="nm">${s[1]}</span><span class="rb" data-viz="dv" data-arg="${v.toFixed(2)}|${mx}"></span><span class="n mono ${tone(s[c])}">${sgn(s[c],1)}</span></div>`}).join("")+`<div class="lrow" style="grid-template-columns:1fr 66px;min-height:48px"><span class="nm sec">S&amp;P 500, the centre line</span><span class="n mono sec">${sgn(SPX[c-2],1)}</span></div>`;watch(el)};show(2);onSeg(el,"sp",k=>show(+k))}}}
+V.dv=(w,h,a)=>{const[v,m]=a.split("|").map(Number);return diverge(w,h,v,m)};
+function vStocks(){return{title:"Unusual stocks",html:`<div class="list">${STOCKS.map(s=>`<div class="lrow" style="grid-template-columns:minmax(0,1fr) 34% 68px 46px"><span class="nm">${s[1]}<br><span class="sub mono" style="font-weight:400">${s[0]}</span></span><span class="rb"><span style="position:absolute;left:0;top:5px;height:6px;border-radius:3px;width:${s[3]/3.6*100}%;background:var(--hot)"></span></span><span class="n mono ${tone(s[2])}">${sgn(s[2],1)}</span><span class="n mono hot">${s[3].toFixed(1)}×</span></div>`).join("")}</div><div class="plain"><button class="pill q" data-x="normal">What is a normal day?</button></div>`}}
+function vVol(){return{title:"Volatility",tag:"in its 1-year range",html:`<div class="list">${MID.filter(k=>k!=="tnx").sort((a,b)=>volOf(b).now-volOf(a).now).map(k=>{const v=volOf(k);return`<button class="lrow" data-go="m:${k}" style="grid-template-columns:minmax(0,1fr) 44% 52px"><span class="nm">${MK[k][0]}</span><span class="rb"><span style="position:absolute;inset:6px 0;border-radius:2px;background:var(--line)"></span><span style="position:absolute;top:2px;left:calc(${v.pos*100}% - 6px);width:12px;height:12px;border-radius:50%;background:var(--text)"></span></span><span class="n mono">${v.now.toFixed(0)}%</span></button>`}).join("")}</div>`}}
+function vRot(){let wk=0,sel=null;return{title:"Sector rotation",html:`<div class="cols side"><div class="col"><div class="plot" id="rm"></div><div style="display:flex;align-items:center;gap:14px"><span class="mono sec" id="rw" style="font-size:12px;width:92px;flex:none">today</span><input type="range" id="rs" min="0" max="12" value="12" aria-label="Weeks back in time"></div></div>
+    <div class="col"><div class="pills">${SEC.map(s=>`<button class="pill" data-s="${s[0]}" aria-pressed="false">${s[1]}</button>`).join("")}</div><div class="plain"><button class="pill q" data-x="rot">How to read the map</button></div></div></div>`,
+  mount(el){const p=$("#rm",el);p._build=(w,h)=>({svg:rotation(w,h,wk,sel,true)});ro.observe(p);draw(p,true);
+    $("#rs",el).oninput=e=>{wk=12-e.target.value;$("#rw",el).textContent=wk?wk+(wk>1?" weeks ago":" week ago"):"today";draw(p,true)};
+    el.onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;sel=sel===b.dataset.s?null:b.dataset.s;$$("[data-s]",el).forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===sel));draw(p,true)}}}}
+function vWorld(){return{title:"Exchanges",tag:openN+" of "+EXC.length+" open",html:`<div class="cols half"><div style="position:relative;min-height:300px"><canvas class="globe" data-globe="big" role="img" aria-label="Globe with exchanges; drag to turn"></canvas></div><div class="list" style="justify-content:center">${EXC.map(e=>{const on=isOpen(e);return`<div class="lrow" style="grid-template-columns:10px minmax(0,1fr) auto;min-height:48px"><i class="dot" style="border-radius:50%;background:var(--${on?"up":"faint"})"></i><span class="nm">${e[0]} <span class="sub">${e[1]}</span></span><span class="n mono ${on?"":"sec"}">${on?"closes in "+hm(e[5]-NOW):"opens in "+hm(e[4]-NOW)}</span></div>`}).join("")}</div></div>`}}
+function vStage(){return{title:"Pipeline",tag:"22 retired",html:`<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${STAGE.map(([t,ids])=>`<div class="well"><h3><span>${t}</span><span class="mono">${ids.length}</span></h3>${ids.length?`<div class="list" style="margin:0 -6px">${ids.map(i=>`<button class="lrow" data-go="st:${i}" style="min-height:46px;grid-template-columns:minmax(0,1fr) auto;padding:6px"><span class="nm" style="font-size:14px">${STM[i].name}</span><span class="n mono sec">${fix(STM[i].p,2)}</span></button>`).join("")}</div>`:`<p class="sec" style="font-size:13px;padding:6px 0">Empty</p>`}</div>`).join("")}</div><div class="plain"><button class="pill" data-go="list:retire">Retired<span class="mono">22</span></button></div>`}}
+function vScatter(){let sel=STM.portfolio_core;return{title:"Return against risk",html:`<button class="cell" id="sc" style="display:flex;align-items:center;justify-content:space-between;gap:12px"></button><div class="plot" id="sp" style="touch-action:pan-y;cursor:pointer"></div><div class="legend four" style="justify-content:flex-start;gap:20px"><span><i style="background:var(--text);border-radius:50%"></i>Kept</span><span><i style="border:1.5px solid var(--text);border-radius:50%"></i>Retired</span><span><i style="background:var(--down);border-radius:50%"></i>Loses</span></div>`,
+  mount(el){let g;const p=$("#sp",el),c=$("#sc",el),up=()=>{c.dataset.go="st:"+sel.id;c.innerHTML=`<span style="min-width:0"><small style="text-decoration:none">${RES[sel.res][0]}, ${AUD[sel.aud].toLowerCase()}</small><b style="font-family:var(--sans);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis">${sel.name}</b></span><span class="mono" style="font-size:13px;text-align:right;flex:none"><span class="${tone(sel.cagr)}">${sgn(sel.cagr,1)}</span> a year<br><span class="sec">${sgn(sel.mdd,1)} fall</span></span>`;draw(p,true)};
+    p._build=(w,h)=>({svg:(g=scatter(w,h,sel,true)).svg});ro.observe(p);up();const at=e=>{const r=p.getBoundingClientRect(),s=g.near(e.clientX-r.left,e.clientY-r.top);if(s!==sel){sel=s;up()}};p.onpointerdown=at;p.onpointermove=e=>{if(e.pointerType==="mouse"||e.buttons)at(e)}}}}
+function vLog(){const day=[...new Set(LOG.map(l=>l[0]))].reverse();return{title:"Research log",tag:"59 entries",html:`<div class="well"><div data-viz="log" style="height:90px"></div></div>${day.map(d=>`<div><p class="sec" style="font-size:12px;margin-bottom:2px">${d} Dec 2026</p><div class="list">${LOG.filter(l=>l[0]===d).reverse().map(l=>`<div class="lrow" style="grid-template-columns:10px minmax(0,1fr) auto 46px;min-height:44px"><i class="dot" style="background:${RES[l[3]][1]}"></i><span class="nm" style="font-weight:400;font-size:14px">${l[1]}</span><span class="sub">${RES[l[3]][0].replace(" benchmark","")}</span><span class="n mono">${fix(l[2],2)}</span></div>`).join("")}</div></div>`).join("")}`}}
+function vPaper(tab="perf",id){
+  let cur=BOOK.find(b=>b.id===id)||BOOK.find(b=>b.id==="portfolio_core");if(tab==="work")tab="gap";
+  return{title:"Paper book",tag:"Paper money",html:`${seg([["perf","Performance"],["gap","Shortfall"],["pos","Positions"],["fills","Fills"]],tab,"pt")}<div class="col" id="pb" style="flex:1"></div>`,
+    mount(el){const box=$("#pb",el),show=t=>{
+      if(t==="perf"){box.innerHTML=`<div class="pills">${BOOK.map(b=>`<button class="pill" data-b="${b.id}">${b.name}</button>`).join("")}</div><div class="cells four">${cell("Model","","model","p1")}${cell("Account","","account","p2")}<button class="cell" data-x="bench"><small id="p0"></small><b id="p3"></b></button>${cell("Shortfall","","short","p4")}</div><div class="plot"></div>`;
+        const p=$(".plot",box),set=i=>{i??=LAST;$("#p1",box).textContent=sgn(cur.m[i],2);$("#p2",box).textContent=sgn(cur.a[i],2);$("#p3",box).textContent=sgn(cur.b[i],2);$("#p4",box).textContent=fix((cur.m[i]-cur.a[i])*100,0)+" bp"};
+        const pick=b=>{cur=b;$("#p0",box).textContent="Benchmark "+b.bm;$$("[data-b]",box).forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===b.id))};pick(cur);
+        chart(p,"Return of the six rule sets",(w,h)=>lines(w,h,{dates:PDAYS,base:0,fmt:v=>sgn(v,1),series:[...BOOK.filter(b=>b!==cur).map(b=>({v:b.m,c:"var(--line)",w:1.4,quiet:1})),{v:cur.b,c:"var(--sec)",w:1.4,dash:1},{v:cur.a,c:"var(--faint)",w:1.6},{v:cur.m,c:"var(--text)",w:2.2,end:1}]}),set);
+        $(".pills",box).onclick=e=>{const b=e.target.closest("[data-b]");if(b){pick(BOOK.find(x=>x.id===b.dataset.b));p.redraw()}};
+        const a=$(`[data-b="${cur.id}"]`,box);$(".pills",box).scrollLeft=a.offsetLeft-$(".pills",box).offsetLeft-20}
+      if(t==="gap"){box.innerHTML=`<div class="hero" style="font-size:13px;gap:4px 18px"><button class="q" data-x="model" style="min-height:44px"><i class="dot" style="border-radius:50%;background:var(--text)"></i>&ensp;Model</button><button class="q" data-x="account" style="min-height:44px"><i class="dot" style="border-radius:50%;border:1.5px solid var(--text)"></i>&ensp;Account</button><button class="q down" data-x="short" style="min-height:44px">Shortfall</button></div><div class="plot" data-viz="gap" style="max-height:420px"></div><div class="well"><h3><span>Money at work</span></h3><div data-viz="work" style="height:96px"></div></div>`;watch(box)}
+      if(t==="pos"){box.innerHTML=`<div class="list">${POS.map(p=>`<div class="lrow l-pos"><span class="nm mono">${p[0]}</span><span class="sub" style="overflow:hidden;text-overflow:ellipsis">${p[1]}</span><span class="n mono sec">${p[2].toFixed(1)}%</span><span class="n mono ${tone(p[3])}">${sgn(p[3],1)}</span></div>`).join("")}</div>`}
+      if(t==="fills"){const r=rng(5);box.innerHTML=`<div class="well"><h3><span>Distance from the closing price</span><span class="mono">28 fills</span></h3><div data-viz="fills" style="height:120px"></div></div><div class="list">${FILLS.slice(-10).reverse().map((f,i)=>`<div class="lrow" style="grid-template-columns:62px minmax(0,1fr) 44px 74px;min-height:48px"><span class="sub mono">${dm(PDAYS[LAST-1-(i>>1)])}</span><span class="nm mono" style="font-size:14px">${POS[Math.floor(r()*POS.length)][0]}</span><span class="sub">${r()>.45?"Buy":"Sell"}</span><span class="n mono">${sgn(f,1," bp")}</span></div>`).join("")}</div>`;watch(box)}
+      };show(tab);onSeg(el,"pt",show)}}}
+const VIEW={m:vMarket,st:vStrategy,list:vList,moves:vMoves,sectors:vSectors,stocks:vStocks,vol:vVol,rot:vRot,world:vWorld,stage:vStage,scatter:vScatter,log:vLog,paper:vPaper};
+const okView=v=>{const[k,a]=v.split(":");return k in VIEW&&(k==="m"?a in MK:k==="st"?a in STM:true)};
+
+/* ================= opening and closing: the tile itself grows and shrinks ================= */
+const shell=$("#shell"),pane=$("#pane"),ghost=$("#ghost"),target=$("#target"),pbody=$("#pbody"),root=document.documentElement;
+let S={b:"desk",s:[]},origin=null,back=null,run=0,busy=false;const scrolls={};
+const EASE="cubic-bezier(.22,.8,.24,1)";
+const box=e=>{const r=e.getBoundingClientRect();return{left:r.left,top:r.top,width:r.width,height:r.height}};
+const kf=(r,rad,bg)=>({left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",borderRadius:rad,backgroundColor:bg});
+const surface=e=>{for(;e;e=e.parentElement){const c=getComputedStyle(e).backgroundColor;if(c!=="rgba(0, 0, 0, 0)"&&c!=="transparent")return c}return""};
+function fill(v,depth,dir){
+  $$("canvas",pbody).forEach(Globe.drop);$$("[data-viz],.plot",pbody).forEach(e=>ro.unobserve(e));
+  const[k,...a]=v.split(":"),w=VIEW[k](...a);$("#ptitle").innerHTML=w.title;$("#ptag").hidden=!w.tag;$("#ptag").textContent=w.tag||"";$("#back").hidden=depth<2;
+  pbody.innerHTML=`<div class="view ${dir?"swap":""}" style="--dir:${dir||1}">${w.html}</div>`;pbody.scrollTop=0;
+  const el=pbody.firstElementChild;watch(el);w.mount&&w.mount(el);$$("canvas",el).forEach(Globe.add)}
+function putGhost(o,r){
+  ghost.innerHTML="";if(!o)return;ghost.className=o.matches(".rowlink")?o.parentElement.className:"";const c=o.cloneNode(true);c.style.visibility="";
+  $$("canvas",o).forEach((cv,i)=>{const t=$$("canvas",c)[i];t.width=cv.width;t.height=cv.height;if(cv.width)t.getContext("2d").drawImage(cv,0,0)});
+  $$("button",c).forEach(b=>b.tabIndex=-1);
+  ghost.style.width=r.width+"px";ghost.style.height=r.height+"px";ghost.style.color=getComputedStyle(o).color;ghost.append(c)}
+const showing=o=>o&&o.isConnected&&o.offsetParent!==null;
+const findTile=v=>$(`#b-${S.b} [data-tile="${v}"]`)||$(`#b-${S.b} [data-tile^="${v.split(":")[0]}:"]`);
+const stopAll=()=>[shell,pane,ghost].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
+function middle(){const t=box(target);return{left:t.left+t.width*.08,top:t.top+t.height*.08,width:t.width*.84,height:t.height*.84}}
+
+function expand(v){
+  const id=++run,o=showing(origin)?origin:origin=findTile(v),to=box(target),rad=getComputedStyle(target).borderTopLeftRadius;
+  $$("[data-hid]").forEach(e=>{e.style.visibility="";e.removeAttribute("data-hid")});stopAll();
+  const from=o?box(o):middle(),bg=o?surface(o):"",r0=o?getComputedStyle(o).borderTopLeftRadius:"20px";
+  putGhost(o,from);shell.hidden=false;shell.className="";shell.style.transform="";
+  pane.style.width=to.width+"px";pane.style.height=to.height+"px";Object.assign(shell.style,kf(to,rad,""));
+  root.classList.add("lock","focus");$("#app").inert=true;fill(v,S.s.length);
+  if(o){o.style.visibility="hidden";o.dataset.hid=1}
+  const done=()=>{if(id!==run)return;shell.classList.add("open");shell.removeAttribute("style");pane.removeAttribute("style");ghost.innerHTML=""};
+  const end=getComputedStyle(root).getPropertyValue("--surface").trim();
+  $("#close").focus({preventScroll:true});
+  if(calm())return done();
+  shell.animate([kf(from,r0,bg||end),kf(to,rad,end)],{duration:440,easing:EASE}).onfinish=done;
+  pane.animate([{opacity:0},{opacity:0,offset:.22},{opacity:1}],{duration:380,easing:"ease-out"});
+  ghost.animate([{opacity:1},{opacity:0}],{duration:190,easing:"ease-out",fill:"forwards"});
+}
+function collapse(){
+  const id=++run,from=box(shell),o=showing(origin)?origin:null,cs=getComputedStyle(shell),r1=shell.style.transform?"28px":cs.borderTopLeftRadius,now=cs.backgroundColor;
+  closePop();stopAll();const to=o?box(o):middle(),bg=o?surface(o):now;
+  putGhost(o,to);shell.classList.remove("open");shell.style.transform="";pane.style.width=from.width+"px";pane.style.height=from.height+"px";
+  Object.assign(shell.style,kf(to,"20px",""));root.classList.remove("focus");
+  const done=()=>{if(id!==run)return;shell.hidden=true;shell.removeAttribute("style");pane.removeAttribute("style");$$("canvas",pbody).forEach(Globe.drop);pbody.innerHTML=ghost.innerHTML="";
+    if(o){o.style.visibility="";o.removeAttribute("data-hid")}root.classList.remove("lock");$("#app").inert=false;
+    const f=o&&(o.matches("button")?o:$(".tt",o));f&&f.focus({preventScroll:true});origin=null};
+  if(calm())return done();
+  shell.animate([kf(from,r1,now),{...kf(to,"20px",bg),opacity:o?1:0}],{duration:380,easing:EASE,fill:"forwards"}).onfinish=done;
+  pane.animate([{opacity:1},{opacity:0}],{duration:150,easing:"ease-out",fill:"forwards"});
+  ghost.animate([{opacity:0},{opacity:0,offset:.3},{opacity:1}],{duration:330,easing:"ease-out",fill:"forwards"});
+}
+
+/* ================= state: board plus a stack of opened views; the browser's Back walks it ================= */
+const url=s=>"#"+s.b+(s.s.length?"/"+s.s[s.s.length-1]:"");
+function save(s,replace){try{history[replace?"replaceState":"pushState"](s,"",url(s))}catch{try{history[replace?"replaceState":"pushState"](s,"")}catch{}}}
+function remember(v){S={...S,s:[...S.s.slice(0,-1),v]};save(S,true)}
+function go(n){save(n);apply(n)}
+function board(b,first){
+  $$(".board").forEach(e=>e.hidden=e.id!=="b-"+b);const i=Object.keys(BOARDS).indexOf(b);$("#nav").style.setProperty("--at",i);
+  $$("#nav button").forEach(e=>e.dataset.board===b?e.setAttribute("aria-current","page"):e.removeAttribute("aria-current"));
+  const el=$("#b-"+b);scrollTo(0,first?0:scrolls[b]||0);el.classList.remove("arrive");void el.offsetWidth;el.classList.add("arrive");clearTimeout(board.t);board.t=setTimeout(()=>el.classList.remove("arrive"),1100)}
+function apply(n){
+  const p=S;S=n;busy=false;closePop();
+  if(p.b!==n.b){scrolls[p.b]=scrollY;board(n.b)}
+  const a=p.s.length,b=n.s.length,v=n.s[b-1];
+  if(!a&&b)expand(v);else if(a&&!b)collapse();else if(b&&p.s[a-1]!==v)fill(v,b,b>=a?1:-1);else $("#back").hidden=b<2}
+const openView=(v,from)=>{if(!S.s.length)origin=from;go({b:S.b,s:[...S.s,v]})};
+function leave(all){
+  const n=S.s.length;if(!n||busy)return;const k=all?n:1;
+  if(history.state&&history.state.s&&history.state.s.length===n){busy=true;history.go(-k);setTimeout(()=>{if(busy)apply({b:S.b,s:S.s.slice(0,n-k)})},400)}
+  else apply({b:S.b,s:S.s.slice(0,n-k)})}
+addEventListener("popstate",e=>{if(e.state&&e.state.b)apply(e.state)});
+
+/* ================= explanation ================= */
+const pop=$("#pop"),veil=$("#veil");let popFrom=null;
+function openPop(a,[t,x]){popFrom=a;$("#popt").textContent=t;$("#popp").textContent=x;pop.style.left=pop.style.top="";
+  if(wide()){const r=a.getBoundingClientRect(),h=pop.offsetHeight;pop.style.left=clamp(r.left,16,innerWidth-346)+"px";pop.style.top=(r.bottom+8+h>innerHeight-12?Math.max(12,r.top-h-8):r.bottom+8)+"px"}
+  pop.classList.add("on");veil.classList.add("on");$("#popx").focus({preventScroll:true})}
+function closePop(){if(!pop.classList.contains("on"))return;pop.classList.remove("on");veil.classList.remove("on");popFrom&&popFrom.isConnected&&popFrom.focus({preventScroll:true})}
+veil.onclick=$("#popx").onclick=closePop;
+
+/* ================= wiring ================= */
+document.addEventListener("click",e=>{
+  const x=e.target.closest("[data-x]");if(x)return openPop(x,X[x.dataset.x]);
+  const g=e.target.closest("[data-go]");if(g)return openView(g.dataset.go,g);
+  const o=e.target.closest("[data-open]");if(o&&!shell.contains(o))return openView(o.dataset.open,o.classList.contains("rowlink")?o:o.closest(".tile"))});
+$("#nav").onclick=e=>{const b=e.target.closest("[data-board]");if(!b)return;if(b.dataset.board===S.b)return scrollTo({top:0,behavior:calm()?"auto":"smooth"});go({b:b.dataset.board,s:[]})};
+$("#close").onclick=$("#scrim").onclick=()=>leave(true);$("#back").onclick=()=>leave(false);
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"){if(pop.classList.contains("on"))closePop();else leave(true)}
+  if(e.key==="Tab"&&!shell.hidden){const q=pop.classList.contains("on")?pop:shell,f=$$("button,[tabindex='0'],input",q).filter(b=>b.offsetParent!==null&&b.tabIndex>=0);
+    if(f.length){const a=f[0],z=f[f.length-1],c=document.activeElement;if(!q.contains(c)||(e.shiftKey&&c===a)||(!e.shiftKey&&c===z)){e.preventDefault();(e.shiftKey?z:a).focus()}}}
+  const i=+e.key-1;if(shell.hidden&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&Object.keys(BOARDS)[i]&&Object.keys(BOARDS)[i]!==S.b)go({b:Object.keys(BOARDS)[i],s:[]})});
+$("#theme").onclick=()=>{const l=root.dataset.theme==="dark";root.dataset.theme=l?"light":"dark";$('meta[name="theme-color"]').content=l?"#efefed":"#121212";Globe.recolor()};
+/* phone: pull the header down to put the tile back */
+{const h=$("#phead");let y=null,d=0;h.onpointerdown=e=>{if(wide()||e.target.closest("button")||!shell.classList.contains("open"))return;y=e.clientY;d=0;h.setPointerCapture(e.pointerId)};
+ h.onpointermove=e=>{if(y===null)return;d=Math.max(0,e.clientY-y);shell.style.transform=`translateY(${d}px) scale(${1-Math.min(d,400)/3200})`;shell.style.borderRadius=Math.min(28,d/3)+"px"};
+ h.onpointerup=h.onpointercancel=()=>{if(y===null)return;y=null;if(d>90)return leave(true);if(d&&!calm())shell.animate([{transform:shell.style.transform},{transform:"none"}],{duration:220,easing:EASE});shell.style.transform=shell.style.borderRadius=""}}
+$("#scrim").addEventListener("touchmove",e=>e.preventDefault(),{passive:false});
+
+watch($("#boards"));$$("#boards canvas").forEach(Globe.add);
+{const[b,v]=location.hash.slice(1).split("/"),st=history.state;
+  if(st&&st.b in BOARDS&&st.s){S={b:st.b,s:[]};board(st.b,true);if(st.s.length&&st.s.every(okView))apply(st)}
+  else{S={b:b in BOARDS?b:"desk",s:[]};save(S,true);board(S.b,true);if(v&&okView(v))openView(v,null)}}
+</script>
+</body>
+</html>
