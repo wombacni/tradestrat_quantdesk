@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from . import lab, metrics, research, world
+from . import lab, metrics, radar, research, world
 from . import market as mkt
 from .backtest import run_backtest
 from .data import (
@@ -529,6 +529,10 @@ def main():
             log.error("market overview failed: %s", exc)
             if args.skip_strategies:
                 raise
+    try:  # sector radar (quantdesk/radar.py): synthetic build, else copy of the cached one
+        radar.for_site(args.out, args.source)
+    except Exception as exc:  # never stops the site
+        log.error("sector radar failed: %s", exc)
     if args.skip_strategies:
         return
     m = build(args.config, args.out, args.source, args.record_history,

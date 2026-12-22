@@ -4,7 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quantdesk import market, risk_metrics as rm
+from quantdesk import market
+from quantdesk import risk_metrics as rm
 
 NAN = np.nan
 
