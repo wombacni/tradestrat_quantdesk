@@ -1,0 +1,559 @@
+# Knowledge base: what the desk has tested, and what it learned
+
+The goal of the desk is to find strategies that beat the market and to test them so that the result can be trusted
+(`department-review-2026-12/DECISION.md`, section 9). This file serves that search. It records every hypothesis
+the desk has tested or considered, so that a new idea starts from what is already known: what was tried, on which
+data, with what result, why it failed, and what would have to be different for a retest to be worth it.
+
+- **Data file:** [`knowledge_base.yaml`](knowledge_base.yaml), one entry per hypothesis. It is the source. YAML and
+  not CSV, because an entry holds lists (data read, sources), nested fields (headline with interval, links) and
+  sentences with commas, and because it can carry comments. It is plain text, so `grep` and a diff both work.
+- **This page:** how to use it, the lessons that recur, what data has been read, the rules before a new test, the
+  method ladder, and tables by family that are written from the data file (`python scripts/knowledge_base.py render`).
+- **Kept complete by a test:** `tests/test_knowledge_base.py` fails when a research record, a result folder or a
+  research line has no entry, when an id is used twice, a required field is empty or a path does not exist.
+- **Rule (protocol amendment A12):** a result is not finished until its entry exists.
+
+Every figure comes from a file in the repository, named in the entry under `sources`. Nothing here was recomputed.
+Where two files give different figures, the corrected record of 22 Dec 2026 is used and the window is named.
+
+## 1. The state in numbers
+
+<!-- KB:counts -->
+| Kind of entry | Count | Passed the bar |
+|---|---|---|
+| Research records, corrected 22 Dec 2026 | 31 | 0 |
+| VIX overlay tests on existing strategies | 18 | 0 |
+| Pre-registered ideas, December programme | 13 | 0 |
+| Pre-registered follow-up tests | 4 | 0 |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 45 | n/a |
+| Research lines at the evidence stage (no backtest) | 3 | n/a |
+| Early strategies removed without a record | 4 | n/a |
+| Ideas from the literature, never tested | 83 | n/a |
+| **All entries** | **201** | **0** |
+<!-- /KB -->
+
+No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
+works": the bar rarely passes an edge of modest size (section 3, lesson 8), and several results are open rather than
+dead. The entries say which.
+
+Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
+
+<!-- KB:failures -->
+| Why it did not pass (main reason) | Tests, of 66 |
+|---|---|
+| a simpler rule does as well (`no_better_than_simpler`) | 21 |
+| the return is the benchmark's (`benchmark_beta`) | 15 |
+| no edge before costs (`no_gross_edge`) | 9 |
+| needed a price nobody could trade at (`untradable_fill`) | 7 |
+| costs take it (`costs`) | 6 |
+| faded after the first sample (`decay`) | 3 |
+| rests on a data or cost assumption (`data_or_cost_assumption`) | 2 |
+| the sample cannot decide (`low_power`) | 2 |
+| chosen with hindsight (`selection`) | 1 |
+<!-- /KB -->
+
+## 2. How to use it
+
+**The two-minute check for a new idea.**
+
+1. Search by word: `python scripts/knowledge_base.py find reversal etf` prints every entry whose id, title, idea,
+   family, asset class or result contains all the words. Or search the file: `grep -n -i "stop" docs/research/knowledge_base.yaml`.
+2. Find the family in section 8 and read its table: tested entries first, untested ideas below.
+3. Open the closest entries in the data file. The fields answer the questions in order:
+
+| Question | Field |
+|---|---|
+| Was this, or something close, tested? | `status`, `idea`, `family`, `asset_class`, `horizon` |
+| Why was it expected to work, and who said so? | `reason`, `idea_source` |
+| On what data and period? | `data`, `period`, and `data_read` (dataset, period, what was read) |
+| With what result? | `result` (sentence with interval), `headline` (number), `benchmark` |
+| How was it judged? | `verdict` (test result and audit advice, or tier and criteria missed) |
+| Why did it fail, in one word? | `failure_class` (section 7) |
+| Is its later period still untouched? | `locked_read` |
+| How many settings were looked at? | `trials` |
+| What would make a retest worth it? | `reopen_if` |
+| Where is the proof? | `links` (pre-registration, result, record, code), `sources` |
+
+**Kinds of entry (`status`).** `record`: a research record in `history/snapshots/`, corrected on 22 Dec 2026.
+`preregistered`: a test under the protocol with a frozen pre-registration and one locked read. `exploratory`:
+computed by the audit or a review team without pre-registration; treat it as a hypothesis, and note that the data
+it looked at is no longer unseen for that idea. `evidence`: a research line that read the literature and the data and
+ran no backtest. `idea`: considered from the literature, never tested. `removed`: an early strategy that left no
+record.
+
+**To add an entry:** copy a neighbour in the same group of the data file, fill every field from the result files,
+run `python scripts/knowledge_base.py check`, then `render`, and commit both files with the result.
+
+## 3. Lessons that recur
+
+Each lesson names the entries that support it. They are the desk's own evidence, not general truths.
+
+1. **A fill at the price that gave the signal manufactures an edge.** Orders for the close must be in by 15:50 New
+   York time, so a rule that needs the closing price trades a day later. Nine headlines fell when they did:
+   `meanrev_index_etf` 0.78 to 0.30, `meanrev_etf_fresh` 0.73 to 0.00, `meanrev_etf_book` 0.59 to -0.02,
+   `pairs_coint` 0.35 to 0.03, `qm_parabolic_short` 0.44 to -0.06 (`next-level/corrections.md`). Class
+   `untradable_fill`.
+2. **Settings chosen on the years they are judged on flatter the result, and so does the short list.**
+   `mom_rot_ndx100`: 0.50 with frozen settings, 0.42 when settings are re-chosen each year from earlier years, 0.17
+   when the whole design is redone each year; `dual_momentum_etf` -0.29 becomes -0.61
+   (`corrections.md`, "How to read the momentum records"). The S&P 500 momentum book keeps up with SPY only on its own
+   rebalance day, rank 3 of 21 (`audit_rebalance_day_luck`).
+3. **Most of what looked like skill was market exposure.** The core book's excess return is 69% SPY
+   (`x_core_hedged_residual`); the momentum books carry a market beta of 1.2 to 1.3 and a momentum beta of 0.56 and
+   0.67 (`next-level/audit/AUDIT.md`, section 3). A deflated Sharpe near 1 does not mean skill: it tests against
+   zero, and SPY itself scores 0.98. Read the alpha against the benchmark, not the Sharpe ratio alone. Class
+   `benchmark_beta`, the most frequent reason in the table above once the 18 overlay tests are set aside.
+4. **Risk reduction repeats; extra return has not.** Trend rules, inverse-volatility weights and mixing cut
+   drawdowns in sample after sample (`xa_trend`, `rb_core`, `multi_premium`, `ind_trend`); their gain over the
+   natural benchmark was 0.00 to 0.3 Sharpe with intervals that mostly include zero. All ten programme ideas with a
+   positive development Sharpe were lower in the locked period, median ratio 0.73
+   (`department-review-2026-12/teams/B_programme/REPORT.md`).
+5. **The more elaborate version has not beaten the simple one.** Three time frames against plain momentum
+   (`tech_momentum`: -0.25 in the locked years, interval below zero), a chart pattern against the plain trend rule
+   (`trend_restart`: alpha -0.2% a year), a risk layer against holding less (`risk_layer`), 18 VIX overlays against
+   the unchanged strategies (none with an interval above zero), 48 industries against one signal on the whole market
+   (`ind_trend`), a yearly choice per market against the equal mix (0.82 against 0.88, `trend_restart`). Class
+   `no_better_than_simpler`. Section 6 says what a more sophisticated method would have to show.
+6. **Long and short books fail in a retail account.** `xs_premia`, `loser_eom`, `stockbond_flow`, four pairs rules
+   (`pairs_classic`, `pairs_coint`, `pairs_distance`, `pairs_vecm`), `resid_reversal_sp500`, `qm_parabolic_short`.
+   Shorts pay borrow and their proceeds earn no interest, so the book must first earn back the T-bill rate.
+7. **Stock-level results are too good, by an unknown amount.** The store lacks delisted companies: 25% of index
+   members are missing in 2005 to 2021, and 72 of the 505 index members of January 2019 have no price file
+   (`tech_momentum`). Even so, of 15 stock-level records 3 have an alpha above zero and the median is -0.4% a year
+   (`x_alpha_by_strategy_group`).
+8. **The sample decides less than it seems.** Twelve months of paper trading detect a true Sharpe of about 2.5.
+   Seeing a true Sharpe of 0.5 with 80% power takes 31 years, 0.3 takes 87 (`next-level/ideas/IDEAS.md`, section 2).
+   A truly good strategy with a Sharpe of 0.5 reaches Tier A 16% of the time (`bench_calibration`). So a miss is weak
+   evidence against an idea and a pass alone weak evidence for it; state the power before the test, and prefer
+   questions the sample can decide.
+9. **Published effects decay.** `vix_term_regime` 0.92 before 2022 and 0.01 since; `crypto_trend` 1.57 then 0.54;
+   `muni_cef_january` 3.13% per January then 0.61%; the variance premium 116 points in 1993 to 2007 and 0.1 in 2018 to
+   2021 (`x_variance_risk_premium`); the median published stock signal earned about what chance gives after 2005
+   (`x_published_single_signals`). Class `decay`.
+10. **Calendar effects exist and are small.** `loser_eom` replicated abroad (t 2.7 and 2.5) and costs took it;
+    `tsy_eom` earns about 1% a year recently; the pre-FOMC and turn-of-month effects are too weak or too rare to prove
+    (`x_fomc_days`, `x_turn_of_month`).
+11. **Unseen data is used up by looking.** The years from 2022 were read two or three times for every old record
+    and again by the pre-registered tests that used the same stocks and funds. A locked period that others have read is a check, not a test. Section 4
+    lists what is left.
+12. **Costs decide intraday rules.** The opening range on QQQ reproduces the published gross result and loses about
+    two thirds of it to costs (`open_us_orb`); the DAX rule breaks even at 4.3 points a round trip
+    (`x_dax_opening_range_cost`); holding only overnight breaks even at 1.9 to 2.8 basis points a side
+    (`x_overnight_only`).
+
+### Drawdown rules: what the records say
+
+The owner's current focus is a momentum strategy with high returns and rules that limit the damage in downturns.
+Five attempts are on record; the next one starts from them.
+
+| Attempt | Entry | What it did to losses | What it cost |
+|---|---|---|---|
+| Trend filter on the benchmark (200-day average) and a volatility target inside momentum rotation | `mom_rot_ndx100`, `mom_rot_sp500` (first results, `docs/STRATEGIES.md` section 3f; same-close timing) | 2008 drawdown of the Nasdaq-100 book -52% unprotected, -21% with the filter, -9% with filter and target; S&P 500 book -67% to -3% | The information ratio fell in every universe: the filter sits in cash through rebounds and raises turnover |
+| Three VIX overlays on six strategies | the 18 `*__ov_o1`, `_o2`, `_o3` entries | Pool drawdown 2010 to 2021 from -31.7% to between -22.6% and -24.3% (`docs/research/vix-results.md`) | Sharpe below the unchanged strategy in 16 of 18 cases from 2022; no difference with an interval above zero |
+| Regime rule on the VIX term structure | `vix_term_regime` | Looked protective to 2021 | Sharpe 0.92 before 2022, 0.01 since; drawdown larger than SPY's after 2022 |
+| One fixed risk layer: volatility sizing, trailing stop, less exposure in turbulent markets | `risk_layer` | Smaller largest loss in five of seven books from 2019 | A tight stop cost about four points of return a year; holding a smaller share of the same book cut losses about as well. Less exposure in turbulent markets alone: +4.7 points in 2008, -10.2 in 2020 |
+| Trend rules on single stocks | `tech_momentum` | None when it mattered: -37% in 2008 against -38% for SPY | The index with a 10-month filter lost 4% in 2008; the stock-level rules added nothing to it |
+
+What they share: the rules lowered drawdowns by lowering exposure, and the price was return. The variant that
+protected was the filter on the whole market, not on single positions. A levered book makes this sharper: with the
+core book's Sharpe halved, the chance of a drawdown above 30% within three years is 6% unlevered and 34% at 1.5
+times (`x_core_leverage_drawdown`). The honest comparison for any new rule is the same book held smaller.
+
+### Intraday: what is on record, and the data limit
+
+Tested: the opening range on QQQ and on the DAX (`open_us_orb`, `open_eu_orb`, `orb_dax_futures`), the index
+reversal decided at 15:40 (`meanrev_etf_opt_1540`, `index_reversal_live`, and the execution checks
+`x_reversal_fill_timing`, `x_reversal_decision_minute`, `x_reversal_next_open_entry`), intraday momentum in the
+last half hour (`x_intraday_momentum_us`, `x_dax_last_half_hour`), and holding only overnight (`x_overnight_only`).
+The store holds 1-minute bars for SPY and QQQ from 2016 and for a DAX CFD from October 2013, and nothing else. A
+wider intraday universe is a data question before it is a strategy question, and costs are the first number to
+state (lesson 12).
+
+## 4. What data has been read, and what is still unseen
+
+A dataset that a test has looked at is not unseen for the next test of a related idea. This table is the summary;
+each entry lists its own reads under `data_read`, and `next-level/locked_reads.csv` has every locked and replication
+read with its time.
+
+| Dataset | Read by | Periods read | Still unread |
+|---|---|---|---|
+| Local store: US stocks, daily (index members as of each date, survivors only) | every stock record; `mom_div`, `loser_eom`, `tech_momentum`, `pairs_vecm`, `risk_layer` | 2000 to 11 Dec 2026. The years from 2022 were read two or three times by the records and again by these five tests | Nothing. New evidence can only come from future months or from the delisted companies that are missing |
+| Local store and `ext/etf_daily`: US-listed ETFs, daily | the ETF records; `rb_core`, `xa_trend`, `xs_premia`, `tsy_eom`, `stockbond_flow`, `index_reversal_live` (four funds), `pairs_vecm` (60 funds), `multi_premium` | Inception to 18 Dec 2026; the locked years from 2019 were read by five tests | Funds outside the lists used, but their years are the same years |
+| 1-minute bars, SPY and QQQ | `open_us_orb`, `meanrev_etf_opt_1540`, `index_reversal_live`, review teams C and F | 2016 to 11 Dec 2026 | Nothing. IWM and DIA have no minute bars |
+| 1-minute bars, DAX CFD | `open_eu_orb`, `orb_dax_futures`, `index_reversal_live` (replication and two checks), team F (to 2021) | October 2013 to 11 Dec 2026 | Real futures bars are not in the store |
+| `ext/futures_proxies`: 252 futures markets to March 2024 | `xa_trend` (19 markets 1984 to 2006; 46 markets 2008 to March 2024), `xs_premia` (36 markets 1990 to March 2024), `trend_restart` (48 markets, July 1984 to 2012), single contracts in `rb_core`, `tsy_eom`, `stockbond_flow`, `multi_premium`; team G | as listed | **20 markets before July 1984** (1972 to 1984; small, mostly farm goods); **43 markets never loaded** (2002 to March 2024; new markets, known years). `trend_restart` left 2013 to March 2024 closed for its own rule. Nothing after March 2024 in this set; `futures_ext` reaches September 2025 and no test has used it. Known error: SUGAR_WHITE 1989 to 1994 |
+| `ext/french`: industries, momentum and factor portfolios | `ind_trend` (48 industries 1946 to October 2026), `mom_div` (size by momentum, US 1927 to 2004, other regions 1990 to 2026), `loser_eom` (momentum deciles 1963 to 1979); factor regressions of the audit | as listed | Other tables. Published portfolios are gross and not tradable |
+| `ext/jkp`, `ext/osap`: published signals by country | `eq_composite` (US 2006 to 2025, 11 countries), `loser_eom` (15 countries 2000 to 2025), team G (13 themes and 176 signals, 2005 to 2021) | as listed | For a ranking of themes: 2022 to 2025. Team G's look means quality was chosen after seeing 2005 to 2021 |
+| `ext/index_daily`: 54 indices | `ind_trend` (24 country indices 1995 to 2026) | as listed | Indices before 1995 (not buyable, no dividends) |
+| `ext/intl_stocks`: 580 large stocks of five non-US indices, survivors only | `tech_momentum`, `risk_layer` | 2009 to 18 Dec 2026, read once on 22 Dec 2026 | Unread by any other family of rules, but no longer untouched |
+| `ext/crypto` | `crypto_trend` | Bitcoin 2012 to 2026, Ether 2015 to 2026, eight old coins 2014 to 2026 | Nothing |
+| Municipal closed-end funds (71 funds, living only) | `muni_cef_january` | 2000 to 11 Dec 2026 | Dead funds, which no free source has |
+| Cboe option-strategy indices, VIX futures | review team E2 (exploratory) | to 31 Dec 2021 | 2022 to 2026 for option-selling and roll rules. VIX and VIX3M closes were read to 2026 by the VIX rules |
+| `ext/fx_rates`, `ext/calendars` | review teams E and F (exploratory) | to 2021 | 2022 to 2026 for carry and calendar rules |
+| `ext/cef_universe`, `ext/cef_daily` (313 living closed-end funds); `ext/sec_fundamentals` and related sets; `futures_ext`; trend benchmark funds | nobody in a test | downloaded and described only | Everything; but the closed-end fund files hold survivors only and are unfit for a test of a rule |
+
+The short version: for US stocks and ETFs at daily frequency nothing is unseen. What is left is small or of a
+different kind: early and fresh futures markets, the years after 2021 for the ideas the review only explored to
+2021, published portfolios in other regions, and data the desk does not have yet (delisted stocks, dead funds,
+real futures bars, intraday bars beyond three instruments).
+
+## 5. Before you propose a test
+
+1. **Search here first.** Name the closest entries in the proposal and say what is different this time. An idea
+   whose family already has three failures of the same class needs a reason why the class does not apply.
+2. **State the power line.** The smallest Sharpe ratio or effect the sample can detect at 80% power; as a rule of
+   thumb the years needed are (2.8 / Sharpe) squared. If the best available sample cannot detect the size the
+   literature suggests, do not run a test of the mean: find a question the sample can decide, or drop it.
+3. **Name the simple thing it must beat, and write the falsifiers.** For a return-seeking rule: its index (SPY, or
+   QQQ for Nasdaq-100 momentum) and a blend of that index and T-bills at the same exposure. For a momentum variant:
+   plain 12-month momentum with the same number of names. For a trend variant: the plain trend rule. For an overlay
+   or a risk rule: the unchanged strategy, and the same strategy held smaller. For a mix: 60/40 and `rb_core`.
+   Report "beat the index in return" and "alpha" separately; they are different things.
+4. **Say what data is unseen.** Which dataset and period nobody has read (section 4), and which replication set.
+   If nothing is unseen, write "not blind" and accept the cap on the tier.
+5. **Give the economic reason and the published evidence that is older than the test.** Who pays, and why they
+   keep paying.
+6. **Count every trial.** Every configuration whose performance is looked at gets a row in the register,
+   hyper-parameters and abandoned versions included.
+7. **Tradable timing only.** Lag 1, or a price really seen before 15:40 New York time. Costs at base and double.
+8. **Wait for the owner's approval of the pre-registration.** No backtest of a new idea before it.
+9. **Afterwards, write the entry.** Whatever the result.
+
+## 6. Method ladder: what "more sophisticated" can mean here
+
+The owner noted on 22 Dec 2026 that the technical tests so far used simple signals (moving averages, RSI and the
+like) and that future research should also reach for more sophisticated approaches. This section makes that usable.
+It is guidance for future pre-registrations, not a plan to run anything, and it promises nothing: on the desk's
+records so far, added complexity has not paid (lesson 5). The ladder says what each step costs and what would show
+that it does pay.
+
+**The test that applies to every rung.** A more complex method counts as better only if, in a pre-registered
+comparison, it beats its simple baseline on the locked period and on a replication set, by a margin stated in
+advance, with a paired-bootstrap interval of the difference above zero, at double cost, and with every
+hyper-parameter setting counted as a trial. "Higher Sharpe in development" shows nothing.
+
+| Rung | What it means here | Overfitting risk and data need | What the protocol must add to keep it honest | The desk's own evidence so far |
+|---|---|---|---|---|
+| 1. Better-specified simple rules | The same signals with volatility scaling, regime conditioning, risk budgeting, staggered tranches, averaged grids | Low: one to three parameters each. Needs no new data | The unchanged rule and "the same book held smaller" as baselines; the grid average as headline, never the best cell | `risk_layer`, the 18 VIX overlays, the trend filter in momentum rotation: lower drawdowns, no gain in return per unit of risk. `mom_div` (30 to 100 names, four tranches): calmer than five names, no more return. `rb_core`: alpha t 1.83 against 60/40 |
+| 2. Cross-sectional and multi-signal models | Ranking on several signals at once; composites; several time frames | Medium. Breadth helps only through independent bets: 48 industries are about three bets, 40 ETFs about ten (`IDEAS.md`, section 2). Stock panels need the dead companies | Each signal's own result reported; the equal-weight composite and the single best-known signal as baselines; signals fixed before the run | `eq_composite` (ten signal families): active Sharpe -0.20 in development. `tech_momentum` (three time frames): below plain momentum. `xs_premia` (value, momentum and yield on 40 ETFs): -0.71. `multi_premium` (six sleeves): the best result of the programme, 0.78 locked, alpha t 1.75 against 60/40 |
+| 3. Statistical learning with strong regularisation | Ridge, lasso, elastic net, shallow trees with constraints on a fixed feature set | High: the hyper-parameters and the feature set are trials too. Needs a long, wide, survivor-free panel; gains in the literature come from small, costly stocks | Nested walk-forward (tuning inside each training window only); purged and embargoed cross-validation; a trial count that includes every hyper-parameter and feature set tried; a complexity penalty or a cap on the degrees of freedom fixed in advance; the linear equal-weight composite as the baseline to beat | None tested. Considered and rejected for lack of data: `idea_w4_13` |
+| 4. State-space and regime models | Kalman hedge ratios, hidden Markov regimes, change-point rules | High, and hard to see: few regimes mean few independent observations (`vix_spike_spy` has about 15 episodes; eight recessions for macro filters, `idea_w2_08`) | Filtered states only, never smoothed ones; first-release data for macro inputs; the number of regime switches reported as the effective sample; the static rule as baseline; a placebo on made-up data | `vix_term_regime`: 0.92 before 2022, 0.01 since. `risk_layer` R3 (less exposure in turbulent markets): +4.7 points in 2008, -10.2 in 2020. `pairs_vecm`: unrelated made-up prices pass the cointegration test as often as real pairs. Kalman hedge ratios were planned on 13 Dec and never tested |
+| 5. Portfolio-level optimisation | Mean-variance, risk parity, hierarchical weights across strategies | Medium to high: weights fitted in sample concentrate on whatever looked best. Needs parts with an edge | Weights from a rule fixed in advance (already in the protocol, section 6); equal weight by family as baseline; the chosen book checked once on a period not used for choosing | `portfolio_multi`: 97% of the weight in pairs. Team D's 32 books: rank correlation of 0.13 between periods, the chosen book 1.64 then 0.49 (`x_rebuilt_books`). `audit_combinations`: no mix demonstrably better than SPY, the core book or its best part |
+| 6. Alternative data | Text and filings, flows, options-implied measures, order-book data | Highest: short histories, many candidate features, and the vendor's own selection. Costs money, which the owner has ruled out for now | Point-in-time stamps for every value; the history must pass the power line before any fit; each dataset counted as a family of trials; the price-only rule as baseline | None tested. Considered and rejected: filing-text changes and 13F copying (`idea_w4_11`, faded after 2015), free options-implied signals (`idea_w2_15`, the strong results used private data), short interest (`idea_w4_09`, five years of free data), ETF flows (`idea_w2_13`, no free data) |
+
+How to read it for the momentum focus: rung 1 is where the open, approved-in-principle work sits (a drawdown rule
+on the momentum book, a book with stated exposure). Rungs 2 and 3 on single stocks wait for a panel that includes
+dead companies, because without it a model learns the survivors. Rung 4 needs the most care for the fewest
+observations. None of this says that complexity cannot find an edge; it says what a result would have to look like
+before the desk believes it.
+
+## 7. Failure classes
+
+One main class per entry; most tests also suffer from low power. The first six are those of the review's team B
+(`department-review-2026-12/teams/B_programme/REPORT.md`, classes i to vi). Four were added, because team B
+classified the December programme, where timing and selection were fixed by the protocol, and the older records
+failed for reasons the protocol had already removed.
+
+| Class | Meaning | Typical sign |
+|---|---|---|
+| `no_gross_edge` | No edge before costs | Negative or zero before any cost |
+| `costs` | A gross effect that costs, borrow or lost interest take | Positive gross, negative at base or double cost |
+| `benchmark_beta` | The return is that of the market or another known premium | High Sharpe, alpha t below 2, R-squared near 1 |
+| `no_better_than_simpler` | Added: an overlay, filter or elaboration that does not beat the unchanged or plain rule | Difference to the base with an interval that includes zero |
+| `decay` | Worked in the first sample, faded later | Locked period below half the development figure |
+| `low_power` | The sample cannot decide an effect of the expected size | Wide interval, few events, one or two years carry the result |
+| `data_or_cost_assumption` | The result rests on an assumption about data or costs that was not verified | CFD quotes for futures, one thin contract, an assumed spread |
+| `untradable_fill` | Added: the published figure needed a fill at the price that gave the signal | Large drop from lag 0 to lag 1 |
+| `selection` | Added: parts, settings or the trading day were chosen with hindsight | Result moves with the choice; fails when the choice is redone from earlier years |
+| `tail_risk` | Added: the loss in the tail rules it out whatever the mean | Drawdown or crash-day loss beyond what the account can carry |
+| `not_testable` | Data or market access is missing | No history with dead names, no instrument a German retail account can hold |
+| `not_tested` | An idea that was never run | Literature verdict only |
+| `none` | Not a failure: a measurement, or a question still open | |
+
+## 8. Entries by family
+
+Counts:
+
+<!-- KB:family_counts -->
+| Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
+|---|---|---|---|---|---|---|---|
+| Momentum (stocks and funds ranked on past return) | 3 | 2 | 3 |  | 6 | 1 | 15 |
+| Trend (long or cash on an asset's own trend) | 1 | 4 | 1 | 1 | 1 |  | 8 |
+| Index reversal (buying index funds after weak days) | 5 | 1 | 7 |  | 7 |  | 20 |
+| Stock reversal | 1 |  |  |  | 1 |  | 2 |
+| Pairs and relative value | 2 | 1 |  |  |  | 2 | 5 |
+| Swing, breakout and pullback setups | 6 |  |  |  |  | 1 | 7 |
+| Sector-relative stock rules | 5 |  |  |  |  |  | 5 |
+| Opening range breakout (intraday) | 3 |  | 1 |  |  |  | 4 |
+| Sessions: overnight, last half hour, intraday momentum |  |  | 3 |  | 5 |  | 8 |
+| Calendar and flow effects |  | 3 | 5 |  | 13 |  | 21 |
+| VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
+| Volatility premium (option selling, VIX roll) |  |  | 5 |  | 8 |  | 13 |
+| Risk rules: stops, volatility sizing, leverage |  | 1 | 1 |  | 3 |  | 5 |
+| Diversified premia books |  | 2 |  |  |  |  | 2 |
+| Combining strategies | 2 |  | 6 |  |  |  | 8 |
+| Long and short premia across assets |  | 1 | 1 |  | 1 |  | 3 |
+| Carry |  |  | 2 |  | 3 |  | 5 |
+| Stock selection on fundamentals and published signals |  | 1 | 3 | 1 | 20 |  | 25 |
+| Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
+| Credit, income and other premia |  |  |  |  | 13 |  | 13 |
+| Machine learning |  |  |  |  | 1 |  | 1 |
+| Method: the bar, power, evidence strength |  |  | 7 |  |  |  | 7 |
+<!-- /KB -->
+
+Headline figures are Sharpe ratios above T-bills, net of costs, at tradable timing, unless the cell says otherwise;
+for records the window is the one of the corrected record, for pre-registered tests the locked period. Full
+sentences, intervals and sources are in the data file.
+
+<!-- KB:families -->
+### Momentum (stocks and funds ranked on past return)
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `mom_rot_ndx100` | Momentum rotation, Nasdaq-100 members | research record | 0.42 [-0.08, 0.93] information ratio against QQQ | no edge; audit advice: improve | the return is the benchmark's |
+| `mom_rot_sectors` | Sector and industry ETF rotation | research record | -0.04 [-0.41, 0.35] information ratio against SPY | trails benchmark; audit advice: hold | the return is the benchmark's |
+| `mom_rot_sp500` | Momentum rotation, S&P 500 members | research record | 0.25 [-0.16, 0.68] information ratio against SPY | no edge; audit advice: improve | the return is the benchmark's |
+| `mom_div` | Diversified large-cap momentum, 30 to 100 names | pre-registered test | 0.37 [-0.33, 1.08] excess Sharpe (locked) | Tier C; criteria missed: 3, and 6 only in part (US yes, non-US no); falsifiers 1 and 2 met (mechanical tier w… | the return is the benchmark's |
+| `tech_momentum` | Technical momentum on three time frames, large US stocks | pre-registered test | 0.29 [-0.32, 0.88] excess Sharpe (locked) | Tier C, falsified (two of its own falsifiers met) | a simpler rule does as well |
+| `audit_rebalance_day_luck` | Rebalance-day luck in the momentum rotation books (audit, team 1A) | exploratory | Total-return Sharpe 0.62 on the month-end day against a median of 0.49 over 21 possible days (rank 3 of 21) in 2005-21; in 2022-26 the same day was n… | The S&P 500 book keeps up with SPY only on its own rebalance day | chosen with hindsight |
+| `x_momentum_rebalance_timing` | Momentum rotation: rebalance day around month end (review team C) | exploratory | Information ratios by offset: Nasdaq-100 0.61, 0.69, 0.48, 0.56, 0.64; S&P 500 0.44, 0.45, 0.36, 0.18, 0.17, in sample; no return difference signific… | tradable as tested; edge over the index unproven | not a failure (measurement or open) |
+| `x_momentum_vs_qqq_factor` | Is Nasdaq-100 momentum more than QQQ plus the momentum factor (review team A, D) | exploratory | A: mom_rot_ndx100 alpha against QQQ plus momentum 4.2% a year, t 0.86 (from 2022: 5.4%, t 0.47); against the academic six factors 10.8%, t 2.1. Core… | not demonstrably more than QQQ plus momentum | the return is the benchmark's |
+| `first_momentum_books` | First momentum books (sector rotation and multi-asset trend, daily Yahoo build) | removed early, no record | No result was recorded. Both were removed the same day in release 0.7.0 when pullback and opening strategies replaced them; the reason is written now… | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
+
+Considered and never tested: Short-term momentum (high-turnover winners) and reversal-timed entry (`idea_b17`: reserve); 52-week high (`idea_b10`: reject); Sector-neutral vs industry momentum; factor momentum (`idea_b13`: reject); Frog in the pan / trend clarity (`idea_b15`: reject); All-time-high entry, wide trailing stop, single stocks (`idea_x3c`: reject); Long winners among coins (`idea_t23`: reject).
+
+### Trend (long or cash on an asset's own trend)
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `dual_momentum_etf` | Dual momentum, global equity ETFs with a bond switch | research record | -0.29 [-0.95, 0.13] information ratio against SPY | trails benchmark; audit advice: improve | the return is the benchmark's |
+| `crypto_trend` | Bitcoin and Ether trend, long or cash | pre-registered test | 0.54 [-0.52, 1.45] excess Sharpe (locked) | Tier C; criteria missed: 5 (locked period: 0.54, needed 0.79); neither falsifier met | faded after the first sample |
+| `ind_trend` | Trend on 48 US industries, long or cash | pre-registered test | 0.55 [-0.11, 1.17] excess Sharpe (locked) | Tier C; criteria missed: none failed outright (8 not shown; 3 met only by the diversifier route); falsifier 2… | the return is the benchmark's |
+| `xa_trend` | Trend ensemble on 31 asset-class ETFs, long or cash | pre-registered test | 0.46 [-0.18, 1.14] excess Sharpe (locked) | Tier C; criteria missed: 3, 4; falsifier 2 met (no gain to a SPY and T-bill mix in development); criteria alo… | the return is the benchmark's |
+| `trend_restart` | Buying an uptrend again after a correction, at the close above the last swing high | pre-registered test | 0.85 [0.46, 1.26] excess Sharpe (development) | Tier C, stopped after development (all three falsifiers met) | a simpler rule does as well |
+| `line_futures_trend_carry` | Research line: futures trend and carry | evidence stage, no backtest | Published trend Sharpe: 0.90 in 1990-2008, 0.13 in 2009-2022 (43 markets); SG Trend index 0.21 in 2010-2019. With 40 years of futures data the smalle… | Group verdict (recommendation, not yet confirmed by the owner): trend is an allocation choice, not a question… | the sample cannot decide |
+| `x_futures_trend_check` | Trend on futures (desk record quoted by the scan) (review team G) | exploratory | Sharpe 0.41 (95% -0.18 to 0.99), long or cash. D, for the ETF trend book: falls 0.05 times as much as SPY on the worst 5% of SPY days. | worth a pre-registration (futures trend plus carry, long and short) | not a failure (measurement or open) |
+
+Considered and never tested: Hold managed-futures ETFs (DBMF, KMLM, CTA) as a sleeve (`idea_t02`: reserve).
+
+### Index reversal (buying index funds after weak days)
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `meanrev_etf_book` | Index ETF reversal, 20 funds in one account | research record | -0.02 [-0.42, 0.40] Sharpe above T-bills | loses; audit advice: retire | needed a price nobody could trade at |
+| `meanrev_etf_fresh` | Index ETF reversal, unchanged rule on new ETFs | research record | -0.00 [-0.38, 0.40] Sharpe above T-bills | loses; audit advice: retire | needed a price nobody could trade at |
+| `meanrev_etf_opt` | Index ETF reversal, settings re-chosen every year | research record | 0.79 [0.27, 1.33] Sharpe above T-bills | not proven; audit advice: retire | needed a price nobody could trade at |
+| `meanrev_etf_opt_1540` | Index ETF reversal, decided at 15:40 (SPY and QQQ) | research record | 0.80 [0.25, 1.38] Sharpe above T-bills | not proven; audit advice: improve | the return is the benchmark's |
+| `meanrev_index_etf` | Index ETFs, buy after a weak close | research record | 0.30 [-0.05, 0.73] Sharpe above T-bills | no edge; audit advice: retire | needed a price nobody could trade at |
+| `index_reversal_live` | Buying SPY and QQQ after a weak day, price seen before 15:40 | pre-registered test | 0.59 [0.14, 1.09] excess Sharpe (locked) | Tier C; criteria missed: 3, 4, 6, 7; no falsifier met (falsifier 2 avoided by 0.02) | the return is the benchmark's |
+| `audit_reversal_event_study` | Event study: index ETFs after a weak close (audit, team 1A) | exploratory | After a weak close the four ETFs gain 18 bp more than on other days (t 4.1, 1,749 distinct days). Waiting for the next close loses it. With the 15:40… | Real but almost untradable a day late; the 15:40 form is the audit's first idea to improve | the sample cannot decide |
+| `x_reversal_fill_timing` | Index reversal: same close, 15:40 decision and lag 1 (review team C) | exploratory | Excess Sharpe: same close (impossible) 1.01 [0.52, 1.52], 38 bp a trade; 15:40 decision with close fill 0.78 [0.36, 1.22], 32 bp; lag 1 0.54 [0.02, 1… | tradable with changes; mostly market exposure, alpha unproven | not a failure (measurement or open) |
+| `x_reversal_decision_minute` | Index reversal: decision minute (15:38 against 15:40) (review team C) | exploratory | Development Sharpe: 0.60 at 22 minutes before the close (15:38, the live job), 0.80 at 20 minutes, 1.41 at 12. Decisions in the last 14 minutes all s… | the live job is not quite the tested rule; do not pick the best point | the sample cannot decide |
+| `x_reversal_next_open_entry` | Index reversal: read the official bar and enter at the next open (review team C) | exploratory | SPY+QQQ 2016-2021 Sharpe 0.79 [0.00, 1.71] against 0.38 for lag 1 at the close on the same days; four ETFs from 2000: 0.67; filled at 09:35: 0.83; al… | pre-register one next-open form and shadow it | not a failure (measurement or open) |
+| `x_reversal_exit_variants` | Index reversal: overnight or session, and selling at the next open (review team C, F) | exploratory | C: on held days 6.6 bp overnight (all days 5.4) and 15.8 bp in the session (all days 2.9; standard error 5.3); buy the close and sell the next open:… | keep the close-to-close exit; do not move to a next-open exit | no edge before costs |
+| `x_reversal_history_decay` | Index reversal: has it decayed, and where do gains come from (review team C) | exploratory | Four ETFs at lag 1: Sharpe 0.65 (2000-07), 0.25 (2008-21), 0.64 (2022-26); trend per trade flat (t 0.55). 36 of 569 trades with VIX above 30 average… | no visible decay, but weak evidence of alpha | the sample cannot decide |
+| `x_reversal_alpha_ex_2020_2022` | Index reversal alpha with and without 2020 and 2022 (review team A) | exploratory | Sharpe 0.78 [0.39, 1.18], alpha 2.0% a year (t 1.6). It earned 96% of its alpha in 2020 and 2022; without them alpha is 0.06% a year (t 0.07) and the… | alpha unproven | the return is the benchmark's |
+
+Considered and never tested: Negative index serial dependence (indexing, derivative and leveraged-ETF hedgin… (`idea_a1`: reject); IBS thresholds, RSI(2), trend filter and exit rules (`idea_a4`: reserve); Fade country ETF moves that only copy the US day (`idea_t24`: reserve); Condition the reversal on volatility or liquidity (VIX) (`idea_a3`: reject); Replication on international index ETFs and foreign indexes (`idea_a5`: reject); ETF cross-section reversal and multi-day drawdown dip buying (`idea_a7`: reject); Cross-market lead-lag (US leads other countries) (`idea_x4_21`: reject).
+
+### Stock reversal
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `resid_reversal_sp500` | Weekly reversal of single-stock moves, S&P 500 | research record | -0.49 [-1.29, 0.15] Sharpe above T-bills | loses; audit advice: retire | costs take it |
+
+Considered and never tested: Short-term composite, factor momentum, industry-relative reversal (`idea_w4_10`: reject).
+
+### Pairs and relative value
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `pairs_coint` | Pairs trading, pairs picked by a statistics test | research record | 0.03 [-0.32, 0.39] Sharpe above T-bills | no edge; audit advice: hold | needed a price nobody could trade at |
+| `pairs_distance` | Pairs trading, pairs picked by closest price paths | research record | -0.89 [-1.36, -0.53] Sharpe above T-bills | loses; audit advice: retire | costs take it |
+| `pairs_vecm` | Cointegrated stock pairs with error correction, repaired version of a 2025 master's thesis | pre-registered test | -0.66 excess Sharpe (locked) | Tier C, did not pass | no edge before costs |
+| `pairs_classic` | Classic pairs on hand-picked pairs (rolling hedge ratio) | removed early, no record | Sharpe -0.04 with 5 round trips in 20 years: the combined entry gate almost never opens. First published figure; no corrected record exists because p… | Replaced by pairs with discovery on 13 Dec 2026; kept in the config for comparison | chosen with hindsight |
+| `etf_basket_arbitrage` | ETF against its fitted constituent basket (XLK, XLE) | removed early, no record | No result was recorded. Removed the same day in release 0.7.0; the reason is written nowhere. | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
+
+### Swing, breakout and pullback setups
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `pullback_stocks_st` | Buy leading S&P 500 stocks on a dip, rest in SPY | research record | -0.16 [-0.52, 0.20] information ratio against SPY | trails benchmark; audit advice: retire | the return is the benchmark's |
+| `qm_breakout` | Buy strong stocks breaking out of a pause | research record | -0.33 [-0.80, 0.08] Sharpe above T-bills | loses; audit advice: retire | no edge before costs |
+| `qm_episodic_pivot` | Buy after a big price jump on heavy trading | research record | -0.21 [-0.70, 0.26] Sharpe above T-bills | loses; audit advice: retire | needed a price nobody could trade at |
+| `qm_parabolic_short` | Short a stock after a very steep rise | research record | -0.06 [-0.50, 0.33] Sharpe above T-bills | loses; audit advice: retire | needed a price nobody could trade at |
+| `swing_ndx100` | Swing trades in strong Nasdaq-100 stocks after a jump | research record | -1.04 [-1.49, -0.64] information ratio against QQQ | trails benchmark; audit advice: retire | no edge before costs |
+| `swing_sp500` | Swing trades in strong S&P 500 stocks after a jump | research record | -0.57 [-1.07, -0.18] information ratio against SPY | trails benchmark; audit advice: retire | no edge before costs |
+| `first_pullback_and_opening_momentum` | Long-term index pullback and opening intraday momentum (removed after an hour) | removed early, no record | No result was recorded. pullback_indices_lt, open_us_momentum, open_eu_momentum and the intraday_momentum mode were removed in release 0.7.1, about 5… | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
+
+### Sector-relative stock rules
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `sector_rel_high_leaders` | Stocks near their 52-week high within their sector | research record | 0.75 [0.21, 1.42] Sharpe above T-bills | trails benchmark; audit advice: retire | the return is the benchmark's |
+| `sector_rel_resid_mom` | Stocks that beat their own sector over the past year | research record | 0.82 [0.36, 1.41] Sharpe above T-bills | trails benchmark; audit advice: retire | the return is the benchmark's |
+| `sector_rel_reversal_conditioned` | Buy laggards, sell leaders, in selected stocks only | research record | 0.04 [-0.38, 0.40] Sharpe above T-bills | trails benchmark; audit advice: retire | no edge before costs |
+| `sector_rel_reversal_event` | Buy stocks that fall far behind their sector, hedged | research record | -0.31 [-0.85, 0.21] Sharpe above T-bills | loses; audit advice: retire | no edge before costs |
+| `sector_rel_reversal_monthly` | Monthly: buy sector laggards, sell sector leaders | research record | -0.27 [-0.81, 0.26] Sharpe above T-bills | loses; audit advice: retire | no edge before costs |
+
+### Opening range breakout (intraday)
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `open_eu_orb` | Opening range breakout, DAX | research record | 0.51 [-0.10, 1.14] Sharpe above T-bills | no edge; audit advice: hold | costs take it |
+| `open_us_orb` | Opening range breakout, Nasdaq 100 fund (QQQ) | research record | -0.28 [-1.10, 0.56] Sharpe above T-bills | loses; audit advice: retire | costs take it |
+| `orb_dax_futures` | Opening range breakout, DAX at futures costs | research record | 0.49 [-0.10, 1.09] Sharpe above T-bills | no edge; audit advice: hold | rests on a data or cost assumption |
+| `x_dax_opening_range_cost` | DAX opening range: cost break-even (review team C) | exploratory | Gross 4.0 bp a trade (about 5.5 points), cost takes 29%, break-even 4.3 points a round trip; round trip about 1.2 points (FDAX), 1.3 (FDXM), 1.8 (FDX… | not tradable on present evidence | costs take it |
+
+### Sessions: overnight, last half hour, intraday momentum
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `x_overnight_only` | Holding only overnight (review team F) | exploratory | 2010-2021, gross a year overnight/intraday: SPY 10.0%/5.4%, QQQ 14.2%/6.6%, IWM 14.6%/-0.3%. Net Sharpe at 2 bp a side: SPY -0.06, QQQ 0.30, IWM 0.30… | no research line | costs take it |
+| `x_intraday_momentum_us` | Intraday momentum on SPY and QQQ (last half hour) (review team F) | exploratory | First half hour signal: SPY -0.6 bp a trade gross, QQQ +0.7 bp; net Sharpe -1.21 and -0.56. Rest-of-day signal: 1.0 and 1.7 bp gross (t 1.2 and 1.6). | nothing | no edge before costs |
+| `x_dax_last_half_hour` | DAX last-half-hour momentum (review team F) | exploratory | Rest-of-day signal: 2.6 bp gross (t 4.8). Net Sharpe filled one minute later: 0.83 [0.10, 1.55] at 1.5 points, 0.51 without 2020, -0.07 at 3 points;… | at most one pre-registered test, only if the owner will trade futures | costs take it |
+
+Considered and never tested: Overnight versus intraday part of the reversal (overnight drift) (`idea_a2`: reject); Trade the last 30 minutes in the direction of the day (`idea_t15`: reject); End-of-day momentum from hedging and leveraged-ETF rebalancing flows (`idea_w2_11`: reject); Buy at the close, sell at the open (index ETFs, or a stock long-short) (`idea_t16`: reject); Day-end reversal, closing-order imbalance, last half hour (`idea_a6`: reject).
+
+### Calendar and flow effects
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `loser_eom` | Short momentum losers against SPY before month-end | pre-registered test | -0.11 [-0.82, 0.65] excess Sharpe (locked) | Tier C; criteria missed: 2, 3, 4, 5, 6, 7, 8; falsifier 2 met (negative at double cost) | costs take it |
+| `stockbond_flow` | Trading ahead of 60/40 rebalancing flows | pre-registered test | -0.05 [-1.13, 0.95] excess Sharpe (locked) | Tier C; criteria missed: 2, 3, 4, 5, 7; falsifiers 2 and 3 met, and the locked-period ruling | costs take it |
+| `tsy_eom` | Long Treasuries over the last sessions of the month | pre-registered test | 0.44 [-0.15, 1.04] excess Sharpe (locked) | Tier C; criteria missed: 6; falsifier 1 met, falsifiers 2 and 3 not met (tier program alone gives B) | rests on a data or cost assumption |
+| `x_turn_of_month` | Turn of the month (review team F) | exploratory | SPY 2010-2021: 8.0 bp a day against 5.5 on other days, t of difference 0.5, net Sharpe 0.47; buy and hold 0.88. | closed; no research line | no edge before costs |
+| `x_fomc_days` | FOMC day and the night before it (review team F) | exploratory | SPY 2010-2021: FOMC day 15.9 bp against 5.6 other days (t 1.0, net Sharpe 0.32); with press conference 31.1 against 5.5 (t 2.0, net Sharpe 0.58). FOM… | closed; too rare to prove | the sample cannot decide |
+| `x_macro_release_days` | Jobs report and CPI days (review team F) | exploratory | SPY 2010-2021: jobs day 12.0 bp against 5.6 other days (t 0.7, net Sharpe 0.27); CPI day -1.8 against 6.3 (t -1.0, net Sharpe -0.21). | nothing | no edge before costs |
+| `x_weekday_effects` | Day-of-week effects (review team F) | exploratory | No weekday stands out. | nothing; closed | no edge before costs |
+| `x_option_expiry_week` | Option-expiry week (review team F) | exploratory | SPY 2010-2021: 3.1 bp a day against 6.8 on other days, t of difference -0.9, net Sharpe 0.18; buy and hold 0.88. | nothing; closed | no edge before costs |
+
+Considered and never tested: Long equity index ETF around month-end (and the settlement-clock variant) (`idea_t07`: reject); Cross-sectional same-calendar-month seasonality across asset classes and countr… (`idea_t20`: reserve); Short duration before note/bond auctions, long after (`idea_t10`: reject); Rank S&P 500 stocks by their return in the same calendar month in past years (`idea_t19`: reject); (extra) End-of-month return predicts next month's S&P 500 (flow reversal) (`idea_a18`: reserve); Equities November-April, bills May-October (`idea_t17`: reject); Long SPY from the close before a scheduled FOMC day to the announcement (`idea_t11`: reject); Hold equity (and/or duration) on scheduled macro news days (`idea_t12`: reject); January, day-of-week, dividend month (`idea_t21`: reject); Long large caps in the week of the monthly option expiry (incl. triple witching… (`idea_t14`: reject); Hold the market on the day before exchange holidays (`idea_t18`: reject); Hold equities in even weeks of the FOMC cycle (`idea_t13`: reject); Market-wide dividend-payment price pressure (something extra) (`idea_w4_14`: reject).
+
+### VIX timing rules and overlays
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `vix_spike_spy` | Buy the S&P 500 after a VIX spike | research record | 0.06 [-0.22, 0.53] Sharpe above T-bills | trails benchmark; audit advice: retire | the sample cannot decide |
+| `vix_term_regime` | S&P 500 or cash, by the VIX term structure | research record | 0.93 [0.45, 1.38] Sharpe above T-bills | not proven; audit advice: retire | faded after the first sample |
+| `vix_vrp_spy` | S&P 500 or cash, by the volatility premium | research record | 0.39 [0.02, 0.90] Sharpe above T-bills | trails benchmark; audit advice: retire | the return is the benchmark's |
+| `dual_momentum_etf__ov_o1` | VIX term structure (VIX over VIX3M) overlay on dual_momentum_etf | research record | -0.06 [-0.36, 0.20] difference in Sharpe against the unchanged strategy | trails benchmark; audit advice: retire | a simpler rule does as well |
+| `dual_momentum_etf__ov_o2` | VIX percentile overlay on dual_momentum_etf | research record | -0.01 [-0.19, 0.16] difference in Sharpe against the unchanged strategy | trails benchmark; audit advice: retire | a simpler rule does as well |
+| `dual_momentum_etf__ov_o3` | volatility targeting overlay on dual_momentum_etf | research record | 0.02 [-0.19, 0.20] difference in Sharpe against the unchanged strategy | no edge; audit advice: retire | a simpler rule does as well |
+| `meanrev_etf_opt__ov_o1` | VIX term structure (VIX over VIX3M) overlay on meanrev_etf_opt | research record | -0.22 [-0.62, 0.14] difference in Sharpe against the unchanged strategy | trails benchmark; audit advice: retire | a simpler rule does as well |
+| `meanrev_etf_opt__ov_o2` | VIX percentile overlay on meanrev_etf_opt | research record | -0.03 [-0.20, 0.16] difference in Sharpe against the unchanged strategy | trails benchmark; audit advice: retire | a simpler rule does as well |
+| `meanrev_etf_opt__ov_o3` | volatility targeting overlay on meanrev_etf_opt | research record | -0.04 [-0.13, 0.08] difference in Sharpe against the unchanged strategy | trails benchmark; audit advice: retire | a simpler rule does as well |
+| `mom_rot_ndx100__ov_o1` | VIX term structure (VIX over VIX3M) overlay on mom_rot_ndx100 | research record | -0.09 [-0.30, 0.13] difference in Sharpe against the unchanged strategy | trails benchmark; audit advice: retire | a simpler rule does as well |
+| `mom_rot_ndx100__ov_o2` | VIX percentile overlay on mom_rot_ndx100 | research record | 0.02 [-0.14, 0.18] difference in Sharpe against the unchanged strategy | no edge; audit advice: retire | a simpler rule does as well |
+| `mom_rot_ndx100__ov_o3` | volatility targeting overlay on mom_rot_ndx100 | research record | 0.01 [-0.14, 0.16] difference in Sharpe against the unchanged strategy | no edge; audit advice: retire | a simpler rule does as well |
+| `mom_rot_sectors__ov_o1` | VIX term structure (VIX over VIX3M) overlay on mom_rot_sectors | research record | -0.07 [-0.33, 0.19] difference in Sharpe against the unchanged strategy | trails benchmark; audit advice: retire | a simpler rule does as well |
+| `mom_rot_sectors__ov_o2` | VIX percentile overlay on mom_rot_sectors | research record | -0.03 [-0.17, 0.10] difference in Sharpe against the unchanged strategy | trails benchmark; audit advice: retire | a simpler rule does as well |
+| `mom_rot_sectors__ov_o3` | volatility targeting overlay on mom_rot_sectors | research record | -0.03 [-0.16, 0.07] difference in Sharpe against the unchanged strategy | trails benchmark; audit advice: retire | a simpler rule does as well |
+| `mom_rot_sp500__ov_o1` | VIX term structure (VIX over VIX3M) overlay on mom_rot_sp500 | research record | -0.13 [-0.42, 0.12] difference in Sharpe against the unchanged strategy | trails benchmark; audit advice: retire | a simpler rule does as well |
+| `mom_rot_sp500__ov_o2` | VIX percentile overlay on mom_rot_sp500 | research record | -0.06 [-0.20, 0.07] difference in Sharpe against the unchanged strategy | trails benchmark; audit advice: retire | a simpler rule does as well |
+| `mom_rot_sp500__ov_o3` | volatility targeting overlay on mom_rot_sp500 | research record | -0.05 [-0.14, 0.05] difference in Sharpe against the unchanged strategy | trails benchmark; audit advice: retire | a simpler rule does as well |
+| `portfolio_core__ov_o1` | VIX term structure (VIX over VIX3M) overlay on portfolio_core | research record | -0.19 [-0.51, 0.11] difference in Sharpe against the unchanged strategy | trails benchmark; audit advice: retire | a simpler rule does as well |
+| `portfolio_core__ov_o2` | VIX percentile overlay on portfolio_core | research record | -0.03 [-0.18, 0.13] difference in Sharpe against the unchanged strategy | trails benchmark; audit advice: retire | a simpler rule does as well |
+| `portfolio_core__ov_o3` | volatility targeting overlay on portfolio_core | research record | -0.01 [-0.07, 0.05] difference in Sharpe against the unchanged strategy | trails benchmark; audit advice: retire | a simpler rule does as well |
+
+### Volatility premium (option selling, VIX roll)
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `x_buy_write_funds` | Option selling: buy-write funds and put-write and buy-write indices (review team E, E2) | exploratory | E (funds): excess Sharpe PBP 0.32 (-0.10 to 0.83) against SPY 0.58, alpha -2.8% a year (t -1.7); XYLD 0.62 (0.02 to 1.41) against SPY 0.94, alpha -3.… | not worth it as a source of alpha; no pre-registered test proposed | the return is the benchmark's |
+| `x_iron_condor_index` | Defined-risk option selling: iron condor index (review team E2) | exploratory | 2007-12-28 to 2021: gross Sharpe -0.08 (-0.55 to 0.42), after haircut -0.21, max loss -20% (equal-beta blend -8%), beta 0.15, alpha -2.2% a year (t -… | not worth it; no pre-registered test proposed | no edge before costs |
+| `x_protective_put_index` | Buying protective puts (PPUT index) (review team E2) | exploratory | Gross Sharpe 0.65 (0.19 to 1.09), after haircut 0.63, against SPY 0.58; beta 0.65; alpha +1.6% a year (t 0.7); alpha 2018-21 +5.0% (t 1.0); alpha 201… | no hidden winner | the return is the benchmark's |
+| `x_variance_risk_premium` | Implied minus realised variance over time (review team E) | exploratory | VIX squared minus next-21-day realised variance: 116 variance points in 1993-2007 (t 6.9), 83 in 2013-2017 (t 4.1), 0.1 in 2018-2021 (t 0.0); the med… | supports not pursuing option selling for alpha | faded after the first sample |
+| `x_vix_roll_futures` | VIX futures roll (short volatility) (review team E, E2) | exploratory | E (VIXY, conditional): net Sharpe 0.74 (0.22 to 1.29), gross 0.80, double cost 0.67, alpha +0.25% a year (t 0.4), 2018-2021 0.38, max loss -4.2%, wor… | not worth it, more firmly on real contracts; no pre-registered test proposed | the return is the benchmark's |
+
+Considered and never tested: Short-volatility carry with VIX ETPs, filtered by term structure (and VRP) (`idea_w2_01`: reserve); Term-structure spread: short front-month vs long mid-term VIX exposure (`idea_w2_03`: reserve); Timed long volatility as a hedge or diversifier (`idea_w2_02`: reject); Option-writing ETFs as a way to get the variance premium (`idea_x4_16`: reject); Free options-implied timing signals (SKEW, put-call, VIX9D/VIX, VVIX) (`idea_w2_15`: reject); Variance risk premium as a predictor of equity returns (SPY in/out) (`idea_w2_04`: reject); Shorting both sides of leveraged/inverse ETF pairs (decay harvest) (`idea_w2_12`: reject); Dealer gamma and dark-pool indices (SqueezeMetrics GEX, DIX) (`idea_w2_16`: reject).
+
+### Risk rules: stops, volatility sizing, leverage
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `risk_layer` | One fixed set of risk rules on seven strategies (volatility sizing, trailing stop, less e… | pre-registered test | -0.04 [-0.24, 0.19] change of excess Sharpe (locked) | Tier C, falsified (falsifier 2 met: negative abroad); not recommended for any live book | a simpler rule does as well |
+| `x_core_leverage_drawdown` | Leverage on the core book: drawdown simulation (review team D) | exploratory | P(drawdown over 20% / 30%): estimated Sharpe 0.86: 21% / 2%; halved 0.43: 34% / 6%; halved at 1.5x: 79% / 34%; halved at 2x: 94% / 67%; SPY estimated… | drawdown is what rules leverage out | the loss in the tail rules it out |
+
+Considered and never tested: Volatility-managed / volatility-targeted equity exposure (market only) (`idea_w2_05`: reject); Credit and macro regime filters for equity exposure (EBP, HYG trend, yield curv… (`idea_w2_08`: reject); Timing between strategies; meta-portfolio drawdown stops (`idea_w2_10`: reject).
+
+### Diversified premia books
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `multi_premium` | Six frozen premium sleeves in one book | pre-registered test | 0.78 [0.19, 1.42] excess Sharpe (locked) | Tier C; criteria missed: 3 (adds something) and, under ruling C23, 6; neither falsifier met. RESULT.md states… | the sample cannot decide |
+| `rb_core` | Inverse-volatility core of stocks, Treasuries, gold, commodities | pre-registered test | 0.65 [0.03, 1.32] excess Sharpe (locked) | Tier C; criteria missed: 3, 4; falsifier 1 met (not above 60/40 in both older samples); criteria alone give T… | the return is the benchmark's |
+
+### Combining strategies
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `portfolio_core` | Core book: momentum and ETF reversal (inverse volatility) | research record | 0.99 [0.49, 1.53] Sharpe above T-bills | not proven; audit advice: improve | the return is the benchmark's |
+| `portfolio_multi` | Strategy book: momentum, reversal, DAX and pairs | research record | 1.15 [0.62, 1.68] Sharpe above T-bills | not proven; audit advice: retire | chosen with hindsight |
+| `audit_combinations` | Nine rule-based combinations of the existing strategies (audit, team 1A) | exploratory | Six live books, equal capital: Sharpe 0.81 (0.28 to 1.42) in 2011-21 and 0.64 (-0.11 to 1.45) in 2022-26. All 23 streams, inverse volatility: 0.52 an… | No combination is demonstrably better; combining cuts drawdowns because it cuts exposure | the return is the benchmark's |
+| `x_core_vs_naive_blends` | Core book against index and T-bill blends (review team D) | exploratory | Sharpe 0.99 [0.44, 1.54] (2010-21), 0.53 (2022-26), 0.86 (2010-26). Sharpe difference 2010-21: SPY and bills +0.03 [-0.36, 0.39], QQQ and bills -0.14… | not distinguishable from naive books; smaller drawdown | the return is the benchmark's |
+| `x_core_hedged_residual` | Core book with market beta hedged out (review team D) | exploratory | SPY-hedged residual Sharpe 0.38 [-0.13, 0.88] (2010-21), 0.36 [-0.49, 1.21] (2022-26), 0.41 [-0.02, 0.85] (2010-26). Beta to SPY 0.65; SPY explains 6… | no edge shown; the portfolio layer is still the most sensible place to work | the sample cannot decide |
+| `x_independent_bets` | How many independent bets the books hold (review team D) | exploratory | Three core parts hold 1.9 bets, five single paper books 2.2 (average daily correlation 0.55), ten broader streams 5.8 (0.18). On the worst 5% of SPY… | count momentum once | not a failure (measurement or open) |
+| `x_rebuilt_books` | Rebuilt fixed-rule books chosen on data to 2021 (review team D) | exploratory | Chosen book (core plus 4 December streams, risk parity): Sharpe 1.64 (2010-21), 0.49 (2022-26), 1.23 (2010-26), max drawdown -4%, beta 0.06, 0.21 in… | no better return per unit of risk shown; equal weight by family, no target, no leverage | chosen with hindsight |
+| `x_core_plus_one_stream` | Core book plus one extra stream (review team D) | exploratory | Sharpe gain 2010-21: crypto +1.01 [0.43, 1.58], muni funds +0.20, Treasury month-end +0.18, trend -0.15; in 2022-26 all four lie between -0.06 and +0… | volatility and drawdown fall; a better return per unit of risk is not shown | the sample cannot decide |
+
+### Long and short premia across assets
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `xs_premia` | Market-neutral value, momentum and yield on 40 ETFs | pre-registered test | -0.42 [-1.19, 0.50] excess Sharpe (locked) | Tier C; criteria missed: 2, 3, 4, 5, 6, 7, 8; falsifier 2 met (negative development mean), falsifier 1 not met | no edge before costs |
+| `x_futures_premia_check` | Value, momentum and yield on futures (desk record quoted by the scan) (review team G, E) | exploratory | G: Sharpe 0.38, 0.15 at double cost, 1990 to March 2024. E: the same replication faded to 0.12 after October 2012. | G: fund futures trend plus carry, expect a diversifier. E: futures carry worth a test only after buying data,… | not a failure (measurement or open) |
+
+Considered and never tested: Country-only composite (value + momentum + yield, 19 country ETFs) (`idea_x1_04`: reject).
+
+### Carry
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `x_fx_carry` | Currency carry (G10 rates and currency funds) (review team E) | exploratory | G10 3 long 3 short on reference rates: Sharpe 0.35 (-0.08 to 0.79) from 2002-07, 0.18 from 2010. Six currency ETFs, 2 against 2: -0.28, alpha t -2.7. | not worth it | the sample cannot decide |
+| `x_treasury_curve_carry` | Treasury curve carry: hold IEF only when the curve slopes up (review team E) | exploratory | IEF when the curve is upward: Sharpe 0.52, against 0.56 for holding IEF. | not worth it | the return is the benchmark's |
+
+Considered and never tested: Carry (slope) plus trend on Treasury duration (IEF/TLT versus bills) (`idea_t04`: reserve); Currency carry and dollar carry through ETFs (`idea_t05`: reject); Commodity term-structure carry, and roll-optimised ETFs (`idea_t06`: reject).
+
+### Stock selection on fundamentals and published signals
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `eq_composite` | Composite of ten stock signal families, long only | pre-registered test | 0.23 [-0.54, 1.04] excess Sharpe (locked) | Tier C; criteria missed: 2, 3, 4, 5, 7, 8 (6 not counted); falsifiers 1 and 2 met, falsifier 3 not met | no edge before costs |
+| `line_smallcap_quality` | Research line: small-cap quality, long-only | evidence stage, no backtest | Published long-only small-cap quality earned 0% to 1.9% a year net over its benchmark in sample (1963-2012); a fair forward figure is 0% to 1%. The b… | Group verdict (recommendation, not yet confirmed by the owner): no return test; an allocation choice a fund a… | the sample cannot decide |
+| `x_factor_theme_quality` | Factor theme: Quality (review team G) | exploratory | 2005-2021, gross: Long-short Sharpe 0.62 (t 2.5); long leg minus market Sharpe 0.65 (t 2.7), +1.6% a year. chart_factor_themes.csv: long-leg alpha 2.… | hypothesis for new data, not a finding; small-cap quality ranked to fund next | the sample cannot decide |
+| `x_factor_themes_other` | Twelve other published factor themes after publication (review team G) | exploratory | 2005-2021, gross, long leg minus market, Sharpe (t; t of the long leg's alpha): accruals 0.48 (t 2.0; alpha t 1.3); seasonality 0.45 (t 1.9; alpha t… | none stood out on long leg minus market; low risk and profitability show a long-leg alpha t above 3 | the sample cannot decide |
+| `x_published_single_signals` | Single published stock signals after 2005 (review team G) | exploratory | OSAP value-weighted deciles: median long-short Sharpe 0.118; median top decile trailed the market (Sharpe -0.04); 5 of 176 beat it with t of 2 or mor… | about what chance gives (OSAP top deciles) | faded after the first sample |
+
+Considered and never tested: Country value or long-term reversal alone (CAPE, 5-year losers) (`idea_x4_03`: reject); Long-term reversal across industries (`idea_x4_04`: reject); Global small value and profitability through ETFs (`idea_x4_09`: reserve); Quality-screened small caps (S&P 600 against Russell 2000) (`idea_x4_10`: reserve); Low risk within countries or sectors through minimum-volatility ETFs (`idea_x4_11`: reject); Equal weight against cap weight (`idea_x4_12`: reject); ETF form (equal mix of factor ETFs, optionally hedged) (`idea_x2_03`: reject); Betting against beta / defensive equity in ETF form (`idea_w2_14`: reject); Earnings-announcement premium (`idea_w4_02`: reject); Post-earnings-announcement drift in large caps (`idea_w4_01`: reject); Composite long, market hedged (`idea_x2_02`: reject); Buy the premia in a wrapper (funds or ETFs) (`idea_x1_03`: reject); Spin-offs, splits, special dividends, dividend month, ex-dividend (`idea_w4_08`: reject); Dividend and dividend-growth strategies (`idea_x4_13`: reject); Filing-text change ("Lazy prices") and 13F copying (`idea_w4_11`: reject); Insider purchases (Form 4) (`idea_w4_05`: reject); Index additions, deletions, reconstitution flows (`idea_w4_06`: reject); Short interest (`idea_w4_09`: reject); Customer-supplier and cross-stock lead-lag (`idea_w4_12`: reject); Quality, payout and momentum in large US stocks (reserve file) (`idea_quality_payout_mom`: reserve).
+
+### Closed-end funds and event trades
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `muni_cef_january` | January rebound of municipal closed-end funds | pre-registered test | 0.48 [-0.67, 1.54] excess Sharpe (locked) | Tier C; criteria missed: 5 (8 not shown); falsifiers 1 and 2 met, falsifier 3 not met | faded after the first sample |
+| `line_cef_discounts` | Research line: closed-end fund discounts | evidence stage, no backtest | Published, gross and hedged: 0.65% a month at discounts of 10-15%, 2.12% at 25-30% (1985-2001); 14.9% a year for a long-short sort (1984-2011). No te… | Group verdict (recommendation, not yet confirmed by the owner): park behind two gates, a broker order preview… | data or market access missing |
+
+Considered and never tested: Merger arbitrage, closed-end fund discounts, SPACs (`idea_w4_07`: reserve).
+
+### Credit, income and other premia
+
+Considered and never tested: Commodity producer shares against the commodity (GDX/GLD, XLE/oil) (`idea_x4_19`: reject); Emerging-market sovereign bonds in US dollars (EMB, PCY) (`idea_x4_07`: reserve); Short-duration and low-risk credit, including AAA CLOs (`idea_x4_06`: reject); Currency and commodity value through ETFs (`idea_x4_22`: reject); Catastrophe bond ETF (ticker ILS) (`idea_x4_17`: reserve); Fallen angels (ANGL, FALN) (`idea_x4_05`: reserve); Time gold (GLD) with real yields or the dollar (`idea_t25`: reject); Preferred stock (PFF, PFXF) (`idea_x4_14`: reject); Timing credit spreads or credit factors (`idea_x4_08`: reject); Reversion of ETF premiums and discounts (`idea_x4_20`: reject); Convertibles and convertible arbitrage by ETF (`idea_x4_15`: reject); Tax-exempt municipal spread (`idea_x4_18`: reject); ETF flow pressure and reversal (`idea_w2_13`: reject).
+
+### Machine learning
+
+Considered and never tested: Machine-learning composites of published signals (`idea_w4_13`: reject).
+
+### Method: the bar, power, evidence strength
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `bench_calibration` | Calibration of the Tier A bar on simulated strategies (team 2A) | exploratory | Complete Tier A without the overfitting-probability gate: no edge 0 of 3,000 (95% interval 0.00 to 0.13%), market exposure without alpha 4 of 3,000 (… | The bar does not pass noise; it rejects most true effects of the size the ideas list expects | not a failure (measurement or open) |
+| `x_records_power_and_multiplicity` | How long to prove the best records, and how many trials they must survive (review team A) | exploratory | Years to prove alpha at the estimate: reversal 27, DAX 16, core 36, multi 18, ndx100 71, sp500 77, sectors reversal 73, VIX regime 199. Twelve months… | none is proven; continuing is a judgement | the sample cannot decide |
+| `x_paper_stop_rules` | Simulated stop and promotion rules for paper books (review team A) | exploratory | No-alpha book: stopped 28% of the time within 3 years, promoted 4% within 10. Good book (alpha ratio 0.5): wrongly stopped 10% within 3 years, promot… | proposed rules; continuing is a judgement, not a result | the sample cannot decide |
+| `x_bar_power_simulation` | Can the pass bar detect a modest edge (synthetic simulation) (review team B) | exploratory | Tier A pass rate at true Sharpe 0.5/0.6/0.7: 11%/21%/34% uncorrelated, 4%/10%/20% with 0.6 market correlation (upper bounds); no edge 0.0%, market ex… | the bar is not calibrated for true Sharpe 0.5-0.7 | not a failure (measurement or open) |
+| `x_alpha_by_strategy_group` | Where alpha sits: stock-level, ETF or futures, and combined books (review team B) | exploratory | Stock level (n 15): 3 with alpha above zero, median -0.4% a year, 0 with t 1.5 or more. ETF, index, futures (n 14): 7, +0.4%, 2 (both DAX breakout).… | the better corner is ETF or portfolio level, long-only, low turnover, mainly from cheap premia | not a failure (measurement or open) |
+| `x_expected_programme_passes` | Expected passes of the December programme if its priors were true (review team H) | exploratory | Expected Tier A count among the 12 ranked ideas at most 0.51 (0.30 with 10 years); chance of zero passes 59% (74%). | the programme could not have told a good research direction from a bad one | not a failure (measurement or open) |
+| `x_effort_audit` | Where the desk's effort went (review team H) | exploratory | Of 350 non-merge commits: testing ideas 49%, infrastructure, data and dashboard 27%, method and corrections 14%, paper 3%, generated 7%. | the balance is defensible; nothing was spent on survivorship-free data | not a failure (measurement or open) |
+<!-- /KB -->

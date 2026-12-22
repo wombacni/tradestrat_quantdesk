@@ -77,6 +77,8 @@ did not adopt that as the goal.** Decided instead:
 
 Not decided by the owner, still open: section 7.
 
+The owner restated the goal later the same day in his own words: section 9. Read it together with this section.
+
 ## 4. What the decision means for how results are judged
 
 This section is the lead's reading of the decision. It changes no rule of `PROTOCOL.md`; a change to the bar
@@ -164,3 +166,51 @@ What this does not change (the lead's reading, to be corrected by the owner if w
   CEFConnect and sec.gov refuse) is not worked around; no accounts, keys or accepted terms without the owner.
 - Every dataset still gets a data sheet and the checks of protocol section 7 before a test uses it, and a
   dataset that was already looked at is not unseen data.
+
+## 9. The goal, restated by the owner
+
+**22 Dec 2026, late evening (in chat; paraphrased closely).** Recorded because the owner asked that the
+documentation state the goal correctly. Where an earlier text in this repository reads as if the desk were an
+allocator or an exercise in risk reduction, this section takes precedence.
+
+1. **The goal of the desk is to find strategies that outperform the market.** Otherwise the owner could hold the
+   market and do nothing. The project exists to find very profitable trading strategies and to have them
+   backtested thoroughly, in a statistically sound and professional way. The method (section 3, point 4) is the
+   means to that end, not the end.
+2. **For now the focus is a good momentum strategy that promises high returns.** It is fine if the return comes
+   through high market exposure. The owner hopes that risk thresholds or similar rules can limit the damage in
+   downturns.
+3. **A book that combines a momentum strategy with a more balanced strategy mix can be explored.** It could later
+   also be offered to more risk-averse clients. This is a possibility, not the current focus.
+4. **More frequently trading strategies that need 1-minute or 5-minute data may come later.** Open, not decided.
+
+What the records say that bears on this goal (the lead's summary of existing files; nothing here was newly
+computed, and none of it argues against the goal: it is where the next attempt starts):
+
+- **Two different things are both reported, and named.** A return above the index reached through more exposure is
+  "beat the index in return". A return above what an index and T-bill blend of the same exposure earns is "alpha".
+  Every return-seeking result is shown next to its index (SPY, or QQQ for Nasdaq-100 momentum) and next to that
+  blend (section 4). Only the second is outperformance in the risk-adjusted sense.
+- **The momentum books so far.** Nasdaq-100: Sharpe 0.82, beta 1.31, drawdown -45%, alpha 4.2% a year with t 0.86
+  against QQQ plus the momentum factor. S&P 500: 0.55, beta 1.27, drawdown -65%. Unlevered, whole record
+  (section 2; `teams/A_evidence`). Their edge over the index plus the momentum factor is unproven, and the stock
+  data lacks delisted companies.
+- **Rules that limit drawdowns have been tested five times.** (a) A trend filter on the benchmark and a volatility
+  target inside the momentum rotation research cut the 2008 drawdown of the Nasdaq-100 book from -52% to -21% and
+  -9%, and lowered the information ratio in every universe, because the filter sits in cash through rebounds
+  (`docs/STRATEGIES.md` section 3f, first results of 14 Dec, same-close timing). (b) Three VIX overlays on six
+  strategies: lower Sharpe than the unchanged strategy in 16 of 18 cases since 2022 in the corrected records
+  (`corrections.md`, overlay table; the audit counted 17 of 18 on the older records). (c) `vix_term_regime`: Sharpe 0.92 before 2022, 0.01 since. (d) `risk_layer`: tight stops cost about four
+  points of return a year; holding a smaller share of the same book cut the largest loss about as well; less
+  exposure in turbulent markets helped in 2008 (+4.7 points) and hurt in 2020 (-10.2 points)
+  (`docs/research/next-level/results/risk_layer/RESULT.md`). (e) `tech_momentum`: trend rules on single stocks did
+  not protect in 2008 (-37% against -38% for SPY), while a 10-month filter on the whole index lost 4%
+  (`results/tech_momentum/RESULT.md`). The common finding: such rules lower drawdowns by lowering exposure and
+  have cost return; the filter on the whole market is the one that protected.
+- **Intraday work has its own record and its own data limit.** Opening range on QQQ and the DAX (`open_us_orb`,
+  `open_eu_orb`, `orb_dax_futures`), the 15:40 index reversal (`meanrev_etf_opt_1540`, `index_reversal_live`) and
+  the exploratory session tests of `teams/F_sessions`. The store holds 1-minute bars for SPY, QQQ and a DAX CFD
+  only; a wider intraday universe is a data question first.
+
+All of these have entries in `docs/research/knowledge_base.yaml`.
+

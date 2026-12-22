@@ -149,3 +149,9 @@ statistics and coarse aggregates only).
 
 **A11, same time. Reading of a pass.** Before any Tier A result is called skill, its alpha against the reported factors (market, size, value, momentum, and quality or credit where relevant) stands in the same sentence. The calibration does not cover strategies that merely hold another known premium.
 `multi_premium`: a cap surplus without `rb_core` history stays in cash.
+
+**A12, 22 Dec 2026, evening, after all tests of the programme and the four follow-up tests were finished. Rule for everyone (section 8): the knowledge base.** A result is not finished until its entry exists in
+`docs/research/knowledge_base.yaml`: idea, economic reason, source, data and period, every dataset and period read (also replication sets, and what was deliberately left unread), headline with interval, benchmark, verdict,
+failure class, trials, and what would have to be different for a retest. This holds for every outcome, for tests that are stopped early, and for exploratory work, which is marked as such. Before a pre-registration is proposed,
+its author searches the knowledge base and names the closest earlier entries and what is different. Reason: by 22 Dec 2026 the desk had about 110 tested or explored hypotheses spread over five snapshot folders, sixteen result folders, eight
+team reports and several branches, and no index. The rule changes no criterion of sections 3 to 6 and no result. Guide: `docs/research/KNOWLEDGE_BASE.md`. Checked by `tests/test_knowledge_base.py`.

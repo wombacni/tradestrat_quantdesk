@@ -1,4 +1,4 @@
-# Work plan: from 22 Dec 2026 (new research lines after the department review)
+# Work plan: from 22 Dec 2026 (after the department review)
 
 last_update: 2026-12-22 (evening) by the documentation audit
 status: in progress
@@ -34,14 +34,30 @@ lines serves the return-seeking part of the book.
 Also done on 22 Dec: the volatility team's work rerun on the released Cboe indices and VIX futures
 (`department-review-2026-12/teams/E2_cboe_rerun`): option selling and the VIX roll stay "not worth it".
 
-## Four follow-up tests (finished, in a pull request)
+## The goal and the current focus (owner, 22 Dec, late evening)
+
+`DECISION.md` section 9: the desk exists to find strategies that outperform the market, tested so that the result
+can be trusted. Current focus: **a momentum strategy with high returns**, market exposure accepted and named,
+with rules that limit drawdowns. Second: a book that pairs it with a more balanced mix. Later, open: intraday
+strategies on 1-minute or 5-minute data. Work for the momentum line, all **proposed** until the owner approves a
+pre-registration:
+
+1. Rerun the momentum books with delisted stocks (table below).
+2. One pre-registered test of drawdown rules on the momentum book. Starting point: what five earlier attempts
+   found (`DECISION.md` section 9; `docs/research/KNOWLEDGE_BASE.md`, "Drawdown rules"). The filter on the whole
+   market is the variant that protected; stops on single positions cost return.
+3. The two-part book: momentum plus a balanced mix (`multi_premium`, `rb_core` are the candidates on record),
+   with the market exposure stated and the book judged against an index and T-bill blend.
+
+## Four follow-up tests (finished, on main)
 
 `tech_momentum` (technical momentum on three time frames), `risk_layer` (common risk rules with stop-losses),
 `trend_restart` (buying an uptrend again after a correction) and `pairs_vecm` (stock pairs after a published
 thesis) were pre-registered and run on 22 Dec in another session. **All four are Tier C.** Register rows, frozen
-files and results are in the pull request from the branch `publish/studies-2026-12`, which waits for the owner's
-merge; the pre-registration and result file of `pairs_vecm` are on the branch `research/technical` only. The owner
-keeps momentum and technical work open: these four results close four rules, not the area. Guidance for what a more
+files and results are on main (pull request 31): `docs/research/next-level/results/`, `docs/research/technical/`,
+`docs/research/restart/`. The pre-registration and result file of `pairs_vecm` are on the branch
+`research/technical` only; main has its register rows, its locked reads and one line on the site. These four
+results close four rules, not the area: the owner keeps momentum and technical work open. What a more
 sophisticated next test has to bring is in `docs/research/KNOWLEDGE_BASE.md`, section "Method ladder".
 
 ## Documentation and knowledge base (22 Dec, evening)
@@ -50,9 +66,7 @@ Done on the branch `docs/homepage-knowledge-base`: an audit of the documents
 (`docs/research/AUDIT-2026-12-22.md`), the history of the research direction (`docs/research/HISTORY.md`), the
 knowledge base of every tested or considered hypothesis (`docs/research/knowledge_base.yaml`,
 `docs/research/KNOWLEDGE_BASE.md`) and a new README. **Rule from now on: a result is not finished until its
-knowledge-base entry exists** (`PROTOCOL.md`, amendment A12). After the merge of `publish/studies-2026-12` the four
-follow-up entries lose their "awaiting merge" mark; when the closed-end fund line reports, its entry, the history
-and the README status are updated by the main session.
+knowledge-base entry exists** (`PROTOCOL.md`, amendment A12).
 
 ## Follow-ups from the review that need no new idea
 
@@ -68,8 +82,8 @@ and the README status are updated by the main session.
 
 See `DECISION.md` section 7 (item 1 is settled: the Cboe data was released and the rerun is done). Added since:
 
-- Confirm or change the two group verdicts on `smallcap_quality` and `futures_trend_carry`.
-- Merge the pull request `publish/studies-2026-12` (four follow-up tests).
+- Confirm or change the three group verdicts (`smallcap_quality`, `futures_trend_carry`, `cef_discounts`).
+- Approve, change or drop the proposed momentum work above.
 - The points the documentation audit left open (`docs/research/AUDIT-2026-12-22.md`, "Left for the owner").
 
 ## How to resume (for a fresh session)

@@ -219,3 +219,7 @@ Where a cost is charged in points or per share, `ret_2x` and `ret_gross` are lef
 10. **Deflated Sharpe**: the lower of two readings, one with the spread of the tried settings'
     Sharpe ratios, one with the spread that estimates without any skill would have. `n_trials`
     counts every setting looked at. It tests against zero, not against the market.
+11. **Knowledge base.** Every result, passed or failed, gets an entry in `docs/research/knowledge_base.yaml` with
+    its data, period, headline, verdict, failure class, the data it read and what would reopen it
+    (`docs/research/KNOWLEDGE_BASE.md`). A result without its entry is not finished
+    (`docs/research/next-level/PROTOCOL.md`, amendment A12); `tests/test_knowledge_base.py` checks it.

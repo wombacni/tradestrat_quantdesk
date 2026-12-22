@@ -74,12 +74,11 @@ since, and where it is recorded:
   out of the pull request that published the programme. They were added here unchanged on 22 December.
 - **Sets added by later work, with their own sheets:** `futures_ext` and trend benchmark funds
   (`docs/research/lines/futures_trend_carry/data/`), company fundamentals, corporate actions, filings and the security
-  master (`docs/research/lines/smallcap_quality/data/`). `intl_stocks` (580 large stocks of five non-US indices,
-  survivors only) arrives with the pull request `publish/studies-2026-12` as `intl_stocks.md` in this folder. The
-  closed-end fund sets (`ext/cef_*`) are being built; their sheets follow with that line's verdict.
+  master (`docs/research/lines/smallcap_quality/data/`). [intl_stocks](intl_stocks.md) (580 large stocks of five non-US
+  indices, survivors only) in this folder. The closed-end fund sets (`ext/cef_universe`, `ext/cef_daily`: living
+  funds only, not to be used for any test) in `docs/research/lines/cef_discounts/data/`.
 - **Known error not yet in a sheet:** in `futures_proxies`, SUGAR_WHITE has prices ten times too small on single days
-  from 1989 to 1994 (found by the `trend_restart` data check, `docs/research/restart/notes/D1_data_and_counts.md` after
-  the merge of `publish/studies-2026-12`).
+  from 1989 to 1994 (found by the `trend_restart` data check, `docs/research/restart/notes/D1_data_and_counts.md`).
 
 Which test has read which dataset and period, and what is still unread, is kept in one place:
 `docs/research/KNOWLEDGE_BASE.md`, section "What data has been read".
