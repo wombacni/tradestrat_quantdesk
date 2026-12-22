@@ -43,3 +43,54 @@ def test_timeout_noop_and_no_trace():
     assert doc["concurrency"] == {"group": "pages", "cancel-in-progress": False}
     smoke = yaml.safe_load(Path(".github/workflows/data-smoke.yml").read_text())
     assert smoke["concurrency"]["group"] == "data-smoke" and list(smoke[True]) == ["workflow_dispatch"]
+
+
+def test_sector_radar_step():
+    steps = load()["jobs"]["build"]["steps"]
+    names = [s.get("name") for s in steps]
+    i = names.index("Build sector radar")
+    step = steps[i]
+    # after the fetch (which restores and prepares the cache), before the snapshot is saved
+    assert names.index("Fetch market data") < i < names.index("Save market cache")
+    assert names.index("Restore market cache") < i < names.index(
+        "Build market overview and strategies")
+    assert step["continue-on-error"] is True and step["timeout-minutes"] == 4
+    assert step["if"] == "steps.fetch.outputs.noop != 'true'"
+    assert "secrets." not in str(step)
+    run = step["run"]
+    assert "python -m quantdesk.radar build --cache history/market_cache/radar $FLAG" in run
+    assert 'FLAG="--if-missing"' in run and '"$MODE" == "close" ]]; then FLAG=""' in run
+    assert step["env"] == {"MODE": "${{ steps.mode.outputs.mode }}"}
+    # the snapshot takes every file of the cache folder, the radar included
+    save = steps[names.index("Save market cache")]
+    assert save["working-directory"] == "history/market_cache" and "git add -A" in save["run"]
+    assert steps[names.index("Restore market cache")]["with"]["path"] == "history/market_cache"
+
+
+def test_radar_cache_survives_the_snapshot(tmp_path):
+    """The orphan snapshot of the save step keeps the radar and drops half-written folders."""
+    import shutil
+    import subprocess
+
+    from quantdesk import radar
+
+    if not shutil.which("git"):
+        return
+    cache = tmp_path / "market_cache"
+    cfg = radar.load_config()
+    radar.build(cache / "radar", cfg, source="synthetic", now="2026-12-18T22:00:00Z")
+    (cache / "radar" / ".tmp-half").mkdir()
+    (cache / "radar" / ".tmp-half" / "index.json").write_text("{}")
+
+    def git(*args):
+        return subprocess.run(["git", "-C", str(cache), "-c", "user.name=t", "-c",
+                               "user.email=t@t", *args], check=True, capture_output=True,
+                              text=True).stdout
+
+    git("init", "-q")
+    git("checkout", "-q", "--orphan", "snapshot")
+    git("add", "-A")
+    git("commit", "-q", "-m", "x")
+    files = git("ls-files").split()
+    assert "radar/current/index.json" in files and "radar/current/XLK.json" in files
+    assert not [f for f in files if ".tmp-" in f]
