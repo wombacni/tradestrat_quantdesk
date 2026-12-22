@@ -1,0 +1,986 @@
+date,book,equity
+2010-08-31,portfolio_core,1.0
+2010-09-30,portfolio_core,1.0753
+2010-10-31,portfolio_core,1.15195
+2010-11-30,portfolio_core,1.20862
+2010-12-31,portfolio_core,1.29978
+2011-01-31,portfolio_core,1.37022
+2011-02-28,portfolio_core,1.41996
+2011-03-31,portfolio_core,1.36401
+2011-04-30,portfolio_core,1.42254
+2011-05-31,portfolio_core,1.3935
+2011-06-30,portfolio_core,1.40494
+2011-07-31,portfolio_core,1.36159
+2011-08-31,portfolio_core,1.33434
+2011-09-30,portfolio_core,1.3001
+2011-10-31,portfolio_core,1.44897
+2011-11-30,portfolio_core,1.47414
+2011-12-31,portfolio_core,1.44676
+2012-01-31,portfolio_core,1.50617
+2012-02-29,portfolio_core,1.57496
+2012-03-31,portfolio_core,1.61703
+2012-04-30,portfolio_core,1.60061
+2012-05-31,portfolio_core,1.42133
+2012-06-30,portfolio_core,1.47282
+2012-07-31,portfolio_core,1.49131
+2012-08-31,portfolio_core,1.51813
+2012-09-30,portfolio_core,1.55544
+2012-10-31,portfolio_core,1.54255
+2012-11-30,portfolio_core,1.55766
+2012-12-31,portfolio_core,1.57906
+2013-01-31,portfolio_core,1.63699
+2013-02-28,portfolio_core,1.62779
+2013-03-31,portfolio_core,1.69424
+2013-04-30,portfolio_core,1.70916
+2013-05-31,portfolio_core,1.78498
+2013-06-30,portfolio_core,1.76816
+2013-07-31,portfolio_core,1.82607
+2013-08-31,portfolio_core,1.84772
+2013-09-30,portfolio_core,1.94145
+2013-10-31,portfolio_core,2.00183
+2013-11-30,portfolio_core,2.05137
+2013-12-31,portfolio_core,2.08226
+2014-01-31,portfolio_core,2.13623
+2014-02-28,portfolio_core,2.24042
+2014-03-31,portfolio_core,2.20897
+2014-04-30,portfolio_core,2.22268
+2014-05-31,portfolio_core,2.25309
+2014-06-30,portfolio_core,2.31111
+2014-07-31,portfolio_core,2.26832
+2014-08-31,portfolio_core,2.32141
+2014-09-30,portfolio_core,2.2986
+2014-10-31,portfolio_core,2.29805
+2014-11-30,portfolio_core,2.35337
+2014-12-31,portfolio_core,2.36512
+2015-01-31,portfolio_core,2.32422
+2015-02-28,portfolio_core,2.48292
+2015-03-31,portfolio_core,2.46395
+2015-04-30,portfolio_core,2.49194
+2015-05-31,portfolio_core,2.61975
+2015-06-30,portfolio_core,2.55663
+2015-07-31,portfolio_core,2.5635
+2015-08-31,portfolio_core,2.42979
+2015-09-30,portfolio_core,2.3825
+2015-10-31,portfolio_core,2.51319
+2015-11-30,portfolio_core,2.51865
+2015-12-31,portfolio_core,2.51259
+2016-01-31,portfolio_core,2.25015
+2016-02-29,portfolio_core,2.28842
+2016-03-31,portfolio_core,2.4257
+2016-04-30,portfolio_core,2.41927
+2016-05-31,portfolio_core,2.46426
+2016-06-30,portfolio_core,2.48072
+2016-07-31,portfolio_core,2.52702
+2016-08-31,portfolio_core,2.5571
+2016-09-30,portfolio_core,2.64712
+2016-10-31,portfolio_core,2.59956
+2016-11-30,portfolio_core,2.68951
+2016-12-31,portfolio_core,2.67894
+2017-01-31,portfolio_core,2.74133
+2017-02-28,portfolio_core,2.75344
+2017-03-31,portfolio_core,2.74265
+2017-04-30,portfolio_core,2.74385
+2017-05-31,portfolio_core,2.79462
+2017-06-30,portfolio_core,2.80282
+2017-07-31,portfolio_core,2.8534
+2017-08-31,portfolio_core,2.8768
+2017-09-30,portfolio_core,2.89866
+2017-10-31,portfolio_core,2.96197
+2017-11-30,portfolio_core,3.01281
+2017-12-31,portfolio_core,3.04678
+2018-01-31,portfolio_core,3.13984
+2018-02-28,portfolio_core,3.04694
+2018-03-31,portfolio_core,3.01291
+2018-04-30,portfolio_core,3.00351
+2018-05-31,portfolio_core,3.07993
+2018-06-30,portfolio_core,3.02945
+2018-07-31,portfolio_core,3.0885
+2018-08-31,portfolio_core,3.15634
+2018-09-30,portfolio_core,3.18434
+2018-10-31,portfolio_core,2.91678
+2018-11-30,portfolio_core,2.88788
+2018-12-31,portfolio_core,2.66334
+2019-01-31,portfolio_core,2.74802
+2019-02-28,portfolio_core,2.8021
+2019-03-31,portfolio_core,2.88207
+2019-04-30,portfolio_core,2.9057
+2019-05-31,portfolio_core,2.79955
+2019-06-30,portfolio_core,2.92762
+2019-07-31,portfolio_core,2.94989
+2019-08-31,portfolio_core,2.97748
+2019-09-30,portfolio_core,2.97932
+2019-10-31,portfolio_core,3.0542
+2019-11-30,portfolio_core,3.07952
+2019-12-31,portfolio_core,3.25889
+2020-01-31,portfolio_core,3.23469
+2020-02-29,portfolio_core,3.14074
+2020-03-31,portfolio_core,3.04517
+2020-04-30,portfolio_core,3.18526
+2020-05-31,portfolio_core,3.26851
+2020-06-30,portfolio_core,3.46742
+2020-07-31,portfolio_core,3.65123
+2020-08-31,portfolio_core,3.74916
+2020-09-30,portfolio_core,3.77407
+2020-10-31,portfolio_core,3.7511
+2020-11-30,portfolio_core,4.08231
+2020-12-31,portfolio_core,4.13421
+2021-01-31,portfolio_core,4.24447
+2021-02-28,portfolio_core,4.40753
+2021-03-31,portfolio_core,4.44553
+2021-04-30,portfolio_core,4.56522
+2021-05-31,portfolio_core,4.65079
+2021-06-30,portfolio_core,4.72374
+2021-07-31,portfolio_core,4.84163
+2021-08-31,portfolio_core,5.06027
+2021-09-30,portfolio_core,4.93624
+2021-10-31,portfolio_core,5.29329
+2021-11-30,portfolio_core,5.21688
+2021-12-31,portfolio_core,5.14749
+2022-01-31,portfolio_core,4.62037
+2022-02-28,portfolio_core,4.75708
+2022-03-31,portfolio_core,4.83595
+2022-04-30,portfolio_core,4.72195
+2022-05-31,portfolio_core,4.83999
+2022-06-30,portfolio_core,4.64194
+2022-07-31,portfolio_core,4.70184
+2022-08-31,portfolio_core,4.738
+2022-09-30,portfolio_core,4.66389
+2022-10-31,portfolio_core,4.77821
+2022-11-30,portfolio_core,4.91674
+2022-12-31,portfolio_core,4.82489
+2023-01-31,portfolio_core,4.91096
+2023-02-28,portfolio_core,4.87812
+2023-03-31,portfolio_core,4.85256
+2023-04-30,portfolio_core,4.93435
+2023-05-31,portfolio_core,5.18779
+2023-06-30,portfolio_core,5.38081
+2023-07-31,portfolio_core,5.54475
+2023-08-31,portfolio_core,5.47285
+2023-09-30,portfolio_core,5.20992
+2023-10-31,portfolio_core,5.08229
+2023-11-30,portfolio_core,5.48873
+2023-12-31,portfolio_core,5.58374
+2024-01-31,portfolio_core,5.64528
+2024-02-29,portfolio_core,5.83059
+2024-03-31,portfolio_core,5.93809
+2024-04-30,portfolio_core,5.70494
+2024-05-31,portfolio_core,5.96421
+2024-06-30,portfolio_core,5.98116
+2024-07-31,portfolio_core,5.89046
+2024-08-31,portfolio_core,5.78831
+2024-09-30,portfolio_core,5.89133
+2024-10-31,portfolio_core,5.72437
+2024-11-30,portfolio_core,6.08234
+2024-12-31,portfolio_core,5.92834
+2025-01-31,portfolio_core,6.15455
+2025-02-28,portfolio_core,5.93466
+2025-03-31,portfolio_core,5.70864
+2025-04-30,portfolio_core,5.86918
+2025-05-31,portfolio_core,6.039
+2025-06-30,portfolio_core,6.20356
+2025-07-31,portfolio_core,6.20991
+2025-08-31,portfolio_core,6.2317
+2025-09-30,portfolio_core,6.40668
+2025-10-31,portfolio_core,6.64496
+2025-11-30,portfolio_core,6.68519
+2025-12-31,portfolio_core,6.85332
+2026-01-31,portfolio_core,7.53489
+2026-02-28,portfolio_core,7.5359
+2026-03-31,portfolio_core,7.42147
+2026-04-30,portfolio_core,8.12425
+2026-05-31,portfolio_core,8.72878
+2026-06-30,portfolio_core,9.12168
+2026-07-31,portfolio_core,8.57826
+2026-08-31,portfolio_core,8.86373
+2026-09-30,portfolio_core,9.20455
+2026-10-31,portfolio_core,8.90386
+2026-11-30,portfolio_core,8.45066
+2026-12-31,portfolio_core,8.46172
+2010-08-31,SPY,1.0
+2010-09-30,SPY,1.08955
+2010-10-31,SPY,1.13118
+2010-11-30,SPY,1.13118
+2010-12-31,SPY,1.2068
+2011-01-31,SPY,1.23492
+2011-02-28,SPY,1.27782
+2011-03-31,SPY,1.27797
+2011-04-30,SPY,1.31498
+2011-05-31,SPY,1.30023
+2011-06-30,SPY,1.2783
+2011-07-31,SPY,1.25273
+2011-08-31,SPY,1.18386
+2011-09-30,SPY,1.10167
+2011-10-31,SPY,1.22192
+2011-11-30,SPY,1.21695
+2011-12-31,SPY,1.22967
+2012-01-31,SPY,1.28669
+2012-02-29,SPY,1.34254
+2012-03-31,SPY,1.38572
+2012-04-30,SPY,1.37647
+2012-05-31,SPY,1.29381
+2012-06-30,SPY,1.34631
+2012-07-31,SPY,1.36224
+2012-08-31,SPY,1.39637
+2012-09-30,SPY,1.43177
+2012-10-31,SPY,1.40571
+2012-11-30,SPY,1.41367
+2012-12-31,SPY,1.4263
+2013-01-31,SPY,1.49931
+2013-02-28,SPY,1.51844
+2013-03-31,SPY,1.5761
+2013-04-30,SPY,1.60638
+2013-05-31,SPY,1.6443
+2013-06-30,SPY,1.62236
+2013-07-31,SPY,1.7062
+2013-08-31,SPY,1.65503
+2013-09-30,SPY,1.7074
+2013-10-31,SPY,1.78646
+2013-11-30,SPY,1.83941
+2013-12-31,SPY,1.8871
+2014-01-31,SPY,1.82058
+2014-02-28,SPY,1.90345
+2014-03-31,SPY,1.91924
+2014-04-30,SPY,1.93258
+2014-05-31,SPY,1.97743
+2014-06-30,SPY,2.01825
+2014-07-31,SPY,1.99113
+2014-08-31,SPY,2.06971
+2014-09-30,SPY,2.04115
+2014-10-31,SPY,2.08923
+2014-11-30,SPY,2.14662
+2014-12-31,SPY,2.14118
+2015-01-31,SPY,2.07773
+2015-02-28,SPY,2.19451
+2015-03-31,SPY,2.16005
+2015-04-30,SPY,2.18129
+2015-05-31,SPY,2.20933
+2015-06-30,SPY,2.16445
+2015-07-31,SPY,2.21335
+2015-08-31,SPY,2.07845
+2015-09-30,SPY,2.02541
+2015-10-31,SPY,2.19769
+2015-11-30,SPY,2.20572
+2015-12-31,SPY,2.1676
+2016-01-31,SPY,2.05969
+2016-02-29,SPY,2.05799
+2016-03-31,SPY,2.19642
+2016-04-30,SPY,2.20508
+2016-05-31,SPY,2.24259
+2016-06-30,SPY,2.25038
+2016-07-31,SPY,2.33246
+2016-08-31,SPY,2.33525
+2016-09-30,SPY,2.33538
+2016-10-31,SPY,2.2949
+2016-11-30,SPY,2.37944
+2016-12-31,SPY,2.42767
+2017-01-31,SPY,2.47111
+2017-02-28,SPY,2.56821
+2017-03-31,SPY,2.57142
+2017-04-30,SPY,2.59694
+2017-05-31,SPY,2.63359
+2017-06-30,SPY,2.65038
+2017-07-31,SPY,2.70486
+2017-08-31,SPY,2.71275
+2017-09-30,SPY,2.76741
+2017-10-31,SPY,2.83262
+2017-11-30,SPY,2.9192
+2017-12-31,SPY,2.95461
+2018-01-31,SPY,3.12113
+2018-02-28,SPY,3.00764
+2018-03-31,SPY,2.9252
+2018-04-30,SPY,2.94032
+2018-05-31,SPY,3.0118
+2018-06-30,SPY,3.02912
+2018-07-31,SPY,3.14133
+2018-08-31,SPY,3.24161
+2018-09-30,SPY,3.26088
+2018-10-31,SPY,3.03554
+2018-11-30,SPY,3.09184
+2018-12-31,SPY,2.81961
+2019-01-31,SPY,3.04537
+2019-02-28,SPY,3.14408
+2019-03-31,SPY,3.20099
+2019-04-30,SPY,3.33176
+2019-05-31,SPY,3.11929
+2019-06-30,SPY,3.33635
+2019-07-31,SPY,3.3868
+2019-08-31,SPY,3.33009
+2019-09-30,SPY,3.39489
+2019-10-31,SPY,3.46993
+2019-11-30,SPY,3.59553
+2019-12-31,SPY,3.7
+2020-01-31,SPY,3.69851
+2020-02-29,SPY,3.40571
+2020-03-31,SPY,2.98044
+2020-04-30,SPY,3.3589
+2020-05-31,SPY,3.51894
+2020-06-30,SPY,3.58135
+2020-07-31,SPY,3.79226
+2020-08-31,SPY,4.05695
+2020-09-30,SPY,3.90504
+2020-10-31,SPY,3.80767
+2020-11-30,SPY,4.22186
+2020-12-31,SPY,4.37827
+2021-01-31,SPY,4.33366
+2021-02-28,SPY,4.45416
+2021-03-31,SPY,4.65637
+2021-04-30,SPY,4.90274
+2021-05-31,SPY,4.93493
+2021-06-30,SPY,5.04561
+2021-07-31,SPY,5.16879
+2021-08-31,SPY,5.32261
+2021-09-30,SPY,5.07455
+2021-10-31,SPY,5.4306
+2021-11-30,SPY,5.38696
+2021-12-31,SPY,5.6361
+2022-01-31,SPY,5.33884
+2022-02-28,SPY,5.18126
+2022-03-31,SPY,5.37602
+2022-04-30,SPY,4.90417
+2022-05-31,SPY,4.91524
+2022-06-30,SPY,4.50993
+2022-07-31,SPY,4.92524
+2022-08-31,SPY,4.72428
+2022-09-30,SPY,4.28754
+2022-10-31,SPY,4.63601
+2022-11-30,SPY,4.89373
+2022-12-31,SPY,4.61172
+2023-01-31,SPY,4.90173
+2023-02-28,SPY,4.77849
+2023-03-31,SPY,4.95567
+2023-04-30,SPY,5.03483
+2023-05-31,SPY,5.05808
+2023-06-30,SPY,5.38584
+2023-07-31,SPY,5.56214
+2023-08-31,SPY,5.47174
+2023-09-30,SPY,5.21219
+2023-10-31,SPY,5.09904
+2023-11-30,SPY,5.56481
+2023-12-31,SPY,5.81887
+2024-01-31,SPY,5.91154
+2024-02-29,SPY,6.22005
+2024-03-31,SPY,6.42346
+2024-04-30,SPY,6.16446
+2024-05-31,SPY,6.47626
+2024-06-30,SPY,6.70474
+2024-07-31,SPY,6.78593
+2024-08-31,SPY,6.94449
+2024-09-30,SPY,7.09036
+2024-10-31,SPY,7.02709
+2024-11-30,SPY,7.44613
+2024-12-31,SPY,7.26698
+2025-01-31,SPY,7.46214
+2025-02-28,SPY,7.36741
+2025-03-31,SPY,6.95691
+2025-04-30,SPY,6.89659
+2025-05-31,SPY,7.33001
+2025-06-30,SPY,7.70667
+2025-07-31,SPY,7.88416
+2025-08-31,SPY,8.04594
+2025-09-30,SPY,8.33254
+2025-10-31,SPY,8.53117
+2025-11-30,SPY,8.54781
+2025-12-31,SPY,8.55462
+2026-01-31,SPY,8.6807
+2026-02-28,SPY,8.60568
+2026-03-31,SPY,8.18073
+2026-04-30,SPY,9.04014
+2026-05-31,SPY,9.51589
+2026-06-30,SPY,9.41794
+2026-07-31,SPY,9.42122
+2026-08-31,SPY,9.67371
+2026-09-30,SPY,9.64185
+2026-10-31,SPY,9.55448
+2026-11-30,SPY,9.26623
+2026-12-31,SPY,8.9169
+2010-08-31,SPY/cash vol-matched,1.0
+2010-09-30,SPY/cash vol-matched,1.08113
+2010-10-31,SPY/cash vol-matched,1.11864
+2010-11-30,SPY/cash vol-matched,1.11873
+2010-12-31,SPY/cash vol-matched,1.18651
+2011-01-31,SPY/cash vol-matched,1.21165
+2011-02-28,SPY/cash vol-matched,1.24989
+2011-03-31,SPY/cash vol-matched,1.25015
+2011-04-30,SPY/cash vol-matched,1.28304
+2011-05-31,SPY/cash vol-matched,1.27001
+2011-06-30,SPY/cash vol-matched,1.25066
+2011-07-31,SPY/cash vol-matched,1.22802
+2011-08-31,SPY/cash vol-matched,1.16746
+2011-09-30,SPY/cash vol-matched,1.09393
+2011-10-31,SPY/cash vol-matched,1.20221
+2011-11-30,SPY/cash vol-matched,1.19815
+2011-12-31,SPY/cash vol-matched,1.20965
+2012-01-31,SPY/cash vol-matched,1.26054
+2012-02-29,SPY/cash vol-matched,1.31018
+2012-03-31,SPY/cash vol-matched,1.34847
+2012-04-30,SPY/cash vol-matched,1.34039
+2012-05-31,SPY/cash vol-matched,1.26716
+2012-06-30,SPY/cash vol-matched,1.31398
+2012-07-31,SPY/cash vol-matched,1.32819
+2012-08-31,SPY/cash vol-matched,1.35843
+2012-09-30,SPY/cash vol-matched,1.38974
+2012-10-31,SPY/cash vol-matched,1.36681
+2012-11-30,SPY/cash vol-matched,1.37395
+2012-12-31,SPY/cash vol-matched,1.38517
+2013-01-31,SPY/cash vol-matched,1.44949
+2013-02-28,SPY/cash vol-matched,1.46636
+2013-03-31,SPY/cash vol-matched,1.51689
+2013-04-30,SPY/cash vol-matched,1.54346
+2013-05-31,SPY/cash vol-matched,1.57659
+2013-06-30,SPY/cash vol-matched,1.55762
+2013-07-31,SPY/cash vol-matched,1.6306
+2013-08-31,SPY/cash vol-matched,1.58619
+2013-09-30,SPY/cash vol-matched,1.63176
+2013-10-31,SPY/cash vol-matched,1.70035
+2013-11-30,SPY/cash vol-matched,1.74612
+2013-12-31,SPY/cash vol-matched,1.78726
+2014-01-31,SPY/cash vol-matched,1.73005
+2014-02-28,SPY/cash vol-matched,1.80152
+2014-03-31,SPY/cash vol-matched,1.81516
+2014-04-30,SPY/cash vol-matched,1.82672
+2014-05-31,SPY/cash vol-matched,1.86523
+2014-06-30,SPY/cash vol-matched,1.90021
+2014-07-31,SPY/cash vol-matched,1.87707
+2014-08-31,SPY/cash vol-matched,1.94428
+2014-09-30,SPY/cash vol-matched,1.91996
+2014-10-31,SPY/cash vol-matched,1.96123
+2014-11-30,SPY/cash vol-matched,2.01012
+2014-12-31,SPY/cash vol-matched,2.00566
+2015-01-31,SPY/cash vol-matched,1.95179
+2015-02-28,SPY/cash vol-matched,2.05125
+2015-03-31,SPY/cash vol-matched,2.02211
+2015-04-30,SPY/cash vol-matched,2.04022
+2015-05-31,SPY/cash vol-matched,2.0641
+2015-06-30,SPY/cash vol-matched,2.02608
+2015-07-31,SPY/cash vol-matched,2.06771
+2015-08-31,SPY/cash vol-matched,1.9534
+2015-09-30,SPY/cash vol-matched,1.90841
+2015-10-31,SPY/cash vol-matched,2.05543
+2015-11-30,SPY/cash vol-matched,2.06237
+2015-12-31,SPY/cash vol-matched,2.03024
+2016-01-31,SPY/cash vol-matched,1.93859
+2016-02-29,SPY/cash vol-matched,1.9374
+2016-03-31,SPY/cash vol-matched,2.05557
+2016-04-30,SPY/cash vol-matched,2.06303
+2016-05-31,SPY/cash vol-matched,2.09502
+2016-06-30,SPY/cash vol-matched,2.10193
+2016-07-31,SPY/cash vol-matched,2.17154
+2016-08-31,SPY/cash vol-matched,2.17397
+2016-09-30,SPY/cash vol-matched,2.17428
+2016-10-31,SPY/cash vol-matched,2.14011
+2016-11-30,SPY/cash vol-matched,2.21175
+2016-12-31,SPY/cash vol-matched,2.25258
+2017-01-31,SPY/cash vol-matched,2.28929
+2017-02-28,SPY/cash vol-matched,2.37096
+2017-03-31,SPY/cash vol-matched,2.37384
+2017-04-30,SPY/cash vol-matched,2.39541
+2017-05-31,SPY/cash vol-matched,2.42633
+2017-06-30,SPY/cash vol-matched,2.4406
+2017-07-31,SPY/cash vol-matched,2.48636
+2017-08-31,SPY/cash vol-matched,2.49323
+2017-09-30,SPY/cash vol-matched,2.53904
+2017-10-31,SPY/cash vol-matched,2.59357
+2017-11-30,SPY/cash vol-matched,2.66577
+2017-12-31,SPY/cash vol-matched,2.6954
+2018-01-31,SPY/cash vol-matched,2.83346
+2018-02-28,SPY/cash vol-matched,2.74068
+2018-03-31,SPY/cash vol-matched,2.67305
+2018-04-30,SPY/cash vol-matched,2.68624
+2018-05-31,SPY/cash vol-matched,2.746
+2018-06-30,SPY/cash vol-matched,2.76079
+2018-07-31,SPY/cash vol-matched,2.85406
+2018-08-31,SPY/cash vol-matched,2.93721
+2018-09-30,SPY/cash vol-matched,2.95354
+2018-10-31,SPY/cash vol-matched,2.7686
+2018-11-30,SPY/cash vol-matched,2.81603
+2018-12-31,SPY/cash vol-matched,2.5911
+2019-01-31,SPY/cash vol-matched,2.77972
+2019-02-28,SPY/cash vol-matched,2.86199
+2019-03-31,SPY/cash vol-matched,2.90965
+2019-04-30,SPY/cash vol-matched,3.01805
+2019-05-31,SPY/cash vol-matched,2.84348
+2019-06-30,SPY/cash vol-matched,3.02325
+2019-07-31,SPY/cash vol-matched,3.06536
+2019-08-31,SPY/cash vol-matched,3.01972
+2019-09-30,SPY/cash vol-matched,3.07358
+2019-10-31,SPY/cash vol-matched,3.13583
+2019-11-30,SPY/cash vol-matched,3.23917
+2019-12-31,SPY/cash vol-matched,3.32503
+2020-01-31,SPY/cash vol-matched,3.32437
+2020-02-29,SPY/cash vol-matched,3.08541
+2020-03-31,SPY/cash vol-matched,2.74135
+2020-04-30,SPY/cash vol-matched,3.05751
+2020-05-31,SPY/cash vol-matched,3.19009
+2020-06-30,SPY/cash vol-matched,3.24244
+2020-07-31,SPY/cash vol-matched,3.41569
+2020-08-31,SPY/cash vol-matched,3.6317
+2020-09-30,SPY/cash vol-matched,3.50871
+2020-10-31,SPY/cash vol-matched,3.42968
+2020-11-30,SPY/cash vol-matched,3.76734
+2020-12-31,SPY/cash vol-matched,3.89404
+2021-01-31,SPY/cash vol-matched,3.85833
+2021-02-28,SPY/cash vol-matched,3.95591
+2021-03-31,SPY/cash vol-matched,4.11912
+2021-04-30,SPY/cash vol-matched,4.3168
+2021-05-31,SPY/cash vol-matched,4.34281
+2021-06-30,SPY/cash vol-matched,4.43132
+2021-07-31,SPY/cash vol-matched,4.52968
+2021-08-31,SPY/cash vol-matched,4.6521
+2021-09-30,SPY/cash vol-matched,4.45502
+2021-10-31,SPY/cash vol-matched,4.73829
+2021-11-30,SPY/cash vol-matched,4.70398
+2021-12-31,SPY/cash vol-matched,4.90169
+2022-01-31,SPY/cash vol-matched,4.66688
+2022-02-28,SPY/cash vol-matched,4.54239
+2022-03-31,SPY/cash vol-matched,4.69832
+2022-04-30,SPY/cash vol-matched,4.32338
+2022-05-31,SPY/cash vol-matched,4.334
+2022-06-30,SPY/cash vol-matched,4.00981
+2022-07-31,SPY/cash vol-matched,4.34509
+2022-08-31,SPY/cash vol-matched,4.18525
+2022-09-30,SPY/cash vol-matched,3.83399
+2022-10-31,SPY/cash vol-matched,4.11828
+2022-11-30,SPY/cash vol-matched,4.32818
+2022-12-31,SPY/cash vol-matched,4.10282
+2023-01-31,SPY/cash vol-matched,4.33851
+2023-02-28,SPY/cash vol-matched,4.24104
+2023-03-31,SPY/cash vol-matched,4.38578
+2023-04-30,SPY/cash vol-matched,4.45112
+2023-05-31,SPY/cash vol-matched,4.47195
+2023-06-30,SPY/cash vol-matched,4.73646
+2023-07-31,SPY/cash vol-matched,4.8792
+2023-08-31,SPY/cash vol-matched,4.8094
+2023-09-30,SPY/cash vol-matched,4.60373
+2023-10-31,SPY/cash vol-matched,4.51514
+2023-11-30,SPY/cash vol-matched,4.89047
+2023-12-31,SPY/cash vol-matched,5.09499
+2024-01-31,SPY/cash vol-matched,5.17112
+2024-02-29,SPY/cash vol-matched,5.41803
+2024-03-31,SPY/cash vol-matched,5.58099
+2024-04-30,SPY/cash vol-matched,5.37893
+2024-05-31,SPY/cash vol-matched,5.62802
+2024-06-30,SPY/cash vol-matched,5.81033
+2024-07-31,SPY/cash vol-matched,5.87719
+2024-08-31,SPY/cash vol-matched,6.00489
+2024-09-30,SPY/cash vol-matched,6.122
+2024-10-31,SPY/cash vol-matched,6.07481
+2024-11-30,SPY/cash vol-matched,6.40538
+2024-12-31,SPY/cash vol-matched,6.26787
+2025-01-31,SPY/cash vol-matched,6.42311
+2025-02-28,SPY/cash vol-matched,6.35125
+2025-03-31,SPY/cash vol-matched,6.03188
+2025-04-30,SPY/cash vol-matched,5.99159
+2025-05-31,SPY/cash vol-matched,6.33531
+2025-06-30,SPY/cash vol-matched,6.63278
+2025-07-31,SPY/cash vol-matched,6.77376
+2025-08-31,SPY/cash vol-matched,6.90233
+2025-09-30,SPY/cash vol-matched,7.12771
+2025-10-31,SPY/cash vol-matched,7.28458
+2025-11-30,SPY/cash vol-matched,7.29995
+2025-12-31,SPY/cash vol-matched,7.30764
+2026-01-31,SPY/cash vol-matched,7.40766
+2026-02-28,SPY/cash vol-matched,7.35177
+2026-03-31,SPY/cash vol-matched,7.02416
+2026-04-30,SPY/cash vol-matched,7.6939
+2026-05-31,SPY/cash vol-matched,8.06322
+2026-06-30,SPY/cash vol-matched,7.99103
+2026-07-31,SPY/cash vol-matched,7.99632
+2026-08-31,SPY/cash vol-matched,8.19342
+2026-09-30,SPY/cash vol-matched,8.17168
+2026-10-31,SPY/cash vol-matched,8.10727
+2026-11-30,SPY/cash vol-matched,7.88991
+2026-12-31,SPY/cash vol-matched,7.6206
+2010-08-31,best fixed rule (core3+dec4 ERC),1.0
+2010-09-30,best fixed rule (core3+dec4 ERC),1.00443
+2010-10-31,best fixed rule (core3+dec4 ERC),1.00854
+2010-11-30,best fixed rule (core3+dec4 ERC),1.01005
+2010-12-31,best fixed rule (core3+dec4 ERC),1.02182
+2011-01-31,best fixed rule (core3+dec4 ERC),1.01297
+2011-02-28,best fixed rule (core3+dec4 ERC),1.01956
+2011-03-31,best fixed rule (core3+dec4 ERC),1.01733
+2011-04-30,best fixed rule (core3+dec4 ERC),1.0269
+2011-05-31,best fixed rule (core3+dec4 ERC),1.02577
+2011-06-30,best fixed rule (core3+dec4 ERC),1.01945
+2011-07-31,best fixed rule (core3+dec4 ERC),1.02568
+2011-08-31,best fixed rule (core3+dec4 ERC),1.02269
+2011-09-30,best fixed rule (core3+dec4 ERC),1.02041
+2011-10-31,best fixed rule (core3+dec4 ERC),1.0338
+2011-11-30,best fixed rule (core3+dec4 ERC),1.02998
+2011-12-31,best fixed rule (core3+dec4 ERC),1.032
+2012-01-31,best fixed rule (core3+dec4 ERC),1.05476
+2012-02-29,best fixed rule (core3+dec4 ERC),1.05782
+2012-03-31,best fixed rule (core3+dec4 ERC),1.05773
+2012-04-30,best fixed rule (core3+dec4 ERC),1.05831
+2012-05-31,best fixed rule (core3+dec4 ERC),1.05464
+2012-06-30,best fixed rule (core3+dec4 ERC),1.05626
+2012-07-31,best fixed rule (core3+dec4 ERC),1.05885
+2012-08-31,best fixed rule (core3+dec4 ERC),1.06223
+2012-09-30,best fixed rule (core3+dec4 ERC),1.06564
+2012-10-31,best fixed rule (core3+dec4 ERC),1.06568
+2012-11-30,best fixed rule (core3+dec4 ERC),1.06719
+2012-12-31,best fixed rule (core3+dec4 ERC),1.06486
+2013-01-31,best fixed rule (core3+dec4 ERC),1.07603
+2013-02-28,best fixed rule (core3+dec4 ERC),1.07529
+2013-03-31,best fixed rule (core3+dec4 ERC),1.08134
+2013-04-30,best fixed rule (core3+dec4 ERC),1.0842
+2013-05-31,best fixed rule (core3+dec4 ERC),1.0807
+2013-06-30,best fixed rule (core3+dec4 ERC),1.07921
+2013-07-31,best fixed rule (core3+dec4 ERC),1.08256
+2013-08-31,best fixed rule (core3+dec4 ERC),1.08329
+2013-09-30,best fixed rule (core3+dec4 ERC),1.08957
+2013-10-31,best fixed rule (core3+dec4 ERC),1.09298
+2013-11-30,best fixed rule (core3+dec4 ERC),1.09554
+2013-12-31,best fixed rule (core3+dec4 ERC),1.09402
+2014-01-31,best fixed rule (core3+dec4 ERC),1.10875
+2014-02-28,best fixed rule (core3+dec4 ERC),1.11771
+2014-03-31,best fixed rule (core3+dec4 ERC),1.11533
+2014-04-30,best fixed rule (core3+dec4 ERC),1.11766
+2014-05-31,best fixed rule (core3+dec4 ERC),1.12107
+2014-06-30,best fixed rule (core3+dec4 ERC),1.12588
+2014-07-31,best fixed rule (core3+dec4 ERC),1.11899
+2014-08-31,best fixed rule (core3+dec4 ERC),1.12514
+2014-09-30,best fixed rule (core3+dec4 ERC),1.124
+2014-10-31,best fixed rule (core3+dec4 ERC),1.12338
+2014-11-30,best fixed rule (core3+dec4 ERC),1.13061
+2014-12-31,best fixed rule (core3+dec4 ERC),1.1342
+2015-01-31,best fixed rule (core3+dec4 ERC),1.1564
+2015-02-28,best fixed rule (core3+dec4 ERC),1.16187
+2015-03-31,best fixed rule (core3+dec4 ERC),1.16099
+2015-04-30,best fixed rule (core3+dec4 ERC),1.15769
+2015-05-31,best fixed rule (core3+dec4 ERC),1.16371
+2015-06-30,best fixed rule (core3+dec4 ERC),1.16129
+2015-07-31,best fixed rule (core3+dec4 ERC),1.16316
+2015-08-31,best fixed rule (core3+dec4 ERC),1.15299
+2015-09-30,best fixed rule (core3+dec4 ERC),1.15238
+2015-10-31,best fixed rule (core3+dec4 ERC),1.16399
+2015-11-30,best fixed rule (core3+dec4 ERC),1.16962
+2015-12-31,best fixed rule (core3+dec4 ERC),1.17112
+2016-01-31,best fixed rule (core3+dec4 ERC),1.17001
+2016-02-29,best fixed rule (core3+dec4 ERC),1.174
+2016-03-31,best fixed rule (core3+dec4 ERC),1.18108
+2016-04-30,best fixed rule (core3+dec4 ERC),1.1871
+2016-05-31,best fixed rule (core3+dec4 ERC),1.19117
+2016-06-30,best fixed rule (core3+dec4 ERC),1.20927
+2016-07-31,best fixed rule (core3+dec4 ERC),1.21464
+2016-08-31,best fixed rule (core3+dec4 ERC),1.21414
+2016-09-30,best fixed rule (core3+dec4 ERC),1.21795
+2016-10-31,best fixed rule (core3+dec4 ERC),1.21495
+2016-11-30,best fixed rule (core3+dec4 ERC),1.21655
+2016-12-31,best fixed rule (core3+dec4 ERC),1.22748
+2017-01-31,best fixed rule (core3+dec4 ERC),1.24008
+2017-02-28,best fixed rule (core3+dec4 ERC),1.2439
+2017-03-31,best fixed rule (core3+dec4 ERC),1.24249
+2017-04-30,best fixed rule (core3+dec4 ERC),1.2437
+2017-05-31,best fixed rule (core3+dec4 ERC),1.25312
+2017-06-30,best fixed rule (core3+dec4 ERC),1.25085
+2017-07-31,best fixed rule (core3+dec4 ERC),1.25553
+2017-08-31,best fixed rule (core3+dec4 ERC),1.26223
+2017-09-30,best fixed rule (core3+dec4 ERC),1.26052
+2017-10-31,best fixed rule (core3+dec4 ERC),1.2688
+2017-11-30,best fixed rule (core3+dec4 ERC),1.27304
+2017-12-31,best fixed rule (core3+dec4 ERC),1.28251
+2018-01-31,best fixed rule (core3+dec4 ERC),1.26627
+2018-02-28,best fixed rule (core3+dec4 ERC),1.25861
+2018-03-31,best fixed rule (core3+dec4 ERC),1.2608
+2018-04-30,best fixed rule (core3+dec4 ERC),1.26482
+2018-05-31,best fixed rule (core3+dec4 ERC),1.27124
+2018-06-30,best fixed rule (core3+dec4 ERC),1.27093
+2018-07-31,best fixed rule (core3+dec4 ERC),1.27457
+2018-08-31,best fixed rule (core3+dec4 ERC),1.27823
+2018-09-30,best fixed rule (core3+dec4 ERC),1.27974
+2018-10-31,best fixed rule (core3+dec4 ERC),1.26885
+2018-11-30,best fixed rule (core3+dec4 ERC),1.27078
+2018-12-31,best fixed rule (core3+dec4 ERC),1.27054
+2019-01-31,best fixed rule (core3+dec4 ERC),1.29776
+2019-02-28,best fixed rule (core3+dec4 ERC),1.2989
+2019-03-31,best fixed rule (core3+dec4 ERC),1.30704
+2019-04-30,best fixed rule (core3+dec4 ERC),1.31734
+2019-05-31,best fixed rule (core3+dec4 ERC),1.33981
+2019-06-30,best fixed rule (core3+dec4 ERC),1.35683
+2019-07-31,best fixed rule (core3+dec4 ERC),1.35841
+2019-08-31,best fixed rule (core3+dec4 ERC),1.36614
+2019-09-30,best fixed rule (core3+dec4 ERC),1.36608
+2019-10-31,best fixed rule (core3+dec4 ERC),1.37521
+2019-11-30,best fixed rule (core3+dec4 ERC),1.37578
+2019-12-31,best fixed rule (core3+dec4 ERC),1.38254
+2020-01-31,best fixed rule (core3+dec4 ERC),1.39586
+2020-02-29,best fixed rule (core3+dec4 ERC),1.40046
+2020-03-31,best fixed rule (core3+dec4 ERC),1.39502
+2020-04-30,best fixed rule (core3+dec4 ERC),1.39697
+2020-05-31,best fixed rule (core3+dec4 ERC),1.39909
+2020-06-30,best fixed rule (core3+dec4 ERC),1.40553
+2020-07-31,best fixed rule (core3+dec4 ERC),1.4185
+2020-08-31,best fixed rule (core3+dec4 ERC),1.42221
+2020-09-30,best fixed rule (core3+dec4 ERC),1.41796
+2020-10-31,best fixed rule (core3+dec4 ERC),1.41664
+2020-11-30,best fixed rule (core3+dec4 ERC),1.43242
+2020-12-31,best fixed rule (core3+dec4 ERC),1.44389
+2021-01-31,best fixed rule (core3+dec4 ERC),1.46265
+2021-02-28,best fixed rule (core3+dec4 ERC),1.46764
+2021-03-31,best fixed rule (core3+dec4 ERC),1.46789
+2021-04-30,best fixed rule (core3+dec4 ERC),1.47165
+2021-05-31,best fixed rule (core3+dec4 ERC),1.47384
+2021-06-30,best fixed rule (core3+dec4 ERC),1.47631
+2021-07-31,best fixed rule (core3+dec4 ERC),1.48081
+2021-08-31,best fixed rule (core3+dec4 ERC),1.486
+2021-09-30,best fixed rule (core3+dec4 ERC),1.48007
+2021-10-31,best fixed rule (core3+dec4 ERC),1.49198
+2021-11-30,best fixed rule (core3+dec4 ERC),1.49418
+2021-12-31,best fixed rule (core3+dec4 ERC),1.49285
+2022-01-31,best fixed rule (core3+dec4 ERC),1.43643
+2022-02-28,best fixed rule (core3+dec4 ERC),1.44509
+2022-03-31,best fixed rule (core3+dec4 ERC),1.45463
+2022-04-30,best fixed rule (core3+dec4 ERC),1.44904
+2022-05-31,best fixed rule (core3+dec4 ERC),1.44703
+2022-06-30,best fixed rule (core3+dec4 ERC),1.44754
+2022-07-31,best fixed rule (core3+dec4 ERC),1.45441
+2022-08-31,best fixed rule (core3+dec4 ERC),1.45266
+2022-09-30,best fixed rule (core3+dec4 ERC),1.45267
+2022-10-31,best fixed rule (core3+dec4 ERC),1.46121
+2022-11-30,best fixed rule (core3+dec4 ERC),1.46351
+2022-12-31,best fixed rule (core3+dec4 ERC),1.45863
+2023-01-31,best fixed rule (core3+dec4 ERC),1.49773
+2023-02-28,best fixed rule (core3+dec4 ERC),1.49074
+2023-03-31,best fixed rule (core3+dec4 ERC),1.49635
+2023-04-30,best fixed rule (core3+dec4 ERC),1.50706
+2023-05-31,best fixed rule (core3+dec4 ERC),1.52209
+2023-06-30,best fixed rule (core3+dec4 ERC),1.53639
+2023-07-31,best fixed rule (core3+dec4 ERC),1.54784
+2023-08-31,best fixed rule (core3+dec4 ERC),1.54593
+2023-09-30,best fixed rule (core3+dec4 ERC),1.53716
+2023-10-31,best fixed rule (core3+dec4 ERC),1.54485
+2023-11-30,best fixed rule (core3+dec4 ERC),1.57303
+2023-12-31,best fixed rule (core3+dec4 ERC),1.58992
+2024-01-31,best fixed rule (core3+dec4 ERC),1.60304
+2024-02-29,best fixed rule (core3+dec4 ERC),1.63026
+2024-03-31,best fixed rule (core3+dec4 ERC),1.64917
+2024-04-30,best fixed rule (core3+dec4 ERC),1.64164
+2024-05-31,best fixed rule (core3+dec4 ERC),1.65989
+2024-06-30,best fixed rule (core3+dec4 ERC),1.66052
+2024-07-31,best fixed rule (core3+dec4 ERC),1.67018
+2024-08-31,best fixed rule (core3+dec4 ERC),1.66875
+2024-09-30,best fixed rule (core3+dec4 ERC),1.68086
+2024-10-31,best fixed rule (core3+dec4 ERC),1.67456
+2024-11-30,best fixed rule (core3+dec4 ERC),1.70642
+2024-12-31,best fixed rule (core3+dec4 ERC),1.70393
+2025-01-31,best fixed rule (core3+dec4 ERC),1.72865
+2025-02-28,best fixed rule (core3+dec4 ERC),1.73197
+2025-03-31,best fixed rule (core3+dec4 ERC),1.73518
+2025-04-30,best fixed rule (core3+dec4 ERC),1.74709
+2025-05-31,best fixed rule (core3+dec4 ERC),1.76206
+2025-06-30,best fixed rule (core3+dec4 ERC),1.77602
+2025-07-31,best fixed rule (core3+dec4 ERC),1.78627
+2025-08-31,best fixed rule (core3+dec4 ERC),1.79449
+2025-09-30,best fixed rule (core3+dec4 ERC),1.80743
+2025-10-31,best fixed rule (core3+dec4 ERC),1.81277
+2025-11-30,best fixed rule (core3+dec4 ERC),1.81884
+2025-12-31,best fixed rule (core3+dec4 ERC),1.82557
+2026-01-31,best fixed rule (core3+dec4 ERC),1.85853
+2026-02-28,best fixed rule (core3+dec4 ERC),1.86884
+2026-03-31,best fixed rule (core3+dec4 ERC),1.87056
+2026-04-30,best fixed rule (core3+dec4 ERC),1.88904
+2026-05-31,best fixed rule (core3+dec4 ERC),1.90804
+2026-06-30,best fixed rule (core3+dec4 ERC),1.91717
+2026-07-31,best fixed rule (core3+dec4 ERC),1.91022
+2026-08-31,best fixed rule (core3+dec4 ERC),1.92042
+2026-09-30,best fixed rule (core3+dec4 ERC),1.92502
+2026-10-31,best fixed rule (core3+dec4 ERC),1.92578
+2026-11-30,best fixed rule (core3+dec4 ERC),1.92129
+2026-12-31,best fixed rule (core3+dec4 ERC),1.92409
+2010-08-31,1/N of the same seven,1.0
+2010-09-30,1/N of the same seven,1.03203
+2010-10-31,1/N of the same seven,1.06343
+2010-11-30,1/N of the same seven,1.08317
+2010-12-31,1/N of the same seven,1.12197
+2011-01-31,1/N of the same seven,1.14185
+2011-02-28,1/N of the same seven,1.16231
+2011-03-31,1/N of the same seven,1.14432
+2011-04-30,1/N of the same seven,1.17089
+2011-05-31,1/N of the same seven,1.16057
+2011-06-30,1/N of the same seven,1.15955
+2011-07-31,1/N of the same seven,1.15229
+2011-08-31,1/N of the same seven,1.13691
+2011-09-30,1/N of the same seven,1.11446
+2011-10-31,1/N of the same seven,1.1828
+2011-11-30,1/N of the same seven,1.18956
+2011-12-31,1/N of the same seven,1.17982
+2012-01-31,1/N of the same seven,1.2164
+2012-02-29,1/N of the same seven,1.2496
+2012-03-31,1/N of the same seven,1.26758
+2012-04-30,1/N of the same seven,1.25804
+2012-05-31,1/N of the same seven,1.1856
+2012-06-30,1/N of the same seven,1.20904
+2012-07-31,1/N of the same seven,1.21783
+2012-08-31,1/N of the same seven,1.23189
+2012-09-30,1/N of the same seven,1.2522
+2012-10-31,1/N of the same seven,1.24616
+2012-11-30,1/N of the same seven,1.25932
+2012-12-31,1/N of the same seven,1.2663
+2013-01-31,1/N of the same seven,1.29581
+2013-02-28,1/N of the same seven,1.29091
+2013-03-31,1/N of the same seven,1.32861
+2013-04-30,1/N of the same seven,1.34059
+2013-05-31,1/N of the same seven,1.37727
+2013-06-30,1/N of the same seven,1.36509
+2013-07-31,1/N of the same seven,1.39405
+2013-08-31,1/N of the same seven,1.40432
+2013-09-30,1/N of the same seven,1.45596
+2013-10-31,1/N of the same seven,1.4761
+2013-11-30,1/N of the same seven,1.49748
+2013-12-31,1/N of the same seven,1.50688
+2014-01-31,1/N of the same seven,1.55025
+2014-02-28,1/N of the same seven,1.60928
+2014-03-31,1/N of the same seven,1.5876
+2014-04-30,1/N of the same seven,1.58611
+2014-05-31,1/N of the same seven,1.60317
+2014-06-30,1/N of the same seven,1.63945
+2014-07-31,1/N of the same seven,1.62125
+2014-08-31,1/N of the same seven,1.65703
+2014-09-30,1/N of the same seven,1.65916
+2014-10-31,1/N of the same seven,1.67418
+2014-11-30,1/N of the same seven,1.71228
+2014-12-31,1/N of the same seven,1.71447
+2015-01-31,1/N of the same seven,1.72516
+2015-02-28,1/N of the same seven,1.80281
+2015-03-31,1/N of the same seven,1.80413
+2015-04-30,1/N of the same seven,1.81537
+2015-05-31,1/N of the same seven,1.87113
+2015-06-30,1/N of the same seven,1.84008
+2015-07-31,1/N of the same seven,1.83517
+2015-08-31,1/N of the same seven,1.7849
+2015-09-30,1/N of the same seven,1.76321
+2015-10-31,1/N of the same seven,1.83708
+2015-11-30,1/N of the same seven,1.8446
+2015-12-31,1/N of the same seven,1.84918
+2016-01-31,1/N of the same seven,1.76361
+2016-02-29,1/N of the same seven,1.77662
+2016-03-31,1/N of the same seven,1.82331
+2016-04-30,1/N of the same seven,1.82725
+2016-05-31,1/N of the same seven,1.85751
+2016-06-30,1/N of the same seven,1.89306
+2016-07-31,1/N of the same seven,1.9184
+2016-08-31,1/N of the same seven,1.92625
+2016-09-30,1/N of the same seven,1.96165
+2016-10-31,1/N of the same seven,1.94659
+2016-11-30,1/N of the same seven,1.98733
+2016-12-31,1/N of the same seven,2.01691
+2017-01-31,1/N of the same seven,2.04283
+2017-02-28,1/N of the same seven,2.05732
+2017-03-31,1/N of the same seven,2.05313
+2017-04-30,1/N of the same seven,2.05573
+2017-05-31,1/N of the same seven,2.11173
+2017-06-30,1/N of the same seven,2.11701
+2017-07-31,1/N of the same seven,2.15623
+2017-08-31,1/N of the same seven,2.18182
+2017-09-30,1/N of the same seven,2.18573
+2017-10-31,1/N of the same seven,2.24474
+2017-11-30,1/N of the same seven,2.28756
+2017-12-31,1/N of the same seven,2.33514
+2018-01-31,1/N of the same seven,2.36988
+2018-02-28,1/N of the same seven,2.32958
+2018-03-31,1/N of the same seven,2.32001
+2018-04-30,1/N of the same seven,2.33073
+2018-05-31,1/N of the same seven,2.3672
+2018-06-30,1/N of the same seven,2.34967
+2018-07-31,1/N of the same seven,2.36424
+2018-08-31,1/N of the same seven,2.38688
+2018-09-30,1/N of the same seven,2.39428
+2018-10-31,1/N of the same seven,2.27717
+2018-11-30,1/N of the same seven,2.26547
+2018-12-31,1/N of the same seven,2.19932
+2019-01-31,1/N of the same seven,2.26204
+2019-02-28,1/N of the same seven,2.28995
+2019-03-31,1/N of the same seven,2.33158
+2019-04-30,1/N of the same seven,2.35718
+2019-05-31,1/N of the same seven,2.36015
+2019-06-30,1/N of the same seven,2.45898
+2019-07-31,1/N of the same seven,2.44807
+2019-08-31,1/N of the same seven,2.4607
+2019-09-30,1/N of the same seven,2.4616
+2019-10-31,1/N of the same seven,2.47775
+2019-11-30,1/N of the same seven,2.48627
+2019-12-31,1/N of the same seven,2.56603
+2020-01-31,1/N of the same seven,2.58831
+2020-02-29,1/N of the same seven,2.5657
+2020-03-31,1/N of the same seven,2.47902
+2020-04-30,1/N of the same seven,2.58632
+2020-05-31,1/N of the same seven,2.64523
+2020-06-30,1/N of the same seven,2.70914
+2020-07-31,1/N of the same seven,2.86157
+2020-08-31,1/N of the same seven,2.94951
+2020-09-30,1/N of the same seven,2.89135
+2020-10-31,1/N of the same seven,2.88739
+2020-11-30,1/N of the same seven,3.10355
+2020-12-31,1/N of the same seven,3.17165
+2021-01-31,1/N of the same seven,3.32443
+2021-02-28,1/N of the same seven,3.45931
+2021-03-31,1/N of the same seven,3.43521
+2021-04-30,1/N of the same seven,3.52663
+2021-05-31,1/N of the same seven,3.54703
+2021-06-30,1/N of the same seven,3.59326
+2021-07-31,1/N of the same seven,3.67634
+2021-08-31,1/N of the same seven,3.78855
+2021-09-30,1/N of the same seven,3.69465
+2021-10-31,1/N of the same seven,3.87919
+2021-11-30,1/N of the same seven,3.86342
+2021-12-31,1/N of the same seven,3.74925
+2022-01-31,1/N of the same seven,3.49083
+2022-02-28,1/N of the same seven,3.5386
+2022-03-31,1/N of the same seven,3.59206
+2022-04-30,1/N of the same seven,3.54445
+2022-05-31,1/N of the same seven,3.60875
+2022-06-30,1/N of the same seven,3.47252
+2022-07-31,1/N of the same seven,3.52012
+2022-08-31,1/N of the same seven,3.53718
+2022-09-30,1/N of the same seven,3.47748
+2022-10-31,1/N of the same seven,3.56913
+2022-11-30,1/N of the same seven,3.65966
+2022-12-31,1/N of the same seven,3.56529
+2023-01-31,1/N of the same seven,3.70293
+2023-02-28,1/N of the same seven,3.63808
+2023-03-31,1/N of the same seven,3.67441
+2023-04-30,1/N of the same seven,3.68222
+2023-05-31,1/N of the same seven,3.79563
+2023-06-30,1/N of the same seven,3.93694
+2023-07-31,1/N of the same seven,4.02024
+2023-08-31,1/N of the same seven,3.95159
+2023-09-30,1/N of the same seven,3.85292
+2023-10-31,1/N of the same seven,3.86292
+2023-11-30,1/N of the same seven,4.14488
+2023-12-31,1/N of the same seven,4.20428
+2024-01-31,1/N of the same seven,4.22701
+2024-02-29,1/N of the same seven,4.42741
+2024-03-31,1/N of the same seven,4.46532
+2024-04-30,1/N of the same seven,4.30691
+2024-05-31,1/N of the same seven,4.45161
+2024-06-30,1/N of the same seven,4.45117
+2024-07-31,1/N of the same seven,4.3863
+2024-08-31,1/N of the same seven,4.30157
+2024-09-30,1/N of the same seven,4.35811
+2024-10-31,1/N of the same seven,4.29512
+2024-11-30,1/N of the same seven,4.55067
+2024-12-31,1/N of the same seven,4.47298
+2025-01-31,1/N of the same seven,4.65077
+2025-02-28,1/N of the same seven,4.46892
+2025-03-31,1/N of the same seven,4.34586
+2025-04-30,1/N of the same seven,4.49152
+2025-05-31,1/N of the same seven,4.64326
+2025-06-30,1/N of the same seven,4.74664
+2025-07-31,1/N of the same seven,4.76857
+2025-08-31,1/N of the same seven,4.75568
+2025-09-30,1/N of the same seven,4.88181
+2025-10-31,1/N of the same seven,5.03861
+2025-11-30,1/N of the same seven,5.02818
+2025-12-31,1/N of the same seven,5.08566
+2026-01-31,1/N of the same seven,5.65344
+2026-02-28,1/N of the same seven,5.69045
+2026-03-31,1/N of the same seven,5.59436
+2026-04-30,1/N of the same seven,6.36114
+2026-05-31,1/N of the same seven,6.86347
+2026-06-30,1/N of the same seven,7.16906
+2026-07-31,1/N of the same seven,6.59605
+2026-08-31,1/N of the same seven,6.84239
+2026-09-30,1/N of the same seven,7.25165
+2026-10-31,1/N of the same seven,6.78591
+2026-11-30,1/N of the same seven,6.64435
+2026-12-31,1/N of the same seven,6.64692

@@ -1,0 +1,6 @@
+area,commits,share,commits_main_only,share_main_only,handwritten_lines_main_only,line_share_main_only_excl_generated
+a_infra_data_dashboard,96,0.274,59,0.522,32925,0.198
+b_method_corrections,49,0.14,5,0.044,53936,0.324
+c_testing_ideas,171,0.489,24,0.212,73711,0.443
+d_paper_trading,10,0.029,10,0.088,5655,0.034
+generated_output,24,0.069,15,0.133,731168,

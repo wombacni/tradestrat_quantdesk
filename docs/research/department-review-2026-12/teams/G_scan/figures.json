@@ -1,0 +1,485 @@
+[
+ {
+  "label": "Ideas tested per true pass (true Sharpe 0.3, 20 years, 15% of ideas real)",
+  "value": 25,
+  "unit": "ideas",
+  "source": "computed:scan.py",
+  "note": "arithmetic on assumed inputs; t>1.96 gate only, the desk's bar has more gates"
+ },
+ {
+  "label": "Power at true Sharpe 0.3, 20 years",
+  "value": 0.27,
+  "unit": "probability",
+  "source": "computed:scan.py",
+  "note": "one-sided use of t>1.96"
+ },
+ {
+  "label": "Ideas tested per true pass (true Sharpe 0.5, 20 years, 15% of ideas real)",
+  "value": 11,
+  "unit": "ideas",
+  "source": "computed:scan.py",
+  "note": "arithmetic on assumed inputs; t>1.96 gate only, the desk's bar has more gates"
+ },
+ {
+  "label": "Power at true Sharpe 0.5, 20 years",
+  "value": 0.61,
+  "unit": "probability",
+  "source": "computed:scan.py",
+  "note": "one-sided use of t>1.96"
+ },
+ {
+  "label": "quality: Sharpe long-short, 2005-2021",
+  "value": 0.617,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "quality: Sharpe long leg minus market, 2005-2021",
+  "value": 0.645,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "accruals: Sharpe long-short, 2005-2021",
+  "value": 0.43,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "accruals: Sharpe long leg minus market, 2005-2021",
+  "value": 0.477,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "seasonality: Sharpe long-short, 2005-2021",
+  "value": 0.419,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "seasonality: Sharpe long leg minus market, 2005-2021",
+  "value": 0.449,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "profitability: Sharpe long-short, 2005-2021",
+  "value": 0.28,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "profitability: Sharpe long leg minus market, 2005-2021",
+  "value": 0.413,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "short_term_reversal: Sharpe long-short, 2005-2021",
+  "value": 0.277,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "short_term_reversal: Sharpe long leg minus market, 2005-2021",
+  "value": 0.349,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "debt_issuance: Sharpe long-short, 2005-2021",
+  "value": 0.216,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "debt_issuance: Sharpe long leg minus market, 2005-2021",
+  "value": 0.42,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "low_leverage: Sharpe long-short, 2005-2021",
+  "value": 0.207,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "low_leverage: Sharpe long leg minus market, 2005-2021",
+  "value": 0.293,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "momentum: Sharpe long-short, 2005-2021",
+  "value": 0.133,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "momentum: Sharpe long leg minus market, 2005-2021",
+  "value": 0.175,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "low_risk: Sharpe long-short, 2005-2021",
+  "value": 0.09,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "low_risk: Sharpe long leg minus market, 2005-2021",
+  "value": 0.102,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "investment: Sharpe long-short, 2005-2021",
+  "value": 0.082,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "investment: Sharpe long leg minus market, 2005-2021",
+  "value": 0.176,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "value: Sharpe long-short, 2005-2021",
+  "value": 0.081,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "value: Sharpe long leg minus market, 2005-2021",
+  "value": 0.119,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "size: Sharpe long-short, 2005-2021",
+  "value": -0.005,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "size: Sharpe long leg minus market, 2005-2021",
+  "value": 0.046,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "profit_growth: Sharpe long-short, 2005-2021",
+  "value": -0.008,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "profit_growth: Sharpe long leg minus market, 2005-2021",
+  "value": 0.068,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "EXPLORATORY description of published JKP portfolios, gross, lag 0, long leg = top tercile, not tradable"
+ },
+ {
+  "label": "quality t_longshort",
+  "value": 2.543,
+  "unit": "t",
+  "source": "computed:factor_themes.py",
+  "note": "best of 13 themes, so the t is flattered; exploratory"
+ },
+ {
+  "label": "quality t_long_only_excess",
+  "value": 2.66,
+  "unit": "t",
+  "source": "computed:factor_themes.py",
+  "note": "best of 13 themes, so the t is flattered; exploratory"
+ },
+ {
+  "label": "quality long_only_excess_pct_pa",
+  "value": 1.6,
+  "unit": "% a year",
+  "source": "computed:factor_themes.py",
+  "note": "best of 13 themes, so the t is flattered; exploratory"
+ },
+ {
+  "label": "JKP single factors with long-short t>=2",
+  "value": 18,
+  "unit": "of 153",
+  "source": "computed:factor_themes.py",
+  "note": "exploratory, 2005-2021, gross"
+ },
+ {
+  "label": "JKP long legs with t>=2 versus market",
+  "value": 23,
+  "unit": "of 153",
+  "source": "computed:factor_themes.py",
+  "note": "exploratory, 2005-2021, gross"
+ },
+ {
+  "label": "JKP median single-factor long-short Sharpe",
+  "value": 0.122,
+  "unit": "Sharpe",
+  "source": "computed:factor_themes.py",
+  "note": "exploratory, 2005-2021, gross"
+ },
+ {
+  "label": "OSAP value-weighted deciles: median long-short Sharpe",
+  "value": 0.118,
+  "unit": "Sharpe (176 signals)",
+  "source": "computed:factor_themes.py",
+  "note": "exploratory, 2005-2021, gross"
+ },
+ {
+  "label": "OSAP top decile minus market, median",
+  "value": -0.037,
+  "unit": "Sharpe (176 signals)",
+  "source": "computed:factor_themes.py",
+  "note": "exploratory, 2005-2021, gross"
+ },
+ {
+  "label": "OSAP top deciles with t>=2 versus market",
+  "value": 2.8,
+  "unit": "% of 176 signals",
+  "source": "computed:factor_themes.py",
+  "note": "exploratory, 2005-2021, gross"
+ },
+ {
+  "label": "xa_trend on 46 futures, 2008 to Mar 2024",
+  "value": 0.41,
+  "unit": "Sharpe",
+  "source": "record:docs/research/next-level/results/xa_trend/RESULT.md",
+  "note": "95% -0.18 to 0.99; long or cash"
+ },
+ {
+  "label": "xs_premia on 36 futures, 1990 to Mar 2024",
+  "value": 0.38,
+  "unit": "Sharpe",
+  "source": "record:docs/research/next-level/results/xs_premia/RESULT.md",
+  "note": "0.15 at double cost"
+ },
+ {
+  "label": "eq_composite net active return, development",
+  "value": -0.24,
+  "unit": "% a year",
+  "source": "record:docs/research/next-level/results/eq_composite/RESULT.md",
+  "note": "2006-2018"
+ },
+ {
+  "label": "New ideas passed in the December programme",
+  "value": 0,
+  "unit": "of 13",
+  "source": "record:docs/research/next-level/results/",
+  "note": ""
+ },
+ {
+  "label": "Futures trend + carry (micro contracts): scan total",
+  "value": 23,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "Small-cap quality / profitability, long-only: scan total",
+  "value": 20,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "Crypto funding / cash-and-carry: scan total",
+  "value": 19,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "Closed-end fund discounts, tenders, rights: scan total",
+  "value": 18,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "Insider purchases (Form 4): scan total",
+  "value": 18,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "Short interest / borrow fee as a long-only exclusion: scan total",
+  "value": 18,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "Odd-lot tenders, small corporate actions: scan total",
+  "value": 18,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "FX carry (G10): scan total",
+  "value": 18,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "Post-earnings drift, earnings-day effects: scan total",
+  "value": 17,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "Micro-cap anomalies in general (<200m USD): scan total",
+  "value": 17,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "Merger arbitrage: scan total",
+  "value": 17,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "Spin-offs: scan total",
+  "value": 17,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "Index changes, Russell reconstitution: scan total",
+  "value": 16,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "Seasonal commodity spreads: scan total",
+  "value": 16,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "ETF flows, leveraged-ETF rebalancing: scan total",
+  "value": 13,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "Analyst revisions: scan total",
+  "value": 13,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "Prediction markets: scan total",
+  "value": 13,
+  "unit": "of 30",
+  "source": "computed:scan.py",
+  "note": "judgement score"
+ },
+ {
+  "label": "Decline of anomaly returns out of sample",
+  "value": 26,
+  "unit": "%",
+  "source": "web:McLean, Pontiff 2016 JF",
+  "note": "external source, not a desk number"
+ },
+ {
+  "label": "Decline of anomaly returns after publication",
+  "value": 58,
+  "unit": "%",
+  "source": "web:McLean, Pontiff 2016 JF",
+  "note": "external source, not a desk number"
+ },
+ {
+  "label": "Anomalies failing t 1.96",
+  "value": 65,
+  "unit": "% of 452",
+  "source": "web:Hou, Xue, Zhang 2020 RFS",
+  "note": "external source, not a desk number"
+ },
+ {
+  "label": "Anomalies failing multiple-testing hurdle",
+  "value": 82,
+  "unit": "% of 452",
+  "source": "web:Hou, Xue, Zhang 2020 RFS",
+  "note": "external source, not a desk number"
+ },
+ {
+  "label": "Anomalies that replicate (CAPM alpha)",
+  "value": 82.4,
+  "unit": "%",
+  "source": "web:Jensen, Kelly, Pedersen 2023 JF, secondary summary",
+  "note": "external source, not a desk number"
+ },
+ {
+  "label": "Average anomaly net of costs after publication",
+  "value": 4,
+  "unit": "bp a month",
+  "source": "web:Chen, Velikov 2023 JFQA",
+  "note": "external source, not a desk number"
+ },
+ {
+  "label": "Median anomaly, non-micro stocks after 2005, gross",
+  "value": 7,
+  "unit": "bp a month",
+  "source": "web:Chen, Welch 2026, arXiv 2607.06502",
+  "note": "external source, not a desk number"
+ },
+ {
+  "label": "SG CTA Index Sharpe since 2000",
+  "value": 0.56,
+  "unit": "Sharpe",
+  "source": "web:CFM blog, https://www.cfm.com/steady-trends-the-reality-of-cta-return-dispersion/",
+  "note": "external source, not a desk number"
+ },
+ {
+  "label": "Sharadar bundle, full history",
+  "value": 69,
+  "unit": "USD a month",
+  "source": "web:https://sharadar.com/subscribe",
+  "note": "external source, not a desk number"
+ }
+]

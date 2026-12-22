@@ -1,0 +1,1535 @@
+[
+ {
+  "label": "portfolio_core: excess Sharpe, full",
+  "value": 0.8645,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "portfolio_core: excess Sharpe, 95% low",
+  "value": 0.4161,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "portfolio_core: excess Sharpe, 95% high",
+  "value": 1.2999,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "portfolio_core: excess Sharpe, before 2022",
+  "value": 0.9922,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "portfolio_core: excess Sharpe, 2022 on",
+  "value": 0.5294,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "portfolio_core: alpha ratio",
+  "value": 0.4136,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "portfolio_core: alpha a year",
+  "value": 3.9135,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "portfolio_core: alpha t",
+  "value": 1.7336,
+  "unit": "t",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "Newey-West, 21 lags"
+ },
+ {
+  "label": "portfolio_core: worst drawdown",
+  "value": -21.561,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "total return"
+ },
+ {
+  "label": "portfolio_core: best 10 days share of profit",
+  "value": 20.6185,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "sum of excess returns"
+ },
+ {
+  "label": "portfolio_core: skew",
+  "value": -0.385,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core: excess kurtosis",
+  "value": 4.6697,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core: shrunk Sharpe",
+  "value": 0.654,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "portfolio_core: P(Sharpe>0.3)",
+  "value": 96.3542,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "portfolio_core: P(Sharpe>0.3), 2022 on only",
+  "value": 41.6302,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "portfolio_core: P(alpha ratio>0.3)",
+  "value": 42.9,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "prior N(0,0.3)"
+ },
+ {
+  "label": "portfolio_core: P(alpha ratio>0.3), stressed",
+  "value": 21.4,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "double cost, development years half weight, 2.5 points survivorship off the two stock momentum books"
+ },
+ {
+  "label": "portfolio_core: years to prove Sharpe>0, at estimate",
+  "value": 8.272,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "portfolio_core: years to prove Sharpe>0, at half",
+  "value": 33.0878,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "portfolio_core: years to prove alpha>0, at estimate",
+  "value": 36.1339,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "portfolio_core: years to prove alpha>0, at half",
+  "value": 144.5356,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "portfolio_core: power of 12-month alpha test",
+  "value": 10.9122,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "if the estimate is true"
+ },
+ {
+  "label": "portfolio_core: deflated Sharpe, 1450 trials",
+  "value": 0.5494,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "portfolio_core: deflated alpha ratio, 1450 trials",
+  "value": 0.0453,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: excess Sharpe, full",
+  "value": 0.781,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: excess Sharpe, 95% low",
+  "value": 0.3876,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: excess Sharpe, 95% high",
+  "value": 1.1792,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: excess Sharpe, before 2022",
+  "value": 0.8049,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: excess Sharpe, 2022 on",
+  "value": 0.7681,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: alpha ratio",
+  "value": 0.4764,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: alpha a year",
+  "value": 2.0281,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: alpha t",
+  "value": 1.6304,
+  "unit": "t",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "Newey-West, 21 lags"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: worst drawdown",
+  "value": -5.1759,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "total return"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: best 10 days share of profit",
+  "value": 70.7481,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "sum of excess returns"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: skew",
+  "value": 3.8993,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt_1540: excess kurtosis",
+  "value": 71.4629,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt_1540: shrunk Sharpe",
+  "value": 0.6208,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: P(Sharpe>0.3)",
+  "value": 96.176,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: P(Sharpe>0.3), 2022 on only",
+  "value": 83.7283,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: P(alpha ratio>0.3)",
+  "value": 43.5,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "prior N(0,0.3)"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: P(alpha ratio>0.3), stressed",
+  "value": 37.4,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "double cost, development years half weight, 2.5 points survivorship off the two stock momentum books"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: years to prove Sharpe>0, at estimate",
+  "value": 10.1369,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: years to prove Sharpe>0, at half",
+  "value": 40.5477,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: years to prove alpha>0, at estimate",
+  "value": 27.2379,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: years to prove alpha>0, at half",
+  "value": 108.9515,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: power of 12-month alpha test",
+  "value": 12.1318,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "if the estimate is true"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: deflated Sharpe, 1450 trials",
+  "value": 0.1996,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: deflated alpha ratio, 1450 trials",
+  "value": 0.0371,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "meanrev_etf_opt: excess Sharpe, full",
+  "value": 0.6536,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "meanrev_etf_opt: excess Sharpe, 95% low",
+  "value": 0.2259,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "meanrev_etf_opt: excess Sharpe, 95% high",
+  "value": 1.1121,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "meanrev_etf_opt: excess Sharpe, before 2022",
+  "value": 0.7851,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "meanrev_etf_opt: excess Sharpe, 2022 on",
+  "value": 0.2589,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "meanrev_etf_opt: alpha ratio",
+  "value": 0.2919,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "meanrev_etf_opt: alpha a year",
+  "value": 2.2131,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "meanrev_etf_opt: alpha t",
+  "value": 1.1467,
+  "unit": "t",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "Newey-West, 21 lags"
+ },
+ {
+  "label": "meanrev_etf_opt: worst drawdown",
+  "value": -17.4109,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "total return"
+ },
+ {
+  "label": "meanrev_etf_opt: best 10 days share of profit",
+  "value": 40.5171,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "sum of excess returns"
+ },
+ {
+  "label": "meanrev_etf_opt: skew",
+  "value": -0.3668,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt: excess kurtosis",
+  "value": 19.7111,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt: shrunk Sharpe",
+  "value": 0.493,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "meanrev_etf_opt: P(Sharpe>0.3)",
+  "value": 83.4889,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "meanrev_etf_opt: P(Sharpe>0.3), 2022 on only",
+  "value": 26.6832,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "meanrev_etf_opt: P(alpha ratio>0.3)",
+  "value": 26.3,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "prior N(0,0.3)"
+ },
+ {
+  "label": "meanrev_etf_opt: P(alpha ratio>0.3), stressed",
+  "value": 9.0,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "double cost, development years half weight, 2.5 points survivorship off the two stock momentum books"
+ },
+ {
+  "label": "meanrev_etf_opt: years to prove Sharpe>0, at estimate",
+  "value": 14.4711,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "meanrev_etf_opt: years to prove Sharpe>0, at half",
+  "value": 57.8843,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "meanrev_etf_opt: years to prove alpha>0, at estimate",
+  "value": 72.5602,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "meanrev_etf_opt: years to prove alpha>0, at half",
+  "value": 290.2409,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "meanrev_etf_opt: power of 12-month alpha test",
+  "value": 8.8035,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "if the estimate is true"
+ },
+ {
+  "label": "meanrev_etf_opt: deflated Sharpe, 1450 trials",
+  "value": 0.2287,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "meanrev_etf_opt: deflated alpha ratio, 1450 trials",
+  "value": 0.0141,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "mom_rot_ndx100: excess Sharpe, full",
+  "value": 0.8226,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "mom_rot_ndx100: excess Sharpe, 95% low",
+  "value": 0.3791,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "mom_rot_ndx100: excess Sharpe, 95% high",
+  "value": 1.275,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "mom_rot_ndx100: excess Sharpe, before 2022",
+  "value": 0.9943,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "mom_rot_ndx100: excess Sharpe, 2022 on",
+  "value": 0.6066,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "mom_rot_ndx100: alpha ratio",
+  "value": 0.2954,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "mom_rot_ndx100: alpha a year",
+  "value": 6.5044,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "mom_rot_ndx100: alpha t",
+  "value": 1.2377,
+  "unit": "t",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "Newey-West, 21 lags"
+ },
+ {
+  "label": "mom_rot_ndx100: worst drawdown",
+  "value": -45.0951,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "total return"
+ },
+ {
+  "label": "mom_rot_ndx100: best 10 days share of profit",
+  "value": 25.1469,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "sum of excess returns"
+ },
+ {
+  "label": "mom_rot_ndx100: skew",
+  "value": -0.1094,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100: excess kurtosis",
+  "value": 5.8777,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100: shrunk Sharpe",
+  "value": 0.6178,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "mom_rot_ndx100: P(Sharpe>0.3)",
+  "value": 94.4305,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "mom_rot_ndx100: P(Sharpe>0.3), 2022 on only",
+  "value": 48.3752,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "mom_rot_ndx100: P(alpha ratio>0.3)",
+  "value": 26.3,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "prior N(0,0.3)"
+ },
+ {
+  "label": "mom_rot_ndx100: P(alpha ratio>0.3), stressed",
+  "value": 15.9,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "double cost, development years half weight, 2.5 points survivorship off the two stock momentum books"
+ },
+ {
+  "label": "mom_rot_ndx100: years to prove Sharpe>0, at estimate",
+  "value": 9.1367,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "mom_rot_ndx100: years to prove Sharpe>0, at half",
+  "value": 36.5467,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "mom_rot_ndx100: years to prove alpha>0, at estimate",
+  "value": 70.8474,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "mom_rot_ndx100: years to prove alpha>0, at half",
+  "value": 283.3895,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "mom_rot_ndx100: power of 12-month alpha test",
+  "value": 8.8597,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "if the estimate is true"
+ },
+ {
+  "label": "mom_rot_ndx100: deflated Sharpe, 1450 trials",
+  "value": 0.5034,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "mom_rot_ndx100: deflated alpha ratio, 1450 trials",
+  "value": 0.0158,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "mom_rot_sp500: excess Sharpe, full",
+  "value": 0.5541,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "mom_rot_sp500: excess Sharpe, 95% low",
+  "value": 0.1686,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "mom_rot_sp500: excess Sharpe, 95% high",
+  "value": 0.9397,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "mom_rot_sp500: excess Sharpe, before 2022",
+  "value": 0.5553,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "mom_rot_sp500: excess Sharpe, 2022 on",
+  "value": 0.5891,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "mom_rot_sp500: alpha ratio",
+  "value": 0.2843,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "mom_rot_sp500: alpha a year",
+  "value": 6.9758,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "mom_rot_sp500: alpha t",
+  "value": 1.4473,
+  "unit": "t",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "Newey-West, 21 lags"
+ },
+ {
+  "label": "mom_rot_sp500: worst drawdown",
+  "value": -65.1615,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "total return"
+ },
+ {
+  "label": "mom_rot_sp500: best 10 days share of profit",
+  "value": 29.8986,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "sum of excess returns"
+ },
+ {
+  "label": "mom_rot_sp500: skew",
+  "value": -0.1513,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500: excess kurtosis",
+  "value": 4.961,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500: shrunk Sharpe",
+  "value": 0.4475,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "mom_rot_sp500: P(Sharpe>0.3)",
+  "value": 79.977,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "mom_rot_sp500: P(Sharpe>0.3), 2022 on only",
+  "value": 48.065,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "mom_rot_sp500: P(alpha ratio>0.3)",
+  "value": 27.2,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "prior N(0,0.3)"
+ },
+ {
+  "label": "mom_rot_sp500: P(alpha ratio>0.3), stressed",
+  "value": 14.9,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "double cost, development years half weight, 2.5 points survivorship off the two stock momentum books"
+ },
+ {
+  "label": "mom_rot_sp500: years to prove Sharpe>0, at estimate",
+  "value": 20.1367,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "mom_rot_sp500: years to prove Sharpe>0, at half",
+  "value": 80.547,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "mom_rot_sp500: years to prove alpha>0, at estimate",
+  "value": 76.4964,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "mom_rot_sp500: years to prove alpha>0, at half",
+  "value": 305.9857,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "mom_rot_sp500: power of 12-month alpha test",
+  "value": 8.6826,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "if the estimate is true"
+ },
+ {
+  "label": "mom_rot_sp500: deflated Sharpe, 1450 trials",
+  "value": 0.2227,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "mom_rot_sp500: deflated alpha ratio, 1450 trials",
+  "value": 0.0212,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "vix_term_regime: excess Sharpe, full",
+  "value": 0.6259,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "vix_term_regime: excess Sharpe, 95% low",
+  "value": 0.1493,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "vix_term_regime: excess Sharpe, 95% high",
+  "value": 1.1132,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "vix_term_regime: excess Sharpe, before 2022",
+  "value": 0.924,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "vix_term_regime: excess Sharpe, 2022 on",
+  "value": 0.0064,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "vix_term_regime: alpha ratio",
+  "value": 0.1764,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "vix_term_regime: alpha a year",
+  "value": 1.508,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "vix_term_regime: alpha t",
+  "value": 0.681,
+  "unit": "t",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "Newey-West, 21 lags"
+ },
+ {
+  "label": "vix_term_regime: worst drawdown",
+  "value": -33.9654,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "total return"
+ },
+ {
+  "label": "vix_term_regime: best 10 days share of profit",
+  "value": 27.4369,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "sum of excess returns"
+ },
+ {
+  "label": "vix_term_regime: skew",
+  "value": -0.4812,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "vix_term_regime: excess kurtosis",
+  "value": 5.0687,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "vix_term_regime: shrunk Sharpe",
+  "value": 0.4532,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "vix_term_regime: P(Sharpe>0.3)",
+  "value": 76.6962,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "vix_term_regime: P(Sharpe>0.3), 2022 on only",
+  "value": 17.2554,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "vix_term_regime: P(alpha ratio>0.3)",
+  "value": 14.9,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "prior N(0,0.3)"
+ },
+ {
+  "label": "vix_term_regime: P(alpha ratio>0.3), stressed",
+  "value": 6.0,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "double cost, development years half weight, 2.5 points survivorship off the two stock momentum books"
+ },
+ {
+  "label": "vix_term_regime: years to prove Sharpe>0, at estimate",
+  "value": 15.7828,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "vix_term_regime: years to prove Sharpe>0, at half",
+  "value": 63.131,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "vix_term_regime: years to prove alpha>0, at estimate",
+  "value": 198.7212,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "vix_term_regime: years to prove alpha>0, at half",
+  "value": 794.8846,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "vix_term_regime: power of 12-month alpha test",
+  "value": 7.0989,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "if the estimate is true"
+ },
+ {
+  "label": "vix_term_regime: deflated Sharpe, 1450 trials",
+  "value": 0.2186,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "vix_term_regime: deflated alpha ratio, 1450 trials",
+  "value": 0.0042,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "portfolio_multi: excess Sharpe, full",
+  "value": 0.9529,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "portfolio_multi: excess Sharpe, 95% low",
+  "value": 0.4891,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "portfolio_multi: excess Sharpe, 95% high",
+  "value": 1.423,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "portfolio_multi: excess Sharpe, before 2022",
+  "value": 1.1512,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "portfolio_multi: excess Sharpe, 2022 on",
+  "value": 0.4906,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "portfolio_multi: alpha ratio",
+  "value": 0.5876,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "portfolio_multi: alpha a year",
+  "value": 0.4498,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "portfolio_multi: alpha t",
+  "value": 2.4292,
+  "unit": "t",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "Newey-West, 21 lags"
+ },
+ {
+  "label": "portfolio_multi: worst drawdown",
+  "value": -1.7005,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "total return"
+ },
+ {
+  "label": "portfolio_multi: best 10 days share of profit",
+  "value": 22.9392,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "sum of excess returns"
+ },
+ {
+  "label": "portfolio_multi: skew",
+  "value": -0.1708,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_multi: excess kurtosis",
+  "value": 7.8285,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_multi: shrunk Sharpe",
+  "value": 0.7082,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "portfolio_multi: P(Sharpe>0.3)",
+  "value": 97.7981,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "portfolio_multi: P(Sharpe>0.3), 2022 on only",
+  "value": 41.5245,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "portfolio_multi: P(alpha ratio>0.3)",
+  "value": 64.3,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "prior N(0,0.3)"
+ },
+ {
+  "label": "portfolio_multi: P(alpha ratio>0.3), stressed",
+  "value": 19.2,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "double cost, development years half weight, 2.5 points survivorship off the two stock momentum books"
+ },
+ {
+  "label": "portfolio_multi: years to prove Sharpe>0, at estimate",
+  "value": 6.8093,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "portfolio_multi: years to prove Sharpe>0, at half",
+  "value": 27.2372,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "portfolio_multi: years to prove alpha>0, at estimate",
+  "value": 17.9037,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "portfolio_multi: years to prove alpha>0, at half",
+  "value": 71.6147,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "portfolio_multi: power of 12-month alpha test",
+  "value": 14.5208,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "if the estimate is true"
+ },
+ {
+  "label": "portfolio_multi: deflated Sharpe, 1450 trials",
+  "value": 0.6834,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "portfolio_multi: deflated alpha ratio, 1450 trials",
+  "value": 0.161,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "orb_dax_futures: excess Sharpe, full",
+  "value": 0.5687,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "orb_dax_futures: excess Sharpe, 95% low",
+  "value": -0.0105,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "orb_dax_futures: excess Sharpe, 95% high",
+  "value": 1.1401,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "orb_dax_futures: excess Sharpe, before 2022",
+  "value": 0.265,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "orb_dax_futures: excess Sharpe, 2022 on",
+  "value": 0.8931,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "orb_dax_futures: alpha ratio",
+  "value": 0.6154,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "orb_dax_futures: alpha a year",
+  "value": 6.1941,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "exploratory; full out-of-sample record to 2026-12-11, net, excess of T-bill"
+ },
+ {
+  "label": "orb_dax_futures: alpha t",
+  "value": 1.9482,
+  "unit": "t",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "Newey-West, 21 lags"
+ },
+ {
+  "label": "orb_dax_futures: worst drawdown",
+  "value": -22.3934,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "total return"
+ },
+ {
+  "label": "orb_dax_futures: best 10 days share of profit",
+  "value": 65.304,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": "sum of excess returns"
+ },
+ {
+  "label": "orb_dax_futures: skew",
+  "value": 1.4561,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "orb_dax_futures: excess kurtosis",
+  "value": 11.3883,
+  "unit": "",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "orb_dax_futures: shrunk Sharpe",
+  "value": 0.3717,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "orb_dax_futures: P(Sharpe>0.3)",
+  "value": 61.964,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "orb_dax_futures: P(Sharpe>0.3), 2022 on only",
+  "value": 70.056,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "prior N(0,0.4)"
+ },
+ {
+  "label": "orb_dax_futures: P(alpha ratio>0.3)",
+  "value": 53.3,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "prior N(0,0.3)"
+ },
+ {
+  "label": "orb_dax_futures: P(alpha ratio>0.3), stressed",
+  "value": 35.0,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "double cost, development years half weight, 2.5 points survivorship off the two stock momentum books"
+ },
+ {
+  "label": "orb_dax_futures: years to prove Sharpe>0, at estimate",
+  "value": 19.118,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "orb_dax_futures: years to prove Sharpe>0, at half",
+  "value": 76.4721,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "orb_dax_futures: years to prove alpha>0, at estimate",
+  "value": 16.3226,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "orb_dax_futures: years to prove alpha>0, at half",
+  "value": 65.2904,
+  "unit": "years",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power, 5% one-sided"
+ },
+ {
+  "label": "orb_dax_futures: power of 12-month alpha test",
+  "value": 15.1644,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "if the estimate is true"
+ },
+ {
+  "label": "orb_dax_futures: deflated Sharpe, 1450 trials",
+  "value": 0.0576,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "orb_dax_futures: deflated alpha ratio, 1450 trials",
+  "value": 0.0827,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "null variance"
+ },
+ {
+  "label": "mom_rot_ndx100: alpha vs QQQ+MOM, full",
+  "value": 4.234,
+  "unit": "% a year",
+  "source": "computed:<teams>/A_evidence/a2_factors.py",
+  "note": "t 0.86; factors end 2026-10-30"
+ },
+ {
+  "label": "mom_rot_ndx100: alpha vs QQQ+MOM, 2022on",
+  "value": 5.4424,
+  "unit": "% a year",
+  "source": "computed:<teams>/A_evidence/a2_factors.py",
+  "note": "t 0.47; factors end 2026-10-30"
+ },
+ {
+  "label": "mom_rot_ndx100: alpha vs FF5+MOM, full",
+  "value": 10.7931,
+  "unit": "% a year",
+  "source": "computed:<teams>/A_evidence/a2_factors.py",
+  "note": "t 2.09; factors end 2026-10-30"
+ },
+ {
+  "label": "mom_rot_ndx100: alpha vs FF5+MOM, 2022on",
+  "value": 8.0829,
+  "unit": "% a year",
+  "source": "computed:<teams>/A_evidence/a2_factors.py",
+  "note": "t 0.66; factors end 2026-10-30"
+ },
+ {
+  "label": "portfolio_core: alpha vs QQQ+MOM, full",
+  "value": 2.3133,
+  "unit": "% a year",
+  "source": "computed:<teams>/A_evidence/a2_factors.py",
+  "note": "t 1.07; factors end 2026-10-30"
+ },
+ {
+  "label": "portfolio_core: alpha vs QQQ+MOM, 2022on",
+  "value": 1.9512,
+  "unit": "% a year",
+  "source": "computed:<teams>/A_evidence/a2_factors.py",
+  "note": "t 0.54; factors end 2026-10-30"
+ },
+ {
+  "label": "mom_rot_sp500: alpha vs FF5+MOM, full",
+  "value": 6.6417,
+  "unit": "% a year",
+  "source": "computed:<teams>/A_evidence/a2_factors.py",
+  "note": "t 1.56; factors end 2026-10-30"
+ },
+ {
+  "label": "mom_rot_sp500: alpha vs FF5+MOM, 2022on",
+  "value": 5.1881,
+  "unit": "% a year",
+  "source": "computed:<teams>/A_evidence/a2_factors.py",
+  "note": "t 0.44; factors end 2026-10-30"
+ },
+ {
+  "label": "mom_rot_ndx100: tripwire, 12-month drawdown at 1% level",
+  "value": -54.8361,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a4_paper_rules.py",
+  "note": "record bootstrap; reversal is the SPY/QQQ record, live book holds four ETFs; dual momentum from the 21 Dec file"
+ },
+ {
+  "label": "mom_rot_sp500: tripwire, 12-month drawdown at 1% level",
+  "value": -54.5016,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a4_paper_rules.py",
+  "note": "record bootstrap; reversal is the SPY/QQQ record, live book holds four ETFs; dual momentum from the 21 Dec file"
+ },
+ {
+  "label": "mom_rot_sectors: tripwire, 12-month drawdown at 1% level",
+  "value": -47.001,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a4_paper_rules.py",
+  "note": "record bootstrap; reversal is the SPY/QQQ record, live book holds four ETFs; dual momentum from the 21 Dec file"
+ },
+ {
+  "label": "dual_momentum_etf: tripwire, 12-month drawdown at 1% level",
+  "value": -35.5813,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a4_paper_rules.py",
+  "note": "record bootstrap; reversal is the SPY/QQQ record, live book holds four ETFs; dual momentum from the 21 Dec file"
+ },
+ {
+  "label": "meanrev_etf_opt_1540: tripwire, 12-month drawdown at 1% level",
+  "value": -6.7506,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a4_paper_rules.py",
+  "note": "record bootstrap; reversal is the SPY/QQQ record, live book holds four ETFs; dual momentum from the 21 Dec file"
+ },
+ {
+  "label": "portfolio_core: tripwire, 12-month drawdown at 1% level",
+  "value": -26.782,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a4_paper_rules.py",
+  "note": "record bootstrap; reversal is the SPY/QQQ record, live book holds four ETFs; dual momentum from the 21 Dec file"
+ },
+ {
+  "label": "smallest Sharpe detectable in 6 months",
+  "value": 3.52,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power"
+ },
+ {
+  "label": "smallest Sharpe detectable in 12 months",
+  "value": 2.49,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power"
+ },
+ {
+  "label": "smallest Sharpe detectable in 5 years",
+  "value": 1.11,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power"
+ },
+ {
+  "label": "smallest Sharpe detectable in 10 years",
+  "value": 0.79,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": "80% power"
+ },
+ {
+  "label": "Sharpe needed for deflated 0.95, 16 years, 5015 trials",
+  "value": 1.32,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": ""
+ },
+ {
+  "label": "Sharpe needed for deflated 0.95, 16 years, 1450 trials",
+  "value": 1.24,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": ""
+ },
+ {
+  "label": "SPY excess Sharpe in the core window",
+  "value": 0.7833,
+  "unit": "ratio",
+  "source": "computed:<teams>/A_evidence/a1_stats.py",
+  "note": ""
+ },
+ {
+  "label": "SPY deflated Sharpe in the core window, 1450 trials",
+  "value": 0.42,
+  "unit": "probability",
+  "source": "computed:<teams>/A_evidence/a3_power_bayes.py",
+  "note": ""
+ },
+ {
+  "label": "15:40 reversal: alpha without 2020 and 2022",
+  "value": 0.06,
+  "unit": "% a year",
+  "source": "computed:<teams>/A_evidence/a5_extra.py",
+  "note": "t 0.07; excluded years picked after seeing them"
+ },
+ {
+  "label": "proposed rule, true alpha ratio 0.0: stopped within 3 years",
+  "value": 27.9725,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a4_paper_rules.py",
+  "note": "simulation, futility and promotion rules only"
+ },
+ {
+  "label": "proposed rule, true alpha ratio 0.0: promoted within 10 years",
+  "value": 3.6375,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a4_paper_rules.py",
+  "note": ""
+ },
+ {
+  "label": "proposed rule, true alpha ratio 0.5: stopped within 3 years",
+  "value": 9.8325,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a4_paper_rules.py",
+  "note": "simulation, futility and promotion rules only"
+ },
+ {
+  "label": "proposed rule, true alpha ratio 0.5: promoted within 10 years",
+  "value": 32.2275,
+  "unit": "%",
+  "source": "computed:<teams>/A_evidence/a4_paper_rules.py",
+  "note": ""
+ }
+]

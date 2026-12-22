@@ -1,6 +1,8 @@
 # QuantDesk: notes for contributors and AI assistants
 
 - Read `docs/PLAN.md` first; strategy logic is explained in `docs/STRATEGIES.md`.
+- Direction of the research (owner's decision of 22 Dec 2026, verdicts on every strategy, what is and is not
+  pursued): `docs/research/department-review-2026-12/DECISION.md`. Read it before proposing strategy work.
 - Backtest contract: strategies return target weights at the close of day t; the engine applies them
   to t+1 returns. Never use data after t inside `run()`. Add a look-ahead test for new strategies.
   Orders for the close must be in by 15:50 ET, so a rule whose signal needs the day-t close is only
