@@ -1,0 +1,3 @@
+date,unit,book,symbol,side,qty,price,kind,slippage_bp
+2026-12-22,mom_rot_ndx100,mom_rot_ndx100,MRNA,buy,3,249.3,exec,-0.40100913
+2026-12-22,mom_rot_sp500,mom_rot_sp500,MRNA,buy,2,249.3,exec,-0.40100913
