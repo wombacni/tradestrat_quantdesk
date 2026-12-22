@@ -214,3 +214,28 @@ computed, and none of it argues against the goal: it is where the next attempt s
 
 All of these have entries in `docs/research/knowledge_base.yaml`.
 
+
+## 10. Precision notes on sections 2 and 4 (added after the documentation audit, 22 Dec 2026)
+
+The audit (`docs/research/AUDIT-2026-12-22.md`, section 3) found places where this record is less exact than
+the team reports it summarises. None changes a verdict or a decision. The earlier text is left as written;
+read it with these notes.
+
+1. **Two windows side by side.** Section 2 quotes team A's figures for the whole record to 11 Dec 2026 (index
+   reversal 0.78, core book 0.86, `portfolio_multi` 0.95). The corrected table in `docs/STRATEGIES.md` quotes the
+   record headlines (0.80 for 2016 to 2021, 0.99 and 1.15 for 2010 to 2021). Both are right for their window.
+   "The best reaches 0.95" refers to the whole-record figure.
+2. **The 15:38 figure.** "0.60 if decided at 15:38" is team C's figure for 2016 to 2021, where the 15:40 figure
+   is 0.80, not 0.78.
+3. **Financing in the leverage paragraph.** Team D computed its drawdown table with T-bill plus 1.5%; the
+   protocol's rate since amendment A1 is T-bill plus 2.5%. The conclusion (the drawdown, not the financing, is
+   what rules leverage out) does not depend on the rate.
+4. **"Data to 2021 only".** True for the new ideas of teams E, F and G. Team D chose among 32 books on 2010 to
+   2021 and then reported the chosen one on 2022 to 2026 (labelled semi-out-of-sample), and team C printed one
+   2016 to 2026 figure for a new variant (section 6).
+5. **"Closest miss of all 43 tests"** for `multi_premium` is the lead's reading. Under ruling C23 it is Tier C,
+   and the red team's annex names `muni_cef_january` as the nearest miss of its own falsifier.
+6. **Drawdown of the S&P 500 momentum book.** -65% is team A's figure for the whole record; team D reports -42%
+   for 2010 to 2026.
+7. **Quality "stood out"** on the measure long leg minus market. On the alpha of the long leg the same file
+   shows low risk (t 3.87) ahead of quality (3.82) and profitability (3.14).

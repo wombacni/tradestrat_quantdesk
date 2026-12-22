@@ -10,7 +10,7 @@ are a Nasdaq-100 momentum book, an index reversal rule and a diversified premia 
 [below](#the-strategies-most-promising-first) says what each has shown and what it has not.
 
 The site (market overview, research desk, paper books) is static and is published with GitHub Pages from this
-repository: `https://<owner>.github.io/tradestrat_quantdesk/`.
+repository: `https://wombacni.github.io/tradestrat_quantdesk/`.
 
 | | | As of |
 |---|---|---|
