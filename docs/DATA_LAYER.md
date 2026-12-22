@@ -235,6 +235,12 @@ close run from vendor-adjusted series: TD `adjust=all` as primary, Yahoo adjuste
 - **Payout recorded by one vendor only.** Twelve Data records a fund's payout days after the ex-date. A payout
   of the last 10 sessions that only Yahoo has is applied to the Twelve Data series (`with_recent_payouts`), so
   the fall is not shown as a market move (21 Dec 2026: XLP -1.1 %, not -2.1 %; 11 sector funds and RSP).
+- **Futures, change of contract.** Yahoo's continuous futures switch delivery month overnight, and the previous close
+  is then that of the old month (22 Dec 2026: Brent +0.4 % shown by Yahoo, +2.6 % in one contract). The 5-minute history
+  is of one contract, so its bar at settlement gives the right previous close (`Quote.contract_prev`, kept per date in
+  `state.json`); `join_contracts` scales the earlier history when the two differ by more than 0.3 %.
+- **High and low of the day** (futures, indices, VIX) come from the 5-minute bars and are shown only when Yahoo's daily bar
+  confirms them within 0.3 %.
 - **Factor check.** The adjustment factor `close_adj / close_raw` is compared between TD and Yahoo over
   the last 30 days. A difference of more than 0.2 % gives the flag `adjustment_mismatch` (and the TD
   factor is used).

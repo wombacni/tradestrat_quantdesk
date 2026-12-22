@@ -335,3 +335,14 @@ def test_a_payout_only_yahoo_has_recorded_is_applied_to_the_history():
     old = td.copy()
     old.loc[old.index[:5], "close_adj"] *= 0.99
     pd.testing.assert_frame_equal(run.with_recent_payouts(td, old), td)
+
+
+def test_a_change_of_contract_is_no_market_move():
+    days = pd.to_datetime(["2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23"])
+    px = pd.Series([90.02, 90.61, 90.97, 92.0], index=days)
+    out = run.join_contracts(px, {"2026-12-22": 88.55, "2026-12-23": 90.95})
+    r = out.pct_change()
+    assert abs(r.iloc[2] - (90.97 / 88.55 - 1)) < 1e-12      # the return of one contract
+    assert abs(r.iloc[1] - (90.61 / 90.02 - 1)) < 1e-12      # earlier returns are untouched
+    assert out.iloc[-1] == 92.0 and abs(r.iloc[3] - (92.0 / 90.97 - 1)) < 1e-12  # rounding ignored
+    pd.testing.assert_series_equal(run.join_contracts(px, {}), px)

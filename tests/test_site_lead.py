@@ -39,7 +39,7 @@ def js(tmp_path, expression, data, now=NOW):
         shutil.copy(f, tmp_path / f.name)
     (tmp_path / "package.json").write_text('{"type": "module"}')
     (tmp_path / "t.js").write_text(
-        'import { leadLine, leadCandidates, priceTime } from "./lead.js";\n'
+        'import { leadLine, pickLead, priceTime } from "./lead.js";\n'
         f"const d = {json.dumps(data)}, now = Date.parse({json.dumps(now)});\n"
         f"console.log(JSON.stringify({expression}));\n"
     )
@@ -54,7 +54,7 @@ def lead(tmp_path, assets, world=(), now=NOW):
 
 def test_one_short_sentence_with_the_day_of_the_price(tmp_path):
     assert (
-        lead(tmp_path, [asset("^GSPC", 0.00655, 0.4, 7349.16)])
+        lead(tmp_path, [asset("^GSPC", 0.00655, 0.7, 7349.16)])
         == "The S&P 500 closed 0.7% higher on Monday at 7,349."
     )
     assert (
@@ -132,3 +132,57 @@ def test_live_prices_and_closing_prices_are_on_separate_tabs():
     assert '["sectors", "Sectors & stocks"]' in market
     assert "barely moved" not in market
     assert "closing prices" in (ASSETS / "radar.js").read_text()
+
+
+def test_the_headline_names_a_peak_the_price_has_left(tmp_path):
+    a = live("BZ=F", 0.0274, 0.98, 90.97)
+    a["sigma_day"] = 0.028
+    a["src"]["range"] = {"high": 92.02, "high_at": "2026-12-22T13:10:00Z",
+                         "low": 88.13, "low_at": "2026-12-21T23:00:00Z"}
+    assert lead(tmp_path, [a]) == (
+        "Brent crude is up 2.7% today at $90.97, after a high of $92.02.")
+    a["last"] = 91.9  # still near the high: nothing to add
+    assert lead(tmp_path, [a]) == "Brent crude is up 2.7% today at $91.90."
+
+
+def index(ticker, ret, sigma, rv_mean, **kw):
+    return {**live(ticker, ret, sigma, 27408, **kw), "rv_mean": rv_mean}
+
+
+def why(tmp_path, assets):
+    pick = "(({id, why}) => ({id, why}))(pickLead(d, now))"
+    c = js(tmp_path, pick, {"assets": assets, "world": []})
+    return c["id"], c["why"]
+
+
+def test_stocks_lead_over_an_ordinary_move_of_oil(tmp_path):
+    """22 Dec 2026, 17:42: Brent moved exactly as usual, the Nasdaq fell 1.8 %."""
+    day = [index("^GSPC", -0.0067, -0.42, 0.142), index("^NDX", -0.0176, -0.76, 0.2),
+           live("BZ=F", 0.0278, 1.0, 91.2),
+           live("XLK", -0.0291, -1.0, name="Technology", group="Sectors")]
+    assert why(tmp_path, day) == ("^NDX", "stocks")
+    assert lead(tmp_path, day) == (
+        "The Nasdaq 100 is down 1.8% today, with technology the weakest sector (\u22122.9%).")
+
+
+def test_a_real_outlier_leads_when_stocks_are_calm(tmp_path):
+    spx = index("^GSPC", 0.003, 0.2, 0.142)
+    assert why(tmp_path, [spx, live("GC=F", 0.031, 2.4, 3650)]) == ("GC=F", "event")
+    assert why(tmp_path, [spx, live("GC=F", 0.02, 1.6, 3650)]) == ("GC=F", "other")
+    # a sector at twice its normal day is no headline, at three times it is
+    small = {"name": "Utilities", "group": "Sectors"}
+    # while stocks are calm 1.5 is enough
+    assert why(tmp_path, [spx, live("XLU", 0.02, 2.4, **small)])[0] == "XLU"
+    busy = index("^GSPC", -0.012, -0.9, 0.142)
+    assert why(tmp_path, [busy, live("XLU", 0.02, 2.4, **small)]) == ("^GSPC", "stocks")
+    assert why(tmp_path, [busy, live("XLU", 0.03, 3.6, **small)]) == ("XLU", "event")
+
+
+def test_a_quiet_day_is_called_quiet(tmp_path):
+    day = [index("^GSPC", 0.002, 0.15, 0.142), live("GC=F", 0.005, 0.4, 3650)]
+    assert lead(tmp_path, day) == "A quiet day for stocks: the S&P 500 is up 0.2% today at 27,408."
+
+
+def test_headline_and_table_share_one_market():
+    market = (ASSETS / "market.js").read_text()
+    assert "pickLead(m, now)?.a" in market and 'label: "Top moves"' in market

@@ -31,6 +31,8 @@ class Quote:
     adjusted: str = "raw"                    # raw | split | all
     delay_min: int = 0
     fetched_utc: str = ""
+    day_range: dict | None = None            # {high, high_at, low, low_at}: checked, else None
+    contract_prev: float | None = None       # futures: previous settlement of TODAY'S contract
     flags: list[str] = field(default_factory=list)
 
     def __post_init__(self):
@@ -82,7 +84,8 @@ class Resolved:
         q = self.quote
         return {"id": q.source, "asof": q.ts_utc or q.fetched_utc, "final": q.is_final,
                 "vs": self.vs, "dev_bp": None if self.dev_bp is None else round(self.dev_bp, 2),
-                "flag": self.flag, "n": self.n, "flags": self.extra_flags}
+                "flag": self.flag, "n": self.n, "flags": self.extra_flags,
+                **({"range": q.day_range} if q.day_range else {})}
 
 
 @dataclass
