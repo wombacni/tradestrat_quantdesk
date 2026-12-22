@@ -966,7 +966,7 @@ body.has-ticker .shell { padding-bottom: calc(48px + 30px + env(safe-area-inset-
   .rd-t .rd-tr > .c-1d:not(.cur), .rd-t.h0 .rd-tr > .c-1y { display: none; }
 }
 @media (max-width: 940px) {
-  .rd-wait { min-height: 1100px; }
+  .rd-wait { min-height: 1320px; }
   .rd-grid { grid-template-columns: minmax(0, 1fr); }
   .rd-tr { grid-template-columns: minmax(0, 1fr) 80px repeat(4, 52px) 50px 56px; column-gap: 8px; }
   .rd-tr .c-why { grid-column: 1 / -1; margin-top: 2px; }
@@ -976,10 +976,12 @@ body.has-ticker .shell { padding-bottom: calc(48px + 30px + env(safe-area-inset-
 }
 @media (pointer: coarse) {
   .rd-seg.sm > button { min-height: 44px; min-width: 44px; }
+  .rd-page .selw select { height: 44px; }
   .rd-th button { min-height: 44px; }
   .rd-step { width: 44px; height: 44px; }
 }
 @media (max-width: 640px) {
+  .rd-wait { min-height: 1580px; }
   .rd-ctl { padding: 0 8px 10px; }
   .rd-shead { grid-template-columns: minmax(0, 1fr) 84px; grid-template-areas: "ax ex"; padding: 0 14px 6px; }
   .rd-shead > :first-child, .rd-shead .rd-fig { display: none; }

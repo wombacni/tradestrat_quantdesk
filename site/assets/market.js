@@ -4,7 +4,7 @@
 // Volatility is shown the way a trader uses it: "how big is a normal day / month, and is today unusual?"
 import { lineChart, rotationChart, miniChart, cssVar, fmtDate } from "./charts.js";
 import { mountTicker, unmountTicker } from "./ticker.js";
-import { overviewSlot, overviewPanel, radarView } from "./radar.js";
+import { overviewSlot, overviewPanel, radarView, loadIndex } from "./radar.js";
 import { $, $$, getJSON, pct, sgnPct, num, sgn, cls, esc, price, stat, head, bindInfo, seg, bindSeg, chips, level, zbar, toHome, homeZone, homeTime, tzParts, zonedToUtc, HOME_TZ, pageHead, longDate, gauge } from "./util.js";
 
 const state = { days: 252, group: "All", window: "1d", asset: null, per: "1d", tab: "unusual" };
@@ -96,6 +96,7 @@ export async function marketView(view, sub = "overview", arg = null, rest = [], 
     return;
   }
   let m;
+  if (sub === "overview") loadIndex(); // asked for alongside, so the sector panel is rarely late; never waited for
   try { m = await getJSON("data/market.json"); }
   catch (e) { unmountTicker(); view.innerHTML = `<div class="empty">No market data in this build yet.</div>`; return; }
   M = m; ctx = null;

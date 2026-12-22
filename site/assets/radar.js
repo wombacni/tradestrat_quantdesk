@@ -129,7 +129,7 @@ function drawOverview(slot, idx) {
         <div class="info" id="rd-i-sec">One row per sector, sorted by the figure shown. The bar is the sector fund from zero; every small tick below it is one of its S&amp;P 500 stocks on the same scale, blue when it moved more than twice its usual size. A marker at the edge means off the scale. <b>Against S&amp;P 500</b> shows the difference to the index in percentage points, <b>absolute</b> the plain return. Strongest and weakest are measured against the sector fund.</div>
         <div class="rd-ctl">${control("rd-hz", hzItems, state.h, "Time span")}${control("rd-mode", [["rel", "against S&P 500"], ["abs", "absolute"]], state.abs ? "abs" : "rel", "Figures", { radio: true })}</div>
         <div class="rd-shead" aria-hidden="true"><span>Sector</span><span class="rd-scale" id="rd-scale"></span><span class="rd-fig" id="rd-fighead"></span><span class="rd-ex">vs sector</span></div>
-        <ul class="rd-rows" id="rd-rows">${idx.sectors.map((s, si) => `<li data-si="${si}"><a class="rd-sr" href="${sectorHref(s.id)}"><span class="rd-nm" title="${esc(s.name)}">${esc(s.short || s.name)}<small></small></span><span class="rd-ax" aria-hidden="true"><u></u><b></b>${idx.members[si].map(() => "<i></i>").join("")}</span><span class="rd-fig n"><em></em><small></small></span><span class="rd-ex n" aria-hidden="true"><span></span><span></span></span></a></li>`).join("")}</ul>
+        <ul class="rd-rows" id="rd-rows" role="list">${idx.sectors.map((s, si) => `<li data-si="${si}"><a class="rd-sr" href="${sectorHref(s.id)}"><span class="rd-nm" title="${esc(s.name)}">${esc(s.short || s.name)}<small></small></span><span class="rd-ax" aria-hidden="true"><u></u><b></b>${idx.members[si].map(() => "<i></i>").join("")}</span><span class="rd-fig n"><em></em><small></small></span><span class="rd-ex n" aria-hidden="true"><span></span><span></span></span></a></li>`).join("")}</ul>
         <div class="rd-key" aria-hidden="true"><span><i class="k-bar"></i>sector</span><span><i class="k-tick"></i>its stocks</span><span><i class="k-tick far"></i>unusual</span></div>
       </section>
       <section class="pane rd-outp" aria-labelledby="rd-out-h">
@@ -316,7 +316,7 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
     <section class="pane rd-list mt" aria-label="Stocks">
       <div class="rd-lhead">${control("rd-tab", LTABS, tab, "Which stocks", { controls: "rd-table" })}${control("rd-vs", [["sector", "against sector"], ["market", "against market"]], state[vsKey], "Compare against", { radio: true })}</div>
       <div class="rd-lnote"><p id="rd-note"></p><span class="selw rd-sortsel"><select id="rd-sort" aria-label="Order of the list"><option value="">As listed</option>${HZL.map((l, i) => `<option value="${i}">By ${l}</option>`).join("")}<option value="rv">By volume</option><option value="volp">By volatility</option><option value="nm">By name</option></select></span></div>
-      <div id="rd-table"></div>
+      <div id="rd-table" role="tabpanel" aria-label="Stocks on this list"></div>
     </section></div>`;
 
   const scatKey = () => (isMkt && state.scat === "sector" ? "market" : state.scat);
@@ -551,7 +551,7 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
     <div class="rd-bar">${control("rd-hz", hzItems, state.h, "Time span")}</div>
     <section class="card"><div class="card-head"><div class="title-row"><h2>Relative line</h2>${infoButton("rd-i-rel", "Explain this chart")}</div><span class="meta" id="rd-linemeta"></span></div>
       <div class="info" id="rd-i-rel">The share price divided by the sector fund (solid) and by the S&amp;P 500 fund (dashed), both set to 100 at the start of the span shown. Rising means the stock did better. It compounds day by day, so it can differ from the simple differences in the table.</div>
-      <div id="rd-line" role="img"></div></section>
+      <div id="rd-line" role="group"></div></section>
     <section class="pane mt" aria-label="Five time spans"><div class="ph"><h2>Five time spans</h2><span class="r">differences in points</span>${infoButton("rd-i-five", "Explain these figures")}</div>
       <div class="info" id="rd-i-five">1D, 1W, 1M, 3M and 1Y are 1, 5, 21, 63 and 252 trading days; returns include dividends. × usual says how large the difference is against the stock’s own usual swing over the same span, after allowing for how strongly it normally follows: 1× is ordinary, beyond 2× (blue) is unusual. The bar runs to 4×, with marks at 2×.</div>
       <div id="rd-fivet"></div></section>
@@ -581,7 +581,6 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
   const line = () => {
     const el = $("#rd-line", view), h = state.h;
     if (!row.line) {
-      el.removeAttribute("role");
       el.innerHTML = `<p class="muted rd-noline">No price line today: lines are published only for stocks on one of the sector’s lists.</p>`;
       $("#rd-linemeta", view).textContent = "";
       return;
