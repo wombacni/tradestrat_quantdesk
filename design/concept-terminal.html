@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QuantDesk concept: terminal</title>
+<meta name="claude:search" content="A design concept for a personal market dashboard in the style of a modern trading terminal. Dense numbered panels show equities, commodities, rates, sectors, an exchange world map and a strategy table; selecting a row explains it in plain words. Black background with amber headings and monospace figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #000; --pane: #07090B; --line: #20252B; --line-2: #343B44;
+  --paper: #DAD5C6; --dim: #8C949E; --amber: #FFA028; --ice: #58C7F3; --up: #3DDC84; --down: #FF5F56;
+  --sans: "IBM Plex Sans Condensed", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --row: 30px;
+}
+* { box-sizing: border-box; }
+html { background: var(--black); color: var(--paper); font: 15px/1.35 var(--sans); -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+button, input { font: inherit; color: inherit; background: none; border: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: 1px solid var(--ice); outline-offset: -1px; }
+.n { font-family: var(--mono); font-size: 13.5px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.up { color: var(--up); } .dn { color: var(--down); } .am { color: var(--amber); } .dm { color: var(--dim); }
+
+.bar { display: flex; align-items: stretch; border-bottom: 1px solid var(--line-2); min-height: 46px; }
+.bar .brand { display: flex; align-items: center; padding: 0 16px; font: 600 14px var(--mono); background: var(--amber); color: #000; letter-spacing: .02em; }
+.bar nav { display: flex; }
+.bar nav a { display: flex; align-items: center; padding: 0 16px; color: var(--dim); text-decoration: none; border-right: 1px solid var(--line); font-weight: 500; }
+.bar nav a[aria-current] { color: var(--paper); box-shadow: inset 0 -2px 0 var(--amber); }
+.cmd { flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 16px; min-width: 0; }
+.cmd label { font: 600 14px var(--mono); color: var(--amber); }
+.cmd input { flex: 1; min-width: 0; height: 44px; font: 14px var(--mono); outline: none; caret-color: var(--amber); }
+.cmd input::placeholder { color: var(--dim); }
+.cmd kbd { font: 12px var(--mono); color: var(--dim); border: 1px solid var(--line-2); padding: 1px 6px; }
+.exb { display: flex; align-items: center; gap: 9px; padding: 0 16px; border-left: 1px solid var(--line); font: 13px var(--mono); }
+.exb i { width: 8px; height: 8px; background: var(--up); border-radius: 50%; }
+
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 16px 12px; border-bottom: 1px solid var(--line-2); flex-wrap: wrap; }
+.head h1 { margin: 0; font: 600 clamp(19px, 2.3vw, 27px)/1.15 var(--sans); letter-spacing: -.005em; max-width: 46ch; }
+.head time { font: 13px var(--mono); color: var(--dim); }
+
+.grid { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.col { display: flex; flex-direction: column; border-right: 1px solid var(--line-2); min-width: 0; height: 100%; }
+.col:last-child { border-right: 0; }
+.pane { border-bottom: 1px solid var(--line-2); min-width: 0; }
+.pane > header { display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 12px 0 0; background: var(--pane); border-bottom: 1px solid var(--line); }
+.pane > header b { font: 600 12px var(--mono); background: var(--line); color: var(--paper); align-self: stretch; display: grid; place-items: center; width: 30px; }
+.pane > header h2 { margin: 0; font: 600 14px var(--sans); color: var(--amber); }
+.pane > header span { margin-left: auto; font: 12px var(--mono); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pane.focus > header b { background: var(--amber); color: #000; }
+.wide { grid-column: 1 / -1; border-top: 1px solid var(--line-2); margin-top: -1px; }
+
+
+.r { display: grid; align-items: center; gap: 12px; min-height: var(--row); padding: 0 12px; border-bottom: 1px solid var(--line); cursor: default; width: 100%; text-align: left; }
+.r:last-child { border-bottom: 0; }
+.r.q { grid-template-columns: minmax(0, 1fr) 78px 70px 120px 40px; }
+.r.rate { grid-template-columns: minmax(0, 1fr) 78px 70px; }
+.r.sec { grid-template-columns: minmax(0, 1fr) minmax(60px, 140px) 64px; }
+.r.g { grid-template-columns: minmax(0, 1fr) 62px 110px; }
+.r.lab { grid-template-columns: minmax(0, 1.4fr) 92px minmax(120px, 1.5fr) 56px 64px minmax(0, 1fr); }
+.r .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r .nm small { color: var(--dim); font-size: 12.5px; margin-left: 6px; }
+.r.th { min-height: 24px; color: var(--dim); font-size: 12.5px; }
+.r.th .n { font-family: var(--sans); font-size: 12.5px; }
+.r:not(.th):hover { background: #0E1216; }
+.r.sel, .r.sel:hover { background: var(--amber); color: #000; }
+.r.sel .n, .r.sel small, .r.sel .dm { color: #000; }
+.r.sel .ax::before { background: rgba(0,0,0,.25); } .r.sel .ax i { background: #000; } .r.sel .ax::after { background: #000; }
+.r.hit { box-shadow: inset 3px 0 0 var(--ice); }
+
+.ax { position: relative; height: 12px; }
+.ax { background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; }
+.ax::before { content: ""; position: absolute; left: 37.5%; width: 25%; top: 3px; height: 6px; background: var(--line-2); }
+.ax::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--dim); }
+.ax i { position: absolute; top: 1px; width: 4px; height: 10px; margin-left: -2px; background: var(--paper); }
+.ax i.far { background: var(--amber); width: 6px; margin-left: -3px; }
+.dv { position: relative; height: 10px; }
+.dv::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--line-2); }
+.dv i { position: absolute; top: 0; bottom: 0; }
+.gg { position: relative; height: 12px; }
+.gg::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--line); }
+.gg u { position: absolute; left: 25%; width: 50%; top: 3px; height: 6px; background: var(--line-2); }
+.gg i { position: absolute; top: 0; width: 4px; height: 12px; margin-left: -2px; background: var(--paper); }
+.gg i.far { background: var(--amber); }
+.iv { position: relative; height: 14px; }
+.iv::after { content: ""; position: absolute; top: -8px; bottom: -8px; width: 1px; background: var(--dim); left: 45.45%; }
+.iv u { position: absolute; top: 6px; height: 2px; background: var(--paper); }
+.iv i { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--paper); z-index: 1; }
+.r.sel .iv u, .r.sel .iv i { background: #000; } .r.sel .iv::after { background: #000; }
+
+.map { padding: 10px 12px 4px; }
+.map svg { display: block; width: 100%; }
+.exl { display: grid; grid-template-columns: 1fr 1fr; }
+.exl div { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--dim); }
+.exl div:nth-child(odd) { border-right: 1px solid var(--line); }
+.exl .on { color: var(--paper); }
+.exl i { width: 7px; height: 7px; border-radius: 50%; background: #4A525C; flex: none; }
+.exl .on i { background: var(--up); }
+.exl em { margin-left: auto; font: 12.5px var(--mono); color: var(--dim); font-style: normal; }
+.note { padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.note:last-child { border-bottom: 0; }
+.note p { margin: 2px 0 0; color: var(--dim); font-size: 14px; }
+.read { padding: 0 12px; min-height: 34px; display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line-2); background: var(--pane); font-size: 14px; position: sticky; bottom: 0; z-index: 3; }
+.read b { font: 600 12px var(--mono); color: var(--amber); }
+.read span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.read kbd { margin-left: auto; font: 12px var(--mono); color: var(--dim); white-space: nowrap; }
+
+.sheet { display: none; }
+@media (max-width: 1080px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .col:nth-child(3) { grid-column: 1 / -1; border-right: 0; }
+  .wide { grid-template-columns: 1fr; } .wide .pane:first-child { border-right: 0; }
+}
+@media (max-width: 700px) {
+  :root { --row: 44px; }
+  html { font-size: 16px; }
+  .bar nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--pane); border-top: 1px solid var(--line-2); padding-bottom: env(safe-area-inset-bottom); }
+  .bar nav a { flex: 1; justify-content: center; min-height: 50px; }
+  .bar nav a[aria-current] { box-shadow: inset 0 2px 0 var(--amber); }
+  .cmd kbd, .read kbd { display: none; }
+  .cmd { padding: 0 10px; } .exb { padding: 0 12px; } .exb .long { display: none; }
+  .grid { grid-template-columns: 1fr; } .col { border-right: 0; }
+  .col .pane.world { display: none; }
+  .r.q { grid-template-columns: minmax(0, 1fr) 76px 68px 56px; } .r.q .n:last-child { display: none; }
+  .r.lab { grid-template-columns: minmax(0, 1fr) 110px 52px; } .r.lab > :nth-child(2), .r.lab > :nth-child(5), .r.lab > :nth-child(6) { display: none; }
+  .read { bottom: calc(50px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(50px + env(safe-area-inset-bottom)); }
+  .sheet.open { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; background: var(--pane); border-top: 2px solid var(--amber); padding-bottom: env(safe-area-inset-bottom); }
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="brand">QD</div>
+  <nav aria-label="Main"><a href="#" aria-current="page">Market</a><a href="#">Strategies</a><a href="#">History</a></nav>
+  <div class="cmd"><label for="cmd">&gt;</label><input id="cmd" autocomplete="off" spellcheck="false" placeholder="Find a market, sector or strategy" aria-label="Find a market, sector or strategy"><kbd>/</kbd></div>
+  <button class="exb" id="exb" aria-label="Show which exchanges are open"><i aria-hidden="true"></i>5<span class="long"> of 10</span> open</button>
+</div>
+<div class="head"><h1>Oil fell three times harder than a normal day. Stocks barely moved.</h1><time datetime="2026-12-11T21:55">Fri 11 Dec 2026, 21:55 Berlin</time></div>
+
+<main class="grid" id="grid">
+  <div class="col">
+    <section class="pane" data-k="1"><header><b>1</b><h2>Equities</h2><span>move today, and how unusual it is</span></header><div id="eq"></div></section>
+    <section class="pane" data-k="2"><header><b>2</b><h2>Out of line today</h2><span>more than 2× a normal day</span></header><div id="mv"></div></section>
+    <section class="pane" data-k="9"><header><b>9</b><h2>Notes</h2><span>what stands out</span></header><div id="nt"></div></section>
+  </div>
+  <div class="col">
+    <section class="pane" data-k="3"><header><b>3</b><h2>Commodities</h2><span>futures</span></header><div id="cm"></div></section>
+    <section class="pane" data-k="4"><header><b>4</b><h2>Rates</h2><span>yield, change in basis points</span></header><div id="rt"></div></section>
+    <section class="pane" data-k="5"><header><b>5</b><h2>Sectors against the S&amp;P 500</h2><span>today</span></header><div id="sc"></div></section>
+  </div>
+  <div class="col">
+    <section class="pane world" data-k="6"><header><b>6</b><h2>Exchanges</h2><span>5 of 10 open, 15:40 Berlin</span></header><div id="world"></div></section>
+    <section class="pane" data-k="7"><header><b>7</b><h2>Backdrop</h2><span>position in its 1-year range</span></header><div id="bk"></div></section>
+  </div>
+  <div class="wide">
+    <section class="pane" data-k="8"><header><b>8</b><h2>Strategy lab</h2><span>scored on years the settings were not tuned on, after costs</span></header><div id="lab"></div></section>
+  </div>
+</main>
+<div class="read"><b>READ</b><span id="read">Select a row to read it in plain words.</span><kbd>/ find &nbsp; 1–9 panel &nbsp; ↑↓ row &nbsp; esc clear</kbd></div>
+<div class="sheet" id="sheet"><section class="pane"><header><b>6</b><h2>Exchanges</h2><span>5 of 10 open, 15:40 Berlin</span></header><div id="world2"></div></section></div>
+
+<script>
+const sg = (v, d = 2, u = "%") => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d) + u;
+const cls = (v) => (v > 0 ? "up" : v < 0 ? "dn" : "dm");
+const ax = (x) => `<span class="ax"><i class="${Math.abs(x) >= 2 ? "far" : ""}" style="left:${50 + Math.max(-4, Math.min(4, x)) * 12.5}%"></i></span>`;
+const q = ([name, sub, last, chg, x, norm]) => ({ html: `<button class="r q"><span class="nm">${name}<small>${sub}</small></span><span class="n">${last}</span><span class="n ${cls(chg)}">${sg(chg)}</span>${ax(x)}<span class="n ${Math.abs(x) >= 2 ? "am" : "dm"}">${Math.abs(x).toFixed(1)}×</span></button>`,
+  read: `${name} ${chg > 0 ? "rose" : "fell"} ${Math.abs(chg).toFixed(2)}%. It usually moves about ±${norm.toFixed(2)}% a day, so today was ${Math.abs(x).toFixed(1)} times a normal day${Math.abs(x) >= 2 ? ", which is unusual" : ""}.`, key: name + " " + sub });
+const TH = `<div class="r q th"><span>Market</span><span class="n">Last</span><span class="n">Today</span><span class="n" style="text-align:center">fell · normal · rose</span><span class="n">×</span></div>`.replace("fell · normal · rose", innerWidth <= 700 ? "vs normal" : "fell · normal · rose");
+const EQ = [["S&P 500", "US", "7,066.17", 0.28, 0.2, 1.55], ["Nasdaq 100", "US", "26,313", 1.28, 0.5, 2.30], ["Euro Stoxx 50", "Eurozone", "6,075.43", -0.74, -0.7, 1.12], ["DAX", "Germany", "25,316", -1.13, -1.0, 1.13], ["FTSE 100", "UK", "10,791", -0.79, -1.0, 0.80], ["Nikkei 225", "Japan", "57,565", -3.76, -1.9, 2.15], ["Emerging markets", "fund", "57.30", 0.53, 0.2, 2.35]].map(q);
+const CM = [["Gold", "$/oz", "3,743.70", -0.06, 0.0, 1.72], ["Silver", "$/oz", "43.68", -0.50, -0.2, 3.21], ["Brent crude", "$/bbl", "83.04", -7.92, -3.3, 3.18], ["WTI crude", "$/bbl", "77.20", -5.75, -2.3, 2.84]].map(q);
+const MV = [["Energy", "sector", "", -4.81, -3.5, 1.8], ["Brent crude", "$/bbl", "83.04", -7.92, -3.3, 3.18], ["Utilities", "sector", "", -2.50, -2.7, 1.1], ["WTI crude", "$/bbl", "77.20", -5.75, -2.3, 2.84], ["Crude oil fund", "USO", "", -5.47, -2.2, 2.8]].map(q);
+const RT = [["US 2-year", 4.74, -4.0], ["US 10-year", 4.88, -4.6], ["US 30-year", 5.27, -3.6], ["Bund 2-year", 2.97, -6.0], ["Bund 10-year", 3.20, -4.0]].map(([n, y, bp]) => ({ html: `<button class="r rate"><span class="nm">${n}</span><span class="n">${y.toFixed(2)}%</span><span class="n ${cls(bp)}">${sg(bp, 1, " bp")}</span></button>`, read: `The ${n} yield is ${y.toFixed(2)}%, ${bp < 0 ? "down" : "up"} ${Math.abs(bp).toFixed(1)} basis points today (${(Math.abs(bp) / 100).toFixed(3)} percentage points).`, key: n }));
+const SC = [["Communication services", 1.07], ["Technology", 0.96], ["Consumer discretionary", 0.54], ["Industrials", 0.40], ["Real estate", 0.21], ["Materials", -0.03], ["Health care", -0.35], ["Financials", -0.91], ["Consumer staples", -0.96], ["Utilities", -2.75], ["Energy", -5.06]].map(([n, v]) => { const w = Math.min(50, Math.abs(v) / 5.2 * 50); return { html: `<button class="r sec"><span class="nm">${n}</span><span class="dv"><i style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:var(--${v >= 0 ? "up" : "down"})"></i></span><span class="n ${cls(v)}">${sg(v)}</span></button>`, read: `${n} ${v >= 0 ? "beat" : "trailed"} the S&P 500 by ${Math.abs(v).toFixed(2)} percentage points today.`, key: n }; });
+const BK = [["Typical S&P 500 day", "±1.55%", 94, 1, "The S&P 500 now moves about ±1.55% on a typical day, above its usual range. Over a month that adds up to about ±7.1%."], ["Expected volatility (VIX)", "23.3", 80, 1, "The VIX is 23.3: options price in roughly ±1.5% a day for the S&P 500, towards the top of the past year."], ["Sectors moving together", "High", 88, 0, "Sector correlation is near a one-year high, so news is moving everything at once and sector choice matters less."], ["Above 50-day average", "29%", 14, 0, "Only 29% of the tracked markets trade above their 50-day average: broad weakness."]].map(([n, v, p, hot, read]) => ({ html: `<button class="r g"><span class="nm">${n}</span><span class="n ${hot ? "am" : ""}">${v}</span><span class="gg"><u></u><i class="${hot ? "far" : ""}" style="left:${p}%"></i></span></button>`, read, key: n }));
+const px = (v) => (v + 1.25) / 2.75 * 100;
+const LAB = [["Pairs, cointegration", "2004–2026", 0.02, 0.35, 0.71, "0.11", "No edge", "Positive at normal cost, but only 0.11 when costs are doubled, and all profit comes from 2008–09 and 2020–21."], ["DAX opening range", "2016–2023", -0.10, 0.51, 1.14, "−0.16", "No edge", "Negative at double cost; the break-even cost is only 1.4 times our assumption."], ["S&P 500 fund opening range", "2019–2023", -0.86, -0.04, 0.85, "−0.24", "No edge", "Indistinguishable from zero."], ["Pairs, distance", "2004–2026", -0.65, -0.26, 0.05, "−0.61", "Loses", "Loses money after costs."], ["Nasdaq 100 opening range", "2019–2023", -1.10, -0.28, 0.56, "−0.18", "No edge", "The published result replicates only without spread and slippage."], ["Momentum pullback vs S&P 500", "2004–2026", -0.76, -0.38, 0.02, "n/a", "Lags", "Trails the S&P 500; 97% probability that it does not beat it."]].map(([n, span, lo, pt, hi, dbl, verdict, why]) => ({ html: `<button class="r lab"><span class="nm">${n}</span><span class="n dm">${span}</span><span class="iv"><u style="left:${px(lo)}%;width:${px(hi) - px(lo)}%"></u><i style="left:${px(pt)}%"></i></span><span class="n">${sg(pt, 2, "")}</span><span class="n dm">${dbl}</span><span class="nm am">${verdict}</span></button>`, read: `${n}: Sharpe ratio ${sg(pt, 2, "")} out of sample, plausible range ${sg(lo, 2, "")} to ${sg(hi, 2, "")}. ${why}`, key: n }));
+const LTH = `<div class="r lab th"><span>Strategy</span><span class="n">Tested on</span><span class="n" style="text-align:center">−1 · 0 · +1, with 95% range</span><span class="n">Sharpe</span><span class="n">2× cost</span><span>Verdict</span></div>`;
+const put = (id, rows, th = "") => { const box = document.getElementById(id); box.innerHTML = th + rows.map((r) => r.html).join(""); [...box.querySelectorAll("button.r")].forEach((b, i) => { b._read = rows[i].read; b._key = rows[i].key.toLowerCase(); }); };
+put("eq", EQ, TH); put("cm", CM, TH); put("mv", MV, TH); put("rt", RT); put("sc", SC); put("bk", BK); put("lab", LAB, LTH);
+document.getElementById("nt").innerHTML = [["Money is rotating into Communication services and Real estate", "Consumer staples and Utilities are lagging."], ["Bonds beat stocks by an unusual margin this week", "Stocks trail bonds by 4.6% over five days."], ["Energy trades at 3.9 times its usual volume", "Brent fell 7.9% today."], ["Credit is weakening against Treasuries", "High-yield bonds trail by 1.2% over five days."]].map(([a, b]) => `<div class="note">${a}<p>${b}</p></div>`).join("");
+
+const EX = [["New York", 106, 40, 1, "to 22:00"], ["London", 176, 29, 1, "to 17:30"], ["Paris", 181, 34, 1, "to 17:30"], ["Frankfurt", 188, 29, 1, "to 17:30"], ["Zurich", 187, 36, 1, "to 17:30"], ["Mumbai", 253, 62, 0, "from 04:45"], ["Hong Kong", 294, 59, 0, "from 02:30"], ["Shanghai", 301, 50, 0, "from 02:30"], ["Tokyo", 320, 45, 0, "from 01:00"], ["Sydney", 331, 115, 0, "from 00:00"]];
+const world = `<div class="map"><svg viewBox="0 0 360 136" role="img" aria-label="World map, one dot per exchange, green when open"><path d="M86 1h0M90 1h0M94 1h0M98 1h0M102 1h0M114 1h0M118 1h0M122 1h0M126 1h0M130 1h0M134 1h0M138 1h0M142 1h0M146 1h0M150 1h0M154 1h0M158 1h0M194 1h0M198 1h0M202 1h0M274 1h0M278 1h0M66 5h0M90 5h0M94 5h0M98 5h0M122 5h0M126 5h0M130 5h0M134 5h0M138 5h0M142 5h0M146 5h0M150 5h0M154 5h0M158 5h0M238 5h0M242 5h0M270 5h0M274 5h0M278 5h0M282 5h0M286 5h0M290 5h0M318 5h0M322 5h0M58 9h0M62 9h0M66 9h0M70 9h0M74 9h0M82 9h0M86 9h0M90 9h0M94 9h0M98 9h0M102 9h0M126 9h0M130 9h0M134 9h0M138 9h0M142 9h0M146 9h0M150 9h0M154 9h0M234 9h0M250 9h0M254 9h0M258 9h0M262 9h0M266 9h0M270 9h0M274 9h0M278 9h0M282 9h0M286 9h0M290 9h0M294 9h0M298 9h0M302 9h0M306 9h0M318 9h0M322 9h0M326 9h0M330 9h0M2 13h0M18 13h0M22 13h0M26 13h0M30 13h0M34 13h0M38 13h0M42 13h0M46 13h0M50 13h0M54 13h0M58 13h0M62 13h0M66 13h0M70 13h0M74 13h0M78 13h0M82 13h0M86 13h0M90 13h0M94 13h0M98 13h0M110 13h0M114 13h0M126 13h0M130 13h0M134 13h0M138 13h0M142 13h0M146 13h0M194 13h0M198 13h0M202 13h0M206 13h0M210 13h0M214 13h0M218 13h0M230 13h0M234 13h0M238 13h0M242 13h0M246 13h0M250 13h0M258 13h0M262 13h0M266 13h0M270 13h0M274 13h0M278 13h0M282 13h0M286 13h0M290 13h0M294 13h0M298 13h0M302 13h0M306 13h0M310 13h0M314 13h0M318 13h0M322 13h0M326 13h0M330 13h0M334 13h0M338 13h0M342 13h0M346 13h0M350 13h0M354 13h0M358 13h0M22 17h0M26 17h0M30 17h0M34 17h0M38 17h0M42 17h0M46 17h0M50 17h0M54 17h0M58 17h0M62 17h0M66 17h0M70 17h0M74 17h0M78 17h0M82 17h0M86 17h0M94 17h0M98 17h0M110 17h0M114 17h0M130 17h0M134 17h0M138 17h0M190 17h0M194 17h0M198 17h0M202 17h0M206 17h0M210 17h0M214 17h0M218 17h0M222 17h0M226 17h0M230 17h0M234 17h0M238 17h0M242 17h0M246 17h0M250 17h0M254 17h0M258 17h0M262 17h0M266 17h0M270 17h0M274 17h0M278 17h0M282 17h0M286 17h0M290 17h0M294 17h0M298 17h0M302 17h0M306 17h0M310 17h0M314 17h0M318 17h0M322 17h0M326 17h0M330 17h0M334 17h0M338 17h0M342 17h0M346 17h0M350 17h0M354 17h0M358 17h0M18 21h0M22 21h0M42 21h0M46 21h0M50 21h0M54 21h0M58 21h0M62 21h0M66 21h0M70 21h0M74 21h0M78 21h0M82 21h0M102 21h0M106 21h0M110 21h0M114 21h0M186 21h0M190 21h0M194 21h0M206 21h0M210 21h0M214 21h0M218 21h0M222 21h0M226 21h0M230 21h0M234 21h0M238 21h0M242 21h0M246 21h0M250 21h0M254 21h0M258 21h0M262 21h0M266 21h0M270 21h0M274 21h0M278 21h0M282 21h0M286 21h0M290 21h0M294 21h0M298 21h0M302 21h0M306 21h0M310 21h0M314 21h0M318 21h0M322 21h0M326 21h0M334 21h0M342 21h0M18 25h0M50 25h0M54 25h0M58 25h0M62 25h0M66 25h0M70 25h0M74 25h0M78 25h0M82 25h0M86 25h0M90 25h0M102 25h0M106 25h0M110 25h0M114 25h0M118 25h0M174 25h0M202 25h0M206 25h0M210 25h0M214 25h0M218 25h0M222 25h0M226 25h0M230 25h0M234 25h0M238 25h0M242 25h0M246 25h0M250 25h0M254 25h0M258 25h0M262 25h0M266 25h0M270 25h0M274 25h0M278 25h0M282 25h0M286 25h0M290 25h0M294 25h0M298 25h0M302 25h0M306 25h0M310 25h0M314 25h0M338 25h0M54 29h0M58 29h0M62 29h0M66 29h0M70 29h0M74 29h0M78 29h0M82 29h0M86 29h0M90 29h0M94 29h0M98 29h0M102 29h0M106 29h0M110 29h0M114 29h0M118 29h0M122 29h0M178 29h0M186 29h0M190 29h0M194 29h0M198 29h0M202 29h0M206 29h0M210 29h0M214 29h0M218 29h0M222 29h0M226 29h0M230 29h0M234 29h0M238 29h0M242 29h0M246 29h0M250 29h0M254 29h0M258 29h0M262 29h0M266 29h0M270 29h0M274 29h0M278 29h0M282 29h0M286 29h0M290 29h0M294 29h0M298 29h0M302 29h0M306 29h0M310 29h0M314 29h0M318 29h0M322 29h0M58 33h0M62 33h0M66 33h0M70 33h0M74 33h0M78 33h0M82 33h0M86 33h0M90 33h0M94 33h0M98 33h0M102 33h0M106 33h0M110 33h0M114 33h0M126 33h0M178 33h0M182 33h0M186 33h0M190 33h0M194 33h0M198 33h0M202 33h0M206 33h0M210 33h0M214 33h0M218 33h0M222 33h0M226 33h0M230 33h0M234 33h0M238 33h0M242 33h0M246 33h0M250 33h0M254 33h0M258 33h0M262 33h0M266 33h0M270 33h0M274 33h0M278 33h0M282 33h0M286 33h0M290 33h0M294 33h0M298 33h0M302 33h0M306 33h0M310 33h0M314 33h0M318 33h0M322 33h0M58 37h0M62 37h0M66 37h0M70 37h0M74 37h0M78 37h0M82 37h0M86 37h0M90 37h0M94 37h0M98 37h0M102 37h0M106 37h0M174 37h0M178 37h0M182 37h0M186 37h0M190 37h0M198 37h0M202 37h0M206 37h0M222 37h0M226 37h0M230 37h0M234 37h0M238 37h0M242 37h0M246 37h0M250 37h0M254 37h0M258 37h0M262 37h0M266 37h0M270 37h0M274 37h0M278 37h0M282 37h0M286 37h0M290 37h0M294 37h0M298 37h0M302 37h0M306 37h0M310 37h0M314 37h0M322 37h0M58 41h0M62 41h0M66 41h0M70 41h0M74 41h0M78 41h0M82 41h0M86 41h0M90 41h0M94 41h0M98 41h0M102 41h0M174 41h0M178 41h0M202 41h0M206 41h0M210 41h0M214 41h0M218 41h0M222 41h0M226 41h0M230 41h0M234 41h0M238 41h0M242 41h0M246 41h0M250 41h0M254 41h0M258 41h0M262 41h0M266 41h0M270 41h0M274 41h0M278 41h0M282 41h0M286 41h0M290 41h0M294 41h0M298 41h0M302 41h0M306 41h0M62 45h0M66 45h0M70 45h0M74 45h0M78 45h0M82 45h0M86 45h0M90 45h0M94 45h0M98 45h0M102 45h0M174 45h0M178 45h0M182 45h0M186 45h0M190 45h0M218 45h0M222 45h0M226 45h0M230 45h0M234 45h0M238 45h0M242 45h0M246 45h0M250 45h0M254 45h0M258 45h0M262 45h0M266 45h0M270 45h0M274 45h0M278 45h0M282 45h0M286 45h0M290 45h0M294 45h0M298 45h0M314 45h0M318 45h0M66 49h0M70 49h0M74 49h0M78 49h0M82 49h0M86 49h0M90 49h0M94 49h0M98 49h0M170 49h0M174 49h0M178 49h0M182 49h0M186 49h0M190 49h0M194 49h0M202 49h0M206 49h0M210 49h0M218 49h0M222 49h0M226 49h0M230 49h0M234 49h0M238 49h0M242 49h0M246 49h0M250 49h0M254 49h0M258 49h0M262 49h0M266 49h0M270 49h0M274 49h0M278 49h0M282 49h0M286 49h0M290 49h0M294 49h0M298 49h0M310 49h0M66 53h0M70 53h0M74 53h0M78 53h0M82 53h0M98 53h0M170 53h0M174 53h0M178 53h0M182 53h0M186 53h0M190 53h0M194 53h0M198 53h0M202 53h0M206 53h0M210 53h0M218 53h0M222 53h0M226 53h0M234 53h0M238 53h0M242 53h0M246 53h0M250 53h0M254 53h0M258 53h0M262 53h0M266 53h0M270 53h0M274 53h0M278 53h0M282 53h0M286 53h0M290 53h0M294 53h0M298 53h0M74 57h0M78 57h0M166 57h0M170 57h0M174 57h0M178 57h0M182 57h0M186 57h0M190 57h0M194 57h0M198 57h0M202 57h0M206 57h0M210 57h0M214 57h0M222 57h0M226 57h0M230 57h0M234 57h0M238 57h0M250 57h0M254 57h0M258 57h0M262 57h0M266 57h0M270 57h0M274 57h0M278 57h0M282 57h0M286 57h0M290 57h0M294 57h0M78 61h0M82 61h0M90 61h0M166 61h0M170 61h0M174 61h0M178 61h0M182 61h0M186 61h0M190 61h0M194 61h0M198 61h0M202 61h0M206 61h0M210 61h0M214 61h0M222 61h0M226 61h0M230 61h0M234 61h0M254 61h0M258 61h0M262 61h0M274 61h0M278 61h0M282 61h0M290 61h0M90 65h0M94 65h0M166 65h0M170 65h0M174 65h0M178 65h0M182 65h0M186 65h0M190 65h0M194 65h0M198 65h0M202 65h0M206 65h0M210 65h0M214 65h0M218 65h0M226 65h0M230 65h0M254 65h0M258 65h0M278 65h0M282 65h0M286 65h0M94 69h0M166 69h0M170 69h0M174 69h0M178 69h0M182 69h0M186 69h0M190 69h0M194 69h0M198 69h0M202 69h0M206 69h0M210 69h0M214 69h0M218 69h0M222 69h0M230 69h0M258 69h0M286 69h0M302 69h0M102 73h0M106 73h0M110 73h0M114 73h0M118 73h0M170 73h0M174 73h0M178 73h0M182 73h0M186 73h0M190 73h0M194 73h0M198 73h0M202 73h0M206 73h0M210 73h0M214 73h0M218 73h0M222 73h0M226 73h0M302 73h0M306 73h0M106 77h0M110 77h0M114 77h0M118 77h0M122 77h0M126 77h0M190 77h0M194 77h0M198 77h0M202 77h0M206 77h0M210 77h0M214 77h0M218 77h0M222 77h0M226 77h0M278 77h0M282 77h0M294 77h0M102 81h0M106 81h0M110 81h0M114 81h0M118 81h0M122 81h0M126 81h0M130 81h0M190 81h0M194 81h0M198 81h0M202 81h0M206 81h0M210 81h0M214 81h0M218 81h0M282 81h0M290 81h0M294 81h0M102 85h0M106 85h0M110 85h0M114 85h0M118 85h0M122 85h0M126 85h0M130 85h0M134 85h0M138 85h0M194 85h0M198 85h0M202 85h0M206 85h0M210 85h0M214 85h0M218 85h0M302 85h0M318 85h0M322 85h0M102 89h0M106 89h0M110 89h0M114 89h0M118 89h0M122 89h0M126 89h0M130 89h0M134 89h0M138 89h0M142 89h0M194 89h0M198 89h0M202 89h0M206 89h0M210 89h0M214 89h0M218 89h0M294 89h0M298 89h0M302 89h0M306 89h0M322 89h0M326 89h0M106 93h0M110 93h0M114 93h0M118 93h0M122 93h0M126 93h0M130 93h0M134 93h0M138 93h0M194 93h0M198 93h0M202 93h0M206 93h0M210 93h0M214 93h0M218 93h0M314 93h0M322 93h0M110 97h0M114 97h0M118 97h0M122 97h0M126 97h0M130 97h0M134 97h0M138 97h0M194 97h0M198 97h0M202 97h0M206 97h0M210 97h0M214 97h0M218 97h0M226 97h0M306 97h0M310 97h0M314 97h0M322 97h0M110 101h0M114 101h0M118 101h0M122 101h0M126 101h0M130 101h0M134 101h0M138 101h0M194 101h0M198 101h0M202 101h0M206 101h0M210 101h0M214 101h0M226 101h0M298 101h0M302 101h0M306 101h0M310 101h0M314 101h0M318 101h0M322 101h0M326 101h0M110 105h0M114 105h0M118 105h0M122 105h0M126 105h0M130 105h0M198 105h0M202 105h0M206 105h0M210 105h0M214 105h0M226 105h0M294 105h0M298 105h0M302 105h0M306 105h0M310 105h0M314 105h0M318 105h0M322 105h0M326 105h0M330 105h0M110 109h0M114 109h0M118 109h0M122 109h0M126 109h0M130 109h0M198 109h0M202 109h0M206 109h0M210 109h0M298 109h0M302 109h0M306 109h0M310 109h0M314 109h0M318 109h0M322 109h0M326 109h0M330 109h0M110 113h0M114 113h0M118 113h0M122 113h0M126 113h0M198 113h0M202 113h0M206 113h0M298 113h0M302 113h0M314 113h0M318 113h0M322 113h0M326 113h0M330 113h0M110 117h0M114 117h0M118 117h0M122 117h0M322 117h0M326 117h0M354 117h0M106 121h0M110 121h0M114 121h0M106 125h0M110 125h0M114 125h0M350 125h0M106 129h0M110 129h0M106 133h0" stroke="#2A3038" stroke-width="2.2" stroke-linecap="round" fill="none"/>${EX.map(([c, x, y, on]) => (on ? `<circle cx="${x}" cy="${y}" r="7" fill="rgba(61,220,132,.22)"/>` : "") + `<circle cx="${x}" cy="${y}" r="3.2" fill="${on ? "#3DDC84" : "#5A626C"}"/>`).join("")}</svg></div><div class="exl">${EX.map(([c, , , on, t]) => `<div class="${on ? "on" : ""}"><i></i>${c}<em>${t}</em></div>`).join("")}</div>`;
+document.getElementById("world").innerHTML = world; document.getElementById("world2").innerHTML = world;
+
+const rows = () => [...document.querySelectorAll("button.r")];
+const read = document.getElementById("read"), cmd = document.getElementById("cmd");
+function select(b) { rows().forEach((r) => r.classList.remove("sel")); document.querySelectorAll(".pane").forEach((p) => p.classList.remove("focus")); if (!b) { read.textContent = "Select a row to read it in plain words."; return; } b.classList.add("sel"); b.closest(".pane").classList.add("focus"); read.textContent = b._read; }
+rows().forEach((b) => { b.addEventListener("click", () => select(b)); b.addEventListener("focus", () => select(b)); });
+cmd.addEventListener("input", () => { const s = cmd.value.trim().toLowerCase(); let first = null; rows().forEach((r) => { const hit = s && r._key.includes(s); r.classList.toggle("hit", !!hit); if (hit && !first) first = r; }); if (first) { select(first); } });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== cmd) { e.preventDefault(); cmd.focus(); return; }
+  if (e.key === "Escape") { cmd.value = ""; rows().forEach((r) => r.classList.remove("hit")); select(null); document.activeElement.blur(); document.getElementById("sheet").classList.remove("open"); return; }
+  if (document.activeElement === cmd) return;
+  if (/^[1-9]$/.test(e.key)) { const b = document.querySelector(`.pane[data-k="${e.key}"] button.r`); if (b) b.focus(); }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { const all = rows(), i = all.indexOf(document.activeElement); if (i >= 0) { e.preventDefault(); (all[i + (e.key === "ArrowDown" ? 1 : -1)] || all[i]).focus(); } }
+});
+document.getElementById("exb").addEventListener("click", () => { if (innerWidth <= 700) document.getElementById("sheet").classList.toggle("open"); else document.querySelector('.pane[data-k="6"]').scrollIntoView({ block: "nearest" }); });
+const demo = new URLSearchParams(location.search).get("demo");
+if (demo === "sel") select(document.querySelectorAll("#cm button.r")[2]);
+if (demo === "sheet") document.getElementById("sheet").classList.add("open");
+</script>
+</body>
+</html>
