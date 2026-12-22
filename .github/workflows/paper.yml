@@ -1,4 +1,4 @@
-name: Paper trading (market-on-close orders)
+name: Paper trading (orders before the close)
 
 # Sends the paper book's orders to the Alpaca PAPER account shortly before the close
 # (docs/DASHBOARD.md "Paper book", quantdesk/paper.py). Two crons because GitHub schedules in
@@ -10,8 +10,8 @@ name: Paper trading (market-on-close orders)
 # GitHub starts scheduled jobs late, here by hours (15 to 18 Dec 2026), so these crons are only a
 # backup: the market clock (market-clock.yml) starts this job at 15:38 ET with dry_run=false. A start
 # that lands after the window means no orders that day: the job logs "skipped: outside window" and
-# the day is simply not traded (it is never made up later). Alpaca's market-on-close cutoff is
-# 15:50 ET, which is why the job starts at 15:38.
+# the day is simply not traded (it is never made up later). Orders are normal market orders
+# (config/paper.yaml, order_time_in_force); shares that are not filled are sent again next session.
 #
 # Without the repository secrets ALPACA_API_KEY and ALPACA_SECRET_KEY the job only logs a note.
 # Six books share one account and their orders are netted per symbol. The job commits up to TWO

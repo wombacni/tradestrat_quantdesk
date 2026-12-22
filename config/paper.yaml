@@ -1,7 +1,7 @@
 # Forward paper-trading book (docs/DASHBOARD.md "Paper book", docs/PAPER_WORKFLOW.md; code
 # quantdesk/paper.py). Six books with FROZEN research parameters, run in two layers: a model book
 # (rules applied at the daily close from free data, no execution risk) and an Alpaca PAPER book
-# (the same signals as market-on-close orders in ONE shared account, netted per symbol, with a
+# (the same signals as market orders at 15:38 ET in ONE shared account, netted per symbol, with a
 # virtual ledger per book).
 #
 # CHANGE GATE: every block below has a `version` and a hash (paper.canonical_hash). A change to a
@@ -22,6 +22,9 @@ alpaca:
   intraday_feed: iex          # free plan real-time feed; IEX high/low can differ from the tape
   history_feed: sip           # free plan: consolidated daily history older than 15 minutes
   window_minutes: [12, 25]    # act only when the market is open and the close is this far away (12: room before the MOC cutoff)
+  # day: a normal market order at about 15:38 ET. cls (market on close) was used on 22 Dec 2026 and
+  # Alpaca's paper simulator filled 5 of 449 shares; what is not filled is sent again next session.
+  order_time_in_force: day
   moc_cutoff_minutes: 10      # Alpaca accepts market-on-close orders until 15:50 ET (10 min)
 
 books:

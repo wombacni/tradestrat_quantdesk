@@ -18,7 +18,7 @@ function figures(b) {
   const item = (k, v, s, info) => ({ k, v: fSgnPct(v, 2), klass: tone(v), s, info });
   return figStrip("pv-kf", [
     item("Model", r.model, "rules applied at each close", EXPLAIN.model),
-    item("Alpaca paper", r.alpaca, b.alpaca ? "market-on-close orders" : "no fills yet", EXPLAIN.alpaca),
+    item("Alpaca paper", r.alpaca, b.alpaca ? "market orders before the close" : "no fills yet", EXPLAIN.alpaca),
     item(esc(b.benchmark), r.benchmark, "the yardstick", EXPLAIN.benchmark(b)),
     item("Shortfall", r.shortfall, sf && isNum(sf.avg_slippage_bp) ? `avg fill ${fNum(sf.avg_slippage_bp, 1)} bp` : "Alpaca minus model", EXPLAIN.shortfall(sf)),
   ], "k4");

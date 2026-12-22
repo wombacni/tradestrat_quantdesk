@@ -539,14 +539,16 @@ Code `quantdesk/paper.py` (rules in `paper_books.py`, ledger in `paper_ledger.py
 - **Model book**: the rules applied exactly at daily closes from free (Yahoo) daily bars, as the
   backtests assume, no execution risk, research-assumed costs (5 bp per side, reversal ETFs 2 bp,
   IWM 4 bp). Runs in the daily close build, needs no keys, also for a book awaiting approval.
-- **Alpaca book**: the same signals as market-on-close orders in ONE Alpaca PAPER account, netted per
+- **Alpaca book**: the same signals as market orders at 15:38 ET in ONE Alpaca PAPER account, netted per
   symbol, valued per book from a virtual ledger (`paper.yml` 15:38 ET trade job; the close job books
   the fills). The difference to the model book is the **implementation shortfall**. A book whose
   `version` and config hash are not in `history/paper/approved.json` has the status **awaiting
-  approval**: shadow only, no orders.
+  approval**: shadow only, no orders. Shares that were ordered and not filled are ordered again in
+  the next session; `account.open` in `paper.json` (`{asof, shares, books}`, null when complete)
+  and the first of its `notes` say how many are missing.
 
-**Reversal signal timing.** Market-on-close orders must be in by 15:50 ET, so the reversal cannot
-decide on the official close. Its model book (and the core book's reversal leg) decides on the
+**Reversal signal timing.** Orders go in at about 15:38 ET, so the reversal cannot decide on the official
+close. Its model book (and the core book's reversal leg) decides on the
 15:38 ET inputs the trade job records and fills at the official close. A day without them is not
 decided: the holding stays (`signal_src` = `none`), never replaced by the daily bar. `paper.json`
 carries `signal_source: {time, feed, days_without}` for these two books (null for the others) and

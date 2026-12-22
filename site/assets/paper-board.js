@@ -10,6 +10,7 @@ import {
   headline, returnsOf, tone, rankList, bookSeries, allSeries, gapOf, investedOf, allFills, accountOf, aboutHtml,
 } from "./paper-data.js";
 import { bookMini, gapRows, workColumns, positionBars, fillDots } from "./charts-paper.js";
+import { missingText } from "./paper-data.js";
 
 // ------------------------------------------------------------------ layout
 /** `n` tiles in rows of at most `per`, each row sharing the 12 columns out: [{ c, row, w }]. */
@@ -237,7 +238,7 @@ function tileHtml(state, t, d) {
 function leadHtml(d, state) {
   const h1 = `<h1>${esc(headline(d))}</h1>`;
   if (state === "missing") return `<div class="lead wide pb-lead">${PAPER_TAG}${h1}</div>`;
-  const facts = [d.start ? startWord(d.start) : "", state === "running" && d.asof ? `as of ${dLong(d.asof)}` : ""].filter(Boolean);
+  const facts = [d.start ? startWord(d.start) : "", state === "running" && d.asof ? `as of ${dLong(d.asof)}` : "", missingText(d)].filter(Boolean);
   return `<div class="lead wide pb-lead">${PAPER_TAG}${h1}
     <p class="pb-facts">${facts.map((f) => `<span>${esc(f)}</span>`).join("")}${infoBtn("pb-about", "Paper book")}</p>
     <div class="info" id="pb-about">${aboutHtml(d)}</div></div>`;

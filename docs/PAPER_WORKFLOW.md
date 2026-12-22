@@ -53,7 +53,7 @@ good enough for this book.
    inverse-volatility weights (cash transfers inside the ledger, positions resized).
 2. The trade job (`paper.yml`, 15:38 ET, window 12 to 25 minutes before the close; started by the
    market clock, `market-clock.yml`, because GitHub runs crons hours late) adds the books'
-   signed share intents per symbol into **one net market-on-close order per symbol**
+   signed share intents per symbol into **one net market order per symbol**
    (`client_order_id` `qd-<day>-n-<symbol>`, idempotent: a symbol with an order today is never
    planned again; a failed order is retried as `-r1`). It writes the books' own intents to
    `history/paper/gen2/intents/<day>.json` and commits that file.
@@ -64,7 +64,11 @@ good enough for this book.
    - the **net** quantity that went to the market is split over the books on the net side in
      proportion to what each still needed, at the order's average fill price (largest-remainder
      rounding, whole shares);
-   - a partial fill or rejected order leaves the books short; they plan again at the next close.
+   - shares that were not filled (partial fill, expired or rejected order) stay in the ledger as
+     `open`, per book and symbol. The next trade job sends exactly them again, day after day, until
+     the book is complete; a new decision of the book's rule (month end, or daily for the
+     reversal) replaces them. Buys are trimmed to the book's cash if the price rose. The rules
+     decide on what a book holds **plus** what is open, so a missed fill never changes a decision.
 4. **Reconciliation** every run: broker shares minus the sum over all books, per symbol. The
    difference (partial fills, manual trades, positions that existed before the start) is written
    to `gen2/reconcile.csv` and is the ledger's explicit `unallocated` line, shown on the dashboard.
@@ -72,11 +76,18 @@ good enough for this book.
 
 Files: `ledger.json`, `intents/<day>.json`, `allocations.csv` (every book-level execution and
 cross), `alpaca_<book>.csv` (equity per book from the ledger), `alpaca_fills.csv` (the net orders'
-fills, sleeve `net`), `reconcile.csv`, `model_<book>.csv`, `state.json`. Rows carry `generation`
+fills, sleeve `net`), `orders.csv` (final status of every order), `reconcile.csv`, `model_<book>.csv`, `state.json`. Rows carry `generation`
 and `version`.
 
-**Fractional shares.** Alpaca does not accept fractional quantities for market-on-close orders,
-so every book and every order is whole-share (`floor(target value / price)`); the remainder stays
+**Order type.** `alpaca.order_time_in_force: day`: a normal market order at about 15:38 ET. The first
+session (22 Dec 2026) used market-on-close orders (`cls`), and the paper account filled 5 of 449
+shares. Users report the same of Alpaca's paper simulator while live orders fill; `gen2/orders.csv`
+records how each order ended, so this can be checked. The price is that fills are about 20 minutes
+before the close the model book uses; the difference is measured per fill (`slippage_bp`, against
+the official close) and is part of the implementation shortfall. This is a setting of the account,
+not of a book: no book's rule, version or hash changes.
+
+**Fractional shares.** Every book and every order is whole-share (`floor(target value / price)`); the remainder stays
 as the book's cash. This is the behaviour of the first generation, unchanged.
 
 **Minimum account size** (whole-share rounding keeps each 1/6 sleeve within 2 percentage points of

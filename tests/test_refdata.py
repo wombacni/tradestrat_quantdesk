@@ -45,7 +45,9 @@ def test_fetch_membership_discovers_file_and_falls_back():
             raise OSError("boom")
         return sample
     m, url = refdata.fetch_membership(get)
-    assert len(m) and "Updated" in url.replace("%20", " ")
+    # the first known name is the one the source uses since December 2026
+    assert len(m) and url == refdata.SP500_RAW.format(
+        name="S%26P%20500%20Historical%20Components.csv")
     assert calls[:2] == [refdata.SP500_CONTENTS, "https://raw.example/dated.csv"]
 
 

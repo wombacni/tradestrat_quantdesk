@@ -95,6 +95,11 @@ export function holdingsOf(b) {
 export const fillsOf = (b) => (b.alpaca?.fills || []).slice().reverse();
 /** The bookings of all books, newest day first, each with its book. */
 export const allFills = (d) => (d?.books || []).flatMap((b) => fillsOf(b).map((f) => ({ ...f, book: b }))).sort((x, y) => String(y.date).localeCompare(String(x.date)));
+/** Shares the books ordered and did not get yet, in words ("" when every book is complete). */
+export function missingText(d) {
+  const n = d?.account?.open?.shares;
+  return isNum(n) && n > 0 ? `${n.toLocaleString("en-US")} ordered ${n === 1 ? "share" : "shares"} not filled yet` : "";
+}
 /** The shared account: net positions, names of several books, crossed shares, unallocated shares, equity. */
 export function accountOf(d) {
   const a = d?.account || {};
@@ -145,11 +150,11 @@ export function rankList(books) {
 /** The label of a note's closed section (plain text). */
 export const noteLabel = (x, i) => /^([^:=.]{3,28}?)\s*[:=]/.exec(x)?.[1] || (/account/i.test(x) ? "One shared account" : `Note ${i + 1}`);
 /** What the paper book is: the text of the (i) beside "Paper book". */
-export const aboutHtml = (d) => `<p>${NOTE}</p><p>${startWord(d.start)}${stateOf(d) === "waiting" ? ", first close pending" : ""}.</p><p>Six frozen research results are run forward from ${dLong(d.start)} (generation ${esc(d.generation ?? 2)}), with nothing tuned afterwards; a change needs a new research record, a pull request and the owner's approval before it reaches Alpaca, and a book awaiting approval is only modelled. The six share <b>one account</b>, with equal sleeves at the start; their orders are netted per symbol, and a virtual ledger gives each book its own shares. The <b>model</b> applies the rules exactly at each close from free data. The <b>Alpaca paper</b> account sends the same signals as real market-on-close orders to a paper account. Their gap is the <b>implementation shortfall</b>: what fills, slippage and timing cost compared with the rules on paper.</p>`;
+export const aboutHtml = (d) => `<p>${NOTE}</p><p>${startWord(d.start)}${stateOf(d) === "waiting" ? ", first close pending" : ""}.</p><p>Six frozen research results are run forward from ${dLong(d.start)} (generation ${esc(d.generation ?? 2)}), with nothing tuned afterwards; a change needs a new research record, a pull request and the owner's approval before it reaches Alpaca, and a book awaiting approval is only modelled. The six share <b>one account</b>, with equal sleeves at the start; their orders are netted per symbol, and a virtual ledger gives each book its own shares. The <b>model</b> applies the rules exactly at each close from free data. The <b>Alpaca paper</b> account sends the same signals as real market orders, about 20 minutes before the close, to a paper account. Their gap is the <b>implementation shortfall</b>: what fills, slippage and timing cost compared with the rules on paper.</p>`;
 
 export const EXPLAIN = {
   model: "The strategy's rules applied exactly at each daily close from free data, with research-assumed costs and no execution risk.",
-  alpaca: "The same signals sent as market-on-close orders to an Alpaca paper account, valued from the actual fills. Paper money only. Orders go in as market-on-close orders in the last minutes of each session.",
+  alpaca: "The same signals sent as market orders to an Alpaca paper account, valued from the actual fills. Paper money only. Orders go in about 20 minutes before the close; shares that are not filled are ordered again in the next session.",
   benchmark: (b) => `Simply holding ${esc(b.benchmark)} over the same days.`,
   shortfall: (sf) => `Implementation shortfall: the Alpaca book minus the model book over the same days. Negative means the paper account trailed the rules on paper, because of fills, slippage and timing.${sf && isNum(sf.cumulative) && sf.since ? ` Measured since ${dLong(sf.since)}.` : ""}`,
   navNoAccount: "The Alpaca line starts with its first fill.",
