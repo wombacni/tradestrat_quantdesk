@@ -15,6 +15,7 @@ that follow from it. The report for reading is `QuantDesk-Department-Review-2026
 | `teams/C_execution` | Timing, costs and execution of the reversal, the momentum books and the DAX rule. |
 | `teams/D_portfolio` | Market exposure of the core book, 32 fixed-rule books, drawdown risk. |
 | `teams/E_vol_carry` | Option selling, VIX roll, carry (exploratory, data to 2021). |
+| `teams/E2_cboe_rerun` | The same work rerun on the Cboe indices and VIX futures after the owner released them. |
 | `teams/F_sessions` | Overnight, intraday and calendar effects (exploratory, data to 2021). |
 | `teams/G_scan` | Scored scan of 17 areas, published factor themes, market access. |
 | `teams/H_redteam` | Red team on direction and process; kill criteria it proposed (not adopted as a whole). |

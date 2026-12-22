@@ -1,0 +1,2193 @@
+[
+ {
+  "label": "PUT gross [2007-01-04..2021-12-31] excess Sharpe",
+  "value": 0.47,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [0.06, 1.04]"
+ },
+ {
+  "label": "PUT gross [2007-01-04..2021-12-31] max drawdown",
+  "value": -37.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -39.0"
+ },
+ {
+  "label": "PUT gross [2007-01-04..2021-12-31] beta",
+  "value": 0.65,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PUT gross [2007-01-04..2021-12-31] alpha",
+  "value": -0.43,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -0.26"
+ },
+ {
+  "label": "PUT gross [2007-01-04..2021-12-31] worst day",
+  "value": -11.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2020-03-16"
+ },
+ {
+  "label": "PUT gross [2007-01-04..2021-12-31] worst month",
+  "value": -17.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PUT gross [2007-12-28..2021-12-31] excess Sharpe",
+  "value": 0.46,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [0.0, 1.07]"
+ },
+ {
+  "label": "PUT gross [2007-12-28..2021-12-31] max drawdown",
+  "value": -37.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -37.4"
+ },
+ {
+  "label": "PUT gross [2007-12-28..2021-12-31] beta",
+  "value": 0.66,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PUT gross [2007-12-28..2021-12-31] alpha",
+  "value": -0.8,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -0.46"
+ },
+ {
+  "label": "PUT gross [2007-12-28..2021-12-31] worst day",
+  "value": -11.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2020-03-16"
+ },
+ {
+  "label": "PUT gross [2007-12-28..2021-12-31] worst month",
+  "value": -17.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PUT gross [2007-12-28..2012-12-31] excess Sharpe",
+  "value": 0.27,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.4, 1.24]"
+ },
+ {
+  "label": "PUT gross [2007-12-28..2012-12-31] max drawdown",
+  "value": -37.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -39.6"
+ },
+ {
+  "label": "PUT gross [2007-12-28..2012-12-31] beta",
+  "value": 0.7,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PUT gross [2007-12-28..2012-12-31] alpha",
+  "value": 2.43,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t 0.89"
+ },
+ {
+  "label": "PUT gross [2007-12-28..2012-12-31] worst day",
+  "value": -9.4,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2008-10-15"
+ },
+ {
+  "label": "PUT gross [2007-12-28..2012-12-31] worst month",
+  "value": -17.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PUT gross [2013-07-01..2017-12-29] excess Sharpe",
+  "value": 1.02,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [0.32, 1.89]"
+ },
+ {
+  "label": "PUT gross [2013-07-01..2017-12-29] max drawdown",
+  "value": -8.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -6.4"
+ },
+ {
+  "label": "PUT gross [2013-07-01..2017-12-29] beta",
+  "value": 0.5,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PUT gross [2013-07-01..2017-12-29] alpha",
+  "value": 1.38,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t 0.95"
+ },
+ {
+  "label": "PUT gross [2013-07-01..2017-12-29] worst day",
+  "value": -3.3,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2015-08-24"
+ },
+ {
+  "label": "PUT gross [2013-07-01..2017-12-29] worst month",
+  "value": -4.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PUT gross [2018-01-02..2021-12-31] excess Sharpe",
+  "value": 0.45,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.32, 1.86]"
+ },
+ {
+  "label": "PUT gross [2018-01-02..2021-12-31] max drawdown",
+  "value": -28.9,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -23.8"
+ },
+ {
+  "label": "PUT gross [2018-01-02..2021-12-31] beta",
+  "value": 0.68,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PUT gross [2018-01-02..2021-12-31] alpha",
+  "value": -4.43,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.27"
+ },
+ {
+  "label": "PUT gross [2018-01-02..2021-12-31] worst day",
+  "value": -11.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2020-03-16"
+ },
+ {
+  "label": "PUT gross [2018-01-02..2021-12-31] worst month",
+  "value": -13.4,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PUT haircut [2007-12-28..2021-12-31] excess Sharpe",
+  "value": 0.45,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.01, 1.04]"
+ },
+ {
+  "label": "PUT haircut [2007-12-28..2021-12-31] max drawdown",
+  "value": -37.2,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -37.4"
+ },
+ {
+  "label": "PUT haircut [2007-12-28..2021-12-31] beta",
+  "value": 0.66,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PUT haircut [2007-12-28..2021-12-31] alpha",
+  "value": -1.05,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -0.61"
+ },
+ {
+  "label": "PUT haircut [2007-12-28..2021-12-31] worst day",
+  "value": -11.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2020-03-16"
+ },
+ {
+  "label": "PUT haircut [2007-12-28..2021-12-31] worst month",
+  "value": -17.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXM gross [2002-03-25..2021-12-31] excess Sharpe",
+  "value": 0.38,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [0.01, 0.86]"
+ },
+ {
+  "label": "BXM gross [2002-03-25..2021-12-31] max drawdown",
+  "value": -40.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -39.9"
+ },
+ {
+  "label": "BXM gross [2002-03-25..2021-12-31] beta",
+  "value": 0.67,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXM gross [2002-03-25..2021-12-31] alpha",
+  "value": -0.98,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -0.76"
+ },
+ {
+  "label": "BXM gross [2002-03-25..2021-12-31] worst day",
+  "value": -12.2,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2020-03-16"
+ },
+ {
+  "label": "BXM gross [2002-03-25..2021-12-31] worst month",
+  "value": -15.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXM gross [2007-12-28..2021-12-31] excess Sharpe",
+  "value": 0.38,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.07, 0.96]"
+ },
+ {
+  "label": "BXM gross [2007-12-28..2021-12-31] max drawdown",
+  "value": -40.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -38.4"
+ },
+ {
+  "label": "BXM gross [2007-12-28..2021-12-31] beta",
+  "value": 0.68,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXM gross [2007-12-28..2021-12-31] alpha",
+  "value": -2.1,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.31"
+ },
+ {
+  "label": "BXM gross [2007-12-28..2021-12-31] worst day",
+  "value": -12.2,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2020-03-16"
+ },
+ {
+  "label": "BXM gross [2007-12-28..2021-12-31] worst month",
+  "value": -15.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXM gross [2007-12-28..2012-12-31] excess Sharpe",
+  "value": 0.13,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.51, 1.04]"
+ },
+ {
+  "label": "BXM gross [2007-12-28..2012-12-31] max drawdown",
+  "value": -40.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -40.1"
+ },
+ {
+  "label": "BXM gross [2007-12-28..2012-12-31] beta",
+  "value": 0.72,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXM gross [2007-12-28..2012-12-31] alpha",
+  "value": -0.22,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -0.09"
+ },
+ {
+  "label": "BXM gross [2007-12-28..2012-12-31] worst day",
+  "value": -9.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2008-10-15"
+ },
+ {
+  "label": "BXM gross [2007-12-28..2012-12-31] worst month",
+  "value": -15.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXM gross [2013-07-01..2017-12-29] excess Sharpe",
+  "value": 0.98,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [0.3, 1.81]"
+ },
+ {
+  "label": "BXM gross [2013-07-01..2017-12-29] max drawdown",
+  "value": -9.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -6.4"
+ },
+ {
+  "label": "BXM gross [2013-07-01..2017-12-29] beta",
+  "value": 0.49,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXM gross [2013-07-01..2017-12-29] alpha",
+  "value": 1.5,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t 1.05"
+ },
+ {
+  "label": "BXM gross [2013-07-01..2017-12-29] worst day",
+  "value": -3.2,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2015-08-24"
+ },
+ {
+  "label": "BXM gross [2013-07-01..2017-12-29] worst month",
+  "value": -4.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXM gross [2018-01-02..2021-12-31] excess Sharpe",
+  "value": 0.41,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.38, 1.73]"
+ },
+ {
+  "label": "BXM gross [2018-01-02..2021-12-31] max drawdown",
+  "value": -30.3,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -24.8"
+ },
+ {
+  "label": "BXM gross [2018-01-02..2021-12-31] beta",
+  "value": 0.71,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXM gross [2018-01-02..2021-12-31] alpha",
+  "value": -5.57,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.46"
+ },
+ {
+  "label": "BXM gross [2018-01-02..2021-12-31] worst day",
+  "value": -12.2,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2020-03-16"
+ },
+ {
+  "label": "BXM gross [2018-01-02..2021-12-31] worst month",
+  "value": -14.9,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXM haircut [2007-12-28..2021-12-31] excess Sharpe",
+  "value": 0.37,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.08, 0.93]"
+ },
+ {
+  "label": "BXM haircut [2007-12-28..2021-12-31] max drawdown",
+  "value": -40.2,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -38.4"
+ },
+ {
+  "label": "BXM haircut [2007-12-28..2021-12-31] beta",
+  "value": 0.68,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXM haircut [2007-12-28..2021-12-31] alpha",
+  "value": -2.35,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.47"
+ },
+ {
+  "label": "BXM haircut [2007-12-28..2021-12-31] worst day",
+  "value": -12.2,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2020-03-16"
+ },
+ {
+  "label": "BXM haircut [2007-12-28..2021-12-31] worst month",
+  "value": -15.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXMD gross [1993-02-01..2021-12-31] excess Sharpe",
+  "value": 0.54,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [0.2, 0.89]"
+ },
+ {
+  "label": "BXMD gross [1993-02-01..2021-12-31] max drawdown",
+  "value": -47.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -47.7"
+ },
+ {
+  "label": "BXMD gross [1993-02-01..2021-12-31] beta",
+  "value": 0.83,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXMD gross [1993-02-01..2021-12-31] alpha",
+  "value": 0.72,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t 0.99"
+ },
+ {
+  "label": "BXMD gross [1993-02-01..2021-12-31] worst day",
+  "value": -11.9,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2020-03-16"
+ },
+ {
+  "label": "BXMD gross [1993-02-01..2021-12-31] worst month",
+  "value": -15.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXMD gross [2007-12-28..2021-12-31] excess Sharpe",
+  "value": 0.5,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [0.05, 1.05]"
+ },
+ {
+  "label": "BXMD gross [2007-12-28..2021-12-31] max drawdown",
+  "value": -46.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -45.5"
+ },
+ {
+  "label": "BXMD gross [2007-12-28..2021-12-31] beta",
+  "value": 0.83,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXMD gross [2007-12-28..2021-12-31] alpha",
+  "value": -0.91,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -0.79"
+ },
+ {
+  "label": "BXMD gross [2007-12-28..2021-12-31] worst day",
+  "value": -11.9,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2020-03-16"
+ },
+ {
+  "label": "BXMD gross [2007-12-28..2021-12-31] worst month",
+  "value": -15.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXMD gross [2007-12-28..2012-12-31] excess Sharpe",
+  "value": 0.26,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.4, 1.14]"
+ },
+ {
+  "label": "BXMD gross [2007-12-28..2012-12-31] max drawdown",
+  "value": -46.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -47.6"
+ },
+ {
+  "label": "BXMD gross [2007-12-28..2012-12-31] beta",
+  "value": 0.88,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXMD gross [2007-12-28..2012-12-31] alpha",
+  "value": 2.22,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t 1.29"
+ },
+ {
+  "label": "BXMD gross [2007-12-28..2012-12-31] worst day",
+  "value": -9.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2008-10-15"
+ },
+ {
+  "label": "BXMD gross [2007-12-28..2012-12-31] worst month",
+  "value": -15.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXMD gross [2013-07-01..2017-12-29] excess Sharpe",
+  "value": 0.98,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [0.26, 1.81]"
+ },
+ {
+  "label": "BXMD gross [2013-07-01..2017-12-29] max drawdown",
+  "value": -10.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -9.0"
+ },
+ {
+  "label": "BXMD gross [2013-07-01..2017-12-29] beta",
+  "value": 0.69,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXMD gross [2013-07-01..2017-12-29] alpha",
+  "value": 0.26,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t 0.21"
+ },
+ {
+  "label": "BXMD gross [2013-07-01..2017-12-29] worst day",
+  "value": -3.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2015-08-24"
+ },
+ {
+  "label": "BXMD gross [2013-07-01..2017-12-29] worst month",
+  "value": -5.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXMD gross [2018-01-02..2021-12-31] excess Sharpe",
+  "value": 0.59,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.22, 1.84]"
+ },
+ {
+  "label": "BXMD gross [2018-01-02..2021-12-31] max drawdown",
+  "value": -32.3,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -28.4"
+ },
+ {
+  "label": "BXMD gross [2018-01-02..2021-12-31] beta",
+  "value": 0.82,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXMD gross [2018-01-02..2021-12-31] alpha",
+  "value": -3.35,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.32"
+ },
+ {
+  "label": "BXMD gross [2018-01-02..2021-12-31] worst day",
+  "value": -11.9,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2020-03-16"
+ },
+ {
+  "label": "BXMD gross [2018-01-02..2021-12-31] worst month",
+  "value": -13.3,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXMD haircut [2007-12-28..2021-12-31] excess Sharpe",
+  "value": 0.49,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [0.04, 1.03]"
+ },
+ {
+  "label": "BXMD haircut [2007-12-28..2021-12-31] max drawdown",
+  "value": -46.2,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -45.4"
+ },
+ {
+  "label": "BXMD haircut [2007-12-28..2021-12-31] beta",
+  "value": 0.83,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "BXMD haircut [2007-12-28..2021-12-31] alpha",
+  "value": -1.16,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.00"
+ },
+ {
+  "label": "BXMD haircut [2007-12-28..2021-12-31] worst day",
+  "value": -11.9,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2020-03-16"
+ },
+ {
+  "label": "BXMD haircut [2007-12-28..2021-12-31] worst month",
+  "value": -15.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PPUT gross [1993-02-01..2021-12-31] excess Sharpe",
+  "value": 0.46,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [0.14, 0.77]"
+ },
+ {
+  "label": "PPUT gross [1993-02-01..2021-12-31] max drawdown",
+  "value": -42.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -41.7"
+ },
+ {
+  "label": "PPUT gross [1993-02-01..2021-12-31] beta",
+  "value": 0.71,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PPUT gross [1993-02-01..2021-12-31] alpha",
+  "value": -0.36,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -0.27"
+ },
+ {
+  "label": "PPUT gross [1993-02-01..2021-12-31] worst day",
+  "value": -7.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2008-12-01"
+ },
+ {
+  "label": "PPUT gross [1993-02-01..2021-12-31] worst month",
+  "value": -9.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PPUT gross [2007-12-28..2021-12-31] excess Sharpe",
+  "value": 0.65,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [0.19, 1.09]"
+ },
+ {
+  "label": "PPUT gross [2007-12-28..2021-12-31] max drawdown",
+  "value": -37.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -36.8"
+ },
+ {
+  "label": "PPUT gross [2007-12-28..2021-12-31] beta",
+  "value": 0.65,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PPUT gross [2007-12-28..2021-12-31] alpha",
+  "value": 1.57,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t 0.69"
+ },
+ {
+  "label": "PPUT gross [2007-12-28..2021-12-31] worst day",
+  "value": -7.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2008-12-01"
+ },
+ {
+  "label": "PPUT gross [2007-12-28..2021-12-31] worst month",
+  "value": -9.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PPUT gross [2007-12-28..2012-12-31] excess Sharpe",
+  "value": 0.12,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.61, 0.83]"
+ },
+ {
+  "label": "PPUT gross [2007-12-28..2012-12-31] max drawdown",
+  "value": -37.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -34.5"
+ },
+ {
+  "label": "PPUT gross [2007-12-28..2012-12-31] beta",
+  "value": 0.6,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PPUT gross [2007-12-28..2012-12-31] alpha",
+  "value": -0.27,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -0.08"
+ },
+ {
+  "label": "PPUT gross [2007-12-28..2012-12-31] worst day",
+  "value": -7.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2008-12-01"
+ },
+ {
+  "label": "PPUT gross [2007-12-28..2012-12-31] worst month",
+  "value": -9.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PPUT gross [2013-07-01..2017-12-29] excess Sharpe",
+  "value": 1.0,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [0.15, 1.88]"
+ },
+ {
+  "label": "PPUT gross [2013-07-01..2017-12-29] max drawdown",
+  "value": -14.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -11.8"
+ },
+ {
+  "label": "PPUT gross [2013-07-01..2017-12-29] beta",
+  "value": 0.91,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PPUT gross [2013-07-01..2017-12-29] alpha",
+  "value": -2.47,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -3.33"
+ },
+ {
+  "label": "PPUT gross [2013-07-01..2017-12-29] worst day",
+  "value": -2.9,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2016-06-24"
+ },
+ {
+  "label": "PPUT gross [2013-07-01..2017-12-29] worst month",
+  "value": -6.2,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PPUT gross [2018-01-02..2021-12-31] excess Sharpe",
+  "value": 1.12,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [0.35, 1.91]"
+ },
+ {
+  "label": "PPUT gross [2018-01-02..2021-12-31] max drawdown",
+  "value": -14.2,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -21.3"
+ },
+ {
+  "label": "PPUT gross [2018-01-02..2021-12-31] beta",
+  "value": 0.6,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PPUT gross [2018-01-02..2021-12-31] alpha",
+  "value": 5.01,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t 0.96"
+ },
+ {
+  "label": "PPUT gross [2018-01-02..2021-12-31] worst day",
+  "value": -5.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2020-06-11"
+ },
+ {
+  "label": "PPUT gross [2018-01-02..2021-12-31] worst month",
+  "value": -6.3,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PPUT haircut [2007-12-28..2021-12-31] excess Sharpe",
+  "value": 0.63,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [0.18, 1.07]"
+ },
+ {
+  "label": "PPUT haircut [2007-12-28..2021-12-31] max drawdown",
+  "value": -37.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -36.7"
+ },
+ {
+  "label": "PPUT haircut [2007-12-28..2021-12-31] beta",
+  "value": 0.65,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PPUT haircut [2007-12-28..2021-12-31] alpha",
+  "value": 1.32,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t 0.58"
+ },
+ {
+  "label": "PPUT haircut [2007-12-28..2021-12-31] worst day",
+  "value": -7.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2008-12-01"
+ },
+ {
+  "label": "PPUT haircut [2007-12-28..2021-12-31] worst month",
+  "value": -9.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "CNDR gross [1993-02-01..2021-12-31] excess Sharpe",
+  "value": 0.3,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.06, 0.66]"
+ },
+ {
+  "label": "CNDR gross [1993-02-01..2021-12-31] max drawdown",
+  "value": -19.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -8.2"
+ },
+ {
+  "label": "CNDR gross [1993-02-01..2021-12-31] beta",
+  "value": 0.14,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "CNDR gross [1993-02-01..2021-12-31] alpha",
+  "value": 0.93,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t 0.69"
+ },
+ {
+  "label": "CNDR gross [1993-02-01..2021-12-31] worst day",
+  "value": -4.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2010-05-20"
+ },
+ {
+  "label": "CNDR gross [1993-02-01..2021-12-31] worst month",
+  "value": -8.4,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "CNDR gross [2007-12-28..2021-12-31] excess Sharpe",
+  "value": -0.08,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.55, 0.42]"
+ },
+ {
+  "label": "CNDR gross [2007-12-28..2021-12-31] max drawdown",
+  "value": -19.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -8.4"
+ },
+ {
+  "label": "CNDR gross [2007-12-28..2021-12-31] beta",
+  "value": 0.15,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "CNDR gross [2007-12-28..2021-12-31] alpha",
+  "value": -2.23,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.13"
+ },
+ {
+  "label": "CNDR gross [2007-12-28..2021-12-31] worst day",
+  "value": -4.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2010-05-20"
+ },
+ {
+  "label": "CNDR gross [2007-12-28..2021-12-31] worst month",
+  "value": -7.9,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "CNDR gross [2007-12-28..2012-12-31] excess Sharpe",
+  "value": 0.03,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.72, 0.92]"
+ },
+ {
+  "label": "CNDR gross [2007-12-28..2012-12-31] max drawdown",
+  "value": -12.3,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -11.8"
+ },
+ {
+  "label": "CNDR gross [2007-12-28..2012-12-31] beta",
+  "value": 0.2,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "CNDR gross [2007-12-28..2012-12-31] alpha",
+  "value": -0.28,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -0.09"
+ },
+ {
+  "label": "CNDR gross [2007-12-28..2012-12-31] worst day",
+  "value": -4.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2010-05-20"
+ },
+ {
+  "label": "CNDR gross [2007-12-28..2012-12-31] worst month",
+  "value": -7.9,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "CNDR gross [2013-07-01..2017-12-29] excess Sharpe",
+  "value": 0.1,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.74, 1.05]"
+ },
+ {
+  "label": "CNDR gross [2013-07-01..2017-12-29] max drawdown",
+  "value": -12.4,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -1.6"
+ },
+ {
+  "label": "CNDR gross [2013-07-01..2017-12-29] beta",
+  "value": -0.04,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "CNDR gross [2013-07-01..2017-12-29] alpha",
+  "value": 1.16,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t 0.45"
+ },
+ {
+  "label": "CNDR gross [2013-07-01..2017-12-29] worst day",
+  "value": -3.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2016-01-15"
+ },
+ {
+  "label": "CNDR gross [2013-07-01..2017-12-29] worst month",
+  "value": -7.3,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "CNDR gross [2018-01-02..2021-12-31] excess Sharpe",
+  "value": -0.4,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-1.26, 0.5]"
+ },
+ {
+  "label": "CNDR gross [2018-01-02..2021-12-31] max drawdown",
+  "value": -19.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -5.5"
+ },
+ {
+  "label": "CNDR gross [2018-01-02..2021-12-31] beta",
+  "value": 0.15,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "CNDR gross [2018-01-02..2021-12-31] alpha",
+  "value": -5.66,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.48"
+ },
+ {
+  "label": "CNDR gross [2018-01-02..2021-12-31] worst day",
+  "value": -3.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-08"
+ },
+ {
+  "label": "CNDR gross [2018-01-02..2021-12-31] worst month",
+  "value": -5.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "CNDR haircut [2007-12-28..2021-12-31] excess Sharpe",
+  "value": -0.21,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.67, 0.28]"
+ },
+ {
+  "label": "CNDR haircut [2007-12-28..2021-12-31] max drawdown",
+  "value": -27.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -8.4"
+ },
+ {
+  "label": "CNDR haircut [2007-12-28..2021-12-31] beta",
+  "value": 0.15,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "CNDR haircut [2007-12-28..2021-12-31] alpha",
+  "value": -3.22,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.63"
+ },
+ {
+  "label": "CNDR haircut [2007-12-28..2021-12-31] worst day",
+  "value": -4.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2010-05-20"
+ },
+ {
+  "label": "CNDR haircut [2007-12-28..2021-12-31] worst month",
+  "value": -8.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M gross [2011-01-05..2021-12-31] excess Sharpe",
+  "value": 0.42,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.11, 1.07]"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M gross [2011-01-05..2021-12-31] max drawdown",
+  "value": -8.2,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -6.2"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M gross [2011-01-05..2021-12-31] beta",
+  "value": 0.17,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M gross [2011-01-05..2021-12-31] alpha",
+  "value": -0.77,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -0.74"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M gross [2011-01-05..2021-12-31] worst day",
+  "value": -5.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-05"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M gross [2011-01-05..2021-12-31] worst month",
+  "value": -6.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2011-01-05..2021-12-31] excess Sharpe",
+  "value": 0.27,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.25, 0.9]"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2011-01-05..2021-12-31] max drawdown",
+  "value": -8.9,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -6.2"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2011-01-05..2021-12-31] beta",
+  "value": 0.17,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2011-01-05..2021-12-31] alpha",
+  "value": -1.38,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.31"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2011-01-05..2021-12-31] worst day",
+  "value": -5.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-05"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2011-01-05..2021-12-31] worst month",
+  "value": -6.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net 2x [2011-01-05..2021-12-31] excess Sharpe",
+  "value": 0.11,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.38, 0.72]"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net 2x [2011-01-05..2021-12-31] max drawdown",
+  "value": -9.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -6.3"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net 2x [2011-01-05..2021-12-31] beta",
+  "value": 0.17,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net 2x [2011-01-05..2021-12-31] alpha",
+  "value": -1.99,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.86"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net 2x [2011-01-05..2021-12-31] worst day",
+  "value": -5.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-05"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net 2x [2011-01-05..2021-12-31] worst month",
+  "value": -6.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2011-01-05..2017-12-29] excess Sharpe",
+  "value": 0.53,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.14, 1.23]"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2011-01-05..2017-12-29] max drawdown",
+  "value": -6.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -3.5"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2011-01-05..2017-12-29] beta",
+  "value": 0.19,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2011-01-05..2017-12-29] alpha",
+  "value": -0.69,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -0.94"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2011-01-05..2017-12-29] worst day",
+  "value": -1.3,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2011-11-09"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2011-01-05..2017-12-29] worst month",
+  "value": -1.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2018-01-02..2021-12-31] excess Sharpe",
+  "value": -0.04,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.88, 1.06]"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2018-01-02..2021-12-31] max drawdown",
+  "value": -8.9,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -5.9"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2018-01-02..2021-12-31] beta",
+  "value": 0.16,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2018-01-02..2021-12-31] alpha",
+  "value": -2.82,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.18"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2018-01-02..2021-12-31] worst day",
+  "value": -5.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-05"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2018-01-02..2021-12-31] worst month",
+  "value": -6.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2007-12-06..2021-12-31] excess Sharpe",
+  "value": 0.39,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.14, 0.99]"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2007-12-06..2021-12-31] max drawdown",
+  "value": -8.9,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -7.7"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2007-12-06..2021-12-31] beta",
+  "value": 0.13,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2007-12-06..2021-12-31] alpha",
+  "value": -0.04,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -0.04"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2007-12-06..2021-12-31] worst day",
+  "value": -5.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-05"
+ },
+ {
+  "label": "VX front month if VIX<VIX3M net [2007-12-06..2021-12-31] worst month",
+  "value": -6.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month always gross [2011-01-05..2021-12-31] excess Sharpe",
+  "value": 0.42,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.14, 1.03]"
+ },
+ {
+  "label": "VX front month always gross [2011-01-05..2021-12-31] max drawdown",
+  "value": -9.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -9.0"
+ },
+ {
+  "label": "VX front month always gross [2011-01-05..2021-12-31] beta",
+  "value": 0.24,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month always gross [2011-01-05..2021-12-31] alpha",
+  "value": -1.66,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.99"
+ },
+ {
+  "label": "VX front month always gross [2011-01-05..2021-12-31] worst day",
+  "value": -5.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-05"
+ },
+ {
+  "label": "VX front month always gross [2011-01-05..2021-12-31] worst month",
+  "value": -4.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month always net [2011-01-05..2021-12-31] excess Sharpe",
+  "value": 0.31,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.24, 0.91]"
+ },
+ {
+  "label": "VX front month always net [2011-01-05..2021-12-31] max drawdown",
+  "value": -9.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -9.0"
+ },
+ {
+  "label": "VX front month always net [2011-01-05..2021-12-31] beta",
+  "value": 0.24,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month always net [2011-01-05..2021-12-31] alpha",
+  "value": -2.14,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -2.57"
+ },
+ {
+  "label": "VX front month always net [2011-01-05..2021-12-31] worst day",
+  "value": -5.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-05"
+ },
+ {
+  "label": "VX front month always net [2011-01-05..2021-12-31] worst month",
+  "value": -4.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month always net 2x [2011-01-05..2021-12-31] excess Sharpe",
+  "value": 0.2,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.33, 0.79]"
+ },
+ {
+  "label": "VX front month always net 2x [2011-01-05..2021-12-31] max drawdown",
+  "value": -9.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -9.0"
+ },
+ {
+  "label": "VX front month always net 2x [2011-01-05..2021-12-31] beta",
+  "value": 0.24,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month always net 2x [2011-01-05..2021-12-31] alpha",
+  "value": -2.63,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -3.16"
+ },
+ {
+  "label": "VX front month always net 2x [2011-01-05..2021-12-31] worst day",
+  "value": -5.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-05"
+ },
+ {
+  "label": "VX front month always net 2x [2011-01-05..2021-12-31] worst month",
+  "value": -4.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month always net [2011-01-05..2017-12-29] excess Sharpe",
+  "value": 0.62,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.04, 1.35]"
+ },
+ {
+  "label": "VX front month always net [2011-01-05..2017-12-29] max drawdown",
+  "value": -7.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -5.0"
+ },
+ {
+  "label": "VX front month always net [2011-01-05..2017-12-29] beta",
+  "value": 0.26,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month always net [2011-01-05..2017-12-29] alpha",
+  "value": -1.11,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.35"
+ },
+ {
+  "label": "VX front month always net [2011-01-05..2017-12-29] worst day",
+  "value": -1.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2016-06-24"
+ },
+ {
+  "label": "VX front month always net [2011-01-05..2017-12-29] worst month",
+  "value": -3.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month always net [2018-01-02..2021-12-31] excess Sharpe",
+  "value": -0.07,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.96, 1.01]"
+ },
+ {
+  "label": "VX front month always net [2018-01-02..2021-12-31] max drawdown",
+  "value": -9.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -8.6"
+ },
+ {
+  "label": "VX front month always net [2018-01-02..2021-12-31] beta",
+  "value": 0.23,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month always net [2018-01-02..2021-12-31] alpha",
+  "value": -4.22,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -2.52"
+ },
+ {
+  "label": "VX front month always net [2018-01-02..2021-12-31] worst day",
+  "value": -5.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-05"
+ },
+ {
+  "label": "VX front month always net [2018-01-02..2021-12-31] worst month",
+  "value": -4.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month always net [2007-12-06..2021-12-31] excess Sharpe",
+  "value": 0.33,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.2, 0.91]"
+ },
+ {
+  "label": "VX front month always net [2007-12-06..2021-12-31] max drawdown",
+  "value": -9.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -12.1"
+ },
+ {
+  "label": "VX front month always net [2007-12-06..2021-12-31] beta",
+  "value": 0.2,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX front month always net [2007-12-06..2021-12-31] alpha",
+  "value": -0.87,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.07"
+ },
+ {
+  "label": "VX front month always net [2007-12-06..2021-12-31] worst day",
+  "value": -5.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-05"
+ },
+ {
+  "label": "VX front month always net [2007-12-06..2021-12-31] worst month",
+  "value": -4.7,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M gross [2011-01-05..2021-12-31] excess Sharpe",
+  "value": 0.54,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.0, 1.16]"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M gross [2011-01-05..2021-12-31] max drawdown",
+  "value": -6.9,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -5.4"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M gross [2011-01-05..2021-12-31] beta",
+  "value": 0.15,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M gross [2011-01-05..2021-12-31] alpha",
+  "value": -0.26,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -0.29"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M gross [2011-01-05..2021-12-31] worst day",
+  "value": -4.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-05"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M gross [2011-01-05..2021-12-31] worst month",
+  "value": -5.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2011-01-05..2021-12-31] excess Sharpe",
+  "value": 0.39,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.13, 1.0]"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2011-01-05..2021-12-31] max drawdown",
+  "value": -7.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -5.5"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2011-01-05..2021-12-31] beta",
+  "value": 0.15,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2011-01-05..2021-12-31] alpha",
+  "value": -0.78,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -0.85"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2011-01-05..2021-12-31] worst day",
+  "value": -4.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-05"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2011-01-05..2021-12-31] worst month",
+  "value": -5.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net 2x [2011-01-05..2021-12-31] excess Sharpe",
+  "value": 0.24,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.27, 0.84]"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net 2x [2011-01-05..2021-12-31] max drawdown",
+  "value": -7.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -5.5"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net 2x [2011-01-05..2021-12-31] beta",
+  "value": 0.15,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net 2x [2011-01-05..2021-12-31] alpha",
+  "value": -1.29,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.38"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net 2x [2011-01-05..2021-12-31] worst day",
+  "value": -4.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-05"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net 2x [2011-01-05..2021-12-31] worst month",
+  "value": -5.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2011-01-05..2017-12-29] excess Sharpe",
+  "value": 0.67,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [0.01, 1.36]"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2011-01-05..2017-12-29] max drawdown",
+  "value": -5.3,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -3.1"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2011-01-05..2017-12-29] beta",
+  "value": 0.17,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2011-01-05..2017-12-29] alpha",
+  "value": -0.16,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -0.23"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2011-01-05..2017-12-29] worst day",
+  "value": -1.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2011-11-09"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2011-01-05..2017-12-29] worst month",
+  "value": -1.4,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2018-01-02..2021-12-31] excess Sharpe",
+  "value": 0.04,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.79, 1.15]"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2018-01-02..2021-12-31] max drawdown",
+  "value": -7.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -5.0"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2018-01-02..2021-12-31] beta",
+  "value": 0.14,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2018-01-02..2021-12-31] alpha",
+  "value": -2.1,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t -1.02"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2018-01-02..2021-12-31] worst day",
+  "value": -4.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-05"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2018-01-02..2021-12-31] worst month",
+  "value": -5.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2007-12-06..2021-12-31] excess Sharpe",
+  "value": 0.52,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "95% CI [-0.02, 1.12]"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2007-12-06..2021-12-31] max drawdown",
+  "value": -7.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -6.7"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2007-12-06..2021-12-31] beta",
+  "value": 0.12,
+  "unit": "ratio",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2007-12-06..2021-12-31] alpha",
+  "value": 0.37,
+  "unit": "% per year",
+  "source": "computed:run_e2.py",
+  "note": "Newey-West t 0.44"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2007-12-06..2021-12-31] worst day",
+  "value": -4.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "2018-02-05"
+ },
+ {
+  "label": "VX 30-day M1/M2 if VIX<VIX3M net [2007-12-06..2021-12-31] worst month",
+  "value": -5.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PUT 2008",
+  "value": -34.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -32.4"
+ },
+ {
+  "label": "BXM 2008",
+  "value": -37.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -33.3"
+ },
+ {
+  "label": "BXMD 2008",
+  "value": -42.1,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -39.6"
+ },
+ {
+  "label": "PPUT 2008",
+  "value": -26.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -31.8"
+ },
+ {
+  "label": "CNDR 2008",
+  "value": -5.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -7.5"
+ },
+ {
+  "label": "SPY 2008",
+  "value": -46.4,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PUT Feb2018",
+  "value": -2.2,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -2.3"
+ },
+ {
+  "label": "BXM Feb2018",
+  "value": -1.4,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -2.4"
+ },
+ {
+  "label": "BXMD Feb2018",
+  "value": -2.4,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -3.0"
+ },
+ {
+  "label": "PPUT Feb2018",
+  "value": -3.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -2.3"
+ },
+ {
+  "label": "CNDR Feb2018",
+  "value": 1.5,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -0.4"
+ },
+ {
+  "label": "SPY Feb2018",
+  "value": -3.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PUT Mar2020",
+  "value": -28.9,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -23.0"
+ },
+ {
+  "label": "BXM Mar2020",
+  "value": -30.2,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -23.6"
+ },
+ {
+  "label": "BXMD Mar2020",
+  "value": -32.2,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -28.3"
+ },
+ {
+  "label": "PPUT Mar2020",
+  "value": -11.4,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -22.6"
+ },
+ {
+  "label": "CNDR Mar2020",
+  "value": -9.3,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend -5.3"
+ },
+ {
+  "label": "SPY Mar2020",
+  "value": -33.4,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "PUT rebound2020",
+  "value": 28.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend 35.6"
+ },
+ {
+  "label": "BXM rebound2020",
+  "value": 26.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend 36.7"
+ },
+ {
+  "label": "BXMD rebound2020",
+  "value": 38.6,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend 46.1"
+ },
+ {
+  "label": "PPUT rebound2020",
+  "value": 36.0,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend 34.8"
+ },
+ {
+  "label": "CNDR rebound2020",
+  "value": -0.8,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "equal-beta blend 7.1"
+ },
+ {
+  "label": "SPY rebound2020",
+  "value": 57.4,
+  "unit": "%",
+  "source": "computed:run_e2.py",
+  "note": "exploratory, to 2021-12"
+ },
+ {
+  "label": "Rules tried",
+  "value": 8,
+  "unit": "count",
+  "source": "computed:run_e2.py",
+  "note": "48 result rows, none dropped"
+ }
+]
