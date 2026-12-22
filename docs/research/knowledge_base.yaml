@@ -3206,7 +3206,7 @@ entries:
   reopen_if: Not stated in the published files. The desk has now failed with pairs four times (classic, cointegration, distance,
     error correction); another attempt needs a selection test that rejects unrelated price series, shown on made-up data
     first.
-  notes: 'Published on main on 23 Dec 2026 at the owner''s request: pre-registration, RESULT.md, result.json, the checks,
+  notes: 'Published on main on 22 Dec 2026 at the owner''s request: pre-registration, RESULT.md, result.json, the checks,
     the research config and the code with its independent re-implementation. All three falsifiers of the pre-registration
     are met; from 2017 the pairs earned nothing even before costs.'
   links:
@@ -3243,7 +3243,7 @@ entries:
     fair forward figure is 0% to 1%. The best data within reach (27 years) detects 3.0% a year at 80% power. The live US
     quality ETF returned 7.92% a year against 8.46% for the plain S&P SmallCap 600 from April 2017 to end 2025.
   benchmark: A plain small-cap index fund
-  verdict: 'Group verdict (recommendation, not yet confirmed by the owner): no return test; an allocation choice a fund
+  verdict: 'Group verdict, accepted by the owner on 22 Dec 2026 (no further research into this area for now): no return test; an allocation choice a fund
     already delivers'
   failure_class: low_power
   locked_read: n/a
@@ -3286,7 +3286,7 @@ entries:
     With 40 years of futures data the smallest detectable Sharpe is 0.44, the realistic figure 0.2 to 0.3. A listed fund
     holds the exposure for 0.75% a year.'
   benchmark: The iMGP DBi Managed Futures UCITS ETF (US history through DBMF from May 2019)
-  verdict: 'Group verdict (recommendation, not yet confirmed by the owner): trend is an allocation choice, not a question
+  verdict: 'Group verdict, accepted by the owner on 22 Dec 2026 (no further research into this area for now): trend is an allocation choice, not a question
     the desk can decide; no futures book, no carry sleeve; benchmark fund named'
   failure_class: low_power
   locked_read: n/a
@@ -3331,7 +3331,7 @@ entries:
     at the ends of 2005 to 2020, 38% to 57% have both price and net asset value in free data. Fifteen years of sound data
     would detect a hedged net Sharpe of 0.72.'
   benchmark: Not fixed
-  verdict: 'Group verdict (recommendation, not yet confirmed by the owner): park behind two gates, a broker order preview
+  verdict: 'Group verdict, accepted by the owner on 22 Dec 2026 (no further research into this area for now): park behind two gates, a broker order preview
     and then a Bloomberg data check; stop if the data gate fails'
   failure_class: not_testable
   locked_read: n/a
