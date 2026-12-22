@@ -1587,4 +1587,4 @@ data and live infrastructure.
 3. Add an entry to `config/strategies.yaml`.
 4. Add a test in `tests/` (at minimum: runs, finite weights, no look-ahead).
 5. Add a `research.grid` to test alternatives out of sample.
-6. Optionally add a family panel in `site/assets/app.js` (`extras.kind` picks the panel).
+6. Optionally add a family panel in `site/assets/strategy-live.js` (`FAMILIES`; `extras.kind` picks the panel).

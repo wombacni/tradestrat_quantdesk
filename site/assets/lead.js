@@ -1,4 +1,5 @@
-// The market headline and the date label of every price. Pure functions of market.json, tested in tests/test_site_lead.py.
+// The market headline and the date label of every price.
+// Pure functions of market.json, tested in tests/test_site_lead.py.
 import { HOME_TZ, homeTime, tzParts } from "./util.js";
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];

@@ -1,6 +1,8 @@
-"""The market headline and the time label of every price (site/assets/lead.js), run in Node."""
+"""The market headline and the time label of every price (site/assets/lead.js), run in Node, and
+where the site shows live prices and where closing prices."""
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -34,18 +36,24 @@ def live(ticker, ret, sigma, last=100.0, **kw):
     )
 
 
-def js(tmp_path, expression, data, now=NOW):
+def node(tmp_path, script):
+    """Run a module script beside a copy of the site's scripts and read the JSON it prints."""
     for f in ASSETS.glob("*.js"):
         shutil.copy(f, tmp_path / f.name)
     (tmp_path / "package.json").write_text('{"type": "module"}')
-    (tmp_path / "t.js").write_text(
-        'import { leadLine, pickLead, priceTime } from "./lead.js";\n'
-        f"const d = {json.dumps(data)}, now = Date.parse({json.dumps(now)});\n"
-        f"console.log(JSON.stringify({expression}));\n"
-    )
+    (tmp_path / "t.js").write_text(script)
     out = subprocess.run([NODE, "t.js"], cwd=tmp_path, capture_output=True, text=True, timeout=30)
     assert out.returncode == 0, out.stderr
     return json.loads(out.stdout)
+
+
+def js(tmp_path, expression, data, now=NOW):
+    return node(
+        tmp_path,
+        'import { leadLine, pickLead, priceTime } from "./lead.js";\n'
+        f"const d = {json.dumps(data)}, now = Date.parse({json.dumps(now)});\n"
+        f"console.log(JSON.stringify({expression}));\n",
+    )
 
 
 def lead(tmp_path, assets, world=(), now=NOW):
@@ -127,11 +135,53 @@ def test_every_price_says_when_it_is_from(tmp_path, now, item, label, is_live):
     assert (t["label"], t["live"]) == (label, is_live)
 
 
-def test_live_prices_and_closing_prices_are_on_separate_tabs():
-    market = (ASSETS / "market.js").read_text()
-    assert '["sectors", "Sectors & stocks"]' in market
-    assert "barely moved" not in market
-    assert "closing prices" in (ASSETS / "radar.js").read_text()
+RADAR_VIEWS = ("sectors-view.js", "sector-view.js", "stock-view.js")
+
+
+def source(name):
+    return (ASSETS / name).read_text()
+
+
+def imported(name):
+    """The local modules a script imports from."""
+    return set(re.findall(r'from "\./([\w.-]+\.js)"', source(name)))
+
+
+def test_live_prices_and_closing_prices_are_on_separate_tabs(tmp_path):
+    """Live prices are in the market list (market-list.js); the closing prices of the stock radar
+    have views of their own, and say that they are closing prices."""
+    # separate addresses
+    assert 'parts[1] === "list"' in source("market-list.js")
+    assert 'parts[1] === "sectors"' in source("sectors-view.js")
+    assert 'parts[1] === "sector"' in source("sector-view.js")
+    assert 'parts[1] === "stock"' in source("stock-view.js")
+    # neither side reads the other's data
+    assert "radar-data.js" not in imported("market-list.js")
+    assert "loadRadar" not in source("market-list.js")
+    for name in RADAR_VIEWS:
+        assert not imported(name) & {"market-data.js", "lead.js", "market-list.js"}, name
+    # every script that loads the radar is known here: a new one has to say how it labels it
+    loads = re.compile(r"\b(loadRadar|loadIndex)\b")
+    loaders = {f.name for f in ASSETS.glob("*.js") if loads.search(f.read_text())}
+    loaders -= {"market-data.js", "radar-data.js"}  # where the two loaders are defined
+    assert loaders == {*RADAR_VIEWS, "markets-board.js", "shell.js"}
+    # the full views show the labelled note
+    for name in RADAR_VIEWS:
+        assert "${closeNote(idx)}" in source(name), name
+    note = node(
+        tmp_path,
+        'import { closeNote } from "./radar-data.js";\n'
+        f"const now = new Date({json.dumps(NOW)});\n"
+        "const note = (stale) => closeNote({ asof: '2026-12-21', stale }, now);\n"
+        "console.log(JSON.stringify([false, true].map(note)));\n",
+    )
+    assert all("closing prices" in html and "21 Dec" in html for html in note)
+    # the board's stock tile dates its figures as of a close; the search shows names only
+    assert 'idx.stale ? "data of" : "close"' in source("markets-board.js")
+    assert "const { t, n } = radar.stocks;" in source("shell.js")
+    assert not re.findall(r"radar\.stocks\.\w+", source("shell.js"))
+    for f in ASSETS.glob("*.js"):
+        assert "barely moved" not in f.read_text(), f.name
 
 
 def test_the_headline_names_a_peak_the_price_has_left(tmp_path):
@@ -183,6 +233,27 @@ def test_a_quiet_day_is_called_quiet(tmp_path):
     assert lead(tmp_path, day) == "A quiet day for stocks: the S&P 500 is up 0.2% today at 27,408."
 
 
-def test_headline_and_table_share_one_market():
-    market = (ASSETS / "market.js").read_text()
-    assert "pickLead(m, now)?.a" in market and 'label: "Top moves"' in market
+def test_headline_and_table_share_one_market(tmp_path):
+    # a day on which the headline's market is not the largest move against a normal day
+    day = [index("^GSPC", -0.0067, -0.42, 0.142), index("^NDX", -0.0176, -0.76, 0.2),
+           live("BZ=F", 0.0278, 1.0, 91.2),
+           live("XLK", -0.0291, -1.0, name="Technology", group="Sectors")]
+    # the table's two functions are private to the view: export them from the copy that is run
+    (tmp_path / "list.js").write_text(
+        source("market-list.js") + "\nexport { tabsOf, marketTable };\n"
+    )
+    pick, label, first, sub, href, drawn, largest = node(
+        tmp_path,
+        'import { tabsOf, marketTable } from "./list.js";\n'
+        'import { leadCandidates, pickLead } from "./lead.js";\n'
+        f"const d = {json.dumps({'assets': day, 'world': []})};\n"
+        f"Date.now = () => Date.parse({json.dumps(NOW)});\n"
+        "const tab = tabsOf(d)[0], row = tab.rows[0];\n"
+        'const drawn = marketTable(tab).match(/<a class="lrow[^>]*href="([^"]*)"/)[1];\n'
+        "console.log(JSON.stringify([pickLead(d).id, tab.label, row.r.key, row.sub, row.r.href,\n"
+        "  drawn, leadCandidates(d)[0].id]));\n",
+    )
+    assert label == "Top moves"
+    assert pick != largest  # otherwise this day would not tell the two apart
+    assert (first, sub) == (pick, "headline")
+    assert drawn == href

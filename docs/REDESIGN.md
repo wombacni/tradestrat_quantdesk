@@ -2,8 +2,9 @@
 
 Owner's decision of 22 Dec 2026: of four mock-ups (`design/alt-1-briefing.html` to `design/alt-4-atlas.html`)
 the Bento variant (`design/alt-3-bento.html`) is the direction for the site. This file is the plan: what goes
-where, the rules of the design, and the order of work. It is the reference for anyone who continues the work.
-The design that is live today is described in `docs/DASHBOARD.md` and stays available (see "Safety net").
+where, the rules of the design, and the order of work. It is the record of these decisions and the reference for
+anyone who continues the work. The new design is live at the root since 22 Dec 2026 and described in
+`docs/DASHBOARD.md`; the previous one is in git (see "Safety net"). State of the work: see "Stages".
 
 ## Goals
 
@@ -37,12 +38,12 @@ at once; none is removed.
 - The previous design is kept in git only: tag `site-design-2026-12-22`. The owner decided against a switch in
   the site and against a `site/classic/` copy ("das sollte einfach nur im git gespeichert sein"). Going back
   means restoring `site/` from that tag.
-- While it is being built, the new site lives beside the current one in `site/next/`, with its own
-  `index.html` and `assets/`, reading the same `site/data/`. It can be opened on the live address under
-  `/next/` as each stage lands.
-- `site/next/` is self-contained: it imports nothing from `site/assets/`. A module it needs is copied and then
-  changed there. So work on the new site cannot break the current one, and the reverse.
-- The new design goes live at the root as soon as stages 1 to 4 are complete, without a further go-ahead
+- While it was being built, the new site lived beside the previous one in `site/next/`, with its own
+  `index.html` and `assets/`, reading the same `site/data/`, and could be opened on the live address under
+  `/next/` as each stage landed. Since the switch `/next/` only forwards to the root.
+- `site/next/` was self-contained: it imported nothing from `site/assets/`. A module it needed was copied and
+  then changed there, so work on the new site could not break the previous one, and the reverse.
+- The new design went live at the root once stages 1 to 4 were complete, without a further go-ahead
   (owner: "Bitte übernehme es auch dann direkt für Live"). His feedback comes afterwards and is worked in then.
 
 ## What goes where
@@ -157,6 +158,13 @@ with the row-by-row check against it.
 | 3 | **Research** board, Leaderboard, Strategy (all tabs and record shapes), Log, new ideas, correlation | the same for Strategies and History |
 | 4 | **Paper** board and Book | the same for the paper book, before and after the first close |
 | 5 | The switch: the new site moves from `site/next/` to the root (`site/index.html`, `site/assets/`), the old front end is removed from the tree (it stays in the tag), `/next/` forwards to the root, old addresses are checked once more; the Pages workflow and `scripts/stamp_assets.py` call go back to one folder; the site tests run against the new modules; `docs/DASHBOARD.md` is rewritten for the new design | every address of the old site opens the matching view at the root; tests and the Pages build are green; the live site is checked on phone and laptop sizes |
+
+**Stages 1 to 5 are done** (22 Dec 2026). Still open:
+
+- the owner's feedback, to be worked in;
+- a check of the Paper board and the books on live data after the second close, when the lines appear (the state
+  after the first close, 22 Dec 2026, has its own drawing: see `docs/DASHBOARD.md`, "Paper book");
+- a pass on a real iPhone.
 
 ## Not part of this
 
