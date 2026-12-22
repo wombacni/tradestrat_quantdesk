@@ -139,3 +139,66 @@ z-scores over a trailing year per sector.
 - Volume on the latest daily bar is partial while the market is open. The rotation table uses the
   time-of-day adjusted intraday RVOL when intraday data is available.
 - Yahoo data is unofficial and can contain errors or gaps.
+
+---
+
+## 5. Sector radar
+
+Which sectors lead or lag, and which large stocks behave unusually. End-of-day data, built once a
+day, **descriptive only**. Code `quantdesk/radar.py`, shared measures `quantdesk/risk_metrics.py`,
+parameters `config/radar.yaml`; design and file contract in `docs/SECTOR_RADAR.md`.
+
+### Data
+- **Members, sector, weight**: the iShares Core S&P 500 ETF holdings file (one request, one date).
+  Share classes are merged to the more traded one. If the download fails, the last good list is
+  used and its date is shown. Display names: NASDAQ Trader directory, `config/names.yaml` wins.
+- **Prices**: about 27 months of daily bars from Yahoo (no Twelve Data credits), only **completed**
+  NYSE sessions (half days included, 20 minutes after the close at the earliest). Sector benchmark:
+  its SPDR ETF; market: SPY. Returns include dividends.
+- **Nothing raw is stored.** The cache is pushed to a public branch, so it holds figures, the last
+  close and rebased lines (start = 100, against sector or market) of listed stocks only.
+
+### Measures (horizons 1, 5, 21, 63, 252 sessions)
+| Measure | Definition |
+|---|---|
+| **Gap** | stock return minus sector ETF return (or minus SPY) |
+| **× usual (z)** | (log return − β × the sector's log return) ÷ (residual daily volatility × √h). β and the residual volatility come from the 252 sessions **before** the horizon starts (at least 60), so a large move cannot hide itself |
+| **Relative volume** | mean of the last 5 sessions ÷ mean of the 63 before them |
+| **Volume / volatility signal** | log relative volume (log 21-day volatility) against the stock's own past year, minus the median of all stocks that day; only increases count |
+| **Attention score** | the largest of \|z\| over 1 week, 1 month, 3 months, the volume and the volatility signal, plus up to 0.3 for size (by weight rank) |
+| **Risk block** | EWMA and realised volatility and its percentile, downside deviation, average true range in %, beta, drawdown now and deepest of the year, 52-week range position, historical 95% one-day loss, distance to the 50 and 200 day average |
+
+### What is shown
+- Per sector (8 each) and for the whole market (10 each), chosen again every day: **unusual**
+  (strongest signal at least 2×, ranked by score), **leaders** and **laggards** per horizon (at least
+  1× usual in that direction, ranked by the gap), **largest** (by weight). A list can be short or empty.
+- Tags have fixed rules (`config/radar.yaml`), e.g. "strong week in a weak quarter" (1 week at least
+  +1×, 3 months at most −1×), "one-day jump" (a day beyond 4× usual in the last five sessions).
+
+### Base rates: many unusual stocks are chance
+With a normal distribution 4.55% of stocks pass 2× on any day (about 23 of 500). The page shows that
+and the count on a typical day of the past quarter. Both can differ: stocks move together, tails are
+fat, and β is an estimate. Over longer horizons a steady drift adds up, so large 1-year figures are
+common. An outlier is a reason to look, not evidence of anything that will follow.
+
+### Data checks, and what they cannot detect
+A stock is left out, with the reason listed, when its latest bar is older than the session, it has
+fewer than 64 closes, a price is not positive, a large move came with little trading (25% or more
+and beyond 6 usual days), a price jumped by a split ratio without a split record, a spike was undone
+the next day, or an odd split ratio (how Yahoo records many spin-offs) coincides with a move of 15%
+or more. A large fall or rise with heavy trading stays. The build needs at least 95% of companies,
+otherwise the last good radar stays with its date.
+
+Not detected: a spin-off or special distribution without any record that looks like an ordinary
+heavy-volume fall; small errors (a wrong print of a few percent, a wrong dividend); volume around a
+spin-off, which the provider's adjustment can distort for some months; a wrong sector in the
+holdings file (stocks that follow another sector fund much more closely are only logged: fertiliser
+and chemical makers with energy, waste haulers with staples, which is how they trade, not an error).
+A large company is part of its own sector ETF, which narrows its gap. The member list is today's, so
+nothing here may be used for a backtest.
+
+### Refresh
+The close run builds the radar into `history/market_cache/radar/`; other runs build it only when
+none exists. Every build of the site copies it to `site/data/radar/` and marks it `stale` when a
+newer session ended more than 90 minutes ago. `python -m quantdesk.radar build --force` rebuilds it.
+
