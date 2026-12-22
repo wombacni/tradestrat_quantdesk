@@ -126,12 +126,6 @@ svg text.t { fill: var(--text); }
   .lead h1, .lead.wide h1 { font-size: 30px; max-width: 40ch; min-width: 0; }
   .lead .tag { order: 2; margin: 4px 0 0; }
 }
-.tile.soon { max-width: 560px; gap: 14px; }
-.tile.soon > header { margin: 0; }
-.soon-t { font-size: 20px; font-weight: 540; letter-spacing: -.022em; }
-.tile.soon:active { transform: none; }
-@media (hover: hover) { .tile.soon:hover { background: var(--surface); } }
-.tile.soon .pill { position: relative; z-index: 2; }
 
 /* ================================================================ grid and tiles ================ */
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: var(--row); gap: var(--gap); }
@@ -142,7 +136,6 @@ svg text.t { fill: var(--text); }
 a.tt::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--r); }
 a.tt:focus-visible { outline: 0; }
 a.tt:focus-visible::after { outline: 2px solid var(--text); outline-offset: -3px; }
-.ext { align-self: center; color: var(--sec); flex: none; margin-left: -4px; }
 .tv { margin-left: auto; font-size: 12px; color: var(--sec); flex: none; }
 .tile .info-btn, .tile .tipb, .tile .seg { position: relative; z-index: 2; }
 .viz { position: relative; flex: 1; min-height: 0; min-width: 0; overflow: hidden; }
@@ -150,7 +143,7 @@ a.tt:focus-visible::after { outline: 2px solid var(--text); outline-offset: -3px
 .tile.deep { background: var(--deep); }
 .tile.high { background: var(--raised); }
 .tile.signal { background: var(--note); color: var(--on-note); }
-.tile.signal .tv, .tile.signal .sec, .tile.signal .ext, .tile.signal .note, .tile.signal .up, .tile.signal .down, .tile.signal svg text { color: inherit; fill: currentColor; }
+.tile.signal .tv, .tile.signal .sec, .tile.signal .note, .tile.signal .up, .tile.signal .down, .tile.signal svg text { color: inherit; fill: currentColor; }
 .tile:has(a.tt:active) { transform: scale(.982); }
 @media (hover: hover) {
   .tile:has(a.tt):hover { background: color-mix(in srgb, var(--surface) 93%, var(--text)); }

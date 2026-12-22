@@ -4,7 +4,8 @@ import { registerBoard } from "./router.js";
 import { tile, strip, rowLink, failed } from "./tiles.js";
 import { viz, mountViz } from "./viz.js";
 import { esc, cls, num, sgn, longDate, tip } from "./util.js";
-import { loadMarket, loadHistory, loadLab, loadPaper, findMarket, biggestMove, srcLines, srcFlags, usNote } from "./market-data.js";
+import { loadMarket, loadHistory, loadLab, findMarket, biggestMove, srcLines, srcFlags, usNote } from "./market-data.js";
+import { loadPaper, bookLabel, hasRows, isPending } from "./paper-data.js";
 import { leadLine, pickLead } from "./lead.js";
 import { exchangeStatus } from "./exchanges.js";
 import { mountGlobe } from "./globe.js";
@@ -124,25 +125,23 @@ function refreshExchanges(el) {
 }
 
 // ------------------------------------------------------------------ paper book
-const SHORT = { portfolio_core: "Core", meanrev_etf_opt: "Reversal", meanrev_etf_opt_1540: "Reversal", mom_rot_ndx100: "NDX mom.", mom_rot_sp500: "S&P mom.", mom_rot_sectors: "Sectors", dual_momentum_etf: "Dual mom." };
-const bookName = (b) => SHORT[b.id] || String(b.name || b.id).split(/[:,]/)[0];
-const hasRows = (b) => (b.model?.nav?.length || 0) > 0;
+// paper-data.js has the same words without the weekday
 const startWord = (day) => `${String(day) > new Date().toISOString().slice(0, 10) ? "Starts" : "Started"} ${longDate(day)}`;
 
 function paperTile() {
   return tile({
-    key: "paper", title: "Paper book", size: "large", phone: [2, 4], at: [4, 7], href: "../#/strategies", external: true,
+    key: "paper", title: "Paper book", size: "large", phone: [2, 4], at: [4, 7], href: "#/paper",
     right: '<span class="tag d-chip">Paper money</span><span class="d-day"></span>', body: waiting,
   });
 }
 
-const waitingFor = (b) => (b.approval && b.approval !== "active" ? ", awaiting approval" : "");
+const waitingFor = (b) => (isPending(b) ? ", awaiting approval" : "");
 
 /** Before the first close: said once, then one chip per book with its benchmark and what the data knows of it. */
 function pendingHtml(d) {
   const chips = d.books.map((b) => {
     const note = waitingFor(b) ? "awaiting approval" : b.start && b.start !== d.start ? startWord(b.start) : "";
-    return `<li><span class="d-bk"><b>${esc(bookName(b))}</b>${b.benchmark ? `<small>vs ${esc(b.benchmark)}</small>` : ""}</span>${note ? `<small>${esc(note)}</small>` : ""}</li>`;
+    return `<li><span class="d-bk"><b>${esc(bookLabel(b))}</b>${b.benchmark ? `<small>vs ${esc(b.benchmark)}</small>` : ""}</span>${note ? `<small>${esc(note)}</small>` : ""}</li>`;
   }).join("");
   // a few books stand in one column on the laptop, more of them in two
   return `<div class="d-pending${d.books.length > 3 ? " d-two" : ""}"><p class="d-wait"><b>First close pending</b>${d.start ? `<span>${esc(startWord(d.start))}</span>` : ""}</p><ul>${chips}</ul></div>`;
@@ -152,7 +151,7 @@ function pendingHtml(d) {
 function bookLine(b) {
   const bench = new Map((b.benchmark_nav || []).map((x) => [x.date, x.nav / 100 - 1]));
   const nav = b.model.nav;
-  const line = { dates: nav.map((x) => x.date), values: nav.map((x) => x.nav / 100 - 1), bench: nav.map((x) => bench.get(x.date) ?? null), label: bookName(b) };
+  const line = { dates: nav.map((x) => x.date), values: nav.map((x) => x.nav / 100 - 1), bench: nav.map((x) => bench.get(x.date) ?? null), label: bookLabel(b) };
   const last = line.bench.filter((v) => v != null).at(-1);
   return { ...line, ahead: last != null && line.values.at(-1) > last };
 }
@@ -161,7 +160,7 @@ async function fillPaper(el) {
   const d = await loadPaper();
   const box = el.querySelector(".d-fill");
   if (!d?.books?.length) { box.innerHTML = nothing("Not in this build"); return; }
-  const open = d.books.filter((b) => b.approval && b.approval !== "active").length;
+  const open = d.books.filter(isPending).length;
   const approval = open ? `${open} awaiting approval` : "";
   const link = el.querySelector("a.tt");
   if (d.books.every((b) => !hasRows(b))) {
@@ -169,16 +168,16 @@ async function fillPaper(el) {
     // is as high as they need (the laptop grid keeps its place)
     el.style.setProperty("--ph", d.books.length > 2 ? "3" : "2");
     box.innerHTML = pendingHtml(d);
-    link.setAttribute("aria-label", `Paper book, paper money, first close pending: ${d.books.map((x) => `${bookName(x)} against ${x.benchmark}${waitingFor(x)}`).join("; ")}.${approval ? ` ${approval}.` : ""} Opens the current site`);
+    link.setAttribute("aria-label", `Paper book, paper money, first close pending: ${d.books.map((x) => `${bookLabel(x)} against ${x.benchmark}${waitingFor(x)}`).join("; ")}.${approval ? ` ${approval}.` : ""}`);
     return;
   }
   const lines = d.books.filter(hasRows).map(bookLine);
   const days = Math.max(...lines.map((l) => l.dates.length));
   el.querySelector(".d-day").textContent = `day ${days}`;
   const drawing = (w, h) => bookLines(w, h, lines).replace('aria-label="Paper books since the start', 'aria-label="Paper books, model return since start');
-  box.innerHTML = `${viz(drawing)}<p class="d-small">Bright: ahead of its benchmark${approval ? ` · ${approval}` : ""}</p>`;
+  box.innerHTML = `${viz(drawing)}<p class="d-small">Bold: ahead of its benchmark${approval ? ` · ${approval}` : ""}</p>`;
   const said = lines.map((l) => `${l.label} ${sgn(l.values.at(-1) * 100, 1)}%${l.ahead ? ", ahead of its benchmark" : ""}`).join("; ");
-  link.setAttribute("aria-label", `Paper book, paper money, day ${days}. Model return since start: ${said}. Opens the current site`);
+  link.setAttribute("aria-label", `Paper book, paper money, day ${days}. Model return since start: ${said}.`);
   mountViz(box);
 }
 

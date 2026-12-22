@@ -1,4 +1,4 @@
-// Addresses, boards and full views. history.state = { b: board, s: [hashes of the opened views], o: old address },
+// Addresses, boards and full views. history.state = { b: board, s: [hashes of the opened views] },
 // so a market opened from the Desk returns to the Desk, also after a reload.
 import { closeInfo, calm } from "./util.js";
 import { mountViz } from "./viz.js";
@@ -24,7 +24,7 @@ export function registerView(def) { views.push(def); }
 const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 const partsOf = (hash) => hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decode);
 const boardPath = (id) => boards.get(id)?.def.path || (id === "desk" ? "#/" : `#/${id}`);
-const urlOf = (st) => (st.s.length ? st.s[st.s.length - 1] : st.o || boardPath(st.b));
+const urlOf = (st) => (st.s.length ? st.s[st.s.length - 1] : boardPath(st.b));
 
 function findView(hash) {
   const parts = partsOf(hash);
@@ -35,7 +35,7 @@ function findView(hash) {
   return null;
 }
 
-/** What an address means: a view, the new form of an old address, a board (with `old` for a page only the current site has so far), or nothing. */
+/** What an address means: a view, the new form of an old address, a board, or nothing. */
 function parse(hash) {
   const parts = partsOf(hash), [a, b, c] = parts;
   if (!a) return { board: "desk" };
@@ -45,13 +45,14 @@ function parse(hash) {
       : (b === "sector" || b === "stock") && c ? [b, ...rest].join("/") : "";
     return to ? { redirect: `#/markets/${to}` } : { board: "markets" };
   }
-  // addresses of the current site's research pages
+  // addresses of the earlier site's research pages
   if (a === "strategies") return { redirect: "#/research" };
   if (a === "s") return { redirect: b ? `#/research/s/${parts.slice(1).map(enc).join("/")}` : "#/research" };
   if (a === "history") return { redirect: "#/research/log" };
   if (BOARDS.includes(a) && parts.length === 1) return { board: a };
+  // a book has one page: anything behind its id leads there
+  if (a === "paper" && parts.length > 2) return { redirect: `#/paper/${enc(b)}` };
   if (findView(hash)) return { view: hash, board: BOARDS.includes(a) ? a : "desk" };
-  if (a === "paper") return { board: "paper", old: hash };
   return null;
 }
 
@@ -78,11 +79,11 @@ function navigate(hash, originEl = null, { replace = false, instant = false } = 
     if (!S.s.length) { origin = originEl; originHash = hash; }
     st = { b: S.b, s: [...S.s, hash] };
   } else {
-    if (!replace && r.board === S.b && !S.s.length && !S.o && !r.old) {
+    if (!replace && r.board === S.b && !S.s.length) {
       scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" });
       return;
     }
-    st = { b: r.board, s: [], ...(r.old ? { o: r.old } : {}) };
+    st = { b: r.board, s: [] };
   }
   write(st, replace);
   apply(st, { instant });
@@ -139,22 +140,10 @@ async function renderBoard(id) {
     await b.def.render(b.root);
     mountViz(b.root);
     stagger(b.root);
-    oldLinks();
   } catch (e) {
     console.error(e);
     b.root.innerHTML = failed("Could not load this board.");
   }
-}
-
-/** The placeholder link of a board leads to the very page that was asked for. */
-function oldLinks() {
-  const root = boards.get(S.b)?.root;
-  root?.querySelectorAll("[data-old-link]").forEach((a) => {
-    const to = `../${S.o}`;
-    // not twice: a listed link may already lead there
-    a.hidden = !S.o || [...a.parentElement.querySelectorAll("a[href]")].some((x) => x !== a && x.getAttribute("href") === to);
-    if (S.o) a.setAttribute("href", to);
-  });
 }
 
 // ------------------------------------------------------------------ views
@@ -227,7 +216,6 @@ function apply(next, { instant = false } = {}) {
     showBoard(S.b, !instant && !S.s.length);
     scrollTo(0, scrolls[S.b] || 0);
   }
-  oldLinks();
 
   const a = prev.s.length, b = S.s.length, top = S.s[b - 1];
   if (!a && !b) return;
@@ -260,7 +248,7 @@ function onClick(e) {
   }
   const a = e.target.closest("a[href]");
   const href = a?.getAttribute("href");
-  if (!href?.startsWith("#") || a.target) return; // "../#/…" is the current site: ordinary navigation
+  if (!href?.startsWith("#") || a.target) return; // other links: ordinary navigation
   e.preventDefault();
   navigate(href, a.closest("#menu") ? null : a.classList.contains("rowlink") ? a : a.closest(".tile") || a);
 }
@@ -269,7 +257,7 @@ function onPop(e) {
   busy = false;
   clearTimeout(busyTimer);
   const st = e.state;
-  if (st?.b && Array.isArray(st.s)) apply(st, { instant: !!e.hasUAVisualTransition });
+  if (st?.b && Array.isArray(st.s)) apply({ b: st.b, s: st.s }, { instant: !!e.hasUAVisualTransition });
   else navigate(location.hash, null, { replace: true }); // a typed address, or location.hash set by a script
 }
 
@@ -287,14 +275,14 @@ export async function startRouter() {
 
   if (!r) {
     if (saved?.b && boards.has(saved.b)) {
-      apply({ b: saved.b, s: [], o: saved.o }, { instant: !!saved.s.length });
-      if (saved.s.length) apply(saved, { instant: true });
+      apply({ b: saved.b, s: [] }, { instant: !!saved.s.length });
+      if (saved.s.length) apply({ b: saved.b, s: saved.s }, { instant: true });
       return;
     }
     notice("Nothing at this address.");
     r = { board: "desk" };
   }
-  const base = { b: r.board, s: [], ...(r.old ? { o: r.old } : {}) };
+  const base = { b: r.board, s: [] };
   write(base, true);
   apply(base, { instant: !!r.view });
   if (r.view) {

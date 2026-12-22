@@ -2,7 +2,6 @@
 import { initInfo } from "./util.js";
 import { initShell } from "./shell.js";
 import { startRouter } from "./router.js";
-import { initBoards } from "./boards.js";
 import { initDesk } from "./desk.js";
 import { initHours } from "./hours.js";
 import { initMarketView } from "./market-view.js";
@@ -21,11 +20,13 @@ import { initLog } from "./log-view.js";
 import { initMap } from "./map-view.js";
 import { initCorrelation } from "./correlation-view.js";
 import { initIdeas } from "./ideas-view.js";
+import { initPaperBoard } from "./paper-board.js";
+import { initPaperViews } from "./paper-view.js";
+import { initBook } from "./book-view.js";
 
 initInfo();
 initShell();
 initDesk();
-initBoards();
 initMarketsBoard();
 // before the market view, which takes every other #/markets/<x>
 initHours();
@@ -44,4 +45,7 @@ initLog();
 initMap();
 initCorrelation();
 initIdeas();
+initPaperBoard();
+initPaperViews(); // before the book view, which takes every other #/paper/<x>
+initBook();
 startRouter();
