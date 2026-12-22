@@ -94,8 +94,11 @@ export function holdingsOf(b) {
 export const fillsOf = (b) => (b.alpaca?.fills || []).slice().reverse();
 /** The bookings of all books, newest day first, each with its book. */
 export const allFills = (d) => (d?.books || []).flatMap((b) => fillsOf(b).map((f) => ({ ...f, book: b }))).sort((x, y) => String(y.date).localeCompare(String(x.date)));
-/** Shares the books ordered and did not get yet (0 when every book is complete). */
-export const openShares = (d) => (isNum(d?.account?.open?.shares) ? d.account.open.shares : 0);
+/** Shares the books ordered and did not get yet, in words ("" when every book is complete). */
+export function missingText(d) {
+  const n = d?.account?.open?.shares;
+  return isNum(n) && n > 0 ? `${n.toLocaleString("en-US")} ordered ${n === 1 ? "share" : "shares"} not filled yet` : "";
+}
 /** The shared account: net positions, names of several books, crossed shares, unallocated shares, equity. */
 export function accountOf(d) {
   const a = d?.account || {};
