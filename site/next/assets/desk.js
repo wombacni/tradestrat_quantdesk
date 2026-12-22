@@ -208,13 +208,13 @@ function fails(s) {
 
 function resultsTile() {
   return tile({
-    key: "results", title: "Test results", size: "half", phone: [2, 2], at: [1, 9], cls: "high", href: "../#/strategies", external: true,
+    key: "results", title: "Test results", size: "half", phone: [2, 2], at: [1, 9], cls: "high", href: "#/research/list/result",
     right: '<span class="d-r mono"></span>', body: waiting,
   });
 }
 function closestTile() {
   return tile({
-    key: "closest", title: "Closest to passing", size: "medium", phone: [2, 5], at: [10, 7], href: "../#/strategies", external: true,
+    key: "closest", title: "Closest to passing", size: "medium", phone: [2, 5], at: [10, 7], href: "#/research/list",
     right: '<span class="d-r"></span>', body: waiting,
   });
 }
@@ -231,7 +231,7 @@ function fillResults(el, records) {
   }).join("")).join("");
   el.querySelector(".d-fill").innerHTML = `<div class="stack${shown.length > 4 ? " d-five" : ""}"><div class="units" aria-hidden="true">${units}</div>` +
     `<div class="legend">${shown.map((v) => `<span><i style="background:${VCOLOR[v]}"></i>${VLABEL[v]}<b>${count[v]}</b></span>`).join("")}</div></div>`;
-  el.querySelector("a.tt").setAttribute("aria-label", `Test results: ${count.pass} of ${records.length} passed, ${VORDER.slice(1).map((v) => `${VLABEL[v]} ${count[v]}`).join(", ")}. Opens the current site`);
+  el.querySelector("a.tt").setAttribute("aria-label", `Test results: ${count.pass} of ${records.length} passed, ${VORDER.slice(1).map((v) => `${VLABEL[v]} ${count[v]}`).join(", ")}`);
 }
 
 /** Open records (not closed by the audit, tradable, not passed), fewest missed checks first; ties keep file order. */
@@ -262,7 +262,7 @@ function fillClosest(el, records) {
     const marks = [s.in_sample ? "in sample" : "", !ir && !isExcess(s) ? "total" : ""].filter(Boolean);
     const measure = ir ? "information ratio" : isExcess(s) ? "Sharpe above T-bill" : "Sharpe, total return";
     return rowLink({
-      href: `../#/s/${s.id}`, external: true,
+      href: `#/research/s/${encodeURIComponent(s.id)}`,
       label: [s.name, `${measure} ${fig}`, isNum(s.lo) && isNum(s.hi) ? `95% range ${signed(s.lo, true)} to ${signed(s.hi, true)}` : "", s.in_sample ? "in sample" : ""].filter(Boolean).join(", "),
       body: `<span class="nm"><span title="${esc(s.name)}">${esc(names[i])}</span>${marks.map((x) => `<small>${x}</small>`).join("")}</span>` +
         `<span class="n mono">${ir ? "<small>IR</small>" : ""}${fig}</span>` +

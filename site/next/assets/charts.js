@@ -55,7 +55,7 @@ function bandOf(upper, lower, x, y, opacity) {
 }
 
 /** Baselines pushed apart and kept inside [top, bottom]; `items` have a y and are changed in place. */
-function spread(items, gap, top, bottom) {
+export function spread(items, gap, top, bottom) {
   items.sort((a, b) => a.y - b.y);
   items.forEach((q, i) => { q.y = Math.max(q.y, i ? items[i - 1].y + gap : top); });
   for (let i = items.length - 1, max = bottom; i >= 0; i--, max -= gap) items[i].y = Math.min(items[i].y, max);
@@ -405,10 +405,11 @@ export function linkedCharts({ onPoint } = {}) {
 const charts = new WeakMap(); // element -> its chart, so a second call replaces the first
 
 /**
- * The common part of an interactive chart. `plan(o, w, h)` returns { need, paint(gutter) } where paint gives
- * { html, n, x(i), inv(px), top, bottom, right, dots(i), pill(i) }; `date(o, i)` the date at an index.
+ * The common part of an interactive chart (also used by charts-lab.js). `plan(o, w, h)` returns { need, paint(gutter) }
+ * where paint gives { html, n, today, x(i), inv(px), top, bottom, right, dots(i), pill(i), cursor?(i) };
+ * `cursor` replaces the crosshair line (bars mark their whole slot). `date(o, i)` the date at an index.
  */
-function interactive(el, opts, plan, date, fallbackHeight) {
+export function interactive(el, opts, plan, date, fallbackHeight) {
   charts.get(el)?.dispose();
   let o = { ...opts };
   const group = o.group || linkedCharts({ onPoint: o.onPoint });
@@ -443,7 +444,7 @@ function interactive(el, opts, plan, date, fallbackHeight) {
     if (!xh || !geo) return;
     if (i == null || i >= geo.n) { xh.innerHTML = ""; return; }
     const px = geo.x(i);
-    let s = line(px, geo.top, px, geo.bottom, "var(--text)", 'stroke-width="1" opacity=".7"');
+    let s = geo.cursor ? geo.cursor(i) : line(px, geo.top, px, geo.bottom, "var(--text)", 'stroke-width="1" opacity=".7"');
     for (const [y, color] of geo.dots(i)) s += circle(px, y, 4.5, color, DOT);
     if (o.dates === true || geo.ownPill) {
       const t = geo.pill(i), bw = t.length * 6.8 + 16, bx = clamp(px - bw / 2, 0, Math.max(0, geo.right - bw));
@@ -697,45 +698,145 @@ const hourLabels = (x, at, gap) => {
   return out;
 };
 
+const LOG_STEPS = [[1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8], [1, 1.5, 2, 3, 5, 7], [1, 2, 5], [1, 3], [1]];
+
+/** Round values of a log axis, at most `count` + 1; a narrow range falls back to even steps. */
+export function logTicks(lo, hi, count = 5) {
+  if (!(lo > 0 && hi > lo)) return [];
+  for (const mult of LOG_STEPS) {
+    const out = [];
+    for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) {
+      for (const m of mult) {
+        const v = +(m * 10 ** e).toPrecision(6);
+        if (v >= lo && v <= hi) out.push(v);
+      }
+    }
+    if (out.length >= 3 && out.length <= count + 1) return out;
+  }
+  const even = ticks(lo, hi, count).filter((v) => v > 0);
+  if (even.length <= count + 2) return even;
+  // many decades: every second, third ... power of ten
+  return even.filter((_, k) => k % Math.ceil(even.length / count) === 0);
+}
+
+/** At most two points per pixel column of a run of [x, y]: the lowest and the highest, so no spike is lost. */
+export function thinRun(pts) {
+  if (pts.length < 3) return pts;
+  const out = [pts[0]];
+  let col = null, lo = null, hi = null;
+  const flush = () => {
+    if (!lo) return;
+    for (const p of lo === hi ? [lo] : lo[0] <= hi[0] ? [lo, hi] : [hi, lo]) if (p !== out[out.length - 1]) out.push(p);
+  };
+  for (const p of pts) {
+    const c = Math.floor(p[0]);
+    if (c !== col) { flush(); col = c; lo = hi = p; continue; }
+    if (p[1] < lo[1]) lo = p;
+    if (p[1] > hi[1]) hi = p;
+  }
+  flush();
+  if (out[out.length - 1] !== pts[pts.length - 1]) out.push(pts[pts.length - 1]);
+  return out;
+}
+
+/** Where the span names go: at the left end of their span, pulled inside the plot, on a second row if taken. */
+export function spanLabels(spans, left, right) {
+  const rows = [];
+  return [...spans].sort((a, b) => a.x0 - b.x0).filter((s) => s.label).map((s) => {
+    const wide = String(s.label).length * 6.2 + 2;
+    let x = s.x0 + 4, anchor = "start";
+    if (x + wide > right) { x = Math.min(s.x1, right) - 3; anchor = "end"; }
+    if (anchor === "end" && x - wide < left) { x = left + 3; anchor = "start"; }
+    const x0 = anchor === "start" ? x : x - wide, box = { x0, x1: x0 + wide };
+    let row = 0;
+    while (rows[row]?.some((o) => box.x0 < o.x1 + 6 && box.x1 > o.x0 - 6)) row++;
+    (rows[row] ||= []).push(box);
+    return { ...s, x, anchor, row, box };
+  });
+}
+
+/** First and last index of the ISO dates inside [from, to], or null. */
+function indexSpan(dates, from, to) {
+  const n = dates.length;
+  let a = 0, b = n - 1;
+  while (a < n && from && String(dates[a]).slice(0, 10) < from) a++;
+  while (b >= 0 && to && String(dates[b]).slice(0, 10) > to) b--;
+  return a < n && b >= a ? [a, b] : null;
+}
+
 /**
  * One or several series on one axis with a crosshair. opts: { x, xKind: "date"|"time", series: [{ name, short?,
  * values, color, dash, width }], base, span: { from, to }, fmt, endLabels, label, signal, onRead(i|null),
  * hidden: names of lines not drawn (also through redraw; at least one line always stays) }.
+ * Further: log: true (log scale; values of 0 or less are gaps; default fmt "2×"), spans: [{ from, to (ISO dates,
+ * either may be left out), label, color, opacity }] shaded and named at the top, series[].area: true (filled to 0),
+ * zero: true (a line at 0), bands: [{ y, label }] dashed level lines. Long series are thinned to about two points
+ * per pixel; the crosshair still reads every value.
  * The caller writes the readout in onRead. Returns { redraw(patch), dispose() }.
  */
 export function linesChart(el, opts) {
   const xAt = (o, i) => o.x?.[i] ?? null;
   return interactive(el, { ...opts, group: null, onPoint: (i) => opts.onRead?.(i) }, (o, w, h) => {
-    const x = o.x || [], n = x.length, fmt = o.fmt || fmtPx;
+    const x = o.x || [], n = x.length;
     const every = o.series || [], off = new Set(o.hidden || []);
     const shown = every.filter((s) => !off.has(s.name));
     const series = shown.length ? shown : every.slice(0, 1); // the axis follows what is visible
-    const all = series.flatMap((s) => s.values || []).filter(fin);
-    if (fin(o.base)) all.push(o.base);
-    const [lo, hi] = domain(all, 0.06);
-    const marks = ticks(lo, hi, Math.max(3, Math.floor(h / 56)));
-    const gridLabels = marks.map((v) => String(fmt(v)));
+    const log = !!o.log, filled = !log && series.some((s) => s.area), toZero = !log && (filled || !!o.zero);
+    const drawable = (v) => fin(v) && (!log || v > 0);
+    const all = series.flatMap((s) => s.values || []).filter(drawable);
+    if (drawable(o.base)) all.push(o.base);
+    for (const b of o.bands || []) if (drawable(b.y)) all.push(b.y);
+    if (toZero) all.push(0);
+    let [lo, hi] = domain(log ? all.map(Math.log10) : all, 0.06);
+    if (log) { lo = 10 ** lo; hi = 10 ** hi; }
+    else if (toZero && all.length > 1) { // zero at the edge stays the edge
+      if (all.every((v) => v <= 0) && all.some((v) => v < 0)) hi = 0;
+      if (all.every((v) => v >= 0) && all.some((v) => v > 0)) lo = 0;
+    }
+    const count = Math.max(3, Math.floor(h / 56));
+    const marks = log ? logTicks(lo, hi, count) : ticks(lo, hi, count);
+    const label = o.fmt || (log ? (v) => `${+v.toPrecision(3)}×` : fmtPx);
+    const gridLabels = marks.map((v) => String(label(v)));
+    // the lines of the older callers are drawn point for point, as before
+    const rich = log || toZero || !!o.spans?.length || !!o.bands?.length;
     // names at the right end (the value when there is one line); short names where the chart is narrow
     const ends = !o.endLabels ? [] : series.map((s) => {
       const i = lastClose(s.values || []);
       if (i < 0) return null;
-      const t = every.length === 1 ? String(fmt(s.values[i])) : String((w < 520 && s.short) || s.name || "");
+      const t = every.length === 1 ? String(label(s.values[i])) : String((w < 520 && s.short) || s.name || "");
       return { s, v: s.values[i], t };
     }).filter(Boolean);
     return {
       need: ends.length ? Math.ceil(Math.max(...ends.map((e) => e.t.length)) * CH) + 10 : 6,
       paint(gutter) {
         const left = Math.ceil(Math.max(0, ...gridLabels.map((t) => t.length)) * CH) + 6;
-        const right = Math.max(left + 10, w - gutter), top = 8, bottom = h - 22;
+        const right = Math.max(left + 10, w - gutter), bottom = h - 22;
         const at = (i) => (n > 1 ? left + (i * (right - left)) / (n - 1) : right);
-        const y = (v) => top + ((hi - v) / (hi - lo)) * (bottom - top);
+        const named = o.xKind === "time" || !n ? [] : spanLabels((o.spans || []).map((s) => {
+          const k = indexSpan(x, s.from, s.to);
+          return k && { ...s, x0: at(k[0]), x1: at(k[1]) };
+        }).filter(Boolean), left, right);
+        // the names have their own strip inside the plot, above the highest value
+        const top = named.length ? 8 + 14 * (1 + Math.max(...named.map((s) => s.row))) : 8;
+        const y = log
+          ? (v) => top + ((Math.log(hi) - Math.log(v)) / (Math.log(hi) - Math.log(lo))) * (bottom - top)
+          : (v) => top + ((hi - v) / (hi - lo)) * (bottom - top);
         const xt = !n ? [] : o.xKind === "time" ? hourLabels(x, at, 44) : dateTicks(x, at, 58);
         let out = "";
         if (o.span && n) {
           const a = at(clamp(o.span.from, 0, n - 1)), b = at(clamp(o.span.to, 0, n - 1));
           out += rect(Math.min(a, b), top, Math.abs(b - a), bottom - top, 0, "var(--text)", 'style="fill-opacity:.06"');
         }
+        if (o.xKind !== "time" && n) {
+          for (const s of o.spans || []) {
+            const k = indexSpan(x, s.from, s.to);
+            if (!k) continue;
+            out += rect(at(k[0]), named.length ? 2 : top, Math.max(1, at(k[1]) - at(k[0])), bottom - (named.length ? 2 : top), 0, esc(s.color || "var(--text)"),
+              `style="fill-opacity:${fin(s.opacity) ? s.opacity : 0.06}"`);
+          }
+        }
         out += xt.map(([px]) => line(px, top, px, bottom, "var(--line)", 'opacity=".5"')).join("");
+        for (const s of named) out += text(s.x, 13 + 14 * s.row, esc(s.label), s.anchor, "s", `style="fill:${esc(s.color || "var(--sec)")}"`);
         let last = null, seen = "";
         marks.forEach((v, k) => {
           const py = y(v), t = gridLabels[k];
@@ -746,10 +847,24 @@ export function linesChart(el, opts) {
           last = py;
           seen = t;
         });
-        if (fin(o.base)) out += line(left, y(o.base), right, y(o.base), "var(--sec)", 'stroke-dasharray="4 4"');
+        if (drawable(o.base)) out += line(left, y(o.base), right, y(o.base), "var(--sec)", 'stroke-dasharray="4 4"');
+        if (o.zero && !log) out += line(left, y(0), right, y(0), "var(--faint)");
+        const levels = (o.bands || []).filter((b) => drawable(b.y));
+        for (const b of levels) out += line(left, y(b.y), right, y(b.y), "var(--sec)", 'stroke-dasharray="4 4"');
+        const thin = (rich || n > 1500) && n > 2 * (right - left);
+        const valuesOf = (s) => (log ? (s.values || []).map((v) => (drawable(v) ? v : null)) : s.values || []);
         // the first series is drawn last, on top
         for (const s of [...series].reverse()) {
-          out += lineOf(s.values || [], at, y, s.color || "var(--text)", s.width || 1.6, s.dash ? `stroke-dasharray="${esc(s.dash)}"` : "");
+          const color = s.color || "var(--text)", width = s.width || 1.6, dash = s.dash ? `stroke-dasharray="${esc(s.dash)}"` : "";
+          for (const whole of runs(valuesOf(s), at, y)) {
+            const r = thin ? thinRun(whole) : whole;
+            if (r.length < 2) { out += circle(r[0][0], r[0][1], Math.max(1, width), color); continue; }
+            if (s.area && !log) out += area(r, [[r[0][0], y(0)], [r[r.length - 1][0], y(0)]], color, 0.14);
+            out += path(r, color, width, dash);
+          }
+        }
+        for (const b of spread(levels.filter((b) => b.label).map((b) => ({ t: b.label, y: y(b.y) - 4 })), 13, top + 9, bottom - 3)) {
+          out += text(right - 3, b.y, esc(b.t), "end", "s", 'style="paint-order:stroke;stroke:var(--surface);stroke-width:3px"');
         }
         const labels = spread(ends.map((e) => ({ ...e, y: y(e.v) + 4 })), 13, 10, Math.max(10, bottom + 4));
         for (const l of labels) out += text(right + 8, l.y, esc(l.t), "start", every.length === 1 ? "t" : "s", `style="fill:${esc(l.s.color || "var(--text)")}"`);
@@ -761,7 +876,7 @@ export function linesChart(el, opts) {
           html: out, n, today: Math.max(0, n - 1), x: at, right, top, bottom, ownPill: true,
           inv: (px) => ((px - left) / Math.max(1, right - left)) * (n - 1),
           pill: (i) => esc(o.xKind === "time" ? String(x[i]) : fmtDay(String(x[i]))),
-          dots: (i) => series.filter((s) => fin(s.values?.[i])).map((s) => [y(s.values[i]), s.color || "var(--text)"]),
+          dots: (i) => series.filter((s) => drawable(s.values?.[i])).map((s) => [y(s.values[i]), s.color || "var(--text)"]),
         };
       },
     };

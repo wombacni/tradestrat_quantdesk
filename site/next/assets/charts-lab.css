@@ -1,0 +1,43 @@
+/* The research charts: series colours, the grid of coloured cells and the chart legend. */
+/* The colours keep today's meaning, which the explanations name: blue strategy, teal equal-weight
+   universe, grey benchmark, sand for further lines. */
+:root { --s1: #6ea8fe; --s2: #2dd4bf; --s7: #cbbfa8; --s8: #a3a9b3; }
+[data-theme="light"] { --s1: #2f6bd6; --s2: #0e8f82; --s7: #8a7b5f; --s8: #6b7280; }
+
+/* a wide table scrolls in its own box, never the page */
+.scroll-x { max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+
+/* inside a raised card the sticky cells and the untinted ones take its shade */
+.well, .rs-card { --hm-bg: var(--raised); --hm-cell: var(--press); }
+
+/* -------------------------------------------------------------- grid of cells */
+.hm { border-collapse: separate; border-spacing: 2px; min-width: 100%; font: 500 11.5px var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.hm td { height: 40px; padding: 0; text-align: center; border-radius: 6px; white-space: nowrap; cursor: pointer; }
+.hm td > span { display: block; min-width: 40px; padding: 0 2px; }
+.hm td.e { cursor: default; }
+.hm th { padding: 2px; font: 500 12px var(--sans); color: var(--sec); text-align: center; white-space: nowrap; }
+.hm th button { min-width: 36px; min-height: 36px; text-align: inherit; }
+/* the names stay at the left, the year column at the right, while the months scroll */
+.hm .hm-r { position: sticky; left: 0; z-index: 1; background: var(--hm-bg, var(--surface)); box-shadow: 0 0 0 2px var(--hm-bg, var(--surface)); text-align: left; padding-right: 6px; }
+.hm thead .hm-r { white-space: normal; max-width: 34vw; }
+.hm .hm-l { display: block; max-width: min(34vw, 220px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm .hm-l .hn { display: inline-block; min-width: 20px; font-family: var(--mono); color: var(--faint); }
+.hm .hm-t { position: sticky; right: 0; z-index: 1; font-weight: 640; cursor: default; box-shadow: 0 0 0 2px var(--hm-bg, var(--surface)); }
+.hm th.hm-t { background: var(--hm-bg, var(--surface)); }
+.hm td.hm-t { background-color: var(--hm-cell, var(--raised)); }
+.hm td.mk { outline: 2px solid var(--text); outline-offset: -2px; font-weight: 700; }
+.hm td.sel { outline: 2px solid var(--note); outline-offset: -2px; }
+.hm td:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+@media (min-width: 760px) { .hm td { height: 32px; } }
+
+/* -------------------------------------------------------------- legend: spans, or buttons for legendToggles */
+.lg { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; font-size: 12px; color: var(--sec); }
+.lg > * { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.lg > button { min-height: 44px; }
+.lg > button[aria-pressed="false"] { opacity: .5; text-decoration: line-through; }
+.lg i { flex: none; width: 14px; height: 3px; border-radius: 2px; background: var(--text); }
+/* a dashed key takes its colour from `color` */
+.lg i.dash { height: 0; border-top: 2px dashed currentColor; background: none !important; border-radius: 0; }
+.lg i.box { width: 10px; height: 10px; border-radius: 3px; }
+.lg i.dot { width: 9px; height: 9px; border-radius: 50%; }
+.lg i.ring { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--text); background: none !important; }
