@@ -585,9 +585,12 @@ export function xyChart(container, opts) {
     // quadrants named in words, in the corners (labels of points keep clear of them)
     (opts.quads || []).forEach((name, i) => {
       const right = i % 2, low = i > 1;
-      const tx = right ? W - M.r - 4 : M.l + 4, ty = low ? H - M.b - 6 : M.t + 11, w = name.length * 6.1;
-      el("text", { x: tx, y: ty, "text-anchor": right ? "end" : "start", class: "band-label" }, svg).textContent = name;
-      placed.push({ x0: right ? tx - w : tx, x1: right ? tx : tx + w, y0: ty - 10, y1: ty + 3 });
+      // two lines on a narrow chart, split at the comma, so left and right never meet
+      const lines = W < 520 ? name.split(/(?<=,) /) : [name];
+      const tx = right ? W - M.r - 4 : M.l + 4, top = low ? H - M.b - 6 - (lines.length - 1) * 13 : M.t + 11;
+      const w = Math.max(...lines.map((l) => l.length)) * 6.7;
+      lines.forEach((l, k) => { el("text", { x: tx, y: top + k * 13, "text-anchor": right ? "end" : "start", class: "band-label" }, svg).textContent = l; });
+      placed.push({ x0: right ? tx - w : tx, x1: right ? tx : tx + w, y0: top - 10, y1: top + (lines.length - 1) * 13 + 3 });
     });
     const g = el("g", {}, svg), lg = el("g", {}, svg), hg = el("g", {}, svg);
     const visible = (b) => b.x0 >= M.l - 2 && b.x1 <= W - M.r + 2 && b.y0 >= M.t - 4 && b.y1 <= H - M.b + 2;

@@ -7,7 +7,7 @@ export const HZ = ["1d", "1w", "1m", "3m", "1y"];
 const HZL = ["1D", "1W", "1M", "3M", "1Y"];
 const SESSIONS = [1, 5, 21, 63, 252];
 const OVER = ["on the last day", "over the past week", "over the past month", "over the past 3 months", "over the past year"];
-const SPAN = ["1 day", "1 week", "1 month", "3 months", "1 year"];
+const SPAN = ["1 day", "1 week", "month", "3 months", "year"];
 const LTABS = [["unusual", "Unusual"], ["leaders", "Leaders"], ["laggards", "Laggards"], ["largest", "Largest"]];
 const FAR = 2; // beyond 2x its usual size = unusual
 const SCALES = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 150, 200, 300, 500];
@@ -21,8 +21,9 @@ const signed = (v, d = 1) => {
   const r = v.toFixed(d), n = Number(r);
   return n > 0 ? `+${r}` : n < 0 ? `−${r.slice(1)}` : r.replace("-", "");
 };
-const pts = (v, d = 1) => (v == null ? "–" : signed(v * 100, d)); // a difference, in percentage points
-const chg = (v, d = 1) => (v == null ? "–" : `${signed(v * 100, d)}%`);
+const places = (v) => (Math.abs(v) >= 1 ? 0 : 1); // from 100 up no decimal, so figures keep to their column
+const pts = (v) => (v == null ? "–" : signed(v * 100, places(v))); // a difference, in percentage points
+const chg = (v) => (v == null ? "–" : `${signed(v * 100, places(v))}%`);
 const whole = (v) => (v == null ? "–" : `${Math.round(v * 100)}%`);
 const fixed = (v, d = 2) => (v == null ? "–" : v.toFixed(d));
 const dir = (v) => (v == null || Math.abs(v) < 0.0005 ? "" : v > 0 ? "up" : "down");
@@ -131,8 +132,8 @@ function drawOverview(slot, idx) {
         <div class="rd-key" aria-hidden="true"><span><i class="k-bar"></i>sector</span><span><i class="k-tick"></i>its stocks</span><span><i class="k-tick far"></i>unusual</span></div>
       </section>
       <section class="pane rd-outp" aria-labelledby="rd-out-h">
-        <div class="ph"><h2 id="rd-out-h">Outliers</h2><span class="r">against the S&amp;P 500</span></div>
-        <div class="rd-ctl">${control("rd-outt", [["unusual", "Unusual"], ["leaders", "Leaders"], ["laggards", "Laggards"]], state.out, "Which stocks", { controls: "rd-outl" })}<a class="rd-all" href="${sectorHref("market")}">Whole market →</a></div>
+        <div class="ph"><h2 id="rd-out-h">Outliers</h2><a class="rd-all" href="${sectorHref("market")}">Whole market →</a></div>
+        <div class="rd-ctl">${control("rd-outt", [["unusual", "Unusual"], ["leaders", "Leaders"], ["laggards", "Laggards"]], state.out, "Which stocks", { controls: "rd-outl" })}<span class="rd-vs">vs S&amp;P 500</span></div>
         <ul class="rd-orows" id="rd-outl" role="list"></ul>
       </section>
     </div>
@@ -260,6 +261,12 @@ export async function radarView(view, kind, parts, opts = {}) {
   return stockView(view, idx, parts, opts, prefix);
 }
 
+/** One column per time span, the chosen one marked. rows: [label, i => [class, html], extra row class] */
+function spanTable(rows, h, caption) {
+  return `<table class="rd-tbl n"><caption class="sr">${esc(caption)}</caption><thead><tr><td></td>${HZL.map((l, i) => `<th scope="col" class="${i === h ? "on" : ""}">${l}</th>`).join("")}</tr></thead><tbody>${rows.map(([label, cell, extra = ""]) =>
+    `<tr class="${extra}"><th scope="row">${label}</th>${HZL.map((_, i) => { const [c, html] = cell(i); return `<td class="${c}${i === h ? " on" : ""}">${html}</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
 // ------------------------------------------------------------------ sector
 async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
   const isMkt = id === "market";
@@ -335,14 +342,15 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
   };
 
   const five = () => {
-    const h = state.h;
-    const head = isMkt
-      ? `<th scope="col">Span</th><th scope="col">S&amp;P 500</th><th scope="col">Rose</th><th scope="col">Beat the index</th>`
-      : `<th scope="col">Span</th><th scope="col">Sector</th><th scope="col">S&amp;P 500</th><th scope="col">Difference</th><th scope="col">× usual</th>`;
-    const body = HZL.map((l, i) => `<tr class="${i === h ? "on" : ""}"><th scope="row">${l}</th>${isMkt
-      ? `<td class="${dir(sec.ret[i])}">${chg(sec.ret[i])}</td><td>${whole(sec.up?.[i])}</td><td>${whole(sec.beat?.[i])}</td>`
-      : `<td class="${dir(sec.ret[i])}">${chg(sec.ret[i])}</td><td class="${dir(file.mret?.[i])}">${chg(file.mret?.[i])}</td><td class="${far(sec.z?.[i]) ? "hot" : dir(sec.rel[i])}">${pts(sec.rel[i])}</td><td class="${far(sec.z?.[i]) ? "hot" : "mu"}">${times(sec.z?.[i])}</td>`}</tr>`).join("");
-    $("#rd-fivet", view).innerHTML = `<table class="rd-tbl n"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+    const rows = isMkt
+      ? [["S&amp;P 500", (i) => [dir(sec.ret[i]), chg(sec.ret[i])]],
+        ["Rose", (i) => ["", whole(sec.up?.[i])]],
+        ["Beat index", (i) => ["", whole(sec.beat?.[i])]]]
+      : [["Sector", (i) => [dir(sec.ret[i]), chg(sec.ret[i])]],
+        ["S&amp;P 500", (i) => [dir(file.mret?.[i]), chg(file.mret?.[i])]],
+        ["Difference", (i) => [far(sec.z?.[i]) ? "hot" : dir(sec.rel[i]), pts(sec.rel[i])]],
+        ["× usual", (i) => [far(sec.z?.[i]) ? "hot" : "mu", times(sec.z?.[i])]]];
+    $("#rd-fivet", view).innerHTML = spanTable(rows, state.h, isMkt ? "The market over five time spans" : `${sec.name} and the S&P 500 over five time spans`);
   };
 
   const line = () => {
@@ -355,7 +363,7 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
     el.setAttribute("aria-label", `${sec.name} against the S&P 500 over ${s.words}: from 100 to ${last.toFixed(1)}.`);
     $("#rd-linemeta", view).textContent = s.words;
     lineChart(el, {
-      dates: s.dates, height: 300, legend: false, endLabels: true, yFormat: (v) => v.toFixed(Math.abs(v - 100) < 2 ? 1 : 0),
+      dates: s.dates, height: 300, legend: false, endLabels: true, yFormat: levels(vals),
       bands: [{ y: 100 }], spans: s.span ? [s.span] : [],
       series: [{ name: esc(sec.short || sec.name), values: vals, color: cssVar("--ink") }],
     });
@@ -439,7 +447,7 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
       return;
     }
     el.innerHTML = `<div class="rd-t h${h}" role="table" aria-label="${esc(sec.name)}: ${tab}">
-      <div role="rowgroup"><div role="row" class="rd-tr rd-th">${th("nm", "Stock", "c-nm")}<span role="columnheader" class="c-line" title="Price relative to the ${lineVs}">vs ${lineVs}</span>${HZL.map((l, i) => th(String(i), l, `c-h c-${HZ[i]}${i === h ? " cur" : ""}`)).join("")}${th("rv", "Vol.", "c-rv", "Volume of the past week against the 3 months before")}${th("volp", "Volatility", "c-vol", "Where today's volatility sits in its past year")}<span role="columnheader" class="c-why">Why listed</span></div></div>
+      <div role="rowgroup"><div role="row" class="rd-tr rd-th">${th("nm", "Stock", "c-nm")}<span role="columnheader" class="c-line" title="Price relative to the ${lineVs}">vs ${lineVs}</span>${HZL.map((l, i) => th(String(i), l, `c-h c-${HZ[i]}${i === h ? " cur" : ""}`)).join("")}${th("rv", "Volume", "c-rv", "Volume of the past week against the 3 months before")}${th("volp", "Volatility", "c-vol", "Where today's volatility sits in its past year")}<span role="columnheader" class="c-why">Why listed</span></div></div>
       <div role="rowgroup">${rows.map((r) => {
         const b = baseOf(r), z = zOf(r);
         return `<div role="row" class="rd-tr" data-t="${esc(r.t)}">
@@ -500,6 +508,12 @@ function rebase(vals) {
   if (!first) return null;
   return vals.map((v) => (v == null ? null : (v / first) * 100));
 }
+/** Axis figures of a relative line: a decimal only when the line stays close to where it started. */
+function levels(vals) {
+  const v = vals.filter((x) => x != null);
+  const d = Math.max(...v) - Math.min(...v) < 4 ? 1 : 0;
+  return (x) => x.toFixed(d);
+}
 const times2 = (a, b) => (a && b ? a.map((v, i) => (v == null || b[i] == null ? null : (v * b[i]) / 100)) : null);
 
 /** A small relative line with a dashed rule at its starting value. */
@@ -529,7 +543,7 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
   view.innerHTML = `<div class="rd-page">
     ${pageHead({ crumb: crumb(`<a href="${sectorHref(sec.id)}">${esc(sec.name)}</a>`, esc(name)), h1: `<span id="rd-h1"></span>`, meta: metaLine(idx), wide: true })}
     <div class="rd-about">
-      <p class="rd-id"><b>${esc(name)}</b> <span class="tk">${esc(t)}</span>${row.last == null ? "" : ` <span class="n" title="Last close, US dollars">${price(row.last)}</span>`}${row.w == null ? "" : ` <span class="mu">${row.w.toFixed(row.w < 1 ? 2 : 1)}% of the index</span>`}</p>
+      <p class="rd-id"><b>${esc(name)}</b> <span class="tk">${esc(t)}</span>${row.last == null ? "" : ` <span class="mu">last close</span> <span class="n">$${price(row.last)}</span>`}${row.w == null ? "" : ` <span class="mu">${row.w.toFixed(row.w < 1 ? 2 : 1)}% of the index</span>`}</p>
       ${row.say ? `<p class="rd-say">${esc(row.say)}</p>` : ""}
       ${row.tags?.length ? `<p class="rd-tags">${row.tags.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</p>` : ""}
     </div>
@@ -577,7 +591,7 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
     el.setAttribute("aria-label", `${name} relative line over ${s.words}: against the sector from 100 to ${fixed(end(vsSec), 1)}${vsMkt ? `, against the S&P 500 from 100 to ${fixed(end(vsMkt), 1)}` : ""}.`);
     $("#rd-linemeta", view).textContent = s.words;
     lineChart(el, {
-      dates: s.dates, height: 300, endLabels: true, yFormat: (v) => v.toFixed(0), bands: [{ y: 100 }], spans: s.span ? [s.span] : [],
+      dates: s.dates, height: 300, endLabels: true, yFormat: levels([...(vsSec || []), ...(vsMkt || [])]), bands: [{ y: 100 }], spans: s.span ? [s.span] : [],
       series: [
         { name: "against sector", values: vsSec, color: cssVar("--ink") },
         ...(vsMkt ? [{ name: "against S&amp;P 500", values: vsMkt, color: cssVar("--mute"), dash: "4 4", width: 1.5 }] : []),
@@ -586,15 +600,21 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
   };
 
   const zCell = (z) => {
-    if (z == null) return `<td class="x">–</td>`;
+    if (z == null) return ["mu", "–"];
     const w = (Math.min(Math.abs(z), 4) / 4) * 50;
-    return `<td class="x"><span class="${far(z) ? "hot" : ""}">${times(z)}</span><span class="rd-z" aria-hidden="true"><i class="${far(z) ? "far" : ""}" style="left:${z >= 0 ? 50 : 50 - w}%;width:${w}%"></i></span></td>`;
+    return [far(z) ? "hot" : "", `${times(z)}<span class="rd-z" aria-hidden="true"><i class="${far(z) ? "far" : ""}" style="left:${z >= 0 ? 50 : 50 - w}%;width:${w}%"></i></span>`];
   };
+  const diff = (base, z) => (k) => { const d = less(row.ret[k], base?.[k]); return [far(z?.[k]) ? "hot" : dir(d), pts(d)]; };
   const five = () => {
-    $("#rd-fivet", view).innerHTML = `<table class="rd-tbl rd-stock n"><thead><tr><th scope="col">Span</th><th scope="col">Stock</th><th scope="col" class="w">Sector</th><th scope="col">vs sector</th><th scope="col" class="x">× usual</th><th scope="col" class="w">S&amp;P 500</th><th scope="col">vs market</th><th scope="col" class="x">× usual</th></tr></thead><tbody>${HZL.map((l, k) => {
-      const ds = less(row.ret[k], file.ret[k]), dm = less(row.ret[k], file.mret?.[k]);
-      return `<tr class="${k === state.h ? "on" : ""}"><th scope="row">${l}</th><td class="${dir(row.ret[k])}">${chg(row.ret[k])}</td><td class="w ${dir(file.ret[k])}">${chg(file.ret[k])}</td><td class="${far(row.z?.[k]) ? "hot" : dir(ds)}">${pts(ds)}</td>${zCell(row.z?.[k])}<td class="w ${dir(file.mret?.[k])}">${chg(file.mret?.[k])}</td><td class="${far(row.zm?.[k]) ? "hot" : dir(dm)}">${pts(dm)}</td>${zCell(row.zm?.[k])}</tr>`;
-    }).join("")}</tbody></table>`;
+    $("#rd-fivet", view).innerHTML = spanTable([
+      ["Stock", (k) => [dir(row.ret[k]), chg(row.ret[k])]],
+      ["Sector", (k) => [dir(file.ret[k]), chg(file.ret[k])]],
+      ["vs sector", diff(file.ret, row.z)],
+      ["× usual", (k) => zCell(row.z?.[k])],
+      ["S&amp;P 500", (k) => [dir(file.mret?.[k]), chg(file.mret?.[k])], "rule"],
+      ["vs market", diff(file.mret, row.zm)],
+      ["× usual", (k) => zCell(row.zm?.[k])],
+    ], state.h, `${name}, its sector and the S&P 500 over five time spans`);
   };
 
   const redraw = () => { headline(); line(); five(); address(`${stockHref(t)}/${HZ[state.h]}`); };
