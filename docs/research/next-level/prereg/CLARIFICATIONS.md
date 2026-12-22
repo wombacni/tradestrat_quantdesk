@@ -253,3 +253,78 @@ Tier C (falsifiers 1 and 2 met, C16). The lower volatility against the five-name
 Protocol section 6, criterion 6 asks for a dataset that nobody in this project had used. The futures and French series of this replication had been read by the tests of `rb_core` and `xa_trend` before, and the frozen text itself calls the set "not independent". Criterion 6 is therefore **not met**; with criterion 3 also missed the tier is **C**.
 Shown next to it: the mechanical tier of the bench is B, no falsifier is met. It is the best result of the programme and is described as such, not as a pass. It is not traded.
 Checked by the main session with its own weighting code on the saved sleeve paths: Sharpe 1.11 and 0.80 (team 1.09 and 0.78; the check ignores the netting of trades), 60/40 0.99 and 0.64, better than 60/40 in the same three years.
+
+## M1, 22 Dec 2026, 13:00, `tech_momentum` and `risk_layer`, nothing run, no return seen
+
+1. All additions made after the draft (commit 86ebc2d) were read and are accepted.
+2. Holes in foreign series: closing at the last price before the hole with return 0 applies to data errors and re-listings. Where the hole is a **failure** (insolvency, old share worthless, as Japan Airlines in 2010), a held position loses **100%** on the first day of the hole. The cases are listed in the result.
+3. Dataset `intl_stocks`: accepted with its limits. Protocol section 7 asks for a second source on at least 50 instrument-days; 63 were compared, all German, 59 agree. The four that differ are explained in the sheet before the foreign read. Criterion 6 can count; the result names that Britain, France, Japan and Canada have no second source.
+4. Missing names of the FTSE in 2014 and 2015 are accepted as stated.
+
+## M2, 22 Dec 2026, 13:45, `tech_momentum`, nothing run, no return seen
+
+The proposals in `docs/research/technical/AMBIGUITIES.md` (state of commit e673b74) are accepted as written and are part of this ruling, with these changes and additions:
+
+- **Point 1.** X7 stays as coded and is compared with the two `momentum` cells of the grid. **X7b** is added as a registered extra: the crossover without the two momentum filters (n = 20 and 40, stocks ranked by R only to fill the slots, sale only when EMA 20 is below EMA 50 or the stock is no longer eligible). Never headline, counts as trials. The answer to the owner names both.
+- **Point 7.** Accepted. The result shows the share of X12's purchases made in funds that traded less than 20M USD a day, because 5 bp may be too cheap for them.
+- **Points 13 and 14, replaced.** `holes.csv` decides, one row per hole or early end of a foreign series: class, reason, source. Failure: -100% on the first day. Data error, re-listing, renaming, takeover paid in cash or shares: 0%. **Cause not found: -30%**, the same figure as for US delistings. The list is made without looking at positions or returns, by someone who has not written the rule. The main session approves it before the foreign read; after that it does not change.
+- **Point 15.** Accepted. The result gives the member-days per country that are lost this way.
+- **Point 16, changed.** B4 abroad costs **2 bp**, as frozen in the benchmark table. A dearer benchmark would help the strategy. 10 bp is shown beside it. B3 abroad pays 10 bp like the strategy, because it trades the same stocks.
+- **Number of trials.** All variants, benchmarks and the delisting variant count, about 84 plus X7b. The deflated Sharpe uses the number actually registered.
+
+## M3, 22 Dec 2026, 16:15, `risk_layer`, no figure of a layered book exists
+
+The proposals in `docs/research/technical/AMBIGUITIES_RISK.md` (commit 749f868) are accepted as written and are part of this ruling, with these changes and additions:
+
+- **Point 10, changed.** R8 is the traders' standard ("the books' default"), so it follows the plain text: level(t) = H(t) x (1 - 3 x atr_pct(22) at t), range updated at every close, not frozen at entry, and the level may fall when the range grows. Only R8 changes; the main stop stays frozen as the text says.
+- **Point 12.** Accepted. The result shows how much of the added turnover comes from resizing names that had no order of their own, and what it costs a year.
+- **Point 26.** A stopped name without a price 21 sessions later (delisted) counts as **not recovered**.
+- **Disclosure.** The developer of the layer saw old, published figures of bare books after 2018. No layered figure was involved. Accepted, stated in the result.
+
+## M4, 22 Dec 2026, 16:15, `tech_momentum`, holes and the repeated development run
+
+- **`holes.csv` approved** (28 rows, sha256 starts b1b25ec567185527) and closed. The main session searched the price table itself: every further gap of more than 20 sessions since 2008 lies in a range that is excluded anyway. Only five cases concern a stock that was an index member on the day: BAYN.DE, III.L, VIV.PA (data, 0%), 6103.T (unknown, -30%), 9201.T (failure, -100%).
+- **Repeated development run.** Accepted: the bug (rounding noise written as an order) was found by the re-implementation, contradicts the frozen text ("no row on a fill day without an order"), and nothing else changes. The 86 rows stay in the registry, marked invalid; the deflated Sharpe counts the repeated run. The result names the bug and its size.
+
+## M5, 22 Dec 2026, 17:40, `tech_momentum`, after development, before any locked or foreign read
+
+- **Development accepted: falsifier 2 met (against the filtered index -0.13), Tier C (C16) whatever later reads show.** Recomputed by the main session from the saved daily paths with its own code: Sharpe 0.403, B1 0.412, B2 0.483, B3 0.343, B4 0.533 (own signal from SPY closes: 0.530); own bootstrap against the filter -0.46 to 0.19, against plain momentum -0.12 to 0.24, against X1 -0.04 to 0.25. No date after 2018 in the paths.
+- **Code frozen at commit 5b84409.** The locked and foreign reads still take place, once, together with those of `risk_layer`: the layer's replication needs this book and B3, and the owner's question on time frames was tied to the foreign set beforehand. They cannot change the tier.
+- **X7b** (crossing alone, 0.52) is level with the filtered index (own bootstrap of the difference -0.36 to 0.33). It is not promoted.
+- **To be said in the result:** the rule lost 37% in 2008, as much as the index (38%), while the filtered index lost 4%. Trend rules on single stocks did not protect in the crash; the trend of the market did. The ETF version (X12) earned 0.16.
+- **Prologis:** stated, not changed.
+
+## Correction of times, 22 Dec 2026 (M rulings)
+
+The clock times written in some headings above were estimates of the main session and partly wrong. The commit times (Berlin) count: M1: commit a67a7a3, 12:50; M2: commit 20e38ec, 14:29; M3: commit ebf5ee9, 15:57; M4: commit ebf5ee9, 15:57; M5: commit ee9cc6d, 16:14. The order is unchanged: every ruling was committed before the run it governs.
+
+## M6, 22 Dec 2026, 17:16, `risk_layer` after development; go for the four reads
+
+- **Development accepted:** falsifier 1 not met (D +0.018, 2008 to 2018), no visible benefit. Recomputed by the main session from the saved daily paths with its own code: all Sharpe ratios, returns and losses of the table agree within rounding; D +0.018, full periods -0.018; R3 +0.067, R4 +0.057, R5 -0.159, R8 -0.248; own bootstrap R5 -0.31 to -0.01, R8 -0.42 to -0.07, R3 0.00 to 0.16.
+- **Layer code frozen at commit 34b81ea.** `tech_momentum` stays frozen at 5b84409.
+- **Go:** one reader, one session, the four reads once (tech locked, tech foreign, layer locked, layer foreign), after the lead has reviewed the export tested on made-up data. The reader changes no code; an error that stops the run is reported before anything is repeated.
+- **R3 (less exposure in turbulent markets alone) and R4 are not promoted, whatever the locked period shows.** Their gain in development comes almost only from 2008 to 2011 (4.7, 1.1, 0.9 and 2.2 points a year on average over the six books, about zero from 2012). R3 could become an idea of its own with its own pre-registration on data not used here.
+- **Wording for the result:** "cutting losses sooner cost money here"; not "stops never work".
+
+## M7, 22 Dec 2026, 17:33, `tech_momentum` and `risk_layer`, after the four reads
+
+Accepted: **both Tier C.** Recomputed by the main session from the saved daily paths with its own code: foreign D of the layer -0.049 (own interval -0.19 to 0.08; frozen book +0.006, plain momentum -0.104), locked D -0.038 (R3 +0.007, R4 -0.008, R5 -0.043, R8 -0.084), `tech_momentum` from 2019 0.29, SPY 0.70, equal weight 0.61, plain momentum 0.54, filtered index 0.41, X1 0.47, X7 and X7b 0.30; Nasdaq book with the layer 14.7% instead of 32.6% a year above T-bills.
+The layer is not used in any live book. The 10-month filter on the index is not proposed either: ahead of SPY to 2018, clearly behind it from 2019.
+
+## S1, 22 Dec 2026, 16:55, `trend_restart`, nothing run, no return after a signal seen
+
+The proposals in `docs/research/restart/QUESTIONS.md` (commit 41d865c) are accepted and are part of this ruling, with these changes:
+
+- **Q1 and Q2, early stop.** Accepted and widened to all three falsifiers, because any of them means Tier C (C16). This departs from the team rule that a falsified candidate still gets its reads; reason: these are the last unread futures data. The first step also contains X1 and X6, the owner's strong day and the adaptation to single markets.
+- **Q7, swing high before the low.** Kept. It is the owner's own example: in oil the high of 2 December lies before the low of 15 December. D is shown separately for signals with the high before and after the low, as a description without a verdict.
+- **Q13, the looks of 22 December, corrected.** Source: Yahoo Finance daily closes, dividend adjusted (`USO` from 10 April 2006, `BZ=F` from 30 July 2007, not adjusted for rolls), signal at the close, bought at the next close. Five conditions, not eight: up 1.4 usual days; up 2; up 1.4 after a fall of 10% or more from the 60-day high; the same above the 200-day average; the same below it. Two series: **10 looks** with three horizons each. The 16 rows stay; a later row states the correction. The higher number is used for the trial count.
+- **Checked by the main session before the freeze:** 190 signals drawn at random from 48 markets, data cut off on the signal day: all present on that day with the same level, none one day earlier; 983.5 signals per cell in development (team 984); no level at or below zero.
+
+## S2, 22 Dec 2026, `trend_restart`, after development
+
+Accepted: **Tier C, all three falsifiers met, stopped after development (S1).** Checked by the main session with separately written exit, sizing and return code on the tested signals: D = -0.0028 (team -0.003), pattern day 0.0273, other trend day 0.0301; gross Sharpe 0.92 against 1.21 for the plain trend rule (net, team: 0.85 and 1.09); gross alpha -0.3% a year, t -0.6. The trend rule was ahead in each third of the period.
+Locked period, both replication sets, the fund side read and X2, X3, X4, X7, X8 stay unread and may serve another idea. No watch list on the site unless the owner asks for one.
+
+## Correction of times, 22 Dec 2026 (S rulings)
+
+The clock times written in some headings above were estimates of the main session and partly wrong. The commit times (Berlin) count: S1: commit 4333c85, 16:12; S2: commit e67d490, 16:35. The order is unchanged: every ruling was committed before the run it governs.
