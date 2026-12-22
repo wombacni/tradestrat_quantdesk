@@ -1,7 +1,7 @@
 # Work plan: from 22 Dec 2026 (after the department review)
 
-last_update: 2026-12-22 (evening) by the documentation audit
-status: in progress
+last_update: 2026-12-22 (after the owner's decisions on the lines) by the review session
+status: no research running; open points below wait for the owner
 
 The plan of 21 Dec 2026 (realism rule, sector and VIX research, data layer, paper generation 2) is complete; it is
 in the git history of this file. Its realism rule is now in `CLAUDE.md` and `docs/RESULTS.md`.
@@ -28,26 +28,42 @@ Each line goes through the same stages. A stage is done only when its file exist
 | `futures_trend_carry` | uncorrelated, modest | **Closed as a research line (group verdict, 22 Dec).** Trend is an allocation choice, not a question the desk can decide; benchmark fund named. One optional measurement of the fund against the momentum book. `lines/futures_trend_carry/EVIDENCE.md`, `PROPOSAL.md` |
 | `cef_discounts` | uncorrelated niche | **Parked (group verdict, 22 Dec).** No pre-registration now. Reopens only if two gates pass in order: an order preview at the owner's live broker (US closed-end funds are probably blocked for EU retail clients, unproven), then a two-hour Bloomberg check of net asset values for dead funds; if the data gate fails, stop. Unlike the other two lines a sound test could decide it (15 years detect a hedged net Sharpe of 0.72). Free data for living funds is in the store. `lines/cef_discounts/EVIDENCE.md`, `PROPOSAL.md` |
 
-All three verdicts are the groups' recommendations; the owner has not yet confirmed them. None of the three
-lines serves the return-seeking part of the book.
+**The owner accepted all three verdicts on 22 Dec 2026** and wants no further research into these areas for now
+(`DECISION.md` section 8, points 4 to 6). The optional small tests in the two proposals and the two gates of the
+closed-end fund line are not started. None of the three lines serves the return-seeking part of the book.
 
 Also done on 22 Dec: the volatility team's work rerun on the released Cboe indices and VIX futures
 (`department-review-2026-12/teams/E2_cboe_rerun`): option selling and the VIX roll stay "not worth it".
 
-## The goal and the current focus (owner, 22 Dec, late evening)
+## The goal and the current focus (owner, 22 Dec, evening)
 
 `DECISION.md` section 9: the desk exists to find strategies that outperform the market, tested so that the result
 can be trusted. Current focus: **a momentum strategy with high returns**, market exposure accepted and named,
 with rules that limit drawdowns. Second: a book that pairs it with a more balanced mix. Later, open: intraday
-strategies on 1-minute or 5-minute data. Work for the momentum line, all **proposed** until the owner approves a
-pre-registration:
+strategies on 1-minute or 5-minute data. The work for the momentum line is listed under "Open points" below. **None of it is started.**
 
-1. Rerun the momentum books with delisted stocks (table below).
-2. One pre-registered test of drawdown rules on the momentum book. Starting point: what five earlier attempts
-   found (`DECISION.md` section 9; `docs/research/KNOWLEDGE_BASE.md`, "Drawdown rules"). The filter on the whole
-   market is the variant that protected; stops on single positions cost return.
-3. The two-part book: momentum plus a balanced mix (`multi_premium`, `rb_core` are the candidates on record),
-   with the market exposure stated and the book judged against an index and T-bill blend.
+## Open points (parked by the owner on 22 Dec 2026; pick up only when the owner asks)
+
+Read this before proposing work. These are the things the review and the audit left to do. The owner has seen
+them and decided not to start them now. Do not draft a pre-registration or run anything for them on your own
+initiative; when the owner asks for one, start from the sources named here and from the knowledge base.
+
+| # | Open point | What it is | Start from |
+|---|---|---|---|
+| 1 | **Momentum books rerun with delisted stocks** | The Nasdaq-100 and S&P 500 momentum records leave out companies that later disappeared, which flatters them by an unknown amount. A free delisted set is usable (about 49% of dead small filers, over 90% for 2019 to 2024); full coverage waits for Bloomberg. A rerun of existing records, counted in the trial register. | `teams/A_evidence`, `teams/C_execution`; `DECISION.md` section 8; the result file of `tech_momentum` (72 of 505 index members of January 2019 still without a price file) |
+| 2 | **One pre-registered test of drawdown rules on the momentum book** | Rules that cut exposure in downturns. Five earlier attempts lowered drawdowns by lowering exposure and cost return; a filter on the whole market protected, stops on single positions did not. A new test has to start from that and say what it adds. | `DECISION.md` section 9; `docs/research/KNOWLEDGE_BASE.md`, "Drawdown rules"; `results/risk_layer`, `results/tech_momentum` |
+| 3 | The two-part book: momentum plus a balanced mix | Stated market exposure, judged against an index and T-bill blend. Candidates on record for the balanced part: `multi_premium`, `rb_core`. | `teams/D_portfolio`; `DECISION.md` sections 4 and 9 |
+| 4 | One next-open entry form of the index reversal, as a shadow beside the live book | The gain comes in the next session; this form needs no 15:38 snapshot. | `teams/C_execution` |
+| 5 | Rebuild of the core book | Momentum counted once, sleeves sized on hedged residual risk. | `teams/D_portfolio` |
+| 6 | Eight missing log fields in the paper job; the IBS check that mixes timing with feed error | Changes the paper job, not a book; needs the owner's yes. | `teams/C_execution`, finding 8 |
+| 7 | Six paper books or three; written stop rules | Owner decision. | `teams/A_evidence`; `DECISION.md` section 7 |
+| 8 | Which broker and markets for live trading from Germany | Decides the instruments of every later test; first gate of the closed-end fund line. | `teams/G_scan`; `lines/cef_discounts/PROPOSAL.md` |
+| 9 | More sophisticated methods for momentum and technical work | The owner's side note; what each step needs to stay honest. | `docs/research/KNOWLEDGE_BASE.md`, "Method ladder" |
+| 10 | Intraday strategies on 1-minute or 5-minute data | Open for later; a data question first (bars for SPY, QQQ and a DAX CFD only). | `DECISION.md` section 9 |
+
+Closed, not open points: small-cap quality, futures trend and carry (accepted verdicts); option selling, the VIX
+roll, carry through funds, overnight and calendar effects (explored and not continued). Parked behind its two
+gates: closed-end fund discounts.
 
 ## Four follow-up tests (finished, on main)
 
@@ -55,8 +71,7 @@ pre-registration:
 `trend_restart` (buying an uptrend again after a correction) and `pairs_vecm` (stock pairs after a published
 thesis) were pre-registered and run on 22 Dec in another session. **All four are Tier C.** Register rows, frozen
 files and results are on main (pull request 31): `docs/research/next-level/results/`, `docs/research/technical/`,
-`docs/research/restart/`. The pre-registration and result file of `pairs_vecm` are on the branch
-`research/technical` only; main has its register rows, its locked reads and one line on the site. These four
+`docs/research/restart/`. The files of `pairs_vecm` were published on main the same day. These four
 results close four rules, not the area: the owner keeps momentum and technical work open. What a more
 sophisticated next test has to bring is in `docs/research/KNOWLEDGE_BASE.md`, section "Method ladder".
 
@@ -67,16 +82,6 @@ Done on the branch `docs/homepage-knowledge-base`: an audit of the documents
 knowledge base of every tested or considered hypothesis (`docs/research/knowledge_base.yaml`,
 `docs/research/KNOWLEDGE_BASE.md`) and a new README. **Rule from now on: a result is not finished until its
 knowledge-base entry exists** (`PROTOCOL.md`, amendment A12).
-
-## Follow-ups from the review that need no new idea
-
-| Item | Source | Needs |
-|---|---|---|
-| One next-open entry form of the index reversal, shadowed beside the live book | `teams/C_execution` | pre-registration, owner approval |
-| Eight missing log fields in the paper job; fix the IBS check that mixes timing with feed error | `teams/C_execution`, finding 8 | owner's yes (changes the paper job, not a book) |
-| Rebuild of the core book: momentum counted once, stated market exposure, sleeves sized on hedged residual risk | `teams/D_portfolio` | pre-registration, owner approval |
-| Momentum books rerun with delisted stocks | `teams/A_evidence`, `teams/C_execution` | free delisted set (about 49% of dead small filers, over 90% for 2019-2024) now usable, `DECISION.md` section 8; `tech_momentum` reports that 72 of the 505 index members of January 2019 still have no price file, so check its result file first; full coverage waits for Bloomberg |
-| Written stop rules for the six paper books | `teams/A_evidence` | owner decision |
 
 ## Open decisions for the owner
 

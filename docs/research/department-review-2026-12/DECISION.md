@@ -167,9 +167,22 @@ What this does not change (the lead's reading, to be corrected by the owner if w
 - Every dataset still gets a data sheet and the checks of protocol section 7 before a test uses it, and a
   dataset that was already looked at is not unseen data.
 
+**22 Dec 2026, later (in chat), on the three research lines and the momentum work:**
+
+4. **The three group verdicts are accepted.** Small-cap quality: no return test, an allocation choice.
+   Futures trend and carry: no futures book and no research line. Closed-end fund discounts: parked behind the
+   two gates. **No further research into these three areas for now.** The optional small tests the groups
+   drafted (failure prediction from a "junk" flag; a measurement of the trend fund against the momentum book)
+   and the two gates of the closed-end fund line are not started. Whether to hold a fund for any of these
+   exposures is an allocation question the owner has not decided; it is not research.
+5. **The two momentum pre-registrations are not started.** They are recorded as open points that may be picked
+   up later, in `docs/WORKPLAN.md`, section "Open points": the rerun of the momentum books with delisted stocks,
+   and one test of drawdown rules on the momentum book. Nobody drafts or runs them until the owner asks.
+6. `docs/STRATEGIES.md` sections 1 to 5 are annotated, and the `pairs_vecm` files are published.
+
 ## 9. The goal, restated by the owner
 
-**22 Dec 2026, late evening (in chat; paraphrased closely).** Recorded because the owner asked that the
+**22 Dec 2026, evening (in chat; paraphrased closely).** Recorded because the owner asked that the
 documentation state the goal correctly. Where an earlier text in this repository reads as if the desk were an
 allocator or an exercise in risk reduction, this section takes precedence.
 

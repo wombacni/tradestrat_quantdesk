@@ -213,7 +213,8 @@ timeline
     22 Dec : Audit, 49 corrected records and the protocol : Thirteen pre-registered ideas : Four follow-up tests : Department review and direction : Three research lines at the evidence stage : Paper account generation 2 with six books : Sector radar : Knowledge base and documentation audit
 ```
 
-What comes next has no dates yet. Nothing in the last two columns runs before the owner has approved it.
+What comes next has no dates. The open points are parked: nothing in the last two columns is started until the
+owner asks for it ([`docs/WORKPLAN.md`](docs/WORKPLAN.md), "Open points").
 
 ```mermaid
 flowchart LR
@@ -224,18 +225,17 @@ flowchart LR
     end
     subgraph WAITING["Waiting for the owner"]
         direction TB
-        W1["Verdicts of the three research lines"]
         W2["Six paper books or three, and stop rules"]
         W3["Eight log fields in the paper job"]
         W4["Tradable markets from Germany"]
     end
-    subgraph FIRST["Proposed, momentum line first"]
+    subgraph FIRST["Open points, momentum line, not started"]
         direction TB
-        P1["First: momentum rerun with delisted stocks"]
-        P2["Then: drawdown rules on the momentum book, pre-registered"]
-        P3["Then: two-part book with stated market exposure"]
+        P1["Momentum rerun with delisted stocks"]
+        P2["Drawdown rules on the momentum book, pre-registered"]
+        P3["Two-part book with stated market exposure"]
     end
-    subgraph LATER["Proposed, later"]
+    subgraph LATER["Open points, later"]
         direction TB
         L1["Next-open form of the index reversal as a shadow book"]
         L2["Rebuild of the core book"]
@@ -250,9 +250,10 @@ flowchart LR
 |---|---|---|
 | Done | Everything in the chart above | [`CHANGELOG.md`](CHANGELOG.md), [`docs/research/HISTORY.md`](docs/research/HISTORY.md) |
 | Running | Six paper books since 22 Dec 2026; site refresh | [`docs/PAPER_WORKFLOW.md`](docs/PAPER_WORKFLOW.md) |
-| Waiting for the owner | Group verdicts on small-cap quality, futures trend and closed-end funds; number of paper books and stop rules; log fields; markets | [`docs/WORKPLAN.md`](docs/WORKPLAN.md), `DECISION.md` section 7 |
-| Proposed, first | Momentum books rerun with delisted stocks; one pre-registered test of drawdown rules; the two-part book | [`docs/WORKPLAN.md`](docs/WORKPLAN.md) |
-| Proposed, later | Next-open reversal as a shadow book; rebuild of the core book; intraday strategies; more sophisticated methods along the [method ladder](docs/research/KNOWLEDGE_BASE.md#6-method-ladder-what-more-sophisticated-can-mean-here) | same |
+| Decided | The three research lines: verdicts accepted on 22 Dec 2026, no further research into these areas for now | `DECISION.md` section 8 |
+| Waiting for the owner | Number of paper books and stop rules; log fields; markets | [`docs/WORKPLAN.md`](docs/WORKPLAN.md), `DECISION.md` section 7 |
+| Open point, not started | Momentum books rerun with delisted stocks; one pre-registered test of drawdown rules; the two-part book | [`docs/WORKPLAN.md`](docs/WORKPLAN.md) |
+| Open point, later | Next-open reversal as a shadow book; rebuild of the core book; intraday strategies; more sophisticated methods along the [method ladder](docs/research/KNOWLEDGE_BASE.md#6-method-ladder-what-more-sophisticated-can-mean-here) | same |
 
 ## Run it locally
 

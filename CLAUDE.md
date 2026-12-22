@@ -3,6 +3,8 @@
 - Read `docs/PLAN.md` first; strategy logic is explained in `docs/STRATEGIES.md`.
 - Direction of the research (owner's decision of 22 Dec 2026, verdicts on every strategy, what is and is not
   pursued): `docs/research/department-review-2026-12/DECISION.md`. Read it before proposing strategy work.
+- What is parked and may be picked up later is in `docs/WORKPLAN.md`, section "Open points". Do not start an open
+  point, a pre-registration or a new research area on your own initiative: the owner asks for it first.
   The goal (section 9 there): find strategies that beat the market, tested so that the result can be trusted.
 - Before proposing a test, search the knowledge base: `docs/research/knowledge_base.yaml` (one entry per
   hypothesis tested or considered; guide and lessons in `docs/research/KNOWLEDGE_BASE.md`;
