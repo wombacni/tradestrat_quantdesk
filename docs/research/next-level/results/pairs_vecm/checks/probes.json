@@ -1,0 +1,212 @@
+{
+ "data_to": "2016-12-30",
+ "warnings_explained": {
+  "member": "index membership of day t: changes are announced before they take effect",
+  "close_raw": "the close of day t, known at that close",
+  "dollar_volume_traded": "close x volume of day t; the split factor that stockpanel takes from later rows only undoes the vendor's later adjustment (C11) and is applied inside the loader, where the probe cannot reach",
+  "dollar_volume": "not read by this rule",
+  "factors": "not read by this rule",
+  "tbill": "not read by this rule (the T-bill comes as panel.rf)",
+  "sector": "static: today's labels for every date, a stated limit, not probed"
+ },
+ "constant_factor": {
+  "cohorts": 300,
+  "pairs": 6000,
+  "cohorts_with_other_pairs": 0,
+  "max_beta_difference": 4.39648317751562e-14,
+  "max_z_difference": 2.135791543622645e-13,
+  "max_weight_difference": 6.591949208711867e-17,
+  "ok": true
+ },
+ "probes": {
+  "cell entry=1.5 exit=zero stop=none": {
+   "ok": true,
+   "passed": true,
+   "reacts": true,
+   "message": "no look-ahead found at 10 dates",
+   "cuts": [
+    "2005-11-17",
+    "2007-02-28",
+    "2008-06-12",
+    "2008-06-27",
+    "2009-08-31",
+    "2011-03-17",
+    "2012-05-31",
+    "2013-12-04",
+    "2014-01-28",
+    "2015-05-29"
+   ],
+   "scrambles": [
+    "shuffle",
+    "flip",
+    "scale",
+    "nan"
+   ],
+   "reacts_to": {
+    "prices": true,
+    "member": true,
+    "close_raw": true,
+    "dollar_volume": false,
+    "dollar_volume_traded": true,
+    "factors": false,
+    "tbill": false
+   },
+   "not_probed": [
+    "sector"
+   ],
+   "warnings": [
+    "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'dollar_volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+   ],
+   "errors": [],
+   "differences": [],
+   "seconds": 152
+  },
+  "cell entry=2.0 exit=half stop=four": {
+   "ok": true,
+   "passed": true,
+   "reacts": true,
+   "message": "no look-ahead found at 10 dates",
+   "cuts": [
+    "2005-11-17",
+    "2007-02-28",
+    "2008-06-12",
+    "2008-06-27",
+    "2009-08-31",
+    "2011-03-17",
+    "2012-05-31",
+    "2013-12-04",
+    "2014-01-28",
+    "2015-05-29"
+   ],
+   "scrambles": [
+    "shuffle",
+    "flip",
+    "scale",
+    "nan"
+   ],
+   "reacts_to": {
+    "prices": true,
+    "member": true,
+    "close_raw": true,
+    "dollar_volume": false,
+    "dollar_volume_traded": true,
+    "factors": false,
+    "tbill": false
+   },
+   "not_probed": [
+    "sector"
+   ],
+   "warnings": [
+    "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'dollar_volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+   ],
+   "errors": [],
+   "differences": [],
+   "seconds": 91
+  },
+  "cell entry=2.5 exit=zero stop=four": {
+   "ok": true,
+   "passed": true,
+   "reacts": true,
+   "message": "no look-ahead found at 10 dates",
+   "cuts": [
+    "2005-11-17",
+    "2007-02-28",
+    "2008-06-12",
+    "2008-06-27",
+    "2009-08-31",
+    "2011-03-17",
+    "2012-05-31",
+    "2013-12-04",
+    "2014-01-28",
+    "2015-05-29"
+   ],
+   "scrambles": [
+    "shuffle",
+    "flip",
+    "scale",
+    "nan"
+   ],
+   "reacts_to": {
+    "prices": true,
+    "member": true,
+    "close_raw": true,
+    "dollar_volume": false,
+    "dollar_volume_traded": true,
+    "factors": false,
+    "tbill": false
+   },
+   "not_probed": [
+    "sector"
+   ],
+   "warnings": [
+    "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'dollar_volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+   ],
+   "errors": [],
+   "differences": [],
+   "seconds": 90
+  },
+  "distance method": {
+   "ok": true,
+   "passed": true,
+   "reacts": true,
+   "message": "no look-ahead found at 10 dates",
+   "cuts": [
+    "2005-11-17",
+    "2007-02-28",
+    "2008-06-12",
+    "2008-06-27",
+    "2009-08-31",
+    "2011-03-17",
+    "2012-05-31",
+    "2013-12-04",
+    "2014-01-28",
+    "2015-05-29"
+   ],
+   "scrambles": [
+    "shuffle",
+    "flip",
+    "scale",
+    "nan"
+   ],
+   "reacts_to": {
+    "prices": true,
+    "member": true,
+    "close_raw": true,
+    "dollar_volume": false,
+    "dollar_volume_traded": true,
+    "factors": false,
+    "tbill": false
+   },
+   "not_probed": [
+    "sector"
+   ],
+   "warnings": [
+    "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'dollar_volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+   ],
+   "errors": [],
+   "differences": [],
+   "seconds": 87
+  }
+ },
+ "seconds": 446
+}

@@ -1,0 +1,26 @@
+[
+ {
+  "formation": [
+   "2007-03-01",
+   "2008-02-29"
+  ],
+  "names": 307,
+  "days": 253,
+  "same_sector_pairs": 5287,
+  "pairs_selected_by_both": 229,
+  "difference": 0,
+  "corrected_filter_pairs": 379
+ },
+ {
+  "formation": [
+   "2014-03-03",
+   "2015-03-02"
+  ],
+  "names": 381,
+  "days": 252,
+  "same_sector_pairs": 7810,
+  "pairs_selected_by_both": 151,
+  "difference": 0,
+  "corrected_filter_pairs": 300
+ }
+]
