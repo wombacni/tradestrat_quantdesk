@@ -1,0 +1,187 @@
+# Sector radar (quantdesk/radar.py): sectors and unusual stocks, end of day, once a day.
+# Method and limits: docs/MARKET.md section 5. Descriptive only, no signal and no advice.
+
+members:
+  # iShares Core S&P 500 ETF holdings: members, sector and weight from one file and one date
+  url: "https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf/latest-holdings.csv"
+  min_lines: 470               # fewer equity lines = the download is broken, use the cached list
+  names_urls:
+    nasdaq: "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt"
+    other: "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt"
+  timeout: 20
+  aliases:                     # iShares writes some share classes differently from Yahoo
+    BRKB: BRK-B
+    BFB: BF-B
+  # share classes merged to the more traded one (weights added); others are found by equal names
+  share_classes:
+    - [GOOGL, GOOG]
+    - [FOXA, FOX]
+    - [NWSA, NWS]
+  # display names where the cleaned NASDAQ Trader name is not good enough (config/names.yaml wins)
+  names:
+    ADP: ADP
+    AFL: Aflac
+    AIG: AIG
+    NWS: News Corp
+    NWSA: News Corp
+    SNA: Snap-on
+    APD: Air Products
+    APP: AppLovin
+    BDX: Becton Dickinson
+    BF-B: Brown-Forman
+    BK: BNY
+    BNY: BNY
+    BRK-B: Berkshire Hathaway
+    CASY: Casey's
+    CME: CME Group
+    CNP: CenterPoint Energy
+    COF: Capital One
+    COO: Cooper Companies
+    CRL: Charles River Labs
+    EL: Estee Lauder
+    EXPD: Expeditors
+    FIS: FIS
+    GNRC: Generac
+    HIG: Hartford
+    HOOD: Robinhood
+    HWM: Howmet Aerospace
+    IRM: Iron Mountain
+    JBHT: J.B. Hunt
+    KHC: Kraft Heinz
+    KIM: Kimco Realty
+    LULU: Lululemon
+    MMM: 3M
+    PCG: PG&E
+    PEG: PSEG
+    PLTR: Palantir
+    RKT: Rocket Companies
+    SHW: Sherwin-Williams
+    SPG: Simon Property Group
+    SRE: Sempra
+    TAP: Molson Coors
+    TDG: TransDigm
+    TMUS: T-Mobile
+    TROW: T. Rowe Price
+    TXT: Textron
+    UBER: Uber
+    UPS: UPS
+    WAB: Wabtec
+    WRB: W. R. Berkley
+    WST: West Pharmaceutical
+    WTW: Willis Towers Watson
+    ZBH: Zimmer Biomet
+
+market: {etf: SPY, name: Whole market}
+
+# holdings-file sector -> sector ETF, with the names shown on the page
+sectors:
+  XLK: {from: Information Technology, name: Technology, short: Tech}
+  XLC: {from: Communication, name: Communication services, short: Comm. services}
+  XLY: {from: Consumer Discretionary, name: Consumer discretionary, short: Discretionary}
+  XLF: {from: Financials, name: Financials, short: Financials}
+  XLI: {from: Industrials, name: Industrials, short: Industrials}
+  XLB: {from: Materials, name: Materials, short: Materials}
+  XLE: {from: Energy, name: Energy, short: Energy}
+  XLV: {from: Health Care, name: Health care, short: Health care}
+  XLP: {from: Consumer Staples, name: Consumer staples, short: Staples}
+  XLU: {from: Utilities, name: Utilities, short: Utilities}
+  XLRE: {from: Real Estate, name: Real estate, short: Real estate}
+
+download:
+  start_days: 830              # calendar days, about 27 months (568 sessions)
+  pause: 1.0
+  max_retries: 1
+  backoff: 10
+  budget_seconds: 75           # no new batch after this; the whole step stays below 90 s
+  close_margin_minutes: 20     # a session counts as complete this long after its close
+  # "stale" when a newer session has been over for longer than this: the 21:37 UTC run in US
+  # summer comes 97 minutes after the close, before the backup close run
+  stale_after_minutes: 180
+
+windows:
+  horizons: {1d: 1, 1w: 5, 1m: 21, 3m: 63, 1y: 252}
+  beta: 252                    # beta and residual volatility, ending before the horizon starts
+  beta_min: 60
+  vol_short: 21
+  vol_short_min: 15
+  year: 252
+  year_min: 120                # vol252, percentile, downside deviation, 95% loss
+  range_min: 200               # 52-week high, range position, deepest drawdown
+  atr: 14
+  atr_min: 10
+  ma_min: {50: 45, 200: 190}   # a few missing bars do not blank an average
+  ewma_lambda: 0.94
+  rv_short: 5
+  rv_long: 63
+  rv_long_min: 40
+  signal_past: 252             # volume and volatility against the stock's own past year
+  signal_past_min: 60
+  line_days: 63                # daily points of the relative line (plus the starting point)
+  line_weeks: 52               # weekly points, every 5th session
+  typical_days: 63             # base rate: median daily count over this many sessions
+  typical_min_days: 40
+
+attention:
+  move_horizons: [1w, 1m, 3m]
+  size_bonus: 0.3              # largest company +0.3, smallest +0
+
+lists:
+  sector_size: 8               # each list of a sector, "largest" included
+  market_size: 10              # each list of the whole market, "largest" included
+  unusual_min: 2.0             # strongest signal of the stock, before the size bonus
+  leader_min_z: 1.0
+
+tags:
+  turn_z: 1.0                  # "strong week in a weak quarter" and the reverse
+  near_high: 0.02
+  far_below_high: 0.30
+  volume_times: 2.0
+  calm_percentile: 0.05
+  wild_percentile: 0.95
+  jump_z: 4.0                  # one day beyond this many times the stock's usual gap ...
+  jump_own: 2.0                # ... with its own move at least this many usual daily moves
+  jump_days: 5
+
+checks:
+  session_share: 0.5           # a date is a session when this share of the listed stocks has it
+  sessions_window: 505         # SPY or a sector fund missing one of these: keep the last good radar
+  gap_warn: 0.12               # log only: a fall this large at the open without a split record ...
+  gap_warn_volume: 5.0         # ... on less than this many times the usual value traded ...
+  gap_warn_sessions: 252       # ... in the last year, may be an unrecorded distribution
+  min_sessions: 64             # fewer closes: left out
+  coverage_min: 0.95           # share of companies that must pass, else keep the last good radar
+  jump_move: 0.25              # a one-day move beyond this needs an explanation ...
+  jump_sigmas: 6.0             # ... (and beyond this many usual daily moves of the stock),
+  jump_no_volume: 1.5          # ... such as at least this many times the usual value traded
+  split_move: 0.30             # near a common split ratio without that much trading = data error
+  split_tolerance: 0.015
+  split_volume: 2.5
+  reversal_move: 0.20          # a move undone the next day on little volume = bad print
+  reversal_left: 0.20
+  reversal_volume: 3.0
+  action_move: 0.15            # odd split ratio (spin-off) and a move this large the same day
+  sector_corr_gap: 0.20        # log only: another sector explains the stock much better
+  sector_corr_min: 0.50
+
+# Distributions Yahoo does not record (spin-offs, warrants). The return of the ex-date is restated
+# as (close + value) / previous close - 1, which scales all earlier adjusted prices
+# (quantdesk/store.py apply_price_corrections). value = what one share held received, per share, at
+# the first traded price of the thing distributed. Not applied if the provider adds it later.
+adjustments:
+  - ticker: APTV
+    date: "2026-04-01"         # ex-date
+    value: 9.2833              # 1 Versigent (VGNT) per 3 Aptiv, VGNT closed at 27.85 that day
+    source: "Aptiv release 5 Mar 2026 and IRS Form 8937 (ratio, 1 Apr); Yahoo VGNT unadjusted
+      close of 1 Apr 2026. Stored as -10.6% that day, with the distribution +2.8%"
+  - ticker: SKYD
+    date: "2026-10-14"         # ex-date
+    value: 2.20                # 1 warrant (SKYD.WS) per public Class B share
+    source: "SKYD.WS official close 2.20 on 13 Oct 2026, the figure the NYSE used for its
+      reference price (press reports; Skydance FAQ for the terms). Stored as -23.8% that day,
+      with the warrant -0.1%"
+
+synthetic:
+  asof: "2026-12-18"
+  per_sector: 6
+  seed: 11
+  sessions: 600

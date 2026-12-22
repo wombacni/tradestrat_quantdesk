@@ -104,6 +104,21 @@ jobs:
           mkdir -p history/market_cache
           python -m quantdesk.feeds.run --mode "${{ steps.mode.outputs.mode }}"
 
+      # sector radar (quantdesk/radar.py, docs/MARKET.md section 5): built once a day in the close
+      # run, into the market cache, so the snapshot below carries it. Other runs only build it when
+      # there is none yet (first deployment). Yahoo and iShares only: no keys, no credits. A failed
+      # build keeps the last good radar and never stops the site.
+      - name: Build sector radar
+        if: steps.fetch.outputs.noop != 'true'
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: |
+          FLAG="--if-missing"
+          if [[ "$MODE" == "close" ]]; then FLAG=""; fi
+          python -m quantdesk.radar build --cache history/market_cache/radar $FLAG
+
       - name: Save market cache
         if: always() && steps.mode.outputs.mode != 'cache-only' && steps.fetch.outputs.noop != 'true'
         working-directory: history/market_cache

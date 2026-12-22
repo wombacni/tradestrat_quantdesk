@@ -515,7 +515,7 @@ export function barChart(container, opts) {
 /**
  * xyChart(container, { points: [{id, label, x, y, tip, color, hollow, dim, r, onOpen}],
  *   lines: [{pts: [[x, y]], color, width, dash}], vlines: [{x, label, dash, color}], diag, xFormat, yFormat,
- *   xLabel, yLabel, height, labels })
+ *   xLabel, yLabel, height, labels, quads: [topLeft, topRight, bottomLeft, bottomRight], hit (radius of a point's target) })
  * Scatter with labelled points (labels avoid each other), reference lines and an optional y = x diagonal.
  * Mouse: hover shows the tooltip, click opens. Touch: tap shows it, a second tap opens.
  */
@@ -545,7 +545,7 @@ export function xyChart(container, opts) {
     let xlo = Math.min(...xs), xhi = Math.max(...xs), ylo = Math.min(...ys), yhi = Math.max(...ys);
     if (opts.zero !== false) { xlo = Math.min(xlo, 0); xhi = Math.max(xhi, 0); ylo = Math.min(ylo, 0); yhi = Math.max(yhi, 0); }
     if (opts.diag) { xlo = ylo = Math.min(xlo, ylo); xhi = yhi = Math.max(xhi, yhi); }
-    const px = (xhi - xlo) * 0.08 || 0.5, py = (yhi - ylo) * 0.1 || 0.5;
+    const px = (xhi - xlo) * 0.08 || 0.5, py = (yhi - ylo) * (opts.quads ? 0.18 : 0.1) || 0.5; // room for the corner words
     xlo -= px; xhi += px; ylo -= py; yhi += py;
     const x = (v) => M.l + ((v - xlo) / (xhi - xlo)) * (W - M.l - M.r);
     const y = (v) => M.t + (1 - (v - ylo) / (yhi - ylo)) * (H - M.t - M.b);
@@ -582,6 +582,16 @@ export function xyChart(container, opts) {
     for (const p of order) if (opts.truncate && p.label && !p.hollow && p.label.length > maxL) p.label = `${p.label.slice(0, maxL - 1)}…`;
     const placed = order.map((p) => ({ x0: x(p.x) - 7, x1: x(p.x) + 7, y0: y(p.y) - 7, y1: y(p.y) + 7 }));
     const fs = W < 480 ? 10.5 : 11.5;
+    // quadrants named in words, in the corners (labels of points keep clear of them)
+    (opts.quads || []).forEach((name, i) => {
+      const right = i % 2, low = i > 1;
+      // two lines on a narrow chart, split at the comma, so left and right never meet
+      const lines = W < 520 ? name.split(/(?<=,) /) : [name];
+      const tx = right ? W - M.r - 4 : M.l + 4, top = low ? H - M.b - 6 - (lines.length - 1) * 13 : M.t + 11;
+      const w = Math.max(...lines.map((l) => l.length)) * 6.7;
+      lines.forEach((l, k) => { el("text", { x: tx, y: top + k * 13, "text-anchor": right ? "end" : "start", class: "band-label" }, svg).textContent = l; });
+      placed.push({ x0: right ? tx - w : tx, x1: right ? tx : tx + w, y0: top - 10, y1: top + (lines.length - 1) * 13 + 3 });
+    });
     const g = el("g", {}, svg), lg = el("g", {}, svg), hg = el("g", {}, svg);
     const visible = (b) => b.x0 >= M.l - 2 && b.x1 <= W - M.r + 2 && b.y0 >= M.t - 4 && b.y1 <= H - M.b + 2;
     const blocked = (b) => !visible(b) || placed.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
@@ -608,7 +618,7 @@ export function xyChart(container, opts) {
         }
       }
       if (!p.tip && !p.onOpen) continue;
-      const hc = el("circle", { cx, cy, r: 17, fill: "transparent", style: "cursor:pointer" }, hg);
+      const hc = el("circle", { cx, cy, r: opts.hit || 17, fill: "transparent", style: "cursor:pointer" }, hg);
       hc.addEventListener("pointerdown", (e) => { lastType = e.pointerType || "mouse"; });
       hc.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && !sel) show(p); });
       hc.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !sel) hideTip(); });
