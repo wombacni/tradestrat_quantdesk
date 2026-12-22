@@ -363,7 +363,7 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
     el.setAttribute("aria-label", `${sec.name} against the S&P 500 over ${s.words}: from 100 to ${last.toFixed(1)}.`);
     $("#rd-linemeta", view).textContent = s.words;
     lineChart(el, {
-      dates: s.dates, height: 300, legend: false, endLabels: true, yFormat: levels(vals),
+      dates: s.dates, height: el.clientWidth < 520 ? 382 : 340, legend: false, endLabels: true, yFormat: levels(vals), // as tall as the scatter beside it
       bands: [{ y: 100 }], spans: s.span ? [s.span] : [],
       series: [{ name: esc(sec.short || sec.name), values: vals, color: cssVar("--ink") }],
     });
@@ -451,7 +451,7 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
       <div role="rowgroup">${rows.map((r) => {
         const b = baseOf(r), z = zOf(r);
         return `<div role="row" class="rd-tr" data-t="${esc(r.t)}">
-          <span role="cell" class="c-nm"><a href="${stockHref(r.t)}">${esc(r.n)}</a><span class="rd-sub"><span class="tk">${esc(r.t)}</span>${(r.tags || []).slice(0, 2).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</span></span>
+          <span role="cell" class="c-nm"><a href="${stockHref(r.t)}">${esc(r.n)}</a><span class="rd-sub"><span class="tk">${esc(r.t)}</span>${(r.tags || []).filter((t) => t !== r.why).slice(0, 2).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</span></span>
           <span role="cell" class="c-line">${miniLine(relLine(r))}</span>
           ${HZL.map((l, i) => { const v = less(r.ret[i], b[i]); return `<span role="cell" class="n c-h c-${HZ[i]}${i === h ? " cur" : ""} ${far(z[i]) ? "hot" : dir(v)}" data-l="${l}">${pts(v)}${far(z[i]) ? '<span class="sr"> unusual</span>' : ""}</span>`; }).join("")}
           <span role="cell" class="n c-rv${r.rv >= FAR ? " hot" : ""}">${r.rv == null ? "–" : `${r.rv.toFixed(1)}×`}</span>

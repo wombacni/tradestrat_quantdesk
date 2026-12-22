@@ -545,7 +545,7 @@ export function xyChart(container, opts) {
     let xlo = Math.min(...xs), xhi = Math.max(...xs), ylo = Math.min(...ys), yhi = Math.max(...ys);
     if (opts.zero !== false) { xlo = Math.min(xlo, 0); xhi = Math.max(xhi, 0); ylo = Math.min(ylo, 0); yhi = Math.max(yhi, 0); }
     if (opts.diag) { xlo = ylo = Math.min(xlo, ylo); xhi = yhi = Math.max(xhi, yhi); }
-    const px = (xhi - xlo) * 0.08 || 0.5, py = (yhi - ylo) * 0.1 || 0.5;
+    const px = (xhi - xlo) * 0.08 || 0.5, py = (yhi - ylo) * (opts.quads ? 0.18 : 0.1) || 0.5; // room for the corner words
     xlo -= px; xhi += px; ylo -= py; yhi += py;
     const x = (v) => M.l + ((v - xlo) / (xhi - xlo)) * (W - M.l - M.r);
     const y = (v) => M.t + (1 - (v - ylo) / (yhi - ylo)) * (H - M.t - M.b);
