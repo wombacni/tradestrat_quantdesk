@@ -515,7 +515,7 @@ export function barChart(container, opts) {
 /**
  * xyChart(container, { points: [{id, label, x, y, tip, color, hollow, dim, r, onOpen}],
  *   lines: [{pts: [[x, y]], color, width, dash}], vlines: [{x, label, dash, color}], diag, xFormat, yFormat,
- *   xLabel, yLabel, height, labels })
+ *   xLabel, yLabel, height, labels, quads: [topLeft, topRight, bottomLeft, bottomRight] })
  * Scatter with labelled points (labels avoid each other), reference lines and an optional y = x diagonal.
  * Mouse: hover shows the tooltip, click opens. Touch: tap shows it, a second tap opens.
  */
@@ -582,6 +582,13 @@ export function xyChart(container, opts) {
     for (const p of order) if (opts.truncate && p.label && !p.hollow && p.label.length > maxL) p.label = `${p.label.slice(0, maxL - 1)}…`;
     const placed = order.map((p) => ({ x0: x(p.x) - 7, x1: x(p.x) + 7, y0: y(p.y) - 7, y1: y(p.y) + 7 }));
     const fs = W < 480 ? 10.5 : 11.5;
+    // quadrants named in words, in the corners (labels of points keep clear of them)
+    (opts.quads || []).forEach((name, i) => {
+      const right = i % 2, low = i > 1;
+      const tx = right ? W - M.r - 4 : M.l + 4, ty = low ? H - M.b - 6 : M.t + 11, w = name.length * 6.1;
+      el("text", { x: tx, y: ty, "text-anchor": right ? "end" : "start", class: "band-label" }, svg).textContent = name;
+      placed.push({ x0: right ? tx - w : tx, x1: right ? tx : tx + w, y0: ty - 10, y1: ty + 3 });
+    });
     const g = el("g", {}, svg), lg = el("g", {}, svg), hg = el("g", {}, svg);
     const visible = (b) => b.x0 >= M.l - 2 && b.x1 <= W - M.r + 2 && b.y0 >= M.t - 4 && b.y1 <= H - M.b + 2;
     const blocked = (b) => !visible(b) || placed.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);

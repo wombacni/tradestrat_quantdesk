@@ -4,7 +4,8 @@
 // Volatility is shown the way a trader uses it: "how big is a normal day / month, and is today unusual?"
 import { lineChart, rotationChart, miniChart, cssVar, fmtDate } from "./charts.js";
 import { mountTicker, unmountTicker } from "./ticker.js";
-import { $, $$, getJSON, pct, sgnPct, num, sgn, cls, esc, price, stat, head, bindInfo, seg, bindSeg, chips, level, zbar, toHome, homeZone, pageHead, longDate, gauge } from "./util.js";
+import { overviewSlot, overviewPanel, radarView } from "./radar.js";
+import { $, $$, getJSON, pct, sgnPct, num, sgn, cls, esc, price, stat, head, bindInfo, seg, bindSeg, chips, level, zbar, toHome, homeZone, homeTime, tzParts, zonedToUtc, HOME_TZ, pageHead, longDate, gauge } from "./util.js";
 
 const state = { days: 252, group: "All", window: "1d", asset: null, per: "1d", tab: "unusual" };
 const TABS = [["overview", "Overview"], ["rotation", "Rotation"], ["vol", "Volatility"]];
@@ -70,7 +71,30 @@ function dqLine(m) {
   return `<p class="dq">Data: ${esc(parts.join(" · ") || "Yahoo")}${esc(when)}${esc(chk)}</p>`;
 }
 
-export async function marketView(view, sub = "overview", arg = null) {
+/** The date and time of the newest value on the page, in Berlin time: { iso, text }. */
+function dataMoment(m) {
+  const stamp = m.data_quality?.asof_newest;
+  let ms = stamp && stamp.length > 10 ? Date.parse(stamp) : NaN;
+  if (!Number.isFinite(ms)) ms = barInstant(m.intraday);
+  if (!Number.isFinite(ms)) return { iso: m.asof, text: longDate(m.asof) };
+  return { iso: new Date(ms).toISOString(), text: `${longDate(homeDate(ms))} · ${homeTime(ms)} ${homeZone(ms)}` };
+}
+/** Instant of the last intraday bar (session date and New York time, converted together). */
+function barInstant(intra) {
+  if (!intra?.session || !intra.last_bar) return NaN;
+  const [y, mo, d] = intra.session.split("-").map(Number), [h, mi] = intra.last_bar.slice(-5).split(":").map(Number);
+  return zonedToUtc(y, mo, d, h, mi, "America/New_York");
+}
+const homeDate = (ms) => { const p = tzParts(ms, HOME_TZ); return `${p.y}-${String(p.mo).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`; };
+
+export async function marketView(view, sub = "overview", arg = null, rest = [], opts = {}) {
+  if (sub === "sector" || sub === "stock") {
+    ctx = null; // no markets table here: the arrow keys are free
+    const data = await getJSON("data/market.json").catch(() => null);
+    if (data) { M = data; mountTicker(data); } else unmountTicker();
+    await radarView(view, sub, rest, opts);
+    return;
+  }
   let m;
   try { m = await getJSON("data/market.json"); }
   catch (e) { unmountTicker(); view.innerHTML = `<div class="empty">No market data in this build yet.</div>`; return; }
@@ -81,7 +105,8 @@ export async function marketView(view, sub = "overview", arg = null) {
     // bars arrive in New York time; show them in Berlin time
     intra.home = { last: toHome(intra.session, intra.last_bar.slice(-5)), times: intra.times.map((x) => toHome(intra.session, x)), zone: homeZone(Date.parse(intra.session)) };
   }
-  const meta = `<span class="meta-row"><time datetime="${m.asof}">${longDate(m.asof)}${intra ? ` · ${intra.home.last} ${intra.home.zone}` : ""}</time>${m.synthetic ? ' <span class="synth">Synthetic data</span>' : ""}</span>`;
+  const moment = dataMoment(m);
+  const meta = `<span class="meta-row"><time datetime="${esc(moment.iso)}">${moment.text}</time>${m.synthetic ? ' <span class="synth">Synthetic data</span>' : ""}</span>`;
   const tabs = seg("mk-tabs", TABS, sub, false, "page");
   const by = Object.fromEntries(m.assets.map((a) => [a.ticker, a]));
   let h1;
@@ -158,6 +183,7 @@ function overview(root, m) {
 
   root.innerHTML = `
     ${todayStrip(m, by)}
+    ${overviewSlot()}
     <div class="grid">
       <div class="stack">
         <section class="pane p-mkts" aria-label="Markets">
@@ -306,13 +332,14 @@ function overview(root, m) {
   // the biggest move is selected first, like the mock-up
   select(0);
   if (pendingFind) { const q = pendingFind; pendingFind = null; ctx.find(q); }
+  overviewPanel(root); // sectors and outliers: filled in after the page is drawn
 }
 
 /** "Today" strip: the main indices, VIX, the 10-year yield and how many sectors are up. Figures come straight from market.json. */
 function todayStrip(m, by) {
   const tile = (key, label, val, chg, txt, sub) => {
     const inner = key === "" ? `<span class="th2"><span class="tl">${label}</span><span class="n tv">${val}</span></span>${sub}` : `<span class="tl">${label}</span><span class="n tv">${val}</span>${txt ? `<span class="n ${cls(chg)}">${txt}</span>` : ""}${sub || ""}`;
-    return key ? `<button class="tt" data-pick="${esc(key)}">${inner}</button>` : `<div class="tt">${inner}</div>`;
+    return key ? `<button class="tt" data-pick="${esc(key)}">${inner}</button>` : `<div class="tt" data-rd="sectors">${inner}</div>`;
   };
   const px = (t, label) => { const a = by[t]; return a && a.ret_1d != null ? tile(t, label, fmtLevel(a.last), a.ret_1d, sgnPct(a.ret_1d, 2)) : ""; };
   const r = m.regime || {};
@@ -364,6 +391,7 @@ export const hasOverview = () => !!ctx;
 function rotation(root, m) {
   const qc = QCOLOR();
   const intra = m.intraday;
+  const barMs = barInstant(intra), oldBar = Number.isFinite(barMs) && homeDate(barMs) !== homeDate(Date.now());
   const sectors = [...m.sectors].sort((a, b) => b.score - a.score);
   const leg = (list) => (list.length > 3 ? (list.includes("XLV") ? "Defensives" : "Cyclicals") : list.map(fullName).join(" + "));
   root.innerHTML = `
@@ -380,7 +408,7 @@ function rotation(root, m) {
           <div class="r x ${(s.tod_rvol ?? s.rvol) >= 1.5 ? "hot" : ""}">${num(s.tod_rvol ?? s.rvol, 1)}×</div></a>`).join("")}</div>
       </section>
     </div>
-    <section class="card mt">${head("Today vs S&P 500", { meta: intra ? `${intra.home.last} ${intra.home.zone}` : "", info: "Each sector's return since yesterday's close minus the S&P 500's, for today's three leaders and three laggards. Refreshed hourly during US trading hours." })}<div id="rt-intra"></div></section>
+    <section class="card mt">${head(oldBar ? "Last session vs S&P 500" : "Today vs S&P 500", { meta: intra ? `${oldBar ? `${longDate(homeDate(barMs))} · ` : ""}${intra.home.last} ${intra.home.zone}` : "", info: "Each sector's return since yesterday's close minus the S&P 500's, for today's three leaders and three laggards. Refreshed hourly during US trading hours." })}<div id="rt-intra"></div></section>
     <section class="card mt">${head("Risk appetite", { meta: "5 days", info: "Long/short spreads. The bar shows how unusual the 5-day move is compared with the past year (centre = typical, ends = 3σ). Beyond 2σ is rare." })}
       <div class="rows">${m.spreads.map((s) => `<div class="row" style="grid-template-columns:minmax(0,1fr) 66px 64px">
         <div style="min-width:0"><div class="nm-main">${esc(s.name)}</div><div class="sub">${esc(leg(s.long))} vs ${esc(leg(s.short))}</div></div>

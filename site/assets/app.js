@@ -3,6 +3,7 @@ import { lineChart, cssVar, fmtDate } from "./charts.js";
 import { $, $$, getJSON, pct, sgnPct, num, fix1, cls, esc, stat, head, bindInfo, seg, bindSeg, heatStyle, barList, haptic, chips, pageHead } from "./util.js";
 import { unmountTicker } from "./ticker.js";
 import { marketView, marketFind, marketKeys } from "./market.js";
+import { radarFind } from "./radar.js";
 import { startGlobe } from "./globe.js";
 import { labDesk } from "./lab.js";
 import { tearsheet } from "./tearsheet.js";
@@ -511,8 +512,9 @@ async function route() {
   // keep the page height while the next view renders, so the screen does not collapse and jump
   view.style.minHeight = `${view.offsetHeight}px`;
   if (tab !== "market") unmountTicker(); // the ticker belongs to the Market pages only
+  document.title = "QuantDesk";
   try {
-    if (tab === "market") await marketView(view, parts[0] === "m" ? parts[1] : "overview", parts[2]);
+    if (tab === "market") await marketView(view, parts[0] === "m" ? parts[1] : "overview", parts[2], parts.slice(2), { nav: !route.keepScroll });
     else if (parts[0] === "paper") await paperDetail(view, parts[1]);
     else if (parts[0] === "s") await strategyRoute(view, parts[1], parts.slice(2));
     else if (tab === "history") await historyView(view);
@@ -529,12 +531,14 @@ async function route() {
 async function findAnywhere(q) {
   const s = q.trim().toLowerCase();
   if (!s) return;
+  if (await radarFind(q, "ticker")) return; // an exact stock ticker wins
   if (await marketFind(q, { commit: true, onOverview: true })) return;
   const lab = await getJSON("data/lab.json").catch(() => ({ strategies: [] }));
   const hit = (manifest?.strategies || []).find((x) => x.name.toLowerCase().includes(s) || x.id.includes(s));
   if (hit) { location.hash = `#/s/${hit.id}`; return; }
   const ev = (lab.strategies || []).find((x) => x.name.toLowerCase().includes(s) || x.id.includes(s));
-  if (ev) location.hash = `#/s/${ev.id}`;
+  if (ev) { location.hash = `#/s/${ev.id}`; return; }
+  await radarFind(q, "name");
 }
 
 async function init() {
