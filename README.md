@@ -205,31 +205,12 @@ What was worked on, by area. The whole project is ten days old; all dates are fr
 changelog.
 
 ```mermaid
-gantt
-    title Work by area, December 2026
-    dateFormat YYYY-MM-DD
-    axisFormat %d %b
-    section Site and data
-    Engine and static site and market page          :done, s1, 2026-12-13, 1d
-    Local research store                             :done, s2, 2026-12-13, 1d
-    Data layer with cross-checked feeds              :done, s3, 2026-12-21, 1d
-    Sector radar and clearer prices                  :done, s4, 2026-12-22, 1d
-    section Strategy research
-    First large run with pairs and setups and reversal  :done, r1, 2026-12-13, 1d
-    Momentum and swing and strategy books            :done, r2, 2026-12-14, 1d
-    Sector-relative and VIX research                 :done, r3, 2026-12-21, 1d
-    Thirteen pre-registered ideas                    :done, r4, 2026-12-22, 1d
-    Four follow-up tests                             :done, r5, 2026-12-22, 1d
-    Three research lines at the evidence stage       :done, r6, 2026-12-22, 1d
-    section Method
-    Validation toolkit and results contract          :done, m1, 2026-12-13, 2d
-    Realism rule for tradable timing                 :done, m2, 2026-12-21, 1d
-    Audit and 49 corrected records and protocol      :done, m3, 2026-12-22, 1d
-    Department review and direction                  :done, m4, 2026-12-22, 1d
-    Knowledge base and documentation audit           :done, m5, 2026-12-22, 1d
-    section Paper account
-    Generation 1 with two books                      :done, p1, 2026-12-14, 4d
-    Generation 2 with six books                      :active, p2, 2026-12-22, 1d
+timeline
+    title December 2026, by day
+    13 Dec : Engine, static site and market page : Local research store : First large run with pairs, setups and reversal : Validation toolkit and results contract
+    14 Dec : Momentum, swing and strategy books : Paper account generation 1 with two books
+    21 Dec : Realism rule for tradable timing : Sector-relative and VIX research : Data layer with cross-checked feeds
+    22 Dec : Audit, 49 corrected records and the protocol : Thirteen pre-registered ideas : Four follow-up tests : Department review and direction : Three research lines at the evidence stage : Paper account generation 2 with six books : Sector radar : Knowledge base and documentation audit
 ```
 
 What comes next has no dates yet. Nothing in the last two columns runs before the owner has approved it.
