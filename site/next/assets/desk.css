@@ -31,18 +31,27 @@
 #board-desk .d-chip { height: 18px; padding: 0 8px; font-size: 11px; }
 .d-day { margin-left: 8px; }
 .d-day:empty { display: none; }
-.d-pending { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
-.d-pending p { font-size: 13px; color: var(--sec); }
-.d-pending .big { font-size: 20px; line-height: 24px; font-weight: 560; letter-spacing: -.02em; color: var(--text); }
-.d-pending ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
-@media (max-width: 1079px) {
-  /* half as high: the names become plain small words */
-  .d-pending { gap: 4px; }
-  .d-pending p { line-height: 16px; }
-  .d-pending ul { gap: 0 8px; }
-  .d-pending li.tag { height: 14px; padding: 0; border-radius: 0; background: none; font-size: 11px; }
+.d-pending { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.d-wait { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; flex: none; font-size: 12px; line-height: 18px; color: var(--sec); }
+.d-wait b { font-size: 16px; font-weight: 560; letter-spacing: -.02em; color: var(--text); }
+/* the chips share the height, so two books fill the tile as well as six */
+.d-pending ul { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 4px; list-style: none; }
+.d-pending li { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 0 10px; border-radius: 10px; background: var(--raised); font-size: 11px; line-height: 14px; color: var(--sec); }
+.d-pending li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.d-pending li small { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.d-bk { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 6px; min-width: 0; }
+.d-bk b { font-size: 12.5px; line-height: 16px; font-weight: 540; color: var(--text); white-space: nowrap; }
+@media (min-width: 1080px) {
+  .d-pending { gap: 12px; }
+  .d-wait b { font-size: 22px; line-height: 26px; }
+  .d-pending ul { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .d-pending li { padding: 0 14px; border-radius: var(--r-in); line-height: 16px; }
+  .d-bk b { font-size: 14px; line-height: 18px; }
+  .d-pending li small { font-size: 12px; }
+  .d-pending li:last-child:nth-child(odd) { grid-column: auto; }
+  .d-two ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .d-two li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-@media (min-width: 1080px) { .d-pending .big { font-size: 24px; line-height: 28px; } }
 
 /* test results */
 #board-desk .units { margin-bottom: 8px; }

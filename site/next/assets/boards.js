@@ -1,9 +1,8 @@
-// Markets, Research and Paper until their stages are built: the title and the way to the current pages.
+// Research and Paper until their stages are built: the title and the way to the current pages.
 import { registerBoard } from "./router.js";
 import { icon } from "./icons.js";
 
 const PAGES = [
-  ["markets", "Markets", [["Overview", "../#/"], ["Sectors & stocks", "../#/m/sectors"], ["Rotation", "../#/m/rotation"], ["Volatility", "../#/m/vol"]]],
   ["research", "Research", [["Strategies", "../#/strategies"], ["History", "../#/history"]]],
   ["paper", "Paper", [["Paper book", "../#/strategies"]]],
 ];

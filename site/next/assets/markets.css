@@ -1,0 +1,169 @@
+/* The Markets board, the market list, all assets, signals and backdrop. Tokens and tiles come from style.css,
+   the few d- pieces (skeleton, foot line, flag) from desk.css. */
+
+/* ---------------------------------------------------------------- board */
+#board-markets .lead h1 a { display: block; border-radius: 8px; }
+#board-markets .lead .usnote { margin-bottom: 8px; font-size: 12px; }
+@media (min-width: 1080px) {
+  #board-markets .lead { justify-content: space-between; }
+  #board-markets .lead .usnote { order: 2; margin: 0; flex: none; }
+}
+#board-markets .idx .px { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.mk-when { margin-right: 8px; }
+.mk-when.live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: var(--up); vertical-align: 1px; }
+.mk-foot { display: none; }
+@media (max-width: 559px) { .mk-date { display: none; } .mk-foot { display: block; } }
+@media (max-width: 359px) { #board-markets .tile[data-key="hours"] > header, #board-markets .tile[data-key="sectors"] > header { gap: 4px; } }
+
+/* the count, and one row for each title, from the top */
+.mk-sig { flex: 1; min-height: 0; display: flex; align-items: flex-start; gap: 18px; }
+.mk-big { font-size: 44px; line-height: 1; font-weight: 520; letter-spacing: -.06em; flex: none; }
+.mk-sig ul { flex: 1; min-width: 0; align-self: stretch; display: flex; flex-direction: column; list-style: none; font-size: 14px; }
+.mk-sig li { flex: 1; max-height: 34px; min-height: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mk-sig li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mk-sig li small { flex: none; font-size: 11px; color: var(--sec); }
+
+/* four readings that fill the tile: label at the top, figure in the middle, gauge at the foot */
+.mk-back { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px 18px; }
+.mk-back > div { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; min-height: 0; }
+.mk-back > div > span:last-child { min-height: 12px; flex: none; }
+.mk-back small { font-size: 11.5px; line-height: 15px; color: var(--sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mk-back b { font-size: 20px; line-height: 24px; font-weight: 520; }
+@media (min-width: 760px) { .mk-back { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* a reading on its past year: grey middle half, the dot */
+.mk-gauge { position: relative; display: block; height: 12px; width: 100%; }
+.mk-gauge::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 2px; border-radius: 1px; background: var(--line); }
+.mk-gauge u { position: absolute; left: 25%; width: 50%; top: 2px; height: 8px; border-radius: 4px; background: var(--line); }
+.mk-gauge i { position: absolute; top: 1px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--text); }
+.mk-gauge i.far { background: var(--note); }
+
+/* ---------------------------------------------------------------- shared by the views */
+.mk-h { display: flex; align-items: center; gap: 8px; min-height: 22px; }
+.mk-h h3 { font-size: 13.5px; font-weight: 540; }
+.mk-r { margin-left: auto; font-size: 12.5px; color: var(--sec); }
+
+/* ---------------------------------------------------------------- market list */
+.mk-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--note); color: var(--on-note); font-size: 11px; }
+.pill .mk-badge.mono { opacity: 1; font-size: 11px; }
+.mk-top { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.mk-ctl { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-height: 22px; }
+.mk-seg { flex: 1; min-width: 0; }
+.mk-seg:empty { min-height: 0; }
+@media (min-width: 760px) { .mk-seg .seg { max-width: 420px; } }
+@media (min-width: 1080px) {
+  .mk-top { flex-direction: row; align-items: center; }
+  .mk-top .pills { flex: 1 1 0; min-width: 0; margin: 0; padding: 0; }
+  .mk-ctl { flex: none; }
+  .mk-seg { flex: none; }
+  .mk-seg .seg { width: 340px; }
+}
+.mk-table { display: flex; flex-direction: column; gap: 4px; }
+.mk-row { grid-template-columns: minmax(0, 1fr) 70px 62px 56px 34px; column-gap: 8px; }
+.mk-row.mk-sec { grid-template-columns: minmax(0, 1fr) 68px 72px 62px; }
+.lrow.mk-row > .n { font-size: 13px; }
+.mk-th { display: grid; align-items: end; font-size: 11.5px; color: var(--sec); white-space: nowrap; }
+.mk-th .n { text-align: right; }
+.mk-c { text-align: center; }
+.mk-long { display: none; }
+.mk-nm { display: block; min-width: 0; }
+.mk-nm .nm { display: block; font-size: 14px; }
+.mk-nm small, .mk-last small { display: block; font-size: 11px; line-height: 15px; color: var(--sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mk-nm .dqm { margin: 0 4px 0 0; }
+.mk-last { display: block; font-size: 13px; text-align: right; white-space: nowrap; min-width: 0; }
+.mk-last small { font-family: var(--sans); letter-spacing: 0; }
+.mk-last small.up { color: var(--up); font-family: var(--mono); }
+.mk-last small.down { color: var(--down); font-family: var(--mono); }
+.mk-row small.live::before, .mk-row small .live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: var(--up); vertical-align: 1px; }
+.mk-ax { position: relative; height: 12px; }
+.mk-ax::before { content: ""; position: absolute; left: 0; right: 0; top: 5.5px; height: 1px; background: var(--line); }
+.mk-ax::after { content: ""; position: absolute; left: 37.5%; width: 25%; top: 2px; height: 8px; border-radius: 4px; background: var(--line); }
+.mk-ax i { position: absolute; z-index: 1; top: 1px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--text); }
+.mk-ax i.far { background: var(--note); }
+.mk-dv { position: relative; height: 10px; }
+.mk-dv::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--faint); }
+.mk-dv i { position: absolute; top: 1px; height: 8px; border-radius: 3px; background: var(--up); }
+.mk-dv i.neg { background: var(--down); }
+.mk-quiet { padding: 8px 0; font-size: 13px; color: var(--sec); }
+@media (max-width: 379px) {
+  .mk-row { grid-template-columns: minmax(0, 1fr) 66px 56px 40px; column-gap: 6px; }
+  .mk-row .mk-x { display: none; }
+  .mk-row.mk-sec { grid-template-columns: minmax(0, 1fr) 62px 52px 56px; }
+}
+@media (min-width: 760px) {
+  .mk-row { grid-template-columns: minmax(0, 1fr) 110px 100px 220px 56px; column-gap: 12px; }
+  .mk-row.mk-sec { grid-template-columns: minmax(0, 1fr) 100px 260px 80px; }
+  .mk-long { display: inline; }
+  .mk-short { display: none; }
+}
+
+/* ---------------------------------------------------------------- all assets */
+/* the group pills with the (i) at their right */
+.mk-line { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mk-line .pills { flex: 1 1 0; min-width: 0; margin: 0 0 0 calc(-1 * var(--pad)); padding: 0 0 0 var(--pad); }
+.mk-vlist { display: flex; flex-direction: column; gap: 2px; margin: 0 -10px; }
+.mk-vrow, .mk-vhead { display: grid; align-items: center; column-gap: 8px; padding: 8px 10px; grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "nm nm nm when last" "tk lvl . chg x" "foot foot foot foot foot"; }
+.mk-vrow { row-gap: 3px; border-radius: 12px; }
+.mk-vrow:active { background: var(--press); }
+@media (hover: hover) { .mk-vrow:hover { background: var(--press); } }
+.mk-vhead { display: none; }
+/* a fixed width beside the bar, so that all bars share one scale width */
+.v-foot { grid-area: foot; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.v-foot .mk-bar { flex: 1; }
+.v-foot .v-day { flex: none; width: 88px; }
+.v-nm { grid-area: nm; font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.v-tk { grid-area: tk; font: 500 11px var(--mono); color: var(--sec); white-space: nowrap; }
+.v-lvl { grid-area: lvl; font-size: 12px; color: var(--sec); }
+.v-lvl.high, .v-lvl.extreme { color: var(--note); }
+.v-last { grid-area: last; font-size: 13.5px; text-align: right; white-space: nowrap; }
+.v-when { grid-area: when; font-size: 11px; color: var(--sec); text-align: right; white-space: nowrap; }
+.v-when.live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: var(--up); vertical-align: 1px; }
+.v-chg { grid-area: chg; font-size: 13px; text-align: right; white-space: nowrap; }
+.v-x { grid-area: x; font-size: 13px; text-align: right; min-width: 34px; }
+.v-day { grid-area: day; font-size: 12px; color: var(--sec); text-align: right; white-space: nowrap; }
+.mk-bar, .mk-bar-h { grid-area: bar; }
+.mk-bar { position: relative; display: block; height: 14px; min-width: 0; }
+.mk-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; border-radius: 1px; background: var(--line); }
+.mk-bar u { position: absolute; top: 3px; height: 8px; border-radius: 4px; background: var(--line); }
+.mk-bar s { position: absolute; top: 1px; width: 2px; height: 12px; margin-left: -1px; border-radius: 1px; background: var(--sec); }
+.mk-bar i { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--text); }
+.mk-bar i.above { background: var(--note); }
+.mk-bar i.below { background: var(--sec); }
+@media (min-width: 1080px) {
+  .mk-vrow, .mk-vhead { grid-template-columns: minmax(0, 1.5fr) 76px 64px 92px 90px 72px 60px minmax(120px, 1.2fr) 92px; column-gap: 12px; grid-template-areas: "nm tk lvl last when chg x bar day"; }
+  .mk-vrow { min-height: 44px; row-gap: 0; }
+  .v-foot { display: contents; }
+  .v-foot .v-day { width: auto; }
+  .mk-vhead { display: grid; margin: 0 -10px; font-size: 11.5px; color: var(--sec); white-space: nowrap; }
+  .mk-vhead > span { font: 500 11.5px var(--sans); color: var(--sec); }
+  .mk-vhead .v-last, .mk-vhead .v-when, .mk-vhead .v-chg, .mk-vhead .v-x, .mk-vhead .v-day { text-align: right; }
+  .mk-vhead .v-when.live::before { display: none; }
+}
+
+/* ---------------------------------------------------------------- signals and backdrop */
+.mk-notes, .mk-facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.mk-note, .mk-fact { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+a.mk-note:active, a.mk-fact:active { background: var(--press); }
+@media (hover: hover) { a.mk-note:hover, a.mk-fact:hover { background: var(--press); } }
+.mk-note > b { font-size: 17px; line-height: 22px; font-weight: 540; letter-spacing: -.01em; }
+.mk-note-d { font-size: 14px; line-height: 1.45; color: var(--sec); }
+.mk-note-f { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+.mk-note .tag { background: var(--press); }
+.mk-note-to { margin-left: auto; font-size: 13px; color: var(--sec); white-space: nowrap; }
+.mk-fact { justify-content: space-between; }
+.mk-fact-k { font-size: 15px; font-weight: 500; min-width: 0; }
+.mk-fact-k small { display: block; font-size: 13px; font-weight: 400; color: var(--sec); }
+.mk-fact > b { font-size: 30px; line-height: 34px; font-weight: 520; letter-spacing: -.045em; }
+.mk-fact-g { display: block; min-width: 0; }
+.mk-ends { display: flex; justify-content: space-between; margin-top: 2px; font-size: 11px; color: var(--sec); }
+/* on a well the track needs more contrast than on a tile */
+.mk-fact .mk-gauge::before { background: var(--faint); opacity: .5; }
+.mk-fact .mk-gauge u { background: color-mix(in srgb, var(--text) 16%, transparent); }
+@media (min-width: 1080px) {
+  .mk-notes, .mk-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .mk-note, .mk-fact { padding: 20px 22px; }
+  .mk-note { min-height: 170px; }
+  .mk-facts { flex: 1; grid-auto-rows: minmax(190px, 1fr); max-height: 540px; }
+  .mk-fact > b { font-size: 34px; line-height: 38px; }
+}

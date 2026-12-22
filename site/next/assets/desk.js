@@ -100,7 +100,7 @@ function rotationBox(m) {
   if (!m.rotation?.length) return "";
   const short = (t) => m.short_names?.[t] || t;
   return tile({
-    key: "rotation", title: "Rotation", size: "medium", phone: [1, 3], at: [7, 3], href: "../#/m/rotation", external: true,
+    key: "rotation", title: "Rotation", size: "medium", phone: [1, 3], at: [7, 3], href: "#/markets/rotation",
     body: viz((w, h) => rotationTile(w, h, m.rotation, short)),
   });
 }
@@ -136,6 +136,18 @@ function paperTile() {
   });
 }
 
+const waitingFor = (b) => (b.approval && b.approval !== "active" ? ", awaiting approval" : "");
+
+/** Before the first close: said once, then one chip per book with its benchmark and what the data knows of it. */
+function pendingHtml(d) {
+  const chips = d.books.map((b) => {
+    const note = waitingFor(b) ? "awaiting approval" : b.start && b.start !== d.start ? startWord(b.start) : "";
+    return `<li><span class="d-bk"><b>${esc(bookName(b))}</b>${b.benchmark ? `<small>vs ${esc(b.benchmark)}</small>` : ""}</span>${note ? `<small>${esc(note)}</small>` : ""}</li>`;
+  }).join("");
+  // a few books stand in one column on the laptop, more of them in two
+  return `<div class="d-pending${d.books.length > 3 ? " d-two" : ""}"><p class="d-wait"><b>First close pending</b>${d.start ? `<span>${esc(startWord(d.start))}</span>` : ""}</p><ul>${chips}</ul></div>`;
+}
+
 /** A book's model return since the start, with its benchmark on the same days. */
 function bookLine(b) {
   const bench = new Map((b.benchmark_nav || []).map((x) => [x.date, x.nav / 100 - 1]));
@@ -153,12 +165,11 @@ async function fillPaper(el) {
   const approval = open ? `${open} awaiting approval` : "";
   const link = el.querySelector("a.tt");
   if (d.books.every((b) => !hasRows(b))) {
-    // with nothing to draw yet the tile is half as high on the phone and tablet (the laptop grid keeps its place)
-    el.style.setProperty("--ph", "2");
-    const since = [d.start ? esc(startWord(d.start)) : "", approval].filter(Boolean).join(" · ");
-    box.innerHTML = `<div class="d-pending"><p class="big">First close pending</p>${since ? `<p>${since}</p>` : ""}` +
-      `<ul>${d.books.map((b) => `<li class="tag">${esc(bookName(b))}</li>`).join("")}</ul></div>`;
-    link.setAttribute("aria-label", "Paper book, paper money, first close pending, opens the current site");
+    // nothing to draw yet: the books themselves fill the tile. Two to a row on the phone, where the tile
+    // is as high as they need (the laptop grid keeps its place)
+    el.style.setProperty("--ph", d.books.length > 2 ? "3" : "2");
+    box.innerHTML = pendingHtml(d);
+    link.setAttribute("aria-label", `Paper book, paper money, first close pending: ${d.books.map((x) => `${bookName(x)} against ${x.benchmark}${waitingFor(x)}`).join("; ")}.${approval ? ` ${approval}.` : ""} Opens the current site`);
     return;
   }
   const lines = d.books.filter(hasRows).map(bookLine);

@@ -1,0 +1,75 @@
+/* The Rotation full view (rotation-view.js) and the rotation map (charts.js). */
+
+/* six distinguishable lines from the neutral tokens: leaders and laggards in three strengths each */
+.rt {
+  --rt-up1: var(--up); --rt-up2: color-mix(in srgb, var(--up) 55%, var(--text)); --rt-up3: color-mix(in srgb, var(--up) 62%, var(--surface));
+  --rt-down1: var(--down); --rt-down2: color-mix(in srgb, var(--down) 52%, var(--text)); --rt-down3: color-mix(in srgb, var(--down) 62%, var(--surface));
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; min-width: 0;
+}
+.rt-block { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rt-h { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 22px; }
+.rt-h h3 { font-size: 13.5px; font-weight: 540; line-height: 18px; }
+.rt-meta { margin-left: auto; font-size: 12.5px; color: var(--sec); }
+
+/* map; the svg lies on top of its box so that it cannot stretch it */
+.rt-map { position: relative; height: 340px; min-width: 0; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.rt-map > svg { position: absolute; inset: 0; }
+.rot-hit { outline: none; }
+.rot-hit:focus-visible { outline: none; stroke: var(--text); stroke-width: 1.5px; }
+.rt-pick { display: flex; flex-direction: column; gap: 8px; }
+.rt-pick-h { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 15px; }
+.rt-pick-h b { font-weight: 560; }
+.rt-pick-h .sec { font-size: 12px; }
+.rt-pick .pill { background: var(--press); }
+.rt-pick .rt-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rt-figs b { display: block; }
+.rt-q { flex: none; }
+
+/* flows */
+.rt-flow { grid-template-columns: minmax(0, 1fr) 68px 56px 48px; column-gap: 8px; }
+.rt-cols { display: grid; gap: 8px; font-size: 11px; color: var(--sec); }
+.rt-cols span:not(:first-child) { text-align: right; }
+.rt-nm { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.rt-nm > span { min-width: 0; }
+.rt-nm .nm, .rt-nm .sub { display: block; overflow: hidden; text-overflow: ellipsis; }
+.rt-flow small, .rt-risk small { display: block; font-size: 11px; color: var(--sec); }
+.rt-busy { font-weight: 650; }
+@media (max-width: 359px) {
+  .rt-flow { grid-template-columns: minmax(0, 1fr) 62px 50px 34px; column-gap: 6px; }
+  .rt-cols.rt-flow { gap: 6px; }
+  .rt-nm { gap: 6px; }
+  .rt-nm .nm { font-size: 13.5px; }
+  .rt-nm .sub { font-size: 11px; }
+  .rt-flow .n { font-size: 12px; }
+}
+
+/* today against the S&P 500 */
+.rt-day { position: relative; height: 240px; min-width: 0; overflow: hidden; }
+.rt-day > svg { position: absolute; inset: 0; }
+.rt-read { gap: 8px 14px; align-content: flex-start; }
+.rt-time { flex-basis: 100%; font-size: 12px; }
+.rt-key { position: relative; display: inline-flex; align-items: center; gap: 6px; min-width: 44px; height: 36px; white-space: nowrap; font-size: 13px; }
+.rt-key::after { content: ""; position: absolute; inset: -4px -6px; } /* 44 px to touch */
+.rt-key[aria-pressed="false"] { opacity: .4; }
+
+/* risk appetite */
+.rt-risk { grid-template-columns: minmax(0, 1fr) 66px 72px; column-gap: 10px; }
+.rt-risk-nm { display: block; font-size: 15px; font-weight: 500; }
+.rt-legs { display: block; font-size: 12px; line-height: 16px; color: var(--sec); }
+.rt-gauge { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+.rt-word { font-size: 12px; color: var(--sec); text-align: center; }
+.rt-word.note { color: var(--note); font-weight: 560; }
+.rt-z { position: relative; display: block; height: 6px; border-radius: 3px; background: var(--raised); }
+.rt-z i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.rt-z::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--faint); }
+
+.rt-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--sec); }
+
+/* the laptop: map beside flows, the day beside risk appetite */
+@media (min-width: 1080px) {
+  .rt { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; }
+  /* headline, map and the box of the chosen sector fit the panel (at most 800 px high) */
+  .rt-map { height: clamp(300px, calc(min(100dvh - 64px, 800px) - 410px), 390px); }
+  .rt-say.say { max-width: none; }
+  .rt-day { height: 280px; }
+}

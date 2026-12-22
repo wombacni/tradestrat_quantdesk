@@ -1,7 +1,6 @@
 // Addresses, boards and full views. history.state = { b: board, s: [hashes of the opened views], o: old address },
 // so a market opened from the Desk returns to the Desk, also after a reload.
 import { closeInfo, calm } from "./util.js";
-import { loadMarket } from "./market-data.js";
 import { mountViz } from "./viz.js";
 import { failed } from "./tiles.js";
 import { bindPanel, showPanel, hidePanel, panelContent, panelScroll, setHead, setNav, closeMenu, notice } from "./shell.js";
@@ -36,24 +35,21 @@ function findView(hash) {
   return null;
 }
 
-/** What an address means: a view, a board (with `old` for a page only the current site has so far), or nothing. */
+/** What an address means: a view, the new form of an old address, a board (with `old` for a page only the current site has so far), or nothing. */
 function parse(hash) {
   const parts = partsOf(hash), [a, b, c] = parts;
   if (!a) return { board: "desk" };
-  if (a === "m" && b === "vol") return { redirect: c ? `#/markets/${enc(c)}` : "bench" };
+  if (a === "m") {
+    const rest = parts.slice(2).map(enc);
+    const to = b === "vol" ? enc(c || "volatility") : b === "sectors" || b === "rotation" ? b
+      : (b === "sector" || b === "stock") && c ? [b, ...rest].join("/") : "";
+    return to ? { redirect: `#/markets/${to}` } : { board: "markets" };
+  }
   if (BOARDS.includes(a) && parts.length === 1) return { board: a };
   if (findView(hash)) return { view: hash, board: BOARDS.includes(a) ? a : "desk" };
-  if (a === "m") return { board: "markets", old: hash };
   if (a === "strategies" || a === "s" || a === "history") return { board: "research", old: hash };
   if (a === "paper") return { board: "paper", old: hash };
   return null;
-}
-
-/** The new form of an old address (only volatility has one so far). */
-async function redirected(r) {
-  if (r.redirect !== "bench") return r.redirect;
-  const m = await loadMarket().catch(() => null);
-  return `#/markets/${enc(m?.benchmark || "SPY")}`;
 }
 
 // ------------------------------------------------------------------ navigating
@@ -65,7 +61,7 @@ function write(st, replace) {
 function navigate(hash, originEl = null, { replace = false, instant = false } = {}) {
   let r = parse(hash);
   if (r?.redirect) {
-    redirected(r).then((to) => navigate(to, originEl, { replace, instant }));
+    navigate(r.redirect, originEl, { replace, instant });
     return;
   }
   if (!r) {
@@ -281,7 +277,7 @@ export async function startRouter() {
   let hash = location.hash, r = null;
   if (!(saved?.b && boards.has(saved.b) && Array.isArray(saved.s))) {
     r = parse(hash);
-    if (r?.redirect) r = parse((hash = await redirected(r)));
+    if (r?.redirect) r = parse((hash = r.redirect));
   }
   addEventListener("popstate", onPop);
   document.addEventListener("click", onClick);

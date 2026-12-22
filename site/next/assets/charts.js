@@ -170,7 +170,27 @@ export function rangesTile(w, h, hist, last, days) {
 let clipId = 0;
 const hit = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
 
-/** Sector rotation: four quadrant fields, a dot and weekly trail per sector, two names. */
+/** The weekly positions of a sector, oldest first, ending at where it is now. */
+function trailPoints(p) {
+  const tail = (p.tail || []).filter((t) => fin(t?.[0]) && fin(t?.[1]));
+  const end = tail[tail.length - 1];
+  if (!end || Math.abs(end[0] - p.x) > 0.01 || Math.abs(end[1] - p.y) > 0.01) tail.push([p.x, p.y]);
+  return tail;
+}
+
+/** The end of a path, at most `max` px long. */
+function stub(pts, max) {
+  const out = pts.slice(-1);
+  for (let i = pts.length - 2, left = max; i >= 0 && left > 0; i--) {
+    const [ax, ay] = pts[i], [bx, by] = out[0];
+    const len = Math.hypot(ax - bx, ay - by), k = len > left ? left / len : 1;
+    out.unshift([bx + (ax - bx) * k, by + (ay - by) * k]);
+    left -= len;
+  }
+  return out;
+}
+
+/** Sector rotation: four quadrant fields, a dot and a short trail per sector, two names. */
 export function rotationTile(w, h, points, shortName) {
   const list = (points || []).filter((p) => fin(p.x) && fin(p.y));
   const nameOf = (p) => String((typeof shortName === "function" ? shortName(p.ticker) : shortName?.[p.ticker]) || p.ticker || "");
@@ -195,16 +215,14 @@ export function rotationTile(w, h, points, shortName) {
   const Y = (v) => cy - ((v - 100) / ey) * Math.max(4, cy - my);
   const id = `rot-clip-${++clipId}-${Math.round(w)}x${Math.round(h)}`;
   const r = w >= 240 && h >= 200 ? 5 : 3.8;
+  const narrow = w < 200;
   const byX = [...list].sort((a, b) => b.x - a.x);
   const marked = byX.length > 1 ? [byX[0], byX[byX.length - 1]] : byX;
   let trails = "";
   for (const p of list) {
-    // the tail ends at the head: its last three weekly steps, more would tangle
-    const tail = (p.tail || []).filter((t) => fin(t?.[0]) && fin(t?.[1]));
-    const end = tail[tail.length - 1];
-    if (!end || Math.abs(end[0] - p.x) > 0.01 || Math.abs(end[1] - p.y) > 0.01) tail.push([p.x, p.y]);
-    const steps = tail.slice(-4).map(([a, b]) => [X(a), Y(b)]);
-    if (steps.length > 1) trails += path(steps, "var(--sec)", 1.1, `opacity="${marked.includes(p) ? ".7" : ".35"}"`);
+    // only a stub behind the dot: the last two weekly steps, cut short, reads as a direction and cannot tangle
+    const trail = stub(trailPoints(p).slice(-3).map(([a, b]) => [X(a), Y(b)]), narrow ? 12 : 22);
+    if (trail.length > 1) trails += path(trail, "var(--sec)", 1.3, `opacity="${marked.includes(p) ? ".75" : ".4"}"`);
   }
   out += `<clipPath id="${id}"><rect x="0" y="0" width="${w}" height="${h}" rx="${q}"/></clipPath><g clip-path="url(#${id})">${trails}</g>`;
   for (const p of list) out += circle(X(p.x), Y(p.y), r, "var(--text)", marked.includes(p) || !named ? "" : 'opacity=".6"');
@@ -212,25 +230,31 @@ export function rotationTile(w, h, points, shortName) {
   if (named) {
     const dots = list.map((p) => ({ x0: X(p.x) - r, x1: X(p.x) + r, y0: Y(p.y) - r, y1: Y(p.y) + r }));
     for (const p of marked) {
-      const label = nameOf(p), tw = label.length * CH, px = X(p.x), py = Y(p.y);
-      const place = (strict) => {
-        for (let ring = 0; ring < 6; ring++) {
+      const px = X(p.x), py = Y(p.y);
+      const place = (label, strict) => {
+        const tw = label.length * CH;
+        for (let ring = 0; ring < (narrow ? 10 : 6); ring++) {
           const d = r + 4 + ring * 8;
-          for (const [dx, dy, anchor] of [[0, -d, "middle"], [0, d + 8, "middle"], [d, 4, "start"], [-d, 4, "end"]]) {
+          const around = [[0, -d, "middle"], [0, d + 8, "middle"], [d, 4, "start"], [-d, 4, "end"]];
+          if (narrow) around.push([d * 0.7, -d * 0.7, "start"], [-d * 0.7, -d * 0.7, "end"], [d * 0.7, d * 0.7 + 8, "start"], [-d * 0.7, d * 0.7 + 8, "end"]);
+          for (const [dx, dy, anchor] of around) {
             let x0 = px + dx - (anchor === "start" ? 0 : anchor === "end" ? tw : tw / 2);
             x0 = clamp(x0, 3, w - 3 - tw);
             const b = { x0, x1: x0 + tw, y0: py + dy - 10, y1: py + dy + 3 };
             if (b.x0 < 0 || b.y0 < 1 || b.y1 > h - 1 || boxes.some((o) => hit(b, o))) continue;
             if (strict && dots.some((o) => hit(b, o))) continue;
-            return b;
+            return { ...b, label, far: ring > 1 };
           }
         }
         return null;
       };
-      const b = place(true) || place(false);
+      // a small plot never writes over a dot: the ticker takes less room than the name
+      const b = narrow ? place(nameOf(p), true) || place(String(p.ticker || ""), true)
+        : place(nameOf(p), true) || place(nameOf(p), false);
       if (!b) continue;
       boxes.push(b);
-      out += text((b.x0 + b.x1) / 2, b.y1 - 3, esc(label), "middle", "s t");
+      if (narrow && b.far) out += line(px, py, clamp(px, b.x0, b.x1), clamp(py, b.y0, b.y1), "var(--faint)");
+      out += text((b.x0 + b.x1) / 2, b.y1 - 3, esc(b.label), "middle", "s t");
     }
   }
   return svg(w, h, out, `Sector rotation. Strongest ${nameOf(marked[0])}, weakest ${nameOf(marked[marked.length - 1])}`);
@@ -658,4 +682,294 @@ export function seriesChart(el, opts) {
       },
     };
   }, (o, i) => o.dates?.[i] ?? null, 220);
+}
+
+// ------------------------------------------------------------------ lines over one axis
+
+const hourLabels = (x, at, gap) => {
+  const out = [];
+  let last = -1e9;
+  x.forEach((t, i) => {
+    if (!String(t).endsWith(":00") || at(i) - last < gap) return;
+    out.push([at(i), t]);
+    last = at(i);
+  });
+  return out;
+};
+
+/**
+ * One or several series on one axis with a crosshair. opts: { x, xKind: "date"|"time", series: [{ name, short?,
+ * values, color, dash, width }], base, span: { from, to }, fmt, endLabels, label, signal, onRead(i|null),
+ * hidden: names of lines not drawn (also through redraw; at least one line always stays) }.
+ * The caller writes the readout in onRead. Returns { redraw(patch), dispose() }.
+ */
+export function linesChart(el, opts) {
+  const xAt = (o, i) => o.x?.[i] ?? null;
+  return interactive(el, { ...opts, group: null, onPoint: (i) => opts.onRead?.(i) }, (o, w, h) => {
+    const x = o.x || [], n = x.length, fmt = o.fmt || fmtPx;
+    const every = o.series || [], off = new Set(o.hidden || []);
+    const shown = every.filter((s) => !off.has(s.name));
+    const series = shown.length ? shown : every.slice(0, 1); // the axis follows what is visible
+    const all = series.flatMap((s) => s.values || []).filter(fin);
+    if (fin(o.base)) all.push(o.base);
+    const [lo, hi] = domain(all, 0.06);
+    const marks = ticks(lo, hi, Math.max(3, Math.floor(h / 56)));
+    const gridLabels = marks.map((v) => String(fmt(v)));
+    // names at the right end (the value when there is one line); short names where the chart is narrow
+    const ends = !o.endLabels ? [] : series.map((s) => {
+      const i = lastClose(s.values || []);
+      if (i < 0) return null;
+      const t = every.length === 1 ? String(fmt(s.values[i])) : String((w < 520 && s.short) || s.name || "");
+      return { s, v: s.values[i], t };
+    }).filter(Boolean);
+    return {
+      need: ends.length ? Math.ceil(Math.max(...ends.map((e) => e.t.length)) * CH) + 10 : 6,
+      paint(gutter) {
+        const left = Math.ceil(Math.max(0, ...gridLabels.map((t) => t.length)) * CH) + 6;
+        const right = Math.max(left + 10, w - gutter), top = 8, bottom = h - 22;
+        const at = (i) => (n > 1 ? left + (i * (right - left)) / (n - 1) : right);
+        const y = (v) => top + ((hi - v) / (hi - lo)) * (bottom - top);
+        const xt = !n ? [] : o.xKind === "time" ? hourLabels(x, at, 44) : dateTicks(x, at, 58);
+        let out = "";
+        if (o.span && n) {
+          const a = at(clamp(o.span.from, 0, n - 1)), b = at(clamp(o.span.to, 0, n - 1));
+          out += rect(Math.min(a, b), top, Math.abs(b - a), bottom - top, 0, "var(--text)", 'style="fill-opacity:.06"');
+        }
+        out += xt.map(([px]) => line(px, top, px, bottom, "var(--line)", 'opacity=".5"')).join("");
+        let last = null, seen = "";
+        marks.forEach((v, k) => {
+          const py = y(v), t = gridLabels[k];
+          if (py < top - 1 || py > bottom + 1) return;
+          out += line(left, py, right, py);
+          if ((last != null && Math.abs(last - py) < 14) || t === seen) return;
+          out += text(left - 6, clamp(py + 4, 10, h - 3), esc(t), "end");
+          last = py;
+          seen = t;
+        });
+        if (fin(o.base)) out += line(left, y(o.base), right, y(o.base), "var(--sec)", 'stroke-dasharray="4 4"');
+        // the first series is drawn last, on top
+        for (const s of [...series].reverse()) {
+          out += lineOf(s.values || [], at, y, s.color || "var(--text)", s.width || 1.6, s.dash ? `stroke-dasharray="${esc(s.dash)}"` : "");
+        }
+        const labels = spread(ends.map((e) => ({ ...e, y: y(e.v) + 4 })), 13, 10, Math.max(10, bottom + 4));
+        for (const l of labels) out += text(right + 8, l.y, esc(l.t), "start", every.length === 1 ? "t" : "s", `style="fill:${esc(l.s.color || "var(--text)")}"`);
+        out += xt.map(([px, t]) => {
+          const half = (String(t).length * CH) / 2;
+          return px - half < 0 || px + half > w ? "" : text(px, h - 6, esc(t), "middle");
+        }).join("");
+        return {
+          html: out, n, today: Math.max(0, n - 1), x: at, right, top, bottom, ownPill: true,
+          inv: (px) => ((px - left) / Math.max(1, right - left)) * (n - 1),
+          pill: (i) => esc(o.xKind === "time" ? String(x[i]) : fmtDay(String(x[i]))),
+          dots: (i) => series.filter((s) => fin(s.values?.[i])).map((s) => [y(s.values[i]), s.color || "var(--text)"]),
+        };
+      },
+    };
+  }, xAt, 240);
+}
+
+/**
+ * Legend buttons that hide and show the lines of a linesChart. Markup, anywhere below `root` (it may be
+ * rendered again later, then call sync()):
+ *   <button type="button" data-line="<series name>" aria-pressed="true">…</button>
+ * aria-pressed="false" at the start means hidden. The last visible line cannot be hidden.
+ * Returns { hidden: Set, sync(), dispose() }; `onChange(hidden)` runs after each change.
+ */
+export function legendToggles(root, chart, { onChange, signal } = {}) {
+  const buttons = () => [...root.querySelectorAll("button[data-line]")];
+  const hidden = new Set(buttons().filter((b) => b.getAttribute("aria-pressed") === "false").map((b) => b.dataset.line));
+  const sync = () => buttons().forEach((b) => b.setAttribute("aria-pressed", String(!hidden.has(b.dataset.line))));
+  const click = (e) => {
+    const b = e.target.closest?.("button[data-line]");
+    if (!b || !root.contains(b)) return;
+    const name = b.dataset.line;
+    if (hidden.has(name)) hidden.delete(name);
+    else if (buttons().some((x) => x.dataset.line !== name && !hidden.has(x.dataset.line))) hidden.add(name);
+    else return;
+    sync();
+    chart.redraw({ hidden: new Set(hidden) });
+    onChange?.(hidden);
+  };
+  root.addEventListener("click", click, { signal });
+  if (hidden.size) chart.redraw({ hidden: new Set(hidden) });
+  sync();
+  return { hidden, sync, dispose: () => root.removeEventListener("click", click) };
+}
+
+// ------------------------------------------------------------------ the rotation map
+const LABEL_CH = 6; // one sans character at 11 px
+const DIRECTIONS = [[1, 0], [-1, 0], [0, -1], [0, 1], [0.8, -0.7], [-0.8, -0.7], [0.8, 0.7], [-0.8, 0.7]];
+
+/** The first free place around a dot, or null. */
+function labelPlace(dot, width, taken, box) {
+  for (let ring = 0; ring < 10; ring++) {
+    const d = 8 + ring * 7;
+    for (const [dx, dy] of DIRECTIONS) {
+      const cx = dot.cx + dx * d, cy = dot.cy + dy * (d + (dx ? 0 : 1));
+      const x0 = dx > 0 ? cx : dx < 0 ? cx - width : cx - width / 2;
+      const b = { x0, x1: x0 + width, y0: cy - 6.5, y1: cy + 6.5 };
+      if (b.x0 < box.x0 || b.x1 > box.x1 || b.y0 < box.y0 || b.y1 > box.y1 || taken.some((o) => hit(b, o))) continue;
+      return { b, far: ring > 0, anchor: dx > 0 ? "start" : dx < 0 ? "end" : "middle", x: cx, y: cy };
+    }
+  }
+  return null;
+}
+
+/**
+ * Places a label for every dot. The order decides who finds room, so a failed dot moves to the front and
+ * all are placed again; the fullest attempt wins.
+ */
+function placeLabels(dots, fixed, box) {
+  const heads = dots.map((d) => ({ x0: d.cx - 5, x1: d.cx + 5, y0: d.cy - 5, y1: d.cy + 5 }));
+  const crowd = (a) => dots.filter((o) => Math.hypot(o.cx - a.cx, o.cy - a.cy) < 44).length;
+  let order = [...dots].sort((a, b) => crowd(b) - crowd(a)), best = new Map();
+  for (let pass = 0; pass < 24; pass++) {
+    const taken = [...fixed, ...heads], got = new Map(), missed = [];
+    for (const d of order) {
+      const p = labelPlace(d, d.label.length * LABEL_CH + 2, taken, box);
+      if (p) { got.set(d, p); taken.push(p.b); } else missed.push(d);
+    }
+    if (got.size > best.size) best = got;
+    if (!missed.length) break;
+    order = [...missed, ...order.filter((d) => !missed.includes(d))];
+  }
+  return best;
+}
+
+/** Geometry of the map for a given size. Pure, so it can be checked without a page. */
+export function rotationMapLayout(points, w, h, name = (t) => t) {
+  const box = { x0: 20, x1: w - 2, y0: 2, y1: h - 20 };
+  // extent from where the sectors are now (trails may leave the box), per axis so that a cluster spreads out
+  const ext = (k) => Math.max(0.6, ...points.map((p) => Math.abs(p[k] - 100))) * 1.3;
+  const ex = ext("x"), ey = ext("y");
+  const X = (v) => box.x0 + ((v - (100 - ex)) / (2 * ex)) * (box.x1 - box.x0);
+  const Y = (v) => box.y1 - ((v - (100 - ey)) / (2 * ey)) * (box.y1 - box.y0);
+  const corners = [["Improving", 0, 0, 0.05], ["Leading", 1, 0, 0.1], ["Lagging", 0, 1, 0.02], ["Weakening", 1, 1, 0.05]].map(([title, right, low, shade]) => {
+    const x = right ? box.x1 - 8 : box.x0 + 8, y = low ? box.y1 - 8 : box.y0 + 16, tw = title.length * LABEL_CH + 4;
+    return { title, right, low, shade, x, y, b: { x0: right ? x - tw : x, x1: right ? x : x + tw, y0: y - 10, y1: y + 3 } };
+  });
+  const dots = points.map((p) => ({ p, cx: X(p.x), cy: Y(p.y), label: String(name(p.ticker) || p.ticker) }));
+  const labels = placeLabels(dots, corners.map((c) => c.b), box);
+  return { box, X, Y, corners, dots: dots.map((d) => ({ ...d, place: labels.get(d) || null })) };
+}
+
+const maps = new WeakMap();
+
+/**
+ * The big rotation map. A tap, click or Enter on a sector selects it (`onSelect(ticker)`): its trail turns
+ * bright with a point per week and the others fade. Returns { select(ticker), redraw(), dispose() }.
+ */
+export function rotationMap(el, { points, name, selected = null, onSelect, signal } = {}) {
+  maps.get(el)?.dispose();
+  const list = (points || []).filter((p) => fin(p.x) && fin(p.y));
+  const nameOf = (t) => String((typeof name === "function" ? name(t) : name?.[t]) || t);
+  const id = `rot-map-${++clipId}`;
+  let sel = selected, geo = null, size = "", frame = 0;
+
+  el.style.touchAction = "pan-y";
+
+  function draw() {
+    const w = el.clientWidth, h = el.clientHeight > 20 ? el.clientHeight : 340;
+    if (!w) return;
+    size = `${w}x${el.clientHeight}`;
+    geo = rotationMapLayout(list, w, h, nameOf);
+    const { box, X, Y, corners, dots } = geo;
+    const held = el.contains(document.activeElement) ? document.activeElement.dataset.t : null;
+    const xm = X(100), ym = Y(100);
+    let out = "";
+    for (const c of corners) {
+      out += rect(c.right ? xm + 1 : box.x0, c.low ? ym + 1 : box.y0, c.right ? box.x1 - xm - 1 : xm - box.x0 - 1,
+        c.low ? box.y1 - ym - 1 : ym - box.y0 - 1, 10, "var(--text)", `style="fill-opacity:${c.shade}"`);
+      out += text(c.x, c.y, c.title, c.right ? "end" : "start", "s");
+    }
+    out += line(xm, box.y0, xm, box.y1, "var(--faint)") + line(box.x0, ym, box.x1, ym, "var(--faint)");
+    const mid = (box.y0 + box.y1) / 2;
+    out += text((box.x0 + box.x1) / 2, h - 5, "Relative strength vs S&amp;P 500 →", "middle", "s") +
+      text(11, mid, "Gaining momentum →", "middle", "s", `transform="rotate(-90 11 ${mid})"`);
+
+    // the chosen sector is drawn last, on top
+    const ordered = [...dots].sort((a, b) => (a.p.ticker === sel) - (b.p.ticker === sel));
+    let trails = "";
+    for (const { p } of ordered) {
+      const on = p.ticker === sel;
+      // beside a chosen sector the others keep two steps only, and fade far back
+      const pts = trailPoints(p).slice(on ? 0 : sel ? -3 : -5).map(([a, b]) => [X(a), Y(b)]);
+      if (pts.length < 2) continue;
+      if (!on) { trails += path(pts, "var(--sec)", 1.2, `opacity="${sel ? 0.08 : 0.35}"`); continue; }
+      // older steps fainter, so that the direction can be read
+      const age = (i) => (0.25 + (0.75 * i) / (pts.length - 1)).toFixed(2);
+      trails += pts.slice(1).map((q, i) => path([pts[i], q], "var(--text)", 2, `opacity="${age(i + 1)}"`)).join("") +
+        pts.slice(0, -1).map(([px, py], i) => circle(px, py, 2.6, "var(--text)", `opacity="${age(i)}"`)).join("");
+    }
+    out += `<clipPath id="${id}"><rect x="${box.x0}" y="${box.y0}" width="${box.x1 - box.x0}" height="${box.y1 - box.y0}"/></clipPath><g clip-path="url(#${id})">${trails}</g>`;
+    for (const { p, cx, cy, label, place } of ordered) {
+      const on = p.ticker === sel;
+      if (place?.far) out += line(cx, cy, clamp(cx, place.b.x0, place.b.x1), place.y, "var(--faint)");
+      if (place) out += text(place.x, place.y + 4, esc(label), place.anchor, on ? "s t" : "s", `style="paint-order:stroke;stroke:var(--surface);stroke-width:3px${on ? ";font-weight:650" : ""}"`);
+      out += circle(cx, cy, on ? 6 : 4.5, "var(--text)", DOT);
+    }
+    // one focus stop per sector; pointers are answered by the whole map (the nearest dot wins)
+    for (const { p, cx, cy } of dots) {
+      out += `<circle class="rot-hit" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="11" fill="transparent" tabindex="0" role="button" data-t="${esc(p.ticker)}" aria-pressed="${p.ticker === sel}" aria-label="${esc(`${nameOf(p.ticker)}: ${p.quadrant}`)}"/>`;
+    }
+    el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="group" aria-label="Sector rotation map">${out}</svg>`;
+    if (held) el.querySelector(`[data-t="${CSS.escape(held)}"]`)?.focus({ preventScroll: true });
+  }
+
+  function select(ticker, tell) {
+    if (!ticker || ticker === sel) return;
+    sel = ticker;
+    draw();
+    if (tell) onSelect?.(ticker);
+  }
+  /** The sector at a point of the map: its label, else the nearest dot within 22 px. */
+  function at(x, y) {
+    let best = null, near = 22;
+    for (const d of geo?.dots || []) {
+      const dist = Math.hypot(d.cx - x, d.cy - y);
+      if (dist <= near) { near = dist; best = d; }
+    }
+    best ||= geo?.dots.find((d) => d.place && hit(d.place.b, { x0: x, x1: x, y0: y, y1: y }));
+    return best?.p.ticker || null;
+  }
+  const point = (e) => { const r = el.getBoundingClientRect(); return at(e.clientX - r.left, e.clientY - r.top); };
+  const on = {
+    click: (e) => select(point(e), true),
+    pointermove: (e) => { if (e.pointerType === "mouse") el.style.cursor = point(e) ? "pointer" : ""; },
+    keydown: (e) => {
+      const t = e.target.dataset?.t;
+      if (!t || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(t, true); return; }
+      const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const all = [...el.querySelectorAll(".rot-hit")];
+      all[(all.indexOf(e.target) + step + all.length) % all.length]?.focus();
+    },
+  };
+  for (const [type, fn] of Object.entries(on)) el.addEventListener(type, fn);
+
+  const ro = new ResizeObserver(() => {
+    if (!el.isConnected) { dispose(); return; }
+    frame ||= requestAnimationFrame(() => {
+      frame = 0;
+      if (`${el.clientWidth}x${el.clientHeight}` !== size) draw();
+    });
+  });
+  function dispose() {
+    ro.disconnect();
+    cancelAnimationFrame(frame);
+    for (const [type, fn] of Object.entries(on)) el.removeEventListener(type, fn);
+    signal?.removeEventListener("abort", dispose);
+    maps.delete(el);
+    geo = null;
+  }
+  const api = { select: (t) => select(t, false), redraw: draw, dispose };
+  if (signal?.aborted) return api;
+  maps.set(el, api);
+  signal?.addEventListener("abort", dispose);
+  draw();
+  ro.observe(el);
+  return api;
 }
