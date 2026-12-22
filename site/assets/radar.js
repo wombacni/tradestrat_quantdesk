@@ -249,12 +249,13 @@ function focusHead(view, opts) {
   h1.tabIndex = -1;
   if (opts.nav) h1.focus({ preventScroll: true });
 }
-const here = (prefix) => decodeURIComponent(location.hash).startsWith(prefix);
+/** Still on the view that was asked for (a later click wins over a slow file). */
+const here = (path) => `${decodeURIComponent(location.hash)}/`.startsWith(`${path}/`);
 const address = (hash) => { if (location.hash !== hash) history.replaceState(null, "", hash); };
 const metaLine = (idx) => `<span class="meta-row"><time datetime="${esc(idx.asof)}">${asofText(idx, true)}</time>${idx.synthetic ? ' <span class="synth">Synthetic data</span>' : ""}</span>`;
 
 export async function radarView(view, kind, parts, opts = {}) {
-  const prefix = `#/m/${kind}/${parts[0] || ""}`;
+  const prefix = parts[0] ? `#/m/${kind}/${parts[0]}` : `#/m/${kind}`;
   const idx = IDX !== undefined ? IDX : await loadIndex();
   if (!here(prefix)) return;
   if (!idx) { document.title = "Not in this build · QuantDesk"; return missing(view, "The sector radar is not in this build.", opts); }
@@ -272,7 +273,7 @@ function spanTable(rows, h, caption) {
 async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
   const isMkt = id === "market";
   const sec = isMkt ? idx.market : idx.sectors.find((s) => s.id === id);
-  if (!sec) { document.title = "Unknown sector · QuantDesk"; return missing(view, `No sector called “${id || ""}” in the radar.`, opts); }
+  if (!sec) { document.title = "Unknown sector · QuantDesk"; return missing(view, id ? `No sector called “${id}” in the radar.` : "This address names no sector.", opts); }
   const file = await loadFile(sec.id);
   if (!here(prefix)) return;
   if (!file) { document.title = `${sec.name} · QuantDesk`; return missing(view, `The details for ${sec.name} are not in this build.`, opts); }
@@ -282,6 +283,7 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
   const vsKey = isMkt ? "vsMarket" : "vsSector";
   state.sort = null;
   document.title = `${sec.name} · Market · QuantDesk`;
+  let scatPick = isMkt && state.scat === "sector" ? "market" : state.scat; // the whole market starts against the market
 
   const ids = ["market", ...idx.sectors.map((s) => s.id)];
   const nameOfId = (x) => (x === "market" ? "Whole market" : idx.sectors.find((s) => s.id === x).name);
@@ -309,7 +311,7 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
       ${isMkt ? "" : `<section class="card"><div class="card-head"><div class="title-row"><h2>Against the S&amp;P 500</h2>${infoButton("rd-i-line", "Explain this chart")}</div><span class="meta" id="rd-linemeta"></span></div>
         <div class="info" id="rd-i-line">The sector fund divided by the S&amp;P 500 fund, set to 100 at the start of the span shown. Rising means the sector did better than the index. It compounds day by day, so it can differ slightly from the simple difference in the table.</div>
         <div id="rd-line" role="img"></div></section>`}
-      <section class="card"><div class="card-head"><div class="title-row"><h2>Short against long</h2>${infoButton("rd-i-scat", "Explain this chart")}</div>${control("rd-scat", [["sector", isMkt ? "own sector" : "sector"], ["market", "market"]], isMkt && state.scat === "sector" ? "market" : state.scat, "Compare against", { radio: true })}</div>
+      <section class="card"><div class="card-head"><div class="title-row"><h2>Short against long</h2>${infoButton("rd-i-scat", "Explain this chart")}</div>${control("rd-scat", [["sector", isMkt ? "own sector" : "sector"], ["market", "market"]], scatPick, "Compare against", { radio: true })}</div>
         <div class="info" id="rd-i-scat">Each dot is a stock: to the right, ahead over 3 months; up, ahead over the past week. Both as the difference in percentage points. Blue dots moved more than twice their usual size in one of the two spans. Point at or tap a dot, then tap again to open the stock. The list below has the same stocks.</div>
         <div id="rd-scatter" role="figure"></div><p class="sr" id="rd-scattext"></p></section>
     </div>
@@ -318,9 +320,6 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
       <div class="rd-lnote"><p id="rd-note"></p><span class="selw rd-sortsel"><select id="rd-sort" aria-label="Order of the list"><option value="">As listed</option>${HZL.map((l, i) => `<option value="${i}">By ${l}</option>`).join("")}<option value="rv">By volume</option><option value="volp">By volatility</option><option value="nm">By name</option></select></span></div>
       <div id="rd-table" role="tabpanel" aria-label="Stocks on this list"></div>
     </section></div>`;
-
-  const scatKey = () => (isMkt && state.scat === "sector" ? "market" : state.scat);
-  let scatPick = scatKey();
 
   const headline = () => {
     const h = state.h;
@@ -409,7 +408,7 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
   const zOf = (r) => (state[vsKey] === "market" ? r.zm : r.z) || [];
   const relLine = (r) => {
     if (!r.line) return null;
-    const s = shownSpan(state.h, file, 21);
+    const s = shownSpan(state.h, file);
     let vals = s.of(r.line);
     // stock/market = stock/sector x sector/market; the market file already holds stock/market
     if (!isMkt && state[vsKey] === "market") vals = times2(vals, s.of(file.line));
@@ -493,10 +492,10 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
 
 // ------------------------------------------------------------------ lines
 /** The dates and the slice of a {d, w} line that a span shows; short spans show the last month with the span marked. */
-function shownSpan(h, file, shortest = 21) {
+function shownSpan(h, file) {
   const weekly = h === 4;
   const dates = weekly ? file.weeks : file.days;
-  const n = weekly ? dates.length : h === 3 ? dates.length : Math.min(dates.length, Math.max(SESSIONS[h], shortest) + 1);
+  const n = weekly || h === 3 ? dates.length : Math.min(dates.length, 21 + 1); // a month at the least
   const from = dates.length - n;
   const span = h < 2 ? { from: dates[dates.length - 1 - SESSIONS[h]], to: dates.at(-1), label: SPAN[h], color: cssVar("--mute"), opacity: 0.1 } : null;
   return {
@@ -531,7 +530,7 @@ function miniLine(vals) {
 // ------------------------------------------------------------------ stock
 async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
   const i = idx.at.get(ticker) ?? idx.stocks.t.findIndex((x) => sym(x) === sym(ticker));
-  if (i < 0) { document.title = "Unknown stock · QuantDesk"; return missing(view, `No stock called “${ticker}” in the radar.`, opts); }
+  if (i < 0) { document.title = "Unknown stock · QuantDesk"; return missing(view, ticker ? `No stock called “${ticker}” in the radar.` : "This address names no stock.", opts); }
   const t = idx.stocks.t[i], name = idx.stocks.n[i], sec = idx.sectors[idx.stocks.s[i]];
   const file = await loadFile(sec.id);
   if (!here(prefix)) return;
@@ -558,7 +557,7 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
     <section class="card mt"><div class="card-head"><div class="title-row"><h2>Risk</h2>${infoButton("rd-i-risk", "Short definitions")}</div></div>
       <div class="info" id="rd-i-risk"><b>A normal day</b>: the typical daily swing, weighted to recent days, against the past year. <b>Volatility</b>: where the past month’s swings sit among the past year’s. <b>Beta</b>: how far it usually moves when the market (or sector) moves 1%. <b>Drawdown</b>: distance below the highest close of the past year. <b>Daily range</b>: average high-to-low distance. <b>95% one-day loss</b>: on 19 days in 20 the loss was smaller. <b>Volume</b>: the past week against the 3 months before. <b>Averages</b>: distance to the 50 and 200 day average price, also counted in daily ranges. <b>52-week range</b>: 0% is the low, 100% the high.</div>
       <div class="stats rd-risk">
-        ${stat("A normal day now", row.ewma == null ? "–" : `±${(row.ewma * 100).toFixed(1)}%`, row.vol252 == null ? "" : `usually ±${(row.vol252 * 100).toFixed(1)}%`, { klass: row.ewma >= FAR * row.vol252 ? "hot" : "" })}
+        ${stat("A normal day now", row.ewma == null ? "–" : `±${(row.ewma * 100).toFixed(1)}%`, row.vol252 == null ? "" : `usually ±${(row.vol252 * 100).toFixed(1)}%`, { klass: row.vol252 != null && row.ewma >= FAR * row.vol252 ? "hot" : "" })}
         ${stat("Volatility, past year", row.volp == null ? "–" : whole(row.volp), "percentile of its own past year")}
         ${stat("Beta to the market", fixed(row.betam), `to the sector ${fixed(row.beta)}`)}
         ${stat("Drawdown now", chg(row.dd), `worst of the year ${chg(row.mdd)}`)}
