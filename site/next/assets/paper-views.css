@@ -1,0 +1,59 @@
+/* The full views of the paper book (paper-view.js) and of one book (book-view.js). */
+.pv-seg button { flex: 1 1 auto; }
+@media (max-width: 359px) { .pv-seg button { font-size: 11.5px; } }
+#shell:has(.pv-book, .pv-seg) #ptags { flex: none; } /* "Paper money" is never cut off */
+.pv-body { min-width: 0; }
+.pv-tab, .pv-book { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pv-line { margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--sec); }
+.pv-line:first-child { margin-top: 0; }
+
+/* a link in a table or a line of text keeps a full target */
+.pv-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
+.tb td:has(> .pv-link) { padding-top: 0; padding-bottom: 0; }
+.pv-books td, .pv-net td { height: 44px; }
+.pv-bm { margin-right: 6px; font-family: var(--sans); font-size: 12px; }
+.tb .pv-split { font-family: var(--sans); font-size: 12.5px; letter-spacing: 0; }
+.rs-card .tagb { margin-left: 8px; }
+
+/* performance */
+.pv-perf { --pv-c1: #6ea8fe; --pv-c2: #2dd4bf; --pv-c3: #b197fc; --pv-c4: #f783c5; --pv-c5: #c5d86d; --pv-c6: #56c2e6; }
+[data-theme="light"] .pv-perf { --pv-c1: #2f6bd6; --pv-c2: #0e8f82; --pv-c3: #7550e0; --pv-c4: #d0357f; --pv-c5: #728a0e; --pv-c6: #0a7ba0; }
+.pv-read { min-height: 40px; align-content: flex-start; column-gap: 14px; row-gap: 2px; }
+.pv-plot { flex: none; height: clamp(280px, 44dvh, 420px); min-height: 0; margin-top: 6px; }
+.pv-legend { gap: 6px; margin-top: 8px; }
+.pv-legend > button { min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 22px; background: var(--press); color: var(--text); }
+.pv-legend > button[aria-pressed="false"] { background: transparent; color: var(--sec); }
+
+/* shortfall */
+.pv-keys { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 13px; color: var(--sec); }
+.tipb.pv-key { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; min-width: 44px; }
+.pv-key i { width: 9px; height: 9px; border-radius: 50%; background: var(--text); flex: none; }
+.pv-key i.a { background: transparent; border: 1.5px solid var(--text); }
+.pv-key i.s { background: var(--down); border-radius: 2px; }
+.pv-gap, .pv-cols, .pv-dots { display: flex; flex-direction: column; min-width: 0; }
+.pv-cols { height: 300px; margin-bottom: 8px; }
+.pv-dots { height: 240px; }
+
+/* positions */
+.pv-un { font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
+
+/* one book */
+.pv-intro { min-width: 0; }
+.pv-full { font-size: 15px; line-height: 1.4; margin-bottom: 8px; overflow-wrap: anywhere; }
+.pv-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tipb.pv-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 11px; background: var(--raised); font-size: 11.5px; font-weight: 520; color: var(--sec); }
+.pv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 4px; font-size: 13px; color: var(--sec); }
+.pv-meta .pv-link { color: var(--text); }
+.pv-figs { min-width: 0; }
+.pv-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; min-width: 0; }
+@media (min-width: 1080px) { .pv-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pv-facts > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.pv-facts > div:first-child { border-top: 0; padding-top: 0; }
+.pv-facts > div:last-child { padding-bottom: 0; }
+.pv-facts dt { color: var(--sec); }
+.pv-facts dd { text-align: right; overflow-wrap: anywhere; }
+.pv-sig { margin-bottom: 8px; font-size: 14px; line-height: 1.5; }
+.pv-sig + .tbw + .tbw { margin-top: 12px; }
+.pv-hibar { display: inline-block; width: 56px; height: 4px; margin-right: 6px; border-radius: 2px; background: var(--line); vertical-align: middle; }
+.pv-hibar i { display: block; height: 100%; border-radius: 2px; background: var(--sec); }
+.tb tr.pv-held { --tb-bg: var(--press); background: var(--press); }

@@ -81,7 +81,7 @@ function menuHtml() {
     <div id="found" role="listbox" aria-label="Results"></div>
     <div class="m-theme"><span>Theme</span><div class="seg" role="group" aria-label="Theme">${["dark", "light"].map((t) => `<button type="button" data-set-theme="${t}" aria-pressed="${t === theme}"><span>${t === "dark" ? "Dark" : "Light"}</span></button>`).join("")}</div></div>
     <div class="m-data"><h3>Data sources</h3><p id="m-dq">–</p></div>
-    <div class="m-links"><a href="#/research/log/changes">Site changes</a><a href="../">Current design${icon("external", 14)}</a></div>`;
+    <div class="m-links"><a href="#/research/log/changes">Site changes</a></div>`;
 }
 
 export function openMenu({ focus = false } = {}) {
@@ -172,8 +172,9 @@ function matches(q) {
   }
   rank((lab?.strategies || []).filter((x) => !x.variant_of && has(x.name, x.id)), (x) => x.name)
     .forEach((x) => out.push({ name: x.name, kind: "Strategy", href: `#/research/s/${encodeURIComponent(x.id)}` }));
+  if (s === "paper" && paper?.books?.length) out.push({ name: "Paper book", kind: "Board", href: "#/paper" });
   rank((paper?.books || []).filter((x) => has(x.name, x.id)), (x) => x.name)
-    .forEach((x) => out.push({ name: x.name, kind: "Book", href: `../#/paper/${encodeURIComponent(x.id)}` }));
+    .forEach((x) => out.push({ name: x.name, kind: "Book", href: `#/paper/${encodeURIComponent(x.id)}` }));
   if (radar) {
     const { t, n } = radar.stocks;
     const stock = (i) => ({ name: n[i], kind: `Stock · ${t[i]}`, href: `#/markets/stock/${encodeURIComponent(t[i])}`, i });
@@ -203,10 +204,7 @@ function search() {
   const q = input.value.trim();
   results = matches(q);
   active = 0;
-  box.innerHTML = results.map((r, k) => {
-    const away = r.href.startsWith("..");
-    return `<a class="res" id="res-${k}" role="option" aria-selected="${k === 0}" href="${esc(r.href)}"><span class="nm">${esc(r.name)}</span><span class="kd">${esc(r.kind)}</span>${away ? `${icon("external", 14)}<span class="sr">, opens the current site</span>` : ""}</a>`;
-  }).join("") || (q && found ? '<p class="res-none">Nothing found.</p>' : "");
+  box.innerHTML = results.map((r, k) => `<a class="res" id="res-${k}" role="option" aria-selected="${k === 0}" href="${esc(r.href)}"><span class="nm">${esc(r.name)}</span><span class="kd">${esc(r.kind)}</span></a>`).join("") || (q && found ? '<p class="res-none">Nothing found.</p>' : "");
   input.setAttribute("aria-expanded", String(!!results.length));
   if (results.length) input.setAttribute("aria-activedescendant", "res-0");
   else input.removeAttribute("aria-activedescendant");
@@ -243,7 +241,7 @@ function initMenu() {
   });
   addEventListener("resize", placeMenu);
   window.visualViewport?.addEventListener("resize", placeMenu);
-  addEventListener("pageshow", (e) => { if (e.persisted) closeMenu({ focus: false }); }); // back from the current site
+  addEventListener("pageshow", (e) => { if (e.persisted) closeMenu({ focus: false }); }); // back from another page
 }
 
 function initKeys() {
