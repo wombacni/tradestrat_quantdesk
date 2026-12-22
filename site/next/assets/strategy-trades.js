@@ -20,6 +20,7 @@ export function render(root, t, { signal }) {
     { k: "Hold, losers", v: isNum(x.avg_holding_days_losers) ? `${fNum(x.avg_holding_days_losers, 1)} d` : "–", s: "average holding time", info: "How long losing trades were held. Cutting losers faster than winners is the usual shape of a trend or breakout strategy." },
   ];
   const rm = x.r_multiple, ex = x.exit_reasons || [], rec = x.recent || [];
+  const stopped = ex.some((e) => /stop/i.test(String(e.exit_reason))); // trades that end by a stop: "has no stops" would be wrong
   const exits = ex.length ? `<div class="sv-exits">${ex.map((e) => `<div><div class="sv-exh"><b>${esc0(e.exit_reason)}</b><span class="mono sec">${thousands(e.count)} · ${fPct(e.share, 0)}</span></div><span class="sv-track"><i style="width:${Math.max(1, (e.share || 0) * 100)}%"></i></span><div class="sv-exs sec">average ${f(e.avg_result)} · ${fPct(e.win_rate, 0)} won</div></div>`).join("")}</div>` : none("No exit reasons recorded.");
   const recent = rec.length ? table({
     head: ["Exit", "Symbol", "Side", "Days", "Result", "Exit reason"],
@@ -30,7 +31,7 @@ export function render(root, t, { signal }) {
     ${x.scope_note ? `<div class="sv-note">${clamp(esc(x.scope_note), { lines: 2 })}</div>` : ""}
     ${card("Trade statistics", figStrip("sv-tr", items, "k4"), { meta: `${thousands(x.n_trades)} trades`, info: esc(x.basis_note || (basisR ? "Results in units of initial risk (R)." : "Results are each trade's net return.")) })}
     <div class="sv-pair">
-      ${card(basisR ? "Result in R" : "Result per trade", rm?.bins?.length ? `<div class="sv-rhist"></div>` : none(basisR ? "No R-multiples recorded." : "The strategy has no stops, so results are not measured in units of risk (R)."), { meta: "number of trades", info: "R is the initial risk of a trade (the distance to its stop). A +2R trade made twice what it risked; −1R is a full stop-out. The bars show how the trades fall, with the tails collected in the end bars.<p class='sv-hnote'></p>" })}
+      ${card(basisR ? "Result in R" : "Result per trade", rm?.bins?.length ? `<div class="sv-rhist"></div>` : none(basisR ? "No R-multiples recorded." : stopped ? "The trade log records no risk per trade, so results are each trade's net return, not units of risk (R)." : "The strategy has no stops, so results are not measured in units of risk (R)."), { meta: "number of trades", info: "R is the initial risk of a trade (the distance to its stop). A +2R trade made twice what it risked; −1R is a full stop-out. The bars show how the trades fall, with the tails collected in the end bars.<p class='sv-hnote'></p>" })}
       ${card("How trades ended", exits, { meta: "share of trades" })}
     </div>
     ${card("Recent trades", recent, { meta: `latest ${rec.length}` })}`;

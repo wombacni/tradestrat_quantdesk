@@ -33,6 +33,7 @@ function keyFigures(t, p, pk, bm) {
   const info = t.info || {}, s = p.strategy || {}, b = p.benchmark || null, r = p.relative || null;
   const nb = "no benchmark prices in this build";
   const main = pk === t.headline_block, ir = info.metric === "information_ratio";
+  const bmSynthetic = !!t.benchmark?.synthetic;
   const excess = isNum(s.sharpe_excess);
   const dsr = info.deflated_sharpe;
   const a = alphaOf(info, p, pk, t.headline_block);
@@ -47,7 +48,7 @@ function keyFigures(t, p, pk, bm) {
       info: `CAGR minus ${esc(bm)}'s over the same days. Positive: it beat simply holding ${esc(bm)}. Negative: holding it would have done better, however good the strategy looks on its own.` },
     { k: "Max drawdown", v: fPct(s.max_drawdown), s: b ? `${esc(bm)} ${fPct(b.max_drawdown)}` : nb,
       info: "The worst fall from a peak to a later trough. At −20% you would, at the worst moment, have been down a fifth from your best." },
-    { k: "Information ratio", v: r ? fSg(r.information_ratio) : "–", s: (r && isNum(r.information_ratio_lo95) ? `95% range ${fSg(r.information_ratio_lo95)} to ${fSg(r.information_ratio_hi95)}` : r ? "range not computed" : nb), s2: ir && main ? "the headline figure" : "",
+    { k: "Information ratio", v: r ? fSg(r.information_ratio) : "–", s: (r && isNum(r.information_ratio_lo95) ? `95% range ${fSg(r.information_ratio_lo95)} to ${fSg(r.information_ratio_hi95)}` : r ? "range not computed" : nb), s2: ir && main ? (bmSynthetic ? "synthetic benchmark: not the record's figure" : "the headline figure") : "",
       info: `Return beyond ${esc(bm)} per unit of the risk taken to get it (the Sharpe ratio of the daily difference). Zero means no better than the benchmark; above about 0.5 is good.` },
     { k: "Alpha beyond the market", v: isNum(a.ann) ? fSgnPct(a.ann) : "–", klass: isNum(a.t) && Math.abs(a.t) >= 2 ? dir(a.ann) : "", s: isNum(a.t) ? `t = ${fNum(a.t, 1)}, against ${esc(bm)}` : a.why || nb,
       info: `The yearly return not explained by ${esc(bm)}'s moves. A t-statistic of 2 or more means it is unlikely to be chance; below that, treat it as zero.` },
