@@ -1,0 +1,25 @@
+# Split entries of the vendor that cannot be read from close / close_raw, because a distribution
+# fell on the same day (stockpanel.later_split_product). ratio: new shares per old share. Only
+# entries with evidence outside the author's memory: a filing cited in price_corrections.yaml, or a
+# ratio and a whole-cent cash amount that together give the stored step to the last digit.
+splits:
+  - ticker: EXPE
+    date: 2011-12-21
+    ratio: 0.5
+    evidence: "1-for-2 reverse split on the day of the TripAdvisor spin-off (price_corrections.yaml: Expedia S-4/A, SEC 0001193125-11-253475)"
+  - ticker: JCI
+    date: 2007-07-02
+    ratio: 0.25
+    evidence: "1-for-4 reverse split of Tyco on the day of two spin-offs (price_corrections.yaml: Tyco 8-K, SEC 0001104659-07-052190)"
+  - ticker: DD
+    date: 2019-06-03
+    ratio: 0.3333333333333333
+    evidence: "1-for-3 reverse split of DowDuPont on the day of the Corteva spin-off (price_corrections.yaml: DuPont Form 8937)"
+  - ticker: TMUS
+    date: 2013-05-01
+    ratio: 0.5
+    evidence: "MetroPCS 1-for-2 reverse split with cash on one day: ratio 0.5 and 4.06 a new share give the stored step 0.6034657 = 11.84 / (11.84 / 0.5 - 4.06)"
+  - ticker: RIG
+    date: 2007-11-27
+    ratio: 0.6996
+    evidence: "Transocean reclassification with cash on one day: ratio 0.6996 and 33.03 a new share give the stored step 0.8517063 = 129.39 / (129.39 / 0.6996 - 33.03)"

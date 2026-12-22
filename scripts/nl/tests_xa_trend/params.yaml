@@ -1,0 +1,66 @@
+# Frozen numbers and market tables of docs/research/next-level/prereg/xa_trend.md (with
+# CLARIFICATIONS C2), transcribed from its text. Nothing here is tuned. The parameter grid, the
+# costs, the dates and the ETF list are read from the pre-registration itself.
+# (CLAUDE.md puts research parameters in config/research/; this file sits next to the code because
+# the developer may only write here.)
+
+rule:
+  fill_sessions: [1, 6, 11, 16]   # sessions of the calendar month on whose close orders fill
+  tranches: 4                     # at each fill day the oldest tranche target is replaced
+  min_markets: 8                  # first fill day with this many available markets sets all four
+  min_returns: 253                # "available": returns through F-1
+  lookbacks: {fast: [21, 63], slow: [126, 252]}
+  vol_com: 60                     # centre of mass of the EWMA of squared returns, adjust=True
+  basket_window: 252              # sample sd of the class basket
+  tie: 1.0e-12                    # values closer than this (relative) are equal: float noise only
+
+analysis:
+  n_boot: 2000
+  seed: 0
+
+nyse:                             # on top of quantdesk.feeds.calendar, see sessions.py
+  juneteenth_from: 2022
+  mlk_from: 1998
+  special_closures: [1994-04-27, 2001-09-11, 2001-09-12, 2001-09-13, 2001-09-14, 2004-06-11,
+                     2007-01-02, 2012-10-29, 2012-10-30, 2018-12-05, 2025-01-09]
+
+futures:
+  calendar_market: SP500          # its file's dates without Saturdays and Sundays
+  capital: 100000                 # contracts are fractional, so this changes nothing
+  ticks_per_side: 1
+
+benchmarks:                       # reported extras; "base" is also the alpha and mix base
+  etf: {base: SPY, sixty_forty: {SPY: 0.6, IEF: 0.4}}
+  futures: {base: SP500, sixty_forty: {SP500: 0.6, US10: 0.4}}
+
+universes:
+  broad31:
+    kind: etf
+    classes:
+      equity: [SPY, IWM, QQQ, EFA, EEM, EWJ, EWG, EWU, EWZ, VNQ]
+      rates: [IEI, IEF, TLT, TIP, LQD, HYG, EMB]
+      commodities: [GLD, SLV, DBC, DBB, DBA, DBE, USO, UNG]
+      currencies: [UUP, FXE, FXY, FXB, FXA, FXF]
+  core12:
+    kind: etf
+    classes:
+      equity: [SPY, EFA, EEM, VNQ]
+      rates: [IEF, TLT, TIP, LQD, HYG]
+      commodities: [GLD, DBC]
+      currencies: [UUP]
+  futures_before_etfs:            # replication set 1 (19 markets)
+    kind: futures
+    classes:
+      equity: [SP500, FTSE100, HANG]
+      rates: [US10, US20, GILT, CAD10]
+      commodities: [GOLD, SILVER, COPPER, CRUDE_W, GAS_US, CORN, SOYBEAN, WHEAT, SUGAR11, LIVECOW]
+      currencies: [JPY, GBP]
+  futures_many_markets:           # replication set 2 (46 markets)
+    kind: futures
+    classes:
+      equity: [DAX, FTSE100, HANG, IBEX, SGX]
+      rates: [BUND, GILT, JGB, CAD10, CH10]
+      commodities: [SILVER, COPPER, PLAT, PALLAD, CRUDE_W, GAS_US, HEATOIL, GASOILINE, BRENT_W,
+                    CORN, WHEAT, SOYBEAN, SOYMEAL, SOYOIL, SUGAR11, COCOA, COTTON2, LIVECOW,
+                    LEANHOG, FEEDCOW, OATIES, RICE, OJ, CANOLA]
+      currencies: [AUD, CAD, CHF, EUR, GBP, JPY, MXP, ZAR, NZD, NOK, SEK, DX]

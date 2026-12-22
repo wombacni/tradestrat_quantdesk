@@ -1,0 +1,47 @@
+# Constants of the frozen rule of docs/research/next-level/prereg/multi_premium.md that its front
+# matter does not hold as numbers, with clarification C17. They are the pre-registered rule, not
+# tunable parameters: changing one is a different rule. The grid, the periods and the costs are read
+# from the front matter (and scripts/nl/bench/terms.yaml).
+
+first_fill: "2009-01-02"    # C17.1: decided at the close of 2008-12-31, one continuous run
+remainder: rb_core          # K1: takes what exceeds a cap, and the budget of a dropped sleeve
+sleeves:                    # "Roster, budgets, caps"
+  rb_core: {budget: 1.0}                      # K1
+  xa_trend: {budget: 1.0}                     # K2
+  mom_div: {budget: 0.5, cap: 0.20}           # K3
+  crypto_trend: {budget: 0.25, cap: 0.05}     # K4
+overlays:                   # multiple of the overlay's own weights, not scaled by shares
+  tsy_eom: 0.5              # O1
+  muni_cef_january: 0.3     # O2
+
+vol_windows: {sd_252: 252, sd_756: 756}
+min_returns: 252            # a sleeve with fewer net returns is absent
+vol_floor: 0.06
+days_per_year: 252
+band: 0.02                  # all shares are reset when any |c - share| is above this
+max_gross: 1.3              # sum of |w| above which the overlays are scaled down
+missing: hold               # C17.13: the sleeves' rules for missing prices apply
+
+crypto:
+  sleeve: crypto_trend
+  instrument: CRYPTO_SLEEVE
+  share_cost_bps: 27.5      # C17.4: beside the headline, on the change of its share at a reset
+
+without_gold:               # C17.11
+  core_input: rb_core_no_gold
+  trend_sleeve: xa_trend
+  instruments: [GLD]
+
+benchmarks:                 # C17.6
+  sixty_forty: {SPY: 0.6, IEF: 0.4}
+  spy: SPY
+
+whole_shares:               # C17.12: crypto in fractions (its level is scaled down)
+  capital: 100000
+  fraction_scale: 0.000001
+
+replication:                # "Replication", C17.9
+  first_fill: "1985-07-01"
+  budgets: {rb_core: 1.0, xa_trend: 1.0}
+  remainder: rb_core
+  share_cost_bps: 5         # beside the headline of 0

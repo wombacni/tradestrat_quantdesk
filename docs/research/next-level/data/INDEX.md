@@ -1,0 +1,56 @@
+# External data for the next-level programme: index
+
+Team 1B, 22 December 2026. Files: `data/store/ext/<dataset>/` in the main checkout (never committed). One import for
+all loaders: `scripts/nl/data/loaders.py`. Each data sheet (same folder as this file) holds source, terms, checks,
+errors and the reproduced published number. **Read the sheet's "do not use for" before using a set.**
+
+Verdict: *good* = passed the section 7 checks, use as described; *limits* = usable only as the sheet says;
+*context* = for replication or description, not for a tradable result.
+
+| Dataset | What it enables | Coverage | Verdict | Loader |
+|---|---|---|---|---|
+| [etf_daily](etf_daily.md) | cross-asset trend, carry, volatility-managed and sector rules on tradable funds | 1,454 funds, each from inception (SPY 1993-01) to 2026-12-21 | good for a list of funds fixed for economic reasons; **limits** for any cross section (closed funds missing: 1 of 127 recovered) | `load_etf_panel`, `load_etf_daily`, `load_etf_meta` |
+| [index_daily](index_daily.md) | index rules on other markets and earlier decades | 54 indices (S&P 500 from 1928) and 81 paired ETFs | limits: high and low real only from the year in the sheet; opens mostly not | `load_index_daily`, `load_index_meta`, `load_index_etfs` |
+| [futures_proxies](futures_proxies.md) | trend and carry on futures, same-contract returns; CFTC positions with release dates | 252 markets to 2024-03; EIA energy to 2024-04; COT 1986 to 2026-12-16 | limits: samples, not settlements; price rights unclear; Yahoo `=F` must not be used for returns | `load_futures_returns`, `load_futures_contracts`, `load_cot`, `load_eia_futures` |
+| [fx_rates](fx_rates.md) | currency trend and carry, T-bill, yield curve, credit spreads | ECB 41 currencies from 1999; 160 FRED series (DGS10 from 1962) | good; publication lags are our assumptions; macro series are revised | `load_ecb_fx`, `load_fred` |
+| [french](french.md) | factor regressions, replication back to 1926, 48 industries, regions | 443 tables, 1926-07 to 2026-10 | good as published portfolios (gross, mostly lag 0, not tradable) | `load_french`, `french_us_factors`, `french_intl_factors` |
+| [aqr](aqr.md) | replication of time-series momentum, value and momentum everywhere, betting against beta, quality | 56 tables, 1877 to 2026-11 | good as published factors (gross) | `load_aqr`, `aqr_factor`, `aqr_tsmom` |
+| [osap](osap.md) | 212 published anomalies, original sample and after publication | 1926 to 2025-12, monthly and daily | good as published portfolios (gross, lag 0) | `load_osap_ls`, `load_osap_ports`, `osap_signaldoc` |
+| [jkp](jkp.md) | the same factors by country and region | 29 tables to 2025-12 | context: some small-country months are implausible, filter first | `load_jkp`, `jkp_wide` |
+| [cboe_vix_futures](cboe_vix_futures.md) | term structure, volatility carry, hedges, same-contract returns | every VX contract since 2004-03 and VXM, to 2026-12-18 | **on hold** (terms); data good, the settle is never known at 15:50 ET | `vx_contracts`, `vx_monthly_wide`, `vx_roll_returns`, `vx_constant_maturity_returns` |
+| [cboe_indices](cboe_indices.md) | VIX family, SKEW, option strategy indices | 39 series to 2026-12-21 | **on hold** (terms); back-calculated parts flagged, VIX closes at 16:15 ET | `load_index`, `load_index_closes` |
+| [vol_etps](vol_etps.md) | tradable volatility products | 9 products to 2026-12-21 | limits: XIV, ZIV and the first VXX are missing, so any short-volatility test is flattered | `load_etp` |
+| [crypto](crypto.md) | BTC and ETH trend, old coins | Bitstamp and Kraken daily and hourly, 2011-08 to 2026-12; Binance in work | good for BTC and ETH; limits for old coins (thin, holes) | `load_crypto_daily`, `load_crypto_hourly`, `ny_close`, `alpaca_crypto_fees` |
+| [muni_cef](muni_cef.md) | municipal closed-end funds in January | 71 funds and MUB, 2000-01 to 2026-12-11 | limits: overlay of missing distributions; dead funds missing | `load_muni_cef`, `muni_cef_issues`, `dead_muni_funds` |
+| [store_audit](store_audit.md) | which members and days of the old store can be trusted | S&P 500 and Nasdaq-100 members, 2000 to 2026 | apply it to every stock-level test | `clean_members_on`, `bad_price_ranges`, `wrong_company_series`, `member_coverage` |
+| [calendars](calendars.md) | event studies with real release times, month ends, expiries, Treasury auctions, first-release macro values | FOMC 1980, CPI 1949, jobs 1955, auctions 1979-10, NYSE sessions 1928 to 2029 | good from 1998 (dates before 1965 are not event days; S&P, MSCI and most Nasdaq-100 dates follow a rule) | `load_events`, `load_nyse_calendar`, `scheduled_closes`, `load_expiries`, `load_auctions`, `load_first_release` |
+| us_stocks_delisted, filings | stock tests with delisted names, earnings dates | in work | | |
+
+## Rules that are easy to get wrong
+
+- Daily bars are known at the close. With the repository's lag 1, a signal uses data through t-1 and fills at the close of t.
+- VIX and its family close at 16:15 ET; VX settled at 16:15 ET until 2020-10-23 and at 16:00 since.
+- Asian and European index closes of day t are known before the US close of day t; US-listed country funds do not have
+  the same daily range as their index (correlation of the range position 0.0 to 0.3 for Europe and Asia).
+- Published portfolios (french, osap, jkp) are formed at the close they are bought at. Shifting them does not repair that.
+- Crypto rows are dated by the UTC day that has ended.
+- `load_fred` returns rows dated by the first day a value may be used (observation date plus lag). For the observation date pass
+  `as_of_available=False`; do not add another lag on top of the default.
+- Metadata (listed, dollar volume, name) are of December 2026 and never a selection criterion for the past.
+
+## Terms, and what holds until the owner decides (rulings of the main session, 22 December 2026)
+
+- **Nothing in `ext/` may be published or committed.** French and AQR forbid redistribution, OSAP is CC BY 4.0, JKP is
+  CC BY-NC 4.0, Binance's archive is non-commercial with permission for trading one's own money.
+- **Cboe, on hold:** the website terms allow one personal, non-commercial copy, and otherwise forbid storing the material in a
+  retrieval system or using it to verify other data without written consent. The files stay as the one local copy, there
+  are no further downloads, **no test uses them** and nothing derived from them is published.
+- **futures_proxies (pysystemtrade):** the rights to the prices are unclear. Local use in the pre-registered tests only;
+  aggregate statistics may be published, series never.
+- **stockanalysis.com, on hold:** its terms restrict automated access. No further requests. The muni distributions taken from
+  it stay, marked with their source quality.
+- **sec.gov** refused our agent without contact details, **bls.gov** refuses bots: nothing was downloaded with our scripts, and no
+  contact details are sent.
+- **Yahoo** data come through yfinance, whose default session imitates a browser; Yahoo attaches no licence.
+
+`common.fetch` raises an error for new requests to the hosts on hold or refusing.

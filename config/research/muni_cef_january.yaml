@@ -1,0 +1,17 @@
+# Constants of the frozen rule, taken from the "Exact rule" paragraph of
+# docs/research/next-level/prereg/muni_cef_january.md (frozen). They are the pre-registered rule,
+# not tunable parameters: changing one is a different rule. The grid, the universe, costs and the
+# periods are read from the front matter of that file.
+hedge_symbol: MUB
+min_returns: 250
+min_close_raw: 5.0
+dollar_volume_sessions: 60
+min_dollar_volume: 500000
+sessions_before_month_end:
+  last_session: 0
+  fifth_last: 4
+# Clarification C9, the two replication sets only (never development or locked): which Januaries
+# count is decided on the data of the EARLIER entry.
+c9:
+  decided_at: fifth_last
+  state_min_eligible: 3

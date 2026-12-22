@@ -1,0 +1,21 @@
+# ind_trend: the constants of the frozen rule (docs/research/next-level/prereg/ind_trend.md).
+# Not tunable: a changed number here is a different rule. The grid, the costs and the periods
+# stay in the front matter of the pre-registration and are read from there.
+
+channels:                       # (n, m): closes of the upper and of the lower band
+  channel_20_40: [20, 40]
+  channel_40_80: [40, 80]
+  channel_80_160: [80, 160]
+channel_width: 2.8              # times the mean absolute daily change
+return_lookbacks: [21, 63, 126, 252]   # return_signs, sessions
+average_days: 200               # average_200
+vol_days: 63                    # sd_63
+min_returns: 260                # returns through d before a column is available
+band: 0.2                       # trade if |target - held weight| > band x target
+
+country_set:                    # replication "country_indices": one index per country
+  symbols: ["^GDAXI", "^FTSE", "^FCHI", "^IBEX", "FTSEMIB.MI", "^AEX", "^BFX", "^ATX", "^SSMI",
+            "^N225", "^HSI", "000001.SS", "^AXJO", "^GSPTSE", "^BVSP", "^MXX", "^KS11", "^TWII",
+            "^BSESN", "^STI", "^JKSE", "^KLSE", "^TA125.TA", "XU100.IS"]
+  total_return: ["^GDAXI", "^BVSP"]    # the others are price indices
+  dividend_year: 0.025          # price indices: dividend_year / 252 added to every session's return
