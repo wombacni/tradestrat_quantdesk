@@ -1,0 +1,20 @@
+# Constants of the frozen rule of docs/research/next-level/prereg/tsy_eom.md that its front matter
+# does not hold as numbers, taken from its text and from prereg/CLARIFICATIONS.md (C1). They are
+# the pre-registered rule, not tunable parameters: changing one is a different rule. The grid, the
+# universe, the costs and the periods are read from the front matter of that file.
+
+weights:                        # "Exact rule": weight at entry (front matter "sizing", in words)
+  IEF: 1.00
+  TLT: 0.50
+
+replication:                    # "Replication, exact"
+  k: [2, 3, 4, 5]               # averaged
+  target_vol: 0.10              # weight = target_vol / (sd x sqrt(year_days))
+  vol_days: 252                 # returns in sd, and needed to enter
+  year_days: 252
+  max_gap_days: 5               # calendar days, inside a window and from tau to the month end
+  falsifier_t: 1.5              # falsifier 1: t below this, or the wrong sign
+  information_without: CH10     # C1: net without this market, information only
+
+sensitivity_ief_bps: 2          # "Costs": labelled sensitivity, never the headline
+whole_shares_capital: 100000    # "Implementation", USD

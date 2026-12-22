@@ -1,0 +1,78 @@
+# Constants of candidate xs_premia (team T4): the numbers of prereg/xs_premia.md and the readings of
+# prereg/CLARIFICATIONS.md C7, each in one place. Nothing here is tuned. The grid, the costs, the
+# periods, the cash treatment and the ETF universe are read from the pre-registration itself.
+# (The one-time gate keeps its own constants in scripts/nl/tests_xs_premia/gate.py.)
+
+rule:
+  # Row date d = F-1, the session before the fill day F. "Close of session F-k" lies k-1 sessions
+  # before d (C7.7).
+  momentum_end: 21                 # TR(F-22)
+  momentum_starts:
+    m12: [252]                     # TR(F-253)
+    blend: [63, 126, 252]          # F-64, F-127, F-253: ranked, averaged, ranked again (C7.3)
+  value_start: 1281                # value = -(P(F-22) / P(F-1282) - 1)
+  yield_window: 252                # ETFs: ex-dates in the 252 sessions through F-1
+  vol_windows: {sd_63: 63, sd_252: 252}
+  cov_window: 252                  # bucket volatility: sample covariance (C7.5)
+  min_returns: 253                 # an instrument joins: returns through F-1
+  min_returns_value: 1282          # its value signal joins
+  min_ranked: 2                    # fewer members with a signal: signal missing (C7.1)
+  min_bucket: 3                    # members with a z, else no weight (C7.4)
+  tie: 1.0e-12                     # z of a bucket no further apart than this: all equal, no weight
+  fill_sessions: [1, 6, 11, 16]    # sessions of the month on whose close orders fill (C7.6)
+  tranches: 4
+  min_instruments: 8               # first fill day with this many joined sets all four tranches
+
+etf_buckets:
+  countries:
+    signals: [momentum, value, yield]
+    members: [SPY, EWJ, EWG, EWU, EWQ, EWL, EWI, EWP, EWN, EWD, EWA, EWC, EWH, EWS, EWY, EWT,
+              EWZ, EWW, EZA]
+  sectors:
+    signals: [momentum, value, yield]
+    members: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+  bonds:
+    signals: [momentum, yield]
+    members: [IEF, TLT, TIP, LQD, HYG, EMB, BWX]
+  commodities:
+    signals: [momentum]
+    members: [GLD, SLV, DBB, DBE, DBA]
+
+# NYSE sessions known in advance, for the session numbers of the ETF rule, on top of
+# quantdesk.feeds.calendar.holidays("XNYS"). Days of mourning were announced before the day;
+# the storm and attack closures were not and therefore stay planned sessions (as in C5.9, C8.3).
+calendar:
+  juneteenth_from: 2022
+  mlk_from: 1998
+  announced_closures: [1994-04-27, 2004-06-11, 2007-01-02, 2018-12-05, 2025-01-09]
+  unplanned_closures: [2001-09-11, 2001-09-12, 2001-09-13, 2001-09-14, 2012-10-29, 2012-10-30]
+
+futures:
+  calendar_market: SP500           # its dates without Saturdays and Sundays (C7.10)
+  yield_sessions: 63               # mean of the carry yields of the last 63 sessions
+  capital: 100000                  # contracts are fractional: changes nothing
+  ticks_per_side: 1
+  buckets:
+    equity:
+      signals: [momentum, value, yield]
+      members: [SP500, DAX, FTSE100, HANG, IBEX, SGX]
+    bonds:
+      signals: [momentum, yield]
+      members: [US10, BUND, GILT, JGB, CAD10, CH10]
+    commodities:
+      signals: [momentum]
+      members: [GOLD, SILVER, COPPER, PLAT, PALLAD, CRUDE_W, GAS_US, HEATOIL, GASOILINE, CORN,
+                WHEAT, SOYBEAN, SUGAR11, COCOA, COTTON2, LIVECOW, LEANHOG]
+    currencies:
+      signals: [momentum]
+      members: [AUD, CAD, CHF, EUR, GBP, JPY, MXP]
+
+statistics:
+  n_boot: 2000                     # protocol section 4: at least 2,000 draws
+
+falsified:                         # prereg falsified_if
+  replication_t: 1.5               # futures: net Sharpe <= 0 or t below this
+                                   # development: mean net excess return below zero
+
+shares:
+  capital: 100000                  # whole-share run of the average book (run_shares.py)

@@ -7,6 +7,7 @@ import {
   isNum, fNum, fSg, fPct, fSgnPct, dir, dShort, dLong, thousands, VLABEL, VORDER, VEXPLAIN, STAGES, STAGE_LABEL, METRIC,
   pill, famLabel, uniLabel, checksOf, more, bindMore, auditTag, AUDIT, TWO_JUDGMENTS, DSR_EXPLAIN, dsrHot, isExcess, sharpeName,
 } from "./lab-kit.js";
+import { PROGRAMME, REPORT } from "./programme-2026-12.js";
 
 const shortName = (n) => String(n).split("·").pop().trim();
 const trunc = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
@@ -130,6 +131,17 @@ function headRow() {
   return `<div class="lb-row lb-head" role="row">${COLS.map(cell).join("")}</div>`;
 }
 
+/** The pre-registered ideas of December 2026: one line each. None passed, so none has a leaderboard row. */
+function programmePane() {
+  const f = (v) => v.toFixed(2).replace("-", "−");
+  const row = (r) => `<tr><td><b>${esc(r.name)}</b><small>${esc(r.idea)}</small></td><td class="r n">${f(r.dev)}</td><td class="r n">${f(r.later)}</td><td>${esc(r.check).replace(": -", ": −")}</td><td>${esc(r.why)}</td></tr>`;
+  return `<section class="pane" aria-label="New ideas, December 2026">
+      <div class="ph"><h2>New ideas, December 2026</h2><span class="r">${PROGRAMME.length} tested, none passed</span></div>
+      <div class="pad"><p class="lede-s">Rules and requirements were fixed before the first test, and the later years stayed closed until each rule was final. No idea met every requirement, so none is traded. Worth watching: the premium portfolio, month-end Treasuries and the crypto trend. <a class="go" href="${REPORT}" target="_blank" rel="noopener">Read the report (PDF)</a></p>
+      <div class="scroll-x"><table class="prog"><thead><tr><th>Idea</th><th class="r">Sharpe before</th><th class="r">Sharpe later</th><th>Check elsewhere</th><th>Why it did not pass</th></tr></thead><tbody>${PROGRAMME.map(row).join("")}</tbody></table></div></div>
+    </section>`;
+}
+
 export async function labDesk(view, ctx) {
   const lab = await getJSON("data/lab.json").catch(() => null);
   const all = lab?.strategies || [];
@@ -167,6 +179,8 @@ export async function labDesk(view, ctx) {
       ${nVar ? `<div class="more-wrap"><button class="linkb" id="lb-variants" aria-pressed="${ui.variants}"></button></div>` : ""}
       <div class="legendline"><span><i class="lg-dot"></i> result</span><span><i class="lg-line"></i> 95% range</span><span><i class="lg-zero"></i> zero = no edge</span><span>Sharpe above the T-bill unless marked</span><span>IR = information ratio against the benchmark</span><span class="hint">Tap a column title to sort and see what it means.</span></div>
     </section>
+
+    ${programmePane()}
 
     <div class="stackv">
       <section class="pane" aria-label="Risk and return">

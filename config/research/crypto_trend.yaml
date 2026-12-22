@@ -1,0 +1,33 @@
+# crypto_trend: constants of the frozen rule (docs/research/next-level/prereg/crypto_trend.md, "Exact
+# rule") and the readings of what it leaves open (rulings C4 in CLARIFICATIONS.md). They are the
+# pre-registered rule, not tunable parameters: changing one is a different rule. Grid, costs, periods,
+# cash and the 5% mix weight are read from the front matter of the frozen file.
+vol_days: 90            # daily returns in the volatility
+days_per_year: 365
+vol_target: 0.25        # per coin, before the coin's share
+weight_cap: 1.0         # no leverage at Alpaca crypto
+band: 0.2               # order when |target - held| > band x target
+
+# Share of the sleeve per coin: half each for BTC and ETH; old_coins 1/8 each, fixed (C4.10): a coin
+# not yet listed or already delisted leaves its eighth in cash. btc_before_the_paper: BTC at 0.5.
+coin_share: {BTC: 0.5, ETH: 0.5, LTC: 0.125, XRP: 0.125, XMR: 0.125, BCH: 0.125, ETC: 0.125,
+             DASH: 0.125, ZEC: 0.125, EOS: 0.125}
+
+# Readings of open points, ruled in C10.4
+orders_need_a_trade: true  # a coin without a trade on the decision day places no order that day
+delisting_return: 0.0      # return booked the day after the last price of a delisted coin (= cash)
+
+# A coin's rows before its first day are dropped (ruling C10.2). EOS: Kraken has no trade from
+# 2017-08-22 to 2018-02-15, and the +664% "return" across that hole is an artefact of the hole. Its
+# series ends on 2025-06-30 (swapped 1:1 into another token): delisting return 0% above.
+first_day: {EOS: 2018-02-16}
+
+# Liquidity, reported only (C10.5): the share of days on which an order of this size was above this
+# share of the day's dollar volume.
+liquidity: {order_usd: 5000, max_share_of_volume: 0.01}
+
+# One source per coin (exchange of bench data ext/crypto), no splicing. Data sheet
+# docs/research/next-level/data/crypto.md accepted in C10.1: BTC and ETH from Bitstamp as the frozen
+# file says, the old coins from the Kraken archive. null = no real data is loaded.
+sources: {BTC: bitstamp, ETH: bitstamp, LTC: kraken, XRP: kraken, XMR: kraken, BCH: kraken,
+          ETC: kraken, DASH: kraken, ZEC: kraken, EOS: kraken}

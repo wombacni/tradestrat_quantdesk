@@ -1,0 +1,155 @@
+# What the 13 frozen pre-registrations say in their TEXT and RULINGS, in the form the bench reads.
+#
+# The files in docs/research/next-level/prereg/ are frozen byte for byte and their front matter has no field for these points.
+# This file only ADDS: it can never replace a value of the front matter (the parser refuses it). `why` names the sentence it
+# comes from. prereg.freeze() pins the entry's hash next to the hash of the file. New pre-registrations can carry the same keys in
+# their own front matter instead.
+#
+# "text" for costs or cash: the text states them in a form the front matter cannot hold (futures: ticks and fee). The bench then
+# does not compare them, it reports what was run.
+
+crypto_trend:
+  warmup_days: 451   # 360 closes for the longest channel, 90 returns, one day
+  why: "Exact rule: a cell needs n closes and 90 returns; dev_start 2015-01-01"
+
+eq_composite:
+  ppy: 12
+  lag: 0
+  replication:
+    developed_outside_us:
+      ppy: 12
+      lag: 0
+      grid: {groups: [all_ten, fundamental_five, price_five], reset: [monthly, quarterly]}
+  why: "Monthly data, run at lag=0, labelled upper bound; replication: source dropped (6 cells); ruling: ppy 12"
+
+ind_trend:
+  warmup_days: 261
+  why: "Exact rule: available industries have 260 returns; development starts in 2000"
+
+index_reversal_live:
+  lag: 0
+  execution: intraday_1540
+  max_tier: B
+  replication:
+    mid_and_small_caps_lag1: {lag: 1}
+  add_replication:
+    - name: dax_minute_bars
+      dataset: "^GDAXI 1-minute bars"
+      start: 2013-10-01
+      end: 2026-12-11
+      reason: "used in this project for opening-range rules only, never for a reversal rule"
+      lag: 0
+      execution: intraday_1540
+      costs: {bps: 2, borrow_bps: 50, financing_spread: 0.015}
+  why: "Rulings on timing and on the added replication; 'Not blind at all': Tier A is not reachable for this proposal"
+
+loser_eom:
+  alpha_t: 3.0
+  replication:
+    emerging_and_canada: {grid: {}, lag: 0, skips_month: true, costs: text, cash: text}
+    us_before_1980: {grid: {}, lag: 0, skips_month: true, costs: text, cash: text}
+  why: "Ruling: alpha t of 3.0; replication, exact: one series per set, published portfolios; amendment A5"
+
+mom_div:
+  replication:
+    big_winners_outside_us: {ppy: 12, grid: {}, lag: 0, skips_month: true, costs: text, cash: text, evaluate_from: 2010-01-01}
+    big_winners_us_before_2005: {ppy: 12, grid: {}, lag: 0, skips_month: true, costs: text, cash: text}
+  why: "Replication, exact: monthly, one series each, no grid; non-US set evaluated from 2010-01, earlier years are shown only; amendment A5"
+
+multi_premium:
+  add_costs:
+    bps:
+      CRYPTO_SLEEVE: 0
+      AFB: 15
+      BMN: 15
+      BTT: 15
+      DMB: 15
+      DSM: 15
+      DTF: 15
+      EIM: 15
+      EOT: 15
+      ETX: 15
+      EVN: 15
+      FMN: 15
+      IIM: 15
+      IQI: 15
+      LEO: 15
+      MFM: 15
+      MHD: 15
+      MHF: 15
+      MMD: 15
+      MMU: 15
+      MQY: 15
+      MUA: 15
+      MYI: 15
+      NAD: 15
+      NBH: 15
+      NDMO: 15
+      NEA: 15
+      NIM: 15
+      NMCO: 15
+      NMI: 15
+      NMZ: 15
+      NUV: 15
+      NUW: 15
+      NVG: 15
+      NXP: 15
+      NZF: 15
+      OIA: 15
+      PML: 15
+      PMM: 15
+      PMO: 15
+      RFM: 15
+      RFMZ: 15
+      RMI: 15
+      RMM: 15
+      RMMZ: 15
+      SBI: 15
+      VGM: 15
+      VKI: 15
+      VKQ: 15
+      VMO: 15
+  replication:
+    core_and_trend_before_etfs: {grid: {vol: [sd_252, sd_756]}, costs: text, cash: text}
+  why: "Exact rule 3: K4 is one synthetic instrument, no further cost here; exact rule 5: municipal funds 15 bp; replication: no overlays"
+
+muni_cef_january:
+  warmup_days: 262   # 250 returns through F_in - 1
+  unit: window
+  conditions: [last_session_half_positive_in_development, last_session_half_positive_in_locked_januaries]
+  replication:
+    national_funds_before_mub: {grid: {selection: [all, ytd_losers], entry: [last_session, fifth_last], hedge: [0.0]}}
+  why: "Eligible: at least 250 returns; rulings: January windows as the unit of criterion 7, last_session half positive; unhedged before MUB"
+
+rb_core:
+  replication:
+    us_before_etfs: {grid: {assets: [three], vol: [sd_63, sd_252, sd_756]}, costs: text, cash: zero}
+    uk: {grid: {assets: [three], vol: [sd_63, sd_252, sd_756]}, costs: text, cash: zero}
+  why: "Replication, exact: three only, cash zero and rf = 0, 5 bp for the market, futures by ticks"
+
+stockbond_flow:
+  max_tier: B
+  factor_gate: true
+  replication:
+    uk: {grid: {leg: [threshold, calendar, both]}, costs: text, cash: text}
+    germany_and_japan: {grid: {leg: [threshold, calendar, both]}, costs: text, cash: text}
+  why: "Replication, exact: three leg cells; amendments A6 (alpha also against SPY, IEF and rev5) and A8"
+
+tsy_eom:
+  replication:
+    non_us_bond_futures: {ppy: 12, grid: {}, costs: text, cash: text}
+    us_note_futures_before_the_paper: {ppy: 12, grid: {}, costs: text, cash: text}
+  why: "Replication, exact: series per month, equal average over the markets"
+
+xa_trend:
+  replication:
+    futures_before_etfs: {grid: {rule: [return_sign, moving_average, breakout], speed: [fast, slow]}, costs: text, cash: text}
+    futures_many_markets: {grid: {rule: [return_sign, moving_average, breakout], speed: [fast, slow]}, costs: text, cash: text}
+  why: "Replication, exact: only the 6 cells of rule x speed"
+
+xs_premia:
+  side_reads:
+    - {name: aqr_gate, dataset: "ext/aqr value_and_momentum_everywhere_factors_monthly", start: 2013-01-01, end: 2018-12-31, ppy: 12, lag: 0}
+  replication:
+    futures: {costs: text, cash: text}
+  why: "Gate, one registered read before anything else (purpose robustness)"

@@ -1,0 +1,54 @@
+{
+ "p": {
+  "crypto_trend": 0.00012353980246248487,
+  "eq_composite": 0.8341716006292501,
+  "ind_trend": 0.0019266942307102515,
+  "index_reversal_live": 0.2841505845364694,
+  "loser_eom": 0.451204677238805,
+  "mom_div": 0.6182542838934892,
+  "multi_premium": 0.008072892194935595,
+  "muni_cef_january": 0.005265584335820208,
+  "rb_core": 0.012224049981595634,
+  "stockbond_flow": 0.4437334249090234,
+  "tsy_eom": 0.00032586859145368685,
+  "xa_trend": 0.04512737684340319,
+  "xs_premia": 0.9821954449489455
+ },
+ "bh": {
+  "rejected": {
+   "crypto_trend": true,
+   "eq_composite": false,
+   "ind_trend": true,
+   "index_reversal_live": false,
+   "loser_eom": false,
+   "mom_div": false,
+   "multi_premium": true,
+   "muni_cef_january": true,
+   "rb_core": true,
+   "stockbond_flow": false,
+   "tsy_eom": true,
+   "xa_trend": true,
+   "xs_premia": false
+  },
+  "p_adjusted": {
+   "crypto_trend": 0.0016060174320123033,
+   "eq_composite": 0.9036859006816876,
+   "ind_trend": 0.008349008333077756,
+   "index_reversal_live": 0.4617446998717628,
+   "loser_eom": 0.5865660804104464,
+   "mom_div": 0.7306641536923055,
+   "multi_premium": 0.02098951970683255,
+   "muni_cef_january": 0.017113149091415675,
+   "rb_core": 0.026485441626790538,
+   "stockbond_flow": 0.5865660804104464,
+   "tsy_eom": 0.0021181458444489644,
+   "xa_trend": 0.08380798556632021,
+   "xs_premia": 0.9821954449489455
+  },
+  "p_threshold": 0.04512737684340319,
+  "critical_value": 0.05384615384615385,
+  "n_rejected": 7,
+  "m": 13,
+  "q": 0.1
+ }
+}
