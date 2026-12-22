@@ -1,243 +1,277 @@
 # Dashboard design
 
-A calm terminal: neutral dark grey and white, one market table at a time, a sentence that says what the day
-was, and numbers that explain themselves. When in doubt, show less. The approved mock-up is
-`design/concept-terminal-modern.html`.
+Bento desk: four boards of tiles, each tile one question, each opening into a full view with everything behind
+it. Neutral dark grey and white, figures before words. The decisions and the plan are in
+[REDESIGN.md](REDESIGN.md); the approved mock-up is `design/alt-3-bento.html`. The previous design is kept in git
+only (tag `site-design-2026-12-22`). The page is `site/index.html`; `site/next/` only forwards to it, with query
+and hash.
 
 ## Principles
 
-- **A headline sentence per page**, generated from the data (the single most relevant move with its
-  day, the sector leaders, the S&P 500 volatility level, how many results passed). Never hard-coded;
-  a quiet day gets a quiet sentence.
-- **One table at a time.** Market tabs: Top moves, Equities, Commodities, Rates, Sectors. The selected
-  row is inverse video; the Selected panel next to it gives one plain sentence and a chart (the
-  price history in the JSON for that asset; no chart when there is none).
-- **Numbers explain themselves.** Every figure has a plain label; where the meaning is not obvious
-  (times a normal day, basis points, Sharpe ratio, information ratio, deflated Sharpe, 95% range)
-  it has a short explanation on the (i) button or in the Selected sentence. All explanations use one
-  component (see "Explanations, clamps and caps"); a bare `title="..."` is never used, because it does
-  nothing on a phone.
-- **Little text by default.** Prose is cut to a few lines with "More", long lists show their first rows
-  with "Show all N". Nothing is removed: every caveat, reason and method note stays one tap away from
-  where it belongs, and markers ("Synthetic data", "In sample", "superseded", "not tradable") stay visible.
-- **Cards in one row are equally tall** at every width at which they share the row, and their content
-  fills them (charts use the fill mode).
-- **Colour means one thing.** Green/red = direction only. One soft blue (`--note`) marks anything
-  unusual (beyond 2 times a normal day, the top or bottom 5% of the year). No orange or amber, no
-  gradients on panes, no glow. Series colours for multi-line charts are a separate categorical
-  palette (never traffic-light colours), 3:1 or better on both pane colours.
-- **Geist for text, Geist Mono for every figure** (tabular). Both self-hosted in
-  `site/assets/fonts/` (SIL OFL). Panes are 16px-rounded, rows 46-54 px, hairline borders.
-- **Phone first.** Header: brand and three round buttons (search, exchanges as a dot with the number open,
-  theme); search opens a full-width field over the header. At the bottom one floating dock holds the ticker
-  (Market pages) and the destinations (Market, Strategies, History); the page's bottom padding follows its
-  real height (`--dock-space`). iOS safe areas everywhere;
-  tables drop their least important column (the "3.3x" figure); tab rows scroll sideways without a
-  scrollbar and fade at the edge that has more; touch targets are 44 px (small controls extend their hit area); charts keep the
-  crosshair by touch while vertical scrolling works; tooltips are clamped to their chart; no
-  horizontal page scroll at any width. Pinch and double-tap zoom are blocked; the manifest and
-  `theme-color` use the background colour. Order on a phone: headline, table, Selected, the rest.
-- **Keyboard.** `/` focuses find, left/right switch table, up/down move the selection, Escape clears.
-- **No framework, no build step.** `charts.js` and everything else are dependency-free.
+- **Weak results are shown.** Passed, not proven, no edge, trails benchmark and loses are all listed; retired
+  strategies stay (muted name); what has not passed is not left out.
+- **Marks stay visible** beside the figure they qualify: "Paper money" (no real money), "Synthetic data" and
+  "Synthetic benchmark" (the figures are not real), "In sample" (settings chosen on the very years shown),
+  "superseded" (measured the old way, since corrected), "not tradable" (a dash and the reason instead of the
+  figure), "total" (no figure above the T-bill). The test result and the audit verdict are two separate
+  judgments.
+- **Nothing is dropped, less is open.** A tile is a small instrument; caveats, reasons and method texts are one
+  tap away (see "Explanations"). No bare `title="..."` to explain something: it does nothing on a phone.
+- **A headline per board**, generated from the data, never hard-coded; a quiet day gets a quiet sentence.
+- **Every price says when it is from**: a clock time (Berlin) while its market trades, otherwise the day of the
+  close. A flagged price carries "!" and its reasons on a tap. All times are Berlin time.
+- **Colour.** Green/red mean direction, and also open exchanges and the results "passed" and "loses". The soft
+  blue `--note` marks what deserves a second look: a move of twice a normal day or more, a reading at the edge of
+  its year, "In sample", a correction or warning, a book awaiting approval. No orange or amber, no glow.
+- **Geist for text, Geist Mono for every figure** (tabular), self-hosted in `site/assets/fonts/` (SIL OFL).
+  Depth comes from surface tone, not borders or shadows.
+- **Phone first.** iOS safe areas, pinch and double-tap zoom blocked, no horizontal page scroll (wide tables and
+  pill rows scroll in their own box, pill rows fading at the edge that has more).
+- **Keyboard.** `/` opens the menu at the search field, `1` to `4` switch boards, Esc closes (explanation first,
+  then menu or panel), arrow keys move along switches and pill rows, the tabs of the market list and the points
+  of the charts.
+- **No framework, no build step, no dependencies.**
 
 ## Tokens (`site/assets/style.css`)
 
-| Role | Dark | Light |
+| Role | Token | Dark | Light |
+|---|---|---|---|
+| Page / tile / deep tile | `--bg` `--surface` `--deep` | `#121212` `#1b1b1b` `#161616` | `#efefed` `#fbfbfa` `#e6e6e3` |
+| Raised / pressed / hairline | `--raised` `--press` `--line` | `#262626` `#303030` `#333333` | `#ececea` `#e0e0dd` `#d6d6d2` |
+| Text / secondary / faint | `--text` `--sec` `--faint` | `#f4f4f4` `#a8a8a8` `#6a6a6a` | `#161616` `#5c5c5c` `#8f8f8c` |
+| Globe land dots | `--land` | `#5a5a5a` | `#a3a3a0` |
+| Up / down | `--up` `--down` | `#58d39b` `#ff7b72` | `#0f7a48` `#c2362c` |
+| Unusual / text on it | `--note` `--on-note` | `#9db2ff` `#101321` | `#4257c9` `#ffffff` |
+| Band fills (inner, outer) | `--band1` `--band2` | `.13` `.07` | `.12` `.06` |
+
+Radii `--r` 20px (tiles) and `--r-in` 14px; `--gap` 12px; `--pad` 16 / 24 / 32px, `--row` 60 / 72 / 78px and tile
+padding `--tp` 14 / 18 / 18px (below 760 px / from 760 / from 1080). The series colours of the research charts
+(strategy blue, equal-weight universe teal, benchmark grey) are in `charts-lab.css`, the eight of the log's "Live
+builds" charts in `research-views.css`.
+
+Theme: `?theme=light|dark`, else the saved choice, else the system's (followed while nothing is saved). The
+`theme-color` values are repeated in `index.html` and `shell.js`, the dark one also in `manifest.webmanifest`.
+
+## Tiles
+
+`tiles.js` builds them: a header (title, optional small value on the right) and a body, usually one drawing made
+at real pixels (`viz.js`). A tile's title link covers the whole tile; rows inside it (`rowlink`) and (i) buttons
+are targets of their own.
+
+**The filled tile.** Every board has exactly one tile filled with the accent (class `signal`), so that it is not all
+grey (owner, 22 Dec 2026): its criterion tile when the criterion fires, otherwise its most important tile.
+
+| Board | When the criterion fires | Otherwise |
 |---|---|---|
-| Page / pane / raised / hairline | `#121212` / `#1b1b1b` / `#262626` / `#333333` | `#f4f4f2` / `#ffffff` / `#f0f0ed` / `#e4e4e0` |
-| Ink / muted | `#f4f4f4` / `#a8a8a8` | `#101114` / `#686d75` |
-| Selection (inverse video) | ink on `#f4f4f4`, text `#121212` | `#101114`, text `#ffffff` |
-| Note (unusual) | `#9db2ff` | `#3d5bd9` |
-| Up / down | `#58d39b` / `#ff7b72` | `#0a8548` / `#d4382f` |
-| Globe land dots | `#444444` | `#c2c2bc` |
-| Series 1-8 | `#6ea8fe #2dd4bf #b197fc #f783c5 #c5d86d #56c2e6 #cbbfa8 #a3a9b3` | `#2f6bd6 #0e8f82 #7550e0 #d0357f #728a0e #0a7ba0 #8a7b5f #6b7280` |
+| Desk | biggest move, at 2x a normal day or more | Nasdaq 100 in the row of index tiles |
+| Markets | signals, when there is one | against a normal day |
+| Research | test results, when a strategy has passed | closest to passing |
+| Paper | no criterion | account |
 
-`--accent`, `--warn` and `--hot` remain as aliases of `--note` for the family panels in `app.js`.
-Default theme: the saved choice, else dark. The dark palette can be changed in `:root` alone (plus the
-`theme-color` meta in `index.html` and `app.js`, the manifest and the fallbacks in `globe.js`): dock, sheets, popovers and
-skeletons take their colours from the tokens. No text below 12 px (chart ticks 11 px), no opacity on muted text.
+A filled tile gives the colour variables new values for itself (`style.css`), so its drawings follow; there
+direction is read from the sign, not from colour.
 
-## Explanations, clamps and caps
+**Grid.** Below 1080 px: 2 columns in reading order, rows of `--row`. From 1080 px: 12 columns, and each tile is
+placed by column and row (`at`). Heights are counted in rows:
 
-One component in `assets/util.js`, bound once on `document` (`initInfo`), so anything rendered later works too.
-With a touch screen or up to 760 px it is a **bottom sheet** (grab handle, at most 70% of the screen, closes by swipe,
-scrim, close button or Escape; the page behind does not move), otherwise a **popover** beside its trigger that flips and
-shifts to stay in the window. One is open at a time, focus goes in and comes back.
+| Size | From 1080 px (columns x rows) | Below (columns x rows) |
+|---|---|---|
+| small | 2 x 2 | 1 x 2 |
+| half | 3 x 2 | 1 x 2 |
+| wide | 6 x 2 | 2 x 2 |
+| medium | 3 x 4 | 2 x 4 |
+| large | 6 x 4 | 2 x 4 |
+
+A board may override the size below 1080 px, and the Paper board and the strategies tile set their own spans.
+The row of small market tiles (Desk, Markets) is one sideways snapping row below 1080 px and ordinary grid cells
+above. Below 1080 px the board switch floats at the bottom; from 1080 px it sits in the sticky top bar.
+
+## Boards and full views
+
+A tile opens into its full view: the whole screen below 760 px, a centred panel (at most 1180 x 800) above. The
+tile grows into the panel and shrinks back (not under reduced motion); the page behind does not move. The close
+button, Esc and a click beside the panel close it; on a phone also a pull down on its head. The back arrow (shown
+when a view was opened from a view) and the browser's Back go one view back.
+
+Addresses in brackets are optional. `parse()` and the views' `match()` in `router.js` and the view modules are
+the authority.
+
+| Address | Shows |
+|---|---|
+| `#/` | **Desk**: headline of the day; S&P 500, Nasdaq 100, Dow (fund DIA), Russell 2000 (fund IWM), VIX, US 10-year; Nasdaq 100 with expected range; biggest move; rotation; exchanges; paper book; test results; closest to passing |
+| `#/markets` | **Markets**: how many moved unusually; against a normal day; WTI, Brent, gold, EUR/USD, DAX, Nikkei; sectors; rotation; unusual stocks; Nasdaq 100 range; volatility; signals; backdrop; trading hours |
+| `#/markets/<ticker or yield key>` | one market |
+| `#/markets/list[/<tab>[/<period>]]` | market list: tabs `top`, `equities`, `commodities`, `rates`, `fx`, `sectors` |
+| `#/markets/volatility[/<group>]` | all assets |
+| `#/markets/rotation` | rotation map, flows, today vs S&P 500, risk appetite |
+| `#/markets/hours` | trading hours |
+| `#/markets/signals`, `#/markets/backdrop` | the signals (`notes` of `market.json`) and the backdrop readings (`regime`) |
+| `#/markets/sectors[/outliers]` | the eleven sectors, or the outliers of the whole market |
+| `#/markets/sector/<ETF or market>[/<unusual, leaders, laggards, largest>[/<1d, 1w, 1m, 3m, 1y>]]` | one sector or the whole market |
+| `#/markets/stock/<ticker>[/<span>]` | one stock |
+| `#/research` | **Research**: headline and facts; test results; pipeline; strategies by credibility; closest to passing; return and risk; correlation; new ideas; audit; log |
+| `#/research/list[/<result, audit or stage>[/<value>]]` | leaderboard |
+| `#/research/s/<id>[/<tab>[/<sub>]]` | one strategy: `overview`, `returns`, `risk`, `robustness`, `trades`, `history`, `method`, `live/<perf, signals, setup, research, returns>` |
+| `#/research/log[/<entries, builds or changes>]` | log: results, research log, live builds, site changes |
+| `#/research/map`, `#/research/correlation`, `#/research/ideas` | return and risk, correlation matrix, New ideas December 2026 |
+| `#/paper` | **Paper**: the books; before the first close the account split and one tile per book, afterwards all books in one tile, one tile per book, account, fills, model against account, money at work, positions |
+| `#/paper/<performance, shortfall, positions or fills>` | the paper book as a whole, four tabs |
+| `#/paper/<book>` | one book |
+
+**Old addresses** redirect: `#/m/vol/<ticker>` to the market, `#/m/vol` to all assets; `#/m/sectors`,
+`#/m/rotation`, `#/m/sector/...` and `#/m/stock/...` to the same under `#/markets/`; any other `#/m...` to the
+Markets board; `#/strategies` and `#/s` to `#/research`; `#/s/<id>/...` to `#/research/s/<id>/...` (and the
+earlier `perf`, `signals`, `setup`, `research` tabs to `live/...`); `#/history` to the log. Anything behind
+`#/paper/<book>` leads to the book.
+
+**History.** Each opened view is an entry of its own, so every view has an address that survives reload and can
+be shared; a pasted view address puts its board underneath. A tab or filter change inside a view replaces the
+address. `history.state` keeps the board, the open views and how deep the site's own entries go. Closing a view,
+or leaving an unknown address, never goes back past the site's first entry: where the site has no entry of its
+own to go back to, or the browser has dropped it from a full history, the board (or the view below) replaces the
+address (`replaceState`). An unknown address says "Nothing at this address." and shows a board. Each board keeps its
+scroll position.
+
+## Explanations
+
+One component in `util.js`, bound once on `document` (`initInfo`), so anything rendered later works too. Below
+760 px or with a touch pointer it is a **bottom sheet** (at most 70% of the screen; closes by swipe or tap on the
+handle, the scrim, the close button or Escape), otherwise a **popover** beside its trigger. One is open at a
+time; the focus goes back to the trigger on close.
 
 | Trigger | Content |
 |---|---|
-| `<button class="info-btn" data-info="ID">` | the hidden `<div class="info" id="ID">`; title from `data-info-title` or the nearest heading |
-| `(i)` of a figure strip (`figStrip`) or table row (`table`, `info`) in `lab-kit.js` | the explanation of that tile or row |
-| `tip(text, inner)` (`data-tip`) | plain text; also opens on hover with a mouse |
-| `auditTag(audit)`, the chip "Audit: improve" | verdict, meaning, reason, date and the note on the two judgments |
+| `data-info="ID"` (the (i) button, the audit chip, ...) | the hidden `<div class="info" id="ID">` |
+| `data-tip` (`tip()`) | plain text; also opens on hover with a mouse |
 
-Triggers inside a clickable row never navigate: the row is a `.rowlink` whose link `.rl` is stretched over it, with the
-buttons beside the link, not inside it. `clamp(html, { lines })` cuts prose and shows "More" only when something is cut.
-`capCls(k, n, phone)` and `more(id, total, n, { phone })` cap lists, optionally shorter on a phone; `disclose(label, html)`
-is a quiet disclosure. `onMount(selector, fn)` runs code for elements that appear later.
+`clamp()` cuts prose and shows "More" only when something is cut; `capCls()` with `more()` caps lists at
+"Show all N", optionally shorter on a phone; `disclose()` is a closed section (the Method tab's sections are
+closed below 760 px and open above).
 
-**Shell** (`assets/shell.js`, `assets/icons.js`): one icon set on a 24 px grid with a 1.6 px stroke; the selection pill of the
-dock, the header navigation and every `.tabs` strip slides to the new item; a view fades in over 160 ms and shows quiet
-skeleton panes when loading takes longer than 120 ms. `prefers-reduced-motion` turns all of it off.
+## What the views hold
 
-## Background globe and exchanges
+- **Markets data.** Headline and "Top moves" share one ranking (`lead.js`): first a main market at twice its
+  normal day or more (a sector, single currency or the VIX: three times); otherwise the stock market, unless it
+  moved less than an average day while another market moved at least 1.5 normal days; below half an average day
+  it is "A quiet day for stocks". Stock indices are also measured against an average day of the past year. Prices
+  marked as payout, stale, disputed, unconfirmed or roll suspected never make it. "Top moves" starts with the
+  headline's market, then the largest moves against a normal day; funds that only repeat an index, oil, gold or
+  silver are left out. Method: [MARKET.md](MARKET.md).
+- **One market**: price with expected ranges, each day against a normal day and the normal daily move over time
+  on one time axis with a linked crosshair; a range switch; figures, changes, volatility by horizon; for a sector
+  its figures against the S&P 500. A yield, or a price without its history file, shows the last 60 days instead.
+- **Sector radar** (end of day, monitoring only; design [SECTOR_RADAR.md](SECTOR_RADAR.md)). Sectors: one row
+  per sector, the fund as a bar and every stock as a tick, against the S&P 500 or absolute, 1D to 1Y. Sector:
+  five time spans, the line against the index, a scatter of stocks and the four lists. Stock: the lists it is on,
+  its line against sector and market, five spans, ten risk figures. Stale data names its date.
+- **Search** (in the menu behind the brand, with theme, data sources and data quality, and "Site changes"): at
+  most eight hits from markets, sectors, strategies, books and stocks. An exact ticker (or merged share class
+  such as GOOG) comes first unless the word begins a market's name ("dow"); "google" and "facebook" find Alphabet
+  and Meta.
+- **Leaderboard**: one row per strategy, most credible first, ten shown (six on a phone), then "Show all";
+  sorting and filters by test result, audit, stage, family and universe; overlay variants show on request, "Live config, not yet
+  evaluated" is a list of its own.
+- **Strategy**: head (test result, audit chip, stage, verdict sentence, "Out of sample" or "In sample" span),
+  headline figure, key figures with a period switch, then the tabs. "Trades" only with a trade log, "Live build"
+  only for a strategy in the live config; one without a research record shows an evidence note and the live
+  build. Where data is missing the element is hidden or says why.
 
-- `site/assets/globe.js` draws a slowly turning globe of grey land dots (2° Natural Earth mask,
-  public domain, embedded as a bitmask) behind the page. Panels are opaque, so it shows in the margins
-  and behind the headline: right of the headline on a laptop, behind and above it, dimmer, on a phone.
-  Canvas 2D, time-based, batched into 8 depth bands, paused when the tab is hidden, one still frame
-  for reduced motion, device pixel ratio capped at 2.
-- **Exchange markers:** one per exchange in `EXCHANGES` (`site/assets/exchanges.js`: NYSE, Xetra,
-  LSE, Euronext, SIX, JPX, HKEX, SSE, NSE, ASX) at its city. Green with a soft halo while open, small
-  and grey while closed, hidden on the far side; refreshed every 30 seconds. Six faint arcs remain.
-- **Status button** (top right): a green dot and "5 open", or a grey dot and "all closed". It opens
-  the exchange list: open exchanges first (soonest close first), then closed ones (soonest open first),
-  each with its city and the time it closes or next opens **in Berlin time**, plus a footnote that
-  public holidays are not modelled. A popover under the button on a laptop (also on hover, Escape and
-  outside click close it, reachable by keyboard); a bottom sheet with a scrim on a phone (tap outside,
-  tap or swipe the handle). On a phone the button shows the dot and the number only. There is no exchanges panel and no map in the page.
-  `?now=2026-12-11T14:30:00Z` on the URL previews the sessions at another moment.
+  | Family | Live build, Signals |
+  |---|---|
+  | Pairs | pair table with a chart per pair, or the active pairs of the portfolios; round trips |
+  | Momentum pullback | figures, watchlist of leaders with stage and pullback, trades |
+  | Opening | session statistics with a sample-size note |
+  | Swing, reversal | holdings and setups or the signal table, trades |
 
-## Pages
+- **Paper book**: all of it is labelled paper money. Before the first close it says "First close pending" and
+  shows the books without figures. A line needs two closes: until a book has them, "Six rule sets" and the Desk's
+  paper tile rank the books by return with a bar around zero, a book's tile shows its return and its benchmark's,
+  and the views say "The chart appears after the second close." Later a book with fewer closes than that is named
+  under the chart. A book's view: NAV of model, Alpaca paper account and benchmark, holdings,
+  signals, fills with slippage, momentum leaders, notes.
 
-**Market** · tabs Overview / Sectors & stocks / Rotation / Volatility (plain text tabs, no box).
-*Headline* (`assets/lead.js`, `pickLead`): the event of the day in one sentence, asked in this order. (1) Did a main market
-move at least twice its normal day, or a smaller one (a sector, a single currency, the VIX) three times? (2) Otherwise the
-stock market leads: the index with the most relevant move, and the sector that moved most in the same direction; (3) unless
-stocks moved less than an average day while another market moved at least 1.5 normal days. (4) Stocks below half an average
-day and nothing else: "A quiet day for stocks". Relevance = size x a weight per market (S&P 500 1.5, Nasdaq 1.2, DAX, gold,
-Brent 1.1, sectors 0.8, ...) x 0.7 for a move of an earlier day. Stock indices are also measured against an average day of
-the past year, because in a restless month "a normal day" grows and hides large moves. Prices marked as payout, stale,
-disputed or unconfirmed never make it. The table **Top moves** starts with the market of the headline, which is also the
-selected one, followed by the largest moves against a normal day; funds that only repeat an index, oil, gold or silver are
-left out. When price has left the high (or low) of the day by a quarter of a usual day, the sentence can name it. *Time of a price*: every figure on the
-Overview and on the tape says when it is from: a clock time with a green dot while its market trades, otherwise the
-day of the close. Closing prices and live prices are never on the same tab: *Sectors & stocks* has no tape.
-*Overview*: headline, the tabbed market table (tap the period at the top of a column to cycle 1 day,
-1 week, 1 month, This year; Sectors cycle 1 day, 5 days, 20 days) beside the Selected panel (one height, which does not
-change with the tab; the (i) there names source and cross-check of the price), then the pane **Nasdaq 100 · price with
-expected ranges**: the chart of the volatility page (`rangeChart`) from `market/_NDX.json`, dated "daily closes to ..."
-because it is not an intraday chart; left out when the asset or its file is missing. Above the table a strip of seven tiles with
-sparklines (scrolls sideways below 1100 px). The signal sentences (`notes`) of `market.json` are no longer shown.
-*Rotation*: rotation map (fills its card down to the last row of Flows; trails are faint until a sector is
-hovered, tapped or focused), flows, today vs S&P 500, risk-appetite spreads. *Volatility*: per-asset drill-down
-(`#/m/vol/<ticker>`) with expected ranges, daily moves against a normal day, normal-move history, volatility by horizon,
-and the list of all assets. Its three charts share one crosshair, linked by date (`chartGroup()`, option `sync`): a day marked in one is
-marked in the others with their own values. In one column they also share the date range and the plot margins (`align`),
-so a day sits at the same place in all three; in the month ahead only the price chart has values. Methods: [MARKET.md](MARKET.md). The date under the headline is the instant of the
-newest value on the page (`asof_newest`), in Berlin time; without it the last intraday bar, or, when a market
-is already newer than that session, the moment of the fetch. The Rotation page's intraday chart keeps its own
-session time and names the date when that session is not today.
+## Globe and exchanges
 
-**Sector radar** (`assets/radar.js`, end of day, monitoring only; design [SECTOR_RADAR.md](SECTOR_RADAR.md)).
-*Tab* `#/m/sectors`, with a note above it that says which close the figures are from: **Sectors** (one row per sector on one shared axis:
-a bar for the sector fund and a tick for each of its stocks, blue when unusual; stocks beyond the scale share a
-marker at the edge, with their number; horizon 1D to 1Y; "against S&P 500" or "absolute"; strongest and weakest)
-and **Outliers** (unusual, leaders, laggards of the whole market). Leaders and laggards say how large the move is
-for that list and span; only the unusual list shows the reason from the data. A short line counts the unusual
-stocks; its (i) compares that with a typical day and with the bell curve. The "Sectors" tile of the Overview shows the latest
-fund prices and opens the Sectors table there, not this tab. Without radar files the tab says so.
-*Sector view* `#/m/sector/<ETF|market>/<unusual|leaders|laggards|largest>/<1d|1w|1m|3m|1y>`: headline, the
-five horizons (difference, own move, × usual with its sign), the sector against the S&P 500, 3-month against
-1-week scatter (every stock, for the whole market all of the index), and the sortable stock list.
-*Stock view* `#/m/stock/<ticker>/<horizon>`: the lists it is on in words, relative line against sector and
-market, the five horizons with difference, own move and × usual against both, risk figures.
-"Own move" is what remains after the usual move with the sector or market; "× usual" sizes that, not the plain
-difference. Rows for it appear only when the data carries `own`. Stale data names its date instead of "the
-last session", also in the Outliers header.
-Changing tab or horizon replaces the address, opening a sector or stock adds one; the heading takes focus and
-the document title names the view. Back from a sector or stock returns the Overview to where it was scrolled.
-An address with a broken %-escape gets the overview or a "not found" message. The find box opens a stock by
-exact ticker (or merged share class such as GOOG) before anything else, unless the word is the first of a
-market's name ("dow"), and by name after everything else; spaces, dots, dashes and apostrophes are ignored, and
-"google" and "facebook" find Alphabet and Meta. On the radar's own tabs the arrow keys switch those tabs and
-leave the markets table alone.
+`exchanges.js` holds ten exchanges (NYSE, Xetra, LSE, Euronext, SIX, JPX, HKEX, SSE, NSE, ASX) with their
+regular sessions; public holidays are not modelled. `globe.js` draws a dotted globe (Natural Earth land,
+embedded as a 1° bitmask) on Canvas 2D: small in the Desk's Exchanges tile, large in "Trading hours", where it can
+be dragged, names the cities and has six faint arcs. Open exchanges are green with a halo, closed ones small and
+grey, those on the far side hidden. At most about 30 frames a second, no drawing while the tab is hidden, a
+still globe under reduced motion, device pixel ratio capped at 2. The view lists open exchanges first (soonest
+close first), then closed ones (soonest open first), with the time in Berlin; the Markets tile draws the day's
+sessions as lanes. `?now=2026-12-11T14:30:00Z` previews another moment.
 
-**Strategies** · the research desk (`#/strategies`, `assets/lab.js`), fed by `data/lab.json`. Top to bottom:
-a headline sentence from the data (how many strategies were tested, how many passed; the closest one and
-which of the three checks it misses by how much; two lines on a phone, then "More") and one facts line, "Last run <date>", whose (i) holds trials run, last research run and benchmarks;
-the **Paper book** (`assets/paper.js`, from `data/paper.json`; a head with the (i), the chip "Paper · no real money"
-and one status, "First close pending" or "as of <date>"; then one compact row per book with its version and
-status (active or awaiting approval) and, once there are closes, the return since start of the model, the Alpaca
-paper account and the benchmark; the net account view (net exposure per symbol, the shares that crossed between
-books at the last close, the unallocated line) is a closed "Net account" disclosure and appears only when one of
-the three has content; holdings, signals and the implementation shortfall are on the book's own page; without
-`paper.json` the section is not shown; a tap opens `#/paper/<book>`: NAV since start of model, Alpaca paper and
-benchmark, holdings, signals, the fills table with slippage in bp, and for the momentum book the top-20 leaders
-with 6-1 return, 52-week-high proximity and which are held; everything is labelled paper trading, not real
-money); the **leaderboard** (one row per strategy, most credible first, ten shown, six on a phone, then "Show all"; tap a column title to sort; the (i) "How to
-read this table" explains every column, the two judgments and the marks; filters: test-result chips, audit verdict, family and universe; columns: name with family and
-universe, test result (pill) with the audit verdict under it (square tag), the headline figure with its sub
-line (total-return Sharpe, "total" for records without a figure above the T-bill, "in sample", "vs
-unchanged" for overlays, "not tradable") and as a dot on its 95% range against a zero mark, CAGR, excess CAGR
-versus the benchmark, max drawdown, figure at double cost, deflated Sharpe, trials, a neutral growth
-sparkline ("no curve" for withheld records), last change; on a phone name, verdicts, dot-range and figure
-only, with the family and universe line dropped and the four pickers (audit, family, universe, sort) behind one "Filter" button. Retired strategies stay listed with a muted name); the
-**risk and return map** (volatility against CAGR, or max drawdown against Sharpe; SPY and QQQ as hollow
-reference points; hover or tap for numbers, a second tap opens the strategy; points hidden by the filters
-are greyed; one Sharpe basis for all points); the **correlation matrix** of headline-period daily returns
-(blank below `min_overlap_days`, tap or hover for the pair and its shared days; the sentence naming the
-most and least alike pair and the note on withheld records are in the (i); withheld records have no row); the **research pipeline** (strategies per stage)
-and **test results** (distribution, tap to filter); the **research log** (newest first, before and after
-figure, entries measured before a correction marked superseded, the note of an entry behind its "More", eight shown, five on a phone, then "Show all"). Captions and intro sentences of these cards are in each card's (i).
-**New ideas, December 2026** is a table on a laptop and short rows on a phone, each opening its check and the reason it did not pass. A strategy in the live
-config without a research record is listed under "Live config, not yet evaluated" and keeps its old page;
-the daily-backtest growth chart sits in a collapsed block at the bottom.
+## Files (`site/assets/`)
 
-**Strategy** · `#/s/<id>/<tab>` (`assets/tearsheet.js`). Strategies with a research record get the
-tearsheet, fetched from `data/lab/<id>.json` when the page opens; each tab renders when opened. Header: name,
-test result, the audit chip (tap for its reason), stage, the verdict sentence (two lines on a phone), universe,
-benchmark, "Out of sample" or "In sample" span, run date (on a phone one line, "vs SPY · 2016 to 2021 · run ...",
-with the fields behind "Details"); a **key figures** strip (Sharpe above the T-bill with range and total-return
-Sharpe under it, CAGR against the benchmark, excess return, max drawdown against the benchmark, information
-ratio with range, alpha with t, the figure at double cost, deflated Sharpe with trials; each has an (i)
-explanation; a phone shows four and "All figures", and keeps one sub-line per tile: the second one is in its (i)), then the comparison with the unchanged strategy where it exists, the line
-"Corrected on <date>" (old and new figure) and "Notes" (period, same-close upper bound), both one tap away; a period selector (labels from the record) that switches the figures, the side-by-side
-table and the Risk tiles. Chart captions and footnotes are in the card's (i). Tabs: **Overview** ("Test conditions" with
-"What was unseen" and "When it trades", both closed; growth of $1 on a log scale with strategy, benchmark,
-equal-weight universe and double-cost path and the out-of-sample and holdout spans labelled; underwater
-drawdown; calendar-year bars; side-by-side statistics), **Returns** (monthly heat map, calendar-year table,
-rolling 12-month return, Sharpe and excess, histogram of monthly returns), **Risk** (five deepest drawdowns,
-regimes: market up or down, calm or stormy, named stress windows; VaR, CVaR, capture, beta, alpha),
-**Robustness** (walk-forward folds with changed parameters highlighted and training against test bars,
-parameter sensitivity heat map with selectable axes and the chosen cell outlined, in-sample against
-out-of-sample scatter with the diagonal, cost curve with break-even, deflated Sharpe explained), **Trades**
-(only with a trade log: statistics, R-multiple histogram, exit reasons, recent trades), **History** (the
-runs with their ranges, timing and basis, older ones marked superseded, and the strategy's log entries), **Method** (data source, universe, costs,
-benchmark, caveats and known biases, data notes, the command to reproduce; each section is a disclosure with a
-count, closed on a phone and open on a laptop). A strategy that is also in the
-live config has a **Live build** tab with the daily backtest, signals, setup, research and returns of this
-build (`#/s/<id>/live/<perf|signals|setup|research|returns>`; old links such as `#/s/<id>/signals` redirect
-there). Strategies without a research record keep the previous page (evidence block, backtest, tabs).
-Where a field is null the element is hidden or says why (no benchmark prices, no trade log, regimes need 60
-headline days); a synthetic benchmark shows a banner. `components.json` of portfolio records is not shown.
-
-| Family | Panel (Live build) |
+| File | What it is |
 |---|---|
-| Pairs | pair table (z, β, cointegration p, half-life, position, trades, P&L); click a row for its z-score chart with entry/exit bands and its P&L |
-| Momentum pullback | holding / setup counts, win rate, holding days of winners and losers, watchlist of the leaders with stage pills and the pullback (in ATR) against the buy zone, latest trades with exit reason |
-| Opening | hit rate, profit factor, t-stat, how often the opening bias held, sample-size note, latest 20 sessions |
-
-The live-build tabs: Performance · Signals · **Setup** (the rules as a numbered stepper, the research
-papers, the Evolution card, raw parameters collapsed) · **Research** (best in-sample vs out-of-sample
-Sharpe, deflated Sharpe, IS-vs-OOS scatter of every parameter set) · Returns.
-
-**History** · research results over time (every row of `history/lab_log.csv`), Sharpe of each
-strategy's backtest per daily run, and the git commit timeline with tags.
-
-All times are shown in Berlin time (CET/CEST).
+| `app.js` | start: wires the shell, registers boards and views, starts the router |
+| `router.js` | addresses, boards, opening and closing views, history |
+| `shell.js` | top bar, board switch, brand menu with search and theme, the panel and its transition |
+| `tiles.js` | tile, strip, row link, skeleton and error state |
+| `viz.js` | drawings at real pixels (drawn again on resize) and SVG helpers |
+| `util.js` | loading, formats, Berlin time, explanations, clamps, "Show all" |
+| `icons.js` | the interface icons |
+| `style.css` | fonts, tokens, shell, grid, tiles, panel, explanations, motion |
+| `desk.js`, `desk.css` | Desk board; `desk.css` also styles trading hours |
+| `hours.js` | view: trading hours |
+| `markets-board.js` | Markets board |
+| `market-view.js`, `market.css` | view: one market |
+| `market-list.js` | view: market list |
+| `volatility-view.js` | view: all assets |
+| `readings-view.js` | views: signals and backdrop |
+| `markets.css` | Markets board, list, all assets, signals, backdrop |
+| `rotation-view.js`, `rotation.css` | view: rotation |
+| `sectors-view.js` | view: sectors and outliers |
+| `sector-view.js` | view: one sector or the whole market |
+| `stock-view.js` | view: one stock |
+| `radar.css` | the three radar views |
+| `research-board.js` | Research board |
+| `leaderboard-view.js` | view: leaderboard |
+| `strategy-view.js`, `strategy.css` | view: a strategy's head, key figures and tabs |
+| `strategy-overview.js`, `strategy-returns.js`, `strategy-risk.js`, `strategy-trades.js` | tabs Overview, Returns, Risk, Trades |
+| `strategy-robustness.js`, `strategy-history.js`, `strategy-method.js`, `strategy-live.js` | tabs Robustness, History, Method, Live build |
+| `strategy-deep.css` | styles of those last four |
+| `strategy-notes.js` | the plain-English note per research record on the Method tab |
+| `log-view.js` | view: log |
+| `map-view.js` | view: return and risk |
+| `correlation-view.js` | view: correlation |
+| `ideas-view.js` | view: New ideas |
+| `programme-2026-12.js` | the thirteen ideas of December 2026 and the report's path |
+| `research-views.css` | log, map, correlation, ideas |
+| `research.css` | shared research pieces, Research board, leaderboard |
+| `paper-board.js`, `paper.css` | Paper board |
+| `paper-view.js` | view: the paper book, four tabs |
+| `book-view.js` | view: one book |
+| `paper-views.css` | styles of the two paper views |
+| `market-data.js` | loading the data files and everything said about one market |
+| `lead.js` | headline, ranking and the time label of every price |
+| `exchanges.js` | exchanges and sessions |
+| `radar-data.js` | radar loading, formats, sentences |
+| `lab-data.js` | research data and the rules that order and word it |
+| `lab-kit.js` | research formats, labels and components |
+| `paper-data.js` | every reading of `paper.json`, as figures and words |
+| `charts.js` | Desk tile drawings and the linked, line and rotation charts |
+| `charts-markets.js` | Markets tile drawings |
+| `charts-radar.js` | table sparkline and stock scatter |
+| `charts-research.js` | Research tile drawings |
+| `charts-lab.js`, `charts-lab.css` | bars, scatter and heat table of the research views, legends |
+| `charts-paper.js` | paper drawings |
+| `globe.js` | the globe |
+| `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | app icons |
+| `fonts/` | `Geist-Variable.woff2`, `GeistMono-Variable.woff2`, `OFL-Geist.txt` |
 
 ## Sector radar data: `radar/`
 
 `data/radar/index.json` (universe, the eleven sectors, every stock's five returns and unusual bits, the
 whole-market lists, their reasons, the chance counts), `<ETF>.json` per sector and `market.json` (rows with
 figures, risk and, for listed stocks only, rebased relative lines). Fields, order of horizons and rounding:
-the data contract in [SECTOR_RADAR.md](SECTOR_RADAR.md). The page fetches the index after the markets page is
-drawn and a sector file when that view opens; missing figures show as "–".
+the data contract in [SECTOR_RADAR.md](SECTOR_RADAR.md). The page fetches the index after the Markets board is
+drawn (and for the search) and a sector file when that view opens; missing figures show as "–".
 
 ## Research results: `summary.json`, `lab_log.csv`, `lab.json`
 
-The overview and the Evidence blocks are fed by committed files under `history/`, so the Pages build
+The Research board and the strategy views are fed by committed files under `history/`, so the Pages build
 needs no local data store. Weak results are kept on purpose.
 
 1. **`history/snapshots/<run>/<strategy_id>/summary.json`**: written by the research script when a
@@ -247,7 +281,7 @@ needs no local data store. Weak results are kept on purpose.
    |---|---|
    | `id`, `name`, `family` | strategy id (as in `config/strategies.yaml`), display name, family label |
    | `verdict` | the test result `pass`, `inconclusive`, `no_edge`, `lags_benchmark` or `loses`; the rule is in [RESULTS.md](RESULTS.md) |
-   | `verdict_text` | one plain sentence for the Evidence block |
+   | `verdict_text` | one plain sentence for the strategy's head |
    | `metric` | `sharpe` or `information_ratio` |
    | `benchmark` | `"SPY"` or `null` |
    | `point`, `lo`, `hi` | the headline figure and its 95% bootstrap interval |
@@ -309,7 +343,7 @@ Written by `quantdesk/lab.py` and `quantdesk/tearsheet.py`. Conventions that hol
 | `stage_counts` | object | `{idea, research, candidate, paper, live, retired: int}` |
 | `verdict_counts` | object | `{pass, inconclusive, no_edge, lags_benchmark, loses: int}` |
 | `total_trials` | int | sum of `n_trials` over the strategies; shared research pools count several times |
-| `trials_counted_once` | int or null | settings tried with each research programme counted once (`config/audit_verdicts.yaml`); the desk shows this one |
+| `trials_counted_once` | int or null | settings tried with each research programme counted once (`config/audit_verdicts.yaml`); the Research board shows this one |
 | `log` | array | the research log, every row of `history/lab_log.csv`, oldest first: `{date, id, metric, point, lo, hi, double_cost (number or null), verdict, source, note}` |
 
 **`strategies[]` row.** Fields of the result summary: `id`, `name`, `family` (free text, as the
@@ -347,7 +381,7 @@ Added by the build:
 | `oos_days` | int or null | number of days in the headline period |
 | `benchmark_oos_cagr` | number or null | benchmark CAGR over the same days |
 
-The headline figure on the overview is `point` with its range `lo`..`hi` (with `tradable` false the
+The headline figure on the leaderboard is `point` with its range `lo`..`hi` (with `tradable` false the
 site shows a dash and the reason instead); `oos_*` come from the
 returns and can differ slightly from `point` because the summary is rounded or was made by the
 author's own code (the build checks them against each other when the files are converted).
@@ -518,7 +552,7 @@ close. Its model book (and the core book's reversal leg) decides on the
 15:38 ET inputs the trade job records and fills at the official close. A day without them is not
 decided: the holding stays (`signal_src` = `none`), never replaced by the daily bar. `paper.json`
 carries `signal_source: {time, feed, days_without}` for these two books (null for the others) and
-their detail pages say so.
+their book views say so.
 
 Books (`id`, `version`, `type`): `mom_rot_ndx100`, `mom_rot_sp500`, `mom_rot_sectors`,
 `dual_momentum_etf`, `meanrev_etf_opt`, `portfolio_core` (sub-sleeves of the first, second and fifth);
@@ -595,14 +629,10 @@ built from the committed files, benchmarks fetched at build time):
 
 ## Tech
 
-Plain HTML + ES modules, no framework, no build step. `charts.js` is a dependency-free SVG
-line/area chart (linear or log, with labelled spans) with crosshair tooltip (mouse and touch), linkable between charts, grouped bar and
-histogram chart, labelled scatter with reference lines and diagonal, heat-map table, a rotation scatter and the Selected
-panel's one-line chart. With `fill: true` a chart takes its height from CSS (card class `.fillcard`), never from its SVG. Data is fetched from `site/data/*.json`. Hash routing (`#/`, `#/m/rotation`,
-`#/m/vol/<ticker>`, `#/strategies`, `#/s/<id>/<tab>`, `#/paper/<book>`, `#/history`) works on GitHub Pages without
-server rewrites. Modules: `app.js` (router, live-build panels, History), `lab.js` (research desk), `tearsheet.js` (tearsheet tabs), `paper.js` (paper book), `lab-kit.js` (formats, pills, figure strips, tables), `market.js`,
-`exchanges.js` (sessions, shared), `exchange-list.js` (status button and list), `globe.js`, `util.js`
-(formats, explanations, clamps), `shell.js` (dock, search, sliding pill, view changes), `icons.js`.
+Plain HTML and ES modules, no framework, no build step, hand-written SVG and canvas drawings without
+dependencies. Data is fetched from `site/data/*.json` (generated, not committed). Hash routing works on GitHub
+Pages without server rewrites. The Pages build stamps asset addresses with the commit
+(`scripts/stamp_assets.py`).
 
 If the dashboard outgrows this (e.g. interactive parameter sweeps in the browser), the upgrade path
 is Vite + a small framework, with the same JSON contract.

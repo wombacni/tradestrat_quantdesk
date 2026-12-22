@@ -127,15 +127,18 @@ merges. A change to a paper book needs the owner's explicit yes ([PAPER_WORKFLOW
 
 ## 4. Dashboard (summary, details in [DASHBOARD.md](DASHBOARD.md))
 
-- **Market**: overview with a time on every price, volatility ranges, sector rotation, risk appetite, world board;
-  the tab "Sectors & stocks" (sector radar) with the eleven S&P 500 sectors and the large stocks that behave unusually.
-- **Strategies**: the research desk. One row per record with its test result, the audit's advice (improve, hold,
-  retire), what was unseen, when the rule trades and how many settings were tried; a tearsheet per record; the
-  thirteen pre-registered ideas of December 2026 with the report.
-- **Paper book** (a section of the Strategies page, one page per book): the six books, the netted account,
-  orders, fills and slippage against the official close.
-- **History**: research results over time and the commit timeline.
-- Modern, minimal terminal look, dark by default with a light theme, colour-blind-validated palette.
+Four boards of tiles; each tile opens a full view with its own address.
+
+- **Desk**: what matters today, across everything.
+- **Markets**: a time on every price, volatility ranges, sector rotation, risk appetite, trading hours, and the
+  eleven S&P 500 sectors with the large stocks that behave unusually (sector radar).
+- **Research**: one row per record with its test result, the audit's advice (improve, hold, retire), what was
+  unseen, when the rule trades and how many settings were tried; a tearsheet per record; the thirteen
+  pre-registered ideas of December 2026 with the report; the research log, results over time and the commit
+  timeline.
+- **Paper**: the six books, one page per book, the netted account, orders, fills and slippage against the
+  official close.
+- Bento design, dark or light, phone first.
 
 ## 5. Roadmap
 

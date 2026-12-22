@@ -2,8 +2,9 @@
 
 Owner's decision of 22 Dec 2026: of four mock-ups (`design/alt-1-briefing.html` to `design/alt-4-atlas.html`)
 the Bento variant (`design/alt-3-bento.html`) is the direction for the site. This file is the plan: what goes
-where, the rules of the design, and the order of work. It is the reference for anyone who continues the work.
-The design that is live today is described in `docs/DASHBOARD.md` and stays available (see "Safety net").
+where, the rules of the design, and the order of work. It is the record of these decisions and the reference for
+anyone who continues the work. The new design is live at the root since 22 Dec 2026 and described in
+`docs/DASHBOARD.md`; the previous one is in git (see "Safety net"). State of the work: see "Stages".
 
 ## Goals
 
@@ -37,12 +38,12 @@ at once; none is removed.
 - The previous design is kept in git only: tag `site-design-2026-12-22`. The owner decided against a switch in
   the site and against a `site/classic/` copy ("das sollte einfach nur im git gespeichert sein"). Going back
   means restoring `site/` from that tag.
-- While it is being built, the new site lives beside the current one in `site/next/`, with its own
-  `index.html` and `assets/`, reading the same `site/data/`. It can be opened on the live address under
-  `/next/` as each stage lands.
-- `site/next/` is self-contained: it imports nothing from `site/assets/`. A module it needs is copied and then
-  changed there. So work on the new site cannot break the current one, and the reverse.
-- The new design goes live at the root as soon as stages 1 to 4 are complete, without a further go-ahead
+- While it was being built, the new site lived beside the previous one in `site/next/`, with its own
+  `index.html` and `assets/`, reading the same `site/data/`, and could be opened on the live address under
+  `/next/` as each stage landed. Since the switch `/next/` only forwards to the root.
+- `site/next/` was self-contained: it imported nothing from `site/assets/`. A module it needed was copied and
+  then changed there, so work on the new site could not break the previous one, and the reverse.
+- The new design went live at the root once stages 1 to 4 were complete, without a further go-ahead
   (owner: "Bitte übernehme es auch dann direkt für Live"). His feedback comes afterwards and is worked in then.
 
 ## What goes where
@@ -67,7 +68,7 @@ reload work.
 | Headline of the day (sentence from `lead.js`) | text above the grid | the market it names |
 | S&P 500, Nasdaq 100, Dow, Russell 2000, VIX, US 10Y: last, 1-day change, sparkline, dot against a normal day | 6 small (one snapping row on the phone) | that market |
 | Nasdaq 100, expected range (close, 20-day average, ±1σ, ±2σ, cone for the next month) | large | Nasdaq 100 |
-| Biggest move against a normal day (filled with the accent only when it is 2× or more) | medium | that market |
+| Biggest move against a normal day | medium | that market |
 | Rotation (four quadrants, eleven dots) | medium | Rotation |
 | Exchanges (dotted globe, open and closed) | medium | trading hours |
 | Paper book (six lines, or "first close pending") | large | Paper board |
@@ -137,7 +138,9 @@ Every address of the current site keeps working in the new one and opens the mat
   6x2. Tiles of one row have equal height; a board has no holes. Phone: 2 columns; wide and large tiles span
   both; the six index tiles are one snapping row.
 - Depth by surface tone, not borders or shadows. Radius 20 px for tiles, 14 px inside. Neutral dark first,
-  light theme kept. The accent (`--note`) marks only what is unusual (2× a normal day or more).
+  light theme kept. The accent (`--note`) marks what is unusual (2× a normal day or more), and every board has exactly one filled tile: its criterion tile when the criterion fires, otherwise its most important tile (owner, 22 Dec 2026).
+  Desk: biggest move at 2× or more, else Nasdaq 100 (index row). Markets: signals when there is one, else against a
+  normal day. Research: test results when a strategy has passed, else closest to passing. Paper: account.
 - A board is at most about two screens on the laptop and five on the phone.
 - A tile grows from its own place into its full view and shrinks back to it. Esc, the close button, Back and
   a pull on the header close it. The page behind does not scroll. No animation under reduced motion.
@@ -157,6 +160,13 @@ with the row-by-row check against it.
 | 3 | **Research** board, Leaderboard, Strategy (all tabs and record shapes), Log, new ideas, correlation | the same for Strategies and History |
 | 4 | **Paper** board and Book | the same for the paper book, before and after the first close |
 | 5 | The switch: the new site moves from `site/next/` to the root (`site/index.html`, `site/assets/`), the old front end is removed from the tree (it stays in the tag), `/next/` forwards to the root, old addresses are checked once more; the Pages workflow and `scripts/stamp_assets.py` call go back to one folder; the site tests run against the new modules; `docs/DASHBOARD.md` is rewritten for the new design | every address of the old site opens the matching view at the root; tests and the Pages build are green; the live site is checked on phone and laptop sizes |
+
+**Stages 1 to 5 are done** (22 Dec 2026). Still open:
+
+- the owner's feedback, to be worked in;
+- a check of the Paper board and the books on live data after the second close, when the lines appear (the state
+  after the first close, 22 Dec 2026, has its own drawing: see `docs/DASHBOARD.md`, "Paper book");
+- a pass on a real iPhone.
 
 ## Not part of this
 

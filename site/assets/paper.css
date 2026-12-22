@@ -1,0 +1,78 @@
+/* The Paper board (paper-board.js). The full views are in paper-views.css. */
+
+/* ================================================================ lead and states ================ */
+.pb-facts { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 12.5px; color: var(--sec); }
+.pb-st { max-width: 100%; }
+.vt.pb-st i { background: var(--text); }
+.vt.pb-st.wait i { background: var(--note); }
+#board-paper .pb-missing { padding: 28px var(--pad); border-radius: var(--r); background: var(--surface); text-align: center; font-size: 13.5px; color: var(--sec); }
+@media (min-width: 1080px) {
+  #board-paper .pb-lead { justify-content: flex-start; }
+  #board-paper .pb-lead h1 { max-width: none; }
+  #board-paper .pb-lead .tag { flex: none; }
+  #board-paper .pb-facts { order: 3; margin: 0 0 0 auto; flex: none; }
+}
+
+/* ================================================================ running ================ */
+#board-paper .pb-small { flex: none; margin-top: 6px; font-size: 11px; line-height: 14px; color: var(--sec); }
+#board-paper .pb-small.note { color: var(--note); }
+#board-paper .pb-small.down { color: var(--down); }
+#board-paper .pb-money { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; font-size: 13px; }
+.pb-equity { font-size: clamp(20px, 6vw, 26px); line-height: 1.1; font-weight: 520; letter-spacing: -.045em; }
+#board-paper .pb-book .px { margin-top: 4px; }
+#board-paper .pb-one { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+#board-paper .pb-bench { font-size: 11px; line-height: 14px; color: var(--sec); }
+/* one close: the six books ranked, equal rows that fill the tile */
+.pb-rank { flex: 1; min-height: 0; display: grid; grid-template-columns: max-content minmax(20px, 1fr) max-content max-content; grid-auto-rows: 1fr; column-gap: 8px; list-style: none; white-space: nowrap; }
+.pb-rank li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-height: 0; }
+.pb-rn { font-size: 13px; }
+.pb-zero { position: relative; align-self: stretch; }
+.pb-zero::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; margin-left: -.5px; background: var(--faint); }
+.pb-zero i { position: absolute; top: calc(50% - 2px); height: 4px; border-radius: 2px; }
+.pb-zero i.up { left: 50%; background: var(--up); }
+.pb-zero i.down { right: 50%; background: var(--down); }
+.pb-rv { text-align: right; font-size: 13px; }
+.pb-rb { text-align: right; font-size: 11px; color: var(--sec); }
+.pb-rnone { grid-column: 2 / -1; text-align: right; font-size: 12px; color: var(--sec); }
+@media (min-width: 760px) { .pb-rank { column-gap: 14px; } }
+@media (max-width: 359px) { .pb-rank { column-gap: 6px; } .pb-rn, .pb-rv { font-size: 12px; } .pb-rb { font-size: 10.5px; } }
+.pb-rest { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.pb-rest b { font-weight: 500; }
+#board-paper .pb-book .px.up { color: var(--up); }
+#board-paper .pb-book .px.down { color: var(--down); }
+#board-paper .pb-book .tv { font-size: 11px; }
+#board-paper .pb-none { margin: auto; font-size: 13px; color: var(--sec); text-align: center; }
+#board-paper .pb-key { display: flex; gap: 14px; flex: none; margin-top: 6px; font-size: 11px; line-height: 14px; color: var(--sec); }
+#board-paper .pb-key span { display: flex; align-items: center; gap: 5px; }
+#board-paper .pb-key i { width: 9px; height: 9px; border-radius: 50%; background: var(--text); }
+#board-paper .pb-key i.o { background: transparent; box-shadow: inset 0 0 0 1.6px var(--text); }
+
+/* ================================================================ before the first close ================ */
+#board-paper .pb-split { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+#board-paper .pb-split p { font-size: 12px; line-height: 16px; color: var(--sec); }
+#board-paper .pb-bar { display: flex; gap: 3px; height: 12px; flex: none; }
+#board-paper .pb-bar i { border-radius: 4px; background: var(--text); opacity: .72; }
+#board-paper .pb-split ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; list-style: none; font-size: 11px; line-height: 15px; }
+#board-paper .pb-split li { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 760px) {
+  #board-paper .pb-split ul { grid-template-columns: var(--cols); gap: 0 3px; font-size: 12px; }
+}
+#board-paper .pb-wait { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+#board-paper .pb-kind { font-size: 17px; line-height: 21px; font-weight: 560; letter-spacing: -.022em; }
+#board-paper .pb-seg { display: flex; gap: 3px; height: 8px; flex: none; }
+#board-paper .pb-seg i { border-radius: 3px; background: color-mix(in srgb, var(--text) 14%, transparent); }
+#board-paper .pb-seg i.on { background: var(--text); }
+#board-paper .pb-meta { display: none; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; font-size: 11px; line-height: 15px; color: var(--sec); }
+#board-paper .pb-pill { margin-top: auto; min-width: 0; }
+@media (max-width: 759px) { #board-paper .pb-st { padding-left: 7px; padding-right: 7px; gap: 5px; font-size: 11px; } }
+@media (max-width: 359px) { #board-paper .pb-waiting .tile > header { gap: 4px; } #board-paper .pb-waiting .tv { font-size: 11px; } }
+@media (max-width: 359px) { #board-paper .pb-wait:has(.wait) .pb-seg { display: none; } }
+/* half a phone is narrower than "v1 · awaiting approval": the pill takes a second line */
+#board-paper .pb-st { height: auto; min-height: 22px; padding-top: 3px; padding-bottom: 3px; white-space: normal; line-height: 15px; }
+@media (min-width: 1080px) {
+  #board-paper .pb-kind { font-size: 24px; line-height: 28px; }
+  #board-paper .pb-wait { flex-flow: row wrap; align-content: space-between; align-items: center; justify-content: space-between; gap: 8px 12px; }
+  #board-paper .pb-seg { order: 1; width: 100%; }
+  #board-paper .pb-meta { order: 2; display: flex; flex: 1; justify-content: flex-start; gap: 0 12px; font-size: 12px; }
+  #board-paper .pb-pill { margin: 0; }
+}

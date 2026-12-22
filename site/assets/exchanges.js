@@ -1,5 +1,5 @@
 // The ten exchanges, their regular sessions and a live open/closed status.
-// Shared by the status button (exchange-list.js) and the background globe (globe.js).
+// Used by the Desk globe and the trading hours view.
 // Sessions are regular cash hours in local exchange time; public holidays are not modelled.
 import { tzParts, zonedToUtc, homeTime, HOME_TZ } from "./util.js";
 

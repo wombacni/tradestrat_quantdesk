@@ -333,14 +333,15 @@ Top-level fields:
 - `site/data/data_quality.json` holds the last 30 days per source pair: median deviation and breach rate.
 - Sources with a breach rate above 10 % over 20 days are listed for review in the build log.
 
-**Dashboard surface** (`site/assets/market.js`, no new dependencies):
+**Dashboard surface** (`site/assets/market-data.js` and the views that use it, no new dependencies):
 
-- **Footer data-quality line**, for example "Data: Twelve Data (US ETFs, FX) · Yahoo (indices, futures,
+- **Data-quality line** (in the menu behind the brand), for example "Data: Twelve Data (US ETFs, FX) · Yahoo (indices, futures,
   VIX) · Treasury, Bundesbank · as of 15:37 UTC · 41 checked, 1 disputed, 1 stale". Without the key the
   line reads "Twelve Data inactive (no key), Yahoo live".
-- **Per value:** a `title` tooltip on each row and world tile with the source, as-of time and deviation.
-  A small marker for `disputed`, `stale`, `suspected_distribution` and `unconfirmed`.
-- **Header:** the overall as-of next to the existing meta row.
+- **Per value:** the source, as-of time and deviation on a tap (the "!" of a flagged tile, "Source" in a
+  market's view). A small "!" marker for `disputed`, `stale`, `suspected_distribution`, `unconfirmed`,
+  `fallback` and `roll_suspected`.
+- **Header:** the overall as-of ("Updated ...") in the top bar.
 
 ## 4. Scheduling (`.github/workflows/pages.yml`)
 
@@ -407,7 +408,7 @@ existing gate is `ruff check . && pytest -q && python -m quantdesk.pipeline --so
 | **WP3** Config | Source matrix as data: per ID the priority list, source symbols, `mic_code`, proxy, `distribution_months`, asset class, market MIC. Plan block `twelvedata: {plan: basic, per_min: 8, per_day: 800, headroom: 0.2, display: true}`. Add the world group FX (EUR/USD, USD/JPY, GBP/USD, DXY) to `config/market.yaml`. | `config/data_sources.yaml`, `config/market.yaml` | Config test: every `market.yaml` ID has an entry; every TD symbol is in the Basic whitelist from the WP0 result or is marked `plan: grow\|pro`. |
 | **WP4** Cache and planner | Cache read/write on `history/market_cache/`, TTLs, `state.json`, circuit breaker, planner ordering and budget cut, modes `intraday`, `close`, `cache-only`, `smoke` | `quantdesk/feeds/{cache,planner,run}.py` | Fake clock at 15:37 UTC on a weekday: the plan holds 27 ETF + 3 FX TD credits plus the Yahoo batches. At 09:07 UTC: FX only for TD, plus Yahoo EU indices. On Saturday or 25 Dec: `noop`. Planned TD credits for a simulated full day ≤ 640. With the ledger at 630: priority items only. `cache-only` makes zero adapter calls. |
 | **WP5** Validation and consensus | Section 3: staleness, outliers, the distribution rule, roll, tolerances, the selection rule, the deviations CSV and the daily roll-up | `quantdesk/feeds/{validate,consensus}.py`, `history/data_quality/.gitkeep` | Table-driven cases for rules 1-7. UUP fixtures for both days (section 3). A stale TD quote plus a fresh Yahoo quote → Yahoo with `fallback`. A one-source asset → `single_source`. Yields compared in bp. Futures vs spot compared by returns only. |
-| **WP6** Pipeline and site | `build_market_data` uses `feeds.run.market_frames`; `src` per row and tile, `data_quality` top level; `site/data/data_quality.json`; footer line, tooltips and markers in `market.js` (and `ticker.js` for the as-of); optional rates strip | `quantdesk/pipeline.py`, `quantdesk/world.py` (yields via feeds), `site/assets/market.js`, `site/assets/style.css` | `pipeline --source synthetic` still passes and sets `data_quality.primary = "synthetic"`. A fixture-driven build produces `src` on every item. Grep test: no API host or key strings in `site/`. |
+| **WP6** Pipeline and site | `build_market_data` uses `feeds.run.market_frames`; `src` per row and tile, `data_quality` top level; `site/data/data_quality.json`; footer line, tooltips and markers in `market.js` (and `ticker.js` for the as-of; both were replaced by the Bento front end, see DASHBOARD.md); optional rates strip | `quantdesk/pipeline.py`, `quantdesk/world.py` (yields via feeds), `site/assets/market.js`, `site/assets/style.css` | `pipeline --source synthetic` still passes and sets `data_quality.primary = "synthetic"`. A fixture-driven build produces `src` on every item. Grep test: no API host or key strings in `site/`. |
 | **WP7** Workflow | Crons, modes, `noop` output and skipped steps, cache-branch checkout and amend/force-push, secrets only on the fetch step, `timeout-minutes: 20` | `.github/workflows/pages.yml` | `actionlint`, if available; a test parses the YAML and asserts the crons, that secrets are referenced on exactly one step, and that the `CLOSE_RUN` string matches the close cron |
 | **WP8** Docs | Update `docs/DATA.md` (providers table, keyless FRED is broken, Stooq), `docs/MARKET.md` (sources, cadence), `CHANGELOG.md` line, this file's status | docs | |
 

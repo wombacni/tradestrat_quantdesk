@@ -1,880 +1,1090 @@
-// Dependency-free SVG charts: line/area with crosshair tooltip, sparkline.
-// Thin lines, recessive grid, one y-axis; the crosshair works by mouse and by touch (vertical scroll still works).
-// Every chart takes `fill: true`: the height then comes from CSS only and the SVG sits absolutely in a `.plot` box.
+// The drawings of the site: pure SVG strings for the tiles, and the linked charts of the full view.
+// Nothing is recomputed here (bands, cone and volatility come from the data). Colours are var(--…).
 
-const NS = "http://www.w3.org/2000/svg";
-const el = (tag, attrs = {}, parent) => {
-  const n = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-  if (parent) parent.appendChild(n);
-  return n;
-};
+import { svg, line, text, circle, rect, path, area, ticks, dateTicks } from "./viz.js";
+import { esc } from "./util.js";
 
-export const cssVar = (name) =>
-  getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const CH = 6.7; // width of one mono character at 11 px, for gutters and collisions
+const SQ252 = Math.sqrt(252);
+const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DOT = 'stroke="var(--surface)" stroke-width="2"';
+const TODAY = 'stroke-dasharray="2 4"';
 
-const CLEANUP = new WeakMap(); // container -> teardown of the chart now in it
+const fin = (v) => typeof v === "number" && Number.isFinite(v);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const signed = (v) => `${v >= 0.0005 ? "+" : v <= -0.0005 ? "−" : ""}${Math.abs(v * 100).toFixed(1)}%`;
+/** Prices: whole with a thousands separator from 1000, two decimals from 10, three below. */
+const fmtPx = (v) => (!fin(v) ? "–" : v >= 1000 ? Math.round(v).toLocaleString("en-US") : v >= 10 ? v.toFixed(2) : v.toFixed(3));
+const fmtDay = (iso) => `${+iso.slice(8, 10)} ${MONTH[+iso.slice(5, 7) - 1] || ""} ${iso.slice(0, 4)}`;
 
-function release(container) {
-  const stop = CLEANUP.get(container);
-  if (stop) stop();
+/** Lowest and highest of all finite values, never a flat range. */
+function domain(values, pad = 0.03) {
+  let lo = Infinity, hi = -Infinity;
+  for (const v of values) if (fin(v)) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  if (lo === Infinity) return [0, 1];
+  const m = (hi - lo) * pad || Math.abs(hi) * 0.01 || 1;
+  return hi === lo ? [lo - m, hi + m] : [lo - (hi - lo) * pad, hi + (hi - lo) * pad];
 }
 
-/** Empty the container and build tooltip, (in fill mode) plot box and SVG. */
-function frame(container, fill) {
-  release(container);
-  container.classList.add("chart");
-  container.classList.toggle("fill", !!fill);
-  container.innerHTML = "";
-  const tip = document.createElement("div");
-  tip.className = "tooltip";
-  container.appendChild(tip);
-  let box = container;
-  if (fill) {
-    box = document.createElement("div");
-    box.className = "plot";
-    container.appendChild(box);
+/** Runs of points without a gap. */
+function runs(values, x, y) {
+  const out = [];
+  let cur = null;
+  for (let i = 0; i < values.length; i++) {
+    if (!fin(values[i])) { cur = null; continue; }
+    if (!cur) out.push((cur = []));
+    cur.push([x(i), y(values[i])]);
   }
-  const svg = el("svg", {}, box);
-  return { tip, box, svg, head: (node) => container.insertBefore(node, fill ? box : svg) };
+  return out;
+}
+/** A line that splits at gaps; a lone value is a dot. */
+const lineOf = (values, x, y, color, width, attrs = "") =>
+  runs(values, x, y).map((r) => (r.length > 1 ? path(r, color, width, attrs) : circle(r[0][0], r[0][1], Math.max(1, width), color))).join("");
+
+/** A soft band between two series of the same length, split at gaps. */
+function bandOf(upper, lower, x, y, opacity) {
+  let out = "", top = [], bot = [];
+  const flush = () => { if (top.length > 1) out += area(top, bot, "var(--text)", opacity); top = []; bot = []; };
+  for (let i = 0; i < upper.length; i++) {
+    if (!fin(upper[i]) || !fin(lower[i])) { flush(); continue; }
+    top.push([x(i), y(upper[i])]);
+    bot.push([x(i), y(lower[i])]);
+  }
+  flush();
+  return out;
 }
 
-/** Redraw on a change of width (and, in fill mode, height), once per frame; stops when the chart is gone. */
-function watch(container, { box, svg }, fill, draw, onStop) {
-  const size = () => `${box.clientWidth}x${fill ? box.clientHeight : 0}`;
-  let last = size(), raf = 0, seen = container.isConnected, ro = null;
-  const stop = () => {
-    ro.disconnect();
-    cancelAnimationFrame(raf);
-    if (onStop) onStop();
-    if (CLEANUP.get(container) === stop) CLEANUP.delete(container);
-  };
-  ro = new ResizeObserver(() => {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {
-      if (container.isConnected) seen = true;
-      if (seen && (!container.isConnected || !svg.isConnected)) return stop();
-      const now = size();
-      if (now === last) return;
-      last = now;
-      draw();
-    });
+/** Baselines pushed apart and kept inside [top, bottom]; `items` have a y and are changed in place. */
+export function spread(items, gap, top, bottom) {
+  items.sort((a, b) => a.y - b.y);
+  items.forEach((q, i) => { q.y = Math.max(q.y, i ? items[i - 1].y + gap : top); });
+  for (let i = items.length - 1, max = bottom; i >= 0; i--, max -= gap) items[i].y = Math.min(items[i].y, max);
+  return items;
+}
+
+// ------------------------------------------------------------------ tile drawings
+
+/** 60-day line, dotted line at yesterday's close, end dot by the direction of the day. */
+export function sparkTile(w, h, item) {
+  const v = item?.spark || [];
+  const vals = v.filter(fin);
+  if (!vals.length) return svg(w, h, text(w / 2, h / 2 + 4, "–", "middle"));
+  const [lo, hi] = domain(vals, 0);
+  const n = v.length;
+  const x = (i) => (n > 1 ? 1 + (i * (w - 5)) / (n - 1) : w - 4);
+  const y = (q) => 4 + ((hi - q) / (hi - lo)) * (h - 8);
+  const prev = vals.length > 1 ? vals[vals.length - 2] : null;
+  let end = n - 1;
+  while (end > 0 && !fin(v[end])) end--;
+  const color = item.d1 > 0 ? "var(--up)" : item.d1 < 0 ? "var(--down)" : "var(--sec)";
+  return svg(w, h,
+    (prev == null ? "" : line(0, y(prev), w, y(prev), "var(--faint)", TODAY)) +
+    lineOf(v, x, y, "var(--sec)", 1.5) + circle(x(end), y(v[end]), 3, color), "Price over the last 60 days");
+}
+
+/** Today's move against a normal day: brighter up to 1x, a tick at 2x, the dot at x. */
+export function normalMeter(w, h, x, { ink } = {}) {
+  const px = (m) => (m / 2.6) * w, m = h / 2, has = fin(x);
+  const dot = ink || (has && x >= 2 ? "var(--note)" : "var(--text)"), base = ink || "var(--sec)";
+  return svg(w, h,
+    rect(0, m - 1.5, w, 3, 1.5, base, 'opacity=".22"') + rect(0, m - 1.5, px(1), 3, 1.5, base, 'opacity=".55"') +
+    rect(px(2) - 0.5, m - 4, 1, 8, 0, base) + (has ? circle(clamp(px(x), 4, w - 4), m, 4, dot) : ""),
+    has ? `${x.toFixed(1)} times a normal day` : "No figure");
+}
+
+/** The big figure of an unusual move with a track below. All in the tile's own colour. */
+export function bigMove(w, h, x, d1) {
+  const has = fin(x), fig = has ? `${x.toFixed(1)}×` : "–";
+  const labelled = h >= 66 && w >= 104, tracked = h >= 42;
+  const trackY = labelled ? h - 20 : h - 7; // room below for the labels and their descenders
+  // figures have no descenders: the baseline sits at least 10 px above the knob of the track (radius 6)
+  const room = tracked ? trackY - 16 : h - 2;
+  const f = Math.max(10, Math.min(64, tracked ? 50 + ((h - 76) * 14) / 24 : h, room / 0.76, w / 2.5));
+  const base = Math.min(room, f * 0.78);
+  const px = (m) => (m / 2.6) * w;
+  const ink = 'style="fill:currentColor"';
+  let out = text(-2, base, fig, "start", "", `style="fill:currentColor;font-size:${f.toFixed(1)}px;font-weight:540;letter-spacing:-.07em"`);
+  if (tracked) {
+    const b = trackY;
+    out += rect(0, b - 2, w, 4, 2, "currentColor", 'opacity=".25"');
+    if (has) out += rect(0, b - 2, clamp(px(x), 0, w), 4, 2, "currentColor") + circle(clamp(px(x), 6, w - 6), b, 6, "currentColor");
+    out += [1, 2].map((m) => line(px(m), b - 7, px(m), b + 5, "currentColor", 'opacity=".6"')).join("");
+    if (labelled) {
+      const unusual = Math.min(px(2), w - 24), normal = Math.min(px(1), unusual - 59);
+      if (normal >= 34) out += text(normal, h - 4, "normal day", "middle", "s", ink);
+      out += text(unusual, h - 4, "unusual", "middle", "s", ink);
+    }
+  }
+  const dir = d1 > 0 ? "up" : d1 < 0 ? "down" : "";
+  return svg(w, h, out, has ? `${x.toFixed(1)} times a normal day${dir ? `, ${dir}` : ""}` : "No figure");
+}
+
+/** The pieces shared by the small and the large price chart: the last n days and the cone. */
+function priceData(hist, days) {
+  const s = hist?.series;
+  const len = s?.dates?.length || 0;
+  const n = Math.min(days || len, len);
+  const cut = (k) => Array.from({ length: n }, (_, i) => s[k]?.[len - n + i] ?? null);
+  const c = hist?.cone?.dates?.length ? hist.cone : null;
+  const F = c ? c.dates.length : 0;
+  return { s, n, len, F, c, cut, dates: n ? [...s.dates.slice(len - n), ...(c ? c.dates : [])] : [] };
+}
+
+/** Bands, average, close and cone as svg, on the axis x over all n + F days. */
+function priceBody(p, x, y, width, midStyle = "") {
+  const { n, F, c, cut } = p;
+  const close = cut("close"), mid = cut("mid");
+  let out = bandOf(cut("up2"), cut("lo2"), x, y, "var(--band2)") + bandOf(cut("up1"), cut("lo1"), x, y, "var(--band1)");
+  if (F) {
+    // the cone starts at the last close
+    const last = close[n - 1];
+    const at = (k) => [...Array(n - 1).fill(null), last, ...Array.from({ length: F }, (_, i) => c[k]?.[i] ?? null)];
+    out += bandOf(at("up2"), at("lo2"), x, y, "var(--band2)") + bandOf(at("up1"), at("lo1"), x, y, "var(--band1)") +
+      lineOf(at("up2"), x, y, "var(--sec)", 1, TODAY) + lineOf(at("lo2"), x, y, "var(--sec)", 1, TODAY);
+  }
+  return out + lineOf(mid, x, y, "var(--sec)", 1.2, midStyle) + lineOf(close, x, y, "var(--text)", width);
+}
+const priceValues = (p) => [...["close", "mid", "up2", "lo2"].flatMap((k) => p.cut(k)), ...(p.c ? [...(p.c.up2 || []), ...(p.c.lo2 || [])] : [])];
+const lastClose = (a) => { for (let i = a.length - 1; i >= 0; i--) if (fin(a[i])) return i; return -1; };
+
+/** Close, average, bands and the cone of the next month, with end labels at the right. */
+export function rangesTile(w, h, hist, last, days) {
+  const p = priceData(hist, days);
+  const close = p.n ? p.cut("close") : [];
+  const li = lastClose(close);
+  if (li < 0) return svg(w, h, text(w / 2, h / 2 + 4, "–", "middle"));
+  const lastLabel = typeof last === "string" ? esc(last) : fmtPx(fin(last) ? last : close[li]);
+  const ends = p.F && h >= 46 ? ["up2", "lo2"].map((k) => p.c[k]?.[p.F - 1]).filter(fin) : [];
+  const gutter = Math.ceil(Math.max(lastLabel.length, ...ends.map((v) => fmtPx(v).length)) * CH) + 6;
+  const xw = Math.max(10, w - gutter), N = p.n + p.F;
+  const [lo, hi] = domain(priceValues(p));
+  const pt = Math.min(8, h * 0.1), pb = Math.min(6, h * 0.08);
+  const x = (i) => (N > 1 ? 2 + (i * (xw - 2)) / (N - 1) : xw);
+  const y = (v) => pt + ((hi - v) / (hi - lo)) * (h - pt - pb);
+  let out = priceBody(p, x, y, 1.7) + line(x(p.n - 1), pt, x(p.n - 1), h - pb, "var(--faint)", TODAY) + circle(x(li), y(close[li]), 3.5, "var(--text)", DOT);
+  const labels = [{ y: y(close[li]) + 4, t: lastLabel, cls: "t" }, ...ends.map((v) => ({ y: y(v) + 4, t: fmtPx(v), cls: "" }))];
+  for (const q of spread(labels, 13, Math.min(10, h / 2 + 4), h - 3)) out += text(w - 1, q.y, q.t, "end", q.cls);
+  return svg(w, h, out, "Price with expected ranges and the next month");
+}
+
+let clipId = 0;
+const hit = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+
+/** The weekly positions of a sector, oldest first, ending at where it is now. */
+function trailPoints(p) {
+  const tail = (p.tail || []).filter((t) => fin(t?.[0]) && fin(t?.[1]));
+  const end = tail[tail.length - 1];
+  if (!end || Math.abs(end[0] - p.x) > 0.01 || Math.abs(end[1] - p.y) > 0.01) tail.push([p.x, p.y]);
+  return tail;
+}
+
+/** The end of a path, at most `max` px long. */
+function stub(pts, max) {
+  const out = pts.slice(-1);
+  for (let i = pts.length - 2, left = max; i >= 0 && left > 0; i--) {
+    const [ax, ay] = pts[i], [bx, by] = out[0];
+    const len = Math.hypot(ax - bx, ay - by), k = len > left ? left / len : 1;
+    out.unshift([bx + (ax - bx) * k, by + (ay - by) * k]);
+    left -= len;
+  }
+  return out;
+}
+
+/** Sector rotation: four quadrant fields, a dot and a short trail per sector, two names. */
+export function rotationTile(w, h, points, shortName) {
+  const list = (points || []).filter((p) => fin(p.x) && fin(p.y));
+  const nameOf = (p) => String((typeof shortName === "function" ? shortName(p.ticker) : shortName?.[p.ticker]) || p.ticker || "");
+  const g = 4, cx = w / 2, cy = h / 2, named = h >= 90 && w >= 130;
+  const q = Math.min(named ? 12 : 8, h / 4);
+  const boxes = [];
+  let out = "";
+  for (const [i, j, t, a] of [[0, 0, "Improving", 0.05], [1, 0, "Leading", 0.12], [0, 1, "Lagging", 0.03], [1, 1, "Weakening", 0.07]]) {
+    out += rect(i ? cx + g / 2 : 0, j ? cy + g / 2 : 0, cx - g / 2, cy - g / 2, q, "var(--text)", `style="fill-opacity:${a}"`);
+    if (!named) continue;
+    const tx = i ? w - 8 : 8, ty = j ? h - 8 : 17, tw = t.length * CH;
+    out += text(tx, ty, t, i ? "end" : "start", "s");
+    boxes.push({ x0: i ? tx - tw : tx, x1: i ? tx : tx + tw, y0: ty - 10, y1: ty + 3 });
+  }
+  if (!list.length) return svg(w, h, `${out}${text(cx, cy + 4, "–", "middle")}`, "Sector rotation");
+
+  // extent from where the sectors are now (trails may leave the box), symmetric around 100
+  const ext = (k) => Math.max(0.6, ...list.map((p) => Math.abs(p[k] - 100))) * 1.05;
+  const ex = ext("x"), ey = ext("y");
+  const mx = 10, my = named ? 26 : 6; // the names keep their own rows
+  const X = (v) => cx + ((v - 100) / ex) * Math.max(4, cx - mx);
+  const Y = (v) => cy - ((v - 100) / ey) * Math.max(4, cy - my);
+  const id = `rot-clip-${++clipId}-${Math.round(w)}x${Math.round(h)}`;
+  const r = w >= 240 && h >= 200 ? 5 : 3.8;
+  const narrow = w < 200;
+  const byX = [...list].sort((a, b) => b.x - a.x);
+  const marked = byX.length > 1 ? [byX[0], byX[byX.length - 1]] : byX;
+  let trails = "";
+  for (const p of list) {
+    // only a stub behind the dot: the last two weekly steps, cut short, reads as a direction and cannot tangle
+    const trail = stub(trailPoints(p).slice(-3).map(([a, b]) => [X(a), Y(b)]), narrow ? 12 : 22);
+    if (trail.length > 1) trails += path(trail, "var(--sec)", 1.3, `opacity="${marked.includes(p) ? ".75" : ".4"}"`);
+  }
+  out += `<clipPath id="${id}"><rect x="0" y="0" width="${w}" height="${h}" rx="${q}"/></clipPath><g clip-path="url(#${id})">${trails}</g>`;
+  for (const p of list) out += circle(X(p.x), Y(p.y), r, "var(--text)", marked.includes(p) || !named ? "" : 'opacity=".6"');
+
+  if (named) {
+    const dots = list.map((p) => ({ x0: X(p.x) - r, x1: X(p.x) + r, y0: Y(p.y) - r, y1: Y(p.y) + r }));
+    for (const p of marked) {
+      const px = X(p.x), py = Y(p.y);
+      const place = (label, strict) => {
+        const tw = label.length * CH;
+        for (let ring = 0; ring < (narrow ? 10 : 6); ring++) {
+          const d = r + 4 + ring * 8;
+          const around = [[0, -d, "middle"], [0, d + 8, "middle"], [d, 4, "start"], [-d, 4, "end"]];
+          if (narrow) around.push([d * 0.7, -d * 0.7, "start"], [-d * 0.7, -d * 0.7, "end"], [d * 0.7, d * 0.7 + 8, "start"], [-d * 0.7, d * 0.7 + 8, "end"]);
+          for (const [dx, dy, anchor] of around) {
+            let x0 = px + dx - (anchor === "start" ? 0 : anchor === "end" ? tw : tw / 2);
+            x0 = clamp(x0, 3, w - 3 - tw);
+            const b = { x0, x1: x0 + tw, y0: py + dy - 10, y1: py + dy + 3 };
+            if (b.x0 < 0 || b.y0 < 1 || b.y1 > h - 1 || boxes.some((o) => hit(b, o))) continue;
+            if (strict && dots.some((o) => hit(b, o))) continue;
+            return { ...b, label, far: ring > 1 };
+          }
+        }
+        return null;
+      };
+      // a small plot never writes over a dot: the ticker takes less room than the name
+      const b = narrow ? place(nameOf(p), true) || place(String(p.ticker || ""), true)
+        : place(nameOf(p), true) || place(nameOf(p), false);
+      if (!b) continue;
+      boxes.push(b);
+      if (narrow && b.far) out += line(px, py, clamp(px, b.x0, b.x1), clamp(py, b.y0, b.y1), "var(--faint)");
+      out += text((b.x0 + b.x1) / 2, b.y1 - 3, esc(b.label), "middle", "s t");
+    }
+  }
+  return svg(w, h, out, `Sector rotation. Strongest ${nameOf(marked[0])}, weakest ${nameOf(marked[marked.length - 1])}`);
+}
+
+/** A ratio with its 95% range on a fixed scale and a zero mark. */
+export function sharpeRange(w, h, { point, lo, hi } = {}, [min, max] = [-1.6, 1.8]) {
+  const x = (v) => ((clamp(v, min, max) - min) / (max - min || 1)) * w;
+  const m = h / 2, t = Math.max(2, Math.min(6, h - 2));
+  const color = fin(hi) && hi < 0 ? "var(--down)" : "var(--text)";
+  let out = line(0, m, w, m);
+  if (min <= 0 && max >= 0) out += line(x(0), Math.max(0, m - 6), x(0), Math.min(h, m + 6), "var(--faint)");
+  if (fin(lo) && fin(hi)) out += rect(x(lo), m - t / 2, x(hi) - x(lo), t, t / 2, color, 'opacity=".35"');
+  if (fin(point)) out += circle(clamp(x(point), 4, w - 4), m, Math.min(4, h / 2), color);
+  return svg(w, h, out, fin(point) && fin(lo) && fin(hi) ? `${point.toFixed(2)}, 95% range ${lo.toFixed(2)} to ${hi.toFixed(2)}` : "No figure");
+}
+
+/** The paper books against zero since the start, one line each, names and returns at the right. */
+export function bookLines(w, h, books) {
+  const list = (books || []).filter(Boolean);
+  const days = [...new Set(list.flatMap((b) => b.dates || []))].sort();
+  const at = new Map(days.map((d, i) => [d, i]));
+  const series = list.map((b) => {
+    const values = Array(days.length).fill(null);
+    (b.dates || []).forEach((d, i) => { values[at.get(d)] = b.values?.[i] ?? null; });
+    return { ...b, v: values, end: lastClose(values) };
   });
-  ro.observe(box);
-  CLEANUP.set(container, stop);
-}
+  const shown = series.filter((s) => s.end >= 0);
+  if (!shown.length) return svg(w, h, text(w / 2, h / 2 + 4, "–", "middle"), "Paper books, nothing recorded yet");
 
-/** Drawing size: the plot box in fill mode (null while it has none), else the given height rule. */
-function plotSize({ box, svg }, fill, heightFor, minW, minH = 60) {
-  svg.innerHTML = "";
-  const W = box.clientWidth || (fill ? 0 : 600);
-  const H = fill ? box.clientHeight : heightFor(W);
-  if (W < minW || H < minH) return null;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  if (!fill) svg.setAttribute("height", H);
-  return [W, H];
-}
-
-/** Place the tooltip beside the point (px, py in SVG units), inside the container. `middle`: centred on py. */
-function placeTip(tip, svg, px, py, W, H, middle = true) {
-  const s = svg.getBoundingClientRect(), c = tip.parentNode.getBoundingClientRect();
-  const tw = tip.offsetWidth || 150, th = tip.offsetHeight || 60;
-  const tx = s.left - c.left + (px / W) * s.width;
-  const ty = s.top - c.top + (py / H) * s.height - (middle ? th / 2 : 0);
-  const left = tx + 14 + tw > c.width ? tx - tw - 14 : tx + 14;
-  tip.style.left = `${Math.max(0, Math.min(left, c.width - tw))}px`;
-  tip.style.top = `${Math.max(0, Math.min(ty, c.height - th))}px`;
-}
-
-/** Left margin that fits the longest y-axis label. */
-export const leftMargin = (labels) => Math.max(34, Math.ceil(Math.max(0, ...labels.map((l) => String(l).length)) * 6.5) + 12);
-
-/** Axis labels centred on x, pulled inside [lo, hi] at the ends; a label that would touch the previous one is left out. */
-export function fitTicks(ticks, lo, hi, gap = 8) {
-  const out = [];
-  let end = -Infinity;
-  for (const t of ticks) {
-    const w = String(t.label).length * 6.4;
-    let x = t.x, anchor = "middle", left = t.x - w / 2;
-    if (left < lo) { x = lo; anchor = "start"; left = lo; }
-    else if (t.x + w / 2 > hi) { x = hi; anchor = "end"; left = hi - w; }
-    if (left < end + gap) continue;
-    end = left + w;
-    out.push({ x, anchor, label: t.label });
+  // names are cut when the column would take more than 60% of the width
+  const room = Math.max(6, Math.floor((w * 0.6 - 10) / CH));
+  const labels = shown.map((s) => {
+    const fig = signed(s.v[s.end]), name = String(s.label ?? "");
+    const keep = room - fig.length - 1;
+    const short = name.length <= keep ? name : keep >= 3 ? `${name.slice(0, keep - 1)}…` : "";
+    return { s, t: short ? `${short} ${fig}` : fig };
+  });
+  const gutter = Math.ceil(Math.max(...labels.map((l) => l.t.length)) * CH) + 10;
+  const xw = Math.max(12, w - gutter);
+  const [lo, hi] = domain([0, ...shown.flatMap((s) => s.v)], 0.06);
+  const x = (i) => (days.length > 1 ? 1 + (i * (xw - 5)) / (days.length - 1) : xw - 4);
+  const y = (v) => 5 + ((hi - v) / (hi - lo)) * (h - 10);
+  let out = line(0, y(0), xw, y(0), "var(--faint)", TODAY);
+  // the books ahead of their benchmark are drawn last, on top
+  for (const s of [...shown].sort((a, b) => !!a.ahead - !!b.ahead)) {
+    const color = s.ahead ? "var(--text)" : "var(--faint)";
+    // a book with no value on another book's day keeps its line
+    const pts = s.v.map((v, i) => (fin(v) ? [x(i), y(v)] : null)).filter(Boolean);
+    if (pts.length > 1) out += path(pts, color, s.ahead ? 2 : 1.4);
+    out += circle(x(s.end), y(s.v[s.end]), 3, color);
   }
-  return out;
+  const items = labels.map((l) => ({ ...l, y: y(l.s.v[l.s.end]) + 4 })).sort((a, b) => a.y - b.y);
+  // a low tile cannot name them all: keep the best, the worst and an even choice between
+  const fits = Math.max(1, Math.floor((h - 12) / 13) + 1);
+  const chosen = items.length <= fits ? items
+    : fits === 1 ? [items[0]]
+      : Array.from({ length: fits }, (_, i) => items[Math.round((i * (items.length - 1)) / (fits - 1))]);
+  for (const q of spread(chosen, 13, Math.min(10, h - 2), h - 2)) out += text(xw + 9, q.y, esc(q.t), "start", q.s.ahead ? "t" : "");
+  return svg(w, h, out, `Paper books since the start: ${labels.map((l) => l.t).join(", ")}`);
 }
-
-function niceTicks(min, max, count = 5) {
-  if (!isFinite(min) || !isFinite(max)) return [];
-  if (min === max) { min -= 1; max += 1; }
-  const span = max - min;
-  const step0 = span / count;
-  const mag = Math.pow(10, Math.floor(Math.log10(step0)));
-  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= count) || mag * 10;
-  const out = [];
-  for (let v = Math.ceil(min / step) * step; v <= max + 1e-12; v += step) out.push(+v.toFixed(10));
-  return out;
-}
-
-/** Round values for a log axis: 1, 2, 5 times a power of ten (finer when the range is narrow). */
-function logTicks(lo, hi) {
-  const r = hi / lo;
-  const mult = r > 60 ? [1] : r > 12 ? [1, 3] : r > 3.5 ? [1, 2, 5] : [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8];
-  const out = [];
-  for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++)
-    for (const m of mult) { const v = +(m * Math.pow(10, e)).toPrecision(6); if (v >= lo && v <= hi) out.push(v); }
-  return out;
-}
-
-function dateTicks(dates, width) {
-  const n = dates.length;
-  if (n <= 60) { // a short history: one label per few days
-    const stride = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(width / 70))));
-    return dates.map((d, i) => ({ i, label: `${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]}` })).filter((_, k) => k % stride === 0);
-  }
-  const useYears = n > 600;
-  const target = Math.max(2, Math.floor(width / (useYears ? 62 : 84)));
-  const ticks = [];
-  let last = "";
-  for (let i = 0; i < n; i++) {
-    const key = useYears ? dates[i].slice(0, 4) : dates[i].slice(0, 7);
-    if (key !== last) { ticks.push({ i, label: useYears ? key : fmtMonth(dates[i]) }); last = key; }
-  }
-  const least = ticks.length / target, stride = (useYears ? [1, 2, 3, 5, 10, 20] : [1, 2, 3, 4, 6, 12]).find((s) => s >= least) || Math.ceil(least);
-  return ticks.filter((_, k) => k % stride === 0);
-}
-
-function timeTicks(labels, width) {
-  const out = [];
-  labels.forEach((l, i) => { if (l.endsWith(":00")) out.push({ i, label: l }); });
-  const stride = Math.ceil(out.length / Math.max(2, Math.floor(width / 70)));
-  return out.filter((_, k) => k % stride === 0);
-}
-
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const fmtMonth = (d) => `${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(2, 4)}`;
-export const fmtDate = (d) => `${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
 
 /**
- * A group of line charts linked by date (`lineChart(el, { sync: group })`): pointing at a day in one marks the same
- * day in every other that has a value there, each with its own values. Members with the same `align` name also share
- * the left and right plot margins (the largest any of them needs): with the same dates, a day sits at the same x.
- * A member leaves when its container gets another chart or leaves the document.
+ * Volatility by horizon, one row per entry: min to max, middle half, median and now.
+ * All rows share one scale from zero; `max` sets it when rows are drawn one by one.
  */
-export function chartGroup() {
+export function horizonBars(w, h, cone, { max } = {}) {
+  if (Array.isArray(h)) { cone = h; h = cone.length * 24; }
+  const list = cone || [];
+  if (!list.length) return svg(w, h || 0, "");
+  const top = max || Math.max(...list.flatMap((c) => [c.max, c.current]).filter(fin), 0) * 1.05 || 1;
+  const x = (v) => (v / top) * w, row = h / list.length;
+  const out = list.map((c, i) => {
+    const m = row * i + row / 2;
+    let s = "";
+    if (fin(c.min) && fin(c.max)) s += rect(x(c.min), m - 2, x(c.max) - x(c.min), 4, 2, "var(--text)", 'style="fill-opacity:var(--band1)"');
+    if (fin(c.p25) && fin(c.p75)) s += rect(x(c.p25), m - 3.5, x(c.p75) - x(c.p25), 7, 3.5, "var(--text)", 'opacity=".28"');
+    if (fin(c.median)) s += line(x(c.median), m - 5.5, x(c.median), m + 5.5, "var(--sec)", 'stroke-width="1.5"');
+    if (fin(c.current)) s += circle(clamp(x(c.current), 4.5, w - 4.5), m, 4.5, "var(--text)", DOT);
+    return s;
+  }).join("");
+  return svg(w, h, out, "Volatility by horizon: range, middle half, median and now");
+}
+
+// ------------------------------------------------------------------ values under the crosshair
+
+/** Everything at index i of the shared axis (the last `days` days, then the cone dates), or null. */
+export function readAt(hist, days, i) {
+  const p = priceData(hist, days);
+  if (i == null || i < 0 || i >= p.n + p.F) return null;
+  const future = i >= p.n;
+  const k = future ? i - p.n : p.len - p.n + i;
+  const src = future ? p.c : p.s;
+  const v = (key) => (fin(src[key]?.[k]) ? src[key][k] : null);
+  const past = (key) => (future ? null : v(key));
+  const day = (key) => { const q = past(key); return q == null ? null : q / SQ252; };
+  return {
+    date: p.dates[i], future, close: past("close"), mid: past("mid"), up1: v("up1"), lo1: v("lo1"), up2: v("up2"), lo2: v("lo2"),
+    move: past("move"), rv: day("rv"), rvMean: day("rv_mean"), rvHigh: day("rv_high"), rvLow: day("rv_low"),
+  };
+}
+
+// ------------------------------------------------------------------ crosshair, shared by every interactive chart
+
+/** One point in time across several charts. */
+export function linkedCharts({ onPoint } = {}) {
   const members = new Set();
-  let timer = 0, busy = false;
-  const widest = (k, me) => Math.max(0, ...[...members].filter((m) => m === me || (me.align && m.align === me.align)).map((m) => m.need?.[k] || 0));
+  let want = null, shown = null, frame = 0, timer = 0, settling = false;
+
+  const apply = () => {
+    frame = 0;
+    for (const m of members) m.mark(want);
+    if (want === shown) return;
+    shown = want;
+    const owner = members.values().next().value;
+    onPoint?.(want, want == null ? null : owner?.date(want) ?? null);
+  };
   const group = {
     members,
-    margins: (m) => ({ l: widest("l", m), r: widest("r", m) }),
-    prune() { for (const m of members) if (m.seen && !m.container.isConnected) release(m.container); },
-    /** Redraw the members drawn with margins that are no longer the shared ones. */
+    get index() { return want; },
+    set(i) {
+      clearTimeout(timer);
+      want = i;
+      frame ||= requestAnimationFrame(apply);
+    },
+    release(delay = 0) {
+      clearTimeout(timer);
+      if (delay) timer = setTimeout(() => group.set(null), delay);
+      else if (want != null) group.set(null);
+    },
+    /** The widest labels decide the right edge of all. */
+    gutter: () => Math.max(0, ...[...members].map((m) => m.need || 0)),
     settle() {
-      if (busy) return;
-      busy = true;
-      for (let pass = 0; pass < 3; pass++) {
-        const stale = [...members].filter((m) => { const { l, r } = group.margins(m); return m.used && m.used !== `${l},${r}`; });
-        if (!stale.length) break;
-        stale.forEach((m) => m.draw());
-      }
-      busy = false;
+      if (settling) return;
+      settling = true;
+      const g = group.gutter();
+      for (const m of members) if (m.used && m.used !== g) m.draw();
+      settling = false;
     },
-    show(i, from) {
-      clearTimeout(timer);
-      const day = from.day(i);
-      members.forEach((m) => {
-        const k = m === from ? i : m.at(day);
-        if (m === from || (k >= 0 && m.has(k))) m.show(k); else m.hide();
-      });
-    },
-    hide(delay = 0) {
-      clearTimeout(timer);
-      const run = () => members.forEach((m) => m.hide());
-      if (delay) timer = setTimeout(run, delay); else run();
+    drop(m) {
+      members.delete(m);
+      if (!members.size) { clearTimeout(timer); cancelAnimationFrame(frame); frame = 0; want = shown = null; }
     },
   };
   return group;
 }
 
+const charts = new WeakMap(); // element -> its chart, so a second call replaces the first
+
 /**
- * lineChart(container, {
- *   dates: [...], series: [{name, values, color, width?, dash?, area?, bars?, colorFn?}],
- *   height, fill, yFormat(v), tipFormat(v) (tooltip only; default yFormat), bands: [{y, label}], ranges, spans, zeroLine, endLabels, legend, logY,
- *   timeAxis, timeSuffix, tipExtra(i),
- *   sync: a chartGroup() shared with other charts (crosshair linked by date, faint vertical gridlines at the date
- *     ticks, compact tooltips); align: members of the group with this name share their plot margins,
- *   dateLabels: false to leave out the date axis text (the bottom margin shrinks)
- * })
+ * The common part of an interactive chart (also used by charts-lab.js). `plan(o, w, h)` returns { need, paint(gutter) }
+ * where paint gives { html, n, today, x(i), inv(px), top, bottom, right, dots(i), pill(i), cursor?(i) };
+ * `cursor` replaces the crosshair line (bars mark their whole slot). `date(o, i)` the date at an index.
  */
-export function lineChart(container, opts) {
-  const fill = !!opts.fill;
-  const f = frame(container, fill);
-  const { tip, svg } = f;
-  const hidden = new Set();
+export function interactive(el, opts, plan, date, fallbackHeight) {
+  charts.get(el)?.dispose();
+  let o = { ...opts };
+  const group = o.group || linkedCharts({ onPoint: o.onPoint });
+  let geo = null, xh = null, size = "", down = false;
+  const member = { el, need: 0, used: 0, draw, mark, date: (i) => date(o, i) };
 
-  if (opts.legend !== false && opts.series.length > 1) {
-    const lg = document.createElement("div");
-    lg.className = "legend";
-    for (const s of opts.series) {
-      const b = document.createElement("button");
-      b.innerHTML = `<span class="line-key" style="background:${s.color}${s.dash ? ";opacity:.6" : ""}"></span>${s.name}`;
-      b.onclick = () => {
-        hidden.has(s.name) ? hidden.delete(s.name) : hidden.add(s.name);
-        b.classList.toggle("off");
-        draw();
-      };
-      lg.appendChild(b);
-    }
-    f.head(lg);
-  }
-
-  const fmt = opts.yFormat || ((v) => v.toFixed(2));
-  const baseH = opts.height || 260;
-  const logY = !!opts.logY;
-  const lastOf = (s) => [...s.values].reverse().find((v) => v != null);
-  // the right margin holds the end values and the band labels
-  const right = Math.max(10,
-    ...(opts.endLabels ? opts.series.filter((s) => !s.bars && lastOf(s) != null).map((s) => Math.ceil(fmt(lastOf(s)).length * 6.7) + 15) : []),
-    ...(opts.bands || []).filter((b) => b.label).map((b) => Math.ceil(String(b.label).length * 6.7) + 6));
-
-  const group = opts.sync || chartGroup();
-  if (opts.sync) tip.classList.add("compact");
-  const dated = opts.dateLabels !== false;
-  const none = () => {};
-  const off = () => { tip.style.opacity = 0; };
-  const member = { container, align: opts.align || "", seen: false, need: null, used: "", day: (i) => opts.dates[i], at: (d) => opts.dates.indexOf(d), has: () => false, show: none, hide: off, draw };
+  el.classList.add("chart");
+  el.style.touchAction = "pan-y";
+  el.tabIndex = group.members.size ? -1 : 0; // one tab stop for a linked group
+  el.setAttribute("role", "img");
+  el.setAttribute("aria-label", `${o.label || "Chart"}. Arrow keys move the crosshair.`);
   group.members.add(member);
 
   function draw() {
-    group.hide();
-    off();
-    Object.assign(member, { used: "", has: () => false, show: none, hide: off });
-    const size = plotSize(f, fill, (w) => (w < 520 ? Math.round(baseH * 0.8) : baseH), 100);
-    if (!size) return; // container not laid out yet
-    const [W, H] = size;
-    const M = { t: (opts.spans || []).length ? 28 : 10, r: right, b: dated ? 22 : 6, l: 52 };
-    const { dates } = opts;
-    const series = opts.series.filter((s) => !hidden.has(s.name));
-    const n = dates.length;
-    if (!n) return;
-
-    let lo = Infinity, hi = -Infinity;
-    for (const s of series) for (const v of s.values) if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
-    for (const r of opts.ranges || []) for (const arr of [r.upper, r.lower]) for (const v of arr) if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
-    if (opts.yMin != null) lo = Math.min(lo, opts.yMin);
-    for (const b of opts.bands || []) { lo = Math.min(lo, b.y); hi = Math.max(hi, b.y); }
-    if (opts.zeroLine || series.some((s) => s.area)) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
-    if (!isFinite(lo)) { lo = logY ? 1 : 0; hi = logY ? 2 : 1; }
-    if (logY) {
-      lo = Math.max(lo, 1e-6);
-      if (hi / lo < 1.01) hi = lo * 1.1;
-      const q = Math.pow(hi / lo, 0.04);
-      lo /= q; hi *= q;
-    } else {
-      const pad = (hi - lo) * 0.06 || 1;
-      if (lo !== 0) lo -= pad;
-      hi += pad;
-    }
-    const tf = logY ? (v) => Math.log(Math.max(v, 1e-9)) : (v) => v;
-    const tlo = tf(lo), thi = tf(hi);
-
-    const yt = logY ? logTicks(lo, hi) : niceTicks(lo, hi, fill ? Math.max(2, Math.min(7, Math.round(H / 55))) : H < 150 ? 3 : 4);
-    group.prune();
-    member.seen ||= container.isConnected;
-    member.need = { l: leftMargin(yt.map(fmt)), r: right };
-    Object.assign(M, group.margins(member));
-    member.used = `${M.l},${M.r}`;
-    const x = (i) => M.l + (i / Math.max(n - 1, 1)) * (W - M.l - M.r);
-    const y = (v) => M.t + (1 - (tf(v) - tlo) / (thi - tlo)) * (H - M.t - M.b);
-
-    for (const t of yt) {
-      el("line", { x1: M.l, x2: W - M.r, y1: y(t), y2: y(t), class: "gridline" }, svg);
-      el("text", { x: M.l - 8, y: y(t) + 4, "text-anchor": "end", class: "tick" }, svg).textContent = fmt(t);
-    }
-    const xt = opts.timeAxis ? timeTicks(dates, W - M.l - M.r) : dateTicks(dates, W - M.l - M.r);
-    if (opts.sync) for (const t of xt) el("line", { x1: x(t.i), x2: x(t.i), y1: M.t, y2: H - M.b, class: "gridline vgrid" }, svg);
-    for (const t of dated ? fitTicks(xt.map((t) => ({ x: x(t.i), label: t.label })), M.l - 4, W - 2) : []) {
-      el("text", { x: t.x, y: H - 6, "text-anchor": t.anchor, class: "tick" }, svg).textContent = t.label;
-    }
-    if (opts.zeroLine && lo < 0 && hi > 0)
-      el("line", { x1: M.l, x2: W - M.r, y1: y(0), y2: y(0), class: "baseline" }, svg);
-    // labelled spans (e.g. out of sample, holdout): a faint tint over the plot and a ribbon above it
-    for (const sp of opts.spans || []) {
-      let i0 = dates.findIndex((d) => d >= sp.from), i1 = -1;
-      for (let k = n - 1; k >= 0; k--) if (dates[k] <= sp.to) { i1 = k; break; }
-      if (i0 < 0 || i1 < i0) continue;
-      const x0 = x(i0), x1 = x(i1), c = sp.color || cssVar("--mute");
-      el("rect", { x: x0, y: M.t, width: Math.max(1, x1 - x0), height: H - M.t - M.b, fill: c, "fill-opacity": sp.opacity ?? 0.06 }, svg);
-      el("line", { x1: x0 + 1, x2: Math.max(x0 + 2, x1 - 1), y1: 19, y2: 19, stroke: c, "stroke-width": 2, "stroke-linecap": "round" }, svg);
-      const w = sp.label.length * 6.4, endAnchor = x0 + 2 + w > W - M.r;
-      el("text", { x: endAnchor ? Math.max(M.l + w, Math.min(W - M.r, x1)) : x0 + 2, y: 13, "text-anchor": endAnchor ? "end" : "start", class: "band-label", style: `fill:${c}` }, svg).textContent = sp.label;
-    }
-    for (const b of opts.bands || []) {
-      el("line", { x1: M.l, x2: W - M.r, y1: y(b.y), y2: y(b.y), class: "band" }, svg);
-      if (b.label) el("text", { x: W - M.r + 4, y: y(b.y) + 3, class: "band-label" }, svg).textContent = b.label;
-    }
-
-    // shaded ranges (e.g. +/-2 sigma bands): filled between upper and lower, split at gaps
-    for (const r of opts.ranges || []) {
-      let seg = [];
-      const flush = () => {
-        if (seg.length > 1) {
-          const top = seg.map((i) => `${x(i).toFixed(1)},${y(r.upper[i]).toFixed(1)}`);
-          const bot = seg.slice().reverse().map((i) => `${x(i).toFixed(1)},${y(r.lower[i]).toFixed(1)}`);
-          el("path", { d: `M${top.join("L")}L${bot.join("L")}Z`, fill: r.color, "fill-opacity": r.opacity ?? 0.12, stroke: "none" }, svg);
-        }
-        seg = [];
-      };
-      for (let i = 0; i < n; i++) (r.upper[i] == null || r.lower[i] == null) ? flush() : seg.push(i);
-      flush();
-    }
-
-    // bars (e.g. daily sigma moves), drawn from zero
-    for (const s of series.filter((q) => q.bars)) {
-      const bw = Math.max(1, (W - M.l - M.r) / n - 1);
-      s.values.forEach((v, i) => {
-        if (v == null) return;
-        const y0 = y(0), y1 = y(v);
-        el("rect", { x: x(i) - bw / 2, y: Math.min(y0, y1), width: bw, height: Math.max(1, Math.abs(y1 - y0)),
-          fill: s.colorFn ? s.colorFn(v) : s.color, rx: Math.min(2, bw / 2) }, svg);
-      });
-    }
-
-    // decimate to ~2 points per pixel for long histories
-    const stride = Math.max(1, Math.floor(n / ((W - M.l - M.r) * 2)));
-    const endLabels = [];
-    for (const s of series.filter((q) => !q.bars)) {
-      let d = "", started = false, lastI = -1;
-      for (let i = 0; i < n; i += stride) {
-        const v = s.values[i];
-        if (v == null) { started = false; continue; }
-        d += `${started ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
-        started = true; lastI = i;
-      }
-      const li = n - 1;
-      if (s.values[li] != null && lastI !== li) d += `L${x(li).toFixed(1)},${y(s.values[li]).toFixed(1)}`;
-      if (s.area && !logY) {
-        const first = s.values.findIndex((v) => v != null);
-        const area = `${d}L${x(li).toFixed(1)},${y(0)}L${x(first).toFixed(1)},${y(0)}Z`;
-        el("path", { d: area, fill: s.color, "fill-opacity": 0.14, stroke: "none" }, svg);
-      }
-      el("path", {
-        d, fill: "none", stroke: s.color, "stroke-width": s.width || 2,
-        "stroke-linejoin": "round", "stroke-linecap": "round",
-        ...(s.dash ? { "stroke-dasharray": s.dash } : {}),
-      }, svg);
-      const lv = lastOf(s);
-      if (opts.endLabels && lv != null) endLabels.push({ y: y(lv), text: fmt(lv), color: s.color });
-    }
-    // end labels, nudged apart so they never collide
-    endLabels.sort((a, b) => a.y - b.y);
-    for (let i = 1; i < endLabels.length; i++)
-      if (endLabels[i].y - endLabels[i - 1].y < 13) endLabels[i].y = endLabels[i - 1].y + 13;
-    for (let i = endLabels.length - 1, max = H - 2; i >= 0; i--, max -= 13) endLabels[i].y = Math.min(endLabels[i].y, max);
-    for (const l of endLabels) {
-      el("circle", { cx: W - M.r + 6, cy: l.y - 4, r: 3, fill: l.color }, svg);
-      el("text", { x: W - M.r + 13, y: l.y, class: "end-label" }, svg).textContent = l.text;
-    }
-
-    // hover layer
-    const cross = el("line", { y1: M.t, y2: H - M.b, class: "crosshair", visibility: "hidden" }, svg);
-    const dots = series.map((s) => el("circle", { r: 4, fill: s.color, stroke: cssVar("--pane"), "stroke-width": 2, visibility: "hidden" }, svg));
-    const hit = el("rect", { x: M.l, y: 0, width: W - M.l - M.r, height: H, fill: "transparent" }, svg);
-    const rowsAt = (i) => {
-      let rows = "";
-      for (const s of series) if (s.values[i] != null)
-        rows += `<div class="t-row"><span><span class="swatch" style="background:${s.color}"></span>${s.name}</span><b class="num">${(opts.tipFormat || fmt)(s.values[i])}</b></div>`;
-      for (const r of opts.ranges || []) if (r.name && r.upper[i] != null)
-        rows += `<div class="t-row"><span>${r.name}</span><b class="num">${fmt(r.lower[i])} – ${fmt(r.upper[i])}</b></div>`;
-      return rows + ((opts.tipExtra && opts.tipExtra(i)) || "");
-    };
-    member.has = (i) => rowsAt(i) !== "";
-    member.hide = () => { cross.setAttribute("visibility", "hidden"); dots.forEach((d) => d.setAttribute("visibility", "hidden")); off(); };
-    member.show = (i) => {
-      cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
-      series.forEach((s, k) => {
-        const v = s.values[i];
-        if (v == null) { dots[k].setAttribute("visibility", "hidden"); return; }
-        dots[k].setAttribute("cx", x(i)); dots[k].setAttribute("cy", y(v)); dots[k].setAttribute("visibility", "visible");
-      });
-      const rows = rowsAt(i);
-      if (!rows) return off(); // e.g. the future padding: the line alone
-      const day = opts.timeAxis ? dates[i] + (opts.timeSuffix ? ` ${opts.timeSuffix}` : "") : fmtDate(dates[i]);
-      tip.innerHTML = `<div class="t-date">${day}</div>${rows}`;
-      tip.style.opacity = 1;
-      placeTip(tip, svg, x(i), 4, W, H, false);
-    };
-    hit.addEventListener("pointerleave", () => group.hide());
-    hit.addEventListener("pointercancel", () => group.hide());
-    hit.addEventListener("pointerup", (ev) => { if (ev.pointerType !== "mouse") group.hide(1600); });
-    const onMove = (ev) => {
-      const rect = svg.getBoundingClientRect();
-      const px = ((ev.clientX - rect.left) / rect.width) * W;
-      group.show(Math.max(0, Math.min(n - 1, Math.round(((px - M.l) / (W - M.l - M.r)) * (n - 1)))), member);
-    };
-    hit.addEventListener("pointermove", onMove);
-    hit.addEventListener("pointerdown", onMove);
+    const w = el.clientWidth;
+    if (!w) return; // hidden or not laid out yet
+    const h = el.clientHeight > 20 ? el.clientHeight : fallbackHeight;
+    size = `${w}x${el.clientHeight}`;
+    const p = plan(o, w, h);
+    member.need = p.need;
+    member.used = group.gutter();
+    geo = p.paint(member.used);
+    el.innerHTML = svg(w, h, geo.html);
+    xh = el.querySelector(".xh");
+    geo.w = w;
+    geo.h = h;
+    mark(group.index);
     group.settle();
   }
 
-  draw();
-  watch(container, f, fill, draw, () => group.members.delete(member));
-  return { redraw: draw };
-}
-
-export function sparkline(values, color, w = 120, h = 28) {
-  const v = values.filter((x) => x != null);
-  if (v.length < 2) return "";
-  const lo = Math.min(...v), hi = Math.max(...v);
-  const pts = v.map((p, i) => `${((i / (v.length - 1)) * (w - 4) + 2).toFixed(1)},${(h - 2 - ((p - lo) / (hi - lo || 1)) * (h - 4)).toFixed(1)}`);
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.join(" ")}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
-}
-
-/**
- * Smooth trail through pts ([x, y] pairs): Catmull-Rom as Bezier, each handle at most a third of its segment
- * so the curve cannot overshoot far. Returns one SVG path per segment.
- */
-export function trailSegments(pts) {
-  const f = (v) => v.toFixed(1);
-  const handle = (dx, dy, max) => {
-    const len = Math.hypot(dx, dy), k = len > max ? max / len : 1;
-    return [dx * k, dy * k];
-  };
-  return pts.slice(1).map((p2, i) => {
-    const p1 = pts[i], p0 = pts[i - 1] || p1, p3 = pts[i + 2] || p2;
-    const max = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 3;
-    const [ax, ay] = handle((p2[0] - p0[0]) / 6, (p2[1] - p0[1]) / 6, max);
-    const [bx, by] = handle((p3[0] - p1[0]) / 6, (p3[1] - p1[1]) / 6, max);
-    return `M${f(p1[0])},${f(p1[1])}C${f(p1[0] + ax)},${f(p1[1] + ay)} ${f(p2[0] - bx)},${f(p2[1] - by)} ${f(p2[0])},${f(p2[1])}`;
-  });
-}
-
-const overlaps = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
-
-/** Geometry of the rotation map: scales, quadrant names, head positions and label places. */
-export function rotationLayout(points, W, H) {
-  const M = { t: 8, r: 8, b: 22, l: 22 };
-  // Extent from where sectors are NOW (tails may leave the box and are clipped), separate per axis
-  // so a cluster spreads out; never tighter than ±0.6 so noise does not look like a trend.
-  const spread = (k) => Math.max(0.6, ...points.map((p) => Math.abs(p[k] - 100))) * 1.35;
-  const ex = spread("x"), ey = spread("y");
-  const x = (v) => M.l + ((v - (100 - ex)) / (2 * ex)) * (W - M.l - M.r);
-  const y = (v) => M.t + (1 - (v - (100 - ey)) / (2 * ey)) * (H - M.t - M.b);
-  const box = { x0: M.l, x1: W - M.r, y0: M.t, y1: H - M.b };
-  const names = [["Improving", 0, 0], ["Leading", 1, 0], ["Lagging", 0, 1], ["Weakening", 1, 1]].map(([name, right, low]) => {
-    const tx = right ? box.x1 - 8 : box.x0 + 8, ty = low ? box.y1 - 8 : box.y0 + 16, w = name.length * 6.8;
-    return { name, x: tx, y: ty, anchor: right ? "end" : "start", right: !!right, low: !!low, b: { x0: right ? tx - w : tx, x1: right ? tx : tx + w, y0: ty - 10, y1: ty + 3 } };
-  });
-  const fs = W < 480 ? 11 : 11.5, rings = W < 480 ? 4 : 6;
-  const heads = points.map((p) => ({ p, cx: x(p.x), cy: y(p.y), label: null }));
-  const placed = [...names.map((n) => n.b), ...heads.map((h) => ({ x0: h.cx - 6, x1: h.cx + 6, y0: h.cy - 6, y1: h.cy + 6 }))];
-  const blocked = (b) => b.x0 < box.x0 || b.x1 > box.x1 || b.y0 < box.y0 || b.y1 > box.y1 || placed.some((o) => overlaps(b, o));
-  // the most crowded points are placed first
-  const crowd = (a) => heads.filter((o) => Math.hypot(o.cx - a.cx, o.cy - a.cy) < 40).length;
-  for (const h of [...heads].sort((a, b) => crowd(b) - crowd(a))) {
-    const w = h.p.label.length * fs * 0.6 + 4, lh = fs + 2;
-    for (let ring = 0; ring < rings && !h.label; ring++) { // no room at all: the tooltip still names it
-      const d = 8 + ring * 9;
-      for (const [dx, dy, anchor] of [[d, 0, "start"], [-d, 0, "end"], [0, -d - 2, "middle"], [0, d + 4, "middle"], [d * 0.8, -d * 0.8, "start"], [-d * 0.8, -d * 0.8, "end"], [d * 0.8, d * 0.8, "start"], [-d * 0.8, d * 0.8, "end"]]) {
-        const lx = h.cx + dx, ly = h.cy + dy;
-        const x0 = anchor === "start" ? lx : anchor === "end" ? lx - w : lx - w / 2;
-        const b = { x0, x1: x0 + w, y0: ly - lh / 2, y1: ly + lh / 2 };
-        if (!blocked(b)) { h.label = { x: lx, y: ly, anchor, b, far: ring > 0 }; placed.push(b); break; }
-      }
+  function mark(i) {
+    if (!xh || !geo) return;
+    if (i == null || i >= geo.n) { xh.innerHTML = ""; return; }
+    const px = geo.x(i);
+    let s = geo.cursor ? geo.cursor(i) : line(px, geo.top, px, geo.bottom, "var(--text)", 'stroke-width="1" opacity=".7"');
+    for (const [y, color] of geo.dots(i)) s += circle(px, y, 4.5, color, DOT);
+    if (o.dates === true || geo.ownPill) {
+      const t = geo.pill(i), bw = t.length * 6.8 + 16, bx = clamp(px - bw / 2, 0, Math.max(0, geo.right - bw));
+      s += rect(bx, geo.h - 19, bw, 19, 9.5, "var(--text)") + text(bx + bw / 2, geo.h - 5.5, t, "middle", "", 'style="fill:var(--bg)"');
     }
+    xh.innerHTML = s;
   }
-  return { x, y, box, names, heads, fs };
-}
 
-/**
- * rotationChart(container, { points: [{label, x, y, tail:[[x,y]], color, name?, ticker?, quadrant}], colors, height, fill })
- * Quadrant scatter centred on (100, 100) with a smooth, faint trail per point. Hover, focus or tap a point to
- * bring its trail forward; tap again or elsewhere to release.
- */
-export function rotationChart(container, opts) {
-  const fill = !!opts.fill;
-  const f = frame(container, fill);
-  const { tip, svg } = f;
-  const baseH = opts.height || 360;
-  let sel = null, hov = null; // a tapped sector stays selected until a tap elsewhere
-  let apply = () => {};
-  const clear = () => { sel = hov = null; apply(); };
-  const outside = (e) => {
-    if (!container.isConnected) return release(container);
-    if ((sel || hov) && !container.contains(e.target)) clear();
+  const point = (e) => {
+    if (!geo?.n) return;
+    const i = clamp(Math.round(geo.inv(e.clientX - el.getBoundingClientRect().left)), 0, geo.n - 1);
+    group.set(i);
   };
-  svg.addEventListener("click", clear);
-
-  function draw() {
-    sel = hov = null;
-    tip.style.opacity = 0;
-    svg.classList.remove("has-sel");
-    apply = () => {};
-    const size = plotSize(f, fill, (w) => Math.min(baseH, Math.round(w * 0.95)), 120, 110);
-    if (!size) return;
-    const [W, H] = size;
-    const { x, y, box, names, heads: placed, fs } = rotationLayout(opts.points, W, H);
-    const pane = cssVar("--pane");
-    const cid = `rclip${Math.random().toString(36).slice(2, 7)}`;
-    el("rect", { x: box.x0, y: box.y0, width: box.x1 - box.x0, height: box.y1 - box.y0 }, el("clipPath", { id: cid }, el("defs", {}, svg)));
-    const xm = x(100), ym = y(100);
-    for (const n of names) {
-      const c = opts.colors[n.name];
-      el("rect", { x: n.right ? xm : box.x0, y: n.low ? ym : box.y0, width: n.right ? box.x1 - xm : xm - box.x0, height: n.low ? box.y1 - ym : ym - box.y0, fill: c, "fill-opacity": 0.05 }, svg);
-      el("text", { x: n.x, y: n.y, "text-anchor": n.anchor, class: "tick rt-quad", style: `fill:${c}` }, svg).textContent = n.name;
-    }
-    el("line", { x1: xm, x2: xm, y1: box.y0, y2: box.y1, class: "baseline" }, svg);
-    el("line", { x1: box.x0, x2: box.x1, y1: ym, y2: ym, class: "baseline" }, svg);
-    el("text", { x: (box.x0 + box.x1) / 2, y: H - 6, "text-anchor": "middle", class: "tick rt-axis" }, svg).textContent = "Relative strength vs S&P 500 →";
-    const mid = (box.y0 + box.y1) / 2;
-    el("text", { x: 11, y: mid, "text-anchor": "middle", class: "tick rt-axis", transform: `rotate(-90 11 ${mid})` }, svg).textContent = "Gaining momentum →";
-
-    const tails = el("g", { "clip-path": `url(#${cid})` }, svg);
-    const labels = el("g", {}, svg);
-    const heads = el("g", {}, svg);
-    const trail = {};
-    const key = (p) => p.ticker || p.label;
-
-    for (const { p, cx, cy, label } of placed) {
-      const t = key(p);
-      const pts = [...p.tail.slice(-4), [p.x, p.y]].map(([a, b]) => [x(a), y(b)]);
-      const g = (trail[t] = el("g", {}, tails));
-      const segs = trailSegments(pts);
-      const line = (d, cls) => d && el("path", { d, fill: "none", stroke: p.color, "data-t": t, class: cls }, g);
-      // one path up to the last step, and the last step into the head on its own, a little stronger
-      line(segs.slice(0, -1).map((d, i) => (i ? d.slice(d.indexOf("C")) : d)).join(""), "rt-tail");
-      line(segs[segs.length - 1], "rt-tail last");
-      pts.slice(0, -1).forEach(([a, b]) => el("circle", { cx: a, cy: b, r: 1.8, fill: p.color, "data-t": t, class: "rt-dot" }, g));
-      el("circle", { cx, cy, r: 5, fill: p.color, stroke: pane, "stroke-width": 2, "data-t": t, class: "rt-head" }, heads);
-      if (label) {
-        if (label.far) el("line", { x1: cx, y1: cy, x2: (label.b.x0 + label.b.x1) / 2, y2: label.y, stroke: p.color, "stroke-opacity": 0.5, "stroke-width": 1, "data-t": t }, labels);
-        const lbl = el("text", { x: label.x, y: label.y + fs * 0.36, "text-anchor": label.anchor, class: "end-label", "data-t": t, style: `font-weight:600;font-size:${fs}px;paint-order:stroke;stroke:${pane};stroke-width:3px` }, labels);
-        lbl.textContent = p.label;
-        bind(lbl, p);
-      }
-    }
-    // finger-sized targets above every dot and label; also the keyboard stops
-    for (const { p, cx, cy } of placed) {
-      const node = el("circle", { cx, cy, r: 16, fill: "transparent", class: "rt-hit", tabindex: 0, role: "button",
-        "aria-label": `${p.name || p.label}: ${p.quadrant}, relative strength ${(p.x - 100).toFixed(2)}, momentum ${(p.y - 100).toFixed(2)}` }, heads);
-      bind(node, p);
-      node.addEventListener("focus", () => { hov = key(p); apply(); });
-      node.addEventListener("blur", () => { hov = null; apply(); });
-      node.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") return clear();
-        if (e.key !== "Enter" && e.key !== " ") return;
+  const on = {
+    pointerdown: (e) => { down = true; point(e); },
+    pointermove: (e) => { if (e.pointerType === "mouse" || down) point(e); },
+    pointerup: (e) => { down = false; if (e.pointerType !== "mouse") group.release(1600); },
+    pointercancel: () => { down = false; group.release(); }, // the page scrolls
+    pointerleave: (e) => { if (e.pointerType === "mouse") { down = false; group.release(); } },
+    blur: (e) => { // not when the focus moves on to another chart of the group
+      if (![...group.members].some((m) => m.el === e.relatedTarget || m.el.matches(":hover"))) group.release();
+    },
+    keydown: (e) => {
+      if (!geo?.n) return;
+      if (e.key === "Escape") {
+        if (group.index == null) return; // the view may close
         e.preventDefault();
-        sel = sel === key(p) ? null : key(p);
-        apply();
-      });
-    }
-
-    const at = Object.fromEntries(placed.map((h) => [key(h.p), h]));
-    function show({ p, cx, cy }) {
-      tip.innerHTML = `<div class="t-date">${p.name || p.label} · ${p.ticker || ""}</div><div class="t-row"><span>Phase</span><b>${p.quadrant}</b></div><div class="t-row"><span>Rel. strength</span><b class="num">${(p.x - 100).toFixed(2)}</b></div><div class="t-row"><span>Momentum</span><b class="num">${(p.y - 100).toFixed(2)}</b></div>`;
-      tip.style.opacity = 1;
-      placeTip(tip, svg, cx, cy, W, H);
-    }
-    function bind(node, p) {
-      const t = key(p);
-      node.style.cursor = "pointer";
-      node.addEventListener("pointerenter", (e) => { if (!sel && e.pointerType === "mouse") { hov = t; apply(); } });
-      node.addEventListener("pointerleave", (e) => { if (!sel && e.pointerType === "mouse") { hov = null; apply(); } });
-      node.addEventListener("click", (e) => {
         e.stopPropagation();
-        sel = sel === t ? null : t;
-        if (!sel) hov = null;
-        apply();
-      });
-    }
-    apply = () => {
-      const on = sel || hov;
-      svg.classList.toggle("has-sel", !!on);
-      svg.querySelectorAll("[data-t]").forEach((n) => n.classList.toggle("on", n.dataset.t === on));
-      if (on && at[on]) { tails.appendChild(trail[on]); show(at[on]); } else tip.style.opacity = 0;
-    };
-  }
-  draw();
-  document.addEventListener("click", outside);
-  watch(container, f, fill, draw, () => document.removeEventListener("click", outside));
-  return { redraw: draw };
-}
-
-/**
- * miniChart(container, { values, dates?, label, fmt?, fill? })
- * The calm one-line chart of the Selected panel: no axes, a caption with the range, and a scrub
- * reading (mouse or touch; vertical scrolling still works) that replaces the caption while held.
- */
-export function miniChart(container, { values, dates = null, label = "", fill = false, fmt = (v) => v.toLocaleString("en-US", { maximumFractionDigits: v >= 1000 ? 0 : 2 }) }) {
-  release(container);
-  container.classList.toggle("fill", !!fill); // fill mode is CSS alone: the viewBox stretches
-  container.classList.toggle("mini-box", !!fill);
-  const s = values.filter((v) => v != null);
-  if (s.length < 2) { container.innerHTML = ""; return; }
-  const lo = Math.min(...s), hi = Math.max(...s), W = 600, H = 150;
-  const x = (i) => (i / (values.length - 1)) * W, y = (v) => 6 + ((hi - v) / (hi - lo || 1)) * (H - 12);
-  const d = values.map((v, i) => (v == null ? "" : `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`)).join("");
-  const rest = `<span>${label}</span><span>low ${fmt(lo)} · high ${fmt(hi)}</span>`;
-  container.innerHTML = `<div class="mini-wrap"><svg class="mini" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${label}"><path d="${d} L${W} ${H} L0 ${H} Z" fill="var(--ink)" opacity=".05"/><path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><i class="dotm"></i></div><div class="cap">${rest}</div>`;
-  const svg = container.querySelector("svg"), dot = container.querySelector(".dotm"), cap = container.querySelector(".cap");
-  const move = (ev) => {
-    const r = svg.getBoundingClientRect();
-    const i = Math.max(0, Math.min(values.length - 1, Math.round(((ev.clientX - r.left) / r.width) * (values.length - 1))));
-    const v = values[i];
-    if (v == null) return;
-    dot.style.opacity = 1; dot.style.left = `${(i / (values.length - 1)) * 100}%`; dot.style.top = `${(y(v) / H) * 100}%`;
-    cap.innerHTML = `<span>${dates ? fmtDate(dates[i]) : ""}</span><span class="n">${fmt(v)}</span>`;
+        group.release();
+        return;
+      }
+      const step = e.shiftKey ? 10 : 1, cur = group.index ?? geo.today;
+      const next = e.key === "ArrowLeft" ? cur - step : e.key === "ArrowRight" ? cur + step
+        : e.key === "Home" ? 0 : e.key === "End" ? geo.n - 1 : null;
+      if (next == null || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      e.stopPropagation();
+      group.set(clamp(next, 0, geo.n - 1));
+    },
   };
-  const end = () => { dot.style.opacity = 0; cap.innerHTML = rest; };
-  svg.addEventListener("pointerdown", move);
-  svg.addEventListener("pointermove", move);
-  svg.addEventListener("pointerleave", end);
-  svg.addEventListener("pointercancel", end);
-  svg.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") setTimeout(end, 1500); });
-}
+  for (const [type, fn] of Object.entries(on)) el.addEventListener(type, fn);
 
-/**
- * barChart(container, { cats: [label], series: [{name, color, values, colorFn?}], yFormat, height,
- *   catLabel(i) (axis text), tipTitle(i), tipExtra(i), dim: Set of category indexes drawn lighter, legend, fill })
- * Vertical bars from zero, grouped when there are several series. Crosshair-style tooltip by mouse and touch.
- */
-export function barChart(container, opts) {
-  const fill = !!opts.fill;
-  const f = frame(container, fill);
-  const { tip, svg } = f;
-  const fmt = opts.yFormat || ((v) => v.toFixed(2));
-  if (opts.legend !== false && opts.series.length > 1) {
-    const lg = document.createElement("div");
-    lg.className = "legend";
-    lg.innerHTML = opts.series.map((s) => `<span><span class="swatch" style="background:${s.color}"></span>${s.name}</span>`).join("");
-    f.head(lg);
-  }
-  const baseH = opts.height || 240;
-  const M = { t: 10, r: 8, b: 24, l: 50 };
-
-  function draw() {
-    tip.style.opacity = 0;
-    const n = opts.cats.length;
-    const size = plotSize(f, fill, (w) => (w < 520 ? Math.round(baseH * 0.85) : baseH), 100);
-    if (!size || !n) return;
-    const [W, H] = size;
-    let lo = 0, hi = 0;
-    for (const s of opts.series) for (const v of s.values) if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
-    if (hi === lo) hi = lo + 1;
-    const pad = (hi - lo) * 0.06;
-    if (lo < 0) lo -= pad;
-    hi += pad;
-    const yt = niceTicks(lo, hi, fill ? Math.max(2, Math.min(7, Math.round(H / 55))) : 4);
-    M.l = leftMargin(yt.map(fmt));
-    const pw = W - M.l - M.r;
-    const y = (v) => M.t + (1 - (v - lo) / (hi - lo)) * (H - M.t - M.b);
-    for (const t of yt) {
-      el("line", { x1: M.l, x2: W - M.r, y1: y(t), y2: y(t), class: t === 0 ? "baseline" : "gridline" }, svg);
-      el("text", { x: M.l - 8, y: y(t) + 4, "text-anchor": "end", class: "tick" }, svg).textContent = fmt(t);
-    }
-    const ns = opts.series.length, gw = pw / n;
-    const inner = Math.min(gw * 0.82, 30 * ns), bw = Math.max(1, inner / ns);
-    const gx = (i) => M.l + gw * i + (gw - inner) / 2;
-    const maxLen = Math.max(...opts.cats.map((_, i) => String(opts.catLabel ? opts.catLabel(i) : opts.cats[i]).length));
-    const step = Math.max(1, Math.ceil((n * (maxLen * 6.4 + 10)) / pw));
-    const cats = [];
-    for (let i = 0; i < n; i += step) cats.push({ x: M.l + gw * (i + 0.5), label: opts.catLabel ? opts.catLabel(i) : opts.cats[i] });
-    for (const t of fitTicks(cats, 2, W - 2, 4))
-      el("text", { x: t.x, y: H - 7, "text-anchor": t.anchor, class: "tick" }, svg).textContent = t.label;
-    const cur = el("rect", { y: M.t, height: H - M.t - M.b, fill: cssVar("--ink"), "fill-opacity": 0.06, visibility: "hidden", rx: 3 }, svg);
-    opts.series.forEach((s, k) => s.values.forEach((v, i) => {
-      if (v == null) return;
-      const y0 = y(0), y1 = y(v);
-      el("rect", { x: gx(i) + bw * k, y: Math.min(y0, y1), width: Math.max(1, bw - (bw > 5 ? 1 : 0)), height: Math.max(1, Math.abs(y1 - y0)),
-        fill: s.colorFn ? s.colorFn(v, i) : s.color, "fill-opacity": opts.dim?.has(i) ? 0.45 : 1, rx: bw > 6 ? 2 : 0 }, svg);
-    }));
-    const hit = el("rect", { x: M.l, y: 0, width: pw, height: H, fill: "transparent" }, svg);
-    const hide = () => { cur.setAttribute("visibility", "hidden"); tip.style.opacity = 0; };
-    hit.addEventListener("pointerleave", hide);
-    hit.addEventListener("pointercancel", hide);
-    hit.addEventListener("pointerup", (ev) => { if (ev.pointerType !== "mouse") setTimeout(hide, 1600); });
-    const onMove = (ev) => {
-      const rect = svg.getBoundingClientRect();
-      const px = ((ev.clientX - rect.left) / rect.width) * W;
-      const i = Math.max(0, Math.min(n - 1, Math.floor((px - M.l) / gw)));
-      cur.setAttribute("x", M.l + gw * i); cur.setAttribute("width", gw); cur.setAttribute("visibility", "visible");
-      const rows = opts.series.map((s) => (s.values[i] == null ? "" : `<div class="t-row"><span><span class="swatch" style="background:${s.colorFn ? s.color : s.color}"></span>${s.name}</span><b class="num">${fmt(s.values[i])}</b></div>`)).join("");
-      tip.innerHTML = `<div class="t-date">${opts.tipTitle ? opts.tipTitle(i) : opts.cats[i]}</div>${rows}${opts.tipExtra ? opts.tipExtra(i) || "" : ""}`;
-      tip.style.opacity = 1;
-      placeTip(tip, svg, M.l + gw * (i + 0.5), M.t + 20, W, H);
-    };
-    hit.addEventListener("pointermove", onMove);
-    hit.addEventListener("pointerdown", onMove);
-  }
-  draw();
-  watch(container, f, fill, draw);
-  return { redraw: draw };
-}
-
-/**
- * xyChart(container, { points: [{id, label, x, y, tip, color, hollow, dim, r, onOpen}],
- *   lines: [{pts: [[x, y]], color, width, dash}], vlines: [{x, label, dash, color}], diag, xFormat, yFormat,
- *   xLabel, yLabel, height, labels, quads: [topLeft, topRight, bottomLeft, bottomRight], hit (radius of a point's target), fill })
- * Scatter with labelled points (labels avoid each other), reference lines and an optional y = x diagonal.
- * Mouse: hover shows the tooltip, click opens. Touch: tap shows it, a second tap opens.
- */
-export function xyChart(container, opts) {
-  const fill = !!opts.fill;
-  const f = frame(container, fill);
-  const { tip, svg } = f;
-  const baseH = opts.height || 360;
-  const xf = opts.xFormat || ((v) => String(v)), yf = opts.yFormat || ((v) => String(v));
-  const M = { t: 22, r: 16, b: 34, l: 48 };
-  let sel = null, lastType = "mouse";
-  let deselect = () => {}; // set by draw
-  const hideTip = () => { tip.style.opacity = 0; tip.style.pointerEvents = "none"; };
-  tip.onclick = () => { if (sel?.onOpen) sel.onOpen(sel); };
-  svg.addEventListener("click", () => deselect());
-
-  function draw() {
-    sel = null;
-    deselect = () => {};
-    hideTip();
-    const size = plotSize(f, fill, (w) => (opts.square ? Math.min(baseH, Math.round(w * 0.9)) : w < 520 ? Math.round(baseH * 0.9) : baseH), 130, 90);
-    if (!size) return;
-    const [W, H] = size;
-    const pts = opts.points.filter((p) => p.x != null && p.y != null);
-    const xs = [...pts.map((p) => p.x), ...(opts.vlines || []).map((v) => v.x)], ys = pts.map((p) => p.y);
-    for (const l of opts.lines || []) for (const [a, b] of l.pts) { xs.push(a); ys.push(b); }
-    if (!xs.length || !ys.length) return;
-    let xlo = Math.min(...xs), xhi = Math.max(...xs), ylo = Math.min(...ys), yhi = Math.max(...ys);
-    if (opts.zero !== false) { xlo = Math.min(xlo, 0); xhi = Math.max(xhi, 0); ylo = Math.min(ylo, 0); yhi = Math.max(yhi, 0); }
-    if (opts.diag) { xlo = ylo = Math.min(xlo, ylo); xhi = yhi = Math.max(xhi, yhi); }
-    const px = (xhi - xlo) * 0.08 || 0.5, py = (yhi - ylo) * (opts.quads ? 0.18 : 0.1) || 0.5; // room for the corner words
-    xlo -= px; xhi += px; ylo -= py; yhi += py;
-    const yt = niceTicks(ylo, yhi, fill ? Math.max(2, Math.min(7, Math.round(H / 55))) : 5);
-    M.l = leftMargin(yt.map(yf));
-    const x = (v) => M.l + ((v - xlo) / (xhi - xlo)) * (W - M.l - M.r);
-    const y = (v) => M.t + (1 - (v - ylo) / (yhi - ylo)) * (H - M.t - M.b);
-    for (const t of yt) {
-      el("line", { x1: M.l, x2: W - M.r, y1: y(t), y2: y(t), class: "gridline" }, svg);
-      el("text", { x: M.l - 8, y: y(t) + 4, "text-anchor": "end", class: "tick" }, svg).textContent = yf(t);
-    }
-    const xt = niceTicks(xlo, xhi, W < 460 ? 4 : 6);
-    for (const t of xt) el("line", { x1: x(t), x2: x(t), y1: M.t, y2: H - M.b, class: "gridline" }, svg);
-    for (const t of fitTicks(xt.map((v) => ({ x: x(v), label: xf(v) })), 2, W - 2, 4))
-      el("text", { x: t.x, y: H - M.b + 15, "text-anchor": t.anchor, class: "tick" }, svg).textContent = t.label;
-    if (opts.zero !== false) {
-      if (ylo < 0 && yhi > 0) el("line", { x1: M.l, x2: W - M.r, y1: y(0), y2: y(0), class: "baseline" }, svg);
-      if (xlo < 0 && xhi > 0) el("line", { x1: x(0), x2: x(0), y1: M.t, y2: H - M.b, class: "baseline" }, svg);
-    }
-    if (opts.diag) {
-      el("line", { x1: x(xlo), y1: y(xlo), x2: x(xhi), y2: y(xhi), class: "band" }, svg);
-      el("text", { x: x(xhi) - 6, y: y(xhi) + 14, "text-anchor": "end", class: "band-label" }, svg).textContent = opts.diagLabel || "equal";
-    }
-    for (const v of opts.vlines || []) {
-      el("line", { x1: x(v.x), x2: x(v.x), y1: M.t, y2: H - M.b, class: "band", style: v.color ? `stroke:${v.color}` : "" }, svg);
-      if (v.label) { const flip = x(v.x) + 8 + v.label.length * 6.4 > W - M.r; el("text", { x: x(v.x) + (flip ? -5 : 5), y: M.t + 12, "text-anchor": flip ? "end" : "start", class: "band-label", style: v.color ? `fill:${v.color}` : "" }, svg).textContent = v.label; }
-    }
-    for (const l of opts.lines || []) {
-      if (l.pts.length < 2) continue;
-      el("path", { d: l.pts.map(([a, b], i) => `${i ? "L" : "M"}${x(a).toFixed(1)},${y(b).toFixed(1)}`).join(""), fill: "none", stroke: l.color, "stroke-width": l.width || 2, "stroke-linejoin": "round", ...(l.dash ? { "stroke-dasharray": l.dash } : {}) }, svg);
-    }
-    el("text", { x: M.l, y: 12, class: "tick" }, svg).textContent = opts.yLabel || "";
-    el("text", { x: W - M.r, y: H - 5, "text-anchor": "end", class: "tick" }, svg).textContent = opts.xLabel || "";
-
-    // points: filled ones first, hollow reference points and the selection on top
-    const order = [...pts].sort((a, b) => (a.hollow ? 1 : 0) - (b.hollow ? 1 : 0) || (a.accent ? 1 : 0) - (b.accent ? 1 : 0));
-    const maxL = W > 800 ? 26 : W > 560 ? 18 : 13;
-    const short = (p) => (opts.truncate && !p.hollow && p.label.length > maxL ? `${p.label.slice(0, maxL - 1)}…` : p.label);
-    const placed = order.map((p) => ({ x0: x(p.x) - 7, x1: x(p.x) + 7, y0: y(p.y) - 7, y1: y(p.y) + 7 }));
-    const fs = W < 480 ? 11 : 11.5;
-    // quadrants named in words, in the corners (labels of points keep clear of them)
-    (opts.quads || []).forEach((name, i) => {
-      const right = i % 2, low = i > 1;
-      // two lines on a narrow chart, split at the comma, so left and right never meet
-      const lines = W < 520 ? name.split(/(?<=,) /) : [name];
-      const tx = right ? W - M.r - 4 : M.l + 4, top = low ? H - M.b - 6 - (lines.length - 1) * 13 : M.t + 11;
-      const w = Math.max(...lines.map((l) => l.length)) * 6.7;
-      lines.forEach((l, k) => { el("text", { x: tx, y: top + k * 13, "text-anchor": right ? "end" : "start", class: "band-label" }, svg).textContent = l; });
-      placed.push({ x0: right ? tx - w : tx, x1: right ? tx : tx + w, y0: top - 10, y1: top + (lines.length - 1) * 13 + 3 });
+  let resizeFrame = 0;
+  const ro = new ResizeObserver(() => {
+    if (!el.isConnected) { dispose(); return; }
+    resizeFrame ||= requestAnimationFrame(() => {
+      resizeFrame = 0;
+      if (`${el.clientWidth}x${el.clientHeight}` !== size) draw();
     });
-    const g = el("g", {}, svg), lg = el("g", {}, svg), hg = el("g", {}, svg);
-    const visible = (b) => b.x0 >= M.l - 2 && b.x1 <= W - M.r + 2 && b.y0 >= M.t - 4 && b.y1 <= H - M.b + 2;
-    const blocked = (b) => !visible(b) || placed.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
-    for (const p of order) {
-      const cx = x(p.x), cy = y(p.y), r = p.r || 5.5, c = p.color || cssVar("--ink");
-      const dot = el("circle", { cx, cy, r, fill: p.hollow ? cssVar("--pane") : c, stroke: p.hollow ? c : cssVar("--pane"), "stroke-width": p.hollow ? 2 : 1.5, "fill-opacity": p.dim ? 0.28 : 1, "stroke-opacity": p.dim ? 0.4 : 1 }, g);
-      p._dot = dot;
-      if (opts.labels !== false && p.label && !p.dim) {
-        const text = short(p);
-        const w = text.length * fs * 0.6 + 4, h = fs + 3;
-        let best = null;
-        for (let ring = 0; ring < 6 && !best; ring++) {
-          const d = r + 5 + ring * 9;
-          for (const [dx, dy, a] of [[d, 0, "start"], [-d, 0, "end"], [0, -d - 2, "middle"], [0, d + 6, "middle"], [d * 0.8, -d * 0.8, "start"], [-d * 0.8, -d * 0.8, "end"], [d * 0.8, d * 0.8, "start"], [-d * 0.8, d * 0.8, "end"]]) {
-            const lx = cx + dx, ly = cy + dy, x0 = a === "start" ? lx : a === "end" ? lx - w : lx - w / 2;
-            const b = { x0, x1: x0 + w, y0: ly - h / 2, y1: ly + h / 2 };
-            if (!blocked(b)) { best = { lx, ly, a, b, far: ring > 1 }; break; }
+  });
+  function dispose() {
+    ro.disconnect();
+    cancelAnimationFrame(resizeFrame);
+    for (const [type, fn] of Object.entries(on)) el.removeEventListener(type, fn);
+    o.signal?.removeEventListener("abort", dispose);
+    group.drop(member);
+    geo = xh = null;
+    charts.delete(el);
+  }
+  const api = {
+    /** Draw again; `patch` changes options (e.g. { days: 126 }). */
+    redraw(patch) {
+      if (patch) { group.release(); o = { ...o, ...patch }; }
+      draw();
+    },
+    dispose,
+  };
+  if (o.signal?.aborted) { group.drop(member); return api; }
+  charts.set(el, api);
+  o.signal?.addEventListener("abort", dispose);
+  draw();
+  ro.observe(el);
+  return api;
+}
+
+// ------------------------------------------------------------------ the three linked charts
+
+/** The shared time axis: equal plot edges, the same vertical gridlines, today, and the dates of the lowest. */
+function frameOf(o, w, h, gutter, p, extra) {
+  const N = p.n + p.F, left = 5, right = Math.max(left + 10, w - gutter);
+  const top = 8, bottom = h - (o.dates === true ? 22 : extra);
+  const x = (i) => (N > 1 ? left + (i * (right - left)) / (N - 1) : right);
+  const marks = dateTicks(p.dates, x, 58);
+  const under = marks.map(([px]) => line(px, top, px, bottom, "var(--line)", 'opacity=".5"')).join("");
+  return {
+    left, right, top, bottom, x, marks, under,
+    over: p.n ? line(x(p.n - 1), top, x(p.n - 1), bottom, "var(--faint)", TODAY) : "",
+    geo: {
+      n: N, today: Math.max(0, p.n - 1), x, right, top, bottom,
+      inv: (px) => ((px - left) / (right - left)) * (N - 1),
+      pill: (i) => (i < p.n ? fmtDay(p.dates[i]) : `in ${i - p.n + 1} day${i === p.n ? "" : "s"}`),
+    },
+  };
+}
+/** Date labels that fit inside [0, right] and before `limit`. */
+const dateLabels = (marks, h, right, limit = Infinity) => marks.map(([px, t]) => {
+  const half = (String(t).length * CH) / 2;
+  return px - half < 0 || px + half > Math.min(right, limit) ? "" : text(px, h - 6, t, "middle");
+}).join("");
+
+/** Value labels in the gutter with their gridlines; labels keep 14 px from each other and from `taken`. */
+function valueAxis(marks, y, w, f, h, fmt, taken = null) {
+  let out = "", last = null, seen = "";
+  for (const v of marks) {
+    const py = y(v), t = fmt(v);
+    if (py < f.top - 1 || py > f.bottom + 1) continue;
+    out += line(f.left, py, f.right, py);
+    if ((taken != null && Math.abs(py - taken) < 14) || (last != null && Math.abs(last - py) < 14) || t === seen) continue;
+    out += text(w - 1, clamp(py + 4, 10, h - 3), t, "end");
+    last = py;
+    seen = t;
+  }
+  return out;
+}
+const needFor = (labels) => Math.ceil(Math.max(0, ...labels.map((l) => l.length)) * CH) + 8;
+const dateAt = (o, i) => priceData(o.hist, o.days).dates[i] ?? null;
+
+/** Price with the average, the bands and the cone of the next month. */
+export function rangesChart(el, opts) {
+  return interactive(el, opts, (o, w, h) => {
+    const p = priceData(o.hist, o.days);
+    const [lo, hi] = domain(p.n ? priceValues(p) : []);
+    const close = p.n ? p.cut("close") : [], li = lastClose(close);
+    const marks = ticks(lo, hi, Math.max(3, Math.floor(h / 64)));
+    return {
+      need: needFor([...marks.map(fmtPx), li < 0 ? "–" : fmtPx(close[li])]),
+      paint(gutter) {
+        const f = frameOf(o, w, h, gutter, p, 18);
+        const y = (v) => f.top + ((hi - v) / (hi - lo)) * (f.bottom - f.top);
+        const mid = p.n ? p.cut("mid") : [];
+        let out = f.under + valueAxis(marks, y, w, f, h, fmtPx, li < 0 ? null : y(close[li]));
+        if (p.n) out += priceBody(p, f.x, y, 1.8, 'stroke-dasharray="3 4"');
+        out += f.over;
+        if (li >= 0) out += circle(f.x(li), y(close[li]), 3.5, "var(--text)", DOT) + text(w - 1, clamp(y(close[li]) + 4, 10, h - 3), fmtPx(close[li]), "end", "t");
+        const ahead = "in a month", room = p.F > 0 && f.right > 160;
+        const limit = room ? f.right - ahead.length * CH - 10 : Infinity;
+        if (o.dates === true) out += dateLabels(f.marks, h, f.right, limit);
+        if (room) out += text(f.right, h - 6, ahead, "end", "s");
+        return {
+          ...f.geo, html: out,
+          dots(i) {
+            const at = (v, color) => (fin(v) ? [[y(v), color]] : []);
+            return i < p.n ? [...at(close[i], "var(--text)"), ...at(mid[i], "var(--sec)")]
+              : [...at(p.c.up2?.[i - p.n], "var(--sec)"), ...at(p.c.lo2?.[i - p.n], "var(--sec)")];
+          },
+        };
+      },
+    };
+  }, dateAt, 300);
+}
+
+/** Each day's move against a normal day, as bars from zero; accent from 2x. */
+export function movesChart(el, opts) {
+  return interactive(el, opts, (o, w, h) => {
+    const p = priceData(o.hist, o.days);
+    const move = p.n ? p.cut("move") : [];
+    const big = Math.max(2.4, ...move.filter(fin).map(Math.abs)) * 1.05;
+    return {
+      need: needFor(["+2×", "−2×"]),
+      paint(gutter) {
+        const f = frameOf(o, w, h, gutter, p, 6);
+        const y = (v) => f.top + ((big - v) / (2 * big)) * (f.bottom - f.top);
+        const step = (f.right - f.left) / Math.max(1, f.geo.n - 1);
+        const bw = clamp(step * 0.7, 1, 8);
+        let out = f.under + line(f.left, y(0), f.right, y(0), "var(--faint)");
+        move.forEach((v, i) => {
+          if (!fin(v)) return;
+          const unusual = Math.abs(v) >= 2;
+          out += rect(f.x(i) - bw / 2, Math.min(y(0), y(v)), bw, Math.max(1, Math.abs(y(v) - y(0))), Math.min(2, bw / 2),
+            unusual ? "var(--note)" : "var(--sec)", unusual ? "" : 'opacity=".55"');
+        });
+        out += line(f.left, y(2), f.right, y(2), "var(--sec)", 'stroke-dasharray="4 4"') + line(f.left, y(-2), f.right, y(-2), "var(--sec)", 'stroke-dasharray="4 4"');
+        const labels = spread([{ y: y(2) + 4, t: "+2×" }, { y: y(-2) + 4, t: "−2×" }], 13, 10, h - 3);
+        for (const l of labels) out += text(w - 1, l.y, l.t, "end");
+        out += f.over;
+        if (o.dates === true) out += dateLabels(f.marks, h, f.right);
+        return { ...f.geo, html: out, dots: (i) => (fin(move[i]) ? [[y(move[i]), Math.abs(move[i]) >= 2 ? "var(--note)" : "var(--sec)"]] : []) };
+      },
+    };
+  }, dateAt, 130);
+}
+
+/** The size of a normal day over time: its 1-year average and normal range, from zero. */
+export function normalChart(el, opts) {
+  return interactive(el, opts, (o, w, h) => {
+    const p = priceData(o.hist, o.days);
+    const day = (k) => (p.n ? p.cut(k).map((v) => (fin(v) ? v / SQ252 : null)) : []);
+    const rv = day("rv"), mean = day("rv_mean"), high = day("rv_high"), low = day("rv_low");
+    const all = [...rv, ...mean, ...high].filter(fin);
+    const hi = (all.length ? Math.max(...all) : 0) * 1.1 || 0.01;
+    const marks = ticks(0, hi, h >= 160 ? 4 : 3);
+    const fmt = (v) => `${(v * 100).toFixed(1)}%`;
+    return {
+      need: needFor(marks.map(fmt)),
+      paint(gutter) {
+        const f = frameOf(o, w, h, gutter, p, 6);
+        const y = (v) => f.top + ((hi - v) / hi) * (f.bottom - f.top);
+        let out = f.under + valueAxis(marks, y, w, f, h, fmt) + bandOf(high, low, f.x, y, "var(--band1)") +
+          lineOf(mean, f.x, y, "var(--sec)", 1.2, 'stroke-dasharray="4 4"') + lineOf(rv, f.x, y, "var(--text)", 1.6) + f.over;
+        if (o.dates === true) out += dateLabels(f.marks, h, f.right);
+        return {
+          ...f.geo, html: out,
+          dots: (i) => [[rv[i], "var(--text)"], [mean[i], "var(--sec)"]].filter(([v]) => fin(v)).map(([v, c]) => [y(v), c]),
+        };
+      },
+    };
+  }, dateAt, 150);
+}
+
+/** A single line with its own crosshair (the 60 days of a yield). `dates` may be null. */
+export function seriesChart(el, opts) {
+  return interactive(el, { ...opts, group: null }, (o, w, h) => {
+    const values = o.values || [], n = values.length, fmt = o.fmt || fmtPx;
+    const dates = o.dates?.length === n ? o.dates : null;
+    const [lo, hi] = domain(values, 0.08);
+    const marks = ticks(lo, hi, Math.max(3, Math.floor(h / 64)));
+    const li = lastClose(values);
+    return {
+      need: needFor([...marks, ...(li < 0 ? [] : [values[li]])].map((v) => String(fmt(v)))),
+      paint(gutter) {
+        const left = 5, right = Math.max(left + 10, w - gutter), top = 8, bottom = h - (dates ? 22 : 6);
+        const f = { left, right, top, bottom };
+        const x = (i) => (n > 1 ? left + (i * (right - left)) / (n - 1) : right);
+        const y = (v) => top + ((hi - v) / (hi - lo)) * (bottom - top);
+        const xt = dates ? dateTicks(dates, x, 58) : [];
+        let out = xt.map(([px]) => line(px, top, px, bottom, "var(--line)", 'opacity=".5"')).join("") +
+          valueAxis(marks, y, w, f, h, (v) => esc(fmt(v)), li < 0 ? null : y(values[li])) + lineOf(values, x, y, "var(--text)", 1.8);
+        if (li >= 0) out += circle(x(li), y(values[li]), 3.5, "var(--text)", DOT) + text(w - 1, clamp(y(values[li]) + 4, 10, h - 3), esc(fmt(values[li])), "end", "t");
+        out += dateLabels(xt, h, right);
+        return {
+          html: out, n, today: Math.max(0, n - 1), x, right, top, bottom, ownPill: !!dates,
+          inv: (px) => ((px - left) / (right - left)) * (n - 1),
+          pill: (i) => fmtDay(dates[i]),
+          dots: (i) => (fin(values[i]) ? [[y(values[i]), "var(--text)"]] : []),
+        };
+      },
+    };
+  }, (o, i) => o.dates?.[i] ?? null, 220);
+}
+
+// ------------------------------------------------------------------ lines over one axis
+
+const hourLabels = (x, at, gap) => {
+  const out = [];
+  let last = -1e9;
+  x.forEach((t, i) => {
+    if (!String(t).endsWith(":00") || at(i) - last < gap) return;
+    out.push([at(i), t]);
+    last = at(i);
+  });
+  return out;
+};
+
+const LOG_STEPS = [[1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8], [1, 1.5, 2, 3, 5, 7], [1, 2, 5], [1, 3], [1]];
+
+/** Round values of a log axis, at most `count` + 1; a narrow range falls back to even steps. */
+export function logTicks(lo, hi, count = 5) {
+  if (!(lo > 0 && hi > lo)) return [];
+  for (const mult of LOG_STEPS) {
+    const out = [];
+    for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) {
+      for (const m of mult) {
+        const v = +(m * 10 ** e).toPrecision(6);
+        if (v >= lo && v <= hi) out.push(v);
+      }
+    }
+    if (out.length >= 3 && out.length <= count + 1) return out;
+  }
+  const even = ticks(lo, hi, count).filter((v) => v > 0);
+  if (even.length <= count + 2) return even;
+  // many decades: every second, third ... power of ten
+  return even.filter((_, k) => k % Math.ceil(even.length / count) === 0);
+}
+
+/** At most two points per pixel column of a run of [x, y]: the lowest and the highest, so no spike is lost. */
+export function thinRun(pts) {
+  if (pts.length < 3) return pts;
+  const out = [pts[0]];
+  let col = null, lo = null, hi = null;
+  const flush = () => {
+    if (!lo) return;
+    for (const p of lo === hi ? [lo] : lo[0] <= hi[0] ? [lo, hi] : [hi, lo]) if (p !== out[out.length - 1]) out.push(p);
+  };
+  for (const p of pts) {
+    const c = Math.floor(p[0]);
+    if (c !== col) { flush(); col = c; lo = hi = p; continue; }
+    if (p[1] < lo[1]) lo = p;
+    if (p[1] > hi[1]) hi = p;
+  }
+  flush();
+  if (out[out.length - 1] !== pts[pts.length - 1]) out.push(pts[pts.length - 1]);
+  return out;
+}
+
+/** Where the span names go: at the left end of their span, pulled inside the plot, on a second row if taken. */
+export function spanLabels(spans, left, right) {
+  const rows = [];
+  return [...spans].sort((a, b) => a.x0 - b.x0).filter((s) => s.label).map((s) => {
+    const wide = String(s.label).length * 6.2 + 2;
+    let x = s.x0 + 4, anchor = "start";
+    if (x + wide > right) { x = Math.min(s.x1, right) - 3; anchor = "end"; }
+    if (anchor === "end" && x - wide < left) { x = left + 3; anchor = "start"; }
+    const x0 = anchor === "start" ? x : x - wide, box = { x0, x1: x0 + wide };
+    let row = 0;
+    while (rows[row]?.some((o) => box.x0 < o.x1 + 6 && box.x1 > o.x0 - 6)) row++;
+    (rows[row] ||= []).push(box);
+    return { ...s, x, anchor, row, box };
+  });
+}
+
+/** First and last index of the ISO dates inside [from, to], or null. */
+function indexSpan(dates, from, to) {
+  const n = dates.length;
+  let a = 0, b = n - 1;
+  while (a < n && from && String(dates[a]).slice(0, 10) < from) a++;
+  while (b >= 0 && to && String(dates[b]).slice(0, 10) > to) b--;
+  return a < n && b >= a ? [a, b] : null;
+}
+
+/**
+ * One or several series on one axis with a crosshair. opts: { x, xKind: "date"|"time", series: [{ name, short?,
+ * values, color, dash, width }], base, span: { from, to }, fmt, endLabels, label, signal, onRead(i|null),
+ * hidden: names of lines not drawn (also through redraw; at least one line always stays) }.
+ * Further: log: true (log scale; values of 0 or less are gaps; default fmt "2×"), spans: [{ from, to (ISO dates,
+ * either may be left out), label, color, opacity }] shaded and named at the top, series[].area: true (filled to 0),
+ * zero: true (a line at 0), bands: [{ y, label }] dashed level lines. Long series are thinned to about two points
+ * per pixel; the crosshair still reads every value.
+ * The caller writes the readout in onRead. Returns { redraw(patch), dispose() }.
+ */
+export function linesChart(el, opts) {
+  const xAt = (o, i) => o.x?.[i] ?? null;
+  return interactive(el, { ...opts, group: null, onPoint: (i) => opts.onRead?.(i) }, (o, w, h) => {
+    const x = o.x || [], n = x.length;
+    const every = o.series || [], off = new Set(o.hidden || []);
+    const shown = every.filter((s) => !off.has(s.name));
+    const series = shown.length ? shown : every.slice(0, 1); // the axis follows what is visible
+    const log = !!o.log, filled = !log && series.some((s) => s.area), toZero = !log && (filled || !!o.zero);
+    const drawable = (v) => fin(v) && (!log || v > 0);
+    const all = series.flatMap((s) => s.values || []).filter(drawable);
+    if (drawable(o.base)) all.push(o.base);
+    for (const b of o.bands || []) if (drawable(b.y)) all.push(b.y);
+    if (toZero) all.push(0);
+    let [lo, hi] = domain(log ? all.map(Math.log10) : all, 0.06);
+    if (log) { lo = 10 ** lo; hi = 10 ** hi; }
+    else if (toZero && all.length > 1) { // zero at the edge stays the edge
+      if (all.every((v) => v <= 0) && all.some((v) => v < 0)) hi = 0;
+      if (all.every((v) => v >= 0) && all.some((v) => v > 0)) lo = 0;
+    }
+    const count = Math.max(3, Math.floor(h / 56));
+    const marks = log ? logTicks(lo, hi, count) : ticks(lo, hi, count);
+    const label = o.fmt || (log ? (v) => `${+v.toPrecision(3)}×` : fmtPx);
+    const gridLabels = marks.map((v) => String(label(v)));
+    // the lines of the older callers are drawn point for point, as before
+    const rich = log || toZero || !!o.spans?.length || !!o.bands?.length;
+    // names at the right end (the value when there is one line); short names where the chart is narrow
+    const ends = !o.endLabels ? [] : series.map((s) => {
+      const i = lastClose(s.values || []);
+      if (i < 0) return null;
+      const t = every.length === 1 ? String(label(s.values[i])) : String((w < 520 && s.short) || s.name || "");
+      return { s, v: s.values[i], t };
+    }).filter(Boolean);
+    return {
+      need: ends.length ? Math.ceil(Math.max(...ends.map((e) => e.t.length)) * CH) + 10 : 6,
+      paint(gutter) {
+        const left = Math.ceil(Math.max(0, ...gridLabels.map((t) => t.length)) * CH) + 6;
+        const right = Math.max(left + 10, w - gutter), bottom = h - 22;
+        const at = (i) => (n > 1 ? left + (i * (right - left)) / (n - 1) : right);
+        const named = o.xKind === "time" || !n ? [] : spanLabels((o.spans || []).map((s) => {
+          const k = indexSpan(x, s.from, s.to);
+          return k && { ...s, x0: at(k[0]), x1: at(k[1]) };
+        }).filter(Boolean), left, right);
+        // the names have their own strip inside the plot, above the highest value
+        const top = named.length ? 8 + 14 * (1 + Math.max(...named.map((s) => s.row))) : 8;
+        const y = log
+          ? (v) => top + ((Math.log(hi) - Math.log(v)) / (Math.log(hi) - Math.log(lo))) * (bottom - top)
+          : (v) => top + ((hi - v) / (hi - lo)) * (bottom - top);
+        const xt = !n ? [] : o.xKind === "time" ? hourLabels(x, at, 44) : dateTicks(x, at, 58);
+        let out = "";
+        if (o.span && n) {
+          const a = at(clamp(o.span.from, 0, n - 1)), b = at(clamp(o.span.to, 0, n - 1));
+          out += rect(Math.min(a, b), top, Math.abs(b - a), bottom - top, 0, "var(--text)", 'style="fill-opacity:.06"');
+        }
+        if (o.xKind !== "time" && n) {
+          for (const s of o.spans || []) {
+            const k = indexSpan(x, s.from, s.to);
+            if (!k) continue;
+            out += rect(at(k[0]), named.length ? 2 : top, Math.max(1, at(k[1]) - at(k[0])), bottom - (named.length ? 2 : top), 0, esc(s.color || "var(--text)"),
+              `style="fill-opacity:${fin(s.opacity) ? s.opacity : 0.06}"`);
           }
         }
-        if (best) {
-          placed.push(best.b);
-          if (best.far) el("line", { x1: cx, y1: cy, x2: (best.b.x0 + best.b.x1) / 2, y2: best.ly, stroke: c, "stroke-opacity": 0.45, "stroke-width": 1 }, lg);
-          const t = el("text", { x: best.lx, y: best.ly + fs * 0.36, "text-anchor": best.a, class: "end-label", style: `font-size:${fs}px;font-weight:${p.hollow ? 600 : 500};fill:${p.hollow ? cssVar("--ink") : cssVar("--mute")};paint-order:stroke;stroke:${cssVar("--pane")};stroke-width:3px;pointer-events:none` }, lg);
-          t.textContent = text;
+        out += xt.map(([px]) => line(px, top, px, bottom, "var(--line)", 'opacity=".5"')).join("");
+        for (const s of named) out += text(s.x, 13 + 14 * s.row, esc(s.label), s.anchor, "s", `style="fill:${esc(s.color || "var(--sec)")}"`);
+        let last = null, seen = "";
+        marks.forEach((v, k) => {
+          const py = y(v), t = gridLabels[k];
+          if (py < top - 1 || py > bottom + 1) return;
+          out += line(left, py, right, py);
+          if ((last != null && Math.abs(last - py) < 14) || t === seen) return;
+          out += text(left - 6, clamp(py + 4, 10, h - 3), esc(t), "end");
+          last = py;
+          seen = t;
+        });
+        if (drawable(o.base)) out += line(left, y(o.base), right, y(o.base), "var(--sec)", 'stroke-dasharray="4 4"');
+        if (o.zero && !log) out += line(left, y(0), right, y(0), "var(--faint)");
+        const levels = (o.bands || []).filter((b) => drawable(b.y));
+        for (const b of levels) out += line(left, y(b.y), right, y(b.y), "var(--sec)", 'stroke-dasharray="4 4"');
+        const thin = (rich || n > 1500) && n > 2 * (right - left);
+        const valuesOf = (s) => (log ? (s.values || []).map((v) => (drawable(v) ? v : null)) : s.values || []);
+        // the first series is drawn last, on top
+        for (const s of [...series].reverse()) {
+          const color = s.color || "var(--text)", width = s.width || 1.6, dash = s.dash ? `stroke-dasharray="${esc(s.dash)}"` : "";
+          for (const whole of runs(valuesOf(s), at, y)) {
+            const r = thin ? thinRun(whole) : whole;
+            if (r.length < 2) { out += circle(r[0][0], r[0][1], Math.max(1, width), color); continue; }
+            if (s.area && !log) out += area(r, [[r[0][0], y(0)], [r[r.length - 1][0], y(0)]], color, 0.14);
+            out += path(r, color, width, dash);
+          }
         }
-      }
-      if (!p.tip && !p.onOpen) continue;
-      const hc = el("circle", { cx, cy, r: opts.hit || 17, fill: "transparent", style: "cursor:pointer" }, hg);
-      hc.addEventListener("pointerdown", (e) => { lastType = e.pointerType || "mouse"; });
-      hc.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && !sel) show(p); });
-      hc.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !sel) hideTip(); });
-      hc.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (lastType === "mouse" || sel === p) { if (p.onOpen) p.onOpen(p); return; }
-        select(p);
-      });
-    }
-    function show(p) {
-      tip.innerHTML = p.tip + (p.onOpen && lastType !== "mouse" ? `<div class="t-go">Open</div>` : "");
-      tip.style.opacity = 1;
-      tip.style.pointerEvents = sel && p.onOpen ? "auto" : "none";
-      placeTip(tip, svg, x(p.x), y(p.y), W, H);
-    }
-    function select(p) {
-      sel = p;
-      pts.forEach((q) => q._dot && q._dot.setAttribute("stroke", q === p ? cssVar("--note") : q.hollow ? q.color || cssVar("--ink") : cssVar("--pane")));
-      pts.forEach((q) => q._dot && q._dot.setAttribute("stroke-width", q === p ? 3 : q.hollow ? 2 : 1.5));
-      show(p);
-    }
-    deselect = () => {
-      sel = null; hideTip();
-      pts.forEach((q) => q._dot && q._dot.setAttribute("stroke", q.hollow ? q.color || cssVar("--ink") : cssVar("--pane")));
+        for (const b of spread(levels.filter((b) => b.label).map((b) => ({ t: b.label, y: y(b.y) - 4 })), 13, top + 9, bottom - 3)) {
+          out += text(right - 3, b.y, esc(b.t), "end", "s", 'style="paint-order:stroke;stroke:var(--surface);stroke-width:3px"');
+        }
+        const labels = spread(ends.map((e) => ({ ...e, y: y(e.v) + 4 })), 13, 10, Math.max(10, bottom + 4));
+        for (const l of labels) out += text(right + 8, l.y, esc(l.t), "start", every.length === 1 ? "t" : "s", `style="fill:${esc(l.s.color || "var(--text)")}"`);
+        out += xt.map(([px, t]) => {
+          const half = (String(t).length * CH) / 2;
+          return px - half < 0 || px + half > w ? "" : text(px, h - 6, esc(t), "middle");
+        }).join("");
+        return {
+          html: out, n, today: Math.max(0, n - 1), x: at, right, top, bottom, ownPill: true,
+          inv: (px) => ((px - left) / Math.max(1, right - left)) * (n - 1),
+          pill: (i) => esc(o.xKind === "time" ? String(x[i]) : fmtDay(String(x[i]))),
+          dots: (i) => series.filter((s) => drawable(s.values?.[i])).map((s) => [y(s.values[i]), s.color || "var(--text)"]),
+        };
+      },
     };
-  }
-  draw();
-  watch(container, f, fill, draw);
-  return { redraw: draw };
+  }, xAt, 240);
 }
 
 /**
- * heatTable({ rows, cols, values, fmt, color, mark, corner, cls, totals })
- * A grid of coloured cells as HTML (values inside the cells, tap handled by bindHeat).
- * values[r][c] may be null (empty cell); color(v) returns a CSS background; mark = [r, c] outlines one cell.
+ * Legend buttons that hide and show the lines of a linesChart. Markup, anywhere below `root` (it may be
+ * rendered again later, then call sync()):
+ *   <button type="button" data-line="<series name>" aria-pressed="true">…</button>
+ * aria-pressed="false" at the start means hidden. The last visible line cannot be hidden.
+ * Returns { hidden: Set, sync(), dispose() }; `onChange(hidden)` runs after each change.
  */
-export function heatTable({ rows, cols, values, fmt, color, mark = null, corner = "", cls = "", totals = null, totalHead = "" }) {
-  const head = `<tr><th class="hm-r">${corner}</th>${cols.map((c) => `<th>${c}</th>`).join("")}${totals ? `<th class="hm-t">${totalHead}</th>` : ""}</tr>`;
-  const body = rows.map((r, i) => `<tr><th class="hm-r">${r}</th>${cols.map((_, j) => {
-    const v = values[i][j];
-    if (v == null) return `<td class="e"></td>`;
-    return `<td data-r="${i}" data-c="${j}" class="${mark && mark[0] === i && mark[1] === j ? "mk" : ""}" style="${color(v)}">${fmt(v)}</td>`;
-  }).join("")}${totals ? `<td class="hm-t" style="${totals[i].style || ""}">${totals[i].text}</td>` : ""}</tr>`).join("");
-  return `<table class="hm ${cls}"><thead>${head}</thead><tbody>${body}</tbody></table>`;
+export function legendToggles(root, chart, { onChange, signal } = {}) {
+  const buttons = () => [...root.querySelectorAll("button[data-line]")];
+  const hidden = new Set(buttons().filter((b) => b.getAttribute("aria-pressed") === "false").map((b) => b.dataset.line));
+  const sync = () => buttons().forEach((b) => b.setAttribute("aria-pressed", String(!hidden.has(b.dataset.line))));
+  const click = (e) => {
+    const b = e.target.closest?.("button[data-line]");
+    if (!b || !root.contains(b)) return;
+    const name = b.dataset.line;
+    if (hidden.has(name)) hidden.delete(name);
+    else if (buttons().some((x) => x.dataset.line !== name && !hidden.has(x.dataset.line))) hidden.add(name);
+    else return;
+    sync();
+    chart.redraw({ hidden: new Set(hidden) });
+    onChange?.(hidden);
+  };
+  root.addEventListener("click", click, { signal });
+  if (hidden.size) chart.redraw({ hidden: new Set(hidden) });
+  sync();
+  return { hidden, sync, dispose: () => root.removeEventListener("click", click) };
 }
-export function bindHeat(root, onPick) {
-  root.addEventListener("click", (e) => {
-    const td = e.target.closest("td[data-r]");
-    if (!td || !root.contains(td)) return;
-    root.querySelectorAll("td.sel").forEach((n) => n.classList.remove("sel"));
-    td.classList.add("sel");
-    onPick(+td.dataset.r, +td.dataset.c);
+
+// ------------------------------------------------------------------ the rotation map
+const LABEL_CH = 6; // one sans character at 11 px
+const DIRECTIONS = [[1, 0], [-1, 0], [0, -1], [0, 1], [0.8, -0.7], [-0.8, -0.7], [0.8, 0.7], [-0.8, 0.7]];
+
+/** The first free place around a dot, or null. */
+function labelPlace(dot, width, taken, box) {
+  for (let ring = 0; ring < 10; ring++) {
+    const d = 8 + ring * 7;
+    for (const [dx, dy] of DIRECTIONS) {
+      const cx = dot.cx + dx * d, cy = dot.cy + dy * (d + (dx ? 0 : 1));
+      const x0 = dx > 0 ? cx : dx < 0 ? cx - width : cx - width / 2;
+      const b = { x0, x1: x0 + width, y0: cy - 6.5, y1: cy + 6.5 };
+      if (b.x0 < box.x0 || b.x1 > box.x1 || b.y0 < box.y0 || b.y1 > box.y1 || taken.some((o) => hit(b, o))) continue;
+      return { b, far: ring > 0, anchor: dx > 0 ? "start" : dx < 0 ? "end" : "middle", x: cx, y: cy };
+    }
+  }
+  return null;
+}
+
+/**
+ * Places a label for every dot. The order decides who finds room, so a failed dot moves to the front and
+ * all are placed again; the fullest attempt wins.
+ */
+function placeLabels(dots, fixed, box) {
+  const heads = dots.map((d) => ({ x0: d.cx - 5, x1: d.cx + 5, y0: d.cy - 5, y1: d.cy + 5 }));
+  const crowd = (a) => dots.filter((o) => Math.hypot(o.cx - a.cx, o.cy - a.cy) < 44).length;
+  let order = [...dots].sort((a, b) => crowd(b) - crowd(a)), best = new Map();
+  for (let pass = 0; pass < 24; pass++) {
+    const taken = [...fixed, ...heads], got = new Map(), missed = [];
+    for (const d of order) {
+      const p = labelPlace(d, d.label.length * LABEL_CH + 2, taken, box);
+      if (p) { got.set(d, p); taken.push(p.b); } else missed.push(d);
+    }
+    if (got.size > best.size) best = got;
+    if (!missed.length) break;
+    order = [...missed, ...order.filter((d) => !missed.includes(d))];
+  }
+  return best;
+}
+
+/** Geometry of the map for a given size. Pure, so it can be checked without a page. */
+export function rotationMapLayout(points, w, h, name = (t) => t) {
+  const box = { x0: 20, x1: w - 2, y0: 2, y1: h - 20 };
+  // extent from where the sectors are now (trails may leave the box), per axis so that a cluster spreads out
+  const ext = (k) => Math.max(0.6, ...points.map((p) => Math.abs(p[k] - 100))) * 1.3;
+  const ex = ext("x"), ey = ext("y");
+  const X = (v) => box.x0 + ((v - (100 - ex)) / (2 * ex)) * (box.x1 - box.x0);
+  const Y = (v) => box.y1 - ((v - (100 - ey)) / (2 * ey)) * (box.y1 - box.y0);
+  const corners = [["Improving", 0, 0, 0.05], ["Leading", 1, 0, 0.1], ["Lagging", 0, 1, 0.02], ["Weakening", 1, 1, 0.05]].map(([title, right, low, shade]) => {
+    const x = right ? box.x1 - 8 : box.x0 + 8, y = low ? box.y1 - 8 : box.y0 + 16, tw = title.length * LABEL_CH + 4;
+    return { title, right, low, shade, x, y, b: { x0: right ? x - tw : x, x1: right ? x : x + tw, y0: y - 10, y1: y + 3 } };
   });
+  const dots = points.map((p) => ({ p, cx: X(p.x), cy: Y(p.y), label: String(name(p.ticker) || p.ticker) }));
+  const labels = placeLabels(dots, corners.map((c) => c.b), box);
+  return { box, X, Y, corners, dots: dots.map((d) => ({ ...d, place: labels.get(d) || null })) };
+}
+
+const maps = new WeakMap();
+
+/**
+ * The big rotation map. A tap, click or Enter on a sector selects it (`onSelect(ticker)`): its trail turns
+ * bright with a point per week and the others fade. Returns { select(ticker), redraw(), dispose() }.
+ */
+export function rotationMap(el, { points, name, selected = null, onSelect, signal } = {}) {
+  maps.get(el)?.dispose();
+  const list = (points || []).filter((p) => fin(p.x) && fin(p.y));
+  const nameOf = (t) => String((typeof name === "function" ? name(t) : name?.[t]) || t);
+  const id = `rot-map-${++clipId}`;
+  let sel = selected, geo = null, size = "", frame = 0;
+
+  el.style.touchAction = "pan-y";
+
+  function draw() {
+    const w = el.clientWidth, h = el.clientHeight > 20 ? el.clientHeight : 340;
+    if (!w) return;
+    size = `${w}x${el.clientHeight}`;
+    geo = rotationMapLayout(list, w, h, nameOf);
+    const { box, X, Y, corners, dots } = geo;
+    const held = el.contains(document.activeElement) ? document.activeElement.dataset.t : null;
+    const xm = X(100), ym = Y(100);
+    let out = "";
+    for (const c of corners) {
+      out += rect(c.right ? xm + 1 : box.x0, c.low ? ym + 1 : box.y0, c.right ? box.x1 - xm - 1 : xm - box.x0 - 1,
+        c.low ? box.y1 - ym - 1 : ym - box.y0 - 1, 10, "var(--text)", `style="fill-opacity:${c.shade}"`);
+      out += text(c.x, c.y, c.title, c.right ? "end" : "start", "s");
+    }
+    out += line(xm, box.y0, xm, box.y1, "var(--faint)") + line(box.x0, ym, box.x1, ym, "var(--faint)");
+    const mid = (box.y0 + box.y1) / 2;
+    out += text((box.x0 + box.x1) / 2, h - 5, "Relative strength vs S&amp;P 500 →", "middle", "s") +
+      text(11, mid, "Gaining momentum →", "middle", "s", `transform="rotate(-90 11 ${mid})"`);
+
+    // the chosen sector is drawn last, on top
+    const ordered = [...dots].sort((a, b) => (a.p.ticker === sel) - (b.p.ticker === sel));
+    let trails = "";
+    for (const { p } of ordered) {
+      const on = p.ticker === sel;
+      // beside a chosen sector the others keep two steps only, and fade far back
+      const pts = trailPoints(p).slice(on ? 0 : sel ? -3 : -5).map(([a, b]) => [X(a), Y(b)]);
+      if (pts.length < 2) continue;
+      if (!on) { trails += path(pts, "var(--sec)", 1.2, `opacity="${sel ? 0.08 : 0.35}"`); continue; }
+      // older steps fainter, so that the direction can be read
+      const age = (i) => (0.25 + (0.75 * i) / (pts.length - 1)).toFixed(2);
+      trails += pts.slice(1).map((q, i) => path([pts[i], q], "var(--text)", 2, `opacity="${age(i + 1)}"`)).join("") +
+        pts.slice(0, -1).map(([px, py], i) => circle(px, py, 2.6, "var(--text)", `opacity="${age(i)}"`)).join("");
+    }
+    out += `<clipPath id="${id}"><rect x="${box.x0}" y="${box.y0}" width="${box.x1 - box.x0}" height="${box.y1 - box.y0}"/></clipPath><g clip-path="url(#${id})">${trails}</g>`;
+    for (const { p, cx, cy, label, place } of ordered) {
+      const on = p.ticker === sel;
+      if (place?.far) out += line(cx, cy, clamp(cx, place.b.x0, place.b.x1), place.y, "var(--faint)");
+      if (place) out += text(place.x, place.y + 4, esc(label), place.anchor, on ? "s t" : "s", `style="paint-order:stroke;stroke:var(--surface);stroke-width:3px${on ? ";font-weight:650" : ""}"`);
+      out += circle(cx, cy, on ? 6 : 4.5, "var(--text)", DOT);
+    }
+    // one focus stop per sector; pointers are answered by the whole map (the nearest dot wins)
+    for (const { p, cx, cy } of dots) {
+      out += `<circle class="rot-hit" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="11" fill="transparent" tabindex="0" role="button" data-t="${esc(p.ticker)}" aria-pressed="${p.ticker === sel}" aria-label="${esc(`${nameOf(p.ticker)}: ${p.quadrant}`)}"/>`;
+    }
+    el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="group" aria-label="Sector rotation map">${out}</svg>`;
+    if (held) el.querySelector(`[data-t="${CSS.escape(held)}"]`)?.focus({ preventScroll: true });
+  }
+
+  function select(ticker, tell) {
+    if (!ticker || ticker === sel) return;
+    sel = ticker;
+    draw();
+    if (tell) onSelect?.(ticker);
+  }
+  /** The sector at a point of the map: its label, else the nearest dot within 22 px. */
+  function at(x, y) {
+    let best = null, near = 22;
+    for (const d of geo?.dots || []) {
+      const dist = Math.hypot(d.cx - x, d.cy - y);
+      if (dist <= near) { near = dist; best = d; }
+    }
+    best ||= geo?.dots.find((d) => d.place && hit(d.place.b, { x0: x, x1: x, y0: y, y1: y }));
+    return best?.p.ticker || null;
+  }
+  const point = (e) => { const r = el.getBoundingClientRect(); return at(e.clientX - r.left, e.clientY - r.top); };
+  const on = {
+    click: (e) => select(point(e), true),
+    pointermove: (e) => { if (e.pointerType === "mouse") el.style.cursor = point(e) ? "pointer" : ""; },
+    keydown: (e) => {
+      const t = e.target.dataset?.t;
+      if (!t || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(t, true); return; }
+      const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const all = [...el.querySelectorAll(".rot-hit")];
+      all[(all.indexOf(e.target) + step + all.length) % all.length]?.focus();
+    },
+  };
+  for (const [type, fn] of Object.entries(on)) el.addEventListener(type, fn);
+
+  const ro = new ResizeObserver(() => {
+    if (!el.isConnected) { dispose(); return; }
+    frame ||= requestAnimationFrame(() => {
+      frame = 0;
+      if (`${el.clientWidth}x${el.clientHeight}` !== size) draw();
+    });
+  });
+  function dispose() {
+    ro.disconnect();
+    cancelAnimationFrame(frame);
+    for (const [type, fn] of Object.entries(on)) el.removeEventListener(type, fn);
+    signal?.removeEventListener("abort", dispose);
+    maps.delete(el);
+    geo = null;
+  }
+  const api = { select: (t) => select(t, false), redraw: draw, dispose };
+  if (signal?.aborted) return api;
+  maps.set(el, api);
+  signal?.addEventListener("abort", dispose);
+  draw();
+  ro.observe(el);
+  return api;
 }
