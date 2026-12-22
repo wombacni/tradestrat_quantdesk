@@ -24,6 +24,9 @@ import re
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pandas as pd
+import yaml
+
 from . import report, tearsheet
 
 log = logging.getLogger("quantdesk.lab")
@@ -80,6 +83,7 @@ def normalise(raw: object) -> dict | None:
         "universe": str(raw.get("universe") or ""),
         "holdout": raw["holdout"] if isinstance(raw.get("holdout"), dict) else None,
         "caveats": [str(c) for c in raw["caveats"]] if isinstance(raw.get("caveats"), list) else [],
+        **{k: raw.get(k) for k in tearsheet.SUMMARY_EXTRA},
     }
 
 
@@ -155,7 +159,11 @@ def record(snap_dir: Path | str = SNAP_DIR, log_path: Path | str = LOG_PATH) -> 
     }  # the log is chronological, so the last row per id is the latest
     new = []
     for s in sorted(load_summaries(snap_dir), key=lambda x: x["id"]):
-        row = _row(s, "first result" if s["id"] not in last else "numbers or verdict changed")
+        row = _row(
+            s,
+            s.get("correction")
+            or ("first result" if s["id"] not in last else "numbers or verdict changed"),
+        )
         if s["id"] in last and all(row[k] == last[s["id"]][k] for k in _SAME):
             continue
         new.append(row)
@@ -229,6 +237,10 @@ def _runs_list(runs: list[dict]) -> list[dict]:
             "hi": r["summary"]["hi"],
             "verdict": r["summary"]["verdict"],
             "is_latest": i == last,
+            "metric": r["summary"]["metric"],
+            "lag": r["summary"].get("lag"),
+            "sharpe_basis": r["summary"].get("sharpe_basis") or "total",
+            "correction": r["summary"].get("correction"),
         }
         for i, r in enumerate(runs)
     ]
@@ -240,6 +252,7 @@ def _row_returns_fields(ts: dict | None) -> dict:
         "oos_cagr",
         "oos_vol_ann",
         "oos_sharpe",
+        "oos_sharpe_excess",
         "oos_max_drawdown",
         "oos_excess_cagr",
         "oos_information_ratio",
@@ -257,6 +270,7 @@ def _row_returns_fields(ts: dict | None) -> dict:
         oos_cagr=st.get("cagr"),
         oos_vol_ann=st.get("vol_ann"),
         oos_sharpe=st.get("sharpe"),
+        oos_sharpe_excess=st.get("sharpe_excess"),
         oos_max_drawdown=st.get("max_drawdown"),
         oos_excess_cagr=rel.get("excess_cagr"),
         oos_information_ratio=rel.get("information_ratio"),
@@ -264,6 +278,15 @@ def _row_returns_fields(ts: dict | None) -> dict:
         benchmark_oos_cagr=bst.get("cagr"),
     )
     return out
+
+
+def trials_counted_once(path: Path | str = "config/audit_verdicts.yaml") -> int | None:
+    """Configurations tried, each research programme counted once. ``total_trials`` adds the
+    records' own counters and so counts shared pools several times."""
+    p = Path(path)
+    if not p.exists():
+        return None
+    return int(sum((yaml.safe_load(p.read_text()).get("trial_programmes") or {}).values()))
 
 
 _OVERLAY_ID = re.compile(r"^(?P<parent>.+)__ov_(?P<rule>o[123])$")
@@ -306,7 +329,7 @@ def build_all(
     bseries = bsrc.get("series") or {}
     log_rows = read_log(log_path)
     runs_by_id = scan_runs(snap_dir)
-    rows, sheets, oos_ret = [], {}, {}
+    rows, sheets, oos_ret, stats_only, rfs = [], {}, {}, {}, []
     for sid, runs in runs_by_id.items():
         latest = runs[-1]
         s = {**latest["summary"], **variant_fields(sid, latest["summary"]["name"])}
@@ -352,6 +375,8 @@ def build_all(
                 ts["last_change"] = row["last_change"]
                 sheets[sid] = ts
                 x = tearsheet.oos_series(rec)
+                if "rf" in rec["returns"]:
+                    rfs.append(rec["returns"]["rf"])
                 if x is not None:
                     oos_ret[sid] = x
                 row.update(
@@ -362,17 +387,29 @@ def build_all(
             except Exception as exc:  # one bad record must not stop the others
                 log.warning("tearsheet for %s failed: %s", sid, exc)
                 row["tearsheet_error"] = str(exc)
+        elif isinstance(rec.get("tearsheet"), dict):  # finished statistics, no daily file
+            ts = {**rec["tearsheet"], "runs": row["runs"], "history": hist}
+            ts["info"] = {**ts["info"], "name": s["name"]}
+            ts["last_change"] = row["last_change"]
+            sheets[sid] = ts
+            fields = _row_returns_fields(ts)
+            row.update(has_tearsheet=True, **fields)
+            blk = ts["periods"][ts["headline_block"]]
+            stats_only[sid] = blk["strategy"]
         elif rec.get("errors", {}).get("returns.csv"):
             row["tearsheet_error"] = "returns.csv: " + rec["errors"]["returns.csv"]
         rows.append(row)
     rows.sort(
         key=lambda s: (
             VERDICTS.index(s["verdict"]),
+            (s.get("audit") or {}).get("verdict") == "retire",  # closed ones after the others
             -(s["lo"] if s["lo"] is not None else s["point"]),
             s["id"],
         )
     )
-    cross = tearsheet.cross_strategy(oos_ret, {r["id"]: r["name"] for r in rows}, bseries)
+    names = {r["id"]: r["name"] for r in rows}
+    rf = pd.concat(rfs).groupby(level=0).first() if rfs else None  # one T-bill series
+    cross = tearsheet.cross_strategy(oos_ret, names, bseries, stats_only=stats_only, rf=rf)
     stage_counts = {st: sum(1 for r in rows if r["stage"] == st) for st in STAGES}
     verdict_counts = {v: sum(1 for r in rows if r["verdict"] == v) for v in VERDICTS}
     index = tearsheet.json_safe(
@@ -386,6 +423,7 @@ def build_all(
             "stage_counts": stage_counts,
             "verdict_counts": verdict_counts,
             "total_trials": int(sum(r["n_trials"] or 0 for r in rows)),
+            "trials_counted_once": trials_counted_once(),
             "log": _log_rows(log_rows),
         }
     )

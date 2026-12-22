@@ -1,0 +1,129 @@
+# Corrections to single days of the stored daily series. The price store itself is never changed:
+# `store.read_daily()` / `store.read_daily_one()` apply this file in memory after reading
+# (`corrected=False` returns the stored numbers).
+#
+# Actions
+#   set_return  the adjusted close-to-close return of `date` is `value`: open/high/low/close of all
+#               EARLIER days are multiplied by one constant. close_raw and volume are unchanged.
+#   neutral     the true return is not known: as set_return with value 0.
+#   set_value   the level of `date` is `value` (keys open/high/low optional). For index levels,
+#               where close_raw is the level itself, so close_raw is set too.
+#   drop_row    the row of `date` is removed.
+# Entries for one ticker compose. A date that is not in a file is skipped with a warning.
+#
+# `evidence` starts with `verified` (the value follows from public numbers, see `source`; some
+# were only seen as search excerpts, which is said there) or `neutral` (the stored value is shown
+# to be wrong or is a bad print, the true value is not established). Checked 22 Dec 2026.
+# Spin-off returns are recomputed from first principles: value received per share held before
+# (parent price after the event, adjusted for a reverse split, plus ratio x first-day price of
+# the spun-off company) / price before - 1. Prices are the unadjusted closes of the store unless
+# a source is named.
+
+corrections:
+  # ------------------------------------------------------------------ spin-off adjustments
+  - ticker: DHR
+    date: 2016-07-05
+    action: set_return
+    value: 0.023260
+    evidence: "verified: Fortive spin-off, 1 FTV per 2 DHR: (80.40 + 48.60/2) / 102.32 - 1. Stored +61.2%"
+    source: "Danaher tax basis memo and Form 8937 (ratio; 5 Jul 2016 fair market values 78.94 and 49.11 are in line with these closes)"
+
+  - ticker: XRX
+    date: 2017-01-03
+    action: set_return
+    value: 0.103551
+    evidence: "verified: Conduent spin-off, 1 CNDT per 5 XRX: (6.89 + 13.72/5) / 8.73 - 1. Stored +37.6%"
+    source: "Xerox Form 8937 (ratio, and 28.4825% of basis to Conduent, which is exactly 13.72/5 against 6.89); read from a search excerpt"
+
+  - ticker: EXPE
+    date: 2011-12-21
+    action: set_return
+    value: -0.026970
+    evidence: "verified: 1-for-2 reverse split, then TripAdvisor spin-off; 2 old shares became 1 EXPE + 1 TRIP: (27.89 + 27.67) / (2 x 28.55) - 1. Stored -33.6% (the audit table's -26.9% used half the TRIP ratio)"
+    source: "Expedia S-4/A, SEC 0001193125-11-253475; company release of 20 Dec 2011 (prnewswire 135968313)"
+
+  - ticker: VTR
+    date: 2015-08-18
+    action: set_return
+    value: 0.002554
+    evidence: "verified: Care Capital Properties spin-off, 1 CCP per 4 VTR: (59.80 + 35.58/4) / 68.52 - 1. CCP close 35.58 from the press. Stored -23.6%"
+    source: "seniorhousingnews.com 18 Aug 2015 (ratio, CCP close); Ventas Form 8937 basis split 87.05/12.95 matches 4 x 59.80 against 35.58; both read from search excerpts"
+
+  - ticker: JCI
+    date: 2007-07-02
+    action: set_return
+    value: 0.011690
+    evidence: "verified: the JCI file is Tyco. 1-for-4 reverse split; per 4 old shares 1 Tyco + 1 Tyco Electronics + 1 Covidien: (53.36 + 39.97 + 43.41) / (4 x 33.79) - 1. Stored -53.4%"
+    source: "Tyco 8-K exhibit 99.1, SEC 0001104659-07-052190 (ratio, reverse split and the three closes of 2 Jul 2007)"
+
+  - ticker: DD
+    date: 2019-06-03
+    action: set_return
+    value: 0.102119
+    evidence: "verified: Corteva spin-off (1 CTVA per 3 DowDuPont) and 1-for-3 reverse split: (76.10 + 24.81) / (3 x 30.52) - 1. Stored +17.8%"
+    source: "DuPont Form 8937 attachment (ratio, split; its 4 Jun high/low averages 74.94 and 26.15 equal the stored DD and CTVA rows)"
+
+  - ticker: ETN
+    date: 2001-01-02
+    action: set_return
+    value: 0.031001
+    evidence: "verified: Axcelis spin-off, 1.179023 ACLS per ETN: (67.3125 + 1.179023 x 8.65625) / 75.1875 - 1. Stored +22.9%"
+    source: "Axcelis FY2000 10-K (ratio); Axcelis investor FAQ (basis 86.77/13.23 from opens 65.25 and 8.4375, equal to the stored opens); both read from search excerpts"
+
+  - ticker: DLX
+    date: 2001-01-02
+    action: neutral
+    value: 0.0
+    evidence: "neutral: eFunds spin-off, 0.5514 EFDS per DLX. Stored +29.1% needs EFDS at 23.7, above its Q1 2001 high of 19.25, so it is wrong. The EFDS close of 2 Jan 2001 was not found (with the 29 Dec 2000 close 9.19 the result would be -2.7%)"
+    source: "Deluxe filing (ratio, read from a search excerpt); eFunds FY2001 10-K405, SEC 0000950153-02-000628 (prices)"
+
+  - ticker: CNP
+    date: 2002-10-01
+    action: neutral
+    value: 0.0
+    evidence: "neutral: Reliant Resources spin-off, 0.788603 RRI per CNP. Stored +17.8% needs RRI at 3.61, above its Q4 2002 high of 3.23, so it is wrong. The RRI close of 1 Oct 2002 was not found (bounds -2.8% to +14.9%)"
+    source: "CenterPoint distribution ratio (read from a search excerpt); Reliant Resources FY2002 10-K, SEC 0000899243-03-000824 (quarterly high and low)"
+
+  # ------------------------------------------------------------------------ bad prints
+  # CPER, thin trading: one absurd day, back the next. The bad day is set flat and the second day
+  # carries the whole two-day move, so only the bad day's level changes.
+  - ticker: CPER
+    date: 2014-12-04
+    action: neutral
+    value: 0.0
+    evidence: "neutral: print of 13.05 with zero volume between 19.52 and 19.56"
+    source: "store audit bad_price_ranges (stored rows 3-5 Dec 2014)"
+  - ticker: CPER
+    date: 2014-12-05
+    action: set_return
+    value: 0.00204918
+    evidence: "verified: two-day move 3 to 5 Dec 2014, 19.56 / 19.52 - 1"
+    source: "stored closes of 3 and 5 Dec 2014"
+  - ticker: CPER
+    date: 2015-02-02
+    action: neutral
+    value: 0.0
+    evidence: "neutral: print of 11.90 with zero volume between 16.68 and 17.34"
+    source: "store audit bad_price_ranges (stored rows 30 Jan - 3 Feb 2015)"
+  - ticker: CPER
+    date: 2015-02-03
+    action: set_return
+    value: 0.03956835
+    evidence: "verified: two-day move 30 Jan to 3 Feb 2015, 17.34 / 16.68 - 1"
+    source: "stored closes of 30 Jan and 3 Feb 2015"
+
+  - ticker: ^VIX
+    date: 2026-02-06
+    action: set_value
+    value: 17.76
+    open: 21.24
+    high: 21.49
+    low: 17.27
+    evidence: "verified: stored close 20.37 and low 19.99; Cboe reports 21.24 / 21.49 / 17.27 / 17.76"
+    source: "Cboe VIX_History.csv (copy in data/store/ext/cboe_indices/raw); FRED VIXCLS shows the same close"
+
+  - ticker: WBD
+    date: 2026-10-05
+    action: drop_row
+    evidence: "verified: the file's only row, open 0 and volume 40, a stub left after the delisting"
+    source: "store audit bad_price_ranges"

@@ -1,0 +1,250 @@
+{
+ "source": "Corrected component records of 22 Dec 2026; SPY and T-bill rate (FRED DTB3) from the local store",
+ "data_source": "Corrected component records of 22 Dec 2026; SPY and T-bill rate (FRED DTB3) from the local store",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/portfolio.py",
+ "universe": "Five corrected records combined: Nasdaq-100 and S&P 500 momentum rotation, index ETF reversal, DAX opening range (futures costs), cointegration pairs; monthly inverse-volatility weights",
+ "execution": "Weights are set on the last trading day of each month from returns up to the day before and traded at that close; each part trades as in its own record.",
+ "lag": 1,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost. The daily cost columns are left out: the DAX part pays a fixed number of index points, so they could give away entry prices.",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2010-09-01",
+   "end": "2021-12-31",
+   "n_days": 2854,
+   "point": 1.1512109379019377,
+   "lo": 0.6202379000964447,
+   "hi": 1.6830948253552964,
+   "double_cost": 0.9354051358794726,
+   "excess_sharpe": 1.1512109379019377,
+   "excess_lo": 0.6202379000964447,
+   "excess_hi": 1.6830948253552964,
+   "total_sharpe": 1.6858933260968405,
+   "information_ratio": -0.9310408661242933,
+   "cagr": 0.016951418605104074,
+   "vol_ann": 0.010000570489213892,
+   "max_drawdown": -0.017005302997307625,
+   "avg_exposure": 0.08373384831220024,
+   "cost_per_year": 0.002158317512769593,
+   "interest_per_year": 0.005059959016822392,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.9639486839793651,
+   "benchmark_cagr": 0.16495526349761036,
+   "alpha_ann": 0.005132099536337596,
+   "alpha_t": 2.4446903413355416,
+   "beta": 0.03952058105527036,
+   "r2": 0.4381541580473609
+  },
+  "holdout": {
+   "start": "2022-01-03",
+   "end": "2026-12-11",
+   "n_days": 1241,
+   "point": 0.49055187975646986,
+   "lo": -0.27059831897468595,
+   "hi": 1.258831792953662,
+   "double_cost": 0.2716323596046869,
+   "excess_sharpe": 0.49055187975646986,
+   "excess_lo": -0.27059831897468595,
+   "excess_hi": 1.258831792953662,
+   "total_sharpe": 4.486555957731172,
+   "information_ratio": -0.3720205898910816,
+   "cagr": 0.04631502551327582,
+   "vol_ann": 0.010103418979596707,
+   "max_drawdown": -0.01276449794515011,
+   "avg_exposure": 0.08736659623900718,
+   "cost_per_year": 0.002158816048675334,
+   "interest_per_year": 0.03881675709184313,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.38760270764739546,
+   "benchmark_cagr": 0.09763302213204139,
+   "alpha_ann": 0.00257667130908355,
+   "alpha_t": 0.6993773527823978,
+   "beta": 0.033212496000941866,
+   "r2": 0.34988677507350074
+  }
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": null,
+  "share_of_days": 0.0,
+  "longest_run_days": 0,
+  "publish_daily": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row"
+ },
+ "known_biases": [
+  "Delisted shares are missing from the price data of the momentum parts and the pairs part.",
+  "Which parts and which weighting form the book was chosen with their results known.",
+  "The parts were picked after their results were seen, so the combination is too optimistic.",
+  "The pairs part gets about 92% of the money and barely moves, so the book is mostly interest on idle cash plus very little.",
+  "The DAX part uses a broker quote at assumed futures costs, and the paper broker used here does not offer the DAX.",
+  "The pairs part assumes shares can always be borrowed for free.",
+  "The count of 554 trials adds up the parts' own counters, some of which are shared; rejected ideas outside these parts are not counted.",
+  "The years from 2022 had already been read before, for the parts and for the book."
+ ],
+ "compare": {
+  "steps": [
+   {
+    "step": "published 14 Dec (raw Sharpe)",
+    "sharpe": 1.0817523787037924,
+    "holdout_sharpe": 0.8878775730296521
+   },
+   {
+    "step": "corrected parts, old book rules (same-day weights, old cash)",
+    "sharpe": 1.1832014973450713,
+    "excess_sharpe": 0.6450355637104507,
+    "holdout_sharpe": 0.5820108814673322,
+    "excess_holdout_sharpe": -3.8475209757366478,
+    "start": "2010-09-01"
+   },
+   {
+    "step": "weights from returns through the day before",
+    "sharpe": 1.1839481578403357,
+    "excess_sharpe": 0.6445176394720324,
+    "holdout_sharpe": 0.5815440816084059,
+    "excess_holdout_sharpe": -3.8434016964417834,
+    "start": "2010-09-01"
+   },
+   {
+    "step": "interest on all idle cash (final path)",
+    "sharpe": 1.6858933260968407,
+    "excess_sharpe": 1.1512109379019377,
+    "holdout_sharpe": 4.486555957731172,
+    "excess_holdout_sharpe": 0.4905518797564698,
+    "start": "2010-09-01"
+   }
+  ],
+  "old_reproduction": {
+   "14dec": {
+    "sharpe": 1.0817523787037924,
+    "excess_sharpe": 0.25800137942397616,
+    "holdout_sharpe": 0.8878775730296521,
+    "excess_holdout_sharpe": -5.742663756435581,
+    "start": "2010-09-01",
+    "published": {
+     "sharpe": 1.0817523787037924,
+     "holdout_sharpe": 0.8878775730296521
+    }
+   }
+  },
+  "parts_sharpe_headline_window": {
+   "mom_rot_ndx100": 1.0284839758623074,
+   "mom_rot_sp500": 0.7828357533616386,
+   "meanrev_etf_opt": 0.785117943782992,
+   "orb_dax_futures": 0.26513571546593356,
+   "pairs_coint": 0.32878803562268594
+  },
+  "weights_and_risk": {
+   "correlation_excess_returns": {
+    "mom_rot_ndx100": {
+     "mom_rot_ndx100": 1.0,
+     "mom_rot_sp500": 0.682,
+     "meanrev_etf_opt": 0.47,
+     "orb_dax_futures": -0.046,
+     "pairs_coint": 0.115
+    },
+    "mom_rot_sp500": {
+     "mom_rot_ndx100": 0.682,
+     "mom_rot_sp500": 1.0,
+     "meanrev_etf_opt": 0.49,
+     "orb_dax_futures": -0.091,
+     "pairs_coint": 0.067
+    },
+    "meanrev_etf_opt": {
+     "mom_rot_ndx100": 0.47,
+     "mom_rot_sp500": 0.49,
+     "meanrev_etf_opt": 1.0,
+     "orb_dax_futures": 0.047,
+     "pairs_coint": 0.137
+    },
+    "orb_dax_futures": {
+     "mom_rot_ndx100": -0.046,
+     "mom_rot_sp500": -0.091,
+     "meanrev_etf_opt": 0.047,
+     "orb_dax_futures": 1.0,
+     "pairs_coint": 0.025
+    },
+    "pairs_coint": {
+     "mom_rot_ndx100": 0.115,
+     "mom_rot_sp500": 0.067,
+     "meanrev_etf_opt": 0.137,
+     "orb_dax_futures": 0.025,
+     "pairs_coint": 1.0
+    }
+   },
+   "avg_weight": {
+    "mom_rot_ndx100": 0.0124,
+    "mom_rot_sp500": 0.0123,
+    "meanrev_etf_opt": 0.0336,
+    "orb_dax_futures": 0.0188,
+    "pairs_coint": 0.9229
+   },
+   "risk_share": {
+    "mom_rot_ndx100": 0.2618,
+    "mom_rot_sp500": 0.2519,
+    "meanrev_etf_opt": 0.2453,
+    "orb_dax_futures": 0.0723,
+    "pairs_coint": 0.1686
+   },
+   "avg_weight_holdout": {
+    "mom_rot_ndx100": 0.0079,
+    "mom_rot_sp500": 0.0083,
+    "meanrev_etf_opt": 0.0452,
+    "orb_dax_futures": 0.0341,
+    "pairs_coint": 0.9045
+   }
+  },
+  "not_built": "A version with the reversal decided at 15:40 is not possible before 2016 (no minute data), so it was not built."
+ },
+ "git_sha": "610d9fb",
+ "design": "config/research/portfolio.yaml",
+ "parts": {
+  "mom_rot_ndx100": {
+   "first_day": "2010-03-01",
+   "last_day": "2026-12-11",
+   "days_without_nyse_session": 0,
+   "sessions_without_a_row": 0,
+   "max_gap_to_compounded_returns": 1.1102230246251565e-16
+  },
+  "mom_rot_sp500": {
+   "first_day": "2005-01-03",
+   "last_day": "2026-12-11",
+   "days_without_nyse_session": 0,
+   "sessions_without_a_row": 0,
+   "max_gap_to_compounded_returns": 1.1102230246251565e-16
+  },
+  "meanrev_etf_opt": {
+   "first_day": "2011-01-03",
+   "last_day": "2026-12-11",
+   "days_without_nyse_session": 0,
+   "sessions_without_a_row": 0,
+   "max_gap_to_compounded_returns": 1.1102230246251565e-16
+  },
+  "orb_dax_futures": {
+   "first_day": "2016-10-04",
+   "last_day": "2026-12-11",
+   "days_without_nyse_session": 70,
+   "sessions_without_a_row": 44,
+   "max_gap_to_compounded_returns": 0.0005819444444445493
+  },
+  "pairs_coint": {
+   "first_day": "2004-01-05",
+   "last_day": "2026-12-11",
+   "days_without_nyse_session": 0,
+   "sessions_without_a_row": 0,
+   "max_gap_to_compounded_returns": 1.1102230246251565e-16
+  }
+ },
+ "windows": {
+  "headline": [
+   "2010-09-01",
+   "2021-12-31"
+  ],
+  "holdout_from": "2022-01-01"
+ },
+ "costs": "Each part's own trading cost plus 5 bp per unit of weight moved between parts; double cost doubles both.",
+ "look_through": "gross, cost, long, exposure and n_pos are the weighted sums of the parts, so interest on idle cash is paid once.",
+ "idle_parts_dropped": 0
+}

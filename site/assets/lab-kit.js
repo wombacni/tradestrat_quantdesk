@@ -27,20 +27,36 @@ export const yr = (d) => (d ? d.slice(0, 4) : "");
 export const dur = (days) => (!isNum(days) ? "–" : days < 60 ? `${Math.round(days)} d` : days < 730 ? `${Math.round(days / 30.44)} mo` : `${(days / 365.25).toFixed(1)} y`);
 export const thousands = (n) => (isNum(n) ? Math.round(n).toLocaleString("en-US") : "–");
 
+// Two different judgments, never shown as one thing. The test result (VLABEL) is the mechanical rule of
+// quantdesk/evidence.py verdict(); the audit verdict is the advice of the independent review (config/audit_verdicts.yaml).
 export const VLABEL = { pass: "Passed", inconclusive: "Not proven", no_edge: "No edge", lags_benchmark: "Trails benchmark", loses: "Loses" };
 export const VORDER = ["pass", "inconclusive", "no_edge", "lags_benchmark", "loses"];
 export const VEXPLAIN = {
-  pass: "Passed: the 95% range sits above zero, the result stays positive at double cost, and the deflated Sharpe is 0.95 or more.",
-  inconclusive: "Not proven: positive, but at least one of the three checks fails.",
-  no_edge: "No edge: the 95% range straddles zero, so luck explains the result as well as skill.",
-  lags_benchmark: "Trails benchmark: it earned less than simply holding its benchmark.",
-  loses: "Loses: negative after costs, with most of the range below zero.",
+  pass: "Passed: every check is met: the 95% range is above zero, the result survives double cost, the deflated Sharpe is 0.95 or more, the return beyond the market is significant (t of 2 or more), later years confirm it, it can be traded and its settings were not chosen on the years shown. Past data only, so it is not proof.",
+  inconclusive: "Not proven: the 95% range is above zero, but at least one other check fails.",
+  no_edge: "No edge: the 95% range includes zero (or a change does not beat the unchanged strategy by more than luck).",
+  lags_benchmark: "Trails benchmark: nothing is left beyond the market, or it did worse than its benchmark or than the unchanged strategy.",
+  loses: "Loses: after costs it earned less than T-bills (older records: it lost money).",
 };
+export const AUDIT = { improve: "worth further work", hold: "stays as it is, no further work planned", retire: "closed, no further work" };
+/** The audit verdict as a small square tag: deliberately not a pill, so it cannot pass for the test result. */
+export const auditTag = (a) => (a?.verdict ? `<span class="aud ${esc(a.verdict)}" title="${esc([AUDIT[a.verdict], a.reason].filter(Boolean).join(". "))}">Audit: ${esc(a.verdict)}</span>` : "");
+export const TWO_JUDGMENTS = "Test result: a fixed rule applied to the numbers. Audit: the advice of an independent review: improve (worth further work), hold (stays as it is) or retire (closed). Neither says a strategy is proven.";
+
+export const DSR_EXPLAIN = "The deflated Sharpe asks how likely the result is above zero once every setting tried is counted. It tests against zero, not against the market: simply holding SPY scores about 0.98 in the same kind of test. So a high value alone is not evidence of skill.";
+/** A high deflated Sharpe is only highlighted when the return beyond the market is significant as well. */
+export const dsrHot = (s) => isNum(s?.deflated_sharpe) && s.deflated_sharpe >= 0.95 && isNum(s.alpha_t) && s.alpha_t >= 2;
+/** Records with sharpe_basis "excess" measure the Sharpe ratio above the T-bill; older ones on the total return. */
+export const isExcess = (s) => s?.sharpe_basis === "excess";
+export const sharpeName = (excess) => (excess ? "Sharpe above T-bill" : "Sharpe, total return");
+export const metricName = (s) => (s?.metric === "information_ratio" ? "information ratio" : sharpeName(isExcess(s)));
+export const NO_CURVE = "No daily curve: the daily returns of this book would give away prices that the data licence does not allow us to publish.";
+
 export const STAGES = ["idea", "research", "candidate", "paper", "live", "retired"];
 export const STAGE_LABEL = { idea: "Idea", research: "Research", candidate: "Candidate", paper: "Paper", live: "Live", retired: "Retired" };
 export const METRIC = { sharpe: "Sharpe ratio", information_ratio: "Information ratio" };
 
-export const pill = (v) => `<span class="pill ${esc(v)}"><i></i>${esc(VLABEL[v] || v)}</span>`;
+export const pill = (v, prefix = "") => `<span class="pill ${esc(v)}"><i></i>${prefix}${esc(VLABEL[v] || v)}</span>`;
 export const stagePill = (s) => `<span class="pill stage">${esc(STAGE_LABEL[s] || s || "Research")}</span>`;
 
 /** Research families are free text ("meanrev_index", "Pairs", ...): one display label per kind. */
@@ -61,7 +77,7 @@ export function famLabel(f) {
 export function uniLabel(u) {
   const s = String(u || "");
   if (!s) return "Unspecified";
-  if (/DAX/i.test(s)) return "DAX";
+  if (/DAX/i.test(s)) return /S&P 500|Nasdaq/i.test(s) ? "Several markets" : "DAX"; // a book of books is not a DAX rule
   if (/S&P 500|SP500/i.test(s)) return "S&P 500";
   if (/common stocks|US stocks/i.test(s)) return "US stocks";
   if (/Nasdaq/i.test(s)) return "Nasdaq-100";
@@ -70,13 +86,20 @@ export function uniLabel(u) {
   return w.length > 22 ? `${w.slice(0, 21)}…` : w;
 }
 
-/** The three checks of a pass, with how far a strategy is from each (null when the figure is missing). */
+/** The checks of a pass as quantdesk/evidence.py verdict() applies them, for the figures a record has. */
 export function checksOf(s) {
   const out = [];
-  const m = s.metric === "information_ratio" ? "information ratio" : "Sharpe";
-  if (isNum(s.lo)) out.push({ ok: s.lo > 0, text: `the lower end of its 95% range is ${fSg(s.lo)} (needs to be above 0)`, gap: Math.max(0, -s.lo) });
-  if (isNum(s.double_cost)) out.push({ ok: s.double_cost > 0, text: `at double cost its ${m} is ${fSg(s.double_cost)} (needs to stay above 0)`, gap: Math.max(0, -s.double_cost) });
-  if (isNum(s.deflated_sharpe)) out.push({ ok: s.deflated_sharpe >= 0.95, text: `the deflated Sharpe is ${fNum(s.deflated_sharpe)} (needs 0.95)`, gap: Math.max(0, 0.95 - s.deflated_sharpe) });
+  const m = metricName(s);
+  const add = (ok, text) => out.push({ ok, text });
+  if (isNum(s.point)) add(s.point > 0, `its ${m} is ${fSg(s.point)} (needs to be above 0)`);
+  if (isNum(s.against_base?.diff_lo)) add(s.against_base.diff_lo > 0, "its gain over the unchanged strategy is within what luck explains");
+  if (isNum(s.lo)) add(s.lo > 0, `the lower end of its 95% range is ${fSg(s.lo)} (needs to be above 0)`);
+  if (isNum(s.double_cost)) add(s.double_cost > 0, `at double cost its ${m} is ${fSg(s.double_cost)} (needs to stay above 0)`);
+  if (isNum(s.deflated_sharpe)) add(s.deflated_sharpe >= 0.95, `its deflated Sharpe is ${fNum(s.deflated_sharpe)} (needs 0.95)`);
+  if (isNum(s.alpha_t)) add(s.alpha_t >= 2, `its return beyond the market has t = ${fNum(s.alpha_t, 1)} (needs 2)`);
+  if (isNum(s.holdout?.point)) add(s.holdout.point > 0, `the later years do not confirm it (${fSg(s.holdout.point)})`);
+  if (s.tradable === false) add(false, "it cannot be traded as tested");
+  if (s.selection === "frozen_in_sample") add(false, "its settings were chosen on the years shown");
   return out;
 }
 

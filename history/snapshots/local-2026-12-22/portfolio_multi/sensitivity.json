@@ -1,0 +1,54 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2010-09-01",
+  "2021-12-31"
+ ],
+ "axes": {
+  "scheme": [
+   "P1",
+   "P2",
+   "P3"
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "scheme": "P1"
+   },
+   "is": 0.6773388911148843,
+   "oos": 1.0524476758419936,
+   "cagr": 0.1414976533029395,
+   "vol": 0.12854273002918476,
+   "max_dd": -0.16902281250426898,
+   "holdout_sharpe": 0.7244224352102445
+  },
+  {
+   "params": {
+    "scheme": "P2"
+   },
+   "is": 0.8320222027900595,
+   "oos": 1.1512109379019377,
+   "cagr": 0.016951418605104074,
+   "vol": 0.010000570489213892,
+   "max_dd": -0.017005302997307625,
+   "holdout_sharpe": 0.49055187975646986
+  },
+  {
+   "params": {
+    "scheme": "P3"
+   },
+   "is": 0.5151822271146838,
+   "oos": 0.9921909718943486,
+   "cagr": 0.15566474577315303,
+   "vol": 0.1521297704438275,
+   "max_dd": -0.21561013729245682,
+   "holdout_sharpe": 0.5293539988803073
+  }
+ ],
+ "chosen": {
+  "scheme": "P2"
+ },
+ "n_trials_total": 554,
+ "note": "Sharpe in excess of T-bills. oos = headline window (three or more parts, to 2021); is = every day the scheme holds something up to 2021. P1 equal weight, P2 inverse volatility of all parts, P3 inverse volatility of the two momentum books and the reversal."
+}

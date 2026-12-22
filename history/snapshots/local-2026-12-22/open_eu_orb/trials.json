@@ -1,0 +1,1675 @@
+{
+ "metric": "sharpe",
+ "basis": "headline metric on the headline window, same lag and conventions as the headline",
+ "window": [
+  "2016-10-04",
+  "2023-12-29"
+ ],
+ "n_trials_counted": 184,
+ "trials": [
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "open",
+    "stop_atr": null,
+    "exit": "eod"
+   },
+   "sharpe": -0.019902705776472032
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "open",
+    "stop_atr": null,
+    "exit": "target"
+   },
+   "sharpe": -0.25776097031312106
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "open",
+    "stop_atr": null,
+    "exit": "trail"
+   },
+   "sharpe": -0.09544831990943099
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "open",
+    "stop_atr": 0.05,
+    "exit": "eod"
+   },
+   "sharpe": -0.1411394371679606
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "open",
+    "stop_atr": 0.05,
+    "exit": "target"
+   },
+   "sharpe": -0.6136069804129967
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "open",
+    "stop_atr": 0.05,
+    "exit": "trail"
+   },
+   "sharpe": -0.36857368204573565
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "open",
+    "stop_atr": 0.1,
+    "exit": "eod"
+   },
+   "sharpe": 0.008567211597409637
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "open",
+    "stop_atr": 0.1,
+    "exit": "target"
+   },
+   "sharpe": -0.08801302423356848
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "open",
+    "stop_atr": 0.1,
+    "exit": "trail"
+   },
+   "sharpe": -0.14768414736038668
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "open",
+    "stop_atr": 0.25,
+    "exit": "eod"
+   },
+   "sharpe": 0.23542725451202742
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "open",
+    "stop_atr": 0.25,
+    "exit": "target"
+   },
+   "sharpe": 0.22329869355767792
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "open",
+    "stop_atr": 0.25,
+    "exit": "trail"
+   },
+   "sharpe": 0.22731105447179806
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "open",
+    "stop_atr": 0.5,
+    "exit": "eod"
+   },
+   "sharpe": 0.2513834334964753
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "open",
+    "stop_atr": 0.5,
+    "exit": "target"
+   },
+   "sharpe": 0.2513834334964753
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "open",
+    "stop_atr": 0.5,
+    "exit": "trail"
+   },
+   "sharpe": 0.33763635709891016
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "break",
+    "stop_atr": null,
+    "exit": "eod"
+   },
+   "sharpe": -0.17098601422445672
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "break",
+    "stop_atr": null,
+    "exit": "target"
+   },
+   "sharpe": -0.18393477766164815
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "break",
+    "stop_atr": null,
+    "exit": "trail"
+   },
+   "sharpe": -0.13305411319392024
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "break",
+    "stop_atr": 0.05,
+    "exit": "eod"
+   },
+   "sharpe": -2.147210624517062
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "break",
+    "stop_atr": 0.05,
+    "exit": "target"
+   },
+   "sharpe": -2.395233966499981
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "break",
+    "stop_atr": 0.05,
+    "exit": "trail"
+   },
+   "sharpe": -2.0043721623242674
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "break",
+    "stop_atr": 0.1,
+    "exit": "eod"
+   },
+   "sharpe": -0.2532502850097907
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "break",
+    "stop_atr": 0.1,
+    "exit": "target"
+   },
+   "sharpe": -0.40670975556240935
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "break",
+    "stop_atr": 0.1,
+    "exit": "trail"
+   },
+   "sharpe": -0.3341440292759201
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "break",
+    "stop_atr": 0.25,
+    "exit": "eod"
+   },
+   "sharpe": -0.07080658445200562
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "break",
+    "stop_atr": 0.25,
+    "exit": "target"
+   },
+   "sharpe": -0.0919552985701707
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "break",
+    "stop_atr": 0.25,
+    "exit": "trail"
+   },
+   "sharpe": -0.037416817043007485
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "break",
+    "stop_atr": 0.5,
+    "exit": "eod"
+   },
+   "sharpe": -0.08226948765064854
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "break",
+    "stop_atr": 0.5,
+    "exit": "target"
+   },
+   "sharpe": -0.08226948765064854
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "break",
+    "stop_atr": 0.5,
+    "exit": "trail"
+   },
+   "sharpe": 0.07071184760500648
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "either",
+    "stop_atr": null,
+    "exit": "eod"
+   },
+   "sharpe": -0.46370386206814795
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "either",
+    "stop_atr": null,
+    "exit": "target"
+   },
+   "sharpe": -0.4300079247540242
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "either",
+    "stop_atr": null,
+    "exit": "trail"
+   },
+   "sharpe": -0.46383139398824663
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "either",
+    "stop_atr": 0.05,
+    "exit": "eod"
+   },
+   "sharpe": -2.900109539986647
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "either",
+    "stop_atr": 0.05,
+    "exit": "target"
+   },
+   "sharpe": -3.513779516637247
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "either",
+    "stop_atr": 0.05,
+    "exit": "trail"
+   },
+   "sharpe": -2.8734056528790077
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "either",
+    "stop_atr": 0.1,
+    "exit": "eod"
+   },
+   "sharpe": -0.6107934090703159
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "either",
+    "stop_atr": 0.1,
+    "exit": "target"
+   },
+   "sharpe": -0.7734736248609229
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "either",
+    "stop_atr": 0.1,
+    "exit": "trail"
+   },
+   "sharpe": -0.7275832768784612
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "either",
+    "stop_atr": 0.25,
+    "exit": "eod"
+   },
+   "sharpe": -0.1703431007895105
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "either",
+    "stop_atr": 0.25,
+    "exit": "target"
+   },
+   "sharpe": -0.19126677543028764
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "either",
+    "stop_atr": 0.25,
+    "exit": "trail"
+   },
+   "sharpe": -0.1281711201038389
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "eod"
+   },
+   "sharpe": -0.13173230613498296
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "target"
+   },
+   "sharpe": -0.13173230613498296
+  },
+  {
+   "params": {
+    "or_minutes": 5,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "trail"
+   },
+   "sharpe": -0.020164046568241813
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "open",
+    "stop_atr": null,
+    "exit": "eod"
+   },
+   "sharpe": -0.3861722009767904
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "open",
+    "stop_atr": null,
+    "exit": "target"
+   },
+   "sharpe": -0.3984223894051648
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "open",
+    "stop_atr": null,
+    "exit": "trail"
+   },
+   "sharpe": -0.38392664000122456
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "open",
+    "stop_atr": 0.05,
+    "exit": "eod"
+   },
+   "sharpe": -0.4003398969452952
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "open",
+    "stop_atr": 0.05,
+    "exit": "target"
+   },
+   "sharpe": -0.7328646889748913
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "open",
+    "stop_atr": 0.05,
+    "exit": "trail"
+   },
+   "sharpe": -0.3419728379024006
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "open",
+    "stop_atr": 0.1,
+    "exit": "eod"
+   },
+   "sharpe": -0.27996802500507967
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "open",
+    "stop_atr": 0.1,
+    "exit": "target"
+   },
+   "sharpe": -0.37756499259604254
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "open",
+    "stop_atr": 0.1,
+    "exit": "trail"
+   },
+   "sharpe": -0.16965949098288227
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "open",
+    "stop_atr": 0.25,
+    "exit": "eod"
+   },
+   "sharpe": -0.20170179086814255
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "open",
+    "stop_atr": 0.25,
+    "exit": "target"
+   },
+   "sharpe": -0.20244021489274427
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "open",
+    "stop_atr": 0.25,
+    "exit": "trail"
+   },
+   "sharpe": -0.14559111858928975
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "open",
+    "stop_atr": 0.5,
+    "exit": "eod"
+   },
+   "sharpe": -0.30539440344108565
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "open",
+    "stop_atr": 0.5,
+    "exit": "target"
+   },
+   "sharpe": -0.30539440344108565
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "open",
+    "stop_atr": 0.5,
+    "exit": "trail"
+   },
+   "sharpe": -0.21981565722940646
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "break",
+    "stop_atr": null,
+    "exit": "eod"
+   },
+   "sharpe": -0.1331188324613955
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "break",
+    "stop_atr": null,
+    "exit": "target"
+   },
+   "sharpe": -0.15496421238106697
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "break",
+    "stop_atr": null,
+    "exit": "trail"
+   },
+   "sharpe": -0.11910604246153839
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "break",
+    "stop_atr": 0.05,
+    "exit": "eod"
+   },
+   "sharpe": -1.07627095985077
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "break",
+    "stop_atr": 0.05,
+    "exit": "target"
+   },
+   "sharpe": -1.3070042075320738
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "break",
+    "stop_atr": 0.05,
+    "exit": "trail"
+   },
+   "sharpe": -0.975742001707875
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "break",
+    "stop_atr": 0.1,
+    "exit": "eod"
+   },
+   "sharpe": -0.5356590724240011
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "break",
+    "stop_atr": 0.1,
+    "exit": "target"
+   },
+   "sharpe": -0.6589413274235406
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "break",
+    "stop_atr": 0.1,
+    "exit": "trail"
+   },
+   "sharpe": -0.4077059328866496
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "break",
+    "stop_atr": 0.25,
+    "exit": "eod"
+   },
+   "sharpe": -0.08600385338424386
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "break",
+    "stop_atr": 0.25,
+    "exit": "target"
+   },
+   "sharpe": -0.08600385338424386
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "break",
+    "stop_atr": 0.25,
+    "exit": "trail"
+   },
+   "sharpe": -0.06569362111456499
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "break",
+    "stop_atr": 0.5,
+    "exit": "eod"
+   },
+   "sharpe": -0.17993175969561515
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "break",
+    "stop_atr": 0.5,
+    "exit": "target"
+   },
+   "sharpe": -0.17993175969561515
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "break",
+    "stop_atr": 0.5,
+    "exit": "trail"
+   },
+   "sharpe": -0.08108093662245616
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "either",
+    "stop_atr": null,
+    "exit": "eod"
+   },
+   "sharpe": -0.08624733107354166
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "either",
+    "stop_atr": null,
+    "exit": "target"
+   },
+   "sharpe": -0.10936139009485187
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "either",
+    "stop_atr": null,
+    "exit": "trail"
+   },
+   "sharpe": 0.031082750429398738
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "either",
+    "stop_atr": 0.05,
+    "exit": "eod"
+   },
+   "sharpe": -1.4211124396857908
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "either",
+    "stop_atr": 0.05,
+    "exit": "target"
+   },
+   "sharpe": -2.077190283966178
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "either",
+    "stop_atr": 0.05,
+    "exit": "trail"
+   },
+   "sharpe": -1.356319135562148
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "either",
+    "stop_atr": 0.1,
+    "exit": "eod"
+   },
+   "sharpe": -0.4301820188068727
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "either",
+    "stop_atr": 0.1,
+    "exit": "target"
+   },
+   "sharpe": -0.6003416220363044
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "either",
+    "stop_atr": 0.1,
+    "exit": "trail"
+   },
+   "sharpe": -0.3331653950622596
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "either",
+    "stop_atr": 0.25,
+    "exit": "eod"
+   },
+   "sharpe": -0.03852054680467378
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "either",
+    "stop_atr": 0.25,
+    "exit": "target"
+   },
+   "sharpe": -0.03614956332849422
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "either",
+    "stop_atr": 0.25,
+    "exit": "trail"
+   },
+   "sharpe": 0.006835231671158424
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "eod"
+   },
+   "sharpe": -0.2537677635042614
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "target"
+   },
+   "sharpe": -0.2537677635042614
+  },
+  {
+   "params": {
+    "or_minutes": 15,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "trail"
+   },
+   "sharpe": -0.11202490434415356
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": null,
+    "exit": "eod"
+   },
+   "sharpe": -0.27422939807367774
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": null,
+    "exit": "target"
+   },
+   "sharpe": -0.2680161611989672
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": null,
+    "exit": "trail"
+   },
+   "sharpe": -0.17904353022550903
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": 0.05,
+    "exit": "eod"
+   },
+   "sharpe": -0.48354665244019307
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": 0.05,
+    "exit": "target"
+   },
+   "sharpe": -0.37073918151979024
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": 0.05,
+    "exit": "trail"
+   },
+   "sharpe": -0.504505375430339
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": 0.1,
+    "exit": "eod"
+   },
+   "sharpe": -0.04447991985724525
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": 0.1,
+    "exit": "target"
+   },
+   "sharpe": -0.2476364981309327
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": 0.1,
+    "exit": "trail"
+   },
+   "sharpe": -0.08186939844173809
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": 0.25,
+    "exit": "eod"
+   },
+   "sharpe": -0.07131424715274425
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": 0.25,
+    "exit": "target"
+   },
+   "sharpe": -0.06704173024019489
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": 0.25,
+    "exit": "trail"
+   },
+   "sharpe": -0.12976091032124742
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": 0.5,
+    "exit": "eod"
+   },
+   "sharpe": -0.12794737709923412
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": 0.5,
+    "exit": "target"
+   },
+   "sharpe": -0.12794737709923412
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": 0.5,
+    "exit": "trail"
+   },
+   "sharpe": -0.13216115920356908
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "break",
+    "stop_atr": null,
+    "exit": "eod"
+   },
+   "sharpe": -0.20330927018417036
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "break",
+    "stop_atr": null,
+    "exit": "target"
+   },
+   "sharpe": -0.2087965653639363
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "break",
+    "stop_atr": null,
+    "exit": "trail"
+   },
+   "sharpe": -0.08890718078038853
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "break",
+    "stop_atr": 0.05,
+    "exit": "eod"
+   },
+   "sharpe": -1.7767120150676383
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "break",
+    "stop_atr": 0.05,
+    "exit": "target"
+   },
+   "sharpe": -1.8545537999923625
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "break",
+    "stop_atr": 0.05,
+    "exit": "trail"
+   },
+   "sharpe": -1.6829818384948656
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "break",
+    "stop_atr": 0.1,
+    "exit": "eod"
+   },
+   "sharpe": -0.5473467177203559
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "break",
+    "stop_atr": 0.1,
+    "exit": "target"
+   },
+   "sharpe": -0.6188447575720684
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "break",
+    "stop_atr": 0.1,
+    "exit": "trail"
+   },
+   "sharpe": -0.4864083044594366
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "break",
+    "stop_atr": 0.25,
+    "exit": "eod"
+   },
+   "sharpe": 0.023667909467066154
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "break",
+    "stop_atr": 0.25,
+    "exit": "target"
+   },
+   "sharpe": 0.027781746207175065
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "break",
+    "stop_atr": 0.25,
+    "exit": "trail"
+   },
+   "sharpe": 0.10064139600707474
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "break",
+    "stop_atr": 0.5,
+    "exit": "eod"
+   },
+   "sharpe": 0.040402096470329635
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "break",
+    "stop_atr": 0.5,
+    "exit": "target"
+   },
+   "sharpe": 0.040402096470329635
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "break",
+    "stop_atr": 0.5,
+    "exit": "trail"
+   },
+   "sharpe": 0.008302407128145055
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "either",
+    "stop_atr": null,
+    "exit": "eod"
+   },
+   "sharpe": 0.21678648342514972
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "either",
+    "stop_atr": null,
+    "exit": "target"
+   },
+   "sharpe": 0.21250138229901736
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "either",
+    "stop_atr": null,
+    "exit": "trail"
+   },
+   "sharpe": 0.3208479162217931
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "either",
+    "stop_atr": 0.05,
+    "exit": "eod"
+   },
+   "sharpe": -1.2738809995467553
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "either",
+    "stop_atr": 0.05,
+    "exit": "target"
+   },
+   "sharpe": -1.584209711671119
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "either",
+    "stop_atr": 0.05,
+    "exit": "trail"
+   },
+   "sharpe": -1.1705775084855607
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "either",
+    "stop_atr": 0.1,
+    "exit": "eod"
+   },
+   "sharpe": -0.11641029026714103
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "either",
+    "stop_atr": 0.1,
+    "exit": "target"
+   },
+   "sharpe": -0.2339580146861848
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "either",
+    "stop_atr": 0.1,
+    "exit": "trail"
+   },
+   "sharpe": -0.041793973514892835
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "either",
+    "stop_atr": 0.25,
+    "exit": "eod"
+   },
+   "sharpe": 0.3704180928056105
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "either",
+    "stop_atr": 0.25,
+    "exit": "target"
+   },
+   "sharpe": 0.3739861617087422
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "either",
+    "stop_atr": 0.25,
+    "exit": "trail"
+   },
+   "sharpe": 0.42509560450710077
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "eod"
+   },
+   "sharpe": 0.3170888045586428
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "target"
+   },
+   "sharpe": 0.3170888045586428
+  },
+  {
+   "params": {
+    "or_minutes": 30,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "trail"
+   },
+   "sharpe": 0.3474904607599494
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "open",
+    "stop_atr": null,
+    "exit": "eod"
+   },
+   "sharpe": -0.34168397208798906
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "open",
+    "stop_atr": null,
+    "exit": "target"
+   },
+   "sharpe": -0.27333143406306665
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "open",
+    "stop_atr": null,
+    "exit": "trail"
+   },
+   "sharpe": -0.22531170457947114
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "open",
+    "stop_atr": 0.05,
+    "exit": "eod"
+   },
+   "sharpe": -0.8083335211617536
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "open",
+    "stop_atr": 0.05,
+    "exit": "target"
+   },
+   "sharpe": -1.0979167416485622
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "open",
+    "stop_atr": 0.05,
+    "exit": "trail"
+   },
+   "sharpe": -0.8059557318579657
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "open",
+    "stop_atr": 0.1,
+    "exit": "eod"
+   },
+   "sharpe": -0.8392098858889578
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "open",
+    "stop_atr": 0.1,
+    "exit": "target"
+   },
+   "sharpe": -1.0085440767186962
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "open",
+    "stop_atr": 0.1,
+    "exit": "trail"
+   },
+   "sharpe": -0.7473906052946491
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "open",
+    "stop_atr": 0.25,
+    "exit": "eod"
+   },
+   "sharpe": -0.3950575984439021
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "open",
+    "stop_atr": 0.25,
+    "exit": "target"
+   },
+   "sharpe": -0.3950575984439021
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "open",
+    "stop_atr": 0.25,
+    "exit": "trail"
+   },
+   "sharpe": -0.30680073889983733
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "open",
+    "stop_atr": 0.5,
+    "exit": "eod"
+   },
+   "sharpe": -0.44351168977422095
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "open",
+    "stop_atr": 0.5,
+    "exit": "target"
+   },
+   "sharpe": -0.44351168977422095
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "open",
+    "stop_atr": 0.5,
+    "exit": "trail"
+   },
+   "sharpe": -0.3402922496832032
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "break",
+    "stop_atr": null,
+    "exit": "eod"
+   },
+   "sharpe": -0.10733132273453808
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "break",
+    "stop_atr": null,
+    "exit": "target"
+   },
+   "sharpe": -0.10733132273453808
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "break",
+    "stop_atr": null,
+    "exit": "trail"
+   },
+   "sharpe": 0.010653926123036691
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "break",
+    "stop_atr": 0.05,
+    "exit": "eod"
+   },
+   "sharpe": -1.7580930537776998
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "break",
+    "stop_atr": 0.05,
+    "exit": "target"
+   },
+   "sharpe": -2.273663862192644
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "break",
+    "stop_atr": 0.05,
+    "exit": "trail"
+   },
+   "sharpe": -1.7376671480324215
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "break",
+    "stop_atr": 0.1,
+    "exit": "eod"
+   },
+   "sharpe": -0.35972905771126645
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "break",
+    "stop_atr": 0.1,
+    "exit": "target"
+   },
+   "sharpe": -0.36851734113068896
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "break",
+    "stop_atr": 0.1,
+    "exit": "trail"
+   },
+   "sharpe": -0.36068477332596827
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "break",
+    "stop_atr": 0.25,
+    "exit": "eod"
+   },
+   "sharpe": -0.03575488018779369
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "break",
+    "stop_atr": 0.25,
+    "exit": "target"
+   },
+   "sharpe": -0.03575488018779369
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "break",
+    "stop_atr": 0.25,
+    "exit": "trail"
+   },
+   "sharpe": 0.007042376252411325
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "break",
+    "stop_atr": 0.5,
+    "exit": "eod"
+   },
+   "sharpe": 0.11341388182468697
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "break",
+    "stop_atr": 0.5,
+    "exit": "target"
+   },
+   "sharpe": 0.11341388182468697
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "break",
+    "stop_atr": 0.5,
+    "exit": "trail"
+   },
+   "sharpe": 0.11274709197990986
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": null,
+    "exit": "eod"
+   },
+   "sharpe": -0.027499801999767384
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": null,
+    "exit": "target"
+   },
+   "sharpe": -0.027499801999767384
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": null,
+    "exit": "trail"
+   },
+   "sharpe": 0.24951747757381695
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.05,
+    "exit": "eod"
+   },
+   "sharpe": -2.060774635549557
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.05,
+    "exit": "target"
+   },
+   "sharpe": -2.352126757775488
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.05,
+    "exit": "trail"
+   },
+   "sharpe": -1.89498895817626
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.1,
+    "exit": "eod"
+   },
+   "sharpe": -0.36064144876406357
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.1,
+    "exit": "target"
+   },
+   "sharpe": -0.391055924049471
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.1,
+    "exit": "trail"
+   },
+   "sharpe": -0.2919367823475815
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.25,
+    "exit": "eod"
+   },
+   "sharpe": 0.15372563109185064
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.25,
+    "exit": "target"
+   },
+   "sharpe": 0.15372563109185064
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.25,
+    "exit": "trail"
+   },
+   "sharpe": 0.2837980366068401
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "eod"
+   },
+   "sharpe": 0.09081184934649886
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "target"
+   },
+   "sharpe": 0.09081184934649886
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "trail"
+   },
+   "sharpe": 0.2364813112954935
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "trail",
+    "gap_min_atr": 0.25,
+    "switch": "gap_min_atr"
+   },
+   "sharpe": 0.20608572422802893
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "trail",
+    "atr_rank_min": 0.5,
+    "switch": "atr_rank_min"
+   },
+   "sharpe": 0.3790330928008379
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "trail",
+    "side": "long",
+    "switch": "long_only"
+   },
+   "sharpe": 0.39558448787688366
+  },
+  {
+   "params": {
+    "or_minutes": 60,
+    "entry": "either",
+    "stop_atr": 0.5,
+    "exit": "trail",
+    "side": "short",
+    "switch": "short_only"
+   },
+   "sharpe": -0.05061458197398843
+  }
+ ]
+}

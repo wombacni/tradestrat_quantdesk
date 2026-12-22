@@ -1,0 +1,36 @@
+{
+ "metric": "sharpe",
+ "basis": "headline metric on the headline window, same lag and conventions as the headline",
+ "window": [
+  "2013-01-04",
+  "2021-12-31"
+ ],
+ "n_trials_counted": 30,
+ "trials": [
+  {
+   "params": {
+    "cond": "C1"
+   },
+   "sharpe": 0.03596878045720394
+  },
+  {
+   "params": {
+    "cond": "C2"
+   },
+   "sharpe": -0.031393898565145975
+  },
+  {
+   "params": {
+    "cond": "C3"
+   },
+   "sharpe": -0.20025198841569988
+  },
+  {
+   "params": {
+    "cond": "C2",
+    "labels": "r2 (sector fund chosen by fit)"
+   },
+   "sharpe": 0.012231123793585123
+  }
+ ]
+}

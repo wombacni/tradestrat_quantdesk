@@ -1,0 +1,88 @@
+{
+ "id": "meanrev_etf_opt",
+ "name": "Index ETF reversal, settings re-chosen every year",
+ "family": "mean_reversion",
+ "stage": "retired",
+ "verdict": "inconclusive",
+ "verdict_text": "The 95% range is above zero, but the deflated Sharpe is below 0.95, and its return beyond the market is not significant (t below 2).",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "universe": "SPY, QQQ, IWM and DIA (four large US index funds), a quarter of the money each when a fund closes near the day's low; otherwise cash",
+ "point": 0.785117943782992,
+ "lo": 0.2732932223122952,
+ "hi": 1.326342726455474,
+ "double_cost": 0.6506868558149627,
+ "deflated_sharpe": 0.5742682632805,
+ "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+ "deflated_sharpe_trial_spread": 0.7970260812241354,
+ "deflated_sharpe_null_variance": 0.5742682632805,
+ "n_trials": 72,
+ "period": [
+  "2011-01-03",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.785117943782992,
+ "total_sharpe": 0.8393389475188442,
+ "alpha_ann": 0.023457430283729677,
+ "alpha_t": 0.9051639747851953,
+ "beta": 0.3749607002537455,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "Settings were re-chosen every year from earlier years only. The list of 60 settings was drawn up after an earlier test on the same years, and the years since 2022 had been read before.",
+ "execution": "It reads a day's high, low and close and trades at the close of the next trading day.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.25885399480677557,
+  "lo": -0.5536963265789183,
+  "hi": 1.1471707660669015,
+  "read_count": 3,
+  "double_cost": 0.11199000397541406,
+  "excess_sharpe": 0.25885399480677557,
+  "total_sharpe": 0.8489194428975649,
+  "alpha_ann": 0.0062101263161260765,
+  "alpha_t": 0.22464211011986013
+ },
+ "upper_bound": {
+  "point": 0.783887666796276,
+  "metric": "sharpe",
+  "basis": "excess",
+  "label": "same-close fill, cannot be traded",
+  "holdout": 0.8934026241676417
+ },
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "retire",
+  "reason": "When it has to wait for the next close, nothing significant is left beyond the market. Only the 15:40 form, which the paper account trades, is worth keeping."
+ },
+ "correction": "The 21 Dec figure (0.44) used one setting picked on the years it was judged on. Settings are now re-chosen each year from earlier years only; Sharpe is above T-bills.",
+ "supersedes": {
+  "run": "local-2026-12-21-lag1",
+  "metric": "sharpe",
+  "point": 0.43676697135818976,
+  "lo": -0.03055021293491527,
+  "hi": 1.0928337140755746,
+  "double_cost": 0.29313844217103074,
+  "deflated_sharpe": 0.5221032950809638,
+  "verdict": "no_edge",
+  "sharpe_basis": "total",
+  "holdout": 0.7414543754207898
+ },
+ "caveats": [
+  "The paper account does not trade this version: it reads prices shortly before the close and trades the same day (see the record decided at 15:40).",
+  "The yearly choice changed 5 times in 16 years.",
+  "Which settings are used matters a lot: the old fixed one, also traded a day late, gives 0.43 before 2022 and 0.64 since.",
+  "Costs are 2 basis points a side (4 for IWM)."
+ ],
+ "parent": "meanrev_index_etf"
+}

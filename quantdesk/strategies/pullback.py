@@ -44,6 +44,7 @@ feed; volume is used when a ``universe`` provides it.
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import warnings
 from dataclasses import dataclass
@@ -126,8 +127,8 @@ KNOWN_BIASES = [
     "downturn results most before 2010; treat pre-2010 numbers as indicative only.",
     "Ticker reuse and renames in the membership file: some old members map to a different "
     "company in the store, some renamed members are missing.",
-    "Yahoo adjusted closes; dollar volume = adjusted close x split-adjusted volume (understated "
-    "by the dividend factor). Single-day spike-and-reverse prints exist (e.g. BRK-A/BRK-B).",
+    "Yahoo adjusted closes. The liquidity floor uses the split-adjusted close without dividend "
+    "adjustment x volume. Single-day spike-and-reverse prints exist (e.g. BRK-A/BRK-B).",
     "Fills at the signal-day close; a real order fills next day. Costs are the engine's rate per "
     "unit of turnover; no cash yield on unused capital.",
 ]
@@ -234,14 +235,18 @@ def _rank_pct(x: np.ndarray, ok: np.ndarray) -> np.ndarray:
     return r
 
 
+# key -> (universe, result). The universe is kept and compared with ``is``: an ``id()`` in the key
+# is not enough, because Python gives the id of a dead object to a new one.
 _CACHE: dict = {}
 
 
-def _fingerprint(prices: pd.DataFrame, universe: Universe | None) -> tuple:
-    a = prices.to_numpy(dtype=float)
-    fin = np.nan_to_num(a)
-    return (prices.shape, tuple(prices.columns[:3]), str(prices.index[0]), str(prices.index[-1]),
-            float(fin[::97].sum()), float(fin[-1].sum()), id(universe))
+def _fingerprint(prices: pd.DataFrame) -> str:
+    """Hash of the whole price frame (labels, dates and every value)."""
+    h = hashlib.blake2b(digest_size=16)
+    h.update(repr((prices.shape, list(map(str, prices.columns)))).encode())
+    h.update(np.ascontiguousarray(prices.index.asi8).tobytes())
+    h.update(np.ascontiguousarray(prices.to_numpy(dtype=float)).tobytes())
+    return h.hexdigest()
 
 
 def _setup(prices: pd.DataFrame, cols: list[str], p: dict, universe: Universe | None) -> dict:
@@ -250,9 +255,9 @@ def _setup(prices: pd.DataFrame, cols: list[str], p: dict, universe: Universe | 
             "high_window", "min_days_from_high", "depth_unit", "depth_min", "depth_max",
             "atr_len", "shock_filter", "shock_atr", "shock_vol", "no_break_200", "max_abs_move",
             "spike_guard", "trigger", "n_below", "breakout_days", "max_days_from_low")
-    ck = (_fingerprint(prices, universe), tuple(cols), tuple(str(p[k]) for k in keys))
-    if ck in _CACHE:
-        return _CACHE[ck]
+    ck = (_fingerprint(prices), tuple(cols), tuple(str(p[k]) for k in keys))
+    if ck in _CACHE and _CACHE[ck][0] is universe:
+        return _CACHE[ck][1]
     px = prices[cols]
     C = px.to_numpy(dtype=float)
     T, N = C.shape
@@ -387,7 +392,7 @@ def _setup(prices: pd.DataFrame, cols: list[str], p: dict, universe: Universe | 
            "cand": cand, "fire": fire, "elig": elig}
     if len(_CACHE) > 6:
         _CACHE.clear()
-    _CACHE[ck] = out
+    _CACHE[ck] = (universe, out)
     return out
 
 
@@ -681,7 +686,7 @@ def research_data(params: dict, source: str = "local", start: str = "2000-01-01"
             mask[lo:hi, pos[r.ticker]] = True
     raw = panel["close_raw"].reindex(index=idx, columns=cols)
     vol = panel["volume"].reindex(index=idx, columns=cols)
-    dv = (panel["close"].reindex(index=idx, columns=cols) * vol) \
+    dv = st.dollar_volume(panel["close"].reindex(index=idx, columns=cols), raw, vol) \
         .rolling(50, min_periods=20).median()
     liquid = (raw.ffill(limit=5) >= float(params.get("min_price", 5))) & \
         (dv >= float(params.get("min_dollar_volume", 1e7)))

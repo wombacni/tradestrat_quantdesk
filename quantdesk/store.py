@@ -23,6 +23,10 @@ Conventions
   an interrupted run never leaves a half-written file and never loses existing history.
 
 Strategies never read files directly; they go through ``quantdesk.data`` (``source="local"``).
+
+Known bad days of the daily files are listed in ``config/price_corrections.yaml``; the daily
+readers apply them in memory (``corrected=False`` returns the stored numbers, files are never
+rewritten).
 """
 
 from __future__ import annotations
@@ -33,10 +37,12 @@ import os
 import re
 from collections.abc import Iterable
 from datetime import UTC, datetime
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import yaml
 
 log = logging.getLogger(__name__)
 
@@ -45,6 +51,10 @@ INTRADAY_COLS = ["open", "high", "low", "close", "volume"]
 UNIVERSE_COLS = ["ticker", "name", "sector", "industry", "type", "source"]
 MEMBERSHIP_COLS = ["ticker", "start", "end"]
 DTYPE = "float32"
+ADJUSTED_COLS = ["open", "high", "low", "close"]
+_CONFIG = Path(__file__).resolve().parent.parent / "config"
+PRICE_CORRECTIONS_PATH = _CONFIG / "price_corrections.yaml"
+_RETURN_ACTIONS = ("set_return", "neutral")
 
 # Regular sessions in exchange-local time (same hours as quantdesk/strategies/opening.py).
 MARKETS = {
@@ -268,6 +278,72 @@ def xetra_holidays(years: Iterable[int]) -> set[pd.Timestamp]:
     return {d for d in out if d.day_of_week < 5}
 
 
+# ------------------------------------------------------------------------ price corrections
+@lru_cache(maxsize=8)
+def _corrections(path: str, mtime_ns: int) -> dict[str, tuple[dict, ...]]:
+    cfg = yaml.safe_load(Path(path).read_text()) or {}
+    out: dict[str, list[dict]] = {}
+    for e in cfg.get("corrections") or []:
+        action = e.get("action")
+        if action not in (*_RETURN_ACTIONS, "set_value", "drop_row"):
+            raise ValueError(f"{path}: unknown action {action!r} for {e.get('ticker')}")
+        if action in ("set_return", "set_value") and e.get("value") is None:
+            raise ValueError(f"{path}: {action} for {e.get('ticker')} needs a value")
+        e = {**e, "date": pd.Timestamp(e["date"])}
+        if action == "neutral":
+            e["value"] = 0.0
+        out.setdefault(str(e["ticker"]), []).append(e)
+    return {t: tuple(v) for t, v in out.items()}
+
+
+def load_price_corrections(path: str | os.PathLike | None = None) -> dict[str, tuple[dict, ...]]:
+    """``{ticker: entries}`` of ``config/price_corrections.yaml`` (empty without the file)."""
+    p = Path(path or PRICE_CORRECTIONS_PATH)
+    return _corrections(str(p), p.stat().st_mtime_ns) if p.exists() else {}
+
+
+def apply_price_corrections(df: pd.DataFrame, entries: Iterable[dict],
+                            ticker: str = "") -> pd.DataFrame:
+    """Corrected copy of one ticker's daily frame (any of ``DAILY_COLS``).
+
+    Order: ``drop_row``, ``set_value``, then the returns. Scaling all earlier rows by one factor
+    changes the return of that one day only, so several entries compose in any order.
+    ``set_return`` / ``neutral`` need the ``close`` column when an adjusted column is present.
+    """
+    if not entries or df.empty:
+        return df
+    found = []
+    for e in entries:
+        if e["date"] in df.index:
+            found.append(e)
+        else:
+            log.warning("price correction skipped: %s has no row on %s",
+                        ticker, e["date"].date())
+    if not found:
+        return df
+    df = df[~df.index.isin([e["date"] for e in found if e["action"] == "drop_row"])].copy()
+    for e in found:
+        if e["action"] == "set_value":
+            for c in [c for c in (*ADJUSTED_COLS, "close_raw") if c in df.columns]:
+                v = e["value"] if c in ("close", "close_raw") else e.get(c)
+                if v is not None:
+                    df.loc[e["date"], c] = float(v)
+    returns = [e for e in found if e["action"] in _RETURN_ACTIONS and e["date"] in df.index]
+    adjusted = [c for c in ADJUSTED_COLS if c in df.columns]
+    if returns and adjusted:
+        close = df["close"].to_numpy(dtype="float64")
+        factor = np.ones(len(df))
+        for e in returns:
+            i = df.index.get_loc(e["date"])
+            if i == 0:
+                log.warning("price correction skipped: %s has no row before %s",
+                            ticker, e["date"].date())
+                continue
+            factor[:i] *= close[i] / (close[i - 1] * (1.0 + float(e["value"])))
+        df[adjusted] = df[adjusted].to_numpy(dtype="float64") * factor[:, None]
+    return df
+
+
 # --------------------------------------------------------------------------------- daily
 def _rescale_old(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
     """Bring old rows onto the adjustment basis of ``new`` using their overlapping dates.
@@ -320,11 +396,14 @@ def list_daily(store=None) -> list[str]:
     return sorted(file_to_ticker(p.stem) for p in d.glob("*.parquet") if not p.name.startswith("."))
 
 
-def read_daily_one(ticker: str, store=None) -> pd.DataFrame:
+def read_daily_one(ticker: str, store=None, corrected: bool = True) -> pd.DataFrame:
+    """All columns of one ticker (empty without a file); ``corrected`` as in ``read_daily``."""
     path = daily_path(ticker, store)
     if not path.exists():
         return pd.DataFrame(columns=DAILY_COLS, dtype="float64")
-    return _read_parquet(path).astype("float64")
+    df = _read_parquet(path).astype("float64")
+    return apply_price_corrections(df, load_price_corrections().get(ticker, ()),
+                                   ticker) if corrected else df
 
 
 def last_daily_date(ticker: str, store=None) -> pd.Timestamp | None:
@@ -336,10 +415,12 @@ def last_daily_date(ticker: str, store=None) -> pd.Timestamp | None:
 
 
 def read_daily(tickers: Iterable[str] | None = None, start: str | None = None,
-               fields: Iterable[str] = ("close",), store=None) -> dict[str, pd.DataFrame]:
+               fields: Iterable[str] = ("close",), store=None,
+               corrected: bool = True) -> dict[str, pd.DataFrame]:
     """Wide frames per field: ``{"close": DataFrame(date x ticker), ...}``.
 
-    Tickers without a file are left out (with a log warning).
+    Tickers without a file are left out (with a log warning). ``corrected`` applies
+    ``config/price_corrections.yaml`` in memory; ``False`` returns the stored numbers.
     """
     fields = list(fields)
     bad = [f for f in fields if f not in DAILY_COLS]
@@ -348,13 +429,21 @@ def read_daily(tickers: Iterable[str] | None = None, start: str | None = None,
     tickers = list(dict.fromkeys(tickers)) if tickers is not None else list_daily(store)
     cols: dict[str, dict[str, pd.Series]] = {f: {} for f in fields}
     missing = []
+    fixes = load_price_corrections() if corrected else {}
     for t in tickers:
         path = daily_path(t, store)
         if not path.exists():
             missing.append(t)
             continue
-        df = pd.read_parquet(path, columns=fields, engine="pyarrow")
+        entries = fixes.get(t, ())
+        # a return correction scales by a ratio of closes, whatever fields were asked for
+        need_close = ("close" not in fields and any(f in ADJUSTED_COLS for f in fields)
+                      and any(e["action"] in _RETURN_ACTIONS for e in entries))
+        df = pd.read_parquet(path, columns=[*fields, "close"] if need_close else fields,
+                             engine="pyarrow")
         df.index = pd.DatetimeIndex(df.index)
+        if entries:
+            df = apply_price_corrections(df.astype("float64"), entries, t)
         if start is not None:
             df = df[df.index >= pd.Timestamp(start)]
         for f in fields:
@@ -368,6 +457,43 @@ def read_daily(tickers: Iterable[str] | None = None, start: str | None = None,
         frame.index = pd.DatetimeIndex(frame.index, name="date")
         out[f] = frame.sort_index()
     return out
+
+
+def split_adjusted_close(close, close_raw):
+    """Close adjusted for splits but NOT for dividends (Series or date x ticker frame).
+
+    ``close`` is adjusted for both, so an old value shrinks with every dividend paid later;
+    ``close_raw`` is the price as traded, on another share basis than the split-adjusted
+    ``volume``. A split shows as a day on which the two returns differ by more than a dividend can
+    explain (ratio above 1.2 or below 0.85). A cash payment or spin-off of that size is treated
+    like a split."""
+    ok = close.notna() & close_raw.notna() & (close > 0) & (close_raw > 0)
+    f = (close_raw.where(ok) / close.where(ok)).ffill()       # splits x dividends after t
+    step = (f.shift(1) / f).fillna(1.0)                       # what happened on day t
+    split = step.where((step > 1.2) | (step < 0.85), 1.0)
+    after = split[::-1].cumprod()[::-1].shift(-1).fillna(1.0)     # product over days > t
+    return close_raw / after
+
+
+def dollar_volume(close, close_raw, volume):
+    """Dollars traded per day as they were at the time: split-adjusted price x split-adjusted
+    volume. Never use ``close * volume``: its old values depend on dividends paid later, which
+    is information from the future in a liquidity filter. Pass the full history: ``volume`` is
+    split-adjusted with all splits to date, so on frames cut at an earlier date a later split is
+    missing from the price but not from the volume."""
+    return split_adjusted_close(close, close_raw) * volume
+
+
+def trading_days(start=None, end=None, store=None) -> pd.DatetimeIndex:
+    """NYSE sessions from ``start`` to ``end`` (inclusive): the dates of the SPY daily file.
+
+    Use it to index US research panels: a union of all daily files also holds NYSE holidays
+    (from futures, foreign indices and ^VIX).
+    """
+    if not daily_path("SPY", store).exists():
+        raise FileNotFoundError("trading_days needs the SPY daily file in the store")
+    days = read_daily(["SPY"], start=start, fields=("close",), store=store)["close"].index
+    return days if end is None else days[days <= pd.Timestamp(end)]
 
 
 # ------------------------------------------------------------------------------ intraday

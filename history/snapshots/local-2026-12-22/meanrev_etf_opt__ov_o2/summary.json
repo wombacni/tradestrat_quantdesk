@@ -1,0 +1,93 @@
+{
+ "id": "meanrev_etf_opt__ov_o2",
+ "name": "Index fund dip buying that holds less when the VIX is unusually high",
+ "family": "vix_overlay",
+ "stage": "retired",
+ "verdict": "lags_benchmark",
+ "verdict_text": "It did worse than the same strategy without this change.",
+ "metric": "sharpe",
+ "benchmark": null,
+ "universe": "The book of 'Index ETF reversal, settings re-chosen every year', held in full or in part",
+ "point": 0.7543546765754794,
+ "lo": 0.2833334289143049,
+ "hi": 1.2883108531912792,
+ "double_cost": 0.5714256741361475,
+ "deflated_sharpe": 0.48022125754870165,
+ "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+ "deflated_sharpe_trial_spread": 0.9792448699843802,
+ "deflated_sharpe_null_variance": 0.48022125754870165,
+ "n_trials": 106,
+ "period": [
+  "2011-01-03",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Corrected path of the base strategy; SPY, VIX and three-month VIX from the local store; T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.7543546765754794,
+ "total_sharpe": 0.8201792562802352,
+ "alpha_ann": 0.018711629805347758,
+ "alpha_t": 0.8738157956642222,
+ "beta": 0.29557399093562975,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "The setting was re-chosen every year from earlier years only; the years since 2022 have been read before.",
+ "execution": "The share held is set from how high the VIX is against its own past up to the previous day and traded at the close.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.19169149253094767,
+  "lo": -0.6532513155817785,
+  "hi": 1.077606672192354,
+  "read_count": 2,
+  "double_cost": -0.021667130737080216,
+  "excess_sharpe": 0.19169149253094767,
+  "total_sharpe": 0.8466408532287214,
+  "alpha_ann": 0.001618940838481336,
+  "alpha_t": 0.06298780392188615
+ },
+ "upper_bound": null,
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "retire",
+  "reason": "Overlays on existing strategies lowered the result in 16 of 18 cases since 2022."
+ },
+ "correction": "The base used a same-close fill that cannot be traded; the rule now runs on the corrected base, unused money earns T-bills, Sharpe is measured above them.",
+ "supersedes": {
+  "run": "local-2026-12-21",
+  "metric": "sharpe",
+  "point": 0.6312228699344912,
+  "lo": 0.11689211108072962,
+  "hi": 1.1548479404660223,
+  "double_cost": 0.5838409438998665,
+  "deflated_sharpe": 0.9512654582084867,
+  "verdict": "lags_benchmark",
+  "sharpe_basis": "total",
+  "holdout": 0.6916341833397791
+ },
+ "caveats": [
+  "Against the unchanged strategy on the same days: Sharpe 0.75 against 0.79 before 2022 and 0.19 against 0.26 since.",
+  "The difference before 2022 is -0.03 (95% range -0.20 to +0.16); since 2022 -0.07 (-0.26 to +0.10).",
+  "Largest fall before 2022: -15% against -17% unchanged; since 2022: -6% against -7%.",
+  "One setting is chosen for all books from five of them together; it is not fitted to this one.",
+  "A deflated Sharpe near 1 says nothing about this rule: it comes from the base strategy, and the settings tried are very alike.",
+  "Everything said about the unchanged strategy applies here too."
+ ],
+ "parent": "meanrev_etf_opt",
+ "against_base": {
+  "id": "meanrev_etf_opt",
+  "base_sharpe": 0.785117943782992,
+  "diff": -0.030763267207512657,
+  "diff_lo": -0.20192988647159754,
+  "diff_hi": 0.15887708548212356,
+  "holdout_base_sharpe": 0.25885399480677557,
+  "holdout_diff": -0.0671625022758279
+ }
+}

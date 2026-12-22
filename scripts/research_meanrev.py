@@ -628,7 +628,9 @@ def b_data(params: dict, start: str = "2000-01-01") -> tuple:
             hi = idx.searchsorted(r.end) if pd.notna(r.end) else len(idx)
             mask[lo:hi, pos[r.ticker]] = True
     raw = panel["close_raw"].reindex(columns=cols).ffill(limit=5)
-    dv = (close[cols] * panel["volume"].reindex(columns=cols)).rolling(60, min_periods=40).median()
+    dv = st.dollar_volume(close[cols], panel["close_raw"].reindex(columns=cols),
+                          panel["volume"].reindex(columns=cols))
+    dv = dv.rolling(60, min_periods=40).median()
     elig = mask & (raw > params["min_price"]).to_numpy() & \
         (dv > params["min_dollar_volume"]).to_numpy()
     cover = []
@@ -797,7 +799,7 @@ def run_stocks(args) -> dict:
         "date_range": [idx[0], idx[-1]], "evaluation_window": CRITERIA_B["window"],
         "warm_up": ["2010-01-01", "2011-12-31"], "pre_2010": "reported, survivorship-biased",
         "universe": "point-in-time S&P 500 members with prices in the store, raw close > $5, "
-                    "60-day median dollar volume (adjusted close x volume) > $20M",
+                    "60-day median dollars traded (at the prices of the day) > $20M",
         "universe_info": info, "costs_bps_per_side": [base, 2 * base],
         "borrow_bps_year_on_shorts": borrow, "params": params, "runs": B_RUNS,
         "criteria": CRITERIA_B, "outcome": validation["outcome"],

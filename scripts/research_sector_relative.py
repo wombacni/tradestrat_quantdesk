@@ -58,7 +58,7 @@ class Ctx:
     def __init__(self):
         t0 = time.time()
         CACHE.mkdir(parents=True, exist_ok=True)
-        f = CACHE / "panel.pkl"
+        f = CACHE / "panel_traded_dollars.pkl"      # older caches hold another volume measure
         if f.exists():
             d = pickle.loads(f.read_bytes())
         else:
@@ -68,8 +68,9 @@ class Ctx:
             close, open_, cols, elig, info = rm.b_data(rrp)
             fac = close[[c for c in [rrp["market"], *rrp["sector_etfs"]] if c in close.columns]]
             prep = rr.prepare(close[cols], fac, rrp, open_.reindex(columns=cols))
-            vol = st.read_daily(cols, fields=("close", "volume"))
-            dv = (vol["close"] * vol["volume"]).reindex(index=close.index, columns=cols)
+            vol = st.read_daily(cols, fields=("close", "close_raw", "volume"))
+            dv = st.dollar_volume(vol["close"], vol["close_raw"], vol["volume"])
+            dv = dv.reindex(index=close.index, columns=cols)
             dv = dv.rolling(60, min_periods=40).median().to_numpy()
             d = {"close": close, "cols": cols, "elig": elig, "info": info, "dv": dv,
                  "gap": prep["gap"], "choice": prep["choice"], "etf_secs": prep["sectors"],

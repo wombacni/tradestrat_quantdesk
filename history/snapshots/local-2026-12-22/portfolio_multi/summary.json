@@ -1,0 +1,83 @@
+{
+ "id": "portfolio_multi",
+ "name": "Strategy book: momentum, reversal, DAX and pairs (inverse volatility)",
+ "family": "portfolio",
+ "stage": "retired",
+ "verdict": "inconclusive",
+ "verdict_text": "The 95% range is above zero, but the deflated Sharpe is below 0.95.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "universe": "Five corrected records combined: Nasdaq-100 and S&P 500 momentum rotation, index ETF reversal, DAX opening range (futures costs), cointegration pairs; monthly inverse-volatility weights",
+ "point": 1.1512109379019377,
+ "lo": 0.6202379000964447,
+ "hi": 1.6830948253552964,
+ "double_cost": 0.9354051358794726,
+ "deflated_sharpe": 0.7310379130427943,
+ "deflated_sharpe_basis": "spread of the trial Sharpes in trials.json",
+ "deflated_sharpe_trial_spread": 0.7310379130427943,
+ "deflated_sharpe_null_variance": 0.7824394130406216,
+ "n_trials": 554,
+ "period": [
+  "2010-09-01",
+  "2021-12-31"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Corrected component records of 22 Dec 2026; SPY and T-bill rate (FRED DTB3) from the local store",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": 1.1512109379019377,
+ "total_sharpe": 1.6858933260968405,
+ "alpha_ann": 0.005132099536337596,
+ "alpha_t": 2.4446903413355416,
+ "beta": 0.03952058105527036,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "Each part re-chose its settings every year from earlier years only. Which parts and which weighting make the book was decided after their results were seen.",
+ "execution": "Weights are set on the last trading day of each month from returns up to the day before and traded at that close; each part trades as in its own record.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.49055187975646986,
+  "lo": -0.27059831897468595,
+  "hi": 1.258831792953662,
+  "read_count": 3,
+  "double_cost": 0.2716323596046869,
+  "excess_sharpe": 0.49055187975646986,
+  "total_sharpe": 4.486555957731172,
+  "alpha_ann": 0.00257667130908355,
+  "alpha_t": 0.6993773527823978
+ },
+ "upper_bound": null,
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "retire",
+  "reason": "Almost all of its weight sits in the pairs, so it hardly moves and earns almost nothing."
+ },
+ "correction": "The old figure (1.08) filled at the closing price that gave the signal and ignored interest on idle cash. Parts now trade a day later and the Sharpe is over T-bills.",
+ "supersedes": {
+  "run": "local-2026-12-14",
+  "metric": "sharpe",
+  "point": 1.0817523787037924,
+  "lo": 0.6350471626227542,
+  "hi": 1.5224622577187925,
+  "double_cost": 0.8528382788011989,
+  "deflated_sharpe": 0.7523658422957118,
+  "verdict": "lags_benchmark",
+  "sharpe_basis": "total",
+  "holdout": 0.8878775730296521
+ },
+ "caveats": [
+  "The parts were picked after their results were seen, so the combination is too optimistic.",
+  "The pairs part gets about 92% of the money and barely moves, so the book is mostly interest on idle cash plus very little.",
+  "The DAX part uses a broker quote at assumed futures costs, and the paper broker used here does not offer the DAX.",
+  "The pairs part assumes shares can always be borrowed for free.",
+  "The count of 554 trials adds up the parts' own counters, some of which are shared; rejected ideas outside these parts are not counted.",
+  "The years from 2022 had already been read before, for the parts and for the book."
+ ]
+}

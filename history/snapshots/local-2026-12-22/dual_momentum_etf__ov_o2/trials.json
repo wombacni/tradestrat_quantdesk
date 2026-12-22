@@ -1,0 +1,53 @@
+{
+ "metric": "sharpe",
+ "basis": "headline metric on the headline window, same lag and conventions as the headline",
+ "window": [
+  "2010-01-04",
+  "2021-12-31"
+ ],
+ "n_trials_counted": 106,
+ "trials": [
+  {
+   "params": {
+    "W": 252,
+    "q": 80
+   },
+   "sharpe": 0.6361194138196692
+  },
+  {
+   "params": {
+    "W": 252,
+    "q": 90
+   },
+   "sharpe": 0.6581003565831977
+  },
+  {
+   "params": {
+    "W": 252,
+    "q": 95
+   },
+   "sharpe": 0.5814651257143737
+  },
+  {
+   "params": {
+    "W": 756,
+    "q": 80
+   },
+   "sharpe": 0.5346650586552036
+  },
+  {
+   "params": {
+    "W": 756,
+    "q": 90
+   },
+   "sharpe": 0.6186037294919999
+  },
+  {
+   "params": {
+    "W": 756,
+    "q": 95
+   },
+   "sharpe": 0.6440290352323221
+  }
+ ]
+}

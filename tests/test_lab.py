@@ -163,7 +163,8 @@ def test_latest_run_date_wins_across_run_folders_and_older_runs_are_listed(tmp_p
     assert row["point"] == 0.4 and row["run"] == "local-2026-12-14" and row["n_runs"] == 3
     assert [r["run_date"] for r in row["runs"]] == ["2026-12-01", "2026-12-13", "2026-12-14"]
     assert [r["is_latest"] for r in row["runs"]] == [False, False, True]
-    assert set(row["runs"][0]) == {"run", "run_date", "point", "lo", "hi", "verdict", "is_latest"}
+    assert {"run", "run_date", "point", "lo", "hi", "verdict", "is_latest", "metric", "lag",
+            "sharpe_basis", "correction"} == set(row["runs"][0])
     assert sheets == {} and row["has_tearsheet"] is False and row["oos_cagr"] is None
 
 

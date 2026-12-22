@@ -1,0 +1,230 @@
+[
+ {
+  "train": [
+   "2007-03-01",
+   "2010-02-19"
+  ],
+  "test": [
+   "2010-03-01",
+   "2011-02-28"
+  ],
+  "params": {
+   "signal": "mom_3_1",
+   "top_n": 5,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "metric": "information_ratio",
+  "train_metric": 0.7873537420544047,
+  "test_metric": 1.1613415388253951
+ },
+ {
+  "train": [
+   "2007-03-01",
+   "2011-02-18"
+  ],
+  "test": [
+   "2011-03-01",
+   "2012-02-29"
+  ],
+  "params": {
+   "signal": "mom_3_1",
+   "top_n": 5,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "metric": "information_ratio",
+  "train_metric": 0.8549817308338553,
+  "test_metric": 0.912192005394712
+ },
+ {
+  "train": [
+   "2007-03-01",
+   "2012-02-22"
+  ],
+  "test": [
+   "2012-03-01",
+   "2013-02-28"
+  ],
+  "params": {
+   "signal": "mom_3_1",
+   "top_n": 5,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "metric": "information_ratio",
+  "train_metric": 0.8658187335173909,
+  "test_metric": -1.7918178731087446
+ },
+ {
+  "train": [
+   "2007-03-01",
+   "2013-02-21"
+  ],
+  "test": [
+   "2013-03-01",
+   "2014-02-28"
+  ],
+  "params": {
+   "signal": "mom_3_1",
+   "top_n": 5,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "metric": "information_ratio",
+  "train_metric": 0.4650877893223888,
+  "test_metric": 1.1612651222253931
+ },
+ {
+  "train": [
+   "2007-03-01",
+   "2014-02-21"
+  ],
+  "test": [
+   "2014-03-03",
+   "2015-02-27"
+  ],
+  "params": {
+   "signal": "mom_3_1",
+   "top_n": 5,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "metric": "information_ratio",
+  "train_metric": 0.5542110403612555,
+  "test_metric": 1.3560246965961005
+ },
+ {
+  "train": [
+   "2007-03-01",
+   "2015-02-20"
+  ],
+  "test": [
+   "2015-03-02",
+   "2016-02-29"
+  ],
+  "params": {
+   "signal": "mom_3_1",
+   "top_n": 5,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "metric": "information_ratio",
+  "train_metric": 0.6117449349005782,
+  "test_metric": 1.0497389277665339
+ },
+ {
+  "train": [
+   "2007-03-01",
+   "2016-02-22"
+  ],
+  "test": [
+   "2016-03-01",
+   "2017-02-28"
+  ],
+  "params": {
+   "signal": "mom_3_1",
+   "top_n": 5,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "metric": "information_ratio",
+  "train_metric": 0.6606649471638105,
+  "test_metric": 0.411945048131392
+ },
+ {
+  "train": [
+   "2007-03-01",
+   "2017-02-21"
+  ],
+  "test": [
+   "2017-03-01",
+   "2018-02-28"
+  ],
+  "params": {
+   "signal": "mom_3_1",
+   "top_n": 5,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "metric": "information_ratio",
+  "train_metric": 0.6541968746020719,
+  "test_metric": -0.29632865885598414
+ },
+ {
+  "train": [
+   "2007-03-01",
+   "2018-02-21"
+  ],
+  "test": [
+   "2018-03-01",
+   "2019-02-28"
+  ],
+  "params": {
+   "signal": "mom_3_1",
+   "top_n": 5,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "metric": "information_ratio",
+  "train_metric": 0.5683619429529037,
+  "test_metric": -0.5242866753563553
+ },
+ {
+  "train": [
+   "2007-03-01",
+   "2019-02-21"
+  ],
+  "test": [
+   "2019-03-01",
+   "2020-02-28"
+  ],
+  "params": {
+   "signal": "mom_3_1",
+   "top_n": 5,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "metric": "information_ratio",
+  "train_metric": 0.48618695708516513,
+  "test_metric": 0.343494892965135
+ },
+ {
+  "train": [
+   "2007-03-01",
+   "2020-02-21"
+  ],
+  "test": [
+   "2020-03-02",
+   "2021-02-26"
+  ],
+  "params": {
+   "signal": "mom_3_1",
+   "top_n": 5,
+   "overlay": "none",
+   "buffer": 1.0
+  },
+  "metric": "information_ratio",
+  "train_metric": 0.48987955379976,
+  "test_metric": 1.306347139984057
+ },
+ {
+  "train": [
+   "2007-03-01",
+   "2021-02-19"
+  ],
+  "test": [
+   "2021-03-01",
+   "2021-12-31"
+  ],
+  "params": {
+   "signal": "mom_6_1",
+   "top_n": 5,
+   "overlay": "none",
+   "buffer": 2.0
+  },
+  "metric": "information_ratio",
+  "train_metric": 0.6301203550647068,
+  "test_metric": -0.12417441572252527
+ }
+]

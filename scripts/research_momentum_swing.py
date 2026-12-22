@@ -56,10 +56,12 @@ class Ctx:
         tk = sorted(set(mem["ticker"]) & set(store.list_daily()))
         bn = BENCH[universe]
         fr: dict[str, dict] = {f: {} for f in ("open", "high", "low", "close", "volume",
-                                               "close_raw")}
+                                               "close_raw", "dollar_volume")}
         for t in dict.fromkeys([*tk, bn, "SPY", "QQQ"]):
             df = store.read_daily_one(t)
             df.index = pd.DatetimeIndex(df.index)
+            # on the full history: a split after ``end`` also rescales the volume before it
+            df["dollar_volume"] = store.dollar_volume(df["close"], df["close_raw"], df["volume"])
             df = df[df.index >= pd.Timestamp(CFG["store_start"])]
             if end:
                 df = df[df.index <= pd.Timestamp(end)]

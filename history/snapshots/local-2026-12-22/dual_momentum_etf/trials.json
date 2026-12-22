@@ -1,0 +1,492 @@
+{
+ "metric": "information_ratio",
+ "basis": "headline metric on the headline window, same lag and conventions as the headline",
+ "window": [
+  "2008-01-03",
+  "2021-12-31"
+ ],
+ "n_trials_counted": 37,
+ "trials": [
+  {
+   "params": {
+    "abs_lookback": 252,
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "risk_set": "gem",
+    "signal": "mom_12",
+    "top_n": 1,
+    "weighting": "equal"
+   },
+   "sharpe": -0.24772678230178138
+  },
+  {
+   "params": {
+    "abs_lookback": 252,
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "risk_set": "gem_em",
+    "signal": "mom_12",
+    "top_n": 1,
+    "weighting": "equal"
+   },
+   "sharpe": -0.23647265676295467
+  },
+  {
+   "params": {
+    "abs_lookback": 252,
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "risk_set": "broad",
+    "signal": "mom_12",
+    "top_n": 1,
+    "weighting": "equal"
+   },
+   "sharpe": -0.24403472900631096
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "mom_6",
+    "top_n": 1,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "sharpe": -0.26330629882177664
+  },
+  {
+   "params": {
+    "abs_lookback": 252,
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "risk_set": "gem",
+    "signal": "mom_3",
+    "top_n": 1,
+    "weighting": "equal"
+   },
+   "sharpe": -0.3026500471010242
+  },
+  {
+   "params": {
+    "abs_lookback": 252,
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "risk_set": "gem",
+    "signal": "mom_12_1",
+    "top_n": 1,
+    "weighting": "equal"
+   },
+   "sharpe": -0.2557050745926113
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "voladj_12",
+    "top_n": 1,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "sharpe": -0.180352085673616
+  },
+  {
+   "params": {
+    "abs_lookback": 252,
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "risk_set": "gem",
+    "signal": "mom_avg",
+    "top_n": 1,
+    "weighting": "equal"
+   },
+   "sharpe": -0.29346044761448525
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "voladj_12",
+    "top_n": 2,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "sharpe": -0.33118426889780384
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "voladj_12",
+    "top_n": 3,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "sharpe": -0.4623440730137911
+  },
+  {
+   "params": {
+    "abs_lookback": 252,
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "risk_set": "gem",
+    "signal": "voladj_12",
+    "top_n": 4,
+    "weighting": "equal"
+   },
+   "sharpe": -0.5094869827775699
+  },
+  {
+   "params": {
+    "abs_lookback": 252,
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "risk_set": "gem",
+    "signal": "voladj_12",
+    "top_n": 1,
+    "weighting": "inv_vol"
+   },
+   "sharpe": -0.180352085673616
+  },
+  {
+   "params": {
+    "abs_lookback": null,
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "risk_set": "gem",
+    "signal": "voladj_12",
+    "top_n": 1,
+    "weighting": "equal"
+   },
+   "sharpe": -0.3726590453817902
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "voladj_12",
+    "top_n": 1,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "sharpe": -0.16771930578175914
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "voladj_12",
+    "top_n": 1,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "sharpe": -0.28009941820506196
+  },
+  {
+   "params": {
+    "abs_lookback": 126,
+    "buffer": 1.0,
+    "overlay": "voltarget",
+    "rebalance": "monthly",
+    "risk_set": "gem",
+    "signal": "voladj_12",
+    "top_n": 1,
+    "weighting": "equal"
+   },
+   "sharpe": -0.19629342111031653
+  },
+  {
+   "params": {
+    "abs_lookback": 126,
+    "buffer": 1.0,
+    "overlay": "trend_200_voltarget",
+    "rebalance": "monthly",
+    "risk_set": "gem",
+    "signal": "voladj_12",
+    "top_n": 1,
+    "weighting": "equal"
+   },
+   "sharpe": -0.29323331985142354
+  },
+  {
+   "params": {
+    "abs_lookback": 126,
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "biweekly",
+    "risk_set": "gem",
+    "signal": "voladj_12",
+    "top_n": 1,
+    "weighting": "equal"
+   },
+   "sharpe": -0.17609429541594823
+  },
+  {
+   "params": {
+    "abs_lookback": 126,
+    "buffer": 2.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "risk_set": "gem",
+    "signal": "voladj_12",
+    "top_n": 1,
+    "weighting": "equal"
+   },
+   "sharpe": -0.3549353430611229
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "mom_6",
+    "top_n": 1,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "sharpe": -0.14326524421039152
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "mom_6",
+    "top_n": 1,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "sharpe": -0.28668629410971813
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "mom_6",
+    "top_n": 1,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "sharpe": -0.3048497740396374
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "mom_6",
+    "top_n": 2,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "sharpe": -0.25914556823775753
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "mom_6",
+    "top_n": 2,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "sharpe": -0.34125983815299377
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "mom_6",
+    "top_n": 2,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "sharpe": -0.33118426889780384
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "mom_6",
+    "top_n": 2,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "sharpe": -0.36888479595300566
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "mom_6",
+    "top_n": 3,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "sharpe": -0.4172948681760901
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "mom_6",
+    "top_n": 3,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "sharpe": -0.4488169631524817
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "mom_6",
+    "top_n": 3,
+    "abs_lookback": 252,
+    "overlay": "none"
+   },
+   "sharpe": -0.4623440730137911
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "mom_6",
+    "top_n": 3,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "sharpe": -0.46433094231418137
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "voladj_12",
+    "top_n": 1,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "sharpe": -0.2677423896718285
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "voladj_12",
+    "top_n": 2,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "sharpe": -0.25914556823775753
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "voladj_12",
+    "top_n": 2,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "sharpe": -0.34125983815299377
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "voladj_12",
+    "top_n": 2,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "sharpe": -0.36888479595300566
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "voladj_12",
+    "top_n": 3,
+    "abs_lookback": 126,
+    "overlay": "none"
+   },
+   "sharpe": -0.4172948681760901
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "voladj_12",
+    "top_n": 3,
+    "abs_lookback": 126,
+    "overlay": "trend_200"
+   },
+   "sharpe": -0.4488169631524817
+  },
+  {
+   "params": {
+    "risk_set": "gem",
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "buffer": 1.0,
+    "signal": "voladj_12",
+    "top_n": 3,
+    "abs_lookback": 252,
+    "overlay": "trend_200"
+   },
+   "sharpe": -0.46433094231418137
+  }
+ ]
+}

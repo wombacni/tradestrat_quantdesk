@@ -5,6 +5,7 @@ import { lineChart, barChart, xyChart, heatTable, bindHeat, cssVar } from "./cha
 import {
   isNum, fNum, fSg, fPct, fSgnPct, dir, MONTHS, dShort, dLong, yr, dur, thousands, VLABEL, METRIC,
   pill, stagePill, famLabel, figStrip, bindFigs, table, bindTable, more, bindMore, pairBars, copyText,
+  auditTag, AUDIT, TWO_JUDGMENTS, DSR_EXPLAIN, dsrHot, isExcess, sharpeName, metricName, NO_CURVE,
 } from "./lab-kit.js";
 import { NOTES } from "./strategy-notes.js";
 
@@ -13,9 +14,11 @@ const periodPick = {}; // remembered per strategy while the page stays open
 const card = (title, body, o = {}) => `<section class="card ${o.cls || ""}">${head(title, { meta: o.meta, info: o.info, right: o.right })}${body}</section>`;
 const col = (n) => cssVar(`--s${n}`);
 const trunc = (s, n) => (String(s).length > n ? `${String(s).slice(0, n - 1)}…` : String(s));
-const pv = (v) => (typeof v === "number" ? String(+v.toFixed(4)) : String(v).replace(/_/g, " "));
+const pv = (v) => (v == null ? "none" : typeof v === "number" ? String(+v.toFixed(4)) : String(v).replace(/_/g, " ")); // null: the setting is off
 const samep = (a, b) => !!a && !!b && Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => a[k] === b[k]);
 const none = (msg) => `<div class="empty">${msg}</div>`;
+const cap = (x) => (x ? x.charAt(0).toUpperCase() + x.slice(1) : "");
+const lagText = (lag) => (!isNum(lag) ? "" : lag === 0 ? "Lag 0: signal and fill on the same day." : `Lag ${lag}: the fill comes after the data the decision uses.`);
 
 export async function tearsheet(view, id, tab, ctx) {
   const idx = await getJSON("data/lab.json").catch(() => ({ strategies: [] }));
@@ -25,7 +28,7 @@ export async function tearsheet(view, id, tab, ctx) {
   if (!t) { head404(view, row, err, ctx); return; }
 
   const info = t.info || {}, bm = t.benchmark || {}, bmName = bm.label || bm.id || "benchmark";
-  const avail = PERIODS.filter(([k]) => t.periods?.[k]?.available);
+  const avail = PERIODS.filter(([k]) => t.periods?.[k]?.available).map(([k, l]) => [k, t.periods[k].label || l]); // "In sample" comes from the record
   const headline = t.headline_block && t.periods?.[t.headline_block]?.available ? t.headline_block : avail[0]?.[0] || "full";
   let pk = periodPick[id] && t.periods?.[periodPick[id]]?.available ? periodPick[id] : headline;
   const hasTrades = !!(t.trades && t.trades.n_trades);
@@ -35,36 +38,44 @@ export async function tearsheet(view, id, tab, ctx) {
   let cur = TABS.some(([k]) => k === tabKey) ? tabKey : "overview";
   const hp = t.windows?.headline_period || info.period;
   const P = () => t.periods[pk] || {};
+  const paper = id === "meanrev_etf_opt" && (idx.strategies || []).some((s) => s.id === "meanrev_etf_opt_1540");
 
   view.innerHTML = `
     <div class="say ts-head">
       <div class="crumb"><a href="#/strategies">Strategies</a> / ${esc(famLabel(info.family))}</div>
       <h1 class="wide">${esc(info.name || id)}</h1>
-      <div class="ts-pills">${pill(info.verdict)}${stagePill(info.stage)}</div>
+      <div class="ts-pills">${pill(info.verdict, "Test result: ")}${auditTag(info.audit)}${info.stage && info.stage !== "retired" ? stagePill(info.stage) : ""}</div>
       ${info.verdict_text ? `<p class="lede">${esc(info.verdict_text)}</p>` : ""}
+      ${info.audit?.verdict ? `<p class="ts-audit"><b>Audit: ${esc(info.audit.verdict)}</b> <span class="mu">(${esc(AUDIT[info.audit.verdict] || "")})</span>. ${esc(info.audit.reason || "")}</p><p class="foot-note">${TWO_JUDGMENTS}</p>` : ""}
+      ${paper ? `<p class="foot-note">The paper account does not trade this rule but its 15:40 form: <a class="linkb" href="#/s/meanrev_etf_opt_1540">see that record</a>.</p>` : ""}
       <dl class="ts-facts">
         <div><dt>Universe</dt><dd>${esc(info.universe || (Array.isArray(t.meta?.universe) ? t.meta.universe.join(", ") : t.meta?.universe) || "not stated")}</dd></div>
         <div><dt>Benchmark</dt><dd>${esc(bmName)}${bm.is_default ? ` <span class="mu">(assumed)</span>` : ""}${bm.available === false ? ` <span class="mu">(no prices)</span>` : ""}</dd></div>
-        <div><dt>Out of sample</dt><dd class="n">${hp ? `${dLong(hp[0])} to ${dLong(hp[1])}` : "–"}</dd></div>
+        <div><dt>${info.in_sample ? `<span class="hot">In sample</span>` : "Out of sample"}</dt><dd class="n">${hp ? `${dLong(hp[0])} to ${dLong(hp[1])}` : "–"}</dd></div>
         <div><dt>Run</dt><dd class="n">${dLong(info.run_date || (t.meta?.run_date) || t.runs?.at(-1)?.run_date)}</dd></div>
       </dl>
     </div>
+    ${info.tradable === false ? `<div class="banner"><b>Not tradable as tested.</b> ${esc(info.not_tradable_reason || "")} No headline figure is shown.</div>` : ""}
     ${bm.synthetic ? `<div class="banner"><b>Synthetic benchmark.</b> ${esc(bmName)} prices are synthetic in this build, so excess returns, information ratio and every comparison with the benchmark are not real.</div>` : ""}
     ${bm.available === false ? `<div class="banner"><b>No benchmark.</b> ${esc(bm.reason || "Benchmark prices are not in this build.")} Figures relative to it are left out.</div>` : ""}
     <section class="pane ts-strip" aria-label="Key figures">
       <div class="ph"><h2>Key figures</h2>${avail.length > 1 ? `<div class="r periodsel"><span class="mu">Period</span><div class="tabs sm" id="ts-period" role="group" aria-label="Period">${avail.map(([k, l]) => `<button data-k="${k}" class="${k === pk ? "on" : ""}" aria-pressed="${k === pk}">${l}</button>`).join("")}</div></div>` : `<span class="r">${esc(avail[0]?.[1] || "")}</span>`}</div>
       <div id="ts-figs"></div>
+      <p class="foot-note ts-upper">${upperLine(info)}</p>
+      <p class="foot-note ts-corr">${correctionLine(info)}</p>
+      <div class="ts-base">${baseBlock(info)}</div>
       <p class="foot-note ts-pnote" id="ts-pnote"></p>
     </section>
     <div class="tabs page ts-tabs" id="ts-tabs" role="tablist">${TABS.map(([k, l]) => `<button role="tab" data-k="${k}" class="${k === cur ? "on" : ""}" aria-selected="${k === cur}">${l}</button>`).join("")}</div>
     <div id="ts-body" class="ts-body" role="tabpanel"></div>`;
 
   const drawFigs = () => {
-    const items = keyFigures(t, P(), bmName);
-    $("#ts-figs").innerHTML = figStrip("kf-main", items, "k6");
+    const items = keyFigures(t, P(), pk, bmName);
+    $("#ts-figs").innerHTML = figStrip("kf-main", items, "k4");
     bindFigs(view, "kf-main", items);
     const p = P();
-    $("#ts-pnote").textContent = `${p.label || ""}: ${dLong(p.start)} to ${dLong(p.end)}, ${thousands(p.n_days)} trading days.${p.note ? ` ${p.note}` : ""}`.replace(/^: /, "");
+    const note = p.note && p.note !== info.out_of_sample ? ` ${cap(String(p.note).replace(/\.$/, ""))}.` : ""; // that sentence has its own card
+    $("#ts-pnote").textContent = `${p.label || ""}: ${dLong(p.start)} to ${dLong(p.end)}, ${thousands(p.n_days)} trading days.${note}`.replace(/^: /, "");
   };
   drawFigs();
   $("#ts-period")?.addEventListener("click", (e) => {
@@ -98,29 +109,85 @@ export async function tearsheet(view, id, tab, ctx) {
 /** A strategy whose tearsheet is missing: the index row still says where it stands. */
 function head404(view, row, err, ctx) {
   view.innerHTML = `<div class="say"><div class="crumb"><a href="#/strategies">Strategies</a></div><h1 class="wide">${esc(row?.name || "Strategy")}</h1>
-    ${row ? `<div class="ts-pills">${pill(row.verdict)}</div><p class="lede">${esc(row.verdict_text || "")}</p>` : ""}</div>
+    ${row ? `<div class="ts-pills">${pill(row.verdict, "Test result: ")}${auditTag(row.audit)}</div><p class="lede">${esc(row.verdict_text || "")}</p>` : ""}</div>
     <div class="note">The full tearsheet is not available: ${esc(err)} The leaderboard figures are shown on the Strategies page.</div>`;
 }
 
 // ------------------------------------------------------------------ key figures
-function keyFigures(t, p, bm) {
-  const s = p.strategy || {}, b = p.benchmark || null, r = p.relative || null;
+/** Return beyond the market for a period, measured above the T-bill wherever the record allows it: without that,
+ * interest on idle cash would look like skill. Headline and holdout come from the summary (Newey-West t). */
+function alphaOf(info, p, pk, headline) {
+  const rel = p.relative || {};
+  if (!isExcess(info)) return { ann: rel.alpha_ann, t: rel.alpha_t, why: "" };
+  const src = pk === headline ? info : pk === "holdout" ? info.holdout : null;
+  if (src) return { ann: src.alpha_ann, t: src.alpha_t, why: "" };
+  return rel.alpha_basis === "excess" ? { ann: rel.alpha_ann, t: rel.alpha_t, why: "" } : { ann: null, t: null, why: "only for the headline and holdout periods" };
+}
+
+function keyFigures(t, p, pk, bm) {
+  const info = t.info || {}, s = p.strategy || {}, b = p.benchmark || null, r = p.relative || null;
   const nb = "no benchmark prices in this build";
-  const dsr = t.info?.deflated_sharpe;
-  return [
-    { k: "Sharpe ratio", v: fNum(s.sharpe), s: isNum(s.sharpe_lo95) ? `95% range ${fNum(s.sharpe_lo95)} to ${fNum(s.sharpe_hi95)}` : "range not computed",
-      info: "Return per unit of risk, after costs, with no risk-free rate subtracted. About 0.5 is decent, 1 is strong, 0 is no gain. The 95% range is a bootstrap interval: how far luck alone could move the figure. If it crosses zero, luck explains the result as well as skill." },
+  const main = pk === t.headline_block, ir = info.metric === "information_ratio";
+  const excess = isNum(s.sharpe_excess);
+  const dsr = info.deflated_sharpe;
+  const a = alphaOf(info, p, pk, t.headline_block);
+  const dbl = main ? info.double_cost : pk === "holdout" ? info.holdout?.double_cost : null;
+  const range = (lo, hi, f) => (isNum(lo) ? `95% range ${f(lo)} to ${f(hi)}` : "range not computed");
+  const items = [
+    { k: sharpeName(excess), v: fNum(excess ? s.sharpe_excess : s.sharpe), s: excess ? `${range(s.sharpe_excess_lo95, s.sharpe_excess_hi95, fNum)}<br>total return ${fNum(s.sharpe)}` : range(s.sharpe_lo95, s.sharpe_hi95, fNum),
+      info: `Return per unit of risk, after costs${excess ? ", beyond what cash in T-bills would have earned. The total-return figure also counts that interest" : ". This record has no figure above the T-bill, so interest is not taken off"}. About 0.5 is decent, 1 is strong, 0 is no gain. The 95% range is a bootstrap interval: how far luck alone could move the figure. If it crosses zero, luck explains the result as well as skill.` },
     { k: "CAGR", v: fPct(s.cagr), klass: dir(s.cagr), s: b ? `${esc(bm)} ${fPct(b.cagr)}` : nb,
       info: "Compound annual growth rate: the steady yearly return that would give the same end result." },
     { k: "Excess return", v: r ? fSgnPct(r.excess_cagr) : "–", klass: r ? dir(r.excess_cagr) : "", s: r ? `a year versus ${esc(bm)}` : nb,
       info: `CAGR minus ${esc(bm)}'s over the same days. Positive: it beat simply holding ${esc(bm)}. Negative: holding it would have done better, however good the strategy looks on its own.` },
     { k: "Max drawdown", v: fPct(s.max_drawdown), s: b ? `${esc(bm)} ${fPct(b.max_drawdown)}` : nb,
       info: "The worst fall from a peak to a later trough. At −20% you would, at the worst moment, have been down a fifth from your best." },
-    { k: "Information ratio", v: r ? fSg(r.information_ratio) : "–", s: r && isNum(r.information_ratio_lo95) ? `range ${fSg(r.information_ratio_lo95)} to ${fSg(r.information_ratio_hi95)}` : r ? "range not computed" : nb,
+    { k: "Information ratio", v: r ? fSg(r.information_ratio) : "–", s: (r && isNum(r.information_ratio_lo95) ? `95% range ${fSg(r.information_ratio_lo95)} to ${fSg(r.information_ratio_hi95)}` : r ? "range not computed" : nb) + (ir && main ? "<br>the headline figure" : ""),
       info: `Return beyond ${esc(bm)} per unit of the risk taken to get it (the Sharpe ratio of the daily difference). Zero means no better than the benchmark; above about 0.5 is good.` },
-    { k: "Deflated Sharpe", v: dsr == null ? "–" : dsr < 0.005 ? "&lt;0.01" : fNum(dsr), klass: isNum(dsr) && dsr >= 0.95 ? "hot" : "", s: isNum(t.info?.n_trials) ? `${thousands(t.info.n_trials)} variants tried` : "variants tried: not recorded",
-      info: "The chance the best result is real after counting every variant that was tried to find it: try enough settings and one looks good by luck. 0.95 or more is convincing. It does not change with the period chosen above." },
+    { k: "Alpha beyond the market", v: isNum(a.ann) ? fSgnPct(a.ann) : "–", klass: isNum(a.t) && Math.abs(a.t) >= 2 ? dir(a.ann) : "", s: isNum(a.t) ? `t = ${fNum(a.t, 1)}, against ${esc(bm)}` : a.why || nb,
+      info: `The yearly return not explained by ${esc(bm)}'s moves. A t-statistic of 2 or more means it is unlikely to be chance; below that, treat it as zero.` },
+    { k: "At double cost", v: fSg(dbl), s: isNum(dbl) ? esc(metricName(info)) : "only for the headline and holdout periods",
+      info: "The same figure if trading costs were twice as high." },
+    { k: "Deflated Sharpe", v: dsr == null ? "–" : dsr < 0.005 ? "&lt;0.01" : fNum(dsr), klass: dsrHot(info) ? "hot" : "", s: isNum(info.n_trials) ? `${thousands(info.n_trials)} variants tried` : "variants tried: not recorded",
+      info: `${DSR_EXPLAIN} It does not change with the period chosen above.` },
   ];
+  return info.tradable === false ? items.map((it) => ({ ...it, v: "–", klass: "", s: "not tradable" })) : items;
+}
+
+/** The same-close figure is only ever this secondary line. */
+function upperLine(info) {
+  const u = info.upper_bound;
+  if (!u || !isNum(u.point)) return "";
+  const what = u.metric === "information_ratio" ? "Information ratio" : sharpeName(u.basis === "excess");
+  return `If it could trade at the price that gives the signal (impossible): ${fNum(u.point)}${isNum(u.holdout) ? `, holdout ${fNum(u.holdout)}` : ""}. ${what}.`;
+}
+
+/** What changed when the record was recomputed: old figure, new figure, reason. */
+function correctionLine(info) {
+  if (!info.correction) return "";
+  const s = info.supersedes, when = dLong(info.run_date);
+  if (!s || !isNum(s.point)) return `<b>New record, ${when}.</b> ${esc(info.correction)}`;
+  const m0 = s.metric || info.metric;
+  const name = (m, excess) => (m === "information_ratio" ? "information ratio" : sharpeName(excess));
+  const fig = (v, m) => (m === "information_ratio" ? fSg(v) : fNum(v));
+  const was = name(m0, s.sharpe_basis === "excess"), now = name(info.metric, isExcess(info));
+  const test = s.verdict && s.verdict !== info.verdict ? ` Test result then: ${VLABEL[s.verdict] || s.verdict}.` : "";
+  return `<b>Corrected on ${when}.</b> ${fig(s.point, m0)}${was === now ? "" : ` (${was})`} became ${fig(info.point, info.metric)} (${now}).${esc(test)} ${esc(info.correction)}`;
+}
+
+/** Tests of a change to another strategy: the figures of the unchanged one beside them. */
+function baseBlock(info) {
+  const b = info.against_base;
+  if (!b) return "";
+  const held = isNum(b.holdout_diff); // the periods are the columns: three narrow ones fit a phone
+  const row = (label, main, hold) => ({ cells: [label, main, ...(held ? [hold] : [])] });
+  const rows = [
+    row("This test", fNum(info.point), fNum(info.holdout?.point)),
+    row("Unchanged", fNum(b.base_sharpe), fNum(b.holdout_base_sharpe)),
+    row("Difference", fSg(b.diff), fSg(b.holdout_diff)),
+  ];
+  const range = isNum(b.diff_lo) ? ` Luck alone could put the headline difference anywhere from ${fSg(b.diff_lo)} to ${fSg(b.diff_hi)} (95% range).` : "";
+  return `<h3>Against the unchanged strategy</h3>${table({ head: ["", "Headline period", ...(held ? ["Holdout"] : [])], rows })}<p class="foot-note">${esc(cap(metricName(info)))}.${range} <a class="linkb" href="#/s/${esc(b.id)}">Unchanged strategy</a></p>`;
 }
 
 // ------------------------------------------------------------------ overview
@@ -128,8 +195,9 @@ const STAT_ROWS = [
   ["Total return", "total_return", fPct, "Growth over the whole period, compounded."],
   ["CAGR", "cagr", fPct, "Compound annual growth rate."],
   ["Volatility", "vol_ann", fPct, "Annualised standard deviation of daily returns: how bumpy the ride is."],
-  ["Sharpe ratio", "sharpe", fNum, "Return per unit of risk, no risk-free rate subtracted."],
-  ["Sortino ratio", "sortino", fNum, "Like Sharpe, but only downside swings count as risk."],
+  ["Sharpe above T-bill", "sharpe_excess", fNum, "Return beyond cash in T-bills, per unit of risk."],
+  ["Sharpe, total return", "sharpe", fNum, "Return per unit of risk with no T-bill rate taken off. A book that is mostly in cash can score high here from interest alone."],
+  ["Sortino, total return", "sortino", fNum, "Like the total-return Sharpe, but only downside swings count as risk."],
   ["Max drawdown", "max_drawdown", fPct, "Worst fall from a peak to a later trough."],
   ["Calmar ratio", "calmar", fNum, "CAGR divided by the size of the worst drawdown."],
   ["Best month", "best_month", fPct, null],
@@ -143,22 +211,27 @@ const STAT_ROWS = [
 
 function spansOf(t) {
   const w = t.windows || {}, out = [];
-  if (w.oos) out.push({ from: w.oos[0], to: w.oos[1], label: "Out of sample", color: cssVar("--mute"), opacity: 0.055 });
+  if (w.oos) out.push({ from: w.oos[0], to: w.oos[1], label: t.info?.in_sample ? "In sample" : "Out of sample", color: cssVar("--mute"), opacity: 0.055 });
   if (w.holdout) out.push({ from: w.holdout[0], to: w.holdout[1], label: "Holdout", color: cssVar("--note"), opacity: 0.1 });
   return out;
 }
 
-function overview(root, t, { P, bmName }) {
+function overview(root, t, { P, bmName, info }) {
   const c = t.curves || {}, g = c.growth || {};
-  const hasEw = !!g.bench_ew, hasBm = !!g.benchmark;
+  const hasEw = !!g.bench_ew, hasBm = !!g.benchmark, held = !!t.daily_withheld;
+  const facts = [
+    info.out_of_sample ? card("What was unseen", `<p class="lede-s">${esc(info.out_of_sample)}</p>`) : "",
+    info.execution ? card("When it trades", `<p class="lede-s">${esc(`${info.execution} ${lagText(info.lag)}`.trim())}</p>`) : "",
+  ].filter(Boolean);
   root.innerHTML = `
-    ${card("Growth of $1", `<div id="ov-growth"></div><p class="foot-note" id="ov-gnote"></p>`, { meta: "log scale", info: `What $1 invested at the start of the file would have become, after costs. The scale is logarithmic, so equal vertical steps are equal percentage gains. Shaded: the out-of-sample years (never used to choose the settings) and the untouched holdout. Dashed: the same strategy at double trading cost${hasEw ? "; teal: holding every stock of the same universe in equal weight, which shows how much comes from the universe alone" : ""}.` })}
+    ${facts.length ? `<div class="split">${facts.join("")}</div>` : ""}
+    <div class="${facts.length ? "mt" : ""}">${card("Growth of $1", `<div id="ov-growth"></div><p class="foot-note" id="ov-gnote"></p>`, { meta: "log scale", info: `What $1 invested at the start of the file would have become, after costs. The scale is logarithmic, so equal vertical steps are equal percentage gains. Shaded: the years behind the headline figure and the holdout. Dashed: the same strategy at double trading cost${hasEw ? "; teal: holding every stock of the same universe in equal weight, which shows how much comes from the universe alone" : ""}.` })}</div>
     <div class="split mt">
       ${card("Drawdown", `<div id="ov-dd"></div>`, { meta: "underwater", info: "How far below its previous high the strategy (and the benchmark) stood on each day. The deeper and longer the dip, the harder it was to hold on." })}
       ${card("Calendar years", `<div id="ov-years"></div><p class="foot-note" id="ov-ynote"></p>`, { meta: "strategy vs benchmark", info: "Return in each calendar year, strategy against benchmark. Lighter bars are partial years (a file that starts or ends mid-year)." })}
     </div>
     ${card("Side by side", `<div id="ov-stats"></div>`, { meta: P.label || "", info: "The same statistics for the strategy, its benchmark and (where the record has it) an equal-weight holding of the same universe, over the period chosen above. Tap a row with an (i) for what it means." })}`;
-  if (!c.dates?.length || !g.strategy) { $("#ov-growth").innerHTML = none("No growth curve in this record."); }
+  if (!c.dates?.length || !g.strategy) { $("#ov-growth").innerHTML = none(held ? NO_CURVE : "No growth curve in this record."); }
   else {
     const spans = spansOf(t);
     lineChart($("#ov-growth"), {
@@ -172,11 +245,11 @@ function overview(root, t, { P, bmName }) {
     });
     const w = t.windows || {};
     $("#ov-gnote").textContent = w.oos
-      ? `Shaded: out of sample ${yr(w.oos[0])} to ${yr(w.oos[1])}${w.holdout ? `, untouched holdout ${yr(w.holdout[0])} to ${yr(w.holdout[1])}` : ""}.${hasBm ? "" : " No benchmark line: its prices are not in this build."}`
+      ? `Shaded: ${info.in_sample ? "in sample" : "out of sample"} ${yr(w.oos[0])} to ${yr(w.oos[1])}${w.holdout ? `, holdout ${yr(w.holdout[0])} to ${yr(w.holdout[1])}` : ""}.${hasBm ? "" : " No benchmark line: its prices are not in this build."}`
       : "No days are flagged as out of sample in this record, so every figure covers the whole file.";
   }
   const dd = t.curves?.drawdown;
-  if (!c.dates?.length || !dd?.strategy) $("#ov-dd").innerHTML = none("No drawdown curve in this record.");
+  if (!c.dates?.length || !dd?.strategy) $("#ov-dd").innerHTML = none(held ? "No drawdown curve: no daily file is published for this record." : "No drawdown curve in this record.");
   else lineChart($("#ov-dd"), { dates: c.dates, height: 240, yFormat: (v) => fPct(v, 0), series: [
     { name: "Strategy", values: dd.strategy, color: col(1), area: true, width: 1.5 },
     ...(dd.benchmark ? [{ name: bmName, values: dd.benchmark, color: col(8), width: 1.25 }] : []),
@@ -205,17 +278,18 @@ function overview(root, t, { P, bmName }) {
 }
 
 // ------------------------------------------------------------------ returns
-function returns(root, t, { P, bmName }) {
+function returns(root, t, { bmName }) {
   const grid = t.tables?.monthly_grid, cy = t.tables?.calendar_years || [], c = t.curves || {};
+  const held = !!t.daily_withheld;
   const hist = t.tables?.monthly_histogram;
-  const roll = [["ret", "Return", c.rolling_return_12m, (v) => fPct(v, 0)], ["sh", "Sharpe", c.rolling_sharpe_12m, (v) => fNum(v, 1)], ["ex", "Excess", c.rolling_excess_return_12m ? { strategy: c.rolling_excess_return_12m } : null, (v) => fSgnPct(v, 0)]].filter((r) => r[2] && r[2].strategy);
+  const roll = [["ret", "Return", c.rolling_return_12m, (v) => fPct(v, 0)], ["sh", "Sharpe, total return", c.rolling_sharpe_12m, (v) => fNum(v, 1)], ["ex", "Excess", c.rolling_excess_return_12m ? { strategy: c.rolling_excess_return_12m } : null, (v) => fSgnPct(v, 0)]].filter((r) => r[2] && r[2].strategy);
   root.innerHTML = `
-    ${card("Monthly returns", grid?.years?.length ? `<div class="scroll-x hmw" id="rt-heat"></div><div class="readout" id="rt-read" aria-live="polite">Tap a month for its return.</div>` : none("No monthly table in this record."), { meta: "% per month", info: "Each cell is one calendar month, compounded from the daily returns; the last column is the whole year. Green is a gain, red a loss, the deeper the colour the bigger the move. Tap a cell for its value." })}
+    ${card("Monthly returns", grid?.years?.length ? `<div class="scroll-x hmw" id="rt-heat"></div><div class="readout" id="rt-read" aria-live="polite">Tap a month for its return.</div>` : none(held ? NO_CURVE : "No monthly table in this record."), { meta: "% per month", info: "Each cell is one calendar month, compounded from the daily returns; the last column is the whole year. Green is a gain, red a loss, the deeper the colour the bigger the move. Tap a cell for its value." })}
     <div class="split mt">
       ${card("Calendar years", cy.length ? `<div id="rt-years"></div>` : none("No calendar-year table in this record."), { meta: `${cy.length} years` })}
-      ${card("Rolling 12 months", roll.length ? `<div class="tabs sm" id="rt-roll-sel">${roll.map(([k, l], i) => `<button data-k="${k}" class="${i ? "" : "on"}">${l}</button>`).join("")}</div><div id="rt-roll"></div>` : none("The record is too short for a 12-month window."), { meta: "trailing 252 days", info: "Return, Sharpe ratio or excess return over the benchmark measured over the trailing twelve months, so you can see whether the edge is steady or came in one stretch. The first year of the file has no value." })}
+      ${card("Rolling 12 months", roll.length ? `<div class="tabs sm" id="rt-roll-sel">${roll.map(([k, l], i) => `<button data-k="${k}" class="${i ? "" : "on"}">${l}</button>`).join("")}</div><div id="rt-roll"></div>` : none(held ? "No rolling figures: no daily file is published for this record." : "The record is too short for a 12-month window."), { meta: "trailing 252 days", info: "Return, total-return Sharpe or excess return over the benchmark measured over the trailing twelve months, so you can see whether the edge is steady or came in one stretch. The first year of the file has no value." })}
     </div>
-    ${card("Distribution of monthly returns", hist?.bins?.length ? `<div id="rt-hist"></div>` : none("No histogram in this record."), { meta: "number of months", info: "How many months fell in each return band. A strategy whose bars sit to the right of the benchmark's, or with a thinner left tail, has smaller bad months." , cls: "mt" })}`;
+    ${card("Distribution of monthly returns", hist?.bins?.length ? `<div id="rt-hist"></div>` : none(held ? "No histogram: no daily file is published for this record." : "No histogram in this record."), { meta: "number of months", info: "How many months fell in each return band. A strategy whose bars sit to the right of the benchmark's, or with a thinner left tail, has smaller bad months." , cls: "mt" })}`;
   if (grid?.years?.length) {
     const yrs = grid.years.map((y, i) => i).reverse();
     const all = grid.returns.flat().filter(isNum).map(Math.abs).sort((a, b) => a - b);
@@ -265,10 +339,10 @@ function returns(root, t, { P, bmName }) {
 }
 
 // ------------------------------------------------------------------ risk
-function risk(root, t, { P, bmName }) {
+function risk(root, t, { P, pk, bmName, info }) {
   const dds = t.tables?.drawdowns || [], rg = t.regimes;
   const s = P.strategy || {}, b = P.benchmark || null, r = P.relative || null;
-  const nb = "no benchmark prices";
+  const nb = "no benchmark prices", al = alphaOf(info, P, pk, t.headline_block);
   const figs = [
     { k: "VaR 95% (daily)", v: fPct(s.var95_daily, 2), s: b ? `${esc(bmName)} ${fPct(b.var95_daily, 2)}` : "", info: "Value at risk: on 19 days out of 20 the loss was smaller than this; on the worst 1 day in 20 it was at least this big." },
     { k: "CVaR 95% (daily)", v: fPct(s.cvar95_daily, 2), s: b ? `${esc(bmName)} ${fPct(b.cvar95_daily, 2)}` : "", info: "Expected shortfall: the average loss on those worst 1-in-20 days. It looks at how bad the bad days are, not just where they start." },
@@ -276,7 +350,7 @@ function risk(root, t, { P, bmName }) {
     { k: "Down capture", v: r ? fNum(r.down_capture, 2) : "–", s: r ? "of the benchmark's down days" : nb, info: "How much of the benchmark's loss the strategy took on days the benchmark fell. Below 1 it cushioned the fall; below 0 it made money while the benchmark lost." },
     { k: "Beta", v: r ? fNum(r.beta, 2) : "–", s: r ? `correlation ${fNum(r.correlation, 2)}` : nb, info: "How much the strategy moves when the benchmark moves 1%. 1 moves in step, 0 is independent of it." },
     { k: "Tracking error", v: r ? fPct(r.tracking_error_ann) : "–", s: r ? "yearly, versus the benchmark" : nb, info: "How much the strategy's returns differ from the benchmark's, as a yearly standard deviation. Low means it behaves like the benchmark." },
-    { k: "Alpha", v: r ? fSgnPct(r.alpha_ann) : "–", klass: r ? dir(r.alpha_ann) : "", s: r ? `t-stat ${fNum(r.alpha_t, 1)}` : nb, info: "The yearly return not explained by the benchmark's moves. A t-statistic above about 2 means it is unlikely to be chance." },
+    { k: "Alpha beyond the market", v: isNum(al.ann) ? fSgnPct(al.ann) : "–", klass: isNum(al.t) && Math.abs(al.t) >= 2 ? dir(al.ann) : "", s: isNum(al.t) ? `t-stat ${fNum(al.t, 1)}` : al.why || nb, info: "The yearly return not explained by the benchmark's moves. A t-statistic of 2 or more means it is unlikely to be chance." },
     { k: "Months beating it", v: r ? fPct(r.months_beating_share, 0) : "–", s: r ? `${r.n_months} months` : nb, info: "Share of calendar months in which the strategy beat the benchmark." },
   ];
   root.innerHTML = `
@@ -284,7 +358,7 @@ function risk(root, t, { P, bmName }) {
       head: ["Depth", "Peak", "Trough", "Recovered", "Length", "To trough", "To recover"],
       rows: dds.map((d) => ({ cells: [`<span class="down">${fPct(d.depth)}</span>`, dLong(d.start), dLong(d.trough), d.recovered ? dLong(d.recovery) : `<span class="hot">not yet</span>`, dur(d.length_days), dur(d.days_to_trough), d.recovered ? dur(d.days_to_recover) : "–"] })),
     }) : none("No drawdown table in this record."), { meta: `${dds.length} deepest`, info: "The five worst episodes from a peak to the trough and back to the old high, over the whole file. Length runs from the peak to the recovery, or to the last date when it has not recovered." })}
-    <div class="mt">${card("Regimes", rg ? `<div class="tabs sm" id="rk-sel"><button data-k="direction" class="on">Market up or down</button><button data-k="volatility">Calm or stormy</button><button data-k="stress">Stress periods</button></div><div id="rk-body"></div>` : none(`Regimes need benchmark prices and at least 60 days in the headline period. ${t.benchmark?.available === false ? esc(t.benchmark.reason || "") : ""}`), { meta: "headline period", info: "How the strategy behaved when the market was in a particular state, on the headline (out-of-sample) period whatever period is selected above. A strategy that only works when the market rises is a market bet, not an edge." })}</div>
+    <div class="mt">${card("Regimes", rg ? `<div class="tabs sm" id="rk-sel"><button data-k="direction" class="on">Market up or down</button><button data-k="volatility">Calm or stormy</button><button data-k="stress">Stress periods</button></div><div id="rk-body"></div>` : none(`Regimes need benchmark prices and at least 60 days in the headline period. ${t.benchmark?.available === false ? esc(t.benchmark.reason || "") : ""}`), { meta: "headline period", info: "How the strategy behaved when the market was in a particular state, on the headline period whatever period is selected above. A strategy that only works when the market rises is a market bet, not an edge." })}</div>
     <div class="mt">${card("Tail risk and market sensitivity", `<div id="rk-figs"></div>`, { meta: P.label || "", info: "Figures for the period chosen at the top. Tap an (i) for what each one means." })}</div>`;
   const items = figs;
   $("#rk-figs").innerHTML = figStrip("kf-risk", items, "k4");
@@ -293,6 +367,7 @@ function risk(root, t, { P, bmName }) {
   const view = (k) => {
     const box = $("#rk-body");
     if (k === "stress") {
+      if (t.daily_withheld) { box.innerHTML = none("No stress windows: no daily file is published for this record."); return; }
       const st = rg.stress || [];
       const cov = st.filter((x) => x.covered);
       const max = Math.max(0.05, ...cov.flatMap((x) => [Math.abs(x.strategy_return ?? 0), Math.abs(x.benchmark_return ?? 0)]));
@@ -325,16 +400,17 @@ function risk(root, t, { P, bmName }) {
 // ------------------------------------------------------------------ robustness
 function robustness(root, t, { bmName }) {
   const f = t.folds, sn = t.sensitivity, co = t.costs;
+  const cost = isExcess(t.info) ? "Sharpe above T-bill" : "Sharpe, total return";
   root.innerHTML = `
-    ${f?.folds?.length ? card("Walk-forward folds", `<div id="rb-fold-sum" class="foot-note top"></div><div id="rb-folds"></div>`, { meta: `${f.n_folds} folds`, info: "Walk-forward testing: for each test year the settings are chosen using only the years before it, then used on the test year, which they have never seen. Each row is one fold: the chosen settings (highlighted where they changed from the year before) and the metric on the training years against the unseen test year. A big gap between the two bars is the signature of overfitting." }) : ""}
-    ${sn ? `<div class="mt">${card("Parameter sensitivity", `<div id="rb-sens"></div>`, { meta: sn.metric ? `in-sample ${esc(METRIC[sn.metric] ? sn.metric : sn.metric)}` : "", info: "Each cell is the average in-sample result for one pair of parameter values (other parameters averaged); the outlined cell is the setting that was chosen. A broad region of similar colour (a plateau) means the result does not hinge on exact values; one bright cell in a dull field means a lucky pick." })}</div>` : ""}
-    <div class="mt">${card("In-sample vs out-of-sample", `<div id="rb-scatter"></div>`, { meta: "every trial", info: "Each point is one variant that was tried: its result on the years used to choose settings (across) against its result on years it never saw (up). On the dashed diagonal the two agree. Points below it did worse out of sample than in-sample: the shortfall is the overfitting gap. If most sit well below, the in-sample ranking was mostly noise." })}</div>
+    ${f?.folds?.length ? card("Walk-forward folds", `<div id="rb-fold-sum" class="foot-note top"></div><div id="rb-folds"></div>`, { meta: `${f.n_folds} folds`, info: "Walk-forward testing: for each test year the settings are chosen using only the years before it, then used on the test year, which that choice has not seen. Each row is one fold: the chosen settings (highlighted where they changed from the year before) and the metric on the training years against the test year. A big gap between the two bars is the signature of overfitting." }) : ""}
+    ${sn ? `<div class="mt">${card("Parameter sensitivity", `<div id="rb-sens"></div>${sn.note ? `<p class="foot-note">${esc(sn.note)}</p>` : ""}`, { meta: sn.metric ? `in-sample ${esc(METRIC[sn.metric] ? sn.metric : sn.metric)}` : "", info: "Each cell is the average in-sample result for one pair of parameter values (other parameters averaged); the outlined cell is the setting that was chosen. A broad region of similar colour (a plateau) means the result does not hinge on exact values; one bright cell in a dull field means a lucky pick." })}</div>` : ""}
+    <div class="mt">${card("Choice years vs later years", `<div id="rb-scatter"></div>`, { meta: "every trial", info: "Each point is one variant that was tried: its result on the years used to choose settings (across) against its result on later years (up). On the dashed diagonal the two agree. Points below it did worse later: the shortfall is the overfitting gap. If most sit well below, the ranking on the choice years was mostly noise." })}</div>
     <div class="mt">${card("Trading costs", `<div id="rb-costs"></div>`, { meta: co?.x_label || "", info: "The result measured at several levels of trading cost. The break-even is the cost at which the result falls to zero: the further it is above the real cost, the more room there is for slippage you did not model." })}</div>
     <div class="mt">${card("Deflated Sharpe and the number of trials", `<div id="rb-dsr"></div>`, { meta: "" })}</div>`;
   if (f?.folds?.length) foldsView(t);
   if (sn) sensView(t);
   scatterView(t, bmName);
-  costView(t);
+  costView(t, cost);
   dsrView(t);
 }
 
@@ -347,7 +423,7 @@ function foldsView(t) {
     const w = (Math.abs(v) / (hi - lo)) * 100;
     return `<span class="fbar ${k}"><span class="ftr" style="--z:${z.toFixed(2)}%"><i style="${v < 0 ? `right:${(100 - z).toFixed(2)}%` : `left:${z.toFixed(2)}%`};width:${w.toFixed(2)}%"></i></span><b class="n">${fNum(v, 2)}</b></span>`;
   };
-  $("#rb-fold-sum").textContent = `${esc0(metric)}: the unseen test years average ${fNum(f.mean_test_metric)} against ${fNum(f.mean_train_metric)} in training; ${fPct(f.share_positive_test, 0)} of the test years are positive; the chosen settings changed ${f.n_param_changes ?? "–"} times.`;
+  $("#rb-fold-sum").textContent = `${esc0(metric)}: the test years average ${fNum(f.mean_test_metric)} against ${fNum(f.mean_train_metric)} in training; ${fPct(f.share_positive_test, 0)} of the test years are positive; the chosen settings changed ${f.n_param_changes ?? "–"} times.`;
   const rowsHtml = fs.map((x, i) => {
     const prev = fs[i - 1]?.params, ts = x.test || [], y0 = yr(ts[0]), y1 = yr(ts[1]);
     const chips = Object.entries(x.params || {}).map(([k, v]) => `<span class="pc ${prev && prev[k] !== v ? "best" : ""}"><em>${esc(k.replace(/_/g, " "))}</em>${esc(pv(v))}</span>`).join("");
@@ -405,38 +481,38 @@ function scatterView(t) {
   pts = pts.filter((p) => isNum(p.x) && isNum(p.y));
   if (!pts.length) {
     const sum = sn?.is_summary;
-    box.innerHTML = none(`Out-of-sample results per trial were not recorded${sum ? `; the in-sample results range from ${fNum(sum.min)} to ${fNum(sum.max)} (median ${fNum(sum.median)})` : ""}.`);
+    box.innerHTML = none(`Later-year results per trial were not recorded${sum ? `; the in-sample results range from ${fNum(sum.min)} to ${fNum(sum.max)} (median ${fNum(sum.median)})` : ""}.`);
     return;
   }
   const metric = sn?.metric || f?.folds?.[0]?.metric || "sharpe";
   const points = pts.map((p) => {
     const ch = chosen && samep(p.params, chosen);
     return { x: p.x, y: p.y, label: ch ? "chosen" : p.label, color: ch ? cssVar("--note") : cssVar("--mute"), accent: ch, r: ch ? 6.5 : 4.2, hollow: false,
-      tip: `<div class="t-date">${ch ? "Chosen setting" : basis === "parameter sets" ? "Parameter set" : `Fold ${esc(p.label)}`}</div>${Object.entries(p.params || {}).map(([k, v]) => `<div class="t-row"><span>${esc0(k)}</span><b class="num">${esc(pv(v))}</b></div>`).join("")}<div class="t-row"><span>In-sample</span><b class="num">${fNum(p.x)}</b></div><div class="t-row"><span>Out of sample</span><b class="num">${fNum(p.y)}</b></div>` };
+      tip: `<div class="t-date">${ch ? "Chosen setting" : basis === "parameter sets" ? "Parameter set" : `Fold ${esc(p.label)}`}</div>${Object.entries(p.params || {}).map(([k, v]) => `<div class="t-row"><span>${esc0(k)}</span><b class="num">${esc(pv(v))}</b></div>`).join("")}<div class="t-row"><span>In-sample</span><b class="num">${fNum(p.x)}</b></div><div class="t-row"><span>Later years</span><b class="num">${fNum(p.y)}</b></div>` };
   });
   const mean = (k) => pts.reduce((a, p) => a + p[k], 0) / pts.length;
   const gap = mean("x") - mean("y"), ch = pts.find((p) => chosen && samep(p.params, chosen));
-  box.innerHTML = `<div id="rb-sc"></div><p class="foot-note">${pts.length} ${basis}. On average the out-of-sample ${esc0(metric)} is ${fNum(Math.abs(gap))} ${gap >= 0 ? "below" : "above"} the in-sample one${ch ? `; the chosen setting scored ${fNum(ch.x)} in-sample and ${fNum(ch.y)} out of sample` : ""}.</p>`;
-  xyChart($("#rb-sc"), { points, diag: true, diagLabel: "out of sample = in-sample", height: 340, square: true, xFormat: (v) => fNum(v, 1), yFormat: (v) => fNum(v, 1), xLabel: `in-sample ${esc0(metric)} →`, yLabel: `out of sample ${esc0(metric)} ↑` });
+  box.innerHTML = `<div id="rb-sc"></div><p class="foot-note">${pts.length} ${basis}. On average the ${esc0(metric)} on later years is ${fNum(Math.abs(gap))} ${gap >= 0 ? "below" : "above"} the in-sample one${ch ? `; the chosen setting scored ${fNum(ch.x)} in-sample and ${fNum(ch.y)} later` : ""}.</p>`;
+  xyChart($("#rb-sc"), { points, diag: true, diagLabel: "later = in-sample", height: 340, square: true, xFormat: (v) => fNum(v, 1), yFormat: (v) => fNum(v, 1), xLabel: `in-sample ${esc0(metric)} →`, yLabel: `later years ${esc0(metric)} ↑` });
 }
 
-function costView(t) {
+function costView(t, sharpeLabel) {
   const co = t.costs, box = $("#rb-costs");
   if (!co?.levels?.length) { box.innerHTML = none("No cost scenarios were recorded for this strategy."); return; }
   const xk = co.x_key, unit = xk === "bps_per_side" ? " bp" : "×", mult = xk === "cost_mult";
   const lv = co.levels.filter((l) => isNum(l[xk]));
   let metric = "sharpe";
-  box.innerHTML = `<div class="tabs sm" id="rb-cm"><button data-k="sharpe" class="on">Sharpe</button><button data-k="cagr">CAGR</button></div><div id="rb-cc"></div><p class="foot-note" id="rb-cn"></p>`;
+  box.innerHTML = `<div class="tabs sm" id="rb-cm"><button data-k="sharpe" class="on">${sharpeLabel}</button><button data-k="cagr">CAGR</button></div><div id="rb-cc"></div><p class="foot-note" id="rb-cn"></p>`;
   const draw = () => {
     const be = co[`breakeven_${metric}`];
     const pts = lv.filter((l) => isNum(l[metric])).map((l) => ({ x: l[xk], y: l[metric], r: 4.5, color: col(1), label: "",
-      tip: `<div class="t-date">${fNum(l[xk], mult ? 1 : 0)}${unit}${mult && l[xk] === 1 ? " (base cost)" : ""}</div><div class="t-row"><span>Sharpe</span><b class="num">${fNum(l.sharpe)}</b></div><div class="t-row"><span>CAGR</span><b class="num">${fPct(l.cagr)}</b></div>${l.note ? `<div class="t-row"><span>${esc(l.note)}</span></div>` : ""}` }));
+      tip: `<div class="t-date">${fNum(l[xk], mult ? 1 : 0)}${unit}${mult && l[xk] === 1 ? " (base cost)" : ""}</div><div class="t-row"><span>${sharpeLabel}</span><b class="num">${fNum(l.sharpe)}</b></div><div class="t-row"><span>CAGR</span><b class="num">${fPct(l.cagr)}</b></div>${l.note ? `<div class="t-row"><span>${esc(l.note)}</span></div>` : ""}` }));
     const vl = be && isNum(be.breakeven) ? [{ x: be.breakeven, label: `break-even ${fNum(be.breakeven, mult ? 1 : 0)}${unit}${be.extrapolated ? " (extrapolated)" : ""}`, color: cssVar("--note") }] : [];
     const lines = [{ pts: pts.map((p) => [p.x, p.y]).sort((a, b) => a[0] - b[0]), color: col(1), width: 2 }];
     if (be && be.extrapolated && isNum(be.breakeven) && pts.length) { const last = [...pts].sort((a, b) => b.x - a.x)[0]; lines.push({ pts: [[last.x, last.y], [be.breakeven, 0]], color: col(1), width: 1.5, dash: "4 4" }); }
-    xyChart($("#rb-cc"), { points: pts, lines, vlines: vl, height: 300, labels: false, xFormat: (v) => `${+v.toFixed(1)}${unit}`, yFormat: metric === "sharpe" ? (v) => fNum(v, 2) : (v) => fPct(v, 0), xLabel: co.x_label ? `${esc0(co.x_label)} →` : "", yLabel: metric === "sharpe" ? "Sharpe ↑" : "CAGR ↑" });
+    xyChart($("#rb-cc"), { points: pts, lines, vlines: vl, height: 300, labels: false, xFormat: (v) => `${+v.toFixed(1)}${unit}`, yFormat: metric === "sharpe" ? (v) => fNum(v, 2) : (v) => fPct(v, 0), xLabel: co.x_label ? `${esc0(co.x_label)} →` : "", yLabel: metric === "sharpe" ? `${sharpeLabel} ↑` : "CAGR ↑" });
     $("#rb-cn").textContent = be && isNum(be.breakeven)
-      ? `The ${metric === "sharpe" ? "Sharpe ratio" : "CAGR"} reaches zero at about ${fNum(be.breakeven, mult ? 1 : 0)}${unit}${be.extrapolated ? ", extrapolated from the last two measured levels, not measured" : ""}.`
+      ? `The ${metric === "sharpe" ? sharpeLabel : "CAGR"} reaches zero at about ${fNum(be.breakeven, mult ? 1 : 0)}${unit}${be.extrapolated ? ", extrapolated from the last two measured levels, not measured" : ""}.`
       : be?.note ? `No break-even: ${be.note}.` : "";
   };
   draw();
@@ -444,14 +520,16 @@ function costView(t) {
 }
 
 function dsrView(t) {
-  const d = t.info?.deflated_sharpe, n = t.info?.n_trials, nt = t.sensitivity?.n_trials_total;
+  const i = t.info || {}, d = i.deflated_sharpe, n = i.n_trials, nt = t.sensitivity?.n_trials_total;
   const pos = isNum(d) ? Math.max(0, Math.min(100, d * 100)) : null;
+  const two = isNum(i.deflated_sharpe_trial_spread) && isNum(i.deflated_sharpe_null_variance);
   $("#rb-dsr").innerHTML = `
     <div class="dsr">
-      <div class="dsr-fig"><span class="n big ${isNum(d) && d >= 0.95 ? "hot" : ""}">${d == null ? "–" : d < 0.005 ? "&lt;0.01" : fNum(d)}</span><span class="mu">deflated Sharpe</span></div>
+      <div class="dsr-fig"><span class="n big ${dsrHot(i) ? "hot" : ""}">${d == null ? "–" : d < 0.005 ? "&lt;0.01" : fNum(d)}</span><span class="mu">deflated Sharpe</span></div>
       ${pos != null ? `<div class="dsr-bar" role="img" aria-label="Deflated Sharpe ${fNum(d)} against the 0.95 threshold"><i style="width:${pos}%"></i><b style="left:95%"></b></div><div class="dsr-ends"><span>0</span><span style="margin-left:auto;margin-right:5%">0.95</span><span>1</span></div>` : ""}
     </div>
-    <p class="expl">Every variant that is tried is another chance for luck. Try 100 settings of a strategy that has no edge and the best of them will still look good. The deflated Sharpe corrects the best result for the number of variants tried (here ${isNum(n) ? `<b>${thousands(n)}</b>` : "an unrecorded number"}${isNum(nt) && nt !== n ? `, ${thousands(nt)} in the parameter search` : ""}) and for how short and fat-tailed the return history is. It reads as the chance that the result is real: 0.95 or more is convincing, 0.5 is a coin flip, near 0 is almost certainly luck.</p>`;
+    <p class="expl">Every variant that is tried is another chance for luck: try 100 settings of a strategy with no edge and the best of them still looks good. This figure corrects for the number of variants tried (here ${isNum(n) ? `<b>${thousands(n)}</b>` : "an unrecorded number"}${isNum(nt) && nt !== n ? `, ${thousands(nt)} in the parameter search` : ""}) and for how short and fat-tailed the history is. ${DSR_EXPLAIN} A test pass needs 0.95 or more.${isNum(i.alpha_t) && i.alpha_t < 2 ? ` Here the return beyond the market is not significant (t = ${fNum(i.alpha_t, 1)}), so the figure is not highlighted.` : ""}</p>
+    ${two ? `<p class="foot-note">Two readings are computed: ${fNum(i.deflated_sharpe_trial_spread)} with the spread of the tried settings' results, ${fNum(i.deflated_sharpe_null_variance)} with the spread that luck alone would give. The lower one is shown.</p>` : i.deflated_sharpe_basis ? `<p class="foot-note">Spread assumed between trials: ${esc(i.deflated_sharpe_basis)}.</p>` : ""}`;
 }
 
 // ------------------------------------------------------------------ trades
@@ -498,16 +576,30 @@ function trades(root, t) {
 // ------------------------------------------------------------------ history
 function historyTab(root, t) {
   const runs = t.runs || [], log = (t.history || []).slice().reverse(), info = t.info || {};
-  const isIr = info.metric === "information_ratio", f = (v) => (isIr ? fSg(v) : fNum(v));
+  const metricOf = (r) => r.metric || info.metric;
+  const fig = (v, m) => (m === "information_ratio" ? fSg(v) : fNum(v));
+  const basis = (r) => (metricOf(r) === "information_ratio" ? "information ratio" : sharpeName(r.sharpe_basis === "excess"));
+  const timing = (r) => (!isNum(r.lag) ? "timing not recorded" : r.lag === 0 ? "same-day fill" : `lag ${r.lag}`);
+  const first = runs[0], last = runs.at(-1);
+  const alike = runs.every((r) => metricOf(r) === metricOf(last) && r.sharpe_basis === last.sharpe_basis && r.lag === last.lag && !r.correction);
+  const sentence = runs.length > 1
+    ? alike && isNum(first?.point) && isNum(last?.point)
+      ? `The ${basis(last)} moved from ${fig(first.point, metricOf(first))} in the first run (${dLong(first.run_date)}) to ${fig(last.point, metricOf(last))} in the latest (${dLong(last.run_date)}).`
+      : "The latest run replaces the earlier ones, which are marked superseded. Where the timing or the way of measuring changed, the figures cannot be compared."
+    : `Recorded once so far, on ${dLong(first?.run_date || info.run_date)}. This page shows how the result changes as the research continues: new runs, new variants, new data.`;
   const lo = Math.min(0, ...runs.map((r) => (isNum(r.lo) ? r.lo : r.point))), hi = Math.max(0, ...runs.map((r) => (isNum(r.hi) ? r.hi : r.point)));
   const pad = (hi - lo) * 0.08 || 0.2;
-  const first = runs[0], last = runs.at(-1);
-  const sentence = runs.length > 1 && isNum(first?.point) && isNum(last?.point)
-    ? `${METRIC[info.metric] || "The result"} on unseen years moved from ${f(first.point)} in the first run (${dLong(first.run_date)}) to ${f(last.point)} in the latest (${dLong(last.run_date)}).`
-    : `Recorded once so far, on ${dLong(first?.run_date || info.run_date)}. This page shows how the result changes as the research continues: new runs, new variants, new data.`;
+  const runRow = (r) => `<div class="run ${r.is_latest ? "" : "old"}"><span class="run-d n">${dLong(r.run_date)}<small class="mu">${esc(r.run || "")}</small></span><span class="run-g">${dotRange({ point: r.point, lo: r.lo, hi: r.hi }, lo - pad, hi + pad)}</span><span class="run-f n">${fig(r.point, metricOf(r))}<small class="mu">${isNum(r.lo) ? `${fig(r.lo, metricOf(r))} to ${fig(r.hi, metricOf(r))}` : ""}</small></span><span class="run-v">${r.is_latest ? `${pill(r.verdict)}<span class="tagb">latest</span>` : `<span class="tagb">superseded</span><span class="mu">was: ${esc(VLABEL[r.verdict] || r.verdict)}</span>`}</span><p class="run-n">${esc(cap(basis(r)))}, ${timing(r)}.${r.correction ? ` ${esc(r.correction)}` : ""}</p></div>`;
+  // log entries from before a correction were measured differently: marked, and no arrow across that line
+  const old = (h) => !!(info.correction && info.run_date && h.date < info.run_date);
+  const entry = (h, i) => {
+    const prev = log[i + 1], m = h.metric || info.metric;
+    const arrow = prev && old(prev) === old(h);
+    return `<div class="lg ${i >= 10 ? "hid" : ""} ${old(h) ? "old" : ""}" ${i >= 10 ? 'data-grp="hlog"' : ""}><span class="lg-d n mu">${dShort(h.date)}<small>${yr(h.date)}</small></span><span class="lg-b"><small style="margin:0;color:var(--ink);font-size:14px">${esc(h.note || "–")}</small></span><span class="lg-r"><span class="n">${arrow ? `${fig(prev.point, m)} → ${fig(h.point, m)}` : fig(h.point, m)}</span><small>${old(h) ? "superseded" : esc(VLABEL[h.verdict] || h.verdict)}</small></span></div>`;
+  };
   root.innerHTML = `
-    ${card("Runs", runs.length ? `<p class="lede-s">${esc(sentence)}</p><div class="runs">${runs.slice().reverse().map((r) => `<div class="run"><span class="run-d n">${dLong(r.run_date)}<small class="mu">${esc(r.run || "")}</small></span><span class="run-g">${dotRange({ point: r.point, lo: r.lo, hi: r.hi }, lo - pad, hi + pad)}</span><span class="run-f n">${f(r.point)}<small class="mu">${isNum(r.lo) ? `${f(r.lo)} to ${f(r.hi)}` : ""}</small></span><span class="run-v">${pill(r.verdict)}${r.is_latest ? `<span class="tagb">latest</span>` : ""}</span></div>`).join("")}</div>` : none("No runs recorded."), { meta: `${runs.length} ${runs.length === 1 ? "run" : "runs"}`, info: "Each run of the research on this strategy, newest first: the out-of-sample figure (dot) with its 95% range (line) against zero. Rerunning with new variants, rules or data adds a row; a strategy that keeps improving has dots moving right and ranges clearing zero." })}
-    ${card("Research log", log.length ? `<div class="chgs">${log.map((h, i) => { const prev = log[i + 1]; return `<div class="lg ${i >= 10 ? "hid" : ""}" ${i >= 10 ? 'data-grp="hlog"' : ""}><span class="lg-d n mu">${dShort(h.date)}<small>${yr(h.date)}</small></span><span class="lg-b"><small style="margin:0;color:var(--ink);font-size:14px">${esc(h.note || "–")}</small></span><span class="lg-r"><span class="n">${prev ? `${f(prev.point)} → ${f(h.point)}` : f(h.point)}</span><small>${esc(VLABEL[h.verdict] || h.verdict)}</small></span></div>`; }).join("")}</div><div class="more-wrap">${more("hlog", log.length, 10)}</div>` : none("No log entries."), { meta: `${log.length} entries`, cls: "mt" })}`;
+    ${card("Runs", runs.length ? `<p class="lede-s">${esc(sentence)}</p><div class="runs">${runs.slice().reverse().map(runRow).join("")}</div>` : none("No runs recorded."), { meta: `${runs.length} ${runs.length === 1 ? "run" : "runs"}`, info: "Each run of the research on this strategy, newest first: the headline figure of that run (dot) with its 95% range (line) against zero, how it was measured and when it was traded. Only the latest run counts." })}
+    ${card("Research log", log.length ? `<div class="chgs">${log.map(entry).join("")}</div><div class="more-wrap">${more("hlog", log.length, 10)}</div>` : none("No log entries."), { meta: `${log.length} entries`, cls: "mt" })}`;
   const b = root.querySelector("[data-more=hlog]"); if (b) b.dataset.total = `${log.length}`;
 }
 
@@ -521,8 +613,8 @@ function method(root, t, { bmName, info, id }) {
     ["Data source", m.data_source || info.source], ["Universe", info.universe || list(m.universe)], ["Result series", m.returns_source],
     ["Costs", m.cost_note], ["Idle cash", m.cash], ["Trade log", m.trades_scope || t.trades?.scope_note],
     ["Benchmark", `${bmName}${bm.source ? `, ${bm.source} prices` : ""}${bm.is_default ? ". The author named none, so SPY is assumed." : ""}`],
-    ["Out of sample", w.headline_period ? `${dLong(w.headline_period[0])} to ${dLong(w.headline_period[1])}. The headline counts the days flagged out of sample, holdout excluded; the holdout is shown separately.` : "No days flagged: the whole file is the headline."],
-    ["Holdout", w.holdout ? `${dLong(w.holdout[0])} to ${dLong(w.holdout[1])}, read once after the design was frozen` : null],
+    [info.in_sample ? "In sample" : "Out of sample", w.headline_period ? `${dLong(w.headline_period[0])} to ${dLong(w.headline_period[1])}. ${info.in_sample ? "The rule was chosen on these very years." : "The headline counts the days flagged out of sample, holdout excluded; the holdout is shown separately."}` : "No days flagged: the whole file is the headline."],
+    ["Holdout", w.holdout ? [`${dLong(w.holdout[0])} to ${dLong(w.holdout[1])}.`, t.periods?.holdout?.note ? `${cap(t.periods.holdout.note)}.` : ""].join(" ").trim() : null],
     ["Run", [dLong(m.run_date || (m.run_at ? m.run_at.slice(0, 10) : info.run_date)), m.git_sha || m.git_commit ? `commit ${String(m.git_sha || m.git_commit).slice(0, 8)}` : ""].filter(Boolean).join(", ")],
   ].filter(([, v]) => v);
   const cav = [...new Set([...(info.caveats || []), ...(m.known_biases || [])])];

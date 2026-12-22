@@ -1,0 +1,255 @@
+{
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "data_source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/reversal.py",
+ "universe": "22 other US-listed funds (industry sectors, countries and regions, bonds and commodities), an equal share each when a fund closes near the day's low",
+ "execution": "It reads a day's high, low and close and trades at the close of the next trading day.",
+ "lag": 1,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost; ret_2x and ret_gross are the same path at double and at zero cost",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2008-01-02",
+   "end": "2026-12-11",
+   "n_days": 4767,
+   "point": -0.0015394690806606296,
+   "lo": -0.3780545743565609,
+   "hi": 0.39556574281972334,
+   "double_cost": -0.2898247019760388,
+   "excess_sharpe": -0.0015394690806606296,
+   "excess_lo": -0.3780545743565609,
+   "excess_hi": 0.39556574281972334,
+   "total_sharpe": 0.2154802320327642,
+   "information_ratio": -0.6297250275731148,
+   "cagr": 0.012325574460003486,
+   "vol_ann": 0.06728773795349298,
+   "max_drawdown": -0.19069619861604348,
+   "avg_exposure": 0.19683620344413294,
+   "cost_per_year": 0.019399439327192628,
+   "interest_per_year": 0.011625142170604726,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.5375006757308428,
+   "benchmark_cagr": 0.10655484508801583,
+   "alpha_ann": -0.02060014296535177,
+   "alpha_t": -1.674301757006278,
+   "beta": 0.19300515756685677,
+   "r2": 0.3211934757629953
+  },
+  "holdout": null
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": "IEF",
+  "share_of_days": 0.016991818753933293,
+  "longest_run_days": 2,
+  "publish_daily": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row"
+ },
+ "known_biases": [
+  "The funds are ones that still trade today.",
+  "Yahoo adjusted daily open, high, low and close; highs and lows are the least exact of these fields.",
+  "Costs are a flat charge per trade and side; no price impact.",
+  "Only the funds are new, not the time period.",
+  "Costs are 2 basis points a side (4 for the five least traded funds)."
+ ],
+ "compare": {
+  "steps": [
+   {
+    "step": "old published",
+    "headline": 0.7264715229593286
+   },
+   {
+    "step": "reproduced: stored prices, old calendar, same close, price only",
+    "headline": 0.7264715229593286,
+    "to_2021": 0.8237237510891777,
+    "from_2022": 0.38434666388233
+   },
+   {
+    "step": "traded one day later",
+    "headline": 0.03660134721140743,
+    "to_2021": 0.0016161581956197085,
+    "from_2022": 0.18423507798239425
+   },
+   {
+    "step": "corrected prices, NYSE days only",
+    "headline": 0.04271033903739652,
+    "to_2021": 0.0016161581956197085,
+    "from_2022": 0.21589232409885267
+   },
+   {
+    "step": "T-bill interest on uninvested money (total return)",
+    "headline": 0.2154802320327642,
+    "to_2021": 0.06295828964718879,
+    "from_2022": 0.8623541191817684
+   },
+   {
+    "step": "Sharpe above the T-bill (final)",
+    "headline": -0.0015394690806606296,
+    "to_2021": -0.012775528712463078,
+    "from_2022": 0.04506899805192255
+   }
+  ],
+  "old_figures_reproduced": {
+   "headline": {
+    "published": 0.7264715229593286,
+    "reproduced": 0.7264715229593286
+   }
+  },
+  "by_period_one_day_late": {
+   "headline": {
+    "price_only": 0.04271033903739652,
+    "total": 0.2154802320327642,
+    "excess": -0.0015394690806606296
+   },
+   "to_2021": {
+    "price_only": 0.0016161581956197085,
+    "total": 0.06295828964718879,
+    "excess": -0.012775528712463078
+   },
+   "from_2022": {
+    "price_only": 0.21589232409885267,
+    "total": 0.8623541191817684,
+    "excess": 0.04506899805192255
+   }
+  },
+  "same_close": {
+   "headline": {
+    "price_only": 0.7259214220906939,
+    "total": 0.9046791213752459,
+    "excess": 0.6810585632750316
+   },
+   "to_2021": {
+    "price_only": 0.8237237510891777,
+    "total": 0.8880423850012544,
+    "excess": 0.8086317929194358
+   },
+   "from_2022": {
+    "price_only": 0.3811206225467271,
+    "total": 0.9948423767921404,
+    "excess": 0.2225895359938787
+   }
+  },
+  "groups_one_day_late": {
+   "sectors": {
+    "etfs": [
+     "XLK",
+     "XLF",
+     "XLE",
+     "XLV",
+     "XLI",
+     "XLY",
+     "XLP",
+     "XLU",
+     "XLB"
+    ],
+    "mean_net_per_trade": 0.0006072591625737683,
+    "trades": 6790,
+    "headline": {
+     "price_only": 0.29047667841621977,
+     "total": 0.43084160038297137,
+     "excess": 0.25417635384366216
+    },
+    "to_2021": {
+     "price_only": 0.228317490780906,
+     "total": 0.2781618348954759,
+     "excess": 0.21693616210003155
+    },
+    "from_2022": {
+     "price_only": 0.5842683764655268,
+     "total": 1.1323208547143033,
+     "excess": 0.4364743884007856
+    }
+   },
+   "countries": {
+    "etfs": [
+     "EWJ",
+     "EWG",
+     "EWU",
+     "EWZ",
+     "FXI",
+     "EFA",
+     "EEM"
+    ],
+    "mean_net_per_trade": -0.000211008877316158,
+    "trades": 5137,
+    "headline": {
+     "price_only": -0.07332605904508789,
+     "total": 0.035556775326087385,
+     "excess": -0.10046150460453089
+    },
+    "to_2021": {
+     "price_only": -0.11873593454467245,
+     "total": -0.08062572225250551,
+     "excess": -0.12809842703493804
+    },
+    "from_2022": {
+     "price_only": 0.11078277389976277,
+     "total": 0.519618645792198,
+     "excess": 0.008382654114460805
+    }
+   },
+   "bonds_commodities": {
+    "etfs": [
+     "TLT",
+     "IEF",
+     "LQD",
+     "HYG",
+     "GLD",
+     "SLV"
+    ],
+    "mean_net_per_trade": -0.0004054575582647672,
+    "trades": 4594,
+    "headline": {
+     "price_only": -0.3935541817756933,
+     "total": -0.11364802048452874,
+     "excess": -0.4663211556064712
+    },
+    "to_2021": {
+     "price_only": -0.35647216189097625,
+     "total": -0.24495679398782633,
+     "excess": -0.3822276822837659
+    },
+    "from_2022": {
+     "price_only": -0.48886863883896986,
+     "total": 0.2166779741410976,
+     "excess": -0.6804832217165147
+    }
+   }
+  }
+ },
+ "config": "config/research/meanrev_ext.yaml (fresh_oos)",
+ "universe_groups": {
+  "sectors": [
+   "XLK",
+   "XLF",
+   "XLE",
+   "XLV",
+   "XLI",
+   "XLY",
+   "XLP",
+   "XLU",
+   "XLB"
+  ],
+  "countries": [
+   "EWJ",
+   "EWG",
+   "EWU",
+   "EWZ",
+   "FXI",
+   "EFA",
+   "EEM"
+  ],
+  "bonds_commodities": [
+   "TLT",
+   "IEF",
+   "LQD",
+   "HYG",
+   "GLD",
+   "SLV"
+  ]
+ },
+ "costs": "2 bp per side; 4 bp for EWU, EWG, EWJ, IEF, HYG"
+}

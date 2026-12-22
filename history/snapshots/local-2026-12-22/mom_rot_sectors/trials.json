@@ -1,0 +1,385 @@
+{
+ "metric": "information_ratio",
+ "basis": "headline metric on the headline window, same lag and conventions as the headline",
+ "window": [
+  "2005-01-03",
+  "2021-12-31"
+ ],
+ "n_trials_counted": 34,
+ "trials": [
+  {
+   "params": {
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "signal": "mom_12",
+    "top_n": 2,
+    "weighting": "equal"
+   },
+   "sharpe": -0.18081217695217042
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 2,
+    "overlay": "none",
+    "buffer": 1.0
+   },
+   "sharpe": -0.03596645342413103
+  },
+  {
+   "params": {
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "signal": "mom_3",
+    "top_n": 2,
+    "weighting": "equal"
+   },
+   "sharpe": -0.2008239071422465
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_12_1",
+    "top_n": 2,
+    "overlay": "none",
+    "buffer": 1.0
+   },
+   "sharpe": 0.04703843113378054
+  },
+  {
+   "params": {
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "signal": "voladj_12",
+    "top_n": 2,
+    "weighting": "equal"
+   },
+   "sharpe": -0.2977848163909656
+  },
+  {
+   "params": {
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "signal": "mom_avg",
+    "top_n": 2,
+    "weighting": "equal"
+   },
+   "sharpe": 0.035891980640972834
+  },
+  {
+   "params": {
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 1,
+    "weighting": "equal"
+   },
+   "sharpe": -0.13835777817416872
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 3,
+    "overlay": "none",
+    "buffer": 1.0
+   },
+   "sharpe": 0.008802286507613671
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 4,
+    "overlay": "none",
+    "buffer": 1.0
+   },
+   "sharpe": 0.04929647758558615
+  },
+  {
+   "params": {
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 4,
+    "weighting": "inv_vol"
+   },
+   "sharpe": -0.0377909966335371
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 4,
+    "overlay": "trend_200",
+    "buffer": 1.0
+   },
+   "sharpe": -0.1265073248721717
+  },
+  {
+   "params": {
+    "buffer": 1.0,
+    "overlay": "trend_210",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 4,
+    "weighting": "equal"
+   },
+   "sharpe": -0.18160186547623605
+  },
+  {
+   "params": {
+    "buffer": 1.0,
+    "overlay": "voltarget",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 4,
+    "weighting": "equal"
+   },
+   "sharpe": -0.21071050351276846
+  },
+  {
+   "params": {
+    "buffer": 1.0,
+    "overlay": "trend_200_voltarget",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 4,
+    "weighting": "equal"
+   },
+   "sharpe": -0.2739132967947772
+  },
+  {
+   "params": {
+    "buffer": 1.0,
+    "overlay": "none",
+    "rebalance": "biweekly",
+    "signal": "mom_6",
+    "top_n": 4,
+    "weighting": "equal"
+   },
+   "sharpe": -0.06660898231518539
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 4,
+    "overlay": "none",
+    "buffer": 2.0
+   },
+   "sharpe": 0.19407505053352453
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 2,
+    "overlay": "none",
+    "buffer": 2.0
+   },
+   "sharpe": 0.053708178349211
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 2,
+    "overlay": "trend_200",
+    "buffer": 1.0
+   },
+   "sharpe": -0.1015714538629029
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 2,
+    "overlay": "trend_200",
+    "buffer": 2.0
+   },
+   "sharpe": -0.09968997349609283
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 3,
+    "overlay": "none",
+    "buffer": 2.0
+   },
+   "sharpe": 0.13073061104460337
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 3,
+    "overlay": "trend_200",
+    "buffer": 1.0
+   },
+   "sharpe": -0.16281504075530792
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 3,
+    "overlay": "trend_200",
+    "buffer": 2.0
+   },
+   "sharpe": -0.04893367588346226
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_6",
+    "top_n": 4,
+    "overlay": "trend_200",
+    "buffer": 2.0
+   },
+   "sharpe": -0.0018935387509503988
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_12_1",
+    "top_n": 2,
+    "overlay": "none",
+    "buffer": 2.0
+   },
+   "sharpe": 0.11205623125484246
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_12_1",
+    "top_n": 2,
+    "overlay": "trend_200",
+    "buffer": 1.0
+   },
+   "sharpe": 0.010830555076694316
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_12_1",
+    "top_n": 2,
+    "overlay": "trend_200",
+    "buffer": 2.0
+   },
+   "sharpe": -0.003272238994425351
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_12_1",
+    "top_n": 3,
+    "overlay": "none",
+    "buffer": 1.0
+   },
+   "sharpe": 0.05013261269353181
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_12_1",
+    "top_n": 3,
+    "overlay": "none",
+    "buffer": 2.0
+   },
+   "sharpe": -0.07480777797384563
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_12_1",
+    "top_n": 3,
+    "overlay": "trend_200",
+    "buffer": 1.0
+   },
+   "sharpe": 0.008308158114676483
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_12_1",
+    "top_n": 3,
+    "overlay": "trend_200",
+    "buffer": 2.0
+   },
+   "sharpe": -0.06233029879970866
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_12_1",
+    "top_n": 4,
+    "overlay": "none",
+    "buffer": 1.0
+   },
+   "sharpe": 0.08146451722190037
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_12_1",
+    "top_n": 4,
+    "overlay": "none",
+    "buffer": 2.0
+   },
+   "sharpe": -0.044487242145735705
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_12_1",
+    "top_n": 4,
+    "overlay": "trend_200",
+    "buffer": 1.0
+   },
+   "sharpe": -0.03524017136886399
+  },
+  {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_12_1",
+    "top_n": 4,
+    "overlay": "trend_200",
+    "buffer": 2.0
+   },
+   "sharpe": -0.08468531041763315
+  }
+ ]
+}

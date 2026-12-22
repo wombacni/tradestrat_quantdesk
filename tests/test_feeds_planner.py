@@ -301,3 +301,14 @@ def test_build_step_without_secrets_reports_the_last_runs_sources(tmp_path, monk
     dq = fr["data_quality"]
     assert dq["td_status"] == "ok" and "twelvedata" not in dq["inactive"]
     assert dq["inactive"]["finnhub"] == "no key"
+
+
+def test_juneteenth_is_an_nyse_holiday_only_from_2022():
+    from datetime import date
+    assert all(calendar.is_session("XNYS", date(y, 6, 19)) for y in (2009, 2014, 2018, 2019, 2020))
+    assert calendar.is_session("XNYS", date(2021, 6, 18))         # 19 June 2021 was a Saturday
+    assert not calendar.is_session("XNYS", date(2022, 6, 20))     # observed on Monday
+    assert not calendar.is_session("XNYS", date(2026, 6, 19))
+    # from 2022 on nothing changed: ten full-day holidays, nine when New Year is on a Saturday
+    assert {y: len(calendar.holidays("XNYS", y)) for y in range(2022, 2030)} == {
+        2022: 9, 2023: 10, 2024: 10, 2025: 10, 2026: 10, 2027: 10, 2028: 9, 2029: 10}

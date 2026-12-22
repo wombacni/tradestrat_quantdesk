@@ -1,0 +1,551 @@
+{
+ "metric": "sharpe",
+ "basis": "headline metric on the headline window, same lag and conventions as the headline",
+ "window": [
+  "2016-01-04",
+  "2021-12-31"
+ ],
+ "n_trials_counted": 72,
+ "trials": [
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "next_close",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.8645953135771436
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "next_close",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.31668703078940397
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "next_close",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.7763694609859355
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "above_prior_high",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.4280181992633096
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "above_prior_high",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.21160831172399
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "above_prior_high",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.1719773066793588
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "ibs_gt_0.5",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.0318165821680185
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "ibs_gt_0.5",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.6489430581702827
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "ibs_gt_0.5",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.8260009153073734
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "max_3d",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.380318603119023
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "max_3d",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.9597669224210341
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "max_3d",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.1388575759539643
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "next_close",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.8854136532356514
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "next_close",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.38899661155228915
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "next_close",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.8219894504458866
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "above_prior_high",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.4424835314715745
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "above_prior_high",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.2504525878189399
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "above_prior_high",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.2246082870607498
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.1369212142517333
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.6842841074244735
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.970873041798792
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "max_3d",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.399069051058788
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "max_3d",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.0826162532648471
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "max_3d",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.186433917308828
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "next_close",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.0473576146718562
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "next_close",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.5377719686958273
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "next_close",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.9575316688470483
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "above_prior_high",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.197793273905288
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "above_prior_high",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.0711720304736112
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "above_prior_high",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.0008715798777335
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "ibs_gt_0.5",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.258288011637304
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "ibs_gt_0.5",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.7853673344845458
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "ibs_gt_0.5",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.0793619749124697
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "max_3d",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.279606066899145
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "max_3d",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.9938465776188963
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "max_3d",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.1054874012343983
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "next_close",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.0417485499566463
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "next_close",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.4567576752995219
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "next_close",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.0001379576250398
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "above_prior_high",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.1283294780464859
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "above_prior_high",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.8935828114079203
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "above_prior_high",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.9471745237829345
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "ibs_gt_0.5",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.1610418939225104
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "ibs_gt_0.5",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.6425343336001677
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "ibs_gt_0.5",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.0482715992356015
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "max_3d",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.1516379821919591
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "max_3d",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.8140497923067531
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "max_3d",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.9910998207541849
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "next_close",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.097598409475267
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "next_close",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.46750836325922557
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "next_close",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.0158762814398188
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "above_prior_high",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.202521485453254
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "above_prior_high",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.9356337939152849
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "above_prior_high",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.033036215273288
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "ibs_gt_0.5",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.2191848040895419
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "ibs_gt_0.5",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.6790138953925605
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "ibs_gt_0.5",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.0779114387952078
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "max_3d",
+    "regime": "none",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.1935159832673148
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "max_3d",
+    "regime": "spy_above_200d",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 0.9367429952757591
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "max_3d",
+    "regime": "vix_above_1y_median",
+    "basis": "SPY and QQQ, daily bars, same-close fill: the spread of settings only, not run at 15:40"
+   },
+   "sharpe": 1.0302960320673553
+  }
+ ]
+}

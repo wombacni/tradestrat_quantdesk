@@ -1,0 +1,79 @@
+{
+ "id": "open_us_orb",
+ "name": "Opening range breakout, Nasdaq 100 fund (QQQ)",
+ "family": "Opening range",
+ "stage": "retired",
+ "verdict": "loses",
+ "verdict_text": "It earned less than T-bills after costs.",
+ "metric": "sharpe",
+ "benchmark": null,
+ "universe": "QQQ, at most one trade a day with all the capital, long or short, closed the same day",
+ "point": -0.27687660028940486,
+ "lo": -1.0976300134265649,
+ "hi": 0.5561743795887901,
+ "double_cost": -0.49527226851329953,
+ "deflated_sharpe": 2.5537705210619415e-06,
+ "deflated_sharpe_basis": "spread of the trial Sharpes in trials.json",
+ "deflated_sharpe_trial_spread": 2.5537705210619415e-06,
+ "deflated_sharpe_null_variance": 0.0004330407774695724,
+ "n_trials": 185,
+ "period": [
+  "2019-01-04",
+  "2023-12-29"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: 1-minute trade bars of all US exchanges for QQQ (split-adjusted, regular session), T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": -0.27687660028940486,
+ "total_sharpe": -0.12502531827363686,
+ "alpha_ann": -0.03360610928177196,
+ "alpha_t": -0.6016076567999895,
+ "beta": -0.010437973109570262,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "Settings were re-chosen every year from earlier years only. Two choices (a 60-minute range and a wider stop) were added after a first look at these years; the years from 2024 had been read before.",
+ "execution": "It watches the first minutes after the open, then buys or sells with a market or stop order and closes the same day; no closing price is used to decide.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "holdout": {
+  "period": [
+   "2024-01-02",
+   "2026-12-11"
+  ],
+  "point": 0.35604495422469357,
+  "lo": -0.7676913830802078,
+  "hi": 1.4233557155774963,
+  "read_count": 2,
+  "double_cost": 0.21034149391556564,
+  "excess_sharpe": 0.35604495422469357,
+  "total_sharpe": 0.8064768189013316,
+  "alpha_ann": 0.04308430277477347,
+  "alpha_t": 0.8232764741079115
+ },
+ "upper_bound": null,
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "retire",
+  "reason": "No edge on the US index funds."
+ },
+ "correction": "Double cost and the deflated Sharpe now describe the same trades as the headline, spare cash earns T-bills, the years from 2024 stand alone.",
+ "supersedes": {
+  "run": "local-2026-12",
+  "metric": "sharpe",
+  "point": -0.27687660028940486,
+  "lo": -1.0976300134265649,
+  "hi": 0.5561743795887901,
+  "double_cost": -0.18209101128086191,
+  "deflated_sharpe": 0.0008833027849643912,
+  "verdict": "no_edge",
+  "sharpe_basis": "total",
+  "holdout": null
+ },
+ "caveats": [
+  "The same test on the S&P 500 fund (SPY) gives -0.04 in the test years and -0.05 from 2024.",
+  "Bars are trade prices, not quotes; the closing auction is not in them."
+ ]
+}

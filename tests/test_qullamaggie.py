@@ -222,8 +222,9 @@ def test_no_look_ahead_including_universe_and_ranking(mode):
     t0 = 250
     fr2 = {k: v.copy() for k, v in fr.items()}
     rng = np.random.default_rng(9)
-    for k in ("open", "high", "low", "close", "close_raw"):
+    for k in ("open", "high", "low", "close"):
         fr2[k].iloc[t0 + 1:] *= np.exp(rng.normal(0, 0.2, fr2[k].iloc[t0 + 1:].shape))
+    fr2["close_raw"] = fr2["close"].copy()     # no split: raw and adjusted close move together
     fr2["volume"].iloc[t0 + 1:] *= 5
     qm.clear_cache()
     b = qm.run(fr2, p, detail=True)
@@ -292,4 +293,32 @@ def test_runs_on_a_small_synthetic_panel():
         assert np.isfinite(out.returns).all()
         assert out.weights.abs().sum(axis=1).max() <= 1.0 + 1e-9
         assert "n_trades" in out.extras
+    qm.clear_cache()
+
+
+def test_a_dividend_paid_later_does_not_change_eligibility(monkeypatch):
+    """The dollar-volume floor (and the spread model) must use the dollars traded at the time:
+    the back-adjusted close of an old day shrinks with every later dividend."""
+    from quantdesk import store
+
+    idx = pd.bdate_range("2019-01-02", periods=200)
+    pay = 150
+    p = qm._p({"min_price": 5, "min_dollar_volume": 5.5e6, "min_history": 60, "guards": False})
+
+    def features(dividend):
+        raw = pd.DataFrame({"X": 30.0}, index=idx)
+        adj = raw.copy()
+        if dividend:
+            adj.iloc[:pay] *= 0.9
+        fr = {"open": adj, "high": adj * 1.01, "low": adj * 0.99, "close": adj,
+              "volume": adj * 0 + 2e5, "close_raw": raw}
+        qm.clear_cache()
+        return qm.base_features(qm.Panel.from_frames(fr), p)
+
+    plain, paid = features(False), features(True)
+    np.testing.assert_array_equal(plain["elig"], paid["elig"])
+    np.testing.assert_allclose(plain["dv"], paid["dv"], rtol=1e-6)
+    assert plain["elig"][60:].all() and plain["dv"][100, 0] == pytest.approx(6e6)
+    monkeypatch.setattr(store, "dollar_volume", lambda c, r, v: c * v)     # the former rule
+    assert not features(True)["elig"][:pay].any()
     qm.clear_cache()

@@ -223,3 +223,32 @@ def test_session_filter_drops_half_day_after_hours_and_xetra_holidays(tmp_path):
     raw = pd.read_parquet(store.intraday_dir("^GDAXI", tmp_path) / "2024.parquet")
     assert not pd.DatetimeIndex(raw.index).normalize().isin(
         [pd.Timestamp("2024-12-24"), pd.Timestamp("2024-12-26")]).any()
+
+
+def test_dollar_volume_ignores_later_dividends_and_splits():
+    """What was traded in 2010 must not depend on what the company paid or split in 2011."""
+    idx = pd.bdate_range("2010-01-04", periods=400)
+    rng = np.random.default_rng(3)
+    traded = pd.Series(50 * np.exp(np.cumsum(rng.normal(0, 0.01, 400))), index=idx)
+    shares = pd.Series(rng.integers(1e5, 2e5, 400).astype(float), index=idx)
+    true = traded * shares
+    raw, vol = traded.copy(), shares.copy()
+    raw.iloc[200:] /= 4                                       # 4-for-1 split on day 200
+    after = pd.Series(np.where(np.arange(400) < 200, 4.0, 1.0), index=idx)
+    vol_adj = vol * after                                     # provider: split-adjusted volume
+    vol_adj.iloc[200:] *= 4                                   # four times the shares trade
+    adj = raw / after
+    for d in range(50, 400, 60):                              # a 3% dividend every 60 days
+        adj.iloc[:d] *= 0.97
+    out = store.dollar_volume(adj, raw, vol_adj)
+    assert np.allclose(out, true)
+    assert (adj * vol_adj).iloc[0] < 0.9 * true.iloc[0]       # the old way is too low
+    df = store.dollar_volume(adj.to_frame("A"), raw.to_frame("A"), vol_adj.to_frame("A"))
+    assert np.allclose(df["A"], true)
+
+
+def test_dollar_volume_handles_reverse_splits_and_gaps():
+    idx = pd.bdate_range("2010-01-04", periods=6)
+    raw = pd.Series([1.0, 1.0, np.nan, 10.0, 10.0, 10.0], index=idx)     # 1-for-10
+    adj = pd.Series([10.0, 10.0, np.nan, 10.0, 10.0, 10.0], index=idx)
+    assert np.allclose(store.split_adjusted_close(adj, raw).dropna(), 10.0)

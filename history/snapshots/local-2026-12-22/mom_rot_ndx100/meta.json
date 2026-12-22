@@ -1,0 +1,612 @@
+{
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "data_source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/rotation.py --only mom_rot_ndx100",
+ "universe": "Nasdaq-100 members as of each date (2007-02 on)",
+ "execution": "Decides on prices up to the previous day's close and trades at the close on the last trading day of each month (order in by 15:50 ET).",
+ "lag": 1,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost; ret_2x and ret_gross are the same path at double and at zero cost",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2010-03-01",
+   "end": "2021-12-31",
+   "n_days": 2983,
+   "point": 0.4165613830275407,
+   "lo": -0.08464804878787512,
+   "hi": 0.9342477446820333,
+   "double_cost": 0.36926760128908703,
+   "excess_sharpe": 0.9943461401995505,
+   "excess_lo": 0.5257290222943104,
+   "excess_hi": 1.4615728419571192,
+   "total_sharpe": 1.0127095666518797,
+   "information_ratio": 0.4165613830275407,
+   "cagr": 0.27911916393829106,
+   "vol_ann": 0.2828924315157357,
+   "max_drawdown": -0.41903124729072794,
+   "avg_exposure": 1.0,
+   "cost_per_year": 0.008245675937518713,
+   "interest_per_year": -2.7596232744850247e-18,
+   "benchmark": "QQQ",
+   "benchmark_excess_sharpe": 1.065824847391178,
+   "benchmark_cagr": 0.21445110244574828,
+   "alpha_ann": 0.04255168270013913,
+   "alpha_t": 0.8897107040780828,
+   "beta": 1.145899586523892,
+   "r2": 0.6269726499043855
+  },
+  "holdout": {
+   "start": "2022-01-03",
+   "end": "2026-12-11",
+   "n_days": 1241,
+   "point": 0.5638981783792707,
+   "lo": -0.3764925688676707,
+   "hi": 1.4265251411509312,
+   "double_cost": 0.5447289093134869,
+   "excess_sharpe": 0.6065929535211212,
+   "excess_lo": -0.21094760986561045,
+   "excess_hi": 1.412438057049762,
+   "total_sharpe": 0.698309315468632,
+   "information_ratio": 0.5638981783792707,
+   "cagr": 0.2345612001025683,
+   "vol_ann": 0.44088303775076465,
+   "max_drawdown": -0.45095091931867004,
+   "avg_exposure": 1.0,
+   "cost_per_year": 0.006019290519650459,
+   "interest_per_year": -5.494681619002995e-18,
+   "benchmark": "QQQ",
+   "benchmark_excess_sharpe": 0.3796317428547085,
+   "benchmark_cagr": 0.1079650620435022,
+   "alpha_ann": 0.14585864059775647,
+   "alpha_t": 1.0877247553523217,
+   "beta": 1.3452926702535037,
+   "r2": 0.5273761059970064
+  }
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": null,
+  "share_of_days": 0.0,
+  "longest_run_days": 0,
+  "publish_daily": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row"
+ },
+ "known_biases": [
+  "Nasdaq-100 member lists start in February 2007 (from Wikipedia's change log).",
+  "Members with prices: 57% in 2007, 78% in 2016, 93% in 2021.",
+  "If the whole design (which signal, how many positions, which filter) is also redone each year from earlier years only, the information ratio is 0.17 instead of 0.42.",
+  "Only a handful of shares are held, so a few names decide much of the result and the swings are large.",
+  "Delisted shares are missing from the price data, which makes the past look better than it was.",
+  "The result depends on which day of the month the book trades; only the month end is used here.",
+  "The years from 2022 had already been looked at twice before this run.",
+  "With the old price files the same test gave 0.27. The corrections changed the setting picked for 2010, and that year alone moves the result a lot."
+ ],
+ "compare": {
+  "same_close_fill": {
+   "step": "same-close fill (cannot be traded)",
+   "ir": 0.478091714999346,
+   "excess_sharpe": 1.0063934245601658,
+   "total_sharpe": 1.0240762484275994,
+   "holdout_ir": 0.6285919055558904,
+   "holdout_excess_sharpe": 0.6555538108566067
+  },
+  "frozen_settings_lag1_development": {
+   "start": "2010-03-01",
+   "end": "2021-12-31",
+   "n_days": 2983,
+   "point": 0.48448176102032975,
+   "lo": -0.019359655771583568,
+   "hi": 0.9714538204717414,
+   "double_cost": 0.45495620067348796,
+   "excess_sharpe": 0.9955787681841481,
+   "total_sharpe": 1.0128650764577933,
+   "cagr": 0.2954767673260472,
+   "benchmark_cagr": 0.21445110244574828,
+   "max_drawdown": -0.4009833425895136,
+   "avg_exposure": 1.0,
+   "alpha_ann": 0.0444286774505373,
+   "alpha_t": 0.8561949927479199,
+   "beta": 1.2220211325738386,
+   "label": "in sample: settings chosen on these years (the 21 Dec method)"
+  },
+  "plateau_choice_lag1_development": {
+   "params": {
+    "weighting": "equal",
+    "rebalance": "monthly",
+    "signal": "mom_6_1",
+    "top_n": 5,
+    "overlay": "none",
+    "buffer": 2.0
+   },
+   "ir": 0.5367923659821066,
+   "equals_frozen_set": false,
+   "used": "no: the frozen 14 Dec set runs from 2022"
+  },
+  "nested_walk_forward_lag1": {
+   "start": "2010-03-01",
+   "end": "2021-12-31",
+   "n_days": 2983,
+   "point": 0.1723205266313018,
+   "lo": -0.4413778080949866,
+   "hi": 0.7467527109689849,
+   "double_cost": 0.12911639219528306,
+   "excess_sharpe": 0.8636251391846705,
+   "total_sharpe": 0.8825566357636826,
+   "cagr": 0.22642450415672988,
+   "benchmark_cagr": 0.21445110244574828,
+   "max_drawdown": -0.41148698834386843,
+   "avg_exposure": 1.0,
+   "alpha_ann": 0.001860057509528055,
+   "alpha_t": 0.03875370637667676,
+   "beta": 1.1274963561451559,
+   "folds": [
+    {
+     "train": [
+      "2007-03-01",
+      "2010-02-19"
+     ],
+     "test": [
+      "2010-03-01",
+      "2011-02-28"
+     ],
+     "params": {
+      "weighting": "equal",
+      "rebalance": "biweekly",
+      "signal": "mom_3_1",
+      "top_n": 5,
+      "overlay": "none",
+      "buffer": 1.0
+     },
+     "train_metric": 0.8674161702042182
+    },
+    {
+     "train": [
+      "2007-03-01",
+      "2011-02-18"
+     ],
+     "test": [
+      "2011-03-01",
+      "2012-02-29"
+     ],
+     "params": {
+      "weighting": "equal",
+      "rebalance": "monthly",
+      "signal": "mom_3_1",
+      "top_n": 5,
+      "overlay": "none",
+      "buffer": 2.0
+     },
+     "train_metric": 0.7197310720617771
+    },
+    {
+     "train": [
+      "2007-03-01",
+      "2012-02-22"
+     ],
+     "test": [
+      "2012-03-01",
+      "2013-02-28"
+     ],
+     "params": {
+      "weighting": "equal",
+      "rebalance": "monthly",
+      "signal": "mom_3_1",
+      "top_n": 5,
+      "overlay": "none",
+      "buffer": 1.0
+     },
+     "train_metric": 0.8658187335173909
+    },
+    {
+     "train": [
+      "2007-03-01",
+      "2013-02-21"
+     ],
+     "test": [
+      "2013-03-01",
+      "2014-02-28"
+     ],
+     "params": {
+      "weighting": "equal",
+      "rebalance": "biweekly",
+      "signal": "voladj_12_1",
+      "top_n": 10,
+      "overlay": "none",
+      "buffer": 1.0
+     },
+     "train_metric": 0.3972335483752758
+    },
+    {
+     "train": [
+      "2007-03-01",
+      "2014-02-21"
+     ],
+     "test": [
+      "2014-03-03",
+      "2015-02-27"
+     ],
+     "params": {
+      "weighting": "equal",
+      "rebalance": "monthly",
+      "signal": "resid_12_1",
+      "top_n": 10,
+      "overlay": "none",
+      "buffer": 2.0
+     },
+     "train_metric": 0.6965911210452778
+    },
+    {
+     "train": [
+      "2007-03-01",
+      "2015-02-20"
+     ],
+     "test": [
+      "2015-03-02",
+      "2016-02-29"
+     ],
+     "params": {
+      "weighting": "equal",
+      "rebalance": "monthly",
+      "signal": "resid_12_1",
+      "top_n": 5,
+      "overlay": "none",
+      "buffer": 2.0
+     },
+     "train_metric": 0.6668663065821778
+    },
+    {
+     "train": [
+      "2007-03-01",
+      "2016-02-22"
+     ],
+     "test": [
+      "2016-03-01",
+      "2017-02-28"
+     ],
+     "params": {
+      "weighting": "equal",
+      "rebalance": "monthly",
+      "signal": "resid_12_1",
+      "top_n": 5,
+      "overlay": "none",
+      "buffer": 2.0
+     },
+     "train_metric": 0.5829725636670838
+    },
+    {
+     "train": [
+      "2007-03-01",
+      "2017-02-21"
+     ],
+     "test": [
+      "2017-03-01",
+      "2018-02-28"
+     ],
+     "params": {
+      "weighting": "equal",
+      "rebalance": "monthly",
+      "signal": "mom_12_1",
+      "top_n": 5,
+      "overlay": "none",
+      "buffer": 2.0
+     },
+     "train_metric": 0.5007948385895096
+    },
+    {
+     "train": [
+      "2007-03-01",
+      "2018-02-21"
+     ],
+     "test": [
+      "2018-03-01",
+      "2019-02-28"
+     ],
+     "params": {
+      "weighting": "equal",
+      "rebalance": "monthly",
+      "signal": "resid_12_1",
+      "top_n": 5,
+      "overlay": "none",
+      "buffer": 2.0
+     },
+     "train_metric": 0.6357181381260246
+    },
+    {
+     "train": [
+      "2007-03-01",
+      "2019-02-21"
+     ],
+     "test": [
+      "2019-03-01",
+      "2020-02-28"
+     ],
+     "params": {
+      "weighting": "equal",
+      "rebalance": "monthly",
+      "signal": "resid_12_1",
+      "top_n": 5,
+      "overlay": "none",
+      "buffer": 2.0
+     },
+     "train_metric": 0.6127458354086486
+    },
+    {
+     "train": [
+      "2007-03-01",
+      "2020-02-21"
+     ],
+     "test": [
+      "2020-03-02",
+      "2021-02-26"
+     ],
+     "params": {
+      "weighting": "equal",
+      "rebalance": "biweekly",
+      "signal": "mom_3_1",
+      "top_n": 5,
+      "overlay": "none",
+      "buffer": 1.0
+     },
+     "train_metric": 0.5518031088568494
+    },
+    {
+     "train": [
+      "2007-03-01",
+      "2021-02-19"
+     ],
+     "test": [
+      "2021-03-01",
+      "2021-12-31"
+     ],
+     "params": {
+      "weighting": "equal",
+      "rebalance": "biweekly",
+      "signal": "mom_3_1",
+      "top_n": 5,
+      "overlay": "none",
+      "buffer": 1.0
+     },
+     "train_metric": 0.6537526532227831
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": "old published (14 Dec)",
+    "ir": 0.2719307411715752,
+    "holdout_ir": 0.6285919055558917
+   },
+   {
+    "step": "old data, same-close fill (14 Dec method)",
+    "ir": 0.2719307411715754,
+    "excess_sharpe": 0.8851689394915555,
+    "total_sharpe": 0.9029710989546277,
+    "holdout_ir": 0.6285919055558904,
+    "holdout_excess_sharpe": 0.6555538108566068
+   },
+   {
+    "step": "old data, trade a day after the signal",
+    "ir": 0.2732780122322541,
+    "excess_sharpe": 0.9214821133812865,
+    "total_sharpe": 0.9402922836791583,
+    "holdout_ir": 0.5638981783792706,
+    "holdout_excess_sharpe": 0.6065929535211212
+   },
+   {
+    "step": "corrected data, trade a day after the signal",
+    "ir": 0.4165613830275407,
+    "excess_sharpe": 0.9943461401995505,
+    "total_sharpe": 1.0127095666518797,
+    "holdout_ir": 0.5638981783792707,
+    "holdout_excess_sharpe": 0.6065929535211212
+   },
+   {
+    "step": "idle cash interest and excess convention (final)",
+    "ir": 0.4165613830275407,
+    "excess_sharpe": 0.9943461401995505,
+    "total_sharpe": 1.0127095666518797,
+    "holdout_ir": 0.5638981783792707,
+    "holdout_excess_sharpe": 0.6065929535211212
+   }
+  ],
+  "old_reproduction": {
+   "14 Dec headline": {
+    "published": 0.2719307411715752,
+    "reproduced": 0.2719307411715754
+   },
+   "14 Dec holdout": {
+    "published": 0.6285919055558917,
+    "reproduced": 0.6285919055558904
+   },
+   "21 Dec headline": {
+    "published": 0.4956995274000129,
+    "reproduced": 0.49569952740001305
+   }
+  },
+  "paper_dates": {
+   "old_data": {
+    "0": {
+     "2026-11-30": {
+      "held_during_day": [
+       "CRWD",
+       "FTNT",
+       "MRNA",
+       "MU",
+       "PANW"
+      ],
+      "targets_decided": [
+       "AMGN",
+       "CRWD",
+       "MRNA",
+       "REGN",
+       "SHOP"
+      ]
+     },
+     "2026-12-11": {
+      "held_during_day": [
+       "AMGN",
+       "CRWD",
+       "MRNA",
+       "REGN",
+       "SHOP"
+      ],
+      "targets_decided": [
+       "MRNA",
+       "PYPL",
+       "REGN",
+       "ROP",
+       "WDAY"
+      ]
+     }
+    },
+    "1": {
+     "2026-11-30": {
+      "held_during_day": [
+       "CRWD",
+       "DDOG",
+       "FTNT",
+       "MRNA",
+       "PANW"
+      ],
+      "targets_decided": [
+       "CRWD",
+       "MRNA",
+       "PANW",
+       "SHOP",
+       "WDAY"
+      ]
+     },
+     "2026-12-11": {
+      "held_during_day": [
+       "CRWD",
+       "MRNA",
+       "PANW",
+       "SHOP",
+       "WDAY"
+      ],
+      "targets_decided": [
+       "MRNA",
+       "PYPL",
+       "REGN",
+       "ROP",
+       "WDAY"
+      ]
+     }
+    }
+   },
+   "new_data": {
+    "0": {
+     "2026-11-30": {
+      "held_during_day": [
+       "CRWD",
+       "FTNT",
+       "MRNA",
+       "MU",
+       "PANW"
+      ],
+      "targets_decided": [
+       "AMGN",
+       "CRWD",
+       "MRNA",
+       "REGN",
+       "SHOP"
+      ]
+     },
+     "2026-12-11": {
+      "held_during_day": [
+       "AMGN",
+       "CRWD",
+       "MRNA",
+       "REGN",
+       "SHOP"
+      ],
+      "targets_decided": [
+       "MRNA",
+       "PYPL",
+       "REGN",
+       "ROP",
+       "WDAY"
+      ]
+     }
+    },
+    "1": {
+     "2026-11-30": {
+      "held_during_day": [
+       "CRWD",
+       "DDOG",
+       "FTNT",
+       "MRNA",
+       "PANW"
+      ],
+      "targets_decided": [
+       "CRWD",
+       "MRNA",
+       "PANW",
+       "SHOP",
+       "WDAY"
+      ]
+     },
+     "2026-12-11": {
+      "held_during_day": [
+       "CRWD",
+       "MRNA",
+       "PANW",
+       "SHOP",
+       "WDAY"
+      ],
+      "targets_decided": [
+       "MRNA",
+       "PYPL",
+       "REGN",
+       "ROP",
+       "WDAY"
+      ]
+     }
+    }
+   },
+   "same": true
+  }
+ },
+ "config": "config/research/momentum_rotation.yaml",
+ "git_sha": "07824ea",
+ "design_answers": {
+  "signal": "mom_6_1",
+  "top_n": 5,
+  "weighting": "equal",
+  "rebalance": "monthly",
+  "buffer": 2.0,
+  "overlay": "none"
+ },
+ "final_grid_axes": {
+  "signal": [
+   "mom_6_1",
+   "mom_3_1"
+  ],
+  "top_n": [
+   5,
+   10,
+   20
+  ],
+  "overlay": [
+   "none",
+   "trend_210"
+  ],
+  "buffer": [
+   1.0,
+   2.0
+  ]
+ },
+ "frozen_params": {
+  "signal": "mom_6_1",
+  "top_n": 5,
+  "overlay": "none",
+  "buffer": 1.0
+ },
+ "universe_rule": "members per meta/ndx100_membership.csv (Wikipedia change log, 2007-02-01 on) with a price in the store on the day; rank on the decision day among members only",
+ "trial_count": "36 distinct parameter sets (design variants and final grid); the 14 Dec record counted 36",
+ "costs": "5 bp per unit of turnover on the real trades; a change of settings between test years costs another 10 bp; ret_2x doubles both",
+ "returns_csv": "walk-forward test years (settings from earlier years only), then from 2022 the frozen 14 Dec settings; trade one day after the signal"
+}

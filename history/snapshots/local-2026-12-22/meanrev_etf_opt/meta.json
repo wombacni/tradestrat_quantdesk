@@ -1,0 +1,462 @@
+{
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "data_source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/reversal.py",
+ "universe": "SPY, QQQ, IWM and DIA (four large US index funds), a quarter of the money each when a fund closes near the day's low; otherwise cash",
+ "execution": "It reads a day's high, low and close and trades at the close of the next trading day.",
+ "lag": 1,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost; ret_2x and ret_gross are the same path at double and at zero cost",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2011-01-03",
+   "end": "2021-12-31",
+   "n_days": 2769,
+   "point": 0.785117943782992,
+   "lo": 0.2732932223122952,
+   "hi": 1.326342726455474,
+   "double_cost": 0.6506868558149627,
+   "excess_sharpe": 0.785117943782992,
+   "excess_lo": 0.2732932223122952,
+   "excess_hi": 1.326342726455474,
+   "total_sharpe": 0.8393389475188442,
+   "information_ratio": -0.529846756878033,
+   "cagr": 0.08297033944089827,
+   "vol_ann": 0.10107085102464071,
+   "max_drawdown": -0.1741086000336889,
+   "avg_exposure": 0.34579270494763453,
+   "cost_per_year": 0.013591982665222104,
+   "interest_per_year": 0.0035541368725171543,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.8845816538261879,
+   "benchmark_cagr": 0.15057603135766917,
+   "alpha_ann": 0.023457430283729677,
+   "alpha_t": 0.9051639747851953,
+   "beta": 0.3749607002537455,
+   "r2": 0.3909139427859666
+  },
+  "holdout": {
+   "start": "2022-01-03",
+   "end": "2026-12-11",
+   "n_days": 1241,
+   "point": 0.25885399480677557,
+   "lo": -0.5536963265789183,
+   "hi": 1.1471707660669015,
+   "double_cost": 0.11199000397541406,
+   "excess_sharpe": 0.25885399480677557,
+   "excess_lo": -0.5536963265789183,
+   "excess_hi": 1.1471707660669015,
+   "total_sharpe": 0.8489194428975649,
+   "information_ratio": -0.3178739271816778,
+   "cagr": 0.0574287530193025,
+   "vol_ann": 0.06855881603677175,
+   "max_drawdown": -0.0721967133761302,
+   "avg_exposure": 0.2266317485898469,
+   "cost_per_year": 0.010041418211120066,
+   "interest_per_year": 0.030426083803384366,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.38760270764739546,
+   "benchmark_cagr": 0.09763302213204139,
+   "alpha_ann": 0.0062101263161260765,
+   "alpha_t": 0.22464211011986013,
+   "beta": 0.16890993691785772,
+   "r2": 0.1880441356978516
+  }
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": "IWM",
+  "share_of_days": 0.07356608478802992,
+  "longest_run_days": 6,
+  "publish_daily": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row"
+ },
+ "known_biases": [
+  "Yahoo adjusted daily open, high, low and close; highs and lows are the least exact of these fields.",
+  "Costs are a flat charge per trade and side; no price impact.",
+  "The paper account does not trade this version: it reads prices shortly before the close and trades the same day (see the record decided at 15:40).",
+  "The yearly choice changed 5 times in 16 years.",
+  "Which settings are used matters a lot: the old fixed one, also traded a day late, gives 0.43 before 2022 and 0.64 since.",
+  "Costs are 2 basis points a side (4 for IWM)."
+ ],
+ "compare": {
+  "steps": [
+   {
+    "step": "old published",
+    "dev": 0.7951673145335596,
+    "holdout": 0.9812082218603897
+   },
+   {
+    "step": "reproduced: stored prices, old calendar, same close, price only",
+    "dev": 0.7951673145335596,
+    "holdout": 0.9812082218603897
+   },
+   {
+    "step": "traded one day later, settings re-chosen at that timing",
+    "dev": 0.8040809352738625,
+    "holdout": 0.39782229481090037
+   },
+   {
+    "step": "corrected prices, NYSE days only",
+    "dev": 0.8040809352738625,
+    "holdout": 0.4049988293703492
+   },
+   {
+    "step": "T-bill interest on uninvested money (total return)",
+    "dev": 0.8393389475188442,
+    "holdout": 0.8489194428975649
+   },
+   {
+    "step": "Sharpe above the T-bill (final)",
+    "dev": 0.785117943782992,
+    "holdout": 0.25885399480677557
+   }
+  ],
+  "old_figures_reproduced": {
+   "dev": {
+    "published": 0.7951673145335596,
+    "reproduced": 0.7951673145335596
+   },
+   "holdout": {
+    "published": 0.9812082218603897,
+    "reproduced": 0.9812082218603897
+   }
+  },
+  "frozen_0.15_0.5_none_one_day_late": {
+   "note": "the 21 Dec headline; the setting was picked with same-close fills on these years, so it is in sample before 2022",
+   "dev": {
+    "price_only": 0.43676697135818976,
+    "total": 0.4859264789378699,
+    "excess": 0.4272314143731072
+   },
+   "holdout": {
+    "price_only": 0.7433956950456333,
+    "total": 1.124259450466233,
+    "excess": 0.641534525294637
+   }
+  },
+  "fixed_plateau_choice_2008_2021_one_day_late": {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "max_3d",
+    "regime": "spy_above_200d"
+   },
+   "dev": {
+    "price_only": 1.0034584990502098,
+    "total": 1.065630926837115,
+    "excess": 0.9879886177263665
+   },
+   "holdout": {
+    "price_only": 0.4049988293703492,
+    "total": 0.8489194428975649,
+    "excess": 0.25885399480677557
+   }
+  },
+  "first_rule_A1_one_day_late_same_days": {
+   "dev": {
+    "price_only": 0.38485367946122656,
+    "total": 0.4348918433088817,
+    "excess": 0.3759438808794736
+   },
+   "holdout": {
+    "price_only": 0.7881653120703439,
+    "total": 1.1975565605441187,
+    "excess": 0.6852840247581341
+   }
+  },
+  "same_close_walk_forward": {
+   "dev": {
+    "price_only": 0.7951673145335596,
+    "total": 0.8495106916045356,
+    "excess": 0.783887666796276
+   },
+   "holdout": {
+    "price_only": 0.9823970799088946,
+    "total": 1.3529608422366286,
+    "excess": 0.8934026241676417
+   }
+  },
+  "settings_per_test_year": {
+   "one_day_late": {
+    "2011": {
+     "ibs_entry": 0.2,
+     "exit": "above_prior_high",
+     "regime": "none"
+    },
+    "2012": {
+     "ibs_entry": 0.2,
+     "exit": "above_prior_high",
+     "regime": "none"
+    },
+    "2013": {
+     "ibs_entry": 0.25,
+     "exit": "max_3d",
+     "regime": "none"
+    },
+    "2014": {
+     "ibs_entry": 0.25,
+     "exit": "max_3d",
+     "regime": "spy_above_200d"
+    },
+    "2015": {
+     "ibs_entry": 0.25,
+     "exit": "max_3d",
+     "regime": "spy_above_200d"
+    },
+    "2016": {
+     "ibs_entry": 0.25,
+     "exit": "max_3d",
+     "regime": "none"
+    },
+    "2017": {
+     "ibs_entry": 0.25,
+     "exit": "max_3d",
+     "regime": "none"
+    },
+    "2018": {
+     "ibs_entry": 0.25,
+     "exit": "max_3d",
+     "regime": "none"
+    },
+    "2019": {
+     "ibs_entry": 0.2,
+     "exit": "max_3d",
+     "regime": "spy_above_200d"
+    },
+    "2020": {
+     "ibs_entry": 0.15,
+     "exit": "max_3d",
+     "regime": "spy_above_200d"
+    },
+    "2021": {
+     "ibs_entry": 0.15,
+     "exit": "max_3d",
+     "regime": "spy_above_200d"
+    },
+    "2022": {
+     "ibs_entry": 0.15,
+     "exit": "max_3d",
+     "regime": "spy_above_200d"
+    },
+    "2023": {
+     "ibs_entry": 0.15,
+     "exit": "max_3d",
+     "regime": "spy_above_200d"
+    },
+    "2024": {
+     "ibs_entry": 0.15,
+     "exit": "max_3d",
+     "regime": "spy_above_200d"
+    },
+    "2025": {
+     "ibs_entry": 0.15,
+     "exit": "max_3d",
+     "regime": "spy_above_200d"
+    },
+    "2026": {
+     "ibs_entry": 0.15,
+     "exit": "max_3d",
+     "regime": "spy_above_200d"
+    }
+   },
+   "same_close": {
+    "2011": {
+     "ibs_entry": 0.1,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2012": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2013": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2014": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2015": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2016": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2017": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2018": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2019": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2020": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2021": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2022": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2023": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2024": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2025": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2026": {
+     "ibs_entry": 0.1,
+     "exit": "max_3d",
+     "regime": "none"
+    }
+   },
+   "old_14_dec": {
+    "2011": {
+     "ibs_entry": 0.1,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2012": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2013": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2014": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2015": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2016": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2017": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2018": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2019": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2020": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2021": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2022": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2023": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2024": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2025": {
+     "ibs_entry": 0.15,
+     "exit": "ibs_gt_0.5",
+     "regime": "none"
+    },
+    "2026": {
+     "ibs_entry": 0.1,
+     "exit": "max_3d",
+     "regime": "none"
+    }
+   }
+  },
+  "mean_over_60_settings_above_t_bill": {
+   "dev": 0.32851243472168307,
+   "holdout": 0.34348153713104695
+  }
+ },
+ "config": "config/research/meanrev_ext.yaml (optimisation)",
+ "costs": "2 bp per side, IWM 4 bp, on every unit of weight traded",
+ "selection_note": "yearly plateau choice on the Sharpe ratio of the net price return (no interest) of all earlier years, 5 days left out, as in the original run; figures shown are measured above the T-bill",
+ "walk_forward": {
+  "oos_sharpe": 0.7046794471858968,
+  "oos_cagr": 0.06263918923645284,
+  "oos_max_dd": -0.17646475515196147,
+  "oos_n_obs": 4010,
+  "oos_start": "2011-01-03",
+  "oos_end": "2026-12-11",
+  "n_folds": 16,
+  "share_positive_folds": 0.8125,
+  "mean_train_sharpe": 0.5925087471988805,
+  "mean_test_sharpe": 0.7754462142502979,
+  "n_switches": 5,
+  "n_distinct_params": 5,
+  "settings": {
+   "train_years": 3,
+   "test_years": 1,
+   "expanding": true,
+   "embargo_days": 5,
+   "selection": "plateau",
+   "plateau_stat": "mean",
+   "switch_cost_bps": 4,
+   "switch_cost_scaled_by_gross": true
+  }
+ }
+}

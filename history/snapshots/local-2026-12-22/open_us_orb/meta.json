@@ -1,0 +1,189 @@
+{
+ "source": "Local store: 1-minute trade bars of all US exchanges for QQQ (split-adjusted, regular session), T-bill rate FRED DTB3",
+ "data_source": "Local store: 1-minute trade bars of all US exchanges for QQQ (split-adjusted, regular session), T-bill rate FRED DTB3",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/opening_range.py",
+ "universe": "QQQ, at most one trade a day with all the capital, long or short, closed the same day",
+ "execution": "It watches the first minutes after the open, then buys or sells with a market or stop order and closes the same day; no closing price is used to decide.",
+ "lag": 1,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost. The daily cost columns are left out: the cost is a fixed number of points, so cost divided by price would give away the entry price.",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2019-01-04",
+   "end": "2023-12-29",
+   "n_days": 1256,
+   "point": -0.27687660028940486,
+   "lo": -1.0976300134265649,
+   "hi": 0.5561743795887901,
+   "double_cost": -0.49527226851329953,
+   "excess_sharpe": -0.27687660028940486,
+   "excess_lo": -1.0976300134265649,
+   "excess_hi": 0.5561743795887901,
+   "total_sharpe": -0.12502531827363686,
+   "information_ratio": -0.7608399021607679,
+   "cagr": -0.023664223361417713,
+   "vol_ann": 0.12718091128302375,
+   "max_drawdown": -0.36928700643297996,
+   "avg_exposure": 0.9554140127388535,
+   "cost_per_year": 0.02783114384880409,
+   "interest_per_year": 0.01930066082802548,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.7286299234339713,
+   "benchmark_cagr": 0.1618342726516382,
+   "alpha_ann": -0.03360610928177196,
+   "alpha_t": -0.6016076567999895,
+   "beta": -0.010437973109570262,
+   "r2": 0.00029659754338084987
+  },
+  "holdout": {
+   "start": "2024-01-02",
+   "end": "2026-12-11",
+   "n_days": 740,
+   "point": 0.35604495422469357,
+   "lo": -0.7676913830802078,
+   "hi": 1.4233557155774963,
+   "double_cost": 0.21034149391556564,
+   "excess_sharpe": 0.35604495422469357,
+   "excess_lo": -0.7676913830802078,
+   "excess_hi": 1.4233557155774963,
+   "total_sharpe": 0.8064768189013316,
+   "information_ratio": -0.4061751261489008,
+   "cagr": 0.07594746066989821,
+   "vol_ann": 0.0965251978187374,
+   "max_drawdown": -0.09051130362783233,
+   "avg_exposure": 0.9918918918918919,
+   "cost_per_year": 0.014062182499612299,
+   "interest_per_year": 0.04346214864864865,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.7123613776036439,
+   "benchmark_cagr": 0.15645264331199016,
+   "alpha_ann": 0.04308430277477347,
+   "alpha_t": 0.8232764741079115,
+   "beta": -0.07574651922999068,
+   "r2": 0.015998037957401068
+  }
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": null,
+  "share_of_days": 0.0,
+  "longest_run_days": 0,
+  "publish_daily": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row"
+ },
+ "known_biases": [
+  "No market impact or queue position; stop orders are assumed to fill at the trigger price, or at the bar's open if it jumps through, plus a fixed slippage.",
+  "Days with holes in the data are skipped, decided with the whole day's data.",
+  "The same test on the S&P 500 fund (SPY) gives -0.04 in the test years and -0.05 from 2024.",
+  "Bars are trade prices, not quotes; the closing auction is not in them."
+ ],
+ "compare": {
+  "steps": [
+   {
+    "step": "old published",
+    "dev": -0.27687660028940486,
+    "holdout": 0.3560449542246934,
+    "double_cost": -0.18209101128086191
+   },
+   {
+    "step": "old method rebuilt, price only",
+    "dev": -0.27687660028940486,
+    "holdout": 0.3560449542246934,
+    "double_cost": -0.18209101128086191
+   },
+   {
+    "step": "double cost on the same trades as the headline",
+    "dev": -0.27687660028940486,
+    "holdout": 0.3560449542246934,
+    "double_cost": -0.4952722685132994
+   },
+   {
+    "step": "T-bill interest on all capital (total return)",
+    "dev": -0.12502531827363686,
+    "holdout": 0.8064768189013316,
+    "double_cost": -0.34350023321082335
+   },
+   {
+    "step": "Sharpe above the T-bill (final)",
+    "dev": -0.27687660028940486,
+    "holdout": 0.35604495422469357,
+    "double_cost": -0.49527226851329953
+   }
+  ],
+  "old_figures_reproduced": {
+   "dev": {
+    "published": -0.27687660028940486,
+    "reproduced": -0.27687660028940486
+   },
+   "holdout": {
+    "published": 0.3560449542246934,
+    "reproduced": 0.3560449542246934
+   },
+   "double_cost": {
+    "published": -0.18209101128086191,
+    "reproduced": -0.18209101128086191
+   }
+  },
+  "in_sample_fixed_setting_chosen_on_all_years_before_2024": {
+   "params": {
+    "or_minutes": 30,
+    "entry": "open",
+    "stop_atr": 0.5,
+    "exit": "target"
+   },
+   "dev": 0.631273942377222,
+   "holdout": 0.20985456571854116
+  },
+  "position_sized_by_risk_instead": {
+   "note": "yearly choice redone on the risk-sized returns (up to 4 times the capital)",
+   "dev": 0.3269687882475207,
+   "holdout": 0.25355868656232666
+  },
+  "same_test_on_SPY": {
+   "dev": -0.04307728318482673,
+   "holdout": -0.04777054689367761
+  }
+ },
+ "config": "config/strategies.yaml (open_us_orb)",
+ "costs": {
+  "spread": 0.01,
+  "slip_market": 0.005,
+  "slip_stop": 0.01,
+  "commission": 0.0035,
+  "unit": "dollars per share and side"
+ },
+ "sizing": "one unlevered position, notional = capital",
+ "exposure_note": "exposure = 1 on days with a trade; the position is open for part of the day only and never overnight, so all capital earns the T-bill",
+ "disclosure_note": {
+  "share_of_days_from_end_of_range_to_close": 0.41282565130260523,
+  "share_of_days_with_a_trade": 0.968937875751503,
+  "note": "no day shows a full open-to-close move: the overnight move and the opening range are never in the return, so prices cannot be rebuilt"
+ },
+ "walk_forward": {
+  "oos_sharpe": -0.08055403273975235,
+  "oos_cagr": -0.016055818646761533,
+  "oos_max_dd": -0.3801546804484821,
+  "oos_n_obs": 1996,
+  "oos_start": "2019-01-04",
+  "oos_end": "2026-12-11",
+  "n_folds": 8,
+  "share_positive_folds": 0.625,
+  "mean_train_sharpe": 1.2657515683858296,
+  "mean_test_sharpe": 0.09308302709593075,
+  "n_switches": 7,
+  "n_distinct_params": 8,
+  "settings": {
+   "train_years": 3,
+   "test_years": 1,
+   "expanding": false,
+   "embargo_days": 5,
+   "selection": "plateau",
+   "plateau_stat": "mean",
+   "switch_cost_bps": 0.0,
+   "switch_cost_scaled_by_gross": false
+  }
+ }
+}

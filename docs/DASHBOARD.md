@@ -89,26 +89,32 @@ first close pending", and without
 benchmark, holdings, signals, the fills table with slippage in bp, and for the momentum book the top-20 leaders
 with 6-1 return, 52-week-high proximity and which are held; everything is labelled paper trading, not real
 money); the **leaderboard** (one row per strategy, most credible first; tap a column title to sort and read what the
-column means; filters: verdict chips, family and universe; columns: name with family and universe, verdict
-pill, the out-of-sample figure as dot on its 95% range against a zero mark, CAGR, excess CAGR versus the
-benchmark, max drawdown, figure at double cost, deflated Sharpe, trials, a neutral out-of-sample growth
-sparkline, last change; on a phone name, verdict, dot-range and figure only, plus a sort picker); the
+column means; filters: test-result chips, audit verdict, family and universe; columns: name with family and
+universe, test result (pill) with the audit verdict under it (square tag), the headline figure with its sub
+line (total-return Sharpe, "total" for records without a figure above the T-bill, "in sample", "vs
+unchanged" for overlays, "not tradable") and as a dot on its 95% range against a zero mark, CAGR, excess CAGR
+versus the benchmark, max drawdown, figure at double cost, deflated Sharpe, trials, a neutral growth
+sparkline ("no curve" for withheld records), last change; on a phone name, verdicts, dot-range and figure
+only, plus a sort picker. Retired strategies stay listed with a muted name); the
 **risk and return map** (volatility against CAGR, or max drawdown against Sharpe; SPY and QQQ as hollow
 reference points; hover or tap for numbers, a second tap opens the strategy; points hidden by the filters
-are greyed); the **correlation matrix** of out-of-sample daily returns (blank below `min_overlap_days`,
-tap or hover for the pair and its shared days, with a sentence naming the most and least alike pair);
-the **research pipeline** (strategies per stage) and **verdicts** (distribution, tap to filter); the
-**research log** (newest first, before and after figure, ten shown then "Show all"). A strategy in the live
+are greyed; one Sharpe basis for all points); the **correlation matrix** of headline-period daily returns
+(blank below `min_overlap_days`, tap or hover for the pair and its shared days, with a sentence naming the
+most and least alike pair; withheld records have no row); the **research pipeline** (strategies per stage)
+and **test results** (distribution, tap to filter); the **research log** (newest first, before and after
+figure, entries measured before a correction marked superseded, ten shown then "Show all"). A strategy in the live
 config without a research record is listed under "Live config, not yet evaluated" and keeps its old page;
 the daily-backtest growth chart sits in a collapsed block at the bottom.
 
 **Strategy** · `#/s/<id>/<tab>` (`assets/tearsheet.js`). Strategies with a research record get the
 tearsheet, fetched from `data/lab/<id>.json` when the page opens; each tab renders when opened. Header: name,
-verdict pill, stage, the verdict sentence, universe, benchmark, out-of-sample span, run date; a **key
-figures** strip (Sharpe with range, CAGR against the benchmark, excess return, max drawdown against the
-benchmark, information ratio with range, deflated Sharpe with trials; each has an (i) explanation) and a
-period selector (out of sample, holdout, since 2010, full) that switches the figures, the side-by-side
-table and the Risk tiles. Tabs: **Overview** (growth of $1 on a log scale with strategy, benchmark,
+test result, audit verdict with its reason, stage, the verdict sentence, universe, benchmark, "Out of sample"
+or "In sample" span, run date; a **key figures** strip (Sharpe above the T-bill with range and total-return
+Sharpe under it, CAGR against the benchmark, excess return, max drawdown against the benchmark, information
+ratio with range, alpha with t, the figure at double cost, deflated Sharpe with trials; each has an (i)
+explanation), then where they exist the same-close upper bound, the correction (old and new figure) and the
+comparison with the unchanged strategy; a period selector (labels from the record) that switches the figures, the side-by-side
+table and the Risk tiles. Tabs: **Overview** ("What was unseen", "When it trades", growth of $1 on a log scale with strategy, benchmark,
 equal-weight universe and double-cost path and the out-of-sample and holdout spans labelled; underwater
 drawdown; calendar-year bars; side-by-side statistics), **Returns** (monthly heat map, calendar-year table,
 rolling 12-month return, Sharpe and excess, histogram of monthly returns), **Risk** (five deepest drawdowns,
@@ -117,7 +123,7 @@ regimes: market up or down, calm or stormy, named stress windows; VaR, CVaR, cap
 parameter sensitivity heat map with selectable axes and the chosen cell outlined, in-sample against
 out-of-sample scatter with the diagonal, cost curve with break-even, deflated Sharpe explained), **Trades**
 (only with a trade log: statistics, R-multiple histogram, exit reasons, recent trades), **History** (the
-runs with their ranges over time and the strategy's log entries), **Method** (data source, universe, costs,
+runs with their ranges, timing and basis, older ones marked superseded, and the strategy's log entries), **Method** (data source, universe, costs,
 benchmark, caveats and known biases, data notes, the command to reproduce). A strategy that is also in the
 live config has a **Live build** tab with the daily backtest, signals, setup, research and returns of this
 build (`#/s/<id>/live/<perf|signals|setup|research|returns>`; old links such as `#/s/<id>/signals` redirect
@@ -151,15 +157,15 @@ needs no local data store. Weak results are kept on purpose.
    | Field | Meaning |
    |---|---|
    | `id`, `name`, `family` | strategy id (as in `config/strategies.yaml`), display name, family label |
-   | `verdict` | `pass` (lower bound above 0, positive at double cost, deflated Sharpe at least 0.95), `inconclusive` (positive but fails a check), `no_edge` (the range straddles zero), `lags_benchmark` (information ratio vs the benchmark not positive), `loses` (negative, most of the range below zero) |
+   | `verdict` | the test result `pass`, `inconclusive`, `no_edge`, `lags_benchmark` or `loses`; the rule is in [RESULTS.md](RESULTS.md) |
    | `verdict_text` | one plain sentence for the Evidence block |
    | `metric` | `sharpe` or `information_ratio` |
    | `benchmark` | `"SPY"` or `null` |
-   | `point`, `lo`, `hi` | the out-of-sample figure and its 95% bootstrap interval |
+   | `point`, `lo`, `hi` | the headline figure and its 95% bootstrap interval |
    | `double_cost` | the same figure at double trading cost, or `null` |
    | `deflated_sharpe` | or `null` |
    | `n_trials` | variants counted in the deflated Sharpe |
-   | `period` | `[start, end]` of the out-of-sample span |
+   | `period` | `[start, end]` of the headline span |
    | `source` | e.g. "Local store, Yahoo daily bars" |
    | `run_date` | `YYYY-MM-DD` |
    | `caveats` | short list of strings (survivorship, costs not modelled, ...) |
@@ -186,16 +192,18 @@ Written by `quantdesk/lab.py` and `quantdesk/tearsheet.py`. Conventions that hol
 
 - **Units.** Returns, drawdowns, alphas, volatility, tracking error, VaR and capture ratios are
   **decimals** (0.05 = 5%); never percent. Sharpe, Sortino, information ratio, Calmar and beta are
-  plain ratios. Annualisation uses 252 trading days, **no risk-free rate**. CAGR is
-  `prod(1 + r)^(252 / n_days) - 1`.
+  plain ratios. Annualisation uses 252 trading days. `sharpe` is on the total return; `sharpe_excess`
+  is above the T-bill (only for records with an `rf` column). The headline of a record with
+  `sharpe_basis: "excess"` is above the T-bill. CAGR is `prod(1 + r)^(252 / n_days) - 1`.
 - **Dates** are ISO strings `YYYY-MM-DD`. A "month" or "year" is a calendar month or year of the
   daily series, partial first and last periods included.
 - **Null.** No value is ever NaN or infinite; anything not available is `null`. Every field marked
   "may be null" below must be handled; arrays of numbers may contain `null` (for example the first
   12 months of a rolling series).
-- **Out of sample.** `oos_*` fields and the block `periods.oos` describe the **headline period**:
-  the days with `oos` = 1 and `holdout` = 0 (if there is no holdout, `oos` = 1; if no day is flagged, all days). For walk-forward strategies these
-  are the stitched test years. `holdout` is the untouched final period.
+- **Headline period.** `oos_*` fields and the block `periods.oos` describe it: the days with `oos` = 1
+  and `holdout` = 0, or, where parameters were frozen on those years (`in_sample` true, block label
+  "In sample"), every day with `holdout` = 0. `holdout` is the final period; its note says how often
+  it was read.
 - Files are compact JSON. Sizes with ten strategies: `lab.json` about 35 KB, a tearsheet 75 to 140 KB.
 
 ### `lab.json`
@@ -208,10 +216,11 @@ Written by `quantdesk/lab.py` and `quantdesk/tearsheet.py`. Conventions that hol
 | `benchmark_synthetic` | bool | true when the benchmark prices are synthetic: **show a banner, relative numbers are not real** |
 | `strategies` | array | one row per strategy (below), most credible first (verdict, then lower bound) |
 | `correlation` | object | `{ids: [string], names: [string], matrix: [[number or null]], overlap_days: [[int]], min_overlap_days: 60, basis: string}`. Correlation of the headline-period daily returns on the dates both strategies have a return; the diagonal is 1; `null` where fewer than `min_overlap_days` days overlap. Rows and columns follow `ids` (alphabetical). |
-| `risk_return` | object | `{points: [...], reference_period: [start, end]}`. Each point: `id`, `name`, `kind` (`strategy` or `reference`; the references are `SPY` and `QQQ` over `reference_period`, the union of the strategies' headline periods, and are absent when no benchmark prices were loaded), `oos_cagr`, `oos_vol_ann`, `oos_sharpe`, `oos_max_drawdown`, `start`, `end`, `n_days`. Plot volatility on x, CAGR on y. |
+| `risk_return` | object | `{points: [...], reference_period: [start, end]}`. Each point: `id`, `name`, `kind` (`strategy` or `reference`; the references are `SPY` and `QQQ` over `reference_period`, the union of the strategies' headline periods, and are absent when no benchmark prices were loaded), `oos_cagr`, `oos_vol_ann`, `oos_sharpe`, `oos_sharpe_excess` (may be null), `oos_max_drawdown`, `start`, `end`, `n_days`. Plot volatility on x, CAGR on y. |
 | `stage_counts` | object | `{idea, research, candidate, paper, live, retired: int}` |
 | `verdict_counts` | object | `{pass, inconclusive, no_edge, lags_benchmark, loses: int}` |
-| `total_trials` | int | sum of `n_trials` over the strategies (variants looked at) |
+| `total_trials` | int | sum of `n_trials` over the strategies; shared research pools count several times |
+| `trials_counted_once` | int or null | settings tried with each research programme counted once (`config/audit_verdicts.yaml`); the desk shows this one |
 | `log` | array | the research log, every row of `history/lab_log.csv`, oldest first: `{date, id, metric, point, lo, hi, double_cost (number or null), verdict, source, note}` |
 
 **`strategies[]` row.** Fields of the result summary: `id`, `name`, `family` (free text, as the
@@ -223,12 +232,17 @@ out-of-sample figure and its 95% bootstrap interval; `lo` and `hi` may be null),
 (same figure at double costs, may be null), `deflated_sharpe` (may be null), `n_trials` (int, may be
 null), `period` (`[start, end]` of the headline period, may be null), `source` (string),
 `run_date`, `caveats` (array of strings), `holdout` (object or null, as in RESULTS.md).
+Records made since 22 Dec 2026 also carry `lag`, `tradable`, `not_tradable_reason`, `sharpe_basis`,
+`excess_sharpe`, `total_sharpe`, `alpha_ann`, `alpha_t`, `beta`, `in_sample`, `selection`,
+`out_of_sample`, `execution`, `cash_convention`, `daily_file`, `upper_bound`, `audit`, `correction`,
+`supersedes`, `against_base` and `deflated_sharpe_basis`, `_trial_spread`, `_null_variance` (meaning
+in RESULTS.md; null in older records, which the site must handle).
 Added by the build:
 
 | Field | Type | Meaning |
 |---|---|---|
 | `run` | string | name of the run folder the shown record comes from |
-| `runs` | array | every run of this id, oldest first: `{run, run_date, point, lo, hi, verdict, is_latest}` (for the development view) |
+| `runs` | array | every run of this id, oldest first: `{run, run_date, point, lo, hi, verdict, is_latest, metric, lag, sharpe_basis ("total" for old runs), correction}` |
 | `n_runs` | int | `runs.length` |
 | `history` | array | this strategy's rows of the research log: `{date, point, lo, hi, double_cost, verdict, note}` |
 | `last_change` | object or null | the last log row: `{date, note, verdict, previous_verdict (may be null), verdict_changed (bool), point, previous_point (may be null)}` |
@@ -237,13 +251,15 @@ Added by the build:
 | `has_tearsheet` | bool | `lab/<id>.json` exists |
 | `tearsheet_error` | string or null | why the tearsheet could not be built |
 | `spark_oos_growth` | array of 52 numbers, or null | growth of 1 over the headline period, evenly spaced, last point exact |
-| `oos_cagr`, `oos_vol_ann`, `oos_sharpe`, `oos_max_drawdown` | number or null | headline-period statistics of `returns.csv` (decimals; drawdown is negative) |
+| `variant_of` | string or null | for overlay tests, the strategy they change; listed apart on the desk |
+| `oos_cagr`, `oos_vol_ann`, `oos_sharpe`, `oos_sharpe_excess`, `oos_max_drawdown` | number or null | headline-period statistics of the daily returns (decimals; drawdown is negative; `oos_sharpe` on total return). Withheld records have them too |
 | `oos_excess_cagr` | number or null | headline-period CAGR minus the benchmark's CAGR |
 | `oos_information_ratio` | number or null | information ratio against the benchmark, computed from the returns. For a `metric` of `information_ratio` it equals `point`; otherwise it is an extra |
 | `oos_days` | int or null | number of days in the headline period |
 | `benchmark_oos_cagr` | number or null | benchmark CAGR over the same days |
 
-The headline figure on the overview is `point` with its range `lo`..`hi`; `oos_*` come from the
+The headline figure on the overview is `point` with its range `lo`..`hi` (with `tradable` false the
+site shows a dash and the reason instead); `oos_*` come from the
 returns and can differ slightly from `point` because the summary is rounded or was made by the
 author's own code (the build checks them against each other when the files are converted).
 
@@ -253,7 +269,10 @@ Top-level keys: `schema_version`, `id`, `info`, `meta`, `benchmark`, `windows`, 
 `periods`, `curves`, `tables`, `regimes`, `trades`, `sensitivity`, `folds`, `costs`, `data_notes`,
 `runs`, `history`, `last_change` (the last three as in the index row).
 
-**`info`**: the summary fields listed for the index row (`id` to `holdout`) as the author wrote them.
+**`info`**: the summary fields listed for the index row (`id` to `deflated_sharpe_null_variance`) as
+the author wrote them. **Withheld records** (`daily_file` false) have `daily_withheld: true`, a
+`withheld_note`, `curves: null`, `tables.monthly_grid` and `tables.monthly_histogram` null and
+`regimes.stress: []`; the index row has no `spark_oos_growth` and no correlation row.
 
 **`meta`** (any key may be missing): `command` (string, how to reproduce), `known_biases` (array of
 strings), `data_source`, `returns_source` (which series `ret` is), `trades_scope` (string),
@@ -286,7 +305,8 @@ survivorship-biased). Each block:
 *Stats object* (all may be null when undefined): `start`, `end`, `n_days`, `years`, `total_return`,
 `cagr`, `vol_ann`, `sharpe`, `sharpe_lo95`, `sharpe_hi95` (stationary block bootstrap, 95%, 2000
 resamples for the strategy in `oos`, 1000 elsewhere; the benchmark has the interval in `full` and
-`oos` only), `sortino` (mean over downside deviation, target 0), `max_drawdown` (negative),
+`oos` only), `sharpe_excess`, `sharpe_excess_lo95`, `sharpe_excess_hi95` (above the T-bill; only when
+the record has `rf`), `sortino` (mean over downside deviation, target 0), `max_drawdown` (negative),
 `max_drawdown_start` (the peak day), `max_drawdown_trough`, `calmar` (cagr / |max drawdown|),
 `best_day`, `worst_day`, `best_month`, `worst_month`, `positive_months_share`, `skew_daily`,
 `excess_kurtosis_daily`, `var95_daily` and `cvar95_daily` (5th percentile of daily returns and the
@@ -299,7 +319,8 @@ zero, or with a non-zero return if there is no exposure column), `time_in_market
 `alpha_t` (t statistic of the intercept, null for a perfect fit), `tracking_error_ann`,
 `active_return_ann` (mean daily active return times 252), `excess_cagr` (CAGR difference),
 `information_ratio` with `information_ratio_lo95` and `information_ratio_hi95` (annualised Sharpe of
-the active return and its bootstrap interval), `up_capture` and `down_capture` (mean strategy
+the active return and its bootstrap interval; `alpha_ann` here ignores the T-bill, so for records
+with `sharpe_basis: "excess"` the site shows `info.alpha_ann` / `info.holdout.alpha_ann` instead), `up_capture` and `down_capture` (mean strategy
 return over mean benchmark return on benchmark up days and down days; ratios, daily arithmetic
 means), `correlation`, `n_months`, `months_beating_share`, `n_years`, `years_beating_share` (share
 of calendar months and years in which the strategy beat the benchmark; partial years count).

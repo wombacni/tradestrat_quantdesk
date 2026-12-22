@@ -1,0 +1,247 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2004-01-02",
+  "2023-12-29"
+ ],
+ "axes": {
+  "ps_move_small": [
+   2.0,
+   3.0,
+   4.0
+  ],
+  "ps_up_days": [
+   3,
+   4,
+   5
+  ],
+  "ps_move_large": [
+   0.5,
+   1.0
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "ps_move_small": 2.0,
+    "ps_up_days": 3,
+    "ps_move_large": 0.5
+   },
+   "is": -0.12597650786015888,
+   "oos": null,
+   "cagr": 0.007603712708091459,
+   "max_dd": -0.18825530722085682,
+   "trades": 502
+  },
+  {
+   "params": {
+    "ps_move_small": 2.0,
+    "ps_up_days": 3,
+    "ps_move_large": 1.0
+   },
+   "is": 0.09939783367714217,
+   "oos": null,
+   "cagr": 0.016546558294890268,
+   "max_dd": -0.08966679391305088,
+   "trades": 185
+  },
+  {
+   "params": {
+    "ps_move_small": 2.0,
+    "ps_up_days": 4,
+    "ps_move_large": 0.5
+   },
+   "is": -0.07384715845642122,
+   "oos": null,
+   "cagr": 0.011006736349626678,
+   "max_dd": -0.13584208658257202,
+   "trades": 294
+  },
+  {
+   "params": {
+    "ps_move_small": 2.0,
+    "ps_up_days": 4,
+    "ps_move_large": 1.0
+   },
+   "is": 0.1384032135913366,
+   "oos": null,
+   "cagr": 0.01700235238867953,
+   "max_dd": -0.06403791172042106,
+   "trades": 108
+  },
+  {
+   "params": {
+    "ps_move_small": 2.0,
+    "ps_up_days": 5,
+    "ps_move_large": 0.5
+   },
+   "is": -0.2975199876711835,
+   "oos": null,
+   "cagr": 0.0069356322577158735,
+   "max_dd": -0.1701429982091165,
+   "trades": 174
+  },
+  {
+   "params": {
+    "ps_move_small": 2.0,
+    "ps_up_days": 5,
+    "ps_move_large": 1.0
+   },
+   "is": -0.1889758902308872,
+   "oos": null,
+   "cagr": 0.012122056876198606,
+   "max_dd": -0.05644226092317772,
+   "trades": 60
+  },
+  {
+   "params": {
+    "ps_move_small": 3.0,
+    "ps_up_days": 3,
+    "ps_move_large": 0.5
+   },
+   "is": -0.15040301680019638,
+   "oos": null,
+   "cagr": 0.006833754702660677,
+   "max_dd": -0.17074205120371,
+   "trades": 447
+  },
+  {
+   "params": {
+    "ps_move_small": 3.0,
+    "ps_up_days": 3,
+    "ps_move_large": 1.0
+   },
+   "is": 0.019599829685663026,
+   "oos": null,
+   "cagr": 0.014612976464390748,
+   "max_dd": -0.0530417754629956,
+   "trades": 119
+  },
+  {
+   "params": {
+    "ps_move_small": 3.0,
+    "ps_up_days": 4,
+    "ps_move_large": 0.5
+   },
+   "is": -0.08555378862433127,
+   "oos": null,
+   "cagr": 0.01063969078254301,
+   "max_dd": -0.12420327060835101,
+   "trades": 262
+  },
+  {
+   "params": {
+    "ps_move_small": 3.0,
+    "ps_up_days": 4,
+    "ps_move_large": 1.0
+   },
+   "is": 0.007084619321168297,
+   "oos": null,
+   "cagr": 0.014419561898614042,
+   "max_dd": -0.04675392219490393,
+   "trades": 67
+  },
+  {
+   "params": {
+    "ps_move_small": 3.0,
+    "ps_up_days": 5,
+    "ps_move_large": 0.5
+   },
+   "is": -0.29772778574336767,
+   "oos": null,
+   "cagr": 0.007622816111850117,
+   "max_dd": -0.1451792059244572,
+   "trades": 150
+  },
+  {
+   "params": {
+    "ps_move_small": 3.0,
+    "ps_up_days": 5,
+    "ps_move_large": 1.0
+   },
+   "is": -0.21094989111608428,
+   "oos": null,
+   "cagr": 0.012736205462661188,
+   "max_dd": -0.02551116221344485,
+   "trades": 36
+  },
+  {
+   "params": {
+    "ps_move_small": 4.0,
+    "ps_up_days": 3,
+    "ps_move_large": 0.5
+   },
+   "is": -0.13172365416002074,
+   "oos": null,
+   "cagr": 0.0077523763950826385,
+   "max_dd": -0.15100850632828355,
+   "trades": 420
+  },
+  {
+   "params": {
+    "ps_move_small": 4.0,
+    "ps_up_days": 3,
+    "ps_move_large": 1.0
+   },
+   "is": 0.07358560212333258,
+   "oos": null,
+   "cagr": 0.015525735852118805,
+   "max_dd": -0.04981359904384297,
+   "trades": 92
+  },
+  {
+   "params": {
+    "ps_move_small": 4.0,
+    "ps_up_days": 4,
+    "ps_move_large": 0.5
+   },
+   "is": -0.0906421501361883,
+   "oos": null,
+   "cagr": 0.010522760603305592,
+   "max_dd": -0.11046175996606922,
+   "trades": 252
+  },
+  {
+   "params": {
+    "ps_move_small": 4.0,
+    "ps_up_days": 4,
+    "ps_move_large": 1.0
+   },
+   "is": -0.0031761407673131297,
+   "oos": null,
+   "cagr": 0.014296604648363687,
+   "max_dd": -0.0448414940389007,
+   "trades": 57
+  },
+  {
+   "params": {
+    "ps_move_small": 4.0,
+    "ps_up_days": 5,
+    "ps_move_large": 0.5
+   },
+   "is": -0.28129684047603687,
+   "oos": null,
+   "cagr": 0.00805864862599015,
+   "max_dd": -0.14306984218633445,
+   "trades": 146
+  },
+  {
+   "params": {
+    "ps_move_small": 4.0,
+    "ps_up_days": 5,
+    "ps_move_large": 1.0
+   },
+   "is": -0.16733739746073029,
+   "oos": null,
+   "cagr": 0.013168094739800962,
+   "max_dd": -0.02258099402300673,
+   "trades": 32
+  }
+ ],
+ "chosen": {
+  "ps_move_small": 2.0,
+  "ps_up_days": 3,
+  "ps_move_large": 1.0
+ },
+ "n_trials_total": 29
+}

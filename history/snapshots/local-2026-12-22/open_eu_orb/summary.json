@@ -1,0 +1,79 @@
+{
+ "id": "open_eu_orb",
+ "name": "Opening range breakout, DAX",
+ "family": "Opening range",
+ "stage": "research",
+ "verdict": "no_edge",
+ "verdict_text": "Positive, but the 95% range includes zero: luck explains it as well.",
+ "metric": "sharpe",
+ "benchmark": null,
+ "universe": "DAX, at most one trade a day with all the capital, long or short, closed the same day",
+ "point": 0.5099440304262189,
+ "lo": -0.10167432743985284,
+ "hi": 1.1443633771460255,
+ "double_cost": 0.03768693368277441,
+ "deflated_sharpe": 0.00011931408737144828,
+ "deflated_sharpe_basis": "spread of the trial Sharpes in trials.json",
+ "deflated_sharpe_trial_spread": 0.00011931408737144828,
+ "deflated_sharpe_null_variance": 0.08414535626473724,
+ "n_trials": 184,
+ "period": [
+  "2016-10-04",
+  "2023-12-29"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Dukascopy Germany 40 CFD 1-minute bid quotes, T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.5099440304262189,
+ "total_sharpe": 0.6625391535381925,
+ "alpha_ann": 0.06347909224933414,
+ "alpha_t": 1.5075823151050396,
+ "beta": -0.04438063060970018,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "Settings were re-chosen every year from earlier years only. Two choices (a 60-minute range and a wider stop) were added after a first look at these years; the years from 2024 had been read before.",
+ "execution": "It watches the first minutes after the open, then buys or sells with a market or stop order and closes the same day; no closing price is used to decide.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "holdout": {
+  "period": [
+   "2024-01-02",
+   "2026-12-11"
+  ],
+  "point": 0.6002307218374939,
+  "lo": -0.592776003757653,
+  "hi": 1.61524079537957,
+  "read_count": 2,
+  "double_cost": 0.18060661053511046,
+  "excess_sharpe": 0.6002307218374939,
+  "total_sharpe": 1.0845618976260099,
+  "alpha_ann": 0.058958120264476645,
+  "alpha_t": 1.0320834801521623
+ },
+ "upper_bound": null,
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "hold",
+  "reason": "The same rule as the DAX futures version at higher cost; almost nothing is left at double cost."
+ },
+ "correction": "Double cost and the deflated Sharpe now describe the same trades as the headline, spare cash earns T-bills, the years from 2024 stand alone.",
+ "supersedes": {
+  "run": "local-2026-12",
+  "metric": "sharpe",
+  "point": 0.509944030426219,
+  "lo": -0.1016743274398528,
+  "hi": 1.1443633771460258,
+  "double_cost": -0.15800493435169485,
+  "deflated_sharpe": 3.7225869586285987e-07,
+  "verdict": "inconclusive",
+  "sharpe_basis": "total",
+  "holdout": null
+ },
+ "caveats": [
+  "Prices are a broker's bid quote for a contract on the DAX (CFD), not the Xetra index or the future.",
+  "Costs are those of a CFD account, about 3 index points for a buy and a sale."
+ ]
+}

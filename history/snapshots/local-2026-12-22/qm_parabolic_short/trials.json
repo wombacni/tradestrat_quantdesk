@@ -1,0 +1,253 @@
+{
+ "metric": "sharpe",
+ "basis": "headline metric on the headline window, same lag and conventions as the headline",
+ "window": [
+  "2004-01-02",
+  "2023-12-29"
+ ],
+ "n_trials_counted": 29,
+ "trials": [
+  {
+   "params": {
+    "ps_move_small": 2.0,
+    "ps_up_days": 3,
+    "ps_move_large": 0.5
+   },
+   "sharpe": -0.12597650786015888
+  },
+  {
+   "params": {
+    "ps_move_small": 2.0,
+    "ps_up_days": 3,
+    "ps_move_large": 1.0
+   },
+   "sharpe": 0.09939783367714217
+  },
+  {
+   "params": {
+    "ps_move_small": 2.0,
+    "ps_up_days": 4,
+    "ps_move_large": 0.5
+   },
+   "sharpe": -0.07384715845642122
+  },
+  {
+   "params": {
+    "ps_move_small": 2.0,
+    "ps_up_days": 4,
+    "ps_move_large": 1.0
+   },
+   "sharpe": 0.1384032135913366
+  },
+  {
+   "params": {
+    "ps_move_small": 2.0,
+    "ps_up_days": 5,
+    "ps_move_large": 0.5
+   },
+   "sharpe": -0.2975199876711835
+  },
+  {
+   "params": {
+    "ps_move_small": 2.0,
+    "ps_up_days": 5,
+    "ps_move_large": 1.0
+   },
+   "sharpe": -0.1889758902308872
+  },
+  {
+   "params": {
+    "ps_move_small": 3.0,
+    "ps_up_days": 3,
+    "ps_move_large": 0.5
+   },
+   "sharpe": -0.15040301680019638
+  },
+  {
+   "params": {
+    "ps_move_small": 3.0,
+    "ps_up_days": 3,
+    "ps_move_large": 1.0
+   },
+   "sharpe": 0.019599829685663026
+  },
+  {
+   "params": {
+    "ps_move_small": 3.0,
+    "ps_up_days": 4,
+    "ps_move_large": 0.5
+   },
+   "sharpe": -0.08555378862433127
+  },
+  {
+   "params": {
+    "ps_move_small": 3.0,
+    "ps_up_days": 4,
+    "ps_move_large": 1.0
+   },
+   "sharpe": 0.007084619321168297
+  },
+  {
+   "params": {
+    "ps_move_small": 3.0,
+    "ps_up_days": 5,
+    "ps_move_large": 0.5
+   },
+   "sharpe": -0.29772778574336767
+  },
+  {
+   "params": {
+    "ps_move_small": 3.0,
+    "ps_up_days": 5,
+    "ps_move_large": 1.0
+   },
+   "sharpe": -0.21094989111608428
+  },
+  {
+   "params": {
+    "ps_move_small": 4.0,
+    "ps_up_days": 3,
+    "ps_move_large": 0.5
+   },
+   "sharpe": -0.13172365416002074
+  },
+  {
+   "params": {
+    "ps_move_small": 4.0,
+    "ps_up_days": 3,
+    "ps_move_large": 1.0
+   },
+   "sharpe": 0.07358560212333258
+  },
+  {
+   "params": {
+    "ps_move_small": 4.0,
+    "ps_up_days": 4,
+    "ps_move_large": 0.5
+   },
+   "sharpe": -0.0906421501361883
+  },
+  {
+   "params": {
+    "ps_move_small": 4.0,
+    "ps_up_days": 4,
+    "ps_move_large": 1.0
+   },
+   "sharpe": -0.0031761407673131297
+  },
+  {
+   "params": {
+    "ps_move_small": 4.0,
+    "ps_up_days": 5,
+    "ps_move_large": 0.5
+   },
+   "sharpe": -0.28129684047603687
+  },
+  {
+   "params": {
+    "ps_move_small": 4.0,
+    "ps_up_days": 5,
+    "ps_move_large": 1.0
+   },
+   "sharpe": -0.16733739746073029
+  },
+  {
+   "params": {
+    "design_variant": {
+     "min_price": 3,
+     "mode": "parabolic_short"
+    }
+   },
+   "sharpe": -0.17656361990623748
+  },
+  {
+   "params": {
+    "design_variant": {
+     "min_dollar_volume": 2000000.0,
+     "mode": "parabolic_short"
+    }
+   },
+   "sharpe": -0.10932554010589844
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "parabolic_short"
+    }
+   },
+   "sharpe": -0.15040301680019638
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "parabolic_short",
+     "ps_move_small": 1.0
+    }
+   },
+   "sharpe": -0.2972807207761107
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "parabolic_short",
+     "ps_move_small": 2.0
+    }
+   },
+   "sharpe": -0.12597650786015888
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "parabolic_short",
+     "ps_up_days": 5
+    }
+   },
+   "sharpe": -0.29772778574336767
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "parabolic_short",
+     "ps_window": 10
+    }
+   },
+   "sharpe": 0.17247712946625618
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "parabolic_short",
+     "ps_move_large": 1.0
+    }
+   },
+   "sharpe": 0.019599829685663026
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "parabolic_short",
+     "ps_entry": "low_break"
+    }
+   },
+   "sharpe": -0.2134440004859716
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "parabolic_short",
+     "ps_target": 20
+    }
+   },
+   "sharpe": -0.19723226969489427
+  },
+  {
+   "params": {
+    "design_variant": {
+     "min_dollar_volume": 20000000.0,
+     "mode": "parabolic_short"
+    }
+   },
+   "sharpe": -0.14311159452788175
+  }
+ ]
+}

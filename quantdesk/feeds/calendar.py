@@ -62,7 +62,8 @@ def holidays(mic: str, y: int) -> set[date]:
     if mic in US:
         h = {_nth_weekday(y, 1, 0, 3), _nth_weekday(y, 2, 0, 3), easter(y) - timedelta(days=2),
              _last_weekday(y, 5, 0), _nth_weekday(y, 9, 0, 1), _nth_weekday(y, 11, 3, 4)}
-        for md in ((6, 19), (7, 4), (12, 25)):
+        fixed = [(7, 4), (12, 25)] + ([(6, 19)] if y >= 2022 else [])   # first closed 20 Jun 2022
+        for md in fixed:
             o = _observed(date(y, *md))
             if o:
                 h.add(o)

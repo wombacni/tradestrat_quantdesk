@@ -1,0 +1,70 @@
+{
+ "id": "meanrev_index_etf",
+ "name": "Index ETFs, buy after a weak close",
+ "family": "meanrev_index",
+ "stage": "retired",
+ "verdict": "no_edge",
+ "verdict_text": "Positive, but the 95% range includes zero: luck explains it as well.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "universe": "SPY, QQQ, IWM and DIA (four large US index funds), a quarter of the money each when a fund closes near the day's low; otherwise cash",
+ "point": 0.30377290028933535,
+ "lo": -0.052618177754045,
+ "hi": 0.7305615114203912,
+ "double_cost": 0.11105825904687422,
+ "deflated_sharpe": 0.36679024275962413,
+ "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+ "deflated_sharpe_trial_spread": 0.594248205339928,
+ "deflated_sharpe_null_variance": 0.36679024275962413,
+ "n_trials": 12,
+ "period": [
+  "2008-01-02",
+  "2026-12-11"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.30377290028933535,
+ "total_sharpe": 0.45058577952391227,
+ "alpha_ann": 7.65129112785384e-05,
+ "alpha_t": 0.00398918015326468,
+ "beta": 0.28368565313490474,
+ "in_sample": true,
+ "selection": "frozen_in_sample",
+ "out_of_sample": "Nothing here is unseen: this rule was the best of four tried on these same years, after an earlier first look at the data.",
+ "execution": "It reads a day's high, low and close and trades at the close of the next trading day.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "holdout": null,
+ "upper_bound": {
+  "point": 0.7526994879238537,
+  "metric": "sharpe",
+  "basis": "excess",
+  "label": "same-close fill, cannot be traded"
+ },
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "retire",
+  "reason": "The published result needed the closing price it traded at; one day later nothing is left beyond the market."
+ },
+ "correction": "Before, it bought at the same closing price that set off the signal. Now it trades one day later, spare cash earns T-bills and Sharpe is measured above T-bills.",
+ "supersedes": {
+  "run": "local-2026-12",
+  "metric": "sharpe",
+  "point": 0.78,
+  "lo": 0.469,
+  "hi": 1.075,
+  "double_cost": 0.587,
+  "deflated_sharpe": 0.952,
+  "verdict": "inconclusive",
+  "sharpe_basis": "total",
+  "holdout": null
+ },
+ "caveats": [
+  "The rule shown was picked from four rules tried on the same years.",
+  "Costs are 2 basis points a side (4 for IWM)."
+ ]
+}

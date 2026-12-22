@@ -10,7 +10,7 @@ members are never used for the past. Names:
   ``scripts/fetch_data.py ndx`` from Wikipedia's change log), from 2007-02-01 on only. Before that
   date nothing is a member: there is no free point-in-time list and none is invented.
 - ``liquid_us``: the 1,000 US stocks of the store with the highest trailing 63-day (at least 50
-  observed days) median dollar volume (adjusted close x volume) among those with a raw close
+  observed days) median dollar volume (``store.dollar_volume``) among those with a raw close
   above $5, decided with data up to and including the date. The store has no delisted stocks,
   so this list is survivorship-biased.
 - ``sector_etfs``: the SPDR sector ETFs (a member once it has a price).
@@ -91,7 +91,8 @@ def _liquid_us(index: pd.DatetimeIndex, store=None) -> pd.DataFrame:
     cand = [t for t in uni.loc[uni["type"] == "stock", "ticker"] if t in have] if len(uni) else []
     f = _closes(cand, store, ("close", "close_raw", "volume"))
     close, raw, vol = (f[k].reindex(index) for k in ("close", "close_raw", "volume"))
-    dv = (close * vol).rolling(LIQUID_WINDOW, min_periods=LIQUID_MIN_OBS).median()
+    dv = store_mod.dollar_volume(close, raw, vol)
+    dv = dv.rolling(LIQUID_WINDOW, min_periods=LIQUID_MIN_OBS).median()
     dv = dv.where(raw > LIQUID_MIN_PRICE).where(close.notna())
     rank = dv.rank(axis=1, ascending=False, method="first")
     return (rank <= LIQUID_N)

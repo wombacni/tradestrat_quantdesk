@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Research records corrected (22 Dec 2026):** all 49 records recomputed with unchanged rules after an audit. Every strategy now trades at a price it could have had, settings are re-chosen from earlier years only, idle cash earns T-bills and the Sharpe ratio is measured above them; wrong-company price series, broken spin-off days and a liquidity filter that saw later dividends are fixed. No strategy passes. The strategies page shows the audit's advice (improve, hold, retire) with a reason and says what was unseen, when each rule trades and how many settings were tried; the paper account is unchanged. Before and after: docs/research/next-level/corrections.md.
 - **Paper trading, fixes from the first dry run on the real account:** share classes such as BF-B are sent the way Alpaca writes them, one unknown symbol no longer stops the job, price history respects the free plan's 15-minute limit, and dual momentum is no longer skipped for having only three ETFs.
 - **Paper book starts on 22 Dec 2026** instead of 4 Jan 2027, at the owner's request. The market clock now also runs through the night, so a trading day does not depend on when GitHub starts it in the morning.
 - **Paper book, approval:** the owner's explicit yes in chat is enough to take a change into the forward test; the GitHub approval workflow is gone. Version, research record, tests and the log of versions stay. All six books are approved.

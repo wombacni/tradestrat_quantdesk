@@ -1,0 +1,756 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2008-01-01",
+  "2021-12-31"
+ ],
+ "axes": {
+  "ibs_entry": [
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3
+  ],
+  "exit": [
+   "next_close",
+   "above_prior_high",
+   "ibs_gt_0.5",
+   "max_3d"
+  ],
+  "regime": [
+   "none",
+   "spy_above_200d",
+   "vix_above_1y_median"
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "next_close",
+    "regime": "none"
+   },
+   "is": 0.056309808767022775,
+   "oos": 0.9221969966655249,
+   "cagr": 0.006696624807128959,
+   "max_dd": -0.22712365738689477,
+   "trades": 1260
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "next_close",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.11193096459467433,
+   "oos": 0.8828372644098382,
+   "cagr": 0.009105851242753316,
+   "max_dd": -0.09858280690322785,
+   "trades": 866
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "next_close",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.050332547342289084,
+   "oos": 0.4822879076959215,
+   "cagr": 0.006303265662538804,
+   "max_dd": -0.23235164042686807,
+   "trades": 813
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "above_prior_high",
+    "regime": "none"
+   },
+   "is": 0.4350591148044088,
+   "oos": 0.7186358830701839,
+   "cagr": 0.053724546033826925,
+   "max_dd": -0.29456055934616654,
+   "trades": 984
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "above_prior_high",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.6833789167864261,
+   "oos": 0.5494814376242414,
+   "cagr": 0.054260142658809185,
+   "max_dd": -0.13359696252844588,
+   "trades": 711
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "above_prior_high",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.26148545136391316,
+   "oos": 0.4681449939452533,
+   "cagr": 0.02973949931051778,
+   "max_dd": -0.3022743960565021,
+   "trades": 628
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "is": 0.08363242461414977,
+   "oos": 0.6514906509080441,
+   "cagr": 0.00892302117054422,
+   "max_dd": -0.29335132427444366,
+   "trades": 1192
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "ibs_gt_0.5",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.4363278134779292,
+   "oos": 0.4424700503611585,
+   "cagr": 0.02560694697789634,
+   "max_dd": -0.10593848889381918,
+   "trades": 823
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "ibs_gt_0.5",
+    "regime": "vix_above_1y_median"
+   },
+   "is": -0.005022304145433477,
+   "oos": 0.34504028649079116,
+   "cagr": 0.0009748467534402838,
+   "max_dd": -0.3323126610427347,
+   "trades": 769
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "max_3d",
+    "regime": "none"
+   },
+   "is": 0.41510415621729724,
+   "oos": 0.7704140777555711,
+   "cagr": 0.046685911838019845,
+   "max_dd": -0.31052574981166803,
+   "trades": 1077
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "max_3d",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.7331154505235914,
+   "oos": 0.47325139845205466,
+   "cagr": 0.04847077944313516,
+   "max_dd": -0.10264730544071587,
+   "trades": 762
+  },
+  {
+   "params": {
+    "ibs_entry": 0.1,
+    "exit": "max_3d",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.25760148198853394,
+   "oos": 0.46918005972960014,
+   "cagr": 0.027315997208063214,
+   "max_dd": -0.32047471242091097,
+   "trades": 686
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "next_close",
+    "regime": "none"
+   },
+   "is": 0.16364521126818318,
+   "oos": 0.8972033586883226,
+   "cagr": 0.01670182351347127,
+   "max_dd": -0.2295647191744844,
+   "trades": 1684
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "next_close",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.17534129148201988,
+   "oos": 0.4393518407567196,
+   "cagr": 0.01268965488976237,
+   "max_dd": -0.10513926337375412,
+   "trades": 1169
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "next_close",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.1589266116023499,
+   "oos": 0.5533369057561526,
+   "cagr": 0.01595308531018813,
+   "max_dd": -0.21629433588692482,
+   "trades": 1047
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "above_prior_high",
+    "regime": "none"
+   },
+   "is": 0.5437630850322234,
+   "oos": 0.6769874815000315,
+   "cagr": 0.07438915902959509,
+   "max_dd": -0.30212655254229526,
+   "trades": 1240
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "above_prior_high",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.6936934155845976,
+   "oos": 0.3840456136858117,
+   "cagr": 0.06169114135874443,
+   "max_dd": -0.15403488873832394,
+   "trades": 898
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "above_prior_high",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.3801939683525759,
+   "oos": 0.46984624546041065,
+   "cagr": 0.04748637781762399,
+   "max_dd": -0.29272575637779386,
+   "trades": 768
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "is": 0.2455506737180675,
+   "oos": 0.641534525294637,
+   "cagr": 0.026603015457211,
+   "max_dd": -0.2337919742165655,
+   "trades": 1574
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.4698210042976693,
+   "oos": 0.26036358142488236,
+   "cagr": 0.030936542889394847,
+   "max_dd": -0.13521969167353487,
+   "trades": 1095
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "ibs_gt_0.5",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.14788747027569277,
+   "oos": 0.3576769618514698,
+   "cagr": 0.01549771138482714,
+   "max_dd": -0.2898202801791512,
+   "trades": 984
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "max_3d",
+    "regime": "none"
+   },
+   "is": 0.5331748570531184,
+   "oos": 0.7418416082566756,
+   "cagr": 0.06811326843114784,
+   "max_dd": -0.3763366128454463,
+   "trades": 1361
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "max_3d",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.8036535254577095,
+   "oos": 0.25885399480677557,
+   "cagr": 0.06012006163857908,
+   "max_dd": -0.13014653002584653,
+   "trades": 975
+  },
+  {
+   "params": {
+    "ibs_entry": 0.15,
+    "exit": "max_3d",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.38303537695722745,
+   "oos": 0.47075664662584255,
+   "cagr": 0.04520463246423323,
+   "max_dd": -0.3586272823456145,
+   "trades": 836
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "next_close",
+    "regime": "none"
+   },
+   "is": 0.2060056952384327,
+   "oos": 0.6852840247581341,
+   "cagr": 0.021882662697206623,
+   "max_dd": -0.2253022370764567,
+   "trades": 2092
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "next_close",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.17653807074514632,
+   "oos": 0.1403975698994744,
+   "cagr": 0.013557290027827351,
+   "max_dd": -0.1209753519297726,
+   "trades": 1462
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "next_close",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.2272504560694269,
+   "oos": 0.34515146992087237,
+   "cagr": 0.023495407262987378,
+   "max_dd": -0.2294800701032016,
+   "trades": 1271
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "above_prior_high",
+    "regime": "none"
+   },
+   "is": 0.5458421579727271,
+   "oos": 0.5280521669869987,
+   "cagr": 0.08014313352863511,
+   "max_dd": -0.31793796531795493,
+   "trades": 1473
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "above_prior_high",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.6604948575068937,
+   "oos": 0.31043661706704967,
+   "cagr": 0.06246669660830628,
+   "max_dd": -0.15311290264604704,
+   "trades": 1078
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "above_prior_high",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.3893841450201483,
+   "oos": 0.33071193414886335,
+   "cagr": 0.051838533295993416,
+   "max_dd": -0.30481714664397985,
+   "trades": 884
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "is": 0.25499009605610623,
+   "oos": 0.49033785905506855,
+   "cagr": 0.02894325982713486,
+   "max_dd": -0.26124442489831157,
+   "trades": 1942
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "ibs_gt_0.5",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.3862190197028485,
+   "oos": 0.08918325380691611,
+   "cagr": 0.028074125639711234,
+   "max_dd": -0.1346621179704076,
+   "trades": 1370
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "ibs_gt_0.5",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.15674208956378227,
+   "oos": 0.1770694540529366,
+   "cagr": 0.01682623075018541,
+   "max_dd": -0.3028799903064011,
+   "trades": 1181
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "max_3d",
+    "regime": "none"
+   },
+   "is": 0.4985862111709606,
+   "oos": 0.5096843779721882,
+   "cagr": 0.06848319187721041,
+   "max_dd": -0.3985333075202987,
+   "trades": 1602
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "max_3d",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.7677117403118647,
+   "oos": 0.041765179244380966,
+   "cagr": 0.06284827243005053,
+   "max_dd": -0.14112417287521828,
+   "trades": 1162
+  },
+  {
+   "params": {
+    "ibs_entry": 0.2,
+    "exit": "max_3d",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.33222604329255895,
+   "oos": 0.24530440841003828,
+   "cagr": 0.04147605368347351,
+   "max_dd": -0.3841327983689994,
+   "trades": 962
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "next_close",
+    "regime": "none"
+   },
+   "is": 0.17525515883891593,
+   "oos": 0.49021864556240063,
+   "cagr": 0.019202628477189343,
+   "max_dd": -0.24413488264893302,
+   "trades": 2409
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "next_close",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.1508082150584725,
+   "oos": 0.05105779471664831,
+   "cagr": 0.012597584007514095,
+   "max_dd": -0.1184530526294778,
+   "trades": 1725
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "next_close",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.16148644754448271,
+   "oos": 0.18525820341443594,
+   "cagr": 0.017280353842118457,
+   "max_dd": -0.26396394732608364,
+   "trades": 1409
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "above_prior_high",
+    "regime": "none"
+   },
+   "is": 0.4972952572605565,
+   "oos": 0.35895522662485924,
+   "cagr": 0.07496521935447253,
+   "max_dd": -0.3377582832917625,
+   "trades": 1641
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "above_prior_high",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.5541141828426942,
+   "oos": 0.2613050378589623,
+   "cagr": 0.05575146769992467,
+   "max_dd": -0.14596877486105242,
+   "trades": 1222
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "above_prior_high",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.3701101353054808,
+   "oos": 0.1505676174351839,
+   "cagr": 0.050400689847815316,
+   "max_dd": -0.32930410600615645,
+   "trades": 951
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "is": 0.1871188529811406,
+   "oos": 0.30295187608759894,
+   "cagr": 0.02119001004071963,
+   "max_dd": -0.27958362020156124,
+   "trades": 2244
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "ibs_gt_0.5",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.23725271646047755,
+   "oos": 0.010764307289841755,
+   "cagr": 0.019447468403691826,
+   "max_dd": -0.1269095795367321,
+   "trades": 1619
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "ibs_gt_0.5",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.09323486904793896,
+   "oos": 0.006114826036115882,
+   "cagr": 0.009610365395551712,
+   "max_dd": -0.31400067405780674,
+   "trades": 1311
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "max_3d",
+    "regime": "none"
+   },
+   "is": 0.44967628118282915,
+   "oos": 0.31611920479872363,
+   "cagr": 0.06378150506186242,
+   "max_dd": -0.4119150131500654,
+   "trades": 1786
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "max_3d",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.6714714783278539,
+   "oos": 0.04853174932634096,
+   "cagr": 0.05940138303035347,
+   "max_dd": -0.14910183720649417,
+   "trades": 1320
+  },
+  {
+   "params": {
+    "ibs_entry": 0.25,
+    "exit": "max_3d",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.29833475756295247,
+   "oos": 0.03705255939950054,
+   "cagr": 0.038002809096481904,
+   "max_dd": -0.4081559461890747,
+   "trades": 1027
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "next_close",
+    "regime": "none"
+   },
+   "is": 0.08307885569209623,
+   "oos": 0.2395291064476802,
+   "cagr": 0.008180531025586024,
+   "max_dd": -0.29708120794574855,
+   "trades": 2721
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "next_close",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.0301451141226278,
+   "oos": -0.13840935765415274,
+   "cagr": 0.005381269841652658,
+   "max_dd": -0.1601872039448824,
+   "trades": 1992
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "next_close",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.10156509987175887,
+   "oos": 0.019955649877367393,
+   "cagr": 0.010587832272521025,
+   "max_dd": -0.29708120794574844,
+   "trades": 1551
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "above_prior_high",
+    "regime": "none"
+   },
+   "is": 0.45896687305373796,
+   "oos": 0.3263591875868096,
+   "cagr": 0.0694584280563939,
+   "max_dd": -0.33442714813594077,
+   "trades": 1781
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "above_prior_high",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.4768492840272529,
+   "oos": 0.24904280004519114,
+   "cagr": 0.049831771955419324,
+   "max_dd": -0.1469973768543953,
+   "trades": 1342
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "above_prior_high",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.3444374497710221,
+   "oos": 0.08818119185220646,
+   "cagr": 0.0470995299847945,
+   "max_dd": -0.33442714813594077,
+   "trades": 1027
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "ibs_gt_0.5",
+    "regime": "none"
+   },
+   "is": 0.11518980024635414,
+   "oos": 0.1682194095621958,
+   "cagr": 0.012061372192151643,
+   "max_dd": -0.30963382772814196,
+   "trades": 2540
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "ibs_gt_0.5",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.09591019365079684,
+   "oos": -0.014834011748858891,
+   "cagr": 0.009882191505278914,
+   "max_dd": -0.18991567038504087,
+   "trades": 1872
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "ibs_gt_0.5",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.0629472665675787,
+   "oos": -0.07666961534288572,
+   "cagr": 0.005798244546443065,
+   "max_dd": -0.31557809181258634,
+   "trades": 1448
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "max_3d",
+    "regime": "none"
+   },
+   "is": 0.4407554402736929,
+   "oos": 0.26083484360162495,
+   "cagr": 0.06389470165847899,
+   "max_dd": -0.4097718820627877,
+   "trades": 1913
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "max_3d",
+    "regime": "spy_above_200d"
+   },
+   "is": 0.5201473132355913,
+   "oos": 0.0286479235898187,
+   "cagr": 0.04916533275551105,
+   "max_dd": -0.1659581612246993,
+   "trades": 1438
+  },
+  {
+   "params": {
+    "ibs_entry": 0.3,
+    "exit": "max_3d",
+    "regime": "vix_above_1y_median"
+   },
+   "is": 0.31466214030753953,
+   "oos": 0.01852996495637026,
+   "cagr": 0.04111106348264393,
+   "max_dd": -0.40599911610685,
+   "trades": 1094
+  }
+ ],
+ "chosen": {
+  "ibs_entry": 0.15,
+  "exit": "max_3d",
+  "regime": "spy_above_200d"
+ },
+ "n_trials_total": 72,
+ "note": "is = Sharpe above the T-bill 2008-2021 of that setting held fixed, traded one day later; oos = the same from 2022, shown for information only"
+}

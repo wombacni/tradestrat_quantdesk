@@ -1,0 +1,1021 @@
+{
+ "metric": "sharpe",
+ "basis": "headline metric on the headline window, same lag and conventions as the headline",
+ "window": [
+  "2004-01-02",
+  "2023-12-29"
+ ],
+ "n_trials_counted": 113,
+ "trials": [
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 2.0,
+    "trail_ma": 10
+   },
+   "sharpe": -0.6279868868205163
+  },
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 2.0,
+    "trail_ma": 20
+   },
+   "sharpe": -0.6172362183410081
+  },
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 3.0,
+    "trail_ma": 10
+   },
+   "sharpe": -0.7569465980358695
+  },
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 3.0,
+    "trail_ma": 20
+   },
+   "sharpe": -0.7555151285249445
+  },
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 4.0,
+    "trail_ma": 10
+   },
+   "sharpe": -0.786627326001069
+  },
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 4.0,
+    "trail_ma": 20
+   },
+   "sharpe": -0.7843081096111109
+  },
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 5.0,
+    "trail_ma": 10
+   },
+   "sharpe": -0.7263742799341223
+  },
+  {
+   "params": {
+    "base_min": 5,
+    "base_depth_adr": 5.0,
+    "trail_ma": 20
+   },
+   "sharpe": -0.744401101635606
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 2.0,
+    "trail_ma": 10
+   },
+   "sharpe": -0.0009852734264435474
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 2.0,
+    "trail_ma": 20
+   },
+   "sharpe": -0.14379633088516297
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 3.0,
+    "trail_ma": 10
+   },
+   "sharpe": -0.10236430350792573
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 3.0,
+    "trail_ma": 20
+   },
+   "sharpe": -0.11939910580868053
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 4.0,
+    "trail_ma": 10
+   },
+   "sharpe": -0.20741172502116068
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 4.0,
+    "trail_ma": 20
+   },
+   "sharpe": -0.22101384884742825
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 5.0,
+    "trail_ma": 10
+   },
+   "sharpe": -0.24297876899162876
+  },
+  {
+   "params": {
+    "base_min": 10,
+    "base_depth_adr": 5.0,
+    "trail_ma": 20
+   },
+   "sharpe": -0.27090684411918364
+  },
+  {
+   "params": {
+    "design_variant": {
+     "min_price": 3,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.2169629240811891
+  },
+  {
+   "params": {
+    "design_variant": {
+     "min_dollar_volume": 2000000.0,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.14460208058134819
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.10235776472015126
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 3,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.13099245842039137
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 4,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.12428891655588581
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.11726549699790001
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 8,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.3278650936719713
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 8,
+     "mode": "breakout",
+     "mom_windows": [
+      21
+     ]
+    }
+   },
+   "sharpe": -0.44833462492248033
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 8,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.25654257121412327
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 8,
+     "mode": "breakout",
+     "mom_windows": [
+      126
+     ]
+    }
+   },
+   "sharpe": -0.2122928644571526
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 8,
+     "mode": "breakout",
+     "top_pct": 0.01
+    }
+   },
+   "sharpe": -0.4492967731332299
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 8,
+     "mode": "breakout",
+     "top_pct": 0.05
+    }
+   },
+   "sharpe": -0.2426678076628997
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 8,
+     "mode": "breakout",
+     "top_pct": 0.1
+    }
+   },
+   "sharpe": -0.20557199480003882
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 8,
+     "base_depth_adr": 2.0,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.21679958897674462
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 8,
+     "base_depth_adr": 4.0,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.14661611421721035
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 8,
+     "ma": 10,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.21728000982711165
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 8,
+     "ma": 50,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.25654257121412327
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 8,
+     "higher_lows": false,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.3881736419057718
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 8,
+     "contraction": 0.8,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.1782965954731514
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 8,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ],
+     "prior_move": 0.5
+    }
+   },
+   "sharpe": -0.25654257121412327
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "mode": "breakout",
+     "mom_windows": [
+      21
+     ]
+    }
+   },
+   "sharpe": -0.23536718712824234
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.05441475784636439
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "mode": "breakout",
+     "mom_windows": [
+      126
+     ]
+    }
+   },
+   "sharpe": -0.060672143456157686
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "mode": "breakout",
+     "top_pct": 0.01
+    }
+   },
+   "sharpe": -0.13487196728020026
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "mode": "breakout",
+     "top_pct": 0.05
+    }
+   },
+   "sharpe": -0.11233353028983947
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "mode": "breakout",
+     "top_pct": 0.1
+    }
+   },
+   "sharpe": -0.0819986503811757
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "base_depth_adr": 2.0,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.30523543180210866
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "base_depth_adr": 4.0,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.021903202583951047
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "ma": 10,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.007653113037615388
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "ma": 50,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.05441475784636439
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "higher_lows": false,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.2515455428241295
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "contraction": 0.8,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.02307661480209113
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ],
+     "prior_move": 0.5
+    }
+   },
+   "sharpe": -0.05441475784636439
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "ma": 10,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ],
+     "trail_ma": 20
+    }
+   },
+   "sharpe": 0.0017904592811762772
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "ma": 10,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ],
+     "partial": false
+    }
+   },
+   "sharpe": 0.07922743845998843
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "ma": 10,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ],
+     "partial_days": 5
+    }
+   },
+   "sharpe": 0.006012510940928728
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "ma": 10,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ],
+     "partial_frac": 0.5
+    }
+   },
+   "sharpe": 0.019081265753535158
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "breakeven": false,
+     "ma": 10,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": 0.09470237145697438
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "entry_stop": "adr",
+     "ma": 10,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.35871440069376037
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "entry_stop": "oracle",
+     "ma": 10,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.17496651779739256
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "ma": 10,
+     "min_stop_adr": 0.0,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.007653113037615388
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "ma": 10,
+     "market_filter": "qqq_10_20",
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": 0.07642758394452871
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "ma": 10,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ],
+     "risk_pct": 0.0025
+    }
+   },
+   "sharpe": -0.011375738011290045
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "ma": 10,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ],
+     "risk_pct": 0.01
+    }
+   },
+   "sharpe": -0.002666757298580153
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "ma": 10,
+     "max_positions": 5,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.007653113037615388
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "ma": 10,
+     "max_positions": 20,
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.007653113037615388
+  },
+  {
+   "params": {
+    "design_variant": {
+     "adr_min": 6,
+     "ma": 10,
+     "mode": "both",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.19854419656514904
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "breakout",
+     "mom_windows": [
+      21
+     ]
+    }
+   },
+   "sharpe": -0.11720270331739667
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "breakout",
+     "mom_windows": [
+      63
+     ]
+    }
+   },
+   "sharpe": -0.09788569969688914
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "breakout",
+     "mom_windows": [
+      126
+     ]
+    }
+   },
+   "sharpe": -0.13293713495855106
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "breakout",
+     "top_pct": 0.01
+    }
+   },
+   "sharpe": -0.11966028514098535
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "breakout",
+     "top_pct": 0.05
+    }
+   },
+   "sharpe": -0.21461499979512655
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "breakout",
+     "top_pct": 0.1
+    }
+   },
+   "sharpe": -0.19149288312321341
+  },
+  {
+   "params": {
+    "design_variant": {
+     "base_min": 5,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.7569483034900197
+  },
+  {
+   "params": {
+    "design_variant": {
+     "base_min": 20,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.22376224218846041
+  },
+  {
+   "params": {
+    "design_variant": {
+     "base_max": 20,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.18272007318486186
+  },
+  {
+   "params": {
+    "design_variant": {
+     "base_max": 60,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.06776471837313648
+  },
+  {
+   "params": {
+    "design_variant": {
+     "base_depth_adr": 2.0,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.0009843204511574906
+  },
+  {
+   "params": {
+    "design_variant": {
+     "base_depth_adr": 4.0,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.20740815687271844
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ma": 10,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.05567645636331699
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ma": 50,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.08142104656416757
+  },
+  {
+   "params": {
+    "design_variant": {
+     "higher_lows": false,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.23875109969871322
+  },
+  {
+   "params": {
+    "design_variant": {
+     "contraction": 0.8,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.1283354101662972
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "breakout",
+     "prior_move": 0.5
+    }
+   },
+   "sharpe": -0.1686482719406063
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "breakout",
+     "trail_ma": 20
+    }
+   },
+   "sharpe": -0.11938842218031395
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "breakout",
+     "partial": false
+    }
+   },
+   "sharpe": -0.07438974020692846
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "breakout",
+     "partial_days": 5
+    }
+   },
+   "sharpe": -0.11760886712933333
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "breakout",
+     "partial_frac": 0.5
+    }
+   },
+   "sharpe": -0.065040045895992
+  },
+  {
+   "params": {
+    "design_variant": {
+     "breakeven": false,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.03896781695538021
+  },
+  {
+   "params": {
+    "design_variant": {
+     "entry_stop": "adr",
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.6644107680809801
+  },
+  {
+   "params": {
+    "design_variant": {
+     "entry_stop": "oracle",
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.2557291475184243
+  },
+  {
+   "params": {
+    "design_variant": {
+     "min_stop_adr": 0.0,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.10235776472015126
+  },
+  {
+   "params": {
+    "design_variant": {
+     "market_filter": "qqq_10_20",
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.032963632233128475
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "breakout",
+     "risk_pct": 0.0025
+    }
+   },
+   "sharpe": -0.10778552715700138
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "breakout",
+     "risk_pct": 0.01
+    }
+   },
+   "sharpe": -0.10314358769996376
+  },
+  {
+   "params": {
+    "design_variant": {
+     "max_positions": 5,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.10235776472015126
+  },
+  {
+   "params": {
+    "design_variant": {
+     "max_positions": 20,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.10235776472015126
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "both"
+    }
+   },
+   "sharpe": -0.2035100471794419
+  },
+  {
+   "params": {
+    "design_variant": {
+     "min_dollar_volume": 10000000.0,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.09336635375412022
+  },
+  {
+   "params": {
+    "design_variant": {
+     "min_dollar_volume": 20000000.0,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": 0.006357666521154742
+  },
+  {
+   "params": {
+    "design_variant": {
+     "min_price": 10,
+     "mode": "breakout"
+    }
+   },
+   "sharpe": -0.12349666428312532
+  }
+ ]
+}

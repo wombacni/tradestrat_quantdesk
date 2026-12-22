@@ -1,0 +1,47 @@
+{
+ "metric": "sharpe",
+ "basis": "headline metric on the headline window, same lag and conventions as the headline",
+ "window": [
+  "2013-01-04",
+  "2021-12-31"
+ ],
+ "n_trials_counted": 30,
+ "trials": [
+  {
+   "params": {
+    "q": 0.2,
+    "hedge": false
+   },
+   "sharpe": 0.9430274216093405
+  },
+  {
+   "params": {
+    "q": 0.2,
+    "hedge": true
+   },
+   "sharpe": -0.015619408481964091
+  },
+  {
+   "params": {
+    "q": 0.33,
+    "hedge": false
+   },
+   "sharpe": 0.9008862595579691
+  },
+  {
+   "params": {
+    "q": 0.33,
+    "hedge": true
+   },
+   "sharpe": -0.14534359910430272
+  },
+  {
+   "params": {
+    "q": 0.2,
+    "hedge": false,
+    "labels": "r2 (sector fund chosen by fit)"
+   },
+   "sharpe": 0.9159686745883293
+  }
+ ]
+}

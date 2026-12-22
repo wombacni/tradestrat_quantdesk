@@ -1,0 +1,230 @@
+{
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "data_source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/reversal.py",
+ "universe": "SPY, QQQ, IWM and DIA (four large US index funds), a quarter of the money each when a fund closes near the day's low; otherwise cash",
+ "execution": "It reads a day's high, low and close and trades at the close of the next trading day.",
+ "lag": 1,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost; ret_2x and ret_gross are the same path at double and at zero cost",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2008-01-02",
+   "end": "2026-12-11",
+   "n_days": 4767,
+   "point": 0.30377290028933535,
+   "lo": -0.052618177754045,
+   "hi": 0.7305615114203912,
+   "double_cost": 0.11105825904687422,
+   "excess_sharpe": 0.30377290028933535,
+   "excess_lo": -0.052618177754045,
+   "excess_hi": 0.7305615114203912,
+   "total_sharpe": 0.45058577952391227,
+   "information_ratio": -0.4644341027693653,
+   "cagr": 0.040644090811492006,
+   "vol_ann": 0.09943905834085474,
+   "max_drawdown": -0.2253022370764567,
+   "avg_exposure": 0.18580868470736311,
+   "cost_per_year": 0.019160352422907492,
+   "interest_per_year": 0.011755066079295155,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.5375006757308428,
+   "benchmark_cagr": 0.10655484508801583,
+   "alpha_ann": 7.65129112785384e-05,
+   "alpha_t": 0.00398918015326468,
+   "beta": 0.28368565313490474,
+   "r2": 0.31778753090291745
+  },
+  "holdout": null
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": "IWM",
+  "share_of_days": 0.04971680302076778,
+  "longest_run_days": 3,
+  "publish_daily": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row"
+ },
+ "known_biases": [
+  "Yahoo adjusted daily open, high, low and close; highs and lows are the least exact of these fields.",
+  "Costs are a flat charge per trade and side; no price impact.",
+  "The rule shown was picked from four rules tried on the same years.",
+  "Costs are 2 basis points a side (4 for IWM)."
+ ],
+ "compare": {
+  "steps": [
+   {
+    "step": "old published",
+    "headline": 0.78
+   },
+   {
+    "step": "reproduced: stored prices, old calendar, same close, price only",
+    "headline": 0.7802022195293109,
+    "to_2021": 0.8282821305933133,
+    "from_2022": 0.6267387193863293
+   },
+   {
+    "step": "traded one day later",
+    "headline": 0.3315473601373398,
+    "to_2021": 0.21499779178552136,
+    "from_2022": 0.7840424990311272
+   },
+   {
+    "step": "corrected prices, NYSE days only",
+    "headline": 0.3323087726648295,
+    "to_2021": 0.21499779178552136,
+    "from_2022": 0.7881653120703439
+   },
+   {
+    "step": "T-bill interest on uninvested money (total return)",
+    "headline": 0.45058577952391227,
+    "to_2021": 0.2579697037619047,
+    "from_2022": 1.1975565605441187
+   },
+   {
+    "step": "Sharpe above the T-bill (final)",
+    "headline": 0.30377290028933535,
+    "to_2021": 0.2060056952384327,
+    "from_2022": 0.6852840247581341
+   }
+  ],
+  "old_figures_reproduced": {
+   "headline": {
+    "published": 0.78,
+    "reproduced": 0.7802022195293109
+   }
+  },
+  "by_period_one_day_late": {
+   "headline": {
+    "price_only": 0.3323087726648295,
+    "total": 0.45058577952391227,
+    "excess": 0.30377290028933535
+   },
+   "to_2021": {
+    "price_only": 0.21499779178552136,
+    "total": 0.2579697037619047,
+    "excess": 0.2060056952384327
+   },
+   "from_2022": {
+    "price_only": 0.7881653120703439,
+    "total": 1.1975565605441187,
+    "excess": 0.6852840247581341
+   }
+  },
+  "same_close": {
+   "headline": {
+    "price_only": 0.7802159586780605,
+    "total": 0.9013996197635727,
+    "excess": 0.7526994879238537
+   },
+   "to_2021": {
+    "price_only": 0.8282821305933133,
+    "total": 0.8721853434292629,
+    "excess": 0.818403379071237
+   },
+   "from_2022": {
+    "price_only": 0.6264745893448733,
+    "total": 1.0112285000313075,
+    "excess": 0.5386913192116687
+   }
+  },
+  "four_rules_one_day_late": {
+   "A1": {
+    "headline": {
+     "price_only": 0.3323087726648295,
+     "total": 0.45058577952391227,
+     "excess": 0.30377290028933535
+    },
+    "to_2021": {
+     "price_only": 0.21499779178552136,
+     "total": 0.2579697037619047,
+     "excess": 0.2060056952384327
+    },
+    "from_2022": {
+     "price_only": 0.7881653120703439,
+     "total": 1.1975565605441187,
+     "excess": 0.6852840247581341
+    }
+   },
+   "A2": {
+    "headline": {
+     "price_only": 0.5223086770048625,
+     "total": 0.7298122902823285,
+     "excess": 0.49299804907333233
+    },
+    "to_2021": {
+     "price_only": 0.44863656979641253,
+     "total": 0.5246159943565885,
+     "excess": 0.43993121145618175
+    },
+    "from_2022": {
+     "price_only": 0.800386817348384,
+     "total": 1.4885022997794508,
+     "excess": 0.6967740751889551
+    }
+   },
+   "A3": {
+    "headline": {
+     "price_only": 0.10469972243604166,
+     "total": 0.15046146198545285,
+     "excess": 0.07188732321655088
+    },
+    "to_2021": {
+     "price_only": -0.0004709508386632168,
+     "total": 0.016263928852616256,
+     "excess": -0.012257131981482655
+    },
+    "from_2022": {
+     "price_only": 0.4534807982768579,
+     "total": 0.5957804268584425,
+     "excess": 0.3509703380577222
+    }
+   },
+   "A4": {
+    "headline": {
+     "price_only": 0.3273963951159438,
+     "total": 0.43721721748979847,
+     "excess": 0.300668708666745
+    },
+    "to_2021": {
+     "price_only": 0.2568282119284748,
+     "total": 0.2960218819304721,
+     "excess": 0.24795306862590108
+    },
+    "from_2022": {
+     "price_only": 0.6176563050729404,
+     "total": 1.0098860385356274,
+     "excess": 0.5201461228648572
+    }
+   }
+  },
+  "filled_at_the_next_open_above_t_bill": {
+   "note": "the original study's second execution check: signal at the close, filled at the next open",
+   "A1": {
+    "headline": 0.5904918950311426,
+    "to_2021": 0.617693368330881,
+    "from_2022": 0.5051202822289813
+   },
+   "A2": {
+    "headline": 0.4664720630784051,
+    "to_2021": 0.41477630184979297,
+    "from_2022": 0.6827207570486372
+   },
+   "A3": {
+    "headline": 0.19062116384801486,
+    "to_2021": 0.17793497573685438,
+    "from_2022": 0.23599383132306317
+   },
+   "A4": {
+    "headline": 0.5537553893139262,
+    "to_2021": 0.5509249628844167,
+    "from_2022": 0.566162389848121
+   }
+  }
+ },
+ "config": "config/strategies.yaml (meanrev_index_etf), rule A1: IBS < 0.2, sell at the next close",
+ "costs": "2 bp per side, IWM 4 bp"
+}

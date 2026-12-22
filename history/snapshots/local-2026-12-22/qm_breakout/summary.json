@@ -1,0 +1,80 @@
+{
+ "id": "qm_breakout",
+ "name": "Buy strong stocks breaking out of a pause",
+ "family": "qullamaggie",
+ "stage": "retired",
+ "verdict": "loses",
+ "verdict_text": "It earned less than T-bills after costs.",
+ "metric": "sharpe",
+ "benchmark": null,
+ "universe": "US common stocks in the local store, filtered point-in-time by price, dollar volume and average daily range",
+ "point": -0.32679860791779963,
+ "lo": -0.8034986546693991,
+ "hi": 0.08111794041794033,
+ "double_cost": -0.4511283846877428,
+ "deflated_sharpe": 2.2134043728665164e-05,
+ "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+ "deflated_sharpe_trial_spread": 4.8200269957352146e-05,
+ "deflated_sharpe_null_variance": 2.2134043728665164e-05,
+ "n_trials": 113,
+ "period": [
+  "2004-01-02",
+  "2023-12-29"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": -0.32679860791779963,
+ "total_sharpe": 1.0285709146541058,
+ "alpha_ann": -0.0038317147164155705,
+ "alpha_t": -1.6957003494812106,
+ "beta": 0.004210952174117453,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "Settings were re-chosen every year from earlier years only. The rules and the list of settings were drawn up after looking at 2001-2023, and the years from 2024 had been looked at before this rerun.",
+ "execution": "Buy orders just above the pause's high are placed after the close and can fill the next day; the stop rests in the market.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "holdout": {
+  "period": [
+   "2024-01-02",
+   "2026-12-11"
+  ],
+  "point": 0.3153957067070856,
+  "lo": -0.10564780613239635,
+  "hi": 0.7864007294837392,
+  "read_count": 2,
+  "double_cost": 0.30006537353470253,
+  "excess_sharpe": 0.3153957067070856,
+  "total_sharpe": 5.897749363275674,
+  "alpha_ann": 0.002326230833996713,
+  "alpha_t": 0.4938938367410666
+ },
+ "upper_bound": null,
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "retire",
+  "reason": "Its trades lose money even before costs."
+ },
+ "correction": "Liquidity filter no longer sees later dividends. Double cost and luck test now use the reported path, 2024 on is shown apart, prices corrected.",
+ "supersedes": {
+  "run": "local-2026-12",
+  "metric": "sharpe",
+  "point": -0.41370741789945004,
+  "lo": -0.8672420487711854,
+  "hi": -0.011410791975441988,
+  "double_cost": -0.44542619747016743,
+  "deflated_sharpe": 0.00010492976752130955,
+  "verdict": "loses",
+  "sharpe_basis": "total",
+  "holdout": null
+ },
+ "caveats": [
+  "The data holds almost no delisted stocks, so results for buying are too good, above all before about 2019.",
+  "Daily price bars only: the entry during the day is approximated.",
+  "Very few trades: a handful a year."
+ ]
+}

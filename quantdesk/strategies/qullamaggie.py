@@ -76,6 +76,7 @@ from __future__ import annotations
 import json
 import logging
 import warnings
+import weakref
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -179,9 +180,10 @@ KNOWN_BIASES = [
     "Daily bars only: the opening-range-high entry and the low-of-day stop are approximated "
     "(buy-stop above the prior high, prior day's low as the entry-day stop, a bar touching both "
     "counts as stopped). Intraday order of high and low is unknown.",
-    "Yahoo adjusted OHLC; dollar volume = adjusted close x split-adjusted volume (understated by "
-    "the dividend factor). Bad prints and missed split adjustments in small caps are only "
-    "partly caught by the guards.",
+    "Yahoo adjusted OHLC. Dollar volume (filters, spread model) uses the close without dividend "
+    "adjustment x split-adjusted volume; a source without a raw close falls back to adjusted close "
+    "x volume, which later dividends shrink. Bad prints and missed split adjustments in small "
+    "caps are only partly caught by the guards.",
     "Spread and slippage are a stated model, not measured quotes; no market impact beyond it, "
     "no partial fills; orders of one day are filled in priority order, not time order.",
 ]
@@ -301,7 +303,7 @@ def rules(params: dict) -> list[dict]:
 
 
 # ------------------------------------------------------------------------------ panel
-@dataclass
+@dataclass(eq=False)          # identity, not content: panels are keys of the feature cache
 class Panel:
     """Daily OHLCV as aligned (T, N) float arrays plus the market closes."""
     index: pd.DatetimeIndex
@@ -339,6 +341,20 @@ def _roll(a: np.ndarray, n: int, fn: str) -> np.ndarray:
     return getattr(pd.DataFrame(a).rolling(n, min_periods=n), fn)().to_numpy(dtype=np.float32)
 
 
+def _dollar_volume(C: np.ndarray, R: np.ndarray, V: np.ndarray, block: int = 500) -> np.ndarray:
+    """Dollars traded per day as they were at the time (``store.dollar_volume``: the close without
+    dividend adjustment x split-adjusted volume), in blocks of columns to save memory. Without a
+    raw close (``R`` equals ``C``) this is ``C * V``."""
+    from .. import store
+
+    out = np.empty(C.shape, dtype=np.float32)
+    for a in range(0, C.shape[1], block):
+        s = slice(a, a + block)
+        out[:, s] = store.dollar_volume(pd.DataFrame(C[:, s]), pd.DataFrame(R[:, s]),
+                                        pd.DataFrame(V[:, s])).to_numpy(dtype=np.float32)
+    return out
+
+
 def _shift(a: np.ndarray, k: int) -> np.ndarray:
     if k <= 0:
         return a
@@ -347,22 +363,25 @@ def _shift(a: np.ndarray, k: int) -> np.ndarray:
     return out
 
 
-_CACHE: dict = {}
+# panel -> {key: arrays}. Weak keys compared by identity (Panel has eq=False): the entries of a
+# panel vanish with it and can never serve another one. Do not key by id(): Python reuses the id
+# of a dead object, and a new panel would receive the features of the old one.
+_CACHE: weakref.WeakKeyDictionary = weakref.WeakKeyDictionary()
 
 
 _LRU = {"elig": 3, "rank": 3}      # large per-variant arrays: keep only the latest few
 
 
 def _cache(panel: Panel, key: tuple, fn):
-    k = (id(panel), key)
-    if k not in _CACHE:
+    mine = _CACHE.setdefault(panel, {})
+    if key not in mine:
         lim = _LRU.get(key[0])
         if lim:
-            old = [x for x in _CACHE if x[1][0] == key[0]]
+            old = [x for x in mine if x[0] == key[0]]
             for x in old[:max(0, len(old) - lim + 1)]:
-                del _CACHE[x]
-        _CACHE[k] = fn()
-    return _CACHE[k]
+                del mine[x]
+        mine[key] = fn()
+    return mine[key]
 
 
 def clear_cache() -> None:
@@ -387,7 +406,7 @@ def base_features(panel: Panel, p: dict) -> dict:
         Vc = np.where(ok, V, np.nan).astype(np.float32)
         with np.errstate(invalid="ignore", divide="ignore"):
             adr = (_roll(Hc / Lc, p["adr_len"], "mean") - 1).astype(np.float32)   # fraction
-            dv = _roll(Cc * Vc, p["dv_window"], "mean")
+            dv = _roll(_dollar_volume(Cc, panel.R, Vc), p["dv_window"], "mean")
             avgv = _shift(_roll(Vc, 50, "mean"), 1)
             prevc = _shift(Cc, 1)
             # last valid close, to measure moves across dropped bars
@@ -617,9 +636,18 @@ def build_events(panel: Panel, p: dict) -> dict:
     return {"ev": ev, "B": B, "mk": mk}
 
 
-def simulate(panel: Panel, p: dict, events: dict | None = None) -> dict:
+def simulate(panel: Panel, p: dict, events: dict | None = None, close_lag: int = 0) -> dict:
     """Event-driven daily simulation. Returns daily net returns, exposure and trades.
-    ``events`` (tests): ``{"ev": {t: [order, ...]}, "B": base_features, "mk": bool (T,)}``."""
+    ``events`` (tests): ``{"ev": {t: [order, ...]}, "B": base_features, "mk": bool (T,)}``.
+
+    ``close_lag`` (only the orders filled at a close: ``close`` and ``close_if_red``): 0 decides
+    and fills at the same close, which needs the close before it exists. 1 takes the decision
+    (signal, red day, market filter, stop level, ADR) from day t and fills at the close of t+1;
+    if that close is at or beyond the stop there is no trade. Days held, the partial sale and
+    the trailing exit count from the entry day. Stop orders (breakouts) are not affected.
+    ``costs`` in the result is the part of each day's return taken by costs and borrow."""
+    if close_lag < 0:
+        raise ValueError("close_lag must be >= 0")
     E = events if events is not None else build_events(panel, p)
     B, ev = E["B"], E["ev"]
     O, H, L, C = B["O"], B["H"], B["L"], B["C"]  # noqa: E741
@@ -631,6 +659,8 @@ def simulate(panel: Panel, p: dict, events: dict | None = None) -> dict:
     lastc = pd.DataFrame(C).ffill().to_numpy()
     cash, eq_prev = 1.0, 1.0
     ret = np.zeros(T)
+    day_cost, cost_share = np.zeros(T), np.zeros(T)
+    waiting: dict[int, list] = {}      # close orders that fill ``close_lag`` sessions later
     gl, gs, npos = np.zeros(T), np.zeros(T), np.zeros(T, dtype=int)
     wts: dict[int, np.ndarray] = {}
     pos: dict[int, dict] = {}
@@ -657,6 +687,7 @@ def simulate(panel: Panel, p: dict, events: dict | None = None) -> dict:
         cost = _fill_cost(notional, float(R[t, j]) if np.isfinite(R[t, j]) else px,
                           float(np.nan_to_num(dvA[t, j], nan=1e7)), q["adr"], kind, p)
         cash += sh * px - cost
+        day_cost[t] += cost
         q["pnl"] += abs(sh) * (px - q["px"]) * q["side"] - cost
         q["gross_pnl"] += abs(sh) * (px - q["px"]) * q["side"]
         q["costs"] += cost
@@ -693,6 +724,7 @@ def simulate(panel: Panel, p: dict, events: dict | None = None) -> dict:
         cost = _fill_cost(notional, float(R[t, j]) if np.isfinite(R[t, j]) else fill,
                           float(np.nan_to_num(dvA[t, j], nan=1e7)), adr, kind, p)
         cash -= side * notional + cost
+        day_cost[t] += cost
         q = {"j": j, "side": side, "kind": od["kind"], "t_sig": od["t_sig"], "entry": t,
              "px": fill, "stop": stop, "stop0": stop, "risk": risk, "shares": side * sh,
              "shares0": side * sh, "adr": adr, "pnl": -cost, "gross_pnl": 0.0, "costs": cost,
@@ -769,7 +801,17 @@ def simulate(panel: Panel, p: dict, events: dict | None = None) -> dict:
                     stats["stopped_entry_day"] += 1
                     close_part(q, t, float(stop), None, "stop", "stop")
         # 3. the close: entries at the close, stop update, partial sale, trailing signal
-        for od in sorted(ev.get(t, []), key=lambda x: -x["prio"]):
+        for od in sorted(waiting.pop(t, []), key=lambda x: -x["prio"]):
+            j = od["j"]
+            if j in pos or not np.isfinite(C[t, j]):
+                continue
+            if not (C[t, j] - od["stop"]) * od["side"] > 0:  # closed at or beyond the stop
+                stats["beyond_stop"] = stats.get("beyond_stop", 0) + 1
+                continue
+            q = open_pos(od, t, float(C[t, j]), od["stop"], "market", eq_prev)
+            if q is not None:
+                q["closed_entry"] = True
+        for od in sorted(ev.get(t, []) if not close_lag else [], key=lambda x: -x["prio"]):
             if od["mode"] not in ("close", "close_if_red"):
                 continue
             j = od["j"]
@@ -812,6 +854,7 @@ def simulate(panel: Panel, p: dict, events: dict | None = None) -> dict:
         # mark to market, borrow
         short_val = sum(-mv(q, t) for q in pos.values() if q["side"] < 0)
         cash -= short_val * borrow
+        day_cost[t] += short_val * borrow
         for q in pos.values():
             if q["side"] < 0:
                 q["pnl"] -= abs(mv(q, t)) * borrow
@@ -823,7 +866,21 @@ def simulate(panel: Panel, p: dict, events: dict | None = None) -> dict:
         npos[t] = len(pos)
         if pos:
             wts[t] = np.array([[q["j"], mv(q, t) / eq] for q in pos.values()])
+        cost_share[t] = day_cost[t] / eq_prev
         eq_prev = eq
+        # close orders of a lagged run: decided on today's close, filled ``close_lag`` days on
+        for od in ev.get(t, []) if close_lag else []:
+            j = od["j"]
+            if od["mode"] not in ("close", "close_if_red") or j in pos:
+                continue
+            if od["mode"] == "close_if_red" and not (C[t, j] < B["prevc"][t, j]):
+                continue
+            if not E["mk"][t] and p["market_filter"] != "none":
+                continue
+            stats["orders"] += 1
+            waiting.setdefault(t + close_lag, []).append(
+                {**od, "t_sig": t, "adr": float(np.nan_to_num(adrA[t, j])),
+                 "stop": float(L[t, j] if od["side"] > 0 else H[t, j])})
         # 4. orders for the next day
         pending = []
         for od in ev.get(t, []):
@@ -838,8 +895,8 @@ def simulate(panel: Panel, p: dict, events: dict | None = None) -> dict:
             pending.append({**od, "t_sig": t})
     for q in list(pos.values()):           # still open at the end: mark at the last close
         q["open_at_end"] = True
-    return {"returns": ret, "gross_long": gl, "gross_short": gs, "npos": npos,
-            "trades": trades, "open": list(pos.values()), "stats": stats, "B": B,
+    return {"returns": ret, "costs": cost_share, "gross_long": gl, "gross_short": gs,
+            "npos": npos, "trades": trades, "open": list(pos.values()), "stats": stats, "B": B,
             "weights": wts, "lastc": lastc}
 
 
@@ -983,7 +1040,7 @@ def research_data(start: str = "2000-01-01", store=None, min_rows: int = 60) -> 
     frames: dict[str, dict] = {f: {} for f in ("open", "high", "low", "close", "volume",
                                                "close_raw")}
     for t in names:
-        df = pd.read_parquet(st.daily_path(t, store))
+        df = st.read_daily_one(t, store)      # applies config/price_corrections.yaml
         df.index = pd.DatetimeIndex(df.index)
         df = df[df.index >= pd.Timestamp(start)]
         if len(df) < min_rows:

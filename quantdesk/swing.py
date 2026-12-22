@@ -34,6 +34,8 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from quantdesk import store
+
 CONFIG = Path(__file__).resolve().parents[1] / "config" / "research" / "momentum_swing.yaml"
 
 
@@ -51,7 +53,8 @@ def load_params(overrides: dict | None = None, path: str | Path | None = None) -
 # ------------------------------------------------------------------------------- data
 @dataclass
 class Bars:
-    """Daily OHLCV as aligned (T, N) float arrays, the raw close, and a (T, N) lock mask."""
+    """Daily OHLCV as aligned (T, N) float arrays, the raw close, the dollars traded per day and a
+    (T, N) lock mask."""
     index: pd.DatetimeIndex
     cols: list[str]
     O: np.ndarray  # noqa: E741
@@ -60,12 +63,16 @@ class Bars:
     C: np.ndarray
     V: np.ndarray
     R: np.ndarray                                  # raw (unadjusted) close
+    D: np.ndarray                                  # dollars traded, at the prices of the day
     lock: np.ndarray | None = None                 # True: data guard, not tradable
     cache: dict = field(default_factory=dict)
 
     @classmethod
     def from_frames(cls, frames: dict, lock: pd.DataFrame | None = None) -> Bars:
-        """``frames``: open, high, low, close, volume (and close_raw) wide DataFrames."""
+        """``frames``: open, high, low, close, volume (and close_raw) wide DataFrames.
+
+        Pass ``dollar_volume`` (``store.dollar_volume``) computed on the full history when the
+        frames stop at an end date: a later split also rescales the volume before it."""
         idx = frames["close"].index
         cols = list(frames["close"].columns)
 
@@ -74,16 +81,23 @@ class Bars:
         C = arr("close")
         R = arr("close_raw") if "close_raw" in frames else C.copy()
         R = np.where(np.isfinite(R), R, C)
+        dollars = frames.get("dollar_volume")
+        if dollars is None:
+            dollars = store.dollar_volume(frames["close"],
+                                          frames.get("close_raw", frames["close"]),
+                                          frames["volume"])
+        D = dollars.reindex(index=idx, columns=cols).to_numpy(dtype=float)
         lk = None if lock is None else lock.reindex(index=idx, columns=cols).to_numpy(bool)
         return cls(pd.DatetimeIndex(idx), cols, arr("open"), arr("high"), arr("low"), C,
-                   arr("volume"), R, lk)
+                   arr("volume"), R, D, lk)
 
     def slice_to(self, end) -> Bars:
         """Bars up to and including ``end`` (a copy, so the caches stay separate)."""
         n = int(self.index.searchsorted(pd.Timestamp(end), side="right"))
         sl = slice(0, n)
         return Bars(self.index[sl], self.cols, self.O[sl], self.H[sl], self.L[sl], self.C[sl],
-                    self.V[sl], self.R[sl], None if self.lock is None else self.lock[sl])
+                    self.V[sl], self.R[sl], self.D[sl],
+                    None if self.lock is None else self.lock[sl])
 
 
 def _roll(a: np.ndarray, n: int, fn: str, minp: int | None = None) -> np.ndarray:
@@ -102,10 +116,17 @@ def _rank_pct(a: np.ndarray) -> np.ndarray:
     return pd.DataFrame(a).rank(axis=1, pct=True).to_numpy(float)
 
 
-def _cached(b: Bars, key, fn):
-    if key not in b.cache:
-        b.cache[key] = fn()
-    return b.cache[key]
+def _cached(b: Bars, key, fn, used: tuple = ()):
+    """``fn()`` once per bars, key and the very same objects in ``used``. The entry keeps those
+    objects and compares them with ``is``: an ``id()`` in the key is not enough, because Python
+    gives the id of a dead array to a new one."""
+    entries = b.cache.setdefault(key, [])
+    for objs, value in entries:
+        if len(objs) == len(used) and all(x is y for x, y in zip(objs, used, strict=True)):
+            return value
+    value = fn()
+    entries.append((used, value))
+    return value
 
 
 def indicators(b: Bars) -> dict:
@@ -136,8 +157,9 @@ def clean_bars(frames: dict, guard_days: int = 60) -> tuple[dict, pd.DataFrame]:
           & (O <= H * 1.001) & (O >= L * 0.999) & (C <= H * 1.001) & (C >= L * 0.999))
     out = {k: v.where(ok) for k, v in frames.items() if k in ("open", "high", "low", "close",
                                                               "volume")}
-    if "close_raw" in frames:
-        out["close_raw"] = frames["close_raw"]
+    for k in ("close_raw", "dollar_volume"):
+        if k in frames:
+            out[k] = frames[k]
     Cc, Vc = out["close"], out["volume"]
     r1 = Cc / Cc.ffill(limit=5).shift(1) - 1
     avgv = Vc.rolling(50, min_periods=20).mean().shift(1)
@@ -175,14 +197,14 @@ def features(b: Bars, members: np.ndarray, bench: np.ndarray, p: dict) -> dict:
     ``members``: (T, N) bool point-in-time membership. ``bench``: (T,) benchmark close.
     """
     key = ("feat", p["min_price"], p["min_dollar_volume"], p["min_history"], p["top_pct"],
-           p["trend_filter"], p["ma_rise_days"], p["rs_filter"], id(members), id(bench))
+           p["trend_filter"], p["ma_rise_days"], p["rs_filter"])
 
     def build():
         ind = indicators(b)
         C = b.C
         valid = np.isfinite(C)
         nobs = np.cumsum(valid, axis=0)
-        dv = _roll(np.where(valid, C * b.V, np.nan), 50, "mean", 30)
+        dv = _roll(np.where(valid, b.D, np.nan), 50, "mean", 30)
         with np.errstate(invalid="ignore"):
             elig = (members & valid & (np.nan_to_num(b.R) >= p["min_price"])
                     & (np.nan_to_num(dv) >= p["min_dollar_volume"])
@@ -213,7 +235,7 @@ def features(b: Bars, members: np.ndarray, bench: np.ndarray, p: dict) -> dict:
                 lead &= (c3 > br3[:, None]) & (c6 > br6[:, None])
         return {"elig": elig, "rank": rank, "leader": lead & np.isfinite(rank), "score": score,
                 "lastc": lastc}
-    return _cached(b, key, build)
+    return _cached(b, key, build, (members, bench))
 
 
 def market_ok(bench: np.ndarray, p: dict) -> np.ndarray:

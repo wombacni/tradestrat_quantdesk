@@ -1,0 +1,363 @@
+{
+ "metric": "sharpe",
+ "basis": "headline metric on the headline window, same lag and conventions as the headline",
+ "window": [
+  "2004-01-02",
+  "2023-12-29"
+ ],
+ "n_trials_counted": 39,
+ "trials": [
+  {
+   "params": {
+    "ep_vol_mult": 2.0,
+    "trail_ma": 10,
+    "ep_flat_max": 0.0
+   },
+   "sharpe": -0.056279877462162696
+  },
+  {
+   "params": {
+    "ep_vol_mult": 2.0,
+    "trail_ma": 10,
+    "ep_flat_max": 0.3
+   },
+   "sharpe": -0.0985637675161475
+  },
+  {
+   "params": {
+    "ep_vol_mult": 2.0,
+    "trail_ma": 10,
+    "ep_flat_max": 1.0
+   },
+   "sharpe": 0.02879964739640861
+  },
+  {
+   "params": {
+    "ep_vol_mult": 2.0,
+    "trail_ma": 20,
+    "ep_flat_max": 0.0
+   },
+   "sharpe": 0.034130403652350316
+  },
+  {
+   "params": {
+    "ep_vol_mult": 2.0,
+    "trail_ma": 20,
+    "ep_flat_max": 0.3
+   },
+   "sharpe": -0.06374694573713742
+  },
+  {
+   "params": {
+    "ep_vol_mult": 2.0,
+    "trail_ma": 20,
+    "ep_flat_max": 1.0
+   },
+   "sharpe": 0.015189815650184067
+  },
+  {
+   "params": {
+    "ep_vol_mult": 3.0,
+    "trail_ma": 10,
+    "ep_flat_max": 0.0
+   },
+   "sharpe": 0.040778596438178355
+  },
+  {
+   "params": {
+    "ep_vol_mult": 3.0,
+    "trail_ma": 10,
+    "ep_flat_max": 0.3
+   },
+   "sharpe": -0.05358134461148083
+  },
+  {
+   "params": {
+    "ep_vol_mult": 3.0,
+    "trail_ma": 10,
+    "ep_flat_max": 1.0
+   },
+   "sharpe": -0.0024218751881162973
+  },
+  {
+   "params": {
+    "ep_vol_mult": 3.0,
+    "trail_ma": 20,
+    "ep_flat_max": 0.0
+   },
+   "sharpe": 0.07247655988069865
+  },
+  {
+   "params": {
+    "ep_vol_mult": 3.0,
+    "trail_ma": 20,
+    "ep_flat_max": 0.3
+   },
+   "sharpe": -0.09605135575620947
+  },
+  {
+   "params": {
+    "ep_vol_mult": 3.0,
+    "trail_ma": 20,
+    "ep_flat_max": 1.0
+   },
+   "sharpe": -0.027373095787057957
+  },
+  {
+   "params": {
+    "ep_vol_mult": 5.0,
+    "trail_ma": 10,
+    "ep_flat_max": 0.0
+   },
+   "sharpe": -0.021537379063130614
+  },
+  {
+   "params": {
+    "ep_vol_mult": 5.0,
+    "trail_ma": 10,
+    "ep_flat_max": 0.3
+   },
+   "sharpe": -0.12109230483674845
+  },
+  {
+   "params": {
+    "ep_vol_mult": 5.0,
+    "trail_ma": 10,
+    "ep_flat_max": 1.0
+   },
+   "sharpe": -0.0985414698942579
+  },
+  {
+   "params": {
+    "ep_vol_mult": 5.0,
+    "trail_ma": 20,
+    "ep_flat_max": 0.0
+   },
+   "sharpe": -0.009819552705143212
+  },
+  {
+   "params": {
+    "ep_vol_mult": 5.0,
+    "trail_ma": 20,
+    "ep_flat_max": 0.3
+   },
+   "sharpe": -0.1955867027786198
+  },
+  {
+   "params": {
+    "ep_vol_mult": 5.0,
+    "trail_ma": 20,
+    "ep_flat_max": 1.0
+   },
+   "sharpe": -0.15614547540080762
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_flat_max": 0.3,
+     "min_price": 3,
+     "mode": "ep"
+    }
+   },
+   "sharpe": -0.10637125046959939
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_flat_max": 0.3,
+     "min_dollar_volume": 2000000.0,
+     "mode": "ep"
+    }
+   },
+   "sharpe": -0.1799927476212412
+  },
+  {
+   "params": {
+    "design_variant": {
+     "mode": "ep"
+    }
+   },
+   "sharpe": -0.194331350818976
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_entry": "next_high",
+     "mode": "ep"
+    }
+   },
+   "sharpe": -0.1350915456544165
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_entry": "next_open",
+     "mode": "ep"
+    }
+   },
+   "sharpe": -0.3468894183140045
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_vol_mult": 2.0,
+     "mode": "ep"
+    }
+   },
+   "sharpe": -0.060424754852926144
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_vol_mult": 5.0,
+     "mode": "ep"
+    }
+   },
+   "sharpe": -0.2001995141203487
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_gap": 0.15,
+     "mode": "ep"
+    }
+   },
+   "sharpe": -0.09557367742586753
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_flat_max": 0.3,
+     "mode": "ep"
+    }
+   },
+   "sharpe": -0.11732567529422468
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_flat_max": 0.0,
+     "mode": "ep"
+    }
+   },
+   "sharpe": 0.01557986920978482
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_adr_min": 4,
+     "mode": "ep"
+    }
+   },
+   "sharpe": -0.30318741633240637
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_flat_max": 0.3,
+     "min_dollar_volume": 20000000.0,
+     "mode": "ep"
+    }
+   },
+   "sharpe": -0.05358134461148083
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_flat_max": 0.3,
+     "min_dollar_volume": 20000000.0,
+     "mode": "ep",
+     "trail_ma": 20
+    }
+   },
+   "sharpe": -0.09605135575620947
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_flat_max": 0.3,
+     "min_dollar_volume": 20000000.0,
+     "mode": "ep",
+     "partial": "all"
+    }
+   },
+   "sharpe": -0.1291575661510391
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_flat_max": 0.3,
+     "min_dollar_volume": 20000000.0,
+     "min_stop_adr": 0.0,
+     "mode": "ep"
+    }
+   },
+   "sharpe": -0.0382018384768627
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_flat_max": 0.3,
+     "min_dollar_volume": 20000000.0,
+     "min_stop_adr": 0.5,
+     "mode": "ep"
+    }
+   },
+   "sharpe": -0.1000666960576159
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_flat_max": 0.3,
+     "market_filter": "qqq_10_20",
+     "min_dollar_volume": 20000000.0,
+     "mode": "ep"
+    }
+   },
+   "sharpe": 0.009576337642803249
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_flat_max": 0.3,
+     "min_dollar_volume": 20000000.0,
+     "mode": "ep",
+     "risk_pct": 0.0025
+    }
+   },
+   "sharpe": -0.007014901185909362
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_flat_max": 0.3,
+     "min_dollar_volume": 20000000.0,
+     "mode": "ep",
+     "risk_pct": 0.01
+    }
+   },
+   "sharpe": -0.10687554295058732
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_flat_max": 0.3,
+     "max_positions": 20,
+     "min_dollar_volume": 20000000.0,
+     "mode": "ep"
+    }
+   },
+   "sharpe": -0.05358134461148083
+  },
+  {
+   "params": {
+    "design_variant": {
+     "ep_flat_max": 0.3,
+     "min_price": 10,
+     "mode": "ep"
+    }
+   },
+   "sharpe": -0.05591612452737564
+  }
+ ]
+}

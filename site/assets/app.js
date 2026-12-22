@@ -1,6 +1,6 @@
 // QuantDesk: hash router + Strategies and History views. Market lives in market.js.
 import { lineChart, cssVar, fmtDate } from "./charts.js";
-import { $, $$, getJSON, pct, sgnPct, num, fix1, cls, esc, stat, head, bindInfo, seg, bindSeg, spark, heatStyle, barList, haptic, chips, dotRange, pageHead } from "./util.js";
+import { $, $$, getJSON, pct, sgnPct, num, fix1, cls, esc, stat, head, bindInfo, seg, bindSeg, heatStyle, barList, haptic, chips, pageHead } from "./util.js";
 import { unmountTicker } from "./ticker.js";
 import { marketView, marketFind, marketKeys } from "./market.js";
 import { startGlobe } from "./globe.js";
@@ -38,17 +38,9 @@ function sliceRebase(dates, lists, k, perWeek = false) {
 
 // ------------------------------------------------------------------ strategies list
 const VSHORT = { pass: "Passed", inconclusive: "Not proven", no_edge: "No edge", lags_benchmark: "Trails the benchmark", loses: "Loses after costs" };
-const MET = { sharpe: "Sharpe ratio", information_ratio: "Information ratio" };
 const sg2 = (v) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}`);
 const liveIds = () => new Set((manifest?.strategies || []).map((s) => s.id));
 
-/** Shared axis for the dot-and-range graphic across rows. */
-function axisOf(items) {
-  const lo = Math.min(0, ...items.map((e) => e.lo ?? e.point)), hi = Math.max(0, ...items.map((e) => e.hi ?? e.point));
-  const pad = (hi - lo) * 0.08 || 0.2;
-  return [lo - pad, hi + pad];
-}
-const zeroPos = (lo, hi) => ((0 - lo) / (hi - lo)) * 100;
 const oneLine = (e) => `${VSHORT[e.verdict]}${e.double_cost != null ? ` · ${sg2(e.double_cost)} at double cost` : ""}`;
 
 /** The desk (#/strategies) lives in lab.js; this hands it what only the live config knows. */
@@ -83,14 +75,12 @@ const STABS = [["perf", "Performance"], ["signals", "Signals"], ["setup", "Setup
 
 async function strategy(view, id, tab = "perf") {
   const d = await getJSON(`data/strategies/${id}.json`);
-  const lab = await getJSON("data/lab.json").catch(() => ({ strategies: [] }));
-  const e = (lab.strategies || []).find((x) => x.id === id);
   if (!STABS.some(([k]) => k === tab)) tab = "perf";
   const color = colorOf(id);
   view.innerHTML = `
     ${pageHead({ crumb: `<a href="#/strategies">Strategies</a> / ${FAMILY[d.family] || d.family}`, h1: `<span class="title-row"><span class="dot" style="background:${color};width:12px;height:12px"></span>${esc(shortName(d.name))}</span>`, meta: statusTag(d.status), wide: true })}
     <div class="stackv">
-      ${evidence(e, d)}
+      ${NO_RECORD}
       <div id="live-root"></div>
     </div>`;
   bindInfo(view);
@@ -107,10 +97,10 @@ function liveContent(box, d, tab, base) {
   const m = d.metrics;
   box.innerHTML = `<div class="stackv">
       ${d.summary ? `<section class="card"><div class="how"><span class="how-k">How it works</span><p>${esc(d.summary)}</p>${d.intraday ? `<span class="how-tag">Intraday · flat overnight</span>` : ""}</div></section>` : ""}
-      <section class="card">${head("Backtest in this build", { meta: `${fmtDate(m.start)} – ${fmtDate(m.end)}`, info: `This strategy replayed over this build's data, after ${d.cost_bps} bps costs per unit of turnover. It is a simulation on the data the strategy was designed on, not a test on unseen years: for that, see the evidence on the strategy page. CAGR = average yearly growth; Sharpe ratio = return per unit of risk; max drawdown = the worst fall from a peak.` })}
+      <section class="card">${head("Backtest in this build", { meta: `${fmtDate(m.start)} – ${fmtDate(m.end)}`, info: `This strategy replayed over this build's data, after ${d.cost_bps} bps costs per unit of turnover. It is a simulation on the data the strategy was designed on, not an out-of-sample test: for that, see the research record. CAGR = average yearly growth; Sharpe ratio = return per unit of risk, here with no T-bill rate taken off, so not comparable with the figures above; max drawdown = the worst fall from a peak.` })}
         <div class="stats">
           ${stat("CAGR", pct(m.cagr), `${d.benchmark} ${pct(d.benchmark_metrics.cagr)}`, { klass: cls(m.cagr) })}
-          ${stat("Sharpe ratio", num(m.sharpe), `Sortino ${num(m.sortino)}`)}
+          ${stat("Sharpe, total return", num(m.sharpe), `Sortino ${num(m.sortino)}`)}
           ${stat("Max drawdown", pct(m.max_drawdown), `Calmar ${num(m.calmar)}`, { klass: "down" })}
           ${stat("Volatility", pct(m.vol), `in the market ${pct(m.time_in_market, 0)} of the time`)}
         </div></section>
@@ -122,36 +112,9 @@ function liveContent(box, d, tab, base) {
   renderTab(d, tab);
 }
 
-/** Evidence block: verdict sentence, dot-and-range graphic, plain-language figures, caveats, how it changed. */
-function evidence(e, d) {
-  if (!e) {
-    return `<section class="pane" aria-label="Evidence"><div class="ph"><h2>Evidence</h2><span class="r">scored on unseen years, after costs</span></div>
-      <div class="ev"><p class="verdict">Not yet evaluated on the large data set.</p><p class="muted" style="margin:0;max-width:60ch">No result on years the strategy never saw is on file for it yet. The backtest figures below were measured on the data it was designed on, so they say little about the future.</p></div></section>`;
-  }
-  const [a, b] = axisOf([e]);
-  const metric = MET[e.metric] || "Result";
-  const hist = e.history || [];
-  const f = (k, v, s = "") => `<div><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
-  const changed = hist.length > 1
-    ? `<div class="sub-h"><h3>How this result changed</h3></div><div class="chgs">${hist.slice().reverse().map((h) => `<div class="chg"><span class="muted">${fmtDate(h.date)}</span><span class="n" style="text-align:left">${sg2(h.point)} <span class="muted">(${sg2(h.lo)} to ${sg2(h.hi)})</span></span><span class="verdict-tag ${h.verdict}">${VSHORT[h.verdict] || h.verdict}</span></div>`).join("")}</div>
-       ${hist.length > 2 ? `<div class="chart-s">${spark(hist.map((h) => h.point), "var(--ink)", 36)}</div>` : ""}`
-    : `<p class="muted" style="margin:16px 0 0;font-size:13.5px">First recorded ${fmtDate(hist[0]?.date || e.run_date)}. This list shows how the figure changes as the research continues.</p>`;
-  return `<section class="pane" aria-label="Evidence"><div class="ph"><h2>Evidence</h2><span class="r">scored on unseen years, after costs</span><button class="info-btn" data-info="info-evd" aria-label="Explain">i</button></div>
-    <div class="info" id="info-evd"><b>Result</b> = measured on years the strategy never saw. <b>95% range</b> = how far luck alone could move it: if it covers zero, the result is not distinguishable from nothing. <b>Sharpe ratio</b> = return per unit of risk. <b>Information ratio</b> = the same for the gain beyond simply holding ${esc(e.benchmark || "the benchmark")}. <b>Costs doubled</b> = the same figure if trading costs were twice as high. <b>Variants tried</b> = how many settings were tested; the more were tried, the easier it is to find a lucky one. <b>Deflated Sharpe</b> = the chance the result is real after counting those variants; 0.95 or more is convincing. The Research tab below runs the same kind of test on this build's smaller data set.</div>
-    <div class="ev"><p class="verdict">${esc(e.verdict_text)}</p>
-      ${dotRange(e, a, b, true)}<div class="axl"><span style="left:${zeroPos(a, b).toFixed(1)}%;transform:translateX(-${zeroPos(a, b) < 14 ? 6 : zeroPos(a, b) > 86 ? 94 : 50}%)">0 = no edge</span></div>
-      <div class="facts">
-        ${f(metric + (e.benchmark ? ` vs ${esc(e.benchmark)}` : ""), sg2(e.point), "on unseen years")}
-        ${f("95% range", `${sg2(e.lo)} to ${sg2(e.hi)}`, "luck alone could explain this much")}
-        ${f("With costs doubled", e.double_cost == null ? "–" : sg2(e.double_cost), e.double_cost == null ? "not computed" : "same figure at twice the cost")}
-        ${f("Variants tried", e.n_trials ?? "–", "settings tested before this one was chosen")}
-        ${f("Deflated Sharpe", e.deflated_sharpe == null ? "–" : e.deflated_sharpe < 0.005 ? "<0.01" : num(e.deflated_sharpe), "chance it is real after those variants; 0.95+ is convincing")}
-        ${f("Unseen years", e.period ? `${e.period[0].slice(0, 4)}–${e.period[1].slice(0, 4)}` : "–", e.period ? `${fmtDate(e.period[0])} to ${fmtDate(e.period[1])}` : "")}
-        ${f("Source", `<span style="font:500 15px var(--font)">${esc(e.source)}</span>`, `run ${fmtDate(e.run_date)}`)}
-      </div>
-      ${e.caveats.length ? `<ul class="caveats">${e.caveats.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
-      ${changed}</div></section>`;
-}
+/** A strategy without a research record says so instead of showing a result. */
+const NO_RECORD = `<section class="pane" aria-label="Evidence"><div class="ph"><h2>Evidence</h2><span class="r">research record</span></div>
+  <div class="ev"><p class="verdict">Not yet evaluated on the large data set.</p><p class="muted" style="margin:0;max-width:60ch">No research record is on file for it yet. The backtest figures below were measured on the data it was designed on, so they say little about the future.</p></div></section>`;
 
 function renderTab(d, tab) {
   const root = $("#st-body");
@@ -353,14 +316,23 @@ function pullbackPanel(root, d) {
 
 // qullamaggie: trade profile in R, holdings and setups, and the local-store research result
 const QM_EXIT = { stop: "stop", trail: "trailing exit", breakeven: "break-even", target: "target", partial: "partial", "no data": "no data", open: "open" };
+/** Say so when the research record was recomputed after the run the live build still quotes. */
+function markOldRun(root, id, lr) {
+  if (!lr) return;
+  getJSON("data/lab.json").then((lab) => {
+    const rec = (lab.strategies || []).find((s) => s.id === id), el = root.querySelector("#qm-old");
+    if (el && rec?.correction && rec.run_date > lr.run_date) el.innerHTML = `<span class="tagb">superseded</span> The research record was recomputed on ${fmtDate(rec.run_date.slice(0, 10))}. These figures are the old run's: <a class="linkb" href="#/s/${esc(id)}">current record</a>.`;
+  }).catch(() => {});
+}
 function qmPanel(root, d) {
   const x = d.extras, st = x.stats || {}, lr = x.local_result;
   const r = (v, k = 2) => (v == null ? "–" : `${v > 0 ? "+" : ""}${num(v, k)}R`);
   const ci = (a) => (a && a[0] != null ? `[${num(a[0])}, ${num(a[1])}]` : "");
-  const local = lr ? `<div class="card mt">${head("Local-store research", { meta: `${esc(lr.source)} · ${fmtDate(lr.run_date)}`, info: "Walk-forward out-of-sample result on the full US stock store (development years only), the deflated Sharpe over every variant tried, and the held-out years read once. The store has no delisted stocks, so a positive long result is not trustworthy evidence." })}
-      <div class="rows">${[["Walk-forward Sharpe", `${num(lr.wf_oos_sharpe)} ${ci(lr.wf_oos_sharpe_ci)}`], ["Information ratio vs SPY", `${num(lr.wf_oos_ir)} ${ci(lr.wf_oos_ir_ci)}`], ["Deflated Sharpe", `${num(lr.deflated_sharpe)} · ${lr.n_trials} trials`], ["CAGR dev / held out", `${pct(lr.dev_cagr, 1)} / ${pct(lr.holdout_cagr, 1)}`], ["Win rate · expectancy", `${pct(lr.win_rate, 0)} · ${r(lr.expectancy_r)}`]].map(([k, v]) => `<div class="row" style="grid-template-columns:1fr auto"><span class="muted">${k}</span><span class="r mono">${v}</span></div>`).join("")}</div></div>` : "";
+  const local = lr ? `<div class="card mt">${head("Local-store research", { meta: `${esc(lr.source)} · ${fmtDate(lr.run_date)}`, info: "Walk-forward result of this run on the US stock store (development years), the deflated Sharpe over every variant tried, and the later years kept aside (holdout), which have been read more than once since. Sharpe figures here are total return, not above the T-bill. The run's data had no delisted stocks, so a positive long result is not trustworthy evidence." })}<p class="foot-note" id="qm-old"></p>
+      <div class="rows">${[["Walk-forward Sharpe", `${num(lr.wf_oos_sharpe)} ${ci(lr.wf_oos_sharpe_ci)}`], ["Information ratio vs SPY", `${num(lr.wf_oos_ir)} ${ci(lr.wf_oos_ir_ci)}`], ["Deflated Sharpe", `${num(lr.deflated_sharpe)} · ${lr.n_trials} trials`], ["CAGR dev / holdout", `${pct(lr.dev_cagr, 1)} / ${pct(lr.holdout_cagr, 1)}`], ["Win rate · expectancy", `${pct(lr.win_rate, 0)} · ${r(lr.expectancy_r)}`]].map(([k, v]) => `<div class="row" style="grid-template-columns:1fr auto"><span class="muted">${k}</span><span class="r mono">${v}</span></div>`).join("")}</div></div>` : "";
   if (x.local_only) {
     root.innerHTML = `<div class="note">${esc(x.note || "Local data only.")}</div>${local}`;
+    markOldRun(root, d.id, lr);
     return;
   }
   const rows = (x.assets || []).map((a) => `<div class="row" style="grid-template-columns:minmax(0,1fr) auto 84px">
@@ -380,6 +352,7 @@ function qmPanel(root, d) {
         <div style="min-width:0"><div class="nm-main">${esc(nameOf(t.ticker))}<span class="tk">${esc(t.ticker)}</span></div>
           <div class="sub">${t.setup} · ${fmtDate(t.entry)} → ${t.exit ? `${fmtDate(t.exit)} · ${QM_EXIT[t.reason] || esc(t.reason)}` : '<span class="up">open</span>'}</div></div>
         <span class="r faint mono" style="font-size:12px">${t.days}d</span><span class="r ${cls(t.r_mult)}">${r(t.r_mult, 1)}</span></div>`).join("") || `<div class="empty">No trades yet.</div>`}</div></div>${local}`;
+  markOldRun(root, d.id, lr);
 }
 
 // opening: session log and the stats that matter for a small intraday sample
@@ -450,11 +423,11 @@ function researchPanel(root, d) {
   root.innerHTML = `
     <div class="stats">
       ${stat("Best in-sample", num(best.is_sharpe), "Sharpe, training period")}
-      ${stat("Same, out-of-sample", num(best.oos_sharpe), "Sharpe, unseen data", { klass: cls(best.oos_sharpe) })}
-      ${stat("Deflated Sharpe", dsr == null ? "–" : pct(dsr, 0), dsr == null ? "" : dsr >= 0.95 ? "likely real" : "could be luck", { meter: dsr, meterColor: dsr >= 0.95 ? cssVar("--up") : cssVar("--warn") })}
+      ${stat("Same, out-of-sample", num(best.oos_sharpe), "Sharpe, data after the split", { klass: cls(best.oos_sharpe) })}
+      ${stat("Deflated Sharpe", dsr == null ? "–" : pct(dsr, 0), dsr == null ? "" : dsr >= 0.95 ? "above zero, not above the market" : "could be luck", { meter: dsr, meterColor: cssVar("--ink-3") })}
       ${stat("Trials", `${rs.n_trials}`, `split ${split}`)}
     </div>
-    <div class="card mt">${head("In-sample vs out-of-sample", { meta: "Sharpe", info: `Each dot is one parameter set from the grid. Parameters are scored on data before the split (x) and then checked on data after it (y). Dots near the diagonal hold up; dots far right but low are overfit. The deflated Sharpe (Bailey &amp; López de Prado 2014) is the probability that the best in-sample Sharpe is real after accounting for ${rs.n_trials} trials. Live parameters are never switched automatically.` })}
+    <div class="card mt">${head("In-sample vs out-of-sample", { meta: "Sharpe", info: `Each dot is one parameter set from the grid. Parameters are scored on data before the split (x) and then checked on data after it (y). Dots near the diagonal hold up; dots far right but low are overfit. The deflated Sharpe (Bailey &amp; López de Prado 2014) asks how likely the best in-sample Sharpe is above zero after accounting for ${rs.n_trials} trials. It tests against zero, not against the market, so a high value alone is not evidence of skill. Live parameters are never switched automatically.` })}
       <div class="chart" id="rs-sc"></div>
       <div class="legend"><span><i style="background:${cssVar("--accent")}"></i>Best</span><span><i style="background:${colorOf(d.id)}"></i>Live config</span><span><i style="background:${cssVar("--ink-3")}"></i>Other</span></div></div>
     <div class="card mt">${head("Parameter sets", { meta: `ranked by in-sample · run ${fmtDate(String(rs.run_at).slice(0, 10))}` })}
@@ -494,15 +467,15 @@ function scatter(el, trials, best, cur, liveColor) {
 // ------------------------------------------------------------------ history
 async function historyView(view) {
   const [commits, hist, lab] = await Promise.all([getJSON("data/changelog.json").catch(() => []), getJSON("data/history.json").catch(() => []), getJSON("data/lab.json").catch(() => ({ strategies: [] }))]);
-  const rows = (lab.strategies || []).flatMap((s) => (s.history || []).map((h) => ({ ...h, id: s.id, name: s.name, metric: s.metric }))).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  const rows = (lab.strategies || []).flatMap((s) => (s.history || []).map((h) => ({ ...h, id: s.id, name: s.name, metric: s.metric, old: !!(s.correction && s.run_date && h.date < s.run_date) }))).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   const h1 = rows.length ? `${rows.length} research results recorded so far. The latest: ${shortName(rows[0].name)}, ${fmtDate(rows[0].date)}.` : commits.length ? `${commits.length} changes so far. The latest: ${commits[0].subject}` : "Nothing has been recorded yet.";
   const live = new Set([...liveIds(), ...(lab.strategies || []).map((s) => s.id)]);
   view.innerHTML = `
     ${pageHead({ h1: esc(h1), wide: true })}
     <div class="stackv narrow">
-      <section class="card">${head("Research results over time", { meta: `${rows.length} entries`, info: "One entry each time a strategy's research result is new or changed: the figure on unseen years (Sharpe ratio, or information ratio when measured against SPY) and its verdict. Weak results are kept on purpose." })}
-        ${rows.length ? `<div class="rows">${rows.map((h) => `<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div style="min-width:0"><div class="nm-main">${live.has(h.id) ? `<a class="hit" href="#/s/${h.id}">${esc(shortName(h.name))}</a>` : esc(shortName(h.name))}</div><div class="sub">${fmtDate(h.date)} · <span class="verdict-tag ${h.verdict}">${VSHORT[h.verdict] || h.verdict}</span></div></div><div class="r">${sg2(h.point)}<small>${sg2(h.lo)} to ${sg2(h.hi)}</small></div></div>`).join("")}</div>` : `<div class="empty">No research results recorded yet.</div>`}</section>
-      <section class="card">${head("Backtest Sharpe per run", { info: "Recorded after each daily close run: the Sharpe ratio of each strategy's backtest in that build, so you can see how strategies and their parameters evolve over time." })}<div id="hs"></div></section>
+      <section class="card">${head("Research results over time", { meta: `${rows.length} entries`, info: "One entry each time a strategy's research result is new or changed: the headline figure as it was measured then (Sharpe ratio, or information ratio when measured against SPY) and its test result. Entries marked superseded were measured the old way and have since been corrected. Weak results are kept on purpose." })}
+        ${rows.length ? `<div class="rows">${rows.map((h) => `<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div style="min-width:0"><div class="nm-main">${live.has(h.id) ? `<a class="hit" href="#/s/${h.id}">${esc(shortName(h.name))}</a>` : esc(shortName(h.name))}</div><div class="sub">${fmtDate(h.date)} · ${h.old ? `<span class="tagb">superseded</span>` : `<span class="verdict-tag ${h.verdict}">${VSHORT[h.verdict] || h.verdict}</span>`}</div></div><div class="r">${sg2(h.point)}<small>${sg2(h.lo)} to ${sg2(h.hi)}</small></div></div>`).join("")}</div>` : `<div class="empty">No research results recorded yet.</div>`}</section>
+      <section class="card">${head("Backtest Sharpe per run", { info: "Recorded after each daily close run: the total-return Sharpe ratio (no T-bill rate taken off) of each strategy's backtest in that build, so you can see how strategies and their parameters evolve over time." })}<div id="hs"></div></section>
       <section class="card">${head("Changes", { info: "Every commit to the repository. Tags show what changed; config and strategy changes alter results." })}
         ${commits.length ? commits.map((c) => `<div class="commit"><span class="rail"></span><div style="min-width:0">
           <div class="subject">${esc(c.subject)}</div>

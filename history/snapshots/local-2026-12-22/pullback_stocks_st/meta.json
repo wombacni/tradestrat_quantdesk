@@ -1,0 +1,298 @@
+{
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "data_source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/pullback.py",
+ "universe": "S&P 500 members as of each date (large caps); unused money sits in SPY",
+ "execution": "Signals use closing prices; orders fill at the close of the next trading day.",
+ "lag": 1,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost; ret_2x and ret_gross are the same path at double and at zero cost",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2004-01-02",
+   "end": "2021-12-31",
+   "n_days": 4532,
+   "point": -0.1607343881595549,
+   "lo": -0.5238127649644823,
+   "hi": 0.2039398930684391,
+   "double_cost": -0.5663693574051746,
+   "excess_sharpe": 0.5394855423471921,
+   "excess_lo": 0.1471192441979509,
+   "excess_hi": 1.0562568613675332,
+   "total_sharpe": 0.6039318692835042,
+   "information_ratio": -0.1607343881595549,
+   "cagr": 0.09934429523305055,
+   "vol_ann": 0.18532603741334722,
+   "max_drawdown": -0.5659441051858518,
+   "avg_exposure": 1.0,
+   "cost_per_year": 0.01585286849073257,
+   "interest_per_year": -3.510475229130185e-19,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.5612355626315809,
+   "benchmark_cagr": 0.10543060337938792,
+   "alpha_ann": -0.0017984054380615002,
+   "alpha_t": -0.21287705687875122,
+   "beta": 0.9579038830207264,
+   "r2": 0.9575306736667528
+  },
+  "holdout": {
+   "start": "2022-01-03",
+   "end": "2026-12-11",
+   "n_days": 1241,
+   "point": -0.6278549237116813,
+   "lo": -1.5680924147127506,
+   "hi": 0.26101604102295894,
+   "double_cost": -0.920490088093615,
+   "excess_sharpe": 0.13315991979143935,
+   "excess_lo": -0.5897034337270051,
+   "excess_hi": 0.8367523831226238,
+   "total_sharpe": 0.3839111216281849,
+   "information_ratio": -0.6278549237116813,
+   "cagr": 0.05019676921740146,
+   "vol_ann": 0.16145736446554806,
+   "max_drawdown": -0.17691698060018024,
+   "avg_exposure": 1.0,
+   "cost_per_year": 0.02175809830781628,
+   "interest_per_year": -1.2801596115869996e-18,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.38760270764739546,
+   "benchmark_cagr": 0.09763302213204139,
+   "alpha_ann": -0.03521879250320694,
+   "alpha_t": -1.1376074881919718,
+   "beta": 0.8330571477739288,
+   "r2": 0.8217048807788938
+  }
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": "SPY",
+  "share_of_days": 0.16646457647670188,
+  "longest_run_days": 82,
+  "publish_daily": false,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row"
+ },
+ "known_biases": [
+  "Survivorship: about half of the S&P 500 members of 2000 and about three quarters of those of the 2010s have prices in the store.",
+  "Ticker reuse and renames: some old members are missing from the store.",
+  "Yahoo adjusted closes; the liquidity floor uses the close without dividend adjustment times split-adjusted volume.",
+  "Cost is 5 bp on each unit of traded weight; no market impact.",
+  "The data misses many companies that collapsed or were bought, which flatters a strategy that buys stocks, above all before about 2019.",
+  "Most of the money sits in SPY most of the time, so the record mainly tests a small stock add-on to SPY."
+ ],
+ "compare": {
+  "steps": [
+   {
+    "step": "old published (2004-2026)",
+    "ir": -0.2825696489304445,
+    "double_cost": null
+   },
+   {
+    "step": "reproduced with old data",
+    "ir": -0.2825696489304445,
+    "double_cost": -0.625241703671474
+   },
+   {
+    "step": "corrected data",
+    "ir": -0.380381208823513,
+    "double_cost": -0.7380771409308832
+   },
+   {
+    "step": "liquidity filter without later dividends",
+    "ir": -0.30626186050876647,
+    "double_cost": -0.6566721873132981
+   },
+   {
+    "step": "left-over cash earns T-bills (2004-2026)",
+    "ir": -0.30626186050876647,
+    "double_cost": -0.6566721873132981
+   },
+   {
+    "step": "2022 on held out: headline 2004-2021 (final)",
+    "ir": -0.1607343881595497,
+    "double_cost": -0.5663693574051695
+   }
+  ],
+  "walk_forward_windows": {
+   "2004-2026": {
+    "ir": -0.30626186050876647,
+    "ir_double_cost": -0.6566721873132981
+   },
+   "2004-2021": {
+    "ir": -0.1607343881595497,
+    "ir_double_cost": -0.5663693574051695
+   },
+   "2022 on": {
+    "ir": -0.6278549237116856,
+    "ir_double_cost": -0.920490088093619
+   }
+  },
+  "settings_of_the_frozen_design": {
+   "params": {
+    "fail_days": 5,
+    "depth_min": 2.0,
+    "top_pct": 0.2
+   },
+   "2004-2026": {
+    "ir": -0.25636699537628527,
+    "ir_double_cost": -0.5541530921670226
+   },
+   "2004-2021": {
+    "ir": -0.10643717136158866,
+    "ir_double_cost": -0.4432715684663342
+   },
+   "2022 on": {
+    "ir": -0.5751974466965427,
+    "ir_double_cost": -0.8435237107448879
+   }
+  },
+  "same_close_same_data": {
+   "2004-2026": {
+    "ir": -0.22667604348879275,
+    "ir_double_cost": -0.5737676533815335
+   },
+   "2004-2021": {
+    "ir": -0.009472183822301155,
+    "ir_double_cost": -0.41206326503503404
+   },
+   "2022 on": {
+    "ir": -0.6751938938752509,
+    "ir_double_cost": -0.9636415856026407
+   }
+  },
+  "params_by_fold_plain_choice": [
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 2.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   },
+   {
+    "fail_days": 8,
+    "depth_min": 3.0,
+    "top_pct": 0.3
+   }
+  ],
+  "stock_share_of_money_2004_2021": 0.21913062665489852,
+  "design_variants_not_counted_again": [
+   {
+    "_delay": 1,
+    "fail_days": 5,
+    "score": "high52",
+    "shock_filter": false,
+    "trigger": "ema_10_20"
+   }
+  ],
+  "data": {
+   "n_tickers": 765,
+   "n_member_tickers_ever": 1173
+  }
+ },
+ "trials_note": "the old count of 85 (58 design runs, some repeated, plus 27 grid settings) is kept; design variants are rerun here with next-day fills and SPY for unused money"
+}

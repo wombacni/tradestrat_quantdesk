@@ -1,0 +1,50 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2010-01-01",
+  "2021-12-31"
+ ],
+ "axes": {
+  "cond": [
+   "C1",
+   "C2",
+   "C3"
+  ]
+ },
+ "chosen": {
+  "cond": "C2"
+ },
+ "n_trials_total": 30,
+ "rows": [
+  {
+   "params": {
+    "cond": "C1"
+   },
+   "is": 0.1488715881415916,
+   "oos": 0.03596878045720394,
+   "cagr": null,
+   "max_dd": null,
+   "trades": null
+  },
+  {
+   "params": {
+    "cond": "C2"
+   },
+   "is": 0.19901050758113406,
+   "oos": -0.031393898565145975,
+   "cagr": null,
+   "max_dd": null,
+   "trades": null
+  },
+  {
+   "params": {
+    "cond": "C3"
+   },
+   "is": -0.24372637095082708,
+   "oos": -0.20025198841569988,
+   "cagr": null,
+   "max_dd": null,
+   "trades": null
+  }
+ ]
+}

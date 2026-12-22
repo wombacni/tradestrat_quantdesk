@@ -1,0 +1,311 @@
+{
+ "source": "Corrected path of the base strategy; SPY, VIX and three-month VIX from the local store; T-bill rate FRED DTB3",
+ "data_source": "Corrected path of the base strategy; SPY, VIX and three-month VIX from the local store; T-bill rate FRED DTB3",
+ "run_date": "2026-12-22",
+ "command": "python scripts/corrections/overlays.py",
+ "universe": "The book of 'Sector and industry ETF rotation', held in full or in part",
+ "execution": "The share held is set from how high the VIX is against its own past up to the previous day and traded at the close.",
+ "lag": 1,
+ "cash": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "calendar": "NYSE sessions",
+ "returns_source": "ret = positions + interest on idle cash - trading cost; ret_2x and ret_gross are the same path at double and at zero cost",
+ "cost_note": "costs.json is the headline path at multiples of its own cost",
+ "statistics": {
+  "headline": {
+   "start": "2010-01-04",
+   "end": "2021-12-31",
+   "n_days": 3021,
+   "point": 0.4767580605000511,
+   "lo": -0.004436508018646983,
+   "hi": 0.9670167131736924,
+   "double_cost": 0.44325593858936174,
+   "excess_sharpe": 0.4767580605000511,
+   "excess_lo": -0.004436508018646983,
+   "excess_hi": 0.9670167131736924,
+   "total_sharpe": 0.5006197556801776,
+   "information_ratio": -0.2559751544147558,
+   "cagr": 0.08815438691543753,
+   "vol_ann": 0.21520325508162105,
+   "max_drawdown": -0.29459281804278137,
+   "avg_exposure": 0.8666004634227077,
+   "cost_per_year": 0.007198808383011652,
+   "interest_per_year": 0.0006625670307845073,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.8828012554017673,
+   "benchmark_cagr": 0.1505748249904888,
+   "alpha_ann": -0.005095493400795768,
+   "alpha_t": -0.10328829196125368,
+   "beta": 0.7199940633919936,
+   "r2": 0.3213416416257503
+  },
+  "holdout": {
+   "start": "2022-01-03",
+   "end": "2026-12-11",
+   "n_days": 1241,
+   "point": 0.2744677154433418,
+   "lo": -0.5517910593055119,
+   "hi": 1.1461302820031065,
+   "double_cost": 0.24966659265652863,
+   "excess_sharpe": 0.2744677154433418,
+   "excess_lo": -0.5517910593055119,
+   "excess_hi": 1.1461302820031065,
+   "total_sharpe": 0.43440218141553577,
+   "information_ratio": 0.006525277710183819,
+   "cagr": 0.08088021976465853,
+   "vol_ann": 0.25305195709435063,
+   "max_drawdown": -0.3442818132266243,
+   "avg_exposure": 0.9262691377921032,
+   "cost_per_year": 0.006268562319373675,
+   "interest_per_year": 0.0021898831587429486,
+   "benchmark": "SPY",
+   "benchmark_excess_sharpe": 0.38760270764739546,
+   "benchmark_cagr": 0.09763302213204139,
+   "alpha_ann": 0.012516709480265554,
+   "alpha_t": 0.1455809325657308,
+   "beta": 0.8360764008026063,
+   "r2": 0.3369412954801235
+  }
+ },
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": null,
+  "share_of_days": 0.0,
+  "longest_run_days": 0,
+  "publish_daily": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row"
+ },
+ "known_biases": [
+  "Against the unchanged strategy on the same days: Sharpe 0.48 against 0.51 before 2022 and 0.27 against 0.42 since.",
+  "The difference before 2022 is -0.03 (95% range -0.17 to +0.10); since 2022 -0.14 (-0.38 to +0.09).",
+  "Largest fall before 2022: -29% against -38% unchanged; since 2022: -34% against -37%.",
+  "One setting is chosen for all books from five of them together; it is not fitted to this one.",
+  "A deflated Sharpe near 1 says nothing about this rule: it comes from the base strategy, and the settings tried are very alike.",
+  "Everything said about the unchanged strategy applies here too."
+ ],
+ "compare": {
+  "against_unchanged": {
+   "dev": {
+    "start": "2010-01-04",
+    "end": "2021-12-31",
+    "n_days": 3021,
+    "sharpe": 0.4767580605000511,
+    "base_sharpe": 0.5108776116298657,
+    "diff": -0.034119551129814574,
+    "diff_lo": -0.16573924068215984,
+    "diff_hi": 0.09798158462761776,
+    "max_drawdown": -0.29459281804278137,
+    "base_max_drawdown": -0.37669216809628825,
+    "cagr": 0.08815438691543753,
+    "base_cagr": 0.10598803566448933
+   },
+   "holdout": {
+    "start": "2022-01-03",
+    "end": "2026-12-11",
+    "n_days": 1241,
+    "sharpe": 0.2744677154433418,
+    "base_sharpe": 0.41838513144519274,
+    "diff": -0.14391741600185093,
+    "diff_lo": -0.3763166387608391,
+    "diff_hi": 0.08525937015032688,
+    "max_drawdown": -0.3442818132266243,
+    "base_max_drawdown": -0.37265159326382324,
+    "cagr": 0.08088021976465853,
+    "base_cagr": 0.12654950746465343
+   }
+  },
+  "steps": [
+   {
+    "step": "old published (same-close base)",
+    "dev": 0.5297613374929696,
+    "holdout": 0.3431017935291031,
+    "base_dev": 0.5819467506063286,
+    "base_holdout": 0.49568148891561475,
+    "basis": "total return"
+   },
+   {
+    "step": "corrected next-close base and data, unused share still in BIL",
+    "dev": 0.5078447330802857,
+    "holdout": 0.4330512123530494,
+    "base_dev": 0.531627115017332,
+    "base_holdout": 0.5593846486205183,
+    "basis": "total return"
+   },
+   {
+    "step": "unused share at the T-bill rate",
+    "dev": 0.5006197556801776,
+    "holdout": 0.43440218141553577,
+    "base_dev": 0.531627115017332,
+    "base_holdout": 0.5593846486205183,
+    "basis": "total return"
+   },
+   {
+    "step": "Sharpe above the T-bill (final)",
+    "dev": 0.4767580605000511,
+    "holdout": 0.2744677154433418,
+    "base_dev": 0.5108776116298657,
+    "base_holdout": 0.41838513144519274,
+    "basis": "excess return"
+   }
+  ],
+  "multiplier": {
+   "average_share": 0.917761614265603,
+   "days_below_full": 0.164476771468794,
+   "first_cut": "2010-05-11",
+   "changes_per_year": 11.648052557484748,
+   "share_change_per_year": 5.824026278742374
+  },
+  "yearly_choices": [
+   {
+    "year": 2010,
+    "params": {
+     "W": 756,
+     "q": 80
+    }
+   },
+   {
+    "year": 2011,
+    "params": {
+     "W": 756,
+     "q": 80
+    }
+   },
+   {
+    "year": 2012,
+    "params": {
+     "W": 756,
+     "q": 80
+    }
+   },
+   {
+    "year": 2013,
+    "params": {
+     "W": 756,
+     "q": 80
+    }
+   },
+   {
+    "year": 2014,
+    "params": {
+     "W": 756,
+     "q": 80
+    }
+   },
+   {
+    "year": 2015,
+    "params": {
+     "W": 756,
+     "q": 80
+    }
+   },
+   {
+    "year": 2016,
+    "params": {
+     "W": 756,
+     "q": 80
+    }
+   },
+   {
+    "year": 2017,
+    "params": {
+     "W": 756,
+     "q": 80
+    }
+   },
+   {
+    "year": 2018,
+    "params": {
+     "W": 756,
+     "q": 80
+    }
+   },
+   {
+    "year": 2019,
+    "params": {
+     "W": 756,
+     "q": 80
+    }
+   },
+   {
+    "year": 2020,
+    "params": {
+     "W": 756,
+     "q": 80
+    }
+   },
+   {
+    "year": 2021,
+    "params": {
+     "W": 252,
+     "q": 80
+    }
+   }
+  ],
+  "old_yearly_choices": [
+   {
+    "W": 756,
+    "q": 80
+   },
+   {
+    "W": 756,
+    "q": 80
+   },
+   {
+    "W": 756,
+    "q": 80
+   },
+   {
+    "W": 756,
+    "q": 80
+   },
+   {
+    "W": 756,
+    "q": 80
+   },
+   {
+    "W": 756,
+    "q": 80
+   },
+   {
+    "W": 756,
+    "q": 80
+   },
+   {
+    "W": 756,
+    "q": 80
+   },
+   {
+    "W": 756,
+    "q": 80
+   },
+   {
+    "W": 756,
+    "q": 80
+   },
+   {
+    "W": 756,
+    "q": 80
+   },
+   {
+    "W": 756,
+    "q": 80
+   }
+  ],
+  "frozen_choice_used_from_2022": {
+   "W": 756,
+   "q": 80
+  },
+  "choice_on_all_development_years_now": {
+   "W": 252,
+   "q": 80
+  }
+ },
+ "config": "config/research/vix.yaml",
+ "costs": "the base book's cost times the share held, plus 5 bp on every change of the share (double cost: both doubled)",
+ "base_record": "mom_rot_sectors",
+ "frozen_params": {
+  "W": 756,
+  "q": 80
+ },
+ "selection_note": "the yearly choice uses the plateau rule on the average total return of five books with the overlay; fold figures shown are this book's, above the T-bill",
+ "approximation": "the share is applied to the daily return of the base book"
+}

@@ -1,0 +1,85 @@
+{
+ "id": "qm_parabolic_short",
+ "name": "Short a stock after a very steep rise",
+ "family": "qullamaggie",
+ "stage": "retired",
+ "verdict": "loses",
+ "verdict_text": "It earned less than T-bills after costs.",
+ "metric": "sharpe",
+ "benchmark": null,
+ "universe": "US common stocks in the local store, filtered point-in-time by price, dollar volume and average daily range",
+ "point": -0.06384911171102646,
+ "lo": -0.5004184669287525,
+ "hi": 0.32963785271736235,
+ "double_cost": -0.258228547033704,
+ "deflated_sharpe": 0.00973742194720466,
+ "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+ "deflated_sharpe_trial_spread": 0.06869957916859522,
+ "deflated_sharpe_null_variance": 0.00973742194720466,
+ "n_trials": 29,
+ "period": [
+  "2004-01-02",
+  "2023-12-29"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": -0.06384911171102646,
+ "total_sharpe": 0.35464894356962173,
+ "alpha_ann": -0.0004486442249190831,
+ "alpha_t": -0.06380138829097264,
+ "beta": -0.01813674615393781,
+ "in_sample": false,
+ "selection": "walk_forward",
+ "out_of_sample": "Settings were re-chosen every year from earlier years only. The rules and the list of settings were drawn up after looking at 2001-2023, and the years from 2024 had been looked at before this rerun.",
+ "execution": "The signal is the first down day after the rise; the stock is sold short at the close of the next trading day, stop at the signal day's high.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "holdout": {
+  "period": [
+   "2024-01-02",
+   "2026-12-11"
+  ],
+  "point": -0.8209516908125661,
+  "lo": -1.998923125910756,
+  "hi": 0.34124816048173406,
+  "read_count": 2,
+  "double_cost": -1.2806402373143195,
+  "excess_sharpe": -0.8209516908125661,
+  "total_sharpe": 0.035989919781883366,
+  "alpha_ann": -0.04009801776636316,
+  "alpha_t": -1.299465543150693
+ },
+ "upper_bound": {
+  "point": 0.3753853912042561,
+  "metric": "sharpe",
+  "basis": "excess",
+  "holdout": -0.16472854924548333,
+  "label": "same-close fill, cannot be traded"
+ },
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "retire",
+  "reason": "The result came from selling at the closing price that gave the signal; one day later it loses, and the cost of borrowing is unknown."
+ },
+ "correction": "Sold at the signal's close; now a day later. Liquidity filter no longer sees later dividends. Double cost, luck test, later years and prices fixed.",
+ "supersedes": {
+  "run": "local-2026-12",
+  "metric": "sharpe",
+  "point": 0.44009091206391115,
+  "lo": 0.06336988614764842,
+  "hi": 0.7049710887603997,
+  "double_cost": 0.29955535396890803,
+  "deflated_sharpe": 0.2419635663657176,
+  "verdict": "inconclusive",
+  "sharpe_basis": "total",
+  "holdout": null
+ },
+ "caveats": [
+  "Whether shares could be borrowed, and at what fee, is unknown; 30% a year is assumed.",
+  "The data holds almost no delisted stocks; which way that moves a short book is unknown."
+ ]
+}

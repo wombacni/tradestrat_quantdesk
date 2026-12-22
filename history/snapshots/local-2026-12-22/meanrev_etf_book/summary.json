@@ -1,0 +1,71 @@
+{
+ "id": "meanrev_etf_book",
+ "name": "Index ETF reversal, 20 funds in one account",
+ "family": "mean_reversion",
+ "stage": "retired",
+ "verdict": "loses",
+ "verdict_text": "It earned less than T-bills after costs.",
+ "metric": "sharpe",
+ "benchmark": "SPY",
+ "universe": "SPY, QQQ, IWM, DIA, nine US sector funds and seven country funds; each signal is sized by how much the fund moves, at most fully invested",
+ "point": -0.01817709701720691,
+ "lo": -0.41818747730419453,
+ "hi": 0.3993336775012125,
+ "double_cost": -0.381980023034758,
+ "deflated_sharpe": 0.032196834346986405,
+ "deflated_sharpe_basis": "spread of Sharpe estimates without any skill (larger than that of the trials, or no trial Sharpes)",
+ "deflated_sharpe_trial_spread": 0.07257474984002767,
+ "deflated_sharpe_null_variance": 0.032196834346986405,
+ "n_trials": 15,
+ "period": [
+  "2008-01-02",
+  "2026-12-11"
+ ],
+ "run_date": "2026-12-22",
+ "source": "Local store: Yahoo daily bars (adjusted, corrected), T-bill rate FRED DTB3",
+ "lag": 1,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "sharpe_basis": "excess",
+ "excess_sharpe": -0.01817709701720691,
+ "total_sharpe": 0.10162082361878819,
+ "alpha_ann": -0.044010767323861236,
+ "alpha_t": -2.0280022183610003,
+ "beta": 0.3935595501486957,
+ "in_sample": true,
+ "selection": "frozen_in_sample",
+ "out_of_sample": "Nothing here is unseen: which fund groups went into the account was decided from their results over the same years.",
+ "execution": "It reads a day's high, low and close and trades at the close of the next trading day.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate (FRED DTB3, known at the previous close); idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "holdout": null,
+ "upper_bound": {
+  "point": 0.5314608295814001,
+  "metric": "sharpe",
+  "basis": "excess",
+  "label": "same-close fill, cannot be traded"
+ },
+ "audit": {
+  "date": "2026-12-22",
+  "verdict": "retire",
+  "reason": "Traded one day later, the result falls to zero and trails the market."
+ },
+ "correction": "Before, it traded at the same closing price that set off the signal. Now it trades one day later, spare cash earns T-bills and Sharpe is measured above T-bills.",
+ "supersedes": {
+  "run": "local-2026-12-14",
+  "metric": "sharpe",
+  "point": 0.5875093732110199,
+  "lo": 0.1972767588535513,
+  "hi": 0.937196808741163,
+  "double_cost": 0.22330439648115355,
+  "deflated_sharpe": 0.6946559505521503,
+  "verdict": "no_edge",
+  "sharpe_basis": "total",
+  "holdout": null
+ },
+ "caveats": [
+  "The fund groups were picked with 2008 to 2026 results of the same funds.",
+  "Costs are 2 basis points a side (4 for IWM and the less traded funds)."
+ ],
+ "parent": "meanrev_index_etf"
+}
