@@ -1,6 +1,7 @@
 // Shared helpers of the research desk (overview and tearsheet): number formats, labels, small components.
 // Nothing here ever prints "undefined" or "NaN": a missing figure is a dash.
-import { esc } from "./util.js";
+import { esc, tip } from "./util.js";
+import { icon } from "./icons.js";
 import { fmtDate } from "./charts.js";
 
 export { fmtDate };
@@ -39,9 +40,18 @@ export const VEXPLAIN = {
   loses: "Loses: after costs it earned less than T-bills (older records: it lost money).",
 };
 export const AUDIT = { improve: "worth further work", hold: "stays as it is, no further work planned", retire: "closed, no further work" };
-/** The audit verdict as a small square tag: deliberately not a pill, so it cannot pass for the test result. */
-export const auditTag = (a) => (a?.verdict ? `<span class="aud ${esc(a.verdict)}" title="${esc([AUDIT[a.verdict], a.reason].filter(Boolean).join(". "))}">Audit: ${esc(a.verdict)}</span>` : "");
 export const TWO_JUDGMENTS = "Test result: a fixed rule applied to the numbers. Audit: the advice of an independent review: improve (worth further work), hold (stays as it is) or retire (closed). Neither says a strategy is proven.";
+/**
+ * The audit verdict as a small square tag: deliberately not a pill, so it cannot pass for the test result.
+ * A button that opens the verdict, its meaning, the reason, the date and the two judgments; `static: true` is a plain tag.
+ */
+export function auditTag(a, { static: plain = false } = {}) {
+  if (!a?.verdict) return "";
+  const v = String(a.verdict), name = `Audit: ${v}`;
+  if (plain) return `<span class="aud ${esc(v)}">${esc(name)}</span>`;
+  const text = [AUDIT[v] ? `${v.charAt(0).toUpperCase()}${v.slice(1)}: ${AUDIT[v]}.` : "", a.reason, a.date ? `Audit dated ${dLong(a.date)}.` : "", TWO_JUDGMENTS].filter(Boolean).join("\n");
+  return tip(text, esc(name), { title: name, cls: `plain aud ${esc(v)}` });
+}
 
 export const DSR_EXPLAIN = "The deflated Sharpe asks how likely the result is above zero once every setting tried is counted. It tests against zero, not against the market: simply holding SPY scores about 0.98 in the same kind of test. So a high value alone is not evidence of skill.";
 /** A high deflated Sharpe is only highlighted when the return beyond the market is significant as well. */
@@ -103,59 +113,54 @@ export function checksOf(s) {
   return out;
 }
 
-// ------------------------------------------------------------------ figure grids with one shared explanation
+// ------------------------------------------------------------------ figure grids, tables, long lists
+const plainText = (html) => String(html).replace(/<[^>]+>/g, "").replace(/"/g, "&quot;");
+const iButton = (label, attr) => `<button type="button" class="info-btn" ${attr} aria-label="Explain ${plainText(label)}" aria-expanded="false">i</button>`;
+
+/** Text one tap away: a "label" line that opens what is under it. */
+export function disclose(label, html, { cls = "" } = {}) {
+  return `<details class="disc${cls ? ` ${cls}` : ""}"><summary><span>${label}</span>${icon("chev-down", 16)}</summary><div class="disc-b">${html}</div></details>`;
+}
+
 /**
  * A strip of figures separated by hairlines. Each tile: label with an (i), the figure, a small line.
- * items: [{k, v, s, klass, info}]; bindFigs(root) makes the (i) open the explanation of that tile under the strip.
+ * items: [{k, v, s, klass, info}]. cap: a phone shows that many tiles and a button for the rest. notes: html under "Notes".
  */
-export function figStrip(id, items, cols = "") {
-  return `<div class="kfw" id="${id}"><div class="kfs ${cols}">${items.map((it, i) => `<div class="kf"><div class="kk"><span>${it.k}</span>${it.info ? `<button class="info-btn" data-fig="${i}" aria-label="Explain ${esc(String(it.k).replace(/<[^>]+>/g, ""))}">i</button>` : ""}</div><div class="kv ${it.klass || ""}">${it.v}</div>${it.s ? `<div class="ks">${it.s}</div>` : ""}</div>`).join("")}</div><div class="kfi info" hidden></div></div>`;
+export function figStrip(id, items, cols = "", { cap = 0, notes = "" } = {}) {
+  const grp = `${id}-figs`;
+  const tile = (it, i) => {
+    const cut = capCls(i, items.length, cap || undefined);
+    return `<div class="kf${cut ? ` ${cut}" data-grp="${grp}` : ""}"><div class="kk"><span>${it.k}</span>${it.info ? iButton(it.k, `data-fig="${i}"`) : ""}</div><div class="kv ${it.klass || ""}">${it.v}</div>${it.s ? `<div class="ks">${it.s}</div>` : ""}${it.info ? `<div class="info">${it.info}</div>` : ""}</div>`;
+  };
+  const btn = cap ? more(grp, items.length, items.length, { phone: cap, label: `All figures (${items.length})`, less: "Fewer figures" }) : "";
+  return `<div class="kfw" id="${id}"><div class="kfs ${cols}">${items.map(tile).join("")}</div>${btn ? `<div class="more-wrap kf-more">${btn}</div>` : ""}${notes ? disclose("Notes", notes, { cls: "kf-notes" }) : ""}</div>`;
 }
-export function bindFigs(root, id, items) {
-  const w = root.querySelector(`#${id}`);
-  if (!w) return;
-  const box = w.querySelector(".kfi");
-  w.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-fig]");
-    if (!b) return;
-    const open = b.classList.contains("on");
-    w.querySelectorAll("button[data-fig]").forEach((x) => x.classList.remove("on"));
-    if (open) { box.classList.remove("show"); box.hidden = true; return; }
-    b.classList.add("on");
-    box.innerHTML = `<b>${b.closest(".kk").firstElementChild.textContent}.</b> ${items[+b.dataset.fig].info}`;
-    box.hidden = false; box.classList.add("show");
-  });
-}
+export function bindFigs() {} // the (i) buttons are delegated (util.js)
 
-/** A table with optional per-row explanation (tap a row with an (i)). rows: [{cells: [html], info?, cls?}] */
+/** A table with optional per-row explanation behind an (i). rows: [{cells: [html], info?, cls?, grp?}] */
+let rowInfo = 0;
 export function table({ head, rows, cls = "", align = null }) {
-  const n = head.length;
   const al = (i) => (align ? align[i] : i === 0 ? "l" : "r");
-  return `<div class="scroll-x tbw"><table class="tb ${cls}"><thead><tr>${head.map((h, i) => `<th class="t${al(i)}">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr class="${r.info ? "hx" : ""} ${r.cls || ""}">${r.cells.map((c, i) => `<td class="t${al(i)} ${i ? "n" : ""}">${c}${i === 0 && r.info ? `<span class="ih" aria-hidden="true">i</span>` : ""}</td>`).join("")}</tr>${r.info ? `<tr class="tx"><td colspan="${n}">${r.info}</td></tr>` : ""}`).join("")}</tbody></table></div>`;
+  const cell = (r, c, i) => {
+    if (i || !r.info) return `<td class="t${al(i)} ${i ? "n" : ""}">${c}</td>`;
+    const id = `ti-${++rowInfo}`;
+    return `<td class="t${al(i)}">${c}${iButton(c, `data-info="${id}" data-info-title="${plainText(c)}"`)}<div class="info" id="${id}">${r.info}</div></td>`;
+  };
+  return `<div class="scroll-x tbw"><table class="tb ${cls}"><thead><tr>${head.map((h, i) => `<th class="t${al(i)}">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr class="${r.cls || ""}"${r.grp ? ` data-grp="${r.grp}"` : ""}>${r.cells.map((c, i) => cell(r, c, i)).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
-export function bindTable(root) {
-  root.addEventListener("click", (e) => {
-    const tr = e.target.closest("tr.hx");
-    if (!tr || !root.contains(tr)) return;
-    tr.classList.toggle("open");
-    tr.nextElementSibling?.classList.toggle("show");
-  });
-}
+export function bindTable() {} // the (i) buttons are delegated (util.js)
 
-/** "Show all (N)" for long lists: the first `n` rows are visible, the rest unhide. */
-export function more(id, total, n) {
-  return total > n ? `<button class="more-btn" data-more="${id}">Show all ${total}</button>` : "";
+/** Class of list item k when `n` items show, or only `phone` items on a phone. */
+export function capCls(k, n, phone) {
+  return k >= n ? "hid" : phone != null && k >= phone ? "hid-p" : "";
 }
-export function bindMore(root) {
-  root.querySelectorAll("button[data-more]").forEach((b) => {
-    b.onclick = () => {
-      const open = b.dataset.open !== "1";
-      b.dataset.open = open ? "1" : "0";
-      root.querySelectorAll(`[data-grp="${b.dataset.more}"]`).forEach((n) => n.classList.toggle("hid", !open));
-      b.textContent = open ? "Show fewer" : `Show all ${b.dataset.total || ""}`.trim();
-    };
-  });
+/** "Show all N" under a capped list; the items carry data-grp="id" and their capCls(). Empty when nothing is cut. */
+export function more(id, total, n, { phone, label = `Show all ${total}`, less = "Show fewer" } = {}) {
+  const wide = total > n;
+  if (!wide && !(phone != null && total > phone)) return "";
+  return `<button type="button" class="more-btn${wide ? "" : " p-only"}" data-more="${id}" data-total="${total}" data-label="${label}" data-less="${less}" aria-expanded="false">${label}</button>`;
 }
+export function bindMore() {} // delegated (util.js)
 
 /** Strategy vs benchmark as two thin bars on one scale, around a zero line. */
 export function pairBars(a, b, max) {

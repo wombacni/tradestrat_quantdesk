@@ -1,17 +1,18 @@
 // The research desk: #/strategies. Headline, leaderboard, risk/return map, correlation, pipeline, research log.
 // Fed by data/lab.json (schema in docs/DASHBOARD.md). Any number of strategies; every missing figure is a dash.
-import { $, $$, getJSON, esc, head, bindInfo, spark } from "./util.js";
+import { $, $$, getJSON, esc, spark, tip, clamp } from "./util.js";
+import { icon } from "./icons.js";
 import { xyChart, heatTable, bindHeat, cssVar } from "./charts.js";
 import { paperSection } from "./paper.js";
 import {
   isNum, fNum, fSg, fPct, fSgnPct, dir, dShort, dLong, thousands, VLABEL, VORDER, VEXPLAIN, STAGES, STAGE_LABEL, METRIC,
-  pill, famLabel, uniLabel, checksOf, more, bindMore, auditTag, AUDIT, TWO_JUDGMENTS, DSR_EXPLAIN, dsrHot, isExcess, sharpeName,
+  pill, famLabel, uniLabel, checksOf, more, capCls, disclose, auditTag, AUDIT, TWO_JUDGMENTS, DSR_EXPLAIN, dsrHot, isExcess, sharpeName,
 } from "./lab-kit.js";
 import { PROGRAMME, FOLLOWUPS, REPORT } from "./programme-2026-12.js";
 
 const shortName = (n) => String(n).split("·").pop().trim();
 const trunc = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
-const ui = { variants: false, verdict: "all", audit: "all", family: "all", uni: "all", sort: { key: "cred", dir: 1 }, map: "rv" };
+const ui = { all: false, variants: false, verdict: "all", audit: "all", family: "all", uni: "all", sort: { key: "cred", dir: 1 }, map: "rv" };
 
 const COLS = [
   { key: "name", label: "Strategy", info: "The strategy, with its family and the universe it trades. Tap a row for its full tearsheet. A muted name is retired." },
@@ -36,6 +37,18 @@ const ACC = {
 };
 const SORTS = [["cred", "Credibility"], ["point", "Result"], ["cagr", "CAGR"], ["excess", "Excess return"], ["mdd", "Max drawdown"], ["dsr", "Deflated Sharpe"], ["name", "Name"], ["change", "Latest change"]];
 const FIRST_DIR = { cred: 1, name: 1, verdict: 1 }; // everything else starts high to low
+const FIRST_ROWS = 10; // leaderboard rows before "Show all N"
+const PHONE = "(max-width: 760px)", TWO_COLUMNS = "(min-width: 941px)";
+const crossers = {};
+/** Does `query` match now? `fn` runs when that changes; one listener per query, the latest caller wins. */
+function onCross(query, fn) {
+  if (!crossers[query]) {
+    const c = (crossers[query] = { q: matchMedia(query) });
+    c.q.addEventListener("change", () => c.fn?.());
+  }
+  crossers[query].fn = fn;
+  return crossers[query].q.matches;
+}
 
 function axisOf(items) {
   const lo = Math.min(0, ...items.map((e) => (isNum(e.lo) ? e.lo : e.point))), hi = Math.max(0, ...items.map((e) => (isNum(e.hi) ? e.hi : e.point)));
@@ -96,9 +109,12 @@ function sorted(rows) {
 }
 /** The headline cell: the figure, what it is measured as, and nothing tradable-looking for a record that is not tradable. */
 function figCell(s) {
-  if (!tradable(s)) return `<span class="lb-fig n" title="${esc(s.not_tradable_reason || "")}">–<small class="lb-sub">not tradable</small></span>`;
+  if (!tradable(s)) {
+    const why = s.not_tradable_reason;
+    return `<span class="lb-fig n">–<small class="lb-sub">${why ? tip(why, "not tradable", { title: "Not tradable" }) : "not tradable"}</small></span>`;
+  }
   const ir = s.metric === "information_ratio";
-  const tag = ir ? `<span class="tagb" title="Information ratio against ${esc(s.benchmark_id || "the benchmark")}">IR</span>` : "";
+  const tag = ir ? tip(`Information ratio against ${s.benchmark_id || "the benchmark"}`, `<span class="tagb">IR</span>`, { title: "IR", cls: "plain" }) : "";
   const subs = [];
   if (s.in_sample) subs.push(`<b class="insample">in sample</b>`);
   if (s.against_base && isNum(s.against_base.diff)) subs.push("vs unchanged", fSg(s.against_base.diff)); // two short lines fit the column
@@ -106,13 +122,17 @@ function figCell(s) {
   else if (!ir) subs.push("total");
   return `<span class="lb-fig n">${ir ? fSg(s.point) : fNum(s.point)}${tag}${subs.filter(Boolean).map((x) => `<small class="lb-sub">${x}</small>`).join("")}</span>`;
 }
-function rowHtml(r, axis) {
+/** One leaderboard row. The name is the link and covers the row; the audit chip and the tips are buttons beside it. */
+function rowHtml(r, axis, k) {
   const s = r.s, note = s.last_change?.note, on = tradable(s);
   const v = (x) => (on ? x : null);
   const dsr = v(s.deflated_sharpe);
-  const curve = s.daily_file === false ? `<span class="mu" title="No daily file is published for this record">no curve</span>` : isNum(s.oos_days) || s.spark_oos_growth ? spark(s.spark_oos_growth || [], "var(--mute)", 26) : "";
-  return `<a class="lb-row ${s.audit?.verdict === "retire" ? "retired" : ""}" href="#/s/${esc(s.id)}">
-    <span class="lb-name"><b>${esc(shortName(s.name))}</b><small>${esc(r.fam)} · ${esc(r.uni)}</small></span>
+  const curve = s.daily_file === false ? tip("No daily file is published for this record", "no curve", { title: "Growth", cls: "mu" }) : isNum(s.oos_days) || s.spark_oos_growth ? spark(s.spark_oos_growth || [], "var(--mute)", 26) : "";
+  const day = dShort(changed(s));
+  // capped rows keep data-cut while the list is open, so that "Show fewer" can hide them again
+  const cut = capCls(k, FIRST_ROWS);
+  return `<div class="lb-row rowlink ${s.audit?.verdict === "retire" ? "retired" : ""} ${ui.all ? "" : cut}" data-grp="lb"${ui.all && cut ? ` data-cut="${cut}"` : ""}>
+    <span class="lb-name"><a class="rl" href="#/s/${esc(s.id)}"><b>${esc(shortName(s.name))}</b></a><small>${esc(r.fam)} · ${esc(r.uni)}</small></span>
     <span class="lb-verdict">${pill(s.verdict)}${auditTag(s.audit)}</span>
     <span class="lb-dot">${on ? dotRangeAxis(s, axis) : ""}</span>
     ${figCell(s)}
@@ -123,26 +143,45 @@ function rowHtml(r, axis) {
     <span class="n c-t c-d ${on && dsrHot(s) ? "hot" : ""}">${dsr == null ? "–" : dsr < 0.005 ? "&lt;0.01" : fNum(dsr)}</span>
     <span class="n c-w">${isNum(s.n_trials) ? thousands(s.n_trials) : "–"}</span>
     <span class="lb-spark c-w">${curve}</span>
-    <span class="n c-w mu" ${note ? `title="${esc(note)}"` : ""}>${dShort(changed(s))}</span>
-  </a>`;
+    <span class="n c-w mu">${note ? tip(note, day, { title: "Latest change", cls: "plain" }) : day}</span>
+  </div>`;
 }
 function headRow() {
-  const cell = (c) => `<span class="lb-h ${c.cls || ""} ${c.span ? "sp2" : ""} ${c.key === "name" || c.key === "verdict" || c.key === "point" ? "l" : ""}"><button class="sortb" data-key="${c.key}" title="${esc(c.info)}">${c.label}<em></em></button></span>`;
+  const cell = (c) => `<span class="lb-h ${c.cls || ""} ${c.span ? "sp2" : ""} ${c.key === "name" || c.key === "verdict" || c.key === "point" ? "l" : ""}">${c.nosort ? c.label : `<button class="sortb" data-key="${c.key}">${c.label}<em></em></button>`}</span>`;
   return `<div class="lb-row lb-head" role="row">${COLS.map(cell).join("")}</div>`;
+}
+/** Everything needed to read the leaderboard, behind the one (i) of its header. */
+function legendHtml() {
+  return `<dl>${COLS.map((c) => `<div><dt>${esc(c.label)}</dt><dd>${c.info}</dd></div>`).join("")}</dl>
+    <p>${TWO_JUDGMENTS}</p>
+    <p class="lb-legend"><span><i class="lg-dot"></i> result</span><span><i class="lg-line"></i> 95% range</span><span><i class="lg-zero"></i> zero = no edge</span><span>Sharpe above the T-bill unless marked</span><span>IR = information ratio against the benchmark</span></p>`;
 }
 
 /** The pre-registered ideas of December 2026: one line each. None passed, so none has a leaderboard row. */
 function programmePane() {
   const f = (v) => v.toFixed(2).replace("-", "−");
   const g = (r, v) => (v == null ? "not opened" : `${r.change && v > 0 ? "+" : ""}${f(v)}${r.change ? "<small>change</small>" : ""}`);
-  const row = (r) => `<tr><td><b>${esc(r.name)}</b><small>${esc(r.idea)}</small></td><td class="r n">${g(r, r.dev)}</td><td class="r n">${g(r, r.later)}</td><td>${esc(r.check).replace(": -", ": −")}</td><td>${esc(r.why)}</td></tr>`;
-  return `<section class="pane" aria-label="New ideas, December 2026">
-      <div class="ph"><h2>New ideas, December 2026</h2><span class="r">${PROGRAMME.length} tested, none passed</span></div>
-      <div class="pad"><p class="lede-s">Rules and requirements were fixed before the first test, and the later years stayed closed until each rule was final. No idea met every requirement, so none is traded. Worth watching: the premium portfolio, month-end Treasuries and the crypto trend. <a class="go" href="${REPORT}" target="_blank" rel="noopener">Read the report (PDF)</a></p>
-      <div class="scroll-x"><table class="prog"><thead><tr><th>Idea</th><th class="r">Sharpe before</th><th class="r">Sharpe later</th><th>Check elsewhere</th><th>Why it did not pass</th></tr></thead><tbody>${PROGRAMME.map(row).join("")}</tbody></table></div>
-      <h3 class="prog-h">Four follow-up tests, 22 December</h3>
-      <p class="lede-s">Technical rules, a chart pattern, stock pairs and a common set of risk rules, tested the same way. None passed. The lesson from all four: something simpler did as well or better. For the risk rules the figures show the change of the Sharpe ratio.</p>
-      <div class="scroll-x"><table class="prog"><thead><tr><th>Idea</th><th class="r">Sharpe before</th><th class="r">Sharpe later</th><th>Check elsewhere</th><th>Why it did not pass</th></tr></thead><tbody>${FOLLOWUPS.map(row).join("")}</tbody></table></div></div>
+  const check = (r) => esc(r.check).replace(": -", ": −");
+  const row = (r) => `<tr><td><b>${esc(r.name)}</b><small>${esc(r.idea)}</small></td><td class="r n">${g(r, r.dev)}</td><td class="r n">${g(r, r.later)}</td><td>${check(r)}</td><td>${esc(r.why)}</td></tr>`;
+  const table = (list) => `<div class="scroll-x"><table class="prog"><colgroup><col><col><col><col><col></colgroup><thead><tr><th>Idea</th><th class="r">Sharpe before</th><th class="r">Sharpe later</th><th>Check elsewhere</th><th>Why it did not pass</th></tr></thead><tbody>${list.map(row).join("")}</tbody></table></div>`;
+  // on a phone: a short row per idea, the rest one tap away
+  const compact = (list, key, grp) => list.map((r, k) => {
+    const id = `idea-${key}${k}`;
+    return `<button type="button" class="prog-row ${grp ? capCls(k, 5) : ""}"${grp ? ` data-grp="${grp}"` : ""} data-info="${id}" data-info-title="${esc(r.name)}" aria-haspopup="dialog" aria-expanded="false">
+        <span class="prog-t"><b>${esc(r.name)}</b><small>${esc(r.idea)}</small></span>
+        <span class="prog-f"><small>before</small><span class="n">${g(r, r.dev)}</span></span>
+        <span class="prog-f"><small>later</small><span class="n">${g(r, r.later)}</span></span></button>
+      <div class="info" id="${id}"><p>${esc(r.idea)}</p><dl><div><dt>Sharpe before</dt><dd>${g(r, r.dev)}</dd></div><div><dt>Sharpe later</dt><dd>${g(r, r.later)}</dd></div><div><dt>Check elsewhere</dt><dd>${check(r)}</dd></div><div><dt>Why it did not pass</dt><dd>${esc(r.why)}</dd></div></dl></div>`;
+  }).join("");
+  const follow = "Four follow-up tests, 22 December";
+  return `<section class="pane ideas" aria-label="New ideas, December 2026">
+      <div class="ph"><h2>New ideas, December 2026</h2><button class="info-btn" data-info="info-ideas" data-info-title="New ideas, December 2026" aria-label="Explain">i</button><span class="r">${PROGRAMME.length} tested, none passed</span></div>
+      <div class="info" id="info-ideas"><p>Rules and requirements were fixed before the first test, and the later years stayed closed until each rule was final. No idea met every requirement, so none is traded. Worth watching: the premium portfolio, month-end Treasuries and the crypto trend. <a class="go" href="${REPORT}" target="_blank" rel="noopener">Read the report (PDF)</a></p>
+        <p><b>${follow}.</b> Technical rules, a chart pattern, stock pairs and a common set of risk rules, tested the same way. None passed. The lesson from all four: something simpler did as well or better. For the risk rules the figures show the change of the Sharpe ratio.</p></div>
+      <div class="prog-wide pad">${table(PROGRAMME)}<h3 class="prog-h">${follow} · none passed</h3>${table(FOLLOWUPS)}</div>
+      <div class="prog-narrow">${compact(PROGRAMME, "p", "ideas")}</div>
+      <div class="prog-foot">${more("ideas", PROGRAMME.length, 5)}<a class="go" href="${REPORT}" target="_blank" rel="noopener">Report (PDF)${icon("external", 14)}</a></div>
+      <div class="prog-narrow">${disclose(`${follow} · none passed`, compact(FOLLOWUPS, "f"), { cls: "prog-more" })}</div>
     </section>`;
 }
 
@@ -165,36 +204,34 @@ export async function labDesk(view, ctx) {
   const sel = (id, label, all, opts, val, text = (o) => o) => `<label class="selw"><span class="sr">${label}</span><select id="${id}" aria-label="${label}"><option value="all">${all}</option>${opts.map((o) => `<option value="${esc(o)}" ${o === val ? "selected" : ""}>${esc(text(o))}</option>`).join("")}</select></label>`;
 
   view.innerHTML = `
-    <div class="say"><h1 class="wide">${esc(h1)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ""}${lab ? `<div class="facts-line">${factsLine(lab)}</div>` : ""}</div>
+    <div class="say"><h1 class="wide">${esc(h1)}</h1>${lede ? clamp(esc(lede), { cls: "lede" }) : ""}${lab ? `<div class="facts-line">${factsLine(lab)}</div>` : ""}</div>
     <div id="paper-slot" class="paper-slot"></div>
     ${lab?.benchmark_synthetic ? `<div class="banner"><b>Synthetic benchmark.</b> SPY and QQQ prices are synthetic in this build, so excess returns and every relative figure are not real.</div>` : ""}
     <div class="desk">
     ${strats.length ? `
     <section class="pane lb" aria-label="Leaderboard">
-      <div class="ph"><h2>Leaderboard</h2><span class="r" id="lb-count"></span></div>
+      <div class="ph"><h2>Leaderboard</h2><button class="info-btn" data-info="info-lb" data-info-title="How to read this table" aria-label="How to read this table">i</button><span class="r" id="lb-count"></span></div>
+      <div class="info" id="info-lb">${legendHtml()}</div>
       <div class="lb-tools">
         <div class="chips" id="lb-verdicts" role="group" aria-label="Filter by test result"></div>
         <div class="lb-sel">${sel("lb-audit", "Audit verdict", "All audit verdicts", Object.keys(AUDIT), ui.audit, (o) => `Audit: ${o}`)}${sel("lb-fam", "Family", "All families", fams, ui.family)}${sel("lb-uni", "Universe", "All universes", unis, ui.uni)}<label class="selw lb-sortsel"><span class="sr">Sort by</span><select id="lb-sort" aria-label="Sort by">${SORTS.map(([k, l]) => `<option value="${k}">Sort: ${l}</option>`).join("")}</select></label></div>
       </div>
-      <p class="lb-key">${TWO_JUDGMENTS}</p>
-      <div class="info lb-info" id="lb-colinfo"></div>
       ${headRow()}
       <div id="lb-rows"></div>
-      ${nVar ? `<div class="more-wrap"><button class="linkb" id="lb-variants" aria-pressed="${ui.variants}"></button></div>` : ""}
-      <div class="legendline"><span><i class="lg-dot"></i> result</span><span><i class="lg-line"></i> 95% range</span><span><i class="lg-zero"></i> zero = no edge</span><span>Sharpe above the T-bill unless marked</span><span>IR = information ratio against the benchmark</span><span class="hint">Tap a column title to sort and see what it means.</span></div>
+      <div class="lb-foot"><span id="lb-more"></span>${nVar ? `<button class="linkb" id="lb-variants" aria-pressed="${ui.variants}"></button>` : ""}</div>
     </section>
 
     ${programmePane()}
 
     <div class="stackv">
       <section class="pane" aria-label="Risk and return">
-        <div class="ph"><h2>Risk and return</h2><span class="r">headline period</span><button class="info-btn" data-info="info-map" aria-label="Explain">i</button></div>
+        <div class="ph"><h2>Risk and return</h2><button class="info-btn" data-info="info-map" aria-label="Explain">i</button><span class="r">headline period</span></div>
         <div class="info" id="info-map">Every strategy as a point over its headline period, after costs (in sample for the records marked so); SPY and QQQ are the reference points. The Sharpe view is above the T-bill for all points, or total return for all of them. Up and to the left is better in the first view (more return for less volatility); up and to the right in the second (higher Sharpe, shallower drawdown). Greyed points are hidden by the leaderboard filters. Tap a point for its numbers, tap again to open it.</div>
         <div class="pad"><div class="tabs sm" id="map-mode" role="tablist"><button role="tab" data-k="rv" class="on" aria-selected="true">Return vs volatility</button><button role="tab" data-k="sd" aria-selected="false">Sharpe vs drawdown</button></div><div id="map-chart"></div></div>
       </section>
     </div>
-      <section class="pane" aria-label="Correlation">
-        <div class="ph"><h2>Correlation</h2><span class="r">daily returns, headline period</span><button class="info-btn" data-info="info-cor" aria-label="Explain">i</button></div>
+      <section class="pane cor" aria-label="Correlation">
+        <div class="ph"><h2>Correlation</h2><button class="info-btn" data-info="info-cor" aria-label="Explain">i</button><span class="r">daily returns, headline period</span></div>
         <div class="info" id="info-cor">How closely two strategies' daily returns move together, on the days both have a return (blank: fewer than ${lab.correlation?.min_overlap_days ?? 60} shared days). 1 means the same bet, 0 unrelated, below 0 opposite. Tap or hover a cell for the pair and the number of shared days.</div>
         <div class="pad" id="cor-box"></div>
       </section>
@@ -211,14 +248,13 @@ export async function labDesk(view, ctx) {
     </div>
 
     <section class="pane" aria-label="Research log">
-      <div class="ph"><h2>Research log</h2><span class="r" id="log-count"></span><button class="info-btn" data-info="info-log" aria-label="Explain">i</button></div>
+      <div class="ph"><h2>Research log</h2><button class="info-btn" data-info="info-log" aria-label="Explain">i</button><span class="r" id="log-count"></span></div>
       <div class="info" id="info-log">One entry each time a strategy's result is new or changed, newest first: the headline figure as it was measured then (before to after) and its test result. Entries marked superseded were measured the old way and have since been corrected. Weak results are kept on purpose.</div>
-      <div id="log-box"></div>
+      <div id="log-box" class="rlog"></div>
     </section>` : `<div class="note">The research results of this build are not available. They are written by <code>python -m quantdesk.pipeline</code> from <code>history/snapshots/</code>.</div>`}
     ${ctx.notYet?.length ? `<section class="pane" aria-label="Not yet evaluated"><div class="ph"><h2>Live config, not yet evaluated</h2><span class="r">${ctx.notYet.length}</span></div>${ctx.notYet.map((s) => `<a class="st none" href="#/s/${esc(s.id)}"><span class="nm">${esc(shortName(s.name))}<small>Not yet evaluated on the large data set</small></span><span></span><span class="n">–</span></a>`).join("")}</section>` : ""}
     ${ctx.liveGrowth ? `<details class="pane more" id="live-growth"><summary>Live builds: growth of $1 in the daily backtest</summary><div class="pad" id="live-growth-box"></div></details>` : ""}
     </div>`;
-  bindInfo(view);
   await paperSection($("#paper-slot")).catch((e) => console.warn("paper", e));
   if (!strats.length) return;
 
@@ -229,7 +265,12 @@ export async function labDesk(view, ctx) {
     const vb = $("#lb-variants");
     if (vb) { vb.textContent = ui.variants ? `Hide the ${nVar} VIX overlay tests` : `Show ${nVar} VIX overlay tests`; vb.setAttribute("aria-pressed", ui.variants); }
     const shown = sorted(visible(rows));
-    body.innerHTML = shown.length ? shown.map((r) => rowHtml(r, axis)).join("") : `<div class="empty">No strategy matches these filters. <button class="linkb" id="lb-reset">Show all</button></div>`;
+    const foot = $("#lb-more"), open = foot.querySelector("[data-more]");
+    if (open) ui.all = open.getAttribute("aria-expanded") === "true"; // "Show all" survives sorting and filtering
+    body.innerHTML = shown.length ? shown.map((r, k) => rowHtml(r, axis, k)).join("") : `<div class="empty">No strategy matches these filters. <button class="linkb" id="lb-reset">Show all</button></div>`;
+    foot.innerHTML = more("lb", shown.length, FIRST_ROWS);
+    const mb = foot.querySelector("[data-more]");
+    if (mb && ui.all) { mb.setAttribute("aria-expanded", "true"); mb.textContent = "Show fewer"; }
     $("#lb-count").textContent = shown.length === pool(rows).length ? `${shown.length} ${ui.variants ? "records" : "strategies"}` : `${shown.length} of ${pool(rows).length}`;
     $$("[data-key]", view).forEach((b) => { const on = b.dataset.key === ui.sort.key; b.classList.toggle("on", on); b.querySelector("em").textContent = on ? (ui.sort.dir === 1 ? "↑" : "↓") : ""; });
     $("#lb-sort").value = ACC[ui.sort.key] && SORTS.some(([k]) => k === ui.sort.key) ? ui.sort.key : "cred";
@@ -243,14 +284,12 @@ export async function labDesk(view, ctx) {
   $("#lb-uni").onchange = (e) => { ui.uni = e.target.value; paint(); };
   $("#lb-audit").onchange = (e) => { ui.audit = e.target.value; if (ui.audit !== "all" && !strats.some((s) => s.audit?.verdict === ui.audit)) ui.variants = true; paint(); };
   $("#lb-sort").onchange = (e) => { ui.sort = { key: e.target.value, dir: FIRST_DIR[e.target.value] ?? -1 }; paint(); };
-  const colInfo = $("#lb-colinfo");
   view.querySelector(".lb-head").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-key]");
     if (!b) return;
-    const k = b.dataset.key, col = COLS.find((c) => c.key === k);
-    colInfo.classList.add("show");
-    colInfo.innerHTML = `<b>${esc(col.label)}.</b> ${col.info}`;
-    if (!col.nosort) { ui.sort = ui.sort.key === k ? { key: k, dir: -ui.sort.dir } : { key: k, dir: FIRST_DIR[k] ?? -1 }; paint(); }
+    const k = b.dataset.key;
+    ui.sort = ui.sort.key === k ? { key: k, dir: -ui.sort.dir } : { key: k, dir: FIRST_DIR[k] ?? -1 };
+    paint();
   });
 
   // ---- risk / return map
@@ -266,22 +305,25 @@ export async function labDesk(view, ctx) {
     const excess = (refs.length ? refs : all).every((p) => isNum(p.oos_sharpe_excess));
     const sharpe = (p) => (excess ? p.oos_sharpe_excess : p.oos_sharpe);
     const pts = rv ? all : all.filter((p) => isNum(sharpe(p)));
-    const tip = (p) => `<div class="t-date">${esc(p.name)}</div><div class="t-row"><span>CAGR</span><b class="num">${fPct(p.oos_cagr)}</b></div><div class="t-row"><span>Volatility</span><b class="num">${fPct(p.oos_vol_ann)}</b></div><div class="t-row"><span>${sharpeName(excess)}</span><b class="num">${fNum(sharpe(p))}</b></div><div class="t-row"><span>Max drawdown</span><b class="num">${fPct(p.oos_max_drawdown)}</b></div><div class="t-row"><span>Period</span><b class="num">${p.start ? p.start.slice(0, 4) : ""}–${p.end ? p.end.slice(0, 4) : ""}</b></div>`;
+    const pointTip = (p) => `<div class="t-date">${esc(p.name)}</div><div class="t-row"><span>CAGR</span><b class="num">${fPct(p.oos_cagr)}</b></div><div class="t-row"><span>Volatility</span><b class="num">${fPct(p.oos_vol_ann)}</b></div><div class="t-row"><span>${sharpeName(excess)}</span><b class="num">${fNum(sharpe(p))}</b></div><div class="t-row"><span>Max drawdown</span><b class="num">${fPct(p.oos_max_drawdown)}</b></div><div class="t-row"><span>Period</span><b class="num">${p.start ? p.start.slice(0, 4) : ""}–${p.end ? p.end.slice(0, 4) : ""}</b></div>`;
+    // a phone names only the references and what the audit would work on; a tap names the rest
+    const narrow = onCross(PHONE, () => { if (mapEl.isConnected) drawMap(); });
+    const named = new Set(rows.filter((r) => r.s.audit?.verdict === "improve").map((r) => r.s.id));
     const points = pts.map((p) => ({
-      id: p.id, label: p.kind === "reference" ? p.id : shortName(p.name),
+      id: p.id, label: p.kind === "reference" ? p.id : narrow && !named.has(p.id) ? "" : shortName(p.name),
       x: rv ? p.oos_vol_ann : p.oos_max_drawdown, y: rv ? p.oos_cagr : sharpe(p),
       hollow: p.kind === "reference", color: p.kind === "reference" ? cssVar("--note") : cssVar("--ink"), dim: p.kind !== "reference" && !keep.has(p.id), r: p.kind === "reference" ? 6 : 5,
-      tip: tip(p), onOpen: p.kind === "reference" ? null : () => { location.hash = `#/s/${p.id}`; },
+      tip: pointTip(p), onOpen: p.kind === "reference" ? null : () => { location.hash = `#/s/${p.id}`; },
     }));
     $("#map-note")?.remove();
     if (!points.length) { mapEl.innerHTML = `<div class="empty">No statistics to plot.</div>`; return; }
     xyChart(mapEl, {
-      points, height: 460, truncate: true, xFormat: (v) => fPct(v, 0), yFormat: rv ? (v) => fPct(v, 0) : (v) => fNum(v, 1),
+      points, fill: true, truncate: true, xFormat: (v) => fPct(v, 0), yFormat: rv ? (v) => fPct(v, 0) : (v) => fNum(v, 1),
       xLabel: rv ? "annual volatility →" : "max drawdown (shallower →)", yLabel: rv ? "CAGR ↑" : `${sharpeName(excess)} ↑`,
     });
     const left = all.length - pts.length;
     const notes = [ref ? `SPY and QQQ over ${dLong(ref[0])} to ${dLong(ref[1])}.` : "", left ? `${left} older ${left === 1 ? "record has" : "records have"} no figure above the T-bill and ${left === 1 ? "is" : "are"} not plotted here.` : ""].filter(Boolean);
-    if (notes.length) mapEl.insertAdjacentHTML("afterend", `<p class="foot-note" id="map-note">${notes.join(" ")}</p>`);
+    if (notes.length) mapEl.insertAdjacentHTML("afterend", `<div id="map-note">${clamp(notes.join(" "), { lines: 2, cls: "foot-note" })}</div>`);
   }
   $("#map-mode").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-k]");
@@ -322,31 +364,41 @@ function corrBlock(lab, rows) {
     ? `Combining strategies that move differently smooths the ride: two strategies at Sharpe 0.5 that are unrelated combine to about 0.7. The most alike pair here is ${esc(nameAt(hi.a))} and ${esc(nameAt(hi.b))} (${fNum(hi.v)}); the least alike is ${esc(nameAt(lo.a))} and ${esc(nameAt(lo.b))} (${fNum(lo.v)}).`
     : "No pair of strategies has enough shared days to compare.";
   const color = (v) => (v >= 0 ? `background:color-mix(in srgb, var(--ink) ${Math.round(Math.min(1, v) * 38)}%, var(--raise))` : `background:color-mix(in srgb, var(--note) ${Math.round(Math.min(1, -v) * 60)}%, var(--raise))`);
-  box.innerHTML = `<p class="lede-s">${sentence}</p>
-    <div class="scroll-x cmw">${heatTable({
-      rows: order.map((k, i) => `<span class="hn">${i + 1}</span><span class="hl" title="${esc(nameAt(k))}">${esc(trunc(nameAt(k), 26))}</span>`), cols: order.map((k, i) => `<span title="${esc(nameAt(k))}">${i + 1}</span>`),
-      values: vals, fmt: (v) => (v === 1 ? "·" : fNum(v, 2).replace("0.", ".")), color, cls: "cm",
-    })}</div>
-    <div class="readout" id="cm-read" aria-live="polite">Tap or hover a cell.</div>${withheld ? `<p class="foot-note">${withheld} ${withheld === 1 ? "strategy publishes" : "strategies publish"} no daily file (the returns would give away a single security's prices), so ${withheld === 1 ? "it has" : "they have"} no row here.</p>` : ""}`;
-  const read = $("#cm-read");
+  const nameTip = (k, inner) => tip(nameAt(k), inner, { title: "Strategy", cls: "plain" });
+  const grid = heatTable({
+    rows: order.map((k, i) => `<span class="hn">${i + 1}</span>${nameTip(k, `<span class="hl">${esc(trunc(nameAt(k), 26))}</span>`)}`), cols: order.map((k, i) => nameTip(k, i + 1)),
+    values: vals, fmt: (v) => (v === 1 ? "·" : fNum(v, 2).replace("0.", ".")), color, cls: "cm",
+  });
+  const readout = `<div class="readout" id="cm-read" aria-live="polite">Tap or hover a cell.</div>`;
+  const matrix = `<div class="scroll-x cmw">${grid}</div>`;
+  const note = withheld ? `<p class="foot-note">${withheld} ${withheld === 1 ? "strategy publishes" : "strategies publish"} no daily file (the returns would give away a single security's prices), so ${withheld === 1 ? "it has" : "they have"} no row here.</p>` : "";
   const show = (r, cc) => {
     const a = order[r], b = order[cc];
     const days = c.overlap_days?.[a]?.[b];
-    read.innerHTML = `<b>${esc(nameAt(a))}</b> and <b>${esc(nameAt(b))}</b>: correlation <span class="n">${fNum(vals[r][cc])}</span>${r === cc ? "" : ` over <span class="n">${thousands(days)}</span> shared days`}.`;
+    $("#cm-read").innerHTML = `<b>${esc(nameAt(a))}</b> and <b>${esc(nameAt(b))}</b>: correlation <span class="n">${fNum(vals[r][cc])}</span>${r === cc ? "" : ` over <span class="n">${thousands(days)}</span> shared days`}.`;
   };
-  const wrap = box.querySelector(".cmw");
-  bindHeat(wrap, show);
-  wrap.addEventListener("mouseover", (e) => { const td = e.target.closest("td[data-r]"); if (td) show(+td.dataset.r, +td.dataset.c); });
+  // side by side where there is room; else the sentence, and the matrix behind one tap (open from 761 px)
+  const draw = () => {
+    const wide = onCross(TWO_COLUMNS, () => { if (box.isConnected) draw(); });
+    box.innerHTML = wide
+      ? `<div class="cor-grid">${matrix}<div class="cor-side"><p class="lede-s">${sentence}</p>${readout}${note}</div></div>`
+      : `${clamp(sentence, { lines: 2, cls: "lede-s" })}${disclose(`<span class="when-closed">Show the matrix</span><span class="when-open">Hide the matrix</span>`, `${readout}${matrix}${note}`, { cls: "cor-disc" })}`;
+    if (!wide) box.querySelector(".cor-disc").open = !matchMedia(PHONE).matches;
+    const wrap = box.querySelector(".cmw");
+    bindHeat(wrap, show);
+    wrap.addEventListener("mouseover", (e) => { const td = e.target.closest("td[data-r]"); if (td) show(+td.dataset.r, +td.dataset.c); });
+  };
+  draw();
 }
 
 // ------------------------------------------------------------------ pipeline and verdicts
 function pipelineBlock(lab, vcounts, repaint) {
   const sc = lab.stage_counts || {};
   const total = STAGES.reduce((a, s) => a + (sc[s] || 0), 0);
-  $("#pipe-box").innerHTML = `<ol class="flow" aria-label="Strategies per stage">${STAGES.map((s) => `<li class="${sc[s] ? "on" : ""}"><b class="n">${sc[s] || 0}</b><span>${STAGE_LABEL[s]}</span></li>`).join("")}</ol>
+  $("#pipe-box").innerHTML = `<ol class="flow" aria-label="Strategies per stage">${STAGES.map((s) => `<li class="${sc[s] ? "on" : ""}"><span>${STAGE_LABEL[s]}</span><i aria-hidden="true"><u style="width:${(((sc[s] || 0) / (total || 1)) * 100).toFixed(1)}%"></u></i><b class="n">${sc[s] || 0}</b></li>`).join("")}</ol>
     <p class="foot-note">${total ? "A strategy moves right only after passing the checks of its stage. No stage before Live trades real money." : "No stage information in this build."}</p>`;
   const n = VORDER.reduce((a, v) => a + (vcounts[v] || 0), 0) || 1;
-  $("#verd-box").innerHTML = `<div class="vbar" role="img" aria-label="Verdict distribution">${VORDER.filter((v) => vcounts[v]).map((v) => `<i class="${v}" style="flex:${vcounts[v]}" title="${VLABEL[v]}: ${vcounts[v]}"></i>`).join("")}</div>
+  $("#verd-box").innerHTML = `<div class="vbar" role="img" aria-label="Verdict distribution">${VORDER.filter((v) => vcounts[v]).map((v) => `<i class="${v}" style="flex:${vcounts[v]}"></i>`).join("")}</div>
     <div class="vlist">${VORDER.map((v) => `<button class="vl ${vcounts[v] ? "" : "zero"}" data-v="${v}" ${vcounts[v] ? "" : "disabled"}><span class="pill ${v}"><i></i>${VLABEL[v]}</span><span class="n">${vcounts[v]}</span><span class="vp mu">${Math.round(((vcounts[v] || 0) / n) * 100)}%</span></button>`).join("")}</div>`;
   $("#verd-box").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-v]");
@@ -369,14 +421,12 @@ function logBlock(lab) {
   const item = (l, k) => {
     const s = names[l.id], isIr = l.metric === "information_ratio", f = (v) => (isIr ? fSg(v) : fNum(v));
     const what = isIr ? "info. ratio" : sharpeName(!l.superseded && isExcess(s));
-    return `<a class="lg ${k >= 10 ? "hid" : ""} ${l.superseded ? "old" : ""}" data-grp="log" href="#/s/${esc(l.id)}"><span class="lg-d n mu">${dShort(l.date)}<small>${l.date.slice(0, 4)}</small></span>
-      <span class="lg-b"><b>${esc(s ? shortName(s.name) : l.id)}</b><small>${esc(l.note || "")}</small></span>
+    return `<div class="lg rowlink ${capCls(k, 10, 5)} ${l.superseded ? "old" : ""}" data-grp="log"><span class="lg-d n mu">${dShort(l.date)}<small>${l.date.slice(0, 4)}</small></span>
+      <div class="lg-b"><a class="rl" href="#/s/${esc(l.id)}"><b>${esc(s ? shortName(s.name) : l.id)}</b></a>${l.note ? clamp(esc(l.note), { lines: 2, tag: "span", cls: "lg-note" }) : ""}</div>
       <span class="lg-r"><span class="n">${isNum(l.prev) ? `${f(l.prev)} → ${f(l.point)}` : f(l.point)}</span><small>${what}${l.first ? " · first" : ""}</small></span>
-      <span class="lg-v">${l.superseded ? `<span class="tagb">superseded</span>` : pill(l.verdict)}</span></a>`;
+      <span class="lg-v">${l.superseded ? `<span class="tagb">superseded</span>` : pill(l.verdict)}</span></div>`;
   };
   const box = $("#log-box");
-  box.innerHTML = `${rows.map(item).join("")}<div class="more-wrap">${more("log", rows.length, 10)}</div>`;
-  const b = box.querySelector("[data-more]");
-  if (b) b.dataset.total = `${rows.length}`;
-  bindMore(box);
+  const btn = more("log", rows.length, 10, { phone: 5 });
+  box.innerHTML = `${rows.map(item).join("")}${btn ? `<div class="more-wrap">${btn}</div>` : ""}`;
 }

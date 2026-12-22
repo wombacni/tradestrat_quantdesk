@@ -1,6 +1,8 @@
 // QuantDesk: hash router + Strategies and History views. Market lives in market.js.
-import { lineChart, cssVar, fmtDate } from "./charts.js";
-import { $, $$, getJSON, pct, sgnPct, num, fix1, cls, esc, stat, head, bindInfo, seg, bindSeg, heatStyle, barList, haptic, chips, pageHead } from "./util.js";
+import { lineChart, xyChart, cssVar, fmtDate } from "./charts.js";
+import { icon } from "./icons.js";
+import { more, capCls } from "./lab-kit.js";
+import { $, $$, getJSON, pct, sgnPct, num, fix1, cls, esc, stat, head, tip, clamp, seg, bindSeg, heatStyle, barList, haptic, chips, pageHead, initInfo } from "./util.js";
 import { unmountTicker } from "./ticker.js";
 import { marketView, marketFind, marketKeys, isMarketWord } from "./market.js";
 import { radarFind } from "./radar.js";
@@ -9,11 +11,19 @@ import { labDesk } from "./lab.js";
 import { tearsheet } from "./tearsheet.js";
 import { paperDetail } from "./paper.js";
 import { initExchangeList } from "./exchange-list.js";
+import { initShell, openSearch, viewChange } from "./shell.js";
 
 const REPO = "https://github.com/wombacni/tradestrat_quantdesk";
 const FAMILY = { pairs: "Pairs", pairs_auto: "Pairs", trend_pullback: "Momentum", opening: "Opening", qullamaggie: "Swing", meanrev_index: "Reversal", residual_reversal: "Reversal" };
 const STATUS = { research: "Research", testing: "Testing", paper: "Paper", live: "Live", retired: "Retired" };
 const RANGES = [["252", "1Y"], ["756", "3Y"], ["1260", "5Y"], ["all", "All"]];
+const PHONE_ROWS = 8; // long lists of the live panels show this many on a phone
+const NO_DATA = `<div class="empty">The data for this strategy is not in this build.</div>`;
+const capRow = (grp, i, n) => `row ${capCls(i, n, PHONE_ROWS)}" data-grp="${grp}`; // goes inside class="..."
+const capMore = (grp, n) => {
+  const b = more(grp, n, n, { phone: PHONE_ROWS });
+  return b ? `<div class="more-wrap">${b}</div>` : "";
+};
 
 let manifest = null;
 const series = (i) => cssVar(`--s${(i % 8) + 1}`);
@@ -58,7 +68,6 @@ async function strategies(view) {
 function liveGrowth(box) {
   const ps = manifest.portfolio.series;
   box.innerHTML = `${head("Growth of $1 in this build's backtest", { right: seg("pf-range", RANGES, "all", true), info: `Each strategy replayed over this build's data, after costs, rebased to 1 at the start of the range. Dashed: S&P 500 (${manifest.benchmark}). This is a simulation on the same data the strategy was designed on, not an out-of-sample test: use the leaderboard to judge a strategy.` })}<div id="pf-chart"></div>`;
-  bindInfo(box);
   const lines = [
     { key: "benchmark", name: manifest.benchmark, color: cssVar("--mute"), dash: "3 4", width: 1.25 },
     ...manifest.strategies.map((s) => ({ key: s.id, name: shortName(s.name), color: colorOf(s.id), width: 1.5 })),
@@ -75,7 +84,8 @@ function liveGrowth(box) {
 const STABS = [["perf", "Performance"], ["signals", "Signals"], ["setup", "Setup"], ["research", "Research"], ["returns", "Returns"]];
 
 async function strategy(view, id, tab = "perf") {
-  const d = await getJSON(`data/strategies/${id}.json`);
+  const d = await getJSON(`data/strategies/${id}.json`).catch(() => null);
+  if (!d) { view.innerHTML = NO_DATA; return; }
   if (!STABS.some(([k]) => k === tab)) tab = "perf";
   const color = colorOf(id);
   view.innerHTML = `
@@ -84,20 +94,21 @@ async function strategy(view, id, tab = "perf") {
       ${NO_RECORD}
       <div id="live-root"></div>
     </div>`;
-  bindInfo(view);
   liveContent($("#live-root"), d, tab, `#/s/${id}`);
 }
 
 /** The live build (backtest of this build, signals, setup, research, returns): the old page and the tearsheet's Live build tab. */
 async function liveInto(box, id, sub = "perf") {
-  const d = await getJSON(`data/strategies/${id}.json`);
+  const d = await getJSON(`data/strategies/${id}.json`).catch(() => null);
+  if (!box.isConnected) return; // the reader has moved on to another tab
+  if (!d) { box.innerHTML = NO_DATA; return; }
   liveContent(box, d, sub, `#/s/${id}/live`);
 }
 function liveContent(box, d, tab, base) {
   if (!STABS.some(([k]) => k === tab)) tab = "perf";
   const m = d.metrics;
   box.innerHTML = `<div class="stackv">
-      ${d.summary ? `<section class="card"><div class="how"><span class="how-k">How it works</span><p>${esc(d.summary)}</p>${d.intraday ? `<span class="how-tag">Intraday · flat overnight</span>` : ""}</div></section>` : ""}
+      ${d.summary ? `<section class="card"><div class="how"><span class="how-k">How it works</span>${clamp(esc(d.summary))}${d.intraday ? `<span class="how-tag">Intraday · flat overnight</span>` : ""}</div></section>` : ""}
       <section class="card">${head("Backtest in this build", { meta: `${fmtDate(m.start)} – ${fmtDate(m.end)}`, info: `This strategy replayed over this build's data, after ${d.cost_bps} bps costs per unit of turnover. It is a simulation on the data the strategy was designed on, not an out-of-sample test: for that, see the research record. CAGR = average yearly growth; Sharpe ratio = return per unit of risk, here with no T-bill rate taken off, so not comparable with the figures above; max drawdown = the worst fall from a peak.` })}
         <div class="stats">
           ${stat("CAGR", pct(m.cagr), `${d.benchmark} ${pct(d.benchmark_metrics.cagr)}`, { klass: cls(m.cagr) })}
@@ -108,7 +119,6 @@ function liveContent(box, d, tab, base) {
     </div>
     ${seg("st-tabs", STABS, tab, false, "page")}
     <div id="st-body" class="mt"></div>`;
-  bindInfo(box);
   bindSeg("st-tabs", (k) => { history.replaceState(null, "", `${base}/${k}`); renderTab(d, k); });
   renderTab(d, tab);
 }
@@ -124,9 +134,9 @@ function renderTab(d, tab) {
   if (tab === "perf") {
     root.innerHTML = `
       <div class="card">${head("Growth of $1", { right: seg("st-range", RANGES, "all", true), info: `Net of ${d.cost_bps} bps costs per unit of turnover. Dashed: ${d.benchmark}.` })}<div id="st-eq"></div></div>
-      <div class="split mt">
-        <div class="card">${head("Drawdown")}<div id="st-dd"></div></div>
-        <div class="card">${head("Rolling Sharpe", { meta: "6 months" })}<div id="st-rs"></div></div>
+      <div class="split mt ts-pair live-pair">
+        <div class="card fillcard">${head("Drawdown")}<div id="st-dd"></div></div>
+        <div class="card fillcard">${head("Rolling Sharpe", { meta: "6 months" })}<div id="st-rs"></div></div>
       </div>`;
     const draw = (k) => {
       const r = sliceRebase(s.dates, [s.equity, s.benchmark], k);
@@ -135,8 +145,8 @@ function renderTab(d, tab) {
     };
     draw("all");
     bindSeg("st-range", draw);
-    lineChart($("#st-dd"), { dates: s.dates, height: 170, legend: false, yFormat: (v) => pct(v, 0), series: [{ name: "Drawdown", values: s.drawdown, color: cssVar("--down"), area: true, width: 1.25 }] });
-    lineChart($("#st-rs"), { dates: s.dates, height: 170, legend: false, zeroLine: true, yFormat: (v) => v.toFixed(1), series: [{ name: "Sharpe", values: s.rolling_sharpe, color, width: 1.25 }] });
+    lineChart($("#st-dd"), { dates: s.dates, fill: true, legend: false, yFormat: (v) => pct(v, 0), series: [{ name: "Drawdown", values: s.drawdown, color: cssVar("--down"), area: true, width: 1.25 }] });
+    lineChart($("#st-rs"), { dates: s.dates, fill: true, legend: false, zeroLine: true, yFormat: (v) => v.toFixed(1), series: [{ name: "Sharpe", values: s.rolling_sharpe, color, width: 1.25 }] });
   } else if (tab === "signals") {
     if (d.extras.kind === "pairs") pairsPanel(root, d);
     else if (d.extras.kind === "pairs_auto") pairsAutoPanel(root, d);
@@ -160,7 +170,7 @@ function renderTab(d, tab) {
         </li>`).join("")}</ol></div>
       ${d.references?.length ? `<div class="card mt">${head("Research basis", { meta: `${d.references.length} papers` })}
         <div class="refs">${d.references.map((r) => `<a class="ref" href="${esc(r.url || "#")}" target="_blank" rel="noopener">
-          <div class="ref-top"><span class="ref-y">${r.year}</span><span class="ref-v">${esc(r.venue || "")}</span><span class="ref-go">↗</span></div>
+          <div class="ref-top"><span class="ref-y">${r.year}</span><span class="ref-v">${esc(r.venue || "")}</span><span class="ref-go">${icon("external", 14)}</span></div>
           <div class="ref-t">${esc(r.title)}</div><div class="ref-a">${esc(r.authors)}</div>
           ${r.takeaway ? `<div class="ref-k">${esc(r.takeaway)}</div>` : ""}</a>`).join("")}</div></div>` : ""}
       <div class="card mt">${head("Evolution", { meta: `config ${d.config_hash}`, info: "Headline metrics recorded after each daily close run. A new config version marks a refinement of the strategy's parameters or logic." })}<div id="st-evo"></div></div>
@@ -169,13 +179,12 @@ function renderTab(d, tab) {
         <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Hit rate (days)</span><span class="r">${pct(d.metrics.hit_rate, 0)}</span></div>
         <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Costs</span><span class="r">${d.cost_bps} bps</span></div>
         <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Backtest</span><span class="r">${fmtDate(d.metrics.start)} – ${fmtDate(d.metrics.end)}</span></div>
-        <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Method</span><a class="r hit" href="${REPO}/blob/main/docs/STRATEGIES.md" target="_blank" rel="noopener" style="color:var(--ink)">docs ↗</a></div>
+        <div class="row" style="grid-template-columns:1fr auto"><span class="muted">Method</span><a class="r hit ext" href="${REPO}/blob/main/docs/STRATEGIES.md" target="_blank" rel="noopener">docs${icon("external", 14)}</a></div>
       </div></div>
       <details class="card more mt"><summary>Raw parameters</summary><pre class="code">${esc(JSON.stringify(d.params, null, 2))}</pre>
-        <a class="meta hit" href="${REPO}/blob/main/config/strategies.yaml" target="_blank" rel="noopener" style="color:var(--ink)">edit in config ↗</a></details>`;
+        <a class="meta hit ext" href="${REPO}/blob/main/config/strategies.yaml" target="_blank" rel="noopener">edit in config${icon("external", 14)}</a></details>`;
     evolution(d);
   }
-  bindInfo(root);
 }
 
 async function evolution(d) {
@@ -221,7 +230,7 @@ function pairsPanel(root, d) {
   root.innerHTML = `
     <div class="card">${head("Pairs", { meta: `coint. p < ${d.params.coint_pvalue}`, info: "z = how stretched the spread is vs its 60-day mean. Trades open beyond ±" + x.bands.entry + " and close inside ±" + x.bands.exit + ", only while the Engle-Granger cointegration p-value is below the threshold. Tap a pair for its chart." })}
       <div class="rows-head" style="grid-template-columns:${cols}"><span>Pair</span><span class="r">z</span><span class="r">p-value</span><span class="r">P&amp;L</span></div>
-      <div class="rows">${x.pairs.map((p, i) => `<div class="row link ${i === 0 ? "sel" : ""}" data-i="${i}" style="grid-template-columns:${cols}">
+      <div class="rows">${x.pairs.map((p, i) => `<div class="row link ${i === 0 ? "sel" : ""}" data-i="${i}" role="button" tabindex="0" style="grid-template-columns:${cols}">
         <div style="min-width:0"><div class="nm-main">${esc(legs(p.pair))}</div><div class="sub"><span class="mono">${p.pair}</span> · ${pos(p.position)} · β ${num(p.beta)} · ${p.trades} trades</div></div>
         <div class="r ${Math.abs(p.z ?? 0) >= x.bands.entry ? "hot" : ""}">${num(p.z, 1)}</div>
         <div class="r ${p.coint_pvalue < d.params.coint_pvalue ? "up" : "faint"}">${num(p.coint_pvalue, 2)}</div>
@@ -231,11 +240,14 @@ function pairsPanel(root, d) {
   let sel = 0, days = 252;
   const draw = () => {
     const p = x.pairs[sel];
-    $$(".row[data-i]", root).forEach((r) => r.classList.toggle("sel", +r.dataset.i === sel));
+    $$(".row[data-i]", root).forEach((r) => { const on = +r.dataset.i === sel; r.classList.toggle("sel", on); r.setAttribute("aria-pressed", on); });
     $("#pz-t").textContent = `Spread z · ${legs(p.pair)}`;
     bandChart($("#pz"), p.series.dates, p.series.z, x.bands, color, days);
   };
-  $$(".row[data-i]", root).forEach((r) => (r.onclick = () => { sel = +r.dataset.i; draw(); }));
+  $$(".row[data-i]", root).forEach((r) => {
+    r.onclick = () => { sel = +r.dataset.i; draw(); };
+    r.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); r.click(); } };
+  });
   bindSeg("pz-range", (k) => { days = +k; draw(); });
   draw();
 }
@@ -261,10 +273,10 @@ function pairsAutoPanel(root, d) {
         <div class="r ${Math.abs(p.z ?? 0) >= x.bands.entry ? "hot" : ""}">${num(p.z, 1)}</div>
         <div class="r">${pos(p.position)}</div></div>`).join("") : `<div class="empty">No pair passed the selection in the live portfolios.</div>`}</div></div>
     <div class="card mt">${head("Round trips", { meta: "latest 20" })}
-      <div class="rows">${x.trades.map((t) => `<div class="row" style="grid-template-columns:minmax(0,1fr) auto 64px">
+      <div class="rows">${x.trades.map((t, i) => `<div class="${capRow("pa-trd", i, x.trades.length)}" style="grid-template-columns:minmax(0,1fr) auto 64px">
         <div style="min-width:0"><div class="nm-main">${esc(legs(t.pair))}</div>
           <div class="sub">${fmtDate(t.entry)} → ${t.exit ? fmtDate(t.exit) : '<span class="up">open</span>'} · ${EXIT[t.reason] || t.reason}</div></div>
-        <span class="r faint mono" style="font-size:12px">${t.days}d</span><span class="r ${cls(t.ret)}">${sgnPct(t.ret, 1)}</span></div>`).join("") || `<div class="empty">No trades yet.</div>`}</div></div>`;
+        <span class="r faint mono" style="font-size:12px">${t.days}d</span><span class="r ${cls(t.ret)}">${sgnPct(t.ret, 1)}</span></div>`).join("") || `<div class="empty">No trades yet.</div>`}</div>${capMore("pa-trd", x.trades.length)}</div>`;
 }
 
 // pullback: watchlist of the leaders (or the whole list when small) with their stage in the setup
@@ -283,7 +295,7 @@ function pullbackPanel(root, d) {
   const zone = (r) => {
     const top = z.max * 1.5, lo = (z.min / top) * 100, hi = (z.max / top) * 100;
     const v = Math.max(0, Math.min(1, (r ?? 0) / top)) * 100;
-    return `<span class="rzone" title="Pullback ${fmtDepth(r)} · buy zone ${fmtDepth(z.min)}–${fmtDepth(z.max)}"><b style="left:${lo}%;width:${hi - lo}%"></b><i style="left:${v}%"></i></span>`;
+    return tip(`Pullback ${fmtDepth(r)} · buy zone ${fmtDepth(z.min)}–${fmtDepth(z.max)}`, `<span class="rzone"><b style="left:${lo}%;width:${hi - lo}%"></b><i style="left:${v}%"></i></span>`, { title: "Pullback", cls: "plain rz" });
   };
   const cols = "minmax(0,1fr) 78px 100px";
   const rowsFor = (list) => list.length ? list.map((a) => {
@@ -306,10 +318,10 @@ function pullbackPanel(root, d) {
       <div class="rows-head" style="grid-template-columns:${cols}"><span>Asset</span><span class="r">Pullback</span><span class="r">Stage</span></div>
       <div class="rows" id="pb-rows"></div></div>
     <div class="card mt">${head("Trades", { meta: "latest 15" })}
-      <div class="rows">${x.trades.map((t) => `<div class="row" style="grid-template-columns:minmax(0,1fr) auto 64px">
+      <div class="rows">${x.trades.map((t, i) => `<div class="${capRow("pb-trd", i, x.trades.length)}" style="grid-template-columns:minmax(0,1fr) auto 64px">
         <div style="min-width:0"><div class="nm-main">${esc(nameOf(t.ticker))}<span class="tk">${esc(t.ticker)}</span></div>
           <div class="sub">${fmtDate(t.entry)} → ${t.exit ? `${fmtDate(t.exit)} · ${PB_EXIT[t.reason] || esc(t.reason)}` : '<span class="up">open</span>'}</div></div>
-        <span class="r faint mono" style="font-size:12px">${t.days}d</span><span class="r ${cls(t.ret)}">${sgnPct(t.ret, 1)}</span></div>`).join("") || `<div class="empty">No trades yet.</div>`}</div></div>`;
+        <span class="r faint mono" style="font-size:12px">${t.days}d</span><span class="r ${cls(t.ret)}">${sgnPct(t.ret, 1)}</span></div>`).join("") || `<div class="empty">No trades yet.</div>`}</div>${capMore("pb-trd", x.trades.length)}</div>`;
   const draw = (k) => { $("#pb-rows").innerHTML = rowsFor(k === "all" ? x.assets : active); };
   draw("active");
   bindSeg("pb-f", draw);
@@ -349,10 +361,10 @@ function qmPanel(root, d) {
     </div>
     <div class="card mt">${head("Holdings and setups", { info: "Setups are buy-stops for the next session above the consolidation high; the stop is the low of the entry day, never wider than one ADR." })}<div class="rows">${rows}</div></div>
     <div class="card mt">${head("Trades", { meta: "latest 15" })}
-      <div class="rows">${(x.trades || []).map((t) => `<div class="row" style="grid-template-columns:minmax(0,1fr) auto 64px">
+      <div class="rows">${(x.trades || []).map((t, i) => `<div class="${capRow("qm-trd", i, x.trades.length)}" style="grid-template-columns:minmax(0,1fr) auto 64px">
         <div style="min-width:0"><div class="nm-main">${esc(nameOf(t.ticker))}<span class="tk">${esc(t.ticker)}</span></div>
           <div class="sub">${t.setup} · ${fmtDate(t.entry)} → ${t.exit ? `${fmtDate(t.exit)} · ${QM_EXIT[t.reason] || esc(t.reason)}` : '<span class="up">open</span>'}</div></div>
-        <span class="r faint mono" style="font-size:12px">${t.days}d</span><span class="r ${cls(t.r_mult)}">${r(t.r_mult, 1)}</span></div>`).join("") || `<div class="empty">No trades yet.</div>`}</div></div>${local}`;
+        <span class="r faint mono" style="font-size:12px">${t.days}d</span><span class="r ${cls(t.r_mult)}">${r(t.r_mult, 1)}</span></div>`).join("") || `<div class="empty">No trades yet.</div>`}</div>${capMore("qm-trd", (x.trades || []).length)}</div>${local}`;
   markOldRun(root, d.id, lr);
 }
 
@@ -372,11 +384,11 @@ function openingPanel(root, d) {
     <div class="note mt">${st.first_date ? `Sample ${fmtDate(st.first_date)} – ${fmtDate(st.last_date)}.` : ""} Free 5-minute data reaches back about 60 days; every close run stores the new day, so the sample grows over time. Treat results under ~250 sessions or with |t| &lt; 2 as unproven.</div>
     <div class="card mt">${head("Sessions", { meta: "latest 20", info: "Bias = direction of the opening-range candle. Rest = move from the end of the range to the close. Result = trade P&L after costs; blank when the range was never broken in the bias direction." })}
       <div class="rows-head" style="grid-template-columns:${cols}"><span>Date</span><span>Bias</span><span class="r">First · rest</span><span class="r">Result</span></div>
-      <div class="rows">${x.sessions.map((r) => `<div class="row" style="grid-template-columns:${cols}">
+      <div class="rows">${x.sessions.map((r, i) => `<div class="${capRow("op-ses", i, x.sessions.length)}" style="grid-template-columns:${cols}">
         <span class="faint mono" style="font-size:12px">${fmtDate(r.date).replace(/ \d{4}$/, "")}</span>
         <span>${arrow(r.side || r.first)}</span>
         <span class="r mono" style="font-size:12px"><span class="${cls(r.first)}">${sgnPct(r.first, 2)}</span> <span class="faint">·</span> <span class="${cls(r.rest)}">${sgnPct(r.rest, 2)}</span></span>
-        <span class="r ${cls(r.ret)}">${r.side ? sgnPct(r.ret, 2) : '<span class="faint">no trade</span>'}</span></div>`).join("")}</div></div>`;
+        <span class="r ${cls(r.ret)}">${r.side ? sgnPct(r.ret, 2) : '<span class="faint">no trade</span>'}</span></div>`).join("")}</div>${capMore("op-ses", x.sessions.length)}</div>`;
 }
 
 // mean reversion (index ETFs, residual reversal): trade stats, a generic signal table, latest trades
@@ -399,10 +411,10 @@ function meanrevPanel(root, d) {
         <div style="min-width:0"><div class="nm-main">${esc(nameOf(r.ticker))}<span class="tk">${esc(r.ticker)}</span></div>${r.since ? `<div class="sub">since ${fmtDate(r.since)}</div>` : ""}</div>
         ${tb.columns.map((c) => `<span class="r">${r[c.key] == null ? "–" : (fmt[c.fmt] || fmt.text)(r[c.key])}</span>`).join("")}</div>`).join("") : `<div class="empty">No positions.</div>`}</div></div>` : ""}
     <div class="card mt">${head("Trades", { meta: "latest 15" })}
-      <div class="rows">${(x.trades || []).map((t) => `<div class="row" style="grid-template-columns:minmax(0,1fr) auto 64px">
+      <div class="rows">${(x.trades || []).map((t, i) => `<div class="${capRow("mr-trd", i, x.trades.length)}" style="grid-template-columns:minmax(0,1fr) auto 64px">
         <div style="min-width:0"><div class="nm-main">${esc(nameOf(t.ticker))}<span class="tk">${esc(t.ticker)}</span></div>
           <div class="sub">${side(t.side)} · ${fmtDate(t.entry)} → ${t.exit ? fmtDate(t.exit) : '<span class="up">open</span>'}</div></div>
-        <span class="r faint mono" style="font-size:12px">${t.days}d</span><span class="r ${cls(t.ret)}">${sgnPct(t.ret, 2)}</span></div>`).join("") || `<div class="empty">No trades yet.</div>`}</div></div>`;
+        <span class="r faint mono" style="font-size:12px">${t.days}d</span><span class="r ${cls(t.ret)}">${sgnPct(t.ret, 2)}</span></div>`).join("") || `<div class="empty">No trades yet.</div>`}</div>${capMore("mr-trd", (x.trades || []).length)}</div>`;
 }
 
 // research: parameter grid, in-sample vs out-of-sample, deflated Sharpe
@@ -429,40 +441,25 @@ function researchPanel(root, d) {
       ${stat("Trials", `${rs.n_trials}`, `split ${split}`)}
     </div>
     <div class="card mt">${head("In-sample vs out-of-sample", { meta: "Sharpe", info: `Each dot is one parameter set from the grid. Parameters are scored on data before the split (x) and then checked on data after it (y). Dots near the diagonal hold up; dots far right but low are overfit. The deflated Sharpe (Bailey &amp; López de Prado 2014) asks how likely the best in-sample Sharpe is above zero after accounting for ${rs.n_trials} trials. It tests against zero, not against the market, so a high value alone is not evidence of skill. Live parameters are never switched automatically.` })}
-      <div class="chart" id="rs-sc"></div>
+      <div id="rs-sc"></div>
       <div class="legend"><span><i style="background:${cssVar("--accent")}"></i>Best</span><span><i style="background:${colorOf(d.id)}"></i>Live config</span><span><i style="background:${cssVar("--ink-3")}"></i>Other</span></div></div>
     <div class="card mt">${head("Parameter sets", { meta: `ranked by in-sample · run ${fmtDate(String(rs.run_at).slice(0, 10))}` })}
       <div class="rows-head" style="grid-template-columns:minmax(0,1fr) 48px 48px 44px"><span>Parameters</span><span class="r">IS</span><span class="r">OOS</span><span class="r">Trades</span></div>
-      <div class="rows">${rs.trials.map((t, i) => `<div class="row ${t === cur ? "sel" : ""}" style="grid-template-columns:minmax(0,1fr) 48px 48px 44px">
-        <div class="pchips">${i === 0 ? '<span class="pc best">best</span>' : ""}${t === cur ? '<span class="pc live">live</span>' : ""}${keys.map((k) => `<span class="pc" title="${esc(label(k))}"><em>${esc(label(k))}</em>${esc(fmtP(k, t.params[k]))}</span>`).join("")}</div>
-        <span class="r">${num(t.is_sharpe)}</span><span class="r ${cls(t.oos_sharpe)}">${num(t.oos_sharpe)}</span><span class="r faint">${t.trades ?? "–"}</span></div>`).join("")}</div></div>`;
+      <div class="rows">${rs.trials.map((t, i) => `<div class="row ${t === cur ? "sel" : capCls(i, rs.trials.length, PHONE_ROWS)}" data-grp="rs-set" style="grid-template-columns:minmax(0,1fr) 48px 48px 44px">
+        <div class="pchips">${i === 0 ? '<span class="pc best">best</span>' : ""}${t === cur ? '<span class="pc live">live</span>' : ""}${keys.map((k) => tip(`${k.replace(/_/g, " ")}: ${fmtP(k, t.params[k])}`, `<em>${esc(label(k))}</em>${esc(fmtP(k, t.params[k]))}`, { title: "Parameter", cls: "plain pc" })).join("")}</div>
+        <span class="r">${num(t.is_sharpe)}</span><span class="r ${cls(t.oos_sharpe)}">${num(t.oos_sharpe)}</span><span class="r faint">${t.trades ?? "–"}</span></div>`).join("")}</div>${capMore("rs-set", rs.trials.length)}</div>`;
   scatter($("#rs-sc"), rs.trials, best, cur, colorOf(d.id));
 }
 
 function scatter(el, trials, best, cur, liveColor) {
-  const pts = trials.filter((t) => t.is_sharpe != null && t.oos_sharpe != null);
-  const W = Math.max(280, el.clientWidth || 320), H = 220, M = { l: 36, r: 10, t: 10, b: 26 };
-  const vals = pts.flatMap((t) => [t.is_sharpe, t.oos_sharpe]);
-  let lo = Math.min(0, ...vals), hi = Math.max(0.5, ...vals);
-  const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
-  const X = (v) => M.l + ((v - lo) / (hi - lo)) * (W - M.l - M.r);
-  const Y = (v) => H - M.b - ((v - lo) / (hi - lo)) * (H - M.t - M.b);
-  const step = (hi - lo) > 4 ? 1 : 0.5;
-  const ticks = [];
-  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(+v.toFixed(2));
-  const dot = (t) => {
-    const c = t === best ? cssVar("--accent") : t === cur ? liveColor : cssVar("--ink-3");
-    const r = t === best || t === cur ? 5.5 : 4;
-    const tip = Object.entries(t.params).map(([k, v]) => `${k}=${v}`).join(", ");
-    return `<circle cx="${X(t.is_sharpe).toFixed(1)}" cy="${Y(t.oos_sharpe).toFixed(1)}" r="${r}" fill="${c}" fill-opacity="${t === best || t === cur ? 1 : 0.55}" stroke="${cssVar("--surface")}" stroke-width="2"><title>${esc(tip)} · IS ${num(t.is_sharpe)} · OOS ${num(t.oos_sharpe)}</title></circle>`;
-  };
-  const ordered = [...pts.filter((t) => t !== best && t !== cur), ...[cur, best].filter(Boolean)];
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="In-sample versus out-of-sample Sharpe">
-    ${ticks.map((v) => `<line class="gridline" x1="${M.l}" x2="${W - M.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tick" x="${M.l - 6}" y="${Y(v) + 3}" text-anchor="end">${v}</text><text class="tick" x="${X(v)}" y="${H - 8}" text-anchor="middle">${v}</text>`).join("")}
-    <line class="baseline" x1="${X(lo)}" y1="${Y(lo)}" x2="${X(hi)}" y2="${Y(hi)}" stroke-dasharray="3 4"/>
-    <line class="baseline" x1="${M.l}" x2="${W - M.r}" y1="${Y(0)}" y2="${Y(0)}"/>
-    ${ordered.map(dot).join("")}
-    <text class="tick" x="${W - M.r}" y="${Y(hi) + 12}" text-anchor="end">OOS = IS</text></svg>`;
+  const axis = (v) => String(+v.toFixed(2));
+  const row = (k, v) => `<div class="t-row"><span>${esc(k)}</span><b class="num">${esc(v)}</b></div>`;
+  const points = trials.map((t) => ({
+    x: t.is_sharpe, y: t.oos_sharpe, accent: t === best || t === cur, r: t === best || t === cur ? 5.5 : 4,
+    color: t === best ? cssVar("--accent") : t === cur ? liveColor : cssVar("--ink-3"),
+    tip: `<div class="t-date">${t === best ? "Best" : t === cur ? "Live config" : "Parameter set"}</div>${Object.entries(t.params).map(([k, v]) => row(k, String(v))).join("")}${row("IS", num(t.is_sharpe))}${row("OOS", num(t.oos_sharpe))}`,
+  }));
+  xyChart(el, { points, diag: true, diagLabel: "OOS = IS", labels: false, height: 260, xFormat: axis, yFormat: axis, xLabel: "in-sample Sharpe →", yLabel: "out-of-sample Sharpe ↑" });
 }
 
 // ------------------------------------------------------------------ history
@@ -475,15 +472,14 @@ async function historyView(view) {
     ${pageHead({ h1: esc(h1), wide: true })}
     <div class="stackv narrow">
       <section class="card">${head("Research results over time", { meta: `${rows.length} entries`, info: "One entry each time a strategy's research result is new or changed: the headline figure as it was measured then (Sharpe ratio, or information ratio when measured against SPY) and its test result. Entries marked superseded were measured the old way and have since been corrected. Weak results are kept on purpose." })}
-        ${rows.length ? `<div class="rows">${rows.map((h) => `<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div style="min-width:0"><div class="nm-main">${live.has(h.id) ? `<a class="hit" href="#/s/${h.id}">${esc(shortName(h.name))}</a>` : esc(shortName(h.name))}</div><div class="sub">${fmtDate(h.date)} · ${h.old ? `<span class="tagb">superseded</span>` : `<span class="verdict-tag ${h.verdict}">${VSHORT[h.verdict] || h.verdict}</span>`}</div></div><div class="r">${sg2(h.point)}<small>${sg2(h.lo)} to ${sg2(h.hi)}</small></div></div>`).join("")}</div>` : `<div class="empty">No research results recorded yet.</div>`}</section>
+        ${rows.length ? `<div class="rows">${rows.map((h, i) => `<div class="row ${capCls(i, 8)}" data-grp="hv-res" style="grid-template-columns:minmax(0,1fr) auto"><div style="min-width:0"><div class="nm-main">${live.has(h.id) ? `<a class="hit" href="#/s/${h.id}">${esc(shortName(h.name))}</a>` : esc(shortName(h.name))}</div><div class="sub">${fmtDate(h.date)} · ${h.old ? `<span class="tagb">superseded</span>` : `<span class="verdict-tag ${h.verdict}">${VSHORT[h.verdict] || h.verdict}</span>`}</div></div><div class="r">${sg2(h.point)}<small>${sg2(h.lo)} to ${sg2(h.hi)}</small></div></div>`).join("")}</div><div class="more-wrap">${more("hv-res", rows.length, 8)}</div>` : `<div class="empty">No research results recorded yet.</div>`}</section>
       <section class="card">${head("Backtest Sharpe per run", { info: "Recorded after each daily close run: the total-return Sharpe ratio (no T-bill rate taken off) of each strategy's backtest in that build, so you can see how strategies and their parameters evolve over time." })}<div id="hs"></div></section>
       <section class="card">${head("Changes", { info: "Every commit to the repository. Tags show what changed; config and strategy changes alter results." })}
-        ${commits.length ? commits.map((c) => `<div class="commit"><span class="rail"></span><div style="min-width:0">
+        ${commits.length ? `<div>${commits.map((c, i) => `<div class="commit ${capCls(i, 10)}" data-grp="hv-com"><span class="rail"></span><div style="min-width:0">
           <div class="subject">${esc(c.subject)}</div>
-          <div class="meta"><span>${fmtDate(c.date.slice(0, 10))}</span><a href="${REPO}/commit/${c.full_sha}" target="_blank" rel="noopener">${c.sha}</a>${c.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
-        </div></div>`).join("") : `<div class="empty">No history in this build.</div>`}</section>
+          <div class="meta"><span>${fmtDate(c.date.slice(0, 10))}</span><a class="hit" href="${REPO}/commit/${c.full_sha}" target="_blank" rel="noopener">${c.sha}</a>${(c.tags || []).map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+        </div></div>`).join("")}</div><div class="more-wrap">${more("hv-com", commits.length, 10)}</div>` : `<div class="empty">No history in this build.</div>`}</section>
     </div>`;
-  bindInfo(view);
   const dates = [...new Set(hist.map((h) => h.date))].sort();
   if (dates.length < 2 || !manifest) { $("#hs").innerHTML = `<div class="empty">Appears after the second daily run.</div>`; return; }
   lineChart($("#hs"), { dates, height: 220, yFormat: (v) => v.toFixed(2),
@@ -523,28 +519,54 @@ function overviewScroll(kind) {
   return y;
 }
 
+// which page is on screen: the market tabs count as one, so switching between them does not fade the view in
+const pageKey = (parts) => ((!parts[0] || parts[0] === "m") && !["sector", "stock"].includes(parts[1]) ? "market" : location.hash);
+let seq = 0, done = 0, page = null, callOff = () => {};
+
 async function route() {
   const view = $("#view");
   const parts = (location.hash.replace(/^#\/?/, "") || "").split("/").filter(Boolean).map(decode);
   const tab = parts[0] === "strategies" || parts[0] === "s" || parts[0] === "paper" ? "strategies" : parts[0] === "history" ? "history" : "market";
-  $$("[data-tab]").forEach((a) => { a.classList.toggle("active", a.dataset.tab === tab); a.toggleAttribute("aria-current", a.dataset.tab === tab); });
+  const my = ++seq, keep = route.keepScroll;
+  $$("[data-tab]").forEach((a) => {
+    const on = a.dataset.tab === tab;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
   // keep the page height while the next view renders, so the screen does not collapse and jump
   view.style.minHeight = `${view.offsetHeight}px`;
   if (tab !== "market") unmountTicker(); // the ticker belongs to the Market pages only
   document.title = "QuantDesk";
   const y = overviewScroll(tab !== "market" ? tab : parts[0] === "m" ? parts[1] || "overview" : "overview");
+  callOff();
+  if (!keep) {
+    const key = pageKey(parts);
+    callOff = viewChange(view, { fade: key !== page, top: y === 0 });
+    page = key;
+  }
   try {
-    if (tab === "market") await marketView(view, parts[0] === "m" ? parts[1] : "overview", parts[2], parts.slice(2), { nav: !route.keepScroll });
+    if (tab === "market") await marketView(view, parts[0] === "m" ? parts[1] : "overview", parts[2], parts.slice(2), { nav: !keep });
     else if (parts[0] === "paper") await paperDetail(view, parts[1]);
     else if (parts[0] === "s") await strategyRoute(view, parts[1], parts.slice(2));
     else if (tab === "history") await historyView(view);
     else await strategies(view);
   } catch (e) {
-    view.innerHTML = `<div class="empty">Could not load this view.</div>`;
+    if (my === seq) view.innerHTML = `<div class="empty">Could not load this view.</div>`;
     console.error(e);
   }
-  if (!route.keepScroll) window.scrollTo(0, y);
+  if (my !== seq) { // overtaken: if the later view was already there, this one has written over it, so draw it again
+    if (done === seq) redraw();
+    return;
+  }
+  done = my;
+  if (!keep) window.scrollTo(0, y);
   requestAnimationFrame(() => (view.style.minHeight = ""));
+}
+/** The current view once more, where it is. */
+function redraw() {
+  route.keepScroll = true;
+  route(); // reads the flag before its first await
+  route.keepScroll = false;
 }
 
 // find box: on the market overview it selects the match live; Enter opens a market or a strategy anywhere
@@ -563,9 +585,11 @@ async function findAnywhere(q) {
 
 async function init() {
   try { startGlobe(document.getElementById("globe")); } catch (e) { console.warn("globe", e); }
+  initInfo();
+  try { initShell(); } catch (e) { console.warn("shell", e); }
   try { initExchangeList(); } catch (e) { console.warn("exchanges", e); }
   const meta = [...document.querySelectorAll('meta[name="theme-color"]')];
-  const paintMeta = () => { const light = document.documentElement.dataset.theme === "light"; meta.forEach((m) => m.setAttribute("content", light ? "#F4F4F2" : "#0E0F11")); };
+  const paintMeta = () => { const light = document.documentElement.dataset.theme === "light"; meta.forEach((m) => m.setAttribute("content", light ? "#F4F4F2" : "#121212")); };
   const saved = (() => { try { return localStorage.getItem("qd-theme"); } catch (e) { return null; } })();
   if (saved) paintMeta();
   $("#theme").onclick = () => {
@@ -573,7 +597,7 @@ async function init() {
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("qd-theme", next); } catch (e) {}
     paintMeta();
-    route.keepScroll = true; route().then(() => (route.keepScroll = false));
+    redraw();
   };
   const cmd = $("#cmd");
   cmd.addEventListener("input", () => marketFind(cmd.value, { onOverview: true }));
@@ -581,12 +605,14 @@ async function init() {
   document.addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const typing = e.target.closest?.("input, textarea, select, [contenteditable]");
-    if (e.key === "/" && !typing) { e.preventDefault(); cmd.focus(); return; }
+    if (e.key === "/" && !typing) { e.preventDefault(); openSearch(); return; }
     if (e.key === "Escape") { cmd.value = ""; cmd.blur(); return; }
     if (typing) return;
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key) && marketKeys(e.key)) e.preventDefault();
   });
+  const waited = viewChange($("#view"), { fade: false }); // the first visit waits for the manifest too
   manifest = await getJSON("data/manifest.json").catch(() => null);
+  waited();
   // the router places every view itself; left to the browser, Back or Forward would scroll the old view before it is read
   history.scrollRestoration = "manual";
   window.addEventListener("hashchange", route);

@@ -1,7 +1,9 @@
 // Sector radar: the tab "Sectors & stocks" on the Market page, the sector view and the stock view.
 // End-of-day data from data/radar/ (contract: docs/SECTOR_RADAR.md). Monitoring only, no advice.
 import { lineChart, xyChart, cssVar } from "./charts.js";
-import { $, $$, getJSON, esc, longDate, pageHead, bindInfo, stat, gauge, price, HOME_TZ } from "./util.js";
+import { $, $$, getJSON, esc, longDate, pageHead, stat, gauge, price, clamp, HOME_TZ } from "./util.js";
+import { icon } from "./icons.js";
+import { capCls, more } from "./lab-kit.js";
 
 export const HZ = ["1d", "1w", "1m", "3m", "1y"];
 const HZL = ["1D", "1W", "1M", "3M", "1Y"];
@@ -99,14 +101,17 @@ function bindControl(root, id, onPick) {
   });
 }
 const hzItems = HZL.map((l, i) => [i, l]);
-const infoButton = (id, label) => `<button type="button" class="info-btn" data-info="${id}" aria-label="${esc(label)}">i</button>`;
+const infoButton = (id, label, title = "") => `<button type="button" class="info-btn" data-info="${id}"${title ? ` data-info-title="${esc(title)}"` : ""} aria-label="${esc(label)}">i</button>`;
+const CAP = 20, CAP_PHONE = 10; // rows of a stock list before "Show all N"
 
 // ================================================================== the tab
 /** Which close these figures come from, for a reader who has just seen live prices on the Overview. */
 function closeNote(idx) {
   const age = Math.round((Date.parse(`${new Date().toLocaleDateString("en-CA", { timeZone: HOME_TZ })}T12:00:00Z`) - Date.parse(`${idx.asof}T12:00:00Z`)) / 864e5);
   const which = age <= 0 ? "Today’s" : age === 1 ? "Yesterday’s" : "Last";
-  return `<p class="closenote${idx.stale ? " old" : ""}"><b>${which} closing prices · ${day(idx.asof)}</b><span>${idx.stale ? "A newer close is missing: the last update failed." : "Not live. All moves are measured up to this close and update once a day, about 45 minutes after the US close."}</span></p>`;
+  const rest = idx.stale ? "A newer close is missing: the last update failed." : "Not live. All moves are measured up to this close and update once a day, about 45 minutes after the US close.";
+  const more = idx.stale ? "" : `<button type="button" class="info-btn cn-i" data-tip="${esc(rest)}" data-tip-title="${which} closing prices" aria-label="About these closing prices" aria-expanded="false">i</button>`;
+  return `<p class="closenote${idx.stale ? " old" : ""}"><b>${which} closing prices · ${day(idx.asof)}</b><span class="cn-rest">${rest}</span>${more}</p>`;
 }
 
 /** Page head of the tab: what the sectors did over the chosen span. */
@@ -135,17 +140,16 @@ function drawOverview(slot, idx) {
         <div class="info" id="rd-i-sec">One row per sector, sorted by the figure shown. The bar is the sector fund from zero; every small tick below it is one of its S&amp;P 500 stocks on the same scale, blue when its own move (what is left after allowing for how strongly it usually moves with the market) is more than twice its usual size. A marker at the edge stands for stocks beyond the scale, with their number when there are several. <b>Against S&amp;P 500</b> shows the difference to the index in percentage points, <b>absolute</b> the plain return. Strongest and weakest are measured against the sector fund.</div>
         <div class="rd-ctl">${control("rd-hz", hzItems, state.h, "Time span")}${control("rd-mode", [["rel", "against S&P 500"], ["abs", "absolute"]], state.abs ? "abs" : "rel", "Figures", { radio: true })}</div>
         <div class="rd-shead" aria-hidden="true"><span>Sector</span><span class="rd-scale" id="rd-scale"></span><span class="rd-fig" id="rd-fighead"></span><span class="rd-ex">vs sector</span></div>
-        <ul class="rd-rows" id="rd-rows" role="list">${idx.sectors.map((s, si) => `<li data-si="${si}"><a class="rd-sr" href="${sectorHref(s.id)}"><span class="rd-nm" title="${esc(s.name)}">${esc(s.short || s.name)}<small></small></span><span class="rd-ax" aria-hidden="true"><u></u><b></b>${idx.members[si].map(() => "<i></i>").join("")}<em class="rd-l"></em><em class="rd-r"></em></span><span class="rd-fig n"><em></em><small></small></span><span class="rd-ex n" aria-hidden="true"><span></span><span></span></span></a></li>`).join("")}</ul>
+        <ul class="rd-rows" id="rd-rows" role="list">${idx.sectors.map((s, si) => `<li data-si="${si}"><a class="rd-sr" href="${sectorHref(s.id)}"><span class="rd-nm">${esc(s.short || s.name)}<small></small></span><span class="rd-ax" aria-hidden="true"><u></u><b></b>${idx.members[si].map(() => "<i></i>").join("")}<em class="rd-l"></em><em class="rd-r"></em></span><span class="rd-fig n"><em></em><small></small></span><span class="rd-ex n" aria-hidden="true"><span></span><span></span></span></a></li>`).join("")}</ul>
         <div class="rd-key" aria-hidden="true"><span><i class="k-bar"></i>sector</span><span><i class="k-tick"></i>its stocks</span><span><i class="k-tick far"></i>unusual</span></div>
       </section>
       <section class="pane rd-outp" aria-labelledby="rd-out-h">
-        <div class="ph"><h2 id="rd-out-h">Outliers</h2>${idx.stale ? `<span class="rd-stale rd-when">data of ${day(idx.asof)}</span>` : ""}<a class="rd-all" href="${sectorHref("market")}">Whole market →</a></div>
+        <div class="ph"><h2 id="rd-out-h">Outliers</h2>${idx.stale ? `<span class="rd-stale rd-when">data of ${day(idx.asof)}</span>` : ""}<a class="rd-all go" href="${sectorHref("market")}">Whole market${icon("arrow", 14)}</a></div>
         <div class="rd-ctl">${control("rd-outt", [["unusual", "Unusual"], ["leaders", "Leaders"], ["laggards", "Laggards"]], state.out, "Which stocks", { controls: "rd-outl" })}<span class="rd-vs">vs S&amp;P 500</span></div>
         <ul class="rd-orows" id="rd-outl" role="list"></ul>
       </section>
     </div>
     <p class="rd-chance" id="rd-chance"></p>`;
-  bindInfo(slot);
   const sectors = () => { drawSectors(slot, idx); const h1 = $("#rd-lead"); if (h1) h1.textContent = sectorsLine(idx); };
   const outliers = () => drawOutliers(slot, idx);
   bindControl(slot, "rd-hz", (k) => { state.h = +k; sectors(); outliers(); });
@@ -313,9 +317,9 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
     <div class="rd-bar">
       ${control("rd-hz", hzItems, state.h, "Time span")}
       <nav class="rd-pick" aria-label="Choose a sector">
-        <a class="rd-step" id="rd-prev" aria-label="Previous: ${esc(nameOfId(prev))}" title="${esc(nameOfId(prev))}">‹</a>
+        <a class="rd-step" id="rd-prev" aria-label="Previous: ${esc(nameOfId(prev))}">${icon("chev-left", 18)}</a>
         <span class="selw"><select id="rd-sel" aria-label="Sector">${ids.map((x) => `<option value="${esc(x)}"${x === sec.id ? " selected" : ""}>${esc(nameOfId(x))}</option>`).join("")}</select></span>
-        <a class="rd-step" id="rd-next" aria-label="Next: ${esc(nameOfId(next))}" title="${esc(nameOfId(next))}">›</a>
+        <a class="rd-step" id="rd-next" aria-label="Next: ${esc(nameOfId(next))}">${icon("chev-right", 18)}</a>
       </nav>
     </div>
     <section class="pane rd-five" aria-label="Five time spans">
@@ -325,17 +329,26 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
         : `1D, 1W, 1M, 3M and 1Y are 1, 5, 21, 63 and 252 trading days. Returns include dividends. Differences and own moves are in percentage points. ${howSized("the market")}`}</div>
       <div id="rd-fivet"></div>
     </section>
-    <div class="split mt${isMkt ? " rd-one" : ""}">
-      ${isMkt ? "" : `<section class="card"><div class="card-head"><div class="title-row"><h2>Against the S&amp;P 500</h2>${infoButton("rd-i-line", "Explain this chart")}</div><span class="meta" id="rd-linemeta"></span></div>
+    <div class="split mt rd-pair${isMkt ? " rd-one" : ""}">
+      ${isMkt ? "" : `<section class="card fillcard"><div class="card-head"><div class="title-row"><h2>Against the S&amp;P 500</h2>${infoButton("rd-i-line", "Explain this chart")}</div><span class="meta" id="rd-linemeta"></span></div>
         <div class="info" id="rd-i-line">The sector fund divided by the S&amp;P 500 fund, set to 100 at the start of the span shown. Rising means the sector did better than the index. It compounds day by day, so it can differ slightly from the simple difference in the table.</div>
         <div id="rd-line" role="img"></div></section>`}
-      <section class="card"><div class="card-head"><div class="title-row"><h2>Short against long</h2>${infoButton("rd-i-scat", "Explain this chart")}</div>${control("rd-scat", [["sector", isMkt ? "own sector" : "sector"], ["market", "market"]], scatPick, "Compare against", { radio: true })}</div>
+      <section class="card fillcard"><div class="card-head"><div class="title-row"><h2>Short against long</h2>${infoButton("rd-i-scat", "Explain this chart")}</div>${control("rd-scat", [["sector", isMkt ? "own sector" : "sector"], ["market", "market"]], scatPick, "Compare against", { radio: true })}</div>
         <div class="info" id="rd-i-scat">Each dot is a stock: to the right, ahead over 3 months; up, ahead over the past week. Both as the difference in percentage points. A dot is blue when the stock’s own move in one of the two spans is more than twice its usual size. Point at or tap a dot, then tap again to open the stock.</div>
         <div id="rd-scatter" role="figure"></div><p class="sr" id="rd-scattext"></p></section>
     </div>
     <section class="pane rd-list mt" aria-label="Stocks">
       <div class="rd-lhead">${control("rd-tab", LTABS, tab, "Which stocks", { controls: "rd-table" })}${control("rd-vs", [["sector", "against sector"], ["market", "against market"]], state[vsKey], "Compare against", { radio: true })}</div>
-      <div class="rd-lnote"><p id="rd-note"></p><span class="selw rd-sortsel"><select id="rd-sort" aria-label="Order of the list"><option value="">As listed</option>${HZL.map((l, i) => `<option value="${i}">By ${l}</option>`).join("")}<option value="rv">By volume</option><option value="volp">By volatility</option><option value="nm">By name</option></select></span></div>
+      <div class="rd-lnote"><div class="rd-notew"><p id="rd-note"></p>${infoButton("rd-i-list", "How to read this list", "How to read this list")}</div><span class="selw rd-sortsel"><select id="rd-sort" aria-label="Order of the list"><option value="">As listed</option>${HZL.map((l, i) => `<option value="${i}">By ${l}</option>`).join("")}<option value="rv">By volume</option><option value="volp">By volatility</option><option value="nm">By name</option></select></span></div>
+      <div class="info" id="rd-i-list"><dl>
+        <dt>Stock</dt><dd>Company name and ticker, with up to two tags. A row opens the stock.</dd>
+        <dt>vs sector or vs market line</dt><dd>The price relative to the sector fund or to the S&amp;P 500, as chosen above, over the span shown. The dashed rule is its starting value.</dd>
+        <dt>1D to 1Y</dt><dd>Differences to the sector or the market, in percentage points, over 1, 5, 21, 63 and 252 trading days.</dd>
+        <dt>Volume</dt><dd>Volume of the past week against the 3 months before.</dd>
+        <dt>Volatility</dt><dd>Where today’s volatility sits in its past year.</dd>
+        <dt>Why listed</dt><dd>The signal that put the stock on the list; for leaders and laggards, the size of its move over the span.</dd>
+        <dt>Blue</dt><dd>A move beyond twice its usual size.</dd>
+      </dl></div>
       <div id="rd-table" role="tabpanel" aria-label="Stocks on this list"></div>
     </section></div>`;
 
@@ -382,7 +395,7 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
     el.setAttribute("aria-label", `${sec.name} against the S&P 500 over ${s.words}: from 100 to ${last.toFixed(1)}.`);
     $("#rd-linemeta", view).textContent = s.words;
     lineChart(el, {
-      dates: s.dates, height: el.clientWidth < 520 ? 382 : 340, legend: false, endLabels: true, yFormat: levels(vals), // as tall as the scatter beside it
+      dates: s.dates, fill: true, legend: false, endLabels: true, yFormat: levels(vals),
       bands: [{ y: 100 }], spans: s.span ? [s.span] : [],
       series: [{ name: esc(sec.short || sec.name), values: vals, color: cssVar("--ink") }],
     });
@@ -413,7 +426,7 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
     const named = new Set(isMkt ? odd : rows.filter((p) => p.odd));
     const many = rows.length > 150;
     xyChart(el, {
-      height: 340, labels: true, hit: many ? 7 : 17, xLabel: `3 months vs ${against}, points →`, yLabel: `1 week vs ${against}, points ↑`,
+      fill: true, labels: true, hit: many ? 7 : 17, xLabel: `3 months vs ${against}, points →`, yLabel: `1 week vs ${against}, points ↑`,
       xFormat: (v) => signed(v, 0), yFormat: (v) => signed(v, 0),
       quads: ["strong week, weak quarter", "strong week, strong quarter", "weak week, weak quarter", "weak week, strong quarter"],
       points: rows.map((p) => ({
@@ -474,27 +487,31 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
     $("#rd-note", view).textContent = `${note} Figures are differences to the ${vs} in points.`;
     $("#rd-sort", view).value = sort ? sort.key : "";
 
-    const th = (key, label, cls, hint = "") => {
+    const th = (key, label, cls) => {
       const on = sort?.key === key;
-      return `<span role="columnheader" class="${cls}" aria-sort="${on ? (sort.dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-sort="${key}"${hint ? ` title="${hint}"` : ""}>${label}<em aria-hidden="true">${on ? (sort.dir > 0 ? "↑" : "↓") : ""}</em></button></span>`;
+      return `<span role="columnheader" class="${cls}" aria-sort="${on ? (sort.dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-sort="${key}">${label}<em aria-hidden="true">${on ? (sort.dir > 0 ? "↑" : "↓") : ""}</em></button></span>`;
     };
     const el = $("#rd-table", view);
+    // a list opened with "Show all" stays open while it is sorted or redrawn
+    const open = el.querySelector(".rd-t")?.dataset.tab === tab && el.querySelector("[data-more]")?.getAttribute("aria-expanded") === "true";
     if (!rows.length) {
       el.innerHTML = `<div class="empty">No stock ${isMkt ? "in the index" : "in this sector"} meets this ${over(idx, h)}.</div>`;
       return;
     }
-    el.innerHTML = `<div class="rd-t h${h}" role="table" aria-label="${esc(sec.name)}: ${tab}">
-      <div role="rowgroup"><div role="row" class="rd-tr rd-th">${th("nm", "Stock", "c-nm")}<span role="columnheader" class="c-line" title="Price relative to the ${lineVs}">vs ${lineVs}</span>${HZL.map((l, i) => th(String(i), l, `c-h c-${HZ[i]}${i === h ? " cur" : ""}`)).join("")}${th("rv", "Volume", "c-rv", "Volume of the past week against the 3 months before")}${th("volp", "Volatility", "c-vol", "Where today's volatility sits in its past year")}<span role="columnheader" class="c-why">Why listed</span></div></div>
-      <div role="rowgroup">${rows.map((r) => {
+    el.innerHTML = `<div class="rd-t h${h}${sort?.key === "rv" || sort?.key === "volp" ? ` s-${sort.key}` : ""}" data-tab="${tab}" role="table" aria-label="${esc(sec.name)}: ${tab}">
+      <div role="rowgroup"><div role="row" class="rd-tr rd-th">${th("nm", "Stock", "c-nm")}<span role="columnheader" class="c-line">vs ${lineVs}</span>${HZL.map((l, i) => th(String(i), l, `c-h c-${HZ[i]}${i === h ? " cur" : ""}`)).join("")}${th("rv", "Volume", "c-rv")}${th("volp", "Volatility", "c-vol")}<span role="columnheader" class="c-why">Why listed</span></div></div>
+      <div role="rowgroup">${rows.map((r, k) => {
+        const cut = capCls(k, CAP, CAP_PHONE);
         const b = baseOf(r), z = zOf(r);
-        return `<div role="row" class="rd-tr" data-t="${esc(r.t)}">
-          <span role="cell" class="c-nm"><a href="${stockHref(r.t)}">${esc(r.n)}</a><span class="rd-sub"><span class="tk">${esc(r.t)}</span>${(r.tags || []).filter((t) => t !== r.why).slice(0, 2).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</span></span>
+        return `<div role="row" class="rd-tr rowlink${cut ? ` ${cut}` : ""}" data-grp="rd-list" data-t="${esc(r.t)}">
+          <span role="cell" class="c-nm"><a class="rl" href="${stockHref(r.t)}">${esc(r.n)}</a><span class="rd-sub"><span class="tk">${esc(r.t)}</span>${(r.tags || []).filter((t) => t !== r.why).slice(0, 2).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</span></span>
           <span role="cell" class="c-line">${miniLine(relLine(r))}</span>
           ${HZL.map((l, i) => { const v = less(r.ret[i], b[i]); return `<span role="cell" class="n c-h c-${HZ[i]}${i === h ? " cur" : ""} ${far(z[i]) ? "hot" : dir(v)}" data-l="${l}">${pts(v)}${far(z[i]) ? '<span class="sr"> unusual</span>' : ""}</span>`; }).join("")}
           <span role="cell" class="n c-rv${r.rv >= FAR ? " hot" : ""}">${r.rv == null ? "–" : `${r.rv.toFixed(1)}×`}</span>
-          <span role="cell" class="c-vol">${r.volp == null ? '<span class="n mu">–</span>' : gauge(r.volp)}</span>
+          <span role="cell" class="c-vol">${r.volp == null ? '<span class="n mu">–</span>' : `${gauge(r.volp)}<span class="rd-vp n" aria-hidden="true">percentile ${Math.round(r.volp * 100)}</span>`}</span>
           <span role="cell" class="c-why">${esc(reason(r))}</span></div>`;
-      }).join("")}</div></div>`;
+      }).join("")}</div></div>${rows.length > CAP_PHONE ? `<div class="more-wrap">${more("rd-list", rows.length, CAP, { phone: CAP_PHONE })}</div>` : ""}`;
+    if (open) el.querySelector("[data-more]")?.click();
   };
 
   const redraw = () => { headline(); links(); five(); line(); table(); address(`#/m/sector/${sec.id}/${tab}/${HZ[state.h]}`); };
@@ -515,13 +532,9 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
       state.sort = state.sort?.key === key ? { key, dir: -state.sort.dir } : { key, dir: key === "nm" ? 1 : -1 };
       table();
       $(`#rd-table button[data-sort="${key}"]`, view)?.focus({ preventScroll: true });
-      return;
     }
-    const row = e.target.closest(".rd-tr[data-t]");
-    if (row && !e.target.closest("a") && !window.getSelection()?.toString()) location.hash = stockHref(row.dataset.t);
   });
 
-  bindInfo(view);
   headline(); links(); five(); line(); scatter(); table();
   address(`#/m/sector/${sec.id}/${tab}/${HZ[state.h]}`);
   focusHead(view, opts);
@@ -598,14 +611,14 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
     ${pageHead({ crumb: crumb(`<a href="${sectorHref(sec.id)}">${esc(sec.name)}</a>`, esc(name)), h1: `<span id="rd-h1"></span>`, meta: metaLine(idx), wide: true })}
     <div class="rd-about">
       <p class="rd-id"><b>${esc(name)}</b> <span class="tk">${esc(t)}</span>${row.last == null ? "" : ` <span class="mu">last close</span> <span class="n">$${price(row.last)}</span>`}${row.w == null ? "" : ` <span class="mu">${row.w.toFixed(row.w < 1 ? 2 : 1)}% of the index</span>`}</p>
-      ${row.say ? `<p class="rd-say">${esc(row.say)}</p>` : ""}
-      ${row.in?.length ? `<p class="rd-onlists">${esc(onLists(row.in))}</p>` : ""}
+      ${row.say ? clamp(esc(row.say), { lines: 3, cls: "rd-say" }) : ""}
       ${row.tags?.length ? `<p class="rd-tags">${row.tags.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</p>` : ""}
+      ${row.in?.length ? `<p class="rd-onlists">${esc(onLists(row.in))}</p>` : ""}
     </div>
     <div class="rd-bar">${control("rd-hz", hzItems, state.h, "Time span")}</div>
     <section class="card"><div class="card-head"><div class="title-row"><h2>Relative line</h2>${infoButton("rd-i-rel", "Explain this chart")}</div><span class="meta" id="rd-linemeta"></span></div>
       <div class="info" id="rd-i-rel">The share price divided by the sector fund (solid) and by the S&amp;P 500 fund (dashed), both set to 100 at the start of the span shown. Rising means the stock did better. It compounds day by day, so it can differ from the simple differences in the table.</div>
-      <div id="rd-line" role="group"></div></section>
+      <div id="rd-line" class="rd-sline" role="group"></div></section>
     <section class="pane mt" aria-label="Five time spans"><div class="ph"><h2>Five time spans</h2><span class="r">differences in points</span>${infoButton("rd-i-five", "Explain these figures")}</div>
       <div class="info" id="rd-i-five">1D, 1W, 1M, 3M and 1Y are 1, 5, 21, 63 and 252 trading days; returns include dividends. Differences and own moves are in percentage points. ${howSized("its sector (or the market)")} The small bar runs to 4×, with marks at 2×.</div>
       <div id="rd-fivet"></div></section>
@@ -622,7 +635,12 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
         ${stat("50-day average", chg(row.d50), row.a50 == null ? "" : `${signed(row.a50)} daily ranges`)}
         ${stat("200-day average", chg(row.d200), row.a200 == null ? "" : `${signed(row.a200)} daily ranges`)}
         ${stat("52-week range", whole(row.p52), row.p52 == null ? "" : `<span class="rd-range" aria-hidden="true"><i style="left:${pos(row.p52)}"></i></span><span class="rd-ends"><span>low</span><span>high</span></span>`)}
-      </div></section></div>`;
+      </div><div class="more-wrap">${more("rd-risk", 10, 10, { phone: 6, label: "All figures (10)", less: "Fewer figures" })}</div></section></div>`;
+  $$(".rd-risk .stat", view).forEach((el, k) => {
+    const cut = capCls(k, 10, 6);
+    if (cut) el.classList.add(cut);
+    el.dataset.grp = "rd-risk";
+  });
   const volStat = $$(".rd-risk .stat", view)[1];
   if (row.volp != null) volStat.insertAdjacentHTML("beforeend", gauge(row.volp));
 
@@ -649,7 +667,7 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
     el.setAttribute("aria-label", `${name} relative line over ${s.words}: against the sector from 100 to ${fixed(end(vsSec), 1)}${vsMkt ? `, against the S&P 500 from 100 to ${fixed(end(vsMkt), 1)}` : ""}.`);
     $("#rd-linemeta", view).textContent = s.words;
     lineChart(el, {
-      dates: s.dates, height: 300, endLabels: true, yFormat: levels([...(vsSec || []), ...(vsMkt || [])]), bands: [{ y: 100 }], spans: s.span ? [s.span] : [],
+      dates: s.dates, fill: true, endLabels: true, yFormat: levels([...(vsSec || []), ...(vsMkt || [])]), bands: [{ y: 100 }], spans: s.span ? [s.span] : [],
       series: [
         { name: "against sector", values: vsSec, color: cssVar("--ink") },
         ...(vsMkt ? [{ name: "against S&amp;P 500", values: vsMkt, color: cssVar("--mute"), dash: "4 4", width: 1.5 }] : []),
@@ -680,7 +698,6 @@ async function stockView(view, idx, [ticker = "", hzArg], opts, prefix) {
 
   const redraw = () => { headline(); line(); five(); address(`${stockHref(t)}/${HZ[state.h]}`); };
   bindControl(view, "rd-hz", (k) => { state.h = +k; redraw(); });
-  bindInfo(view);
   redraw();
   focusHead(view, opts);
 }

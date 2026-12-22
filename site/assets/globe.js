@@ -48,7 +48,7 @@ const ARCS = LINKS.map(([a, b]) => arc(POS[a], POS[b]));
 export function startGlobe(canvas) {
   const ctx = canvas.getContext("2d");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let w = 0, h = 0, dpr = 1, cx = 0, cy = 0, R = 0, dim = 1, land = "#3a3f46", mute = "#8d939c", up = "#58d39b";
+  let w = 0, h = 0, dpr = 1, cx = 0, cy = 0, R = 0, dim = 1, land = "#444444", mute = "#a8a8a8", up = "#58d39b";
   let status = exchangeStatus(), lastT = 0;
   const tilt = 0.5, ct = Math.cos(tilt), st = Math.sin(tilt);
 
