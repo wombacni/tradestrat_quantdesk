@@ -1,7 +1,7 @@
 # Next-level research programme, December 2026: what is in this folder
 
-Thirteen ideas were tested on 22 December 2026 under rules fixed before the first run. None passed. This folder is
-the complete public record. Start with `PROTOCOL.md`; the short account is in `docs/research/HISTORY.md`, and every
+Thirteen ideas were tested on 22 December 2026 under rules fixed before the first run, and four follow-up tests
+the same day under the same rules. None passed. This folder is the public record. Start with `PROTOCOL.md`; the short account is in `docs/research/HISTORY.md`, and every
 result has an entry in `docs/research/KNOWLEDGE_BASE.md`.
 
 | Path | What it is |
@@ -31,6 +31,7 @@ rebuilt, and the repository is public. These references therefore point to files
 | `audit/AUDIT.md` | `audit.json`, `analysis.json`, `recompute_headlines.md`, `rederive_*.md`, `second_check.md` | The folder holds daily return paths (for example lag-1 reversal returns). The tables in `AUDIT.md` are complete without them |
 | `ideas/IDEAS.md` | `notes/`, `ideas.json` | Raw literature notes of the workers; the ranking and every rejection reason are in `IDEAS.md` |
 | `results/<id>/RESULT.md` | `result.json`, `dev.json`, `locked.json`, grids and daily paths | Statistics files over the size limit or with daily series; the figures are in each `RESULT.md` |
+| The four follow-up tests (`tech_momentum`, `risk_layer`, `trend_restart`, `pairs_vecm`) | `scripts/tech/`, `scripts/restart/`, `quantdesk/risk_layer.py`, `config/research/tech_momentum.yaml`, `risk_layer.yaml`, `trend_restart.yaml`; the pre-registration and `RESULT.md` of `pairs_vecm` | Each result file ends with: published are the summary and small result files; the code and all daily series stay in the local research store (branches `research/technical`, `research/restart`) |
 | Programme status | `PLAN.md`, `STATUS-*.md`, `TEAM_RULES.md` | Working files of the teams; the outcome is in `PROTOCOL.md`, the results and `docs/research/HISTORY.md` |
 
 Anyone with the local branch can read them there. A later decision to publish any of them needs the disclosure check

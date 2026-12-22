@@ -2,15 +2,27 @@
 
 _Last updated: 22 Dec 2026 (documentation audit: goal, architecture, data and roadmap brought up to date)_
 
-> **Direction, 22 Dec 2026.** After a review of all results the owner set the research direction: a two-part
-> book (a return-seeking part, where return from market exposure is acceptable if named as such, and a modest
-> uncorrelated part), technical and momentum work stays open, the method is unchanged, Bloomberg data later,
-> no live data. Three new research lines: small-cap quality, futures trend and carry, closed-end fund discounts.
+> **Goal and direction, 22 Dec 2026.** The goal of the desk is to find strategies that outperform the market and
+> to test them so that the result can be trusted. After a review of all results the owner set the direction: for
+> now a momentum strategy with high returns, where return from market exposure is acceptable if named as such,
+> with rules that limit drawdowns; a book that pairs it with a more balanced, uncorrelated mix as the second
+> part; technical and momentum work stays open; the method is unchanged; Bloomberg data later; faster strategies
+> on intraday data as a later option. Three research lines were started the same day (small-cap quality, futures
+> trend and carry, closed-end fund discounts).
 > The record is [research/department-review-2026-12/DECISION.md](research/department-review-2026-12/DECISION.md);
 > it takes precedence over the roadmap in section 5 where they differ. What is being worked on now is in
 > [WORKPLAN.md](WORKPLAN.md); how the direction developed is in [research/HISTORY.md](research/HISTORY.md).
 
 ## 1. Goal
+
+**Find trading strategies that beat the market, and test them thoroughly enough that a good result can be
+trusted.** Otherwise one could hold the market and do nothing. The careful method below is the means to that end.
+As of 22 Dec 2026 no strategy has passed the desk's own bar; the closest candidates and what each has and has not
+shown are in the README and in the decision record (sections 2 and 9).
+
+Because the current focus is a return-seeking momentum strategy, two things are always reported side by side and
+named: whether a strategy beat its index in return, which more market exposure can achieve, and whether it earned
+more than a blend of that index and T-bills at the same exposure, which is alpha.
 
 One repository, three parts:
 
@@ -18,9 +30,9 @@ One repository, three parts:
   risk appetite, leaders and laggards) and how unusual today's moves and volatility are relative to adaptive
   ranges. Details in [MARKET.md](MARKET.md) and [SECTOR_RADAR.md](SECTOR_RADAR.md).
 - **Strategies**: one place to create, test, judge and retire systematic strategies. Every tested idea keeps its
-  record, whether it worked or not; the index of all of them is
-  [research/KNOWLEDGE_BASE.md](research/KNOWLEDGE_BASE.md). As of 22 Dec 2026 no strategy has passed the desk's
-  own bar ([research/next-level/PROTOCOL.md](research/next-level/PROTOCOL.md), section 6).
+  record, whether it worked or not; the index of all of them, with what is still untried and unseen, is
+  [research/KNOWLEDGE_BASE.md](research/KNOWLEDGE_BASE.md). The bar a strategy has to pass is in
+  [research/next-level/PROTOCOL.md](research/next-level/PROTOCOL.md), section 6.
 - **Paper book**: six frozen research results run forward in an Alpaca paper account since 22 Dec 2026, to measure
   execution, not to prove an edge ([PAPER_WORKFLOW.md](PAPER_WORKFLOW.md)).
 
@@ -32,8 +44,9 @@ How the work is done:
 - the site is recomputed by scheduled jobs on free data and served as static files: no server, no database
 - every change (code, parameters, design) is a git commit and is visible on the dashboard
 
-Not goals: live trading with real money, strategies that depend on speed or an information advantage, paid data
-feeds for now (owner, 22 Dec 2026: no paid data in any form until the move to Bloomberg).
+Not goals for now: live trading with real money, strategies that depend on speed or an information advantage,
+paid data feeds (owner, 22 Dec 2026: no paid data in any form until the move to Bloomberg). Strategies that trade
+more often on 1-minute or 5-minute bars are a later option, not excluded.
 
 The first plan (13 Dec 2026) named three families, pairs trading, momentum and ETF against its constituent basket,
 on daily data only. Momentum and the ETF basket were replaced the same day by trend pullback and opening strategies;

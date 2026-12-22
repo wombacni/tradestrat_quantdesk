@@ -242,8 +242,8 @@ hyper-parameter setting counted as a trial. "Higher Sharpe in development" shows
 | 5. Portfolio-level optimisation | Mean-variance, risk parity, hierarchical weights across strategies | Medium to high: weights fitted in sample concentrate on whatever looked best. Needs parts with an edge | Weights from a rule fixed in advance (already in the protocol, section 6); equal weight by family as baseline; the chosen book checked once on a period not used for choosing | `portfolio_multi`: 97% of the weight in pairs. Team D's 32 books: rank correlation of 0.13 between periods, the chosen book 1.64 then 0.49 (`x_rebuilt_books`). `audit_combinations`: no mix demonstrably better than SPY, the core book or its best part |
 | 6. Alternative data | Text and filings, flows, options-implied measures, order-book data | Highest: short histories, many candidate features, and the vendor's own selection. Costs money, which the owner has ruled out for now | Point-in-time stamps for every value; the history must pass the power line before any fit; each dataset counted as a family of trials; the price-only rule as baseline | None tested. Considered and rejected: filing-text changes and 13F copying (`idea_w4_11`, faded after 2015), free options-implied signals (`idea_w2_15`, the strong results used private data), short interest (`idea_w4_09`, five years of free data), ETF flows (`idea_w2_13`, no free data) |
 
-How to read it for the momentum focus: rung 1 is where the open, approved-in-principle work sits (a drawdown rule
-on the momentum book, a book with stated exposure). Rungs 2 and 3 on single stocks wait for a panel that includes
+How to read it for the momentum focus: rung 1 is where the proposed next work sits (a drawdown rule on the
+momentum book, a book with stated exposure). Rungs 2 and 3 on single stocks wait for a panel that includes
 dead companies, because without it a model learns the survivors. Rung 4 needs the most care for the fewest
 observations. None of this says that complexity cannot find an edge; it says what a result would have to look like
 before the desk believes it.

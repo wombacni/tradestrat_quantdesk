@@ -13,6 +13,8 @@ The full record is `docs/research/department-review-2026-12/DECISION.md`. In sho
   the 15:40 index reversal as the best single rule (mostly market exposure, alpha unproven); the core book as
   equity exposure with smaller drawdowns; Nasdaq-100 momentum as a return-seeking, high-beta book without proven
   skill beyond QQQ plus the momentum factor.
+- **Goal (restated by the owner, `DECISION.md` section 9):** strategies that outperform the market; for now a
+  momentum strategy with high returns, market exposure accepted and named, with rules that limit drawdowns.
 - **Direction:** a two-part book, return-seeking plus uncorrelated. Momentum and technical rules stay open.
   New lines: small-cap quality, futures trend and carry, closed-end fund discounts.
 - **Explored and not continued:** option selling, the VIX roll, carry through funds, overnight holding and
