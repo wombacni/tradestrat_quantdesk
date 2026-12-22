@@ -1,0 +1,653 @@
+[
+ {
+  "label": "SPY overnight return, gross",
+  "value": 9.969,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "SPY intraday return, gross",
+  "value": 5.417,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "SPY overnight only, net Sharpe",
+  "value": -0.056,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, 2.0 bp a side"
+ },
+ {
+  "label": "SPY overnight only, Sharpe at 0.5 bp a side",
+  "value": 0.628,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, optimistic cost"
+ },
+ {
+  "label": "SPY buy and hold Sharpe",
+  "value": 0.883,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "SPY overnight break-even cost",
+  "value": 1.876,
+  "unit": "bp a side",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "QQQ overnight return, gross",
+  "value": 14.218,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "QQQ intraday return, gross",
+  "value": 6.647,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "QQQ overnight only, net Sharpe",
+  "value": 0.299,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, 2.0 bp a side"
+ },
+ {
+  "label": "QQQ overnight only, Sharpe at 0.5 bp a side",
+  "value": 0.922,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, optimistic cost"
+ },
+ {
+  "label": "QQQ buy and hold Sharpe",
+  "value": 1.045,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "QQQ overnight break-even cost",
+  "value": 2.719,
+  "unit": "bp a side",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "IWM overnight return, gross",
+  "value": 14.566,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "IWM intraday return, gross",
+  "value": -0.253,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "IWM overnight only, net Sharpe",
+  "value": 0.302,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, 2.0 bp a side"
+ },
+ {
+  "label": "IWM overnight only, Sharpe at 0.5 bp a side",
+  "value": 0.876,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, optimistic cost"
+ },
+ {
+  "label": "IWM buy and hold Sharpe",
+  "value": 0.632,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "IWM overnight break-even cost",
+  "value": 2.788,
+  "unit": "bp a side",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "DIA overnight return, gross",
+  "value": 10.044,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "DIA intraday return, gross",
+  "value": 3.969,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "DIA overnight only, net Sharpe",
+  "value": -0.05,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, 2.0 bp a side"
+ },
+ {
+  "label": "DIA overnight only, Sharpe at 0.5 bp a side",
+  "value": 0.634,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, optimistic cost"
+ },
+ {
+  "label": "DIA buy and hold Sharpe",
+  "value": 0.804,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "DIA overnight break-even cost",
+  "value": 1.891,
+  "unit": "bp a side",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "TLT overnight return, gross",
+  "value": 2.496,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "TLT intraday return, gross",
+  "value": 5.35,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "TLT overnight only, net Sharpe",
+  "value": -0.81,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, 2.0 bp a side"
+ },
+ {
+  "label": "TLT overnight only, Sharpe at 0.5 bp a side",
+  "value": -0.054,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, optimistic cost"
+ },
+ {
+  "label": "TLT buy and hold Sharpe",
+  "value": 0.506,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "TLT overnight break-even cost",
+  "value": 0.394,
+  "unit": "bp a side",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "GLD overnight return, gross",
+  "value": 5.674,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "GLD intraday return, gross",
+  "value": -0.591,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "GLD overnight only, net Sharpe",
+  "value": -0.429,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, 2.0 bp a side"
+ },
+ {
+  "label": "GLD overnight only, Sharpe at 0.5 bp a side",
+  "value": 0.231,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, optimistic cost"
+ },
+ {
+  "label": "GLD buy and hold Sharpe",
+  "value": 0.293,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "GLD overnight break-even cost",
+  "value": 1.024,
+  "unit": "bp a side",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "EFA overnight return, gross",
+  "value": 0.091,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "EFA intraday return, gross",
+  "value": 7.574,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "EFA overnight only, net Sharpe",
+  "value": -1.693,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, 5.0 bp a side"
+ },
+ {
+  "label": "EFA overnight only, Sharpe at 0.5 bp a side",
+  "value": -0.194,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, optimistic cost"
+ },
+ {
+  "label": "EFA buy and hold Sharpe",
+  "value": 0.381,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "EFA overnight break-even cost",
+  "value": -0.084,
+  "unit": "bp a side",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "EEM overnight return, gross",
+  "value": 5.283,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "EEM intraday return, gross",
+  "value": 0.433,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "EEM overnight only, net Sharpe",
+  "value": -1.186,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, 5.0 bp a side"
+ },
+ {
+  "label": "EEM overnight only, Sharpe at 0.5 bp a side",
+  "value": 0.131,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, optimistic cost"
+ },
+ {
+  "label": "EEM buy and hold Sharpe",
+  "value": 0.241,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "EEM overnight break-even cost",
+  "value": 0.947,
+  "unit": "bp a side",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "_iGDAXI overnight return, gross",
+  "value": 11.844,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "_iGDAXI intraday return, gross",
+  "value": -1.741,
+  "unit": "% a year",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "_iGDAXI overnight only, net Sharpe",
+  "value": 0.425,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, 1.25 bp a side"
+ },
+ {
+  "label": "_iGDAXI overnight only, Sharpe at 0.5 bp a side",
+  "value": 0.743,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory, optimistic cost"
+ },
+ {
+  "label": "_iGDAXI buy and hold Sharpe",
+  "value": 0.48,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "_iGDAXI overnight break-even cost",
+  "value": 2.249,
+  "unit": "bp a side",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, exploratory"
+ },
+ {
+  "label": "IBS<0.2 next-session overnight leg, same_close 4 ETF, 2000-2009",
+  "value": 9.421,
+  "unit": "bp",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": "t 3.38, 905 days; other days 0.5 bp; gross"
+ },
+ {
+  "label": "IBS<0.2 next-session intraday leg, same_close 4 ETF, 2000-2009",
+  "value": 7.851,
+  "unit": "bp",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": "t 1.45, 905 days; other days -6.3 bp; gross"
+ },
+ {
+  "label": "IBS<0.2 next-session overnight leg, same_close 4 ETF, 2010-2021",
+  "value": 7.146,
+  "unit": "bp",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": "t 2.49, 881 days; other days 3.8 bp; gross"
+ },
+ {
+  "label": "IBS<0.2 next-session intraday leg, same_close 4 ETF, 2010-2021",
+  "value": 5.628,
+  "unit": "bp",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": "t 1.68, 881 days; other days 0.0 bp; gross"
+ },
+ {
+  "label": "IBS<0.2 next-session overnight leg, lag1 4 ETF, 2000-2009",
+  "value": 5.368,
+  "unit": "bp",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": "t 1.78, 904 days; other days 0.2 bp; gross"
+ },
+ {
+  "label": "IBS<0.2 next-session intraday leg, lag1 4 ETF, 2000-2009",
+  "value": 0.927,
+  "unit": "bp",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": "t 0.18, 904 days; other days -3.1 bp; gross"
+ },
+ {
+  "label": "IBS<0.2 next-session overnight leg, lag1 4 ETF, 2010-2021",
+  "value": 6.381,
+  "unit": "bp",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": "t 2.15, 881 days; other days 5.0 bp; gross"
+ },
+ {
+  "label": "IBS<0.2 next-session intraday leg, lag1 4 ETF, 2010-2021",
+  "value": 6.829,
+  "unit": "bp",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": "t 2.14, 881 days; other days 0.2 bp; gross"
+ },
+ {
+  "label": "IBS<0.2 next-session overnight leg, same_close SPY+QQQ, 2016-2021",
+  "value": 6.133,
+  "unit": "bp",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": "t 1.41, 300 days; other days 3.6 bp; gross"
+ },
+ {
+  "label": "IBS<0.2 next-session intraday leg, same_close SPY+QQQ, 2016-2021",
+  "value": 8.019,
+  "unit": "bp",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": "t 1.38, 300 days; other days 0.6 bp; gross"
+ },
+ {
+  "label": "IBS<0.2 next-session overnight leg, 15:49 SPY+QQQ, 2016-2021",
+  "value": 1.174,
+  "unit": "bp",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": "t 0.23, 257 days; other days 4.8 bp; gross"
+ },
+ {
+  "label": "IBS<0.2 next-session intraday leg, 15:49 SPY+QQQ, 2016-2021",
+  "value": 13.208,
+  "unit": "bp",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": "t 2.33, 257 days; other days -0.1 bp; gross"
+ },
+ {
+  "label": "Last half hour, SPY, r1_from_prev_close, gross",
+  "value": -0.629,
+  "unit": "bp a trade",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "t -0.70, n 1486, from 2016-01-05 to 2021"
+ },
+ {
+  "label": "Last half hour, SPY, r1_from_prev_close, net Sharpe",
+  "value": -1.212,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2.5 bp round trip (DAX CFD), 2 bp (SPY, QQQ)"
+ },
+ {
+  "label": "Last half hour, SPY, rest_of_day, gross",
+  "value": 1.041,
+  "unit": "bp a trade",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "t 1.17, n 1486, from 2016-01-05 to 2021"
+ },
+ {
+  "label": "Last half hour, SPY, rest_of_day, net Sharpe",
+  "value": -0.443,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2.5 bp round trip (DAX CFD), 2 bp (SPY, QQQ)"
+ },
+ {
+  "label": "Last half hour, QQQ, r1_from_prev_close, gross",
+  "value": 0.651,
+  "unit": "bp a trade",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "t 0.60, n 1486, from 2016-01-05 to 2021"
+ },
+ {
+  "label": "Last half hour, QQQ, r1_from_prev_close, net Sharpe",
+  "value": -0.557,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2.5 bp round trip (DAX CFD), 2 bp (SPY, QQQ)"
+ },
+ {
+  "label": "Last half hour, QQQ, rest_of_day, gross",
+  "value": 1.682,
+  "unit": "bp a trade",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "t 1.63, n 1486, from 2016-01-05 to 2021"
+ },
+ {
+  "label": "Last half hour, QQQ, rest_of_day, net Sharpe",
+  "value": -0.131,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2.5 bp round trip (DAX CFD), 2 bp (SPY, QQQ)"
+ },
+ {
+  "label": "Last half hour, _iGDAXI, r1_from_prev_close, gross",
+  "value": 1.195,
+  "unit": "bp a trade",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "t 2.29, n 2070, from 2013-10-02 to 2021"
+ },
+ {
+  "label": "Last half hour, _iGDAXI, r1_from_prev_close, net Sharpe",
+  "value": -0.875,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2.5 bp round trip (DAX CFD), 2 bp (SPY, QQQ)"
+ },
+ {
+  "label": "Last half hour, _iGDAXI, rest_of_day, gross",
+  "value": 2.625,
+  "unit": "bp a trade",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "t 4.83, n 2070, from 2013-10-02 to 2021"
+ },
+ {
+  "label": "Last half hour, _iGDAXI, rest_of_day, net Sharpe",
+  "value": 0.084,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2.5 bp round trip (DAX CFD), 2 bp (SPY, QQQ)"
+ },
+ {
+  "label": "DAX last half hour, fill 17:01, net Sharpe at 1.5 points",
+  "value": 0.829,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": "post hoc follow-up; 95% bootstrap [0.10, 1.55]; futures cost assumption from docs/STRATEGIES.md"
+ },
+ {
+  "label": "same, excluding 2020",
+  "value": 0.512,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": ""
+ },
+ {
+  "label": "same, at 3 points (CFD)",
+  "value": -0.066,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": ""
+ },
+ {
+  "label": "same, break-even",
+  "value": 2.646,
+  "unit": "points round trip",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": ""
+ },
+ {
+  "label": "SPY turn_of_month_-1_+3",
+  "value": 7.993,
+  "unit": "bp a day",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021; other days 5.5 bp; t of difference 0.54; n 576; net Sharpe 0.47"
+ },
+ {
+  "label": "SPY fomc_day",
+  "value": 15.928,
+  "unit": "bp a day",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021; other days 5.6 bp; t of difference 0.96; n 95; net Sharpe 0.32"
+ },
+ {
+  "label": "SPY fomc_presser_day",
+  "value": 31.136,
+  "unit": "bp a day",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021; other days 5.5 bp; t of difference 1.97; n 55; net Sharpe 0.58"
+ },
+ {
+  "label": "SPY cpi_day",
+  "value": -1.817,
+  "unit": "bp a day",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021; other days 6.3 bp; t of difference -0.99; n 142; net Sharpe -0.21"
+ },
+ {
+  "label": "SPY jobs_day",
+  "value": 11.986,
+  "unit": "bp a day",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021; other days 5.6 bp; t of difference 0.72; n 140; net Sharpe 0.27"
+ },
+ {
+  "label": "SPY opex_week",
+  "value": 3.138,
+  "unit": "bp a day",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021; other days 6.8 bp; t of difference -0.86; n 708; net Sharpe 0.18"
+ },
+ {
+  "label": "SPY night before FOMC day",
+  "value": 12.409,
+  "unit": "bp",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, t 2.27, n 95, net Sharpe 0.44"
+ },
+ {
+  "label": "QQQ night before FOMC day",
+  "value": 20.813,
+  "unit": "bp",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": "2010-2021, t 3.06, n 95, net Sharpe 0.69"
+ },
+ {
+  "label": "Tests in the main run",
+  "value": 265.0,
+  "unit": "count",
+  "source": "computed:<teams>/F_sessions/sessions.py",
+  "note": ""
+ },
+ {
+  "label": "Follow-up looks after seeing results",
+  "value": 30.0,
+  "unit": "count",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": ""
+ },
+ {
+  "label": "Tradable tests with a net return significant after Benjamini-Hochberg (10%, one-sided)",
+  "value": 0.0,
+  "unit": "count",
+  "source": "computed:<teams>/F_sessions/followup.py",
+  "note": "of 231"
+ }
+]

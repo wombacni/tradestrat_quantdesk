@@ -1,0 +1,275 @@
+[
+ {
+  "label": "Project age at review",
+  "value": 10,
+  "unit": "calendar days (13 to 22 Dec 2026)",
+  "source": "computed:<teams>/H_redteam/effort_audit.py",
+  "note": "first commit 2026-12-13; git log"
+ },
+ {
+  "label": "Non-merge commits since 1 Dec, all branches",
+  "value": 350,
+  "unit": "commits",
+  "source": "computed:<teams>/H_redteam/effort_audit.py",
+  "note": "two squash commits on main dropped to avoid double counting"
+ },
+ {
+  "label": "Commits on 22 Dec 2026 alone",
+  "value": 230,
+  "unit": "commits",
+  "source": "computed:<teams>/H_redteam/effort_audit.py",
+  "note": "git log --all, by author date; 77 on 21 Dec, 36 on 13 Dec"
+ },
+ {
+  "label": "Effort share: infrastructure, data layer, dashboard",
+  "value": 27.4,
+  "unit": "% of commits (all branches)",
+  "source": "computed:<teams>/H_redteam/effort_audit.py",
+  "note": "main only: 52% of commits, 20% of hand-written lines"
+ },
+ {
+  "label": "Effort share: research method and corrections",
+  "value": 14.0,
+  "unit": "% of commits (all branches)",
+  "source": "computed:<teams>/H_redteam/effort_audit.py",
+  "note": "main only: 4% of commits, 32% of hand-written lines"
+ },
+ {
+  "label": "Effort share: testing ideas",
+  "value": 48.9,
+  "unit": "% of commits (all branches)",
+  "source": "computed:<teams>/H_redteam/effort_audit.py",
+  "note": "84 of these 171 commits are process steps (freeze, ruling, review, re-implementation) by subject keyword"
+ },
+ {
+  "label": "Effort share: paper trading",
+  "value": 2.9,
+  "unit": "% of commits (all branches)",
+  "source": "computed:<teams>/H_redteam/effort_audit.py",
+  "note": "main only: 9% of commits, 3% of lines"
+ },
+ {
+  "label": "Effort share: generated data commits",
+  "value": 6.9,
+  "unit": "% of commits (all branches)",
+  "source": "computed:<teams>/H_redteam/effort_audit.py",
+  "note": "scheduled CI output"
+ },
+ {
+  "label": "Largest correction: meanrev_etf_fresh",
+  "value": -0.73,
+  "unit": "Sharpe change (0.73 to 0.00)",
+  "source": "record:docs/research/next-level/corrections.md",
+  "note": "cause: filled at the close that gave the signal"
+ },
+ {
+  "label": "2nd largest correction: pairs_distance",
+  "value": -0.71,
+  "unit": "Sharpe change (-0.18 to -0.89)",
+  "source": "record:docs/research/next-level/corrections.md",
+  "note": "same-close fill; liquidity filter saw later dividends; cost and cash fixes"
+ },
+ {
+  "label": "3rd largest correction: meanrev_etf_book",
+  "value": -0.61,
+  "unit": "Sharpe change (0.59 to -0.02)",
+  "source": "record:docs/research/next-level/corrections.md",
+  "note": "same-close fill"
+ },
+ {
+  "label": "4th largest correction: qm_parabolic_short",
+  "value": -0.5,
+  "unit": "Sharpe change (0.44 to -0.06)",
+  "source": "record:docs/research/next-level/corrections.md",
+  "note": "same-close fill; liquidity filter look-ahead"
+ },
+ {
+  "label": "5th largest correction: meanrev_index_etf",
+  "value": -0.48,
+  "unit": "Sharpe change (0.78 to 0.30)",
+  "source": "record:docs/research/next-level/corrections.md",
+  "note": "same-close fill"
+ },
+ {
+  "label": "Records whose headline moved by 0.2 or more",
+  "value": 8,
+  "unit": "of 30 strategies",
+  "source": "computed:<teams>/H_redteam/analysis.py",
+  "note": "20 went down, 7 up; median absolute move 0.085"
+ },
+ {
+  "label": "Tier A pass rate of a true Sharpe 0.3 strategy, 15 years",
+  "value": 2.1,
+  "unit": "%",
+  "source": "record:docs/research/next-level/bench/VALIDATION.md",
+  "note": "project's own calibration, ideal conditions"
+ },
+ {
+  "label": "Tier A pass rate of a true Sharpe 0.5 strategy, 15 years",
+  "value": 16.0,
+  "unit": "%",
+  "source": "record:docs/research/next-level/bench/VALIDATION.md",
+  "note": "0.8 needs: 58.8%"
+ },
+ {
+  "label": "Tier A rate of a no-edge strategy",
+  "value": 0.0,
+  "unit": "% (0 of 9,030; upper 95% bound 0.04%)",
+  "source": "record:docs/research/next-level/bench/VALIDATION.md",
+  "note": "market exposure only: 0.13%"
+ },
+ {
+  "label": "Expected Tier A passes among the 12 ranked ideas, if their own priors were true",
+  "value": 0.51,
+  "unit": "passes (upper bound)",
+  "source": "computed:<teams>/H_redteam/analysis.py",
+  "note": "P(zero passes) 59% at 15 years of data, 74% at 10 years; priors from ideas/IDEAS.md, power from bench/VALIDATION.md"
+ },
+ {
+  "label": "Highest prior net Sharpe of any shortlisted idea",
+  "value": 0.5,
+  "unit": "Sharpe",
+  "source": "record:docs/research/next-level/ideas/IDEAS.md",
+  "note": "'No idea here has a prior Sharpe above 0.5 net'"
+ },
+ {
+  "label": "Smallest Sharpe detectable with 80% power, 15 years, grid average",
+  "value": 0.66,
+  "unit": "Sharpe",
+  "source": "record:docs/research/next-level/bench/VALIDATION.md",
+  "note": "walk-forward 0.81"
+ },
+ {
+  "label": "Independent bets in the six paper books",
+  "value": 2,
+  "unit": "bets (1.6 in stress months)",
+  "source": "record:docs/research/next-level/audit/AUDIT.md",
+  "note": "eigenvalue count of the correlation matrix"
+ },
+ {
+  "label": "Index members without prices, 2005-2021",
+  "value": 25,
+  "unit": "%",
+  "source": "record:docs/research/live-candidates-review.md",
+  "note": "4% in 2022+; estimated bias 1 to 4 points a year"
+ },
+ {
+  "label": "Trial register rows, December programme",
+  "value": 1464,
+  "unit": "rows",
+  "source": "computed:<teams>/H_redteam/analysis.py",
+  "note": "784 robustness, 255 locked, 241 replication, 182 dev; 38 locked-read log rows"
+ },
+ {
+  "label": "Protocol amendments and clarification rulings",
+  "value": 34,
+  "unit": "11 amendments + 23 rulings",
+  "source": "computed:<teams>/H_redteam/analysis.py",
+  "note": "PROTOCOL.md A1-A11, prereg/CLARIFICATIONS.md C1-C23, all within about 11 hours"
+ },
+ {
+  "label": "Code per tested idea (tests + blind re-implementation)",
+  "value": 3163,
+  "unit": "lines of Python, mean of 13",
+  "source": "computed:<teams>/H_redteam/analysis.py",
+  "note": "2,586 + 577; shared bench 14,177 lines"
+ },
+ {
+  "label": "Wall-clock of the 13-idea programme",
+  "value": 10.8,
+  "unit": "hours (00:18 to 11:05, 22 Dec)",
+  "source": "computed:<teams>/H_redteam/effort_audit.py",
+  "note": "first and last commit of branch research/next-level; agent compute cost not recorded anywhere, could not be checked"
+ },
+ {
+  "label": "Ideas whose locked period was not blind",
+  "value": 6,
+  "unit": "of 13",
+  "source": "record:docs/research/next-level/ideas/IDEAS.md",
+  "note": "tsy_eom, stockbond_flow, xa_trend, crypto_trend, mom_div, eq_composite"
+ },
+ {
+  "label": "Candidates passing Benjamini-Hochberg at 10% on the development p-value",
+  "value": 7,
+  "unit": "of 13",
+  "source": "record:docs/research/next-level/results/programme_bh.json",
+  "note": "all seven hold other premia (bonds, gold, crypto, muni funds, trend); none is timing skill"
+ },
+ {
+  "label": "multi_premium excess Sharpe: development / locked / futures 1985-2006",
+  "value": "1.09 / 0.78 / 0.83",
+  "unit": "Sharpe",
+  "source": "record:docs/research/next-level/results/multi_premium/RESULT.md",
+  "note": "60/40: 0.98 / 0.64 / 0.64; difference not significant"
+ },
+ {
+  "label": "Probability of at least one Tier A in 6 months: option A",
+  "value": 10,
+  "unit": "%",
+  "source": "judgement: Team H (scenario arithmetic in analysis.py: 6.5% / 13% / 41%)",
+  "note": "not a measurement"
+ },
+ {
+  "label": "Probability of at least one Tier A in 6 months: option B",
+  "value": 20,
+  "unit": "%",
+  "source": "judgement: Team H",
+  "note": "not a measurement"
+ },
+ {
+  "label": "Probability of at least one Tier A in 6 months: option C",
+  "value": 5,
+  "unit": "%",
+  "source": "judgement: Team H",
+  "note": "75% that a pre-registered allocator runs within its implementation bar"
+ },
+ {
+  "label": "Probability of at least one Tier A in 6 months: option D (recommended)",
+  "value": 15,
+  "unit": "%",
+  "source": "judgement: Team H",
+  "note": "plus the allocator as in C"
+ },
+ {
+  "label": "Posterior that the price-only daily US large-cap/ETF space holds a rule with true net Sharpe of 0.8 or more",
+  "value": 4,
+  "unit": "% (range 2 to 8)",
+  "source": "judgement: Team H from literature base rates and project records",
+  "note": "that is the level the protocol needs to pass more often than not"
+ },
+ {
+  "label": "Posterior that the space holds some real net edge of Sharpe 0.2 to 0.5",
+  "value": 55,
+  "unit": "% (range 40 to 70)",
+  "source": "judgement: Team H",
+  "note": "such an edge passes Tier A in 2 to 16% of cases"
+ },
+ {
+  "label": "Published anomaly returns after publication",
+  "value": -58,
+  "unit": "% (26% lower out of sample)",
+  "source": "web: McLean & Pontiff 2016, Journal of Finance (via CFA Institute digest)",
+  "note": "97 predictors"
+ },
+ {
+  "label": "Average anomaly net of costs and data mining",
+  "value": 4,
+  "unit": "bp a month",
+  "source": "web: Chen & Velikov 2023, JFQA (search summary of abstract)",
+  "note": "strongest about 10 bp"
+ },
+ {
+  "label": "Anomalies failing |t| 1.96 with microcaps controlled",
+  "value": 65,
+  "unit": "% of 452 (82% at t 2.78)",
+  "source": "web: Hou, Xue & Zhang 2020, RFS (abstract)",
+  "note": "96% of trading-friction signals fail"
+ },
+ {
+  "label": "Bank systematic strategies: backtest vs live median Sharpe",
+  "value": "1.20 vs 0.31",
+  "unit": "Sharpe (73% haircut)",
+  "source": "web: Suhonen, Lennkh & Perez 2017, JPM (via Alpha Architect summary); also quoted in docs/research/next-level/ideas/IDEAS.md",
+  "note": "215 strategies"
+ }
+]

@@ -31,6 +31,8 @@ include = ["quantdesk*"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# exploratory scripts kept as a record of the Dec 2026 review; they ran outside the repo
+extend-exclude = ["docs/research/department-review-2026-12"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

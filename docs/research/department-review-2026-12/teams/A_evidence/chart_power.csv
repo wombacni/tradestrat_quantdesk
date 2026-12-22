@@ -1,0 +1,9 @@
+id,years_at_point,years_at_half,years_alpha_at_point,years_alpha_at_half
+portfolio_core,8.3,33.1,36.1,144.5
+meanrev_etf_opt_1540,10.1,40.5,27.2,109.0
+meanrev_etf_opt,14.5,57.9,72.6,290.2
+mom_rot_ndx100,9.1,36.5,70.8,283.4
+mom_rot_sp500,20.1,80.5,76.5,306.0
+vix_term_regime,15.8,63.1,198.7,794.9
+portfolio_multi,6.8,27.2,17.9,71.6
+orb_dax_futures,19.1,76.5,16.3,65.3

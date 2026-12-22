@@ -4,6 +4,20 @@ All strategies share one contract: given prices up to the close of day *t*, retu
 (fractions of capital, negative = short). The backtester holds those weights over day *t+1* and
 charges `cost_bps` on every unit of turnover. Parameters live in `config/strategies.yaml`.
 
+## Verdicts and direction, 22 Dec 2026
+
+A review of all results on 22 Dec 2026 ranked the strategies and the owner set the direction that follows from it.
+The full record is `docs/research/department-review-2026-12/DECISION.md`. In short:
+
+- **Most promising:** the diversified premia book (`multi_premium`, `rb_core`) as the modest, uncorrelated part;
+  the 15:40 index reversal as the best single rule (mostly market exposure, alpha unproven); the core book as
+  equity exposure with smaller drawdowns; Nasdaq-100 momentum as a return-seeking, high-beta book without proven
+  skill beyond QQQ plus the momentum factor.
+- **Direction:** a two-part book, return-seeking plus uncorrelated. Momentum and technical rules stay open.
+  New lines: small-cap quality, futures trend and carry, closed-end fund discounts.
+- **Explored and not continued:** option selling, the VIX roll, carry through funds, overnight holding and
+  calendar effects.
+
 ## Corrected results, 22 Dec 2026
 
 **These figures replace every result quoted further down.** The sections below describe the rules and keep the first results as history: many of
@@ -1524,6 +1538,10 @@ Avellaneda-Stoikov model (inventory-skewed quotes), shown as an educational page
 would use recorded crypto order books (free from exchanges' public websockets, but you need an
 always-on recorder, which GitHub Actions is not). I'd keep it out of the core dashboard and add it,
 if at all, as a clearly labelled simulation in Phase 3 or later.
+
+_Superseded on 22 Dec 2026: see "Verdicts and direction" at the top of this file. Since this table was written,
+statistical arbitrage, short-term reversal, risk parity and the VIX strategies were tested (none passed), and a
+scan of 17 further areas is in `docs/research/department-review-2026-12/teams/G_scan`._
 
 **Recommendation:** next additions in this order: (1) PCA stat-arb on a sector universe,
 (2) short-term reversal, (3) risk-parity benchmark plus a portfolio layer, (4) ETF NAV

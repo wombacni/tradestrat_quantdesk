@@ -1,55 +1,51 @@
-# Work plan: 21 Dec 2026 (owner away; work runs autonomously)
+# Work plan: from 22 Dec 2026 (new research lines after the department review)
 
-last_update: 2026-12-21T23:35+01:00 by main session (all tasks merged and checked live)
-status: complete
+last_update: 2026-12-22 by the review session
+status: in progress
 
-The owner asked, on 21 Dec 2026 at 18:13 CET, for the following, to be pushed and merged without asking:
-1. Run the sector-relative and VIX research plans (`docs/research/sector-relative-plan.md`, `docs/research/vix-plan.md`).
-2. Remove timing advantages that cannot be traded in real life (the realism rule below) from tests.
-3. Make the changes live: PR #12 merged at 18:30 CET, Pages deploy started.
-4. Overhaul the data layer: multi-source aggregation (Twelve Data, Yahoo, optional Finnhub), cross-checks, deviation tracking, API-limit budgeting, hourly market refresh. The Twelve Data key goes into the GitHub secret `TWELVEDATA_API_KEY`, which the OWNER sets: never write a key into the repo, a file, a log or a URL.
-5. Work in parallel on cheaper models (Sonnet/Haiku), with Opus for design and review. Merge after review and green CI.
+The plan of 21 Dec 2026 (realism rule, sector and VIX research, data layer, paper generation 2) is complete; it is
+in the git history of this file. Its realism rule is now in `CLAUDE.md` and `docs/RESULTS.md`.
 
-## Data layer decisions (owner, 21 Dec 18:50)
-- Twelve Data is primary wherever it is at least as good; Yahoo only fills coverage gaps or cross-checks.
-- The browser never calls a data API. Scheduled Actions runs fetch server-side into static JSON, so page views cost no credits.
-- A small quote/history cache is committed to the repo (allowed by the owner) with per-asset-class TTLs. Runs refetch only stale items of open markets, within the credit budget with 20% headroom. Every value carries an "as of".
-- The key is NOT stored in the repo (it would be public; the owner was told). It lives only in the GitHub secret `TWELVEDATA_API_KEY`, which the owner CREATED on 21 Dec at 18:26 CET (confirmed by name). The build degrades without it, and the footer says which source is live. A workflow_dispatch smoke test confirms real free-plan coverage before the schedule relies on it.
+Direction and reasons: `docs/research/department-review-2026-12/DECISION.md`. Protocol:
+`docs/research/next-level/PROTOCOL.md`. Owner preferences: pre-register first and wait for the owner's approval
+before any backtest of a new idea; delegate execution to cheaper models, review with the strongest; the owner
+approves merges.
 
-Owner decision (21 Dec 2026): Twelve Data values stay visible on the public site (`display: true`), knowing that the Basic plan is licensed for internal, non-display use.
+## Research lines
 
-## Realism rule (applies to every new or rerun test)
-An order for the close of day t must be submitted by 15:50 ET (Alpaca market-on-close cutoff), so a decision can
-only use information available by about 15:40 ET on day t. In daily-bar tests that means: **signals use data
-through the close of t-1; the position is entered at the close of t and earns from t+1** (one more day than the
-engine contract in CLAUDE.md, "lag 1"). The VIX closes at 16:15 ET, so VIX(t-1) is the latest usable value.
-Report lag 1 as the headline and the same-close version (lag 0) only as a labelled, non-implementable upper bound.
-Exception: rules that use an intraday price observed before 15:40 (1-minute bars) may use it, stated explicitly.
+Each line goes through the same stages. A stage is done only when its file exists in the repo.
 
-## Tasks
-| # | Task | Model | Branch / location | Status |
-|---|---|---|---|---|
-| T1 | Realism: lag option in the engine and research scripts, RESULTS.md protocol, lag-1 rerun of the paper-book records, report | Sonnet | PR #13 | DONE, merged 19:25 |
-| T2 | Sector-relative research per plan, lag-1 headline | Sonnet | PR #14 | DONE, merged: null result, all 5 fail |
-| T3 | VIX research per plan, lag-1 headline | Sonnet | PR #15 | DONE, merged: no overlay passes; S1 research-only |
-| T4a | Data layer design + API-limit research -> `docs/DATA_LAYER.md` | Opus | main | DONE 19:40 |
-| T4b | Data layer build per T4a (WP0 smoke test first; 30-min cadence; cache on branch market-cache) | Sonnet | PR #16 | DONE, merged 22:33; fixes from the first live run in PR #19 |
-| T6 | Paper model book: replay the ETF reversal from the 15:38 inputs (or label it a lag-0 upper bound); compare the IEX and SIP high/low (see docs/research/realism-lag1.md) | Sonnet | PR #18 | DONE, merged 22:41 (the IEX and official IBS are logged daily in `ibs_check.csv` from 4 Jan) |
-| T7 | Strategies page: overlay tests listed apart, method notes for the sector strategies | main session | PR #17 | DONE, merged 22:36 |
-| T8 | Market clock: timed runs start on time; close run 45 minutes after the NYSE close; chat consent replaces the GitHub approval | main session | PR #20, #21 and the one after | DONE |
-| T5 | Opus review of each, feedback, merge PRs after green CI, update this file | main session | | DONE |
+| Stage | Output | Who decides |
+|---|---|---|
+| 1. Evidence | `docs/research/lines/<line>/EVIDENCE.md`: literature, practitioner experience, data and market access, with sources and what was only read as an abstract | main session reviews |
+| 2. Data | Free data in `data/store/ext/<name>/` with a data sheet and the section 7 checks; row in `docs/research/next-level/data/INDEX.md` | main session reviews |
+| 3. Proposal | `docs/research/lines/<line>/PROPOSAL.md`: draft pre-registration with a power line (smallest Sharpe the sample can detect) | **owner approves** |
+| 4. Pre-registration, development, locked read, re-implementation | as in the protocol | protocol |
 
-## Open after this batch
-Owner decisions and setup:
-- Paper book: the Alpaca paper account must be flat at the start; the owner moved the start up to 22 Dec 2026. All six books were approved by the owner in chat on 21 Dec 2026.
-- Optional free keys `FINNHUB_API_KEY` and `FRED_API_KEY` add a third quote source and a yield check.
-- If a held reversal ETF has no 15:38 snapshot value, the live book sells it while the model book holds it. Holding in both would be more consistent; it changes trading behaviour, so it waits for the owner.
+| Line | Role | Stage on 22 Dec 2026 |
+|---|---|---|
+| `smallcap_quality` | return-seeking, long-only | 1 started |
+| `futures_trend_carry` | uncorrelated, modest | 1 started |
+| `cef_discounts` | uncorrelated niche | 1 started (data probe with a stop rule) |
 
-Small follow-ups: rerun the VIX overlays on the lag-1 base records; complete `frozen_params` in the research records.
+Not part of these lines and running elsewhere: `tech_momentum`, `risk_layer`, `restart`, pairs (branches
+`research/technical`, `research/restart`). They continue; the owner keeps momentum and technical work open.
+
+## Follow-ups from the review that need no new idea
+
+| Item | Source | Needs |
+|---|---|---|
+| One next-open entry form of the index reversal, shadowed beside the live book | `teams/C_execution` | pre-registration, owner approval |
+| Eight missing log fields in the paper job; fix the IBS check that mixes timing with feed error | `teams/C_execution`, finding 8 | owner's yes (changes the paper job, not a book) |
+| Rebuild of the core book: momentum counted once, stated market exposure, sleeves sized on hedged residual risk | `teams/D_portfolio` | pre-registration, owner approval |
+| Momentum books on survivorship-free data | `teams/A_evidence`, `teams/C_execution` | data (Bloomberg or an interim source) |
+| Written stop rules for the six paper books | `teams/A_evidence` | owner decision |
+
+## Open decisions for the owner
+
+See `DECISION.md` section 7.
 
 ## How to resume (for a fresh session)
-`git fetch && gh pr list && git branch -a | grep worktree-agent && git worktree list`. Each agent branch has a
-`STATUS-<task>.md` at its root with what is done and what is left. Continue unfinished tasks from there, review
-(correctness, look-ahead, the realism rule, no secrets), open or update the PR, merge after green CI, mark the
-task done here, and set `status: complete` when all are merged. Owner preferences: memory files in
-~/.claude/projects/-Users-wombacni-Documents-tradestrat-quantdesk/memory/.
+
+`git fetch && gh pr list && git worktree list`. Read `DECISION.md`, then this file, then the newest file under
+`docs/research/lines/`. Do not start a backtest of a new idea without an approved pre-registration.

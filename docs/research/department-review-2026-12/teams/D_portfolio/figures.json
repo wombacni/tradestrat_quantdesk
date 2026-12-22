@@ -1,0 +1,4132 @@
+[
+ {
+  "label": "portfolio_core Sharpe 2010-21",
+  "value": 0.9922,
+  "unit": "excess Sharpe",
+  "source": "record:history/snapshots/local-2026-12-22/portfolio_core/summary.json",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core Sharpe 2010-21 lower",
+  "value": 0.4862,
+  "unit": "excess Sharpe",
+  "source": "record:history/snapshots/local-2026-12-22/portfolio_core/summary.json",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core Sharpe 2010-21 upper",
+  "value": 1.5276,
+  "unit": "excess Sharpe",
+  "source": "record:history/snapshots/local-2026-12-22/portfolio_core/summary.json",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core Sharpe 2022-26",
+  "value": 0.5294,
+  "unit": "excess Sharpe",
+  "source": "record:history/snapshots/local-2026-12-22/portfolio_core/summary.json",
+  "note": ""
+ },
+ {
+  "label": "SPY Sharpe 2010-21",
+  "value": 0.9639,
+  "unit": "excess Sharpe",
+  "source": "record:history/snapshots/local-2026-12-22/portfolio_core/meta.json",
+  "note": ""
+ },
+ {
+  "label": "SPY Sharpe 2022-26",
+  "value": 0.3876,
+  "unit": "excess Sharpe",
+  "source": "record:history/snapshots/local-2026-12-22/portfolio_core/meta.json",
+  "note": ""
+ },
+ {
+  "label": "multi_premium Sharpe 2009-18",
+  "value": 1.09,
+  "unit": "excess Sharpe",
+  "source": "record:docs/research/next-level/results/multi_premium/RESULT.md",
+  "note": ""
+ },
+ {
+  "label": "multi_premium Sharpe 2019-26",
+  "value": 0.78,
+  "unit": "excess Sharpe",
+  "source": "record:docs/research/next-level/results/multi_premium/RESULT.md",
+  "note": "not blind"
+ },
+ {
+  "label": "portfolio_core expo 2010-21",
+  "value": 0.649,
+  "unit": "avg exposure",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core beta_spy 2010-21",
+  "value": 0.7143,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core beta_qqq 2010-21",
+  "value": 0.6389,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core a_spy 2010-21",
+  "value": 0.0356,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core t_spy 2010-21",
+  "value": 1.2905,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core a_qqq 2010-21",
+  "value": 0.0111,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core t_qqq 2010-21",
+  "value": 0.4476,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core r2 2010-21",
+  "value": 0.6185,
+  "unit": "R2 vs SPY",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core resid_sr 2010-21",
+  "value": 0.379,
+  "unit": "Sharpe of SPY-hedged residual",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core rlo 2010-21",
+  "value": -0.1293,
+  "unit": "residual Sharpe lower 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core rhi 2010-21",
+  "value": 0.8801,
+  "unit": "residual Sharpe upper 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core mkt_share 2010-21",
+  "value": 0.7641,
+  "unit": "share of excess return explained by SPY beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core upcap 2010-21",
+  "value": 0.7976,
+  "unit": "up capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core downcap 2010-21",
+  "value": 0.5915,
+  "unit": "down capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 expo 2010-21",
+  "value": 1.0,
+  "unit": "avg exposure",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 beta_spy 2010-21",
+  "value": 1.1713,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 beta_qqq 2010-21",
+  "value": 1.1366,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 a_spy 2010-21",
+  "value": 0.0998,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 t_spy 2010-21",
+  "value": 1.7355,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 a_qqq 2010-21",
+  "value": 0.0401,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 t_qqq 2010-21",
+  "value": 0.8108,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 r2 2010-21",
+  "value": 0.4878,
+  "unit": "R2 vs SPY",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 resid_sr 2010-21",
+  "value": 0.4964,
+  "unit": "Sharpe of SPY-hedged residual",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 rlo 2010-21",
+  "value": -0.0467,
+  "unit": "residual Sharpe lower 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 rhi 2010-21",
+  "value": 1.0505,
+  "unit": "residual Sharpe upper 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 mkt_share 2010-21",
+  "value": 0.6546,
+  "unit": "share of excess return explained by SPY beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 upcap 2010-21",
+  "value": 1.3522,
+  "unit": "up capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 downcap 2010-21",
+  "value": 0.7735,
+  "unit": "down capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 expo 2010-21",
+  "value": 0.9972,
+  "unit": "avg exposure",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 beta_spy 2010-21",
+  "value": 1.1619,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 beta_qqq 2010-21",
+  "value": 1.0117,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 a_spy 2010-21",
+  "value": 0.0248,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 t_spy 2010-21",
+  "value": 0.4957,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 a_qqq 2010-21",
+  "value": -0.0091,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 t_qqq 2010-21",
+  "value": -0.1818,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 r2 2010-21",
+  "value": 0.5146,
+  "unit": "R2 vs SPY",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 resid_sr 2010-21",
+  "value": 0.1311,
+  "unit": "Sharpe of SPY-hedged residual",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 rlo 2010-21",
+  "value": -0.3439,
+  "unit": "residual Sharpe lower 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 rhi 2010-21",
+  "value": 0.6041,
+  "unit": "residual Sharpe upper 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 mkt_share 2010-21",
+  "value": 0.8833,
+  "unit": "share of excess return explained by SPY beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 upcap 2010-21",
+  "value": 1.1743,
+  "unit": "up capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 downcap 2010-21",
+  "value": 1.0589,
+  "unit": "down capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt expo 2010-21",
+  "value": 0.3458,
+  "unit": "avg exposure",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt beta_spy 2010-21",
+  "value": 0.375,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt beta_qqq 2010-21",
+  "value": 0.3172,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt a_spy 2010-21",
+  "value": 0.0235,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt t_spy 2010-21",
+  "value": 0.9052,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt a_qqq 2010-21",
+  "value": 0.0145,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt t_qqq 2010-21",
+  "value": 0.5729,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt r2 2010-21",
+  "value": 0.3909,
+  "unit": "R2 vs SPY",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt resid_sr 2010-21",
+  "value": 0.2973,
+  "unit": "Sharpe of SPY-hedged residual",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt rlo 2010-21",
+  "value": -0.2456,
+  "unit": "residual Sharpe lower 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt rhi 2010-21",
+  "value": 0.8455,
+  "unit": "residual Sharpe upper 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt mkt_share 2010-21",
+  "value": 0.7044,
+  "unit": "share of excess return explained by SPY beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt upcap 2010-21",
+  "value": 0.4191,
+  "unit": "up capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt downcap 2010-21",
+  "value": 0.2373,
+  "unit": "down capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core expo 2022-26",
+  "value": 0.4338,
+  "unit": "avg exposure",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core beta_spy 2022-26",
+  "value": 0.525,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core beta_qqq 2022-26",
+  "value": 0.4123,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core a_spy 2022-26",
+  "value": 0.0332,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core t_spy 2022-26",
+  "value": 0.8085,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core a_qqq 2022-26",
+  "value": 0.0317,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core t_qqq 2022-26",
+  "value": 0.8196,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core r2 2022-26",
+  "value": 0.5007,
+  "unit": "R2 vs SPY",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core resid_sr 2022-26",
+  "value": 0.361,
+  "unit": "Sharpe of SPY-hedged residual",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core rlo 2022-26",
+  "value": -0.4857,
+  "unit": "residual Sharpe lower 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core rhi 2022-26",
+  "value": 1.2073,
+  "unit": "residual Sharpe upper 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core mkt_share 2022-26",
+  "value": 0.5181,
+  "unit": "share of excess return explained by SPY beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core upcap 2022-26",
+  "value": 0.6917,
+  "unit": "up capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core downcap 2022-26",
+  "value": 0.4791,
+  "unit": "down capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 expo 2022-26",
+  "value": 1.0,
+  "unit": "avg exposure",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 beta_spy 2022-26",
+  "value": 1.6138,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 beta_qqq 2022-26",
+  "value": 1.3453,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 a_spy 2022-26",
+  "value": 0.1575,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 t_spy 2022-26",
+  "value": 1.0548,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 a_qqq 2022-26",
+  "value": 0.1459,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 t_qqq 2022-26",
+  "value": 1.0877,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 r2 2022-26",
+  "value": 0.4135,
+  "unit": "R2 vs SPY",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 resid_sr 2022-26",
+  "value": 0.4666,
+  "unit": "Sharpe of SPY-hedged residual",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 rlo 2022-26",
+  "value": -0.4309,
+  "unit": "residual Sharpe lower 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 rhi 2022-26",
+  "value": 1.3582,
+  "unit": "residual Sharpe upper 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 mkt_share 2022-26",
+  "value": 0.4109,
+  "unit": "share of excess return explained by SPY beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 upcap 2022-26",
+  "value": 1.5549,
+  "unit": "up capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 downcap 2022-26",
+  "value": 0.7391,
+  "unit": "down capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 expo 2022-26",
+  "value": 1.0,
+  "unit": "avg exposure",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 beta_spy 2022-26",
+  "value": 1.4908,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 beta_qqq 2022-26",
+  "value": 1.1852,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 a_spy 2022-26",
+  "value": 0.157,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 t_spy 2022-26",
+  "value": 1.0602,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 a_qqq 2022-26",
+  "value": 0.1514,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 t_qqq 2022-26",
+  "value": 1.0578,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 r2 2022-26",
+  "value": 0.3562,
+  "unit": "R2 vs SPY",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 resid_sr 2022-26",
+  "value": 0.4459,
+  "unit": "Sharpe of SPY-hedged residual",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 rlo 2022-26",
+  "value": -0.4089,
+  "unit": "residual Sharpe lower 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 rhi 2022-26",
+  "value": 1.2638,
+  "unit": "residual Sharpe upper 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 mkt_share 2022-26",
+  "value": 0.3927,
+  "unit": "share of excess return explained by SPY beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 upcap 2022-26",
+  "value": 1.9109,
+  "unit": "up capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 downcap 2022-26",
+  "value": 1.347,
+  "unit": "down capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt expo 2022-26",
+  "value": 0.2266,
+  "unit": "avg exposure",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt beta_spy 2022-26",
+  "value": 0.1689,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt beta_qqq 2022-26",
+  "value": 0.1261,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt a_spy 2022-26",
+  "value": 0.0062,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt t_spy 2022-26",
+  "value": 0.2246,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt a_qqq 2022-26",
+  "value": 0.0063,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt t_qqq 2022-26",
+  "value": 0.2291,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt r2 2022-26",
+  "value": 0.188,
+  "unit": "R2 vs SPY",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt resid_sr 2022-26",
+  "value": 0.1007,
+  "unit": "Sharpe of SPY-hedged residual",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt rlo 2022-26",
+  "value": -0.6591,
+  "unit": "residual Sharpe lower 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt rhi 2022-26",
+  "value": 0.9308,
+  "unit": "residual Sharpe upper 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt mkt_share 2022-26",
+  "value": 0.6493,
+  "unit": "share of excess return explained by SPY beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt upcap 2022-26",
+  "value": 0.3542,
+  "unit": "up capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt downcap 2022-26",
+  "value": 0.2335,
+  "unit": "down capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core expo 2010-26",
+  "value": 0.5838,
+  "unit": "avg exposure",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core beta_spy 2010-26",
+  "value": 0.6532,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core beta_qqq 2010-26",
+  "value": 0.5495,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core a_spy 2010-26",
+  "value": 0.0391,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core t_spy 2010-26",
+  "value": 1.7107,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core a_qqq 2010-26",
+  "value": 0.0272,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core t_qqq 2010-26",
+  "value": 1.2609,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core r2 2010-26",
+  "value": 0.5795,
+  "unit": "R2 vs SPY",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core resid_sr 2010-26",
+  "value": 0.4137,
+  "unit": "Sharpe of SPY-hedged residual",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core rlo 2010-26",
+  "value": -0.0179,
+  "unit": "residual Sharpe lower 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core rhi 2010-26",
+  "value": 0.853,
+  "unit": "residual Sharpe upper 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core mkt_share 2010-26",
+  "value": 0.6897,
+  "unit": "share of excess return explained by SPY beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core upcap 2010-26",
+  "value": 0.765,
+  "unit": "up capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core downcap 2010-26",
+  "value": 0.5457,
+  "unit": "down capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 expo 2010-26",
+  "value": 1.0,
+  "unit": "avg exposure",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 beta_spy 2010-26",
+  "value": 1.3141,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 beta_qqq 2010-26",
+  "value": 1.2186,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 a_spy 2010-26",
+  "value": 0.1074,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 t_spy 2010-26",
+  "value": 1.7549,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 a_qqq 2010-26",
+  "value": 0.0631,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 t_qqq 2010-26",
+  "value": 1.1732,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 r2 2010-26",
+  "value": 0.4384,
+  "unit": "R2 vs SPY",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 resid_sr 2010-26",
+  "value": 0.4248,
+  "unit": "Sharpe of SPY-hedged residual",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 rlo 2010-26",
+  "value": -0.027,
+  "unit": "residual Sharpe lower 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 rhi 2010-26",
+  "value": 0.8988,
+  "unit": "residual Sharpe upper 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 mkt_share 2010-26",
+  "value": 0.6197,
+  "unit": "share of excess return explained by SPY beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 upcap 2010-26",
+  "value": 1.4147,
+  "unit": "up capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 downcap 2010-26",
+  "value": 0.7595,
+  "unit": "down capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 expo 2010-26",
+  "value": 0.998,
+  "unit": "avg exposure",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 beta_spy 2010-26",
+  "value": 1.2678,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 beta_qqq 2010-26",
+  "value": 1.0797,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 a_spy 2010-26",
+  "value": 0.0575,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 t_spy 2010-26",
+  "value": 0.9979,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 a_qqq 2010-26",
+  "value": 0.0321,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 t_qqq 2010-26",
+  "value": 0.5704,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 r2 2010-26",
+  "value": 0.4239,
+  "unit": "R2 vs SPY",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 resid_sr 2010-26",
+  "value": 0.2289,
+  "unit": "Sharpe of SPY-hedged residual",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 rlo 2010-26",
+  "value": -0.1979,
+  "unit": "residual Sharpe lower 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 rhi 2010-26",
+  "value": 0.6606,
+  "unit": "residual Sharpe upper 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 mkt_share 2010-26",
+  "value": 0.7459,
+  "unit": "share of excess return explained by SPY beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 upcap 2010-26",
+  "value": 1.4013,
+  "unit": "up capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 downcap 2010-26",
+  "value": 1.1763,
+  "unit": "down capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt expo 2010-26",
+  "value": 0.3089,
+  "unit": "avg exposure",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt beta_spy 2010-26",
+  "value": 0.3076,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt beta_qqq 2010-26",
+  "value": 0.2411,
+  "unit": "beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt a_spy 2010-26",
+  "value": 0.0221,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt t_spy 2010-26",
+  "value": 1.1369,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt a_qqq 2010-26",
+  "value": 0.0195,
+  "unit": "alpha per year",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt t_qqq 2010-26",
+  "value": 1.0099,
+  "unit": "Newey-West t",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt r2 2010-26",
+  "value": 0.3244,
+  "unit": "R2 vs SPY",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt resid_sr 2010-26",
+  "value": 0.2919,
+  "unit": "Sharpe of SPY-hedged residual",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt rlo 2010-26",
+  "value": -0.1409,
+  "unit": "residual Sharpe lower 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt rhi 2010-26",
+  "value": 0.7518,
+  "unit": "residual Sharpe upper 95%",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt mkt_share 2010-26",
+  "value": 0.6329,
+  "unit": "share of excess return explained by SPY beta",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt upcap 2010-26",
+  "value": 0.3982,
+  "unit": "up capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt downcap 2010-26",
+  "value": 0.2358,
+  "unit": "down capture (months)",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core sr 2010-21",
+  "value": 0.9922,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core lo 2010-21",
+  "value": 0.4424,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core hi 2010-21",
+  "value": 1.5394,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core dd 2010-21",
+  "value": -0.2156,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 sr 2010-21",
+  "value": 1.0285,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 lo 2010-21",
+  "value": 0.4779,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 hi 2010-21",
+  "value": 1.5978,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 dd 2010-21",
+  "value": -0.419,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus mom_rot_ndx100 2010-21",
+  "value": -0.0363,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.40, 0.30]"
+ },
+ {
+  "label": "mom_rot_sp500 sr 2010-21",
+  "value": 0.7828,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 lo 2010-21",
+  "value": 0.2785,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 hi 2010-21",
+  "value": 1.2726,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 dd 2010-21",
+  "value": -0.3479,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus mom_rot_sp500 2010-21",
+  "value": 0.2094,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.08, 0.51]"
+ },
+ {
+  "label": "meanrev_etf_opt sr 2010-21",
+  "value": 0.7851,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt lo 2010-21",
+  "value": 0.2646,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt hi 2010-21",
+  "value": 1.3443,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt dd 2010-21",
+  "value": -0.1741,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus meanrev_etf_opt 2010-21",
+  "value": 0.0838,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.30, 0.47]"
+ },
+ {
+  "label": "SPY sr 2010-21",
+  "value": 0.9639,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY lo 2010-21",
+  "value": 0.4102,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY hi 2010-21",
+  "value": 1.5895,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY dd 2010-21",
+  "value": -0.3372,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus SPY 2010-21",
+  "value": 0.0282,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.36, 0.39]"
+ },
+ {
+  "label": "QQQ sr 2010-21",
+  "value": 1.1269,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ lo 2010-21",
+  "value": 0.6063,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ hi 2010-21",
+  "value": 1.6999,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ dd 2010-21",
+  "value": -0.2856,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus QQQ 2010-21",
+  "value": -0.1347,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.46, 0.18]"
+ },
+ {
+  "label": "60/40 sr 2010-21",
+  "value": 1.1657,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "60/40 lo 2010-21",
+  "value": 0.5915,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "60/40 hi 2010-21",
+  "value": 1.7965,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "60/40 dd 2010-21",
+  "value": -0.1889,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus 60/40 2010-21",
+  "value": -0.1735,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.61, 0.23]"
+ },
+ {
+  "label": "SPY/bills vol-matched sr 2010-21",
+  "value": 0.9639,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY/bills vol-matched lo 2010-21",
+  "value": 0.4102,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY/bills vol-matched hi 2010-21",
+  "value": 1.5895,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY/bills vol-matched dd 2010-21",
+  "value": -0.3099,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus SPY/bills vol-matched 2010-21",
+  "value": 0.0282,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.36, 0.39]"
+ },
+ {
+  "label": "QQQ/bills vol-matched sr 2010-21",
+  "value": 1.1269,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ/bills vol-matched lo 2010-21",
+  "value": 0.6063,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ/bills vol-matched hi 2010-21",
+  "value": 1.6999,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ/bills vol-matched dd 2010-21",
+  "value": -0.2279,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus QQQ/bills vol-matched 2010-21",
+  "value": -0.1347,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.46, 0.18]"
+ },
+ {
+  "label": "50/50 SPY/QQQ sr 2010-21",
+  "value": 1.0726,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "50/50 SPY/QQQ lo 2010-21",
+  "value": 0.5355,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "50/50 SPY/QQQ hi 2010-21",
+  "value": 1.6766,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "50/50 SPY/QQQ dd 2010-21",
+  "value": -0.3086,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus 50/50 SPY/QQQ 2010-21",
+  "value": -0.0804,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.42, 0.24]"
+ },
+ {
+  "label": "SPY vol target 10% sr 2010-21",
+  "value": 0.8255,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY vol target 10% lo 2010-21",
+  "value": 0.2351,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY vol target 10% hi 2010-21",
+  "value": 1.4734,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY vol target 10% dd 2010-21",
+  "value": -0.2841,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus SPY vol target 10% 2010-21",
+  "value": 0.1667,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.26, 0.56]"
+ },
+ {
+  "label": "portfolio_core sr 2022-26",
+  "value": 0.5294,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core lo 2022-26",
+  "value": -0.3023,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core hi 2022-26",
+  "value": 1.4228,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core dd 2022-26",
+  "value": -0.1424,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 sr 2022-26",
+  "value": 0.6066,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 lo 2022-26",
+  "value": -0.1853,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 hi 2022-26",
+  "value": 1.4568,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 dd 2022-26",
+  "value": -0.451,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus mom_rot_ndx100 2022-26",
+  "value": -0.0772,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.53, 0.39]"
+ },
+ {
+  "label": "mom_rot_sp500 sr 2022-26",
+  "value": 0.5891,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 lo 2022-26",
+  "value": -0.2049,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 hi 2022-26",
+  "value": 1.4174,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 dd 2022-26",
+  "value": -0.4161,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus mom_rot_sp500 2022-26",
+  "value": -0.0597,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.46, 0.35]"
+ },
+ {
+  "label": "meanrev_etf_opt sr 2022-26",
+  "value": 0.2589,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt lo 2022-26",
+  "value": -0.5684,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt hi 2022-26",
+  "value": 1.1811,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt dd 2022-26",
+  "value": -0.0722,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus meanrev_etf_opt 2022-26",
+  "value": 0.2705,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.38, 0.90]"
+ },
+ {
+  "label": "SPY sr 2022-26",
+  "value": 0.3876,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY lo 2022-26",
+  "value": -0.3947,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY hi 2022-26",
+  "value": 1.2374,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY dd 2022-26",
+  "value": -0.245,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus SPY 2022-26",
+  "value": 0.1418,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.48, 0.77]"
+ },
+ {
+  "label": "QQQ sr 2022-26",
+  "value": 0.3796,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ lo 2022-26",
+  "value": -0.4168,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ hi 2022-26",
+  "value": 1.2606,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ dd 2022-26",
+  "value": -0.3483,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus QQQ 2022-26",
+  "value": 0.1497,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.46, 0.77]"
+ },
+ {
+  "label": "60/40 sr 2022-26",
+  "value": 0.1638,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "60/40 lo 2022-26",
+  "value": -0.6702,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "60/40 hi 2022-26",
+  "value": 1.0406,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "60/40 dd 2022-26",
+  "value": -0.2095,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus 60/40 2022-26",
+  "value": 0.3656,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.34, 1.09]"
+ },
+ {
+  "label": "SPY/bills vol-matched sr 2022-26",
+  "value": 0.3876,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY/bills vol-matched lo 2022-26",
+  "value": -0.3947,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY/bills vol-matched hi 2022-26",
+  "value": 1.2374,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY/bills vol-matched dd 2022-26",
+  "value": -0.223,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus SPY/bills vol-matched 2022-26",
+  "value": 0.1418,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.48, 0.77]"
+ },
+ {
+  "label": "QQQ/bills vol-matched sr 2022-26",
+  "value": 0.3796,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ/bills vol-matched lo 2022-26",
+  "value": -0.4168,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ/bills vol-matched hi 2022-26",
+  "value": 1.2606,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ/bills vol-matched dd 2022-26",
+  "value": -0.2775,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus QQQ/bills vol-matched 2022-26",
+  "value": 0.1497,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.46, 0.77]"
+ },
+ {
+  "label": "50/50 SPY/QQQ sr 2022-26",
+  "value": 0.3876,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "50/50 SPY/QQQ lo 2022-26",
+  "value": -0.4067,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "50/50 SPY/QQQ hi 2022-26",
+  "value": 1.257,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "50/50 SPY/QQQ dd 2022-26",
+  "value": -0.2963,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus 50/50 SPY/QQQ 2022-26",
+  "value": 0.1417,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.46, 0.75]"
+ },
+ {
+  "label": "SPY vol target 10% sr 2022-26",
+  "value": 0.4123,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY vol target 10% lo 2022-26",
+  "value": -0.3463,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY vol target 10% hi 2022-26",
+  "value": 1.2526,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY vol target 10% dd 2022-26",
+  "value": -0.1283,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus SPY vol target 10% 2022-26",
+  "value": 0.117,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.45, 0.71]"
+ },
+ {
+  "label": "portfolio_core sr 2010-26",
+  "value": 0.8645,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core lo 2010-26",
+  "value": 0.4236,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core hi 2010-26",
+  "value": 1.3247,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core dd 2010-26",
+  "value": -0.2156,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 sr 2010-26",
+  "value": 0.837,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 lo 2010-26",
+  "value": 0.4012,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 hi 2010-26",
+  "value": 1.3149,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 dd 2010-26",
+  "value": -0.451,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus mom_rot_ndx100 2010-26",
+  "value": 0.0276,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.26, 0.32]"
+ },
+ {
+  "label": "mom_rot_sp500 sr 2010-26",
+  "value": 0.6837,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 lo 2010-26",
+  "value": 0.2737,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 hi 2010-26",
+  "value": 1.1205,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 dd 2010-26",
+  "value": -0.4161,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus mom_rot_sp500 2010-26",
+  "value": 0.1808,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.09, 0.45]"
+ },
+ {
+  "label": "meanrev_etf_opt sr 2010-26",
+  "value": 0.6536,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt lo 2010-26",
+  "value": 0.2329,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt hi 2010-26",
+  "value": 1.1268,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt dd 2010-26",
+  "value": -0.1741,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus meanrev_etf_opt 2010-26",
+  "value": 0.1189,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.23, 0.46]"
+ },
+ {
+  "label": "SPY sr 2010-26",
+  "value": 0.7833,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY lo 2010-26",
+  "value": 0.3545,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY hi 2010-26",
+  "value": 1.2526,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY dd 2010-26",
+  "value": -0.3372,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus SPY 2010-26",
+  "value": 0.0813,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.24, 0.38]"
+ },
+ {
+  "label": "QQQ sr 2010-26",
+  "value": 0.8632,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ lo 2010-26",
+  "value": 0.4447,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ hi 2010-26",
+  "value": 1.3228,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ dd 2010-26",
+  "value": -0.3512,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus QQQ 2010-26",
+  "value": 0.0014,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.30, 0.30]"
+ },
+ {
+  "label": "60/40 sr 2010-26",
+  "value": 0.8134,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "60/40 lo 2010-26",
+  "value": 0.3672,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "60/40 hi 2010-26",
+  "value": 1.3004,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "60/40 dd 2010-26",
+  "value": -0.2128,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus 60/40 2010-26",
+  "value": 0.0511,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.32, 0.41]"
+ },
+ {
+  "label": "SPY/bills vol-matched sr 2010-26",
+  "value": 0.7833,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY/bills vol-matched lo 2010-26",
+  "value": 0.3545,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY/bills vol-matched hi 2010-26",
+  "value": 1.2526,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY/bills vol-matched dd 2010-26",
+  "value": -0.3099,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus SPY/bills vol-matched 2010-26",
+  "value": 0.0813,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.24, 0.38]"
+ },
+ {
+  "label": "QQQ/bills vol-matched sr 2010-26",
+  "value": 0.8632,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ/bills vol-matched lo 2010-26",
+  "value": 0.4447,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ/bills vol-matched hi 2010-26",
+  "value": 1.3228,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "QQQ/bills vol-matched dd 2010-26",
+  "value": -0.28,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus QQQ/bills vol-matched 2010-26",
+  "value": 0.0014,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.30, 0.30]"
+ },
+ {
+  "label": "50/50 SPY/QQQ sr 2010-26",
+  "value": 0.842,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "50/50 SPY/QQQ lo 2010-26",
+  "value": 0.4195,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "50/50 SPY/QQQ hi 2010-26",
+  "value": 1.3024,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "50/50 SPY/QQQ dd 2010-26",
+  "value": -0.3086,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus 50/50 SPY/QQQ 2010-26",
+  "value": 0.0225,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.28, 0.31]"
+ },
+ {
+  "label": "SPY vol target 10% sr 2010-26",
+  "value": 0.7052,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY vol target 10% lo 2010-26",
+  "value": 0.2479,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY vol target 10% hi 2010-26",
+  "value": 1.2027,
+  "unit": "excess Sharpe",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY vol target 10% dd 2010-26",
+  "value": -0.2841,
+  "unit": "max drawdown",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core minus SPY vol target 10% 2010-26",
+  "value": 0.1593,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "95% [-0.18, 0.48]"
+ },
+ {
+  "label": "independent bets equity5 (n=5)",
+  "value": 2.2175,
+  "unit": "eigenvalue count, daily",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "from 2011-01-03"
+ },
+ {
+  "label": "average pairwise correlation equity5",
+  "value": 0.5468,
+  "unit": "daily correlation",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "independent bets core3 (n=3)",
+  "value": 1.8814,
+  "unit": "eigenvalue count, daily",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "from 2011-01-03"
+ },
+ {
+  "label": "average pairwise correlation core3",
+  "value": 0.5194,
+  "unit": "daily correlation",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "independent bets best10 (n=10)",
+  "value": 5.8312,
+  "unit": "eigenvalue count, daily",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "from 2016-10-04"
+ },
+ {
+  "label": "average pairwise correlation best10",
+  "value": 0.1782,
+  "unit": "daily correlation",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "independent bets core3+dec4 (n=7)",
+  "value": 5.0728,
+  "unit": "eigenvalue count, daily",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": "from 2015-01-02"
+ },
+ {
+  "label": "average pairwise correlation core3+dec4",
+  "value": 0.1564,
+  "unit": "daily correlation",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "portfolio_core tail beta, worst 5% SPY days",
+  "value": 0.6513,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_ndx100 tail beta, worst 5% SPY days",
+  "value": 1.2588,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sp500 tail beta, worst 5% SPY days",
+  "value": 1.2255,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "mom_rot_sectors tail beta, worst 5% SPY days",
+  "value": 0.8967,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "dual_momentum_etf tail beta, worst 5% SPY days",
+  "value": 0.6377,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt tail beta, worst 5% SPY days",
+  "value": 0.3044,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "meanrev_etf_opt_1540 tail beta, worst 5% SPY days",
+  "value": 0.116,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "vix_term_regime tail beta, worst 5% SPY days",
+  "value": 0.4227,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "orb_dax_futures tail beta, worst 5% SPY days",
+  "value": -0.0993,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "pairs_coint tail beta, worst 5% SPY days",
+  "value": 0.0026,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "rb_core tail beta, worst 5% SPY days",
+  "value": 0.1624,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "xa_trend tail beta, worst 5% SPY days",
+  "value": 0.0548,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "tsy_eom tail beta, worst 5% SPY days",
+  "value": -0.0183,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "crypto_trend tail beta, worst 5% SPY days",
+  "value": 0.0871,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "muni_cef_january tail beta, worst 5% SPY days",
+  "value": 0.0069,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "SPY tail beta, worst 5% SPY days",
+  "value": 1.0,
+  "unit": "mean return / SPY mean return",
+  "source": "computed:<teams>/D_portfolio/a1_beta.py",
+  "note": ""
+ },
+ {
+  "label": "book core3|EW|raw dev_sr",
+  "value": 1.0273,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|EW|raw ho_sr",
+  "value": 0.6243,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|EW|raw all_sr",
+  "value": 0.853,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|EW|raw all_lo",
+  "value": 0.4267,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|EW|raw all_hi",
+  "value": 1.3056,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|EW|raw all_dd",
+  "value": -0.2912,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|EW|raw all_beta",
+  "value": 0.9636,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|EW|vt10 dev_sr",
+  "value": 0.9094,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|EW|vt10 ho_sr",
+  "value": 0.6006,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|EW|vt10 all_sr",
+  "value": 0.8171,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|EW|vt10 all_lo",
+  "value": 0.3898,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|EW|vt10 all_hi",
+  "value": 1.2791,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|EW|vt10 all_dd",
+  "value": -0.1853,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|EW|vt10 all_beta",
+  "value": 0.4783,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|IV|raw dev_sr",
+  "value": 0.9922,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|IV|raw ho_sr",
+  "value": 0.5294,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|IV|raw all_sr",
+  "value": 0.8645,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|IV|raw all_lo",
+  "value": 0.4236,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|IV|raw all_hi",
+  "value": 1.3247,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|IV|raw all_dd",
+  "value": -0.2156,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|IV|raw all_beta",
+  "value": 0.6532,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|IV|vt10 dev_sr",
+  "value": 0.873,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|IV|vt10 ho_sr",
+  "value": 0.563,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|IV|vt10 all_sr",
+  "value": 0.782,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|IV|vt10 all_lo",
+  "value": 0.3467,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|IV|vt10 all_hi",
+  "value": 1.239,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|IV|vt10 all_dd",
+  "value": -0.174,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|IV|vt10 all_beta",
+  "value": 0.4866,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|ERC|raw dev_sr",
+  "value": 0.9861,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|ERC|raw ho_sr",
+  "value": 0.4989,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|ERC|raw all_sr",
+  "value": 0.8555,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|ERC|raw all_lo",
+  "value": 0.4117,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|ERC|raw all_hi",
+  "value": 1.3159,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|ERC|raw all_dd",
+  "value": -0.2147,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|ERC|raw all_beta",
+  "value": 0.6339,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|ERC|vt10 dev_sr",
+  "value": 0.87,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|ERC|vt10 ho_sr",
+  "value": 0.5404,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|ERC|vt10 all_sr",
+  "value": 0.7732,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|ERC|vt10 all_lo",
+  "value": 0.3388,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|ERC|vt10 all_hi",
+  "value": 1.2317,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|ERC|vt10 all_dd",
+  "value": -0.1757,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|ERC|vt10 all_beta",
+  "value": 0.4868,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|MV|raw dev_sr",
+  "value": 0.8322,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|MV|raw ho_sr",
+  "value": 0.2704,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|MV|raw all_sr",
+  "value": 0.7024,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|MV|raw all_lo",
+  "value": 0.2664,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|MV|raw all_hi",
+  "value": 1.1619,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|MV|raw all_dd",
+  "value": -0.2056,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|MV|raw all_beta",
+  "value": 0.3741,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|MV|vt10 dev_sr",
+  "value": 0.663,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|MV|vt10 ho_sr",
+  "value": 0.1991,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|MV|vt10 all_sr",
+  "value": 0.5314,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|MV|vt10 all_lo",
+  "value": 0.0941,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|MV|vt10 all_hi",
+  "value": 0.9851,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|MV|vt10 all_dd",
+  "value": -0.2547,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3|MV|vt10 all_beta",
+  "value": 0.3977,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|EW|raw dev_sr",
+  "value": 0.9487,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|EW|raw ho_sr",
+  "value": 0.5946,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|EW|raw all_sr",
+  "value": 0.8112,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|EW|raw all_lo",
+  "value": 0.3913,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|EW|raw all_hi",
+  "value": 1.2654,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|EW|raw all_dd",
+  "value": -0.2945,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|EW|raw all_beta",
+  "value": 0.9054,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|EW|vt10 dev_sr",
+  "value": 0.8175,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|EW|vt10 ho_sr",
+  "value": 0.6591,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|EW|vt10 all_sr",
+  "value": 0.7714,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|EW|vt10 all_lo",
+  "value": 0.3377,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|EW|vt10 all_hi",
+  "value": 1.2416,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|EW|vt10 all_dd",
+  "value": -0.2242,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|EW|vt10 all_beta",
+  "value": 0.5204,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|IV|raw dev_sr",
+  "value": 0.934,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|IV|raw ho_sr",
+  "value": 0.5091,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|IV|raw all_sr",
+  "value": 0.812,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|IV|raw all_lo",
+  "value": 0.384,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|IV|raw all_hi",
+  "value": 1.2839,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|IV|raw all_dd",
+  "value": -0.2425,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|IV|raw all_beta",
+  "value": 0.6927,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|IV|vt10 dev_sr",
+  "value": 0.7785,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|IV|vt10 ho_sr",
+  "value": 0.5845,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|IV|vt10 all_sr",
+  "value": 0.7233,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|IV|vt10 all_lo",
+  "value": 0.2878,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|IV|vt10 all_hi",
+  "value": 1.1906,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|IV|vt10 all_dd",
+  "value": -0.227,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|IV|vt10 all_beta",
+  "value": 0.5387,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|ERC|raw dev_sr",
+  "value": 0.925,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|ERC|raw ho_sr",
+  "value": 0.4893,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|ERC|raw all_sr",
+  "value": 0.8024,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|ERC|raw all_lo",
+  "value": 0.371,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|ERC|raw all_hi",
+  "value": 1.2692,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|ERC|raw all_dd",
+  "value": -0.2346,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|ERC|raw all_beta",
+  "value": 0.672,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|ERC|vt10 dev_sr",
+  "value": 0.7848,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|ERC|vt10 ho_sr",
+  "value": 0.5682,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|ERC|vt10 all_sr",
+  "value": 0.7231,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|ERC|vt10 all_lo",
+  "value": 0.2915,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|ERC|vt10 all_hi",
+  "value": 1.1885,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|ERC|vt10 all_dd",
+  "value": -0.2243,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|ERC|vt10 all_beta",
+  "value": 0.5368,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|MV|raw dev_sr",
+  "value": 0.8232,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|MV|raw ho_sr",
+  "value": 0.2698,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|MV|raw all_sr",
+  "value": 0.6888,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|MV|raw all_lo",
+  "value": 0.2579,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|MV|raw all_hi",
+  "value": 1.138,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|MV|raw all_dd",
+  "value": -0.1852,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|MV|raw all_beta",
+  "value": 0.4024,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|MV|vt10 dev_sr",
+  "value": 0.6783,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|MV|vt10 ho_sr",
+  "value": 0.2549,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|MV|vt10 all_sr",
+  "value": 0.5588,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|MV|vt10 all_lo",
+  "value": 0.1201,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|MV|vt10 all_hi",
+  "value": 1.0181,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|MV|vt10 all_dd",
+  "value": -0.2323,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book live5|MV|vt10 all_beta",
+  "value": 0.4634,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|EW|raw dev_sr",
+  "value": 1.2887,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|EW|raw ho_sr",
+  "value": 0.6572,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|EW|raw all_sr",
+  "value": 1.0315,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|EW|raw all_lo",
+  "value": 0.5784,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|EW|raw all_hi",
+  "value": 1.5029,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|EW|raw all_dd",
+  "value": -0.137,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|EW|raw all_beta",
+  "value": 0.4383,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|EW|vt10 dev_sr",
+  "value": 1.1685,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|EW|vt10 ho_sr",
+  "value": 0.6419,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|EW|vt10 all_sr",
+  "value": 1.0122,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|EW|vt10 all_lo",
+  "value": 0.5535,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|EW|vt10 all_hi",
+  "value": 1.4999,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|EW|vt10 all_dd",
+  "value": -0.1891,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|EW|vt10 all_beta",
+  "value": 0.4703,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|IV|raw dev_sr",
+  "value": 1.5295,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|IV|raw ho_sr",
+  "value": 0.5229,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|IV|raw all_sr",
+  "value": 1.1807,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|IV|raw all_lo",
+  "value": 0.6519,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|IV|raw all_hi",
+  "value": 1.7315,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|IV|raw all_dd",
+  "value": -0.0426,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|IV|raw all_beta",
+  "value": 0.0855,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|IV|vt10 dev_sr",
+  "value": 1.1799,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|IV|vt10 ho_sr",
+  "value": 0.2298,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|IV|vt10 all_sr",
+  "value": 0.8511,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|IV|vt10 all_lo",
+  "value": 0.3341,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|IV|vt10 all_hi",
+  "value": 1.3916,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|IV|vt10 all_dd",
+  "value": -0.0868,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|IV|vt10 all_beta",
+  "value": 0.1707,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|ERC|raw dev_sr",
+  "value": 1.64,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|ERC|raw ho_sr",
+  "value": 0.494,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|ERC|raw all_sr",
+  "value": 1.2309,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|ERC|raw all_lo",
+  "value": 0.6809,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|ERC|raw all_hi",
+  "value": 1.8083,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|ERC|raw all_dd",
+  "value": -0.042,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|ERC|raw all_beta",
+  "value": 0.0644,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|ERC|vt10 dev_sr",
+  "value": 1.2328,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|ERC|vt10 ho_sr",
+  "value": 0.1664,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|ERC|vt10 all_sr",
+  "value": 0.8538,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|ERC|vt10 all_lo",
+  "value": 0.311,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|ERC|vt10 all_hi",
+  "value": 1.4153,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|ERC|vt10 all_dd",
+  "value": -0.088,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|ERC|vt10 all_beta",
+  "value": 0.1289,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|MV|raw dev_sr",
+  "value": 1.109,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|MV|raw ho_sr",
+  "value": 0.0115,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|MV|raw all_sr",
+  "value": 0.7375,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|MV|raw all_lo",
+  "value": 0.1183,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|MV|raw all_hi",
+  "value": 1.4015,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|MV|raw all_dd",
+  "value": -0.0459,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|MV|raw all_beta",
+  "value": 0.0171,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|MV|vt10 dev_sr",
+  "value": 0.5812,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|MV|vt10 ho_sr",
+  "value": -0.441,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|MV|vt10 all_sr",
+  "value": 0.2365,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|MV|vt10 all_lo",
+  "value": -0.3746,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|MV|vt10 all_hi",
+  "value": 0.8679,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|MV|vt10 all_dd",
+  "value": -0.1005,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "book core3+dec4|MV|vt10 all_beta",
+  "value": 0.0342,
+  "unit": "exploratory",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "one of 24 variants; ho = 2022-26, semi-out-of-sample"
+ },
+ {
+  "label": "core+xa_trend: Sharpe gain over portfolio_core dev",
+  "value": -0.1548,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "95% [-0.57, 0.27]"
+ },
+ {
+  "label": "core+xa_trend: Sharpe gain over portfolio_core ho",
+  "value": -0.0591,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "95% [-0.51, 0.37]"
+ },
+ {
+  "label": "core+tsy_eom: Sharpe gain over portfolio_core dev",
+  "value": 0.1832,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "95% [-0.30, 0.64]"
+ },
+ {
+  "label": "core+tsy_eom: Sharpe gain over portfolio_core ho",
+  "value": 0.0528,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "95% [-0.60, 0.66]"
+ },
+ {
+  "label": "core+crypto_trend: Sharpe gain over portfolio_core dev",
+  "value": 1.0145,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "95% [0.43, 1.58]"
+ },
+ {
+  "label": "core+crypto_trend: Sharpe gain over portfolio_core ho",
+  "value": -0.0225,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "95% [-0.62, 0.57]"
+ },
+ {
+  "label": "core+muni_cef_january: Sharpe gain over portfolio_core dev",
+  "value": 0.1957,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "95% [-0.52, 0.89]"
+ },
+ {
+  "label": "core+muni_cef_january: Sharpe gain over portfolio_core ho",
+  "value": 0.0051,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "95% [-0.81, 0.82]"
+ },
+ {
+  "label": "core+orb_dax_futures: Sharpe gain over portfolio_core dev",
+  "value": 0.0554,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "95% [-0.68, 0.82]"
+ },
+ {
+  "label": "core+orb_dax_futures: Sharpe gain over portfolio_core ho",
+  "value": 0.5723,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "95% [-0.15, 1.30]"
+ },
+ {
+  "label": "core+meanrev_etf_opt_1540: Sharpe gain over portfolio_core dev",
+  "value": 0.115,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "95% [-0.26, 0.52]"
+ },
+ {
+  "label": "core+meanrev_etf_opt_1540: Sharpe gain over portfolio_core ho",
+  "value": 0.3886,
+  "unit": "Sharpe difference",
+  "source": "computed:<teams>/D_portfolio/a2_books.py",
+  "note": "95% [-0.05, 0.83]"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core estimated 1.0x look-through block21",
+  "value": 0.2112,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.86; median drawdown -0.158; P(>30%) 0.020"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core estimated 1.5x look-through block21",
+  "value": 0.7,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.86; median drawdown -0.236; P(>30%) 0.205"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core estimated 1.5x book-level block21",
+  "value": 0.7053,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.83; median drawdown -0.238; P(>30%) 0.210"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core estimated 2.0x look-through block21",
+  "value": 0.8989,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.85; median drawdown -0.311; P(>30%) 0.539"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core estimated 2.0x book-level block21",
+  "value": 0.9021,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.81; median drawdown -0.314; P(>30%) 0.552"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core estimated 3.0x look-through block21",
+  "value": 0.9929,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.84; median drawdown -0.447; P(>30%) 0.889"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core estimated 3.0x book-level block21",
+  "value": 0.9935,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.80; median drawdown -0.451; P(>30%) 0.895"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core half 1.0x look-through block21",
+  "value": 0.3364,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.43; median drawdown -0.176; P(>30%) 0.056"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core half 1.5x look-through block21",
+  "value": 0.7912,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.42; median drawdown -0.264; P(>30%) 0.339"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core half 1.5x book-level block21",
+  "value": 0.7956,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.40; median drawdown -0.266; P(>30%) 0.348"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core half 2.0x look-through block21",
+  "value": 0.9398,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.42; median drawdown -0.346; P(>30%) 0.672"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core half 2.0x book-level block21",
+  "value": 0.9441,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.38; median drawdown -0.350; P(>30%) 0.683"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core half 3.0x look-through block21",
+  "value": 0.998,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.41; median drawdown -0.495; P(>30%) 0.938"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core half 3.0x book-level block21",
+  "value": 0.9981,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.36; median drawdown -0.498; P(>30%) 0.941"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core zero 1.0x look-through block21",
+  "value": 0.5136,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe -0.00; median drawdown -0.203; P(>30%) 0.150"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) SPY nan 1.0x nan block21",
+  "value": 0.3517,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.78; median drawdown -0.172; P(>30%) 0.126"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) SPY half nan 1.0x nan block21",
+  "value": 0.4626,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.39; median drawdown -0.194; P(>30%) 0.169"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core estimated 1.0x look-through block63",
+  "value": 0.1991,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.86; median drawdown -0.163; P(>30%) 0.011"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core half 1.0x look-through block63",
+  "value": 0.3304,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.43; median drawdown -0.176; P(>30%) 0.038"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) portfolio_core zero 1.0x look-through block63",
+  "value": 0.5084,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe -0.00; median drawdown -0.202; P(>30%) 0.132"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) SPY nan 1.0x nan block63",
+  "value": 0.3579,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.78; median drawdown -0.179; P(>30%) 0.158"
+ },
+ {
+  "label": "P(drawdown>20% in 3y) SPY half nan 1.0x nan block63",
+  "value": 0.4764,
+  "unit": "probability",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "Sharpe 0.39; median drawdown -0.197; P(>30%) 0.191"
+ },
+ {
+  "label": "forward Sharpe portfolio_core haircut 1.0",
+  "value": 0.3832,
+  "unit": "judgement-based estimate",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "beta x 5% equity premium + shrunk residual, prior sd 0.3"
+ },
+ {
+  "label": "forward Sharpe portfolio_core haircut 0.5",
+  "value": 0.3035,
+  "unit": "judgement-based estimate",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "beta x 5% equity premium + shrunk residual, prior sd 0.3"
+ },
+ {
+  "label": "forward Sharpe core3+dec4|ERC|raw haircut 1.0",
+  "value": 0.6368,
+  "unit": "judgement-based estimate",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "beta x 5% equity premium + shrunk residual, prior sd 0.3"
+ },
+ {
+  "label": "forward Sharpe core3+dec4|ERC|raw haircut 0.5",
+  "value": 0.3994,
+  "unit": "judgement-based estimate",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "beta x 5% equity premium + shrunk residual, prior sd 0.3"
+ },
+ {
+  "label": "forward Sharpe core3+dec4|EW|raw haircut 1.0",
+  "value": 0.4884,
+  "unit": "judgement-based estimate",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "beta x 5% equity premium + shrunk residual, prior sd 0.3"
+ },
+ {
+  "label": "forward Sharpe core3+dec4|EW|raw haircut 0.5",
+  "value": 0.351,
+  "unit": "judgement-based estimate",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "beta x 5% equity premium + shrunk residual, prior sd 0.3"
+ },
+ {
+  "label": "forward Sharpe core3|EW|raw haircut 1.0",
+  "value": 0.3819,
+  "unit": "judgement-based estimate",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "beta x 5% equity premium + shrunk residual, prior sd 0.3"
+ },
+ {
+  "label": "forward Sharpe core3|EW|raw haircut 0.5",
+  "value": 0.2981,
+  "unit": "judgement-based estimate",
+  "source": "computed:<teams>/D_portfolio/a3_risk.py",
+  "note": "beta x 5% equity premium + shrunk residual, prior sd 0.3"
+ },
+ {
+  "label": "check ERC_2x_dev",
+  "value": 1.3175,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check ERC_2x_2022on",
+  "value": 0.2102,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check ERC_2x_all",
+  "value": 0.9235,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check L",
+  "value": 5.4295,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check maxgross",
+  "value": 4.7583,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check lev_dev_lt",
+  "value": 1.5829,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check lev_dev_bk",
+  "value": 0.9756,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check lev_2022on_lt",
+  "value": 0.4492,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check lev_2022on_bk",
+  "value": -0.0405,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check lev_all_lt",
+  "value": 1.1783,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check lev_all_bk",
+  "value": 0.6156,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check EW_2x_dev",
+  "value": 1.2037,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check EW_2x_2022on",
+  "value": 0.5913,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check EW_2x_all",
+  "value": 0.955,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check IV_2x_dev",
+  "value": 1.2618,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check IV_2x_2022on",
+  "value": 0.277,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check IV_2x_all",
+  "value": 0.9214,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ },
+ {
+  "label": "check rank",
+  "value": 0.1252,
+  "unit": "Sharpe / multiple / rank correlation",
+  "source": "computed:<teams>/D_portfolio/a4_checks.py",
+  "note": ""
+ }
+]

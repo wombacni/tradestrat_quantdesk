@@ -1,6 +1,13 @@
 # QuantDesk: project plan
 
-_Last updated: 13 Dec 2026_
+_Last updated: 22 Dec 2026_
+
+> **Direction, 22 Dec 2026.** After a review of all results the owner set the research direction: a two-part
+> book (a return-seeking part, where return from market exposure is acceptable if named as such, and a modest
+> uncorrelated part), technical and momentum work stays open, the method is unchanged, Bloomberg data later,
+> no live data. Three new research lines: small-cap quality, futures trend and carry, closed-end fund discounts.
+> The record is [research/department-review-2026-12/DECISION.md](research/department-review-2026-12/DECISION.md);
+> it takes precedence over the roadmap in section 5 where they differ.
 
 ## 1. Goal
 
@@ -122,6 +129,9 @@ synthetic smoke run. Merge to `main` and the dashboard rebuilds with real data.
   S&P 500 membership is in the local store since Dec 2026, delisted prices still need a paid vendor)
 
 ### Phase 2: more strategies
+_Superseded on 22 Dec 2026 by the research lines in the decision record (see the note at the top). The list
+below is kept as history; several items were tested since and failed (pairs discovery, residual momentum,
+short-term reversal, sector strategies)._
 - **Pairs:** automated pair *discovery* (cointegration screen within sectors), Kalman-filter
   hedge ratio instead of rolling OLS
 - **Momentum:** volatility-scaled cross-sectional momentum on single stocks, residual momentum

@@ -1,0 +1,321 @@
+[
+ {
+  "label": "IBS Sharpe, same close (impossible)",
+  "value": 1.01,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "SPY+QQQ, 2016-01-04 to 2026-12-11, frozen rule, 2 bp/side, excess of T-bill; 95% bootstrap 0.52 to 1.52"
+ },
+ {
+  "label": "IBS net return per trade, same close (impossible)",
+  "value": 38.1,
+  "unit": "bp",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "SPY+QQQ, 2016-01-04 to 2026-12-11, frozen rule, 2 bp/side, excess of T-bill"
+ },
+ {
+  "label": "IBS Sharpe, 15:40 decision, close fill",
+  "value": 0.78,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "SPY+QQQ, 2016-01-04 to 2026-12-11, frozen rule, 2 bp/side, excess of T-bill; 95% bootstrap 0.36 to 1.22"
+ },
+ {
+  "label": "IBS net return per trade, 15:40 decision, close fill",
+  "value": 32.1,
+  "unit": "bp",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "SPY+QQQ, 2016-01-04 to 2026-12-11, frozen rule, 2 bp/side, excess of T-bill"
+ },
+ {
+  "label": "IBS Sharpe, lag 1",
+  "value": 0.54,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "SPY+QQQ, 2016-01-04 to 2026-12-11, frozen rule, 2 bp/side, excess of T-bill; 95% bootstrap 0.02 to 1.15"
+ },
+ {
+  "label": "IBS net return per trade, lag 1",
+  "value": 21.3,
+  "unit": "bp",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "SPY+QQQ, 2016-01-04 to 2026-12-11, frozen rule, 2 bp/side, excess of T-bill"
+ },
+ {
+  "label": "Paired Sharpe difference 15:40 minus lag 1",
+  "value": 0.24,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_more.py",
+  "note": "95% -0.44 to 0.86: not proven"
+ },
+ {
+  "label": "Paired Sharpe difference same close minus 15:40",
+  "value": 0.23,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_more.py",
+  "note": "95% -0.16 to 0.60"
+ },
+ {
+  "label": "Mean absolute IBS change 15:40 to close",
+  "value": 0.118,
+  "unit": "IBS points",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "median 0.090"
+ },
+ {
+  "label": "Entry flag differs, 15:40 vs official bar",
+  "value": 10.9,
+  "unit": "% of symbol-days",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "598 of 5504; 404 entries shared, 324 only official, 274 only 15:40"
+ },
+ {
+  "label": "Return 15:40 to close on official-bar signal days",
+  "value": -24.9,
+  "unit": "bp",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "se 1.1; hindsight selection, not earnable"
+ },
+ {
+  "label": "Return 15:40 to close on 15:40 signal days",
+  "value": -2.9,
+  "unit": "bp",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "se 1.2"
+ },
+ {
+  "label": "Entry or exit flag differs, 15:38 vs official bar",
+  "value": 22.5,
+  "unit": "% of symbol-days",
+  "source": "computed:<teams>/C_execution/ibs_open_check.py",
+  "note": "timing alone, same consolidated tape, 2016-2026"
+ },
+ {
+  "label": "Four-ETF IBS Sharpe at lag 1, 2000-2007",
+  "value": 0.65,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "95% 0.08 to 1.26; frozen parameters were chosen on 2008-2021"
+ },
+ {
+  "label": "Four-ETF IBS Sharpe at lag 1, 2008-2021",
+  "value": 0.25,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "95% -0.22 to 0.79; frozen parameters were chosen on 2008-2021"
+ },
+ {
+  "label": "Four-ETF IBS Sharpe at lag 1, 2022-2026",
+  "value": 0.64,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "95% -0.10 to 1.47; frozen parameters were chosen on 2008-2021"
+ },
+ {
+  "label": "Four-ETF IBS Sharpe at lag 1, 2000-2026",
+  "value": 0.43,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "95% 0.07 to 0.79; frozen parameters were chosen on 2008-2021"
+ },
+ {
+  "label": "Trend in lag-1 net return per trade",
+  "value": 0.26,
+  "unit": "bp per trade per year",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "t 0.55, naive; no decay detected"
+ },
+ {
+  "label": "15:40 rule, trades with VIX above 30",
+  "value": 288,
+  "unit": "bp net per trade",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "only 36 trades of 569; previous-day VIX; clustered in few episodes"
+ },
+ {
+  "label": "15:40 rule, sum of excess returns",
+  "value": 44.1,
+  "unit": "%",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "2016-2026; 12.9% without the ten best days"
+ },
+ {
+  "label": "Intraday part of 15:40 held days",
+  "value": 15.8,
+  "unit": "bp per held day",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "2016-2021; se 5.3; all days 2.9"
+ },
+ {
+  "label": "Overnight part of 15:40 held days",
+  "value": 6.6,
+  "unit": "bp per held day",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "2016-2021; se 4.8; all days 5.4"
+ },
+ {
+  "label": "Buy close, sell next open: Sharpe",
+  "value": 0.08,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "new variant, 2016-2021 only, 15:40 decision"
+ },
+ {
+  "label": "Next-open form, SPY+QQQ Sharpe",
+  "value": 0.79,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_more.py",
+  "note": "new combination, 2016-2021; 95% 0.00 to 1.71; alpha t 0.69; close-to-close lag 1 on the same days 0.38"
+ },
+ {
+  "label": "Next-open form, four ETFs Sharpe 2000-2021",
+  "value": 0.67,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_more.py",
+  "note": "95% 0.33 to 1.01; alpha 4.5% a year, t 2.7; 2016-2021 alone alpha t 0.42"
+ },
+ {
+  "label": "Next-open form on MDY, IJR, RSP, VTI",
+  "value": 0.45,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_more.py",
+  "note": "2003-2021 at 5 bp, 95% 0.08 to 0.83; at 10 bp 0.15"
+ },
+ {
+  "label": "Development Sharpe, decision 22 minutes before the close",
+  "value": 0.6,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_more.py",
+  "note": "2016-2021; from a 30-point curve, exploratory; do not pick the best point"
+ },
+ {
+  "label": "Development Sharpe, decision 20 minutes before the close",
+  "value": 0.8,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_more.py",
+  "note": "2016-2021; from a 30-point curve, exploratory; do not pick the best point"
+ },
+ {
+  "label": "Development Sharpe, decision 12 minutes before the close",
+  "value": 1.41,
+  "unit": "Sharpe",
+  "source": "computed:<teams>/C_execution/ibs_more.py",
+  "note": "2016-2021; from a 30-point curve, exploratory; do not pick the best point"
+ },
+ {
+  "label": "Break-even cost, 15:40 rule",
+  "value": 17.5,
+  "unit": "bp per side",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "2016-2026, cost at which mean excess return is zero; charged 2 bp"
+ },
+ {
+  "label": "Record Sharpe at 8 times cost (16 bp a side)",
+  "value": 0.13,
+  "unit": "Sharpe",
+  "source": "record:history/snapshots/local-2026-12-22/meanrev_etf_opt_1540/costs.json",
+  "note": "2016-2021"
+ },
+ {
+  "label": "Official close vs last 1-minute bar, SPY / QQQ",
+  "value": [
+   1.2,
+   1.7
+  ],
+  "unit": "bp, mean absolute",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "signed mean on entry days 0.0 bp"
+ },
+ {
+  "label": "DAX replication of the price-seen-early reversal",
+  "value": -0.27,
+  "unit": "Sharpe",
+  "source": "record:docs/research/next-level/results/index_reversal_live/RESULT.md",
+  "note": "95% -0.75 to 0.25"
+ },
+ {
+  "label": "mom_rot_ndx100 information ratio vs QQQ",
+  "value": 0.42,
+  "unit": "IR",
+  "source": "record:history/snapshots/local-2026-12-22/mom_rot_ndx100/summary.json",
+  "note": "95% -0.08 to 0.93; 0.37 at double cost"
+ },
+ {
+  "label": "mom_rot_sp500 information ratio vs SPY",
+  "value": 0.25,
+  "unit": "IR",
+  "source": "record:history/snapshots/local-2026-12-22/mom_rot_sp500/summary.json",
+  "note": "95% -0.16 to 0.68; 0.21 at double cost"
+ },
+ {
+  "label": "Turnover, ndx100 / sp500 frozen rule",
+  "value": [
+   11.0,
+   14.4
+  ],
+  "unit": "x per year",
+  "source": "computed:<teams>/C_execution/mom_timing.py",
+  "note": "development, cost 0.55% / 0.72% a year at 5 bp"
+ },
+ {
+  "label": "ndx100 IR when rebalanced at month end -3, -1, 0, +1, +3",
+  "value": [
+   0.61,
+   0.69,
+   0.48,
+   0.56,
+   0.64
+  ],
+  "unit": "IR",
+  "source": "computed:<teams>/C_execution/mom_timing.py",
+  "note": "to 2021, frozen parameters (in sample); no difference of returns significant after 8 comparisons (largest |t| 1.97)"
+ },
+ {
+  "label": "sp500 IR when rebalanced at month end -3, -1, 0, +1, +3",
+  "value": [
+   0.44,
+   0.45,
+   0.36,
+   0.18,
+   0.17
+  ],
+  "unit": "IR",
+  "source": "computed:<teams>/C_execution/mom_timing.py",
+  "note": "to 2021, frozen parameters (in sample); no difference of returns significant after 8 comparisons (largest |t| 1.97)"
+ },
+ {
+  "label": "DAX opening range, gross / cost per trade",
+  "value": [
+   4.0,
+   1.14
+  ],
+  "unit": "bp",
+  "source": "computed:<teams>/C_execution/dax.py",
+  "note": "1744 trades, Oct 2016 to 2023"
+ },
+ {
+  "label": "DAX opening range break-even",
+  "value": 4.3,
+  "unit": "index points per round trip",
+  "source": "computed:<teams>/C_execution/dax.py",
+  "note": "development; 2.9 times the 1.5 points assumed"
+ },
+ {
+  "label": "DAX round-trip cost FDAX / FDXM / FDXS",
+  "value": [
+   1.17,
+   1.3,
+   1.76
+  ],
+  "unit": "index points",
+  "source": "web: interactivebrokers.com futures commissions, eurex.com contract pages; arithmetic by Team C",
+  "note": "1 point spread assumed plus fees of EUR 2.16 / 0.75 / 0.38 a side; IBKR tiers differ by entity"
+ },
+ {
+  "label": "Exploratory variants tried by Team C",
+  "value": 50,
+  "unit": "variants",
+  "source": "computed:<teams>/C_execution/ibs_analysis.py",
+  "note": "31 decision times, 3 overnight-only, 3 next-open, 1 feed stress, 8 month-end offsets, 2 tranche averages, 2 later open fills"
+ }
+]

@@ -1,0 +1,5 @@
+option,label,p_pass_6m,effort_days,data_cost_usd_month,p_useful_running_book_6m,note
+A,Stay the course: same space and protocol,0.10,10,0,0.00,"Team H judgement; central scenario of analysis.py gives 0.13 before real-world haircut; about 1 in 5 such passes would be false"
+B,Same method on new premia with bought data,0.20,25,200,0.30,"Team H judgement; Tier A bar unchanged; data = survivorship-free stocks + fundamentals + options or futures (estimate)"
+C,Premia allocator plus small moonshot budget,0.05,10,0,0.75,"Team H judgement; Tier A can only come from the moonshot; the allocator is judged on a separate pre-registered implementation bar"
+D,Allocator core plus niche-only moonshot with survivorship-free data,0.15,15,55,0.75,"Team H judgement; recommended; Norgate Platinum about USD 630 a year (secondary web source, verify)"
