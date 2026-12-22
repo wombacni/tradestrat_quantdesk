@@ -36,3 +36,73 @@ Tap a sector: detail view with its own address (`#market/sector/XLK`), back work
 Tap a stock: relative line against sector and market over the chosen horizon, a horizon table (stock, sector, market, difference, how unusual), risk (volatility now and usual, beta, drawdown, average daily range, 95% loss), volume, distance to 50- and 200-day average and 52-week high, and one plain sentence on why it is listed. Search (`>` Find) knows the stocks.
 
 Look: the existing calm terminal style, tabular figures, sign and position carry the meaning (not colour alone), readable at 375 px, keyboard and screen reader usable, no library, no build step.
+
+---
+
+# Build notes (22 Dec 2026)
+
+## Decisions that refine the design above
+
+1. **Members, sector and weight come from one file**: the iShares Core S&P 500 ETF (IVV) holdings, instead of a member list from
+   one source and sector and weight from the Russell 3000 file. One request, one date, weights are S&P 500 weights. If it fails, the
+   last good member list in the cache is used (its date is shown). Display names: NASDAQ Trader directory, `config/names.yaml` wins.
+2. **History: 26 months, not 18.** The 1-year horizon needs beta and residual volatility from the 252 sessions before it (505 closes).
+   Measured: 515 symbols, 569 sessions, 19 s.
+3. **"× usual" instead of "sigma" on the page.** z is shown as "3.1× its usual size"; 1× = one standard deviation of the stock's own
+   move after taking out the sector. Same vocabulary as "times a normal day" on the rest of the page.
+4. **Volume and volatility signals are measured against the typical stock of the day** (the cross-sectional median is taken out), so
+   an expiry Friday or a holiday week does not make all 500 stocks "unusual". Only increases count for the attention score.
+5. **Base rate from data, not only theory**: next to the 4.6% a normal distribution gives, the page shows how many stocks passed 2×
+   on a typical day of the past quarter.
+6. **"One-day jump" instead of "earnings-sized gap"**: we do not know the cause.
+7. **Relative line**: (stock / sector) rebased to 100. It compounds, the table shows simple differences in percentage points; the (i) text says so.
+   Stock against market = stock/sector line x sector/market line, so one line per stock is stored.
+8. **Leaders and laggards follow the chosen horizon** (rule: at least 1× usual in that direction, ranked by excess return, 8 per sector,
+   10 for the whole market). Unusual and largest do not depend on it.
+9. **Addresses** follow the existing router: `#/m/sector/XLK/<tab>/<horizon>`, `#/m/sector/market/...`, `#/m/stock/NVDA`.
+10. Two panes on the overview: sectors left, whole-market outliers right. Each sector row shows its bar **and every one of its
+    stocks as a tick on the same axis**, so an outlier is visible before anything is clicked.
+
+## Data contract: `site/data/radar/`
+
+Horizon arrays always have the order `["1d","1w","1m","3m","1y"]` = 1, 5, 21, 63, 252 sessions. Returns are fractions (0.0123 = 1.23%), total
+return (dividends included), 4 decimals. Missing = null. `z` values: 2 decimals.
+
+`index.json` (below 80 KB):
+```
+schema 1 · asof "2026-12-21" · generated_at · source · synthetic · stale (bool, set when publishing: a newer completed session exists)
+status {last_attempt, ok, message}
+universe {name, holdings_asof, members, companies, used, coverage, left_out: [{t, n, why}], left_out_counts {why: n}}
+horizons [...]  sessions [1,5,21,63,252]  base [date of the close each horizon starts from]
+market  {id "market", etf "SPY", name "Whole market", n, ret[5], up[5] (share of stocks that rose), beat[5] (share ahead of SPY), best[5], worst[5] (tickers or null)}
+sectors [{id "XLK", name, short, n, weight, ret[5], rel[5] (minus SPY), z[5] (against SPY), ahead[5] (share of its stocks ahead of the sector ETF),
+          up[5], best[5], worst[5] (first leader / first laggard against the sector, ticker or null), vol21, volp}]
+stocks  {t[], n[], s[] (index into sectors), r[] ([5 returns]), u[] (bit mask: bit i = |z| >= 2 against the sector on horizon i, bit 5+i = against the market)}
+lists   {unusual [t..], leaders {"1d": [t..], ...}, laggards {...}}      whole market, against SPY
+notes   {t: {why, tags[]}}      for every ticker in lists
+chance  {theory (4.55% of used), found[5], typical[5] (median daily count over the past quarter; null if too little history)}
+```
+`<ETF>.json`, e.g. `XLK.json`, and `market.json` with the same shape:
+```
+schema, asof, id, etf, name, short, synthetic, n, weight
+ret[5], rel[5], z[5], ahead[5], up[5], mret[5] (SPY)
+risk {same keys as a stock's risk block}
+days [63+1 dates]  weeks [~52 dates, every 5th session back from asof]
+line {d[], w[]}     sector ETF / SPY, first value of each = 100   (market.json: null)
+lists {unusual, leaders{h}, laggards{h}, largest}
+rows [{t, n, s (sector id), w (weight %), last (unadjusted close), ret[5], z[5] (against the sector), zm[5] (against the market),
+       beta, betam, vol21, vol252 (daily), volp (0..1), ewma (daily), dn (downside deviation, daily), atr (fraction of price), dd (now against the 52-week high close, <= 0),
+       mdd (deepest drawdown of the past year, <= 0), p52 (0..1 position in the 52-week range), var95 (1-day loss, > 0), rv (relative volume), rvz, volz,
+       d50, d200 (distance to the average, fraction), a50, a200 (same in average daily ranges),
+       score, why (short), say (one sentence), tags [text], in [lists it is on, e.g. "unusual","leaders:1m"], line {d[], w[]} (only if on a list)}]
+```
+Sector files hold every used stock of the sector; `market.json` holds the listed ones only and its lines are stock / SPY.
+
+## Status (keep current)
+
+- [x] Contract agreed, sources measured
+- [ ] risk_metrics.py + tests
+- [ ] radar.py, config/radar.yaml, workflow step + tests
+- [ ] page: overview panes, sector view, stock view, find, date line fix
+- [ ] independent check
+- [ ] docs (DASHBOARD.md, MARKET.md), CHANGELOG
