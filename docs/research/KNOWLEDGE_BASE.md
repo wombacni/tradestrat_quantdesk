@@ -371,7 +371,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 |---|---|---|---|---|---|
 | `pairs_coint` | Pairs trading, pairs picked by a statistics test | research record | 0.03 [-0.32, 0.39] Sharpe above T-bills | no edge; audit advice: hold | needed a price nobody could trade at |
 | `pairs_distance` | Pairs trading, pairs picked by closest price paths | research record | -0.89 [-1.36, -0.53] Sharpe above T-bills | loses; audit advice: retire | costs take it |
-| `pairs_vecm` | Cointegrated stock pairs with error correction, repaired version of a 2025 master's thesis | pre-registered test | -0.66 excess Sharpe (locked) | Tier C, did not pass | no edge before costs |
+| `pairs_vecm` | Cointegrated stock pairs with error correction, repaired version of a 2025 master's thesis | pre-registered test | -0.66 [-1.23, -0.11] excess Sharpe (locked) | Tier C, did not pass | no edge before costs |
 | `pairs_classic` | Classic pairs on hand-picked pairs (rolling hedge ratio) | removed early, no record | Sharpe -0.04 with 5 round trips in 20 years: the combined entry gate almost never opens. First published figure; no corrected record exists because p… | Replaced by pairs with discovery on 13 Dec 2026; kept in the config for comparison | chosen with hindsight |
 | `etf_basket_arbitrage` | ETF against its fitted constituent basket (XLK, XLE) | removed early, no record | No result was recorded. Removed the same day in release 0.7.0; the reason is written nowhere. | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
 

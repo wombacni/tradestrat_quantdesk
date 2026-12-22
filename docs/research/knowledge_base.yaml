@@ -3196,8 +3196,8 @@ entries:
   headline:
     metric: excess Sharpe (locked)
     value: -0.66
-    lo: null
-    hi: null
+    lo: -1.23
+    hi: -0.11
   benchmark: None (long and short)
   verdict: Tier C, did not pass
   failure_class: no_gross_edge
@@ -3206,13 +3206,16 @@ entries:
   reopen_if: Not stated in the published files. The desk has now failed with pairs four times (classic, cointegration, distance,
     error correction); another attempt needs a selection test that rejects unrelated price series, shown on made-up data
     first.
-  notes: Main holds the register rows, the locked reads and one line on the site. The pre-registration and RESULT.md are
-    on the branch research/technical only, with intervals and reasons in detail. Figures here are those of site/assets/programme-2026-12.js.
+  notes: 'Published on main on 23 Dec 2026 at the owner''s request: pre-registration, RESULT.md, result.json, the checks,
+    the research config and the code with its independent re-implementation. All three falsifiers of the pre-registration
+    are met; from 2017 the pairs earned nothing even before costs.'
   links:
-    doc: docs/research/next-level/locked_reads.csv
-    code: site/assets/programme-2026-12.js
+    prereg: docs/research/next-level/prereg/pairs_vecm.md
+    result: docs/research/next-level/results/pairs_vecm/RESULT.md
+    code: scripts/nl/tests_pairs_vecm
   sources:
-  - site/assets/programme-2026-12.js
+  - docs/research/next-level/results/pairs_vecm/RESULT.md
+  - docs/research/next-level/prereg/pairs_vecm.md
   - docs/research/next-level/locked_reads.csv
   - docs/research/next-level/registry.csv
 

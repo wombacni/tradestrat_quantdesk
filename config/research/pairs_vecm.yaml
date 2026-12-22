@@ -1,0 +1,54 @@
+# pairs_vecm: the constants of the frozen rule (docs/research/next-level/prereg/pairs_vecm.md with
+# docs/research/pairs/QUESTIONS.md, ruling P1). Not tunable: a changed number here is a different
+# rule. The grid, the costs and the periods stay in the front matter of the pre-registration.
+
+formation_days: 252            # "the last 252 sessions through F-1"
+closes_needed: 252             # closes on every one of these sessions through F-1
+min_close_raw: 5.0             # strictly above, on F-1
+dollar_volume_days: 60         # all 60 values needed (Q5)
+min_dollar_volume: 20000000    # strictly above, median of close_raw x split-adjusted volume (C11)
+
+adf_maxlag: 10                 # step 1: ADF with constant, lags by BIC
+adf_level: 0.05                # both p strictly above
+var_min_order: 1               # step 2: VAR order by BIC, 1 to 10; k = order - 1
+var_max_order: 10
+trace_crit: [15.4943, 3.8415]  # step 3: rank exactly 1 (Q2): first above, second not above
+beta_range: [0.2, 5.0]         # step 4, inclusive (Q4)
+alpha_level: 0.05              # two-sided, normal
+half_life_range: [2.0, 63.0]   # inclusive, and 0 < kappa < 1
+max_pairs: 20                  # step 5
+max_per_stock: 2
+
+# trading (frozen text and Q7 to Q13)
+cohort_months: 6               # trade for six months; six cohorts side by side, one sixth each
+pairs_per_cohort_slot: 20      # gross per pair = 1/20 of the cohort's capital
+entry_cap: 4.0                 # no entry at |z| >= 4, with and without a stop
+stop_level: 4.0                # "stop: four"
+half_level: 0.5                # "exit: half"
+no_price_sessions: 5           # then closed at the last price
+no_price_return: {long: -0.30, short: 0.0}
+# sub-periods of the development year table (reported only, fixed before any run)
+development_subperiods:
+  - ["2005-01-01", "2008-12-31"]
+  - ["2009-01-01", "2012-12-31"]
+  - ["2013-01-01", "2016-12-31"]
+whole_shares:
+  capital: 100000
+distance:                      # extra 2 (Q16), Gatev et al. 2006
+  pairs: 20
+  entry: 2.0
+
+# The replication set etf_pairs (Q14): what differs from the stock rule, and the frozen groups.
+funds:
+  closes_needed: 253           # "252 returns"
+  min_close_raw: null          # no price filter
+  dollar_volume_days: 63       # close x volume, both adjusted for splits only; all 63 needed
+  min_dollar_volume: 5000000
+  groups:
+    broad_us: [SPY, VTI, RSP, QQQ, DIA, IWM, MDY, IJR, IJH, IWB]
+    developed: [EFA, EWJ, EWG, EWU, EWQ, EWL, EWI, EWP, EWN, EWD, EWA, EWC, EWH, EWS]
+    emerging: [EEM, VWO, EWZ, EWW, EWY, EWT, EZA, FXI]
+    energy_materials: [XLE, OIH, XOP, XLB, XME, GDX]
+    financials_property: [XLF, KBE, KRE, IYR, VNQ, KIE]
+    technology_health: [XLK, SMH, SOXX, IGV, XLV, IBB, XBI, IHI]
+    consumer_industry: [XLY, XRT, XHB, ITB, XLP, XLI, IYT, ITA]

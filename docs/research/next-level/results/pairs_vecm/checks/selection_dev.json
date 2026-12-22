@@ -1,0 +1,274 @@
+{
+ "data_to": "2016-12-30",
+ "cohorts": 149,
+ "first_cohort": "2004-08-02",
+ "last_cohort": "2016-12-01",
+ "funnel_mean_per_refresh_by_year": {
+  "2004": {
+   "members": 287.2,
+   "eligible": 232.4,
+   "pairs": 3153.0,
+   "after_adf": 2841.6,
+   "after_rank": 125.0,
+   "after_vecm": 87.0,
+   "selected": 20.0
+  },
+  "2005": {
+   "members": 288.4,
+   "eligible": 250.5,
+   "pairs": 3604.7,
+   "after_adf": 3300.3,
+   "after_rank": 155.1,
+   "after_vecm": 106.0,
+   "selected": 20.0
+  },
+  "2006": {
+   "members": 299.9,
+   "eligible": 268.9,
+   "pairs": 4036.8,
+   "after_adf": 3610.2,
+   "after_rank": 186.1,
+   "after_vecm": 131.8,
+   "selected": 20.0
+  },
+  "2007": {
+   "members": 307.6,
+   "eligible": 289.7,
+   "pairs": 4661.9,
+   "after_adf": 4166.4,
+   "after_rank": 258.4,
+   "after_vecm": 158.1,
+   "selected": 20.0
+  },
+  "2008": {
+   "members": 320.3,
+   "eligible": 303.3,
+   "pairs": 5167.2,
+   "after_adf": 4379.3,
+   "after_rank": 402.0,
+   "after_vecm": 166.3,
+   "selected": 20.0
+  },
+  "2009": {
+   "members": 331.7,
+   "eligible": 310.1,
+   "pairs": 5275.4,
+   "after_adf": 4627.8,
+   "after_rank": 581.9,
+   "after_vecm": 414.1,
+   "selected": 20.0
+  },
+  "2010": {
+   "members": 343.4,
+   "eligible": 332.2,
+   "pairs": 6012.2,
+   "after_adf": 5039.2,
+   "after_rank": 398.1,
+   "after_vecm": 285.4,
+   "selected": 20.0
+  },
+  "2011": {
+   "members": 352.2,
+   "eligible": 342.2,
+   "pairs": 6396.7,
+   "after_adf": 5916.2,
+   "after_rank": 347.2,
+   "after_vecm": 210.3,
+   "selected": 20.0
+  },
+  "2012": {
+   "members": 363.7,
+   "eligible": 351.1,
+   "pairs": 6673.3,
+   "after_adf": 5914.8,
+   "after_rank": 377.3,
+   "after_vecm": 211.9,
+   "selected": 20.0
+  },
+  "2013": {
+   "members": 373.6,
+   "eligible": 362.5,
+   "pairs": 7071.3,
+   "after_adf": 6705.1,
+   "after_rank": 298.4,
+   "after_vecm": 227.3,
+   "selected": 20.0
+  },
+  "2014": {
+   "members": 381.8,
+   "eligible": 374.0,
+   "pairs": 7499.2,
+   "after_adf": 6692.8,
+   "after_rank": 314.9,
+   "after_vecm": 214.4,
+   "selected": 20.0
+  },
+  "2015": {
+   "members": 392.1,
+   "eligible": 385.4,
+   "pairs": 7976.7,
+   "after_adf": 7177.0,
+   "after_rank": 377.8,
+   "after_vecm": 183.6,
+   "selected": 20.0
+  },
+  "2016": {
+   "members": 410.2,
+   "eligible": 401.5,
+   "pairs": 8702.2,
+   "after_adf": 7982.8,
+   "after_rank": 508.8,
+   "after_vecm": 241.1,
+   "selected": 20.0
+  }
+ },
+ "cohorts_by_year": {
+  "2005": 12,
+  "2006": 12,
+  "2007": 12,
+  "2008": 12,
+  "2009": 12,
+  "2010": 12,
+  "2011": 12,
+  "2012": 12,
+  "2013": 12,
+  "2014": 12,
+  "2015": 12,
+  "2016": 12,
+  "2004": 5
+ },
+ "pairs_selected": {
+  "total": 2980,
+  "min": 20,
+  "mean": 20.0,
+  "max": 20,
+  "cohorts_with_20": 149
+ },
+ "same_company": {
+  "cohort_pairs": 0,
+  "which": {}
+ },
+ "open_bad_days": {
+  "selected_cohort_pairs_touching": 0,
+  "formation_window": {},
+  "trading_window": {},
+  "tickers_with_such_days": [
+   "CB",
+   "CNC",
+   "PLD"
+  ]
+ },
+ "schedule_counts": {
+  "half_literal": {
+   "cell_e1.5_half_none": {
+    "trades": 6786,
+    "trades_other_reading": 6558,
+    "trades_not_in_other": 588,
+    "trades_only_in_other": 360,
+    "entries_not_in_other": 228,
+    "entries_only_in_other": 0
+   },
+   "cell_e1.5_half_four": {
+    "trades": 7291,
+    "trades_other_reading": 7125,
+    "trades_not_in_other": 451,
+    "trades_only_in_other": 285,
+    "entries_not_in_other": 166,
+    "entries_only_in_other": 0
+   },
+   "cell_e2.0_half_none": {
+    "trades": 5135,
+    "trades_other_reading": 5003,
+    "trades_not_in_other": 386,
+    "trades_only_in_other": 254,
+    "entries_not_in_other": 132,
+    "entries_only_in_other": 0
+   },
+   "cell_e2.0_half_four": {
+    "trades": 5866,
+    "trades_other_reading": 5782,
+    "trades_not_in_other": 274,
+    "trades_only_in_other": 190,
+    "entries_not_in_other": 84,
+    "entries_only_in_other": 0
+   },
+   "cell_e2.5_half_none": {
+    "trades": 4074,
+    "trades_other_reading": 3994,
+    "trades_not_in_other": 270,
+    "trades_only_in_other": 190,
+    "entries_not_in_other": 80,
+    "entries_only_in_other": 0
+   },
+   "cell_e2.5_half_four": {
+    "trades": 5068,
+    "trades_other_reading": 5024,
+    "trades_not_in_other": 177,
+    "trades_only_in_other": 133,
+    "entries_not_in_other": 44,
+    "entries_only_in_other": 0
+   }
+  },
+  "stop_blocks_open_positions_only": {
+   "cell_e1.5_zero_four": {
+    "trades": 6406,
+    "trades_other_reading": 6459,
+    "trades_not_in_other": 5,
+    "trades_only_in_other": 58,
+    "entries_not_in_other": 5,
+    "entries_only_in_other": 58
+   },
+   "cell_e1.5_half_four": {
+    "trades": 7291,
+    "trades_other_reading": 7351,
+    "trades_not_in_other": 4,
+    "trades_only_in_other": 64,
+    "entries_not_in_other": 4,
+    "entries_only_in_other": 64
+   },
+   "cell_e2.0_zero_four": {
+    "trades": 5463,
+    "trades_other_reading": 5553,
+    "trades_not_in_other": 16,
+    "trades_only_in_other": 106,
+    "entries_not_in_other": 16,
+    "entries_only_in_other": 106
+   },
+   "cell_e2.0_half_four": {
+    "trades": 5866,
+    "trades_other_reading": 5961,
+    "trades_not_in_other": 15,
+    "trades_only_in_other": 110,
+    "entries_not_in_other": 15,
+    "entries_only_in_other": 110
+   },
+   "cell_e2.5_zero_four": {
+    "trades": 4879,
+    "trades_other_reading": 5018,
+    "trades_not_in_other": 41,
+    "trades_only_in_other": 180,
+    "entries_not_in_other": 41,
+    "entries_only_in_other": 180
+   },
+   "cell_e2.5_half_four": {
+    "trades": 5068,
+    "trades_other_reading": 5212,
+    "trades_not_in_other": 40,
+    "trades_only_in_other": 184,
+    "entries_not_in_other": 40,
+    "entries_only_in_other": 184
+   }
+  },
+  "missing_prices_over_12_cells": {
+   "legs_closed_after_5_sessions": 0,
+   "entries_without_a_price": 0,
+   "days_an_exit_waited": 0
+  },
+  "series_that_end_before_the_last_day": 0
+ },
+ "seconds": {
+  "load": 7.4,
+  "selection": 0.3,
+  "schedules": 6.1
+ }
+}

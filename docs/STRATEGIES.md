@@ -69,6 +69,8 @@ benchmark. No strategy passes. Details and reasons: `docs/research/next-level/co
 
 ## 1. Pairs trading (`quantdesk/strategies/pairs.py`)
 
+> **Note of 22 Dec 2026.** This section describes the first version of the rule and keeps its first results as history. The classic pairs rule has no corrected record of its own; it was replaced by the discovery versions of section 1b, which did not work either (`pairs_coint` 0.03, `pairs_distance` -0.89), and by `pairs_vecm` (Tier C, `docs/research/next-level/results/pairs_vecm/RESULT.md`). Four pairs designs have now failed. Corrected figures: the table at the top of this file. Advice per strategy: `docs/research/next-level/audit/AUDIT.md`. Entry with what would reopen it: `docs/research/knowledge_base.yaml`.
+
 **Idea.** Two securities driven by the same economics (KO/PEP, XOM/CVX, V/MA, EWA/EWC, HD/LOW)
 drift apart temporarily and then converge. Buy the cheap leg, short the rich leg, wait.
 
@@ -106,6 +108,8 @@ compared; cointegration holds up best in volatile periods. Krauss (2017, JES) su
 ---
 
 ## 1b. Pairs with discovery (`quantdesk/strategies/pairs_auto.py`)
+
+> **Note of 22 Dec 2026.** This section describes the first version of the rule and keeps its first results as history. Corrected headlines: `pairs_coint` Sharpe 0.03 [-0.32, 0.39], audit advice hold; `pairs_distance` -0.89 [-1.36, -0.53], retire. Where the text below says a variant "stays research", the audit's advice applies instead. Corrected figures: the table at the top of this file. Advice per strategy: `docs/research/next-level/audit/AUDIT.md`. Entry with what would reopen it: `docs/research/knowledge_base.yaml`.
 
 Two configured strategies of the family `pairs_auto`: **`pairs_coint`** (cointegration
 selection) and **`pairs_distance`** (the Gatev distance baseline).
@@ -232,6 +236,8 @@ Faff (2016); Engle & Granger (1987); Benjamini & Hochberg (1995); Krauss (2017).
 ---
 
 ## 2. Momentum pullback, short-term (`quantdesk/strategies/pullback.py`)
+
+> **Note of 22 Dec 2026.** This section describes the first version of the rule and keeps its first results as history. Corrected headline: `pullback_stocks_st` information ratio -0.16 [-0.52, 0.20] against its benchmark, -0.57 at double cost; audit advice retire. The stage table below is the first one and is out of date; "stays research" no longer holds. Corrected figures: the table at the top of this file. Advice per strategy: `docs/research/next-level/audit/AUDIT.md`. Entry with what would reopen it: `docs/research/knowledge_base.yaml`.
 
 Rebuilt in Dec 2026 (family `trend_pullback`, id `pullback_stocks_st`). The old version (strong
 run, one-third retrace, 20/50 MA cross, exit only below the correction low) never sold winners:
@@ -369,6 +375,8 @@ the correction-low stop can sit far below price after a long run.
 ---
 
 ## 3. Opening strategies (`quantdesk/strategies/opening.py`)
+
+> **Note of 22 Dec 2026.** This section describes the first version of the rule and keeps its first results as history. Corrected headlines: `open_us_orb` Sharpe -0.28, retire; `open_eu_orb` 0.51 [-0.10, 1.14] and 0.04 at double cost, hold; `orb_dax_futures` 0.49 [-0.10, 1.09] and 0.23 at double cost, hold. The review of 22 Dec judged the DAX rule not tradable on present evidence (CFD quotes, break-even 4.3 points a round trip). Corrected figures: the table at the top of this file. Advice per strategy: `docs/research/next-level/audit/AUDIT.md`. Entry with what would reopen it: `docs/research/knowledge_base.yaml`.
 
 Intraday strategies, flat every night. They return daily P&L directly instead of weights (their
 own fill simulation). Sessions in exchange-local time: US 09:30–16:00 New York, Europe
@@ -559,6 +567,8 @@ upper-bound-style approximation, not a test of the future.
 ---
 
 ## 3b. Qullamaggie swing setups (`quantdesk/strategies/qullamaggie.py`)
+
+> **Note of 22 Dec 2026.** This section describes the first version of the rule and keeps its first results as history. The first results below filled at the close that gave the signal and paid nothing on idle cash. The corrected records trade a day later and idle cash earns the T-bill. Corrected headlines: `qm_breakout` -0.33, `qm_episodic_pivot` -0.21, `qm_parabolic_short` -0.06; audit advice retire for all three. Corrected figures: the table at the top of this file. Advice per strategy: `docs/research/next-level/audit/AUDIT.md`. Entry with what would reopen it: `docs/research/knowledge_base.yaml`.
 
 Family `qullamaggie`, three strategies: **`qm_breakout`**, **`qm_episodic_pivot`** and
 **`qm_parabolic_short`**, each evaluated and judged on its own. A daily-bar approximation of
@@ -771,6 +781,8 @@ López de Prado (2014). Links in the module's `REFERENCES`.
 
 ## 3c. Mean reversion A: next-day reversal in index ETFs (`quantdesk/strategies/meanrev_index.py`)
 
+> **Note of 22 Dec 2026.** This section describes the first version of the rule and keeps its first results as history. The first results below filled at the close that gave the signal, which cannot be traded. Corrected headlines: `meanrev_index_etf` 0.30 (in sample), `meanrev_etf_fresh` -0.00, `meanrev_etf_book` -0.02, `meanrev_etf_opt` 0.79 [0.27, 1.33] at lag 1: audit advice retire for all four. The tradable form is `meanrev_etf_opt_1540` (decision at 15:40, Sharpe 0.80 [0.25, 1.38], advice improve). The exit variant called "the most promising change" below was judged on same-close fills; "stays research" no longer holds. The review found 96% of the 15:40 rule's alpha in 2020 and 2022. Corrected figures: the table at the top of this file. Advice per strategy: `docs/research/next-level/audit/AUDIT.md`. Entry with what would reopen it: `docs/research/knowledge_base.yaml`.
+
 Family `meanrev_index`, id `meanrev_index_etf`. Pre-registered on 13 Dec 2026: rules,
 thresholds and pass/fail criteria were fixed before any result was computed, with no
 parameter search. Reproduce with `python scripts/research_meanrev.py index` (about 10 s).
@@ -979,6 +991,8 @@ seen. More ETFs in one book do not help.
 
 ## 3d. Mean reversion B: weekly residual reversal in S&P 500 stocks (`quantdesk/strategies/residual_reversal.py`)
 
+> **Note of 22 Dec 2026.** This section describes the first version of the rule and keeps its first results as history. The first results below filled at the signal's close and paid nothing on idle cash; the corrected record trades a day later and idle cash earns the T-bill. Corrected headline: `resid_reversal_sp500` Sharpe -0.49 [-1.29, 0.15], -1.30 at double cost; audit advice retire, not "stays research". Corrected figures: the table at the top of this file. Advice per strategy: `docs/research/next-level/audit/AUDIT.md`. Entry with what would reopen it: `docs/research/knowledge_base.yaml`.
+
 Family `residual_reversal`, id `resid_reversal_sp500`. Pre-registered on 13 Dec 2026, with no
 parameter search. Reproduce with `python scripts/research_meanrev.py stocks` (about 1 min).
 Results are in `history/snapshots/local-2026-12/resid_reversal_sp500/`.
@@ -1116,6 +1130,8 @@ Velikov (2016, RFS), "A taxonomy of anomalies and their trading costs". Links in
 
 ## 3e. Momentum swing on index leaders (`quantdesk/swing.py`, research only)
 
+> **Note of 22 Dec 2026.** This section describes the first version of the rule and keeps its first results as history. Corrected headlines: `swing_ndx100` information ratio -1.04 [-1.49, -0.64], `swing_sp500` -0.57 [-1.07, -0.18]; audit advice retire for both. Corrected figures: the table at the top of this file. Advice per strategy: `docs/research/next-level/audit/AUDIT.md`. Entry with what would reopen it: `docs/research/knowledge_base.yaml`.
+
 Family `momentum_swing`, records `swing_ndx100` (benchmark QQQ) and `swing_sp500` (SPY), run 14 Dec 2026.
 Not registered as a strategy. The fair version of the owner's idea after sections 2 and 3b failed on
 the wrong ground: stop-order entries (not a close after an up day) on momentum leaders among large,
@@ -1213,6 +1229,8 @@ above. Needed from the shared modules: nothing (the composite rank is computed i
 ---
 
 ## 3f. Momentum rotation: the best-running stocks and ETFs (`quantdesk/strategies/momentum_rotation.py`, research only)
+
+> **Note of 22 Dec 2026.** This section describes the first version of the rule and keeps its first results as history. Corrected headlines (information ratio against the benchmark): `mom_rot_ndx100` 0.42 [-0.08, 0.93], `mom_rot_sp500` 0.25 [-0.16, 0.68], both advice improve; `mom_rot_sectors` -0.04, hold; `dual_momentum_etf` -0.29, improve. The trend-filter and volatility-target figures below are first results at same-close timing. This family is the desk's current focus (`docs/research/department-review-2026-12/DECISION.md`, section 9): return-seeking, beta about 1.3, alpha over QQQ plus the momentum factor unproven, stock data without delisted companies. Corrected figures: the table at the top of this file. Advice per strategy: `docs/research/next-level/audit/AUDIT.md`. Entry with what would reopen it: `docs/research/knowledge_base.yaml`.
 
 Family `momentum_rotation`, records `mom_rot_ndx100`, `mom_rot_sp500`, `mom_rot_sectors`,
 `dual_momentum_etf` in `history/snapshots/local-2026-12-14/`. Not registered as a live strategy.
@@ -1338,6 +1356,8 @@ Grinblatt (1999); Antonacci (2014). Links in the module's `REFERENCES`.
 
 ## 4. Parameter research (`quantdesk/research.py`)
 
+> **Note of 22 Dec 2026.** This section describes the first version of the rule and keeps its first results as history. The validation standard described here is still in use. For pre-registered tests it is extended by `docs/research/next-level/PROTOCOL.md` (timing, costs, the trial register, locked periods, the bar). Corrected figures: the table at the top of this file. Advice per strategy: `docs/research/next-level/audit/AUDIT.md`. Entry with what would reopen it: `docs/research/knowledge_base.yaml`.
+
 Each strategy's `research.grid` in the config lists alternative parameter values; every
 combination is backtested after each daily close (`--research`).
 
@@ -1388,6 +1408,8 @@ yardstick applies to every strategy; defaults are in the `validation:` section o
 ---
 
 ## 5. Strategy book (`quantdesk/portfolio.py`, research only)
+
+> **Note of 22 Dec 2026.** This section describes the first version of the rule and keeps its first results as history. The text below calls `portfolio_core` "lags_benchmark (IR -0.31)". The corrected record reads Sharpe 0.99 [0.49, 1.53] for 2010 to 2021 and 0.53 since 2022, verdict "not proven", advice improve; the review found about 70% of its excess return to be SPY exposure. `portfolio_multi` reads 1.15 [0.62, 1.68], advice retire (parts chosen with hindsight). Corrected figures: the table at the top of this file. Advice per strategy: `docs/research/next-level/audit/AUDIT.md`. Entry with what would reopen it: `docs/research/knowledge_base.yaml`.
 
 Records `portfolio_multi` (P2, five components) and `portfolio_core` (P3, parent `portfolio_multi`;
 promoted to its own record after P2 turned out to be 95% pairs) in
