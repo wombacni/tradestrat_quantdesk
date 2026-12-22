@@ -74,7 +74,23 @@ dot on its past-year range from the 1-year percentiles in `market.json`; a readi
 shows the value only) and **What stands out** (the signal sentences). *Rotation*: rotation map, flows,
 today vs S&P 500, risk-appetite spreads. *Volatility*: per-asset drill-down (`#/m/vol/<ticker>`) with
 expected ranges, daily moves against a normal day, normal-move history, volatility by horizon, and
-the list of all assets. Methods: [MARKET.md](MARKET.md).
+the list of all assets. Methods: [MARKET.md](MARKET.md). The date under the headline is the instant of the
+newest value on the page, in Berlin time; the Rotation page's intraday chart keeps its own session time and
+names the date when that session is not today.
+
+**Sector radar** (`assets/radar.js`, end of day, monitoring only; design [SECTOR_RADAR.md](SECTOR_RADAR.md)).
+*On the Overview*, between the tiles and the markets table: **Sectors** (one row per sector on one shared axis:
+a bar for the sector fund and a tick for each of its stocks, blue when unusual, a marker at the edge when off
+the scale; horizon 1D to 1Y; "against S&P 500" or "absolute"; strongest and weakest) and **Outliers** (unusual,
+leaders, laggards of the whole market), with one line saying how many unusual stocks chance alone would give.
+The "Sectors" tile jumps to it. Without radar files the panel is not there.
+*Sector view* `#/m/sector/<ETF|market>/<unusual|leaders|laggards|largest>/<1d|1w|1m|3m|1y>`: headline, the
+five horizons, the sector against the S&P 500, 3-month against 1-week scatter, and the sortable stock list.
+*Stock view* `#/m/stock/<ticker>/<horizon>`: relative line against sector and market, the five horizons with
+"× usual", risk figures. Changing tab or horizon replaces the address, opening a sector or stock adds one; the
+heading takes focus and the document title names the view. The find box opens a stock by exact ticker first
+and by name after everything else. On the radar's own tabs the arrow keys switch those tabs and leave the
+markets table alone.
 
 **Strategies** · the research desk (`#/strategies`, `assets/lab.js`), fed by `data/lab.json`. Top to bottom:
 a headline sentence from the data (how many strategies were tested, how many passed; the closest one and
@@ -145,6 +161,14 @@ Sharpe, deflated Sharpe, IS-vs-OOS scatter of every parameter set) · Returns.
 strategy's backtest per daily run, and the git commit timeline with tags.
 
 All times are shown in Berlin time (CET/CEST).
+
+## Sector radar data: `radar/`
+
+`data/radar/index.json` (universe, the eleven sectors, every stock's five returns and unusual bits, the
+whole-market lists, their reasons, the chance counts), `<ETF>.json` per sector and `market.json` (rows with
+figures, risk and, for listed stocks only, rebased relative lines). Fields, order of horizons and rounding:
+the data contract in [SECTOR_RADAR.md](SECTOR_RADAR.md). The page fetches the index after the markets page is
+drawn and a sector file when that view opens; missing figures show as "–".
 
 ## Research results: `summary.json`, `lab_log.csv`, `lab.json`
 
