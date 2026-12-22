@@ -8,6 +8,9 @@ module, run by the close job, hands the result back to the books:
   day's official close (no market order, no slippage);
 - the net quantity that went to the market is split over the books on the net side, in
   proportion to what each still needed, at the order's average fill price;
+- shares a book wanted and did not get (a partial fill, an expired or rejected order) stay in its
+  ledger as ``open``; the next trade job sends exactly them again, unless the book's rule decides
+  anew that day, which replaces them;
 - whatever the books and the broker do not agree on afterwards (partial fills, rejected orders,
   manual trades) is the explicit residual: ``reconcile`` returns it, nothing absorbs it.
 
@@ -29,8 +32,8 @@ def new_ledger(units: list[str], cash: dict[str, float], generation: int, asof: 
                initial_equity: float) -> dict:
     return {"version": 1, "generation": generation, "asof": asof,
             "initial_equity": float(initial_equity),
-            "units": {u: {"cash": float(cash.get(u, 0.0)), "pos": {}, "ever_traded": False}
-                      for u in units},
+            "units": {u: {"cash": float(cash.get(u, 0.0)), "pos": {}, "ever_traded": False,
+                          "open": {}} for u in units},
             "px": {}, "unallocated": {}}
 
 
@@ -59,6 +62,29 @@ def ledger_totals(led: dict) -> dict:
         for s, q in st["pos"].items():
             out[s] = out.get(s, 0.0) + q
     return {s: q for s, q in out.items() if abs(q) > 1e-9}
+
+
+def intended_positions(unit: dict) -> dict:
+    """What a unit would hold if its last decision had been filled: shares held plus ``open``. The
+    rules decide on this (a missed fill must not look like a different past decision)."""
+    out = dict(unit["pos"])
+    for s, q in (unit.get("open") or {}).items():
+        out[s] = out.get(s, 0.0) + q
+    return {s: q for s, q in out.items() if q > 1e-9}
+
+
+def missing_shares(doc: dict, rows: list[dict]) -> dict:
+    """``{unit: {symbol: signed shares}}`` of a day's intents that were not booked, for every unit
+    that decided or retried that day (an empty dict: complete, or the new decision needs nothing).
+    ``rows``: the allocation rows of that day."""
+    out: dict = {u: {} for u in doc.get("decided") or []}
+    for u, d in (doc.get("intents") or {}).items():
+        out[u] = {s: int(q) for s, q in d.items() if q}
+    for r in rows:
+        d = out.get(r["unit"], {})
+        if r["symbol"] in d:
+            d[r["symbol"]] -= int(round(float(r["qty"]))) * (1 if r["side"] == "buy" else -1)
+    return {u: {s: q for s, q in d.items() if q} for u, d in out.items()}
 
 
 def allocate_int(total: int, caps: dict) -> dict:
@@ -102,9 +128,11 @@ def apply_day(led: dict, day: str, intents: dict, fills: dict, close_px: dict
     """Book one day's intents into the ledger.
 
     ``intents``: ``{"intents": {unit: {symbol: signed shares}}, "cash_transfers": {unit: usd},
-    "ref_prices": {symbol: price}}``; ``fills``: ``{symbol: (signed filled shares, average
-    price)}`` of the day's net orders; ``close_px``: official closes. Returns the allocation rows
-    (``kind`` ``cross`` or ``exec``) and notes. Changes ``led`` in place."""
+    "ref_prices": {symbol: price}, "decided": [units whose rule decided that day]}``; ``fills``:
+    ``{symbol: (signed filled shares, average price)}`` of the day's net orders; ``close_px``:
+    official closes. Returns the allocation rows
+    (``kind`` ``cross`` or ``exec``) and notes; unfilled shares go to each unit's ``open``.
+    Changes ``led`` in place."""
     rows: list[dict] = []
     notes: list[str] = []
     for u, delta in (intents.get("cash_transfers") or {}).items():
@@ -140,14 +168,14 @@ def apply_day(led: dict, day: str, intents: dict, fills: dict, close_px: dict
                 _trade(led, u, s, q, float(p), "exec", day, rows)
             if take < net:
                 notes.append(f"{s}: net buy {net} shares, {take} filled; the books are short "
-                             f"{net - take} and plan again at the next close")
+                             f"{net - take}, sent again by the next trade job")
         elif net < 0:
             take = max(0, min(-E, -net))
             for u, q in allocate_int(take, {u: sells[u] - cs.get(u, 0) for u in sells}).items():
                 _trade(led, u, s, -q, float(p), "exec", day, rows)
             if take < -net:
                 notes.append(f"{s}: net sell {-net} shares, {take} filled; the books still hold "
-                             f"{-net - take} more than planned")
+                             f"{-net - take} more than planned, sent again by the next trade job")
         if (net == 0 and E) or (net > 0 and E > net) or (net < 0 and -E > -net) \
                 or (net > 0 > E) or (net < 0 < E):
             notes.append(f"{s}: filled {E:+d} against a net intent of {net:+d}; the difference "
@@ -155,6 +183,14 @@ def apply_day(led: dict, day: str, intents: dict, fills: dict, close_px: dict
     for s, (E, _p) in fills.items():
         if s not in per and E:
             notes.append(f"{s}: a fill of {int(E):+d} without an intent; it is in the residual")
+    decided = set(intents.get("decided") or [])
+    for u, m in missing_shares(intents, rows).items():
+        st = led["units"][u]
+        asked = (intents.get("intents") or {}).get(u, {})
+        # a unit that only repeated its open shares keeps those it could not order (no price)
+        keep = {} if u in decided else {s: q for s, q in (st.get("open") or {}).items()
+                                        if s not in asked}
+        st["open"] = {**keep, **m}
     for s, v in close_px.items():
         if v and v > 0:
             led["px"][s] = float(v)

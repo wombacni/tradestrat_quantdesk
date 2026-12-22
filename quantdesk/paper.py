@@ -16,16 +16,18 @@ assume, no execution risk; ``record``). One exception: the ETF reversal cannot t
 official close, so its model book (and the core book's reversal leg) decides on the 15:38 ET
 inputs that ``trade`` records in ``gen<N>/signals/<day>.json`` and fills at the close; a day without
 that file is a day without a decision. ``record`` also logs those IBS values against the official
-daily bar (``gen<N>/ibs_check.csv``). The ALPACA book sends the same signals as market-on-close
-orders to ONE Alpaca PAPER account (``trade``): every book decides its own share changes, the
-orders are NETTED per symbol, and a virtual ledger (``paper_ledger``) gives each book its shares
-and cash, crossing shares that two books swap at the official close and listing every
-difference to the broker as unallocated. A book whose config version and hash are not in
+daily bar (``gen<N>/ibs_check.csv``). The ALPACA book sends the same signals as market orders at
+about 15:38 ET (``alpaca.order_time_in_force``) to ONE Alpaca PAPER account (``trade``): every book
+decides its own share changes, the orders are NETTED per symbol, and a virtual ledger
+(``paper_ledger``) gives each book its shares and cash, crossing shares that two books swap at the
+official close and listing every difference to the broker as unallocated. Shares that were not
+filled stay ``open`` in the ledger and are sent again by the next trade job until the book is
+complete or decides anew. A book whose config version and hash are not in
 ``history/paper/approved.json`` is PENDING: modelled, but no orders (docs/PAPER_WORKFLOW.md).
 ``build`` writes ``site/data/paper.json`` from the committed ``history/paper/`` files.
 
 Safety: only the Alpaca paper API is ever used; ``trade --dry-run`` cannot reach the order
-endpoint; orders are whole-share, long-only, market-on-close, only in the symbols of the books;
+endpoint; orders are whole-share, long-only market orders, only in the symbols of the books;
 keys come from ``ALPACA_API_KEY`` / ``ALPACA_SECRET_KEY`` and are never logged or written.
 
 CLI: ``python -m quantdesk.paper signals | trade --dry-run|--execute | record | build | approve``.
@@ -74,6 +76,9 @@ ALPACA_COLS = ["date", "sleeve_equity", "ret", "nav", "pnl", "exposure", "n_pos"
 FILL_COLS = ["date", "sleeve", "symbol", "side", "qty", "fill_price", "fill_time", "ref_close",
              "slippage_bp"]
 ALLOC_COLS = ["date", "unit", "book", "symbol", "side", "qty", "price", "kind", "slippage_bp"]
+ORDER_COLS = ["date", "symbol", "side", "qty", "filled_qty", "status", "time_in_force",
+              "client_order_id"]
+ORDER_WORDS = {"day": "market", "cls": "market-on-close"}      # Alpaca time_in_force
 RECON_COLS = ["date", "symbol", "ledger_qty", "broker_qty", "residual"]
 
 
@@ -117,6 +122,9 @@ class Alpaca:
         if "paper-api.alpaca.markets" not in self.base:
             raise ValueError("only the Alpaca paper API may be used")
         self.data = cfg["alpaca"]["data_url"].rstrip("/")
+        self.tif = cfg["alpaca"].get("order_time_in_force", "cls")
+        if self.tif not in ORDER_WORDS:
+            raise ValueError(f"order_time_in_force must be one of {sorted(ORDER_WORDS)}")
         self.read_only = read_only
         self.http = http or requests.Session()
         self.headers = {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret}
@@ -164,7 +172,7 @@ class Alpaca:
 
     def submit(self, o: Order) -> dict:
         body = {"symbol": to_alpaca(o.symbol), "qty": str(o.qty), "side": o.side, "type": "market",
-                "time_in_force": "cls", "client_order_id": o.client_order_id}
+                "time_in_force": self.tif, "client_order_id": o.client_order_id}
         return self._req("POST", f"{self.base}/v2/orders", json=body)
 
     def _get_symbols(self, path: str, symbols: list[str], **params):
@@ -311,8 +319,8 @@ class Order:
     client_order_id: str
     reason: str = ""
 
-    def describe(self) -> str:
-        return (f"{self.side.upper():4s} {self.qty:>5d} {self.symbol:<6s} market-on-close "
+    def describe(self, kind: str = "market") -> str:
+        return (f"{self.side.upper():4s} {self.qty:>5d} {self.symbol:<6s} {kind} "
                 f"(ref {self.ref_price:,.2f}, about USD {self.qty * self.ref_price:,.0f}; "
                 f"{self.sleeve}; {self.reason})")
 
@@ -626,6 +634,22 @@ def fills_from_orders(orders: list[dict], sleeve_of: dict | None,
 
 
 # ----------------------------------------------------------------------------- build command
+def order_rows(orders: list[dict]) -> list[dict]:
+    """How each of our orders ended (``filled``, ``expired``, ``canceled``, ...), so that a missed
+    fill can be explained. Orders that are still working are left for the next run."""
+    rows = []
+    for o in orders:
+        cid, status = str(o["client_order_id"]), str(o.get("status", "")).lower()
+        day = re.match(rf"{CID_PREFIX}-(\d{{4}}-\d{{2}}-\d{{2}})-", cid)
+        if not day or status not in {"filled", *FAILED_STATES}:
+            continue
+        rows.append({"date": day.group(1), "symbol": o.get("symbol"), "side": o.get("side"),
+                     "qty": _f(o.get("qty")), "filled_qty": _f(o.get("filled_qty") or 0),
+                     "status": status, "time_in_force": o.get("time_in_force"),
+                     "client_order_id": cid})
+    return rows
+
+
 def fetch_benchmarks(symbols: list[str], start: str) -> dict:
     """Daily closes of the benchmarks from Yahoo (never committed); {} on failure."""
     try:
@@ -1000,7 +1024,18 @@ def load_rates(cfg: dict, hist: Path | None = None, given: pd.Series | None = No
 
 def load_ledger(cfg: dict, hist: Path | None = None) -> dict | None:
     p = gen_dir(cfg, hist) / "ledger.json"
-    return json.loads(p.read_text()) if p.exists() else None
+    if not p.exists():
+        return None
+    led = json.loads(p.read_text())
+    if any("open" not in st for st in led["units"].values()):
+        # written before unfilled shares were kept: derive them from the last booked day
+        q = intents_path(cfg, str(led.get("asof")), hist)
+        rows = read_rows(gen_dir(cfg, hist) / "allocations.csv", ALLOC_COLS)
+        rows = rows[rows["date"].astype(str) == str(led.get("asof"))].to_dict("records")
+        miss = L.missing_shares(json.loads(q.read_text()), rows) if q.exists() else {}
+        for u, st in led["units"].items():
+            st.setdefault("open", miss.get(u, {}))
+    return led
 
 
 def save_ledger(cfg: dict, led: dict, hist: Path | None = None) -> None:
@@ -1172,9 +1207,40 @@ def unit_rule_target(env: TradeEnv, book: str, pos: dict, force: bool
     return tgt, lines
 
 
+def retry_orders(unit: str, st: dict, prices: dict, blocked: set, attempts: dict, day: str
+                 ) -> tuple[list[Order], list[str]]:
+    """The shares the last decision of a unit asked for and did not get (``open``), once more.
+
+    Sells never exceed the shares held; buys never exceed the unit's cash plus today's repeated
+    sells, so a price that rose since the decision trims the last buy instead of overdrawing."""
+    orders, notes = [], []
+    budget = float(st["cash"])
+    for s, q in sorted((st.get("open") or {}).items(), key=lambda x: (x[1] > 0, x[0])):
+        px = prices.get(s)
+        if s in blocked:
+            notes.append(f"{s}: an order exists today, skipped (idempotent)")
+            continue
+        if not px or not math.isfinite(px) or px <= 0:
+            notes.append(f"{s}: no price, {abs(q):g} missing shares stay open")
+            continue
+        if q < 0:
+            n = int(min(-q, math.floor(float(st["pos"].get(s, 0.0)))))
+            budget += n * px
+        else:
+            n = int(min(q, max(0, math.floor(budget / px))))
+            budget -= n * px
+            if n < q:
+                notes.append(f"{s}: {q - n:g} of {q:g} missing shares no longer fit the cash")
+        if n > 0:
+            cid = client_order_id(day, unit, s, attempts.get(s, 0))
+            orders.append(Order(unit, s, "buy" if q > 0 else "sell", n, float(px), cid,
+                                "missing shares"))
+    return orders, notes
+
+
 def net_orders(intents: dict, today: str, attempts: dict, positions: dict, prices: dict
                ) -> tuple[list[Order], list[str]]:
-    """One market-on-close order per symbol from the books' signed share intents."""
+    """One market order per symbol from the books' signed share intents."""
     per: dict = {}
     for d in intents.values():
         for s, q in d.items():
@@ -1198,8 +1264,9 @@ def net_orders(intents: dict, today: str, attempts: dict, positions: dict, price
 
 
 def plan_core(env: TradeEnv, led: dict, book: str, allowed: set, blocked: set, attempts: dict,
-              px: dict, status_ok: bool, out) -> tuple[dict, dict]:
-    """Intents and cash transfers of the core book's sub-sleeves for today."""
+              px: dict, status_ok: bool, out) -> tuple[dict, dict, list[str]]:
+    """Intents and cash transfers of the core book's sub-sleeves for today, and the sub-sleeves
+    that decided (the others only repeat what is still open)."""
     cfg = env.cfg
     bc = cfg["books"][book]
     comps = bc["components"]
@@ -1207,7 +1274,7 @@ def plan_core(env: TradeEnv, led: dict, book: str, allowed: set, blocked: set, a
     eq = {c: L.unit_equity(led, u, px) for c, u in subs.items()}
     total = L.unit_equity(led, book, px) + sum(eq.values())
     flat = all(not led["units"][u]["pos"] and not led["units"][u]["ever_traded"]
-               for u in subs.values())
+               and not led["units"][u].get("open") for u in subs.values())
     core_reb = env.reb or (bool(bc.get("initial_rebalance")) and flat)
     weights = None
     if core_reb:
@@ -1220,14 +1287,15 @@ def plan_core(env: TradeEnv, led: dict, book: str, allowed: set, blocked: set, a
             + (", ".join(f"{c} {w:.1%}" for c, w in (weights or {}).items()) or "none yet"))
     intents: dict = {}
     transfers: dict = {}
+    decided: list[str] = []
     if not status_ok:
-        return intents, transfers
+        return intents, transfers, decided
     for c, u in subs.items():
         cbc = cfg["books"][c]
-        pos = led["units"][u]["pos"]
-        force = bool(cbc.get("initial_rebalance")) and not pos and \
-            not led["units"][u]["ever_traded"]
-        tgt, lines = unit_rule_target(env, c, pos, force)
+        st = led["units"][u]
+        pos, want = st["pos"], L.intended_positions(st)
+        force = bool(cbc.get("initial_rebalance")) and not want and not st["ever_traded"]
+        tgt, lines = unit_rule_target(env, c, want, force)
         for ln in lines:
             out(f"  [{c}] {ln.strip()}")
         equity = eq[c]
@@ -1237,26 +1305,27 @@ def plan_core(env: TradeEnv, led: dict, book: str, allowed: set, blocked: set, a
         elif core_reb and weights is not None and c not in weights:
             equity = 0.0
             transfers[u] = -eq[c]
+        if tgt is None and core_reb and want and eq[c] > 0:   # resize to the new share
+            tgt = {s: q * px.get(s, 0.0) / eq[c] for s, q in want.items()}
         if tgt is None:
-            if core_reb and pos and eq[c] > 0:       # resize the held positions to the new share
-                tgt = {s: q * px.get(s, 0.0) / eq[c] for s, q in pos.items() if q > 0}
-            else:
-                continue
-        syms = set(env.members.get(c) or universe_of(cfg, c, [], [])) | set(pos)
-        o, n = plan_sleeve_orders(u, tgt, syms, allowed, equity, 1.0, pos, env.last,
-                                  cbc["trade_tolerance"], blocked, attempts, env.today,
-                                  "core rebalance" if core_reb else "component rule")
+            o, n = retry_orders(u, st, env.last, blocked, attempts, env.today)
+        else:
+            decided.append(u)
+            syms = set(env.members.get(c) or universe_of(cfg, c, [], [])) | set(pos) | set(want)
+            o, n = plan_sleeve_orders(u, tgt, syms, allowed, equity, 1.0, pos, env.last,
+                                      cbc["trade_tolerance"], blocked, attempts, env.today,
+                                      "core rebalance" if core_reb else "component rule")
         for x in o:
             intents.setdefault(u, {})[x.symbol] = x.qty if x.side == "buy" else -x.qty
         for m in n:
             out(f"  note: {m}")
     if transfers:
         transfers[book] = -sum(transfers.values())
-    return intents, transfers
+    return intents, transfers, decided
 
 
 def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
-    """Send (or, with ``--dry-run``, print) the netted market-on-close orders of today."""
+    """Send (or, with ``--dry-run``, print) the netted market orders of today."""
     execute = bool(args.execute)
     if execute and (args.ignore_window or args.now):
         out("refused: --ignore-window and --now are for dry runs only")
@@ -1269,6 +1338,7 @@ def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
         out("refused: --execute needs a client that may write")
         return 2
     acfg = cfg["alpaca"]
+    tif = acfg.get("order_time_in_force", "cls")
     clock = client.clock()
     now = pd.Timestamp(args.now) if args.now else None
     ok, minutes, why = window_ok(clock, *acfg["window_minutes"], now=now)
@@ -1285,7 +1355,7 @@ def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
         today = pd.Timestamp(clock["next_open"]).tz_convert(ET).strftime("%Y-%m-%d")
     out(f"[{mode}] clock {ts:%Y-%m-%d %H:%M} ET, market open: {clock.get('is_open')}, "
         f"minutes to close: {minutes if minutes is None else round(minutes, 1)}")
-    if (minutes is not None and minutes < acfg["moc_cutoff_minutes"]) and ok:
+    if tif == "cls" and (minutes is not None and minutes < acfg["moc_cutoff_minutes"]) and ok:
         out(f"warning: only {minutes:.1f} min to the close; Alpaca's MOC cutoff is 15:50 ET")
     if pd.Timestamp(today) < pd.Timestamp(cfg["start"]):
         out(f"skipped: generation {cfg['generation']} starts {cfg['start']}")
@@ -1350,10 +1420,10 @@ def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
         today, (pd.Timestamp(today) + pd.offsets.MonthEnd(0)).strftime("%Y-%m-%d"))]
     reb = is_last_session_of_month(pd.Timestamp(today), sessions_later)
     rates, rsrc = load_rates(cfg)
-    held_syms = {s for st in led["units"].values() for s in st["pos"]}
+    held_syms = {s for st in led["units"].values() for s in [*st["pos"], *(st.get("open") or {})]}
     first_flat = [b for b in book_ids(cfg) if cfg["books"][b].get("initial_rebalance")
                   and not any(led["units"][u]["ever_traded"] or led["units"][u]["pos"]
-                              for u in units_of(cfg, b))]
+                              or led["units"][u].get("open") for u in units_of(cfg, b))]
     need_all = reb or bool(first_flat)
     syms = set(held_syms) | etf_symbols(cfg)
     if need_all:
@@ -1377,27 +1447,37 @@ def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
 
     intents: dict = {}
     transfers: dict = {}
+    decided: list[str] = []
     for b in book_ids(cfg):
         bc = cfg["books"][b]
         out(f"\n{b}:")
         if bc["type"] == "portfolio":
-            i2, t2 = plan_core(env, led, b, allowed, blocked, attempts, led["px"] | last,
+            i2, t2, d2 = plan_core(env, led, b, allowed, blocked, attempts, led["px"] | last,
                                status[b]["active"], out)
             intents.update(i2)
             transfers.update(t2)
+            decided += d2
             continue
-        pos = led["units"][b]["pos"]
-        force = bool(bc.get("initial_rebalance")) and not pos and not led["units"][b]["ever_traded"]
-        tgt, lines = unit_rule_target(env, b, pos, force)
+        st = led["units"][b]
+        pos, want = st["pos"], L.intended_positions(st)
+        force = bool(bc.get("initial_rebalance")) and not want and not st["ever_traded"]
+        tgt, lines = unit_rule_target(env, b, want, force)
         for ln in lines:
             out(ln)
-        if tgt is None or not status[b]["active"]:
+        if not status[b]["active"]:
             continue
-        eq = L.unit_equity(led, b, led["px"] | last)
-        syms_b = set(umap[b]) | set(pos)
-        o, n = plan_sleeve_orders(b, tgt, syms_b, allowed, eq, 1.0, pos, last,
-                                  bc["trade_tolerance"], blocked, attempts, today,
-                                  "rebalance" if reb else "rule")
+        if tgt is None:                 # no decision today: complete the last one
+            o, n = retry_orders(b, st, last, blocked, attempts, today)
+            if o:
+                out("  missing shares of the last decision: "
+                    + ", ".join(f"{x.side} {x.qty} {x.symbol}" for x in o))
+        else:
+            decided.append(b)
+            eq = L.unit_equity(led, b, led["px"] | last)
+            syms_b = set(umap[b]) | set(pos)
+            o, n = plan_sleeve_orders(b, tgt, syms_b, allowed, eq, 1.0, pos, last,
+                                      bc["trade_tolerance"], blocked, attempts, today,
+                                      "rebalance" if reb else "rule")
         for x in o:
             intents.setdefault(b, {})[x.symbol] = x.qty if x.side == "buy" else -x.qty
         for m in n:
@@ -1416,12 +1496,13 @@ def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
         f"{gross} gross intended shares in {sum(len(d) for d in intents.values())} book lines "
         f"(account equity {equity:,.0f} USD):")
     for o_ in all_orders:
-        out("  " + o_.describe())
+        out("  " + o_.describe(ORDER_WORDS[tif]))
     if not execute:
         return 0
     doc = {"version": 1, "generation": cfg["generation"], "date": today, "init": init,
            "books": {b: {"version": status[b]["version"], "hash": status[b]["hash"],
                          "active": status[b]["active"]} for b in book_ids(cfg)},
+           "decided": decided, "time_in_force": tif,
            "intents": intents, "cash_transfers": transfers,
            "ref_prices": {s: last[s] for d in intents.values() for s in d if s in last},
            "orders": [{"symbol": o_.symbol, "side": o_.side, "qty": o_.qty,
@@ -1433,10 +1514,13 @@ def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
             doc["intents"].setdefault(u, {}).update({s: q for s, q in d.items()
                                                      if s not in doc["intents"].get(u, {})})
         doc["init"] = old.get("init") or doc["init"]
+        doc["decided"] = sorted({*old.get("decided", []), *decided})
         doc["cash_transfers"] = {**old.get("cash_transfers", {}), **doc["cash_transfers"]}
         doc["ref_prices"] = {**old.get("ref_prices", {}), **doc["ref_prices"]}
         doc["orders"] = old.get("orders", []) + doc["orders"]
-    if doc["intents"] or doc["init"] or doc["cash_transfers"]:
+    # a decision that needs no order still has to replace what was open
+    replaced = any(led["units"][u].get("open") for u in decided)
+    if doc["intents"] or doc["init"] or doc["cash_transfers"] or replaced:
         jdump(p, doc)
     failures = 0
     for o_ in all_orders:
@@ -1502,9 +1586,11 @@ def update_ledger(cfg: dict, client, day: pd.Timestamp, frames: dict, hist: Path
     if not dates:
         return _alpaca_state(cfg, gd, raw, led)
     after = pd.Timestamp(dates[0] - pd.Timedelta(days=1), tz=ET).isoformat()
-    orders = [o for o in client.orders(after=after)
-              if str(o.get("client_order_id", "")).startswith(CID_PREFIX + "-")
-              and (o.get("status") != "canceled" or float(o.get("filled_qty") or 0) > 0)]
+    ours = [o for o in client.orders(after=after)
+            if str(o.get("client_order_id", "")).startswith(CID_PREFIX + "-")]
+    append_rows(gd / "orders.csv", order_rows(ours), ORDER_COLS, ["client_order_id"])
+    orders = [o for o in ours
+              if (o.get("status") != "canceled" or float(o.get("filled_qty") or 0) > 0)]
     frows = [f for f in fills_from_orders(orders, None, raw)
              if pd.Timestamp(f["date"]) >= pd.Timestamp(cfg["start"])]
     res.fills = append_rows(gd / "alpaca_fills.csv", frows, FILL_COLS,
@@ -1782,6 +1868,30 @@ def account_view(cfg: dict, gd: Path, books_state: dict, led: dict | None) -> di
     return out
 
 
+def open_view(cfg: dict, led: dict | None) -> dict | None:
+    """Shares the books asked for and did not get; None when every book is complete."""
+    if not led:
+        return None
+    books: dict = {}
+    for u, st in led["units"].items():
+        d = books.setdefault(L.unit_book(u), {})
+        for s, q in (st.get("open") or {}).items():
+            d[s] = d.get(s, 0) + q
+    books = {b: {s: q for s, q in d.items() if q} for b, d in books.items()}
+    books = {b: d for b, d in books.items() if d}
+    if not books:
+        return None
+    return {"asof": led.get("asof"), "books": books,
+            "shares": sum(abs(q) for d in books.values() for q in d.values())}
+
+
+def open_note(op: dict) -> str:
+    n, k = f"{op['shares']:,.0f}", len(op["books"])
+    return (f"Orders not filled: after the close of {op['asof']} the books are {n} shares away "
+            f"from what they ordered ({k} {'book' if k == 1 else 'books'}). The missing shares are "
+            f"ordered again in the next session, at that day's price.")
+
+
 def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
                 now: datetime | None = None) -> dict:
     hist = Path(hist or HISTORY)
@@ -1879,6 +1989,7 @@ def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
             "leaders": (state.get("leaders") or {}).get(bid),
         })
     bstate = {b["id"]: {"holdings": b["model"]["holdings"]} for b in books}
+    missing = open_view(cfg, led)
     return {"version": SCHEMA_VERSION, "generation": cfg["generation"],
             "generated": (now or now_utc()).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "start": cfg["start"], "asof": state.get("asof"),
@@ -1887,18 +1998,20 @@ def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
                             "history": cfg["alpaca"]["history_feed"]},
             "approval": {"approved_books": sum(1 for s in status.values() if s["active"]),
                          "books": len(status)},
-            "account": account_view(cfg, gd, bstate, led),
+            "account": {**account_view(cfg, gd, bstate, led), "open": missing},
             "archive": archive_gen1(hist),
-            "notes": ["Six books share ONE Alpaca paper account, each with an equal sleeve at the "
+            "notes": [*([open_note(missing)] if missing else []),
+                      "Six books share ONE Alpaca paper account, each with an equal sleeve at the "
                       "start (1/6). Orders are netted per symbol; a virtual ledger gives every "
                       "book its own shares and cash.",
                       "Model book: rules applied at daily closes, 5 bp per side on stocks and "
                       "ETF rotation, 2 bp (IWM 4 bp) on the reversal ETFs, no execution risk. "
                       "The reversal decides on the 15:38 ET snapshot and fills at the close.",
-                      "Alpaca book: market-on-close orders in a paper account; the intraday "
-                      "signal uses IEX bars, whose high and low can differ from the "
-                      "consolidated tape. A book awaiting approval is recorded as a model "
-                      "shadow and sends no orders.",
+                      "Alpaca book: market orders at about 15:38 ET in a paper account, so fills "
+                      "are about 20 minutes before the close; shares that are not filled are "
+                      "ordered again in the next session. The intraday signal uses IEX bars, "
+                      "whose high and low can differ from the consolidated tape. A book awaiting "
+                      "approval is recorded as a model shadow and sends no orders.",
                       "Implementation shortfall = Alpaca NAV minus model NAV (both 100 at the "
                       "first common close). Shares that two books swap on the same day cross "
                       "inside the ledger at the official close, without slippage."],
@@ -1921,7 +2034,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--config", default=str(CONFIG_PATH))
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("signals", help="print today's signals of all books (Yahoo daily bars)")
-    t = sub.add_parser("trade", help="netted market-on-close orders for today (Alpaca paper)")
+    t = sub.add_parser("trade", help="netted market orders for today (Alpaca paper)")
     g = t.add_mutually_exclusive_group(required=True)
     g.add_argument("--dry-run", action="store_true", help="print the orders, send nothing")
     g.add_argument("--execute", action="store_true", help="send the orders")

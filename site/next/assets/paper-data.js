@@ -94,6 +94,8 @@ export function holdingsOf(b) {
 export const fillsOf = (b) => (b.alpaca?.fills || []).slice().reverse();
 /** The bookings of all books, newest day first, each with its book. */
 export const allFills = (d) => (d?.books || []).flatMap((b) => fillsOf(b).map((f) => ({ ...f, book: b }))).sort((x, y) => String(y.date).localeCompare(String(x.date)));
+/** Shares the books ordered and did not get yet (0 when every book is complete). */
+export const openShares = (d) => (isNum(d?.account?.open?.shares) ? d.account.open.shares : 0);
 /** The shared account: net positions, names of several books, crossed shares, unallocated shares, equity. */
 export function accountOf(d) {
   const a = d?.account || {};
@@ -133,7 +135,7 @@ export const aboutHtml = (d) => `<p>${NOTE}</p><p>${startWord(d.start)}${stateOf
 
 export const EXPLAIN = {
   model: "The strategy's rules applied exactly at each daily close from free data, with research-assumed costs and no execution risk.",
-  alpaca: "The same signals sent as market-on-close orders to an Alpaca paper account, valued from the actual fills. Paper money only. Orders go in as market-on-close orders in the last minutes of each session.",
+  alpaca: "The same signals sent as market orders to an Alpaca paper account, valued from the actual fills. Paper money only. Orders go in about 20 minutes before the close; shares that are not filled are ordered again in the next session.",
   benchmark: (b) => `Simply holding ${esc(b.benchmark)} over the same days.`,
   shortfall: (sf) => `Implementation shortfall: the Alpaca book minus the model book over the same days. Negative means the paper account trailed the rules on paper, because of fills, slippage and timing.${sf && isNum(sf.cumulative) && sf.since ? ` Measured since ${dLong(sf.since)}.` : ""}`,
   navNoAccount: "The Alpaca line starts with its first fill.",

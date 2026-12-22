@@ -29,7 +29,9 @@ log = logging.getLogger(__name__)
 
 SP500_CONTENTS = "https://api.github.com/repos/fja05680/sp500/contents"
 SP500_RAW = "https://raw.githubusercontent.com/fja05680/sp500/master/{name}"
-SP500_FALLBACK_NAMES = ["S&P 500 Historical Components & Changes (Updated).csv",
+# newest name first; the source renamed the file in December 2026
+SP500_FALLBACK_NAMES = ["S&P 500 Historical Components.csv",
+                        "S&P 500 Historical Components & Changes (Updated).csv",
                         "S&P 500 Historical Components & Changes.csv"]
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={id}"
 

@@ -67,7 +67,7 @@ the history is in [research/HISTORY.md](research/HISTORY.md).
             │  5. quantdesk.paper record, build (close run) → paper.json                      │
             │  6. close run commits history/metrics.csv, history/paper/, data-quality log     │
             │  7. upload site/ → GitHub Pages                                                 │
-            │ paper.yml  (15:38 ET) quantdesk.paper trade → market-on-close orders, Alpaca    │
+            │ paper.yml  (15:38 ET) quantdesk.paper trade → market orders, Alpaca             │
             │ market-clock.yml      starts the runs on time (GitHub's own schedule is late)   │
             │ ci.yml                lint, tests, synthetic pipeline, paper-book change gate   │
             └─────────────────────────────────────────────────────────────────────────────────┘

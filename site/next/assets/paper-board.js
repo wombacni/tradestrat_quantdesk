@@ -4,10 +4,10 @@ import { registerBoard } from "./router.js";
 import { tile } from "./tiles.js";
 import { viz } from "./viz.js";
 import { bookLines } from "./charts.js";
-import { esc, isNum, fPct, fSgnPct, dir, dLong, infoBtn } from "./lab-kit.js";
+import { esc, isNum, fPct, fSgnPct, dir, dLong, infoBtn, thousands } from "./lab-kit.js";
 import {
   loadPaper, PAPER_TAG, bookLabel, shortBook, bookHref, isPending, hasRows, startWord, statusPill, stateOf, closesOf,
-  headline, returnsOf, bookSeries, allSeries, gapOf, investedOf, allFills, accountOf, aboutHtml,
+  headline, returnsOf, bookSeries, allSeries, gapOf, investedOf, allFills, accountOf, aboutHtml, openShares,
 } from "./paper-data.js";
 import { bookMini, gapRows, workColumns, positionBars, fillDots } from "./charts-paper.js";
 
@@ -222,7 +222,8 @@ function tileHtml(state, t, d) {
 function leadHtml(d, state) {
   const h1 = `<h1>${esc(headline(d))}</h1>`;
   if (state === "missing") return `<div class="lead wide pb-lead">${PAPER_TAG}${h1}</div>`;
-  const facts = [d.start ? startWord(d.start) : "", state === "running" && d.asof ? `as of ${dLong(d.asof)}` : ""].filter(Boolean);
+  const missing = openShares(d);
+  const facts = [d.start ? startWord(d.start) : "", state === "running" && d.asof ? `as of ${dLong(d.asof)}` : "", missing ? `${thousands(missing)} ordered ${missing === 1 ? "share" : "shares"} not filled yet` : ""].filter(Boolean);
   return `<div class="lead wide pb-lead">${PAPER_TAG}${h1}
     <p class="pb-facts">${facts.map((f) => `<span>${esc(f)}</span>`).join("")}${infoBtn("pb-about", "Paper book")}</p>
     <div class="info" id="pb-about">${aboutHtml(d)}</div></div>`;
