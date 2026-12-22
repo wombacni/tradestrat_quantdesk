@@ -98,11 +98,25 @@ rows [{t, n, s (sector id), w (weight %), last (unadjusted close), ret[5], z[5] 
 ```
 Sector files hold every used stock of the sector; `market.json` holds the listed ones only and its lines are stock / SPY.
 
+### Additions after the independent check (22 Dec 2026)
+
+- `own[5]` in every sector block (index and file, against SPY) and in every stock row (against the sector), `ownm[5]` in stock rows (against the market):
+  the return the benchmark's move does not explain, `exp(log return - beta x benchmark log return) - 1`, with the beta used for z. The page shows it as
+  "own move"; `z` ("x usual") is the size of **this** figure, not of the plain difference.
+- `index.listz {leaders {h: [zm..]}, laggards {h: [zm..]}}` parallel to `lists`, so a leader or laggard shows the reason for its own list and span.
+- `index.alias {"GOOG": "GOOGL", ...}`: merged share classes, for the find box.
+- `in` also carries the whole-market lists, prefixed `market:` (`market:laggards:1d`); such stocks have a line and a fitting `say`.
+- `weeks` has 52 points, the first exactly 252 sessions back. `market.json`: `rel` zeros, `z` null. Unusual lists need a signal of at least 2.
+  `members` counts listed lines, `companies` merged ones. Falls are tagged "one-day drop".
+- `chance` text: the honest comparison is `typical`; `theory` is the bell curve only.
+
 ## Status (keep current)
 
 - [x] Contract agreed, sources measured
-- [ ] risk_metrics.py + tests
-- [ ] radar.py, config/radar.yaml, workflow step + tests
-- [ ] page: overview panes, sector view, stock view, find, date line fix
-- [ ] independent check
-- [ ] docs (DASHBOARD.md, MARKET.md), CHANGELOG
+- [x] risk_metrics.py + tests
+- [x] radar.py, config/radar.yaml, workflow step + tests
+- [x] page: overview panes, sector view, stock view, find, date line fix
+- [x] independent check, first round (13 findings, figures of all 499 stocks confirmed)
+- [ ] fixes from the check (data: worker A, page: worker B), second look
+- [x] docs (DASHBOARD.md, MARKET.md), CHANGELOG
+- [ ] final: ruff, pytest, synthetic pipeline, screenshots
