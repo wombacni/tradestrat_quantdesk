@@ -29,7 +29,7 @@ import pandas as pd
 import yaml
 
 from . import risk_metrics as rm
-from . import universe
+from . import store, universe
 from .feeds import calendar
 from .providers import normalise_ticker
 from .providers.yahoo import YahooProvider, _split_batch
@@ -44,7 +44,7 @@ DEFAULT_CACHE = "history/market_cache/radar"
 EXCHANGE = "XNYS"
 RISK_KEYS = ["beta", "betam", "vol21", "vol252", "volp", "ewma", "dn", "atr", "dd", "mdd", "p52",
              "var95", "rv", "rvz", "volz", "d50", "d200", "a50", "a200"]
-PHRASE = {"1d": "on the day", "1w": "over the past week", "1m": "over the past month",
+PHRASE = {"1d": "in the last session", "1w": "over the past week", "1m": "over the past month",
           "3m": "over the past three months", "1y": "over the past year"}
 SHORT = {"1d": "1 day", "1w": "1 week", "1m": "1 month", "3m": "3 months", "1y": "1 year"}
 PREFER = ["1m", "1w", "3m", "1d", "1y"]          # horizon a leader or laggard is described on
@@ -136,11 +136,14 @@ def clean_name(security_name: str) -> str:
 
 
 def title_name(holdings_name: str) -> str:
-    """Fallback from the all-capitals name in the holdings file."""
-    words = str(holdings_name).split()
-    titled = [w if len(w) <= 3 and w not in ("THE", "AND", "INC", "CO", "LTD", "NEW", "AIR")
-              else w.capitalize() for w in words]
-    return clean_name(" ".join(titled).replace("Class", "Class"))
+    """Fallback from the all-capitals name in the holdings file. Short words and initials such as
+    AT&T, M&T or U.S. keep their capitals."""
+    def word(w: str) -> str:
+        if (len(w) <= 3 and w not in ("THE", "AND", "INC", "CO", "LTD", "NEW", "AIR")) \
+                or (len(w) <= 5 and ("&" in w or "." in w)):
+            return w
+        return w.capitalize()
+    return clean_name(" ".join(word(w) for w in str(holdings_name).split()))
 
 
 def directory_names(texts: dict[str, str]) -> dict[str, str]:
@@ -209,9 +212,10 @@ def load_members(cfg: dict, cache_dir: Path, get=http_get) -> dict:
     return out
 
 
-def merge_classes(members: list[dict], frames: dict[str, pd.DataFrame], cfg: dict) -> list[dict]:
+def merge_classes(members: list[dict], frames: dict[str, pd.DataFrame], cfg: dict,
+                  alias: dict | None = None) -> list[dict]:
     """One line per company: of several share classes keep the one with the larger value traded
-    over the last 63 sessions and add up the weights."""
+    over the last 63 sessions and add up the weights. ``alias`` collects merged -> kept."""
     by_t = {m["t"]: dict(m) for m in members}
     groups = [[t for t in g if t in by_t] for g in cfg["members"].get("share_classes", [])]
     taken = {t for g in groups for t in g}
@@ -222,11 +226,12 @@ def merge_classes(members: list[dict], frames: dict[str, pd.DataFrame], cfg: dic
     groups += list(by_name.values())
 
     def traded(t: str) -> float:
-        f = frames.get(t)
-        if f is None or f.empty:
+        try:
+            f = frames.get(t)
+            v = float((f["close"] * f["volume"]).iloc[-63:].mean())
+        except Exception:                            # no or unreadable bars: the other class
             return -1.0
-        v = (f["close"] * f["volume"]).iloc[-63:].mean()
-        return float(v) if np.isfinite(v) else -1.0
+        return v if np.isfinite(v) else -1.0
 
     for g in groups:
         if len(g) < 2:
@@ -236,6 +241,8 @@ def merge_classes(members: list[dict], frames: dict[str, pd.DataFrame], cfg: dic
         for t in g:
             if t != keep:
                 log.info("share classes: %s merged into %s", t, keep)
+                if alias is not None:
+                    alias[t] = keep
                 del by_t[t]
     return list(by_t.values())
 
@@ -345,6 +352,98 @@ def series_problem(frame: pd.DataFrame | None, splits: dict, asof: pd.Timestamp,
     return None
 
 
+# ---------------------------------------------------------------------------- calendar
+def session_index(frames: dict, stocks: list[str], asof: pd.Timestamp, cfg: dict
+                  ) -> pd.DatetimeIndex:
+    """The sessions the figures are computed on: the dates most listed stocks have a close for, as
+    far as the exchange calendar calls them sessions, plus ``asof``. A day nobody has (an
+    unscheduled closure) is not one, and one symbol's missing or extra row moves nothing."""
+    have = []
+    for t in stocks:
+        f = frames.get(t)
+        if f is not None and "close" in f and f["close"].notna().any():
+            have.append(f.index[f["close"].notna()])
+    if not have:
+        raise RadarError("no price data for any stock")
+    counts = pd.Series(1, index=have[0].append(have[1:])).groupby(level=0).sum().sort_index()
+    starts = pd.Series([ix[0] for ix in have]).value_counts().sort_index().cumsum()
+    listed = starts.reindex(counts.index.union(starts.index)).ffill().reindex(counts.index)
+    common = counts.index[counts >= cfg["checks"]["session_share"] * listed]
+    sessions = [d for d in common if calendar.is_session(EXCHANGE, d.date())]
+    if len(sessions) < len(common):
+        log.warning("%d days with prices for most stocks are not exchange sessions, ignored",
+                    len(common) - len(sessions))
+    return pd.DatetimeIndex(sorted({*sessions, asof}))
+
+
+def check_funds(frames: dict, funds: list[str], index: pd.DatetimeIndex, cfg: dict) -> None:
+    """The market and sector funds are what every figure is measured against: a session of the
+    window used that one of them lacks would give wrong figures, so the build fails."""
+    required = index[-cfg["checks"]["sessions_window"]:]
+    for e in funds:
+        f = frames.get(e)
+        have = pd.DatetimeIndex([]) if f is None else f.index[f["close"].notna()]
+        missing = required.difference(have)
+        if len(missing):
+            raise RadarError(f"{e} has no price for {missing[-1]:%Y-%m-%d} ({len(missing)} of the "
+                             f"last {len(required)} sessions missing)")
+
+
+# ---------------------------------------------------------------------------- corporate actions
+def apply_adjustments(frames: dict, splits: dict, cfg: dict) -> tuple[list, dict]:
+    """Distributions the provider does not record (config ``adjustments``: spin-offs, warrants):
+    the return of the ex-date is restated to include the value received, with the store's price
+    correction loader, which scales all earlier prices. Changes ``frames``; returns the adjusted
+    ``(ticker, date)`` pairs and ``{ticker: why}`` for those that cannot be adjusted."""
+    done, failed = [], {}
+    for entry in cfg.get("adjustments") or []:
+        t, day = entry["ticker"], pd.Timestamp(entry["date"])
+        f = frames.get(t)
+        try:
+            if f is None or f.empty or f.index[0] >= day or f.index[-1] < day:
+                continue                                # nothing on both sides of the ex-date
+            i = f.index.get_loc(day)
+            step = float(f["close"].iloc[i] / f["close"].iloc[i - 1])
+            full = step * (1 + float(entry["value"]) / float(f["close_raw"].iloc[i])) - 1
+            if not np.isfinite(full):
+                raise ValueError("no price around the ex-date")
+        except Exception as exc:
+            log.warning("%s: adjustment of %s not possible (%r)", t, day.date(), exc)
+            failed[t] = "a known spin-off could not be adjusted for"
+            continue
+        if day in splits.get(t, {}) or abs(full) >= abs(step - 1):
+            log.warning("%s: the adjustment of %s is not applied, the provider seems to include "
+                        "it now; check config/radar.yaml", t, day.date())
+            continue
+        frames[t] = store.apply_price_corrections(
+            f, [{"date": day, "action": "set_return", "value": full}], t)
+        done.append((t, day))
+    return done, failed
+
+
+def possible_breaks(frames: dict, tickers: list[str], splits: dict, known: list,
+                    index: pd.DatetimeIndex, cfg: dict) -> list[dict]:
+    """For the log only: large falls at the open without a split record, on moderate trading, in
+    the last year. An unrecorded spin-off looks like this, and so do some result days; a human
+    decides whether it belongs into ``adjustments``."""
+    c = cfg["checks"]
+    since = index[-c["gap_warn_sessions"]:][0]
+    out = []
+    for t in tickers:
+        f = frames[t]
+        gap = f["open"] / f["close"].shift(1) - 1
+        value = f["close"] * f["volume"]
+        usual = value.shift(1).rolling(63, min_periods=20).mean()
+        times = value / usual.where(usual > 0)
+        hit = (gap <= -c["gap_warn"]) & (times < c["gap_warn_volume"]) & (gap.index >= since)
+        for day in gap.index[hit.to_numpy()]:
+            if day not in splits.get(t, {}) and (t, day) not in known:
+                out.append({"t": t, "date": day.strftime("%Y-%m-%d"),
+                            "gap": round(float(gap[day]), 3),
+                            "volume": round(float(times[day]), 1)})
+    return out
+
+
 # ============================================================================ metrics
 def compute(close, high, low, volume, x_sec, x_mkt, cfg: dict, baseline: dict | None = None
             ) -> dict:
@@ -356,8 +455,10 @@ def compute(close, high, low, volume, x_sec, x_mkt, cfg: dict, baseline: dict | 
     out: dict = {"lr": lr}
     for key, h in w["horizons"].items():
         out["ret_" + key] = rm.period_return(close, h)
-        out["z_" + key] = rm.excess_z(lr, x_sec, h, w["beta"], w["beta_min"])
-        out["zm_" + key] = rm.excess_z(lr, x_mkt, h, w["beta"], w["beta_min"])
+        out["own_" + key], out["z_" + key] = rm.excess_move(lr, x_sec, h, w["beta"],
+                                                            w["beta_min"])
+        out["ownm_" + key], out["zm_" + key] = rm.excess_move(lr, x_mkt, h, w["beta"],
+                                                              w["beta_min"])
     year, ymin, rng = w["year"], w["year_min"], w["range_min"]
     out["rv"] = rm.relative_volume(volume, w["rv_short"], w["rv_long"], w["rv_long_min"])
     out["vol21"] = rm.realised_vol(lr, w["vol_short"], w["vol_short_min"])
@@ -372,7 +473,7 @@ def compute(close, high, low, volume, x_sec, x_mkt, cfg: dict, baseline: dict | 
     out["volp"] = rm.percentile_in_window(out["vol21"], year, ymin)
     out["ewma"] = rm.ewma_vol(lr, w["ewma_lambda"])
     out["dn"] = rm.downside_deviation(lr, year, ymin)
-    out["atr"] = rm.atr_pct(high, low, close, w["atr"])
+    out["atr"] = rm.atr_pct(high, low, close, w["atr"], w["atr_min"])
     out["dd"] = rm.drawdown_now(close, year, rng)
     out["mdd"] = rm.max_drawdown(close, year, rng)
     out["p52"] = rm.range_position(close, year, rng)
@@ -380,8 +481,9 @@ def compute(close, high, low, volume, x_sec, x_mkt, cfg: dict, baseline: dict | 
     out["beta"] = rm.rolling_beta(lr, x_sec, w["beta"], ymin)[0]
     out["betam"] = rm.rolling_beta(lr, x_mkt, w["beta"], ymin)[0]
     for n in (50, 200):
-        out[f"d{n}"] = rm.distance_to_ma(close, n)
-        out[f"a{n}"] = rm.distance_to_ma_atr(close, out["atr"], n)
+        least = w["ma_min"][n]                       # a single missing bar does not blank it
+        out[f"d{n}"] = rm.distance_to_ma(close, n, least)
+        out[f"a{n}"] = rm.distance_to_ma_atr(close, out["atr"], n, least)
     return out
 
 
@@ -429,7 +531,9 @@ def typical_counts(z: dict[str, pd.DataFrame], cfg: dict) -> tuple[list, list]:
 
 
 # ============================================================================ wording
-def _move(x: float) -> str:
+def _move(x: float | None) -> str:
+    if x is None:
+        return "has no figure"
     if abs(x) < 0.0005:
         return "was flat"
     return f"{'rose' if x > 0 else 'fell'} {abs(x) * 100:.1f}%"
@@ -484,78 +588,93 @@ def tags_for(row: dict, cfg: dict, new: bool) -> list[str]:
     return out
 
 
-def pick_reason(row: dict, on: list[str], cfg: dict) -> tuple[str, str | None]:
-    """(kind, horizon) of the main reason: the strongest signal if it is unusual, else the list
-    the stock is on. ``on`` holds entries like ``"leaders:1m"``, ``"largest"``."""
+def pick_reason(row: dict, on: list[str], cfg: dict) -> tuple[str, str | None, bool]:
+    """(kind, horizon, against the market?) of the main reason: the strongest signal if it is
+    unusual, else the sector list the stock is on, else the whole-market list. ``on`` holds entries
+    like ``"leaders:1m"``, ``"largest"``, ``"market:laggards:1d"``."""
     if row["base"] >= cfg["lists"]["unusual_min"]:
         kind = row["signal"]
-        return ("move", kind) if kind in PHRASE else (kind, None)
-    for h in PREFER:
-        if f"leaders:{h}" in on:
-            return "lead", h
-        if f"laggards:{h}" in on:
-            return "lag", h
+        return ("move", kind, False) if kind in PHRASE else (kind, None, False)
+    for prefix, market in (("", False), ("market:", True)):
+        for h in PREFER:
+            if f"{prefix}leaders:{h}" in on:
+                return "lead", h, market
+            if f"{prefix}laggards:{h}" in on:
+                return "lag", h, market
     if "largest" in on:
-        return "largest", None
-    return "none", None
+        return "largest", None, False
+    market = bool(on) and all(x.startswith("market:") for x in on)
+    return ("largest" if "market:largest" in on else "none"), None, market
 
 
-def describe(row: dict, on: list[str], cfg: dict, market: bool = False) -> tuple[str, str]:
-    """(short reason, one or two sentences). ``market`` compares leaders, laggards and the
-    largest with the S&P 500 instead of the sector."""
-    kind, h = pick_reason(row, on, cfg)
+def _versus(r: float | None, ref: float | None, bench: str, when: str = "") -> str | None:
+    """'it rose 2.0% <when> while the sector rose 1.0%', without what is missing."""
+    if r is None:
+        return None
+    text = f"it {_move(r)}{' ' + when if when else ''}"
+    return text if ref is None else f"{text} while {bench} {_move(ref)}"
+
+
+def describe(row: dict, on: list[str], cfg: dict) -> tuple[str, str]:
+    """(short reason, one or two sentences). Every figure may be missing."""
+    kind, h, market = pick_reason(row, on, cfg)
     bench = "the S&P 500" if market else "the sector"
     ref = row["mret"] if market else row["sret"]
 
     if kind == "move":
-        r, b, z = row["ret"][h], row["sret"][h], row["z"][h]
-        first = f"Listed because it {_move(r)} {PHRASE[h]} while the sector {_move(b)}."
-        raw = np.log1p(r) - np.log1p(b)
-        beta = row["beta_h"].get(h)
-        adj = np.log1p(r) - beta * np.log1p(b) if beta is not None else raw
+        r, b, own, z = row["ret"][h], row["sret"][h], row["own"][h], row["z"][h]
+        known = r is not None and b is not None
+        first = (f"Listed because it {_move(r)} {PHRASE[h]} while the sector {_move(b)}." if known
+                 else f"Listed because of an unusual move {PHRASE[h]}.")
+        if own is None or z is None:
+            return f"unusual move, {SHORT[h]}", first
         times = f"{abs(z):.1f}"
-        if np.sign(adj) != np.sign(raw):
-            word = "better" if z > 0 else "worse"
-            return (f"{word} than expected, {SHORT[h]}",
-                    f"{first} Given how it usually moves with the sector, that is {word} than "
-                    f"expected, by {times} times its usual gap.")
-        short = f"{'ahead of' if z > 0 else 'behind'} sector, {SHORT[h]}: {times}× usual"
-        if abs(raw) > 0 and 0.75 <= adj / raw <= 1.33:
-            return short, f"{first} The gap is {times} times its usual size."
-        return short, (f"{first} Allowing for how it usually moves with the sector, the gap is "
-                       f"{times} times its usual size.")
-
-    week = f"it {_move(row['ret']['1w'])} in that week while the sector {_move(row['sret']['1w'])}"
-    if kind == "volume":
-        if row["rv"] >= 1.3:
-            return (f"volume {row['rv']:.1f}× normal",
-                    f"Listed because it traded {row['rv']:.1f} times its normal volume over the "
-                    f"past five sessions; {week}.")
-        return ("volume high for the week",
-                f"Listed because its trading volume over the past five sessions, {row['rv']:.1f} "
-                f"times normal, is unusually high for it next to other stocks; {week}.")
-    if kind == "volatility":
-        now, usual = row["vol21"] * 100, row["vol252"] if row["vol252"] is not None else None
-        if usual is not None and now > usual * 100:
-            text = (f"Listed because its daily swings have grown: about {now:.1f}% on a typical "
-                    f"day over the past month, against {usual * 100:.1f}% over the past year.")
+        if known and np.sign(own) != np.sign(r - b):
+            short = f"{'better' if z > 0 else 'worse'} than expected, {SHORT[h]}: {times}× usual"
         else:
-            text = (f"Listed because its daily swings, about {now:.1f}% on a typical day over the "
-                    "past month, are large for it next to other stocks.")
+            short = f"{'ahead of' if z > 0 else 'behind'} sector, {SHORT[h]}: {times}× usual"
+        return short, (f"{first} Its own move, after allowing for how it usually follows the "
+                       f"sector, was {own * 100:+.1f}%: {times} times its usual size.")
+
+    week = _versus(row["ret"]["1w"], row["sret"]["1w"], "the sector", "in that week")
+    week = f"; {week}." if week else "."
+    if kind == "volume":
+        rv = row["rv"]
+        if rv is not None and rv >= 1.3:
+            return (f"volume {rv:.1f}× normal",
+                    f"Listed because it traded {rv:.1f} times its normal volume over the past "
+                    f"five sessions{week}")
+        level = "" if rv is None else f", {rv:.1f} times normal,"
+        return ("volume high for the week",
+                f"Listed because its trading volume over the past five sessions{level} is "
+                f"unusually high for it next to other stocks{week}")
+    if kind == "volatility":
+        now, usual = row["vol21"], row["vol252"]
+        if now is None:
+            text = "Listed because its daily swings are large for it next to other stocks."
+        elif usual is not None and now > usual:
+            text = (f"Listed because its daily swings have grown: about {now * 100:.1f}% on a "
+                    f"typical day over the past month, against {usual * 100:.1f}% over the past "
+                    "year.")
+        else:
+            text = (f"Listed because its daily swings, about {now * 100:.1f}% on a typical day "
+                    "over the past month, are large for it next to other stocks.")
         return "swinging more than usual", text
     if kind in ("lead", "lag"):
         word = "strongest" if kind == "lead" else "weakest"
         where = "against the S&P 500" if market else "in its sector"
+        figures = _versus(row["ret"][h], ref[h], bench)
         return (f"{word} {'vs S&P 500' if market else 'in sector'}, {SHORT[h]}",
-                f"Listed because it is among the {word} {where} {PHRASE[h]}: it "
-                f"{_move(row['ret'][h])} while {bench} {_move(ref[h])}.")
-    month = f"Over the past month it {_move(row['ret']['1m'])} while {bench} {_move(ref['1m'])}."
+                f"Listed because it is among the {word} {where} {PHRASE[h]}"
+                + (f": {figures}." if figures else "."))
+    month = _versus(row["ret"]["1m"], ref["1m"], bench)
+    month = f" Over the past month {month}." if month else ""
     if kind == "largest":
         group = "in the S&P 500" if market else "in the sector"
         return ("one of the largest",
                 f"Listed because it is one of the largest companies {group}. Nothing else stands "
-                f"out today. {month}")
-    return "nothing stands out", f"Nothing stands out today. {month}"
+                f"out in the latest data.{month}")
+    return "nothing stands out", f"Nothing stands out in the latest data.{month}"
 
 
 # ============================================================================ payload
@@ -620,11 +739,36 @@ def roll_state(state: dict | None, asof: str, unusual: list[str]) -> tuple[dict,
     return new, None if previous is None else set(previous.get("unusual", []))
 
 
+BROKEN = "could not be processed (see the build log)"
+
+
+class _BadStocks(Exception):
+    """Stocks whose figures or texts could not be made: build again without them."""
+
+    def __init__(self, why: dict[str, str]):
+        super().__init__(", ".join(why))
+        self.why = why
+
+
 def build_payload(members: list[dict], frames: dict, splits: dict, asof: date, cfg: dict,
                   state: dict | None = None, holdings_asof: str | None = None,
                   generated_at: str | None = None, synthetic: bool = False
                   ) -> tuple[dict, dict, dict]:
-    """Members and bars -> ``(files, state, info)``; ``files`` maps file name to JSON object."""
+    """Members and bars -> ``(files, state, info)``; ``files`` maps file name to JSON object.
+
+    One odd stock never stops the build: it is left out, counted and logged.
+    """
+    skip: dict[str, str] = {}
+    while True:
+        try:
+            return _payload(members, frames, splits, asof, cfg, state, holdings_asof,
+                            generated_at, synthetic, skip)
+        except _BadStocks as bad:
+            skip = {**skip, **bad.why}                # each round excludes at least one more
+
+
+def _payload(members, frames, splits, asof, cfg, state, holdings_asof, generated_at, synthetic,
+             skip):
     keys = list(cfg["windows"]["horizons"])
     sessions = [cfg["windows"]["horizons"][k] for k in keys]
     asof_ts = pd.Timestamp(asof)
@@ -632,20 +776,37 @@ def build_payload(members: list[dict], frames: dict, splits: dict, asof: date, c
               for t, f in frames.items() if f is not None and len(f)}
     bench = cfg["market"]["etf"]
     etfs = list(cfg["sectors"])
-    for e in [bench, *etfs]:
+    funds = [bench, *etfs]
+    for e in funds:
         f = frames.get(e)
         if f is None or f.empty or f.index[-1] != asof_ts or not np.isfinite(f["close"].iloc[-1]):
             raise RadarError(f"no price for {e} on {asof}")
-    index = pd.DatetimeIndex(frames[bench].index)
+    index = session_index(frames, [m["t"] for m in members], asof_ts, cfg)
+    check_funds(frames, funds, index, cfg)
+    frames = {t: f[f.index.isin(index)] for t, f in frames.items()}
+    adjusted, unadjusted = apply_adjustments(frames, splits, cfg)
 
-    lines = len(members)
-    members = merge_classes(members, frames, cfg)
+    lines, alias = len(members), {}
+    members = merge_classes(members, frames, cfg, alias)
+
+    def problem(t: str) -> str | None:
+        try:
+            if t in frames:
+                frames[t] = frames[t].astype(float)
+            return series_problem(frames.get(t), splits.get(t, {}), asof_ts, cfg)
+        except Exception:
+            log.warning("%s: bars unreadable", t, exc_info=True)
+            return BROKEN
+
     left_out, used = [], []
     for m in sorted(members, key=lambda m: m["t"]):
-        why = "no sector in the holdings file" if m.get("sector") not in cfg["sectors"] else \
-            series_problem(frames.get(m["t"]), splits.get(m["t"], {}), asof_ts, cfg)
+        t = m["t"]
+        if m.get("sector") not in cfg["sectors"]:
+            why = "no sector in the holdings file"
+        else:
+            why = skip.get(t) or unadjusted.get(t) or problem(t)
         if why:
-            left_out.append({"t": m["t"], "n": m["n"], "why": why})
+            left_out.append({"t": t, "n": m["n"], "why": why})
         else:
             used.append(m)
     companies = len(members)
@@ -663,7 +824,6 @@ def build_payload(members: list[dict], frames: dict, splits: dict, asof: date, c
 
     close, high, low = panel("close", tickers), panel("high", tickers), panel("low", tickers)
     volume, last_raw = panel("volume", tickers), panel("close_raw", tickers).iloc[-1]
-    funds = [bench, *etfs]
     fclose = panel("close", funds)
     flr = rm.log_returns(fclose)
     sector_of = {m["t"]: m["sector"] for m in used}
@@ -684,18 +844,12 @@ def build_payload(members: list[dict], frames: dict, splits: dict, asof: date, c
     snap["score"] = snap["base"] + size_bonus(weights, cfg["attention"]["size_bonus"])
     fret = {k: f_["ret_" + k].iloc[-1] for k in keys}
     for k in keys:
-        snap["ret_" + k] = m_["ret_" + k].iloc[-1]
-        snap["z_" + k] = m_["z_" + k].iloc[-1]
-        snap["zm_" + k] = m_["zm_" + k].iloc[-1]
+        for name in ("ret_", "z_", "zm_", "own_", "ownm_"):
+            snap[name + k] = m_[name + k].iloc[-1]
         snap["gap_" + k] = snap["ret_" + k] - snap.index.map(sector_of).map(fret[k]).astype(float)
         snap["mgap_" + k] = snap["ret_" + k] - float(fret[k][bench])
     for k in RISK_KEYS:
         snap[k] = m_[k].iloc[-1]
-
-    # the beta each horizon's z was measured with (estimated before the horizon starts)
-    beta = rm.rolling_beta(m_["lr"], x_sec, cfg["windows"]["beta"], cfg["windows"]["beta_min"])[0]
-    beta_h = {k: beta.iloc[-1 - h] if len(index) > h else pd.Series(np.nan, index=tickers)
-              for k, h in zip(keys, sessions, strict=True)}
     jumps = one_day_jumps(m_["ret_1d"], m_["z_1d"], m_["ewma"], cfg)
 
     sector_members = {e: [t for t in tickers if sector_of[t] == e] for e in etfs}
@@ -706,22 +860,6 @@ def build_payload(members: list[dict], frames: dict, splits: dict, asof: date, c
     unusual = set(mkt_lists["unusual"]).union(*[set(v["unusual"]) for v in sec_lists.values()])
     state, previous = roll_state(state, asof.isoformat(), sorted(unusual))
     new = set() if previous is None else unusual - previous
-
-    rows: dict[str, dict] = {}
-    for t in tickers:
-        s = snap.loc[t]
-        row = {"base": float(s["base"]), "signal": s["signal"],
-               "ret": {k: _num(s["ret_" + k]) for k in keys},
-               "z": {k: _num(s["z_" + k], 2) for k in keys},
-               "zm": {k: _num(s["zm_" + k], 2) for k in keys},
-               "sret": {k: _num(fret[k][sector_of[t]]) for k in keys},
-               "mret": {k: _num(fret[k][bench]) for k in keys},
-               "beta_h": {k: _num(beta_h[k][t]) for k in keys},
-               "jump": jumps.get(t)}
-        row.update({k: _num(s[k], 2 if k in ("rvz", "volz", "a50", "a200") else 4)
-                    for k in RISK_KEYS})
-        row["tags"] = tags_for(row, cfg, t in new)
-        rows[t] = row
 
     names = {m["t"]: m["n"] for m in members}
     dates = [d.strftime("%Y-%m-%d") for d in index]
@@ -742,17 +880,51 @@ def build_payload(members: list[dict], frames: dict, splits: dict, asof: date, c
         ratio = (num / den).to_numpy(float)
         return {"d": rebased(ratio, day_pos), "w": rebased(ratio, week_pos)}
 
-    def stock_row(t: str, on: list[str], against: str, market: bool) -> dict:
-        row, s = rows[t], snap.loc[t]
-        why, say = describe(row, on, cfg, market)
-        out = {"t": t, "n": names[t], "s": sector_of[t], "w": _num(s["w"], 3),
-               "last": _num(last_raw[t], 2), "ret": [row["ret"][k] for k in keys],
-               "z": [row["z"][k] for k in keys], "zm": [row["zm"][k] for k in keys],
-               **{k: row[k] for k in RISK_KEYS}, "score": _num(s["score"], 2), "why": why,
-               "say": say, "tags": row["tags"], "in": on}
-        if on:
-            out["line"] = line(close[t], fclose[against])
-        return out
+    # ---- every stock's rows and texts: a failure leaves that stock out, not the radar
+    index_lists = {k: mkt_lists[k] for k in ("unusual", "leaders", "laggards")}
+    in_index = memberships(index_lists)
+    mon = memberships(mkt_lists)
+    in_sector = {t: on for e in etfs for t, on in memberships(sec_lists[e]).items()}
+    rows, sector_rows, market_rows, notes, bad = {}, {}, {}, {}, {}
+    for t in tickers:
+        try:
+            s = snap.loc[t]
+            row = {"base": float(s["base"]), "signal": s["signal"],
+                   "ret": {k: _num(s["ret_" + k]) for k in keys},
+                   "own": {k: _num(s["own_" + k]) for k in keys},
+                   "ownm": {k: _num(s["ownm_" + k]) for k in keys},
+                   "z": {k: _num(s["z_" + k], 2) for k in keys},
+                   "zm": {k: _num(s["zm_" + k], 2) for k in keys},
+                   "sret": {k: _num(fret[k][sector_of[t]]) for k in keys},
+                   "mret": {k: _num(fret[k][bench]) for k in keys},
+                   "jump": jumps.get(t)}
+            row.update({k: _num(s[k], 2 if k in ("rvz", "volz", "a50", "a200") else 4)
+                        for k in RISK_KEYS})
+            row["tags"] = tags_for(row, cfg, t in new)
+            rows[t] = row
+            market_on = [f"market:{x}" for x in mon.get(t, [])]
+            on = in_sector.get(t, []) + market_on
+            why, say = describe(row, on, cfg)
+            out = {"t": t, "n": names[t], "s": sector_of[t], "w": _num(s["w"], 3),
+                   "last": _num(last_raw[t], 2),
+                   **{key: [row[key][k] for k in keys] for key in ("ret", "own", "ownm", "z",
+                                                                   "zm")},
+                   **{k: row[k] for k in RISK_KEYS}, "score": _num(s["score"], 2), "why": why,
+                   "say": say, "tags": row["tags"], "in": on}
+            if on:
+                out["line"] = line(close[t], fclose[sector_of[t]])
+            sector_rows[t] = out
+            if market_on:
+                why, say = describe(row, market_on, cfg)
+                market_rows[t] = {**out, "why": why, "say": say, "in": mon[t],
+                                  "line": line(close[t], fclose[bench])}
+                if t in in_index:
+                    notes[t] = {"why": why, "tags": row["tags"]}
+        except Exception:
+            log.warning("%s left out: its figures could not be processed", t, exc_info=True)
+            bad[t] = BROKEN
+    if bad:
+        raise _BadStocks(bad)
 
     head = {"schema": 1, "asof": asof.isoformat(), "synthetic": synthetic}
     days_weeks = {"days": [dates[p] for p in day_pos], "weeks": [dates[p] for p in week_pos]}
@@ -770,26 +942,24 @@ def build_payload(members: list[dict], frames: dict, splits: dict, asof: date, c
         up = [_num((r["ret_" + k].dropna() > 0).mean()) for k in keys]
         ret = [_num(fret[k][e]) for k in keys]
         rel = [_num(fret[k][e] - fret[k][bench]) for k in keys]
+        own = [_num(f_["own_" + k][e].iloc[-1]) for k in keys]
         z = [_num(f_["z_" + k][e].iloc[-1], 2) for k in keys]
         lists = sec_lists[e]
-        on = memberships(lists)
         weight = _num(sum(weights[t] for t in sm), 2)
         sectors.append({"id": e, "name": info["name"], "short": info["short"], "n": len(sm),
-                        "weight": weight, "ret": ret, "rel": rel, "z": z, "ahead": ahead,
-                        "up": up,
+                        "weight": weight, "ret": ret, "rel": rel, "own": own, "z": z,
+                        "ahead": ahead, "up": up,
                         "best": [(lists["leaders"][k] or [None])[0] for k in keys],
                         "worst": [(lists["laggards"][k] or [None])[0] for k in keys],
                         "vol21": _num(f_["vol21"][e].iloc[-1]),
                         "volp": _num(f_["volp"][e].iloc[-1])})
         files[f"{e}.json"] = {
             **head, "id": e, "etf": e, "name": info["name"], "short": info["short"], "n": len(sm),
-            "weight": weight, "ret": ret, "rel": rel, "z": z, "ahead": ahead, "up": up,
-            "mret": [_num(fret[k][bench]) for k in keys], "risk": fund_block(e), **days_weeks,
-            "line": line(fclose[e], fclose[bench]), "lists": lists,
-            "rows": [stock_row(t, on.get(t, []), e, False)
-                     for t in sorted(sm, key=lambda t: (-weights[t], t))]}
+            "weight": weight, "ret": ret, "rel": rel, "own": own, "z": z, "ahead": ahead,
+            "up": up, "mret": [_num(fret[k][bench]) for k in keys], "risk": fund_block(e),
+            **days_weeks, "line": line(fclose[e], fclose[bench]), "lists": lists,
+            "rows": [sector_rows[t] for t in sorted(sm, key=lambda t: (-weights[t], t))]}
 
-    mon = memberships(mkt_lists)
     all_ret = {k: snap["ret_" + k].dropna() for k in keys}
     market = {"id": "market", "etf": bench, "name": cfg["market"]["name"], "n": len(tickers),
               "ret": [_num(fret[k][bench]) for k in keys],
@@ -797,20 +967,17 @@ def build_payload(members: list[dict], frames: dict, splits: dict, asof: date, c
               "beat": [_num((all_ret[k] > fret[k][bench]).mean()) for k in keys],
               "best": [(mkt_lists["leaders"][k] or [None])[0] for k in keys],
               "worst": [(mkt_lists["laggards"][k] or [None])[0] for k in keys]}
-    listed = sorted(mon, key=lambda t: (-weights[t], t))
     files["market.json"] = {
         **head, "id": "market", "etf": bench, "name": market["name"], "short": "Market",
         "n": market["n"], "weight": _num(sum(weights), 2), "ret": market["ret"],
-        "rel": [0.0] * len(keys), "z": [None] * len(keys), "ahead": market["beat"],
-        "up": market["up"], "mret": market["ret"], "risk": fund_block(bench), **days_weeks,
-        "line": None, "lists": mkt_lists,
-        "rows": [stock_row(t, mon[t], bench, "unusual" not in mon[t]) for t in listed]}
+        "rel": [0.0] * len(keys), "own": [None] * len(keys), "z": [None] * len(keys),
+        "ahead": market["beat"], "up": market["up"], "mret": market["ret"],
+        "risk": fund_block(bench), **days_weeks, "line": None, "lists": mkt_lists,
+        "rows": [market_rows[t] for t in sorted(market_rows, key=lambda t: (-weights[t], t))]}
 
-    notes = {}
-    index_lists = {k: mkt_lists[k] for k in ("unusual", "leaders", "laggards")}
-    for t, on in sorted(memberships(index_lists).items()):
-        notes[t] = {"why": describe(rows[t], on, cfg, market=True)[0], "tags": rows[t]["tags"]}
-
+    # how unusual the move behind each leader and laggard is, for its own list and span
+    listz = {kind: {k: [rows[t]["zm"][k] for t in index_lists[kind][k]] for k in keys}
+             for kind in ("leaders", "laggards")}
     bits = {}
     for t in tickers:
         u = 0
@@ -839,11 +1006,14 @@ def build_payload(members: list[dict], frames: dict, splits: dict, asof: date, c
                    "s": [etfs.index(sector_of[t]) for t in order],
                    "r": [[rows[t]["ret"][k] for k in keys] for t in order],
                    "u": [bits[t] for t in order]},
-        "lists": index_lists, "notes": notes,
+        "alias": {a: t for a, t in sorted(alias.items()) if t in sector_of},
+        "lists": index_lists, "listz": listz, "notes": notes,
         "chance": {"theory": _num(0.0455 * len(used), 1), "found": found, "typical": typical}}
 
     info = {"used": len(used), "companies": companies, "coverage": coverage,
             "left_out": left_out, "suspects": sector_suspects(m_["lr"], flr, sector_of, cfg),
+            "adjusted": [(t, d.strftime("%Y-%m-%d")) for t, d in adjusted],
+            "breaks": possible_breaks(frames, tickers, splits, adjusted, index, cfg),
             "signals": signal_split(base, who, m_, snap["w"], sector_of, cfg)}
     return files, state, info
 
@@ -918,6 +1088,20 @@ def validate(files: dict[str, dict], cfg: dict) -> None:
         listed.update(*index["lists"][kind].values())
     if not listed <= known or not listed <= set(index["notes"]):
         raise RadarError("validation: a listed stock is unknown or has no note")
+
+
+def load_set(folder: Path, cfg: dict) -> dict | None:
+    """A written radar, if every file of it parses and they fit together; else None."""
+    names = ["index", *cfg["sectors"], "market"]
+    files = {f"{n}.json": _read_json(folder / f"{n}.json") for n in names}
+    if any(v is None for v in files.values()):
+        return None
+    try:
+        validate(files, cfg)
+    except Exception as exc:                        # wrong types, missing keys, inconsistent
+        log.warning("cached radar unusable: %r", exc)
+        return None
+    return files
 
 
 # ============================================================================ files
@@ -998,7 +1182,10 @@ def build(cache_dir: str | Path = DEFAULT_CACHE, cfg: dict | None = None, source
         if source == "synthetic":
             build_synthetic(current, cfg)
             return {"ok": True, "built": True, "message": "synthetic radar written"}
-        cached = _read_json(current / "index.json")
+        files = load_set(current, cfg)
+        cached = files["index.json"] if files else None
+        if cached is None and current.exists():
+            _warn("the cached radar is damaged or incomplete; building it again")
         if cached and cached.get("synthetic"):
             cached = None
         target = completed_session(ts, cfg["download"]["close_margin_minutes"])
@@ -1049,16 +1236,15 @@ def publish(out: str | Path, cache_dir: str | Path = DEFAULT_CACHE, cfg: dict | 
     cfg = cfg or load_config()
     cache_dir, target = Path(cache_dir), Path(out) / "radar"
     current = cache_dir / "current"
-    head = _read_json(current / "index.json")
-    if not head:
+    files = load_set(current, cfg)
+    if not files:
         shutil.rmtree(target, ignore_errors=True)
-        log.info("sector radar: none cached, nothing published")
+        if current.exists():
+            _warn("cached radar is damaged, nothing published")
+        else:
+            log.info("sector radar: none cached, nothing published")
         return False
-    files = {p.name: _read_json(p) for p in sorted(current.glob("*.json"))}
-    if any(v is None for v in files.values()):
-        shutil.rmtree(target, ignore_errors=True)
-        _warn("cached radar is damaged, nothing published")
-        return False
+    head = files["index.json"]
     due = completed_session(_now(now), cfg["download"]["stale_after_minutes"])
     head["stale"] = not head.get("synthetic") and head["asof"] < due.isoformat()
     head["status"] = _read_json(cache_dir / "status.json") or head.get("status")
@@ -1160,6 +1346,15 @@ def main(argv: list[str] | None = None) -> int:
     if info:
         for x in info["left_out"]:
             log.info("left out %-6s %s: %s", x["t"], x["n"], x["why"])
+        for t, day in info["adjusted"]:
+            log.info("adjusted %-6s for the distribution of %s (config/radar.yaml)", t, day)
+        if info["breaks"]:
+            log.warning("%d large falls at the open without a split record in the past year; "
+                        "most are result days, an unrecorded spin-off would look the same "
+                        "(config/radar.yaml, adjustments)", len(info["breaks"]))
+        for x in sorted(info["breaks"], key=lambda x: x["date"], reverse=True):
+            log.info("possible break %-6s %s: %.0f%% at the open on %.1fx the usual value traded",
+                     x["t"], x["date"], x["gap"] * 100, x["volume"])
         for x in info["suspects"]:
             log.info("sector check %-6s filed under %s (correlation %.2f), moves with %s (%.2f)",
                      x["t"], x["sector"], x["corr"], x["closer"], x["corr_closer"])

@@ -22,6 +22,9 @@ members:
     ADP: ADP
     AFL: Aflac
     AIG: AIG
+    NWS: News Corp
+    NWSA: News Corp
+    SNA: Snap-on
     APD: Air Products
     APP: AppLovin
     BDX: Becton Dickinson
@@ -91,7 +94,9 @@ download:
   backoff: 10
   budget_seconds: 75           # no new batch after this; the whole step stays below 90 s
   close_margin_minutes: 20     # a session counts as complete this long after its close
-  stale_after_minutes: 90      # "stale" when a newer session has been over for longer than this
+  # "stale" when a newer session has been over for longer than this: the 21:37 UTC run in US
+  # summer comes 97 minutes after the close, before the backup close run
+  stale_after_minutes: 180
 
 windows:
   horizons: {1d: 1, 1w: 5, 1m: 21, 3m: 63, 1y: 252}
@@ -103,6 +108,8 @@ windows:
   year_min: 120                # vol252, percentile, downside deviation, 95% loss
   range_min: 200               # 52-week high, range position, deepest drawdown
   atr: 14
+  atr_min: 10
+  ma_min: {50: 45, 200: 190}   # a few missing bars do not blank an average
   ewma_lambda: 0.94
   rv_short: 5
   rv_long: 63
@@ -119,8 +126,8 @@ attention:
   size_bonus: 0.3              # largest company +0.3, smallest +0
 
 lists:
-  sector_size: 8
-  market_size: 10
+  sector_size: 8               # each list of a sector, "largest" included
+  market_size: 10              # each list of the whole market, "largest" included
   unusual_min: 2.0             # strongest signal of the stock, before the size bonus
   leader_min_z: 1.0
 
@@ -136,6 +143,11 @@ tags:
   jump_days: 5
 
 checks:
+  session_share: 0.5           # a date is a session when this share of the listed stocks has it
+  sessions_window: 505         # SPY or a sector fund missing one of these: keep the last good radar
+  gap_warn: 0.12               # log only: a fall this large at the open without a split record ...
+  gap_warn_volume: 5.0         # ... on less than this many times the usual value traded ...
+  gap_warn_sessions: 252       # ... in the last year, may be an unrecorded distribution
   min_sessions: 64             # fewer closes: left out
   coverage_min: 0.95           # share of companies that must pass, else keep the last good radar
   jump_move: 0.25              # a one-day move beyond this needs an explanation ...
@@ -150,6 +162,23 @@ checks:
   action_move: 0.15            # odd split ratio (spin-off) and a move this large the same day
   sector_corr_gap: 0.20        # log only: another sector explains the stock much better
   sector_corr_min: 0.50
+
+# Distributions Yahoo does not record (spin-offs, warrants). The return of the ex-date is restated
+# as (close + value) / previous close - 1, which scales all earlier adjusted prices
+# (quantdesk/store.py apply_price_corrections). value = what one share held received, per share, at
+# the first traded price of the thing distributed. Not applied if the provider adds it later.
+adjustments:
+  - ticker: APTV
+    date: "2026-04-01"         # ex-date
+    value: 9.2833              # 1 Versigent (VGNT) per 3 Aptiv, VGNT closed at 27.85 that day
+    source: "Aptiv release 5 Mar 2026 and IRS Form 8937 (ratio, 1 Apr); Yahoo VGNT unadjusted
+      close of 1 Apr 2026. Stored as -10.6% that day, with the distribution +2.8%"
+  - ticker: SKYD
+    date: "2026-10-14"         # ex-date
+    value: 2.20                # 1 warrant (SKYD.WS) per public Class B share
+    source: "SKYD.WS official close 2.20 on 13 Oct 2026, the figure the NYSE used for its
+      reference price (press reports; Skydance FAQ for the terms). Stored as -23.8% that day,
+      with the warrant -0.1%"
 
 synthetic:
   asof: "2026-12-18"

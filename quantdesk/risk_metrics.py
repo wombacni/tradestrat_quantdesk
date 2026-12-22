@@ -153,21 +153,27 @@ def rolling_beta(y, x, window: int, min_obs: int | None = None):
     return _like(beta, y), _like(resid, y)
 
 
-def excess_z(y, x, h: int, window: int = 252, min_obs: int | None = None):
-    """How unusual the last ``h`` sessions of y were against x, in units of y's own noise.
+def excess_move(y, x, h: int, window: int = 252, min_obs: int | None = None):
+    """The part of y's last ``h`` sessions that x does not explain: ``(own, z)``.
 
-    ``z = (sum_h y - beta * sum_h x) / (s * sqrt(h))`` with y, x daily log returns, and beta and
-    residual volatility s from :func:`rolling_beta` over the window that **ends before the horizon
-    starts** (shifted by ``h``), so a large move cannot hide itself. NaN unless all ``h`` returns
-    of both exist and s is positive.
+    With y, x daily log returns and ``gap = sum_h y - beta * sum_h x``: ``own = exp(gap) - 1`` (as
+    a simple return) and ``z = gap / (s * sqrt(h))``. Beta and residual volatility s come from
+    :func:`rolling_beta` over the window that **ends before the horizon starts** (shifted by
+    ``h``), so a large move cannot hide itself. NaN unless all ``h`` returns of both exist; z is
+    also NaN when s is not positive.
     """
     yf, xf = _pair(y, x)
     beta, resid = rolling_beta(yf, xf, window, min_obs)
     b, s = beta.shift(h), resid.shift(h)
-    ry = yf.rolling(h, min_periods=h).sum()
-    rx = xf.rolling(h, min_periods=h).sum()
-    z = (ry - b * rx) / (s * np.sqrt(h)).where(s > 0)
-    return _like(z, y)
+    gap = yf.rolling(h, min_periods=h).sum() - b * xf.rolling(h, min_periods=h).sum()
+    z = gap / (s * np.sqrt(h)).where(s > 0)
+    return _like(np.expm1(gap), y), _like(z, y)
+
+
+def excess_z(y, x, h: int, window: int = 252, min_obs: int | None = None):
+    """How unusual the last ``h`` sessions of y were against x, in units of y's own noise: the
+    ``z`` of :func:`excess_move`."""
+    return excess_move(y, x, h, window, min_obs)[1]
 
 
 # ------------------------------------------------------------------------- price path

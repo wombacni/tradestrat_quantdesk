@@ -18,6 +18,8 @@ NOW = "2026-12-21T21:45:00Z"          # 45 minutes after the New York close on a
 ASOF = "2026-12-21"
 BANNED = re.compile(r"\b(buy|buys|buying|sell|sells|selling|signals?|bullish|bearish|"
                     r"opportunit\w*|recommend\w*)\b", re.I)
+# a stale radar is read later: no sentence may say which day is "now"
+DATED = re.compile(r"\b(today|tonight|yesterday|this (week|month))\b", re.I)
 
 
 # ------------------------------------------------------------------------------ fixtures
@@ -264,7 +266,7 @@ def test_state_gives_the_same_new_list_when_rebuilt():
 def row(**kw):
     base = {"base": 0.5, "signal": "1w", "ret": {k: 0.02 for k in KEYS},
             "sret": {k: 0.01 for k in KEYS}, "mret": {k: 0.005 for k in KEYS},
-            "z": {k: 0.3 for k in KEYS}, "beta_h": {k: 1.0 for k in KEYS}, "rv": 1.0,
+            "z": {k: 0.3 for k in KEYS}, "own": {k: 0.01 for k in KEYS}, "rv": 1.0,
             "vol21": 0.02, "vol252": 0.02, "volp": 0.5, "dd": -0.1, "jump": None}
     base.update(kw)
     return base
@@ -297,42 +299,66 @@ def test_one_day_jump_needs_the_stock_to_move():
 
 
 def say(r, on=(), market=False):
-    why, text = radar.describe(r, list(on), CFG, market)
-    assert not BANNED.search(why + " " + text), text
+    why, text = radar.describe(r, [f"market:{x}" if market else x for x in on], CFG)
+    assert not BANNED.search(why + " " + text) and not DATED.search(why + " " + text), text
     return why, text
 
 
 def test_sentence_for_a_move():
     r = row(base=3.1, signal="1m", ret={**row()["ret"], "1m": 0.142},
-            sret={**row()["sret"], "1m": -0.01}, z={**row()["z"], "1m": 3.1})
+            sret={**row()["sret"], "1m": -0.01}, z={**row()["z"], "1m": 3.1},
+            own={**row()["own"], "1m": 0.156})
     why, text = say(r, ["unusual"])
     assert text == ("Listed because it rose 14.2% over the past month while the sector fell "
-                    "1.0%. The gap is 3.1 times its usual size.")
+                    "1.0%. Its own move, after allowing for how it usually follows the sector, "
+                    "was +15.6%: 3.1 times its usual size.")
     assert why == "ahead of sector, 1 month: 3.1× usual"
-    r["ret"]["1m"], r["z"]["1m"] = -0.142, -3.1
+    r["ret"]["1m"], r["z"]["1m"], r["own"]["1m"] = -0.142, -3.1, -0.15
     r["sret"]["1m"] = 0.01
     why, text = say(r)
-    assert "it fell 14.2%" in text and "sector rose 1.0%" in text and why.startswith("behind")
+    assert "it fell 14.2%" in text and "sector rose 1.0%" in text and "was -15.0%" in text
+    assert why.startswith("behind")
 
 
-def test_sentence_when_the_beta_adjusted_gap_differs():
-    # low beta in a falling sector: the raw gap is small, the adjusted one smaller still
-    r = row(base=2.4, signal="1w", beta_h={k: 0.1 for k in KEYS},
-            ret={**row()["ret"], "1w": -0.01}, sret={**row()["sret"], "1w": -0.05},
-            z={**row()["z"], "1w": -2.4})
+def test_sentence_when_the_own_move_and_the_plain_gap_disagree():
+    # ahead of the sector in plain terms, but a stock that follows it strongly should have done more
+    r = row(base=2.0, signal="1w", ret={**row()["ret"], "1w": 0.06},
+            sret={**row()["sret"], "1w": 0.04}, z={**row()["z"], "1w": -2.0},
+            own={**row()["own"], "1w": -0.021})
     why, text = say(r)
-    assert "that is worse than expected, by 2.4 times its usual gap" in text
-    assert why == "worse than expected, 1 week"
-    # high beta: ahead in raw terms, but weaker than such a stock should have been
-    r = row(base=2.0, signal="1w", beta_h={k: 2.0 for k in KEYS},
-            ret={**row()["ret"], "1w": 0.06}, sret={**row()["sret"], "1w": 0.04},
-            z={**row()["z"], "1w": -2.0})
-    assert "worse than expected" in say(r)[1]
-    # same sign, very different size
-    r = row(base=2.0, signal="1w", beta_h={k: 0.1 for k in KEYS},
-            ret={**row()["ret"], "1w": 0.06}, sret={**row()["sret"], "1w": 0.04},
-            z={**row()["z"], "1w": 2.0})
-    assert "Allowing for how it usually moves with the sector" in say(r)[1]
+    assert why == "worse than expected, 1 week: 2.0× usual"
+    assert "was -2.1%: 2.0 times its usual size" in text
+    r["ret"]["1w"], r["z"]["1w"], r["own"]["1w"] = -0.01, 2.0, 0.03
+    r["sret"]["1w"] = 0.04
+    assert say(r)[0].startswith("better than expected")
+
+
+def test_sentences_cope_with_missing_figures():
+    none = {k: None for k in KEYS}
+    empty = row(ret=none, sret=none, mret=none, own=none, z=none, rv=None, vol21=None,
+                vol252=None, volp=None, dd=None)
+    for base, signal, on in [(3, "volume", []), (3, "volatility", []), (3, "1w", []),
+                             (0, "1w", []), (0, "1w", ["largest"]), (0, "1w", ["leaders:1w"]),
+                             (0, "1w", ["market:laggards:1d"])]:
+        why, text = say({**empty, "base": base, "signal": signal}, on)
+        assert why and text.endswith(".") and "None" not in text and "nan" not in text
+    # one missing week or month: the clause about it is left out, the rest stays
+    r = row(base=3, signal="volume", rv=2.0, ret={**row()["ret"], "1w": None})
+    assert say(r)[1] == ("Listed because it traded 2.0 times its normal volume over the past "
+                         "five sessions.")
+    r = row(ret={**row()["ret"], "1m": None})
+    assert say(r)[1] == "Nothing stands out in the latest data."
+
+
+def test_the_whole_market_list_explains_a_stock_on_no_sector_list():
+    r = row(ret={k: -0.03 for k in KEYS})
+    why, text = say(r, ["market:laggards:1d"])
+    assert why == "weakest vs S&P 500, 1 day"
+    assert text == ("Listed because it is among the weakest against the S&P 500 in the last "
+                    "session: it fell 3.0% while the S&P 500 rose 0.5%.")
+    # the sector's own list wins over the market's, the market's over "one of the largest"
+    assert say(r, ["laggards:1w", "market:laggards:1d"])[0] == "weakest in sector, 1 week"
+    assert say(r, ["largest", "market:laggards:1d"])[0] == "weakest vs S&P 500, 1 day"
 
 
 def test_sentences_for_volume_volatility_lists_and_nothing():
@@ -352,11 +378,11 @@ def test_sentences_for_volume_volatility_lists_and_nothing():
     assert why == "weakest vs S&P 500, 1 year"
     assert "against the S&P 500 over the past year: it fell 3.0% while the S&P 500 rose" in text
     why, text = say(row(), ["largest"])
-    assert why == "one of the largest" and "Nothing else stands out today." in text
+    assert why == "one of the largest" and "Nothing else stands out in the latest data." in text
     why, text = say(row(ret={k: 0.0 for k in KEYS}))
     assert why == "nothing stands out"
-    assert text == ("Nothing stands out today. Over the past month it was flat while the sector "
-                    "rose 1.0%.")
+    assert text == ("Nothing stands out in the latest data. Over the past month it was flat while "
+                    "the sector rose 1.0%.")
 
 
 # ------------------------------------------------------------------------------ data checks
@@ -436,7 +462,7 @@ def test_build_writes_the_contract(built, market):
     index = read(out)
     assert list(index) == ["schema", "asof", "synthetic", "generated_at", "source", "stale",
                            "status", "universe", "horizons", "sessions", "base", "market",
-                           "sectors", "stocks", "lists", "notes", "chance"]
+                           "sectors", "stocks", "alias", "lists", "listz", "notes", "chance"]
     assert index["schema"] == 1 and index["asof"] == ASOF and index["synthetic"] is False
     assert index["generated_at"] == NOW and index["stale"] is False
     assert index["horizons"] == KEYS and index["sessions"] == [1, 5, 21, 63, 252]
@@ -459,13 +485,15 @@ def test_build_writes_the_contract(built, market):
     assert index["chance"]["theory"] == pytest.approx(0.0455 * len(members), abs=0.05)
     assert all(isinstance(x, int) for x in index["chance"]["typical"])
 
-    keys = {"t", "n", "s", "w", "last", "ret", "z", "zm", *radar.RISK_KEYS, "score", "why", "say",
-            "tags", "in"}
+    keys = {"t", "n", "s", "w", "last", "ret", "own", "ownm", "z", "zm", *radar.RISK_KEYS, "score",
+            "why", "say", "tags", "in"}
+    assert all(len(s["own"]) == 5 and None not in s["own"] for s in index["sectors"])
     for name in [*sectors, "market"]:
         f = read(out, name)
         assert f["asof"] == ASOF and len(f["days"]) == 64 and len(f["weeks"]) == 52
         assert f["weeks"][0] == index["base"][4] and f["weeks"][-1] == f["days"][-1] == ASOF
         assert set(f["risk"]) == set(radar.RISK_KEYS)
+        assert len(f["own"]) == 5 and (f["own"] == [None] * 5) == (name == "market")
         assert set(f["lists"]) == {"unusual", "leaders", "laggards", "largest"}
         assert (f["line"] is None) == (name == "market")
         if name != "market":
@@ -473,6 +501,7 @@ def test_build_writes_the_contract(built, market):
         for r in f["rows"]:
             assert set(r) == keys | ({"line"} if r["in"] else set()), r["t"]
             assert len(r["ret"]) == len(r["z"]) == len(r["zm"]) == 5
+            assert len(r["own"]) == len(r["ownm"]) == 5
             if r["in"]:
                 assert len(r["line"]["d"]) == 64 and len(r["line"]["w"]) == 52
                 assert r["line"]["d"][0] == 100 == r["line"]["w"][0]
@@ -511,7 +540,7 @@ def check_tree(x, where, key=""):
         elif len(x) > 20 and isinstance(x[0], float):
             raise AssertionError(f"{where}: an unexpected series under {key}")
     elif isinstance(x, str) and key in ("why", "say", "tags", "message"):
-        assert not BANNED.search(x), x
+        assert not BANNED.search(x) and not DATED.search(x), x
 
 
 def test_nothing_banned_and_no_price_history(built):
@@ -638,9 +667,11 @@ def test_publish(built, tmp_path):
     assert index["stale"] is False and index["status"]["ok"] is True
     assert sorted(p.name for p in (out / "radar").iterdir()) == sorted(
         p.name for p in (cache / "current").iterdir())
-    radar.publish(out, cache, now="2026-12-22T22:00:00Z")           # 60 minutes after: not yet
+    radar.publish(out, cache, now="2026-12-22T22:37:00Z")   # the 21:37 UTC run in US summer
     assert read(out / "radar")["stale"] is False
-    radar.publish(out, cache, now="2026-12-22T22:31:00Z")           # over 90 minutes
+    radar.publish(out, cache, now="2026-12-22T23:59:00Z")   # not yet 180 minutes after
+    assert read(out / "radar")["stale"] is False
+    radar.publish(out, cache, now="2026-12-23T00:01:00Z")
     assert read(out / "radar")["stale"] is True
     assert read(cache / "current")["stale"] is False                # the cache is not changed
 
@@ -659,7 +690,7 @@ def test_publish_carries_a_failed_attempt(market, tmp_path):
     radar.build(cache, small_cfg(), now=NOW, get=fake_get(members), fetch=fake_fetch(frames))
     radar.build(cache, small_cfg(), now="2026-12-22T21:45:00Z", get=fake_get(members),
                 fetch=fake_fetch({}))
-    radar.publish(tmp_path / "site", cache, now="2026-12-22T23:00:00Z")
+    radar.publish(tmp_path / "site", cache, now="2026-12-23T01:00:00Z")
     index = read(tmp_path / "site" / "radar")
     assert index["asof"] == ASOF and index["status"]["ok"] is False and index["stale"] is True
 
@@ -693,3 +724,260 @@ def test_split_records_are_kept(monkeypatch):
     assert splits == {"AAA": {pd.Timestamp("2026-12-18"): 1.2}} and len(frames["AAA"]) == 2
     late = radar._Recorder(deadline=0.0, clock=lambda: 1.0, max_retries=1, sleep=lambda s: None)
     assert dict(late.daily(["AAA"], "2026-01-01")) == {} and "AAA" in late.errors
+
+
+# ------------------------------------------------------------------------------ second round
+def build_in(folder, members, frames, now=NOW, **kw):
+    res = radar.build(folder, small_cfg(), now=now, get=fake_get(members),
+                      fetch=fake_fetch(frames), **kw)
+    return res, folder / "current"
+
+
+def all_rows(out):
+    return {r["t"]: r for e in CFG["sectors"] for r in read(out, e)["rows"]}
+
+
+def test_own_move_is_what_the_sector_does_not_explain(built, market):
+    cache, _ = built
+    _, frames = market
+    r = read(cache / "current", "XLK")["rows"][0]
+    stock = np.log(frames[r["t"]]["close"]).diff().to_numpy()
+    for bench, field, z in (("XLK", "own", "z"), ("SPY", "ownm", "zm")):
+        fund = np.log(frames[bench]["close"]).diff().to_numpy()
+        for i, h in enumerate([1, 5, 21, 63, 252]):
+            x, y = fund[-h - 252: -h], stock[-h - 252: -h]      # ends before the span starts
+            beta = np.cov(x, y)[0, 1] / np.var(x, ddof=1)
+            gap = stock[-h:].sum() - beta * fund[-h:].sum()
+            assert r[field][i] == pytest.approx(np.expm1(gap), abs=2e-4)
+            assert np.sign(r[z][i]) == np.sign(r[field][i]) or r[z][i] == 0
+    index = read(cache / "current")
+    xlk = next(s for s in index["sectors"] if s["id"] == "XLK")
+    assert xlk["own"] == read(cache / "current", "XLK")["own"]
+
+
+def test_listz_runs_parallel_to_the_lists(built):
+    cache, _ = built
+    index = read(cache / "current")
+    zm = {r["t"]: r["zm"] for r in read(cache / "current", "market")["rows"]}
+    for kind in ("leaders", "laggards"):
+        assert set(index["listz"][kind]) == set(KEYS)
+        for i, k in enumerate(KEYS):
+            assert index["listz"][kind][k] == [zm[t][i] for t in index["lists"][kind][k]]
+    assert any(index["listz"]["leaders"].values())
+
+
+def test_whole_market_lists_reach_the_sector_files(market, tmp_path):
+    members, frames = market
+    cfg = small_cfg()
+    cfg["lists"]["sector_size"] = 1            # most whole-market names are on no sector list
+    res = radar.build(tmp_path, cfg, now=NOW, get=fake_get(members), fetch=fake_fetch(frames))
+    assert res["ok"], res["message"]
+    out = tmp_path / "current"
+    index, rows = read(out), all_rows(out)
+    only = {t: r for t, r in rows.items() if r["in"] and all(x.startswith("market:")
+                                                             for x in r["in"])}
+    for kind in ("leaders", "laggards"):
+        for k in KEYS:
+            for t in index["lists"][kind][k]:
+                assert f"market:{kind}:{k}" in rows[t]["in"] and "line" in rows[t]
+                assert not rows[t]["say"].startswith("Nothing stands out")
+    assert only
+    quiet = [r for r in only.values() if r["score"] < cfg["lists"]["unusual_min"]
+             and any(x.startswith(("market:leaders", "market:laggards")) for x in r["in"])]
+    assert quiet and all("against the S&P 500" in r["say"] for r in quiet)
+    assert all("line" in r and not r["say"].startswith("Nothing stands out") for r in only.values())
+    market_file = read(out, "market")
+    assert all(not x.startswith("market:") for r in market_file["rows"] for x in r["in"])
+
+
+def test_list_sizes(built):
+    cache, _ = built
+    out = cache / "current"
+    assert len(read(out, "market")["lists"]["largest"]) == CFG["lists"]["market_size"]
+    for e in CFG["sectors"]:
+        assert len(read(out, e)["lists"]["largest"]) == min(CFG["lists"]["sector_size"], 6)
+
+
+def test_alias_for_merged_share_classes(market, tmp_path):
+    members, frames = market
+    first = members[0]
+    twin = {**first, "t": "ZKTWO", "w": 0.01}
+    thin = frames[first["t"]].copy()
+    thin["volume"] /= 100
+    res, out = build_in(tmp_path, [*members, twin], {**frames, "ZKTWO": thin})
+    assert res["ok"], res["message"]
+    index = read(out)
+    assert index["alias"] == {"ZKTWO": first["t"]} and "ZKTWO" not in index["stocks"]["t"]
+    assert index["universe"]["members"] == len(members) + 1
+    assert index["universe"]["companies"] == len(members)
+
+
+@pytest.mark.parametrize("back", [5, 21])
+def test_a_missing_bar_does_not_stop_the_build(market, tmp_path, back):
+    members, frames = market
+    holes = [m["t"] for m in members[::9]]
+    some = {**frames, **{t: frames[t].drop(frames[t].index[-1 - back]) for t in holes}}
+    res, out = build_in(tmp_path, members, some)
+    assert res["ok"], res["message"]
+    rows = all_rows(out)
+    i = [1, 5, 21, 63, 252].index(back)
+    for t in holes:
+        assert rows[t]["ret"][i] is None and rows[t]["ret"][0] is not None
+        assert rows[t]["d200"] is not None and rows[t]["atr"] is not None
+        assert "None" not in rows[t]["say"]
+    assert read(out)["universe"]["used"] == len(members)
+
+
+def test_a_stock_that_cannot_be_processed_is_left_out(market, tmp_path, monkeypatch):
+    members, frames = market
+    odd, unreadable = members[3]["t"], members[4]["t"]
+    real = radar.describe
+
+    def describe(row, on, cfg):
+        if row["ret"]["1y"] == target:
+            raise TypeError("boom")
+        return real(row, on, cfg)
+    close = frames[odd]["close"]
+    target = round(float(close.iloc[-1] / close.iloc[-253] - 1), 4)
+    monkeypatch.setattr(radar, "describe", describe)
+    broken = frames[unreadable].astype(object)
+    broken.iloc[-3, broken.columns.get_loc("volume")] = "n/a"
+    res, out = build_in(tmp_path, members, {**frames, unreadable: broken})
+    assert res["ok"], res["message"]
+    u = read(out)["universe"]
+    assert {x["t"]: x["why"] for x in u["left_out"]} == {odd: radar.BROKEN,
+                                                         unreadable: radar.BROKEN}
+    assert u["left_out_counts"] == {radar.BROKEN: 2} and u["used"] == len(members) - 2
+    assert odd not in read(out)["stocks"]["t"]
+
+
+# ------------------------------------------------------------------------------ calendar
+@pytest.mark.parametrize("fund", ["SPY", "XLE"])
+def test_a_fund_missing_a_session_keeps_the_last_good_radar(market, tmp_path, fund):
+    members, frames = market
+    res, out = build_in(tmp_path, members, frames, now="2026-12-18T22:00:00Z")
+    assert res["ok"], res["message"]
+    good = {p.name: p.read_bytes() for p in out.iterdir()}
+    for back in (1, 30, 504):
+        hole = frames[fund].drop(frames[fund].index[-1 - back])
+        res, out = build_in(tmp_path, members, {**frames, fund: hole})
+        assert not res["ok"] and f"{fund} has no price for" in res["message"], res["message"]
+        assert {p.name: p.read_bytes() for p in out.iterdir()} == good
+    old = frames[fund].drop(frames[fund].index[-520])            # before the window used
+    res, out = build_in(tmp_path, members, {**frames, fund: old})
+    assert res["ok"], res["message"]
+
+
+def test_the_calendar_comes_from_what_most_stocks_have(market, tmp_path):
+    members, frames = market
+    day = frames["SPY"].index[-10]
+    nobody = {t: f.drop(day) for t, f in frames.items()}          # an unscheduled closure
+    res, out = build_in(tmp_path / "a", members, nobody)
+    assert res["ok"], res["message"]
+    assert day.strftime("%Y-%m-%d") not in read(out, "XLK")["days"]
+    saturday = pd.Timestamp("2026-12-12")                         # one symbol's stray rows
+    t = members[0]["t"]
+    extra = frames[t].loc[[frames[t].index[-8]]].set_axis(pd.DatetimeIndex([saturday]))
+    stray = {**frames, t: pd.concat([frames[t], extra]).sort_index()}
+    res, out = build_in(tmp_path / "b", members, stray)
+    assert res["ok"], res["message"]
+    assert "2026-12-12" not in read(out, "XLK")["days"] and len(read(out, "XLK")["days"]) == 64
+    index = radar.session_index(nobody, [m["t"] for m in members], pd.Timestamp(ASOF), CFG)
+    assert day not in index and index[-1] == pd.Timestamp(ASOF) and index.is_monotonic_increasing
+
+
+# ------------------------------------------------------------------------------ adjustments
+def spun_off(value=15.0):
+    """100 a share; on day 150 a fifth of the company leaves (no record), 1% real move."""
+    r = np.full(200, 0.001)
+    r[150] = (100 * 1.01 - value) / 100 - 1
+    return bars(r)
+
+
+def with_adjustment(value, day):
+    cfg = copy.deepcopy(CFG)
+    cfg["adjustments"] = [{"ticker": "AAA", "date": str(day.date()), "value": value,
+                           "source": "test"}]
+    return cfg
+
+
+def test_adjustment_restates_the_ex_date():
+    frame = spun_off()
+    day = frame.index[150]
+    value = 15.0 * frame["close"].iloc[149] / 100
+    frames = {"AAA": frame.copy()}
+    done, failed = radar.apply_adjustments(frames, {}, with_adjustment(value, day))
+    assert done == [("AAA", day)] and failed == {}
+    close = frames["AAA"]["close"]
+    assert close.pct_change().iloc[150] == pytest.approx(0.01, abs=1e-6)
+    assert close.iloc[150:].equals(frame["close"].iloc[150:])            # only the past is scaled
+    assert close.pct_change().iloc[100] == pytest.approx(0.001)
+    assert frames["AAA"]["close_raw"].equals(frame["close_raw"])
+    # once the provider includes it (smooth series), it is not counted twice
+    again = {"AAA": frames["AAA"].copy()}
+    assert radar.apply_adjustments(again, {}, with_adjustment(value, day)) == ([], {})
+    assert again["AAA"].equals(frames["AAA"])
+    recorded = {"AAA": frame.copy()}
+    assert radar.apply_adjustments(recorded, {"AAA": {day: 1.2}},
+                                   with_adjustment(value, day))[0] == []
+    gap = {"AAA": frame.drop(day)}
+    assert radar.apply_adjustments(gap, {}, with_adjustment(value, day))[1] == {
+        "AAA": "a known spin-off could not be adjusted for"}
+    late = {"AAA": frame.iloc[160:]}                        # listed after the ex-date
+    assert radar.apply_adjustments(late, {}, with_adjustment(value, day)) == ([], {})
+
+
+def test_configured_adjustments():
+    entries = {e["ticker"]: e for e in CFG["adjustments"]}
+    assert set(entries) >= {"APTV", "SKYD"}
+    for e in entries.values():
+        assert date.fromisoformat(e["date"]) and e["value"] > 0 and len(e["source"]) > 20
+    # the real closes around the two dates: the stored fall turns into the true small move
+    for t, before, after, stored, true in (("APTV", 69.44, 62.09, -0.106, 0.028),
+                                           ("SKYD", 9.27, 7.06, -0.238, -0.001)):
+        assert after / before - 1 == pytest.approx(stored, abs=2e-3)
+        assert (after + entries[t]["value"]) / before - 1 == pytest.approx(true, abs=2e-3)
+
+
+def test_possible_breaks_are_only_listed():
+    r = np.full(400, 0.001)
+    r[-40] = -0.2
+    f = bars(r)
+    f.iloc[-40, f.columns.get_loc("open")] = f["close"].iloc[-41] * 0.8
+    day, index = f.index[-40], f.index
+    out = radar.possible_breaks({"AAA": f}, ["AAA"], {}, [], index, CFG)
+    assert out == [{"t": "AAA", "date": str(day.date()), "gap": -0.2, "volume": 0.8}]
+    assert radar.possible_breaks({"AAA": f}, ["AAA"], {"AAA": {day: 1.1}}, [], index, CFG) == []
+    assert radar.possible_breaks({"AAA": f}, ["AAA"], {}, [("AAA", day)], index, CFG) == []
+    f.iloc[-40, f.columns.get_loc("volume")] *= 20              # results day: heavy trading
+    assert radar.possible_breaks({"AAA": f}, ["AAA"], {}, [], index, CFG) == []
+
+
+# ------------------------------------------------------------------------------ cache, names
+@pytest.mark.parametrize("damage", ["truncate", "remove", "mixed"])
+def test_a_damaged_cache_is_rebuilt_not_called_up_to_date(market, tmp_path, damage):
+    members, frames = market
+    res, out = build_in(tmp_path, members, frames)
+    assert res["built"]
+    target = out / "XLE.json"
+    if damage == "truncate":
+        target.write_text(target.read_text()[:200])
+    elif damage == "remove":
+        target.unlink()
+    else:
+        target.write_text(json.dumps({**read(out, "XLE"), "asof": "2026-01-01"}))
+    assert radar.publish(tmp_path / "site", tmp_path, now=NOW) is False
+    assert not (tmp_path / "site" / "radar").exists()
+    for kw in ({}, {"if_missing": True}):
+        res, out = build_in(tmp_path, members, frames, now="2026-12-22T09:00:00Z", **kw)
+        assert res["built"], res["message"]
+        assert radar.load_set(out, CFG)
+        (out / "index.json").write_text("{")
+
+
+def test_names_keep_their_capitals():
+    assert radar.title_name("AT&T INC") == "AT&T"
+    assert radar.title_name("M&T BANK CORP") == "M&T Bank"
+    assert radar.title_name("U.S. BANCORP") == "U.S. Bancorp"
+    fixed = radar._configured_names(CFG)
+    assert fixed["NWSA"] == fixed["NWS"] == "News Corp" and fixed["SNA"] == "Snap-on"

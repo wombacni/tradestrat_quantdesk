@@ -155,6 +155,15 @@ parameters `config/radar.yaml`; design and file contract in `docs/SECTOR_RADAR.m
 - **Prices**: about 27 months of daily bars from Yahoo (no Twelve Data credits), only **completed**
   NYSE sessions (half days included, 20 minutes after the close at the earliest). Sector benchmark:
   its SPDR ETF; market: SPY. Returns include dividends.
+- **Calendar**: the sessions are the dates most stocks have a price for (and the exchange calendar
+  calls sessions). If SPY or a sector ETF lacks one of the last 505, the build fails and the last
+  good radar stays: figures against a fund with a hole would be wrong. A day nobody has is fine.
+- **Spin-offs and warrants Yahoo does not record** look like a fall that never happened to a holder.
+  They are listed in `config/radar.yaml`, `adjustments` (ex-date and value received per share, from
+  the first traded price of what was distributed), and the ex-date return is restated with the price
+  store's correction loader, which scales all earlier prices: Aptiv (Versigent, 1 Apr 2026: stored
+  -10.6%, true +2.8%) and Skydance (warrants, 14 Oct 2026: stored -23.8%, true -0.1%). The build log
+  lists other large falls at the open without a split record, for a human to check.
 - **Nothing raw is stored.** The cache is pushed to a public branch, so it holds figures, the last
   close and rebased lines (start = 100, against sector or market) of listed stocks only.
 
@@ -162,7 +171,8 @@ parameters `config/radar.yaml`; design and file contract in `docs/SECTOR_RADAR.m
 | Measure | Definition |
 |---|---|
 | **Gap** | stock return minus sector ETF return (or minus SPY) |
-| **× usual (z)** | (log return − β × the sector's log return) ÷ (residual daily volatility × √h). β and the residual volatility come from the 252 sessions **before** the horizon starts (at least 60), so a large move cannot hide itself |
+| **Own move** | exp(log return − β × the benchmark's log return) − 1: the part the benchmark's move does not explain (`own` against the sector, `ownm` against the market) |
+| **× usual (z)** | the size of the **own move**, not of the plain gap: (log return − β × benchmark log return) ÷ (residual daily volatility × √h). β and the residual volatility come from the 252 sessions **before** the horizon starts (at least 60), so a large move cannot hide itself |
 | **Relative volume** | mean of the last 5 sessions ÷ mean of the 63 before them |
 | **Volume / volatility signal** | log relative volume (log 21-day volatility) against the stock's own past year, minus the median of all stocks that day; only increases count |
 | **Attention score** | the largest of \|z\| over 1 week, 1 month, 3 months, the volume and the volatility signal, plus up to 0.3 for size (by weight rank) |
@@ -172,15 +182,20 @@ parameters `config/radar.yaml`; design and file contract in `docs/SECTOR_RADAR.m
 - Per sector (8 each) and for the whole market (10 each), chosen again every day: **unusual**
   (strongest signal at least 2×, ranked by score), **leaders** and **laggards** per horizon (at least
   1× usual in that direction, ranked by the gap), **largest** (by weight). A list can be short or empty.
+  A stock on a whole-market list only is marked `market:...` in its sector file and explained against
+  the S&P 500.
 - Tags have fixed rules (`config/radar.yaml`), e.g. "strong week in a weak quarter" (1 week at least
   +1×, 3 months at most −1×), "one-day jump" or "drop" (a day in the last five sessions with a gap beyond 4× usual and an own
   move of at least twice a usual day).
 
 ### Base rates: many unusual stocks are chance
-With a normal distribution 4.55% of stocks pass 2× on any day (about 23 of 500). The page shows that
-and the count on a typical day of the past quarter. Both can differ: stocks move together, tails are
-fat, and β is an estimate. Over longer horizons a steady drift adds up, so large 1-year figures are
-common. An outlier is a reason to look, not evidence of anything that will follow.
+A bell curve would put 4.6% of stocks beyond 2× (about 23 of 500). Real stocks do it more often:
+over all days that can be measured (data of 21 Dec 2026) the share was 5.3% (1 day), 6.1% (1 week),
+6.5% (1 month), 6.4% (3 months) and 10.0% (1 year). Fat tails, an estimated β and, over long spans,
+a drift that adds up all play a part, and stocks move together, so single days differ a lot. The
+honest comparison is therefore the **typical** day of the past quarter, shown next to today's count;
+the bell-curve figure is only a reference. An outlier is a reason to look, not evidence of anything
+that will follow.
 
 ### Data checks, and what they cannot detect
 A stock is left out, with the reason listed, when its latest bar is older than the session, it has
@@ -190,8 +205,11 @@ the next day, or an odd split ratio (how Yahoo records many spin-offs) coincides
 or more. A large fall or rise with heavy trading stays. The build needs at least 95% of companies,
 otherwise the last good radar stays with its date.
 
+One stock whose figures cannot be computed is left out and counted; it never stops the build, and a
+missing bar only blanks the figures that need it.
+
 Not detected: a spin-off or special distribution without any record that looks like an ordinary
-heavy-volume fall; small errors (a wrong print of a few percent, a wrong dividend); volume around a
+heavy-volume fall and is not in `adjustments`; small errors (a wrong print of a few percent, a wrong dividend); volume around a
 spin-off, which the provider's adjustment can distort for some months; a wrong sector in the
 holdings file (stocks that follow another sector fund much more closely are only logged: fertiliser
 and chemical makers with energy, waste haulers with staples, which is how they trade, not an error).
@@ -200,6 +218,8 @@ nothing here may be used for a backtest.
 
 ### Refresh
 The close run builds the radar into `history/market_cache/radar/`; other runs build it only when
-none exists. Every build of the site copies it to `site/data/radar/` and marks it `stale` when a
-newer session ended more than 90 minutes ago. `python -m quantdesk.radar build --force` rebuilds it.
+none exists. A cached radar counts only if every file parses and fits together. Every build of the
+site copies it to `site/data/radar/` and marks it `stale` when a newer session ended more than 180
+minutes ago (the 21:37 UTC run in US summer comes 97 minutes after the close, before the backup
+close run). `python -m quantdesk.radar build --force` rebuilds it.
 

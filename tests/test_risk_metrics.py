@@ -139,6 +139,21 @@ def test_excess_z_by_hand_and_beta_window_ends_before_horizon():
     assert np.isnan(rm.excess_z(y3, x, h, window=5).iloc[-1])
 
 
+def test_excess_move_is_the_return_the_benchmark_does_not_explain():
+    x = s(0.01, -0.02, 0.03, 0.00, -0.01, 0.02, 0.01)
+    y = s(0.03, -0.03, 0.05, 0.01, -0.02, 0.10, -0.02)
+    b, a = np.polyfit(x.iloc[:5], y.iloc[:5], 1)
+    sd = np.sqrt(((y.iloc[:5] - a - b * x.iloc[:5]) ** 2).sum() / 3)
+    gap = y.iloc[5:].sum() - b * x.iloc[5:].sum()
+    own, z = rm.excess_move(y, x, 2, window=5)
+    assert own.iloc[-1] == pytest.approx(np.exp(gap) - 1)
+    assert z.iloc[-1] == pytest.approx(gap / (sd * np.sqrt(2)))
+    pd.testing.assert_series_equal(z, rm.excess_z(y, x, 2, window=5))
+    # no noise: the move is still known, its size in units of noise is not
+    own, z = rm.excess_move(2 * x, x, 1, window=4)
+    assert own.iloc[-1] == pytest.approx(0, abs=1e-12) and np.isnan(z.iloc[-1])
+
+
 def test_drawdowns_range_and_distance():
     c = s(100, 120, 90, 110, 80, 130)
     assert rm.drawdown_now(c, 6).iloc[-1] == 0
@@ -188,6 +203,7 @@ def _all(ret, mkt, close, high, low, volume):
             "pct": rm.percentile_in_window(ret, 100),
             "atr": rm.atr_pct(high, low, close, 14), "beta": beta, "resid": resid,
             "z": rm.excess_z(ret, mkt, 21, 120, 60), "dd": rm.drawdown_now(close, 100),
+            "own": rm.excess_move(ret, mkt, 21, 120, 60)[0],
             "mdd": rm.max_drawdown(close, 100), "pos": rm.range_position(close, 100),
             "ma": rm.distance_to_ma(close, 50),
             "maa": rm.distance_to_ma_atr(close, rm.atr_pct(high, low, close), 50),
@@ -242,6 +258,6 @@ def test_split_adjusted_prices_give_no_jump():
 def test_short_histories_give_nan():
     ret, mkt, close, high, low, volume = noisy(10, 2)
     out = _all(ret, mkt, close, high, low, volume)
-    for name in ("rv", "ewma", "dn", "atr", "beta", "resid", "z", "dd", "mdd", "pos", "ma",
+    for name in ("rv", "ewma", "dn", "atr", "beta", "resid", "z", "own", "dd", "mdd", "pos", "ma",
                  "var", "vol", "vz"):
         assert out[name].isna().all().all(), name
