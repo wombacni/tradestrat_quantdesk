@@ -7,7 +7,7 @@ import { lineChart, chartGroup, rotationChart, miniChart, cssVar, fmtDate } from
 import { mountTicker, unmountTicker } from "./ticker.js";
 import { sectorsHead, sectorsBody, radarView, loadIndex } from "./radar.js";
 import { leadCandidates, leadLine, pickLead, priceTime } from "./lead.js";
-import { $, $$, getJSON, pct, sgnPct, num, sgn, cls, esc, price, stat, head, seg, bindSeg, chips, level, zbar, spark, clamp, toHome, homeZone, homeTime, tzParts, zonedToUtc, HOME_TZ, pageHead, longDate } from "./util.js";
+import { $, $$, getJSON, pct, sgnPct, num, sgn, cls, esc, price, stat, head, seg, bindSeg, chips, level, zbar, spark, toHome, homeZone, homeTime, tzParts, zonedToUtc, HOME_TZ, pageHead, longDate } from "./util.js";
 import { more, capCls } from "./lab-kit.js";
 import { icon } from "./icons.js";
 
@@ -81,7 +81,8 @@ function dqLine(m) {
   const c = d.flagged || {}, fl = ["disputed", "stale", "unconfirmed", "fallback"].filter((k) => c[k]).map((k) => `${c[k]} ${k}`);
   const when = d.asof_newest ? ` · as of ${utcWhen(d.asof_newest)}` : "";
   const chk = d.checked ? ` · ${d.checked} checked${fl.length ? `, ${fl.join(", ")}` : ""}` : "";
-  return `<p class="dq">Data: ${esc(parts.join(" · ") || "Yahoo")}${esc(when)}${esc(chk)}</p>`;
+  const full = `${parts.join(" · ") || "Yahoo"}${when}${chk}`;
+  return `<p class="dq">Data sources <button type="button" class="info-btn" data-tip="${esc(full)}" data-tip-title="Data sources" aria-label="About the data sources">i</button></p>`;
 }
 
 /** The date and time of the newest value on the page, in Berlin time: { iso, text }. */
@@ -542,7 +543,8 @@ function volatility(root, m, ticker) {
           <div>${headInline("Normal daily move over time", "Typical daily move (20-day realized volatility, shown per day) against its 1-year average (dashed) and normal range of ±2 standard deviations (band). Above the band = unusually turbulent.")}<div id="vd-rv"></div></div></div>
         </div>
       </div>
-      <details class="more"><summary>Volatility by horizon</summary><div id="vd-cone"></div></details>
+      <div class="info" id="vd-cone-i">Normal daily move measured over different windows, past 5 years. Line = min–max, box = middle half, tick = median, dot = now.</div>
+      <details class="more"><summary><span class="sum-i">Volatility by horizon<button type="button" class="info-btn" data-info="vd-cone-i" data-info-title="Volatility by horizon" aria-label="Explain volatility by horizon">i</button></span></summary><div id="vd-cone"></div></details>
     </section>
     <section class="card mt">
       ${head("All assets", { info: "Line 1: the last one-day move and how big it is compared with a normal day. Line 2: bar = normal range of volatility over the past year, tick = average, dot = now (blue above the range, grey below). Right: normal daily move." })}
@@ -653,7 +655,7 @@ function cone(c) {
   const dd = (v) => v / SQ252;
   const max = Math.max(...c.map((x) => Math.max(x.max, x.current))) * 1.05;
   const pos = (v) => `${(v / max) * 100}%`;
-  $("#vd-cone").innerHTML = `${clamp("Normal daily move measured over different windows, past 5 years. Line = min–max, box = middle half, tick = median, dot = now.", { lines: 2, cls: "cone-note" })}<div class="rows">${c.map((x) => `
+  $("#vd-cone").innerHTML = `<div class="rows">${c.map((x) => `
     <div class="row cone-row">
       <span class="sym">${x.window}d</span>
       <span class="cone"><span class="c-range" style="left:${pos(x.min)};width:calc(${pos(x.max)} - ${pos(x.min)})"></span><span class="c-iqr" style="left:${pos(x.p25)};width:calc(${pos(x.p75)} - ${pos(x.p25)})"></span><span class="c-med" style="left:${pos(x.median)}"></span><span class="rb-dot ${x.current > x.p75 ? "above" : x.current < x.p25 ? "below" : "inside"}" style="left:${pos(x.current)}"></span></span>

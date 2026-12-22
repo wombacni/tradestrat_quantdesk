@@ -124,8 +124,9 @@ function liveContent(box, d, tab, base) {
 }
 
 /** A strategy without a research record says so instead of showing a result. */
-const NO_RECORD = `<section class="pane" aria-label="Evidence"><div class="ph"><h2>Evidence</h2><span class="r">research record</span></div>
-  <div class="ev"><p class="verdict">Not yet evaluated on the large data set.</p><p class="muted" style="margin:0;max-width:60ch">No research record is on file for it yet. The backtest figures below were measured on the data it was designed on, so they say little about the future.</p></div></section>`;
+const NO_RECORD = `<section class="pane" aria-label="Evidence"><div class="ph"><h2>Evidence</h2><button type="button" class="info-btn" data-info="no-rec" data-info-title="Evidence" aria-label="Explain">i</button><span class="r">research record</span></div>
+  <div class="info" id="no-rec">No research record is on file for it yet. The backtest figures below were measured on the data it was designed on, so they say little about the future.</div>
+  <div class="ev"><p class="verdict">Not yet evaluated on the large data set.</p></div></section>`;
 
 function renderTab(d, tab) {
   const root = $("#st-body");
@@ -344,7 +345,7 @@ function qmPanel(root, d) {
   const local = lr ? `<div class="card mt">${head("Local-store research", { meta: `${esc(lr.source)} · ${fmtDate(lr.run_date)}`, info: "Walk-forward result of this run on the US stock store (development years), the deflated Sharpe over every variant tried, and the later years kept aside (holdout), which have been read more than once since. Sharpe figures here are total return, not above the T-bill. The run's data had no delisted stocks, so a positive long result is not trustworthy evidence." })}<p class="foot-note" id="qm-old"></p>
       <div class="rows">${[["Walk-forward Sharpe", `${num(lr.wf_oos_sharpe)} ${ci(lr.wf_oos_sharpe_ci)}`], ["Information ratio vs SPY", `${num(lr.wf_oos_ir)} ${ci(lr.wf_oos_ir_ci)}`], ["Deflated Sharpe", `${num(lr.deflated_sharpe)} · ${lr.n_trials} trials`], ["CAGR dev / holdout", `${pct(lr.dev_cagr, 1)} / ${pct(lr.holdout_cagr, 1)}`], ["Win rate · expectancy", `${pct(lr.win_rate, 0)} · ${r(lr.expectancy_r)}`]].map(([k, v]) => `<div class="row" style="grid-template-columns:1fr auto"><span class="muted">${k}</span><span class="r mono">${v}</span></div>`).join("")}</div></div>` : "";
   if (x.local_only) {
-    root.innerHTML = `<div class="note">${esc(x.note || "Local data only.")}</div>${local}`;
+    root.innerHTML = `<div class="note">${clamp(esc(x.note || "Local data only."), { lines: 2 })}</div>${local}`;
     markOldRun(root, d.id, lr);
     return;
   }
@@ -381,8 +382,8 @@ function openingPanel(root, d) {
       ${stat("t-stat", num(st.t_stat), sig, { klass: Math.abs(st.t_stat ?? 0) >= 2 ? "hot" : "" })}
       ${stat("Bias holds", pct(st.bias_holds, 0), "first candle → close", { meter: st.bias_holds })}
     </div>
-    <div class="note mt">${st.first_date ? `Sample ${fmtDate(st.first_date)} – ${fmtDate(st.last_date)}.` : ""} Free 5-minute data reaches back about 60 days; every close run stores the new day, so the sample grows over time. Treat results under ~250 sessions or with |t| &lt; 2 as unproven.</div>
-    <div class="card mt">${head("Sessions", { meta: "latest 20", info: "Bias = direction of the opening-range candle. Rest = move from the end of the range to the close. Result = trade P&L after costs; blank when the range was never broken in the bias direction." })}
+    <div class="card mt">${head("Sessions", { meta: "latest 20", info: "Bias = direction of the opening-range candle. Rest = move from the end of the range to the close. Result = trade P&L after costs; blank when the range was never broken in the bias direction.<p>Free 5-minute data reaches back about 60 days; every close run stores the new day, so the sample grows over time. Treat results under ~250 sessions or with |t| &lt; 2 as unproven.</p>" })}
+      ${st.first_date ? `<p class="foot-note top">Sample ${fmtDate(st.first_date)} – ${fmtDate(st.last_date)}</p>` : ""}
       <div class="rows-head" style="grid-template-columns:${cols}"><span>Date</span><span>Bias</span><span class="r">First · rest</span><span class="r">Result</span></div>
       <div class="rows">${x.sessions.map((r, i) => `<div class="${capRow("op-ses", i, x.sessions.length)}" style="grid-template-columns:${cols}">
         <span class="faint mono" style="font-size:12px">${fmtDate(r.date).replace(/ \d{4}$/, "")}</span>
@@ -398,7 +399,7 @@ function meanrevPanel(root, d) {
   const fmt = { num0: (v) => num(v, 0), num1: (v) => num(v, 1), num2: (v) => num(v, 2), pct1: (v) => sgnPct(v, 1), pos: side, text: (v) => esc(v ?? "–") };
   const cols = tb ? `minmax(0,1fr) ${tb.columns.map(() => "72px").join(" ")}` : "";
   root.innerHTML = `
-    ${x.note ? `<div class="note">${esc(x.note)}</div>` : ""}
+    ${x.note ? `<div class="note">${clamp(esc(x.note), { lines: 2 })}</div>` : ""}
     <div class="stats${x.note ? " mt" : ""}">
       ${stat("Trades", `${st.trades ?? 0}`, `${st.open ?? 0} open now`)}
       ${stat("Win rate", pct(st.win_rate, 0), `avg ${sgnPct(st.avg_ret, 2)} per position, before costs`)}
@@ -466,7 +467,8 @@ function scatter(el, trials, best, cur, liveColor) {
 async function historyView(view) {
   const [commits, hist, lab] = await Promise.all([getJSON("data/changelog.json").catch(() => []), getJSON("data/history.json").catch(() => []), getJSON("data/lab.json").catch(() => ({ strategies: [] }))]);
   const rows = (lab.strategies || []).flatMap((s) => (s.history || []).map((h) => ({ ...h, id: s.id, name: s.name, metric: s.metric, old: !!(s.correction && s.run_date && h.date < s.run_date) }))).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-  const h1 = rows.length ? `${rows.length} research results recorded so far. The latest: ${shortName(rows[0].name)}, ${fmtDate(rows[0].date)}.` : commits.length ? `${commits.length} changes so far. The latest: ${commits[0].subject}` : "Nothing has been recorded yet.";
+  const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`; // the newest one is the first row below
+  const h1 = rows.length ? count(rows.length, "research result") : commits.length ? count(commits.length, "change") : "Nothing has been recorded yet.";
   const live = new Set([...liveIds(), ...(lab.strategies || []).map((s) => s.id)]);
   view.innerHTML = `
     ${pageHead({ h1: esc(h1), wide: true })}
