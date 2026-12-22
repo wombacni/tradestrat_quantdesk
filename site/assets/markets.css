@@ -15,6 +15,9 @@
 @media (max-width: 559px) { .mk-date { display: none; } .mk-foot { display: block; } }
 @media (max-width: 359px) { #board-markets .tile[data-key="hours"] > header, #board-markets .tile[data-key="sectors"] > header { gap: 4px; } }
 
+/* filled, the accent and the grey bars are both ink: the ordinary moves step back, so that 2x and more still stand out */
+.tile.signal[data-key="moves"] svg rect[fill="var(--sec)"] { opacity: .55; }
+
 /* the count, and one row for each title, from the top */
 .mk-sig { flex: 1; min-height: 0; display: flex; align-items: flex-start; gap: 18px; }
 .mk-big { font-size: 44px; line-height: 1; font-weight: 520; letter-spacing: -.06em; flex: none; }

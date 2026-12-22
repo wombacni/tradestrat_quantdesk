@@ -40,9 +40,13 @@ function indexData(m, [key, title, full, fund]) {
   return { key, title, full, fund, item, value: item.last, chg: item.d1, text: item.d1Text };
 }
 
+/** The Desk's one filled tile is the biggest move when that is unusual, else the Nasdaq 100 in the index row. */
+const unusual = (item) => item?.x >= 2;
+
 function indexTiles(m) {
   const list = INDEX.map((d) => indexData(m, d)).filter(Boolean);
   if (!list.length) return "";
+  const filled = unusual(biggestMove(m)) ? null : (list.find((d) => d.key === "^NDX") || list[0]).key;
   // twelve columns shared out, so that a missing market leaves no hole in the laptop's row
   let col = 1;
   return strip(list.map((d, i) => {
@@ -52,7 +56,7 @@ function indexTiles(m) {
     const spark = it?.spark?.length > 1 ? viz((w, h) => sparkTile(w, h, it)) : '<div class="viz"></div>';
     const meter = x == null ? "" : viz((w, h) => normalMeter(w, h, x), "nd");
     return tile({
-      key: d.key, title: d.title, size: "small", at, cls: "idx",
+      key: d.key, title: d.title, size: "small", at, cls: d.key === filled ? "idx signal" : "idx",
       href: `#/markets/${encodeURIComponent(d.key)}`,
       label: [d.full, d.value, d.text, times(x), t?.label].filter(Boolean).join(", "),
       right: `<span class="chg mono ${cls(d.chg)}">${d.text}</span>`,
@@ -88,13 +92,13 @@ async function fillRange(el, item) {
 function biggestTile(m) {
   const item = biggestMove(m);
   if (!item || item.x == null) return "";
-  // The one filled tile of the Desk: it always carries the accent (owner's wish of 22 Dec 2026, so the board is
-  // not all grey on a quiet day). Whether the move is unusual is read from the figure and the scale below it.
+  // filled only when the move is unusual; on other days the fill is on the Nasdaq 100 tile (indexTiles)
+  const signal = unusual(item);
   return tile({
-    key: "biggest", title: item.name, size: "half", phone: [2, 2], at: [1, 7], href: item.href, cls: "signal",
+    key: "biggest", title: item.name, size: "half", phone: [2, 2], at: [1, 7], href: item.href, cls: signal ? "signal" : "",
     label: [`Biggest move: ${item.name}`, item.d1Text, times(item.x), item.t?.label].filter(Boolean).join(", "),
     // a long name needs the room of the small words; the link still says them
-    right: `${item.name.length <= 16 ? '<span class="d-what">Biggest move</span>' : ""}<span class="mono">${item.d1Text}</span>${flag(item)}`,
+    right: `${item.name.length <= 16 ? '<span class="d-what">Biggest move</span>' : ""}<span class="mono ${signal ? "" : cls(item.d1)}">${item.d1Text}</span>${flag(item)}`,
     body: viz((w, h) => bigMove(w, h, item.x, item.d1)),
   });
 }

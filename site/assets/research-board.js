@@ -29,7 +29,15 @@ function leadHtml(lab, strats, nVar) {
 }
 
 // ------------------------------------------------------------------ tiles
+/** On the filled tile every verdict colour is the same ink, so the five are told apart by its strength. */
+const onFill = (pct) => `color-mix(in srgb, var(--text) ${pct}%, transparent)`;
+const VSHADE = { pass: "var(--text)", inconclusive: onFill(72), no_edge: onFill(52), lags_benchmark: onFill(34), loses: onFill(18) };
+
+/** The board's one filled tile: the results once a strategy has passed (or nothing is open), else the closest one. */
+const filledKey = (strats) => (strats.some((s) => s.verdict === "pass") || !closestOf(strats)[0] ? "results" : "closest");
+
 function resultsTile(strats) {
+  const filled = filledKey(strats) === "results", color = filled ? VSHADE : VCOLOR;
   const count = Object.fromEntries(VORDER.map((v) => [v, strats.filter((s) => s.verdict === v).length]));
   const total = VORDER.reduce((a, v) => a + count[v], 0) || 1;
   const share = (v) => `${Math.round((count[v] / total) * 100)}%`;
@@ -37,15 +45,15 @@ function resultsTile(strats) {
   const units = VORDER.map((v) => Array.from({ length: count[v] }, (_, i) => {
     const gap = !i && !first;
     first = false;
-    return `<i${gap ? ' class="g"' : ""} style="background:${VCOLOR[v]}"></i>`;
+    return `<i${gap ? ' class="g"' : ""} style="background:${color[v]}"></i>`;
   }).join("")).join("");
   // all five, also the empty ones (not links)
   const legend = VORDER.map((v) => {
     const tag = count[v] ? "a" : "div";
-    return `<${tag}${count[v] ? ` href="${LIST}/result/${v}" aria-label="${VLABEL[v]}: ${count[v]}, ${share(v)}"` : ""}><b class="mono">${count[v]}<small>${share(v)}</small></b><span><i class="dot" style="background:${VCOLOR[v]}"></i>${VLABEL[v]}</span></${tag}>`;
+    return `<${tag}${count[v] ? ` href="${LIST}/result/${v}" aria-label="${VLABEL[v]}: ${count[v]}, ${share(v)}"` : ""}><b class="mono">${count[v]}<small>${share(v)}</small></b><span><i class="dot" style="background:${color[v]}"></i>${VLABEL[v]}</span></${tag}>`;
   }).join("");
   return tile({
-    key: "results", title: "Test results", size: "wide", phone: [2, 2], at: [1, 1], cls: "high", href: `${LIST}/result`,
+    key: "results", title: "Test results", size: "wide", phone: [2, 2], at: [1, 1], cls: filled ? "high signal" : "high", href: `${LIST}/result`,
     label: `Test results: ${count.pass} of ${strats.length} passed, ${VORDER.map((v) => `${VLABEL[v]} ${count[v]}, ${share(v)}`).join("; ")}`,
     right: `<span class="mono">${count.pass} of ${strats.length} passed</span>`,
     body: `<div class="units" aria-hidden="true">${units}</div><div class="rb-cells rb-five" style="--n:${VORDER.length}">${legend}</div>`,
@@ -95,7 +103,7 @@ function closestTile(lab, strats, nVar) {
   const s = best.s, checks = checksOf(s);
   const { lede } = headlineOf(strats, nVar);
   return tile({
-    ...head, href: toStrategy(s.id),
+    ...head, href: toStrategy(s.id), cls: filledKey(strats) === "closest" ? "signal" : "",
     label: `Closest to passing: ${shortName(s.name)}. ${best.fails.length} of ${best.n} checks fall short.`,
     right: `${passed ? `${passed} passed` : "none proven"} ${infoBtn("rb-lede", "Closest to passing")}`,
     body: `<p class="rb-best">${esc(shortName(s.name))}</p>

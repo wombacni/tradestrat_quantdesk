@@ -48,6 +48,7 @@ function movesBox(m) {
   const rows = leadCandidates(m).map((c) => ({ name: m.short_names?.[c.id] || c.a.name, x: c.x, move: c.move }));
   return tile({
     key: "moves", title: "Against a normal day", size: "medium", phone: [2, 5], at: [1, 1], href: "#/markets/list",
+    cls: m.notes?.length ? "" : "signal", // the board's filled tile on a day without signals (signalsBox)
     label: `Against a normal day, market list. ${rows.slice(0, 3).map((r) => `${r.name} ${times(r.x)}`).join(", ")}`,
     body: drawn(rows.length, (w, h) => movesTile(w, h, rows), "No moves in this build"),
   });
@@ -175,6 +176,7 @@ function signalsBox(m) {
   const notes = m.notes || [];
   return tile({
     key: "signals", title: "Signals", size: "wide", phone: [2, 2], at: [1, 11], href: "#/markets/signals",
+    cls: notes.length ? "signal" : "",
     label: notes.length ? `Signals: ${notes.length}. ${notes.map((n) => n.title).join("; ")}` : `Signals. ${QUIET}`,
     body: notes.length
       ? `<div class="mk-sig"><b class="mk-big mono">${notes.length}</b><ul>${notes.slice(0, 3).map((n) => `<li><span>${esc(n.title)}</span><small>${esc(kindWord(n.kind))}</small></li>`).join("")}</ul></div>`

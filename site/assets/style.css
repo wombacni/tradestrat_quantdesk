@@ -7,6 +7,7 @@
   --text: #f4f4f4; --sec: #a8a8a8; --faint: #6a6a6a; --land: #5a5a5a;
   --up: #58d39b; --down: #ff7b72; --note: #9db2ff; --on-note: #101321;
   --band1: .13; --band2: .07;
+  --fill: var(--note); --on-fill: var(--on-note);
   --r: 20px; --r-in: 14px; --pad: 16px; --gap: 12px; --row: 60px; --tp: 14px;
   --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -20,6 +21,7 @@
   --text: #161616; --sec: #5c5c5c; --faint: #8f8f8c; --land: #a3a3a0;
   --up: #0f7a48; --down: #c2362c; --note: #4257c9; --on-note: #ffffff;
   --band1: .12; --band2: .06;
+  --fill: var(--note); --on-fill: var(--on-note);
   color-scheme: light;
 }
 @media (min-width: 760px) { :root { --pad: 24px; --row: 72px; --tp: 18px; } }
@@ -142,14 +144,26 @@ a.tt:focus-visible::after { outline: 2px solid var(--text); outline-offset: -3px
 .viz > svg { position: absolute; inset: 0; }
 .tile.deep { background: var(--deep); }
 .tile.high { background: var(--raised); }
-.tile.signal { background: var(--note); color: var(--on-note); }
-.tile.signal .tv, .tile.signal .sec, .tile.signal .note, .tile.signal .up, .tile.signal .down, .tile.signal svg text { color: inherit; fill: currentColor; }
+/* The one filled tile of a board. It gives the colour variables new values for itself, so that everything drawn in
+   it follows: ink in steps of --on-fill on --fill. Direction is read from the sign, not from up and down colours. */
+.tile.signal {
+  --text: var(--on-fill); --note: var(--on-fill); --up: var(--on-fill); --down: var(--on-fill); --on-note: var(--fill);
+  --sec: color-mix(in srgb, var(--on-fill) 80%, var(--fill));
+  --faint: color-mix(in srgb, var(--on-fill) 48%, var(--fill));
+  --line: color-mix(in srgb, var(--on-fill) 24%, var(--fill));
+  --deep: color-mix(in srgb, var(--on-fill) 8%, var(--fill));
+  --raised: color-mix(in srgb, var(--on-fill) 14%, var(--fill));
+  --press: color-mix(in srgb, var(--on-fill) 22%, var(--fill));
+  --surface: var(--fill); --bg: var(--fill);
+  background: var(--fill); color: var(--on-fill);
+}
+.tile.signal .tv { color: inherit; }
 .tile:has(a.tt:active) { transform: scale(.982); }
 @media (hover: hover) {
   .tile:has(a.tt):hover { background: color-mix(in srgb, var(--surface) 93%, var(--text)); }
   .tile.deep:has(a.tt):hover { background: color-mix(in srgb, var(--deep) 94%, var(--text)); }
   .tile.high:has(a.tt):hover { background: var(--press); }
-  .tile.signal:has(a.tt):hover { background: color-mix(in srgb, var(--note) 90%, var(--text)); }
+  .tile.signal:has(a.tt):hover { background: color-mix(in srgb, var(--fill) 90%, var(--on-fill)); }
   .round:hover { background: var(--raised); }
   .brand:hover, .m-links a:hover, .res:hover { background: var(--raised); }
   .nav a:not([aria-current]):hover { color: var(--text); }

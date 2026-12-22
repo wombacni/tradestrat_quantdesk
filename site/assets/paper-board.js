@@ -71,7 +71,8 @@ const named = (b) => ({ label: bookLabel(b), name: shortBook(b.name) });
 
 /** A tile at the place layout() gave it. */
 function put(t, opts) {
-  return tile({ ...opts, key: t.key, at: t.at, phone: t.phone }).replace(/--w:\d+;--h:\d+/, `--w:${t.w};--h:${t.h}`);
+  const cls = [opts.cls, t.filled ? "signal" : ""].filter(Boolean).join(" ");
+  return tile({ ...opts, cls, key: t.key, at: t.at, phone: t.phone }).replace(/--w:\d+;--h:\d+/, `--w:${t.w};--h:${t.h}`);
 }
 
 function costOf(b) {
@@ -246,7 +247,9 @@ function leadHtml(d, state) {
 export function boardHtml(d) {
   const { state, tiles } = layout(d);
   if (state === "missing") return `${leadHtml(d, state)}<p class="pb-missing">No paper book in this build.</p>`;
-  return `${leadHtml(d, state)}<div class="grid pb-${state}">${tiles.map((t) => tileHtml(state, t, d)).join("")}</div>`;
+  // the one filled tile: the account; where a build has no account figures, the board's first tile
+  const filled = tiles.some((t) => t.key === "account") ? "account" : tiles[0]?.key;
+  return `${leadHtml(d, state)}<div class="grid pb-${state}">${tiles.map((t) => tileHtml(state, { ...t, filled: t.key === filled }, d)).join("")}</div>`;
 }
 
 export function initPaperBoard() {
