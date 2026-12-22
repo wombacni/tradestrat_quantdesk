@@ -248,8 +248,10 @@ function drawOutliers(slot, idx) {
   }).join("") : `<li class="empty">${empty}</li>`;
 
   const c = idx.chance || {}, found = c.found?.[h], typ = c.typical?.[h], el = slot.querySelector("#rd-chance");
-  el.textContent = found == null || c.theory == null ? "" :
-    `${found} of ${idx.universe?.used ?? st.t.length} stocks moved more than twice their usual size against their sector ${over(idx, h)}; ${typ == null ? "" : `${Math.round(typ)} on a typical day, `}about ${Math.round(c.theory)} if moves followed a bell curve. Some always look unusual by chance.`;
+  const used = idx.universe?.used ?? st.t.length;
+  const full = found == null || c.theory == null ? "" :
+    `${found} of ${used} stocks moved more than twice their usual size against their sector ${over(idx, h)}; ${typ == null ? "" : `${Math.round(typ)} on a typical day, `}about ${Math.round(c.theory)} if moves followed a bell curve. Some always look unusual by chance.`;
+  el.innerHTML = full ? `<span>${found} of ${used} stocks unusual</span> <button type="button" class="info-btn" data-tip="${esc(full)}" data-tip-title="Unusual stocks" aria-label="About unusual stocks">i</button>` : "";
 }
 
 // ================================================================== sector and stock views
@@ -339,8 +341,8 @@ async function sectorView(view, idx, [id, tabArg, hzArg], opts, prefix) {
     </div>
     <section class="pane rd-list mt" aria-label="Stocks">
       <div class="rd-lhead">${control("rd-tab", LTABS, tab, "Which stocks", { controls: "rd-table" })}${control("rd-vs", [["sector", "against sector"], ["market", "against market"]], state[vsKey], "Compare against", { radio: true })}</div>
-      <div class="rd-lnote"><div class="rd-notew"><p id="rd-note"></p>${infoButton("rd-i-list", "How to read this list", "How to read this list")}</div><span class="selw rd-sortsel"><select id="rd-sort" aria-label="Order of the list"><option value="">As listed</option>${HZL.map((l, i) => `<option value="${i}">By ${l}</option>`).join("")}<option value="rv">By volume</option><option value="volp">By volatility</option><option value="nm">By name</option></select></span></div>
-      <div class="info" id="rd-i-list"><dl>
+      <div class="rd-lnote"><div class="rd-notew">${infoButton("rd-i-list", "How to read this list", "How to read this list")}</div><span class="selw rd-sortsel"><select id="rd-sort" aria-label="Order of the list"><option value="">As listed</option>${HZL.map((l, i) => `<option value="${i}">By ${l}</option>`).join("")}<option value="rv">By volume</option><option value="volp">By volatility</option><option value="nm">By name</option></select></span></div>
+      <div class="info" id="rd-i-list"><p id="rd-note"></p><dl>
         <dt>Stock</dt><dd>Company name and ticker, with up to two tags. A row opens the stock.</dd>
         <dt>vs sector or vs market line</dt><dd>The price relative to the sector fund or to the S&amp;P 500, as chosen above, over the span shown. The dashed rule is its starting value.</dd>
         <dt>1D to 1Y</dt><dd>Differences to the sector or the market, in percentage points, over 1, 5, 21, 63 and 252 trading days.</dd>

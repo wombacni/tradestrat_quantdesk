@@ -12,7 +12,7 @@ import { PROGRAMME, FOLLOWUPS, REPORT } from "./programme-2026-12.js";
 
 const shortName = (n) => String(n).split("·").pop().trim();
 const trunc = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
-const ui = { all: false, variants: false, verdict: "all", audit: "all", family: "all", uni: "all", sort: { key: "cred", dir: 1 }, map: "rv" };
+const ui = { all: false, filters: false, variants: false, verdict: "all", audit: "all", family: "all", uni: "all", sort: { key: "cred", dir: 1 }, map: "rv" };
 
 const COLS = [
   { key: "name", label: "Strategy", info: "The strategy, with its family and the universe it trades. Tap a row for its full tearsheet. A muted name is retired." },
@@ -79,18 +79,19 @@ function headlineOf(strats, nVar) {
   return { h1, lede: parts.join(" ") };
 }
 
+/** One line, "Last run <date>"; the three facts in full are behind its (i). */
 function factsLine(lab) {
   const s = lab.strategies || [];
   const runs = s.map((x) => x.run_date).filter(Boolean).sort();
   const last = runs.at(-1) || (lab.log || []).map((l) => l.date).sort().at(-1);
   const bms = [...new Set([...s.map((x) => x.benchmark_id), ...(lab.risk_return?.points || []).filter((p) => p.kind === "reference").map((p) => p.id)].filter(Boolean))];
   const once = lab.trials_counted_once;
-  const parts = [isNum(once)
-    ? `<span>about <b>${thousands(Math.round(once / 10) * 10)}</b> settings tried, each research programme counted once</span>`
-    : `<span><b>${thousands(lab.total_trials)}</b> trials, summed over the records</span>`];
-  if (last) parts.push(`<span>last research run <b>${dLong(last)}</b></span>`);
-  if (bms.length) parts.push(`<span>benchmarks <b>${bms.map(esc).join(", ")}</b></span>`);
-  return parts.join('<span class="sep" aria-hidden="true">·</span>');
+  const facts = [isNum(once)
+    ? `about <b>${thousands(Math.round(once / 10) * 10)}</b> settings tried, each research programme counted once`
+    : `<b>${thousands(lab.total_trials)}</b> trials, summed over the records`];
+  if (last) facts.push(`last research run <b>${dLong(last)}</b>`);
+  if (bms.length) facts.push(`benchmarks <b>${bms.map(esc).join(", ")}</b>`);
+  return `<span>${last ? `Last run <b>${dLong(last)}</b>` : "About these results"}</span><button class="info-btn" data-info="info-facts" data-info-title="About these results" aria-label="Explain">i</button><div class="info" id="info-facts">${facts.map((f) => `<p>${f}</p>`).join("")}</div>`;
 }
 
 // ------------------------------------------------------------------ leaderboard
@@ -130,7 +131,7 @@ function rowHtml(r, axis, k) {
   const curve = s.daily_file === false ? tip("No daily file is published for this record", "no curve", { title: "Growth", cls: "mu" }) : isNum(s.oos_days) || s.spark_oos_growth ? spark(s.spark_oos_growth || [], "var(--mute)", 26) : "";
   const day = dShort(changed(s));
   // capped rows keep data-cut while the list is open, so that "Show fewer" can hide them again
-  const cut = capCls(k, FIRST_ROWS);
+  const cut = capCls(k, FIRST_ROWS, 6);
   return `<div class="lb-row rowlink ${s.audit?.verdict === "retire" ? "retired" : ""} ${ui.all ? "" : cut}" data-grp="lb"${ui.all && cut ? ` data-cut="${cut}"` : ""}>
     <span class="lb-name"><a class="rl" href="#/s/${esc(s.id)}"><b>${esc(shortName(s.name))}</b></a><small>${esc(r.fam)} · ${esc(r.uni)}</small></span>
     <span class="lb-verdict">${pill(s.verdict)}${auditTag(s.audit)}</span>
@@ -204,7 +205,7 @@ export async function labDesk(view, ctx) {
   const sel = (id, label, all, opts, val, text = (o) => o) => `<label class="selw"><span class="sr">${label}</span><select id="${id}" aria-label="${label}"><option value="all">${all}</option>${opts.map((o) => `<option value="${esc(o)}" ${o === val ? "selected" : ""}>${esc(text(o))}</option>`).join("")}</select></label>`;
 
   view.innerHTML = `
-    <div class="say"><h1 class="wide">${esc(h1)}</h1>${lede ? clamp(esc(lede), { cls: "lede" }) : ""}${lab ? `<div class="facts-line">${factsLine(lab)}</div>` : ""}</div>
+    <div class="say"><h1 class="wide">${esc(h1)}</h1>${lede ? clamp(esc(lede), { cls: "lede desk-lede" }) : ""}${lab ? `<div class="facts-line facts-one">${factsLine(lab)}</div>` : ""}</div>
     <div id="paper-slot" class="paper-slot"></div>
     ${lab?.benchmark_synthetic ? `<div class="banner"><b>Synthetic benchmark.</b> SPY and QQQ prices are synthetic in this build, so excess returns and every relative figure are not real.</div>` : ""}
     <div class="desk">
@@ -214,7 +215,8 @@ export async function labDesk(view, ctx) {
       <div class="info" id="info-lb">${legendHtml()}</div>
       <div class="lb-tools">
         <div class="chips" id="lb-verdicts" role="group" aria-label="Filter by test result"></div>
-        <div class="lb-sel">${sel("lb-audit", "Audit verdict", "All audit verdicts", Object.keys(AUDIT), ui.audit, (o) => `Audit: ${o}`)}${sel("lb-fam", "Family", "All families", fams, ui.family)}${sel("lb-uni", "Universe", "All universes", unis, ui.uni)}<label class="selw lb-sortsel"><span class="sr">Sort by</span><select id="lb-sort" aria-label="Sort by">${SORTS.map(([k, l]) => `<option value="${k}">Sort: ${l}</option>`).join("")}</select></label></div>
+        <button type="button" class="lb-filter" id="lb-filter" aria-expanded="${ui.filters}" aria-controls="lb-sel">Filter</button>
+        <div class="lb-sel${ui.filters ? " open" : ""}" id="lb-sel">${sel("lb-audit", "Audit verdict", "All audit verdicts", Object.keys(AUDIT), ui.audit, (o) => `Audit: ${o}`)}${sel("lb-fam", "Family", "All families", fams, ui.family)}${sel("lb-uni", "Universe", "All universes", unis, ui.uni)}<label class="selw lb-sortsel"><span class="sr">Sort by</span><select id="lb-sort" aria-label="Sort by">${SORTS.map(([k, l]) => `<option value="${k}">Sort: ${l}</option>`).join("")}</select></label></div>
       </div>
       ${headRow()}
       <div id="lb-rows"></div>
@@ -226,19 +228,20 @@ export async function labDesk(view, ctx) {
     <div class="stackv">
       <section class="pane" aria-label="Risk and return">
         <div class="ph"><h2>Risk and return</h2><button class="info-btn" data-info="info-map" aria-label="Explain">i</button><span class="r">headline period</span></div>
-        <div class="info" id="info-map">Every strategy as a point over its headline period, after costs (in sample for the records marked so); SPY and QQQ are the reference points. The Sharpe view is above the T-bill for all points, or total return for all of them. Up and to the left is better in the first view (more return for less volatility); up and to the right in the second (higher Sharpe, shallower drawdown). Greyed points are hidden by the leaderboard filters. Tap a point for its numbers, tap again to open it.</div>
+        <div class="info" id="info-map">Every strategy as a point over its headline period, after costs (in sample for the records marked so); SPY and QQQ are the reference points. The Sharpe view is above the T-bill for all points, or total return for all of them. Up and to the left is better in the first view (more return for less volatility); up and to the right in the second (higher Sharpe, shallower drawdown). Greyed points are hidden by the leaderboard filters. Tap a point for its numbers, tap again to open it.<p id="map-info-note"></p></div>
         <div class="pad"><div class="tabs sm" id="map-mode" role="tablist"><button role="tab" data-k="rv" class="on" aria-selected="true">Return vs volatility</button><button role="tab" data-k="sd" aria-selected="false">Sharpe vs drawdown</button></div><div id="map-chart"></div></div>
       </section>
     </div>
       <section class="pane cor" aria-label="Correlation">
         <div class="ph"><h2>Correlation</h2><button class="info-btn" data-info="info-cor" aria-label="Explain">i</button><span class="r">daily returns, headline period</span></div>
-        <div class="info" id="info-cor">How closely two strategies' daily returns move together, on the days both have a return (blank: fewer than ${lab.correlation?.min_overlap_days ?? 60} shared days). 1 means the same bet, 0 unrelated, below 0 opposite. Tap or hover a cell for the pair and the number of shared days.</div>
+        <div class="info" id="info-cor">How closely two strategies' daily returns move together, on the days both have a return (blank: fewer than ${lab.correlation?.min_overlap_days ?? 60} shared days). 1 means the same bet, 0 unrelated, below 0 opposite. Tap or hover a cell for the pair and the number of shared days.<div id="cor-info-note"></div></div>
         <div class="pad" id="cor-box"></div>
       </section>
 
     <div class="grid2">
       <section class="pane" aria-label="Research pipeline">
-        <div class="ph"><h2>Research pipeline</h2><span class="r">${strats.length} strategies</span></div>
+        <div class="ph"><h2>Research pipeline</h2><button class="info-btn" data-info="info-pipe" aria-label="Explain">i</button><span class="r">${strats.length} strategies</span></div>
+        <div class="info" id="info-pipe">A strategy moves right only after passing the checks of its stage. No stage before Live trades real money.</div>
         <div class="pad" id="pipe-box"></div>
       </section>
       <section class="pane" aria-label="Test results">
@@ -268,17 +271,24 @@ export async function labDesk(view, ctx) {
     const foot = $("#lb-more"), open = foot.querySelector("[data-more]");
     if (open) ui.all = open.getAttribute("aria-expanded") === "true"; // "Show all" survives sorting and filtering
     body.innerHTML = shown.length ? shown.map((r, k) => rowHtml(r, axis, k)).join("") : `<div class="empty">No strategy matches these filters. <button class="linkb" id="lb-reset">Show all</button></div>`;
-    foot.innerHTML = more("lb", shown.length, FIRST_ROWS);
+    foot.innerHTML = more("lb", shown.length, FIRST_ROWS, { phone: 6 });
     const mb = foot.querySelector("[data-more]");
     if (mb && ui.all) { mb.setAttribute("aria-expanded", "true"); mb.textContent = "Show fewer"; }
     $("#lb-count").textContent = shown.length === pool(rows).length ? `${shown.length} ${ui.variants ? "records" : "strategies"}` : `${shown.length} of ${pool(rows).length}`;
     $$("[data-key]", view).forEach((b) => { const on = b.dataset.key === ui.sort.key; b.classList.toggle("on", on); b.querySelector("em").textContent = on ? (ui.sort.dir === 1 ? "↑" : "↓") : ""; });
     $("#lb-sort").value = ACC[ui.sort.key] && SORTS.some(([k]) => k === ui.sort.key) ? ui.sort.key : "cred";
+    const active = [ui.audit, ui.family, ui.uni].filter((v) => v !== "all").length;
+    $("#lb-filter").textContent = active ? `Filter · ${active}` : "Filter";
+    $("#lb-filter").classList.toggle("on", active > 0);
     $$("#lb-verdicts button", view).forEach((b) => b.classList.toggle("on", b.dataset.k === ui.verdict));
     $("#lb-reset")?.addEventListener("click", () => { ui.verdict = ui.audit = ui.family = ui.uni = "all"; $("#lb-fam").value = $("#lb-uni").value = $("#lb-audit").value = "all"; paint(); });
     drawMap();
   };
   $("#lb-verdicts").addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (b) { ui.verdict = b.dataset.k; paint(); } });
+  $("#lb-filter").addEventListener("click", () => {
+    ui.filters = $("#lb-sel").classList.toggle("open");
+    $("#lb-filter").setAttribute("aria-expanded", String(ui.filters));
+  });
   $("#lb-variants")?.addEventListener("click", () => { ui.variants = !ui.variants; if (!ui.variants && !strats.some((s) => famLabel(s.family) === ui.family)) { ui.family = "all"; $("#lb-fam").value = "all"; } paint(); });
   $("#lb-fam").onchange = (e) => { ui.family = e.target.value; if (ui.family !== "all" && !strats.some((s) => famLabel(s.family) === ui.family)) ui.variants = true; paint(); };
   $("#lb-uni").onchange = (e) => { ui.uni = e.target.value; paint(); };
@@ -315,7 +325,6 @@ export async function labDesk(view, ctx) {
       hollow: p.kind === "reference", color: p.kind === "reference" ? cssVar("--note") : cssVar("--ink"), dim: p.kind !== "reference" && !keep.has(p.id), r: p.kind === "reference" ? 6 : 5,
       tip: pointTip(p), onOpen: p.kind === "reference" ? null : () => { location.hash = `#/s/${p.id}`; },
     }));
-    $("#map-note")?.remove();
     if (!points.length) { mapEl.innerHTML = `<div class="empty">No statistics to plot.</div>`; return; }
     xyChart(mapEl, {
       points, fill: true, truncate: true, xFormat: (v) => fPct(v, 0), yFormat: rv ? (v) => fPct(v, 0) : (v) => fNum(v, 1),
@@ -323,7 +332,7 @@ export async function labDesk(view, ctx) {
     });
     const left = all.length - pts.length;
     const notes = [ref ? `SPY and QQQ over ${dLong(ref[0])} to ${dLong(ref[1])}.` : "", left ? `${left} older ${left === 1 ? "record has" : "records have"} no figure above the T-bill and ${left === 1 ? "is" : "are"} not plotted here.` : ""].filter(Boolean);
-    if (notes.length) mapEl.insertAdjacentHTML("afterend", `<div id="map-note">${clamp(notes.join(" "), { lines: 2, cls: "foot-note" })}</div>`);
+    $("#map-info-note").textContent = notes.join(" ");
   }
   $("#map-mode").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-k]");
@@ -371,18 +380,19 @@ function corrBlock(lab, rows) {
   });
   const readout = `<div class="readout" id="cm-read" aria-live="polite">Tap or hover a cell.</div>`;
   const matrix = `<div class="scroll-x cmw">${grid}</div>`;
-  const note = withheld ? `<p class="foot-note">${withheld} ${withheld === 1 ? "strategy publishes" : "strategies publish"} no daily file (the returns would give away a single security's prices), so ${withheld === 1 ? "it has" : "they have"} no row here.</p>` : "";
+  const note = withheld ? `<p>${withheld} ${withheld === 1 ? "strategy publishes" : "strategies publish"} no daily file (the returns would give away a single security's prices), so ${withheld === 1 ? "it has" : "they have"} no row here.</p>` : "";
   const show = (r, cc) => {
     const a = order[r], b = order[cc];
     const days = c.overlap_days?.[a]?.[b];
     $("#cm-read").innerHTML = `<b>${esc(nameAt(a))}</b> and <b>${esc(nameAt(b))}</b>: correlation <span class="n">${fNum(vals[r][cc])}</span>${r === cc ? "" : ` over <span class="n">${thousands(days)}</span> shared days`}.`;
   };
-  // side by side where there is room; else the sentence, and the matrix behind one tap (open from 761 px)
+  $("#cor-info-note").innerHTML = `<p>${sentence}</p>${note}`;
+  // side by side where there is room; else the matrix behind one tap (open from 761 px)
   const draw = () => {
     const wide = onCross(TWO_COLUMNS, () => { if (box.isConnected) draw(); });
     box.innerHTML = wide
-      ? `<div class="cor-grid">${matrix}<div class="cor-side"><p class="lede-s">${sentence}</p>${readout}${note}</div></div>`
-      : `${clamp(sentence, { lines: 2, cls: "lede-s" })}${disclose(`<span class="when-closed">Show the matrix</span><span class="when-open">Hide the matrix</span>`, `${readout}${matrix}${note}`, { cls: "cor-disc" })}`;
+      ? `<div class="cor-grid">${matrix}<div class="cor-side">${readout}</div></div>`
+      : disclose(`<span class="when-closed">Show the matrix</span><span class="when-open">Hide the matrix</span>`, `${readout}${matrix}`, { cls: "cor-disc" });
     if (!wide) box.querySelector(".cor-disc").open = !matchMedia(PHONE).matches;
     const wrap = box.querySelector(".cmw");
     bindHeat(wrap, show);
@@ -395,8 +405,7 @@ function corrBlock(lab, rows) {
 function pipelineBlock(lab, vcounts, repaint) {
   const sc = lab.stage_counts || {};
   const total = STAGES.reduce((a, s) => a + (sc[s] || 0), 0);
-  $("#pipe-box").innerHTML = `<ol class="flow" aria-label="Strategies per stage">${STAGES.map((s) => `<li class="${sc[s] ? "on" : ""}"><span>${STAGE_LABEL[s]}</span><i aria-hidden="true"><u style="width:${(((sc[s] || 0) / (total || 1)) * 100).toFixed(1)}%"></u></i><b class="n">${sc[s] || 0}</b></li>`).join("")}</ol>
-    <p class="foot-note">${total ? "A strategy moves right only after passing the checks of its stage. No stage before Live trades real money." : "No stage information in this build."}</p>`;
+  $("#pipe-box").innerHTML = `<ol class="flow" aria-label="Strategies per stage">${STAGES.map((s) => `<li class="${sc[s] ? "on" : ""}"><span>${STAGE_LABEL[s]}</span><i aria-hidden="true"><u style="width:${(((sc[s] || 0) / (total || 1)) * 100).toFixed(1)}%"></u></i><b class="n">${sc[s] || 0}</b></li>`).join("")}</ol>${total ? "" : `<p class="foot-note">No stage information in this build.</p>`}`;
   const n = VORDER.reduce((a, v) => a + (vcounts[v] || 0), 0) || 1;
   $("#verd-box").innerHTML = `<div class="vbar" role="img" aria-label="Verdict distribution">${VORDER.filter((v) => vcounts[v]).map((v) => `<i class="${v}" style="flex:${vcounts[v]}"></i>`).join("")}</div>
     <div class="vlist">${VORDER.map((v) => `<button class="vl ${vcounts[v] ? "" : "zero"}" data-v="${v}" ${vcounts[v] ? "" : "disabled"}><span class="pill ${v}"><i></i>${VLABEL[v]}</span><span class="n">${vcounts[v]}</span><span class="vp mu">${Math.round(((vcounts[v] || 0) / n) * 100)}%</span></button>`).join("")}</div>`;
@@ -421,12 +430,15 @@ function logBlock(lab) {
   const item = (l, k) => {
     const s = names[l.id], isIr = l.metric === "information_ratio", f = (v) => (isIr ? fSg(v) : fNum(v));
     const what = isIr ? "info. ratio" : sharpeName(!l.superseded && isExcess(s));
-    return `<div class="lg rowlink ${capCls(k, 10, 5)} ${l.superseded ? "old" : ""}" data-grp="log"><span class="lg-d n mu">${dShort(l.date)}<small>${l.date.slice(0, 4)}</small></span>
-      <div class="lg-b"><a class="rl" href="#/s/${esc(l.id)}"><b>${esc(s ? shortName(s.name) : l.id)}</b></a>${l.note ? clamp(esc(l.note), { lines: 2, tag: "span", cls: "lg-note" }) : ""}</div>
+    const name = s ? shortName(s.name) : l.id;
+    // the note is not shown on the row: "More" opens it in the explanation sheet
+    const note = l.note ? `<button type="button" class="lg-more" data-info="log-note-${k}" data-info-title="${esc(name)}" aria-haspopup="dialog" aria-expanded="false">More</button><div class="info" id="log-note-${k}"><p>${esc(l.note)}</p></div>` : "";
+    return `<div class="lg rowlink ${capCls(k, 8, 5)} ${l.superseded ? "old" : ""}" data-grp="log"><span class="lg-d n mu">${dShort(l.date)}<small>${l.date.slice(0, 4)}</small></span>
+      <div class="lg-b"><a class="rl" href="#/s/${esc(l.id)}"><b>${esc(name)}</b></a>${note}</div>
       <span class="lg-r"><span class="n">${isNum(l.prev) ? `${f(l.prev)} → ${f(l.point)}` : f(l.point)}</span><small>${what}${l.first ? " · first" : ""}</small></span>
       <span class="lg-v">${l.superseded ? `<span class="tagb">superseded</span>` : pill(l.verdict)}</span></div>`;
   };
   const box = $("#log-box");
-  const btn = more("log", rows.length, 10, { phone: 5 });
+  const btn = more("log", rows.length, 8, { phone: 5 });
   box.innerHTML = `${rows.map(item).join("")}${btn ? `<div class="more-wrap">${btn}</div>` : ""}`;
 }

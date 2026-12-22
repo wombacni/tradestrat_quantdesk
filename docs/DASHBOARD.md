@@ -134,8 +134,8 @@ session time and names the date when that session is not today.
 a bar for the sector fund and a tick for each of its stocks, blue when unusual; stocks beyond the scale share a
 marker at the edge, with their number; horizon 1D to 1Y; "against S&P 500" or "absolute"; strongest and weakest)
 and **Outliers** (unusual, leaders, laggards of the whole market). Leaders and laggards say how large the move is
-for that list and span; only the unusual list shows the reason from the data. One line compares the count of
-unusual stocks with a typical day and with the bell curve. The "Sectors" tile of the Overview shows the latest
+for that list and span; only the unusual list shows the reason from the data. A short line counts the unusual
+stocks; its (i) compares that with a typical day and with the bell curve. The "Sectors" tile of the Overview shows the latest
 fund prices and opens the Sectors table there, not this tab. Without radar files the tab says so.
 *Sector view* `#/m/sector/<ETF|market>/<unusual|leaders|laggards|largest>/<1d|1w|1m|3m|1y>`: headline, the
 five horizons (difference, own move, × usual with its sign), the sector against the S&P 500, 3-month against
@@ -155,44 +155,46 @@ leave the markets table alone.
 
 **Strategies** · the research desk (`#/strategies`, `assets/lab.js`), fed by `data/lab.json`. Top to bottom:
 a headline sentence from the data (how many strategies were tested, how many passed; the closest one and
-which of the three checks it misses by how much) and a facts line (trials run, last research run, benchmarks);
-the **Paper book** (`assets/paper.js`, from `data/paper.json`; six cards, one per book, each with its version and
-status (active or awaiting approval), the return since start of the model, the Alpaca paper account and the
-benchmark, holdings with weights, today's signals and the implementation shortfall; above the cards the net
-account view: net exposure per symbol and the overlap between books, the shares that crossed between books at
-the last close, and the unallocated line (broker minus books); before the first close it says "Started <date>,
-first close pending", and without
+which of the three checks it misses by how much; two lines on a phone, then "More") and one facts line, "Last run <date>", whose (i) holds trials run, last research run and benchmarks;
+the **Paper book** (`assets/paper.js`, from `data/paper.json`; a head with the (i), the chip "Paper · no real money"
+and one status, "First close pending" or "as of <date>"; then one compact row per book with its version and
+status (active or awaiting approval) and, once there are closes, the return since start of the model, the Alpaca
+paper account and the benchmark; the net account view (net exposure per symbol, the shares that crossed between
+books at the last close, the unallocated line) is a closed "Net account" disclosure and appears only when one of
+the three has content; holdings, signals and the implementation shortfall are on the book's own page; without
 `paper.json` the section is not shown; a tap opens `#/paper/<book>`: NAV since start of model, Alpaca paper and
 benchmark, holdings, signals, the fills table with slippage in bp, and for the momentum book the top-20 leaders
 with 6-1 return, 52-week-high proximity and which are held; everything is labelled paper trading, not real
-money); the **leaderboard** (one row per strategy, most credible first, ten shown then "Show all"; tap a column title to sort; the (i) "How to
+money); the **leaderboard** (one row per strategy, most credible first, ten shown, six on a phone, then "Show all"; tap a column title to sort; the (i) "How to
 read this table" explains every column, the two judgments and the marks; filters: test-result chips, audit verdict, family and universe; columns: name with family and
 universe, test result (pill) with the audit verdict under it (square tag), the headline figure with its sub
 line (total-return Sharpe, "total" for records without a figure above the T-bill, "in sample", "vs
 unchanged" for overlays, "not tradable") and as a dot on its 95% range against a zero mark, CAGR, excess CAGR
 versus the benchmark, max drawdown, figure at double cost, deflated Sharpe, trials, a neutral growth
 sparkline ("no curve" for withheld records), last change; on a phone name, verdicts, dot-range and figure
-only, plus a sort picker. Retired strategies stay listed with a muted name); the
+only, with the family and universe line dropped and the four pickers (audit, family, universe, sort) behind one "Filter" button. Retired strategies stay listed with a muted name); the
 **risk and return map** (volatility against CAGR, or max drawdown against Sharpe; SPY and QQQ as hollow
 reference points; hover or tap for numbers, a second tap opens the strategy; points hidden by the filters
 are greyed; one Sharpe basis for all points); the **correlation matrix** of headline-period daily returns
-(blank below `min_overlap_days`, tap or hover for the pair and its shared days, with a sentence naming the
-most and least alike pair; withheld records have no row); the **research pipeline** (strategies per stage)
+(blank below `min_overlap_days`, tap or hover for the pair and its shared days; the sentence naming the
+most and least alike pair and the note on withheld records are in the (i); withheld records have no row); the **research pipeline** (strategies per stage)
 and **test results** (distribution, tap to filter); the **research log** (newest first, before and after
-figure, entries measured before a correction marked superseded, ten shown, five on a phone, then "Show all").
+figure, entries measured before a correction marked superseded, the note of an entry behind its "More", eight shown, five on a phone, then "Show all"). Captions and intro sentences of these cards are in each card's (i).
 **New ideas, December 2026** is a table on a laptop and short rows on a phone, each opening its check and the reason it did not pass. A strategy in the live
 config without a research record is listed under "Live config, not yet evaluated" and keeps its old page;
 the daily-backtest growth chart sits in a collapsed block at the bottom.
 
 **Strategy** · `#/s/<id>/<tab>` (`assets/tearsheet.js`). Strategies with a research record get the
 tearsheet, fetched from `data/lab/<id>.json` when the page opens; each tab renders when opened. Header: name,
-test result, the audit chip (tap for its reason), stage, the verdict sentence, universe, benchmark, "Out of sample"
-or "In sample" span, run date; a **key figures** strip (Sharpe above the T-bill with range and total-return
+test result, the audit chip (tap for its reason), stage, the verdict sentence (two lines on a phone), universe,
+benchmark, "Out of sample" or "In sample" span, run date (on a phone one line, "vs SPY · 2016 to 2021 · run ...",
+with the fields behind "Details"); a **key figures** strip (Sharpe above the T-bill with range and total-return
 Sharpe under it, CAGR against the benchmark, excess return, max drawdown against the benchmark, information
 ratio with range, alpha with t, the figure at double cost, deflated Sharpe with trials; each has an (i)
-explanation; a phone shows four and "All figures"), then the comparison with the unchanged strategy where it exists, the line
+explanation; a phone shows four and "All figures", and keeps one sub-line per tile: the second one is in its (i)), then the comparison with the unchanged strategy where it exists, the line
 "Corrected on <date>" (old and new figure) and "Notes" (period, same-close upper bound), both one tap away; a period selector (labels from the record) that switches the figures, the side-by-side
-table and the Risk tiles. Tabs: **Overview** ("What was unseen", "When it trades", growth of $1 on a log scale with strategy, benchmark,
+table and the Risk tiles. Chart captions and footnotes are in the card's (i). Tabs: **Overview** ("Test conditions" with
+"What was unseen" and "When it trades", both closed; growth of $1 on a log scale with strategy, benchmark,
 equal-weight universe and double-cost path and the out-of-sample and holdout spans labelled; underwater
 drawdown; calendar-year bars; side-by-side statistics), **Returns** (monthly heat map, calendar-year table,
 rolling 12-month return, Sharpe and excess, histogram of monthly returns), **Risk** (five deepest drawdowns,
@@ -202,7 +204,8 @@ parameter sensitivity heat map with selectable axes and the chosen cell outlined
 out-of-sample scatter with the diagonal, cost curve with break-even, deflated Sharpe explained), **Trades**
 (only with a trade log: statistics, R-multiple histogram, exit reasons, recent trades), **History** (the
 runs with their ranges, timing and basis, older ones marked superseded, and the strategy's log entries), **Method** (data source, universe, costs,
-benchmark, caveats and known biases, data notes, the command to reproduce). A strategy that is also in the
+benchmark, caveats and known biases, data notes, the command to reproduce; each section is a disclosure with a
+count, closed on a phone and open on a laptop). A strategy that is also in the
 live config has a **Live build** tab with the daily backtest, signals, setup, research and returns of this
 build (`#/s/<id>/live/<perf|signals|setup|research|returns>`; old links such as `#/s/<id>/signals` redirect
 there). Strategies without a research record keep the previous page (evidence block, backtest, tabs).
