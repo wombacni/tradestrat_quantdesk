@@ -1,5 +1,8 @@
 # Sector radar: design (22 Dec 2026)
 
+> Since 22 Dec 2026 the panel is a tab of its own (`#/m/sectors`), not part of the Overview: the Overview shows
+> prices of today, this tab closing prices. Where the text below says "Overview", read that tab.
+
 Purpose: see within seconds which sectors lead or lag, and which large stocks behave unusually, with the reason. End-of-day data, one run a day, clearly dated. Monitoring only: **no signal, no advice**, never called a buy or sell.
 
 ## Feasibility (measured)

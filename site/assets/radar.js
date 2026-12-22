@@ -1,7 +1,7 @@
-// Sector radar: the overview panel on the Market page, the sector view and the stock view.
+// Sector radar: the tab "Sectors & stocks" on the Market page, the sector view and the stock view.
 // End-of-day data from data/radar/ (contract: docs/SECTOR_RADAR.md). Monitoring only, no advice.
 import { lineChart, xyChart, cssVar } from "./charts.js";
-import { $, $$, getJSON, esc, longDate, pageHead, bindInfo, stat, gauge, price } from "./util.js";
+import { $, $$, getJSON, esc, longDate, pageHead, bindInfo, stat, gauge, price, HOME_TZ } from "./util.js";
 
 export const HZ = ["1d", "1w", "1m", "3m", "1y"];
 const HZL = ["1D", "1W", "1M", "3M", "1Y"];
@@ -68,12 +68,6 @@ const loadFile = (id) => getJSON(`data/radar/${id}.json`).catch(() => null);
 const over = (idx, h) => (idx.stale ? `${["on", "in the week to", "in the month to", "in the 3 months to", "in the year to"][h]} ${day(idx.asof)}` : OVER[h]);
 const was = (idx) => (idx.stale ? "was" : "is");
 
-/** "end of day Mon 21 Dec", or a note that a newer session exists than the one shown. */
-function asofText(idx, long = false) {
-  const d = long ? longDate(idx.asof) : day(idx.asof);
-  return idx.stale ? `<span class="rd-stale">not updated since ${d}</span>` : `end of day ${d}`;
-}
-
 // ------------------------------------------------------------------ controls: tabs and switches with arrow keys
 function control(id, items, active, label, { radio = false, controls = "" } = {}) {
   const on = (k) => String(k) === String(active);
@@ -107,41 +101,37 @@ function bindControl(root, id, onPick) {
 const hzItems = HZL.map((l, i) => [i, l]);
 const infoButton = (id, label) => `<button type="button" class="info-btn" data-info="${id}" aria-label="${esc(label)}">i</button>`;
 
-// ================================================================== overview panel
-/** Reserved place for the panel, filled after the page has been drawn. */
-export const overviewSlot = () => `<div class="rd-slot${IDX === null ? " rd-none" : IDX ? "" : " rd-wait"}" id="rd-slot"></div>`;
-
-export async function overviewPanel(root) {
-  const slot = root.querySelector("#rd-slot");
-  if (!slot) return;
-  const idx = IDX !== undefined ? IDX : await loadIndex();
-  if (!slot.isConnected) return;
-  if (!idx) { slot.remove(); return; }
-  slot.classList.remove("rd-wait");
-  drawOverview(slot, idx);
-  tileButton(root, slot);
+// ================================================================== the tab
+/** Which close these figures come from, for a reader who has just seen live prices on the Overview. */
+function closeNote(idx) {
+  const age = Math.round((Date.parse(`${new Date().toLocaleDateString("en-CA", { timeZone: HOME_TZ })}T12:00:00Z`) - Date.parse(`${idx.asof}T12:00:00Z`)) / 864e5);
+  const which = age <= 0 ? "Today’s" : age === 1 ? "Yesterday’s" : "Last";
+  return `<p class="closenote${idx.stale ? " old" : ""}"><b>${which} closing prices · ${day(idx.asof)}</b><span>${idx.stale ? "A newer close is missing: the last update failed." : "Not live. All moves are measured up to this close and update once a day, about 45 minutes after the US close."}</span></p>`;
 }
 
-/** The old "Sectors" tile becomes the way to this panel. */
-function tileButton(root, slot) {
-  const tile = root.querySelector('.today [data-rd="sectors"]');
-  if (!tile) return;
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "tt";
-  b.innerHTML = `${tile.innerHTML}<span class="sr">Show the sector panel</span>`;
-  b.addEventListener("click", () => {
-    slot.querySelector("#rd-sec-h").focus({ preventScroll: true });
-    slot.querySelector("#rd-sec").scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
-  });
-  tile.replaceWith(b);
+/** Page head of the tab: what the sectors did over the chosen span. */
+export function sectorsHead(idx) {
+  if (!idx) return { h1: "Sector data is not in this build." };
+  return { h1: `<span id="rd-lead"></span>` };
+}
+function sectorsLine(idx) {
+  const h = state.h, top = idx.sectors.filter((s) => s.rel[h] != null).sort((a, b) => b.rel[h] - a.rel[h])[0];
+  if (!top) return "US sectors against the S&P\u00a0500";
+  if (top.rel[h] <= 0) return `No sector beat the S&P\u00a0500 ${over(idx, h)}.`;
+  return `${top.name} beat the S&P\u00a0500 by ${(top.rel[h] * 100).toFixed(1)} points ${over(idx, h)}.`;
+}
+
+export function sectorsBody(root, idx) {
+  if (!idx) { root.innerHTML = `<div class="empty">Sector data appears after the next evening update.</div>`; return; }
+  root.innerHTML = `${closeNote(idx)}<div class="rd-slot" id="rd-slot"></div>`;
+  drawOverview(root.querySelector("#rd-slot"), idx);
 }
 
 function drawOverview(slot, idx) {
   slot.innerHTML = `
     <div class="rd-grid">
       <section class="pane rd-sec" id="rd-sec" aria-labelledby="rd-sec-h">
-        <div class="ph"><h2 id="rd-sec-h" tabindex="-1">Sectors</h2><span class="r">${asofText(idx)}${idx.synthetic ? ' <span class="synth">Synthetic data</span>' : ""}</span>${infoButton("rd-i-sec", "Explain the sector rows")}</div>
+        <div class="ph"><h2 id="rd-sec-h" tabindex="-1">Sectors</h2><span class="r">${idx.synthetic ? ' <span class="synth">Synthetic data</span>' : ""}</span>${infoButton("rd-i-sec", "Explain the sector rows")}</div>
         <div class="info" id="rd-i-sec">One row per sector, sorted by the figure shown. The bar is the sector fund from zero; every small tick below it is one of its S&amp;P 500 stocks on the same scale, blue when its own move (what is left after allowing for how strongly it usually moves with the market) is more than twice its usual size. A marker at the edge stands for stocks beyond the scale, with their number when there are several. <b>Against S&amp;P 500</b> shows the difference to the index in percentage points, <b>absolute</b> the plain return. Strongest and weakest are measured against the sector fund.</div>
         <div class="rd-ctl">${control("rd-hz", hzItems, state.h, "Time span")}${control("rd-mode", [["rel", "against S&P 500"], ["abs", "absolute"]], state.abs ? "abs" : "rel", "Figures", { radio: true })}</div>
         <div class="rd-shead" aria-hidden="true"><span>Sector</span><span class="rd-scale" id="rd-scale"></span><span class="rd-fig" id="rd-fighead"></span><span class="rd-ex">vs sector</span></div>
@@ -156,7 +146,7 @@ function drawOverview(slot, idx) {
     </div>
     <p class="rd-chance" id="rd-chance"></p>`;
   bindInfo(slot);
-  const sectors = () => drawSectors(slot, idx);
+  const sectors = () => { drawSectors(slot, idx); const h1 = $("#rd-lead"); if (h1) h1.textContent = sectorsLine(idx); };
   const outliers = () => drawOutliers(slot, idx);
   bindControl(slot, "rd-hz", (k) => { state.h = +k; sectors(); outliers(); });
   bindControl(slot, "rd-mode", (k) => { state.abs = k === "abs"; sectors(); });
@@ -259,10 +249,10 @@ function drawOutliers(slot, idx) {
 }
 
 // ================================================================== sector and stock views
-const crumb = (...parts) => [`<a href="#/">Market</a>`, ...parts].join(" / ");
+const crumb = (...parts) => [`<a href="#/">Market</a>`, `<a href="#/m/sectors">Sectors &amp; stocks</a>`, ...parts].join(" / ");
 
 function missing(view, what, opts) {
-  view.innerHTML = `<div class="rd-page">${pageHead({ crumb: crumb("Not found"), h1: esc(what), wide: true })}<p class="rd-back"><a class="linkb" href="#/">Back to the market</a></p></div>`;
+  view.innerHTML = `<div class="rd-page">${pageHead({ crumb: crumb("Not found"), h1: esc(what), wide: true })}<p class="rd-back"><a class="linkb" href="#/m/sectors">Back to sectors and stocks</a></p></div>`;
   focusHead(view, opts);
 }
 function focusHead(view, opts) {
@@ -275,7 +265,7 @@ function focusHead(view, opts) {
 const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 const here = (path) => `${location.hash.split("/").map(decode).join("/")}/`.startsWith(`${path}/`);
 const address = (hash) => { if (location.hash !== hash) history.replaceState(null, "", hash); };
-const metaLine = (idx) => `<span class="meta-row"><time datetime="${esc(idx.asof)}">${asofText(idx, true)}</time>${idx.synthetic ? ' <span class="synth">Synthetic data</span>' : ""}</span>`;
+const metaLine = (idx) => `${closeNote(idx)}${idx.synthetic ? ' <span class="synth">Synthetic data</span>' : ""}`;
 
 export async function radarView(view, kind, parts, opts = {}) {
   const prefix = parts[0] ? `#/m/${kind}/${parts[0]}` : `#/m/${kind}`;

@@ -232,6 +232,9 @@ the row for the current `session_date`. `market.py` and `world.py` statistics st
 **Distributions and splits (UUP test case).** The adjusted history used for statistics is rebuilt at every
 close run from vendor-adjusted series: TD `adjust=all` as primary, Yahoo adjusted close as the check.
 
+- **Payout recorded by one vendor only.** Twelve Data records a fund's payout days after the ex-date. A payout
+  of the last 10 sessions that only Yahoo has is applied to the Twelve Data series (`with_recent_payouts`), so
+  the fall is not shown as a market move (21 Dec 2026: XLP -1.1 %, not -2.1 %; 11 sector funds and RSP).
 - **Factor check.** The adjustment factor `close_adj / close_raw` is compared between TD and Yahoo over
   the last 30 days. A difference of more than 0.2 % gives the flag `adjustment_mismatch` (and the TD
   factor is used).

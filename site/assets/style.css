@@ -1020,3 +1020,15 @@ body.has-ticker .shell { padding-bottom: calc(48px + 30px + env(safe-area-inset-
   .rd-tr .c-rv, .rd-tr .c-vol { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .rd-anim .rd-ax b, .rd-anim .rd-ax i { transition: none; } }
+
+/* the time of every price, and the note that a page shows closing prices */
+.as { display: block; font: 11.5px/1.3 var(--mono); color: var(--mute); white-space: nowrap; }
+.as.live::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 5px; border-radius: 50%; background: var(--up); vertical-align: 1px; }
+.tt .as { font-size: 11px; }
+.usnote { margin: 0 4px 12px; font-size: 13px; line-height: 1.45; color: var(--mute); }
+.usnote b { color: var(--ink); font-weight: 500; }
+#mk-body > .closenote { max-width: none; margin: 0 0 16px; }
+.tk-i small { font-size: 11px; color: var(--mute); }
+.closenote { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0; padding: 9px 14px; border: 1px solid var(--hair); border-left: 3px solid var(--note); border-radius: 10px; background: var(--pane); font-size: 13px; line-height: 1.45; color: var(--mute); max-width: 860px; }
+.closenote b { color: var(--ink); font-weight: 600; }
+.closenote.old b { color: var(--note); }

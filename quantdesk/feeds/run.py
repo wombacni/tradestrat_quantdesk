@@ -310,8 +310,8 @@ def _distribution_and_roll(src, cache, out: dict[str, Resolved], now, sig: dict)
         if a.cls != "etf":
             continue
         h = cache.read_daily("twelvedata", a.id)
-        if h.empty:
-            h = cache.read_daily("yahoo", a.id)
+        h = cache.read_daily("yahoo", a.id) if h.empty else \
+            with_recent_payouts(h, cache.read_daily("yahoo", a.id))
         hp = cache.read_daily("yahoo", a.proxy)
         if len(h) > 60 and len(hp) > 60:
             beta, rs = validate.ols_beta(h["close_adj"].pct_change(), hp["close_adj"].pct_change())
@@ -365,10 +365,32 @@ def daily_checks(src: Sources, cache: Cache, now) -> list[dict]:
 
 
 # ===================================================================== frames for the build
+def with_recent_payouts(h: pd.DataFrame, other: pd.DataFrame, sessions: int = 10,
+                        tol: float = 5e-4, most: float = 0.1) -> pd.DataFrame:
+    """``h`` with payouts of the last sessions that only the other vendor has recorded so far.
+
+    Twelve Data records a fund's payout days after the ex-date; until then the drop in price looks
+    like a market move (21 Dec 2026: XLP -2.1 % instead of -1.1 %). A step in the other vendor's
+    adjustment factor on a day where ``h`` has none is applied to all earlier bars. Steps above
+    ``most`` are left alone: that is no ordinary payout."""
+    if h.empty or other.empty:
+        return h
+    days = h.index[h["final"].astype(bool)].intersection(other.index)[-sessions - 1:]
+    f, g = ((x["close_adj"] / x["close_raw"]).reindex(days) for x in (h, other))
+    out = h.copy()
+    for prev, d in zip(days[:-1], days[1:], strict=True):
+        own, theirs = f[d] / f[prev] - 1, g[d] / g[prev] - 1
+        if abs(own) <= tol and tol < theirs <= most:
+            out.loc[out.index < d, "close_adj"] /= 1 + theirs
+    return out
+
+
 def _hist(cache: Cache, a: Asset) -> tuple[pd.DataFrame, str | None]:
     best, label = pd.DataFrame(), None
     for source in a.daily:
         df = cache.read_daily(source, a.id)
+        if source == "twelvedata" and len(df):
+            df = with_recent_payouts(df, cache.read_daily("yahoo", a.id))
         if len(df) >= 250:
             return df, source
         if len(df) > len(best):
