@@ -24,9 +24,15 @@ Each line goes through the same stages. A stage is done only when its file exist
 
 | Line | Role | Stage on 22 Dec 2026 |
 |---|---|---|
-| `smallcap_quality` | return-seeking, long-only | 1 started |
-| `futures_trend_carry` | uncorrelated, modest | 1 started |
-| `cef_discounts` | uncorrelated niche | 1 started (data probe with a stop rule) |
+| `smallcap_quality` | return-seeking, long-only | **Closed as a return test (group verdict, 22 Dec).** An allocation choice a fund already delivers; the edge (0% to 1.9% a year, published) is below what any data within reach can detect. One optional question left for the owner: does a "junk" flag predict failures (no returns). `lines/smallcap_quality/EVIDENCE.md`, `PROPOSAL.md` |
+| `futures_trend_carry` | uncorrelated, modest | **Closed as a research line (group verdict, 22 Dec).** Trend is an allocation choice, not a question the desk can decide; benchmark fund named. One optional measurement of the fund against the momentum book. `lines/futures_trend_carry/EVIDENCE.md`, `PROPOSAL.md` |
+| `cef_discounts` | uncorrelated niche | Stage 1: literature, practitioner and sceptic notes done; data probe running; group verdict open |
+
+Both verdicts are the groups' recommendations; the owner has not yet confirmed them. Neither line serves the
+return-seeking part of the book.
+
+Also done on 22 Dec: the volatility team's work rerun on the released Cboe indices and VIX futures
+(`department-review-2026-12/teams/E2_cboe_rerun`): option selling and the VIX roll stay "not worth it".
 
 Not part of these lines and running elsewhere: `tech_momentum`, `risk_layer`, `restart`, pairs (branches
 `research/technical`, `research/restart`). They continue; the owner keeps momentum and technical work open.
@@ -38,7 +44,7 @@ Not part of these lines and running elsewhere: `tech_momentum`, `risk_layer`, `r
 | One next-open entry form of the index reversal, shadowed beside the live book | `teams/C_execution` | pre-registration, owner approval |
 | Eight missing log fields in the paper job; fix the IBS check that mixes timing with feed error | `teams/C_execution`, finding 8 | owner's yes (changes the paper job, not a book) |
 | Rebuild of the core book: momentum counted once, stated market exposure, sleeves sized on hedged residual risk | `teams/D_portfolio` | pre-registration, owner approval |
-| Momentum books on survivorship-free data | `teams/A_evidence`, `teams/C_execution` | data (Bloomberg or an interim source) |
+| Momentum books rerun with delisted stocks | `teams/A_evidence`, `teams/C_execution` | free delisted set (about 49% of dead small filers, over 90% for 2019-2024) now usable, `DECISION.md` section 8; check first what the `research/technical` branch already did with it; full coverage waits for Bloomberg |
 | Written stop rules for the six paper books | `teams/A_evidence` | owner decision |
 
 ## Open decisions for the owner

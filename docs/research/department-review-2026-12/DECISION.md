@@ -123,7 +123,10 @@ index-change and ETF-flow trades, large-cap earnings drift, prediction markets.
   Sharpe ratios), not estimates from data.
 - Team E computed nothing on the Cboe option-strategy indices or VIX futures, because
   `docs/research/next-level/data/INDEX.md` keeps them on hold until the owner decides. It used buy-write funds
-  and VIX products instead.
+  and VIX products instead. **Resolved the same evening:** after the owner released the data (section 8) the
+  work was rerun on the Cboe indices and on VIX futures contracts (`teams/E2_cboe_rerun`). Both verdicts stand;
+  the VIX roll looks worse on real contracts (net Sharpe 0.27 against 0.74 on the fund, and the 5% loss cap
+  failed on 5 Feb 2018).
 - One stress run of Team C printed a 2016-26 Sharpe for a new variant, against the holdout rule. Disclosed in
   its report, not used anywhere.
 - Web sources were mostly read as abstracts or search excerpts. Vendor prices and the points on market access
@@ -139,3 +142,25 @@ index-change and ETF-flow trades, large-cap earnings drift, prediction markets.
 3. Add the eight missing log fields to the paper job (`teams/C_execution/REPORT.md`, finding 8)?
 4. Which markets could be traded live from Germany? This decides the instruments of every later test.
 5. Survivorship-free stock data before Bloomberg is available: buy an interim source, or wait?
+
+## 8. Later decisions by the owner
+
+**22 Dec 2026, evening (in chat), on data:**
+
+1. **No paid data for now, in any form.** Sharadar, Norgate and similar are not bought. Tests that need
+   survivorship-free prices wait for Bloomberg or use what free sources give, with the gap stated.
+2. **No contact e-mail is given to the SEC.** sec.gov refuses automated clients without one, so SEC files are
+   not fetched from sec.gov. Third-party copies may be used; their provenance is stated in the data sheet.
+3. **Free data may be added to the local store without asking, as much as is useful,** because this is a
+   private research project. This lifts the holds that existed only because the owner had not decided on
+   terms: the Cboe option-strategy indices and VIX futures, the delisted-stock set from DoltHub, and
+   `pst-csv-data` (no stated licence). They may be used for local research.
+
+What this does not change (the lead's reading, to be corrected by the owner if wrong):
+
+- The repository and the site are public. Raw data stays in `data/store/` and is never committed; only results
+  and descriptions are published.
+- "Free" means a source that serves the data openly. A site that refuses automated access (CME returned 403,
+  CEFConnect and sec.gov refuse) is not worked around; no accounts, keys or accepted terms without the owner.
+- Every dataset still gets a data sheet and the checks of protocol section 7 before a test uses it, and a
+  dataset that was already looked at is not unseen data.
