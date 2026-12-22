@@ -146,3 +146,34 @@ def test_dates_served_twice_keep_one_row():
     assert list(raw.index.strftime("%m-%d")) == ["03-25", "03-26"]
     twice = pd.concat([raw, raw]).rename(columns={"close": "close_raw"})
     assert daily_frame(twice).index.is_unique
+
+
+def _bars(rows, tz="America/New_York"):
+    """5-minute bars from {"YYYY-MM-DD HH:MM": (high, low, close)} in New York time."""
+    ix = pd.DatetimeIndex([pd.Timestamp(k, tz=tz) for k in rows]).tz_convert("UTC")
+    return pd.DataFrame({"High": [v[0] for v in rows.values()], "Low": [v[1] for v in rows.values()],
+                         "Close": [v[2] for v in rows.values()], "Volume": 1.0}, index=ix)
+
+
+def _brent(day_high=92.02):
+    """22 Dec 2026: Yahoo's daily BZ=F is February up to the 21st, March on the 22nd."""
+    intra = _bars({"2026-12-21 14:20": (88.6, 88.4, 88.50), "2026-12-21 14:25": (88.6, 88.4, 88.55),
+                   "2026-12-21 14:30": (88.7, 88.5, 88.61), "2026-12-21 18:00": (88.9, 88.13, 88.5),
+                   "2026-12-22 08:10": (92.02, 91.5, 91.9), "2026-12-22 11:50": (91.1, 90.9, 90.97)})
+    daily = pd.DataFrame({"High": [88.85, day_high], "Low": [87.22, 88.13], "Close": [90.61, 90.97]},
+                         index=pd.to_datetime(["2026-12-21", "2026-12-22"]))
+    spec = Spec(id="BZ=F", symbol="BZ=F", mic="CME", asset_class="future")
+    return parse_quotes(intra, daily, [spec], pd.Timestamp("2026-12-22 17:00", tz="UTC"))["BZ=F"]
+
+
+def test_a_future_is_compared_with_its_own_contract():
+    q = _brent()
+    assert q.contract_prev == 88.55 and q.prev_close == 88.55   # the last bar before 14:30
+    assert abs(q.change_pct - (90.97 / 88.55 - 1)) < 1e-12      # +2.7 %, not +0.4 %
+
+
+def test_the_high_of_the_day_needs_the_daily_bar_to_confirm_it():
+    r = _brent().day_range
+    assert (r["high"], r["high_at"]) == (92.02, "2026-12-22T13:10:00Z")
+    assert (r["low"], r["low_at"]) == (88.13, "2026-12-21T23:00:00Z")   # the evening session counts
+    assert _brent(day_high=91.2).day_range is None                      # a bad print stays out

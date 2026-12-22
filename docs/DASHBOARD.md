@@ -9,7 +9,7 @@ was, and numbers that explain themselves. When in doubt, show less. The approved
 - **A headline sentence per page**, generated from the data (the single most relevant move with its
   day, the sector leaders, the S&P 500 volatility level, how many results passed). Never hard-coded;
   a quiet day gets a quiet sentence.
-- **One table at a time.** Market tabs: Unusual, Equities, Commodities, Rates, Sectors. The selected
+- **One table at a time.** Market tabs: Top moves, Equities, Commodities, Rates, Sectors. The selected
   row is inverse video; the Selected panel next to it gives one plain sentence and a chart (the
   price history in the JSON for that asset; no chart when there is none).
 - **Numbers explain themselves.** Every figure has a plain label; where the meaning is not obvious
@@ -67,9 +67,16 @@ Default theme: the saved choice, else dark.
 ## Pages
 
 **Market** · tabs Overview / Sectors & stocks / Rotation / Volatility (plain text tabs, no box).
-*Headline* (`assets/lead.js`): one short sentence, the most relevant move. Relevance = the move in times its usual
-size × a weight per market (S&P 500 1.5, gold and Brent 1.1, sectors 0.8, ...) × 0.7 when it is from an earlier day.
-Prices marked as payout, stale, disputed or unconfirmed never make it. *Time of a price*: every figure on the
+*Headline* (`assets/lead.js`, `pickLead`): the event of the day in one sentence, asked in this order. (1) Did a main market
+move at least twice its normal day, or a smaller one (a sector, a single currency, the VIX) three times? (2) Otherwise the
+stock market leads: the index with the most relevant move, and the sector that moved most in the same direction; (3) unless
+stocks moved less than an average day while another market moved at least 1.5 normal days. (4) Stocks below half an average
+day and nothing else: "A quiet day for stocks". Relevance = size x a weight per market (S&P 500 1.5, Nasdaq 1.2, DAX, gold,
+Brent 1.1, sectors 0.8, ...) x 0.7 for a move of an earlier day. Stock indices are also measured against an average day of
+the past year, because in a restless month "a normal day" grows and hides large moves. Prices marked as payout, stale,
+disputed or unconfirmed never make it. The table **Top moves** starts with the market of the headline, which is also the
+selected one, followed by the largest moves against a normal day; funds that only repeat an index, oil, gold or silver are
+left out. When price has left the high (or low) of the day by a quarter of a usual day, the sentence can name it. *Time of a price*: every figure on the
 Overview and on the tape says when it is from: a clock time with a green dot while its market trades, otherwise the
 day of the close. Closing prices and live prices are never on the same tab: *Sectors & stocks* has no tape.
 *Overview*: headline, the tabbed market table (tap the period at the top of a column to cycle 1 day,

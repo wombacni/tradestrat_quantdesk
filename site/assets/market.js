@@ -5,7 +5,7 @@
 import { lineChart, rotationChart, miniChart, cssVar, fmtDate } from "./charts.js";
 import { mountTicker, unmountTicker } from "./ticker.js";
 import { sectorsHead, sectorsBody, radarView, loadIndex } from "./radar.js";
-import { leadLine, priceTime } from "./lead.js";
+import { leadCandidates, leadLine, pickLead, priceTime } from "./lead.js";
 import { $, $$, getJSON, pct, sgnPct, num, sgn, cls, esc, price, stat, head, bindInfo, seg, bindSeg, chips, level, zbar, toHome, homeZone, homeTime, tzParts, zonedToUtc, HOME_TZ, pageHead, longDate, gauge } from "./util.js";
 
 const state = { days: 252, group: "All", window: "1d", asset: null, per: "1d", tab: "unusual" };
@@ -175,12 +175,14 @@ function overview(root, m) {
     ? { key: i.key, kind: "yield", name: i.name, sub: i.sub, src: i.src, t: priceTime(i), last: `${i.last.toFixed(2)}%`, x: i.sigma_move, day: i.sigma_day, spark: i.spark || [], chg: { "1d": i.chg_1d, "5d": i.chg_5d, "20d": i.chg_20d, ytd: i.chg_ytd } }
     : { key: i.ticker, kind: "price", ticker: i.ticker, name: i.name, sub: i.sub, src: i.src, t: priceTime(i), last: fmtLevel(i.last), x: i.sigma_move, day: i.sigma_day, spark: i.spark || [], chg: { "1d": i.ret_1d, "5d": i.ret_5d, "20d": i.ret_20d, ytd: i.ret_ytd } };
   const cat = (c) => (c ? c.items.map(wrow).filter(Boolean) : []);
-  const unusualAll = m.assets.filter((a) => a.sigma_move != null).sort((a, b) => Math.abs(b.sigma_move) - Math.abs(a.sigma_move));
-  const nBig = unusualAll.filter((a) => Math.abs(a.sigma_move) >= 2).length;
-  const unusual = unusualAll.slice(0, nBig ? Math.min(nBig, 10) : 5).map((a) => price1(a));
+  // the market of the headline first and selected, then the rest by size against a normal day
+  const now = Date.now(), head1 = pickLead(m, now)?.a;
+  const ranked = [head1, ...leadCandidates(m, now).map((c) => c.a).filter((a) => a !== head1)].filter(Boolean);
+  const isBig = (a) => Math.abs(a.sigma_move) >= 2, nBig = ranked.filter(isBig).length;
+  const top = ranked.filter((a, i) => i < 5 || isBig(a)).slice(0, 10).map((a) => ({ ...(a.kind === "yield" ? wrow(a) : price1(a)), first: a === head1 }));
   const sectors = [...m.sectors].map((s) => ({ key: s.ticker, kind: "sector", ticker: s.ticker, name: shortName(s.ticker), s, t: priceTime(by[s.ticker]) }));
   const TAB = [
-    { id: "unusual", label: "Unusual", rows: unusual, badge: nBig, quiet: !nBig },
+    { id: "unusual", label: "Top moves", rows: top, badge: nBig, quiet: !nBig },
     { id: "equities", label: "Equities", rows: cat(worldCat("Equities")) },
     { id: "commodities", label: "Commodities", rows: cat(worldCat("Commodities")) },
     { id: "rates", label: "Rates", rows: cat(worldCat("", true)), rates: true },
@@ -189,6 +191,10 @@ function overview(root, m) {
   ].filter((t) => t.rows.length);
   if (!TAB.some((t) => t.id === state.tab)) state.tab = TAB[0].id;
   const facts = backdrop(m, by);
+  const range = (r) => { // high and low of the day, when the data confirms them
+    const g = r.src?.range, at = (iso) => homeTime(Date.parse(iso));
+    return g && r.t?.on === "today" ? ` High of the day ${fmtLevel(g.high)} at ${at(g.high_at)}, low ${fmtLevel(g.low)} at ${at(g.low_at)}.` : "";
+  };
 
   root.innerHTML = `
     ${usNote(by)}
@@ -197,7 +203,7 @@ function overview(root, m) {
       <div class="stack">
         <section class="pane p-mkts" aria-label="Markets">
           <div class="tabrow"><div class="tabs" role="tablist" id="mk-t"></div><button class="info-btn" data-info="info-mk" aria-label="Explain these figures">i</button></div>
-          <div class="info" id="info-mk">Last = the latest value, with its time below: a clock time (Berlin) while that market trades, otherwise the day of the close. 1 day = the change from the close before (yields in basis points: 1 basis point is 0.01 percentage points). The dot shows that move against a normal day for that market: the middle of the line is no change, the grey band is an ordinary day, and a blue dot means beyond twice a normal day, which happens on about 1 day in 20. Tap the period at the top of the column to see the change over a week, a month or the year so far. Yields from official sources can lag by a day.</div>
+          <div class="info" id="info-mk">Last = the latest value, with its time below: a clock time (Berlin) while that market trades, otherwise the day of the close. 1 day = the change from the close before (yields in basis points: 1 basis point is 0.01 percentage points). The dot shows that move against a normal day for that market: the middle of the line is no change, the grey band is an ordinary day, and a blue dot means beyond twice a normal day, which happens on about 1 day in 20. Tap the period at the top of the column to see the change over a week, a month or the year so far. Yields from official sources can lag by a day. <b>Top moves</b> starts with the market of the headline, then comes the largest move against a normal day. The number on the tab counts moves beyond twice a normal day.</div>
           <div id="mk-table"></div>
         </section>
         <section class="pane p-says" aria-label="What stands out"><div class="ph"><h2>What stands out</h2>${m.notes.length ? `<span class="r n">${m.notes.length}</span>` : ""}<button class="info-btn" data-info="info-sig" aria-label="Explain">i</button></div><div class="info" id="info-sig">Only shown when a statistic crosses a threshold: sector flows, unusual spread moves (beyond 1.5σ), VIX curve inversion, extreme correlation, heavy volume for the time of day.</div>
@@ -243,8 +249,8 @@ function overview(root, m) {
       const today = t.id === "unusual";
       table.innerHTML = `<div class="mrow q th"><span>Market</span><span class="n">Last</span><span class="n">${today ? "1 day" : `<button data-cycle="per" aria-label="Change the period">${perLabel} ▾</button>`}</span><span class="n" style="text-align:center"><span class="long">vs a normal day</span><span class="short">vs normal</span></span><span class="n x"></span></div>` +
         list.map((r, i) => { const d = move(r, today ? "1d" : state.per), x = Math.abs(r.x ?? 0), far = x >= 2, s = Math.max(-4, Math.min(4, r.x ?? 0));
-          return `<button class="mrow q" data-i="${i}" title="${esc(srcTip(r.src))}"><span class="nm">${esc(r.name)}${srcMark(r.src)}${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span><span class="n">${r.last}${asof(r)}</span><span class="n ${cls(d.v)}">${d.txt}</span><span class="ax" aria-hidden="true"><i class="${far ? "far" : ""}" style="left:${50 + s * 12.5}%"></i></span><span class="n x ${far ? "far" : "mu"}">${r.x == null ? "–" : `${x.toFixed(1)}×`}</span></button>`; }).join("") +
-        (t.quiet ? `<div class="more-row">Nothing moved beyond twice a normal day. The largest moves are shown.</div>` : "");
+          return `<button class="mrow q" data-i="${i}" title="${esc(srcTip(r.src))}"><span class="nm">${esc(r.name)}${srcMark(r.src)}${r.first || r.sub ? `<small>${r.first ? "headline" : esc(r.sub)}</small>` : ""}</span><span class="n">${r.last}${asof(r)}</span><span class="n ${cls(d.v)}">${d.txt}</span><span class="ax" aria-hidden="true"><i class="${far ? "far" : ""}" style="left:${50 + s * 12.5}%"></i></span><span class="n x ${far ? "far" : "mu"}">${r.x == null ? "–" : `${x.toFixed(1)}×`}</span></button>`; }).join("") +
+        (t.quiet ? `<div class="more-row">No move is beyond twice a normal day.</div>` : "");
     }
   };
 
@@ -273,7 +279,7 @@ function overview(root, m) {
     if (yld) {
       text = d1 == null ? "No change available." : `The yield ${d1 < 0 ? "fell" : "rose"} ${Math.abs(d1).toFixed(1)} basis points ${r.t.on}, which is ${(Math.abs(d1) / 100).toFixed(3)} of a percentage point.${r.day ? ` It usually moves about ±${r.day.toFixed(1)} basis points a day, so this ${r.t.live ? "is" : "was"} ${x.toFixed(1)} times a normal day${x >= 2 ? ": unusual" : ""}.` : ""}`;
     } else {
-      text = d1 == null ? "No change available." : `${d1 < 0 ? "Fell" : "Rose"} ${Math.abs(d1 * 100).toFixed(2)}% ${r.t.on}${r.t.live ? " so far" : ""}.${r.day ? ` It usually moves about ±${(r.day * 100).toFixed(2)}% a day, so this ${r.t.live ? "is" : "was"} ${x.toFixed(1)} times a normal day${x >= 2 ? ": unusual" : ""}.` : ""}`;
+      text = d1 == null ? "No change available." : `${d1 < 0 ? "Fell" : "Rose"} ${Math.abs(d1 * 100).toFixed(2)}% ${r.t.on}${r.t.live ? " so far" : ""}.${r.day ? ` It usually moves about ±${(r.day * 100).toFixed(2)}% a day, so this ${r.t.live ? "is" : "was"} ${x.toFixed(1)} times a normal day${x >= 2 ? ": unusual" : ""}.` : ""}${range(r)}`;
     }
     selEl.innerHTML = `<div class="t"><b>${esc(r.name)}</b><span class="n">${r.last}</span><span class="n ${cls(d1)}">${yld ? sgnBp(d1) : sgnPct(d1, 2)}</span></div><p>${text}</p><div id="sel-chart"></div>${r.ticker && by[r.ticker] ? `<a class="go" href="${volHref(r.ticker)}">Volatility detail →</a>` : ""}`;
     chartFor(r, my, yld ? `${r.name} yield` : `${r.name}`);
