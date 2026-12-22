@@ -507,16 +507,16 @@ async function strategyRoute(view, id, rest) {
 /** A broken %-escape in an address stays as typed, so the view can answer it. */
 const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 
-/** Back from a sector or stock returns to where the overview was scrolled to; nothing else changes. */
+/** Back from a sector or stock returns to where the tab "Sectors & stocks" was scrolled to; nothing else changes. */
 const spot = { kind: "", entry: null, y: new Map() };
 function overviewScroll(kind) {
   const radar = (k) => k === "sector" || k === "stock";
-  if (spot.kind === "overview" && radar(kind)) spot.y.set(spot.entry, window.scrollY); // the old view is still on screen
+  if (spot.kind === "sectors" && radar(kind)) spot.y.set(spot.entry, window.scrollY); // the old view is still on screen
   let y = 0;
-  if (kind === "overview") {
-    let entry = history.state?.overview; // set on this history entry before: we have been here
+  if (kind === "sectors") {
+    let entry = history.state?.sectors; // set on this history entry before: we have been here
     if (entry && radar(spot.kind)) y = spot.y.get(entry) ?? 0;
-    if (!entry) history.replaceState({ overview: (entry = Date.now()) }, "");
+    if (!entry) history.replaceState({ sectors: (entry = Date.now()) }, "");
     spot.entry = entry;
   }
   spot.kind = kind;

@@ -6,8 +6,8 @@ was, and numbers that explain themselves. When in doubt, show less. The approved
 
 ## Principles
 
-- **A headline sentence per page**, generated from the data (the biggest move in "times a normal
-  day", the sector leaders, the S&P 500 volatility level, how many results passed). Never hard-coded;
+- **A headline sentence per page**, generated from the data (the single most relevant move with its
+  day, the sector leaders, the S&P 500 volatility level, how many results passed). Never hard-coded;
   a quiet day gets a quiet sentence.
 - **One table at a time.** Market tabs: Unusual, Equities, Commodities, Rates, Sectors. The selected
   row is inverse video; the Selected panel next to it gives one plain sentence and a chart (the
@@ -66,9 +66,14 @@ Default theme: the saved choice, else dark.
 
 ## Pages
 
-**Market** · tabs Overview / Rotation / Volatility (plain text tabs, no box).
-*Overview*: headline, the tabbed market table (tap the period at the top of a column to cycle Today,
-1 week, 1 month, This year; Sectors cycle Today, 5 days, 20 days) with the Selected panel,
+**Market** · tabs Overview / Sectors & stocks / Rotation / Volatility (plain text tabs, no box).
+*Headline* (`assets/lead.js`): one short sentence, the most relevant move. Relevance = the move in times its usual
+size × a weight per market (S&P 500 1.5, gold and Brent 1.1, sectors 0.8, ...) × 0.7 when it is from an earlier day.
+Prices marked as payout, stale, disputed or unconfirmed never make it. *Time of a price*: every figure on the
+Overview and on the tape says when it is from: a clock time with a green dot while its market trades, otherwise the
+day of the close. Closing prices and live prices are never on the same tab: *Sectors & stocks* has no tape.
+*Overview*: headline, the tabbed market table (tap the period at the top of a column to cycle 1 day,
+1 week, 1 month, This year; Sectors cycle 1 day, 5 days, 20 days) with the Selected panel,
 **Backdrop** (typical S&P 500 day, VIX, sector correlation, share above the 50-day average, each as a
 dot on its past-year range from the 1-year percentiles in `market.json`; a reading without range data
 shows the value only) and **What stands out** (the signal sentences). *Rotation*: rotation map, flows,
@@ -80,13 +85,13 @@ is already newer than that session, the moment of the fetch. The Rotation page's
 session time and names the date when that session is not today.
 
 **Sector radar** (`assets/radar.js`, end of day, monitoring only; design [SECTOR_RADAR.md](SECTOR_RADAR.md)).
-*On the Overview*, between the tiles and the markets table: **Sectors** (one row per sector on one shared axis:
+*Tab* `#/m/sectors`, with a note above it that says which close the figures are from: **Sectors** (one row per sector on one shared axis:
 a bar for the sector fund and a tick for each of its stocks, blue when unusual; stocks beyond the scale share a
 marker at the edge, with their number; horizon 1D to 1Y; "against S&P 500" or "absolute"; strongest and weakest)
 and **Outliers** (unusual, leaders, laggards of the whole market). Leaders and laggards say how large the move is
 for that list and span; only the unusual list shows the reason from the data. One line compares the count of
-unusual stocks with a typical day and with the bell curve. The "Sectors" tile jumps to the panel. Without radar
-files it is not there.
+unusual stocks with a typical day and with the bell curve. The "Sectors" tile of the Overview shows the latest
+fund prices and opens the Sectors table there, not this tab. Without radar files the tab says so.
 *Sector view* `#/m/sector/<ETF|market>/<unusual|leaders|laggards|largest>/<1d|1w|1m|3m|1y>`: headline, the
 five horizons (difference, own move, × usual with its sign), the sector against the S&P 500, 3-month against
 1-week scatter (every stock, for the whole market all of the index), and the sortable stock list.

@@ -312,3 +312,26 @@ def test_juneteenth_is_an_nyse_holiday_only_from_2022():
     # from 2022 on nothing changed: ten full-day holidays, nine when New Year is on a Saturday
     assert {y: len(calendar.holidays("XNYS", y)) for y in range(2022, 2030)} == {
         2022: 9, 2023: 10, 2024: 10, 2025: 10, 2026: 10, 2027: 10, 2028: 9, 2029: 10}
+
+
+def test_a_payout_only_yahoo_has_recorded_is_applied_to_the_history():
+    """21 Dec 2026: XLP pays 0.891; Twelve Data's adjusted series does not carry it yet."""
+    days = pd.bdate_range(end="2026-12-21", periods=30)
+    raw = pd.Series(89.14, index=days)
+    raw.iloc[-1] = 87.29
+    td = pd.DataFrame({"close_raw": raw, "close_adj": raw, "final": True})
+    yh = td.copy()
+    yh.loc[yh.index[:-1], "close_adj"] *= 1 - 0.891 / 89.14
+    out = run.with_recent_payouts(td, yh)["close_adj"]
+    assert abs(out.iloc[-1] / out.iloc[-2] - 1 - (87.29 / (89.14 - 0.891) - 1)) < 1e-9
+    assert out.iloc[-1] == 87.29
+    # once Twelve Data has it, or when Yahoo has nothing, the series stays as it is
+    pd.testing.assert_frame_equal(run.with_recent_payouts(yh, yh), yh)
+    pd.testing.assert_frame_equal(run.with_recent_payouts(td, td), td)
+    # a 2-for-1 split is not a payout, and old differences are not touched
+    split = td.copy()
+    split.loc[split.index[:-1], "close_adj"] /= 2
+    pd.testing.assert_frame_equal(run.with_recent_payouts(td, split), td)
+    old = td.copy()
+    old.loc[old.index[:5], "close_adj"] *= 0.99
+    pd.testing.assert_frame_equal(run.with_recent_payouts(td, old), td)
