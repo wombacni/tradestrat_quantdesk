@@ -1,0 +1,69 @@
+# earn_reaction: the constants of the frozen rule
+# (docs/research/next-level/prereg/earn_reaction.md). Not tunable: a changed value here is a
+# different rule. The grid (hold), the costs and the periods stay in the front matter of the
+# pre-registration and are read from there.
+
+events:
+  form: 8-K                                   # amendments are left out
+  sessions: [after_close, pre_market, non_session]   # market_hours is left out
+  item: "2.02"                                # the accession must be such a row of the 8-K file
+
+series:
+  set_prefix: "S:"                            # columns from the delisted set
+  identity_tolerance: 0.02                    # store and set raw close on day -1
+  missed_split_rise: 0.80                     # set: a larger one-day rise without a split row is 0%
+  continuation_sessions: 5                    # a stopped series continues on another ticker within
+  continuation_chain: 5                       # at most this many continuations in a row
+
+eligible:
+  min_raw_close: 5.0                          # USD, session -1
+  dollar_window: 60                           # sessions -60 to -1
+  dollar_min_obs: 30                          # not in the text: at least half the sessions
+  band: [5000000, 100000000]                      # median dollar volume: at least, below
+  band_large: [100000000, .inf]                 # comparison 5, per-event reading only
+  beta_window: [127, 2]                       # sessions -127 to -2
+  min_returns: 100
+
+signal:
+  volume_window: [54, 5]                      # sessions -54 to -5
+  volume_min_obs: 25                          # not in the text: at least half the sessions
+  reference_sessions: 252                     # events of the 252 sessions before day 0
+  min_reference_events: 300
+  z_percentile: 90
+  v_percentile: 50
+
+book:
+  slots: 30
+  max_gross: 1.0
+  index: SPY
+  shown: IWM
+  capital: 100000                             # whole-share run
+
+delisting:
+  deal_items: ["2.01", "5.01"]
+  deal_days: 30                               # calendar days around the last price
+  deal_return: 0.0
+  other_return: -0.55
+  bounds: {all_zero: 0.0, all_haircut: -0.55}
+
+baseline:
+  release_days: 400                           # a calendar release in the past 400 days
+
+horizons: [5, 20, 60]                         # per-event reading, sessions from the close of day 1
+
+history:                                      # first day a fetch returns (warm-up)
+  dev: "2010-06-01"
+  locked: "2016-06-01"
+probe_share: 5                                # the probe panel keeps every 5th ticker (by hash)
+
+osap:                                         # replication set osap_announcement_return
+  signal: AnnouncementReturn
+  beside: EarningsSurprise
+  cells: {equal: ctspredictordecile, value: ctspredictordecilevw}
+  check_against: {equal: decilesew, value: decilesvw}
+  top: "10"
+  skip_sessions: 3                            # first sessions of every month set to zero
+  cost_a_year: 0.012
+  paper_sample_end: "1992-12-31"
+  survival_from: "2011-01-01"
+  monthly_rows: [liqscreen_me_gt_nyse20pct, liqscreen_price_gt_5]

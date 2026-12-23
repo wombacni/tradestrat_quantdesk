@@ -1,0 +1,178 @@
+{
+ "panel": [
+  2162,
+  804
+ ],
+ "rows": [
+  {
+   "signal": "qualified",
+   "params": {
+    "what": "qualified",
+    "volume": true,
+    "band": "mid"
+   },
+   "passed": true,
+   "reacts": true,
+   "ok": true,
+   "message": "no look-ahead found at 14 dates",
+   "warnings": [
+    "extra 'raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'dollar' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'mismatch' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'delisting' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'stitches' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+   ],
+   "errors": [],
+   "cuts": 14,
+   "reacts_to": {
+    "prices": true,
+    "raw": true,
+    "volume": true,
+    "dollar": true,
+    "events": true,
+    "mismatch": false,
+    "delisting": false,
+    "stitches": false,
+    "factors": false
+   }
+  },
+  {
+   "signal": "no_volume",
+   "params": {
+    "what": "qualified",
+    "volume": false,
+    "band": "mid"
+   },
+   "passed": true,
+   "reacts": true,
+   "ok": true,
+   "message": "no look-ahead found at 14 dates",
+   "warnings": [
+    "extra 'raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'dollar' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'mismatch' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'delisting' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'stitches' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+   ],
+   "errors": [],
+   "cuts": 14,
+   "reacts_to": {
+    "prices": true,
+    "raw": true,
+    "volume": false,
+    "dollar": true,
+    "events": true,
+    "mismatch": true,
+    "delisting": false,
+    "stitches": false,
+    "factors": false
+   }
+  },
+  {
+   "signal": "z_of_eligible",
+   "params": {
+    "what": "z",
+    "volume": true,
+    "band": "mid"
+   },
+   "passed": true,
+   "reacts": true,
+   "ok": true,
+   "message": "no look-ahead found at 14 dates",
+   "warnings": [
+    "extra 'raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'dollar' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'mismatch' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'delisting' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'stitches' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+   ],
+   "errors": [],
+   "cuts": 14,
+   "reacts_to": {
+    "prices": true,
+    "raw": true,
+    "volume": false,
+    "dollar": true,
+    "events": true,
+    "mismatch": true,
+    "delisting": false,
+    "stitches": false,
+    "factors": false
+   }
+  },
+  {
+   "signal": "v_of_eligible",
+   "params": {
+    "what": "v",
+    "volume": true,
+    "band": "mid"
+   },
+   "passed": true,
+   "reacts": true,
+   "ok": true,
+   "message": "no look-ahead found at 14 dates",
+   "warnings": [
+    "extra 'raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'dollar' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'mismatch' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'delisting' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'stitches' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+   ],
+   "errors": [],
+   "cuts": 14,
+   "reacts_to": {
+    "prices": false,
+    "raw": true,
+    "volume": true,
+    "dollar": true,
+    "events": true,
+    "mismatch": true,
+    "delisting": false,
+    "stitches": false,
+    "factors": false
+   }
+  },
+  {
+   "signal": "z_large_band",
+   "params": {
+    "what": "z",
+    "volume": true,
+    "band": "large"
+   },
+   "passed": true,
+   "reacts": true,
+   "ok": true,
+   "message": "no look-ahead found at 14 dates",
+   "warnings": [
+    "extra 'raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'dollar' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'mismatch' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'delisting' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'stitches' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+   ],
+   "errors": [],
+   "cuts": 14,
+   "reacts_to": {
+    "prices": true,
+    "raw": true,
+    "volume": false,
+    "dollar": true,
+    "events": true,
+    "mismatch": false,
+    "delisting": false,
+    "stitches": false,
+    "factors": false
+   }
+  }
+ ]
+}
