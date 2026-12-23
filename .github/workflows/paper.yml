@@ -31,6 +31,10 @@ on:
         description: "Dry run: print the orders, send nothing"
         type: boolean
         default: true
+      now:
+        description: "Now, at any open-market hour: only the shares ordered and not filled"
+        type: boolean
+        default: false
 
 permissions:
   contents: write            # only to commit the day's intents file
@@ -58,6 +62,7 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.now }}
         run: |
           if [[ -z "$ALPACA_API_KEY" || -z "$ALPACA_SECRET_KEY" ]]; then
             echo "No Alpaca secrets configured: nothing to do."
@@ -68,6 +73,7 @@ jobs:
           # a manual dry run may be started outside the window to see the orders
           EXTRA=""
           if [[ "$DRY_RUN" == "true" ]]; then EXTRA="--ignore-window"; fi
+          if [[ "$NOW" == "true" ]]; then EXTRA="$EXTRA --missing-only"; fi
           python -m quantdesk.paper trade $MODE $EXTRA
 
       - name: Commit the day's signals and intents

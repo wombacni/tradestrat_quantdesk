@@ -95,6 +95,9 @@ def load_config(path: Path | None = None) -> dict:
 
 
 # ----------------------------------------------------------------------------- Alpaca REST
+PAPER_URL = "https://paper-api.alpaca.markets"   # the only address orders may go to
+
+
 class ReadOnlyError(RuntimeError):
     """Raised when a read-only client is asked to write (dry run)."""
 
@@ -119,7 +122,7 @@ class Alpaca:
         import requests
 
         self.base = cfg["alpaca"]["paper_base_url"].rstrip("/")
-        if "paper-api.alpaca.markets" not in self.base:
+        if self.base != PAPER_URL:          # the whole address: a substring could hide another host
             raise ValueError("only the Alpaca paper API may be used")
         self.data = cfg["alpaca"]["data_url"].rstrip("/")
         self.tif = cfg["alpaca"].get("order_time_in_force", "cls")
@@ -1342,6 +1345,10 @@ def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
     if execute and (args.ignore_window or args.now):
         out("refused: --ignore-window and --now are for dry runs only")
         return 2
+    missing_only = bool(getattr(args, "missing_only", False))
+    if missing_only and cfg["alpaca"]["paper_base_url"].rstrip("/") != PAPER_URL:
+        out("refused: --missing-only works with the Alpaca paper address only")
+        return 2
     client = client or Alpaca.from_env(cfg, read_only=not execute)
     if client is None:
         out("skipped: no Alpaca keys (ALPACA_API_KEY / ALPACA_SECRET_KEY); nothing to do")
@@ -1349,20 +1356,32 @@ def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
     if execute and client.read_only:
         out("refused: --execute needs a client that may write")
         return 2
+    if missing_only and getattr(client, "base", None) != PAPER_URL:
+        out("refused: --missing-only works with the Alpaca paper address only")
+        return 2
     acfg = cfg["alpaca"]
-    tif = acfg.get("order_time_in_force", "cls")
+    tif = "day" if missing_only else acfg.get("order_time_in_force", "cls")
     clock = client.clock()
+    if missing_only:
+        if not clock.get("is_open"):
+            out("refused: --missing-only needs an open US market, and it is closed; nothing sent")
+            return 2
+        if client.tif != "day":
+            out("refused: --missing-only sends day market orders only (order_time_in_force)")
+            return 2
     now = pd.Timestamp(args.now) if args.now else None
     ok, minutes, why = window_ok(clock, *acfg["window_minutes"], now=now)
-    if not ok and not args.ignore_window:
+    if not ok and not args.ignore_window and not missing_only:
         out(f"skipped: outside window ({why}; need the market open with "
             f"{acfg['window_minutes'][0]} to {acfg['window_minutes'][1]} minutes to the close)")
         return 0
-    if not ok:
+    if not ok and not missing_only:
         out(f"note: window check overridden for this dry run ({why})")
     mode = "EXECUTE" if execute else "DRY RUN"
     ts = pd.Timestamp(clock["timestamp"]).tz_convert(ET)
     today = ts.strftime("%Y-%m-%d")
+    if missing_only:
+        out("missing shares only: no rule is run and no signal is recorded")
     if args.ignore_window and not clock.get("is_open"):
         today = pd.Timestamp(clock["next_open"]).tz_convert(ET).strftime("%Y-%m-%d")
     out(f"[{mode}] clock {ts:%Y-%m-%d %H:%M} ET, market open: {clock.get('is_open')}, "
@@ -1374,7 +1393,7 @@ def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
         return 0
 
     # before any early exit: the model book needs the inputs whatever the account or approval says
-    recorded = record_signals(cfg, client, ts, out) if execute and ok else {}
+    recorded = record_signals(cfg, client, ts, out) if execute and ok and not missing_only else {}
 
     approved = load_approved()
     status = book_status(cfg, approved)
@@ -1398,6 +1417,9 @@ def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
     sess = [pd.Timestamp(c["date"]) for c in client.calendar(
         (pd.Timestamp(today) - pd.Timedelta(days=10)).strftime("%Y-%m-%d"), today)]
     prev_sessions = [s for s in sess if s < pd.Timestamp(today)]
+    if led is None and missing_only:
+        out("skipped: no ledger yet, so nothing is missing")
+        return 0
     if led is None:
         if any(abs(q) > 1e-9 for q in positions.values()) or open_orders:
             out("skipped: generation 2 needs a flat Alpaca paper account to start (no ledger yet "
@@ -1424,20 +1446,22 @@ def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
                 f"{', '.join(pend)} are not booked yet; run the close job (record) first")
             return 0
 
-    # data for the rules
-    state = load_state(cfg)
-    members, _src = load_members(cfg, state)
-    umap = universes(cfg, members["ndx"], members["sp500"])
-    sessions_later = [pd.Timestamp(c["date"]) for c in client.calendar(
-        today, (pd.Timestamp(today) + pd.offsets.MonthEnd(0)).strftime("%Y-%m-%d"))]
-    reb = is_last_session_of_month(pd.Timestamp(today), sessions_later)
-    rates, rsrc = load_rates(cfg)
+    # data for the rules (none of it is needed to repeat what is missing)
+    umap, reb, rates, rsrc = {b: [] for b in book_ids(cfg)}, False, None, "not used"
+    if not missing_only:
+        state = load_state(cfg)
+        members, _src = load_members(cfg, state)
+        umap = universes(cfg, members["ndx"], members["sp500"])
+        sessions_later = [pd.Timestamp(c["date"]) for c in client.calendar(
+            today, (pd.Timestamp(today) + pd.offsets.MonthEnd(0)).strftime("%Y-%m-%d"))]
+        reb = is_last_session_of_month(pd.Timestamp(today), sessions_later)
+        rates, rsrc = load_rates(cfg)
     held_syms = {s for st in led["units"].values() for s in [*st["pos"], *(st.get("open") or {})]}
     first_flat = [b for b in book_ids(cfg) if cfg["books"][b].get("initial_rebalance")
                   and not any(led["units"][u]["ever_traded"] or led["units"][u]["pos"]
                               or led["units"][u].get("open") for u in units_of(cfg, b))]
-    need_all = reb or bool(first_flat)
-    syms = set(held_syms) | etf_symbols(cfg)
+    need_all = not missing_only and (reb or bool(first_flat))
+    syms = set(held_syms) if missing_only else set(held_syms) | etf_symbols(cfg)
     if need_all:
         for b in book_ids(cfg):
             syms |= set(umap[b])
@@ -1463,6 +1487,15 @@ def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
     for b in book_ids(cfg):
         bc = cfg["books"][b]
         out(f"\n{b}:")
+        if missing_only:
+            for u in units_of(cfg, b) if status[b]["active"] else []:
+                o, n = retry_orders(u, led["units"][u], last, blocked, attempts, today)
+                for x in o:
+                    intents.setdefault(u, {})[x.symbol] = x.qty if x.side == "buy" else -x.qty
+                    out(f"  missing: {x.side} {x.qty} {x.symbol} ({u})")
+                for m in n:
+                    out(f"  note: {m}")
+            continue
         if bc["type"] == "portfolio":
             i2, t2, d2 = plan_core(env, led, b, allowed, blocked, attempts, led["px"] | last,
                                status[b]["active"], out)
@@ -1884,6 +1917,50 @@ def account_view(cfg: dict, gd: Path, books_state: dict, led: dict | None) -> di
     return out
 
 
+def held_view(cfg: dict, gd: Path, led: dict) -> dict:
+    """What the account holds according to the broker record (fills booked into the ledger, plus
+    the unallocated difference of the last reconciliation), valued at the ledger's closes of
+    ``asof``. The books' targets (model) are a different thing: ``account.net``."""
+    px, loose = led.get("px", {}), led.get("unallocated", {})
+    totals = L.ledger_totals(led)
+    equity = sum(L.unit_equity(led, u, px) for u in led["units"])
+    rows = []
+    for s in sorted({*totals, *loose}):
+        qty = totals.get(s, 0.0) + loose.get(s, 0.0)
+        if abs(qty) < 1e-9:
+            continue
+        price = float(px[s]) if _sym_ok(px.get(s)) else None
+        value = None if price is None else qty * price
+        books = {b: L.book_positions(led, b).get(s, 0.0) for b in book_ids(cfg)}
+        rows.append({"symbol": s, "qty": qty, "price": price, "value": value,
+                     "weight": value / equity if value is not None and equity else None,
+                     "books": {b: q for b, q in books.items() if q}})
+    rows.sort(key=lambda r: -(r["value"] or 0.0))
+    # invested and cash are the books' own, adding up to `equity`; unallocated shares are not in it
+    invested = sum(q * float(px.get(s, 0.0)) for s, q in totals.items())
+    reported = None
+    for b in book_ids(cfg):
+        ar = read_rows(gd / f"alpaca_{b}.csv", ALPACA_COLS)
+        if len(ar) and ar["date"].iloc[-1] == led.get("asof"):
+            reported = _f(ar["account_equity"].iloc[-1])
+            if reported is not None:
+                break
+    return {"asof": led.get("asof"), "rows": rows, "equity": equity, "invested": invested,
+            "cash": equity - invested, "broker_equity": reported}
+
+
+def holding_weights(led: dict, book: str, st: dict, asof: str | None) -> list[dict]:
+    """A book's account holdings with their share of the book. A share that was not recorded (a
+    close run with a missing price) is taken from the ledger's close of the same day."""
+    hold = st.get("holdings", [])
+    if not led or asof != led.get("asof"):
+        return hold
+    px = led.get("px", {})
+    eq = L.book_equity(led, book, px)
+    return [h if _f(h.get("weight")) is not None or not (eq and _sym_ok(px.get(h["symbol"])))
+            else {**h, "weight": h["qty"] * float(px[h["symbol"]]) / eq} for h in hold]
+
+
 def open_view(cfg: dict, led: dict | None) -> dict | None:
     """Shares the books asked for and did not get; None when every book is complete."""
     if not led:
@@ -1991,7 +2068,8 @@ def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
             "status": "running" if len(mr) else "waiting for the first close",
             "model": {"nav": _nav_series(mr), "holdings": st_m.get("holdings", []),
                       "trades": model_trades(mr, bid), "cost_bps": bc["cost_bps"]},
-            "alpaca": ({"nav": _nav_series(ar), "holdings": st_a.get("holdings", []),
+            "alpaca": ({"nav": _nav_series(ar),
+                        "holdings": holding_weights(led, bid, st_a, ar["date"].iloc[-1]),
                         "sleeve_equity": st_a.get("sleeve_equity"),
                         "account_equity": _f(ar["account_equity"].dropna().iloc[-1])
                         if ar["account_equity"].notna().any() else None,
@@ -2014,7 +2092,8 @@ def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
                             "history": cfg["alpaca"]["history_feed"]},
             "approval": {"approved_books": sum(1 for s in status.values() if s["active"]),
                          "books": len(status)},
-            "account": {**account_view(cfg, gd, bstate, led), "open": missing},
+            "account": {**account_view(cfg, gd, bstate, led), "open": missing,
+                        "held": held_view(cfg, gd, led) if led else None},
             "archive": archive_gen1(hist),
             "notes": [*([open_note(missing)] if missing else []),
                       "Six books share ONE Alpaca paper account, each with an equal sleeve at the "
@@ -2057,6 +2136,8 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("--ignore-window", action="store_true",
                    help="dry run only: skip the clock window check")
     t.add_argument("--now", default=None, help="dry run only: ISO time to use for the window")
+    t.add_argument("--missing-only", action="store_true",
+                   help="while the market is open: send only the shares ordered and not filled")
     sub.add_parser("record", help="after the close: append model rows, book the ledger")
     b = sub.add_parser("build", help="write paper.json from history/paper/")
     b.add_argument("--out", default="site/data")

@@ -27,6 +27,21 @@ const depthScroll = []; // position of each view below the top one
 export function registerBoard(id, def) { boards.set(id, { def, wrap: null, root: null, done: false }); }
 export function registerView(def) { views.push(def); }
 
+// what the swipe between boards (swipe.js) needs: the boards' elements and positions, and two moments
+let boardShown = () => {}, boardSlide = null;
+export function onBoardShow(fn) { boardShown = fn; } // before another board is shown
+export function setBoardSlide(fn) { boardSlide = fn; } // fn(from, to, scroll left behind), after a navigation tap
+export const currentBoard = () => S.b;
+export const boardScroll = (id) => scrolls[id] || 0;
+export const wrapOf = (id) => boards.get(id)?.wrap;
+/** Show a board's element without switching to it, drawing it the first time. */
+export function peekBoard(id) {
+  const b = makeBoard(id);
+  b.wrap.hidden = false;
+  if (!b.done) renderBoard(id);
+  return b.wrap;
+}
+
 // ------------------------------------------------------------------ addresses
 const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 const partsOf = (hash) => hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decode);
@@ -58,7 +73,7 @@ function parse(hash) {
   if (a === "history") return { redirect: "#/research/log" };
   if (BOARDS.includes(a) && parts.length === 1) return { board: a };
   // a book has one page: anything behind its id leads there
-  if (a === "paper" && parts.length > 2) return { redirect: `#/paper/${enc(b)}` };
+  if (a === "paper" && b !== "compare" && parts.length > 2) return { redirect: `#/paper/${enc(b)}` };
   if (findView(hash)) return { view: hash, board: BOARDS.includes(a) ? a : "desk" };
   return null;
 }
@@ -144,15 +159,22 @@ export function closeView() { leave(S.s.length); }
 export function backView() { leave(1); }
 
 // ------------------------------------------------------------------ boards
-function showBoard(id, animate) {
+function makeBoard(id) {
   const b = boards.get(id);
-  if (!b) return;
   if (!b.wrap) {
     b.wrap = document.createElement("div");
     b.wrap.innerHTML = `<section class="board" id="board-${id}" aria-label="${b.def.title}"></section><div class="board-skel" role="status" aria-label="Loading"><i></i><i></i><i></i></div>`;
     b.root = b.wrap.firstElementChild;
+    b.wrap.hidden = true;
     document.getElementById("boards").append(b.wrap);
   }
+  return b;
+}
+
+function showBoard(id, animate) {
+  if (!boards.has(id)) return;
+  boardShown();
+  const b = makeBoard(id);
   boards.forEach((x, k) => { if (x.wrap) x.wrap.hidden = k !== id; });
   setNav(id);
   clearTimeout(arriveTimer);
@@ -289,7 +311,11 @@ function onClick(e) {
   const href = a?.getAttribute("href");
   if (!href?.startsWith("#") || a.target) return; // other links: ordinary navigation
   e.preventDefault();
-  navigate(href, a.closest("#menu") ? null : a.classList.contains("rowlink") ? a : a.closest(".tile") || a);
+  // a tap on the navigation slides to its board instead of fading in
+  const slides = boardSlide && a.closest("#nav") && !S.s.length;
+  const from = S.b, y = scrollY;
+  navigate(href, a.closest("#menu") ? null : a.classList.contains("rowlink") ? a : a.closest(".tile") || a, { instant: !!slides });
+  if (slides && S.b !== from) boardSlide(from, S.b, y);
 }
 
 function onPop(e) {

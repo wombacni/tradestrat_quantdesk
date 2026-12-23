@@ -9,7 +9,7 @@ import { viz, mountViz } from "./viz.js";
 import { gapRows, workColumns, fillDots } from "./charts-paper.js";
 import {
   loadPaper, PAPER_TAG, APPROVAL, EXPLAIN, bookLabel, shortBook, bookHref, isPending, statusPill,
-  stateOf, closesOf, returnsOf, tone, allSeries, gapOf, investedOf, allFills, accountOf,
+  stateOf, closesOf, returnsOf, tone, allSeries, gapOf, investedOf, allFills, accountOf, usd, heldOf, openOf,
 } from "./paper-data.js";
 
 const TABS = [["performance", "Performance"], ["shortfall", "Shortfall"], ["positions", "Positions"], ["fills", "Fills"]];
@@ -90,12 +90,14 @@ function shortfall(box, d) {
   let main;
   if (!rows.length) main = none(NO_FILLS);
   else {
+    const open = d.account?.open?.shares;
+    const why = open ? `<p class="pv-line">${thousands(open)} ordered shares are not filled, so the account is mostly cash: the gap mainly shows that, not slippage.</p>` : "";
     const key = (cls, text, title, inner) => tip(text, `<i class="${cls}" aria-hidden="true"></i>${inner}`, { title, cls: "plain pv-key" });
     const chart = closesOf(d) < 2 ? none("The chart appears after the second close.") : `<section class="rs-card">
       <div class="pv-keys">${key("m", EXPLAIN.model, "Model", "Model")}${key("a", EXPLAIN.alpaca, "Alpaca paper", "Account")}${key("s", EXPLAIN.shortfall(null), "Shortfall", "Shortfall")}</div>
       <div class="pv-gap" style="height:${Math.max(200, rows.length * 58 + 44)}px">${viz((w, h) => gapRows(w, h, rows, { big: true }))}</div>
     </section>`;
-    main = `${chart}${card("By book", table({
+    main = `${why}${chart}${card("By book", table({
       head: ["Book", "Model", "Account", "Shortfall", "Average fill", "Fills with a reference", "Since"],
       rows: gaps.map(({ b, g }) => ({ cells: [bookLink(b), fig(g?.model), fig(g?.alpaca), fig(g?.shortfall), bp(g?.slippage), g ? thousands(g.fills) : "–", dLong(g?.since)] })),
     }), { meta: "over common days" })}`;
@@ -107,47 +109,56 @@ function shortfall(box, d) {
   </section>`;
 }
 
-// ------------------------------------------------------------------ positions (the net account)
+// ------------------------------------------------------------------ positions: the account, then the targets
 function positions(box, d) {
-  const a = accountOf(d), byId = new Map(d.books.map((b) => [b.id, b]));
+  const a = accountOf(d), h = heldOf(d), byId = new Map(d.books.map((b) => [b.id, b]));
   const nameOf = (k) => (byId.has(k) ? bookLabel(byId.get(k)) : k);
-  const inNet = new Set(a.net.map((x) => x.symbol));
-  const list = [...a.net, ...[...a.positions.keys()].filter((s) => !inNet.has(s)).map((symbol) => ({ symbol, total: null, books: {} }))];
-  if (!list.length && !a.crossed.length && !a.unallocated.length && a.equity == null) {
+  const held = h?.rows || [], waiting = openOf(d);
+  if (!a.net.length && !held.length && !waiting.length && !a.crossed.length && !a.unallocated.length && a.equity == null) {
     box.innerHTML = none(stateOf(d) === "waiting" ? PENDING : "No account positions yet.");
     return;
   }
   const over = new Set(a.overlap.map((o) => o.symbol));
+  const day = h?.asof || a.asof;
   const figs = a.equity == null ? "" : figStrip("pv-acc", [
-    { k: "Account equity", v: thousands(a.equity), s: a.initial != null ? `at the start ${thousands(a.initial)}` : "" },
-    { k: "Account return", v: fSgnPct(a.ret, 2), klass: tone(a.ret), s: "since the start" },
-  ]);
-  const un = !a.unallocated.length ? "" : `<section class="rs-card pv-un"><p>Unallocated (broker minus books): <b class="down">${a.unallocated.map((u) => `${esc(u.symbol)} ${u.qty > 0 ? "+" : ""}${thousands(u.qty)}`).join(", ")}</b>.</p>${a.unallocatedValue == null ? "" : `<p class="pv-line">Value <b class="down mono">${thousands(a.unallocatedValue)}</b></p>`}</section>`;
-  const split = (o) => {
-    const e = Object.entries(o.books || {});
+    { k: "Account value", v: usd(a.equity), s: `close of ${dLong(day)}${h?.broker_equity != null ? ` · Alpaca reported ${usd(h.broker_equity)}` : ""}` },
+    ...(h ? [{ k: "Stocks held", v: usd(h.invested), s: `${fPct(h.equity ? h.invested / h.equity : null, 1)} of the account` }, { k: "Cash", v: usd(h.cash), s: "not invested" }] : []),
+    { k: "Account return", v: fSgnPct(a.ret, 2), klass: tone(a.ret), s: a.initial != null ? `since the start at ${usd(a.initial)}` : "since the start" },
+  ], h ? "k4" : "");
+  const un = !a.unallocated.length ? "" : `<section class="rs-card pv-un"><p>Unallocated (broker minus books): <b class="down">${a.unallocated.map((u) => `${esc(u.symbol)} ${u.qty > 0 ? "+" : ""}${thousands(u.qty)}`).join(", ")}</b>.</p>${a.unallocatedValue == null ? "" : `<p class="pv-line">Value <b class="down mono">${usd(a.unallocatedValue)}</b></p>`}</section>`;
+  const split = (symbol, books, fmt) => {
+    const e = Object.entries(books || {});
     if (!e.length) return "–";
-    const short = e.map(([k, v]) => `${esc(nameOf(k))} ${fPct(v, 1)}`).join(" · ");
-    return tip(e.map(([k, v]) => `${nameOf(k)} ${fPct(v, 1)}`).join("\n"), short, { title: `${o.symbol}, split by book`, cls: "plain pv-split" });
+    const short = e.map(([k, v]) => `${esc(nameOf(k))} ${fmt(v)}`).join(" · ");
+    return tip(e.map(([k, v]) => `${nameOf(k)} ${fmt(v)}`).join("\n"), short, { title: `${symbol}, split by book`, cls: "plain pv-split" });
   };
+  const inAccount = !h ? "" : card("Held in the account", held.length ? table({
+    head: ["Symbol", "Shares", "Close price", "Value", "Share of account", "Books"], align: ["l", "r", "r", "r", "r", "l"],
+    rows: held.map((p) => ({ cells: [`<b>${esc(p.symbol)}</b>`, thousands(p.qty), isNum(p.price) ? fNum(p.price, 2) : "–", usd(p.value), fPct(p.weight, 1), split(p.symbol, p.books, thousands)] })),
+  }) : none("No stock held."), { meta: `broker record, close of ${dLong(day)}` });
+  const unfilled = !waiting.length ? "" : card("Ordered, not filled", table({
+    cls: "pv-open",
+    head: ["Symbol", "Shares", "Books"], align: ["l", "r", "l"],
+    rows: waiting.map((o, i) => ({ cls: capCls(i, ROWS), grp: "pv-open", cells: [`<b>${esc(o.symbol)}</b>`, thousands(o.qty), split(o.symbol, o.books, thousands)] })),
+  }) + showAll("pv-open", waiting.length), { meta: "not owned; ordered again in the next session" });
   const lines = [
-    a.net.length ? `Share of the whole account; ${a.net.length} names after netting.` : "",
-    a.overlap.length ? `Overlap: ${a.overlap.length} names are held by several books (tap or hover for the split by book); one net order per name is sent.` : a.net.length ? "No name is wanted by more than one book." : "",
-    a.crossed.length ? `${a.crossed.map((c) => `${esc(c.symbol)} ${thousands(c.crossed)} sh`).join(", ")} crossed between books at the last close without a market order.` : "",
-    a.asof ? `Ledger as of ${dLong(a.asof)}.` : "",
+    a.net.length ? `What the rules want the account to be, not what it holds. ${a.net.length} names after netting.` : "",
+    a.overlap.length ? `Overlap: ${a.overlap.length} names are wanted by several books (tap or hover for the split by book); one net order per name is sent.` : a.net.length ? "No name is wanted by more than one book." : "",
   ].filter(Boolean).map((x) => `<p class="pv-line">${x}</p>`).join("");
-  const net = !list.length ? "" : card("Net positions", table({
+  const targets = !a.net.length ? "" : card("What the books target (model)", lines + table({
     cls: "pv-net",
-    head: ["Symbol", "Share of account", "Shares", "Books"], align: ["l", "r", "r", "l"],
-    rows: list.map((o, i) => ({
+    head: ["Symbol", "Target share of account", "Shares held", "Books"], align: ["l", "r", "r", "l"],
+    rows: a.net.map((o, i) => ({
       cls: capCls(i, ROWS), grp: "pv-net",
-      cells: [`<b>${esc(o.symbol)}</b>${over.has(o.symbol) ? '<span class="tagb">overlap</span>' : ""}`, fPct(o.total, 1), thousands(a.positions.get(o.symbol)?.qty), split(o)],
+      cells: [`<b>${esc(o.symbol)}</b>${over.has(o.symbol) ? '<span class="tagb">overlap</span>' : ""}`, fPct(o.total, 1), thousands(a.positions.get(o.symbol)?.qty ?? 0), split(o.symbol, o.books, (v) => fPct(v, 1))],
     })),
-  }) + showAll("pv-net", list.length));
+  }) + showAll("pv-net", a.net.length), { meta: "model, not holdings" });
+  const crossedNow = a.crossed.length ? `<p class="pv-line">${a.crossed.map((c) => `${esc(c.symbol)} ${thousands(c.crossed)} sh`).join(", ")} crossed between books at the last close without a market order.</p>` : "";
   const crossed = !a.crossed.length ? "" : card("Crossed orders", table({
     head: ["Symbol", "Bought", "Sold", "Crossed", "Net to market"],
     rows: a.crossed.map((c) => ({ cells: [`<b>${esc(c.symbol)}</b>`, thousands(c.buy), thousands(c.sell), thousands(c.crossed), thousands(c.net)] })),
   }), { meta: "last close" });
-  box.innerHTML = `${figs}${un}${lines ? `<div>${lines}</div>` : ""}${net}${crossed}`;
+  box.innerHTML = `${figs}${un}${inAccount}${unfilled}${targets}${crossedNow}${crossed}`;
 }
 
 // ------------------------------------------------------------------ fills

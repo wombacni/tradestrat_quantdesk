@@ -91,12 +91,19 @@ above. Below 1080 px the board switch floats at the bottom; from 1080 px it sits
 
 ## Boards and full views
 
-**Swipe between boards** (`swipe.js`). On a board page a finger moving sideways goes to the neighbouring board in
-the order of the navigation (left: next, right: previous; no wrap-around), exactly as a tap on the navigation
-would: at least 60 px across, more than twice as far across as up or down, within 600 ms. Nothing happens when the
-gesture starts on a drawing or control (also a tile's chart), within 20 px of a screen edge (browser back and
-forward), on a box that can still scroll that way (tile strips, wide tables), with text selected, or inside a full
-view or the menu.
+**Swipe between boards** (`swipe.js`). On a board page a finger moving sideways drags the board, with its
+neighbour in the order of the navigation coming in beside it (left: next, right: previous; no wrap-around). The
+direction is fixed after 8 px: sideways is at least 1.2 times as far across as up or down, anything else stays the
+browser's scroll. On release the board changes, exactly as a tap on the navigation would, when it was dragged a
+quarter of the screen width or flicked (0.35 px/ms from 24 px on); otherwise, or when flicked back, it springs
+back. At the first and last board it resists (30% of the finger's way) and springs back. A tap on the navigation
+slides the same way (230 ms, transforms only). Under reduced motion nothing follows and the switch is instant.
+The gesture belongs to the page wherever it starts on a board, also on tiles and tile drawings (they have no
+crosshair). Kept by the element: a slider or text field, a box that can still scroll that way (tile strips, wide
+tables), a chart with a crosshair (`.chart`: full views, which never swipe), and 20 px at either screen edge
+(browser back and forward). Nothing happens with text selected, inside a full view or the menu. All listeners are
+passive; `touch-action: pan-y` on the page keeps vertical scrolling the browser's own. The neighbouring board is
+drawn when a drag first reveals it and then kept. Back and other links change boards as before, without the slide.
 
 A tile opens into its full view: the whole screen below 760 px, a centred panel (at most 1180 x 800) above. The
 tile grows into the panel and shrinks back (not under reduced motion); the page behind does not move. The close
@@ -126,13 +133,14 @@ the authority.
 | `#/research/map`, `#/research/correlation`, `#/research/ideas` | return and risk, correlation matrix, New ideas December 2026 |
 | `#/paper` | **Paper**: the books; before the first close the account split and one tile per book, afterwards all books in one tile, one tile per book, account, fills, model against account, money at work, positions |
 | `#/paper/<performance, shortfall, positions or fills>` | the paper book as a whole, four tabs |
+| `#/paper/compare[/<1y or ytd>[/<id,id,... or none>]]` | **Compare strategies**: up to six tested strategies, see below |
 | `#/paper/<book>` | one book |
 
 **Old addresses** redirect: `#/m/vol/<ticker>` to the market, `#/m/vol` to all assets; `#/m/sectors`,
 `#/m/rotation`, `#/m/sector/...` and `#/m/stock/...` to the same under `#/markets/`; any other `#/m...` to the
 Markets board; `#/strategies` and `#/s` to `#/research`; `#/s/<id>/...` to `#/research/s/<id>/...` (and the
 earlier `perf`, `signals`, `setup`, `research` tabs to `live/...`); `#/history` to the log. Anything behind
-`#/paper/<book>` leads to the book.
+`#/paper/<book>` (other than `compare`) leads to the book.
 
 **History.** Each opened view is an entry of its own, so every view has an address that survives reload and can
 be shared; a pasted view address puts its board underneath. A tab or filter change inside a view replaces the
@@ -199,6 +207,27 @@ closed below 760 px and open above).
   and the views say "The chart appears after the second close." Later a book with fewer closes than that is named
   under the chart. A book's view: NAV of model, Alpaca paper account and benchmark, holdings,
   signals, fills with slippage, momentum leaders, notes.
+  **Account and model are kept apart.** "Account", "In the account" and "Money at work" come from the broker record
+  (`account.held`: shares, value at the close, cash), with the date of that close; returns of the rule sets are marked
+  "model". While ordered shares are not filled the headline says so, and each book tile shows its own number. The
+  Positions tab lists what is held, what is ordered and not filled, and, separately, what the books target (model).
+  A paper file that could not be loaded is tried again when the tile or board is shown again.
+
+## Compare strategies (`compare.js`, data `compare.json`)
+
+A tile across the Paper board: the three best and three worst tested strategies of the last 12 months by return
+(overlay tests of another strategy left out), each with its test result and advice. It opens a view with every
+strategy of `lab.json` (search, checkboxes, up to six), a switch "Last 12 months" / "Year to date", their lines
+rebased to 100 with SPY and QQQ as thin dashed references, and per strategy return, volatility, largest loss,
+return minus SPY over the same days and the day the record ends. Without a selection in the address the three best
+are chosen and written there. These are backtest records, not the paper account, and the page says so.
+
+`compare.json` is written by `quantdesk/compare.py` wherever `lab.json` is: `{schema: 1, asof (latest day of any
+daily path), synthetic, dates (last 400 sessions up to asof), starts: {1y, ytd}, benchmarks: {SPY, QQQ: growth of
+1 on dates}, strategies: [{id, name, family, verdict, advice, tradable, variant_of, end, daily, path (growth of 1
+on dates, null outside the record) or null, periods: {1y, ytd: {from, days, ret, vol, mdd, spy} or null}}]}`.
+A record whose daily file is withheld ([RESULTS.md](RESULTS.md)) has no path; it gets only the year-to-date
+return its tearsheet already publishes.
 
 ## Globe and exchanges
 
@@ -219,7 +248,7 @@ sessions as lanes. `?now=2026-12-11T14:30:00Z` previews another moment.
 | `router.js` | addresses, boards, opening and closing views, history |
 | `shell.js` | top bar, board switch, brand menu with search and theme, the panel and its transition |
 | `tiles.js` | tile, strip, row link, skeleton and error state |
-| `swipe.js` | a sideways swipe on a board page goes to the neighbouring board |
+| `swipe.js` | drag or swipe between boards, and the slide after a navigation tap |
 | `viz.js` | drawings at real pixels (drawn again on resize) and SVG helpers |
 | `util.js` | loading, formats, Berlin time, explanations, clamps, "Show all" |
 | `icons.js` | the interface icons |
@@ -254,6 +283,7 @@ sessions as lanes. `?now=2026-12-11T14:30:00Z` previews another moment.
 | `paper-board.js`, `paper.css` | Paper board |
 | `paper-view.js` | view: the paper book, four tabs |
 | `book-view.js` | view: one book |
+| `compare.js`, `compare.css` | the tile and view "Compare strategies" |
 | `paper-views.css` | styles of the two paper views |
 | `market-data.js` | loading the data files and everything said about one market |
 | `lead.js` | headline, ranking and the time label of every price |
@@ -600,7 +630,10 @@ built from the committed files, benchmarks fetched at build time):
     "crossing_last_run": [{ "date", "symbol", "buy", "sell", "crossed", "net" }],
     "unallocated": [{ "symbol", "qty" }], "unallocated_value": 0.0,
     "ledger_asof": "...", "equity": 100000.0, "initial_equity": 100000.0,
-    "positions": [{ "symbol", "qty", "books": { "<book>": 10 } }] },
+    "positions": [{ "symbol", "qty", "books": { "<book>": 10 } }],
+    "open": null | { "asof", "shares", "books": { "<book>": { "<symbol>": 10 } } },
+    "held": null | { "asof", "equity", "invested", "cash", "broker_equity",
+        "rows": [{ "symbol", "qty", "price", "value", "weight", "books": { "<book>": 3 } }] } },
   "archive": null | { "generation": 1, "note": "...", "books": [{ "id", "first", "last", "rows", "return" }] },
   "notes": ["..."],
   "books": [ {
@@ -626,7 +659,10 @@ built from the committed files, benchmarks fetched at build time):
   `alpaca.holdings` market value over the book's equity. `account.net` / `overlap` are in shares of
   the ACCOUNT from the model holdings times each sleeve: where several books want the same
   name (the core book overlaps its components by design) the totals show what the netted account
-  holds and `crossing_last_run` which shares swapped between books at the close.
+  is meant to hold (targets, not holdings) and `crossing_last_run` which shares swapped between books at the close.
+- `account.held` is the account as recorded from the broker: ledger shares (from the actual fills) plus the
+  unallocated difference of the last reconciliation, valued at the closes of `asof`; `cash + invested = equity`,
+  both from the books' ledger; `broker_equity` is Alpaca's own figure at that record run.
 - `signals`: momentum and rotation books `{ rebalance_today, next_rebalance, target: [{symbol,
   weight}], universe_size }`; reversal book `{ signals: [{symbol, ibs, entry, hold, weight}] }`; core
   book `{ rebalance_today, next_rebalance, weights: [{component, weight}] }`.

@@ -23,6 +23,7 @@ import { initCorrelation } from "./correlation-view.js";
 import { initIdeas } from "./ideas-view.js";
 import { initPaperBoard } from "./paper-board.js";
 import { initPaperViews } from "./paper-view.js";
+import { initCompare } from "./compare.js";
 import { initBook } from "./book-view.js";
 
 initInfo();
@@ -48,6 +49,7 @@ initMap();
 initCorrelation();
 initIdeas();
 initPaperBoard();
+initCompare();
 initPaperViews(); // before the book view, which takes every other #/paper/<x>
 initBook();
 startRouter();
