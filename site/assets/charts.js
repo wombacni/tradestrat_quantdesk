@@ -362,7 +362,7 @@ export function readAt(hist, days, i) {
 /** One point in time across several charts. */
 export function linkedCharts({ onPoint } = {}) {
   const members = new Set();
-  let want = null, shown = null, frame = 0, timer = 0, settling = false;
+  let want = null, shown = null, frame = 0, settling = false;
 
   const apply = () => {
     frame = 0;
@@ -376,14 +376,11 @@ export function linkedCharts({ onPoint } = {}) {
     members,
     get index() { return want; },
     set(i) {
-      clearTimeout(timer);
       want = i;
       frame ||= requestAnimationFrame(apply);
     },
-    release(delay = 0) {
-      clearTimeout(timer);
-      if (delay) timer = setTimeout(() => group.set(null), delay);
-      else if (want != null) group.set(null);
+    release() {
+      if (want != null) group.set(null);
     },
     /** The widest labels decide the right edge of all. */
     gutter: () => Math.max(0, ...[...members].map((m) => m.need || 0)),
@@ -396,7 +393,7 @@ export function linkedCharts({ onPoint } = {}) {
     },
     drop(m) {
       members.delete(m);
-      if (!members.size) { clearTimeout(timer); cancelAnimationFrame(frame); frame = 0; want = shown = null; }
+      if (!members.size) { cancelAnimationFrame(frame); frame = 0; want = shown = null; }
     },
   };
   return group;
@@ -458,12 +455,16 @@ export function interactive(el, opts, plan, date, fallbackHeight) {
     const i = clamp(Math.round(geo.inv(e.clientX - el.getBoundingClientRect().left)), 0, geo.n - 1);
     group.set(i);
   };
+  // a finger or pen shows the crosshair only while it is on the screen; a mouse while it is over the chart
+  const lift = () => { down = false; group.release(); };
   const on = {
     pointerdown: (e) => { down = true; point(e); },
     pointermove: (e) => { if (e.pointerType === "mouse" || down) point(e); },
-    pointerup: (e) => { down = false; if (e.pointerType !== "mouse") group.release(1600); },
-    pointercancel: () => { down = false; group.release(); }, // the page scrolls
-    pointerleave: (e) => { if (e.pointerType === "mouse") { down = false; group.release(); } },
+    pointerup: (e) => { down = false; if (e.pointerType !== "mouse") group.release(); },
+    pointercancel: lift, // the page scrolls
+    pointerleave: (e) => { if (e.pointerType === "mouse" || down) lift(); },
+    touchend: lift, // also where the pointer event does not arrive
+    touchcancel: lift,
     blur: (e) => { // not when the focus moves on to another chart of the group
       if (![...group.members].some((m) => m.el === e.relatedTarget || m.el.matches(":hover"))) group.release();
     },
@@ -485,7 +486,7 @@ export function interactive(el, opts, plan, date, fallbackHeight) {
       group.set(clamp(next, 0, geo.n - 1));
     },
   };
-  for (const [type, fn] of Object.entries(on)) el.addEventListener(type, fn);
+  for (const [type, fn] of Object.entries(on)) el.addEventListener(type, fn, { passive: type.startsWith("touch") });
 
   let resizeFrame = 0;
   const ro = new ResizeObserver(() => {
