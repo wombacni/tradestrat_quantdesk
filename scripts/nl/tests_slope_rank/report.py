@@ -31,6 +31,8 @@ ROOT = Path(__file__).resolve().parents[3]
 SEED = base.SEED
 PHASES = (0, 1)
 CELLS = [{"resize_phase": p} for p in PHASES]
+# every row of a book that is no cell of the grid holds the grid: a locked panel accepts no other
+GRID = {"resize_phase": list(PHASES)}
 FROZEN_CODE = ("scripts/nl/tests_slope_rank", "config/research/slope_rank.yaml", "scripts/nl/bench",
                "scripts/nl/tests_ndx_leaders", "scripts/nl/tests_learned_weights_v2",
                "config/research/ndx_leaders.yaml", "config/research/learned_weights_v2.yaml",
@@ -164,7 +166,7 @@ def run_books(panel, spec: Spec, *, pre_costs: dict, cash: str, team: str, purpo
         results = [engine.run_weights(panel, frames[name][p], **run, delisting=delisting,
                                       info=info(key, {"resize_phase": p}, kind_of))
                    for p in PHASES]
-        whole = info(key, {"grid": {"resize_phase": list(PHASES)}}, kind_of,
+        whole = info(key, {"grid": GRID}, kind_of,
                      "mean of the two resize phases")
         grid = engine.collect(CELLS, results, whole)
         if whole is not None and engine.check_run(panel, whole, True):
@@ -187,7 +189,8 @@ def run_books(panel, spec: Spec, *, pre_costs: dict, cash: str, team: str, purpo
         key = IDS.get(name, IDS["exposure"] + "_own")
         save(name, engine.run_weights(
             panel, rule.market_book(market, notes[0], size), **run, delisting=DELISTING,
-            info=info(key, {"book": label, "exposure": round(size, 6)}, other_purpose)))
+            info=info(key, {"book": label, "exposure": round(size, 6), "grid": GRID},
+                      other_purpose)))
     out["exposure_used"], out["own_exposure"] = exposure, own
     if spec.board_first_fill:
         save("board", run_board(panel, spec, run, info, other_purpose))
@@ -206,10 +209,11 @@ def run_board(panel, spec: Spec, run: dict, info, purpose: str) -> engine.Result
     m = ndx.market_of(panel, spec.bench)
     results = {s: engine.run_weights(
         panel, ndx.book(m, s, spec.board_first_fill, kind="board")[0], **run, delisting=DELISTING,
-        info=info(IDS["board"], {"fill_session": s}, purpose)) for s in sessions}
+        info=info(IDS["board"], {"fill_session": s, "grid": GRID}, purpose)) for s in sessions}
     four = engine.collect([{"fill_session": s} for s in sessions],
                           [results[s] for s in sessions]).average
-    whole = info(IDS["board"], {"form": "mean"}, purpose, "single date and four tranches")
+    whole = info(IDS["board"], {"form": "mean", "grid": GRID}, purpose,
+                 "single date and four tranches")
     board = engine.collect([{"form": "single_date"}, {"form": "four_tranche"}],
                            [results[sessions[0]], four], whole).average
     if whole is not None and engine.check_run(panel, whole, True):

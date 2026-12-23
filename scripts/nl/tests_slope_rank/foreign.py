@@ -93,7 +93,8 @@ def run(panel, *, team: str = "reader") -> dict:
         for name, daily in pooled.items():
             info = engine.RunInfo(team=team, candidate=report.CANDIDATE,
                                   hypothesis_id=f"R_intl_{report.IDS[name]}",
-                                  purpose="replication", params={"book": name})
+                                  purpose="replication",
+                                  params={"book": name, "grid": report.GRID})
             if engine.check_run(panel, info, True):
                 engine.register_run(info, panel.dataset, daily.index, daily["excess"].to_numpy(),
                                     panel.ppy, "mean of the five countries' books")
