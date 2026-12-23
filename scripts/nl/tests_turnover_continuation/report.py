@@ -146,15 +146,16 @@ def run_books(panel, m, months: list, *, pre_costs: dict, cash: str, team: str, 
                                             {"book": "spy"})))
     for label, delisting in BESIDE.items():
         for kind in ("book", "base"):
-            done(f"{kind}_{label}", grid_of(kind, delisting, f"R_{label}", "robustness",
+            done(f"{kind}_{label}", grid_of(kind, delisting, f"R_{label}", other_purpose,
                                             f"{kind}_{label}"))
     for kind in ("book", "base"):
-        done(f"{kind}_no_technology", grid_of(kind, DELISTING, "R_no_technology", "robustness",
+        done(f"{kind}_no_technology", grid_of(kind, DELISTING, "R_no_technology", other_purpose,
                                               f"{kind}_no_technology", drop_tech=True))
     return out
 
 
-def whole_shares(panel, m, months: list, *, pre_costs: dict, cash: str, team: str) -> dict:
+def whole_shares(panel, m, months: list, *, pre_costs: dict, cash: str, team: str,
+                 purpose: str) -> dict:
     """The two cells of the rule in whole shares from 100,000 USD."""
     frames = {c: rule.weights_of(m, months, "book", c) for c in CUTS}
     names = sorted({n for f in frames.values() for n in f.columns if (f[n] != 0).any()})
@@ -168,7 +169,7 @@ def whole_shares(panel, m, months: list, *, pre_costs: dict, cash: str, team: st
         got = shares.run_shares(
             traded, frames[cut][names], engine.Costs(**pre_costs), rf=panel.rf, cash=cash, lag=1,
             dividends=dividends, splits=splits, missing="hold", delisting=DELISTING, panel=panel,
-            info=_info(team, "C8_whole_shares", "robustness",
+            info=_info(team, "C8_whole_shares", purpose,
                            {"turnover_cut": cut, "capital": 100000}),
             register=panel.kind != "synthetic")
         out[str(cut)] = {**path_block(got.daily, panel.ppy), "comparison": got.comparison}
@@ -343,7 +344,8 @@ def run_period(panel, pre, *, team: str, purpose: str, other_purpose: str, on_re
     out = statistics(books, m, months, panel, pre=pre)
     if whole:
         attempt(out, "whole_shares", partial(whole_shares, panel, m, months,
-                                             pre_costs=pre.costs, cash=pre.cash, team=team))
+                                             pre_costs=pre.costs, cash=pre.cash, team=team,
+                                             purpose=other_purpose))
     return out, m, crosses, months
 
 
