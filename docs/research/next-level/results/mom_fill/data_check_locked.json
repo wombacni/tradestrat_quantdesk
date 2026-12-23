@@ -1,0 +1,32 @@
+{
+ "first": "2000-01-03",
+ "last": "2026-12-11",
+ "rebalances": 103,
+ "member_columns": 160,
+ "member_days": 203819,
+ "member_days_without": {
+  "close_raw": 0,
+  "close_cross": 4,
+  "open_cross": 43,
+  "first_open": 2,
+  "px_signal": 2,
+  "px_fill": 4
+ },
+ "duplicate_days": 0,
+ "qqq_missing": 0,
+ "problems": [],
+ "probe": {
+  "ok": true,
+  "moved": [],
+  "reacts": true
+ },
+ "paper_job_match": {
+  "rebalances": 103,
+  "differ": [],
+  "picked_names_without_1540_price": 0
+ },
+ "parent_reproduction": {
+  "lag0_max_abs_daily": 0.0,
+  "lag1_max_abs_daily": 0.0
+ }
+}

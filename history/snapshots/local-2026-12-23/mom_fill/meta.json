@@ -1,0 +1,23 @@
+{
+ "command": "python scripts/nl/tests_mom_fill/finish_reader.py --record (from the saved daily paths of run.py --read)",
+ "data_source": "Local research store: daily adjusted closes of member stocks and QQQ, T-bill rate FRED DTB3; fill prices checked against licensed auction and minute data (internal use, not published)",
+ "run_date": "2026-12-23",
+ "universe": "Nasdaq-100 members as of each decision day, five names at 20%",
+ "candidate": "mom_fill",
+ "lag": 1,
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "returns_source": "ret = net total return at 5 bp a side, ret_2x the same at 10 bp",
+ "costs": {
+  "bps": 5
+ },
+ "known_biases": [
+  "Not blind: the desk had read momentum on these members to 2026.",
+  "Almost no delisted stocks in the daily store: levels too good, differences much less so.",
+  "The daily store ends 11 Dec 2026, not 22 Dec as registered."
+ ],
+ "prereg": "docs/research/next-level/prereg/mom_fill.md",
+ "prereg_sha256": "12fbc3973fa9fe188127a4c4a522f31b55424e40df4098eecb1e371237930b3a",
+ "reader": "reader mom_fill, Sonnet",
+ "result": "docs/research/next-level/results/mom_fill/RESULT.md"
+}
