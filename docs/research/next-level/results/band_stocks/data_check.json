@@ -1,0 +1,14 @@
+{
+ "window": [
+  "2018-05-23",
+  "2022-12-30"
+ ],
+ "days": 1161,
+ "names": 148,
+ "member_days": 119033,
+ "with_bars": 119026,
+ "with_band_and_size": 114744,
+ "exit_without_cross": 2,
+ "non_positive_prices": 0,
+ "early_closes": 10
+}
