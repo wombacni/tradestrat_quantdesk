@@ -1,0 +1,212 @@
+{
+ "first": "2000-01-03",
+ "last": "2018-12-31",
+ "sessions": 4779,
+ "planned_but_absent": [],
+ "decisions": 97,
+ "decisions_with_a_universe": 97,
+ "names_a_month": {
+  "members": {
+   "min": 346,
+   "median": 419.0,
+   "max": 500
+  },
+  "price_and_volume": {
+   "min": 341,
+   "median": 416.0,
+   "max": 499
+  },
+  "no_cik": {
+   "min": 2,
+   "median": 14.0,
+   "max": 16
+  },
+  "no_industry": {
+   "min": 0,
+   "median": 1.0,
+   "max": 3
+  },
+  "peers": {
+   "min": 324,
+   "median": 402.0,
+   "max": 497
+  },
+  "no_share_count": {
+   "min": 12,
+   "median": 28.0,
+   "max": 38
+  },
+  "no_event": {
+   "min": 0,
+   "median": 2.0,
+   "max": 6
+  },
+  "few_volume_days": {
+   "min": 0,
+   "median": 0.0,
+   "max": 0
+  },
+  "outside_turnover": {
+   "min": 0,
+   "median": 1.0,
+   "max": 8
+  },
+  "universe": {
+   "min": 307,
+   "median": 368.0,
+   "max": 452
+  },
+  "sector_fallback": {
+   "min": 81,
+   "median": 92.0,
+   "max": 100
+  },
+  "all_peers_fallback": {
+   "min": 0,
+   "median": 0.0,
+   "max": 0
+  },
+  "with_announcement": {
+   "min": 17,
+   "median": 158.0,
+   "max": 286
+  },
+  "low_fifth": {
+   "min": 62,
+   "median": 74.0,
+   "max": 91
+  },
+  "low_two_fifths": {
+   "min": 123,
+   "median": 148.0,
+   "max": 181
+  }
+ },
+ "name_months": {
+  "members": 41496,
+  "price_and_volume": 41096,
+  "no_cik": 1066,
+  "no_industry": 91,
+  "peers": 39939,
+  "no_share_count": 2701,
+  "no_event": 225,
+  "few_volume_days": 0,
+  "outside_turnover": 166,
+  "universe": 36847,
+  "sector_fallback": 8772,
+  "all_peers_fallback": 0,
+  "with_announcement": 13485,
+  "low_fifth": 7408,
+  "low_two_fifths": 14780
+ },
+ "by_year": {
+  "2011": {
+   "member_days_with_a_price": 0.818956,
+   "universe_median": 334.0
+  },
+  "2012": {
+   "member_days_with_a_price": 0.84462,
+   "universe_median": 344.0
+  },
+  "2013": {
+   "member_days_with_a_price": 0.864118,
+   "universe_median": 359.0
+  },
+  "2014": {
+   "member_days_with_a_price": 0.879499,
+   "universe_median": 367.0
+  },
+  "2015": {
+   "member_days_with_a_price": 0.904968,
+   "universe_median": 378.5
+  },
+  "2016": {
+   "member_days_with_a_price": 0.943945,
+   "universe_median": 405.0
+  },
+  "2017": {
+   "member_days_with_a_price": 0.975928,
+   "universe_median": 426.0
+  },
+  "2018": {
+   "member_days_with_a_price": 0.994969,
+   "universe_median": 439.0
+  }
+ },
+ "events": 38507,
+ "events_per_company_year_mean": 4.274156,
+ "columns": 679,
+ "columns_from_delisted_set": 80,
+ "columns_without_any_cik": 7,
+ "r2_repairs": 5,
+ "rf_mean_a_year": 0.016307,
+ "vix_stress_months": 7,
+ "to1": {
+  "names_a_month": {
+   "universe_of_parent": {
+    "min": 307,
+    "median": 368.0,
+    "max": 452
+   },
+   "without_to1": {
+    "min": 0,
+    "median": 0.0,
+    "max": 0
+   },
+   "universe": {
+    "min": 307,
+    "median": 368.0,
+    "max": 452
+   },
+   "technology": {
+    "min": 42,
+    "median": 47.0,
+    "max": 63
+   },
+   "without_full_year": {
+    "min": 0,
+    "median": 2.0,
+    "max": 28
+   }
+  },
+  "groups": {
+   "0.2": {
+    "H": {
+     "min": 62,
+     "median": 74.0,
+     "max": 91
+    },
+    "held": {
+     "min": 13,
+     "median": 15.0,
+     "max": 19
+    }
+   },
+   "0.4": {
+    "H": {
+     "min": 123,
+     "median": 148.0,
+     "max": 181
+    },
+    "held": {
+     "min": 25,
+     "median": 30.0,
+     "max": 37
+    }
+   }
+  },
+  "technology_sector_number": 11.0,
+  "median_to1_by_year": {
+   "2010": 0.007019,
+   "2011": 0.009661,
+   "2012": 0.008121,
+   "2013": 0.007001,
+   "2014": 0.006726,
+   "2015": 0.007302,
+   "2016": 0.007689,
+   "2017": 0.006626,
+   "2018": 0.00746
+  }
+ },
+ "problems": []
+}
