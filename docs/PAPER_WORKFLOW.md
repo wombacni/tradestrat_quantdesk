@@ -91,6 +91,15 @@ before the close the model book uses; the difference is measured per fill (`slip
 the official close) and is part of the implementation shortfall. This is a setting of the account,
 not of a book: no book's rule, version or hash changes.
 
+**Buying missing shares at once (`now`).** When orders were not filled and waiting for 15:38 ET is not wanted,
+start `paper.yml` by hand with `now=true` (`trade --missing-only`), first with `dry_run=true` to read the orders.
+It works only while the US market is open and only against the paper address. It sends day market orders for the
+shares ordered and not filled, runs no rule and records no signal; the 15:38 run decides as usual and skips
+symbols already ordered that day. The fill is an intraday price, not the close the books are valued at, so the
+difference shows up as implementation shortfall. Do not cancel these orders by hand: a canceled order counts as
+failed and is sent again in full, including any part already filled, because the ledger is booked only after the
+close. Do not buy the shares by hand in Alpaca either: the books would buy them again.
+
 **Fractional shares.** Every book and every order is whole-share (`floor(target value / price)`); the remainder stays
 as the book's cash. This is the behaviour of the first generation, unchanged.
 
