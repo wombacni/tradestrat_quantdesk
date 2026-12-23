@@ -1,0 +1,35 @@
+{
+ "ok": true,
+ "passed": true,
+ "reacts": true,
+ "message": "no look-ahead found at 9 dates",
+ "cuts": [
+  "2015-05-29",
+  "2015-06-30",
+  "2015-09-30",
+  "2016-03-31",
+  "2016-07-29",
+  "2017-01-31",
+  "2017-06-30",
+  "2017-12-29",
+  "2018-06-29"
+ ],
+ "differences": [],
+ "errors": [],
+ "reacts_to": {
+  "prices": true,
+  "member": true,
+  "close_raw": true,
+  "dollar_volume": true,
+  "factors": false,
+  "tbill": false
+ },
+ "not_probed": [],
+ "warnings": [
+  "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+  "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+  "extra 'dollar_volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+  "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+  "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+ ]
+}
