@@ -1,0 +1,56 @@
+{
+ "command": "python scripts/nl/tests_slope_rank/finish_reader.py --record (from the saved paths of run_dev.py and run_locked.py)",
+ "data_source": "Local research store: daily high, low and close of S&P 500 members with a delisted-stock set; S&P 500 closes for the filter; SPY; T-bill rate",
+ "dataset": "data/store daily stocks (high, low, close) and meta/sp500_membership.csv; ext/us_stocks_delisted for member intervals without a store series; ^GSPC from ext/index_daily; SPY from ext/etf_daily",
+ "run_date": "2026-12-23",
+ "git_sha": "07e308e46fbfd1ee7526c1b053b74ad7b8918e20",
+ "universe": "S&P 500 members as of each date, one share class per company",
+ "candidate": "slope_rank",
+ "known_biases": [
+  "Before 2011 only companies that survived are held, which flatters the stock books and not SPY.",
+  "The delisted-stock set is of doubtful origin and has no delisting returns (-30% assumed, also where the company was taken over).",
+  "Not blind: the desk had read momentum on these members to 2026."
+ ],
+ "lag": 1,
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "returns_source": "grid_average path: ret = positions + interest on idle cash - trading cost (total return); ret_2x and ret_gross are the same path at double and at zero trading cost; rf is the T-bill return",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": "MCK",
+  "share_of_days": 0.017205671499123786,
+  "longest_run_days": 108,
+  "licensed_source": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row, when the holdings are not known, or when the source is licensed",
+  "publish_daily": false
+ },
+ "costs": {
+  "bps": {
+   "*": 5.0,
+   "SPY": 2.0
+  },
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025
+ },
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "missing": "hold",
+  "ppy": 252,
+  "bps": {
+   "*": 5.0,
+   "SPY": 2.0
+  },
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025,
+  "kind": "dev",
+  "execution": null,
+  "eval_start": "2002-01-02",
+  "eval_end": "2018-12-31",
+  "cells": 2
+ },
+ "prereg": "docs/research/next-level/prereg/slope_rank.md",
+ "prereg_sha256": "83324aead1cf4e9e0453a6268440ba5877f4b161a9e362f55f38b9f9c4771c2a",
+ "reader": "reader-sonnet-slope_rank",
+ "result": "docs/research/next-level/results/slope_rank/RESULT.md"
+}

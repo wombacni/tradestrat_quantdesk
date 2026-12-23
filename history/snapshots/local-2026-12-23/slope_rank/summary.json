@@ -1,0 +1,92 @@
+{
+ "id": "slope_rank",
+ "name": "Stocks on the Move: S&P 500 names ranked by regression slope, sized by daily range",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Since 2019 the published weekly rule on S&P 500 stocks earned less than a mix of SPY and T-bills with the same average stock exposure, and less per unit of risk. Its falls were smaller.",
+ "metric": "sharpe",
+ "point": 0.5621608939869084,
+ "lo": 0.15340328763778743,
+ "hi": 0.9682448390205406,
+ "double_cost": 0.5284196512573598,
+ "deflated_sharpe": 0.9149243835707377,
+ "n_trials": 21,
+ "period": [
+  "2002-01-02",
+  "2018-12-31"
+ ],
+ "source": "Local research store: daily high, low and close of S&P 500 members with a delisted-stock set; S&P 500 closes for the filter; SPY; T-bill rate",
+ "run_date": "2026-12-23",
+ "universe": "S&P 500 members as of each date, one share class per company",
+ "benchmark": "SPY",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier C by its own falsifier (by the criteria B, cap B). 2019 to 2026: 11.1% a year, Sharpe 0.53; SPY with T-bills at the same average exposure 12.9% and 0.70; SPY 15.6% and 0.70.",
+  "The range sizing and the regression score did not beat equal weights on the same names; a stock pinned by a takeover offer can get a very large weight."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.5621608939869084,
+ "total_sharpe": 0.649774649826336,
+ "alpha_ann": 0.05129085942834337,
+ "alpha_t": 1.924999314739009,
+ "beta": 0.43450993839304614,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "family": "stock_momentum",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-11"
+  ],
+  "point": 0.5345576084590947,
+  "lo": -0.04832881472334859,
+  "hi": 1.1364106654224075,
+  "read_count": 1,
+  "double_cost": 0.5027288643611147,
+  "excess_sharpe": 0.5345576084590947,
+  "total_sharpe": 0.6995837757410507,
+  "alpha_ann": 0.01672085553849707,
+  "alpha_t": 0.38637031428749735,
+  "beta": 0.5521321750521011
+ },
+ "tier": "C",
+ "tier_by_criteria": "B",
+ "tier_cap": "B",
+ "criteria_failed": [
+  3,
+  4
+ ],
+ "criteria_missing": [
+  9
+ ],
+ "criteria": {
+  "1": "Passed: published evidence listed, judgement: True.",
+  "2": "Passed: Sharpe 0.56 (95% 0.16 to 0.95), at double cost 0.53, lag 1.",
+  "3": "Failed: alpha t 1.92 against the benchmark (needed 3.0); reported only: 1.17 against the factors.",
+  "4": "Failed: deflated Sharpe 0.91 on 21 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 4170 trials of the programme the deflated Sharpe is 0.00.",
+  "5": "Passed: locked Sharpe 0.53 against 0.56 in development.",
+  "6": "Passed: 1 of 2 replicate: five_foreign_indices (Sharpe 0.45, t 1.86, not counted: survivors, can only falsify), french_49_industries_1927_1999 (Sharpe 0.82, t 6.14).",
+  "7": "Passed: 100% of the grid positive, largest year 27% of the total excess growth, without the best 10 days +130.7%.",
+  "8": "Passed: declared: True, whole-share Sharpe 0.56.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.02714784457278223,
+ "falsifiers_met": [
+  "1_return_not_above_index_at_exposure_double_cost"
+ ],
+ "result_doc": "docs/research/next-level/results/slope_rank/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier C, since 2019 the published weekly rule earned less than SPY with T-bills at the same stock share, and its range sizing did not beat equal weights."
+ }
+}
