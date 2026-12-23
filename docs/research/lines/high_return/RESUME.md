@@ -15,18 +15,24 @@ section 8, point 9 (run the batch, results on the site, no idea closed after one
   file, then `prereg.freeze("<id>", "<commit>")` (`scripts/nl/bench/prereg.py`); the helper used on 23 Dec did
   exactly that. Delegation: Sonnet for mechanical work, the strongest model for design, review and readers.
 
-## State of each test on 23 Dec 2026, 11:15 CET
+## State of each test on 23 Dec 2026, afternoon
 
 All nine pre-registrations are committed and frozen (`docs/research/next-level/prereg/frozen.csv`).
 
 | Id | Stage reached | Next step |
 |---|---|---|
-| `tech_energy_barbell` | Development done and committed (2f9e6e0); a reader agent was running the locked read, the replication, the verdict, `RESULT.md`, the site record and the knowledge-base entry | See "Finish a test" |
-| `dip_overlay`, `ndx_gold_mix`, `turning_point_lev`, `season_sectors`, `same_month_stocks`, `ndx_leaders`, `earn_reaction`, `learned_weights` | Development (Phase B of the brief) was running in `scripts/nl/tests_<id>/` | See "Continue a development" |
+| `tech_energy_barbell` | Finished: Tier C; record on the site | Blind re-implementation (protocol step 5) |
+| `ndx_gold_mix` | Finished: Tier B at the cap, unproven; record on the site | As above |
+| `season_sectors` | Finished: Tier C; record on the site | As above |
+| `turning_point_lev` | Finished: Tier B at the cap, loss claim falsified; record on the site | As above |
+| `dip_overlay` | Finished: Tier C; record on the site | As above |
+| `learned_weights` | Stopped at its first check, before any return was read | `learned_weights_v2` |
+| `ndx_leaders` | Finished: Tier C; record on the site | Blind re-implementation |
+| `same_month_stocks` | Finished: Tier C, falsified in development, locked years unread; record on the site | None |
+| `earn_reaction` | Development run; knowledge-base entry `in_progress` | See "Finish a test" |
+| `learned_weights_v2` | Started: pre-registration and development | See "Continue a development" |
 
-Development figures known so far: `tech_energy_barbell`, 1998 to 2018, grid average excess Sharpe 0.306
-(-0.067 to 0.737) against 0.289 for SPY, paired difference +0.017 (-0.159 to 0.187), rank 26 of 36 pairs by Sharpe,
-rebalancing gain 0.94 points a year (`docs/research/next-level/results/tech_energy_barbell/result.json`).
+The record summaries carry hand-edited `audit` and `caveats`; rewriting a record with its script drops them.
 
 ## Continue a development
 

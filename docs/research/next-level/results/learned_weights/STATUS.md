@@ -39,3 +39,5 @@ Nothing to run. Hand-back to the lead (done when this line is followed by "hande
 the stop came from the fallback clause (13 of 14 fits had b0 <= 0), see `DEV_NOTES.md`.
 
 - 23 Dec, 15:40: handed back to the lead.
+- 23 Dec, later: the lead accepted the stop. `RESULT.md` (with the section "Second version") and `SITE_ENTRIES.md`
+  (knowledge-base entry, audit verdict; no site record, no Method note) written. Nothing left to do for this test.

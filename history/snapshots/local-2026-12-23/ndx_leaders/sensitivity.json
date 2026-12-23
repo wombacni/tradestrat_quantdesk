@@ -1,0 +1,36 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2013-02-01",
+  "2018-12-31"
+ ],
+ "axes": {
+  "form": [
+   "single_date",
+   "four_tranche"
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "form": "single_date"
+   },
+   "is": 1.046487677359473,
+   "oos": null,
+   "cagr": 0.20833322390092635,
+   "max_dd": -0.2687220475200165
+  },
+  {
+   "params": {
+    "form": "four_tranche"
+   },
+   "is": 1.0700315757648522,
+   "oos": null,
+   "cagr": 0.21661022365371996,
+   "max_dd": -0.2767874382560278
+  }
+ ],
+ "chosen": {},
+ "n_trials_total": 18,
+ "plateau_share": 1.0
+}

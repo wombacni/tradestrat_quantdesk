@@ -15,20 +15,20 @@ Status words: *design* (pre-registration being written), *frozen*, *development*
 
 | Id | Rule in one line | Source | Longest history | Status on 23 Dec |
 |---|---|---|---|---|
-| `tech_energy_barbell` | Technology and energy 50/50, reset once a year (the owner's example) | Post of March 2026; rebalancing literature | 12 industries from 1926 | development |
-| `turning_point_lev` | Twice the index after months with a positive 12-month and 1-month return, less otherwise | Goulding, Harvey, Mazzoleni 2023 | US market from 1926, other indices | design |
-| `ndx_gold_mix` | Nasdaq-100 and gold 50/50, reset yearly, plain and at 1.3 times | Hunt note, simple mixes | Nasdaq Composite and gold from the 1970s | design |
-| `season_sectors` | Cyclical sectors November to April, defensive sectors May to October | Jacobsen, Visaltanachoti 2009 | Industries from 1926 | design |
-| `dip_overlay` | Nasdaq-100 held always, extra exposure on the days the 15:40 reversal rule signals (second version of the desk's best rule) | Parent `meanrev_etf_opt_1540` | Next-day form on index data from 1972 | design |
+| `tech_energy_barbell` | Technology and energy 50/50, reset once a year (the owner's example) | Post of March 2026; rebalancing literature | 12 industries from 1926 | tested: Tier C |
+| `turning_point_lev` | Twice the index after months with a positive 12-month and 1-month return, less otherwise | Goulding, Harvey, Mazzoleni 2023 | US market from 1926, other indices | tested: Tier B at the cap, loss claim falsified |
+| `ndx_gold_mix` | Nasdaq-100 and gold 50/50, reset yearly, plain and at 1.3 times | Hunt note, simple mixes | Nasdaq Composite and gold from the 1970s | tested: Tier B at the cap, unproven |
+| `season_sectors` | Cyclical sectors November to April, defensive sectors May to October | Jacobsen, Visaltanachoti 2009 | Industries from 1926 | tested: Tier C |
+| `dip_overlay` | Nasdaq-100 held always, extra exposure on the days the 15:40 reversal rule signals (second version of the desk's best rule) | Parent `meanrev_etf_opt_1540` | Next-day form on index data from 1972 | tested: Tier C |
 
 ## Wave 2: stock rules
 
 | Id | Rule in one line | Source | Longest history | Status |
 |---|---|---|---|---|
-| `ndx_leaders` | The owner's leaders board: ten Nasdaq-100 names by own move against the index, watch list of 25, also in four tranches | Panels of 23 Dec; parent `mom_rot_ndx100` | S&P 500 members from 2001, five other countries | design |
-| `learned_weights` | Learned weights on five dashboard metrics against their equal-weight mix | Panel of 23 Dec; Gu, Kelly, Xiu 2020 | Five other countries | design |
-| `same_month_stocks` | Stocks that did best in the coming calendar month in past years; also as a filter on momentum | Heston, Sadka 2008; Keloharju et al. 2016 | Published portfolios on the complete US history | design |
-| `earn_reaction` | Buy stocks with an unusually strong price and volume reaction to earnings, hold 5 to 60 sessions | Brandt et al. 2008; Garfinkel, Sokobin 2006 | Published announcement-return portfolios | design |
+| `ndx_leaders` | The owner's leaders board: ten Nasdaq-100 names by own move against the index, watch list of 25, also in four tranches | Panels of 23 Dec; parent `mom_rot_ndx100` | S&P 500 members from 2001, five other countries | tested: Tier C |
+| `learned_weights` | Learned weights on five dashboard metrics against their equal-weight mix | Panel of 23 Dec; Gu, Kelly, Xiu 2020 | Five other countries | stopped at its first check; second version started |
+| `same_month_stocks` | Stocks that did best in the coming calendar month in past years; also as a filter on momentum | Heston, Sadka 2008; Keloharju et al. 2016 | Published portfolios on the complete US history | tested: Tier C, falsified in development |
+| `earn_reaction` | Buy stocks with an unusually strong price and volume reaction to earnings, hold 5 to 60 sessions | Brandt et al. 2008; Garfinkel, Sokobin 2006 | Published announcement-return portfolios | development |
 | `reversal_lowturn` | Industry-relative one-month reversal in low-turnover stocks, leaving out earnings months | Dai, Medhat, Novy-Marx, Rizova 2024 | Published portfolios | queued |
 | `ath_trend` | Buy a stock at a new all-time high, hold with a very wide trailing stop | Zarattini, Pagani, Wilcox 2025; Wilcox, Crittenden 2005 | Stocks from 2000 only | queued |
 | `pre_announce` | Hold stocks in the weeks they are expected to report earnings | Frazzini, Lamont 2007 | Published portfolios | queued |

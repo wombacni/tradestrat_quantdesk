@@ -1,0 +1,62 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "1998-12-22",
+  "2018-12-31"
+ ],
+ "axes": {
+  "winter_start": [
+   "november",
+   "october"
+  ],
+  "winter_list": [
+   "XLI_XLB_XLY",
+   "XLI_XLB"
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "winter_start": "november",
+    "winter_list": "XLI_XLB_XLY"
+   },
+   "is": 0.5556685471302444,
+   "oos": null,
+   "cagr": 0.10582485777108208,
+   "max_dd": -0.48005351647583805
+  },
+  {
+   "params": {
+    "winter_start": "november",
+    "winter_list": "XLI_XLB"
+   },
+   "is": 0.5465851467170755,
+   "oos": null,
+   "cagr": 0.10561297609243048,
+   "max_dd": -0.47260633283564946
+  },
+  {
+   "params": {
+    "winter_start": "october",
+    "winter_list": "XLI_XLB_XLY"
+   },
+   "is": 0.5047859620163664,
+   "oos": null,
+   "cagr": 0.09739212347868054,
+   "max_dd": -0.5404656908405424
+  },
+  {
+   "params": {
+    "winter_start": "october",
+    "winter_list": "XLI_XLB"
+   },
+   "is": 0.4742842284354765,
+   "oos": null,
+   "cagr": 0.09289500060330891,
+   "max_dd": -0.5386630101129067
+  }
+ ],
+ "chosen": {},
+ "n_trials_total": 27,
+ "plateau_share": 1.0
+}

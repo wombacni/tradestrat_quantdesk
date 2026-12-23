@@ -1,0 +1,50 @@
+{
+ "command": "bench.record.write on the saved development paths of scripts/nl/tests_same_month_stocks/run_dev.py",
+ "data_source": "Local research store: daily adjusted closes of member stocks and SPY, T-bill rate FRED DTB3",
+ "dataset": "data/store daily stocks and meta/sp500_membership.csv",
+ "run_date": "2026-12-23",
+ "git_sha": "314ecae01c84e604cb6e597f6a2ed1cbd98864a6",
+ "universe": "S&P 500 members as of each date with five years of price history, price above 5 USD, liquid; 50 names",
+ "candidate": "same_month_stocks",
+ "known_biases": [
+  "Survivors only: 56% of members have a price in 2005, 87% in 2018; levels are too high.",
+  "Not blind: momentum tests of the desk had read these stocks.",
+  "High turnover: about 83% of the book is traded each month."
+ ],
+ "lag": 1,
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "returns_source": "grid_average path: ret = positions + interest on idle cash - trading cost (total return); ret_2x and ret_gross are the same path at double and at zero trading cost; rf is the T-bill return",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": null,
+  "share_of_days": 0.0,
+  "longest_run_days": 0,
+  "licensed_source": false,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row, when the holdings are not known, or when the source is licensed",
+  "publish_daily": true
+ },
+ "costs": {
+  "bps": 5,
+  "borrow_bps": 50,
+  "financing_spread": 0.025
+ },
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "missing": "hold",
+  "ppy": 252,
+  "kind": "dev",
+  "execution": null,
+  "bps": 5,
+  "borrow_bps": 50,
+  "financing_spread": 0.025,
+  "eval_start": "2005-01-31",
+  "eval_end": "2018-12-31",
+  "cells": 2
+ },
+ "prereg": "docs/research/next-level/prereg/same_month_stocks.md",
+ "prereg_sha256": "bdd645b2335c474b3f459946eea8129447b275316ea9f6be89e73cbf58e5169f",
+ "result": "docs/research/next-level/results/same_month_stocks/RESULT.md",
+ "locked_read": "not read"
+}

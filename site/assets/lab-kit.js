@@ -31,7 +31,8 @@ export const dur = (days) => (!isNum(days) ? "–" : days < 60 ? `${Math.round(d
 export const thousands = (n) => (isNum(n) ? Math.round(n).toLocaleString("en-US") : "–");
 
 // Two different judgments, never shown as one thing. The test result (VLABEL) is the mechanical rule of
-// quantdesk/evidence.py verdict(); the audit verdict is the advice of the independent review (config/audit_verdicts.yaml).
+// quantdesk/evidence.py verdict(); the advice is that of the independent review, the audit, or, for tests run after it, of the
+// research lead (config/audit_verdicts.yaml, `by: lead`).
 export const VLABEL = { pass: "Passed", inconclusive: "Not proven", no_edge: "No edge", lags_benchmark: "Trails benchmark", loses: "Loses" };
 export const VORDER = ["pass", "inconclusive", "no_edge", "lags_benchmark", "loses"];
 export const VEXPLAIN = {
@@ -43,17 +44,19 @@ export const VEXPLAIN = {
 };
 export const VCOLOR = { pass: "var(--up)", inconclusive: "var(--text)", no_edge: "var(--sec)", lags_benchmark: "var(--faint)", loses: "var(--down)" };
 export const AUDIT = { improve: "worth further work", hold: "stays as it is, no further work planned", retire: "closed, no further work" };
-export const TWO_JUDGMENTS = "Test result: a fixed rule applied to the numbers. Audit: the advice of an independent review: improve (worth further work), hold (stays as it is) or retire (closed). Neither says a strategy is proven.";
+export const TWO_JUDGMENTS = "Test result: a fixed rule applied to the numbers. Advice: improve (worth further work), hold (stays as it is) or retire (closed), given by an independent review (Audit) or, for tests run after it, by the research lead (Lead). Neither says a strategy is proven.";
+/** Who gave the advice: the record's `by` field, "Audit" where it has none. */
+export const adviceBy = (a) => (a?.by === "lead" ? "Lead" : "Audit");
 
 /**
- * The audit verdict as a small square tag: deliberately not like the test result, so it cannot pass for it.
+ * The advice (audit or lead) as a small square tag: deliberately not like the test result, so it cannot pass for it.
  * A button that opens the verdict, its meaning, the reason, the date and the two judgments; `static: true` is a plain tag.
  */
 export function auditTag(a, { static: plain = false } = {}) {
   if (!a?.verdict) return "";
-  const v = String(a.verdict), name = `Audit: ${v}`;
+  const v = String(a.verdict), who = adviceBy(a), name = `${who}: ${v}`;
   if (plain) return `<span class="aud ${esc(v)}">${esc(name)}</span>`;
-  const text = [AUDIT[v] ? `${v.charAt(0).toUpperCase()}${v.slice(1)}: ${AUDIT[v]}.` : "", a.reason, a.date ? `Audit dated ${dLong(a.date)}.` : "", TWO_JUDGMENTS].filter(Boolean).join("\n");
+  const text = [AUDIT[v] ? `${v.charAt(0).toUpperCase()}${v.slice(1)}: ${AUDIT[v]}.` : "", a.reason, a.date ? `${who === "Lead" ? "Lead's advice" : "Audit"} dated ${dLong(a.date)}.` : "", TWO_JUDGMENTS].filter(Boolean).join("\n");
   return tip(text, esc(name), { title: name, cls: `aud ${esc(v)}` });
 }
 

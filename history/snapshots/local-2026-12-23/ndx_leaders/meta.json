@@ -1,0 +1,50 @@
+{
+ "command": "python scripts/nl/tests_ndx_leaders/finish_reader.py --record (from the saved paths of run_dev.py, run_locked.py and run_replication.py)",
+ "data_source": "Local research store: daily adjusted closes of member stocks, a delisted-stock set for members without a store file, Yahoo adjusted closes of QQQ, T-bill rate FRED DTB3",
+ "dataset": "data/store daily stocks and meta/ndx100_membership.csv, with ext/us_stocks_delisted for member intervals without a store file; QQQ from ext/etf_daily",
+ "run_date": "2026-12-23",
+ "git_sha": "f09079c3935eeda87899a7e57be4292b214e965e",
+ "universe": "Nasdaq-100 members as of each decision date, ten names",
+ "candidate": "ndx_leaders",
+ "known_biases": [
+  "Not blind: the desk had read momentum on these members to 2026.",
+  "The delisted-stock set is of doubtful origin, has no delisting returns (-30% assumed) and three unrepaired 2-for-1 split days (no board held them).",
+  "Members without a price series were mostly taken over later, which flatters the stock books and not QQQ."
+ ],
+ "lag": 1,
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "returns_source": "grid_average path: ret = positions + interest on idle cash - trading cost (total return); ret_2x and ret_gross are the same path at double and at zero trading cost; rf is the T-bill return",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": null,
+  "share_of_days": 0.0,
+  "longest_run_days": 0,
+  "licensed_source": false,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row, when the holdings are not known, or when the source is licensed",
+  "publish_daily": true
+ },
+ "costs": {
+  "bps": 5.0,
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025
+ },
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "missing": "hold",
+  "ppy": 252,
+  "bps": 5.0,
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025,
+  "kind": "dev",
+  "execution": null,
+  "eval_start": "2013-02-01",
+  "eval_end": "2018-12-31",
+  "cells": 2
+ },
+ "prereg": "docs/research/next-level/prereg/ndx_leaders.md",
+ "prereg_sha256": "1963a58a71158c62924fff536e7b4f7535960e01dbcd3ab50d9dd43e1a9c348b",
+ "reader": "reader-ndx-leaders",
+ "result": "docs/research/next-level/results/ndx_leaders/RESULT.md"
+}

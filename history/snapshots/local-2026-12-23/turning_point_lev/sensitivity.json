@@ -1,0 +1,62 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "1994-02-01",
+  "2018-12-31"
+ ],
+ "axes": {
+  "form": [
+   "published",
+   "floor"
+  ],
+  "scale": [
+   1.0,
+   0.5
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "form": "published",
+    "scale": 1.0
+   },
+   "is": 0.5233579338686736,
+   "oos": null,
+   "cagr": 0.1282198046705818,
+   "max_dd": -0.39399633774802756
+  },
+  {
+   "params": {
+    "form": "published",
+    "scale": 0.5
+   },
+   "is": 0.5044879001833464,
+   "oos": null,
+   "cagr": 0.11044059075646584,
+   "max_dd": -0.46387620287929865
+  },
+  {
+   "params": {
+    "form": "floor",
+    "scale": 1.0
+   },
+   "is": 0.4386411602566579,
+   "oos": null,
+   "cagr": 0.11052261862850843,
+   "max_dd": -0.5816171828571783
+  },
+  {
+   "params": {
+    "form": "floor",
+    "scale": 0.5
+   },
+   "is": 0.43529589804605423,
+   "oos": null,
+   "cagr": 0.10060223045216055,
+   "max_dd": -0.5669329347782628
+  }
+ ],
+ "chosen": {},
+ "n_trials_total": 50,
+ "plateau_share": 1.0
+}

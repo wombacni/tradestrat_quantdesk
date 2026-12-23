@@ -257,3 +257,15 @@ def test_headline_and_table_share_one_market(tmp_path):
     assert pick != largest  # otherwise this day would not tell the two apart
     assert (first, sub) == (pick, "headline")
     assert drawn == href
+
+
+def test_the_advice_tag_says_who_gave_it(tmp_path):
+    out = node(
+        tmp_path,
+        'import { auditTag } from "./lab-kit.js";\n'
+        'const tag = (a) => auditTag(a, { static: true });\n'
+        "const given = [{ verdict: 'hold', by: 'lead' }, { verdict: 'hold' }];\n"
+        "console.log(JSON.stringify(given.map(tag)));\n",
+    )
+    assert "Lead: hold" in out[0] and "Audit" not in out[0]
+    assert "Audit: hold" in out[1]

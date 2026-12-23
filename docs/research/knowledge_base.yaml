@@ -3298,6 +3298,530 @@ entries:
 
 # ==== Research lines started on 22 and 23 Dec 2026: evidence stage, no backtest ====
 
+- id: ndx_gold_mix
+  title: Nasdaq-100 and gold, 50/50, reset once a year, plain and at 1.3 times
+  group: followups
+  status: preregistered
+  tested_on: 2026-12-23
+  family: risk_premia_mix
+  asset_class: US ETFs (QQQ, GLD); Nasdaq and market series with gold as replication
+  horizon: years
+  idea: Hold half Nasdaq-100 and half gold and reset to 50/50 once a year, plain and at 1.3 times with a loan; twelve
+    reset months averaged.
+  reason: Gold moves almost independently of growth stocks, so the mix should have less risk per unit of return, and a
+    yearly reset of two volatile, weakly correlated parts compounds faster than their average (Booth, Fama 1992). Nobody
+    pays a premium for holding gold, so a lead is expected in risk, not in return.
+  idea_source: 'Owner''s request of 23 Dec 2026 for simple strategies (strategy S2 of hunt_simple_mixes.md). Booth, Fama
+    1992; Portfolio Charts 2022; Return Stacked; PortfoliosLab and AquaVis figures (excerpts, unchecked).'
+  data: ext/etf_daily, adjusted closes of QQQ, GLD, SPY, TLT, XLK, XLE; ext/index_daily ^IXIC and ^NDX; ext/french monthly
+    market; gold from ext/long_history (Frankfurt fixing) and ext/futures_proxies
+  period: development 2004-11-18 to 2018-12-31; locked 2019-01-02 to 2026-12-18; long sets 1971-08 to 2004-10, monthly
+  data_read:
+  - ext/etf_daily, QQQ, GLD, SPY, TLT, XLK, XLE, daily | 2004-11-18 to 2018-12-31 | development
+  - ext/etf_daily, the same funds, daily | 2019-01-02 to 2026-12-18 | locked, read once
+  - ext/index_daily ^IXIC and ^NDX, Frankfurt gold, GOLD futures, monthly | 1971-08-31 to 2004-10-31 | replication, read once
+  - ext/french market and the same gold series, monthly | 1971-08-31 to 2004-10-31 | replication, read once
+  result: 'Excess Sharpe, net, lag 1, average of twelve reset months: 0.68 (0.22 to 1.18) in development, 0.93 (0.34 to
+    1.59) locked, 0.37 (0.01 to 0.73) Nasdaq and gold 1971 to 2004, 0.36 (0.00 to 0.69) market and gold. Minus the index:
+    +0.12 (-0.27 to 0.43), +0.13 (-0.27 to 0.53), +0.06 (-0.29 to 0.43), -0.01 (-0.43 to 0.39). Return a year 10.1%
+    against 11.3% for QQQ, 18.0% against 21.2%, 11.4% against 11.3%; largest loss -34% against -53%, -24% against -35%,
+    -48% against -81%. At 1.3 times: 11.7% and 21.3% a year, largest loss -44% and -32%. Reset gain against never reset:
+    +0.6, -0.7 (+0.2 against a book bought in 2019), +1.6 and +0.8 points a year. From 1975 the mix is behind the Nasdaq
+    series (-0.13, -4.6 points a year).'
+  headline:
+    metric: excess Sharpe minus QQQ's (locked)
+    value: 0.13
+    lo: -0.27
+    hi: 0.53
+  benchmark: QQQ (the Nasdaq series or the market in the long sets); beside it SPY, GLD, QQQ with T-bills at equal
+    volatility, the mix never reset, 60/40, XLK with XLE and GLD, tech_energy_barbell and rb_core
+  verdict: 'Tier B (capped at B: not blind), unproven. Criterion 3 missed (alpha t 1.52 against QQQ, needed 2.0); 9 not
+    shown (no blind re-implementation). B rests on the reader''s judgement of criterion 1 and on criterion 6 in its easy
+    form (mean excess return t 2.0); read strictly it is C. No falsifier met.'
+  failure_class: low_power
+  locked_read: yes, once (23 Dec 2026), with both replication sets; not blind (public fund histories, QQQ and GLD read by
+    earlier work)
+  trials: 128
+  reopen_if: 'No specific defect to repair. A second version (protocol A13, own pre-registration with this one as parent,
+    one change at a time) could use a band reset, long Treasuries as a third leg, inverse-volatility weights or exposure
+    1.5; none adds unread evidence. Better: the same rule on unread data (euros, another market) or the forward paper test.'
+  notes: 'Answers the question whether the mix beat the Nasdaq-100: per unit of risk in sign only, in money no in the fund
+    years. Its value is the smaller fall. The long lead comes from 1971 to 1979, gold''s repricing; 1980 to 2001 the mix
+    was behind (0.15 against 0.45). Confirmatory p 0.065. 35 own trials; the count here is register rows. Deflated Sharpe
+    0.97 on own trials, 0.00 on all trials of the programme. The reader recomputed development independently (exact); no
+    blind re-implementation. US funds cannot be bought by EU retail clients; UCITS Nasdaq-100 fund and Xetra-Gold are the
+    untested live route.'
+  config: config/research/ndx_gold_mix.yaml
+  links:
+    prereg: docs/research/next-level/prereg/ndx_gold_mix.md
+    result: docs/research/next-level/results/ndx_gold_mix/RESULT.md
+    record: history/snapshots/local-2026-12-23/ndx_gold_mix
+    doc: docs/research/lines/high_return/notes/hunt_simple_mixes.md
+    code: scripts/nl/tests_ndx_gold_mix
+  sources:
+  - docs/research/next-level/results/ndx_gold_mix/RESULT.md
+  - docs/research/next-level/results/ndx_gold_mix/result_locked.json
+  - docs/research/next-level/results/ndx_gold_mix/result_replication.json
+  - docs/research/next-level/results/ndx_gold_mix/result_tier.json
+  - docs/research/next-level/prereg/ndx_gold_mix.md
+  - docs/research/next-level/locked_reads.csv
+  - docs/research/next-level/registry.csv
+
+- id: season_sectors
+  title: Cyclical sectors in winter, defensive sectors in summer
+  group: followups
+  status: preregistered
+  tested_on: 2026-12-23
+  family: calendar
+  asset_class: US sector ETFs; French industry portfolios and global sector ETFs as replication
+  horizon: months
+  idea: Hold industrials, materials and consumer discretionary from November to April and staples, health care and utilities
+    from May to October (also one month earlier and without discretionary; four cells averaged), two switches a year.
+  reason: The winter premium was strong in US production sectors and almost absent in consumer sectors from 1926 to 2006
+    (Jacobsen, Visaltanachoti 2009). No mechanism is established.
+  idea_source: 'Seasonality hunt S4 (hunt_seasonality.md), owner''s batch of 23 Dec 2026; Jacobsen, Visaltanachoti 2009, The
+    Halloween effect in U.S. sectors, Financial Review 44.'
+  data: ext/etf_daily, adjusted closes of the Select Sector SPDR funds, SPY and six iShares global sector funds; ext/french,
+    49 industry portfolios (monthly) and 17 industry portfolios (daily)
+  period: development 1998-12-22 to 2018-12-31; locked 2019-01-02 to 2026-12-18; French industries 1926-07 to 2026-10;
+    global funds 2006-10-02 to 2026-12-18
+  data_read:
+  - ext/etf_daily, nine sector funds and SPY, daily | 1998-12-22 to 2018-12-31 | development
+  - ext/etf_daily, nine sector funds and SPY, daily | 2019-01-02 to 2026-12-18 | locked, read once (earlier sector tests of
+    the desk had read these funds to 2026)
+  - ext/french 49_industry_portfolios and the market, monthly | 1926-07-31 to 2026-10-31 | replication, first read of this
+    file, lag 0 (lead's ruling)
+  - ext/french 17_industry_portfolios_daily and the market, daily | 1926-07-01 to 2026-10-30 | replication, first read
+  - ext/etf_daily, EXI, MXI, RXI, KXI, IXJ, JXI and SPY, daily | 2006-10-02 to 2026-12-18 | replication
+  result: 'Excess Sharpe, net, lag 1: rule, all-year mix of the same funds, SPY: 0.53, 0.41, 0.29 in development; 0.52,
+    0.58, 0.72 locked. Return a year 10.1%, 7.4%, 5.7% and 11.2%, 11.9%, 16.1%. Season spread (rule minus reverse rule) a
+    year: +5.8% (t 2.1) development, -0.5% (t -0.1) locked. French 49, the paper''s lists: +3.8% (t 2.0) to 2006, of which
+    0.5% in 1926-1989 and 16.1% in 1990-2006; +0.5% (t 0.1) from 2007. French 17: +4.0% to 2006, +4.6% (t 1.2) from 2007.
+    Global funds: +3.2% (t 1.2). Table 6 of the paper reproduced only in its winter-summer difference (our mean 1.32% a
+    month against 1.08%).'
+  headline:
+    metric: excess Sharpe minus the all-year mix's (locked)
+    value: -0.06
+    lo: -0.27
+    hi: 0.16
+  benchmark: SPY, and the all-year mix of the same funds (the weaker alpha counts)
+  verdict: 'Tier C (capped at B: not blind). Criteria 3, 4 and 6 missed (alpha t 1.89 against the mix; deflated Sharpe 0.92;
+    spread t 0.10 to 1.22 on unused data); 1, 8 and 9 not shown. Falsifiers 1 and 3 met: locked, the rule was below its mix
+    and its reverse'
+  failure_class: decay
+  locked_read: yes, once (23 Dec 2026), with the three replication sets; not blind
+  trials: 142
+  reopen_if: 'Only on data no version has read (sector indices of other markets) or through a forward paper test. The
+    pre-registration names lists chosen from past data, XLK in the winter list and a 1.3 times winter leg; none repairs
+    the missing effect since 2006. These periods are read: every version is capped at Tier B.'
+  notes: 'The rule beat the mix and SPY up to 2018, partly inside the paper''s own sample. After 2006 the sign stays positive
+    on all three replication sets and is beyond chance on none. Confirmatory p 0.030. 27 own trials; the count here is
+    register rows (8 development, 46 comparison, 27 locked, 61 replication). The reader rebuilt the four development cells
+    from the pre-registration text (correlation 1.00); no blind re-implementation. US sector funds cannot be bought by EU
+    retail clients; UCITS sector funds are the untested live route.'
+  config: config/research/season_sectors.yaml
+  links:
+    prereg: docs/research/next-level/prereg/season_sectors.md
+    result: docs/research/next-level/results/season_sectors/RESULT.md
+    record: history/snapshots/local-2026-12-23/season_sectors
+    doc: docs/research/lines/high_return/notes/hunt_seasonality.md
+    code: scripts/nl/tests_season_sectors
+  sources:
+  - docs/research/next-level/results/season_sectors/RESULT.md
+  - docs/research/next-level/results/season_sectors/result_locked.json
+  - docs/research/next-level/results/season_sectors/result_replication.json
+  - docs/research/next-level/results/season_sectors/result_tier.json
+  - docs/research/next-level/prereg/season_sectors.md
+  - docs/research/next-level/locked_reads.csv
+  - docs/research/next-level/registry.csv
+
+- id: turning_point_lev
+  title: Turning-point leverage on the index (more after calm rising months, less after falling ones)
+  group: followups
+  status: preregistered
+  tested_on: 2026-12-23
+  family: risk_management
+  asset_class: US index ETFs (SPY headline, QQQ beside it); US market, Nasdaq and seven foreign indices as replication
+  horizon: months
+  idea: At each month end hold 2 times the index when its 12-month and 1-month excess returns are both at least 0, 1 time
+    when one is, 0 or 1 time when neither is, at full and half scale; average of the four cells, filled the next session.
+  reason: Months after two nonnegative signals were the calmest with no lower return (Goulding, Harvey, Mazzoleni 2023), so
+    leverage placed there costs less variance drag than the same average leverage held always. Earning more would be a
+    timing claim.
+  idea_source: 'Owner''s request of 23 Dec 2026 (high-beta proposal P1). Goulding, Harvey, Mazzoleni 2023, Journal of
+    Financial Economics 149(3), 378-406 (definitions read in the 2020 working paper); Gayed, Bilello 2016.'
+  data: ext/etf_daily SPY and QQQ total return; ext/french daily market; ext/index_daily ^IXIC, ^NDX, ^N225, ^GSPTSE, ^FTSE,
+    ^AORD, ^HSI, ^GDAXI, ^STI (price indices except ^GDAXI); FRED DTB3
+  period: development 1994-02 to 2018-12; locked 2019-01-02 to 2026-12-18; replication 1927 to 1999 and before 1995
+  data_read:
+  - ext/etf_daily SPY and QQQ, daily | 1993-01-29 to 2018-12-31 | development
+  - ext/etf_daily SPY and QQQ, daily | 2019-01-02 to 2026-12-18 | locked, read once
+  - ext/french daily market | 1926-07-01 to 1968-12-31 | replication, read once
+  - ext/index_daily ^IXIC and ^NDX | 1971-02 to 1999-03-09 | replication, read once
+  - ext/index_daily, seven foreign indices | 1965-01-05 to 1994-12-30 | replication, read once
+  - ext/french daily market | 1969-01-02 to 1992-12-31 | side read, not judged
+  result: 'Excess Sharpe of the four-cell average, net: SPY 0.48 development (0.13 to 0.83) against 0.42 index and 0.39
+    constant leverage at the same average exposure; 0.68 locked against 0.72 and 0.68; US 1927-1968 0.55 against 0.47 and
+    0.43; Nasdaq Composite 1972-1999 0.49 against 0.35 and 0.29; Nasdaq-100 1986-1999 0.71 against 0.82 and 0.78; behind
+    constant leverage on FTSE, All Ords, Hang Seng, DAX and Straits. Largest loss on SPY -50% against -68% (development),
+    -36% against -45% (locked). Compound growth minus constant leverage +1.6 points a year (-1.4 to 5.0) development, -1.3
+    (-5.9 to 3.2) locked, +1.9 (-1.1 to 5.2) US 1927-1968. Both loss readings on 5 of 10 series (6 needed); sign test 12 of
+    18 drawdown clusters, one-sided p 0.12.'
+  headline:
+    metric: compound growth minus constant leverage at equal exposure, SPY development, points a year
+    value: 1.6
+    lo: -1.4
+    hi: 5.0
+  benchmark: SPY (criterion 3); constant leverage at the same average exposure and at the same beta, the 200-day rule
+  verdict: 'Pre-registered loss claim falsified (5 of 10 series, 6 needed; sign test p 0.12, 0.05 needed). Growth
+    undecided. Tier B (the cap) by the mechanics, unproven: criteria 3 (alpha t 1.40) and 4 (deflated Sharpe 0.84)
+    missed, 9 not shown; B rests on the reader''s judgement of criterion 1 and the easy form of 6, read strictly it is C.'
+  failure_class: low_power
+  locked_read: yes, once (23 Dec 2026), with the four replication sets and the side read; not blind (published sample, US
+    funds read by earlier work)
+  trials: 198
+  reopen_if: 'A second version (protocol A13, own pre-registration with this one as parent, one change) could decide weekly,
+    the one listed change that addresses the visible cause (2 times held into a sudden fall after a calm rise, October
+    1987). Every period read here is then seen data, so it needs unread markets or the forward paper test.'
+  notes: 'Loss reduction against constant leverage of equal size is clear in the long US and Nasdaq series, not abroad (all
+    five failing series start 1984 or later). At the same beta instead of the same exposure the worst 5% of months is not
+    smaller on SPY. Full-scale cells exceed the 1.5-times account limit. 50 own trials; 198 register rows. Confirmatory p
+    0.081. Nikkei source data repeats one close 31 March to 28 April 1972.'
+  config: config/research/turning_point_lev.yaml
+  links:
+    prereg: docs/research/next-level/prereg/turning_point_lev.md
+    result: docs/research/next-level/results/turning_point_lev/RESULT.md
+    record: history/snapshots/local-2026-12-23/turning_point_lev
+    code: scripts/nl/tests_turning_point_lev
+  sources:
+  - docs/research/next-level/results/turning_point_lev/RESULT.md
+  - docs/research/next-level/results/turning_point_lev/result_locked.json
+  - docs/research/next-level/results/turning_point_lev/result_replication.json
+  - docs/research/next-level/results/turning_point_lev/result_tier.json
+  - docs/research/next-level/prereg/turning_point_lev.md
+  - docs/research/next-level/locked_reads.csv
+  - docs/research/next-level/registry.csv
+
+- id: dip_overlay
+  title: Nasdaq-100 held always, extra exposure on the days the 15:40 reversal signal is on
+  group: followups
+  status: preregistered
+  tested_on: 2026-12-23
+  family: index_reversal
+  asset_class: US index ETFs (QQQ, SPY); index bars as replication
+  horizon: days
+  idea: Hold QQQ at 100% always and add 25% or 50% in SPY and QQQ (at most 50%) while the 15:40 reversal signal (IBS below
+    0.15, off above 0.5) is on; a second version of meanrev_etf_opt_1540 under amendment A13.
+  reason: Closing pressure from hedgers, leveraged funds and index products reverts; the parent held T-bills four days in
+    five, so its positions are laid over an index holding instead.
+  idea_source: 'Owner''s request of 23 Dec 2026; parent record. Baltussen, van Bekkum, Da 2019; Baltussen, Da, Lammers,
+    Martens 2021; Nagel 2012; Pagonidis 2014.'
+  data: 1-minute bars of SPY and QQQ (signal) and their daily adjusted closes; ext/etf_daily and ext/index_daily (^GSPC,
+    ^NDX) daily bars for the next-day form; FRED DTB3
+  period: development 2016-01-04 to 2021-12-31; locked 2022-01-03 to 2026-12-11; replication 1999-03-10 to 2015-12-31 and
+    1972-01-03 to 1999-03-09
+  data_read:
+  - data/store, SPY and QQQ, 1-minute and daily | 2016-01-04 to 2021-12-31 | development
+  - data/store, the same | 2022-01-03 to 2026-12-11 | locked, read once here (the parent had read these years before)
+  - ext/etf_daily, SPY and QQQ daily bars | 1999-03-10 to 2015-12-31 | replication, read once (not unused)
+  - ext/index_daily, ^GSPC and ^NDX daily bars | 1972-01-03 to 1999-03-09 | replication, read once
+  result: 'Overlay minus constant leverage on QQQ of the same average exposure, net, points a year: +2.0 (-1.1 to 5.1) in
+    development, +3.2 (-0.5 to 6.9) locked, +0.9 (-1.1 to 3.0) without 2020 and 2022. Return a year 29.0% against 26.7%
+    and 13.9% against 10.9%; largest loss -29% against -31%, -36% against -38%. Next-day form against its constant: -0.0
+    in development, +2.7 locked, +2.1 (t 1.6) funds 1999 to 2015, +1.0 (t 1.7) index bars 1972 to 1999. Above 99% and
+    92% of random placements in development.'
+  headline:
+    metric: overlay minus constant leverage, return a year in points (locked)
+    value: 3.23
+    lo: -0.46
+    hi: 6.91
+  benchmark: QQQ; constant leverage on QQQ at the same average exposure (decisive); the parent beside T-bills
+  verdict: 'Tier C: every sign positive and no falsifier met, but criteria 2, 3 and 7 missed; 2020 supplies 77% of the
+    development difference and without its ten best days it is negative.'
+  failure_class: low_power
+  locked_read: yes, once (23 Dec 2026), with both replication sets; not blind (the parent's holdout had been read)
+  trials: 44
+  reopen_if: 'Forward (paper) results that add unread days. A second version (protocol A13, own pre-registration with this
+    one as parent, one change at a time) could use more instruments for more signal days, the next-open entry, a larger
+    overlay under another cap or a different core; none adds unread years for these funds.'
+  notes: 'The 15:40 form exists only from 2016. The long history tests the next-day form, which earned nothing over its
+    constant in 2016 to 2021. Deflated Sharpe 0.98 on the line''s 88 trials is on the book''s own return, mostly QQQ''s
+    premium. No whole-share run, no blind re-implementation. US funds cannot be bought by EU retail clients.'
+  config: config/research/dip_overlay.yaml
+  links:
+    prereg: docs/research/next-level/prereg/dip_overlay.md
+    result: docs/research/next-level/results/dip_overlay/RESULT.md
+    record: history/snapshots/local-2026-12-23/dip_overlay
+    code: scripts/nl/tests_dip_overlay
+  sources:
+  - docs/research/next-level/results/dip_overlay/RESULT.md
+  - docs/research/next-level/results/dip_overlay/result_locked.json
+  - docs/research/next-level/results/dip_overlay/result_replication.json
+  - docs/research/next-level/results/dip_overlay/result_tier.json
+  - docs/research/next-level/prereg/dip_overlay.md
+  - docs/research/next-level/locked_reads.csv
+  - docs/research/next-level/registry.csv
+
+- id: learned_weights
+  title: Learned weights on five of the dashboard's price metrics, against their equal-weight mix
+  group: followups
+  status: preregistered
+  tested_on: 2026-12-23
+  family: machine_learning
+  asset_class: US stocks (S&P 500 members)
+  horizon: months
+  idea: Rank S&P 500 members each month on five dashboard metrics with fixed published signs (12-1 return, nearness
+    to the 52-week high, distance to the 200-day average, 126-session own move against SPY, low volatility) and learn
+    their weights by a ridge regression shrunk towards equal weights, refitted each year; test whether the learned
+    forecast ranks stocks better than the equal-weight mix of the same five.
+  reason: Slow reaction to news, anchoring on a past high or average and overpaying for volatile stocks are the
+    published reasons for the five signs. Learning can add only if the five carry different information in stable
+    proportions; the published gain of learning over a simple linear model on the long side is about zero (Gu, Kelly,
+    Xiu 2020).
+  idea_source: 'High-return line, candidate A2 (panel of 23 Dec 2026; the owner''s preferred direction). Jegadeesh,
+    Titman 1993; George, Hwang 2004; Avramov, Kaplanski, Subrahmanyam 2021; Blitz, Huij, Martens 2011; Ang, Hodrick,
+    Xing, Zhang 2006 (each read for sign and definition before the freeze).'
+  data: data/store daily stocks with meta/sp500_membership.csv; ext/us_stocks_delisted for member intervals without a
+    store file (from 2011); SPY from ext/etf_daily
+  period: fits on month ends from 2001-07-31; development forecasts 2006-01-03 to 2018-12-31; locked 2019-01-02 to
+    2026-12-11 (unread)
+  data_read:
+  - data/store daily stocks, S&P 500 members, and ext/us_stocks_delisted | 2000-01-03 to 2018-12-31 | development,
+    features, forward 63-session returns as fit targets, forecasts; no return of a forecast or book
+  - the same, locked period | 2019-01-02 to 2026-12-11 | not read (stopped)
+  - ext/intl_stocks, five foreign indices | 2009-01-05 to 2026-12-18 | not read (stopped)
+  - ext/osap value-weighted deciles of Mom12m, High52, ResidualMomentum, RealizedVol | 1930-06 to 2025-12 | not read
+    (stopped)
+  result: 'Stopped at the first falsifier before any return of a forecast or book was read. Mean rank correlation
+    between the learned forecast and the equal-weight composite over 155 development months: 0.985 for the least-shrunk
+    cell (limit 0.9), 0.994 and 0.999 for the other two. In 13 of 14 yearly fits the equal-weight sum of the five
+    signed ranks had no positive relation to the 63-session forward return in the training months, so the registered
+    clause set the weights to equal and the forecast was the composite itself. Only the fit of 31 Dec 2008 learned
+    weights (12-1 return 0.61, low volatility 0.37, own move 0.02, the other two 0); in its twelve months the
+    correlation is 0.82.'
+  headline:
+    metric: mean rank correlation of the least-shrunk learned forecast with the equal-weight composite (stop above 0.9)
+    value: 0.985
+  benchmark: the equal-weight composite of the same five ranks (nested baseline); 12-1 momentum alone, the equal weight
+    of all eligible members and SPY were registered and not run
+  verdict: 'Stopped at the first falsifier: registered outcome "learning changes nothing". No tier (no return path).
+    The stop came from the fallback clause of the estimator, not from learned weights that matched equal weights, so
+    the question whether learning helps is still open.'
+  failure_class: none
+  locked_read: no. Stopped in development; the locked period and both replication sets are unread by this test. Not
+    blind (the US stock years were read by earlier tests)
+  trials: 3
+  reopen_if: 'A second version is specified (protocol A13, own pre-registration learned_weights_v2 with this test as
+    parent, one change): signs learned from the data (ridge shrunk towards zero, no sign constraint, no fallback), with
+    the fixed-sign composite and 12-1 momentum as baselines, and a stop rule that no clause can trigger. More features
+    (5- and 21-session own moves, relative volume, volatility ratio) only in a later version. The fit inputs of the
+    development years were looked at, so the judge is the locked period.'
+  notes: 'The fit inputs in result.json (each signed metric''s mean rank correlation with the forward return over the
+    training months) were looked at: distance to the 200-day average pointed the wrong way in all 14 fits, the 52-week
+    high and low volatility in 13, the own move in 11, the 12-1 return in 10. Not a tested result: overlapping windows
+    and a panel of survivors before 2011. Data findings: delisted-set names are eligible in only 43 of 210 months
+    (nulled closes on 11 dates against the full-window rule); false moves of about -50% remain in CERN, COG, DISCA and
+    DISCK; the foreign set was coded with one common fill day for the five countries. Confirmatory p-value 1 (stopped
+    early). Leaders board: stays at equal weights.'
+  config: config/research/learned_weights.yaml
+  links:
+    prereg: docs/research/next-level/prereg/learned_weights.md
+    result: docs/research/next-level/results/learned_weights/RESULT.md
+    doc: docs/research/lines/high_return/PROPOSAL.md
+    code: scripts/nl/tests_learned_weights
+  sources:
+  - docs/research/next-level/results/learned_weights/RESULT.md
+  - docs/research/next-level/results/learned_weights/result.json
+  - docs/research/next-level/results/learned_weights/stop_reading.json
+  - docs/research/next-level/results/learned_weights/DEV_NOTES.md
+  - docs/research/next-level/prereg/learned_weights.md
+  - docs/research/next-level/registry.csv
+
+- id: ndx_leaders
+  title: Nasdaq-100 leaders board, ten names ranked by their own move against the index, with a 10/25 watch-list band
+  group: followups
+  status: preregistered
+  tested_on: 2026-12-23
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: Each month hold ten Nasdaq-100 members with the strongest own move against QQQ (126 and 252 sessions in units of
+    residual volatility), buy from the best 10, sell outside the best 25; a single-date and a four-tranche form.
+  reason: Prices react slowly to company news; removing the index's move and dividing by the stock's noise ranks steady
+    company runs, and the band trades less. Claimed were lower turnover and a truer beta, not more return.
+  idea_source: 'Owner''s idea (leaders board, 23 Dec 2026). Jegadeesh, Titman 1993; Blitz, Huij, Martens 2011; Chaves
+    2016; Novy-Marx, Velikov 2016; Hoffstein, Faber, Braun 2020.'
+  data: Local store daily closes of Nasdaq-100 and S&P 500 members with ext/us_stocks_delisted; QQQ, SPY; ext/intl_stocks;
+    ext/osap residual momentum portfolios
+  period: development 2013-02-01 to 2018-12-31; locked 2019-01-02 to 2026-12-11; replication 1930 to 2026
+  data_read:
+  - data/store members and ext/us_stocks_delisted, Nasdaq-100, daily | 2013-02-01 to 2018-12-31 | development
+  - the same, daily | 2019-01-02 to 2026-12-11 | locked, read once
+  - Nasdaq-100 survivors, daily | 2007-03-01 to 2013-01-31 | replication, read once
+  - S&P 500 members and ext/us_stocks_delisted, daily | 2002-02-01 to 2026-12-11 | replication, read once
+  - ext/intl_stocks, five indices, daily | 2008-02-01 to 2026-12-18 | replication, read once
+  - ext/osap ResidualMomentum and Mom12m top deciles, monthly | 1930-06-30 to 2025-12-31 | replication, read once
+  result: 'Excess Sharpe, net, lag 1, mean of the two forms: 1.06 (0.36 to 1.79) in development, 0.75 (0.17 to 1.38)
+    locked; QQQ 0.98 and 0.77; plain 12-1 with ten names 1.08 and 0.58. Return a year 21.3% and 23.3% (QQQ 16.2% and
+    20.4%), largest loss -27% and -39% (-23% and -35%). Turnover 3.6 and 3.9 a year against 6.8 and 7.3 for plain
+    momentum. Beta forecast 0.98, realised 1.09 and 1.10. Return minus plain momentum, double cost, both periods: -1.0
+    points a year (-6.4 to 4.2). Survivors 2007-2012 0.42 (QQQ 0.41); S&P 500 2002-2026 0.41 (SPY 0.49); five countries
+    0.78 (equal weight 0.64, plain 0.72). Published residual-momentum top decile minus market 2010-2025: -1.4 points a
+    year.'
+  headline:
+    metric: excess Sharpe minus QQQ's (locked)
+    value: -0.02
+    lo: -0.38
+    hi: 0.33
+  benchmark: QQQ (SPY in the S&P set); beside it QQQ at the book's beta, plain 12-1 momentum with ten names, the parent
+    mom_rot_ndx100 and the equal weight
+  verdict: 'Tier C. Criteria missed: 3 (alpha t 1.03 against QQQ, needed 3.0) and 6 (no set that can count passes); 9
+    not shown. No falsifier met: turnover is about half of plain momentum''s and the return difference to it is within
+    chance.'
+  failure_class: low_power
+  locked_read: yes, once (23 Dec 2026), with four replication sets; not blind (momentum on these members read before)
+  trials: 18
+  reopen_if: 'A second version (own pre-registration with this one as parent, one change): more names (15), because the
+    four fill days spread from Sharpe 0.56 to 0.90 since 2019; or a stated beta raised by the measured 0.1. All periods
+    read here are seen data; it needs the forward paper test.'
+  notes: 'The band and the score did what was claimed (less trading, smaller beta error), not more. Cost saved is only
+    0.1 to 0.2 points a year at 5 bp. The parent five-name book earned 15 points a year more since 2019, with a larger
+    loss. Survivors-only before 2013; delisted-stock set of doubtful origin, no delisting returns, a few unrepaired
+    split days not held by the board. Whole-share run on adjusted price levels.'
+  config: config/research/ndx_leaders.yaml
+  links:
+    prereg: docs/research/next-level/prereg/ndx_leaders.md
+    result: docs/research/next-level/results/ndx_leaders/RESULT.md
+    record: history/snapshots/local-2026-12-23/ndx_leaders
+    code: scripts/nl/tests_ndx_leaders
+  sources:
+  - docs/research/next-level/results/ndx_leaders/RESULT.md
+  - docs/research/next-level/results/ndx_leaders/result_locked.json
+  - docs/research/next-level/results/ndx_leaders/result_replication.json
+  - docs/research/next-level/results/ndx_leaders/result_tier.json
+  - docs/research/next-level/prereg/ndx_leaders.md
+  - docs/research/next-level/locked_reads.csv
+  - docs/research/next-level/registry.csv
+
+- id: same_month_stocks
+  title: Stocks that did well in the same calendar month of past years
+  group: followups
+  status: preregistered
+  tested_on: 2026-12-23
+  family: calendar
+  asset_class: US stocks (S&P 500 members); published US portfolios and industries as replication
+  horizon: months
+  idea: Each month hold the stocks with the best returns in that calendar month of past years, alone (50 names, 5 and
+    10 years) and as a filter on momentum (20 of the 40 leaders).
+  reason: Published return seasonality, average returns of a calendar month persist across years.
+  idea_source: Owner's request of 23 Dec 2026. Keloharju, Linnainmaa, Nyberg 2016; Heston, Sadka 2008; Chen, Zimmermann
+    2022.
+  data: data/store daily stocks and S&P 500 membership with ext/us_stocks_delisted; ext/osap seasonality deciles;
+    ext/french 49 and 17 industries
+  period: development 2005-01 to 2018-12; locked 2019-01-02 to 2026-12-11 not read; replication 1931 to 1962; side
+    reads 1963 to 2026
+  data_read:
+  - data/store daily stocks, S&P 500 members, SPY | to 2018-12-31 | development
+  - the same with ext/us_stocks_delisted | 2016-01-29 to 2018-12-31 | development, robustness
+  - ext/osap MomSeasonShort, MomSeason, MomSeason06YrPlus deciles, monthly | 1932-01-31 to 1962-12-31 | replication,
+    read once (file history from 1927 as warm-up)
+  - ext/french 49 industries, monthly | 1931-07-31 to 1962-12-31 | replication, read once
+  - ext/osap, the same three signals | 1963-01-31 to 2025-12-31 | side read
+  - ext/french 49 and 17 industries | 1963-01-31 to 2026-10-31 | side read
+  - data/store daily stocks, S&P 500 members | 2019-01-02 to 2026-12-11 | NOT read
+  result: 'Development 2005-2018, net, lag 1: rule A excess Sharpe 0.40 (-0.02 to 0.93), 7.9% a year; SPY 0.42, equal
+    weight 0.49, off-season book 0.41; rule B 0.21 against plain momentum with 20 names 0.36. Monthly rank correlation
+    of the same-month signal -0.003 (t -0.37). Published seasonality deciles, top minus mean, after 0.10% a month:
+    +0.37% before 1963 (t 3.9), +0.26% 1963-2011 (t 2.6), -0.20% from 2012 (t -1.3). Industries +0.34% (t 3.2), +0.16%
+    (t 1.7), -0.27% (t -1.9).'
+  headline:
+    metric: monthly rank correlation of the same-month signal with the next month's return (development)
+    value: -0.003
+    lo: -0.019
+    hi: 0.013
+  benchmark: SPY and the equal weight of all eligible stocks; off-season book and plain momentum for the falsifiers
+  verdict: Tier C, falsified in development, all three registered falsifiers met. The premium existed on long history
+    and has been absent since 2012.
+  failure_class: decay
+  locked_read: no, not read by the lead's ruling (all falsifiers already met in development, each needed both periods;
+    kept unread so that a later version of this line has an untouched judge)
+  trials: 33
+  reopen_if: New published evidence that the premium has returned after 2012, or a different signal with its own economic
+    reason. No second version is supported by what was read; 2019 on is still unread for this line.
+  notes: 'Survivors only (56% of members priced in 2005, 87% in 2018); turnover about 83% a month. Published portfolios
+    are gross of real costs and include small stocks; equal-weighted deciles show zero before cost from 2012. The
+    paper''s industry sort reproduces (0.71% against 0.70% published, 1963-2011).'
+  config: config/research/same_month_stocks.yaml
+  links:
+    prereg: docs/research/next-level/prereg/same_month_stocks.md
+    result: docs/research/next-level/results/same_month_stocks/RESULT.md
+    record: history/snapshots/local-2026-12-23/same_month_stocks
+    code: scripts/nl/tests_same_month_stocks
+  sources:
+  - docs/research/next-level/results/same_month_stocks/RESULT.md
+  - docs/research/next-level/results/same_month_stocks/result.json
+  - docs/research/next-level/results/same_month_stocks/replication.json
+  - docs/research/next-level/prereg/same_month_stocks.md
+  - docs/research/next-level/prereg/frozen.csv
+  - docs/research/next-level/locked_reads.csv
+  - docs/research/next-level/registry.csv
+
+- id: earn_reaction
+  title: "Earnings-reaction book: the strongest price reactions to earnings on heavy volume"
+  group: followups
+  status: in_progress
+  tested_on: null
+  family: factor_themes
+  asset_class: "US stocks, 5M to 100M USD traded a day"
+  horizon: weeks
+  idea: "Buy, one day later, the strongest price reactions to an earnings release on heavy volume and hold for 5, 20 or 60 sessions, up to 30 positions."
+  reason: "The reaction carries the whole release and holders who act slowly leave a drift; recent evidence says it is gone outside the smallest stocks."
+  idea_source: "Owner's request of 23 Dec 2026. Brandt, Kishore, Santa-Clara, Venkatachalam 2008; Garfinkel, Sokobin 2006; against: Martineau 2022."
+  data: "data/store daily stocks, ext/us_stocks_delisted, ext/sec_fundamentals earnings calendar; ext/osap deciles as replication"
+  period: "development 2012-01-03 to 2018-12-31; locked 2019-01-02 to 2026-12-11; replication 1971-09 to 2025-12"
+  data_read:
+  - "data/store, ext/us_stocks_delisted, ext/sec_fundamentals | to 2018-12-31 | development"
+  result: "Development has run; no result is released here before the reader is done. The locked period is unread."
+  benchmark: "equal weight of the universe at the book's daily exposure, and SPY"
+  verdict: in progress, no result released
+  failure_class: none
+  locked_read: "no (unread when this entry was written)"
+  reopen_if: 'n/a: under way; the reader replaces this entry with the result.'
+  links:
+    prereg: docs/research/next-level/prereg/earn_reaction.md
+    code: scripts/nl/tests_earn_reaction
+  sources:
+  - docs/research/next-level/prereg/earn_reaction.md
+  - docs/research/next-level/prereg/frozen.csv
+
+- id: learned_weights_v2
+  title: "Learned weights on five price metrics, signs learned from the data (second version)"
+  group: followups
+  status: in_progress
+  tested_on: null
+  family: machine_learning
+  asset_class: US stocks (S&P 500 members)
+  horizon: months
+  idea: "The parent test with one change: the ridge weights are shrunk towards zero with no sign constraint, so the signs come from the data and no fallback to equal weights can occur."
+  reason: "The parent stopped because of its fallback clause, so whether learned weights rank stocks better than equal weights was not answered."
+  idea_source: "Owner's ruling of 23 Dec 2026 that an idea is not closed after one run (amendment A13); parent learned_weights."
+  data: "data/store daily stocks, S&P 500 membership, ext/us_stocks_delisted; ext/intl_stocks and ext/osap deciles as replication"
+  period: "development 2006-01-03 to 2018-12-31; locked 2019-01-02 to 2026-12-11"
+  data_read:
+  - "data/store and ext/us_stocks_delisted, S&P 500 members | to 2018-12-31 | development (seen by the parent)"
+  result: "Development is under way; no result is released. The locked period is unread."
+  benchmark: "the fixed-sign equal-weight composite of the same five ranks; SPY beside it"
+  verdict: in progress, no result released
+  failure_class: none
+  locked_read: 'no (development under way)'
+  reopen_if: 'n/a: under way; the reader replaces this entry with the result.'
+  links:
+    prereg: docs/research/next-level/prereg/learned_weights_v2.md
+    code: scripts/nl/tests_learned_weights_v2
+  sources:
+  - docs/research/next-level/prereg/learned_weights_v2.md
+  - docs/research/next-level/prereg/frozen.csv
+
 - id: line_smallcap_quality
   title: 'Research line: small-cap quality, long-only'
   group: lines
@@ -7134,9 +7658,9 @@ entries:
   idea_source: High-return line, candidate A2 (23 Dec 2026); notes/learned_models.md and the panel's academic
   prior: not stated
   result: 'Not tested. Published long-side gain of learning over a simple linear model is about zero (top-decile Sharpe 0.81 against 0.79); without the smallest stocks the learned alpha falls from 0.92% to 0.31% a month; chart-image models work in large stocks only weekly at 640% to 720% turnover a month. Expected 0 to 1.5 points a year over the index at equal beta.'
-  verdict: proposed as a test by all six panel members, waiting for the owner (literature only, never tested by the desk)
+  verdict: tested on 23 Dec 2026 as learned_weights (stopped at the first falsifier, see that entry); this entry keeps the proposal (literature only)
   failure_class: not_tested
-  reopen_if: 'n/a: proposed. A wider version (boosted trees on 1,000 liquid stocks) needs a survivor-free panel.'
+  reopen_if: 'n/a: see learned_weights. A wider version (boosted trees on 1,000 liquid stocks) needs a survivor-free panel.'
   links:
     doc: docs/research/lines/high_return/PROPOSAL.md
   sources:

@@ -70,7 +70,7 @@ _FILLS: dict = {}
 
 def fill_sessions(days: pd.DatetimeIndex, next_session: NextSession) -> tuple:
     """Per row d: (the planned session after d, the number that session has in its month)."""
-    key = (id(next_session), len(days), days[0], days[-1])
+    key = (next_session, len(days), days[0], days[-1])
     if key not in _FILLS:
         following, number = [], np.zeros(len(days), dtype=int)
         month, count = None, 0
