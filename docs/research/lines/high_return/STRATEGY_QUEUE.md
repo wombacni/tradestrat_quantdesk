@@ -69,11 +69,25 @@ started.
 | Path-shape learner on twelve cumulative monthly returns | recent papers | `path_shape`. Tier C, falsified abroad; nothing shown in the US ([result](../../next-level/results/path_shape/RESULT.md)) |
 | Noise-band intraday trend on SPY and QQQ (needs the 1-minute bars) | recent papers | `intraday_band`. Tier C: passed its three falsifiers, lead within chance; advice hold ([result](../../next-level/results/intraday_band/RESULT.md)) |
 
-Day and night momentum is not in the queue: the paper's own figures, now read, show the intraday-signal winners
+Day and night momentum (the intraday-signal form) is not in the queue: the paper's own figures, now read, show the intraday-signal winners
 earning less than plain momentum winners in large stocks (0.26% against 0.50% a month).
+
+## Wave 4: minute bars of Nasdaq-100 stocks (23-24 Dec)
+
+| Id | Rule in one line | Status |
+|---|---|---|
+| `orb_in_play` | Opening-range breakout on the members busiest at the open, gone by the close | Published. Tier C ([result](../../next-level/results/orb_in_play/RESULT.md)) |
+| `band_stocks` | The noise-band intraday rule on each member stock | Published. Tier C, two falsifiers fired ([result](../../next-level/results/band_stocks/RESULT.md)) |
+| `earn_react_intraday` | The earnings reaction book entered inside the reaction day | Stopped before a pre-registration: 11 bought events ([status](../../next-level/results/earn_react_intraday/STATUS.md)) |
+| `mom_fill` | Measurement: when the five-name momentum book is filled | Published. No difference beyond chance ([result](../../next-level/results/mom_fill/RESULT.md)) |
+| `night_day` | Momentum winners held only overnight | Published. Tier C: holding all day is better ([result](../../next-level/results/night_day/RESULT.md)) |
+
+Named second version, **named, not started, owner decides**: `orb_in_play` with resting stop orders and a stated
+slippage on every fill, the stop also checked inside the entry minute.
 
 ## Data added for the long histories
 
 Added on 23 Dec under `data/store/ext/long_history` (sheet: `docs/research/next-level/data/long_history.md`): gold from 1968, long US monthly data from 1871, long German index series, a 10-year Treasury return
 from yields, longer index histories. Out of reach without Bloomberg: prices of delisted US stocks before 2011,
-Nasdaq-100 members before 2007, single-stock intraday bars.
+Nasdaq-100 members before 2007, single-stock intraday bars (on 23 Dec bought from Databento for May 2018 on, Nasdaq-100
+stocks; see wave 4).

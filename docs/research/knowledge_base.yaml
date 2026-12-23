@@ -8714,3 +8714,28 @@ entries:
   - docs/research/next-level/prereg/slope_rank.md
   - docs/research/next-level/locked_reads.csv
   - docs/research/next-level/registry.csv
+
+- id: earn_react_intraday
+  title: Earnings-reaction book entered inside the reaction day, Nasdaq-100 names only (not run)
+  group: ideas
+  status: idea
+  tested_on: 2026-12-23
+  family: factor_themes
+  asset_class: US large-cap stocks
+  horizon: weeks
+  idea: Move the entry of earn_reaction from the next close into the reaction day (opening cross, 10:00 or 15:40),
+    on Nasdaq-100 names, which have minute bars.
+  reason: A drift that starts before the parent's fill would be caught by an earlier entry.
+  idea_source: 'Wave 4, owner''s order of 23 Dec 2026; second version of earn_reaction.'
+  result: 'Stopped before a pre-registration: under the parent''s rule Nasdaq-100 members had 13 qualifying and 11
+    bought events since May 2018, against 300 asked for; they almost never pass the parent''s cap of 100M USD traded a
+    day. No minute data and no return was read.'
+  verdict: too few events (not tested)
+  failure_class: low_power
+  reopen_if: 'Minute bars for the event windows the parent bought (about 1.50 USD of Databento credit, owner''s yes
+    needed). Dropping the volume cap instead is a second change beside the entry time and still gives only about 309 events.'
+  links:
+    result: docs/research/next-level/results/earn_react_intraday/STATUS.md
+    code: scripts/nl/tests_earn_reaction
+  sources:
+  - docs/research/next-level/results/earn_react_intraday/STATUS.md
