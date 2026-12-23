@@ -130,13 +130,13 @@ def run_books(panel, m: rule.Market, crosses: list, *, pre_costs: dict, cash: st
                                             {"book": kind, "grid": GRID})))
     for label, delisting in BESIDE.items():
         for kind in ("book", "low"):
-            done(f"{kind}_{label}", grid_of(kind, delisting, f"R_{label}", "robustness",
+            done(f"{kind}_{label}", grid_of(kind, delisting, f"R_{label}", other_purpose,
                                             f"{kind}_{label}"))
     return out
 
 
 def whole_shares(panel, m: rule.Market, crosses: list, books: dict, *, pre_costs: dict,
-                 cash: str, team: str) -> dict:
+                 cash: str, team: str, purpose: str) -> dict:
     """The two cells of the rule in whole shares from 100,000 USD."""
     held = set()
     for cut in CUTS:
@@ -150,7 +150,7 @@ def whole_shares(panel, m: rule.Market, crosses: list, books: dict, *, pre_costs
     dividends, splits = derive_actions(adjusted, traded)
     out = {}
     for cut in CUTS:
-        info = _info(panel, team, "C8_whole_shares", "robustness",
+        info = _info(panel, team, "C8_whole_shares", purpose,
                      {"turnover_cut": cut, "capital": 100000})
         got = shares.run_shares(
             traded, rule.weights_of(m, crosses, "book", cut)[names], engine.Costs(**pre_costs),
@@ -380,7 +380,8 @@ def run_period(panel, pre, *, team: str, purpose: str, other_purpose: str, on_re
     out = statistics(books, m, crosses, panel, pre=pre)
     if whole:
         attempt(out, "whole_shares", partial(whole_shares, panel, m, crosses, books,
-                                             pre_costs=pre.costs, cash=pre.cash, team=team))
+                                             pre_costs=pre.costs, cash=pre.cash, team=team,
+                                             purpose=other_purpose))
     return out, m, crosses
 
 
