@@ -27,3 +27,18 @@ Pre-registration frozen (hash cb4df6582762, commit aa0c92e). Rulings of the lead
   developer's side and handed back to the lead.** Open for the lead: commit `scripts/nl/tests_earn_reaction/`,
   `config/research/earn_reaction.yaml`, this folder and `registry.csv`; then a reader runs `run_locked.py` and
   `run_replication.py` (commands in `DEV_NOTES.md`). The locked and replication data have not been read.
+
+## Reader (reader-earn-reaction)
+
+- Review before the read: timing, signal windows, slots, costs, baseline, delisting checked (own constructed
+  end-to-end case passes); 22 tests pass; per-event 60-session mean recomputed outside the engine: +0.876%
+  (t 2.70), equal. Found: the continuation rule looks only at tickers that appear in the calendar, not at every
+  security-master ticker (15 development stops affected). It changes NO development number (universe path
+  identical, no qualifying event touched); a wider search would bridge reverse splits at raw closes (+2,500%),
+  so the frozen code is left as it is and the point is reported. Next: full-ticker probe, then
+  `run_locked.py --reader reader-earn-reaction --hash $H --check`.
+- Full-ticker probe (all 4,125 columns, 6 cuts, 5 signal forms): passed; both --check runs passed. Starting the locked read (log: /private/tmp/claude-501/s/458681496549/scratchpad/er/locked.log). If locked_reads.csv shows an earn_reaction read: do not read again.
+- 23 Dec: **locked and replication read once** (`locked.json`, `replication.json`; do NOT read again). Tier C.
+  `result_*.json`, `RESULT.md`, `SITE_ENTRIES.md` written; record in `history/snapshots/local-2026-12-23/earn_reaction/`
+  (statistics only). Reader is done. Next, for the lead: paste the three blocks of `SITE_ENTRIES.md`, rerun
+  `finish_reader.py --record`, commit (incl. `locked_reads.csv`, `registry.csv`, `finish_reader.py`).

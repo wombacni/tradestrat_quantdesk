@@ -1,0 +1,267 @@
+{
+ "id": "learned_weights_v2",
+ "parent": "learned_weights",
+ "stage": "replication osap_single_features_long_side",
+ "reader": "reader-learned-v2",
+ "prereg_sha256": "61a1a3c05bd32115e4c41ce2a33506b69b9daca57638b76155f3c5671c0c0427",
+ "code": {
+  "commit": "a7a34bc544ab3b01aa634f08b905cb2e48036afa",
+  "uncommitted": []
+ },
+ "period": [
+  "1930-06-30",
+  "2025-12-31"
+ ],
+ "months": 1141,
+ "signals": {
+  "Mom12m": {
+   "whole": {
+    "mean": 0.005363,
+    "t": 3.845764,
+    "p": 0.000127,
+    "lags": 6,
+    "n": 1141,
+    "lo": 0.002829,
+    "hi": 0.007862,
+    "block": 28.914073,
+    "spread_monthly": 0.043839,
+    "share_of_draws_not_above_zero": 0.0
+   },
+   "sharpe": 0.423815,
+   "paper_sample_ends": 1989,
+   "after_the_sample": {
+    "mean": 0.005321,
+    "t": 2.102938,
+    "p": 0.03605,
+    "lags": 5,
+    "n": 432,
+    "lo": 0.001506,
+    "hi": 0.009353,
+    "block": 21.889998,
+    "spread_monthly": 0.049062,
+    "share_of_draws_not_above_zero": 0.0035
+   },
+   "2006_to_2018": {
+    "mean": 0.00135,
+    "t": 0.401356,
+    "p": 0.688711,
+    "lags": 4,
+    "n": 156,
+    "lo": -0.0053,
+    "hi": 0.007521,
+    "block": 2.384325,
+    "spread_monthly": 0.040607,
+    "share_of_draws_not_above_zero": 0.339
+   },
+   "2019_to_2025": {
+    "mean": 0.006316,
+    "t": 1.235326,
+    "p": 0.220195,
+    "lags": 3,
+    "n": 84,
+    "lo": -0.003208,
+    "hi": 0.016404,
+    "block": 1.180042,
+    "spread_monthly": 0.048112,
+    "share_of_draws_not_above_zero": 0.108
+   }
+  },
+  "High52": {
+   "whole": {
+    "mean": 0.001017,
+    "t": 0.975363,
+    "p": 0.329587,
+    "lags": 6,
+    "n": 1141,
+    "lo": -0.001339,
+    "hi": 0.002931,
+    "block": 5.874355,
+    "spread_monthly": 0.03796,
+    "share_of_draws_not_above_zero": 0.1845
+   },
+   "sharpe": 0.092788,
+   "paper_sample_ends": 2001,
+   "after_the_sample": {
+    "mean": -0.000473,
+    "t": -0.261507,
+    "p": 0.793889,
+    "lags": 5,
+    "n": 288,
+    "lo": -0.004011,
+    "hi": 0.00286,
+    "block": 3.12294,
+    "spread_monthly": 0.032864,
+    "share_of_draws_not_above_zero": 0.6065
+   },
+   "2006_to_2018": {
+    "mean": -0.002499,
+    "t": -0.964959,
+    "p": 0.336068,
+    "lags": 4,
+    "n": 156,
+    "lo": -0.007889,
+    "hi": 0.00228,
+    "block": 2.805803,
+    "spread_monthly": 0.031502,
+    "share_of_draws_not_above_zero": 0.831
+   },
+   "2019_to_2025": {
+    "mean": 1e-05,
+    "t": 0.002812,
+    "p": 0.997763,
+    "lags": 3,
+    "n": 84,
+    "lo": -0.006985,
+    "hi": 0.007165,
+    "block": 2.160359,
+    "spread_monthly": 0.036523,
+    "share_of_draws_not_above_zero": 0.497
+   }
+  },
+  "ResidualMomentum": {
+   "whole": {
+    "mean": 0.00294,
+    "t": 4.815929,
+    "p": 2e-06,
+    "lags": 6,
+    "n": 1141,
+    "lo": 0.001782,
+    "hi": 0.004217,
+    "block": 12.323175,
+    "spread_monthly": 0.022077,
+    "share_of_draws_not_above_zero": 0.0
+   },
+   "sharpe": 0.461367,
+   "paper_sample_ends": 2009,
+   "after_the_sample": {
+    "mean": 0.000828,
+    "t": 0.656844,
+    "p": 0.512072,
+    "lags": 4,
+    "n": 192,
+    "lo": -0.001376,
+    "hi": 0.003183,
+    "block": 10.016226,
+    "spread_monthly": 0.019777,
+    "share_of_draws_not_above_zero": 0.231
+   },
+   "2006_to_2018": {
+    "mean": 0.000311,
+    "t": 0.224053,
+    "p": 0.823011,
+    "lags": 4,
+    "n": 156,
+    "lo": -0.001955,
+    "hi": 0.00293,
+    "block": 9.150744,
+    "spread_monthly": 0.020324,
+    "share_of_draws_not_above_zero": 0.431
+   },
+   "2019_to_2025": {
+    "mean": 0.002476,
+    "t": 1.003601,
+    "p": 0.318488,
+    "lags": 3,
+    "n": 84,
+    "lo": -0.00285,
+    "hi": 0.008102,
+    "block": 1.05285,
+    "spread_monthly": 0.025095,
+    "share_of_draws_not_above_zero": 0.173
+   }
+  },
+  "RealizedVol": {
+   "whole": {
+    "mean": -0.008426,
+    "t": -4.560753,
+    "p": 6e-06,
+    "lags": 6,
+    "n": 1141,
+    "lo": -0.012355,
+    "hi": -0.004751,
+    "block": 36.955089,
+    "spread_monthly": 0.059688,
+    "share_of_draws_not_above_zero": 1.0
+   },
+   "sharpe": -0.489004,
+   "paper_sample_ends": 2000,
+   "after_the_sample": {
+    "mean": -0.005827,
+    "t": -1.415901,
+    "p": 0.157845,
+    "lags": 5,
+    "n": 300,
+    "lo": -0.012815,
+    "hi": 0.001234,
+    "block": 13.193777,
+    "spread_monthly": 0.066041,
+    "share_of_draws_not_above_zero": 0.9405
+   },
+   "2006_to_2018": {
+    "mean": -0.005953,
+    "t": -1.353708,
+    "p": 0.1778,
+    "lags": 4,
+    "n": 156,
+    "lo": -0.012794,
+    "hi": 0.000841,
+    "block": 11.827004,
+    "spread_monthly": 0.050849,
+    "share_of_draws_not_above_zero": 0.9545
+   },
+   "2019_to_2025": {
+    "mean": -0.005565,
+    "t": -0.660273,
+    "p": 0.510907,
+    "lags": 3,
+    "n": 84,
+    "lo": -0.021759,
+    "hi": 0.011061,
+    "block": 1.0,
+    "spread_monthly": 0.077872,
+    "share_of_draws_not_above_zero": 0.7465
+   }
+  },
+  "mean_of_the_four": {
+   "whole": {
+    "mean": 0.000224,
+    "t": 0.27665,
+    "p": 0.782099,
+    "lags": 6,
+    "n": 1141,
+    "lo": -0.001276,
+    "hi": 0.001603,
+    "block": 28.108632,
+    "spread_monthly": 0.026471,
+    "share_of_draws_not_above_zero": 0.3685
+   },
+   "sharpe": 0.029275,
+   "2006_to_2018": {
+    "mean": -0.001698,
+    "t": -1.167049,
+    "p": 0.244983,
+    "lags": 4,
+    "n": 156,
+    "lo": -0.00463,
+    "hi": 0.000803,
+    "block": 6.857301,
+    "spread_monthly": 0.019517,
+    "share_of_draws_not_above_zero": 0.9035
+   },
+   "2019_to_2025": {
+    "mean": 0.000809,
+    "t": 0.266567,
+    "p": 0.790464,
+    "lags": 3,
+    "n": 84,
+    "lo": -0.00493,
+    "hi": 0.007125,
+    "block": 1.0,
+    "spread_monthly": 0.02895,
+    "share_of_draws_not_above_zero": 0.4015
+   }
+  }
+ },
+ "errors": {},
+ "note": "positive = the published sign holds on the long side. A sign that holds here in 2006 to 2018 while the member panel reverses it points to the missing companies or to large stocks; this set cannot tell these apart. No portfolio exists for MA200; OSAP's volatility uses one month of daily data; the set reaches no criterion"
+}

@@ -110,6 +110,31 @@ export const NOTES = {
     why: "Published work found that a stock's good calendar months tend to repeat (Heston and Sadka 2008; Keloharju, Linnainmaa and Nyberg 2016).",
     risks: "Falsified: no signal from 2005 to 2018. Most of the book is traded every month. The years from 2019 were not looked at. The published effect has not been there since 2012.",
   },
+  earn_reaction: {
+    summary: "Mid-sized US stocks bought a day after an unusually strong price reaction to their earnings release on heavy volume, to see whether the move goes on.",
+    steps: [
+      "The reaction day's move, after the market's share is taken out, is measured against the stock's own noise; it must be in the top tenth of the past year's releases, on above-median volume.",
+      "Bought at the close of the following day, held for a fixed 5, 20 or 60 sessions; 30 slots, no stop, no leverage. The headline is the mean of the three holding periods.",
+      "15 bp a side, also at double cost. Compared with the equal weight of the same stocks at the same exposure, SPY and IWM.",
+      "Development on 2012 to 2018, then the years from 2019 with the rule frozen; published announcement-return portfolios from 1971 beside it.",
+      "Full result: docs/research/next-level/results/earn_reaction/RESULT.md.",
+    ],
+    why: "Holders who react slowly to news could leave a drift (Brandt and others 2008; Garfinkel and Sokobin 2006). Martineau 2022 finds it gone outside the smallest stocks.",
+    risks: "No drift found in the later years and the book lagged simply holding the stocks. Early years hold surviving companies only; the delisted-stock data are of doubtful origin; daily prices only.",
+  },
+  learned_weights_v2: {
+    summary: "S&P 500 members ranked by a model that learns each year how much each of five price measures should count, and in which direction.",
+    steps: [
+      "Five measures at each month end: 12-month return without the last month, distance below the 52-week high, distance to the 200-day average, six-month move not explained by the index, and volatility.",
+      "Each year a ridge regression on all earlier months learns the weight and sign of each; no sign is fixed in advance.",
+      "The best 30 by forecast are held at equal weight; a name is sold when it drops out of the best 90.",
+      "Decided on the month-end close, filled at the next close; 5 bp a side.",
+      "Compared with the fixed-sign equal-weight mix of the same measures, plain momentum, the equal weight of all members and SPY; the US weights are also applied to five foreign indices.",
+      "Full result: docs/research/next-level/results/learned_weights_v2/RESULT.md.",
+    ],
+    why: "The five measures have published reasons to predict returns; a learner could weigh them better than equal weights if those relations were stable.",
+    risks: "The model learns mostly from years in which failed companies are missing, which teaches it to buy stocks that have fallen. The book is volatile, has had deep falls, and no edge over the simple mix is shown.",
+  },
   meanrev_etf_book: {
     summary: "Buys 20 equity ETFs after a weak close (internal bar strength below 0.2) and sells a day later unless the signal fires again, sizing each to equal risk.",
     steps: [

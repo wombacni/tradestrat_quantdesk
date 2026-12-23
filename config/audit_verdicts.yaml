@@ -50,6 +50,8 @@ strategies:
   dip_overlay: {verdict: hold, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, ahead of constant leverage in every sample but within chance and much of it from 2020, so wait for unread days rather than tune on read ones."}
   ndx_leaders: {verdict: hold, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, it halves plain momentum's trading and states its beta better, but shows no edge over the Nasdaq-100 per unit of risk since 2019."}
   same_month_stocks: {verdict: retire, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, the signal showed nothing among S&P 500 members from 2005 to 2018 and the published premium has been absent since 2012, so there is nothing to build on."}
+  earn_reaction: {verdict: retire, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, no drift after strong earnings reactions since 2019, and the book earned less than the equal weight of the same stocks."}
+  learned_weights_v2: {verdict: retire, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: with free signs the model bought fallen, volatile stocks and ranked them no better than the plain equal-weight mix in the locked years, and worse than it abroad."}
 
 # all 18 VIX overlay tests (ids "<strategy>__ov_o1..o3")
 overlays: {verdict: retire, reason: "Overlays on existing strategies lowered the result in 16 of 18 cases since 2022."}
