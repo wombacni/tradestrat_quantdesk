@@ -2,6 +2,7 @@
 import { initInfo } from "./util.js";
 import { initShell } from "./shell.js";
 import { startRouter } from "./router.js";
+import { initSwipe } from "./swipe.js";
 import { initDesk } from "./desk.js";
 import { initHours } from "./hours.js";
 import { initMarketView } from "./market-view.js";
@@ -26,6 +27,7 @@ import { initBook } from "./book-view.js";
 
 initInfo();
 initShell();
+initSwipe();
 initDesk();
 initMarketsBoard();
 // before the market view, which takes every other #/markets/<x>
