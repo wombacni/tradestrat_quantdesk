@@ -1,0 +1,231 @@
+{
+ "inputs": {
+  "candidate": "path_shape",
+  "role": "alpha",
+  "has_published_evidence": true,
+  "needs_factors": false,
+  "n_cells": 3,
+  "prior_confirmed": false,
+  "lag": 1,
+  "execution": null,
+  "intraday_probe": null,
+  "sharpe": 0.37817,
+  "sharpe_lo": -0.364571,
+  "sharpe_hi": 1.21867,
+  "sharpe_2x": 0.352824,
+  "alpha_t_benchmark": 0.106798,
+  "alpha_t_factors": -1.017848,
+  "mix_gain": null,
+  "mix_gain_lo": null,
+  "mix_gain_hi": null,
+  "mix_base": null,
+  "alpha_t_needed": null,
+  "dsr": 0.633221,
+  "n_trials": 8,
+  "dsr_programme": 0.012639,
+  "n_trials_programme": 3798,
+  "pbo": null,
+  "pbo_gate": false,
+  "locked_sharpe": 0.493227,
+  "locked_reads": 1,
+  "replications": [
+   {
+    "name": "five_foreign_indices_us_weights",
+    "sharpe": 0.571552,
+    "t": 1.916491,
+    "counts": false
+   },
+   {
+    "name": "french_49_industries_first_weights",
+    "sharpe": null,
+    "t": null,
+    "counts": false
+   }
+  ],
+  "plateau_share": 1.0,
+  "total_excess": 0.19011,
+  "year_share": 1.111547,
+  "total_without_best": -0.096732,
+  "best_dropped": "10 days",
+  "unit": "year",
+  "tradable_declared": true,
+  "whole_share_sharpe": null,
+  "reimpl_correlation": null,
+  "reimpl_sharpe_gap": null,
+  "max_tier": "B",
+  "conditions": []
+ },
+ "check": {
+  "candidate": "path_shape",
+  "tier": "C",
+  "tier_with_pbo_gate": "C",
+  "criteria": {
+   "1": {
+    "name": "economic reason and prior evidence",
+    "passed": false,
+    "numbers": {
+     "prior_confirmed": false,
+     "has_published_evidence": true
+    },
+    "threshold": "economic reason and evidence older than the test, or an equal prior",
+    "sentence": "Failed: published evidence listed, judgement: False."
+   },
+   "2": {
+    "name": "net Sharpe interval above zero",
+    "passed": false,
+    "numbers": {
+     "sharpe": 0.37817,
+     "lo": -0.364571,
+     "hi": 1.21867,
+     "sharpe_double_cost": 0.352824,
+     "lag": 1,
+     "execution": null,
+     "intraday_probe": null
+    },
+    "threshold": "lag 1 (or a probed price from before 15:40), 95% interval above 0 and Sharpe at double cost above 0",
+    "sentence": "Failed: Sharpe 0.38 (95% -0.36 to 1.22), at double cost 0.35, lag 1."
+   },
+   "3": {
+    "name": "adds something",
+    "passed": false,
+    "numbers": {
+     "alpha_t_benchmark": 0.106798,
+     "alpha_t_factors": -1.017848,
+     "mix_gain": null,
+     "mix_gain_lo": null,
+     "mix_gain_hi": null,
+     "mix_base": null
+    },
+    "threshold": "Newey-West alpha t >= 2.0",
+    "sentence": "Failed: alpha t 0.11 against the benchmark (needed 2.0); reported only: -1.02 against the factors."
+   },
+   "4": {
+    "name": "survives the trial count",
+    "passed": false,
+    "numbers": {
+     "dsr": 0.633221,
+     "n_trials": 8,
+     "dsr_programme": 0.012639,
+     "n_trials_programme": 3798,
+     "n_cells": 3,
+     "pbo": null,
+     "pbo_applies": false,
+     "pbo_gate": false,
+     "passed_with_pbo_gate": false
+    },
+    "threshold": "deflated Sharpe >= 0.95",
+    "sentence": "Failed: deflated Sharpe 0.63 on 8 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3798 trials of the programme the deflated Sharpe is 0.01."
+   },
+   "5": {
+    "name": "locked period",
+    "passed": true,
+    "numbers": {
+     "locked_sharpe": 0.493227,
+     "development_sharpe": 0.37817,
+     "locked_reads": 1
+    },
+    "threshold": "same (positive) sign and at least 0.5 of the development Sharpe",
+    "sentence": "Passed: locked Sharpe 0.49 against 0.38 in development."
+   },
+   "6": {
+    "name": "replication",
+    "passed": null,
+    "numbers": {
+     "sets": [
+      {
+       "name": "five_foreign_indices_us_weights",
+       "sharpe": 0.571552,
+       "t": 1.916491,
+       "passed": null
+      },
+      {
+       "name": "french_49_industries_first_weights",
+       "sharpe": null,
+       "t": null,
+       "passed": null
+      }
+     ]
+    },
+    "threshold": "at least one unused dataset with the same sign and t >= 1.5",
+    "sentence": "Not shown (evidence missing): neither set can count. Five foreign indices at lag 1: book Sharpe 0.57 (t 1.92), survivors only; French industries: rank correlations only, lag 0, context."
+   },
+   "7": {
+    "name": "plateau and concentration",
+    "passed": false,
+    "numbers": {
+     "plateau_share": 1.0,
+     "year_share": 1.111547,
+     "total_excess": 0.19011,
+     "total_without_best_days": -0.096732,
+     "unit": "year"
+    },
+    "threshold": "plateau >= 70%, largest year <= 50% of the total, positive without the best 10 days",
+    "sentence": "Failed: 100% of the grid positive, largest year 111% of the total excess growth, without the best 10 days -9.7%."
+   },
+   "8": {
+    "name": "tradable",
+    "passed": null,
+    "numbers": {
+     "declared": true,
+     "whole_share_sharpe": null
+    },
+    "threshold": "declared tradable on Alpaca, and positive with whole shares on 100,000 USD",
+    "sentence": "Not shown (evidence missing): declared: True, whole-share Sharpe missing."
+   },
+   "9": {
+    "name": "independent re-implementation",
+    "passed": null,
+    "numbers": {
+     "correlation": null,
+     "sharpe_gap": null
+    },
+    "threshold": "daily correlation >= 0.99 and Sharpe within 0.05",
+    "sentence": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+   }
+  },
+  "failed": [
+   1,
+   2,
+   3,
+   4,
+   7
+  ],
+  "missing": [
+   6,
+   8,
+   9
+  ],
+  "conditions": {},
+  "max_tier": "B"
+ },
+ "confirmatory_p": {
+  "id": "path_shape",
+  "role": "alpha",
+  "against": "the equal weight of all eligible stocks, reset monthly; SPY beside it",
+  "p": 0.457485,
+  "t": 0.106798,
+  "alpha_ann": 0.002931,
+  "n_obs": 1006,
+  "tests": [
+   {
+    "against": "the equal weight of all eligible stocks, reset monthly; SPY beside it",
+    "p": 0.457485,
+    "t": 0.106798,
+    "alpha_ann": 0.002931,
+    "n_obs": 1006
+   }
+  ]
+ },
+ "outcome": "falsified abroad (not in the locked period)",
+ "falsifiers_met": [
+  "4_abroad"
+ ],
+ "own_trials": 8,
+ "notes": [
+  "Criterion 1 is the reader's judgement: the published result is for a neural network whose text was not read.",
+  "Criterion 6: neither set can count (survivors abroad; industries are context).",
+  "Criterion 8: tradable by declaration; no whole-share run.",
+  "Criterion 9: no blind re-implementation. The reader recomputed the development fits, rank correlations and books with own code; they agree.",
+  "Registry: the three cell rows of a crashed first development run are duplicates of the second run's (identical numbers); not deleted."
+ ]
+}
