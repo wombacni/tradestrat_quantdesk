@@ -6,7 +6,7 @@ import { viz, mountViz } from "./viz.js";
 import { esc, cls, num, sgn, longDate, tip } from "./util.js";
 import { fSgnPct } from "./lab-kit.js";
 import { loadMarket, loadHistory, loadLab, findMarket, biggestMove, srcLines, srcFlags, usNote } from "./market-data.js";
-import { loadPaper, bookLabel, hasRows, isPending, returnsOf, tone, rankList } from "./paper-data.js";
+import { loadPaper, bookLabel, hasRows, isPending, returnsOf, tone, rankList, missingText, whenShownAgain } from "./paper-data.js";
 import { leadLine, pickLead } from "./lead.js";
 import { exchangeStatus } from "./exchanges.js";
 import { mountGlobe } from "./globe.js";
@@ -165,7 +165,12 @@ function bookLine(b) {
 async function fillPaper(el) {
   const d = await loadPaper();
   const box = el.querySelector(".d-fill");
-  if (!d?.books?.length) { box.innerHTML = nothing("Not in this build"); return; }
+  if (!d) { // the load failed: nothing is cached then, so showing the tile again tries again
+    box.innerHTML = nothing("Could not load this.");
+    whenShownAgain(el, () => fillPaper(el).catch((e) => console.warn("desk", e)));
+    return;
+  }
+  if (!d.books?.length) { box.innerHTML = nothing("Not in this build"); return; }
   const open = d.books.filter(isPending).length;
   const approval = open ? `${open} awaiting approval` : "";
   const link = el.querySelector("a.tt");
@@ -187,14 +192,16 @@ async function fillPaper(el) {
     const v = returnsOf(b).model;
     return `<span>${esc(bookLabel(b))} ${v == null ? "no close yet" : `<b class="mono ${tone(v)}">${fSgnPct(v, 2)}</b>`}</span>`;
   });
+  const unfilled = missingText(d);
+  const account = `<p class="d-small">Model returns, not the account${unfilled ? `: ${unfilled}` : ""}${approval ? ` · ${approval}` : ""}</p>`;
   box.innerHTML = long.length
-    ? `${viz(drawing)}${rest.length ? `<p class="d-small pb-rest">${rest.join("")}</p>` : ""}<p class="d-small">Bold: ahead of its benchmark${approval ? ` · ${approval}` : ""}</p>`
-    : `${rankList(d.books)}${approval ? `<p class="d-small">${approval}</p>` : ""}`;
+    ? `${viz(drawing)}${rest.length ? `<p class="d-small pb-rest">${rest.join("")}</p>` : ""}<p class="d-small">Bold: ahead of its benchmark</p>${account}`
+    : `${rankList(d.books)}${account}`;
   const said = d.books.map((b) => {
     const r = returnsOf(b);
     return r.model == null ? `${bookLabel(b)} no close yet` : `${bookLabel(b)} ${fSgnPct(r.model, 2)}${r.ahead ? ", ahead of its benchmark" : ""}`;
   }).join("; ");
-  link.setAttribute("aria-label", `Paper book, paper money, day ${days}. Model return since start: ${said}.`);
+  link.setAttribute("aria-label", `Paper book, paper money, day ${days}. Model return since start: ${said}.${unfilled ? ` ${unfilled}.` : ""}`);
   mountViz(box);
 }
 

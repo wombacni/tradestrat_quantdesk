@@ -76,3 +76,10 @@
   #board-paper .pb-meta { order: 2; display: flex; flex: 1; justify-content: flex-start; gap: 0 12px; font-size: 12px; }
   #board-paper .pb-pill { margin: 0; }
 }
+/* the account tile's split and the held list */
+.pb-of { margin-left: 5px; font-size: 10.5px; font-weight: 400; letter-spacing: 0; color: var(--sec); }
+#board-paper .pb-money .pb-small { margin-top: 0; }
+#board-paper .pb-held { flex: 1; min-height: 0; display: flex; flex-direction: column; font-size: 13px; }
+#board-paper .pb-held ul { list-style: none; }
+#board-paper .pb-held li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; padding: 3px 0; }
+#board-paper .pb-held .pb-small { margin-top: auto; }
