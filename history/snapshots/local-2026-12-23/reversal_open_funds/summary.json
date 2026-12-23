@@ -1,0 +1,99 @@
+{
+ "id": "reversal_open_funds",
+ "name": "Next-open reversal in 24 equity funds",
+ "verdict": "loses",
+ "verdict_text": "Buying funds after a weak close at the next open looked better than waiting for the close in 2008 to 2021, but it lost money from 2022, did worse than waiting, and did not beat simply holding the funds in 1999 to 2007.",
+ "metric": "sharpe",
+ "point": 0.46118974545503294,
+ "lo": 0.06227909793153301,
+ "hi": 0.8633940600497787,
+ "double_cost": 0.07302071615416265,
+ "deflated_sharpe": 0.31137866914488566,
+ "n_trials": 16,
+ "period": [
+  "2008-01-02",
+  "2021-12-31"
+ ],
+ "source": "Local research store: Yahoo daily open, high, low, close and adjusted prices of the funds, T-bill rate FRED DTB3",
+ "run_date": "2026-12-23",
+ "universe": "24 US-listed equity index, sector and country funds",
+ "benchmark": "SPY",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier C (cap B). From 2022 Sharpe -0.39 against -0.20 for the same rule filled at the next close and 0.34 for holding the funds.",
+  "1999 to 2007 (sectors and countries): Sharpe 0.11 against 0.40 for holding them.",
+  "All three claims registered in advance as ways to fail did fail.",
+  "Cost decides: at double cost the development Sharpe falls from 0.46 to 0.07. Much of the development result is from 2008 and 2009.",
+  "The locked run stopped on a code fault at the SPY row and was not repeated. The rows that decide the verdict were saved; SPY, the smaller slot, the sale at the entry day's close, stale fills and random placements are missing for the locked years."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.46118974545503294,
+ "total_sharpe": 0.49026083172730694,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "family": "index_reversal",
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-18"
+  ],
+  "point": -0.3932965852805958,
+  "lo": -1.2447774593968752,
+  "hi": 0.398592636263832,
+  "read_count": 1,
+  "double_cost": -0.9382623121014199,
+  "excess_sharpe": -0.3932965852805958,
+  "total_sharpe": -0.10985512320736712,
+  "alpha_ann": null,
+  "alpha_t": null,
+  "beta": null
+ },
+ "tier": "C",
+ "tier_cap": "B",
+ "criteria_failed": [
+  3,
+  4,
+  5,
+  6
+ ],
+ "criteria_missing": [
+  8,
+  9
+ ],
+ "criteria": {
+  "1": "Passed: published evidence listed, judgement: True.",
+  "2": "Passed: Sharpe 0.46 (95% 0.04 to 0.87), at double cost 0.07, lag 1.",
+  "3": "Failed: alpha t 0.30 against the benchmark (needed 2.0).",
+  "4": "Failed: deflated Sharpe 0.31 on 90 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3704 trials of the programme the deflated Sharpe is 0.00.",
+  "5": "Failed: locked Sharpe -0.39 against 0.46 in development.",
+  "6": "Failed: 0 of 1 replicate: sectors_countries_1999_2007 (Sharpe 0.11, t -0.62).",
+  "7": "Passed: 100% of the grid positive, largest year 42% of the total excess growth, without the best 10 days +5.4%.",
+  "8": "Not shown (evidence missing): declared: True, whole-share Sharpe missing.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.38222263230354697,
+ "falsifiers_met": [
+  "1_next_close",
+  "2_equal_weight_locked",
+  "3_replication"
+ ],
+ "result_doc": "docs/research/next-level/results/reversal_open_funds/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier C, the next-open fill worked in 2008 to 2021 but from 2022 it lost money and trailed both the next-close fill and holding the funds."
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "tier": "C",
+ "tier_by_criteria": "B",
+ "inputs": {
+  "candidate": "slope_rank",
+  "role": "alpha",
+  "has_published_evidence": true,
+  "needs_factors": false,
+  "n_cells": 2,
+  "prior_confirmed": true,
+  "lag": 1,
+  "execution": null,
+  "intraday_probe": null,
+  "sharpe": 0.562161,
+  "sharpe_lo": 0.160695,
+  "sharpe_hi": 0.945228,
+  "sharpe_2x": 0.52842,
+  "alpha_t_benchmark": 1.924999,
+  "alpha_t_factors": 1.170936,
+  "mix_gain": null,
+  "mix_gain_lo": null,
+  "mix_gain_hi": null,
+  "mix_base": null,
+  "alpha_t_needed": 3.0,
+  "dsr": 0.914924,
+  "n_trials": 21,
+  "dsr_programme": 0.000124,
+  "n_trials_programme": 4170,
+  "pbo": null,
+  "pbo_gate": false,
+  "locked_sharpe": 0.534558,
+  "locked_reads": 1,
+  "replications": [
+   {
+    "name": "five_foreign_indices",
+    "sharpe": 0.452306,
+    "t": 1.861977,
+    "counts": false
+   },
+   {
+    "name": "french_49_industries_1927_1999",
+    "sharpe": 0.824023,
+    "t": 6.144605,
+    "counts": true
+   }
+  ],
+  "plateau_share": 1.0,
+  "total_excess": 2.343038,
+  "year_share": 0.266724,
+  "total_without_best": 1.30748,
+  "best_dropped": "10 days",
+  "unit": "year",
+  "tradable_declared": true,
+  "whole_share_sharpe": 0.56266,
+  "reimpl_correlation": null,
+  "reimpl_sharpe_gap": null,
+  "max_tier": "B",
+  "conditions": []
+ },
+ "check": {
+  "candidate": "slope_rank",
+  "tier": "B",
+  "tier_with_pbo_gate": "B",
+  "criteria": {
+   "1": {
+    "name": "economic reason and prior evidence",
+    "passed": true,
+    "numbers": {
+     "prior_confirmed": true,
+     "has_published_evidence": true
+    },
+    "threshold": "economic reason and evidence older than the test, or an equal prior",
+    "sentence": "Passed: published evidence listed, judgement: True."
+   },
+   "2": {
+    "name": "net Sharpe interval above zero",
+    "passed": true,
+    "numbers": {
+     "sharpe": 0.562161,
+     "lo": 0.160695,
+     "hi": 0.945228,
+     "sharpe_double_cost": 0.52842,
+     "lag": 1,
+     "execution": null,
+     "intraday_probe": null
+    },
+    "threshold": "lag 1 (or a probed price from before 15:40), 95% interval above 0 and Sharpe at double cost above 0",
+    "sentence": "Passed: Sharpe 0.56 (95% 0.16 to 0.95), at double cost 0.53, lag 1."
+   },
+   "3": {
+    "name": "adds something",
+    "passed": false,
+    "numbers": {
+     "alpha_t_benchmark": 1.924999,
+     "alpha_t_factors": 1.170936,
+     "mix_gain": null,
+     "mix_gain_lo": null,
+     "mix_gain_hi": null,
+     "mix_base": null
+    },
+    "threshold": "Newey-West alpha t >= 3.0",
+    "sentence": "Failed: alpha t 1.92 against the benchmark (needed 3.0); reported only: 1.17 against the factors."
+   },
+   "4": {
+    "name": "survives the trial count",
+    "passed": false,
+    "numbers": {
+     "dsr": 0.914924,
+     "n_trials": 21,
+     "dsr_programme": 0.000124,
+     "n_trials_programme": 4170,
+     "n_cells": 2,
+     "pbo": null,
+     "pbo_applies": false,
+     "pbo_gate": false,
+     "passed_with_pbo_gate": false
+    },
+    "threshold": "deflated Sharpe >= 0.95",
+    "sentence": "Failed: deflated Sharpe 0.91 on 21 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 4170 trials of the programme the deflated Sharpe is 0.00."
+   },
+   "5": {
+    "name": "locked period",
+    "passed": true,
+    "numbers": {
+     "locked_sharpe": 0.534558,
+     "development_sharpe": 0.562161,
+     "locked_reads": 1
+    },
+    "threshold": "same (positive) sign and at least 0.5 of the development Sharpe",
+    "sentence": "Passed: locked Sharpe 0.53 against 0.56 in development."
+   },
+   "6": {
+    "name": "replication",
+    "passed": true,
+    "numbers": {
+     "sets": [
+      {
+       "name": "five_foreign_indices",
+       "sharpe": 0.452306,
+       "t": 1.861977,
+       "passed": null
+      },
+      {
+       "name": "french_49_industries_1927_1999",
+       "sharpe": 0.824023,
+       "t": 6.144605,
+       "passed": true
+      }
+     ]
+    },
+    "threshold": "at least one unused dataset with the same sign and t >= 1.5",
+    "sentence": "Passed: 1 of 2 replicate: five_foreign_indices (Sharpe 0.45, t 1.86, not counted: survivors, can only falsify), french_49_industries_1927_1999 (Sharpe 0.82, t 6.14)."
+   },
+   "7": {
+    "name": "plateau and concentration",
+    "passed": true,
+    "numbers": {
+     "plateau_share": 1.0,
+     "year_share": 0.266724,
+     "total_excess": 2.343038,
+     "total_without_best_days": 1.30748,
+     "unit": "year"
+    },
+    "threshold": "plateau >= 70%, largest year <= 50% of the total, positive without the best 10 days",
+    "sentence": "Passed: 100% of the grid positive, largest year 27% of the total excess growth, without the best 10 days +130.7%."
+   },
+   "8": {
+    "name": "tradable",
+    "passed": true,
+    "numbers": {
+     "declared": true,
+     "whole_share_sharpe": 0.56266
+    },
+    "threshold": "declared tradable on Alpaca, and positive with whole shares on 100,000 USD",
+    "sentence": "Passed: declared: True, whole-share Sharpe 0.56."
+   },
+   "9": {
+    "name": "independent re-implementation",
+    "passed": null,
+    "numbers": {
+     "correlation": null,
+     "sharpe_gap": null
+    },
+    "threshold": "daily correlation >= 0.99 and Sharpe within 0.05",
+    "sentence": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+   }
+  },
+  "failed": [
+   3,
+   4
+  ],
+  "missing": [
+   9
+  ],
+  "conditions": {},
+  "max_tier": "B"
+ },
+ "confirmatory_p": {
+  "id": "slope_rank",
+  "role": "alpha",
+  "against": "SPY",
+  "p": 0.027148,
+  "t": 1.924999,
+  "alpha_ann": 0.051291,
+  "n_obs": 4279,
+  "tests": [
+   {
+    "against": "SPY",
+    "p": 0.027148,
+    "t": 1.924999,
+    "alpha_ann": 0.051291,
+    "n_obs": 4279
+   }
+  ]
+ },
+ "falsifiers_fired": {
+  "1_return_not_above_index_at_exposure_double_cost": true,
+  "2_sharpe_not_above_plain_12_1_double_cost": false
+ },
+ "notes": [
+  "Criteria 1 and 8 declared by the reader; whole-share figure: mean of the two phases in development.",
+  "Criterion 9: no blind re-implementation; the reader recomputed the development features, headline, equal-weight row, plain row and index-at-exposure row with own code."
+ ]
+}

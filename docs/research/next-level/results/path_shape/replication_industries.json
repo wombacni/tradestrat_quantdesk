@@ -1,0 +1,54 @@
+{
+ "id": "path_shape",
+ "stage": "replication french_49_industries_first_weights",
+ "reader": "reader-sonnet-path_shape",
+ "prereg_sha256": "3c601a3f04b2f93f50eee27537cef704553e9617dabc71b5e9d6eea18bd136fc",
+ "code": {
+  "commit": "229e44950a8250706c9cfdd2131f9c9804ade700",
+  "uncommitted": []
+ },
+ "period": [
+  "1927-07-31",
+  "2010-12-31"
+ ],
+ "months": 1002,
+ "industries_median": 48.0,
+ "weights_dated": "2014-12-31",
+ "learned": {
+  "mean": 0.058656,
+  "t": 6.961041,
+  "p": 0.0,
+  "lags": 6,
+  "n": 1002,
+  "lo": 0.042163,
+  "hi": 0.074277,
+  "block": 3.531458,
+  "spread_monthly": 0.25464,
+  "share_of_draws_not_above_zero": 0.0
+ },
+ "mom": {
+  "mean": 0.07413,
+  "t": 8.400739,
+  "p": 0.0,
+  "lags": 6,
+  "n": 1002,
+  "lo": 0.0584,
+  "hi": 0.089585,
+  "block": 10.758984,
+  "spread_monthly": 0.279126,
+  "share_of_draws_not_above_zero": 0.0
+ },
+ "learned_minus_mom": {
+  "mean": -0.015474,
+  "t": -3.233516,
+  "p": 0.001263,
+  "lags": 6,
+  "n": 1002,
+  "lo": -0.024709,
+  "hi": -0.006291,
+  "block": 4.84099,
+  "spread_monthly": 0.140369,
+  "share_of_draws_not_above_zero": 0.999
+ },
+ "note": "context only: other objects, weights from later years, lag 0; industries continue where stocks reverse, so it cannot falsify"
+}

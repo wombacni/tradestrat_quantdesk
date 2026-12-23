@@ -1,0 +1,186 @@
+{
+ "id": "reversal_lowturn",
+ "set": "osap_streversal_losers",
+ "reader": "reader-sonnet-reversal_lowturn",
+ "prereg_sha256": "c698f2c64ba7dfc401355147d2e57a7965d82084dd30fe832cd86f505fb4a117",
+ "code": {
+  "commit": "aa3b013308b498f09c32a89ae1ba4cd0304b2f50",
+  "uncommitted": []
+ },
+ "label": {
+  "correlation_with_french_lowest_1934_1987": {
+   "01": 0.743282,
+   "10": 0.982254
+  },
+  "losers": "10",
+  "months": 630
+ },
+ "value_weighted_first_session_skipped": {
+  "all": {
+   "mean_a_month": 9.3e-05,
+   "mean_a_year": 0.001121,
+   "t": 0.072,
+   "n": 25832,
+   "first": "1926-02-01",
+   "last": "2025-12-31"
+  },
+  "to_1972": {
+   "mean_a_month": 0.001433,
+   "mean_a_year": 0.0172,
+   "t": 0.929744,
+   "n": 12888,
+   "first": "1926-02-01",
+   "last": "1972-12-29"
+  },
+  "1973_to_april_2001": {
+   "mean_a_month": -0.001737,
+   "mean_a_year": -0.020845,
+   "t": -0.692232,
+   "n": 6739,
+   "first": "1973-01-02",
+   "last": "2001-04-30"
+  },
+  "may_2001_to_2021": {
+   "mean_a_month": 0.000516,
+   "mean_a_year": 0.006188,
+   "t": 0.141982,
+   "n": 5202,
+   "first": "2001-05-01",
+   "last": "2021-12-31"
+  },
+  "published_history_from_2022": {
+   "mean_a_month": -0.007015,
+   "mean_a_year": -0.084175,
+   "t": -0.723694,
+   "n": 1003,
+   "first": "2022-01-03",
+   "last": "2025-12-31"
+  }
+ },
+ "value_weighted_with_first_session": {
+  "all": {
+   "mean_a_month": 0.002574,
+   "mean_a_year": 0.030885,
+   "t": 1.874749,
+   "n": 25832,
+   "first": "1926-02-01",
+   "last": "2025-12-31"
+  },
+  "to_1972": {
+   "mean_a_month": 0.005421,
+   "mean_a_year": 0.065057,
+   "t": 3.162514,
+   "n": 12888,
+   "first": "1926-02-01",
+   "last": "1972-12-29"
+  },
+  "1973_to_april_2001": {
+   "mean_a_month": 0.001563,
+   "mean_a_year": 0.018753,
+   "t": 0.585605,
+   "n": 6739,
+   "first": "1973-01-02",
+   "last": "2001-04-30"
+  },
+  "may_2001_to_2021": {
+   "mean_a_month": -0.000455,
+   "mean_a_year": -0.005459,
+   "t": -0.122088,
+   "n": 5202,
+   "first": "2001-05-01",
+   "last": "2021-12-31"
+  },
+  "published_history_from_2022": {
+   "mean_a_month": -0.011516,
+   "mean_a_year": -0.138188,
+   "t": -1.18868,
+   "n": 1003,
+   "first": "2022-01-03",
+   "last": "2025-12-31"
+  }
+ },
+ "equal_weighted_first_session_skipped": {
+  "all": {
+   "mean_a_month": 0.006162,
+   "mean_a_year": 0.073944,
+   "t": 5.487461,
+   "n": 25832,
+   "first": "1926-02-01",
+   "last": "2025-12-31"
+  },
+  "to_1972": {
+   "mean_a_month": 0.008538,
+   "mean_a_year": 0.102454,
+   "t": 5.922137,
+   "n": 12888,
+   "first": "1926-02-01",
+   "last": "1972-12-29"
+  },
+  "1973_to_april_2001": {
+   "mean_a_month": 0.008533,
+   "mean_a_year": 0.102397,
+   "t": 4.089277,
+   "n": 6739,
+   "first": "1973-01-02",
+   "last": "2001-04-30"
+  },
+  "may_2001_to_2021": {
+   "mean_a_month": 0.001541,
+   "mean_a_year": 0.018498,
+   "t": 0.552492,
+   "n": 5202,
+   "first": "2001-05-01",
+   "last": "2021-12-31"
+  },
+  "published_history_from_2022": {
+   "mean_a_month": -0.016333,
+   "mean_a_year": -0.196,
+   "t": -1.973792,
+   "n": 1003,
+   "first": "2022-01-03",
+   "last": "2025-12-31"
+  }
+ },
+ "monthly_without_smallest_fifth": {
+  "all": {
+   "mean_a_month": 0.004247,
+   "mean_a_year": 0.050962,
+   "t": 3.701137,
+   "n": 1199,
+   "first": "1926-02-28",
+   "last": "2025-12-31"
+  },
+  "to_1972": {
+   "mean_a_month": 0.008308,
+   "mean_a_year": 0.099699,
+   "t": 4.776836,
+   "n": 563,
+   "first": "1926-02-28",
+   "last": "1972-12-31"
+  },
+  "1973_to_april_2001": {
+   "mean_a_month": 0.002802,
+   "mean_a_year": 0.033628,
+   "t": 1.650474,
+   "n": 340,
+   "first": "1973-01-31",
+   "last": "2001-04-30"
+  },
+  "may_2001_to_2021": {
+   "mean_a_month": -0.000341,
+   "mean_a_year": -0.004095,
+   "t": -0.145471,
+   "n": 248,
+   "first": "2001-05-31",
+   "last": "2021-12-31"
+  },
+  "published_history_from_2022": {
+   "mean_a_month": -0.009453,
+   "mean_a_year": -0.113437,
+   "t": -1.886756,
+   "n": 48,
+   "first": "2022-01-31",
+   "last": "2025-12-31"
+  }
+ }
+}

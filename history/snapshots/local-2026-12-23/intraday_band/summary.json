@@ -1,0 +1,95 @@
+{
+ "id": "intraday_band",
+ "name": "Noise-band intraday trend on SPY and QQQ",
+ "verdict": "inconclusive",
+ "verdict_text": "Following a move that leaves its usual range during the day beat holding the funds for the same time from 2022, but not beyond chance, not from May 2024, not in 2016 to 2021 and not on the German index.",
+ "metric": "sharpe",
+ "point": 0.591505759848165,
+ "lo": -0.151991309337872,
+ "hi": 1.277160069871645,
+ "double_cost": -0.09452283253352331,
+ "deflated_sharpe": 0.5932285476769785,
+ "n_trials": 14,
+ "period": [
+  "2016-01-25",
+  "2021-12-31"
+ ],
+ "source": "Local research store: 1-minute trade bars of SPY and QQQ, daily total-return prices, T-bill rate FRED DTB3",
+ "run_date": "2026-12-23",
+ "universe": "SPY and QQQ, half each",
+ "benchmark": "SPY",
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier C (cap B). Sharpe 0.59 in 2016 to 2021 and 0.83 from 2022, after 1 bp a side.",
+  "From May 2024 the Sharpe was -0.24.",
+  "German index CFD 2013 to 2026: Sharpe 0.03, and -0.62 at double cost.",
+  "Cost decides: the result depends on trading at about 1 bp a side or better."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.591505759848165,
+ "total_sharpe": 0.7904436902589304,
+ "alpha_ann": 0.01589736656568839,
+ "alpha_t": 0.9608529825698269,
+ "beta": 0.07066225464436104,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Decided every 30 minutes on minute bars complete at that time, filled at the next minute's open; flat by the close.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "family": "sessions",
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.8314660286810316,
+  "lo": -0.018645829082650816,
+  "hi": 1.6244867951760658,
+  "read_count": 1,
+  "double_cost": 0.2972889137634165,
+  "excess_sharpe": 0.8314660286810316,
+  "total_sharpe": 1.5049221312422343,
+  "alpha_ann": 0.0414897805295978,
+  "alpha_t": 1.8528951033460836,
+  "beta": 0.12499783588630346
+ },
+ "tier": "C",
+ "tier_cap": "B",
+ "criteria_failed": [
+  2,
+  3,
+  4,
+  6,
+  7
+ ],
+ "criteria_missing": [
+  8,
+  9
+ ],
+ "criteria": {
+  "1": "Passed: published evidence listed, judgement: True.",
+  "2": "Failed: Sharpe 0.59 (95% -0.14 to 1.27), at double cost -0.09, lag 1.",
+  "3": "Failed: alpha t 0.96 against the benchmark (needed 2.0).",
+  "4": "Failed: deflated Sharpe 0.59 on 14 own trials (needed 0.95), overfitting probability not applicable below 8 cells.",
+  "5": "Passed: locked Sharpe 0.83 against 0.59 in development.",
+  "6": "Failed: 0 of 1 replicate: dax_cfd_2013_2026 (Sharpe 0.03, t 0.11).",
+  "7": "Failed: 100% of the grid positive, largest year 56% of the total excess growth, without the best 10 days -2.7%.",
+  "8": "Not shown (evidence missing): declared: True, whole-share Sharpe missing.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.1683907343453597,
+ "falsifiers_met": [],
+ "result_doc": "docs/research/next-level/results/intraday_band/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "hold",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier C, it passed the three checks fixed for 2022 to 2026 but the lead over holding the funds is within chance, was gone from May 2024 and did not appear on the German index."
+ }
+}

@@ -1,0 +1,18 @@
+# path_shape: the constants of the frozen rule
+# (docs/research/next-level/prereg/path_shape.md). Not tunable: a changed value here is a
+# different rule. The penalties (prior_months), costs and periods stay in the front matter of the
+# pre-registration. Eligibility, R1, R2 and the foreign set's settings are read from
+# config/research/learned_weights.yaml and learned_weights_v2.yaml (imported code).
+
+months: 12                        # CR1 ... CR12: month-end returns over the past twelve months
+closes_needed: 253                # sessions up to t that must all have a close (after rule R1)
+mom: {skip: 21, lookback: 252}    # P(t-21) / P(t-252) - 1
+first_training_month_end: "2012-01-31"
+store_first_training_month_end: "2001-07-31"   # comparison row: the same ridge, v2's window
+first_fit: "2014-12-31"           # the last session of each year, from this one
+book: {names: 50, keep: 150}
+delisting: {headline: -0.30, beside: [0.0, -1.0]}
+stop: {cell: 60, limit: 0.9}      # forecast against 12-1 momentum, development months
+industries:                       # replication set french_49_industries_first_weights
+  file: 49_industry_portfolios
+  table: vw_returns_monthly

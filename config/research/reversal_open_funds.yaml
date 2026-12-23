@@ -1,0 +1,14 @@
+# Parameters of reversal_open_funds (frozen pre-registration
+# docs/research/next-level/prereg/reversal_open_funds.md). Research only.
+entry_below: 0.2          # IBS below this at the close of t: buy at the open of t+1
+slot: 0.125               # of the account, at entry
+max_positions: 12
+max_gross: 1.5
+parent_slot: {slot: 0.041666666667, max_positions: 24, max_gross: 1.0}   # comparison row 4
+stale_tolerance: 1.0e-6   # open equals previous close (row 6, data check)
+random: {draws: 1000, seed: 20261223}
+groups:
+  broad: [SPY, QQQ, IWM, DIA, MDY, IJR, RSP, VTI]
+  sectors: [XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB]
+  countries: [EFA, EEM, EWJ, EWG, EWU, EWZ, FXI]
+replication_groups: [sectors, countries]

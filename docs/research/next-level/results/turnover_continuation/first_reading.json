@@ -1,0 +1,114 @@
+{
+ "high_two_fifths|month_1": {
+  "mean": -0.00513,
+  "t": -0.391093,
+  "lo": -0.034595,
+  "hi": 0.024004,
+  "months": 95,
+  "share_positive": 0.473684
+ },
+ "low_two_fifths|month_1": {
+  "mean": -0.038224,
+  "t": -2.211427,
+  "lo": -0.071492,
+  "hi": -0.004629,
+  "months": 95,
+  "share_positive": 0.410526
+ },
+ "high_fifth|month_1": {
+  "mean": 0.008808,
+  "t": 0.640879,
+  "lo": -0.023267,
+  "hi": 0.039764,
+  "months": 95,
+  "share_positive": 0.494737
+ },
+ "low_fifth|month_1": {
+  "mean": -0.03974,
+  "t": -1.961468,
+  "lo": -0.081596,
+  "hi": 0.000925,
+  "months": 95,
+  "share_positive": 0.421053
+ },
+ "universe|month_1": {
+  "mean": -0.016069,
+  "t": -1.25017,
+  "lo": -0.042208,
+  "hi": 0.010205,
+  "months": 95,
+  "share_positive": 0.473684
+ },
+ "high_two_fifths|month_2": {
+  "mean": 0.013627,
+  "t": 0.916217,
+  "lo": -0.01377,
+  "hi": 0.041464,
+  "months": 94,
+  "share_positive": 0.542553
+ },
+ "low_two_fifths|month_2": {
+  "mean": -0.014018,
+  "t": -0.89467,
+  "lo": -0.044381,
+  "hi": 0.016538,
+  "months": 94,
+  "share_positive": 0.478723
+ },
+ "high_fifth|month_2": {
+  "mean": 0.019692,
+  "t": 1.280233,
+  "lo": -0.011051,
+  "hi": 0.049387,
+  "months": 94,
+  "share_positive": 0.531915
+ },
+ "low_fifth|month_2": {
+  "mean": -0.009914,
+  "t": -0.528418,
+  "lo": -0.044705,
+  "hi": 0.024793,
+  "months": 94,
+  "share_positive": 0.5
+ },
+ "universe|month_2": {
+  "mean": -0.000882,
+  "t": -0.056089,
+  "lo": -0.028997,
+  "hi": 0.027731,
+  "months": 94,
+  "share_positive": 0.542553
+ },
+ "difference_high_minus_low_two_fifths|month_1": {
+  "mean": 0.033095,
+  "t": 2.01489,
+  "lo": 0.002676,
+  "hi": 0.064329,
+  "months": 95,
+  "share_positive": 0.526316
+ },
+ "difference_high_minus_low_fifths|month_1": {
+  "mean": 0.048547,
+  "t": 2.089425,
+  "lo": 0.005769,
+  "hi": 0.092709,
+  "months": 95,
+  "share_positive": 0.557895
+ },
+ "difference_high_minus_low_two_fifths|month_2": {
+  "mean": 0.027645,
+  "t": 2.052813,
+  "lo": 0.000958,
+  "hi": 0.055738,
+  "months": 94,
+  "share_positive": 0.585106
+ },
+ "difference_high_minus_low_fifths|month_2": {
+  "mean": 0.029606,
+  "t": 1.377809,
+  "lo": -0.011548,
+  "hi": 0.070131,
+  "months": 94,
+  "share_positive": 0.595745
+ }
+}

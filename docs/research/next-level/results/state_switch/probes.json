@@ -1,0 +1,237 @@
+[
+ {
+  "book": "switch",
+  "form": "1540",
+  "params": {
+   "confirm_closes": 1
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 16 dates",
+  "warnings": [],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 16
+ },
+ {
+  "book": "switch",
+  "form": "1540",
+  "params": {
+   "confirm_closes": 2
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 16 dates",
+  "warnings": [],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 16
+ },
+ {
+  "book": "qqq_switch",
+  "form": "1540",
+  "params": {
+   "confirm_closes": 1
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 16 dates",
+  "warnings": [],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 16
+ },
+ {
+  "book": "qqq_switch",
+  "form": "1540",
+  "params": {
+   "confirm_closes": 2
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 16 dates",
+  "warnings": [],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 16
+ },
+ {
+  "book": "reversal",
+  "form": "1540",
+  "params": {},
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 16 dates",
+  "warnings": [],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 16
+ },
+ {
+  "book": "switch",
+  "form": "next_day",
+  "params": {
+   "confirm_closes": 1
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 6 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "weights of 2016-02-11 change when the data ends on 2016-02-11: the signal uses where the data ends (harmless only if it asks the exchange calendar which day is the last of a month)"
+  ],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 6
+ },
+ {
+  "book": "switch",
+  "form": "next_day",
+  "params": {
+   "confirm_closes": 2
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 4 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "weights of 2016-02-02 change when the data ends on 2016-02-02: the signal uses where the data ends (harmless only if it asks the exchange calendar which day is the last of a month)"
+  ],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 4
+ },
+ {
+  "book": "filter",
+  "form": "next_day",
+  "params": {
+   "confirm_closes": 1
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 6 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "weights of 2016-06-20 change when the data ends on 2016-06-20: the signal uses where the data ends (harmless only if it asks the exchange calendar which day is the last of a month)"
+  ],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 6
+ },
+ {
+  "book": "filter",
+  "form": "next_day",
+  "params": {
+   "confirm_closes": 2
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 4 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "weights of 2016-05-27 change when the data ends on 2016-05-27: the signal uses where the data ends (harmless only if it asks the exchange calendar which day is the last of a month)"
+  ],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 4
+ },
+ {
+  "book": "momentum",
+  "form": "next_day",
+  "params": {},
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 4 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "weights of 2016-03-30 change when the data ends on 2016-03-30: the signal uses where the data ends (harmless only if it asks the exchange calendar which day is the last of a month)"
+  ],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 4
+ },
+ {
+  "book": "hold",
+  "form": "next_day",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "weights of 2015-12-29 change when the data ends on 2015-12-30: the signal uses where the data ends (harmless only if it asks the exchange calendar which day is the last of a month)"
+  ],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 1
+ },
+ {
+  "book": "level",
+  "form": "next_day",
+  "params": {
+   "level": 0.9
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "weights of 2015-12-31 change when the data ends on 2015-12-31: the signal uses where the data ends (harmless only if it asks the exchange calendar which day is the last of a month)"
+  ],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 4
+ }
+]

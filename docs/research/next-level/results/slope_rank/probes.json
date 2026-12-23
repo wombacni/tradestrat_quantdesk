@@ -1,0 +1,198 @@
+[
+ {
+  "book": "rule",
+  "phase": 0,
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 10 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'trend' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "high": true,
+   "low": true,
+   "close_raw": false,
+   "trend": true,
+   "factors": false
+  },
+  "cuts": 10
+ },
+ {
+  "book": "rule",
+  "phase": 1,
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 10 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'trend' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "high": true,
+   "low": true,
+   "close_raw": false,
+   "trend": true,
+   "factors": false
+  },
+  "cuts": 10
+ },
+ {
+  "book": "no_filter",
+  "phase": 0,
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 10 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'trend' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "high": true,
+   "low": true,
+   "close_raw": false,
+   "trend": false,
+   "factors": false
+  },
+  "cuts": 10
+ },
+ {
+  "book": "equal",
+  "phase": 0,
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 10 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'trend' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "high": true,
+   "low": true,
+   "close_raw": false,
+   "trend": true,
+   "factors": false
+  },
+  "cuts": 10
+ },
+ {
+  "book": "plain",
+  "phase": 0,
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 10 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'trend' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "high": true,
+   "low": true,
+   "close_raw": false,
+   "trend": true,
+   "factors": false
+  },
+  "cuts": 10
+ },
+ {
+  "book": "market",
+  "phase": null,
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'trend' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": false,
+   "member": false,
+   "high": false,
+   "low": false,
+   "close_raw": false,
+   "trend": false,
+   "factors": false
+  },
+  "cuts": 10
+ },
+ {
+  "book": "board",
+  "phase": null,
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 10 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'trend' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "high": false,
+   "low": false,
+   "close_raw": true,
+   "trend": false,
+   "factors": false
+  },
+  "cuts": 10
+ }
+]

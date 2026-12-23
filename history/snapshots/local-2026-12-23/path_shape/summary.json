@@ -1,0 +1,161 @@
+{
+ "id": "path_shape",
+ "name": "Learned model on the shape of the past year's price path",
+ "verdict": "lags_benchmark",
+ "verdict_text": "A small model that reads the shape of each stock's past year ranked large US stocks hardly at all in the years it never saw, did not beat plain momentum on five foreign indices, and its book earned less than holding all the stocks equally.",
+ "metric": "sharpe",
+ "point": 0.3781704251947408,
+ "lo": -0.4176235911833701,
+ "hi": 1.239129857004814,
+ "double_cost": 0.352823615341054,
+ "deflated_sharpe": 0.6332210690040994,
+ "n_trials": 8,
+ "period": [
+  "2015-01-02",
+  "2018-12-31"
+ ],
+ "source": "Local research store: daily adjusted closes of member stocks, a delisted-stock set for members without a store file, Yahoo adjusted closes of SPY, T-bill rate FRED DTB3",
+ "run_date": "2026-12-23",
+ "universe": "S&P 500 members as of each date, 50 names",
+ "benchmark": "SPY",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier C (cap B). Falsified on five foreign indices; not falsified in the locked US years, where it could not be told apart from momentum or from nothing.",
+  "Headline: average of the books of three shrinkage strengths, 50 names each.",
+  "The desk's own model, not a replication of the published network.",
+  "The return rows cannot decide: the sample is far too short for them; the ranking figures are the test."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.3781704251947408,
+ "total_sharpe": 0.4359431154954768,
+ "alpha_ann": -0.01418779466489554,
+ "alpha_t": -0.5375307417787653,
+ "beta": 0.9676798053023294,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "family": "learned_models",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-11"
+  ],
+  "point": 0.4932273549958723,
+  "lo": -0.003774555758840277,
+  "hi": 1.137106273787496,
+  "read_count": 1,
+  "double_cost": 0.4613923782015208,
+  "excess_sharpe": 0.4932273549958723,
+  "total_sharpe": 0.6351473699319538,
+  "alpha_ann": -0.026183854406765246,
+  "alpha_t": -0.8283732200027897,
+  "beta": 0.9185110281709339
+ },
+ "tier": "C",
+ "tier_cap": "B",
+ "criteria_failed": [
+  1,
+  2,
+  3,
+  4,
+  7
+ ],
+ "criteria_missing": [
+  6,
+  8,
+  9
+ ],
+ "criteria": {
+  "1": "Failed: published evidence listed, judgement: False.",
+  "2": "Failed: Sharpe 0.38 (95% -0.36 to 1.22), at double cost 0.35, lag 1.",
+  "3": "Failed: alpha t 0.11 against the benchmark (needed 2.0); reported only: -1.02 against the factors.",
+  "4": "Failed: deflated Sharpe 0.63 on 8 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3798 trials of the programme the deflated Sharpe is 0.01.",
+  "5": "Passed: locked Sharpe 0.49 against 0.38 in development.",
+  "6": "Not shown (evidence missing): neither set can count. Five foreign indices at lag 1: book Sharpe 0.57 (t 1.92), survivors only; French industries: rank correlations only, lag 0, context.",
+  "7": "Failed: 100% of the grid positive, largest year 111% of the total excess growth, without the best 10 days -9.7%.",
+  "8": "Not shown (evidence missing): declared: True, whole-share Sharpe missing.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.4574852141799488,
+ "falsifiers_met": [
+  "4_abroad"
+ ],
+ "outcome": "falsified abroad (not in the locked period)",
+ "rank_correlation_locked": {
+  "learned": 0.004451,
+  "momentum": -0.00041,
+  "learned_minus_momentum": 0.004861,
+  "after_momentum": 0.010656
+ },
+ "against_equal_weight": {
+  "development": {
+   "sharpe_difference": -0.008847,
+   "lo": -0.392335,
+   "hi": 0.317455,
+   "cagr_difference": -0.00033
+  },
+  "locked": {
+   "sharpe_difference": -0.075967,
+   "lo": -0.308277,
+   "hi": 0.134931,
+   "cagr_difference": -0.016976
+  }
+ },
+ "books_locked": {
+  "prior_60": {
+   "sharpe": 0.497874,
+   "cagr": 0.116808,
+   "largest_loss": -0.39378
+  },
+  "prior_240": {
+   "sharpe": 0.484947,
+   "cagr": 0.111572,
+   "largest_loss": -0.399933
+  },
+  "prior_960": {
+   "sharpe": 0.485356,
+   "cagr": 0.108473,
+   "largest_loss": -0.386311
+  },
+  "linear": {
+   "sharpe": 0.497328,
+   "cagr": 0.121717,
+   "largest_loss": -0.37238
+  },
+  "store": {
+   "sharpe": 0.504809,
+   "cagr": 0.122789,
+   "largest_loss": -0.398399
+  },
+  "mom": {
+   "sharpe": 0.53772,
+   "cagr": 0.143371,
+   "largest_loss": -0.364229
+  },
+  "equal_weight": {
+   "sharpe": 0.569195,
+   "cagr": 0.129615,
+   "largest_loss": -0.396759
+  },
+  "bench": {
+   "sharpe": 0.701962,
+   "cagr": 0.156288,
+   "largest_loss": -0.337173
+  }
+ },
+ "result_doc": "docs/research/next-level/results/path_shape/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier C, the model on the shape of the past year showed hardly any ranking power on large US stocks since 2019, did not beat plain momentum abroad and earned less than the equal weight of the same stocks."
+ }
+}

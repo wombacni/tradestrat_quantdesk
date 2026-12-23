@@ -1,0 +1,58 @@
+{
+ "command": "python scripts/nl/tests_pre_announce/finish_reader.py --record (from the saved paths of run_dev.py and run_locked.py)",
+ "data_source": "Local research store: daily closes and volume, a delisted-stock set for names without a store file, a third-party build of SEC earnings releases, T-bill rate FRED DTB3",
+ "dataset": "data/store daily stocks; ext/us_stocks_delisted (renamed and dead companies); ext/sec_fundamentals ZipLime earnings-calendar, sec-8k-events and security-master",
+ "run_date": "2026-12-23",
+ "git_sha": "fb891cc78e989f16a166cb56bc689ec74dd01f6f",
+ "universe": "US stocks with four earnings releases in a year, USD 5M to 100M traded a day",
+ "candidate": "pre_announce",
+ "known_biases": [
+  "2012 to 2018 has prices for companies that survived only.",
+  "The delisted-stock set is of doubtful origin, has missing splits and no delisting returns.",
+  "The release calendar is a third-party build of SEC filings, not compared with the originals."
+ ],
+ "lag": 1,
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "returns_source": "grid_average path: ret = positions + interest on idle cash - trading cost (total return); ret_2x and ret_gross are the same path at double and at zero trading cost; rf is the T-bill return",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "disclosure": {
+  "checked": false,
+  "instrument_most_days": null,
+  "share_of_days": null,
+  "longest_run_days": null,
+  "licensed_source": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row, when the holdings are not known, or when the source is licensed",
+  "publish_daily": false
+ },
+ "costs": {
+  "bps": {
+   "SPY": 2.0,
+   "IWM": 2.0,
+   "*": 15.0
+  },
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025
+ },
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "missing": "hold",
+  "ppy": 252,
+  "bps": {
+   "SPY": 2.0,
+   "IWM": 2.0,
+   "*": 15.0
+  },
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025,
+  "kind": "dev",
+  "execution": null,
+  "eval_start": "2012-07-02",
+  "eval_end": "2018-12-31",
+  "cells": 2
+ },
+ "prereg": "docs/research/next-level/prereg/pre_announce.md",
+ "prereg_sha256": "1712122beb2ce4a44679508aeddbefdd238d082f82537511769484991c202ce8",
+ "reader": "reader-sonnet-pre_announce",
+ "result": "docs/research/next-level/results/pre_announce/RESULT.md"
+}

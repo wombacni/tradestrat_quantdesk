@@ -1,0 +1,213 @@
+{
+ "inputs": {
+  "candidate": "pre_announce",
+  "role": "alpha",
+  "has_published_evidence": true,
+  "needs_factors": false,
+  "n_cells": 2,
+  "prior_confirmed": true,
+  "lag": 1,
+  "execution": null,
+  "intraday_probe": null,
+  "sharpe": 0.3157,
+  "sharpe_lo": -0.291821,
+  "sharpe_hi": 0.951579,
+  "sharpe_2x": 0.122075,
+  "alpha_t_benchmark": -2.064718,
+  "alpha_t_factors": -1.487564,
+  "mix_gain": null,
+  "mix_gain_lo": null,
+  "mix_gain_hi": null,
+  "mix_base": null,
+  "alpha_t_needed": null,
+  "dsr": 0.384916,
+  "n_trials": 22,
+  "dsr_programme": 0.001819,
+  "n_trials_programme": 4154,
+  "pbo": null,
+  "pbo_gate": false,
+  "locked_sharpe": 0.251121,
+  "locked_reads": 1,
+  "replications": [
+   {
+    "name": "large_band_2019_2026",
+    "sharpe": 0.004192,
+    "t": 1.506992,
+    "counts": true
+   }
+  ],
+  "plateau_share": 1.0,
+  "total_excess": 0.23526,
+  "year_share": 0.6863,
+  "total_without_best": -0.074637,
+  "best_dropped": "10 days",
+  "unit": "year",
+  "tradable_declared": true,
+  "whole_share_sharpe": 0.317371,
+  "reimpl_correlation": null,
+  "reimpl_sharpe_gap": null,
+  "max_tier": "B",
+  "conditions": []
+ },
+ "check": {
+  "candidate": "pre_announce",
+  "tier": "C",
+  "tier_with_pbo_gate": "C",
+  "criteria": {
+   "1": {
+    "name": "economic reason and prior evidence",
+    "passed": true,
+    "numbers": {
+     "prior_confirmed": true,
+     "has_published_evidence": true
+    },
+    "threshold": "economic reason and evidence older than the test, or an equal prior",
+    "sentence": "Passed: published evidence listed, judgement: True."
+   },
+   "2": {
+    "name": "net Sharpe interval above zero",
+    "passed": false,
+    "numbers": {
+     "sharpe": 0.3157,
+     "lo": -0.291821,
+     "hi": 0.951579,
+     "sharpe_double_cost": 0.122075,
+     "lag": 1,
+     "execution": null,
+     "intraday_probe": null
+    },
+    "threshold": "lag 1 (or a probed price from before 15:40), 95% interval above 0 and Sharpe at double cost above 0",
+    "sentence": "Failed: Sharpe 0.32 (95% -0.29 to 0.95), at double cost 0.12, lag 1."
+   },
+   "3": {
+    "name": "adds something",
+    "passed": false,
+    "numbers": {
+     "alpha_t_benchmark": -2.064718,
+     "alpha_t_factors": -1.487564,
+     "mix_gain": null,
+     "mix_gain_lo": null,
+     "mix_gain_hi": null,
+     "mix_base": null
+    },
+    "threshold": "Newey-West alpha t >= 2.0",
+    "sentence": "Failed: alpha t -2.06 against the benchmark (needed 2.0); reported only: -1.49 against the factors."
+   },
+   "4": {
+    "name": "survives the trial count",
+    "passed": false,
+    "numbers": {
+     "dsr": 0.384916,
+     "n_trials": 22,
+     "dsr_programme": 0.001819,
+     "n_trials_programme": 4154,
+     "n_cells": 2,
+     "pbo": null,
+     "pbo_applies": false,
+     "pbo_gate": false,
+     "passed_with_pbo_gate": false
+    },
+    "threshold": "deflated Sharpe >= 0.95",
+    "sentence": "Failed: deflated Sharpe 0.38 on 22 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 4154 trials of the programme the deflated Sharpe is 0.00."
+   },
+   "5": {
+    "name": "locked period",
+    "passed": true,
+    "numbers": {
+     "locked_sharpe": 0.251121,
+     "development_sharpe": 0.3157,
+     "locked_reads": 1
+    },
+    "threshold": "same (positive) sign and at least 0.5 of the development Sharpe",
+    "sentence": "Passed: locked Sharpe 0.25 against 0.32 in development."
+   },
+   "6": {
+    "name": "replication",
+    "passed": true,
+    "numbers": {
+     "sets": [
+      {
+       "name": "large_band_2019_2026",
+       "sharpe": 0.004192,
+       "t": 1.506992,
+       "passed": true
+      }
+     ]
+    },
+    "threshold": "at least one unused dataset with the same sign and t >= 1.5",
+    "sentence": "Passed: large-band expected minus non-announcers 0.419% a month (t 1.51; same sign and t 1.5 needed)."
+   },
+   "7": {
+    "name": "plateau and concentration",
+    "passed": false,
+    "numbers": {
+     "plateau_share": 1.0,
+     "year_share": 0.6863,
+     "total_excess": 0.23526,
+     "total_without_best_days": -0.074637,
+     "unit": "year"
+    },
+    "threshold": "plateau >= 70%, largest year <= 50% of the total, positive without the best 10 days",
+    "sentence": "Failed: 100% of the grid positive, largest year 69% of the total excess growth, without the best 10 days -7.5%."
+   },
+   "8": {
+    "name": "tradable",
+    "passed": true,
+    "numbers": {
+     "declared": true,
+     "whole_share_sharpe": 0.317371
+    },
+    "threshold": "declared tradable on Alpaca, and positive with whole shares on 100,000 USD",
+    "sentence": "Passed: declared: True, whole-share Sharpe 0.32."
+   },
+   "9": {
+    "name": "independent re-implementation",
+    "passed": null,
+    "numbers": {
+     "correlation": null,
+     "sharpe_gap": null
+    },
+    "threshold": "daily correlation >= 0.99 and Sharpe within 0.05",
+    "sentence": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+   }
+  },
+  "failed": [
+   2,
+   3,
+   4,
+   7
+  ],
+  "missing": [
+   9
+  ],
+  "conditions": {},
+  "max_tier": "B"
+ },
+ "confirmatory_p": {
+  "id": "pre_announce",
+  "role": "alpha",
+  "against": "equal weight of the universe band at the book's daily exposure, and SPY",
+  "p": 0.980446,
+  "t": -2.064718,
+  "alpha_ann": -0.04077,
+  "n_obs": 1635,
+  "tests": [
+   {
+    "against": "equal weight of the universe band at the book's daily exposure, and SPY",
+    "p": 0.980446,
+    "t": -2.064718,
+    "alpha_ann": -0.04077,
+    "n_obs": 1635
+   }
+  ]
+ },
+ "falsifiers_met": [
+  "2_book_not_above_baseline_15bp",
+  "3_top_fifth_not_above_all_regular"
+ ],
+ "notes": [
+  "Criteria 1 and 8 are the reader's declaration; the whole-share figure is the registered development run.",
+  "Criterion 6 reads reading (a) of the large band (frozen text), not a book.",
+  "Criterion 9: no blind re-implementation. The reader recomputed the development book, baseline, readings, expected month and hit rate with own code on the same panel loader; all agree."
+ ]
+}

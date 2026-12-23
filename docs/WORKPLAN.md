@@ -63,6 +63,8 @@ initiative; when the owner asks for one, start from the sources named here and f
 | 8 | Which broker and markets for live trading from Germany | Decides the instruments of every later test; first gate of the closed-end fund line. | `teams/G_scan`; `lines/cef_discounts/PROPOSAL.md` |
 | 9 | More sophisticated methods for momentum and technical work | The owner's side note; what each step needs to stay honest. | `docs/research/KNOWLEDGE_BASE.md`, "Method ladder" |
 | 10 | Intraday strategies on 1-minute or 5-minute data | Open for later; a data question first (bars for SPY, QQQ and a DAX CFD only). | `DECISION.md` section 9 |
+| 11 | Reused tickers in the stock series (added 23 Dec 2026) | A delisted ticker later reused by another company is read as a gap, not a delisting: the position stays frozen and books a false jump. Fix the handling and measure the effect on `earn_reaction` and `pre_announce`. | `results/pre_announce/RESULT.md`, "A fault found after the read" |
+| 12 | The bench's `--check` should run the engine's real grid and purpose checks (added 23 Dec 2026) | For locked and replication rows. Six tests of wave 3 had a fault there: three runs stopped after the read was recorded (`reversal_open_funds`, `state_switch`, `trend_factor`), three were caught by readers before the read (`slope_rank`, `turnover_continuation`, `reversal_lowturn`). | the `STATUS.md` files of these six under `results/` |
 
 Closed, not open points: small-cap quality, futures trend and carry (accepted verdicts); option selling, the VIX
 roll, carry through funds, overnight and calendar effects (explored and not continued). Parked behind its two

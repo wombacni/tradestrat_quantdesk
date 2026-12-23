@@ -1,0 +1,147 @@
+{
+ "sessions": {
+  "first": "2000-01-03",
+  "last": "2018-12-31",
+  "sessions": 4779,
+  "planned_but_absent": [],
+  "unforeseen_closures": [
+   "2001-09-11",
+   "2001-09-12",
+   "2001-09-13",
+   "2001-09-14",
+   "2012-10-29",
+   "2012-10-30"
+  ],
+  "dates_outside_calendar": [],
+  "duplicates": 0
+ },
+ "members": {
+  "decisions": 887,
+  "first_decision": "2001-12-31",
+  "ranked_min": 254,
+  "ranked_median": 342.0,
+  "ranked_max": 492,
+  "year_ends": {
+   "2001": {
+    "member_columns": 254,
+    "ranked": 254,
+    "disqualified": 78
+   },
+   "2002": {
+    "member_columns": 263,
+    "ranked": 263,
+    "disqualified": 143
+   },
+   "2003": {
+    "member_columns": 267,
+    "ranked": 267,
+    "disqualified": 29
+   },
+   "2004": {
+    "member_columns": 271,
+    "ranked": 271,
+    "disqualified": 30
+   },
+   "2005": {
+    "member_columns": 284,
+    "ranked": 282,
+    "disqualified": 72
+   },
+   "2006": {
+    "member_columns": 295,
+    "ranked": 294,
+    "disqualified": 59
+   },
+   "2007": {
+    "member_columns": 312,
+    "ranked": 311,
+    "disqualified": 174
+   },
+   "2008": {
+    "member_columns": 322,
+    "ranked": 322,
+    "disqualified": 302
+   },
+   "2009": {
+    "member_columns": 336,
+    "ranked": 336,
+    "disqualified": 63
+   },
+   "2010": {
+    "member_columns": 346,
+    "ranked": 346,
+    "disqualified": 36
+   },
+   "2011": {
+    "member_columns": 388,
+    "ranked": 386,
+    "disqualified": 87
+   },
+   "2012": {
+    "member_columns": 400,
+    "ranked": 400,
+    "disqualified": 129
+   },
+   "2013": {
+    "member_columns": 410,
+    "ranked": 409,
+    "disqualified": 57
+   },
+   "2014": {
+    "member_columns": 414,
+    "ranked": 414,
+    "disqualified": 79
+   },
+   "2015": {
+    "member_columns": 433,
+    "ranked": 432,
+    "disqualified": 162
+   },
+   "2016": {
+    "member_columns": 454,
+    "ranked": 453,
+    "disqualified": 158
+   },
+   "2017": {
+    "member_columns": 469,
+    "ranked": 469,
+    "disqualified": 114
+   },
+   "2018": {
+    "member_columns": 496,
+    "ranked": 492,
+    "disqualified": 428
+   }
+  },
+  "member_days_with_close": 1524860,
+  "member_days_without_high_low": 0,
+  "close_outside_high_low_by_0.1_percent": 1,
+  "high_below_low": 0,
+  "weight_quantiles_1_50_99": [
+   0.0106,
+   0.0472,
+   0.1002
+  ]
+ },
+ "index_trend": {
+  "first": "1928-01-16",
+  "last": "2018-12-31",
+  "panel_days_without": 0
+ },
+ "weeks_in_up_state": 0.729425,
+ "index_fund_missing_days": 0,
+ "rf_mean_a_year": 0.016307,
+ "delisted_set_agreement": {
+  "names": 8,
+  "name_days": 16011,
+  "share_within": 0.996065,
+  "days_above_1_percent": 10,
+  "limit_bp": 10.0
+ },
+ "problems": [],
+ "r2": {
+  "listed": 7,
+  "repaired": 4
+ },
+ "member_intervals_without_series": 351
+}

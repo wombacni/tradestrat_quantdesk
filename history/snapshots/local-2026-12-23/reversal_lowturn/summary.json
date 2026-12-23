@@ -1,0 +1,92 @@
+{
+ "id": "reversal_lowturn",
+ "name": "One-month reversal in quietly traded large stocks, earnings days taken out",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Since 2019, buying last month's losers against their industry among quietly traded S&P 500 stocks did not beat simply holding those quiet stocks once costs were doubled, and the signal barely ranked them. It earned less than SPY.",
+ "metric": "sharpe",
+ "point": 0.7525271653241756,
+ "lo": 0.22128408844982722,
+ "hi": 1.3424489642475688,
+ "double_cost": 0.6835846646968834,
+ "deflated_sharpe": 0.898646,
+ "n_trials": 20,
+ "period": [
+  "2011-01-03",
+  "2018-12-31"
+ ],
+ "source": "Local research store: daily closes and volumes of S&P 500 members with the delisted-stock set; SEC share counts, results filings and industry codes",
+ "run_date": "2026-12-23",
+ "universe": "S&P 500 members as of each date with a filed share count and results filing; SPY",
+ "benchmark": "Equal weight of the same low-turnover stocks",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier C (cap B), falsified. 2019 to 2026: 12.7% a year, Sharpe 0.57; the same quiet stocks 12.2% and 0.58; SPY 15.6% and 0.70.",
+  "The failed test is narrow: at double cost the book's mean month was 0.003 points below the quiet stocks'."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.7525271653241756,
+ "total_sharpe": 0.7835765518802891,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "family": "stock_reversal",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-11"
+  ],
+  "point": 0.5734998180888612,
+  "lo": 0.1129632998928271,
+  "hi": 1.2065871832708703,
+  "read_count": 1,
+  "double_cost": 0.5217278483215747,
+  "excess_sharpe": 0.5734998180888612,
+  "total_sharpe": 0.7213850001416461,
+  "alpha_ann": null,
+  "alpha_t": null,
+  "beta": null
+ },
+ "tier": "C",
+ "tier_cap": "B",
+ "criteria_failed": [
+  3,
+  4,
+  6
+ ],
+ "criteria_missing": [
+  9
+ ],
+ "criteria": {
+  "1": "Passed: published evidence listed, judgement: True.",
+  "2": "Passed: Sharpe 0.75 (95% 0.23 to 1.34), at double cost 0.68, lag 1.",
+  "3": "Failed: alpha t -1.10 against the benchmark (needed 2.0); reported only: -0.05 against the factors.",
+  "4": "Failed: deflated Sharpe 0.90 on 18 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3883 trials of the programme the deflated Sharpe is 0.02.",
+  "5": "Passed: locked Sharpe 0.57 against 0.75 in development.",
+  "6": "Failed: 0 of 2 replicate: french_big_losers (Sharpe 0.10, t 1.05, lag 0: an upper bound, not counted), osap_streversal_losers (Sharpe 0.01, t 0.07).",
+  "7": "Passed: 100% of the grid positive, largest year 34% of the total excess growth, without the best 10 days +51.1%.",
+  "8": "Passed: declared: True, whole-share Sharpe 0.75.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.864604,
+ "falsifiers_met": [
+  "2_book_not_above_baseline_at_double_cost"
+ ],
+ "result_doc": "docs/research/next-level/results/reversal_lowturn/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier C, buying last month's losers among quiet large stocks did not beat holding those quiet stocks since 2019 at double cost, and the signal barely ranked them."
+ }
+}

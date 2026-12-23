@@ -1,0 +1,95 @@
+{
+ "id": "turnover_continuation",
+ "name": "One-month continuation in heavily traded large stocks",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Since 2019, buying last month's winners among heavily traded S&P 500 stocks did not beat simply holding those heavily traded stocks, and last month's return ranked them no better than it ranked quiet stocks. It also earned less than SPY.",
+ "metric": "sharpe",
+ "point": 0.5312017647086846,
+ "lo": -0.054904443350863474,
+ "hi": 1.186270323658926,
+ "double_cost": 0.48093400238085743,
+ "deflated_sharpe": 0.837953,
+ "n_trials": 29,
+ "period": [
+  "2011-01-03",
+  "2018-12-31"
+ ],
+ "source": "Local research store: daily closes and volumes of S&P 500 members with the delisted-stock set; SEC share counts, results filings and industry codes",
+ "run_date": "2026-12-23",
+ "universe": "S&P 500 members as of each date with a filed share count and results filing; SPY",
+ "benchmark": "Equal weight of the same high-turnover stocks",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier C (cap B), falsified. 2019 to 2026: 14.1% a year, Sharpe 0.54; the same heavily traded stocks 14.5% and 0.55; SPY 15.6% and 0.70.",
+  "Eight years with about 14% tracking error cannot detect a small lead."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.5312017647086846,
+ "total_sharpe": 0.5534171375967818,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "family": "stock_reversal",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-11"
+  ],
+  "point": 0.5370306504053941,
+  "lo": -0.048738285976146545,
+  "hi": 1.1759626321339367,
+  "read_count": 1,
+  "double_cost": 0.4974443472365737,
+  "excess_sharpe": 0.5370306504053941,
+  "total_sharpe": 0.6496839668505262,
+  "alpha_ann": null,
+  "alpha_t": null,
+  "beta": null
+ },
+ "tier": "C",
+ "tier_cap": "B",
+ "criteria_failed": [
+  2,
+  3,
+  4,
+  6,
+  7
+ ],
+ "criteria_missing": [
+  9
+ ],
+ "criteria": {
+  "1": "Passed: published evidence listed, judgement: True.",
+  "2": "Failed: Sharpe 0.53 (95% -0.07 to 1.21), at double cost 0.48, lag 1.",
+  "3": "Failed: alpha t 0.36 against the benchmark (needed 2.0); reported only: -0.24 against the factors.",
+  "4": "Failed: deflated Sharpe 0.84 on 27 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 4101 trials of the programme the deflated Sharpe is 0.00.",
+  "5": "Passed: locked Sharpe 0.54 against 0.53 in development.",
+  "6": "Failed: 0 of 1 replicate: french_big_winners (Sharpe -0.24, t -2.36, lag 0: an upper bound, not counted).",
+  "7": "Failed: 100% of the grid positive, largest year 51% of the total excess growth, without the best 10 days +20.1%.",
+  "8": "Passed: declared: True, whole-share Sharpe 0.53.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.358347,
+ "falsifiers_met": [
+  "1_correlation_difference_not_positive",
+  "2_book_not_above_baseline_at_double_cost"
+ ],
+ "result_doc": "docs/research/next-level/results/turnover_continuation/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier C, buying last month's winners among heavily traded large stocks did not beat holding those heavily traded stocks since 2019, and last month's return ranked them no better than it ranked quiet stocks."
+ }
+}

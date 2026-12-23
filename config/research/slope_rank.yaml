@@ -1,0 +1,24 @@
+# slope_rank: constants of the frozen rule (docs/research/next-level/prereg/slope_rank.md).
+# Not tunable: a changed value is a different rule. Grid, costs and periods are in the
+# front matter of the pre-registration.
+score: {window: 90, year: 252}        # ln(close) on 0..89; (exp(252 b) - 1) x R-squared
+filters: {average: 100, gap: 0.15, gap_window: 90}
+eligible: {closes: 100, window: 102}  # closes in the last so many sessions
+atr: 20
+risk: 0.001                           # weight = risk x close / ATR
+top_share: 0.2
+index_average: 200
+week_anchor: "2001-01-03"             # the Wednesday of the week of Monday 1 Jan 2001
+dead_after: 5                         # sessions without a close: the book writes the position off
+plain: {lookback: 252, skip: 21, closes: 253}
+delisting: {headline: -0.30, beside: 0.0}
+index_bps: 2
+board_first_fill: "2002-02-01"        # ndx_leaders on S&P 500 members, unchanged
+sets:
+  five_foreign_indices:
+    first_fill: "2008-01-02"
+    cost_bps: 10
+    countries: [GB, JP, CA, DE, FR]
+  french_49_industries_1927_1999:
+    first_fill: "1927-07-01"
+    market: Mkt

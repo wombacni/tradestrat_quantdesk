@@ -1,0 +1,190 @@
+{
+ "id": "pre_announce",
+ "reader": "reader-sonnet-pre_announce",
+ "prereg_sha256": "1712122beb2ce4a44679508aeddbefdd238d082f82537511769484991c202ce8",
+ "frozen_commit": "32782fe67d6a8bb80f06dadd8862f9b76361644e",
+ "code_commit_of_the_reads": "8b62e79df1ba1f0da8672111dbaa6fafedbc9d8c",
+ "built_from": "saved paths in data/store/nl_results/pre_announce (not in git)",
+ "stage": "replication",
+ "full_numbers": "replication.json",
+ "replication": {
+  "window": [
+   "2019-01-02",
+   "2026-10-30"
+  ],
+  "book_grid_average": {
+   "cagr": 0.124465,
+   "sharpe": 0.696406,
+   "lo": 0.059252,
+   "hi": 1.350853,
+   "largest_loss": -0.230742,
+   "mean_exposure": 0.508541
+  },
+  "baseline": {
+   "cagr": 0.105332,
+   "sharpe": 0.693246,
+   "lo": 0.149961,
+   "hi": 1.271187,
+   "largest_loss": -0.155556,
+   "mean_exposure": 0.508541
+  },
+  "spy": {
+   "cagr": 0.169022,
+   "sharpe": 0.764438,
+   "lo": 0.213756,
+   "hi": 1.450466,
+   "largest_loss": -0.337173,
+   "mean_exposure": 1.0
+  },
+  "iwm": {
+   "cagr": 0.112192,
+   "sharpe": 0.440764,
+   "lo": -0.144027,
+   "hi": 1.102653,
+   "largest_loss": -0.410724,
+   "mean_exposure": 1.0
+  },
+  "book_minus_baseline": {
+   "5bp": {
+    "cagr": 0.124465,
+    "cagr_baseline": 0.105332,
+    "sharpe_difference": 0.003161,
+    "lo": -0.255548,
+    "hi": 0.290067,
+    "mean_return_difference_a_year": 0.020945,
+    "t_mean_difference": 0.889201,
+    "cagr_difference": 0.019133
+   },
+   "15bp": {
+    "cagr": 0.110919,
+    "cagr_baseline": 0.105332,
+    "sharpe_difference": -0.082265,
+    "lo": -0.340463,
+    "hi": 0.200049,
+    "mean_return_difference_a_year": 0.008841,
+    "t_mean_difference": 0.375091,
+    "cagr_difference": 0.005587
+   },
+   "30bp": {
+    "cagr": 0.090879,
+    "cagr_baseline": 0.105332,
+    "sharpe_difference": -0.210637,
+    "lo": -0.471493,
+    "hi": 0.067578,
+    "mean_return_difference_a_year": -0.009315,
+    "t_mean_difference": -0.393412,
+    "cagr_difference": -0.014453
+   }
+  },
+  "all_expected": {
+   "cagr": 0.114154,
+   "sharpe": 0.709252,
+   "lo": 0.168562,
+   "hi": 1.345661,
+   "largest_loss": -0.16644,
+   "mean_exposure": 0.511781
+  },
+  "control_non_announcers": {
+   "cagr": 0.079271,
+   "sharpe": 0.426346,
+   "lo": -0.108106,
+   "hi": 0.993352,
+   "largest_loss": -0.202594,
+   "mean_exposure": 0.483478
+  },
+  "readings": {
+   "all_regular": {
+    "pooled_mean": 0.004192,
+    "pooled_t": 1.506992,
+    "se": 0.002782,
+    "n": 13135,
+    "months": 94,
+    "announcer_mean": 0.021266,
+    "non_announcer_mean": 0.007377,
+    "monthly_difference_of_means": 0.00421,
+    "monthly_t": 1.537143,
+    "monthly_months": 94
+   },
+   "top_fifth_conc_1": {
+    "pooled_mean": 0.003637,
+    "pooled_t": 0.731257,
+    "se": 0.004974,
+    "n": 2277,
+    "months": 94,
+    "announcer_mean": 0.019797,
+    "non_announcer_mean": 0.008842,
+    "monthly_difference_of_means": 0.005521,
+    "monthly_t": 1.204436,
+    "monthly_months": 94
+   },
+   "top_fifth_conc_4": {
+    "pooled_mean": 0.003345,
+    "pooled_t": 0.683168,
+    "se": 0.004897,
+    "n": 1656,
+    "months": 94,
+    "announcer_mean": 0.019165,
+    "non_announcer_mean": 0.011074,
+    "monthly_difference_of_means": 0.003413,
+    "monthly_t": 0.83936,
+    "monthly_months": 94
+   },
+   "top_fifth_mean_of_cells": 0.003491,
+   "bottom_fifth_conc_1": {
+    "pooled_mean": 0.015079,
+    "pooled_t": 2.62785,
+    "se": 0.005738,
+    "n": 2507,
+    "months": 77,
+    "announcer_mean": 0.028948,
+    "non_announcer_mean": 0.0059,
+    "monthly_difference_of_means": 0.01747,
+    "monthly_t": 2.136499,
+    "monthly_months": 77
+   },
+   "bottom_fifth_conc_4": {
+    "pooled_mean": 0.003601,
+    "pooled_t": 0.702215,
+    "se": 0.005128,
+    "n": 1753,
+    "months": 62,
+    "announcer_mean": 0.02123,
+    "non_announcer_mean": 0.004502,
+    "monthly_difference_of_means": 0.00972,
+    "monthly_t": 1.144952,
+    "monthly_months": 62
+   },
+   "bottom_fifth_mean_of_cells": 0.00934
+  },
+  "hindsight": {
+   "share_of_expected_with_a_release_in_m": 0.86654,
+   "share_of_non_announcers_with_a_release_in_m": 0.052265,
+   "conc_1": {
+    "book_name_months": 2142,
+    "share_of_book_names_with_a_release_in_m": 0.898693,
+    "reported_in_m": 1925,
+    "mean_return_to_close_of_day_minus_2": 0.008185,
+    "mean_return_days_minus_1_to_plus_1": 0.004973,
+    "mean_return_after_day_plus_1": 0.006701,
+    "top_fifth_share_releasing_in_mar_jun_sep_dec": 0.168702,
+    "all_with_c_share_releasing_in_mar_jun_sep_dec": 0.047791
+   },
+   "conc_4": {
+    "book_name_months": 1650,
+    "share_of_book_names_with_a_release_in_m": 0.893333,
+    "reported_in_m": 1474,
+    "mean_return_to_close_of_day_minus_2": 0.010548,
+    "mean_return_days_minus_1_to_plus_1": 0.00605,
+    "mean_return_after_day_plus_1": 0.00274,
+    "top_fifth_share_releasing_in_mar_jun_sep_dec": 0.169077,
+    "all_with_c_share_releasing_in_mar_jun_sep_dec": 0.042269
+   }
+  }
+ },
+ "verdict": {
+  "4_pooled_difference_all_regular": 0.004192,
+  "4_falsified": false,
+  "criterion_6": true,
+  "t": 1.506992
+ }
+}

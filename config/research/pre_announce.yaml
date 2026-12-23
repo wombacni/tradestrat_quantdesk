@@ -1,0 +1,30 @@
+# pre_announce: the constants of the frozen rule (docs/research/next-level/prereg/pre_announce.md).
+# Not tunable: a changed value is a different rule. Members, series, delisting, baseline window and
+# the eligibility numbers are those of config/research/earn_reaction.yaml. Grid (conc_years), costs
+# and periods stay in the front matter of the pre-registration.
+
+releases:
+  form: 8-K                       # every session flag; one per CIK and day 0
+  regular_days: 365               # day 0 in the 365 days to D
+  regular_count: 4                # exactly
+  expect_after_days: 364          # day 0 plus this lies in month m
+  quiet_days: 30                  # no release with day 0 in the 30 days to D
+
+concentration:
+  lag_months: 3                   # the window ends with month m-4
+  min_sessions: 15                # a month counts with at least this many sessions
+  # months in the window W by cell; for cell 4 the first entry whose month is reached
+  windows:
+    1: [["1900-01", 12]]
+    4: [["2015-07", 48], ["2014-07", 36], ["2013-07", 24], ["1900-01", 12]]
+  top_percentile: 80
+  bottom_percentile: 20
+
+book:
+  slots: 40
+  weight_each: 0.025
+  capital: 100000                 # whole-share run
+
+calendar_report_days: 150         # item 2.02 filings without a calendar row, days to D
+quarter_months: [3, 6, 9, 12]
+history: "2010-06-01"             # first day of every fetch: cell 4 needs volume from April 2011

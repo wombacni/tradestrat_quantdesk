@@ -1,0 +1,168 @@
+{
+ "sessions": {
+  "first": "2000-01-03",
+  "last": "2018-12-31",
+  "sessions": 4779,
+  "planned_but_absent": [],
+  "unforeseen_closures": [
+   "2001-09-11",
+   "2001-09-12",
+   "2001-09-13",
+   "2001-09-14",
+   "2012-10-29",
+   "2012-10-30"
+  ],
+  "dates_outside_calendar": [],
+  "duplicates": 0
+ },
+ "decision_months_from_first_training": 84,
+ "first_month_with_stocks": "2001-01-31",
+ "eligible_min": 380,
+ "eligible_median": 423.5,
+ "eligible_max": 485,
+ "eligible_median_2001_2011_store_row": 277.5,
+ "year_ends": {
+  "2012": {
+   "member_columns": 400,
+   "with_close": 400,
+   "eligible": 391,
+   "eligible_from_delisted_set": 27
+  },
+  "2013": {
+   "member_columns": 410,
+   "with_close": 410,
+   "eligible": 402,
+   "eligible_from_delisted_set": 31
+  },
+  "2014": {
+   "member_columns": 417,
+   "with_close": 417,
+   "eligible": 415,
+   "eligible_from_delisted_set": 31
+  },
+  "2015": {
+   "member_columns": 436,
+   "with_close": 436,
+   "eligible": 430,
+   "eligible_from_delisted_set": 34
+  },
+  "2016": {
+   "member_columns": 458,
+   "with_close": 458,
+   "eligible": 454,
+   "eligible_from_delisted_set": 39
+  },
+  "2017": {
+   "member_columns": 473,
+   "with_close": 473,
+   "eligible": 471,
+   "eligible_from_delisted_set": 39
+  },
+  "2018": {
+   "member_columns": 500,
+   "with_close": 500,
+   "eligible": 485,
+   "eligible_from_delisted_set": 41
+  }
+ },
+ "non_positive_prices": 0,
+ "bench_missing_days": 0,
+ "rule_r1": {
+  "delisted_set_columns": 80,
+  "hole_runs_by_length_in_sessions": {
+   "1": 415,
+   "2": 7,
+   "6": 6,
+   "11": 3
+  },
+  "holes_inside_a_series": 498,
+  "holes_carried": 447,
+  "holes_left_longer_than_two_sessions": 51,
+  "columns_with_a_hole_left": 3,
+  "member_days_carried": 311,
+  "dates_with_ten_or_more_members_carried": {
+   "2011-05-05": 30,
+   "2013-11-29": 32,
+   "2014-08-19": 16,
+   "2014-08-21": 13,
+   "2014-09-18": 11,
+   "2014-10-24": 31,
+   "2018-11-01": 25,
+   "2018-11-06": 58,
+   "2018-12-27": 38
+  },
+  "month_ends_with_members_carried": {
+   "2013-11-29": 32,
+   "2014-09-30": 3,
+   "2015-06-30": 4
+  },
+  "fill_days_without_a_close_for_members": {
+   "2014-10-01": 3,
+   "2017-07-03": 2,
+   "2018-11-01": 25
+  },
+  "store_holes_inside_a_series": 0,
+  "cells_carried_after_a_series_ended": 22,
+  "member_days_carried_after_a_series_ended": 0
+ },
+ "rule_r2": [
+  {
+   "column": "ALXN.dl",
+   "date": "2011-05-23",
+   "raw_move": -0.505,
+   "n": null,
+   "class": "set to zero by the joined panel (within 1% of a split ratio)"
+  },
+  {
+   "column": "CERN.dl",
+   "date": "2011-06-27",
+   "raw_move": -0.492,
+   "n": 2,
+   "class": "unrecorded split (rule R2): level rescaled"
+  },
+  {
+   "column": "CERN.dl",
+   "date": "2013-07-01",
+   "raw_move": -0.493,
+   "n": 2,
+   "class": "unrecorded split (rule R2): level rescaled"
+  },
+  {
+   "column": "COG.dl",
+   "date": "2012-01-26",
+   "raw_move": -0.513,
+   "n": 2,
+   "class": "unrecorded split (rule R2): level rescaled"
+  },
+  {
+   "column": "COG.dl",
+   "date": "2013-08-15",
+   "raw_move": -0.495,
+   "n": null,
+   "class": "set to zero by the joined panel (within 1% of a split ratio)"
+  },
+  {
+   "column": "DISCA.dl",
+   "date": "2014-08-07",
+   "raw_move": -0.506,
+   "n": 2,
+   "class": "unrecorded split (rule R2): level rescaled"
+  },
+  {
+   "column": "DISCK.dl",
+   "date": "2014-08-07",
+   "raw_move": -0.51,
+   "n": 2,
+   "class": "unrecorded split (rule R2): level rescaled"
+  },
+  {
+   "column": "RHT.dl",
+   "date": "2018-10-29",
+   "raw_move": 0.454,
+   "n": null,
+   "class": "left as a real move: no whole split ratio within 10%"
+  }
+ ],
+ "member_labels_without_series": 351,
+ "problems": []
+}

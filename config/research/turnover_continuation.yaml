@@ -1,0 +1,19 @@
+# turnover_continuation: constants of the frozen rule
+# (docs/research/next-level/prereg/turnover_continuation.md). Not tunable: a changed value here is a
+# different rule. Grid, costs and periods are read from the front matter of the pre-registration.
+# The universe (eligibility, share counts, events, identity) is reversal_lowturn's, imported.
+
+bench: SPY
+signal:
+  turnover_sessions: 21          # TO1: mean over t-20..t
+  turnover_min_observations: 14
+  momentum_from: 252             # plain 12-1: P(t-21)/P(t-252) - 1, every close needed
+  momentum_to: 21
+book:
+  best_fraction: 0.2             # of the high-turnover group
+rank:
+  group_cut: 0.4                 # H and L of the first reading; 0.2 beside
+technology_sector_code: TECH     # reading 5: the filed (SIC based) sector, not GICS
+delisting:
+  headline: -0.30
+  beside: [0.0, -1.0]

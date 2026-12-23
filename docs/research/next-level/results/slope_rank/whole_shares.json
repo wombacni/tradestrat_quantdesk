@@ -1,0 +1,32 @@
+{
+ "id": "slope_rank",
+ "reader": "reader-sonnet-slope_rank",
+ "capital": 100000,
+ "prices": "total-return levels (adjusted), so share counts are approximate",
+ "phases": {
+  "0": {
+   "sharpe": 0.590337,
+   "comparison": {
+    "tracking_difference": -4.1e-05,
+    "tracking_error": 0.000509,
+    "correlation": 0.999997,
+    "mean_abs_weight_error": 0.001974,
+    "targets_rounded_to_zero": 0,
+    "nonzero_targets": 14782,
+    "cash_drag": 0.001723
+   }
+  },
+  "1": {
+   "sharpe": 0.534983,
+   "comparison": {
+    "tracking_difference": -6e-06,
+    "tracking_error": 0.00058,
+    "correlation": 0.999996,
+    "mean_abs_weight_error": 0.002084,
+    "targets_rounded_to_zero": 0,
+    "nonzero_targets": 14894,
+    "cash_drag": 0.001813
+   }
+  }
+ }
+}

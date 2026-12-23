@@ -1,0 +1,12 @@
+# Constants of the intraday_band test (docs/research/next-level/prereg/intraday_band.md, frozen 0af7c6b2).
+rule: {lookback: 14, step_minutes: 30, target_vol: 0.02, vol_days: 14, cap: 1.5, paper_cap: 4.0}
+us: {open: "09:30", vwap: volume}
+dax: {open: "09:00", close: "17:30", vwap: equal}
+costs:
+  base_bps: 1.0          # per side on traded value; double = 2x
+  best_bps: 0.5
+  per_share: 0.0135      # dollars a share a side: half spread 0.005 + slippage 0.005 + commission 0.0035
+  paper_per_share: 0.0045
+  dax_points: 1.5        # index points a side; double = 3
+daily_from: "2015-06-01"
+bootstrap: {draws: 5000, seed: 0}

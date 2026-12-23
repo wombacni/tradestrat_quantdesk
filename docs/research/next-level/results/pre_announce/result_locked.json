@@ -1,0 +1,382 @@
+{
+ "id": "pre_announce",
+ "reader": "reader-sonnet-pre_announce",
+ "prereg_sha256": "1712122beb2ce4a44679508aeddbefdd238d082f82537511769484991c202ce8",
+ "frozen_commit": "32782fe67d6a8bb80f06dadd8862f9b76361644e",
+ "code_commit_of_the_reads": "8b62e79df1ba1f0da8672111dbaa6fafedbc9d8c",
+ "built_from": "saved paths in data/store/nl_results/pre_announce (not in git)",
+ "stage": "development and locked, with the reader's verdict",
+ "full_numbers": "result.json, locked.json",
+ "development": {
+  "window": [
+   "2012-07-02",
+   "2018-12-31"
+  ],
+  "book_grid_average": {
+   "cagr": 0.038546,
+   "sharpe": 0.3157,
+   "lo": -0.334623,
+   "hi": 0.943008,
+   "largest_loss": -0.195433,
+   "mean_exposure": 0.70619
+  },
+  "baseline": {
+   "cagr": 0.080535,
+   "sharpe": 0.687225,
+   "lo": 0.004372,
+   "hi": 1.380838,
+   "largest_loss": -0.16631,
+   "mean_exposure": 0.70619
+  },
+  "spy": {
+   "cagr": 0.120646,
+   "sharpe": 0.913281,
+   "lo": 0.302161,
+   "hi": 1.625507,
+   "largest_loss": -0.193489,
+   "mean_exposure": 1.0
+  },
+  "iwm": {
+   "cagr": 0.099355,
+   "sharpe": 0.643178,
+   "lo": -0.086693,
+   "hi": 1.36835,
+   "largest_loss": -0.268083,
+   "mean_exposure": 1.0
+  },
+  "book_minus_baseline": {
+   "5bp": {
+    "cagr": 0.056077,
+    "cagr_baseline": 0.080535,
+    "sharpe_difference": -0.24211,
+    "lo": -0.516427,
+    "hi": 0.025293,
+    "mean_return_difference_a_year": -0.021068,
+    "t_mean_difference": -1.054631,
+    "cagr_difference": -0.024458
+   },
+   "15bp": {
+    "cagr": 0.038546,
+    "cagr_baseline": 0.080535,
+    "sharpe_difference": -0.371524,
+    "lo": -0.648316,
+    "hi": -0.104257,
+    "mean_return_difference_a_year": -0.037781,
+    "t_mean_difference": -1.878435,
+    "cagr_difference": -0.041989
+   },
+   "30bp": {
+    "cagr": 0.012746,
+    "cagr_baseline": 0.080535,
+    "sharpe_difference": -0.56515,
+    "lo": -0.849568,
+    "hi": -0.293295,
+    "mean_return_difference_a_year": -0.062852,
+    "t_mean_difference": -3.059848,
+    "cagr_difference": -0.067789
+   }
+  },
+  "all_expected": {
+   "cagr": 0.059698,
+   "sharpe": 0.51638,
+   "lo": -0.139718,
+   "hi": 1.178267,
+   "largest_loss": -0.175996,
+   "mean_exposure": 0.705767
+  },
+  "control_non_announcers": {
+   "cagr": 0.053211,
+   "sharpe": 0.440751,
+   "lo": -0.233145,
+   "hi": 1.13978,
+   "largest_loss": -0.20771,
+   "mean_exposure": 0.678237
+  },
+  "readings": {
+   "all_regular": {
+    "pooled_mean": 0.001135,
+    "pooled_t": 0.735031,
+    "se": 0.001544,
+    "n": 18289,
+    "months": 78,
+    "announcer_mean": 0.011624,
+    "non_announcer_mean": 0.005614,
+    "monthly_difference_of_means": 0.000597,
+    "monthly_t": 0.368731,
+    "monthly_months": 78
+   },
+   "top_fifth_conc_1": {
+    "pooled_mean": 0.000144,
+    "pooled_t": 0.046305,
+    "se": 0.003106,
+    "n": 3221,
+    "months": 78,
+    "announcer_mean": 0.009734,
+    "non_announcer_mean": 0.004874,
+    "monthly_difference_of_means": -0.003354,
+    "monthly_t": -1.309285,
+    "monthly_months": 78
+   },
+   "top_fifth_conc_4": {
+    "pooled_mean": -0.001193,
+    "pooled_t": -0.364248,
+    "se": 0.003275,
+    "n": 2374,
+    "months": 78,
+    "announcer_mean": 0.007928,
+    "non_announcer_mean": 0.008758,
+    "monthly_difference_of_means": -0.002069,
+    "monthly_t": -0.688582,
+    "monthly_months": 78
+   },
+   "top_fifth_mean_of_cells": -0.000525,
+   "bottom_fifth_conc_1": {
+    "pooled_mean": 0.003074,
+    "pooled_t": 1.164925,
+    "se": 0.002639,
+    "n": 3358,
+    "months": 71,
+    "announcer_mean": 0.01237,
+    "non_announcer_mean": 0.004548,
+    "monthly_difference_of_means": 0.000567,
+    "monthly_t": 0.102369,
+    "monthly_months": 71
+   },
+   "bottom_fifth_conc_4": {
+    "pooled_mean": 0.003517,
+    "pooled_t": 1.056788,
+    "se": 0.003328,
+    "n": 2367,
+    "months": 63,
+    "announcer_mean": 0.011798,
+    "non_announcer_mean": 0.00581,
+    "monthly_difference_of_means": -0.000128,
+    "monthly_t": -0.03004,
+    "monthly_months": 63
+   },
+   "bottom_fifth_mean_of_cells": 0.003296
+  },
+  "hindsight": {
+   "share_of_expected_with_a_release_in_m": 0.881021,
+   "share_of_non_announcers_with_a_release_in_m": 0.06023,
+   "conc_1": {
+    "book_name_months": 2275,
+    "share_of_book_names_with_a_release_in_m": 0.882637,
+    "reported_in_m": 2008,
+    "mean_return_to_close_of_day_minus_2": 0.002348,
+    "mean_return_days_minus_1_to_plus_1": 0.00194,
+    "mean_return_after_day_plus_1": 0.007355,
+    "top_fifth_share_releasing_in_mar_jun_sep_dec": 0.071146,
+    "all_with_c_share_releasing_in_mar_jun_sep_dec": 0.024376
+   },
+   "conc_4": {
+    "book_name_months": 2094,
+    "share_of_book_names_with_a_release_in_m": 0.883954,
+    "reported_in_m": 1851,
+    "mean_return_to_close_of_day_minus_2": 0.001908,
+    "mean_return_days_minus_1_to_plus_1": 0.00225,
+    "mean_return_after_day_plus_1": 0.00521,
+    "top_fifth_share_releasing_in_mar_jun_sep_dec": 0.062239,
+    "all_with_c_share_releasing_in_mar_jun_sep_dec": 0.020673
+   }
+  }
+ },
+ "locked": {
+  "window": [
+   "2019-01-02",
+   "2026-10-30"
+  ],
+  "book_grid_average": {
+   "cagr": 0.061303,
+   "sharpe": 0.251121,
+   "lo": -0.400707,
+   "hi": 0.984771,
+   "largest_loss": -0.431665,
+   "mean_exposure": 0.8746
+  },
+  "baseline": {
+   "cagr": 0.104836,
+   "sharpe": 0.443842,
+   "lo": -0.113476,
+   "hi": 1.093596,
+   "largest_loss": -0.369401,
+   "mean_exposure": 0.8746
+  },
+  "spy": {
+   "cagr": 0.169022,
+   "sharpe": 0.764438,
+   "lo": 0.213756,
+   "hi": 1.450466,
+   "largest_loss": -0.337173,
+   "mean_exposure": 1.0
+  },
+  "iwm": {
+   "cagr": 0.112192,
+   "sharpe": 0.440764,
+   "lo": -0.144027,
+   "hi": 1.102653,
+   "largest_loss": -0.410724,
+   "mean_exposure": 1.0
+  },
+  "book_minus_baseline": {
+   "5bp": {
+    "cagr": 0.083159,
+    "cagr_baseline": 0.104836,
+    "sharpe_difference": -0.106591,
+    "lo": -0.372549,
+    "hi": 0.155899,
+    "mean_return_difference_a_year": -0.014282,
+    "t_mean_difference": -0.473048,
+    "cagr_difference": -0.021677
+   },
+   "15bp": {
+    "cagr": 0.061303,
+    "cagr_baseline": 0.104836,
+    "sharpe_difference": -0.192721,
+    "lo": -0.46071,
+    "hi": 0.063624,
+    "mean_return_difference_a_year": -0.034588,
+    "t_mean_difference": -1.144036,
+    "cagr_difference": -0.043533
+   },
+   "30bp": {
+    "cagr": 0.029275,
+    "cagr_baseline": 0.104836,
+    "sharpe_difference": -0.321567,
+    "lo": -0.594626,
+    "hi": -0.074065,
+    "mean_return_difference_a_year": -0.065046,
+    "t_mean_difference": -2.135012,
+    "cagr_difference": -0.075561
+   }
+  },
+  "all_expected": {
+   "cagr": 0.07378,
+   "sharpe": 0.306037,
+   "lo": -0.274973,
+   "hi": 0.957867,
+   "largest_loss": -0.388273,
+   "mean_exposure": 0.86085
+  },
+  "control_non_announcers": {
+   "cagr": 0.062955,
+   "sharpe": 0.257375,
+   "lo": -0.323241,
+   "hi": 0.86351,
+   "largest_loss": -0.420877,
+   "mean_exposure": 0.862446
+  },
+  "readings": {
+   "all_regular": {
+    "pooled_mean": 0.002875,
+    "pooled_t": 1.559047,
+    "se": 0.001844,
+    "n": 32129,
+    "months": 94,
+    "announcer_mean": 0.016908,
+    "non_announcer_mean": 0.006518,
+    "monthly_difference_of_means": 0.000857,
+    "monthly_t": 0.430014,
+    "monthly_months": 94
+   },
+   "top_fifth_conc_1": {
+    "pooled_mean": 0.000476,
+    "pooled_t": 0.152412,
+    "se": 0.003122,
+    "n": 5416,
+    "months": 94,
+    "announcer_mean": 0.011228,
+    "non_announcer_mean": 0.007729,
+    "monthly_difference_of_means": -4.7e-05,
+    "monthly_t": -0.016415,
+    "monthly_months": 94
+   },
+   "top_fifth_conc_4": {
+    "pooled_mean": 0.000786,
+    "pooled_t": 0.255815,
+    "se": 0.003071,
+    "n": 3265,
+    "months": 94,
+    "announcer_mean": 0.014056,
+    "non_announcer_mean": 0.010413,
+    "monthly_difference_of_means": -0.000318,
+    "monthly_t": -0.107539,
+    "monthly_months": 94
+   },
+   "top_fifth_mean_of_cells": 0.000631,
+   "bottom_fifth_conc_1": {
+    "pooled_mean": 0.006726,
+    "pooled_t": 1.6206,
+    "se": 0.004151,
+    "n": 5991,
+    "months": 85,
+    "announcer_mean": 0.021728,
+    "non_announcer_mean": 0.003266,
+    "monthly_difference_of_means": 0.003675,
+    "monthly_t": 0.565152,
+    "monthly_months": 85
+   },
+   "bottom_fifth_conc_4": {
+    "pooled_mean": 0.004797,
+    "pooled_t": 1.127456,
+    "se": 0.004255,
+    "n": 3688,
+    "months": 76,
+    "announcer_mean": 0.020668,
+    "non_announcer_mean": 0.004298,
+    "monthly_difference_of_means": 0.006258,
+    "monthly_t": 0.692314,
+    "monthly_months": 76
+   },
+   "bottom_fifth_mean_of_cells": 0.005762
+  },
+  "hindsight": {
+   "share_of_expected_with_a_release_in_m": 0.868997,
+   "share_of_non_announcers_with_a_release_in_m": 0.065723,
+   "conc_1": {
+    "book_name_months": 3369,
+    "share_of_book_names_with_a_release_in_m": 0.876521,
+    "reported_in_m": 2953,
+    "mean_return_to_close_of_day_minus_2": 0.008644,
+    "mean_return_days_minus_1_to_plus_1": -0.000251,
+    "mean_return_after_day_plus_1": -0.001202,
+    "top_fifth_share_releasing_in_mar_jun_sep_dec": 0.124541,
+    "all_with_c_share_releasing_in_mar_jun_sep_dec": 0.02923
+   },
+   "conc_4": {
+    "book_name_months": 3020,
+    "share_of_book_names_with_a_release_in_m": 0.878477,
+    "reported_in_m": 2653,
+    "mean_return_to_close_of_day_minus_2": 0.00799,
+    "mean_return_days_minus_1_to_plus_1": 0.002272,
+    "mean_return_after_day_plus_1": 0.002245,
+    "top_fifth_share_releasing_in_mar_jun_sep_dec": 0.135651,
+    "all_with_c_share_releasing_in_mar_jun_sep_dec": 0.027859
+   }
+  }
+ },
+ "falsifiers": {
+  "1_expected_not_above_non_announcers": {
+   "met": false,
+   "pooled_difference_a_month": 0.002875
+  },
+  "2_book_not_above_baseline_15bp": {
+   "met": true,
+   "book_minus_baseline_a_year": -0.034588
+  },
+  "3_top_fifth_not_above_all_regular": {
+   "met": true,
+   "top_fifth_difference_a_month": 0.000631,
+   "all_regular_difference_a_month": 0.002875
+  },
+  "4_large_band_difference_not_positive": {
+   "met": false,
+   "pooled_difference_a_month": 0.004192,
+   "t": 1.506992
+  }
+ },
+ "falsifiers_met": [
+  "2_book_not_above_baseline_15bp",
+  "3_top_fifth_not_above_all_regular"
+ ]
+}

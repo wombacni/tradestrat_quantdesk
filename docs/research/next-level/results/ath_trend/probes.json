@@ -1,0 +1,185 @@
+{
+ "panel": [
+  4779,
+  676
+ ],
+ "rows": [
+  {
+   "signal": "signal",
+   "params": {
+    "what": "signal"
+   },
+   "passed": true,
+   "reacts": true,
+   "ok": true,
+   "message": "no look-ahead found at 10 dates",
+   "warnings": [
+    "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'open' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+   ],
+   "errors": [],
+   "cuts": 10,
+   "reacts_to": {
+    "prices": true,
+    "member": true,
+    "close_raw": true,
+    "open": false,
+    "high": true,
+    "low": true,
+    "factors": false
+   }
+  },
+  {
+   "signal": "priority",
+   "params": {
+    "what": "priority"
+   },
+   "passed": true,
+   "reacts": true,
+   "ok": true,
+   "message": "no look-ahead found at 10 dates",
+   "warnings": [
+    "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'open' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+   ],
+   "errors": [],
+   "cuts": 10,
+   "reacts_to": {
+    "prices": true,
+    "member": true,
+    "close_raw": true,
+    "open": false,
+    "high": true,
+    "low": true,
+    "factors": false
+   }
+  },
+  {
+   "signal": "eligible",
+   "params": {
+    "what": "eligible"
+   },
+   "passed": true,
+   "reacts": true,
+   "ok": true,
+   "message": "no look-ahead found at 10 dates",
+   "warnings": [
+    "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'open' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+   ],
+   "errors": [],
+   "cuts": 10,
+   "reacts_to": {
+    "prices": false,
+    "member": true,
+    "close_raw": true,
+    "open": false,
+    "high": true,
+    "low": true,
+    "factors": false
+   }
+  },
+  {
+   "signal": "stop_8",
+   "params": {
+    "what": "stop",
+    "stop_atr": 8
+   },
+   "passed": true,
+   "reacts": true,
+   "ok": true,
+   "message": "no look-ahead found at 10 dates",
+   "warnings": [
+    "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'open' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+   ],
+   "errors": [],
+   "cuts": 10,
+   "reacts_to": {
+    "prices": true,
+    "member": true,
+    "close_raw": true,
+    "open": false,
+    "high": true,
+    "low": true,
+    "factors": false
+   }
+  },
+  {
+   "signal": "stop_12",
+   "params": {
+    "what": "stop",
+    "stop_atr": 12
+   },
+   "passed": true,
+   "reacts": true,
+   "ok": true,
+   "message": "no look-ahead found at 10 dates",
+   "warnings": [
+    "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'open' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+   ],
+   "errors": [],
+   "cuts": 10,
+   "reacts_to": {
+    "prices": true,
+    "member": true,
+    "close_raw": true,
+    "open": false,
+    "high": true,
+    "low": true,
+    "factors": false
+   }
+  },
+  {
+   "signal": "stop_3",
+   "params": {
+    "what": "stop",
+    "stop_atr": 3
+   },
+   "passed": true,
+   "reacts": true,
+   "ok": true,
+   "message": "no look-ahead found at 10 dates",
+   "warnings": [
+    "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'open' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+    "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+   ],
+   "errors": [],
+   "cuts": 10,
+   "reacts_to": {
+    "prices": true,
+    "member": true,
+    "close_raw": true,
+    "open": false,
+    "high": true,
+    "low": true,
+    "factors": false
+   }
+  }
+ ]
+}

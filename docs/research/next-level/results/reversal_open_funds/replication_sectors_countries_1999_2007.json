@@ -1,0 +1,517 @@
+{
+ "id": "reversal_open_funds",
+ "stage": "replication sectors_countries_1999_2007",
+ "reader": "reader-sonnet-reversal_open_funds",
+ "prereg_sha256": "0aa39fba8d5fce7549b98d8b2ec4a74c738a87e608ed5cc7e308cee36e215b44",
+ "code": {
+  "commit": "3c74402a1dc3cbc9a7eabf289c358d44abfcde05",
+  "uncommitted": []
+ },
+ "window": [
+  "1999-01-04",
+  "2007-12-31"
+ ],
+ "books": {
+  "cells": {
+   "sharpe": 0.108894,
+   "lo": -0.43481,
+   "hi": 0.729614,
+   "sharpe_double_cost": -0.481812,
+   "cagr": 0.040605,
+   "cagr_double_cost": -0.031815,
+   "mean_excess_a_year": 0.013294,
+   "volatility": 0.122082,
+   "largest_loss": -0.327607,
+   "peak": "2000-09-11",
+   "trough": "2002-10-09",
+   "worst_day": -0.072662,
+   "worst_day_date": "2001-09-17",
+   "share_of_days_invested": 0.818744,
+   "mean_exposure": 0.438267,
+   "mean_exposure_when_invested": 0.535291,
+   "largest_exposure": 1.518542,
+   "turnover_a_year": 144.181139,
+   "cost_a_year": 0.072091,
+   "financing_a_year": 0.002391,
+   "first": "1999-01-04",
+   "last": "2007-12-31",
+   "n": 2262
+  },
+  "next_close": {
+   "sharpe": 0.116727,
+   "lo": -0.371895,
+   "hi": 0.656047,
+   "sharpe_double_cost": -0.457333,
+   "cagr": 0.041584,
+   "cagr_double_cost": -0.030425,
+   "mean_excess_a_year": 0.014567,
+   "volatility": 0.124798,
+   "largest_loss": -0.208018,
+   "peak": "2001-05-21",
+   "trough": "2001-09-21",
+   "worst_day": -0.068199,
+   "worst_day_date": "2001-09-17",
+   "share_of_days_invested": 0.818302,
+   "mean_exposure": 0.436126,
+   "mean_exposure_when_invested": 0.532965,
+   "largest_exposure": 1.501253,
+   "turnover_a_year": 143.193569,
+   "cost_a_year": 0.071597,
+   "financing_a_year": 0.002275,
+   "first": "1999-01-04",
+   "last": "2007-12-31",
+   "n": 2262
+  },
+  "twin": {
+   "sharpe": 0.399662,
+   "lo": -0.199537,
+   "hi": 1.063991,
+   "sharpe_double_cost": 0.397949,
+   "cagr": 0.062278,
+   "cagr_double_cost": 0.062145,
+   "mean_excess_a_year": 0.029118,
+   "volatility": 0.072856,
+   "largest_loss": -0.174833,
+   "peak": "2001-05-21",
+   "trough": "2002-10-09",
+   "worst_day": -0.02433,
+   "worst_day_date": "2001-09-17",
+   "share_of_days_invested": 0.999558,
+   "mean_exposure": 0.437924,
+   "mean_exposure_when_invested": 0.438117,
+   "largest_exposure": 0.458173,
+   "turnover_a_year": 0.250316,
+   "cost_a_year": 0.000125,
+   "financing_a_year": 0.0,
+   "first": "1999-01-04",
+   "last": "2007-12-31",
+   "n": 2262
+  }
+ },
+ "cells": {
+  "0.2": {
+   "sharpe": 0.060462,
+   "lo": -0.512951,
+   "hi": 0.656222,
+   "sharpe_double_cost": -0.593685,
+   "cagr": 0.034874,
+   "cagr_double_cost": -0.040689,
+   "mean_excess_a_year": 0.007006,
+   "volatility": 0.115869,
+   "largest_loss": -0.292416,
+   "peak": "2000-09-11",
+   "trough": "2002-07-23",
+   "worst_day": -0.050487,
+   "worst_day_date": "2001-09-17",
+   "share_of_days_invested": 0.721927,
+   "mean_exposure": 0.386542,
+   "mean_exposure_when_invested": 0.535431,
+   "largest_exposure": 1.519953,
+   "turnover_a_year": 151.535908,
+   "cost_a_year": 0.075768,
+   "financing_a_year": 0.001992,
+   "first": "1999-01-04",
+   "last": "2007-12-31",
+   "n": 2262
+  },
+  "0.5": {
+   "sharpe": 0.148425,
+   "lo": -0.406233,
+   "hi": 0.773947,
+   "sharpe_double_cost": -0.370181,
+   "cagr": 0.045823,
+   "cagr_double_cost": -0.023373,
+   "mean_excess_a_year": 0.019582,
+   "volatility": 0.131933,
+   "largest_loss": -0.372389,
+   "peak": "2001-02-15",
+   "trough": "2002-10-09",
+   "worst_day": -0.094837,
+   "worst_day_date": "2001-09-17",
+   "share_of_days_invested": 0.81786,
+   "mean_exposure": 0.489991,
+   "mean_exposure_when_invested": 0.599114,
+   "largest_exposure": 1.527794,
+   "turnover_a_year": 136.826371,
+   "cost_a_year": 0.068413,
+   "financing_a_year": 0.00279,
+   "first": "1999-01-04",
+   "last": "2007-12-31",
+   "n": 2262
+  }
+ },
+ "against": {
+  "next_close": {
+   "mean_a_year": -0.001273,
+   "t": -0.044824,
+   "ci95": [
+    -0.056953,
+    0.054407
+   ],
+   "mean_a_year_double_cost": -0.001764,
+   "sharpe_diff": -0.007834,
+   "sharpe_diff_lo": -0.50559,
+   "sharpe_diff_hi": 0.503326,
+   "cagr_gap": -0.000979,
+   "positive": false
+  },
+  "twin": {
+   "mean_a_year": -0.015824,
+   "t": -0.617977,
+   "ci95": [
+    -0.066011,
+    0.034363
+   ],
+   "mean_a_year_double_cost": -0.087826,
+   "sharpe_diff": -0.290768,
+   "sharpe_diff_lo": -0.668295,
+   "sharpe_diff_hi": 0.067269,
+   "cagr_gap": -0.021673,
+   "positive": false
+  }
+ },
+ "own_exposure": {
+  "0.2": 0.386542,
+  "0.5": 0.489991
+ },
+ "year_table": {
+  "cells": {
+   "1999": 0.134497,
+   "2000": -0.010669,
+   "2001": -0.167219,
+   "2002": -0.088556,
+   "2003": 0.25632,
+   "2004": 0.027619,
+   "2005": 0.008746,
+   "2006": 0.100604,
+   "2007": 0.170602
+  },
+  "next_close": {
+   "1999": 0.028704,
+   "2000": 0.030048,
+   "2001": -0.029064,
+   "2002": -0.062953,
+   "2003": 0.078836,
+   "2004": 0.109692,
+   "2005": 0.049985,
+   "2006": 0.205622,
+   "2007": -0.013327
+  },
+  "twin": {
+   "1999": 0.114736,
+   "2000": 0.012712,
+   "2001": -0.027642,
+   "2002": -0.078337,
+   "2003": 0.169013,
+   "2004": 0.081059,
+   "2005": 0.078279,
+   "2006": 0.13166,
+   "2007": 0.102419
+  }
+ },
+ "break_even": {
+  "mean_excess_before_costs_ann": 0.085423,
+  "cost_drag_ann": 0.072129,
+  "mean_excess_ann": 0.013294,
+  "ppy": 252,
+  "multiple": 1.184308,
+  "bps_per_side": null,
+  "mean_cost_bp_per_side": 5.0,
+  "break_even_bp_per_side": 5.921538
+ },
+ "trades": {
+  "0.2": {
+   "groups": {
+    "broad": {
+     "trades": 0,
+     "net_per_trade_bp": null,
+     "contribution": 0.0
+    },
+    "sectors": {
+     "trades": 3601,
+     "net_per_trade_bp": 3.701175,
+     "contribution": 0.16704
+    },
+    "countries": {
+     "trades": 1842,
+     "net_per_trade_bp": 0.66746,
+     "contribution": 0.016515
+    }
+   },
+   "trades": 5443,
+   "net_per_trade_bp": 2.674516,
+   "median_days": 1.0,
+   "refused": {
+    "max_positions": 114,
+    "max_gross": 26
+   }
+  },
+  "0.5": {
+   "groups": {
+    "broad": {
+     "trades": 0,
+     "net_per_trade_bp": null,
+     "contribution": 0.0
+    },
+    "sectors": {
+     "trades": 3266,
+     "net_per_trade_bp": 7.517433,
+     "contribution": 0.31465
+    },
+    "countries": {
+     "trades": 1651,
+     "net_per_trade_bp": 0.68736,
+     "contribution": 0.016659
+    }
+   },
+   "trades": 4917,
+   "net_per_trade_bp": 5.224073,
+   "median_days": 1.0,
+   "refused": {
+    "max_positions": 137,
+    "max_gross": 91
+   }
+  }
+ },
+ "statistic": {
+  "difference_a_year": -0.015824,
+  "t": -0.617977,
+  "ci95": [
+   -0.066011,
+   0.034363
+  ],
+  "positive": false
+ },
+ "falsifier_3": {
+  "falsified": true
+ },
+ "data_check": {
+  "window": [
+   "1999-01-04",
+   "2007-12-31"
+  ],
+  "sessions": 2262,
+  "duplicate_dates": 0,
+  "funds": {
+   "XLK": {
+    "first": "1999-01-04",
+    "sessions_with_price": 2262,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 0,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.049514,
+    "open_at_high_or_low_share": 0.181256,
+    "zero_volume_days": 0
+   },
+   "XLF": {
+    "first": "1999-01-04",
+    "sessions_with_price": 2262,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 0,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.056145,
+    "open_at_high_or_low_share": 0.236074,
+    "zero_volume_days": 0
+   },
+   "XLE": {
+    "first": "1999-01-04",
+    "sessions_with_price": 2262,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 0,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.044651,
+    "open_at_high_or_low_share": 0.214412,
+    "zero_volume_days": 0
+   },
+   "XLV": {
+    "first": "1999-01-04",
+    "sessions_with_price": 2262,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 0,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.059682,
+    "open_at_high_or_low_share": 0.327586,
+    "zero_volume_days": 0
+   },
+   "XLI": {
+    "first": "1999-01-04",
+    "sessions_with_price": 2262,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 1,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.054819,
+    "open_at_high_or_low_share": 0.351459,
+    "zero_volume_days": 1
+   },
+   "XLY": {
+    "first": "1999-01-04",
+    "sessions_with_price": 2262,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 0,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.058355,
+    "open_at_high_or_low_share": 0.300177,
+    "zero_volume_days": 0
+   },
+   "XLP": {
+    "first": "1999-01-04",
+    "sessions_with_price": 2262,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 0,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.07206,
+    "open_at_high_or_low_share": 0.302829,
+    "zero_volume_days": 0
+   },
+   "XLU": {
+    "first": "1999-01-04",
+    "sessions_with_price": 2262,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 0,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.053935,
+    "open_at_high_or_low_share": 0.286914,
+    "zero_volume_days": 0
+   },
+   "XLB": {
+    "first": "1999-01-04",
+    "sessions_with_price": 2262,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 1,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.055261,
+    "open_at_high_or_low_share": 0.293988,
+    "zero_volume_days": 0
+   },
+   "EFA": {
+    "first": "2001-08-27",
+    "sessions_with_price": 1594,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 0,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.015056,
+    "open_at_high_or_low_share": 0.136763,
+    "zero_volume_days": 0
+   },
+   "EEM": {
+    "first": "2003-04-14",
+    "sessions_with_price": 1188,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 1,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.026936,
+    "open_at_high_or_low_share": 0.242424,
+    "zero_volume_days": 0
+   },
+   "EWJ": {
+    "first": "1999-01-04",
+    "sessions_with_price": 2262,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 0,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.081344,
+    "open_at_high_or_low_share": 0.214854,
+    "zero_volume_days": 0
+   },
+   "EWG": {
+    "first": "1999-01-04",
+    "sessions_with_price": 2262,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 0,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.057471,
+    "open_at_high_or_low_share": 0.29664,
+    "zero_volume_days": 0
+   },
+   "EWU": {
+    "first": "1999-01-04",
+    "sessions_with_price": 2262,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 2,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.073828,
+    "open_at_high_or_low_share": 0.333775,
+    "zero_volume_days": 0
+   },
+   "EWZ": {
+    "first": "2000-07-14",
+    "sessions_with_price": 1876,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 99,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.057036,
+    "open_at_high_or_low_share": 0.339552,
+    "zero_volume_days": 33
+   },
+   "FXI": {
+    "first": "2004-10-08",
+    "sessions_with_price": 813,
+    "missing_inside": 0,
+    "open_missing": 0,
+    "bar_missing": 0,
+    "high_below_low": 0,
+    "flat_bars": 0,
+    "open_outside_bar": 0,
+    "open_equals_previous_close_share": 0.0369,
+    "open_at_high_or_low_share": 0.177122,
+    "zero_volume_days": 0
+   }
+  },
+  "open_equals_previous_close_by_year": {
+   "1999": 0.059028,
+   "2000": 0.068452,
+   "2001": 0.044859,
+   "2002": 0.035714,
+   "2003": 0.052083,
+   "2004": 0.054563,
+   "2005": 0.0563,
+   "2006": 0.047062,
+   "2007": 0.033118
+  }
+ }
+}

@@ -1,0 +1,857 @@
+{
+ "schema_version": 2,
+ "id": "crypto_trend_slow",
+ "info": {
+  "id": "crypto_trend_slow",
+  "name": "Bitcoin and Ether trend without the fastest channels",
+  "family": "trend",
+  "universe": "Bitcoin and Ether, long or cash",
+  "stage": "research",
+  "benchmark": "the same coins, volatility-sized, no trend signal",
+  "verdict": "no_edge",
+  "verdict_text": "Dropping the two fastest channels from the crypto trend rule more than halved its trading cost without deeper losses, but its return per unit of risk is not distinguishable from the parent rule, and since 2023 it was far below the 2015 to 2022 level.",
+  "metric": "sharpe",
+  "point": 1.5132,
+  "lo": 0.744648,
+  "hi": 2.160046,
+  "double_cost": 1.475159,
+  "deflated_sharpe": 0.998269,
+  "n_trials": 59,
+  "period": [
+   "2015-01-02",
+   "2022-12-30"
+  ],
+  "source": "Local research store: Bitstamp daily BTC-USD and ETH-USD, T-bill rate FRED DTB3, compounded onto NYSE sessions",
+  "run_date": "2026-12-23",
+  "caveats": [
+   "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+   "Tier C (cap B). Since 2023 the excess Sharpe is far below half of the 2015 to 2022 value.",
+   "Turnover, cost and losses are the readable part: cost about 1.0% a year against 2.4% for the parent rule since 2023.",
+   "On 29 smaller coins from 2022 the rule was slightly positive and above holding them; many of those markets are too thin for a 5,000 USD order."
+  ],
+  "holdout": {
+   "period": [
+    "2023-01-03",
+    "2026-12-18"
+   ],
+   "point": 0.55723,
+   "lo": -0.516991,
+   "hi": 1.434241,
+   "read_count": 1,
+   "double_cost": 0.485944,
+   "excess_sharpe": 0.55723,
+   "total_sharpe": 0.890223,
+   "alpha_ann": 0.028951,
+   "alpha_t": 0.660406,
+   "beta": 0.415217
+  },
+  "lag": 1,
+  "tradable": true,
+  "not_tradable_reason": null,
+  "sharpe_basis": "excess",
+  "excess_sharpe": 1.5132,
+  "total_sharpe": 1.590277,
+  "alpha_ann": 0.097775,
+  "alpha_t": 3.059521,
+  "beta": 0.432868,
+  "in_sample": false,
+  "selection": "fixed_rule",
+  "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "execution": "Signal on data through the close of t-1, filled at the close of t.",
+  "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+  "daily_file": false,
+  "upper_bound": null,
+  "audit": {
+   "date": "2026-12-23",
+   "verdict": "hold",
+   "by": "lead",
+   "reason": "Lead's advice after the test, not the audit's: Tier C, dropping the two fastest channels more than halves trading cost without deeper losses, but the rule is not shown better than the parent and failed the locked and replication criteria."
+  },
+  "correction": null,
+  "supersedes": null,
+  "against_base": null,
+  "deflated_sharpe_basis": null,
+  "deflated_sharpe_trial_spread": null,
+  "deflated_sharpe_null_variance": null
+ },
+ "meta": {
+  "command": "python scripts/nl/tests_crypto_trend_slow/finish_reader.py --record (from the saved paths of run_dev.py and run_locked.py)",
+  "known_biases": [
+   "Not blind: the parent rule had read both periods, and the two channels were dropped because of that read.",
+   "Bitcoin and Ether were chosen knowing they survived and grew."
+  ],
+  "data_source": "Local research store: Bitstamp daily BTC-USD and ETH-USD, T-bill rate FRED DTB3, compounded onto NYSE sessions",
+  "returns_source": "grid_average path: ret = positions + interest on idle cash - trading cost (total return); ret_2x and ret_gross are the same path at double and at zero trading cost; rf is the T-bill return",
+  "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+  "git_sha": "fc26b92769415bad978f714979e7cb50b933fa11",
+  "run_date": "2026-12-23",
+  "universe": "Bitcoin and Ether, long or cash"
+ },
+ "benchmark": {
+  "id": "the same coins, volatility-sized, no trend signal",
+  "label": "the same coins, volatility-sized, no trend signal",
+  "source": "local store",
+  "synthetic": false,
+  "is_default": false,
+  "available": true,
+  "reason": null
+ },
+ "windows": {
+  "full": [
+   "2015-01-02",
+   "2026-12-18"
+  ],
+  "oos": [
+   "2015-01-02",
+   "2022-12-30"
+  ],
+  "holdout": [
+   "2023-01-03",
+   "2026-12-18"
+  ],
+  "headline_period": [
+   "2015-01-02",
+   "2022-12-30"
+  ],
+  "oos_start": "2015-01-02",
+  "holdout_start": "2023-01-03"
+ },
+ "headline_block": "oos",
+ "periods": {
+  "full": {
+   "name": "full",
+   "label": "Full period",
+   "available": true,
+   "note": null,
+   "n_days": 3009,
+   "start": "2015-01-02",
+   "end": "2026-12-18",
+   "strategy": {
+    "start": "2015-01-02",
+    "end": "2026-12-18",
+    "n_days": 3009,
+    "years": 11.940476,
+    "total_return": 6.308738,
+    "cagr": 0.181261,
+    "vol_ann": 0.130031,
+    "sharpe": 1.346036,
+    "sharpe_lo95": 0.710036,
+    "sharpe_hi95": 1.893316,
+    "sharpe_excess": 1.180133,
+    "sharpe_excess_lo95": 0.516407,
+    "sharpe_excess_hi95": 1.757783,
+    "sortino": 2.199266,
+    "max_drawdown": -0.143349,
+    "max_drawdown_start": "2021-05-11",
+    "max_drawdown_trough": "2022-12-16",
+    "calmar": 1.264473,
+    "best_day": 0.094909,
+    "worst_day": -0.05122,
+    "best_month": 0.181232,
+    "worst_month": -0.04978,
+    "positive_months_share": 0.597222,
+    "skew_daily": 1.346146,
+    "excess_kurtosis_daily": 19.067099,
+    "var95_daily": -0.010559,
+    "cvar95_daily": -0.018732,
+    "avg_exposure": 0.146045,
+    "time_in_market": 0.76105,
+    "time_in_market_basis": "exposure"
+   },
+   "benchmark": {
+    "start": "2015-01-02",
+    "end": "2026-12-18",
+    "n_days": 3009,
+    "years": 11.940476,
+    "total_return": 7.371513,
+    "cagr": 0.194768,
+    "vol_ann": 0.229203,
+    "sharpe": 0.891228,
+    "sharpe_lo95": 0.266526,
+    "sharpe_hi95": 1.555795,
+    "sharpe_excess": 0.797109,
+    "sharpe_excess_lo95": 0.171222,
+    "sharpe_excess_hi95": 1.464049,
+    "sortino": 1.324055,
+    "max_drawdown": -0.409652,
+    "max_drawdown_start": "2025-10-06",
+    "max_drawdown_trough": "2026-12-16",
+    "calmar": 0.475449,
+    "best_day": 0.095709,
+    "worst_day": -0.135367,
+    "best_month": 0.209278,
+    "worst_month": -0.159494,
+    "positive_months_share": 0.583333,
+    "skew_daily": 0.028286,
+    "excess_kurtosis_daily": 7.28435,
+    "var95_daily": -0.021486,
+    "cvar95_daily": -0.032854,
+    "avg_exposure": null,
+    "time_in_market": 1.0,
+    "time_in_market_basis": "nonzero_return"
+   },
+   "bench_ew": null,
+   "relative": {
+    "n_days": 3009,
+    "beta": 0.425909,
+    "alpha_basis": "excess",
+    "alpha_ann": 0.075626,
+    "alpha_t": 3.038545,
+    "tracking_error_ann": 0.157114,
+    "active_return_ann": -0.029246,
+    "excess_cagr": -0.013508,
+    "information_ratio": -0.186144,
+    "information_ratio_lo95": -0.834935,
+    "information_ratio_hi95": 0.367545,
+    "up_capture": 0.459347,
+    "down_capture": 0.386663,
+    "correlation": 0.750875,
+    "n_months": 144,
+    "months_beating_share": 0.395833,
+    "n_years": 12,
+    "years_beating_share": 0.333333
+   }
+  },
+  "oos": {
+   "name": "oos",
+   "label": "Out of sample",
+   "available": true,
+   "note": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+   "n_days": 2014,
+   "start": "2015-01-02",
+   "end": "2022-12-30",
+   "strategy": {
+    "start": "2015-01-02",
+    "end": "2022-12-30",
+    "n_days": 2014,
+    "years": 7.992063,
+    "total_return": 3.690807,
+    "cagr": 0.213359,
+    "vol_ann": 0.126651,
+    "sharpe": 1.590277,
+    "sharpe_lo95": 0.858867,
+    "sharpe_hi95": 2.224125,
+    "sharpe_excess": 1.5132,
+    "sharpe_excess_lo95": 0.744648,
+    "sharpe_excess_hi95": 2.160046,
+    "sortino": 2.659511,
+    "max_drawdown": -0.143349,
+    "max_drawdown_start": "2021-05-11",
+    "max_drawdown_trough": "2022-12-16",
+    "calmar": 1.48839,
+    "best_day": 0.094909,
+    "worst_day": -0.05122,
+    "best_month": 0.175128,
+    "worst_month": -0.04978,
+    "positive_months_share": 0.604167,
+    "skew_daily": 1.719748,
+    "excess_kurtosis_daily": 25.740499,
+    "var95_daily": -0.009051,
+    "cvar95_daily": -0.018111,
+    "avg_exposure": 0.110949,
+    "time_in_market": 0.72145,
+    "time_in_market_basis": "exposure"
+   },
+   "benchmark": {
+    "start": "2015-01-02",
+    "end": "2022-12-30",
+    "n_days": 2014,
+    "years": 7.992063,
+    "total_return": 4.065311,
+    "cagr": 0.225077,
+    "vol_ann": 0.216741,
+    "sharpe": 1.045656,
+    "sharpe_lo95": 0.255123,
+    "sharpe_hi95": 1.846672,
+    "sharpe_excess": 1.000592,
+    "sharpe_excess_lo95": 0.214504,
+    "sharpe_excess_hi95": 1.796746,
+    "sortino": 1.523203,
+    "max_drawdown": -0.395136,
+    "max_drawdown_start": "2018-01-09",
+    "max_drawdown_trough": "2018-12-14",
+    "calmar": 0.569617,
+    "best_day": 0.090924,
+    "worst_day": -0.135367,
+    "best_month": 0.20697,
+    "worst_month": -0.159494,
+    "positive_months_share": 0.572917,
+    "skew_daily": -0.313141,
+    "excess_kurtosis_daily": 10.235306,
+    "var95_daily": -0.019768,
+    "cvar95_daily": -0.032324,
+    "avg_exposure": null,
+    "time_in_market": 1.0,
+    "time_in_market_basis": "nonzero_return"
+   },
+   "bench_ew": null,
+   "relative": {
+    "n_days": 2014,
+    "beta": 0.432868,
+    "alpha_basis": "excess",
+    "alpha_ann": 0.097775,
+    "alpha_t": 3.24162,
+    "tracking_error_ann": 0.149498,
+    "active_return_ann": -0.025226,
+    "excess_cagr": -0.011718,
+    "information_ratio": -0.168737,
+    "information_ratio_lo95": -0.929094,
+    "information_ratio_hi95": 0.48871,
+    "up_capture": 0.468052,
+    "down_capture": 0.373162,
+    "correlation": 0.740739,
+    "n_months": 96,
+    "months_beating_share": 0.395833,
+    "n_years": 8,
+    "years_beating_share": 0.25
+   }
+  },
+  "holdout": {
+   "name": "holdout",
+   "label": "Holdout",
+   "available": true,
+   "note": "read once after the design was frozen",
+   "n_days": 995,
+   "start": "2023-01-03",
+   "end": "2026-12-18",
+   "strategy": {
+    "start": "2023-01-03",
+    "end": "2026-12-18",
+    "n_days": 995,
+    "years": 3.948413,
+    "total_return": 0.558098,
+    "cagr": 0.118865,
+    "vol_ann": 0.13662,
+    "sharpe": 0.890223,
+    "sharpe_lo95": -0.15754,
+    "sharpe_hi95": 1.692256,
+    "sharpe_excess": 0.55723,
+    "sharpe_excess_lo95": -0.576749,
+    "sharpe_excess_hi95": 1.395622,
+    "sortino": 1.400218,
+    "max_drawdown": -0.131013,
+    "max_drawdown_start": "2025-08-13",
+    "max_drawdown_trough": "2026-03-23",
+    "calmar": 0.907279,
+    "best_day": 0.059517,
+    "worst_day": -0.045143,
+    "best_month": 0.181232,
+    "worst_month": -0.045252,
+    "positive_months_share": 0.583333,
+    "skew_daily": 0.749874,
+    "excess_kurtosis_daily": 8.827234,
+    "var95_daily": -0.011844,
+    "cvar95_daily": -0.019823,
+    "avg_exposure": 0.217083,
+    "time_in_market": 0.841206,
+    "time_in_market_basis": "exposure"
+   },
+   "benchmark": {
+    "start": "2023-01-03",
+    "end": "2026-12-18",
+    "n_days": 995,
+    "years": 3.948413,
+    "total_return": 0.652714,
+    "cagr": 0.135696,
+    "vol_ann": 0.252646,
+    "sharpe": 0.62936,
+    "sharpe_lo95": null,
+    "sharpe_hi95": null,
+    "sharpe_excess": 0.449238,
+    "sharpe_excess_lo95": null,
+    "sharpe_excess_hi95": null,
+    "sortino": 0.964668,
+    "max_drawdown": -0.409652,
+    "max_drawdown_start": "2025-10-06",
+    "max_drawdown_trough": "2026-12-16",
+    "calmar": 0.331248,
+    "best_day": 0.095709,
+    "worst_day": -0.069553,
+    "best_month": 0.209278,
+    "worst_month": -0.132346,
+    "positive_months_share": 0.604167,
+    "skew_daily": 0.473742,
+    "excess_kurtosis_daily": 3.626175,
+    "var95_daily": -0.022995,
+    "cvar95_daily": -0.03359,
+    "avg_exposure": null,
+    "time_in_market": 1.0,
+    "time_in_market_basis": "nonzero_return"
+   },
+   "bench_ew": null,
+   "relative": {
+    "n_days": 995,
+    "beta": 0.415217,
+    "alpha_basis": "excess",
+    "alpha_ann": 0.028951,
+    "alpha_t": 0.657795,
+    "tracking_error_ann": 0.171575,
+    "active_return_ann": -0.037383,
+    "excess_cagr": -0.016831,
+    "information_ratio": -0.217879,
+    "information_ratio_lo95": -1.267334,
+    "information_ratio_hi95": 0.867288,
+    "up_capture": 0.444918,
+    "down_capture": 0.40708,
+    "correlation": 0.768575,
+    "n_months": 48,
+    "months_beating_share": 0.395833,
+    "n_years": 4,
+    "years_beating_share": 0.5
+   }
+  },
+  "since_2010": {
+   "name": "since_2010",
+   "label": "2010 onward",
+   "available": true,
+   "note": "Stock-level results before 2010 are survivorship-biased (the data has no delisted stocks); the block since 2010 is the more reliable one.",
+   "n_days": 3009,
+   "start": "2015-01-02",
+   "end": "2026-12-18",
+   "strategy": {
+    "start": "2015-01-02",
+    "end": "2026-12-18",
+    "n_days": 3009,
+    "years": 11.940476,
+    "total_return": 6.308738,
+    "cagr": 0.181261,
+    "vol_ann": 0.130031,
+    "sharpe": 1.346036,
+    "sharpe_lo95": 0.710036,
+    "sharpe_hi95": 1.893316,
+    "sharpe_excess": 1.180133,
+    "sharpe_excess_lo95": 0.516407,
+    "sharpe_excess_hi95": 1.757783,
+    "sortino": 2.199266,
+    "max_drawdown": -0.143349,
+    "max_drawdown_start": "2021-05-11",
+    "max_drawdown_trough": "2022-12-16",
+    "calmar": 1.264473,
+    "best_day": 0.094909,
+    "worst_day": -0.05122,
+    "best_month": 0.181232,
+    "worst_month": -0.04978,
+    "positive_months_share": 0.597222,
+    "skew_daily": 1.346146,
+    "excess_kurtosis_daily": 19.067099,
+    "var95_daily": -0.010559,
+    "cvar95_daily": -0.018732,
+    "avg_exposure": 0.146045,
+    "time_in_market": 0.76105,
+    "time_in_market_basis": "exposure"
+   },
+   "benchmark": {
+    "start": "2015-01-02",
+    "end": "2026-12-18",
+    "n_days": 3009,
+    "years": 11.940476,
+    "total_return": 7.371513,
+    "cagr": 0.194768,
+    "vol_ann": 0.229203,
+    "sharpe": 0.891228,
+    "sharpe_lo95": null,
+    "sharpe_hi95": null,
+    "sharpe_excess": 0.797109,
+    "sharpe_excess_lo95": null,
+    "sharpe_excess_hi95": null,
+    "sortino": 1.324055,
+    "max_drawdown": -0.409652,
+    "max_drawdown_start": "2025-10-06",
+    "max_drawdown_trough": "2026-12-16",
+    "calmar": 0.475449,
+    "best_day": 0.095709,
+    "worst_day": -0.135367,
+    "best_month": 0.209278,
+    "worst_month": -0.159494,
+    "positive_months_share": 0.583333,
+    "skew_daily": 0.028286,
+    "excess_kurtosis_daily": 7.28435,
+    "var95_daily": -0.021486,
+    "cvar95_daily": -0.032854,
+    "avg_exposure": null,
+    "time_in_market": 1.0,
+    "time_in_market_basis": "nonzero_return"
+   },
+   "bench_ew": null,
+   "relative": {
+    "n_days": 3009,
+    "beta": 0.425909,
+    "alpha_basis": "excess",
+    "alpha_ann": 0.075626,
+    "alpha_t": 3.038545,
+    "tracking_error_ann": 0.157114,
+    "active_return_ann": -0.029246,
+    "excess_cagr": -0.013508,
+    "information_ratio": -0.186144,
+    "information_ratio_lo95": -0.834935,
+    "information_ratio_hi95": 0.367545,
+    "up_capture": 0.459347,
+    "down_capture": 0.386663,
+    "correlation": 0.750875,
+    "n_months": 144,
+    "months_beating_share": 0.395833,
+    "n_years": 12,
+    "years_beating_share": 0.333333
+   }
+  }
+ },
+ "curves": null,
+ "tables": {
+  "calendar_years": [
+   {
+    "year": 2015,
+    "strategy": 0.090065,
+    "benchmark": 0.141007,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.050942,
+    "n_days": 252,
+    "partial": false
+   },
+   {
+    "year": 2016,
+    "strategy": 0.332654,
+    "benchmark": 0.449462,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.116808,
+    "n_days": 252,
+    "partial": false
+   },
+   {
+    "year": 2017,
+    "strategy": 0.504689,
+    "benchmark": 0.771798,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.267109,
+    "n_days": 251,
+    "partial": false
+   },
+   {
+    "year": 2018,
+    "strategy": -0.0133,
+    "benchmark": -0.28542,
+    "bench_ew": null,
+    "excess_vs_benchmark": 0.272119,
+    "n_days": 251,
+    "partial": false
+   },
+   {
+    "year": 2019,
+    "strategy": 0.191067,
+    "benchmark": 0.267584,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.076517,
+    "n_days": 252,
+    "partial": false
+   },
+   {
+    "year": 2020,
+    "strategy": 0.522914,
+    "benchmark": 0.859905,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.336991,
+    "n_days": 253,
+    "partial": false
+   },
+   {
+    "year": 2021,
+    "strategy": 0.271304,
+    "benchmark": 0.395505,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.124201,
+    "n_days": 252,
+    "partial": false
+   },
+   {
+    "year": 2022,
+    "strategy": -0.056841,
+    "benchmark": -0.26473,
+    "bench_ew": null,
+    "excess_vs_benchmark": 0.207889,
+    "n_days": 251,
+    "partial": false
+   },
+   {
+    "year": 2023,
+    "strategy": 0.223178,
+    "benchmark": 0.629583,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.406405,
+    "n_days": 250,
+    "partial": false
+   },
+   {
+    "year": 2024,
+    "strategy": 0.275717,
+    "benchmark": 0.416755,
+    "bench_ew": null,
+    "excess_vs_benchmark": -0.141038,
+    "n_days": 252,
+    "partial": false
+   },
+   {
+    "year": 2025,
+    "strategy": 0.009502,
+    "benchmark": -0.034596,
+    "bench_ew": null,
+    "excess_vs_benchmark": 0.044098,
+    "n_days": 250,
+    "partial": false
+   },
+   {
+    "year": 2026,
+    "strategy": -0.010892,
+    "benchmark": -0.258489,
+    "bench_ew": null,
+    "excess_vs_benchmark": 0.247597,
+    "n_days": 243,
+    "partial": false
+   }
+  ],
+  "monthly_grid": null,
+  "drawdowns": [
+   {
+    "start": "2021-05-11",
+    "trough": "2022-12-16",
+    "recovery": "2023-12-04",
+    "recovered": true,
+    "depth": -0.143349,
+    "length_days": 937,
+    "days_to_trough": 584,
+    "days_to_recover": 353
+   },
+   {
+    "start": "2025-08-13",
+    "trough": "2026-03-23",
+    "recovery": null,
+    "recovered": false,
+    "depth": -0.131013,
+    "length_days": 492,
+    "days_to_trough": 222,
+    "days_to_recover": null
+   },
+   {
+    "start": "2024-03-13",
+    "trough": "2024-10-02",
+    "recovery": "2024-11-21",
+    "recovered": true,
+    "depth": -0.102435,
+    "length_days": 253,
+    "days_to_trough": 203,
+    "days_to_recover": 50
+   },
+   {
+    "start": "2017-01-04",
+    "trough": "2017-01-11",
+    "recovery": "2017-05-09",
+    "recovered": true,
+    "depth": -0.091531,
+    "length_days": 125,
+    "days_to_trough": 7,
+    "days_to_recover": 118
+   },
+   {
+    "start": "2019-06-26",
+    "trough": "2020-01-09",
+    "recovery": "2020-02-14",
+    "recovered": true,
+    "depth": -0.088701,
+    "length_days": 233,
+    "days_to_trough": 197,
+    "days_to_recover": 36
+   }
+  ],
+  "monthly_histogram": null
+ },
+ "regimes": {
+  "direction": [
+   {
+    "regime": "benchmark up months",
+    "n_months": 55,
+    "strategy_ann_return": 0.536857,
+    "benchmark_ann_return": 1.124594,
+    "strategy_hit_rate": 0.927273,
+    "benchmark_hit_rate": 1.0,
+    "strategy_avg_month": 0.03736,
+    "benchmark_avg_month": 0.065857
+   },
+   {
+    "regime": "benchmark down months",
+    "n_months": 41,
+    "strategy_ann_return": -0.116715,
+    "benchmark_ann_return": -0.414944,
+    "strategy_hit_rate": 0.170732,
+    "benchmark_hit_rate": 0.0,
+    "strategy_avg_month": -0.010213,
+    "benchmark_avg_month": -0.0429
+   }
+  ],
+  "volatility": [
+   {
+    "regime": "high benchmark volatility",
+    "n_months": 48,
+    "strategy_ann_return": 0.28866,
+    "benchmark_ann_return": 0.27198,
+    "strategy_hit_rate": 0.625,
+    "benchmark_hit_rate": 0.5625,
+    "strategy_avg_month": 0.022565,
+    "benchmark_avg_month": 0.023974
+   },
+   {
+    "regime": "low benchmark volatility",
+    "n_months": 48,
+    "strategy_ann_return": 0.142019,
+    "benchmark_ann_return": 0.179427,
+    "strategy_hit_rate": 0.583333,
+    "benchmark_hit_rate": 0.583333,
+    "strategy_avg_month": 0.011519,
+    "benchmark_avg_month": 0.014844
+   }
+  ],
+  "volatility_median_ann": 0.182594,
+  "stress": []
+ },
+ "trades": null,
+ "sensitivity": {
+  "metric": "sharpe",
+  "period": [
+   "2015-01-02",
+   "2022-12-30"
+  ],
+  "axes": {
+   "n": [
+    20,
+    30,
+    60,
+    90,
+    150,
+    250,
+    360
+   ]
+  },
+  "chosen": {},
+  "n_trials_total": 59,
+  "n_rows": 7,
+  "rows": [
+   {
+    "params": {
+     "n": 20
+    },
+    "is": 1.512751,
+    "oos": null,
+    "cagr": 0.23786,
+    "max_dd": -0.222058
+   },
+   {
+    "params": {
+     "n": 30
+    },
+    "is": 1.643981,
+    "oos": null,
+    "cagr": 0.263634,
+    "max_dd": -0.190837
+   },
+   {
+    "params": {
+     "n": 60
+    },
+    "is": 1.303229,
+    "oos": null,
+    "cagr": 0.201011,
+    "max_dd": -0.144427
+   },
+   {
+    "params": {
+     "n": 90
+    },
+    "is": 1.373925,
+    "oos": null,
+    "cagr": 0.217324,
+    "max_dd": -0.126402
+   },
+   {
+    "params": {
+     "n": 150
+    },
+    "is": 1.125278,
+    "oos": null,
+    "cagr": 0.171,
+    "max_dd": -0.172298
+   },
+   {
+    "params": {
+     "n": 250
+    },
+    "is": 1.306715,
+    "oos": null,
+    "cagr": 0.195947,
+    "max_dd": -0.178211
+   },
+   {
+    "params": {
+     "n": 360
+    },
+    "is": 1.336813,
+    "oos": null,
+    "cagr": 0.1945,
+    "max_dd": -0.21164
+   }
+  ],
+  "grids": [],
+  "is_vs_oos_points": null,
+  "is_summary": {
+   "min": 1.125278,
+   "median": 1.336813,
+   "max": 1.643981,
+   "share_positive": 1.0,
+   "chosen": null,
+   "chosen_percentile": null
+  }
+ },
+ "folds": null,
+ "costs": {
+  "x_key": "cost_mult",
+  "x_label": "multiple of the base cost",
+  "levels": [
+   {
+    "cost_mult": 0,
+    "sharpe": 1.55108,
+    "cagr": 0.219457
+   },
+   {
+    "cost_mult": 1,
+    "sharpe": 1.5132,
+    "cagr": 0.213359
+   },
+   {
+    "cost_mult": 2,
+    "sharpe": 1.475158,
+    "cagr": 0.20729
+   },
+   {
+    "cost_mult": 4,
+    "sharpe": 1.39861,
+    "cagr": 0.195241
+   },
+   {
+    "cost_mult": 8,
+    "sharpe": 1.243788,
+    "cagr": 0.171489
+   }
+  ],
+  "breakeven_sharpe": {
+   "breakeven": 40.13464,
+   "extrapolated": true,
+   "note": "extrapolated linearly beyond the highest measured cost level"
+  },
+  "breakeven_cagr": {
+   "breakeven": 36.880159,
+   "extrapolated": true,
+   "note": "extrapolated linearly beyond the highest measured cost level"
+  }
+ },
+ "data_notes": [
+  "For long stretches this book holds a single security, so its daily returns would give away that security's prices. The data licence does not allow that: only finished statistics are shown, no curve and no monthly table."
+ ],
+ "daily_withheld": true,
+ "withheld_note": "For long stretches this book holds a single security, so its daily returns would give away that security's prices. The data licence does not allow that: only finished statistics are shown, no curve and no monthly table."
+}

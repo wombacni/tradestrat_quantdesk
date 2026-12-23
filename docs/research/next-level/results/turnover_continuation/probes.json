@@ -1,0 +1,191 @@
+[
+ {
+  "book": "book",
+  "cut": 0.2,
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'split_cum' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'cik' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'vix' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 14
+ },
+ {
+  "book": "book",
+  "cut": 0.4,
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'split_cum' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'cik' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'vix' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 14
+ },
+ {
+  "book": "base",
+  "cut": 0.4,
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'split_cum' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'cik' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'vix' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 14
+ },
+ {
+  "book": "plain",
+  "cut": 0.4,
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'split_cum' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'cik' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'vix' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 14
+ },
+ {
+  "book": "momentum",
+  "cut": 0.4,
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'split_cum' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'cik' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'vix' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 14
+ },
+ {
+  "book": "value_weighted",
+  "cut": 0.4,
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'split_cum' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'cik' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'vix' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 14
+ },
+ {
+  "book": "industry",
+  "cut": 0.4,
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'split_cum' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'cik' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'vix' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 14
+ },
+ {
+  "book": "control",
+  "cut": 0.4,
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'split_cum' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'cik' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'vix' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 14
+ },
+ {
+  "book": "spy",
+  "cut": 0.2,
+  "passed": true,
+  "reacts": true,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'split_cum' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'cik' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'vix' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 14
+ }
+]
