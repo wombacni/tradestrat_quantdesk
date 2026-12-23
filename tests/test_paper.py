@@ -722,3 +722,24 @@ def test_every_rotation_book_gets_past_the_member_check(monkeypatch):
             Env.members = {**umap, b: umap[b][:-1] if len(umap[b]) < 90 else stocks[:50]}
             assert P.unit_rule_target(Env(), b, {}, False)[0] is None, b
             Env.members = umap
+
+
+def test_alpaca_holdings_weight_when_the_download_has_no_price(tmp_path):
+    """A NaN close in a later download once made paper.json invalid JSON (23 Dec 2026)."""
+    gd = tmp_path
+    row = {**dict.fromkeys(P.ALPACA_COLS, 0), "date": "2026-12-22", "sleeve_equity": 1000.0,
+           "nav": 100.0, "holdings": "AAA:2|BBB:1"}
+    P.append_rows(gd / f"alpaca_{P.MOM}.csv", [row], P.ALPACA_COLS, ["date"])
+    raw = pd.DataFrame({"AAA": [np.nan], "BBB": [np.nan]}, index=[pd.Timestamp("2026-12-22")])
+    led = {"asof": "2026-12-22", "px": {"AAA": 50.0}}
+    h = P._alpaca_state(CFG, gd, raw, led)[P.MOM]["holdings"]
+    assert [x["weight"] for x in h] == [0.1, None]
+
+
+def test_jdump_writes_valid_json(tmp_path):
+    def reject(c):
+        raise ValueError(c)
+
+    P.jdump(tmp_path / "x.json", {"a": [float("nan"), np.float64("inf"), np.float32("nan"), 1.5]})
+    doc = json.loads((tmp_path / "x.json").read_text(), parse_constant=reject)
+    assert doc == {"a": [None, None, None, 1.5]}
