@@ -1,0 +1,349 @@
+{
+ "id": "dip_overlay",
+ "reader": "reader-dip-overlay",
+ "prereg_sha256": "738adff3eec0f066af5783243a622fc57f255321f042a23da797a3ded9f73156",
+ "frozen_commit": "eecffadef83d039c53b6ec294b33c69985ef1637",
+ "code_commit_of_the_reads": "5858ff80c4f9f0c8a1da8e2152b93f64d48ca393",
+ "built_from": "saved paths in data/store/nl_results/dip_overlay (not in git)",
+ "stage": "locked, with the reader's verdict",
+ "full_numbers": "locked.json",
+ "periods": {
+  "development": {
+   "first": "2016-01-04",
+   "last": "2021-12-31",
+   "n": 1511,
+   "overlay": {
+    "cagr": 0.290088,
+    "sharpe": 1.129025,
+    "largest_loss": -0.293391,
+    "worst_day": -0.119788,
+    "mean_exposure": 1.084684
+   },
+   "core": {
+    "cagr": 0.249843,
+    "sharpe": 1.104758,
+    "largest_loss": -0.285594,
+    "worst_day": -0.119788,
+    "mean_exposure": 1.0
+   },
+   "constant_frozen": {
+    "cagr": 0.267191,
+    "sharpe": 1.095473,
+    "largest_loss": -0.30757,
+    "worst_day": -0.129945,
+    "mean_exposure": 1.084684
+   },
+   "constant_own": {
+    "cagr": 0.267191,
+    "sharpe": 1.095473,
+    "largest_loss": -0.30757,
+    "worst_day": -0.129945,
+    "mean_exposure": 1.084684
+   },
+   "next_day": {
+    "cagr": 0.26516,
+    "sharpe": 1.039789,
+    "largest_loss": -0.356274,
+    "worst_day": -0.177252,
+    "mean_exposure": 1.09625
+   },
+   "next_day_constant": {
+    "cagr": 0.269545,
+    "sharpe": 1.094313,
+    "largest_loss": -0.310541,
+    "worst_day": -0.131332,
+    "mean_exposure": 1.09625
+   },
+   "overlay_minus_constant_frozen": {
+    "mean_a_year": 0.020377,
+    "t": 1.289038,
+    "ci95": [
+     -0.010606,
+     0.05136
+    ],
+    "mean_a_year_double_cost": 0.015236
+   },
+   "overlay_minus_constant_own": {
+    "mean_a_year": 0.020377,
+    "t": 1.289038,
+    "ci95": [
+     -0.010606,
+     0.05136
+    ],
+    "mean_a_year_double_cost": 0.015236
+   },
+   "next_day_minus_its_constant": {
+    "mean_a_year": -0.000457,
+    "t": -0.025199,
+    "ci95": [
+     -0.035981,
+     0.035067
+    ],
+    "mean_a_year_double_cost": -0.006586
+   },
+   "outside_2020_2022": {
+    "mean_a_year": 0.005912,
+    "t": 0.491648,
+    "ci95": [
+     -0.017655,
+     0.029478
+    ],
+    "mean_a_year_double_cost": 0.001016,
+    "n": 1258
+   }
+  },
+  "locked": {
+   "first": "2022-01-03",
+   "last": "2026-12-11",
+   "n": 1241,
+   "overlay": {
+    "cagr": 0.138671,
+    "sharpe": 0.458993,
+    "largest_loss": -0.357931,
+    "worst_day": -0.09238,
+    "mean_exposure": 1.116128
+   },
+   "core": {
+    "cagr": 0.107965,
+    "sharpe": 0.379632,
+    "largest_loss": -0.34828,
+    "worst_day": -0.064889,
+    "mean_exposure": 1.0
+   },
+   "constant_frozen": {
+    "cagr": 0.108511,
+    "sharpe": 0.371234,
+    "largest_loss": -0.376251,
+    "worst_day": -0.070403,
+    "mean_exposure": 1.084684
+   },
+   "constant_own": {
+    "cagr": 0.108597,
+    "sharpe": 0.368433,
+    "largest_loss": -0.386649,
+    "worst_day": -0.072451,
+    "mean_exposure": 1.116129
+   },
+   "next_day": {
+    "cagr": 0.137037,
+    "sharpe": 0.461652,
+    "largest_loss": -0.379006,
+    "worst_day": -0.091726,
+    "mean_exposure": 1.109309
+   },
+   "next_day_constant": {
+    "cagr": 0.108584,
+    "sharpe": 0.369027,
+    "largest_loss": -0.384404,
+    "worst_day": -0.072007,
+    "mean_exposure": 1.10931
+   },
+   "overlay_minus_constant_frozen": {
+    "mean_a_year": 0.032266,
+    "t": 1.716863,
+    "ci95": [
+     -0.004569,
+     0.069102
+    ],
+    "mean_a_year_double_cost": 0.025469
+   },
+   "overlay_minus_constant_own": {
+    "mean_a_year": 0.030233,
+    "t": 1.611657,
+    "ci95": [
+     -0.006534,
+     0.066999
+    ],
+    "mean_a_year_double_cost": 0.023456
+   },
+   "next_day_minus_its_constant": {
+    "mean_a_year": 0.026602,
+    "t": 1.488407,
+    "ci95": [
+     -0.008428,
+     0.061632
+    ],
+    "mean_a_year_double_cost": 0.02034
+   },
+   "outside_2020_2022": {
+    "mean_a_year": 0.013103,
+    "t": 0.722235,
+    "ci95": [
+     -0.022455,
+     0.048661
+    ],
+    "mean_a_year_double_cost": 0.006999,
+    "n": 990
+   }
+  },
+  "both": {
+   "first": "2016-01-04",
+   "last": "2026-12-11",
+   "n": 2752,
+   "overlay": {
+    "cagr": 0.219463,
+    "sharpe": 0.802279,
+    "largest_loss": -0.35936,
+    "worst_day": -0.119788,
+    "mean_exposure": 1.098869
+   },
+   "core": {
+    "cagr": 0.183744,
+    "sharpe": 0.75772,
+    "largest_loss": -0.351187,
+    "worst_day": -0.119788,
+    "mean_exposure": 1.0
+   },
+   "constant_frozen": {
+    "cagr": 0.193002,
+    "sharpe": 0.748871,
+    "largest_loss": -0.379587,
+    "worst_day": -0.129945,
+    "mean_exposure": 1.084684
+   },
+   "constant_own": {
+    "cagr": 0.193044,
+    "sharpe": 0.741732,
+    "largest_loss": -0.38975,
+    "worst_day": -0.129945,
+    "mean_exposure": 1.098869
+   },
+   "next_day": {
+    "cagr": 0.205687,
+    "sharpe": 0.766173,
+    "largest_loss": -0.380564,
+    "worst_day": -0.177252,
+    "mean_exposure": 1.102141
+   },
+   "next_day_constant": {
+    "cagr": 0.194254,
+    "sharpe": 0.744832,
+    "largest_loss": -0.387699,
+    "worst_day": -0.131332,
+    "mean_exposure": 1.102141
+   },
+   "overlay_minus_constant_frozen": {
+    "mean_a_year": 0.025739,
+    "t": 2.136717,
+    "ci95": [
+     0.002129,
+     0.049348
+    ],
+    "mean_a_year_double_cost": 0.019851
+   },
+   "overlay_minus_constant_own": {
+    "mean_a_year": 0.024821,
+    "t": 2.0548,
+    "ci95": [
+     0.001146,
+     0.048497
+    ],
+    "mean_a_year_double_cost": 0.018943
+   },
+   "next_day_minus_its_constant": {
+    "mean_a_year": 0.011745,
+    "t": 0.926114,
+    "ci95": [
+     -0.013112,
+     0.036602
+    ],
+    "mean_a_year_double_cost": 0.005556
+   },
+   "outside_2020_2022": {
+    "mean_a_year": 0.009079,
+    "t": 0.87324,
+    "ci95": [
+     -0.011298,
+     0.029455
+    ],
+    "mean_a_year_double_cost": 0.003651,
+    "n": 2248
+   }
+  }
+ },
+ "overlay_days_both_periods": {
+  "SPY": {
+   "days": 480,
+   "mean_return_on_overlay_days_bp": 18.423021,
+   "mean_return_on_other_days_bp": 3.099074
+  },
+  "QQQ": {
+   "days": 491,
+   "mean_return_on_overlay_days_bp": 24.501636,
+   "mean_return_on_other_days_bp": 3.963939
+  },
+  "share_of_days_any": 0.216933
+ },
+ "verdict": {
+  "falsifier_1": {
+   "development_frozen": 0.020377,
+   "locked_frozen": 0.032266,
+   "locked_own": 0.030233,
+   "falsified": false
+  },
+  "falsifier_2": {
+   "years_left_out": [
+    2020,
+    2022
+   ],
+   "days": 2248,
+   "difference_a_year": 0.009079,
+   "t": 0.87324,
+   "ci95": [
+    -0.011298,
+    0.029455
+   ],
+   "falsified": false,
+   "alpha_against_core_a_year": -0.001711,
+   "t_alpha": -0.165372
+  },
+  "falsifier_3": "decided by the fund set of 1999 to 2015 (run_replication.py)",
+  "criterion_5_of_the_book": {
+   "development": 1.129025,
+   "locked": 0.458993,
+   "holds": false
+  },
+  "condition": {
+   "name": "criteria_2_5_7_hold_on_the_difference_to_constant_leverage",
+   "criterion_2_development": false,
+   "criterion_7_development": false,
+   "criterion_5": true,
+   "difference_sharpe": {
+    "development": 0.471847,
+    "locked": 0.627748
+   },
+   "held": false
+  }
+ },
+ "falsifiers": {
+  "1_not_above_constant_leverage_in_development_or_locked": {
+   "met": false,
+   "difference_a_year": {
+    "development_frozen": 0.020377,
+    "locked_frozen": 0.032266,
+    "locked_own": 0.030233
+   }
+  },
+  "2_not_positive_outside_2020_and_2022": {
+   "met": false,
+   "difference_a_year": 0.009079,
+   "t": 0.87324,
+   "ci95": [
+    -0.011298,
+    0.029455
+   ],
+   "days": 2248,
+   "alpha_against_core_a_year": -0.001711
+  },
+  "3_next_day_form_1999_2015_not_above_constant_leverage": {
+   "met": false,
+   "difference_a_year": 0.021324,
+   "t": 1.558929,
+   "ci95": [
+    -0.005486,
+    0.048134
+   ]
+  }
+ },
+ "falsifiers_met": []
+}

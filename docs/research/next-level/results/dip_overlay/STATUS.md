@@ -33,3 +33,12 @@ Brief: `docs/research/lines/high_return/notes/03_test_brief.md`, Phase B. Enviro
 9. The one read of the locked period and of each replication set: commands in `DEV_NOTES.md`.
 
 Never run by the developer: `run_locked.py` and `run_replication.py` without `--check`.
+
+## Reader (reader-dip-overlay), 23 Dec 2026
+R1. Review done: timing, state, book, costs, financing, frozen exposure, forms match the pre-registration; 24 tests,
+    ruff (venv) and all three --check runs pass; independent recompute of both cells matches (CAGR 28.80%/29.21%,
+    Sharpe 1.132/1.125, max daily gap 0.18 bp); parent row reproduces the record. No bug. Next: the reads:
+    $PY scripts/nl/tests_dip_overlay/run_locked.py --reader reader-dip-overlay --hash 738adff3eec0f066af5783243a622fc57f255321f042a23da797a3ded9f73156
+R2. Locked and both replication reads done once (locked_reads.csv). Saved: locked.json, replication_*.json. Do NOT rerun. Next: verdict (finish_reader.py).
+R3. Verdict, result_*.json and site record written (finish_reader.py --record). Next: RESULT.md, SITE_ENTRIES.md.
+R4. RESULT.md and SITE_ENTRIES.md written; reader's work done. Left for the lead: paste the three blocks, rerun finish_reader.py --record after the audit entry (delete the record folder first), commit.

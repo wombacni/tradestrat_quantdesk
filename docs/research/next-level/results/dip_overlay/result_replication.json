@@ -1,0 +1,267 @@
+{
+ "id": "dip_overlay",
+ "reader": "reader-dip-overlay",
+ "prereg_sha256": "738adff3eec0f066af5783243a622fc57f255321f042a23da797a3ded9f73156",
+ "frozen_commit": "eecffadef83d039c53b6ec294b33c69985ef1637",
+ "code_commit_of_the_reads": "5858ff80c4f9f0c8a1da8e2152b93f64d48ca393",
+ "built_from": "saved paths in data/store/nl_results/dip_overlay (not in git)",
+ "stage": "the two replication sets, next-day form",
+ "full_numbers": "replication_<set>.json",
+ "funds_next_day_1999_2015": {
+  "statistic": {
+   "difference_a_year": 0.021324,
+   "t": 1.558929,
+   "ci95": [
+    -0.005486,
+    0.048134
+   ],
+   "positive": true
+  },
+  "by_segment": [
+   {
+    "core": "QQQ",
+    "funds": [
+     "SPY",
+     "QQQ"
+    ],
+    "first": "1999-03-10",
+    "last": "2015-12-31",
+    "n": 4232,
+    "difference_a_year": 0.021324,
+    "t": 1.558929
+   }
+  ],
+  "overlay": {
+   "sharpe": 0.300902,
+   "lo": -0.096975,
+   "hi": 0.793548,
+   "block": 128.808455,
+   "sharpe_double_cost": 0.279234,
+   "cagr": 0.065525,
+   "cagr_double_cost": 0.057536,
+   "mean_excess_a_year": 0.104497,
+   "volatility": 0.347277,
+   "largest_loss": -0.837424,
+   "peak": "2000-03-27",
+   "trough": "2002-10-09",
+   "recovery": "2014-07-02",
+   "worst_day": -0.122735,
+   "worst_day_date": "2000-04-14",
+   "mean_exposure": 1.128618,
+   "largest_exposure": 1.570099,
+   "turnover_a_year": 37.627634,
+   "cost_a_year": 0.007526,
+   "financing_a_year": 0.005918,
+   "first": "1999-03-10",
+   "last": "2015-12-31",
+   "n": 4232
+  },
+  "core": {
+   "name": "QQQ",
+   "sharpe": 0.259903,
+   "lo": -0.186207,
+   "hi": 0.803168,
+   "block": 133.288908,
+   "sharpe_double_cost": 0.259862,
+   "cagr": 0.053524,
+   "cagr_double_cost": 0.053511,
+   "mean_excess_a_year": 0.076623,
+   "volatility": 0.294813,
+   "largest_loss": -0.829639,
+   "peak": "2000-03-27",
+   "trough": "2002-10-09",
+   "recovery": "2015-02-20",
+   "worst_day": -0.089556,
+   "worst_day_date": "2008-10-15",
+   "mean_exposure": 1.0,
+   "largest_exposure": 1.0,
+   "turnover_a_year": 0.059546,
+   "cost_a_year": 1.2e-05,
+   "financing_a_year": 0.0,
+   "first": "1999-03-10",
+   "last": "2015-12-31",
+   "n": 4232
+  },
+  "constant": {
+   "sharpe": 0.249969,
+   "lo": -0.195135,
+   "hi": 0.791554,
+   "block": 133.289109,
+   "sharpe_double_cost": 0.249654,
+   "cagr": 0.047961,
+   "cagr_double_cost": 0.047851,
+   "mean_excess_a_year": 0.083172,
+   "volatility": 0.332731,
+   "largest_loss": -0.873606,
+   "peak": "2000-03-27",
+   "trough": "2002-10-09",
+   "recovery": null,
+   "worst_day": -0.101091,
+   "worst_day_date": "2008-10-15",
+   "mean_exposure": 1.128618,
+   "largest_exposure": 1.128618,
+   "turnover_a_year": 0.524331,
+   "cost_a_year": 0.000105,
+   "financing_a_year": 0.005633,
+   "first": "1999-03-10",
+   "last": "2015-12-31",
+   "n": 4232
+  },
+  "overlay_days": {
+   "share_of_days_any": 0.28828,
+   "share_of_days_at_the_cap": 0.16328,
+   "funds": {
+    "QQQ": {
+     "share_of_days": 0.232278,
+     "mean_return_on_overlay_days_bp": 14.522019,
+     "mean_return_on_other_days_bp": 0.554995,
+     "difference_bp": 13.967023,
+     "t": 1.80491,
+     "days": 983
+    },
+    "SPY": {
+     "share_of_days": 0.219282,
+     "mean_return_on_overlay_days_bp": 12.759186,
+     "mean_return_on_other_days_bp": -0.248787,
+     "difference_bp": 13.007972,
+     "t": 2.537481,
+     "days": 928
+    }
+   }
+  }
+ },
+ "indices_before_the_funds": {
+  "statistic": {
+   "difference_a_year": 0.010371,
+   "t": 1.73621,
+   "ci95": [
+    -0.001337,
+    0.022079
+   ],
+   "positive": true
+  },
+  "by_segment": [
+   {
+    "core": "^GSPC",
+    "funds": [
+     "^GSPC"
+    ],
+    "first": "1972-01-03",
+    "last": "1985-10-01",
+    "n": 3473,
+    "difference_a_year": 0.00607,
+    "t": 1.304074
+   },
+   {
+    "core": "^NDX",
+    "funds": [
+     "^GSPC",
+     "^NDX"
+    ],
+    "first": "1985-10-02",
+    "last": "1999-03-09",
+    "n": 3395,
+    "difference_a_year": 0.014771,
+    "t": 1.318868
+   }
+  ],
+  "overlay": {
+   "sharpe": 0.446445,
+   "lo": 0.069,
+   "hi": 0.856399,
+   "block": 44.910854,
+   "sharpe_double_cost": 0.422682,
+   "cagr": 0.152382,
+   "cagr_double_cost": 0.146472,
+   "mean_excess_a_year": 0.09656,
+   "volatility": 0.216286,
+   "largest_loss": -0.493376,
+   "peak": "1987-10-05",
+   "trough": "1987-10-26",
+   "recovery": "1990-07-11",
+   "worst_day": -0.239976,
+   "worst_day_date": "1987-10-19",
+   "mean_exposure": 1.08751,
+   "largest_exposure": 1.724527,
+   "turnover_a_year": 25.705558,
+   "cost_a_year": 0.005141,
+   "financing_a_year": 0.007819,
+   "first": "1972-01-03",
+   "last": "1999-03-09",
+   "n": 6868
+  },
+  "core": {
+   "name": "core",
+   "sharpe": 0.410149,
+   "lo": 0.011704,
+   "hi": 0.803206,
+   "block": 143.402941,
+   "sharpe_double_cost": 0.410032,
+   "cagr": 0.136604,
+   "cagr_double_cost": 0.136579,
+   "mean_excess_a_year": 0.076726,
+   "volatility": 0.18707,
+   "largest_loss": -0.482036,
+   "peak": "1973-01-11",
+   "trough": "1974-10-03",
+   "recovery": "1980-07-17",
+   "worst_day": -0.150776,
+   "worst_day_date": "1987-10-19",
+   "mean_exposure": 1.0,
+   "largest_exposure": 1.0,
+   "turnover_a_year": 0.110076,
+   "cost_a_year": 2.2e-05,
+   "financing_a_year": 0.0,
+   "first": "1972-01-03",
+   "last": "1999-03-09",
+   "n": 6868
+  },
+  "constant": {
+   "sharpe": 0.41562,
+   "lo": 0.026774,
+   "hi": 0.801384,
+   "block": 145.301171,
+   "sharpe_double_cost": 0.415286,
+   "cagr": 0.142786,
+   "cagr_double_cost": 0.142706,
+   "mean_excess_a_year": 0.086189,
+   "volatility": 0.207374,
+   "largest_loss": -0.500296,
+   "peak": "1973-01-11",
+   "trough": "1974-10-03",
+   "recovery": "1980-08-11",
+   "worst_day": -0.171139,
+   "worst_day_date": "1987-10-19",
+   "mean_exposure": 1.08751,
+   "largest_exposure": 1.134421,
+   "turnover_a_year": 0.347643,
+   "cost_a_year": 7e-05,
+   "financing_a_year": 0.007574,
+   "first": "1972-01-03",
+   "last": "1999-03-09",
+   "n": 6868
+  },
+  "overlay_days": {
+   "share_of_days_any": 0.21127,
+   "share_of_days_at_the_cap": 0.06392,
+   "funds": {
+    "^GSPC": {
+     "share_of_days": 0.152301,
+     "mean_return_on_overlay_days_bp": 13.227246,
+     "mean_return_on_other_days_bp": 2.514476,
+     "difference_bp": 10.71277,
+     "t": 3.111007,
+     "days": 1046
+    },
+    "^NDX": {
+     "share_of_days": 0.122889,
+     "mean_return_on_overlay_days_bp": 16.795242,
+     "mean_return_on_other_days_bp": 7.134399,
+     "difference_bp": 9.660843,
+     "t": 1.659751,
+     "days": 844
+    }
+   }
+  }
+ }
+}
