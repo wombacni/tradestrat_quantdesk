@@ -1,0 +1,900 @@
+{
+ "id": "turning_point_lev",
+ "reader": "reader-turning-point",
+ "prereg_sha256": "3f3f2d88da11f2288af67e106e047a99814a1da9b5861b3d8a18e9e7ee1cf829",
+ "code": {
+  "commit": "5858ff80c4f9f0c8a1da8e2152b93f64d48ca393",
+  "uncommitted": []
+ },
+ "stage": "replication",
+ "set": "nasdaq_composite_1972_1999",
+ "window": [
+  "1972-03-01",
+  "1999-03-09"
+ ],
+ "series": {
+  "^IXIC": {
+   "instrument": "^IXIC",
+   "window": [
+    "1972-03-01",
+    "1999-03-09"
+   ],
+   "n": 6827,
+   "ppy": 252,
+   "first_decision": "1972-02-29",
+   "settings": {
+    "lag": 1,
+    "cash": "tbill",
+    "missing": "error",
+    "ppy": 252,
+    "delisting": {},
+    "bps": 2.0,
+    "borrow_bps": 50.0,
+    "financing_spread": 0.025,
+    "kind": "replication",
+    "execution": null,
+    "eval_start": "1972-03-01",
+    "eval_end": "1999-03-09",
+    "instrument": "^IXIC",
+    "calendar": "the instrument's own sessions"
+   },
+   "errors": [],
+   "headline_average": {
+    "sharpe": 0.487532,
+    "lo": 0.016558,
+    "hi": 0.94919,
+    "block": 151.580907,
+    "sharpe_double_cost": 0.482905,
+    "cagr": 0.150351,
+    "cagr_double_cost": 0.149401,
+    "mean_excess_a_year": 0.086979,
+    "volatility": 0.178408,
+    "variance_drag": 0.015999,
+    "largest_loss": -0.48039,
+    "peak": "1972-04-18",
+    "trough": "1974-10-03",
+    "recovery": "1978-05-12",
+    "share_under_water": 0.933206,
+    "average_exposure": 1.253635,
+    "financing_a_year": 0.02895,
+    "cost_a_year": 0.000826,
+    "turnover_a_year": 4.128673,
+    "first": "1972-03-01",
+    "last": "1999-03-09",
+    "n": 6827
+   },
+   "headline_regression_beta": 1.165069,
+   "index": {
+    "sharpe": 0.347601,
+    "lo": -0.200682,
+    "hi": 0.914375,
+    "block": 105.972598,
+    "sharpe_double_cost": 0.347549,
+    "cagr": 0.114695,
+    "cagr_double_cost": 0.114687,
+    "mean_excess_a_year": 0.049773,
+    "volatility": 0.143191,
+    "variance_drag": 0.010279,
+    "largest_loss": -0.599021,
+    "peak": "1973-01-11",
+    "trough": "1974-10-03",
+    "recovery": "1978-09-07",
+    "share_under_water": 0.913285,
+    "average_exposure": 0.999854,
+    "financing_a_year": 0.0,
+    "cost_a_year": 7e-06,
+    "turnover_a_year": 0.036912,
+    "first": "1972-03-01",
+    "last": "1999-03-09",
+    "n": 6827
+   },
+   "cells": [
+    {
+     "form": "published",
+     "scale": 1.0,
+     "sharpe": 0.577277,
+     "sharpe_double_cost": 0.570534,
+     "cagr": 0.174651,
+     "volatility": 0.191002,
+     "largest_loss": -0.408081,
+     "average_exposure": 1.246555,
+     "regression_beta": 1.1065,
+     "k_used": 1.25,
+     "b_used": 1.11,
+     "constants_measured_here": true,
+     "state_changes_a_year": 5.888889,
+     "turnover_a_year": 6.442362,
+     "cost_a_year": 0.001288,
+     "financing_a_year": 0.038581,
+     "share_of_days_above_1": 0.43284,
+     "constant_k": {
+      "sharpe": 0.296446,
+      "cagr": 0.11211,
+      "average_exposure": 1.2499
+     },
+     "losses_against_constant_k": {
+      "worst_day": {
+       "rule": -0.147953,
+       "comparison": -0.145964,
+       "difference": -0.00199,
+       "rule_lost_less": false
+      },
+      "worst_month": {
+       "rule": -0.265531,
+       "comparison": -0.343055,
+       "difference": 0.077524,
+       "rule_lost_less": true
+      },
+      "mean_worst_months": {
+       "rule": -0.143058,
+       "comparison": -0.155735,
+       "difference": 0.012678,
+       "rule_lost_less": true
+      },
+      "largest_drawdown": {
+       "rule": -0.408081,
+       "comparison": -0.700475,
+       "difference": 0.292394,
+       "rule_lost_less": true
+      },
+      "months": 325,
+      "worst_months_counted": 17,
+      "rule_dates": {
+       "worst_day_date": "1997-10-27",
+       "worst_month_date": "1987-10",
+       "drawdown_peak": "1986-07-03",
+       "drawdown_trough": "1987-10-28"
+      }
+     },
+     "growth_difference_to_constant_k": 0.054712
+    },
+    {
+     "form": "published",
+     "scale": 0.5,
+     "sharpe": 0.506312,
+     "sharpe_double_cost": 0.502307,
+     "cagr": 0.147028,
+     "volatility": 0.159831,
+     "largest_loss": -0.40332,
+     "average_exposure": 1.123154,
+     "regression_beta": 1.05196,
+     "k_used": 1.12,
+     "b_used": 1.05,
+     "constants_measured_here": true,
+     "state_changes_a_year": 5.888889,
+     "turnover_a_year": 3.202485,
+     "cost_a_year": 0.00064,
+     "financing_a_year": 0.019318,
+     "share_of_days_above_1": 0.43284,
+     "constant_k": {
+      "sharpe": 0.321005,
+      "cagr": 0.113801,
+      "average_exposure": 1.119843
+     },
+     "losses_against_constant_k": {
+      "worst_day": {
+       "rule": -0.113463,
+       "comparison": -0.128841,
+       "difference": 0.015378,
+       "rule_lost_less": true
+      },
+      "worst_month": {
+       "rule": -0.268979,
+       "comparison": -0.306243,
+       "difference": 0.037264,
+       "rule_lost_less": true
+      },
+      "mean_worst_months": {
+       "rule": -0.121348,
+       "comparison": -0.138617,
+       "difference": 0.017269,
+       "rule_lost_less": true
+      },
+      "largest_drawdown": {
+       "rule": -0.40332,
+       "comparison": -0.651037,
+       "difference": 0.247716,
+       "rule_lost_less": true
+      },
+      "months": 325,
+      "worst_months_counted": 17,
+      "rule_dates": {
+       "worst_day_date": "1987-10-19",
+       "worst_month_date": "1987-10",
+       "drawdown_peak": "1973-01-11",
+       "drawdown_trough": "1974-10-03"
+      }
+     },
+     "growth_difference_to_constant_k": 0.029396
+    },
+    {
+     "form": "floor",
+     "scale": 1.0,
+     "sharpe": 0.432194,
+     "sharpe_double_cost": 0.427665,
+     "cagr": 0.145785,
+     "volatility": 0.202923,
+     "largest_loss": -0.635901,
+     "average_exposure": 1.429798,
+     "regression_beta": 1.33483,
+     "k_used": 1.43,
+     "b_used": 1.33,
+     "constants_measured_here": true,
+     "state_changes_a_year": 4.185185,
+     "turnover_a_year": 4.596749,
+     "cost_a_year": 0.000919,
+     "financing_a_year": 0.038581,
+     "share_of_days_above_1": 0.43284,
+     "constant_k": {
+      "sharpe": 0.267657,
+      "cagr": 0.1085,
+      "average_exposure": 1.430141
+     },
+     "losses_against_constant_k": {
+      "worst_day": {
+       "rule": -0.147953,
+       "comparison": -0.170506,
+       "difference": 0.022552,
+       "rule_lost_less": true
+      },
+      "worst_month": {
+       "rule": -0.265531,
+       "comparison": -0.394169,
+       "difference": 0.128638,
+       "rule_lost_less": true
+      },
+      "mean_worst_months": {
+       "rule": -0.149602,
+       "comparison": -0.179434,
+       "difference": 0.029832,
+       "rule_lost_less": true
+      },
+      "largest_drawdown": {
+       "rule": -0.635901,
+       "comparison": -0.758551,
+       "difference": 0.12265,
+       "rule_lost_less": true
+      },
+      "months": 325,
+      "worst_months_counted": 17,
+      "rule_dates": {
+       "worst_day_date": "1997-10-27",
+       "worst_month_date": "1987-10",
+       "drawdown_peak": "1972-04-18",
+       "drawdown_trough": "1974-10-03"
+      }
+     },
+     "growth_difference_to_constant_k": 0.033082
+    },
+    {
+     "form": "floor",
+     "scale": 0.5,
+     "sharpe": 0.404812,
+     "sharpe_double_cost": 0.402148,
+     "cagr": 0.131478,
+     "volatility": 0.170523,
+     "largest_loss": -0.615346,
+     "average_exposure": 1.215034,
+     "regression_beta": 1.166988,
+     "k_used": 1.22,
+     "b_used": 1.17,
+     "constants_measured_here": true,
+     "state_changes_a_year": 4.185185,
+     "turnover_a_year": 2.273095,
+     "cost_a_year": 0.000455,
+     "financing_a_year": 0.019318,
+     "share_of_days_above_1": 0.43284,
+     "constant_k": {
+      "sharpe": 0.301789,
+      "cagr": 0.112567,
+      "average_exposure": 1.219879
+     },
+     "losses_against_constant_k": {
+      "worst_day": {
+       "rule": -0.113463,
+       "comparison": -0.141968,
+       "difference": 0.028505,
+       "rule_lost_less": true
+      },
+      "worst_month": {
+       "rule": -0.268979,
+       "comparison": -0.334552,
+       "difference": 0.065573,
+       "rule_lost_less": true
+      },
+      "mean_worst_months": {
+       "rule": -0.133527,
+       "comparison": -0.151785,
+       "difference": 0.018258,
+       "rule_lost_less": true
+      },
+      "largest_drawdown": {
+       "rule": -0.615346,
+       "comparison": -0.689662,
+       "difference": 0.074316,
+       "rule_lost_less": true
+      },
+      "months": 325,
+      "worst_months_counted": 17,
+      "rule_dates": {
+       "worst_day_date": "1987-10-19",
+       "worst_month_date": "1987-10",
+       "drawdown_peak": "1973-01-11",
+       "drawdown_trough": "1974-10-03"
+      }
+     },
+     "growth_difference_to_constant_k": 0.016854
+    }
+   ],
+   "cell_spread": {
+    "sharpe": [
+     0.404812,
+     0.577277
+    ],
+    "share_positive": 1.0
+   },
+   "constants": {
+    "{\"form\": \"published\", \"scale\": 1.0}": {
+     "k": 1.25,
+     "b": 1.11,
+     "k_exact": 1.246555,
+     "b_exact": 1.1065,
+     "measured": true
+    },
+    "{\"form\": \"published\", \"scale\": 0.5}": {
+     "k": 1.12,
+     "b": 1.05,
+     "k_exact": 1.123154,
+     "b_exact": 1.05196,
+     "measured": true
+    },
+    "{\"form\": \"floor\", \"scale\": 1.0}": {
+     "k": 1.43,
+     "b": 1.33,
+     "k_exact": 1.429798,
+     "b_exact": 1.33483,
+     "measured": true
+    },
+    "{\"form\": \"floor\", \"scale\": 0.5}": {
+     "k": 1.22,
+     "b": 1.17,
+     "k_exact": 1.215034,
+     "b_exact": 1.166988,
+     "measured": true
+    }
+   },
+   "constant_k_average": {
+    "sharpe": 0.294944,
+    "lo": -0.268002,
+    "hi": 0.849917,
+    "block": 100.128555,
+    "sharpe_double_cost": 0.29471,
+    "cagr": 0.111917,
+    "cagr_double_cost": 0.11187,
+    "mean_excess_a_year": 0.053604,
+    "volatility": 0.181741,
+    "variance_drag": 0.016605,
+    "largest_loss": -0.70242,
+    "peak": "1973-01-11",
+    "trough": "1974-10-03",
+    "recovery": "1980-02-07",
+    "share_under_water": 0.934671,
+    "average_exposure": 1.254941,
+    "financing_a_year": 0.02403,
+    "cost_a_year": 4.3e-05,
+    "turnover_a_year": 0.213365,
+    "first": "1972-03-01",
+    "last": "1999-03-09",
+    "n": 6827
+   },
+   "against_constant_k": {
+    "against": "constant leverage at the same average exposure",
+    "exposure": {
+     "rule": 1.253635,
+     "comparison": 1.254941
+    },
+    "losses": {
+     "worst_day": {
+      "rule": -0.12858,
+      "comparison": -0.14682,
+      "difference": 0.018239,
+      "rule_lost_less": true
+     },
+     "worst_month": {
+      "rule": -0.267255,
+      "comparison": -0.344776,
+      "difference": 0.077521,
+      "rule_lost_less": true
+     },
+     "mean_worst_months": {
+      "rule": -0.132426,
+      "comparison": -0.156488,
+      "difference": 0.024062,
+      "rule_lost_less": true
+     },
+     "largest_drawdown": {
+      "rule": -0.48039,
+      "comparison": -0.70242,
+      "difference": 0.22203,
+      "rule_lost_less": true
+     },
+     "months": 325,
+     "worst_months_counted": 17,
+     "rule_dates": {
+      "worst_day_date": "1997-10-27",
+      "worst_month_date": "1987-10",
+      "drawdown_peak": "1972-04-18",
+      "drawdown_trough": "1974-10-03"
+     }
+    },
+    "growth": {
+     "growth_difference": {
+      "difference": 0.033981,
+      "lo": 0.003585,
+      "hi": 0.067819,
+      "share_of_draws_not_above_zero": 0.0138
+     },
+     "mean_part": {
+      "difference": 0.033376,
+      "lo": 0.003969,
+      "hi": 0.065866,
+      "share_of_draws_not_above_zero": 0.0136
+     },
+     "variance_drag_part": {
+      "difference": 0.000606,
+      "lo": -0.002332,
+      "hi": 0.003901,
+      "share_of_draws_not_above_zero": 0.3518
+     },
+     "cagr_difference": 0.038434,
+     "rule": {
+      "log_growth": 0.140067,
+      "mean": 0.156067,
+      "variance_drag": 0.015999,
+      "cagr": 0.150351
+     },
+     "comparison": {
+      "log_growth": 0.106086,
+      "mean": 0.122691,
+      "variance_drag": 0.016605,
+      "cagr": 0.111917
+     },
+     "block": 151.736086,
+     "n_boot": 5000,
+     "seed": 0,
+     "label": "the mean part is a timing claim; the sample may not decide it"
+    },
+    "sharpe": {
+     "against": "constant leverage at the same average exposure",
+     "sharpe_difference": 0.192588,
+     "lo": 0.011288,
+     "hi": 0.376901,
+     "share_of_draws_not_above": 0.0182,
+     "alpha_a_year": 0.037873,
+     "t_alpha": 2.553944,
+     "p_alpha": 0.010673,
+     "beta": 0.916109,
+     "r2": 0.870912,
+     "lags": 10
+    }
+   },
+   "against_index": {
+    "against": "the index at 1 times",
+    "exposure": {
+     "rule": 1.253635,
+     "comparison": 0.999854
+    },
+    "losses": {
+     "worst_day": {
+      "rule": -0.12858,
+      "comparison": -0.113463,
+      "difference": -0.015117,
+      "rule_lost_less": false
+     },
+     "worst_month": {
+      "rule": -0.267255,
+      "comparison": -0.272339,
+      "difference": 0.005084,
+      "rule_lost_less": true
+     },
+     "mean_worst_months": {
+      "rule": -0.132426,
+      "comparison": -0.122813,
+      "difference": -0.009612,
+      "rule_lost_less": false
+     },
+     "largest_drawdown": {
+      "rule": -0.48039,
+      "comparison": -0.599021,
+      "difference": 0.118631,
+      "rule_lost_less": true
+     },
+     "months": 325,
+     "worst_months_counted": 17,
+     "rule_dates": {
+      "worst_day_date": "1997-10-27",
+      "worst_month_date": "1987-10",
+      "drawdown_peak": "1972-04-18",
+      "drawdown_trough": "1974-10-03"
+     }
+    },
+    "growth": {
+     "growth_difference": {
+      "difference": 0.031486,
+      "lo": 0.005808,
+      "hi": 0.059045,
+      "share_of_draws_not_above_zero": 0.0076
+     },
+     "mean_part": {
+      "difference": 0.037206,
+      "lo": 0.010987,
+      "hi": 0.065414,
+      "share_of_draws_not_above_zero": 0.0016
+     },
+     "variance_drag_part": {
+      "difference": -0.00572,
+      "lo": -0.008851,
+      "hi": -0.002887,
+      "share_of_draws_not_above_zero": 1.0
+     },
+     "cagr_difference": 0.035656,
+     "rule": {
+      "log_growth": 0.140067,
+      "mean": 0.156067,
+      "variance_drag": 0.015999,
+      "cagr": 0.150351
+     },
+     "comparison": {
+      "log_growth": 0.108581,
+      "mean": 0.11886,
+      "variance_drag": 0.010279,
+      "cagr": 0.114695
+     },
+     "block": 151.736086,
+     "n_boot": 5000,
+     "seed": 0,
+     "label": "the mean part is a timing claim; the sample may not decide it"
+    },
+    "sharpe": {
+     "against": "the index at 1 times",
+     "sharpe_difference": 0.139931,
+     "lo": -0.042773,
+     "hi": 0.325615,
+     "share_of_draws_not_above": 0.0704,
+     "alpha_a_year": 0.028985,
+     "t_alpha": 1.965014,
+     "p_alpha": 0.049453,
+     "beta": 1.16518,
+     "r2": 0.874556,
+     "lags": 10
+    }
+   },
+   "average_200": {
+    "1.0": {
+     "sharpe": 0.273738,
+     "lo": -0.207283,
+     "hi": 0.819513,
+     "block": 44.825715,
+     "sharpe_double_cost": 0.27196,
+     "cagr": 0.111557,
+     "cagr_double_cost": 0.111028,
+     "mean_excess_a_year": 0.073118,
+     "volatility": 0.267108,
+     "variance_drag": 0.036443,
+     "largest_loss": -0.718779,
+     "peak": "1986-07-03",
+     "trough": "1987-10-28",
+     "recovery": "1993-02-03",
+     "share_under_water": 0.956643,
+     "average_exposure": 1.70295,
+     "financing_a_year": 0.063339,
+     "cost_a_year": 0.000475,
+     "turnover_a_year": 2.375673,
+     "first": "1972-03-01",
+     "last": "1999-03-09",
+     "n": 6827
+    },
+    "0.5": {
+     "sharpe": 0.31062,
+     "lo": -0.202748,
+     "hi": 0.850792,
+     "block": 44.477972,
+     "sharpe_double_cost": 0.309499,
+     "cagr": 0.117219,
+     "cagr_double_cost": 0.11697,
+     "mean_excess_a_year": 0.061691,
+     "volatility": 0.198606,
+     "variance_drag": 0.019935,
+     "largest_loss": -0.615346,
+     "peak": "1973-01-11",
+     "trough": "1974-10-03",
+     "recovery": "1978-08-18",
+     "share_under_water": 0.942434,
+     "average_exposure": 1.350745,
+     "financing_a_year": 0.031606,
+     "cost_a_year": 0.000223,
+     "turnover_a_year": 1.115798,
+     "first": "1972-03-01",
+     "last": "1999-03-09",
+     "n": 6827
+    }
+   },
+   "against_average_200": {
+    "against": "the 200-day rule, mean of the scales",
+    "exposure": {
+     "rule": 1.253635,
+     "comparison": 1.526848
+    },
+    "losses": {
+     "worst_day": {
+      "rule": -0.12858,
+      "comparison": -0.227599,
+      "difference": 0.099019,
+      "rule_lost_less": true
+     },
+     "worst_month": {
+      "rule": -0.267255,
+      "comparison": -0.485723,
+      "difference": 0.218469,
+      "rule_lost_less": true
+     },
+     "mean_worst_months": {
+      "rule": -0.132426,
+      "comparison": -0.194646,
+      "difference": 0.06222,
+      "rule_lost_less": true
+     },
+     "largest_drawdown": {
+      "rule": -0.48039,
+      "comparison": -0.636454,
+      "difference": 0.156064,
+      "rule_lost_less": true
+     },
+     "months": 325,
+     "worst_months_counted": 17,
+     "rule_dates": {
+      "worst_day_date": "1997-10-27",
+      "worst_month_date": "1987-10",
+      "drawdown_peak": "1972-04-18",
+      "drawdown_trough": "1974-10-03"
+     }
+    },
+    "growth": {
+     "growth_difference": {
+      "difference": 0.030965,
+      "lo": -0.006703,
+      "hi": 0.072494,
+      "share_of_draws_not_above_zero": 0.0584
+     },
+     "mean_part": {
+      "difference": 0.019575,
+      "lo": -0.014988,
+      "hi": 0.05572,
+      "share_of_draws_not_above_zero": 0.1408
+     },
+     "variance_drag_part": {
+      "difference": 0.011389,
+      "lo": 0.005713,
+      "hi": 0.020425,
+      "share_of_draws_not_above_zero": 0.0
+     },
+     "cagr_difference": 0.035074,
+     "rule": {
+      "log_growth": 0.140067,
+      "mean": 0.156067,
+      "variance_drag": 0.015999,
+      "cagr": 0.150351
+     },
+     "comparison": {
+      "log_growth": 0.109102,
+      "mean": 0.136491,
+      "variance_drag": 0.027389,
+      "cagr": 0.115277
+     },
+     "block": 151.736086,
+     "n_boot": 5000,
+     "seed": 0,
+     "label": "the mean part is a timing claim; the sample may not decide it"
+    },
+    "sharpe": {
+     "against": "the 200-day rule, mean of the scales",
+     "sharpe_difference": 0.197251,
+     "lo": 0.045841,
+     "hi": 0.343946,
+     "share_of_draws_not_above": 0.0064,
+     "alpha_a_year": 0.03814,
+     "t_alpha": 2.780778,
+     "p_alpha": 0.005438,
+     "beta": 0.724579,
+     "r2": 0.889368,
+     "lags": 10
+    }
+   },
+   "states": {
+    "month_ends": 324,
+    "share_of_month_ends": {
+     "bull": 0.432099,
+     "correction": 0.256173,
+     "rebound": 0.12963,
+     "bear": 0.182099
+    },
+    "daily_by_state_in_force": {
+     "bull": {
+      "days": 2955,
+      "share": 0.432904,
+      "mean_excess_a_year": 0.120584,
+      "volatility": 0.12558
+     },
+     "correction": {
+      "days": 1741,
+      "share": 0.255054,
+      "mean_excess_a_year": -0.037337,
+      "volatility": 0.162896
+     },
+     "rebound": {
+      "days": 879,
+      "share": 0.128772,
+      "mean_excess_a_year": 0.233293,
+      "volatility": 0.130569
+     },
+     "bear": {
+      "days": 1251,
+      "share": 0.18327,
+      "mean_excess_a_year": -0.125126,
+      "volatility": 0.159627
+     }
+    },
+    "next_month_by_state": {
+     "bull": {
+      "months": 141,
+      "share": 0.435185,
+      "mean_excess_a_year": 0.127716,
+      "volatility": 0.152685
+     },
+     "correction": {
+      "months": 82,
+      "share": 0.253086,
+      "mean_excess_a_year": -0.040345,
+      "volatility": 0.232413
+     },
+     "rebound": {
+      "months": 42,
+      "share": 0.12963,
+      "mean_excess_a_year": 0.224197,
+      "volatility": 0.16555
+     },
+     "bear": {
+      "months": 59,
+      "share": 0.182099,
+      "mean_excess_a_year": -0.090102,
+      "volatility": 0.242629
+     }
+    }
+   },
+   "episodes": [
+    {
+     "series": "^IXIC",
+     "peak": "1973-01-11",
+     "first": "1973-01-12",
+     "trough": "1974-10-03",
+     "index_loss": -0.599021,
+     "recovered": "1978-09-07",
+     "rule_return": -0.478323,
+     "comparison_return": -0.70242,
+     "rule_wins": true
+    },
+    {
+     "series": "^IXIC",
+     "peak": "1978-09-13",
+     "first": "1978-09-14",
+     "trough": "1978-11-14",
+     "index_loss": -0.203734,
+     "recovered": "1979-07-26",
+     "rule_return": -0.232646,
+     "comparison_return": -0.25578,
+     "rule_wins": true
+    },
+    {
+     "series": "^IXIC",
+     "peak": "1980-02-08",
+     "first": "1980-02-11",
+     "trough": "1980-03-27",
+     "index_loss": -0.249077,
+     "recovered": "1980-07-14",
+     "rule_return": -0.284448,
+     "comparison_return": -0.314122,
+     "rule_wins": true
+    },
+    {
+     "series": "^IXIC",
+     "peak": "1981-05-29",
+     "first": "1981-06-01",
+     "trough": "1982-08-13",
+     "index_loss": -0.287869,
+     "recovered": "1982-11-04",
+     "rule_return": -0.252478,
+     "comparison_return": -0.382218,
+     "rule_wins": true
+    },
+    {
+     "series": "^IXIC",
+     "peak": "1983-06-24",
+     "first": "1983-06-27",
+     "trough": "1984-07-25",
+     "index_loss": -0.31501,
+     "recovered": "1986-01-07",
+     "rule_return": -0.391432,
+     "comparison_return": -0.401283,
+     "rule_wins": true
+    },
+    {
+     "series": "^IXIC",
+     "peak": "1987-08-27",
+     "first": "1987-08-28",
+     "trough": "1987-10-28",
+     "index_loss": -0.359588,
+     "recovered": "1989-08-03",
+     "rule_return": -0.371269,
+     "comparison_return": -0.453364,
+     "rule_wins": true
+    },
+    {
+     "series": "^IXIC",
+     "peak": "1989-10-09",
+     "first": "1989-10-10",
+     "trough": "1990-10-16",
+     "index_loss": -0.330039,
+     "recovered": "1991-04-02",
+     "rule_return": -0.311546,
+     "comparison_return": -0.417053,
+     "rule_wins": true
+    },
+    {
+     "series": "^IXIC",
+     "peak": "1998-07-20",
+     "first": "1998-07-21",
+     "trough": "1998-10-08",
+     "index_loss": -0.29546,
+     "recovered": "1998-11-27",
+     "rule_return": -0.344237,
+     "comparison_return": -0.363284,
+     "rule_wins": true
+    }
+   ],
+   "alpha_factors": {
+    "error": "no factor data"
+   },
+   "min_detectable_sharpe": {
+    "factor": 2.801585,
+    "power": 0.8,
+    "alpha": 0.05,
+    "ppy": 252,
+    "se_lo": 0.192126,
+    "mds_lo": 0.538256,
+    "se_bootstrap": 0.236445,
+    "mds_bootstrap": 0.662421,
+    "block": 151.580907,
+    "n_obs": 6827
+   },
+   "diagnostics": {
+    "n_missing_prices": 0,
+    "n_skipped_orders": 0,
+    "n_unfilled": 0,
+    "n_delistings": 0
+   }
+  }
+ },
+ "data_check": {
+  "^IXIC": {
+   "first": "1971-02-05",
+   "last": "1999-03-09",
+   "rows": 7097,
+   "panel_dates_without_a_level": 0,
+   "non_positive": 0,
+   "moves_above_15_percent": [],
+   "longest_run_of_equal_levels": 3,
+   "gaps_above_a_week": 0
+  }
+ },
+ "years_removed": "yearly returns of the sources stay outside git: data/store/nl_results/turning_point_lev/full_replication_nasdaq_composite_1972_1999.json"
+}

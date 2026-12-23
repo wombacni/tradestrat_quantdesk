@@ -1,0 +1,245 @@
+{
+ "inputs": {
+  "candidate": "turning_point_lev",
+  "role": "alpha",
+  "has_published_evidence": true,
+  "needs_factors": false,
+  "n_cells": 4,
+  "prior_confirmed": true,
+  "lag": 1,
+  "execution": null,
+  "intraday_probe": null,
+  "sharpe": 0.484373,
+  "sharpe_lo": 0.132546,
+  "sharpe_hi": 0.832749,
+  "sharpe_2x": 0.480587,
+  "alpha_t_benchmark": 1.401593,
+  "alpha_t_factors": 1.261753,
+  "mix_gain": null,
+  "mix_gain_lo": null,
+  "mix_gain_hi": null,
+  "mix_base": null,
+  "alpha_t_needed": null,
+  "dsr": 0.837843,
+  "n_trials": 50,
+  "dsr_programme": 1e-06,
+  "n_trials_programme": 3222,
+  "pbo": null,
+  "pbo_gate": false,
+  "locked_sharpe": 0.675216,
+  "locked_reads": 1,
+  "replications": [
+   {
+    "name": "us_market_1927_1968",
+    "sharpe": 0.55294,
+    "t": 3.450685,
+    "counts": true
+   },
+   {
+    "name": "nasdaq_composite_1972_1999",
+    "sharpe": 0.487532,
+    "t": 2.085724,
+    "counts": true
+   },
+   {
+    "name": "nasdaq_100_1986_1999",
+    "sharpe": 0.707661,
+    "t": 2.605774,
+    "counts": true
+   },
+   {
+    "name": "non_us_before_1995",
+    "sharpe": null,
+    "t": null,
+    "counts": true
+   }
+  ],
+  "plateau_share": 1.0,
+  "total_excess": 7.027459,
+  "year_share": 0.191604,
+  "total_without_best": 2.433024,
+  "best_dropped": "10 days",
+  "unit": "year",
+  "tradable_declared": true,
+  "whole_share_sharpe": 0.504806,
+  "reimpl_correlation": null,
+  "reimpl_sharpe_gap": null,
+  "max_tier": "B",
+  "conditions": []
+ },
+ "check": {
+  "candidate": "turning_point_lev",
+  "tier": "B",
+  "tier_with_pbo_gate": "B",
+  "criteria": {
+   "1": {
+    "name": "economic reason and prior evidence",
+    "passed": true,
+    "numbers": {
+     "prior_confirmed": true,
+     "has_published_evidence": true
+    },
+    "threshold": "economic reason and evidence older than the test, or an equal prior",
+    "sentence": "Passed: published evidence listed, judgement: True."
+   },
+   "2": {
+    "name": "net Sharpe interval above zero",
+    "passed": true,
+    "numbers": {
+     "sharpe": 0.484373,
+     "lo": 0.132546,
+     "hi": 0.832749,
+     "sharpe_double_cost": 0.480587,
+     "lag": 1,
+     "execution": null,
+     "intraday_probe": null
+    },
+    "threshold": "lag 1 (or a probed price from before 15:40), 95% interval above 0 and Sharpe at double cost above 0",
+    "sentence": "Passed: Sharpe 0.48 (95% 0.13 to 0.83), at double cost 0.48, lag 1."
+   },
+   "3": {
+    "name": "adds something",
+    "passed": false,
+    "numbers": {
+     "alpha_t_benchmark": 1.401593,
+     "alpha_t_factors": 1.261753,
+     "mix_gain": null,
+     "mix_gain_lo": null,
+     "mix_gain_hi": null,
+     "mix_base": null
+    },
+    "threshold": "Newey-West alpha t >= 2.0",
+    "sentence": "Failed: alpha t 1.40 against the benchmark (needed 2.0); reported only: 1.26 against the factors."
+   },
+   "4": {
+    "name": "survives the trial count",
+    "passed": false,
+    "numbers": {
+     "dsr": 0.837843,
+     "n_trials": 50,
+     "dsr_programme": 1e-06,
+     "n_trials_programme": 3222,
+     "n_cells": 4,
+     "pbo": null,
+     "pbo_applies": false,
+     "pbo_gate": false,
+     "passed_with_pbo_gate": false
+    },
+    "threshold": "deflated Sharpe >= 0.95",
+    "sentence": "Failed: deflated Sharpe 0.84 on 50 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3222 trials of the programme the deflated Sharpe is 0.00."
+   },
+   "5": {
+    "name": "locked period",
+    "passed": true,
+    "numbers": {
+     "locked_sharpe": 0.675216,
+     "development_sharpe": 0.484373,
+     "locked_reads": 1
+    },
+    "threshold": "same (positive) sign and at least 0.5 of the development Sharpe",
+    "sentence": "Passed: locked Sharpe 0.68 against 0.48 in development."
+   },
+   "6": {
+    "name": "replication",
+    "passed": true,
+    "numbers": {
+     "sets": [
+      {
+       "name": "us_market_1927_1968",
+       "sharpe": 0.55294,
+       "t": 3.450685,
+       "passed": true
+      },
+      {
+       "name": "nasdaq_composite_1972_1999",
+       "sharpe": 0.487532,
+       "t": 2.085724,
+       "passed": true
+      },
+      {
+       "name": "nasdaq_100_1986_1999",
+       "sharpe": 0.707661,
+       "t": 2.605774,
+       "passed": true
+      },
+      {
+       "name": "non_us_before_1995",
+       "sharpe": null,
+       "t": null,
+       "passed": null
+      }
+     ]
+    },
+    "threshold": "at least one unused dataset with the same sign and t >= 1.5",
+    "sentence": "Passed: 3 of 4 replicate: us_market_1927_1968 (Sharpe 0.55, t 3.45), nasdaq_composite_1972_1999 (Sharpe 0.49, t 2.09), nasdaq_100_1986_1999 (Sharpe 0.71, t 2.61), non_us_before_1995 (Sharpe missing, t missing)."
+   },
+   "7": {
+    "name": "plateau and concentration",
+    "passed": true,
+    "numbers": {
+     "plateau_share": 1.0,
+     "year_share": 0.191604,
+     "total_excess": 7.027459,
+     "total_without_best_days": 2.433024,
+     "unit": "year"
+    },
+    "threshold": "plateau >= 70%, largest year <= 50% of the total, positive without the best 10 days",
+    "sentence": "Passed: 100% of the grid positive, largest year 19% of the total excess growth, without the best 10 days +243.3%."
+   },
+   "8": {
+    "name": "tradable",
+    "passed": true,
+    "numbers": {
+     "declared": true,
+     "whole_share_sharpe": 0.504806
+    },
+    "threshold": "declared tradable on Alpaca, and positive with whole shares on 100,000 USD",
+    "sentence": "Passed: declared: True, whole-share Sharpe 0.50."
+   },
+   "9": {
+    "name": "independent re-implementation",
+    "passed": null,
+    "numbers": {
+     "correlation": null,
+     "sharpe_gap": null
+    },
+    "threshold": "daily correlation >= 0.99 and Sharpe within 0.05",
+    "sentence": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+   }
+  },
+  "failed": [
+   3,
+   4
+  ],
+  "missing": [
+   9
+  ],
+  "conditions": {},
+  "max_tier": "B"
+ },
+ "confirmatory_p": {
+  "id": "turning_point_lev",
+  "role": "alpha",
+  "against": "SPY",
+  "p": 0.080543,
+  "t": 1.401593,
+  "alpha_ann": 0.022147,
+  "n_obs": 6273,
+  "tests": [
+   {
+    "against": "SPY",
+    "p": 0.080543,
+    "t": 1.401593,
+    "alpha_ann": 0.022147,
+    "n_obs": 6273
+   }
+  ]
+ },
+ "own_trials": 50,
+ "notes": [
+  "Criteria 1 and 8 are the reader's declaration. Without them the bench gives Tier C.",
+  "Criterion 6 passes on the t of the mean excess return of single-series sets, which the index itself also passes on the long US set.",
+  "The seven non-US indices are one set without a registered way to pool them; they are not given to the bench.",
+  "Criterion 9: no blind re-implementation; the reader recomputed the development cells exactly, after reading the code."
+ ]
+}
