@@ -1,0 +1,214 @@
+{
+ "inputs": {
+  "candidate": "crypto_trend_slow",
+  "role": "diversifier",
+  "has_published_evidence": true,
+  "needs_factors": false,
+  "n_cells": 7,
+  "prior_confirmed": true,
+  "lag": 1,
+  "execution": null,
+  "intraday_probe": null,
+  "sharpe": 1.5762612237422533,
+  "sharpe_lo": 0.725087659499718,
+  "sharpe_hi": 2.327813147662685,
+  "sharpe_2x": 1.5353523801449624,
+  "alpha_t_benchmark": 3.198700318822036,
+  "alpha_t_factors": null,
+  "mix_gain": 0.05239205846248596,
+  "mix_gain_lo": 0.018654097408868375,
+  "mix_gain_hi": 0.10013560302401277,
+  "mix_base": null,
+  "alpha_t_needed": null,
+  "dsr": 0.9982686136902782,
+  "n_trials": 79,
+  "dsr_programme": 0.5692336787056259,
+  "n_trials_programme": 3728,
+  "pbo": null,
+  "pbo_gate": false,
+  "locked_sharpe": 0.5674243525032536,
+  "locked_reads": 1,
+  "replications": [
+   {
+    "name": "other_kraken_coins",
+    "sharpe": 0.31191454123227313,
+    "t": 0.635679312080312,
+    "counts": true
+   }
+  ],
+  "plateau_share": 1.0,
+  "total_excess": 3.3420350330508786,
+  "year_share": 0.283884939033838,
+  "total_without_best": 2.0386234148902327,
+  "best_dropped": "10 days",
+  "unit": "year",
+  "tradable_declared": true,
+  "whole_share_sharpe": null,
+  "reimpl_correlation": null,
+  "reimpl_sharpe_gap": null,
+  "max_tier": "B",
+  "conditions": []
+ },
+ "check": {
+  "candidate": "crypto_trend_slow",
+  "tier": "C",
+  "tier_with_pbo_gate": "C",
+  "criteria": {
+   "1": {
+    "name": "economic reason and prior evidence",
+    "passed": true,
+    "numbers": {
+     "prior_confirmed": true,
+     "has_published_evidence": true
+    },
+    "threshold": "economic reason and evidence older than the test, or an equal prior",
+    "sentence": "Passed: published evidence listed, judgement: True."
+   },
+   "2": {
+    "name": "net Sharpe interval above zero",
+    "passed": true,
+    "numbers": {
+     "sharpe": 1.5762612237422533,
+     "lo": 0.725087659499718,
+     "hi": 2.327813147662685,
+     "sharpe_double_cost": 1.5353523801449624,
+     "lag": 1,
+     "execution": null,
+     "intraday_probe": null
+    },
+    "threshold": "lag 1 (or a probed price from before 15:40), 95% interval above 0 and Sharpe at double cost above 0",
+    "sentence": "Passed: Sharpe 1.58 (95% 0.73 to 2.33), at double cost 1.54, lag 1."
+   },
+   "3": {
+    "name": "adds something",
+    "passed": true,
+    "numbers": {
+     "alpha_t_benchmark": 3.198700318822036,
+     "alpha_t_factors": null,
+     "mix_gain": 0.05239205846248596,
+     "mix_gain_lo": 0.018654097408868375,
+     "mix_gain_hi": 0.10013560302401277,
+     "mix_base": null
+    },
+    "threshold": "Newey-West alpha t >= 2.0, or a Sharpe gain for the base portfolio with an interval above 0",
+    "sentence": "Passed: alpha t 3.20 against the benchmark (needed 2.0); adding it to the base moves the Sharpe by 0.05 (interval from 0.02, needed above 0)."
+   },
+   "4": {
+    "name": "survives the trial count",
+    "passed": true,
+    "numbers": {
+     "dsr": 0.9982686136902782,
+     "n_trials": 79,
+     "dsr_programme": 0.5692336787056259,
+     "n_trials_programme": 3728,
+     "n_cells": 7,
+     "pbo": null,
+     "pbo_applies": false,
+     "pbo_gate": false,
+     "passed_with_pbo_gate": true
+    },
+    "threshold": "deflated Sharpe >= 0.95",
+    "sentence": "Passed: deflated Sharpe 1.00 on 79 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3728 trials of the programme the deflated Sharpe is 0.57."
+   },
+   "5": {
+    "name": "locked period",
+    "passed": false,
+    "numbers": {
+     "locked_sharpe": 0.5674243525032536,
+     "development_sharpe": 1.5762612237422533,
+     "locked_reads": 1
+    },
+    "threshold": "same (positive) sign and at least 0.5 of the development Sharpe",
+    "sentence": "Failed: locked Sharpe 0.57 against 1.58 in development."
+   },
+   "6": {
+    "name": "replication",
+    "passed": false,
+    "numbers": {
+     "sets": [
+      {
+       "name": "other_kraken_coins",
+       "sharpe": 0.31191454123227313,
+       "t": 0.635679312080312,
+       "passed": false
+      }
+     ]
+    },
+    "threshold": "at least one unused dataset with the same sign and t >= 1.5",
+    "sentence": "Failed: 0 of 1 replicate: other_kraken_coins (Sharpe 0.31, t 0.64)."
+   },
+   "7": {
+    "name": "plateau and concentration",
+    "passed": true,
+    "numbers": {
+     "plateau_share": 1.0,
+     "year_share": 0.283884939033838,
+     "total_excess": 3.3420350330508786,
+     "total_without_best_days": 2.0386234148902327,
+     "unit": "year"
+    },
+    "threshold": "plateau >= 70%, largest year <= 50% of the total, positive without the best 10 days",
+    "sentence": "Passed: 100% of the grid positive, largest year 28% of the total excess growth, without the best 10 days +203.9%."
+   },
+   "8": {
+    "name": "tradable",
+    "passed": null,
+    "numbers": {
+     "declared": true,
+     "whole_share_sharpe": null
+    },
+    "threshold": "declared tradable on Alpaca, and positive with whole shares on 100,000 USD",
+    "sentence": "Not shown (evidence missing): declared: True, whole-share Sharpe missing."
+   },
+   "9": {
+    "name": "independent re-implementation",
+    "passed": null,
+    "numbers": {
+     "correlation": null,
+     "sharpe_gap": null
+    },
+    "threshold": "daily correlation >= 0.99 and Sharpe within 0.05",
+    "sentence": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+   }
+  },
+  "failed": [
+   5,
+   6
+  ],
+  "missing": [
+   8,
+   9
+  ],
+  "conditions": {},
+  "max_tier": "B"
+ },
+ "confirmatory_p": {
+  "id": "crypto_trend_slow",
+  "role": "diversifier",
+  "against": "SPY",
+  "p": 8.903795363483676e-05,
+  "t": 3.7552662559041665,
+  "alpha_ann": 0.187185189913312,
+  "n_obs": 2014,
+  "tests": [
+   {
+    "against": "SPY",
+    "p": 8.903795363483676e-05,
+    "t": 3.7552662559041665,
+    "alpha_ann": 0.187185189913312,
+    "n_obs": 2014
+   }
+  ]
+ },
+ "falsifiers_fired": {
+  "1_cost": false,
+  "2_loss": false,
+  "3_replication": false,
+  "4_weekday_form": false
+ },
+ "notes": [
+  "Criteria 1 and 8 declared by the reader; no whole-unit run (the parent's showed the same sleeve tradable in units), so criterion 8 is not shown.",
+  "Criterion 9: no blind re-implementation; the reader recomputed the development rule, parent, matched parent and holding with own code: equal to four decimals.",
+  "Deflated Sharpe on the 79 trials of the line (A13)."
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "command": "python scripts/nl/tests_crypto_trend_slow/finish_reader.py --record (from the saved paths of run_dev.py and run_locked.py)",
+ "data_source": "Local research store: Bitstamp daily BTC-USD and ETH-USD, T-bill rate FRED DTB3, compounded onto NYSE sessions",
+ "dataset": "ext/crypto, Bitstamp daily BTC-USD and ETH-USD",
+ "run_date": "2026-12-23",
+ "git_sha": "fc26b92769415bad978f714979e7cb50b933fa11",
+ "universe": "Bitcoin and Ether, long or cash",
+ "candidate": "crypto_trend_slow",
+ "known_biases": [
+  "Not blind: the parent rule had read both periods, and the two channels were dropped because of that read.",
+  "Bitcoin and Ether were chosen knowing they survived and grew."
+ ],
+ "lag": 1,
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "returns_source": "grid_average path: ret = positions + interest on idle cash - trading cost (total return); ret_2x and ret_gross are the same path at double and at zero trading cost; rf is the T-bill return",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "disclosure": {
+  "checked": false,
+  "instrument_most_days": null,
+  "share_of_days": null,
+  "longest_run_days": null,
+  "licensed_source": false,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row, when the holdings are not known, or when the source is licensed",
+  "publish_daily": false
+ },
+ "costs": {
+  "bps": 27.5,
+  "borrow_bps": 0.0,
+  "financing_spread": 0.025
+ },
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "missing": "hold",
+  "ppy": 252,
+  "bps": 27.5,
+  "borrow_bps": 0.0,
+  "financing_spread": 0.025,
+  "kind": "dev",
+  "execution": null,
+  "eval_start": "2015-01-01",
+  "eval_end": "2022-12-31",
+  "compounded_onto_sessions_from_ppy": 365,
+  "cells": 7
+ },
+ "prereg": "docs/research/next-level/prereg/crypto_trend_slow.md",
+ "prereg_sha256": "83c5752adf4ee2e70241a2f40e92547534b33c7d8c2dc9cc4d36ec3858a2a754",
+ "reader": "reader-sonnet-crypto_trend_slow",
+ "result": "docs/research/next-level/results/crypto_trend_slow/RESULT.md"
+}

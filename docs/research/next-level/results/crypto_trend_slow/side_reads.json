@@ -1,0 +1,807 @@
+{
+ "candidate": "crypto_trend_slow",
+ "reader": "reader-sonnet-crypto_trend_slow",
+ "prereg_sha256": "83c5752adf4ee2e70241a2f40e92547534b33c7d8c2dc9cc4d36ec3858a2a754",
+ "written": "2026-12-23T16:54:35Z",
+ "loader_sha256": {
+  "scripts/nl/data/common.py": "d8c9be392c89107e3c4c062315fead2be33c19791b3f2e5d8ccad8386ae1b8e6",
+  "scripts/nl/data/loaders_crypto.py": "e171dd7da313164567079383fa19ee7d263b78259edc933da32d421dbced63b1",
+  "scripts/nl/data/loaders_xasset.py": "bf2716917999a0a4fb99ce8c97314126518f838220d8437576eac4aeacd559e8"
+ },
+ "sets": {
+  "btc_before_the_paper_again": {
+   "period": [
+    "2012-08-15",
+    "2014-12-31"
+   ],
+   "dataset": "ext/crypto, Bitstamp BTC-USD daily, read once by the parent",
+   "coins": [
+    "BTC"
+   ],
+   "rule": {
+    "first": "2012-08-15",
+    "last": "2014-12-31",
+    "days": 869,
+    "sharpe": {
+     "sharpe": 2.8448226508710013,
+     "lo": 0.7572765289519474,
+     "hi": 4.79345450812376,
+     "ci": 0.95,
+     "se": 1.0261354522677084,
+     "p_le_zero": 0.005,
+     "block": 21.168425017244367,
+     "block_rule": "auto",
+     "n_obs": 869,
+     "n_boot": 2000,
+     "seed": 0,
+     "degenerate_draws": 0,
+     "ppy": 365
+    },
+    "moments": {
+     "sharpe": 2.8448226508710013,
+     "mean_ann": 0.403113389787835,
+     "vol_ann": 0.14170071011787444,
+     "n_obs": 869,
+     "ppy": 365
+    },
+    "total_return": 1.5513694720318583,
+    "cagr": 0.48202036287647454,
+    "drawdown": {
+     "depth": -0.10754348250360757,
+     "peak": "2012-08-16",
+     "trough": "2012-08-19",
+     "recovery": "2013-01-17",
+     "longest_underwater_days": 392,
+     "share_underwater": 0.9136939010356732,
+     "n_obs": 869
+    },
+    "sharpe_2x": {
+     "sharpe": 2.8246517970810188,
+     "lo": 0.7364051387742632,
+     "hi": 4.781013346236453,
+     "ci": 0.95,
+     "se": 1.0255686926002248,
+     "p_le_zero": 0.0055,
+     "block": 21.147673099268435,
+     "block_rule": "auto",
+     "n_obs": 869,
+     "n_boot": 2000,
+     "seed": 0,
+     "degenerate_draws": 0,
+     "ppy": 365
+    },
+    "moments_2x": {
+     "sharpe": 2.8246517970810188,
+     "mean_ann": 0.3997679961132743,
+     "vol_ann": 0.14152823952544968,
+     "n_obs": 869,
+     "ppy": 365
+    },
+    "total_return_2x": 1.5312913796553604,
+    "cagr_2x": 0.47711048788734045,
+    "drawdown_2x": {
+     "depth": -0.10762212749866673,
+     "peak": "2012-08-16",
+     "trough": "2012-08-19",
+     "recovery": "2013-01-18",
+     "longest_underwater_days": 392,
+     "share_underwater": 0.9148446490218642,
+     "n_obs": 869
+    },
+    "year_table": {
+     "2012": {
+      "return": -0.02353433659061266,
+      "excess": -0.02388666294846098,
+      "volatility": 0.14881855666677532,
+      "sharpe": -0.35087244308163523,
+      "max_drawdown": -0.10754348250360757,
+      "days": 139
+     },
+     "2013": {
+      "return": 1.6452752685079775,
+      "excess": 1.6437578702933275,
+      "volatility": 0.19396424046429117,
+      "sharpe": 5.11523299438118,
+      "max_drawdown": -0.10646554749145021,
+      "days": 365
+     },
+     "2014": {
+      "return": -0.012253483199321291,
+      "excess": -0.012575004870591822,
+      "volatility": 0.014750602443370073,
+      "sharpe": -0.8505392027230927,
+      "max_drawdown": -0.020712243069704428,
+      "days": 365
+     }
+    },
+    "subperiods": {
+     "1": {
+      "start": "2012-08-15",
+      "end": "2013-05-31",
+      "mean_ann": 0.8504790475944366,
+      "excess": 0.930820489016061,
+      "volatility": 0.2068502244187052,
+      "sharpe": 4.111569373368921,
+      "max_drawdown": -0.10755043687817267,
+      "days": 290
+     },
+     "2": {
+      "start": "2013-06-01",
+      "end": "2014-03-17",
+      "mean_ann": 0.37048141101006277,
+      "excess": 0.33358215715554396,
+      "volatility": 0.1273702611822337,
+      "sharpe": 2.9086963281012683,
+      "max_drawdown": -0.04909375980105679,
+      "days": 290
+     },
+     "3": {
+      "start": "2014-03-18",
+      "end": "2014-12-31",
+      "mean_ann": -0.013055353874311773,
+      "excess": -0.01038933734481473,
+      "volatility": 0.016426595876050568,
+      "sharpe": -0.7947692859082292,
+      "max_drawdown": -0.020826231513070836,
+      "days": 289
+     }
+    },
+    "without_best_10_days": {
+     "total": 1.548156167546312,
+     "total_without": 0.7547094790073436,
+     "k": 10,
+     "dropped": [
+      "2012-08-20",
+      "2013-02-14",
+      "2013-02-19",
+      "2013-03-05",
+      "2013-03-19",
+      "2013-04-03",
+      "2013-04-07",
+      "2013-04-09",
+      "2013-11-08",
+      "2013-11-18"
+     ]
+    },
+    "year_share": {
+     "year_share": 1.0393761972767317,
+     "year": "2013",
+     "largest_year_log": 0.9722013407511219,
+     "total_log": 0.9353700260775506
+    },
+    "turnover": {
+     "turnover_year": 1.2064866376237782,
+     "n_obs": 869,
+     "ppy": 365,
+     "by_year": {
+      "2012": 0.6574338800194017,
+      "2013": 1.7877144517586907,
+      "2014": 0.4272814986193412
+     }
+    },
+    "cost_break_even": {
+     "mean_excess_before_costs_ann": 0.40645888330859964,
+     "cost_drag_ann": 0.0033454935207769586,
+     "mean_excess_ann": 0.4031133897878225,
+     "ppy": 365,
+     "multiple": 121.49444642003178,
+     "bps_per_side": 3341.097276550874
+    },
+    "min_detectable_sharpe": {
+     "factor": 2.8015852181129683,
+     "power": 0.8,
+     "alpha": 0.05,
+     "ppy": 365,
+     "se_lo": 0.6480918260244637,
+     "mds_lo": 1.8156844797699792,
+     "se_bootstrap": 1.0261354522677084,
+     "mds_bootstrap": 2.8748059148548775,
+     "block": 21.168425017244367,
+     "n_obs": 869
+    },
+    "exposure_mean": 0.0734293793709852,
+    "exposure_max": 0.4295524119238771,
+    "share_of_days_invested": 0.6064441887226697,
+    "days_with_financing": 0,
+    "cost_year": 0.00331783825346539,
+    "worst_30_days": -0.08721952146860401,
+    "cells": {
+     "20": {
+      "sharpe": 2.9567892855647075,
+      "sharpe_2x": 2.9187770794063232,
+      "total_return": 1.727719336949031,
+      "max_drawdown": -0.10727781878800546,
+      "turnover_year": 2.1474222380820223,
+      "share_of_days_invested": 0.43843498273878023
+     },
+     "30": {
+      "sharpe": 2.9400107257720993,
+      "sharpe_2x": 2.911440666903191,
+      "total_return": 1.7259070613658833,
+      "max_drawdown": -0.10727781878800546,
+      "turnover_year": 1.686138528553774,
+      "share_of_days_invested": 0.3693901035673188
+     },
+     "60": {
+      "sharpe": 2.8953990088629062,
+      "sharpe_2x": 2.8763110077644973,
+      "total_return": 1.6875687881857937,
+      "max_drawdown": -0.10727781878800546,
+      "turnover_year": 1.186653764014351,
+      "share_of_days_invested": 0.35097813578826237
+     },
+     "90": {
+      "sharpe": 2.692173919222657,
+      "sharpe_2x": 2.675527422552079,
+      "total_return": 1.510768787211151,
+      "max_drawdown": -0.11582575130877559,
+      "turnover_year": 1.0379680739839616,
+      "share_of_days_invested": 0.3613348676639816
+     },
+     "150": {
+      "sharpe": 2.8559294973102176,
+      "sharpe_2x": 2.8427896257171916,
+      "total_return": 1.5905179417437179,
+      "max_drawdown": -0.10727781878800546,
+      "turnover_year": 0.8680875638317842,
+      "share_of_days_invested": 0.22784810126582278
+     },
+     "250": {
+      "sharpe": 2.501608484212332,
+      "sharpe_2x": 2.4889501332708837,
+      "total_return": 1.2455654925045234,
+      "max_drawdown": -0.10727781878800546,
+      "turnover_year": 0.7915825201299641,
+      "share_of_days_invested": 0.20138089758342922
+     },
+     "360": {
+      "sharpe": 2.653724100099426,
+      "sharpe_2x": 2.641855741513436,
+      "total_return": 1.3942636069479817,
+      "max_drawdown": -0.10914180802804985,
+      "turnover_year": 0.7275537747705909,
+      "share_of_days_invested": 0.32681242807825084
+     }
+    }
+   },
+   "days_without_trade": {
+    "BTC": 0
+   },
+   "liquidity": {
+    "order_usd": 5000.0,
+    "max_share_of_volume": 0.01,
+    "coins": {
+     "BTC": {
+      "days": 869,
+      "days_not_listed": 0,
+      "share_above": 0.285385500575374,
+      "days_held_or_ordered": 534,
+      "share_above_held_or_ordered": 0.4307116104868914
+     }
+    }
+   },
+   "orders": {
+    "max_row_gross": 0.41571000254542795,
+    "rows_with_gross_above_1": 0,
+    "order_rows_all_cells": 260,
+    "missing_prices": 4,
+    "skipped_orders": 0,
+    "delistings": 0,
+    "unfilled": 0,
+    "delisting_list": []
+   },
+   "data": {
+    "BTC": {
+     "source": "bitstamp",
+     "rows": 1202,
+     "first": "2011-08-18",
+     "last": "2014-12-31",
+     "compared": 1202,
+     "mismatches": 0
+    }
+   }
+  },
+  "old_coins_again": {
+   "period": [
+    "2014-01-01",
+    "2026-12-18"
+   ],
+   "dataset": "ext/crypto, Kraken LTC, XRP, XMR, BCH, ETC, DASH, ZEC, EOS, read once by the parent",
+   "coins": [
+    "LTC",
+    "XRP",
+    "XMR",
+    "BCH",
+    "ETC",
+    "DASH",
+    "ZEC",
+    "EOS"
+   ],
+   "rule": {
+    "first": "2014-01-01",
+    "last": "2026-12-18",
+    "days": 4735,
+    "sharpe": {
+     "sharpe": 0.6480546612370128,
+     "lo": 0.16182619539018203,
+     "hi": 1.1098436399185552,
+     "ci": 0.95,
+     "se": 0.24612089828044129,
+     "p_le_zero": 0.0055,
+     "block": 82.2248671529296,
+     "block_rule": "auto",
+     "n_obs": 4735,
+     "n_boot": 2000,
+     "seed": 0,
+     "degenerate_draws": 0,
+     "ppy": 365
+    },
+    "moments": {
+     "sharpe": 0.6480546612370128,
+     "mean_ann": 0.04525329955206841,
+     "vol_ann": 0.06982944843832846,
+     "n_obs": 4735,
+     "ppy": 365
+    },
+    "total_return": 1.256276872951303,
+    "cagr": 0.06473478066355876,
+    "drawdown": {
+     "depth": -0.09435058084470616,
+     "peak": "2021-05-11",
+     "trough": "2022-12-19",
+     "recovery": "2024-11-22",
+     "longest_underwater_days": 1290,
+     "share_underwater": 0.951636747624076,
+     "n_obs": 4735
+    },
+    "sharpe_2x": {
+     "sharpe": 0.5854707422863288,
+     "lo": 0.09876516215916106,
+     "hi": 1.0526790219021651,
+     "ci": 0.95,
+     "se": 0.24852717378383807,
+     "p_le_zero": 0.0105,
+     "block": 82.24261917773717,
+     "block_rule": "auto",
+     "n_obs": 4735,
+     "n_boot": 2000,
+     "seed": 0,
+     "degenerate_draws": 0,
+     "ppy": 365
+    },
+    "moments_2x": {
+     "sharpe": 0.5854707422863288,
+     "mean_ann": 0.040852194795232284,
+     "vol_ann": 0.06977666319532874,
+     "n_obs": 4735,
+     "ppy": 365
+    },
+    "total_return_2x": 1.1311855604661032,
+    "cagr_2x": 0.060063656878089455,
+    "drawdown_2x": {
+     "depth": -0.10171541320167132,
+     "peak": "2021-05-11",
+     "trough": "2023-03-11",
+     "recovery": "2024-11-23",
+     "longest_underwater_days": 1291,
+     "share_underwater": 0.9529039070749736,
+     "n_obs": 4735
+    },
+    "year_table": {
+     "2014": {
+      "return": -0.0005951497489221635,
+      "excess": -0.0009204595853720132,
+      "volatility": 0.0010017080950798492,
+      "sharpe": -0.9188125294553445,
+      "max_drawdown": -0.0013150337730518658,
+      "days": 365
+     },
+     "2015": {
+      "return": 0.008365497962224744,
+      "excess": 0.007851918446787565,
+      "volatility": 0.013113256994211057,
+      "sharpe": 0.6029365857617682,
+      "max_drawdown": -0.007124052794642233,
+      "days": 365
+     },
+     "2016": {
+      "return": 0.014246896288184097,
+      "excess": 0.011020666211392527,
+      "volatility": 0.015593423994321143,
+      "sharpe": 0.7087515936975467,
+      "max_drawdown": -0.01710925832664434,
+      "days": 366
+     },
+     "2017": {
+      "return": 0.2892767522185955,
+      "excess": 0.2771971278249461,
+      "volatility": 0.0763967008345272,
+      "sharpe": 3.241619102436722,
+      "max_drawdown": -0.03329719019005106,
+      "days": 365
+     },
+     "2018": {
+      "return": -0.017885263792919104,
+      "excess": -0.036945252928687666,
+      "volatility": 0.03405171989917654,
+      "sharpe": -1.0884474734184857,
+      "max_drawdown": -0.04325177926809454,
+      "days": 365
+     },
+     "2019": {
+      "return": 0.051051014408788564,
+      "excess": 0.02932835854098914,
+      "volatility": 0.07283015038860524,
+      "sharpe": 0.4331480913901704,
+      "max_drawdown": -0.06065169808342685,
+      "days": 365
+     },
+     "2020": {
+      "return": 0.15281150823780476,
+      "excess": 0.14855377040255546,
+      "volatility": 0.10487329446186476,
+      "sharpe": 1.369601148192801,
+      "max_drawdown": -0.06461032599565297,
+      "days": 366
+     },
+     "2021": {
+      "return": 0.0741769240235528,
+      "excess": 0.07368238978410702,
+      "volatility": 0.12060850566317127,
+      "sharpe": 0.6495876538187705,
+      "max_drawdown": -0.07926086557835998,
+      "days": 365
+     },
+     "2022": {
+      "return": -0.017445942582296037,
+      "excess": -0.03720499088114093,
+      "volatility": 0.03463678148554847,
+      "sharpe": -1.0772438217933678,
+      "max_drawdown": -0.03227161813828716,
+      "days": 365
+     },
+     "2023": {
+      "return": 0.0265736064154114,
+      "excess": -0.024787428280662938,
+      "volatility": 0.06092837493276232,
+      "sharpe": -0.3814851550603489,
+      "max_drawdown": -0.033357293738918936,
+      "days": 365
+     },
+     "2024": {
+      "return": 0.1359410591346537,
+      "excess": 0.07998060392715556,
+      "volatility": 0.12044783968738126,
+      "sharpe": 0.6972042162946228,
+      "max_drawdown": -0.07396411089594301,
+      "days": 366
+     },
+     "2025": {
+      "return": 0.12655741785454477,
+      "excess": 0.08107202045886863,
+      "volatility": 0.05832329114413914,
+      "sharpe": 1.365752447154707,
+      "max_drawdown": -0.02821397177818985,
+      "days": 365
+     },
+     "2026": {
+      "return": 0.0376892097523609,
+      "excess": 0.0001536304466327465,
+      "volatility": 0.046054113021650224,
+      "sharpe": 0.026405151767951832,
+      "max_drawdown": -0.03707988297605924,
+      "days": 352
+     }
+    },
+    "subperiods": {
+     "1": {
+      "start": "2014-01-01",
+      "end": "2018-04-28",
+      "mean_ann": 0.060457615477592506,
+      "excess": 0.2941740007848115,
+      "volatility": 0.041144632265825216,
+      "sharpe": 1.4693925342919802,
+      "max_drawdown": -0.0365539894421274,
+      "days": 1579
+     },
+     "2": {
+      "start": "2018-04-29",
+      "end": "2022-08-23",
+      "mean_ann": 0.05000783343294183,
+      "excess": 0.2218406340525383,
+      "volatility": 0.08563978849607132,
+      "sharpe": 0.5839322388709064,
+      "max_drawdown": -0.08937618319897267,
+      "days": 1578
+     },
+     "3": {
+      "start": "2022-08-24",
+      "end": "2026-12-18",
+      "mean_ann": 0.025284814564476007,
+      "excess": 0.10207213093561096,
+      "volatility": 0.07488534478375787,
+      "sharpe": 0.3376470341091374,
+      "max_drawdown": -0.09917456384936385,
+      "days": 1578
+     }
+    },
+    "without_best_10_days": {
+     "total": 0.7426784274265379,
+     "total_without": 0.2917373104039229,
+     "k": 10,
+     "dropped": [
+      "2019-04-02",
+      "2019-05-19",
+      "2020-08-01",
+      "2020-11-21",
+      "2020-11-23",
+      "2021-02-13",
+      "2021-05-05",
+      "2024-03-02",
+      "2024-11-16",
+      "2024-12-02"
+     ]
+    },
+    "year_share": {
+     "year_share": 0.44050718168769937,
+     "year": "2017",
+     "largest_year_log": 0.2446679330499384,
+     "total_log": 0.5554232557856399
+    },
+    "turnover": {
+     "turnover_year": 1.5982958220780563,
+     "n_obs": 4735,
+     "ppy": 365,
+     "by_year": {
+      "2014": 0.0315775102839268,
+      "2015": 0.13176430649025805,
+      "2016": 0.4196630438938438,
+      "2017": 1.409151279801653,
+      "2018": 0.8107176865563295,
+      "2019": 1.5873455027276713,
+      "2020": 2.441668830321044,
+      "2021": 2.300762458431143,
+      "2022": 1.2476459422574648,
+      "2023": 3.2233318843069965,
+      "2024": 3.1613974536041525,
+      "2025": 2.1655904289367727,
+      "2026": 1.8034404327712021
+     }
+    },
+    "cost_break_even": {
+     "mean_excess_before_costs_ann": 0.04965344486559969,
+     "cost_drag_ann": 0.004400145313533869,
+     "mean_excess_ann": 0.045253299552065814,
+     "ppy": 365,
+     "multiple": 11.284501153377077,
+     "bps_per_side": 310.3237817178696
+    },
+    "min_detectable_sharpe": {
+     "factor": 2.8015852181129683,
+     "power": 0.8,
+     "alpha": 0.05,
+     "ppy": 365,
+     "se_lo": 0.2776428159757345,
+     "mds_lo": 0.7778400091528768,
+     "se_bootstrap": 0.24612089828044129,
+     "mds_bootstrap": 0.6895286704911698,
+     "block": 82.2248671529296,
+     "n_obs": 4735
+    },
+    "exposure_mean": 0.04535423837317867,
+    "exposure_max": 0.3502039136535458,
+    "share_of_days_invested": 0.6842661034846885,
+    "days_with_financing": 0,
+    "cost_year": 0.004395313510714655,
+    "worst_30_days": -0.06867970549820357,
+    "cells": {
+     "20": {
+      "sharpe": 0.7600587732521688,
+      "sharpe_2x": 0.6525398893763317,
+      "total_return": 2.244842607334481,
+      "max_drawdown": -0.1438820768673047,
+      "turnover_year": 3.8999244820680166,
+      "share_of_days_invested": 0.5562829989440338
+     },
+     "30": {
+      "sharpe": 0.7273156968131983,
+      "sharpe_2x": 0.6475488686114925,
+      "total_return": 2.0350343867423755,
+      "max_drawdown": -0.12688203177087287,
+      "turnover_year": 2.811221617198149,
+      "share_of_days_invested": 0.5273495248152059
+     },
+     "60": {
+      "sharpe": 0.6993609121304478,
+      "sharpe_2x": 0.6513402554216636,
+      "total_return": 1.8148749790638745,
+      "max_drawdown": -0.13750523413750604,
+      "turnover_year": 1.616393365172379,
+      "share_of_days_invested": 0.46906019007391764
+     },
+     "90": {
+      "sharpe": 0.5355040810991982,
+      "sharpe_2x": 0.4954775899777538,
+      "total_return": 1.2217471492877183,
+      "max_drawdown": -0.16010635719781685,
+      "turnover_year": 1.2395682903436673,
+      "share_of_days_invested": 0.4587117212249208
+     },
+     "150": {
+      "sharpe": 0.37672007062653795,
+      "sharpe_2x": 0.34625891408181586,
+      "total_return": 0.8053355597782819,
+      "max_drawdown": -0.16270873628107396,
+      "turnover_year": 0.8402974593788113,
+      "share_of_days_invested": 0.41309398099260825
+     },
+     "250": {
+      "sharpe": 0.2852491852770135,
+      "sharpe_2x": 0.2619036851681536,
+      "total_return": 0.5626305713015596,
+      "max_drawdown": -0.09664938488495323,
+      "turnover_year": 0.4821052849419627,
+      "share_of_days_invested": 0.35712777191129885
+     },
+     "360": {
+      "sharpe": 0.33911172177518284,
+      "sharpe_2x": 0.32275735205301814,
+      "total_return": 0.5852167434358486,
+      "max_drawdown": -0.09270252556215242,
+      "turnover_year": 0.2985602554434083,
+      "share_of_days_invested": 0.325026399155227
+     }
+    }
+   },
+   "days_without_trade": {
+    "LTC": 170,
+    "XRP": 1,
+    "XMR": 1,
+    "BCH": 0,
+    "ETC": 1,
+    "DASH": 1,
+    "ZEC": 1,
+    "EOS": 0
+   },
+   "liquidity": {
+    "order_usd": 5000.0,
+    "max_share_of_volume": 0.01,
+    "coins": {
+     "LTC": {
+      "days": 4735,
+      "days_not_listed": 0,
+      "share_above": 0.3020063357972545,
+      "days_held_or_ordered": 2257,
+      "share_above_held_or_ordered": 0.18741692512184316
+     },
+     "XRP": {
+      "days": 3502,
+      "days_not_listed": 1233,
+      "share_above": 0.0065676756139348945,
+      "days_held_or_ordered": 1490,
+      "share_above_held_or_ordered": 0.0020134228187919465
+     },
+     "XMR": {
+      "days": 3638,
+      "days_not_listed": 1097,
+      "share_above": 0.28147333699835075,
+      "days_held_or_ordered": 2241,
+      "share_above_held_or_ordered": 0.23962516733601072
+     },
+     "BCH": {
+      "days": 3427,
+      "days_not_listed": 1308,
+      "share_above": 0.22789611905456666,
+      "days_held_or_ordered": 1654,
+      "share_above_held_or_ordered": 0.15598548972188633
+     },
+     "ETC": {
+      "days": 3797,
+      "days_not_listed": 938,
+      "share_above": 0.7242559915722939,
+      "days_held_or_ordered": 1578,
+      "share_above_held_or_ordered": 0.5811153358681875
+     },
+     "DASH": {
+      "days": 3538,
+      "days_not_listed": 1197,
+      "share_above": 0.7410966647823629,
+      "days_held_or_ordered": 1415,
+      "share_above_held_or_ordered": 0.6226148409893993
+     },
+     "ZEC": {
+      "days": 3703,
+      "days_not_listed": 1032,
+      "share_above": 0.6294896030245747,
+      "days_held_or_ordered": 1808,
+      "share_above_held_or_ordered": 0.5237831858407079
+     },
+     "EOS": {
+      "days": 2692,
+      "days_not_listed": 2043,
+      "share_above": 0.5014858841010401,
+      "days_held_or_ordered": 1048,
+      "share_above_held_or_ordered": 0.42748091603053434
+     }
+    }
+   },
+   "orders": {
+    "max_row_gross": 0.5770615372502526,
+    "rows_with_gross_above_1": 0,
+    "order_rows_all_cells": 3463,
+    "missing_prices": 68,
+    "skipped_orders": 14,
+    "delistings": 0,
+    "unfilled": 0,
+    "delisting_list": []
+   },
+   "data": {
+    "LTC": {
+     "source": "kraken",
+     "rows": 4617,
+     "first": "2013-10-24",
+     "last": "2026-12-18",
+     "compared": 4565,
+     "mismatches": 0
+    },
+    "XRP": {
+     "source": "kraken",
+     "rows": 3501,
+     "first": "2017-05-18",
+     "last": "2026-12-18",
+     "compared": 3449,
+     "mismatches": 0
+    },
+    "XMR": {
+     "source": "kraken",
+     "rows": 3637,
+     "first": "2017-01-02",
+     "last": "2026-12-18",
+     "compared": 3585,
+     "mismatches": 0
+    },
+    "BCH": {
+     "source": "kraken",
+     "rows": 3427,
+     "first": "2017-08-01",
+     "last": "2026-12-18",
+     "compared": 3375,
+     "mismatches": 0
+    },
+    "ETC": {
+     "source": "kraken",
+     "rows": 3796,
+     "first": "2016-07-27",
+     "last": "2026-12-18",
+     "compared": 3744,
+     "mismatches": 0
+    },
+    "DASH": {
+     "source": "kraken",
+     "rows": 3537,
+     "first": "2017-04-12",
+     "last": "2026-12-18",
+     "compared": 3485,
+     "mismatches": 0
+    },
+    "ZEC": {
+     "source": "kraken",
+     "rows": 3702,
+     "first": "2016-10-29",
+     "last": "2026-12-18",
+     "compared": 3650,
+     "mismatches": 0
+    },
+    "EOS": {
+     "source": "kraken",
+     "rows": 2692,
+     "first": "2018-02-16",
+     "last": "2025-06-30",
+     "compared": 2692,
+     "mismatches": 0,
+     "first_day_applied": "2018-02-16"
+    }
+   }
+  }
+ }
+}
