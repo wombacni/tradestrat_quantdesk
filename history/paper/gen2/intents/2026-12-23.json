@@ -35,7 +35,10 @@
    "active": true
   }
  },
- "decided": [],
+ "decided": [
+  "meanrev_etf_opt",
+  "portfolio_core:meanrev_etf_opt"
+ ],
  "time_in_force": "day",
  "intents": {
   "mom_rot_ndx100": {
