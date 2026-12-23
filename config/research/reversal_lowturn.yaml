@@ -1,0 +1,32 @@
+# reversal_lowturn: constants of the frozen rule
+# (docs/research/next-level/prereg/reversal_lowturn.md). Not tunable: a changed value here is a
+# different rule. Grid, costs and periods are read from the front matter of the pre-registration.
+
+bench: SPY
+first_decision: "2010-12-31"
+eligibility:
+  min_close_raw: 5.0
+  dollar_volume_days: 60          # median over the sessions to t, all of them needed
+  min_dollar_volume: 20000000.0
+signal:
+  return_sessions: 21             # R = P(t)/P(t-21) - 1
+  min_group: 5                    # industry, then sector, needs this many members of P
+  event_window: 1                 # sessions either side of the reaction day
+turnover:
+  sessions: 63
+  min_observations: 42
+  min: 0.0002                     # 0.02% a day
+  max: 0.10
+  share_count_max_age_days: 400
+events:
+  item: "2.02"
+  max_age_days: 400
+  close_hour: 16                  # New York; accepted at or after it: next session
+identity:
+  span_pad_days: 400
+book:
+  worst_fraction: 0.2
+delisting:
+  headline: -0.30
+  beside: [0.0, -1.0]
+stress_vix: 25.0
