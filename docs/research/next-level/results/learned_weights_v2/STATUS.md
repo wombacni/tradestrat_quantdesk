@@ -54,3 +54,8 @@ unchanged constants stay in `config/research/learned_weights.yaml`). Environment
 
 Nothing for the developer. For the lead: commit the code, then a different agent reads the locked period and the
 two sets with the commands in `DEV_NOTES.md`. Handed back to the lead.
+
+## Reader (reader-learned-v2), 23 Dec
+- Step 1 done: review found no bug. Independent pandas recomputation of the dev rank correlations (all cells, composite, MOM, 155 months) and of the 2009 and 2015 fits agrees to 6 decimals; engine fit on data cut at the fit date identical; 29 tests and `run_dev.py --check` pass.
+- Next: `run_locked.py --reader reader-learned-v2 --hash 61a1a3c05bd32115e4c41ce2a33506b69b9daca57638b76155f3c5671c0c0427 --check`, then without `--check`; then run_replication `--set foreign`, `--set osap` (each once; if in locked_reads.csv, use saved outputs).
+- Steps 2 to 7 done (23 Dec): locked and both replication sets read (logged in locked_reads.csv; do not read again). Verdict: falsified in the locked period and abroad, Tier C. OSAP long side of RealizedVol corrected (registry rows marked invalid). RESULT.md, result_*.json, replication_*.json, site record, SITE_ENTRIES.md written; ruff clean, 29 tests pass. Nothing left for the reader. For the lead: paste the three SITE_ENTRIES blocks, rerun `finish_reader.py --record` after deleting the record folder, commit.

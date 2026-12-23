@@ -1,0 +1,236 @@
+{
+ "inputs": {
+  "candidate": "learned_weights_v2",
+  "role": "alpha",
+  "has_published_evidence": true,
+  "needs_factors": false,
+  "n_cells": 3,
+  "prior_confirmed": false,
+  "lag": 1,
+  "execution": null,
+  "intraday_probe": null,
+  "sharpe": 0.096385,
+  "sharpe_lo": -0.351088,
+  "sharpe_hi": 0.7326,
+  "sharpe_2x": 0.088148,
+  "alpha_t_benchmark": -0.962577,
+  "alpha_t_factors": -1.921963,
+  "mix_gain": null,
+  "mix_gain_lo": null,
+  "mix_gain_hi": null,
+  "mix_base": null,
+  "alpha_t_needed": null,
+  "dsr": 0.320233,
+  "n_trials": 7,
+  "dsr_programme": 1e-06,
+  "n_trials_programme": 3443,
+  "pbo": null,
+  "pbo_gate": false,
+  "locked_sharpe": 0.317365,
+  "locked_reads": 1,
+  "replications": [
+   {
+    "name": "five_foreign_indices_us_weights",
+    "sharpe": 0.285869,
+    "t": 1.104165,
+    "counts": false
+   },
+   {
+    "name": "osap_single_features_long_side",
+    "sharpe": 0.271814,
+    "t": 2.781641,
+    "counts": false
+   }
+  ],
+  "plateau_share": 1.0,
+  "total_excess": -0.146304,
+  "year_share": null,
+  "total_without_best": -0.671399,
+  "best_dropped": "10 days",
+  "unit": "year",
+  "tradable_declared": true,
+  "whole_share_sharpe": null,
+  "reimpl_correlation": null,
+  "reimpl_sharpe_gap": null,
+  "max_tier": "B",
+  "conditions": []
+ },
+ "check": {
+  "candidate": "learned_weights_v2",
+  "tier": "C",
+  "tier_with_pbo_gate": "C",
+  "criteria": {
+   "1": {
+    "name": "economic reason and prior evidence",
+    "passed": false,
+    "numbers": {
+     "prior_confirmed": false,
+     "has_published_evidence": true
+    },
+    "threshold": "economic reason and evidence older than the test, or an equal prior",
+    "sentence": "Failed: published evidence listed, judgement: False."
+   },
+   "2": {
+    "name": "net Sharpe interval above zero",
+    "passed": false,
+    "numbers": {
+     "sharpe": 0.096385,
+     "lo": -0.351088,
+     "hi": 0.7326,
+     "sharpe_double_cost": 0.088148,
+     "lag": 1,
+     "execution": null,
+     "intraday_probe": null
+    },
+    "threshold": "lag 1 (or a probed price from before 15:40), 95% interval above 0 and Sharpe at double cost above 0",
+    "sentence": "Failed: Sharpe 0.10 (95% -0.35 to 0.73), at double cost 0.09, lag 1."
+   },
+   "3": {
+    "name": "adds something",
+    "passed": false,
+    "numbers": {
+     "alpha_t_benchmark": -0.962577,
+     "alpha_t_factors": -1.921963,
+     "mix_gain": null,
+     "mix_gain_lo": null,
+     "mix_gain_hi": null,
+     "mix_base": null
+    },
+    "threshold": "Newey-West alpha t >= 2.0",
+    "sentence": "Failed: alpha t -0.96 against the benchmark (needed 2.0); reported only: -1.92 against the factors."
+   },
+   "4": {
+    "name": "survives the trial count",
+    "passed": false,
+    "numbers": {
+     "dsr": 0.320233,
+     "n_trials": 7,
+     "dsr_programme": 1e-06,
+     "n_trials_programme": 3443,
+     "n_cells": 3,
+     "pbo": null,
+     "pbo_applies": false,
+     "pbo_gate": false,
+     "passed_with_pbo_gate": false
+    },
+    "threshold": "deflated Sharpe >= 0.95",
+    "sentence": "Failed: deflated Sharpe 0.32 on 7 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3443 trials of the programme the deflated Sharpe is 0.00."
+   },
+   "5": {
+    "name": "locked period",
+    "passed": true,
+    "numbers": {
+     "locked_sharpe": 0.317365,
+     "development_sharpe": 0.096385,
+     "locked_reads": 1
+    },
+    "threshold": "same (positive) sign and at least 0.5 of the development Sharpe",
+    "sentence": "Passed: locked Sharpe 0.32 against 0.10 in development."
+   },
+   "6": {
+    "name": "replication",
+    "passed": null,
+    "numbers": {
+     "sets": [
+      {
+       "name": "five_foreign_indices_us_weights",
+       "sharpe": 0.285869,
+       "t": 1.104165,
+       "passed": false
+      },
+      {
+       "name": "osap_single_features_long_side",
+       "sharpe": 0.271814,
+       "t": 2.781641,
+       "passed": null
+      }
+     ]
+    },
+    "threshold": "at least one unused dataset with the same sign and t >= 1.5",
+    "sentence": "Not shown (evidence missing): 0 of 2 replicate: five_foreign_indices_us_weights (Sharpe 0.29, t 1.10, lag 0: an upper bound, not counted), osap_single_features_long_side (Sharpe 0.27, t 2.78, lag 0: an upper bound, not counted)."
+   },
+   "7": {
+    "name": "plateau and concentration",
+    "passed": false,
+    "numbers": {
+     "plateau_share": 1.0,
+     "year_share": null,
+     "total_excess": -0.146304,
+     "total_without_best_days": -0.671399,
+     "unit": "year"
+    },
+    "threshold": "plateau >= 70%, largest year <= 50% of the total, positive without the best 10 days",
+    "sentence": "Failed: 100% of the grid positive, largest year missing of the total excess growth, without the best 10 days -67.1%."
+   },
+   "8": {
+    "name": "tradable",
+    "passed": null,
+    "numbers": {
+     "declared": true,
+     "whole_share_sharpe": null
+    },
+    "threshold": "declared tradable on Alpaca, and positive with whole shares on 100,000 USD",
+    "sentence": "Not shown (evidence missing): declared: True, whole-share Sharpe missing."
+   },
+   "9": {
+    "name": "independent re-implementation",
+    "passed": null,
+    "numbers": {
+     "correlation": null,
+     "sharpe_gap": null
+    },
+    "threshold": "daily correlation >= 0.99 and Sharpe within 0.05",
+    "sentence": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+   }
+  },
+  "failed": [
+   1,
+   2,
+   3,
+   4,
+   7
+  ],
+  "missing": [
+   6,
+   8,
+   9
+  ],
+  "conditions": {},
+  "max_tier": "B"
+ },
+ "confirmatory_p": {
+  "id": "learned_weights_v2",
+  "role": "alpha",
+  "against": "the fixed-sign equal-weight composite of the same five ranks under the same book rule; SPY beside it",
+  "p": 0.832085,
+  "t": -0.962577,
+  "alpha_ann": -0.051975,
+  "n_obs": 3271,
+  "tests": [
+   {
+    "against": "the fixed-sign equal-weight composite of the same five ranks under the same book rule; SPY beside it",
+    "p": 0.832085,
+    "t": -0.962577,
+    "alpha_ann": -0.051975,
+    "n_obs": 3271
+   }
+  ]
+ },
+ "outcome": "falsified in the locked period and abroad",
+ "falsifiers_met": [
+  "2_locked_difference_or_own_correlation_not_positive",
+  "3_locked_nothing_left_after_momentum",
+  "4_abroad"
+ ],
+ "own_trials": 7,
+ "deflated_sharpe_with_parent_trials": {
+  "n_trials": 32,
+  "dsr": 0.1879
+ },
+ "notes": [
+  "Criterion 1 is the reader's judgement: the published evidence is for the fixed signs, not for the reversed ones the model uses.",
+  "Criterion 8: tradable by declaration; no whole-share run (tier C without it).",
+  "Criterion 6: neither set can count (survivors abroad; OSAP is context only).",
+  "Criterion 9: no blind re-implementation. The reader recomputed the development rank correlations and two fits outside the code; they agree."
+ ]
+}
