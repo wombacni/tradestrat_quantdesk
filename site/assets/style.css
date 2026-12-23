@@ -278,6 +278,8 @@ button.cell:active { background: var(--press); }
 .plain { display: flex; flex-wrap: wrap; gap: 8px; }
 .q { text-decoration: underline dotted var(--faint); text-underline-offset: 4px; }
 .chart { touch-action: pan-y; cursor: crosshair; user-select: none; -webkit-user-select: none; outline-offset: 4px; border-radius: 8px; }
+/* a touch stays with the element it started on: never one of the drawing's, which the crosshair replaces */
+.chart > svg { pointer-events: none; }
 .plot { flex: 1 0 auto; height: clamp(280px, 44dvh, 400px); position: relative; overflow: hidden; }
 .plot > svg { position: absolute; inset: 0; }
 .plot > .viz { position: absolute; inset: 0; }

@@ -30,6 +30,9 @@ and hash.
 - **Keyboard.** `/` opens the menu at the search field, `1` to `4` switch boards, Esc closes (explanation first,
   then menu or panel), arrow keys move along switches and pill rows, the tabs of the market list and the points
   of the charts.
+- **Charts and fingers.** A crosshair with its values shows only while a finger (or pen) is on the chart and goes
+  when it lifts; with a mouse it follows the pointer and goes when the pointer leaves. A page scroll may start on
+  a chart. Dots selected by a tap (scatter, map) stay selected.
 - **No framework, no build step, no dependencies.**
 
 ## Tokens (`site/assets/style.css`)
@@ -87,6 +90,13 @@ The row of small market tiles (Desk, Markets) is one sideways snapping row below
 above. Below 1080 px the board switch floats at the bottom; from 1080 px it sits in the sticky top bar.
 
 ## Boards and full views
+
+**Swipe between boards** (`swipe.js`). On a board page a finger moving sideways goes to the neighbouring board in
+the order of the navigation (left: next, right: previous; no wrap-around), exactly as a tap on the navigation
+would: at least 60 px across, more than twice as far across as up or down, within 600 ms. Nothing happens when the
+gesture starts on a drawing or control (also a tile's chart), within 20 px of a screen edge (browser back and
+forward), on a box that can still scroll that way (tile strips, wide tables), with text selected, or inside a full
+view or the menu.
 
 A tile opens into its full view: the whole screen below 760 px, a centred panel (at most 1180 x 800) above. The
 tile grows into the panel and shrinks back (not under reduced motion); the page behind does not move. The close
@@ -209,6 +219,7 @@ sessions as lanes. `?now=2026-12-11T14:30:00Z` previews another moment.
 | `router.js` | addresses, boards, opening and closing views, history |
 | `shell.js` | top bar, board switch, brand menu with search and theme, the panel and its transition |
 | `tiles.js` | tile, strip, row link, skeleton and error state |
+| `swipe.js` | a sideways swipe on a board page goes to the neighbouring board |
 | `viz.js` | drawings at real pixels (drawn again on resize) and SVG helpers |
 | `util.js` | loading, formats, Berlin time, explanations, clamps, "Show all" |
 | `icons.js` | the interface icons |
