@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 4 | 0 |
+| Pre-registered follow-up tests | 5 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 45 | n/a |
 | Research lines at the evidence stage (no backtest) | 5 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **212** | **0** |
+| **All entries** | **213** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,7 +40,7 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 66 |
+| Why it did not pass (main reason) | Tests, of 67 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 21 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
@@ -49,8 +49,8 @@ Main reason each finished test did not pass (records and pre-registered tests; o
 | costs take it (`costs`) | 6 |
 | faded after the first sample (`decay`) | 3 |
 | rests on a data or cost assumption (`data_or_cost_assumption`) | 2 |
+| chosen with hindsight (`selection`) | 2 |
 | the sample cannot decide (`low_power`) | 2 |
-| chosen with hindsight (`selection`) | 1 |
 <!-- /KB -->
 
 ## 2. How to use it
@@ -291,7 +291,7 @@ Counts:
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
 | Volatility premium (option selling, VIX roll) |  |  | 5 |  | 8 |  | 13 |
 | Risk rules: stops, volatility sizing, leverage |  | 1 | 1 | 1 | 4 |  | 7 |
-| Diversified premia books |  | 2 |  |  |  |  | 2 |
+| Diversified premia books |  | 3 |  |  |  |  | 3 |
 | Combining strategies | 2 |  | 6 | 1 | 1 |  | 10 |
 | Long and short premia across assets |  | 1 | 1 |  | 1 |  | 3 |
 | Carry |  |  | 2 |  | 3 |  | 5 |
@@ -485,6 +485,7 @@ Considered and never tested: Volatility-managed / volatility-targeted equity exp
 |---|---|---|---|---|---|
 | `multi_premium` | Six frozen premium sleeves in one book | pre-registered test | 0.78 [0.19, 1.42] excess Sharpe (locked) | Tier C; criteria missed: 3 (adds something) and, under ruling C23, 6; neither falsifier met. RESULT.md states… | the sample cannot decide |
 | `rb_core` | Inverse-volatility core of stocks, Treasuries, gold, commodities | pre-registered test | 0.65 [0.03, 1.32] excess Sharpe (locked) | Tier C; criteria missed: 3, 4; falsifier 1 met (not above 60/40 in both older samples); criteria alone give T… | the return is the benchmark's |
+| `tech_energy_barbell` | Technology and energy, 50/50, reset once a year | pre-registered test | 0.10 [-0.27, 0.52] excess Sharpe minus SPY's (locked) | Tier C (capped at B: not blind). Criteria 2, 3 and 4 missed (interval includes zero; alpha t 0.54 against SPY… | chosen with hindsight |
 
 ### Combining strategies
 

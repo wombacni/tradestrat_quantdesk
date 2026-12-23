@@ -3219,6 +3219,83 @@ entries:
   - docs/research/next-level/locked_reads.csv
   - docs/research/next-level/registry.csv
 
+- id: tech_energy_barbell
+  title: Technology and energy, 50/50, reset once a year
+  group: followups
+  status: preregistered
+  tested_on: 2026-12-23
+  family: risk_premia_mix
+  asset_class: US sector ETFs (XLK, XLE); French industry portfolios as replication
+  horizon: years
+  idea: Hold half technology and half energy and reset to 50/50 once a year; twelve reset months averaged, the owner's
+    version (reset at the turn of the year) is the January cell. Beside it the question whether the pair was special
+    or picked after it had won.
+  reason: The two sectors react in opposite ways to inflation and rates, so they are weakly correlated, and a yearly reset
+    sells the winner and buys the loser. Theory (Booth, Fama 1992) gives a gain against the two parts of about half the
+    difference between their average variance and the mix's variance; it gives no lead over the market.
+  idea_source: 'Owner''s order of 23 Dec 2026 (a claim he had heard). Arnold, post on X of 27 March 2026 (as relayed
+    by Benzinga and Yahoo); Onlytraders, 14 April 2026; Booth, Fama 1992; Cuthbertson, Hayley, Motson, Nitzsche 2016.'
+  data: ext/etf_daily, adjusted closes of the nine Select Sector SPDR funds, SPY and QQQ; ext/french, 12 industry portfolios
+    (value weighted, monthly) and the market
+  period: development 1998-12-22 to 2018-12-31; locked 2019-01-02 to 2026-12-18; French industries 1926-07 to 1998-11;
+    side read 2026-03-30 to 2026-12-18
+  data_read:
+  - ext/etf_daily, nine sector funds, SPY, QQQ, daily | 1998-12-22 to 2018-12-31 | development
+  - ext/etf_daily, nine sector funds, SPY, QQQ, daily | 2019-01-02 to 2026-12-18 | locked, read once (first read under
+    this dataset name; earlier sector tests of the desk had read these funds to 2026)
+  - ext/french 12_industry_portfolios and the market, monthly | 1926-07-31 to 1998-11-30 | replication, first read of this
+    file, lag 0 as pre-registered
+  - ext/etf_daily, XLK, XLE, SPY | 2026-03-30 to 2026-12-18 | side read (the months after the claim), shown, not judged
+  result: 'Excess Sharpe, net, lag 1, average of twelve reset months: 0.31 (-0.07 to 0.74) in development, 0.82 (0.28 to
+    1.47) locked, 0.45 (0.23 to 0.76) on the French industries. Minus the benchmark: +0.02 (-0.16 to 0.19), +0.10 (-0.27
+    to 0.52), +0.02 (-0.07 to 0.09). Return a year 6.3% against 5.7% for SPY, 21.8% against 16.1%, 11.8% against 10.8%
+    for the market; largest loss -60%, -42%, -86%, each deeper than the benchmark''s. Rank among the 36 fund pairs: 26th
+    by Sharpe until 2018, 2nd from 2019; 31st of 66 industry pairs from 1926. Rank correlation of pairs between the fund
+    periods -0.23. Reset gain against the pair never reset: 0.9, 2.9 and 0.5 points a year. After the claim (30 March
+    to 18 Dec 2026): +11.0% against +15.7% for SPY.'
+  headline:
+    metric: excess Sharpe minus SPY's (locked)
+    value: 0.1
+    lo: -0.27
+    hi: 0.52
+  benchmark: SPY (the market return for 1926 to 1998); beside it the 36 pairs of the nine sector funds, their equal weight,
+    the pair never reset, a pair chosen from past correlations, QQQ
+  verdict: 'Tier C (capped at B: not blind). Criteria 2, 3 and 4 missed (interval includes zero; alpha t 0.54 against SPY;
+    deflated Sharpe 0.80); 1, 8 and 9 not shown, 6 not counted by the bench (lag 0). Falsified as a selection: pair ranks
+    did not carry'
+  failure_class: selection
+  locked_read: yes, once (23 Dec 2026), with the replication set and the side read; not blind (the claim was made after
+    the pair's good years)
+  trials: 250
+  reopen_if: 'Not as a claim about this pair. A second version (protocol A13, own pre-registration with this one as parent,
+    one change at a time) keeps the mechanism, which matched theory in all three samples: a third weakly related leg
+    such as gold, aimed at the 60% loss; bands instead of dates; or the same rule on the two sectors in other markets,
+    the only change that adds evidence. These periods are read: every version is capped at Tier B and judged on other
+    data or on the forward paper test.'
+  notes: 'Answers the owner''s question: the pair did earn more than the market in every period tested (both fund periods
+    joined: 10.5% a year against 8.5%), but nowhere beyond chance, and with 10% to 12% tracking error a lead of two points
+    a year needs about a century to show. Falsifiers 1 and 2 are not met (signs positive), falsifier 3 is. A pair chosen
+    from past data only (lowest five-year correlation) was level with SPY. Confirmatory p 0.29. 55 own trials; the count
+    here is register rows (110 development, 140 by the reader). The reader recomputed development independently (agreement
+    to rounding); no blind re-implementation. Bench: after the side read it prints a deflated Sharpe of 0.42, because
+    that read''s nine-month figures replaced 13 development figures in the spread. US sector funds cannot be bought by
+    EU retail clients; UCITS sector funds are the untested live route.'
+  config: config/research/tech_energy_barbell.yaml
+  links:
+    prereg: docs/research/next-level/prereg/tech_energy_barbell.md
+    result: docs/research/next-level/results/tech_energy_barbell/RESULT.md
+    record: history/snapshots/local-2026-12-23/tech_energy_barbell
+    doc: docs/research/lines/high_return/notes/tech_energy_claim.md
+    code: scripts/nl/tests_tech_energy_barbell
+  sources:
+  - docs/research/next-level/results/tech_energy_barbell/RESULT.md
+  - docs/research/next-level/results/tech_energy_barbell/result_locked.json
+  - docs/research/next-level/results/tech_energy_barbell/result_replication.json
+  - docs/research/next-level/results/tech_energy_barbell/result_tier.json
+  - docs/research/next-level/prereg/tech_energy_barbell.md
+  - docs/research/next-level/locked_reads.csv
+  - docs/research/next-level/registry.csv
+
 # ==== Research lines started on 22 and 23 Dec 2026: evidence stage, no backtest ====
 
 - id: line_smallcap_quality

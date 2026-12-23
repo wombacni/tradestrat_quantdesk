@@ -1,0 +1,569 @@
+{
+ "id": "tech_energy_barbell",
+ "stage": "replication french_12_industries_1926_1998",
+ "reader": "reader-tech-energy",
+ "prereg_sha256": "baa1015f0e5ca6c398f8f4eff8a669ecb5aad8913f4e5890ee728bcce959df28",
+ "code": {
+  "commit": "65d5cc7e6f273e95fb7d65bae4fd63a0ef894a27",
+  "uncommitted": []
+ },
+ "window": [
+  "1926-07-31",
+  "1998-11-30"
+ ],
+ "n": 869,
+ "ppy": 12,
+ "settings": {
+  "lag": 0,
+  "cash": "tbill",
+  "missing": "hold",
+  "ppy": 12,
+  "delisting": {},
+  "bps": 5.0,
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025,
+  "kind": "replication",
+  "execution": null,
+  "eval_start": "1926-07-31",
+  "eval_end": "1998-11-30"
+ },
+ "errors": [],
+ "headline_grid_average": {
+  "sharpe": 0.454331,
+  "lo": 0.227861,
+  "hi": 0.759814,
+  "block": 45.275332,
+  "sharpe_double_cost": 0.454166,
+  "cagr": 0.118408,
+  "cagr_double_cost": 0.118368,
+  "mean_excess_a_year": 0.098399,
+  "volatility": 0.21658,
+  "largest_loss": -0.861049,
+  "peak": "1929-08-31",
+  "trough": "1932-05-31",
+  "recovery": "1945-02-28",
+  "longest_under_water_periods": 185,
+  "share_under_water": 0.72267,
+  "first": "1926-07-31",
+  "last": "1998-11-30",
+  "n": 869
+ },
+ "january_cell": {
+  "sharpe": 0.454331,
+  "lo": 0.227861,
+  "hi": 0.759814,
+  "block": 45.275332,
+  "sharpe_double_cost": 0.454166,
+  "cagr": 0.118408,
+  "cagr_double_cost": 0.118368,
+  "mean_excess_a_year": 0.098399,
+  "volatility": 0.21658,
+  "largest_loss": -0.861049,
+  "peak": "1929-08-31",
+  "trough": "1932-05-31",
+  "recovery": "1945-02-28",
+  "longest_under_water_periods": 185,
+  "share_under_water": 0.72267,
+  "first": "1926-07-31",
+  "last": "1998-11-30",
+  "n": 869
+ },
+ "benchmark": {
+  "name": "Mkt",
+  "sharpe": 0.435654,
+  "lo": 0.201722,
+  "hi": 0.75231,
+  "block": 42.213829,
+  "sharpe_double_cost": 0.435654,
+  "cagr": 0.10781,
+  "cagr_double_cost": 0.10781,
+  "mean_excess_a_year": 0.084141,
+  "volatility": 0.193137,
+  "largest_loss": -0.836522,
+  "peak": "1929-08-31",
+  "trough": "1932-06-30",
+  "recovery": "1945-01-31",
+  "longest_under_water_periods": 184,
+  "share_under_water": 0.695052,
+  "first": "1926-07-31",
+  "last": "1998-11-30",
+  "n": 869
+ },
+ "average_against_benchmark": {
+  "against": "Mkt",
+  "sharpe_difference": 0.018677,
+  "lo": -0.065735,
+  "hi": 0.092073,
+  "share_of_draws_not_above": 0.303,
+  "block": 45.275332,
+  "cagr_difference": 0.010598,
+  "mean_return_difference_a_year": 0.014258,
+  "t_mean_difference": 1.649868,
+  "tracking_error": 0.071017,
+  "correlation": 0.945983,
+  "alpha_a_year": 0.009113,
+  "t_alpha": 1.041867,
+  "p_alpha": 0.297764,
+  "beta": 1.061145,
+  "r2": 0.895454,
+  "lags": 6
+ },
+ "january_against_benchmark": {
+  "against": "Mkt",
+  "sharpe_difference": 0.018677,
+  "lo": -0.065735,
+  "hi": 0.092073,
+  "share_of_draws_not_above": 0.303,
+  "block": 45.275332,
+  "cagr_difference": 0.010598,
+  "mean_return_difference_a_year": 0.014258,
+  "t_mean_difference": 1.649868,
+  "tracking_error": 0.071017,
+  "correlation": 0.945983,
+  "alpha_a_year": 0.009113,
+  "t_alpha": 1.041867,
+  "p_alpha": 0.297764,
+  "beta": 1.061145,
+  "r2": 0.895454,
+  "lags": 6
+ },
+ "falsifier_sharpe_not_above_benchmark": false,
+ "alpha_factors": {
+  "error": "no factor data"
+ },
+ "cells": [
+  {
+   "rebalance_month": 1,
+   "sharpe": 0.454331,
+   "sharpe_double_cost": 0.454166,
+   "cagr": 0.118408,
+   "largest_loss": -0.861049,
+   "fills": 72,
+   "turnover_a_year": 0.071471,
+   "cost_a_year": 3.6e-05
+  }
+ ],
+ "cell_spread": {
+  "sharpe": [
+   0.454331,
+   0.454331
+  ],
+  "cagr": [
+   0.118408,
+   0.118408
+  ],
+  "share_positive": 1.0
+ },
+ "pairs": {
+  "pairs": 66,
+  "pair": "Enrgy+BusEq",
+  "rank_by_sharpe": 31,
+  "rank_by_cagr": 17,
+  "sharpe": 0.454331,
+  "cagr": 0.118408,
+  "median_sharpe": 0.4482,
+  "median_cagr": 0.114252,
+  "best_by_sharpe": "Telcm+Hlth",
+  "best_by_cagr": "Durbl+Hlth",
+  "table": {
+   "NoDur+Durbl": {
+    "sharpe": 0.481021,
+    "cagr": 0.121417
+   },
+   "NoDur+Manuf": {
+    "sharpe": 0.450768,
+    "cagr": 0.112297
+   },
+   "NoDur+Enrgy": {
+    "sharpe": 0.512573,
+    "cagr": 0.117059
+   },
+   "NoDur+Chems": {
+    "sharpe": 0.503359,
+    "cagr": 0.118302
+   },
+   "NoDur+BusEq": {
+    "sharpe": 0.476422,
+    "cagr": 0.119717
+   },
+   "NoDur+Telcm": {
+    "sharpe": 0.55441,
+    "cagr": 0.114184
+   },
+   "NoDur+Utils": {
+    "sharpe": 0.467432,
+    "cagr": 0.107848
+   },
+   "NoDur+Shops": {
+    "sharpe": 0.481283,
+    "cagr": 0.114973
+   },
+   "NoDur+Hlth": {
+    "sharpe": 0.539108,
+    "cagr": 0.123767
+   },
+   "NoDur+Money": {
+    "sharpe": 0.456365,
+    "cagr": 0.113768
+   },
+   "NoDur+Other": {
+    "sharpe": 0.412715,
+    "cagr": 0.103231
+   },
+   "Durbl+Manuf": {
+    "sharpe": 0.405399,
+    "cagr": 0.113636
+   },
+   "Durbl+Enrgy": {
+    "sharpe": 0.459566,
+    "cagr": 0.120457
+   },
+   "Durbl+Chems": {
+    "sharpe": 0.447785,
+    "cagr": 0.120715
+   },
+   "Durbl+BusEq": {
+    "sharpe": 0.43076,
+    "cagr": 0.121557
+   },
+   "Durbl+Telcm": {
+    "sharpe": 0.49942,
+    "cagr": 0.120817
+   },
+   "Durbl+Utils": {
+    "sharpe": 0.430805,
+    "cagr": 0.113188
+   },
+   "Durbl+Shops": {
+    "sharpe": 0.436507,
+    "cagr": 0.117504
+   },
+   "Durbl+Hlth": {
+    "sharpe": 0.50401,
+    "cagr": 0.130759
+   },
+   "Durbl+Money": {
+    "sharpe": 0.420839,
+    "cagr": 0.11714
+   },
+   "Durbl+Other": {
+    "sharpe": 0.380217,
+    "cagr": 0.105499
+   },
+   "Manuf+Enrgy": {
+    "sharpe": 0.418863,
+    "cagr": 0.109191
+   },
+   "Manuf+Chems": {
+    "sharpe": 0.419963,
+    "cagr": 0.11169
+   },
+   "Manuf+BusEq": {
+    "sharpe": 0.402891,
+    "cagr": 0.112229
+   },
+   "Manuf+Telcm": {
+    "sharpe": 0.46671,
+    "cagr": 0.110964
+   },
+   "Manuf+Utils": {
+    "sharpe": 0.401572,
+    "cagr": 0.104024
+   },
+   "Manuf+Shops": {
+    "sharpe": 0.4196,
+    "cagr": 0.110823
+   },
+   "Manuf+Hlth": {
+    "sharpe": 0.470339,
+    "cagr": 0.120596
+   },
+   "Manuf+Money": {
+    "sharpe": 0.392667,
+    "cagr": 0.107875
+   },
+   "Manuf+Other": {
+    "sharpe": 0.345745,
+    "cagr": 0.095751
+   },
+   "Enrgy+Chems": {
+    "sharpe": 0.471031,
+    "cagr": 0.11636
+   },
+   "Enrgy+BusEq": {
+    "sharpe": 0.454331,
+    "cagr": 0.118408
+   },
+   "Enrgy+Telcm": {
+    "sharpe": 0.523635,
+    "cagr": 0.114319
+   },
+   "Enrgy+Utils": {
+    "sharpe": 0.44021,
+    "cagr": 0.107167
+   },
+   "Enrgy+Shops": {
+    "sharpe": 0.478767,
+    "cagr": 0.116703
+   },
+   "Enrgy+Hlth": {
+    "sharpe": 0.528721,
+    "cagr": 0.125408
+   },
+   "Enrgy+Money": {
+    "sharpe": 0.434229,
+    "cagr": 0.112238
+   },
+   "Enrgy+Other": {
+    "sharpe": 0.386172,
+    "cagr": 0.10053
+   },
+   "Chems+BusEq": {
+    "sharpe": 0.448566,
+    "cagr": 0.12
+   },
+   "Chems+Telcm": {
+    "sharpe": 0.521321,
+    "cagr": 0.116474
+   },
+   "Chems+Utils": {
+    "sharpe": 0.447835,
+    "cagr": 0.109971
+   },
+   "Chems+Shops": {
+    "sharpe": 0.465883,
+    "cagr": 0.117226
+   },
+   "Chems+Hlth": {
+    "sharpe": 0.515069,
+    "cagr": 0.126054
+   },
+   "Chems+Money": {
+    "sharpe": 0.439277,
+    "cagr": 0.115567
+   },
+   "Chems+Other": {
+    "sharpe": 0.393816,
+    "cagr": 0.103902
+   },
+   "BusEq+Telcm": {
+    "sharpe": 0.48937,
+    "cagr": 0.117844
+   },
+   "BusEq+Utils": {
+    "sharpe": 0.42209,
+    "cagr": 0.110184
+   },
+   "BusEq+Shops": {
+    "sharpe": 0.443192,
+    "cagr": 0.118062
+   },
+   "BusEq+Hlth": {
+    "sharpe": 0.485954,
+    "cagr": 0.126876
+   },
+   "BusEq+Money": {
+    "sharpe": 0.416607,
+    "cagr": 0.115161
+   },
+   "BusEq+Other": {
+    "sharpe": 0.37728,
+    "cagr": 0.104333
+   },
+   "Telcm+Utils": {
+    "sharpe": 0.456945,
+    "cagr": 0.103197
+   },
+   "Telcm+Shops": {
+    "sharpe": 0.51232,
+    "cagr": 0.114967
+   },
+   "Telcm+Hlth": {
+    "sharpe": 0.568032,
+    "cagr": 0.122363
+   },
+   "Telcm+Money": {
+    "sharpe": 0.465496,
+    "cagr": 0.111888
+   },
+   "Telcm+Other": {
+    "sharpe": 0.422772,
+    "cagr": 0.101652
+   },
+   "Utils+Shops": {
+    "sharpe": 0.435763,
+    "cagr": 0.107453
+   },
+   "Utils+Hlth": {
+    "sharpe": 0.483696,
+    "cagr": 0.115283
+   },
+   "Utils+Money": {
+    "sharpe": 0.396112,
+    "cagr": 0.10377
+   },
+   "Utils+Other": {
+    "sharpe": 0.361889,
+    "cagr": 0.094572
+   },
+   "Shops+Hlth": {
+    "sharpe": 0.501864,
+    "cagr": 0.123086
+   },
+   "Shops+Money": {
+    "sharpe": 0.424512,
+    "cagr": 0.112056
+   },
+   "Shops+Other": {
+    "sharpe": 0.387466,
+    "cagr": 0.102207
+   },
+   "Hlth+Money": {
+    "sharpe": 0.475672,
+    "cagr": 0.122284
+   },
+   "Hlth+Other": {
+    "sharpe": 0.439676,
+    "cagr": 0.112436
+   },
+   "Money+Other": {
+    "sharpe": 0.359592,
+    "cagr": 0.098926
+   }
+  }
+ },
+ "rebalancing_never_reset": {
+  "first": "1926-07-31",
+  "last": "1998-11-30",
+  "cagr_reset_each_january": 0.118408,
+  "cagr_never_reset": 0.113457,
+  "gain_against_never_reset": 0.00495,
+  "gain_against_never_reset_before_costs": 0.00499,
+  "sharpe_reset_each_january": 0.454331,
+  "sharpe_never_reset": 0.425593,
+  "largest_loss_never_reset": -0.886304,
+  "never_reset_last_weights": {
+   "Enrgy": 0.412177,
+   "BusEq": 0.587823
+  },
+  "cagr_parts_before_costs": [
+   0.116592,
+   0.10953
+  ],
+  "diversification_return": 0.005387,
+  "booth_fama_approximation": 0.005003,
+  "volatility_parts": [
+   0.260977,
+   0.212782
+  ],
+  "volatility_mix": 0.21607,
+  "correlation_parts": 0.67969
+ },
+ "subperiods": {
+  "pair_average": {
+   "1": {
+    "start": "1926-07-31",
+    "end": "1950-08-31",
+    "mean_ann": 0.105462,
+    "excess": 3.479759,
+    "volatility": 0.296468,
+    "sharpe": 0.355729,
+    "max_drawdown": -0.86944,
+    "days": 290
+   },
+   "2": {
+    "start": "1950-09-30",
+    "end": "1974-10-31",
+    "mean_ann": 0.094779,
+    "excess": 6.421395,
+    "volatility": 0.152339,
+    "sharpe": 0.62216,
+    "max_drawdown": -0.533895,
+    "days": 290
+   },
+   "3": {
+    "start": "1974-11-30",
+    "end": "1998-11-30",
+    "mean_ann": 0.094943,
+    "excess": 5.810322,
+    "volatility": 0.172856,
+    "sharpe": 0.549262,
+    "max_drawdown": -0.486078,
+    "days": 289
+   }
+  },
+  "benchmark": {
+   "1": {
+    "start": "1926-07-31",
+    "end": "1950-08-31",
+    "mean_ann": 0.089218,
+    "excess": 2.760395,
+    "volatility": 0.263732,
+    "sharpe": 0.33829,
+    "max_drawdown": -0.846341,
+    "days": 290
+   },
+   "2": {
+    "start": "1950-09-30",
+    "end": "1974-10-31",
+    "mean_ann": 0.065123,
+    "excess": 2.837135,
+    "volatility": 0.136671,
+    "sharpe": 0.476493,
+    "max_drawdown": -0.557191,
+    "days": 290
+   },
+   "3": {
+    "start": "1974-11-30",
+    "end": "1998-11-30",
+    "mean_ann": 0.09813,
+    "excess": 6.882333,
+    "volatility": 0.154386,
+    "sharpe": 0.635616,
+    "max_drawdown": -0.330872,
+    "days": 289
+   }
+  }
+ },
+ "diagnostics": {
+  "cells": {
+   "n_missing_prices": 0,
+   "n_skipped_orders": 0,
+   "n_unfilled": 0,
+   "n_delistings": 0
+  },
+  "other_books": {}
+ },
+ "data_check": {
+  "first_return": "1926-07-31",
+  "last": "1998-11-30",
+  "months": 869,
+  "missing_months": 0,
+  "duplicates": 0,
+  "nan": 0,
+  "returns_above_25_percent": 86,
+  "columns": [
+   "NoDur",
+   "Durbl",
+   "Manuf",
+   "Enrgy",
+   "Chems",
+   "BusEq",
+   "Telcm",
+   "Utils",
+   "Shops",
+   "Hlth",
+   "Money",
+   "Other",
+   "Mkt"
+  ]
+ },
+ "criterion_6_t_of_mean_excess": 3.827488,
+ "falsifier_return_minus_market_not_positive": {
+  "mean_return_difference_a_year": 0.014258,
+  "t": 1.649868,
+  "cagr_difference": 0.010598,
+  "falsified_by_mean": false,
+  "falsified_by_compound_return": false
+ }
+}

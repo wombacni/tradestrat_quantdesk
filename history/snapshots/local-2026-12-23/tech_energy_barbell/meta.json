@@ -1,0 +1,50 @@
+{
+ "command": "python scripts/nl/tests_tech_energy_barbell/finish_reader.py --record (from the saved paths of run_dev.py, run_locked.py and run_replication.py)",
+ "data_source": "Local research store: Yahoo daily adjusted closes of the sector funds and SPY (ext/etf_daily), T-bill rate FRED DTB3",
+ "dataset": "ext/etf_daily, total return (dividends included)",
+ "run_date": "2026-12-23",
+ "git_sha": "863776ecb18aeb0f0e0c52e22573ebd4ac8de0e0",
+ "universe": "XLK and XLE (Select Sector SPDR funds), 50% each",
+ "candidate": "tech_energy_barbell",
+ "known_biases": [
+  "Not blind: the funds' history is public, the claim of March 2026 was made after the pair's good years, and earlier sector tests of the desk had read these funds to 2026.",
+  "XLK changed in September 2018 (Alphabet and Meta moved to communication services).",
+  "The pair was named after the fact: among the 36 pairs of the nine sector funds it ranked 26th in 1998 to 2018 and 2nd from 2019; pair ranks did not carry over."
+ ],
+ "lag": 1,
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "returns_source": "grid_average path: ret = positions + interest on idle cash - trading cost (total return); ret_2x and ret_gross are the same path at double and at zero trading cost; rf is the T-bill return",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": null,
+  "share_of_days": 0.0,
+  "longest_run_days": 0,
+  "licensed_source": false,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row, when the holdings are not known, or when the source is licensed",
+  "publish_daily": true
+ },
+ "costs": {
+  "bps": 5.0,
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025
+ },
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "missing": "error",
+  "ppy": 252,
+  "bps": 5.0,
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025,
+  "kind": "dev",
+  "execution": null,
+  "eval_start": "1998-12-22",
+  "eval_end": "2018-12-31",
+  "cells": 12
+ },
+ "prereg": "docs/research/next-level/prereg/tech_energy_barbell.md",
+ "prereg_sha256": "baa1015f0e5ca6c398f8f4eff8a669ecb5aad8913f4e5890ee728bcce959df28",
+ "reader": "reader-tech-energy",
+ "result": "docs/research/next-level/results/tech_energy_barbell/RESULT.md"
+}

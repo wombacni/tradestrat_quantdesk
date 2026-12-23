@@ -1,0 +1,218 @@
+{
+ "id": "tech_energy_barbell",
+ "name": "Technology and energy, 50/50, reset once a year",
+ "verdict": "no_edge",
+ "verdict_text": "Half technology and half energy, reset once a year, earned more than the S&P 500 in every period tested, but the lead is within chance and the pair was not special before it was named.",
+ "metric": "sharpe",
+ "point": 0.3058505719332749,
+ "lo": -0.07619977514573446,
+ "hi": 0.7457659466826548,
+ "double_cost": 0.3055230390434875,
+ "deflated_sharpe": 0.802622,
+ "n_trials": 55,
+ "period": [
+  "1998-12-22",
+  "2018-12-31"
+ ],
+ "source": "Local research store: Yahoo daily adjusted closes of the sector funds and SPY (ext/etf_daily), T-bill rate FRED DTB3",
+ "run_date": "2026-12-23",
+ "universe": "XLK and XLE (Select Sector SPDR funds), 50% each",
+ "benchmark": "SPY",
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier C of the next-level protocol (capped at B: not blind). Criteria failed: 2 (net Sharpe interval above zero), 3 (adds something), 4 (survives the trial count).",
+  "US-listed sector funds cannot be bought by EU retail clients; UCITS funds on the S&P 500 sectors are the live route and were not tested.",
+  "Headline: average of twelve books, one per reset month; the owner's version (reset at the turn of the year) is one of them and is shown in the result text."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.3058505719332749,
+ "total_sharpe": 0.3862062312769168,
+ "alpha_ann": 0.010828599970347186,
+ "alpha_t": 0.5420048780591125,
+ "beta": 1.0337603161304962,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "family": "fixed_mix",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-18"
+  ],
+  "point": 0.818029604353165,
+  "lo": 0.29544099908838833,
+  "hi": 1.4915279904685153,
+  "read_count": 1,
+  "double_cost": 0.8177259164154864,
+  "excess_sharpe": 0.818029604353165,
+  "total_sharpe": 0.9349369375062065,
+  "alpha_ann": 0.04677799080520806,
+  "alpha_t": 1.0454882191422257,
+  "beta": 1.0863320539604202
+ },
+ "tier": "C",
+ "tier_cap": "B",
+ "criteria_failed": [
+  2,
+  3,
+  4
+ ],
+ "criteria_missing": [
+  1,
+  6,
+  8,
+  9
+ ],
+ "criteria": {
+  "1": "Not shown (evidence missing): published evidence listed, judgement: None.",
+  "2": "Failed: Sharpe 0.31 (95% -0.08 to 0.72), at double cost 0.31, lag 1.",
+  "3": "Failed: alpha t 0.54 against the benchmark (needed 2.0); reported only: 0.04 against the factors.",
+  "4": "Failed: deflated Sharpe 0.42 on 55 own trials (needed 0.95), overfitting probability 0.57 (reported only, the headline picks no cell; the gate of 0.2 would fail); for information, with all 2860 trials of the programme the deflated Sharpe is 0.00.",
+  "5": "Passed: locked Sharpe 0.82 against 0.31 in development.",
+  "6": "Not shown (evidence missing): 0 of 1 replicate: french_12_industries_1926_1998 (Sharpe 0.45, t 3.83, lag 0: an upper bound, not counted).",
+  "7": "Passed: 100% of the grid positive, largest year 36% of the total excess growth, without the best 10 days +6.6%.",
+  "8": "Not shown (evidence missing): declared: None, whole-share Sharpe missing.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.29391956272386993,
+ "falsifiers_met": [
+  "3_pair_ranks_do_not_carry"
+ ],
+ "against_benchmark": {
+  "development": {
+   "sharpe_difference": 0.016793,
+   "lo": -0.158508,
+   "hi": 0.186943,
+   "cagr_difference": 0.006625
+  },
+  "locked": {
+   "sharpe_difference": 0.096743,
+   "lo": -0.269298,
+   "hi": 0.517327,
+   "cagr_difference": 0.057035
+  },
+  "whole_fund_sample": {
+   "sharpe_difference": 0.047395299640905275,
+   "lo": -0.1251330095929602,
+   "hi": 0.22089317042236886,
+   "cagr_difference": 0.019840382460902806,
+   "mean_return_difference_a_year": 0.025824447955655413,
+   "t_mean_difference": 1.3524254375187321
+  }
+ },
+ "owner_cell_january": {
+  "development": {
+   "sharpe": 0.313704,
+   "cagr": 0.065116,
+   "largest_loss": -0.588856
+  },
+  "locked": {
+   "sharpe": 0.834829,
+   "cagr": 0.222597,
+   "largest_loss": -0.426769
+  }
+ },
+ "benchmark_figures": {
+  "development": {
+   "sharpe": 0.289058,
+   "cagr": 0.056515,
+   "largest_loss": -0.551894
+  },
+  "locked": {
+   "sharpe": 0.721287,
+   "cagr": 0.16084,
+   "largest_loss": -0.337173
+  }
+ },
+ "rank_among_36_pairs": {
+  "development": [
+   26,
+   22
+  ],
+  "locked": [
+   2,
+   1
+  ],
+  "french_66_pairs": [
+   31,
+   17
+  ],
+  "order": "[by Sharpe, by compound return], 1 = best"
+ },
+ "rank_correlation_of_pairs": {
+  "spearman": -0.226512,
+  "above_zero": false,
+  "p_fund_labels": 0.7488
+ },
+ "rebalancing_gain_a_year": {
+  "development": 0.009405,
+  "locked_from_1998_book": 0.028607,
+  "locked_from_2019_book": 0.018193,
+  "french_1926_1998": 0.00495
+ },
+ "replication": {
+  "name": "french_12_industries_1926_1998",
+  "statistics_only": true,
+  "pair": {
+   "sharpe": 0.454331,
+   "lo": 0.227861,
+   "hi": 0.759814,
+   "cagr": 0.118408,
+   "largest_loss": -0.861049
+  },
+  "market": {
+   "sharpe": 0.435654,
+   "cagr": 0.10781,
+   "largest_loss": -0.836522
+  },
+  "difference": {
+   "sharpe_difference": 0.018677,
+   "lo": -0.065735,
+   "hi": 0.092073,
+   "cagr_difference": 0.010598,
+   "mean_return_difference_a_year": 0.014258,
+   "t_mean_difference": 1.649868
+  },
+  "rank_among_66_pairs": [
+   31,
+   17
+  ]
+ },
+ "after_the_claim": {
+  "window": [
+   "2026-03-30",
+   "2026-12-18"
+  ],
+  "n": 184,
+  "judged": false,
+  "return_in_the_window": {
+   "pair_average": 0.11027142109632182,
+   "january_cell": 0.10127170589883083,
+   "SPY": 0.15671014309747666
+  },
+  "sharpe": {
+   "pair_average": 0.611899,
+   "january_cell": 0.562113,
+   "SPY": 1.039833
+  },
+  "largest_loss": {
+   "pair_average": -0.188183,
+   "SPY": -0.116187
+  },
+  "sharpe_difference": {
+   "sharpe_difference": -0.427934,
+   "lo": -2.266474,
+   "hi": 1.385656
+  }
+ },
+ "deflated_sharpe_note": "Deflated Sharpe: 0.80 at the development run, on the spread of the 55 development Sharpe ratios (protocol reading I5). After the side read the bench gives 0.42: the registry keeps the latest row of each configuration, so the nine-month Sharpe ratios of the side read (purpose robustness, same hypothesis and parameters) replaced 13 development figures and widened the spread from 0.05 to 0.15. Both are below the 0.95 needed.",
+ "result_doc": "docs/research/next-level/results/tech_energy_barbell/RESULT.md"
+}

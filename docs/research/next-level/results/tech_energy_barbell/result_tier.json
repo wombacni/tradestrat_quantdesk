@@ -1,0 +1,217 @@
+{
+ "inputs": {
+  "candidate": "tech_energy_barbell",
+  "role": "alpha",
+  "has_published_evidence": true,
+  "needs_factors": false,
+  "n_cells": 12,
+  "prior_confirmed": null,
+  "lag": 1,
+  "execution": null,
+  "intraday_probe": null,
+  "sharpe": 0.305851,
+  "sharpe_lo": -0.075232,
+  "sharpe_hi": 0.723389,
+  "sharpe_2x": 0.305523,
+  "alpha_t_benchmark": 0.542005,
+  "alpha_t_factors": 0.035927,
+  "mix_gain": null,
+  "mix_gain_lo": null,
+  "mix_gain_hi": null,
+  "mix_base": null,
+  "alpha_t_needed": null,
+  "dsr": 0.417654,
+  "n_trials": 55,
+  "dsr_programme": 0.0,
+  "n_trials_programme": 2877,
+  "pbo": 0.57265,
+  "pbo_gate": false,
+  "locked_sharpe": 0.81803,
+  "locked_reads": 1,
+  "replications": [
+   {
+    "name": "french_12_industries_1926_1998",
+    "sharpe": 0.454331,
+    "t": 3.827488,
+    "counts": false
+   }
+  ],
+  "plateau_share": 1.0,
+  "total_excess": 1.3776,
+  "year_share": 0.357916,
+  "total_without_best": 0.065954,
+  "best_dropped": "10 days",
+  "unit": "year",
+  "tradable_declared": null,
+  "whole_share_sharpe": null,
+  "reimpl_correlation": null,
+  "reimpl_sharpe_gap": null,
+  "max_tier": "B",
+  "conditions": []
+ },
+ "check": {
+  "candidate": "tech_energy_barbell",
+  "tier": "C",
+  "tier_with_pbo_gate": "C",
+  "criteria": {
+   "1": {
+    "name": "economic reason and prior evidence",
+    "passed": null,
+    "numbers": {
+     "prior_confirmed": null,
+     "has_published_evidence": true
+    },
+    "threshold": "economic reason and evidence older than the test, or an equal prior",
+    "sentence": "Not shown (evidence missing): published evidence listed, judgement: None."
+   },
+   "2": {
+    "name": "net Sharpe interval above zero",
+    "passed": false,
+    "numbers": {
+     "sharpe": 0.305851,
+     "lo": -0.075232,
+     "hi": 0.723389,
+     "sharpe_double_cost": 0.305523,
+     "lag": 1,
+     "execution": null,
+     "intraday_probe": null
+    },
+    "threshold": "lag 1 (or a probed price from before 15:40), 95% interval above 0 and Sharpe at double cost above 0",
+    "sentence": "Failed: Sharpe 0.31 (95% -0.08 to 0.72), at double cost 0.31, lag 1."
+   },
+   "3": {
+    "name": "adds something",
+    "passed": false,
+    "numbers": {
+     "alpha_t_benchmark": 0.542005,
+     "alpha_t_factors": 0.035927,
+     "mix_gain": null,
+     "mix_gain_lo": null,
+     "mix_gain_hi": null,
+     "mix_base": null
+    },
+    "threshold": "Newey-West alpha t >= 2.0",
+    "sentence": "Failed: alpha t 0.54 against the benchmark (needed 2.0); reported only: 0.04 against the factors."
+   },
+   "4": {
+    "name": "survives the trial count",
+    "passed": false,
+    "numbers": {
+     "dsr": 0.417654,
+     "n_trials": 55,
+     "dsr_programme": 0.0,
+     "n_trials_programme": 2877,
+     "n_cells": 12,
+     "pbo": 0.57265,
+     "pbo_applies": true,
+     "pbo_gate": false,
+     "passed_with_pbo_gate": false
+    },
+    "threshold": "deflated Sharpe >= 0.95",
+    "sentence": "Failed: deflated Sharpe 0.42 on 55 own trials (needed 0.95), overfitting probability 0.57 (reported only, the headline picks no cell; the gate of 0.2 would fail); for information, with all 2877 trials of the programme the deflated Sharpe is 0.00."
+   },
+   "5": {
+    "name": "locked period",
+    "passed": true,
+    "numbers": {
+     "locked_sharpe": 0.81803,
+     "development_sharpe": 0.305851,
+     "locked_reads": 1
+    },
+    "threshold": "same (positive) sign and at least 0.5 of the development Sharpe",
+    "sentence": "Passed: locked Sharpe 0.82 against 0.31 in development."
+   },
+   "6": {
+    "name": "replication",
+    "passed": null,
+    "numbers": {
+     "sets": [
+      {
+       "name": "french_12_industries_1926_1998",
+       "sharpe": 0.454331,
+       "t": 3.827488,
+       "passed": null
+      }
+     ]
+    },
+    "threshold": "at least one unused dataset with the same sign and t >= 1.5",
+    "sentence": "Not shown (evidence missing): 0 of 1 replicate: french_12_industries_1926_1998 (Sharpe 0.45, t 3.83, lag 0: an upper bound, not counted)."
+   },
+   "7": {
+    "name": "plateau and concentration",
+    "passed": true,
+    "numbers": {
+     "plateau_share": 1.0,
+     "year_share": 0.357916,
+     "total_excess": 1.3776,
+     "total_without_best_days": 0.065954,
+     "unit": "year"
+    },
+    "threshold": "plateau >= 70%, largest year <= 50% of the total, positive without the best 10 days",
+    "sentence": "Passed: 100% of the grid positive, largest year 36% of the total excess growth, without the best 10 days +6.6%."
+   },
+   "8": {
+    "name": "tradable",
+    "passed": null,
+    "numbers": {
+     "declared": null,
+     "whole_share_sharpe": null
+    },
+    "threshold": "declared tradable on Alpaca, and positive with whole shares on 100,000 USD",
+    "sentence": "Not shown (evidence missing): declared: None, whole-share Sharpe missing."
+   },
+   "9": {
+    "name": "independent re-implementation",
+    "passed": null,
+    "numbers": {
+     "correlation": null,
+     "sharpe_gap": null
+    },
+    "threshold": "daily correlation >= 0.99 and Sharpe within 0.05",
+    "sentence": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+   }
+  },
+  "failed": [
+   2,
+   3,
+   4
+  ],
+  "missing": [
+   1,
+   6,
+   8,
+   9
+  ],
+  "conditions": {},
+  "max_tier": "B"
+ },
+ "confirmatory_p": {
+  "id": "tech_energy_barbell",
+  "role": "alpha",
+  "against": "SPY",
+  "p": 0.29392,
+  "t": 0.542005,
+  "alpha_ann": 0.010829,
+  "n_obs": 5038,
+  "tests": [
+   {
+    "against": "SPY",
+    "p": 0.29392,
+    "t": 0.542005,
+    "alpha_ann": 0.010829,
+    "n_obs": 5038
+   }
+  ]
+ },
+ "falsifiers_met": [
+  "3_pair_ranks_do_not_carry"
+ ],
+ "own_trials": 55,
+ "dsr_development_run": 0.802622,
+ "notes": [
+  "Deflated Sharpe: 0.80 at the development run, on the spread of the 55 development Sharpe ratios (protocol reading I5). After the side read the bench gives 0.42: the registry keeps the latest row of each configuration, so the nine-month Sharpe ratios of the side read (purpose robustness, same hypothesis and parameters) replaced 13 development figures and widened the spread from 0.05 to 0.15. Both are below the 0.95 needed.",
+  "Criteria 1 and 8 need a person's declaration and criterion 9 a blind re-implementation: none was given to the bench, so they show as missing.",
+  "Criterion 6: the bench counts no replication run at lag 0. The French set is pre-registered at lag 0 with constant weights on calendar dates (no signal, so no same-close problem). Its numbers: excess Sharpe 0.45, t of the mean excess return 3.83; any stock portfolio passes that over 72 years, the informative figure is the difference to the market.",
+  "The tier is capped at B by the pre-registration (not blind)."
+ ]
+}
