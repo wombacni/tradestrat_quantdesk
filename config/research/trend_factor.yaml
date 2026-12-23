@@ -1,0 +1,21 @@
+# trend_factor: the constants of docs/research/next-level/prereg/trend_factor.md. Not tunable: a
+# changed value here is a different rule. Eligibility (price, liquidity), rules R1 and R2 and the
+# bootstrap settings are read from the learned_weights files.
+
+lags: [3, 5, 10, 20, 50, 100, 200, 400, 600, 800, 1000]   # sessions of the moving averages
+history_sessions: 1000            # the series starts at or before t-999
+window_share: 0.95                # share of closes each window needs (after R1)
+smooth_regressions: 12            # cell smoothed_ols: coefficients averaged over the last 12
+ridge_m: 60                       # cell ridge: (S + (m/M) I)^-1 g, M = regressions to date
+min_regression_names: 50          # a month with fewer stocks has no regression (never binds)
+momentum: {skip: 21, lookback: 252}
+names: 50                         # book size, each 1/50
+index_bps: 2                      # SPY row
+delisting: -0.30                  # a held series that ends (headline)
+delisting_beside: [0.0, -1.0]
+foreign_cost_bps: 10
+osap:
+  signal: TrendFactor
+  top_table: decilesvw            # decile 10 minus the mean of ten
+  screened_table: liqscreen_me_gt_nyse20pct   # quintile 5 minus the mean of five
+  falsifier_window: [2015, 2025]
