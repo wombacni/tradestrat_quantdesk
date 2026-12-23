@@ -1,0 +1,13 @@
+# Constants of the night_day test (docs/research/next-level/prereg/night_day.md, frozen 6b5a0d48).
+# Not tunable. Grid, base cost and periods are read from the front matter of the pre-registration.
+rank: {lookback: 252, skip: 21, closes: 253, window_sessions: 258, min_close_raw: 5.0}
+clock: {fallback_open: "09:31", known: "15:48", known_early: "12:48"}
+costs: {low_bps: 0.5, high_bps: 5.0, fund_bps: 1.0}   # base is in the front matter, double = 2x
+delisting: {headline: -0.30, beside: 0.0}
+account: {equity: 100000, min_ticket: 0.35}
+groups: 5
+factor_step: 0.05         # a larger dividend factor counts only if the event list confirms it
+raw_step_tolerance: 0.25  # before the minute data: the raw price must move against the factor
+data_check: {max_share: 0.01, close_gap: 0.005}
+bars_from: "2018-05-01"
+daily_from: "2017-01-03"
