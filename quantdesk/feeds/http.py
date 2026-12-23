@@ -16,7 +16,8 @@ from dataclasses import dataclass, field
 
 log = logging.getLogger("quantdesk.feeds.http")
 
-KEY_ENV = ("TWELVEDATA_API_KEY", "FINNHUB_API_KEY", "FRED_API_KEY", "STOOQ_API_KEY")
+KEY_ENV = ("TWELVEDATA_API_KEY", "FINNHUB_API_KEY", "FRED_API_KEY", "STOOQ_API_KEY",
+           "DATABENTO_KEY")
 UA = {"User-Agent": "quantdesk-market-dashboard/1.0"}
 _PARAM = re.compile(r"(?i)\b(apikey|api_key|token)=[^&\s\"']+")
 _HEADER = re.compile(r"(?i)(authorization['\"]?\s*[:=]\s*['\"]?)(apikey\s+)?[^\s'\",]+")

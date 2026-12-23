@@ -82,10 +82,74 @@ never committed. Each has a data sheet with source, terms, checks and a "do not 
 `docs/research/lines/<line>/data/`.
 
 Rules for adding data (owner, 22 Dec 2026, `docs/research/department-review-2026-12/DECISION.md` section 8): free
-sources only, no paid data for now; no contact address is given to the SEC, so nothing is fetched from sec.gov; a
+sources only, no paid data for now (one exception since, ordered by the owner: the next section); no contact address is given to the SEC, so nothing is fetched from sec.gov; a
 site that refuses automated access is not worked around; every set gets a data sheet and the checks of
 `docs/research/next-level/PROTOCOL.md` section 7 before a test uses it. Which test has read which set and period is
 recorded in [research/KNOWLEDGE_BASE.md](research/KNOWLEDGE_BASE.md): a set that was looked at is no longer unseen.
+
+## Databento minute bars
+
+One-minute bars with volume and the opening and closing auction prices ("crosses"), 1 May 2018 to 22 Dec 2026, bought on
+23 Dec 2026 with Databento credit (98.07 USD). Owner's note of that day: this widens what can be tested; it does not
+replace the Bloomberg plan. **The licence is internal use: neither the raw nor the prepared bars ever enter git**, result
+files hold statistics and daily strategy returns only.
+
+- **What:** the 180 stocks that were in the Nasdaq-100 at any time since May 2018 (delisted ones included), from Nasdaq
+  (`XNAS.ITCH`), and SPY, QQQ, IWM, DIA from NYSE Arca (`ARCX.PILLAR`). Pre-market and after-hours bars are included.
+- **Where:** `data/store/ext/databento/`: `raw/` (vendor files, untouched), `bars/<TICKER>.parquet`, `crosses.parquet`,
+  `sessions.parquet`, `events.parquet`, `coverage.parquet`, `QUALITY.md` (every number per ticker), `checks/`.
+- **Read it with** `quantdesk/minute_store.py`; its docstring is the contract (time zone, regular session, early closes,
+  adjustment, missing cross). Rebuild: `scripts/data/databento_prepare.py` (about two minutes). The purchase is recorded in
+  `scripts/data/databento_pull.py`; it reads the key from the environment variable `DATABENTO_KEY` only.
+- **Crosses** are the vendor's `statistics` rows of type 1 (opening auction) and 11 (closing auction). Type 16 (early, IPO
+  and halt auctions) is not used.
+- **Splits:** 44, taken from the daily store's raw/adjusted ratio and each confirmed by the night jump of the raw minute
+  prices. No split was refused. Spin-offs and special dividends above 5% are NOT in the prices (10 nights, `read_events()`):
+  CMCSA, EXC, GEN, HON (two), HSIC, LBTYA, LBTYK, MTCH, WDC. A rule that reads the previous close must handle them.
+- **Identity:** FB, WLTW, SYMC, NLOK, BHGE, FI and CTRP are joined to META, WTW, GEN, BKR, FISV and TCOM; the dates and
+  sources are in the script (`SERIES`; `config/ticker_changes.yaml`, for CTRP the company's 6-K). Cut because the symbol
+  meant something else: AXON before 2021-01-26, LIN before 2018-10-31, SPCX before 2026-06-12, CA from 2018-11-05, ANSS
+  from 2025-07-17. FOX and FOXA change company on 2019-03-19 (`segment`).
+
+Checks of 23 Dec 2026, members on the day only (221,453 member-days; the daily store ends on 11 Dec 2026, so the last seven
+sessions have no reference):
+
+| Year | Both crosses, % of member-days | Closing cross off the daily close by more than 50 bp | Last regular bar against the daily close, median / 95th percentile, bp | Nasdaq share of the daily store's volume, median % |
+|---|---|---|---|---|
+| 2018 | 99.99 | 0 | 0.88 / 5.57 | 35.1 |
+| 2019 | 100.00 | 10 | 1.13 / 6.23 | 35.8 |
+| 2020 | 99.83 | 0 | 1.30 / 11.07 | 37.5 |
+| 2021 | 100.00 | 0 | 1.11 / 8.51 | 37.3 |
+| 2022 | 99.98 | 0 | 1.36 / 7.95 | 37.5 |
+| 2023 | 100.00 | 0 | 1.45 / 6.93 | 37.2 |
+| 2024 | 100.00 | 0 | 1.61 / 7.69 | 36.9 |
+| 2025 | 100.00 | 0 | 1.61 / 7.57 | 35.2 |
+| 2026 | 99.99 | 0 | 1.58 / 7.60 | 34.7 |
+
+The closing cross equals the official close (median and 95th percentile gap 0.0 bp). A regular minute has a bar in 97.5% of
+cases (median stock 98.6%; the thinnest members are SHPG 74%, CA 76%, VOD 80%). Bars before 09:35 exist on all but 7 of the
+covered member-days.
+
+What is missing or needs care:
+
+- **Eleven member-days without any bar:** XLNX 5, WBD 3 and ESRX 1 (the membership file ends a few days after the last
+  session), BIIB 2 (trading halted all day). No ticker is missing altogether.
+- **45 member-days without one of the crosses:** 42 opening crosses on 16 March 2020 (market-wide halt at the open), REGN
+  opening 2022-09-08, INCY closing 2021-09-21, VRTX closing 2019-10-21.
+- **QQQ has no usable cross:** it is listed on Nasdaq and the data is from Arca. The loader returns NaN; use the last regular
+  bar or the daily close. QQQ also has no bars on 30 Nov, 1, 2 and 5 Dec 2022.
+- **Before a stock moved its listing to Nasdaq there is no official cross** (AEP, AZN, BKR, CCEP, DASH, EXC, HON, KDP, LIN,
+  PANW, PLTR, ROP, SHOP, TER, TRI, UAL, WMT; FISV from June 2023 to Nov 2025; KHC and AZN after they left in 2026). None of these spans is a
+  membership span, but a look-back can reach into one; volume there is also a smaller share of the tape.
+- **Not bought:** the time before a rename for names that were not yet members: Axon as AAXN, Praxair as PX, Dr Pepper as DPS.
+- **Volume is one exchange's:** about 35 to 37% of the tape for the stocks, 11 to 26% for the funds.
+- **The daily store is wrong, not the bars:** `close_raw` of MTCH before 2020-07-01 is 3.502 times the traded price; FOX and
+  FOXA on 12 to 18 March 2019 hold the when-issued new company (the ten gaps of 2019); SPCX on 2026-06-16 (211.39 against a cross of
+  201.80, not a member then) and SHOP on 2022-03-18 (780.00 against 692.83) differ from the tape.
+- **The last bar is not the close:** on index rebalance days the cross can be far from 15:59 (TSLA 2020-12-18: 664.99
+  against 695.00).
+- The vendor marks 28 sessions of the fund files and 4 of the stock files as degraded (dates in `QUALITY.md`).
+- No quotes: spreads are unknown, costs stay an assumption.
 
 ## Providers (`quantdesk/providers/`)
 
