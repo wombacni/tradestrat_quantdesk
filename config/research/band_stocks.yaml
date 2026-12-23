@@ -1,0 +1,14 @@
+# Constants of the band_stocks test (docs/research/next-level/prereg/band_stocks.md, frozen 78189478).
+rule: {lookback: 14, max_age: 20, step_minutes: 30, target_vol: 0.02, vol_days: 14, cap: 1.5,
+       open: "09:30", open_before: "09:35", stale_minutes: 5}
+grid: {slots: [5, 10, 20, 40]}
+costs:
+  base_bps: 2.0          # per side on traded value; double = 2x
+  low_bps: 1.0
+  per_share: 0.0135      # dollars a share a side, as intraday_band
+  ticket_usd: 1.0        # smallest charge for one order in the whole-share row
+  capital: 100000.0
+  fund_bps: 1.0          # QQQ parent rows and the IWM/DIA replication
+data_from: "2018-05-01"
+full_band_share: 0.5     # results start when most of the day's members have band and size
+bootstrap: {draws: 5000, seed: 0}
