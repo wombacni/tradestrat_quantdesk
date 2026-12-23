@@ -95,7 +95,9 @@ def fetch_us(start, end) -> dict:
     d = d.assign(column=d["name"] + "|" + d["pf"].astype(int).astype(str))
     jkp = _months(d.pivot(columns="column", values="ret").astype(float))
     french = _months(loaders_factors.load_french("49_industry_portfolios", "vw_returns_monthly"))
-    french = french.loc[:end].rename(columns=lambda c: "ind|" + str(c)).astype(float)
+    # from 1945: "Rubbr" has a hole from July 1943 to June 1944, which series.levels refuses; the
+    # set is evaluated from July 1951
+    french = french.loc["1945-01-01":end].rename(columns=lambda c: "ind|" + str(c)).astype(float)
     both = jkp.join(french, how="outer").loc[:end]
     return _panel_dict(both)
 
