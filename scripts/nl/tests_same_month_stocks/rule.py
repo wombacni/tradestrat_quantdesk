@@ -271,21 +271,19 @@ def decisions_of(m: Market, first_fill=None) -> list[Decision]:
     return out
 
 
-_CACHE: dict = {}
+_CACHE: list = []   # (weak reference to the panel, delisted, its market)
 
 
 def prepared(panel, delisted: bool = False) -> Market:
     """The market of ``panel`` with every decision from the first fill of the rule, computed
     once per panel object (the books of a run share it)."""
-    key = (id(panel), bool(delisted))
-    hit = _CACHE.get(key)
-    if hit is not None and hit[0]() is panel:
-        return hit[1]
+    for ref, flag, market in _CACHE:
+        if ref() is panel and flag == bool(delisted):
+            return market
     market = market_of(panel, delisted)
     market.decisions = decisions_of(market)
-    for old in [k for k, (ref, _) in _CACHE.items() if ref() is None]:
-        del _CACHE[old]
-    _CACHE[key] = (weakref.ref(panel), market)
+    _CACHE[:] = [entry for entry in _CACHE if entry[0]() is not None]
+    _CACHE.append((weakref.ref(panel), bool(delisted), market))
     return market
 
 

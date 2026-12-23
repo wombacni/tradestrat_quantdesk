@@ -71,3 +71,13 @@ long-history sets have NOT been read; that is the reader's job after the lead co
 test). ruff clean, 43 tests pass. Open for the lead: commit `scripts/nl/tests_same_month_stocks/`,
 `config/research/same_month_stocks.yaml`, the results folder and `registry.csv`; then a reader runs the commands
 in `DEV_NOTES.md`. The knowledge-base entry is not written yet.
+
+## Reader, 23 Dec (reader-same-month): finished
+
+1. Review done: no bug that changes numbers; rank correlation recomputed in pandas (-0.00300, t -0.37, equal to the run); 43 tests pass.
+2. Long history read once (`run_replication.py`, both sets and both side reads): `replication.json`. Do not run it again.
+3. Cache fix in `scripts/nl/tests_same_month_stocks/rule.py` (after the read, because the runner refuses uncommitted code):
+   `tests/test_cache_identity.py` 6 passed, folder tests 43 passed, ruff clean, numbers unchanged. Not committed.
+4. `RESULT.md`, `SITE_ENTRIES.md`, site record written. The locked period 2019 on was NOT read; do not run `run_locked.py`.
+Next: the lead pastes `SITE_ENTRIES.md` and commits. Check with:
+`/Users/wombacni/Documents/tradestrat_quantdesk/.venv/bin/python -m pytest -q tests/test_knowledge_base.py tests/test_site_records.py`
