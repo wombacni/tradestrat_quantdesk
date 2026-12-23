@@ -23,6 +23,8 @@ def test_entries_are_well_formed_and_every_path_exists():
 
 def test_every_record_result_and_line_folder_has_an_entry():
     need = kb.expected_ids()
+    # guards against an empty or half-read tree: the 52 corrected records of 22 Dec 2026 stay
+    assert len(kb.record_ids()) >= 52, "record folders the check relies on were not found"
     assert len(need) >= 60, "the folders the check relies on were not found"
     have = {e["id"] for e in ENTRIES}
     assert sorted(set(need) - have) == []
@@ -56,3 +58,16 @@ def test_a_missing_entry_and_a_dead_link_are_reported(tmp_path):
     found = kb.problems([entry], root=tmp_path)
     assert any("no entry for history/snapshots/local-2026-12-22/some_rule" in p for p in found)
     assert any("path does not exist: docs/nowhere.md" in p for p in found)
+
+
+def test_a_newer_run_folder_adds_records_and_drops_none(tmp_path):
+    for run, sid in (("local-2026-12-21", "old_total_return"), ("local-2026-12-22", "kept"),
+                     ("local-2026-12-22", "rerun"), ("local-2026-12-23", "rerun"),
+                     ("local-2026-12-23", "new")):
+        (tmp_path / "history/snapshots" / run / sid).mkdir(parents=True)
+        (tmp_path / "history/snapshots" / run / sid / "summary.json").write_text("{}")
+    assert kb.record_ids(tmp_path) == {
+        "kept": "history/snapshots/local-2026-12-22/kept",
+        "new": "history/snapshots/local-2026-12-23/new",
+        "rerun": "history/snapshots/local-2026-12-23/rerun",
+    }

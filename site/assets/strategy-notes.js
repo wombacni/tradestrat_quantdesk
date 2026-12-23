@@ -19,6 +19,19 @@ export const NOTES = {
     why: "Antonacci's dual momentum argues that trends in broad equity markets persist, and that a switch to bonds cuts exposure after a trend breaks (Antonacci 2014).",
     risks: "One ETF at a time concentrates the risk, and the switch whipsaws near turning points. In the tests it had smaller falls than SPY but also a lower return.",
   },
+  tech_energy_barbell: {
+    summary: "Holds half technology (XLK) and half energy (XLE) and resets to 50/50 once a year. Tested on the owner's request, after a claim that this pair beat the S&P 500.",
+    steps: [
+      "Target: 50% in each fund. It is set on the last trading day before the reset month and filled at the next close. Between resets the weights drift; dividends are reinvested.",
+      "The result shown is the average of twelve books, one for each reset month. The reset at the turn of the year is one of them.",
+      "Costs are 5 bp a side on the amount traded. No borrowing.",
+      "Compared with SPY, all 36 pairs of the nine sector funds, their equal weight, the pair never reset and a pair chosen from past correlations.",
+      "Periods: development December 1998 to 2018, locked 2019 to 18 December 2026, and the Technology-like and Energy industries of French's data, July 1926 to November 1998.",
+      "Full result: docs/research/next-level/results/tech_energy_barbell/RESULT.md.",
+    ],
+    why: "The two sectors react in opposite ways to inflation and rates, and a yearly reset sells the winner and buys the loser. That gives a gain over holding the two parts unreset (Booth and Fama 1992), not a lead over the market.",
+    risks: "Not blind: the claim was made after the pair's good years, and a pair's past rank did not carry over. Deeper falls than the S&P 500. EU retail clients cannot buy the US sector funds.",
+  },
   meanrev_etf_book: {
     summary: "Buys 20 equity ETFs after a weak close (internal bar strength below 0.2) and sells a day later unless the signal fires again, sizing each to equal risk.",
     steps: [

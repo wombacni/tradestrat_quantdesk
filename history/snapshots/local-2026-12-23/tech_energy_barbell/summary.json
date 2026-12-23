@@ -24,7 +24,9 @@
   "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
   "Tier C of the next-level protocol (capped at B: not blind). Criteria failed: 2 (net Sharpe interval above zero), 3 (adds something), 4 (survives the trial count).",
   "US-listed sector funds cannot be bought by EU retail clients; UCITS funds on the S&P 500 sectors are the live route and were not tested.",
-  "Headline: average of twelve books, one per reset month; the owner's version (reset at the turn of the year) is one of them and is shown in the result text."
+  "Headline: average of twelve books, one per reset month. The owner's version (reset at the turn of the year) alone: Sharpe 0.31 until 2018 and 0.83 from 2019.",
+  "French industry data, 1926 to 1998: excess Sharpe 0.45 for the pair against 0.44 for the market, 11.8% against 10.8% a year, within chance.",
+  "After the claim (30 March to 18 December 2026, not judged): the pair returned 11.0%, SPY 15.7%."
  ],
  "headline_kind": "grid_average",
  "sharpe_basis": "excess",
@@ -214,5 +216,11 @@
   }
  },
  "deflated_sharpe_note": "Deflated Sharpe: 0.80 at the development run, on the spread of the 55 development Sharpe ratios (protocol reading I5). After the side read the bench gives 0.42: the registry keeps the latest row of each configuration, so the nine-month Sharpe ratios of the side read (purpose robustness, same hypothesis and parameters) replaced 13 development figures and widened the spread from 0.05 to 0.15. Both are below the 0.95 needed.",
- "result_doc": "docs/research/next-level/results/tech_energy_barbell/RESULT.md"
+ "result_doc": "docs/research/next-level/results/tech_energy_barbell/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "improve",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier C, with more return than the S&P 500 in all three samples but not beyond chance and a pair that was not special among all pairs, so a second version would choose the pair from past data."
+ }
 }

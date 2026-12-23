@@ -3,6 +3,8 @@
 # further work. The verdicts are the audit's; reasons were brought in line with the corrected figures on
 # 22 Dec 2026 (corrections.md). Copied into every record by quantdesk/evidence.py. Not a parameter of any strategy and
 # without effect on the paper account.
+# The audit did not cover tests run after it. Their entries carry "by: lead" and a date, and their reason says so:
+# it is the lead's advice after the test (protocol A13: an idea is not closed after one run).
 
 # Configurations tried, each research programme counted once (audit/recompute_headlines.md, section 4).
 trial_programmes: {index and ETF reversal: 75, momentum rotation: 144, opening range: 549, pairs: 64, pullback: 85,
@@ -40,6 +42,8 @@ strategies:
   qm_breakout: {verdict: retire, reason: "Its trades lose money even before costs."}
   resid_reversal_sp500: {verdict: retire, reason: "Trading costs are larger than what the rule earns."}
   pairs_distance: {verdict: retire, reason: "Its trades lose money even before costs."}
+  # tests after the audit: the lead's advice, not the audit's
+  tech_energy_barbell: {verdict: improve, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, with more return than the S&P 500 in all three samples but not beyond chance and a pair that was not special among all pairs, so a second version would choose the pair from past data."}
 
 # all 18 VIX overlay tests (ids "<strategy>__ov_o1..o3")
 overlays: {verdict: retire, reason: "Overlays on existing strategies lowered the result in 16 of 18 cases since 2022."}
