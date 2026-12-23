@@ -31,3 +31,20 @@ $PY scripts/nl/tests_ndx_gold_mix/run_locked.py --reader "<name>" --hash $H --ch
 
 Then the same without `--check`, then `run_replication.py --set nasdaq_gold_1971_2004` and
 `--set market_gold_1971_2004`, each first with `--check` (full commands in `DEV_NOTES.md`).
+
+## Reader (reader-ndx-gold)
+
+1. Review done, no bug that changes numbers: frozen hash matches, code committed, 53 tests and three `--check` runs
+   pass; development recomputed with plain numpy (cells, 1.3, QQQ, never reset) to 0 difference; gold series checked
+   (month means against the World Bank: correlation 0.99 before and after the December 1998 splice, no gap).
+   Next: the three reads, once each. `H=b71f36ef1c7b177d6fd728f1194dea3f0631b23a5795598fc55311f4a135e48c;`
+   `$PY scripts/nl/tests_ndx_gold_mix/run_locked.py --reader reader-ndx-gold --hash $H`
+2. Locked read and both replication reads: DONE, 23 Dec 14:24 UTC, logged in locked_reads.csv. DO NOT READ AGAIN.
+   Outputs `locked.json`, `replication_nasdaq_gold_1971_2004.json`, `replication_market_gold_1971_2004.json`; daily
+   paths in the store folder. Next: verdict from saved paths,
+   `$PY scripts/nl/tests_ndx_gold_mix/finish_reader.py` (to be written; follow the sister's).
+3. Verdict DONE: `finish_reader.py` (reads nothing of locked or long data; can be rerun). Tier B (criterion 3 failed,
+   9 not shown), no falsifier met, p 0.065. Whole-share run on development: one new registry row (C8_whole_shares).
+4. `RESULT.md` DONE. 5. Site record DONE (`history/snapshots/local-2026-12-23/ndx_gold_mix/`).
+6. `SITE_ENTRIES.md` DONE (knowledge base, audit advice, Method note) for the lead. 7. `ruff check` clean.
+The reader's work is finished. Nothing is committed; the lead commits `registry.csv` and `locked_reads.csv`.
