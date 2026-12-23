@@ -260,7 +260,8 @@ def run_books(panel, books: dict, pre, *, team: str, purpose: str, other_purpose
         if name not in books:
             continue
         info = engine.RunInfo(team=team, candidate=CANDIDATE, hypothesis_id=hypothesis,
-                              purpose=other_purpose, params={"book": name}, note=note)
+                              purpose=other_purpose,
+                              params={"book": name, "grid": dict(pre.grid)}, note=note)
         own = replace(costs, bps=index_bps) if name == rule.INDEX else costs
         out[name] = run(books[name], costs=own, info=info)
         if save:
