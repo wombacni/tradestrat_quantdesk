@@ -40,15 +40,15 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 74 |
+| Why it did not pass (main reason) | Tests, of 76 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 21 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
-| no edge before costs (`no_gross_edge`) | 9 |
+| no edge before costs (`no_gross_edge`) | 10 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
 | costs take it (`costs`) | 6 |
 | the sample cannot decide (`low_power`) | 6 |
-| faded after the first sample (`decay`) | 5 |
+| faded after the first sample (`decay`) | 6 |
 | rests on a data or cost assumption (`data_or_cost_assumption`) | 2 |
 | chosen with hindsight (`selection`) | 2 |
 | not a failure (measurement or open) (`none`) | 1 |
@@ -296,10 +296,10 @@ Counts:
 | Combining strategies | 2 |  | 6 | 1 | 1 |  | 10 |
 | Long and short premia across assets |  | 1 | 1 |  | 1 |  | 3 |
 | Carry |  |  | 2 |  | 3 |  | 5 |
-| Stock selection on fundamentals and published signals |  | 1 | 3 | 1 | 21 |  | 27 |
+| Stock selection on fundamentals and published signals |  | 2 | 3 | 1 | 21 |  | 27 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
-| Machine learning |  | 1 |  |  | 2 |  | 4 |
+| Machine learning |  | 2 |  |  | 2 |  | 4 |
 | Method: the bar, power, evidence strength |  |  | 7 |  |  |  | 7 |
 <!-- /KB -->
 
@@ -533,7 +533,7 @@ Considered and never tested: Carry (slope) plus trend on Treasury duration (IEF/
 | Id | What | Kind | Headline | Verdict | Main reason |
 |---|---|---|---|---|---|
 | `eq_composite` | Composite of ten stock signal families, long only | pre-registered test | 0.23 [-0.54, 1.04] excess Sharpe (locked) | Tier C; criteria missed: 2, 3, 4, 5, 7, 8 (6 not counted); falsifiers 1 and 2 met, falsifier 3 not met | no edge before costs |
-| `earn_reaction` | Earnings-reaction book: the strongest price reactions to earnings on heavy volume | in progress | Development has run; no result is released here before the reader is done. The locked period is unread. | in progress, no result released | not a failure (measurement or open) |
+| `earn_reaction` | Earnings-reaction book, the strongest price reactions to earnings on heavy volume, bought… | pre-registered test | -0.04 [-0.07, -0.00] mean return a year minus the equal-weight baseline, locked, 15 bp a side | Tier C. Criteria failed: 3 (alpha t -0.45), 4 (deflated Sharpe 0.51), 5 (locked 0.01 against 0.75) and 7; 9 n… | faded after the first sample |
 | `line_smallcap_quality` | Research line: small-cap quality, long-only | evidence stage, no backtest | Published long-only small-cap quality earned 0% to 1.9% a year net over its benchmark in sample (1963-2012); a fair forward figure is 0% to 1%. The b… | Group verdict, accepted by the owner on 22 Dec 2026 (no further research into this area for now): no return t… | the sample cannot decide |
 | `x_factor_theme_quality` | Factor theme: Quality (review team G) | exploratory | 2005-2021, gross: Long-short Sharpe 0.62 (t 2.5); long leg minus market Sharpe 0.65 (t 2.7), +1.6% a year. chart_factor_themes.csv: long-leg alpha 2.… | hypothesis for new data, not a finding; small-cap quality ranked to fund next | the sample cannot decide |
 | `x_factor_themes_other` | Twelve other published factor themes after publication (review team G) | exploratory | 2005-2021, gross, long leg minus market, Sharpe (t; t of the long leg's alpha): accruals 0.48 (t 2.0; alpha t 1.3); seasonality 0.45 (t 1.9; alpha t… | none stood out on long leg minus market; low risk and profitability show a long-leg alpha t above 3 | the sample cannot decide |
@@ -559,7 +559,7 @@ Considered and never tested: Commodity producer shares against the commodity (GD
 | Id | What | Kind | Headline | Verdict | Main reason |
 |---|---|---|---|---|---|
 | `learned_weights` | Learned weights on five of the dashboard's price metrics, against their equal-weight mix | pre-registered test | 0.98 mean rank correlation of the least-shrunk learned forecast with the equal-weight composite (stop above 0.9) | Stopped at the first falsifier: registered outcome "learning changes nothing". No tier (no return path). The… | not a failure (measurement or open) |
-| `learned_weights_v2` | Learned weights on five price metrics, signs learned from the data (second version) | in progress | Development is under way; no result is released. The locked period is unread. | in progress, no result released | not a failure (measurement or open) |
+| `learned_weights_v2` | Learned weights on five price metrics, signs learned from the data (second version) | pre-registered test | -0.00 [-0.07, 0.07] locked mean monthly rank correlation, learned minus equal-weight mix | Tier C. Falsifiers 2 (locked difference and own correlation not positive), 3 (nothing after momentum) and 4 (… | no edge before costs |
 
 Considered and never tested: Machine-learning composites of published signals (`idea_w4_13`: reject); Learned weights on the dashboard's price and volume metrics (ridge towards equa… (`idea_hr_learned_weights`: tested on 23 Dec 20…).
 

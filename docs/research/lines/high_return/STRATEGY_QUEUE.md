@@ -8,27 +8,30 @@ read once on the locked period by another agent, and published with its result w
 How a test is designed and developed: `notes/03_test_brief.md` (it requires the longest history and a statement
 of the data granularity each rule needs).
 
+All ten tests of waves 1 and 2 that were started are finished; the comparison is in [BATCH_RESULT.md](BATCH_RESULT.md).
+
 Status words: *design* (pre-registration being written), *frozen*, *development*, *locked read*, *published*,
 *queued* (not started).
 
 ## Wave 1: index and fund rules
 
-| Id | Rule in one line | Source | Longest history | Status on 23 Dec |
+| Id | Rule in one line | Source | Longest history | Status at the end of 23 Dec |
 |---|---|---|---|---|
-| `tech_energy_barbell` | Technology and energy 50/50, reset once a year (the owner's example) | Post of March 2026; rebalancing literature | 12 industries from 1926 | tested: Tier C |
-| `turning_point_lev` | Twice the index after months with a positive 12-month and 1-month return, less otherwise | Goulding, Harvey, Mazzoleni 2023 | US market from 1926, other indices | tested: Tier B at the cap, loss claim falsified |
-| `ndx_gold_mix` | Nasdaq-100 and gold 50/50, reset yearly, plain and at 1.3 times | Hunt note, simple mixes | Nasdaq Composite and gold from the 1970s | tested: Tier B at the cap, unproven |
-| `season_sectors` | Cyclical sectors November to April, defensive sectors May to October | Jacobsen, Visaltanachoti 2009 | Industries from 1926 | tested: Tier C |
-| `dip_overlay` | Nasdaq-100 held always, extra exposure on the days the 15:40 reversal rule signals (second version of the desk's best rule) | Parent `meanrev_etf_opt_1540` | Next-day form on index data from 1972 | tested: Tier C |
+| `tech_energy_barbell` | Technology and energy 50/50, reset once a year (the owner's example) | Post of March 2026; rebalancing literature | 12 industries from 1926 | Tier C: more return than the market, within chance; the pair was not special ([result](../../next-level/results/tech_energy_barbell/RESULT.md)) |
+| `turning_point_lev` | Twice the index after months with a positive 12-month and 1-month return, less otherwise | Goulding, Harvey, Mazzoleni 2023 | US market from 1926, other indices | Tier B at the cap, unproven; the loss claim is falsified ([result](../../next-level/results/turning_point_lev/RESULT.md)) |
+| `ndx_gold_mix` | Nasdaq-100 and gold 50/50, reset yearly, plain and at 1.3 times | Hunt note, simple mixes | Nasdaq Composite and gold from the 1970s | Tier B at the cap, unproven: smaller falls, less money ([result](../../next-level/results/ndx_gold_mix/RESULT.md)) |
+| `season_sectors` | Cyclical sectors November to April, defensive sectors May to October | Jacobsen, Visaltanachoti 2009 | Industries from 1926 | Tier C: ahead up to 2018, not from 2019 ([result](../../next-level/results/season_sectors/RESULT.md)) |
+| `dip_overlay` | Nasdaq-100 held always, extra exposure on the days the 15:40 reversal rule signals (second version of the desk's best rule) | Parent `meanrev_etf_opt_1540` | Next-day form on index data from 1972 | Tier C: ahead of constant leverage, within chance ([result](../../next-level/results/dip_overlay/RESULT.md)) |
 
 ## Wave 2: stock rules
 
-| Id | Rule in one line | Source | Longest history | Status |
+| Id | Rule in one line | Source | Longest history | Status at the end of 23 Dec |
 |---|---|---|---|---|
-| `ndx_leaders` | The owner's leaders board: ten Nasdaq-100 names by own move against the index, watch list of 25, also in four tranches | Panels of 23 Dec; parent `mom_rot_ndx100` | S&P 500 members from 2001, five other countries | tested: Tier C |
-| `learned_weights` | Learned weights on five dashboard metrics against their equal-weight mix | Panel of 23 Dec; Gu, Kelly, Xiu 2020 | Five other countries | stopped at its first check; second version started |
-| `same_month_stocks` | Stocks that did best in the coming calendar month in past years; also as a filter on momentum | Heston, Sadka 2008; Keloharju et al. 2016 | Published portfolios on the complete US history | tested: Tier C, falsified in development |
-| `earn_reaction` | Buy stocks with an unusually strong price and volume reaction to earnings, hold 5 to 60 sessions | Brandt et al. 2008; Garfinkel, Sokobin 2006 | Published announcement-return portfolios | development |
+| `ndx_leaders` | The owner's leaders board: ten Nasdaq-100 names by own move against the index, watch list of 25, also in four tranches | Panels of 23 Dec; parent `mom_rot_ndx100` | S&P 500 members from 2001, five other countries | Tier C: half the trading of plain momentum, no proven edge over the index ([result](../../next-level/results/ndx_leaders/RESULT.md)) |
+| `learned_weights` | Learned weights on five dashboard metrics against their equal-weight mix | Panel of 23 Dec; Gu, Kelly, Xiu 2020 | Five other countries | stopped at its first check, no return read ([result](../../next-level/results/learned_weights/RESULT.md)) |
+| `same_month_stocks` | Stocks that did best in the coming calendar month in past years; also as a filter on momentum | Heston, Sadka 2008; Keloharju et al. 2016 | Published portfolios on the complete US history | Tier C: falsified in development; 2019 on unread ([result](../../next-level/results/same_month_stocks/RESULT.md)) |
+| `earn_reaction` | Buy stocks with an unusually strong price and volume reaction to earnings, hold 5 to 60 sessions | Brandt et al. 2008; Garfinkel, Sokobin 2006 | Published announcement-return portfolios | Tier C: no drift from 2019; behind the same stocks at equal weight ([result](../../next-level/results/earn_reaction/RESULT.md)) |
+| `learned_weights_v2` | Second version of `learned_weights`: the signs are learned from the data | Parent `learned_weights` | Five other countries | Tier C: falsified in the locked years and abroad ([result](../../next-level/results/learned_weights_v2/RESULT.md)) |
 | `reversal_lowturn` | Industry-relative one-month reversal in low-turnover stocks, leaving out earnings months | Dai, Medhat, Novy-Marx, Rizova 2024 | Published portfolios | queued |
 | `ath_trend` | Buy a stock at a new all-time high, hold with a very wide trailing stop | Zarattini, Pagani, Wilcox 2025; Wilcox, Crittenden 2005 | Stocks from 2000 only | queued |
 | `pre_announce` | Hold stocks in the weeks they are expected to report earnings | Frazzini, Lamont 2007 | Published portfolios | queued |
@@ -67,7 +70,6 @@ earning less than plain momentum winners in large stocks (0.26% against 0.50% a 
 
 ## Data added for the long histories
 
-Being added on 23 Dec under `data/store/ext/long_history` (sheet: `docs/research/next-level/data/long_history.md`
-when it exists): gold from 1968, long US monthly data from 1871, long German index series, a 10-year Treasury return
+Added on 23 Dec under `data/store/ext/long_history` (sheet: `docs/research/next-level/data/long_history.md`): gold from 1968, long US monthly data from 1871, long German index series, a 10-year Treasury return
 from yields, longer index histories. Out of reach without Bloomberg: prices of delisted US stocks before 2011,
 Nasdaq-100 members before 2007, single-stock intraday bars.

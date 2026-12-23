@@ -3611,11 +3611,9 @@ entries:
   locked_read: no. Stopped in development; the locked period and both replication sets are unread by this test. Not
     blind (the US stock years were read by earlier tests)
   trials: 3
-  reopen_if: 'A second version is specified (protocol A13, own pre-registration learned_weights_v2 with this test as
-    parent, one change): signs learned from the data (ridge shrunk towards zero, no sign constraint, no fallback), with
-    the fixed-sign composite and 12-1 momentum as baselines, and a stop rule that no clause can trigger. More features
-    (5- and 21-session own moves, relative volume, volatility ratio) only in a later version. The fit inputs of the
-    development years were looked at, so the judge is the locked period.'
+  reopen_if: 'n/a: the second version, learned_weights_v2 (signs learned from the data, no fallback), was run on
+    23 Dec 2026, is finished and falsified (Tier C): docs/research/next-level/results/learned_weights_v2/RESULT.md. What
+    a further version would need is in that entry.'
   notes: 'The fit inputs in result.json (each signed metric''s mean rank correlation with the forward return over the
     training months) were looked at: distance to the 200-day average pointed the wrong way in all 14 fits, the 52-week
     high and low volatility in 13, the own move in 11, the 12-1 return in 10. Not a tested result: overlapping windows
@@ -3635,6 +3633,7 @@ entries:
   - docs/research/next-level/results/learned_weights/stop_reading.json
   - docs/research/next-level/results/learned_weights/DEV_NOTES.md
   - docs/research/next-level/prereg/learned_weights.md
+  - docs/research/next-level/results/learned_weights_v2/RESULT.md
   - docs/research/next-level/registry.csv
 
 - id: ndx_leaders
@@ -3767,60 +3766,134 @@ entries:
   - docs/research/next-level/registry.csv
 
 - id: earn_reaction
-  title: "Earnings-reaction book: the strongest price reactions to earnings on heavy volume"
+  title: Earnings-reaction book, the strongest price reactions to earnings on heavy volume, bought a day later
   group: followups
-  status: in_progress
-  tested_on: null
+  status: preregistered
+  tested_on: 2026-12-23
   family: factor_themes
-  asset_class: "US stocks, 5M to 100M USD traded a day"
+  asset_class: US stocks, 5M to 100M USD traded a day
   horizon: weeks
-  idea: "Buy, one day later, the strongest price reactions to an earnings release on heavy volume and hold for 5, 20 or 60 sessions, up to 30 positions."
-  reason: "The reaction carries the whole release and holders who act slowly leave a drift; recent evidence says it is gone outside the smallest stocks."
-  idea_source: "Owner's request of 23 Dec 2026. Brandt, Kishore, Santa-Clara, Venkatachalam 2008; Garfinkel, Sokobin 2006; against: Martineau 2022."
-  data: "data/store daily stocks, ext/us_stocks_delisted, ext/sec_fundamentals earnings calendar; ext/osap deciles as replication"
-  period: "development 2012-01-03 to 2018-12-31; locked 2019-01-02 to 2026-12-11; replication 1971-09 to 2025-12"
+  idea: Buy, at the close of the day after the reaction, stocks whose earnings reaction is in the top tenth of the past
+    year's releases on above-median volume; hold 5, 20 or 60 sessions; up to 30 positions.
+  reason: The reaction carries the whole release and holders who act slowly leave a drift; recent evidence says it is gone
+    outside the smallest stocks, and the locked years agree.
+  idea_source: 'Owner''s request of 23 Dec 2026. Brandt, Kishore, Santa-Clara, Venkatachalam 2008 (summary); Garfinkel,
+    Sokobin 2006; Chan, Jegadeesh, Lakonishok 1996 via Chen and Zimmermann; against: Martineau 2022.'
+  data: data/store daily stocks, ext/us_stocks_delisted, ext/sec_fundamentals earnings calendar, 8-K items and security
+    master; ext/osap AnnouncementReturn and EarningsSurprise deciles
+  period: development 2012-01-03 to 2018-12-31; locked 2019-01-02 to 2026-12-11; replication 1971-09 to 2025-12
   data_read:
-  - "data/store, ext/us_stocks_delisted, ext/sec_fundamentals | to 2018-12-31 | development"
-  result: "Development has run; no result is released here before the reader is done. The locked period is unread."
-  benchmark: "equal weight of the universe at the book's daily exposure, and SPY"
-  verdict: in progress, no result released
-  failure_class: none
-  locked_read: "no (unread when this entry was written)"
-  reopen_if: 'n/a: under way; the reader replaces this entry with the result.'
+  - data/store, ext/us_stocks_delisted, ext/sec_fundamentals, daily | 2012-01-03 to 2018-12-31 | development
+  - the same, daily | 2019-01-02 to 2026-12-11 | locked, read once
+  - ext/osap AnnouncementReturn and EarningsSurprise deciles, daily and monthly | 1971-09 to 2025-12 | replication, read once
+  result: 'Mean return per event over the universe at 5, 20, 60 sessions: development +0.04%, +0.29%, +0.88% (t 0.4, 1.6,
+    2.7), locked -0.04%, +0.04%, +0.02% (t -0.3, 0.2, 0.0; 3,900 events). Book excess Sharpe, grid average: 0.75 in
+    development (survivors), 0.01 (-0.57 to 0.66) locked; equal weight of the universe at the same exposure 0.85 and 0.23;
+    SPY 0.95 and 0.70. Return a year 6.9% and 1.9% (equal weight 7.8% and 5.4%). Book minus equal weight locked: -1.8,
+    -3.5, -5.9 points a year at 5, 15, 30 bp. Published announcement-return top tenth minus average, before cost: 5.4% a
+    year 1971-1992, 5.4% 1993-2010, 1.0% 2011-2025.'
+  headline:
+    metric: mean return a year minus the equal-weight baseline, locked, 15 bp a side
+    value: -0.035
+    lo: -0.069
+    hi: -0.001
+  benchmark: equal weight of the universe at the book's daily exposure, and SPY; IWM beside them
+  verdict: 'Tier C. Criteria failed: 3 (alpha t -0.45), 4 (deflated Sharpe 0.51), 5 (locked 0.01 against 0.75) and 7;
+    9 not run. Falsifier 2 met: the book is below the equal weight at double cost.'
+  failure_class: decay
+  locked_read: yes, once (23 Dec 2026), with the replication set; not blind for the prices (desk stock tests read these
+    years), the calendar and the delisted set unread before
+  trials: 33
+  reopen_if: A different input than the price reaction, such as a surprise against expectations from a live source, with
+    its own pre-registration; 2019 to 2026 counts as seen. A change of holding period, slots, costs or entry day is not a
+    reason to retest.
+  notes: 'Development events existed only in survivors. A stopped series continues only on a ticker that appears in the
+    release calendar (departure from the pre-registration; no development number changes). The pre-registered bridge at raw
+    closes ignores reverse splits and should not be reused. Delisted-stock set of doubtful origin, no delisting returns.'
+  config: config/research/earn_reaction.yaml
   links:
     prereg: docs/research/next-level/prereg/earn_reaction.md
+    result: docs/research/next-level/results/earn_reaction/RESULT.md
+    record: history/snapshots/local-2026-12-23/earn_reaction
     code: scripts/nl/tests_earn_reaction
   sources:
+  - docs/research/next-level/results/earn_reaction/RESULT.md
+  - docs/research/next-level/results/earn_reaction/result_locked.json
+  - docs/research/next-level/results/earn_reaction/result_replication.json
+  - docs/research/next-level/results/earn_reaction/result_tier.json
   - docs/research/next-level/prereg/earn_reaction.md
-  - docs/research/next-level/prereg/frozen.csv
+  - docs/research/next-level/locked_reads.csv
+  - docs/research/next-level/registry.csv
 
 - id: learned_weights_v2
-  title: "Learned weights on five price metrics, signs learned from the data (second version)"
+  title: Learned weights on five price metrics, signs learned from the data (second version)
+  parent: learned_weights
   group: followups
-  status: in_progress
-  tested_on: null
+  status: preregistered
+  tested_on: 2026-12-23
   family: machine_learning
   asset_class: US stocks (S&P 500 members)
   horizon: months
-  idea: "The parent test with one change: the ridge weights are shrunk towards zero with no sign constraint, so the signs come from the data and no fallback to equal weights can occur."
-  reason: "The parent stopped because of its fallback clause, so whether learned weights rank stocks better than equal weights was not answered."
-  idea_source: "Owner's ruling of 23 Dec 2026 that an idea is not closed after one run (amendment A13); parent learned_weights."
-  data: "data/store daily stocks, S&P 500 membership, ext/us_stocks_delisted; ext/intl_stocks and ext/osap deciles as replication"
-  period: "development 2006-01-03 to 2018-12-31; locked 2019-01-02 to 2026-12-11"
+  idea: Rank S&P 500 members each month on five dashboard metrics (12-1 return, nearness to the 52-week high, distance to
+    the 200-day average, 126-session own move against SPY, volatility) with weights and signs learned by a ridge
+    regression shrunk towards zero, refitted each year; compare with the fixed-sign equal-weight mix of the same five.
+  reason: The parent stopped on its fallback clause, so whether learned weights rank stocks better than equal weights was
+    not answered. Learning adds only if the relations are stable in sign and size.
+  idea_source: 'Owner''s ruling of 23 Dec 2026 that an idea is not closed after one run (amendment A13); parent
+    learned_weights. Jegadeesh, Titman 1993; George, Hwang 2004; Avramov, Kaplanski, Subrahmanyam 2021; Blitz, Huij,
+    Martens 2011; Ang, Hodrick, Xing, Zhang 2006; Gu, Kelly, Xiu 2020.'
+  data: data/store daily stocks with S&P 500 membership; ext/us_stocks_delisted from 2011; SPY; ext/intl_stocks and
+    ext/osap deciles as replication
+  period: development 2006-01-03 to 2018-12-31; locked 2019-01-02 to 2026-12-11; abroad 2009 to 2026
   data_read:
-  - "data/store and ext/us_stocks_delisted, S&P 500 members | to 2018-12-31 | development (seen by the parent)"
-  result: "Development is under way; no result is released. The locked period is unread."
-  benchmark: "the fixed-sign equal-weight composite of the same five ranks; SPY beside it"
-  verdict: in progress, no result released
-  failure_class: none
-  locked_read: 'no (development under way)'
-  reopen_if: 'n/a: under way; the reader replaces this entry with the result.'
+  - data/store and ext/us_stocks_delisted, S&P 500 members, daily | 2000-01-03 to 2018-12-31 | development (also seen by
+    the parent)
+  - the same, daily | 2019-01-02 to 2026-12-11 | locked, read on 23 Dec 2026
+  - ext/intl_stocks, five indices, daily | 2009-01-05 to 2026-12-18 | replication, read on 23 Dec 2026
+  - ext/osap value-weighted deciles of Mom12m, High52, ResidualMomentum, RealizedVol, monthly | 1930-06-30 to
+    2025-12-31 | replication (context), read on 23 Dec 2026
+  result: 'Falsified in the locked period and abroad. Free to choose, the model reversed the published sign of the
+    200-day distance in all 21 yearly fits, of the 52-week high in 20 and of low volatility in 17, and bought fallen,
+    volatile stocks. Mean monthly rank correlation with the next month''s return, 96 locked months: learned -0.005
+    (t -0.3), equal-weight mix -0.003, plain 12-1 momentum -0.001, learned minus mix -0.001 (-0.072 to 0.071). Five
+    foreign indices with the US weights: learned -0.021, mix +0.013. Nothing is left after momentum. Book of 30 names,
+    net, locked: excess Sharpe 0.32 (mix 0.35, momentum 0.47, equal weight 0.57, SPY 0.70), 8.2% a year, largest loss
+    -50%.'
+  headline:
+    metric: locked mean monthly rank correlation, learned minus equal-weight mix
+    value: -0.001
+    lo: -0.072
+    hi: 0.071
+  benchmark: the fixed-sign equal-weight composite of the same five ranks; beside it 12-1 momentum, equal weight and SPY
+  verdict: 'Tier C. Falsifiers 2 (locked difference and own correlation not positive), 3 (nothing after momentum) and 4
+    (abroad) met; the stop (1) was not. Criteria failed: 1, 2, 3, 4, 7; 6, 8, 9 not shown. Confirmatory p 0.83.'
+  failure_class: no_gross_edge
+  locked_read: yes, on 23 Dec 2026, with both replication sets; not blind
+  trials: 32
+  reopen_if: 'A further version needs training data with failed companies from well before 2011 (the main repair), one
+    change at a time, with signs fixed where a long complete history supports them. Adding more free-sign features on
+    the present panel (the v3 named in the pre-registration) is not advised. Longer shrinkage towards zero does not
+    change signs; a rolling window would follow each flip faster.'
+  notes: 'Published long sides on the complete US history barely worked in 2006 to 2018, so the reversed signs cannot
+    be pinned on survivorship alone. Rule R2 rescaled a few very probably real falls of March 2020 and one move of
+    March 2023 (too small to change an answer; repair before reuse). The frozen constants took the wrong end of the
+    OSAP volatility sort; corrected after the read, registry rows marked invalid, no criterion affected; the parent''s
+    config still holds the wrong entry. 32 trials counts the whole line. No independent re-implementation, no
+    whole-share run.'
+  config: config/research/learned_weights_v2.yaml
   links:
     prereg: docs/research/next-level/prereg/learned_weights_v2.md
+    result: docs/research/next-level/results/learned_weights_v2/RESULT.md
+    record: history/snapshots/local-2026-12-23/learned_weights_v2
     code: scripts/nl/tests_learned_weights_v2
   sources:
+  - docs/research/next-level/results/learned_weights_v2/RESULT.md
+  - docs/research/next-level/results/learned_weights_v2/result_locked.json
+  - docs/research/next-level/results/learned_weights_v2/result_replication.json
+  - docs/research/next-level/results/learned_weights_v2/result_tier.json
   - docs/research/next-level/prereg/learned_weights_v2.md
-  - docs/research/next-level/prereg/frozen.csv
+  - docs/research/next-level/locked_reads.csv
+  - docs/research/next-level/registry.csv
 
 - id: line_smallcap_quality
   title: 'Research line: small-cap quality, long-only'

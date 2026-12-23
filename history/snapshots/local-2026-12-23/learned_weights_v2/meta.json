@@ -1,0 +1,46 @@
+{
+ "command": "python scripts/nl/tests_learned_weights_v2/finish_reader.py --record (from the saved paths of run_dev.py, run_locked.py and run_replication.py)",
+ "data_source": "Local research store: daily adjusted closes of member stocks, a delisted-stock set for members without a store file, Yahoo adjusted closes of SPY, T-bill rate FRED DTB3",
+ "dataset": "data/store daily stocks and meta/sp500_membership.csv; from 2011 also ext/us_stocks_delisted for members without a store series",
+ "run_date": "2026-12-23",
+ "git_sha": "a7a34bc544ab3b01aa634f08b905cb2e48036afa",
+ "universe": "S&P 500 members as of each date, 30 names",
+ "candidate": "learned_weights_v2",
+ "known_biases": [
+  "Development years are a panel of survivors (before 2011) or incomplete (before 2019); the fits learn mostly on them.",
+  "Not blind: the parent's fit inputs were seen and the desk had read these stocks.",
+  "The delisted-stock set is of doubtful origin and has no delisting returns (-30% assumed); the split repair rule rescaled a few real falls of March 2020."
+ ],
+ "lag": 1,
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "returns_source": "grid_average path: ret = positions + interest on idle cash - trading cost (total return); ret_2x and ret_gross are the same path at double and at zero trading cost; rf is the T-bill return",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": null,
+  "share_of_days": 0.0,
+  "longest_run_days": 0,
+  "licensed_source": false,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row, when the holdings are not known, or when the source is licensed",
+  "publish_daily": true
+ },
+ "costs": {
+  "bps": 5,
+  "borrow_bps": 50,
+  "financing_spread": 0.025
+ },
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "execution": null,
+  "kind": "dev",
+  "bps": 5,
+  "borrow_bps": 50,
+  "financing_spread": 0.025,
+  "cells": 3
+ },
+ "prereg": "docs/research/next-level/prereg/learned_weights_v2.md",
+ "prereg_sha256": "61a1a3c05bd32115e4c41ce2a33506b69b9daca57638b76155f3c5671c0c0427",
+ "reader": "reader-learned-v2",
+ "result": "docs/research/next-level/results/learned_weights_v2/RESULT.md"
+}

@@ -1,0 +1,161 @@
+{
+ "id": "learned_weights_v2",
+ "name": "Learned weights on five price metrics, signs from the data",
+ "verdict": "lags_benchmark",
+ "verdict_text": "A model that learns each year the weight and sign of five price metrics turned most of the published signs around and bought fallen, volatile large stocks. In the years it never saw it did not rank stocks better than their equal-weight mix, and the same weights failed on five foreign indices.",
+ "metric": "sharpe",
+ "point": 0.09638455381046562,
+ "lo": -0.37214415712247106,
+ "hi": 0.700544295154118,
+ "double_cost": 0.08814767976116035,
+ "deflated_sharpe": 0.18790037945336968,
+ "n_trials": 7,
+ "period": [
+  "2006-01-03",
+  "2018-12-31"
+ ],
+ "source": "Local research store: daily adjusted closes of member stocks, a delisted-stock set for members without a store file, Yahoo adjusted closes of SPY, T-bill rate FRED DTB3",
+ "run_date": "2026-12-23",
+ "universe": "S&P 500 members as of each date, 30 names",
+ "benchmark": "SPY",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier C (cap B). Falsified in the locked period and abroad.",
+  "Headline: average of the books of three shrinkage strengths, 30 names each.",
+  "The deflated Sharpe is computed on the 32 trials of the line, parent included.",
+  "The return rows cannot decide: the sample is far too short for them; the ranking figures are the test.",
+  "Ranking power 2019 to 2026 (mean monthly rank correlation): learned -0.005, equal-weight mix -0.003. Five foreign indices: -0.021 against +0.013.",
+  "The model reversed the published sign of the 200-day distance in all 21 yearly fits, of the 52-week high in 20 and of low volatility in 17."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.09638455381046562,
+ "total_sharpe": 0.13613729565665147,
+ "alpha_ann": -0.071788263034756,
+ "alpha_t": -1.7707098993885741,
+ "beta": 1.233540402310485,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "family": "learned_models",
+ "parent": "learned_weights",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-11"
+  ],
+  "point": 0.31736541336955365,
+  "lo": -0.15829600072378927,
+  "hi": 0.8389119692402188,
+  "read_count": 1,
+  "double_cost": 0.3097437918649805,
+  "excess_sharpe": 0.31736541336955365,
+  "total_sharpe": 0.40208421895428936,
+  "alpha_ann": -0.07540464150639485,
+  "alpha_t": -1.1056345425445078,
+  "beta": 1.3377664658284516
+ },
+ "tier": "C",
+ "tier_cap": "B",
+ "criteria_failed": [
+  1,
+  2,
+  3,
+  4,
+  7
+ ],
+ "criteria_missing": [
+  6,
+  8,
+  9
+ ],
+ "criteria": {
+  "1": "Failed: published evidence listed, judgement: False.",
+  "2": "Failed: Sharpe 0.10 (95% -0.35 to 0.73), at double cost 0.09, lag 1.",
+  "3": "Failed: alpha t -0.96 against the benchmark (needed 2.0); reported only: -1.92 against the factors.",
+  "4": "Failed: deflated Sharpe 0.32 on 7 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3443 trials of the programme the deflated Sharpe is 0.00.",
+  "5": "Passed: locked Sharpe 0.32 against 0.10 in development.",
+  "6": "Not shown (evidence missing): 0 of 2 replicate: five_foreign_indices_us_weights (Sharpe 0.29, t 1.10, lag 0: an upper bound, not counted), osap_single_features_long_side (Sharpe 0.27, t 2.78, lag 0: an upper bound, not counted).",
+  "7": "Failed: 100% of the grid positive, largest year missing of the total excess growth, without the best 10 days -67.1%.",
+  "8": "Not shown (evidence missing): declared: True, whole-share Sharpe missing.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.8320845599168137,
+ "falsifiers_met": [
+  "2_locked_difference_or_own_correlation_not_positive",
+  "3_locked_nothing_left_after_momentum",
+  "4_abroad"
+ ],
+ "outcome": "falsified in the locked period and abroad",
+ "rank_correlation_locked": {
+  "learned": -0.004561,
+  "composite": -0.003323,
+  "mom": -0.000895,
+  "learned_minus_composite": -0.001238
+ },
+ "against_composite": {
+  "development": {
+   "sharpe_difference": -0.296443,
+   "lo": -0.66325,
+   "hi": 0.05307,
+   "cagr_difference": -0.065535
+  },
+  "locked": {
+   "sharpe_difference": -0.03619,
+   "lo": -0.582857,
+   "hi": 0.426242,
+   "cagr_difference": 0.002964
+  }
+ },
+ "books_locked": {
+  "prior_60": {
+   "sharpe": 0.27293,
+   "cagr": 0.066365,
+   "largest_loss": -0.470139
+  },
+  "prior_240": {
+   "sharpe": 0.339157,
+   "cagr": 0.089796,
+   "largest_loss": -0.501467
+  },
+  "prior_960": {
+   "sharpe": 0.328485,
+   "cagr": 0.08591,
+   "largest_loss": -0.54561
+  },
+  "composite": {
+   "sharpe": 0.353556,
+   "cagr": 0.078872,
+   "largest_loss": -0.365623
+  },
+  "mom": {
+   "sharpe": 0.471531,
+   "cagr": 0.131885,
+   "largest_loss": -0.406123
+  },
+  "equal_weight": {
+   "sharpe": 0.567423,
+   "cagr": 0.129179,
+   "largest_loss": -0.396759
+  },
+  "bench": {
+   "sharpe": 0.701962,
+   "cagr": 0.156288,
+   "largest_loss": -0.337173
+  }
+ },
+ "result_doc": "docs/research/next-level/results/learned_weights_v2/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: with free signs the model bought fallen, volatile stocks and ranked them no better than the plain equal-weight mix in the locked years, and worse than it abroad."
+ }
+}
