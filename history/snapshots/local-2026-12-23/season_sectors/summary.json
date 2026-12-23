@@ -1,0 +1,195 @@
+{
+ "id": "season_sectors",
+ "name": "Cyclical sectors in winter, defensive sectors in summer",
+ "verdict": "no_edge",
+ "verdict_text": "Switching sector funds by half-year beat holding them all year and the S&P 500 up to 2018, but did neither from 2019.",
+ "metric": "sharpe",
+ "point": 0.5309083792589062,
+ "lo": 0.15824149465966128,
+ "hi": 0.9956745733112509,
+ "double_cost": 0.5194707489533702,
+ "deflated_sharpe": 0.92026,
+ "n_trials": 27,
+ "period": [
+  "1998-12-22",
+  "2018-12-31"
+ ],
+ "source": "Local research store: Yahoo daily adjusted closes of the sector funds and SPY (ext/etf_daily), T-bill rate FRED DTB3",
+ "run_date": "2026-12-23",
+ "universe": "XLI, XLB, XLY from November to April; XLP, XLV, XLU from May to October (Select Sector SPDR funds)",
+ "benchmark": "SPY",
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier C of the next-level protocol (capped at B: not blind). Criteria failed: 3 (adds something), 4 (survives the trial count), 6 (replication).",
+  "US-listed sector funds cannot be bought by EU retail clients; UCITS sector funds are the live route and were not tested.",
+  "Two switches a year realise all gains: for a German investor a tax cost that the figures do not show.",
+  "From 2019 the rule was below its own funds held all year and below SPY; two of three falsifiers registered in advance are met.",
+  "Season spread on unused data: 0.5% a year on 49 industries from 2007 (t 0.10), 4.6% on 17 industries (t 1.19), 3.2% on global sector funds (t 1.22): positive, none beyond chance."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.5309083792589062,
+ "total_sharpe": 0.6317516406827288,
+ "alpha_ann": 0.04967098625203846,
+ "alpha_t": 2.659811807416247,
+ "beta": 0.803693874932063,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "family": "seasonality",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-18"
+  ],
+  "point": 0.5179166329130843,
+  "lo": -0.03557278254110125,
+  "hi": 1.2344000717023407,
+  "read_count": 1,
+  "double_cost": 0.5069054224110653,
+  "excess_sharpe": 0.5179166329130843,
+  "total_sharpe": 0.6724981369295758,
+  "alpha_ann": -0.016123324153457123,
+  "alpha_t": -0.4447605796331593,
+  "beta": 0.7964039955293883
+ },
+ "tier": "C",
+ "tier_cap": "B",
+ "criteria_failed": [
+  3,
+  4,
+  6
+ ],
+ "criteria_missing": [
+  1,
+  8,
+  9
+ ],
+ "conditions": {
+  "beats_all_year_mix_in_development_and_locked": false,
+  "season_spread_positive_after_2006": true
+ },
+ "criteria": {
+  "1": "Not shown (evidence missing): published evidence listed, judgement: None.",
+  "2": "Passed: Sharpe 0.53 (95% 0.17 to 0.98), at double cost 0.52, lag 1.",
+  "3": "Failed: alpha t 1.89 against the benchmark (needed 2.0); reported only: 1.25 against the factors.",
+  "4": "Failed: deflated Sharpe 0.92 on 27 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3062 trials of the programme the deflated Sharpe is 0.00.",
+  "5": "Passed: locked Sharpe 0.52 against 0.53 in development.",
+  "6": "Failed: 0 of 3 replicate: french_49_paper_lists (Sharpe 0.02, t 0.10), french_17_named_sectors (Sharpe 0.27, t 1.19), global_sector_funds (Sharpe 0.28, t 1.22).",
+  "7": "Passed: 100% of the grid positive, largest year 15% of the total excess growth, without the best 10 days +147.8%.",
+  "8": "Not shown (evidence missing): declared: None, whole-share Sharpe missing.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.02974273052063719,
+ "falsifiers_met": [
+  "1_not_above_the_all_year_mix_in_both_periods",
+  "3_reverse_rule_at_least_as_good_in_either_period"
+ ],
+ "against_benchmark": {
+  "development": {
+   "sharpe_difference": 0.24185,
+   "lo": 0.04511,
+   "hi": 0.464189,
+   "cagr_difference": 0.044655
+  },
+  "locked": {
+   "sharpe_difference": -0.20337,
+   "lo": -0.569105,
+   "hi": 0.183239,
+   "cagr_difference": -0.048475
+  },
+  "whole_fund_sample": {
+   "sharpe_difference": 0.11432692463319061,
+   "lo": -0.07194446257539963,
+   "hi": 0.3102506039887283,
+   "cagr_difference": 0.01914288547348031
+  }
+ },
+ "against_all_year_mix": {
+  "development": {
+   "sharpe_difference": 0.123403,
+   "lo": -0.017455,
+   "hi": 0.269328,
+   "cagr_difference": 0.027429
+  },
+  "locked": {
+   "sharpe_difference": -0.063004,
+   "lo": -0.26638,
+   "hi": 0.155077,
+   "cagr_difference": -0.006713
+  }
+ },
+ "mix_figures": {
+  "development": {
+   "sharpe": 0.407506,
+   "cagr": 0.073741,
+   "largest_loss": -0.48857
+  },
+  "locked": {
+   "sharpe": 0.580921,
+   "cagr": 0.119078,
+   "largest_loss": -0.336684
+  }
+ },
+ "benchmark_figures": {
+  "development": {
+   "sharpe": 0.289058,
+   "cagr": 0.056515,
+   "largest_loss": -0.551894
+  },
+  "locked": {
+   "sharpe": 0.721287,
+   "cagr": 0.16084,
+   "largest_loss": -0.337173
+  }
+ },
+ "season_spread": {
+  "development": {
+   "mean_a_year": 0.057959,
+   "t": 2.102603
+  },
+  "locked": {
+   "mean_a_year": -0.004808,
+   "t": -0.111316
+  },
+  "french_49_1926_2006": {
+   "mean_a_year": 0.03805121714285711,
+   "t": 2.0139310213356945
+  },
+  "french_49_2007_2026": {
+   "mean_a_year": 0.004696472773109264,
+   "t": 0.10359731178617906
+  },
+  "french_17_1926_2006": {
+   "mean_a_year": 0.04022816312665616,
+   "t": 3.042723937164135
+  },
+  "french_17_2007_2026": {
+   "mean_a_year": 0.04647099331554092,
+   "t": 1.1879773571103287
+  },
+  "global_funds": {
+   "mean_a_year": 0.03190497348396434,
+   "t": 1.2242216831902135
+  }
+ },
+ "statistics_only_sets": [
+  "french_49_paper_lists",
+  "french_17_named_sectors",
+  "global_sector_funds"
+ ],
+ "result_doc": "docs/research/next-level/results/season_sectors/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "hold",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier C; the switch beat its funds held all year up to 2018 but not from 2019, the effect has not shown beyond chance since 2006, and no named repair addresses that."
+ }
+}

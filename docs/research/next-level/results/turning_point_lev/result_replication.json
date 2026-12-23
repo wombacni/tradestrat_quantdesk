@@ -1,0 +1,659 @@
+{
+ "id": "turning_point_lev",
+ "reader": "reader-turning-point",
+ "prereg_sha256": "3f3f2d88da11f2288af67e106e047a99814a1da9b5861b3d8a18e9e7ee1cf829",
+ "frozen_commit": "bf497290444e2c64ee58af91c0067fdabd5e078a",
+ "code_commit_of_the_reads": "5858ff80c4f9f0c8a1da8e2152b93f64d48ca393",
+ "built_from": "saved paths in data/store/nl_results/turning_point_lev (not in git)",
+ "stage": "replication sets and side read (robustness, not judged)",
+ "full_numbers": "replication_<set>.json, side_<set>.json, replication.json",
+ "series": {
+  "us_market_1927_1968: US_MARKET": {
+   "window": [
+    "1927-06-01",
+    "1968-12-31"
+   ],
+   "regression_beta": 1.066795,
+   "rule": {
+    "sharpe": 0.55294,
+    "cagr": 0.110951,
+    "largest_loss": -0.792455,
+    "worst_month": -0.292058,
+    "mean_worst_months": -0.150046,
+    "average_exposure": 1.287872
+   },
+   "index": {
+    "sharpe": 0.474657,
+    "cagr": 0.085201,
+    "largest_loss": -0.84074,
+    "worst_month": -0.291104,
+    "mean_worst_months": -0.141624,
+    "average_exposure": 0.999913
+   },
+   "constant": {
+    "sharpe": 0.43089,
+    "cagr": 0.090049,
+    "largest_loss": -0.920171,
+    "worst_month": -0.377386,
+    "mean_worst_months": -0.183802,
+    "average_exposure": 1.289049
+   },
+   "t_mean_excess": 3.450685,
+   "growth_minus_constant": {
+    "difference": 0.018993,
+    "lo": -0.010854,
+    "hi": 0.051762,
+    "share_of_draws_not_above_zero": 0.1136
+   }
+  },
+  "nasdaq_composite_1972_1999: ^IXIC": {
+   "window": [
+    "1972-03-01",
+    "1999-03-09"
+   ],
+   "regression_beta": 1.165069,
+   "rule": {
+    "sharpe": 0.487532,
+    "cagr": 0.150351,
+    "largest_loss": -0.48039,
+    "worst_month": -0.267255,
+    "mean_worst_months": -0.132426,
+    "average_exposure": 1.253635
+   },
+   "index": {
+    "sharpe": 0.347601,
+    "cagr": 0.114695,
+    "largest_loss": -0.599021,
+    "worst_month": -0.272339,
+    "mean_worst_months": -0.122813,
+    "average_exposure": 0.999854
+   },
+   "constant": {
+    "sharpe": 0.294944,
+    "cagr": 0.111917,
+    "largest_loss": -0.70242,
+    "worst_month": -0.344776,
+    "mean_worst_months": -0.156488,
+    "average_exposure": 1.254941
+   },
+   "t_mean_excess": 2.085724,
+   "growth_minus_constant": {
+    "difference": 0.033981,
+    "lo": 0.003585,
+    "hi": 0.067819,
+    "share_of_draws_not_above_zero": 0.0138
+   }
+  },
+  "nasdaq_100_1986_1999: ^NDX": {
+   "window": [
+    "1986-10-01",
+    "1999-03-09"
+   ],
+   "regression_beta": 1.358438,
+   "rule": {
+    "sharpe": 0.707661,
+    "cagr": 0.26069,
+    "largest_loss": -0.404923,
+    "worst_month": -0.304745,
+    "mean_worst_months": -0.177461,
+    "average_exposure": 1.384403
+   },
+   "index": {
+    "sharpe": 0.818879,
+    "cagr": 0.240293,
+    "largest_loss": -0.39935,
+    "worst_month": -0.26975,
+    "mean_worst_months": -0.128559,
+    "average_exposure": 0.999682
+   },
+   "constant": {
+    "sharpe": 0.776351,
+    "cagr": 0.287674,
+    "largest_loss": -0.55219,
+    "worst_month": -0.378369,
+    "mean_worst_months": -0.180676,
+    "average_exposure": 1.381301
+   },
+   "t_mean_excess": 2.605774,
+   "growth_minus_constant": {
+    "difference": -0.021179,
+    "lo": -0.075161,
+    "hi": 0.042568,
+    "share_of_draws_not_above_zero": 0.754
+   }
+  },
+  "non_us_before_1995: ^N225": {
+   "window": [
+    "1966-02-01",
+    "1994-12-30"
+   ],
+   "regression_beta": 1.093095,
+   "rule": {
+    "sharpe": 0.211686,
+    "cagr": 0.096499,
+    "largest_loss": -0.596589,
+    "worst_month": -0.283525,
+    "mean_worst_months": -0.136351,
+    "average_exposure": 1.201731
+   },
+   "index": {
+    "sharpe": 0.211569,
+    "cagr": 0.095697,
+    "largest_loss": -0.632299,
+    "worst_month": -0.19227,
+    "mean_worst_months": -0.122373,
+    "average_exposure": 0.99986
+   },
+   "constant": {
+    "sharpe": 0.18247,
+    "cagr": 0.090252,
+    "largest_loss": -0.724443,
+    "worst_month": -0.2329,
+    "mean_worst_months": -0.148405,
+    "average_exposure": 1.203371
+   },
+   "t_mean_excess": 1.096731,
+   "growth_minus_constant": {
+    "difference": 0.005713,
+    "lo": -0.025048,
+    "hi": 0.036996,
+    "share_of_draws_not_above_zero": 0.3678
+   }
+  },
+  "non_us_before_1995: ^GSPTSE": {
+   "window": [
+    "1980-08-01",
+    "1994-12-30"
+   ],
+   "regression_beta": 1.050137,
+   "rule": {
+    "sharpe": -0.118328,
+    "cagr": 0.049681,
+    "largest_loss": -0.393785,
+    "worst_month": -0.226297,
+    "mean_worst_months": -0.109432,
+    "average_exposure": 1.131584
+   },
+   "index": {
+    "sharpe": -0.174706,
+    "cagr": 0.046555,
+    "largest_loss": -0.439514,
+    "worst_month": -0.226297,
+    "mean_worst_months": -0.100116,
+    "average_exposure": 0.999723
+   },
+   "constant": {
+    "sharpe": -0.202124,
+    "cagr": 0.037048,
+    "largest_loss": -0.502195,
+    "worst_month": -0.257383,
+    "mean_worst_months": -0.114798,
+    "average_exposure": 1.132722
+   },
+   "t_mean_excess": -0.371468,
+   "growth_minus_constant": {
+    "difference": 0.012108,
+    "lo": -0.02504,
+    "hi": 0.050525,
+    "share_of_draws_not_above_zero": 0.2656
+   }
+  },
+  "non_us_before_1995: ^FTSE": {
+   "window": [
+    "1985-01-02",
+    "1994-12-30"
+   ],
+   "regression_beta": 1.369194,
+   "rule": {
+    "sharpe": -0.005158,
+    "cagr": 0.030823,
+    "largest_loss": -0.576119,
+    "worst_month": -0.46506,
+    "mean_worst_months": -0.178256,
+    "average_exposure": 1.299374
+   },
+   "index": {
+    "sharpe": 0.297051,
+    "cagr": 0.0963,
+    "largest_loss": -0.359417,
+    "worst_month": -0.26044,
+    "mean_worst_months": -0.108235,
+    "average_exposure": 0.999604
+   },
+   "constant": {
+    "sharpe": 0.244165,
+    "cagr": 0.090752,
+    "largest_loss": -0.458579,
+    "worst_month": -0.340839,
+    "mean_worst_months": -0.142902,
+    "average_exposure": 1.297607
+   },
+   "t_mean_excess": -0.015003,
+   "growth_minus_constant": {
+    "difference": -0.05651,
+    "lo": -0.123613,
+    "hi": 0.001019,
+    "share_of_draws_not_above_zero": 0.9716
+   }
+  },
+  "non_us_before_1995: ^AORD": {
+   "window": [
+    "1985-09-02",
+    "1994-12-30"
+   ],
+   "regression_beta": 1.534973,
+   "rule": {
+    "sharpe": -0.019652,
+    "cagr": -0.001929,
+    "largest_loss": -0.780995,
+    "worst_month": -0.760137,
+    "mean_worst_months": -0.21575,
+    "average_exposure": 1.191441
+   },
+   "index": {
+    "sharpe": 0.209755,
+    "cagr": 0.08033,
+    "largest_loss": -0.500846,
+    "worst_month": -0.423741,
+    "mean_worst_months": -0.127212,
+    "average_exposure": 0.999577
+   },
+   "constant": {
+    "sharpe": 0.169532,
+    "cagr": 0.071426,
+    "largest_loss": -0.587634,
+    "worst_month": -0.50737,
+    "mean_worst_months": -0.153033,
+    "average_exposure": 1.189779
+   },
+   "t_mean_excess": -0.055462,
+   "growth_minus_constant": {
+    "difference": -0.070922,
+    "lo": -0.204256,
+    "hi": 0.019731,
+    "share_of_draws_not_above_zero": 0.9118
+   }
+  },
+  "non_us_before_1995: ^HSI": {
+   "window": [
+    "1988-02-01",
+    "1994-12-30"
+   ],
+   "regression_beta": 1.332403,
+   "rule": {
+    "sharpe": 0.543632,
+    "cagr": 0.199481,
+    "largest_loss": -0.469843,
+    "worst_month": -0.217461,
+    "mean_worst_months": -0.174252,
+    "average_exposure": 1.315518
+   },
+   "index": {
+    "sharpe": 0.647227,
+    "cagr": 0.200549,
+    "largest_loss": -0.36827,
+    "worst_month": -0.171289,
+    "mean_worst_months": -0.13031,
+    "average_exposure": 0.999418
+   },
+   "constant": {
+    "sharpe": 0.614923,
+    "cagr": 0.2216,
+    "largest_loss": -0.475049,
+    "worst_month": -0.227359,
+    "mean_worst_months": -0.17365,
+    "average_exposure": 1.313724
+   },
+   "t_mean_excess": 1.430961,
+   "growth_minus_constant": {
+    "difference": -0.018273,
+    "lo": -0.089443,
+    "hi": 0.052787,
+    "share_of_draws_not_above_zero": 0.6766
+   }
+  },
+  "non_us_before_1995: ^GDAXI": {
+   "window": [
+    "1989-02-01",
+    "1994-12-30"
+   ],
+   "regression_beta": 1.109649,
+   "rule": {
+    "sharpe": 0.162184,
+    "cagr": 0.066537,
+    "largest_loss": -0.425852,
+    "worst_month": -0.278766,
+    "mean_worst_months": -0.172959,
+    "average_exposure": 1.193286
+   },
+   "index": {
+    "sharpe": 0.239893,
+    "cagr": 0.084089,
+    "largest_loss": -0.330281,
+    "worst_month": -0.181275,
+    "mean_worst_months": -0.128501,
+    "average_exposure": 0.999324
+   },
+   "constant": {
+    "sharpe": 0.219663,
+    "cagr": 0.080361,
+    "largest_loss": -0.394862,
+    "worst_month": -0.218314,
+    "mean_worst_months": -0.154844,
+    "average_exposure": 1.194119
+   },
+   "t_mean_excess": 0.381686,
+   "growth_minus_constant": {
+    "difference": -0.012878,
+    "lo": -0.078132,
+    "hi": 0.051611,
+    "share_of_draws_not_above_zero": 0.6624
+   }
+  },
+  "non_us_before_1995: ^STI": {
+   "window": [
+    "1989-02-01",
+    "1994-12-30"
+   ],
+   "regression_beta": 1.354572,
+   "rule": {
+    "sharpe": 0.254625,
+    "cagr": 0.08952,
+    "largest_loss": -0.556692,
+    "worst_month": -0.319622,
+    "mean_worst_months": -0.18804,
+    "average_exposure": 1.294318
+   },
+   "index": {
+    "sharpe": 0.447317,
+    "cagr": 0.12324,
+    "largest_loss": -0.328293,
+    "worst_month": -0.178094,
+    "mean_worst_months": -0.12692,
+    "average_exposure": 0.99932
+   },
+   "constant": {
+    "sharpe": 0.402368,
+    "cagr": 0.126584,
+    "largest_loss": -0.421998,
+    "worst_month": -0.233404,
+    "mean_worst_months": -0.166496,
+    "average_exposure": 1.29504
+   },
+   "t_mean_excess": 0.583802,
+   "growth_minus_constant": {
+    "difference": -0.033452,
+    "lo": -0.11303,
+    "hi": 0.045712,
+    "share_of_draws_not_above_zero": 0.7974
+   }
+  },
+  "us_market_1969_1992: US_MARKET": {
+   "window": [
+    "1969-01-02",
+    "1992-12-31"
+   ],
+   "regression_beta": 1.071223,
+   "rule": {
+    "sharpe": 0.383229,
+    "cagr": 0.125893,
+    "largest_loss": -0.374168,
+    "worst_month": -0.217569,
+    "mean_worst_months": -0.101744,
+    "average_exposure": 1.211921
+   },
+   "index": {
+    "sharpe": 0.269874,
+    "cagr": 0.102614,
+    "largest_loss": -0.481596,
+    "worst_month": -0.225761,
+    "mean_worst_months": -0.099278,
+    "average_exposure": 1.0
+   },
+   "constant": {
+    "sharpe": 0.232861,
+    "cagr": 0.099455,
+    "largest_loss": -0.569914,
+    "worst_month": -0.276394,
+    "mean_worst_months": -0.122258,
+    "average_exposure": 1.212755
+   },
+   "t_mean_excess": 1.663359,
+   "growth_minus_constant": {
+    "difference": 0.023762,
+    "lo": -0.005714,
+    "hi": 0.053355,
+    "share_of_draws_not_above_zero": 0.0562
+   }
+  }
+ },
+ "verdict": {
+  "series": 10,
+  "complete": true,
+  "loss_readings_hold": {
+   "US_MARKET": true,
+   "^IXIC": true,
+   "^NDX": true,
+   "^N225": true,
+   "^GSPTSE": true,
+   "^FTSE": false,
+   "^AORD": false,
+   "^HSI": false,
+   "^GDAXI": false,
+   "^STI": false
+  },
+  "series_holding": 5,
+  "a_loss_readings": false,
+  "b_sign_test": {
+   "clusters": 18,
+   "wins": 12,
+   "p_one_sided": 0.118942,
+   "level": 0.05,
+   "holds": false
+  },
+  "clusters": [
+   {
+    "first": "1929-09-04",
+    "last": "1932-07-08",
+    "series": [
+     "US_MARKET"
+    ],
+    "wins": 1,
+    "losses": 0,
+    "rule_wins": true
+   },
+   {
+    "first": "1946-05-31",
+    "last": "1947-05-17",
+    "series": [
+     "US_MARKET"
+    ],
+    "wins": 1,
+    "losses": 0,
+    "rule_wins": true
+   },
+   {
+    "first": "1957-07-16",
+    "last": "1957-10-22",
+    "series": [
+     "US_MARKET"
+    ],
+    "wins": 1,
+    "losses": 0,
+    "rule_wins": true
+   },
+   {
+    "first": "1961-12-13",
+    "last": "1962-06-26",
+    "series": [
+     "US_MARKET"
+    ],
+    "wins": 1,
+    "losses": 0,
+    "rule_wins": true
+   },
+   {
+    "first": "1966-02-10",
+    "last": "1967-12-14",
+    "series": [
+     "US_MARKET",
+     "^N225"
+    ],
+    "wins": 2,
+    "losses": 0,
+    "rule_wins": true
+   },
+   {
+    "first": "1970-04-07",
+    "last": "1970-05-27",
+    "series": [
+     "^N225"
+    ],
+    "wins": 0,
+    "losses": 1,
+    "rule_wins": false
+   },
+   {
+    "first": "1971-08-16",
+    "last": "1971-08-24",
+    "series": [
+     "^N225"
+    ],
+    "wins": 0,
+    "losses": 1,
+    "rule_wins": false
+   },
+   {
+    "first": "1973-01-12",
+    "last": "1974-10-09",
+    "series": [
+     "^IXIC",
+     "^N225"
+    ],
+    "wins": 2,
+    "losses": 0,
+    "rule_wins": true
+   },
+   {
+    "first": "1978-09-14",
+    "last": "1978-11-14",
+    "series": [
+     "^IXIC"
+    ],
+    "wins": 1,
+    "losses": 0,
+    "rule_wins": true
+   },
+   {
+    "first": "1980-02-11",
+    "last": "1980-03-27",
+    "series": [
+     "^IXIC"
+    ],
+    "wins": 1,
+    "losses": 0,
+    "rule_wins": true
+   },
+   {
+    "first": "1980-12-01",
+    "last": "1982-08-13",
+    "series": [
+     "^GSPTSE",
+     "^IXIC"
+    ],
+    "wins": 2,
+    "losses": 0,
+    "rule_wins": true
+   },
+   {
+    "first": "1983-06-27",
+    "last": "1984-07-25",
+    "series": [
+     "^IXIC"
+    ],
+    "wins": 1,
+    "losses": 0,
+    "rule_wins": true
+   },
+   {
+    "first": "1987-07-17",
+    "last": "1987-11-11",
+    "series": [
+     "^AORD",
+     "^FTSE",
+     "^GSPTSE",
+     "^IXIC",
+     "^N225",
+     "^NDX"
+    ],
+    "wins": 4,
+    "losses": 2,
+    "rule_wins": true
+   },
+   {
+    "first": "1989-05-16",
+    "last": "1989-06-05",
+    "series": [
+     "^HSI"
+    ],
+    "wins": 0,
+    "losses": 1,
+    "rule_wins": false
+   },
+   {
+    "first": "1989-10-10",
+    "last": "1992-08-18",
+    "series": [
+     "^GDAXI",
+     "^HSI",
+     "^IXIC",
+     "^N225",
+     "^NDX",
+     "^STI"
+    ],
+    "wins": 4,
+    "losses": 2,
+    "rule_wins": true
+   },
+   {
+    "first": "1992-11-13",
+    "last": "1992-12-03",
+    "series": [
+     "^HSI"
+    ],
+    "wins": 0,
+    "losses": 1,
+    "rule_wins": false
+   },
+   {
+    "first": "1994-01-05",
+    "last": "1994-12-12",
+    "series": [
+     "^AORD",
+     "^HSI"
+    ],
+    "wins": 1,
+    "losses": 1,
+    "rule_wins": false
+   },
+   {
+    "first": "1998-07-21",
+    "last": "1998-10-08",
+    "series": [
+     "^IXIC",
+     "^NDX"
+    ],
+    "wins": 1,
+    "losses": 1,
+    "rule_wins": false
+   }
+  ],
+  "loss_claim": "falsified",
+  "growth_interval_below_zero": {
+   "US_MARKET": false,
+   "development": false
+  },
+  "insurance_at_a_price_not_a_strategy": false,
+  "missing": []
+ }
+}

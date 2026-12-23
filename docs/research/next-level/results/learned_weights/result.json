@@ -1,0 +1,1213 @@
+{
+ "id": "learned_weights",
+ "stage": "development",
+ "prereg_sha256": "63902e9b406dfc0ad020e54bed4b02a316645386243ef2570b783b95afca9fff",
+ "frozen_commit": "1a345e6518dd4d5c4a22f0662dd5bb4650684241",
+ "code": {
+  "commit": "65ac021f9840deb6ec6aa411675e15cc12415b97",
+  "uncommitted": [
+   "?? config/research/learned_weights.yaml",
+   "?? config/research/ndx_leaders.yaml",
+   "?? scripts/nl/tests_learned_weights/",
+   "?? scripts/nl/tests_ndx_leaders/intl_loader.py",
+   "?? scripts/nl/tests_ndx_leaders/stock_join.py"
+  ]
+ },
+ "period": [
+  "2006-01-03",
+  "2018-12-31"
+ ],
+ "data_check": {
+  "sessions": {
+   "first": "2000-01-03",
+   "last": "2018-12-31",
+   "sessions": 4779,
+   "planned_but_absent": [],
+   "unforeseen_closures": [
+    "2001-09-11",
+    "2001-09-12",
+    "2001-09-13",
+    "2001-09-14",
+    "2012-10-29",
+    "2012-10-30"
+   ],
+   "dates_outside_calendar": [],
+   "duplicates": 0
+  },
+  "members": {
+   "decision_months": 210,
+   "first_month": "2001-07-31",
+   "eligible_min": 188,
+   "eligible_median": 335.0,
+   "eligible_max": 478,
+   "months_with_names_from_the_delisted_set": 43,
+   "most_names_from_the_delisted_set": 40,
+   "year_ends": {
+    "2001": {
+     "member_columns": 254,
+     "with_close": 254,
+     "eligible": 191,
+     "eligible_from_delisted_set": 0
+    },
+    "2002": {
+     "member_columns": 263,
+     "with_close": 263,
+     "eligible": 204,
+     "eligible_from_delisted_set": 0
+    },
+    "2003": {
+     "member_columns": 267,
+     "with_close": 267,
+     "eligible": 225,
+     "eligible_from_delisted_set": 0
+    },
+    "2004": {
+     "member_columns": 271,
+     "with_close": 271,
+     "eligible": 243,
+     "eligible_from_delisted_set": 0
+    },
+    "2005": {
+     "member_columns": 284,
+     "with_close": 284,
+     "eligible": 262,
+     "eligible_from_delisted_set": 0
+    },
+    "2006": {
+     "member_columns": 295,
+     "with_close": 295,
+     "eligible": 282,
+     "eligible_from_delisted_set": 0
+    },
+    "2007": {
+     "member_columns": 312,
+     "with_close": 312,
+     "eligible": 306,
+     "eligible_from_delisted_set": 0
+    },
+    "2008": {
+     "member_columns": 322,
+     "with_close": 322,
+     "eligible": 306,
+     "eligible_from_delisted_set": 0
+    },
+    "2009": {
+     "member_columns": 336,
+     "with_close": 336,
+     "eligible": 326,
+     "eligible_from_delisted_set": 0
+    },
+    "2010": {
+     "member_columns": 346,
+     "with_close": 346,
+     "eligible": 342,
+     "eligible_from_delisted_set": 0
+    },
+    "2011": {
+     "member_columns": 388,
+     "with_close": 388,
+     "eligible": 352,
+     "eligible_from_delisted_set": 0
+    },
+    "2012": {
+     "member_columns": 400,
+     "with_close": 400,
+     "eligible": 387,
+     "eligible_from_delisted_set": 26
+    },
+    "2013": {
+     "member_columns": 410,
+     "with_close": 410,
+     "eligible": 371,
+     "eligible_from_delisted_set": 0
+    },
+    "2014": {
+     "member_columns": 417,
+     "with_close": 417,
+     "eligible": 383,
+     "eligible_from_delisted_set": 0
+    },
+    "2015": {
+     "member_columns": 436,
+     "with_close": 436,
+     "eligible": 395,
+     "eligible_from_delisted_set": 0
+    },
+    "2016": {
+     "member_columns": 458,
+     "with_close": 458,
+     "eligible": 450,
+     "eligible_from_delisted_set": 38
+    },
+    "2017": {
+     "member_columns": 473,
+     "with_close": 473,
+     "eligible": 468,
+     "eligible_from_delisted_set": 38
+    },
+    "2018": {
+     "member_columns": 500,
+     "with_close": 500,
+     "eligible": 443,
+     "eligible_from_delisted_set": 0
+    }
+   },
+   "member_days_with_close": 1650634,
+   "member_days_without_close": 362,
+   "day_moves_above_40_percent": 72,
+   "non_positive_prices": 0,
+   "bench_missing_days": 0,
+   "columns": {
+    "store": 599,
+    "delisted_set": 80
+   }
+  },
+  "listed_jumps_delisted_set": 8,
+  "listed_jumps_set_to_zero": 2,
+  "member_labels_without_series": 351,
+  "problems": []
+ },
+ "probe": {
+  "ok": true,
+  "message": "no look-ahead found at 10 dates",
+  "cuts": [
+   "2007-05-31",
+   "2008-08-29",
+   "2010-02-26",
+   "2011-05-31",
+   "2012-12-31",
+   "2013-11-29",
+   "2014-02-28",
+   "2015-06-30",
+   "2015-10-30",
+   "2017-04-28"
+  ],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume": true,
+   "factors": false,
+   "tbill": false
+  },
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ]
+ },
+ "stop_reading": {
+  "months": 155,
+  "first_month_end": "2005-12-30",
+  "last_month_end": "2018-10-31",
+  "mean_rank_correlation_with_composite": {
+   "prior_60": 0.984766,
+   "prior_240": 0.993531,
+   "prior_960": 0.999135
+  },
+  "lowest_month": {
+   "prior_60": 0.65445,
+   "prior_240": 0.837226,
+   "prior_960": 0.976636
+  },
+  "by_year": {
+   "2005": {
+    "prior_60": 0.999995,
+    "prior_240": 0.999995,
+    "prior_960": 0.999995
+   },
+   "2006": {
+    "prior_60": 0.999997,
+    "prior_240": 0.999997,
+    "prior_960": 0.999997
+   },
+   "2007": {
+    "prior_60": 0.999998,
+    "prior_240": 0.999998,
+    "prior_960": 0.999998
+   },
+   "2008": {
+    "prior_60": 0.99399,
+    "prior_240": 0.997949,
+    "prior_960": 0.999749
+   },
+   "2009": {
+    "prior_60": 0.80925,
+    "prior_240": 0.918511,
+    "prior_960": 0.989097
+   },
+   "2010": {
+    "prior_60": 0.999998,
+    "prior_240": 0.999998,
+    "prior_960": 0.999998
+   },
+   "2011": {
+    "prior_60": 0.999999,
+    "prior_240": 0.999999,
+    "prior_960": 0.999999
+   },
+   "2012": {
+    "prior_60": 0.999999,
+    "prior_240": 0.999999,
+    "prior_960": 0.999999
+   },
+   "2013": {
+    "prior_60": 0.999999,
+    "prior_240": 0.999999,
+    "prior_960": 0.999999
+   },
+   "2014": {
+    "prior_60": 0.999998,
+    "prior_240": 0.999998,
+    "prior_960": 0.999998
+   },
+   "2015": {
+    "prior_60": 0.999999,
+    "prior_240": 0.999999,
+    "prior_960": 0.999999
+   },
+   "2016": {
+    "prior_60": 0.999999,
+    "prior_240": 0.999999,
+    "prior_960": 0.999999
+   },
+   "2017": {
+    "prior_60": 0.999999,
+    "prior_240": 0.999999,
+    "prior_960": 0.999999
+   },
+   "2018": {
+    "prior_60": 0.999999,
+    "prior_240": 0.999999,
+    "prior_960": 0.999999
+   }
+  },
+  "deciding_cell": "prior_60",
+  "limit": 0.9,
+  "stop": true
+ },
+ "weights": {
+  "features": [
+   "MOM",
+   "HIGH",
+   "MA200",
+   "RES",
+   "VOL"
+  ],
+  "fits": [
+   {
+    "date": "2005-12-30",
+    "training_months": 50,
+    "b0": -0.003487,
+    "fallback_equal_weights": true,
+    "mean_rank_correlation_of_feature_with_target": {
+     "MOM": 0.024943,
+     "HIGH": -0.028284,
+     "MA200": -0.019808,
+     "RES": 0.002763,
+     "VOL": -0.030323
+    }
+   },
+   {
+    "date": "2006-12-29",
+    "training_months": 62,
+    "b0": -0.006413,
+    "fallback_equal_weights": true,
+    "mean_rank_correlation_of_feature_with_target": {
+     "MOM": -0.000327,
+     "HIGH": -0.030384,
+     "MA200": -0.03405,
+     "RES": -0.01115,
+     "VOL": -0.015345
+    }
+   },
+   {
+    "date": "2007-12-31",
+    "training_months": 75,
+    "b0": -0.001028,
+    "fallback_equal_weights": true,
+    "mean_rank_correlation_of_feature_with_target": {
+     "MOM": 0.012993,
+     "HIGH": -0.007676,
+     "MA200": -0.007101,
+     "RES": 0.003844,
+     "VOL": -0.016742
+    }
+   },
+   {
+    "date": "2008-12-31",
+    "training_months": 87,
+    "b0": 0.003776,
+    "fallback_equal_weights": false,
+    "mean_rank_correlation_of_feature_with_target": {
+     "MOM": 0.024548,
+     "HIGH": 0.009144,
+     "MA200": -0.001179,
+     "RES": 0.007926,
+     "VOL": 0.014809
+    }
+   },
+   {
+    "date": "2009-12-31",
+    "training_months": 99,
+    "b0": -0.005804,
+    "fallback_equal_weights": true,
+    "mean_rank_correlation_of_feature_with_target": {
+     "MOM": -0.009862,
+     "HIGH": -0.028589,
+     "MA200": -0.0277,
+     "RES": -0.010359,
+     "VOL": -0.00852
+    }
+   },
+   {
+    "date": "2010-12-31",
+    "training_months": 111,
+    "b0": -0.006936,
+    "fallback_equal_weights": true,
+    "mean_rank_correlation_of_feature_with_target": {
+     "MOM": -0.007907,
+     "HIGH": -0.033741,
+     "MA200": -0.027963,
+     "RES": -0.012205,
+     "VOL": -0.01756
+    }
+   },
+   {
+    "date": "2011-12-30",
+    "training_months": 122,
+    "b0": -0.004648,
+    "fallback_equal_weights": true,
+    "mean_rank_correlation_of_feature_with_target": {
+     "MOM": -0.005875,
+     "HIGH": -0.022409,
+     "MA200": -0.026095,
+     "RES": -0.00912,
+     "VOL": -0.002574
+    }
+   },
+   {
+    "date": "2012-12-31",
+    "training_months": 134,
+    "b0": -0.005886,
+    "fallback_equal_weights": true,
+    "mean_rank_correlation_of_feature_with_target": {
+     "MOM": -0.00408,
+     "HIGH": -0.02473,
+     "MA200": -0.033743,
+     "RES": -0.015483,
+     "VOL": -0.007417
+    }
+   },
+   {
+    "date": "2013-12-31",
+    "training_months": 147,
+    "b0": -0.007298,
+    "fallback_equal_weights": true,
+    "mean_rank_correlation_of_feature_with_target": {
+     "MOM": -0.002108,
+     "HIGH": -0.029821,
+     "MA200": -0.031126,
+     "RES": -0.020732,
+     "VOL": -0.021334
+    }
+   },
+   {
+    "date": "2014-12-31",
+    "training_months": 159,
+    "b0": -0.007798,
+    "fallback_equal_weights": true,
+    "mean_rank_correlation_of_feature_with_target": {
+     "MOM": -0.005118,
+     "HIGH": -0.031038,
+     "MA200": -0.032701,
+     "RES": -0.022335,
+     "VOL": -0.019778
+    }
+   },
+   {
+    "date": "2015-12-31",
+    "training_months": 171,
+    "b0": -0.004918,
+    "fallback_equal_weights": true,
+    "mean_rank_correlation_of_feature_with_target": {
+     "MOM": 0.002164,
+     "HIGH": -0.019174,
+     "MA200": -0.02388,
+     "RES": -0.016845,
+     "VOL": -0.012725
+    }
+   },
+   {
+    "date": "2016-12-30",
+    "training_months": 182,
+    "b0": -0.006047,
+    "fallback_equal_weights": true,
+    "mean_rank_correlation_of_feature_with_target": {
+     "MOM": -0.004838,
+     "HIGH": -0.023312,
+     "MA200": -0.02799,
+     "RES": -0.019511,
+     "VOL": -0.012211
+    }
+   },
+   {
+    "date": "2017-12-29",
+    "training_months": 194,
+    "b0": -0.00473,
+    "fallback_equal_weights": true,
+    "mean_rank_correlation_of_feature_with_target": {
+     "MOM": -0.002138,
+     "HIGH": -0.017972,
+     "MA200": -0.022897,
+     "RES": -0.017895,
+     "VOL": -0.007657
+    }
+   },
+   {
+    "date": "2018-12-31",
+    "training_months": 206,
+    "b0": -0.004175,
+    "fallback_equal_weights": true,
+    "mean_rank_correlation_of_feature_with_target": {
+     "MOM": -0.002275,
+     "HIGH": -0.016517,
+     "MA200": -0.019325,
+     "RES": -0.014269,
+     "VOL": -0.008147
+    }
+   }
+  ],
+  "by_prior": {
+   "60": {
+    "share_by_fit": {
+     "2005-12-30": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2006-12-29": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2007-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2008-12-31": {
+      "MOM": 0.606403,
+      "HIGH": 0.0,
+      "MA200": 0.0,
+      "RES": 0.024493,
+      "VOL": 0.369104
+     },
+     "2009-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2010-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2011-12-30": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2012-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2013-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2014-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2015-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2016-12-30": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2017-12-29": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2018-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     }
+    },
+    "raw_by_fit": {
+     "2005-12-30": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2006-12-29": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2007-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2008-12-31": {
+      "MOM": 0.015285,
+      "HIGH": 0.0,
+      "MA200": 0.0,
+      "RES": 0.000617,
+      "VOL": 0.009303
+     },
+     "2009-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2010-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2011-12-30": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2012-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2013-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2014-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2015-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2016-12-30": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2017-12-29": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2018-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     }
+    },
+    "share_mean": {
+     "MOM": 0.229029,
+     "HIGH": 0.185714,
+     "MA200": 0.185714,
+     "RES": 0.187464,
+     "VOL": 0.212079
+    },
+    "share_min": {
+     "MOM": 0.2,
+     "HIGH": 0.0,
+     "MA200": 0.0,
+     "RES": 0.024493,
+     "VOL": 0.2
+    },
+    "share_max": {
+     "MOM": 0.606403,
+     "HIGH": 0.2,
+     "MA200": 0.2,
+     "RES": 0.2,
+     "VOL": 0.369104
+    },
+    "mean_absolute_yearly_change": {
+     "MOM": 0.062524,
+     "HIGH": 0.030769,
+     "MA200": 0.030769,
+     "RES": 0.027001,
+     "VOL": 0.026016
+    },
+    "largest_yearly_change": 0.406403,
+    "fits_with_a_zero_weight": {
+     "MOM": 0,
+     "HIGH": 1,
+     "MA200": 1,
+     "RES": 0,
+     "VOL": 0
+    }
+   },
+   "240": {
+    "share_by_fit": {
+     "2005-12-30": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2006-12-29": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2007-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2008-12-31": {
+      "MOM": 0.413816,
+      "HIGH": 0.135389,
+      "MA200": 0.0,
+      "RES": 0.148471,
+      "VOL": 0.302324
+     },
+     "2009-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2010-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2011-12-30": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2012-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2013-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2014-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2015-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2016-12-30": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2017-12-29": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2018-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     }
+    },
+    "raw_by_fit": {
+     "2005-12-30": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2006-12-29": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2007-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2008-12-31": {
+      "MOM": 0.008298,
+      "HIGH": 0.002715,
+      "MA200": 0.0,
+      "RES": 0.002977,
+      "VOL": 0.006062
+     },
+     "2009-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2010-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2011-12-30": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2012-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2013-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2014-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2015-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2016-12-30": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2017-12-29": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2018-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     }
+    },
+    "share_mean": {
+     "MOM": 0.215273,
+     "HIGH": 0.195385,
+     "MA200": 0.185714,
+     "RES": 0.196319,
+     "VOL": 0.207309
+    },
+    "share_min": {
+     "MOM": 0.2,
+     "HIGH": 0.135389,
+     "MA200": 0.0,
+     "RES": 0.148471,
+     "VOL": 0.2
+    },
+    "share_max": {
+     "MOM": 0.413816,
+     "HIGH": 0.2,
+     "MA200": 0.2,
+     "RES": 0.2,
+     "VOL": 0.302324
+    },
+    "mean_absolute_yearly_change": {
+     "MOM": 0.032895,
+     "HIGH": 0.00994,
+     "MA200": 0.030769,
+     "RES": 0.007928,
+     "VOL": 0.015742
+    },
+    "largest_yearly_change": 0.213816,
+    "fits_with_a_zero_weight": {
+     "MOM": 0,
+     "HIGH": 0,
+     "MA200": 1,
+     "RES": 0,
+     "VOL": 0
+    }
+   },
+   "960": {
+    "share_by_fit": {
+     "2005-12-30": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2006-12-29": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2007-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2008-12-31": {
+      "MOM": 0.263736,
+      "HIGH": 0.18193,
+      "MA200": 0.13698,
+      "RES": 0.182095,
+      "VOL": 0.235258
+     },
+     "2009-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2010-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2011-12-30": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2012-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2013-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2014-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2015-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2016-12-30": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2017-12-29": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     },
+     "2018-12-31": {
+      "MOM": 0.2,
+      "HIGH": 0.2,
+      "MA200": 0.2,
+      "RES": 0.2,
+      "VOL": 0.2
+     }
+    },
+    "raw_by_fit": {
+     "2005-12-30": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2006-12-29": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2007-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2008-12-31": {
+      "MOM": 0.005012,
+      "HIGH": 0.003457,
+      "MA200": 0.002603,
+      "RES": 0.003461,
+      "VOL": 0.004471
+     },
+     "2009-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2010-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2011-12-30": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2012-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2013-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2014-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2015-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2016-12-30": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2017-12-29": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     },
+     "2018-12-31": {
+      "MOM": 1.0,
+      "HIGH": 1.0,
+      "MA200": 1.0,
+      "RES": 1.0,
+      "VOL": 1.0
+     }
+    },
+    "share_mean": {
+     "MOM": 0.204553,
+     "HIGH": 0.198709,
+     "MA200": 0.195499,
+     "RES": 0.198721,
+     "VOL": 0.202518
+    },
+    "share_min": {
+     "MOM": 0.2,
+     "HIGH": 0.18193,
+     "MA200": 0.13698,
+     "RES": 0.182095,
+     "VOL": 0.2
+    },
+    "share_max": {
+     "MOM": 0.263736,
+     "HIGH": 0.2,
+     "MA200": 0.2,
+     "RES": 0.2,
+     "VOL": 0.235258
+    },
+    "mean_absolute_yearly_change": {
+     "MOM": 0.009806,
+     "HIGH": 0.00278,
+     "MA200": 0.009695,
+     "RES": 0.002755,
+     "VOL": 0.005424
+    },
+    "largest_yearly_change": 0.063736,
+    "fits_with_a_zero_weight": {
+     "MOM": 0,
+     "HIGH": 0,
+     "MA200": 0,
+     "RES": 0,
+     "VOL": 0
+    }
+   }
+  },
+  "note": "b0 and mean_rank_correlation_of_feature_with_target are the inputs of each fit (training months only, overlapping 63-session targets, survivor-biased panel): more than the fitted weights the pre-registration names for a stop; shown because they explain the fallback"
+ },
+ "outcome": "learning changes nothing",
+ "registry_rows": 3,
+ "note": "stopped by the first falsifier before any return of a forecast or book was computed; the locked, foreign and OSAP data stay unread",
+ "how_the_stop_came_about": {
+  "fits": 14,
+  "fits_on_the_fallback": 13,
+  "fits_with_learned_weights": [
+   "2008-12-31"
+  ],
+  "text": "In 13 of the 14 fits b0 was not positive: over the training months the equal-weight sum of the five signed ranks was negatively related to the rank of the 63-session forward return. The registered clause 'if b0 <= 0, w = 1' then makes the learned forecast the composite itself (rank correlation 1). Weights were learned only in the fit of 31 Dec 2008 (decisions December 2008 to November 2009); in those months the 60-month cell correlates 0.81 with the composite. The stop is the registered outcome; it says that the learner was hardly ever allowed to choose, not that its choices equal equal weights.",
+  "added": "after the run, from numbers already in this file; nothing new was computed"
+ }
+}

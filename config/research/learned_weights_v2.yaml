@@ -1,0 +1,25 @@
+# learned_weights_v2: the constants that differ from the parent
+# (docs/research/next-level/prereg/learned_weights_v2.md). Everything unchanged (features, signs,
+# eligibility, target, fit dates, book, stop, foreign and OSAP sets) is read from
+# config/research/learned_weights.yaml. Not tunable: a changed value here is a different rule.
+
+parent: learned_weights
+
+r1:                               # short holes in delisted-set series, features and eligibility
+  max_sessions_back: 2            # a session without a close takes the last close's values if it
+                                  # lies at most so many sessions back
+
+r2:                               # unrecorded splits among the listed day moves (beyond 40%)
+  ratios: [2, 50]                 # whole n of a split n:1 or 1:n
+  tolerance: 0.10                 # ratio times or over n within this of 1
+  volume_multiple: 3.0            # the day's traded dollar volume below this multiple ...
+  volume_sessions: 60             # ... of the median of the sessions before
+  min_sessions: 20                # at least so many of them with a value
+
+delisting_beside: [0.0, -1.0]     # a held series that ends: -30% is the headline (parent's yaml)
+
+index_bps: 2                      # SPY row
+
+development_split: "2011-01-01"   # development readings also before and from this day
+foreign_from: "2019-01-02"        # the foreign readings also for returns ending from this day
+osap_windows: [[2006, 2018], [2019, 2025]]

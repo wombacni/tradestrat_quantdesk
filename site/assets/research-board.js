@@ -4,7 +4,7 @@ import { registerBoard } from "./router.js";
 import { tile, rowLink } from "./tiles.js";
 import { viz } from "./viz.js";
 import {
-  esc, tip, isNum, VLABEL, VORDER, VCOLOR, STAGES, STAGE_LABEL, PIPELINE_EXPLAIN, AUDIT, shortName, infoBtn, dotRange, dShort, checksOf,
+  esc, tip, isNum, VLABEL, VORDER, VCOLOR, STAGES, STAGE_LABEL, PIPELINE_EXPLAIN, AUDIT, adviceBy, shortName, infoBtn, dotRange, dShort, checksOf,
 } from "./lab-kit.js";
 import { loadLab, rowsOf, headlineOf, closestOf, factsOf, mapPoints, corrModel, logRows, axisOf, tradable, figText } from "./lab-data.js";
 import { mapTile, corTile, ideasTile, logDays, logTile } from "./charts-research.js";
@@ -145,10 +145,11 @@ function ideasBox() {
 function auditTile(strats) {
   const keys = Object.keys(AUDIT);
   const count = Object.fromEntries(keys.map((a) => [a, strats.filter((s) => s.audit?.verdict === a).length]));
+  const byLead = strats.filter((s) => s.audit && adviceBy(s.audit) === "Lead").length;
   const color = { improve: "var(--text)", hold: "var(--sec)", retire: "var(--faint)" };
   return tile({
-    key: "audit", title: "Audit", size: "wide", phone: [2, 2], at: [7, 7], href: `${LIST}/audit`,
-    label: `Audit verdicts: ${keys.map((a) => `${a} ${count[a]}`).join(", ")}`,
+    key: "audit", title: "Advice", right: byLead ? `${byLead} by the lead` : "", size: "wide", phone: [2, 2], at: [7, 7], href: `${LIST}/audit`,
+    label: `Advice of the audit and the lead: ${keys.map((a) => `${a} ${count[a]}`).join(", ")}${byLead ? `, of these ${byLead} by the lead` : ""}`,
     body: `<div class="rb-bar" aria-hidden="true">${keys.filter((a) => count[a]).map((a) => `<i style="flex:${count[a]};background:${color[a]}"></i>`).join("")}</div>
       <div class="rb-cells" style="--n:${keys.length}">${keys.map((a) => `<a href="${LIST}/audit/${a}" aria-label="${cap(a)}: ${count[a]}"><b class="mono">${count[a]}</b><span><i class="dot" style="background:${color[a]}"></i>${cap(a)}</span></a>`).join("")}</div>`,
   });

@@ -1,0 +1,448 @@
+{
+ "id": "tech_energy_barbell",
+ "reader": "reader-tech-energy",
+ "prereg_sha256": "baa1015f0e5ca6c398f8f4eff8a669ecb5aad8913f4e5890ee728bcce959df28",
+ "frozen_commit": "2dc914f6c54ade4baf563d81a1db3677087afc7d",
+ "code_commit_of_the_reads": "65d5cc7e6f273e95fb7d65bae4fd63a0ef894a27",
+ "built_from": "saved paths in data/store/nl_results/tech_energy_barbell (not in git)",
+ "stage": "locked, with the side read and the reader's verdict",
+ "full_numbers": "locked.json, side_after_the_claim.json",
+ "window": [
+  "2019-01-02",
+  "2026-12-18"
+ ],
+ "n": 2003,
+ "headline_grid_average": {
+  "sharpe": 0.81803,
+  "lo": 0.277479,
+  "hi": 1.472588,
+  "block": 52.777281,
+  "sharpe_double_cost": 0.817726,
+  "cagr": 0.217875,
+  "cagr_double_cost": 0.217785,
+  "mean_excess_a_year": 0.198456,
+  "volatility": 0.242602,
+  "largest_loss": -0.420011,
+  "peak": "2020-01-17",
+  "trough": "2020-03-23",
+  "recovery": "2020-11-24",
+  "longest_under_water_periods": 215,
+  "share_under_water": 0.852721,
+  "first": "2019-01-02",
+  "last": "2026-12-18",
+  "n": 2003
+ },
+ "january_cell": {
+  "sharpe": 0.834829,
+  "lo": 0.288896,
+  "hi": 1.497972,
+  "block": 52.701344,
+  "sharpe_double_cost": 0.834465,
+  "cagr": 0.222597,
+  "cagr_double_cost": 0.222491,
+  "mean_excess_a_year": 0.202268,
+  "volatility": 0.242287,
+  "largest_loss": -0.426769,
+  "peak": "2020-01-17",
+  "trough": "2020-03-23",
+  "recovery": "2020-11-24",
+  "longest_under_water_periods": 215,
+  "share_under_water": 0.851223,
+  "first": "2019-01-02",
+  "last": "2026-12-18",
+  "n": 2003
+ },
+ "benchmark": {
+  "name": "SPY",
+  "sharpe": 0.721287,
+  "lo": 0.183916,
+  "hi": 1.408629,
+  "block": 50.983607,
+  "sharpe_double_cost": 0.721287,
+  "cagr": 0.16084,
+  "cagr_double_cost": 0.16084,
+  "mean_excess_a_year": 0.139624,
+  "volatility": 0.193576,
+  "largest_loss": -0.337173,
+  "peak": "2020-02-19",
+  "trough": "2020-03-23",
+  "recovery": "2020-08-10",
+  "longest_under_water_periods": 488,
+  "share_under_water": 0.834748,
+  "first": "2019-01-02",
+  "last": "2026-12-18",
+  "n": 2003
+ },
+ "average_against_benchmark": {
+  "against": "SPY",
+  "sharpe_difference": 0.096743,
+  "lo": -0.269298,
+  "hi": 0.517327,
+  "share_of_draws_not_above": 0.331,
+  "block": 52.777281,
+  "cagr_difference": 0.057035,
+  "mean_return_difference_a_year": 0.058832,
+  "t_mean_difference": 1.330465,
+  "tracking_error": 0.122124,
+  "correlation": 0.866768,
+  "alpha_a_year": 0.046778,
+  "t_alpha": 1.045488,
+  "p_alpha": 0.295924,
+  "beta": 1.086332,
+  "r2": 0.751343,
+  "lags": 7
+ },
+ "january_against_benchmark": {
+  "against": "SPY",
+  "sharpe_difference": 0.113542,
+  "lo": -0.261605,
+  "hi": 0.537904,
+  "share_of_draws_not_above": 0.3056,
+  "block": 52.701344,
+  "cagr_difference": 0.061756,
+  "mean_return_difference_a_year": 0.062645,
+  "t_mean_difference": 1.374858,
+  "tracking_error": 0.1245,
+  "correlation": 0.860018,
+  "alpha_a_year": 0.051967,
+  "t_alpha": 1.122826,
+  "p_alpha": 0.261646,
+  "beta": 1.076478,
+  "r2": 0.739691,
+  "lags": 7
+ },
+ "alpha_factors": {
+  "alpha_a_year": 0.047613,
+  "t_alpha": 1.260632,
+  "p_alpha": 0.207591,
+  "betas": {
+   "mkt_rf": 1.105782,
+   "smb": -0.175832,
+   "hml": 0.352579,
+   "rmw": -0.18736,
+   "cma": 0.21141,
+   "mom": 0.017923
+  },
+  "r2": 0.807938,
+  "n": 1969,
+  "days_without_factors": 34,
+  "last_factor_day": "2026-10-30"
+ },
+ "cell_spread": {
+  "sharpe": [
+   0.786988,
+   0.852718
+  ],
+  "cagr": [
+   0.208687,
+   0.229491
+  ],
+  "share_positive": 1.0
+ },
+ "rebalancing_never_reset": {
+  "first": "2019-01-02",
+  "last": "2026-12-18",
+  "cagr_reset_each_january": 0.222597,
+  "cagr_never_reset": 0.19399,
+  "gain_against_never_reset": 0.028607,
+  "gain_against_never_reset_before_costs": 0.028712,
+  "sharpe_reset_each_january": 0.834829,
+  "sharpe_never_reset": 0.736609,
+  "largest_loss_never_reset": -0.434362,
+  "never_reset_last_weights": {
+   "XLE": 0.42771,
+   "XLK": 0.57229
+  },
+  "cagr_parts_before_costs": [
+   0.247884,
+   0.145166
+  ],
+  "diversification_return": 0.026177,
+  "booth_fama_approximation": 0.015148,
+  "volatility_parts": [
+   0.274987,
+   0.319934
+  ],
+  "volatility_mix": 0.242264,
+  "correlation_parts": 0.373864
+ },
+ "rebalancing_never_reset_period": {
+  "first": "2019-01-03",
+  "last": "2026-12-18",
+  "cagr_reset_each_january": 0.221305,
+  "cagr_never_reset": 0.203112,
+  "gain_against_never_reset": 0.018193,
+  "gain_against_never_reset_before_costs": 0.018292,
+  "sharpe_reset_each_january": 0.83037,
+  "sharpe_never_reset": 0.768005,
+  "largest_loss_never_reset": -0.404583,
+  "never_reset_last_weights": {
+   "XLE": 0.330081,
+   "XLK": 0.669919
+  },
+  "cagr_parts_before_costs": [
+   0.24792,
+   0.142434
+  ],
+  "diversification_return": 0.026227,
+  "booth_fama_approximation": 0.015149,
+  "volatility_parts": [
+   0.275055,
+   0.319944
+  ],
+  "volatility_mix": 0.242306,
+  "correlation_parts": 0.373957
+ },
+ "equal_weight": {
+  "sharpe": 0.685835,
+  "lo": 0.192452,
+  "hi": 1.380145,
+  "block": 52.083589,
+  "sharpe_double_cost": 0.685564,
+  "cagr": 0.144716,
+  "cagr_double_cost": 0.144661,
+  "mean_excess_a_year": 0.122992,
+  "volatility": 0.179332,
+  "largest_loss": -0.361907,
+  "peak": "2020-02-19",
+  "trough": "2020-03-23",
+  "recovery": "2020-09-02",
+  "longest_under_water_periods": 289,
+  "share_under_water": 0.84673,
+  "first": "2019-01-02",
+  "last": "2026-12-18",
+  "n": 2003,
+  "same_days": {
+   "pair_average": {
+    "sharpe": 0.81803,
+    "cagr": 0.217875
+   },
+   "benchmark": {
+    "sharpe": 0.721287,
+    "cagr": 0.16084
+   }
+  }
+ },
+ "past_pair": {
+  "sharpe": 0.731646,
+  "lo": 0.183726,
+  "hi": 1.42794,
+  "block": 54.617384,
+  "sharpe_double_cost": 0.730861,
+  "cagr": 0.173283,
+  "cagr_double_cost": 0.173091,
+  "mean_excess_a_year": 0.153602,
+  "volatility": 0.20994,
+  "largest_loss": -0.390384,
+  "peak": "2020-02-18",
+  "trough": "2020-03-23",
+  "recovery": "2021-01-13",
+  "longest_under_water_periods": 452,
+  "share_under_water": 0.87968,
+  "first": "2019-01-02",
+  "last": "2026-12-18",
+  "n": 2003,
+  "same_days": {
+   "pair_average": {
+    "sharpe": 0.81803,
+    "cagr": 0.217875
+   },
+   "benchmark": {
+    "sharpe": 0.721287,
+    "cagr": 0.16084
+   }
+  }
+ },
+ "shown": {
+  "sharpe": 0.796868,
+  "lo": 0.219704,
+  "hi": 1.414476,
+  "block": 47.88291,
+  "sharpe_double_cost": 0.796868,
+  "cagr": 0.211909,
+  "cagr_double_cost": 0.211909,
+  "mean_excess_a_year": 0.193434,
+  "volatility": 0.242743,
+  "largest_loss": -0.351187,
+  "peak": "2021-12-27",
+  "trough": "2022-11-03",
+  "recovery": "2023-12-13",
+  "longest_under_water_periods": 493,
+  "share_under_water": 0.851223,
+  "first": "2019-01-02",
+  "last": "2026-12-18",
+  "n": 2003,
+  "same_days": {
+   "pair_average": {
+    "sharpe": 0.81803,
+    "cagr": 0.217875
+   },
+   "benchmark": {
+    "sharpe": 0.721287,
+    "cagr": 0.16084
+   }
+  }
+ },
+ "diagnostics": {
+  "cells": {
+   "n_missing_prices": 0,
+   "n_skipped_orders": 0,
+   "n_unfilled": 0,
+   "n_delistings": 0
+  },
+  "other_books": {}
+ },
+ "data_check": {
+  "window": [
+   "1998-12-22",
+   "2026-12-18"
+  ],
+  "sessions": 7041,
+  "problems": []
+ },
+ "pairs": {
+  "pairs": 36,
+  "pair": "XLE+XLK",
+  "rank_by_sharpe": 2,
+  "rank_by_cagr": 1,
+  "sharpe": 0.834829,
+  "cagr": 0.222597,
+  "median_sharpe": 0.576784,
+  "median_cagr": 0.129283,
+  "best_by_sharpe": "XLK+XLP",
+  "best_by_cagr": "XLE+XLK"
+ },
+ "past_pair_chosen_for_the_locked_years": {
+  "2018-12-31": "XLF+XLU",
+  "2019-12-31": "XLF+XLU",
+  "2020-12-31": "XLE+XLU",
+  "2021-12-31": "XLE+XLU",
+  "2022-12-30": "XLE+XLU",
+  "2023-12-29": "XLE+XLU",
+  "2024-12-31": "XLE+XLU",
+  "2025-12-31": "XLE+XLP"
+ },
+ "rank_carry": {
+  "pairs": 36,
+  "sharpe": {
+   "spearman": -0.226512,
+   "above_zero": false,
+   "p_fund_labels": 0.7488
+  },
+  "cagr": {
+   "spearman": -0.198456,
+   "above_zero": false,
+   "p_fund_labels": 0.717
+  }
+ },
+ "after_the_claim": {
+  "window": [
+   "2026-03-30",
+   "2026-12-18"
+  ],
+  "n": 184,
+  "judged": false,
+  "return_in_the_window": {
+   "pair_average": 0.110271,
+   "january_cell": 0.101272,
+   "SPY": 0.15671
+  },
+  "sharpe": {
+   "pair_average": 0.611899,
+   "january_cell": 0.562113,
+   "SPY": 1.039833
+  },
+  "largest_loss": {
+   "pair_average": -0.188183,
+   "SPY": -0.116187
+  },
+  "sharpe_difference": {
+   "sharpe_difference": -0.427934,
+   "lo": -2.266474,
+   "hi": 1.385656
+  }
+ },
+ "whole_fund_sample": {
+  "note": "development and locked period joined (1998-12-22 to 2026-12-18); not a third sample, shown because the claim is about the whole history",
+  "n": 7041,
+  "pair_average": {
+   "sharpe": 0.46017,
+   "cagr": 0.10504,
+   "largest_loss": -0.604974
+  },
+  "january_cell": {
+   "sharpe": 0.470058,
+   "cagr": 0.107728,
+   "largest_loss": -0.588856
+  },
+  "SPY": {
+   "sharpe": 0.412774,
+   "cagr": 0.0852,
+   "largest_loss": -0.551894
+  },
+  "average_minus_SPY": {
+   "sharpe_difference": 0.047395,
+   "lo": -0.125133,
+   "hi": 0.220893,
+   "cagr_difference": 0.01984,
+   "mean_return_difference_a_year": 0.025824,
+   "t_mean_difference": 1.352425
+  }
+ },
+ "falsifiers": {
+  "1_sharpe_not_above_SPY_in_both_periods": {
+   "met": false,
+   "development": {
+    "sharpe_difference": 0.016793,
+    "lo": -0.158508,
+    "hi": 0.186943
+   },
+   "locked": {
+    "sharpe_difference": 0.096743,
+    "lo": -0.269298,
+    "hi": 0.517327
+   },
+   "reading": "the sign of the point estimate (developer's listed reading 10); both intervals include zero"
+  },
+  "2_french_return_minus_market_not_positive": {
+   "met": false,
+   "mean_return_difference_a_year": 0.014258,
+   "t": 1.649868,
+   "cagr_difference": 0.010598,
+   "falsified_by_mean": false,
+   "falsified_by_compound_return": false
+  },
+  "3_pair_ranks_do_not_carry": {
+   "met": true,
+   "pairs": 36,
+   "sharpe": {
+    "spearman": -0.226512,
+    "above_zero": false,
+    "p_fund_labels": 0.7488
+   },
+   "cagr": {
+    "spearman": -0.198456,
+    "above_zero": false,
+    "p_fund_labels": 0.717
+   },
+   "rank_of_the_pair": {
+    "development": [
+     26,
+     22
+    ],
+    "locked": [
+     2,
+     1
+    ],
+    "french_66_pairs": [
+     31,
+     17
+    ],
+    "order": "[by Sharpe, by compound return], 1 = best"
+   }
+  }
+ },
+ "falsifiers_met": [
+  "3_pair_ranks_do_not_carry"
+ ]
+}

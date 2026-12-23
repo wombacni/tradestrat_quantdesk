@@ -1,0 +1,381 @@
+{
+ "reading": "criteria 2, 5 and 7 on the daily difference to constant leverage at the frozen exposure (pre-registered); criterion 6 on that difference in the index set alone",
+ "inputs": {
+  "candidate": "dip_overlay",
+  "role": "alpha",
+  "has_published_evidence": true,
+  "needs_factors": false,
+  "n_cells": 2,
+  "prior_confirmed": true,
+  "lag": 0,
+  "execution": "intraday_1540",
+  "intraday_probe": true,
+  "sharpe": 0.471847,
+  "sharpe_lo": -0.174586,
+  "sharpe_hi": 1.026492,
+  "sharpe_2x": 0.354433,
+  "alpha_t_benchmark": 0.636571,
+  "alpha_t_factors": 0.924979,
+  "mix_gain": null,
+  "mix_gain_lo": null,
+  "mix_gain_hi": null,
+  "mix_base": null,
+  "alpha_t_needed": null,
+  "dsr": 0.988488,
+  "n_trials": 16,
+  "dsr_programme": 0.224474,
+  "n_trials_programme": 3250,
+  "pbo": null,
+  "pbo_gate": false,
+  "locked_sharpe": 0.627748,
+  "locked_reads": 1,
+  "replications": [
+   {
+    "name": "funds_next_day_1999_2015",
+    "sharpe": 0.365758,
+    "t": 1.558929,
+    "counts": false
+   },
+   {
+    "name": "indices_before_the_funds",
+    "sharpe": 0.285976,
+    "t": 1.73621,
+    "counts": true
+   }
+  ],
+  "plateau_share": 1.0,
+  "total_excess": 0.123698,
+  "year_share": 0.768238,
+  "total_without_best": -0.081534,
+  "best_dropped": "10 days",
+  "unit": "year",
+  "tradable_declared": null,
+  "whole_share_sharpe": null,
+  "reimpl_correlation": null,
+  "reimpl_sharpe_gap": null,
+  "max_tier": "B",
+  "conditions": [
+   [
+    "criteria_2_5_7_hold_on_the_difference_to_constant_leverage",
+    false
+   ]
+  ]
+ },
+ "check": {
+  "candidate": "dip_overlay",
+  "tier": "C",
+  "tier_with_pbo_gate": "C",
+  "criteria": {
+   "1": {
+    "name": "economic reason and prior evidence",
+    "passed": true,
+    "numbers": {
+     "prior_confirmed": true,
+     "has_published_evidence": true
+    },
+    "threshold": "economic reason and evidence older than the test, or an equal prior",
+    "sentence": "Passed: published evidence listed, judgement: True."
+   },
+   "2": {
+    "name": "net Sharpe interval above zero",
+    "passed": false,
+    "numbers": {
+     "sharpe": 0.471847,
+     "lo": -0.174586,
+     "hi": 1.026492,
+     "sharpe_double_cost": 0.354433,
+     "lag": 0,
+     "execution": "intraday_1540",
+     "intraday_probe": true
+    },
+    "threshold": "lag 1 (or a probed price from before 15:40), 95% interval above 0 and Sharpe at double cost above 0",
+    "sentence": "Failed: Sharpe 0.47 (95% -0.17 to 1.03), at double cost 0.35, lag 0 (intraday_1540, probe passed: True)."
+   },
+   "3": {
+    "name": "adds something",
+    "passed": false,
+    "numbers": {
+     "alpha_t_benchmark": 0.636571,
+     "alpha_t_factors": 0.924979,
+     "mix_gain": null,
+     "mix_gain_lo": null,
+     "mix_gain_hi": null,
+     "mix_base": null
+    },
+    "threshold": "Newey-West alpha t >= 2.0",
+    "sentence": "Failed: alpha t 0.64 against the benchmark (needed 2.0); reported only: 0.92 against the factors."
+   },
+   "4": {
+    "name": "survives the trial count",
+    "passed": true,
+    "numbers": {
+     "dsr": 0.988488,
+     "n_trials": 16,
+     "dsr_programme": 0.224474,
+     "n_trials_programme": 3250,
+     "n_cells": 2,
+     "pbo": null,
+     "pbo_applies": false,
+     "pbo_gate": false,
+     "passed_with_pbo_gate": true
+    },
+    "threshold": "deflated Sharpe >= 0.95",
+    "sentence": "Passed: deflated Sharpe 0.99 on 16 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3250 trials of the programme the deflated Sharpe is 0.22."
+   },
+   "5": {
+    "name": "locked period",
+    "passed": true,
+    "numbers": {
+     "locked_sharpe": 0.627748,
+     "development_sharpe": 0.471847,
+     "locked_reads": 1
+    },
+    "threshold": "same (positive) sign and at least 0.5 of the development Sharpe",
+    "sentence": "Passed: locked Sharpe 0.63 against 0.47 in development."
+   },
+   "6": {
+    "name": "replication",
+    "passed": true,
+    "numbers": {
+     "sets": [
+      {
+       "name": "funds_next_day_1999_2015",
+       "sharpe": 0.365758,
+       "t": 1.558929,
+       "passed": null
+      },
+      {
+       "name": "indices_before_the_funds",
+       "sharpe": 0.285976,
+       "t": 1.73621,
+       "passed": true
+      }
+     ]
+    },
+    "threshold": "at least one unused dataset with the same sign and t >= 1.5",
+    "sentence": "Passed: 1 of 2 replicate: funds_next_day_1999_2015 (Sharpe 0.37, t 1.56, lag 1, not unused data, not counted), indices_before_the_funds (Sharpe 0.29, t 1.74)."
+   },
+   "7": {
+    "name": "plateau and concentration",
+    "passed": false,
+    "numbers": {
+     "plateau_share": 1.0,
+     "year_share": 0.768238,
+     "total_excess": 0.123698,
+     "total_without_best_days": -0.081534,
+     "unit": "year"
+    },
+    "threshold": "plateau >= 70%, largest year <= 50% of the total, positive without the best 10 days",
+    "sentence": "Failed: 100% of the grid positive, largest year 77% of the total excess growth, without the best 10 days -8.2%."
+   },
+   "8": {
+    "name": "tradable",
+    "passed": null,
+    "numbers": {
+     "declared": null,
+     "whole_share_sharpe": null
+    },
+    "threshold": "declared tradable on Alpaca, and positive with whole shares on 100,000 USD",
+    "sentence": "Not shown (evidence missing): declared: None, whole-share Sharpe missing."
+   },
+   "9": {
+    "name": "independent re-implementation",
+    "passed": null,
+    "numbers": {
+     "correlation": null,
+     "sharpe_gap": null
+    },
+    "threshold": "daily correlation >= 0.99 and Sharpe within 0.05",
+    "sentence": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+   }
+  },
+  "failed": [
+   2,
+   3,
+   7
+  ],
+  "missing": [
+   8,
+   9
+  ],
+  "conditions": {
+   "criteria_2_5_7_hold_on_the_difference_to_constant_leverage": false
+  },
+  "max_tier": "B"
+ },
+ "check_on_the_book_itself": {
+  "candidate": "dip_overlay",
+  "tier": "C",
+  "tier_with_pbo_gate": "C",
+  "criteria": {
+   "1": {
+    "name": "economic reason and prior evidence",
+    "passed": true,
+    "numbers": {
+     "prior_confirmed": true,
+     "has_published_evidence": true
+    },
+    "threshold": "economic reason and evidence older than the test, or an equal prior",
+    "sentence": "Passed: published evidence listed, judgement: True."
+   },
+   "2": {
+    "name": "net Sharpe interval above zero",
+    "passed": true,
+    "numbers": {
+     "sharpe": 1.129025,
+     "lo": 0.584499,
+     "hi": 1.823062,
+     "sharpe_double_cost": 1.107424,
+     "lag": 0,
+     "execution": "intraday_1540",
+     "intraday_probe": true
+    },
+    "threshold": "lag 1 (or a probed price from before 15:40), 95% interval above 0 and Sharpe at double cost above 0",
+    "sentence": "Passed: Sharpe 1.13 (95% 0.58 to 1.82), at double cost 1.11, lag 0 (intraday_1540, probe passed: True)."
+   },
+   "3": {
+    "name": "adds something",
+    "passed": false,
+    "numbers": {
+     "alpha_t_benchmark": 0.636571,
+     "alpha_t_factors": 0.924979,
+     "mix_gain": null,
+     "mix_gain_lo": null,
+     "mix_gain_hi": null,
+     "mix_base": null
+    },
+    "threshold": "Newey-West alpha t >= 2.0",
+    "sentence": "Failed: alpha t 0.64 against the benchmark (needed 2.0); reported only: 0.92 against the factors."
+   },
+   "4": {
+    "name": "survives the trial count",
+    "passed": true,
+    "numbers": {
+     "dsr": 0.988488,
+     "n_trials": 16,
+     "dsr_programme": 0.224474,
+     "n_trials_programme": 3250,
+     "n_cells": 2,
+     "pbo": null,
+     "pbo_applies": false,
+     "pbo_gate": false,
+     "passed_with_pbo_gate": true
+    },
+    "threshold": "deflated Sharpe >= 0.95",
+    "sentence": "Passed: deflated Sharpe 0.99 on 16 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3250 trials of the programme the deflated Sharpe is 0.22."
+   },
+   "5": {
+    "name": "locked period",
+    "passed": false,
+    "numbers": {
+     "locked_sharpe": 0.458993,
+     "development_sharpe": 1.129025,
+     "locked_reads": 1
+    },
+    "threshold": "same (positive) sign and at least 0.5 of the development Sharpe",
+    "sentence": "Failed: locked Sharpe 0.46 against 1.13 in development."
+   },
+   "6": {
+    "name": "replication",
+    "passed": null,
+    "numbers": {
+     "sets": [
+      {
+       "name": "funds_next_day_1999_2015",
+       "sharpe": null,
+       "t": null,
+       "passed": null
+      },
+      {
+       "name": "indices_before_the_funds",
+       "sharpe": null,
+       "t": null,
+       "passed": null
+      }
+     ]
+    },
+    "threshold": "at least one unused dataset with the same sign and t >= 1.5",
+    "sentence": "Not shown (evidence missing): 0 of 2 replicate: funds_next_day_1999_2015 (Sharpe missing, t missing), indices_before_the_funds (Sharpe missing, t missing)."
+   },
+   "7": {
+    "name": "plateau and concentration",
+    "passed": true,
+    "numbers": {
+     "plateau_share": 1.0,
+     "year_share": 0.339482,
+     "total_excess": 3.349264,
+     "total_without_best_days": 0.979861,
+     "unit": "year"
+    },
+    "threshold": "plateau >= 70%, largest year <= 50% of the total, positive without the best 10 days",
+    "sentence": "Passed: 100% of the grid positive, largest year 34% of the total excess growth, without the best 10 days +98.0%."
+   },
+   "8": {
+    "name": "tradable",
+    "passed": null,
+    "numbers": {
+     "declared": null,
+     "whole_share_sharpe": null
+    },
+    "threshold": "declared tradable on Alpaca, and positive with whole shares on 100,000 USD",
+    "sentence": "Not shown (evidence missing): declared: None, whole-share Sharpe missing."
+   },
+   "9": {
+    "name": "independent re-implementation",
+    "passed": null,
+    "numbers": {
+     "correlation": null,
+     "sharpe_gap": null
+    },
+    "threshold": "daily correlation >= 0.99 and Sharpe within 0.05",
+    "sentence": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+   }
+  },
+  "failed": [
+   3,
+   5
+  ],
+  "missing": [
+   6,
+   8,
+   9
+  ],
+  "conditions": {
+   "criteria_2_5_7_hold_on_the_difference_to_constant_leverage": false
+  },
+  "max_tier": "B"
+ },
+ "confirmatory_p": {
+  "id": "dip_overlay",
+  "role": "alpha",
+  "against": "QQQ",
+  "p": 0.26225,
+  "t": 0.636571,
+  "alpha_ann": 0.010047,
+  "n_obs": 1511,
+  "tests": [
+   {
+    "against": "QQQ",
+    "p": 0.26225,
+    "t": 0.636571,
+    "alpha_ann": 0.010047,
+    "n_obs": 1511
+   }
+  ]
+ },
+ "falsifiers_met": [],
+ "own_trials": 16,
+ "deflated_sharpe_on_the_line": {
+  "dsr": 0.981663,
+  "n_trials": 88,
+  "own_rows": 16,
+  "parent_trials": 72,
+  "trial_sharpe_var": 0.012072
+ },
+ "notes": [
+  "Criterion 1 is the reader's judgement (published evidence older than the test).",
+  "Criteria 8 and 9 were not run: no whole-share run, no blind re-implementation.",
+  "Criteria 3 and 4 are read on the book's own return (the pre-registration moves only 2, 5 and 7): the deflated Sharpe passes on QQQ's premium.",
+  "The tier is capped at B by the pre-registration (not blind)."
+ ]
+}

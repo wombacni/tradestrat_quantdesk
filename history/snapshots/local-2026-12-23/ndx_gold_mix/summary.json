@@ -1,0 +1,208 @@
+{
+ "id": "ndx_gold_mix",
+ "name": "Nasdaq-100 and gold, 50/50, reset once a year",
+ "verdict": "inconclusive",
+ "verdict_text": "Half Nasdaq-100 and half gold had a smaller worst fall and a slightly higher return per unit of risk than the Nasdaq-100 in both fund periods, but a lower return, the lead is within chance, and before 2004 it rests on the 1970s.",
+ "metric": "sharpe",
+ "point": 0.6838481115458486,
+ "lo": 0.24060406928318395,
+ "hi": 1.1766571931598164,
+ "double_cost": 0.6835984063055515,
+ "deflated_sharpe": 0.9708578433631412,
+ "n_trials": 35,
+ "period": [
+  "2004-11-18",
+  "2018-12-31"
+ ],
+ "source": "Local research store: Yahoo daily adjusted closes of QQQ and GLD (ext/etf_daily), T-bill rate FRED DTB3",
+ "run_date": "2026-12-23",
+ "universe": "QQQ (Nasdaq-100) and GLD (gold), 50% each",
+ "benchmark": "QQQ",
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier B of the next-level protocol (capped at B: not blind). Criteria failed: 3 (adds something). Criterion 6 rests on the mean excess return of the long sets, which most share portfolios pass.",
+  "US-listed funds cannot be bought by EU retail clients; a UCITS Nasdaq-100 fund and Xetra-Gold are the live route and were not tested.",
+  "Headline: average of twelve books, one per reset month, without leverage. The 1.3 times version is in the result text.",
+  "Replication 1971 to 2004, monthly: excess Sharpe 0.37 with Nasdaq indices and 0.36 with the US market, +0.06 and -0.01 against the index alone, both within chance. From 1975 the mix is behind the Nasdaq series.",
+  "No falsifier registered in advance was met. In money the mix earned less than the Nasdaq-100 in both fund periods."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.6838481115458486,
+ "total_sharpe": 0.7769286699976441,
+ "alpha_ann": 0.03827785832707584,
+ "alpha_t": 1.5157109442517809,
+ "beta": 0.4773220527733767,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "family": "fixed_mix",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-18"
+  ],
+  "point": 0.9264002917149472,
+  "lo": 0.3514855497780763,
+  "hi": 1.5890201088709341,
+  "read_count": 1,
+  "double_cost": 0.9262979544227248,
+  "excess_sharpe": 0.9264002917149472,
+  "total_sharpe": 1.1004706517417675,
+  "alpha_ann": 0.04382025598568558,
+  "alpha_t": 1.4260242912522252,
+  "beta": 0.5524180524390984
+ },
+ "tier": "B",
+ "tier_cap": "B",
+ "criteria_failed": [
+  3
+ ],
+ "criteria_missing": [
+  9
+ ],
+ "criteria": {
+  "1": "Passed: published evidence listed, judgement: True.",
+  "2": "Passed: Sharpe 0.68 (95% 0.23 to 1.16), at double cost 0.68, lag 1.",
+  "3": "Failed: alpha t 1.52 against the benchmark (needed 2.0); reported only: 1.88 against the factors.",
+  "4": "Passed: deflated Sharpe 0.97 on 35 own trials (needed 0.95), overfitting probability 0.64 (reported only, the headline picks no cell; the gate of 0.2 would fail); for information, with all 2971 trials of the programme the deflated Sharpe is 0.00.",
+  "5": "Passed: locked Sharpe 0.93 against 0.68 in development.",
+  "6": "Passed: 2 of 2 replicate: nasdaq_gold_1971_2004 (Sharpe 0.37, t 2.00), market_gold_1971_2004 (Sharpe 0.36, t 2.00).",
+  "7": "Passed: 100% of the grid positive, largest year 27% of the total excess growth, without the best 10 days +114.9%.",
+  "8": "Passed: declared: True, whole-share Sharpe 0.68.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.06484073278611856,
+ "falsifiers_met": [],
+ "against_benchmark": {
+  "development": {
+   "sharpe_difference": 0.115581,
+   "lo": -0.267142,
+   "hi": 0.433797,
+   "cagr_difference": -0.011699
+  },
+  "locked": {
+   "sharpe_difference": 0.129532,
+   "lo": -0.269533,
+   "hi": 0.531298,
+   "cagr_difference": -0.03167
+  }
+ },
+ "levered_13": {
+  "development": {
+   "mix": {
+    "sharpe": 0.638949,
+    "cagr": 0.117156,
+    "largest_loss": -0.43532
+   },
+   "difference": {
+    "sharpe_difference": 0.070385,
+    "lo": -0.311067,
+    "hi": 0.395066,
+    "cagr_difference": 0.004212
+   }
+  },
+  "locked": {
+   "mix": {
+    "sharpe": 0.8925,
+    "cagr": 0.213419,
+    "largest_loss": -0.317529
+   },
+   "difference": {
+    "sharpe_difference": 0.095632,
+    "lo": -0.314613,
+    "hi": 0.46889,
+    "cagr_difference": 0.001509
+   }
+  }
+ },
+ "benchmark_figures": {
+  "development": {
+   "sharpe": 0.568564,
+   "cagr": 0.112944,
+   "largest_loss": -0.53404
+  },
+  "locked": {
+   "sharpe": 0.796868,
+   "cagr": 0.211909,
+   "largest_loss": -0.351187
+  }
+ },
+ "rebalancing_gain_a_year": {
+  "development": 0.005814,
+  "locked_from_2004_book": -0.007017,
+  "locked_from_2019_book": 0.002154,
+  "nasdaq_gold_1971_2004": 0.01569,
+  "market_gold_1971_2004": 0.007856
+ },
+ "replication": {
+  "nasdaq_gold_1971_2004": {
+   "statistics_only": true,
+   "mix": {
+    "sharpe": 0.371634,
+    "lo": 0.006329,
+    "hi": 0.730597,
+    "cagr": 0.113904,
+    "largest_loss": -0.476528
+   },
+   "index": {
+    "sharpe": 0.316075,
+    "cagr": 0.113007,
+    "largest_loss": -0.810698
+   },
+   "difference": {
+    "sharpe_difference": 0.055559,
+    "lo": -0.286683,
+    "hi": 0.42603,
+    "cagr_difference": 0.000898
+   },
+   "from_1975": {
+    "sharpe_difference": -0.126825,
+    "lo": -0.398492,
+    "hi": 0.133266,
+    "cagr_difference": -0.046056
+   }
+  },
+  "market_gold_1971_2004": {
+   "statistics_only": true,
+   "mix": {
+    "sharpe": 0.361414,
+    "lo": 0.002729,
+    "hi": 0.694376,
+    "cagr": 0.105581,
+    "largest_loss": -0.323907
+   },
+   "index": {
+    "sharpe": 0.372117,
+    "cagr": 0.112368,
+    "largest_loss": -0.465132
+   },
+   "difference": {
+    "sharpe_difference": -0.010703,
+    "lo": -0.429415,
+    "hi": 0.392516,
+    "cagr_difference": -0.006787
+   },
+   "from_1975": {
+    "sharpe_difference": -0.25123,
+    "lo": -0.60909,
+    "hi": 0.095365,
+    "cagr_difference": -0.047449
+   }
+  }
+ },
+ "result_doc": "docs/research/next-level/results/ndx_gold_mix/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "improve",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier B and unproven, with a much smaller worst fall than the Nasdaq-100 but a lower return in the fund years and a lead per unit of risk within chance, so it needs unread data or a paper test rather than tuning."
+ }
+}

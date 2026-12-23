@@ -3,6 +3,8 @@
 # further work. The verdicts are the audit's; reasons were brought in line with the corrected figures on
 # 22 Dec 2026 (corrections.md). Copied into every record by quantdesk/evidence.py. Not a parameter of any strategy and
 # without effect on the paper account.
+# The audit did not cover tests run after it. Their entries carry "by: lead" and a date, and their reason says so:
+# it is the lead's advice after the test (protocol A13: an idea is not closed after one run).
 
 # Configurations tried, each research programme counted once (audit/recompute_headlines.md, section 4).
 trial_programmes: {index and ETF reversal: 75, momentum rotation: 144, opening range: 549, pairs: 64, pullback: 85,
@@ -40,6 +42,14 @@ strategies:
   qm_breakout: {verdict: retire, reason: "Its trades lose money even before costs."}
   resid_reversal_sp500: {verdict: retire, reason: "Trading costs are larger than what the rule earns."}
   pairs_distance: {verdict: retire, reason: "Its trades lose money even before costs."}
+  # tests after the audit: the lead's advice, not the audit's
+  tech_energy_barbell: {verdict: improve, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, with more return than the S&P 500 in all three samples but not beyond chance and a pair that was not special among all pairs, so a second version would choose the pair from past data."}
+  ndx_gold_mix: {verdict: improve, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier B and unproven, with a much smaller worst fall than the Nasdaq-100 but a lower return in the fund years and a lead per unit of risk within chance, so it needs unread data or a paper test rather than tuning."}
+  season_sectors: {verdict: hold, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C; the switch beat its funds held all year up to 2018 but not from 2019, the effect has not shown beyond chance since 2006, and no named repair addresses that."}
+  turning_point_lev: {verdict: hold, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: it lost less than constant leverage of the same size on SPY and the long US histories, but the loss claim fixed in advance failed abroad, earning more is undecided and no repair is established."}
+  dip_overlay: {verdict: hold, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, ahead of constant leverage in every sample but within chance and much of it from 2020, so wait for unread days rather than tune on read ones."}
+  ndx_leaders: {verdict: hold, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, it halves plain momentum's trading and states its beta better, but shows no edge over the Nasdaq-100 per unit of risk since 2019."}
+  same_month_stocks: {verdict: retire, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, the signal showed nothing among S&P 500 members from 2005 to 2018 and the published premium has been absent since 2012, so there is nothing to build on."}
 
 # all 18 VIX overlay tests (ids "<strategy>__ov_o1..o3")
 overlays: {verdict: retire, reason: "Overlays on existing strategies lowered the result in 16 of 18 cases since 2022."}

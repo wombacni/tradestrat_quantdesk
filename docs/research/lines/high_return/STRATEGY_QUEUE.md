@@ -1,0 +1,73 @@
+# Strategy queue (started 23 Dec 2026)
+
+The owner asked on 23 Dec 2026 for proper trading strategies and for backtests of them, on the longest history
+available, with the first results on the site; a strategy is not dismissed after its first run (protocol amendment
+A13). Six search notes produced the rules below (`notes/hunt_*.md`; brief: `notes/02_hunt_brief.md`). Each test is
+pre-registered and frozen before its first run (`docs/research/next-level/prereg/<id>.md`), developed on the bench,
+read once on the locked period by another agent, and published with its result whatever it shows.
+How a test is designed and developed: `notes/03_test_brief.md` (it requires the longest history and a statement
+of the data granularity each rule needs).
+
+Status words: *design* (pre-registration being written), *frozen*, *development*, *locked read*, *published*,
+*queued* (not started).
+
+## Wave 1: index and fund rules
+
+| Id | Rule in one line | Source | Longest history | Status on 23 Dec |
+|---|---|---|---|---|
+| `tech_energy_barbell` | Technology and energy 50/50, reset once a year (the owner's example) | Post of March 2026; rebalancing literature | 12 industries from 1926 | tested: Tier C |
+| `turning_point_lev` | Twice the index after months with a positive 12-month and 1-month return, less otherwise | Goulding, Harvey, Mazzoleni 2023 | US market from 1926, other indices | tested: Tier B at the cap, loss claim falsified |
+| `ndx_gold_mix` | Nasdaq-100 and gold 50/50, reset yearly, plain and at 1.3 times | Hunt note, simple mixes | Nasdaq Composite and gold from the 1970s | tested: Tier B at the cap, unproven |
+| `season_sectors` | Cyclical sectors November to April, defensive sectors May to October | Jacobsen, Visaltanachoti 2009 | Industries from 1926 | tested: Tier C |
+| `dip_overlay` | Nasdaq-100 held always, extra exposure on the days the 15:40 reversal rule signals (second version of the desk's best rule) | Parent `meanrev_etf_opt_1540` | Next-day form on index data from 1972 | tested: Tier C |
+
+## Wave 2: stock rules
+
+| Id | Rule in one line | Source | Longest history | Status |
+|---|---|---|---|---|
+| `ndx_leaders` | The owner's leaders board: ten Nasdaq-100 names by own move against the index, watch list of 25, also in four tranches | Panels of 23 Dec; parent `mom_rot_ndx100` | S&P 500 members from 2001, five other countries | tested: Tier C |
+| `learned_weights` | Learned weights on five dashboard metrics against their equal-weight mix | Panel of 23 Dec; Gu, Kelly, Xiu 2020 | Five other countries | stopped at its first check; second version started |
+| `same_month_stocks` | Stocks that did best in the coming calendar month in past years; also as a filter on momentum | Heston, Sadka 2008; Keloharju et al. 2016 | Published portfolios on the complete US history | tested: Tier C, falsified in development |
+| `earn_reaction` | Buy stocks with an unusually strong price and volume reaction to earnings, hold 5 to 60 sessions | Brandt et al. 2008; Garfinkel, Sokobin 2006 | Published announcement-return portfolios | development |
+| `reversal_lowturn` | Industry-relative one-month reversal in low-turnover stocks, leaving out earnings months | Dai, Medhat, Novy-Marx, Rizova 2024 | Published portfolios | queued |
+| `ath_trend` | Buy a stock at a new all-time high, hold with a very wide trailing stop | Zarattini, Pagani, Wilcox 2025; Wilcox, Crittenden 2005 | Stocks from 2000 only | queued |
+| `pre_announce` | Hold stocks in the weeks they are expected to report earnings | Frazzini, Lamont 2007 | Published portfolios | queued |
+
+## Wave 3: queued, in the search notes' own ranking
+
+| Rule | Source note |
+|---|---|
+| Momentum above the index's 200-day average, the reversal rule below it | second versions |
+| Reversal rule on 24 equity funds, entered at the next open | second versions |
+| Slow crypto trend at double size | second versions |
+| A pair of sector funds chosen each December from past data only | simple mixes |
+| January's three best sectors held for twelve months | simple mixes |
+| The ten largest Nasdaq-100 stocks at equal weight, refreshed yearly | simple mixes |
+| Technology with staples, health care or utilities, reset yearly | simple mixes |
+| Trend factor from many moving averages, plain and with ridge | trend systems |
+| Growth screen from filings near the 52-week high (first use of earnings data) | trend systems |
+| Absolute strength: 11-month return above its own historical 90th percentile, else cash | trend systems |
+| Regression-slope ranking with risk-based sizes and an index filter | trend systems |
+| Momentum decile, smoothest 50 paths, quarterly | trend systems |
+| Earnings-season stocks: predicted reporters with a strong usual quarter | seasonality |
+| Same-month rotation among sector funds | seasonality |
+| Dividend-month large stocks | seasonality |
+| Confirmed surprise: earnings and revenue surprise with a streak, after the filing | events |
+| Held gap against faded gap on the announcement day | events |
+| Index leavers, bought 20 sessions after deletion | events |
+| Dividend starters and raisers | events |
+| Slow-traded composite of four short-term signals | recent papers |
+| One-month continuation in high-turnover stocks | recent papers |
+| Factor-momentum tilt on ten characteristics | recent papers |
+| Path-shape learner on twelve cumulative monthly returns | recent papers |
+| Noise-band intraday trend on SPY and QQQ (needs the 1-minute bars) | recent papers |
+
+Day and night momentum is not in the queue: the paper's own figures, now read, show the intraday-signal winners
+earning less than plain momentum winners in large stocks (0.26% against 0.50% a month).
+
+## Data added for the long histories
+
+Being added on 23 Dec under `data/store/ext/long_history` (sheet: `docs/research/next-level/data/long_history.md`
+when it exists): gold from 1968, long US monthly data from 1871, long German index series, a 10-year Treasury return
+from yields, longer index histories. Out of reach without Bloomberg: prices of delisted US stocks before 2011,
+Nasdaq-100 members before 2007, single-stock intraday bars.

@@ -21,6 +21,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+# first run folder of the corrected convention (docs/RESULTS.md, "Folder layout")
+CORRECTED = "local-2026-12-22"
 DATA = ROOT / "docs/research/knowledge_base.yaml"
 PAGE = ROOT / "docs/research/KNOWLEDGE_BASE.md"
 
@@ -110,14 +112,16 @@ def _paths(entry: dict) -> list[str]:
     return out
 
 
+def record_ids(root: Path = ROOT) -> dict[str, str]:
+    """Records the site shows under the corrected convention: the latest folder per strategy id."""
+    runs = sorted(p for p in (root / "history/snapshots").glob("local-*") if p.name >= CORRECTED)
+    return {d.name: d.relative_to(root).as_posix()
+            for run in runs for d in sorted(run.iterdir()) if (d / "summary.json").exists()}
+
+
 def expected_ids(root: Path = ROOT) -> dict[str, str]:
     """Ids that must have an entry, with the folder that makes each one necessary."""
-    need: dict[str, str] = {}
-    snaps = sorted(p for p in (root / "history/snapshots").glob("local-*") if p.is_dir())
-    if snaps:
-        for d in sorted(snaps[-1].iterdir()):
-            if (d / "summary.json").exists():
-                need[d.name] = d.relative_to(root).as_posix()
+    need = record_ids(root)
     results = root / "docs/research/next-level/results"
     if results.is_dir():
         for d in sorted(results.iterdir()):

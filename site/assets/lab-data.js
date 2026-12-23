@@ -63,7 +63,7 @@ export const rowsOf = (lab) => (lab?.strategies || []).map((s, i) => ({ s, i, fa
 
 export const COLS = [
   { key: "name", label: "Strategy", info: "The strategy, with its family and the universe it trades. Tap a row for its full tearsheet. A muted name is retired." },
-  { key: "verdict", label: "Test result", info: `The pill is the test result, a fixed rule: ${Object.values(VEXPLAIN).join(" ")} The square tag under it is the audit verdict, a separate judgment: ${Object.entries(AUDIT).map(([k, v]) => `${k} = ${v}`).join("; ")}.` },
+  { key: "verdict", label: "Test result", info: `The pill is the test result, a fixed rule: ${Object.values(VEXPLAIN).join(" ")} The square tag under it is a separate judgment, the advice of the audit or of the lead (the tag says which): ${Object.entries(AUDIT).map(([k, v]) => `${k} = ${v}`).join("; ")}.` },
   { key: "point", label: "Result", span: 2, info: "The headline figure of each record, after costs, traded at prices that could be traded: the Sharpe ratio above the T-bill (return per unit of risk beyond cash), with the total-return Sharpe in small print under it, or the information ratio against the benchmark where marked IR. Records marked total have no figure above the T-bill. In sample means the settings were chosen on the very years shown. The dot is the result, the line its 95% range, the tick marks zero: if the line crosses it, luck explains the result as well as skill." },
   { key: "cagr", label: "CAGR", cls: "c-t", info: "Average yearly growth over the headline period, after costs." },
   { key: "excess", label: "Excess", cls: "c-t", info: "CAGR minus the benchmark's over the same days. Negative means simply holding the benchmark did better." },

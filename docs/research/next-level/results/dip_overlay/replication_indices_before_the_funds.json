@@ -1,0 +1,820 @@
+{
+ "id": "dip_overlay",
+ "stage": "replication indices_before_the_funds",
+ "reader": "reader-dip-overlay",
+ "prereg_sha256": "738adff3eec0f066af5783243a622fc57f255321f042a23da797a3ded9f73156",
+ "code": {
+  "commit": "e97f642273f010b642c72680ef7d182aeb2b1b01",
+  "uncommitted": []
+ },
+ "dataset": "ext/index_daily: ^GSPC and ^NDX price indices, daily bars, next-day form",
+ "window": [
+  "1972-01-03",
+  "1999-03-09"
+ ],
+ "n": 6868,
+ "ppy": 252,
+ "form": "next_day",
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "missing": "hold",
+  "ppy": 252,
+  "delisting": {},
+  "bps": 2.0,
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025,
+  "kind": "replication",
+  "execution": null,
+  "eval_start": "1972-01-03",
+  "eval_end": "1999-03-09"
+ },
+ "errors": [],
+ "exposure": {
+  "frozen": {
+   "0.25": [
+    1.027739,
+    1.111222
+   ],
+   "0.5": [
+    1.055512,
+    1.157621
+   ]
+  },
+  "own": {
+   "0.25": [
+    1.027739,
+    1.111222
+   ],
+   "0.5": [
+    1.055512,
+    1.157621
+   ]
+  },
+  "beta": null
+ },
+ "headline_grid_average": {
+  "sharpe": 0.446445,
+  "lo": 0.069,
+  "hi": 0.856399,
+  "block": 44.910854,
+  "sharpe_double_cost": 0.422682,
+  "cagr": 0.152382,
+  "cagr_double_cost": 0.146472,
+  "mean_excess_a_year": 0.09656,
+  "volatility": 0.216286,
+  "largest_loss": -0.493376,
+  "peak": "1987-10-05",
+  "trough": "1987-10-26",
+  "recovery": "1990-07-11",
+  "worst_day": -0.239976,
+  "worst_day_date": "1987-10-19",
+  "mean_exposure": 1.08751,
+  "largest_exposure": 1.724527,
+  "turnover_a_year": 25.705558,
+  "cost_a_year": 0.005141,
+  "financing_a_year": 0.007819,
+  "first": "1972-01-03",
+  "last": "1999-03-09",
+  "n": 6868
+ },
+ "cells": {
+  "0.25": {
+   "sharpe": 0.441041,
+   "lo": 0.048806,
+   "hi": 0.843928,
+   "block": 44.375759,
+   "sharpe_double_cost": 0.422342,
+   "cagr": 0.149706,
+   "cagr_double_cost": 0.145173,
+   "mean_excess_a_year": 0.093135,
+   "volatility": 0.211171,
+   "largest_loss": -0.48351,
+   "peak": "1973-01-11",
+   "trough": "1974-10-03",
+   "recovery": "1980-07-14",
+   "worst_day": -0.239976,
+   "worst_day_date": "1987-10-19",
+   "mean_exposure": 1.069018,
+   "largest_exposure": 1.724527,
+   "turnover_a_year": 19.750644,
+   "cost_a_year": 0.00395,
+   "financing_a_year": 0.006087,
+   "first": "1972-01-03",
+   "last": "1999-03-09",
+   "n": 6868
+  },
+  "0.5": {
+   "sharpe": 0.450878,
+   "lo": 0.055935,
+   "hi": 0.855988,
+   "block": 45.277361,
+   "sharpe_double_cost": 0.422333,
+   "cagr": 0.15494,
+   "cagr_double_cost": 0.147649,
+   "mean_excess_a_year": 0.099985,
+   "volatility": 0.221756,
+   "largest_loss": -0.510697,
+   "peak": "1987-10-05",
+   "trough": "1987-10-26",
+   "recovery": "1990-07-13",
+   "worst_day": -0.239976,
+   "worst_day_date": "1987-10-19",
+   "mean_exposure": 1.106001,
+   "largest_exposure": 1.724527,
+   "turnover_a_year": 31.660473,
+   "cost_a_year": 0.006332,
+   "financing_a_year": 0.009552,
+   "first": "1972-01-03",
+   "last": "1999-03-09",
+   "n": 6868
+  }
+ },
+ "core": {
+  "name": "core",
+  "sharpe": 0.410149,
+  "lo": 0.011704,
+  "hi": 0.803206,
+  "block": 143.402941,
+  "sharpe_double_cost": 0.410032,
+  "cagr": 0.136604,
+  "cagr_double_cost": 0.136579,
+  "mean_excess_a_year": 0.076726,
+  "volatility": 0.18707,
+  "largest_loss": -0.482036,
+  "peak": "1973-01-11",
+  "trough": "1974-10-03",
+  "recovery": "1980-07-17",
+  "worst_day": -0.150776,
+  "worst_day_date": "1987-10-19",
+  "mean_exposure": 1.0,
+  "largest_exposure": 1.0,
+  "turnover_a_year": 0.110076,
+  "cost_a_year": 2.2e-05,
+  "financing_a_year": 0.0,
+  "first": "1972-01-03",
+  "last": "1999-03-09",
+  "n": 6868
+ },
+ "average_against_core": {
+  "against": "core",
+  "sharpe_difference": 0.036296,
+  "lo": -0.020748,
+  "hi": 0.093544,
+  "share_of_draws_not_above": 0.1026,
+  "cagr_difference": 0.015778,
+  "largest_loss_difference": -0.01134,
+  "worst_day_difference": -0.0892,
+  "return_difference": {
+   "mean_a_year": 0.019834,
+   "t": 2.718821,
+   "p": 0.006568,
+   "ci95": [
+    0.005536,
+    0.034131
+   ],
+   "mean_a_year_double_cost": 0.014708,
+   "positive": true,
+   "tracking_error": 0.045487,
+   "sharpe": 0.436025,
+   "sharpe_lo": 0.127604,
+   "sharpe_hi": 0.835796,
+   "sharpe_double_cost": 0.323583,
+   "year_share": 0.179029,
+   "largest_year": "1995",
+   "total": 0.6689,
+   "total_without_best_10_days": 0.258521,
+   "best_10_days": [
+    "1987-10-21",
+    "1987-10-29",
+    "1990-08-27",
+    "1992-01-22",
+    "1995-12-19",
+    "1997-10-28",
+    "1998-09-01",
+    "1998-09-11",
+    "1998-10-09",
+    "1999-02-11"
+   ],
+   "sum_by_year": {
+    "1972": 0.0,
+    "1973": 0.00312,
+    "1974": 0.008957,
+    "1975": 0.010391,
+    "1976": 0.005213,
+    "1977": -0.000804,
+    "1978": -0.026602,
+    "1979": -0.004762,
+    "1980": 0.020078,
+    "1981": -0.002339,
+    "1982": 0.008829,
+    "1983": 0.007477,
+    "1984": 0.006435,
+    "1985": 0.041959,
+    "1986": 0.008076,
+    "1987": -0.028354,
+    "1988": 0.008009,
+    "1989": 0.027747,
+    "1990": 0.030027,
+    "1991": 0.054866,
+    "1992": 0.001533,
+    "1993": 0.014803,
+    "1994": 0.009948,
+    "1995": 0.092684,
+    "1996": 0.058723,
+    "1997": 0.09392,
+    "1998": 0.072998,
+    "1999": 0.017612
+   }
+  },
+  "alpha_a_year": 0.009183,
+  "t_alpha": 1.326646,
+  "p_alpha": 0.18467,
+  "beta": 1.138815,
+  "r2": 0.970185,
+  "lags": 10
+ },
+ "constant_frozen": {
+  "sharpe": 0.41562,
+  "lo": 0.026774,
+  "hi": 0.801384,
+  "block": 145.301171,
+  "sharpe_double_cost": 0.415286,
+  "cagr": 0.142786,
+  "cagr_double_cost": 0.142706,
+  "mean_excess_a_year": 0.086189,
+  "volatility": 0.207374,
+  "largest_loss": -0.500296,
+  "peak": "1973-01-11",
+  "trough": "1974-10-03",
+  "recovery": "1980-08-11",
+  "worst_day": -0.171139,
+  "worst_day_date": "1987-10-19",
+  "mean_exposure": 1.08751,
+  "largest_exposure": 1.134421,
+  "turnover_a_year": 0.347643,
+  "cost_a_year": 7e-05,
+  "financing_a_year": 0.007574,
+  "first": "1972-01-03",
+  "last": "1999-03-09",
+  "n": 6868
+ },
+ "average_against_constant_frozen": {
+  "against": "constant_frozen",
+  "sharpe_difference": 0.030824,
+  "lo": -0.020142,
+  "hi": 0.083442,
+  "share_of_draws_not_above": 0.1032,
+  "cagr_difference": 0.009596,
+  "largest_loss_difference": 0.00692,
+  "worst_day_difference": -0.068837,
+  "return_difference": {
+   "mean_a_year": 0.010371,
+   "t": 1.73621,
+   "p": 0.082572,
+   "ci95": [
+    -0.001337,
+    0.022079
+   ],
+   "mean_a_year_double_cost": 0.005293,
+   "positive": true,
+   "tracking_error": 0.036266,
+   "sharpe": 0.285976,
+   "sharpe_lo": 0.00011,
+   "sharpe_hi": 0.640071,
+   "sharpe_double_cost": 0.146089,
+   "year_share": 0.274103,
+   "largest_year": "1997",
+   "total": 0.303002,
+   "total_without_best_10_days": 0.066467,
+   "best_10_days": [
+    "1974-07-12",
+    "1980-04-22",
+    "1987-10-21",
+    "1987-10-29",
+    "1990-08-27",
+    "1992-01-22",
+    "1997-10-28",
+    "1998-09-01",
+    "1998-09-11",
+    "1998-10-09"
+   ],
+   "sum_by_year": {
+    "1972": -0.003441,
+    "1973": 0.01457,
+    "1974": 0.027013,
+    "1975": 0.001979,
+    "1976": 0.000825,
+    "1977": 0.007374,
+    "1978": -0.0233,
+    "1979": -0.004516,
+    "1980": 0.015852,
+    "1981": 0.008521,
+    "1982": 0.007945,
+    "1983": 0.005158,
+    "1984": 0.010619,
+    "1985": 0.021564,
+    "1986": 0.009207,
+    "1987": -0.038226,
+    "1988": 0.00149,
+    "1989": 0.009701,
+    "1990": 0.055363,
+    "1991": -0.004631,
+    "1992": -0.004361,
+    "1993": 0.006844,
+    "1994": 0.015272,
+    "1995": 0.052606,
+    "1996": 0.017966,
+    "1997": 0.074136,
+    "1998": -0.007024,
+    "1999": 0.004151
+   }
+  },
+  "alpha_a_year": 0.007905,
+  "t_alpha": 1.200688,
+  "p_alpha": 0.229914,
+  "beta": 1.028611,
+  "r2": 0.972637,
+  "lags": 10
+ },
+ "cells_against_constant_frozen": {
+  "0.25": {
+   "mean_a_year": 0.008393,
+   "t": 1.673721,
+   "p": 0.094231,
+   "ci95": [
+    -0.001435,
+    0.018221
+   ],
+   "mean_a_year_double_cost": 0.004497,
+   "positive": true,
+   "tracking_error": 0.031933,
+   "sharpe": 0.262821,
+   "sharpe_lo": -0.024568,
+   "sharpe_hi": 0.621066,
+   "sharpe_double_cost": 0.140948,
+   "year_share": 0.36115,
+   "largest_year": "1997",
+   "total": 0.23957,
+   "total_without_best_10_days": 0.037878,
+   "best_10_days": [
+    "1987-10-21",
+    "1987-10-29",
+    "1987-11-12",
+    "1990-08-27",
+    "1997-04-29",
+    "1997-10-28",
+    "1997-11-03",
+    "1998-09-01",
+    "1998-09-11",
+    "1999-02-11"
+   ],
+   "sum_by_year": {
+    "1972": -0.002293,
+    "1973": 0.009704,
+    "1974": 0.018056,
+    "1975": 0.001307,
+    "1976": 0.000552,
+    "1977": 0.004914,
+    "1978": -0.015507,
+    "1979": -0.003009,
+    "1980": 0.010534,
+    "1981": 0.005665,
+    "1982": 0.005322,
+    "1983": 0.003442,
+    "1984": 0.007062,
+    "1985": 0.015332,
+    "1986": 0.012042,
+    "1987": -0.037114,
+    "1988": -0.005641,
+    "1989": 0.013961,
+    "1990": 0.055554,
+    "1991": -0.016788,
+    "1992": 0.003523,
+    "1993": 0.00894,
+    "1994": 0.002945,
+    "1995": 0.032305,
+    "1996": 0.012695,
+    "1997": 0.078633,
+    "1998": -0.001304,
+    "1999": 0.007903
+   }
+  },
+  "0.5": {
+   "mean_a_year": 0.01235,
+   "t": 1.724923,
+   "p": 0.084586,
+   "ci95": [
+    -0.001683,
+    0.026382
+   ],
+   "mean_a_year_double_cost": 0.006089,
+   "positive": true,
+   "tracking_error": 0.042177,
+   "sharpe": 0.292807,
+   "sharpe_lo": 0.004493,
+   "sharpe_hi": 0.624177,
+   "sharpe_double_cost": 0.144512,
+   "year_share": 0.229861,
+   "largest_year": "1995",
+   "total": 0.366541,
+   "total_without_best_10_days": 0.071732,
+   "best_10_days": [
+    "1974-07-12",
+    "1980-04-22",
+    "1982-08-20",
+    "1987-10-21",
+    "1987-10-29",
+    "1992-01-22",
+    "1995-12-19",
+    "1997-10-28",
+    "1998-09-01",
+    "1998-10-09"
+   ],
+   "sum_by_year": {
+    "1972": -0.004588,
+    "1973": 0.019437,
+    "1974": 0.035969,
+    "1975": 0.00265,
+    "1976": 0.001097,
+    "1977": 0.009834,
+    "1978": -0.031094,
+    "1979": -0.006022,
+    "1980": 0.02117,
+    "1981": 0.011377,
+    "1982": 0.010567,
+    "1983": 0.006874,
+    "1984": 0.014176,
+    "1985": 0.027796,
+    "1986": 0.006372,
+    "1987": -0.039338,
+    "1988": 0.008621,
+    "1989": 0.005441,
+    "1990": 0.055172,
+    "1991": 0.007527,
+    "1992": -0.012246,
+    "1993": 0.004748,
+    "1994": 0.027599,
+    "1995": 0.072907,
+    "1996": 0.023237,
+    "1997": 0.06964,
+    "1998": -0.012744,
+    "1999": 0.000399
+   }
+  }
+ },
+ "falsifier_1_part": {
+  "difference_to_constant_frozen_positive": true,
+  "difference_to_constant_own_positive": true
+ },
+ "condition": {
+  "criterion_2": true,
+  "criterion_7": true,
+  "plateau_share": 1.0,
+  "year_share": 0.274103,
+  "total_without_best_10_days": 0.066467,
+  "held_so_far": null
+ },
+ "overlay_days": {
+  "0.25": {
+   "share_of_days_any": 0.21127,
+   "share_of_days_at_the_cap": 0.06392,
+   "funds": {
+    "^GSPC": {
+     "share_of_days": 0.152301,
+     "mean_return_on_overlay_days_bp": 13.227246,
+     "mean_return_on_other_days_bp": 2.514476,
+     "difference_bp": 10.71277,
+     "t": 3.111007,
+     "days": 1046
+    },
+    "^NDX": {
+     "share_of_days": 0.122889,
+     "mean_return_on_overlay_days_bp": 16.795242,
+     "mean_return_on_other_days_bp": 7.134399,
+     "difference_bp": 9.660843,
+     "t": 1.659751,
+     "days": 844
+    }
+   }
+  },
+  "0.5": {
+   "share_of_days_any": 0.21127,
+   "share_of_days_at_the_cap": 0.21127,
+   "funds": {
+    "^GSPC": {
+     "share_of_days": 0.152301,
+     "mean_return_on_overlay_days_bp": 13.227246,
+     "mean_return_on_other_days_bp": 2.514476,
+     "difference_bp": 10.71277,
+     "t": 3.111007,
+     "days": 1046
+    },
+    "^NDX": {
+     "share_of_days": 0.122889,
+     "mean_return_on_overlay_days_bp": 16.795242,
+     "mean_return_on_other_days_bp": 7.134399,
+     "difference_bp": 9.660843,
+     "t": 1.659751,
+     "days": 844
+    }
+   }
+  }
+ },
+ "without_years": {
+  "years_left_out": [],
+  "n": 6868,
+  "overlay": {
+   "cagr": 0.152382,
+   "sharpe": 0.446445
+  },
+  "constant_frozen": {
+   "cagr": 0.142786,
+   "sharpe": 0.41562
+  },
+  "core": {
+   "cagr": 0.136604,
+   "sharpe": 0.410149
+  },
+  "difference_to_constant_frozen": {
+   "mean_a_year": 0.010371,
+   "t": 1.73621,
+   "p": 0.082572,
+   "ci95": [
+    -0.001337,
+    0.022079
+   ],
+   "mean_a_year_double_cost": 0.005293,
+   "positive": true,
+   "tracking_error": 0.036266,
+   "sharpe": 0.285976,
+   "sharpe_lo": 0.00011,
+   "sharpe_hi": 0.640071,
+   "sharpe_double_cost": 0.146089,
+   "year_share": 0.274103,
+   "largest_year": "1997",
+   "total": 0.303002,
+   "total_without_best_10_days": 0.066467,
+   "best_10_days": [
+    "1974-07-12",
+    "1980-04-22",
+    "1987-10-21",
+    "1987-10-29",
+    "1990-08-27",
+    "1992-01-22",
+    "1997-10-28",
+    "1998-09-01",
+    "1998-09-11",
+    "1998-10-09"
+   ],
+   "sum_by_year": {
+    "1972": -0.003441,
+    "1973": 0.01457,
+    "1974": 0.027013,
+    "1975": 0.001979,
+    "1976": 0.000825,
+    "1977": 0.007374,
+    "1978": -0.0233,
+    "1979": -0.004516,
+    "1980": 0.015852,
+    "1981": 0.008521,
+    "1982": 0.007945,
+    "1983": 0.005158,
+    "1984": 0.010619,
+    "1985": 0.021564,
+    "1986": 0.009207,
+    "1987": -0.038226,
+    "1988": 0.00149,
+    "1989": 0.009701,
+    "1990": 0.055363,
+    "1991": -0.004631,
+    "1992": -0.004361,
+    "1993": 0.006844,
+    "1994": 0.015272,
+    "1995": 0.052606,
+    "1996": 0.017966,
+    "1997": 0.074136,
+    "1998": -0.007024,
+    "1999": 0.004151
+   }
+  },
+  "alpha_against_core_a_year": 0.009183,
+  "t_alpha": 1.326646
+ },
+ "years": {
+  "1972": {
+   "overlay": 0.15622,
+   "core": 0.15622,
+   "constant_frozen": 0.159894
+  },
+  "1973": {
+   "overlay": -0.17127,
+   "core": -0.173655,
+   "constant_frozen": -0.183939
+  },
+  "1974": {
+   "overlay": -0.292762,
+   "core": -0.297181,
+   "constant_frozen": -0.311167
+  },
+  "1975": {
+   "overlay": 0.328375,
+   "core": 0.31549,
+   "constant_frozen": 0.325254
+  },
+  "1976": {
+   "overlay": 0.197665,
+   "core": 0.191485,
+   "constant_frozen": 0.196095
+  },
+  "1977": {
+   "overlay": -0.115732,
+   "core": -0.11502,
+   "constant_frozen": -0.122538
+  },
+  "1978": {
+   "overlay": -0.01657,
+   "core": 0.01062,
+   "constant_frozen": 0.006615
+  },
+  "1979": {
+   "overlay": 0.117657,
+   "core": 0.123088,
+   "constant_frozen": 0.122249
+  },
+  "1980": {
+   "overlay": 0.281631,
+   "core": 0.257736,
+   "constant_frozen": 0.261594
+  },
+  "1981": {
+   "overlay": -0.099698,
+   "core": -0.097304,
+   "constant_frozen": -0.107748
+  },
+  "1982": {
+   "overlay": 0.15378,
+   "core": 0.147613,
+   "constant_frozen": 0.147011
+  },
+  "1983": {
+   "overlay": 0.179514,
+   "core": 0.17271,
+   "constant_frozen": 0.174545
+  },
+  "1984": {
+   "overlay": 0.018072,
+   "core": 0.014006,
+   "constant_frozen": 0.009078
+  },
+  "1985": {
+   "overlay": 0.358948,
+   "core": 0.304983,
+   "constant_frozen": 0.330565
+  },
+  "1986": {
+   "overlay": 0.073318,
+   "core": 0.068861,
+   "constant_frozen": 0.064255
+  },
+  "1987": {
+   "overlay": 0.017965,
+   "core": 0.104982,
+   "constant_frozen": 0.097145
+  },
+  "1988": {
+   "overlay": 0.140599,
+   "core": 0.135424,
+   "constant_frozen": 0.138082
+  },
+  "1989": {
+   "overlay": 0.294274,
+   "core": 0.261682,
+   "constant_frozen": 0.281272
+  },
+  "1990": {
+   "overlay": -0.084413,
+   "core": -0.104117,
+   "constant_frozen": -0.132408
+  },
+  "1991": {
+   "overlay": 0.730828,
+   "core": 0.649903,
+   "constant_frozen": 0.740031
+  },
+  "1992": {
+   "overlay": 0.081018,
+   "core": 0.088649,
+   "constant_frozen": 0.088976
+  },
+  "1993": {
+   "overlay": 0.117995,
+   "core": 0.105765,
+   "constant_frozen": 0.109929
+  },
+  "1994": {
+   "overlay": 0.020857,
+   "core": 0.01504,
+   "constant_frozen": 0.005673
+  },
+  "1995": {
+   "overlay": 0.553869,
+   "core": 0.425359,
+   "constant_frozen": 0.473126
+  },
+  "1996": {
+   "overlay": 0.502434,
+   "core": 0.425403,
+   "constant_frozen": 0.473783
+  },
+  "1997": {
+   "overlay": 0.302439,
+   "core": 0.206329,
+   "constant_frozen": 0.217529
+  },
+  "1998": {
+   "overlay": 0.954866,
+   "core": 0.853002,
+   "constant_frozen": 0.977205
+  },
+  "1999": {
+   "overlay": 0.118357,
+   "core": 0.10488,
+   "constant_frozen": 0.115568
+  }
+ },
+ "diagnostics": {
+  "n_missing_prices": 0,
+  "n_skipped_orders": 0,
+  "n_unfilled": 0,
+  "n_delistings": 0
+ },
+ "by_segment": [
+  {
+   "core": "^GSPC",
+   "funds": [
+    "^GSPC"
+   ],
+   "first": "1972-01-03",
+   "last": "1985-10-01",
+   "n": 3473,
+   "difference_a_year": 0.00607,
+   "t": 1.304074
+  },
+  {
+   "core": "^NDX",
+   "funds": [
+    "^GSPC",
+    "^NDX"
+   ],
+   "first": "1985-10-02",
+   "last": "1999-03-09",
+   "n": 3395,
+   "difference_a_year": 0.014771,
+   "t": 1.318868
+  }
+ ],
+ "data_check": {
+  "^GSPC": {
+   "first": "1972-01-03",
+   "last": "1999-03-09",
+   "sessions_with_price": 6868,
+   "missing_inside": 0,
+   "non_positive": 0,
+   "bar_missing": 0,
+   "high_below_low": 0,
+   "flat_bars": 3,
+   "close_outside_bar": 0,
+   "moves_above_10_percent": 1,
+   "longest_run_of_equal_closes": 3
+  },
+  "^NDX": {
+   "first": "1985-10-01",
+   "last": "1999-03-09",
+   "sessions_with_price": 3396,
+   "missing_inside": 0,
+   "non_positive": 0,
+   "bar_missing": 0,
+   "high_below_low": 0,
+   "flat_bars": 1,
+   "close_outside_bar": 0,
+   "moves_above_10_percent": 3,
+   "longest_run_of_equal_closes": 2
+  }
+ },
+ "statistic": {
+  "difference_a_year": 0.010371,
+  "t": 1.73621,
+  "ci95": [
+   -0.001337,
+   0.022079
+  ],
+  "positive": true
+ },
+ "criterion_6": {
+  "counts": true,
+  "t_needed": 1.5,
+  "holds": true,
+  "note": "price indices: not buyable, no dividends; no gain was expected before about 1999"
+ }
+}

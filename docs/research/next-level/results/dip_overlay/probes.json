@@ -1,0 +1,172 @@
+[
+ {
+  "book": "cells_1540",
+  "params": {
+   "overlay": 0.25
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 24 dates",
+  "warnings": [],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 24
+ },
+ {
+  "book": "cells_1540",
+  "params": {
+   "overlay": 0.5
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 24 dates",
+  "warnings": [],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 24
+ },
+ {
+  "book": "parent_1540",
+  "params": {
+   "overlay": 0.25
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 8 dates",
+  "warnings": [],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 8
+ },
+ {
+  "book": "parent_1540",
+  "params": {
+   "overlay": 0.5
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 8 dates",
+  "warnings": [],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 8
+ },
+ {
+  "book": "cells_next_day",
+  "params": {
+   "overlay": 0.25
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 12
+ },
+ {
+  "book": "cells_next_day",
+  "params": {
+   "overlay": 0.5
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 11 dates",
+  "warnings": [
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 11
+ },
+ {
+  "book": "constant_1540",
+  "params": {
+   "levels": 1.1
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 4
+ },
+ {
+  "book": "core_1540",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 1
+ },
+ {
+  "book": "constant_next_day",
+  "params": {
+   "levels": 1.1
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 4
+ },
+ {
+  "book": "core_next_day",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'high' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'low' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "n_errors": 0,
+  "cuts": 1
+ }
+]

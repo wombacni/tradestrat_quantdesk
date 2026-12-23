@@ -1,0 +1,222 @@
+{
+ "inputs": {
+  "candidate": "ndx_gold_mix",
+  "role": "alpha",
+  "has_published_evidence": true,
+  "needs_factors": false,
+  "n_cells": 12,
+  "prior_confirmed": true,
+  "lag": 1,
+  "execution": null,
+  "intraday_probe": null,
+  "sharpe": 0.683848,
+  "sharpe_lo": 0.22682,
+  "sharpe_hi": 1.159106,
+  "sharpe_2x": 0.683598,
+  "alpha_t_benchmark": 1.515711,
+  "alpha_t_factors": 1.878578,
+  "mix_gain": null,
+  "mix_gain_lo": null,
+  "mix_gain_hi": null,
+  "mix_base": null,
+  "alpha_t_needed": null,
+  "dsr": 0.970858,
+  "n_trials": 35,
+  "dsr_programme": 0.001634,
+  "n_trials_programme": 2971,
+  "pbo": 0.640715,
+  "pbo_gate": false,
+  "locked_sharpe": 0.9264,
+  "locked_reads": 1,
+  "replications": [
+   {
+    "name": "nasdaq_gold_1971_2004",
+    "sharpe": 0.370656,
+    "t": 2.004692,
+    "counts": true
+   },
+   {
+    "name": "market_gold_1971_2004",
+    "sharpe": 0.360455,
+    "t": 2.00051,
+    "counts": true
+   }
+  ],
+  "plateau_share": 1.0,
+  "total_excess": 2.256185,
+  "year_share": 0.272536,
+  "total_without_best": 1.149264,
+  "best_dropped": "10 days",
+  "unit": "year",
+  "tradable_declared": true,
+  "whole_share_sharpe": 0.680712,
+  "reimpl_correlation": null,
+  "reimpl_sharpe_gap": null,
+  "max_tier": "B",
+  "conditions": []
+ },
+ "check": {
+  "candidate": "ndx_gold_mix",
+  "tier": "B",
+  "tier_with_pbo_gate": "B",
+  "criteria": {
+   "1": {
+    "name": "economic reason and prior evidence",
+    "passed": true,
+    "numbers": {
+     "prior_confirmed": true,
+     "has_published_evidence": true
+    },
+    "threshold": "economic reason and evidence older than the test, or an equal prior",
+    "sentence": "Passed: published evidence listed, judgement: True."
+   },
+   "2": {
+    "name": "net Sharpe interval above zero",
+    "passed": true,
+    "numbers": {
+     "sharpe": 0.683848,
+     "lo": 0.22682,
+     "hi": 1.159106,
+     "sharpe_double_cost": 0.683598,
+     "lag": 1,
+     "execution": null,
+     "intraday_probe": null
+    },
+    "threshold": "lag 1 (or a probed price from before 15:40), 95% interval above 0 and Sharpe at double cost above 0",
+    "sentence": "Passed: Sharpe 0.68 (95% 0.23 to 1.16), at double cost 0.68, lag 1."
+   },
+   "3": {
+    "name": "adds something",
+    "passed": false,
+    "numbers": {
+     "alpha_t_benchmark": 1.515711,
+     "alpha_t_factors": 1.878578,
+     "mix_gain": null,
+     "mix_gain_lo": null,
+     "mix_gain_hi": null,
+     "mix_base": null
+    },
+    "threshold": "Newey-West alpha t >= 2.0",
+    "sentence": "Failed: alpha t 1.52 against the benchmark (needed 2.0); reported only: 1.88 against the factors."
+   },
+   "4": {
+    "name": "survives the trial count",
+    "passed": true,
+    "numbers": {
+     "dsr": 0.970858,
+     "n_trials": 35,
+     "dsr_programme": 0.001634,
+     "n_trials_programme": 2971,
+     "n_cells": 12,
+     "pbo": 0.640715,
+     "pbo_applies": true,
+     "pbo_gate": false,
+     "passed_with_pbo_gate": false
+    },
+    "threshold": "deflated Sharpe >= 0.95",
+    "sentence": "Passed: deflated Sharpe 0.97 on 35 own trials (needed 0.95), overfitting probability 0.64 (reported only, the headline picks no cell; the gate of 0.2 would fail); for information, with all 2971 trials of the programme the deflated Sharpe is 0.00."
+   },
+   "5": {
+    "name": "locked period",
+    "passed": true,
+    "numbers": {
+     "locked_sharpe": 0.9264,
+     "development_sharpe": 0.683848,
+     "locked_reads": 1
+    },
+    "threshold": "same (positive) sign and at least 0.5 of the development Sharpe",
+    "sentence": "Passed: locked Sharpe 0.93 against 0.68 in development."
+   },
+   "6": {
+    "name": "replication",
+    "passed": true,
+    "numbers": {
+     "sets": [
+      {
+       "name": "nasdaq_gold_1971_2004",
+       "sharpe": 0.370656,
+       "t": 2.004692,
+       "passed": true
+      },
+      {
+       "name": "market_gold_1971_2004",
+       "sharpe": 0.360455,
+       "t": 2.00051,
+       "passed": true
+      }
+     ]
+    },
+    "threshold": "at least one unused dataset with the same sign and t >= 1.5",
+    "sentence": "Passed: 2 of 2 replicate: nasdaq_gold_1971_2004 (Sharpe 0.37, t 2.00), market_gold_1971_2004 (Sharpe 0.36, t 2.00)."
+   },
+   "7": {
+    "name": "plateau and concentration",
+    "passed": true,
+    "numbers": {
+     "plateau_share": 1.0,
+     "year_share": 0.272536,
+     "total_excess": 2.256185,
+     "total_without_best_days": 1.149264,
+     "unit": "year"
+    },
+    "threshold": "plateau >= 70%, largest year <= 50% of the total, positive without the best 10 days",
+    "sentence": "Passed: 100% of the grid positive, largest year 27% of the total excess growth, without the best 10 days +114.9%."
+   },
+   "8": {
+    "name": "tradable",
+    "passed": true,
+    "numbers": {
+     "declared": true,
+     "whole_share_sharpe": 0.680712
+    },
+    "threshold": "declared tradable on Alpaca, and positive with whole shares on 100,000 USD",
+    "sentence": "Passed: declared: True, whole-share Sharpe 0.68."
+   },
+   "9": {
+    "name": "independent re-implementation",
+    "passed": null,
+    "numbers": {
+     "correlation": null,
+     "sharpe_gap": null
+    },
+    "threshold": "daily correlation >= 0.99 and Sharpe within 0.05",
+    "sentence": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+   }
+  },
+  "failed": [
+   3
+  ],
+  "missing": [
+   9
+  ],
+  "conditions": {},
+  "max_tier": "B"
+ },
+ "confirmatory_p": {
+  "id": "ndx_gold_mix",
+  "role": "alpha",
+  "against": "QQQ",
+  "p": 0.064841,
+  "t": 1.515711,
+  "alpha_ann": 0.038278,
+  "n_obs": 3553,
+  "tests": [
+   {
+    "against": "QQQ",
+    "p": 0.064841,
+    "t": 1.515711,
+    "alpha_ann": 0.038278,
+    "n_obs": 3553
+   }
+  ]
+ },
+ "falsifiers_met": [],
+ "own_trials": 35,
+ "dsr_development_run": 0.976304,
+ "notes": [
+  "Criteria 1 and 8 are the reader's declaration (the published figures of the front matter were seen as excerpts only and not checked). Without them the bench gives Tier C.",
+  "Criterion 6 passes on the t of the mean excess return of the long sets (2.0), which most share portfolios pass; the difference to the Nasdaq series is +0.06 with an interval around zero.",
+  "Criterion 9: no blind re-implementation; the reader's recomputation of the development paths agrees exactly but was written after reading the code.",
+  "The tier is capped at B by the pre-registration (not blind)."
+ ]
+}

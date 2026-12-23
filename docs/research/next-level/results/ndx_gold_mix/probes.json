@@ -1,0 +1,502 @@
+[
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 1
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 2
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 3
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 4
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 5
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 6
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 7
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 8
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 9
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 10
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 11
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 12
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells_13",
+  "params": {
+   "rebalance_month": 1
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells_13",
+  "params": {
+   "rebalance_month": 2
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells_13",
+  "params": {
+   "rebalance_month": 3
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells_13",
+  "params": {
+   "rebalance_month": 4
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells_13",
+  "params": {
+   "rebalance_month": 5
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells_13",
+  "params": {
+   "rebalance_month": 6
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells_13",
+  "params": {
+   "rebalance_month": 7
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells_13",
+  "params": {
+   "rebalance_month": 8
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells_13",
+  "params": {
+   "rebalance_month": 9
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells_13",
+  "params": {
+   "rebalance_month": 10
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells_13",
+  "params": {
+   "rebalance_month": 11
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells_13",
+  "params": {
+   "rebalance_month": 12
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "benchmark",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 1
+ },
+ {
+  "book": "gold",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 1
+ },
+ {
+  "book": "never_reset",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 1
+ },
+ {
+  "book": "matched",
+  "params": {
+   "k": 0.7
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "matched",
+  "params": {
+   "k": 1.2
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "second",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 1
+ },
+ {
+  "book": "sixty_forty",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "thirds",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ }
+]

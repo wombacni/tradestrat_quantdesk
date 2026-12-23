@@ -1,0 +1,212 @@
+{
+ "id": "dip_overlay",
+ "name": "Nasdaq-100 held always, more on reversal days",
+ "verdict": "no_edge",
+ "verdict_text": "Adding SPY and QQQ exposure after a weak afternoon earned more than constant leverage of the same average size in every period tested, but by too little to separate from chance, and much less outside 2020 and 2022.",
+ "metric": "sharpe",
+ "point": 1.1290246366282062,
+ "lo": 0.5439288859976089,
+ "hi": 1.8054319329411659,
+ "double_cost": 1.1074242524038955,
+ "deflated_sharpe": 0.9884881244506332,
+ "n_trials": 16,
+ "period": [
+  "2016-01-04",
+  "2021-12-31"
+ ],
+ "source": "Local research store: 1-minute bars of SPY and QQQ (signal), Yahoo daily adjusted closes (returns), T-bill rate FRED DTB3",
+ "run_date": "2026-12-23",
+ "universe": "QQQ at 100%, plus 25% or 50% extra in SPY and QQQ while the reversal signal is on",
+ "benchmark": "QQQ",
+ "stage": "research",
+ "lag": 0,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier C of the next-level protocol (capped at B: not blind). Criteria failed: 2 (net Sharpe interval above zero), 3 (adds something), 7 (plateau and concentration).",
+  "The Sharpe ratio shown is the whole book's and is mostly the Nasdaq-100's own return; the test is the difference to constant leverage.",
+  "Orders for the close must be in by 15:50 New York time; exposure can drift just above 1.5 times. US-listed funds cannot be bought by EU retail clients. No tax.",
+  "Overlay minus constant leverage of the same average size: +2.0 points a year in 2016 to 2021 and +3.2 from 2022, neither beyond chance; +0.9 without 2020 and 2022.",
+  "Long history, next-day fill: +2.1 points a year on the funds 1999 to 2015 and +1.0 on the indices 1972 to 1999. The 15:40 form can be tested only from 2016."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": 1.1290246366282062,
+ "total_sharpe": 1.1683840115812498,
+ "alpha_ann": 0.010046834876781317,
+ "alpha_t": 0.6365714875700067,
+ "beta": 1.1192289190719804,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Signal on prices seen at least 20 minutes before the close of t (15:40 New York), filled at the close of t.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "family": "index_reversal",
+ "parent": "meanrev_etf_opt_1540",
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.4589932371435607,
+  "lo": -0.23906842006641213,
+  "hi": 1.2260286487007985,
+  "read_count": 1,
+  "double_cost": 0.4344030650989869,
+  "excess_sharpe": 0.4589932371435607,
+  "total_sharpe": 0.603878813535163,
+  "alpha_ann": 0.023765676701388797,
+  "alpha_t": 1.2598364968248057,
+  "beta": 1.1547961655045864
+ },
+ "tier": "C",
+ "tier_cap": "B",
+ "criteria_failed": [
+  2,
+  3,
+  7
+ ],
+ "criteria_missing": [
+  8,
+  9
+ ],
+ "conditions": {
+  "criteria_2_5_7_hold_on_the_difference_to_constant_leverage": false
+ },
+ "criteria": {
+  "1": "Passed: published evidence listed, judgement: True.",
+  "2": "Failed: Sharpe 0.47 (95% -0.17 to 1.03), at double cost 0.35, lag 0 (intraday_1540, probe passed: True).",
+  "3": "Failed: alpha t 0.64 against the benchmark (needed 2.0); reported only: 0.92 against the factors.",
+  "4": "Passed: deflated Sharpe 0.99 on 16 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3250 trials of the programme the deflated Sharpe is 0.22.",
+  "5": "Passed: locked Sharpe 0.63 against 0.47 in development.",
+  "6": "Passed: 1 of 2 replicate: funds_next_day_1999_2015 (Sharpe 0.37, t 1.56, lag 1, not unused data, not counted), indices_before_the_funds (Sharpe 0.29, t 1.74).",
+  "7": "Failed: 100% of the grid positive, largest year 77% of the total excess growth, without the best 10 days -8.2%.",
+  "8": "Not shown (evidence missing): declared: None, whole-share Sharpe missing.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.26225027468366113,
+ "falsifiers_met": [],
+ "against_constant_leverage": {
+  "development": {
+   "overlay_minus_constant_frozen": {
+    "mean_a_year": 0.020377161939142144,
+    "t": 1.289038327645974,
+    "ci95": [
+     -0.010606015958930133,
+     0.05136033983721442
+    ],
+    "mean_a_year_double_cost": 0.015236098476638132
+   },
+   "outside_2020_2022": {
+    "mean_a_year": 0.005911535194785847,
+    "t": 0.4916482757879076,
+    "ci95": [
+     -0.017654897836927884,
+     0.029477968226499576
+    ],
+    "mean_a_year_double_cost": 0.0010163464802344622,
+    "n": 1258
+   },
+   "next_day_minus_its_constant": {
+    "mean_a_year": -0.0004567329150697028,
+    "t": -0.02519943192996262,
+    "ci95": [
+     -0.03598055240590864,
+     0.035067086575769235
+    ],
+    "mean_a_year_double_cost": -0.006586316459151075
+   }
+  },
+  "locked": {
+   "overlay_minus_constant_frozen": {
+    "mean_a_year": 0.03226642333960281,
+    "t": 1.716862742158919,
+    "ci95": [
+     -0.004568803263810463,
+     0.06910164994301607
+    ],
+    "mean_a_year_double_cost": 0.025469058957464236
+   },
+   "outside_2020_2022": {
+    "mean_a_year": 0.013102844432008405,
+    "t": 0.7222347407011378,
+    "ci95": [
+     -0.022454990073994423,
+     0.04866067893801123
+    ],
+    "mean_a_year_double_cost": 0.006999383296758514,
+    "n": 990
+   },
+   "next_day_minus_its_constant": {
+    "mean_a_year": 0.02660202530052708,
+    "t": 1.488407051078614,
+    "ci95": [
+     -0.008428050563691874,
+     0.06163210116474603
+    ],
+    "mean_a_year_double_cost": 0.02033999166830128
+   }
+  },
+  "both": {
+   "overlay_minus_constant_frozen": {
+    "mean_a_year": 0.025738562156428363,
+    "t": 2.136716663879108,
+    "ci95": [
+     0.0021291355575930974,
+     0.049347988755263625
+    ],
+    "mean_a_year_double_cost": 0.01985059846090601
+   },
+   "outside_2020_2022": {
+    "mean_a_year": 0.009078526362423895,
+    "t": 0.8732397189412541,
+    "ci95": [
+     -0.01129799162850687,
+     0.029455044353354658
+    ],
+    "mean_a_year_double_cost": 0.0036512247935613354,
+    "n": 2248
+   },
+   "next_day_minus_its_constant": {
+    "mean_a_year": 0.01174527251572812,
+    "t": 0.9261135648880197,
+    "ci95": [
+     -0.0131116264368318,
+     0.036602171468288036
+    ],
+    "mean_a_year_double_cost": 0.005555961297450805
+   }
+  }
+ },
+ "replication": {
+  "funds_next_day_1999_2015": {
+   "statistics_only": true,
+   "difference_a_year": 0.021324,
+   "t": 1.558929,
+   "ci95": [
+    -0.005486,
+    0.048134
+   ],
+   "positive": true
+  },
+  "indices_before_the_funds": {
+   "statistics_only": true,
+   "difference_a_year": 0.010371,
+   "t": 1.73621,
+   "ci95": [
+    -0.001337,
+    0.022079
+   ],
+   "positive": true
+  }
+ },
+ "result_doc": "docs/research/next-level/results/dip_overlay/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "hold",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier C, ahead of constant leverage in every sample but within chance and much of it from 2020, so wait for unread days rather than tune on read ones."
+ }
+}

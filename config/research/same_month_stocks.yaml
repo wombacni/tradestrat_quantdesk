@@ -1,0 +1,60 @@
+# same_month_stocks: the constants of the frozen rule
+# (docs/research/next-level/prereg/same_month_stocks.md). Not tunable: a changed value here is a
+# different rule. The grid, the costs and the periods stay in the front matter of the
+# pre-registration and are read from there.
+
+benchmark: SPY
+first_fill: 2005-01-31            # the first month with five earlier years in the store
+shown_separately_from: 2011-01-03 # "2011 on is shown separately" (the 10-year cell is full from then)
+
+eligibility:                      # the set E, on data through D-1
+  min_close_raw: 5.0              # strictly above
+  dollar_volume_days: 60          # all 60 values needed (as mom_div, clarification C11)
+  min_dollar_volume: 20000000     # strictly above, median of the traded dollar volume
+  min_closes: 253
+  years_required: 5               # the coming calendar month in each of the years y-1 to y-5
+
+rule_a:
+  names: 50
+rule_b:
+  shortlist: 40                   # highest 12-1 momentum
+  names: 20                       # of these, highest same-month signal
+  years: 10
+momentum:
+  skip: 21                        # R = P(21) / P(252) - 1, counted in the stock's own closes
+  lookback: 252
+off_season:
+  min_values: 40                  # with fewer the stock ranks last
+
+whole_shares:
+  capital: 100000
+
+delisted_run:                     # registered robustness run (b)
+  first_fill: 2016-01-29
+  verdicts: [same, "same company, other price basis", not testable]
+  max_hole_sessions: 20           # history goes back to the last hole longer than this
+  bad_move: [-0.33, 0.50]         # a daily raw move outside, without a split row: month missing
+  delisting_returns: [0.0, -0.30] # a series that ends while held: the first counts, the second beside it
+
+long_history:
+  cost_a_month: 0.0010            # "less 0.10% a month"
+  papers_sample: [1963-01-31, 2011-12-31]
+  after_papers: 2012-01-31
+  osap:
+    variant: decilesvw
+    robustness_variant: decilesew
+    signals: [MomSeasonShort, MomSeason, MomSeason06YrPlus]
+    top: "10"
+    deciles: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]
+  industries:
+    file: 49_industry_portfolios
+    table: vw_returns_monthly
+    top: 6
+  paper_sort:                     # the check of a published number: 0.70% a month, 1963 to 2011
+    file: 17_industry_portfolios
+    table: vw_returns_monthly
+    years: 20
+    top: 2
+    bottom: 2
+    window: [1963-01-31, 2011-12-31]
+    published_mean_a_month: 0.0070

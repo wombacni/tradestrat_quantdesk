@@ -1,0 +1,32 @@
+# dip_overlay: the constants of the frozen rule
+# (docs/research/next-level/prereg/dip_overlay.md). Not tunable: a changed value here is a
+# different rule. The grid (overlay 0.25, 0.50), the costs and the periods stay in the front
+# matter of the pre-registration and are read from there.
+
+signal:                 # the parent's frozen settings (scripts/realism_lag1.py, FROZEN_MEANREV)
+  entry: 0.15           # state on when IBS is below this
+  exit: 0.5             # state off when IBS is above this
+  hole_minutes: 2       # off when the last bar before the cutoff starts more than this before it
+
+book:
+  extra_cap: 0.5        # the extra exposure at an order is at most this share of the account
+
+parent_sizes: [0.25, 0.5]   # comparison 3: the parent beside T-bills, at each cell's size
+constant_cap: 1.5           # comparison 2, shown: QQQ held at the ceiling
+
+sets:                   # core, signal funds and first session of every data set
+  main:                 # development and locked period, 1-minute bars
+    daily_from: 2015-12-01    # daily bars from here: the next-day form needs one earlier session
+    segments:
+      - {start: 2016-01-04, core: QQQ, funds: [SPY, QQQ]}
+  funds_next_day_1999_2015:
+    segments:
+      - {start: 1999-03-10, core: QQQ, funds: [SPY, QQQ]}
+  indices_before_the_funds:
+    segments:
+      - {start: 1972-01-03, core: "^GSPC", funds: ["^GSPC"]}
+      - {start: 1985-10-01, core: "^NDX", funds: ["^GSPC", "^NDX"]}
+
+random_placements: {draws: 1000, seed: 0}
+without_years: [2020, 2022]   # the years in which the parent earned 96% of its alpha
+line_trials_before: 72        # registered trials of the parent (amendment A13, condition 2)

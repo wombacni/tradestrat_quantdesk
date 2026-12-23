@@ -17,7 +17,7 @@ const ui = fresh(); // kept while the page is open
 // the three things the pills can filter by: address segment -> [ui key, values, label of a value]
 const DIMS = {
   result: ["verdict", VORDER, (v) => VLABEL[v], "Test result"],
-  audit: ["audit", Object.keys(AUDIT), (v) => v.charAt(0).toUpperCase() + v.slice(1), "Audit"],
+  audit: ["audit", Object.keys(AUDIT), (v) => v.charAt(0).toUpperCase() + v.slice(1), "Advice"],
   stage: ["stage", STAGES, (v) => STAGE_LABEL[v], "Stage"],
 };
 const have = { verdict: (r) => r.s.verdict, audit: (r) => r.s.audit?.verdict, stage: (r) => r.s.stage };
@@ -137,7 +137,7 @@ async function open(el, params, ctx) {
       <div class="lb-picks">
         <button type="button" class="pill lb-filter" aria-expanded="false">Filter</button>
         ${sel("sort", "Sort by", null, SORT_ALL.map(([k]) => k), (k) => `Sort: ${SORT_ALL.find((x) => x[0] === k)[1]}`)}
-        <div class="lb-filters">${sel("audit", "Audit verdict", "All audit verdicts", Object.keys(AUDIT), (o) => `Audit: ${o}`)}${sel("family", "Family", "All families", fams)}${sel("uni", "Universe", "All universes", unis)}${sel("col", "Extra column", null, ["", ...EXTRA, "all"], (k) => (k === "" ? "Column: sorted" : k === "all" ? "Column: all" : `Column: ${labelOf(k)}`), "lb-colsel")}</div>
+        <div class="lb-filters">${sel("audit", "Advice of the audit or the lead", "All advice", Object.keys(AUDIT), (o) => `Advice: ${o}`)}${sel("family", "Family", "All families", fams)}${sel("uni", "Universe", "All universes", unis)}${sel("col", "Extra column", null, ["", ...EXTRA, "all"], (k) => (k === "" ? "Column: sorted" : k === "all" ? "Column: all" : `Column: ${labelOf(k)}`), "lb-colsel")}</div>
       </div>
     </div>
     <div class="scroll-x lb-box"><div class="lb-table" role="table" aria-label="Leaderboard">${headRow()}<div class="lb-body" role="rowgroup"></div></div></div>

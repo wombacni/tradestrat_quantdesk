@@ -1,0 +1,549 @@
+{
+ "id": "season_sectors",
+ "reader": "reader-season-sectors",
+ "prereg_sha256": "dea15d77c98e6f619acfef58c6eaee4c9df168f3c2f9631f1d3e8907960a7c0a",
+ "frozen_commit": "0c71d6c2fecd45a124fdd7f79214f5224603e95f",
+ "code_commit_of_the_reads": "07b61706559222794d968bdb071beb7db58ba098",
+ "built_from": "saved paths in data/store/nl_results/season_sectors (not in git)",
+ "stage": "the three replication sets",
+ "full_numbers": "replication_<set>.json (yearly French returns stay outside git)",
+ "periods": {
+  "global_funds": {
+   "first": "2006-10-02",
+   "last": "2026-12-18",
+   "n": 5086,
+   "rule": {
+    "sharpe": 0.463448,
+    "cagr": 0.090275,
+    "largest_loss": -0.495213
+   },
+   "mix": {
+    "sharpe": 0.414902,
+    "cagr": 0.077329,
+    "largest_loss": -0.518841
+   },
+   "reverse": {
+    "sharpe": 0.302205,
+    "cagr": 0.056903,
+    "largest_loss": -0.567265
+   },
+   "benchmark": {
+    "sharpe": 0.537363,
+    "cagr": 0.107659,
+    "largest_loss": -0.551894
+   },
+   "rule_minus_mix": {
+    "sharpe_difference": 0.048545,
+    "lo": -0.091949,
+    "hi": 0.181383,
+    "cagr_difference": 0.012946
+   },
+   "rule_minus_benchmark": {
+    "sharpe_difference": -0.073915,
+    "lo": -0.255225,
+    "hi": 0.093986,
+    "cagr_difference": -0.017383
+   },
+   "rule_minus_reverse": {
+    "sharpe_difference": 0.161243,
+    "lo": -0.107299,
+    "hi": 0.421337,
+    "cagr_difference": 0.033372
+   },
+   "season_spread": {
+    "mean_a_year": 0.031905,
+    "t": 1.224222,
+    "p_two_sided": 0.220925,
+    "n": 5086,
+    "lags": 9,
+    "first": "2006-10-02",
+    "last": "2026-12-18"
+   }
+  },
+  "french_49_1926_2006": {
+   "first": "1926-07-31",
+   "last": "2006-12-31",
+   "n": 966,
+   "rule": {
+    "sharpe": 0.548192,
+    "cagr": 0.134782,
+    "largest_loss": -0.822591
+   },
+   "mix": {
+    "sharpe": 0.463029,
+    "cagr": 0.116285,
+    "largest_loss": -0.818604
+   },
+   "reverse": {
+    "sharpe": 0.321608,
+    "cagr": 0.088613,
+    "largest_loss": -0.828574
+   },
+   "benchmark": {
+    "sharpe": 0.415119,
+    "cagr": 0.101931,
+    "largest_loss": -0.836522
+   },
+   "rule_minus_mix": {
+    "sharpe_difference": 0.085163,
+    "lo": -0.028965,
+    "hi": 0.223846,
+    "cagr_difference": 0.018498
+   },
+   "rule_minus_benchmark": {
+    "sharpe_difference": 0.133073,
+    "lo": -0.01764,
+    "hi": 0.339959,
+    "cagr_difference": 0.032851
+   },
+   "rule_minus_reverse": {
+    "sharpe_difference": 0.226584,
+    "lo": 0.007985,
+    "hi": 0.527887,
+    "cagr_difference": 0.046169
+   },
+   "season_spread": {
+    "mean_a_year": 0.038051,
+    "t": 2.013931,
+    "p_two_sided": 0.044294,
+    "n": 966,
+    "lags": 6,
+    "first": "1926-07-31",
+    "last": "2006-12-31"
+   }
+  },
+  "french_49_2007_2026": {
+   "first": "2007-01-31",
+   "last": "2026-10-31",
+   "n": 238,
+   "rule": {
+    "sharpe": 0.519699,
+    "cagr": 0.102724,
+    "largest_loss": -0.50232
+   },
+   "mix": {
+    "sharpe": 0.586884,
+    "cagr": 0.107374,
+    "largest_loss": -0.496891
+   },
+   "reverse": {
+    "sharpe": 0.486531,
+    "cagr": 0.096998,
+    "largest_loss": -0.507911
+   },
+   "benchmark": {
+    "sharpe": 0.641112,
+    "cagr": 0.109447,
+    "largest_loss": -0.503117
+   },
+   "rule_minus_mix": {
+    "sharpe_difference": -0.067185,
+    "lo": -0.317802,
+    "hi": 0.192278,
+    "cagr_difference": -0.00465
+   },
+   "rule_minus_benchmark": {
+    "sharpe_difference": -0.121414,
+    "lo": -0.462303,
+    "hi": 0.218552,
+    "cagr_difference": -0.006722
+   },
+   "rule_minus_reverse": {
+    "sharpe_difference": 0.033167,
+    "lo": -0.449469,
+    "hi": 0.511206,
+    "cagr_difference": 0.005726
+   },
+   "season_spread": {
+    "mean_a_year": 0.004696,
+    "t": 0.103597,
+    "p_two_sided": 0.917577,
+    "n": 238,
+    "lags": 4,
+    "first": "2007-01-31",
+    "last": "2026-10-31"
+   }
+  },
+  "french_49_1926_1989": {
+   "first": "1926-07-31",
+   "last": "1989-12-31",
+   "n": 762,
+   "rule": {
+    "sharpe": 0.449077,
+    "cagr": 0.11447,
+    "largest_loss": -0.822591
+   },
+   "mix": {
+    "sharpe": 0.440126,
+    "cagr": 0.113821,
+    "largest_loss": -0.818604
+   },
+   "reverse": {
+    "sharpe": 0.379181,
+    "cagr": 0.104257,
+    "largest_loss": -0.828574
+   },
+   "benchmark": {
+    "sharpe": 0.399418,
+    "cagr": 0.099931,
+    "largest_loss": -0.836522
+   },
+   "rule_minus_mix": {
+    "sharpe_difference": 0.008951,
+    "lo": -0.077322,
+    "hi": 0.085962,
+    "cagr_difference": 0.000649
+   },
+   "rule_minus_benchmark": {
+    "sharpe_difference": 0.049658,
+    "lo": -0.065674,
+    "hi": 0.163225,
+    "cagr_difference": 0.014539
+   },
+   "rule_minus_reverse": {
+    "sharpe_difference": 0.069896,
+    "lo": -0.08543,
+    "hi": 0.233401,
+    "cagr_difference": 0.010213
+   },
+   "season_spread": {
+    "mean_a_year": 0.005255,
+    "t": 0.273244,
+    "p_two_sided": 0.78474,
+    "n": 762,
+    "lags": 6,
+    "first": "1926-07-31",
+    "last": "1989-12-31"
+   }
+  },
+  "french_49_1990_2006": {
+   "first": "1990-01-31",
+   "last": "2006-12-31",
+   "n": 204,
+   "rule": {
+    "sharpe": 1.116842,
+    "cagr": 0.213985,
+    "largest_loss": -0.201573
+   },
+   "mix": {
+    "sharpe": 0.643341,
+    "cagr": 0.125537,
+    "largest_loss": -0.251397
+   },
+   "reverse": {
+    "sharpe": 0.030536,
+    "cagr": 0.032113,
+    "largest_loss": -0.634631
+   },
+   "benchmark": {
+    "sharpe": 0.514358,
+    "cagr": 0.109435,
+    "largest_loss": -0.449947
+   },
+   "rule_minus_mix": {
+    "sharpe_difference": 0.473501,
+    "lo": 0.176228,
+    "hi": 0.755897,
+    "cagr_difference": 0.088448
+   },
+   "rule_minus_benchmark": {
+    "sharpe_difference": 0.602483,
+    "lo": 0.141166,
+    "hi": 1.038002,
+    "cagr_difference": 0.10455
+   },
+   "rule_minus_reverse": {
+    "sharpe_difference": 1.086306,
+    "lo": 0.586143,
+    "hi": 1.584392,
+    "cagr_difference": 0.181872
+   },
+   "season_spread": {
+    "mean_a_year": 0.160556,
+    "t": 3.631783,
+    "p_two_sided": 0.000356,
+    "n": 204,
+    "lags": 4,
+    "first": "1990-01-31",
+    "last": "2006-12-31"
+   }
+  },
+  "french_17_1926_2006": {
+   "first": "1926-07-01",
+   "last": "2006-12-29",
+   "n": 21371,
+   "rule": {
+    "sharpe": 0.556985,
+    "cagr": 0.120454,
+    "largest_loss": -0.846259
+   },
+   "mix": {
+    "sharpe": 0.479884,
+    "cagr": 0.103173,
+    "largest_loss": -0.829612
+   },
+   "reverse": {
+    "sharpe": 0.316938,
+    "cagr": 0.075917,
+    "largest_loss": -0.826118
+   },
+   "benchmark": {
+    "sharpe": 0.433371,
+    "cagr": 0.095273,
+    "largest_loss": -0.84074
+   },
+   "rule_minus_mix": {
+    "sharpe_difference": 0.077102,
+    "lo": -0.012522,
+    "hi": 0.175939,
+    "cagr_difference": 0.017281
+   },
+   "rule_minus_benchmark": {
+    "sharpe_difference": 0.123614,
+    "lo": 0.010781,
+    "hi": 0.244041,
+    "cagr_difference": 0.025181
+   },
+   "rule_minus_reverse": {
+    "sharpe_difference": 0.240047,
+    "lo": 0.048235,
+    "hi": 0.450542,
+    "cagr_difference": 0.044537
+   },
+   "season_spread": {
+    "mean_a_year": 0.040228,
+    "t": 3.042724,
+    "p_two_sided": 0.002347,
+    "n": 21371,
+    "lags": 13,
+    "first": "1926-07-01",
+    "last": "2006-12-29"
+   }
+  },
+  "french_17_2007_2026": {
+   "first": "2007-01-03",
+   "last": "2026-10-30",
+   "n": 4989,
+   "rule": {
+    "sharpe": 0.61162,
+    "cagr": 0.133074,
+    "largest_loss": -0.521579
+   },
+   "mix": {
+    "sharpe": 0.577918,
+    "cagr": 0.114425,
+    "largest_loss": -0.509075
+   },
+   "reverse": {
+    "sharpe": 0.415936,
+    "cagr": 0.08387,
+    "largest_loss": -0.535507
+   },
+   "benchmark": {
+    "sharpe": 0.546103,
+    "cagr": 0.110234,
+    "largest_loss": -0.545655
+   },
+   "rule_minus_mix": {
+    "sharpe_difference": 0.033702,
+    "lo": -0.156517,
+    "hi": 0.224849,
+    "cagr_difference": 0.01865
+   },
+   "rule_minus_benchmark": {
+    "sharpe_difference": 0.065517,
+    "lo": -0.17548,
+    "hi": 0.314654,
+    "cagr_difference": 0.02284
+   },
+   "rule_minus_reverse": {
+    "sharpe_difference": 0.195684,
+    "lo": -0.174388,
+    "hi": 0.595937,
+    "cagr_difference": 0.049204
+   },
+   "season_spread": {
+    "mean_a_year": 0.046471,
+    "t": 1.187977,
+    "p_two_sided": 0.234899,
+    "n": 4989,
+    "lags": 9,
+    "first": "2007-01-03",
+    "last": "2026-10-30"
+   }
+  },
+  "french_17_1926_1989": {
+   "first": "1926-07-01",
+   "last": "1989-12-29",
+   "n": 17084,
+   "rule": {
+    "sharpe": 0.489827,
+    "cagr": 0.106406,
+    "largest_loss": -0.846259
+   },
+   "mix": {
+    "sharpe": 0.45366,
+    "cagr": 0.097984,
+    "largest_loss": -0.829612
+   },
+   "reverse": {
+    "sharpe": 0.349856,
+    "cagr": 0.080575,
+    "largest_loss": -0.826118
+   },
+   "benchmark": {
+    "sharpe": 0.421801,
+    "cagr": 0.091959,
+    "largest_loss": -0.84074
+   },
+   "rule_minus_mix": {
+    "sharpe_difference": 0.036166,
+    "lo": -0.056172,
+    "hi": 0.134544,
+    "cagr_difference": 0.008422
+   },
+   "rule_minus_benchmark": {
+    "sharpe_difference": 0.068026,
+    "lo": -0.036618,
+    "hi": 0.184247,
+    "cagr_difference": 0.014447
+   },
+   "rule_minus_reverse": {
+    "sharpe_difference": 0.139971,
+    "lo": -0.046043,
+    "hi": 0.349174,
+    "cagr_difference": 0.025831
+   },
+   "season_spread": {
+    "mean_a_year": 0.02324,
+    "t": 1.805789,
+    "p_two_sided": 0.070969,
+    "n": 17084,
+    "lags": 12,
+    "first": "1926-07-01",
+    "last": "1989-12-29"
+   }
+  },
+  "french_17_1990_2006": {
+   "first": "1990-01-02",
+   "last": "2006-12-29",
+   "n": 4287,
+   "rule": {
+    "sharpe": 0.835455,
+    "cagr": 0.178232,
+    "largest_loss": -0.343556
+   },
+   "mix": {
+    "sharpe": 0.602891,
+    "cagr": 0.124095,
+    "largest_loss": -0.429592
+   },
+   "reverse": {
+    "sharpe": 0.17994,
+    "cagr": 0.057555,
+    "largest_loss": -0.590081
+   },
+   "benchmark": {
+    "sharpe": 0.482807,
+    "cagr": 0.108578,
+    "largest_loss": -0.492256
+   },
+   "rule_minus_mix": {
+    "sharpe_difference": 0.232564,
+    "lo": -0.058513,
+    "hi": 0.518914,
+    "cagr_difference": 0.054137
+   },
+   "rule_minus_benchmark": {
+    "sharpe_difference": 0.352648,
+    "lo": 0.046461,
+    "hi": 0.665083,
+    "cagr_difference": 0.069654
+   },
+   "rule_minus_reverse": {
+    "sharpe_difference": 0.655515,
+    "lo": 0.11651,
+    "hi": 1.174549,
+    "cagr_difference": 0.120677
+   },
+   "season_spread": {
+    "mean_a_year": 0.107927,
+    "t": 2.628084,
+    "p_two_sided": 0.008617,
+    "n": 4287,
+    "lags": 9,
+    "first": "1990-01-02",
+    "last": "2006-12-29"
+   }
+  }
+ },
+ "readings": {
+  "french_49_paper_lists": {
+   "judged_on": "after_sample_2007_on",
+   "season_spread_a_year": 0.004696,
+   "t": 0.103597,
+   "n": 238,
+   "criterion_6_same_sign_and_t_1_5": false,
+   "falsifier_2_not_positive_after_the_sample": false,
+   "condition_season_spread_positive_after_2006": true
+  },
+  "french_17_named_sectors": {
+   "judged_on": "after_sample_2007_on",
+   "season_spread_a_year": 0.046471,
+   "t": 1.187977,
+   "n": 4989,
+   "criterion_6_same_sign_and_t_1_5": false
+  },
+  "global_sector_funds": {
+   "judged_on": "whole set",
+   "season_spread_a_year": 0.031905,
+   "t": 1.224222,
+   "n": 5086,
+   "criterion_6_same_sign_and_t_1_5": false
+  }
+ },
+ "reproduction_of_table_6": {
+  "1926-07-31:2006-12-31": {
+   "months": 966,
+   "ours": {
+    "mean": 1.320066,
+    "sd": 5.932977,
+    "winter": 1.600817,
+    "summer": 1.040475
+   },
+   "published": {
+    "mean": 1.08,
+    "sd": 5.71,
+    "winter": 1.34,
+    "summer": 0.82
+   },
+   "difference": {
+    "mean": 0.240066,
+    "sd": 0.222977,
+    "winter": 0.260817,
+    "summer": 0.220475
+   }
+  },
+  "1990-01-31:2006-12-31": {
+   "months": 204,
+   "ours": {
+    "mean": 1.855804,
+    "sd": 4.401146,
+    "winter": 2.480353,
+    "summer": 1.231255
+   },
+   "published": {
+    "mean": 1.63,
+    "sd": 4.29,
+    "winter": 2.2,
+    "summer": 1.06
+   },
+   "difference": {
+    "mean": 0.225804,
+    "sd": 0.111146,
+    "winter": 0.280353,
+    "summer": 0.171255
+   }
+  }
+ }
+}

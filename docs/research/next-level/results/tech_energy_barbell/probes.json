@@ -1,0 +1,840 @@
+[
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 1
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 2
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 3
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 4
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 5
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 6
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 7
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 8
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 9
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 10
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 11
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "cells",
+  "params": {
+   "rebalance_month": 12
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLB+XLE"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLB+XLF"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLB+XLI"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLB+XLK"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLB+XLP"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLB+XLU"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLB+XLV"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLB+XLY"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLE+XLF"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLE+XLI"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLE+XLK"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLE+XLP"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLE+XLU"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLE+XLV"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLE+XLY"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLF+XLI"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLF+XLK"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLF+XLP"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLF+XLU"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLF+XLV"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLF+XLY"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLI+XLK"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLI+XLP"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLI+XLU"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLI+XLV"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLI+XLY"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLK+XLP"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLK+XLU"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLK+XLV"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLK+XLY"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLP+XLU"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLP+XLV"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLP+XLY"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLU+XLV"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLU+XLY"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "pairs",
+  "params": {
+   "pair": "XLV+XLY"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "benchmark",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 1
+ },
+ {
+  "book": "shown",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 1
+ },
+ {
+  "book": "equal_weight",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "book": "never_reset",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 1
+ },
+ {
+  "book": "past_pair",
+  "params": {},
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ }
+]

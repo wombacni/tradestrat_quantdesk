@@ -1,0 +1,50 @@
+{
+ "command": "python scripts/nl/tests_season_sectors/finish_reader.py --record (from the saved paths of run_dev.py, run_locked.py and run_replication.py)",
+ "data_source": "Local research store: Yahoo daily adjusted closes of the sector funds and SPY (ext/etf_daily), T-bill rate FRED DTB3",
+ "dataset": "ext/etf_daily, total return (dividends included)",
+ "run_date": "2026-12-23",
+ "git_sha": "65ac021f9840deb6ec6aa411675e15cc12415b97",
+ "universe": "XLI, XLB, XLY from November to April; XLP, XLV, XLU from May to October (Select Sector SPDR funds)",
+ "candidate": "season_sectors",
+ "known_biases": [
+  "Not blind: the funds' history is public and earlier sector tests of the desk had read these funds to 2026.",
+  "1999 to 2006 lies inside the sample of the paper the rule comes from.",
+  "XLY changed in September 2018 (Amazon's weight rose, media moved out)."
+ ],
+ "lag": 1,
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "returns_source": "grid_average path: ret = positions + interest on idle cash - trading cost (total return); ret_2x and ret_gross are the same path at double and at zero trading cost; rf is the T-bill return",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": null,
+  "share_of_days": 0.0,
+  "longest_run_days": 0,
+  "licensed_source": false,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row, when the holdings are not known, or when the source is licensed",
+  "publish_daily": true
+ },
+ "costs": {
+  "bps": 5.0,
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025
+ },
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "missing": "error",
+  "ppy": 252,
+  "bps": 5.0,
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025,
+  "kind": "dev",
+  "execution": null,
+  "eval_start": "1998-12-22",
+  "eval_end": "2018-12-31",
+  "cells": 4
+ },
+ "prereg": "docs/research/next-level/prereg/season_sectors.md",
+ "prereg_sha256": "dea15d77c98e6f619acfef58c6eaee4c9df168f3c2f9631f1d3e8907960a7c0a",
+ "reader": "reader-season-sectors",
+ "result": "docs/research/next-level/results/season_sectors/RESULT.md"
+}

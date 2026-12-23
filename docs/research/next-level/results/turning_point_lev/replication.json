@@ -1,0 +1,239 @@
+{
+ "id": "turning_point_lev",
+ "reader": "reader-turning-point",
+ "prereg_sha256": "3f3f2d88da11f2288af67e106e047a99814a1da9b5861b3d8a18e9e7ee1cf829",
+ "code": {
+  "commit": "5858ff80c4f9f0c8a1da8e2152b93f64d48ca393",
+  "uncommitted": []
+ },
+ "stage": "replication verdict",
+ "series": 10,
+ "complete": true,
+ "loss_readings_hold": {
+  "US_MARKET": true,
+  "^IXIC": true,
+  "^NDX": true,
+  "^N225": true,
+  "^GSPTSE": true,
+  "^FTSE": false,
+  "^AORD": false,
+  "^HSI": false,
+  "^GDAXI": false,
+  "^STI": false
+ },
+ "series_holding": 5,
+ "series_needed": 6,
+ "decisive_series": "US_MARKET",
+ "a_loss_readings": false,
+ "b_sign_test": {
+  "clusters": 18,
+  "wins": 12,
+  "p_one_sided": 0.118942,
+  "level": 0.05,
+  "holds": false
+ },
+ "clusters": [
+  {
+   "first": "1929-09-04",
+   "last": "1932-07-08",
+   "series": [
+    "US_MARKET"
+   ],
+   "wins": 1,
+   "losses": 0,
+   "rule_wins": true
+  },
+  {
+   "first": "1946-05-31",
+   "last": "1947-05-17",
+   "series": [
+    "US_MARKET"
+   ],
+   "wins": 1,
+   "losses": 0,
+   "rule_wins": true
+  },
+  {
+   "first": "1957-07-16",
+   "last": "1957-10-22",
+   "series": [
+    "US_MARKET"
+   ],
+   "wins": 1,
+   "losses": 0,
+   "rule_wins": true
+  },
+  {
+   "first": "1961-12-13",
+   "last": "1962-06-26",
+   "series": [
+    "US_MARKET"
+   ],
+   "wins": 1,
+   "losses": 0,
+   "rule_wins": true
+  },
+  {
+   "first": "1966-02-10",
+   "last": "1967-12-14",
+   "series": [
+    "US_MARKET",
+    "^N225"
+   ],
+   "wins": 2,
+   "losses": 0,
+   "rule_wins": true
+  },
+  {
+   "first": "1970-04-07",
+   "last": "1970-05-27",
+   "series": [
+    "^N225"
+   ],
+   "wins": 0,
+   "losses": 1,
+   "rule_wins": false
+  },
+  {
+   "first": "1971-08-16",
+   "last": "1971-08-24",
+   "series": [
+    "^N225"
+   ],
+   "wins": 0,
+   "losses": 1,
+   "rule_wins": false
+  },
+  {
+   "first": "1973-01-12",
+   "last": "1974-10-09",
+   "series": [
+    "^IXIC",
+    "^N225"
+   ],
+   "wins": 2,
+   "losses": 0,
+   "rule_wins": true
+  },
+  {
+   "first": "1978-09-14",
+   "last": "1978-11-14",
+   "series": [
+    "^IXIC"
+   ],
+   "wins": 1,
+   "losses": 0,
+   "rule_wins": true
+  },
+  {
+   "first": "1980-02-11",
+   "last": "1980-03-27",
+   "series": [
+    "^IXIC"
+   ],
+   "wins": 1,
+   "losses": 0,
+   "rule_wins": true
+  },
+  {
+   "first": "1980-12-01",
+   "last": "1982-08-13",
+   "series": [
+    "^GSPTSE",
+    "^IXIC"
+   ],
+   "wins": 2,
+   "losses": 0,
+   "rule_wins": true
+  },
+  {
+   "first": "1983-06-27",
+   "last": "1984-07-25",
+   "series": [
+    "^IXIC"
+   ],
+   "wins": 1,
+   "losses": 0,
+   "rule_wins": true
+  },
+  {
+   "first": "1987-07-17",
+   "last": "1987-11-11",
+   "series": [
+    "^AORD",
+    "^FTSE",
+    "^GSPTSE",
+    "^IXIC",
+    "^N225",
+    "^NDX"
+   ],
+   "wins": 4,
+   "losses": 2,
+   "rule_wins": true
+  },
+  {
+   "first": "1989-05-16",
+   "last": "1989-06-05",
+   "series": [
+    "^HSI"
+   ],
+   "wins": 0,
+   "losses": 1,
+   "rule_wins": false
+  },
+  {
+   "first": "1989-10-10",
+   "last": "1992-08-18",
+   "series": [
+    "^GDAXI",
+    "^HSI",
+    "^IXIC",
+    "^N225",
+    "^NDX",
+    "^STI"
+   ],
+   "wins": 4,
+   "losses": 2,
+   "rule_wins": true
+  },
+  {
+   "first": "1992-11-13",
+   "last": "1992-12-03",
+   "series": [
+    "^HSI"
+   ],
+   "wins": 0,
+   "losses": 1,
+   "rule_wins": false
+  },
+  {
+   "first": "1994-01-05",
+   "last": "1994-12-12",
+   "series": [
+    "^AORD",
+    "^HSI"
+   ],
+   "wins": 1,
+   "losses": 1,
+   "rule_wins": false
+  },
+  {
+   "first": "1998-07-21",
+   "last": "1998-10-08",
+   "series": [
+    "^IXIC",
+    "^NDX"
+   ],
+   "wins": 1,
+   "losses": 1,
+   "rule_wins": false
+  }
+ ],
+ "loss_claim": "falsified",
+ "growth_interval_below_zero": {
+  "US_MARKET": false,
+  "development": false
+ },
+ "insurance_at_a_price_not_a_strategy": false,
+ "missing": []
+}

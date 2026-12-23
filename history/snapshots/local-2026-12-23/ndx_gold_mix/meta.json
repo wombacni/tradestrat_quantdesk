@@ -1,0 +1,64 @@
+{
+ "command": "python scripts/nl/tests_ndx_gold_mix/finish_reader.py --record (from the saved paths of run_dev.py, run_locked.py and run_replication.py)",
+ "data_source": "Local research store: Yahoo daily adjusted closes of QQQ and GLD (ext/etf_daily), T-bill rate FRED DTB3",
+ "dataset": "ext/etf_daily, total return (dividends included)",
+ "run_date": "2026-12-23",
+ "git_sha": "07b61706559222794d968bdb071beb7db58ba098",
+ "universe": "QQQ (Nasdaq-100) and GLD (gold), 50% each",
+ "candidate": "ndx_gold_mix",
+ "known_biases": [
+  "Not blind: the funds' history is public, earlier records of the desk had read QQQ and GLD to 2026, and the idea was taken up after gold's strong years.",
+  "Gold's strong years to 2011 lie inside the development period.",
+  "From 1971 the Nasdaq series are price indices without dividends; the whole lead over them in return per unit of risk comes from 1971 to 1979, when gold was repriced."
+ ],
+ "lag": 1,
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "returns_source": "grid_average path: ret = positions + interest on idle cash - trading cost (total return); ret_2x and ret_gross are the same path at double and at zero trading cost; rf is the T-bill return",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": null,
+  "share_of_days": 0.0,
+  "longest_run_days": 0,
+  "licensed_source": false,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row, when the holdings are not known, or when the source is licensed",
+  "publish_daily": true
+ },
+ "costs": {
+  "bps": {
+   "QQQ": 2.0,
+   "GLD": 2.0,
+   "SPY": 2.0,
+   "TLT": 2.0,
+   "XLK": 5.0,
+   "XLE": 5.0
+  },
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025
+ },
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "missing": "error",
+  "ppy": 252,
+  "bps": {
+   "QQQ": 2.0,
+   "GLD": 2.0,
+   "SPY": 2.0,
+   "TLT": 2.0,
+   "XLK": 5.0,
+   "XLE": 5.0
+  },
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025,
+  "kind": "dev",
+  "execution": null,
+  "eval_start": "2004-11-18",
+  "eval_end": "2018-12-31",
+  "cells": 12
+ },
+ "prereg": "docs/research/next-level/prereg/ndx_gold_mix.md",
+ "prereg_sha256": "b71f36ef1c7b177d6fd728f1194dea3f0631b23a5795598fc55311f4a135e48c",
+ "reader": "reader-ndx-gold",
+ "result": "docs/research/next-level/results/ndx_gold_mix/RESULT.md"
+}

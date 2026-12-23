@@ -1,0 +1,278 @@
+[
+ {
+  "symbol": "SPY",
+  "row": "cells",
+  "params": {
+   "form": "published",
+   "scale": 1.0
+  },
+  "passed": true,
+  "reacts": true,
+  "must_react": true,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "symbol": "SPY",
+  "row": "cells",
+  "params": {
+   "form": "published",
+   "scale": 0.5
+  },
+  "passed": true,
+  "reacts": true,
+  "must_react": true,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "symbol": "SPY",
+  "row": "cells",
+  "params": {
+   "form": "floor",
+   "scale": 1.0
+  },
+  "passed": true,
+  "reacts": true,
+  "must_react": true,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "symbol": "SPY",
+  "row": "cells",
+  "params": {
+   "form": "floor",
+   "scale": 0.5
+  },
+  "passed": true,
+  "reacts": true,
+  "must_react": true,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "symbol": "SPY",
+  "row": "average",
+  "params": {
+   "scale": 1.0
+  },
+  "passed": true,
+  "reacts": true,
+  "must_react": true,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "symbol": "SPY",
+  "row": "average",
+  "params": {
+   "scale": 0.5
+  },
+  "passed": true,
+  "reacts": true,
+  "must_react": true,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "symbol": "SPY",
+  "row": "constant",
+  "params": {
+   "exposure": 1.3
+  },
+  "passed": true,
+  "reacts": true,
+  "must_react": false,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "symbol": "SPY",
+  "row": "index",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "must_react": false,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 1
+ },
+ {
+  "symbol": "QQQ",
+  "row": "cells",
+  "params": {
+   "form": "published",
+   "scale": 1.0
+  },
+  "passed": true,
+  "reacts": true,
+  "must_react": true,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "symbol": "QQQ",
+  "row": "cells",
+  "params": {
+   "form": "published",
+   "scale": 0.5
+  },
+  "passed": true,
+  "reacts": true,
+  "must_react": true,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "symbol": "QQQ",
+  "row": "cells",
+  "params": {
+   "form": "floor",
+   "scale": 1.0
+  },
+  "passed": true,
+  "reacts": true,
+  "must_react": true,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "symbol": "QQQ",
+  "row": "cells",
+  "params": {
+   "form": "floor",
+   "scale": 0.5
+  },
+  "passed": true,
+  "reacts": true,
+  "must_react": true,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "symbol": "QQQ",
+  "row": "average",
+  "params": {
+   "scale": 1.0
+  },
+  "passed": true,
+  "reacts": true,
+  "must_react": true,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "symbol": "QQQ",
+  "row": "average",
+  "params": {
+   "scale": 0.5
+  },
+  "passed": true,
+  "reacts": true,
+  "must_react": true,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "symbol": "QQQ",
+  "row": "constant",
+  "params": {
+   "exposure": 1.3
+  },
+  "passed": true,
+  "reacts": true,
+  "must_react": false,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 12
+ },
+ {
+  "symbol": "QQQ",
+  "row": "index",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "must_react": false,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "cuts": 1
+ }
+]

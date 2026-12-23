@@ -1,0 +1,38 @@
+# turning_point_lev: the constants of the frozen rule
+# (docs/research/next-level/prereg/turning_point_lev.md). Not tunable: a changed value here is a
+# different rule. The grid, the costs and the periods stay in the front matter of the
+# pre-registration and are read from there.
+
+lookback_long: 252                # sessions of the slow sign (S12)
+lookback_short: 21                # sessions of the fast sign (S1)
+average_days: 200                 # comparison 4: closes in the average
+
+exposure:                         # at scale 1.0; a cell holds 1 + scale x (x - 1)
+  published: {bull: 2.0, correction: 1.0, rebound: 1.0, bear: 0.0}
+  floor: {bull: 2.0, correction: 1.0, rebound: 1.0, bear: 1.0}
+average_exposure: {above: 2.0, below: 1.0}    # the 200-day rule at scale 1.0
+
+funds:
+  headline: SPY
+  beside: QQQ                     # the same cells, robustness rows against QQQ
+  exchange: XNYS                  # its holiday rules say whether the last day of the data ends a month
+
+constants_decimals: 2             # k and b are rounded to 0.01 before they are used
+financing_scenario: 0.010         # comparison 5: T-bill plus 1.0%, derived from the base path
+
+episode_loss: 0.20                # a 1-times drawdown counts from this loss
+worst_share: 0.05                 # "the worst 5% of months"
+sign_test_p: 0.05
+series_needed: 6                  # falsifier (a): of the ten replication series
+
+french:
+  model: ff3                      # f-f_research_data_factors_daily: Mkt-RF, RF
+  market: US_MARKET               # Mkt-RF plus RF, chained
+
+replication:                      # set name: its series
+  us_market_1927_1968: [US_MARKET]
+  nasdaq_composite_1972_1999: ["^IXIC"]
+  nasdaq_100_1986_1999: ["^NDX"]
+  non_us_before_1995: ["^N225", "^GSPTSE", "^FTSE", "^AORD", "^HSI", "^GDAXI", "^STI"]
+decisive_series: US_MARKET        # falsifier (a) also needs this one
+side_read: us_market_1969_1992

@@ -1,0 +1,438 @@
+[
+ {
+  "book": "rule_a",
+  "params": {
+   "years": 5
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume_traded": true,
+   "bad_move": false,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 14
+ },
+ {
+  "book": "rule_a",
+  "params": {
+   "years": 10
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume_traded": true,
+   "bad_move": false,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 14
+ },
+ {
+  "book": "rule_b",
+  "params": {},
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume_traded": true,
+   "bad_move": false,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 14
+ },
+ {
+  "book": "off_season",
+  "params": {
+   "years": 5
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 8 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume_traded": true,
+   "bad_move": false,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 8
+ },
+ {
+  "book": "off_season",
+  "params": {
+   "years": 10
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 8 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume_traded": true,
+   "bad_move": false,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 8
+ },
+ {
+  "book": "benchmark",
+  "params": {},
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": false,
+   "member": false,
+   "close_raw": false,
+   "dollar_volume_traded": false,
+   "bad_move": false,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 1
+ },
+ {
+  "book": "equal_weight",
+  "params": {},
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 8 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": false,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume_traded": true,
+   "bad_move": false,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 8
+ },
+ {
+  "book": "momentum_50",
+  "params": {
+   "n": 50
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 8 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume_traded": true,
+   "bad_move": false,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 8
+ },
+ {
+  "book": "momentum_20",
+  "params": {
+   "n": 20
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 8 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume_traded": true,
+   "bad_move": false,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 8
+ },
+ {
+  "book": "shortlist_rest",
+  "params": {},
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 8 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume_traded": true,
+   "bad_move": false,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 8
+ },
+ {
+  "book": "shortlist_all",
+  "params": {},
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 8 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume_traded": true,
+   "bad_move": false,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 8
+ },
+ {
+  "book": "delisted_rule_a",
+  "params": {
+   "years": 5
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 8 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume_traded": true,
+   "bad_move": true,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 8
+ },
+ {
+  "book": "delisted_rule_a",
+  "params": {
+   "years": 10
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 8 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume_traded": true,
+   "bad_move": true,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 8
+ },
+ {
+  "book": "delisted_off_season",
+  "params": {
+   "years": 5
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 8 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume_traded": true,
+   "bad_move": true,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 8
+ },
+ {
+  "book": "delisted_off_season",
+  "params": {
+   "years": 10
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 8 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume_traded": true,
+   "bad_move": true,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 8
+ },
+ {
+  "book": "delisted_equal_weight",
+  "params": {},
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 8 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'dollar_volume_traded' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'bad_move' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "reacts_to": {
+   "prices": false,
+   "member": true,
+   "close_raw": true,
+   "dollar_volume_traded": true,
+   "bad_move": true,
+   "factors": false
+  },
+  "errors": [],
+  "cuts": 8
+ }
+]

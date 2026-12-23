@@ -1,0 +1,41 @@
+{
+ "id": "ndx_gold_mix",
+ "reader": "reader-ndx-gold",
+ "cell": "rebalance_month 1",
+ "capital": 100000,
+ "window": [
+  "2004-11-18",
+  "2018-12-31"
+ ],
+ "sharpe": 0.680712,
+ "comparison": {
+  "tracking_difference": -0.000304,
+  "tracking_error": 0.000404,
+  "correlation": 0.999997,
+  "mean_abs_weight_error": 0.000446,
+  "targets_rounded_to_zero": 0,
+  "nonzero_targets": 30,
+  "cash_drag": 0.001975
+ },
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "missing": "error",
+  "ppy": 252,
+  "capital": 100000.0,
+  "delisting": {},
+  "bps": {
+   "QQQ": 2.0,
+   "GLD": 2.0,
+   "SPY": 2.0,
+   "TLT": 2.0,
+   "XLK": 5.0,
+   "XLE": 5.0
+  },
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025,
+  "kind": "dev",
+  "eval_start": "2004-11-18",
+  "eval_end": "2018-12-31"
+ }
+}

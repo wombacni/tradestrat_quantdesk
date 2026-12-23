@@ -1,0 +1,260 @@
+{
+ "inputs": {
+  "candidate": "season_sectors",
+  "role": "alpha",
+  "has_published_evidence": true,
+  "needs_factors": false,
+  "n_cells": 4,
+  "prior_confirmed": null,
+  "lag": 1,
+  "execution": null,
+  "intraday_probe": null,
+  "sharpe": 0.530908,
+  "sharpe_lo": 0.167982,
+  "sharpe_hi": 0.97763,
+  "sharpe_2x": 0.519471,
+  "alpha_t_benchmark": 1.885014,
+  "alpha_t_factors": 1.24608,
+  "mix_gain": null,
+  "mix_gain_lo": null,
+  "mix_gain_hi": null,
+  "mix_base": null,
+  "alpha_t_needed": null,
+  "dsr": 0.92026,
+  "n_trials": 27,
+  "dsr_programme": 1.9e-05,
+  "n_trials_programme": 3062,
+  "pbo": null,
+  "pbo_gate": false,
+  "locked_sharpe": 0.517917,
+  "locked_reads": 1,
+  "replications": [
+   {
+    "name": "french_49_paper_lists",
+    "sharpe": 0.024189,
+    "t": 0.103597,
+    "counts": true
+   },
+   {
+    "name": "french_17_named_sectors",
+    "sharpe": 0.26556,
+    "t": 1.187977,
+    "counts": true
+   },
+   {
+    "name": "global_sector_funds",
+    "sharpe": 0.276178,
+    "t": 1.224222,
+    "counts": true
+   }
+  ],
+  "plateau_share": 1.0,
+  "total_excess": 3.801302,
+  "year_share": 0.150809,
+  "total_without_best": 1.478365,
+  "best_dropped": "10 days",
+  "unit": "year",
+  "tradable_declared": null,
+  "whole_share_sharpe": null,
+  "reimpl_correlation": null,
+  "reimpl_sharpe_gap": null,
+  "max_tier": "B",
+  "conditions": [
+   [
+    "beats_all_year_mix_in_development_and_locked",
+    false
+   ],
+   [
+    "season_spread_positive_after_2006",
+    true
+   ]
+  ]
+ },
+ "check": {
+  "candidate": "season_sectors",
+  "tier": "C",
+  "tier_with_pbo_gate": "C",
+  "criteria": {
+   "1": {
+    "name": "economic reason and prior evidence",
+    "passed": null,
+    "numbers": {
+     "prior_confirmed": null,
+     "has_published_evidence": true
+    },
+    "threshold": "economic reason and evidence older than the test, or an equal prior",
+    "sentence": "Not shown (evidence missing): published evidence listed, judgement: None."
+   },
+   "2": {
+    "name": "net Sharpe interval above zero",
+    "passed": true,
+    "numbers": {
+     "sharpe": 0.530908,
+     "lo": 0.167982,
+     "hi": 0.97763,
+     "sharpe_double_cost": 0.519471,
+     "lag": 1,
+     "execution": null,
+     "intraday_probe": null
+    },
+    "threshold": "lag 1 (or a probed price from before 15:40), 95% interval above 0 and Sharpe at double cost above 0",
+    "sentence": "Passed: Sharpe 0.53 (95% 0.17 to 0.98), at double cost 0.52, lag 1."
+   },
+   "3": {
+    "name": "adds something",
+    "passed": false,
+    "numbers": {
+     "alpha_t_benchmark": 1.885014,
+     "alpha_t_factors": 1.24608,
+     "mix_gain": null,
+     "mix_gain_lo": null,
+     "mix_gain_hi": null,
+     "mix_base": null
+    },
+    "threshold": "Newey-West alpha t >= 2.0",
+    "sentence": "Failed: alpha t 1.89 against the benchmark (needed 2.0); reported only: 1.25 against the factors."
+   },
+   "4": {
+    "name": "survives the trial count",
+    "passed": false,
+    "numbers": {
+     "dsr": 0.92026,
+     "n_trials": 27,
+     "dsr_programme": 1.9e-05,
+     "n_trials_programme": 3062,
+     "n_cells": 4,
+     "pbo": null,
+     "pbo_applies": false,
+     "pbo_gate": false,
+     "passed_with_pbo_gate": false
+    },
+    "threshold": "deflated Sharpe >= 0.95",
+    "sentence": "Failed: deflated Sharpe 0.92 on 27 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3062 trials of the programme the deflated Sharpe is 0.00."
+   },
+   "5": {
+    "name": "locked period",
+    "passed": true,
+    "numbers": {
+     "locked_sharpe": 0.517917,
+     "development_sharpe": 0.530908,
+     "locked_reads": 1
+    },
+    "threshold": "same (positive) sign and at least 0.5 of the development Sharpe",
+    "sentence": "Passed: locked Sharpe 0.52 against 0.53 in development."
+   },
+   "6": {
+    "name": "replication",
+    "passed": false,
+    "numbers": {
+     "sets": [
+      {
+       "name": "french_49_paper_lists",
+       "sharpe": 0.024189,
+       "t": 0.103597,
+       "passed": false
+      },
+      {
+       "name": "french_17_named_sectors",
+       "sharpe": 0.26556,
+       "t": 1.187977,
+       "passed": false
+      },
+      {
+       "name": "global_sector_funds",
+       "sharpe": 0.276178,
+       "t": 1.224222,
+       "passed": false
+      }
+     ]
+    },
+    "threshold": "at least one unused dataset with the same sign and t >= 1.5",
+    "sentence": "Failed: 0 of 3 replicate: french_49_paper_lists (Sharpe 0.02, t 0.10), french_17_named_sectors (Sharpe 0.27, t 1.19), global_sector_funds (Sharpe 0.28, t 1.22)."
+   },
+   "7": {
+    "name": "plateau and concentration",
+    "passed": true,
+    "numbers": {
+     "plateau_share": 1.0,
+     "year_share": 0.150809,
+     "total_excess": 3.801302,
+     "total_without_best_days": 1.478365,
+     "unit": "year"
+    },
+    "threshold": "plateau >= 70%, largest year <= 50% of the total, positive without the best 10 days",
+    "sentence": "Passed: 100% of the grid positive, largest year 15% of the total excess growth, without the best 10 days +147.8%."
+   },
+   "8": {
+    "name": "tradable",
+    "passed": null,
+    "numbers": {
+     "declared": null,
+     "whole_share_sharpe": null
+    },
+    "threshold": "declared tradable on Alpaca, and positive with whole shares on 100,000 USD",
+    "sentence": "Not shown (evidence missing): declared: None, whole-share Sharpe missing."
+   },
+   "9": {
+    "name": "independent re-implementation",
+    "passed": null,
+    "numbers": {
+     "correlation": null,
+     "sharpe_gap": null
+    },
+    "threshold": "daily correlation >= 0.99 and Sharpe within 0.05",
+    "sentence": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+   }
+  },
+  "failed": [
+   3,
+   4,
+   6
+  ],
+  "missing": [
+   1,
+   8,
+   9
+  ],
+  "conditions": {
+   "beats_all_year_mix_in_development_and_locked": false,
+   "season_spread_positive_after_2006": true
+  },
+  "max_tier": "B"
+ },
+ "confirmatory_p": {
+  "id": "season_sectors",
+  "role": "alpha",
+  "against": "all-year mix",
+  "p": 0.029743,
+  "t": 1.885014,
+  "alpha_ann": 0.026331,
+  "n_obs": 5038,
+  "tests": [
+   {
+    "against": "SPY",
+    "p": 0.003922,
+    "t": 2.659812,
+    "alpha_ann": 0.049671,
+    "n_obs": 5038
+   },
+   {
+    "against": "all-year mix",
+    "p": 0.029743,
+    "t": 1.885014,
+    "alpha_ann": 0.026331,
+    "n_obs": 5038
+   }
+  ]
+ },
+ "falsifiers_met": [
+  "1_not_above_the_all_year_mix_in_both_periods",
+  "3_reverse_rule_at_least_as_good_in_either_period"
+ ],
+ "own_trials": 27,
+ "dsr_development_run": 0.92026,
+ "notes": [
+  "Criteria 1 and 8 need a person's declaration and criterion 9 a blind re-implementation: none was given to the bench, so they show as missing.",
+  "Criterion 6 is read on the season spread (rule minus reverse rule): from 2007 in the French sets, whole in the global funds. The 49-industry set counts at lag 0 by the lead's ruling. No set reaches t 1.5.",
+  "Deflated Sharpe: the figure of the development run is used in the record; the bench recomputes it from the latest registry row of each configuration.",
+  "The tier is capped at B by the pre-registration (not blind)."
+ ]
+}

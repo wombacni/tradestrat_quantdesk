@@ -1,0 +1,61 @@
+# season_sectors: the constants of the frozen rule
+# (docs/research/next-level/prereg/season_sectors.md). Not tunable: a changed value here is a
+# different rule. The grid, the costs and the periods stay in the front matter of the
+# pre-registration and are read from there.
+
+winter_start:                     # first calendar month of the six-month winter, per grid value
+  november: 11                    # the paper's half-years: November to April, May to October
+  october: 10                     # one month earlier
+
+funds:                            # development and locked period (ext/etf_daily)
+  summer: [XLP, XLV, XLU]
+  winter:                         # grid value of winter_list -> funds
+    XLI_XLB_XLY: [XLI, XLB, XLY]
+    XLI_XLB: [XLI, XLB]
+  start_months: XLI_XLB_XLY       # comparison 4 (the other start months) uses the six-fund lists
+  benchmark: SPY
+  nine: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]   # the funds listed since December 1998
+
+bps:                              # per side; everything not named costs the front matter's 5
+  SPY: 2
+
+rotation:                         # comparison 6: same-month rotation among the nine funds
+  file: 12_industry_portfolios
+  table: vw_returns_monthly
+  years: 20                       # month m of years y-20 to y-1, all required
+  top: 3
+  map: {XLP: NoDur, XLE: Enrgy, XLU: Utils, XLV: Hlth, XLK: BusEq, XLF: Money, XLY: Shops,
+        XLI: Manuf, XLB: Chems}
+
+french_49:                        # replication set french_49_paper_lists (monthly, as the paper)
+  file: 49_industry_portfolios
+  table: vw_returns_monthly
+  winter: [Autos, Coal, Cnstr, Mach, Txtls]
+  summer: [Beer, Drugs, Food, Smoke, Util]
+  market: Mkt                     # Mkt-RF plus RF of the monthly factor file
+  switch_cost: 0.0010             # 10 bp of NAV in the first month after a switch
+  table_6:                        # the published numbers to reproduce (percent a month)
+    "1926-07-31:2006-12-31": {mean: 1.08, sd: 5.71, winter: 1.34, summer: 0.82}
+    "1990-01-31:2006-12-31": {mean: 1.63, sd: 4.29, winter: 2.20, summer: 1.06}
+  sub_periods:
+    in_sample_1926_1989: ["1926-07-01", "1989-12-31"]
+    in_sample_1990_2006: ["1990-01-01", "2006-12-31"]
+    after_sample_2007_on: ["2007-01-01", null]
+    after_print_2009_11_on: ["2009-11-01", null]
+
+french_17:                        # replication set french_17_named_sectors (daily, the fund rule)
+  file: 17_industry_portfolios_daily
+  table: vw_returns_daily
+  winter: [Cnstr, Steel, Machn]
+  summer: [Food, Cnsum, Utils]
+  market: Mkt
+
+global:                           # replication set global_sector_funds (ext/etf_daily)
+  summer: [KXI, IXJ, JXI]
+  winter:
+    EXI_MXI_RXI: [EXI, MXI, RXI]
+    EXI_MXI: [EXI, MXI]
+  start_months: EXI_MXI_RXI
+  benchmark: SPY                  # shown beside the mix; the funds have no index of their own here
+
+split: "2006-12-31"               # the end of the paper's sample
