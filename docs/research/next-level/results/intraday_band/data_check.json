@@ -1,0 +1,54 @@
+{
+ "window": [
+  "2016-01-04",
+  "2021-12-31"
+ ],
+ "SPY": {
+  "sessions": 1511,
+  "early_closes": 12,
+  "full_sessions_with_every_minute": 1505,
+  "missing_minutes": 70,
+  "fewest_bars_on_a_full_day": 376,
+  "bars_after_the_scheduled_close": 0,
+  "sessions_without_the_opening_bar": 0,
+  "non_positive_prices": 0,
+  "nan_values": 0,
+  "zero_volume_bars": 0,
+  "zero_volume_share_by_year": {
+   "2016": 0.0,
+   "2017": 0.0,
+   "2018": 0.0,
+   "2019": 0.0,
+   "2020": 0.0,
+   "2021": 0.0
+  },
+  "daily_sessions_without_minute_bars": 0
+ },
+ "same_sessions": true,
+ "QQQ": {
+  "sessions": 1511,
+  "early_closes": 12,
+  "full_sessions_with_every_minute": 1505,
+  "missing_minutes": 115,
+  "fewest_bars_on_a_full_day": 340,
+  "bars_after_the_scheduled_close": 0,
+  "sessions_without_the_opening_bar": 0,
+  "non_positive_prices": 0,
+  "nan_values": 0,
+  "zero_volume_bars": 0,
+  "zero_volume_share_by_year": {
+   "2016": 0.0,
+   "2017": 0.0,
+   "2018": 0.0,
+   "2019": 0.0,
+   "2020": 0.0,
+   "2021": 0.0
+  },
+  "daily_sessions_without_minute_bars": 0
+ },
+ "last_bar_against_official_close_bp": {
+  "SPY": 0.971458,
+  "QQQ": 1.088905
+ },
+ "problems": []
+}
