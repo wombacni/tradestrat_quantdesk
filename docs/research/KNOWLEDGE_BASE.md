@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 26 | 0 |
+| Pre-registered follow-up tests | 30 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 45 | n/a |
 | Research lines at the evidence stage (no backtest) | 5 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **234** | **0** |
+| **All entries** | **238** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,18 +40,18 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 88 |
+| Why it did not pass (main reason) | Tests, of 92 |
 |---|---|
-| a simpler rule does as well (`no_better_than_simpler`) | 25 |
+| a simpler rule does as well (`no_better_than_simpler`) | 26 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | no edge before costs (`no_gross_edge`) | 15 |
 | faded after the first sample (`decay`) | 8 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
+| costs take it (`costs`) | 7 |
 | the sample cannot decide (`low_power`) | 7 |
-| costs take it (`costs`) | 6 |
-| rests on a data or cost assumption (`data_or_cost_assumption`) | 2 |
+| rests on a data or cost assumption (`data_or_cost_assumption`) | 3 |
 | chosen with hindsight (`selection`) | 2 |
-| not a failure (measurement or open) (`none`) | 1 |
+| not a failure (measurement or open) (`none`) | 2 |
 <!-- /KB -->
 
 ## 2. How to use it
@@ -279,15 +279,15 @@ Counts:
 <!-- KB:family_counts -->
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
-| Momentum (stocks and funds ranked on past return) | 3 | 7 | 3 |  | 10 | 1 | 24 |
+| Momentum (stocks and funds ranked on past return) | 3 | 8 | 3 |  | 10 | 1 | 25 |
 | Trend (long or cash on an asset's own trend) | 1 | 5 | 1 | 1 | 2 |  | 10 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 7 |  | 7 |  | 22 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
 | Pairs and relative value | 2 | 1 |  |  |  | 2 | 5 |
 | Swing, breakout and pullback setups | 6 |  |  |  |  | 1 | 7 |
 | Sector-relative stock rules | 5 |  |  |  |  |  | 5 |
-| Opening range breakout (intraday) | 3 |  | 1 |  |  |  | 4 |
-| Sessions: overnight, last half hour, intraday momentum |  | 1 | 3 |  | 5 |  | 9 |
+| Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
+| Sessions: overnight, last half hour, intraday momentum |  | 3 | 3 |  | 5 |  | 11 |
 | Calendar and flow effects |  | 5 | 5 |  | 13 |  | 23 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
 | Volatility premium (option selling, VIX roll) |  |  | 5 |  | 8 |  | 13 |
@@ -317,6 +317,7 @@ sentences, intervals and sources are in the data file.
 | `mom_rot_sp500` | Momentum rotation, S&P 500 members | research record | 0.25 [-0.16, 0.68] information ratio against SPY | no edge; audit advice: improve | the return is the benchmark's |
 | `mom_div` | Diversified large-cap momentum, 30 to 100 names | pre-registered test | 0.37 [-0.33, 1.08] excess Sharpe (locked) | Tier C; criteria missed: 3, and 6 only in part (US yes, non-US no); falsifiers 1 and 2 met (mechanical tier w… | the return is the benchmark's |
 | `tech_momentum` | Technical momentum on three time frames, large US stocks | pre-registered test | 0.29 [-0.32, 0.88] excess Sharpe (locked) | Tier C, falsified (two of its own falsifiers met) | a simpler rule does as well |
+| `mom_fill` | Measurement: when the Nasdaq-100 momentum book is filled (decision day, next open, or a d… | pre-registered test | 5.00 [-2.80, 13.60] same-day ranking minus day-before ranking, points of return a year | Not decided: no fill differs beyond chance; the falsifier of "timing does not matter" did not fire. No change… | not a failure (measurement or open) |
 | `ndx_leaders` | Nasdaq-100 leaders board, ten names ranked by their own move against the index, with a 10… | pre-registered test | -0.02 [-0.38, 0.33] excess Sharpe minus QQQ's (locked) | Tier C. Criteria missed: 3 (alpha t 1.03 against QQQ, needed 3.0) and 6 (no set that can count passes); 9 not… | the sample cannot decide |
 | `audit_rebalance_day_luck` | Rebalance-day luck in the momentum rotation books (audit, team 1A) | exploratory | Total-return Sharpe 0.62 on the month-end day against a median of 0.49 over 21 possible days (rank 3 of 21) in 2005-21; in 2022-26 the same day was n… | The S&P 500 book keeps up with SPY only on its own rebalance day | chosen with hindsight |
 | `x_momentum_rebalance_timing` | Momentum rotation: rebalance day around month end (review team C) | exploratory | Information ratios by offset: Nasdaq-100 0.61, 0.69, 0.48, 0.56, 0.64; S&P 500 0.44, 0.45, 0.36, 0.18, 0.17, in sample; no return difference signific… | tradable as tested; edge over the index unproven | not a failure (measurement or open) |
@@ -414,6 +415,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `open_eu_orb` | Opening range breakout, DAX | research record | 0.51 [-0.10, 1.14] Sharpe above T-bills | no edge; audit advice: hold | costs take it |
 | `open_us_orb` | Opening range breakout, Nasdaq 100 fund (QQQ) | research record | -0.28 [-1.10, 0.56] Sharpe above T-bills | loses; audit advice: retire | costs take it |
 | `orb_dax_futures` | Opening range breakout, DAX at futures costs | research record | 0.49 [-0.10, 1.09] Sharpe above T-bills | no edge; audit advice: hold | rests on a data or cost assumption |
+| `orb_in_play` | Opening-range breakout on the Nasdaq-100 members busiest at the open, long and flat, gone… | pre-registered test | 2.30 [-0.40, 5.20] net excess return a year, locked, percent | Tier C (cap B). Criteria missed: 2, 3, 4, 5, 6, 7, 8; 9 not shown. No falsifier fired on the locked period. | rests on a data or cost assumption |
 | `x_dax_opening_range_cost` | DAX opening range: cost break-even (review team C) | exploratory | Gross 4.0 bp a trade (about 5.5 points), cost takes 29%, break-even 4.3 points a round trip; round trip about 1.2 points (FDAX), 1.3 (FDXM), 1.8 (FDX… | not tradable on present evidence | costs take it |
 
 ### Sessions: overnight, last half hour, intraday momentum
@@ -421,6 +423,8 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | Id | What | Kind | Headline | Verdict | Main reason |
 |---|---|---|---|---|---|
 | `intraday_band` | Noise-band intraday trend on SPY and QQQ, long and flat, gone by the close | pre-registered test | 0.03 [-0.01, 0.09] excess return a year minus that of the funds held at the same average exposure (locked) | Tier C: none of the three locked falsifiers fired, but criteria 2, 3, 4, 6 and 7 missed, 8 not shown, 9 not c… | the sample cannot decide |
+| `band_stocks` | Noise-band intraday trend on Nasdaq-100 stocks, slots to the strongest signals, long and… | pre-registered test | -25.60 [-35.20, -16.00] net excess return a year minus that of the members held at the same average exposure (locked), percent | Tier C (cap B). Criteria missed: 2, 3, 4, 5, 6, 7, 8; 9 not shown. Two falsifiers fired on the locked period… | costs take it |
+| `night_day` | Nasdaq-100 momentum winners held only overnight (night or session, chosen in development) | pre-registered test | -11.20 [-36.50, 13.80] night only minus the same names held all day, locked, points of return a year | Tier C (cap B). Criteria missed: 2, 3, 4, 7; 6 and 9 not shown. No falsifier fired on the locked period; not… | a simpler rule does as well |
 | `x_overnight_only` | Holding only overnight (review team F) | exploratory | 2010-2021, gross a year overnight/intraday: SPY 10.0%/5.4%, QQQ 14.2%/6.6%, IWM 14.6%/-0.3%. Net Sharpe at 2 bp a side: SPY -0.06, QQQ 0.30, IWM 0.30… | no research line | costs take it |
 | `x_intraday_momentum_us` | Intraday momentum on SPY and QQQ (last half hour) (review team F) | exploratory | First half hour signal: SPY -0.6 bp a trade gross, QQQ +0.7 bp; net Sharpe -1.21 and -0.56. Rest-of-day signal: 1.0 and 1.7 bp gross (t 1.2 and 1.6). | nothing | no edge before costs |
 | `x_dax_last_half_hour` | DAX last-half-hour momentum (review team F) | exploratory | Rest-of-day signal: 2.6 bp gross (t 4.8). Net Sharpe filled one minute later: 0.83 [0.10, 1.55] at 1.5 points, 0.51 without 2020, -0.07 at 3 points;… | at most one pre-registered test, only if the owner will trade futures | costs take it |

@@ -121,6 +121,55 @@ export const NOTES = {
     why: "Short channels mostly pay fees on noise; attention-driven buying and forced sales make trends in crypto.",
     risks: "Not a blind test: the channels were dropped after the parent's read. Bitcoin and Ether were picked knowing they grew, and many smaller coins are too thin to trade.",
   },
+  band_stocks: {
+    summary: "Nasdaq-100 stocks that leave their usual range for the time of day, bought and sold again by the close. Tested on the owner's order.",
+    steps: [
+      "Every half hour a member is bought if its price is above its usual move by that time (14 earlier days) and above the day's average traded price.",
+      "Only 5, 10, 20 or 40 places; the largest moves get the free ones, and a name is sold when the signal ends. The result is the average of the four.",
+      "Filled on the next minute's close, everything sold in the closing auction, size by the stock's volatility, 2 bp a side.",
+      "Compared with QQQ, the two-fund parent rule, all members held at the same stock share, and the rule taking every signal.",
+      "Periods: development 2018 to 2022, then 2023 to 2026, and the per-name rule on two other US index funds.",
+      "Full result: docs/research/next-level/results/band_stocks/RESULT.md.",
+    ],
+    why: "An unusual intraday move shows one-sided orders that may continue (Zarattini, Aziz and Barbon 2024, on the S&P 500 fund, not on single stocks).",
+    risks: "Trades very often, so cost decides, and no quotes exist. Not a blind test. Delayed fills let exposure pass the stated limit for short moments.",
+  },
+  night_day: {
+    summary: "Nasdaq-100 momentum winners held only overnight, bought at each closing auction and sold at the next opening auction. Tested on the owner's order.",
+    steps: [
+      "Each month the best 5, 10 and 20 members by 12-month momentum without the latest month; the result is their average.",
+      "Night or trading session: the development years chose the night, and that choice was fixed before the later years were read.",
+      "Two trades a day at 2 bp a side, orders sized on the 15:48 price.",
+      "Compared with the same names held all day, the other part of the day, all members, QQQ and whole shares.",
+      "Periods: development 2018 to 2022, then 2023 to 2026, and the same rule on daily opening prices from 2008 to 2018.",
+      "Full result: docs/research/next-level/results/night_day/RESULT.md.",
+    ],
+    why: "Published work finds that momentum is earned overnight (Lou, Polk and Skouras 2019).",
+    risks: "Trades twice a day, so the result rests on an assumed cost with no quotes. Earned less than holding the same stocks all day. The early check covers surviving companies only. Not a blind test.",
+  },
+  orb_in_play: {
+    summary: "Buys Nasdaq-100 members with unusually busy openings when they first break above the range of the first five minutes, and sells by the close. A published rule, tested on the owner's order.",
+    steps: [
+      "At 9:35 each member's opening volume is compared with its usual opening volume; the busiest 10 or 20 get a slot.",
+      "Longs only: bought after the first break of the opening range, filled a minute later; stop 0.10 average true ranges below; sold at the closing cross at the latest.",
+      "Costs 2 bp a side. Compared with SPY, the members, a book with the same exposure, the least busy names, and resting stop orders.",
+      "Periods: development 2018 to 2022, then 2023 to 2026, and the same rule on the funds IWM and DIA.",
+      "Full result: docs/research/next-level/results/orb_in_play/RESULT.md.",
+    ],
+    why: "News brings more orders than can be filled within minutes; opening volume marks it (Zarattini, Barbon, Aziz 2024, on a far wider stock list).",
+    risks: "Small gains per trade against cost. The result depends on how orders are filled; there are no quotes. Few stocks compared with the published study. Not a blind test.",
+  },
+  mom_fill: {
+    summary: "The five-name Nasdaq-100 momentum book, filled at different times. A measurement of the fill, not a new strategy.",
+    steps: [
+      "Ranking on the return from six months to one month before, five names at 20%, changed at month end.",
+      "Shown here: the ranking of the day before, filled at the closing auction, 5 bp a side.",
+      "Compared with the same day's ranking at that auction, with the next opening auction and with a price at 15:41, on the same rebalance dates.",
+      "Full result: docs/research/next-level/results/mom_fill/RESULT.md.",
+    ],
+    why: "The score leaves out the latest month, so the choice is known before the close; the question is whether the time of the fill changes the result.",
+    risks: "A measurement without a claim of an edge. History already read by the desk, almost no delisted stocks, one year drives most of the differences. Not a blind test.",
+  },
   ndx_leaders: {
     summary: "Ten Nasdaq-100 members whose own price move, after taking out the index, has been strongest. A leaders board with a watch list, tested on the owner's idea.",
     steps: [
