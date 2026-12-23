@@ -1,0 +1,36 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2005-01-03",
+  "2018-12-31"
+ ],
+ "axes": {
+  "estimator": [
+   "smoothed_ols",
+   "ridge"
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "estimator": "smoothed_ols"
+   },
+   "is": 0.3937813363535867,
+   "oos": null,
+   "cagr": 0.07863320139267249,
+   "max_dd": -0.5754045267461855
+  },
+  {
+   "params": {
+    "estimator": "ridge"
+   },
+   "is": 0.4632422450897549,
+   "oos": null,
+   "cagr": 0.09371475915328742,
+   "max_dd": -0.5254976288855047
+  }
+ ],
+ "chosen": {},
+ "n_trials_total": 7,
+ "plateau_share": 1.0
+}

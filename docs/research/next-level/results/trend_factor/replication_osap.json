@@ -1,0 +1,74 @@
+{
+ "id": "trend_factor",
+ "stage": "replication osap_trend_factor",
+ "reader": "reader-sonnet-trend_factor",
+ "prereg_sha256": "779cf99eb3ae066d48c801937220a0d40f3aae912ea3fd27183285e53e09c4a2",
+ "code": {
+  "commit": "229e44950a8250706c9cfdd2131f9c9804ade700",
+  "uncommitted": []
+ },
+ "period": [
+  "2015-01-31",
+  "2025-12-31"
+ ],
+ "months": 132,
+ "readings": {
+  "value_weighted_decile_10": {
+   "whole": {
+    "mean": 0.001944,
+    "t": 0.566369,
+    "p": 0.572112,
+    "lags": 4,
+    "n": 132,
+    "lo": -0.00514,
+    "hi": 0.009195,
+    "block": 1.0,
+    "spread_monthly": 0.042153,
+    "share_of_draws_not_above_zero": 0.3
+   },
+   "2015_to_2025": {
+    "mean": 0.001944,
+    "t": 0.566369,
+    "p": 0.572112,
+    "lags": 4,
+    "n": 132,
+    "lo": -0.00514,
+    "hi": 0.009195,
+    "block": 1.0,
+    "spread_monthly": 0.042153,
+    "share_of_draws_not_above_zero": 0.3
+   },
+   "sharpe": 0.159764
+  },
+  "screened_quintile_5": {
+   "whole": {
+    "mean": 0.000697,
+    "t": 0.397549,
+    "p": 0.69161,
+    "lags": 4,
+    "n": 132,
+    "lo": -0.002579,
+    "hi": 0.004391,
+    "block": 2.652948,
+    "spread_monthly": 0.02021,
+    "share_of_draws_not_above_zero": 0.3275
+   },
+   "2015_to_2025": {
+    "mean": 0.000697,
+    "t": 0.397549,
+    "p": 0.69161,
+    "lags": 4,
+    "n": 132,
+    "lo": -0.002579,
+    "hi": 0.004391,
+    "block": 2.652948,
+    "spread_monthly": 0.02021,
+    "share_of_draws_not_above_zero": 0.3275
+   },
+   "sharpe": 0.119399
+  }
+ },
+ "verdict": {
+  "falsifier_5": false
+ }
+}
