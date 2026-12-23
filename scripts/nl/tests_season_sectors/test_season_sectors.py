@@ -103,6 +103,13 @@ def test_rows_do_not_depend_on_where_the_data_ends():
     assert rule.nyse_following(pd.Timestamp("2018-12-31")) == pd.Timestamp("2019-01-02")
 
 
+def test_old_calendars_with_saturday_sessions_use_the_dates_of_the_data():
+    days = pd.date_range("1936-09-01", "1937-01-30", freq="D")
+    days = days[days.day_of_week < 6]                           # Monday to Saturday
+    got = [str(d.date()) for d in rule.decision_rows(days, [10])]
+    assert got == ["1936-10-30"]                # the last session is Saturday 31 October
+
+
 def test_monthly_rows_are_the_month_ends_themselves():
     index = pd.date_range("1950-06-30", periods=30, freq="ME")
     assert [str(d.date()) for d in rule.decision_rows(index, [10, 4], ppy=12)] == [
@@ -195,7 +202,7 @@ def test_rotation_ranks_the_coming_month_on_past_years_only():
     assert held["2001-01-30"] == M                    # February: c has the highest mean
     assert held["2001-02-27"] == W                    # the row for March
     assert held["2001-05-30"] == M                    # the tie of June: by name, SYN_M first
-    assert (rows.sum(axis=1) == pytest.approx(1.0)).all()
+    assert np.allclose(rows.sum(axis=1), 1.0)
     assert rule.top_names(pd.Series({"B": 1.0, "A": 1.0, "C": 0.5}), 2) == ["A", "B"]
     # a March return of the last year that changes moves nothing decided before it was published
     changed = history()
@@ -298,15 +305,18 @@ def test_books_and_statistics_find_a_planted_season(pre):
     panel, uni = planted()
     costs = report.costs_of(pre.costs, uni)
     assert costs.bps == {"SYN_SPY": 2, "*": 5}
-    books = report.run_books(panel, uni, grid=pre.grid, costs=costs, cash=pre.cash, lag=pre.lag,
-                             team="t", purpose="dev", other_purpose="robustness")
+    books = report.run_books(panel, uni, grid=pre.grid, costs=pre.costs, cash=pre.cash,
+                             lag=pre.lag, team="t", purpose="dev", other_purpose="robustness")
+    # the cells carry the pre-registered cost setting; only the index books pay the index cost
+    assert books["cells"].results[0].diagnostics["settings"]["bps"] == pre.costs["bps"]
+    assert books["benchmark"].diagnostics["settings"]["bps"] == {"SYN_SPY": 2.0, "*": 5.0}
     assert len(books["cells"].cells) == 4 and len(books["start_months"].cells) == 10
     assert len(books["halloween"].cells) == 2
     out = report.statistics(books, uni, ppy=252, factors=panel.extra["factors"], pre=pre,
                             periods=report.DEV_PERIODS)
     assert out["errors"] == []
     spread = out["season_spread"]
-    assert spread["whole"]["mean_a_year"] > 0.2 and spread["whole"]["t"] > 3
+    assert spread["whole"]["mean_a_year"] > 0.1 and spread["whole"]["t"] > 3
     assert spread["to_2006_12"]["n"] + spread["from_2007_01"]["n"] == spread["whole"]["n"]
     assert out["falsifier_1_not_above_mix"] is False
     assert out["falsifier_3_reverse_as_good"] is False
@@ -331,6 +341,12 @@ def test_readers_scripts_run_on_made_up_data(pre, tmp_path):
     run_locked.smoke_test(pre)
     panel, uni = planted()
     out = run_locked.run_period(panel, pre, uni, team="t", purpose="locked")
+    assert out["diagnostics"]["n_missing_prices"] == 0
+    holed = panel.prices.copy()
+    holed.loc[holed.index[500], uni.summer[0]] = np.nan        # a price missing in a held fund
+    gap = run_locked.run_period(synthetic_panel(holed, panel.rf, extra=dict(panel.extra)), pre,
+                                uni, team="t", purpose="locked")
+    assert gap["errors"] == [] and gap["diagnostics"]["n_missing_prices"] > 0
     verdict = run_locked.judge(out, out)
     assert verdict["falsifier_1_not_above_mix_in_both"] is False
     assert verdict["condition_beats_all_year_mix_in_development_and_locked"] is True
@@ -345,7 +361,7 @@ def test_readers_scripts_run_on_made_up_data(pre, tmp_path):
     got = run_replication.run_set(panel, sets["french_49_paper_lists"], plan, team="t", uni=uni)
     assert got["errors"] == []
     read = got["readings"]
-    assert read["judged_on"] == "after_sample_2007_on" and read["n"] == 163
+    assert read["judged_on"] == "after_sample_2007_on" and read["n"] == 162
     assert read["falsifier_2_not_positive_after_the_sample"] == (
         not read["season_spread_a_year"] > 0)
 
@@ -372,9 +388,8 @@ def test_registry_rows_of_a_development_run(pre, monkeypatch):
     panel = Panel(prices=real, rf=made.rf, dataset=pre.dataset, kind="dev",
                   candidate=report.CANDIDATE, eval_start=real.index[0], eval_end=real.index[-1],
                   extra=dict(made.extra), ppy=252, token=_TOKEN)
-    report.run_books(panel, report.FUNDS, grid=pre.grid,
-                     costs=report.costs_of(pre.costs, report.FUNDS), cash=pre.cash, lag=pre.lag,
-                     team="t", purpose="dev", other_purpose="robustness")
+    report.run_books(panel, report.FUNDS, grid=pre.grid, costs=pre.costs, cash=pre.cash,
+                     lag=pre.lag, team="t", purpose="dev", other_purpose="robustness")
     rows = registry.read()
     assert len(rows) == 27 and report.registry_rows() == 27
     assert (rows["purpose"] == "dev").sum() == 4

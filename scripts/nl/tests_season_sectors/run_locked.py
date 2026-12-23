@@ -34,8 +34,9 @@ from tests_season_sectors import data, report  # noqa: E402
 def run_period(panel, pre, uni, *, team: str, purpose: str, save=None) -> dict:
     """Every book of the locked period: the frozen grid and all comparison rows."""
     books = report.run_books(
-        panel, uni, grid=pre.grid, costs=report.costs_of(pre.costs, uni), cash=pre.cash,
-        lag=pre.lag, team=team, purpose=purpose, other_purpose=purpose, on_result=save)
+        panel, uni, grid=pre.grid, costs=pre.costs, cash=pre.cash,
+        lag=pre.lag, team=team, purpose=purpose, other_purpose=purpose, missing="hold",
+        on_result=save)
     return report.statistics(books, uni, ppy=panel.ppy, factors=panel.extra.get("factors"))
 
 

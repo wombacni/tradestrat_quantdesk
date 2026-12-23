@@ -68,9 +68,9 @@ def run_set(panel, one, plan: dict, *, team: str, uni=None, save=None) -> dict:
             cash=one.cash, lag=one.lag, team=team, purpose="replication", on_result=save)
     else:
         books = report.run_books(
-            panel, uni, grid=grid, costs=report.costs_of(dict(one.costs), uni), cash=one.cash,
+            panel, uni, grid=grid, costs=dict(one.costs), cash=one.cash,
             lag=one.lag, team=team, purpose="replication", other_purpose="replication",
-            books=report.SET_BOOKS, on_result=save)
+            books=report.SET_BOOKS, missing="hold", on_result=save)
     out = report.statistics(books, uni, ppy=panel.ppy, periods=plan["periods"])
     if plan["series"]:
         report.attempt(out, "reproduction_of_table_6",

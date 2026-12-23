@@ -44,6 +44,10 @@ GLOBAL_FUNDS = (*CFG["global"]["winter"][CFG["global"]["start_months"]], *CFG["g
 FACTORS = ("mkt_rf", "smb", "hml", "rmw", "cma", "mom")
 JUMP = 0.15            # a daily move above this is listed
 STALE = 5              # equal closes in a row
+#: largest allowed gap between the daily return of the adjusted close and the return rebuilt
+#: from close and dividend. The source rounds prices, which leaves about 1e-6 (measured on
+#: the development window: all ten funds at 1e-6); a missing dividend is 30 basis points or more
+IDENTITY = 1e-5
 
 
 def store_dir() -> Path:
@@ -251,6 +255,6 @@ def problems(checked: dict) -> list[str]:
             if fund[key]:
                 out.append(f"{name}: {key} {fund[key]}")
         if not (fund["dividends"] > 0 and fund["dividend_share_a_year"] > 0
-                and fund["max_abs_gap_to_dividend_identity"] < 1e-6):
+                and fund["max_abs_gap_to_dividend_identity"] < IDENTITY):
             out.append(f"{name}: the adjusted close does not carry the dividends")
     return out

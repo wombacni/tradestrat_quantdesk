@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> dict:
     print(f"probe ok for {len(probe)} books")
 
     books = report.run_books(
-        panel, report.FUNDS, grid=pre.grid, costs=report.costs_of(pre.costs, report.FUNDS),
+        panel, report.FUNDS, grid=pre.grid, costs=pre.costs,
         cash=pre.cash, lag=pre.lag, team=args.team, purpose="dev", other_purpose="robustness",
         on_result=lambda name, got: report.save_paths(private, "dev", name, got))
     out = {"id": report.CANDIDATE, "stage": "development", "prereg_sha256": pre.sha256,

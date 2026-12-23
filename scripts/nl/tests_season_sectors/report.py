@@ -216,14 +216,23 @@ HYPOTHESIS = {"cells": "H1", "benchmark": "C1_benchmark", "mix": "C2_mix",
               "nine_equal": "C6_nine_equal"}
 
 
-def run_books(panel, uni: Universe, *, grid: dict, costs: engine.Costs, cash: str, lag: int,
+#: the books that trade the index: they take the cheaper cost of the configuration (SPY 2 bp)
+INDEX_BOOKS = ("benchmark", "halloween")
+
+
+def run_books(panel, uni: Universe, *, grid: dict, costs: dict, cash: str, lag: int,
               team: str, purpose: str, other_purpose: str, books=ALL_BOOKS, note: str = "",
-              on_result=None) -> dict:
+              missing: str = "error", on_result=None) -> dict:
     """Every book through the engine; a real panel writes one registry row per run.
 
-    ``grid``: the pre-registered grid of the set. ``purpose``: of the cells; ``other_purpose``:
-    of the comparison rows. Rows that are no cell of the grid carry the whole grid in their
-    parameters, which is what the bench asks of a run on locked or replication data."""
+    ``grid``: the pre-registered grid of the set. ``costs``: the ``costs`` of the front matter
+    (or of the replication set); the books that trade the index pay :func:`costs_of`, all
+    others exactly these, so that the cells carry the pre-registered cost setting. ``purpose``:
+    of the cells; ``other_purpose``: of the comparison rows. Rows that are no cell of the grid
+    carry the whole grid in their parameters, which is what the bench asks of a run on locked
+    or replication data. ``missing="hold"`` (the readers' runs): a missing price is carried and
+    counted instead of stopping a read that cannot be repeated."""
+    plain, index_costs = engine.Costs(**costs), costs_of(costs, uni)
     def info(name: str, kind: str, params: dict):
         if panel.kind == "synthetic":
             return None
@@ -235,13 +244,14 @@ def run_books(panel, uni: Universe, *, grid: dict, costs: engine.Costs, cash: st
     for name, signal, own in book_signals(uni, grid, books):
         kind = purpose if name == "cells" else other_purpose
         label = {} if name == "cells" else {"book": name}
+        paid = index_costs if name in INDEX_BOOKS else plain
         if own:
             params = label if own is grid else {**label, **whole}
-            got = engine.run_grid(panel, signal, own, costs, cash=cash, lag=lag,
-                                  info=info(name, kind, params))
+            got = engine.run_grid(panel, signal, own, paid, cash=cash, lag=lag,
+                                  missing=missing, info=info(name, kind, params))
         else:
             frame = signal(panel)
-            got = engine.run_weights(panel, frame, costs, cash=cash, lag=lag,
+            got = engine.run_weights(panel, frame, paid, cash=cash, lag=lag, missing=missing,
                                      info=info(name, kind, {**label, **whole}))
             if name == "rotation":
                 got.diagnostics["chosen"] = rule.chosen(frame)
@@ -579,8 +589,9 @@ def statistics(books: dict, uni: Universe, *, ppy: int, factors: pd.DataFrame | 
         out["rotation_first_row"] = books["rotation"].diagnostics.get("first_row")
     attempt(out, "years", lambda: year_block(
         {"rule_average": average, "benchmark": bench, "mix": mix, "reverse": reverse}, ppy))
+    every = [r for b in books.values() for r in getattr(b, "results", [b])]
     attempt(out, "diagnostics", lambda: {
-        k: int(sum(r.diagnostics.get(k, 0) for r in grid.results))
+        k: int(sum(r.diagnostics.get(k, 0) for r in every))
         for k in ("n_missing_prices", "n_skipped_orders", "n_unfilled", "n_delistings")})
     if pre is not None:
         head = validate.headline(pre, grid)
