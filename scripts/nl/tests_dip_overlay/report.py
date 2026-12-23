@@ -431,12 +431,12 @@ def versus(y: pd.DataFrame, x: pd.DataFrame, name: str, ppy: int) -> dict:
 
 
 def without_years(frames: dict[str, pd.DataFrame], years=WITHOUT, ppy: int = 252) -> dict:
-    """The readings on all days outside the calendar ``years`` (the days are simply joined)."""
+    """The readings on all days outside the calendar ``years`` (the days are simply joined; a
+    window that holds none of the years is read whole)."""
     days = frames["average"].index
     keep = ~days.year.isin(list(years))
-    if not keep.any() or keep.all():
-        return {"years_left_out": [y for y in years if y in set(days.year)],
-                "note": "none of the years lies in the window" if keep.all() else "nothing left"}
+    if not keep.any():
+        raise ValueError("no day lies outside the years left out")
     part = {k: v.loc[keep] for k, v in frames.items()}
     gap = difference_block(part["average"], part["twin_frozen"], ppy)
     fit = stats.newey_west_alpha(part["average"]["excess"],
