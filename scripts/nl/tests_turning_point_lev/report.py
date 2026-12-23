@@ -183,9 +183,16 @@ def financing_path(daily: pd.DataFrame, base: float, scenario: float, ppy: int) 
 
 
 def slope(y: pd.Series, x: pd.Series) -> float:
-    """OLS slope of y on x (with a constant)."""
+    """OLS slope of y on x (with a constant); NaN where x does not vary."""
     a, b = x.to_numpy(dtype=float), y.to_numpy(dtype=float)
+    if np.ptp(a) <= 1e-12 * max(1.0, float(np.abs(a).max())):
+        return float("nan")
     return float(np.cov(b, a, ddof=1)[0, 1] / a.var(ddof=1))
+
+
+def kinds_letters(kinds: list[str]) -> list[str]:
+    """constant_k -> k, constant_b -> b."""
+    return [kind[-1] for kind in kinds]
 
 
 @dataclass
@@ -283,6 +290,9 @@ def run_instrument(panel, symbol: str, *, grid: dict, costs: engine.Costs, cash:
                     "measured": False} for k in found}
 
     kinds = ["constant_k", "constant_b"] if with_b else ["constant_k"]
+    odd = [k for k, c in used.items() if not all(np.isfinite(c[x]) for x in kinds_letters(kinds))]
+    if odd:
+        raise ValueError(f"{symbol}: no finite constant for {odd}")
     frames, infos = [], []
     for kind in kinds:
         letter = kind[-1]

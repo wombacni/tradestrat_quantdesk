@@ -44,6 +44,12 @@ GAP_DAYS = 7           # a longer gap between two closes of an index is listed
 #: closures), from memory of the exchange's history, not from a file
 CLOSURES = ("1994-04-27", "2001-09-11", "2001-09-12", "2001-09-13", "2001-09-14", "2004-06-11",
             "2007-01-02", "2012-10-29", "2012-10-30", "2018-12-05")
+#: days the holiday rules take for holidays although the exchange traded: it has closed on
+#: Martin Luther King Day only since 1998 (found by the data check on the development window)
+RULE_HOLIDAYS_WITH_A_SESSION = ("1993-01-18", "1994-01-17", "1995-01-16", "1996-01-15",
+                                "1997-01-20")
+#: the adjusted close reproduces close and dividend up to the digits Yahoo stores (found: 1.5e-6)
+DIVIDEND_IDENTITY = 1e-5
 
 
 def store_dir() -> Path:
@@ -158,6 +164,7 @@ def nyse_sessions(first, last) -> pd.DatetimeIndex:
     days = pd.bdate_range(first, last)
     holidays = {d for year in range(days[0].year, days[-1].year + 1)
                 for d in rule.exchange_calendar.holidays(rule.FUND_EXCHANGE, year)}
+    holidays -= {pd.Timestamp(d).date() for d in RULE_HOLIDAYS_WITH_A_SESSION}
     return days[[d.date() not in holidays for d in days]]
 
 
@@ -236,7 +243,7 @@ def fund_problems(checked: dict) -> list[str]:
             if fund[key]:
                 out.append(f"{name}: {key} {fund[key]}")
         if not (fund["dividends"] > 0 and fund["dividend_share_a_year"] > 0
-                and fund["max_abs_gap_to_dividend_identity"] < 1e-6):
+                and fund["max_abs_gap_to_dividend_identity"] < DIVIDEND_IDENTITY):
             out.append(f"{name}: the adjusted close does not carry the dividends")
     return out
 
