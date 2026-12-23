@@ -1,0 +1,33 @@
+# ndx_gold_mix: the constants of the frozen rule
+# (docs/research/next-level/prereg/ndx_gold_mix.md). Not tunable: a changed value here is a
+# different rule. The grid, the costs and the periods stay in the front matter of the
+# pre-registration and are read from there.
+
+funds:
+  mix: [QQQ, GLD]                 # growth index, gold
+  benchmark: QQQ
+  second: SPY                     # second index of the paired comparisons
+  sixty_forty: {SPY: 0.6, TLT: 0.4}        # comparison 4
+  thirds: [XLK, XLE, GLD]                  # comparison 5
+  no_dividends: [GLD]             # funds that pay nothing: adjusted close = close
+
+exposures: [1.0, 1.3]             # primary claim; second registered family (65% each, 30% borrowed)
+january: 1                        # the plain cell; the comparison books reset in this month
+k_digits: 4                       # the weight k of comparison 2 is rounded to this, then frozen
+
+references:                       # comparison 6: stored paths of other tests, read, not rerun
+  tech_energy_barbell: {file: "{stage}_cells_daily.parquet", layout: wide, path: average}
+  rb_core: {file: "{stage}_daily.parquet", layout: long, book: rule, cell: average}
+
+long:                             # the two replication sets, monthly
+  start: "1971-08-31"             # first month end after 15 August 1971
+  end: "2004-10-31"               # last month end before GLD
+  composite: "^IXIC"              # Nasdaq Composite, returns to October 1985
+  hundred: "^NDX"                 # Nasdaq-100, returns from November 1985 (its first full month)
+  first_hundred_month: "1985-11-30"
+  last_fixing_month: "1998-12-31" # last month of the Frankfurt fixing; futures plus T-bill after
+  future: GOLD                    # ext/futures_proxies, same-contract daily returns
+  names: {index: INDEX, gold: GOLD}        # column names of both monthly panels
+  also_from: "1975-01-01"         # US residents could hold gold
+  sub_periods: [["1971-08-31", "1979-12-31"], ["1980-01-01", "2001-12-31"], ["2002-01-01", "2004-10-31"]]
+  gold_check_tolerance: 0.25      # month-end fixing against the World Bank monthly average

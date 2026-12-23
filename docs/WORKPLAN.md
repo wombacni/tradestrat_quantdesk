@@ -1,7 +1,7 @@
 # Work plan: from 22 Dec 2026 (after the department review)
 
 last_update: 2026-12-23 (high-beta and high-return lines: evidence and proposals written) by the research session
-status: no research running; the proposals of both rounds and the open points below wait for the owner
+status: NINE STRATEGY BACKTESTS RUNNING since 23 Dec 2026 (owner's instruction). To resume after an interruption read docs/research/lines/high_return/RESUME.md first, then STRATEGY_QUEUE.md in the same folder
 
 The plan of 21 Dec 2026 (realism rule, sector and VIX research, data layer, paper generation 2) is complete; it is
 in the git history of this file. Its realism rule is now in `CLAUDE.md` and `docs/RESULTS.md`.
