@@ -583,7 +583,19 @@ def load_state(cfg: dict | None = None, hist: Path | None = None) -> dict | None
 
 def jdump(path: Path, obj) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps(obj, indent=1, default=_json_default) + "\n")
+    # NaN and Infinity are not JSON: a browser rejects the whole file. Written as null.
+    Path(path).write_text(json.dumps(_finite(obj), indent=1, default=_json_default,
+                                     allow_nan=False) + "\n")
+
+
+def _finite(o):
+    if isinstance(o, dict):
+        return {k: _finite(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_finite(v) for v in o]
+    if isinstance(o, (float, np.floating)) and not math.isfinite(o):
+        return None
+    return o
 
 
 def _json_default(o):
@@ -1658,13 +1670,17 @@ def _alpaca_state(cfg: dict, gd: Path, raw: pd.DataFrame, led: dict) -> dict:
             continue
         r = cur.iloc[-1]
         h = parse_holdings(r["holdings"])
-        px = raw.loc[pd.Timestamp(r["date"])] if pd.Timestamp(r["date"]) in raw.index else None
-        out[b] = {"asof": r["date"], "nav": float(r["nav"]),
-                  "sleeve_equity": float(r["sleeve_equity"]),
+        eq = float(r["sleeve_equity"])
+        day = pd.Timestamp(r["date"])
+        px = raw.loc[day].to_dict() if day in raw.index else {}
+        # Yahoo can return a day without a price for a symbol it had before: the ledger's close
+        # of the same day (the one the book's equity is valued at) is used then
+        if r["date"] == led.get("asof"):
+            px = {**led.get("px", {}), **{s: v for s, v in px.items() if _sym_ok(v)}}
+        out[b] = {"asof": r["date"], "nav": float(r["nav"]), "sleeve_equity": eq,
                   "holdings": [{"symbol": s, "qty": q,
-                                "weight": (q * float(px[s]) / float(r["sleeve_equity"]))
-                                if px is not None and s in px.index
-                                and float(r["sleeve_equity"]) else None}
+                                "weight": q * float(px[s]) / eq
+                                if _sym_ok(px.get(s)) and eq else None}
                                for s, q in h.items()]}
     return out
 
