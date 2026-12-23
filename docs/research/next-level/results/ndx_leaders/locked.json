@@ -1,0 +1,1138 @@
+{
+ "id": "ndx_leaders",
+ "reader": "reader-ndx-leaders",
+ "prereg_sha256": "1963a58a71158c62924fff536e7b4f7535960e01dbcd3ab50d9dd43e1a9c348b",
+ "code": {
+  "commit": "0261123a39ebeaf29acdaab0de76be15df9f5e21",
+  "uncommitted": []
+ },
+ "frozen_beta": 1.05336,
+ "stage": "locked",
+ "set": "ndx",
+ "window": [
+  "2019-01-02",
+  "2026-12-11"
+ ],
+ "n": 1998,
+ "ppy": 252,
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "missing": "hold",
+  "ppy": 252,
+  "delisting": {
+   "*": -0.3
+  },
+  "bps": 5.0,
+  "borrow_bps": 50.0,
+  "financing_spread": 0.025,
+  "kind": "locked",
+  "execution": null,
+  "eval_start": "2019-01-02",
+  "eval_end": "2026-12-11"
+ },
+ "errors": [],
+ "headline": {
+  "sharpe": 0.752232,
+  "lo": 0.17131,
+  "hi": 1.375463,
+  "block": 53.861626,
+  "sharpe_double_cost": 0.745818,
+  "cagr": 0.233331,
+  "cagr_double_cost": 0.230947,
+  "mean_excess_a_year": 0.227462,
+  "volatility": 0.302383,
+  "largest_loss": -0.389518,
+  "peak": "2026-06-22",
+  "trough": "2026-11-20",
+  "recovery": null,
+  "longest_under_water_days": 536,
+  "turnover_a_year": 3.869493,
+  "cost_a_year": 0.001935,
+  "mean_exposure": 0.999137,
+  "first": "2019-01-02",
+  "last": "2026-12-11",
+  "n": 1998
+ },
+ "forms": {
+  "single_date": {
+   "sharpe": 0.765494,
+   "lo": 0.219327,
+   "hi": 1.359035,
+   "block": 53.069091,
+   "sharpe_double_cost": 0.759163,
+   "cagr": 0.239777,
+   "cagr_double_cost": 0.237394,
+   "mean_excess_a_year": 0.233454,
+   "volatility": 0.304971,
+   "largest_loss": -0.383648,
+   "peak": "2026-06-22",
+   "trough": "2026-11-20",
+   "recovery": null,
+   "longest_under_water_days": 511,
+   "turnover_a_year": 3.846456,
+   "cost_a_year": 0.001923,
+   "mean_exposure": 0.998958,
+   "first": "2019-01-02",
+   "last": "2026-12-11",
+   "n": 1998
+  },
+  "four_tranche": {
+   "sharpe": 0.733856,
+   "lo": 0.176469,
+   "hi": 1.350485,
+   "block": 54.637889,
+   "sharpe_double_cost": 0.727402,
+   "cagr": 0.226166,
+   "cagr_double_cost": 0.223781,
+   "mean_excess_a_year": 0.22147,
+   "volatility": 0.30179,
+   "largest_loss": -0.396294,
+   "peak": "2026-06-22",
+   "trough": "2026-11-20",
+   "recovery": null,
+   "longest_under_water_days": 546,
+   "turnover_a_year": 3.89253,
+   "cost_a_year": 0.001946,
+   "mean_exposure": 0.999316,
+   "first": "2019-01-02",
+   "last": "2026-12-11",
+   "n": 1998
+  }
+ },
+ "index": {
+  "name": "QQQ",
+  "sharpe": 0.77047,
+  "lo": 0.198527,
+  "hi": 1.36224,
+  "block": 47.677361,
+  "sharpe_double_cost": 0.77047,
+  "cagr": 0.203861,
+  "cagr_double_cost": 0.203861,
+  "mean_excess_a_year": 0.186701,
+  "volatility": 0.242321,
+  "largest_loss": -0.351187,
+  "peak": "2021-12-27",
+  "trough": "2022-11-03",
+  "recovery": "2023-12-13",
+  "longest_under_water_days": 493,
+  "turnover_a_year": 0.0,
+  "cost_a_year": 0.0,
+  "mean_exposure": 1.0,
+  "first": "2019-01-02",
+  "last": "2026-12-11",
+  "n": 1998
+ },
+ "headline_against_index": {
+  "against": "QQQ",
+  "sharpe_difference": -0.018238,
+  "lo": -0.380494,
+  "hi": 0.333516,
+  "cagr_difference": 0.02947,
+  "return_difference": {
+   "mean_a_year": 0.040761,
+   "lo": -0.050106,
+   "hi": 0.143249,
+   "share_of_draws_not_above_zero": 0.2074,
+   "block": 76.555034,
+   "t": 0.750076,
+   "n": 1998
+  },
+  "return_difference_double_cost": {
+   "mean_a_year": 0.038827,
+   "lo": -0.052111,
+   "hi": 0.141737,
+   "share_of_draws_not_above_zero": 0.219,
+   "block": 76.540913,
+   "t": 0.714367,
+   "n": 1998
+  },
+  "tracking_error": 0.153469,
+  "correlation": 0.863942,
+  "alpha_a_year": 0.026194,
+  "t_alpha": 0.476532,
+  "p_alpha": 0.633748,
+  "beta": 1.078024,
+  "r2": 0.74632,
+  "lags": 7
+ },
+ "alpha_factors": {
+  "alpha_a_year": 0.058606,
+  "t_alpha": 1.240392,
+  "p_alpha": 0.214979,
+  "betas": {
+   "mkt_rf": 1.175474,
+   "smb": -0.134403,
+   "hml": -0.171229,
+   "rmw": -0.311913,
+   "cma": -0.198177,
+   "mom": 0.442975
+  },
+  "r2": 0.793217,
+  "n": 1969,
+  "days_without_factors": 29,
+  "last_factor_day": "2026-10-30"
+ },
+ "plain": {
+  "average": {
+   "sharpe": 0.583346,
+   "lo": 0.020566,
+   "hi": 1.168265,
+   "block": 66.695108,
+   "sharpe_double_cost": 0.573788,
+   "cagr": 0.194985,
+   "cagr_double_cost": 0.190609,
+   "mean_excess_a_year": 0.224028,
+   "volatility": 0.38404,
+   "largest_loss": -0.527425,
+   "peak": "2026-06-22",
+   "trough": "2026-11-20",
+   "recovery": null,
+   "longest_under_water_days": 685,
+   "turnover_a_year": 7.336318,
+   "cost_a_year": 0.003668,
+   "mean_exposure": 0.999647,
+   "first": "2019-01-02",
+   "last": "2026-12-11",
+   "n": 1998
+  },
+  "single_date": {
+   "sharpe": 0.569951,
+   "lo": 0.017284,
+   "hi": 1.160093,
+   "block": 67.143137,
+   "sharpe_double_cost": 0.560526,
+   "cagr": 0.189356,
+   "cagr_double_cost": 0.185035,
+   "mean_excess_a_year": 0.220279,
+   "volatility": 0.386488,
+   "largest_loss": -0.531686,
+   "peak": "2026-06-22",
+   "trough": "2026-11-20",
+   "recovery": null,
+   "longest_under_water_days": 805,
+   "turnover_a_year": 7.275296,
+   "cost_a_year": 0.003638,
+   "mean_exposure": 0.9996,
+   "first": "2019-01-02",
+   "last": "2026-12-11",
+   "n": 1998
+  },
+  "four_tranche": {
+   "sharpe": 0.594754,
+   "lo": 0.059378,
+   "hi": 1.193568,
+   "block": 66.226687,
+   "sharpe_double_cost": 0.585093,
+   "cagr": 0.199999,
+   "cagr_double_cost": 0.195569,
+   "mean_excess_a_year": 0.227778,
+   "volatility": 0.382978,
+   "largest_loss": -0.523176,
+   "peak": "2026-06-22",
+   "trough": "2026-11-20",
+   "recovery": null,
+   "longest_under_water_days": 683,
+   "turnover_a_year": 7.39734,
+   "cost_a_year": 0.003699,
+   "mean_exposure": 0.999694,
+   "first": "2019-01-02",
+   "last": "2026-12-11",
+   "n": 1998
+  }
+ },
+ "headline_against_plain": {
+  "against": "plain_12_1",
+  "sharpe_difference": 0.168886,
+  "lo": -0.042491,
+  "hi": 0.393845,
+  "cagr_difference": 0.038346,
+  "return_difference": {
+   "mean_a_year": 0.003434,
+   "lo": -0.082164,
+   "hi": 0.084379,
+   "share_of_draws_not_above_zero": 0.4624,
+   "block": 50.430455,
+   "t": 0.077843,
+   "n": 1998
+  },
+  "return_difference_double_cost": {
+   "mean_a_year": 0.00517,
+   "lo": -0.080293,
+   "hi": 0.086156,
+   "share_of_draws_not_above_zero": 0.4446,
+   "block": 50.415541,
+   "t": 0.11722,
+   "n": 1998
+  },
+  "tracking_error": 0.147389,
+  "correlation": 0.935196,
+  "alpha_a_year": 0.062503,
+  "t_alpha": 1.839799,
+  "p_alpha": 0.065946,
+  "beta": 0.736332,
+  "r2": 0.874555,
+  "lags": 7
+ },
+ "equal": {
+  "sharpe": 0.639694,
+  "lo": 0.129043,
+  "hi": 1.212254,
+  "block": 52.989212,
+  "sharpe_double_cost": 0.637363,
+  "cagr": 0.15821,
+  "cagr_double_cost": 0.157602,
+  "mean_excess_a_year": 0.14399,
+  "volatility": 0.225091,
+  "largest_loss": -0.319112,
+  "peak": "2020-02-19",
+  "trough": "2020-03-23",
+  "recovery": "2020-06-05",
+  "longest_under_water_days": 520,
+  "turnover_a_year": 1.049728,
+  "cost_a_year": 0.000525,
+  "mean_exposure": 0.999669,
+  "first": "2019-01-02",
+  "last": "2026-12-11",
+  "n": 1998
+ },
+ "headline_against_equal": {
+  "against": "equal",
+  "sharpe_difference": 0.112538,
+  "lo": -0.275768,
+  "hi": 0.484567,
+  "cagr_difference": 0.075122,
+  "return_difference": {
+   "mean_a_year": 0.083472,
+   "lo": -0.019921,
+   "hi": 0.191848,
+   "share_of_draws_not_above_zero": 0.0558,
+   "block": 78.49815,
+   "t": 1.352719,
+   "n": 1998
+  },
+  "return_difference_double_cost": {
+   "mean_a_year": 0.082064,
+   "lo": -0.021319,
+   "hi": 0.190569,
+   "share_of_draws_not_above_zero": 0.0604,
+   "block": 78.488274,
+   "t": 1.329729,
+   "n": 1998
+  },
+  "tracking_error": 0.177835,
+  "correlation": 0.811629,
+  "alpha_a_year": 0.070479,
+  "t_alpha": 1.135471,
+  "p_alpha": 0.256315,
+  "beta": 1.090239,
+  "r2": 0.658638,
+  "lags": 7
+ },
+ "parent": {
+  "sharpe": 0.89983,
+  "lo": 0.291098,
+  "hi": 1.533519,
+  "block": 69.265785,
+  "sharpe_double_cost": 0.886081,
+  "cagr": 0.376988,
+  "cagr_double_cost": 0.368985,
+  "mean_excess_a_year": 0.381933,
+  "volatility": 0.424451,
+  "largest_loss": -0.450918,
+  "peak": "2026-06-22",
+  "trough": "2026-11-17",
+  "recovery": null,
+  "longest_under_water_days": 529,
+  "turnover_a_year": 11.647913,
+  "cost_a_year": 0.005824,
+  "mean_exposure": 1.0,
+  "first": "2019-01-02",
+  "last": "2026-12-11",
+  "n": 1998
+ },
+ "headline_against_parent": {
+  "against": "parent",
+  "sharpe_difference": -0.147598,
+  "lo": -0.459038,
+  "hi": 0.20987,
+  "cagr_difference": -0.143657,
+  "return_difference": {
+   "mean_a_year": -0.154471,
+   "lo": -0.315267,
+   "hi": -0.000807,
+   "share_of_draws_not_above_zero": 0.9754,
+   "block": 63.108877,
+   "t": -2.132777,
+   "n": 1998
+  },
+  "return_difference_double_cost": {
+   "mean_a_year": -0.150572,
+   "lo": -0.311013,
+   "hi": 0.00346,
+   "share_of_draws_not_above_zero": 0.9726,
+   "block": 63.103683,
+   "t": -2.078654,
+   "n": 1998
+  },
+  "tracking_error": 0.216647,
+  "correlation": 0.87522,
+  "alpha_a_year": -0.010674,
+  "t_alpha": -0.219609,
+  "p_alpha": 0.826198,
+  "beta": 0.623501,
+  "r2": 0.765974,
+  "lags": 7
+ },
+ "index_beta_development": {
+  "exposure": 1.05336,
+  "sharpe": 0.765562,
+  "lo": 0.18735,
+  "hi": 1.394894,
+  "block": 47.503396,
+  "sharpe_double_cost": 0.765535,
+  "cagr": 0.21077,
+  "cagr_double_cost": 0.210762,
+  "mean_excess_a_year": 0.195775,
+  "volatility": 0.255727,
+  "largest_loss": -0.368549,
+  "peak": "2021-11-19",
+  "trough": "2022-12-28",
+  "recovery": "2023-12-13",
+  "longest_under_water_days": 517,
+  "turnover_a_year": 0.034733,
+  "cost_a_year": 7e-06,
+  "mean_exposure": 1.053109,
+  "first": "2019-01-02",
+  "last": "2026-12-11",
+  "n": 1998
+ },
+ "headline_against_index_beta_development": {
+  "against": "index_beta_development",
+  "sharpe_difference": -0.013331,
+  "lo": -0.375267,
+  "hi": 0.33849,
+  "cagr_difference": 0.022561,
+  "return_difference": {
+   "mean_a_year": 0.031687,
+   "lo": -0.059914,
+   "hi": 0.13578,
+   "share_of_draws_not_above_zero": 0.2698,
+   "block": 77.01934,
+   "t": 0.587799,
+   "n": 1998
+  },
+  "return_difference_double_cost": {
+   "mean_a_year": 0.02976,
+   "lo": -0.06219,
+   "hi": 0.133886,
+   "share_of_draws_not_above_zero": 0.281,
+   "block": 77.005197,
+   "t": 0.551959,
+   "n": 1998
+  },
+  "tracking_error": 0.152373,
+  "correlation": 0.86399,
+  "alpha_a_year": 0.027463,
+  "t_alpha": 0.499825,
+  "p_alpha": 0.617253,
+  "beta": 1.021575,
+  "r2": 0.746411,
+  "lags": 7
+ },
+ "index_beta_locked": {
+  "exposure": 1.078024,
+  "sharpe": 0.763483,
+  "lo": 0.213058,
+  "hi": 1.395307,
+  "block": 47.422529,
+  "sharpe_double_cost": 0.763443,
+  "cagr": 0.213922,
+  "cagr_double_cost": 0.213909,
+  "mean_excess_a_year": 0.19999,
+  "volatility": 0.261944,
+  "largest_loss": -0.376733,
+  "peak": "2021-11-19",
+  "trough": "2022-12-28",
+  "recovery": "2023-12-15",
+  "longest_under_water_days": 519,
+  "turnover_a_year": 0.051969,
+  "cost_a_year": 1e-05,
+  "mean_exposure": 1.077653,
+  "first": "2019-01-02",
+  "last": "2026-12-11",
+  "n": 1998
+ },
+ "headline_against_index_beta_locked": {
+  "against": "index_beta_locked",
+  "sharpe_difference": -0.011251,
+  "lo": -0.373475,
+  "hi": 0.340579,
+  "cagr_difference": 0.01941,
+  "return_difference": {
+   "mean_a_year": 0.027472,
+   "lo": -0.064923,
+   "hi": 0.131238,
+   "share_of_draws_not_above_zero": 0.2982,
+   "block": 77.09273,
+   "t": 0.510552,
+   "n": 1998
+  },
+  "return_difference_double_cost": {
+   "mean_a_year": 0.025548,
+   "lo": -0.066513,
+   "hi": 0.129945,
+   "share_of_draws_not_above_zero": 0.314,
+   "block": 77.078585,
+   "t": 0.474722,
+   "n": 1998
+  },
+  "tracking_error": 0.152264,
+  "correlation": 0.864008,
+  "alpha_a_year": 0.028002,
+  "t_alpha": 0.509713,
+  "p_alpha": 0.610309,
+  "beta": 0.997349,
+  "r2": 0.746445,
+  "lags": 7
+ },
+ "shown": {
+  "sharpe": 0.753928,
+  "lo": 0.20223,
+  "hi": 1.393939,
+  "block": 44.770968,
+  "sharpe_double_cost": 0.753928,
+  "cagr": 0.19009,
+  "cagr_double_cost": 0.19009,
+  "mean_excess_a_year": 0.171882,
+  "volatility": 0.227982,
+  "largest_loss": -0.309475,
+  "peak": "2020-02-19",
+  "trough": "2020-03-23",
+  "recovery": "2020-07-08",
+  "longest_under_water_days": 487,
+  "turnover_a_year": 0.0,
+  "cost_a_year": 0.0,
+  "mean_exposure": 1.0,
+  "first": "2019-01-02",
+  "last": "2026-12-11",
+  "n": 1998,
+  "same_days": {
+   "headline": {
+    "sharpe": 0.752232,
+    "cagr": 0.233331
+   },
+   "index": {
+    "sharpe": 0.77047,
+    "cagr": 0.203861
+   }
+  }
+ },
+ "turnover": {
+  "board": {
+   "single_date": {
+    "turnover_a_year": 3.846456,
+    "cost_a_year": 0.001923
+   },
+   "four_tranche": {
+    "turnover_a_year": 3.89253,
+    "cost_a_year": 0.001946
+   },
+   "average": {
+    "turnover_a_year": 3.869493,
+    "cost_a_year": 0.001935
+   }
+  },
+  "plain": {
+   "single_date": {
+    "turnover_a_year": 7.275296,
+    "cost_a_year": 0.003638
+   },
+   "four_tranche": {
+    "turnover_a_year": 7.39734,
+    "cost_a_year": 0.003699
+   },
+   "average": {
+    "turnover_a_year": 7.336318,
+    "cost_a_year": 0.003668
+   }
+  },
+  "monthly_difference": {
+   "mean_a_year": -3.435871,
+   "lo": -4.072156,
+   "hi": -2.791445,
+   "months": 96,
+   "months_board_lower": 86
+  },
+  "falsifier_turnover_not_lower": false
+ },
+ "beta_forecast": {
+  "board": {
+   "decisions": 90,
+   "mean_forecast": 0.978692,
+   "mean_realised": 1.097455,
+   "sd_realised": 0.25557,
+   "mean_error": 0.118763,
+   "mean_absolute_error": 0.19034,
+   "correlation": 0.572576
+  },
+  "plain": {
+   "decisions": 90,
+   "mean_forecast": 1.116078,
+   "mean_realised": 1.342379,
+   "sd_realised": 0.43577,
+   "mean_error": 0.226301,
+   "mean_absolute_error": 0.289434,
+   "correlation": 0.759671
+  },
+  "absolute_error_board_minus_plain": {
+   "mean": -0.099094,
+   "lo": -0.196922,
+   "hi": -0.026427,
+   "decisions": 90,
+   "block_decisions": 6
+  }
+ },
+ "top_five": {
+  "board": {
+   "top_share": 0.413848,
+   "share_of_gross_gains": 0.345505,
+   "names_with_a_contribution": 100,
+   "top_names": [
+    "NVDA",
+    "TSLA",
+    "AVGO",
+    "MU",
+    "MRNA"
+   ]
+  },
+  "plain": {
+   "top_share": 0.447375,
+   "share_of_gross_gains": 0.331707,
+   "names_with_a_contribution": 122,
+   "top_names": [
+    "AMD",
+    "NVDA",
+    "TSLA",
+    "MU",
+    "AVGO"
+   ]
+  },
+  "parent": {
+   "top_share": 0.555523,
+   "share_of_gross_gains": 0.432314,
+   "names_with_a_contribution": 95,
+   "top_names": [
+    "TSLA",
+    "NVDA",
+    "WDC",
+    "AMD",
+    "STX"
+   ]
+  }
+ },
+ "tranches": {
+  "board": {
+   "sessions": {
+    "1": {
+     "sharpe": 0.765494,
+     "cagr": 0.239777,
+     "largest_loss": -0.383648,
+     "turnover_a_year": 3.846456
+    },
+    "6": {
+     "sharpe": 0.904387,
+     "cagr": 0.296622,
+     "largest_loss": -0.421236,
+     "turnover_a_year": 3.729154
+    },
+    "11": {
+     "sharpe": 0.560193,
+     "cagr": 0.164314,
+     "largest_loss": -0.412239,
+     "turnover_a_year": 4.175398
+    },
+    "16": {
+     "sharpe": 0.668628,
+     "cagr": 0.202579,
+     "largest_loss": -0.409735,
+     "turnover_a_year": 3.819113
+    }
+   },
+   "sharpe_range": [
+    0.560193,
+    0.904387
+   ],
+   "cagr_range": [
+    0.164314,
+    0.296622
+   ],
+   "sharpe_spread": 0.344194,
+   "cagr_spread": 0.132308
+  },
+  "plain": {
+   "sessions": {
+    "1": {
+     "sharpe": 0.569951,
+     "cagr": 0.189356,
+     "largest_loss": -0.531686,
+     "turnover_a_year": 7.275296
+    },
+    "6": {
+     "sharpe": 0.590584,
+     "cagr": 0.197609,
+     "largest_loss": -0.524568,
+     "turnover_a_year": 7.634812
+    },
+    "11": {
+     "sharpe": 0.650305,
+     "cagr": 0.226407,
+     "largest_loss": -0.50316,
+     "turnover_a_year": 7.248452
+    },
+    "16": {
+     "sharpe": 0.551014,
+     "cagr": 0.181704,
+     "largest_loss": -0.53345,
+     "turnover_a_year": 7.430799
+    }
+   },
+   "sharpe_range": [
+    0.551014,
+    0.650305
+   ],
+   "cagr_range": [
+    0.181704,
+    0.226407
+   ],
+   "sharpe_spread": 0.099292,
+   "cagr_spread": 0.044703
+  }
+ },
+ "beta_of_headline_on_index": 1.078024,
+ "series_ended_while_held": 13,
+ "board_delisting_0": {
+  "sharpe": 0.784118,
+  "lo": 0.204611,
+  "hi": 1.40769,
+  "block": 53.906119,
+  "sharpe_double_cost": 0.777701,
+  "cagr": 0.245035,
+  "cagr_double_cost": 0.24263,
+  "mean_excess_a_year": 0.236793,
+  "volatility": 0.301987,
+  "largest_loss": -0.389518,
+  "peak": "2026-06-22",
+  "trough": "2026-11-20",
+  "recovery": null,
+  "longest_under_water_days": 512,
+  "turnover_a_year": 3.865579,
+  "cost_a_year": 0.001933,
+  "mean_exposure": 0.998803,
+  "first": "2019-01-02",
+  "last": "2026-12-11",
+  "n": 1998
+ },
+ "plain_delisting_0": {
+  "sharpe": 0.594917,
+  "lo": 0.02846,
+  "hi": 1.181364,
+  "block": 66.712037,
+  "sharpe_double_cost": 0.585356,
+  "cagr": 0.200242,
+  "cagr_double_cost": 0.195848,
+  "mean_excess_a_year": 0.228326,
+  "volatility": 0.383795,
+  "largest_loss": -0.527425,
+  "peak": "2026-06-22",
+  "trough": "2026-11-20",
+  "recovery": null,
+  "longest_under_water_days": 682,
+  "turnover_a_year": 7.333811,
+  "cost_a_year": 0.003667,
+  "mean_exposure": 0.999509,
+  "first": "2019-01-02",
+  "last": "2026-12-11",
+  "n": 1998
+ },
+ "years": {
+  "2019": {
+   "headline": 0.378163,
+   "single_date": 0.411421,
+   "four_tranche": 0.345553,
+   "plain": 0.336123,
+   "index": 0.389615,
+   "equal": 0.370203,
+   "parent": 0.503804
+  },
+  "2020": {
+   "headline": 0.463311,
+   "single_date": 0.44948,
+   "four_tranche": 0.476195,
+   "plain": 0.767801,
+   "index": 0.484061,
+   "equal": 0.388332,
+   "parent": 1.113677
+  },
+  "2021": {
+   "headline": 0.205189,
+   "single_date": 0.180286,
+   "four_tranche": 0.230261,
+   "plain": 0.106182,
+   "index": 0.274198,
+   "equal": 0.183772,
+   "parent": 0.283296
+  },
+  "2022": {
+   "headline": -0.23495,
+   "single_date": -0.211034,
+   "four_tranche": -0.258463,
+   "plain": -0.30482,
+   "index": -0.32577,
+   "equal": -0.234944,
+   "parent": -0.207087
+  },
+  "2023": {
+   "headline": 0.332894,
+   "single_date": 0.339396,
+   "four_tranche": 0.325975,
+   "plain": 0.213332,
+   "index": 0.548556,
+   "equal": 0.359207,
+   "parent": 0.423966
+  },
+  "2024": {
+   "headline": 0.173724,
+   "single_date": 0.160992,
+   "four_tranche": 0.186248,
+   "plain": 0.257659,
+   "index": 0.255783,
+   "equal": 0.081369,
+   "parent": -0.187131
+  },
+  "2025": {
+   "headline": 0.42254,
+   "single_date": 0.463808,
+   "four_tranche": 0.381328,
+   "plain": 0.218484,
+   "index": 0.207726,
+   "equal": 0.151773,
+   "parent": 0.734314
+  },
+  "2026": {
+   "headline": 0.274455,
+   "single_date": 0.267488,
+   "four_tranche": 0.279048,
+   "plain": 0.215647,
+   "index": 0.046298,
+   "equal": 0.098692,
+   "parent": 0.945755
+  }
+ },
+ "diagnostics": {
+  "board": {
+   "n_missing_prices": 15,
+   "n_skipped_orders": 0,
+   "n_unfilled": 0,
+   "n_delistings": 8,
+   "ended": [
+    [
+     "ALXN.dl",
+     "2021-07-21"
+    ],
+    [
+     "SGEN.dl",
+     "2023-12-14"
+    ],
+    [
+     "XLNX.dl",
+     "2022-02-14"
+    ]
+   ]
+  },
+  "plain": {
+   "n_missing_prices": 13,
+   "n_skipped_orders": 1,
+   "n_unfilled": 0,
+   "n_delistings": 5,
+   "ended": [
+    [
+     "SGEN.dl",
+     "2023-12-14"
+    ],
+    [
+     "XLNX.dl",
+     "2022-02-14"
+    ]
+   ]
+  },
+  "index": {
+   "n_missing_prices": 0,
+   "n_skipped_orders": 0,
+   "n_unfilled": 0,
+   "n_delistings": 0,
+   "ended": []
+  },
+  "equal": {
+   "n_missing_prices": 116,
+   "n_skipped_orders": 12,
+   "n_unfilled": 0,
+   "n_delistings": 8,
+   "ended": [
+    [
+     "ALXN.dl",
+     "2021-07-21"
+    ],
+    [
+     "ANSS.dl",
+     "2025-07-17"
+    ],
+    [
+     "EA.dl",
+     "2026-08-05"
+    ],
+    [
+     "MXIM.dl",
+     "2021-08-26"
+    ],
+    [
+     "SGEN.dl",
+     "2023-12-14"
+    ],
+    [
+     "SPLK.dl",
+     "2024-03-18"
+    ],
+    [
+     "WBD.dl",
+     "2026-10-06"
+    ],
+    [
+     "XLNX.dl",
+     "2022-02-14"
+    ]
+   ]
+  },
+  "parent": {
+   "n_missing_prices": 2,
+   "n_skipped_orders": 0,
+   "n_unfilled": 0,
+   "n_delistings": 0,
+   "ended": []
+  },
+  "shown": {
+   "n_missing_prices": 0,
+   "n_skipped_orders": 0,
+   "n_unfilled": 0,
+   "n_delistings": 0,
+   "ended": []
+  },
+  "board_d0": {
+   "n_missing_prices": 15,
+   "n_skipped_orders": 0,
+   "n_unfilled": 0,
+   "n_delistings": 8,
+   "ended": [
+    [
+     "ALXN.dl",
+     "2021-07-21"
+    ],
+    [
+     "SGEN.dl",
+     "2023-12-14"
+    ],
+    [
+     "XLNX.dl",
+     "2022-02-14"
+    ]
+   ]
+  },
+  "plain_d0": {
+   "n_missing_prices": 13,
+   "n_skipped_orders": 1,
+   "n_unfilled": 0,
+   "n_delistings": 5,
+   "ended": [
+    [
+     "SGEN.dl",
+     "2023-12-14"
+    ],
+    [
+     "XLNX.dl",
+     "2022-02-14"
+    ]
+   ]
+  },
+  "index_beta_development": {
+   "n_missing_prices": 0,
+   "n_skipped_orders": 0,
+   "n_unfilled": 0,
+   "n_delistings": 0,
+   "ended": []
+  },
+  "index_beta_locked": {
+   "n_missing_prices": 0,
+   "n_skipped_orders": 0,
+   "n_unfilled": 0,
+   "n_delistings": 0,
+   "ended": []
+  }
+ },
+ "eligible_names": {
+  "min": 87,
+  "median": 98.0,
+  "max": 100,
+  "decisions": 96
+ },
+ "data_check": {
+  "sessions": {
+   "first": "2000-01-03",
+   "last": "2026-12-11",
+   "sessions": 6777,
+   "planned_but_absent": [],
+   "unforeseen_closures": [
+    "2001-09-11",
+    "2001-09-12",
+    "2001-09-13",
+    "2001-09-14",
+    "2012-10-29",
+    "2012-10-30"
+   ],
+   "dates_outside_calendar": [],
+   "duplicates": 0
+  },
+  "members": {
+   "decisions": 167,
+   "first_decision": "2013-01-31",
+   "eligible_min": 67,
+   "eligible_median": 95.0,
+   "eligible_max": 100,
+   "decisions_with_fewer_than_25_eligible": 0,
+   "year_ends": {
+    "2013": {
+     "member_columns": 83,
+     "with_close": 82,
+     "eligible": 80,
+     "eligible_from_delisted_set": 12
+    },
+    "2014": {
+     "member_columns": 83,
+     "with_close": 82,
+     "eligible": 76,
+     "eligible_from_delisted_set": 8
+    },
+    "2015": {
+     "member_columns": 90,
+     "with_close": 89,
+     "eligible": 80,
+     "eligible_from_delisted_set": 10
+    },
+    "2016": {
+     "member_columns": 94,
+     "with_close": 93,
+     "eligible": 89,
+     "eligible_from_delisted_set": 12
+    },
+    "2017": {
+     "member_columns": 96,
+     "with_close": 95,
+     "eligible": 95,
+     "eligible_from_delisted_set": 12
+    },
+    "2018": {
+     "member_columns": 100,
+     "with_close": 99,
+     "eligible": 98,
+     "eligible_from_delisted_set": 8
+    },
+    "2019": {
+     "member_columns": 100,
+     "with_close": 100,
+     "eligible": 89,
+     "eligible_from_delisted_set": 1
+    },
+    "2020": {
+     "member_columns": 100,
+     "with_close": 100,
+     "eligible": 95,
+     "eligible_from_delisted_set": 8
+    },
+    "2021": {
+     "member_columns": 100,
+     "with_close": 100,
+     "eligible": 98,
+     "eligible_from_delisted_set": 7
+    },
+    "2022": {
+     "member_columns": 100,
+     "with_close": 100,
+     "eligible": 96,
+     "eligible_from_delisted_set": 5
+    },
+    "2023": {
+     "member_columns": 100,
+     "with_close": 100,
+     "eligible": 97,
+     "eligible_from_delisted_set": 4
+    },
+    "2024": {
+     "member_columns": 100,
+     "with_close": 100,
+     "eligible": 99,
+     "eligible_from_delisted_set": 3
+    },
+    "2025": {
+     "member_columns": 100,
+     "with_close": 100,
+     "eligible": 100,
+     "eligible_from_delisted_set": 2
+    }
+   },
+   "member_days_with_close": 331014,
+   "member_days_without_close": 1691,
+   "day_moves_above_40_percent": 12,
+   "names_with_5_equal_closes_in_a_row": 0,
+   "holes_above_20_sessions_inside_membership": 0,
+   "index_fund_missing_days": 0,
+   "columns": {
+    "store": 186,
+    "delisted_set": 27
+   }
+  },
+  "delisted_set_agreement": {
+   "names": 8,
+   "name_days": 31984,
+   "share_within": 0.997936,
+   "days_above_1_percent": 10,
+   "limit_bp": 10.0
+  },
+  "rf_mean_a_year": 0.019845,
+  "problems": []
+ },
+ "verdict": {
+  "turnover_lower_than_plain": {
+   "development": true,
+   "locked": true
+  },
+  "falsifier_1_turnover_not_lower_in_both": false,
+  "falsifier_2_return_difference": {
+   "mean_a_year": -0.009611,
+   "lo": -0.06362,
+   "hi": 0.041671,
+   "share_of_draws_not_above_zero": 0.6342,
+   "block": 72.394785,
+   "t": -0.343129,
+   "n": 3487,
+   "first": "2013-02-01",
+   "last": "2026-12-11",
+   "falsified_interval_below_zero": false
+  },
+  "falsifier_2_interval_below_zero": false,
+  "criterion_5_same_sign_and_half": true,
+  "sharpe": {
+   "development": 1.061297,
+   "locked": 0.752232
+  },
+  "a_falsifier_is_met": false
+ }
+}

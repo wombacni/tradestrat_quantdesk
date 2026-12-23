@@ -1,0 +1,251 @@
+{
+ "inputs": {
+  "candidate": "ndx_leaders",
+  "role": "alpha",
+  "has_published_evidence": true,
+  "needs_factors": false,
+  "n_cells": 2,
+  "prior_confirmed": true,
+  "lag": 1,
+  "execution": null,
+  "intraday_probe": null,
+  "sharpe": 1.061297,
+  "sharpe_lo": 0.358296,
+  "sharpe_hi": 1.794772,
+  "sharpe_2x": 1.052109,
+  "alpha_t_benchmark": 1.032331,
+  "alpha_t_factors": 1.304272,
+  "mix_gain": null,
+  "mix_gain_lo": null,
+  "mix_gain_hi": null,
+  "mix_base": null,
+  "alpha_t_needed": 3.0,
+  "dsr": 0.96654,
+  "n_trials": 18,
+  "dsr_programme": 0.193339,
+  "n_trials_programme": 3362,
+  "pbo": null,
+  "pbo_gate": false,
+  "locked_sharpe": 0.752232,
+  "locked_reads": 1,
+  "replications": [
+   {
+    "name": "ndx_survivors_2007_2012",
+    "sharpe": 0.422079,
+    "t": 1.202176,
+    "counts": false
+   },
+   {
+    "name": "sp500_members_2002_2026",
+    "sharpe": 0.408904,
+    "t": 2.311197,
+    "counts": false
+   },
+   {
+    "name": "large_stocks_five_countries",
+    "sharpe": 0.776924,
+    "t": 1.030473,
+    "counts": true
+   },
+   {
+    "name": "osap_residual_momentum_1930_2025",
+    "sharpe": -0.204089,
+    "t": -0.88543,
+    "counts": true
+   }
+  ],
+  "plateau_share": 1.0,
+  "total_excess": 2.020498,
+  "year_share": 0.253275,
+  "total_without_best": 1.01186,
+  "best_dropped": "10 days",
+  "unit": "year",
+  "tradable_declared": true,
+  "whole_share_sharpe": 1.047511,
+  "reimpl_correlation": null,
+  "reimpl_sharpe_gap": null,
+  "max_tier": "B",
+  "conditions": []
+ },
+ "check": {
+  "candidate": "ndx_leaders",
+  "tier": "C",
+  "tier_with_pbo_gate": "C",
+  "criteria": {
+   "1": {
+    "name": "economic reason and prior evidence",
+    "passed": true,
+    "numbers": {
+     "prior_confirmed": true,
+     "has_published_evidence": true
+    },
+    "threshold": "economic reason and evidence older than the test, or an equal prior",
+    "sentence": "Passed: published evidence listed, judgement: True."
+   },
+   "2": {
+    "name": "net Sharpe interval above zero",
+    "passed": true,
+    "numbers": {
+     "sharpe": 1.061297,
+     "lo": 0.358296,
+     "hi": 1.794772,
+     "sharpe_double_cost": 1.052109,
+     "lag": 1,
+     "execution": null,
+     "intraday_probe": null
+    },
+    "threshold": "lag 1 (or a probed price from before 15:40), 95% interval above 0 and Sharpe at double cost above 0",
+    "sentence": "Passed: Sharpe 1.06 (95% 0.36 to 1.79), at double cost 1.05, lag 1."
+   },
+   "3": {
+    "name": "adds something",
+    "passed": false,
+    "numbers": {
+     "alpha_t_benchmark": 1.032331,
+     "alpha_t_factors": 1.304272,
+     "mix_gain": null,
+     "mix_gain_lo": null,
+     "mix_gain_hi": null,
+     "mix_base": null
+    },
+    "threshold": "Newey-West alpha t >= 3.0",
+    "sentence": "Failed: alpha t 1.03 against the benchmark (needed 3.0); reported only: 1.30 against the factors."
+   },
+   "4": {
+    "name": "survives the trial count",
+    "passed": true,
+    "numbers": {
+     "dsr": 0.96654,
+     "n_trials": 18,
+     "dsr_programme": 0.193339,
+     "n_trials_programme": 3362,
+     "n_cells": 2,
+     "pbo": null,
+     "pbo_applies": false,
+     "pbo_gate": false,
+     "passed_with_pbo_gate": true
+    },
+    "threshold": "deflated Sharpe >= 0.95",
+    "sentence": "Passed: deflated Sharpe 0.97 on 18 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3362 trials of the programme the deflated Sharpe is 0.19."
+   },
+   "5": {
+    "name": "locked period",
+    "passed": true,
+    "numbers": {
+     "locked_sharpe": 0.752232,
+     "development_sharpe": 1.061297,
+     "locked_reads": 1
+    },
+    "threshold": "same (positive) sign and at least 0.5 of the development Sharpe",
+    "sentence": "Passed: locked Sharpe 0.75 against 1.06 in development."
+   },
+   "6": {
+    "name": "replication",
+    "passed": null,
+    "numbers": {
+     "sets": [
+      {
+       "name": "ndx_survivors_2007_2012",
+       "sharpe": 0.422079,
+       "t": 1.202176,
+       "passed": false
+      },
+      {
+       "name": "sp500_members_2002_2026",
+       "sharpe": 0.408904,
+       "t": 2.311197,
+       "passed": null
+      },
+      {
+       "name": "large_stocks_five_countries",
+       "sharpe": 0.776924,
+       "t": 1.030473,
+       "passed": false
+      },
+      {
+       "name": "osap_residual_momentum_1930_2025",
+       "sharpe": -0.204089,
+       "t": -0.88543,
+       "passed": false
+      }
+     ]
+    },
+    "threshold": "at least one unused dataset with the same sign and t >= 1.5",
+    "sentence": "Not shown (evidence missing): 0 of 4 replicate: ndx_survivors_2007_2012 (Sharpe 0.42, t 1.20, lag 0: an upper bound, not counted), sp500_members_2002_2026 (Sharpe 0.41, t 2.31, lag 0: an upper bound, not counted), large_stocks_five_countries (Sharpe 0.78, t 1.03), osap_residual_momentum_1930_2025 (Sharpe -0.20, t -0.89)."
+   },
+   "7": {
+    "name": "plateau and concentration",
+    "passed": true,
+    "numbers": {
+     "plateau_share": 1.0,
+     "year_share": 0.253275,
+     "total_excess": 2.020498,
+     "total_without_best_days": 1.01186,
+     "unit": "year"
+    },
+    "threshold": "plateau >= 70%, largest year <= 50% of the total, positive without the best 10 days",
+    "sentence": "Passed: 100% of the grid positive, largest year 25% of the total excess growth, without the best 10 days +101.2%."
+   },
+   "8": {
+    "name": "tradable",
+    "passed": true,
+    "numbers": {
+     "declared": true,
+     "whole_share_sharpe": 1.047511
+    },
+    "threshold": "declared tradable on Alpaca, and positive with whole shares on 100,000 USD",
+    "sentence": "Passed: declared: True, whole-share Sharpe 1.05."
+   },
+   "9": {
+    "name": "independent re-implementation",
+    "passed": null,
+    "numbers": {
+     "correlation": null,
+     "sharpe_gap": null
+    },
+    "threshold": "daily correlation >= 0.99 and Sharpe within 0.05",
+    "sentence": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+   }
+  },
+  "failed": [
+   3
+  ],
+  "missing": [
+   6,
+   9
+  ],
+  "conditions": {},
+  "max_tier": "B"
+ },
+ "confirmatory_p": {
+  "id": "ndx_leaders",
+  "role": "alpha",
+  "against": "QQQ",
+  "p": 0.151043,
+  "t": 1.032331,
+  "alpha_ann": 0.039748,
+  "n_obs": 1489,
+  "tests": [
+   {
+    "against": "QQQ",
+    "p": 0.151043,
+    "t": 1.032331,
+    "alpha_ann": 0.039748,
+    "n_obs": 1489
+   }
+  ]
+ },
+ "falsifiers_met": [],
+ "own_trials": 18,
+ "dsr_development_run": 0.965713,
+ "deflated_sharpe_with_parent_trials": {
+  "n_trials": 54,
+  "dsr": 0.951699
+ },
+ "notes": [
+  "Criteria 1 and 8 are the reader's declaration. Whole shares were run for the single-date form on total-return levels.",
+  "Criterion 6 is read as the pre-registration says: the two US sets cannot count, the five countries need both t of 1.5, of OSAP only 2010 to 2025 counts.",
+  "Criterion 9: no blind re-implementation; the reader's recomputation of the single-date development path agrees exactly but was written after reading the code.",
+  "Tier C: neither criterion 3 nor 6 is met."
+ ]
+}

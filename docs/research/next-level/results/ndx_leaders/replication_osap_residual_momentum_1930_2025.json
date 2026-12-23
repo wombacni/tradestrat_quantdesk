@@ -1,0 +1,98 @@
+{
+ "id": "ndx_leaders",
+ "stage": "replication osap_residual_momentum_1930_2025",
+ "reader": "reader-ndx-leaders",
+ "prereg_sha256": "1963a58a71158c62924fff536e7b4f7535960e01dbcd3ab50d9dd43e1a9c348b",
+ "code": {
+  "commit": "0261123a39ebeaf29acdaab0de76be15df9f5e21",
+  "uncommitted": []
+ },
+ "set": "osap_residual_momentum_1930_2025",
+ "window": [
+  "1930-06-30",
+  "2025-12-31"
+ ],
+ "n": 1147,
+ "ppy": 12,
+ "errors": [],
+ "top_decile_minus_market_less_cost": {
+  "whole": {
+   "first": "1930-06-30",
+   "last": "2025-12-31",
+   "months": 1147,
+   "mean_a_year": 0.026727,
+   "t": 3.664752,
+   "volatility": 0.074414,
+   "largest_loss": -0.443038
+  },
+  "paper_sample": {
+   "first": "1930-06-30",
+   "last": "2009-12-31",
+   "months": 955,
+   "mean_a_year": 0.034902,
+   "t": 4.367585,
+   "volatility": 0.075404,
+   "largest_loss": -0.292868
+  },
+  "after_the_paper": {
+   "first": "2010-01-31",
+   "last": "2025-12-31",
+   "months": 192,
+   "mean_a_year": -0.013931,
+   "t": -0.88543,
+   "volatility": 0.068259,
+   "largest_loss": -0.397361
+  }
+ },
+ "minus_plain_momentum_top_decile": {
+  "whole": {
+   "first": "1930-06-30",
+   "last": "2025-12-31",
+   "months": 1147,
+   "mean_a_year": -0.02135,
+   "t": -1.516409,
+   "volatility": 0.125248,
+   "largest_loss": -0.957066
+  },
+  "paper_sample": {
+   "first": "1930-06-30",
+   "last": "2009-12-31",
+   "months": 955,
+   "mean_a_year": -0.018569,
+   "t": -1.170599,
+   "volatility": 0.126778,
+   "largest_loss": -0.941695
+  },
+  "after_the_paper": {
+   "first": "2010-01-31",
+   "last": "2025-12-31",
+   "months": 192,
+   "mean_a_year": -0.035181,
+   "t": -1.201644,
+   "volatility": 0.117577,
+   "largest_loss": -0.5554
+  }
+ },
+ "criterion_6": {
+  "t_whole": 3.664752,
+  "t_after_the_paper": -0.88543,
+  "note": "the published cousin of the score, at lag 0 (A5); 2010 to 2025 is what counts"
+ },
+ "legs": {
+  "ResidualMomentum": {
+   "mean_a_year": 0.149147,
+   "volatility": 0.190018,
+   "largest_loss": -0.729655
+  },
+  "Mom12m": {
+   "mean_a_year": 0.170496,
+   "volatility": 0.238073,
+   "largest_loss": -0.688164
+  },
+  "Mkt": {
+   "mean_a_year": 0.112362,
+   "volatility": 0.183189,
+   "largest_loss": -0.78688
+  }
+ }
+}

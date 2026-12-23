@@ -48,3 +48,20 @@ delisted-set series as false moves of about -50%; they are listed in `j.jumps` w
 delisted set has nulled closes on 11 dates, so some of its names miss a "505 closes in 510 sessions" rule between
 October 2014 and July 2016 (four Nasdaq-100 names). `ndx_leaders` drops second share classes through `drop_labels`; the default keeps
 them.
+
+## Reader (reader-ndx-leaders)
+
+- Step 1, review, done: code read against the pre-registration; development single-date headline recomputed in
+  plain pandas, equal to the engine (CAGR 20.83%, Sharpe 1.046, 71 of 71 lists equal); 34 tests, ruff and all five
+  `--check` runs pass (S&P set too). No bug that changes numbers. Next: the reads (each once; if
+  `locked_reads.csv` or the JSON exists, do not repeat):
+  `$PY scripts/nl/tests_ndx_leaders/run_locked.py --reader reader-ndx-leaders --hash 1963a58a71158c62924fff536e7b4f7535960e01dbcd3ab50d9dd43e1a9c348b`, then
+  `run_replication.py --set <name>` with the same arguments for the four sets.
+- Step 2, done: locked period and all four replication sets read once (14:40 to 14:43 UTC, logged in
+  `locked_reads.csv`); no failed block. **Do not read anything again.** Next: verdict and record with
+  `scripts/nl/tests_ndx_leaders/finish_reader.py` (from saved paths only).
+- Steps 3 to 7, done: tier C (3 failed, 6 and 9 not shown; no falsifier met), `RESULT.md`, `result_locked.json`,
+  `result_replication.json`, `result_tier.json`, `whole_shares.json`, record in
+  `history/snapshots/local-2026-12-23/ndx_leaders/`, `SITE_ENTRIES.md`; ruff clean. **The reader is finished.**
+  Next (lead): paste the three blocks of `SITE_ENTRIES.md`, then
+  `python scripts/nl/tests_ndx_leaders/finish_reader.py --record` after deleting the record folder.
