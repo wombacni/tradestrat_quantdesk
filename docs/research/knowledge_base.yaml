@@ -3219,7 +3219,7 @@ entries:
   - docs/research/next-level/locked_reads.csv
   - docs/research/next-level/registry.csv
 
-# ==== Research lines started on 22 Dec 2026: evidence stage, no backtest ====
+# ==== Research lines started on 22 and 23 Dec 2026: evidence stage, no backtest ====
 
 - id: line_smallcap_quality
   title: 'Research line: small-cap quality, long-only'
@@ -3350,6 +3350,125 @@ entries:
   - docs/research/lines/cef_discounts/EVIDENCE.md
   - docs/research/lines/cef_discounts/PROPOSAL.md
   - docs/research/lines/cef_discounts/data/cef_daily.md
+
+- id: line_high_beta
+  title: 'Research line: strategies with a market beta above 1 (index leverage and a Nasdaq-100 leaders board)'
+  group: lines
+  status: evidence
+  tested_on: 2026-12-23
+  family: risk_management
+  asset_class: US index funds and Nasdaq-100 stocks
+  horizon: months
+  idea: Hold more than 1 times the market in the way that loses least, and build the owner's model portfolio of Nasdaq-100
+    leaders at a stated exposure. Nine candidates were researched and argued over by a panel of five.
+  reason: The owner asked on 23 Dec 2026 for several strategies with a beta above 1, momentum or similar, and accepts that
+    the return comes from exposure. Months after a positive 12-month and a positive 1-month market return were the calmest
+    with no lower return (Goulding, Harvey, Mazzoleni 2023), so leverage costs least variance there.
+  idea_source: 'Owner''s request of 23 Dec 2026. Gayed, Bilello 2016; Goulding, Harvey, Mazzoleni 2023; Moreira, Muir 2017;
+    Cederburg et al. 2020; Daniel, Moskowitz 2016; Blitz, Huij, Martens 2011; Israel, Moskowitz 2013; Goyal, Jegadeesh, Subrahmanyam
+    2025.'
+  data: No backtest. Published figures and the desk's records; the local store was described (coverage and dates only), nothing
+    was downloaded
+  period: n/a (published samples 1928-2015, 1969-2018, 1927-2011)
+  data_read:
+  - 'none: nothing was backtested. Coverage counts only: Nasdaq-100 and S&P 500 members with prices by year, opening prices,
+    index histories, leveraged funds, earnings dates (notes/data_access.md)'
+  result: 'Published: constant 2x on the S&P 500 1928-2015 returned 13.7% a year against 9.1% with a largest loss of -98.8% and
+    a lower Sharpe ratio (0.27 against 0.30); 2x only above the 200-day average 19.1% with -78.7% and a beta of 0.87, before
+    borrowing interest, switching cost and lag. Large-stock winners: momentum alpha 3.9% a year gross (1927-2011), slope near
+    zero in 1994-2012; residual momentum ties plain momentum on the winners (Sharpe 0.79 both). No refinement has evidence
+    that is at once in large stocks, after 2010 and net of costs.'
+  benchmark: QQQ held at the same beta (index and T-bill or index and 2x fund blend); for the board also plain 12-month momentum
+    with the same number of names
+  verdict: 'Panel verdict of 23 Dec 2026, waiting for the owner: three proposals (P0 Nasdaq-100 at a constant 1.3 times as a
+    measurement and yardstick; P1 the two-signal turning-point rule at up to 2x against constant leverage of the same exposure;
+    P2 a ten-name leaders board at a stated exposure, a measurement inside open point 1). Parked: day and night momentum, levered
+    calm winners, earnings-backed momentum. Rejected: state-conditional selection, breadth as an exposure dial, volume-conditioned
+    momentum. The beta top-up rule was withdrawn by all five members'
+  failure_class: none
+  locked_read: n/a
+  trials: 0
+  reopen_if: 'n/a: open. The owner approves or changes the proposals; then one pre-registration each. P1 needs open point
+    8 (broker, fund, tax class) first; the backtest arm of P2 runs inside open point 1.'
+  notes: 'The data can decide the shape of losses under two ways of holding the same exposure; it cannot decide which earns
+    more (the timing claim of P1 needs 30 to 41 years at the published size) or whether a stock score beats plain momentum
+    (about 125 years for 2 points a year). Under the agreed limits (account exposure at most 1.5 times, no 3x funds, no loan
+    against single stocks) P1 reaches a regression beta of about 1.1 to 1.2, and only without the cash state. Closest entries:
+    mom_rot_ndx100, tech_momentum, mom_div, ind_trend, idea_w2_05, idea_w2_14, idea_b17, idea_w4_01, x_core_leverage_drawdown.'
+  links:
+    result: docs/research/lines/high_beta/EVIDENCE.md
+    prereg: docs/research/lines/high_beta/PROPOSAL.md
+    doc: docs/research/lines/high_beta/notes/00_candidates.md
+  sources:
+  - docs/research/lines/high_beta/EVIDENCE.md
+  - docs/research/lines/high_beta/PROPOSAL.md
+  - docs/research/lines/high_beta/notes/literature_leverage.md
+  - docs/research/lines/high_beta/notes/literature_signals.md
+  - docs/research/lines/high_beta/notes/literature_conditional.md
+  - docs/research/lines/high_beta/notes/data_access.md
+
+- id: line_high_return
+  title: 'Research line: high-return strategies beyond a leveraged index fund (second round of the high-beta line)'
+  group: lines
+  status: evidence
+  tested_on: 2026-12-23
+  family: portfolio
+  asset_class: US and European stocks, index funds, options, crypto
+  horizon: months
+  idea: Find a high-return strategy with a more sophisticated engine than a leveraged index fund, inside or outside equities.
+    Eight directions were researched (stacked book, options, learned price and volume models, crypto, earnings and events,
+    momentum beyond US mega caps, instruments from Germany, live records) and thirteen candidates argued over by a panel of
+    six.
+  reason: The owner found the first round too close to an index fund with leverage and asked on 23 Dec 2026 for other return
+    engines, including ones independent of the Nasdaq or of equities; he liked the leaders board and finds learned price and
+    volume models promising.
+  idea_source: 'Owner''s request of 23 Dec 2026. Gu, Kelly, Xiu 2020; Jiang, Kelly, Xiu 2023; Avramov, Cheng, Metzker 2023;
+    Martineau 2022; Asness, Frazzini, Pedersen 2012; Anderson, Bianchi, Goldberg 2012; Frazzini, Pedersen 2022; Asness, Moskowitz,
+    Pedersen 2013; live fund records.'
+  data: No backtest. Published figures, live fund records and the desk's records; coverage counts of the earnings calendar
+    in the local store; nothing was downloaded
+  period: n/a (published samples to 2025, live records to December 2026)
+  data_read:
+  - 'none: nothing was backtested. Coverage counts only: 262,402 earnings releases 2009 to September 2026, 63,212 events with
+    a surprise value and a price from 2019 (notes/earnings_events.md)'
+  result: 'No engine with evidence of a high return was found other than holding more of the market. No live stacked fund
+    beat its index (PIMCO StocksPLUS 10.70% a year against 10.91% since 1995). Bought options are not a return source; long-dated
+    index calls finance exposure at Treasury plus about 0.35 points with the loss capped at the premium. Learned models: on
+    the long side a network ties a three-signal linear model (Sharpe 0.81 against 0.79); expected 0 to 1.5 points a year over
+    the index in liquid stocks. Drift after earnings survives only in the smallest stocks and for five days. Best live record:
+    a rules-based S&P 500 momentum fund, 17.2% against 14.1% a year since 2015 at beta 1.14.'
+  benchmark: The Nasdaq-100 held at the same exposure; for the learned weights the equal-weight mix of the same metrics
+  verdict: 'Panel verdict of 23 Dec 2026, waiting for the owner: one combined book (leaders board 30% to 40%, index fund, 2x
+    UCITS fund 20% to 25%, crypto trend 5%; equity exposure about 1.25 times; expected -0.5 to +2.5 points a year over the
+    Nasdaq-100, a loss of about 48% in a bad year), recorded as a measurement; one test, learned weights on five radar metrics
+    with shrinkage towards equal weights; reads of published earnings and Europe momentum portfolios; index calls parked behind
+    four checks at the broker. Parked: stacked book, earnings-reaction book, German mid-cap momentum, catastrophe bonds. Rejected:
+    earnings gate, index momentum rule as a book'
+  failure_class: none
+  locked_read: n/a
+  trials: 0
+  reopen_if: 'n/a: open. The owner approves or changes the proposals; then one pre-registration each. Several parked candidates
+    reopen with Bloomberg data: a same-day earnings figure, prices of dead companies, a wide survivor-free panel.'
+  notes: 'Count of proposals whose engine is not a leveraged fund: two holdings (leaders board, crypto trend), neither with
+    a shown return, and the tests. Limits in the definitions: equity exposure at most 1.3 in operation and 1.5 as ceiling with
+    every sleeve inside, 2x fund at most 25%, no futures below EUR 250,000, nothing that can call for money. Closest entries:
+    line_high_beta, mom_rot_ndx100, crypto_trend, multi_premium, rb_core, idea_w4_13, idea_w4_01, mom_div, idea_x4_17, x_protective_put_index,
+    x_core_leverage_drawdown.'
+  links:
+    result: docs/research/lines/high_return/EVIDENCE.md
+    prereg: docs/research/lines/high_return/PROPOSAL.md
+    doc: docs/research/lines/high_return/notes/01_candidates.md
+  sources:
+  - docs/research/lines/high_return/EVIDENCE.md
+  - docs/research/lines/high_return/PROPOSAL.md
+  - docs/research/lines/high_return/notes/stacked_book.md
+  - docs/research/lines/high_return/notes/options_engine.md
+  - docs/research/lines/high_return/notes/learned_models.md
+  - docs/research/lines/high_return/notes/crypto.md
+  - docs/research/lines/high_return/notes/earnings_events.md
+  - docs/research/lines/high_return/notes/momentum_beyond_megacaps.md
+  - docs/research/lines/high_return/notes/instruments_germany.md
+  - docs/research/lines/high_return/notes/outside_view.md
 
 # ==== Exploratory work of the audit, the bench and the review teams: hypotheses, not findings ====
 
@@ -6836,3 +6955,201 @@ entries:
   sources:
   - docs/research/next-level/ideas/reserve/quality_payout_mom.md
   - docs/research/department-review-2026-12/teams/B_programme/REPORT.md
+
+- id: idea_hb_beta_target
+  title: Beta-targeted momentum (index exposure added when the winners are low-beta)
+  group: ideas
+  status: idea
+  tested_on: null
+  family: momentum
+  asset_class: US stocks
+  horizon: months
+  idea: Hold a long-only winners book at a constant expected beta above 1 by adding index exposure when the winners are low-beta.
+  reason: The beta of the winners moves with the market's past, about 0.9 after falls and 1.4 after rises (Daniel, Moskowitz 2016).
+  idea_source: High-beta line, candidate C2 (23 Dec 2026); Grundy, Martin 2001; Daniel, Moskowitz 2016
+  prior: not stated
+  result: 'Not tested. No published test of the construction; real-time beta hedging did not help the long-short book. The rule adds exposure after falls, when volatility is high and betas are least reliable.'
+  verdict: withdrawn by all five panel members (literature only, never tested by the desk); kept as a beta reading inside the leaders board
+  failure_class: not_tested
+  reopen_if: A published test on the long side in large stocks; then a proposal with a power line.
+  links:
+    doc: docs/research/lines/high_beta/PROPOSAL.md
+  sources:
+  - docs/research/lines/high_beta/PROPOSAL.md
+  - docs/research/lines/high_beta/EVIDENCE.md
+
+- id: idea_hb_state_momentum
+  title: Momentum when it is paid (winners in favourable market states, the index otherwise)
+  group: ideas
+  status: idea
+  tested_on: null
+  family: momentum
+  asset_class: US stocks
+  horizon: months
+  idea: Hold concentrated winners only in market states where momentum is paid and the index otherwise.
+  reason: Momentum profits depend on the market state, volatility and the momentum gap (Cooper, Gutierrez, Hameed 2004; Wang, Xu 2015; Huang 2022).
+  idea_source: High-beta line, candidate C4 (23 Dec 2026)
+  prior: not stated
+  result: 'Not tested. The state effects sit in the loser leg: for winners the difference between rising and falling states is -10.9 points and not significant, between calm and volatile states 2.0 points (Goyal, Jegadeesh, Subrahmanyam, non-US). About five crash episodes in 90 years.'
+  verdict: reject (literature only, never tested by the desk)
+  failure_class: not_tested
+  reopen_if: Published evidence that the state effect holds for the winners in large stocks.
+  links:
+    doc: docs/research/lines/high_beta/PROPOSAL.md
+  sources:
+  - docs/research/lines/high_beta/PROPOSAL.md
+  - docs/research/lines/high_beta/EVIDENCE.md
+
+- id: idea_hb_day_night
+  title: Day and night momentum (ranking on the past intraday return)
+  group: ideas
+  status: idea
+  tested_on: null
+  family: momentum
+  asset_class: US stocks
+  horizon: months
+  idea: Rank stocks on the intraday part of their past return, which is reported to carry momentum, and hold close to close.
+  reason: Intraday-signal portfolios show momentum, overnight-signal portfolios only long-term reversal (Barardehi, Bogousslavsky, Muravyev; US stocks 1926-2019, long-short, gross).
+  idea_source: High-beta line, candidate C5 (23 Dec 2026); Lou, Polk, Skouras 2019
+  prior: not stated
+  result: 'Not tested. No figure for large stocks on the long side could be read (full text not reachable); opening prices in the store are usable from about 2008, so 19 years would detect a difference Sharpe of 0.64.'
+  verdict: reserve (literature only, never tested by the desk); parked by all five panel members
+  failure_class: not_tested
+  reopen_if: The full paper gives an effect size for large stocks on the long side, and a wider stock panel with failed companies exists; then a proposal with a power line.
+  links:
+    doc: docs/research/lines/high_beta/PROPOSAL.md
+  sources:
+  - docs/research/lines/high_beta/PROPOSAL.md
+  - docs/research/lines/high_beta/EVIDENCE.md
+
+- id: idea_hb_breadth_dial
+  title: Breadth of the Nasdaq-100 members as a dial for index exposure
+  group: ideas
+  status: idea
+  tested_on: null
+  family: trend
+  asset_class: index ETFs
+  horizon: months
+  idea: Set index exposure between 0.5 and 2 times from the share of members above their averages, new highs and lows, dispersion and correlation.
+  reason: Practitioner use (breadth thrusts, share above the 200-day average); Pollet, Wilson 2010 for average correlation.
+  idea_source: High-beta line, candidate C7 (23 Dec 2026)
+  prior: not stated
+  result: 'Not tested. Mostly anecdote; average correlation and dispersion failed published retests (Goyal, Welch, Zafirov 2024). Member prices are incomplete before 2018 (58 of 98 in 2007), which biases breadth in 2008.'
+  verdict: reject as a rule (literature only, never tested by the desk); may be shown on the dashboard
+  failure_class: not_tested
+  reopen_if: A published out-of-sample test showing that breadth adds to a plain index trend rule, and member prices that include failed companies.
+  links:
+    doc: docs/research/lines/high_beta/PROPOSAL.md
+  sources:
+  - docs/research/lines/high_beta/PROPOSAL.md
+  - docs/research/lines/high_beta/EVIDENCE.md
+
+- id: idea_hr_learned_weights
+  title: Learned weights on the dashboard's price and volume metrics (ridge towards equal weights)
+  group: ideas
+  status: idea
+  tested_on: null
+  family: machine_learning
+  asset_class: US stocks
+  horizon: months
+  idea: Learn the weights of five price and volume metrics with fixed signs on S&P 500 members and test whether the forecast ranks stocks better than the equal-weight mix of the same metrics.
+  reason: Learned models predict the cross-section mainly through price trend, liquidity and volatility (Gu, Kelly, Xiu 2020); the owner's dashboard computes these metrics daily.
+  idea_source: High-return line, candidate A2 (23 Dec 2026); notes/learned_models.md and the panel's academic
+  prior: not stated
+  result: 'Not tested. Published long-side gain of learning over a simple linear model is about zero (top-decile Sharpe 0.81 against 0.79); without the smallest stocks the learned alpha falls from 0.92% to 0.31% a month; chart-image models work in large stocks only weekly at 640% to 720% turnover a month. Expected 0 to 1.5 points a year over the index at equal beta.'
+  verdict: proposed as a test by all six panel members, waiting for the owner (literature only, never tested by the desk)
+  failure_class: not_tested
+  reopen_if: 'n/a: proposed. A wider version (boosted trees on 1,000 liquid stocks) needs a survivor-free panel.'
+  links:
+    doc: docs/research/lines/high_return/PROPOSAL.md
+  sources:
+  - docs/research/lines/high_return/PROPOSAL.md
+  - docs/research/lines/high_return/EVIDENCE.md
+
+- id: idea_hr_stacked_book
+  title: Stacked book (index exposure through futures or a 2x fund, the freed capital in the desk's premia book)
+  group: ideas
+  status: idea
+  tested_on: null
+  family: portfolio
+  asset_class: index futures and ETFs
+  horizon: months
+  idea: Hold equity exposure through an instrument that needs little cash and put the freed capital into a second, diversifying return source.
+  reason: 'Leverage aversion: investors who will not borrow overpay for risky assets (Asness, Frazzini, Pedersen 2012).'
+  idea_source: High-return line, candidate B4 (23 Dec 2026); notes/stacked_book.md
+  prior: not stated
+  result: 'Not tested. No live stack beat its index: PIMCO StocksPLUS 10.70% a year against 10.91% since 1995 and -45.3% against -37.0% in 2008; the 90/60 fund 11.64% against 13.74% since 2018. Arithmetic on the desk''s records: index plus 0.6 to 1.9 points a year before tax. Futures margin needs free cash; the premia book is not buyable from Germany as tested.'
+  verdict: parked by all six panel members (literature only, never tested by the desk)
+  failure_class: not_tested
+  reopen_if: An account above EUR 250,000 and UCITS substitutes for the second source with a record.
+  links:
+    doc: docs/research/lines/high_return/PROPOSAL.md
+  sources:
+  - docs/research/lines/high_return/PROPOSAL.md
+  - docs/research/lines/high_return/EVIDENCE.md
+
+- id: idea_hr_index_calls
+  title: Long-dated deep in-the-money index calls in place of a leveraged fund
+  group: ideas
+  status: idea
+  tested_on: null
+  family: risk_management
+  asset_class: index options
+  horizon: months
+  idea: Hold index exposure above 1 times through bought European index calls of 12 to 24 months, so that the loss on the extra exposure is capped at the premium.
+  reason: The financing implied in index options is near Treasury plus 0.35 points; long-dated deep in-the-money calls were priced about fairly at mid quotes.
+  idea_source: High-return line, candidate B3 (23 Dec 2026); notes/options_engine.md and the panel's structuring specialist
+  prior: not stated
+  result: 'Not tested. An instrument, not a return source: bought options do not pay the buyer. On the panel''s sums a call overlay of 0.35 times costs 0.3 to 0.75 points of the account a year against 0.2 to 0.35 for a 2x fund. Access for a German retail client, spreads and the tax on rolls are unverified.'
+  verdict: parked as a holding by all six panel members (literature only, never tested by the desk)
+  failure_class: not_tested
+  reopen_if: Four checks at the owner's broker pass (order accepted, expiry of 12 months listed, spread at most 2% of the mid, tax on rolls confirmed) and the account is about EUR 150,000 or more.
+  links:
+    doc: docs/research/lines/high_return/PROPOSAL.md
+  sources:
+  - docs/research/lines/high_return/PROPOSAL.md
+  - docs/research/lines/high_return/EVIDENCE.md
+
+- id: idea_hr_earnings_small
+  title: Earnings-reaction book in small US stocks
+  group: ideas
+  status: idea
+  tested_on: null
+  family: factor_themes
+  asset_class: US stocks
+  horizon: months
+  idea: Buy small stocks after a top-decile earnings surprise with a gap up and hold for days to weeks, where funds cannot trade at size.
+  reason: Drift after earnings survives in the smallest stocks (Martineau 2022); the store holds 262,402 earnings releases that no test has read.
+  idea_source: High-return line, candidate A3 (23 Dec 2026); notes/earnings_events.md
+  prior: not stated
+  result: 'Not tested. Published: 1.35% per event gross in the smallest stocks, lasting no more than five days; the top surprise quintile earned 0.16% in 63 sessions in 2010 to 2019. An event test on 2019 to 2026 has about 34% power at a 60-session hold. The desk has no same-day source for the earnings figure.'
+  verdict: book parked by the panel; a four-row read of published surprise deciles advanced 4 to 2, waiting for the owner (literature only, never tested by the desk)
+  failure_class: not_tested
+  reopen_if: A same-day source for the earnings figure and prices of dead firms (Bloomberg); then an event test with a five-session hold.
+  links:
+    doc: docs/research/lines/high_return/PROPOSAL.md
+  sources:
+  - docs/research/lines/high_return/PROPOSAL.md
+  - docs/research/lines/high_return/EVIDENCE.md
+
+- id: idea_hr_europe_momentum
+  title: Momentum in European and German mid caps (own book or a Europe momentum fund)
+  group: ideas
+  status: idea
+  tested_on: null
+  family: momentum
+  asset_class: European stocks
+  horizon: months
+  idea: Hold European momentum winners, as a German mid and small cap book of 20 to 25 names or through a UCITS fund on the MSCI Europe Momentum index.
+  reason: 'The published winner alpha is larger in Europe than in the US: 6.0% against 3.7% a year, gross, 1974 to 2011 (Asness, Moskowitz, Pedersen 2013).'
+  idea_source: High-return line, candidates A5 and A7 (23 Dec 2026); notes/momentum_beyond_megacaps.md
+  prior: not stated
+  result: 'Not tested. Live: the MSCI Europe Momentum index beat its parent by 2.9 points a year in 2014 to 2025 and trails by 6.8 in 2026 to November; worst loss -60.5%. The desk''s mom_div found big winners outside the US at -0.55% a year from 2010. No free prices of dead German names.'
+  verdict: own book parked; the fund is the owner's separate allocation choice (literature only, never tested by the desk)
+  failure_class: not_tested
+  reopen_if: Prices of dead names and point-in-time membership for MDAX and SDAX (Bloomberg).
+  links:
+    doc: docs/research/lines/high_return/PROPOSAL.md
+  sources:
+  - docs/research/lines/high_return/PROPOSAL.md
+  - docs/research/lines/high_return/EVIDENCE.md

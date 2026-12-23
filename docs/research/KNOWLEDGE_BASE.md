@@ -27,10 +27,10 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Pre-registered ideas, December programme | 13 | 0 |
 | Pre-registered follow-up tests | 4 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 45 | n/a |
-| Research lines at the evidence stage (no backtest) | 3 | n/a |
+| Research lines at the evidence stage (no backtest) | 5 | n/a |
 | Early strategies removed without a record | 4 | n/a |
-| Ideas from the literature, never tested | 83 | n/a |
-| **All entries** | **201** | **0** |
+| Ideas from the literature, never tested | 92 | n/a |
+| **All entries** | **212** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -278,8 +278,8 @@ Counts:
 <!-- KB:family_counts -->
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
-| Momentum (stocks and funds ranked on past return) | 3 | 2 | 3 |  | 6 | 1 | 15 |
-| Trend (long or cash on an asset's own trend) | 1 | 4 | 1 | 1 | 1 |  | 8 |
+| Momentum (stocks and funds ranked on past return) | 3 | 2 | 3 |  | 10 | 1 | 19 |
+| Trend (long or cash on an asset's own trend) | 1 | 4 | 1 | 1 | 2 |  | 9 |
 | Index reversal (buying index funds after weak days) | 5 | 1 | 7 |  | 7 |  | 20 |
 | Stock reversal | 1 |  |  |  | 1 |  | 2 |
 | Pairs and relative value | 2 | 1 |  |  |  | 2 | 5 |
@@ -290,15 +290,15 @@ Counts:
 | Calendar and flow effects |  | 3 | 5 |  | 13 |  | 21 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
 | Volatility premium (option selling, VIX roll) |  |  | 5 |  | 8 |  | 13 |
-| Risk rules: stops, volatility sizing, leverage |  | 1 | 1 |  | 3 |  | 5 |
+| Risk rules: stops, volatility sizing, leverage |  | 1 | 1 | 1 | 4 |  | 7 |
 | Diversified premia books |  | 2 |  |  |  |  | 2 |
-| Combining strategies | 2 |  | 6 |  |  |  | 8 |
+| Combining strategies | 2 |  | 6 | 1 | 1 |  | 10 |
 | Long and short premia across assets |  | 1 | 1 |  | 1 |  | 3 |
 | Carry |  |  | 2 |  | 3 |  | 5 |
-| Stock selection on fundamentals and published signals |  | 1 | 3 | 1 | 20 |  | 25 |
+| Stock selection on fundamentals and published signals |  | 1 | 3 | 1 | 21 |  | 26 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
-| Machine learning |  |  |  |  | 1 |  | 1 |
+| Machine learning |  |  |  |  | 2 |  | 2 |
 | Method: the bar, power, evidence strength |  |  | 7 |  |  |  | 7 |
 <!-- /KB -->
 
@@ -321,7 +321,7 @@ sentences, intervals and sources are in the data file.
 | `x_momentum_vs_qqq_factor` | Is Nasdaq-100 momentum more than QQQ plus the momentum factor (review team A, D) | exploratory | A: mom_rot_ndx100 alpha against QQQ plus momentum 4.2% a year, t 0.86 (from 2022: 5.4%, t 0.47); against the academic six factors 10.8%, t 2.1. Core… | not demonstrably more than QQQ plus momentum | the return is the benchmark's |
 | `first_momentum_books` | First momentum books (sector rotation and multi-asset trend, daily Yahoo build) | removed early, no record | No result was recorded. Both were removed the same day in release 0.7.0 when pullback and opening strategies replaced them; the reason is written now… | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
 
-Considered and never tested: Short-term momentum (high-turnover winners) and reversal-timed entry (`idea_b17`: reserve); 52-week high (`idea_b10`: reject); Sector-neutral vs industry momentum; factor momentum (`idea_b13`: reject); Frog in the pan / trend clarity (`idea_b15`: reject); All-time-high entry, wide trailing stop, single stocks (`idea_x3c`: reject); Long winners among coins (`idea_t23`: reject).
+Considered and never tested: Short-term momentum (high-turnover winners) and reversal-timed entry (`idea_b17`: reserve); 52-week high (`idea_b10`: reject); Sector-neutral vs industry momentum; factor momentum (`idea_b13`: reject); Frog in the pan / trend clarity (`idea_b15`: reject); All-time-high entry, wide trailing stop, single stocks (`idea_x3c`: reject); Long winners among coins (`idea_t23`: reject); Beta-targeted momentum (index exposure added when the winners are low-beta) (`idea_hb_beta_target`: withdrawn by all fi…); Momentum when it is paid (winners in favourable market states, the index otherw… (`idea_hb_state_momentum`: reject); Day and night momentum (ranking on the past intraday return) (`idea_hb_day_night`: reserve); Momentum in European and German mid caps (own book or a Europe momentum fund) (`idea_hr_europe_momentum`: own book parked; th…).
 
 ### Trend (long or cash on an asset's own trend)
 
@@ -335,7 +335,7 @@ Considered and never tested: Short-term momentum (high-turnover winners) and rev
 | `line_futures_trend_carry` | Research line: futures trend and carry | evidence stage, no backtest | Published trend Sharpe: 0.90 in 1990-2008, 0.13 in 2009-2022 (43 markets); SG Trend index 0.21 in 2010-2019. With 40 years of futures data the smalle… | Group verdict, accepted by the owner on 22 Dec 2026 (no further research into this area for now): trend is an… | the sample cannot decide |
 | `x_futures_trend_check` | Trend on futures (desk record quoted by the scan) (review team G) | exploratory | Sharpe 0.41 (95% -0.18 to 0.99), long or cash. D, for the ETF trend book: falls 0.05 times as much as SPY on the worst 5% of SPY days. | worth a pre-registration (futures trend plus carry, long and short) | not a failure (measurement or open) |
 
-Considered and never tested: Hold managed-futures ETFs (DBMF, KMLM, CTA) as a sleeve (`idea_t02`: reserve).
+Considered and never tested: Hold managed-futures ETFs (DBMF, KMLM, CTA) as a sleeve (`idea_t02`: reserve); Breadth of the Nasdaq-100 members as a dial for index exposure (`idea_hb_breadth_dial`: reject as a rule).
 
 ### Index reversal (buying index funds after weak days)
 
@@ -474,9 +474,10 @@ Considered and never tested: Short-volatility carry with VIX ETPs, filtered by t
 | Id | What | Kind | Headline | Verdict | Main reason |
 |---|---|---|---|---|---|
 | `risk_layer` | One fixed set of risk rules on seven strategies (volatility sizing, trailing stop, less e… | pre-registered test | -0.04 [-0.24, 0.19] change of excess Sharpe (locked) | Tier C, falsified (falsifier 2 met: negative abroad); not recommended for any live book | a simpler rule does as well |
+| `line_high_beta` | Research line: strategies with a market beta above 1 (index leverage and a Nasdaq-100 lea… | evidence stage, no backtest | Published: constant 2x on the S&P 500 1928-2015 returned 13.7% a year against 9.1% with a largest loss of -98.8% and a lower Sharpe ratio (0.27 again… | Panel verdict of 23 Dec 2026, waiting for the owner: three proposals (P0 Nasdaq-100 at a constant 1.3 times a… | not a failure (measurement or open) |
 | `x_core_leverage_drawdown` | Leverage on the core book: drawdown simulation (review team D) | exploratory | P(drawdown over 20% / 30%): estimated Sharpe 0.86: 21% / 2%; halved 0.43: 34% / 6%; halved at 1.5x: 79% / 34%; halved at 2x: 94% / 67%; SPY estimated… | drawdown is what rules leverage out | the loss in the tail rules it out |
 
-Considered and never tested: Volatility-managed / volatility-targeted equity exposure (market only) (`idea_w2_05`: reject); Credit and macro regime filters for equity exposure (EBP, HYG trend, yield curv… (`idea_w2_08`: reject); Timing between strategies; meta-portfolio drawdown stops (`idea_w2_10`: reject).
+Considered and never tested: Volatility-managed / volatility-targeted equity exposure (market only) (`idea_w2_05`: reject); Credit and macro regime filters for equity exposure (EBP, HYG trend, yield curv… (`idea_w2_08`: reject); Timing between strategies; meta-portfolio drawdown stops (`idea_w2_10`: reject); Long-dated deep in-the-money index calls in place of a leveraged fund (`idea_hr_index_calls`: parked as a holding…).
 
 ### Diversified premia books
 
@@ -491,12 +492,15 @@ Considered and never tested: Volatility-managed / volatility-targeted equity exp
 |---|---|---|---|---|---|
 | `portfolio_core` | Core book: momentum and ETF reversal (inverse volatility) | research record | 0.99 [0.49, 1.53] Sharpe above T-bills | not proven; audit advice: improve | the return is the benchmark's |
 | `portfolio_multi` | Strategy book: momentum, reversal, DAX and pairs | research record | 1.15 [0.62, 1.68] Sharpe above T-bills | not proven; audit advice: retire | chosen with hindsight |
+| `line_high_return` | Research line: high-return strategies beyond a leveraged index fund (second round of the… | evidence stage, no backtest | No engine with evidence of a high return was found other than holding more of the market. No live stacked fund beat its index (PIMCO StocksPLUS 10.70… | Panel verdict of 23 Dec 2026, waiting for the owner: one combined book (leaders board 30% to 40%, index fund,… | not a failure (measurement or open) |
 | `audit_combinations` | Nine rule-based combinations of the existing strategies (audit, team 1A) | exploratory | Six live books, equal capital: Sharpe 0.81 (0.28 to 1.42) in 2011-21 and 0.64 (-0.11 to 1.45) in 2022-26. All 23 streams, inverse volatility: 0.52 an… | No combination is demonstrably better; combining cuts drawdowns because it cuts exposure | the return is the benchmark's |
 | `x_core_vs_naive_blends` | Core book against index and T-bill blends (review team D) | exploratory | Sharpe 0.99 [0.44, 1.54] (2010-21), 0.53 (2022-26), 0.86 (2010-26). Sharpe difference 2010-21: SPY and bills +0.03 [-0.36, 0.39], QQQ and bills -0.14… | not distinguishable from naive books; smaller drawdown | the return is the benchmark's |
 | `x_core_hedged_residual` | Core book with market beta hedged out (review team D) | exploratory | SPY-hedged residual Sharpe 0.38 [-0.13, 0.88] (2010-21), 0.36 [-0.49, 1.21] (2022-26), 0.41 [-0.02, 0.85] (2010-26). Beta to SPY 0.65; SPY explains 6… | no edge shown; the portfolio layer is still the most sensible place to work | the sample cannot decide |
 | `x_independent_bets` | How many independent bets the books hold (review team D) | exploratory | Three core parts hold 1.9 bets, five single paper books 2.2 (average daily correlation 0.55), ten broader streams 5.8 (0.18). On the worst 5% of SPY… | count momentum once | not a failure (measurement or open) |
 | `x_rebuilt_books` | Rebuilt fixed-rule books chosen on data to 2021 (review team D) | exploratory | Chosen book (core plus 4 December streams, risk parity): Sharpe 1.64 (2010-21), 0.49 (2022-26), 1.23 (2010-26), max drawdown -4%, beta 0.06, 0.21 in… | no better return per unit of risk shown; equal weight by family, no target, no leverage | chosen with hindsight |
 | `x_core_plus_one_stream` | Core book plus one extra stream (review team D) | exploratory | Sharpe gain 2010-21: crypto +1.01 [0.43, 1.58], muni funds +0.20, Treasury month-end +0.18, trend -0.15; in 2022-26 all four lie between -0.06 and +0… | volatility and drawdown fall; a better return per unit of risk is not shown | the sample cannot decide |
+
+Considered and never tested: Stacked book (index exposure through futures or a 2x fund, the freed capital in… (`idea_hr_stacked_book`: parked by all six p…).
 
 ### Long and short premia across assets
 
@@ -526,7 +530,7 @@ Considered and never tested: Carry (slope) plus trend on Treasury duration (IEF/
 | `x_factor_themes_other` | Twelve other published factor themes after publication (review team G) | exploratory | 2005-2021, gross, long leg minus market, Sharpe (t; t of the long leg's alpha): accruals 0.48 (t 2.0; alpha t 1.3); seasonality 0.45 (t 1.9; alpha t… | none stood out on long leg minus market; low risk and profitability show a long-leg alpha t above 3 | the sample cannot decide |
 | `x_published_single_signals` | Single published stock signals after 2005 (review team G) | exploratory | OSAP value-weighted deciles: median long-short Sharpe 0.118; median top decile trailed the market (Sharpe -0.04); 5 of 176 beat it with t of 2 or mor… | about what chance gives (OSAP top deciles) | faded after the first sample |
 
-Considered and never tested: Country value or long-term reversal alone (CAPE, 5-year losers) (`idea_x4_03`: reject); Long-term reversal across industries (`idea_x4_04`: reject); Global small value and profitability through ETFs (`idea_x4_09`: reserve); Quality-screened small caps (S&P 600 against Russell 2000) (`idea_x4_10`: reserve); Low risk within countries or sectors through minimum-volatility ETFs (`idea_x4_11`: reject); Equal weight against cap weight (`idea_x4_12`: reject); ETF form (equal mix of factor ETFs, optionally hedged) (`idea_x2_03`: reject); Betting against beta / defensive equity in ETF form (`idea_w2_14`: reject); Earnings-announcement premium (`idea_w4_02`: reject); Post-earnings-announcement drift in large caps (`idea_w4_01`: reject); Composite long, market hedged (`idea_x2_02`: reject); Buy the premia in a wrapper (funds or ETFs) (`idea_x1_03`: reject); Spin-offs, splits, special dividends, dividend month, ex-dividend (`idea_w4_08`: reject); Dividend and dividend-growth strategies (`idea_x4_13`: reject); Filing-text change ("Lazy prices") and 13F copying (`idea_w4_11`: reject); Insider purchases (Form 4) (`idea_w4_05`: reject); Index additions, deletions, reconstitution flows (`idea_w4_06`: reject); Short interest (`idea_w4_09`: reject); Customer-supplier and cross-stock lead-lag (`idea_w4_12`: reject); Quality, payout and momentum in large US stocks (reserve file) (`idea_quality_payout_mom`: reserve).
+Considered and never tested: Country value or long-term reversal alone (CAPE, 5-year losers) (`idea_x4_03`: reject); Long-term reversal across industries (`idea_x4_04`: reject); Global small value and profitability through ETFs (`idea_x4_09`: reserve); Quality-screened small caps (S&P 600 against Russell 2000) (`idea_x4_10`: reserve); Low risk within countries or sectors through minimum-volatility ETFs (`idea_x4_11`: reject); Equal weight against cap weight (`idea_x4_12`: reject); ETF form (equal mix of factor ETFs, optionally hedged) (`idea_x2_03`: reject); Betting against beta / defensive equity in ETF form (`idea_w2_14`: reject); Earnings-announcement premium (`idea_w4_02`: reject); Post-earnings-announcement drift in large caps (`idea_w4_01`: reject); Composite long, market hedged (`idea_x2_02`: reject); Buy the premia in a wrapper (funds or ETFs) (`idea_x1_03`: reject); Spin-offs, splits, special dividends, dividend month, ex-dividend (`idea_w4_08`: reject); Dividend and dividend-growth strategies (`idea_x4_13`: reject); Filing-text change ("Lazy prices") and 13F copying (`idea_w4_11`: reject); Insider purchases (Form 4) (`idea_w4_05`: reject); Index additions, deletions, reconstitution flows (`idea_w4_06`: reject); Short interest (`idea_w4_09`: reject); Customer-supplier and cross-stock lead-lag (`idea_w4_12`: reject); Quality, payout and momentum in large US stocks (reserve file) (`idea_quality_payout_mom`: reserve); Earnings-reaction book in small US stocks (`idea_hr_earnings_small`: book parked by the…).
 
 ### Closed-end funds and event trades
 
@@ -543,7 +547,7 @@ Considered and never tested: Commodity producer shares against the commodity (GD
 
 ### Machine learning
 
-Considered and never tested: Machine-learning composites of published signals (`idea_w4_13`: reject).
+Considered and never tested: Machine-learning composites of published signals (`idea_w4_13`: reject); Learned weights on the dashboard's price and volume metrics (ridge towards equa… (`idea_hr_learned_weights`: proposed as a test…).
 
 ### Method: the bar, power, evidence strength
 

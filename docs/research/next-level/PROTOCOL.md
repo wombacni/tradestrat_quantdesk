@@ -155,3 +155,11 @@ statistics and coarse aggregates only).
 failure class, trials, and what would have to be different for a retest. This holds for every outcome, for tests that are stopped early, and for exploratory work, which is marked as such. Before a pre-registration is proposed,
 its author searches the knowledge base and names the closest earlier entries and what is different. Reason: by 22 Dec 2026 the desk had about 110 tested or explored hypotheses spread over five snapshot folders, sixteen result folders, eight
 team reports and several branches, and no index. The rule changes no criterion of sections 3 to 6 and no result. Guide: `docs/research/KNOWLEDGE_BASE.md`. Checked by `tests/test_knowledge_base.py`.
+
+**A13, 23 Dec 2026, on the owner's decision of that day (`docs/research/department-review-2026-12/DECISION.md`, section 8, point 9), before any test of the new batch was run. Second versions.** Section 6 said of Tier C: "Written down with the reason, not tuned further." That sentence is replaced by: a strategy that misses the bar is written down with the reason and may be developed further when the owner asks for it or when its result names a specific, repairable cause. Conditions, so that development does not become a search for a lucky version:
+(1) every further version gets its own id and its own pre-registration, frozen before its first run, with the first version named as `parent` and the one change stated, one change at a time;
+(2) every version's rows count in the register, and a version's deflated Sharpe is computed on the trials of its whole line (parent and all versions);
+(3) a period that an earlier version of the line has read is not unseen for the later one: the record says "not blind", the tier is capped at B, and the judge of a developed strategy is data no version has read (a later period, another market) or the forward paper test;
+(4) the result of every version stays on the site and in the knowledge base, the unsuccessful ones included.
+The bar itself (criteria 1 to 9 and the tiers) is unchanged. Also by the owner's instruction of 23 Dec: for the batch of that day the lead writes and freezes the pre-registrations and runs them without a separate approval of each file; the owner receives them with the results.
+

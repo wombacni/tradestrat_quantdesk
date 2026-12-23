@@ -1,7 +1,7 @@
 # Work plan: from 22 Dec 2026 (after the department review)
 
-last_update: 2026-12-22 (after the owner's decisions on the lines) by the review session
-status: no research running; open points below wait for the owner
+last_update: 2026-12-23 (high-beta and high-return lines: evidence and proposals written) by the research session
+status: no research running; the proposals of both rounds and the open points below wait for the owner
 
 The plan of 21 Dec 2026 (realism rule, sector and VIX research, data layer, paper generation 2) is complete; it is
 in the git history of this file. Its realism rule is now in `CLAUDE.md` and `docs/RESULTS.md`.
@@ -28,9 +28,12 @@ Each line goes through the same stages. A stage is done only when its file exist
 | `futures_trend_carry` | uncorrelated, modest | **Closed as a research line (group verdict, 22 Dec).** Trend is an allocation choice, not a question the desk can decide; benchmark fund named. One optional measurement of the fund against the momentum book. `lines/futures_trend_carry/EVIDENCE.md`, `PROPOSAL.md` |
 | `cef_discounts` | uncorrelated niche | **Parked (group verdict, 22 Dec).** No pre-registration now. Reopens only if two gates pass in order: an order preview at the owner's live broker (US closed-end funds are probably blocked for EU retail clients, unproven), then a two-hour Bloomberg check of net asset values for dead funds; if the data gate fails, stop. Unlike the other two lines a sound test could decide it (15 years detect a hedged net Sharpe of 0.72). Free data for living funds is in the store. `lines/cef_discounts/EVIDENCE.md`, `PROPOSAL.md` |
 
+| `high_beta` | return-seeking, market beta above 1 | **Proposals waiting for the owner (23 Dec).** Asked for by the owner on 23 Dec: several strategies with a beta above 1, momentum or similar, and a model portfolio of Nasdaq-100 leaders. Nine candidates, four research notes, a panel of five in two rounds. Three proposals: P0 the Nasdaq-100 at a constant 1.3 times (yardstick and measurement), P1 the two-signal turning-point rule at up to 2x on the index against constant leverage, P2 a ten-name leaders board at a stated exposure (a measurement inside open point 1). Three candidates parked, three rejected. Nothing was run. `lines/high_beta/EVIDENCE.md`, `PROPOSAL.md` |
+| `high_return` | return-seeking, any engine | **Proposals waiting for the owner (23 Dec, second round).** The owner found the first round too close to an index fund with leverage and asked for other engines, inside or outside equities. Eight research notes, thirteen candidates, a panel of six in two rounds. Finding: no engine with evidence of a high return other than more market exposure. Proposed: one combined book around the leaders board at about 1.25 times exposure with a 5% crypto trend sleeve (a measurement); one test, learned weights on five radar metrics; reads of published earnings and Europe momentum portfolios; index calls parked behind four checks at the broker. Nothing was run. `lines/high_return/EVIDENCE.md`, `PROPOSAL.md` |
+
 **The owner accepted all three verdicts on 22 Dec 2026** and wants no further research into these areas for now
 (`DECISION.md` section 8, points 4 to 6). The optional small tests in the two proposals and the two gates of the
-closed-end fund line are not started. None of the three lines serves the return-seeking part of the book.
+closed-end fund line are not started. None of these three lines serves the return-seeking part of the book; the fourth and fifth, `high_beta` and `high_return`, do.
 
 Also done on 22 Dec: the volatility team's work rerun on the released Cboe indices and VIX futures
 (`department-review-2026-12/teams/E2_cboe_rerun`): option selling and the VIX roll stay "not worth it".
@@ -86,6 +89,11 @@ knowledge-base entry exists** (`PROTOCOL.md`, amendment A12).
 ## Open decisions for the owner
 
 See `DECISION.md` section 7 (item 1 is settled: the Cboe data was released and the rerun is done). Added since:
+
+- The second-round proposals: `docs/research/lines/high_return/PROPOSAL.md`, section 9 (seven decisions). The
+  learned-weights test would start open points 1 and 9; the combined book is open point 3.
+- The high-beta proposals: `docs/research/lines/high_beta/PROPOSAL.md`, section 9 (seven decisions). P2 would start
+  open point 1, P1 needs open point 8 first, and a shadow book for P2 touches open point 7.
 
 - Confirm or change the three group verdicts (`smallcap_quality`, `futures_trend_carry`, `cef_discounts`).
 - Approve, change or drop the proposed momentum work above.

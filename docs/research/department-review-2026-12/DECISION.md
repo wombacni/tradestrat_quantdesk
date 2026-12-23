@@ -180,6 +180,36 @@ What this does not change (the lead's reading, to be corrected by the owner if w
    and one test of drawdown rules on the momentum book. Nobody drafts or runs them until the owner asks.
 6. `docs/STRATEGIES.md` sections 1 to 5 are annotated, and the `pairs_vecm` files are published.
 
+**23 Dec 2026 (in chat), a fourth research line:**
+
+7. **The owner asked for proposals of strategies with a market beta above 1**: momentum or similar, sophisticated,
+   return from extra exposure accepted, plus an altered version of the momentum strategy as a model portfolio of
+   Nasdaq-100 leaders with monitoring across the members. A risk framework is to follow later as separate work.
+   He asked that the proposals be argued over by a group of agents with different standpoints before he sees them,
+   and allowed further free data downloads if needed (none were needed). The line is `high_beta`: evidence and
+   proposals in `docs/research/lines/high_beta/`. Nothing runs before he approves a pre-registration.
+8. **Later the same day he widened the request.** The first round's proposals were too close to an index fund with
+   leverage. He does not want only leveraged ETFs; "beta above 1" was an example of what he means by high-return
+   strategies; engines independent of the Nasdaq or of equities are welcome; he liked the leaders board and finds
+   learned price and volume models promising. The second round is the line `high_return`
+   (`docs/research/lines/high_return/`): eight research directions and a panel of six. Its finding, to be read
+   before the next proposal: no engine with evidence of a high return was found other than more market exposure.
+9. **After the second round he changed how the work proceeds** (23 Dec 2026, in chat, paraphrased closely). He was
+   disappointed that the two rounds ended in holdings and checks and not in "proper trading strategies"; he had
+   hoped that more research papers were analysed and that sophisticated or other ways to make money were suggested.
+   Decided:
+   - **Strategies are not dismissed after their first run** if their underlying thinking still catches something
+     good. Many of the desk's rules already make money although they did not beat the market in their first test.
+     They may be developed further, also with training (learned models).
+   - **Simple strategies are tested as well.** His example: half technology and half energy, reset once a year.
+   - **Backtests start now.** He asked for further suggested strategies and for proper backtests of them, with the
+     data retrieval they need, and for the first results on the site. This is his approval to pre-register and run
+     the batch the lead selects; the pre-registrations are frozen before the first run as the protocol requires,
+     and he sees them with the results.
+   The lead's reading, to be corrected by him if wrong: the bar of the protocol (section 6) is unchanged, so a
+   result is still called by its tier; what changes is what happens after a miss (protocol amendment A13). Files:
+   `docs/research/lines/high_return/notes/02_hunt_brief.md` and the pre-registrations from `tech_energy_barbell` on.
+
 ## 9. The goal, restated by the owner
 
 **22 Dec 2026, evening (in chat; paraphrased closely).** Recorded because the owner asked that the
