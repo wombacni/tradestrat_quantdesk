@@ -1,0 +1,251 @@
+{
+ "sessions": {
+  "first": "2000-01-03",
+  "last": "2018-12-31",
+  "sessions": 4779,
+  "planned_but_absent": [],
+  "unforeseen_closures": [
+   "2001-09-11",
+   "2001-09-12",
+   "2001-09-13",
+   "2001-09-14",
+   "2012-10-29",
+   "2012-10-30"
+  ],
+  "dates_outside_calendar": [],
+  "duplicates": 0
+ },
+ "bars": {
+  "member_days_with_close": 1646824,
+  "member_days_without_close": 355,
+  "without_high_or_low": 0,
+  "high_below_low": 0,
+  "close_outside_high_low": 1,
+  "eligible_days_without_atr": 0,
+  "day_moves_above_40_percent_on_member_days": 67,
+  "non_positive_prices": 0,
+  "first_signal": "2005-01-06",
+  "signal_days_total": 52645,
+  "columns": {
+   "store": 597,
+   "delisted_set": 79
+  },
+  "year_ends": {
+   "2000": {
+    "member_columns": 247,
+    "with_close": 247,
+    "can_signal": 0,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 0
+   },
+   "2001": {
+    "member_columns": 254,
+    "with_close": 254,
+    "can_signal": 0,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 0
+   },
+   "2002": {
+    "member_columns": 263,
+    "with_close": 263,
+    "can_signal": 0,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 0
+   },
+   "2003": {
+    "member_columns": 267,
+    "with_close": 267,
+    "can_signal": 0,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 0
+   },
+   "2004": {
+    "member_columns": 271,
+    "with_close": 271,
+    "can_signal": 0,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 0
+   },
+   "2005": {
+    "member_columns": 284,
+    "with_close": 284,
+    "can_signal": 270,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 2672
+   },
+   "2006": {
+    "member_columns": 295,
+    "with_close": 295,
+    "can_signal": 283,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 3362
+   },
+   "2007": {
+    "member_columns": 312,
+    "with_close": 312,
+    "can_signal": 295,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 3594
+   },
+   "2008": {
+    "member_columns": 322,
+    "with_close": 322,
+    "can_signal": 272,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 624
+   },
+   "2009": {
+    "member_columns": 336,
+    "with_close": 336,
+    "can_signal": 308,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 150
+   },
+   "2010": {
+    "member_columns": 346,
+    "with_close": 346,
+    "can_signal": 326,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 1876
+   },
+   "2011": {
+    "member_columns": 388,
+    "with_close": 388,
+    "can_signal": 335,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 2507
+   },
+   "2012": {
+    "member_columns": 400,
+    "with_close": 400,
+    "can_signal": 347,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 3144
+   },
+   "2013": {
+    "member_columns": 410,
+    "with_close": 410,
+    "can_signal": 361,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 7324
+   },
+   "2014": {
+    "member_columns": 415,
+    "with_close": 415,
+    "can_signal": 368,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 6467
+   },
+   "2015": {
+    "member_columns": 433,
+    "with_close": 433,
+    "can_signal": 376,
+    "can_signal_from_delisted_set": 0,
+    "signals_in_year": 3724
+   },
+   "2016": {
+    "member_columns": 454,
+    "with_close": 454,
+    "can_signal": 435,
+    "can_signal_from_delisted_set": 35,
+    "signals_in_year": 4083
+   },
+   "2017": {
+    "member_columns": 469,
+    "with_close": 469,
+    "can_signal": 448,
+    "can_signal_from_delisted_set": 34,
+    "signals_in_year": 8130
+   },
+   "2018": {
+    "member_columns": 496,
+    "with_close": 496,
+    "can_signal": 463,
+    "can_signal_from_delisted_set": 36,
+    "signals_in_year": 4988
+   }
+  }
+ },
+ "bench_missing_days": 0,
+ "rf_mean_a_year": 0.016307,
+ "rule_r2": [
+  {
+   "column": "ALXN.dl",
+   "date": "2011-05-23",
+   "raw_move": -0.504813,
+   "n": null,
+   "scaled_ratio": null,
+   "volume_multiple": null,
+   "sessions_before": null,
+   "class": "set to zero by the joined panel (within 1% of a split ratio)",
+   "repaired": false
+  },
+  {
+   "column": "CERN.dl",
+   "date": "2011-06-27",
+   "raw_move": -0.491727,
+   "n": 2,
+   "scaled_ratio": 1.016546,
+   "volume_multiple": 0.933758,
+   "sessions_before": 59,
+   "class": "unrecorded split (rule R2): level rescaled",
+   "repaired": true
+  },
+  {
+   "column": "CERN.dl",
+   "date": "2013-07-01",
+   "raw_move": -0.492663,
+   "n": 2,
+   "scaled_ratio": 1.014674,
+   "volume_multiple": 1.122832,
+   "sessions_before": 60,
+   "class": "unrecorded split (rule R2): level rescaled",
+   "repaired": true
+  },
+  {
+   "column": "COG.dl",
+   "date": "2012-01-26",
+   "raw_move": -0.513059,
+   "n": 2,
+   "scaled_ratio": 0.973882,
+   "volume_multiple": 1.133612,
+   "sessions_before": 60,
+   "class": "unrecorded split (rule R2): level rescaled",
+   "repaired": true
+  },
+  {
+   "column": "COG.dl",
+   "date": "2013-08-15",
+   "raw_move": -0.495453,
+   "n": null,
+   "scaled_ratio": null,
+   "volume_multiple": null,
+   "sessions_before": null,
+   "class": "set to zero by the joined panel (within 1% of a split ratio)",
+   "repaired": false
+  },
+  {
+   "column": "DISCA.dl",
+   "date": "2014-08-07",
+   "raw_move": -0.506444,
+   "n": 2,
+   "scaled_ratio": 0.987112,
+   "volume_multiple": 1.318923,
+   "sessions_before": 60,
+   "class": "unrecorded split (rule R2): level rescaled",
+   "repaired": true
+  },
+  {
+   "column": "RHT.dl",
+   "date": "2018-10-29",
+   "raw_move": 0.453805,
+   "n": null,
+   "scaled_ratio": null,
+   "volume_multiple": null,
+   "sessions_before": null,
+   "class": "left as a real move: no whole split ratio within 10%",
+   "repaired": false
+  }
+ ],
+ "member_labels_without_series": 351
+}

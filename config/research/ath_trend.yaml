@@ -1,0 +1,42 @@
+# ath_trend: the constants of the frozen rule (docs/research/next-level/prereg/ath_trend.md).
+# Not tunable: a changed value here is a different rule. The grid (stop_atr), the costs and the
+# periods stay in the front matter of the pre-registration and are read from there.
+
+bench: SPY
+index_bps: 2                      # SPY, bought once
+
+signal:
+  min_closes: 1260                # closes in the series through the signal day (R1 carries count)
+  min_close_raw: 10.0             # as-traded close above this (US only)
+  atr_window: 42                  # sessions of the plain mean of the true range
+  atr_min: 30                     # true ranges that must be present among them
+  momentum: {lookback: 252, skip: 21}   # order among several signals: P(t-21) / P(t-252) - 1
+
+book:
+  slots: 40
+  max_gross: 1.0                  # no leverage: an entry that would lift positions above the account is not made
+  capital: 100000                 # for the count of slots that buy no whole share
+
+r1_max_sessions_back: 2           # rule R1 of learned_weights_v2 (delisted-set series only)
+
+comparisons:
+  tight_stop: 3                   # the same book with a stop of three ranges
+  placebo_seeds: 10               # numpy.random.default_rng(seed), seeds 0 .. 9
+  no_slots_floor: 40              # the rule without slots: 1 / max(floor, N) at month ends
+  momentum_names: 40              # plain 12-1 momentum, monthly
+  open_from: "2008-01-02"         # the book filled at the next open is reported from here
+
+delisting:                        # a held series that ends: return on the day after its last price
+  headline: -0.30
+  beside: [0.0, -1.0]
+
+development_split: "2016-01-01"   # before it every series that can signal comes from the store (survivors)
+years_shown: [2008, 2020, 2022]
+
+foreign:
+  countries: [GB, DE, FR, JP, CA]
+  slots: 8                        # per country
+  momentum_names: 8
+  bps: 10
+  hole_sessions: 20               # a longer hole starts a new series (as in tech_momentum)
+  delisting: 0.0                  # a position held into such a hole ends at its last price
