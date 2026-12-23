@@ -201,6 +201,27 @@ def test_site_data_says_that_shares_are_missing(paper_env, tmp_path):  # noqa: F
     assert d["notes"][0].startswith("Orders not filled:")
 
 
+def test_site_data_separates_what_is_held_from_what_is_targeted(paper_env, tmp_path):  # noqa: F811
+    sent, got, _, _ = first_day(tmp_path, lambda o: min(1, o.qty))
+    d = P.build_paper(CFG, hist=tmp_path / "paper", bench={})
+    held = d["account"]["held"]
+    assert {r["symbol"]: r["qty"] for r in held["rows"]} == {s: q for s, q in got.items() if q}
+    assert held["asof"] == "2026-12-14"
+    assert held["cash"] + held["invested"] == pytest.approx(held["equity"])
+    assert held["equity"] == pytest.approx(d["account"]["equity"])
+    assert held["invested"] == pytest.approx(sum(r["value"] for r in held["rows"]))
+    assert all(h["weight"] is not None for b in d["books"] if b["alpaca"]
+               for h in b["alpaca"]["holdings"])
+
+
+def test_a_holding_without_a_recorded_weight_gets_it_from_the_ledger():
+    led = {"asof": "2026-12-22", "px": {"MRNA": 250.0},
+           "units": {"a": {"cash": 9500.0, "pos": {"MRNA": 2.0}}}}
+    st = {"holdings": [{"symbol": "MRNA", "qty": 2.0, "weight": float("nan")}]}
+    assert P.holding_weights(led, "a", st, "2026-12-22")[0]["weight"] == pytest.approx(0.05)
+    assert P.holding_weights(led, "a", st, "2026-12-21") == st["holdings"]
+
+
 def test_sp500_members_without_the_github_listing():
     """The listing is rate limited on shared runners; the file's current name must be known."""
     text = 'date,tickers\n2026-12-01,"' + ",".join(f"T{i:03d}" for i in range(450)) + '"\n'

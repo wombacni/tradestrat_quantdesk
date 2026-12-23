@@ -53,7 +53,7 @@ function signals(b) {
 function holdings(b) {
   const hold = holdingsOf(b);
   return hold.length
-    ? table({ head: ["Symbol", "Model", "Alpaca", "Shares"], rows: hold.map((h) => ({ cells: [`<b>${esc(h.symbol)}</b>`, fPct(h.model, 1), fPct(h.alpaca, 1), thousands(h.qty)] })) })
+    ? table({ head: ["Symbol", "Target (model)", "In the account", "Shares held"], rows: hold.map((h) => ({ cells: [`<b>${esc(h.symbol)}</b>`, fPct(h.model, 1), b.alpaca && h.qty == null ? "not held" : fPct(h.alpaca, 1), thousands(b.alpaca ? h.qty ?? 0 : null)] })) })
     : none("No positions: the book is in cash.");
 }
 
