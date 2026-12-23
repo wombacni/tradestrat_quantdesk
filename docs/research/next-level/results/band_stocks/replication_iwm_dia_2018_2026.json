@@ -1,0 +1,308 @@
+{
+ "id": "band_stocks",
+ "stage": "replication iwm_dia_2018_2026",
+ "reader": "reader band_stocks, Sonnet",
+ "prereg_sha256": "781894780189e2aa063632d4de05239e33b4424226cf000227e89c3c9dd49e57",
+ "code": {
+  "commit": "f6e252fad570890affc6c15ab84f522dc44df4d4",
+  "uncommitted": []
+ },
+ "window": [
+  "2018-05-22",
+  "2026-12-22"
+ ],
+ "sessions": 2159,
+ "rows": {
+  "headline": {
+   "hypothesis": "H1_book",
+   "base": {
+    "mean_excess_ann": -0.033727,
+    "lo": -0.068601,
+    "hi": 0.002028,
+    "share_le_zero": 0.9672,
+    "sharpe": -0.609483,
+    "sharpe_lo": -1.292593,
+    "sharpe_hi": 0.029687,
+    "cagr": -0.007336,
+    "volatility": 0.055338,
+    "largest_loss": -0.163634,
+    "largest_loss_trough": "2024-09-27",
+    "worst_day": -0.022562,
+    "best_day": 0.046552,
+    "days": 2159
+   },
+   "double_cost": {
+    "mean_excess_ann": -0.066358,
+    "lo": -0.100979,
+    "hi": -0.030234,
+    "share_le_zero": 0.9998,
+    "sharpe": -1.193651,
+    "sharpe_lo": -1.878946,
+    "sharpe_hi": -0.510571,
+    "cagr": -0.039222,
+    "volatility": 0.055592,
+    "largest_loss": -0.338176,
+    "largest_loss_trough": "2026-12-11",
+    "worst_day": -0.022994,
+    "best_day": 0.046246,
+    "days": 2159
+   }
+  },
+  "gross": {
+   "hypothesis": "C1_cost_zero",
+   "base": {
+    "mean_excess_ann": -0.001097,
+    "lo": -0.036533,
+    "hi": 0.036331,
+    "share_le_zero": 0.5312,
+    "sharpe": -0.019863,
+    "sharpe_lo": -0.692411,
+    "sharpe_hi": 0.58502,
+    "cagr": 0.025595,
+    "volatility": 0.055229,
+    "largest_loss": -0.099965,
+    "largest_loss_trough": "2020-12-03",
+    "worst_day": -0.02213,
+    "best_day": 0.046859,
+    "days": 2159
+   }
+  },
+  "twin": {
+   "hypothesis": "C4_twin",
+   "base": {
+    "mean_excess_ann": 0.015302,
+    "lo": -0.005593,
+    "hi": 0.036724,
+    "share_le_zero": 0.074,
+    "sharpe": 0.387111,
+    "sharpe_lo": -0.124897,
+    "sharpe_hi": 0.997692,
+    "cagr": 0.043317,
+    "volatility": 0.039528,
+    "largest_loss": -0.083466,
+    "largest_loss_trough": "2020-03-23",
+    "worst_day": -0.024873,
+    "best_day": 0.019288,
+    "days": 2159
+   }
+  },
+  "buy_and_hold": {
+   "hypothesis": "C2_buy_and_hold",
+   "base": {
+    "mean_excess_ann": 0.080001,
+    "lo": -0.029244,
+    "hi": 0.192001,
+    "share_le_zero": 0.074,
+    "sharpe": 0.387111,
+    "sharpe_lo": -0.124897,
+    "sharpe_hi": 0.997692,
+    "cagr": 0.090253,
+    "volatility": 0.206661,
+    "largest_loss": -0.386325,
+    "largest_loss_trough": "2020-03-23",
+    "worst_day": -0.130141,
+    "best_day": 0.100842,
+    "days": 2159
+   }
+  }
+ },
+ "diagnostics": {
+  "books": {
+   "2": {
+    "trades_a_day": 0.918481,
+    "mean_positions": 0.269569,
+    "mean_exposure": 0.191268,
+    "time_in_market": 0.201528,
+    "max_gross": 1.526349
+   }
+  },
+  "exposure_headline": 0.191268,
+  "traded_value_over_equity_a_year": 326.304892,
+  "gross_ann": -0.001097,
+  "cost_drag_ann": 0.03263,
+  "break_even": {
+   "zero": {
+    "bp_per_side": -0.033619,
+    "bp_per_round_trip": -0.067238
+   },
+   "twin": {
+    "bp_per_side": -0.502552,
+    "bp_per_round_trip": -1.005104
+   }
+  },
+  "against_twin": {
+   "mean_diff_ann": -0.049029,
+   "lo": -0.086663,
+   "hi": -0.010929,
+   "sharpe_diff": -0.996593,
+   "sharpe_lo": -1.840822,
+   "sharpe_hi": -0.278276
+  },
+  "against_buy_and_hold": {
+   "mean_diff_ann": -0.113728,
+   "lo": -0.23265,
+   "hi": 0.002554,
+   "sharpe_diff": -0.996593,
+   "sharpe_lo": -1.840822,
+   "sharpe_hi": -0.278276
+  },
+  "against_market": {
+   "alpha_ann": -0.039175,
+   "t_alpha": -2.39433,
+   "beta": 0.068087
+  },
+  "gain_by_entry_check_a_year": {
+   "10:00": {
+    "gross": -5.7e-05,
+    "net": -0.019641
+   },
+   "10:30": {
+    "gross": -0.005615,
+    "net": -0.013641
+   },
+   "11:00": {
+    "gross": 0.002039,
+    "net": -0.003233
+   },
+   "11:30": {
+    "gross": 0.004943,
+    "net": -4.8e-05
+   },
+   "12:00": {
+    "gross": 0.004401,
+    "net": 0.000104
+   },
+   "12:30": {
+    "gross": -0.00461,
+    "net": -0.008614
+   },
+   "13:00": {
+    "gross": 0.00011,
+    "net": -0.002832
+   },
+   "13:30": {
+    "gross": 0.001859,
+    "net": -0.00142
+   },
+   "14:00": {
+    "gross": 0.000151,
+    "net": -0.003125
+   },
+   "14:30": {
+    "gross": 0.000807,
+    "net": -0.002583
+   },
+   "15:00": {
+    "gross": -0.003016,
+    "net": -0.005871
+   },
+   "15:30": {
+    "gross": -0.002109,
+    "net": -0.005455
+   }
+  },
+  "top_names": {
+   "top_names": {
+    "DIA": -0.236364,
+    "IWM": -0.332155
+   },
+   "top_sum": -0.568519,
+   "total": -0.568519,
+   "gross_gains": 0.0,
+   "n_names": 2,
+   "k": 5,
+   "share_of_gross_gains": null,
+   "top_share": null,
+   "reason": "the total contribution is not positive"
+  },
+  "best_10_days": {
+   "total": -0.26069,
+   "total_without": -0.40287,
+   "k": 10
+  },
+  "largest_year": {
+   "year_share": null,
+   "year": "2021",
+   "largest_year_log": 0.054622,
+   "total_log": -0.302038,
+   "reason": "the total log return is not positive"
+  },
+  "net_return_by_year": {
+   "2018": {
+    "headline": 0.040243,
+    "gross": 0.060795,
+    "twin": -0.011044,
+    "buy_and_hold": -0.113874,
+    "days": 154
+   },
+   "2019": {
+    "headline": 0.020592,
+    "gross": 0.055098,
+    "twin": 0.063472,
+    "buy_and_hold": 0.253355,
+    "days": 252
+   },
+   "2020": {
+    "headline": -0.104019,
+    "gross": -0.075789,
+    "twin": 0.041856,
+    "buy_and_hold": 0.1502,
+    "days": 253
+   },
+   "2021": {
+    "headline": 0.056627,
+    "gross": 0.089065,
+    "twin": 0.034592,
+    "buy_and_hold": 0.180024,
+    "days": 252
+   },
+   "2022": {
+    "headline": -0.031242,
+    "gross": -0.00153,
+    "twin": -0.007886,
+    "buy_and_hold": -0.138044,
+    "days": 251
+   },
+   "2023": {
+    "headline": -0.005326,
+    "gross": 0.031637,
+    "twin": 0.075256,
+    "buy_and_hold": 0.166706,
+    "days": 250
+   },
+   "2024": {
+    "headline": -0.036793,
+    "gross": -0.003931,
+    "twin": 0.069151,
+    "buy_and_hold": 0.133506,
+    "days": 252
+   },
+   "2025": {
+    "headline": 0.024512,
+    "gross": 0.06188,
+    "twin": 0.062859,
+    "buy_and_hold": 0.138664,
+    "days": 250
+   },
+   "2026": {
+    "headline": -0.017657,
+    "gross": 0.01172,
+    "twin": 0.046433,
+    "buy_and_hold": 0.071551,
+    "days": 245
+   }
+  },
+  "min_detectable_sharpe": {
+   "factor": 2.801585,
+   "power": 0.8,
+   "alpha": 0.05,
+   "ppy": 252,
+   "se_lo": 0.341644,
+   "mds_lo": 0.957145,
+   "se_bootstrap": 0.338158,
+   "mds_bootstrap": 0.94738,
+   "block": 2.727302,
+   "n_obs": 2159
+  }
+ }
+}

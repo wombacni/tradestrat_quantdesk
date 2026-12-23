@@ -79,3 +79,35 @@ survivorship.
 
 Some comparison rows of `reversal_open_funds` and `state_switch` are missing because the locked run crashed;
 `trend_factor` (locked) and `short_term_mix` (US replication) were read a second time after a technical crash.
+
+## Wave 4 (23-24 Dec 2026): minute bars of Nasdaq-100 stocks
+
+Bought with Databento credit (98.07 USD; what is in it: `docs/DATA.md`, section "Databento minute bars"): one-minute
+bars with volume and the opening and closing auction prices of the Nasdaq-100 stocks since May 2018, and of four index
+funds. Four tests finished, none passed the bar. Returns are net; "over T-bills" where the rule has a level of its own.
+
+| Id | Development 2018-22 | Locked 2023-26 | Replication | Comparison (development / locked) | Falsifiers | Tier |
+|---|---|---|---|---|---|---|
+| [`mom_fill`](../../next-level/results/mom_fill/RESULT.md): fill time of the five-name momentum book | b - a +8.6, c - a +7.8 points a year | b - a +0.6 (-10.9 to +10.3), c - a -0.6 (-11.6 to +10.0) | none possible | the book filled a day after its ranking (a) | not fired | none (measurement), cap B |
+| [`orb_in_play`](../../next-level/results/orb_in_play/RESULT.md): opening-range breakout on busy stocks | -2.5% over T-bills, Sharpe -1.02 | +2.3%, Sharpe 0.79 | IWM and DIA 2018-26: -0.6% | SPY +10.3% / +14.2% | none of three fired | C |
+| [`night_day`](../../next-level/results/night_day/RESULT.md): momentum winners held only overnight | 9.9% over T-bills, Sharpe 0.49 | 15.0%, Sharpe 0.52 | 2008-18, survivors: 9.3%, Sharpe 0.68 | same names all day 17.4% / 26.1% (replication 22.4%) | none of three fired; the claim is not shown | C |
+| [`band_stocks`](../../next-level/results/band_stocks/RESULT.md): intraday noise band on single stocks | -18.1% over T-bills, Sharpe -1.59 | -17.3%, Sharpe -1.61 | IWM and DIA 2018-26, 1 bp: -3.4% | members at the same exposure 7.3% / 8.3% | two of three fired | C |
+
+`mom_fill`: a is filled at the closing auction with the ranking of the day before, b at the same auction with the
+ranking of the day itself, c at the next opening auction; a to c are compound net returns a year.
+
+- **Cost and trade frequency decide intraday rules on single stocks.** `band_stocks` trades about 975 times the account
+  a year; its break-even from 2023 is 0.24 bp a side against 2 bp assumed. `orb_in_play` breaks even at 3.9 bp from
+  2023 and at zero in development. No quotes exist, so the true cost is not measured.
+- **In `orb_in_play` the fill assumption decides, and busy openings beat quiet ones.** Per trade before cost from 2023:
+  +0.13 initial risks with a next-minute fill, +0.33 with resting stop orders (an upper bound). The least busy names
+  made +0.01; the difference is within chance.
+- **Momentum winners earn overnight, but trading twice a day costs more than it saves.** Holding the same names all day
+  earned more in all three periods.
+- **The fill time of the monthly momentum book does not matter beyond chance.** No difference is large enough to see,
+  or small enough to rule out; no change to the paper account.
+
+`earn_react_intraday` (the earnings reaction book entered inside the reaction day) was
+[stopped before any test](../../next-level/results/earn_react_intraday/STATUS.md): Nasdaq-100 names almost never pass the parent's volume
+cap (11 bought events). Minute bars for the 3,540 bought event windows would cost about 1.50 USD of the remaining
+credit and wait for the owner's yes.

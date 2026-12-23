@@ -1,0 +1,216 @@
+{
+ "inputs": {
+  "candidate": "band_stocks",
+  "role": "alpha",
+  "has_published_evidence": true,
+  "needs_factors": false,
+  "n_cells": 4,
+  "prior_confirmed": true,
+  "lag": 1,
+  "execution": null,
+  "intraday_probe": null,
+  "sharpe": -1.593818,
+  "sharpe_lo": -2.544736,
+  "sharpe_hi": -0.722592,
+  "sharpe_2x": -3.278022,
+  "alpha_t_benchmark": -4.908457,
+  "alpha_t_factors": null,
+  "mix_gain": null,
+  "mix_gain_lo": null,
+  "mix_gain_hi": null,
+  "mix_base": null,
+  "alpha_t_needed": 3.0,
+  "dsr": 0.0,
+  "n_trials": 31,
+  "dsr_programme": null,
+  "n_trials_programme": null,
+  "pbo": null,
+  "pbo_gate": false,
+  "locked_sharpe": -1.610778,
+  "locked_reads": 1,
+  "replications": [
+   {
+    "name": "iwm_dia_2018_2026",
+    "sharpe": -0.609483,
+    "t": -1.989315,
+    "counts": true
+   }
+  ],
+  "plateau_share": 0.0,
+  "total_excess": -0.578972,
+  "year_share": null,
+  "total_without_best": -0.680432,
+  "best_dropped": "10 days",
+  "unit": "year",
+  "tradable_declared": true,
+  "whole_share_sharpe": -2.815007,
+  "reimpl_correlation": null,
+  "reimpl_sharpe_gap": null,
+  "max_tier": "B",
+  "conditions": []
+ },
+ "check": {
+  "candidate": "band_stocks",
+  "tier": "C",
+  "tier_with_pbo_gate": "C",
+  "criteria": {
+   "1": {
+    "name": "economic reason and prior evidence",
+    "passed": true,
+    "numbers": {
+     "prior_confirmed": true,
+     "has_published_evidence": true
+    },
+    "threshold": "economic reason and evidence older than the test, or an equal prior",
+    "sentence": "Passed: published evidence listed, judgement: True."
+   },
+   "2": {
+    "name": "net Sharpe interval above zero",
+    "passed": false,
+    "numbers": {
+     "sharpe": -1.593818,
+     "lo": -2.544736,
+     "hi": -0.722592,
+     "sharpe_double_cost": -3.278022,
+     "lag": 1,
+     "execution": null,
+     "intraday_probe": null
+    },
+    "threshold": "lag 1 (or a probed price from before 15:40), 95% interval above 0 and Sharpe at double cost above 0",
+    "sentence": "Failed: Sharpe -1.59 (95% -2.54 to -0.72), at double cost -3.28, lag 1."
+   },
+   "3": {
+    "name": "adds something",
+    "passed": false,
+    "numbers": {
+     "alpha_t_benchmark": -4.908457,
+     "alpha_t_factors": null,
+     "mix_gain": null,
+     "mix_gain_lo": null,
+     "mix_gain_hi": null,
+     "mix_base": null
+    },
+    "threshold": "Newey-West alpha t >= 3.0",
+    "sentence": "Failed: alpha t -4.91 against the benchmark (needed 3.0)."
+   },
+   "4": {
+    "name": "survives the trial count",
+    "passed": false,
+    "numbers": {
+     "dsr": 0.0,
+     "n_trials": 31,
+     "dsr_programme": null,
+     "n_trials_programme": null,
+     "n_cells": 4,
+     "pbo": null,
+     "pbo_applies": false,
+     "pbo_gate": false,
+     "passed_with_pbo_gate": false
+    },
+    "threshold": "deflated Sharpe >= 0.95",
+    "sentence": "Failed: deflated Sharpe 0.00 on 31 own trials (needed 0.95), overfitting probability not applicable below 8 cells."
+   },
+   "5": {
+    "name": "locked period",
+    "passed": false,
+    "numbers": {
+     "locked_sharpe": -1.610778,
+     "development_sharpe": -1.593818,
+     "locked_reads": 1
+    },
+    "threshold": "same (positive) sign and at least 0.5 of the development Sharpe",
+    "sentence": "Failed: locked Sharpe -1.61 against -1.59 in development."
+   },
+   "6": {
+    "name": "replication",
+    "passed": false,
+    "numbers": {
+     "sets": [
+      {
+       "name": "iwm_dia_2018_2026",
+       "sharpe": -0.609483,
+       "t": -1.989315,
+       "passed": false
+      }
+     ]
+    },
+    "threshold": "at least one unused dataset with the same sign and t >= 1.5",
+    "sentence": "Failed: 0 of 1 replicate: iwm_dia_2018_2026 (Sharpe -0.61, t -1.99)."
+   },
+   "7": {
+    "name": "plateau and concentration",
+    "passed": false,
+    "numbers": {
+     "plateau_share": 0.0,
+     "year_share": null,
+     "total_excess": -0.578972,
+     "total_without_best_days": -0.680432,
+     "unit": "year"
+    },
+    "threshold": "plateau >= 70%, largest year <= 50% of the total, positive without the best 10 days",
+    "sentence": "Failed: 0% of the grid positive, largest year missing of the total excess growth, without the best 10 days -68.0%."
+   },
+   "8": {
+    "name": "tradable",
+    "passed": false,
+    "numbers": {
+     "declared": true,
+     "whole_share_sharpe": -2.815007
+    },
+    "threshold": "declared tradable on Alpaca, and positive with whole shares on 100,000 USD",
+    "sentence": "Failed: declared: True, whole-share Sharpe -2.82."
+   },
+   "9": {
+    "name": "independent re-implementation",
+    "passed": null,
+    "numbers": {
+     "correlation": null,
+     "sharpe_gap": null
+    },
+    "threshold": "daily correlation >= 0.99 and Sharpe within 0.05",
+    "sentence": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+   }
+  },
+  "failed": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "missing": [
+   9
+  ],
+  "conditions": {},
+  "max_tier": "B"
+ },
+ "confirmatory_p": {
+  "id": "band_stocks",
+  "role": "alpha",
+  "against": "QQQ",
+  "p": 0.999999,
+  "t": -4.908457,
+  "alpha_ann": -0.208688,
+  "n_obs": 1161,
+  "tests": [
+   {
+    "against": "QQQ",
+    "p": 0.999999,
+    "t": -4.908457,
+    "alpha_ann": -0.208688,
+    "n_obs": 1161
+   }
+  ]
+ },
+ "falsifiers_fired": {
+  "gross_not_above_zero": false,
+  "break_even_below_2bp": true,
+  "below_twin_at_base_decides": true
+ },
+ "notes": [
+  "Criteria 1 and 8 declaration by the reader; the published source tested the S&P 500 fund, not single stocks.",
+  "Criterion 9 not claimed: the reader's own loop reproduced the development paths, but was written after reading the code."
+ ]
+}

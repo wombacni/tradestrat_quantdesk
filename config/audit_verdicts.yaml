@@ -64,6 +64,10 @@ strategies:
   ath_trend: {verdict: retire, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, since 2019 buying at a new high earned far less than SPY and random members with the same stop did better, so the entry it was built on adds nothing."}
   pre_announce: {verdict: retire, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, the book of expected reporters earned less than the equal weight of the same stocks from 2019 and the volume condition added nothing."}
   slope_rank: {verdict: retire, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, since 2019 the published weekly rule earned less than SPY with T-bills at the same stock share, and its range sizing did not beat equal weights."}
+  mom_fill: {verdict: hold, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: a measurement, no difference between the fills can be told from chance, so the paper book keeps its market orders near the close."}
+  orb_in_play: {verdict: hold, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, the opening-range breakout lost money in 2018 to 2022, earned only a little over T-bills from 2023 and nothing at double cost, and the result depends on how the order is filled."}
+  night_day: {verdict: retire, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, holding the momentum winners only overnight earned less than holding the same stocks all day in all three periods, so hold them all day."}
+  band_stocks: {verdict: retire, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, the noise band on Nasdaq-100 stocks lost money after 2 bp a side in 2018 to 2022 and again from 2023, because it trades about 975 times the account a year for a move before cost that is close to zero."}
 
 # all 18 VIX overlay tests (ids "<strategy>__ov_o1..o3")
 overlays: {verdict: retire, reason: "Overlays on existing strategies lowered the result in 16 of 18 cases since 2022."}

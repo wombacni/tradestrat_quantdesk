@@ -1,0 +1,45 @@
+{
+ "data": {
+  "window": [
+   "2018-05-21",
+   "2026-12-22"
+  ],
+  "sessions": 2160,
+  "member_days_with_bars": 4320,
+  "members_a_day": 2.0,
+  "ready_share": 1.0,
+  "eligible_share": 1.0,
+  "fewest_eligible_a_day": 2,
+  "sessions_without_names": 0,
+  "closing_cross_missing": 0,
+  "rel_volume_median": 0.908321,
+  "rel_volume_above_1": 0.406481,
+  "rel_volume_above_2": 0.046065,
+  "rel_volume_on_split_days": [],
+  "atr_share_of_price_median": 0.014728,
+  "problems": []
+ },
+ "probes": {
+  "ok": true,
+  "passed": true,
+  "reacts": true,
+  "names": [
+   "DIA",
+   "IWM"
+  ],
+  "sessions": [
+   "2018-07-11",
+   "2018-09-25",
+   "2019-01-11",
+   "2019-11-19",
+   "2020-09-09",
+   "2021-01-07",
+   "2023-12-14",
+   "2024-07-03",
+   "2025-05-14",
+   "2025-07-03"
+  ],
+  "early_closes_probed": 2,
+  "differences": []
+ }
+}

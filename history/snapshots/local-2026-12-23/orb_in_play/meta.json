@@ -1,0 +1,48 @@
+{
+ "command": "python scripts/nl/tests_orb_in_play/finish_reader.py --record (from the saved paths of run_dev.py, run_locked.py and run_replication.py)",
+ "data_source": "Local research store: 1-minute bars with volume and cross prices of Nasdaq-100 members (Databento, Nasdaq prints), T-bill rate FRED DTB3",
+ "dataset": "Databento 1-minute bars with volume and cross prices of Nasdaq-100 members, Nasdaq prints, through quantdesk/minute_store.py; T-bill",
+ "run_date": "2026-12-23",
+ "git_sha": "04edf1863149e666d348dd5e417d501d87b14416",
+ "universe": "Nasdaq-100 members on the day, delisted ones included",
+ "candidate": "orb_in_play",
+ "known_biases": [
+  "Not blind: the daily returns of these stocks were read to 2026.",
+  "No quotes: the spread after the open may be above the 2 bp a side charged.",
+  "Volume is that of one exchange, not the whole tape."
+ ],
+ "lag": 1,
+ "execution": "Stocks chosen at 9:35 by opening volume; bought at the close of the minute after the first break of the opening range, stopped at 0.10 ATR, sold at the closing cross at the latest.",
+ "returns_source": "grid_average path: ret = positions + interest on idle cash - trading cost (total return); ret_2x and ret_gross are the same path at double and at zero trading cost; rf is the T-bill return",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "disclosure": {
+  "checked": false,
+  "instrument_most_days": null,
+  "share_of_days": null,
+  "longest_run_days": null,
+  "licensed_source": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row, when the holdings are not known, or when the source is licensed",
+  "publish_daily": false
+ },
+ "costs": {
+  "bps": 2,
+  "borrow_bps": 50,
+  "financing_spread": 0.025
+ },
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "ppy": 252,
+  "bps": 2,
+  "borrow_bps": 50,
+  "financing_spread": 0.025,
+  "kind": "dev",
+  "execution": null,
+  "eval_start": "2018-05-21",
+  "eval_end": "2022-12-30"
+ },
+ "prereg": "docs/research/next-level/prereg/orb_in_play.md",
+ "prereg_sha256": "49b90a28bcadcae4ec601a872a8f124638f11f5e60b4e08106161ff2af2573a9",
+ "reader": "reader orb_in_play, Sonnet",
+ "result": "docs/research/next-level/results/orb_in_play/RESULT.md"
+}

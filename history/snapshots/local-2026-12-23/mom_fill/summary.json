@@ -1,0 +1,68 @@
+{
+ "id": "mom_fill",
+ "name": "Nasdaq-100 momentum book: when it is filled (measurement)",
+ "verdict": "inconclusive",
+ "verdict_text": "A measurement, not a new rule. Filling the five-name momentum book on the decision day, a day later or at the next open could not be told apart: the differences in return are within chance.",
+ "metric": "sharpe",
+ "point": 0.7883582041551358,
+ "lo": 0.03244134878766842,
+ "hi": 1.6425331763998217,
+ "double_cost": 0.7726899016811536,
+ "excess_sharpe": 0.7883582041551358,
+ "total_sharpe": 0.8214518457048612,
+ "alpha_ann": 0.15853332294932046,
+ "alpha_t": 1.4627304513225179,
+ "beta": 1.1208746552816187,
+ "period": [
+  "2018-05-31",
+  "2022-12-30"
+ ],
+ "deflated_sharpe": null,
+ "n_trials": 4,
+ "source": "Local research store: daily adjusted closes of member stocks and QQQ, T-bill rate FRED DTB3; fill prices checked against licensed auction and minute data (internal use, not published)",
+ "run_date": "2026-12-23",
+ "universe": "Nasdaq-100 members as of each decision day, five names at 20%",
+ "benchmark": "QQQ",
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "Measurement of fill timing for mom_rot_ndx100, no claim of an edge. Shown here: form a, the ranking of the day before, filled at the closing auction.",
+  "The other fills, difference a year against form a: same-day ranking +5.0 points, next open +4.0 points; both intervals include zero.",
+  "Not blind (the history was read before); cap B, no tier above C can be shown. Almost no delisted stocks in the store: the levels are too good."
+ ],
+ "headline_kind": "single",
+ "sharpe_basis": "excess",
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A fixed rule in the development period: the days counted as out of sample were known when the idea was developed. They are not untouched data.",
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "family": "stock_momentum",
+ "parent": "mom_rot_ndx100",
+ "holdout": {
+  "period": [
+   "2023-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.8045433253637511,
+  "lo": -0.022949235825698067,
+  "hi": 1.6950969259844426,
+  "double_cost": 0.7918736822869014,
+  "excess_sharpe": 0.8045433253637511,
+  "total_sharpe": 0.9037419830649047,
+  "alpha_ann": 0.03244067875195897,
+  "alpha_t": 0.211726426177538,
+  "beta": 1.6389778245821807,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "hold",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: a measurement, no difference between the fills can be told from chance, so the paper book keeps its market orders near the close."
+ },
+ "result_doc": "docs/research/next-level/results/mom_fill/RESULT.md"
+}

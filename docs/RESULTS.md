@@ -181,11 +181,14 @@ Where a cost is charged in points or per share, `ret_2x` and `ret_gross` are lef
    open of t+1 (event strategies with stop orders). Look-ahead tests for every new module.
    **Execution lag.** An order for the close must be in by 15:50 ET, so a decision can use data
    only up to about 15:40 ET on day t. For any rule whose signal needs the day-t close (daily
-   high/low/close, a 6-1 score that includes t, a trailing volatility through t) the implementable
+   high/low/close, a momentum score that uses the day-t close, a trailing volatility through t) the implementable
    headline is **lag 1**: signal on data through the close of t-1, filled at the close of t, earning
    from t+1 (`run_backtest(..., lag=1)`, `params["lag"] = 1` in `momentum_rotation`, `--lag 1` in the
    research scripts). Lag 0 may be reported only beside it, labelled "same-close upper bound, not
-   tradable". A rule may instead use an intraday price observed before 15:40 ET (1-minute bars, high
+   tradable". Exception: what counts is whether the whole signal (ranking, filter, sizing) uses
+   day-t data. A score that skips the last 21 sessions does not, so such a book's selection is known
+   before the close and lag 0 is tradable for it (`next-level/results/mom_fill/RESULT.md`); a trend
+   filter or volatility through t still needs lag 1 or an intraday price. A rule may instead use an intraday price observed before 15:40 ET (1-minute bars, high
    and low of the day so far, last price at 15:40, fill at the official close) if the data has it;
    say so in `meta.json` (`execution`) and give the lag-1 result next to it. Records of the lag-1
    rerun carry `lag: 1` in `summary.json` and `meta.json`. The VIX closes at 16:15 ET, so VIX(t-1)

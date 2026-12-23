@@ -1,0 +1,48 @@
+{
+ "data": {
+  "window": [
+   "2023-01-03",
+   "2026-12-22"
+  ],
+  "days": 997,
+  "names": 180,
+  "member_days": 100772,
+  "with_bars": 100768,
+  "with_band_and_size": 99679,
+  "exit_without_cross": 0,
+  "non_positive_prices": 0,
+  "early_closes": 9
+ },
+ "probes": {
+  "slots_5": {
+   "ok": true,
+   "passed": true,
+   "reacts": true,
+   "cuts": 18,
+   "sessions": [
+    "2023-03-02",
+    "2023-04-20",
+    "2024-01-26",
+    "2024-03-21",
+    "2025-07-03",
+    "2025-11-28"
+   ],
+   "differences": []
+  },
+  "slots_20_long_short": {
+   "ok": true,
+   "passed": true,
+   "reacts": true,
+   "cuts": 15,
+   "sessions": [
+    "2023-03-02",
+    "2023-04-20",
+    "2024-01-26",
+    "2024-03-21",
+    "2025-07-03",
+    "2025-11-28"
+   ],
+   "differences": []
+  }
+ }
+}

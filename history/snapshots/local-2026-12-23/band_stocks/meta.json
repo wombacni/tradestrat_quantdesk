@@ -1,0 +1,47 @@
+{
+ "command": "python scripts/nl/tests_band_stocks/finish_reader.py --record (from the saved paths of run_dev.py, run_locked.py and run_replication.py)",
+ "data_source": "Licensed 1-minute trade bars and auction prices (Databento), Nasdaq-100 membership, T-bill rate FRED DTB3",
+ "dataset": "Databento 1-minute trade bars with volume (stocks: Nasdaq prints; QQQ: NYSE Arca) and cross prices, through quantdesk/minute_store.py; ndx100_membership.csv; T-bill",
+ "run_date": "2026-12-23",
+ "git_sha": "f6e252fad570890affc6c15ab84f522dc44df4d4",
+ "universe": "Nasdaq-100 members of the day, at most 5 to 40 held at once",
+ "candidate": "band_stocks",
+ "known_biases": [
+  "Not blind: the parent rule read these years on SPY and QQQ and the paper's sample runs to April 2024.",
+  "Fills are a minute's last trade without quotes; delayed fills let gross exposure pass the stated 1.5 for short moments."
+ ],
+ "lag": 1,
+ "execution": "Decided every 30 minutes on minute bars complete at that time, filled at the next minute's close; sold in the closing auction.",
+ "returns_source": "grid_average path: ret = positions + interest on idle cash - trading cost (total return); ret_2x and ret_gross are the same path at double and at zero trading cost; rf is the T-bill return",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "disclosure": {
+  "checked": false,
+  "instrument_most_days": null,
+  "share_of_days": null,
+  "longest_run_days": null,
+  "licensed_source": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row, when the holdings are not known, or when the source is licensed",
+  "publish_daily": false
+ },
+ "costs": {
+  "bps": 2,
+  "borrow_bps": 50,
+  "financing_spread": 0.025
+ },
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "ppy": 252,
+  "bps": 2,
+  "borrow_bps": 50,
+  "financing_spread": 0.025,
+  "kind": "dev",
+  "execution": null,
+  "eval_start": "2018-05-23",
+  "eval_end": "2022-12-30"
+ },
+ "prereg": "docs/research/next-level/prereg/band_stocks.md",
+ "prereg_sha256": "781894780189e2aa063632d4de05239e33b4424226cf000227e89c3c9dd49e57",
+ "reader": "reader band_stocks, Sonnet",
+ "result": "docs/research/next-level/results/band_stocks/RESULT.md"
+}

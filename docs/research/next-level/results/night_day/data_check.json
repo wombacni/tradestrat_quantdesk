@@ -1,0 +1,64 @@
+{
+ "window": [
+  "2018-06-01",
+  "2022-12-30"
+ ],
+ "sessions": 1155,
+ "sessions_without_fills": 0,
+ "member_days": 115511,
+ "share_with_both_prices": {
+  "2018": 1.0,
+  "2019": 0.99996,
+  "2020": 0.99838,
+  "2021": 0.99996,
+  "2022": 0.99996
+ },
+ "share_lacking": 0.000381,
+ "decisions": 56,
+ "eligible": [
+  91,
+  100.0,
+  100
+ ],
+ "refused_factor_steps": [
+  {
+   "ticker": "KDP",
+   "date": "2018-07-10",
+   "factor": 6.2109
+  },
+  {
+   "ticker": "MTCH",
+   "date": "2020-07-01",
+   "factor": 3.502
+  },
+  {
+   "ticker": "QRTEA",
+   "date": "2020-08-28",
+   "factor": 1.1374
+  },
+  {
+   "ticker": "QRTEA",
+   "date": "2020-09-15",
+   "factor": 1.2435
+  },
+  {
+   "ticker": "QRTEA",
+   "date": "2020-11-27",
+   "factor": 1.136
+  },
+  {
+   "ticker": "QRTEA",
+   "date": "2021-11-12",
+   "factor": 1.1422
+  }
+ ],
+ "qqq_days_missing": 0,
+ "close_gap_median_bp": 0.000191,
+ "close_gap_above_limit": 6,
+ "share_above_limit": 5.2e-05,
+ "names_above_limit": {
+  "FOXA": 5,
+  "GEN": 1
+ },
+ "problems": []
+}

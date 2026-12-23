@@ -1,7 +1,7 @@
 # The strategy batch of 23 Dec 2026: final state and what is left
 
-Waves 1 to 3 are finished. Comparison: `BATCH_RESULT.md`; rules and links: `STRATEGY_QUEUE.md`. Owner's instructions:
-`docs/research/department-review-2026-12/DECISION.md`, section 8, points 9 and 10. Nothing is running.
+Waves 1 to 4 are finished. Comparison: `BATCH_RESULT.md`; rules and links: `STRATEGY_QUEUE.md`. Owner's instructions:
+`docs/research/department-review-2026-12/DECISION.md`, section 8, points 9 to 11. Nothing is running.
 
 - Python: `/Users/wombacni/Documents/tradestrat_quantdesk/.venv/bin/python`; data:
   `export QUANTDESK_STORE=/Users/wombacni/Documents/tradestrat_quantdesk/data/store`.
@@ -44,6 +44,18 @@ All are frozen (`docs/research/next-level/prereg/frozen.csv`) and published
 The record summaries carry hand-edited `audit`, `caveats` and, where retired, `stage`; rewriting a record with its
 script drops them (`notes/04_record_integration.md`).
 
+## State of the five ids of wave 4 (minute bars)
+
+| Id | Final state | Site record |
+|---|---|---|
+| `mom_fill` | Measurement: no difference between the fills beyond chance; no change to the paper account | yes |
+| `orb_in_play` | Tier C: lost money 2018 to 2022, a little over T-bills from 2023, nothing at double cost | yes |
+| `night_day` | Tier C: holding the winners all day earned more than holding them overnight | yes, retired |
+| `band_stocks` | Tier C: trades too much; lost after costs in both periods | yes, retired |
+| `earn_react_intraday` | Stopped before a pre-registration: 11 bought events, 300 asked for | no |
+
+Brief: `notes/07_wave4_brief.md`. The minute bars stay outside git (licence: internal use).
+
 ## What is left
 
 1. **Independent re-implementation** (protocol step 5): owed for every test. Another agent works from the
@@ -63,9 +75,12 @@ script drops them (`notes/04_record_integration.md`).
    - `path_shape`: the small network, only if the paper's documentation shows its gain to come from non-linearity.
    - `crypto_trend_slow`: orders only on state changes and on the first day of a month (little reason for it).
    - The other nine of wave 3 name none.
+   - `orb_in_play`: resting stop orders with a stated slippage per fill; named, not started, owner decides.
+   - `night_day`: rank on last month's overnight return (only if asked). `mom_fill`, `band_stocks`: none.
    - `season_sectors`: variants named, none repairs the missing effect. `same_month_stocks`, `earn_reaction`: nothing
      asks for one.
 4. **Owner's open decisions:** whether to take up any of the above; `PROPOSAL.md` section 9 here and in
    `../high_beta/`.
 5. **Two repairs** in `docs/WORKPLAN.md`, open points 11 and 12: reused tickers in the stock series, and the bench's
    `--check`.
+6. **From wave 4**, `docs/WORKPLAN.md`, open points 13 to 16.

@@ -1,0 +1,17 @@
+# Constants of the mom_fill measurement (docs/research/next-level/prereg/mom_fill.md, frozen 12fbc397).
+book: mom_rot_ndx100            # parent; data and membership exactly as config/research/momentum_rotation.yaml
+signal: mom_6_1
+top_n: 5
+first_rebalance: "2018-05-31"
+last_rebalance: "2026-11-30"    # 103 month ends
+data_end: "2026-12-11"          # the daily store ends here (the text says 22 Dec: see DEV_NOTES)
+shifts: [2, 3, 4, 5]            # noise band: ranking taken t-k
+close_gap_limit: 0.02           # a closing cross further from the store close is replaced
+fill_minutes_before_close: 19   # d: the bar stamped 15:41 (12:41 on early closes)
+signal_minutes_before_close: 20 # the 15:40 price
+cost_bps: [5, 10]
+weak_replaced_share: 0.05
+material: 0.01                  # 1 point of compound return a year
+bootstrap: {draws: 10000, mean_block: 21, seed: 0}
+split_date: "2023-01-01"        # before / after
+store_label_to_minute_label: {VTRS: MYL}

@@ -215,6 +215,12 @@ What this does not change (the lead's reading, to be corrected by the owner if w
 10. **Wave 3 is finished:** twelve further tests, none passed the bar. What came out:
     `docs/research/lines/high_return/BATCH_RESULT.md`, section "Wave 3 (23 Dec 2026)".
 
+**24 Dec 2026 (the lead's note; no new decision of the owner):**
+
+11. **Wave 4 is finished:** tests on the minute bars of Nasdaq-100 stocks bought with Databento credit, none passed the
+    bar, one stopped before a test for too few events. What came out:
+    `docs/research/lines/high_return/BATCH_RESULT.md`, section "Wave 4 (23-24 Dec 2026): minute bars of Nasdaq-100 stocks".
+
 ## 9. The goal, restated by the owner
 
 **22 Dec 2026, evening (in chat; paraphrased closely).** Recorded because the owner asked that the

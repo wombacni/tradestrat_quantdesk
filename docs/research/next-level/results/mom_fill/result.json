@@ -1,0 +1,215 @@
+{
+ "id": "mom_fill",
+ "stage": "development",
+ "prereg_sha256": "12fbc3973fa9fe188127a4c4a522f31b55424e40df4098eecb1e371237930b3a",
+ "frozen_commit": "f6e4fe2eaa2200816dd910edea91d58935ee2fd2",
+ "code": {
+  "commit": "4a836af9ebb1e467173da63257c60fdc322efff7",
+  "uncommitted": []
+ },
+ "period": [
+  "2018-05-31",
+  "2022-12-30"
+ ],
+ "cost_5bp": {
+  "b_minus_a": {
+   "diff": 0.085613,
+   "lo": -0.026335,
+   "hi": 0.227221,
+   "n_days": 1156,
+   "outcome": "not decided",
+   "before_2023": {
+    "diff": 0.085613,
+    "lo": -0.026335,
+    "hi": 0.227221,
+    "n_days": 1156
+   },
+   "from_2023": null,
+   "by_year": {
+    "2018": -0.02503,
+    "2019": -0.092559,
+    "2020": 0.609118,
+    "2021": 0.076813,
+    "2022": 0.076091
+   }
+  },
+  "c_minus_a": {
+   "diff": 0.078197,
+   "lo": -0.029884,
+   "hi": 0.213443,
+   "n_days": 1156,
+   "outcome": "not decided",
+   "before_2023": {
+    "diff": 0.078197,
+    "lo": -0.029884,
+    "hi": 0.213443,
+    "n_days": 1156
+   },
+   "from_2023": null,
+   "by_year": {
+    "2018": -0.010013,
+    "2019": -0.079797,
+    "2020": 0.517091,
+    "2021": 0.040173,
+    "2022": 0.083744
+   }
+  },
+  "c_minus_b": {
+   "diff": -0.007415,
+   "lo": -0.03758,
+   "hi": 0.018752,
+   "n_days": 1156,
+   "outcome": "not decided",
+   "before_2023": {
+    "diff": -0.007415,
+    "lo": -0.03758,
+    "hi": 0.018752,
+    "n_days": 1156
+   },
+   "from_2023": null,
+   "by_year": {
+    "2018": 0.015017,
+    "2019": 0.012762,
+    "2020": -0.092027,
+    "2021": -0.03664,
+    "2022": 0.007653
+   }
+  },
+  "d_minus_b": {
+   "diff": 0.003299,
+   "lo": -0.001968,
+   "hi": 0.009317,
+   "n_days": 1156,
+   "outcome": "no difference",
+   "before_2023": {
+    "diff": 0.003299,
+    "lo": -0.001968,
+    "hi": 0.009317,
+    "n_days": 1156
+   },
+   "from_2023": null,
+   "by_year": {
+    "2018": -0.001417,
+    "2019": 0.002609,
+    "2020": 0.013366,
+    "2021": 0.005261,
+    "2022": 0.002132
+   }
+  },
+  "shifts_minus_a": {},
+  "levels": {
+   "a": {
+    "cagr": 0.272147,
+    "excess_sharpe": 0.788569,
+    "vol": 0.382307,
+    "max_drawdown": -0.40099
+   },
+   "b": {
+    "cagr": 0.35776,
+    "excess_sharpe": 0.957752,
+    "vol": 0.383205,
+    "max_drawdown": -0.387325
+   },
+   "c": {
+    "cagr": 0.350345,
+    "excess_sharpe": 0.943749,
+    "vol": 0.383025,
+    "max_drawdown": -0.388429
+   },
+   "d": {
+    "cagr": 0.361059,
+    "excess_sharpe": 0.964035,
+    "vol": 0.383234,
+    "max_drawdown": -0.387706
+   }
+  }
+ },
+ "levels_qqq": {
+  "cagr": 0.110432,
+  "excess_sharpe": 0.480277,
+  "vol": 0.265362,
+  "max_drawdown": -0.351187
+ },
+ "fills": {
+  "a": {
+   "fills": 401,
+   "replaced": 0,
+   "replaced_share": 0.0,
+   "weak": false,
+   "turnover_a_year": 11.78543
+  },
+  "b": {
+   "fills": 397,
+   "replaced": 0,
+   "replaced_share": 0.0,
+   "weak": false,
+   "turnover_a_year": 11.425956
+  },
+  "c": {
+   "fills": 397,
+   "replaced": 0,
+   "replaced_share": 0.0,
+   "weak": false,
+   "turnover_a_year": 11.428402
+  },
+  "d": {
+   "fills": 397,
+   "replaced": 0,
+   "replaced_share": 0.0,
+   "weak": false,
+   "turnover_a_year": 11.431441
+  }
+ },
+ "names": {
+  "b_against_a": {
+   "rebalances": 55,
+   "share_that_differ": 0.527273,
+   "mean_names_changed": 0.563636
+  },
+  "b_against_a_t2": {
+   "rebalances": 55,
+   "share_that_differ": 0.745455,
+   "mean_names_changed": 0.872727
+  },
+  "b_against_a_t3": {
+   "rebalances": 55,
+   "share_that_differ": 0.672727,
+   "mean_names_changed": 0.854545
+  },
+  "b_against_a_t4": {
+   "rebalances": 55,
+   "share_that_differ": 0.818182,
+   "mean_names_changed": 1.072727
+  },
+  "b_against_a_t5": {
+   "rebalances": 55,
+   "share_that_differ": 0.8,
+   "mean_names_changed": 1.236364
+  }
+ },
+ "gaps": {
+  "close_member_days": {
+   "n": 107050,
+   "median_bp": 0.000215,
+   "p95_bp": 0.00052
+  },
+  "close_traded_on_rebalance_days": {
+   "n": 439,
+   "median_bp": 0.000231,
+   "p95_bp": 0.000543
+  },
+  "open_member_days": {
+   "n": 107011,
+   "median_bp": 0.000334,
+   "p95_bp": 23.000703
+  },
+  "open_traded_on_rebalance_days": {
+   "n": 439,
+   "median_bp": 0.000391,
+   "p95_bp": 21.079291
+  }
+ },
+ "falsified_timing_does_not_matter": false,
+ "opening_orders_condition_met": false,
+ "registry_rows": 4
+}

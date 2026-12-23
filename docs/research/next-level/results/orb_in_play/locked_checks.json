@@ -1,0 +1,76 @@
+{
+ "data": {
+  "window": [
+   "2023-01-03",
+   "2026-12-22"
+  ],
+  "sessions": 997,
+  "member_days_with_bars": 100768,
+  "members_a_day": 101.071214,
+  "ready_share": 0.999633,
+  "eligible_share": 0.982991,
+  "fewest_eligible_a_day": 95,
+  "sessions_without_names": 0,
+  "closing_cross_missing": 0,
+  "rel_volume_median": 0.755799,
+  "rel_volume_above_1": 0.292416,
+  "rel_volume_above_2": 0.075716,
+  "rel_volume_on_split_days": [
+   0.26,
+   0.37,
+   0.42,
+   0.5,
+   0.51,
+   0.56,
+   0.6,
+   0.6,
+   0.68,
+   0.75,
+   0.84,
+   0.86,
+   0.9,
+   1.02,
+   1.04,
+   1.14,
+   1.31,
+   1.4,
+   1.49
+  ],
+  "atr_share_of_price_median": 0.026793,
+  "member_returns": {
+   "member_days": 107189,
+   "from_daily_store": 102705,
+   "from_cross_only": 4375,
+   "store_return_rejected": 0,
+   "without_return": 109
+  },
+  "problems": []
+ },
+ "probes": {
+  "ok": true,
+  "passed": true,
+  "reacts": true,
+  "names": [
+   "AAPL",
+   "AMD",
+   "COST",
+   "MU",
+   "SBUX",
+   "TSLA"
+  ],
+  "sessions": [
+   "2023-01-26",
+   "2023-03-02",
+   "2023-04-20",
+   "2023-09-13",
+   "2024-01-26",
+   "2024-03-21",
+   "2025-07-03",
+   "2025-08-04",
+   "2025-11-28",
+   "2026-03-27"
+  ],
+  "early_closes_probed": 2,
+  "differences": []
+ }
+}
