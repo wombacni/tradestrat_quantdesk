@@ -1,0 +1,106 @@
+{
+ "sessions": {
+  "first": "2011-01-06",
+  "last": "2018-12-31",
+  "sessions": 2009,
+  "planned_but_absent": [],
+  "unforeseen_closures": [
+   "2012-10-29",
+   "2012-10-30"
+  ],
+  "dates_outside_calendar": [],
+  "duplicates": 0
+ },
+ "members": {
+  "decisions": 72,
+  "first_decision": "2013-01-31",
+  "eligible_min": 67,
+  "eligible_median": 81.0,
+  "eligible_max": 98,
+  "decisions_with_fewer_than_25_eligible": 0,
+  "year_ends": {
+   "2013": {
+    "member_columns": 82,
+    "with_close": 82,
+    "eligible": 80,
+    "eligible_from_delisted_set": 12
+   },
+   "2014": {
+    "member_columns": 82,
+    "with_close": 82,
+    "eligible": 76,
+    "eligible_from_delisted_set": 8
+   },
+   "2015": {
+    "member_columns": 89,
+    "with_close": 89,
+    "eligible": 80,
+    "eligible_from_delisted_set": 10
+   },
+   "2016": {
+    "member_columns": 93,
+    "with_close": 93,
+    "eligible": 89,
+    "eligible_from_delisted_set": 12
+   },
+   "2017": {
+    "member_columns": 95,
+    "with_close": 95,
+    "eligible": 95,
+    "eligible_from_delisted_set": 12
+   },
+   "2018": {
+    "member_columns": 99,
+    "with_close": 99,
+    "eligible": 98,
+    "eligible_from_delisted_set": 8
+   }
+  },
+  "member_days_with_close": 131007,
+  "member_days_without_close": 120,
+  "day_moves_above_40_percent": 5,
+  "names_with_5_equal_closes_in_a_row": 0,
+  "holes_above_20_sessions_inside_membership": 0,
+  "index_fund_missing_days": 0,
+  "columns": {
+   "store": 162,
+   "delisted_set": 23
+  }
+ },
+ "delisted_set_agreement": {
+  "names": 8,
+  "name_days": 15987,
+  "share_within": 0.996059,
+  "days_above_1_percent": 10,
+  "limit_bp": 10.0
+ },
+ "rf_mean_a_year": 0.00439,
+ "listed_jumps_delisted_set": [
+  {
+   "column": "ALXN.dl",
+   "date": "2011-05-23",
+   "raw_move": -0.5048,
+   "set_to_zero": true
+  },
+  {
+   "column": "CERN.dl",
+   "date": "2011-06-27",
+   "raw_move": -0.4917,
+   "set_to_zero": false
+  },
+  {
+   "column": "CERN.dl",
+   "date": "2013-07-01",
+   "raw_move": -0.4927,
+   "set_to_zero": false
+  },
+  {
+   "column": "DISCA.dl",
+   "date": "2014-08-07",
+   "raw_move": -0.5064,
+   "set_to_zero": false
+  }
+ ],
+ "member_intervals_without_series": 53,
+ "problems": []
+}

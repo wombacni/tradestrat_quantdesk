@@ -1,0 +1,296 @@
+[
+ {
+  "book": "board",
+  "params": {
+   "book_kind": "board",
+   "session": 1
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "factors": false,
+   "tbill": false
+  },
+  "cuts": 14
+ },
+ {
+  "book": "board",
+  "params": {
+   "book_kind": "board",
+   "session": 6
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "factors": false,
+   "tbill": false
+  },
+  "cuts": 12
+ },
+ {
+  "book": "board",
+  "params": {
+   "book_kind": "board",
+   "session": 11
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "factors": false,
+   "tbill": false
+  },
+  "cuts": 14
+ },
+ {
+  "book": "board",
+  "params": {
+   "book_kind": "board",
+   "session": 16
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 13 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "factors": false,
+   "tbill": false
+  },
+  "cuts": 13
+ },
+ {
+  "book": "plain",
+  "params": {
+   "book_kind": "plain",
+   "session": 1
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "factors": false,
+   "tbill": false
+  },
+  "cuts": 14
+ },
+ {
+  "book": "plain",
+  "params": {
+   "book_kind": "plain",
+   "session": 6
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 12 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "factors": false,
+   "tbill": false
+  },
+  "cuts": 12
+ },
+ {
+  "book": "plain",
+  "params": {
+   "book_kind": "plain",
+   "session": 11
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "factors": false,
+   "tbill": false
+  },
+  "cuts": 14
+ },
+ {
+  "book": "plain",
+  "params": {
+   "book_kind": "plain",
+   "session": 16
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 13 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": true,
+   "factors": false,
+   "tbill": false
+  },
+  "cuts": 13
+ },
+ {
+  "book": "equal",
+  "params": {
+   "book_kind": "equal"
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 14 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": false,
+   "member": true,
+   "close_raw": true,
+   "factors": false,
+   "tbill": false
+  },
+  "cuts": 14
+ },
+ {
+  "book": "parent",
+  "params": {
+   "book_kind": "parent"
+  },
+  "passed": true,
+  "reacts": true,
+  "calendar_only": false,
+  "ok": true,
+  "message": "no look-ahead found at 13 dates",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": true,
+   "member": true,
+   "close_raw": false,
+   "factors": false,
+   "tbill": false
+  },
+  "cuts": 13
+ },
+ {
+  "book": "index",
+  "params": {
+   "book_kind": "index"
+  },
+  "passed": true,
+  "reacts": false,
+  "calendar_only": true,
+  "ok": true,
+  "message": "no leak found, but the weights never react to the data: proves nothing",
+  "warnings": [
+   "extra 'member' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'close_raw' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'factors' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true",
+   "extra 'tbill' has no 'available' date: its rows are taken as known on the date they carry. Check that this is true"
+  ],
+  "errors": [],
+  "reacts_to": {
+   "prices": false,
+   "member": false,
+   "close_raw": false,
+   "factors": false,
+   "tbill": false
+  },
+  "cuts": 14
+ }
+]

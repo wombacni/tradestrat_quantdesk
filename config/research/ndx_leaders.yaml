@@ -1,0 +1,90 @@
+# ndx_leaders: the constants of the frozen rule
+# (docs/research/next-level/prereg/ndx_leaders.md). Not tunable: a changed value here is a
+# different rule. The grid, the costs and the periods stay in the front matter of the
+# pre-registration and are read from there.
+
+score:
+  horizons: [126, 252]            # sessions of the stock's own move
+  beta_window: 252                # values before each horizon: beta and residual volatility
+  min_closes: 505                 # closes needed ...
+  window_sessions: 510            # ... in the last so many sessions
+  min_close_raw: 5.0              # as-traded close above this (US sets only)
+
+lists:
+  held: 10
+  watch: 25                       # a held name stays while it ranks within this
+
+forms:                            # fill sessions of the month
+  single_date: [1]
+  four_tranche: [1, 6, 11, 16]
+
+# only the first class of a company is ranked (labels of the membership files)
+share_classes:
+  - [GOOGL, GOOG]
+  - [FOXA, FOX]
+  - [LBTYA, LBTYK]
+  - [DISCA, DISCK]
+  - [LMCA, LMCK]
+  - [BATRA, BATRK]
+  - [LILA, LILAK]
+  - [NWSA, NWS]
+  - [UAA, UA]
+
+delisting:                        # return of a held series on the day after its last price
+  headline: -0.30
+  beside: 0.0
+
+comparisons:
+  index_bps: 2                    # QQQ, SPY
+  plain: {lookback: 252, skip: 21, held: 10}          # P(d-21) / P(d-252) - 1, no band
+  parent: {lookback: 126, skip: 21, held: 5}          # config/paper.yaml, mom_rot_ndx100 v1
+  shown_fund: SPMO                # the fund on the S&P 500 Momentum index, shown
+
+beta_reading:
+  window: 252                     # values to d for each holding's beta
+  own_weight: 0.6666666666666666  # forecast = own_weight * b + (1 - own_weight) * 1
+  realised_sessions: 126          # sessions after the fill day
+  block: 126                      # bootstrap block of the paired difference
+
+delisted_set:                     # ext/us_stocks_delisted, for member intervals without a store file
+  verdicts: ["same", "same company, other price basis", "not testable"]
+  never: [GEN, WTW, GOLD]
+  hole_sessions: 20               # a longer hole starts a new series
+  jump: 0.40                      # a raw day move beyond this without a split row is listed ...
+  split_tolerance: 0.01           # ... and, this close to a whole-number split ratio, set to zero
+  agreement_names: [AAPL, MSFT, INTC, CSCO, AMGN, COST, SBUX, ADBE]   # data check only
+  agreement_bp: 10
+
+sets:
+  ndx:
+    index: ndx100
+    bench: QQQ
+    first_fill: "2013-02-01"      # the development period's first session; locked: the same run
+  ndx_survivors_2007_2012:
+    index: ndx100
+    bench: QQQ
+    first_fill: "2007-03-01"
+  sp500_members_2002_2026:
+    index: sp500
+    bench: SPY
+    first_fill: "2002-02-01"
+    subperiods: [["2002-02-01", "2012-12-31"], ["2013-01-01", "2018-12-31"], ["2019-01-01", "2026-12-11"]]
+  large_stocks_five_countries:
+    first_fill: "2008-02-01"
+    cost_bps: 10
+    zero_volume: {days: 60, max_share: 0.1}
+    hole_sessions: 20
+    hole_returns: {failure: -1.0, data: 0.0, relisting: 0.0, renaming: 0.0, takeover: 0.0, unknown: -0.30}
+    countries:                    # held and watch counts by index size
+      GB: {held: 10, watch: 25}   # FTSE 100
+      JP: {held: 10, watch: 25}   # Nikkei 225
+      CA: {held: 6, watch: 15}    # S&P/TSX 60
+      DE: {held: 4, watch: 10}    # DAX
+      FR: {held: 4, watch: 10}    # CAC 40
+  osap_residual_momentum_1930_2025:
+    table: decilesvw
+    signal: ResidualMomentum
+    beside: Mom12m
+    port: "10"
+    cost_a_year: 0.01
+    paper_sample_end: "2009-12-31"
