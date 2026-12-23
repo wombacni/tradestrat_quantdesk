@@ -1,0 +1,21 @@
+# short_term_mix: constants of the frozen rule
+# (docs/research/next-level/prereg/short_term_mix.md). Not tunable: a changed value here is a
+# different rule. Costs and periods are read from the front matter of the pre-registration; the
+# universe, the groups and the announcement adjustment are those of config/research/reversal_lowturn.yaml.
+
+bench: SPY
+signal:
+  return_sessions: 21            # reversal and industry momentum
+  risk_returns: 21               # daily returns in the regression on the index fund
+season:
+  years: 10
+  min_values: 5
+  neutral: 0.5                   # rank of a stock without a value
+book:
+  buy_share: 0.1                 # bought in the first ceil(0.1 n)
+  keep_share: 0.5                # kept while in the first ceil(0.5 n)
+delisting:
+  headline: -0.30
+  beside: [0.0, -1.0]
+replication:
+  industries_top: 10

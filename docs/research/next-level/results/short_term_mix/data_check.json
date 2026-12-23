@@ -1,0 +1,105 @@
+{
+ "first": "2000-01-03",
+ "last": "2018-12-31",
+ "sessions": 4779,
+ "planned_but_absent": [],
+ "decisions": 97,
+ "decisions_with_a_universe": 97,
+ "names_a_month": {
+  "members": {
+   "min": 346,
+   "median": 419.0,
+   "max": 500
+  },
+  "price_and_volume": {
+   "min": 341,
+   "median": 416.0,
+   "max": 499
+  },
+  "no_cik": {
+   "min": 2,
+   "median": 14.0,
+   "max": 16
+  },
+  "no_industry": {
+   "min": 0,
+   "median": 1.0,
+   "max": 3
+  },
+  "peers": {
+   "min": 324,
+   "median": 402.0,
+   "max": 497
+  },
+  "universe": {
+   "min": 324,
+   "median": 402.0,
+   "max": 497
+  },
+  "with_seasonality": {
+   "min": 317,
+   "median": 358.0,
+   "max": 467
+  },
+  "with_announcement": {
+   "min": 19,
+   "median": 167.0,
+   "max": 312
+  },
+  "sector_fallback": {
+   "min": 87,
+   "median": 99.0,
+   "max": 108
+  },
+  "all_fallback": {
+   "min": 0,
+   "median": 0.0,
+   "max": 0
+  }
+ },
+ "by_year": {
+  "2011": {
+   "member_days_with_a_price": 0.818956,
+   "universe_median": 359.0,
+   "share_with_seasonality": 0.918893
+  },
+  "2012": {
+   "member_days_with_a_price": 0.84462,
+   "universe_median": 372.0,
+   "share_with_seasonality": 0.903657
+  },
+  "2013": {
+   "member_days_with_a_price": 0.864118,
+   "universe_median": 384.5,
+   "share_with_seasonality": 0.900972
+  },
+  "2014": {
+   "member_days_with_a_price": 0.879499,
+   "universe_median": 397.5,
+   "share_with_seasonality": 0.890533
+  },
+  "2015": {
+   "member_days_with_a_price": 0.904968,
+   "universe_median": 412.5,
+   "share_with_seasonality": 0.884115
+  },
+  "2016": {
+   "member_days_with_a_price": 0.943945,
+   "universe_median": 441.0,
+   "share_with_seasonality": 0.957647
+  },
+  "2017": {
+   "member_days_with_a_price": 0.975928,
+   "universe_median": 463.5,
+   "share_with_seasonality": 0.960301
+  },
+  "2018": {
+   "member_days_with_a_price": 0.994969,
+   "universe_median": 481.0,
+   "share_with_seasonality": 0.952013
+  }
+ },
+ "columns": 679,
+ "rf_mean_a_year": 0.016307,
+ "problems": []
+}
