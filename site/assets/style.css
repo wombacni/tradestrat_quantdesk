@@ -129,6 +129,12 @@ svg text.t { fill: var(--text); }
   .lead .tag { order: 2; margin: 4px 0 0; }
 }
 
+/* between boards (swipe.js): up and down is the browser's, sideways the page's; a box that scrolls sideways keeps
+   its own. The neighbouring board lies beside the current one while a finger or the slide moves them. */
+html:not(.lock) body { touch-action: pan-y; }
+#boards { position: relative; }
+#boards > .b-side { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; }
+
 /* ================================================================ grid and tiles ================ */
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: var(--row); gap: var(--gap); }
 .grid > .fail { grid-column: 1 / -1; grid-row: span 3; }
