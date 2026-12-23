@@ -184,16 +184,38 @@ jobs:
         if: steps.fetch.outputs.noop != 'true'
         run: python scripts/stamp_assets.py site --version "${GITHUB_SHA::10}"
 
+      # Private copy of the site on Cloudflare Pages, behind Cloudflare Access (docs/HOSTING.md).
+      # Runs only when the two Cloudflare secrets exist. A failure here must not stop the run.
+      - name: Is the Cloudflare copy set up?
+        id: cf
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: if [[ -n "$T" ]]; then echo "on=true" >> "$GITHUB_OUTPUT"; else echo "on=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Deploy to Cloudflare Pages
+        if: steps.fetch.outputs.noop != 'true' && steps.cf.outputs.on == 'true'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'quantdesk' }}
+        run: |
+          npx --yes wrangler@4 pages project create "$CF_PROJECT" --production-branch=main 2>/dev/null \
+            || echo "project exists"
+          npx --yes wrangler@4 pages deploy site --project-name="$CF_PROJECT" --branch=main \
+            --commit-hash="$GITHUB_SHA" --commit-message="build ${GITHUB_SHA::10}" --commit-dirty=true
+
+      # The public copy on GitHub Pages. Set the repository variable PUBLIC_SITE to "off" to stop
+      # publishing it (the Cloudflare copy is then the only one).
       - uses: actions/configure-pages@v5
-        if: steps.fetch.outputs.noop != 'true'
+        if: steps.fetch.outputs.noop != 'true' && vars.PUBLIC_SITE != 'off'
       - uses: actions/upload-pages-artifact@v3
-        if: steps.fetch.outputs.noop != 'true'
+        if: steps.fetch.outputs.noop != 'true' && vars.PUBLIC_SITE != 'off'
         with:
           path: site
 
   deploy:
     needs: build
-    if: needs.build.outputs.noop != 'true'
+    if: needs.build.outputs.noop != 'true' && vars.PUBLIC_SITE != 'off'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
