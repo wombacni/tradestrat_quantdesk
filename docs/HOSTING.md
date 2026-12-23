@@ -17,7 +17,7 @@ the built `site/` folder to Cloudflare Pages, and Cloudflare Access lets only th
 
 1. Cloudflare account; in it, Zero Trust on the free plan (a payment method is asked for, the plan costs nothing).
 2. API token: My Profile, API Tokens, Create Token, custom token, permission Account / Cloudflare Pages / Edit.
-3. GitHub, repository Settings, Secrets and variables, Actions: secrets `CLOUDFLARE_API_TOKEN` and
+3. GitHub, repository Settings, Secrets and variables, Actions: secrets `CLOUDFLARE_API_TOKEN` (the name `CLOUDFLARE_API_KEY` is read too; the value must be an API token, never the Global API Key) and
    `CLOUDFLARE_ACCOUNT_ID` (the account id is on the account's overview page).
 4. Start "Build data & deploy dashboard" by hand once; the project and the first deployment appear in Cloudflare.
 5. Lock it, in this order (Cloudflare's documented way for the production address):
