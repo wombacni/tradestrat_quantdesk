@@ -108,5 +108,8 @@ def test_all_readings_run(monkeypatch):
                                                        "not decided")
     assert daily.shape[1] == 2 * len(report.FORMS) + 1 and not daily.isna().any().any()
     assert report.paper_match(p, report.all_picks(p)[0])["differ"] == []
+    dev, four = report.evaluate(p, ("a", "b", "c", "d"), [5])
+    assert four.shape[1] == 5 and dev["cost_5bp"]["shifts_minus_a"] == {}
+    assert rule.schedule_of(p.prices.index[:420])[-1] < p.prices.index[419]
     same = rule.cagr_diff(daily["a_5bp"], daily["a_5bp"])
     assert same["diff"] == same["lo"] == same["hi"] == 0

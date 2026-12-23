@@ -1,13 +1,14 @@
-"""The one run of mom_fill (no locked period: this run is the read, lead's ruling of 23 Dec 2026).
+"""mom_fill: the development run and the one read of the whole span (there is no locked period:
+the periods of the pre-registration are one reading).
 
     export QUANTDESK_STORE=<main checkout>/data/store
-    <python> scripts/nl/tests_mom_fill/run.py --probe-only   # data check and probes to 2022
-    <python> scripts/nl/tests_mom_fill/run.py                # the read, once
-    <python> scripts/nl/tests_mom_fill/run.py --recompute    # reader: again, nothing written
+    <python> scripts/nl/tests_mom_fill/run.py --probe-only           # data check and probe to 2022
+    <python> scripts/nl/tests_mom_fill/run.py                        # development, to 2022
+    <python> scripts/nl/tests_mom_fill/run.py --read --reader <name> # whole span, once
 
-The read goes through ``guard.locked_panel`` because only that gives the whole span; the line in
-``locked_reads.csv`` names the developer as reader and says so. ``--recompute`` loads the same
-data without guard and registry and compares with result.json.
+The development run takes forms a to d at the base cost (4 registry rows); the read takes every
+form at both costs (16 rows): 20 rows, the cap of the pre-registration. The read goes through
+``guard.locked_panel`` (the only way to the whole span), so it is logged and cannot be repeated.
 """
 
 from __future__ import annotations
@@ -17,7 +18,6 @@ import json
 import subprocess
 import sys
 from pathlib import Path
-from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[3]
 for _p in (ROOT / "scripts" / "nl" / "data", ROOT / "scripts" / "nl", ROOT):
@@ -30,7 +30,7 @@ from tests_mom_fill import data, report, rule  # noqa: E402
 
 CODE = ("scripts/nl/tests_mom_fill", "config/research/mom_fill.yaml", "scripts/nl/bench",
         "quantdesk/minute_store.py")
-READER = "developer of mom_fill, the single run (no locked period, lead's ruling 23 Dec 2026)"
+DEV_FORMS = ("a", "b", "c", "d")
 
 
 def results_dir() -> Path:
@@ -60,15 +60,15 @@ def write_json(path: Path, obj) -> None:
     path.write_text(json.dumps(rounded(obj), indent=1) + "\n")
 
 
-def register(panel, daily) -> int:
+def register(panel, daily, forms, costs) -> int:
     """One row per form and cost (params name the cell; the grid is empty)."""
     infos, series = [], []
-    for name in report.FORMS:
-        for bps in rule.CONFIG["cost_bps"]:
+    for name in forms:
+        for bps in costs:
             infos.append(engine.RunInfo(team=data.TEAM, candidate=data.ID, hypothesis_id="M1",
-                                        purpose="locked",
+                                        purpose=panel.kind,
                                         params={"form": name, "cost_bps": bps},
-                                        note="measurement, whole span May 2018 to Dec 2026"))
+                                        note="measurement of fill timing"))
             series.append(daily[f"{name}_{bps}bp"])
     engine.check_run(panel, infos[0], True, infos)
     for info, net in zip(infos, series, strict=True):
@@ -91,49 +91,46 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--probe-only", action="store_true")
-    mode.add_argument("--recompute", action="store_true")
+    mode.add_argument("--read", action="store_true")
+    parser.add_argument("--reader", help="with --read: who reads (not the developer)")
     args = parser.parse_args(argv)
+    if args.read and not args.reader:
+        parser.error("--read needs --reader")
     pre, frozen = prereg.require_frozen(data.ID)
     folder = results_dir()
+    suffix = "_locked" if args.read else ""
 
-    if args.recompute:
-        got = data.fetch(None, pre.locked_end)
-        panel = SimpleNamespace(prices=got["prices"], rf=got["rf"], extra=got["extra"])
-        out, _ = report.evaluate(panel)
-        stored = json.loads((folder / "result.json").read_text())
-        fresh = json.loads(json.dumps(rounded(out)))
-        differ = [k for k in fresh if fresh[k] != stored.get(k)]
-        print(json.dumps(fresh["cost_5bp"]["b_minus_a"]), json.dumps(
-            fresh["cost_5bp"]["c_minus_a"]))
-        print("identical to result.json" if not differ else f"DIFFERENT in {differ}")
-        return
-
-    if (folder / "result.json").exists():
-        raise SystemExit("result.json exists: nothing run")
     if args.probe_only:
         checks(guard.dev_panel(data.ID, data.fetch))
         return
-
+    if (folder / f"result{suffix}.json").exists():
+        raise SystemExit(f"result{suffix}.json exists: nothing run")
     state = code_state()
     if state["uncommitted"]:
         raise SystemExit(f"uncommitted code, nothing run: {state['uncommitted']}")
-    checks(guard.dev_panel(data.ID, data.fetch))      # the loader is tried before the read
-    panel = guard.locked_panel(data.ID, pre.sha256, data.fetch, READER)
+
+    panel = guard.dev_panel(data.ID, data.fetch)      # also tries the loader before a read
     checked = checks(panel)
-    out, daily = report.evaluate(panel)
+    forms, costs = DEV_FORMS, rule.CONFIG["cost_bps"][:1]
+    if args.read:
+        panel = guard.locked_panel(data.ID, pre.sha256, data.fetch, args.reader)
+        checked = checks(panel)
+        forms, costs = report.FORMS, rule.CONFIG["cost_bps"]
+    out, daily = report.evaluate(panel, forms, costs)
     checked["paper_job_match"] = report.paper_match(panel, report.all_picks(panel)[0])
     checked["parent_reproduction"] = report.parent_reproduction(panel)
-    rows = register(panel, daily)
+    rows = register(panel, daily, forms, costs)
     private = data.store_dir() / "nl_results" / data.ID
     private.mkdir(parents=True, exist_ok=True)
-    daily.to_parquet(private / "daily.parquet")
-    write_json(folder / "data_check.json", checked)
-    write_json(folder / "result.json", {
-        "id": data.ID, "stage": "measurement, one run", "prereg_sha256": pre.sha256,
-        "frozen_commit": frozen["commit"], "code": state, **out, "registry_rows": rows})
-    base = rounded(out["cost_5bp"], 4)
-    for key in ("b_minus_a", "c_minus_a", "c_minus_b", "d_minus_b", "shifts_minus_a", "levels"):
-        print(key, base[key])
+    daily.to_parquet(private / f"daily_{panel.kind}.parquet")
+    write_json(folder / f"data_check{suffix}.json", checked)
+    write_json(folder / f"result{suffix}.json", {
+        "id": data.ID, "stage": "whole span, one read" if args.read else "development",
+        "prereg_sha256": pre.sha256, "frozen_commit": frozen["commit"], "code": state,
+        **out, "registry_rows": rows})
+    base = rounded(out[f"cost_{costs[0]}bp"], 4)
+    for key, value in base.items():
+        print(key, value)
     for key in ("levels_qqq", "fills", "names", "gaps", "falsified_timing_does_not_matter",
                 "opening_orders_condition_met"):
         print(key, rounded(out[key], 4))

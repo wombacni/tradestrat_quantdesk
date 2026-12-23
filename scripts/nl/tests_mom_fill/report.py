@@ -30,8 +30,7 @@ def frames(panel) -> dict:
 
 def all_picks(panel) -> dict:
     cols = data.columns_of(panel)
-    days = panel.prices.index
-    reb = rule.schedule(days, last=min(pd.Timestamp(rule.CONFIG["last_rebalance"]), days[-1]))
+    reb = rule.schedule_of(panel.prices.index)
     close = panel.prices[cols]
     member = panel.extra["member"][cols].astype(bool)
     return {k: rule.picks(close, member, reb, k)
@@ -89,7 +88,7 @@ def paper_match(panel, picks0: dict) -> dict:
             "picked_names_without_1540_price": without}
 
 
-def books(panel, bps: float) -> dict:
+def books(panel, bps: float, forms=FORMS) -> dict:
     f = frames(panel)
     p = all_picks(panel)
     spec = {"a": (1, "close", 0), "b": (0, "close", 0), "c": (0, "open", 1),
@@ -97,7 +96,7 @@ def books(panel, bps: float) -> dict:
             **{f"a_t{k}": (k, "close", 0) for k in rule.CONFIG["shifts"]}}
     return {name: rule.run_form(f["level"], f[price][0], f[price][1], p[shift], panel.rf, bps,
                                 delay)
-            for name, (shift, price, delay) in spec.items()}
+            for name, (shift, price, delay) in spec.items() if name in forms}
 
 
 def parent_reproduction(panel) -> dict:
@@ -175,25 +174,27 @@ def gaps(panel, book_a: dict) -> dict:
     return out
 
 
-def evaluate(panel) -> tuple[dict, pd.DataFrame]:
-    """All readings. Returns (statistics, daily net returns per form and cost)."""
-    costs = rule.CONFIG["cost_bps"]
-    runs = {bps: books(panel, bps) for bps in costs}
-    daily = pd.DataFrame({f"{n}_{bps}bp": runs[bps][n]["net"] for bps in costs for n in FORMS})
+def evaluate(panel, forms=FORMS, costs=None) -> tuple[dict, pd.DataFrame]:
+    """All readings for ``forms`` (a to d must be in) at ``costs`` (default: both). Returns
+    (statistics, daily net returns per form and cost)."""
+    costs = costs or rule.CONFIG["cost_bps"]
+    shifts = [k for k in rule.CONFIG["shifts"] if f"a_t{k}" in forms]
+    runs = {bps: books(panel, bps, forms) for bps in costs}
+    daily = pd.DataFrame({f"{n}_{bps}bp": runs[bps][n]["net"] for bps in costs for n in forms})
     start = daily.index[0]
     qqq = panel.prices["QQQ"].pct_change(fill_method=None).loc[start:].fillna(0.0)
     daily["QQQ"] = qqq
     rf = panel.rf
     out: dict = {"period": [str(start.date()), str(daily.index[-1].date())]}
     for bps in costs:
-        net = {n: runs[bps][n]["net"] for n in FORMS}
+        net = {n: runs[bps][n]["net"] for n in forms}
         block = {"b_minus_a": against(net["b"], net["a"]),
                  "c_minus_a": against(net["c"], net["a"]),
                  "c_minus_b": against(net["c"], net["b"]),
                  "d_minus_b": against(net["d"], net["b"]),
                  "shifts_minus_a": {f"a_t{k}": rule.cagr_diff(net[f"a_t{k}"], net["a"])
-                                    for k in rule.CONFIG["shifts"]},
-                 "levels": {n: level_stats(net[n], rf) for n in FORMS}}
+                                    for k in shifts},
+                 "levels": {n: level_stats(net[n], rf) for n in forms}}
         out[f"cost_{bps}bp"] = block
     base = out[f"cost_{costs[0]}bp"]
     out["levels_qqq"] = level_stats(qqq, rf)

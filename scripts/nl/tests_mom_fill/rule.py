@@ -30,6 +30,11 @@ def schedule(days: pd.DatetimeIndex, first=None, last=None) -> pd.DatetimeIndex:
     return reb[(reb >= first) & (reb <= last)]
 
 
+def schedule_of(days: pd.DatetimeIndex) -> pd.DatetimeIndex:
+    """The rebalance days of a panel: never its last day (form c trades on t+1)."""
+    return schedule(days, last=min(pd.Timestamp(CONFIG["last_rebalance"]), days[-2]))
+
+
 def score_of(close: pd.DataFrame) -> pd.DataFrame:
     return sg.total_return(close, SIGNAL["lookback"], SIGNAL["skip"])
 

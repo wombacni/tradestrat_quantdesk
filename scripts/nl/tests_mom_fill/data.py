@@ -117,7 +117,7 @@ def check(panel) -> dict:
     have = {k: panel.extra[k].loc[first:].notna() for k in
             ("close_raw", "close_cross", "open_cross", "first_open", "px_signal", "px_fill")}
     days = panel.prices.index
-    reb = rule.schedule(days, last=min(pd.Timestamp(rule.CONFIG["last_rebalance"]), days[-1]))
+    reb = rule.schedule_of(days)
     return {"first": str(days[0].date()), "last": str(days[-1].date()),
             "rebalances": int(len(reb)), "member_columns": len(cols),
             "member_days": int(member.to_numpy().sum()),
