@@ -1,0 +1,161 @@
+{
+ "id": "pre_announce",
+ "name": "Stocks due to report earnings, held for the month",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Holding mid-sized US stocks that were due to report, where trading bunched around reports, earned less from 2019 on than the equal weight of the same stocks at the same exposure. Expected reporters did only slightly better than other stocks.",
+ "metric": "sharpe",
+ "point": 0.31570035688654596,
+ "lo": -0.2993123538459913,
+ "hi": 0.9661002827416731,
+ "double_cost": 0.12207501604662938,
+ "deflated_sharpe": 0.384916224197449,
+ "n_trials": 22,
+ "period": [
+  "2012-07-02",
+  "2018-12-31"
+ ],
+ "source": "Local research store: daily closes and volume, a delisted-stock set for names without a store file, a third-party build of SEC earnings releases, T-bill rate FRED DTB3",
+ "run_date": "2026-12-23",
+ "universe": "US stocks with four earnings releases in a year, USD 5M to 100M traded a day",
+ "benchmark": "equal weight of the universe at the book's exposure",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier C of the next-level protocol (cap B).",
+  "The development years are flattered by survivors; the years from 2019 are the test.",
+  "Not blind for the prices and the calendar: an earlier test of the desk read them."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.31570035688654596,
+ "total_sharpe": 0.35620813354870673,
+ "alpha_ann": -0.040769575131844496,
+ "alpha_t": -2.064717639317634,
+ "beta": 1.037925424581049,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "family": "factor_themes",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-10-30"
+  ],
+  "point": 0.2511208976706014,
+  "lo": -0.4282451098919006,
+  "hi": 1.0019443661363636,
+  "read_count": 1,
+  "double_cost": 0.12227505145611636,
+  "excess_sharpe": 0.2511208976706014,
+  "total_sharpe": 0.3697125212523078,
+  "alpha_ann": -0.03875858181473927,
+  "alpha_t": -1.3001893944843923,
+  "beta": 1.0443050210009845
+ },
+ "tier": "C",
+ "tier_cap": "B",
+ "criteria_failed": [
+  2,
+  3,
+  4,
+  7
+ ],
+ "criteria_missing": [
+  9
+ ],
+ "criteria": {
+  "1": "Passed: published evidence listed, judgement: True.",
+  "2": "Failed: Sharpe 0.32 (95% -0.29 to 0.95), at double cost 0.12, lag 1.",
+  "3": "Failed: alpha t -2.06 against the benchmark (needed 2.0); reported only: -1.49 against the factors.",
+  "4": "Failed: deflated Sharpe 0.38 on 22 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 4154 trials of the programme the deflated Sharpe is 0.00.",
+  "5": "Passed: locked Sharpe 0.25 against 0.32 in development.",
+  "6": "Passed: large-band expected minus non-announcers 0.419% a month (t 1.51; same sign and t 1.5 needed).",
+  "7": "Failed: 100% of the grid positive, largest year 69% of the total excess growth, without the best 10 days -7.5%.",
+  "8": "Passed: declared: True, whole-share Sharpe 0.32.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.9804463567496073,
+ "falsifiers_met": [
+  "2_book_not_above_baseline_15bp",
+  "3_top_fifth_not_above_all_regular"
+ ],
+ "against_benchmark": {
+  "development": {
+   "5bp": {
+    "cagr": 0.056077,
+    "cagr_baseline": 0.080535,
+    "sharpe_difference": -0.24211,
+    "lo": -0.516427,
+    "hi": 0.025293,
+    "mean_return_difference_a_year": -0.021068,
+    "t_mean_difference": -1.054631,
+    "cagr_difference": -0.024458
+   },
+   "15bp": {
+    "cagr": 0.038546,
+    "cagr_baseline": 0.080535,
+    "sharpe_difference": -0.371524,
+    "lo": -0.648316,
+    "hi": -0.104257,
+    "mean_return_difference_a_year": -0.037781,
+    "t_mean_difference": -1.878435,
+    "cagr_difference": -0.041989
+   },
+   "30bp": {
+    "cagr": 0.012746,
+    "cagr_baseline": 0.080535,
+    "sharpe_difference": -0.56515,
+    "lo": -0.849568,
+    "hi": -0.293295,
+    "mean_return_difference_a_year": -0.062852,
+    "t_mean_difference": -3.059848,
+    "cagr_difference": -0.067789
+   }
+  },
+  "locked": {
+   "5bp": {
+    "cagr": 0.083159,
+    "cagr_baseline": 0.104836,
+    "sharpe_difference": -0.106591,
+    "lo": -0.372549,
+    "hi": 0.155899,
+    "mean_return_difference_a_year": -0.014282,
+    "t_mean_difference": -0.473048,
+    "cagr_difference": -0.021677
+   },
+   "15bp": {
+    "cagr": 0.061303,
+    "cagr_baseline": 0.104836,
+    "sharpe_difference": -0.192721,
+    "lo": -0.46071,
+    "hi": 0.063624,
+    "mean_return_difference_a_year": -0.034588,
+    "t_mean_difference": -1.144036,
+    "cagr_difference": -0.043533
+   },
+   "30bp": {
+    "cagr": 0.029275,
+    "cagr_baseline": 0.104836,
+    "sharpe_difference": -0.321567,
+    "lo": -0.594626,
+    "hi": -0.074065,
+    "mean_return_difference_a_year": -0.065046,
+    "t_mean_difference": -2.135012,
+    "cagr_difference": -0.075561
+   }
+  }
+ },
+ "result_doc": "docs/research/next-level/results/pre_announce/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier C, the book of expected reporters earned less than the equal weight of the same stocks from 2019 and the volume condition added nothing."
+ }
+}
