@@ -1,0 +1,98 @@
+{
+ "window": [
+  "2016-01-04",
+  "2018-12-31"
+ ],
+ "duplicate_dates": 0,
+ "sessions": {
+  "first": "2014-01-02",
+  "last": "2018-12-31",
+  "sessions": 1258,
+  "planned_but_absent": [],
+  "unforeseen_closures": [],
+  "dates_outside_calendar": [],
+  "duplicates": 0
+ },
+ "members": {
+  "decisions": 38,
+  "eligible_min": 85,
+  "eligible_median": 93.5,
+  "eligible_max": 99,
+  "decisions_with_fewer_than_5_names": 0,
+  "member_days_with_close": 70796,
+  "member_days_without_close": 39,
+  "day_moves_above_40_percent": 0
+ },
+ "closes_before_walk_from": 252,
+ "state_index_missing_days": 0,
+ "delisted_set_agreement": {
+  "names": 8,
+  "name_days": 9995,
+  "share_within": 0.995498,
+  "days_above_1_percent": 10,
+  "limit_bp": 10.0
+ },
+ "tbill": {
+  "mean_a_year": 0.010763,
+  "days_without_rate": 0
+ },
+ "minute": {
+  "bars_after_the_scheduled_close": 0,
+  "early_closes_in_window": 6,
+  "QQQ": {
+   "sessions": 754,
+   "sessions_without_bars": 0,
+   "bar_days_without_daily_price": 0,
+   "bars_a_day_median": 390.0,
+   "bars_a_day_minimum": 210.0,
+   "holes_at_the_cutoff": 0,
+   "flat_so_far_at_the_cutoff": 0,
+   "ibs_correlation_minute_against_daily_bar": 0.995408,
+   "mean_abs_ibs_change_cutoff_to_close": 0.104949,
+   "median_abs_gap_last_bar_to_official_close_bp": 0.892396,
+   "days_last_bar_over_20bp_from_official_close": 1
+  },
+  "SPY": {
+   "sessions": 754,
+   "sessions_without_bars": 0,
+   "bar_days_without_daily_price": 0,
+   "bars_a_day_median": 390.0,
+   "bars_a_day_minimum": 210.0,
+   "holes_at_the_cutoff": 0,
+   "flat_so_far_at_the_cutoff": 0,
+   "ibs_correlation_minute_against_daily_bar": 0.991762,
+   "mean_abs_ibs_change_cutoff_to_close": 0.12402,
+   "median_abs_gap_last_bar_to_official_close_bp": 1.164305,
+   "days_last_bar_over_20bp_from_official_close": 0
+  }
+ },
+ "daily": {
+  "QQQ": {
+   "first": "2016-01-04",
+   "last": "2018-12-31",
+   "sessions_with_price": 754,
+   "missing_inside": 0,
+   "non_positive": 0,
+   "bar_missing": 0,
+   "high_below_low": 0,
+   "flat_bars": 0,
+   "close_outside_bar": 0,
+   "moves_above_10_percent": 0,
+   "longest_run_of_equal_closes": 2
+  },
+  "SPY": {
+   "first": "2016-01-04",
+   "last": "2018-12-31",
+   "sessions_with_price": 754,
+   "missing_inside": 0,
+   "non_positive": 0,
+   "bar_missing": 0,
+   "high_below_low": 0,
+   "flat_bars": 0,
+   "close_outside_bar": 0,
+   "moves_above_10_percent": 0,
+   "longest_run_of_equal_closes": 2
+  }
+ },
+ "problems": []
+}
