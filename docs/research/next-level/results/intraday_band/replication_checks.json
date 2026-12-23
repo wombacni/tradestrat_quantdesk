@@ -1,0 +1,83 @@
+{
+ "data": {
+  "window": [
+   "2013-10-01",
+   "2026-12-11"
+  ],
+  "^GDAXI": {
+   "sessions": 3345,
+   "early_closes": 0,
+   "full_sessions_with_every_minute": 3144,
+   "missing_minutes": 1956,
+   "fewest_bars_on_a_full_day": 339,
+   "bars_after_the_scheduled_close": 0,
+   "sessions_without_the_opening_bar": 6,
+   "non_positive_prices": 0,
+   "nan_values": 0,
+   "zero_volume_bars": 151752,
+   "zero_volume_share_by_year": {
+    "2013": 0.2885,
+    "2014": 0.6368,
+    "2015": 0.4598,
+    "2016": 0.0175,
+    "2017": 0.0,
+    "2018": 0.0,
+    "2019": 0.0,
+    "2020": 0.0,
+    "2021": 0.0,
+    "2022": 0.0,
+    "2023": 0.0,
+    "2024": 0.0,
+    "2025": 0.0,
+    "2026": 0.0
+   },
+   "daily_sessions_without_minute_bars": 0
+  },
+  "same_sessions": true,
+  "problems": []
+ },
+ "probes": {
+  "headline ^GDAXI": {
+   "ok": true,
+   "passed": true,
+   "reacts": true,
+   "sessions": [
+    "2014-01-15",
+    "2014-05-07",
+    "2014-10-13",
+    "2016-02-18",
+    "2017-06-02",
+    "2017-11-24",
+    "2020-08-06",
+    "2022-06-02",
+    "2022-08-30",
+    "2024-07-31",
+    "2024-11-28",
+    "2025-11-27"
+   ],
+   "early_closes_probed": 0,
+   "differences": []
+  },
+  "long_short ^GDAXI": {
+   "ok": true,
+   "passed": true,
+   "reacts": true,
+   "sessions": [
+    "2014-01-24",
+    "2014-05-08",
+    "2014-10-08",
+    "2016-01-15",
+    "2017-05-18",
+    "2017-11-13",
+    "2020-06-29",
+    "2022-05-03",
+    "2022-07-08",
+    "2024-07-10",
+    "2024-11-27",
+    "2025-11-03"
+   ],
+   "early_closes_probed": 0,
+   "differences": []
+  }
+ }
+}

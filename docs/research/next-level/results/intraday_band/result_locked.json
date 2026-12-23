@@ -1,0 +1,592 @@
+{
+ "id": "intraday_band",
+ "stage": "locked",
+ "reader": "reader-sonnet-intraday_band",
+ "prereg_sha256": "0af7c6b2a234daccfe8304e31bfc4b417172afbaa65ef69eeb55161ec46cbf30",
+ "code": {
+  "commit": "3c74402a1dc3cbc9a7eabf289c358d44abfcde05",
+  "uncommitted": []
+ },
+ "window": [
+  "2022-01-03",
+  "2026-12-11"
+ ],
+ "sessions": 1241,
+ "rows": {
+  "headline": {
+   "hypothesis": "H1_book",
+   "base": {
+    "mean_excess_ann": 0.049999,
+    "lo": -0.002127,
+    "hi": 0.10352,
+    "share_le_zero": 0.0302,
+    "sharpe": 0.831466,
+    "sharpe_lo": -0.057477,
+    "sharpe_hi": 1.613278,
+    "cagr": 0.092736,
+    "volatility": 0.060134,
+    "largest_loss": -0.046007,
+    "largest_loss_trough": "2026-03-23",
+    "worst_day": -0.023258,
+    "best_day": 0.053931,
+    "days": 1241
+   },
+   "double_cost": {
+    "mean_excess_ann": 0.01785,
+    "lo": -0.034634,
+    "hi": 0.073185,
+    "share_le_zero": 0.2658,
+    "sharpe": 0.297289,
+    "sharpe_lo": -0.62016,
+    "sharpe_hi": 1.132042,
+    "cagr": 0.058178,
+    "volatility": 0.060041,
+    "largest_loss": -0.070372,
+    "largest_loss_trough": "2026-11-06",
+    "worst_day": -0.023922,
+    "best_day": 0.053477,
+    "days": 1241
+   }
+  },
+  "cell_SPY": {
+   "hypothesis": "H1_cell",
+   "base": {
+    "mean_excess_ann": 0.021071,
+    "lo": -0.028099,
+    "hi": 0.070702,
+    "share_le_zero": 0.1996,
+    "sharpe": 0.364399,
+    "sharpe_lo": -0.493335,
+    "sharpe_hi": 1.17922,
+    "cagr": 0.061721,
+    "volatility": 0.057825,
+    "largest_loss": -0.05978,
+    "largest_loss_trough": "2026-11-06",
+    "worst_day": -0.024639,
+    "best_day": 0.034898,
+    "days": 1241
+   },
+   "double_cost": {
+    "mean_excess_ann": -0.013843,
+    "lo": -0.062459,
+    "hi": 0.036496,
+    "share_le_zero": 0.7042,
+    "sharpe": -0.238076,
+    "sharpe_lo": -1.080481,
+    "sharpe_hi": 0.604488,
+    "cagr": 0.025278,
+    "volatility": 0.058144,
+    "largest_loss": -0.111771,
+    "largest_loss_trough": "2026-11-06",
+    "worst_day": -0.02553,
+    "best_day": 0.034506,
+    "days": 1241
+   }
+  },
+  "cell_QQQ": {
+   "hypothesis": "H1_cell",
+   "base": {
+    "mean_excess_ann": 0.078927,
+    "lo": 0.018592,
+    "hi": 0.144028,
+    "share_le_zero": 0.0044,
+    "sharpe": 1.097759,
+    "sharpe_lo": 0.288658,
+    "sharpe_hi": 1.850195,
+    "cagr": 0.123943,
+    "volatility": 0.071899,
+    "largest_loss": -0.048249,
+    "largest_loss_trough": "2024-09-05",
+    "worst_day": -0.021878,
+    "best_day": 0.072965,
+    "days": 1241
+   },
+   "double_cost": {
+    "mean_excess_ann": 0.049542,
+    "lo": -0.010356,
+    "hi": 0.114875,
+    "share_le_zero": 0.0588,
+    "sharpe": 0.689418,
+    "sharpe_lo": -0.16282,
+    "sharpe_hi": 1.46735,
+    "cagr": 0.09141,
+    "volatility": 0.07186,
+    "largest_loss": -0.060316,
+    "largest_loss_trough": "2026-03-10",
+    "worst_day": -0.022314,
+    "best_day": 0.072448,
+    "days": 1241
+   }
+  },
+  "gross": {
+   "hypothesis": "C1_cost_zero",
+   "base": {
+    "mean_excess_ann": 0.082149,
+    "lo": 0.030245,
+    "hi": 0.135651,
+    "share_le_zero": 0.0004,
+    "sharpe": 1.360487,
+    "sharpe_lo": 0.539582,
+    "sharpe_hi": 2.108103,
+    "cagr": 0.128407,
+    "volatility": 0.060382,
+    "largest_loss": -0.039774,
+    "largest_loss_trough": "2024-09-05",
+    "worst_day": -0.022595,
+    "best_day": 0.054386,
+    "days": 1241
+   }
+  },
+  "cost_best_case": {
+   "hypothesis": "C1_cost_best_case",
+   "base": {
+    "mean_excess_ann": 0.066074,
+    "lo": 0.012653,
+    "hi": 0.121389,
+    "share_le_zero": 0.0068,
+    "sharpe": 1.096873,
+    "sharpe_lo": 0.247574,
+    "sharpe_hi": 1.880455,
+    "cagr": 0.11043,
+    "volatility": 0.060239,
+    "largest_loss": -0.041922,
+    "largest_loss_trough": "2024-09-05",
+    "worst_day": -0.022927,
+    "best_day": 0.054158,
+    "days": 1241
+   },
+   "double_cost": {
+    "mean_excess_ann": 0.049999,
+    "lo": -0.002127,
+    "hi": 0.10352,
+    "share_le_zero": 0.0302,
+    "sharpe": 0.831466,
+    "sharpe_lo": -0.057477,
+    "sharpe_hi": 1.613278,
+    "cagr": 0.092736,
+    "volatility": 0.060134,
+    "largest_loss": -0.046007,
+    "largest_loss_trough": "2026-03-23",
+    "worst_day": -0.023258,
+    "best_day": 0.053931,
+    "days": 1241
+   }
+  },
+  "cost_per_share": {
+   "hypothesis": "C1_cost_per_share",
+   "base": {
+    "mean_excess_ann": 0.073024,
+    "lo": 0.019373,
+    "hi": 0.12683,
+    "share_le_zero": 0.0034,
+    "sharpe": 1.21186,
+    "sharpe_lo": 0.405647,
+    "sharpe_hi": 1.992303,
+    "cagr": 0.118169,
+    "volatility": 0.060258,
+    "largest_loss": -0.040907,
+    "largest_loss_trough": "2024-09-05",
+    "worst_day": -0.02283,
+    "best_day": 0.054253,
+    "days": 1241
+   },
+   "double_cost": {
+    "mean_excess_ann": 0.063899,
+    "lo": 0.011057,
+    "hi": 0.116873,
+    "share_le_zero": 0.0082,
+    "sharpe": 1.062378,
+    "sharpe_lo": 0.214121,
+    "sharpe_hi": 1.836653,
+    "cagr": 0.108024,
+    "volatility": 0.060147,
+    "largest_loss": -0.042039,
+    "largest_loss_trough": "2024-09-05",
+    "worst_day": -0.023066,
+    "best_day": 0.05412,
+    "days": 1241
+   }
+  },
+  "cost_paper": {
+   "hypothesis": "C1_cost_paper",
+   "base": {
+    "mean_excess_ann": 0.079107,
+    "lo": 0.025324,
+    "hi": 0.132682,
+    "share_le_zero": 0.001,
+    "sharpe": 1.311045,
+    "sharpe_lo": 0.482479,
+    "sharpe_hi": 2.081643,
+    "cagr": 0.124984,
+    "volatility": 0.060339,
+    "largest_loss": -0.040152,
+    "largest_loss_trough": "2024-09-05",
+    "worst_day": -0.022673,
+    "best_day": 0.054341,
+    "days": 1241
+   },
+   "double_cost": {
+    "mean_excess_ann": 0.076066,
+    "lo": 0.022724,
+    "hi": 0.130209,
+    "share_le_zero": 0.0024,
+    "sharpe": 1.261502,
+    "sharpe_lo": 0.431499,
+    "sharpe_hi": 2.054831,
+    "cagr": 0.121572,
+    "volatility": 0.060298,
+    "largest_loss": -0.04053,
+    "largest_loss_trough": "2024-09-05",
+    "worst_day": -0.022752,
+    "best_day": 0.054297,
+    "days": 1241
+   }
+  },
+  "long_short": {
+   "hypothesis": "C2_long_short",
+   "base": {
+    "mean_excess_ann": 0.086313,
+    "lo": 0.0148,
+    "hi": 0.16366,
+    "share_le_zero": 0.0098,
+    "sharpe": 0.926414,
+    "sharpe_lo": 0.143323,
+    "sharpe_hi": 1.652147,
+    "cagr": 0.130297,
+    "volatility": 0.093169,
+    "largest_loss": -0.115836,
+    "largest_loss_trough": "2026-03-10",
+    "worst_day": -0.023258,
+    "best_day": 0.053931,
+    "days": 1241
+   },
+   "double_cost": {
+    "mean_excess_ann": 0.023458,
+    "lo": -0.051205,
+    "hi": 0.101682,
+    "share_le_zero": 0.2654,
+    "sharpe": 0.251051,
+    "sharpe_lo": -0.590627,
+    "sharpe_hi": 1.006077,
+    "cagr": 0.061433,
+    "volatility": 0.093441,
+    "largest_loss": -0.172769,
+    "largest_loss_trough": "2026-07-28",
+    "worst_day": -0.023922,
+    "best_day": 0.053477,
+    "days": 1241
+   }
+  },
+  "paper_long_short": {
+   "hypothesis": "C3_paper_long_short",
+   "base": {
+    "mean_excess_ann": 0.117183,
+    "lo": 0.012746,
+    "hi": 0.225116,
+    "share_le_zero": 0.0146,
+    "sharpe": 0.889225,
+    "sharpe_lo": 0.066347,
+    "sharpe_hi": 1.619648,
+    "cagr": 0.160788,
+    "volatility": 0.131781,
+    "largest_loss": -0.191376,
+    "largest_loss_trough": "2026-03-10",
+    "worst_day": -0.032157,
+    "best_day": 0.102896,
+    "days": 1241
+   },
+   "double_cost": {
+    "mean_excess_ann": 0.022664,
+    "lo": -0.088087,
+    "hi": 0.135557,
+    "share_le_zero": 0.3458,
+    "sharpe": 0.171419,
+    "sharpe_lo": -0.693463,
+    "sharpe_hi": 0.943471,
+    "cagr": 0.056069,
+    "volatility": 0.132217,
+    "largest_loss": -0.295699,
+    "largest_loss_trough": "2026-09-18",
+    "worst_day": -0.034541,
+    "best_day": 0.10215,
+    "days": 1241
+   }
+  },
+  "paper_long_flat": {
+   "hypothesis": "C3_paper_long_flat",
+   "base": {
+    "mean_excess_ann": 0.063812,
+    "lo": -0.002076,
+    "hi": 0.133207,
+    "share_le_zero": 0.031,
+    "sharpe": 0.825989,
+    "sharpe_lo": -0.050703,
+    "sharpe_hi": 1.671618,
+    "cagr": 0.106634,
+    "volatility": 0.077255,
+    "largest_loss": -0.078576,
+    "largest_loss_trough": "2026-11-06",
+    "worst_day": -0.023258,
+    "best_day": 0.053931,
+    "days": 1241
+   },
+   "double_cost": {
+    "mean_excess_ann": 0.015565,
+    "lo": -0.053041,
+    "hi": 0.08444,
+    "share_le_zero": 0.331,
+    "sharpe": 0.201712,
+    "sharpe_lo": -0.717388,
+    "sharpe_hi": 1.038287,
+    "cagr": 0.054531,
+    "volatility": 0.077164,
+    "largest_loss": -0.136475,
+    "largest_loss_trough": "2026-11-06",
+    "worst_day": -0.024082,
+    "best_day": 0.053477,
+    "days": 1241
+   }
+  },
+  "plain": {
+   "hypothesis": "C4_plain",
+   "base": {
+    "mean_excess_ann": 0.041116,
+    "lo": -0.001511,
+    "hi": 0.08755,
+    "share_le_zero": 0.0306,
+    "sharpe": 0.807232,
+    "sharpe_lo": -0.039483,
+    "sharpe_hi": 1.521238,
+    "cagr": 0.083631,
+    "volatility": 0.050935,
+    "largest_loss": -0.031422,
+    "largest_loss_trough": "2024-09-05",
+    "worst_day": -0.018462,
+    "best_day": 0.062155,
+    "days": 1241
+   },
+   "double_cost": {
+    "mean_excess_ann": 0.018175,
+    "lo": -0.025162,
+    "hi": 0.063858,
+    "share_le_zero": 0.2238,
+    "sharpe": 0.357776,
+    "sharpe_lo": -0.589896,
+    "sharpe_hi": 1.138121,
+    "cagr": 0.059067,
+    "volatility": 0.050801,
+    "largest_loss": -0.036529,
+    "largest_loss_trough": "2026-11-06",
+    "worst_day": -0.018966,
+    "best_day": 0.061637,
+    "days": 1241
+   }
+  },
+  "buy_and_hold": {
+   "hypothesis": "C5_buy_and_hold",
+   "base": {
+    "mean_excess_ann": 0.079204,
+    "lo": -0.087418,
+    "hi": 0.234079,
+    "share_le_zero": 0.1652,
+    "sharpe": 0.387621,
+    "sharpe_lo": -0.393905,
+    "sharpe_hi": 1.238133,
+    "cagr": 0.10388,
+    "volatility": 0.204334,
+    "largest_loss": -0.296309,
+    "largest_loss_trough": "2022-10-14",
+    "worst_day": -0.060326,
+    "best_day": 0.112525,
+    "days": 1241
+   }
+  },
+  "buy_and_hold_SPY": {
+   "hypothesis": "C5_buy_and_hold_spy",
+   "base": {
+    "mean_excess_ann": 0.068077,
+    "lo": -0.065252,
+    "hi": 0.198808,
+    "share_le_zero": 0.16,
+    "sharpe": 0.387603,
+    "sharpe_lo": -0.357099,
+    "sharpe_hi": 1.215184,
+    "cagr": 0.097633,
+    "volatility": 0.175637,
+    "largest_loss": -0.244964,
+    "largest_loss_trough": "2022-10-12",
+    "worst_day": -0.058543,
+    "best_day": 0.105019,
+    "days": 1241
+   }
+  },
+  "twin": {
+   "hypothesis": "C6_twin",
+   "base": {
+    "mean_excess_ann": 0.015807,
+    "lo": -0.017344,
+    "hi": 0.046764,
+    "share_le_zero": 0.1648,
+    "sharpe": 0.387779,
+    "sharpe_lo": -0.393689,
+    "sharpe_hi": 1.245561,
+    "cagr": 0.057025,
+    "volatility": 0.040764,
+    "largest_loss": -0.057618,
+    "largest_loss_trough": "2022-06-16",
+    "worst_day": -0.011987,
+    "best_day": 0.022601,
+    "days": 1241
+   }
+  }
+ },
+ "diagnostics": {
+  "trades": {
+   "SPY": {
+    "trades_a_year": 119.603546,
+    "trades_a_day": 0.474617,
+    "days_with_a_trade": 0.338437,
+    "time_in_market": 0.141511,
+    "mean_exposure": 0.20645,
+    "mean_size": 1.438357
+   },
+   "QQQ": {
+    "trades_a_year": 108.232071,
+    "trades_a_day": 0.429492,
+    "days_with_a_trade": 0.306205,
+    "time_in_market": 0.141936,
+    "mean_exposure": 0.1944,
+    "mean_size": 1.339637
+   }
+  },
+  "traded_value_over_equity_a_year": 321.496922,
+  "cost_drag_ann": 0.03215,
+  "gross_ann": 0.082149,
+  "break_even": {
+   "zero": {
+    "bp_per_side": 2.555203,
+    "bp_per_round_trip": 5.110405
+   },
+   "twin": {
+    "bp_per_side": 2.063519,
+    "bp_per_round_trip": 4.127038
+   },
+   "buy_and_hold": {
+    "bp_per_side": 0.091592,
+    "bp_per_round_trip": 0.183183
+   }
+  },
+  "against_twin": {
+   "mean_diff_ann": 0.034192,
+   "lo": -0.012563,
+   "hi": 0.084522,
+   "sharpe_diff": 0.443687,
+   "sharpe_lo": -0.510927,
+   "sharpe_hi": 1.302452
+  },
+  "against_buy_and_hold": {
+   "mean_diff_ann": -0.029205,
+   "lo": -0.17824,
+   "hi": 0.129218,
+   "sharpe_diff": 0.443845,
+   "sharpe_lo": -0.509299,
+   "sharpe_hi": 1.303967
+  },
+  "against_market": {
+   "alpha_ann": 0.04149,
+   "t_alpha": 1.852895,
+   "beta": 0.124998
+  },
+  "legs_of_long_short": {
+   "long": {
+    "gross_ann": 0.082149,
+    "net_ann": 0.049999
+   },
+   "short": {
+    "gross_ann": 0.06702,
+    "net_ann": 0.036314
+   }
+  },
+  "net_return_by_year": {
+   "2022": {
+    "headline": 0.142138,
+    "gross": 0.173236,
+    "long_short": 0.191562,
+    "twin": -0.035734,
+    "buy_and_hold": -0.25618,
+    "days": 251
+   },
+   "2023": {
+    "headline": 0.181709,
+    "gross": 0.225983,
+    "long_short": 0.218376,
+    "twin": 0.115586,
+    "buy_and_hold": 0.398911,
+    "days": 250
+   },
+   "2024": {
+    "headline": 0.09124,
+    "gross": 0.128214,
+    "long_short": 0.149971,
+    "twin": 0.091611,
+    "buy_and_hold": 0.253176,
+    "days": 252
+   },
+   "2025": {
+    "headline": 0.046069,
+    "gross": 0.077492,
+    "long_short": 0.011978,
+    "twin": 0.074442,
+    "buy_and_hold": 0.192987,
+    "days": 250
+   },
+   "2026": {
+    "headline": 0.004527,
+    "gross": 0.036806,
+    "long_short": 0.081922,
+    "twin": 0.041501,
+    "buy_and_hold": 0.045847,
+    "days": 238
+   }
+  }
+ },
+ "falsifiers": {
+  "not_above_twin_at_base": false,
+  "negative_at_double_cost": false,
+  "break_even_below_1bp": false
+ },
+ "after_the_paper": {
+  "headline": {
+   "mean_excess_ann": -0.013064,
+   "lo": -0.074444,
+   "hi": 0.054971,
+   "share_le_zero": 0.6574,
+   "sharpe": -0.241099,
+   "sharpe_lo": -1.73434,
+   "sharpe_hi": 0.838532,
+   "cagr": 0.028129,
+   "volatility": 0.054186,
+   "largest_loss": -0.046007,
+   "largest_loss_trough": "2026-03-23",
+   "worst_day": -0.017432,
+   "best_day": 0.053931,
+   "days": 657
+  },
+  "buy_and_hold": {
+   "mean_excess_ann": 0.129661,
+   "lo": -0.067045,
+   "hi": 0.322194,
+   "share_le_zero": 0.0908,
+   "sharpe": 0.667946,
+   "sharpe_lo": -0.320849,
+   "sharpe_hi": 1.848021,
+   "cagr": 0.165465,
+   "volatility": 0.194119,
+   "largest_loss": -0.207768,
+   "largest_loss_trough": "2025-04-08",
+   "worst_day": -0.060326,
+   "best_day": 0.112525,
+   "days": 657
+  }
+ }
+}

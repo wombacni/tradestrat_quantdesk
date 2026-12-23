@@ -1,0 +1,47 @@
+{
+ "command": "python scripts/nl/tests_intraday_band/finish_reader.py --record (from the saved paths of run_dev.py, run_locked.py and run_replication.py)",
+ "data_source": "Local research store: 1-minute trade bars of SPY and QQQ, daily total-return prices, T-bill rate FRED DTB3",
+ "dataset": "data/store/intraday, 1-minute trade bars with volume, regular session, SPY and QQQ; ext/etf_daily for buy and hold; T-bill",
+ "run_date": "2026-12-23",
+ "git_sha": "66fc27145652ed1cfc66c22a2d2953b7d5a7322b",
+ "universe": "SPY and QQQ, half each",
+ "candidate": "intraday_band",
+ "known_biases": [
+  "Not blind: these minute bars were read to 2026 by other rules and the paper's sample runs to April 2024.",
+  "Fills are a minute's first trade without quotes; the closing auction is not modelled."
+ ],
+ "lag": 1,
+ "execution": "Decided every 30 minutes on minute bars complete at that time, filled at the next minute's open; flat by the close.",
+ "returns_source": "grid_average path: ret = positions + interest on idle cash - trading cost (total return); ret_2x and ret_gross are the same path at double and at zero trading cost; rf is the T-bill return",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "disclosure": {
+  "checked": false,
+  "instrument_most_days": null,
+  "share_of_days": null,
+  "longest_run_days": null,
+  "licensed_source": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row, when the holdings are not known, or when the source is licensed",
+  "publish_daily": false
+ },
+ "costs": {
+  "bps": 1,
+  "borrow_bps": 50,
+  "financing_spread": 0.025
+ },
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "ppy": 252,
+  "bps": 1,
+  "borrow_bps": 50,
+  "financing_spread": 0.025,
+  "kind": "dev",
+  "execution": null,
+  "eval_start": "2016-01-25",
+  "eval_end": "2021-12-31"
+ },
+ "prereg": "docs/research/next-level/prereg/intraday_band.md",
+ "prereg_sha256": "0af7c6b2a234daccfe8304e31bfc4b417172afbaa65ef69eeb55161ec46cbf30",
+ "reader": "reader-sonnet-intraday_band",
+ "result": "docs/research/next-level/results/intraday_band/RESULT.md"
+}
