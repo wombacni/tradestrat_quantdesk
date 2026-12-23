@@ -1,0 +1,51 @@
+# learned_weights: the constants of the frozen rule
+# (docs/research/next-level/prereg/learned_weights.md). Not tunable: a changed value here is a
+# different rule. The grid (prior_months), the costs and the periods stay in the front matter of
+# the pre-registration and are read from there.
+
+features:                         # order and sign are part of the rule
+  names: [MOM, HIGH, MA200, RES, VOL]
+  signs: [1, 1, 1, 1, -1]
+  mom: {skip: 21, lookback: 252}  # P(t-21) / P(t-252) - 1
+  high_window: 252                # drawdown_now(P, 252)
+  ma_window: 200                  # distance_to_ma(P, 200)
+  res: {h: 126, window: 252}      # excess_z(r, r_market, h, window)
+  vol_window: 252                 # realised_vol(r, 252)
+
+eligibility:                      # US sets: as mom_div
+  min_close_raw: 5.0
+  dollar_volume_days: 60
+  min_dollar_volume: 20000000.0
+
+target_sessions: 63               # y = rank of P(t+64) / P(t+1) - 1
+first_training_month_end: "2001-07-31"
+first_fit: "2005-12-30"           # the fit of the last session of each year, from this one
+
+book: {names: 30, keep: 90}
+bench: SPY
+
+delisting: {headline: -0.30, beside: 0.0}   # a held series that ends
+
+stop: {cell: 60, limit: 0.9}      # the first falsifier, on the least-shrunk cell only
+
+readings:
+  bootstrap_draws: 2000
+  seed: 20261223
+
+foreign:                          # replication set five_foreign_indices_us_weights
+  countries: [GB, DE, FR, JP, CA]
+  first_decision: "2008-12-01"    # the first month end on or after it decides (fill in January 2009)
+  cost_bps: 10
+  zero_volume: {days: 60, max_share: 0.1}
+  hole_sessions: 20
+  hole_returns: {failure: -1.0, data: 0.0, relisting: 0.0, renaming: 0.0, takeover: 0.0, unknown: -0.30}
+  enter_share: 0.1                # a tenth of the eligible names, rounded up
+  keep_share: 0.3                 # kept inside the best three tenths, rounded up
+
+osap:                             # replication set osap_single_features_long_side (context only)
+  table: decilesvw
+  signals:                        # signal: [port of the long side, last year of the paper's sample]
+    Mom12m: ["10", 1989]
+    High52: ["10", 2001]
+    ResidualMomentum: ["10", 2009]
+    RealizedVol: ["01", 2000]
