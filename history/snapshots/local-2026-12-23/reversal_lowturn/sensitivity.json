@@ -1,0 +1,36 @@
+{
+ "metric": "sharpe",
+ "period": [
+  "2011-01-03",
+  "2018-12-31"
+ ],
+ "axes": {
+  "turnover_cut": [
+   0.2,
+   0.4
+  ]
+ },
+ "rows": [
+  {
+   "params": {
+    "turnover_cut": 0.2
+   },
+   "is": 0.8004199383437124,
+   "oos": null,
+   "cagr": 0.1110302781558612,
+   "max_dd": -0.18483559993726362
+  },
+  {
+   "params": {
+    "turnover_cut": 0.4
+   },
+   "is": 0.695322057374528,
+   "oos": null,
+   "cagr": 0.1009903259437086,
+   "max_dd": -0.20179880860689992
+  }
+ ],
+ "chosen": {},
+ "n_trials_total": 20,
+ "plateau_share": 1.0
+}

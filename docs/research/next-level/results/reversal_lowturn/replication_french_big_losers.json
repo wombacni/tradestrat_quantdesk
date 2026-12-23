@@ -1,0 +1,52 @@
+{
+ "id": "reversal_lowturn",
+ "set": "french_big_losers",
+ "reader": "reader-sonnet-reversal_lowturn",
+ "prereg_sha256": "c698f2c64ba7dfc401355147d2e57a7965d82084dd30fe832cd86f505fb4a117",
+ "code": {
+  "commit": "aa3b013308b498f09c32a89ae1ba4cd0304b2f50",
+  "uncommitted": []
+ },
+ "spread": {
+  "all": {
+   "mean_a_month": 0.00092,
+   "mean_a_year": 0.011038,
+   "t": 1.052183,
+   "n": 1209,
+   "first": "1926-02-28",
+   "last": "2026-10-31"
+  },
+  "to_1972": {
+   "mean_a_month": 0.001923,
+   "mean_a_year": 0.02308,
+   "t": 1.454448,
+   "n": 563,
+   "first": "1926-02-28",
+   "last": "1972-12-31"
+  },
+  "1973_to_april_2001": {
+   "mean_a_month": 0.000618,
+   "mean_a_year": 0.00741,
+   "t": 0.469836,
+   "n": 340,
+   "first": "1973-01-31",
+   "last": "2001-04-30"
+  },
+  "may_2001_to_2021": {
+   "mean_a_month": -0.00089,
+   "mean_a_year": -0.01068,
+   "t": -0.430986,
+   "n": 248,
+   "first": "2001-05-31",
+   "last": "2021-12-31"
+  },
+  "published_history_from_2022": {
+   "mean_a_month": 0.000691,
+   "mean_a_year": 0.008288,
+   "t": 0.154592,
+   "n": 58,
+   "first": "2022-01-31",
+   "last": "2026-10-31"
+  }
+ }
+}
