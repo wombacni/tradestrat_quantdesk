@@ -1,0 +1,97 @@
+{
+ "id": "state_switch",
+ "name": "Nasdaq-100 momentum leaders, dip buying below the 200-day average",
+ "verdict": "inconclusive",
+ "verdict_text": "Since 2019, buying dips below the 200-day average beat sitting in T-bills there, mostly in 2020 and 2022, but the combined book had neither a higher Sharpe ratio nor a smaller largest loss than simply holding the five momentum names throughout.",
+ "metric": "sharpe",
+ "point": 0.8742912571114033,
+ "lo": -0.2979885075427627,
+ "hi": 1.9559915897288294,
+ "double_cost": 0.8357775231336766,
+ "deflated_sharpe": 0.802476,
+ "n_trials": 20,
+ "period": [
+  "2016-01-04",
+  "2018-12-31"
+ ],
+ "source": "Local research store: joined Nasdaq-100 member panel, adjusted daily closes and 1-minute bars of SPY and QQQ, T-bill rate FRED DTB3",
+ "run_date": "2026-12-23",
+ "universe": "Nasdaq-100 members as of each date; SPY, QQQ",
+ "benchmark": "QQQ",
+ "stage": "research",
+ "lag": 0,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier C (cap B). 2019 to 2026: 32.1% a year, Sharpe 0.85, largest loss -47%; trend filter with T-bills 23.9%, 0.69, -44%; momentum names always 37.7%, 0.90, -45%.",
+  "The locked run stopped on a code fault at the first comparison row. The two comparisons that decide the claims were rebuilt exactly from saved paths.",
+  "Older sets (2008 to 2015, survivors only; 1972 to 2007, published winner decile) do not count towards the bar."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.8742912571114033,
+ "total_sharpe": 0.9220701638376395,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Signal on prices seen at least 20 minutes before the close of t (15:40 New York), filled at the close of t.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "family": "momentum",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-11"
+  ],
+  "point": 0.8493064733085879,
+  "lo": 0.19172498368291022,
+  "hi": 1.47816623356606,
+  "read_count": 1,
+  "double_cost": 0.8255105063334797,
+  "excess_sharpe": 0.8493064733085879,
+  "total_sharpe": 0.9237873597790754,
+  "alpha_ann": null,
+  "alpha_t": null,
+  "beta": null
+ },
+ "tier": "C",
+ "tier_cap": "B",
+ "criteria_failed": [
+  2,
+  3,
+  4,
+  7
+ ],
+ "criteria_missing": [
+  6,
+  8,
+  9
+ ],
+ "criteria": {
+  "1": "Passed: published evidence listed, judgement: True.",
+  "2": "Failed: Sharpe 0.87 (95% -0.21 to 2.01), at double cost 0.84, lag 0 (intraday_1540, probe passed: True).",
+  "3": "Failed: alpha t 0.97 against the benchmark (needed 3.0); reported only: 0.97 against the factors.",
+  "4": "Failed: deflated Sharpe 0.80 on 128 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3728 trials of the programme the deflated Sharpe is 0.14.",
+  "5": "Passed: locked Sharpe 0.85 against 0.87 in development.",
+  "6": "Not shown (evidence missing): neither set counts (pre-registration); excess Sharpe 0.58 (t 1.65) on survivor_years_2008_2015, 0.64 (t 3.66) on published_winners_1972_2007.",
+  "7": "Failed: 100% of the grid positive, largest year 63% of the total excess growth, without the best 10 days +8.4%.",
+  "8": "Not shown (evidence missing): declared: True, whole-share Sharpe missing.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.166813,
+ "falsifiers_met": [
+  "2_largest_loss_not_smaller_than_momentum",
+  "3_sharpe_not_above_momentum"
+ ],
+ "result_doc": "docs/research/next-level/results/state_switch/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "hold",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier C, dip buying below the 200-day average beat T-bills from 2019, mostly in 2020 and 2022, but the book did not beat simply holding the five momentum names in Sharpe or largest loss."
+ }
+}

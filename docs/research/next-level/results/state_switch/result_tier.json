@@ -1,0 +1,228 @@
+{
+ "inputs": {
+  "candidate": "state_switch",
+  "role": "alpha",
+  "has_published_evidence": true,
+  "needs_factors": false,
+  "n_cells": 2,
+  "prior_confirmed": true,
+  "lag": 0,
+  "execution": "intraday_1540",
+  "intraday_probe": true,
+  "sharpe": 0.874291,
+  "sharpe_lo": -0.213024,
+  "sharpe_hi": 2.013254,
+  "sharpe_2x": 0.835778,
+  "alpha_t_benchmark": 0.967457,
+  "alpha_t_factors": 0.967457,
+  "mix_gain": null,
+  "mix_gain_lo": null,
+  "mix_gain_hi": null,
+  "mix_base": null,
+  "alpha_t_needed": 3.0,
+  "dsr": 0.802476,
+  "n_trials": 128,
+  "dsr_programme": 0.136445,
+  "n_trials_programme": 3728,
+  "pbo": null,
+  "pbo_gate": false,
+  "locked_sharpe": 0.849306,
+  "locked_reads": 1,
+  "replications": [
+   {
+    "name": "survivor_years_2008_2015",
+    "sharpe": 0.578462,
+    "t": 1.651501,
+    "counts": false
+   },
+   {
+    "name": "published_winners_1972_2007",
+    "sharpe": 0.63779,
+    "t": 3.65932,
+    "counts": false
+   }
+  ],
+  "plateau_share": 1.0,
+  "total_excess": 0.672717,
+  "year_share": 0.626477,
+  "total_without_best": 0.083755,
+  "best_dropped": "10 days",
+  "unit": "year",
+  "tradable_declared": true,
+  "whole_share_sharpe": null,
+  "reimpl_correlation": null,
+  "reimpl_sharpe_gap": null,
+  "max_tier": "B",
+  "conditions": []
+ },
+ "check": {
+  "candidate": "state_switch",
+  "tier": "C",
+  "tier_with_pbo_gate": "C",
+  "criteria": {
+   "1": {
+    "name": "economic reason and prior evidence",
+    "passed": true,
+    "numbers": {
+     "prior_confirmed": true,
+     "has_published_evidence": true
+    },
+    "threshold": "economic reason and evidence older than the test, or an equal prior",
+    "sentence": "Passed: published evidence listed, judgement: True."
+   },
+   "2": {
+    "name": "net Sharpe interval above zero",
+    "passed": false,
+    "numbers": {
+     "sharpe": 0.874291,
+     "lo": -0.213024,
+     "hi": 2.013254,
+     "sharpe_double_cost": 0.835778,
+     "lag": 0,
+     "execution": "intraday_1540",
+     "intraday_probe": true
+    },
+    "threshold": "lag 1 (or a probed price from before 15:40), 95% interval above 0 and Sharpe at double cost above 0",
+    "sentence": "Failed: Sharpe 0.87 (95% -0.21 to 2.01), at double cost 0.84, lag 0 (intraday_1540, probe passed: True)."
+   },
+   "3": {
+    "name": "adds something",
+    "passed": false,
+    "numbers": {
+     "alpha_t_benchmark": 0.967457,
+     "alpha_t_factors": 0.967457,
+     "mix_gain": null,
+     "mix_gain_lo": null,
+     "mix_gain_hi": null,
+     "mix_base": null
+    },
+    "threshold": "Newey-West alpha t >= 3.0",
+    "sentence": "Failed: alpha t 0.97 against the benchmark (needed 3.0); reported only: 0.97 against the factors."
+   },
+   "4": {
+    "name": "survives the trial count",
+    "passed": false,
+    "numbers": {
+     "dsr": 0.802476,
+     "n_trials": 128,
+     "dsr_programme": 0.136445,
+     "n_trials_programme": 3728,
+     "n_cells": 2,
+     "pbo": null,
+     "pbo_applies": false,
+     "pbo_gate": false,
+     "passed_with_pbo_gate": false
+    },
+    "threshold": "deflated Sharpe >= 0.95",
+    "sentence": "Failed: deflated Sharpe 0.80 on 128 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 3728 trials of the programme the deflated Sharpe is 0.14."
+   },
+   "5": {
+    "name": "locked period",
+    "passed": true,
+    "numbers": {
+     "locked_sharpe": 0.849306,
+     "development_sharpe": 0.874291,
+     "locked_reads": 1
+    },
+    "threshold": "same (positive) sign and at least 0.5 of the development Sharpe",
+    "sentence": "Passed: locked Sharpe 0.85 against 0.87 in development."
+   },
+   "6": {
+    "name": "replication",
+    "passed": null,
+    "numbers": {
+     "sets": [
+      {
+       "name": "survivor_years_2008_2015",
+       "sharpe": 0.578462,
+       "t": 1.651501,
+       "passed": null
+      },
+      {
+       "name": "published_winners_1972_2007",
+       "sharpe": 0.63779,
+       "t": 3.65932,
+       "passed": null
+      }
+     ]
+    },
+    "threshold": "at least one unused dataset with the same sign and t >= 1.5",
+    "sentence": "Not shown (evidence missing): neither set counts (pre-registration); excess Sharpe 0.58 (t 1.65) on survivor_years_2008_2015, 0.64 (t 3.66) on published_winners_1972_2007."
+   },
+   "7": {
+    "name": "plateau and concentration",
+    "passed": false,
+    "numbers": {
+     "plateau_share": 1.0,
+     "year_share": 0.626477,
+     "total_excess": 0.672717,
+     "total_without_best_days": 0.083755,
+     "unit": "year"
+    },
+    "threshold": "plateau >= 70%, largest year <= 50% of the total, positive without the best 10 days",
+    "sentence": "Failed: 100% of the grid positive, largest year 63% of the total excess growth, without the best 10 days +8.4%."
+   },
+   "8": {
+    "name": "tradable",
+    "passed": null,
+    "numbers": {
+     "declared": true,
+     "whole_share_sharpe": null
+    },
+    "threshold": "declared tradable on Alpaca, and positive with whole shares on 100,000 USD",
+    "sentence": "Not shown (evidence missing): declared: True, whole-share Sharpe missing."
+   },
+   "9": {
+    "name": "independent re-implementation",
+    "passed": null,
+    "numbers": {
+     "correlation": null,
+     "sharpe_gap": null
+    },
+    "threshold": "daily correlation >= 0.99 and Sharpe within 0.05",
+    "sentence": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+   }
+  },
+  "failed": [
+   2,
+   3,
+   4,
+   7
+  ],
+  "missing": [
+   6,
+   8,
+   9
+  ],
+  "conditions": {},
+  "max_tier": "B"
+ },
+ "confirmatory_p": {
+  "id": "state_switch",
+  "role": "alpha",
+  "against": "QQQ",
+  "p": 0.166813,
+  "t": 0.967457,
+  "alpha_ann": 0.089464,
+  "n_obs": 754,
+  "tests": [
+   {
+    "against": "QQQ",
+    "p": 0.166813,
+    "t": 0.967457,
+    "alpha_ann": 0.089464,
+    "n_obs": 754
+   }
+  ]
+ },
+ "falsifiers_fired": {
+  "1_compound_not_above_filter_at_double_cost": false,
+  "2_largest_loss_not_smaller_than_momentum": true,
+  "3_sharpe_not_above_momentum": true
+ },
+ "notes": [
+  "Criteria 1 and 8 declared by the reader; no whole-share run.",
+  "Criterion 6: neither set counts (pre-registration).",
+  "Criterion 9: no blind re-implementation; the reader recomputed the development headline, filter, momentum, reversal and next-day rows with own code (written after reading the code): equal to 0.01 point a year."
+ ]
+}
