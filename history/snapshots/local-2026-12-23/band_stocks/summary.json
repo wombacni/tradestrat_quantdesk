@@ -1,0 +1,98 @@
+{
+ "id": "band_stocks",
+ "name": "Noise-band intraday trend on Nasdaq-100 stocks",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Buying Nasdaq-100 stocks that leave their usual range during the day and selling at the close lost money after costs: it trades so much that the small move it captures pays only a fraction of the assumed cost.",
+ "metric": "sharpe",
+ "point": -1.5938181205527528,
+ "lo": -2.5060331634732504,
+ "hi": -0.7230598292413281,
+ "double_cost": -3.27802212277398,
+ "deflated_sharpe": 2.79796404253738e-17,
+ "n_trials": 17,
+ "period": [
+  "2018-05-23",
+  "2022-12-30"
+ ],
+ "source": "Licensed 1-minute trade bars and auction prices (Databento), Nasdaq-100 membership, T-bill rate FRED DTB3",
+ "run_date": "2026-12-23",
+ "universe": "Nasdaq-100 members of the day, at most 5 to 40 held at once",
+ "benchmark": "QQQ",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier C (cap B). Excess Sharpe -1.59 in May 2018 to 2022 and -1.61 from 2023, after 2 bp a side.",
+  "Before costs 2.4% a year from 2023; the break-even cost is 0.24 bp a side.",
+  "IWM and DIA 2018 to 2026: Sharpe -0.61 after 1 bp a side."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": -1.5938181205527528,
+ "total_sharpe": -1.4829605177207013,
+ "alpha_ann": -0.20868805811690277,
+ "alpha_t": -4.908457474843765,
+ "beta": 0.21203710270136747,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Decided every 30 minutes on minute bars complete at that time, filled at the next minute's close; sold in the closing auction.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "family": "sessions",
+ "holdout": {
+  "period": [
+   "2023-01-03",
+   "2026-12-22"
+  ],
+  "point": -1.6107784469262438,
+  "lo": -2.7329324518655165,
+  "hi": -0.6224677047713818,
+  "read_count": 1,
+  "double_cost": -3.406892322295908,
+  "excess_sharpe": -1.6107784469262438,
+  "total_sharpe": -1.185044276733896,
+  "alpha_ann": -0.22352673614498225,
+  "alpha_t": -4.845911592114035,
+  "beta": 0.23674896188686131
+ },
+ "tier": "C",
+ "tier_cap": "B",
+ "criteria_failed": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "criteria_missing": [
+  9
+ ],
+ "criteria": {
+  "1": "Passed: published evidence listed, judgement: True.",
+  "2": "Failed: Sharpe -1.59 (95% -2.54 to -0.72), at double cost -3.28, lag 1.",
+  "3": "Failed: alpha t -4.91 against the benchmark (needed 3.0).",
+  "4": "Failed: deflated Sharpe 0.00 on 31 own trials (needed 0.95), overfitting probability not applicable below 8 cells.",
+  "5": "Failed: locked Sharpe -1.61 against -1.59 in development.",
+  "6": "Failed: 0 of 1 replicate: iwm_dia_2018_2026 (Sharpe -0.61, t -1.99).",
+  "7": "Failed: 0% of the grid positive, largest year missing of the total excess growth, without the best 10 days -68.0%.",
+  "8": "Failed: declared: True, whole-share Sharpe -2.82.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.9999994754041012,
+ "falsifiers_met": [
+  "break_even_below_2bp",
+  "below_twin_at_base_decides"
+ ],
+ "result_doc": "docs/research/next-level/results/band_stocks/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier C, the noise band on Nasdaq-100 stocks lost money after 2 bp a side in 2018 to 2022 and again from 2023, because it trades about 975 times the account a year for a move before cost that is close to zero."
+ }
+}

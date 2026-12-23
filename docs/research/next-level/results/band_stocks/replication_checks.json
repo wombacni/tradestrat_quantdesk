@@ -1,0 +1,33 @@
+{
+ "data": {
+  "window": [
+   "2018-05-22",
+   "2026-12-22"
+  ],
+  "days": 2159,
+  "names": 2,
+  "member_days": 4318,
+  "with_bars": 4318,
+  "with_band_and_size": 4187,
+  "exit_without_cross": 0,
+  "non_positive_prices": 0,
+  "early_closes": 19
+ },
+ "probes": {
+  "funds": {
+   "ok": true,
+   "passed": true,
+   "reacts": true,
+   "cuts": 7,
+   "sessions": [
+    "2018-09-26",
+    "2019-01-14",
+    "2020-09-11",
+    "2021-01-08",
+    "2024-07-03",
+    "2025-07-03"
+   ],
+   "differences": []
+  }
+ }
+}
