@@ -1,0 +1,95 @@
+{
+ "id": "earn_reaction",
+ "reader": "reader-earn-reaction",
+ "prereg_sha256": "cb4df6582762418c1531f02ca471dc250e04bd432a0e94159abd85d693f04f92",
+ "frozen_commit": "aa0c92effa8516713fe5ac69d137f1e2148ec1b7",
+ "code_commit_of_the_reads": "288ce8289bb81b08129d90b5ba9fa48972078b45",
+ "built_from": "saved paths in data/store/nl_results/earn_reaction (not in git)",
+ "stage": "replication",
+ "full_numbers": "replication.json",
+ "weighting_check": {
+  "equal": {
+   "equal": {
+    "months": 255,
+    "correlation": 0.999986,
+    "mean_abs_gap": 0.000214
+   },
+   "value": {
+    "months": 255,
+    "correlation": 0.888415,
+    "mean_abs_gap": 0.024328
+   },
+   "follows": "equal"
+  },
+  "value": {
+   "equal": {
+    "months": 255,
+    "correlation": 0.888247,
+    "mean_abs_gap": 0.024308
+   },
+   "value": {
+    "months": 255,
+    "correlation": 0.999998,
+    "mean_abs_gap": 5.3e-05
+   },
+   "follows": "value"
+  },
+  "as_registered": true
+ },
+ "criterion_6": {
+  "sharpe": 0.305167,
+  "lo": -0.056904,
+  "hi": 0.693035,
+  "t": 1.770578,
+  "mean_after_cost_a_year": 0.023974,
+  "first": "1993-01-04",
+  "last": "2025-12-31",
+  "n": 8307
+ },
+ "headline_average": {
+  "paper_sample_shown": {
+   "first": "1971-09-01",
+   "last": "1992-12-31",
+   "n": 5392,
+   "mean_before_cost_a_year": 0.053847,
+   "mean_after_cost_a_year": 0.043597,
+   "sharpe_after_cost": 0.911213,
+   "t_after_cost": 3.704861,
+   "t_before_cost": 4.577224,
+   "positive_before_cost": true
+  },
+  "criterion_6_window": {
+   "first": "1993-01-04",
+   "last": "2025-12-31",
+   "n": 8307,
+   "mean_before_cost_a_year": 0.034261,
+   "mean_after_cost_a_year": 0.023977,
+   "sharpe_after_cost": 0.305186,
+   "t_after_cost": 1.770689,
+   "t_before_cost": 2.530151,
+   "positive_before_cost": true
+  },
+  "after_sample_to_2010": {
+   "first": "1993-01-04",
+   "last": "2010-12-31",
+   "n": 4535,
+   "mean_before_cost_a_year": 0.054494,
+   "mean_after_cost_a_year": 0.044208,
+   "sharpe_after_cost": 0.530288,
+   "t_after_cost": 2.168325,
+   "t_before_cost": 2.672931,
+   "positive_before_cost": true
+  },
+  "survival_from_2011": {
+   "first": "2011-01-03",
+   "last": "2025-12-31",
+   "n": 3772,
+   "mean_before_cost_a_year": 0.009935,
+   "mean_after_cost_a_year": -0.000347,
+   "sharpe_after_cost": -0.004793,
+   "t_after_cost": -0.020294,
+   "t_before_cost": 0.581334,
+   "positive_before_cost": true
+  }
+ }
+}

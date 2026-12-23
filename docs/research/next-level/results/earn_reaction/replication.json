@@ -1,0 +1,483 @@
+{
+ "id": "earn_reaction",
+ "stage": "replication",
+ "set": "osap_announcement_return",
+ "reader": "reader-earn-reaction",
+ "prereg_sha256": "cb4df6582762418c1531f02ca471dc250e04bd432a0e94159abd85d693f04f92",
+ "code": {
+  "commit": "288ce8289bb81b08129d90b5ba9fa48972078b45",
+  "uncommitted": []
+ },
+ "window": [
+  "1993-01-04",
+  "2025-12-31"
+ ],
+ "errors": [],
+ "weighting_check": {
+  "equal": {
+   "equal": {
+    "months": 255,
+    "correlation": 0.999986,
+    "mean_abs_gap": 0.000214
+   },
+   "value": {
+    "months": 255,
+    "correlation": 0.888415,
+    "mean_abs_gap": 0.024328
+   },
+   "follows": "equal"
+  },
+  "value": {
+   "equal": {
+    "months": 255,
+    "correlation": 0.888247,
+    "mean_abs_gap": 0.024308
+   },
+   "value": {
+    "months": 255,
+    "correlation": 0.999998,
+    "mean_abs_gap": 5.3e-05
+   },
+   "follows": "value"
+  },
+  "as_registered": true
+ },
+ "criterion_6": {
+  "sharpe": 0.305167,
+  "lo": -0.056904,
+  "hi": 0.693035,
+  "t": 1.770578,
+  "mean_after_cost_a_year": 0.023974,
+  "first": "1993-01-04",
+  "last": "2025-12-31",
+  "n": 8307
+ },
+ "headline_average": {
+  "paper_sample_shown": {
+   "first": "1971-09-01",
+   "last": "1992-12-31",
+   "n": 5392,
+   "mean_before_cost_a_year": 0.053847,
+   "mean_after_cost_a_year": 0.043597,
+   "sharpe_after_cost": 0.911213,
+   "t_after_cost": 3.704861,
+   "t_before_cost": 4.577224,
+   "positive_before_cost": true
+  },
+  "criterion_6_window": {
+   "first": "1993-01-04",
+   "last": "2025-12-31",
+   "n": 8307,
+   "mean_before_cost_a_year": 0.034261,
+   "mean_after_cost_a_year": 0.023977,
+   "sharpe_after_cost": 0.305186,
+   "t_after_cost": 1.770689,
+   "t_before_cost": 2.530151,
+   "positive_before_cost": true
+  },
+  "after_sample_to_2010": {
+   "first": "1993-01-04",
+   "last": "2010-12-31",
+   "n": 4535,
+   "mean_before_cost_a_year": 0.054494,
+   "mean_after_cost_a_year": 0.044208,
+   "sharpe_after_cost": 0.530288,
+   "t_after_cost": 2.168325,
+   "t_before_cost": 2.672931,
+   "positive_before_cost": true
+  },
+  "survival_from_2011": {
+   "first": "2011-01-03",
+   "last": "2025-12-31",
+   "n": 3772,
+   "mean_before_cost_a_year": 0.009935,
+   "mean_after_cost_a_year": -0.000347,
+   "sharpe_after_cost": -0.004793,
+   "t_after_cost": -0.020294,
+   "t_before_cost": 0.581334,
+   "positive_before_cost": true
+  }
+ },
+ "cells": {
+  "equal": {
+   "paper_sample_shown": {
+    "first": "1971-09-01",
+    "last": "1992-12-31",
+    "n": 5392,
+    "mean_before_cost_a_year": 0.062678,
+    "mean_after_cost_a_year": 0.052427,
+    "sharpe_after_cost": 1.209554,
+    "t_after_cost": 5.097721,
+    "t_before_cost": 6.095375,
+    "positive_before_cost": true
+   },
+   "criterion_6_window": {
+    "first": "1993-01-04",
+    "last": "2025-12-31",
+    "n": 8307,
+    "mean_before_cost_a_year": 0.038117,
+    "mean_after_cost_a_year": 0.027833,
+    "sharpe_after_cost": 0.462569,
+    "t_after_cost": 2.443646,
+    "t_before_cost": 3.346673,
+    "positive_before_cost": true
+   },
+   "after_sample_to_2010": {
+    "first": "1993-01-04",
+    "last": "2010-12-31",
+    "n": 4535,
+    "mean_before_cost_a_year": 0.066933,
+    "mean_after_cost_a_year": 0.056648,
+    "sharpe_after_cost": 0.948456,
+    "t_after_cost": 3.37267,
+    "t_before_cost": 3.985314,
+    "positive_before_cost": true
+   },
+   "survival_from_2011": {
+    "first": "2011-01-03",
+    "last": "2025-12-31",
+    "n": 3772,
+    "mean_before_cost_a_year": 0.003472,
+    "mean_after_cost_a_year": -0.00681,
+    "sharpe_after_cost": -0.112311,
+    "t_after_cost": -0.461234,
+    "t_before_cost": 0.23515,
+    "positive_before_cost": true
+   }
+  },
+  "value": {
+   "paper_sample_shown": {
+    "first": "1971-09-01",
+    "last": "1992-12-31",
+    "n": 5392,
+    "mean_before_cost_a_year": 0.045017,
+    "mean_after_cost_a_year": 0.034766,
+    "sharpe_after_cost": 0.516687,
+    "t_after_cost": 2.20118,
+    "t_before_cost": 2.850872,
+    "positive_before_cost": true
+   },
+   "criterion_6_window": {
+    "first": "1993-01-04",
+    "last": "2025-12-31",
+    "n": 8307,
+    "mean_before_cost_a_year": 0.030405,
+    "mean_after_cost_a_year": 0.020121,
+    "sharpe_after_cost": 0.175135,
+    "t_after_cost": 1.077983,
+    "t_before_cost": 1.628921,
+    "positive_before_cost": true
+   },
+   "after_sample_to_2010": {
+    "first": "1993-01-04",
+    "last": "2010-12-31",
+    "n": 4535,
+    "mean_before_cost_a_year": 0.042054,
+    "mean_after_cost_a_year": 0.031769,
+    "sharpe_after_cost": 0.256916,
+    "t_after_cost": 1.151864,
+    "t_before_cost": 1.524826,
+    "positive_before_cost": true
+   },
+   "survival_from_2011": {
+    "first": "2011-01-03",
+    "last": "2025-12-31",
+    "n": 3772,
+    "mean_before_cost_a_year": 0.016399,
+    "mean_after_cost_a_year": 0.006117,
+    "sharpe_after_cost": 0.059168,
+    "t_after_cost": 0.249982,
+    "t_before_cost": 0.670149,
+    "positive_before_cost": true
+   }
+  }
+ },
+ "falsifier_3_not_positive_from_2011_before_cost": false,
+ "sessions_set_to_zero": 1974,
+ "beside_EarningsSurprise": {
+  "equal": {
+   "paper_sample_shown": {
+    "first": "1963-06-03",
+    "last": "1992-12-31",
+    "n": 7444,
+    "mean_before_cost_a_year": 0.065703,
+    "mean_after_cost_a_year": 0.055447,
+    "sharpe_after_cost": 1.459598,
+    "t_after_cost": 7.656051,
+    "t_before_cost": 9.065131,
+    "positive_before_cost": true
+   },
+   "criterion_6_window": {
+    "first": "1993-01-04",
+    "last": "2025-12-31",
+    "n": 8307,
+    "mean_before_cost_a_year": 0.007816,
+    "mean_after_cost_a_year": -0.002468,
+    "sharpe_after_cost": -0.070126,
+    "t_after_cost": -0.41431,
+    "t_before_cost": 1.311831,
+    "positive_before_cost": true
+   },
+   "after_sample_to_2010": {
+    "first": "1993-01-04",
+    "last": "2010-12-31",
+    "n": 4535,
+    "mean_before_cost_a_year": 0.014438,
+    "mean_after_cost_a_year": 0.004153,
+    "sharpe_after_cost": 0.124771,
+    "t_after_cost": 0.527365,
+    "t_before_cost": 1.833204,
+    "positive_before_cost": true
+   },
+   "survival_from_2011": {
+    "first": "2011-01-03",
+    "last": "2025-12-31",
+    "n": 3772,
+    "mean_before_cost_a_year": -0.000146,
+    "mean_after_cost_a_year": -0.010428,
+    "sharpe_after_cost": -0.279108,
+    "t_after_cost": -1.134183,
+    "t_before_cost": -0.015923,
+    "positive_before_cost": false
+   }
+  },
+  "value": {
+   "paper_sample_shown": {
+    "first": "1963-06-03",
+    "last": "1992-12-31",
+    "n": 7444,
+    "mean_before_cost_a_year": 0.037977,
+    "mean_after_cost_a_year": 0.027721,
+    "sharpe_after_cost": 0.503346,
+    "t_after_cost": 2.669613,
+    "t_before_cost": 3.656184,
+    "positive_before_cost": true
+   },
+   "criterion_6_window": {
+    "first": "1993-01-04",
+    "last": "2025-12-31",
+    "n": 8307,
+    "mean_before_cost_a_year": 0.006596,
+    "mean_after_cost_a_year": -0.003688,
+    "sharpe_after_cost": -0.056645,
+    "t_after_cost": -0.36051,
+    "t_before_cost": 0.644683,
+    "positive_before_cost": true
+   },
+   "after_sample_to_2010": {
+    "first": "1993-01-04",
+    "last": "2010-12-31",
+    "n": 4535,
+    "mean_before_cost_a_year": 0.005702,
+    "mean_after_cost_a_year": -0.004583,
+    "sharpe_after_cost": -0.075232,
+    "t_after_cost": -0.370317,
+    "t_before_cost": 0.460792,
+    "positive_before_cost": true
+   },
+   "survival_from_2011": {
+    "first": "2011-01-03",
+    "last": "2025-12-31",
+    "n": 3772,
+    "mean_before_cost_a_year": 0.00767,
+    "mean_after_cost_a_year": -0.002612,
+    "sharpe_after_cost": -0.037409,
+    "t_after_cost": -0.15458,
+    "t_before_cost": 0.45381,
+    "positive_before_cost": true
+   }
+  }
+ },
+ "monthly_AnnouncementReturn_liqscreen_me_gt_nyse20pct": {
+  "portfolios": 5,
+  "lag": 0,
+  "paper_sample_shown": {
+   "first": "1971-09-30",
+   "last": "1992-12-31",
+   "n": 256,
+   "mean_before_cost_a_year": 0.048124,
+   "mean_after_cost_a_year": 0.036124,
+   "sharpe_after_cost": 0.994451,
+   "t_after_cost": 4.405751,
+   "t_before_cost": 5.869301,
+   "positive_before_cost": true
+  },
+  "criterion_6_window": {
+   "first": "1993-01-31",
+   "last": "2025-12-31",
+   "n": 396,
+   "mean_before_cost_a_year": 0.026959,
+   "mean_after_cost_a_year": 0.014959,
+   "sharpe_after_cost": 0.269897,
+   "t_after_cost": 1.504022,
+   "t_before_cost": 2.710534,
+   "positive_before_cost": true
+  },
+  "after_sample_to_2010": {
+   "first": "1993-01-31",
+   "last": "2010-12-31",
+   "n": 216,
+   "mean_before_cost_a_year": 0.043068,
+   "mean_after_cost_a_year": 0.031068,
+   "sharpe_after_cost": 0.463976,
+   "t_after_cost": 1.941291,
+   "t_before_cost": 2.691117,
+   "positive_before_cost": true
+  },
+  "survival_from_2011": {
+   "first": "2011-01-31",
+   "last": "2025-12-31",
+   "n": 180,
+   "mean_before_cost_a_year": 0.007628,
+   "mean_after_cost_a_year": -0.004372,
+   "sharpe_after_cost": -0.119597,
+   "t_after_cost": -0.427096,
+   "t_before_cost": 0.745295,
+   "positive_before_cost": true
+  }
+ },
+ "monthly_AnnouncementReturn_liqscreen_price_gt_5": {
+  "portfolios": 5,
+  "lag": 0,
+  "paper_sample_shown": {
+   "first": "1971-09-30",
+   "last": "1992-12-31",
+   "n": 256,
+   "mean_before_cost_a_year": 0.06223,
+   "mean_after_cost_a_year": 0.05023,
+   "sharpe_after_cost": 1.436599,
+   "t_after_cost": 6.444676,
+   "t_before_cost": 7.984301,
+   "positive_before_cost": true
+  },
+  "criterion_6_window": {
+   "first": "1993-01-31",
+   "last": "2025-12-31",
+   "n": 396,
+   "mean_before_cost_a_year": 0.032359,
+   "mean_after_cost_a_year": 0.020359,
+   "sharpe_after_cost": 0.412692,
+   "t_after_cost": 2.276511,
+   "t_before_cost": 3.618309,
+   "positive_before_cost": true
+  },
+  "after_sample_to_2010": {
+   "first": "1993-01-31",
+   "last": "2010-12-31",
+   "n": 216,
+   "mean_before_cost_a_year": 0.045607,
+   "mean_after_cost_a_year": 0.033607,
+   "sharpe_after_cost": 0.581197,
+   "t_after_cost": 2.366697,
+   "t_before_cost": 3.211765,
+   "positive_before_cost": true
+  },
+  "survival_from_2011": {
+   "first": "2011-01-31",
+   "last": "2025-12-31",
+   "n": 180,
+   "mean_before_cost_a_year": 0.016462,
+   "mean_after_cost_a_year": 0.004462,
+   "sharpe_after_cost": 0.123014,
+   "t_after_cost": 0.455072,
+   "t_before_cost": 1.678949,
+   "positive_before_cost": true
+  }
+ },
+ "monthly_EarningsSurprise_liqscreen_me_gt_nyse20pct": {
+  "portfolios": 10,
+  "lag": 0,
+  "paper_sample_shown": {
+   "first": "1963-06-30",
+   "last": "1992-12-31",
+   "n": 355,
+   "mean_before_cost_a_year": 0.065397,
+   "mean_after_cost_a_year": 0.053397,
+   "sharpe_after_cost": 1.159095,
+   "t_after_cost": 5.429199,
+   "t_before_cost": 6.649316,
+   "positive_before_cost": true
+  },
+  "criterion_6_window": {
+   "first": "1993-01-31",
+   "last": "2025-12-31",
+   "n": 396,
+   "mean_before_cost_a_year": -0.003145,
+   "mean_after_cost_a_year": -0.015145,
+   "sharpe_after_cost": -0.377065,
+   "t_after_cost": -1.911312,
+   "t_before_cost": -0.396935,
+   "positive_before_cost": false
+  },
+  "after_sample_to_2010": {
+   "first": "1993-01-31",
+   "last": "2010-12-31",
+   "n": 216,
+   "mean_before_cost_a_year": -0.005316,
+   "mean_after_cost_a_year": -0.017316,
+   "sharpe_after_cost": -0.40746,
+   "t_after_cost": -1.512871,
+   "t_before_cost": -0.46448,
+   "positive_before_cost": false
+  },
+  "survival_from_2011": {
+   "first": "2011-01-31",
+   "last": "2025-12-31",
+   "n": 180,
+   "mean_before_cost_a_year": -0.00054,
+   "mean_after_cost_a_year": -0.01254,
+   "sharpe_after_cost": -0.33638,
+   "t_after_cost": -1.165553,
+   "t_before_cost": -0.050187,
+   "positive_before_cost": false
+  }
+ },
+ "monthly_EarningsSurprise_liqscreen_price_gt_5": {
+  "portfolios": 10,
+  "lag": 0,
+  "paper_sample_shown": {
+   "first": "1963-06-30",
+   "last": "1992-12-31",
+   "n": 355,
+   "mean_before_cost_a_year": 0.080467,
+   "mean_after_cost_a_year": 0.068467,
+   "sharpe_after_cost": 1.525036,
+   "t_after_cost": 7.386268,
+   "t_before_cost": 8.680842,
+   "positive_before_cost": true
+  },
+  "criterion_6_window": {
+   "first": "1993-01-31",
+   "last": "2025-12-31",
+   "n": 396,
+   "mean_before_cost_a_year": 0.013274,
+   "mean_after_cost_a_year": 0.001274,
+   "sharpe_after_cost": 0.035817,
+   "t_after_cost": 0.167267,
+   "t_before_cost": 1.742363,
+   "positive_before_cost": true
+  },
+  "after_sample_to_2010": {
+   "first": "1993-01-31",
+   "last": "2010-12-31",
+   "n": 216,
+   "mean_before_cost_a_year": 0.020081,
+   "mean_after_cost_a_year": 0.008081,
+   "sharpe_after_cost": 0.213704,
+   "t_after_cost": 0.70289,
+   "t_before_cost": 1.746615,
+   "positive_before_cost": true
+  },
+  "survival_from_2011": {
+   "first": "2011-01-31",
+   "last": "2025-12-31",
+   "n": 180,
+   "mean_before_cost_a_year": 0.005106,
+   "mean_after_cost_a_year": -0.006894,
+   "sharpe_after_cost": -0.211191,
+   "t_after_cost": -0.76517,
+   "t_before_cost": 0.566708,
+   "positive_before_cost": true
+  }
+ }
+}
