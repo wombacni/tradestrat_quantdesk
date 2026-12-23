@@ -1,0 +1,52 @@
+{
+ "id": "turnover_continuation",
+ "set": "french_big_winners",
+ "reader": "reader-sonnet-turnover_continuation",
+ "prereg_sha256": "67f6c5a0527d83ce79a773e273365aca5732c6033b2c5495f1dcf8033a7b5aba",
+ "code": {
+  "commit": "4f5b63d2c48577e3c71d30d75237da89015dd952",
+  "uncommitted": []
+ },
+ "spread": {
+  "all": {
+   "mean_a_month": -0.001877,
+   "mean_a_year": -0.022524,
+   "t": -2.35924,
+   "n": 1209,
+   "first": "1926-02-28",
+   "last": "2026-10-31"
+  },
+  "to_1972": {
+   "mean_a_month": -0.002479,
+   "mean_a_year": -0.029744,
+   "t": -2.080385,
+   "n": 563,
+   "first": "1926-02-28",
+   "last": "1972-12-31"
+  },
+  "1973_to_2000": {
+   "mean_a_month": -0.000948,
+   "mean_a_year": -0.011381,
+   "t": -0.800136,
+   "n": 336,
+   "first": "1973-01-31",
+   "last": "2000-12-31"
+  },
+  "2001_to_2016": {
+   "mean_a_month": -0.003478,
+   "mean_a_year": -0.041734,
+   "t": -1.940747,
+   "n": 192,
+   "first": "2001-01-31",
+   "last": "2016-12-31"
+  },
+  "from_2017": {
+   "mean_a_month": 0.000954,
+   "mean_a_year": 0.011453,
+   "t": 0.266995,
+   "n": 118,
+   "first": "2017-01-31",
+   "last": "2026-10-31"
+  }
+ }
+}

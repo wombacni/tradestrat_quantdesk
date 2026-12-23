@@ -1,5 +1,4 @@
-# turnover_continuation: state (developer)
+# turnover_continuation: state (reader, 23 December 2026)
 
-Done: development complete (result.json, first_reading.json, data_check.json, probes.json, DEV_NOTES.md). Locked and replication data not read.
-Next: another agent commits and reads (commands in DEV_NOTES.md).
-Next command: scripts/nl/tests_turnover_continuation/run_locked.py --reader "<name>" --hash 67f6c5a0527d... --check
+Done: development recomputed (matches), technical fix committed (e887750), locked period and replication read once,
+verdict Tier C (both falsifiers met), RESULT.md, record, knowledge-base entry. Nothing open.
