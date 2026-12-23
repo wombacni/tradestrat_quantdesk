@@ -1,2 +1,3 @@
 date,ret,nav,gross_ret,cost,turnover,exposure,n_pos,holdings,sub,generation,version,signal_src
 2026-12-22,-0.0005,99.95,0,0.0005,1,1,5,ACN:0.1949|MRNA:0.1299|OKTA:0.1462|PTC:0.1642|VEEV:0.3648,,2,1,daily
+2026-12-23,0,99.95,0,0,0,1,5,ACN:0.1949|MRNA:0.1299|OKTA:0.1462|PTC:0.1642|VEEV:0.3648,,2,1,daily
