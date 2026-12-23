@@ -1,0 +1,124 @@
+{
+ "id": "ath_trend",
+ "name": "Buy an index member at a new all-time high, sell on a wide trailing stop",
+ "verdict": "lags_benchmark",
+ "verdict_text": "In the years 2019 to 2026, which the rule had not seen, buying S&P 500 members at a new high earned far less than SPY, and buying members at random with the same stop did better in every draw. Abroad it earned less than holding the same stocks at the same average share of the account.",
+ "metric": "sharpe",
+ "point": 0.5936334492856988,
+ "lo": 0.048379587467748356,
+ "hi": 1.1443956330763094,
+ "double_cost": 0.5867313723485965,
+ "deflated_sharpe": 0.9418599293093508,
+ "n_trials": 50,
+ "period": [
+  "2005-01-03",
+  "2018-12-31"
+ ],
+ "source": "Local research store: daily bars of member stocks, a delisted-stock set for members without a store file, Yahoo adjusted closes of SPY, T-bill rate FRED DTB3",
+ "run_date": "2026-12-23",
+ "universe": "S&P 500 members as of each date, at most 40 positions of 1/40",
+ "benchmark": "SPY",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier C (cap B). Falsified in the locked period and on the foreign set.",
+  "Headline: average of the books with stops of 8, 10 and 12 average true ranges.",
+  "The foreign set (five indices, survivors) can only falsify."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.5936334492856988,
+ "total_sharpe": 0.68825084836631,
+ "alpha_ann": 0.038882678685923,
+ "alpha_t": 1.7639989067938635,
+ "beta": 0.5196308117236608,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": true,
+ "family": "momentum",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-11"
+  ],
+  "point": 0.35599157023827704,
+  "lo": -0.2471474283546424,
+  "hi": 1.0133883529137055,
+  "read_count": 1,
+  "double_cost": 0.3491141385090171,
+  "excess_sharpe": 0.35599157023827704,
+  "total_sharpe": 0.5299029543446592,
+  "alpha_ann": -0.018867920159436075,
+  "alpha_t": -0.47461425378021155,
+  "beta": 0.5659957860811563
+ },
+ "tier": "C",
+ "tier_cap": "B",
+ "criteria_failed": [
+  3,
+  4
+ ],
+ "criteria_missing": [
+  6,
+  8,
+  9
+ ],
+ "criteria": {
+  "1": "Passed: published evidence listed, judgement: True.",
+  "2": "Passed: Sharpe 0.59 (95% 0.06 to 1.12), at double cost 0.59, lag 1.",
+  "3": "Failed: alpha t 1.76 against the benchmark (needed 2.0); reported only: 0.96 against the factors.",
+  "4": "Failed: deflated Sharpe 0.94 on 50 own trials (needed 0.95), overfitting probability not applicable below 8 cells; for information, with all 4012 trials of the programme the deflated Sharpe is 0.00.",
+  "5": "Passed: locked Sharpe 0.36 against 0.59 in development.",
+  "6": "Not shown (evidence missing): 0 of 1 replicate: five_foreign_indices (Sharpe 0.66, t 2.50, not counted: survivors, can only falsify).",
+  "7": "Passed: 100% of the grid positive, largest year 30% of the total excess growth, without the best 10 days +92.8%.",
+  "8": "Not shown (evidence missing): declared: True, whole-share Sharpe missing.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.0389094339721719,
+ "falsifiers_met": [
+  "1_not_above_spy_at_exposure_or_spy_sharpe",
+  "3_new_high_not_above_random_entry",
+  "4_foreign_set"
+ ],
+ "outcome": "falsified in the locked period and on the foreign set",
+ "locked_comparisons": {
+  "spy": {
+   "sharpe": 0.701832,
+   "cagr": 0.156259,
+   "largest_loss": -0.337173
+  },
+  "spy_at_exposure": {
+   "sharpe": 0.701962,
+   "cagr": 0.152231,
+   "largest_loss": -0.326679
+  },
+  "equal": {
+   "sharpe": 0.566532,
+   "cagr": 0.1285,
+   "largest_loss": -0.395862
+  },
+  "momentum": {
+   "sharpe": 0.565365,
+   "cagr": 0.153773,
+   "largest_loss": -0.364194
+  },
+  "tight": {
+   "sharpe": 0.003061,
+   "cagr": 0.019579,
+   "largest_loss": -0.272704
+  }
+ },
+ "result_doc": "docs/research/next-level/results/ath_trend/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier C, since 2019 buying at a new high earned far less than SPY and random members with the same stop did better, so the entry it was built on adds nothing."
+ }
+}

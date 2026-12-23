@@ -1,0 +1,53 @@
+{
+ "command": "python scripts/nl/tests_ath_trend/finish_reader.py --record (from the saved paths of run_dev.py, run_locked.py and run_replication.py)",
+ "data_source": "Local research store: daily bars of member stocks, a delisted-stock set for members without a store file, Yahoo adjusted closes of SPY, T-bill rate FRED DTB3",
+ "dataset": "data/store daily stocks (open, high, low, close) and meta/sp500_membership.csv; from 2011 also ext/us_stocks_delisted for members without a store series, joined by tests_ndx_leaders/stock_join.py with rules R1 and R2 of learned_weights_v2; SPY from ext/etf_daily",
+ "run_date": "2026-12-23",
+ "git_sha": "aa3b013308b498f09c32a89ae1ba4cd0304b2f50",
+ "universe": "S&P 500 members as of each date, at most 40 positions of 1/40",
+ "candidate": "ath_trend",
+ "known_biases": [
+  "Development years before 2016 hold surviving companies only.",
+  "Not blind: the desk had read these stocks and years in earlier tests.",
+  "The delisted-stock set is of doubtful origin and has no delisting returns (-30% assumed).",
+  "The all-time high is the high since 2000 (2011 for delisted-set series)."
+ ],
+ "lag": 1,
+ "execution": "Signal on data through the close of t-1, filled at the close of t.",
+ "returns_source": "grid_average path: ret = positions + interest on idle cash - trading cost (total return); ret_2x and ret_gross are the same path at double and at zero trading cost; rf is the T-bill return",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "disclosure": {
+  "checked": true,
+  "instrument_most_days": "GIS",
+  "share_of_days": 0.00018112660749864155,
+  "longest_run_days": 1,
+  "licensed_source": false,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row, when the holdings are not known, or when the source is licensed",
+  "publish_daily": true
+ },
+ "costs": {
+  "bps": {
+   "SPY": 2,
+   "*": 5
+  },
+  "borrow_bps": 50,
+  "financing_spread": 0.025
+ },
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "execution": null,
+  "kind": "dev",
+  "bps": {
+   "SPY": 2,
+   "*": 5
+  },
+  "borrow_bps": 50,
+  "financing_spread": 0.025,
+  "cells": 3
+ },
+ "prereg": "docs/research/next-level/prereg/ath_trend.md",
+ "prereg_sha256": "2939e3dfa9f11e1ff3f81adbb69f1a6c4fdf8e040dacd071e5ff9f5097b82915",
+ "reader": "reader-sonnet-ath_trend",
+ "result": "docs/research/next-level/results/ath_trend/RESULT.md"
+}

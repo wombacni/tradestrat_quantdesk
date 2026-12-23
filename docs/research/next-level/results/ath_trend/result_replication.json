@@ -1,0 +1,167 @@
+{
+ "id": "ath_trend",
+ "reader": "reader-sonnet-ath_trend",
+ "prereg_sha256": "2939e3dfa9f11e1ff3f81adbb69f1a6c4fdf8e040dacd071e5ff9f5097b82915",
+ "frozen_commit": "398f341a9207dd617786cc5ad02816af751cf1c8",
+ "code_commit_of_the_reads": "aa3b013308b498f09c32a89ae1ba4cd0304b2f50",
+ "built_from": "saved paths in data/store/nl_results/ath_trend (not in git)",
+ "stage": "replication",
+ "full_numbers": "replication.json",
+ "criterion_6": {
+  "sharpe": 0.661792,
+  "t_mean_excess": 2.497333,
+  "counts": false,
+  "why": "survivors: can only falsify"
+ },
+ "headline_grid_average": {
+  "sharpe": 0.661792,
+  "lo": 0.151336,
+  "hi": 1.16995,
+  "block": 35.375512,
+  "sharpe_double_cost": 0.643888,
+  "cagr": 0.071581,
+  "cagr_double_cost": 0.069698,
+  "mean_excess_a_year": 0.065289,
+  "volatility": 0.098655,
+  "largest_loss": -0.179282,
+  "peak": "2015-08-05",
+  "trough": "2016-02-12",
+  "mean_exposure": 0.827967,
+  "first": "2011-03-01",
+  "last": "2026-12-18",
+  "n": 4112
+ },
+ "equal_at_exposure": {
+  "sharpe": 0.628341,
+  "lo": 0.161626,
+  "hi": 1.124279,
+  "block": 85.713283,
+  "sharpe_double_cost": 0.623494,
+  "cagr": 0.077856,
+  "cagr_double_cost": 0.07725,
+  "mean_excess_a_year": 0.073027,
+  "volatility": 0.116221,
+  "largest_loss": -0.306462,
+  "peak": "2020-02-12",
+  "trough": "2020-03-18",
+  "mean_exposure": 0.827967,
+  "first": "2011-03-01",
+  "last": "2026-12-18",
+  "n": 4112
+ },
+ "against_equal_at_exposure": {
+  "against": "equal",
+  "sharpe_difference": 0.033451,
+  "lo": -0.297665,
+  "hi": 0.34839,
+  "share_of_draws_not_above": 0.4346,
+  "cagr_difference": -0.006275,
+  "mean_return_difference_a_year": -0.007738,
+  "t_mean_difference": -0.356812,
+  "tracking_error": 0.085373,
+  "correlation": 0.695613,
+  "alpha_a_year": 0.022168,
+  "t_alpha": 1.23254,
+  "p_alpha": 0.217818,
+  "beta": 0.590473,
+  "r2": 0.483881
+ },
+ "equal": {
+  "sharpe": 0.628341,
+  "lo": 0.161626,
+  "hi": 1.124279,
+  "block": 85.713283,
+  "sharpe_double_cost": 0.623494,
+  "cagr": 0.090924,
+  "cagr_double_cost": 0.090183,
+  "mean_excess_a_year": 0.0882,
+  "volatility": 0.14037,
+  "largest_loss": -0.359011,
+  "peak": "2020-02-12",
+  "trough": "2020-03-18",
+  "mean_exposure": 0.999935,
+  "first": "2011-03-01",
+  "last": "2026-12-18",
+  "n": 4112
+ },
+ "momentum": {
+  "sharpe": 0.747627,
+  "lo": 0.276214,
+  "hi": 1.249052,
+  "block": 83.905207,
+  "sharpe_double_cost": 0.705268,
+  "cagr": 0.124161,
+  "cagr_double_cost": 0.116429,
+  "mean_excess_a_year": 0.121595,
+  "volatility": 0.162641,
+  "largest_loss": -0.324535,
+  "peak": "2020-02-19",
+  "trough": "2020-03-18",
+  "mean_exposure": 0.999702,
+  "first": "2011-03-01",
+  "last": "2026-12-18",
+  "n": 4112
+ },
+ "tight": {
+  "sharpe": 0.435901,
+  "lo": -0.099691,
+  "hi": 0.926438,
+  "block": 77.682814,
+  "sharpe_double_cost": 0.309163,
+  "cagr": 0.037156,
+  "cagr_double_cost": 0.028114,
+  "mean_excess_a_year": 0.030146,
+  "volatility": 0.069159,
+  "largest_loss": -0.163854,
+  "peak": "2015-04-10",
+  "trough": "2016-09-13",
+  "mean_exposure": 0.581259,
+  "first": "2011-03-01",
+  "last": "2026-12-18",
+  "n": 4112
+ },
+ "second_comparison": {
+  "mean_cell_sharpe": 0.650317,
+  "tight_stop_sharpe": 0.435901,
+  "difference": 0.214416,
+  "fails": false
+ },
+ "falsifier_4": {
+  "cagr_minus_equal_at_exposure": -0.006275,
+  "second_comparison_fails": false,
+  "third_comparison_fails": false,
+  "met": true
+ },
+ "countries": {
+  "GB": {
+   "cagr": 0.049932,
+   "mean_exposure": 0.854949,
+   "sharpe": 0.317385,
+   "sessions": 3993
+  },
+  "DE": {
+   "cagr": 0.082839,
+   "mean_exposure": 0.775084,
+   "sharpe": 0.594065,
+   "sessions": 4010
+  },
+  "FR": {
+   "cagr": 0.037734,
+   "mean_exposure": 0.794509,
+   "sharpe": 0.299691,
+   "sessions": 4043
+  },
+  "JP": {
+   "cagr": 0.080793,
+   "mean_exposure": 0.817119,
+   "sharpe": 0.458404,
+   "sessions": 3863
+  },
+  "CA": {
+   "cagr": 0.096862,
+   "mean_exposure": 0.908602,
+   "sharpe": 0.677945,
+   "sessions": 3968
+  }
+ }
+}
