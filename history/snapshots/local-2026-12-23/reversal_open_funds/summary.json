@@ -25,7 +25,8 @@
   "Tier C (cap B). From 2022 Sharpe -0.39 against -0.20 for the same rule filled at the next close and 0.34 for holding the funds.",
   "1999 to 2007 (sectors and countries): Sharpe 0.11 against 0.40 for holding them.",
   "All three claims registered in advance as ways to fail did fail.",
-  "Cost decides: at double cost the development Sharpe falls from 0.46 to 0.07. Much of the development result is from 2008 and 2009."
+  "Cost decides: at double cost the development Sharpe falls from 0.46 to 0.07. Much of the development result is from 2008 and 2009.",
+  "The locked run stopped on a code fault at the SPY row and was not repeated. The rows that decide the verdict were saved; SPY, the smaller slot, the sale at the entry day's close, stale fills and random placements are missing for the locked years."
  ],
  "headline_kind": "grid_average",
  "sharpe_basis": "excess",

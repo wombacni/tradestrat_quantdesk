@@ -40,3 +40,42 @@ panel (learned models in general are not ruled out). Choosing a sector pair on i
 season switch repairs the missing effect.
 
 Owed for every test: an independent re-implementation.
+
+## Wave 3 (23 Dec 2026)
+
+Twelve tests, all Tier C (`slope_rank` would be B by the nine criteria alone). Figures are net, over the later years
+the rule was frozen for: return a year and excess Sharpe, book against its comparison.
+
+| Id | Rule | Test years | Book / comparison | Verdict |
+|---|---|---|---|---|
+| [`state_switch`](../../next-level/results/state_switch/RESULT.md) | Momentum names; dips below the average | 2019-26 | 32.1%, 0.85 / momentum held 37.7%, 0.90 | Simpler book better |
+| [`reversal_open_funds`](../../next-level/results/reversal_open_funds/RESULT.md) | Weak-close funds, next open | 2022-26 | Sharpe -0.39 / funds held 0.34 | Falsified |
+| [`crypto_trend_slow`](../../next-level/results/crypto_trend_slow/RESULT.md) | Crypto trend, slower | 2023-26 | Sharpe 0.57 / parent 0.54 | Cheaper, not better |
+| [`trend_factor`](../../next-level/results/trend_factor/RESULT.md) | Eleven price averages | 2019-26 | 10.6%, 0.42 / momentum 13.9%, 0.53 | Falsified |
+| [`slope_rank`](../../next-level/results/slope_rank/RESULT.md) | Steadiest risers, weekly | 2019-26 | 11.1%, 0.53 / SPY and T-bills 12.9%, 0.70 | Falsified |
+| [`short_term_mix`](../../next-level/results/short_term_mix/RESULT.md) | Four short-term signals | 2019-26 | 10.7%, 0.49 / equal weight 13.2%, 0.58 | Falsified |
+| [`turnover_continuation`](../../next-level/results/turnover_continuation/RESULT.md) | Heavily traded winners | 2019-26 | 14.1%, 0.54 / heavily traded 14.5%, 0.55 | Falsified |
+| [`path_shape`](../../next-level/results/path_shape/RESULT.md) | Path of the past year | 2019-26 | 11.3%, 0.49 / momentum 14.3%, 0.54 | Falsified abroad |
+| [`intraday_band`](../../next-level/results/intraday_band/RESULT.md) | Intraday breakout, flat by close | 2022-26 | 9.3%, 0.83 / funds held 5.7%, 0.39 | Within chance |
+| [`ath_trend`](../../next-level/results/ath_trend/RESULT.md) | New all-time high, wide stop | 2019-26 | 7.6% / SPY at same exposure 15.2% | Falsified |
+| [`pre_announce`](../../next-level/results/pre_announce/RESULT.md) | Stocks expected to report | 2019-26 | 6.1% / equal weight 10.5% | Behind |
+| [`reversal_lowturn`](../../next-level/results/reversal_lowturn/RESULT.md) | Quiet stocks that fell | 2019-26 | 12.7%, 0.57 / quiet stocks 12.2%, 0.58 | Falsified, by a hair |
+
+**Ranking large stocks from past price moves did not work from 2019.** Mean monthly rank correlation with the next
+month's return among S&P 500 members: `path_shape` +0.004 (t 0.3), `trend_factor` -0.011 (t -1.2), `short_term_mix`
++0.001 (t 0.1; it also uses filing dates and industry codes), and `learned_weights_v2` of the earlier batch -0.005
+(t -0.3).
+
+**A lead in development did not carry over.** `ath_trend` beat all 30 random-entry draws in development (before 2016
+on surviving companies only) and none of the 30 from 2019. Its RESULT file does not say how much of this is
+survivorship.
+
+**What did hold, each with its limit.**
+- `crypto_trend_slow`: cost 0.97% a year against 2.39% for its parent, at an equal result.
+- `short_term_mix`: the holding band about halved turnover (11 against 21 times a year), with no edge to protect.
+- `slope_rank`: the index filter cut the largest loss from 32% to 20%, within chance.
+- `intraday_band`: passed its three checks at 1 bp a side; after the paper's sample ends (from May 2024) its Sharpe
+  was -0.24.
+
+Some comparison rows of `reversal_open_funds` and `state_switch` are missing because the locked run crashed;
+`trend_factor` (locked) and `short_term_mix` (US replication) were read a second time after a technical crash.

@@ -43,7 +43,7 @@ export const NOTES = {
       "Full result: docs/research/next-level/results/reversal_open_funds/RESULT.md.",
     ],
     why: "Whoever must sell into a weak close pays for liquidity (Nagel 2012; Baltussen, van Bekkum, Da 2019).",
-    risks: "Very high trading, so cost decides. The later years and the earlier years both failed. The stored open may differ from the auction price. Not a blind test.",
+    risks: "Very high trading, so cost decides. The later years and the earlier years both failed. The stored open may differ from the auction price. The single run on the later years stopped on a software fault, so several comparison rows, SPY among them, are missing there. Not a blind test.",
   },
   tech_energy_barbell: {
     summary: "Holds half technology (XLK) and half energy (XLE) and resets to 50/50 once a year. Tested on the owner's request, after a claim that this pair beat the S&P 500.",
@@ -158,7 +158,7 @@ export const NOTES = {
       "Full result: docs/research/next-level/results/earn_reaction/RESULT.md.",
     ],
     why: "Holders who react slowly to news could leave a drift (Brandt and others 2008; Garfinkel and Sokobin 2006). Martineau 2022 finds it gone outside the smallest stocks.",
-    risks: "No drift found in the later years and the book lagged simply holding the stocks. Early years hold surviving companies only; the delisted-stock data are of doubtful origin; daily prices only.",
+    risks: "No drift found in the later years and the book lagged simply holding the stocks. Early years hold surviving companies only; the delisted-stock data are of doubtful origin; daily prices only. A later-found fault in the shared price-series code, with tickers reused by another company, has not been measured here.",
   },
   trend_factor: {
     summary: "S&P 500 members ranked by one score built from moving averages of their price over 3 to 1,000 days.",
@@ -238,7 +238,7 @@ export const NOTES = {
       "Full result: docs/research/next-level/results/state_switch/RESULT.md.",
     ],
     why: "Momentum can crash in rebounds (Daniel and Moskowitz 2016); buying from forced sellers has paid most when volatility is high (Nagel 2012). The combination is the desk's own.",
-    risks: "Five names and a loss of nearly half. The falls came mostly while QQQ was above its average, where the switch does nothing. The gain over T-bills rests largely on two years. Not a blind test.",
+    risks: "Five names and a loss of nearly half. The falls came mostly while QQQ was above its average, where the switch does nothing. The gain over T-bills rests largely on two years. The single run on the later years stopped on a software fault: the deciding books were rebuilt from saved results, and other comparison rows, the dip rule alone among them, are missing. Not a blind test.",
   },
   ath_trend: {
     summary: "Buys S&P 500 members at a new all-time high and holds them until they fall far from it. A published trend rule, tested on the owner's choice.",

@@ -24,7 +24,8 @@
   "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
   "Tier C (cap B). 2019 to 2026: 32.1% a year, Sharpe 0.85, largest loss -47%; trend filter with T-bills 23.9%, 0.69, -44%; momentum names always 37.7%, 0.90, -45%.",
   "The locked run stopped on a code fault at the first comparison row. The two comparisons that decide the claims were rebuilt exactly from saved paths.",
-  "Older sets (2008 to 2015, survivors only; 1972 to 2007, published winner decile) do not count towards the bar."
+  "Older sets (2008 to 2015, survivors only; 1972 to 2007, published winner decile) do not count towards the bar.",
+  "Missing for the locked period: the dip rule alone, QQQ with dips below, the equal-exposure books, the next-day form and 0% for a stopped series."
  ],
  "headline_kind": "grid_average",
  "sharpe_basis": "excess",

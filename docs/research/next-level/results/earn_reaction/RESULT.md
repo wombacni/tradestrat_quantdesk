@@ -75,6 +75,7 @@ Passed 1 (reader's judgement), 2 (development Sharpe 0.75, 0.11 to 1.41), 6 (pub
 
 - No fault in timing or look-ahead; the probe passed on all 4,125 series; a constructed delisting case behaved as written.
 - **One departure:** a stopped series continues only on a ticker that appears in the release calendar, not on every ticker the company ever had. It changes no development number; its effect since 2019 was not measured. A wider search, as tried on development, would bridge reverse splits at raw closes (+2,500% in one day), a fault of the pre-registered bridging rule itself.
+- The stock-series code shared with `pre_announce` has a fault (a delisted ticker later reused by another company is read as a gap); its effect on this record has not been measured, and the verdict, a clear fail, is not expected to change.
 - Before 2019 only survivors have prices (51% to 86% of releases; 96% to 97% from 2019).
 - The delisted-stock set is of doubtful origin, has missing splits and no delisting returns.
 - Daily bars only: no intraday path, no stop. The calendar is a third-party build of SEC filings; its time flags were not compared with the originals. Day -1 volume exceeded day 0's in 0.5% of qualifying development events (not measured after).

@@ -26,7 +26,8 @@
   "The development years are flattered by survivors; the years from 2019 are the test.",
   "Daily bars only: no stop and no intraday path. Whether a German retail account can trade these stocks was not checked.",
   "From 2019 the events earned what the universe earned at 5, 20 and 60 sessions; the book earned 3.5 points a year less than the equal weight (95% range 0.1 to 6.9 less), 5.9 less at 30 bp.",
-  "Published announcement-return top tenth minus average, before cost: 5.4% a year 1971 to 2010, 1.0% 2011 to 2025 (about zero after 1.2% cost)."
+  "Published announcement-return top tenth minus average, before cost: 5.4% a year 1971 to 2010, 1.0% 2011 to 2025 (about zero after 1.2% cost).",
+  "The stock-series code shared with a later test has a fault (a delisted ticker later reused by another company is read as a gap); its effect on this record has not been measured, and the verdict, a clear fail, is not expected to change."
  ],
  "headline_kind": "grid_average",
  "sharpe_basis": "excess",
