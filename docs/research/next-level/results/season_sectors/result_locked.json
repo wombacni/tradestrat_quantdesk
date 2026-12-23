@@ -1,0 +1,368 @@
+{
+ "id": "season_sectors",
+ "reader": "reader-season-sectors",
+ "prereg_sha256": "dea15d77c98e6f619acfef58c6eaee4c9df168f3c2f9631f1d3e8907960a7c0a",
+ "frozen_commit": "0c71d6c2fecd45a124fdd7f79214f5224603e95f",
+ "code_commit_of_the_reads": "07b61706559222794d968bdb071beb7db58ba098",
+ "built_from": "saved paths in data/store/nl_results/season_sectors (not in git)",
+ "stage": "locked, with the reader's verdict",
+ "full_numbers": "locked.json",
+ "window": [
+  "2019-01-02",
+  "2026-12-18"
+ ],
+ "n": 2003,
+ "headline_grid_average": {
+  "sharpe": 0.517917,
+  "lo": -0.026485,
+  "hi": 1.213793,
+  "block": 50.691404,
+  "sharpe_double_cost": 0.506905,
+  "cagr": 0.112365,
+  "cagr_double_cost": 0.110127,
+  "mean_excess_a_year": 0.095073,
+  "volatility": 0.183569,
+  "largest_loss": -0.384284,
+  "peak": "2020-02-12",
+  "trough": "2020-03-23",
+  "recovery": "2021-01-06",
+  "longest_under_water_periods": 276,
+  "share_under_water": 0.895657,
+  "turnover_a_year": 4.025961,
+  "cost_a_year": 0.002013,
+  "first": "2019-01-02",
+  "last": "2026-12-18",
+  "n": 2003
+ },
+ "benchmark": {
+  "name": "SPY",
+  "sharpe": 0.721287,
+  "lo": 0.183916,
+  "hi": 1.408629,
+  "block": 50.983607,
+  "sharpe_double_cost": 0.721287,
+  "cagr": 0.16084,
+  "cagr_double_cost": 0.16084,
+  "mean_excess_a_year": 0.139624,
+  "volatility": 0.193576,
+  "largest_loss": -0.337173,
+  "peak": "2020-02-19",
+  "trough": "2020-03-23",
+  "recovery": "2020-08-10",
+  "longest_under_water_periods": 488,
+  "share_under_water": 0.834748,
+  "turnover_a_year": 0.0,
+  "cost_a_year": 0.0,
+  "first": "2019-01-02",
+  "last": "2026-12-18",
+  "n": 2003
+ },
+ "mix": {
+  "sharpe": 0.580921,
+  "lo": 0.09694,
+  "hi": 1.242951,
+  "block": 52.131672,
+  "sharpe_double_cost": 0.580619,
+  "cagr": 0.119078,
+  "cagr_double_cost": 0.119021,
+  "mean_excess_a_year": 0.09863,
+  "volatility": 0.169782,
+  "largest_loss": -0.336684,
+  "peak": "2020-02-14",
+  "trough": "2020-03-23",
+  "recovery": "2020-08-27",
+  "longest_under_water_periods": 426,
+  "share_under_water": 0.882177,
+  "turnover_a_year": 0.101865,
+  "cost_a_year": 5.1e-05,
+  "first": "2019-01-02",
+  "last": "2026-12-18",
+  "n": 2003
+ },
+ "reverse": {
+  "sharpe": 0.554522,
+  "lo": 0.093019,
+  "hi": 1.060977,
+  "block": 57.923069,
+  "sharpe_double_cost": 0.543276,
+  "cagr": 0.118485,
+  "cagr_double_cost": 0.116234,
+  "mean_excess_a_year": 0.099881,
+  "volatility": 0.180122,
+  "largest_loss": -0.293619,
+  "peak": "2020-02-18",
+  "trough": "2020-03-23",
+  "recovery": "2020-06-03",
+  "longest_under_water_periods": 485,
+  "share_under_water": 0.894658,
+  "turnover_a_year": 4.025961,
+  "cost_a_year": 0.002013,
+  "first": "2019-01-02",
+  "last": "2026-12-18",
+  "n": 2003
+ },
+ "season_spread": {
+  "whole": {
+   "mean_a_year": -0.004808,
+   "t": -0.111316,
+   "p_two_sided": 0.911377,
+   "n": 2003,
+   "lags": 7,
+   "first": "2019-01-02",
+   "last": "2026-12-18"
+  },
+  "volatility": 0.129059
+ },
+ "cell_spread": {
+  "sharpe": [
+   0.449444,
+   0.553602
+  ],
+  "cagr": [
+   0.098223,
+   0.122632
+  ],
+  "share_positive": 1.0
+ },
+ "verdict": {
+  "sharpe_difference_to_mix": {
+   "development": 0.123403,
+   "locked": -0.063004
+  },
+  "falsifier_1_not_above_mix_in_both": true,
+  "condition_beats_all_year_mix_in_development_and_locked": false,
+  "sharpe_difference_to_reverse": {
+   "development": 0.320894,
+   "locked": -0.036605
+  },
+  "falsifier_3_reverse_as_good_in_either": true,
+  "season_spread": {
+   "development": {
+    "mean_a_year": 0.057959,
+    "t": 2.102603,
+    "p_two_sided": 0.03555,
+    "n": 5038,
+    "lags": 9,
+    "first": "1998-12-22",
+    "last": "2018-12-31"
+   },
+   "locked": {
+    "mean_a_year": -0.004808,
+    "t": -0.111316,
+    "p_two_sided": 0.911377,
+    "n": 2003,
+    "lags": 7,
+    "first": "2019-01-02",
+    "last": "2026-12-18"
+   }
+  },
+  "criterion_5_same_sign_and_half": true,
+  "sharpe": {
+   "development": 0.530908,
+   "locked": 0.517917
+  }
+ },
+ "diagnostics": {
+  "n_missing_prices": 0,
+  "n_skipped_orders": 0,
+  "n_unfilled": 0,
+  "n_delistings": 0
+ },
+ "periods": {
+  "development": {
+   "first": "1998-12-22",
+   "last": "2018-12-31",
+   "n": 5038,
+   "rule": {
+    "sharpe": 0.530908,
+    "cagr": 0.10117,
+    "largest_loss": -0.505076
+   },
+   "mix": {
+    "sharpe": 0.407506,
+    "cagr": 0.073741,
+    "largest_loss": -0.48857
+   },
+   "reverse": {
+    "sharpe": 0.210014,
+    "cagr": 0.040023,
+    "largest_loss": -0.489684
+   },
+   "benchmark": {
+    "sharpe": 0.289058,
+    "cagr": 0.056515,
+    "largest_loss": -0.551894
+   },
+   "rule_minus_mix": {
+    "sharpe_difference": 0.123403,
+    "lo": -0.017455,
+    "hi": 0.269328,
+    "cagr_difference": 0.027429
+   },
+   "rule_minus_benchmark": {
+    "sharpe_difference": 0.24185,
+    "lo": 0.04511,
+    "hi": 0.464189,
+    "cagr_difference": 0.044655
+   },
+   "rule_minus_reverse": {
+    "sharpe_difference": 0.320894,
+    "lo": 0.04142,
+    "hi": 0.61177,
+    "cagr_difference": 0.061147
+   },
+   "season_spread": {
+    "mean_a_year": 0.057959,
+    "t": 2.102603,
+    "p_two_sided": 0.03555,
+    "n": 5038,
+    "lags": 9,
+    "first": "1998-12-22",
+    "last": "2018-12-31"
+   }
+  },
+  "locked": {
+   "first": "2019-01-02",
+   "last": "2026-12-18",
+   "n": 2003,
+   "rule": {
+    "sharpe": 0.517917,
+    "cagr": 0.112365,
+    "largest_loss": -0.384284
+   },
+   "mix": {
+    "sharpe": 0.580921,
+    "cagr": 0.119078,
+    "largest_loss": -0.336684
+   },
+   "reverse": {
+    "sharpe": 0.554522,
+    "cagr": 0.118485,
+    "largest_loss": -0.293619
+   },
+   "benchmark": {
+    "sharpe": 0.721287,
+    "cagr": 0.16084,
+    "largest_loss": -0.337173
+   },
+   "rule_minus_mix": {
+    "sharpe_difference": -0.063004,
+    "lo": -0.26638,
+    "hi": 0.155077,
+    "cagr_difference": -0.006713
+   },
+   "rule_minus_benchmark": {
+    "sharpe_difference": -0.20337,
+    "lo": -0.569105,
+    "hi": 0.183239,
+    "cagr_difference": -0.048475
+   },
+   "rule_minus_reverse": {
+    "sharpe_difference": -0.036605,
+    "lo": -0.442598,
+    "hi": 0.486633,
+    "cagr_difference": -0.00612
+   },
+   "season_spread": {
+    "mean_a_year": -0.004808,
+    "t": -0.111316,
+    "p_two_sided": 0.911377,
+    "n": 2003,
+    "lags": 7,
+    "first": "2019-01-02",
+    "last": "2026-12-18"
+   }
+  },
+  "funds_joined": {
+   "first": "1998-12-22",
+   "last": "2026-12-18",
+   "n": 7041,
+   "rule": {
+    "sharpe": 0.527101,
+    "cagr": 0.104343,
+    "largest_loss": -0.505076
+   },
+   "mix": {
+    "sharpe": 0.458137,
+    "cagr": 0.086448,
+    "largest_loss": -0.48857
+   },
+   "reverse": {
+    "sharpe": 0.310898,
+    "cagr": 0.061766,
+    "largest_loss": -0.489684
+   },
+   "benchmark": {
+    "sharpe": 0.412774,
+    "cagr": 0.0852,
+    "largest_loss": -0.551894
+   },
+   "rule_minus_mix": {
+    "sharpe_difference": 0.068964,
+    "lo": -0.047282,
+    "hi": 0.200444,
+    "cagr_difference": 0.017895
+   },
+   "rule_minus_benchmark": {
+    "sharpe_difference": 0.114327,
+    "lo": -0.071944,
+    "hi": 0.310251,
+    "cagr_difference": 0.019143
+   },
+   "rule_minus_reverse": {
+    "sharpe_difference": 0.216203,
+    "lo": -0.019651,
+    "hi": 0.485805,
+    "cagr_difference": 0.042577
+   },
+   "season_spread": {
+    "mean_a_year": 0.040104,
+    "t": 1.730703,
+    "p_two_sided": 0.083549,
+    "n": 7041,
+    "lags": 10,
+    "first": "1998-12-22",
+    "last": "2026-12-18"
+   }
+  }
+ },
+ "falsifiers": {
+  "1_not_above_the_all_year_mix_in_both_periods": {
+   "met": true,
+   "development": {
+    "sharpe_difference": 0.123403,
+    "lo": -0.017455,
+    "hi": 0.269328
+   },
+   "locked": {
+    "sharpe_difference": -0.063004,
+    "lo": -0.26638,
+    "hi": 0.155077
+   }
+  },
+  "2_season_spread_after_2006_not_positive": {
+   "met": false,
+   "set": "french_49_paper_lists",
+   "season_spread_a_year": 0.004696,
+   "t": 0.103597,
+   "n": 238
+  },
+  "3_reverse_rule_at_least_as_good_in_either_period": {
+   "met": true,
+   "development": {
+    "sharpe_difference": 0.320894,
+    "lo": 0.04142,
+    "hi": 0.61177
+   },
+   "locked": {
+    "sharpe_difference": -0.036605,
+    "lo": -0.442598,
+    "hi": 0.486633
+   }
+  }
+ },
+ "falsifiers_met": [
+  "1_not_above_the_all_year_mix_in_both_periods",
+  "3_reverse_rule_at_least_as_good_in_either_period"
+ ]
+}
