@@ -1,0 +1,22 @@
+# Constants of the orb_in_play test (docs/research/next-level/prereg/orb_in_play.md, frozen 49b90a28).
+rule:
+  range_minutes: 5
+  lookback: 14               # sessions, for relative volume and for the average true range
+  min_price: 5.0             # unadjusted previous close, USD
+  min_atr: 0.50              # unadjusted, USD
+  stop_atr: 0.10
+  entry_last_before_close: 12  # last trigger bar 15:48 (12 minutes before the close)
+  stop_last_before_close: 11   # last trigger bar 15:49
+grid: {max_names: [10, 20], min_rel_volume: [1.0, 2.0]}
+rows:
+  wide_stop_atr: 0.25
+  resting_first_minute: 6      # resting orders work from 9:36
+funds: {slots: 2, min_rel_volume: 1.0}
+costs:
+  base_bps: 2.0                # per side on traded value; double = 2x
+  funds_bps: 1.0
+  per_share: 0.0035            # dollars a share a side, the only cost of that row
+account: {equity: 100000.0, min_ticket: 1.0}
+members: {max_store_gap: 0.05}  # a daily-store return further than this from the cross return is not used
+locked_load_from: "2022-10-03"  # warm-up of the locked read
+bootstrap: {draws: 5000, seed: 0}

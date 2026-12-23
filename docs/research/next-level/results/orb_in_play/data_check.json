@@ -1,0 +1,45 @@
+{
+ "window": [
+  "2018-05-21",
+  "2022-12-30"
+ ],
+ "sessions": 1163,
+ "member_days_with_bars": 119232,
+ "members_a_day": 102.521066,
+ "ready_share": 0.99865,
+ "eligible_share": 0.982329,
+ "fewest_eligible_a_day": 95,
+ "sessions_without_names": 0,
+ "closing_cross_missing": 2,
+ "rel_volume_median": 0.780057,
+ "rel_volume_above_1": 0.302796,
+ "rel_volume_above_2": 0.070839,
+ "rel_volume_on_split_days": [
+  0.26,
+  0.4,
+  0.44,
+  0.45,
+  0.49,
+  0.58,
+  0.73,
+  0.83,
+  0.87,
+  0.97,
+  0.99,
+  0.99,
+  1.0,
+  1.13,
+  1.32,
+  1.35,
+  2.07
+ ],
+ "atr_share_of_price_median": 0.027048,
+ "member_returns": {
+  "member_days": 120681,
+  "from_daily_store": 108329,
+  "from_cross_only": 12235,
+  "store_return_rejected": 0,
+  "without_return": 117
+ },
+ "problems": []
+}
