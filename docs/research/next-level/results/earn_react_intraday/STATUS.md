@@ -19,3 +19,11 @@ Why: the parent's universe ends at USD 100M traded a day, and 3,113 of the 3,243
 
 Dropping the band would be a second change beside the entry time (protocol A13: one at a time), and would give at
 most about 309 events, fewer after the 30-slot book. The parent found no drift from the close of day 0 or day 1.
+
+## 24 Dec 2026: second Phase A, on the parent's own universe
+
+The owner approved minute bars for the event windows. Pre-registration written, **not frozen**, no test code, no bar
+opened, no return read: `docs/research/next-level/prereg/earn_react_intraday.md` (hash from `bench.prereg check`).
+It supersedes the stop above, which holds for Nasdaq-100 names only. The entry times lie in the session after the
+reaction day: an entry inside the reaction day would use the day's close through the parent's signal (look-ahead).
+3,540 events: 1,908 in May 2018 to 2022, 1,632 from 2023.
