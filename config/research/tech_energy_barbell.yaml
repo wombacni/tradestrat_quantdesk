@@ -1,0 +1,24 @@
+# tech_energy_barbell: the constants of the frozen rule
+# (docs/research/next-level/prereg/tech_energy_barbell.md). Not tunable: a changed value here is a
+# different rule. The grid, the costs and the periods stay in the front matter of the
+# pre-registration and are read from there.
+
+funds:
+  pair: [XLK, XLE]                # technology, energy
+  sectors: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]   # the nine funds listed since Dec 1998
+  benchmark: SPY
+  shown: QQQ                      # shown only, from March 1999
+
+january: 1                        # the owner's cell; the comparison books reset in this month
+
+past_pair:                        # comparison 5: the pair chosen from past data only
+  lookback: 1260                  # sessions of daily returns
+  first_year: 2003                # first year end with a choice
+
+french:                           # replication set french_12_industries_1926_1998
+  file: 12_industry_portfolios
+  table: vw_returns_monthly
+  pair: [BusEq, Enrgy]
+  industries: [NoDur, Durbl, Manuf, Enrgy, Chems, BusEq, Telcm, Utils, Shops, Hlth, Money, Other]
+  market: Mkt                     # Mkt-RF plus RF of the monthly factor file
+  bps: 5                          # "5 basis points on the traded value at each reset"
