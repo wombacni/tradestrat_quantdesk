@@ -1,0 +1,58 @@
+{
+ "data": {
+  "window": [
+   "2008-03-03",
+   "2018-05-31"
+  ],
+  "sessions": 2581,
+  "sessions_without_fills": 0,
+  "member_days": 176718,
+  "share_with_both_prices": {
+   "2008": 1.0,
+   "2009": 1.0,
+   "2010": 1.0,
+   "2011": 1.0,
+   "2012": 1.0,
+   "2013": 1.0,
+   "2014": 1.0,
+   "2015": 0.99994,
+   "2016": 1.0,
+   "2017": 1.0,
+   "2018": 1.0
+  },
+  "share_lacking": 6e-06,
+  "decisions": 124,
+  "eligible": [
+   54,
+   65.0,
+   83
+  ],
+  "refused_factor_steps": [],
+  "qqq_days_missing": 0,
+  "problems": []
+ },
+ "probes": {
+  "orders": {
+   "ok": true,
+   "passed": true,
+   "reacts": {
+    "night": true,
+    "session": true
+   },
+   "days": [
+    "2010-11-30",
+    "2011-04-29",
+    "2011-05-02",
+    "2013-04-30",
+    "2014-06-30",
+    "2014-10-24",
+    "2016-06-30",
+    "2016-07-29",
+    "2016-08-01",
+    "2017-07-07"
+   ],
+   "month_ends_probed": 6,
+   "differences": []
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "data": {
+  "window": [
+   "2023-01-03",
+   "2026-12-11"
+  ],
+  "sessions": 990,
+  "sessions_without_fills": 0,
+  "member_days": 99072,
+  "share_with_both_prices": {
+   "2023": 0.99996,
+   "2024": 1.0,
+   "2025": 1.0,
+   "2026": 1.0
+  },
+  "share_lacking": 1e-05,
+  "decisions": 48,
+  "eligible": [
+   97,
+   100.0,
+   100
+  ],
+  "refused_factor_steps": [
+   {
+    "ticker": "KDP",
+    "date": "2018-07-10",
+    "factor": 6.2109
+   },
+   {
+    "ticker": "MTCH",
+    "date": "2020-07-01",
+    "factor": 3.502
+   },
+   {
+    "ticker": "QRTEA",
+    "date": "2020-08-28",
+    "factor": 1.1374
+   },
+   {
+    "ticker": "QRTEA",
+    "date": "2020-09-15",
+    "factor": 1.2435
+   },
+   {
+    "ticker": "QRTEA",
+    "date": "2020-11-27",
+    "factor": 1.136
+   },
+   {
+    "ticker": "QRTEA",
+    "date": "2021-11-12",
+    "factor": 1.1422
+   },
+   {
+    "ticker": "VOD",
+    "date": "2023-06-08",
+    "factor": 1.0525
+   },
+   {
+    "ticker": "VOD",
+    "date": "2023-11-22",
+    "factor": 1.054
+   },
+   {
+    "ticker": "VOD",
+    "date": "2024-06-07",
+    "factor": 1.0521
+   }
+  ],
+  "qqq_days_missing": 0,
+  "close_gap_median_bp": 0.000201,
+  "close_gap_above_limit": 0,
+  "share_above_limit": 0.0,
+  "names_above_limit": {},
+  "problems": []
+ },
+ "probes": {
+  "orders": {
+   "ok": true,
+   "passed": true,
+   "reacts": {
+    "night": true,
+    "session": true
+   },
+   "days": [
+    "2024-01-31",
+    "2024-03-28",
+    "2024-12-31",
+    "2025-05-30",
+    "2025-06-02",
+    "2025-07-28",
+    "2026-01-30",
+    "2026-02-02",
+    "2026-03-19",
+    "2026-08-10"
+   ],
+   "month_ends_probed": 5,
+   "differences": []
+  },
+  "bars AAPL": {
+   "ok": true,
+   "differences": [],
+   "reacts": true
+  },
+  "bars MSFT": {
+   "ok": true,
+   "differences": [],
+   "reacts": true
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "id": "night_day",
+ "name": "Nasdaq-100 momentum winners held only overnight",
+ "verdict": "inconclusive",
+ "verdict_text": "Holding the momentum winners only overnight earned less than holding the same stocks all day, although their gains did fall mostly in the night.",
+ "metric": "sharpe",
+ "point": 0.48571118825901344,
+ "lo": -0.45267957543903686,
+ "hi": 1.6468178183529683,
+ "double_cost": -0.010016655320388009,
+ "deflated_sharpe": 0.24246564074353782,
+ "n_trials": 17,
+ "period": [
+  "2018-06-01",
+  "2022-12-30"
+ ],
+ "source": "Local research store: opening and closing auction prices and 1-minute bars of Nasdaq-100 members (Databento, Nasdaq prints), daily closes, T-bill rate FRED DTB3",
+ "run_date": "2026-12-23",
+ "universe": "Nasdaq-100 members as of each monthly decision, best 5, 10 and 20 by 12-1 momentum",
+ "benchmark": "QQQ",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+  "Tier C (cap B). Night only, Sharpe 0.49 in 2018 to 2022 and 0.52 from 2023, after 2 bp a side.",
+  "From 2023: +15.0% a year over T-bills against +26.1% for the same stocks held all day.",
+  "2008 to 2018: +9.3% against +22.4% held all day."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.48571118825901344,
+ "total_sharpe": 0.5479734507812901,
+ "alpha_ann": 0.040848208130035986,
+ "alpha_t": 0.5455744152428822,
+ "beta": 0.45348154532337254,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "Average over the whole pre-registered grid in the development period: no parameter was picked from these days, but the idea was developed knowing them. They are not untouched data.",
+ "execution": "Ranked on closes through the day before the month end; bought each day at the closing auction (order sized on the 15:48 price), sold at the next opening auction.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "family": "sessions",
+ "holdout": {
+  "period": [
+   "2023-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.5218580226149411,
+  "lo": -0.23019758901880213,
+  "hi": 1.3106575954273487,
+  "read_count": 1,
+  "double_cost": 0.17033504666043114,
+  "excess_sharpe": 0.5218580226149411,
+  "total_sharpe": 0.6809845244796703,
+  "alpha_ann": 0.002408941840144137,
+  "alpha_t": 0.02427312632710454,
+  "beta": 0.7157992566905107
+ },
+ "tier": "C",
+ "tier_cap": "B",
+ "criteria_failed": [
+  2,
+  3,
+  4,
+  7
+ ],
+ "criteria_missing": [
+  6,
+  9
+ ],
+ "criteria": {
+  "1": "Passed: published evidence listed, judgement: True.",
+  "2": "Failed: Sharpe 0.49 (95% -0.50 to 1.68), at double cost -0.01, lag 1.",
+  "3": "Failed: alpha t 0.55 against the benchmark (needed 2.0).",
+  "4": "Failed: deflated Sharpe 0.24 on 17 own trials (needed 0.95), overfitting probability not applicable below 8 cells.",
+  "5": "Passed: locked Sharpe 0.52 against 0.49 in development.",
+  "6": "Not shown (evidence missing): 0 of 1 replicate: ndx_daily_opens_2008_2018 (Sharpe 0.68, t 2.64, survivors only: not counted).",
+  "7": "Failed: 100% of the grid positive, largest year 120% of the total excess growth, without the best 10 days -10.0%.",
+  "8": "Passed: declared: True, whole-share Sharpe 0.44.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "confirmatory_p": 0.29273202155561495,
+ "falsifiers_met": [],
+ "result_doc": "docs/research/next-level/results/night_day/RESULT.md",
+ "audit": {
+  "date": "2026-12-23",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier C, holding the momentum winners only overnight earned less than holding the same stocks all day in all three periods, so hold them all day."
+ }
+}

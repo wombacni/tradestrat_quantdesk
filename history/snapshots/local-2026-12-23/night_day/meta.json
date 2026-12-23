@@ -1,0 +1,48 @@
+{
+ "command": "python scripts/nl/tests_night_day/finish_reader.py --record (from the saved paths of run_dev.py, run_locked.py and run_replication.py)",
+ "data_source": "Local research store: opening and closing auction prices and 1-minute bars of Nasdaq-100 members (Databento, Nasdaq prints), daily closes, T-bill rate FRED DTB3",
+ "dataset": "Databento Nasdaq opening and closing cross prices and 1-minute bars (quantdesk/minute_store.py) of members in meta/ndx100_membership.csv; daily store for the ranking, dividends and splits; T-bill",
+ "run_date": "2026-12-23",
+ "git_sha": "5e7165ff8c786bc5957f10219c42450da1e8ca19",
+ "universe": "Nasdaq-100 members as of each monthly decision, best 5, 10 and 20 by 12-1 momentum",
+ "candidate": "night_day",
+ "known_biases": [
+  "Not blind: the desk had read momentum on these members to 2026.",
+  "No quotes: 2 bp a side is an assumption, and the night form trades twice a day.",
+  "The 2008 to 2018 check uses daily opening prices and survivors only."
+ ],
+ "lag": 1,
+ "execution": "Ranked on closes through the day before the month end; bought each day at the closing auction (order sized on the 15:48 price), sold at the next opening auction.",
+ "returns_source": "grid_average path: ret = positions + interest on idle cash - trading cost (total return); ret_2x and ret_gross are the same path at double and at zero trading cost; rf is the T-bill return",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "disclosure": {
+  "checked": false,
+  "instrument_most_days": null,
+  "share_of_days": null,
+  "longest_run_days": null,
+  "licensed_source": true,
+  "rule": "no daily file when one instrument is at least 90% of the exposure on 10% of the days or on 21 days in a row, when the holdings are not known, or when the source is licensed",
+  "publish_daily": false
+ },
+ "costs": {
+  "bps": 2,
+  "borrow_bps": 50,
+  "financing_spread": 0.025
+ },
+ "settings": {
+  "lag": 1,
+  "cash": "tbill",
+  "ppy": 252,
+  "bps": 2,
+  "borrow_bps": 50,
+  "financing_spread": 0.025,
+  "kind": "dev",
+  "execution": null,
+  "eval_start": "2018-06-01",
+  "eval_end": "2022-12-30"
+ },
+ "prereg": "docs/research/next-level/prereg/night_day.md",
+ "prereg_sha256": "6b5a0d48c032606c1876dbfa788bd90752d64a9e5daf33221f50e941ec07f288",
+ "reader": "reader night_day, Sonnet",
+ "result": "docs/research/next-level/results/night_day/RESULT.md"
+}
