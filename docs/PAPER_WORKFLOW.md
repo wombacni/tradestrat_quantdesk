@@ -74,6 +74,10 @@ good enough for this book.
    to `gen2/reconcile.csv` and is the ledger's explicit `unallocated` line, shown on the dashboard.
    Nothing absorbs it silently.
 
+**What the site shows.** Holdings, cash and "money at work" on the Paper board are the broker record above
+(`account.held`); the books' targets are model figures and are labelled as such. Unfilled shares are shown as
+ordered and not filled, never as held.
+
 Files: `ledger.json`, `intents/<day>.json`, `allocations.csv` (every book-level execution and
 cross), `alpaca_<book>.csv` (equity per book from the ledger), `alpaca_fills.csv` (the net orders'
 fills, sleeve `net`), `orders.csv` (final status of every order), `reconcile.csv`, `model_<book>.csv`, `state.json`. Rows carry `generation`

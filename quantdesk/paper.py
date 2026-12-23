@@ -1884,6 +1884,50 @@ def account_view(cfg: dict, gd: Path, books_state: dict, led: dict | None) -> di
     return out
 
 
+def held_view(cfg: dict, gd: Path, led: dict) -> dict:
+    """What the account holds according to the broker record (fills booked into the ledger, plus
+    the unallocated difference of the last reconciliation), valued at the ledger's closes of
+    ``asof``. The books' targets (model) are a different thing: ``account.net``."""
+    px, loose = led.get("px", {}), led.get("unallocated", {})
+    totals = L.ledger_totals(led)
+    equity = sum(L.unit_equity(led, u, px) for u in led["units"])
+    rows = []
+    for s in sorted({*totals, *loose}):
+        qty = totals.get(s, 0.0) + loose.get(s, 0.0)
+        if abs(qty) < 1e-9:
+            continue
+        price = float(px[s]) if _sym_ok(px.get(s)) else None
+        value = None if price is None else qty * price
+        books = {b: L.book_positions(led, b).get(s, 0.0) for b in book_ids(cfg)}
+        rows.append({"symbol": s, "qty": qty, "price": price, "value": value,
+                     "weight": value / equity if value is not None and equity else None,
+                     "books": {b: q for b, q in books.items() if q}})
+    rows.sort(key=lambda r: -(r["value"] or 0.0))
+    # invested and cash are the books' own, adding up to `equity`; unallocated shares are not in it
+    invested = sum(q * float(px.get(s, 0.0)) for s, q in totals.items())
+    reported = None
+    for b in book_ids(cfg):
+        ar = read_rows(gd / f"alpaca_{b}.csv", ALPACA_COLS)
+        if len(ar) and ar["date"].iloc[-1] == led.get("asof"):
+            reported = _f(ar["account_equity"].iloc[-1])
+            if reported is not None:
+                break
+    return {"asof": led.get("asof"), "rows": rows, "equity": equity, "invested": invested,
+            "cash": equity - invested, "broker_equity": reported}
+
+
+def holding_weights(led: dict, book: str, st: dict, asof: str | None) -> list[dict]:
+    """A book's account holdings with their share of the book. A share that was not recorded (a
+    close run with a missing price) is taken from the ledger's close of the same day."""
+    hold = st.get("holdings", [])
+    if not led or asof != led.get("asof"):
+        return hold
+    px = led.get("px", {})
+    eq = L.book_equity(led, book, px)
+    return [h if _f(h.get("weight")) is not None or not (eq and _sym_ok(px.get(h["symbol"])))
+            else {**h, "weight": h["qty"] * float(px[h["symbol"]]) / eq} for h in hold]
+
+
 def open_view(cfg: dict, led: dict | None) -> dict | None:
     """Shares the books asked for and did not get; None when every book is complete."""
     if not led:
@@ -1991,7 +2035,8 @@ def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
             "status": "running" if len(mr) else "waiting for the first close",
             "model": {"nav": _nav_series(mr), "holdings": st_m.get("holdings", []),
                       "trades": model_trades(mr, bid), "cost_bps": bc["cost_bps"]},
-            "alpaca": ({"nav": _nav_series(ar), "holdings": st_a.get("holdings", []),
+            "alpaca": ({"nav": _nav_series(ar),
+                        "holdings": holding_weights(led, bid, st_a, ar["date"].iloc[-1]),
                         "sleeve_equity": st_a.get("sleeve_equity"),
                         "account_equity": _f(ar["account_equity"].dropna().iloc[-1])
                         if ar["account_equity"].notna().any() else None,
@@ -2014,7 +2059,8 @@ def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
                             "history": cfg["alpaca"]["history_feed"]},
             "approval": {"approved_books": sum(1 for s in status.values() if s["active"]),
                          "books": len(status)},
-            "account": {**account_view(cfg, gd, bstate, led), "open": missing},
+            "account": {**account_view(cfg, gd, bstate, led), "open": missing,
+                        "held": held_view(cfg, gd, led) if led else None},
             "archive": archive_gen1(hist),
             "notes": [*([open_note(missing)] if missing else []),
                       "Six books share ONE Alpaca paper account, each with an equal sleeve at the "

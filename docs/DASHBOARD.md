@@ -199,6 +199,11 @@ closed below 760 px and open above).
   and the views say "The chart appears after the second close." Later a book with fewer closes than that is named
   under the chart. A book's view: NAV of model, Alpaca paper account and benchmark, holdings,
   signals, fills with slippage, momentum leaders, notes.
+  **Account and model are kept apart.** "Account", "In the account" and "Money at work" come from the broker record
+  (`account.held`: shares, value at the close, cash), with the date of that close; returns of the rule sets are marked
+  "model". While ordered shares are not filled the headline says so, and each book tile shows its own number. The
+  Positions tab lists what is held, what is ordered and not filled, and, separately, what the books target (model).
+  A paper file that could not be loaded is tried again when the tile or board is shown again.
 
 ## Globe and exchanges
 
@@ -600,7 +605,10 @@ built from the committed files, benchmarks fetched at build time):
     "crossing_last_run": [{ "date", "symbol", "buy", "sell", "crossed", "net" }],
     "unallocated": [{ "symbol", "qty" }], "unallocated_value": 0.0,
     "ledger_asof": "...", "equity": 100000.0, "initial_equity": 100000.0,
-    "positions": [{ "symbol", "qty", "books": { "<book>": 10 } }] },
+    "positions": [{ "symbol", "qty", "books": { "<book>": 10 } }],
+    "open": null | { "asof", "shares", "books": { "<book>": { "<symbol>": 10 } } },
+    "held": null | { "asof", "equity", "invested", "cash", "broker_equity",
+        "rows": [{ "symbol", "qty", "price", "value", "weight", "books": { "<book>": 3 } }] } },
   "archive": null | { "generation": 1, "note": "...", "books": [{ "id", "first", "last", "rows", "return" }] },
   "notes": ["..."],
   "books": [ {
@@ -626,7 +634,10 @@ built from the committed files, benchmarks fetched at build time):
   `alpaca.holdings` market value over the book's equity. `account.net` / `overlap` are in shares of
   the ACCOUNT from the model holdings times each sleeve: where several books want the same
   name (the core book overlaps its components by design) the totals show what the netted account
-  holds and `crossing_last_run` which shares swapped between books at the close.
+  is meant to hold (targets, not holdings) and `crossing_last_run` which shares swapped between books at the close.
+- `account.held` is the account as recorded from the broker: ledger shares (from the actual fills) plus the
+  unallocated difference of the last reconciliation, valued at the closes of `asof`; `cash + invested = equity`,
+  both from the books' ledger; `broker_equity` is Alpaca's own figure at that record run.
 - `signals`: momentum and rotation books `{ rebalance_today, next_rebalance, target: [{symbol,
   weight}], universe_size }`; reversal book `{ signals: [{symbol, ibs, entry, hold, weight}] }`; core
   book `{ rebalance_today, next_rebalance, weights: [{component, weight}] }`.

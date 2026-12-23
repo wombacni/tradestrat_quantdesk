@@ -33,6 +33,12 @@ export function headline(d) {
   const state = stateOf(d), n = d?.books?.length || 0, sets = `${word(n)} rule ${n === 1 ? "set" : "sets"}`;
   if (state === "missing") return "The paper book is not in this build.";
   if (state === "waiting") return `First close pending for ${sets}.`;
+  // unfilled orders come first: a return of the model says nothing about an account that holds little
+  const held = heldOf(d), waiting = d.account?.open?.shares;
+  if (held && isNum(waiting) && waiting > 0) {
+    const have = held.rows.length;
+    return `The account holds ${have ? `${word(have)} ${have === 1 ? "stock" : "stocks"}` : "no stock"}; ${waiting.toLocaleString("en-US")} ordered shares are not filled.`;
+  }
   const closes = closesOf(d), rows = d.books.map(returnsOf).filter((r) => r.ahead != null);
   if (closes < 2) return `First close recorded${d.asof ? ` on ${dLong(d.asof)}` : ""}. Returns count from here.`;
   if (!rows.length) return `${closes} closes recorded, no benchmark prices to compare with yet.`;
@@ -80,7 +86,9 @@ export function gapOf(b) {
 /** Share of the book that is invested, in the model and in the account (null: no closes, no account). */
 export function investedOf(b) {
   const total = (a) => (a || []).reduce((s, h) => s + (isNum(h.weight) ? h.weight : 0), 0);
-  return { model: hasRows(b) ? total(b.model?.holdings) : null, alpaca: b.alpaca ? total(b.alpaca.holdings) : null };
+  // a holding without a recorded share makes the account figure unknown, never zero
+  const known = (b.alpaca?.holdings || []).every((h) => isNum(h.weight));
+  return { model: hasRows(b) ? total(b.model?.holdings) : null, alpaca: b.alpaca && known ? total(b.alpaca.holdings) : null };
 }
 
 // ------------------------------------------------------------------ holdings, fills, account
@@ -100,7 +108,39 @@ export function missingText(d) {
   const n = d?.account?.open?.shares;
   return isNum(n) && n > 0 ? `${n.toLocaleString("en-US")} ordered ${n === 1 ? "share" : "shares"} not filled yet` : "";
 }
-/** The shared account: net positions, names of several books, crossed shares, unallocated shares, equity. */
+/** "$1,247". */
+export const usd = (v) => (isNum(v) ? `$${Math.round(v).toLocaleString("en-US")}` : "–");
+export const shares = (n) => `${n.toLocaleString("en-US")} ${Math.abs(n) === 1 ? "share" : "shares"}`;
+/** What the account really holds (broker record at the close of `asof`), or null in a build without it. */
+export const heldOf = (d) => d?.account?.held || null;
+/** Ordered and not filled, per symbol: [{ symbol, qty, books: {id: qty} }], most shares first. */
+export function openOf(d) {
+  const by = new Map();
+  for (const [book, list] of Object.entries(d?.account?.open?.books || {})) {
+    for (const [symbol, qty] of Object.entries(list)) {
+      const row = by.get(symbol) || { symbol, qty: 0, books: {} };
+      row.qty += qty;
+      row.books[book] = qty;
+      by.set(symbol, row);
+    }
+  }
+  return [...by.values()].sort((x, y) => Math.abs(y.qty) - Math.abs(x.qty) || x.symbol.localeCompare(y.symbol));
+}
+/** Shares one book still waits for. */
+export const openShares = (d, id) => Object.values(d?.account?.open?.books?.[id] || {}).reduce((s, q) => s + Math.abs(q), 0);
+
+/** Calls `run` once, when `el` comes into view again after having been out of it (a board left and reopened). */
+export function whenShownAgain(el, run) {
+  if (typeof IntersectionObserver === "undefined") return;
+  let gone = false;
+  const seen = new IntersectionObserver((entries) => {
+    if (!entries.at(-1).isIntersecting) gone = true;
+    else if (gone) { seen.disconnect(); run(); }
+  });
+  seen.observe(el);
+}
+
+/** The shared account: what the books target together (`net`, model), names of several books, crossed shares, unallocated shares, equity. */
 export function accountOf(d) {
   const a = d?.account || {};
   return {

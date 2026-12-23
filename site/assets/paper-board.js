@@ -2,14 +2,15 @@
 // phone); the rest draws them. All figures and words come from paper-data.js. Paper money only.
 import { registerBoard } from "./router.js";
 import { tile } from "./tiles.js";
-import { viz } from "./viz.js";
+import { viz, mountViz } from "./viz.js";
 import { bookLines } from "./charts.js";
-import { esc, isNum, fPct, fSgnPct, dLong, infoBtn } from "./lab-kit.js";
+import { esc, isNum, fPct, fSgnPct, dLong, dShort, infoBtn } from "./lab-kit.js";
 import {
   loadPaper, PAPER_TAG, bookLabel, shortBook, bookHref, isPending, hasRows, startWord, statusPill, stateOf, closesOf,
   headline, returnsOf, tone, rankList, bookSeries, allSeries, gapOf, investedOf, allFills, accountOf, aboutHtml,
+  usd, shares, heldOf, openShares, whenShownAgain,
 } from "./paper-data.js";
-import { bookMini, gapRows, workColumns, positionBars, fillDots } from "./charts-paper.js";
+import { bookMini, gapRows, workColumns, fillDots } from "./charts-paper.js";
 import { missingText } from "./paper-data.js";
 
 // ------------------------------------------------------------------ layout
@@ -48,7 +49,7 @@ export function layout(d) {
   }
 
   const acc = accountOf(d);
-  const gap = books.some((b) => gapOf(b)), pos = acc.net.length > 0 || acc.unallocated.length > 0;
+  const gap = books.some((b) => gapOf(b)), pos = !!heldOf(d) || acc.unallocated.length > 0;
   const money = acc.equity != null, fills = allFills(d).length > 0;
   const lines = 12 - (gap ? 3 : 0) - (pos ? 3 : 0);
   const bottom = 5 + Math.ceil(n / 6) * 2;
@@ -67,7 +68,6 @@ export function layout(d) {
 const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 const word = (n) => WORDS[n] || String(n);
 const KIND = { ndx_momentum: "Momentum", rotation: "Rotation", etf_reversal: "Reversal", portfolio: "Mix of three" };
-const usd = (v) => `$${Math.round(v).toLocaleString("en-US")}`;
 const named = (b) => ({ label: bookLabel(b), name: shortBook(b.name) });
 
 /** A tile at the place layout() gave it. */
@@ -141,19 +141,23 @@ function linesTile(t, d) {
     });
     body = `${viz((w, h) => bookLines(w, h, list))}${rest.length ? `<p class="pb-small pb-rest">${rest.join("")}</p>` : ""}<p class="pb-small">Bold: ahead of its benchmark</p>`;
   }
+  body += '<p class="pb-small">Model: what each set earns if every order fills. Not the account.</p>';
   return put(t, {
-    title, size: "large", href: "#/paper/performance", right: `<span class="mono">day ${days}</span>`,
+    title, size: "large", href: "#/paper/performance", right: `<span class="mono">model · day ${days}</span>`,
     label: `${title}, paper money, day ${days}. Model return since start: ${said}`,
     body,
   });
 }
 
 function accountTile(t, d) {
-  const a = accountOf(d);
+  const a = accountOf(d), h = heldOf(d);
+  const day = h?.asof || a.asof;
+  const split = h ? `Stocks ${usd(h.invested)} · cash ${usd(h.cash)}` : "";
   return put(t, {
     title: "Account", size: "half", cls: "high", href: "#/paper/positions",
-    label: `Account, paper money: ${usd(a.equity)}${a.ret == null ? "" : `, ${fSgnPct(a.ret, 2)} since the start`}`,
-    body: `<div class="pb-money"><p class="pb-equity mono">${usd(a.equity)}</p>${a.ret == null ? "" : `<p class="mono ${tone(a.ret)}">${fSgnPct(a.ret, 2)}</p>`}</div>`,
+    right: day ? `<span class="mono">${dShort(day)} close</span>` : "",
+    label: `Paper account at the close of ${dLong(day)}: ${usd(a.equity)}${a.ret == null ? "" : `, ${fSgnPct(a.ret, 2)} since the start`}${h ? `. ${split}` : ""}`,
+    body: `<div class="pb-money"><p class="pb-equity mono">${usd(a.equity)}</p>${a.ret == null ? "" : `<p class="mono ${tone(a.ret)}">${fSgnPct(a.ret, 2)}</p>`}${h ? `<p class="pb-small">Stocks ${usd(h.invested)}<br>Cash ${usd(h.cash)}</p>` : ""}</div>`,
   });
 }
 
@@ -167,7 +171,7 @@ function fillsTile(t, d) {
   });
 }
 
-function bookTile(t) {
+function bookTile(t, d) {
   const b = t.b, r = returnsOf(b), closed = hasRows(b) && r.model != null;
   const wait = isPending(b);
   const label = [
@@ -177,14 +181,16 @@ function bookTile(t) {
     wait ? "awaiting approval" : "",
   ].filter(Boolean).join(", ");
   const series = closed && b.model.nav.length >= 2 ? bookSeries(b) : null;
-  const fig = closed ? `<p class="px mono ${tone(r.model)}">${fSgnPct(r.model, 2)}</p>` : "";
+  const fig = closed ? `<p class="px mono ${tone(r.model)}">${fSgnPct(r.model, 2)}<small class="pb-of">model</small></p>` : "";
+  const waiting = openShares(d, b.id);
   // one close: no line yet, the two figures instead
   const one = `<div class="pb-one">${fig}${b.benchmark ? `<p class="pb-bench mono">${esc(b.benchmark)} ${fSgnPct(r.benchmark, 2)}</p>` : ""}</div>`;
   return put(t, {
     title: bookLabel(b), size: "small", cls: "idx pb-book", href: bookHref(b), label,
     right: b.benchmark ? `vs ${esc(b.benchmark)}` : "",
     body: (series ? `${viz((w, h) => bookMini(w, h, series))}${fig}`
-      : closed ? one : `<p class="pb-none">no close yet</p>`) + (wait ? '<p class="pb-small note">awaiting approval</p>' : ""),
+      : closed ? one : `<p class="pb-none">no close yet</p>`) + (waiting ? `<p class="pb-small note">${shares(waiting)} unfilled</p>` : "") +
+      (wait ? '<p class="pb-small note">awaiting approval</p>' : ""),
   });
 }
 
@@ -209,28 +215,31 @@ function workTile(t, d) {
     return `${x.label} ${v == null ? "no close yet" : `${fPct(v, 0)} ${x.alpaca != null ? "account" : "model"}`}`;
   }).join(", ");
   return put(t, {
-    title: "Money at work", size: "wide", href: "#/paper/shortfall", right: model ? "model" : "",
+    title: "Money at work", size: "wide", href: "#/paper/shortfall", right: model ? "model" : "account",
     label: `Money at work, share of each book that is invested: ${said}`,
     body: viz((w, h) => workColumns(w, h, items)),
   });
 }
 
+const HELD_ROWS = 6;
+/** What the account holds (broker record), never the targets: those stand in the view, marked as model. */
 function positionsTile(t, d) {
-  const a = accountOf(d), net = [...a.net].sort((x, y) => y.total - x.total);
-  const un = a.unallocated.length;
-  const said = net.slice(0, 5).map((p) => `${p.symbol} ${fPct(p.total, 1)}`).join(", ");
+  const a = accountOf(d), h = heldOf(d), rows = h?.rows || [];
+  const un = a.unallocated.length, waiting = d.account?.open?.shares || 0;
+  const said = rows.map((p) => `${p.symbol} ${shares(p.qty)}, ${usd(p.value)}`).join("; ");
+  const list = rows.slice(0, HELD_ROWS).map((p) => `<li><b>${esc(p.symbol)}</b><span class="mono">${p.qty.toLocaleString("en-US")} sh</span><span class="mono">${usd(p.value)}</span></li>`).join("");
   return put(t, {
-    title: "Positions", size: "medium", cls: "deep", href: "#/paper/positions",
-    right: `<span class="mono">${net.length}</span> ${net.length === 1 ? "name" : "names"}`,
-    label: `Positions: ${net.length} names after netting${said ? `, largest ${said}` : ""}${un ? `; ${un} unallocated: ${a.unallocated.map((u) => u.symbol).join(", ")}` : ""}`,
-    body: (net.length ? viz((w, h) => positionBars(w, h, net)) : '<div class="viz"></div>') +
-      (un ? `<p class="pb-small down">${un} unallocated</p>` : ""),
+    title: "In the account", size: "medium", cls: "deep", href: "#/paper/positions",
+    right: `<span class="mono">${rows.length}</span> ${rows.length === 1 ? "stock" : "stocks"}`,
+    label: `Held in the paper account at the close of ${dLong(h?.asof || a.asof)}: ${said || "no stock"}${waiting ? `. ${shares(waiting)} ordered and not filled` : ""}${un ? `. ${un} unallocated` : ""}`,
+    body: `<div class="pb-held">${rows.length ? `<ul>${list}</ul>` : "<p>No stock held.</p>"}${rows.length > HELD_ROWS ? `<p class="pb-small">and ${rows.length - HELD_ROWS} more</p>` : ""}` +
+      `${waiting ? `<p class="pb-small note">${shares(waiting)} ordered, not filled</p>` : ""}${un ? `<p class="pb-small down">${un} unallocated</p>` : ""}</div>`,
   });
 }
 
 const RUNNING = { lines: linesTile, account: accountTile, fills: fillsTile, gap: gapTile, work: workTile, positions: positionsTile };
 function tileHtml(state, t, d) {
-  if (t.b) return state === "waiting" ? waitingTile(t, d) : bookTile(t);
+  if (t.b) return state === "waiting" ? waitingTile(t, d) : bookTile(t, d);
   return state === "waiting" ? sleeveTile(t, d) : RUNNING[t.key](t, d);
 }
 
@@ -238,7 +247,7 @@ function tileHtml(state, t, d) {
 function leadHtml(d, state) {
   const h1 = `<h1>${esc(headline(d))}</h1>`;
   if (state === "missing") return `<div class="lead wide pb-lead">${PAPER_TAG}${h1}</div>`;
-  const facts = [d.start ? startWord(d.start) : "", state === "running" && d.asof ? `as of ${dLong(d.asof)}` : "", missingText(d)].filter(Boolean);
+  const facts = [d.start ? startWord(d.start) : "", state === "running" && d.asof ? `figures of the close of ${dLong(d.asof)}, not live` : "", heldOf(d) ? "" : missingText(d)].filter(Boolean);
   return `<div class="lead wide pb-lead">${PAPER_TAG}${h1}
     <p class="pb-facts">${facts.map((f) => `<span>${esc(f)}</span>`).join("")}${infoBtn("pb-about", "Paper book")}</p>
     <div class="info" id="pb-about">${aboutHtml(d)}</div></div>`;
@@ -258,7 +267,10 @@ export function initPaperBoard() {
     path: "#/paper",
     title: "Paper",
     async render(root) {
-      root.innerHTML = boardHtml(await loadPaper().catch(() => null));
+      const d = await loadPaper().catch(() => null);
+      root.innerHTML = boardHtml(d);
+      // a load that failed is not for good: try once more when the board is opened again
+      if (!d) whenShownAgain(root, async () => { await this.render(root); mountViz(root); });
     },
   });
 }
