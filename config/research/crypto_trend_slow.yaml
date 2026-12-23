@@ -1,0 +1,11 @@
+# crypto_trend_slow: constants beside the frozen file (docs/research/next-level/prereg/crypto_trend_slow.md).
+# Channel lengths, costs, periods and cash are read from its front matter; everything inherited from the
+# parent (90 volatility days, 25% target, cap, band, shares) is read from crypto_trend.yaml.
+vol_target_row: 0.50        # labelled row (a)
+warmup_days: 451            # development only, as the parent had (bench/terms.yaml)
+parent_grid: [5, 10, 20, 30, 60, 90, 150, 250, 360]
+other_coins:                # the replication set, chosen on 2021 volume only
+  listed_by: 2020-12-31
+  volume_year: 2021
+  min_median_dollar_volume: 500000
+falsifiers: {loss_points: 0.03, weekday_sharpe: 0.10}
