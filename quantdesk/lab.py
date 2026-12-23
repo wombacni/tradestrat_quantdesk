@@ -27,7 +27,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from . import report, tearsheet
+from . import compare, report, tearsheet
 
 log = logging.getLogger("quantdesk.lab")
 
@@ -450,12 +450,18 @@ def write_lab_json(
     log_path: Path | str = LOG_PATH,
     benchmarks: dict | None = None,
 ) -> dict:
-    """Write ``<out_dir>/lab.json`` and ``<out_dir>/lab/<id>.json``; returns the index payload.
+    """Write ``<out_dir>/lab.json``, ``<out_dir>/lab/<id>.json`` and ``<out_dir>/compare.json``
+    (see ``quantdesk.compare``); returns the index payload.
     The file sizes in bytes are returned as ``payload["_sizes"]`` (not written to the files)."""
     index, sheets = build_all(snap_dir, log_path, benchmarks)
     out = Path(out_dir)
     (out / "lab").mkdir(parents=True, exist_ok=True)
     sizes = {"lab.json": _dump(out / "lab.json", index)}
+    folders = {sid: runs[-1]["folder"] for sid, runs in scan_runs(snap_dir).items()}
+    sizes["compare.json"] = _dump(
+        out / "compare.json",
+        tearsheet.json_safe(compare.build(index["strategies"], folders, benchmarks)),
+    )
     for sid, ts in sheets.items():
         sizes[f"lab/{sid}.json"] = _dump(out / "lab" / f"{sid}.json", ts)
     for old in (out / "lab").glob("*.json"):  # tearsheets of strategies that no longer exist

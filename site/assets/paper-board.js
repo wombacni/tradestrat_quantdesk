@@ -11,6 +11,7 @@ import {
 } from "./paper-data.js";
 import { bookMini, gapRows, workColumns, positionBars, fillDots } from "./charts-paper.js";
 import { missingText } from "./paper-data.js";
+import { addCompareTile } from "./compare.js";
 
 // ------------------------------------------------------------------ layout
 /** `n` tiles in rows of at most `per`, each row sharing the 12 columns out: [{ c, row, w }]. */
@@ -259,6 +260,7 @@ export function initPaperBoard() {
     title: "Paper",
     async render(root) {
       root.innerHTML = boardHtml(await loadPaper().catch(() => null));
+      await addCompareTile(root);
     },
   });
 }
