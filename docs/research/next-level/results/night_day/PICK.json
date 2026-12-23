@@ -1,0 +1,15 @@
+{
+ "id": "night_day",
+ "part": "night",
+ "mean_daily_net_excess_bp": {
+  "night": 3.919541,
+  "session": -4.845389
+ },
+ "cost_bps_per_side": 2.0,
+ "window": [
+  "2018-06-01",
+  "2022-12-30"
+ ],
+ "prereg_sha256": "6b5a0d48c032606c1876dbfa788bd90752d64a9e5daf33221f50e941ec07f288",
+ "code_commit": "cddc5268e3dce1704c0768956e04ee9dece5caaa"
+}

@@ -1,0 +1,34 @@
+{
+ "orders": {
+  "ok": true,
+  "passed": true,
+  "reacts": {
+   "night": true,
+   "session": true
+  },
+  "days": [
+   "2019-08-30",
+   "2019-10-31",
+   "2019-11-01",
+   "2020-08-31",
+   "2021-02-26",
+   "2021-05-24",
+   "2021-12-31",
+   "2022-01-03",
+   "2022-02-22",
+   "2022-08-08"
+  ],
+  "month_ends_probed": 5,
+  "differences": []
+ },
+ "bars AAPL": {
+  "ok": true,
+  "differences": [],
+  "reacts": true
+ },
+ "bars MSFT": {
+  "ok": true,
+  "differences": [],
+  "reacts": true
+ }
+}
