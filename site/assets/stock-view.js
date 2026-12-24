@@ -3,8 +3,9 @@ import { registerView } from "./router.js";
 import { esc, price, clamp, capCls, more } from "./util.js";
 import { icon } from "./icons.js";
 import { linesChart, legendToggles } from "./charts.js";
+import { fullTable, fPrice } from "./full-table.js";
 import {
-  HZ, FAR, state, signed, pts, chg, whole, fixed, dir, far, signedTimes, less, loadIndex, loadFile, byTicker, SECTORS_HREF,
+  HZ, FAR, state, signed, pts, chg, whole, fixed, dir, far, signedTimes, less, loadIndex, loadFile, loadBars, withLines, byTicker, SECTORS_HREF,
   sectorHref, stockHref, synthTag, codeTag, infoButton, seg, bindSeg, hzItems, gauge, noneHtml, closeNote, stockLine, onLists,
   shownSpan, rebase, levels, times2, spanTable, howSized,
 } from "./radar-data.js";
@@ -13,6 +14,32 @@ const REL_INFO = "The share price divided by the sector fund (solid) and by the 
 const FIVE_INFO = `1D, 1W, 1M, 3M and 1Y are 1, 5, 21, 63 and 252 trading days; returns include dividends. Differences and own moves are in percentage points. ${howSized("its sector (or the market)")} The small bar runs to 4×, with marks at 2×.`;
 const RISK_INFO = "<p><b>A normal day</b>: the typical swing from one close to the next over the past month, against the past year. <b>Volatility</b>: where the past month’s swings sit among the past year’s. <b>Beta</b>: how far it usually moves when the market (or sector) moves 1%. <b>Drawdown</b>: distance below the highest close of the past year. <b>Daily range</b>: from the day’s low to its high (an overnight gap counts too), average of 14 days. <b>95% one-day loss</b>: on 19 days in 20 the loss was smaller. <b>Volume</b>: the past week against the 3 months before. <b>Averages</b>: distance to the 50 and 200 day average price, also counted in daily ranges. <b>52-week range</b>: 0% is the low, 100% the high.</p>";
 export const NO_LINE = "No price line today: lines are published only for stocks on one of the sector’s lists.";
+
+const NO_BARS = "No daily prices for this stock in this build: they come with the next update of the radar, after the US close.";
+
+/** The price block of a private build: chart, volume and every daily bar. */
+export const pricesHtml = (bars, block) => block("rd-i-px", "Price", "Explain these prices", "", `<p>Daily prices as traded, adjusted for later splits${bars ? ` (${esc(bars.source)})` : ""}. The last column of the table also counts dividends as reinvested; returns are calculated with it.</p>`,
+  bars ? '<div class="readout" data-v="pxread"></div><div class="rd-plot rd-tall" data-v="px"></div><div class="rd-plot" data-v="vol"></div><div data-v="bars"></div>' : `<p class="sec">${NO_BARS}</p>`);
+
+/** Close with the day's high and low, the volume under it, and the table of all days. */
+export function drawPrices(el, bars, signal) {
+  const $ = (k) => el.querySelector(`[data-v="${k}"]`);
+  if (!bars || !$("px")) return;
+  const n = bars.dates.length, vol = (v) => (v == null ? "–" : v.toLocaleString("en-US"));
+  const read = (i) => {
+    const k = i ?? n - 1;
+    $("pxread").innerHTML = [["", shortDate(bars.dates[k])], ["Open", fPrice(bars.o[k])], ["High", fPrice(bars.h[k])], ["Low", fPrice(bars.l[k])], ["Close", fPrice(bars.c[k])], ["Volume", vol(bars.v[k])]]
+      .map(([a, b]) => `<span>${a ? `${a} ` : ""}<b>${b}</b></span>`).join("");
+  };
+  read(null);
+  linesChart($("px"), { x: bars.dates, xKind: "date", fmt: fPrice, signal, onRead: read, label: "Daily close with the high and low of the day", series: [
+    { name: "Close", values: bars.c, color: "var(--text)", width: 1.6 },
+    { name: "High", values: bars.h, color: "var(--faint)", width: 1 }, { name: "Low", values: bars.l, color: "var(--faint)", width: 1 },
+  ] });
+  linesChart($("vol"), { x: bars.dates, xKind: "date", zero: true, fmt: (v) => `${+(v / 1e6).toPrecision(3)}M`, signal, onRead: read, label: "Shares traded a day, in millions", series: [{ name: "Volume", values: bars.v, color: "var(--sec)", area: true, width: 1 }] });
+  const data = bars.dates.map((d, i) => [d, bars.o[i], bars.h[i], bars.l[i], bars.c[i], bars.v[i], bars.a[i]]).reverse();
+  fullTable($("bars"), { columns: ["date", "open", "high", "low", "close", "volume", "adjusted"], data }, { signal, label: "prices" });
+}
 
 export function fiveHtml(name, row, file, h) {
   const zCell = (z) => {
@@ -73,7 +100,7 @@ function readHtml(withMarket) {
   return `<div class="readout" data-v="read"><span data-v="date"></span>${key("against sector", "solid", "vsec")}${withMarket ? key("against S&amp;P 500", "dash", "vmkt") : ""}</div>`;
 }
 
-export function stockViewHtml(idx, t, name, sec, file, row) {
+export function stockViewHtml(idx, t, name, sec, file, row, bars = null) {
   const h = state.h;
   const block = (id, title, label, right, info, body) => `<section class="rd-block" aria-label="${esc(title)}">
     <div class="rd-h"><h3>${esc(title)}</h3>${infoButton(id, label, title)}${right}</div>
@@ -83,7 +110,8 @@ export function stockViewHtml(idx, t, name, sec, file, row) {
     ${aboutHtml(name, t, row)}
     <div class="rd-bar">${seg("rd-hz", hzItems, h, "Time span", "rd-wide")}</div>
     ${block("rd-i-rel", "Relative line", "Explain this chart", '<span class="rd-r" data-v="linemeta"></span>', `<p>${REL_INFO}</p>`,
-    row.line ? `${readHtml(!!file.line)}<div class="rd-plot rd-tall" data-v="plot"></div>` : `<p class="sec">${NO_LINE}</p>`)}
+    row.line ? `${readHtml(!!file.line)}<div class="rd-plot rd-tall" data-v="plot"></div>` : `<p class="sec">${idx.prices ? NO_BARS : NO_LINE}</p>`)}
+    ${idx.prices ? pricesHtml(bars, block) : ""}
     <div class="rd-pair">
       ${block("rd-i-five", "Five time spans", "Explain these figures", '<span class="rd-r">differences in points</span>', `<p>${FIVE_INFO}</p>`, `<div data-v="five">${fiveHtml(name, row, file, h)}</div>`)}
       ${block("rd-i-risk", "Risk", "Short definitions", "", RISK_INFO, riskHtml(row))}
@@ -131,14 +159,16 @@ async function open(el, { ticker, hz }, ctx) {
   const i = idx.at.get(ticker) ?? byTicker(idx, ticker);
   if (i < 0) return none("Unknown stock", ticker ? `No stock called “${ticker}” in the radar.` : "This address names no stock.");
   const t = idx.stocks.t[i], name = idx.stocks.n[i], sec = idx.sectors[idx.stocks.s[i]];
-  const file = await loadFile(sec.id);
+  const [own, bars, fund, bench] = await Promise.all([loadFile(sec.id), ...[t, sec.id, idx.market.etf].map((x) => (idx.prices?.n ? loadBars(x) : null))]);
   if (ctx.signal.aborted) return;
-  const row = file?.rows.find((r) => r.t === t);
+  // with the daily prices every stock has its lines, not only those on a list
+  const { file, row } = withLines(own, own?.rows.find((r) => r.t === t), bars, fund, bench);
   if (!row) return none(name, `The details for ${name} are not in this build.`);
   if (HZ.includes(hz)) state.h = HZ.indexOf(hz);
 
   ctx.setHead({ title: name, tags: [codeTag(t), ...synthTag(idx)] });
-  el.innerHTML = stockViewHtml(idx, t, name, sec, file, row);
+  el.innerHTML = stockViewHtml(idx, t, name, sec, file, row, bars);
+  drawPrices(el, bars, ctx.signal);
   ctx.replace(`${stockHref(t)}/${HZ[state.h]}`);
   let chart = null, toggles = null;
   const line = () => {

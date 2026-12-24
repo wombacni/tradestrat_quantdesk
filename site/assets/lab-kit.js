@@ -69,6 +69,10 @@ export const sharpeName = (excess) => (excess ? "Sharpe above T-bill" : "Sharpe,
 export const metricName = (s) => (s?.metric === "information_ratio" ? "information ratio" : sharpeName(isExcess(s)));
 export const NO_CURVE = "No daily curve: the daily returns of this book would give away prices that the data licence does not allow us to publish.";
 
+/** Why a record has no daily curve. In a private build nothing is held back: then the file is simply not stored yet. */
+export const whyNoDaily = (t, what = "") => (t.daily_missing ? `${what || "No daily curve: "}the daily returns of this record have not been stored for the site yet.`
+  : what ? `${what}no daily file is published for this record.` : NO_CURVE);
+
 export const STAGES = ["idea", "research", "candidate", "paper", "live", "retired"];
 export const STAGE_LABEL = { idea: "Idea", research: "Research", candidate: "Candidate", paper: "Paper", live: "Live", retired: "Retired" };
 export const PIPELINE_EXPLAIN = "A strategy moves right only after passing the checks of its stage. No stage before Live trades real money.";

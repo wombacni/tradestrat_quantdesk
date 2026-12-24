@@ -3,7 +3,7 @@
 import { esc } from "./util.js";
 import { linesChart, legendToggles } from "./charts.js";
 import { barsChart, readoutHtml } from "./charts-lab.js";
-import { isNum, fNum, fPct, fSgnPct, dir, dLong, yr, disclose, table, card, none, NO_CURVE } from "./lab-kit.js";
+import { isNum, fNum, fPct, fSgnPct, dir, dLong, yr, disclose, table, card, none, whyNoDaily } from "./lab-kit.js";
 
 export const C = { strategy: "var(--s1)", bm: "var(--s8)", ew: "var(--s2)" }; // as the explanations name them
 const lagText = (lag) => (!isNum(lag) ? "" : lag === 0 ? "Lag 0: signal and fill on the same day." : `Lag ${lag}: the fill comes after the data the decision uses.`);
@@ -69,7 +69,7 @@ export function render(root, t, { P, bmName, info, signal }) {
     ${card("Side by side", `<div class="sv-stats"></div>`, { meta: esc(P.label || ""), info: "The same statistics for the strategy, its benchmark and (where the record has it) an equal-weight holding of the same universe, over the period chosen above. Tap the (i) of a row for what it means." })}`;
   const $ = (s) => root.querySelector(s);
 
-  if (!c.dates?.length || !g.strategy) $(".sv-growth").innerHTML = none(held ? NO_CURVE : "No growth curve in this record.");
+  if (!c.dates?.length || !g.strategy) $(".sv-growth").innerHTML = none(held ? whyNoDaily(t) : "No growth curve in this record.");
   else {
     lineBlock($(".sv-growth"), {
       x: c.dates, log: true, spans: spansOf(t), fmt: (v) => (isNum(v) ? `${+v.toPrecision(3)}×` : "–"), signal, cls: "tall", label: "Growth of $1",
@@ -78,6 +78,7 @@ export function render(root, t, { P, bmName, info, signal }) {
         ...(hasBm ? [{ name: bmName, values: g.benchmark, color: C.bm, width: 1.5 }] : []),
         ...(hasEw ? [{ name: "Equal-weight universe", values: g.bench_ew, color: C.ew, width: 1.5 }] : []),
         ...(g.strategy_2x_cost ? [{ name: "Double cost", values: g.strategy_2x_cost, color: C.strategy, width: 1.25, dash: "4 4" }] : []),
+        ...(g.strategy_gross ? [{ name: "Before costs", values: g.strategy_gross, color: "var(--s5)", width: 1.25 }] : []),
       ],
     });
     const w = t.windows || {};
@@ -87,7 +88,7 @@ export function render(root, t, { P, bmName, info, signal }) {
   }
 
   const dd = c.drawdown;
-  if (!c.dates?.length || !dd?.strategy) $(".sv-dd").innerHTML = none(held ? "No drawdown curve: no daily file is published for this record." : "No drawdown curve in this record.");
+  if (!c.dates?.length || !dd?.strategy) $(".sv-dd").innerHTML = none(held ? whyNoDaily(t, "No drawdown curve: ") : "No drawdown curve in this record.");
   else {
     lineBlock($(".sv-dd"), { x: c.dates, zero: true, fmt: (v) => fPct(v, 0), signal, label: "Drawdown", series: [
       { name: "Strategy", values: dd.strategy, color: C.strategy, area: true, width: 1.5 },

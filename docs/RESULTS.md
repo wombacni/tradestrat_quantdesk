@@ -140,7 +140,8 @@ Free-form, but these keys are displayed when present: `command` (how to reproduc
 
 `id, symbol, side, entry_date, exit_date, days, ret, r_multiple, exit_reason, setup`. `ret` is the
 trade's net return on its own capital; `r_multiple` its result in units of initial risk (empty if
-the strategy has no stop). No entry or exit prices.
+the strategy has no stop). No entry or exit prices: they belong in the private repository
+(`write_record(private={"trades": ...})`), and the private site shows them ([HOSTING.md](HOSTING.md)).
 `entry_date` and `exit_date` are required, and at least one of `ret` and `r_multiple` must be filled
 (when `ret` is empty the tearsheet computes win rate and payoff in R). `side` is `long` or `short`.
 If the log belongs to a different parameter set than the `ret` path (for example the full-sample
@@ -177,7 +178,8 @@ of the two. Values are measured on the headline window. The tearsheet derives th
 by linear interpolation, or extrapolation from the last two levels.
 
 Where a cost is charged in points or per share, `ret_2x` and `ret_gross` are left out of
-`returns.csv` (the cost divided by the return would be a price); `meta.returns_source` says so.
+`returns.csv` (the cost divided by the return would be a price); `meta.returns_source` says so. The private repository holds both columns, and the private site shows
+the curves at zero and double cost.
 
 ## Research protocol (applies to every new result)
 

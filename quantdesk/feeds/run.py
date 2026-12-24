@@ -20,6 +20,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .. import private_overlay
 from . import calendar, consensus, planner, validate
 from . import config as cfgmod
 from .adapters.finnhub import Finnhub
@@ -257,7 +258,7 @@ def resolve_all(src: Sources, cache: Cache, now) -> tuple[dict[str, Resolved], l
     quotes = {s: cache.read_quotes(s) for s in SOURCES}
     ttl = src["ttl_min"]
     grace = src["stale_grace_min"]
-    display = bool(src.td["display"])
+    display = private_overlay.displayable(src.td["display"])
     sig: dict = {}
     out: dict[str, Resolved] = {}
     rows: list[dict] = []
@@ -548,7 +549,7 @@ def data_quality(src: Sources, cache: Cache, resolved: dict, srcs: dict, used: s
             "inactive": inactive, "asof_oldest_live": stamps[0] if stamps else None,
             "asof_newest": stamps[-1] if stamps else None, "checked": checked, "ok": ok,
             "flagged": counts, "td_credits_today": ledger.used(), "td_status": td_status,
-            "display": bool(td["display"])}
+            "display": private_overlay.displayable(td["display"])}
 
 
 # ===================================================================== deviation reporting

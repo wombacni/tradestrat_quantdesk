@@ -95,19 +95,22 @@ def test_only_the_withheld_record_gets_private_files(world):
 
 
 def test_without_an_overlay_nothing_changes(world, tmp_path, monkeypatch):
-    """Byte for byte the same with the variable unset, empty, naming a missing folder, naming an
-    overlay without this record, and equal to a build that has never heard of the overlay."""
+    """Byte for byte the same with the variable unset, empty or naming a missing folder, and equal
+    to a build that has never heard of the overlay."""
     snaps, _ = world
     plain = _build(snaps, tmp_path / "plain")
-    empty = tmp_path / "empty"
-    (empty / "records").mkdir(parents=True)
-    for i, value in enumerate(("", str(tmp_path / "missing"), str(empty))):
+    for i, value in enumerate(("", str(tmp_path / "missing"), str(tmp_path / "public"))):
         monkeypatch.setenv(private_overlay.READ_ENV, value)
+        assert not private_overlay.is_private()
         assert _build(snaps, tmp_path / f"out{i}") == plain
     monkeypatch.setattr(private_overlay, "read_record", report.read_record)
     assert _build(snaps, tmp_path / "old") == plain
     text = "".join(plain.values())
-    assert '"private"' not in text and "entry_price" not in text
+    for word in ("private", "entry_price", "strategy_gross", "cost_paths", "daily_missing",
+                 "no_trade_log", "page_rows", "private_build"):
+        assert f'"{word}"' not in text
+    assert not (tmp_path / "plain" / "lab" / "trades").exists()
+    assert json.loads(plain[f"lab/{OPEN}.json"])["curves"]["sampling"].startswith("weekly")
     sheet = json.loads(plain[f"lab/{HELD}.json"])
     assert sheet["daily_withheld"] and sheet["curves"] is None
     row = next(r for r in json.loads(plain["lab.json"])["strategies"] if r["id"] == HELD)
@@ -121,7 +124,13 @@ def test_with_the_overlay_the_page_is_complete(world, tmp_path, monkeypatch, cap
     with caplog.at_level(logging.INFO):
         full = _build(snaps, tmp_path / "full")
     assert _tree(snaps) == before                      # tracked files are never touched
-    assert full[f"lab/{OPEN}.json"] == plain[f"lab/{OPEN}.json"]
+    # a record that is public keeps its figures; it gets daily points and the path before costs
+    was, now = (json.loads(x[f"lab/{OPEN}.json"]) for x in (plain, full))
+    assert now["curves"]["sampling"] == "daily" and len(now["curves"]["dates"]) == len(DAYS)
+    assert now["curves"]["growth"]["strategy_gross"] and now["no_trade_log"]
+    assert set(now["cost_paths"]["periods"]["oos"]) == {"gross", "net", "double"}
+    assert {k: v for k, v in now.items() if k not in ("curves", "cost_paths", "no_trade_log")} == {
+        k: v for k, v in was.items() if k != "curves"}
     sheet = json.loads(full[f"lab/{HELD}.json"])
     assert sheet["private"] is True and sheet["info"]["daily_file"] is True
     assert "daily_withheld" not in sheet and "withheld_note" not in sheet
@@ -156,8 +165,51 @@ def test_an_unusable_overlay_leaves_the_public_record(world, tmp_path, monkeypat
     plain = _build(snaps, tmp_path / "plain")
     (clone / "records" / "local-2026-12-23" / HELD / name).write_text(text)
     monkeypatch.setenv(private_overlay.READ_ENV, str(clone))
-    assert _build(snaps, tmp_path / "full") == plain
+    sheet = json.loads(_build(snaps, tmp_path / "full")[f"lab/{HELD}.json"])
+    # the page says that nothing is stored yet, instead of that something is held back
+    assert sheet.pop("daily_missing") and sheet.pop("no_trade_log")
+    assert sheet == json.loads(plain[f"lab/{HELD}.json"])
     assert "7.77" not in caplog.text and HELD in caplog.text
+
+
+def test_cost_columns_and_prices_of_a_public_record(world, tmp_path, monkeypatch):
+    """The overlay adds what a public daily file leaves out, and only if it is the same path."""
+    snaps, clone = world
+    folder = snaps / "local-2026-12-23" / OPEN
+    full = _table(2)
+    report.write_record(folder, _summary(OPEN, daily_file=True),
+                        full.drop(columns=["ret_2x", "ret_gross"]), {"source": "made up"},
+                        trades=TRADES.drop(columns=["entry_price", "exit_price"]))
+    plain = _build(snaps, tmp_path / "plain")
+    private_overlay.save(clone, folder, full, trades=TRADES)
+    monkeypatch.setenv(private_overlay.READ_ENV, str(clone))
+    sheet = json.loads(_build(snaps, tmp_path / "full")[f"lab/{OPEN}.json"])
+    assert sheet["private"] and not sheet["cost_paths"]["missing"]
+    cost = sheet["cost_paths"]["periods"]["oos"]
+    assert cost["gross"]["cagr"] > cost["net"]["cagr"] > cost["double"]["cagr"]
+    assert cost["net"]["cagr"] == pytest.approx(sheet["periods"]["oos"]["strategy"]["cagr"])
+    index = sheet["trades"]["all"]
+    rows = json.loads((tmp_path / "full" / index["pages"][0]).read_text())
+    first = dict(zip(index["columns"], rows[0], strict=True))
+    assert index["rows"] == 2 and first["symbol"] == "SYNB" and first["entry_price"] == 20.0
+    was = json.loads(plain[f"lab/{OPEN}.json"])
+    assert "entry_price" not in str(was["trades"]) and sheet["periods"] == was["periods"]
+
+
+def test_the_output_folder_keeps_nothing_of_a_private_build(world, tmp_path, monkeypatch):
+    snaps, clone = world
+    out = tmp_path / "site"
+    monkeypatch.setenv(private_overlay.READ_ENV, str(clone))
+    assert private_overlay.begin_site(out) and private_overlay.site_is_private(out)
+    _build(snaps, out)
+    for name in private_overlay.PRIVATE_FOLDERS:
+        (out / name).mkdir(parents=True, exist_ok=True)
+        (out / name / "x.json").write_text("1")
+    monkeypatch.delenv(private_overlay.READ_ENV)
+    assert not private_overlay.begin_site(out) and not private_overlay.site_is_private(out)
+    assert not any((out / name).exists() for name in private_overlay.PRIVATE_FOLDERS)
+    text = "".join(_build(snaps, out).values())
+    assert '"private"' not in text and "entry_price" not in text
 
 
 def test_a_daily_file_in_public_is_never_replaced(world, monkeypatch):

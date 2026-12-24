@@ -63,6 +63,23 @@ export function prepare(d) {
 export const loadIndex = () => loadRadar().then((d) => (d ? prepare(d) : null));
 export const loadFile = (id) => getJSON(`data/radar/${id}.json`).catch(() => null);
 
+/** Daily bars of a stock or fund; only a private build has them (idx.prices). */
+export const loadBars = (t) => getJSON(`data/radar/prices/${encodeURIComponent(t)}.json`).catch(() => null);
+
+/** The relative lines drawn from the daily prices, on every session of the past year; unchanged without them. */
+export function withLines(file, row, bars, fund, bench) {
+  if (!file || !row || !bars || !fund || !bench) return { file, row };
+  const at = (b) => new Map(b.dates.map((d, i) => [d, b.a[i]]));
+  const own = at(bars), sector = at(fund), market = at(bench);
+  const all = bench.dates.filter((d) => d <= bars.dates.at(-1));
+  const line = (a, b, dates) => rebase(dates.map((d) => (a.get(d) > 0 && b.get(d) > 0 ? a.get(d) / b.get(d) : null)));
+  const both = (a, b) => ({ d: line(a, b, all.slice(-(SESSIONS[3] + 1))), w: line(a, b, all.slice(-(SESSIONS[4] + 1))) });
+  return {
+    file: { ...file, days: all.slice(-(SESSIONS[3] + 1)), weeks: all.slice(-(SESSIONS[4] + 1)), line: both(sector, market) },
+    row: { ...row, line: both(own, sector) },
+  };
+}
+
 /** "over the past month"; old data names its date instead of "the last session" and "the past". */
 export const over = (idx, h) => (idx.stale ? `${["on", "in the week to", "in the month to", "in the 3 months to", "in the year to"][h]} ${day(idx.asof)}` : OVER[h]);
 export const was = (idx) => (idx.stale ? "was" : "is");

@@ -1,6 +1,6 @@
 // Robustness tab of a strategy: folds, parameter sensitivity, choice years vs later years, costs, deflated Sharpe.
 import { esc, capCls, more } from "./util.js";
-import { isNum, fNum, fPct, yr, thousands, METRIC, card, none, isExcess, DSR_EXPLAIN, dsrHot } from "./lab-kit.js";
+import { isNum, fNum, fPct, table, yr, thousands, METRIC, card, none, isExcess, DSR_EXPLAIN, dsrHot } from "./lab-kit.js";
 import { barsChart, pointsChart, heatTable, bindHeat, heatStyle, readoutHtml } from "./charts-lab.js";
 
 const pv = (v) => (v == null ? "none" : typeof v === "number" ? String(+v.toFixed(4)) : String(v).replace(/_/g, " ")); // null: the setting is off
@@ -23,10 +23,25 @@ export function render(root, t, c) {
       ${card("Trading costs", `<div class="sd-costs">${costs.body}</div>`, { meta: costs.meta, info: costs.info })}
       ${dsrCard(t)}
     </div>
+    ${costPaths(t, sharpeLabel)}
   </div>`;
   sens?.bind?.(root, signal);
   scatter.bind?.(root, signal);
   costs.bind?.(root, signal);
+}
+
+/** The same daily path before costs, after costs and at double cost (private build only). */
+export function costPaths(t, sharpeLabel) {
+  const c = t.cost_paths;
+  if (!c) return "";
+  const names = { gross: "before costs", net: "after costs", double: "at double cost" }, kinds = Object.keys(names);
+  const figures = [["CAGR", "cagr", fPct], [sharpeLabel, isExcess(t.info) ? "sharpe_excess" : "sharpe", fNum], ["Max drawdown", "max_drawdown", fPct], ["Total return", "total_return", fPct]];
+  const body = Object.entries(c.periods).map(([k, p]) => `<h4 class="sd-cph">${esc(t.periods[k]?.label || k)}</h4>${table({
+    head: ["", ...kinds.map((x) => names[x][0].toUpperCase() + names[x].slice(1))],
+    rows: figures.map(([label, key, f]) => ({ cells: [label, ...kinds.map((x) => (p[x] ? f(p[x][key]) : "–"))] })), cls: "cmp",
+  })}`).join("");
+  const gone = c.missing.length ? `<p class="sv-foot">The path ${c.missing.map((x) => names[x]).join(" and ")} was never computed for this record.</p>` : "";
+  return card("Before and after costs", body + gone, { meta: "the same trades", info: "The daily returns of this record with no trading cost, with the cost assumed in the test, and with twice that cost. The curves are on the Overview tab. The gap between the first two columns is what trading takes away." });
 }
 
 // ------------------------------------------------------------------ walk-forward folds

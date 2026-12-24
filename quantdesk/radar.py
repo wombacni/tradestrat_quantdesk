@@ -5,8 +5,9 @@ docs/SECTOR_RADAR.md; method and limits: docs/MARKET.md section 5; parameters: c
 
 ``python -m quantdesk.radar build`` downloads the S&P 500 members and writes the radar into the
 market cache; ``python -m quantdesk.radar publish --out site/data`` copies it to the site. No raw
-price history is written anywhere: the cache is pushed to a public branch, so it holds figures,
-the last close and rebased lines of listed stocks only.
+price history is written there: the cache is pushed to a public branch, so it holds figures,
+the last close and rebased lines of listed stocks only. The downloaded bars are kept in
+``data/cache`` (git-ignored); only a private build puts them on the site (``radar/prices``).
 """
 
 from __future__ import annotations
@@ -28,8 +29,8 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from . import full_data, private_overlay, store, universe
 from . import risk_metrics as rm
-from . import store, universe
 from .feeds import calendar
 from .providers import normalise_ticker
 from .providers.yahoo import YahooProvider, _split_batch
@@ -41,6 +42,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "radar.yaml"
 NAMES = ROOT / "config" / "names.yaml"
 DEFAULT_CACHE = "history/market_cache/radar"
+BARS = "data/cache/radar_bars.parquet"            # never in the market cache, which is public
+BAR_FIELDS = ["open", "high", "low", "close", "volume", "close_raw"]
 EXCHANGE = "XNYS"
 RISK_KEYS = ["beta", "betam", "vol21", "vol252", "volp", "ewma", "dn", "atr", "dd", "mdd", "p52",
              "var95", "rv", "rvz", "volz", "d50", "d200", "a50", "a200"]
@@ -1168,11 +1171,31 @@ def _warn(message: str) -> None:
         print(f"::warning::sector radar: {message}")
 
 
+def save_bars(path: str | Path, frames: dict) -> None:
+    """Keep the bars of a build for the private site (see :data:`BARS`)."""
+    parts = [f[BAR_FIELDS].assign(ticker=t) for t, f in frames.items() if f is not None and len(f)]
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    pd.concat(parts).rename_axis("date").reset_index().to_parquet(tmp, index=False)
+    os.replace(tmp, path)
+
+
+def load_bars(path: str | Path = BARS) -> dict:
+    """``{ticker: bars}`` of the last build on this machine; empty when there are none."""
+    path = Path(path)
+    if not path.is_file():
+        return {}
+    table = pd.read_parquet(path)
+    return {t: g.drop(columns="ticker").set_index("date") for t, g in table.groupby("ticker")}
+
+
 def build(cache_dir: str | Path = DEFAULT_CACHE, cfg: dict | None = None, source: str = "yahoo",
           if_missing: bool = False, force: bool = False, now=None, get=http_get,
-          fetch=fetch_prices) -> dict:
+          fetch=fetch_prices, bars: str | Path | None = None) -> dict:
     """Build the radar into ``cache_dir``. Returns ``{ok, built, message, ...}``; a failure
-    keeps the last good files and records why in ``status.json``."""
+    keeps the last good files and records why in ``status.json``. ``bars``: also keep the
+    downloaded bars in this file."""
     cfg = cfg or load_config()
     cache_dir, ts = Path(cache_dir), _now(now)
     current = cache_dir / "current"
@@ -1212,6 +1235,11 @@ def build(cache_dir: str | Path = DEFAULT_CACHE, cfg: dict | None = None, source
             _warn(f"index.json is {size / 1000:.0f} KB (limit 80 KB)")
         write_set(files, current)
         _atomic_text(cache_dir / "state.json", _dumps(state))
+        if bars is not None:
+            try:                                    # the radar itself does not need them
+                save_bars(bars, frames)
+            except Exception as exc:
+                log.warning("bars not kept: %s", type(exc).__name__)
         message = (f"radar of {target}: {info['used']} of {info['companies']} companies in "
                    f"{time.monotonic() - started:.0f}s")
         _atomic_text(cache_dir / "status.json",
@@ -1255,12 +1283,30 @@ def publish(out: str | Path, cache_dir: str | Path = DEFAULT_CACHE, cfg: dict | 
     return True
 
 
-def for_site(out: str | Path, source: str, cache_dir: str | Path = DEFAULT_CACHE) -> None:
-    """Called by the pipeline: synthetic data for the synthetic build, else the cached radar."""
+def for_site(out: str | Path, source: str, cache_dir: str | Path = DEFAULT_CACHE,
+             bars: str | Path = BARS) -> None:
+    """Called by the pipeline: synthetic data for the synthetic build, else the cached radar. A
+    private build adds the daily bars of every stock and fund of the radar."""
     if source == "synthetic":
         build_synthetic(Path(out) / "radar", load_config())
-    else:
-        publish(out, cache_dir)
+    elif not publish(out, cache_dir):
+        return
+    if private_overlay.is_private():
+        frames = synthetic_inputs(load_config())[1] if source == "synthetic" else load_bars(bars)
+        add_prices(Path(out), frames, source)
+
+
+def add_prices(out: Path, frames: dict, source: str) -> None:
+    """Write the bars below ``<out>/radar/prices`` and say so in the index (``prices``; its ``n`` is
+    0 when no build on this machine has kept any yet)."""
+    path = out / "radar" / "index.json"
+    index = json.loads(path.read_text())
+    known = {*index["stocks"]["t"], index["market"]["etf"], *(s["id"] for s in index["sectors"])}
+    index["prices"] = full_data.write_bars(
+        out, {t: f for t, f in frames.items() if t in known},
+        "synthetic" if source == "synthetic" else "Yahoo Finance daily bars")
+    _atomic_text(path, _dumps(index))
+    log.info("private radar: daily bars of %d stocks and funds", index["prices"]["n"])
 
 
 # ============================================================================ synthetic
@@ -1330,6 +1376,7 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--if-missing", action="store_true", help="only if there is no radar yet")
     b.add_argument("--force", action="store_true", help="rebuild even if up to date")
     b.add_argument("--source", default="yahoo", choices=["yahoo", "synthetic"])
+    b.add_argument("--bars", default=BARS, help="where the downloaded bars are kept")
     b.add_argument("--strict", action="store_true", help="exit 1 if the build failed")
     p = sub.add_parser("publish", help="copy the cached radar to the site data")
     p.add_argument("--out", default="site/data")
@@ -1340,7 +1387,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "publish":
         publish(args.out, args.cache)
         return 0
-    res = build(args.cache, source=args.source, if_missing=args.if_missing, force=args.force)
+    res = build(args.cache, source=args.source, if_missing=args.if_missing, force=args.force,
+                bars=args.bars)
     log.info("sector radar: %s", res["message"])
     info = res.get("info")
     if info:

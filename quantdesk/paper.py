@@ -54,6 +54,7 @@ import yaml
 
 from . import paper_books as PB
 from . import paper_ledger as L
+from . import private_overlay
 from . import signals as sig
 
 log = logging.getLogger("quantdesk.paper")
@@ -2113,10 +2114,37 @@ def build_paper(cfg: dict, hist: Path | None = None, bench: dict | None = None,
             "books": books}
 
 
+def full_records(cfg: dict, hist: Path | None = None) -> dict:
+    """For the private site: every broker fill with its time and the official close it is measured
+    against, every order with how it ended, and what each model book paid per day. Newest first."""
+    gd = gen_dir(cfg, Path(hist or HISTORY))
+
+    def rows(df: pd.DataFrame, cols: list[str]) -> list[dict]:
+        t = df[[c for c in cols if c in df.columns]].iloc[::-1]
+        return [{k: None if pd.isna(v) else v for k, v in r.items()} for r in t.to_dict("records")]
+
+    fills = read_rows(gd / "alpaca_fills.csv", FILL_COLS)
+    if len(fills):      # the same fill can be on file twice, first without its reference price
+        fills = fills.sort_values("ref_close", na_position="last", kind="stable").drop_duplicates(
+            ["date", "sleeve", "symbol", "side", "qty", "fill_time"]).sort_index()
+    costs = []
+    for b in book_ids(cfg):
+        m = read_rows(gd / f"model_{b}.csv", MODEL_COLS)
+        if len(m):
+            costs.append(m.assign(book=b))
+    costs = pd.concat(costs).sort_values("date", kind="stable") if costs else pd.DataFrame()
+    return {"fills": rows(fills, FILL_COLS),
+            "orders": rows(read_rows(gd / "orders.csv", ORDER_COLS), ORDER_COLS),
+            "model_costs": rows(costs, ["date", "book", "turnover", "gross_ret", "cost", "ret",
+                                        "exposure"])}
+
+
 def cmd_build(cfg: dict, args) -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     data = build_paper(cfg)
+    if private_overlay.site_is_private(out):
+        data["full"] = full_records(cfg)
     jdump(out / "paper.json", data)
     print(f"wrote {out / 'paper.json'} ({len(data['books'])} books, as of {data['asof']})")
     return 0
