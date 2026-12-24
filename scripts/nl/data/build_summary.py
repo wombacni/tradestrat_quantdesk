@@ -78,9 +78,9 @@ DATASETS: dict[str, tuple[str, str, str, str, str]] = {
                            "report_date"),
     "sec_13f": ("limits", "institutional holdings, point in time", "public up to 45 days late",
                 "features", "knowledge_date"),
-    "index_changes_zenodo": ("cross_check_only", "cross-check of membership files",
-                             "not to be used as a source until ruled", "ndx100_month_end",
-                             "date"),
+    "index_changes_zenodo": ("limits", "index membership before 2007 and of other indices",
+                             "checked from 2007 only; licence label doubtful, local only",
+                             "ndx100_month_end", "date"),
     "us_stocks_delisted": ("limits", "stock tests with part of the delisted names",
                            "see the sheet", "", ""),
 }

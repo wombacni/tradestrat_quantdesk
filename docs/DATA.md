@@ -477,7 +477,9 @@ government yield curves with computed constant-maturity bond returns (`ust_gsw`,
 World Bank monthly commodity prices from 1960 (`worldbank_pinksheet`), Cboe put/call ratios to October 2019
 (`cboe_putcall`), and SEC filings as compiled by ZipLime: insider trades, fund holdings and 13F holdings
 (`sec_insider_trading`, `sec_nport_holdings`, `sec_13f`). The bond returns are computed from fitted yields, not traded
-prices. `index_changes_zenodo` is a cross-check of the membership files only and not a source: its workbooks carry a
-commercial vendor's name, so its licence label is doubtful. FINRA's daily short-volume files were not taken: the terms
+prices. `index_changes_zenodo` (index membership changes, Nasdaq-100 from 1995, S&P 400 and 600, Russell) may be
+used with limits by the owner's ruling of 24 Dec 2026: it agrees with the desk's Nasdaq-100 file from 2007 on 99.2% of
+member-days, its earlier years and its other indices cannot be checked here, and its licence label is doubtful (the
+workbooks carry a commercial vendor's name), so it stays local. FINRA's daily short-volume files were not taken: the terms
 forbid automated retrieval. One sheet per set: `docs/research/next-level/data/INDEX.md`.
 
