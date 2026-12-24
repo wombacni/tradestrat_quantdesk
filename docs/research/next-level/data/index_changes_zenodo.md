@@ -1,6 +1,12 @@
 # index_changes_zenodo: index constituent changes (Zenodo 7789601)
 
-**Status: cross-check only, not to be used as a source until ruled.**
+**Status: usable with limits (owner's ruling of 24 Dec 2026).** The owner ruled that the set may be used where the
+desk judges it correct. Where it can be checked it is: from 2007 its Nasdaq-100 membership agrees with the desk's own
+file on 99.2% of member-days after pairing renamed symbols. What cannot be checked here stays unverified and must be
+named as a limit by any test that uses it: Nasdaq-100 membership before February 2007, and the change lists of the
+S&P 400, S&P 600, Russell 1000, 2000 and 3000. Its S&P 500 list agrees with the desk's on 90.1% (mostly renames): for
+the S&P 500 the desk's own file stays the source. The licence doubt below is unchanged: local use only, never
+published, never committed.
 
 Store: `data/store/ext/index_changes_zenodo/`. Build: `build_archive.py download:changes clean:changes check:changes`.
 Retrieved 2026-12-24.

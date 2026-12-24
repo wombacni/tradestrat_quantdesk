@@ -1,0 +1,42 @@
+# x_rs_onset_map: constants of docs/research/next-level/prereg/x_rs_onset_map.md. Not tunable: a changed
+# value is a different map and a new, counted set of cells.
+eligible: {closes: 380, window: 385, sector_others: 3}
+noise: 252                              # sessions of the daily standard deviation
+frames: [21, 63, 126, 252]
+types: [C, H, B, R]
+band: 2.0
+run_threshold: 1.0
+new_high_memory: 5                      # sessions t-4..t
+quiet: {default: 63, short: 21, long: 126}
+one_leg_frame: 126
+thresholds: {frames: [63, 126], values: [0.5, 1.5, 2.0]}
+increasing: {wait: 21, windows: [10, 21, 63, 126], step: 5, ema_start: 379, smoothers: [AVG, EMA, SLP]}
+acceleration: {window: 126, threshold: 1.0}
+level_frame: 126
+ages: {frames: [63, 126], edges: [21, 63, 126], pause: 5}
+momentum: {long: 252, skip: 21, short: 126, groups: 5}
+horizons: [21, 42, 63, 126, 189, 252]
+tested_horizons: [63, 126]
+contrast_horizon: 126
+exits:
+  entries: [[R, 63], [R, 126], [H, 63], [H, 126]]
+  average: [21, 50, 100, 200]
+  fall: [1, 2, 3]
+  time: [21, 63, 126, 252]
+  give_back: [0.3333333333333333, 0.5]
+  give_back_from: 2.0
+  cap: 252
+  after: 63
+durations: {cap: 504, marks: [63, 126, 252], pair: [average_100, fall_2], entry: [R, 63], shuffles: 10000}
+winners: {share: 0.05, before: 126, path: 252, horizon: 252, recent: 21}
+halves:
+  search: [[2005, 2006], [2009, 2010], [2013, 2014], [2017, 2018]]
+  held: [[2007, 2008], [2011, 2012], [2015, 2016]]
+first_year: 2005
+last_year: 2018
+bootstrap: {draws: 10000, seed: 20261224, least_months: 12}
+false_discovery: 0.10
+held_p: 0.10
+placebo_runs: 200
+frequency: {first: "2009-12-31", years: 5, draws: 1000, made_up_panels: 100, thresholds: [0.5, 1.0, 1.5, 2.0]}
+delisting_beside: -0.30

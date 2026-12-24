@@ -69,6 +69,7 @@ initiative; when the owner asks for one, start from the sources named here and f
 | 14 | `earn_react_intraday` on event-window minute bars (added and done 24 Dec 2026) | Done: bars for the event windows bought for 1.61 USD, test run, Tier C, no second version named. | `results/earn_react_intraday/RESULT.md` |
 | 15 | Two faults in the daily store (added 24 Dec 2026) | Found while preparing minute bars: MTCH `close_raw` before 2020-07-01 is 3.502 times the traded price; FOX and FOXA on 12 to 18 March 2019 hold the when-issued new company. | `docs/DATA.md`, "Databento minute bars" |
 | 16 | Databento licence and public results (added 24 Dec 2026) | The licence is internal use. If the owner wants certainty, ask Databento before more results built on its data are shown publicly. | `docs/DATA.md`, "Databento minute bars" |
+| 17 | `rs_onset`, the strategy after the relative-strength map (added 24 Dec 2026) | **Not started; the owner decides after reading the map.** The map (S&P 500 to 2018) found no onset edge and both its falsifiers are met; its advice is not to spend the locked read on it. A new attempt would need smaller companies or a universe with the dead names. | `results/x_rs_onset_map/MAP.md`; knowledge base `x_rs_onset_map` |
 
 Closed, not open points: small-cap quality, futures trend and carry (accepted verdicts); option selling, the VIX
 roll, carry through funds, overnight and calendar effects (explored and not continued). Parked behind its two

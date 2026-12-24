@@ -1,0 +1,240 @@
+{
+ "id": "x_rs_onset_map",
+ "exploratory": true,
+ "tier": null,
+ "data_check": {
+  "first": "2000-01-03",
+  "last": "2018-12-31",
+  "columns": 675,
+  "years": {
+   "2005": {
+    "with_price": 275.4,
+    "eligible": 274.1,
+    "sectors": 11,
+    "smallest_sector": 3
+   },
+   "2006": {
+    "with_price": 289.8,
+    "eligible": 286.2,
+    "sectors": 11,
+    "smallest_sector": 5
+   },
+   "2007": {
+    "with_price": 301.8,
+    "eligible": 297.5,
+    "sectors": 11,
+    "smallest_sector": 7
+   },
+   "2008": {
+    "with_price": 316.2,
+    "eligible": 312.0,
+    "sectors": 11,
+    "smallest_sector": 8
+   },
+   "2009": {
+    "with_price": 330.7,
+    "eligible": 327.9,
+    "sectors": 11,
+    "smallest_sector": 9
+   },
+   "2010": {
+    "with_price": 342.2,
+    "eligible": 341.2,
+    "sectors": 11,
+    "smallest_sector": 10
+   },
+   "2011": {
+    "with_price": 380.8,
+    "eligible": 349.0,
+    "sectors": 11,
+    "smallest_sector": 10
+   },
+   "2012": {
+    "with_price": 394.8,
+    "eligible": 373.7,
+    "sectors": 11,
+    "smallest_sector": 9
+   },
+   "2013": {
+    "with_price": 404.8,
+    "eligible": 399.3,
+    "sectors": 11,
+    "smallest_sector": 12
+   },
+   "2014": {
+    "with_price": 412.5,
+    "eligible": 407.4,
+    "sectors": 11,
+    "smallest_sector": 11
+   },
+   "2015": {
+    "with_price": 425.8,
+    "eligible": 419.3,
+    "sectors": 11,
+    "smallest_sector": 11
+   },
+   "2016": {
+    "with_price": 446.6,
+    "eligible": 438.8,
+    "sectors": 11,
+    "smallest_sector": 11
+   },
+   "2017": {
+    "with_price": 463.2,
+    "eligible": 458.5,
+    "sectors": 11,
+    "smallest_sector": 12
+   },
+   "2018": {
+    "with_price": 485.6,
+    "eligible": 471.5,
+    "sectors": 11,
+    "smallest_sector": 12
+   }
+  },
+  "problems": [],
+  "r2_listed": 7,
+  "r2_repaired": 4
+ },
+ "probe": {
+  "ok": true,
+  "cuts": 4,
+  "moved": []
+ },
+ "calibration": {
+  "panels": 100,
+  "share_p_below_0.05": 0.1018645227505987,
+  "by_family": {
+   "1": 0.07932192547577163,
+   "2": 0.08705994291151284,
+   "3": 0.16841835426813637,
+   "4": 0.14056081443114843
+  },
+  "held_half_share": 0.11185083700817743,
+  "holds_per_panel": 2.53,
+  "limit": 0.08
+ },
+ "verdicts": {
+  "1": {
+   "hint": 16,
+   "holds": 1,
+   "noise": 299
+  },
+  "2": {
+   "hint": 0,
+   "holds": 0,
+   "noise": 22
+  },
+  "3": {
+   "hint": 0,
+   "holds": 0,
+   "noise": 79
+  },
+  "4": {
+   "hint": 0,
+   "holds": 0,
+   "noise": 56
+  }
+ },
+ "holds": 1,
+ "placebo_holds": {
+  "mean": 0.107,
+  "median": 0.0,
+  "p95": 0.0,
+  "max": 19
+ },
+ "carry_over": {
+  "rank_correlation": -0.027801117811732754,
+  "placebo_mean": -0.004097340204482483,
+  "p": 0.6196901549225388
+ },
+ "sector_test": {
+  "statistic": 132159.37890747798,
+  "p": 0.0008999100089991,
+  "rank_correlation": 0.17272727272727276,
+  "differ": true,
+  "sector_means": {
+   "0": {
+    "search": 106.11111111111111,
+    "held": 94.01190476190476,
+    "episodes": 544
+   },
+   "1": {
+    "search": 92.1029411764706,
+    "held": 81.96,
+    "episodes": 271
+   },
+   "2": {
+    "search": 88.58333333333333,
+    "held": 73.16981132075472,
+    "episodes": 184
+   },
+   "3": {
+    "search": 100.6025641025641,
+    "held": 77.85087719298245,
+    "episodes": 533
+   },
+   "6": {
+    "search": 104.57438016528926,
+    "held": 86.05714285714286,
+    "episodes": 415
+   },
+   "7": {
+    "search": 99.97544642857143,
+    "held": 87.97666666666667,
+    "episodes": 672
+   },
+   "8": {
+    "search": 100.13924050632912,
+    "held": 79.04464285714286,
+    "episodes": 255
+   },
+   "9": {
+    "search": 89.25714285714285,
+    "held": 71.33333333333333,
+    "episodes": 152
+   },
+   "11": {
+    "search": 102.41823899371069,
+    "held": 92.28378378378379,
+    "episodes": 494
+   },
+   "12": {
+    "search": 87.96774193548387,
+    "held": 99.8695652173913,
+    "episodes": 122
+   },
+   "14": {
+    "search": 76.81372549019608,
+    "held": 87.27118644067797,
+    "episodes": 241
+   }
+  }
+ },
+ "drift_test": {
+  "early": 93.16916911154983,
+  "late": 93.31693971979456,
+  "difference": 0.147770608244727,
+  "low": -13.401419639587402,
+  "high": 11.547751045227049,
+  "p": 0.9808019198080192,
+  "rolling_median": {
+   "2005-2007": 79.5,
+   "2006-2008": 70.75,
+   "2007-2009": 77.0,
+   "2008-2010": 81.5,
+   "2009-2011": 88.75,
+   "2010-2012": 85.0,
+   "2011-2013": 83.5,
+   "2012-2014": 85.25,
+   "2013-2015": 79.0,
+   "2014-2016": 79.0,
+   "2015-2017": 79.5
+  },
+  "squared_error": {
+   "three_years": 272.33979770729934,
+   "all_years": 251.06330944577707
+  }
+ },
+ "registry_rows": 135
+}
