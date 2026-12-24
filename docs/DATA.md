@@ -85,7 +85,8 @@ Every delivery is checked before it is written; limits in `config/data.yaml`, se
 | The session is still running (before 18:00 New York time) | The day's bar is left out. A half-finished day can no longer become a daily close |
 | A daily move above 40%, a past return the provider changed by more than 1%, a future's settlement outside its range | Written, and noted in `meta/flags.csv`. Such things can be real |
 
-Negative prices of futures and indices are real (crude oil, 20 April 2020) and pass. Tested on 24 Dec 2026 on 3,234
+Negative prices of futures and indices are real (crude oil, 20 April 2020) and pass; the Yahoo adapter itself still
+drops a negative close before it gets here. Tested on 24 Dec 2026 on 3,234
 stocks: given the last days of the same company from another source, the check refused 23, nearly all of them symbols
 that do belong to different companies in the two sources (FB, SBNY, RUBI, AMTD). The files written before 24 Dec 2026
 were not changed by these rules: seven tickers outside the indices still hold negative adjusted closes (VATE, CBIO,
