@@ -101,6 +101,7 @@ returns, cost levels and trades. Neither commits.
 | `PUBLIC_SITE` is changed or deleted | The overlay is refused with a warning, and the site is offered to GitHub Pages again | Set it back to `off` |
 | Cloudflare's monthly limit | The free plan names 500 deployments a month; whether uploads from a workflow count is not stated. The site is rebuilt about 30 times a market day | Deploy less often (close run and code changes only) |
 | Cloudflare Access is removed or its policy changed | The site, private data included, is open to everyone who has the address | Restore the policy (set-up, step 5), then check in a private window |
+| Yahoo changes its interface and the pinned `yfinance` stops working (versions are fixed in `uv.lock` since 24 Dec 2026) | Prices stay old; the fetch step of `pages.yml` and the paper job report missing prices | `uv lock --upgrade-package yfinance`, run the tests, merge |
 | The market clock stops | GitHub's own schedule still starts the runs, often hours late | Start "Market clock" by hand |
 
 A login that has run out makes the page's data requests fail until the page is reloaded. The home-screen app on an iPhone

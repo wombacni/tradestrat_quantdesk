@@ -19,6 +19,8 @@ jobs:
         run: ruff check .
       - name: Unit tests
         run: pytest -q -n auto
+      - name: Tests of the research bench
+        run: pytest -q -n auto -p no:cacheprovider scripts/nl/bench/tests
       - name: Pipeline smoke test (synthetic data, no network)
         run: python -m quantdesk.pipeline --source synthetic --out /tmp/site-data
       # forward paper book (docs/PAPER_WORKFLOW.md): a changed book needs a version bump, its

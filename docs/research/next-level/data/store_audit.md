@@ -76,6 +76,10 @@ suspicious (JPM, T, USB hold the legal successor).
 | DD (to 2017-08) | Dow (54.91 against DuPont's 74.55) | it is Dow |
 | PLD (2003 to 2011-06) | AMB (32.93 against 15.21) | drop |
 
+**Added 24 Dec 2026, missed by the scan:** SW. The membership is right (from 2024-07-08), but the file's rows before that
+day are the thin over-the-counter line of Smurfit Kappa (60.5% of days without a price change), so every look-back to
+mid-2025 was false. Dropped on reading (`config/price_corrections.yaml`).
+
 GENZ is already dropped by `config/ticker_changes.yaml`. The scan cannot see every legal-successor
 splice that keeps name and ticker.
 
