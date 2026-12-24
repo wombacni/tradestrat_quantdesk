@@ -9,6 +9,9 @@
 #   set_value   the level of `date` is `value` (keys open/high/low optional). For index levels,
 #               where close_raw is the level itself, so close_raw is set too.
 #   drop_row    the row of `date` is removed.
+#   drop_before every row before `date` is removed (they are another security's).
+#   scale_raw   close_raw of the days from `since` (if given) to before `date` is multiplied by
+#               `value`; the adjusted prices, and so all returns, stay as they are.
 # Entries for one ticker compose. A date that is not in a file is skipped with a warning.
 #
 # `evidence` starts with `verified` (the value follows from public numbers, see `source`; some
@@ -127,3 +130,17 @@ corrections:
     action: drop_row
     evidence: "verified: the file's only row, open 0 and volume 40, a stub left after the delisting"
     source: "store audit bad_price_ranges"
+
+  # ----------------------------------------------------------- stretches (added 24 Dec 2026)
+  - ticker: SW
+    date: 2024-07-08
+    action: drop_before
+    evidence: "verified: Smurfit Westrock began trading in New York on 8 Jul 2024. The stored rows before are the thin over-the-counter line of Smurfit Kappa: 60.5% of days without a price change, median volume 0. As a look-back they gave the index member a false volatility and momentum until mid-2025"
+    source: "membership file (SW from 2024-07-08, WRK before); Alpaca minute and daily bars (compared 24 Dec 2026)"
+  - ticker: MTCH
+    since: 2015-11-19
+    date: 2020-07-01
+    action: scale_raw
+    value: 0.28555111
+    evidence: "verified: close_raw is 3.502 times the price as traded on all 1,131 shared days from 2016 to 30 Jun 2020 (median ratio 3.50200), because Yahoo books the separation from IAC as a split. Returns are right. Value = 1 / 3.502"
+    source: "Alpaca unadjusted daily closes, e.g. 30 Jun 2020: 107.05 against 374.89 stored"

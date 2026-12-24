@@ -28,16 +28,17 @@ class FakeProvider:
 
     def daily(self, tickers, start, end=None):
         self.daily_calls.append((list(tickers), start))
-        idx = pd.bdate_range(start, "2026-12-11")
+        full = pd.bdate_range("2015-01-01", "2026-12-11")      # one history, whatever is asked
+        idx = full[full >= start]
         for t in tickers:
             if t.startswith("DEAD"):
                 self.errors[t] = "delisted"
                 continue
             rng = np.random.default_rng(sum(map(ord, t)))
-            c = 50 * np.exp(np.cumsum(rng.normal(0.0003, 0.012, len(idx))))
+            c = 50 * np.exp(np.cumsum(rng.normal(0.0003, 0.012, len(full))))
             yield t, pd.DataFrame({"open": c * 0.999, "high": c * 1.01, "low": c * 0.99,
-                                   "close": c, "volume": rng.uniform(1e6, 5e6, len(idx)),
-                                   "close_raw": c * 1.1}, index=idx)
+                                   "close": c, "volume": rng.uniform(1e6, 5e6, len(full)),
+                                   "close_raw": c * 1.1}, index=full).loc[idx]
 
     def intraday(self, symbol, start, end, market):
         tz = "Europe/Berlin" if market == "EU" else "America/New_York"

@@ -1,0 +1,9 @@
+code,dataset,files,bytes,sha256,recorded,note
+daily@705ab3f5,daily,6153,713105765,705ab3f57223b1622873775c03e63183d4d3b4b877ce2138906fcdf712c22df8,2026-12-24T18:59:09Z,state after the downloads of 24 Dec 2026
+alpaca_daily@1bd0f57e,alpaca_daily,11313,840314175,1bd0f57e3f18ebcb684920b2d7c99802cf7aad4f59476d231e82163f34f26b70,2026-12-24T18:59:11Z,state after the downloads of 24 Dec 2026
+us_stocks_delisted@720612c3,us_stocks_delisted,12,544281833,720612c3576893fc45e60fc69f26c93d23e4c291c5e295129d0774439e9d7008,2026-12-24T18:59:11Z,state after the downloads of 24 Dec 2026
+etf_daily@64f37c8a,etf_daily,4,192569645,64f37c8a521f238b152cc9719896a2f2b23d81ad8cb5a2ee61ade1c28ebb431a,2026-12-24T18:59:11Z,state after the downloads of 24 Dec 2026
+alpaca_minutes@360aad11,alpaca_minutes,10528,24122927536,360aad11f969bb54f2bd9e66109e967a31e827c7c70c57157cc4743ba3b09cf6,2026-12-24T18:59:18Z,state after the downloads of 24 Dec 2026
+databento@21ad374a,databento,189,2577773256,21ad374af7baec5bb09b3c8c3ac8172ede352131f0816f1d327ddbebcff1ffd4,2026-12-24T18:59:18Z,state after the downloads of 24 Dec 2026
+intraday@9deea198,intraday,36,90217679,9deea198d491ae325a5e8a0d152490aa452b7a5f979af6401a804ea38cf140f5,2026-12-24T18:59:18Z,state after the downloads of 24 Dec 2026
+rates@31550498,rates,1,290371,31550498f32ac0435a058e024e55052fef2b2316fb9e702210dd223d25ad2b8e,2026-12-24T18:59:18Z,state after the downloads of 24 Dec 2026

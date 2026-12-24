@@ -23,7 +23,8 @@ def summary(returns: pd.Series, weights: pd.DataFrame | None = None,
     cagr = float((1 + total) ** (1 / years) - 1) if years > 0 and total > -1 else float("nan")
     vol = float(r.std() * np.sqrt(TRADING_DAYS))
     sharpe = float(r.mean() / r.std() * np.sqrt(TRADING_DAYS)) if r.std() > 0 else 0.0
-    downside = r[r < 0].std() * np.sqrt(TRADING_DAYS)
+    # downside deviation with target 0: over all days, as in quantdesk/tearsheet.py
+    downside = float(np.sqrt((r.clip(upper=0) ** 2).mean()) * np.sqrt(TRADING_DAYS))
     sortino = float(r.mean() * TRADING_DAYS / downside) if downside > 0 else 0.0
     dd = drawdown(r)
     mdd = float(dd.min())

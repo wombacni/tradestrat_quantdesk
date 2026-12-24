@@ -201,6 +201,10 @@ the curves at zero and double cost.
    say so in `meta.json` (`execution`) and give the lag-1 result next to it. Records of the lag-1
    rerun carry `lag: 1` in `summary.json` and `meta.json`. The VIX closes at 16:15 ET, so VIX(t-1)
    is the latest usable value.
+   **Data version.** A run on the local store names the state of the data it read: the code from
+   `python scripts/data_version.py record <dataset>` (for example `alpaca_daily@1bd0f57e`) goes into the
+   `dataset` text of its rows in the trial register and into `meta.json`. A repeat starts with
+   `data_version.require(code)`, which stops if the data has changed. Rows from before 24 Dec 2026 have no code.
 3. Development period and holdout: develop on data up to 2021-12-31; the holdout 2022-01-01 to
    the last date is read once, after the design is frozen. A holdout that has been read more often
    is no longer untouched: `holdout.read_count` says how often, and the site repeats it.
