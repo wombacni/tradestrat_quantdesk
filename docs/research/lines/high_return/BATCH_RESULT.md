@@ -84,7 +84,7 @@ Some comparison rows of `reversal_open_funds` and `state_switch` are missing bec
 
 Bought with Databento credit (98.07 USD; what is in it: `docs/DATA.md`, section "Databento minute bars"): one-minute
 bars with volume and the opening and closing auction prices of the Nasdaq-100 stocks since May 2018, and of four index
-funds. Four tests finished, none passed the bar. Returns are net; "over T-bills" where the rule has a level of its own.
+funds. Five tests finished, none passed the bar. Returns are net; "over T-bills" where the rule has a level of its own.
 
 | Id | Development 2018-22 | Locked 2023-26 | Replication | Comparison (development / locked) | Falsifiers | Tier |
 |---|---|---|---|---|---|---|
@@ -107,7 +107,8 @@ ranking of the day itself, c at the next opening auction; a to c are compound ne
 - **The fill time of the monthly momentum book does not matter beyond chance.** No difference is large enough to see,
   or small enough to rule out; no change to the paper account.
 
-`earn_react_intraday` (the earnings reaction book entered inside the reaction day) was
-[stopped before any test](../../next-level/results/earn_react_intraday/STATUS.md): Nasdaq-100 names almost never pass the parent's volume
-cap (11 bought events). Minute bars for the 3,540 bought event windows would cost about 1.50 USD of the remaining
-credit and wait for the owner's yes.
+`earn_react_intraday` (the earnings reaction book bought during the day after the reaction instead of at its close) was
+first [stopped on Nasdaq-100 names](../../next-level/results/earn_react_intraday/STATUS.md) (11 bought events), then run
+on minute bars of the parent's own event windows (1.61 USD, 24 Dec). Difference per event after cost against the
+closing fill, average of four times: -4.5 bp (-15.5 to +6.3) in development, +6.2 bp (-3.4 to +15.6) from 2023. No
+falsifier fired; Tier C ([result](../../next-level/results/earn_react_intraday/RESULT.md)).

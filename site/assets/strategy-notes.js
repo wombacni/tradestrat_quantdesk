@@ -197,6 +197,18 @@ export const NOTES = {
     why: "Published work found that a stock's good calendar months tend to repeat (Heston and Sadka 2008; Keloharju, Linnainmaa and Nyberg 2016).",
     risks: "Falsified: no signal from 2005 to 2018. Most of the book is traded every month. The years from 2019 were not looked at. The published effect has not been there since 2012.",
   },
+  earn_react_intraday: {
+    summary: "The stocks of the earnings reaction book, bought during the day after the reaction instead of at that day's close, to see whether the earlier price is better.",
+    steps: [
+      "Events, signal and exit are those of the earnings reaction book; only the time of the purchase changes: 9:35, 10:00, 12:00 or 15:40 New York time.",
+      "Entry cost assumed at 30, 20, 15 and 15 bp a side (no quotes), the closing fill at 15 bp; also at double cost.",
+      "Decided on the difference per trade against the closing fill, after taking out SPY over the same minutes, averaged over the four times. The page's book figures are only shown.",
+      "Development on May 2018 to 2022, then the years from 2023 with the rule frozen. No second data set: minute bars cover only these events.",
+      "Full result: docs/research/next-level/results/earn_react_intraday/RESULT.md.",
+    ],
+    why: "If prices keep rising during the session after a strong earnings reaction, an earlier purchase is cheaper (Brandt and others 2008; Garfinkel and Sokobin 2006; against: Martineau 2022).",
+    risks: "Spreads are assumed, not measured; Nasdaq prints only. Not blind: the parent had read these years. A drift of a few basis points cannot be told from zero.",
+  },
   earn_reaction: {
     summary: "Mid-sized US stocks bought a day after an unusually strong price reaction to their earnings release on heavy volume, to see whether the move goes on.",
     steps: [

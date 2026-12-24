@@ -25,11 +25,11 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 30 | 0 |
+| Pre-registered follow-up tests | 31 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 45 | n/a |
 | Research lines at the evidence stage (no backtest) | 5 | n/a |
 | Early strategies removed without a record | 4 | n/a |
-| Ideas from the literature, never tested | 93 | n/a |
+| Ideas from the literature, never tested | 92 | n/a |
 | **All entries** | **239** | **0** |
 <!-- /KB -->
 
@@ -40,15 +40,15 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 92 |
+| Why it did not pass (main reason) | Tests, of 93 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 26 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | no edge before costs (`no_gross_edge`) | 15 |
+| the sample cannot decide (`low_power`) | 8 |
 | faded after the first sample (`decay`) | 8 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
 | costs take it (`costs`) | 7 |
-| the sample cannot decide (`low_power`) | 7 |
 | rests on a data or cost assumption (`data_or_cost_assumption`) | 3 |
 | chosen with hindsight (`selection`) | 2 |
 | not a failure (measurement or open) (`none`) | 2 |
@@ -296,7 +296,7 @@ Counts:
 | Combining strategies | 2 |  | 6 | 1 | 1 |  | 10 |
 | Long and short premia across assets |  | 1 | 1 |  | 1 |  | 3 |
 | Carry |  |  | 2 |  | 3 |  | 5 |
-| Stock selection on fundamentals and published signals |  | 4 | 3 | 1 | 22 |  | 30 |
+| Stock selection on fundamentals and published signals |  | 5 | 3 | 1 | 21 |  | 30 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
 | Machine learning |  | 4 |  |  | 2 |  | 6 |
@@ -552,8 +552,9 @@ Considered and never tested: Carry (slope) plus trend on Treasury duration (IEF/
 | `x_published_single_signals` | Single published stock signals after 2005 (review team G) | exploratory | OSAP value-weighted deciles: median long-short Sharpe 0.118; median top decile trailed the market (Sharpe -0.04); 5 of 176 beat it with t of 2 or mor… | about what chance gives (OSAP top deciles) | faded after the first sample |
 | `short_term_mix` | Four short-term signals in one score (reversal, industry momentum, seasonality, low own r… | pre-registered test | -0.00 [-0.01, 0.00] locked mean monthly book return minus the equal weight of all eligible stocks, 10 bp | Tier C, falsified. Falsifier 2 (book not above the equal weight at double cost) met; falsifier 1 (rank correl… | no edge before costs |
 | `pre_announce` | Stocks due to report earnings where trading bunches around reports, held for the month | pre-registered test | -0.04 [-0.09, 0.03] mean return a year minus the equal-weight baseline, locked, 15 bp a side | Tier C. Falsifiers 2 and 3 met, 1 and 4 not. Criteria failed: 2, 3 (alpha t -2.06), 4 (deflated Sharpe 0.38)… | a simpler rule does as well |
+| `earn_react_intraday` | Earnings-reaction book bought during the day after the reaction instead of at its close | pre-registered test | 0.00 [-0.00, 0.00] difference in net return per event against the closing fill, locked, grid average | Tier C. No falsifier fired; criteria failed: 2, 3, 4, 5 and 7; 6, 8 and 9 not shown. | the sample cannot decide |
 
-Considered and never tested: Country value or long-term reversal alone (CAPE, 5-year losers) (`idea_x4_03`: reject); Long-term reversal across industries (`idea_x4_04`: reject); Global small value and profitability through ETFs (`idea_x4_09`: reserve); Quality-screened small caps (S&P 600 against Russell 2000) (`idea_x4_10`: reserve); Low risk within countries or sectors through minimum-volatility ETFs (`idea_x4_11`: reject); Equal weight against cap weight (`idea_x4_12`: reject); ETF form (equal mix of factor ETFs, optionally hedged) (`idea_x2_03`: reject); Betting against beta / defensive equity in ETF form (`idea_w2_14`: reject); Earnings-announcement premium (`idea_w4_02`: reject); Post-earnings-announcement drift in large caps (`idea_w4_01`: reject); Composite long, market hedged (`idea_x2_02`: reject); Buy the premia in a wrapper (funds or ETFs) (`idea_x1_03`: reject); Spin-offs, splits, special dividends, dividend month, ex-dividend (`idea_w4_08`: reject); Dividend and dividend-growth strategies (`idea_x4_13`: reject); Filing-text change ("Lazy prices") and 13F copying (`idea_w4_11`: reject); Insider purchases (Form 4) (`idea_w4_05`: reject); Index additions, deletions, reconstitution flows (`idea_w4_06`: reject); Short interest (`idea_w4_09`: reject); Customer-supplier and cross-stock lead-lag (`idea_w4_12`: reject); Quality, payout and momentum in large US stocks (reserve file) (`idea_quality_payout_mom`: reserve); Earnings-reaction book in small US stocks (`idea_hr_earnings_small`: book parked by the…); Earnings-reaction book entered inside the reaction day, Nasdaq-100 names only (… (`earn_react_intraday`: too few events).
+Considered and never tested: Country value or long-term reversal alone (CAPE, 5-year losers) (`idea_x4_03`: reject); Long-term reversal across industries (`idea_x4_04`: reject); Global small value and profitability through ETFs (`idea_x4_09`: reserve); Quality-screened small caps (S&P 600 against Russell 2000) (`idea_x4_10`: reserve); Low risk within countries or sectors through minimum-volatility ETFs (`idea_x4_11`: reject); Equal weight against cap weight (`idea_x4_12`: reject); ETF form (equal mix of factor ETFs, optionally hedged) (`idea_x2_03`: reject); Betting against beta / defensive equity in ETF form (`idea_w2_14`: reject); Earnings-announcement premium (`idea_w4_02`: reject); Post-earnings-announcement drift in large caps (`idea_w4_01`: reject); Composite long, market hedged (`idea_x2_02`: reject); Buy the premia in a wrapper (funds or ETFs) (`idea_x1_03`: reject); Spin-offs, splits, special dividends, dividend month, ex-dividend (`idea_w4_08`: reject); Dividend and dividend-growth strategies (`idea_x4_13`: reject); Filing-text change ("Lazy prices") and 13F copying (`idea_w4_11`: reject); Insider purchases (Form 4) (`idea_w4_05`: reject); Index additions, deletions, reconstitution flows (`idea_w4_06`: reject); Short interest (`idea_w4_09`: reject); Customer-supplier and cross-stock lead-lag (`idea_w4_12`: reject); Quality, payout and momentum in large US stocks (reserve file) (`idea_quality_payout_mom`: reserve); Earnings-reaction book in small US stocks (`idea_hr_earnings_small`: book parked by the…).
 
 ### Closed-end funds and event trades
 

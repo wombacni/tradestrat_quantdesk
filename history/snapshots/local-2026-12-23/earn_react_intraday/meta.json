@@ -1,0 +1,29 @@
+{
+ "command": "python scripts/nl/tests_earn_react_intraday/finish_reader.py --record (from the saved books of run_dev.py and run_locked.py)",
+ "data_source": "Licensed minute bars (internal use, not published), local daily closes, a delisted-stock set, SEC earnings releases, T-bill rate FRED DTB3",
+ "run_date": "2026-12-24",
+ "universe": "US stocks with an earnings release, USD 5M to 100M traded a day",
+ "candidate": "earn_react_intraday",
+ "lag": 1,
+ "execution": "Signal on data through the close of t-1, bought during day t.",
+ "cash": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "returns_source": "the parent's averaged book with each taken trade's entry price moved (1/30 a trade, average of four entry times); net excess returns plus the T-bill return",
+ "costs": {
+  "parent_bp": 15,
+  "entry_bp": {
+   "09:35": 30,
+   "10:00": 20,
+   "12:00": 15,
+   "15:40": 15
+  }
+ },
+ "known_biases": [
+  "Not blind: the parent had read these years; only the path inside day 1 is new.",
+  "Spreads are assumed, not measured; Nasdaq prints only.",
+  "2018 holds surviving companies only; the delisted-stock set is of doubtful origin."
+ ],
+ "prereg": "docs/research/next-level/prereg/earn_react_intraday.md",
+ "prereg_sha256": "137a6e837301212c0c4853996b0433c7372b4640da142e116f7198aed2e8525d",
+ "reader": "reader earn_react_intraday, Sonnet",
+ "result": "docs/research/next-level/results/earn_react_intraday/RESULT.md"
+}
