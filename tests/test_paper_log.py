@@ -45,11 +45,14 @@ def logs(tmp_path, day=D1):
 def test_quotes_targets_and_submit_times(paper_env, tmp_path):  # noqa: F811
     c = trade()
     (doc,) = logs(tmp_path)
-    assert doc["outcome"] == "completed" and doc["in_window"] and doc["reason"] is None
+    assert doc["in_window"] and doc["mode"] == "rule"
+    assert set(doc["quotes"]) == {o.symbol for o in c.submitted}      # traded ones only
     # 2: bid, ask and quote time of every symbol traded
     for o in c.submitted:
         q = doc["quotes"][o.symbol]
-        assert q["ask"] - q["bid"] == pytest.approx(0.02) and q["feed"] == "iex"
+        assert q["ask"] - q["bid"] == pytest.approx(0.02) and q["source"].endswith("iex")
+        assert q["half_spread_bp"] == pytest.approx(0.01 / ((q["bid"] + q["ask"]) / 2) * 1e4,
+                                                    abs=1e-3)
         assert q["quote_time"] == "2026-12-14T20:38:00Z" and "reason" not in q
     # 5: target against whole-share weight
     assert doc["targets"]
@@ -69,55 +72,105 @@ def test_quotes_targets_and_submit_times(paper_env, tmp_path):  # noqa: F811
 def test_no_quote_is_null_with_a_reason(paper_env, tmp_path):  # noqa: F811
     c = trade(FakeAlpaca)
     q = logs(tmp_path)[0]["quotes"][c.submitted[0].symbol]
-    assert q["bid"] is None and q["ask"] is None and "quote" in q["reason"]
+    assert q["bid"] is None and q["ask"] is None and q["reason"] == "no_quote"
     assert PL.quote_row({"bp": 0, "ap": 10.0}, "iex")["bid"] is None
+    for junk in ("text", [1], {"bp": "x", "ap": {}, "t": 5}, 3.0):
+        assert PL.quote_row(junk, "iex")["half_spread_bp"] is None
+
+
+MARKER = "SECRETMARKER-1234567.89"
+
+
+class Response:
+    status_code = 403
+    text = '{"code": 40310000, "message": "' + MARKER + '", "buying_power": "' + MARKER + '"}'
+
+    def json(self):
+        return json.loads(self.text)
+
+
+class Refusing:
+    def request(self, *a, **k):
+        return Response()
 
 
 class Rejecting(Quoted):
+    """Submit goes through the real client against a refusing server."""
+
     def submit(self, o):
-        raise RuntimeError('alpaca POST orders -> 403: {"buying_power":"1234.56","code":40310000,'
-                           '"message":"insufficient buying power of $1234.56"}')
+        return P.Alpaca("k", "s", CFG, read_only=False, http=Refusing()).submit(o)
 
 
-def test_reject_reason_without_amounts(paper_env, tmp_path):  # noqa: F811
-    trade(Rejecting)
-    o = logs(tmp_path)[0]["orders"][0]
-    assert o["accepted_at"] is None
-    assert o["reject_reason"] == "HTTP 403, code 40310000, insufficient buying power of #"
-    assert "1234" not in json.dumps(logs(tmp_path))
+def test_a_refused_order_prints_status_and_code_only(paper_env, tmp_path, capsys, caplog):  # noqa: F811
+    c = Rejecting(OPEN_CLOCK, read_only=False)
+    log: list[str] = []
+    assert P.cmd_trade(CFG, args(execute=True), client=c, out=log.append) == 1
+    printed = "\n".join(log) + "".join(capsys.readouterr()) + caplog.text
+    assert "-> 403 (code 40310000)" in printed and MARKER not in printed
+    assert logs(tmp_path)[0]["orders"][0]["reject_reason"] == "http_403 code_40310000"
+    everything = "".join(p.read_text() for p in (tmp_path / "paper").rglob("*.json"))
+    assert MARKER not in everything
 
 
-def test_a_skipped_run_says_why_and_dry_runs_write_nothing(paper_env, tmp_path):  # noqa: F811
-    trade(clock={**OPEN_CLOCK, "timestamp": "2026-12-14T14:38:00-05:00"})
-    (doc,) = logs(tmp_path)
-    assert doc["outcome"] == "skipped" and not doc["in_window"]
-    assert "outside window" in doc["reason"] and doc["orders"] == []
-    P.cmd_trade(CFG, args(), client=Quoted(OPEN_CLOCK), out=lambda *_: None)
-    assert len(logs(tmp_path)) == 1
+def test_every_request_of_the_client_hides_the_body():
+    c = P.Alpaca("k", "s", CFG, http=Refusing())
+    for call in (lambda: c.account(), lambda: c.bars(["SPY"], "1Min", "a", "b", "sip"),
+                 lambda: c.auctions(["SPY"], "a", "b", "sip"),
+                 lambda: c.cash_dividends(["SPY"], "d"), lambda: c.day_orders("a", "b")):
+        with pytest.raises(P.AlpacaError) as e:
+            call()
+        assert MARKER not in str(e.value) and PL.reason_code(e.value) == "http_403"
 
 
-def test_a_crashed_run_is_on_file(paper_env, tmp_path):  # noqa: F811
-    class Down(Quoted):
+def _tree(tmp_path):
+    return {p.relative_to(tmp_path): p.read_bytes()
+            for p in sorted((tmp_path / "paper").rglob("*")) if p.is_file()}
+
+
+@pytest.mark.parametrize("case", ["outside window", "market closed", "account blocked"])
+def test_a_skipped_run_leaves_the_tree_as_before(paper_env, tmp_path, case):  # noqa: F811
+    class Blocked(Quoted):
         def account(self):
-            raise RuntimeError("secret body")
+            return {"status": "ACTIVE", "equity": "1", "trading_blocked": True}
 
-    with pytest.raises(RuntimeError):
-        trade(Down)
-    (doc,) = logs(tmp_path)
-    assert doc["outcome"] == "failed" and doc["reason"] == "the run stopped with RuntimeError"
+    clock = {"outside window": {**OPEN_CLOCK, "timestamp": "2026-12-14T14:38:00-05:00"},
+             "market closed": {**OPEN_CLOCK, "is_open": False},
+             "account blocked": OPEN_CLOCK}[case]
+    before = _tree(tmp_path)
+    trade(Blocked if case == "account blocked" else Quoted, clock=clock)
+    added = set(_tree(tmp_path)) - set(before)
+    # the signal inputs of an in-window run are written as before; nothing of the log is
+    assert {p.parts[-2] for p in added} <= ({"signals"} if case == "account blocked" else set())
+    assert not (tmp_path / "paper" / "gen2" / "trade_log").exists()
 
 
-def test_a_broken_log_does_not_stop_trading(paper_env, monkeypatch):  # noqa: F811
+def test_a_second_run_with_nothing_to_do_and_a_dry_run_write_nothing(paper_env, tmp_path):  # noqa: F811
+    c = trade()
+    done = [{"symbol": o.symbol, "client_order_id": o.client_order_id, "status": "filled"}
+            for o in c.submitted]
+    before = _tree(tmp_path)
+    again = trade(orders=done)
+    assert again.submitted == []
+    P.cmd_trade(CFG, args(), client=Quoted(OPEN_CLOCK), out=lambda *_: None)
+    # no new file (the intents file is rewritten by the job itself, as before)
+    assert set(_tree(tmp_path)) == set(before)
+
+
+def test_a_broken_log_does_not_stop_trading(paper_env, tmp_path, monkeypatch):  # noqa: F811
     def boom(*a, **k):
         raise OSError("disk")
 
-    monkeypatch.setattr(PL.json, "dump", boom)
+    monkeypatch.setattr(PL, "quote_row", boom)
     assert trade().submitted
+    assert logs(tmp_path) == []
 
 
 # ------------------------------------------------------------------ fields written by the close job
 class Broker(Quoted):
     """Orders as the broker reports them after the close, plus the market data of the log."""
+
+    def day_orders(self, after, until):
+        return self.orders(after=after, until=until)
 
     def __init__(self, sent, status="filled", positions=(), dividends=()):
         orders = []
@@ -182,12 +235,27 @@ def test_tape_auction_orders_fees_and_window(paper_env, tmp_path):  # noqa: F811
     sent, _, _ = day_one(tmp_path)
     doc = exec_log(tmp_path)
     s = doc["symbols"][sent[0].symbol]
-    # 1: consolidated tape at the decision time
-    assert s["consolidated"] == {"high": 103, "low": 99, "last": 101, "feed": "sip",
-                                 "at": "2026-12-14T15:38:00-05:00"}
+    assert set(doc["symbols"]) == {o.symbol for o in sent}          # traded instruments only
+    # 1: consolidated tape at the decision time, and the feed's gap to it
+    t = s["tape"]
+    assert (t["high"], t["low"], t["last"]) == (103, 99, 101)
+    assert t["at"] == "2026-12-14T15:38:00-05:00" and t["source"].endswith("sip")
+    feed_last = P.load_intents(CFG)[D1]["ref_prices"][sent[0].symbol]
+    assert t["feed_vs_tape_last_bp"] == pytest.approx((feed_last / 101 - 1) * 1e4, abs=1e-3)
     # 4: auction price and size; the next open is not known yet
-    assert s["auction"] == {"price": 100.5, "size": 12000, "time": "y", "exchange": "P"}
-    assert s["next_open"]["price"] is None and "not known yet" in s["next_open"]["reason"]
+    a = s["auction"]
+    assert (a["price"], a["size"], a["time"], a["exchange"]) == (100.5, 12000, "y", "P")
+    assert s["next_open"]["price"] is None
+    assert s["next_open"]["reason"] == "next_session_not_closed"
+    # the fill's gaps, positive = worse for the account
+    o = next(x for x in doc["orders"] if x["client_order_id"] == sent[0].client_order_id)
+    fill, sign = sent[0].ref_price, 1 if sent[0].side == "buy" else -1
+    assert o["fill_vs_auction_bp"] == pytest.approx(sign * (fill / 100.5 - 1) * 1e4, abs=1e-3)
+    assert o["fill_vs_tape_last_bp"] == pytest.approx(sign * (fill / 101 - 1) * 1e4, abs=1e-3)
+    assert o["mid_to_fill_bp"] == pytest.approx(0, abs=1e-6)        # quote centred on the price
+    assert o["fill_share_of_auction"] == pytest.approx(sent[0].qty / 12000)
+    assert o["next_open_vs_fill_bp"] is None
+    assert o["gap_reasons"] == {"next_open_vs_fill_bp": "next_session_not_closed"}
     # 3: times, quantities, reason
     o = next(x for x in doc["orders"] if x["client_order_id"] == sent[0].client_order_id)
     assert o["ordered_qty"] == o["filled_qty"] == sent[0].qty and o["expired_qty"] == 0
@@ -198,7 +266,7 @@ def test_tape_auction_orders_fees_and_window(paper_env, tmp_path):  # noqa: F811
     f = next(x for x in doc["fees"] if x["unit"] == P.MOM)
     assert f["fee_bp"] == 5 and f["fee_usd"] > 0
     # 7
-    assert doc["window"] == {"missed": False, "reason": None, "not_traded_reason": None}
+    assert doc["window"] == {"missed": False, "reason": None}
     # 8: nothing was closed
     assert doc["backtest_trades"] == []
 
@@ -212,9 +280,9 @@ def test_expired_quantity_and_unknown_values(paper_env, tmp_path):  # noqa: F811
     o = next(x for x in doc["orders"] if x["symbol"] == sent[0].symbol)
     assert o["expired_qty"] == sent[0].qty - sent[0].qty // 2
     assert o["final_at"] == "2026-12-14T21:00:00Z"
-    for part in ("consolidated", "auction"):
+    for part, key in (("tape", "last"), ("auction", "price")):
         v = doc["symbols"][sent[0].symbol][part]
-        assert v.get("last", v.get("price")) is None and v["reason"].startswith("request failed")
+        assert v[key] is None and v["reason"] == "bad_response"
 
 
 def test_next_open_is_filled_later_and_values_are_never_overwritten(paper_env, tmp_path):  # noqa: F811
@@ -224,10 +292,14 @@ def test_next_open_is_filled_later_and_values_are_never_overwritten(paper_env, t
     client.auctions = lambda *a: {}                  # a later answer must not erase the price
     close_job(tmp_path, client, syms, [D1, D2], NOW2)
     after = exec_log(tmp_path)
-    assert after["symbols"][sym]["next_open"] == {"price": 101.5, "date": D2}
-    for key in ("orders", "window", "fees", "backtest_trades"):
+    nxt = after["symbols"][sym]["next_open"]
+    assert (nxt["price"], nxt["date"]) == (101.5, D2) and "reason" not in nxt
+    for key in ("window", "fees", "backtest_trades"):
         assert after[key] == before[key]
     assert after["symbols"][sym]["auction"] == before["symbols"][sym]["auction"]
+    for a, b in zip(before["orders"], after["orders"], strict=True):
+        assert all(b[k] == v for k, v in a.items() if v is not None and k != "gap_reasons")
+        assert b["next_open_vs_fill_bp"] is not None and b["gap_reasons"] == {}
     assert (tmp_path / "paper" / "gen2" / "exec_log" / f"{D2}.json").exists()
 
 
@@ -244,20 +316,55 @@ def test_dividends_on_the_shares_held(paper_env, tmp_path):  # noqa: F811
         raise RuntimeError("alpaca GET corporate-actions -> 403: no")
 
     client.cash_dividends = boom
-    rows, why = PL._dividends(client, CFG, gd, D2)
-    assert rows is None and why == "request failed (HTTP 403)"
+    rows, why = PL._dividends(client, CFG, gd, D2, float("inf"))
+    assert rows is None and why == "error"
 
 
 def test_missed_window(paper_env, tmp_path):  # noqa: F811
     gd = tmp_path / "paper" / "gen2"
-    assert PL._window(gd, D1, []) == {
-        "missed": True, "reason": "no trade job run on file for this session",
-        "not_traded_reason": None}
     trade(clock={**OPEN_CLOCK, "timestamp": "2026-12-14T15:58:00-05:00"})
-    w = PL._window(gd, D1, logs(tmp_path))
-    assert w["missed"] and "outside window" in w["reason"]
+    assert PL._window(gd, D1, logs(tmp_path)) == {"missed": True, "reason": "no_run_in_window"}
     trade()                                          # a second start made it in time
-    assert PL._window(gd, D1, logs(tmp_path))["missed"] is False
+    assert PL._window(gd, D1, logs(tmp_path)) == {"missed": False, "reason": None}
+
+
+# ------------------------------------------------------------------ nothing the log asks may hurt
+class Timeout(Exception):
+    pass
+
+
+@pytest.mark.parametrize("call", ["bars", "auctions", "cash_dividends", "day_orders"])
+@pytest.mark.parametrize("fault", [RuntimeError(MARKER), Timeout(), "junk"])
+def test_a_failing_provider_call_leaves_nulls(paper_env, tmp_path, call, fault, caplog):  # noqa: F811
+    sent, syms, client = day_one(tmp_path)
+    (tmp_path / "paper" / "gen2" / "exec_log" / f"{D1}.json").unlink()
+    sym = next(o.symbol for o in sent if o.sleeve == "net")
+
+    def broken(*a, **k):
+        if fault == "junk":
+            return [None] if call in ("cash_dividends", "day_orders") else {sym: [None]}
+        raise fault
+
+    setattr(client, call, broken)
+    records = {p: v for p, v in _tree(tmp_path).items() if "exec_log" not in p.parts}
+    f = frames(syms, [D1, D2])
+    P.update_ledger(CFG, Broker(sent), pd.Timestamp(D2), f, tmp_path / "paper",
+                    P.RecordResult(), NOW2)
+    records = {p: v for p, v in _tree(tmp_path).items() if "exec_log" not in p.parts}
+    assert PL.write_exec_logs(CFG, client, pd.Timestamp(D2), f, tmp_path / "paper", NOW2)
+    assert {p: v for p, v in _tree(tmp_path).items() if "exec_log" not in p.parts} == records
+    text = json.dumps(exec_log(tmp_path, D2))
+    assert MARKER not in text and MARKER not in caplog.text
+    assert "timeout" not in client.__dict__ and "deadline" not in client.__dict__
+
+
+def test_the_time_budget_skips_the_requests_with_a_reason(paper_env, tmp_path, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(PL, "BUDGET", 0)
+    sent, _, _ = day_one(tmp_path)
+    doc = exec_log(tmp_path)
+    assert doc["orders"] is None and doc["orders_reason"] == "time_budget"
+    assert doc["symbols"][sent[0].symbol]["auction"]["reason"] == "time_budget"
+    assert doc["fees"] is not None and PL.pending(doc)
 
 
 def test_return_of_the_same_trade_in_the_backtest(tmp_path):
@@ -273,10 +380,9 @@ def test_return_of_the_same_trade_in_the_backtest(tmp_path):
     assert (t["entry_date"], t["exit_date"]) == (D1, "2026-12-16")
     assert t["gross_ret"] == pytest.approx(0.02)
     assert t["net_ret"] == pytest.approx(0.02 - 2 * bp / 1e4)
-    assert other["symbol"] == "XYZ" and other["net_ret"] is None and "did not close" in \
-        other["reason"]
+    assert (other["symbol"], other["net_ret"], other["reason"]) == ("XYZ", None, "no_model_exit")
     (t,) = PL._backtest_trades(CFG, gd, "2026-12-16", close.iloc[1:], set())
-    assert t["net_ret"] is None and "no close" in t["reason"]
+    assert t["net_ret"] is None and t["reason"] == "no_close"
 
 
 def test_history_without_the_log_still_loads(paper_env, tmp_path):  # noqa: F811
@@ -322,4 +428,5 @@ def test_client_reads_the_new_endpoints():
     assert c.bars(["BF-B"], "1Min", "a", "b", "sip") == {"BF-B": [{"t": "x"}]}
     assert c.auctions(["BF-B"], "a", "b", "sip") == {"BF-B": [{"d": "x"}]}
     assert c.cash_dividends(["BF-B"], "d")[0]["symbol"] == "BF-B"
+    assert c.timeout == 30 and c.deadline is None
     assert all(u.startswith("https://data.alpaca.markets/") for u in Http.urls)

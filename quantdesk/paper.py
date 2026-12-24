@@ -43,6 +43,7 @@ import math
 import os
 import re
 import sys
+import time
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -113,6 +114,21 @@ def from_alpaca(symbol: str) -> str:
     return symbol.replace(".", "-")
 
 
+class AlpacaError(RuntimeError):
+    """A refused request. Its text holds the HTTP status and Alpaca's numeric error code only: the
+    logs are public and the response body can carry account values. ``body`` is never printed."""
+
+    def __init__(self, what: str, status: int, body: str):
+        m = re.search(r'"code"\s*:\s*"?(\d{1,10})\b', body)
+        self.status, self.code, self.body = status, m[1] if m else None, body
+        super().__init__(f"{what} -> {status}" + (f" (code {self.code})" if m else ""))
+
+
+def safe_error(exc: Exception) -> str:
+    """What may be printed about a failed request."""
+    return str(exc) if isinstance(exc, AlpacaError) else type(exc).__name__
+
+
 class Alpaca:
     """Minimal Alpaca REST client (paper trading API and market data) on ``requests``.
 
@@ -141,13 +157,17 @@ class Alpaca:
             return None
         return cls(key, secret, cfg, read_only=read_only, http=http)
 
+    timeout, deadline = 30, None          # shortened while the execution log is written
+
     def _req(self, method: str, url: str, **kw):
         if method != "GET" and self.read_only:
             raise ReadOnlyError(f"read-only client refused {method} {url.split('/v2/')[-1]}")
-        r = self.http.request(method, url, headers=self.headers, timeout=30, **kw)
+        if self.deadline is not None and time.monotonic() > self.deadline:
+            raise TimeoutError("time budget of the execution log used up")
+        r = self.http.request(method, url, headers=self.headers, timeout=self.timeout, **kw)
         if r.status_code >= 400:
-            raise RuntimeError(f"alpaca {method} {url.split('/v2/')[-1]} -> {r.status_code}: "
-                               f"{r.text[:200]}")
+            raise AlpacaError(f"alpaca {method} {url.split('/v2/')[-1]}", r.status_code,
+                              str(r.text))
         return r.json()
 
     def get(self, path: str, **params):
@@ -174,6 +194,10 @@ class Alpaca:
             p["until"] = until
         return [{**o, "symbol": from_alpaca(o["symbol"])} if o.get("symbol") else o
                 for o in self.get("/v2/orders", **p)]
+
+    def day_orders(self, after: str, until: str) -> list[dict]:
+        """One day's orders (execution log)."""
+        return self.orders(after=after, until=until)
 
     def bars(self, symbols: list[str], timeframe: str, start: str, end: str, feed: str) -> dict:
         """Unadjusted bars, ``{symbol: [bar]}`` (execution log)."""
@@ -225,7 +249,7 @@ class Alpaca:
             try:
                 return self.get_data(path, symbols=",".join(left), **params)
             except RuntimeError as exc:
-                m = re.search(r"invalid symbol: ([A-Za-z0-9.\-/]+)", str(exc))
+                m = re.search(r"invalid symbol: ([A-Za-z0-9.\-/]+)", getattr(exc, "body", ""))
                 if not m or m[1] not in left:
                     raise
                 log.warning("alpaca does not know %s; left out", m[1])
@@ -1386,16 +1410,12 @@ def plan_core(env: TradeEnv, led: dict, book: str, allowed: set, blocked: set, a
 
 def cmd_trade(cfg: dict, args, client=None, out=print) -> int:
     """Send (or, with ``--dry-run``, print) the netted market orders of today. An executing run
-    also leaves its execution log (``paper_log``), whatever it ends with."""
+    that changes the day's files also leaves its execution log (``paper_log``)."""
     tlog = PL.TradeLog(cfg, bool(args.execute))
-    failed = None
     try:
         return _trade_run(cfg, args, client, tlog.printer(out), tlog)
-    except BaseException as exc:
-        failed = f"the run stopped with {type(exc).__name__}"
-        raise
     finally:
-        tlog.write(failed)
+        tlog.write()
 
 
 def _trade_run(cfg: dict, args, client, out, tlog: PL.TradeLog) -> int:
@@ -1429,8 +1449,6 @@ def _trade_run(cfg: dict, args, client, out, tlog: PL.TradeLog) -> int:
             return 2
     now = pd.Timestamp(args.now) if args.now else None
     ok, minutes, why = window_ok(clock, *acfg["window_minutes"], now=now)
-    at = pd.Timestamp(clock["timestamp"]).tz_convert(ET)      # for the execution log
-    tlog.clock(at, at.strftime("%Y-%m-%d"), ok, missing_only)
     if not ok and not args.ignore_window and not missing_only:
         out(f"skipped: outside window ({why}; need the market open with "
             f"{acfg['window_minutes'][0]} to {acfg['window_minutes'][1]} minutes to the close)")
@@ -1440,6 +1458,7 @@ def _trade_run(cfg: dict, args, client, out, tlog: PL.TradeLog) -> int:
     mode = "EXECUTE" if execute else "DRY RUN"
     ts = pd.Timestamp(clock["timestamp"]).tz_convert(ET)
     today = ts.strftime("%Y-%m-%d")
+    tlog.clock(cfg, ts, today, ok, missing_only)
     if missing_only:
         out("missing shares only: no rule is run and no signal is recorded")
     if args.ignore_window and not clock.get("is_open"):
@@ -1543,6 +1562,7 @@ def _trade_run(cfg: dict, args, client, out, tlog: PL.TradeLog) -> int:
     for s, v in recorded.items():          # trade on exactly the numbers that were recorded
         last[s], hi[s], lo[s] = v["last"], v["high"], v["low"]
     env = TradeEnv(cfg, client, today, last, hi, lo, reb, umap, rates)
+    tlog.prices = dict(last)
     allowed = set(syms) | held_syms
     out(f"\nlast trading day of the month: {reb}; T-bill series: {rsrc}")
 
@@ -1642,7 +1662,7 @@ def _trade_run(cfg: dict, args, client, out, tlog: PL.TradeLog) -> int:
             out(f"  submitted {o_.side} {o_.qty} {o_.symbol} -> {r.get('status')}")
         except Exception as exc:       # logged, never silent; the exit code turns the job red
             failures += 1
-            out(f"  FAILED {o_.side} {o_.qty} {o_.symbol}: {exc}")
+            out(f"  FAILED {o_.side} {o_.qty} {o_.symbol}: {safe_error(exc)}")
             tlog.submitted(o_, sent, error=exc)
         else:
             tlog.submitted(o_, sent, response=r)

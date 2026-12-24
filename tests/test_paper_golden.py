@@ -10,12 +10,15 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pytest
 import yaml
 from test_paper import OPEN_CLOCK, FakeAlpaca, args, paper_env  # noqa: F401
 from test_paper_missing import DAY2, Day2, book
 
 from quantdesk import paper as P
+from quantdesk import paper_log as PL
 
+_dumps = json.dumps
 FIX = Path(__file__).parent / "fixtures"
 CFG = {**yaml.safe_load((FIX / "paper_golden_config.yaml").read_text()), "start": "2026-12-14"}
 GOLDEN = FIX / "paper_golden_orders.json"
@@ -49,6 +52,33 @@ def check(name, text):
         old[name] = text
         GOLDEN.write_text(json.dumps(old, indent=1, sort_keys=True) + "\n")
     assert text == json.loads(GOLDEN.read_text())[name]
+
+
+class Boom:
+    """A quote that raises whatever is asked of it."""
+
+    def get(self, *a):
+        raise RuntimeError("boom")
+
+
+@pytest.mark.parametrize("what", ["quotes", "quote_row", "target", "submitted", "dump"])
+def test_orders_and_records_are_unchanged_when_the_log_fails(paper_env, tmp_path,  # noqa: F811
+                                                             monkeypatch, what):
+    def boom(*a, **k):
+        raise RuntimeError("boom")
+
+    if what == "quotes":
+        real = FakeAlpaca.snapshots
+        monkeypatch.setattr(FakeAlpaca, "snapshots", lambda self, s, feed: {
+            k: {**v, "latestQuote": Boom()} for k, v in real(self, s, feed).items()})
+    elif what == "dump":
+        monkeypatch.setattr(PL.json, "dumps", lambda *a, **k: boom() if k.get("allow_nan") is False
+                            and k.get("default") is None else _dumps(*a, **k))
+    elif what == "quote_row":
+        monkeypatch.setattr(PL, "quote_row", boom)
+    else:
+        monkeypatch.setattr(PL, "_now" if what == "submitted" else "_num", boom)
+    check("retry", run(tmp_path, Day2))
 
 
 def test_orders_of_a_retry_day_are_unchanged(paper_env, tmp_path):  # noqa: F811

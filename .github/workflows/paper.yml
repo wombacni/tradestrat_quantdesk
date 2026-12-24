@@ -18,9 +18,9 @@ name: Paper trading (orders before the close)
 # files: history/paper/gen<N>/signals/<day>.json, the reversal's 15:38 inputs (written even when
 # nothing is sent: the model book decides on them), and history/paper/gen<N>/intents/<day>.json,
 # the books' own share intents of the day (the split the close run needs to allocate the net
-# fills back to the books). Every executing run also commits its own execution log,
-# history/paper/gen<N>/trade_log/<day>-<time>.json (quantdesk/paper_log.py), also when it sends
-# nothing. Fills, ledger and rows are recorded by the daily close run
+# fills back to the books). A run that writes any of these also commits its execution log,
+# history/paper/gen<N>/trade_log/<day>-<time>.json (quantdesk/paper_log.py); a skipped run
+# commits nothing. Fills, ledger and rows are recorded by the daily close run
 # (pages.yml). Books awaiting approval send no orders (history/paper/approved.json,
 # docs/PAPER_WORKFLOW.md).
 on:
