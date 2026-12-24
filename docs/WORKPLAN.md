@@ -69,7 +69,7 @@ initiative; when the owner asks for one, start from the sources named here and f
 | 14 | `earn_react_intraday` on event-window minute bars (added and done 24 Dec 2026) | Done: bars for the event windows bought for 1.61 USD, test run, Tier C, no second version named. | `results/earn_react_intraday/RESULT.md` |
 | 15 | Two faults in the daily store (added 24 Dec 2026) | Found while preparing minute bars: MTCH `close_raw` before 2020-07-01 is 3.502 times the traded price; FOX and FOXA on 12 to 18 March 2019 hold the when-issued new company. | `docs/DATA.md`, "Databento minute bars" |
 | 16 | Databento licence and public results (added 24 Dec 2026) | The licence is internal use. If the owner wants certainty, ask Databento before more results built on its data are shown publicly. | `docs/DATA.md`, "Databento minute bars" |
-| 17 | `rs_onset`, the strategy after the relative-strength maps (added and updated 24 Dec 2026) | **Not started; the owner decides.** Two maps on S&P 500 members (to 2018 and to 2021) found no onset edge, no filter, intraday pattern or learned model that separates the later winners beyond momentum and volatility. Advice: do not use the locked years (2022 on) on it in large stocks. Ask again on smaller companies with their dead names; the questions to write down first are in the knowledge base. | `results/x_rs_onset_map/MAP.md`, `results/x_rs_filter_map/FILTER_MAP.md`; knowledge base `x_rs_filter_map` |
+| 17 | `rs_onset`, the strategy after the relative-strength maps (added and updated 24 Dec 2026) | **Not started; the owner decides.** Three maps (two on S&P 500 members, one on the S&P 400 and 600 with their dead names) found no onset edge; on smaller companies the onset figure comes from 2020 alone. Left standing, not confirmed: strength over 6 months against sector and market beyond plain momentum, about 2 points per half-year before costs. Advice: no strategy, and leave 2022 on unopened. If one more step is wanted: one pre-registered test of exactly that level on the locked years of both universes, read once. | `results/x_rs_onset_map/MAP.md`, `results/x_rs_filter_map/FILTER_MAP.md`, `results/x_rs_smid_map/SMID_MAP.md`; knowledge base `x_rs_smid_map` |
 | 18 | R2 treated real moves of March 2020 as splits (added 24 Dec 2026) | MRO and WPX on 9 March 2020 and CHK on 13 March 2020 were real moves. Earlier tests that applied R2 to 2020 (those that import it: `learned_weights_v2`, `ath_trend`, `path_shape`, `reversal_lowturn`, `slope_rank`, `trend_factor`; `ndx_leaders` does not use it) are to be checked in the reruns on better data. | `results/x_rs_filter_map/DEV_NOTES.md`; `config/research/rs_filter.yaml` |
 
 **Housekeeping by the owner, 24 Dec 2026 (evening). The table above is kept as the record; these rulings override it.**
@@ -139,6 +139,23 @@ Candidates today: the momentum books (`mom_rot_ndx100`, `mom_rot_sp500`, `mom_di
 sector-relative records (`sector_rel_resid_mom`, `sector_rel_high_leaders`), `earn_reaction`, and the
 relative-strength line (`x_rs_onset_map` and what follows it). Rules without a gross edge are not rerun. This
 rule needs no further order from the owner; a new strategy idea still does.
+
+### Reruns, wave 1 (24 Dec 2026)
+
+- `mom_rot_ndx100`, `mom_rot_sp500`, `mom_div`: unchanged with the dead names (+0.5, +0.0, -0.4 points a year).
+- `ndx_leaders`: open, between better and unchanged (+1.6 points, within chance; depends on the delisting table).
+- "Missing dead names flattered the record" is falsified for all four, only for the windows from 2016-2018 on.
+- No tier or paper change. Details: `docs/research/next-level/results/reruns_wave1/RESULT.md`.
+
+One trial added by hand to each parent's line count (the register rows carry candidate reruns_wave1, hypothesis
+<parent>_d1).
+
+### Third relative-strength map on small and mid caps (24 Dec 2026)
+
+- All five written-down tests are open; the onset claim is not shown (+3.4 points in 6 months, all of it from 2020).
+- Six-month strength beyond momentum: +2.1 points, not confirmed (p 0.052).
+- No re-estimation of settings beats the fixed values; five years cannot say how often to re-estimate.
+- No strategy, no locked read. Details: `docs/research/next-level/results/x_rs_smid_map/SMID_MAP.md`.
 
 ## How to resume (for a fresh session)
 

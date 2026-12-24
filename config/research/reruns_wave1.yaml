@@ -1,0 +1,82 @@
+# Reruns on better data, wave 1 (docs/research/next-level/prereg/reruns_wave1.md). No number here
+# belongs to a trading rule: rules, grids and costs are read from the parents' own files. What
+# stands here is which data are used, how a company is identified and how the result is read.
+
+data_versions:                    # the run stops if the store no longer holds one of these
+  us_panel: us_panel@0d9b2563
+  alpaca_daily: alpaca_daily@57e2efb8
+  daily: daily@705ab3f5
+  etf_daily: etf_daily@64f37c8a             # SPY, QQQ and the style funds of mom_div
+  rates: rates@31550498                     # T-bill
+  us_stocks_delisted: us_stocks_delisted@720612c3   # old path of ndx_leaders; second price source
+
+panel:
+  universes: [r1000, r2000, sp400, sp600]
+  start: "2016-01-04"
+  suffix: ".up"                   # a column taken from us_panel
+end: "2026-12-11"
+
+old_corrections_commit: 4dd87b9   # price corrections and ticker map of the 22 Dec records
+
+identity:                         # fixed before any run; see the pre-registration
+  min_run: 21                     # sessions: shorter holes of the store are left as they are, and a
+                                  # store file with fewer closes inside the membership is a stub
+  min_cover: 0.95                 # share of the unpriced member days the panel must price ...
+  max_missing: 10                 # ... or at most this many sessions missing
+  min_list_share: 0.80            # share of the quarterly lists of the time that name this symbol
+  list_lead_days: 100             # a list dated up to this many days before the run counts
+  overlap_days: 20                # returns are compared where a second source has this many days
+  overlap_alone: 250              # without the lists, returns must agree over this many days
+  median_gap: 0.005               # median absolute difference of the daily returns
+  close_day: 0.02                 # a day agrees within this ...
+  agree_share: 0.95               # ... and this share of days must agree
+  end_days: 5                     # a stopped store series takes the panel's reason if both end this close
+mask_suspect: true                # no signal and no fill on a close the panel marks (last close stays)
+
+delisting: {headline: by_reason_v1, beside: [flat_30, strict_v1]}
+
+reading:
+  points_a_year: 0.01             # smaller differences of the yearly net return are "unchanged"
+  sharpe: 0.05                    # and the excess Sharpe ratio must move the same way by this much
+  drift_points_a_year: 0.01       # a larger gap between record and re-execution is explained first
+  n_boot: 10000
+  sharpe_boot: 2000
+  seed: 0
+
+reruns:
+  mom_rot_ndx100_d1:
+    parent: mom_rot_ndx100
+    kind: rotation
+    index: ndx100
+    benchmark: QQQ
+    first_signal: "2016-07-28"
+    first_fill: "2016-07-29"
+    first_return_day: "2016-08-01"
+    stopped_store_series: 0.0     # the old code counted a stopped share as 0% a day
+  mom_rot_sp500_d1:
+    parent: mom_rot_sp500
+    kind: rotation
+    index: sp500
+    benchmark: SPY
+    first_signal: "2016-07-28"
+    first_fill: "2016-07-29"
+    first_return_day: "2016-08-01"
+    stopped_store_series: 0.0
+  mom_div_d1:
+    parent: mom_div
+    kind: mom_div
+    index: sp500
+    benchmark: SPY
+    first_signal: "2017-01-09"    # first list renewed with new names; all four by the first fill below
+    first_fill: "2017-02-01"
+    first_return_day: "2017-02-02"
+    stopped_store_series: -0.30   # the parent's own value
+  ndx_leaders_d1:
+    parent: ndx_leaders
+    kind: ndx_leaders
+    index: ndx100
+    benchmark: QQQ
+    first_signal: "2018-01-31"
+    first_fill: "2018-02-01"      # B and C both start here with empty lists
+    first_return_day: "2018-02-02"
+    stopped_store_series: -0.30

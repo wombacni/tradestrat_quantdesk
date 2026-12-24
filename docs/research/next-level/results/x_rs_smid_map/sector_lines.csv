@@ -1,0 +1,241 @@
+frame,exit,sector,episodes,months,censored,quartile_1,median,quartile_3,beyond_63,beyond_126,beyond_252
+63,average_21,all,42,26,0,7,11,15,0,0,0
+63,average_21,Consumer Cyclical,5,5,0,9,14,15,0,0,0
+63,average_21,Consumer Defensive,2,2,0,7,7,13,0,0,0
+63,average_21,Energy,4,4,0,4,9,11,0,0,0
+63,average_21,Financials,3,3,0,5,8,15,0,0,0
+63,average_21,Health Care,2,2,0,7,7,12,0,0,0
+63,average_21,Industrials,4,4,0,2,6,16,0,0,0
+63,average_21,Materials,4,4,0,9,12,19,0,0,0
+63,average_21,Real Estate,6,6,0,7,11,15,0,0,0
+63,average_21,Technology,5,5,0,6,13,22,0,0,0
+63,average_21,Telecom & Media,3,3,0,10,10,11,0,0,0
+63,average_21,Utilities,4,4,0,8,8,10,0,0,0
+63,average_50,all,42,26,0.047619,15,22,43,0.0251766,0,0
+63,average_50,Consumer Cyclical,5,5,0,22,36,40,0,0,0
+63,average_50,Consumer Defensive,2,2,0,22,22,54,0,0,0
+63,average_50,Energy,4,4,0,16,17,18,0,0,0
+63,average_50,Financials,3,3,0,5,8,29,0,0,0
+63,average_50,Health Care,2,2,0,20,20,47,0,0,0
+63,average_50,Industrials,4,4,0.25,4,24,59,0,0,0
+63,average_50,Materials,4,4,0.25,24,32,57,0,0,0
+63,average_50,Real Estate,6,6,0,15,16,43,0,0,0
+63,average_50,Technology,5,5,0,15,34,56,0.2,0,0
+63,average_50,Telecom & Media,3,3,0,3,10,26,0,0,0
+63,average_50,Utilities,4,4,0,7,11,14,0,0,0
+63,average_100,all,42,26,0.0714286,19,42,76,0.400005,0.133335,0.026667
+63,average_100,Consumer Cyclical,5,5,0,32,65,70,0.6,0.2,0.2
+63,average_100,Consumer Defensive,2,2,0,23,23,56,0,0,0
+63,average_100,Energy,4,4,0,24,26,42,0.25,0.25,0
+63,average_100,Financials,3,3,0.333333,19,46,inf,0.333333,0.333333,0.333333
+63,average_100,Health Care,2,2,0,161,161,170,1,1,0
+63,average_100,Industrials,4,4,0.25,4,30,76,0.375,0,0
+63,average_100,Materials,4,4,0.25,42,64,162,0.666667,0.333333,0
+63,average_100,Real Estate,6,6,0,16,18,76,0.333333,0,0
+63,average_100,Technology,5,5,0,37,39,61,0.2,0,0
+63,average_100,Telecom & Media,3,3,0,3,64,73,0.666667,0,0
+63,average_100,Utilities,4,4,0,7,11,14,0.25,0,0
+63,average_200,all,42,26,0.119048,15,49,122,0.400263,0.240158,0.152481
+63,average_200,Consumer Cyclical,5,5,0,33,88,122,0.6,0.2,0.2
+63,average_200,Consumer Defensive,2,2,0,7,7,19,0,0,0
+63,average_200,Energy,4,4,0,9,16,25,0.25,0,0
+63,average_200,Financials,3,3,0.333333,2,36,inf,0.333333,0.333333,0.333333
+63,average_200,Health Care,2,2,0,201,201,240,1,1,0
+63,average_200,Industrials,4,4,0.25,4,30,308,0.375,0.375,0.375
+63,average_200,Materials,4,4,0.25,5,63,99,0.375,0,0
+63,average_200,Real Estate,6,6,0.166667,10,16,86,0.333333,0.166667,0.166667
+63,average_200,Technology,5,5,0.2,15,63,299,0.4,0.4,0.4
+63,average_200,Telecom & Media,3,3,0,2,63,132,0.333333,0.333333,0
+63,average_200,Utilities,4,4,0,2,49,113,0.5,0.25,0.25
+63,fall_1,all,42,26,0.0952381,15,24,52,0.200661,0.114664,0.0382212
+63,fall_1,Consumer Cyclical,5,5,0,20,36,122,0.4,0.2,0.2
+63,fall_1,Consumer Defensive,2,2,0,6,6,19,0,0,0
+63,fall_1,Energy,4,4,0,7,17,23,0,0,0
+63,fall_1,Financials,3,3,0.333333,31,52,inf,0.333333,0.333333,0.333333
+63,fall_1,Health Care,2,2,0,17,17,160,0.5,0.5,0
+63,fall_1,Industrials,4,4,0.25,24,48,76,0.333333,0,0
+63,fall_1,Materials,4,4,0.25,19,30,159,0.333333,0.333333,0
+63,fall_1,Real Estate,6,6,0.166667,11,13,18,0.166667,0.166667,0.166667
+63,fall_1,Technology,5,5,0,28,42,56,0.2,0,0
+63,fall_1,Telecom & Media,3,3,0,10,10,24,0,0,0
+63,fall_1,Utilities,4,4,0,8,10,37,0,0,0
+63,fall_2,all,42,26,0.214286,39,99,163,0.672639,0.37309,0.133182
+63,fall_2,Consumer Cyclical,5,5,0.4,36,100,inf,0.6,0.4,0.4
+63,fall_2,Consumer Defensive,2,2,0,7,7,98,0.5,0,0
+63,fall_2,Energy,4,4,0.25,18,83,148,0.75,0.375,0
+63,fall_2,Financials,3,3,0.666667,53,inf,inf,0.666667,0.666667,0.666667
+63,fall_2,Health Care,2,2,0,119,119,202,1,0.5,0
+63,fall_2,Industrials,4,4,0.25,34,102,282,0.666667,0.333333,0.333333
+63,fall_2,Materials,4,4,0.25,67,99,163,1,0.333333,0
+63,fall_2,Real Estate,6,6,0.166667,86,99,169,0.833333,0.5,0
+63,fall_2,Technology,5,5,0.2,37,61,355,0.4,0.4,0.4
+63,fall_2,Telecom & Media,3,3,0,80,132,209,1,0.666667,0
+63,fall_2,Utilities,4,4,0,11,27,39,0.25,0,0
+63,fall_3,all,42,26,0.333333,104,174,350,0.899306,0.630081,0.3648
+63,fall_3,Consumer Cyclical,5,5,0.4,105,248,inf,1,0.6,0.3
+63,fall_3,Consumer Defensive,2,2,0,54,54,115,0.5,0,0
+63,fall_3,Energy,4,4,0.5,69,143,inf,1,0.666667,0.333333
+63,fall_3,Financials,3,3,0.666667,294,294,294,1,1,1
+63,fall_3,Health Care,2,2,0,124,124,227,1,0.5,0
+63,fall_3,Industrials,4,4,0.5,308,308,470,1,1,1
+63,fall_3,Materials,4,4,0.75,75,inf,inf,1,0.666667,0.666667
+63,fall_3,Real Estate,6,6,0.166667,99,201,350,0.833333,0.666667,0.444444
+63,fall_3,Technology,5,5,0.2,144,174,419,1,0.8,0.266667
+63,fall_3,Telecom & Media,3,3,0.333333,127,155,inf,1,1,0.333333
+63,fall_3,Utilities,4,4,0,12,30,86,0.5,0,0
+63,give_back_third,all,42,26,0.285714,70,131,239,0.773438,0.533405,0.215608
+63,give_back_third,Consumer Cyclical,5,5,0.2,79,101,348,0.8,0.4,0.4
+63,give_back_third,Consumer Defensive,2,2,0,43,43,94,0.5,0,0
+63,give_back_third,Energy,4,4,0.25,45,70,131,0.75,0.375,0
+63,give_back_third,Financials,3,3,0.666667,290,290,290,1,1,1
+63,give_back_third,Health Care,2,2,0,70,70,142,1,0.5,0
+63,give_back_third,Industrials,4,4,0.75,79,inf,inf,1,0.666667,0.666667
+63,give_back_third,Materials,4,4,0.5,76,161,inf,1,0.666667,0.333333
+63,give_back_third,Real Estate,6,6,0.166667,99,128,201,0.833333,0.666667,0.25
+63,give_back_third,Technology,5,5,0.2,54,78,174,0.6,0.4,0
+63,give_back_third,Telecom & Media,3,3,0.333333,163,183,inf,1,1,0.333333
+63,give_back_third,Utilities,4,4,0,27,37,37,0.25,0.25,0
+63,give_back_half,all,42,26,0.333333,71,161,290,0.799219,0.559453,0.286901
+63,give_back_half,Consumer Cyclical,5,5,0.4,79,101,inf,0.8,0.4,0.4
+63,give_back_half,Consumer Defensive,2,2,0,43,43,98,0.5,0,0
+63,give_back_half,Energy,4,4,0.25,45,70,131,0.75,0.375,0
+63,give_back_half,Financials,3,3,0.666667,290,290,290,1,1,1
+63,give_back_half,Health Care,2,2,0,71,71,161,1,0.5,0
+63,give_back_half,Industrials,4,4,0.75,99,inf,inf,1,0.666667,0.666667
+63,give_back_half,Materials,4,4,0.5,76,163,inf,1,0.666667,0.333333
+63,give_back_half,Real Estate,6,6,0.166667,99,130,201,0.833333,0.666667,0.25
+63,give_back_half,Technology,5,5,0.4,78,343,inf,0.8,0.6,0.6
+63,give_back_half,Telecom & Media,3,3,0.333333,163,200,inf,1,1,0.333333
+63,give_back_half,Utilities,4,4,0,27,37,39,0.25,0.25,0
+63,run_over,all,42,26,0.047619,19,41,64,0.300564,0.075141,0
+63,run_over,Consumer Cyclical,5,5,0,18,62,64,0.4,0.2,0
+63,run_over,Consumer Defensive,2,2,0,7,7,24,0,0,0
+63,run_over,Energy,4,4,0,40,41,51,0.25,0.25,0
+63,run_over,Financials,3,3,0,4,15,58,0,0,0
+63,run_over,Health Care,2,2,0,62,62,158,0.5,0.5,0
+63,run_over,Industrials,4,4,0.25,34,48,71,0.333333,0,0
+63,run_over,Materials,4,4,0.25,19,43,64,0.333333,0,0
+63,run_over,Real Estate,6,6,0,15,16,81,0.333333,0,0
+63,run_over,Technology,5,5,0,37,37,62,0.2,0,0
+63,run_over,Telecom & Media,3,3,0,20,64,66,0.666667,0,0
+63,run_over,Utilities,4,4,0,10,11,30,0.25,0,0
+126,average_21,all,22,18,0,6,14,17,0,0,0
+126,average_21,Consumer Cyclical,1,1,0,21,21,21,0,0,0
+126,average_21,Consumer Defensive,2,2,0,9,9,14,0,0,0
+126,average_21,Energy,1,1,0,9,9,9,0,0,0
+126,average_21,Financials,2,2,0,3,3,5,0,0,0
+126,average_21,Health Care,2,2,0,5,5,38,0,0,0
+126,average_21,Industrials,2,2,0,16,16,21,0,0,0
+126,average_21,Materials,1,1,0,16,16,16,0,0,0
+126,average_21,Real Estate,3,3,0,11,16,28,0,0,0
+126,average_21,Technology,4,4,0,6,6,8,0,0,0
+126,average_21,Telecom & Media,2,2,0,6,6,17,0,0,0
+126,average_21,Utilities,2,2,0,15,15,15,0,0,0
+126,average_50,all,22,18,0,14,24,43,0.0454545,0,0
+126,average_50,Consumer Cyclical,1,1,0,43,43,43,0,0,0
+126,average_50,Consumer Defensive,2,2,0,14,14,33,0,0,0
+126,average_50,Energy,1,1,0,24,24,24,0,0,0
+126,average_50,Financials,2,2,0,11,11,18,0,0,0
+126,average_50,Health Care,2,2,0,6,6,57,0,0,0
+126,average_50,Industrials,2,2,0,39,39,59,0,0,0
+126,average_50,Materials,1,1,0,97,97,97,1,0,0
+126,average_50,Real Estate,3,3,0,11,22,31,0,0,0
+126,average_50,Technology,4,4,0,6,14,28,0,0,0
+126,average_50,Telecom & Media,2,2,0,3,3,33,0,0,0
+126,average_50,Utilities,2,2,0,16,16,59,0,0,0
+126,average_100,all,22,18,0,21,54,80,0.454545,0.0454545,0
+126,average_100,Consumer Cyclical,1,1,0,200,200,200,1,1,0
+126,average_100,Consumer Defensive,2,2,0,30,30,35,0,0,0
+126,average_100,Energy,1,1,0,93,93,93,1,0,0
+126,average_100,Financials,2,2,0,21,21,54,0,0,0
+126,average_100,Health Care,2,2,0,97,97,108,1,0,0
+126,average_100,Industrials,2,2,0,44,44,76,0.5,0,0
+126,average_100,Materials,1,1,0,99,99,99,1,0,0
+126,average_100,Real Estate,3,3,0,11,55,64,0.333333,0,0
+126,average_100,Technology,4,4,0,6,16,33,0.25,0,0
+126,average_100,Telecom & Media,2,2,0,10,10,80,0.5,0,0
+126,average_100,Utilities,2,2,0,17,17,80,0.5,0,0
+126,average_200,all,22,18,0.0909091,46,115,262,0.636364,0.454545,0.30303
+126,average_200,Consumer Cyclical,1,1,0,257,257,257,1,1,1
+126,average_200,Consumer Defensive,2,2,0,54,54,121,0.5,0,0
+126,average_200,Energy,1,1,0,115,115,115,1,0,0
+126,average_200,Financials,2,2,0,28,28,71,0.5,0,0
+126,average_200,Health Care,2,2,0,137,137,178,1,1,0
+126,average_200,Industrials,2,2,0,46,46,308,0.5,0.5,0.5
+126,average_200,Materials,1,1,0,262,262,262,1,1,1
+126,average_200,Real Estate,3,3,0.333333,17,71,inf,0.666667,0.333333,0.333333
+126,average_200,Technology,4,4,0.25,7,35,328,0.5,0.5,0.5
+126,average_200,Telecom & Media,2,2,0,16,16,139,0.5,0.5,0
+126,average_200,Utilities,2,2,0,51,51,263,0.5,0.5,0.5
+126,fall_1,all,22,18,0.0909091,16,23,76,0.306818,0.102273,0.102273
+126,fall_1,Consumer Cyclical,1,1,0,257,257,257,1,1,1
+126,fall_1,Consumer Defensive,2,2,0,9,9,10,0,0,0
+126,fall_1,Energy,1,1,0,9,9,9,0,0,0
+126,fall_1,Financials,2,2,0,23,23,66,0.5,0,0
+126,fall_1,Health Care,2,2,0,8,8,96,0.5,0,0
+126,fall_1,Industrials,2,2,0,38,38,76,0.5,0,0
+126,fall_1,Materials,1,1,0,96,96,96,1,0,0
+126,fall_1,Real Estate,3,3,0.333333,17,30,inf,0.333333,0.333333,0.333333
+126,fall_1,Technology,4,4,0.25,16,28,54,0,0,0
+126,fall_1,Telecom & Media,2,2,0,16,16,17,0,0,0
+126,fall_1,Utilities,2,2,0,15,15,16,0,0,0
+126,fall_2,all,22,18,0.181818,56,78,184,0.669856,0.382775,0.218729
+126,fall_2,Consumer Cyclical,1,1,1,inf,inf,inf,1,1,1
+126,fall_2,Consumer Defensive,2,2,0,14,14,25,0,0,0
+126,fall_2,Energy,1,1,0,113,113,113,1,0,0
+126,fall_2,Financials,2,2,0.5,78,78,inf,1,0.5,0.5
+126,fall_2,Health Care,2,2,0,56,56,138,0.5,0.5,0
+126,fall_2,Industrials,2,2,0,44,44,282,0.5,0.5,0.5
+126,fall_2,Materials,1,1,0,100,100,100,1,0,0
+126,fall_2,Real Estate,3,3,0.333333,71,184,184,1,0.666667,0
+126,fall_2,Technology,4,4,0.25,34,67,324,0.666667,0.333333,0.333333
+126,fall_2,Telecom & Media,2,2,0,78,78,139,1,0.5,0
+126,fall_2,Utilities,2,2,0,56,56,56,0,0,0
+126,fall_3,all,22,18,0.318182,78,203,388,0.857143,0.714286,0.4276
+126,fall_3,Consumer Cyclical,1,1,1,inf,inf,inf,1,1,1
+126,fall_3,Consumer Defensive,2,2,0,34,34,55,0,0,0
+126,fall_3,Energy,1,1,1,inf,inf,inf,1,1,1
+126,fall_3,Financials,2,2,0.5,132,132,inf,1,1,0.5
+126,fall_3,Health Care,2,2,0,62,62,163,0.5,0.5,0
+126,fall_3,Industrials,2,2,0,308,308,412,1,1,1
+126,fall_3,Materials,1,1,1,inf,inf,inf,1,1,1
+126,fall_3,Real Estate,3,3,0.333333,249,249,335,1,1,0.5
+126,fall_3,Technology,4,4,0.25,75,203,388,1,0.666667,0.333333
+126,fall_3,Telecom & Media,2,2,0.5,162,162,inf,1,1,0.5
+126,fall_3,Utilities,2,2,0,72,72,78,1,0,0
+126,give_back_third,all,22,18,0.272727,66,170,249,0.76555,0.526316,0.187135
+126,give_back_third,Consumer Cyclical,1,1,0,258,258,258,1,1,1
+126,give_back_third,Consumer Defensive,2,2,0,22,22,66,0.5,0,0
+126,give_back_third,Energy,1,1,1,inf,inf,inf,1,1,1
+126,give_back_third,Financials,2,2,0.5,80,80,inf,1,0.5,0.5
+126,give_back_third,Health Care,2,2,0,57,57,78,0.5,0,0
+126,give_back_third,Industrials,2,2,0.5,180,180,inf,1,1,0.5
+126,give_back_third,Materials,1,1,0,96,96,96,1,0,0
+126,give_back_third,Real Estate,3,3,0.333333,28,249,249,0.666667,0.666667,0
+126,give_back_third,Technology,4,4,0.25,75,198,203,1,0.666667,0
+126,give_back_third,Telecom & Media,2,2,0.5,170,170,inf,1,1,0.5
+126,give_back_third,Utilities,2,2,0,52,52,60,0,0,0
+126,give_back_half,all,22,18,0.363636,66,170,372,0.76555,0.526316,0.331579
+126,give_back_half,Consumer Cyclical,1,1,1,inf,inf,inf,1,1,1
+126,give_back_half,Consumer Defensive,2,2,0,22,22,66,0.5,0,0
+126,give_back_half,Energy,1,1,1,inf,inf,inf,1,1,1
+126,give_back_half,Financials,2,2,0.5,80,80,inf,1,0.5,0.5
+126,give_back_half,Health Care,2,2,0,63,63,97,0.5,0,0
+126,give_back_half,Industrials,2,2,0.5,186,186,inf,1,1,0.5
+126,give_back_half,Materials,1,1,0,99,99,99,1,0,0
+126,give_back_half,Real Estate,3,3,0.333333,30,249,249,0.666667,0.666667,0
+126,give_back_half,Technology,4,4,0.5,75,372,inf,1,0.666667,0.666667
+126,give_back_half,Telecom & Media,2,2,0.5,170,170,inf,1,1,0.5
+126,give_back_half,Utilities,2,2,0,56,56,60,0,0,0
+126,run_over,all,22,18,0.0909091,73,114,165,0.76555,0.478469,0.15949
+126,run_over,Consumer Cyclical,1,1,0,255,255,255,1,1,1
+126,run_over,Consumer Defensive,2,2,0,46,46,109,0.5,0,0
+126,run_over,Energy,1,1,0,114,114,114,1,0,0
+126,run_over,Financials,2,2,0,28,28,73,0.5,0,0
+126,run_over,Health Care,2,2,0,138,138,155,1,1,0
+126,run_over,Industrials,2,2,0,47,47,317,0.5,0.5,0.5
+126,run_over,Materials,1,1,0,265,265,265,1,1,1
+126,run_over,Real Estate,3,3,0.333333,25,111,inf,0.666667,0.333333,0.333333
+126,run_over,Technology,4,4,0.25,74,165,223,1,0.666667,0
+126,run_over,Telecom & Media,2,2,0,76,76,136,1,0.5,0
+126,run_over,Utilities,2,2,0,59,59,136,0.5,0.5,0

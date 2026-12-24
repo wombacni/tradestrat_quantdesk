@@ -1,0 +1,53 @@
+# x_rs_smid_map: constants of docs/research/next-level/prereg/x_rs_smid_map.md. Not tunable: a changed value is
+# a different map and a new, counted set of cells. Lines, states, onsets and cells come from the first map
+# (config/research/rs_onset.yaml); `first_map` lists the only values of that file that are replaced here.
+data_versions: {us_panel: us_panel@0d9b2563, alpaca_daily: alpaca_daily@57e2efb8, daily: daily@705ab3f5, sec_fundamentals: sec_fundamentals@f1dd57c7}
+universe: [sp400, sp600]
+first_signal: "2017-01-03"              # first session with 252 sessions of data before it
+dev_end: "2021-12-31"
+locked_from: "2022-01-03"               # the loader refuses any later end
+lookback: 252
+market: {IJH: 0.4, IJR: 0.6}            # headline market line: 400 and 600 names, reset daily
+floor: {price: 5.0, dollar_volume: 5000000, sessions: 63, least: 40}   # both on data to t-1
+delisting: {headline: by_reason_v1, beside: [flat_30, strict_v1]}
+sectors: [Consumer Cyclical, Consumer Defensive, Energy, Financials, Funds & Trusts, Health Care, Industrials,
+          Materials, Real Estate, Technology, Telecom & Media, Utilities]
+first_map:                              # replaces the same keys of rs_onset.yaml while this map runs
+  eligible: {closes: 250, window: 253}
+  first_year: 2017
+  last_year: 2021
+  halves: {search: [[2017, 2021]], held: []}
+  frequency: {thresholds: [0.5, 1.0, 1.5, 2.0]}
+volatility: {sessions: 252, least: 239, groups: 5}
+ages_from: 378                          # row (session of the data) from which an age over 126 can be seen
+confirm:
+  horizon: 126
+  threshold: 0.01                       # one point in 126 sessions, for every test
+  false_discovery: 0.10                 # Benjamini-Hochberg over the five
+  contradicted_p: 0.05
+  tests:
+    S1: {cell: F_126, reading: e2, answer: sales}
+    S2: {cell: D_63_base, reading: e2, answer: slope}
+    S3: {cell: F_126, reading: e2}
+    S4: {cell: A_R_63, reading: e1}
+    S5: {cell: A_R_63, reading: e2}
+placebo_runs: 2000
+describe:
+  noise_runs: 200
+  horizons: [21, 42, 63, 126, 189, 252]
+  tested: [63, 126]
+  draws: 2000
+adapt:
+  first_signals: "2019-01-01"           # evaluation starts here for every frequency
+  every: {yearly: 12, quarterly: 3, monthly: 1}
+  least_months: 12                      # complete months before a first choice
+  fixed: {threshold: 1.0, frame: 63, window: 10, fall: 2}
+costs: {bps: 15, bps_thin: 20, thin_below: 15000000}      # a side; double beside
+calibration:
+  limit: 0.08                           # share of p below 0.05 that noise may give, in either kind
+  panels: 150
+  placebo_runs: 200
+  stocks: 1100
+  kinds: {usual: 0.003, strong: 0.007}  # daily deviation of the factor that moves winners together
+  effects: [0.01, 0.02, 0.03, 0.04, 0.05, 0.06]
+seed: 20261226

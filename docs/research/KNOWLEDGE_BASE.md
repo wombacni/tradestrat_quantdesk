@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 31 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 48 | n/a |
+| Pre-registered follow-up tests | 36 | 0 |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 49 | n/a |
 | Research lines at the evidence stage (no backtest) | 5 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **242** | **0** |
+| **All entries** | **248** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,7 +40,7 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 93 |
+| Why it did not pass (main reason) | Tests, of 98 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 26 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
@@ -49,9 +49,9 @@ Main reason each finished test did not pass (records and pre-registered tests; o
 | faded after the first sample (`decay`) | 8 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
 | costs take it (`costs`) | 7 |
+| not a failure (measurement or open) (`none`) | 7 |
 | rests on a data or cost assumption (`data_or_cost_assumption`) | 3 |
 | chosen with hindsight (`selection`) | 2 |
-| not a failure (measurement or open) (`none`) | 2 |
 <!-- /KB -->
 
 ## 2. How to use it
@@ -279,7 +279,7 @@ Counts:
 <!-- KB:family_counts -->
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
-| Momentum (stocks and funds ranked on past return) | 3 | 8 | 5 |  | 10 | 1 | 27 |
+| Momentum (stocks and funds ranked on past return) | 3 | 13 | 6 |  | 10 | 1 | 33 |
 | Trend (long or cash on an asset's own trend) | 1 | 5 | 1 | 1 | 2 |  | 10 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 7 |  | 7 |  | 22 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
@@ -324,11 +324,17 @@ sentences, intervals and sources are in the data file.
 | `x_momentum_vs_qqq_factor` | Is Nasdaq-100 momentum more than QQQ plus the momentum factor (review team A, D) | exploratory | A: mom_rot_ndx100 alpha against QQQ plus momentum 4.2% a year, t 0.86 (from 2022: 5.4%, t 0.47); against the academic six factors 10.8%, t 2.1. Core… | not demonstrably more than QQQ plus momentum | the return is the benchmark's |
 | `x_rs_onset_map` | When a stock starts to beat its sector and the market (exploratory map) | exploratory | -0.00 [-0.01, 0.00] relative return over 6 months after a 3-month onset, minus the same momentum fifth, 2005-2018, before costs | Both falsifiers met (onset adds nothing to momentum; the rising line adds nothing provable). Exploratory, no… | no edge before costs |
 | `x_rs_filter_map` | What separates the later winners from the rest (second exploratory map, filters and learn… | exploratory | 0.02 [0.00, 0.04] share of later winners in the top 5% of scores, decision trees minus momentum only, test years 2011-2020 | All three falsifiers met. Exploratory, no tier, no rule proposed; advice against using the locked years in la… | a simpler rule does as well |
+| `x_rs_smid_map` | Relative-strength onsets, levels and the three open hints on smaller companies (third exp… | exploratory | 0.03 [-0.03, 0.09] relative return over 126 sessions after a 3-month onset minus a random member (test S4), 2017-2021, before costs | Five of five open, none confirmed, refuted or contradicted; the owner's claim is not shown. Exploratory, no t… | the sample cannot decide |
 | `first_momentum_books` | First momentum books (sector rotation and multi-asset trend, daily Yahoo build) | removed early, no record | No result was recorded. Both were removed the same day in release 0.7.0 when pullback and opening strategies replaced them; the reason is written now… | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
 | `state_switch` | Five Nasdaq-100 momentum names above the 200-day average, 15:40 dip buying in SPY and QQQ… | pre-registered test | -0.05 [-0.34, 0.22] excess Sharpe minus the momentum names always held (locked) | Tier C (capped at B: not blind). Criteria 2, 3, 4 and 7 missed; 6, 8, 9 not shown. Falsifiers fired: largest… | a simpler rule does as well |
 | `turnover_continuation` | One-month continuation in heavily traded S&P 500 stocks | pre-registered test | -0.00 [-0.01, 0.01] locked mean monthly book return minus the equal weight of the same heavily traded stocks, 10 bp | Tier C, falsified. Both falsifiers met: the rank correlation difference is not positive and the book is not a… | no edge before costs |
 | `ath_trend` | Buy an S&P 500 member at a new all-time high and hold it until a wide trailing stop | pre-registered test | -0.35 [-0.84, 0.14] excess Sharpe minus SPY's (locked) | Tier C. Falsifiers 1, 3 and 4 met, 2 not. Criteria failed: 3 and 4; 6, 8, 9 not shown. | a simpler rule does as well |
 | `slope_rank` | Stocks on the Move, S&P 500 names ranked by regression slope times R-squared, sized by av… | pre-registered test | -0.02 [-0.09, 0.06] locked mean return a year minus SPY with T-bills at the frozen exposure, double cost | Tier C by its own falsifier (by the nine criteria B, cap B). Falsifier 1 met, falsifier 2 not. Criteria 3 (al… | a simpler rule does as well |
+| `mom_rot_ndx100_d1` | Rerun of mom_rot_ndx100 on data with the dead names | pre-registered test | 0.54 [-1.67, 2.83] points a year, mean net return with the dead names minus without | Unchanged; the claim that missing dead names flattered the record is falsified for 2016-08 to 2026-12. No tie… | not a failure (measurement or open) |
+| `mom_rot_sp500_d1` | Rerun of mom_rot_sp500 on data with the dead names | pre-registered test | 0.03 [-4.12, 4.00] points a year, mean net return with the dead names minus without | Unchanged; the claim that missing dead names flattered the record is falsified for 2016-08 to 2026-12. No tie… | not a failure (measurement or open) |
+| `mom_div_d1` | Rerun of mom_div on data with the dead names | pre-registered test | -0.43 [-1.08, 0.24] points a year, mean net return with the dead names minus without | Unchanged; still trails SPY. The claim that missing dead names flattered the record is falsified for 2017-02… | not a failure (measurement or open) |
+| `ndx_leaders_d1` | Rerun of ndx_leaders on data with the dead names | pre-registered test | 1.57 [-0.44, 3.69] points a year, mean net return with the dead names minus without | Open by the reading rule: better under by_reason_v1 (within chance), unchanged under flat_30 and strict_v1. N… | not a failure (measurement or open) |
+| `reruns_wave1` | Reruns on better data, wave 1: did missing dead names flatter four momentum records | pre-registered test | Three records unchanged (mom_rot_ndx100, mom_rot_sp500, mom_div: +0.5, +0.0 and -0.4 points a year). ndx_leaders open: better under the main delistin… | The claim that missing dead names flattered the record is falsified for all four, only in the windows tested.… | not a failure (measurement or open) |
 
 Considered and never tested: Short-term momentum (high-turnover winners) and reversal-timed entry (`idea_b17`: reserve); 52-week high (`idea_b10`: reject); Sector-neutral vs industry momentum; factor momentum (`idea_b13`: reject); Frog in the pan / trend clarity (`idea_b15`: reject); All-time-high entry, wide trailing stop, single stocks (`idea_x3c`: reject); Long winners among coins (`idea_t23`: reject); Beta-targeted momentum (index exposure added when the winners are low-beta) (`idea_hb_beta_target`: withdrawn by all fi…); Momentum when it is paid (winners in favourable market states, the index otherw… (`idea_hb_state_momentum`: reject); Day and night momentum (ranking on the past intraday return) (`idea_hb_day_night`: reserve); Momentum in European and German mid caps (own book or a Europe momentum fund) (`idea_hr_europe_momentum`: own book parked; th…).
 
