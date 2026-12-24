@@ -1,7 +1,11 @@
 // The paper book as figures and words, without DOM: every reading of data/paper.json (schema in docs/DASHBOARD.md,
 // "Paper book") that the Paper board, its views and the Desk share. Paper trading only: no real money.
 import { esc, isNum, fPct, fSgnPct, dLong } from "./lab-kit.js";
-export { loadPaper } from "./market-data.js";
+import { loadPaper as loadBook } from "./market-data.js";
+import { loadNames, tickerHtml } from "./tickers.js";
+
+/** paper.json, with the ticker names ready, so that no row moves when they arrive. */
+export const loadPaper = () => Promise.all([loadBook(), loadNames()]).then(([d]) => d);
 
 export const NOTE = "Paper trading: simulated and paper-account results only, no real money.";
 export const APPROVAL = "Awaiting approval: this version is recorded as a model shadow; no orders go to Alpaca until the owner approves it (docs/PAPER_WORKFLOW.md).";
@@ -162,13 +166,14 @@ export function signalLine(b) {
     return `${s.rebalance_today ? "Month end: weights reset." : "Weights drift."} Inverse-volatility mix: ${w || "building history"}.`;
   }
   if (s.target) {
-    const t = s.target.map((x) => x.symbol).join(", ") || "cash";
-    return s.rebalance_today ? `Rebalance today. Target: ${esc(t)}.` : `No trade today. Next rebalance about ${s.next_rebalance ? dLong(s.next_rebalance) : "at month end"}.`;
+    const t = s.target.map((x) => tickerHtml(x.symbol)).join(", ") || "cash";
+    return s.rebalance_today ? `Rebalance today. Target: ${t}.` : `No trade today. Next rebalance about ${s.next_rebalance ? dLong(s.next_rebalance) : "at month end"}.`;
   }
   if (s.signals) {
     if (s.source === "none") return "No 15:38 ET snapshot for the last close: no decision, holdings unchanged.";
     const ent = s.signals.filter((x) => x.entry).map((x) => x.symbol), held = s.signals.filter((x) => x.weight > 0).map((x) => x.symbol);
-    return `${held.length ? `Long ${esc(held.join(", "))}.` : "Flat."}${ent.length ? ` New entry signal: ${esc(ent.join(", "))}.` : " No new entry signal."}`;
+    const list = (l) => l.map((t) => tickerHtml(t)).join(", ");
+    return `${held.length ? `Long ${list(held)}.` : "Flat."}${ent.length ? ` New entry signal: ${list(ent)}.` : " No new entry signal."}`;
   }
   return "No signal information yet.";
 }

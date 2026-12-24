@@ -2,6 +2,7 @@
 // pages named in an index {columns, rows, page_rows, pages} (quantdesk/full_data.py); a page is loaded when it is
 // first looked at.
 import { esc, getJSON } from "./util.js";
+import { loadNames, namedHtml, pairHtml } from "./tickers.js";
 import { isNum, fNum, fPct, fSgnPct, dLong, dir, thousands, table, none } from "./lab-kit.js";
 
 const SHOW = 50;
@@ -12,7 +13,7 @@ const R = (v) => (isNum(v) ? `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).t
 
 /** column: [heading, html of a value, left aligned] */
 const COLS = {
-  id: ["No.", text, 1], date: ["Date", dLong, 1], symbol: ["Symbol", (v) => (v == null ? '<span class="sec">nothing held</span>' : `<b>${esc(v)}</b>`), 1],
+  id: ["No.", text, 1], date: ["Date", dLong, 1], symbol: ["Symbol", (v) => (v == null ? '<span class="sec">nothing held</span>' : String(v).includes("/") ? pairHtml(v) : namedHtml(String(v))), 1],
   side: ["Side", (v) => (v === "short" || v === "sell" ? `<span class="down">${esc(v)}</span>` : text(v)), 1],
   entry_date: ["Entry", dLong, 1], exit_date: ["Exit", (v) => (v ? dLong(v) : "open"), 1], days: ["Days", (v) => (isNum(v) ? thousands(v) : "–")],
   entry_price: ["Entry price", fPrice], exit_price: ["Exit price", fPrice], stop: ["Stop", fPrice], price: ["Price", fPrice],
@@ -59,5 +60,5 @@ export function fullTable(host, src, { signal, label = "rows" } = {}) {
     page = { first: 0, prev: Math.max(0, page - 1), next: Math.min(last, page + 1), last }[go];
     draw();
   }, { signal });
-  draw();
+  loadNames().then(draw); // names first, so that no row moves when they arrive
 }

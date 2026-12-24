@@ -4,6 +4,7 @@ import { esc, price, clamp, capCls, more } from "./util.js";
 import { icon } from "./icons.js";
 import { linesChart, legendToggles } from "./charts.js";
 import { fullTable, fPrice } from "./full-table.js";
+import { tickerHtml } from "./tickers.js";
 import {
   HZ, FAR, state, signed, pts, chg, whole, fixed, dir, far, signedTimes, less, loadIndex, loadFile, loadBars, withLines, byTicker, SECTORS_HREF,
   sectorHref, stockHref, synthTag, codeTag, infoButton, seg, bindSeg, hzItems, gauge, noneHtml, closeNote, stockLine, onLists,
@@ -87,7 +88,7 @@ export function riskHtml(row) {
 /** Name, last close, weight, what it does, its tags and the lists it is on. */
 export function aboutHtml(name, t, row) {
   return `<div class="rd-about">
-    <p class="rd-id"><b>${esc(name)}</b> <span class="rd-tk mono">${esc(t)}</span>${row.last == null ? "" : ` <span class="sec">last close</span> <span class="mono">$${price(row.last)}</span>`}${row.w == null ? "" : ` <span class="sec">${row.w.toFixed(row.w < 1 ? 2 : 1)}% of the index</span>`}</p>
+    <p class="rd-id"><b>${esc(name)}</b> ${tickerHtml(t, { cls: "rd-tk mono" })}${row.last == null ? "" : ` <span class="sec">last close</span> <span class="mono">$${price(row.last)}</span>`}${row.w == null ? "" : ` <span class="sec">${row.w.toFixed(row.w < 1 ? 2 : 1)}% of the index</span>`}</p>
     ${row.say ? clamp(esc(row.say), { lines: 3, cls: "rd-say" }) : ""}
     ${row.tags?.length ? `<p class="rd-tags">${row.tags.map((x) => `<span class="rd-tag">${esc(x)}</span>`).join("")}</p>` : ""}
     ${row.in?.length ? `<p class="rd-onlists">${esc(onLists(row.in))}</p>` : ""}

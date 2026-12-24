@@ -3,6 +3,7 @@ import { registerView, openView } from "./router.js";
 import { esc, clamp, capCls, more } from "./util.js";
 import { icon } from "./icons.js";
 import { linesChart } from "./charts.js";
+import { tickerHtml } from "./tickers.js";
 import { miniLine, scatterChart } from "./charts-radar.js";
 import {
   HZ, HZL, LTABS, FAR, CAP, CAP_PHONE, state, signed, pts, chg, whole, dir, far, usual, signedTimes, less, over, loadIndex, loadFile, loadBars,
@@ -88,7 +89,7 @@ export function scatterData(idx, sec, file, market) {
 export function dotReadout(p) {
   if (!p) return `<span><i class="dot rd-odd" aria-hidden="true"></i>unusual</span><span><i class="dot rd-even" aria-hidden="true"></i>its stocks</span>`;
   const s = p.stock;
-  return `<span>${esc(s.n)} · ${esc(s.t)}</span><span>3 months <b>${pts(s.x)}</b></span><span>1 week <b>${pts(s.y)}</b></span><a class="rd-open" href="${stockHref(s.t)}">Open</a>`;
+  return `<span>${esc(s.n)} · ${tickerHtml(s.t)}</span><span>3 months <b>${pts(s.x)}</b></span><span>1 week <b>${pts(s.y)}</b></span><a class="rd-open" href="${stockHref(s.t)}">Open</a>`;
 }
 
 // ------------------------------------------------------------------ the list
@@ -155,7 +156,7 @@ export function tableHtml(idx, sec, file, tab, h) {
     const b = baseOf(idx, sec, file, r), z = zOf(sec, r);
     const tags = (r.tags || []).filter((t) => t !== r.why).slice(0, 2), why = whyText(sec, r, tab, h);
     return `<div role="row" class="rd-tr${cut ? ` ${cut}` : ""}" data-grp="rd-list">
-      <span role="cell" class="c-nm"><a href="${stockHref(r.t)}">${esc(r.n)}</a><span class="rd-sub"><span class="rd-tk mono">${esc(r.t)}</span>${tags.map((t) => `<span class="rd-tag">${esc(t)}</span>`).join("")}</span></span>
+      <span role="cell" class="c-nm"><a href="${stockHref(r.t)}">${esc(r.n)}</a><span class="rd-sub">${tickerHtml(r.t, { cls: "rd-tk mono" })}${tags.map((t) => `<span class="rd-tag">${esc(t)}</span>`).join("")}</span></span>
       <span role="cell" class="c-line">${miniLine(relLine(idx, sec, file, r, h))}</span>
       ${HZL.map((l, i) => { const v = less(r.ret[i], b[i]); return `<span role="cell" class="mono c-h${i === h ? " cur" : ""} ${far(z[i]) ? "note" : dir(v)}">${pts(v)}${far(z[i]) ? '<span class="sr"> unusual</span>' : ""}</span>`; }).join("")}
       <span role="cell" class="mono c-rv${r.rv >= FAR ? " note" : ""}">${r.rv == null ? "–" : `${r.rv.toFixed(1)}×`}</span>

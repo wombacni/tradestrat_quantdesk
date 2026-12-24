@@ -380,6 +380,24 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border: 0; bo
 .ipop-b dd { padding: 2px 0 6px; color: var(--sec); }
 .ipop-b a { text-decoration: underline; text-underline-offset: 3px; }
 
+/* a ticker that says what it is (tickers.js); above a tile's covering link, with a larger target */
+.tk { position: relative; z-index: 2; cursor: pointer; font-family: var(--mono); font-weight: 560; letter-spacing: -.02em; white-space: nowrap; text-decoration: underline dotted var(--faint); text-underline-offset: 3px; }
+.tk::after { content: ""; position: absolute; inset: -8px -4px; }
+.tk.on { text-decoration-color: var(--text); }
+.tag .tk, .sd-nm .tk:not(.sd-tk) { font: inherit; letter-spacing: inherit; }
+.tkn { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; max-width: 100%; }
+.tk-nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px var(--sans); letter-spacing: 0; color: var(--sec); }
+/* in a table the name stands under the ticker, so the figures beside it keep their room */
+.tb .tkn { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0; vertical-align: middle; }
+.tb .tk-nm { max-width: 128px; line-height: 15px; }
+@media (min-width: 760px) { .tb .tk-nm { max-width: 240px; } }
+.ipop.small { width: 280px; }
+.ipop.small .ipop-h h3 { font-family: var(--mono); }
+.ipop.small .ipop-b p { margin-bottom: 6px; }
+.ipop-b .tk-full { font-size: 15px; font-weight: 560; }
+.ipop-b .tk-kind { font-size: 12.5px; color: var(--sec); }
+.ipop.small .ipop-b a { display: inline-block; padding: 10px 0; }
+
 /* ================================================================ states ================ */
 .skel i, .board-skel i, .view-skel i { display: block; border-radius: 8px; background: var(--raised); animation: pulse 1.4s ease-in-out infinite; }
 .tile.skel i { height: 14px; width: 45%; }

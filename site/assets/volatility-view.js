@@ -5,13 +5,14 @@ import { loadMarket, findMarket, pm, srcMark } from "./market-data.js";
 import { priceTime } from "./lead.js";
 import { rangeBar, px } from "./charts-markets.js";
 import { failed } from "./tiles.js";
+import { tickerHtml } from "./tickers.js";
 
 const INFO = "Line 1: the last one-day move and how big it is compared with a normal day. Line 2: bar = normal range of volatility over the past year, tick = average, dot = now (blue above the range, grey below). Right: normal daily move.";
 
 function rowHtml(m, a, k, n) {
   const t = priceTime(a), [kind, word] = level(a.rv_pct_1y), x = a.sigma_move == null ? null : Math.abs(a.sigma_move);
   return `<a class="mk-vrow ${capCls(k, n, 12)}" data-grp="mk-vol" href="${esc(findMarket(m, a.ticker).href)}">
-    <span class="v-nm">${esc(a.name)}${srcMark(a.src)}</span><span class="v-tk">${esc(a.ticker.replace("^", ""))}</span><span class="v-lvl ${kind}">${word}</span>
+    <span class="v-nm">${esc(a.name)}${srcMark(a.src)}</span><span class="v-tk">${tickerHtml(a.ticker, { label: a.ticker.replace("^", "") })}</span><span class="v-lvl ${kind}">${word}</span>
     <span class="v-last mono">${px(a.last)}</span><span class="v-when${t.live ? " live" : ""}">${esc(t.label)}</span>
     <span class="v-chg mono ${cls(a.ret_1d)}">${sgnPct(a.ret_1d, 2)}</span><span class="v-x mono${x >= 2 ? " note" : ""}">${x == null ? "–" : `${x.toFixed(1)}×`}</span>
     <span class="v-foot">${rangeBar(a)}<span class="v-day mono">${pm(a.sigma_day, 2)}/day</span></span></a>`;

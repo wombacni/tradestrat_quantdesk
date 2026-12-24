@@ -159,6 +159,19 @@ def directory_names(texts: dict[str, str]) -> dict[str, str]:
     return out
 
 
+def save_directory(texts: dict[str, str], path: Path) -> None:
+    """Keep the whole symbol directory, ticker -> ``[short name, "stock" or "etf"]``, for the ticker
+    names of the site (quantdesk/names.py). A failed download keeps what the file had."""
+    out = _read_json(path) or {}
+    for kind, text in texts.items():
+        frame = universe.parse_nasdaqtrader(text, kind)
+        for t, name, what in zip(frame["ticker"], frame["name"], frame["type"], strict=True):
+            out[normalise_ticker(t)] = [clean_name(name), what]
+    if out:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        _atomic_text(path, _dumps(out))
+
+
 def _configured_names(cfg: dict) -> dict[str, str]:
     names = dict(cfg["members"].get("names", {}))
     if NAMES.exists():
@@ -204,6 +217,10 @@ def load_members(cfg: dict, cache_dir: Path, get=http_get) -> dict:
         listed = directory_names(texts)
     except Exception as exc:
         log.warning("symbol directory unreadable: %s", exc)
+    try:
+        save_directory(texts, cache_dir / "directory.json")
+    except Exception as exc:  # only the ticker names use it: never costs the radar
+        log.warning("symbol directory not kept: %s", exc)
     fixed = _configured_names(cfg)
     for r in rows:
         t = r["t"]

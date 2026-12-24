@@ -5,6 +5,7 @@ import { loadMarket, findMarket, srcMark } from "./market-data.js";
 import { leadCandidates, pickLead } from "./lead.js";
 import { px } from "./charts-markets.js";
 import { failed } from "./tiles.js";
+import { tickerHtml } from "./tickers.js";
 
 const SUB = { Equities: "index", Commodities: "futures", Sectors: "sector", "US ETFs": "fund", "Cross-asset": "fund", Style: "fund", Volatility: "volatility" };
 const PER = [["1d", "1 day"], ["5d", "1 week"], ["20d", "1 month"], ["ytd", "This year"]];
@@ -70,7 +71,7 @@ function sectorTable(tab) {
   const top = Math.max(0.0001, ...list.map((x) => Math.abs(x.s[key] ?? 0))) * 1.05;
   const rows = list.map(({ s, r, name }) => {
     const v = s[key], w = Math.min(50, (Math.abs(v ?? 0) / top) * 50);
-    const inner = `<span class="mk-nm"><span class="nm">${esc(name)}</span><small>${srcMark(r?.src)}${esc(s.ticker)}${r?.t.label ? ` · <span class="${r.t.live ? "live" : ""}">${esc(r.t.label)}</span>` : ""}</small></span>
+    const inner = `<span class="mk-nm"><span class="nm">${esc(name)}</span><small>${srcMark(r?.src)}${tickerHtml(s.ticker)}${r?.t.label ? ` · <span class="${r.t.live ? "live" : ""}">${esc(r.t.label)}</span>` : ""}</small></span>
       <span class="mk-last mono">${r ? px(r.a.last) : "–"}<small class="${cls(r?.d1)}">${r ? r.d1Text : "–"}</small></span>
       <span class="mk-dv" aria-hidden="true"><i class="${v >= 0 ? "" : "neg"}" style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%"></i></span>
       <span class="n mono ${cls(v)}">${sgnPct(v, 2)}</span>`;

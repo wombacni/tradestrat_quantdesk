@@ -1,0 +1,241 @@
+# What every non-stock symbol of the site is (docs/DASHBOARD.md, "Ticker names"): full name, kind and, for a
+# fund, what it tracks in plain words. Read by quantdesk/names.py into site/data/names.json.
+# Kinds: etf, index, fx, crypto, future, other. Stocks do not belong here: their names come from
+# config/names.yaml, the sector radar and the exchanges' symbol directory.
+
+# --- US market and style funds
+SPY:  {name: SPDR S&P 500 ETF, kind: etf, about: "500 large US companies"}
+QQQ:  {name: Invesco QQQ, kind: etf, about: "Nasdaq-100 (large non-financial Nasdaq companies)"}
+QQQM: {name: Invesco Nasdaq 100 ETF, kind: etf, about: "Nasdaq-100"}
+DIA:  {name: SPDR Dow Jones Industrial Average ETF, kind: etf, about: "30 large US companies of the Dow"}
+IWM:  {name: iShares Russell 2000 ETF, kind: etf, about: "US small companies"}
+IVV:  {name: iShares Core S&P 500 ETF, kind: etf, about: "500 large US companies"}
+VOO:  {name: Vanguard S&P 500 ETF, kind: etf, about: "500 large US companies"}
+VTI:  {name: Vanguard Total Stock Market ETF, kind: etf, about: "The whole US stock market"}
+MDY:  {name: SPDR S&P MidCap 400 ETF, kind: etf, about: "US mid-sized companies"}
+IJH:  {name: iShares Core S&P Mid-Cap ETF, kind: etf, about: "US mid-sized companies"}
+IJR:  {name: iShares Core S&P Small-Cap ETF, kind: etf, about: "US small companies"}
+IWB:  {name: iShares Russell 1000 ETF, kind: etf, about: "1000 large US companies"}
+RSP:  {name: Invesco S&P 500 Equal Weight ETF, kind: etf, about: "S&P 500 with equal weights"}
+IVW:  {name: iShares S&P 500 Growth ETF, kind: etf, about: "Growth half of the S&P 500"}
+IVE:  {name: iShares S&P 500 Value ETF, kind: etf, about: "Value half of the S&P 500"}
+IWF:  {name: iShares Russell 1000 Growth ETF, kind: etf, about: "Large US growth stocks"}
+IWD:  {name: iShares Russell 1000 Value ETF, kind: etf, about: "Large US value stocks"}
+IWO:  {name: iShares Russell 2000 Growth ETF, kind: etf, about: "Small US growth stocks"}
+IWN:  {name: iShares Russell 2000 Value ETF, kind: etf, about: "Small US value stocks"}
+VUG:  {name: Vanguard Growth ETF, kind: etf, about: "Large US growth stocks"}
+VTV:  {name: Vanguard Value ETF, kind: etf, about: "Large US value stocks"}
+VB:   {name: Vanguard Small-Cap ETF, kind: etf, about: "US small companies"}
+VO:   {name: Vanguard Mid-Cap ETF, kind: etf, about: "US mid-sized companies"}
+MTUM: {name: iShares MSCI USA Momentum Factor ETF, kind: etf, about: "US stocks with recent strength"}
+SPMO: {name: Invesco S&P 500 Momentum ETF, kind: etf, about: "S&P 500 stocks with recent strength"}
+QUAL: {name: iShares MSCI USA Quality Factor ETF, kind: etf, about: "US companies with solid balance sheets"}
+USMV: {name: iShares MSCI USA Min Vol Factor ETF, kind: etf, about: "US stocks chosen for low volatility"}
+SPLV: {name: Invesco S&P 500 Low Volatility ETF, kind: etf, about: "The calmest 100 of the S&P 500"}
+SPHB: {name: Invesco S&P 500 High Beta ETF, kind: etf, about: "The 100 most market-sensitive S&P 500 stocks"}
+SCHD: {name: Schwab US Dividend Equity ETF, kind: etf, about: "US dividend payers"}
+VIG:  {name: Vanguard Dividend Appreciation ETF, kind: etf, about: "US companies that keep raising dividends"}
+DVY:  {name: iShares Select Dividend ETF, kind: etf, about: "US high-dividend stocks"}
+# --- US sectors
+XLB:  {name: Materials Select Sector SPDR, kind: etf, about: "S&P 500 materials companies"}
+XLC:  {name: Communication Services Select Sector SPDR, kind: etf, about: "S&P 500 media and telecom companies"}
+XLE:  {name: Energy Select Sector SPDR, kind: etf, about: "S&P 500 energy companies"}
+XLF:  {name: Financial Select Sector SPDR, kind: etf, about: "S&P 500 banks, insurers and other financials"}
+XLI:  {name: Industrial Select Sector SPDR, kind: etf, about: "S&P 500 industrial companies"}
+XLK:  {name: Technology Select Sector SPDR, kind: etf, about: "S&P 500 technology companies"}
+XLP:  {name: Consumer Staples Select Sector SPDR, kind: etf, about: "S&P 500 everyday consumer goods"}
+XLRE: {name: Real Estate Select Sector SPDR, kind: etf, about: "S&P 500 real estate companies"}
+XLU:  {name: Utilities Select Sector SPDR, kind: etf, about: "S&P 500 utilities"}
+XLV:  {name: Health Care Select Sector SPDR, kind: etf, about: "S&P 500 health care companies"}
+XLY:  {name: Consumer Discretionary Select Sector SPDR, kind: etf, about: "S&P 500 non-essential consumer goods"}
+VNQ:  {name: Vanguard Real Estate ETF, kind: etf, about: "US real estate trusts"}
+IYR:  {name: iShares US Real Estate ETF, kind: etf, about: "US real estate companies"}
+# --- industries and themes
+SMH:  {name: VanEck Semiconductor ETF, kind: etf, about: "Chip makers"}
+SOXX: {name: iShares Semiconductor ETF, kind: etf, about: "US-listed chip makers"}
+XBI:  {name: SPDR S&P Biotech ETF, kind: etf, about: "US biotech companies, equal weight"}
+IBB:  {name: iShares Biotechnology ETF, kind: etf, about: "US biotech companies"}
+KRE:  {name: SPDR S&P Regional Banking ETF, kind: etf, about: "US regional banks"}
+KBE:  {name: SPDR S&P Bank ETF, kind: etf, about: "US banks"}
+KIE:  {name: SPDR S&P Insurance ETF, kind: etf, about: "US insurers"}
+IAI:  {name: iShares US Broker-Dealers ETF, kind: etf, about: "US brokers and exchanges"}
+ITB:  {name: iShares US Home Construction ETF, kind: etf, about: "US home builders"}
+XHB:  {name: SPDR S&P Homebuilders ETF, kind: etf, about: "Home builders and suppliers"}
+XRT:  {name: SPDR S&P Retail ETF, kind: etf, about: "US retailers"}
+OIH:  {name: VanEck Oil Services ETF, kind: etf, about: "Oilfield service companies"}
+XOP:  {name: SPDR S&P Oil & Gas Exploration ETF, kind: etf, about: "US oil and gas producers"}
+XES:  {name: SPDR S&P Oil & Gas Equipment ETF, kind: etf, about: "Oil equipment and services"}
+XME:  {name: SPDR S&P Metals and Mining ETF, kind: etf, about: "US metals and mining companies"}
+GDX:  {name: VanEck Gold Miners ETF, kind: etf, about: "Gold mining companies"}
+GDXJ: {name: VanEck Junior Gold Miners ETF, kind: etf, about: "Small gold miners"}
+SIL:  {name: Global X Silver Miners ETF, kind: etf, about: "Silver mining companies"}
+COPX: {name: Global X Copper Miners ETF, kind: etf, about: "Copper mining companies"}
+URA:  {name: Global X Uranium ETF, kind: etf, about: "Uranium miners and nuclear fuel"}
+LIT:  {name: Global X Lithium & Battery Tech ETF, kind: etf, about: "Lithium miners and battery makers"}
+TAN:  {name: Invesco Solar ETF, kind: etf, about: "Solar energy companies"}
+ICLN: {name: iShares Global Clean Energy ETF, kind: etf, about: "Clean energy companies worldwide"}
+PBW:  {name: Invesco WilderHill Clean Energy ETF, kind: etf, about: "US-listed clean energy companies"}
+AMLP: {name: Alerian MLP ETF, kind: etf, about: "US oil and gas pipeline partnerships"}
+IYT:  {name: iShares US Transportation ETF, kind: etf, about: "Airlines, railroads and freight"}
+JETS: {name: US Global Jets ETF, kind: etf, about: "Airlines"}
+ITA:  {name: iShares US Aerospace & Defense ETF, kind: etf, about: "Aerospace and defence companies"}
+XAR:  {name: SPDR S&P Aerospace & Defense ETF, kind: etf, about: "Aerospace and defence, equal weight"}
+PAVE: {name: Global X US Infrastructure Development ETF, kind: etf, about: "US infrastructure builders"}
+IGV:  {name: iShares Expanded Tech-Software ETF, kind: etf, about: "Software companies"}
+FDN:  {name: First Trust Dow Jones Internet ETF, kind: etf, about: "US internet companies"}
+SKYY: {name: First Trust Cloud Computing ETF, kind: etf, about: "Cloud computing companies"}
+HACK: {name: Amplify Cybersecurity ETF, kind: etf, about: "Cybersecurity companies"}
+CIBR: {name: First Trust Nasdaq Cybersecurity ETF, kind: etf, about: "Cybersecurity companies"}
+IHI:  {name: iShares US Medical Devices ETF, kind: etf, about: "Medical device makers"}
+XPH:  {name: SPDR S&P Pharmaceuticals ETF, kind: etf, about: "US drug makers"}
+ARKK: {name: ARK Innovation ETF, kind: etf, about: "Actively picked high-growth technology stocks"}
+MOO:  {name: VanEck Agribusiness ETF, kind: etf, about: "Farming and food supply companies"}
+KXI:  {name: iShares Global Consumer Staples ETF, kind: etf, about: "Everyday consumer goods worldwide"}
+RXI:  {name: iShares Global Consumer Discretionary ETF, kind: etf, about: "Non-essential consumer goods worldwide"}
+EXI:  {name: iShares Global Industrials ETF, kind: etf, about: "Industrial companies worldwide"}
+MXI:  {name: iShares Global Materials ETF, kind: etf, about: "Materials companies worldwide"}
+IXJ:  {name: iShares Global Healthcare ETF, kind: etf, about: "Health care companies worldwide"}
+JXI:  {name: iShares Global Utilities ETF, kind: etf, about: "Utilities worldwide"}
+# --- other countries and regions
+EFA:  {name: iShares MSCI EAFE ETF, kind: etf, about: "Developed markets outside the US and Canada"}
+EEM:  {name: iShares MSCI Emerging Markets ETF, kind: etf, about: "Emerging-market stocks"}
+VEA:  {name: Vanguard FTSE Developed Markets ETF, kind: etf, about: "Developed markets outside the US"}
+VWO:  {name: Vanguard FTSE Emerging Markets ETF, kind: etf, about: "Emerging-market stocks"}
+IEFA: {name: iShares Core MSCI EAFE ETF, kind: etf, about: "Developed markets outside the US and Canada"}
+IEMG: {name: iShares Core MSCI Emerging Markets ETF, kind: etf, about: "Emerging-market stocks"}
+VEU:  {name: Vanguard FTSE All-World ex-US ETF, kind: etf, about: "All stock markets outside the US"}
+ACWI: {name: iShares MSCI ACWI ETF, kind: etf, about: "World stocks including the US"}
+EZU:  {name: iShares MSCI Eurozone ETF, kind: etf, about: "Eurozone stocks"}
+FEZ:  {name: SPDR Euro Stoxx 50 ETF, kind: etf, about: "50 large eurozone companies"}
+VGK:  {name: Vanguard FTSE Europe ETF, kind: etf, about: "European stocks"}
+EWA:  {name: iShares MSCI Australia ETF, kind: etf, about: "Australian stocks"}
+EWC:  {name: iShares MSCI Canada ETF, kind: etf, about: "Canadian stocks"}
+EWD:  {name: iShares MSCI Sweden ETF, kind: etf, about: "Swedish stocks"}
+EWG:  {name: iShares MSCI Germany ETF, kind: etf, about: "German stocks"}
+EWH:  {name: iShares MSCI Hong Kong ETF, kind: etf, about: "Hong Kong stocks"}
+EWI:  {name: iShares MSCI Italy ETF, kind: etf, about: "Italian stocks"}
+EWJ:  {name: iShares MSCI Japan ETF, kind: etf, about: "Japanese stocks"}
+EWL:  {name: iShares MSCI Switzerland ETF, kind: etf, about: "Swiss stocks"}
+EWN:  {name: iShares MSCI Netherlands ETF, kind: etf, about: "Dutch stocks"}
+EWP:  {name: iShares MSCI Spain ETF, kind: etf, about: "Spanish stocks"}
+EWQ:  {name: iShares MSCI France ETF, kind: etf, about: "French stocks"}
+EWS:  {name: iShares MSCI Singapore ETF, kind: etf, about: "Singapore stocks"}
+EWT:  {name: iShares MSCI Taiwan ETF, kind: etf, about: "Taiwanese stocks"}
+EWU:  {name: iShares MSCI United Kingdom ETF, kind: etf, about: "UK stocks"}
+EWW:  {name: iShares MSCI Mexico ETF, kind: etf, about: "Mexican stocks"}
+EWY:  {name: iShares MSCI South Korea ETF, kind: etf, about: "South Korean stocks"}
+EWZ:  {name: iShares MSCI Brazil ETF, kind: etf, about: "Brazilian stocks"}
+EZA:  {name: iShares MSCI South Africa ETF, kind: etf, about: "South African stocks"}
+FXI:  {name: iShares China Large-Cap ETF, kind: etf, about: "Large Chinese companies listed in Hong Kong"}
+MCHI: {name: iShares MSCI China ETF, kind: etf, about: "Chinese stocks"}
+ASHR: {name: Xtrackers Harvest CSI 300 China A-Shares ETF, kind: etf, about: "Mainland China stocks"}
+KWEB: {name: KraneShares CSI China Internet ETF, kind: etf, about: "Chinese internet companies"}
+INDA: {name: iShares MSCI India ETF, kind: etf, about: "Indian stocks"}
+EIDO: {name: iShares MSCI Indonesia ETF, kind: etf, about: "Indonesian stocks"}
+EPHE: {name: iShares MSCI Philippines ETF, kind: etf, about: "Philippine stocks"}
+TUR:  {name: iShares MSCI Turkey ETF, kind: etf, about: "Turkish stocks"}
+ECH:  {name: iShares MSCI Chile ETF, kind: etf, about: "Chilean stocks"}
+ARGT: {name: Global X MSCI Argentina ETF, kind: etf, about: "Argentine stocks"}
+# --- bonds and cash
+AGG:  {name: iShares Core US Aggregate Bond ETF, kind: etf, about: "US aggregate bonds"}
+BND:  {name: Vanguard Total Bond Market ETF, kind: etf, about: "US aggregate bonds"}
+TLT:  {name: iShares 20+ Year Treasury Bond ETF, kind: etf, about: "US government bonds of 20 years and more"}
+TLH:  {name: iShares 10-20 Year Treasury Bond ETF, kind: etf, about: "US government bonds of 10 to 20 years"}
+IEF:  {name: iShares 7-10 Year Treasury Bond ETF, kind: etf, about: "US government bonds of 7 to 10 years"}
+IEI:  {name: iShares 3-7 Year Treasury Bond ETF, kind: etf, about: "US government bonds of 3 to 7 years"}
+SHY:  {name: iShares 1-3 Year Treasury Bond ETF, kind: etf, about: "US government bonds of 1 to 3 years"}
+SHV:  {name: iShares Short Treasury Bond ETF, kind: etf, about: "US government bills under a year"}
+BIL:  {name: SPDR 1-3 Month T-Bill ETF, kind: etf, about: "US Treasury bills, close to cash"}
+GOVT: {name: iShares US Treasury Bond ETF, kind: etf, about: "US government bonds of all maturities"}
+ZROZ: {name: PIMCO 25+ Year Zero Coupon US Treasury ETF, kind: etf, about: "Very long US government zero-coupon bonds"}
+TIP:  {name: iShares TIPS Bond ETF, kind: etf, about: "US inflation-protected government bonds"}
+LQD:  {name: iShares Investment Grade Corporate Bond ETF, kind: etf, about: "Bonds of solid companies"}
+VCIT: {name: Vanguard Intermediate-Term Corporate Bond ETF, kind: etf, about: "Corporate bonds of medium term"}
+HYG:  {name: iShares High Yield Corporate Bond ETF, kind: etf, about: "Bonds of riskier companies"}
+JNK:  {name: SPDR High Yield Bond ETF, kind: etf, about: "Bonds of riskier companies"}
+BKLN: {name: Invesco Senior Loan ETF, kind: etf, about: "Floating-rate loans to riskier companies"}
+MBB:  {name: iShares MBS ETF, kind: etf, about: "US mortgage-backed bonds"}
+MUB:  {name: iShares National Muni Bond ETF, kind: etf, about: "US municipal bonds"}
+EMB:  {name: iShares JP Morgan USD Emerging Markets Bond ETF, kind: etf, about: "Emerging-market government bonds in dollars"}
+BWX:  {name: SPDR Bloomberg International Treasury Bond ETF, kind: etf, about: "Government bonds outside the US"}
+# --- commodities and currencies (funds)
+GLD:  {name: SPDR Gold Shares, kind: etf, about: "Gold bullion"}
+IAU:  {name: iShares Gold Trust, kind: etf, about: "Gold bullion"}
+SLV:  {name: iShares Silver Trust, kind: etf, about: "Silver bullion"}
+PPLT: {name: abrdn Physical Platinum Shares, kind: etf, about: "Platinum"}
+CPER: {name: United States Copper Index Fund, kind: etf, about: "Copper futures"}
+DBC:  {name: Invesco DB Commodity Index Fund, kind: etf, about: "A basket of energy, metal and farm futures"}
+PDBC: {name: Invesco Optimum Yield Diversified Commodity ETF, kind: etf, about: "A basket of commodity futures"}
+DBA:  {name: Invesco DB Agriculture Fund, kind: etf, about: "Farm commodity futures"}
+DBB:  {name: Invesco DB Base Metals Fund, kind: etf, about: "Industrial metal futures"}
+DBE:  {name: Invesco DB Energy Fund, kind: etf, about: "Energy futures"}
+USO:  {name: United States Oil Fund, kind: etf, about: "WTI crude oil futures"}
+BNO:  {name: United States Brent Oil Fund, kind: etf, about: "Brent crude oil futures"}
+UNG:  {name: United States Natural Gas Fund, kind: etf, about: "Natural gas futures"}
+UUP:  {name: Invesco DB US Dollar Index Bullish Fund, kind: etf, about: "The US dollar against major currencies"}
+FXE:  {name: Invesco CurrencyShares Euro Trust, kind: etf, about: "The euro against the dollar"}
+FXY:  {name: Invesco CurrencyShares Japanese Yen Trust, kind: etf, about: "The yen against the dollar"}
+VIXY: {name: ProShares VIX Short-Term Futures ETF, kind: etf, about: "VIX futures: rises when fear rises, loses over time"}
+VXX:  {name: iPath S&P 500 VIX Short-Term Futures ETN, kind: etf, about: "VIX futures (an exchange-traded note)"}
+# --- indices
+^GSPC:     {name: S&P 500 index, kind: index}
+^NDX:      {name: Nasdaq-100 index, kind: index}
+^IXIC:     {name: Nasdaq Composite index, kind: index}
+^DJI:      {name: Dow Jones Industrial Average, kind: index}
+^RUT:      {name: Russell 2000 index, kind: index}
+^STOXX50E: {name: Euro Stoxx 50 index, kind: index}
+^GDAXI:    {name: DAX index (Germany), kind: index}
+^FTSE:     {name: FTSE 100 index (UK), kind: index}
+^N225:     {name: Nikkei 225 index (Japan), kind: index}
+^FCHI:     {name: CAC 40 index (France), kind: index}
+^HSI:      {name: Hang Seng index (Hong Kong), kind: index}
+^AEX:      {name: AEX index (Netherlands), kind: index}
+^AORD:     {name: All Ordinaries index (Australia), kind: index}
+^AXJO:     {name: S&P/ASX 200 index (Australia), kind: index}
+^ATX:      {name: ATX index (Austria), kind: index}
+^BFX:      {name: BEL 20 index (Belgium), kind: index}
+^BSESN:    {name: Sensex index (India), kind: index}
+^BVSP:     {name: Bovespa index (Brazil), kind: index}
+^GSPTSE:   {name: S&P/TSX Composite index (Canada), kind: index}
+^IBEX:     {name: IBEX 35 index (Spain), kind: index}
+^JKSE:     {name: Jakarta Composite index, kind: index}
+^KLSE:     {name: FTSE Bursa Malaysia KLCI index, kind: index}
+^KS11:     {name: KOSPI index (South Korea), kind: index}
+^MXX:      {name: IPC index (Mexico), kind: index}
+^SSMI:     {name: Swiss Market Index, kind: index}
+^STI:      {name: Straits Times index (Singapore), kind: index}
+^TA125:    {name: TA-125 index (Israel), kind: index}
+^TA125.TA: {name: TA-125 index (Israel), kind: index}
+^TWII:     {name: TAIEX index (Taiwan), kind: index}
+XU100.IS:  {name: BIST 100 index (Turkey), kind: index}
+^VIX:      {name: VIX volatility index, kind: index, about: "Expected S&P 500 swings over 30 days"}
+^VIX3M:    {name: VIX 3-month index, kind: index, about: "Expected S&P 500 swings over three months"}
+^VIX9D:    {name: VIX 9-day index, kind: index}
+^VVIX:     {name: VVIX index, kind: index, about: "Expected swings of the VIX"}
+^TNX:      {name: US 10-year Treasury yield, kind: index}
+^TYX:      {name: US 30-year Treasury yield, kind: index}
+^IRX:      {name: US 13-week Treasury bill yield, kind: index}
+DX-Y.NYB:  {name: US dollar index (DXY), kind: index}
+US2Y:      {name: US 2-year Treasury yield, kind: other}
+US10Y:     {name: US 10-year Treasury yield, kind: other}
+US30Y:     {name: US 30-year Treasury yield, kind: other}
+DE2Y:      {name: German 2-year government yield, kind: other}
+DE10Y:     {name: German 10-year government yield, kind: other}
+# --- futures, currency pairs, crypto
+GC=F:      {name: Gold future, kind: future, about: "US dollars per troy ounce"}
+SI=F:      {name: Silver future, kind: future, about: "US dollars per troy ounce"}
+BZ=F:      {name: Brent crude oil future, kind: future, about: "US dollars per barrel"}
+CL=F:      {name: WTI crude oil future, kind: future, about: "US dollars per barrel"}
+FDXM-like: {name: DAX future (Mini-DAX sized), kind: future, about: "The contract the DAX opening test assumes"}
+EURUSD=X:  {name: Euro in US dollars, kind: fx}
+JPY=X:     {name: US dollar in Japanese yen, kind: fx}
+GBPUSD=X:  {name: British pound in US dollars, kind: fx}
+BTC:       {name: Bitcoin, kind: crypto}
+ETH:       {name: Ether (Ethereum), kind: crypto}
+BCH:       {name: Bitcoin Cash, kind: crypto}
+LTC:       {name: Litecoin, kind: crypto}
+XRP:       {name: XRP, kind: crypto}
+ETC:       {name: Ethereum Classic, kind: crypto}
+EOS:       {name: EOS, kind: crypto}
+XMR:       {name: Monero, kind: crypto}
+ZEC:       {name: Zcash, kind: crypto}

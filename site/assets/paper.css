@@ -81,5 +81,5 @@
 #board-paper .pb-money .pb-small { margin-top: 0; }
 #board-paper .pb-held { flex: 1; min-height: 0; display: flex; flex-direction: column; font-size: 13px; }
 #board-paper .pb-held ul { list-style: none; }
-#board-paper .pb-held li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; padding: 3px 0; }
+#board-paper .pb-held li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: baseline; padding: 3px 0; white-space: nowrap; }
 #board-paper .pb-held .pb-small { margin-top: auto; }

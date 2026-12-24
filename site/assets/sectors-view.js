@@ -2,6 +2,7 @@
 import { registerView } from "./router.js";
 import { esc } from "./util.js";
 import { icon } from "./icons.js";
+import { tickerHtml } from "./tickers.js";
 import {
   HZ, HZL, state, pts, chg, whole, dir, less, day, over, sectorHref, stockHref, loadIndex, synthTag, infoButton, seg, bindSeg,
   hzItems, noneHtml, closeNote, sectorsLine, reasonText, chanceText,
@@ -49,7 +50,7 @@ export function sectorRows(idx, h, abs) {
     }).join("");
     const share = abs ? `${whole(s.up?.[h])} up` : `${whole(s.ahead?.[h])} ahead`;
     const best = extreme(s, s.best?.[h]), worst = extreme(s, s.worst?.[h]);
-    const ex = (x) => (x ? `${esc(x.t)} <em class="${dir(x.v)}">${pts(x.v)}</em>` : "–");
+    const ex = (x) => (x ? `${tickerHtml(x.t, { tab: false })} <em class="${dir(x.v)}">${pts(x.v)}</em>` : "–");
     const figure = v == null ? "no figure" : abs ? `${chg(v)} ${over(idx, h)}` : `${pts(v)} points against the S&P 500 ${over(idx, h)}`;
     const tail = [best ? `Strongest against the sector: ${best.t} ${pts(best.v)}` : "", worst ? `weakest: ${worst.t} ${pts(worst.v)}` : ""].filter(Boolean).join(", ");
     const aria = `${s.name}: ${figure}. ${abs ? `${whole(s.up?.[h])} of its stocks rose` : `${whole(s.ahead?.[h])} of its stocks ahead of the sector`}.${tail ? ` ${tail}.` : ""} Open the sector.`;
@@ -75,7 +76,7 @@ export function outlierRows(idx, h, which) {
     const i = idx.at.get(t), sec = idx.sectors[st.s[i]], v = less(st.r[i][h], idx.market.ret[h]);
     const blue = (st.u[i] >> (5 + h)) & 1;
     const why = [sec?.short || sec?.name, reasonText(idx.notes?.[t], listed, z)].filter(Boolean).join(" · ");
-    return `<li><a class="rd-o" href="${stockHref(t)}"><span class="rd-onm"><b>${esc(st.n[i])}</b> <span class="rd-tk mono">${esc(t)}</span></span><span class="mono rd-ofig ${blue ? "note" : dir(v)}"><span class="sr">${HZL[h]} against the S&amp;P 500, points: </span>${pts(v)}${blue ? '<span class="sr">, unusual</span>' : ""}</span><span class="rd-why">${esc(why)}</span></a></li>`;
+    return `<li><a class="rd-o" href="${stockHref(t)}"><span class="rd-onm"><b>${esc(st.n[i])}</b> ${tickerHtml(t, { cls: "rd-tk mono" })}</span><span class="mono rd-ofig ${blue ? "note" : dir(v)}"><span class="sr">${HZL[h]} against the S&amp;P 500, points: </span>${pts(v)}${blue ? '<span class="sr">, unusual</span>' : ""}</span><span class="rd-why">${esc(why)}</span></a></li>`;
   }).join("");
 }
 

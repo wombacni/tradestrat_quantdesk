@@ -2,6 +2,7 @@
 // End-of-day data from data/radar/ (contract: docs/SECTOR_RADAR.md). Monitoring only, no advice.
 import { getJSON, esc, longDate, HOME_TZ } from "./util.js";
 import { loadRadar } from "./market-data.js";
+import { tickerHtml } from "./tickers.js";
 
 export const HZ = ["1d", "1w", "1m", "3m", "1y"];
 export const HZL = ["1D", "1W", "1M", "3M", "1Y"];
@@ -86,7 +87,7 @@ export const was = (idx) => (idx.stale ? "was" : "is");
 
 // ------------------------------------------------------------------ shared pieces of html
 export const synthTag = (idx) => (idx?.synthetic ? ['<span class="synth">Synthetic data</span>'] : []);
-export const codeTag = (code) => `<span class="tag">${esc(code)}</span>`;
+export const codeTag = (code) => `<span class="tag">${tickerHtml(code)}</span>`;
 
 /** `info` is the id of a hidden .info block. */
 export const infoButton = (info, label, title) =>

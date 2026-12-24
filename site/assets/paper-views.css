@@ -57,3 +57,21 @@
 .pv-hibar { display: inline-block; width: 56px; height: 4px; margin-right: 6px; border-radius: 2px; background: var(--line); vertical-align: middle; }
 .pv-hibar i { display: block; height: 100%; border-radius: 2px; background: var(--sec); }
 .tb tr.pv-held { --tb-bg: var(--press); background: var(--press); }
+
+/* a phone: ticker with name and the main figures, nothing sideways; the other columns show from 760 px */
+@media (max-width: 759px) {
+  .pv-held-t :is(th, td):is(:nth-child(3), :nth-child(5), :nth-child(6)),
+  .pv-open :is(th, td):nth-child(3),
+  .pv-net :is(th, td):nth-child(4),
+  .pv-cross :is(th, td):is(:nth-child(2), :nth-child(3)),
+  .pv-fills-t :is(th, td):is(:nth-child(3), :nth-child(7), :nth-child(8)),
+  .pv-broker :is(th, td):is(:nth-child(2), :nth-child(7), :nth-child(8)),
+  .pv-orders :is(th, td):is(:nth-child(6), :nth-child(7)),
+  .pv-hold :is(th, td):nth-child(4),
+  .pv-bfills :is(th, td):nth-child(5),
+  .pv-leaders :is(th, td):is(:nth-child(4), :nth-child(5)) { display: none; }
+  .pv-tab .tb .tk-nm, .pv-book .tb .tk-nm { max-width: 96px; }
+  .pv-tab .tb.pv-held-t .tk-nm { max-width: 136px; }
+  .pv-tab .tb :is(th, td), .pv-book .tb :is(th, td) { padding-left: 4px; padding-right: 4px; }
+  .pv-tab .tb th, .pv-book .tb th { white-space: normal; }
+}
