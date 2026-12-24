@@ -1,0 +1,92 @@
+# Reruns on better data, wave 2 (docs/research/next-level/prereg/reruns_wave2.md). No number here
+# belongs to a trading rule: rules, grids and costs are read from the parents' own files. The panel,
+# the identity check of index members, the masks and the reading are those of
+# config/research/reruns_wave1.yaml, read from there; what stands here is new.
+
+data_versions:                    # the run stops if the store no longer holds one of these
+  us_panel: us_panel@0d9b2563
+  alpaca_daily: alpaca_daily@57e2efb8
+  daily: daily@705ab3f5
+  rates: rates@31550498
+  us_stocks_delisted: us_stocks_delisted@720612c3
+
+# files these rules read that belong to no versioned dataset: first 16 digits of their SHA-256
+pinned_files:
+  meta/universe.csv: 2d036751ff4ad7a4
+  ext/sec_fundamentals/raw/ZipLime__earnings-calendar/data/earnings/part-00000.parquet: 4cb9ecfb8caf87c3
+  ext/sec_fundamentals/raw/ZipLime__security-master/data/identifiers/part-00000.parquet: 75185af3f1dbe8d9
+  ext/sec_fundamentals/raw/ZipLime__sec-8k-events/data/items/*.parquet: 34284c2c8c151861   # all 36 files
+
+end: "2026-12-11"
+
+sectors:                          # SIC group of the quarterly lists -> sector of meta/universe.csv
+  to_parent:
+    Technology: Information Technology
+    Consumer Cyclical: Consumer Discretionary
+    Consumer Defensive: Consumer Staples
+    Telecom & Media: Communication
+    Energy: Energy
+    Financials: Financials
+    Health Care: Health Care
+    Industrials: Industrials
+    Materials: Materials
+    Real Estate: Real Estate
+    Utilities: Utilities
+  # added companies that no filing label covers and that still traded at the first signal: set by
+  # hand from their business before any run (FRC and SBNY are banks that file with the FDIC)
+  by_hand:
+    CSRA: Information Technology
+    FOX: Communication
+    FOXA@2019: Communication
+    FRC: Financials
+    HAR: Consumer Discretionary
+    LLTC: Information Technology
+    SBNY: Financials
+    SCG: Utilities
+    SE: Energy
+    SNI: Communication
+    STJ: Health Care
+  none: [Funds & Trusts, "Shell & Blank Check", Government]
+
+events:                           # the mapping of an event to a panel series, fixed before any run
+  overlap_alone: 250              # one of CIK and ticker missing: returns must agree this long
+  overlap_after: 60               # calendar days after a pair's last release that still count
+  split_step: 0.15                # a larger one-day change of level / price is a split (volume basis)
+  long_gap: 20                    # sessions without a price: the panel's own rule for an end
+  keep_from: "2017-01-02"         # path C keeps an old series only if a release from here on uses it:
+                                  # two years before the window, more than any look-up of a member
+  frozen: 6                       # a held series without a price this long is a frozen position
+  fault_limit: 0.005              # the parent's statement: at most half a point a year
+
+reruns:
+  sector_rel_resid_mom_d1:
+    parent: sector_rel_resid_mom
+    kind: sector
+    candidate: b2
+    first_signal: "2017-01-31"
+    first_fill: "2017-02-01"
+    first_return_day: "2017-02-02"
+  sector_rel_high_leaders_d1:
+    parent: sector_rel_high_leaders
+    kind: sector
+    candidate: b1
+    first_signal: "2016-12-30"
+    first_fill: "2017-01-03"
+    first_return_day: "2017-01-04"
+  earn_reaction_d1:
+    parent: earn_reaction
+    kind: earn_reaction
+    history: "2016-06-01"         # the parent's own first day for this period
+    end: "2026-12-11"
+    first_return_day: "2019-01-02"
+    readings:                     # the first one is the headline
+      - {name: grid_average, cell: average, start: "2019-01-02"}
+  pre_announce_d1:
+    parent: pre_announce
+    kind: pre_announce
+    history: "2010-06-01"
+    end: "2026-10-30"
+    first_return_day: "2019-01-02"
+    readings:
+      - {name: one_year, cell: 1, start: "2019-01-02"}
+      - {name: grid_average, cell: average, start: "2020-04-01"}   # 48 months of volume from 2016
