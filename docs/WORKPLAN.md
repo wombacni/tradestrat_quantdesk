@@ -106,6 +106,17 @@ See `DECISION.md` section 7 (item 1 is settled: the Cboe data was released and t
 - Approve, change or drop the proposed momentum work above.
 - The points the documentation audit left open (`docs/research/AUDIT-2026-12-22.md`, "Left for the owner").
 
+## Standing rule: retest on better data (owner, 24 Dec 2026)
+
+When a dataset is found or brought to a higher quality (above all when companies that left an index, were taken
+over or failed get prices), the strategies whose records **beat or only narrowly trailed their benchmark** are run
+again on the improved data, with the frozen rule and no new tuning. Each rerun is its own registered row and
+knowledge-base note ("same rule, data with the dead names"), and says what changed against the first result.
+Candidates today: the momentum books (`mom_rot_ndx100`, `mom_rot_sp500`, `mom_div`, `ndx_leaders`), the
+sector-relative records (`sector_rel_resid_mom`, `sector_rel_high_leaders`), `earn_reaction`, and the
+relative-strength line (`x_rs_onset_map` and what follows it). Rules without a gross edge are not rerun. This
+rule needs no further order from the owner; a new strategy idea still does.
+
 ## How to resume (for a fresh session)
 
 `git fetch && gh pr list && git worktree list`. Read `DECISION.md`, then this file, then the newest file under
