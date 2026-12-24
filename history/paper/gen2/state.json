@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-23T21:54:39Z",
+ "updated": "2026-12-24T02:56:59Z",
  "asof": "2026-12-23",
  "start": "2026-12-22",
  "generation": 2,
@@ -148,7 +148,6 @@
   "APO",
   "APP",
   "APTV",
-  "ARE",
   "ARES",
   "ATO",
   "AVGO",
@@ -390,6 +389,7 @@
   "LITE",
   "LLY",
   "LMT",
+  "LNG",
   "LNT",
   "LOW",
   "LRCX",
@@ -416,7 +416,6 @@
   "MMM",
   "MNST",
   "MO",
-  "MOS",
   "MPC",
   "MPWR",
   "MRK",
@@ -500,6 +499,7 @@
   "RKT",
   "RL",
   "RMD",
+  "ROIV",
   "ROK",
   "ROL",
   "ROP",
@@ -681,23 +681,23 @@
    "target": [
     {
      "symbol": "ACN",
-     "weight": 0.19554405352142018
+     "weight": 0.19658886024128094
     },
     {
      "symbol": "MRNA",
-     "weight": 0.13064877192572438
+     "weight": 0.13054918233986054
     },
     {
      "symbol": "OKTA",
-     "weight": 0.14534729675816516
+     "weight": 0.14526029562156317
     },
     {
      "symbol": "PTC",
-     "weight": 0.1638681478012335
+     "weight": 0.1650502538822945
     },
     {
      "symbol": "VEEV",
-     "weight": 0.36459172999345674
+     "weight": 0.3625514079150008
     }
    ],
    "universe_size": 503
@@ -771,7 +771,7 @@
     "rank": 3,
     "symbol": "REGN",
     "score": 0.522723183778725,
-    "high_52w": null,
+    "high_52w": 0.9838374934330573,
     "in_book": true
    },
    {
@@ -785,48 +785,48 @@
     "rank": 5,
     "symbol": "ADP",
     "score": 0.4055912600440301,
-    "high_52w": null,
+    "high_52w": 0.9766939273005887,
     "in_book": true
    },
    {
     "rank": 6,
     "symbol": "MSFT",
     "score": 0.40118566779769327,
-    "high_52w": null,
+    "high_52w": 0.8296131887283839,
     "in_book": false
    },
    {
     "rank": 7,
     "symbol": "GILD",
     "score": 0.38526164261010276,
-    "high_52w": null,
+    "high_52w": 0.9131548258712631,
     "in_book": false
    },
    {
     "rank": 8,
     "symbol": "ROP",
     "score": 0.38509866011208493,
-    "high_52w": null,
+    "high_52w": 0.9067543861931706,
     "in_book": false
    },
    {
     "rank": 9,
     "symbol": "ADSK",
     "score": 0.3457545331826193,
-    "high_52w": null,
+    "high_52w": 0.7163960932881693,
     "in_book": false
    },
    {
     "rank": 10,
     "symbol": "CTAS",
-    "score": 0.32932033879999545,
-    "high_52w": null,
+    "score": 0.32932045934584675,
+    "high_52w": 0.9848630383841518,
     "in_book": false
    },
    {
     "rank": 11,
     "symbol": "PYPL",
-    "score": 0.3066646513896367,
+    "score": 0.3066645331988369,
     "high_52w": null,
     "in_book": false
    },
@@ -834,21 +834,21 @@
     "rank": 12,
     "symbol": "AMGN",
     "score": 0.28754873544237025,
-    "high_52w": null,
+    "high_52w": 0.9763675675770842,
     "in_book": false
    },
    {
     "rank": 13,
     "symbol": "TRI",
     "score": 0.2811023425250856,
-    "high_52w": null,
+    "high_52w": 0.7905497295191695,
     "in_book": false
    },
    {
     "rank": 14,
     "symbol": "AAPL",
     "score": 0.27074880581093885,
-    "high_52w": null,
+    "high_52w": 0.9550677316751327,
     "in_book": false
    },
    {
@@ -862,7 +862,7 @@
     "rank": 16,
     "symbol": "IDXX",
     "score": 0.23800774229424837,
-    "high_52w": null,
+    "high_52w": 0.9992826822229206,
     "in_book": false
    },
    {
@@ -906,14 +906,14 @@
     "rank": 2,
     "symbol": "ACN",
     "score": 0.8023171434257135,
-    "high_52w": null,
+    "high_52w": 0.7982832578330789,
     "in_book": true
    },
    {
     "rank": 3,
     "symbol": "PTC",
     "score": 0.7414481980055252,
-    "high_52w": null,
+    "high_52w": 0.997612995250014,
     "in_book": true
    },
    {
@@ -934,7 +934,7 @@
     "rank": 6,
     "symbol": "CRL",
     "score": 0.5902402288983277,
-    "high_52w": null,
+    "high_52w": 0.9378622846638421,
     "in_book": false
    },
    {
@@ -955,21 +955,21 @@
     "rank": 9,
     "symbol": "REGN",
     "score": 0.522723183778725,
-    "high_52w": null,
+    "high_52w": 0.9838374934330573,
     "in_book": false
    },
    {
     "rank": 10,
     "symbol": "CTSH",
     "score": 0.5126429810519813,
-    "high_52w": null,
+    "high_52w": 0.704936007381114,
     "in_book": false
    },
    {
     "rank": 11,
     "symbol": "FDS",
     "score": 0.5019517223536669,
-    "high_52w": null,
+    "high_52w": 0.8850064277361717,
     "in_book": false
    },
    {
@@ -983,28 +983,28 @@
     "rank": 13,
     "symbol": "CBOE",
     "score": 0.4517725179742511,
-    "high_52w": null,
+    "high_52w": 0.9597674936364795,
     "in_book": false
    },
    {
     "rank": 14,
     "symbol": "TYL",
     "score": 0.4469031155636827,
-    "high_52w": null,
+    "high_52w": 0.876387204654543,
     "in_book": false
    },
    {
     "rank": 15,
     "symbol": "BDX",
     "score": 0.4315660528809464,
-    "high_52w": null,
+    "high_52w": 0.9568383118840641,
     "in_book": false
    },
    {
     "rank": 16,
     "symbol": "MPC",
     "score": 0.41847870615340055,
-    "high_52w": null,
+    "high_52w": 0.7542418667249118,
     "in_book": false
    },
    {
@@ -1018,21 +1018,21 @@
     "rank": 18,
     "symbol": "ADP",
     "score": 0.4055912600440301,
-    "high_52w": null,
+    "high_52w": 0.9766939273005887,
     "in_book": false
    },
    {
     "rank": 19,
     "symbol": "LH",
     "score": 0.40181246324175723,
-    "high_52w": null,
+    "high_52w": 0.9827371671840075,
     "in_book": false
    },
    {
     "rank": 20,
     "symbol": "MSFT",
     "score": 0.40118566779769327,
-    "high_52w": null,
+    "high_52w": 0.8296131887283839,
     "in_book": false
    }
   ]
