@@ -37,7 +37,7 @@ The secret `TWELVEDATA_API_KEY` exists (owner, 21 Dec 2026). TD is live from the
 | **Stooq / Cboe CSV** | Stooq now serves a JavaScript proof-of-work page; **do not bypass it** (bot detection). The Cboe CDN (`VIX_History.csv`) returned a Cloudflare block locally. | Stooq is dropped as a fallback unless `STOOQ_API_KEY` works (WP0 tests it). Cboe is tried in WP0 from a runner. | probe |
 | **GitHub Actions** | Standard runners are free for public repos. Scheduled runs can be delayed, worst at the top of the hour. Schedules are disabled after 60 days without repo activity. Minimum interval 5 min. | | [schedule docs](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule) |
 
-**Licence flag for the owner (not blocking, R1 overrides).** The site is a public GitHub Pages site (repo
+**Licence flag for the owner (not blocking, R1 overrides).** (Written before 24 Dec 2026; the site is now private, [HOSTING.md](HOSTING.md), the repository and its `market-cache` branch are still public.) The site is a public GitHub Pages site (repo
 visibility PUBLIC). TD Basic is licensed for "internal non-display usage", and Yahoo's data is for personal
 use. Showing TD values publicly may breach the TD terms. The design keeps a switch,
 `twelvedata.display: true|false` in `config/data_sources.yaml`, default `true` per the owner. With `false`,

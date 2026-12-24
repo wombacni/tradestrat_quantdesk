@@ -16,7 +16,7 @@ import pandas as pd
 import pytest
 import yaml
 
-from quantdesk import lab, tearsheet
+from quantdesk import lab, private_overlay, tearsheet
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "site" / "assets"
@@ -49,7 +49,8 @@ def built():
     days = pd.bdate_range("1993-01-01", "2026-12-31")
     rng = np.random.default_rng(0)
     series = {k: pd.Series(rng.normal(0.0003, 0.01, len(days)), index=days) for k in ("SPY", "QQQ")}
-    with contextlib.chdir(ROOT):
+    with contextlib.chdir(ROOT), pytest.MonkeyPatch.context() as mp:
+        mp.delenv(private_overlay.READ_ENV, raising=False)  # what the public repository gives
         return lab.build_all(
             benchmarks={"series": series, "source": "synthetic", "synthetic": True}, n_boot=50)
 
@@ -126,8 +127,10 @@ def test_audit_verdicts(built):
 
 
 def test_records_without_daily_file_have_no_curve(built):
+    """Without the private overlay; with it they are complete: tests/test_private_overlay.py."""
     index, sheets = built
     held = [s for s in index["strategies"] if s["daily_file"] is False]
+    assert held and not any("private" in s for s in index["strategies"])
     correlated = set(index["correlation"]["ids"])
     for s in held:
         t = sheets[s["id"]]

@@ -493,12 +493,16 @@ def write(spec: Spec, path: BookPath, *, oos: pd.Series, holdout: pd.Series, tri
         "ret": path.ret(), "oos": oos, "holdout": holdout, "exposure": path.exposure,
         "ret_2x": path.ret(2.0), "ret_gross": path.ret(0.0), "n_pos": path.n_pos,
         "rf": tbill(path.index)})
+    private = None
     if spec.hide_costs:       # a cost in points or per share divided by the return is a price
+        private = {"returns": table, "meta": {"returns_source": m["returns_source"]}}
         table = table.drop(columns=["ret_2x", "ret_gross"])
         m["returns_source"] = ("ret = positions + interest on idle cash - trading cost. "
                                + spec.hide_costs)
     if bench_ew is not None:
         table["bench_ew"] = bench_ew.reindex(path.index).fillna(0.0)
+        if private:
+            private["returns"] = private["returns"].assign(bench_ew=table["bench_ew"])
     folder = (out or SNAP / RUN) / spec.id
     js = va.json_safe
     report.write_record(
@@ -509,7 +513,7 @@ def write(spec: Spec, path: BookPath, *, oos: pd.Series, holdout: pd.Series, tri
                    "lag and conventions as the headline", "window": [h["start"], h["end"]],
                    "n_trials_counted": spec.n_trials, "trials": trials}),
         publish_daily=disc["publish_daily"], bench=bench, bench_id=bid,
-        withheld_note=spec.withhold_daily)
+        withheld_note=spec.withhold_daily, private=private)
     if log:
         p = {"lag": spec.lag, "selection": spec.selection}
         rows = [{"candidate": spec.id, "params": p, "period": "dev", "result_sharpe": h["point"],

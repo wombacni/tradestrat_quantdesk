@@ -21,10 +21,11 @@ export function render(root, t, { signal }) {
   const rm = x.r_multiple, ex = x.exit_reasons || [], rec = x.recent || [];
   const stopped = ex.some((e) => /stop/i.test(String(e.exit_reason))); // trades that end by a stop: "has no stops" would be wrong
   const exits = ex.length ? `<div class="sv-exits">${ex.map((e) => `<div><div class="sv-exh"><b>${esc0(e.exit_reason)}</b><span class="mono sec">${thousands(e.count)} · ${fPct(e.share, 0)}</span></div><span class="sv-track"><i style="width:${Math.max(1, (e.share || 0) * 100)}%"></i></span><div class="sv-exs sec">average ${f(e.avg_result)} · ${fPct(e.win_rate, 0)} won</div></div>`).join("")}</div>` : none("No exit reasons recorded.");
+  const priced = rec.some((r) => isNum(r.entry_price)); // private trade logs hold the prices
   const recent = rec.length ? table({
-    head: ["Exit", "Symbol", "Side", "Days", "Result", "Exit reason"],
-    align: ["l", "l", "l", "r", "r", "l"],
-    rows: rec.map((r, i) => ({ cls: capCls(i, 10, 8), grp: "sv-trd", cells: [dShort(r.exit_date) + `<small class="sv-sub">${yr(r.exit_date)}</small>`, `<b>${esc(r.symbol ?? "–")}</b>`, r.side === "short" ? `<span class="down">short</span>` : `long`, isNum(r.days) ? String(r.days) : "–", `<span class="${dir(basisR ? r.r_multiple : r.ret)}">${f(basisR ? r.r_multiple : r.ret)}</span>`, esc0(r.exit_reason ?? "–")] })),
+    head: ["Exit", "Symbol", "Side", "Days", ...(priced ? ["Entry price", "Exit price"] : []), "Result", "Exit reason"],
+    align: ["l", "l", "l", "r", ...(priced ? ["r", "r"] : []), "r", "l"],
+    rows: rec.map((r, i) => ({ cls: capCls(i, 10, 8), grp: "sv-trd", cells: [dShort(r.exit_date) + `<small class="sv-sub">${yr(r.exit_date)}</small>`, `<b>${esc(r.symbol ?? "–")}</b>`, r.side === "short" ? `<span class="down">short</span>` : `long`, isNum(r.days) ? String(r.days) : "–", ...(priced ? [fNum(r.entry_price), fNum(r.exit_price)] : []), `<span class="${dir(basisR ? r.r_multiple : r.ret)}">${f(basisR ? r.r_multiple : r.ret)}</span>`, esc0(r.exit_reason ?? "–")] })),
   }) + `<div class="more-wrap">${more("sv-trd", rec.length, 10, { phone: 8 })}</div>` : none("No trades in the log.");
   root.innerHTML = `
     ${x.scope_note ? `<div class="sv-note">${clamp(esc(x.scope_note), { lines: 2 })}</div>` : ""}

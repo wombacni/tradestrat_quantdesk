@@ -175,6 +175,24 @@ def test_daily_file_can_be_withheld_for_a_stated_reason(world):
     assert json.loads((d / "tearsheet.json").read_text())["withheld_note"].startswith("Costs per")
 
 
+def test_the_private_clone_gets_what_the_record_withholds(world, tmp_path, monkeypatch):
+    clone = tmp_path / "clone"
+    (clone / ".git").mkdir(parents=True)
+    monkeypatch.setenv("QUANTDESK_PRIVATE_REPO", str(clone))
+    monkeypatch.setattr(ev, "SNAP", tmp_path / "history" / "snapshots")
+    o, h = flags()
+    p = make(world, 0.6, ("A", "B", "C"))
+    ev.write(spec(hide_costs="They would give away a price."), p, oos=o, holdout=h, trials=[])
+    assert not (clone / "records").exists()            # a public daily file: nothing to keep apart
+    ev.write(spec(hide_costs="They would give away a price.", withhold_daily="Costs per share."),
+             p, oos=o, holdout=h, trials=[])
+    public = ev.SNAP / ev.RUN / "mom_rot_sectors"
+    kept = pd.read_csv(clone / "records" / ev.RUN / "mom_rot_sectors" / "returns.csv")
+    assert not (public / "returns.csv").exists()
+    assert {"ret_2x", "ret_gross"} <= set(kept.columns)
+    assert np.allclose(kept["ret"], p.ret())
+
+
 def test_register_is_append_only_and_skips_duplicates(world):
     r = {"candidate": "a", "params": {"x": 1}, "period": "dev", "result_sharpe": 0.5}
     assert ev.register([r]) == 1 and ev.register([r]) == 0

@@ -358,6 +358,7 @@ def write_record(
     bench: pd.Series | None = None,
     bench_id: str | None = None,
     withheld_note: str | None = None,
+    private: dict | None = None,
 ) -> Path:
     """Validate and write one result record into ``folder`` (``.../<run>/<strategy_id>``).
 
@@ -368,6 +369,10 @@ def write_record(
     ``publish_daily=False``: the daily returns would reveal a single instrument's prices, so no
     ``returns.csv`` is written; the finished statistics go into ``tearsheet.json`` instead, without
     curves or monthly figures (``bench``: daily benchmark returns they are measured against).
+    With ``QUANTDESK_PRIVATE_REPO`` set, a record under ``history/snapshots`` without a public daily
+    file also gets its files in the private clone (``quantdesk.private_overlay``). ``private``: what
+    only that clone may hold: ``returns`` (the table with the cost columns the public record
+    leaves out), ``trades`` (with prices), ``meta`` (keys replacing those of meta.json).
     Returns the folder path.
     """
     folder = Path(folder)
@@ -385,9 +390,11 @@ def write_record(
     co = validate_costs(costs) if costs is not None else None
     if trials is not None:
         _jsonable(trials, "trials")
-    withheld = None
+    withheld = clone = None
     if not publish_daily:
-        from . import tearsheet
+        from . import private_overlay, tearsheet
+
+        clone = private_overlay.write_root() if private_overlay.is_snapshot(folder) else None
 
         parts = {"summary": summary, "returns": ret, "meta": meta, "sensitivity": sens,
                  "folds": fl, "costs": co}
@@ -422,6 +429,10 @@ def write_record(
         _dump(folder / "folds.json", fl)
     if co is not None:
         _dump(folder / "costs.json", co)
+    if clone is not None:
+        extra = private or {}
+        private_overlay.save(clone, folder, extra.get("returns", ret), trades=extra.get("trades"),
+                             bench=bench, meta=extra.get("meta"))
     return folder
 
 

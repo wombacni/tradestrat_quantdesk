@@ -8,7 +8,7 @@ from bench import engine, guard, prereg, probes, record, registry, stats, tier, 
 from bench.panel import synthetic_panel
 from conftest import git
 
-from quantdesk import lab, report, tearsheet
+from quantdesk import lab, private_overlay, report, tearsheet
 from quantdesk import validation as qv
 
 #: writing needs the shared record layer (branch research/corrections, amendment A10)
@@ -198,6 +198,30 @@ def test_a_withheld_record_has_statistics_and_no_daily_file(tmp_path, runs, why)
         with pytest.raises(record.RecordRefused, match="trade log"):
             record.write("demo_two", path, **arguments(
                 tmp_path / "out", trades=pd.DataFrame({"id": [1]}), **changes))
+
+
+@needs_layer
+def test_the_daily_file_goes_to_the_private_clone_when_one_is_named(tmp_path, runs, monkeypatch):
+    log = pd.DataFrame({"entry_date": ["2010-01-04"], "exit_date": ["2010-01-05"],
+                        "entry_price": [1.0], "ret": [0.1]})
+    clone = tmp_path / "clone"
+    (clone / ".git").mkdir(parents=True)
+    # made-up data never goes into history/: this test looks only at where the files land
+    monkeypatch.setattr(private_overlay, "is_snapshot", lambda folder: True)
+
+    def make(out, **changes):
+        return record.write("demo_rule", one_name(runs, 0), **arguments(out, **changes))
+
+    monkeypatch.delenv("QUANTDESK_PRIVATE_REPO", raising=False)
+    unset = make(tmp_path / "a", statistics_only=True, private_trades=log)
+    assert not (clone / "records").exists()
+    monkeypatch.setenv("QUANTDESK_PRIVATE_REPO", str(clone))
+    folder = make(tmp_path / "b", statistics_only=True, private_trades=log)
+    assert {p.name: p.read_bytes() for p in folder.iterdir()} == {
+        p.name: p.read_bytes() for p in unset.iterdir()}       # the public record is the same
+    assert not (folder / "returns.csv").exists() and not (folder / "trades.csv").exists()
+    kept = clone / "records" / "local-2026-12-22" / "demo_rule"
+    assert {"returns.csv", "trades.csv"} <= {p.name for p in kept.iterdir()}
 
 
 def test_without_the_record_layer_nothing_is_written(tmp_path, runs, monkeypatch):

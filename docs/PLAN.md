@@ -66,13 +66,13 @@ the history is in [research/HISTORY.md](research/HISTORY.md).
             │  4. scripts/build_changelog.py → changelog.json                                 │
             │  5. quantdesk.paper record, build (close run) → paper.json                      │
             │  6. close run commits history/metrics.csv, history/paper/, data-quality log     │
-            │  7. upload site/ → GitHub Pages                                                 │
+            │  7. upload site/ → Cloudflare Pages, behind a login (docs/HOSTING.md)           │
             │ paper.yml  (15:38 ET) quantdesk.paper trade → market orders, Alpaca             │
             │ market-clock.yml      starts the runs on time (GitHub's own schedule is late)   │
             │ ci.yml                lint, tests, synthetic pipeline, paper-book change gate   │
             └─────────────────────────────────────────────────────────────────────────────────┘
                                                 │
-                               https://<owner>.github.io/tradestrat_quantdesk/
+                     https://<project>.pages.dev (login; GitHub Pages is switched off)
 
  Research (local, never in Actions): data/store/ (Parquet, git-ignored) → research scripts
             → history/snapshots/<run>/<strategy>/ and docs/research/ (results only, committed)
@@ -80,7 +80,7 @@ the history is in [research/HISTORY.md](research/HISTORY.md).
 
 Why this shape:
 
-- **Static site + precomputed JSON.** GitHub Pages only serves files. Computing in Actions and
+- **Static site + precomputed JSON.** The host only serves files. Computing in Actions and
   publishing JSON keeps the site instant and free, and keeps all logic in testable Python. The browser never
   calls a data API, so no key reaches the client.
 - **One backtest convention for every strategy.** Strategies return *target weights at the close
@@ -159,8 +159,8 @@ moves, live intraday in the browser. None is scheduled.
 
 ## 6. Setup checklist
 
-1. Settings → Pages → Source: **GitHub Actions** (the deploy workflow needs this).
-2. GitHub Pages on a **private** repository requires a paid GitHub plan. This repository is public.
+1. Hosting, secrets by name and what runs where: [HOSTING.md](HOSTING.md). GitHub Pages is switched off.
+2. This repository is public; what must not be public is in the private repository named there.
 3. Repository secrets, all optional (without them the build degrades to Yahoo and the official feeds, and the paper
    job sends nothing): `TWELVEDATA_API_KEY`, `FINNHUB_API_KEY`, `FRED_API_KEY`, `ALPACA_API_KEY`,
    `ALPACA_SECRET_KEY`, `STOOQ_API_KEY` (smoke test only).

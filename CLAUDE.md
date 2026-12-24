@@ -24,3 +24,10 @@
 - Before pushing: `ruff check . && pytest -q && python -m quantdesk.pipeline --source synthetic`.
 - Generated `site/data/*.json` is not committed; the Pages workflow builds it.
 - Add a line to `CHANGELOG.md` for user-visible changes.
+- Hosting, secrets by name and what runs where: `docs/HOSTING.md`. The site is private (Cloudflare Pages behind a
+  login); GitHub Pages is off (`PUBLIC_SITE=off`). The site and the paper job run on GitHub without the owner's
+  laptop; the laptop is only for research runs on the local store.
+- This repository is public. Never commit licensed or purchased prices, nor the daily series of records that are
+  published as statistics only. Those go to the private repository `quantdesk-private` (local clone:
+  `data/store/private_site`; set `QUANTDESK_PRIVATE_REPO` to it when writing a record), which the site build reads.
+- Never print values from the private overlay or any key in a workflow log: the logs of this repository are public.

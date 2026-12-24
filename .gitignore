@@ -16,3 +16,5 @@ site/data/**/*.json
 
 # data-layer cache: an orphan branch checkout (market-cache), never committed to main
 history/market_cache/
+# private overlay checked out by the Pages workflow (docs/HOSTING.md): never committed here
+/private_data/

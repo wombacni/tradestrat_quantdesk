@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from quantdesk import compare, lab
+from quantdesk import compare, lab, private_overlay
 
 DAYS = pd.bdate_range("2024-01-02", "2026-12-18")
 
@@ -103,7 +103,26 @@ def test_a_record_that_ended_before_the_window(built):
     assert s["periods"] == {"1y": None, "ytd": None}
 
 
-def test_committed_records(tmp_path):
+def test_a_withheld_record_gets_its_path_from_the_private_overlay(tmp_path, monkeypatch):
+    run = tmp_path / "local-1"
+    run.mkdir()
+    folder = _folder(run, "withheld", tearsheet={"windows": {}, "tables": {}})
+    extra = tmp_path / "clone" / "records" / "local-1"
+    extra.mkdir(parents=True)
+    _folder(extra, "withheld", _series(0.001))
+    monkeypatch.setenv(private_overlay.READ_ENV, str(tmp_path / "clone"))
+    # lab.build_all sets daily_file once the overlay's tearsheet is built
+    for shown in (True, False):
+        out = compare.build([_row("withheld", daily_file=shown), _row("up")],
+                            {"withheld": folder, "up": _folder(tmp_path, f"up{shown}",
+                                                               _series(0.002))})
+        s = out["strategies"][0]
+        assert s["daily"] is shown and bool(s["path"]) is shown
+        assert bool(s["periods"]["1y"]) is shown
+
+
+def test_committed_records(tmp_path, monkeypatch):
+    monkeypatch.delenv(private_overlay.READ_ENV, raising=False)
     lab.write_lab_json(tmp_path)
     d = json.loads((tmp_path / "compare.json").read_text())
     index = json.loads((tmp_path / "lab.json").read_text())
