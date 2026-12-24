@@ -88,6 +88,12 @@ def test_actions_are_stored_once_a_quarter(tmp_path):
     assert len(ad.pull_actions(again, cfg, tmp_path, now=NOW)) == 1
 
 
+def test_span_keeps_a_name_listed_only_before_the_first_bar():
+    w = {"first": T("2015-12-31"), "last": T("2015-12-31"), "after": T("1900-01-01"),
+         "before": ad.FAR}
+    assert ad.keep_span(DAYS[:30], w, DAYS) == (DAYS[0], DAYS[29])
+
+
 def test_span_keeps_the_company_that_was_a_member():
     q = [T("2016-03-31"), T("2016-06-30")]
     w = {"first": q[0], "last": q[1], "after": T("1900-01-01"), "before": ad.FAR}
@@ -145,3 +151,42 @@ def test_provider_pages_many_symbols_and_names_them_as_asked():
     p._get_json = lambda path, params, version: seen.append(params) or {"corporate_actions": {}}
     p.corporate_actions(None, "2024-01-01", "2024-03-31")
     assert "symbols" not in seen[0]
+
+
+def test_daily_close_flagged_only_when_both_minute_prices_disagree(tmp_path):
+    day = DAYS[:4]
+    m = tmp_path / "ext" / "alpaca_minutes"
+    (m / "bars" / "AAA").mkdir(parents=True)
+    pd.DataFrame({"date": day, "minutes": 390}).to_parquet(m / "sessions.parquet")
+    at = lambda i, t: day[i] + pd.Timedelta(t)  # noqa: E731
+    rows = [(at(0, "15:59:00"), 10.0, 100), (at(0, "16:00:00"), 10.0, 900),
+            (at(1, "15:59:00"), 10.0, 100), (at(1, "16:01:00"), 11.0, 900),   # auction moved
+            (at(2, "15:59:00"), 10.0, 100), (at(2, "16:00:00"), 10.1, 900),   # daily bar alone
+            (at(3, "15:59:00"), 10.0, 100)]                                   # no auction bar
+    pd.DataFrame([(t, c, v, c) for t, c, v in rows], columns=["ts", "close", "volume", "vwap"]
+                 ).to_parquet(m / "bars" / "AAA" / "2016.parquet")
+    d = bars(day)
+    d["close"] = [10.0, 11.0, 12.0, 12.0]
+    ad.write_parquet(ad.bars_path("AAA", "raw", tmp_path), d)
+    half = d.assign(close=d["close"] / 2)
+    ad.write_parquet(ad.bars_path("AAA", "adj", tmp_path), half)
+    cfg = {**CFG, "close_gap_bp": 50, "suspect_dates": [str(day[0].date())]}
+    flags = ad.closes(cfg, [ad.Name("AAA", "AAA")], tmp_path, processes=1)
+    assert list(flags["date"]) == [day[2], day[3]]
+    assert flags["best_close"].tolist() == pytest.approx([10.1, 10.0])
+    pd.DataFrame({"label": ["AAA"], "keep_from": [day[0]], "keep_to": [day[-1]]}).to_parquet(
+        ad.base(tmp_path) / "segments.parquet")
+    got = ad.read_bars("AAA", store_root=tmp_path, cfg=cfg)
+    assert got["close_suspect"].tolist() == [False, False, True, True]     # checked: no date list
+    assert got["close_best"].tolist() == pytest.approx([5.0, 5.5, 5.05, 5.0])
+    ad.write_parquet(ad.base(tmp_path) / "checks" / "checked_labels.parquet",
+                     pd.DataFrame({"label": []}, dtype=str))
+    other = ad.read_bars("AAA", store_root=tmp_path, cfg=cfg)
+    assert other["close_suspect"].tolist()[0] is True                      # listed date
+
+
+def test_a_second_source_that_backs_the_daily_close_clears_the_flag():
+    day = DAYS[:2]
+    daily = pd.DataFrame({"label": "A", "date": day, "close": 11.0, "store": [11.0, 10.0]})
+    minutes = pd.DataFrame({"label": "A", "date": day, "reg_last": 10.0, "auct": 10.0})
+    assert list(ad.flag_closes(daily, minutes, 50)["date"]) == [day[1]]

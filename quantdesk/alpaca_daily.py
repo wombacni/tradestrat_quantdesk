@@ -10,6 +10,10 @@ Files under ``$QUANTDESK_STORE/ext/alpaca_daily/`` (never in git):
 - ``state/<LABEL>.json``: what was asked and what came; written last, so a run is resumable
 - ``actions/<quarter>.parquet`` and ``corporate_actions.parquet``: the whole market's actions
 - ``segments.parquet``, ``coverage.parquet``, ``manifest.csv``, ``QUALITY.md``: by ``prepare``
+- ``checks/minute_days.parquet``, ``checks/close_flags.parquet``: by ``closes``
+
+The daily ``close`` is the official close (the closing auction), except on a few days. ``read_bars``
+marks those: ``close_suspect`` and ``close_best`` (see ``flag_closes``).
 
 One label = one company (``SYM``, or ``SYM@<year>`` for an earlier user of the symbol). A label is
 asked with ``asof`` = the last day its symbol meant that company, so the API resolves renames.
@@ -24,7 +28,7 @@ import logging
 import threading
 import time
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -282,7 +286,8 @@ def windows(members: pd.DataFrame) -> dict[str, dict]:
 def keep_span(days: pd.DatetimeIndex, w: dict, calendar: pd.DatetimeIndex) -> tuple | None:
     """The bars of the company: the stretches that meet its membership (snapshots ``first`` to
     ``last``), cut where the symbol belongs to another member company. None: no bar of it."""
-    lo, hi = w["first"] - pd.Timedelta(days=45), w["last"]
+    # a company that was listed only on the last day before the data begins has its bars after it
+    lo, hi = w["first"] - pd.Timedelta(days=45), w["last"] + pd.Timedelta(days=10)
     hit = [(a, b) for a, b in stretches(days, calendar) if a <= hi and b >= lo]
     if not hit:
         return None
@@ -310,17 +315,117 @@ def read_one(label: str, kind: str, store_root=None) -> pd.DataFrame:
     return pd.read_parquet(p).set_index("ts")
 
 
-def read_bars(label: str, adjusted: bool = True, store_root=None) -> pd.DataFrame:
-    """The label's daily bars inside its company's span (``segments.parquet``, by ``prepare``)."""
+def read_bars(label: str, adjusted: bool = True, store_root=None,
+              cfg: dict | None = None) -> pd.DataFrame:
+    """The label's daily bars inside its company's span (``segments.parquet``, by ``prepare``),
+    with ``close_suspect`` (do not trust this day's close) and ``close_best`` (the close to use:
+    the minute bars' where they overrule the daily bar, else ``close``). ``open high low`` are not
+    changed. Run ``closes`` first; without it only the listed dates are marked."""
+    cfg = cfg or load_config()
     seg = pd.read_parquet(base(store_root) / "segments.parquet").set_index("label")
     df = read_one(label, "adj" if adjusted else "raw", store_root)
     if label not in seg.index:
-        return df.iloc[:0]
-    return df.loc[seg.at[label, "keep_from"]:seg.at[label, "keep_to"]]
+        df = df.iloc[:0]
+    else:
+        df = df.loc[seg.at[label, "keep_from"]:seg.at[label, "keep_to"]]
+    checks = base(store_root) / "checks"
+    flags, checked = pd.DataFrame(), False
+    if (checks / "close_flags.parquet").exists():
+        flags = pd.read_parquet(checks / "close_flags.parquet",
+                                filters=[("label", "==", label)]).set_index("date")
+        checked = label in set(pd.read_parquet(checks / "checked_labels.parquet")["label"])
+    if checked:
+        suspect = df.index.isin(flags.index)
+    else:
+        suspect = df.index.isin(pd.to_datetime(cfg.get("suspect_dates", [])))
+    best = df["close"].astype("float64")
+    if len(flags):
+        ratio = flags["best_close"] / flags["close"]                # raw: holds adjusted too
+        best = best * ratio.reindex(df.index).fillna(1.0)
+    return df.assign(close_suspect=suspect, close_best=best)
 
 
 def bp(a: pd.Series, b: pd.Series) -> pd.Series:
     return ((a / b - 1).abs() * 1e4).dropna()
+
+
+# ----------------------------------------------------------------------------- daily close
+def minute_days(label: str, sessions: pd.DataFrame, folder: Path) -> pd.DataFrame | None:
+    """Per session from the label's minute bars: ``reg_last`` (last regular bar) and ``auct``
+    (the volume-weighted price of the largest bar in the five minutes from the close, where the
+    closing auction prints)."""
+    ends = dict(zip(sessions["date"], sessions["date"]
+                    + pd.to_timedelta(sessions["minutes"] + 570, unit="min"), strict=True))
+    out = []
+    for f in sorted((folder / "bars" / label).glob("[0-9]*.parquet")):
+        x = pd.read_parquet(f, columns=["ts", "close", "volume", "vwap"])
+        x["date"] = x["ts"].dt.normalize()
+        end = x["date"].map(ends)
+        x, end = x[end.notna()], end[end.notna()]
+        regular = x[(x["ts"] >= x["date"] + pd.Timedelta("09:30:00")) & (x["ts"] < end)]
+        after = x[(x["ts"] >= end) & (x["ts"] < end + pd.Timedelta("5min"))]
+        auction = after.loc[after.groupby("date")["volume"].idxmax()].set_index("date")
+        d = pd.DataFrame({"reg_last": regular.groupby("date")["close"].last()})
+        d["auct"] = auction["vwap"].astype("float64")
+        out.append(d)
+    if not out:
+        return None
+    return pd.concat(out).rename_axis("date").reset_index().assign(label=label)
+
+
+def flag_closes(daily: pd.DataFrame, minutes: pd.DataFrame, gap_bp: float) -> pd.DataFrame:
+    """Days (``label date close best_close``) on which the daily close is more than ``gap_bp``
+    from the last regular bar **and** from the auction bar (or there is none). ``best_close`` =
+    the auction price, else the last regular bar. A day on which ``daily`` carries a second
+    source (column ``store``: the daily store's close as traded) that agrees with the daily close
+    to 25 bp is not flagged: there the minute bars missed a late auction."""
+    j = daily.merge(minutes, on=["label", "date"])
+    far_last = (j["close"] / j["reg_last"] - 1).abs() * 1e4 > gap_bp
+    far_auction = ((j["close"] / j["auct"] - 1).abs() * 1e4 > gap_bp) | j["auct"].isna()
+    backed = ((j["close"] / j["store"] - 1).abs() * 1e4 <= 25) if "store" in j else False
+    j = j[far_last & far_auction & ~backed]
+    return j.assign(best_close=j["auct"].fillna(j["reg_last"]))[
+        ["label", "date", "close", "best_close"]].reset_index(drop=True)
+
+
+def _one_label(args: tuple) -> tuple | None:
+    label, sessions, folder, path, store_root = args
+    m = minute_days(label, sessions, folder)
+    if m is None or not path.exists():
+        return None
+    d = pd.read_parquet(path, columns=["ts", "close"]).rename(columns={"ts": "date"})
+    ref = np.nan
+    if "@" not in label and store.daily_path(label, store_root).exists():
+        x = store.read_daily_one(label, store=store_root, corrected=False)["close_raw"]
+        ref = x.reindex(pd.DatetimeIndex(d["date"])).to_numpy()
+    return m, d.assign(label=label, store=ref)
+
+
+def closes(cfg: dict, names: list[Name], store_root=None, processes: int = 2) -> pd.DataFrame:
+    """Compare every daily close that has minute bars (``ext/alpaca_minutes``) with them and
+    write ``checks/{minute_days,close_flags,checked_labels}.parquet``. No network."""
+    folder = store.root(store_root) / "ext" / "alpaca_minutes"
+    sessions = pd.read_parquet(folder / "sessions.parquet")
+    jobs = [(n.label, sessions, folder, bars_path(n.label, "raw", store_root), store_root)
+            for n in names if (folder / "bars" / n.label).is_dir()]
+    if processes > 1:
+        with ProcessPoolExecutor(processes) as ex:
+            parts = [p for p in ex.map(_one_label, jobs, chunksize=4) if p is not None]
+    else:
+        parts = [p for p in map(_one_label, jobs) if p is not None]
+    if not parts:
+        raise SystemExit("no name has both daily and minute bars")
+    minutes = pd.concat([m for m, _ in parts], ignore_index=True)
+    daily = pd.concat([d for _, d in parts], ignore_index=True)
+    flags = flag_closes(daily, minutes, cfg["close_gap_bp"])
+    out = base(store_root) / "checks"
+    write_parquet(out / "minute_days.parquet", minutes)
+    write_parquet(out / "close_flags.parquet", flags)
+    write_parquet(out / "checked_labels.parquet",
+                  pd.DataFrame({"label": sorted(minutes["label"].unique())}))
+    log.info("%d names, %d days with minute bars, %d daily closes flagged",
+             minutes["label"].nunique(), len(minutes), len(flags))
+    return flags
 
 
 def check_one(n: Name, w: dict | None, calendar: pd.DatetimeIndex, store_root=None) -> tuple:
@@ -455,5 +560,8 @@ def prepare(cfg: dict, names: list[Name], store_root=None) -> str:
              "## Adjusted daily moves above 80% inside a company's span", "",
              md(cov[cov["moves_over_80pct"] > 0][["label", "moves_over_80pct"]]), "",
              "Delisting returns are not in the data: a test has to assume them.", ""]
+    note = out / "checks" / "close_findings.md"      # written by hand; kept across rebuilds
+    if note.exists():
+        text.append(note.read_text())
     (out / "QUALITY.md").write_text("\n".join(text))
     return "\n".join(text[:12])

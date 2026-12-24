@@ -1,8 +1,7 @@
 name,isin,isin_source
-1&1,,
-ACG Advanced Component,VGG0056A1030,dbag_mnemonic
-ADO Properties,,
-ADVA Optical,DE0005103006,wikidata
+1&1,DE0005545503,dbag_mnemonic
+ACG Advanced Component,DE0005007702,wikipedia
+ADVA Optical,DE0005103006,dbag_mnemonic
 AEG,,
 AGIV,,
 AHAG Wertpapier,,
@@ -18,6 +17,7 @@ AXA Colonia,,
 Aareal Bank,DE0005408116,wikipedia
 About You,DE000A3CNK42,wikidata
 Adesso,DE000A0Z23Q5,dbag_mnemonic
+Adler Group,LU1250154413,dbag_mnemonic
 Adler Real Estate,DE0005008007,wikipedia
 Adolf Ahlers,DE0005009740,wikipedia
 Adtran Holdings,US00486H1059,dbag_mnemonic
@@ -47,8 +47,9 @@ BERU,,
 BEWAG,,
 BHF-Bank,,
 BHW Holding,,
-BMW,DE0005190003,wikipedia
+BMW,DE0005190003,dbag_mnemonic
 Baader Bank,DE0005088108,dbag_mnemonic
+Babcock Borsig,DE0005284004,wikidata
 Balda,DE0005215107,wikidata
 Bankgesellschaft Berlin,,
 Barmag,,
@@ -78,8 +79,7 @@ Brenntag,DE000A1DAHH0,dbag_mnemonic
 Brueder Mannesmann,DE0005275507,dbag_mnemonic
 Buderus,,
 CAT Oil,,
-CEAG,,
-CKAG Colonia,,
+CEAG,DE0006201106,dbag_mnemonic
 COR&FJA,,
 CTS Eventim,DE0005470306,dbag_mnemonic
 Cancom,DE0005419105,dbag_mnemonic
@@ -130,13 +130,12 @@ Delticom,DE0005146807,dbag_mnemonic
 Demag Cranes,,
 Derby Cycle,,
 Dermapharm,DE000A2GS5D8,dbag_mnemonic
-Deutsche Babcock,,
-Deutsche Beteiligungs,DE000A1TNUT7,wikipedia
+Deutsche Beteiligungs,DE000A1TNUT7,dbag_mnemonic
 Deutsche Boerse,DE0005810055,dbag_mnemonic
 Deutsche EuroShop,DE0007480204,dbag_mnemonic
 Deutsche Office / Prime Office,DE000PRME020,wikidata
-Deutsche Pfandbriefbank,DE0008019001,wikipedia
-Deutsche Post / DHL,,
+Deutsche Pfandbriefbank,DE0008019001,dbag_mnemonic
+Deutsche Post / DHL,DE0005552004,dbag_mnemonic
 Deutsche Telekom,DE0005557508,dbag_mnemonic
 Deutsche Wohnen,DE000A0HN5C6,dbag_mnemonic
 Deutz,DE0006305006,dbag_mnemonic
@@ -147,17 +146,17 @@ Dr. Hoenle,DE0005157101,dbag_mnemonic
 Dr. Scheller,DE0007201303,wikidata
 Draegerwerk,DE0005550636,dbag_mnemonic
 Dresdner Bank,,
-Drillisch,,
 Duerr,DE0005565204,dbag_mnemonic
 Dyckerhoff,,
-E.ON,DE000ENAG999,wikipedia
+E.ON,DE000ENAG999,dbag_mnemonic
 EPCOS,,
+ERGO,,
 ESCADA,,
 Eckert & Ziegler,DE0005659700,dbag_mnemonic
 Edscha,,
 Ehlebracht,,
 Eichborn,,
-Einhell,DE000A40ESU3,dbag_name
+Einhell,DE000A40ESU3,dbag_mnemonic
 Elexis,DE0005085005,wikidata
 Elmos,DE0005677108,dbag_mnemonic
 ElringKlinger,DE0007856023,dbag_mnemonic
@@ -255,7 +254,7 @@ JOST,DE000JST4000,dbag_mnemonic
 Jenoptik,DE000A2NB601,dbag_mnemonic
 Jungheinrich,DE0006219934,dbag_mnemonic
 K&M Moebel,,
-K+S / Kali und Salz,DE000KSAG888,dbag_name
+K+S / Kali und Salz,DE000KSAG888,dbag_mnemonic
 KSB,DE0006292030,dbag_mnemonic
 KWS Saat,DE0007074007,dbag_mnemonic
 Kabel Deutschland,,
@@ -292,7 +291,7 @@ Lufthansa,DE0008232125,dbag_mnemonic
 MAN,DE0005937007,wikipedia
 MAX Holding,DE000A2DA588,wikidata
 MLP,DE0006569908,dbag_mnemonic
-MPC Capital,DE000A1TNWJ4,dbag_name
+MPC Capital,DE000A1TNWJ4,dbag_mnemonic
 MTU Aero Engines,DE000A0D9PT0,dbag_mnemonic
 MVV Energie,DE000A0H52F5,dbag_mnemonic
 MWB,DE000A3EYLC7,dbag_mnemonic
@@ -300,43 +299,43 @@ Mannesmann,,
 Mannheimer Holding,,
 Manz,DE000A0JQ5U3,wikipedia
 Marseille-Kliniken,,
-Masterflex,DE0005492938,dbag_name
-Maternus,DE0006044001,dbag_name
-MediClin,DE0006595101,dbag_name
+Masterflex,DE0005492938,dbag_mnemonic
+Maternus,DE0006044001,dbag_mnemonic
+MediClin,DE0006595101,dbag_mnemonic
 Medigene,DE000A40ESG2,wikipedia
 Medion,DE0006605009,wikidata
-Medios,DE000A1MMCC8,dbag_name
+Medios,DE000A1MMCC8,dbag_mnemonic
 Medisana,DE0005492540,wikidata
-Mercedes-Benz / Daimler,,
-Merck,DE0006599905,dbag_name
+Mercedes-Benz / Daimler,DE0007100000,dbag_mnemonic
+Merck,DE0006599905,dbag_mnemonic
 Metro,,
 Micronas,,
 Moebel Walther,,
 Moksel,,
 MorphoSys,DE0006632003,wikidata
-Munich Re,DE0008430026,wikipedia
-Mutares,DE000A2NB650,dbag_name
-Nagarro,DE000A3H2200,wikipedia
-Nemetschek,DE0006452907,dbag_name
+Munich Re,DE0008430026,dbag_mnemonic
+Mutares,DE000A2NB650,dbag_mnemonic
+Nagarro,DE000A3H2200,dbag_mnemonic
+Nemetschek,DE0006452907,dbag_mnemonic
 Neschen,DE0005021307,wikidata
 New Work / XING,DE000XNG8888,wikidata
 Nexus,DE0005220909,wikidata
 Nixdorf Computer,,
-Nordex,DE000A0D6554,dbag_name
-Norma,DE000A1H8BV3,dbag_name
+Nordex,DE000A0D6554,dbag_mnemonic
+Norma,DE000A1H8BV3,dbag_mnemonic
 Nuernberger Beteiligungs,DE0008435967,wikipedia
 OAR Consulting,,
-OHB,DE0005936124,dbag_name
-OVB,DE0006286560,dbag_name
+OHB,DE0005936124,dbag_mnemonic
+OVB,DE0006286560,dbag_mnemonic
 Osram,DE000LED4000,wikipedia
 Otto Reichelt,,
-Ottobock,DE000BCK2223,dbag_name
-PNE / Plambeck,DE000A0JBPG2,dbag_name
+Ottobock,DE000BCK2223,dbag_mnemonic
+PNE / Plambeck,DE000A0JBPG2,dbag_mnemonic
 PSI,DE000A0Z1JH9,wikidata
-PVA TePla,DE0007461006,dbag_name
+PVA TePla,DE0007461006,dbag_mnemonic
 PWA,,
-Patrizia,DE000PAT1AG3,dbag_name
-Pfeiffer Vacuum,DE0006916604,dbag_name
+Patrizia,DE000PAT1AG3,dbag_mnemonic
+Pfeiffer Vacuum,DE0006916604,dbag_mnemonic
 Pfleiderer,PLZPW0000017,wikidata
 Philipp Holzmann,,
 Phoenix AG,,
@@ -344,112 +343,112 @@ Phoenix Solar,DE000A0BVU93,wikipedia
 Plettac,DE0006928203,wikipedia
 Pongs & Zahn,,
 Porsche (old pref),DE000PAG9113,dbag_name
-Porsche AG (2022),DE000PAG9113,wikipedia
-Porsche SE,DE000PAH0038,wikipedia
+Porsche AG (2022),DE000PAG9113,dbag_mnemonic
+Porsche SE,DE000PAH0038,dbag_mnemonic
 Porta Systems,,
 Postbank,,
 Power Automation,,
 Praktiker,DE000A0F6MD5,wikidata
 Premiere / Sky Deutschland,DE000SKYD000,wikidata
-Preussag / TUI,DE000TUAG505,wikipedia
-ProCredit,DE0006223407,dbag_name
-ProSiebenSat.1,DE000PSM7770,dbag_name
+Preussag / TUI,DE000TUAG505,dbag_mnemonic
+ProCredit,DE0006223407,dbag_mnemonic
+ProSiebenSat.1,DE000PSM7770,dbag_mnemonic
 Procon MultiMedia,DE0005122006,wikidata
-Progress-Werk,US1491231015,wikipedia
-Puma,DE0006969603,dbag_name
+Progress-Werk,DE0006968001,dbag_mnemonic
+Puma,DE0006969603,dbag_mnemonic
 QSC,,
-Qiagen,NL0015001WM6,wikipedia
+Qiagen,NL0015002SN0,dbag_mnemonic
 Quante,,
-R. Stahl,DE000A1PHBB5,dbag_name
-RENK,DE000RENK730,dbag_name
+R. Stahl,DE000A1PHBB5,dbag_mnemonic
+RENK,DE000RENK730,dbag_mnemonic
 RIB Software,DE000A0Z2XN6,wikidata
 RINOL,,
 RSE Grundbesitz,,
-RTL Group,LU0061462528,wikipedia
-RWE,DE0007037129,dbag_name
-Rational,DE0007010803,dbag_name
-Redcare / Shop Apotheke,NL0012044747,wikipedia
+RTL Group,LU0061462528,dbag_mnemonic
+RWE,DE0007037129,dbag_mnemonic
+Rational,DE0007010803,dbag_mnemonic
+Redcare / Shop Apotheke,NL0012044747,dbag_mnemonic
 Repower,,
 Rheinelektra,,
-Rheinmetall,DE0007030009,dbag_name
-Rhoen-Klinikum,DE0007042301,dbag_name
+Rheinmetall,DE0007030009,dbag_mnemonic
+Rhoen-Klinikum,DE0007042301,dbag_mnemonic
 Rocket Internet,DE000A12UKK6,wikipedia
 Rofin-Sinar,US7750431022,wikidata
 Rohwedder,DE0007057705,wikidata
 Roth & Rau,DE000A0JCZ51,wikidata
 Ruetgers,,
-S&T / Kontron,,
-SAF-Holland,DE000SAFH001,dbag_name
-SAP,DE0007164600,dbag_name
+S&T / Kontron,AT0000A0E9W5,dbag_mnemonic
+SAF-Holland,DE000SAFH001,dbag_mnemonic
+SAP,DE0007164600,dbag_mnemonic
 SAP Systems Integration,,
 SCM Microsystems,,
-SFC Energy,DE0007568578,dbag_name
+SFC Energy,DE0007568578,dbag_mnemonic
 SG Holding,,
-SGL Carbon,DE0007235301,dbag_name
+SGL Carbon,DE0007235301,dbag_mnemonic
 SHW,DE000A1JBPV9,wikidata
 SKW Stahl-Metallurgie,DE000SKWM013,wikidata
 SKW Trostberg,,
 SLM Solutions,,
-SM Wirtschaftsberatung,DE000A1RFMZ1,dbag_name
-SMA Solar,DE000A0DJ6J9,dbag_name
-SMT Scharf,DE000A3DRAE2,dbag_name
-SNP,DE0007203705,dbag_name
+SM Wirtschaftsberatung,DE000A1RFMZ1,dbag_mnemonic
+SMA Solar,DE000A0DJ6J9,dbag_mnemonic
+SMT Scharf,DE000A3DRAE2,dbag_mnemonic
+SNP,DE0007203705,dbag_mnemonic
 SOLON,,
 SPAR Handels,,
 STADA,DE0007251803,wikidata
 STRABAG,AT000000STR1,wikipedia
 SUSE,LU2722255754,wikipedia
 Salamander,,
-Salzgitter,DE0006202005,dbag_name
+Salzgitter,DE0006202005,dbag_mnemonic
 Sanacorp,,
-Sartorius,DE0007165607,wikipedia
+Sartorius,DE0007165631,dbag_mnemonic
 Sauer-Danfoss,,
-Schaeffler,DE000SHA0100,dbag_name
+Schaeffler,DE000SHA0100,dbag_mnemonic
 Schaltbau,DE000A2NBTL2,wikipedia
 Schering,,
 Schlott,,
 Schmalbach-Lubeca,,
 Schnigge,DE000A0EKK20,wikidata
-Schott Pharma,DE000A3ENQ51,dbag_name
+Schott Pharma,DE000A3ENQ51,dbag_mnemonic
 Schuler,DE000A0V9A22,wikidata
 Schwarz Pharma,,
-Scout24,DE000A12DM80,dbag_name
-Secunet,DE0007276503,dbag_name
-Shelly Group,BG1100003166,wikipedia
-Siemens,DE0007236101,dbag_name
-Siemens Energy,DE000ENER6Y0,dbag_name
-Siemens Healthineers,DE000SHL1006,dbag_name
-Siltronic,DE000WAF3001,dbag_name
-Singulus,DE000A1681X5,dbag_name
-Sixt,DE0007231326,wikipedia
+Scout24,DE000A12DM80,dbag_mnemonic
+Secunet,DE0007276503,dbag_mnemonic
+Shelly Group,BG1100003166,dbag_mnemonic
+Siemens,DE0007236101,dbag_mnemonic
+Siemens Energy,DE000ENER6Y0,dbag_mnemonic
+Siemens Healthineers,DE000SHL1006,dbag_mnemonic
+Siltronic,DE000WAF3001,dbag_mnemonic
+Singulus,DE000A1681X5,dbag_mnemonic
+Sixt,DE0007231326,dbag_mnemonic
 Sixt Leasing,DE000A0DPRE6,wikidata
 Smartrac,,
 Software AG,,
 SolarWorld,DE000A1YCMM2,wikipedia
 Spark Networks,,
 Spuetz,,
-Stabilus,DE000STAB1L8,dbag_name
+Stabilus,DE000STAB1L8,dbag_mnemonic
 Steinhoff,,
 Steinzeug Cremer & Breuer,,
 Stinnes,,
-Sto,DE0007274136,dbag_name
-Stratec,DE000STRA555,dbag_name
-Stroeer,DE0007493991,dbag_name
-Suedzucker,DE0007297004,wikipedia
-Suess MicroTec,DE000A1K0235,dbag_name
+Sto,DE0007274136,dbag_mnemonic
+Stratec,DE000STRA555,dbag_mnemonic
+Stroeer,DE0007493991,dbag_mnemonic
+Suedzucker,DE0007297004,dbag_mnemonic
+Suess MicroTec,DE000A1K0235,dbag_mnemonic
 Surteco,DE0005176903,dbag_mnemonic
-Symrise,DE000SYM9999,dbag_name
+Symrise,DE000SYM9999,dbag_mnemonic
 Synlab,,
 T-Online,DE000A2GS609,wikidata
 TA Triumph-Adler,,
-TAG Immobilien,DE0008303504,dbag_name
+TAG Immobilien,DE0008303504,dbag_mnemonic
 TFG Venture Capital,,
-TKMS,DE000TKMS001,dbag_name
+TKMS,DE000TKMS001,dbag_mnemonic
 TLG Immobilien,DE000A12B8Z4,wikipedia
-Takkt,DE0007446007,dbag_name
-Talanx,DE000TLX1005,dbag_name
+Takkt,DE0007446007,dbag_mnemonic
+Talanx,DE000TLX1005,dbag_mnemonic
 Tarkett Sommer,FR0004188670,wikipedia
-TeamViewer,DE000A2YN900,dbag_name
+TeamViewer,DE000A2YN900,dbag_mnemonic
 Techem,,
 Tele Atlas,,
 Tele Columbus,DE000TCAG172,wikipedia
@@ -459,17 +458,17 @@ Teles,DE0007454902,wikipedia
 Thiel Logistik,,
 Thielert,,
 Thyssen,,
-ThyssenKrupp,DE0007500001,dbag_name
-Thyssenkrupp Nucera,DE000NCA0001,dbag_name
-Tipp24 / Zeal,DE000ZEAL241,dbag_name
+ThyssenKrupp,DE0007500001,dbag_mnemonic
+Thyssenkrupp Nucera,DE000NCA0001,dbag_mnemonic
+Tipp24 / Zeal,DE000ZEAL241,dbag_mnemonic
 Tognum,,
 Tom Tailor,DE000A0STST2,wikidata
-Traton,DE000TRAT0N7,dbag_name
+Traton,DE000TRAT0N7,dbag_mnemonic
 Triplan,,
-Turbon,DE0007504508,dbag_name
-Uniper,DE000UNSE026,dbag_name
-United Internet,DE0005089031,dbag_name
-Uzin Utz,DE0007551509,dbag_name
+Turbon,DE0007504508,dbag_mnemonic
+Uniper,DE000UNSE026,dbag_mnemonic
+United Internet,DE0005089031,dbag_mnemonic
+Uzin Utz,DE0007551509,dbag_mnemonic
 VBH,DE000A161002,wikidata
 VCL Film,,
 VEW,,
@@ -479,18 +478,17 @@ VOGT electronic,,
 VTG,DE000VTG9999,wikidata
 Vantage Towers,DE000A3H3LL2,wikidata
 Varta,DE000A0TGJ55,wikipedia
-Verbio,DE000A0JL9W6,dbag_name
+Verbio,DE000A0JL9W6,dbag_mnemonic
 Versatel,,
-Verve,SE0018538068,wikipedia
-Victoria,,
-Villeroy & Boch,DE0007657231,dbag_name
+Verve,IE000ZVY0237,dbag_mnemonic
+Villeroy & Boch,DE0007657231,dbag_mnemonic
 Vitesco,DE000VTSC017,wikipedia
 Vivacon,,
 Vivanco,DE000A1E8G88,wikidata
 Volksfuersorge,,
-Volkswagen,,
-Vonovia / Deutsche Annington,DE000A1ML7J1,dbag_name
-Vossloh,DE0007667107,dbag_name
+Volkswagen,DE0007664039,dbag_mnemonic
+Vonovia / Deutsche Annington,DE000A1ML7J1,dbag_mnemonic
+Vossloh,DE0007667107,dbag_mnemonic
 W.E.T.,DE0005081608,wikidata
 WALTER,DE0007752909,wikidata
 WCM,DE000A1X3X33,wikipedia
@@ -500,25 +498,25 @@ WELLA,,
 WESUMAT,,
 WIGE Media,,
 WMF,,
-Wacker Chemie,DE000WCH8881,dbag_name
-Wacker Neuson,DE000WACK012,wikipedia
-WashTec,DE0007507501,dbag_name
+Wacker Chemie,DE000WCH8881,dbag_mnemonic
+Wacker Neuson,DE000WACK012,dbag_mnemonic
+WashTec,DE0007507501,dbag_mnemonic
 Wayss & Freytag,,
 Weru,DE0007771909,wikipedia
 Westgrund,DE000A0HN4T3,wikidata
-Westwing,DE000A2N4H07,dbag_name
+Westwing,DE000A2N4H07,dbag_mnemonic
 Wincor Nixdorf,DE000A0CAYB2,wikipedia
 Winkler + Duennebier,,
 Wirecard,DE0007472060,wikipedia
 Wuensche,,
-Wuestenrot & Wuerttembergische,DE0008051004,wikipedia
-Zalando,DE000ZAL1111,dbag_name
+Wuestenrot & Wuerttembergische,DE0008051004,dbag_mnemonic
+Zalando,DE000ZAL1111,dbag_mnemonic
 Zapf Creation,DE0007806002,wikidata
 Zooplus,DE0005111702,wikidata
-adidas,DE000A1EWWW0,dbag_name
+adidas,DE000A1EWWW0,dbag_mnemonic
 agiplan,,
 asko,,
-bet-at-home,DE000A0DNAY5,dbag_name
+bet-at-home,DE000A0DNAY5,dbag_mnemonic
 bmp,,
 burgbad,,
 ce Consumer Electronic,,

@@ -16,8 +16,12 @@ leave the iShares URL in `config/data.yaml` as it is; no markets he cannot trade
   usable: BlackRock's terms forbid robots and database scraping
   ([terms](https://blackrock.com/us/individual/compliance/ibonds-ladder-tool-terms)) **[P]**.
 - **Daily price puller** `scripts/data/alpaca_daily.py`, `quantdesk/alpaca_daily.py`, `config/alpaca_daily.yaml`.
-  5,665 names from 2016. The lead runs pull, actions, prepare.
-- **Open:** reading `ext/alpaca_daily/QUALITY.md` after the pull.
+  5,665 names from 2016. Pulled and prepared 24 Dec: 5,620 with bars of their company **[M]**; sheet
+  [alpaca_daily.md](../next-level/data/alpaca_daily.md).
+- **The daily close** is the official close (same price as the Nasdaq closing cross on 99.64% of 298,172 days) but
+  wrong on a few dates, mostly March 2020 and 2019-08-12; `read_bars` marks them (`close_suspect`, `close_best`).
+  Of the 1.24% of days off the daily store by over 50 bp, 67% are the store's error, 2% Alpaca's, 5% another company
+  under the symbol, 26% undecidable **[M]**. Run `closes`, then `prepare`, after any new pull.
 
 ## Before 2016
 

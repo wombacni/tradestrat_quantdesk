@@ -8,3 +8,7 @@ workers: 4                     # threads that share that limit
 batch: 100                     # symbols in one request (they share one "as of" date)
 universe: ext/us_smid_universe/clean     # below the store: symbols.csv and membership.parquet
 extra: [SPY, IWB, IWM, IJH, IJR]         # the index funds, as references
+close_gap_bp: 50               # "closes" flags a daily close this far from both minute prices
+# Days on which daily closes were wrong for many names (measured on the 762 stocks with minute
+# bars, QUALITY.md "The daily close"): flagged for the names that no minute bar can check
+suspect_dates: ["2019-08-12", "2020-03-09", "2020-03-12", "2020-03-16", "2020-03-18"]

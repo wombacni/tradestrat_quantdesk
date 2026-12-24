@@ -9,7 +9,7 @@ adidas|adidas|ADS
 Adler Group|adler group|ADJ
 Adler Real Estate|adler real|ADL
 Adolf Ahlers|ahlers|AAH
-ADO Properties|ado properties|ADJ
+Adler Group|ado properties|ADJ
 ADVA Optical|adva( |$)|ADV
 Adtran Holdings|adtran|QH9
 AEG|^aeg|AEG
@@ -49,7 +49,7 @@ AVA|^ava$|AVA
 AWD Holding|^awd|AWD
 AXA Colonia|colonia konzern|AXA
 Axel Springer|axel springer|SPR
-Azego|azego|AZG
+ACG Advanced Component|azego|AZG
 Baader Bank|baader|BWB
 Babcock Borsig|^babcock|BBX
 Balda|^balda|BAF
@@ -115,7 +115,7 @@ Centrotec|centrotec|CEV
 Centrotherm|centrotherm|CTNK
 Chorus Clean Energy|chorus clean|CU1
 CinemaxX|cinemaxx|MXC
-CKAG Colonia|ckag|CKA
+AXA Colonia|ckag|CKA
 Colonia Real Estate|colonia real|KBU
 freenet.de / WEB.DE history: comBOTS|combots|CB1
 Comdirect|comdirect|COM
@@ -148,7 +148,7 @@ Demag Cranes|demag|D9C
 DEPFA|depfa|DEP
 Derby Cycle|derby|DCD
 Dermapharm|dermapharm|DMP
-Deutsche Babcock|^deutsche babcock|DBC
+Babcock Borsig|^deutsche babcock|DBC
 Deutsche Beteiligungs|^deutsche beteiligungs|DBAN
 Deutsche Boerse|deutsche borse|DB1
 Deutsche EuroShop|euroshop|DEQ
@@ -162,7 +162,7 @@ Deutz|^deutz|DEZ
 Dialog Semiconductor|dialog|DLG
 DIC Asset|dic asset|DIC
 Didier-Werke|didier|DID
-Diebold Nixdorf AG|diebold|WIN
+Wincor Nixdorf|diebold|WIN
 DIS Deutscher Industrie Service|^dis |DIS
 D.Logistics|d logistics|LOI
 DLW|^dlw|DLW
@@ -175,7 +175,7 @@ Douglas AG (2024)|^douglas$|DOU
 Draegerwerk|^dra(e)?g|DRW3
 Dresdner Bank|dresdner|DRB
 Dr. Hoenle|ho(e)?nle|HNL
-Drillisch|^drillisch|DRI
+1&1|^drillisch|DRI
 Porsche AG (2022)|porsche vzoi|P911
 Porsche AG (2022)|porsche ag|P911
 Porsche (old pref)|f porsche$|POR3
@@ -283,7 +283,7 @@ Holsten|holsten|HBRA
 Homag|homag|HG1
 Home24|home24|H24
 Hornbach Baumarkt|hornbach baumarkt|HBM
-Hornbach Holding|hornbach holding|HBH
+Hornbach Holding|hornbach holding|HBH HBH3
 Horten|horten|HOR
 H&R|^h r|2HRA
 Hugo Boss|hugo boss|BOSS
@@ -488,7 +488,7 @@ SPAR Handels|^spar |SPA3
 Spark Networks|spark net|MHJ
 Spark Networks|matchnet|MHJ
 Spuetz|^sputz|SPZ
-S&T / Kontron|^s t ag|SANT
+S&T / Kontron|^s t ag|SANT KTN
 Stabilus|stabilus|STM
 STADA|^stada|SAZ
 Steinhoff|steinhoff|SNH
@@ -542,10 +542,10 @@ VBH|^vbh|VBH
 VCL Film|^vcl|VCL
 Verbio|verbio|VBK
 Versatel|versatel|VTW
-Verve|^verve|M8G
+Verve|^verve|M8G VRV
 VEW|^vew$|VEW
 VIAG|^viag|VIA
-Victoria|^victoria|VIT
+ERGO|^victoria|VIT
 Villeroy & Boch|villeroy|VIB3
 Vitesco|vitesco|VTSC
 Vivacon|vivacon|VIA

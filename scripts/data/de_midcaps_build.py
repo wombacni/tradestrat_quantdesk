@@ -165,11 +165,11 @@ def series():
                         ascending=[True, False, True, False])  # fmt: skip
     out.loc[ok.groupby("company").head(1).index, "chosen"] = True
     # one symbol must not stand for two companies
-    twice = out[out.chosen & out.symbol.duplicated(keep=False) & out.chosen]
+    twice = out[out.chosen][lambda x: x.symbol.duplicated(keep=False)]
     out.to_csv(CLEAN / "series_check.csv", index=False)
     print("series", len(out), "companies", out.company.nunique(), "chosen", int(out.chosen.sum()))
     print(out.groupby(["verdict", "reason"]).size().to_string())
-    print("symbol used twice:", twice[twice.chosen][["company", "symbol"]].values.tolist())
+    print("symbol used twice:", twice[["company", "symbol"]].values.tolist())
 
 
 def instruments():
@@ -208,7 +208,9 @@ def recover():
                         found.append({"company": company, "symbol": mnemonic})
                         print("recovered", company, mnemonic + suffix, flush=True)
                         break
-    pd.DataFrame(found, columns=["company", "symbol"]).to_csv(CLEAN / "recovered.csv", index=False)
+    found = read_rows(CLEAN / "recovered.csv") + found  # earlier finds stay
+    out = pd.DataFrame(found, columns=["company", "symbol"]).drop_duplicates()
+    out.to_csv(CLEAN / "recovered.csv", index=False)
     print("done", len(found))
 
 

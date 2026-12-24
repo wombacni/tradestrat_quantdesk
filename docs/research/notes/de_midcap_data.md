@@ -99,16 +99,16 @@ earlier note). Wikipedia: CC BY-SA. EODHD, Ariva: not read. Stooq: automated acc
    2006. **[J]** The bias hides collapses and also takeover premiums, so its net
    sign for momentum is unknown.
 
-## State on 24 Dec, before the restart
+## Archive built, 24 December 2026 (after the restart)
 
-The owner asked for better routes for dead names and for the data in the archive. Stopped part way.
+Data sheet: `../next-level/data/de_midcaps.md`; quality: `QUALITY.md` in `data/store/ext/de_midcaps/`.
+It replaces the sample estimates above with measured figures **[M]**:
 
-- **Dead names, no new source yet [M]:** Yahoo search by ISIN found 0 of 5 (3 of 3 live controls). onvista,
-  Tradegate and the Hamburg group forbid automated reading in their terms; Ariva history needs a login;
-  finanzen.net and Boerse Stuttgart answer 403; Wayback held single pages only and went offline; Zenodo and
-  Hugging Face showed nothing. Untried: OpenFIGI, Deutsche Boerse instrument archives, London and OTC lines.
-- **Archive [M]:** `data/store/ext/de_midcaps/` holds the STOXX PDF, parsed membership changes and 61 price
-  series. Of 540 company entries 50 have a series, 30 have none, 460 are not asked yet. Series are not yet
-  verified against company names.
-- **Not done:** ISIN matching, exits table, coverage figures, quality checks, data sheet.
-- **Resume:** `ext/de_midcaps/STATE.md` (order of work); `scripts/data/de_midcaps.py status`, then `download`.
+- Member-months with a price: MDAX 71%, SDAX 62% (2000-2026); 2005-2015 67% and 56%; 2016-2026 90% and 86%.
+  My estimate from the sample (SDAX 65 to 80% in 2005-2015) was too high.
+- 249 of 526 companies have a series; ISINs for 343.
+- 243 members left without a series: a reason for 115, an offer price or ratio for 23.
+- Second source: 119 published values on 10 stocks, 111 within 0.1%.
+
+**Do not use for evidence for any strategy while dead names lack prices; survivors-only description only.**
+For a later paid pull: `clean/paid_pull_list.csv` in the store; names and ISINs in `de_midcap_names.csv`.

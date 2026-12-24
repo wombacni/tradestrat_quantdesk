@@ -3,6 +3,7 @@
     python scripts/data/alpaca_daily.py pull --group index --max-hours 3   # Ctrl-C is fine
     python scripts/data/alpaca_daily.py actions        # corporate actions of the whole market
     python scripts/data/alpaca_daily.py prepare        # no keys, no network
+    python scripts/data/alpaca_daily.py closes         # daily close against the minute bars
     python scripts/data/alpaca_daily.py status
 
 ``pull`` and ``actions`` need ALPACA_API_KEY / ALPACA_SECRET_KEY in the environment; only the
@@ -31,7 +32,7 @@ log = logging.getLogger("quantdesk.daily")
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("command", choices=["pull", "actions", "prepare", "status"])
+    ap.add_argument("command", choices=["pull", "actions", "prepare", "closes", "status"])
     ap.add_argument("--group", default="index", choices=["index", "rest", "all"])
     ap.add_argument("--tickers", help="comma-separated labels")
     ap.add_argument("--max-hours", type=float, help="stop cleanly after this time")
@@ -41,11 +42,14 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S",
                         stream=sys.stdout)
     cfg = ad.load_config()
-    whole = a.command == "prepare"             # its tables are for the reader: never a part
+    whole = a.command in ("prepare", "closes")    # their tables are for the reader: never a part
     only = a.tickers.split(",") if a.tickers and not whole else None
     names = ad.plan(cfg, "all" if whole else a.group, a.store, only)
     if a.command == "prepare":
         print(ad.prepare(cfg, names, a.store))
+        return 0
+    if a.command == "closes":
+        ad.closes(cfg, names, a.store)
         return 0
     if a.command == "status":
         done = ad.manifest(names, cfg["feed"], a.store)

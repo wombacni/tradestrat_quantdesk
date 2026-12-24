@@ -22,7 +22,10 @@ NOTE_CSV = b.HERE.parents[1] / "docs" / "research" / "notes" / "de_midcap_names.
 
 
 # data errors found before any use: symbol -> last excluded day
-EXCLUDE_UNTIL = {"LIN.DE": "2018-10-28"}  # corrupt record, see data/intl_stocks.md
+EXCLUDE_UNTIL = {
+    "LIN.DE": "2018-10-28",  # corrupt record, see data/intl_stocks.md
+    "QH9.DE": "2022-07-01",  # 2007-08 line with 3 to 200 shares a day and jumps of 10 to 70 times
+}
 MIN_BARS = 15  # sessions with a price for a month to count as covered
 
 
@@ -73,6 +76,9 @@ def isins(companies, comp, check):
             hit = lists[lists.Mnemonic == stem]
             named = [i for i, s in zip(hit.ISIN, hit.short, strict=True) if b.tokens(company)
                      & b.tokens(s) or company in m.match(s, comp)]  # fmt: skip
+            # a .DE series already passed the name test, so its XETRA mnemonic is its own
+            if not named and chosen[company].endswith(".DE") and len(set(hit.ISIN)) == 1:
+                named = list(hit.ISIN)
             if len(set(named)) == 1:
                 found["dbag_mnemonic"] = named[0]
         german = sorted({i for i, _ in by_company.get(company, []) if i[:2] == "DE"})
@@ -291,7 +297,7 @@ def main():
         ex = exits.get(company, {})
         for index, _, start, end in members[company]:
             row = {"name": company, "index": index, "from": start, "to": end,
-                   "isin": code.isin, "ticker": chosen.get(company, ""),
+                   "isin": code["isin"], "ticker": chosen.get(company, ""),
                    "price_status": status}  # fmt: skip
             membership.append(row | {"isin_source": code["isin_source"],
                                      "aliases": " / ".join(comp[company]["stems"])})  # fmt: skip
@@ -305,18 +311,18 @@ def main():
                 if gap:
                     missing.append(f"{len(gap)} of {len(wanted)} member months from "
                                    f"{gap[0]:%Y-%m}")  # fmt: skip
-            if not code.isin:
+            if not code["isin"]:
                 missing.append("ISIN")
             if missing and (end == "" or end >= "2000-01-01"):
                 pull.append({"name": company, "index": index, "from": start, "to": end,
-                             "isin": code.isin, "missing": "; ".join(missing)})  # fmt: skip
+                             "isin": code["isin"], "missing": "; ".join(missing)})  # fmt: skip
         left = company not in current and company not in chosen
         if left and any(s[3] >= "2000-01-01" for s in members[company]):
             exit_rows.append(
                 {
                     "name": company,
                     "last_index_day": max(s[3] for s in members[company]),
-                    "isin": code.isin,
+                    "isin": code["isin"],
                     "reason": ex.get("reason", "not found"),
                     "exit_date": ex.get("date", ""),
                     "offer": ex.get("offer", ""),
