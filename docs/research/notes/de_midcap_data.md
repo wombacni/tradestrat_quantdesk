@@ -98,3 +98,17 @@ earlier note). Wikipedia: CC BY-SA. EODHD, Ariva: not read. Stooq: automated acc
 3. Missing even then: most taken-over and insolvent companies, ISINs, an independent price check, spreads after
    2006. **[J]** The bias hides collapses and also takeover premiums, so its net
    sign for momentum is unknown.
+
+## State on 24 Dec, before the restart
+
+The owner asked for better routes for dead names and for the data in the archive. Stopped part way.
+
+- **Dead names, no new source yet [M]:** Yahoo search by ISIN found 0 of 5 (3 of 3 live controls). onvista,
+  Tradegate and the Hamburg group forbid automated reading in their terms; Ariva history needs a login;
+  finanzen.net and Boerse Stuttgart answer 403; Wayback held single pages only and went offline; Zenodo and
+  Hugging Face showed nothing. Untried: OpenFIGI, Deutsche Boerse instrument archives, London and OTC lines.
+- **Archive [M]:** `data/store/ext/de_midcaps/` holds the STOXX PDF, parsed membership changes and 61 price
+  series. Of 540 company entries 50 have a series, 30 have none, 460 are not asked yet. Series are not yet
+  verified against company names.
+- **Not done:** ISIN matching, exits table, coverage figures, quality checks, data sheet.
+- **Resume:** `ext/de_midcaps/STATE.md` (order of work); `scripts/data/de_midcaps.py status`, then `download`.

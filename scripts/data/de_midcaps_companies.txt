@@ -1,0 +1,582 @@
+1&1|1 ?1( ag| drillisch|ag)|1U1 DRI
+1&1 Internet (old 1&1)|
+Aareal Bank|aareal|ARL
+About You|about you|YOU
+ACG Advanced Component|^acg |ACG
+AdCapital|adcapital|ADC
+Adesso|adesso|ADN1
+adidas|adidas|ADS
+Adler Group|adler group|ADJ
+Adler Real Estate|adler real|ADL
+Adolf Ahlers|ahlers|AAH
+ADO Properties|ado properties|ADJ
+ADVA Optical|adva( |$)|ADV
+Adtran Holdings|adtran|QH9
+AEG|^aeg|AEG
+agiplan|agiplan|APL
+AGIV|agiv|AGV
+AHAG Wertpapier|^ahag|AHG
+AIG International Real Estate|^aig|AIG
+Air Berlin|air berlin|AB1
+Airbus / EADS|airbus|AIR
+Airbus / EADS|^eads|AIR
+Aixtron|aixtron|AIXA
+Allbecon|allbecon|ALB
+Allianz|^allianz|ALV
+Alstria Office|alstria|AOX
+Altana|altana|ALT
+Alzchem|alzchem|ACT
+Amadeus AG|^amadeus($| ag$)|AAD
+Amadeus Fire|amadeus fire|AAD
+AMB Generali|amb (aachen|generali)|AMB2
+APCOA Parking|apcoa|APC
+Arcandor / KarstadtQuelle|arcandor|ARO
+Arcandor / KarstadtQuelle|karstadt|ARO
+Arndt|^arndt|ARD
+Aroundtown|aroundtown|AT1
+Arques / Gigaset|arques|GGS
+Arques / Gigaset|gigaset|GGS
+AS Creation|creation tapeten|ACWN
+asko|^asko|ASK
+AT&S|^at s|AUS
+ATOSS|atoss|AOF
+Aumann|aumann|AAG
+Aumovio|aumovio|AMV0
+TKMS|tkms|TKMS
+Autania|autania|AUT
+Auto1|auto1|AG1
+AVA|^ava$|AVA
+AWD Holding|^awd|AWD
+AXA Colonia|colonia konzern|AXA
+Axel Springer|axel springer|SPR
+Azego|azego|AZG
+Baader Bank|baader|BWB
+Babcock Borsig|^babcock|BBX
+Balda|^balda|BAF
+Bankgesellschaft Berlin|bankgesellschaft berlin|BEB2
+Barmag|barmag|BMG
+BASF|^basf|BAS
+Basler|basler|BSL
+Bauer AG|^bauer|B5A
+Bausch (Bausch+Linnemann / Surteco)|^bausch|SUR
+Bau-Verein zu Hamburg|bau verein|BVH
+Bayer|^bayer( ag)?$|BAYN
+HypoVereinsbank|hypo.*vereinsbank|HVM
+HypoVereinsbank|bayerische vereinsbank|HVM
+HypoVereinsbank|hypo und wechsel|HVM
+BayWa|baywa|BYW6
+BB Biotech|bb biotech|BBZA
+BB Medtech|bb medtech|BBMD
+Beate Uhse|beate uhse|USE
+Bechtle|bechtle|BC8
+Befesa|befesa|BFSA
+Beiersdorf|beiersdorf|BEI
+Berentzen|berentzen|BEZ
+Berliner Elektro Holding|berliner elektro|BEH
+Bertrandt|bertrandt|BDT
+BERU|^beru|BRU
+bet-at-home|bet at home|ACX
+BEWAG|bewag|BWG
+BHF-Bank|bhf bank|BHF
+BHW Holding|^bhw|BHW
+Bien-Haus|bien haus|BHA
+Bijou Brigitte|bijou|BIJ
+Bilfinger|bilfinger|GBF
+Biotest|biotest|BIO3
+bmp|^bmp|BTBA
+BMW|^bmw|BMW
+Curanum / Bonifatius|bonifatius|BHS
+Curanum / Bonifatius|curanum|BHS
+Schnigge|schnigge|SIX
+Borussia Dortmund|borussia|BVB
+Boewe Systec|bowe systec|BOW
+Braas Monier|braas|BMSA
+Brau und Brunnen|brau (und )?brunnen|BBR
+Bremer Vulkan|bremer vulkan|BVU
+Brenntag|brenntag|BNR
+Brueder Mannesmann|bruder mannesmann|BMM
+Buderus|buderus|BUD
+burgbad|burgbad|BGB
+Berzelius Umwelt|berzelius|BUS
+Cancom|cancom|COK
+Capital Stage / Encavis|capital stage|ECV
+Capital Stage / Encavis|encavis|ECV
+CargoLifter|cargolifter|CLI
+Carl Zeiss Meditec|zeiss|AFX
+Cash.Life|cash life|SEA
+CAT Oil|c a t oil|O2C
+CEAG|^ceag|CEA
+Ceconomy|ceconomy|CEC
+ce Consumer Electronic|ce consumer|CEC1
+Celanese AG|celanese|CZZ
+Celesio / GEHE|celesio|CLS1
+Celesio / GEHE|^gehe|CLS1
+Centrotec|centrotec|CEV
+Centrotherm|centrotherm|CTNK
+Chorus Clean Energy|chorus clean|CU1
+CinemaxX|cinemaxx|MXC
+CKAG Colonia|ckag|CKA
+Colonia Real Estate|colonia real|KBU
+freenet.de / WEB.DE history: comBOTS|combots|CB1
+Comdirect|comdirect|COM
+Commerzbank|commerzbank|CBK
+CompuGroup|compugroup|COP
+Computer 2000|computer 2000|CPT
+Concord Effekten|concord|CEF
+Condomi|condomi|CDM
+Conergy|conergy|CGY
+Constantin Medien / EM.TV|constantin|EV4
+Constantin Medien / EM.TV|^em tv|EV4
+Continental|continental|CON
+Corestate|corestate|CCAP
+COR&FJA|cor fja|FJH
+Covestro|covestro|1COV
+Creaton|creaton|CRN
+CropEnergies|cropenergies|CE2
+CTS Eventim|eventim|EVD
+DAB Bank|^dab bank|DRN
+Mercedes-Benz / Daimler|daimler benz|MBG
+Mercedes-Benz / Daimler|daimlerchrysler|MBG
+Daimler Truck|daimler truck|DTG
+Data Modul|data modul|DAM
+DBV-Winterthur|dbv|DBV
+Degussa (old)|^degussa$|DGX
+Degussa (Huels)|degussa huls|DGX
+Delivery Hero|delivery hero|DHER
+Delticom|delticom|DEX
+Demag Cranes|demag|D9C
+DEPFA|depfa|DEP
+Derby Cycle|derby|DCD
+Dermapharm|dermapharm|DMP
+Deutsche Babcock|^deutsche babcock|DBC
+Deutsche Beteiligungs|^deutsche beteiligungs|DBAN
+Deutsche Boerse|deutsche borse|DB1
+Deutsche EuroShop|euroshop|DEQ
+Lufthansa|lufthansa|LHA
+Deutsche Pfandbriefbank|deutsche pfandbriefbank ag|PBB
+Deutsche Post / DHL|deutsche post( ag)?$|DHL
+Postbank|postbank|DPB
+Deutsche Telekom|deutsche telekom|DTE
+Deutsche Wohnen|deutsche wohnen|DWNI
+Deutz|^deutz|DEZ
+Dialog Semiconductor|dialog|DLG
+DIC Asset|dic asset|DIC
+Didier-Werke|didier|DID
+Diebold Nixdorf AG|diebold|WIN
+DIS Deutscher Industrie Service|^dis |DIS
+D.Logistics|d logistics|LOI
+DLW|^dlw|DLW
+DMG Mori / Gildemeister|dmg mori|GIL
+DMG Mori / Gildemeister|gildemeister|GIL
+Deutsche Office / Prime Office|deutsche office|PMOX
+Deutsche Office / Prime Office|prime office|PMOX
+Douglas Holding|douglas holding|DOU
+Douglas AG (2024)|^douglas$|DOU
+Draegerwerk|^dra(e)?g|DRW3
+Dresdner Bank|dresdner|DRB
+Dr. Hoenle|ho(e)?nle|HNL
+Drillisch|^drillisch|DRI
+Porsche AG (2022)|porsche vzoi|P911
+Porsche AG (2022)|porsche ag|P911
+Porsche (old pref)|f porsche$|POR3
+Porsche SE|porsche automobil|PAH3
+Dr. Scheller|scheller|DSC
+D+S Europe|^d s europe|DPW
+DSL Holding|dsl holding|DSL
+Vonovia / Deutsche Annington|annington|VNA
+Vonovia / Deutsche Annington|vonovia|VNA
+Steinzeug Cremer & Breuer|steinzeug|DSK
+Duerr|^du(e)?rr|DUE
+Duerr|prosiebensat 1 duerr|DUE
+DWS|^dws|DWS
+FlatexDEGIRO|flatex|FTK
+Dyckerhoff|dyckerhoff|DYK
+Eckert & Ziegler|eckert|EUZ
+Edscha|edscha|EDS
+eff-eff|eff eff|EFF
+Ehlebracht|ehlebracht|EHL
+Eichborn|eichborn|EBK
+Einhell|einhell|EIN3
+Elexis|elexis|EEX
+Elmos|elmos|ELG
+ElringKlinger|elringklinger|ZIL2
+Energiekontor|energiekontor|EKT
+E.ON|^e on|EOAN
+Veba|^veba|EOAN
+EPCOS|epcos|EPC
+ERGO|^ergo|EVG
+ErSol|ersol|ES6
+ESCADA|escada|ESC
+Essanelle|essanelle|ESL
+Eurobike|eurobike|EUB
+Euromicron|euromicron|EUCA
+Evonik|evonik|EVK
+Evotec|evotec|EVT
+FAG Kugelfischer|^fag |FAG
+Feldmuehle Nobel|feldmuhle|FMN
+Felten & Guilleaume|felten|FEG
+Ferratum / Multitude|ferratum|FRU
+Fielmann|fielmann|FIE
+Fluxx|fluxx|FXX
+Formycon|formycon|FYB
+Fraport|fraport|FRA
+Freenet|^freenet( ag)?$|FNTN
+freenet.de|freenet de|FNT
+mobilcom / freenet|mobilcom|FNTN
+freenet (teleunico)|teleunico|FNTN
+Fresenius|^fresenius( pref| ag| se| se co kgaa)?$|FRE
+Fresenius Medical Care|medical care|FME
+Krupp Hoesch|krupp hoesch|KRP
+Krupp Hoesch|hoesch krupp|KRP
+Friedrich Grohe|grohe|GRO
+Friedrich Vorwerk|vorwerk|VH2
+Fritz Nols|fritz nols|FNL
+Fuchs|^fuchs|FPE3
+Funkwerk|funkwerk|FEW
+Gagfah|gagfah|GFJ
+Gardena|gardena|GAR
+GEA Group / Metallgesellschaft|^gea|G1A
+GEA Group / Metallgesellschaft|metallgesellschaft|G1A
+GEA Group / Metallgesellschaft|gea group|G1A
+Geratherm|geratherm|GME
+Gericom|gericom|GER1
+German Brokers|german brokers|GBR
+Gerresheimer|gerresheimer(?! glas)|GXI
+Gerresheimer Glas (old)|gerresheimer glas|GXG
+Gerry Weber|gerry weber|GWI1
+Gesco|gesco|GSC1
+GfK|^gfk|GFK
+GFT|^gft|GFT
+Global Fashion Group|global fashion|GFG
+Global PVQ / Q-Cells|global pvq|QCE
+Global PVQ / Q-Cells|q cells|QCE
+Godewind|godewind|GWD
+Gold-Zack|gold zack|GOZ
+Gontard & Metallbank|gontard|GON
+GPC Biotech|gpc|GPC
+Grammer|grammer|GMM
+Grand City Properties|grand city|GYC
+Graphit Kropfmuehl|kropfmuhl|GKR
+Grenke|grenke|GLJ
+GSW Immobilien|^gsw|GIB
+HACH|^hach|HCH
+Hamborner|hamborner|HABA
+HHLA|hamburger hafen|HHFA
+Hannover Rueck|hannover r|HNR1
+Einhell|hans einhell|EIN3
+Hapag-Lloyd|hapag|HLAG
+Hawesko|hawesko|HAW
+HCI Capital|^hci|HXCI
+Heidelberg Materials|heidelbergcement|HEI
+Heidelberg Materials|heidelberger zement|HEI
+Heidelberg Materials|heidelberg materials|HEI
+Heidelberger Druck|heidelberg(er)? druck|HDD
+Heinkel|heinkel|HKL
+Hella|hella|HLE
+HelloFresh|hellofresh|HFG
+Hensoldt|hensoldt|HAG
+Herlitz|herlitz|HER3
+Highlight Communications|highlight|HLG
+Hochtief|hochtief|HOT
+Hoechst|hoechst|HOE
+Holsten|holsten|HBRA
+Homag|homag|HG1
+Home24|home24|H24
+Hornbach Baumarkt|hornbach baumarkt|HBM
+Hornbach Holding|hornbach holding|HBH
+Horten|horten|HOR
+H&R|^h r|2HRA
+Hugo Boss|hugo boss|BOSS
+HWAG|^hwag|HWA
+Hymer|hymer|HYM
+Hypoport|hypoport|HYQ
+Hypo Real Estate|hypo real|HRX
+IDS Scheer|ids scheer|IDS
+IKB|^ikb|IKB
+IM Internationalmedia|internationalmedia|IEM
+INDUS|indus holding|INH
+Infineon|infineon|IFX
+innogy|innogy|IGY
+InnoTec TSS|innotec|TSS
+Instone|instone|INS
+Interhyp|interhyp|IYP
+IONOS|ionos|IOS
+ISRA Vision|isra|ISR
+IVG|^ivg|IVG
+IWKA / KUKA|^iwka|KU2
+IWKA / KUKA|^kuka|KU2
+IXOS|ixos|XOS
+Jenoptik|jenoptik|JEN
+JOST|^jost|JST
+Jungheinrich|jungheinrich|JUN3
+Kabel Deutschland|kabel deutschland|KD8
+K+S / Kali und Salz|kali und salz|SDF
+K+S / Kali und Salz|^k s$|SDF
+Kampa|kampa|KAM
+Kamps|kamps|KAS
+Kaessbohrer Gelaende|kassbohrer|KGF
+Kaufhof|kaufhof|GAL
+Kaufring|kaufring|KFR
+Kiekert|kiekert|KIE
+CeWe|cewe|CWC
+Kion|^kion|KGX
+Kling Jelko|^kling|JEK
+Kloeckner & Co|klockner co|KCO
+Kloeckner & Co|kloeckner co|KCO
+Kloeckner-Werke|klockner werke|KLK
+K&M Moebel|^k m mobel|KUM
+Knorr-Bremse|knorr bremse|KBX
+Knorr Capital Partner|knorr capital|KCP
+Koenig & Bauer|koenig( )?bauer|SKB
+Koehler & Krenzer|krenzer|KUK
+Kolbenschmidt Pierburg|kolbenschmidt|KSP
+Kontron|kontron|KBC
+Krones|krones|KRN
+KSB|^ksb|KSB3
+KWS Saat|^kws|KWS
+Lahmeyer|lahmeyer|LAH
+Lanxess|lanxess|LXS
+LEG Immobilien|^leg |LEG
+Leifheit|leifheit|LEI
+Leoni|leon(i|ische)|LEO
+Linde (old AG / plc)|^linde|LIN
+Linotype-Hell|linotype|LNT
+LION bioscience|^lion |LIO
+Loewe|loewe|LOE
+LPKF|lpkf|LPK
+Ludwig Beck|ludwig beck|ECK
+MAN|^man( se| ag)?$|MAN
+Mannesmann|^mannesmann|MMN
+Mannheimer Holding|mannheimer ag|MHG
+Manz|^manz|M5Z
+Marseille-Kliniken|marseille|MKAG
+Masterflex|masterflex|MZX
+Maternus|maternus|MAK
+MAX Holding|^m a x|MAX
+MediClin|mediclin|MED
+Medigene|medigene|MDG1
+Medion|^medion|MDN
+Medios|medios|ILM1
+Medisana|medisana|MHH
+Merck|merck|MRK
+Metro|^metro|B4B
+Micronas|micronas|MNSN
+MLP|^mlp|MLP
+Moebel Walther|walther$|MWA
+Moksel|moksel|MOK
+MorphoSys|morphosys|MOR
+MPC Capital|^mpc|MPCK
+MPC Capital|muen?nchmeyer petersen|MPCK
+MPC Capital|petersen capital|MPCK
+MTU Aero Engines|^mtu|MTX
+Munich Re|^munchener ruckversicherung|MUV2
+Munich Re|munchener ruck|MUV2
+Mutares|mutares|MUX
+MVV Energie|^mvv|MVV1
+MWB|^mwb|MWB0
+Nagarro|nagarro|NA9
+Nemetschek|nemetschek|NEM
+Neschen|neschen|NSN
+New Work / XING|new work|NWO
+New Work / XING|^xing|NWO
+Nexus|nexus( |$)|NXU
+Nixdorf Computer|^nixdorf|NIX
+Aurubis / Norddeutsche Affinerie|norddeutsche affinerie|NDA
+Aurubis / Norddeutsche Affinerie|aurubis|NDA
+Nordex|nordex|NDX1
+Norma|^norma|NOEJ
+Nuernberger Beteiligungs|nurnberger|NBG6
+OAR Consulting|^oar |OAR
+OHB|^ohb|OHB
+Osram|osram|OSR
+Ottobock|ottobock|OBCK
+Otto Reichelt|reichelt|REI
+OVB|^ovb|O4B
+Patrizia|patrizia|PAT
+Pfeiffer Vacuum|pfeiffer|PFV
+Pfleiderer|pfleiderer|PFD4
+pgam|pgam|PGA
+Philipp Holzmann|holzmann|HOZ
+Phoenix AG|^phoenix$|PHO
+Phoenix Solar|phoenix solar|PS4
+PNE / Plambeck|plambeck|PNE3
+PNE / Plambeck|^pne|PNE3
+Plettac|plettac|PLE
+Pongs & Zahn|pongs|PUZ
+Porta Systems|porta systems|PTA
+Power Automation|power automation|PAU
+Praktiker|praktiker|PRA
+Premiere / Sky Deutschland|premiere|SKYD
+Premiere / Sky Deutschland|sky deutschland|SKYD
+Preussag / TUI|preussag|TUI1
+Preussag / TUI|(^| )tui( |$)|TUI1
+Procon MultiMedia|procon|PMM
+ProCredit|procredit|PCZ
+Progress-Werk|progress werk|PWO
+ProSiebenSat.1|prosieben|PSM
+ProSiebenSat.1|pro sieben|PSM
+PSI|^psi|PSAN
+Puma|^puma|PUM
+PVA TePla|pva tepla|TPE
+PWA|^pwa|PWA
+Qiagen|qiagen|QIA
+QSC|^qsc|QSC
+Quante|quante|QUT
+Rational|^rational|RAA
+Redcare / Shop Apotheke|redcare|RDC
+Redcare / Shop Apotheke|shop apotheke|RDC
+RENK|^renk|R3NK
+Repower|repower|RPW
+Rheinelektra|rheinelektra|RHE
+Rheinmetall|rheinmetall|RHM
+Rhoen-Klinikum|rho(e)?n klinikum|RHK
+RIB Software|^rib |RIB
+RINOL|rinol|RIL
+Rocket Internet|rocket|RKET
+Rofin-Sinar|rofin|ROI
+Rohwedder|rohwedder|RWD
+Roth & Rau|roth rau|R8R
+RSE Grundbesitz|^rse |RSE
+R. Stahl|r stahl|RSL2
+RTL Group|^rtl|RRTL
+Ruetgers|rutgers|RUT
+RWE|^rwe|RWE
+SAF-Holland|^saf|SFQ
+Salamander|salamander|SAL
+Salzgitter|salzgitter|SZG
+Sanacorp|sanacorp|SAN4
+SAP|^sap( se)?$|SAP
+SAP Systems Integration|sap systems|SSI
+Sartorius|sartorius|SRT3
+Sauer-Danfoss|danfoss|SAR
+Schaeffler|schaeffler|SHA
+Schaltbau|schaltbau|SLT
+Schering|schering|SCH
+Schlott|schlott|SLTG
+Schmalbach-Lubeca|schmalbach|SMK
+Schott Pharma|schott pharma|1SXP
+Schuler|schuler|SCUN
+Schwarz Pharma|schwarz pharma|SRZ
+SCM Microsystems|^scm |SMY
+Scout24|scout24|G24
+Secunet|secunet|YSN
+SFC Energy|^sfc|F3C
+SG Holding|^sg holding|SGH
+SGL Carbon|sgl carbon|SGL
+Shelly Group|shelly|SLYG
+SHW|^shw|SW1
+Siemens|^siemens$|SIE
+Siemens Energy|siemens energy|ENR
+Siemens Healthineers|siemens health|SHL
+Siltronic|siltronic|WAF
+Singulus|singulus|SNG
+Sixt Leasing|sixt leasing|LNSX
+Sixt|^sixt( se| ag)?($| sartorius)|SIX2
+Sixt|sixt$|SIX2
+SKW Stahl-Metallurgie|skw stahl|SK1A
+SKW Trostberg|trostberg|SKT
+SLM Solutions|^slm|AM3D
+Smartrac|smartrac|SM7
+SMA Solar|sma solar|S92
+SMT Scharf|smt scharf|S4A
+SM Wirtschaftsberatung|sm wirtschafts|SWK
+SNP|^snp|SHF
+Software AG|^software|SOW
+SolarWorld|solarworld|SWV
+SOLON|^solon|SOO1
+SPAR Handels|^spar |SPA3
+Spark Networks|spark net|MHJ
+Spark Networks|matchnet|MHJ
+Spuetz|^sputz|SPZ
+S&T / Kontron|^s t ag|SANT
+Stabilus|stabilus|STM
+STADA|^stada|SAZ
+Steinhoff|steinhoff|SNH
+Stinnes|stinnes|SNS
+Sto|^sto( |$)|STO3
+STRABAG|strabag|STR
+Stratec|stratec|SBS
+Stroeer|stro(e)?er|SAX
+Suedzucker|^sudzucker|SZU
+Suess MicroTec|su(e)?ss micro ?tec|SMHN
+Surteco|surteco|SUR
+SUSE|^suse|SUSE
+Symrise|symrise|SY1
+Synlab|synlab|SYAB
+TAG Immobilien|^tag (immobilien|teg)|TEG
+TAG Immobilien|tag tegern|TEG
+Takkt|takkt|TTK
+Talanx|talanx|TLX
+Tarkett Sommer|tarkett|TKT
+TA Triumph-Adler|triumph adler|TWN
+TeamViewer|teamviewer|TMV
+Techem|techem|TNH
+tecis|tecis|TEC
+Tele Atlas|tele atlas|TA6
+Tele Columbus|tele columbus|TC1
+Telefonica Deutschland|^telefonica|O2D
+Teleplan|teleplan|TPL
+Teles|^teles|TLI
+TFG Venture Capital|^tfg|TFG
+Thielert|thielert|TLT
+Thiel Logistik|thiel log|TGH
+Thyssen|^thyssen$|THY
+ThyssenKrupp|^thyssen ?krupp($| ag)|TKA
+Thyssenkrupp Nucera|nucera|NCH2
+Tipp24 / Zeal|tipp24|TIMA
+Tipp24 / Zeal|^zeal|TIMA
+TLG Immobilien|^tlg|TLG
+Tognum|tognum|TGM
+Tom Tailor|tom tailor|TTI
+T-Online|t online|TOI
+Traton|traton|8TRA
+Triplan|triplan|TPN
+Turbon|turbon|TUR
+Uniper|uniper|UN01
+United Internet|u(ni)?te?d internet|UTDI
+United Internet|utd internet|UTDI
+Uzin Utz|uzin|UZU
+Vantage Towers|vantage|VTWR
+Varta|varta|VAR1
+VBH|^vbh|VBH
+VCL Film|^vcl|VCL
+Verbio|verbio|VBK
+Versatel|versatel|VTW
+Verve|^verve|M8G
+VEW|^vew$|VEW
+VIAG|^viag|VIA
+Victoria|^victoria|VIT
+Villeroy & Boch|villeroy|VIB3
+Vitesco|vitesco|VTSC
+Vivacon|vivacon|VIA
+VIVA Media|viva media|VVM
+Vivanco|vivanco|VIV
+VOGT electronic|^vogt|VOG
+Volksfuersorge|volksfursorge|VFS
+Volkswagen|volkswagen|VOW3
+Vossloh|vossloh|VOS
+VTG|^vtg|VT9
+Wacker Chemie|wacker chemie|WCH
+Wacker Neuson|wacker const|WAC
+WALTER|^walter$|WTR
+WashTec|washtec|WSU
+Wayss & Freytag|wayss|WUF
+WCM|^wcm|WCMK
+WEB.DE|^web de|WEB
+WEDECO|wedeco|WED
+WELLA|wella|WAD
+Weru|^weru|WER
+Westgrund|westgrund|WEG1
+Westwing|westwing|WEW
+WESUMAT|wesumat|WSM
+W.E.T.|^w e t |WET
+WIGE Media|wige|KNS
+Wincor Nixdorf|wincor|WIN
+Winkler + Duennebier|winkler|WUD
+Wirecard|wirecard|WDI
+WMF|^wmf|WMF3
+Wuensche|wunsche|WUE
+Wuestenrot & Wuerttembergische|wurttembergische|WUW
+Zalando|zalando|ZAL
+Zapf Creation|zapf|ZPF
+Zooplus|zooplus|ZO1

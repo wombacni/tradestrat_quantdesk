@@ -42,6 +42,15 @@ two hints of the first map on 2019 to 2021, tests intraday information, and lets
 a small neural net, a sequence net on the last 252 days) say which patterns matter. Development to 31 Dec 2021,
 locked 3 Jan 2022 to 11 Dec 2026, unopened.
 
+Designer's hand-back of 24 Dec (plan hash 552c547387ac, not yet frozen): 17 filters on 3 base events (5,478,
+3,250 and 7,120 events), 5 intraday filters, learned block with 51 features, 5 models and 2 targets on test years
+2011 to 2021; at most 106 cells and 251 tests (the line: 241 and 727). Run time, calculated: block 0 five
+minutes, filters 1 to 2 hours, intraday 1 hour, models 4 to 11 hours. Lead's rulings, to be applied at step 1:
+(a) the held-back block of three years 2019 to 2021: yes; (b) the intraday verdict is at most "to confirm": yes;
+(c) intraday from July 2016: yes, if the archive's quality record shows no weaker coverage in 2016; (d) the
+packages `scikit-learn` and `torch` are missing in the venv: installed by the lead from PyPI only after the
+owner's yes (asked on 24 Dec); without them only the linear models run.
+
 Steps after the go:
 1. Lead checks the plan `docs/research/next-level/prereg/x_rs_filter_map.md` (filters each with a reason and
    coverage; bounded cell count; placebo p-values; two-year search and held-back blocks; block 0 run first and
