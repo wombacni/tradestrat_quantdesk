@@ -34,6 +34,12 @@ new_company:
 cuts:
   SPCX: ["2026-06-12", null]   # SpaceX; a fund used the symbol before
 
+# Group "smid" (only on request, not part of "all"): series of the checked daily panel (us_panel)
+# that were on these lists at some time since members_from and are in neither group above
+smid:
+  universe: [sp400, sp600]
+  members_from: "2017-02-01"
+
 # 300 US-listed funds, chosen 24 Dec 2026 from the desk's fund data (ext/etf_daily): every fund that
 # the configs name, then the four most traded of each class and the most traded of each country (more
 # than 1m USD a day), then the most traded of the rest (median dollar volume of the last year).

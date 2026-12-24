@@ -217,6 +217,22 @@ the market-data service of the owner's free Alpaca account. Set up on 24 Dec 202
 
   `status` says how much is left. The running month is pulled again on a later day.
 
+**Group `smid` (mid and small caps; not part of `all`).** Added so that rules on relative strength can be tried with
+intraday data on less liquid names. Its series are those of the checked daily panel (`ext/us_panel`) that were on the
+S&P 400 or 600 lists at some time since February 2017 and are in neither the fund nor the stock group (settings `smid` in
+`config/minute_archive.yaml`). Labels are the panel's. Each is pulled from its first to its last traded day in the panel,
+with the symbol and `asof` of the daily pull (`ext/alpaca_daily/state`). `prepare` includes it: splits come from the
+daily pull's corporate actions (no `actions` run needed) and, where the daily store has no series, the reference close is
+`ext/alpaca_daily` (the same vendor, so not an independent check).
+
+```bash
+python scripts/data/alpaca_minutes.py pull --group smid --max-hours 14    # resumable
+python scripts/data/alpaca_minutes.py prepare
+```
+
+Limits: a company renamed within the lists can have two panel labels with the same history, and both are pulled. Do not
+rebuild the panel while a pull is unfinished: a series whose dates change is deleted and pulled again.
+
 **Terms** (read on 24 Dec 2026: Terms and Conditions, file dated 31 Aug 2021; Customer Agreement v25 of June 2026, section
 30). Use must be personal and non-commercial, by a non-professional. Reproducing, distributing, selling or commercially
 exploiting the data needs Alpaca's written consent; copying it to another computer or site for publication, distribution

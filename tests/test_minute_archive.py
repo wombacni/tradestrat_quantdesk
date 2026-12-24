@@ -288,3 +288,88 @@ def test_fund_reference_undoes_the_split_adjustment(tmp_path):
     s = ma.Series("SOXL", "etf", "equity/leveraged_inverse", [("SOXL", START, ma.FAR)])
     src, r = cli.Reference([s], tmp_path).get(s, days)
     assert src == "fund set" and r["close_raw"].tolist() == [600.0, 41.0, 42.0]
+
+
+# -------------------------------------------------------------------------------- group smid
+def smid_store(root, monkeypatch):
+    """A made-up panel: a symbol used twice (ZZ@2018 then ZZ), a company renamed from OLD to NEW
+    (two labels), one series of the stock group (BIG) and one that was never on the lists."""
+    days = pd.bdate_range("2016-01-04", "2020-03-31")
+    price = pd.DataFrame(np.nan, index=days.rename("date"),
+                         columns=["ZZ@2018", "ZZ", "OLD", "NEW", "BIG", "OTHER"])
+    price.loc[:"2018-06-29", "ZZ@2018"] = 10.0
+    price.loc["2019-03-01":, "ZZ"] = 20.0
+    price.loc[:, ["OLD", "NEW", "BIG", "OTHER"]] = 30.0
+    (root / "ext" / "us_panel").mkdir(parents=True)
+    price.to_parquet(root / "ext" / "us_panel" / "price.parquet")
+    u = root / ma.alpaca_daily.load_config()["universe"]
+    u.mkdir(parents=True)
+    rows = []
+    for q in pd.date_range("2015-12-31", "2019-12-31", freq="QE"):
+        for lab, a, b in [("ZZ@2018", "2015", "2018-06-01"), ("ZZ", "2019-03-01", "2021"),
+                          ("OLD", "2015", "2019-01-01"), ("NEW", "2019-01-01", "2021"),
+                          ("BIG", "2015", "2021")]:
+            if T(a) <= q < T(b):
+                rows.append(("S&P SmallCap 600", q, lab, q + pd.Timedelta(days=30)))
+    pd.DataFrame(rows, columns=["index", "date", "label", "known_from"]).to_parquet(
+        u / "membership.parquet")
+    for lab, sym, asof in [("ZZ@2018", "ZZ", "2018-03-31"), ("ZZ", "ZZ", None),
+                           ("OLD", "OLD", "2018-12-31"), ("NEW", "NEW", None)]:
+        p = ma.alpaca_daily.state_path(lab, root)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"symbol": sym, "asof": asof}))
+    other = [ma.Series("BIG", "stock", "", [("BIG", START, ma.FAR)])]
+    monkeypatch.setattr(ma, "plan_funds", lambda *a: [])
+    monkeypatch.setattr(ma, "plan_stocks", lambda *a: other)
+    return days
+
+
+def test_smid_series_follow_the_panel(tmp_path, monkeypatch):
+    smid_store(tmp_path, monkeypatch)
+    cfg = ma.load_config()
+    s = {x.label: x for x in ma.plan(cfg, "smid", tmp_path)}
+    assert sorted(s) == ["NEW", "OLD", "ZZ", "ZZ@2018"]
+    # the earlier user of the symbol ends with its last trade, and is asked for as of its own time
+    assert s["ZZ@2018"].parts == [("ZZ", T("2016-01-04"), T("2018-06-30"))]
+    assert s["ZZ@2018"].asof == "2018-03-31"
+    assert s["ZZ"].parts == [("ZZ", T("2019-03-01"), ma.FAR)] and s["ZZ"].asof is None
+    assert s["OLD"].parts[0][0] == "OLD" and s["OLD"].asof == "2018-12-31"
+    assert s["NEW"].parts[0][0] == "NEW" and s["NEW"].parts[0][2] == ma.FAR
+    assert [x.label for x in ma.plan(cfg, "all", tmp_path)] == ["BIG"]
+    assert [x.label for x in ma.plan(cfg, "smid", tmp_path, ["ZZ@2018"])] == ["ZZ@2018"]
+
+
+def test_smid_pull_asof_actions_and_prepare(tmp_path, monkeypatch):
+    days = smid_store(tmp_path, monkeypatch)
+    cfg = ma.load_config()
+    series = ma.plan(cfg, "smid", tmp_path, ["ZZ@2018"])
+    p = FakeProvider()
+    p.price = {"ZZ": 10.0}
+    assert run(p, series[0], tmp_path)["why"] == "finished"
+    assert {c[3] for c in p.calls} == {"2018-03-31"} and p.calls[-1][2] == "2018-06-30"
+    asked = []
+    p.corporate_actions = lambda syms, a, b: asked.extend(syms) or []
+    ma.pull_actions(p, series, tmp_path, now=TODAY)
+    assert asked == ["ZZ"]
+    for kind in ("raw", "adj"):
+        path = ma.alpaca_daily.bars_path("ZZ@2018", kind, tmp_path)
+        ma.write_bars(path, pd.DataFrame({"ts": days, "open": 10.0, "high": 10.0, "low": 10.0,
+                                          "close": 10.0, "volume": 100, "trades": 1,
+                                          "vwap": 10.0}))
+    pd.DataFrame([["ZZ@2018", T("2016-01-04"), T("2018-06-29")]],
+                 columns=["label", "keep_from", "keep_to"]).to_parquet(
+        ma.alpaca_daily.base(tmp_path) / "segments.parquet")
+    monkeypatch.setattr(cli.store_mod, "trading_days", lambda *a, **k: days)
+    for folder, name, frame in [
+            ("us_stocks_delisted", "prices", {"date": days, "symbol": "Q", "close": 1.0,
+                                              "volume": 1.0}),
+            ("etf_daily", "daily", {"close": 1.0, "volume": 1.0, "split": 0.0, "ticker": "Q"})]:
+        d = tmp_path / "ext" / folder / "clean"
+        d.mkdir(parents=True)
+        pd.DataFrame(frame, index=days).to_parquet(d / f"{name}.parquet")
+    out = cli.prepare(ma.plan(cfg, "smid", tmp_path), cfg, tmp_path)    # the others: no bars yet
+    assert "| smid | 1 |" in out
+    cov = ms.coverage(tmp_path, "alpaca")
+    assert cov.loc["ZZ@2018", "reference"] == "alpaca daily"
+    assert cov.loc["ZZ@2018", "bar_gap_median"] == 0
+    assert len(ms.read_bars("ZZ@2018", store=tmp_path, source="alpaca"))
