@@ -52,7 +52,7 @@ script drops them (`notes/04_record_integration.md`).
 | `orb_in_play` | Tier C: lost money 2018 to 2022, a little over T-bills from 2023, nothing at double cost | yes |
 | `night_day` | Tier C: holding the winners all day earned more than holding them overnight | yes, retired |
 | `band_stocks` | Tier C: trades too much; lost after costs in both periods | yes, retired |
-| `earn_react_intraday` | Stopped before a pre-registration: 11 bought events, 300 asked for | no |
+| `earn_react_intraday` | Tier C: buying during the following day was within chance of buying at its close (first stopped on Nasdaq-100 names, then run on the parent's universe) | yes, retired |
 
 Brief: `notes/07_wave4_brief.md`. The minute bars stay outside git (licence: internal use).
 

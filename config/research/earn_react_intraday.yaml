@@ -1,0 +1,21 @@
+# earn_react_intraday: the constants of the frozen rule
+# (docs/research/next-level/prereg/earn_react_intraday.md). Not tunable: a changed value here is a
+# different rule. Entry times and periods are in the front matter of the pre-registration.
+
+costs_bp:                      # per side, on the entry; the exit is the parent's and cancels
+  parent: 15                   # the parent's closing-auction fill
+  base: {"09:35": 30, "10:00": 20, "12:00": 15, "15:40": 15}
+  double_factor: 2
+
+early_close:
+  "15:40": "12:40"             # the only entry time that moves on a half day
+
+identity:
+  tolerance: 0.02              # k = last bar close / raw daily close
+  split_ratios: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50, 1.5, 1.25, 1.3333333]
+
+bootstrap: {draws: 5000, seed: 0}     # whole weeks of day 0
+
+slot: 30                       # the parent's book: an entry takes 1/30 of the account
+path_times: ["09:35", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30",
+             "14:00", "14:30", "15:00", "15:30", "15:40"]

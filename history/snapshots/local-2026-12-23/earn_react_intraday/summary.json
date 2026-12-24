@@ -1,0 +1,94 @@
+{
+ "id": "earn_react_intraday",
+ "name": "Earnings reactions, bought during the following day",
+ "verdict": "no_edge",
+ "verdict_text": "Buying earnings-reaction stocks during the following session instead of at its close could not be told apart from waiting for the close, after the wider intraday spread.",
+ "metric": "sharpe",
+ "point": -0.0622019437476679,
+ "lo": -0.870635115407001,
+ "hi": 0.8644684574809344,
+ "double_cost": -0.23466860140603188,
+ "excess_sharpe": -0.0622019437476679,
+ "total_sharpe": 0.014513166964052884,
+ "alpha_ann": -0.08009002077922085,
+ "alpha_t": -2.0038761965208423,
+ "beta": 0.6501505034486386,
+ "period": [
+  "2018-05-01",
+  "2022-12-30"
+ ],
+ "deflated_sharpe": 0.046095,
+ "n_trials": 29,
+ "source": "Licensed minute bars (internal use, not published), local daily closes, a delisted-stock set, SEC earnings releases, T-bill rate FRED DTB3",
+ "run_date": "2026-12-24",
+ "universe": "US stocks with an earnings release, USD 5M to 100M traded a day",
+ "benchmark": "SPY",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "The test decides on the difference per event against the parent's fill, grid average of four entry times, against SPY: development -4.5 bp (-15.5 to +6.3), from 2023 +6.2 bp (-3.4 to +15.7). The book figures on this page are only shown.",
+  "Tier C (cap B): met 1; failed 2, 3, 4, 5 and 7; 6, 8 and 9 not shown.",
+  "No falsifier fired, but the interval of the deciding difference includes zero and development had the opposite sign.",
+  "Spreads are assumed (15 to 30 bp a side), no quotes. Nasdaq prints only. Not blind: the parent had read these years; 2018 holds survivors only."
+ ],
+ "headline_kind": "grid_average",
+ "sharpe_basis": "excess",
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A fixed rule in the development period: the days counted as out of sample were known when the idea was developed. They are not untouched data.",
+ "execution": "Signal on data through the close of t-1, bought during day t.",
+ "cash_convention": "Idle cash earns the 3-month T-bill rate; idle = 1 minus long weights, short-sale proceeds earn nothing, long weights above 1 pay the T-bill rate plus at least 2.5% a year. The Sharpe ratio is measured in excess of the T-bill.",
+ "daily_file": false,
+ "family": "factor_themes",
+ "parent": "earn_reaction",
+ "holdout": {
+  "period": [
+   "2023-01-03",
+   "2026-10-02"
+  ],
+  "point": 0.17310189247398802,
+  "lo": -0.8057348404260185,
+  "hi": 1.0907281994650297,
+  "double_cost": -0.060342402681624045,
+  "excess_sharpe": 0.17310189247398802,
+  "total_sharpe": 0.5293537643515336,
+  "alpha_ann": -0.08747515516530208,
+  "alpha_t": -2.0593523160704343,
+  "beta": 0.6642340967327289,
+  "read_count": 1
+ },
+ "tier": "C",
+ "tier_cap": "B",
+ "criteria_failed": [
+  2,
+  3,
+  4,
+  5,
+  7
+ ],
+ "criteria_missing": [
+  6,
+  8,
+  9
+ ],
+ "criteria": {
+  "1": "Passed: published evidence listed, judgement: True.",
+  "2": "Failed: Sharpe -0.06 (95% -0.87 to 0.86), at double cost -0.23, lag 1.",
+  "3": "Failed: alpha t -2.00 against the benchmark (needed 2.0).",
+  "4": "Failed: deflated Sharpe 0.05 on 29 own trials (needed 0.95), overfitting probability not applicable below 8 cells.",
+  "5": "Failed: locked Sharpe 0.17 against -0.06 in development.",
+  "6": "Not shown (evidence missing): 0 of 0 replicate: no replication set run.",
+  "7": "Failed: missing of the grid positive, largest year missing of the total excess growth, without the best 10 days missing.",
+  "8": "Not shown (evidence missing): declared: True, whole-share Sharpe missing.",
+  "9": "Not shown (evidence missing): correlation missing, Sharpe gap missing."
+ },
+ "audit": {
+  "date": "2026-12-24",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: Tier C, an earlier entry than the close of the following day could not be told apart from waiting, and the parent book is retired."
+ },
+ "result_doc": "docs/research/next-level/results/earn_react_intraday/RESULT.md"
+}

@@ -78,7 +78,7 @@ earning less than plain momentum winners in large stocks (0.26% against 0.50% a 
 |---|---|---|
 | `orb_in_play` | Opening-range breakout on the members busiest at the open, gone by the close | Published. Tier C ([result](../../next-level/results/orb_in_play/RESULT.md)) |
 | `band_stocks` | The noise-band intraday rule on each member stock | Published. Tier C, two falsifiers fired ([result](../../next-level/results/band_stocks/RESULT.md)) |
-| `earn_react_intraday` | The earnings reaction book entered inside the reaction day | Stopped before a pre-registration: 11 bought events ([status](../../next-level/results/earn_react_intraday/STATUS.md)) |
+| `earn_react_intraday` | The earnings reaction book bought during the following day instead of at its close | Published. Tier C: within chance of waiting for the close ([result](../../next-level/results/earn_react_intraday/RESULT.md)) |
 | `mom_fill` | Measurement: when the five-name momentum book is filled | Published. No difference beyond chance ([result](../../next-level/results/mom_fill/RESULT.md)) |
 | `night_day` | Momentum winners held only overnight | Published. Tier C: holding all day is better ([result](../../next-level/results/night_day/RESULT.md)) |
 
