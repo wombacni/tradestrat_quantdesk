@@ -6058,6 +6058,67 @@ entries:
   - docs/research/next-level/prereg/x_rs_filter_map.md
   - docs/research/next-level/registry.csv
 
+- id: x_rs_smid_map
+  title: Relative-strength onsets, levels and the three open hints on smaller companies (third exploratory map)
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-24'
+  family: momentum
+  asset_class: US mid- and small-cap stocks
+  horizon: months
+  idea: The questions of x_rs_onset_map and x_rs_filter_map on S&P 400 and 600 members with their dead names, five tests
+    written down first. Do stocks that have just begun to beat their sector and the market go on to beat a random member
+    over 126 sessions; do rising sales growth, a rising 10-day line or the 6-month level add beyond momentum.
+  reason: Prices take in news slowly, and more slowly in smaller companies.
+  idea_source: 'Owner, 24 Dec 2026 (amendment A13); parents x_rs_onset_map and x_rs_filter_map. No new paper was opened;
+    Hong, Lim, Stein 2000 (for) and Novy-Marx 2012 (against) as read for the parents.'
+  data: ext/us_panel (S&P 400 and 600 by holdings of IJH and IJR, with delisting returns); ext/us_smid_universe (sectors);
+    ext/sec_fundamentals (sales); IJH and IJR as market line
+  period: signals 2017-01-03 to 2021; prices to 2021-12-31
+  data_read:
+  - ext/us_panel, S&P 400 and 600 members, daily, dead names included | 2016-01-04 to 2021-12-31 | development, one run
+  - ext/sec_fundamentals, members only | to 2021-12-31 | development
+  - 'left unread: all of the above from 2022-01-03, and the S&P 500 members from 2022-01-03 | - | not opened by this map'
+  result: 'All five tests open, points over 126 sessions before costs. S4, the owner''s claim (3-month onset against a
+    random member), 3.4 (wide -2.6 to 9.4, p 0.19, placebo p 0.004): 15.2 in 2020, -0.6 to 0.7 in the other years,
+    -0.2 without 2020; S&P 600 7.1, S&P 400 -1.3. S5 (same momentum fifth) 3.8, the same picture. S3 (strong over 6
+    months, same momentum fifth) 2.1 (-0.5 to 4.8, p 0.052), above zero in each of five years, 1.2 against the same
+    volatility, not confirmed. S1 (rising sales growth) -0.2, S2 (rising 10-day line) 0.7. After an onset the share of
+    later best-5% stocks over 252 sessions is 5.7% against 5.1% of all, within noise. No re-estimation of settings beats
+    the fixed value. Median episode 66 to 76 sessions by start year.'
+  headline:
+    metric: relative return over 126 sessions after a 3-month onset minus a random member (test S4), 2017-2021, before costs
+    value: 0.034
+    lo: -0.0261
+    hi: 0.0941
+  benchmark: random member on the same day; members of the same 12-1 momentum fifth; same volatility fifth; 40% IJH and 60% IJR
+  verdict: Five of five open, none confirmed, refuted or contradicted; the owner's claim is not shown. Exploratory, no
+    tier. Advice (the owner decides) is no strategy and no locked read from this map.
+  failure_class: low_power
+  locked_read: none; nothing after 2021-12-31 was opened
+  trials: 152
+  reopen_if: 'Only one thing stands after the three maps: strength over 6 months against sector and market beyond plain
+    momentum, about 2 points per half-year before costs. If the owner wants one more step, a single pre-registered test of
+    exactly that on the locked years of both universes, one read. Not a strategy with onsets, slopes or filters.'
+  notes: '5 tests, 135 described cells, 12 updating forms: 152 register rows; with the parents (231 cells, 697 tests) they
+    count in any later version. Power was stated as poor before the run. A simplified check by the lead with a
+    cross-sectional definition, outside the registered run and not in the result files, gave S3 2.7 points with years
+    2.9, 0.6, 1.0, 8.5, -1.3, so above zero every year depends on the definition. Two other delisting tables move no
+    estimate by more than about 0.6 points.'
+  config: config/research/rs_smid.yaml
+  links:
+    prereg: docs/research/next-level/prereg/x_rs_smid_map.md
+    result: docs/research/next-level/results/x_rs_smid_map/SMID_MAP.md
+    code: scripts/nl/tests_x_rs_smid_map
+  sources:
+  - docs/research/next-level/results/x_rs_smid_map/SMID_MAP.md
+  - docs/research/next-level/results/x_rs_smid_map/result.json
+  - docs/research/next-level/results/x_rs_smid_map/tests.csv
+  - docs/research/next-level/results/x_rs_smid_map/beside.csv
+  - docs/research/next-level/results/x_rs_smid_map/winners.csv
+  - docs/research/next-level/prereg/x_rs_smid_map.md
+  - docs/research/next-level/registry.csv
+
 # ==== Early strategies removed or replaced on 13 Dec 2026 ====
 
 - id: pairs_classic
@@ -8935,3 +8996,238 @@ entries:
   sources:
   - docs/research/notes/cost_check.md
   - config/research/cost_check.yaml
+
+- id: mom_rot_ndx100_d1
+  title: Rerun of mom_rot_ndx100 on data with the dead names
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-24'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, data with the dead names: mom_rot_ndx100 is run again, unchanged, with the index members that
+    had no price before.'
+  reason: Companies that were later bought or failed were mostly missing from the old price files, which may have
+    flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16.
+  data: data/store daily stocks and meta/ndx100_membership.csv, plus ext/us_panel for members without a store price;
+    T-bill
+  period: 2016-08-01 to 2026-12-11
+  data_read:
+  - data/store daily stocks and meta/ndx100_membership.csv, plus ext/us_panel for members without a store price;
+    T-bill | 2016-08-01 to 2026-12-11 | rerun, seen data, not blind
+  result: 'Same rule, data with the dead names. Against the old data run again: return a year 34.3% against 33.4%,
+    excess Sharpe 0.89 against 0.87, information ratio against QQQ 0.65 against 0.62; +0.5 points a year (-1.7 to
+    2.8). flat_30 and strict_v1: -0.0. 13 added companies held, 5.8% of name-days.'
+  headline:
+    metric: points a year, mean net return with the dead names minus without
+    value: 0.54
+    lo: -1.67
+    hi: 2.83
+  benchmark: QQQ
+  verdict: Unchanged; the claim that missing dead names flattered the record is falsified for 2016-08 to 2026-12.
+    No tier change.
+  failure_class: none
+  locked_read: none opened; every year used had been read before by the parent
+  trials: 1
+  reopen_if: The next data state that adds prices for members still missing or for years before the window (id _d2,
+    same rule).
+  notes: Frozen settings; the first record re-chose settings until 2021, so its headline window differs. Against
+    the first result (IR 0.42, 2010-03 to 2021-12) only the years from 2016-08 are tested. Single years swing from
+    -7.1 to +9.1 points. Not blind.
+  config: config/research/reruns_wave1.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave1.md
+    result: docs/research/next-level/results/reruns_wave1/RESULT.md
+    code: scripts/nl/tests_reruns_wave1
+  sources:
+  - docs/research/next-level/results/reruns_wave1/RESULT.md
+  - docs/research/next-level/results/reruns_wave1/result.json
+  - docs/research/next-level/prereg/reruns_wave1.md
+  - docs/research/next-level/registry.csv
+
+- id: mom_rot_sp500_d1
+  title: Rerun of mom_rot_sp500 on data with the dead names
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-24'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, data with the dead names: mom_rot_sp500 is run again, unchanged, with the index members that
+    had no price before.'
+  reason: Companies that were later bought or failed were mostly missing from the old price files, which may have
+    flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16.
+  data: data/store daily stocks and meta/sp500_membership.csv, plus ext/us_panel for members without a store price;
+    T-bill
+  period: 2016-08-01 to 2026-12-11
+  data_read:
+  - data/store daily stocks and meta/sp500_membership.csv, plus ext/us_panel for members without a store price;
+    T-bill | 2016-08-01 to 2026-12-11 | rerun, seen data, not blind
+  result: 'Same rule, data with the dead names. Against the old data run again: return a year 20.5% against 19.8%,
+    excess Sharpe 0.63 against 0.61, information ratio against SPY 0.36 both; +0.0 points a year (-4.1 to 4.0).
+    flat_30 -1.9 (-7.4 to 3.0), strict_v1 -0.7. 27 added companies held, 9.8% of name-days.'
+  headline:
+    metric: points a year, mean net return with the dead names minus without
+    value: 0.03
+    lo: -4.12
+    hi: 4.0
+  benchmark: SPY
+  verdict: Unchanged; the claim that missing dead names flattered the record is falsified for 2016-08 to 2026-12.
+    No tier change.
+  failure_class: none
+  locked_read: none opened; every year used had been read before by the parent
+  trials: 1
+  reopen_if: The next data state that adds prices for members still missing or for years before the window (id _d2,
+    same rule).
+  notes: Frozen settings; the first record re-chose settings until 2021. Against the first result (IR 0.25, 2005-01
+    to 2021-12) only the years from 2016-08 are tested. Not blind.
+  config: config/research/reruns_wave1.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave1.md
+    result: docs/research/next-level/results/reruns_wave1/RESULT.md
+    code: scripts/nl/tests_reruns_wave1
+  sources:
+  - docs/research/next-level/results/reruns_wave1/RESULT.md
+  - docs/research/next-level/results/reruns_wave1/result.json
+  - docs/research/next-level/prereg/reruns_wave1.md
+  - docs/research/next-level/registry.csv
+
+- id: mom_div_d1
+  title: Rerun of mom_div on data with the dead names
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-24'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, data with the dead names: mom_div is run again, unchanged, with the index members that had no
+    price before.'
+  reason: Companies that were later bought or failed were mostly missing from the old price files, which may have
+    flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16.
+  data: data/store daily stocks and meta/sp500_membership.csv, plus ext/us_panel for members without a store price;
+    T-bill; SPY and style funds
+  period: 2017-02-02 to 2026-12-11
+  data_read:
+  - data/store daily stocks and meta/sp500_membership.csv, plus ext/us_panel for members without a store price;
+    T-bill; SPY and style funds | 2017-02-02 to 2026-12-11 | rerun, seen data, not blind
+  result: 'Same rule, data with the dead names. Against the old data run again: return a year 11.7% against 12.2%
+    (SPY 13.9%), excess Sharpe 0.50 against 0.52, information ratio against SPY -0.12 against -0.08; -0.4 points
+    a year (-1.1 to 0.2). flat_30 -0.9 (-1.6 to -0.2), strict_v1 -0.5. 80 added companies held, 5.9% of name-days;
+    34 ended while held, none a failure.'
+  headline:
+    metric: points a year, mean net return with the dead names minus without
+    value: -0.43
+    lo: -1.08
+    hi: 0.24
+  benchmark: SPY, and equal weight of its eligible names
+  verdict: Unchanged; still trails SPY. The claim that missing dead names flattered the record is falsified for
+    2017-02 to 2026-12. No tier change.
+  failure_class: none
+  locked_read: none opened; every year used had been read before by the parent
+  trials: 1
+  reopen_if: The next data state that adds prices for members still missing or for years before the window (id _d2,
+    same rule).
+  notes: Against equal weight it leads by 0.6 points a year on mean return with both data sets, with a lower Sharpe
+    ratio. The interval below zero under flat_30 comes from charging -30% on every ended series, mostly takeovers.
+    The first development period (2005 to 2016) stays untested. Not blind.
+  config: config/research/reruns_wave1.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave1.md
+    result: docs/research/next-level/results/reruns_wave1/RESULT.md
+    code: scripts/nl/tests_reruns_wave1
+  sources:
+  - docs/research/next-level/results/reruns_wave1/RESULT.md
+  - docs/research/next-level/results/reruns_wave1/result.json
+  - docs/research/next-level/prereg/reruns_wave1.md
+  - docs/research/next-level/registry.csv
+
+- id: ndx_leaders_d1
+  title: Rerun of ndx_leaders on data with the dead names
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-24'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, data with the dead names: ndx_leaders is run again, unchanged, with the index members that had
+    no price before.'
+  reason: Companies that were later bought or failed were mostly missing from the old price files, which may have
+    flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16.
+  data: data/store daily stocks and meta/ndx100_membership.csv, ext/us_panel for members without a store price in
+    place of ext/us_stocks_delisted; QQQ; T-bill
+  period: 2018-02-02 to 2026-12-11
+  data_read:
+  - data/store daily stocks and meta/ndx100_membership.csv, ext/us_panel for members without a store price in place
+    of ext/us_stocks_delisted; QQQ; T-bill | 2018-02-02 to 2026-12-11 | rerun, seen data, not blind
+  result: 'Same rule, data with the dead names. Against the old data run again: return a year 21.6% against 19.6%
+    (QQQ 17.1%), excess Sharpe 0.72 against 0.66, information ratio against QQQ 0.35 against 0.25; +1.6 points a
+    year (-0.4 to 3.7). strict_v1 +1.2 (-0.9 to 3.4), flat_30 +0.2 (-1.7 to 2.1). 10 added companies held, 4.5%
+    of name-days.'
+  headline:
+    metric: points a year, mean net return with the dead names minus without
+    value: 1.57
+    lo: -0.44
+    hi: 3.69
+  benchmark: QQQ
+  verdict: 'Open by the reading rule: better under by_reason_v1 (within chance), unchanged under flat_30 and strict_v1.
+    Not flattered under any table. No tier change.'
+  failure_class: none
+  locked_read: none opened; every year used had been read before by the parent
+  trials: 1
+  reopen_if: The next data state that adds prices for members still missing or for years before the window (id _d2,
+    same rule).
+  notes: 'Mostly a change of price source and delisting treatment: only one of the ten added names held had no price
+    before. The first development period (2013 to 2017) stays untested. Not blind.'
+  config: config/research/reruns_wave1.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave1.md
+    result: docs/research/next-level/results/reruns_wave1/RESULT.md
+    code: scripts/nl/tests_reruns_wave1
+  sources:
+  - docs/research/next-level/results/reruns_wave1/RESULT.md
+  - docs/research/next-level/results/reruns_wave1/result.json
+  - docs/research/next-level/prereg/reruns_wave1.md
+  - docs/research/next-level/registry.csv
+
+- id: reruns_wave1
+  title: 'Reruns on better data, wave 1: did missing dead names flatter four momentum records'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-24'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: Run four frozen momentum rules again with the index members that had no price before, and compare on the
+    same days.
+  reason: Companies that were later bought or failed were mostly missing from the old price files.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16.
+  data: data/store daily stocks with S&P 500 and Nasdaq-100 membership, ext/us_panel; QQQ, SPY, style funds; T-bill
+  period: 2016-08-01 to 2026-12-11 (later starts for mom_div and ndx_leaders)
+  data_read:
+  - data/store daily stocks with S&P 500 and Nasdaq-100 membership, ext/us_panel; QQQ, SPY, style funds; T-bill
+    | 2016-08-01 to 2026-12-11 | rerun, seen data, not blind
+  result: 'Three records unchanged (mom_rot_ndx100, mom_rot_sp500, mom_div: +0.5, +0.0 and -0.4 points a year).
+    ndx_leaders open: better under the main delisting table (+1.6, within chance), unchanged under the other two.
+    Entries mom_rot_ndx100_d1, mom_rot_sp500_d1, mom_div_d1, ndx_leaders_d1.'
+  benchmark: each parent re-executed on the old data; QQQ, SPY
+  verdict: The claim that missing dead names flattered the record is falsified for all four, only in the windows
+    tested. No tier change.
+  failure_class: none
+  locked_read: none opened; every year used had been read before
+  trials: 0
+  reopen_if: A data state that prices more of the missing members or years before 2016.
+  notes: Summary of the four reruns; their trials are counted in the parents' lines (one each), so none is counted
+    here.
+  config: config/research/reruns_wave1.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave1.md
+    result: docs/research/next-level/results/reruns_wave1/RESULT.md
+    code: scripts/nl/tests_reruns_wave1
+  sources:
+  - docs/research/next-level/results/reruns_wave1/RESULT.md
+  - docs/research/next-level/results/reruns_wave1/result.json
+  - docs/research/next-level/prereg/reruns_wave1.md

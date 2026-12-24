@@ -1,0 +1,25 @@
+setting,form,value,months,mean,minus_fixed,minus_fixed_low,minus_fixed_high,changes
+window,fixed,10,31,0.0703621,,,,
+window,average of all values,,31,0.0650904,-0.00527168,-0.030169,0.0225569,
+window,best value in hindsight,21,31,0.0870659,,,,
+window,yearly,,31,0.0870659,0.0167038,-0.0241637,0.0818799,0
+window,quarterly,,31,0.0870659,0.0167038,-0.0241637,0.0818799,0
+window,monthly,,31,0.0874607,0.0170986,-0.0239487,0.0826922,2
+frame,fixed,63,31,0.00777874,,,,
+frame,average of all values,,31,0.0101696,0.00239088,-0.00461931,0.00940038,
+frame,best value in hindsight,252,31,0.0366643,,,,
+frame,yearly,,31,0.0366643,0.0288856,-0.00416412,0.0785744,0
+frame,quarterly,,31,0.0366643,0.0288856,-0.00416412,0.0785744,0
+frame,monthly,,31,0.0366643,0.0288856,-0.00416412,0.0785744,0
+fall,fixed,2,12,0.0154334,,,,
+fall,average of all values,,12,0.00971951,-0.00571389,-0.00571389,-0.00571389,
+fall,best value in hindsight,2,12,0.0154334,,,,
+fall,yearly,,12,0.00571309,-0.0097203,-0.0097203,-0.0097203,0
+fall,quarterly,,12,0.00571309,-0.0097203,-0.0097203,-0.0097203,0
+fall,monthly,,12,0.00571309,-0.0097203,-0.0097203,-0.0097203,0
+threshold,fixed,1,30,0.0445297,,,,
+threshold,average of all values,,30,0.0558135,0.0112837,-0.00809905,0.0346921,
+threshold,best value in hindsight,1.5,30,0.081495,,,,
+threshold,yearly,,30,0.0802045,0.0356748,-0.0289002,0.117275,0
+threshold,quarterly,,30,0.0802045,0.0356748,-0.0289002,0.117275,0
+threshold,monthly,,30,0.0711393,0.0266096,-0.032838,0.103807,1

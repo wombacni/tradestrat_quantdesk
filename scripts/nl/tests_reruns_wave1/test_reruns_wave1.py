@@ -265,7 +265,8 @@ def test_the_pre_registration_and_the_config_say_the_same():
     assert pre.max_tier == "C"
 
 
-def test_a_real_run_refuses_a_file_that_is_not_frozen(monkeypatch):
+def test_a_real_run_refuses_a_file_that_is_not_frozen(monkeypatch, tmp_path):
     monkeypatch.setattr(run, "require_data", dict)
+    monkeypatch.setattr(prereg, "frozen_path", lambda: tmp_path / "frozen.csv")   # no row for it
     with pytest.raises(prereg.PreregError, match="not frozen"):
         run.main(["--only", RIDS[0]])
