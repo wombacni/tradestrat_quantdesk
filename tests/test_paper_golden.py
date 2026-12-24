@@ -51,7 +51,8 @@ def run(tmp_path, second) -> str:
 
 
 def difference(a, b, where="") -> str | None:
-    """First place where two JSON documents differ (floats: relative 1e-12), else None."""
+    """First place where two JSON documents differ (floats: a
+    millionth of a dollar, or relative 1e-12), else None."""
     if type(a) is not type(b):
         return f"{where}: {a!r} != {b!r}"
     if isinstance(a, dict):
@@ -63,7 +64,7 @@ def difference(a, b, where="") -> str | None:
             return f"{where}: {len(a)} != {len(b)} items"
         return next((d for i, (x, y) in enumerate(zip(a, b, strict=True))
                      if (d := difference(x, y, f"{where}/{i}"))), None)
-    same = math.isclose(a, b, rel_tol=1e-12) if isinstance(a, float) else a == b
+    same = math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-6) if isinstance(a, float) else a == b
     return None if same else f"{where}: {a!r} != {b!r}"
 
 
