@@ -1,5 +1,7 @@
 // Sideways between boards, in the order of the navigation and without wrap-around. The finger drags the board
-// with its neighbour coming in; a tap on the navigation slides the same way. Only transforms move.
+// with its neighbour coming in; a tap on the navigation slides the same way. A board away from the middle is a
+// little smaller and dimmer, and the mark in the navigation runs along with the finger. Only transform and
+// opacity move.
 //
 // Who owns a gesture: on a board page a sideways finger belongs to the page, also on tiles and their drawings
 // (they have no crosshair). Kept by the element: a slider or text field, a box that can still scroll that way,
@@ -18,6 +20,8 @@ const RESIST = 0.3; // at the first and last board
 const EDGE = 20; // px at either side left to the browser's own back and forward
 const MS_MIN = 240, MS_MAX = 420, MS_TAP = 360; // a slide lasts as long as its way and the finger's speed ask for
 const EASE = "cubic-bezier(.22,.9,.28,1)"; // fast off the finger, a long soft landing
+const DEPTH = 0.06; // how much smaller a board is when it is a whole screen away
+const FADE = 0.5; // and how much dimmer
 const WARM_AFTER = 700; // ms after the start before the other boards are drawn in the background
 const OWN = "input, select, textarea, [contenteditable], [role=slider], .chart";
 
@@ -41,12 +45,31 @@ function scrollable(el) {
   return { left, right };
 }
 
-const at = (x, y = 0) => `translate3d(${x}px, ${y}px, 0)`;
+/** How a board looks `x` px from the middle: moved, and smaller and dimmer the further away it is. */
+const pose = (x, y = 0) => {
+  const d = Math.min(1, Math.abs(x) / innerWidth);
+  return { transform: `translate3d(${x}px, ${y}px, 0) scale(${1 - DEPTH * d})`, opacity: String(1 - FADE * d) };
+};
+/** Put a board there. It shrinks towards the middle of the screen, wherever the page is scrolled (`y`: how far
+    the board itself is moved down). */
+function put(el, x, y = 0) {
+  const p = pose(x, y);
+  el.style.willChange = "transform, opacity";
+  el.style.transformOrigin = `50% ${innerHeight / 2 - document.getElementById("boards").getBoundingClientRect().top - y}px`;
+  el.style.transform = p.transform;
+  el.style.opacity = p.opacity;
+}
+/** The mark in the navigation: follows the finger (`at`: position in boards, may lie between two), or goes back
+    to the router's own sliding. */
+function mark(at) {
+  const nav = document.getElementById("nav");
+  nav.classList.toggle("drag", at != null);
+  if (at != null) nav.style.setProperty("--at", Math.max(0, Math.min(links().length - 1, at)));
+}
 /** A board beside the one in the page: taken out of the flow. */
 function beside(el, x, y) {
   el.classList.add("b-side");
-  el.style.willChange = "transform";
-  el.style.transform = at(x, y);
+  put(el, x, y);
 }
 /** How long a slide over `px` takes when the finger left at `speed` px per ms. */
 const lasting = (px, speed) => Math.round(Math.min(MS_MAX, Math.max(MS_MIN, speed > 0.2 ? (px / speed) * 2.2 : MS_TAP * (0.55 + 0.45 * Math.min(1, px / innerWidth)))));
@@ -54,14 +77,13 @@ const lasting = (px, speed) => Math.round(Math.min(MS_MAX, Math.max(MS_MIN, spee
 function rest(el, hide) {
   if (!el) return;
   el.classList.remove("b-side");
-  el.style.transform = "";
-  el.style.willChange = "";
+  el.style.transform = el.style.opacity = el.style.transformOrigin = el.style.willChange = "";
   if (hide) el.hidden = true;
 }
 
 /** Moves each part from one place to another, then runs `done`; a new gesture or board ends it early. */
 function move(parts, done, ms) {
-  const running = parts.map(({ el, from, to, y = 0 }) => el.animate([{ transform: at(from, y) }, { transform: at(to, y) }], { duration: ms, easing: EASE, fill: "both" }));
+  const running = parts.map(({ el, from, to, y = 0 }) => el.animate([pose(from, y), pose(to, y)], { duration: ms, easing: EASE, fill: "both" }));
   let timer = 0;
   const end = () => {
     if (settle !== end) return;
@@ -85,8 +107,7 @@ function slide(from, to, oldY) {
   const w = innerWidth, side = order(to) > order(from) ? 1 : -1, y = scrollY - oldY;
   old.hidden = false;
   beside(old, start, y);
-  next.style.willChange = "transform";
-  next.style.transform = at(start + side * w);
+  put(next, start + side * w);
   move([{ el: old, from: start, to: -side * w, y }, { el: next, from: start + side * w, to: 0 }], () => {
     rest(old, true);
     rest(next, false);
@@ -105,19 +126,21 @@ function drag(dx) {
   }
   g.x = x;
   g.side = side;
-  wrapOf(g.board).style.willChange = "transform";
-  wrapOf(g.board).style.transform = at(x);
+  put(wrapOf(g.board), x);
+  mark(order(g.board) - x / innerWidth);
   if (id) beside(wrapOf(id), x + side * innerWidth, scrollY - boardScroll(id));
 }
 
 /** Put the boards of an unfinished drag back, at once. */
 function drop() {
+  mark(null);
   if (!g?.across || !g.moved) return;
   rest(wrapOf(g.board), false);
   if (g.next) rest(wrapOf(g.next), true);
 }
 
 function springBack() {
+  if (g) { mark(null); document.getElementById("nav").style.setProperty("--at", Math.max(0, order(currentBoard()))); }
   if (!g?.across || !g.moved) return;
   const cur = wrapOf(g.board), next = g.next && wrapOf(g.next), y = next ? scrollY - boardScroll(g.next) : 0;
   const parts = [{ el: cur, from: g.x, to: 0 }];
