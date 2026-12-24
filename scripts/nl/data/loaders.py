@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 AREAS = ("factors", "vol", "xasset", "crypto", "muni_cef", "store_audit", "calendars", "stocks",
-         "long")
+         "long", "archive")
 MISSING: list[str] = []
 __all__: list[str] = []
 

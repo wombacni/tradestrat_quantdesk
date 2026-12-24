@@ -463,3 +463,16 @@ Generated JSON is not committed; it is built fresh on every deploy. Only the clo
 `history/metrics.csv`, the paper book files under `history/paper/` and `history/data_quality/deviations.csv`.
 The feed cache is committed to its own branch. Outputs built from the local store carry
 `data_source: "local"` and a `data_store` summary (provider, coverage, notes such as "CFD").
+
+## External sets added on 24 Dec 2026 (local only)
+
+Free sets from official or documented sources, in `data/store/ext/`, never in git: US, Japanese, British and German
+government yield curves with computed constant-maturity bond returns (`ust_gsw`, `jgb_mof`, `boe_curves`,
+`bund_curve`), BIS central bank policy rates with short-rate differentials against the dollar (`bis_policy_rates`),
+World Bank monthly commodity prices from 1960 (`worldbank_pinksheet`), Cboe put/call ratios to October 2019
+(`cboe_putcall`), and SEC filings as compiled by ZipLime: insider trades, fund holdings and 13F holdings
+(`sec_insider_trading`, `sec_nport_holdings`, `sec_13f`). The bond returns are computed from fitted yields, not traded
+prices. `index_changes_zenodo` is a cross-check of the membership files only and not a source: its workbooks carry a
+commercial vendor's name, so its licence label is doubtful. FINRA's daily short-volume files were not taken: the terms
+forbid automated retrieval. One sheet per set: `docs/research/next-level/data/INDEX.md`.
+

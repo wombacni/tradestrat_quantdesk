@@ -25,7 +25,23 @@ Verdict: *good* = passed the section 7 checks, use as described; *limits* = usab
 | [store_audit](store_audit.md) | which members and days of the old store can be trusted | S&P 500 and Nasdaq-100 members, 2000 to 2026 | apply it to every stock-level test | `clean_members_on`, `bad_price_ranges`, `wrong_company_series`, `member_coverage` |
 | [calendars](calendars.md) | event studies with real release times, month ends, expiries, Treasury auctions, first-release macro values | FOMC 1980, CPI 1949, jobs 1955, auctions 1979-10, NYSE sessions 1928 to 2029 | good from 1998 (dates before 1965 are not event days; S&P, MSCI and most Nasdaq-100 dates follow a rule) | `load_events`, `load_nyse_calendar`, `scheduled_closes`, `load_expiries`, `load_auctions`, `load_first_release` |
 | [long_history](long_history.md) | longer index, gold, bond and country histories | Shiller 1871, JST annual 1870-2020 (18 countries), gold monthly 1960 and Frankfurt daily 1968-1998, German share prices 1960, XNDX 1999, computed 10-year Treasury 1962 | limits: most monthly series are averages, not month ends; JST is annual and non-commercial; the 10-year series is computed | `load_shiller_monthly`, `load_gold_daily`, `load_gold_monthly`, `load_jst_annual`, `load_germany_share_price_monthly`, `load_ndx_total_return`, `load_sp500_realestate_index`, `load_ust10_computed` |
+| [ust_gsw](ust_gsw.md) | US yield curve (par, zero) and computed 2/5/10/30-year bond returns | 1961-06 to 2026-12-18 | good; fitted curve, returns computed | `load_yield_curve`, `load_bond_returns_computed` |
+| [jgb_mof](jgb_mof.md) | Japanese yields and computed bond returns | 1974-09 to 2026-12-23 | good; returns computed | same |
+| [boe_curves](boe_curves.md) | gilt and OIS spot curves, computed gilt returns | 1979 (OIS 2009) to 2026-11-30 | good; limits at 30 years | same |
+| [bund_curve](bund_curve.md) | German zero curve, computed returns | 1997-08 to 2026-12-23 | good | same |
+| [bis_policy_rates](bis_policy_rates.md) | policy rates of 49 areas, differential to USD | 1945 to 2026-12-21 | good; hyperinflation rows | `load_policy_rates`, `load_policy_differential_usd` |
+| [worldbank_pinksheet](worldbank_pinksheet.md) | 71 commodity price series | 1960-01 to 2026-11 | limits: monthly averages | `load_commodity_prices_monthly` |
+| [cboe_putcall](cboe_putcall.md) | put/call volume and ratio | 1995-09 to 2019-10-04 | limits: ends 2019; Cboe terms, local only | `load_put_call` |
+| [sec_insider_trading](sec_insider_trading.md) | Form 4 insider trades, point in time | 2006 to 2026 | limits: filer errors kept, filter; third-party build | `load_sec_table` |
+| [sec_nport_holdings](sec_nport_holdings.md) | fund and ETF holdings | 2019-09 to 2026-05 | limits: quarter ends, no SPY, QQQ from 2025-12, few tickers | same |
+| [sec_13f](sec_13f.md) | 13F institutional holdings | 2013 to 2026 | limits: stale by 45 days, third-party build | same |
+| [index_changes_zenodo](index_changes_zenodo.md) | index constituent changes | to early 2023 | **cross-check only, not to be used as a source until ruled** | none |
 | us_stocks_delisted, filings | stock tests with delisted names, earnings dates | in work | | |
+
+The rows from `ust_gsw` down were added on 24 December 2026 (`scripts/nl/data/build_archive.py`, loaders in
+`loaders_archive.py`; the curve, rate and put/call loaders date rows by observation day). **Not added:** FINRA daily short
+sale volume files: finra.org's terms of use (https://www.finra.org/terms-of-use) forbid robots and bulk copying and
+"develop or create a database of data using the FINRA Website"; nothing was downloaded.
 
 ## Rules that are easy to get wrong
 

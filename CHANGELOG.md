@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- Data archive: added yield curves of four countries with computed bond returns, central bank policy rates, monthly commodity prices, put/call ratios and SEC insider and holdings data (local, not published; `docs/DATA.md`).
 - **Data: free minute bars of funds and stocks (24 Dec 2026):** a resumable pull of raw one-minute bars of the whole US tape since 2016 from the free Alpaca account, for 300 funds and all S&P 500 and Nasdaq-100 members since then (delisted ones included), read through the same loader as the Databento bars. Tested on 20 names; for local research only, the bars never enter git (`docs/DATA.md`).
 - **Earnings reactions, earlier entry (24 Dec 2026):** buying the parent book's stocks during the day after the reaction instead of at its close could not be told apart from waiting (-4.5 bp a trade to 2022, +6.2 bp from 2023, both within chance). Tier C, record marked retired; this replaces the earlier note that the test was stopped. `docs/research/next-level/results/earn_react_intraday/RESULT.md`.
 - Hosting: the site workflow can upload a private copy to Cloudflare Pages (behind Cloudflare Access) when the two Cloudflare secrets exist; the public GitHub Pages copy is switched off with the repository variable `PUBLIC_SITE=off` (`docs/HOSTING.md`).
