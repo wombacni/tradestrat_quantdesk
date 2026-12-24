@@ -37,7 +37,7 @@ def test_data_secrets_on_exactly_one_step():
 def test_timeout_noop_and_no_trace():
     doc = load()
     assert doc["jobs"]["build"]["timeout-minutes"] == 20
-    assert doc["jobs"]["deploy"]["if"] == "needs.build.outputs.noop != 'true'"
+    assert doc["jobs"]["deploy"]["if"] == "needs.build.outputs.noop != 'true' && vars.PUBLIC_SITE != 'off'"
     text = WF.read_text()
     assert "set -x" not in text and "printenv" not in text and "env |" not in text
     assert doc["concurrency"] == {"group": "pages", "cancel-in-progress": False}
