@@ -661,6 +661,8 @@ each starts with 1/6 of the account.
 | `intents/<day>.json` | the trade job's share intents per book and the net orders of the day (committed by `paper.yml`) |
 | `signals/<day>.json` | 15:38 inputs of the reversal universe: `date, generation, timestamp, feed, symbols {last, high, low, ibs}`; written by the trade job in every executing run in the window, never overwritten |
 | `ibs_check.csv` | `date, symbol, feed, ibs_snapshot, ibs_daily, snapshot_entry, snapshot_exit, daily_entry, daily_exit`: IEX 15:38 against the official daily bar |
+| `trade_log/<day>-<time>.json` | execution log of one trade run: quotes, targets, submit times, why nothing was done (`docs/PAPER_WORKFLOW.md`, "Execution log") |
+| `exec_log/<day>.json` | execution log of the close job: tape, auction, next open, order outcomes, dividends, fees, missed window, the model's return of the trade |
 | `ledger.json` | shares and cash per book (and core sub-sleeve), `unallocated`, last prices |
 | `reconcile.csv` | broker minus ledger per symbol when not zero |
 | `state.json` | `asof, start, generation, members, members_sp500, signals, leaders (per book), model, alpaca` |

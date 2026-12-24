@@ -1,0 +1,151 @@
+# Forward paper-trading book (docs/DASHBOARD.md "Paper book", docs/PAPER_WORKFLOW.md; code
+# quantdesk/paper.py). Six books with FROZEN research parameters, run in two layers: a model book
+# (rules applied at the daily close from free data, no execution risk) and an Alpaca PAPER book
+# (the same signals as market orders at 15:38 ET in ONE shared account, netted per symbol, with a
+# virtual ledger per book).
+#
+# CHANGE GATE: every block below has a `version` and a hash (paper.canonical_hash). A change to a
+# block needs a version bump, a new research record, a CHANGELOG line, a PR with green CI
+# (scripts/check_paper_change.py) and the owner's explicit yes in chat, recorded with
+# `python -m quantdesk.paper approve` (no click on GitHub needed); until
+# history/paper/approved.json holds this block's version and hash the book is PENDING: it is
+# recorded in the model book but sends no Alpaca orders. Do not tune anything after the start.
+#
+# Generation 2 starts 2026-12-22 (moved up from 2027-01-04 by the owner before the first order) with six equal sleeves (1/6 of the account each). Rows of the 14 Dec
+# generation (history/paper/model_*.csv, state.json) are kept as they are and not mixed in.
+generation: 2
+start: "2026-12-22"
+
+alpaca:
+  paper_base_url: "https://paper-api.alpaca.markets"   # the live API is never used
+  data_url: "https://data.alpaca.markets"
+  intraday_feed: iex          # free plan real-time feed; IEX high/low can differ from the tape
+  history_feed: sip           # free plan: consolidated daily history older than 15 minutes
+  window_minutes: [12, 25]    # act only when the market is open and the close is this far away (12: room before the MOC cutoff)
+  # day: a normal market order at about 15:38 ET. cls (market on close) was used on 22 Dec 2026 and
+  # Alpaca's paper simulator filled 5 of 449 shares; what is not filled is sent again next session.
+  order_time_in_force: day
+  moc_cutoff_minutes: 10      # Alpaca accepts market-on-close orders until 15:50 ET (10 min)
+
+books:
+  mom_rot_ndx100:
+    version: 1
+    type: ndx_momentum
+    name: "Momentum rotation, Nasdaq-100"
+    record: mom_rot_ndx100    # history/snapshots/local-2026-12-14/mom_rot_ndx100 (frozen_params)
+    benchmark: QQQ
+    sleeve: 0.1666666667      # share of account equity at the start of the generation (1/6)
+    top_n: 5                  # 20% of the sleeve each
+    # composed set of the record (design answers + frozen_params, see paper_books.compose_research_params)
+    signal: mom_6_1           # signal_def below
+    weighting: equal
+    signal_def: {kind: total_return, lookback: 126, skip: 21}
+    lookback: 126             # 6-1 month return: close[t-21] / close[t-126] - 1 (= signal_def)
+    skip: 21
+    high_window: 252          # 52-week-high proximity (leaders list only, not the score)
+    buffer: 1.0
+    overlay: none
+    rebalance: monthly        # last trading day of the month, at the close
+    initial_rebalance: true   # also build the book once on the first day (else 2.5 weeks in cash)
+    cost_bps: 5               # per side, research assumption
+    trade_tolerance: 0.05     # on a rebalance day, resize a holding only if it is off target by 5%
+    leaders: 20
+  meanrev_etf_opt:
+    version: 1
+    type: etf_reversal
+    name: "Index-ETF reversal, IBS 0.15 / exit above 0.5"
+    record: meanrev_etf_opt   # history/snapshots/local-2026-12-14/meanrev_etf_opt (walk-forward choice)
+    benchmark: SPY
+    sleeve: 0.1666666667
+    universe: [SPY, QQQ, IWM, DIA]
+    ibs_entry: 0.15
+    ibs_exit: 0.5             # exit at the first close with IBS above this
+    regime: none
+    slot: 0.25                # equal capital per ETF within the sleeve (12.5% of the account)
+    cost_bps: {SPY: 2, QQQ: 2, DIA: 2, IWM: 4}   # per side, research assumption (meanrev_ext.yaml)
+    trade_tolerance: 0.25     # held ETFs are not resized for drift smaller than 25% of the slot
+
+  # ---- generation 2: four new books. Parameters = the record's composed final set (frozen_params
+  # over design_answers over research base_params, exactly as scripts/research_momentum_rotation.py
+  # composes it); signal definitions and the ETF universes from config/research/momentum_rotation.yaml
+  # and quantdesk/universes.py. Checked by scripts/check_paper_change.py.
+  mom_rot_sp500:
+    version: 1
+    type: rotation
+    name: "Momentum rotation, S&P 500 members as of each date"
+    record: mom_rot_sp500     # history/snapshots/local-2026-12-14/mom_rot_sp500
+    benchmark: SPY
+    sleeve: 0.1666666667
+    universe: {kind: sp500}   # members of the day (membership file); ETFs are never held
+    signal: mom_6_1
+    signal_def: {kind: total_return, lookback: 126, skip: 21}
+    top_n: 5
+    weighting: inv_vol        # 1 / 63-day volatility (design answer, not in frozen_params)
+    rebalance: monthly
+    buffer: 1.0
+    overlay: none
+    initial_rebalance: true
+    cost_bps: 5
+    trade_tolerance: 0.05
+    leaders: 20
+  mom_rot_sectors:
+    version: 1
+    type: rotation
+    name: "Sector and industry ETF rotation"
+    record: mom_rot_sectors   # history/snapshots/local-2026-12-14/mom_rot_sectors
+    benchmark: SPY
+    sleeve: 0.1666666667
+    universe:
+      kind: etfs
+      symbols: [XLK, XLF, XLE, XLV, XLY, XLP, XLI, XLU, XLB, XLRE, XLC,
+                SMH, SOXX, XBI, IBB, KRE, ITB, XHB, XRT, OIH, GDX, IYT, IYR, KBE, XME, XOP]
+    signal: mom_6
+    signal_def: {kind: total_return, lookback: 126, skip: 0}
+    top_n: 3
+    weighting: equal
+    rebalance: monthly
+    buffer: 2.0               # a holding stays while it ranks within the top 6 (path dependent)
+    overlay: none
+    initial_rebalance: true
+    cost_bps: 5
+    trade_tolerance: 0.05
+  dual_momentum_etf:
+    version: 1
+    type: rotation
+    name: "Dual momentum, global equity with a bond switch"
+    record: dual_momentum_etf # history/snapshots/local-2026-12-14/dual_momentum_etf
+    benchmark: SPY
+    sleeve: 0.1666666667
+    universe: {kind: etfs, symbols: [SPY, EFA, AGG]}
+    signal: voladj_12
+    signal_def: {kind: vol_adjusted, lookback: 252, skip: 0, vol_window: 63}
+    top_n: 1
+    weighting: equal
+    rebalance: monthly
+    buffer: 1.0
+    overlay: none
+    abs_lookback: 126         # asset return over 126 days must beat the T-bill (FRED DTB3), else the slot goes to AGG
+    candidates: [SPY, EFA]
+    defensive: AGG
+    initial_rebalance: true
+    cost_bps: 5
+    trade_tolerance: 0.05
+  portfolio_core:
+    version: 1
+    type: portfolio
+    name: "Core book: momentum and ETF reversal (inverse volatility)"
+    record: portfolio_core    # scheme P3 of config/research/portfolio.yaml
+    benchmark: SPY
+    sleeve: 0.1666666667
+    scheme: P3
+    components: [mom_rot_ndx100, mom_rot_sp500, meanrev_etf_opt]   # run as sub-sleeves of this book
+    research_records:         # returns.csv (oos rows) feed the volatility window up to the start
+      mom_rot_ndx100: history/snapshots/local-2026-12-14/mom_rot_ndx100
+      mom_rot_sp500: history/snapshots/local-2026-12-14/mom_rot_sp500
+      meanrev_etf_opt: history/snapshots/local-2026-12-14/meanrev_etf_opt
+    vol_window: 252
+    vol_min_obs: 126
+    rebalance: monthly        # month end, drift in between
+    initial_rebalance: true
+    cost_bps: 5               # per unit of weight moved between components
+    trade_tolerance: 0.05

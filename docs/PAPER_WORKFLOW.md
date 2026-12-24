@@ -114,6 +114,24 @@ about USD 0.24 million and 0.65 million. At the usual USD 100,000 paper account 
 are off by about 3 to 4 points on average and the core book by about 10 (worst month 25).
 `paper_books.rounding_deviation` computes the figure.
 
+## Execution log
+
+To compare execution with the model (finding 8 of `docs/research/department-review-2026-12/teams/C_execution/REPORT.md`;
+code `quantdesk/paper_log.py`; from 24 Dec 2026). It changes no order, book or older file. `gen2/trade_log/<day>-<time>.json`
+is written by every executing trade run, also one that did nothing; `gen2/exec_log/<day>.json` by the close job. A value
+that is not known is `null` with a `reason`; the close job fills it in during the next 10 sessions and never overwrites one.
+
+| # | Field | Where | When known |
+|---|---|---|---|
+| 1 | Consolidated-tape high, low, last at the decision time (from 09:30, completed minute bars, `sip`) | `exec_log` `symbols.<s>.consolidated` | close job |
+| 2 | Bid, ask, quote time in the decision snapshot (IEX quote, not the national best) | `trade_log` `quotes.<s>` | at the decision |
+| 3 | Submit, accept, final-status times; ordered, filled, expired quantity; reject reason | `exec_log` `orders` (submit side also `trade_log` `orders`) | close job |
+| 4 | Official closing auction price and size; next open | `exec_log` `symbols.<s>.auction`, `.next_open` | close job; next open at the next session's close job |
+| 5 | Target weight against whole-share weight (shares of the unit's capital) | `trade_log` `targets` | at the decision |
+| 6 | Cash dividends going ex on shares held (the paper account pays none); the model's cost per side on each booking (`fee_bp`, not exchange or SEC fees) | `exec_log` `dividends`, `fees` | close job |
+| 7 | Missed 15:38 window with reason (`not_traded_reason`: in time but nothing done) | `exec_log` `window` | close job |
+| 8 | The model book's return of the same trade: round trips it closed that day, entry and exit at the close, cost on both sides | `exec_log` `backtest_trades` | close job, on the exit day |
+
 ## Approval gate
 
 Every book block in `config/paper.yaml` has a `version`. Its **config hash** is the SHA-256 of the

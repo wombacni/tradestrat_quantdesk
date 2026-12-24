@@ -9,7 +9,7 @@ and shows everything in full; the code repository stays public; the site runs wi
 |---|---|---|
 | **GitHub Actions**, public repository `wombacni/tradestrat_quantdesk` | `market-clock.yml`: starts the other runs on time | itself, on weekdays |
 | | `pages.yml` ("Build data & deploy dashboard"): fetches market data, builds the site, uploads it; after the close it also records the paper books and commits `history/` | market clock, push to `main`, by hand |
-| | `paper.yml`: sends the paper books' orders at 15:38 New York time | market clock |
+| | `paper.yml`: sends the paper books' orders at 15:38 New York time and commits its signals, intents and execution log (`docs/PAPER_WORKFLOW.md`, "Execution log") | market clock |
 | | `ci.yml`: lint, tests, synthetic build; `data-smoke.yml`: test of the data sources, by hand | pull request, push |
 | **Cloudflare Pages** | The only copy of the site. **Cloudflare Access** lets only the owner in (login with GitHub). The address is in the log of the step "Deploy to Cloudflare Pages"; the project name is the variable `CLOUDFLARE_PAGES_PROJECT` | upload by `pages.yml` |
 | **Private repository** `wombacni/quantdesk-private` | Daily files of the research records that cannot be public ("Private data" below). No code, no workflow | read by `pages.yml` |

@@ -58,7 +58,7 @@ initiative; when the owner asks for one, start from the sources named here and f
 | 3 | The two-part book: momentum plus a balanced mix | Stated market exposure, judged against an index and T-bill blend. Candidates on record for the balanced part: `multi_premium`, `rb_core`. | `teams/D_portfolio`; `DECISION.md` sections 4 and 9 |
 | 4 | One next-open entry form of the index reversal, as a shadow beside the live book | The gain comes in the next session; this form needs no 15:38 snapshot. | `teams/C_execution` |
 | 5 | Rebuild of the core book | Momentum counted once, sleeves sized on hedged residual risk. | `teams/D_portfolio` |
-| 6 | Eight missing log fields in the paper job; the IBS check that mixes timing with feed error | Changes the paper job, not a book; needs the owner's yes. | `teams/C_execution`, finding 8 |
+| 6 | Eight missing log fields in the paper job (**done 24 Dec 2026**, owner's yes: `docs/PAPER_WORKFLOW.md`, "Execution log"); **still open:** the IBS check that mixes timing with feed error | Changes the paper job, not a book; needs the owner's yes. | `teams/C_execution`, finding 8 |
 | 7 | Six paper books or three; written stop rules | Owner decision. | `teams/A_evidence`; `DECISION.md` section 7 |
 | 8 | Which broker and markets for live trading from Germany | Decides the instruments of every later test; first gate of the closed-end fund line. | `teams/G_scan`; `lines/cef_discounts/PROPOSAL.md` |
 | 9 | More sophisticated methods for momentum and technical work | The owner's side note; what each step needs to stay honest. | `docs/research/KNOWLEDGE_BASE.md`, "Method ladder" |
