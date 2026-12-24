@@ -1,0 +1,46 @@
+# mom_div: the constants of the frozen rule (docs/research/next-level/prereg/mom_div.md with
+# clarifications C5). Not tunable: a changed number here is a different rule. The grid, the costs
+# and the periods stay in the front matter of the pre-registration and are read from there.
+
+first_fill: "2004-01-01"          # "from January 2004"
+fill_sessions: [1, 6, 11, 16]     # one of four name lists on each
+lookbacks: [63, 126, 252]         # L in P(F-1-skip) / P(F-1-L) - 1
+skip: 21
+min_closes: 253
+min_close_raw: 5.0                # strictly above
+dollar_volume_days: 60
+min_dollar_volume: 20000000       # strictly above, median of the day's dollar volume
+dollar_volume_series:             # which dollar volume (clarification C11): "traded" decides,
+  traded: dollar_volume_traded    # close_raw x volume, split-adjusted the same way: what traded
+  adjusted: dollar_volume         # "adjusted" (beside it): adjusted close x volume, as first frozen
+keep_rank_multiple: 2             # a holding stays while its rank is within 2n
+blocks: 36                        # residual momentum: blocks of block_days sessions ending at F-1
+block_days: 21
+residual_first: 2                 # residuals of blocks 2 to 12 counted back from the latest
+residual_last: 12
+residual_rank: all_eligible       # a stock without 36 blocks "gets the median rank" (C5.3: percentile =
+                                  # average rank / eligible names): it takes the median of the residual
+                                  # scores there are and is ranked with all eligible names.
+                                  # "valid_only" (shown beside it): only names with a residual are
+                                  # ranked, over their number, the others sit at the next value
+missing_residual_percentile: 0.5  # of "valid_only"
+delisting_return: -0.30           # long positions; the other assumption (0) is reported
+
+five_name_book:                   # frozen copy of config/paper.yaml books.mom_rot_sp500
+  signal_def: {kind: total_return, lookback: 126, skip: 21}
+  top_n: 5
+  weighting: inv_vol
+  rebalance: monthly
+  buffer: 1.0
+  cost_bps: 5
+
+replication:
+  cost_year: 0.01                 # "minus 1%/12 for costs"
+
+whole_shares:
+  capital: 100000
+
+development_subperiods:           # reported; 2005-2009 and "2010 on", "2019 on"
+  - ["2005-01-01", "2009-12-31"]
+  - ["2010-01-01", "2021-12-31"]
+  - ["2019-01-01", "2021-12-31"]
