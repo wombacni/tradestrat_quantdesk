@@ -98,3 +98,17 @@ earlier note). Wikipedia: CC BY-SA. EODHD, Ariva: not read. Stooq: automated acc
 3. Missing even then: most taken-over and insolvent companies, ISINs, an independent price check, spreads after
    2006. **[J]** The bias hides collapses and also takeover premiums, so its net
    sign for momentum is unknown.
+
+## Archive built, 24 December 2026 (after the restart)
+
+Data sheet: `../next-level/data/de_midcaps.md`; quality: `QUALITY.md` in `data/store/ext/de_midcaps/`.
+It replaces the sample estimates above with measured figures **[M]**:
+
+- Member-months with a price: MDAX 71%, SDAX 62% (2000-2026); 2005-2015 67% and 56%; 2016-2026 90% and 86%.
+  My estimate from the sample (SDAX 65 to 80% in 2005-2015) was too high.
+- 249 of 526 companies have a series; ISINs for 343.
+- 243 members left without a series: a reason for 115, an offer price or ratio for 23.
+- Second source: 119 published values on 10 stocks, 111 within 0.1%.
+
+**Do not use for evidence for any strategy while dead names lack prices; survivors-only description only.**
+For a later paid pull: `clean/paid_pull_list.csv` in the store; names and ISINs in `de_midcap_names.csv`.

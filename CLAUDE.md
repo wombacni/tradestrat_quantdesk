@@ -6,6 +6,9 @@
 - What is parked and may be picked up later is in `docs/WORKPLAN.md`, section "Open points". Do not start an open
   point, a pre-registration or a new research area on your own initiative: the owner asks for it first.
   The goal (section 9 there): find strategies that beat the market, tested so that the result can be trusted.
+- Standing rule (owner, 24 Dec 2026): when data gains quality (dead companies get prices, a longer or cleaner
+  set), rerun the frozen rules that beat or narrowly trailed their benchmark on it; see `docs/WORKPLAN.md`,
+  "Standing rule: retest on better data".
 - Before proposing a test, search the knowledge base: `docs/research/knowledge_base.yaml` (one entry per
   hypothesis tested or considered; guide and lessons in `docs/research/KNOWLEDGE_BASE.md`;
   `python scripts/knowledge_base.py find <words>`). A result is not finished until its entry exists:

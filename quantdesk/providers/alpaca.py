@@ -265,6 +265,37 @@ class AlpacaProvider:
                 return raw_bars_to_frame(rows)
             params = {**params, "page_token": token}
 
+    def raw_daily_bars(self, symbols: list[str], start: str, end: str, adjustment: str = "raw",
+                       asof: str | None = None) -> dict[str, pd.DataFrame]:
+        """Daily bars of many symbols from ``start`` to ``end`` (both included), ``RAW_COLS`` with
+        ``ts`` = the session's date. ``{symbol as asked: frame}``; a symbol without a bar is
+        absent. ``adjustment`` = ``raw`` or ``all`` (splits, dividends, spin-offs)."""
+        names = {alpaca_symbol(x): x for x in symbols}
+        s = pd.Timestamp(start).tz_localize(NY)
+        e = min(pd.Timestamp(end).tz_localize(NY) + pd.Timedelta(hours=23), self._cap_end(None))
+        params = {"symbols": ",".join(names), "timeframe": "1Day", "adjustment": adjustment,
+                  "feed": self.feed, "limit": PAGE_LIMIT, "sort": "asc",
+                  "start": s.tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "end": e.tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")}
+        if asof:
+            params["asof"] = asof
+        rows: dict[str, list] = {}
+        while True:
+            out = self.get_page("/stocks/bars", params)
+            for sym, bars in (out.get("bars") or {}).items():
+                rows.setdefault(sym, []).extend(bars)
+            token = out.get("next_page_token")
+            if not token:
+                break
+            params = {**params, "page_token": token}
+        frames = {}
+        for sym, bars in rows.items():
+            if sym in names:
+                df = raw_bars_to_frame(bars)
+                df["ts"] = df["ts"].dt.normalize()
+                frames[names[sym]] = df.drop_duplicates("ts", keep="last").reset_index(drop=True)
+        return frames
+
     def quotes(self, symbol: str, start: pd.Timestamp, end: pd.Timestamp,
                asof: str | None = None, limit: int = 1000) -> list[dict]:
         """NBBO quotes of ``[start, end]`` (New York time), newest first, at most ``limit``: one
@@ -282,11 +313,13 @@ class AlpacaProvider:
             params["asof"] = asof
         return (self.get_page("/stocks/quotes", params).get("quotes") or {}).get(sym) or []
 
-    def corporate_actions(self, symbols: list[str], start: str, end: str) -> list[dict]:
-        """All corporate actions of the symbols between two dates, one dict each with its
-        ``type`` (``forward_splits``, ``cash_dividends``, ``spin_offs``, ``name_changes``, ...)."""
-        params = {"symbols": ",".join(alpaca_symbol(x) for x in symbols), "start": start,
-                  "end": end, "limit": 1000, "sort": "asc"}
+    def corporate_actions(self, symbols: list[str] | None, start: str, end: str) -> list[dict]:
+        """All corporate actions of the symbols (``None``: of the whole market) between two
+        dates, one dict each with its ``type`` (``forward_splits``, ``cash_dividends``,
+        ``cash_mergers``, ``name_changes``, ``worthless_removals``, ...)."""
+        params = {"start": start, "end": end, "limit": 1000, "sort": "asc"}
+        if symbols is not None:
+            params["symbols"] = ",".join(alpaca_symbol(x) for x in symbols)
         rows: list[dict] = []
         while True:
             out = self.get_page("/corporate-actions", params, "v1")

@@ -5996,6 +5996,68 @@ entries:
   - docs/research/next-level/prereg/x_rs_onset_map.md
   - docs/research/next-level/registry.csv
 
+- id: x_rs_filter_map
+  title: What separates the later winners from the rest (second exploratory map, filters and learned models)
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-24'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: Among members that begin to beat their sector and the market, seventeen daily and five intraday filters, and five
+    learned models on 51 features (linear, decision trees, two neural nets, against momentum only), are asked which
+    information separates the later winners.
+  reason: News that is taken in slowly should show in volume, the shape of the gain, earnings, filings and the time of day.
+  idea_source: 'Owner, 24 Dec 2026; second version of x_rs_onset_map (amendment A13). Abstracts read, among others: Lee,
+    Swaminathan 2000; Chan, Jegadeesh, Lakonishok 1996; Novy-Marx 2015; Hong, Lim, Stein 2000; Lakonishok, Lee 2001; Chen,
+    Hong, Stein 2002; Bogousslavsky 2021. Others only as summaries (listed in the plan).'
+  data: data/store daily stocks with S&P 500 membership; ext/us_stocks_delisted; SEC filings, insider trades and 13F
+    sets; ext/alpaca_minutes from 2016; SPY
+  period: signals 2005-01-03 to 2021; prices to 2021-12-31
+  data_read:
+  - data/store and ext/us_stocks_delisted, S&P 500 members, daily | 2000-01-03 to 2021-12-31 | development, one run
+  - ext/sec_fundamentals, ext/sec_insider_trading, ext/sec_13f, members only | 2006 to 2021-12-31 | development
+  - ext/alpaca_minutes, members only | 2016-01-04 to 2021-12-31 | development
+  - 'left unread: all of the above from 2022-01-03; ext/french 49 industries, ext/osap IntMom and Mom6m, ext/intl_stocks
+    | - | not opened by this map'
+  result: 'No filter holds in the direction of its reason (51 cells, 153 tests); six tests hold against it, four of them
+    volatility: volatile stocks become big winners more often (7.4% against 2.9%) and big losers as well (6.7% against 2.3%).
+    No intraday pattern of 30 tests. No model beats momentum only in 16 comparisons: decision trees put 15.2% later winners
+    into their top 5% (momentum 13.1%, difference 2.1, 0.2 to 4.1, p 0.06) and 15.1% later losers; they use own volatility
+    and little else. The two hints of the first map on 2019 to 2021: 3.1 points (0.3 to 5.6, p 0.19) and 2.1 (0.2 to 3.8,
+    p 0.24), both open.'
+  headline:
+    metric: share of later winners in the top 5% of scores, decision trees minus momentum only, test years 2011-2020
+    value: 0.0206
+    lo: 0.0019
+    hi: 0.0412
+  benchmark: members of the same 12-1 momentum fifth; the momentum-only model; the share of the worst 5% beside the best
+  verdict: All three falsifiers met. Exploratory, no tier, no rule proposed; advice against using the locked years in large
+    US stocks.
+  failure_class: no_better_than_simpler
+  locked_read: none; nothing from 2022-01-03 on was opened
+  trials: 96
+  reopen_if: 'Smaller companies with their dead names. Questions to write down first there: strength over 6 months with
+    rising sales growth (here 2.6 points in 6 months, 0.9 to 4.2, picked with hindsight, placebo p 0.13), the 10-day
+    line still rising after an onset, and trading volume. Not another model on the same stocks.'
+  notes: '96 cells, 221 tests, 22 model settings; with the parent 231 cells and 697 tests count in any later version.
+    MARKET could not be tested. Made-up data without effect: 4.0% of p-values below 0.05, 7.8% with unequal volatility.
+    Three real moves of March 2020 (MRO, WPX, CHK) that rule R2 took for splits are exempted here. Waiting for the next close
+    cost nothing against the open.'
+  config: config/research/rs_filter.yaml
+  links:
+    prereg: docs/research/next-level/prereg/x_rs_filter_map.md
+    result: docs/research/next-level/results/x_rs_filter_map/FILTER_MAP.md
+    code: scripts/nl/tests_x_rs_filter_map
+  sources:
+  - docs/research/next-level/results/x_rs_filter_map/FILTER_MAP.md
+  - docs/research/next-level/results/x_rs_filter_map/block0.json
+  - docs/research/next-level/results/x_rs_filter_map/result.json
+  - docs/research/next-level/results/x_rs_filter_map/tests.csv
+  - docs/research/next-level/results/x_rs_filter_map/learn_family_5.csv
+  - docs/research/next-level/prereg/x_rs_filter_map.md
+  - docs/research/next-level/registry.csv
+
 # ==== Early strategies removed or replaced on 13 Dec 2026 ====
 
 - id: pairs_classic

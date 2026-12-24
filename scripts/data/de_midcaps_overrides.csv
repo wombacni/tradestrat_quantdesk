@@ -1,0 +1,11 @@
+company,symbol,verdict,reason
+Adler Group,ADJ.DE,ok,ADO Properties renamed Adler Group
+ADVA Optical,ADV.DE,ok,ADVA renamed Adtran Networks
+K+S / Kali und Salz,SDF.DE,ok,same company (name too short for the automatic test)
+Deutsche Post / DHL,DHL.DE,ok,Deutsche Post renamed DHL Group
+BMW,BMW.DE,ok,same company (name too short for the automatic test)
+Progress-Werk,PWO.DE,ok,Progress-Werk Oberkirch trades as PWO
+CEAG,CEA.DE,ok,CEAG renamed FRIWO
+CAT Oil,O2C.MU,ok,C.A.T. oil renamed Petro Welt Technologies
+ACG Advanced Component,ACG.F,reject,ACG Metals is another company
+Kontron,KTN.DE,reject,this is the former S&T; the STOXX entry S&T / Kontron carries it

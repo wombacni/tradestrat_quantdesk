@@ -1,0 +1,631 @@
+model,target,year,family,drop
+linear,winner,2011,A momentum,0.020138889
+linear,winner,2011,B level,0.0085648148
+linear,winner,2011,C rise,0.00046296296
+linear,winner,2011,D path,-0.010416667
+linear,winner,2011,E volatility,0.031944444
+linear,winner,2011,F volume,-0.006712963
+linear,winner,2011,G highs,-0.00092592593
+linear,winner,2011,H earnings,-0.00092592593
+linear,winner,2011,I sector market,-0.0032407407
+linear,winner,2011,J filings,-0.0034722222
+linear,winner,2012,A momentum,-0.0046296296
+linear,winner,2012,B level,-0.0073842593
+linear,winner,2012,C rise,-0.007337963
+linear,winner,2012,D path,-0.003287037
+linear,winner,2012,E volatility,0.068773148
+linear,winner,2012,F volume,-0.0092824074
+linear,winner,2012,G highs,0.00094907407
+linear,winner,2012,H earnings,-0.0050694444
+linear,winner,2012,I sector market,-0.0063657407
+linear,winner,2012,J filings,-0.0062037037
+linear,winner,2013,A momentum,-0.0011210317
+linear,winner,2013,B level,-0.0087400794
+linear,winner,2013,C rise,-0.01093254
+linear,winner,2013,D path,0.0045634921
+linear,winner,2013,E volatility,0.067797619
+linear,winner,2013,F volume,0.0025297619
+linear,winner,2013,G highs,0.0035119048
+linear,winner,2013,H earnings,0.0025992063
+linear,winner,2013,I sector market,0.004375
+linear,winner,2013,J filings,-0.005734127
+linear,winner,2014,A momentum,0.0055555556
+linear,winner,2014,B level,0.0005952381
+linear,winner,2014,C rise,0.0055555556
+linear,winner,2014,D path,0.011111111
+linear,winner,2014,E volatility,0.042063492
+linear,winner,2014,F volume,0.0073412698
+linear,winner,2014,G highs,0.0015873016
+linear,winner,2014,H earnings,0.0077380952
+linear,winner,2014,I sector market,0.0011904762
+linear,winner,2014,J filings,-0.0013888889
+linear,winner,2015,A momentum,0.00055916306
+linear,winner,2015,B level,0.0026515152
+linear,winner,2015,C rise,-0.0022907648
+linear,winner,2015,D path,0.0053030303
+linear,winner,2015,E volatility,0.019029582
+linear,winner,2015,F volume,-0.0070797258
+linear,winner,2015,G highs,-0.0035263348
+linear,winner,2015,H earnings,-0.00033369408
+linear,winner,2015,I sector market,0.0022727273
+linear,winner,2015,J filings,-0.0051497114
+linear,winner,2016,A momentum,0.0075757576
+linear,winner,2016,B level,-0.014797431
+linear,winner,2016,C rise,-0.0021986166
+linear,winner,2016,D path,0.0022891963
+linear,winner,2016,E volatility,0.10055995
+linear,winner,2016,F volume,-0.0012022398
+linear,winner,2016,G highs,0.019087615
+linear,winner,2016,H earnings,-0.0058465086
+linear,winner,2016,I sector market,0.00036231884
+linear,winner,2016,J filings,0.0012104743
+linear,winner,2017,A momentum,0.015021135
+linear,winner,2017,B level,0.012182971
+linear,winner,2017,C rise,0.005419686
+linear,winner,2017,D path,0.015187198
+linear,winner,2017,E volatility,0.067942331
+linear,winner,2017,F volume,0.0026041667
+linear,winner,2017,G highs,0.018055556
+linear,winner,2017,H earnings,0.0042798913
+linear,winner,2017,I sector market,0.0020229469
+linear,winner,2017,J filings,0.0011171498
+linear,winner,2018,A momentum,0.0033740942
+linear,winner,2018,B level,-0.0041591184
+linear,winner,2018,C rise,-0.0033891908
+linear,winner,2018,D path,0.0010869565
+linear,winner,2018,E volatility,0.0073897947
+linear,winner,2018,F volume,0.0034873188
+linear,winner,2018,G highs,-0.0019021739
+linear,winner,2018,H earnings,0.0031702899
+linear,winner,2018,I sector market,-0.00034722222
+linear,winner,2018,J filings,-5.5511151e-18
+linear,winner,2019,A momentum,-0.0046805556
+linear,winner,2019,B level,-0.002125
+linear,winner,2019,C rise,0.0047013889
+linear,winner,2019,D path,0.0066388889
+linear,winner,2019,E volatility,0.024208333
+linear,winner,2019,F volume,0.0033958333
+linear,winner,2019,G highs,-0.0037638889
+linear,winner,2019,H earnings,-0.00025
+linear,winner,2019,I sector market,0.0011597222
+linear,winner,2019,J filings,0.0016527778
+linear,winner,2020,A momentum,-0.0081818182
+linear,winner,2020,B level,-0.0058181818
+linear,winner,2020,C rise,-0.0072727273
+linear,winner,2020,D path,-0.013272727
+linear,winner,2020,E volatility,0.192
+linear,winner,2020,F volume,-0.014727273
+linear,winner,2020,G highs,0.023090909
+linear,winner,2020,H earnings,0.0016363636
+linear,winner,2020,I sector market,-0.0092727273
+linear,winner,2020,J filings,-0.0018181818
+linear,return,2011,A momentum,-0.00825911
+linear,return,2011,B level,0.0066334899
+linear,return,2011,C rise,-0.00010622048
+linear,return,2011,D path,-0.0011435105
+linear,return,2011,E volatility,0.0058122726
+linear,return,2011,F volume,-0.00091656372
+linear,return,2011,G highs,0.014600672
+linear,return,2011,H earnings,0.0037299332
+linear,return,2011,I sector market,0.0097913817
+linear,return,2011,J filings,0.0018572032
+linear,return,2012,A momentum,0.0016804437
+linear,return,2012,B level,0.00049803619
+linear,return,2012,C rise,0.0049253359
+linear,return,2012,D path,-0.0038697958
+linear,return,2012,E volatility,-0.010086836
+linear,return,2012,F volume,0.010032062
+linear,return,2012,G highs,-0.0099036057
+linear,return,2012,H earnings,0.0028266568
+linear,return,2012,I sector market,0.011926723
+linear,return,2012,J filings,0.0046157733
+linear,return,2013,A momentum,-0.0023267572
+linear,return,2013,B level,-0.0013025138
+linear,return,2013,C rise,-0.0056460796
+linear,return,2013,D path,-0.0039939499
+linear,return,2013,E volatility,-0.014760566
+linear,return,2013,F volume,-0.001162327
+linear,return,2013,G highs,-0.022882685
+linear,return,2013,H earnings,0.00035275188
+linear,return,2013,I sector market,-0.0042067101
+linear,return,2013,J filings,0.0039082576
+linear,return,2014,A momentum,0.0015397307
+linear,return,2014,B level,0.0011224758
+linear,return,2014,C rise,0.00019572199
+linear,return,2014,D path,0.0033082767
+linear,return,2014,E volatility,0.0032075101
+linear,return,2014,F volume,0.0062957452
+linear,return,2014,G highs,0.0028988478
+linear,return,2014,H earnings,-0.00073212421
+linear,return,2014,I sector market,-0.0049174636
+linear,return,2014,J filings,0.0019171966
+linear,return,2015,A momentum,-0.0072530782
+linear,return,2015,B level,0.00056896922
+linear,return,2015,C rise,-0.023477987
+linear,return,2015,D path,-0.0047672232
+linear,return,2015,E volatility,-0.018201741
+linear,return,2015,F volume,0.0072076365
+linear,return,2015,G highs,-0.0019394528
+linear,return,2015,H earnings,0.00026935247
+linear,return,2015,I sector market,-0.011290603
+linear,return,2015,J filings,0.0058511429
+linear,return,2016,A momentum,0.0030789356
+linear,return,2016,B level,0.018420648
+linear,return,2016,C rise,-0.0095301703
+linear,return,2016,D path,0.0076772345
+linear,return,2016,E volatility,-0.010004834
+linear,return,2016,F volume,-0.0017145165
+linear,return,2016,G highs,0.0039247658
+linear,return,2016,H earnings,-0.0027354551
+linear,return,2016,I sector market,0.0012738196
+linear,return,2016,J filings,-0.001449765
+linear,return,2017,A momentum,-0.0055324739
+linear,return,2017,B level,-0.013993806
+linear,return,2017,C rise,-0.023770082
+linear,return,2017,D path,0.01590886
+linear,return,2017,E volatility,-0.0054830856
+linear,return,2017,F volume,-0.016278651
+linear,return,2017,G highs,-0.0062260881
+linear,return,2017,H earnings,-0.0025831366
+linear,return,2017,I sector market,0.00084396895
+linear,return,2017,J filings,-0.015415845
+linear,return,2018,A momentum,0.0082589641
+linear,return,2018,B level,0.0083247105
+linear,return,2018,C rise,-0.0028979893
+linear,return,2018,D path,0.018619589
+linear,return,2018,E volatility,-0.0016417251
+linear,return,2018,F volume,-0.0059560049
+linear,return,2018,G highs,0.021479366
+linear,return,2018,H earnings,0.00078108958
+linear,return,2018,I sector market,0.0052689072
+linear,return,2018,J filings,0.0021869727
+linear,return,2019,A momentum,0.013089786
+linear,return,2019,B level,0.013665295
+linear,return,2019,C rise,0.019179265
+linear,return,2019,D path,0.027198127
+linear,return,2019,E volatility,0.012893306
+linear,return,2019,F volume,0.0086028902
+linear,return,2019,G highs,0.031715905
+linear,return,2019,H earnings,0.0035346412
+linear,return,2019,I sector market,0.005286814
+linear,return,2019,J filings,0.01913805
+linear,return,2020,A momentum,-0.015276673
+linear,return,2020,B level,-0.033915014
+linear,return,2020,C rise,-0.0070623984
+linear,return,2020,D path,0.0095675606
+linear,return,2020,E volatility,-0.0077462545
+linear,return,2020,F volume,-0.017381863
+linear,return,2020,G highs,-0.0023091859
+linear,return,2020,H earnings,-0.0066127106
+linear,return,2020,I sector market,-0.0038038493
+linear,return,2020,J filings,-0.012421522
+linear,return,2021,A momentum,0.011267102
+linear,return,2021,B level,0.013568913
+linear,return,2021,C rise,0.016904157
+linear,return,2021,D path,0.017329877
+linear,return,2021,E volatility,0.0099688596
+linear,return,2021,F volume,-0.0019103334
+linear,return,2021,G highs,0.019813527
+linear,return,2021,H earnings,0.0084618682
+linear,return,2021,I sector market,0.00094088478
+linear,return,2021,J filings,0.00091736531
+trees,winner,2011,A momentum,0.012268519
+trees,winner,2011,B level,-0.0046296296
+trees,winner,2011,C rise,-0.0027777778
+trees,winner,2011,D path,-0.013888889
+trees,winner,2011,E volatility,0.032638889
+trees,winner,2011,F volume,-0.0032407407
+trees,winner,2011,G highs,-0.00069444444
+trees,winner,2011,H earnings,-0.0060185185
+trees,winner,2011,I sector market,-0.011805556
+trees,winner,2011,J filings,0.0030092593
+trees,winner,2012,A momentum,0.015
+trees,winner,2012,B level,0.003912037
+trees,winner,2012,C rise,0.0041898148
+trees,winner,2012,D path,0.0042592593
+trees,winner,2012,E volatility,0.16953704
+trees,winner,2012,F volume,0.0084953704
+trees,winner,2012,G highs,0.020972222
+trees,winner,2012,H earnings,0.0085185185
+trees,winner,2012,I sector market,0.010949074
+trees,winner,2012,J filings,-0.007662037
+trees,winner,2013,A momentum,0.0016964286
+trees,winner,2013,B level,0.0098115079
+trees,winner,2013,C rise,0.0025297619
+trees,winner,2013,D path,-8.9285714e-05
+trees,winner,2013,E volatility,0.076001984
+trees,winner,2013,F volume,0.020019841
+trees,winner,2013,G highs,0.0014384921
+trees,winner,2013,H earnings,0.0030059524
+trees,winner,2013,I sector market,0.01468254
+trees,winner,2013,J filings,0.0088392857
+trees,winner,2014,A momentum,-0.003968254
+trees,winner,2014,B level,-0.0043650794
+trees,winner,2014,C rise,-0.0035714286
+trees,winner,2014,D path,0.00079365079
+trees,winner,2014,E volatility,0.032142857
+trees,winner,2014,F volume,-0.0081349206
+trees,winner,2014,G highs,-0.014285714
+trees,winner,2014,H earnings,-0.00099206349
+trees,winner,2014,I sector market,-0.021428571
+trees,winner,2014,J filings,-0.048015873
+trees,winner,2015,A momentum,-0.001497114
+trees,winner,2015,B level,-0.0061778499
+trees,winner,2015,C rise,0
+trees,winner,2015,D path,-3.6075036e-05
+trees,winner,2015,E volatility,0.036634199
+trees,winner,2015,F volume,-0.0037247475
+trees,winner,2015,G highs,-0.010957792
+trees,winner,2015,H earnings,-0.00045093795
+trees,winner,2015,I sector market,-0.0063401876
+trees,winner,2015,J filings,-0.0084776335
+trees,winner,2016,A momentum,0.023295455
+trees,winner,2016,B level,0.0059370883
+trees,winner,2016,C rise,0.00085638999
+trees,winner,2016,D path,0.0079216074
+trees,winner,2016,E volatility,0.12797266
+trees,winner,2016,F volume,0.0064888011
+trees,winner,2016,G highs,0.005838274
+trees,winner,2016,H earnings,0.0051465744
+trees,winner,2016,I sector market,0.0070240448
+trees,winner,2016,J filings,0.0063735178
+trees,winner,2017,A momentum,0.0062726449
+trees,winner,2017,B level,0.00015851449
+trees,winner,2017,C rise,-0.00086805556
+trees,winner,2017,D path,0.0036080918
+trees,winner,2017,E volatility,0.16037138
+trees,winner,2017,F volume,-0.0016908213
+trees,winner,2017,G highs,-0.0055857488
+trees,winner,2017,H earnings,0.0061745169
+trees,winner,2017,I sector market,0.00050573671
+trees,winner,2017,J filings,-0.00042270531
+trees,winner,2018,A momentum,-0.0060990338
+trees,winner,2018,B level,-0.0047252415
+trees,winner,2018,C rise,-0.0039930556
+trees,winner,2018,D path,0
+trees,winner,2018,E volatility,0.00030948068
+trees,winner,2018,F volume,-0.019829408
+trees,winner,2018,G highs,-0.00017361111
+trees,winner,2018,H earnings,-0.0086805556
+trees,winner,2018,I sector market,-0.0026343599
+trees,winner,2018,J filings,-0.015632548
+trees,winner,2019,A momentum,-0.001625
+trees,winner,2019,B level,-0.0022361111
+trees,winner,2019,C rise,-0.0013194444
+trees,winner,2019,D path,0
+trees,winner,2019,E volatility,0.078055556
+trees,winner,2019,F volume,0.0130625
+trees,winner,2019,G highs,0.0030069444
+trees,winner,2019,H earnings,0.0022708333
+trees,winner,2019,I sector market,-0.0065138889
+trees,winner,2019,J filings,-0.0012986111
+trees,winner,2020,A momentum,0.0083636364
+trees,winner,2020,B level,0.0023636364
+trees,winner,2020,C rise,0.0047272727
+trees,winner,2020,D path,0.0014545455
+trees,winner,2020,E volatility,0.23581818
+trees,winner,2020,F volume,0.011454545
+trees,winner,2020,G highs,0.0098181818
+trees,winner,2020,H earnings,0.0049090909
+trees,winner,2020,I sector market,0.0038181818
+trees,winner,2020,J filings,0.0016363636
+trees,return,2011,A momentum,-0.0042519348
+trees,return,2011,B level,-0.0026492049
+trees,return,2011,C rise,-0.0079318031
+trees,return,2011,D path,-0.0007965213
+trees,return,2011,E volatility,-0.025265001
+trees,return,2011,F volume,0.0093000127
+trees,return,2011,G highs,-0.0015608775
+trees,return,2011,H earnings,-0.0062454452
+trees,return,2011,I sector market,-0.04137499
+trees,return,2011,J filings,-0.0023205175
+trees,return,2012,A momentum,-0.010096407
+trees,return,2012,B level,-0.00077324124
+trees,return,2012,C rise,-0.0064390162
+trees,return,2012,D path,-0.0056340567
+trees,return,2012,E volatility,-0.026043275
+trees,return,2012,F volume,-0.006244063
+trees,return,2012,G highs,-0.0022734735
+trees,return,2012,H earnings,-0.0001799056
+trees,return,2012,I sector market,-0.012825025
+trees,return,2012,J filings,-0.0040046098
+trees,return,2013,A momentum,-0.0052141782
+trees,return,2013,B level,-0.0035208673
+trees,return,2013,C rise,-0.0057468682
+trees,return,2013,D path,-0.0021313362
+trees,return,2013,E volatility,-0.016483899
+trees,return,2013,F volume,-0.0018194892
+trees,return,2013,G highs,-0.012892844
+trees,return,2013,H earnings,0.00015334015
+trees,return,2013,I sector market,0.0051469758
+trees,return,2013,J filings,-0.00082551469
+trees,return,2014,A momentum,0.0035371721
+trees,return,2014,B level,-0.0022038471
+trees,return,2014,C rise,-0.0015806632
+trees,return,2014,D path,-0.00077238136
+trees,return,2014,E volatility,0.013435379
+trees,return,2014,F volume,-0.000594065
+trees,return,2014,G highs,0.01031819
+trees,return,2014,H earnings,-3.9120883e-05
+trees,return,2014,I sector market,0.0027608372
+trees,return,2014,J filings,0.015206049
+trees,return,2015,A momentum,-0.007615551
+trees,return,2015,B level,-0.011707557
+trees,return,2015,C rise,-0.011138768
+trees,return,2015,D path,0.0010558244
+trees,return,2015,E volatility,-0.0060617842
+trees,return,2015,F volume,-0.0057317225
+trees,return,2015,G highs,0.00056042288
+trees,return,2015,H earnings,0
+trees,return,2015,I sector market,-0.0050628038
+trees,return,2015,J filings,-0.0023271842
+trees,return,2016,A momentum,0.0055821372
+trees,return,2016,B level,0.0027014943
+trees,return,2016,C rise,0.0061853465
+trees,return,2016,D path,0.0037268028
+trees,return,2016,E volatility,-0.0014974477
+trees,return,2016,F volume,0.0022909239
+trees,return,2016,G highs,-0.00073962221
+trees,return,2016,H earnings,0
+trees,return,2016,I sector market,0.0060935877
+trees,return,2016,J filings,-0.00042113673
+trees,return,2017,A momentum,-0.0030172701
+trees,return,2017,B level,-0.0040945068
+trees,return,2017,C rise,0.003338771
+trees,return,2017,D path,0.00010708864
+trees,return,2017,E volatility,0.00022462157
+trees,return,2017,F volume,0.0014785879
+trees,return,2017,G highs,-0.0055692843
+trees,return,2017,H earnings,-0.0007125802
+trees,return,2017,I sector market,-0.015772559
+trees,return,2017,J filings,-0.021328328
+trees,return,2018,A momentum,0.00074701173
+trees,return,2018,B level,-0.0023952053
+trees,return,2018,C rise,-0.0036929098
+trees,return,2018,D path,0.0030009002
+trees,return,2018,E volatility,0.0059848841
+trees,return,2018,F volume,0.0041374713
+trees,return,2018,G highs,0.0019547571
+trees,return,2018,H earnings,0
+trees,return,2018,I sector market,0.0016201805
+trees,return,2018,J filings,-0.0042018453
+trees,return,2019,A momentum,-0.012994649
+trees,return,2019,B level,-0.015238089
+trees,return,2019,C rise,-0.011828842
+trees,return,2019,D path,-0.016255403
+trees,return,2019,E volatility,-0.0061876871
+trees,return,2019,F volume,0.018116191
+trees,return,2019,G highs,-0.0096493238
+trees,return,2019,H earnings,-0.0056605687
+trees,return,2019,I sector market,-0.012869572
+trees,return,2019,J filings,-0.0077609405
+trees,return,2020,A momentum,-0.0054381988
+trees,return,2020,B level,-0.010541934
+trees,return,2020,C rise,-0.0093586172
+trees,return,2020,D path,-0.0084387623
+trees,return,2020,E volatility,-0.0058371998
+trees,return,2020,F volume,0.0092183584
+trees,return,2020,G highs,-0.024430549
+trees,return,2020,H earnings,0.011651833
+trees,return,2020,I sector market,-0.0027444049
+trees,return,2020,J filings,0.00048212316
+trees,return,2021,A momentum,0.0051514972
+trees,return,2021,B level,-0.0028794425
+trees,return,2021,C rise,0.002390218
+trees,return,2021,D path,-0.0072122255
+trees,return,2021,E volatility,-0.0031079308
+trees,return,2021,F volume,0.034431421
+trees,return,2021,G highs,0.014943035
+trees,return,2021,H earnings,0.008525451
+trees,return,2021,I sector market,0.011217115
+trees,return,2021,J filings,0.0019017909
+net,winner,2011,A momentum,0.0055555556
+net,winner,2011,B level,0.0085648148
+net,winner,2011,C rise,-0.011111111
+net,winner,2011,D path,-0.0076388889
+net,winner,2011,E volatility,0.022685185
+net,winner,2011,F volume,0.0125
+net,winner,2011,G highs,-0.0092592593
+net,winner,2011,H earnings,-0.006712963
+net,winner,2011,I sector market,-0.0071759259
+net,winner,2011,J filings,-0.0041666667
+net,winner,2012,A momentum,0.0030324074
+net,winner,2012,B level,-6.9444444e-05
+net,winner,2012,C rise,0.0077777778
+net,winner,2012,D path,0.0012731481
+net,winner,2012,E volatility,0.16506944
+net,winner,2012,F volume,0.011967593
+net,winner,2012,G highs,0.033449074
+net,winner,2012,H earnings,0.00027777778
+net,winner,2012,I sector market,-0.00085648148
+net,winner,2012,J filings,0.010138889
+net,winner,2013,A momentum,0.0099305556
+net,winner,2013,B level,0.012162698
+net,winner,2013,C rise,0.0020634921
+net,winner,2013,D path,0.021994048
+net,winner,2013,E volatility,0.14871032
+net,winner,2013,F volume,0.0018353175
+net,winner,2013,G highs,0.028134921
+net,winner,2013,H earnings,0.012400794
+net,winner,2013,I sector market,0.004781746
+net,winner,2013,J filings,0.019335317
+net,winner,2014,A momentum,-0.003968254
+net,winner,2014,B level,0.0089285714
+net,winner,2014,C rise,0.0033730159
+net,winner,2014,D path,0.0061507937
+net,winner,2014,E volatility,0.051785714
+net,winner,2014,F volume,-0.0025793651
+net,winner,2014,G highs,0.0081349206
+net,winner,2014,H earnings,0.0081349206
+net,winner,2014,I sector market,0.0005952381
+net,winner,2014,J filings,-0.0125
+net,winner,2015,A momentum,-0.0038780664
+net,winner,2015,B level,0.0031024531
+net,winner,2015,C rise,-0.0043019481
+net,winner,2015,D path,0.0034271284
+net,winner,2015,E volatility,0.036985931
+net,winner,2015,F volume,0.0025703463
+net,winner,2015,G highs,-0.0012806638
+net,winner,2015,H earnings,0.00041486291
+net,winner,2015,I sector market,0.0042388167
+net,winner,2015,J filings,-0.0015422078
+net,winner,2016,A momentum,-0.00043642951
+net,winner,2016,B level,-0.0058712121
+net,winner,2016,C rise,0.0018280632
+net,winner,2016,D path,0.032551054
+net,winner,2016,E volatility,0.077560935
+net,winner,2016,F volume,0.014846838
+net,winner,2016,G highs,0.027429183
+net,winner,2016,H earnings,0.015464427
+net,winner,2016,I sector market,0.02543643
+net,winner,2016,J filings,0.026745718
+net,winner,2017,A momentum,-0.0064764493
+net,winner,2017,B level,0.00044535024
+net,winner,2017,C rise,-0.0081219807
+net,winner,2017,D path,-0.00054347826
+net,winner,2017,E volatility,0.077460749
+net,winner,2017,F volume,-0.0070878623
+net,winner,2017,G highs,-0.017927234
+net,winner,2017,H earnings,-0.0088239734
+net,winner,2017,I sector market,-0.0073520531
+net,winner,2017,J filings,-0.023369565
+net,winner,2018,A momentum,-0.0029136473
+net,winner,2018,B level,0.0069444444
+net,winner,2018,C rise,0.0029438406
+net,winner,2018,D path,0.0059027778
+net,winner,2018,E volatility,0.019248188
+net,winner,2018,F volume,-0.0056989734
+net,winner,2018,G highs,0.0080766908
+net,winner,2018,H earnings,-0.0033589976
+net,winner,2018,I sector market,0.018297101
+net,winner,2018,J filings,0.0016153382
+net,winner,2019,A momentum,-0.0025
+net,winner,2019,B level,0.012347222
+net,winner,2019,C rise,0.0046041667
+net,winner,2019,D path,0.0053194444
+net,winner,2019,E volatility,0.057638889
+net,winner,2019,F volume,-0.014256944
+net,winner,2019,G highs,0.0042083333
+net,winner,2019,H earnings,0.0080555556
+net,winner,2019,I sector market,0.00044444444
+net,winner,2019,J filings,0.0060902778
+net,winner,2020,A momentum,-0.0052727273
+net,winner,2020,B level,0.0023636364
+net,winner,2020,C rise,-0.0098181818
+net,winner,2020,D path,-0.021818182
+net,winner,2020,E volatility,0.20727273
+net,winner,2020,F volume,0.0027272727
+net,winner,2020,G highs,0.031454545
+net,winner,2020,H earnings,0.00072727273
+net,winner,2020,I sector market,0.027818182
+net,winner,2020,J filings,0.012727273
+net,return,2011,A momentum,-0.016051859
+net,return,2011,B level,0.0042116296
+net,return,2011,C rise,0.0069983388
+net,return,2011,D path,0.0031443842
+net,return,2011,E volatility,-0.035850235
+net,return,2011,F volume,0.0035415963
+net,return,2011,G highs,0.022068426
+net,return,2011,H earnings,0.0036228955
+net,return,2011,I sector market,-0.022103401
+net,return,2011,J filings,0.014892531
+net,return,2012,A momentum,-0.00073256381
+net,return,2012,B level,-0.0039492854
+net,return,2012,C rise,0.0006631844
+net,return,2012,D path,-0.0081791499
+net,return,2012,E volatility,-0.020182227
+net,return,2012,F volume,0.0055724643
+net,return,2012,G highs,-0.010507403
+net,return,2012,H earnings,-0.0019166104
+net,return,2012,I sector market,0.0028536711
+net,return,2012,J filings,-0.00010172135
+net,return,2013,A momentum,-0.00036119954
+net,return,2013,B level,-0.00090382063
+net,return,2013,C rise,0.0016611093
+net,return,2013,D path,-0.0052124642
+net,return,2013,E volatility,-0.0391317
+net,return,2013,F volume,-0.00034475052
+net,return,2013,G highs,-0.011847163
+net,return,2013,H earnings,0.001005475
+net,return,2013,I sector market,-0.0035687088
+net,return,2013,J filings,-0.00078912338
+net,return,2014,A momentum,-0.003519891
+net,return,2014,B level,-0.00096952086
+net,return,2014,C rise,-0.0091952377
+net,return,2014,D path,-0.0004719455
+net,return,2014,E volatility,0.0040776057
+net,return,2014,F volume,-0.010019859
+net,return,2014,G highs,0.0010424187
+net,return,2014,H earnings,0.0013365882
+net,return,2014,I sector market,-0.0017326312
+net,return,2014,J filings,-0.001526732
+net,return,2015,A momentum,-0.010651852
+net,return,2015,B level,-0.0012598457
+net,return,2015,C rise,-0.011053276
+net,return,2015,D path,0.0037158953
+net,return,2015,E volatility,0.0039912462
+net,return,2015,F volume,0.0063300787
+net,return,2015,G highs,-0.00095959587
+net,return,2015,H earnings,-0.00033126383
+net,return,2015,I sector market,0.0066166981
+net,return,2015,J filings,0.0043471717
+net,return,2016,A momentum,-0.0046999375
+net,return,2016,B level,0.007013687
+net,return,2016,C rise,-0.015180769
+net,return,2016,D path,0.0051491771
+net,return,2016,E volatility,-0.01749487
+net,return,2016,F volume,0.0097755584
+net,return,2016,G highs,0.0058005074
+net,return,2016,H earnings,-0.01254782
+net,return,2016,I sector market,0.0076451955
+net,return,2016,J filings,-0.0056196848
+net,return,2017,A momentum,-0.0011072719
+net,return,2017,B level,-0.0025186314
+net,return,2017,C rise,-0.0068492563
+net,return,2017,D path,0.0042363562
+net,return,2017,E volatility,-0.0079228008
+net,return,2017,F volume,-0.005055501
+net,return,2017,G highs,0.0016600342
+net,return,2017,H earnings,-0.00063900583
+net,return,2017,I sector market,-0.0016729468
+net,return,2017,J filings,-0.0017314087
+net,return,2018,A momentum,0.010953834
+net,return,2018,B level,0.011367658
+net,return,2018,C rise,0.0010715568
+net,return,2018,D path,0.003766486
+net,return,2018,E volatility,0.021226785
+net,return,2018,F volume,0.002865414
+net,return,2018,G highs,-0.0064017701
+net,return,2018,H earnings,-0.00045977364
+net,return,2018,I sector market,-0.011059315
+net,return,2018,J filings,-0.00044244962
+net,return,2019,A momentum,0.014399705
+net,return,2019,B level,0.0041720321
+net,return,2019,C rise,0.0085246313
+net,return,2019,D path,0.016655675
+net,return,2019,E volatility,0.02151202
+net,return,2019,F volume,0.023050893
+net,return,2019,G highs,0.0075935737
+net,return,2019,H earnings,0.0039364586
+net,return,2019,I sector market,0.01078489
+net,return,2019,J filings,0.012122949
+net,return,2020,A momentum,-0.013444145
+net,return,2020,B level,-0.016055529
+net,return,2020,C rise,0.0087509662
+net,return,2020,D path,8.1930103e-05
+net,return,2020,E volatility,-0.029141377
+net,return,2020,F volume,0.0060960386
+net,return,2020,G highs,-0.011769942
+net,return,2020,H earnings,-0.007263606
+net,return,2020,I sector market,0.022970817
+net,return,2020,J filings,-0.00093387207
+net,return,2021,A momentum,-0.0098580342
+net,return,2021,B level,0.0015798669
+net,return,2021,C rise,0.023420055
+net,return,2021,D path,-0.010476863
+net,return,2021,E volatility,0.01281755
+net,return,2021,F volume,-0.0028728037
+net,return,2021,G highs,0.021231031
+net,return,2021,H earnings,0.0035554088
+net,return,2021,I sector market,0.018261682
+net,return,2021,J filings,0.011256752

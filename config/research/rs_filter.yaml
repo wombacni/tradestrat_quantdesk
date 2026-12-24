@@ -1,0 +1,61 @@
+# x_rs_filter_map: constants of docs/research/next-level/prereg/x_rs_filter_map.md. Not tunable: a changed
+# value is a different map and a new, counted set of cells. Lines, states, eligibility and baselines
+# come from the first map (config/research/rs_onset.yaml).
+bases: {onset_63: [onset, 63], onset_126: [onset, 126], level_126: [level, 126]}
+halves:
+  search: [[2005, 2006], [2009, 2010], [2013, 2014], [2017, 2018]]
+  held: [[2007, 2008], [2011, 2012], [2015, 2016], [2019, 2021]]
+first_year: 2005
+last_year: 2021
+confirm: {first: "2019-01-02", contrast: D_63_SLP_10, level: F_126, horizon: 126, p: 0.05}
+horizons: [126, 252]
+tail: 0.05
+median: {sessions: 756, least: 100, least_intraday: 60}
+filters:
+  ratio: {short: 21, long: 252}
+  up_volume: 63
+  best_days: 5
+  own_vol: 252
+  max_day: 21
+  results: {recent: 21, size_window: 63, z: 1.0, first: 127, last: 2, least: 100, known: 280}
+  high: 252
+  all_time: {closes: 1260, recent: 21}
+  sector_slope: 63
+  market_mean: 200
+  size: 63
+  old: [252, 126]
+sales: {year_ago: [353, 377], oldest: 200}
+insider: {days: 182, value: [10000, 1000000000], first: "2006-07-01"}
+breadth: {wait: 46, first_period: "2013-06-30"}
+intraday:
+  first: "2016-07-01"
+  medians_from: "2016-04-01"
+  last30: 21
+  trend_day: 63
+  volume: {short: 21, before: 63}
+  least_share: 0.95
+  scale_guard: 0.02
+pairs: 10
+placebo_runs: 2000
+least_months: 12
+false_discovery: 0.10
+held_p: 0.10
+# Real moves that rule R2 took for unrecorded splits (lead's ruling of 24 Dec 2026): not rescaled here.
+r2:
+  exempt: [[MRO.dl, "2020-03-09"], [WPX.dl, "2020-03-09"], [CHK.dl, "2020-03-13"]]
+  check_from: "2016-01-01"
+  same_move: 0.03                       # log distance to the archive's move on the same two days
+data_reading: {from: "2017-07-03", missing_after: "2017-07-01"}
+learn:
+  test_years: {winner: [2011, 2020], return: [2011, 2021]}
+  horizon: {winner: 252, return: 126}
+  inner_months: 24
+  ridge: [0.01, 0.1, 1.0]
+  trees: {leaves: [4, 16], rounds: [100, 300], rate: 0.05, rows_a_leaf: 200}
+  net: {layers: [32, 16], dropout: 0.2, rate: 0.001, batch: 1024, passes: 30, decay: [0.0001, 0.01], seeds: 5}
+  sequence: {days: 252, channels: 16, width: 5, step: 2, dense: 16, rate: 0.001, batch: 1024, passes: 20,
+             decay: 0.001, seeds: 3, cut: 5.0}
+  shuffled: {linear: 50, trees: 50, net: 10, sequence: 5}
+  importance_draws: 20
+  split_year: 2016
+seed: 20261225
