@@ -9,3 +9,4 @@ intraday@9deea198,intraday,36,90217679,9deea198d491ae325a5e8a0d152490aa452b7a5f9
 rates@31550498,rates,1,290371,31550498f32ac0435a058e024e55052fef2b2316fb9e702210dd223d25ad2b8e,2026-12-24T18:59:18Z,state after the downloads of 24 Dec 2026
 alpaca_daily@57e2efb8,alpaca_daily,11314,849102227,57e2efb81f500ecd0f8ac0712a5811ed52aada2eda19b2accdf75e1be676290d,2026-12-24T19:15:04Z,"first state of the checked panel, 24 Dec 2026"
 us_panel@0d9b2563,us_panel,14,443066203,0d9b25636bafda7a73e900a613df407cc2f9a7ca1e33299f5693ef1239274fee,2026-12-24T19:15:04Z,"first state of the checked panel, 24 Dec 2026"
+sec_fundamentals@f1dd57c7,sec_fundamentals,1186,375625454,f1dd57c70bcfe59c93a7bdd71f6018f40bf38233032de019ccdec38ab20520d5,2026-12-24T20:42:05Z,"first record, for x_rs_smid_map"

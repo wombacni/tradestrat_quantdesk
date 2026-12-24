@@ -12,6 +12,8 @@ datasets:
   us_panel:                    # built from alpaca_daily and daily (quantdesk/us_panel.py)
     files: ["ext/us_panel/*.parquet", "ext/us_smid_universe/clean/*"]
     config: [us_panel.yaml]
+  sec_fundamentals:            # sales and filing dates (ZipLime company-fundamentals)
+    files: ["ext/sec_fundamentals/raw/ZipLime__company-fundamentals/**/*.parquet"]
   alpaca_minutes:
     files: ["ext/alpaca_minutes/bars/*/*.parquet", "ext/alpaca_minutes/*.parquet"]
   databento:
