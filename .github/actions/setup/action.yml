@@ -1,0 +1,25 @@
+name: Set up QuantDesk
+description: >
+  Python and exactly the package versions of uv.lock, the same in every workflow and on the
+  owner's Mac. `--locked` fails when pyproject.toml and uv.lock disagree. New versions arrive only
+  through a reviewed change of uv.lock (README.md, "Package versions").
+inputs:
+  extras:
+    description: "Optional dependency groups, e.g. '--extra dev'"
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      env:
+        EXTRAS: ${{ inputs.extras }}
+        UV_PYTHON_DOWNLOADS: never
+      run: |
+        for i in 1 2 3; do pip install -q uv==0.13.5 && break || sleep 10; done
+        # shellcheck disable=SC2086
+        for i in 1 2 3; do uv sync --locked $EXTRAS && break || { [[ $i == 3 ]] && exit 1; sleep 10; }; done
+        # later steps call `python`, `pytest` and `ruff` directly
+        echo "$PWD/.venv/bin" >> "$GITHUB_PATH"

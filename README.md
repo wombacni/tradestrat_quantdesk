@@ -259,11 +259,10 @@ flowchart LR
 ## Run it locally
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
+uv sync --locked --extra dev && source .venv/bin/activate   # uv: https://docs.astral.sh/uv/
 
 ruff check .                                     # lint
-pytest -q                                        # about 820 tests, two to three minutes
+pytest -q -n auto                                # about 1,000 tests, one to two minutes
 python -m quantdesk.pipeline --source synthetic  # offline build with clearly flagged synthetic prices
 
 python scripts/build_changelog.py                # history page data from git
@@ -277,6 +276,13 @@ All but the web server were run in a clean checkout on 22 Dec 2026. With real da
 `python -m quantdesk.pipeline` needs internet access to Yahoo Finance; `--source local` reads the local store, which
 is built once with `scripts/fetch_data.py` ([`docs/DATA.md`](docs/DATA.md)). The feeds and the paper job need keys
 that live only in the repository's secrets.
+
+**Package versions.** `uv.lock` holds the exact version of every package. The owner's Mac, CI, the site build and
+the paper job all install from it, so a new release of a package cannot change a result or an order overnight.
+Optional groups: `dev` (tests), `data` (downloads), `research` (scikit-learn and torch, for model tests only; never
+in CI or the paper job). To take new versions: `uv lock --upgrade` (or `--upgrade-package yfinance` for one), run the
+tests, open a pull request. If the site or the paper job stops getting Yahoo prices, a newer `yfinance` is the first
+thing to try.
 
 ## Repository map
 

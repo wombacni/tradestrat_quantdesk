@@ -2,7 +2,7 @@
 name = "quantdesk"
 version = "0.1.0"
 description = "Research engine behind the QuantDesk strategy dashboard"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
   "numpy>=1.26",
   "pandas>=2.2",
@@ -15,9 +15,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "pytest-xdist>=3.6", "ruff>=0.6"]
 # one-off local download of the data store (scripts/fetch_data.py)
 data = ["alpaca-py>=0.40", "dukascopy-python>=7.0", "openpyxl>=3.1"]
+# model tests of the research lines (learned_weights_v2); never installed by CI or the paper job
+research = ["scikit-learn>=1.5", "torch>=2.5"]
 # optional Bloomberg adapter (needs a Terminal / blpapi runtime)
 bloomberg = ["xbbg>=1.0"]
 

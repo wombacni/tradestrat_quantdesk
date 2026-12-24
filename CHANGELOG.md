@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Fixed package versions (24 Dec 2026):** the site build, the paper job, the tests and the owner's Mac now install exactly the versions listed in `uv.lock`; before, every run took whatever was newest that day. The test run in CI uses several processors.
 - **Paper book: execution log (24 Dec 2026):** the paper jobs now also record the eight things needed to compare execution with the model (quotes, consolidated tape, order times, closing auction, whole-share weights, dividends and costs, missed windows, the model's return of the same trade). Orders are unchanged.
 - **What separates later winners (24 Dec 2026):** a second exploratory study on S&P 500 members to 2021 tried 17 daily and 5 intraday filters, decision trees and two neural networks. Nothing found the later winners in a way that pays: the models mostly pick volatile stocks, which become big winners and big losers about equally often. No strategy was built. `docs/research/next-level/results/x_rs_filter_map/FILTER_MAP.md`.
 - **Cost assumptions checked against quotes (24 Dec 2026):** measured bid-ask spreads say most assumed trading costs are cautious or about right; 2 bp for intraday trading in single index stocks is too low. No assumption, record or result was changed. `docs/research/notes/cost_check.md`.

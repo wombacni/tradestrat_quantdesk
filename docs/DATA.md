@@ -272,13 +272,11 @@ Reference data (`quantdesk/refdata.py`, `quantdesk/universe.py`):
 
 ## One-off local download (macOS, step by step)
 
-1. **Python 3.11+.** `python3 --version`; if older, install from python.org or
-   `brew install python@3.12`.
+1. **uv** (installs Python 3.12 by itself): `brew install uv`.
 2. **Project and environment.**
    ```bash
    git clone https://github.com/wombacni/tradestrat_quantdesk.git && cd tradestrat_quantdesk
-   python3 -m venv .venv && source .venv/bin/activate
-   pip install -e ".[data,dev]"          # pyarrow, yfinance, alpaca-py, dukascopy-python
+   uv sync --locked --extra data --extra dev && source .venv/bin/activate   # versions of uv.lock
    ```
 3. **Alpaca keys (free).** Sign up at alpaca.markets, open the *Paper Trading* dashboard, then
    *API Keys* -> *Generate New Keys*. A paper account is enough for market data (free "Basic"

@@ -1,10 +1,14 @@
 """Golden test: the orders of the trade job for a fixed input. ``paper_golden_orders.json`` was
 written by the code as it was before the execution log (24 Dec 2026), so logging must not change a
-single order, size, id or intent. The config is a frozen copy. No network."""
+single order, size, id or intent. The config is a frozen copy. No network.
+
+Everything is compared exactly except the last digits of floats: sums of money differ in the 16th
+digit between the owner's Mac (ARM) and the CI server (x86)."""
 
 from __future__ import annotations
 
 import json
+import math
 import os
 from dataclasses import asdict
 from datetime import UTC, datetime
@@ -46,12 +50,37 @@ def run(tmp_path, second) -> str:
     return json.dumps(out, indent=1, sort_keys=True) + "\n"
 
 
+def difference(a, b, where="") -> str | None:
+    """First place where two JSON documents differ (floats: a
+    millionth of a dollar, or relative 1e-12), else None."""
+    if type(a) is not type(b):
+        return f"{where}: {a!r} != {b!r}"
+    if isinstance(a, dict):
+        if list(a) != list(b):
+            return f"{where}: keys {sorted(set(a) ^ set(b))}"
+        return next((d for k in a if (d := difference(a[k], b[k], f"{where}/{k}"))), None)
+    if isinstance(a, list):
+        if len(a) != len(b):
+            return f"{where}: {len(a)} != {len(b)} items"
+        return next((d for i, (x, y) in enumerate(zip(a, b, strict=True))
+                     if (d := difference(x, y, f"{where}/{i}"))), None)
+    same = math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-6) if isinstance(a, float) else a == b
+    return None if same else f"{where}: {a!r} != {b!r}"
+
+
+def test_the_comparison_sees_one_share_and_ignores_the_last_digit():
+    a = {"qty": 18, "equity": 1839.0329870947453, "o": [{"id": "x"}]}
+    assert difference(a, {**a, "equity": 1839.032987094745}) is None
+    assert difference(a, {**a, "equity": 1839.0330}) and difference(a, {**a, "qty": 19})
+    assert difference(a, {**a, "o": []}) and difference(a, {**a, "o": [{"id": "y"}]})
+
+
 def check(name, text):
     if os.environ.get("WRITE_GOLDEN"):
         old = json.loads(GOLDEN.read_text()) if GOLDEN.exists() else {}
         old[name] = text
         GOLDEN.write_text(json.dumps(old, indent=1, sort_keys=True) + "\n")
-    assert text == json.loads(GOLDEN.read_text())[name]
+    assert difference(json.loads(text), json.loads(json.loads(GOLDEN.read_text())[name])) is None
 
 
 class Boom:
