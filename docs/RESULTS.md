@@ -209,7 +209,8 @@ the curves at zero and double cost.
    reported, so the gap between in-sample and out-of-sample is visible.
 5. Every variant looked at counts as a trial; the deflated Sharpe uses the total.
 6. Costs: 5 bp per side on equities and ETFs as the base, plus stop-order slippage where stops are
-   used; every headline also at double cost.
+   used; every headline also at double cost. Measured quoted spreads against these
+   assumptions: `research/notes/cost_check.md`.
 7. Benchmarks: the strategy must be compared with the benchmark of its universe (SPY for S&P 500
    and broad US, QQQ for Nasdaq-100) AND with an equal-weight holding of the same universe, so that
    gains from the choice of universe are not mistaken for skill.
