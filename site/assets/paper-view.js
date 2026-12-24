@@ -162,9 +162,28 @@ function positions(box, d) {
 }
 
 // ------------------------------------------------------------------ fills
+/** What only a private build adds: the broker's fills with time and reference price, every order, the model's costs. */
+function accountHtml(d) {
+  const f = d.full;
+  if (!f) return "";
+  const part = (id, title, head, align, list, cells, info) => `<section class="rs-card"><div class="rs-h"><h3>${title}</h3>${infoBtn(id, title)}<span class="rs-meta">newest first</span></div><div class="info" id="${id}"><p>${info}</p></div>
+    ${list.length ? table({ head, align, rows: list.map((x, i) => ({ cls: capCls(i, ROWS), grp: `${id}-r`, cells: cells(x) })) }) + showAll(`${id}-r`, list.length) : none("Nothing on file yet.")}</section>`;
+  const name = (id) => { const b = d.books.find((k) => k.id === id); return b ? bookLink(b, bookLabel(b)) : esc(id); };
+  const how = { day: "market", cls: "market-on-close" }, px = (v) => (isNum(v) ? fNum(v, 2) : "–");
+  return part("pv-i-bf", "Fills at the broker", ["Date", "Time", "Symbol", "Side", "Qty", "Fill price", "Official close", "Slippage"], ["l", "l", "l", "l", "r", "r", "r", "r"], f.fills,
+    (x) => [dShort(x.date), esc(x.fill_time || "–"), `<b>${esc(x.symbol)}</b>`, esc(x.side), thousands(x.qty), px(x.fill_price), px(x.ref_close), bp(x.slippage_bp)],
+    "One line per fill of the shared account, before it is split between the books. Times are New York. Slippage is measured against the official close of the day. The paper account charges no commission.")
+    + part("pv-i-or", "Orders", ["Date", "Symbol", "Side", "Ordered", "Filled", "How it ended", "Type"], ["l", "l", "l", "r", "r", "l", "l"], f.orders,
+      (x) => [dShort(x.date), `<b>${esc(x.symbol)}</b>`, esc(x.side), thousands(x.qty), thousands(x.filled_qty), esc(x.status || "–"), esc(how[x.time_in_force] || x.time_in_force || "–")],
+      "Every order sent to the paper account and how it ended.")
+    + part("pv-i-mc", "Costs of the model books", ["Date", "Book", "Traded", "Before costs", "Cost", "After costs"], ["l", "l", "r", "r", "r", "r"], f.model_costs,
+      (x) => [dShort(x.date), name(x.book), fPct(x.turnover, 1), fPct(x.gross_ret, 2), fPct(x.cost, 3), fPct(x.ret, 2)],
+      "What the rules are charged on paper: the share of the book that was traded that day, the day's return before and after the assumed cost.");
+}
+
 function fills(box, d) {
   const all = allFills(d);
-  if (!all.length) { box.innerHTML = none(stateOf(d) === "waiting" ? PENDING : NO_FILLS); return; }
+  if (!all.length) { box.innerHTML = none(stateOf(d) === "waiting" ? PENDING : NO_FILLS) + accountHtml(d); return; }
   const drawn = all.filter((f) => isNum(f.slippage_bp)).map((f) => f.slippage_bp);
   const counts = d.books.map((b) => b.implementation_shortfall?.n_fills_with_reference).filter(isNum);
   const mean = drawn.length ? drawn.reduce((s, v) => s + v, 0) / drawn.length : null;
@@ -180,7 +199,7 @@ function fills(box, d) {
   }));
   box.innerHTML = `${figs}${dots}<section class="rs-card"><div class="rs-h"><h3>Fills</h3>${infoBtn("pv-i-fills", "Fills")}<span class="rs-meta">newest first</span></div>
     <div class="info" id="pv-i-fills"><p>${EXPLAIN.fills}</p></div>
-    ${table({ head: ["Date", "Symbol", "Book", "Side", "Qty", "Fill price", "How", "Slippage"], align: ["l", "l", "l", "l", "r", "r", "l", "r"], rows })}${showAll("pv-fills", all.length)}</section>`;
+    ${table({ head: ["Date", "Symbol", "Book", "Side", "Qty", "Fill price", "How", "Slippage"], align: ["l", "l", "l", "l", "r", "r", "l", "r"], rows })}${showAll("pv-fills", all.length)}</section>${accountHtml(d)}`;
 }
 
 const DRAW = { performance, shortfall, positions, fills };

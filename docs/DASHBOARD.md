@@ -440,8 +440,26 @@ the author wrote them. **Withheld records** (`daily_file` false) have `daily_wit
 When the build has the private overlay (`QUANTDESK_PRIVATE`, [HOSTING.md](HOSTING.md)), the tearsheet of
 such a record is computed from the overlay's daily file and is complete: no `daily_withheld`,
 `daily_file: true` and `private: true` in the tearsheet and in the index row, a correlation row, a path in
-`compare.json`, and `entry_price` and `exit_price` in `trades.recent` where the log holds them. Without the
-overlay these keys do not exist.
+`compare.json`, and `entry_price` and `exit_price` in `trades.recent` where the log holds them. A record with a
+public daily file whose cost columns or trade prices come from the overlay has `private: true` too.
+
+**Private build, every record** (what is shown and why: [HOSTING.md](HOSTING.md), "Private data"; none of these keys exists in a
+public build):
+
+| Key | Meaning |
+|---|---|
+| `curves` | daily points; `growth.strategy_gross` is the path before costs |
+| `cost_paths` | `{periods: {oos: {gross, net, double}, ...}, missing: [...]}`, each with `total_return`, `cagr`, `vol_ann`, `sharpe_excess`, `sharpe`, `max_drawdown`; `missing` names the paths never computed |
+| `trades.all` | index of the whole log, newest first |
+| `no_trade_log` | true: the record stored no log; the Trades tab says so |
+| `daily_missing` | true: the daily file is not in the overlay yet |
+
+`lab.json` has `private_build: true`. An **index** of a long table is `{columns, rows, page_rows, pages}`; `pages` are files below `data/`, each a JSON list of rows
+under 1.5 MB. `site/assets/full-table.js` loads the page it needs and shows 50 rows at a time. Other files of a private build:
+`strategies/<id>.json` has `full` (`trades`, `holdings`, `orders`: indexes or null; `prices`: file per instrument;
+`min_change`; `trade_basis`; `price_note`), `radar/index.json` has `prices` (`{n, asof, source}`) with one file
+`radar/prices/<ticker>.json` per stock and fund (`dates`, `o`, `h`, `l`, `c`, `v`, and `a`, the close adjusted for dividends), and
+`paper.json` has `full` (`fills`, `orders`, `model_costs`).
 
 **`meta`** (any key may be missing): `command` (string, how to reproduce), `known_biases` (array of
 strings), `data_source`, `returns_source` (which series `ret` is), `trades_scope` (string),
@@ -494,7 +512,7 @@ return over mean benchmark return on benchmark up days and down days; ratios, da
 means), `correlation`, `n_months`, `months_beating_share`, `n_years`, `years_beating_share` (share
 of calendar months and years in which the strategy beat the benchmark; partial years count).
 
-**`curves`** (weekly: the last trading day of each week, the final day always included). All arrays
+**`curves`** (weekly; daily in a private build: the last trading day of each week, the final day always included). All arrays
 have the length of `dates`:
 
 | Field | Type | Meaning |

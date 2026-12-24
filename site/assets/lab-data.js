@@ -152,7 +152,7 @@ export function corrModel(lab) {
   const sentence = hi
     ? `Combining strategies that move differently smooths the ride: two strategies at Sharpe 0.5 that are unrelated combine to about 0.7. The most alike pair here is ${esc(nameAt(hi.a))} and ${esc(nameAt(hi.b))} (${fNum(hi.v)}); the least alike is ${esc(nameAt(lo.a))} and ${esc(nameAt(lo.b))} (${fNum(lo.v)}).`
     : "No pair of strategies has enough shared days to compare.";
-  const note = withheld ? `${withheld} ${withheld === 1 ? "strategy publishes" : "strategies publish"} no daily file (the returns would give away a single security's prices), so ${withheld === 1 ? "it has" : "they have"} no row here.` : "";
+  const note = withheld && lab.private_build ? `${withheld} ${withheld === 1 ? "strategy has" : "strategies have"} no daily returns stored for the site yet, so no row here.` : withheld ? `${withheld} ${withheld === 1 ? "strategy publishes" : "strategies publish"} no daily file (the returns would give away a single security's prices), so ${withheld === 1 ? "it has" : "they have"} no row here.` : "";
   return {
     order, ids: order.map((k) => c.ids[k]), names: order.map(nameAt), nameAt, vals, hi, lo, sentence, withheld, note, min,
     overlap: (r, cc) => c.overlap_days?.[order[r]]?.[order[cc]],

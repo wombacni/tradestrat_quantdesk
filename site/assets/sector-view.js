@@ -5,10 +5,11 @@ import { icon } from "./icons.js";
 import { linesChart } from "./charts.js";
 import { miniLine, scatterChart } from "./charts-radar.js";
 import {
-  HZ, HZL, LTABS, FAR, CAP, CAP_PHONE, state, signed, pts, chg, whole, dir, far, usual, signedTimes, less, over, loadIndex, loadFile,
+  HZ, HZL, LTABS, FAR, CAP, CAP_PHONE, state, signed, pts, chg, whole, dir, far, usual, signedTimes, less, over, loadIndex, loadFile, loadBars,
   SECTORS_HREF, sectorHref, stockHref, synthTag, codeTag, infoButton, seg, bindSeg, hzItems, gauge, noneHtml, closeNote,
   sectorLine, shownSpan, rebase, levels, times2, spanTable, ownRow, howSized,
 } from "./radar-data.js";
+import { pricesHtml, drawPrices } from "./stock-view.js";
 
 const FIVE_MKT = "1D, 1W, 1M, 3M and 1Y are 1, 5, 21, 63 and 252 trading days. Returns include dividends. “Rose” is the share of stocks with a gain, “beat the index” the share that did better than the S&amp;P 500 fund.";
 const FIVE_SEC = `1D, 1W, 1M, 3M and 1Y are 1, 5, 21, 63 and 252 trading days. Returns include dividends. Differences and own moves are in percentage points. ${howSized("the market")}`;
@@ -304,6 +305,13 @@ function show(el, idx, sec, file, tab, ctx, signal, go) {
   line();
   scatter();
   address();
+  if (idx.prices?.n) loadBars(sec.etf || sec.id).then((bars) => { // the fund's own prices, private build only
+    if (signal.aborted || !bars) return;
+    const code = sec.etf || sec.id;
+    el.insertAdjacentHTML("beforeend", pricesHtml(bars, (id, title, label, right, info, body) => `<section class="rd-block" aria-label="${title} of ${esc(code)}">
+      <div class="rd-h"><h3>${title} of ${esc(code)}</h3>${infoButton(id, label, title)}${right}</div><div class="info" id="${id}">${info}</div>${body}</section>`));
+    drawPrices(el, bars, signal);
+  });
 }
 
 const shortDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });

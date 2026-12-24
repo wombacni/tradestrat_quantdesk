@@ -511,6 +511,38 @@ def _rolling_sharpe(r: pd.Series, w: int = TD) -> pd.Series:
     return (r.rolling(w).mean() / sd.where(sd > 0)) * math.sqrt(TD)
 
 
+WEEKLY = "weekly, last trading day of the week"
+
+
+def weekly_curves(c: dict) -> dict:
+    """Daily curves cut to the weekly points (used where the daily file would be too large)."""
+    n = len(c["dates"])
+    pos = downsample_positions(pd.DatetimeIndex(c["dates"]))
+
+    def cut(v):
+        if isinstance(v, dict):
+            return {k: cut(x) for k, x in v.items()}
+        return [v[i] for i in pos] if isinstance(v, list) and len(v) == n else v
+
+    return {**cut(c), "sampling": WEEKLY + " (the daily points would make the file too large)"}
+
+
+def cost_paths(df: pd.DataFrame, blocks: dict) -> dict:
+    """Headline figures of the same path before costs, after costs and at double cost, per period.
+    ``missing`` names the paths that the record has no daily returns for."""
+    have = {k: c for k, c in (("gross", "ret_gross"), ("net", "ret"), ("double", "ret_2x"))
+            if c in df.columns and df[c].notna().any()}
+    keys = ("total_return", "cagr", "vol_ann", "sharpe_excess", "sharpe", "max_drawdown")
+    rf = df["rf"] if "rf" in df.columns else None
+    periods = {}
+    for name, b in blocks.items():
+        if b["available"]:
+            part = df.loc[b["start"]:b["end"]]
+            periods[name] = {k: {x: v for x, v in perf_stats(part[c], rf=rf).items() if x in keys}
+                             for k, c in have.items()}
+    return {"periods": periods, "missing": [k for k in ("gross", "net", "double") if k not in have]}
+
+
 def curves(
     r: pd.Series,
     b: pd.Series | None,
@@ -518,9 +550,12 @@ def curves(
     r2x: pd.Series | None,
     oos_start,
     holdout_start,
+    gross: pd.Series | None = None,
+    daily: bool = False,
 ) -> dict:
-    """Weekly curves on one date axis (the last trading day of each week, last point exact)."""
-    pos = downsample_positions(r.index)
+    """Curves on one date axis: weekly (the last trading day of each week, last point exact) or,
+    with ``daily`` (private build), every day. ``gross``: the returns before costs."""
+    pos = np.arange(len(r)) if daily else downsample_positions(r.index)
 
     def pick(s: pd.Series | None, nd: int = 4):
         if s is None:
@@ -529,7 +564,7 @@ def curves(
 
     out = {
         "dates": [_iso(d) for d in r.index[pos]],
-        "sampling": "weekly, last trading day of the week",
+        "sampling": "daily" if daily else WEEKLY,
         "oos_start": _iso(oos_start),
         "holdout_start": _iso(holdout_start),
         "growth": {
@@ -537,6 +572,7 @@ def curves(
             "benchmark": pick(growth(b)) if b is not None else None,
             "bench_ew": pick(growth(ew)) if ew is not None else None,
             "strategy_2x_cost": pick(growth(r2x)) if r2x is not None else None,
+            **({"strategy_gross": pick(growth(gross))} if gross is not None else {}),
         },
         "drawdown": {
             "strategy": pick(drawdown_series(r)),
@@ -644,6 +680,8 @@ def trades_block(
             "days",
             "entry_price",  # private trade logs only (quantdesk.private_overlay)
             "exit_price",
+            "weight",
+            "cost",
             "ret",
             "r_multiple",
             "exit_reason",
@@ -942,7 +980,11 @@ def _block(
 
 
 def build_tearsheet(
-    rec: dict, bench: pd.Series | None, benchmark_info: dict | None = None, n_boot: int = 1000
+    rec: dict,
+    bench: pd.Series | None,
+    benchmark_info: dict | None = None,
+    n_boot: int = 1000,
+    full: bool = False,
 ) -> dict:
     """The tearsheet of one strategy.
 
@@ -950,6 +992,7 @@ def build_tearsheet(
     ``bench``: daily returns of the benchmark (None: relative blocks are null).
     ``benchmark_info``: dict merged into the ``benchmark`` entry (id, label, source, synthetic,
     is_default, reason).
+    ``full`` (private build): daily points, the path before costs, and figures at all three costs.
     """
     s, df = rec["summary"], rec["returns"].sort_index().copy()
     r = df["ret"]
@@ -964,6 +1007,9 @@ def build_tearsheet(
     b = align_benchmark(bench, r.index) if bench is not None and len(bench) else None
     ew_al = ew.reindex(r.index) if ew is not None else None
     r2x = df["ret_2x"] if "ret_2x" in df.columns and df["ret_2x"].notna().any() else None
+
+    gross = (df["ret_gross"] if full and "ret_gross" in df.columns and df["ret_gross"].notna().any()
+             else None)
 
     in_sample = "oos" in df.columns and not ((df["oos"] == 1) & ~hold).any()
     reads = (s.get("holdout") or {}).get("read_count")
@@ -1093,7 +1139,7 @@ def build_tearsheet(
         },
         "headline_block": headline,
         "periods": blocks,
-        "curves": curves(r, b, ew_al, r2x, first_oos, first_hold),
+        "curves": curves(r, b, ew_al, r2x, first_oos, first_hold, gross=gross, daily=full),
         "tables": {
             "calendar_years": calendar_year_table(r, b, ew_al),
             "monthly_grid": monthly_grid(r),
@@ -1106,6 +1152,7 @@ def build_tearsheet(
         "folds": folds_view(rec.get("folds")),
         "costs": costs_view(rec.get("costs")),
         "data_notes": notes,
+        **({"cost_paths": cost_paths(df, blocks)} if full else {}),
     }
     return json_safe(out)
 

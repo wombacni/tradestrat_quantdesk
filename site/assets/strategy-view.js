@@ -218,7 +218,7 @@ function frame(el, t, { id, rest, rows, live }, ctx) {
   const avail = PERIODS.filter(([k]) => t.periods?.[k]?.available).map(([k, l]) => [k, t.periods[k].label || l]); // "In sample" comes from the record
   const headline = t.headline_block && t.periods?.[t.headline_block]?.available ? t.headline_block : avail[0]?.[0] || "full";
   let pk = periodPick[id] && t.periods?.[periodPick[id]]?.available ? periodPick[id] : headline;
-  const hasTrades = !!(t.trades && t.trades.n_trades);
+  const hasTrades = !!(t.trades && t.trades.n_trades) || !!t.no_trade_log; // a private build says so where none was stored
   const TABS = [["overview", "Overview"], ["returns", "Returns"], ["risk", "Risk"], ["robustness", "Robustness"], ...(hasTrades ? [["trades", "Trades"]] : []), ["history", "History"], ["method", "Method"], ...(live ? [["live", "Live build"]] : [])];
   const old = LIVE_SUBS.includes(rest[0]);
   const want = old ? "live" : rest[0];

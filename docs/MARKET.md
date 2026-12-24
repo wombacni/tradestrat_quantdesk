@@ -165,7 +165,8 @@ parameters `config/radar.yaml`; design and file contract in `docs/SECTOR_RADAR.m
   -10.6%, true +2.8%) and Skydance (warrants, 14 Oct 2026: stored -23.8%, true -0.1%). The build log
   lists other large falls at the open without a split record, for a human to check.
 - **Nothing raw is stored.** The cache is pushed to a public branch, so it holds figures, the last
-  close and rebased lines (start = 100, against sector or market) of listed stocks only.
+  close and rebased lines (start = 100, against sector or market) of listed stocks only. The private site
+  also has the daily prices ([HOSTING.md](HOSTING.md), "Private data").
 
 ### Measures (horizons 1, 5, 21, 63, 252 sessions)
 | Measure | Definition |

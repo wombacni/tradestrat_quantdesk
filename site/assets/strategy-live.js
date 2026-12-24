@@ -1,13 +1,14 @@
 // The live build of a strategy: the backtest of this build, signals by family, setup, research grid, returns.
-import { $$, esc, pct, sgnPct, num, fix1, cls, clamp, capCls, more, tip } from "./util.js";
+import { $$, esc, getJSON, pct, sgnPct, num, fix1, cls, clamp, capCls, more, tip } from "./util.js";
 import { icon } from "./icons.js";
 import { fmtDate, card, head, infoBtn, none, table, shortName } from "./lab-kit.js";
 import { loadLive, loadManifest, loadRuns, loadLab } from "./lab-data.js";
 import { linesChart } from "./charts.js";
+import { fullTable, fPrice } from "./full-table.js";
 import { pointsChart, heatStyle, readoutHtml } from "./charts-lab.js";
 
 const REPO = "https://github.com/wombacni/tradestrat_quantdesk";
-export const STABS = [["perf", "Performance"], ["signals", "Signals"], ["setup", "Setup"], ["research", "Research"], ["returns", "Returns"]];
+export const STABS = [["perf", "Performance"], ["signals", "Signals"], ["setup", "Setup"], ["research", "Research"], ["returns", "Returns"], ["full", "Full history"]];
 const RANGES = [["252", "1Y"], ["756", "3Y"], ["1260", "5Y"], ["all", "All"]];
 const PHONE_ROWS = 8; // long lists of the live panels show this many on a phone
 const NO_DATA = "The data for this strategy is not in this build.";
@@ -79,7 +80,8 @@ export async function renderLive(root, id, sub, { signal, onSub } = {}) {
 
 /** The page of one live file; also what the Node checks render. */
 export function content(root, d, man, sub, { signal, onSub } = {}) {
-  let cur = STABS.some(([k]) => k === sub) ? sub : "perf";
+  const tabs = STABS.filter(([k]) => k !== "full" || d.full); // only a private build has the whole history
+  let cur = tabs.some(([k]) => k === sub) ? sub : "perf";
   const m = d.metrics;
   root.innerHTML = `<div class="sd-tab">
     ${d.summary ? card("How it works", `${clamp(esc(d.summary))}${d.intraday ? `<span class="sd-tag sd-flat">Intraday · flat overnight</span>` : ""}`) : ""}
@@ -89,7 +91,7 @@ export function content(root, d, man, sub, { signal, onSub } = {}) {
       stat("Max drawdown", pct(m.max_drawdown), `Calmar ${num(m.calmar)}`, { klass: "down" }),
       stat("Volatility", pct(m.vol), `in the market ${pct(m.time_in_market, 0)} of the time`),
     ), { meta: `${fmtDate(m.start)} – ${fmtDate(m.end)}`, info: `This strategy replayed over this build's data, after ${d.cost_bps} bps costs per unit of turnover. It is a simulation on the data the strategy was designed on, not an out-of-sample test: for that, see the research record. CAGR = average yearly growth; Sharpe ratio = return per unit of risk, here with no T-bill rate taken off, so not comparable with the figures above; max drawdown = the worst fall from a peak.` })}
-    <div class="pills sd-subs" role="group" aria-label="Live build">${STABS.map(([k, l]) => `<button type="button" class="pill" data-k="${k}" aria-pressed="${k === cur}">${l}</button>`).join("")}</div>
+    <div class="pills sd-subs" role="group" aria-label="Live build">${tabs.map(([k, l]) => `<button type="button" class="pill" data-k="${k}" aria-pressed="${k === cur}">${l}</button>`).join("")}</div>
     <div class="sd-body"></div>
   </div>`;
   const body = root.querySelector(".sd-body");
@@ -458,4 +460,32 @@ function returns(root, d) {
     ${card("Positions now", d.intraday ? none("Intraday only: no position is held overnight.") : d.positions.length ? barList(d.positions.map((p) => ({ label: p.ticker, value: p.weight })), OWN, (v) => pct(v, 1)) : none("Flat"), { meta: "% of capital" })}`;
 }
 
-const PANELS = { perf, signals, setup, research, returns };
+// ------------------------------------------------------------------ the whole history (private build)
+function full(root, d, man, signal) {
+  const f = d.full, names = Object.keys(f.prices || {}), min = pct(f.min_change, 1);
+  const part = (title, index, cls, empty, info) => card(title, index ? `<div class="${cls}"></div>` : none(empty), { meta: index ? `${index.rows.toLocaleString("en-US")} rows, newest first` : "", info });
+  const flat = d.intraday ? "Intraday only: no position is held overnight." : "This strategy held nothing in this build.";
+  root.innerHTML = `
+    ${part("All trades", f.trades, "sd-ft", d.extras?.local_only ? "This build has only closing prices for the strategy, so it made no trades here." : "The strategy made no round trips in this build.", `Every round trip of the backtest in this build. ${esc(f.trade_basis)} Prices: ${esc(f.price_note)}.`)}
+    ${part("Holdings over time", f.holdings, "sd-fh", flat, `What the book was set to hold after the close of each day on which it changed: a name came in, went out or turned round, or a weight moved by ${min} of the capital or more. Smaller drifts are not listed.`)}
+    ${part("Orders", f.orders, "sd-fo", d.intraday ? "The trades above are the orders." : f.holdings ? "This strategy fills its own orders during the day: see the trades." : flat, `Every change of a weight by ${min} of the capital or more, at the close, with the cost charged for it as a share of the capital. Prices: ${esc(f.price_note)}.`)}
+    ${names.length ? card("Prices of what it held", `<select class="ft-pick" aria-label="Instrument">${names.map((t) => `<option value="${esc(t)}">${esc(man?.names?.[t] ? `${t} · ${man.names[t]}` : t)}</option>`).join("")}</select><div class="sd-fp"></div>`, { meta: `${names.length} instruments`, info: `${esc(f.price_note[0].toUpperCase() + f.price_note.slice(1))}.` }) : ""}`;
+  for (const [sel, index, label] of [[".sd-ft", f.trades, "trades"], [".sd-fh", f.holdings, "holdings"], [".sd-fo", f.orders, "orders"]]) {
+    if (index) fullTable(root.querySelector(sel), index, { signal, label });
+  }
+  const pick = root.querySelector(".ft-pick");
+  if (!pick) return;
+  let chart = null;
+  const draw = async () => {
+    const t = pick.value, host = root.querySelector(".sd-fp");
+    const p = await getJSON(`data/${f.prices[t]}`).catch(() => null);
+    if (signal.aborted || t !== pick.value) return;
+    if (!p) { host.innerHTML = none("These prices are not in this build."); chart = null; return; }
+    const data = { x: p.dates, series: [{ name: t, values: p.close, color: OWN }] };
+    if (chart) chart.redraw(data); else chart = lines(host, { ...data, fmt: fPrice, label: "Daily closes", signal });
+  };
+  pick.addEventListener("change", draw, { signal });
+  draw();
+}
+
+const PANELS = { perf, signals, setup, research, returns, full };

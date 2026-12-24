@@ -463,7 +463,8 @@ def trade_stats(log: pd.DataFrame, sizing: str = "unit") -> dict:
     }
 
 
-def run_intraday(bars: pd.DataFrame, params: dict) -> StrategyOutput:
+def run_intraday(bars: pd.DataFrame, params: dict, detail: bool = False) -> StrategyOutput:
+    """``detail``: also return the whole session log (``extras["session_log"]``)."""
     p = _p(params)
     empty = StrategyOutput(weights=pd.DataFrame(), returns=pd.Series(dtype=float),
                            extras={"kind": "opening", "n_trades": 0, "sessions": [],
@@ -495,5 +496,6 @@ def run_intraday(bars: pd.DataFrame, params: dict) -> StrategyOutput:
         extras={"kind": "opening", "n_trades": int(len(traded)), "mode": p["mode"],
                 "market": p["market"], "sizing": p["sizing"],
                 "cost_bps": cost_bps,            # average cost per side, bps of notional
-                "sessions": recent.replace({np.nan: None}).to_dict("records"), "stats": st},
+                "sessions": recent.replace({np.nan: None}).to_dict("records"), "stats": st,
+                **({"session_log": log} if detail else {})},
     )

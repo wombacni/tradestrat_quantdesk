@@ -36,27 +36,54 @@ Names only. Values are in the public repository's Settings, Secrets and variable
 ## Private data
 
 Some records publish no daily returns, because they would give away licensed prices ([RESULTS.md](RESULTS.md), "Withheld
-daily files"). Their public folder holds finished statistics (`tearsheet.json`). The missing files are in the private
-repository, under the same names:
+daily files"). Their public folder holds finished statistics (`tearsheet.json`). Others publish their daily file without the
+cost columns, or a trade log without prices, for the same reason. What is missing is in the private repository, under the
+same names:
 
 ```
 records/<run>/<strategy_id>/      beside history/snapshots/<run>/<strategy_id>/ in the public repository
   returns.csv    daily returns in the form of RESULTS.md, cost columns included
   bench.csv      daily returns of the record's own benchmark (date, ret), where it has one
-  trades.csv     trade log, with entry_price and exit_price where they are known
+  trades.csv     trade log, with entry_price, exit_price, weight and cost where they are known
   meta.json      keys that replace those of the public meta.json
 ```
 
 **How the build uses it.** `pages.yml` checks the repository out into `private_data/` and sets `QUANTDESK_PRIVATE` for the
 step "Build market overview and strategies". For a record without a public `returns.csv`, `quantdesk/private_overlay.py`
 takes the overlay's, and the full page is computed from it: curves, monthly table, histogram, stress windows, correlation row,
-line in Compare. These pages carry `"private": true` in the data. Without the overlay the build is, byte for byte, the public
-one, and the record shows its statistics only.
+line in Compare. These pages carry `"private": true` in the data. A record with a public `returns.csv` keeps it; the
+overlay adds the cost columns it lacks (only if the net returns are the same) and the trade log with prices. Without the
+overlay the build is, byte for byte, the public one, and a withheld record shows its statistics only.
+
+**What a private build shows beyond a public one.** The condition is one function, `private_overlay.is_private()`: the variable
+is set and the folder is there. Everything else in this table hangs on it.
+
+| Part of the site | Public build | Private build |
+|---|---|---|
+| Records without a public daily file | Statistics, no curve | Everything |
+| Trading costs of a record | Net and double-cost curve; some records have no cost columns | Curves before costs, after costs and at double cost, and the figures of all three per period (Robustness, "Before and after costs") |
+| Trades of a record | The 20 latest, without prices | All trades in pages, with entry and exit price, weight and cost where the log has them |
+| Points of the curves | Last trading day of each week | Every day (weekly again if a file would exceed 1.5 MB; `curves.sampling` says so) |
+| Overview of the live strategies (`manifest.json`) | Every 5th day | Every day |
+| A live strategy's page | Positions now, latest 15 to 20 trades | Also "Full history": all trades, all holdings and orders by date with prices and costs, prices of every instrument held |
+| Stocks and sector funds of the radar | Figures, last close, rebased lines for listed stocks | Also daily open, high, low, close and volume (about 27 months), and daily lines for every stock |
+| Paper board, Fills | Fills by book | Also the broker's fills with time and official close, every order and how it ended, daily costs of the model books |
+| Sources marked `display: false` (`config/data_sources.yaml`) | Used as a check only | May be the value shown. No source is marked so today, so nothing changes |
+| What does not exist | Withheld, with the reason | "Has not been stored yet", "was never computed" or "stored none" |
+
+The code is `quantdesk/full_data.py`. Its files are below `site/data/lab/trades/`, `strategies/full/` and `radar/prices/`; every
+build empties these folders first, so a public build never carries files of an earlier private one. `private_build.json` in the
+output folder tells the later step "Build paper book data", which does not see the overlay, that the build is private.
+The radar's daily bars are those its own build has downloaded after the close. They are kept in `data/cache` (the Actions
+cache, as the prices of the live strategies are), never in the `market-cache` branch, which is public. Until the first close
+run after this change the stock pages say that the prices are still to come.
 
 **How a record gets there.** Set `QUANTDESK_PRIVATE_REPO` to the local clone before the record is written; `report.write_record`,
 which every writer uses (`quantdesk/evidence.py`, `scripts/nl/bench/record.py`), then writes both folders. For records already
 written: `python scripts/private_overlay_build.py`. It finds every withheld record by rule, takes the daily path from the saved
-paths on the laptop, and writes it only if it gives the published figures again. It does not commit.
+paths on the laptop, and writes it only if it gives the published figures again. Then
+`python scripts/private_overlay_logs.py` adds the cost columns and the priced trade logs, checked against the published
+returns, cost levels and trades. Neither commits.
 
 **Safety rules, held by code and tests** (`tests/test_private_overlay.py`, `tests/test_feeds_workflow.py`):
 
