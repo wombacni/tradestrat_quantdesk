@@ -11,13 +11,19 @@ a position, while an unadjusted split would distort the ATR and range statistics
 Daily bars (an alternative to Yahoo) use ``adjustment="all"`` for OHLC + volume and a second
 ``adjustment="raw"`` request for ``close_raw``.
 
-Network access is isolated in ``_get_bars``; the rest is tested with a fake.
+The minute archive (``quantdesk/minute_archive.py``) uses ``raw_minute_bars`` instead: unadjusted
+bars, one HTTP request per page so that every page counts against one rate limiter shared by all
+worker threads, and ``asof`` for renamed companies. Only the market-data host is ever called,
+never the trading API.
+
+Network access is isolated in ``_get_bars`` and ``_get_json``; the rest is tested with a fake.
 """
 
 from __future__ import annotations
 
 import logging
 import os
+import threading
 import time
 from collections.abc import Callable, Iterator
 
@@ -31,6 +37,56 @@ NY = "America/New_York"
 SIP_DELAY = pd.Timedelta(minutes=20)    # free plan: no SIP data for the last 15 minutes
 # errors that a retry cannot fix (bad keys, plan does not include the feed / range)
 NO_RETRY_MARKERS = ("forbidden", "unauthorized", "not authorized", "subscription", "401", "403")
+# HTTP answers that a retry cannot fix (invalid symbol or parameter, keys, plan)
+NO_RETRY_STATUS = (400, 401, 403, 404, 422)
+PAGE_LIMIT = 10_000                     # most bars the API returns in one page
+RAW_COLS = ["ts", "open", "high", "low", "close", "volume", "trades", "vwap"]
+
+
+class RateLimiter:
+    """Token bucket for all threads: ``per_minute`` requests a minute, at most ``burst`` at once.
+    ``hold(seconds)`` stops everybody (after an HTTP 429)."""
+
+    def __init__(self, per_minute: float, burst: int = 5,
+                 clock: Callable[[], float] = time.monotonic,
+                 sleep: Callable[[float], None] = time.sleep):
+        self.rate, self.burst = per_minute / 60.0, float(burst)
+        self.clock, self.sleep = clock, sleep
+        self.tokens, self.last, self.until = float(burst), clock(), 0.0
+        self.lock = threading.Lock()
+
+    def take(self) -> None:
+        with self.lock:
+            now = self.clock()
+            self.tokens = min(self.burst, self.tokens + (now - self.last) * self.rate)
+            self.last = now
+            self.tokens -= 1.0                    # may go negative: the queue of waiting threads
+            wait = max(-self.tokens / self.rate if self.tokens < 0 else 0.0, self.until - now)
+        if wait > 0:
+            self.sleep(wait)
+
+    def hold(self, seconds: float) -> None:
+        with self.lock:
+            self.until = max(self.until, self.clock() + seconds)
+
+
+def alpaca_symbol(ticker: str) -> str:
+    """Share classes with a dot: BRK-B -> BRK.B."""
+    return normalise_ticker(ticker).replace("-", ".")
+
+
+def raw_bars_to_frame(rows: list[dict]) -> pd.DataFrame:
+    """Bars as the API sends them -> ``RAW_COLS``, ``ts`` naive New York time (bar start)."""
+    df = pd.DataFrame(rows, columns=["t", "o", "h", "l", "c", "v", "n", "vw"])
+    df.columns = RAW_COLS
+    ts = pd.to_datetime(df["ts"], utc=True)
+    df["ts"] = ts.dt.tz_convert(NY).dt.tz_localize(None).astype("datetime64[ns]")
+    for c in ("open", "high", "low", "close"):
+        df[c] = df[c].astype("float64")
+    df["volume"] = df["volume"].astype("float64").fillna(0).astype("int64")
+    df["trades"] = df["trades"].astype("float64").fillna(0).astype("int32")
+    df["vwap"] = df["vwap"].astype("float32")
+    return df.drop_duplicates("ts", keep="last").sort_values("ts").reset_index(drop=True)
 
 
 def bars_to_frame(df: pd.DataFrame, symbol: str) -> pd.DataFrame:
@@ -68,7 +124,8 @@ class AlpacaProvider:
                  feed: str = "sip", batch_size: int = 200, pause: float = 0.35,
                  max_retries: int = 4, backoff: float = 20.0,
                  now: Callable[[], pd.Timestamp] | None = None,
-                 sleep: Callable[[float], None] = time.sleep, **_):
+                 sleep: Callable[[float], None] = time.sleep,
+                 limiter: RateLimiter | None = None, **_):
         self.api_key = api_key or os.environ.get("ALPACA_API_KEY")
         self.secret_key = secret_key or os.environ.get("ALPACA_SECRET_KEY")
         self.feed = feed
@@ -83,6 +140,11 @@ class AlpacaProvider:
                                    "(dividends not adjusted intraday)",
                       DAILY: "Alpaca daily bars, adjustment=all; close_raw from adjustment=raw"}
         self._client_obj = None
+        self.limiter = limiter or RateLimiter(180)
+        self._local = threading.local()          # one HTTP session per thread
+        self._count = threading.Lock()
+        self.requests = self.limited = 0         # pages asked for; HTTP 429 answers
+        self.rate: dict[str, str] = {}           # rate-limit headers of the last answer
 
     def check_ready(self) -> None:
         """Raise ``MissingCredentials`` before any request if the keys are not set."""
@@ -128,6 +190,95 @@ class AlpacaProvider:
                 log.warning("alpaca request failed (%s); retry in %.0fs", exc, wait)
                 self.sleep(wait)
         raise RuntimeError("unreachable")
+
+    def _raw_client(self):
+        """This thread's client without data models; keeps the rate-limit headers it sees."""
+        if getattr(self._local, "client", None) is None:
+            self.check_ready()
+            from alpaca.data.historical import StockHistoricalDataClient
+
+            c = StockHistoricalDataClient(self.api_key, self.secret_key, raw_data=True)
+            c._retry = 0                          # retries are ours: they must pass the limiter
+
+            def note(r, *_, **__):
+                self.rate = {k.lower(): v for k, v in r.headers.items()
+                             if k.lower().startswith("x-ratelimit")}
+
+            c._session.hooks["response"].append(note)
+            self._local.client = c
+        return self._local.client
+
+    def _get_json(self, path: str, params: dict, version: str = "v2") -> dict:
+        """One GET on the market-data host = one request against the rate limit."""
+        return self._raw_client().get(path, params, api_version=version) or {}
+
+    def get_page(self, path: str, params: dict, version: str = "v2") -> dict:
+        """``_get_json`` through the shared limiter, with retries. After an HTTP 429 all threads
+        wait until the time that the answer's reset header names."""
+        for attempt in range(self.max_retries + 1):
+            self.limiter.take()
+            with self._count:
+                self.requests += 1
+            try:
+                return self._get_json(path, params, version)
+            except MissingCredentials:
+                raise
+            except Exception as exc:
+                status = getattr(exc, "status_code", None)
+                if attempt == self.max_retries or status in NO_RETRY_STATUS:
+                    raise
+                if status == 429:
+                    with self._count:
+                        self.limited += 1
+                    reset = self.rate.get("x-ratelimit-reset", "")
+                    left = int(reset) - self.now().timestamp() if reset.isdigit() else 15.0
+                    self.limiter.hold(min(max(left, 1.0), 60.0))
+                    continue
+                wait = self.backoff * 2 ** attempt
+                log.warning("alpaca request failed (%s, HTTP %s); retry in %.0fs",
+                            type(exc).__name__, status, wait)
+                self.sleep(wait)
+        raise RuntimeError("unreachable")
+
+    def raw_minute_bars(self, symbol: str, start: pd.Timestamp, end: pd.Timestamp,
+                        asof: str | None = None) -> pd.DataFrame:
+        """Unadjusted 1-minute bars of ``[start, end)`` (New York time), pre- and post-market
+        included. ``asof`` = a day on which ``symbol`` meant the company wanted: the API then
+        also returns the bars of its earlier and later symbols; ``"-"`` switches that off."""
+        s = pd.Timestamp(start).tz_localize(NY)
+        e = min(pd.Timestamp(end).tz_localize(NY) - pd.Timedelta(seconds=1), self._cap_end(None))
+        if e <= s:
+            return raw_bars_to_frame([])
+        sym = alpaca_symbol(symbol)
+        params = {"symbols": sym, "timeframe": "1Min", "adjustment": "raw", "feed": self.feed,
+                  "limit": PAGE_LIMIT, "sort": "asc",
+                  "start": s.tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "end": e.tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")}
+        if asof:
+            params["asof"] = asof
+        rows: list[dict] = []
+        while True:
+            out = self.get_page("/stocks/bars", params)
+            rows += (out.get("bars") or {}).get(sym) or []
+            token = out.get("next_page_token")
+            if not token:
+                return raw_bars_to_frame(rows)
+            params = {**params, "page_token": token}
+
+    def corporate_actions(self, symbols: list[str], start: str, end: str) -> list[dict]:
+        """All corporate actions of the symbols between two dates, one dict each with its
+        ``type`` (``forward_splits``, ``cash_dividends``, ``spin_offs``, ``name_changes``, ...)."""
+        params = {"symbols": ",".join(alpaca_symbol(x) for x in symbols), "start": start,
+                  "end": end, "limit": 1000, "sort": "asc"}
+        rows: list[dict] = []
+        while True:
+            out = self.get_page("/corporate-actions", params, "v1")
+            for kind, items in (out.get("corporate_actions") or {}).items():
+                rows += [{"type": kind, **x} for x in items]
+            token = out.get("next_page_token")
+            if not token:
+                return rows
+            params = {**params, "page_token": token}
 
     # --------------------------------------------------------------------------- logic
     def _cap_end(self, end) -> pd.Timestamp:

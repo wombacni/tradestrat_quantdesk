@@ -1,0 +1,90 @@
+# Raw 1-minute archive from Alpaca's free market data: scripts/data/alpaca_minutes.py
+# (docs/DATA.md, section "Alpaca minute bars (free)").
+
+start: "2016-01-01"            # first year Alpaca serves
+feed: sip                      # consolidated tape
+calls_per_minute: 180          # the free plan allows 200; the rest is headroom for other jobs
+workers: 6                     # threads that share that limit
+
+# 10 funds and 10 stocks to prove the pipeline: splits (AAPL, SOXL), a spin-off with a reverse split
+# (GE), renames (META, GEN), a share class, a company taken over (ATVI, TWTR), a symbol that later
+# meant something else (CA)
+sample: [SPY, QQQ, XLE, EWZ, TLT, HYG, GLD, UUP, VXX, SOXL,
+  AAPL, META, GE, GEN, BRK-B, XYL, FISV, ATVI, TWTR, CA]
+
+# Symbols a label's company traded under, where config/ticker_changes.yaml does not say it or says it
+# with a membership label that was never a trading symbol: [symbol, first day, first day no longer]
+tape:
+  AA: [[AA, null, "2016-11-01"], [AA, "2016-11-01", null]]        # Alcoa Inc, then Alcoa Corp
+  AABA: [[YHOO, null, "2017-06-19"], [AABA, "2017-06-19", null]]  # Yahoo renamed Altaba
+  AXON: [[AAXN, null, "2021-01-26"], [AXON, "2021-01-26", null]]  # Axon press release 2021-01-25
+  BHGE: [[BHI, null, "2017-07-03"]]                               # old Baker Hughes Inc
+  FOX: [[FOX, null, "2019-03-19"], [FOX, "2019-03-19", null]]     # 21st Century Fox, then Fox Corp
+  FOXA: [[FOXA, null, "2019-03-19"], [FOXA, "2019-03-19", null]]
+  SNDK: [[SNDK, null, "2016-05-13"], [SNDK, "2025-02-13", null]]  # old SanDisk, then the spin-off
+
+# first day of another company under the same label: a new ``segment`` in the loader
+new_company:
+  AA: "2016-11-01"
+  FOX: "2019-03-19"
+  FOXA: "2019-03-19"
+  SNDK: "2025-02-13"
+
+# label: [first day kept, first day no longer kept]
+cuts:
+  SPCX: ["2026-06-12", null]   # SpaceX; a fund used the symbol before
+
+# 300 US-listed funds, chosen 24 Dec 2026 from the desk's fund data (ext/etf_daily): every fund that
+# the configs name, then the four most traded of each class and the most traded of each country (more
+# than 1m USD a day), then the most traded of the rest (median dollar volume of the last year).
+# Funds on single stocks and funds without a checked class are left out. SPYM is the former SPLG.
+etfs:
+  alternative/capital_efficient: [GDE, RSST, NTSX, RSSB]
+  alternative/managed_futures: [DBMF, CTA, KMLM, WTMF]
+  alternative/multi_strategy: [PFIX, BTAL, TAIL, IVOL]
+  bond/aggregate: [AGG, BND, IUSB, FBND]
+  bond/bank_loan_clo: [JAAA, BKLN, SRLN, CLOA]
+  bond/convertible: [ICVT, CWB]
+  bond/em_debt: [EMB, EMLC, VWOB, EBND]
+  bond/floating_rate: [FLOT, FLRN, VRP]
+  bond/high_yield: [HYG, USHY, JNK, SJNK]
+  bond/international: [BNDX, IAGG, BWX, IGOV]
+  bond/investment_grade: [LQD, VCIT, VCSH, VCLT]
+  bond/leveraged_inverse: [TMF, TMV, TBT, TBF]
+  bond/mortgage: [MBB, VMBS, SPMB]
+  bond/municipal: [MUB, VTEB, SUB, HYD]
+  bond/preferred: [PFF, PGX, FPE, PFFD]
+  bond/short_term: [JPST, BSV, MINT, BIV]
+  bond/tips: [TIP, VTIP, SCHP, STIP]
+  bond/treasury_bill: [SGOV, BIL, SHV, USFR]
+  bond/treasury_intermediate: [IEF, VGIT, GOVT, IEI]
+  bond/treasury_long: [TLT, SPTL, VGLT, TLH, ZROZ]
+  bond/treasury_short: [SHY, VGSH, SCHO, SPTS]
+  commodity/agriculture: [DBA, WEAT, CORN, CANE]
+  commodity/broad: [PDBC, BCI, GSG, DBC]
+  commodity/energy: [USO, UNG, BNO, DBO, DBE]
+  commodity/industrial_metal: [CPER, DBB]
+  commodity/leveraged_inverse: [AGQ, UGL, BOIL, UCO]
+  commodity/precious_metal: [GLD, SLV, IAU, GLDM, PPLT]
+  crypto/spot_or_futures: [IBIT, BITO, ETHA, FBTC]
+  currency/single: [FXE, FXY, FXF, FXB]
+  currency/usd_index: [UUP, USDU, UDN]
+  equity/broad: [SPY, QQQ, IWM, VOO, IVV, DIA, RSP, VTI, QQQM, SPYM, SCHX, ITOT, IWB, IWV]
+  equity/country: [EWY, EWZ, FXI, KWEB, EWT, EWJ, INDA, ASHR, MCHI, EWC, EWW, EWA, EWH, EWU, EWG, EWL, EWS,
+    ECH, KSA, EWP, EWI, EPOL, EWQ, ARGT, EIDO, EZA, VNM, EIS, TUR, EWD, EWM, EWN, COLO, GREK, UAE, EPU, THD,
+    EPHE, ENOR, EWO]
+  equity/factor: [SCHD, MTUM, VIG, QUAL, SPMO, USMV, SPLV, DVY, SPHB]
+  equity/industry: [SMH, SOXX, GDX, XBI, IGV, KRE, GDXJ, XOP, ARKK, XRT, IBB, COPX, XME, XHB, ITB, ITA, URA,
+    OIH, CIBR, IHI, SIL, KBE, ICLN, JETS, PAVE, KIE, FDN, AMLP, XAR, TAN, IYT, SKYY, PBW, MOO, HACK, LIT,
+    IXJ, IAI, XES, EXI, KXI, XPH, JXI, MXI, RXI]
+  equity/international_broad: [EEM, EFA, IEFA, IEMG, VEA, VWO, VXUS, VT, ACWI, VEU]
+  equity/leveraged_inverse: [SOXL, TQQQ, SQQQ, SOXS, TZA, SPXL, KORU, QID, QLD, TNA, UPRO, SPXS, SPXU, PSQ,
+    RWM, SH, USD]
+  equity/region: [VGK, ILF, FEZ, EZU]
+  equity/sector: [XLE, XLF, XLK, XLV, XLI, XLP, XLU, XLY, XLC, XLB, VGT, XLRE]
+  equity/size: [IJH, IJR, MDY, VTWO, VO, VB]
+  equity/style: [IWF, VTV, VUG, IWD, SPYG, SCHG, IVW, IVE, IWO, IWN]
+  infrastructure/listed: [IGF, NFRA, GII]
+  option_overlay/option_income: [JEPQ, QQQI, JEPI, SPYI]
+  real_estate/reit: [IYR, VNQ, SCHH, REET, REM]
+  volatility/vix_futures: [VXX, UVXY, UVIX, SVXY, VIXY]
