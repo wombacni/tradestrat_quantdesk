@@ -1,0 +1,7 @@
+model,target,between_years
+linear,return,0.0415427
+linear,winner,0.31905724
+net,return,-0.047272727
+net,winner,0.30666667
+trees,return,0.049476584
+trees,winner,0.26626263
