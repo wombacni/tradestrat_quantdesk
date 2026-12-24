@@ -227,7 +227,7 @@ daily path), synthetic, dates (last 400 sessions up to asof), starts: {1y, ytd},
 1 on dates}, strategies: [{id, name, family, verdict, advice, tradable, variant_of, end, daily, path (growth of 1
 on dates, null outside the record) or null, periods: {1y, ytd: {from, days, ret, vol, mdd, spy} or null}}]}`.
 A record whose daily file is withheld ([RESULTS.md](RESULTS.md)) has no path; it gets only the year-to-date
-return its tearsheet already publishes.
+return its tearsheet already publishes. With the private overlay (below, "Withheld records") it has a path.
 
 ## Globe and exchanges
 
@@ -437,6 +437,11 @@ Top-level keys: `schema_version`, `id`, `info`, `meta`, `benchmark`, `windows`, 
 the author wrote them. **Withheld records** (`daily_file` false) have `daily_withheld: true`, a
 `withheld_note`, `curves: null`, `tables.monthly_grid` and `tables.monthly_histogram` null and
 `regimes.stress: []`; the index row has no `spark_oos_growth` and no correlation row.
+When the build has the private overlay (`QUANTDESK_PRIVATE`, [HOSTING.md](HOSTING.md)), the tearsheet of
+such a record is computed from the overlay's daily file and is complete: no `daily_withheld`,
+`daily_file: true` and `private: true` in the tearsheet and in the index row, a correlation row, a path in
+`compare.json`, and `entry_price` and `exit_price` in `trades.recent` where the log holds them. Without the
+overlay these keys do not exist.
 
 **`meta`** (any key may be missing): `command` (string, how to reproduce), `known_biases` (array of
 strings), `data_source`, `returns_source` (which series `ret` is), `trades_scope` (string),

@@ -3,7 +3,8 @@
 Built from the same committed records as lab.json and written beside it. A record with
 ``returns.csv`` gets its net growth of 1 over the last ``SESSIONS`` sessions and figures per period.
 A record whose daily file is withheld (docs/RESULTS.md, "Withheld daily files") gets no path; only
-its year-to-date return, which its tearsheet already publishes. SPY and QQQ are the series the build
+its year-to-date return, which its tearsheet already publishes, unless the build has the private
+overlay (``quantdesk.private_overlay``). SPY and QQQ are the series the build
 loads for the tearsheets.
 """
 
@@ -13,7 +14,7 @@ import math
 
 import pandas as pd
 
-from . import report
+from . import private_overlay
 
 SCHEMA = 1
 SESSIONS = 400
@@ -100,7 +101,7 @@ def build(rows: list[dict], folders: dict, benchmarks: dict | None = None) -> di
     record}; ``benchmarks``: as for :func:`quantdesk.lab.build_all`."""
     bsrc = benchmarks or {}
     bench = {k: v.dropna() for k, v in (bsrc.get("series") or {}).items() if k in BENCHMARKS}
-    records = {sid: report.read_record(f) for sid, f in folders.items()}
+    records = {sid: private_overlay.read_record(f) for sid, f in folders.items()}
     paths = {}
     for row in rows:
         rec = records.get(row["id"]) or {}

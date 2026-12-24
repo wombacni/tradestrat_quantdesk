@@ -136,10 +136,43 @@ jobs:
           git push -q --force origin HEAD:refs/heads/market-cache \
             || echo "::warning::could not push the market cache; the next run starts from the old one"
 
+      # Private overlay (docs/HOSTING.md, "Private data"): daily files of the records whose public
+      # snapshot holds only statistics. Used ONLY while the site is private: with PUBLIC_SITE other
+      # than "off" the build would end up on GitHub Pages. Without it the build is the public one.
+      - name: May the private overlay be used?
+        id: private
+        if: steps.fetch.outputs.noop != 'true'
+        env:
+          K: ${{ secrets.PRIVATE_DATA_KEY }}
+          PUBLIC_SITE: ${{ vars.PUBLIC_SITE }}
+        run: |
+          if [[ -z "$K" ]]; then
+            echo "on=false" >> "$GITHUB_OUTPUT"; echo "No key for the private overlay: public build."
+          elif [[ "$PUBLIC_SITE" != "off" ]]; then
+            echo "on=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Private overlay refused: the variable PUBLIC_SITE is not 'off', so this build may be published."
+          else
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check out the private overlay
+        id: overlay
+        if: steps.private.outputs.on == 'true' && vars.PUBLIC_SITE == 'off'
+        continue-on-error: true          # a lost key must not stop the site: withheld records stay withheld
+        uses: actions/checkout@v4
+        with:
+          repository: wombacni/quantdesk-private
+          ssh-key: ${{ secrets.PRIVATE_DATA_KEY }}
+          path: private_data
+          persist-credentials: false
+      - name: Warn when the private overlay is missing
+        if: steps.overlay.outcome == 'failure'
+        run: echo "::warning::The private overlay could not be checked out (deploy key?). Withheld records show statistics only."
+
       - name: Build market overview and strategies
         if: steps.fetch.outputs.noop != 'true'
         env:
           MODE: ${{ steps.mode.outputs.mode }}
+          QUANTDESK_PRIVATE: ${{ vars.PUBLIC_SITE == 'off' && steps.overlay.outcome == 'success' && 'private_data' || '' }}
         run: |
           EXTRA=""
           if [[ "$MODE" == "close" ]]; then EXTRA="--record-history history/metrics.csv --research"; fi

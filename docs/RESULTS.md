@@ -42,6 +42,12 @@ instrument at a time, so a book that is mostly two near-identical securities pas
 only where the record supplies its holdings (`meta.disclosure.checked`); calendar-year and drawdown
 figures are still published.
 
+The withheld daily file is not lost: it goes to the private repository, and the private site shows the
+record in full ([HOSTING.md](HOSTING.md), "Private data"). Set `QUANTDESK_PRIVATE_REPO` to the local clone
+before writing the record; the public folder is the same with or without it. `write_record(private=...)`
+takes what only the private clone may hold: `returns` with the cost columns, `trades` with prices
+(`entry_price`, `exit_price`), `meta`. The rule above decides only what is public and stays as it is.
+
 ## One convention for all records
 
 `quantdesk/evidence.py` computes every number of a corrected record from one path:

@@ -642,6 +642,8 @@ def trades_block(
             "entry_date",
             "exit_date",
             "days",
+            "entry_price",  # private trade logs only (quantdesk.private_overlay)
+            "exit_price",
             "ret",
             "r_multiple",
             "exit_reason",

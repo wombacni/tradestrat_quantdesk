@@ -137,7 +137,7 @@ async function open(el, params, ctx) {
 
   el.innerHTML = `<div class="cmp">
     <p class="cmp-say">Backtest records, not the paper account. Each record ends on the date shown. A strategy not marked Passed did not pass the desk's bar; the tag beside it is the advice. ${infoBtn("cmp-about", "Compare strategies")}</p>
-    <div class="info" id="cmp-about"><p>Net daily returns of each research record, after its assumed costs, up to ${dLong(d.asof)} at the latest. A period starts at the last close on or before a year ago, or at the last close of last year. Minus SPY compares the same days. A record whose daily returns would give away one instrument's prices has no daily path: it shows its year-to-date return where its figures hold one, and no line.</p><p>${TWO_JUDGMENTS}</p></div>
+    <div class="info" id="cmp-about"><p>Net daily returns of each research record, after its assumed costs, up to ${dLong(d.asof)} at the latest. A period starts at the last close on or before a year ago, or at the last close of last year. Minus SPY compares the same days.${d.strategies.some((s) => !s.daily) ? " A record whose daily returns would give away one instrument's prices has no daily path: it shows its year-to-date return where its figures hold one, and no line." : ""}</p><p>${TWO_JUDGMENTS}</p></div>
     <div class="cmp-main">
       <div class="seg" role="group" aria-label="Period">${Object.entries(PERIODS).map(([k, l]) => `<button type="button" data-p="${k}" aria-pressed="${k === period}"><span>${l}</span></button>`).join("")}</div>
       <div class="readout cmp-read"></div>
