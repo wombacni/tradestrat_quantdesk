@@ -5,6 +5,7 @@ import { loadMarket, dataMoment, srcMark, srcFlags, flagText } from "./market-da
 import { priceTime } from "./lead.js";
 import { rotationMap, linesChart, legendToggles } from "./charts.js";
 import { failed } from "./tiles.js";
+import { tickerHtml } from "./tickers.js";
 
 const MAP_INFO = "Right = the sector is beating the S&P 500 on trend. Up = that lead is growing. Sectors usually cycle clockwise: Improving → Leading → Weakening → Lagging. The faint trail shows the past weeks. Tap a sector to hold its tooltip.";
 const FLOW_INFO = "Ranked by the return of the last session vs the S&P 500 plus the change in share of sector dollar volume (percentage points vs 20-day average). Activity = volume vs normal for this time of day.";
@@ -68,7 +69,7 @@ function flowsHtml(m) {
     <div class="list">${rows.map((s) => {
       const act = s.tod_rvol ?? s.rvol;
       return `<a class="lrow rt-flow" href="#/markets/${encodeURIComponent(s.ticker)}">
-        <span class="rt-nm">${marker(s.quadrant)}<span><span class="nm">${esc(shortName(m, s.ticker))}</span><span class="sub mono">${esc(s.ticker)} · ${esc(s.quadrant)}</span></span></span>
+        <span class="rt-nm">${marker(s.quadrant)}<span><span class="nm">${esc(shortName(m, s.ticker))}</span><span class="sub mono">${tickerHtml(s.ticker)} · ${esc(s.quadrant)}</span></span></span>
         <span class="n mono ${cls(s.rel_1d)}">${sgnPct(s.rel_1d, 2)}<small><span class="sr">5 days </span><span aria-hidden="true">5D </span>${sgnPct(s.rel_5d)}</small></span>
         <span class="n mono ${s.shift != null && Math.abs(s.shift * 100) >= 0.05 ? cls(s.shift) : ""}"><span class="sr">share </span>${s.shift == null ? "–" : `${sgn(s.shift * 100)}pp`}</span>
         <span class="n mono ${act >= 1.5 ? "rt-busy" : "sec"}"><span class="sr">activity </span>${num(act, 1)}×</span></a>`;

@@ -1,0 +1,524 @@
+# Company names of the S&P 500 and Nasdaq-100 members, so that every build has them.
+# Written 2026-12-24 by scripts/member_names.py from data the build already fetches: the sector
+# radar's member table (iShares holdings of 2026-12-21, NASDAQ Trader names) and, for the other
+# Nasdaq-100 members, the symbol list of iShares and NASDAQ Trader in the local store.
+A: Agilent Technologies
+AAPL: Apple
+ABBV: AbbVie
+ABNB: Airbnb
+ABT: Abbott
+ACGL: Arch Capital
+ACN: Accenture
+ADBE: Adobe
+ADI: Analog Devices
+ADM: Archer-Daniels-Midland
+ADP: ADP
+ADSK: Autodesk
+AEE: Ameren
+AEP: American Electric Power
+AFL: Aflac
+AIG: AIG
+AIZ: Assurant
+AJG: Arthur J. Gallagher
+AKAM: Akamai Technologies
+ALAB: Astera Labs
+ALB: Albemarle
+ALGN: Align Technology
+ALL: Allstate
+ALLE: Allegion
+AMAT: Applied Materials
+AMCR: Amcor
+AMD: AMD
+AME: AMETEK
+AMGN: Amgen
+AMP: Ameriprise Financial
+AMT: American Tower
+AMZN: Amazon
+ANET: Arista Networks
+ANT: Anthropic
+AON: Aon
+AOS: A.O. Smith
+APA: APA
+APD: Air Products
+APH: Amphenol
+APO: Apollo Global Management
+APP: AppLovin
+APTV: Aptiv
+ARE: Alexandria Real Estate Equities RE
+ARES: Ares Management
+ARM: Arm
+ASML: ASML
+ATO: Atmos Energy
+AVGO: Broadcom
+AVY: Avery Dennison
+AWK: American Water Works
+AXON: Axon Enterprise
+AXP: American Express
+AZO: AutoZone
+BA: Boeing
+BAC: Bank of America
+BALL: Ball
+BAX: Baxter International
+BBY: Best Buy
+BDX: Becton Dickinson
+BE: Bloom Energy
+BEN: Franklin Templeton
+BF-B: Brown-Forman
+BG: Bunge
+BIIB: Biogen
+BKNG: Booking
+BKR: Baker Hughes
+BLK: BlackRock
+BMY: Bristol-Myers Squibb
+BNY: BNY
+BR: Broadridge Financial Solutions
+BRK-B: Berkshire Hathaway
+BRO: Brown & Brown
+BSX: Boston Scientific
+BX: Blackstone
+BXP: BXP
+C: Citigroup
+CAH: Cardinal Health
+CARR: Carrier Global
+CASY: Casey's
+CAT: Caterpillar
+CB: Chubb
+CBOE: Cboe Global Markets
+CBRE: CBRE
+CCEP: Coca-Cola Europacific Partners
+CCI: Crown Castle
+CCL: Carnival
+CDNS: Cadence Design Systems
+CDW: CDW
+CEG: Constellation Energy
+CF: CF Industries
+CFG: Citizens Financial
+CHD: Church & Dwight
+CHRW: C.H. Robinson Worldwide
+CHTR: Charter Communications
+CI: Cigna
+CIEN: Ciena
+CINF: Cincinnati Financial
+CL: Colgate-Palmolive
+CLX: Clorox
+CMCSA: Comcast
+CME: CME Group
+CMG: Chipotle Mexican Grill
+CMI: Cummins
+CMS: CMS Energy
+CNC: Centene
+CNP: CenterPoint Energy
+COF: Capital One
+COHR: Coherent
+COIN: Coinbase Global
+COO: Cooper Companies
+COP: ConocoPhillips
+COR: Cencora
+COST: Costco
+CPAY: Corpay
+CPRT: Copart
+CPT: Camden Property Trust
+CRH: CRH
+CRL: Charles River Labs
+CRM: Salesforce
+CRWD: CrowdStrike
+CSCO: Cisco
+CSGP: CoStar
+CSX: CSX
+CTAS: Cintas
+CTSH: Cognizant Technology Solutions
+CVNA: Carvana
+CVS: CVS Health
+CVX: Chevron
+D: Dominion Energy
+DAL: Delta Air Lines
+DASH: DoorDash
+DD: DuPont de Nemours
+DDOG: Datadog
+DE: Deere
+DECK: Deckers Outdoor
+DELL: Dell Technologies
+DG: Dollar General
+DGX: Quest Diagnostics
+DHI: D.R. Horton
+DHR: Danaher
+DIS: Walt Disney
+DLR: Digital Realty Trust
+DLTR: Dollar Tree
+DOC: Healthpeak Properties
+DOV: Dover
+DOW: Dow
+DPZ: Domino's Pizza
+DRI: Darden Restaurants
+DTE: DTE Energy
+DUK: Duke Energy
+DVA: DaVita
+DVN: Devon Energy
+DXCM: DexCom
+EBAY: eBay
+ECHO: EchoStar
+ECL: Ecolab
+ED: Consolidated Edison
+EFX: Equifax
+EG: Everest
+EIX: Edison International
+EL: Estee Lauder
+ELV: Elevance Health
+EME: EMCOR
+EMR: Emerson Electric
+EOG: EOG Resources
+EQIX: Equinix
+EQT: EQT
+ERIE: Erie Indemnity
+ES: Eversource Energy
+ESS: Essex Property Trust
+ETN: Eaton
+ETR: Entergy
+EVRG: Evergy
+EW: Edwards Lifesciences
+EXC: Exelon
+EXE: Expand Energy
+EXPD: Expeditors
+EXPE: Expedia
+EXR: Extra Space Storage
+F: Ford Motor
+FANG: Diamondback
+FAST: Fastenal
+FCX: Freeport-McMoRan
+FDS: FactSet Research Systems
+FDX: FedEx
+FDXF: FedEx Freight
+FE: FirstEnergy
+FER: Ferrovial
+FERG: Ferguson Enterprises
+FFIV: F5
+FICO: Fair Isaac
+FIS: FIS
+FISV: Fiserv
+FITB: Fifth Third Bancorp
+FIX: Comfort Systems USA
+FLEX: Flex
+FOX: Fox
+FOXA: Fox
+FRT: Federal Realty Investment Trust
+FSLR: First Solar
+FTNT: Fortinet
+FTV: Fortive
+GD: General Dynamics
+GDDY: GoDaddy
+GE: GE Aerospace
+GEHC: GE HealthCare Technologies
+GEN: Gen Digital
+GEV: GE Vernova
+GILD: Gilead Sciences
+GIS: General Mills
+GL: Globe Life
+GLW: Corning
+GM: General Motors
+GNRC: Generac
+GOOG: Alphabet
+GOOGL: Alphabet
+GPC: Genuine Parts
+GPN: Global Payments
+GRMN: Garmin
+GS: Goldman Sachs
+GWW: W.W. Grainger
+HAL: Halliburton
+HAS: Hasbro
+HBAN: Huntington Bancshares
+HCA: HCA Healthcare
+HD: Home Depot
+HIG: Hartford
+HII: Huntington Ingalls Industries
+HLT: Hilton Worldwide
+HON: Honeywell
+HONA: Honeywell Aerospace
+HOOD: Robinhood
+HPE: Hewlett Packard Enterprise
+HPQ: HP
+HRL: Hormel Foods
+HSIC: Henry Schein
+HST: Host Hotels & Resorts
+HSY: Hershey
+HUBB: Hubbell
+HUM: Humana
+HWM: Howmet Aerospace
+IBKR: Interactive Brokers
+IBM: IBM
+ICE: Intercontinental Exchange
+IDXX: IDEXX Laboratories
+IEX: IDEX
+IFF: International Flavors & Fragrances
+ILMN: Illumina
+INCY: Incyte
+INTC: Intel
+INTU: Intuit
+INVH: Invitation Homes
+IP: International Paper
+IQV: IQVIA
+IR: Ingersoll Rand
+IRM: Iron Mountain
+ISRG: Intuitive Surgical
+IT: Gartner
+ITW: Illinois Tool Works
+IVZ: Invesco
+J: Jacobs Solutions
+JBHT: J.B. Hunt
+JBL: Jabil
+JCI: Johnson Controls International
+JKHY: Jack Henry & Associates
+JNJ: Johnson & Johnson
+JPM: JPMorgan
+KDP: Keurig Dr Pepper
+KEY: KeyCorp
+KEYS: Keysight Technologies
+KHC: Kraft Heinz
+KIM: Kimco Realty
+KKR: KKR
+KLAC: KLA
+KMB: Kimberly-Clark
+KMI: Kinder Morgan
+KO: Coca-Cola
+KR: Kroger
+L: Loews
+LDOS: Leidos
+LEN: Lennar
+LH: Labcorp
+LHX: L3Harris Technologies
+LII: Lennox International
+LIN: Linde
+LITE: Lumentum
+LLY: Eli Lilly
+LMT: Lockheed Martin
+LNG: Cheniere Energy
+LNT: Alliant Energy
+LOW: Lowe's
+LRCX: Lam Research
+LULU: Lululemon
+LUV: Southwest Airlines
+LVS: Las Vegas Sands
+LYB: LyondellBasell Industries
+LYV: Live Nation Entertainment
+MA: Mastercard
+MAA: Mid-America Apartment Communities
+MAR: Marriott International
+MAS: Masco
+MCD: McDonald's
+MCHP: Microchip Technology
+MCK: McKesson
+MCO: Moody's
+MDLN: Medline
+MDLZ: Mondelez International
+MDT: Medtronic
+MELI: MercadoLibre
+MET: MetLife
+META: Meta
+MGM: MGM Resorts International
+MKC: McCormick
+MLM: Martin Marietta Materials
+MMM: 3M
+MNST: Monster Beverage
+MO: Altria
+MOS: Mosaic
+MPC: Marathon Petroleum
+MPWR: Monolithic Power Systems
+MRK: Merck
+MRNA: Moderna
+MRSH: Marsh
+MRVL: Marvell Technology
+MS: Morgan Stanley
+MSCI: MSCI
+MSFT: Microsoft
+MSI: Motorola Solutions
+MSTR: Strategy
+MTB: M&T Bank
+MTD: Mettler-Toledo International
+MU: Micron
+NBIS: Nebius
+NCLH: Norwegian Cruise Line
+NDAQ: Nasdaq
+NDSN: Nordson
+NEE: NextEra Energy
+NEM: Newmont
+NFLX: Netflix
+NI: NiSource
+NKE: Nike
+NOC: Northrop Grumman
+NOW: ServiceNow
+NRG: NRG Energy
+NSC: Norfolk Southern
+NTAP: NetApp
+NTRS: Northern Trust
+NUE: Nucor
+NVDA: Nvidia
+NVR: NVR
+NWS: News Corp
+NWSA: News Corp
+NXPI: NXP Semiconductors
+O: Realty Income
+ODFL: Old Dominion Freight Line
+OKE: ONEOK
+OKTA: Okta
+OMC: Omnicom
+'ON': ON Semiconductor
+ORCL: Oracle
+ORLY: O'Reilly Automotive
+OTIS: Otis Worldwide
+OXY: Occidental
+P: Everpure
+PANW: Palo Alto Networks
+PAYX: Paychex
+PCAR: PACCAR
+PCG: PG&E
+PDD: PDD
+PEG: PSEG
+PEP: PepsiCo
+PFE: Pfizer
+PFG: Principal Financial
+PG: Procter & Gamble
+PGR: Progressive
+PH: Parker-Hannifin
+PHM: PulteGroup
+PKG: Packaging Corporation of America
+PLD: Prologis
+PLTR: Palantir
+PM: Philip Morris
+PNC: PNC Financial Services
+PNR: Pentair
+PNW: Pinnacle West Capital
+PODD: Insulet
+PPG: PPG Industries
+PPL: PPL
+PRU: Prudential Financial
+PSA: Public Storage
+PSX: Phillips 66
+PTC: PTC
+PWR: Quanta Services
+PYPL: PayPal
+Q: Qnity Electronics
+QCOM: Qualcomm
+RCL: Royal Caribbean Cruises
+RDDT: Reddit
+REG: Regency Centers
+REGN: Regeneron Pharmaceuticals
+RF: Regions Financial
+RJF: Raymond James Financial
+RKLB: Rocket Lab
+RKT: Rocket Companies
+RL: Ralph Lauren
+RMD: ResMed
+ROIV: Roivant Sciences
+ROK: Rockwell Automation
+ROL: Rollins
+ROP: Roper Technologies
+ROST: Ross Stores
+RSG: Republic Services
+RTX: RTX
+RVTY: Revvity
+SBAC: SBA Communications
+SBUX: Starbucks
+SCHW: Charles Schwab
+SHOP: Shopify
+SHW: Sherwin-Williams
+SJM: J.M. Smucker
+SKYD: Skydance
+SLB: SLB
+SMCI: Super Micro Computer
+SN: SharkNinja
+SNA: Snap-on
+SNDK: Sandisk
+SNPS: Synopsys
+SO: Southern
+SOLV: Solventum
+SPCX: SpaceX
+SPG: Simon Property Group
+SPGI: S&P Global
+SRE: Sempra
+STE: STERIS
+STLD: Steel Dynamics
+STT: State Street
+STX: Seagate Technology
+STZ: Constellation Brands
+SW: Smurfit WestRock
+SWK: Stanley Black & Decker
+SWKS: Skyworks Solutions
+SYF: Synchrony Financial
+SYK: Stryker
+SYY: Sysco
+T: AT&T
+TDG: TransDigm
+TDY: Teledyne Technologies
+TEL: TE Connectivity
+TER: Teradyne
+TFC: Truist Financial
+TGT: Target
+TJX: TJX
+TKO: TKO
+TMO: Thermo Fisher
+TMUS: T-Mobile
+TPL: Texas Pacific Land
+TPR: Tapestry
+TRGP: Targa Resources
+TRI: Thomson Reuters
+TRMB: Trimble
+TROW: T. Rowe Price
+TRV: Travelers
+TSCO: Tractor Supply
+TSLA: Tesla
+TSN: Tyson Foods
+TT: Trane Technologies
+TTWO: Take-Two Interactive Software
+TWLO: Twilio
+TXN: Texas Instruments
+TXT: Textron
+TYL: Tyler Technologies
+UAL: United Airlines
+UBER: Uber
+UDR: UDR
+UHS: Universal Health Services
+ULTA: Ulta Beauty
+UNH: UnitedHealth
+UNP: Union Pacific
+UPS: UPS
+URI: United Rentals
+USB: U.S. Bancorp
+V: Visa
+VEEV: Veeva Systems
+VICI: VICI Properties
+VLO: Valero
+VLTO: Veralto
+VMC: Vulcan Materials
+VMRK: Vivmark Residential
+VRSK: Verisk Analytics
+VRSN: VeriSign
+VRT: Vertiv
+VRTX: Vertex Pharmaceuticals
+VST: Vistra
+VTR: Ventas
+VTRS: Viatris
+VYLR: Vylor
+VZ: Verizon Communications
+WAB: Wabtec
+WAT: Waters
+WDAY: Workday
+WDC: Western Digital
+WEC: WEC Energy
+WELL: Welltower
+WFC: Wells Fargo
+WM: Waste Management
+WMB: Williams
+WMT: Walmart
+WRB: W. R. Berkley
+WSM: Williams-Sonoma
+WST: West Pharmaceutical
+WTW: Willis Towers Watson
+WY: Weyerhaeuser
+WYNN: Wynn Resorts
+XEL: Xcel Energy
+XOM: Exxon Mobil
+XYL: Xylem
+XYZ: Block
+YUM: Yum! Brands
+ZBH: Zimmer Biomet
+ZBRA: Zebra Technologies
+ZTS: Zoetis

@@ -9,6 +9,7 @@ import {
   loadPaper, PAPER_TAG, NOTE, APPROVAL, EXPLAIN, bookLabel, shortBook, isPending, hasRows, startWord, returnsOf, tone, bookSeries,
   holdingsOf, fillsOf, sourceLine, signalLine, noteLabel,
 } from "./paper-data.js";
+import { namedHtml, tickerHtml } from "./tickers.js";
 
 const BUILD = "It is written by <code>python -m quantdesk.paper build</code>.";
 const FILL_ROWS = 10;
@@ -28,13 +29,13 @@ function figures(b) {
 function costs(c) {
   if (isNum(c)) return `${c} bp per side`;
   const e = Object.entries(c || {});
-  return e.length ? e.map(([s, v]) => `${esc(s)} ${esc(v)} bp`).join(", ") + " per side" : "–";
+  return e.length ? e.map(([s, v]) => `${tickerHtml(s)} ${esc(v)} bp`).join(", ") + " per side" : "–";
 }
 
 /** Before the first close: what is already known about the book. */
 function facts(b) {
   const rows = [
-    ["Measured against", esc(b.benchmark)],
+    ["Measured against", tickerHtml(b.benchmark)],
     ["Share of the account", isNum(b.sleeve) ? `${fPct(b.sleeve, 1)} at the start` : "–"],
     ["Costs in the model", costs(b.model?.cost_bps)],
   ];
@@ -44,8 +45,8 @@ function facts(b) {
 function signals(b) {
   const s = b.signals || {};
   let out = `<p class="pv-sig">${signalLine(b)}</p>`;
-  if (s.signals) out += table({ head: ["ETF", "IBS", "Rule says"], rows: s.signals.map((x) => ({ cells: [`<b>${esc(x.symbol)}</b>`, fNum(x.ibs, 2), x.entry ? '<span class="hot">buy (IBS below the entry level)</span>' : x.hold ? "hold" : "flat"] })) });
-  else if (s.target) out += table({ head: ["Target symbol", "Weight"], rows: s.target.map((x) => ({ cells: [`<b>${esc(x.symbol)}</b>`, fPct(x.weight, 0)] })) });
+  if (s.signals) out += table({ head: ["ETF", "IBS", "Rule says"], rows: s.signals.map((x) => ({ cells: [namedHtml(x.symbol), fNum(x.ibs, 2), x.entry ? '<span class="hot">buy (IBS below the entry level)</span>' : x.hold ? "hold" : "flat"] })) });
+  else if (s.target) out += table({ head: ["Target symbol", "Weight"], rows: s.target.map((x) => ({ cells: [namedHtml(x.symbol), fPct(x.weight, 0)] })) });
   if (b.sub_sleeves?.length) out += table({ head: ["Sub-sleeve", "Share of the book"], align: ["l", "r"], rows: b.sub_sleeves.map((x) => ({ cells: [`<b>${esc(x.component)}</b>`, fPct(x.weight, 1)] })) });
   return out;
 }
@@ -53,7 +54,7 @@ function signals(b) {
 function holdings(b) {
   const hold = holdingsOf(b);
   return hold.length
-    ? table({ head: ["Symbol", "Target (model)", "In the account", "Shares held"], rows: hold.map((h) => ({ cells: [`<b>${esc(h.symbol)}</b>`, fPct(h.model, 1), b.alpaca && h.qty == null ? "not held" : fPct(h.alpaca, 1), thousands(b.alpaca ? h.qty ?? 0 : null)] })) })
+    ? table({ cls: "pv-hold", head: ["Symbol", "Target (model)", "In the account", "Shares held"], rows: hold.map((h) => ({ cells: [namedHtml(h.symbol), fPct(h.model, 1), b.alpaca && h.qty == null ? "not held" : fPct(h.alpaca, 1), thousands(b.alpaca ? h.qty ?? 0 : null)] })) })
     : none("No positions: the book is in cash.");
 }
 
@@ -61,19 +62,19 @@ function fillTable(fills) {
   if (!fills.length) return none("No fills yet.");
   const btn = more("pv-bf", fills.length, FILL_ROWS);
   return table({
-    head: ["Date", "Symbol", "Side", "Qty", "How", "Slippage"], align: ["l", "l", "l", "r", "l", "r"],
-    rows: fills.map((f, i) => ({ cls: capCls(i, FILL_ROWS), grp: "pv-bf", cells: [dShort(f.date), `<b>${esc(f.symbol)}</b>`, esc(f.side), thousands(f.qty), f.kind === "cross" ? "crossed at the close" : "market order", isNum(f.slippage_bp) ? `${fNum(f.slippage_bp, 1)} bp` : "–"] })),
+    cls: "pv-bfills", head: ["Date", "Symbol", "Side", "Qty", "How", "Slippage"], align: ["l", "l", "l", "r", "l", "r"],
+    rows: fills.map((f, i) => ({ cls: capCls(i, FILL_ROWS), grp: "pv-bf", cells: [dShort(f.date), namedHtml(f.symbol), esc(f.side), thousands(f.qty), f.kind === "cross" ? "crossed at the close" : "market order", isNum(f.slippage_bp) ? `${fNum(f.slippage_bp, 1)} bp` : "–"] })),
   }) + (btn ? `<div class="more-wrap">${btn}</div>` : "");
 }
 
 function leaders(list) {
   return table({
-    cls: "lead", head: ["#", "Symbol", "Momentum score", "Near 52-week high", "In the book"], align: ["l", "l", "r", "r", "r"],
+    cls: "lead pv-leaders", head: ["#", "Symbol", "Momentum score", "Near 52-week high", "In the book"], align: ["l", "l", "r", "r", "r"],
     rows: list.map((l) => {
       const score = l.score ?? l.score_6_1;
       return {
         cls: l.in_book ? "pv-held" : "",
-        cells: [esc(l.rank), `<b>${esc(l.symbol)}</b>`, `<span class="${dir(score)}">${fSgnPct(score, 0)}</span>`,
+        cells: [esc(l.rank), namedHtml(l.symbol), `<span class="${dir(score)}">${fSgnPct(score, 0)}</span>`,
           `<span class="pv-hibar" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, (l.high_52w ?? 0) * 100))}%"></i></span> ${isNum(l.high_52w) ? fPct(l.high_52w, 0) : "–"}`,
           l.in_book ? '<span class="tagb">held</span>' : ""],
       };

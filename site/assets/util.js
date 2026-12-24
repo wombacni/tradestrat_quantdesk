@@ -169,6 +169,7 @@ const HOVER_TRIGGER = "[data-tip], [data-tip-html]";
 const isSheet = () => matchMedia("(max-width: 759px), (pointer: coarse)").matches;
 let pop = null, scrim = null, cur = null; // cur: { anchor, sheet, hover }
 let hideTimer = 0, hoverTimer = 0, leaveTimer = 0, placeFrame = 0, wired = false;
+let eatClick = 0; // a finger that only closes a small box must not open what lies under it
 
 /** Swipe a bottom sheet down by its handle to close it (a tap on a .grab / .ipop-grab handle closes too). */
 export function bindSheetDrag(sheetEl, close, handleSelector = ".grab") {
@@ -283,7 +284,9 @@ function place() {
   pop.style.left = `${Math.max(m, Math.min(left, vw - m - w))}px`;
 }
 function follow(e) {
-  if (!cur || cur.sheet || placeFrame || (e?.target && pop.contains(e.target))) return;
+  if (!cur || cur.sheet || (e?.target && pop.contains(e.target))) return;
+  if (cur.anchored && e?.type === "scroll") { closeInfo({ focus: false }); return; }
+  if (placeFrame) return;
   placeFrame = requestAnimationFrame(() => {
     placeFrame = 0;
     if (!cur || cur.sheet) return;
@@ -293,18 +296,19 @@ function follow(e) {
 }
 
 /** Show an explanation. `title` is plain text, `html` comes from our own templates. */
-export function openInfo({ title = "Explanation", html = "", anchor = null, hover = false } = {}) {
+export function openInfo({ title = "Explanation", html = "", anchor = null, hover = false, anchored = false } = {}) {
   initInfo();
   build();
   clearTimeout(hideTimer); clearTimeout(leaveTimer); clearTimeout(hoverTimer);
   if (anchor && pop.contains(anchor)) anchor = cur?.anchor ?? null; // a trigger inside the explanation swaps the text
-  const sheet = isSheet();
+  const sheet = !anchored && isSheet(); // `anchored`: a small box beside its trigger on every screen, gone on scroll
   if (cur && cur.anchor !== anchor) mark(cur.anchor, false);
-  cur = { anchor, sheet, hover };
+  cur = { anchor, sheet, hover, anchored };
   pop.querySelector("#ipop-t").textContent = title;
   const body = pop.querySelector(".ipop-b");
   body.innerHTML = html;
   pop.classList.toggle("sheet", sheet);
+  pop.classList.toggle("small", anchored);
   if (sheet) { pop.setAttribute("aria-modal", "true"); pop.style.top = pop.style.left = pop.style.maxHeight = ""; }
   else pop.removeAttribute("aria-modal");
   pop.hidden = false;
@@ -396,6 +400,7 @@ function toggleMore(btn) {
 }
 
 function onClick(e) {
+  if (e.timeStamp < eatClick) { eatClick = 0; e.preventDefault(); e.stopImmediatePropagation(); return; }
   const el = e.target.closest?.(`${TRIGGER}, .clamp-btn, button[data-more]`);
   if (!el) return;
   e.preventDefault(); // also inside a link or a clickable row
@@ -453,7 +458,11 @@ export function initInfo() {
   document.addEventListener("keydown", onSwitchKey);
   document.addEventListener("pointerdown", (e) => {
     clearTimeout(hoverTimer);
-    if (cur && !cur.sheet && !pop.contains(e.target) && !cur.anchor?.contains(e.target)) closeInfo({ focus: false });
+    eatClick = 0;
+    if (cur && !cur.sheet && !pop.contains(e.target) && !cur.anchor?.contains(e.target)) {
+      if (cur.anchored && e.pointerType !== "mouse" && !e.target.closest?.(".tk")) eatClick = e.timeStamp + 700;
+      closeInfo({ focus: false });
+    }
   }, true);
   document.addEventListener("pointerover", (e) => {
     if (e.pointerType !== "mouse") return;
@@ -473,7 +482,7 @@ export function initInfo() {
   });
   document.addEventListener("touchstart", () => {}, { passive: true }); // iOS applies :active only with a touch listener
   window.addEventListener("scroll", follow, { capture: true, passive: true });
-  window.addEventListener("resize", () => { if (cur && cur.sheet !== isSheet()) closeInfo({ focus: false }); else follow(); });
+  window.addEventListener("resize", () => { if (cur && !cur.anchored && cur.sheet !== isSheet()) closeInfo({ focus: false }); else follow(); });
   window.addEventListener("hashchange", () => closeInfo({ focus: false })); // the router closes it too
 
   const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver((list) => list.forEach(({ target }) => (target.isConnected ? fitClamp(target) : ro.unobserve(target))));

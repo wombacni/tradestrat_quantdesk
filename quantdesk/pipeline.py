@@ -21,6 +21,7 @@ import yaml
 
 from . import full_data, lab, metrics, private_overlay, radar, research, world
 from . import market as mkt
+from . import names as ticker_names
 from .backtest import run_backtest
 from .data import (
     CACHE_DIR,
@@ -546,6 +547,10 @@ def main():
         radar.for_site(args.out, args.source)
     except Exception as exc:  # never stops the site
         log.error("sector radar failed: %s", exc)
+    try:  # ticker names (quantdesk/names.py), after the radar: it has stock names
+        ticker_names.write_names(args.out)
+    except Exception as exc:  # never stops the site
+        log.error("ticker names failed: %s", exc)
     if args.skip_strategies:
         return
     m = build(args.config, args.out, args.source, args.record_history,

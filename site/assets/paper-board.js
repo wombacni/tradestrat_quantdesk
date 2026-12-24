@@ -13,6 +13,7 @@ import {
 import { bookMini, gapRows, workColumns, fillDots } from "./charts-paper.js";
 import { missingText } from "./paper-data.js";
 import { addCompareTile } from "./compare.js";
+import { namedHtml } from "./tickers.js";
 
 // ------------------------------------------------------------------ layout
 /** `n` tiles in rows of at most `per`, each row sharing the 12 columns out: [{ c, row, w }]. */
@@ -228,7 +229,7 @@ function positionsTile(t, d) {
   const a = accountOf(d), h = heldOf(d), rows = h?.rows || [];
   const un = a.unallocated.length, waiting = d.account?.open?.shares || 0;
   const said = rows.map((p) => `${p.symbol} ${shares(p.qty)}, ${usd(p.value)}`).join("; ");
-  const list = rows.slice(0, HELD_ROWS).map((p) => `<li><b>${esc(p.symbol)}</b><span class="mono">${p.qty.toLocaleString("en-US")} sh</span><span class="mono">${usd(p.value)}</span></li>`).join("");
+  const list = rows.slice(0, HELD_ROWS).map((p) => `<li>${namedHtml(p.symbol)}<span class="mono">${p.qty.toLocaleString("en-US")} sh</span><span class="mono">${usd(p.value)}</span></li>`).join("");
   return put(t, {
     title: "In the account", size: "medium", cls: "deep", href: "#/paper/positions",
     right: `<span class="mono">${rows.length}</span> ${rows.length === 1 ? "stock" : "stocks"}`,

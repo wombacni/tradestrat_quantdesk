@@ -11,6 +11,7 @@ import {
   loadPaper, PAPER_TAG, APPROVAL, EXPLAIN, bookLabel, shortBook, bookHref, isPending, statusPill,
   stateOf, closesOf, returnsOf, tone, allSeries, gapOf, investedOf, allFills, accountOf, usd, heldOf, openOf,
 } from "./paper-data.js";
+import { tickerHtml, namedHtml, nameOf } from "./tickers.js";
 
 const TABS = [["performance", "Performance"], ["shortfall", "Shortfall"], ["positions", "Positions"], ["fills", "Fills"]];
 const PENDING = "First close pending";
@@ -112,7 +113,7 @@ function shortfall(box, d) {
 // ------------------------------------------------------------------ positions: the account, then the targets
 function positions(box, d) {
   const a = accountOf(d), h = heldOf(d), byId = new Map(d.books.map((b) => [b.id, b]));
-  const nameOf = (k) => (byId.has(k) ? bookLabel(byId.get(k)) : k);
+  const bookName = (k) => (byId.has(k) ? bookLabel(byId.get(k)) : k);
   const held = h?.rows || [], waiting = openOf(d);
   if (!a.net.length && !held.length && !waiting.length && !a.crossed.length && !a.unallocated.length && a.equity == null) {
     box.innerHTML = none(stateOf(d) === "waiting" ? PENDING : "No account positions yet.");
@@ -125,21 +126,22 @@ function positions(box, d) {
     ...(h ? [{ k: "Stocks held", v: usd(h.invested), s: `${fPct(h.equity ? h.invested / h.equity : null, 1)} of the account` }, { k: "Cash", v: usd(h.cash), s: "not invested" }] : []),
     { k: "Account return", v: fSgnPct(a.ret, 2), klass: tone(a.ret), s: a.initial != null ? `since the start at ${usd(a.initial)}` : "since the start" },
   ], h ? "k4" : "");
-  const un = !a.unallocated.length ? "" : `<section class="rs-card pv-un"><p>Unallocated (broker minus books): <b class="down">${a.unallocated.map((u) => `${esc(u.symbol)} ${u.qty > 0 ? "+" : ""}${thousands(u.qty)}`).join(", ")}</b>.</p>${a.unallocatedValue == null ? "" : `<p class="pv-line">Value <b class="down mono">${usd(a.unallocatedValue)}</b></p>`}</section>`;
+  const un = !a.unallocated.length ? "" : `<section class="rs-card pv-un"><p>Unallocated (broker minus books): <b class="down">${a.unallocated.map((u) => `${tickerHtml(u.symbol)} ${u.qty > 0 ? "+" : ""}${thousands(u.qty)}`).join(", ")}</b>.</p>${a.unallocatedValue == null ? "" : `<p class="pv-line">Value <b class="down mono">${usd(a.unallocatedValue)}</b></p>`}</section>`;
   const split = (symbol, books, fmt) => {
     const e = Object.entries(books || {});
     if (!e.length) return "–";
-    const short = e.map(([k, v]) => `${esc(nameOf(k))} ${fmt(v)}`).join(" · ");
-    return tip(e.map(([k, v]) => `${nameOf(k)} ${fmt(v)}`).join("\n"), short, { title: `${symbol}, split by book`, cls: "plain pv-split" });
+    const short = e.map(([k, v]) => `${esc(bookName(k))} ${fmt(v)}`).join(" · ");
+    return tip(e.map(([k, v]) => `${bookName(k)} ${fmt(v)}`).join("\n"), short, { title: `${nameOf(symbol) ? `${symbol} · ${nameOf(symbol)}` : symbol}, split by book`, cls: "plain pv-split" });
   };
   const inAccount = !h ? "" : card("Held in the account", held.length ? table({
+    cls: "pv-held-t",
     head: ["Symbol", "Shares", "Close price", "Value", "Share of account", "Books"], align: ["l", "r", "r", "r", "r", "l"],
-    rows: held.map((p) => ({ cells: [`<b>${esc(p.symbol)}</b>`, thousands(p.qty), isNum(p.price) ? fNum(p.price, 2) : "–", usd(p.value), fPct(p.weight, 1), split(p.symbol, p.books, thousands)] })),
+    rows: held.map((p) => ({ cells: [namedHtml(p.symbol), thousands(p.qty), isNum(p.price) ? fNum(p.price, 2) : "–", usd(p.value), fPct(p.weight, 1), split(p.symbol, p.books, thousands)] })),
   }) : none("No stock held."), { meta: `broker record, close of ${dLong(day)}` });
   const unfilled = !waiting.length ? "" : card("Ordered, not filled", table({
     cls: "pv-open",
     head: ["Symbol", "Shares", "Books"], align: ["l", "r", "l"],
-    rows: waiting.map((o, i) => ({ cls: capCls(i, ROWS), grp: "pv-open", cells: [`<b>${esc(o.symbol)}</b>`, thousands(o.qty), split(o.symbol, o.books, thousands)] })),
+    rows: waiting.map((o, i) => ({ cls: capCls(i, ROWS), grp: "pv-open", cells: [namedHtml(o.symbol), thousands(o.qty), split(o.symbol, o.books, thousands)] })),
   }) + showAll("pv-open", waiting.length), { meta: "not owned; ordered again in the next session" });
   const lines = [
     a.net.length ? `What the rules want the account to be, not what it holds. ${a.net.length} names after netting.` : "",
@@ -150,13 +152,14 @@ function positions(box, d) {
     head: ["Symbol", "Target share of account", "Shares held", "Books"], align: ["l", "r", "r", "l"],
     rows: a.net.map((o, i) => ({
       cls: capCls(i, ROWS), grp: "pv-net",
-      cells: [`<b>${esc(o.symbol)}</b>${over.has(o.symbol) ? '<span class="tagb">overlap</span>' : ""}`, fPct(o.total, 1), thousands(a.positions.get(o.symbol)?.qty ?? 0), split(o.symbol, o.books, (v) => fPct(v, 1))],
+      cells: [`${namedHtml(o.symbol)}${over.has(o.symbol) ? '<span class="tagb">overlap</span>' : ""}`, fPct(o.total, 1), thousands(a.positions.get(o.symbol)?.qty ?? 0), split(o.symbol, o.books, (v) => fPct(v, 1))],
     })),
   }) + showAll("pv-net", a.net.length), { meta: "model, not holdings" });
-  const crossedNow = a.crossed.length ? `<p class="pv-line">${a.crossed.map((c) => `${esc(c.symbol)} ${thousands(c.crossed)} sh`).join(", ")} crossed between books at the last close without a market order.</p>` : "";
+  const crossedNow = a.crossed.length ? `<p class="pv-line">${a.crossed.map((c) => `${tickerHtml(c.symbol)} ${thousands(c.crossed)} sh`).join(", ")} crossed between books at the last close without a market order.</p>` : "";
   const crossed = !a.crossed.length ? "" : card("Crossed orders", table({
+    cls: "pv-cross",
     head: ["Symbol", "Bought", "Sold", "Crossed", "Net to market"],
-    rows: a.crossed.map((c) => ({ cells: [`<b>${esc(c.symbol)}</b>`, thousands(c.buy), thousands(c.sell), thousands(c.crossed), thousands(c.net)] })),
+    rows: a.crossed.map((c) => ({ cells: [namedHtml(c.symbol), thousands(c.buy), thousands(c.sell), thousands(c.crossed), thousands(c.net)] })),
   }), { meta: "last close" });
   box.innerHTML = `${figs}${un}${inAccount}${unfilled}${targets}${crossedNow}${crossed}`;
 }
@@ -166,16 +169,16 @@ function positions(box, d) {
 function accountHtml(d) {
   const f = d.full;
   if (!f) return "";
-  const part = (id, title, head, align, list, cells, info) => `<section class="rs-card"><div class="rs-h"><h3>${title}</h3>${infoBtn(id, title)}<span class="rs-meta">newest first</span></div><div class="info" id="${id}"><p>${info}</p></div>
-    ${list.length ? table({ head, align, rows: list.map((x, i) => ({ cls: capCls(i, ROWS), grp: `${id}-r`, cells: cells(x) })) }) + showAll(`${id}-r`, list.length) : none("Nothing on file yet.")}</section>`;
+  const part = (id, title, head, align, list, cells, info, cls = "") => `<section class="rs-card"><div class="rs-h"><h3>${title}</h3>${infoBtn(id, title)}<span class="rs-meta">newest first</span></div><div class="info" id="${id}"><p>${info}</p></div>
+    ${list.length ? table({ cls, head, align, rows: list.map((x, i) => ({ cls: capCls(i, ROWS), grp: `${id}-r`, cells: cells(x) })) }) + showAll(`${id}-r`, list.length) : none("Nothing on file yet.")}</section>`;
   const name = (id) => { const b = d.books.find((k) => k.id === id); return b ? bookLink(b, bookLabel(b)) : esc(id); };
   const how = { day: "market", cls: "market-on-close" }, px = (v) => (isNum(v) ? fNum(v, 2) : "–");
   return part("pv-i-bf", "Fills at the broker", ["Date", "Time", "Symbol", "Side", "Qty", "Fill price", "Official close", "Slippage"], ["l", "l", "l", "l", "r", "r", "r", "r"], f.fills,
-    (x) => [dShort(x.date), esc(x.fill_time || "–"), `<b>${esc(x.symbol)}</b>`, esc(x.side), thousands(x.qty), px(x.fill_price), px(x.ref_close), bp(x.slippage_bp)],
-    "One line per fill of the shared account, before it is split between the books. Times are New York. Slippage is measured against the official close of the day. The paper account charges no commission.")
+    (x) => [dShort(x.date), esc(x.fill_time || "–"), namedHtml(x.symbol), esc(x.side), thousands(x.qty), px(x.fill_price), px(x.ref_close), bp(x.slippage_bp)],
+    "One line per fill of the shared account, before it is split between the books. Times are New York. Slippage is measured against the official close of the day. The paper account charges no commission.", "pv-broker")
     + part("pv-i-or", "Orders", ["Date", "Symbol", "Side", "Ordered", "Filled", "How it ended", "Type"], ["l", "l", "l", "r", "r", "l", "l"], f.orders,
-      (x) => [dShort(x.date), `<b>${esc(x.symbol)}</b>`, esc(x.side), thousands(x.qty), thousands(x.filled_qty), esc(x.status || "–"), esc(how[x.time_in_force] || x.time_in_force || "–")],
-      "Every order sent to the paper account and how it ended.")
+      (x) => [dShort(x.date), namedHtml(x.symbol), esc(x.side), thousands(x.qty), thousands(x.filled_qty), esc(x.status || "–"), esc(how[x.time_in_force] || x.time_in_force || "–")],
+      "Every order sent to the paper account and how it ended.", "pv-orders")
     + part("pv-i-mc", "Costs of the model books", ["Date", "Book", "Traded", "Before costs", "Cost", "After costs"], ["l", "l", "r", "r", "r", "r"], f.model_costs,
       (x) => [dShort(x.date), name(x.book), fPct(x.turnover, 1), fPct(x.gross_ret, 2), fPct(x.cost, 3), fPct(x.ret, 2)],
       "What the rules are charged on paper: the share of the book that was traded that day, the day's return before and after the assumed cost.");
@@ -195,11 +198,11 @@ function fills(box, d) {
   const dots = !drawn.length ? "" : `<section class="well"><h3><span>Distance from the closing price</span></h3><div class="pv-dots">${viz((w, h) => fillDots(w, h, drawn, { big: true }))}</div></section>`;
   const rows = all.map((f, i) => ({
     cls: capCls(i, ROWS), grp: "pv-fills",
-    cells: [dShort(f.date), `<b>${esc(f.symbol)}</b>`, bookLink(f.book, bookLabel(f.book)), esc(f.side), thousands(f.qty), isNum(f.fill_price) ? fNum(f.fill_price, 2) : "–", f.kind === "cross" ? "crossed at the close" : "market order", bp(f.slippage_bp)],
+    cells: [dShort(f.date), namedHtml(f.symbol), bookLink(f.book, bookLabel(f.book)), esc(f.side), thousands(f.qty), isNum(f.fill_price) ? fNum(f.fill_price, 2) : "–", f.kind === "cross" ? "crossed at the close" : "market order", bp(f.slippage_bp)],
   }));
   box.innerHTML = `${figs}${dots}<section class="rs-card"><div class="rs-h"><h3>Fills</h3>${infoBtn("pv-i-fills", "Fills")}<span class="rs-meta">newest first</span></div>
     <div class="info" id="pv-i-fills"><p>${EXPLAIN.fills}</p></div>
-    ${table({ head: ["Date", "Symbol", "Book", "Side", "Qty", "Fill price", "How", "Slippage"], align: ["l", "l", "l", "l", "r", "r", "l", "r"], rows })}${showAll("pv-fills", all.length)}</section>${accountHtml(d)}`;
+    ${table({ cls: "pv-fills-t", head: ["Date", "Symbol", "Book", "Side", "Qty", "Fill price", "How", "Slippage"], align: ["l", "l", "l", "l", "r", "r", "l", "r"], rows })}${showAll("pv-fills", all.length)}</section>${accountHtml(d)}`;
 }
 
 const DRAW = { performance, shortfall, positions, fills };

@@ -7,6 +7,7 @@ import {
 } from "./market-data.js";
 import { linkedCharts, rangesChart, movesChart, normalChart, seriesChart, readAt, horizonBars } from "./charts.js";
 import { viz, mountViz } from "./viz.js";
+import { tickerHtml } from "./tickers.js";
 import { failed } from "./tiles.js";
 
 const RANGE_INFO = "Grey bands: 20-day average ±1σ and ±2σ (Bollinger). Shaded cone to the right: where price should stay over the next month with 68% (inner) and 95% (outer) probability, based on today's volatility.";
@@ -45,7 +46,7 @@ function extremes(values) {
 // ------------------------------------------------------------------ head, hero, sentence
 export function headTags(m, item) {
   const code = item.kind === "yield" ? item.sub : item.ticker.replace("^", "");
-  return [code ? `<span class="tag">${esc(code)}</span>` : "", m.synthetic ? '<span class="synth">Synthetic data</span>' : ""].filter(Boolean);
+  return [code ? `<span class="tag">${item.ticker ? tickerHtml(item.ticker, { label: code }) : esc(code)}</span>` : "", m.synthetic ? '<span class="synth">Synthetic data</span>' : ""].filter(Boolean);
 }
 
 function heroHtml(item) {

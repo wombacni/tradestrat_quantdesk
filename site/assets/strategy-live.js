@@ -3,6 +3,7 @@ import { $$, esc, getJSON, pct, sgnPct, num, fix1, cls, clamp, capCls, more, tip
 import { icon } from "./icons.js";
 import { fmtDate, card, head, infoBtn, none, table, shortName } from "./lab-kit.js";
 import { loadLive, loadManifest, loadRuns, loadLab } from "./lab-data.js";
+import { tickerHtml, namedHtml, nameOf as fullName } from "./tickers.js";
 import { linesChart } from "./charts.js";
 import { fullTable, fPrice } from "./full-table.js";
 import { pointsChart, heatStyle, readoutHtml } from "./charts-lab.js";
@@ -136,11 +137,15 @@ function perf(root, d, man, signal) {
 function signals(root, d, man, signal) {
   const panel = FAMILIES[d.extras?.kind];
   if (!panel) { root.innerHTML = none("No signal view for this strategy yet."); return; }
-  const nameOf = (t) => man?.names?.[t] || t;
-  panel(root, d, { signal, nameOf, legs: (pair) => pair.split("/").map(nameOf).join(" / ") });
+  const nameOf = (t) => man?.names?.[t] || fullName(t) || t;
+  panel(root, d, {
+    signal, nameOf, legs: (pair) => pair.split("/").map(nameOf).join(" / "),
+    legLinks: (pair) => pair.split("/").map((t) => tickerHtml(t, { label: nameOf(t) })).join(" / "),
+    tickers: (pair) => pair.split("/").map((t) => tickerHtml(t)).join("/"),
+  });
 }
 
-const assetName = (name, ticker) => `<span class="sd-nm">${esc(name)}<span class="sd-tk">${esc(ticker)}</span></span>`;
+const assetName = (name, ticker) => `<span class="sd-nm">${name === ticker ? "" : esc(name)}${tickerHtml(ticker, { cls: "sd-tk" })}</span>`;
 const main = (name, sub = "") => `<span class="sd-main">${name}${sub ? `<span class="sd-sub">${sub}</span>` : ""}</span>`;
 const rows = (html) => `<div class="sd-rows">${html}</div>`;
 const rowsHead = (cls, cells) => `<div class="sd-rhead ${cls}">${cells.map((c, i) => `<span${i ? ` class="sd-r"` : ""}>${c}</span>`).join("")}</div>`;
@@ -149,7 +154,7 @@ const tradeRow = (grp, i, n, name, sub, days, result, klass) => `<div class="sd-
 const tradeList = (grp, list, row) => `${rows(list.map((t, i) => row(t, i, list.length)).join("") || none("No trades yet."))}${capMore(grp, list.length)}`;
 const open = `<span class="up">open</span>`;
 
-function pairsPanel(root, d, { signal, legs }) {
+function pairsPanel(root, d, { signal, legs, legLinks }) {
   const x = d.extras;
   const pos = (p) => (p === 1 ? '<span class="up">Long</span>' : p === -1 ? '<span class="down">Short</span>' : '<span class="sec">Flat</span>');
   const list = x.pairs.map((p, i) => `<button type="button" class="sd-row sd-c4${capRow("sd-pairs", i, x.pairs.length)}" data-i="${i}" aria-pressed="${i === 0}">
@@ -171,7 +176,7 @@ function pairsPanel(root, d, { signal, legs }) {
   const draw = () => {
     const p = x.pairs[sel];
     $$("button[data-i]", root).forEach((r) => r.setAttribute("aria-pressed", String(+r.dataset.i === sel)));
-    root.querySelector(".sd-zt").textContent = `Spread z · ${legs(p.pair)}`;
+    root.querySelector(".sd-zt").innerHTML = `Spread z · ${legLinks(p.pair)}`;
     if (chart) { chart.redraw(data(p)); return; }
     const b = x.bands;
     chart = lines(root.querySelector(".sd-z"), { ...data(p), fmt: (v) => v.toFixed(1), label: "Spread z", signal,
@@ -187,7 +192,7 @@ function pairsPanel(root, d, { signal, legs }) {
 
 // pairs with discovery: current portfolios' pairs, formation counts, latest round trips
 const EXIT = { mean_cross: "mean", time_stop: "time", window_end: "window", stop_z: "z stop", no_price: "no price", open: "open" };
-function pairsAutoPanel(root, d, { legs }) {
+function pairsAutoPanel(root, d, { legLinks, tickers }) {
   const x = d.extras, st = x.stats, f = x.formations.at(-1) || {};
   const pos = (p) => (p === 1 ? '<span class="up">Long A</span>' : p === -1 ? '<span class="down">Short A</span>' : '<span class="sec">Flat</span>');
   const ex = st.exit_share || {};
@@ -200,10 +205,10 @@ function pairsAutoPanel(root, d, { legs }) {
     )}
     <div class="sd-pair">
     ${card("Pairs in the live portfolios", `${rowsHead("sd-c3", ["Pair", "z", "Position"])}${rows(x.active.map((p, i) => `<div class="sd-row sd-c3${capRow("sd-pa-act", i, x.active.length)}">
-        ${main(`<span class="sd-nm">${esc(legs(p.pair))}</span>`, `<span class="mono">${esc(p.pair)}</span> · β ${num(p.beta)} · half-life ${num(p.half_life, 0)} d · formed ${fmtDate(p.formation)}`)}
+        ${main(`<span class="sd-nm">${legLinks(p.pair)}</span>`, `<span class="mono">${tickers(p.pair)}</span> · β ${num(p.beta)} · half-life ${num(p.half_life, 0)} d · formed ${fmtDate(p.formation)}`)}
         <span class="sd-r ${Math.abs(p.z ?? 0) >= x.bands.entry ? "note" : ""}">${num(p.z, 1)}</span>
         <span class="sd-r">${pos(p.position)}</span></div>`).join("") || none("No pair passed the selection in the live portfolios."))}${capMore("sd-pa-act", x.active.length)}`, { meta: x.method === "coint" ? "cointegration" : "distance", info: `A new portfolio is formed every month from the past 12 months and traded for 6. Hedge ratio (β), half-life and the spread's mean and sigma are fixed at formation. z = distance of today's spread from its formation mean in formation sigmas; entry beyond ±${x.bands.entry}.` })}
-    ${card("Round trips", tradeList("sd-pa-trd", x.trades, (t, i, n) => tradeRow("sd-pa-trd", i, n, `<span class="sd-nm">${esc(legs(t.pair))}</span>`, `${fmtDate(t.entry)} → ${t.exit ? fmtDate(t.exit) : open} · ${EXIT[t.reason] || esc(t.reason)}`, t.days, sgnPct(t.ret, 1), cls(t.ret))), { meta: "latest 20" })}
+    ${card("Round trips", tradeList("sd-pa-trd", x.trades, (t, i, n) => tradeRow("sd-pa-trd", i, n, `<span class="sd-nm">${legLinks(t.pair)}</span>`, `${fmtDate(t.entry)} → ${t.exit ? fmtDate(t.exit) : open} · ${EXIT[t.reason] || esc(t.reason)}`, t.days, sgnPct(t.ret, 1), cls(t.ret))), { meta: "latest 20" })}
     </div>`;
 }
 
@@ -450,14 +455,14 @@ function barList(items, col, fmt) {
   return rows(items.map((i, k) => {
     const w = (Math.abs(i.value) / max) * (hasNeg ? 50 : 100);
     const left = hasNeg ? (i.value >= 0 ? 50 : 50 - w) : 0;
-    return `<div class="sd-row sd-bar${capRow("sd-pos", k, items.length)}">${main(`<span class="sd-nm">${esc(i.label)}</span>`)}<span class="sd-track"><i style="left:${left}%;width:${w}%;background:${hasNeg && i.value < 0 ? "var(--down)" : col}"></i></span><span class="sd-r">${fmt(i.value)}</span></div>`;
+    return `<div class="sd-row sd-bar${capRow("sd-pos", k, items.length)}">${main(`<span class="sd-nm">${i.html ?? esc(i.label)}</span>`)}<span class="sd-track"><i style="left:${left}%;width:${w}%;background:${hasNeg && i.value < 0 ? "var(--down)" : col}"></i></span><span class="sd-r">${fmt(i.value)}</span></div>`;
   }).join("")) + capMore("sd-pos", items.length);
 }
 
 function returns(root, d) {
   root.innerHTML = `
     ${card("Monthly returns", `<div class="scroll-x">${monthlyTable(d.monthly)}</div>`, { meta: "%" })}
-    ${card("Positions now", d.intraday ? none("Intraday only: no position is held overnight.") : d.positions.length ? barList(d.positions.map((p) => ({ label: p.ticker, value: p.weight })), OWN, (v) => pct(v, 1)) : none("Flat"), { meta: "% of capital" })}`;
+    ${card("Positions now", d.intraday ? none("Intraday only: no position is held overnight.") : d.positions.length ? barList(d.positions.map((p) => ({ label: p.ticker, html: namedHtml(p.ticker), value: p.weight })), OWN, (v) => pct(v, 1)) : none("Flat"), { meta: "% of capital" })}`;
 }
 
 // ------------------------------------------------------------------ the whole history (private build)
@@ -469,7 +474,7 @@ function full(root, d, man, signal) {
     ${part("All trades", f.trades, "sd-ft", d.extras?.local_only ? "This build has only closing prices for the strategy, so it made no trades here." : "The strategy made no round trips in this build.", `Every round trip of the backtest in this build. ${esc(f.trade_basis)} Prices: ${esc(f.price_note)}.`)}
     ${part("Holdings over time", f.holdings, "sd-fh", flat, `What the book was set to hold after the close of each day on which it changed: a name came in, went out or turned round, or a weight moved by ${min} of the capital or more. Smaller drifts are not listed.`)}
     ${part("Orders", f.orders, "sd-fo", d.intraday ? "The trades above are the orders." : f.holdings ? "This strategy fills its own orders during the day: see the trades." : flat, `Every change of a weight by ${min} of the capital or more, at the close, with the cost charged for it as a share of the capital. Prices: ${esc(f.price_note)}.`)}
-    ${names.length ? card("Prices of what it held", `<select class="ft-pick" aria-label="Instrument">${names.map((t) => `<option value="${esc(t)}">${esc(man?.names?.[t] ? `${t} · ${man.names[t]}` : t)}</option>`).join("")}</select><div class="sd-fp"></div>`, { meta: `${names.length} instruments`, info: `${esc(f.price_note[0].toUpperCase() + f.price_note.slice(1))}.` }) : ""}`;
+    ${names.length ? card("Prices of what it held", `<select class="ft-pick" aria-label="Instrument">${names.map((t) => `<option value="${esc(t)}">${esc(man?.names?.[t] || fullName(t) ? `${t} · ${man?.names?.[t] || fullName(t)}` : t)}</option>`).join("")}</select><div class="sd-fp"></div>`, { meta: `${names.length} instruments`, info: `${esc(f.price_note[0].toUpperCase() + f.price_note.slice(1))}.` }) : ""}`;
   for (const [sel, index, label] of [[".sd-ft", f.trades, "trades"], [".sd-fh", f.holdings, "holdings"], [".sd-fo", f.orders, "orders"]]) {
     if (index) fullTable(root.querySelector(sel), index, { signal, label });
   }

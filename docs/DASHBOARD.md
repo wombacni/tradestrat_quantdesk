@@ -213,6 +213,33 @@ closed below 760 px and open above).
   Positions tab lists what is held, what is ordered and not filled, and, separately, what the books target (model).
   A paper file that could not be loaded is tried again when the tile or board is shown again.
 
+## Ticker names (`tickers.js`, data `names.json`)
+
+Every ticker the site prints as HTML is a small button (dotted underline). A tap, click, Enter or Space opens a box
+beside it with the full name, the kind (stock, ETF, index, currency pair, crypto, future, other), for a fund what it
+tracks, and "Open its page" where the site has one. A ticker inside a link or row explains first; the link is in the
+box. The box closes on a tap outside (on a touch screen that tap does nothing else), Escape, a scroll, or a second tap;
+one is open at a time. In "In the account" and the paper tables the name stands beside or under the ticker, cut with
+an ellipsis. Scripts print tickers with `tickerHtml()`, `namedHtml()` or `pairHtml()`; the listener is delegated.
+
+Tickers that are not tappable: those drawn inside SVG charts and tile drawings, in running text and aria labels, in the
+`<select>` of the Full history tab (it shows the name) and in the rows of the pairs list, which are buttons themselves
+(the chart title above has both legs).
+
+`names.json` is written by `quantdesk/names.py` in every pipeline run: `{schema: 1, names: {symbol: {name?, kind,
+about?, page?, listed?}}}`. Sources, in this order:
+
+1. `config/instruments.yaml`: every non-stock symbol, by hand (`name`, `kind`, `about`).
+2. Stocks: `config/names.yaml`, then the sector radar's members, then `config/member_names.yaml` (today's S&P 500 and
+   Nasdaq-100, committed so that every build has them; rewritten by `python scripts/member_names.py <universe.csv>`),
+   then the exchanges' symbol directory, which the radar build keeps as `directory.json` in its cache.
+   `listed: true` marks a name taken from today's directory: an old trade may have been another company.
+
+A symbol without a name (mostly delisted stocks in old trade logs) says "No name on file".
+**To add one:** a fund, index, currency, coin or future goes into `config/instruments.yaml` (quote an `about` that has
+a comma); a stock into `config/names.yaml`. `tests/test_names.py` fails when a non-stock symbol of the configs or the
+committed trade logs has no entry.
+
 ## Compare strategies (`compare.js`, data `compare.json`)
 
 A tile across the Paper board: the three best and three worst tested strategies of the last 12 months by return
@@ -292,6 +319,7 @@ sessions as lanes. `?now=2026-12-11T14:30:00Z` previews another moment.
 | `lab-data.js` | research data and the rules that order and word it |
 | `lab-kit.js` | research formats, labels and components |
 | `paper-data.js` | every reading of `paper.json`, as figures and words |
+| `tickers.js` | what a ticker stands for: `names.json`, the ticker button and its box |
 | `charts.js` | Desk tile drawings and the linked, line and rotation charts |
 | `charts-markets.js` | Markets tile drawings |
 | `charts-radar.js` | table sparkline and stock scatter |
