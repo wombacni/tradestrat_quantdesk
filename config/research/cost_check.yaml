@@ -1,0 +1,103 @@
+# cost_check: quoted half-spreads against the desk's per-side cost assumptions.
+# scripts/research/cost_check.py, note docs/research/notes/cost_check.md. Exploratory measurement,
+# fixed before any number was read: do not tune. The `drawn:` block at the end is written by
+# `cost_check.py draw` from the seed below (the days and the stock lists).
+seed: 20261224
+data_end: "2026-12-23"
+first_year: 2018
+last_year: 2026
+days_per_year: 6              # regular full sessions (no early close)
+times: ["09:35", "10:00", "12:00", "15:40", "15:50"]
+event_times: ["09:35", "10:00", "12:00", "15:40"]
+window_seconds: 30            # quotes read before T
+fallback_seconds: 300         # used only if the first window holds no valid quote
+max_spread: 0.05              # (ask - bid) / mid at or above this is not a valid quote
+quote_limit: 1000             # newest quotes per request
+stocks_per_year: {large: 14, middle: 13, small_quintile: 13}   # large = the 20 largest
+large_rank: 20
+small_per_year: 30
+small_dollar_volume: [5.0e+6, 1.0e+8]   # median daily, previous calendar year
+small_min_price: 5.0
+events: 150
+rate: {slow: 12, fast: 170, check_seconds: 60, pattern: "alpaca_minutes.py pull", workers: 6}
+pilot: {days: 3, events: 1}
+# every ETF in config/paper.yaml and config/strategies.yaml (read 24 Dec 2026; indices left out)
+funds: [SPY, QQQ, IWM, DIA, XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY,
+        SMH, SOXX, XBI, IBB, KRE, ITB, XHB, XRT, OIH, GDX, IYT, IYR, KBE, XME, XOP,
+        EFA, AGG, EWA, EWC]
+# --- drawn (written by `cost_check.py draw`) ---
+drawn:
+  days: ['2018-01-04', '2018-02-02', '2018-07-16', '2018-08-09', '2018-08-31', '2018-09-07', '2019-01-02',
+    '2019-01-07', '2019-03-01', '2019-04-18', '2019-08-30', '2019-09-13', '2020-02-05', '2020-05-15',
+    '2020-07-01', '2020-07-02', '2020-10-07', '2020-10-12', '2021-03-16', '2021-06-09', '2021-06-14',
+    '2021-09-13', '2021-11-29', '2021-12-30', '2022-01-28', '2022-03-25', '2022-05-31', '2022-09-27',
+    '2022-11-03', '2022-12-05', '2023-02-03', '2023-04-06', '2023-06-05', '2023-09-20', '2023-10-06',
+    '2023-12-04', '2024-01-02', '2024-01-10', '2024-03-08', '2024-05-09', '2024-09-13', '2024-11-04',
+    '2025-08-05', '2025-09-10', '2025-12-03', '2025-12-08', '2025-12-23', '2025-12-29', '2026-01-30',
+    '2026-06-02', '2026-09-17', '2026-11-02', '2026-12-08', '2026-12-16']
+  stocks:
+    2018:
+      large: [AAPL, AMZN, BAC, GE, GOOG, GOOGL, INTC, JNJ, MSFT, NFLX, NVDA, T, TSLA, WFC]
+      middle: [ALL, CHKP, CMG, CPRI, DRI, EQT, MRSH, NOC, PNC, SCHW, STT, UNH, XEL]
+      small_quintile: [AOS, APH, COO, GRMN, KIM, LBTYA, NAVI, NWSA, PFG, PWR, UNM, XRX, XYL]
+      ndx: [AAPL, AMZN, CHKP, GOOG, GOOGL, INTC, LBTYA, MSFT, NFLX, NVDA, TSLA]
+    2019:
+      large: [AAPL, AMZN, BA, C, GOOG, GOOGL, INTC, JPM, META, MSFT, MU, NFLX, NVDA, TSLA]
+      middle: [ADBE, BFH, CSCO, MOS, MS, NTRS, NXPI, ORLY, RF, SHW, TRV, VFC, VRSN]
+      small_quintile: [AIZ, AOS, AVY, AWK, CBRE, CPRT, CTAS, EXR, GT, LBTYA, NI, PNR, VNO]
+      ndx: [AAPL, ADBE, AMZN, CSCO, CTAS, GOOG, GOOGL, INTC, LBTYA, META, MSFT, MU, NFLX, NVDA, NXPI,
+        ORLY, TSLA, VRSN]
+    2020:
+      large: [AAPL, AMZN, BA, DIS, GOOG, GOOGL, INTC, JPM, MSFT, MU, NFLX, UNH, V, WFC]
+      middle: [ALGN, APTV, BSX, CHRW, EXC, JNJ, MAR, MRK, NTES, OXY, TXN, WHR, WMB]
+      small_quintile: [COTY, GEN, GRMN, HWM, IEX, IPGP, IRM, LBTYA, LKQ, RHI, RMD, STE, XRX]
+      ndx: [AAPL, ALGN, AMZN, EXC, GOOG, GOOGL, INTC, LBTYA, MAR, MSFT, MU, NFLX, NTES, TXN]
+    2021:
+      large: [AMD, AMZN, BAC, C, GOOG, INTC, MA, META, MSFT, NFLX, NVDA, PYPL, TSLA, ZM]
+      middle: [ALB, AWK, BALL, BIDU, BRK-B, DLR, HBAN, HCA, LVS, MCO, NTES, PTON, SBUX]
+      small_quintile: [AOS, ATO, AVY, COO, DVA, EMN, FBIN, FOX, L, LKQ, NOV, UA, XRAY]
+      ndx: [AMD, AMZN, BIDU, FOX, GOOG, INTC, META, MSFT, NFLX, NTES, NVDA, PTON, PYPL, SBUX, TSLA, ZM]
+    2022:
+      large: [AAPL, AMD, BA, BAC, C, DIS, GOOGL, META, MRNA, NFLX, NVDA, PYPL, TSLA, V]
+      middle: [ARE, EL, GILD, ILMN, IQV, LH, MA, MSI, NEM, PSA, TEL, WY, XOM]
+      small_quintile: [ALK, BF-B, BRO, CBOE, EMN, GPC, GRMN, IR, IVZ, JKHY, PTC, PWR, WAB]
+      ndx: [AAPL, AMD, GILD, GOOGL, ILMN, META, MRNA, NFLX, NVDA, PYPL, TSLA]
+    2023:
+      large: [AMD, AMZN, CVX, GOOG, GOOGL, INTC, JPM, META, MSFT, NVDA, OXY, TSLA, V, XOM]
+      middle: [BDX, CTSH, DLR, GPC, LOW, LULU, MA, MDT, PG, RTX, TROW, TT, ZM]
+      small_quintile: [BEN, BRO, FRT, HII, HWM, IVZ, L, LW, RL, ROL, TDY, UDR, XYL]
+      ndx: [AMD, AMZN, CTSH, GOOG, GOOGL, INTC, LULU, META, MSFT, NVDA, TSLA, ZM]
+    2024:
+      large: [AMD, AMZN, AVGO, BAC, CVX, GOOG, GOOGL, INTC, JPM, LLY, META, NFLX, TSLA, XOM]
+      middle: [AZO, BIIB, CF, CNC, COR, CPRT, EIX, KO, KR, MTD, TDG, TPR, VLO]
+      small_quintile: [CBOE, CPB, FMC, INVH, IRM, LDOS, LKQ, LNT, NWSA, STE, UDR, VTR, ZBRA]
+      ndx: [AMD, AMZN, AVGO, BIIB, CPRT, GOOG, GOOGL, INTC, META, NFLX, TSLA]
+    2025:
+      large: [AMZN, AVGO, COIN, GOOGL, JPM, META, MSFT, MSTR, MU, NFLX, SMCI, TSLA, UNH, XOM]
+      middle: [ADM, AWK, BKR, CCI, EQT, EXC, FSLR, GILD, HWM, MGM, PAYX, RJF, XYZ]
+      small_quintile: [ALLE, ARE, CHRW, DVA, EPAM, FDS, GFS, HSIC, IEX, MOS, STE, TRI, VRSN]
+      ndx: [AMZN, AVGO, BKR, EXC, GFS, GILD, GOOGL, META, MSFT, MSTR, MU, NFLX, PAYX, TRI, TSLA]
+    2026:
+      large: [AAPL, AMZN, APP, AVGO, COIN, GOOGL, HOOD, LLY, MSTR, MU, ORCL, PLTR, TSLA, UNH]
+      middle: [ABNB, ACN, BX, CHTR, FTNT, HUBB, JCI, ORLY, SBAC, SYY, TSCO, VLO, ZBH]
+      small_quintile: [AKAM, ALLE, ARE, BALL, BG, EPAM, EXPD, EXR, INVH, KIM, L, LW, VLTO]
+      ndx: [AAPL, ABNB, AMZN, APP, AVGO, CHTR, FTNT, GOOGL, MSTR, MU, ORLY, PLTR, TSLA]
+  small:
+    2018: [AEO, AIN, ARCB, ATI, BBT, BPOP, CAKE, CALM, CHDN, CMPR, CORT, CPS, CPT, CRUS, IEX, IR, JBTM,
+      JKS, LGND, MDXG, NBIX, NPO, OHI, PRGS, RRX, SSL, TIMB, TREX, UPBD, VRTS]
+    2019: [ABM, AFG, ALLY, BLDR, BWXT, CNH, CRS, DJP, ENOV, ENVA, EXLS, FMX, FND, FR, FTS, HUBB, IEX,
+      IR, NNN, PAC, PFGC, RNG, RYAAY, SEDG, WEX, WK, WTS, XNET, XPRO, YPF]
+    2020: [ARLP, AU, CAR, DIOD, EAT, EDIT, EEFT, ELF, FFBC, HELE, HOS, HUN, JEF, JOYY, KYNB, LEVI, MGY,
+      PBA, PFGC, PNFP, RGA, RPM, SFIX, SSP, TGTX, TV, TW, UCTT, USPH, YELP]
+    2021: [ACB, ASH, BRC, CIEN, CNNE, CRI, EAF, ESNT, FSLR, GEO, GRFS, GTM, HCC, LBRDA, LILAK, MIDD, MMSI,
+      PJT, PZZA, REAL, SHO, SMPL, SNDR, SSRM, STC, STNE, SYNA, UHAL, USNA, VECO]
+    2022: [AMCX, AMX, API, ARMK, ARR, BCO, BMRN, CCCC, CTRN, EBS, ENS, GBCI, INGR, INSG, KB, LFUS, LMAT,
+      LPLA, MIDD, NBR, NOG, PODD, RARE, SPSC, TROX, TTEK, UNF, UNM, VIV, VOYA]
+    2023: [AAMI, ACRS, AGNT, AIT, ALKS, BOX, CBU, CNA, EXEL, FNKO, GOOS, HCC, IPI, IRTC, KD, LPX, LRN,
+      LSCC, NVCR, OII, PATK, PFGC, PTGX, RVMD, SSYS, STAA, TNK, TVTX, VRNS, WPM]
+    2024: [AESI, ARGX, AWI, BNTX, CVI, DNOW, DNP, EFOR, FLNC, FLYW, GATX, GIB, GOOS, HIW, ITT, JXN, LBRDA,
+      NNN, NVG, PENG, SFL, SKM, SNEX, SON, SVV, TMCI, TNC, UAA, ULCC, ZLAB]
+    2025: [ADUS, ANDE, APAM, ARVN, AVA, BAK, BANC, BMA, BMBL, CC, CDNA, CM, DAVA, EWBC, GCT, GVA, HTO,
+      IRDM, KT, LIVN, LOAR, LZ, PCTY, QFIN, RGLD, SIG, ST, TTE, UFPI, VSEC]
+    2026: [ALX, ANIP, ARLP, AXS, CTRI, DCOM, DQ, FBRT, FSM, FUN, IDA, KURA, LMB, MFC, MTRN, NVST, OI,
+      PCOR, ROG, RPM, RWT, SEB, SEIC, SONO, UBSI, UMBF, UPBD, WMS, WOR, WT]

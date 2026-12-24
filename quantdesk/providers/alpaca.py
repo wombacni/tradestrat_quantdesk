@@ -1,4 +1,4 @@
-"""Alpaca market data (``alpaca-py``): 1-minute and daily US stock/ETF bars.
+"""Alpaca market data (``alpaca-py``): 1-minute and daily US stock/ETF bars, and NBBO quotes.
 
 Keys come from the environment (``ALPACA_API_KEY`` / ``ALPACA_SECRET_KEY``); never put them in a
 file in this repository. A free "Basic" account can query the full consolidated (SIP) history
@@ -264,6 +264,23 @@ class AlpacaProvider:
             if not token:
                 return raw_bars_to_frame(rows)
             params = {**params, "page_token": token}
+
+    def quotes(self, symbol: str, start: pd.Timestamp, end: pd.Timestamp,
+               asof: str | None = None, limit: int = 1000) -> list[dict]:
+        """NBBO quotes of ``[start, end]`` (New York time), newest first, at most ``limit``: one
+        request, no paging. Each row has ``t`` (UTC), ``bp`` (bid) and ``ap`` (ask). ``asof`` as
+        in ``raw_minute_bars``."""
+        s = pd.Timestamp(start).tz_localize(NY)
+        e = min(pd.Timestamp(end).tz_localize(NY), self._cap_end(None))
+        if e <= s:
+            return []
+        sym = alpaca_symbol(symbol)
+        params = {"symbols": sym, "feed": self.feed, "limit": limit, "sort": "desc",
+                  "start": s.tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "end": e.tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ")}
+        if asof:
+            params["asof"] = asof
+        return (self.get_page("/stocks/quotes", params).get("quotes") or {}).get(sym) or []
 
     def corporate_actions(self, symbols: list[str], start: str, end: str) -> list[dict]:
         """All corporate actions of the symbols between two dates, one dict each with its

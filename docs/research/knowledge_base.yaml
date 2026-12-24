@@ -8826,3 +8826,50 @@ entries:
   - docs/research/next-level/prereg/earn_react_intraday.md
   - docs/research/next-level/locked_reads.csv
   - docs/research/next-level/registry.csv
+- id: x_cost_check
+  title: Quoted half-spreads against the desk's cost assumptions (exploratory measurement)
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-24'
+  family: method
+  asset_class: US ETFs and stocks
+  horizon: n/a
+  idea: Measure the quoted half-spread at five times of day for funds, index stocks, small stocks and earnings-event
+    mornings, and compare it with the per-side cost each kind of test assumes.
+  reason: A quoted half-spread is the part of the cost that can be observed; an assumption below it is too low.
+  idea_source: 'Owner, 24 Dec 2026: check whether the approximation of costs should be higher or lower.'
+  data: Alpaca free historical NBBO quotes; 34 ETFs, 40 index members and 30 small stocks a year, 150 earnings
+    events (ticker and day only)
+  period: 54 sessions 2018 to 2026 (6 a year) and 150 event mornings; 28,680 readings, 28,030 with a valid quote
+  data_read:
+  - Alpaca historical quotes, drawn symbols and days | 2018-01-04 to 2026-12-16 and event mornings | quotes only,
+    no returns
+  result: 'Median half-spread, bp a side (75th percentile): funds 0.86 (1.47), index stocks 2.36 (5.08), Nasdaq-100
+    1.62 (3.27), small stocks 8.06 (18.39), event mornings 11.03 (22.24). Too low: 2 bp intraday on the S&P 500
+    / Nasdaq-100 draw. About right: 5 bp stocks at the close (1.51), 2 bp Nasdaq-100 intraday (1.62), 15 bp event
+    mornings at 15:40 (5.15), 30/20/15 bp at 09:35/10:00/12:00 (26.68/15.22/8.66). Too high: 2 and 4 bp reversal
+    funds (0.19, 0.28), 5 bp rotation funds (0.82), 1 bp big index funds intraday (0.25), 15 bp small stocks at
+    the close (4.43).'
+  headline:
+    metric: median quoted half-spread of the S&P 500 / Nasdaq-100 draw, all times, bp a side
+    value: 2.36
+    lo: null
+    hi: null
+  benchmark: the assumed cost per side of each kind of test
+  verdict: Most assumptions are conservative or about right; 2 bp for intraday single stocks is too low for S&P
+    500 names and early in the day. Exploratory, no tier; nothing is changed.
+  failure_class: none
+  locked_read: none; quotes only, no return was read
+  trials: null
+  reopen_if: A new test depends on a cost within a factor of two of these figures, or on names, days (crises, auctions,
+    dead companies) or order sizes the draw does not cover.
+  notes: 'Not measured: market impact, fees, quote size, price improvement, the move between signal and fill, auction
+    orders, most delisted names, the names each strategy actually traded. orb_in_play and band_stocks traded Nasdaq-100
+    members only and were already Tier C; a higher cost only makes them worse.'
+  config: config/research/cost_check.yaml
+  links:
+    result: docs/research/notes/cost_check.md
+    code: scripts/research/cost_check.py
+  sources:
+  - docs/research/notes/cost_check.md
+  - config/research/cost_check.yaml
