@@ -114,6 +114,40 @@ about USD 0.24 million and 0.65 million. At the usual USD 100,000 paper account 
 are off by about 3 to 4 points on average and the core book by about 10 (worst month 25).
 `paper_books.rounding_deviation` computes the figure.
 
+## Execution log
+
+To compare execution with the model (finding 8 of `docs/research/department-review-2026-12/teams/C_execution/REPORT.md`;
+code `quantdesk/paper_log.py`; from 24 Dec 2026). It changes no order, book or older file.
+These files hold the prices of the account's own instruments on its trading days, by the owner's decision of
+24 Dec 2026; nothing else from the data providers is committed.
+
+- `gen2/trade_log/<day>-<time>.json`: a trade run that changed the day's files (orders, signals or intents). A skipped
+  run, a dry run and a rerun with nothing to do write nothing. It makes no request of its own.
+- `gen2/exec_log/<day>.json`: the close job. Each request has 8 s, all of them together 60 s; the ledger and the other
+  records are written first.
+
+A value that is not known is `null` with a short reason code (`http_403`, `timeout`, `time_budget`, `bad_response`,
+`no_fill`, `next_session_not_closed`, ...). Gaps are in basis points; positive = worse for the account, except
+`next_open_vs_fill_bp` (positive = the price then moved its way) and `feed_vs_tape_*_bp` (positive = the feed above the
+tape).
+
+| # | Field (unit) | Where | When known |
+|---|---|---|---|
+| 1 | Consolidated-tape `high`, `low`, `last` (USD) from 09:30 to the decision time, completed minute bars; `ibs`; `feed_vs_tape_high_bp`, `_low_bp`, `_last_bp` (high and low for the reversal ETFs only) | `exec_log` `symbols.<s>.tape` | close job |
+| 2 | `bid`, `ask` (USD), `half_spread_bp`, `quote_time`; IEX, not the national best | `trade_log` `quotes.<s>` | at the decision |
+| 3 | `submitted_at`, `accepted_at`, `final_at` (times); `ordered_qty`, `filled_qty`, `expired_qty` (shares); `reject_reason` (status and Alpaca code); with `mid_to_fill_bp`, `fill_vs_tape_last_bp` | `exec_log` `orders` (submit side also `trade_log` `orders`) | close job |
+| 4 | Closing auction `price` (USD), `size` (shares), `time`, `exchange`; `next_open.price` (USD); on the order `fill_vs_auction_bp`, `fill_share_of_auction` (fraction), `next_open_vs_fill_bp` | `exec_log` `symbols.<s>`, `orders` | close job; next open at the next session's close job |
+| 5 | `target_weight`, `whole_weight`, `planned_weight` (fraction of the unit's capital); `target_shares`, `whole_shares`, `planned_shares`; `price` (USD, traded symbols) | `trade_log` `targets` | at the decision |
+| 6 | Cash dividends going ex on shares held, `amount_usd` (the paper account pays none); `fee_bp`, `fee_usd`: the model's cost per side on each booking, not exchange or SEC fees | `exec_log` `dividends`, `fees` | close job |
+| 7 | `missed`, `reason` (`no_run_in_window`; a skipped run leaves no file, so no finer reason) | `exec_log` `window` | close job |
+| 8 | `gross_ret`, `net_ret` (fractions), `cost_bps_per_side`: the model book's round trips closed that day | `exec_log` `backtest_trades` | close job, on the exit day |
+
+**Filled by a later run:** `next_open` and `next_open_vs_fill_bp`, always; anything whose request failed. Each close
+job retries the files of the last 10 sessions and never overwrites a value. If no close job runs, the values stay
+`null`; the next one that does writes a file for every session since the last one on file. After 10 sessions a `null`
+stays for good. A `trade_log` is never written later: without it the quotes, `mid_to_fill_bp` and the client-side
+accept time are missing.
+
 ## Approval gate
 
 Every book block in `config/paper.yaml` has a `version`. Its **config hash** is the SHA-256 of the
