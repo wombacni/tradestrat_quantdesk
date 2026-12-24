@@ -1,0 +1,13 @@
+{
+ "rows": 78970,
+ "features": 51,
+ "family_5_holds": [],
+ "family_6_matters": [],
+ "shuffled_p_below_0.05": {
+  "linear": 0.05,
+  "net": 0.0,
+  "sequence": 0.0,
+  "trees": 0.055
+ },
+ "registry_rows": 52
+}

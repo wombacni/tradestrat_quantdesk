@@ -26,11 +26,11 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
 | Pre-registered follow-up tests | 31 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 46 | n/a |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 47 | n/a |
 | Research lines at the evidence stage (no backtest) | 5 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **240** | **0** |
+| **All entries** | **241** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -279,7 +279,7 @@ Counts:
 <!-- KB:family_counts -->
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
-| Momentum (stocks and funds ranked on past return) | 3 | 8 | 4 |  | 10 | 1 | 26 |
+| Momentum (stocks and funds ranked on past return) | 3 | 8 | 5 |  | 10 | 1 | 27 |
 | Trend (long or cash on an asset's own trend) | 1 | 5 | 1 | 1 | 2 |  | 10 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 7 |  | 7 |  | 22 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
@@ -323,6 +323,7 @@ sentences, intervals and sources are in the data file.
 | `x_momentum_rebalance_timing` | Momentum rotation: rebalance day around month end (review team C) | exploratory | Information ratios by offset: Nasdaq-100 0.61, 0.69, 0.48, 0.56, 0.64; S&P 500 0.44, 0.45, 0.36, 0.18, 0.17, in sample; no return difference signific… | tradable as tested; edge over the index unproven | not a failure (measurement or open) |
 | `x_momentum_vs_qqq_factor` | Is Nasdaq-100 momentum more than QQQ plus the momentum factor (review team A, D) | exploratory | A: mom_rot_ndx100 alpha against QQQ plus momentum 4.2% a year, t 0.86 (from 2022: 5.4%, t 0.47); against the academic six factors 10.8%, t 2.1. Core… | not demonstrably more than QQQ plus momentum | the return is the benchmark's |
 | `x_rs_onset_map` | When a stock starts to beat its sector and the market (exploratory map) | exploratory | -0.00 [-0.01, 0.00] relative return over 6 months after a 3-month onset, minus the same momentum fifth, 2005-2018, before costs | Both falsifiers met (onset adds nothing to momentum; the rising line adds nothing provable). Exploratory, no… | no edge before costs |
+| `x_rs_filter_map` | What separates the later winners from the rest (second exploratory map, filters and learn… | exploratory | 0.02 [0.00, 0.04] share of later winners in the top 5% of scores, decision trees minus momentum only, test years 2011-2020 | All three falsifiers met. Exploratory, no tier, no rule proposed; advice against using the locked years in la… | a simpler rule does as well |
 | `first_momentum_books` | First momentum books (sector rotation and multi-asset trend, daily Yahoo build) | removed early, no record | No result was recorded. Both were removed the same day in release 0.7.0 when pullback and opening strategies replaced them; the reason is written now… | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
 | `state_switch` | Five Nasdaq-100 momentum names above the 200-day average, 15:40 dip buying in SPY and QQQ… | pre-registered test | -0.05 [-0.34, 0.22] excess Sharpe minus the momentum names always held (locked) | Tier C (capped at B: not blind). Criteria 2, 3, 4 and 7 missed; 6, 8, 9 not shown. Falsifiers fired: largest… | a simpler rule does as well |
 | `turnover_continuation` | One-month continuation in heavily traded S&P 500 stocks | pre-registered test | -0.00 [-0.01, 0.01] locked mean monthly book return minus the equal weight of the same heavily traded stocks, 10 bp | Tier C, falsified. Both falsifiers met: the rank correlation difference is not positive and the book is not a… | no edge before costs |

@@ -381,6 +381,7 @@ def test_sign_flip_is_exact():
 
 
 def test_linear_models_reach_their_optimum():
+    pytest.importorskip("sklearn")
     rng = np.random.default_rng(5)
     x = rng.normal(size=(3000, 4)).astype(np.float32)
     y = x @ np.array([1.0, -0.5, 0, 0]) + rng.normal(size=3000)
@@ -397,6 +398,7 @@ def test_linear_models_reach_their_optimum():
 
 
 def test_trees_find_a_combination_that_momentum_cannot():
+    pytest.importorskip("sklearn")
     panel = fake.panel(21, stocks=260, combined=0.002, minutes=False)
     s = Study(panel)
     sample = learn.sample(s, ms.Measures(panel, s.f), paths=False)
@@ -435,6 +437,8 @@ class Inline:
 
 
 def test_the_three_stages_on_made_up_data(tmp_path, monkeypatch):
+    pytest.importorskip("sklearn")
+    pytest.importorskip("torch")
     plan = "docs/research/next-level/prereg/x_rs_filter_map.md"
     (tmp_path / plan).parent.mkdir(parents=True)
     shutil.copy(ROOT / plan, tmp_path / plan)
