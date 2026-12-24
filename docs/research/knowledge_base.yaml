@@ -5936,6 +5936,66 @@ entries:
   - docs/research/department-review-2026-12/teams/H_redteam/ANNEX.md
   - docs/research/department-review-2026-12/teams/H_redteam/chart_effort.csv
 
+- id: x_rs_onset_map
+  title: When a stock starts to beat its sector and the market (exploratory map)
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-24'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: Buy a member that has recently begun to beat both its sector and the market, while its smoothed relative line keeps
+    rising, and sell when the relative line comes back. 73 onset and level cells, 6 thresholds, 56 exits, durations,
+    winner anatomy and a reading of how often parameters would have to be updated.
+  reason: Prices take in news slowly, so an outperformance that has begun goes on; the big winners outperformed for months.
+  idea_source: 'Owner, 24 Dec 2026. Abstracts read: Novy-Marx 2012 and Goyal, Wahal 2015 (against or mixed), Ardila, Forro,
+    Sornette 2021 (for acceleration), Moskowitz, Grinblatt 1999. Chen, Yu 2013 only through a summary at cxoadvisory.com.
+    Practitioner pages on Mansfield relative performance and relative rotation graphs.'
+  data: data/store daily stocks with S&P 500 membership; ext/us_stocks_delisted; sectors from SEC filings (ext/sec_fundamentals);
+    SPY
+  period: signals 2005-01-03 to 2018; prices to 2018-12-31
+  data_read:
+  - data/store and ext/us_stocks_delisted, S&P 500 members, daily | 2000-01-03 to 2018-12-31 | development, one run
+  - 'left unread: the same from 2019-01-02, the winners of the last 12 months, ext/french 49 industries, ext/osap IntMom
+    and Mom6m, ext/intl_stocks | - | not opened by this map'
+  result: 'No onset edge. Joint 3-month onset, next 6 months, before costs: 0.8% against SPY (-0.2 to 1.9), a random member
+    1.2%; against the same 12-1 momentum fifth -0.4 points (-1.3 to 0.4). 6-month onset 0.3 (-1.0 to 1.5). 1 of 476 tests
+    holds, with a negative sign. Rising smoothed line after the onset: 14 of 14 contrasts above zero, none passes. No exit
+    beats a random member held the same days. 74% of yearly winners showed the 3-month onset before half their run (others
+    24%), but 5.0% of the stocks that show it become winners against 5.1% of all. Durations equal those of random starts,
+    do not drift, and no update frequency has a case.'
+  headline:
+    metric: relative return over 6 months after a 3-month onset, minus the same momentum fifth, 2005-2018, before costs
+    value: -0.0041
+    lo: -0.0131
+    hi: 0.0040
+  benchmark: random member on the same dates; members of the same 12-1 momentum fifth; SPY
+  verdict: Both falsifiers met (onset adds nothing to momentum; the rising line adds nothing provable). Exploratory, no
+    tier. The strategy rs_onset is not started; the owner decides.
+  failure_class: no_gross_edge
+  locked_read: none; nothing after 2018-12-31 was opened
+  trials: 135
+  reopen_if: 'A universe of smaller companies, or one that holds the dead names for the whole period. Two leads, not findings:
+    the 10-day line still rising a month after a 3-month onset, the one consistent sign (1.6 points over 6 months, 0.3 to
+    2.9, not confirmed); and strength over 6 months against its momentum fifth from 2011 (1.3, 0.5 to 2.1; 0.5, -0.3 to 1.3
+    over the whole period), which was picked with hindsight.'
+  notes: '135 cells and 476 tests; both count in the deflated Sharpe of any later version. P-values come from 2,000 placebo
+    runs, because the bootstrap was too lenient on made-up data. Members with enough prices: 61% in 2005, 97% in 2018. Sectors
+    differ in duration by the plan''s rule (p 0.001), but the order hardly repeats between the halves (0.17). Effects below
+    about 1 to 2 points in six months cannot be decided.'
+  config: config/research/rs_onset.yaml
+  links:
+    prereg: docs/research/next-level/prereg/x_rs_onset_map.md
+    result: docs/research/next-level/results/x_rs_onset_map/MAP.md
+    code: scripts/nl/tests_x_rs_onset_map
+  sources:
+  - docs/research/next-level/results/x_rs_onset_map/MAP.md
+  - docs/research/next-level/results/x_rs_onset_map/result.json
+  - docs/research/next-level/results/x_rs_onset_map/tests.csv
+  - docs/research/next-level/results/x_rs_onset_map/supplement.json
+  - docs/research/next-level/prereg/x_rs_onset_map.md
+  - docs/research/next-level/registry.csv
+
 # ==== Early strategies removed or replaced on 13 Dec 2026 ====
 
 - id: pairs_classic
