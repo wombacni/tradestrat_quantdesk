@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-24T02:56:59Z",
+ "updated": "2026-12-24T18:54:21Z",
  "asof": "2026-12-23",
  "start": "2026-12-22",
  "generation": 2,
@@ -681,23 +681,23 @@
    "target": [
     {
      "symbol": "ACN",
-     "weight": 0.19658886024128094
+     "weight": 0.1956234961899858
     },
     {
      "symbol": "MRNA",
-     "weight": 0.13054918233986054
+     "weight": 0.1309562100411226
     },
     {
      "symbol": "OKTA",
-     "weight": 0.14526029562156317
+     "weight": 0.145526383052743
     },
     {
      "symbol": "PTC",
-     "weight": 0.1650502538822945
+     "weight": 0.16423976247622227
     },
     {
      "symbol": "VEEV",
-     "weight": 0.3625514079150008
+     "weight": 0.3636541482399263
     }
    ],
    "universe_size": 503
@@ -757,14 +757,14 @@
     "rank": 1,
     "symbol": "MRNA",
     "score": 2.5494560975908733,
-    "high_52w": null,
+    "high_52w": 0.9372490524802509,
     "in_book": true
    },
    {
     "rank": 2,
     "symbol": "WDAY",
     "score": 0.5476839854665294,
-    "high_52w": null,
+    "high_52w": 0.7375170209478218,
     "in_book": true
    },
    {
@@ -778,7 +778,7 @@
     "rank": 4,
     "symbol": "PLTR",
     "score": 0.48559714363198014,
-    "high_52w": null,
+    "high_52w": 0.9941640698259111,
     "in_book": true
    },
    {
@@ -805,7 +805,7 @@
    {
     "rank": 8,
     "symbol": "ROP",
-    "score": 0.38509866011208493,
+    "score": 0.38509878790971097,
     "high_52w": 0.9067543861931706,
     "in_book": false
    },
@@ -819,15 +819,15 @@
    {
     "rank": 10,
     "symbol": "CTAS",
-    "score": 0.32932045934584675,
+    "score": 0.32932033879999545,
     "high_52w": 0.9848630383841518,
     "in_book": false
    },
    {
     "rank": 11,
     "symbol": "PYPL",
-    "score": 0.3066645331988369,
-    "high_52w": null,
+    "score": 0.3066646513896367,
+    "high_52w": 0.9100504201722037,
     "in_book": false
    },
    {
@@ -840,8 +840,8 @@
    {
     "rank": 13,
     "symbol": "TRI",
-    "score": 0.2811023425250856,
-    "high_52w": 0.7905497295191695,
+    "score": 0.2811022203160449,
+    "high_52w": 0.7905497767939501,
     "in_book": false
    },
    {
@@ -855,7 +855,7 @@
     "rank": 15,
     "symbol": "GEHC",
     "score": 0.25348807832659737,
-    "high_52w": null,
+    "high_52w": 0.8985814667429406,
     "in_book": false
    },
    {
@@ -869,28 +869,28 @@
     "rank": 17,
     "symbol": "CRWD",
     "score": 0.2316805051388604,
-    "high_52w": null,
+    "high_52w": 0.9218605064478045,
     "in_book": false
    },
    {
     "rank": 18,
     "symbol": "ABNB",
     "score": 0.22610657405567158,
-    "high_52w": null,
+    "high_52w": 0.9637795595985073,
     "in_book": false
    },
    {
     "rank": 19,
     "symbol": "PANW",
     "score": 0.20587531847496865,
-    "high_52w": null,
+    "high_52w": 1.0,
     "in_book": false
    },
    {
     "rank": 20,
     "symbol": "SHOP",
     "score": 0.20318939031624672,
-    "high_52w": null,
+    "high_52w": 0.9958709659182918,
     "in_book": false
    }
   ],
@@ -899,14 +899,14 @@
     "rank": 1,
     "symbol": "MRNA",
     "score": 2.5494560975908733,
-    "high_52w": null,
+    "high_52w": 0.9372490524802509,
     "in_book": true
    },
    {
     "rank": 2,
     "symbol": "ACN",
     "score": 0.8023171434257135,
-    "high_52w": 0.7982832578330789,
+    "high_52w": 0.7982834315569515,
     "in_book": true
    },
    {
@@ -920,14 +920,14 @@
     "rank": 4,
     "symbol": "OKTA",
     "score": 0.7296662341466642,
-    "high_52w": null,
+    "high_52w": 0.9952621318283936,
     "in_book": true
    },
    {
     "rank": 5,
     "symbol": "VEEV",
     "score": 0.699455913364674,
-    "high_52w": null,
+    "high_52w": 0.8428367440926751,
     "in_book": true
    },
    {
@@ -941,14 +941,14 @@
     "rank": 7,
     "symbol": "SN",
     "score": 0.5776687818541228,
-    "high_52w": null,
+    "high_52w": 0.9259357131645756,
     "in_book": false
    },
    {
     "rank": 8,
     "symbol": "WDAY",
     "score": 0.5476839854665294,
-    "high_52w": null,
+    "high_52w": 0.7375170209478218,
     "in_book": false
    },
    {
@@ -976,7 +976,7 @@
     "rank": 12,
     "symbol": "PLTR",
     "score": 0.48559714363198014,
-    "high_52w": null,
+    "high_52w": 0.9941640698259111,
     "in_book": false
    },
    {
@@ -1011,7 +1011,7 @@
     "rank": 17,
     "symbol": "P",
     "score": 0.40898310358948686,
-    "high_52w": null,
+    "high_52w": 0.8867299570553113,
     "in_book": false
    },
    {
