@@ -41,6 +41,19 @@ export function peekBoard(id) {
   if (!b.done) renderBoard(id);
   return b.wrap;
 }
+/** Draw a board that is not shown, laid out at full width but invisible, so that it is ready when wanted. */
+export async function warmBoard(id) {
+  if (!boards.has(id) || id === S.b) return;
+  const b = makeBoard(id);
+  if (!b.done) {
+    if (b.wrap.hidden) { b.wrap.classList.add("b-warm"); b.wrap.hidden = false; }
+    await renderBoard(id);
+    // put away again, unless a swipe or a tap has taken it meanwhile
+    if (b.wrap.classList.contains("b-warm") && !b.wrap.classList.contains("b-side") && id !== S.b) b.wrap.hidden = true;
+    b.wrap.classList.remove("b-warm");
+  }
+  b.wrap.dataset.drawn = "1";
+}
 
 // ------------------------------------------------------------------ addresses
 const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
@@ -176,6 +189,7 @@ function showBoard(id, animate) {
   boardShown();
   const b = makeBoard(id);
   boards.forEach((x, k) => { if (x.wrap) x.wrap.hidden = k !== id; });
+  b.wrap.classList.remove("b-warm");
   setNav(id);
   clearTimeout(arriveTimer);
   boards.forEach((x) => x.root?.classList.remove("arrive"));

@@ -132,8 +132,16 @@ svg text.t { fill: var(--text); }
 /* between boards (swipe.js): up and down is the browser's, sideways the page's; a box that scrolls sideways keeps
    its own. The neighbouring board lies beside the current one while a finger or the slide moves them. */
 html:not(.lock) body { touch-action: pan-y; }
+/* The board beside the screen must not widen the page: a phone browser answers a wider page by zooming the whole
+   page out for as long as the slide lasts. The clip on body alone does not stop that everywhere, so the root and
+   the column that holds the boards clip too. `clip`, not `hidden`: nothing becomes a scroll box, sticky parts and
+   scrolling up and down stay as they are. */
+html { overflow-x: clip; }
+#app { overflow-x: clip; }
 #boards { position: relative; }
 #boards > .b-side { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; }
+/* a board drawn ahead in the background (router.js, warmBoard): laid out, not seen */
+#boards > .b-warm:not(.b-side) { position: absolute; top: 0; left: 0; width: 100%; visibility: hidden; pointer-events: none; }
 
 /* ================================================================ grid and tiles ================ */
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: var(--row); gap: var(--gap); }

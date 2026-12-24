@@ -6,23 +6,25 @@
 // and a chart with a crosshair (`.chart`; those live in full views, which never swipe). The direction is fixed
 // within the first pixels. All listeners are passive; `touch-action: pan-y` (style.css) lets the browser
 // scroll up and down without waiting for script.
-import { wrapOf, peekBoard, currentBoard, boardScroll, onBoardShow, setBoardSlide } from "./router.js";
+import { wrapOf, peekBoard, warmBoard, currentBoard, boardScroll, onBoardShow, setBoardSlide } from "./router.js";
 import { calm } from "./util.js";
 
 const LOCK = 8; // px before the direction is decided
 const LEAN = 1.2; // times more across than up or down, to be a swipe
-const SHARE = 0.25; // of the screen width: a drag this far changes the board
-const FLICK = 0.35; // px per ms: a quick flick changes it too,
+const SHARE = 0.22; // of the screen width: a drag this far changes the board
+const FLICK = 0.3; // px per ms: a quick flick changes it too,
 const FLICK_MIN = 24; // from this far
 const RESIST = 0.3; // at the first and last board
 const EDGE = 20; // px at either side left to the browser's own back and forward
-const MS = 230;
-const EASE = "cubic-bezier(.2,.8,.25,1)";
+const MS_MIN = 240, MS_MAX = 420, MS_TAP = 360; // a slide lasts as long as its way and the finger's speed ask for
+const EASE = "cubic-bezier(.22,.9,.28,1)"; // fast off the finger, a long soft landing
+const WARM_AFTER = 700; // ms after the start before the other boards are drawn in the background
 const OWN = "input, select, textarea, [contenteditable], [role=slider], .chart";
 
 let g = null; // the running gesture
 let settle = null; // ends the running animation at once
 let carried = 0; // how far the finger had already brought the board when it let go
+let speedOut = 0; // and how fast it was, px per ms
 let swallow = 0; // until when a click that a swipe left behind is ignored
 
 const links = () => [...document.querySelectorAll("#nav a")];
@@ -43,19 +45,23 @@ const at = (x, y = 0) => `translate3d(${x}px, ${y}px, 0)`;
 /** A board beside the one in the page: taken out of the flow. */
 function beside(el, x, y) {
   el.classList.add("b-side");
+  el.style.willChange = "transform";
   el.style.transform = at(x, y);
 }
+/** How long a slide over `px` takes when the finger left at `speed` px per ms. */
+const lasting = (px, speed) => Math.round(Math.min(MS_MAX, Math.max(MS_MIN, speed > 0.2 ? (px / speed) * 2.2 : MS_TAP * (0.55 + 0.45 * Math.min(1, px / innerWidth)))));
 /** Back to an ordinary board; `hide` puts it away. */
 function rest(el, hide) {
   if (!el) return;
   el.classList.remove("b-side");
   el.style.transform = "";
+  el.style.willChange = "";
   if (hide) el.hidden = true;
 }
 
 /** Moves each part from one place to another, then runs `done`; a new gesture or board ends it early. */
-function move(parts, done) {
-  const running = parts.map(({ el, from, to, y = 0 }) => el.animate([{ transform: at(from, y) }, { transform: at(to, y) }], { duration: MS, easing: EASE, fill: "forwards" }));
+function move(parts, done, ms) {
+  const running = parts.map(({ el, from, to, y = 0 }) => el.animate([{ transform: at(from, y) }, { transform: at(to, y) }], { duration: ms, easing: EASE, fill: "both" }));
   let timer = 0;
   const end = () => {
     if (settle !== end) return;
@@ -66,23 +72,25 @@ function move(parts, done) {
   };
   settle = end;
   running[0].onfinish = end;
-  timer = setTimeout(end, MS + 120); // a page in the background never reports the end
+  timer = setTimeout(end, ms + 150); // a page in the background never reports the end
 }
 
 /** The router has changed the board after a tap on the navigation: slide from the old one to the new one. */
 function slide(from, to, oldY) {
-  const start = carried;
+  const start = carried, speed = speedOut;
   carried = 0;
+  speedOut = 0;
   const old = wrapOf(from), next = wrapOf(to);
   if (calm() || !old || !next || !next.animate) return;
   const w = innerWidth, side = order(to) > order(from) ? 1 : -1, y = scrollY - oldY;
   old.hidden = false;
   beside(old, start, y);
+  next.style.willChange = "transform";
   next.style.transform = at(start + side * w);
   move([{ el: old, from: start, to: -side * w, y }, { el: next, from: start + side * w, to: 0 }], () => {
     rest(old, true);
     rest(next, false);
-  });
+  }, lasting(w - Math.abs(start), speed));
 }
 
 /** Where the board stands for a finger `dx` from where it began, with the neighbour on that side. */
@@ -97,6 +105,7 @@ function drag(dx) {
   }
   g.x = x;
   g.side = side;
+  wrapOf(g.board).style.willChange = "transform";
   wrapOf(g.board).style.transform = at(x);
   if (id) beside(wrapOf(id), x + side * innerWidth, scrollY - boardScroll(id));
 }
@@ -116,7 +125,7 @@ function springBack() {
   move(parts, () => {
     rest(cur, false);
     rest(next, true);
-  });
+  }, lasting(Math.abs(g.x) * 2, 0));
 }
 
 function release(e, t) {
@@ -129,14 +138,33 @@ function release(e, t) {
   const x = g.moved ? g.x : 0;
   drop();
   carried = x;
+  speedOut = Math.max(0, speed);
   link.click(); // address, history and the active item follow as on a tap
   carried = 0;
+  speedOut = 0;
+}
+
+/** Draw the other boards in the background, nearest first, so that a swipe never brings in an empty page that
+    fills a moment later. One at a time, in idle moments, never during a gesture or a slide. */
+function warm() {
+  if (navigator.connection?.saveData) return;
+  const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
+  const step = () => {
+    if (g || settle) return void setTimeout(step, 400);
+    const here = order(currentBoard());
+    const id = links().map((a) => a.dataset.board).filter((x) => x !== currentBoard() && !wrapOf(x)?.dataset.drawn)
+      .sort((a, b) => Math.abs(order(a) - here) - Math.abs(order(b) - here))[0];
+    if (!id) return;
+    warmBoard(id).catch(() => {}).then(() => idle(step));
+  };
+  setTimeout(() => idle(step), WARM_AFTER);
 }
 
 export function initSwipe() {
   const app = document.getElementById("app");
   setBoardSlide(slide);
   onBoardShow(() => settle?.());
+  warm();
 
   // on the document: a board shorter than the screen still swipes below its end
   document.addEventListener("touchstart", (e) => {
