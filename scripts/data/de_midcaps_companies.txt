@@ -26,7 +26,7 @@ Allianz|^allianz|ALV
 Alstria Office|alstria|AOX
 Altana|altana|ALT
 Alzchem|alzchem|ACT
-Amadeus AG|^amadeus($| ag$)|AAD
+Amadeus Fire|^amadeus($| ag$)|AAD
 Amadeus Fire|amadeus fire|AAD
 AMB Generali|amb (aachen|generali)|AMB2
 APCOA Parking|apcoa|APC
@@ -58,7 +58,7 @@ Barmag|barmag|BMG
 BASF|^basf|BAS
 Basler|basler|BSL
 Bauer AG|^bauer|B5A
-Bausch (Bausch+Linnemann / Surteco)|^bausch|SUR
+Surteco|^bausch|SUR
 Bau-Verein zu Hamburg|bau verein|BVH
 Bayer|^bayer( ag)?$|BAYN
 HypoVereinsbank|hypo.*vereinsbank|HVM
@@ -202,7 +202,7 @@ Elmos|elmos|ELG
 ElringKlinger|elringklinger|ZIL2
 Energiekontor|energiekontor|EKT
 E.ON|^e on|EOAN
-Veba|^veba|EOAN
+E.ON|^veba|EOAN
 EPCOS|epcos|EPC
 ERGO|^ergo|EVG
 ErSol|ersol|ES6
@@ -222,8 +222,8 @@ Formycon|formycon|FYB
 Fraport|fraport|FRA
 Freenet|^freenet( ag)?$|FNTN
 freenet.de|freenet de|FNT
-mobilcom / freenet|mobilcom|FNTN
-freenet (teleunico)|teleunico|FNTN
+Freenet|mobilcom|FNTN
+Freenet|teleunico|FNTN
 Fresenius|^fresenius( pref| ag| se| se co kgaa)?$|FRE
 Fresenius Medical Care|medical care|FME
 Krupp Hoesch|krupp hoesch|KRP

@@ -1,0 +1,10 @@
+# Daily bars of the US universe from Alpaca's free market data: scripts/data/alpaca_daily.py
+# (docs/research/notes/stock_universe_data.md, data sheet us_smid_universe.md).
+
+start: "2016-01-01"            # first year Alpaca serves
+feed: sip                      # consolidated tape
+calls_per_minute: 180          # the free plan allows 200; the rest is headroom for other jobs
+workers: 4                     # threads that share that limit
+batch: 100                     # symbols in one request (they share one "as of" date)
+universe: ext/us_smid_universe/clean     # below the store: symbols.csv and membership.parquet
+extra: [SPY, IWB, IWM, IJH, IJR]         # the index funds, as references

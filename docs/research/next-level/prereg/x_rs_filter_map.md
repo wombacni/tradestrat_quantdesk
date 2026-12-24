@@ -43,8 +43,8 @@ falsified_if:
 ---
 # x_rs_filter_map: which onsets become winners
 
-**Status.** Exploratory, no tier (C is the lowest the bench accepts). **Planned only: nothing is built or run before the owner's go.**
-No return was computed for this plan; the counts below come from states, dates and fields only.
+**Status.** Exploratory, no tier (C is the lowest the bench accepts). No
+return was computed for this plan; the counts below come from states, dates and fields only.
 
 **Question.** The first map found the pattern in 74% of the later winners, but 5.0% of the stocks that show it become
 winners against 5.1% of all. So: **which information known on the signal day separates the later winners from the rest?** First
@@ -201,11 +201,13 @@ up to t. `build(data, cutoff)` equals the build from data loaded to that cutoff.
 the full period and about 1.4 times that in one half. A filter is likely to pass only from about 4 points in six months. Precision: a rise
 from 5% to about 9% is needed.
 
-## 6. Intraday block, signals July 2017 to December 2021
+## 6. Intraday block, signals July 2016 to December 2021
 
 Minute bars of `ext/alpaca_minutes` (raw one-minute bars of the whole tape, split-adjusted by the loader), regular session. Coverage:
-at least 60 of the last 63 sessions for 99.8% (i), 100% (ii) and 99.9% (iii) of the base events, 1,793 / 1,010 / 2,108 events. All
-splits are medians as in section 3, over earlier events that have bars, from 60 events on instead of 100.
+signals from July 2016 (the lead's ruling: the earliest month the bars support). Then at least 60 of the last 63 sessions, and 80 of
+the last 84, have bars for 2,127 of 2,134 (i), 1,240 of 1,242 (ii) and 2,589 of 2,594 (iii) base events. July 2016 to June 2017 adds 334 /
+230 / 448 of them. All splits are medians as in section 3, over earlier events that have bars, from 60 events on instead of 100; the
+events of April to June 2016 (96 / 59 / 130 with bars) serve only for these medians.
 
 | Filter | "Yes" | Reason |
 |---|---|---|
@@ -218,10 +220,10 @@ splits are medians as in section 3, over earlier events that have bars, from 60 
 Half days are left out of LAST30, OPENVOL and CLOSEVOL. The closing auction alone is not measured: on the tape its print shares the
 16:00 bar with trades after the close.
 
-*No halves here:* the search half would keep 12 usable months at 126 sessions and 6 at 252. The 30 tests run on the whole block with
+*No halves here:* the search half would be 2017 and 2018 alone, about 18 usable months at 126 sessions and 12 at 252. The 30 tests run on the whole block with
 Benjamini-Hochberg at 10%; the best verdict is **"to confirm"**, and such a filter enters neither pairs nor a rule.
-**Power:** about 48 usable months at 126 sessions, some 8 independent ones. Standard errors near 1.3 to 2.2 points: only gaps of
-about 3.5 to 6 points in six months can show. Finding nothing says little.
+**Power:** 60 usable months at 126 sessions and 53 at 252, some 10 and 5 independent ones. Standard errors near 1.2 to 2.0 points: only
+gaps of about 3 to 5.5 points in six months can show. Finding nothing says little.
 
 *Execution reading* (no test, 6 numbers with intervals): for the base events with bars, the price at the close of t+1 against
 (a) the first regular trade of t+1 and (b) the volume-weighted price of 09:30 to 09:59 of t+1, each minus SPY over the same span, in
@@ -229,7 +231,7 @@ basis points. Above zero: waiting for the close costs. Real spreads at the open 
 
 *Data reading: the owner's standing rule "retest on better data", first use.* Daily closes from the archive (last regular bar; splits
 from its event list, cash dividends from its corporate actions) replace every series of the doubtful delisted set from July 2017 (54
-columns, which carry 143 / 76 / 134 base events; all 54 are in the archive) and add the members with no price here: 12 intervals end
+columns, which carry 143 / 76 / 136 base events; all 54 are in the archive) and add the members with no price here: 12 intervals end
 after 1 July 2017 (BCR, BHGE, CSRA, GGP, LVLT, MNK, MON, RAI, SNI, SPLS, TWX, WFM), all in the archive. With 380 closes needed from
 January 2016 they count from about July 2017 and the last leaves in August 2018, so few events are expected. Reported: events added
 and lost, e1 and e2 of the three bases, and every contrast that holds, before and after. Spin-offs without a known size are listed and
@@ -315,9 +317,8 @@ precision of about 8% against 5% (lift 1.6) could be seen, not less.
 **If family 5 has no "holds":** the verdict is "no learnable pattern beyond momentum in this data". What could change it: smaller companies and
 more names, with the dead ones; not a larger net.
 
-**Software and time.** Checked on 24 Dec 2026: the desk's environment (Python 3.12) has numpy, scipy, pandas and statsmodels; `scikit-learn`,
-`torch`, `lightgbm`, `xgboost` and `shap` are missing. Needed: `scikit-learn` (model 2) and `torch` (models 3 and 4), nothing else; models 0 and 1
-run with scipy. The lead or the owner decides on installing. Without them `--stage learn` runs models 0 and 1 and says so.
+**Software and time.** The desk's environment (Python 3.12) has numpy, scipy, pandas and statsmodels, and since 24 Dec 2026, with the owner's yes,
+`scikit-learn` 1.10.0 (model 2) and `torch` 2.16.0 (models 3 and 4). All five models run.
 Estimates by calculation, to be measured on made-up data (Apple M1 Max, two processes, under 4 GB): block 0 five minutes; sections 3 to 5
 one to two hours; section 6 one hour, most of it reading bars; section 7 one to two hours for models 0 to 3 with the fits without a family,
 two to five hours for model 4, two to four hours for the shuffled runs. CPU with fixed seeds, so that it can be repeated.
@@ -353,6 +354,13 @@ on an intraday path except the readings of section 6.
 - Members missing before 2016 (39% in 2005): as in the first map, probably flattering, most for the winners' share.
 - Volume of the delisted set and of the store comes from two vendors; every volume measure compares a stock with itself except SMALL and
   the median DV.
+- **Three real moves are taken back out of rule R2** (lead's ruling of 24 Dec 2026, before the freeze). R2 took them for unrecorded splits of
+  delisted-set series and rescaled the price, which hid them: MRO on 9 March 2020 (raw close 6.83 to 3.63 in the set and 3.59 in
+  Alpaca's minute bars; its daily bar says 4.08; 110 million shares), WPX on the same day (6.50 to 3.52), CHK on 13 March 2020 (0.1531 to 0.3000 on 259 million shares). Alpaca's raw bars show the same moves
+  and its corporate actions no split. This map undoes the rescaling after the imported R2 (`config/research/rs_filter.yaml`, `r2`); the counts of section 1 do not
+  change. The first map is not affected: its data end in 2018. Earlier tests that applied R2 to 2020 may have treated these days as
+  splits; the lead records that as an open point. General guard: every R2 rescaling from 1 January 2016 on is listed beside Alpaca's raw closes of
+  the two days, and any other case that Alpaca shows as a real move is exempted before the freeze. The run stops if one is left.
 - Sales, insider and 13F data are third-party builds of SEC filings, not checked against originals. The insider set may be partial
   after June 2026 (not used here). 13F covers large managers and long US shares only.
 - Statistics only may be published; no price, volume or bar series of a single stock, no scores by stock.
@@ -397,6 +405,5 @@ price) in the private folder. One registry row per cell (`bench.registry.record_
 over all inputs; cutoff equality; placebo partners keep the share of "yes"; noise and planted filter; embargo (no training window reaches the
 test year); a planted combination that trees find and the baseline does not; shuffled targets give nothing; the whole run on made-up data.
 
-**Decisions left to the lead.** Install `scikit-learn` and `torch`; the three-year held-back block 2019 to 2021; "to confirm" as the best
-intraday verdict; whether the intraday block may start in July 2016 instead of July 2017 (bars allow it for stocks with daily history and it
-adds a year). Until ruled, the text above stands.
+**The lead's rulings of 24 Dec 2026, after the owner's go.** Both packages are installed and all five models run. The held-back block 2019 to 2021 has
+three years. The best intraday verdict is "to confirm". The intraday block starts in July 2016.

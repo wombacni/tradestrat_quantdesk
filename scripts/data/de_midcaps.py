@@ -16,6 +16,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -143,7 +144,7 @@ def parse():
         hdr = [c for c in rects if 38 <= c[0] <= 41 and 60 < c[2] < 75]
         names = []
         for c in rects:
-            if c[2] > 120 and c[3] < 40 and (not hdr or c[1] > max(h[1] + h[3] for h in hdr) - 1):
+            if c[2] > 90 and c[3] < 40 and (not hdr or c[1] > max(h[1] + h[3] for h in hdr) - 1):
                 n = " ".join(inside(c, txt))
                 if n and "Initial" not in n:
                     names.append(n)
@@ -307,10 +308,173 @@ def status():
         print(f"--- {label} ({len(rows)}):", "; ".join(rows))
 
 
+WIKI = ROOT / "raw" / "wiki" / "companies"
+
+
+def slug(name):
+    return norm(name).replace(" ", "_")[:60]
+
+
+def wiki_links():
+    """STOXX-like label -> article title, from the saved index pages."""
+    out = {}
+    for f in (ROOT / "raw" / "wiki").glob("*.wikitext"):
+        for target, label in re.findall(r"\[\[([^\]|#]+)(?:\|([^\]]*))?\]\]", f.read_text()):
+            out.setdefault(norm(label or target), target)
+    return out
+
+
+def wiki_get(query, prov):
+    base = {
+        "action": "query",
+        "format": "json",
+        "formatversion": "2",
+        "prop": "revisions",
+        "rvprop": "content|timestamp|ids",
+        "rvslots": "main",
+        "redirects": "1",
+    }
+    url = "https://de.wikipedia.org/w/api.php?" + urllib.parse.urlencode(base | query)
+    time.sleep(8)  # the API refused (429) at one request per 1.2 s
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
+            body = r.read()
+    except urllib.error.HTTPError as e:
+        sys.exit(f"wikipedia answered {e.code}: stop; Retry-After {e.headers.get('Retry-After')}")
+    return url, json.loads(body)
+
+
+def save_article(name, page, url, prov):
+    path = WIKI / f"{slug(name)}.json"
+    body = json.dumps(page, ensure_ascii=False).encode()
+    tmp = path.with_suffix(".tmp")
+    tmp.write_bytes(body)
+    tmp.replace(path)
+    prov.write(
+        json.dumps(
+            {
+                "url": url,
+                "file": f"raw/wiki/companies/{path.name}",
+                "bytes": len(body),
+                "sha256": hashlib.sha256(body).hexdigest(),
+                "retrieved_utc": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            }
+        )
+        + "\n"
+    )
+    prov.flush()
+
+
+COMPANY_WORDS = re.compile(r"Aktiengesellschaft|Unternehmen|ISIN|Aktie|Konzern|GmbH")
+
+
+def wiki():
+    """One German Wikipedia article per company entry (ISIN and exit facts). Resumable.
+
+    First the titles in batches of 40 (linked title, else the company name), then a search
+    for each name still without an article."""
+    WIKI.mkdir(parents=True, exist_ok=True)
+    comp, names = wanted()
+    links = {}
+    for label, target in wiki_links().items():
+        for name in match(label, comp):
+            links.setdefault(name, target)
+    todo = [n for n in names if not (WIKI / f"{slug(n)}.json").exists()]
+    title_of = {n: links.get(n) or re.sub(r"\(.*?\)", "", n.split(" / ")[0]).strip() for n in todo}
+    with open(ROOT / "provenance.jsonl", "a") as prov:
+        for k in range(0, len(todo), 40):
+            group = todo[k : k + 40]
+            query = {"titles": "|".join(title_of[n] for n in group)}
+            pages, renamed, more = {}, {}, {}
+            while True:  # long answers come in several parts
+                url, j = wiki_get(query | more, prov)
+                q = j.get("query", {})
+                for r in q.get("normalized", []) + q.get("redirects", []):
+                    renamed[r["from"]] = r["to"]
+                for page in q.get("pages", []):
+                    if page.get("revisions"):
+                        pages[page["title"]] = page
+                more = j.get("continue")
+                if not more:
+                    break
+            for name in group:
+                title = title_of[name]
+                for _ in range(3):
+                    title = renamed.get(title, title)
+                page = pages.get(title)
+                if page and COMPANY_WORDS.search(page["revisions"][0]["slots"]["main"]["content"]):
+                    save_article(name, page, url, prov)
+            print("titles", k + len(group), len(todo), flush=True)
+        for name in [n for n in todo if not (WIKI / f"{slug(n)}.json").exists()]:
+            term = re.sub(r"\(.*?\)", "", name.split(" / ")[0]).strip() + " Unternehmen"
+            url, j = wiki_get({"generator": "search", "gsrlimit": "1", "gsrsearch": term}, prov)
+            found = [p for p in j.get("query", {}).get("pages", []) if p.get("revisions")]
+            save_article(name, found[0] if found else {"missing": True}, url, prov)
+            print("search", name, flush=True)
+    print("done", flush=True)
+
+
+def iso(d):
+    return f"{d[6:10]}-{d[3:5]}-{d[:2]}"
+
+
+def membership():
+    """Spells (index, company, from, to); `to` = effective day of the deletion (first day out)."""
+    comp = companies()
+    events = json.loads((ROOT / "clean" / "stoxx_events.json").read_text())
+    init = json.loads((ROOT / "clean" / "stoxx_initial.json").read_text())
+    start = {
+        "DAX": "1987-12-30",
+        "TECDAX": "2003-03-24",
+        "MDAX": "1994-04-11",
+        "SDAX": "1999-06-21",
+    }
+    spells, issues = [], []
+    for index, evs in events.items():
+        open_ = {}
+        for raw in init[index]:
+            for n in match(raw, comp):
+                open_[n] = start[index]
+        evs = sorted(evs, key=lambda e: iso(e["date"]))
+        restarted = False
+        for e in [*evs, {"date": "31.12.2999", "del": [], "add": []}]:
+            day = iso(e["date"])
+            if index == "SDAX" and not restarted and day > "2002-06-24":
+                # the index was cut to 50 and relisted in full on 24 June 2002
+                new = {n for raw in init["SDAX2002"] for n in match(raw, comp)}
+                for n in [n for n in open_ if n not in new]:
+                    spells.append((index, n, open_.pop(n), "2002-06-24"))
+                for n in new:
+                    open_.setdefault(n, "2002-06-24")
+                restarted = True
+            for raw in e["del"]:
+                for n in match(raw, comp):
+                    if n in open_:
+                        spells.append((index, n, open_.pop(n), day))
+                    else:
+                        issues.append((index, day, "deletion of a non-member", n))
+            for raw in e["add"]:
+                for n in match(raw, comp):
+                    if n in open_:
+                        issues.append((index, day, "addition of a member", n))
+                    else:
+                        open_[n] = day
+        spells += [(index, n, s, "") for n, s in open_.items()]
+    spells.sort()
+    merged = []
+    for s in spells:
+        last = merged[-1] if merged else None
+        if last and last[:2] == list(s[:2]) and last[3] == s[2]:
+            last[3] = s[3]
+        else:
+            merged.append(list(s))
+    return [s for s in merged if s[2] != s[3]], issues
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
     if cmd == "match":
         comp = companies()
         print("unmatched:", [r for r in sorted(raw_names()) if not match(r, comp)])
     else:
-        {"parse": parse, "download": download, "status": status}[cmd]()
+        {"parse": parse, "download": download, "status": status, "wiki": wiki}[cmd]()
