@@ -1,12 +1,15 @@
 // Tab "Trades": scope, trade statistics, result in R, how trades ended, recent trades.
 import { esc, clamp } from "./util.js";
 import { barsChart, readoutHtml } from "./charts-lab.js";
+import { fullTable } from "./full-table.js";
 import { isNum, fNum, fPct, fSgnPct, dir, dShort, dLong, yr, thousands, figStrip, table, card, none, capCls, more } from "./lab-kit.js";
 
 const esc0 = (s) => esc(String(s).replace(/_/g, " "));
 
 export function render(root, t, { signal }) {
-  const x = t.trades, basisR = x.basis === "r_multiple";
+  const x = t.trades, all = x?.all;
+  if (!x?.n_trades) { root.innerHTML = none("This record has no trade log: its test stored none."); return; }
+  const basisR = x.basis === "r_multiple";
   const f = (v) => (basisR ? (isNum(v) ? `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}R` : "–") : fSgnPct(v, 2));
   const items = [
     { k: "Trades", v: thousands(x.n_trades), s: isNum(x.trades_per_year) ? `${fNum(x.trades_per_year, 1)} a year` : "", info: `Round trips in the log${x.first_entry ? `, ${dLong(x.first_entry)} to ${dLong(x.last_exit)}` : ""}.` },
@@ -34,7 +37,9 @@ export function render(root, t, { signal }) {
       ${card(basisR ? "Result in R" : "Result per trade", rm?.bins?.length ? `<div class="sv-rhist"></div>` : none(basisR ? "No R-multiples recorded." : stopped ? "The trade log records no risk per trade, so results are each trade's net return, not units of risk (R)." : "The strategy has no stops, so results are not measured in units of risk (R)."), { meta: "number of trades", info: "R is the initial risk of a trade (the distance to its stop). A +2R trade made twice what it risked; −1R is a full stop-out. The bars show how the trades fall, with the tails collected in the end bars.<p class='sv-hnote'></p>" })}
       ${card("How trades ended", exits, { meta: "share of trades" })}
     </div>
-    ${card("Recent trades", recent, { meta: `latest ${rec.length}` })}`;
+    ${all ? card("All trades", `<div class="sv-alltrades"></div>`, { meta: `${thousands(all.rows)}, newest first`, info: "Every trade of the log. Prices are those of the day, adjusted for later splits. Cost: what the round trip was charged, as a share of the money in the trade. Weight: share of the capital put into the trade. A dash means the log does not have the figure." })
+    : card("Recent trades", recent, { meta: `latest ${rec.length}` })}`;
+  if (all) fullTable(root.querySelector(".sv-alltrades"), all, { signal, label: "trades" });
 
   if (!rm?.bins?.length) return;
   const box = root.querySelector(".sv-rhist");

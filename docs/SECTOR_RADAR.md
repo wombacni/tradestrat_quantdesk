@@ -12,7 +12,7 @@ Purpose: see within seconds which sectors lead or lag, and which large stocks be
 ## Where the data lives
 
 `python -m quantdesk.radar build` runs in close mode only, writes to the market cache (`history/market_cache/radar/`, orphan branch, never main) and every build copies it to `site/data/radar/`. If a run fails or coverage is below 95%, the last good radar stays with its date and a visible "from <date>".
-Public site: no raw price histories of single stocks. Published are metrics, the last close, and rebased lines (start = 100, relative to sector or market) of the **selected** stocks only.
+Public site: no raw price histories of single stocks (the private site shows them, [HOSTING.md](HOSTING.md)). Published are metrics, the last close, and rebased lines (start = 100, relative to sector or market) of the **selected** stocks only.
 
 ## Universe and selection
 

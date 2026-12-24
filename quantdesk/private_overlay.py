@@ -1,4 +1,5 @@
-"""Private overlay: daily files of records whose public snapshot holds only finished statistics.
+"""Private overlay: daily files of records whose public snapshot holds only finished statistics,
+and the switch for everything else that only a private build shows.
 
 The public repository never holds these files. They live in a second, private repository, laid out
 as ``records/<run>/<strategy_id>/`` beside ``history/snapshots/<run>/<strategy_id>/``
@@ -10,8 +11,12 @@ as ``records/<run>/<strategy_id>/`` beside ``history/snapshots/<run>/<strategy_i
 
 Files of a record: ``returns.csv`` (docs/RESULTS.md, cost columns included), and where they exist
 ``trades.csv`` (with prices), ``bench.csv`` (daily returns of the record's own benchmark) and
-``meta.json`` (keys that replace those of the public meta.json). Never log a value from these
-files: the build log is public. Ids and counts only.
+``meta.json`` (keys that replace those of the public meta.json). A record whose daily file IS public
+can have them too: the cost columns and the trade prices its public files leave out. Never log a
+value from these files: the build log is public. Ids and counts only.
+
+:func:`is_private` is the one condition for showing more than the public site does (daily points,
+all trades, prices; ``quantdesk.full_data``). It is true only with a readable overlay.
 """
 
 from __future__ import annotations
@@ -19,8 +24,10 @@ from __future__ import annotations
 import json
 import logging
 import os
+import shutil
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from . import report
@@ -42,6 +49,39 @@ def root() -> Path | None:
     return path if path is not None and (path / "records").is_dir() else None
 
 
+def is_private() -> bool:
+    """True when this build is for the private site, so nothing has to be left out."""
+    return root() is not None
+
+
+def displayable(flag) -> bool:
+    """Whether a source marked ``display: <flag>`` may be the value shown: always in private."""
+    return bool(flag) or is_private()
+
+
+MARKER = "private_build.json"
+PRIVATE_FOLDERS = ("lab/trades", "strategies/full", "radar/prices")
+
+
+def begin_site(out: Path | str) -> bool:
+    """Prepare the output folder: remove what an earlier private build left there, and on a private
+    build write the marker that the later steps (paper book) and the page read."""
+    out = Path(out)
+    for name in PRIVATE_FOLDERS:
+        shutil.rmtree(out / name, ignore_errors=True)
+    (out / MARKER).unlink(missing_ok=True)
+    if not is_private():
+        return False
+    out.mkdir(parents=True, exist_ok=True)
+    (out / MARKER).write_text('{"private":true}')
+    return True
+
+
+def site_is_private(out: Path | str) -> bool:
+    """Whether ``out`` was begun by a private build (for steps that do not see the overlay)."""
+    return (Path(out) / MARKER).is_file()
+
+
 def folder_of(base: Path, record: Path | str) -> Path:
     """``<base>/records/<run>/<id>`` for a record folder ``.../<run>/<id>``."""
     record = Path(record)
@@ -49,14 +89,19 @@ def folder_of(base: Path, record: Path | str) -> Path:
 
 
 def read_record(folder: Path | str) -> dict:
-    """``report.read_record``, completed from the overlay when the snapshot has no daily file.
+    """``report.read_record``, completed from the overlay.
 
-    A completed record has ``private: True`` and keeps the public ``tearsheet``. An overlay file
-    that cannot be read leaves the record as it is in public.
+    - No public daily file: the overlay's daily file, trades, benchmark and meta keys are used and
+      the public ``tearsheet`` is kept.
+    - A public daily file: it stays as it is. Cost columns it lacks are added when the overlay's
+      net returns are the same, and the overlay's trade log (with prices) replaces the public one.
+
+    A completed record has ``private: True``. An overlay file that cannot be read, or that does not
+    belong to the public record, leaves the record as it is in public.
     """
     rec = report.read_record(folder)
     base = root()
-    if base is None or (Path(folder) / "returns.csv").exists() or "tearsheet" not in rec:
+    if base is None or ("returns" not in rec and "tearsheet" not in rec):
         return rec
     extra_folder = folder_of(base, folder)
     if not (extra_folder / "returns.csv").is_file():
@@ -65,6 +110,8 @@ def read_record(folder: Path | str) -> dict:
     try:
         returns = report.validate_returns(extra["returns"])
         bench = _read_series(extra_folder / "bench.csv")
+        if "returns" in rec:
+            returns = _add_cost_columns(rec["returns"], returns)
     except Exception as exc:  # the message could hold a value: only its type is logged
         log.warning("private overlay of %s is not usable (%s)", Path(folder).name,
                     type(exc).__name__)
@@ -77,6 +124,15 @@ def read_record(folder: Path | str) -> dict:
     if bench is not None:
         out["bench"] = bench
     return out
+
+
+def _add_cost_columns(public: pd.DataFrame, extra: pd.DataFrame) -> pd.DataFrame:
+    """The public table plus the overlay's columns it lacks. Raises when the net returns differ by
+    more than the public file's rounding (8 significant digits)."""
+    if not public.index.equals(extra.index) or not np.allclose(
+            public["ret"], extra["ret"], rtol=1e-6, atol=1e-9):
+        raise OverlayError("another path than the public one")
+    return public.assign(**{c: extra[c] for c in extra.columns if c not in public.columns})
 
 
 def _read_series(path: Path) -> pd.Series | None:

@@ -39,7 +39,7 @@ function colHtml(s, key) {
   }
   if (key === "trials") return `<span class="n">${isNum(s.n_trials) ? thousands(s.n_trials) : "–"}</span>`;
   if (key === "trend") {
-    const curve = s.daily_file === false ? tip("No daily file is published for this record", "no curve", { title: "Growth", cls: "sec" }) : isNum(s.oos_days) || s.spark_oos_growth ? spark(s.spark_oos_growth || [], "var(--sec)", 26) : "";
+    const curve = s.daily_file === false ? tip("This site has no daily returns for this record", "no curve", { title: "Growth", cls: "sec" }) : isNum(s.oos_days) || s.spark_oos_growth ? spark(s.spark_oos_growth || [], "var(--sec)", 26) : "";
     return `<span class="lb-spark">${curve || "–"}</span>`;
   }
   const day = dShort(changed(s)), note = s.last_change?.note;

@@ -11,6 +11,8 @@ Runs on the laptop only. Records are found by rule: a snapshot with ``tearsheet.
   in a throw-away clone of this repository, so no file here and no registry row changes, or
 - the saved path of the correction run (``<id>.parquet``, written by ``evidence.save_path``).
 
+Trade logs with prices and the cost columns of records with a public daily file are the work of
+``scripts/private_overlay_logs.py``, which runs after this script and whose logs are kept here.
 A record is written only if the statistics recomputed from the daily file equal the published ones
 to the printed precision. This script neither commits nor pushes; it prints ids and counts only.
 New records do not need it: set ``QUANTDESK_PRIVATE_REPO`` when they are written.
@@ -40,14 +42,15 @@ SNAP = ROOT / "history" / "snapshots"
 TOL = 5e-4  # half a unit of the last printed digit: 0.1% for returns, 0.01 would do for ratios
 README = """# Private overlay of QuantDesk
 
-Internal use only. Daily files that must not be in the public repository, because they would give
-away licensed prices. The site build of `tradestrat_quantdesk` reads them; the site is behind a
-login.
+Internal use only. Daily files, cost columns and priced trade logs that must not be in the public
+repository, because they would give away licensed prices. The site build of `tradestrat_quantdesk`
+reads them; the site is behind a login.
 
     records/<run>/<strategy_id>/     same names as history/snapshots/<run>/<strategy_id>/ in public
       returns.csv    daily returns in the form of docs/RESULTS.md, cost columns included
       bench.csv      daily returns of the record's own benchmark (date, ret), where it has one
-      trades.csv     trade log, with entry_price and exit_price where they are known
+      trades.csv     trade log, with entry_price, exit_price, weight (share of capital) and cost
+                     (share of the money in the trade) where they are known
       meta.json      keys that replace those of the public meta.json (for example trades_scope)
 
 How it is used, how a record gets here and the safety rules: `docs/HOSTING.md` in the public
@@ -135,6 +138,7 @@ def _band_stocks(t: pd.DataFrame, bps: float) -> pd.DataFrame:
     return pd.DataFrame({
         "symbol": t["ticker"], "side": _side(t["side"]), "entry_date": t["date"],
         "exit_date": t["date"], "days": 0, "entry_price": t["entry"], "exit_price": t["exit"],
+        "weight": t["traded"] / (1 + ratio), "cost": bps / 1e4 * (1 + ratio),
         "ret": t["side"] * (ratio - 1) - bps / 1e4 * (1 + ratio),
         "setup": t["slots"].astype(str) + " slots"})
 
@@ -144,21 +148,14 @@ def _orb_in_play(t: pd.DataFrame, bps: float) -> pd.DataFrame:
     return pd.DataFrame({
         "symbol": t["ticker"], "side": _side(t["side"]), "entry_date": t["date"],
         "exit_date": t["date"], "days": 0, "entry_price": t["entry_raw"],
-        "exit_price": t["exit_raw"], "ret": t["gross"] - bps / 1e4 * t["traded"],
+        "exit_price": t["exit_raw"], "cost": bps / 1e4 * t["traded"],
+        "ret": t["gross"] - bps / 1e4 * t["traded"],
         "r_multiple": t["risks"], "exit_reason": t["stopped"].map({True: "stop", False: "close"}),
         "setup": t["cell"]})
 
 
-def _saved_log(cell: str):
-    def convert(t: pd.DataFrame, bps) -> pd.DataFrame:
-        return t.assign(setup=t[cell].astype(str)).drop(columns=cell).dropna(axis=1, how="all")
-    return convert
-
-
-# id: (saved log, converter); the other tests saved no log of round trips
-TRADES = {"band_stocks": ("trades", _band_stocks), "orb_in_play": ("trades", _orb_in_play),
-          "earn_reaction": ("cells_trades", _saved_log("cell")),
-          "reversal_open_funds": ("cells_trades", _saved_log("book"))}
+# id: (saved log, converter); logs that must be priced or rebuilt: scripts/private_overlay_logs.py
+TRADES = {"band_stocks": ("trades", _band_stocks), "orb_in_play": ("trades", _orb_in_play)}
 SCOPE = ("Trades of every setting in the grid (column setup), so a trade can appear once per "
          "setting; the headline is the average of the settings. Result after the base cost, on "
          "the money in the trade.")
@@ -175,7 +172,8 @@ def add_trades(folder: Path, staged: Path, results: Path) -> int:
         log[c] = pd.to_datetime(log[c]).dt.strftime("%Y-%m-%d")
     log["id"] = range(1, len(log) + 1)
     first = [c for c in ("id", "symbol", "side", "entry_date", "exit_date", "days", "entry_price",
-                         "exit_price", "ret", "r_multiple", "exit_reason", "setup") if c in log]
+                         "exit_price", "weight", "cost", "ret", "r_multiple",
+                         "exit_reason", "setup") if c in log]
     log[first].to_csv(staged / "trades.csv", index=False, float_format="%.6g")
     (staged / "meta.json").write_text(json.dumps({"trades_scope": SCOPE}, indent=1) + "\n")
     return len(log)
@@ -272,6 +270,9 @@ def main() -> None:
                     f", {n} trades" if n else "")
                 if not a.dry_run:
                     out = private_overlay.folder_of(target, folder)
+                    if (out / "trades.csv").exists() and not (staged / "trades.csv").exists():
+                        for name in ("trades.csv", "meta.json"):    # private_overlay_logs.py
+                            shutil.copy2(out / name, staged / name)
                     shutil.rmtree(out, ignore_errors=True)
                     shutil.copytree(staged, out)
             counts[state] = counts.get(state, 0) + 1

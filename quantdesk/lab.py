@@ -27,7 +27,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from . import compare, private_overlay, report, tearsheet
+from . import compare, full_data, private_overlay, report, tearsheet
 
 log = logging.getLogger("quantdesk.lab")
 
@@ -322,7 +322,7 @@ def _private_tearsheet(rec, s, bench, binfo, n_boot) -> dict | None:
         binfo = {**binfo, "source": "private overlay", "synthetic": False, "reason": None}
     try:
         ts = tearsheet.build_tearsheet(
-            {**rec, "summary": {**s, "daily_file": True}}, bench, binfo, n_boot=n_boot)
+            {**rec, "summary": {**s, "daily_file": True}}, bench, binfo, n_boot=n_boot, full=True)
     except Exception as exc:  # the message could hold a value: the build log is public
         log.warning("private tearsheet of %s failed (%s)", s["id"], type(exc).__name__)
         return None
@@ -343,6 +343,7 @@ def build_all(
     """
     bsrc = benchmarks or {}
     bseries = bsrc.get("series") or {}
+    full = private_overlay.is_private()
     log_rows = read_log(log_path)
     runs_by_id = scan_runs(snap_dir)
     rows, sheets, oos_ret, stats_only, rfs, private_ids = [], {}, {}, {}, [], []
@@ -386,8 +387,9 @@ def build_all(
         ts = None
         if private:
             ts = _private_tearsheet(rec, s, bench, binfo, n_boot)
-            if ts is None:  # as in public: finished statistics only
-                del rec["returns"]
+            if ts is None:  # as in public: finished statistics only, or the public daily file
+                rec = report.read_record(latest["folder"])
+                private = False
             else:
                 private_ids.append(sid)
                 s = {**s, "daily_file": True}
@@ -396,7 +398,7 @@ def build_all(
             try:
                 rec["summary"] = s
                 if ts is None:
-                    ts = tearsheet.build_tearsheet(rec, bench, binfo, n_boot=n_boot)
+                    ts = tearsheet.build_tearsheet(rec, bench, binfo, n_boot=n_boot, full=full)
                 ts["runs"] = row["runs"]
                 ts["history"] = hist
                 ts["last_change"] = row["last_change"]
@@ -417,6 +419,8 @@ def build_all(
                 row["tearsheet_error"] = str(exc)
         elif isinstance(rec.get("tearsheet"), dict):  # finished statistics, no daily file
             ts = {**rec["tearsheet"], "runs": row["runs"], "history": hist}
+            if full:        # nothing is held back here: the file has not been stored yet
+                ts["daily_missing"] = True
             ts["info"] = {**ts["info"], "name": s["name"]}
             ts["last_change"] = row["last_change"]
             sheets[sid] = ts
@@ -435,7 +439,7 @@ def build_all(
             s["id"],
         )
     )
-    if private_overlay.root() is not None:
+    if full:
         log.info("private overlay: %d record(s) shown in full: %s", len(private_ids),
                  ", ".join(sorted(private_ids)))
     names = {r["id"]: r["name"] for r in rows}
@@ -450,6 +454,7 @@ def build_all(
             "benchmark_source": bsrc.get("source"),
             "benchmark_synthetic": bool(bsrc.get("synthetic")),
             "strategies": rows,
+            **({"private_build": True} if full else {}),
             **cross,
             "stage_counts": stage_counts,
             "verdict_counts": verdict_counts,
@@ -475,6 +480,20 @@ def _dump(path: Path, obj) -> int:
     return len(text.encode())
 
 
+def _write_full(out: Path, sheets: dict[str, dict], folders: dict[str, Path]) -> int:
+    """Private build: the whole trade log of every record that has one; the other records say that
+    none was stored. Returns the number of logs."""
+    done = 0
+    for sid, ts in sheets.items():
+        trades = private_overlay.read_record(folders[sid]).get("trades")
+        if not ts.get("trades") or trades is None:
+            ts["no_trade_log"] = True
+            continue
+        ts["trades"] = {**ts["trades"], "all": full_data.trade_log(out, sid, trades)}
+        done += 1
+    return done
+
+
 def write_lab_json(
     out_dir: Path | str,
     snap_dir: Path | str = SNAP_DIR,
@@ -493,8 +512,15 @@ def write_lab_json(
         out / "compare.json",
         tearsheet.json_safe(compare.build(index["strategies"], folders, benchmarks)),
     )
+    if private_overlay.is_private():
+        log.info("private build: %d full trade logs", _write_full(out, sheets, folders))
     for sid, ts in sheets.items():
-        sizes[f"lab/{sid}.json"] = _dump(out / "lab" / f"{sid}.json", ts)
+        path = out / "lab" / f"{sid}.json"
+        sizes[f"lab/{sid}.json"] = _dump(path, ts)
+        if sizes[f"lab/{sid}.json"] > full_data.LIMIT and "cost_paths" in ts:
+            ts["curves"] = tearsheet.weekly_curves(ts["curves"])
+            sizes[f"lab/{sid}.json"] = _dump(path, ts)
+            log.info("%s: weekly points, the daily ones exceed the file limit", sid)
     for old in (out / "lab").glob("*.json"):  # tearsheets of strategies that no longer exist
         if old.stem not in sheets:
             old.unlink()

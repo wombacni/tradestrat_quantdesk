@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from . import lab, metrics, radar, research, world
+from . import full_data, lab, metrics, private_overlay, radar, research, world
 from . import market as mkt
 from .backtest import run_backtest
 from .data import (
@@ -113,6 +113,7 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
     now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     sha = git_sha()
     summaries, all_returns = [], {}
+    full = private_overlay.is_private()          # the private site: nothing is left out
 
     for s in strategies:
         mod = REGISTRY[s["family"]]
@@ -125,7 +126,8 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
             if bars.empty:
                 log.warning("no intraday bars for %s; skipped", s["id"])
                 continue
-            res = mod.run_intraday(bars, p)
+            res = mod.run_intraday(bars, p, **(full_data.runs_with_detail(mod.run_intraday)
+                                               if full else {}))
             r = res.returns
             if r is None or r.empty:
                 log.warning("no sessions for %s; skipped", s["id"])
@@ -136,7 +138,8 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
             data = prices
             if getattr(mod, "PANEL", False):     # needs daily OHLCV (qullamaggie)
                 data = _load_panel_safe(mod.tickers(s["params"]), bt["start"], source, prices)
-            res = mod.run(data, s["params"])
+            res = mod.run(data, s["params"], **(full_data.runs_with_detail(mod.run)
+                                                if full else {}))
             if res.returns is not None:          # own fill simulation on daily bars
                 r = res.returns
                 bt_res = None
@@ -155,6 +158,12 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
         idx = r.index
 
         extras = dict(res.extras)
+        pages = None
+        if full:
+            details = full_data.take_details(extras)
+            pages = full_data.strategy_pages(
+                out, s["id"], s["family"], res.weights, prices, bt["cost_bps"], details, extras,
+                own_fills=bt_res is None)
         # strategy-specific series go on the same date axis
         if extras.get("kind") == "pairs":
             for p in extras["pairs"]:
@@ -208,6 +217,7 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
             "monthly": metrics.monthly_returns(r),
             "positions": positions,
             "extras": extras,
+            **({"full": pages} if full else {}),
         }
         (out / "strategies" / f"{s['id']}.json").write_text(json.dumps(_clean(detail)))
 
@@ -240,7 +250,8 @@ def build(config_path: str, out_dir: str, source: str, history_file: str | None,
                 "equity": (1 + combined).cumprod(),
                 "benchmark": (1 + bench_ret.reindex(combined.index).fillna(0)).cumprod(),
                 **{k: (1 + v).cumprod() for k, v in rets.items()},
-            }, combined.index[::5]),   # weekly sampling keeps the overview light
+                # every 5th day keeps the public overview light; the private one has every day
+            }, combined.index if full else combined.index[::5]),
         },
     }
     (out / "manifest.json").write_text(json.dumps(_clean(manifest)))
@@ -501,6 +512,8 @@ def main():
     install_log_redaction()               # a key can never reach a log line
     if args.source == "synthetic" and args.record_history:
         ap.error("refusing to record history from synthetic data")
+    if private_overlay.begin_site(args.out):
+        log.info("private build: nothing is left out")
     try:  # committed research results only (history/): works for every source and on Pages
         t0 = datetime.now(UTC)
         n_lab = len(lab.write_lab_json(args.out, benchmarks=load_lab_benchmarks(args.source))

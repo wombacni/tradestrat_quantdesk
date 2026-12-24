@@ -1,6 +1,6 @@
 // Tab "Risk": deepest drawdowns, regimes, tail risk.
 import { esc } from "./util.js";
-import { isNum, fNum, fPct, fSgnPct, dir, dShort, dLong, yr, dur, isExcess, figStrip, table, card, none, pairBars } from "./lab-kit.js";
+import { isNum, fNum, fPct, fSgnPct, dir, dShort, dLong, yr, dur, isExcess, figStrip, table, card, none, pairBars, whyNoDaily } from "./lab-kit.js";
 
 /** Return beyond the market for a period, measured above the T-bill wherever the record allows it: without that,
  * interest on idle cash would look like skill. Headline and holdout come from the summary (Newey-West t). */
@@ -46,7 +46,7 @@ export function render(root, t, { P, pk, bmName, info, signal }) {
     const box = root.querySelector(".sv-rk-body"), note = (text) => { const n = root.querySelector(".sv-rknote"); if (n) n.textContent = text; };
     note("");
     if (k === "stress") {
-      if (t.daily_withheld) { box.innerHTML = none("No stress windows: no daily file is published for this record."); return; }
+      if (t.daily_withheld) { box.innerHTML = none(whyNoDaily(t, "No stress windows: ")); return; }
       const st = rg.stress || [];
       const cov = st.filter((x) => x.covered);
       const max = Math.max(0.05, ...cov.flatMap((x) => [Math.abs(x.strategy_return ?? 0), Math.abs(x.benchmark_return ?? 0)]));

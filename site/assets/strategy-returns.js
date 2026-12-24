@@ -1,7 +1,7 @@
 // Tab "Returns": monthly heat table, calendar years, rolling 12 months, distribution of monthly returns.
 import { esc } from "./util.js";
 import { barsChart, heatTable, bindHeat, heatStyle, readoutHtml } from "./charts-lab.js";
-import { isNum, fNum, fPct, fSgnPct, dir, MONTHS, table, card, none, capCls, more, NO_CURVE } from "./lab-kit.js";
+import { isNum, fNum, fPct, fSgnPct, dir, MONTHS, table, card, none, capCls, more, whyNoDaily } from "./lab-kit.js";
 import { C, legend, lineBlock } from "./strategy-overview.js";
 
 export function render(root, t, { bmName, signal }) {
@@ -10,12 +10,12 @@ export function render(root, t, { bmName, signal }) {
   const hist = t.tables?.monthly_histogram;
   const roll = [["ret", "Return", c.rolling_return_12m, (v) => fPct(v, 0)], ["sh", "Sharpe, total return", c.rolling_sharpe_12m, (v) => fNum(v, 1)], ["ex", "Excess", c.rolling_excess_return_12m ? { strategy: c.rolling_excess_return_12m } : null, (v) => fSgnPct(v, 0)]].filter((r) => r[2] && r[2].strategy);
   root.innerHTML = `
-    ${card("Monthly returns", grid?.years?.length ? `<div class="scroll-x sv-heat"></div><div class="readout sv-heatread" aria-live="polite">Tap a month for its return.</div>` : none(held ? NO_CURVE : "No monthly table in this record."), { meta: "% per month", info: "Each cell is one calendar month, compounded from the daily returns; the last column is the whole year. Green is a gain, red a loss, the deeper the colour the bigger the move. Tap a cell for its value." })}
+    ${card("Monthly returns", grid?.years?.length ? `<div class="scroll-x sv-heat"></div><div class="readout sv-heatread" aria-live="polite">Tap a month for its return.</div>` : none(held ? whyNoDaily(t) : "No monthly table in this record."), { meta: "% per month", info: "Each cell is one calendar month, compounded from the daily returns; the last column is the whole year. Green is a gain, red a loss, the deeper the colour the bigger the move. Tap a cell for its value." })}
     <div class="sv-pair sv-rtpair">
       ${card("Calendar years", cy.length ? `<div class="sv-ytable"></div>` : none("No calendar-year table in this record."), { meta: `${cy.length} years`, info: cy.length ? "Returns compound the daily figures." : "" })}
-      ${card("Rolling 12 months", roll.length ? `<div class="seg sv-rollsel" role="group" aria-label="Rolling 12 months">${roll.map(([k, l], i) => `<button type="button" data-k="${k}" aria-pressed="${!i}"><span>${l}</span></button>`).join("")}</div><div class="sv-roll"></div>` : none(held ? "No rolling figures: no daily file is published for this record." : "The record is too short for a 12-month window."), { meta: "trailing 252 days", info: "Return, total-return Sharpe or excess return over the benchmark measured over the trailing twelve months, so you can see whether the edge is steady or came in one stretch. The first year of the file has no value." })}
+      ${card("Rolling 12 months", roll.length ? `<div class="seg sv-rollsel" role="group" aria-label="Rolling 12 months">${roll.map(([k, l], i) => `<button type="button" data-k="${k}" aria-pressed="${!i}"><span>${l}</span></button>`).join("")}</div><div class="sv-roll"></div>` : none(held ? whyNoDaily(t, "No rolling figures: ") : "The record is too short for a 12-month window."), { meta: "trailing 252 days", info: "Return, total-return Sharpe or excess return over the benchmark measured over the trailing twelve months, so you can see whether the edge is steady or came in one stretch. The first year of the file has no value." })}
     </div>
-    ${card("Distribution of monthly returns", hist?.bins?.length ? `<div class="sv-hist"></div>` : none(held ? "No histogram: no daily file is published for this record." : "No histogram in this record."), { meta: "number of months", info: "How many months fell in each return band. A strategy whose bars sit to the right of the benchmark's, or with a thinner left tail, has smaller bad months." })}`;
+    ${card("Distribution of monthly returns", hist?.bins?.length ? `<div class="sv-hist"></div>` : none(held ? whyNoDaily(t, "No histogram: ") : "No histogram in this record."), { meta: "number of months", info: "How many months fell in each return band. A strategy whose bars sit to the right of the benchmark's, or with a thinner left tail, has smaller bad months." })}`;
   const $ = (s) => root.querySelector(s);
 
   if (grid?.years?.length) {

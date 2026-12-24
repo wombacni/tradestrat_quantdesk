@@ -412,6 +412,7 @@ def run(prices: pd.DataFrame, params: dict, universe: pd.DataFrame | None = None
     if detail:
         extras["prep"] = prep
         extras["all_trades"] = res["trades"]
+        extras["stocks"] = stocks
     return StrategyOutput(weights=weights, extras=extras)
 
 
