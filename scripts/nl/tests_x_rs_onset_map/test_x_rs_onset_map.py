@@ -329,7 +329,8 @@ def test_placebo_p_values_against_a_direct_count():
     assert got["p_search_placebo"][0] == pytest.approx(1 / 200) and len(holds) == 199
     assert got["verdict"][0] == "noise"       # 1/200 is above 0.10/30
     many = pd.concat([placebo.assign(run=placebo["run"] + 199 * k) for k in range(3)])
-    assert run_map.by_placebo(tests, many)[0]["verdict"][0] == "holds"
+    more = run_map.by_placebo(tests.assign(passes_search=False), many)[0]
+    assert more["verdict"][0] == "holds" and more["passes_search"].tolist() == [True] + [False] * 29
 
 
 def test_the_whole_run_on_made_up_data(tmp_path, monkeypatch):

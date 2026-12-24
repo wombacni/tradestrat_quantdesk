@@ -1,0 +1,183 @@
+{
+ "both_lines_minus_one": [
+  {
+   "sample": "all",
+   "type": "C",
+   "one_line": "M",
+   "mean": -0.003977789040403106,
+   "low": -0.008664117543958127,
+   "high": 0.0006194652349222447,
+   "months": 162
+  },
+  {
+   "sample": "all",
+   "type": "C",
+   "one_line": "S",
+   "mean": -0.002245396064304648,
+   "low": -0.006216221756767481,
+   "high": 0.0015610174654284486,
+   "months": 162
+  },
+  {
+   "sample": "all",
+   "type": "H",
+   "one_line": "M",
+   "mean": 0.001696165145529647,
+   "low": -0.00289916765759699,
+   "high": 0.006380012677982448,
+   "months": 162
+  },
+  {
+   "sample": "all",
+   "type": "H",
+   "one_line": "S",
+   "mean": 0.0016308156764485537,
+   "low": -0.0025877558975480495,
+   "high": 0.006658994371537113,
+   "months": 162
+  },
+  {
+   "sample": "all",
+   "type": "B",
+   "one_line": "M",
+   "mean": 0.0015089925616616731,
+   "low": -0.0025917827326338736,
+   "high": 0.005709734745323657,
+   "months": 162
+  },
+  {
+   "sample": "all",
+   "type": "B",
+   "one_line": "S",
+   "mean": 0.0005059867612586107,
+   "low": -0.0036317745863925664,
+   "high": 0.005353757471311837,
+   "months": 162
+  },
+  {
+   "sample": "all",
+   "type": "R",
+   "one_line": "M",
+   "mean": 0.005872838656558701,
+   "low": -0.0008173421403625979,
+   "high": 0.013599676801823078,
+   "months": 162
+  },
+  {
+   "sample": "all",
+   "type": "R",
+   "one_line": "S",
+   "mean": 0.0031430963765605702,
+   "low": -0.0026642845245078207,
+   "high": 0.009283651062287387,
+   "months": 162
+  },
+  {
+   "sample": "late",
+   "type": "C",
+   "one_line": "M",
+   "mean": -0.0037731260522352976,
+   "low": -0.010204908368177713,
+   "high": 0.0028071908629499374,
+   "months": 90
+  },
+  {
+   "sample": "late",
+   "type": "C",
+   "one_line": "S",
+   "mean": 4.842388015931436e-05,
+   "low": -0.004758500750176609,
+   "high": 0.004289120633620767,
+   "months": 90
+  },
+  {
+   "sample": "late",
+   "type": "H",
+   "one_line": "M",
+   "mean": -0.001016136607060388,
+   "low": -0.006380050478037446,
+   "high": 0.004431118338834494,
+   "months": 90
+  },
+  {
+   "sample": "late",
+   "type": "H",
+   "one_line": "S",
+   "mean": -8.657596806337553e-05,
+   "low": -0.004231292463373393,
+   "high": 0.0043532863492146134,
+   "months": 90
+  },
+  {
+   "sample": "late",
+   "type": "B",
+   "one_line": "M",
+   "mean": 0.0010746585485492727,
+   "low": -0.0037773797870613635,
+   "high": 0.006105403951369225,
+   "months": 90
+  },
+  {
+   "sample": "late",
+   "type": "B",
+   "one_line": "S",
+   "mean": -0.0008555057446754618,
+   "low": -0.0051017468329519035,
+   "high": 0.0032039271201938363,
+   "months": 90
+  },
+  {
+   "sample": "late",
+   "type": "R",
+   "one_line": "M",
+   "mean": 0.0012646092672599378,
+   "low": -0.0027931927237659694,
+   "high": 0.005386779166292399,
+   "months": 90
+  },
+  {
+   "sample": "late",
+   "type": "R",
+   "one_line": "S",
+   "mean": 1.2679930823688737e-05,
+   "low": -0.007215793849900365,
+   "high": 0.006515958067029713,
+   "months": 90
+  }
+ ],
+ "passes_search_placebo": {
+  "1": {
+   "positive": 4,
+   "negative": 38,
+   "positive_same_sign_held": 2,
+   "negative_same_sign_held": 15
+  },
+  "2": {
+   "positive": 0,
+   "negative": 0,
+   "positive_same_sign_held": 0,
+   "negative_same_sign_held": 0
+  },
+  "3": {
+   "positive": 3,
+   "negative": 0,
+   "positive_same_sign_held": 1,
+   "negative_same_sign_held": 0
+  },
+  "4": {
+   "positive": 0,
+   "negative": 2,
+   "positive_same_sign_held": 0,
+   "negative_same_sign_held": 0
+  }
+ },
+ "real_holds": 1,
+ "placebo_runs": 2000,
+ "placebo_runs_with_a_holds": 0.0385,
+ "placebo_holds_quantiles": {
+  "0.5": 0.0,
+  "0.95": 0.0,
+  "0.99": 3.0,
+  "1.0": 19.0
+ }
+}

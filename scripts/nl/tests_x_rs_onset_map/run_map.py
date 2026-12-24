@@ -5,6 +5,7 @@
     $PY scripts/nl/tests_x_rs_onset_map/run_map.py --stage check        # real data, counts only
     $PY scripts/nl/tests_x_rs_onset_map/run_map.py --stage calibrate --out <folder>   # made-up data
     $PY scripts/nl/tests_x_rs_onset_map/run_map.py --stage run          # frozen plan only
+    $PY scripts/nl/tests_x_rs_onset_map/supplement.py                   # after the run
 
 ``run`` needs the frozen pre-registration: look-ahead probe, map, 200 placebo runs, registry rows.
 Tables: docs/research/next-level/results/x_rs_onset_map/; everything with names or dates of single
@@ -165,10 +166,12 @@ def by_placebo(tests: pd.DataFrame, placebo: pd.DataFrame) -> tuple[pd.DataFrame
         p[half], one[half] = np.minimum(two, 1), np.minimum(single, 1)
         sign[half] = np.sign(np.where(np.isfinite(value), value, 0))
     family = tests["family"].to_numpy()
-    verdict = [stats.verdicts(p["search"][:, c], sign["search"][:, c], one["held"][:, c],
-                              sign["held"][:, c], family)[0] for c in range(p["search"].shape[1])]
+    judged = [stats.verdicts(p["search"][:, c], sign["search"][:, c], one["held"][:, c],
+                             sign["held"][:, c], family) for c in range(p["search"].shape[1])]
+    verdict = [v for v, _ in judged]
     out = tests.assign(p_search_placebo=p["search"][:, 0], p_one_held_placebo=one["held"][:, 0],
-                       verdict_bootstrap=tests["verdict"], verdict=verdict[0])
+                       verdict_bootstrap=tests["verdict"], verdict=verdict[0],
+                       passes_search=judged[0][1])
     out["passes_as_one_family"] = stats.benjamini_hochberg(p["search"][:, 0],
                                                            core.CONFIG["false_discovery"])
     return out, np.array([(v == "holds").sum() for v in verdict[1:]])
