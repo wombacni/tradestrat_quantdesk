@@ -10,7 +10,8 @@ Convention (protocol amendment A10, the same as ``quantdesk/evidence.py``):
   ``sharpe_excess``, so the page shows exactly these numbers.
 - Disclosure check: no daily file when one instrument is at least 90% of the exposure on 10% of the
   days or on 21 days in a row, when the holdings are not known, or when the data come from a
-  licensed source. Then only finished statistics are written (``tearsheet.json``).
+  licensed source. Then only finished statistics are written (``tearsheet.json``); the daily file
+  goes to the private clone when ``QUANTDESK_PRIVATE_REPO`` is set (docs/HOSTING.md).
 
 Headline days (``oos`` = 1, ``holdout`` = 0) are the development path; the locked read, if given,
 follows with ``holdout`` = 1. The column ``rf`` and records without a daily file need the shared
@@ -192,7 +193,9 @@ def write(strategy_id: str, path, *, out_root, run: str, name: str, verdict: str
           bench_ew: pd.Series | None = None, benchmark_returns: pd.Series | None = None,
           statistics_only: bool = False, caveats: list[str] = (), stage: str = "research",
           family: str | None = None, parent: str | None = None,
-          extra_summary: dict | None = None, extra_meta: dict | None = None) -> Path:
+          extra_summary: dict | None = None, extra_meta: dict | None = None,
+          private_trades: pd.DataFrame | None = None,
+          private_meta: dict | None = None) -> Path:
     """Write ``<out_root>/<run>/<strategy_id>/`` and return the folder.
 
     ``path``: the headline, a ``validate.Headline`` or an engine ``Result``, over the development
@@ -201,7 +204,8 @@ def write(strategy_id: str, path, *, out_root, run: str, name: str, verdict: str
     equal-weight universe. Real data: the trial count comes from the registry. An existing record
     folder is never overwritten. ``benchmark_returns``: daily total returns of ``benchmark``, for
     alpha and the relative figures. ``statistics_only``: withhold the daily file although the check
-    would allow it; for the sources in ``LICENSED`` that is automatic.
+    would allow it; for the sources in ``LICENSED`` that is automatic. ``private_trades`` (prices
+    allowed) and ``private_meta`` go only into the private clone, never into this record.
     """
     if layer_missing():
         raise RecordRefused("quantdesk/report.py cannot take the column rf or withhold a daily "
@@ -260,7 +264,8 @@ def write(strategy_id: str, path, *, out_root, run: str, name: str, verdict: str
     parts = [p for p in (path, locked) if p is not None]
     checked = disclosure(parts, licensed)
     if trades is not None and licensed:
-        raise RecordRefused("a trade log on licensed data is no coarse aggregate: leave it out")
+        raise RecordRefused("a trade log on licensed data is no coarse aggregate: leave it out "
+                            "(or pass it as private_trades)")
     note = {"grid_average": GRID_NOTE, "single": RULE_NOTE}.get(path.kind)
     all_caveats = [*([note] if note else []), *caveats]
     cash = CASH_CONVENTION.get(path.settings.get("cash"), "The Sharpe ratio is measured in excess "
@@ -330,4 +335,5 @@ def write(strategy_id: str, path, *, out_root, run: str, name: str, verdict: str
         folder, summary, pd.concat(returns).rename_axis("date"), meta, trades=trades,
         sensitivity=sensitivity, folds=path.folds, costs=_cost_levels(daily),
         publish_daily=checked["publish_daily"], bench=benchmark_returns, bench_id=benchmark,
+        private={"trades": private_trades, "meta": private_meta},
     )

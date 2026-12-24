@@ -9,8 +9,9 @@ of the method: a desk that shows its misses is a desk whose first pass will mean
 are a Nasdaq-100 momentum book, an index reversal rule and a diversified premia book; the table
 [below](#the-strategies-most-promising-first) says what each has shown and what it has not.
 
-The site (market overview, research desk, paper books) is static and is published with GitHub Pages from this
-repository: `https://wombacni.github.io/tradestrat_quantdesk/`.
+The site (market overview, research desk, paper books) is static. Since 24 Dec 2026 it is private: GitHub Actions builds
+it and uploads it to Cloudflare Pages behind a login; the public GitHub Pages copy is switched off. What runs where:
+[docs/HOSTING.md](docs/HOSTING.md).
 
 | | | As of |
 |---|---|---|
@@ -154,7 +155,7 @@ flowchart TB
         DEV["Deviation log: history/data_quality"]
         PIPE["Pipeline and sector radar"]
         JSON["Static JSON in site/data, built fresh, never committed"]
-        PAGES["GitHub Pages: Desk, Markets, Research, Paper"]
+        PAGES["Cloudflare Pages, behind a login: Desk, Markets, Research, Paper"]
     end
     subgraph RES["Research path, local only"]
         STORE[("Local store data/store: Parquet, never committed")]

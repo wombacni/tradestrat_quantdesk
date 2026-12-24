@@ -94,3 +94,51 @@ def test_radar_cache_survives_the_snapshot(tmp_path):
     files = git("ls-files").split()
     assert "radar/current/index.json" in files and "radar/current/XLK.json" in files
     assert not [f for f in files if ".tmp-" in f]
+
+
+def test_private_overlay_never_reaches_a_public_build():
+    steps = load()["jobs"]["build"]["steps"]
+    names = [s.get("name") for s in steps]
+    gate, checkout, build = (steps[names.index(n)] for n in (
+        "May the private overlay be used?", "Check out the private overlay",
+        "Build market overview and strategies"))
+    # the key is seen by the gate and the checkout only, never by a whole job
+    text = WF.read_text()
+    assert text.count("secrets.PRIVATE_DATA_KEY") == 2
+    assert "PRIVATE_DATA_KEY" in str(gate["env"]) and "PRIVATE_DATA_KEY" in str(checkout["with"])
+    assert not any("env" in job for job in load()["jobs"].values()) and "env" not in load()
+    # refused unless the site is private: at the gate, at the checkout and at the build
+    assert checkout["if"] == "steps.private.outputs.on == 'true' && vars.PUBLIC_SITE == 'off'"
+    assert checkout["with"]["path"] == "private_data"
+    assert checkout["with"]["persist-credentials"] is False
+    assert build["env"]["QUANTDESK_PRIVATE"].startswith(
+        "${{ vars.PUBLIC_SITE == 'off' && steps.overlay.outcome == 'success' && ")
+    assert [s["name"] for s in steps if "QUANTDESK_PRIVATE" in str(s)] == [build["name"]]
+    # the public copy goes out only when the variable is NOT off
+    for s in steps:
+        if "pages" in str(s.get("uses")):
+            assert "vars.PUBLIC_SITE != 'off'" in s["if"]
+    # nothing that commits or pushes can pick the folder up
+    assert "/private_data/" in Path(".gitignore").read_text().splitlines()
+    for s in steps:
+        for line in str(s.get("run", "")).splitlines():
+            if "git add" in line and s.get("working-directory") != "history/market_cache":
+                assert line.strip() == "git add history/ history/paper/"
+    assert "private_data" not in str([s for s in steps if "cache" in str(s.get("uses"))])
+
+
+def test_the_gate_of_the_private_overlay(tmp_path):
+    import os
+    import subprocess
+
+    steps = load()["jobs"]["build"]["steps"]
+    run = next(s for s in steps if s.get("id") == "private")["run"]
+    for key, public, want in (("k", "off", "true"), ("k", "", "false"), ("k", "on", "false"),
+                              ("k", "OFF", "false"), ("", "off", "false")):
+        out = tmp_path / "out"
+        out.write_text("")
+        done = subprocess.run(["bash", "-c", run], check=True, capture_output=True, text=True,
+                              env={**os.environ, "K": key, "PUBLIC_SITE": public,
+                                   "GITHUB_OUTPUT": str(out)})
+        assert out.read_text() == f"on={want}\n"
+        assert ("::warning::" in done.stdout) == bool(key and public != "off")

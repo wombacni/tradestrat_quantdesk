@@ -1,44 +1,128 @@
-# Hosting: a private copy of the site on Cloudflare
+# Hosting and operations: what runs where
 
-Owner's decision of 24 Dec 2026: the site moves behind a login, GitHub stays as it is (public repository,
-all workflows unchanged). The site is still built by `.github/workflows/pages.yml`; one extra step uploads
-the built `site/` folder to Cloudflare Pages, and Cloudflare Access lets only the owner open it.
+The one document on how the project runs. Owner's decision of 24 Dec 2026: the site is private, behind a login,
+and shows everything in full; the code repository stays public; the site runs without the owner's laptop.
 
-## What the workflow does
+## What runs where
 
-- Step "Deploy to Cloudflare Pages" runs only when the secret `CLOUDFLARE_API_TOKEN` exists. It creates the
-  Pages project on first use and uploads `site/` as the production deployment. A failure does not stop the run.
-- Project name: repository variable `CLOUDFLARE_PAGES_PROJECT`, default `quantdesk`. Address:
-  `https://<project>.pages.dev` (Cloudflare adds a suffix if the name is taken; the run log shows the address).
-- The public copy on GitHub Pages is published until the repository variable `PUBLIC_SITE` is set to `off`.
-  After that, also unpublish the old site under Settings, Pages, or the last public copy stays online.
+| Where | What | How it starts |
+|---|---|---|
+| **GitHub Actions**, public repository `wombacni/tradestrat_quantdesk` | `market-clock.yml`: starts the other runs on time | itself, on weekdays |
+| | `pages.yml` ("Build data & deploy dashboard"): fetches market data, builds the site, uploads it; after the close it also records the paper books and commits `history/` | market clock, push to `main`, by hand |
+| | `paper.yml`: sends the paper books' orders at 15:38 New York time | market clock |
+| | `ci.yml`: lint, tests, synthetic build; `data-smoke.yml`: test of the data sources, by hand | pull request, push |
+| **Cloudflare Pages** | The only copy of the site. **Cloudflare Access** lets only the owner in (login with GitHub). The address is in the log of the step "Deploy to Cloudflare Pages"; the project name is the variable `CLOUDFLARE_PAGES_PROJECT` | upload by `pages.yml` |
+| **Private repository** `wombacni/quantdesk-private` | Daily files of the research records that cannot be public ("Private data" below). No code, no workflow | read by `pages.yml` |
+| **The laptop** | Research only: new tests on the local store (`data/store/`, [DATA.md](DATA.md)), the purchased minute bars, and the daily files of new records for the private repository | by hand |
 
-## Set up once (owner)
+GitHub Pages is switched off (`PUBLIC_SITE` = `off`, site unpublished). Everything committed to the public repository
+stays public, also `history/` and the branch `market-cache`.
+
+## Secrets and variables
+
+Names only. Values are in the public repository's Settings, Secrets and variables, Actions. Never read, print or copy them.
+
+| Name | Kind | For | Read by |
+|---|---|---|---|
+| `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_API_KEY` | secret | Upload to Cloudflare Pages. Either name; the value must be an API token (Account / Cloudflare Pages / Edit), never the Global API Key | `pages.yml`: "Is the Cloudflare copy set up?", "Deploy to Cloudflare Pages" |
+| `CLOUDFLARE_ACCOUNT_ID` | secret | The Cloudflare account | `pages.yml`: "Deploy to Cloudflare Pages" |
+| `PRIVATE_DATA_KEY` | secret | Read-only deploy key of the private repository | `pages.yml`: "May the private overlay be used?", "Check out the private overlay" |
+| `TWELVEDATA_API_KEY`, `FINNHUB_API_KEY`, `FRED_API_KEY` | secrets | Market data. Without them the build falls back to Yahoo and official feeds | `pages.yml`: "Fetch market data"; `data-smoke.yml` |
+| `STOOQ_API_KEY` | secret | Market data, test only | `data-smoke.yml` |
+| `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` | secrets | The Alpaca paper account | `paper.yml`: "Trade at the close"; `pages.yml`: "Record paper book" |
+| `PUBLIC_SITE` | variable | `off` = no copy on GitHub Pages, and the private overlay may be used. Any other value = a public copy is published and the overlay is refused | `pages.yml`: the overlay steps, the build, the GitHub Pages steps |
+| `CLOUDFLARE_PAGES_PROJECT` | variable | Name of the Cloudflare project, default `quantdesk` | `pages.yml`: "Deploy to Cloudflare Pages" |
+
+## Private data
+
+Some records publish no daily returns, because they would give away licensed prices ([RESULTS.md](RESULTS.md), "Withheld
+daily files"). Their public folder holds finished statistics (`tearsheet.json`). The missing files are in the private
+repository, under the same names:
+
+```
+records/<run>/<strategy_id>/      beside history/snapshots/<run>/<strategy_id>/ in the public repository
+  returns.csv    daily returns in the form of RESULTS.md, cost columns included
+  bench.csv      daily returns of the record's own benchmark (date, ret), where it has one
+  trades.csv     trade log, with entry_price and exit_price where they are known
+  meta.json      keys that replace those of the public meta.json
+```
+
+**How the build uses it.** `pages.yml` checks the repository out into `private_data/` and sets `QUANTDESK_PRIVATE` for the
+step "Build market overview and strategies". For a record without a public `returns.csv`, `quantdesk/private_overlay.py`
+takes the overlay's, and the full page is computed from it: curves, monthly table, histogram, stress windows, correlation row,
+line in Compare. These pages carry `"private": true` in the data. Without the overlay the build is, byte for byte, the public
+one, and the record shows its statistics only.
+
+**How a record gets there.** Set `QUANTDESK_PRIVATE_REPO` to the local clone before the record is written; `report.write_record`,
+which every writer uses (`quantdesk/evidence.py`, `scripts/nl/bench/record.py`), then writes both folders. For records already
+written: `python scripts/private_overlay_build.py`. It finds every withheld record by rule, takes the daily path from the saved
+paths on the laptop, and writes it only if it gives the published figures again. It does not commit.
+
+**Safety rules, held by code and tests** (`tests/test_private_overlay.py`, `tests/test_feeds_workflow.py`):
+
+- The overlay is refused unless `PUBLIC_SITE` is `off`: at the check, at the checkout and at the build step.
+- Overlay data is written only into `site/data/` (git-ignored). `private_data/` is git-ignored, and no commit step adds it.
+- The build log (public) names record ids and counts, never a value from an overlay file.
+- The key is given to two steps, never to a whole job, and is not kept after the checkout.
+
+## The site runs without the laptop: what would break it
+
+| What happens | Effect | What to do |
+|---|---|---|
+| The Cloudflare token expires or is deleted | The deploy step fails, the run stays green; the site keeps its last state | New token, same secret name |
+| The deploy key is removed or replaced | Warning in the run; withheld records show statistics only, the rest is normal | New read-only deploy key in the private repository, its private half in `PRIVATE_DATA_KEY` |
+| `PUBLIC_SITE` is changed or deleted | The overlay is refused with a warning, and the site is offered to GitHub Pages again | Set it back to `off` |
+| Cloudflare's monthly limit | The free plan names 500 deployments a month; whether uploads from a workflow count is not stated. The site is rebuilt about 30 times a market day | Deploy less often (close run and code changes only) |
+| Cloudflare Access is removed or its policy changed | The site, private data included, is open to everyone who has the address | Restore the policy (set-up, step 5), then check in a private window |
+| The market clock stops | GitHub's own schedule still starts the runs, often hours late | Start "Market clock" by hand |
+
+A login that has run out makes the page's data requests fail until the page is reloaded. The home-screen app on an iPhone
+keeps its own login, apart from Safari.
+
+## When the laptop is needed, and what to do afterwards
+
+Only for new tests and for data that is downloaded or bought. Nothing on the site waits for it.
+
+1. `export QUANTDESK_STORE=<main checkout>/data/store` and `export QUANTDESK_PRIVATE_REPO=$QUANTDESK_STORE/private_site`
+   (the local clone of the private repository; pull it first).
+2. Run the test and write its record. If the record is withheld, its daily files are now in the clone. Give a trade log with
+   prices as `private_trades`, never as `trades`.
+3. Look at the page as the private site will show it:
+   `QUANTDESK_PRIVATE=$QUANTDESK_PRIVATE_REPO python -m quantdesk.pipeline --source local`.
+4. Commit and push the **private clone** first, then open the pull request in the public repository. The other way round,
+   the page shows statistics only until the next build after the private push.
+5. The push to `main` builds the site. A push to the private repository alone starts nothing: start
+   "Build data & deploy dashboard" by hand, or wait for the next run.
+
+## Rules for agents
+
+- Never commit overlay files or purchased data to the public repository, in any form (also not as a test fixture, a log or a
+  figure in a document that lets a price be rebuilt).
+- Never print values from overlay files in a workflow: the logs of the public repository are public.
+- Never set `PUBLIC_SITE` to anything but `off` while `PRIVATE_DATA_KEY` exists. If the owner wants a public site again:
+  first remove the secret, then run a build, check that withheld records show statistics only, then change the variable.
+- Never read, print or copy keys, tokens or secrets. If one is missing, say its name and ask the owner.
+- Never make the private repository public, and never add a workflow to it that publishes anything.
+- Do not weaken the withholding rule because the private site shows the data: it decides what is public.
+
+## Set up once (done on 24 Dec 2026; kept for a rebuild)
 
 1. Cloudflare account; in it, Zero Trust on the free plan (a payment method is asked for, the plan costs nothing).
 2. API token: My Profile, API Tokens, Create Token, custom token, permission Account / Cloudflare Pages / Edit.
-3. GitHub, repository Settings, Secrets and variables, Actions: secrets `CLOUDFLARE_API_TOKEN` (the name `CLOUDFLARE_API_KEY` is read too; the value must be an API token, never the Global API Key) and
-   `CLOUDFLARE_ACCOUNT_ID` (the account id is on the account's overview page).
-4. Start "Build data & deploy dashboard" by hand once; the project and the first deployment appear in Cloudflare.
+3. GitHub, repository Settings, Secrets and variables, Actions: the two Cloudflare secrets of the table above (the account id
+   is on the account's overview page).
+4. Start "Build data & deploy dashboard" by hand once; the project and the first deployment appear in Cloudflare. The address is
+   `https://<project>.pages.dev` (Cloudflare adds a suffix if the name is taken; the run log shows the address).
 5. Lock it, in this order (Cloudflare's documented way for the production address):
    - Pages project, Settings, General: "Enable access policy". This protects the preview addresses only.
    - Zero Trust, Access, Applications: open the application that was created, remove the `*.` in front of the
      domain so it reads `<project>.pages.dev`, save. Then enable the preview policy in the Pages project again.
      There are now two applications: production and previews.
    - In both: one policy "Allow", include "Emails": the owner's address. Session duration: 1 month.
-   - Zero Trust, Settings, Authentication: global session 1 month; login method one-time PIN, or add GitHub
-     (an OAuth app on GitHub with the callback `https://<team>.cloudflareaccess.com/cdn-cgi/access/callback`)
-     and switch on instant authentication when it is the only method.
+   - Zero Trust, Settings, Authentication: global session 1 month; login method GitHub (an OAuth app on GitHub with the
+     callback `https://<team>.cloudflareaccess.com/cdn-cgi/access/callback`), or one-time PIN; switch on instant
+     authentication when it is the only method.
 6. Check in a private browser window that the address asks for a login before it shows anything.
-
-## Limits to know
-
-- Cloudflare's free plan names 500 deployments a month; whether uploads from a workflow count is not stated in
-  its documentation. The site is rebuilt about 30 times a market day. If uploads are refused near the month's end,
-  deploy less often (only on the close run and on changes of the code).
-- Everything committed to this repository stays public, also the `market-cache` branch and `history/`. Price
-  data under a licence that forbids redistribution must not be committed. To show such data on the private site,
-  fetch it inside the workflow with a secret key and write it only into `site/data/` (not committed), and set
-  `PUBLIC_SITE` to `off` first, because the GitHub Pages artifact of a public repository can be downloaded.
-- A session that has run out makes the page's data requests fail until the page is reloaded and the login is done.
-- The home-screen app on an iPhone keeps its own login, apart from Safari.
+7. Set the variable `PUBLIC_SITE` to `off` and unpublish the old site under Settings, Pages.
+8. Private repository `quantdesk-private`: a read-only deploy key; its private half is the secret `PRIVATE_DATA_KEY`. Only after
+   steps 6 and 7.

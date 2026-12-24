@@ -27,7 +27,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from . import compare, report, tearsheet
+from . import compare, private_overlay, report, tearsheet
 
 log = logging.getLogger("quantdesk.lab")
 
@@ -314,6 +314,22 @@ def variant_fields(sid: str, name: str) -> dict:
     return {"variant_of": parent, "name": f"{label} with {_OVERLAY_RULE[m['rule']]}"}
 
 
+def _private_tearsheet(rec, s, bench, binfo, n_boot) -> dict | None:
+    """The full tearsheet of a record completed from the private overlay, or None. The record's own
+    benchmark series is used where the build does not load it."""
+    if bench is None and rec.get("bench") is not None:
+        bench = rec["bench"]
+        binfo = {**binfo, "source": "private overlay", "synthetic": False, "reason": None}
+    try:
+        ts = tearsheet.build_tearsheet(
+            {**rec, "summary": {**s, "daily_file": True}}, bench, binfo, n_boot=n_boot)
+    except Exception as exc:  # the message could hold a value: the build log is public
+        log.warning("private tearsheet of %s failed (%s)", s["id"], type(exc).__name__)
+        return None
+    ts["private"] = True
+    return ts
+
+
 def build_all(
     snap_dir: Path | str = SNAP_DIR,
     log_path: Path | str = LOG_PATH,
@@ -329,7 +345,7 @@ def build_all(
     bseries = bsrc.get("series") or {}
     log_rows = read_log(log_path)
     runs_by_id = scan_runs(snap_dir)
-    rows, sheets, oos_ret, stats_only, rfs = [], {}, {}, {}, []
+    rows, sheets, oos_ret, stats_only, rfs, private_ids = [], {}, {}, {}, [], []
     for sid, runs in runs_by_id.items():
         latest = runs[-1]
         s = {**latest["summary"], **variant_fields(sid, latest["summary"]["name"])}
@@ -365,11 +381,22 @@ def build_all(
             "spark_oos_growth": None,
             **_row_returns_fields(None),
         }
-        rec = report.read_record(latest["folder"])
+        rec = private_overlay.read_record(latest["folder"])
+        private = bool(rec.get("private"))
+        ts = None
+        if private:
+            ts = _private_tearsheet(rec, s, bench, binfo, n_boot)
+            if ts is None:  # as in public: finished statistics only
+                del rec["returns"]
+            else:
+                private_ids.append(sid)
+                s = {**s, "daily_file": True}
+                row.update(daily_file=True, private=True)
         if "returns" in rec:
             try:
                 rec["summary"] = s
-                ts = tearsheet.build_tearsheet(rec, bench, binfo, n_boot=n_boot)
+                if ts is None:
+                    ts = tearsheet.build_tearsheet(rec, bench, binfo, n_boot=n_boot)
                 ts["runs"] = row["runs"]
                 ts["history"] = hist
                 ts["last_change"] = row["last_change"]
@@ -385,7 +412,8 @@ def build_all(
                     **_row_returns_fields(ts),
                 )
             except Exception as exc:  # one bad record must not stop the others
-                log.warning("tearsheet for %s failed: %s", sid, exc)
+                log.warning("tearsheet for %s failed: %s", sid,
+                            type(exc).__name__ if private else exc)
                 row["tearsheet_error"] = str(exc)
         elif isinstance(rec.get("tearsheet"), dict):  # finished statistics, no daily file
             ts = {**rec["tearsheet"], "runs": row["runs"], "history": hist}
@@ -407,6 +435,9 @@ def build_all(
             s["id"],
         )
     )
+    if private_overlay.root() is not None:
+        log.info("private overlay: %d record(s) shown in full: %s", len(private_ids),
+                 ", ".join(sorted(private_ids)))
     names = {r["id"]: r["name"] for r in rows}
     rf = pd.concat(rfs).groupby(level=0).first() if rfs else None  # one T-bill series
     cross = tearsheet.cross_strategy(oos_ret, names, bseries, stats_only=stats_only, rf=rf)

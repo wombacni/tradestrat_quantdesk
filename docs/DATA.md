@@ -87,6 +87,11 @@ site that refuses automated access is not worked around; every set gets a data s
 `docs/research/next-level/PROTOCOL.md` section 7 before a test uses it. Which test has read which set and period is
 recorded in [research/KNOWLEDGE_BASE.md](research/KNOWLEDGE_BASE.md): a set that was looked at is no longer unseen.
 
+Where each part of the project runs, and which data may be where, is in [HOSTING.md](HOSTING.md), "What runs where":
+the local store and the minute bars below exist only on the laptop and are used only for research; the site is built in
+GitHub Actions without them. Daily results that would give away licensed prices go to the private repository, never here.
+The private repository and the site behind the login are internal use; the minute bars themselves go to neither.
+
 ## Databento minute bars
 
 One-minute bars with volume and the opening and closing auction prices ("crosses"), 1 May 2018 to 22 Dec 2026, bought on
