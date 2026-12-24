@@ -8,7 +8,10 @@ datasets:
   alpaca_daily:                # with the membership lists: a panel needs both
     files: ["ext/alpaca_daily/bars/*/*.parquet", ext/alpaca_daily/segments.parquet,
             ext/alpaca_daily/corporate_actions.parquet, "ext/alpaca_daily/checks/*.parquet",
-            "ext/us_smid_universe/clean/*"]
+            ext/alpaca_daily/checks/store_gaps.csv, "ext/us_smid_universe/clean/*"]
+  us_panel:                    # built from alpaca_daily and daily (quantdesk/us_panel.py)
+    files: ["ext/us_panel/*.parquet", "ext/us_smid_universe/clean/*"]
+    config: [us_panel.yaml]
   alpaca_minutes:
     files: ["ext/alpaca_minutes/bars/*/*.parquet", "ext/alpaca_minutes/*.parquet"]
   databento:

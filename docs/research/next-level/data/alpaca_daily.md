@@ -6,6 +6,9 @@ limits. **Never in git, never on the site.** No return of any rule was computed.
 Build: `scripts/data/alpaca_daily.py pull | actions` (keys in the environment, market-data host only), then
 `closes | prepare` (no keys, no network; run `closes` first). Names: [us_smid_universe](us_smid_universe.md). Read it
 with `quantdesk.alpaca_daily.read_bars(label, adjusted=True)`, never the files under `bars/` directly.
+**For a test read [us_panel](us_panel.md) instead** (24 Dec 2026): it repairs faults found after this sheet was written,
+above all dead stocks carried on without volume (the line "sessions present" below counts those bars as present),
+splits counted twice and spin-offs the vendor ignores.
 
 ## Sources and terms
 Alpaca market-data API, consolidated tape (SIP). Terms as read on 24 Dec 2026 (`docs/DATA.md`, "Alpaca minute bars"):

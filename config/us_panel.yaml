@@ -1,0 +1,52 @@
+# The checked daily panel of US stocks (quantdesk/us_panel.py, data sheet us_panel.md).
+
+indexes:                       # short names for `load(universe=...)`; the lists are quarterly
+  sp400: S&P MidCap 400
+  sp600: S&P SmallCap 600
+  r1000: Russell 1000
+  r2000: Russell 2000
+
+steps:                         # what happened to a share between two closes (split, dividend, spin-off)
+  same: 0.02                   # two sources agree if their adjustment differs by less
+  company_gap: 0.005           # the daily store is heard only where its returns match (median, +-10 days)
+  drop: 0.20                   # a fall this large with one source and no action is marked ...
+  drop_volume: 3.0             # ... unless volume was this many times its 20-day median
+  new_share:                   # a jump above `growth` on less than `volume` x usual that the daily
+                               # store does not show as well is no return
+    - {growth: 2.0, volume: 1.0}
+    - {growth: 3.0, volume: 2.0}
+    - {growth: 10.0, volume: .inf}      # whatever the volume
+actions_complete_from: "2020-07-01"   # before, the feed has only splits and dividends
+
+known_returns:                 # looked up one by one; `known` is the total return of the day
+  # Under Armour, two share classes. The vendor's labels swap classes on 7 Dec 2016 (UA -> UAA,
+  # UA.C -> UA) and miss the class C distribution of 8 Apr 2016. Daily store, both classes apart.
+  - {label: UA, date: 2016-04-08, known: 0.01291, why: "class A on the ex-day of the class C shares (store: UAA)"}
+  - {label: UA, date: 2016-12-07, known: 0.06375, why: "class C, renamed UA that day (store: UA)"}
+  - {label: UAA, date: 2016-12-07, known: 0.04299, why: "class A, renamed UAA that day (store: UAA)"}
+
+delisting:
+  # The return on the day after a held series ends. Never edit a table: add one under a new name,
+  # so a result can say which it used.
+  tables:
+    by_reason_v1:              # headline
+      cash_merger: 0.0         # used only where the paid price is not known or not plausible
+      stock_merger: 0.0
+      renamed: 0.0             # the company trades on under another symbol
+      deal_pattern: 0.0        # no action on file, but the price sat still: a deal about to close
+      good_standing: 0.0       # as above, price moving: of 850 such ends since July 2020, when the
+                               # feed is complete, none was a failure (us_panel.md)
+      worthless: -1.0
+      distress: -0.55          # Shumway and Warther 1999, Nasdaq delistings for performance
+      unknown: -0.30           # Shumway 1997
+    strict_v1:                 # as above, the doubtful ones at the worst
+      {cash_merger: 0.0, stock_merger: 0.0, renamed: 0.0, deal_pattern: 0.0, good_standing: -0.30, worthless: -1.0,
+       distress: -1.0, unknown: -1.0}
+    flat_30:                   # what earlier tests of this desk used
+      {cash_merger: -0.30, stock_merger: -0.30, renamed: -0.30, deal_pattern: -0.30,
+       good_standing: -0.30, worthless: -0.30, distress: -0.30, unknown: -0.30}
+  action_days: [-10, 60]       # an action belongs to the end of a series in this window (days)
+  payment_range: 0.30          # a payment further than this from the last close is not believed
+  still: {sessions: 10, range: 0.03}       # deal_pattern: highest over lowest close less one
+  good_standing: {price: 5.0, of_high: 0.50}           # last price, and share of its half-year high
+  distress: {price: 1.0, fall: 0.70, sessions: 126}    # below this price, or fallen this much
