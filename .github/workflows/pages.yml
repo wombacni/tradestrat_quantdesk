@@ -52,12 +52,7 @@ jobs:
         with:
           fetch-depth: 0               # full history for the changelog page
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-
-      - run: pip install -e .
+      - uses: ./.github/actions/setup
 
       - name: Restore price cache
         uses: actions/cache@v4
