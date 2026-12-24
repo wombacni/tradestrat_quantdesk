@@ -1,0 +1,23 @@
+# Which files a dataset is read from, for its version code (quantdesk/data_version.py). Paths are
+# below the store root; `config` files are applied while reading, so a new correction is a new
+# version. Leave out what no reader uses (states of a download, reports, raw copies).
+datasets:
+  daily:
+    files: ["daily/*.parquet", meta/sp500_membership.csv, meta/ndx100_membership.csv]
+    config: [price_corrections.yaml, ticker_changes.yaml]
+  alpaca_daily:                # with the membership lists: a panel needs both
+    files: ["ext/alpaca_daily/bars/*/*.parquet", ext/alpaca_daily/segments.parquet,
+            ext/alpaca_daily/corporate_actions.parquet, "ext/alpaca_daily/checks/*.parquet",
+            "ext/us_smid_universe/clean/*"]
+  alpaca_minutes:
+    files: ["ext/alpaca_minutes/bars/*/*.parquet", "ext/alpaca_minutes/*.parquet"]
+  databento:
+    files: ["ext/databento/**/*.parquet"]
+  us_stocks_delisted:
+    files: ["ext/us_stocks_delisted/clean/**/*.parquet"]
+  etf_daily:
+    files: ["ext/etf_daily/clean/**/*.parquet"]
+  intraday:
+    files: ["intraday/*/*.parquet"]
+  rates:
+    files: [meta/rates.csv]

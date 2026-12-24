@@ -27,6 +27,15 @@ intraday:
 meta:
   rates_series: DTB3           # FRED 3-month T-bill
 
+write_checks:                  # what may enter the store (quantdesk/write_gate.py, docs/DATA.md)
+  range_tolerance: 0.005       # open/close may lie this far outside high/low before a row is refused
+  same_price: 0.02             # same company if the traded price differs by less (median, shared days)
+  same_return: 0.002           # ... or if the daily returns do
+  max_gap_days: 10             # a delivery that starts later than this after the file ends is refused
+  big_move: 0.40               # noted, not refused: daily return above this
+  restated_return: 0.01        # noted: a past daily return the provider changed by more than this
+  final_after: "18:00"         # New York time from which the day's bar counts as final
+
 quality:
   max_abs_return: 0.80         # daily |adjusted return| above this is flagged
   zero_volume_run: 10          # consecutive zero-volume days flagged (stocks/ETFs only)

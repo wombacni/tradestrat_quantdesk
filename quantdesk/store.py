@@ -21,6 +21,9 @@ Conventions
   transfer bundle (``quantdesk.bundle``) round-trips bit for bit. Readers return float64.
 - Writers merge into existing files and replace them atomically (temp file + ``os.replace``):
   an interrupted run never leaves a half-written file and never loses existing history.
+- Nothing is written unchecked: ``quantdesk.write_gate`` sets rows with impossible values aside
+  (``meta/quarantine/``), refuses another company's prices under a known symbol, and notes large
+  moves and restated returns (``meta/flags.csv``).
 
 Strategies never read files directly; they go through ``quantdesk.data`` (``source="local"``).
 
@@ -55,6 +58,7 @@ ADJUSTED_COLS = ["open", "high", "low", "close"]
 _CONFIG = Path(__file__).resolve().parent.parent / "config"
 PRICE_CORRECTIONS_PATH = _CONFIG / "price_corrections.yaml"
 _RETURN_ACTIONS = ("set_return", "neutral")
+_RANGE_ACTIONS = ("drop_before", "scale_raw")      # act on a stretch, need no row on their date
 
 # Regular sessions in exchange-local time (same hours as quantdesk/strategies/opening.py).
 MARKETS = {
@@ -137,6 +141,17 @@ def _atomic_write_parquet(df: pd.DataFrame, path: Path) -> None:
     finally:
         if tmp.exists():
             tmp.unlink()
+
+
+def atomic_write_parquet_plain(df: pd.DataFrame, path: Path) -> None:
+    """A table without an index (side files of the store)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    try:
+        df.to_parquet(tmp, engine="pyarrow", compression="zstd", index=False)
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def atomic_write_text(path: Path, text: str) -> None:
@@ -285,11 +300,13 @@ def _corrections(path: str, mtime_ns: int) -> dict[str, tuple[dict, ...]]:
     out: dict[str, list[dict]] = {}
     for e in cfg.get("corrections") or []:
         action = e.get("action")
-        if action not in (*_RETURN_ACTIONS, "set_value", "drop_row"):
+        if action not in (*_RETURN_ACTIONS, *_RANGE_ACTIONS, "set_value", "drop_row"):
             raise ValueError(f"{path}: unknown action {action!r} for {e.get('ticker')}")
-        if action in ("set_return", "set_value") and e.get("value") is None:
+        if action in ("set_return", "set_value", "scale_raw") and e.get("value") is None:
             raise ValueError(f"{path}: {action} for {e.get('ticker')} needs a value")
         e = {**e, "date": pd.Timestamp(e["date"])}
+        if "since" in e:
+            e["since"] = pd.Timestamp(e["since"])
         if action == "neutral":
             e["value"] = 0.0
         out.setdefault(str(e["ticker"]), []).append(e)
@@ -306,12 +323,22 @@ def apply_price_corrections(df: pd.DataFrame, entries: Iterable[dict],
                             ticker: str = "") -> pd.DataFrame:
     """Corrected copy of one ticker's daily frame (any of ``DAILY_COLS``).
 
-    Order: ``drop_row``, ``set_value``, then the returns. Scaling all earlier rows by one factor
-    changes the return of that one day only, so several entries compose in any order.
+    Order: ``drop_before``, ``scale_raw``, ``drop_row``, ``set_value``, then the returns. Scaling
+    all earlier rows by one factor changes the return of that one day only, so several entries
+    compose in any order.
     ``set_return`` / ``neutral`` need the ``close`` column when an adjusted column is present.
     """
     if not entries or df.empty:
         return df
+    entries = tuple(entries)
+    for e in entries:
+        if e["action"] == "drop_before":
+            df = df[df.index >= e["date"]]
+    for e in entries:
+        if e["action"] == "scale_raw" and "close_raw" in df.columns:
+            days = (df.index < e["date"]) & (df.index >= e.get("since", pd.Timestamp.min))
+            df = df.assign(close_raw=df["close_raw"].where(~days, df["close_raw"] * e["value"]))
+    entries = [e for e in entries if e["action"] not in _RANGE_ACTIONS]
     found = []
     for e in entries:
         if e["date"] in df.index:
@@ -380,11 +407,30 @@ def merge_daily(old: pd.DataFrame | None, new: pd.DataFrame) -> pd.DataFrame:
     return merged[DAILY_COLS]
 
 
-def write_daily(ticker: str, df: pd.DataFrame, store=None) -> pd.DataFrame:
-    """Merge ``df`` into ``daily/<ticker>.parquet`` and return the merged frame."""
+def write_daily(ticker: str, df: pd.DataFrame, store=None,
+                accept_new_company: bool = False) -> pd.DataFrame:
+    """Check ``df`` (``quantdesk.write_gate``), merge what passes into ``daily/<ticker>.parquet``
+    and return the merged frame. Rows with a hard fault are set aside. ``RefusedWrite`` if no row
+    passes or if the delivery is not the stored company; ``accept_new_company`` then replaces the
+    file, and the old one is kept under ``meta/replaced/``."""
+    from . import write_gate as gate
+
     path = daily_path(ticker, store)
     old = _read_parquet(path) if path.exists() else None
-    merged = merge_daily(old, df)
+    c = gate.check_daily(ticker, df, old)
+    gate.set_aside(ticker, c.refused, store_root=store)
+    if c.rows.empty and len(c.refused):
+        raise gate.RefusedWrite(f"all {len(c.refused)} rows refused: "
+                                + ", ".join(sorted(set(c.refused["reason"]))))
+    if c.other_company:
+        if not accept_new_company:
+            gate.set_aside(ticker, c.rows.assign(reason="other_company"), store_root=store)
+            raise gate.RefusedWrite(f"not the stored company: {c.other_company}")
+        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+        _atomic_write_parquet(old, meta_dir(store) / "replaced" / f"{path.stem}-{stamp}.parquet")
+        old = None
+    gate.note_flags(ticker, c.flags, store)
+    merged = merge_daily(old, c.rows)
     _atomic_write_parquet(merged.astype(DTYPE), path)
     return merged
 
@@ -430,7 +476,17 @@ def read_daily(tickers: Iterable[str] | None = None, start: str | None = None,
     cols: dict[str, dict[str, pd.Series]] = {f: {} for f in fields}
     missing = []
     fixes = load_price_corrections() if corrected else {}
+    from . import wide
+
+    fast: dict[str, pd.DataFrame] = {}
+    plain = [t for t in tickers if t not in fixes]
+    if len(plain) >= wide.MIN_TICKERS and wide.is_current(store):
+        have = set(list_daily(store))
+        fast = _read_wide([t for t in plain if t in have], fields, start, store)
+    in_fast = set(next(iter(fast.values())).columns) if fast else set()
     for t in tickers:
+        if t in in_fast:
+            continue
         path = daily_path(t, store)
         if not path.exists():
             missing.append(t)
@@ -455,8 +511,23 @@ def read_daily(tickers: Iterable[str] | None = None, start: str | None = None,
     for f in fields:
         frame = pd.DataFrame(cols[f]) if cols[f] else pd.DataFrame(dtype="float64")
         frame.index = pd.DatetimeIndex(frame.index, name="date")
+        if fast:
+            frame = pd.concat([fast[f], frame], axis=1) if len(frame.columns) else fast[f]
+            frame = frame[[t for t in tickers if t in frame.columns]]
+            frame.index.name = "date"
         out[f] = frame.sort_index()
     return out
+
+
+def _read_wide(tickers: list[str], fields: list[str], start, store=None) -> dict:
+    """The same frames as from the single files, out of the fast copy (``quantdesk.wide``)."""
+    from . import wide
+
+    got = wide.read(tickers, dict.fromkeys(["close", *fields]), store)
+    has_row = got["close"].notna().any(axis=1)          # a stored row always has a close
+    if start is not None:
+        has_row &= has_row.index >= pd.Timestamp(start)
+    return {f: got[f][has_row].astype("float64") for f in fields}
 
 
 def split_adjusted_close(close, close_raw):
@@ -499,7 +570,11 @@ def trading_days(start=None, end=None, store=None) -> pd.DatetimeIndex:
 # ------------------------------------------------------------------------------ intraday
 def write_intraday(symbol: str, df: pd.DataFrame, market: str, store=None) -> int:
     """Merge canonical 1-minute bars into the per-year files; returns rows written."""
-    df = canonical_intraday(df, market)
+    from . import write_gate as gate
+
+    c = gate.check_intraday(symbol, canonical_intraday(df, market))
+    gate.set_aside(symbol, c.refused, "intraday", store)
+    df = c.rows
     if df.empty:
         return 0
     d = intraday_dir(symbol, store)

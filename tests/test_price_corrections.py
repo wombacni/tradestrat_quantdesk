@@ -149,3 +149,18 @@ def test_shipped_file_loads_and_every_entry_has_evidence_and_source():
     keys = [(e["ticker"], e["date"]) for e in cfg]
     assert len(set(keys)) == len(keys)
     assert {"DHR", "XRX", "EXPE", "VTR", "JCI", "CPER", "WBD", "^VIX"} <= set(loaded)
+
+
+def test_another_securitys_rows_and_a_wrong_traded_price_are_corrected(tmp_path):
+    df = _daily(CLOSE)
+    d = df.index
+    fix = [{"action": "scale_raw", "date": d[4], "since": d[2], "value": 0.5}]
+    out = store.apply_price_corrections(df, fix, "X")
+    np.testing.assert_allclose(out["close_raw"] / df["close_raw"],
+                               [0.5 if 2 <= i < 4 else 1.0 for i in range(len(d))])
+    pd.testing.assert_frame_equal(out.drop(columns="close_raw"), df.drop(columns="close_raw"))
+    # `date` need not be a trading day of the file
+    late = d[2] - pd.Timedelta(hours=1)
+    assert list(store.apply_price_corrections(
+        df, [{"action": "drop_before", "date": late}], "X").index) == list(d[2:])
+    assert "SW" in store.load_price_corrections() and "MTCH" in store.load_price_corrections()

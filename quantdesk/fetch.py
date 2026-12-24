@@ -2,8 +2,9 @@
 
 Commands: ``all`` (default) = meta + universe + daily + intraday (us, eu) + quality;
 ``universe``, ``daily``, ``intraday``, ``meta``, ``quality``, ``status``, ``pack``, ``unpack``,
-``import-csv``. Every command is safe to interrupt and re-run: each ticker / month is written
-atomically as it arrives and up-to-date data is skipped unless ``--refresh``.
+``import-csv``, ``wide`` (fast copy of the daily files). Every command is safe to interrupt and
+re-run: each ticker / month is written atomically as it arrives and up-to-date data is skipped
+unless ``--refresh``.
 
 Network access lives in the providers and in ``refdata.http_get``; both can be replaced (tests
 pass fakes through ``provider_factory`` and ``get``).
@@ -22,7 +23,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from . import bundle, quality, refdata, store
+from . import bundle, quality, refdata, store, wide, write_gate
 from .providers import (
     DAILY,
     INTRADAY_EU,
@@ -194,7 +195,11 @@ def cmd_universe(cfg: dict, store_root=None, user_file: str | None = None,
 
 def cmd_daily(cfg: dict, tickers: list[str], store_root=None, provider=None,
               provider_name: str | None = None, start: str | None = None,
-              refresh: bool = False, today: pd.Timestamp | None = None) -> dict:
+              refresh: bool = False, today: pd.Timestamp | None = None,
+              accept_new_company: bool = False) -> dict:
+    """``today``: the present moment (New York time if it has no zone), for tests. Bars of a
+    session that has not ended are not stored; the last ``overlap_days`` are asked again with
+    every new day, so a close the provider corrects late is corrected here too."""
     dcfg = cfg.get("daily", {})
     name = provider_name or dcfg.get("provider", "yahoo")
     prov = provider or get_provider(name, batch_size=dcfg.get("batch_size", 100),
@@ -207,14 +212,14 @@ def cmd_daily(cfg: dict, tickers: list[str], store_root=None, provider=None,
         log.warning("daily via %s SKIPPED: %s", prov.name, exc)
         return {"ok": [], "failed": [], "skipped": len(tickers), "missing_credentials": True}
     start = start or dcfg.get("start", "2000-01-01")
-    today = (today or pd.Timestamp.today()).normalize()
-    fresh_cutoff = today - pd.offsets.BDay(1)
+    now = pd.Timestamp.now(tz="UTC") if today is None else today
     overlap = pd.Timedelta(days=dcfg.get("overlap_days", 14))
 
     groups: dict[str, list[str]] = {}
-    skipped = 0
+    skipped = unfinished = 0
     starts = load_starts(store_root)
     for t in tickers:
+        fresh_cutoff = pd.offsets.BDay().rollback(write_gate.last_final_day(t, now))
         last = None if refresh else store.last_daily_date(t, store_root)
         if last is not None and needs_backfill(f"daily/{t}", _first_daily(t, store_root), start,
                                                starts, 30):
@@ -237,7 +242,14 @@ def cmd_daily(cfg: dict, tickers: list[str], store_root=None, provider=None,
     for s, group in sorted(groups.items()):
         for t, df in prov.daily(group, s):
             try:
-                merged = store.write_daily(t, df, store_root)
+                n = len(df)
+                df = write_gate.drop_unfinished(t, df, now)
+                unfinished += n - len(df)
+                if n and df.empty:          # nothing but the running session: not a failure
+                    ok.add(t)
+                    prog.step()
+                    continue
+                merged = store.write_daily(t, df, store_root, accept_new_company)
             except Exception as exc:
                 prov.errors[t] = f"write failed: {exc}"
                 continue
@@ -260,8 +272,10 @@ def cmd_daily(cfg: dict, tickers: list[str], store_root=None, provider=None,
         store.read_manifest(store_root).get("datasets", {}).get("daily", {}).get("end"),
         "tickers": len(store.list_daily(store_root)), "last_run_ok": len(ok),
         "last_run_failed": len(failed), "last_run_skipped": skipped,
+        "last_run_unfinished_bars": unfinished,
         "note": prov.notes.get(DAILY, "")}, store_root)
-    log.info("daily done: %d written, %d failed, %d skipped", len(ok), len(failed), skipped)
+    log.info("daily done: %d written, %d failed, %d skipped, %d bars of running sessions left out",
+             len(ok), len(failed), skipped, unfinished)
     return {"ok": sorted(ok), "failed": failed, "skipped": skipped}
 
 
@@ -285,8 +299,9 @@ def top_liquid(n: int, store_root=None, window: int = 252) -> list[str]:
     uni = store.read_universe(store_root)
     stocks = set(uni.loc[uni["type"] == "stock", "ticker"]) if len(uni) else None
     tickers = [t for t in store.list_daily(store_root) if stocks is None or t in stocks]
-    d = store.read_daily(tickers, fields=("close_raw", "volume"), store=store_root)
-    dv = (d["close_raw"] * d["volume"]).iloc[-window:]
+    d = store.read_daily(tickers, fields=("close", "close_raw", "volume"), store=store_root)
+    dv = pd.DataFrame({t: store.dollar_volume(d["close"][t].dropna(), d["close_raw"][t].dropna(),
+                                              d["volume"][t]) for t in d["close"]}).iloc[-window:]
     return list(dv.median().dropna().sort_values(ascending=False).index[:n])
 
 
@@ -408,6 +423,10 @@ def cmd_status(store_root=None) -> str:
             df = pd.read_csv(p)
             by = df.groupby(df.columns[1]).size().to_dict() if len(df) else {}
             lines.append(f"{name}: {len(df)} rows {by}")
+    q = write_gate.quarantine(store_root)
+    if len(q):
+        lines.append(f"quarantine: {q['rows'].sum():,} rows of {q['ticker'].nunique()} tickers "
+                     f"{q.groupby('reason')['rows'].sum().to_dict()}")
     return "\n".join(lines)
 
 
@@ -448,7 +467,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="fetch_data.py", description="Download / maintain the local QuantDesk data store.")
     ap.add_argument("command", nargs="?", default="all",
                     choices=["all", "universe", "daily", "intraday", "meta", "quality", "status",
-                             "pack", "unpack", "import-csv", "ndx"])
+                             "pack", "unpack", "import-csv", "ndx", "wide"])
     ap.add_argument("--config", default="config/data.yaml")
     ap.add_argument("--store", default=None, help="store root (default $QUANTDESK_STORE or "
                                                   "data/store)")
@@ -457,6 +476,9 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--tickers", default=None, help="comma-separated tickers / symbols")
     ap.add_argument("--universe-file", default=None, help="CSV with a ticker column")
     ap.add_argument("--refresh", action="store_true", help="re-download even if up to date")
+    ap.add_argument("--accept-new-company", action="store_true",
+                    help="daily, with --tickers and --refresh: the symbol belongs to another "
+                         "company now; replace the file (the old one is kept in meta/replaced)")
     ap.add_argument("--limit", type=int, default=None, help="only the first N tickers (smoke test)")
     ap.add_argument("--region", default=None,
                     help="intraday: us, eu, stocks or a comma list (default us,eu "
@@ -483,6 +505,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None, provider_factory: Callable | None = None,
          get: Callable | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.accept_new_company and not (args.tickers and args.refresh):
+        raise SystemExit("--accept-new-company needs --tickers and --refresh")
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
                         format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
     cfg = load_config(args.config)
@@ -517,7 +541,9 @@ def main(argv: list[str] | None = None, provider_factory: Callable | None = None
         tickers = resolve_tickers(args.tickers, args.universe_file if cmd == "daily" else None,
                                   root, args.limit)
         cmd_daily(cfg, tickers, root, provider=daily_provider(), start=args.start,
-                  refresh=args.refresh)
+                  refresh=args.refresh, accept_new_company=args.accept_new_company)
+    if cmd in ("daily", "all", "wide"):
+        log.info("fast copy of the daily files: %d tickers", wide.build(root))
     if cmd in ("intraday", "all"):
         syms = [normalise_ticker(t) if not t.startswith("^") else t
                 for t in args.tickers.split(",")] if (args.tickers and cmd == "intraday") \

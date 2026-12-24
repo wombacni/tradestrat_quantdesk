@@ -39,6 +39,9 @@ data/store/
   meta/manifest.json              per dataset: provider, fetch time, start/end, rows, notes
   meta/failures.csv               tickers/symbols that failed, with the reason
   meta/quality.csv                data-quality findings (see below)
+  meta/quarantine/                rows that were refused, with the reason; meta/flags.csv: what was only noted
+  meta/replaced/                  old files of symbols that were given to another company on purpose
+  daily_wide/<field>.parquet      fast copy of daily/, one column per ticker; can be deleted and rebuilt
 ```
 
 **Daily bars.** Naive trading-date index. `open/high/low/close` are split- **and**
@@ -70,6 +73,36 @@ new rows reveals the new factor and older stored rows are rescaled to match.
 `read_intraday(symbol, start, end, interval)`, `read_universe()`, `read_membership()`,
 `members_on(date, original=False)`, `read_rates()`, `list_daily()`, `coverage()`,
 `read_manifest()`. `read_membership()` resolves renamed tickers (see Known data biases).
+
+### What may enter the store (`quantdesk/write_gate.py`)
+
+Every delivery is checked before it is written; limits in `config/data.yaml`, section `write_checks`.
+
+| Case | What happens |
+|---|---|
+| Impossible row: price zero, negative or not a number; high below low; open or close more than 0.5% outside the day's range; negative volume; a day that has not begun; two different closes for one day | The row is set aside in `meta/quarantine/`, the stored day stays |
+| Another company under a known symbol: on the shared days neither the traded price nor the daily returns agree, or the delivery starts more than 10 days after the file ends | Nothing is written, the ticker is listed in `meta/failures.csv`. If the symbol did change hands: `fetch_data.py daily --tickers X --refresh --accept-new-company`; the old file is kept in `meta/replaced/` |
+| The session is still running (before 18:00 New York time) | The day's bar is left out. A half-finished day can no longer become a daily close |
+| A daily move above 40%, a past return the provider changed by more than 1%, a future's settlement outside its range | Written, and noted in `meta/flags.csv`. Such things can be real |
+
+Negative prices of futures and indices are real (crude oil, 20 April 2020) and pass. Tested on 24 Dec 2026 on 3,234
+stocks: given the last days of the same company from another source, the check refused 23, nearly all of them symbols
+that do belong to different companies in the two sources (FB, SBNY, RUBI, AMTD). The files written before 24 Dec 2026
+were not changed by these rules: seven tickers outside the indices still hold negative adjusted closes (VATE, CBIO,
+AVZO, NFE, DEC, VHI, TOPS).
+
+### Data versions (`quantdesk/data_version.py`)
+
+`python scripts/data_version.py show` prints a code per dataset, e.g. `daily@705ab3f5`: a checksum over every file it is
+read from and the corrections applied while reading. Same code, same numbers. `record <dataset>` lists the state in
+`docs/research/next-level/data/data_versions.csv`; `check <code>` says whether the store still holds it. New research
+runs write the code into the trial register (`docs/RESULTS.md`).
+
+### Reading many tickers
+
+`store.read_daily` takes the numbers from `daily_wide/` when that copy matches `daily/` exactly (names, sizes and times
+of all files), else from the single files. The result is the same to the last bit; all 6,149 tickers with four fields
+take 0.9 instead of 16 seconds. Every `daily` download rebuilds the copy; by hand: `fetch_data.py wide`.
 
 ## External research sets (`data/store/ext/`)
 
@@ -148,7 +181,8 @@ What is missing or needs care:
   membership span, but a look-back can reach into one; volume there is also a smaller share of the tape.
 - **Not bought:** the time before a rename for names that were not yet members: Axon as AAXN, Praxair as PX, Dr Pepper as DPS.
 - **Volume is one exchange's:** about 35 to 37% of the tape for the stocks, 11 to 26% for the funds.
-- **The daily store is wrong, not the bars:** `close_raw` of MTCH before 2020-07-01 is 3.502 times the traded price; FOX and
+- **The daily store is wrong, not the bars:** `close_raw` of MTCH before 2020-07-01 is 3.502 times the traded price (corrected on
+  reading since 24 Dec 2026); FOX and
   FOXA on 12 to 18 March 2019 hold the when-issued new company (the ten gaps of 2019); SPCX on 2026-06-16 (211.39 against a cross of
   201.80, not a member then) and SHOP on 2022-03-18 (780.00 against 692.83) differ from the tape.
 - **The last bar is not the close:** on index rebalance days the cross can be far from 15:59 (TSLA 2020-12-18: 664.99

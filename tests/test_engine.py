@@ -203,3 +203,13 @@ def test_lag_one_is_lag_zero_weights_shifted_one_more_day(prices):
     assert res.gross_returns.loc[prices.index[102]] == pytest.approx(ra.loc[prices.index[102]])
     with pytest.raises(ValueError):
         run_backtest(prices, w2, lag=-1)
+
+
+def test_sortino_is_the_same_number_as_in_the_tear_sheet():
+    from quantdesk import tearsheet
+
+    r = pd.Series(np.random.default_rng(3).normal(0.0005, 0.01, 500),
+                  index=pd.bdate_range("2024-01-01", periods=500))
+    down = np.sqrt((np.minimum(r, 0) ** 2).mean() * 252)
+    assert metrics.summary(r)["sortino"] == pytest.approx(r.mean() * 252 / down)
+    assert metrics.summary(r)["sortino"] == pytest.approx(tearsheet.perf_stats(r)["sortino"])
