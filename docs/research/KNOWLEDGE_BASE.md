@@ -26,11 +26,11 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
 | Pre-registered follow-up tests | 31 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 47 | n/a |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 48 | n/a |
 | Research lines at the evidence stage (no backtest) | 5 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **241** | **0** |
+| **All entries** | **242** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -300,7 +300,7 @@ Counts:
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
 | Machine learning |  | 4 |  |  | 2 |  | 6 |
-| Method: the bar, power, evidence strength |  |  | 7 |  |  |  | 7 |
+| Method: the bar, power, evidence strength |  |  | 8 |  |  |  | 8 |
 <!-- /KB -->
 
 Headline figures are Sharpe ratios above T-bills, net of costs, at tradable timing, unless the cell says otherwise;
@@ -593,4 +593,5 @@ Considered and never tested: Machine-learning composites of published signals (`
 | `x_alpha_by_strategy_group` | Where alpha sits: stock-level, ETF or futures, and combined books (review team B) | exploratory | Stock level (n 15): 3 with alpha above zero, median -0.4% a year, 0 with t 1.5 or more. ETF, index, futures (n 14): 7, +0.4%, 2 (both DAX breakout).… | the better corner is ETF or portfolio level, long-only, low turnover, mainly from cheap premia | not a failure (measurement or open) |
 | `x_expected_programme_passes` | Expected passes of the December programme if its priors were true (review team H) | exploratory | Expected Tier A count among the 12 ranked ideas at most 0.51 (0.30 with 10 years); chance of zero passes 59% (74%). | the programme could not have told a good research direction from a bad one | not a failure (measurement or open) |
 | `x_effort_audit` | Where the desk's effort went (review team H) | exploratory | Of 350 non-merge commits: testing ideas 49%, infrastructure, data and dashboard 27%, method and corrections 14%, paper 3%, generated 7%. | the balance is defensible; nothing was spent on survivorship-free data | not a failure (measurement or open) |
+| `x_cost_check` | Quoted half-spreads against the desk's cost assumptions (exploratory measurement) | exploratory | 2.36 median quoted half-spread of the S&P 500 / Nasdaq-100 draw, all times, bp a side | Most assumptions are conservative or about right; 2 bp for intraday single stocks is too low for S&P 500 name… | not a failure (measurement or open) |
 <!-- /KB -->

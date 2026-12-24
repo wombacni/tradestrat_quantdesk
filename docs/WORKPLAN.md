@@ -72,6 +72,21 @@ initiative; when the owner asks for one, start from the sources named here and f
 | 17 | `rs_onset`, the strategy after the relative-strength maps (added and updated 24 Dec 2026) | **Not started; the owner decides.** Two maps on S&P 500 members (to 2018 and to 2021) found no onset edge, no filter, intraday pattern or learned model that separates the later winners beyond momentum and volatility. Advice: do not use the locked years (2022 on) on it in large stocks. Ask again on smaller companies with their dead names; the questions to write down first are in the knowledge base. | `results/x_rs_onset_map/MAP.md`, `results/x_rs_filter_map/FILTER_MAP.md`; knowledge base `x_rs_filter_map` |
 | 18 | R2 treated real moves of March 2020 as splits (added 24 Dec 2026) | MRO and WPX on 9 March 2020 and CHK on 13 March 2020 were real moves. Earlier tests that applied R2 to 2020 (those that import it: `learned_weights_v2`, `ath_trend`, `path_shape`, `reversal_lowturn`, `slope_rank`, `trend_factor`; `ndx_leaders` does not use it) are to be checked in the reruns on better data. | `results/x_rs_filter_map/DEV_NOTES.md`; `config/research/rs_filter.yaml` |
 
+**Housekeeping by the owner, 24 Dec 2026 (evening). The table above is kept as the record; these rulings override it.**
+
+- **Closed:** 10 (intraday strategies: the minute data arrived and five tests ran), 13 (`orb_in_play` second
+  version: not wanted, and measured morning spreads are wider than assumed), 14 (done), 16 (the site is private
+  since 24 Dec). Of `DECISION.md` section 7: item 1 (Cboe data released and run) and item 5 (interim data source:
+  answered by the Databento and Alpaca archives).
+- **Closed here because the data-layer optimisation session covers them:** 11 (reused tickers), 12 (the bench's
+  `--check`), 15 (faults in the daily store; the Alpaca daily archive showed the old store wrong on about 60,000
+  stock-days, see `docs/research/next-level/data/alpaca_daily.md`). If that session drops one, it comes back here.
+- **8 (broker and markets for live trading from Germany): not needed now, and not a condition for any test.** Tests
+  may use instruments regardless of whether the owner can trade them from Germany today.
+- **Reruns:** once the optimisation session has finished, the strategies that have run and look promising are
+  rerun on the new data (the standing rule below; open point 1 is part of it, and point 18 on the split rule).
+- Still open and waiting for the owner: 2, 3, 4, 5, 6, 7, 9, 17, 18.
+
 Closed, not open points: small-cap quality, futures trend and carry (accepted verdicts); option selling, the VIX
 roll, carry through funds, overnight and calendar effects (explored and not continued). Parked behind its two
 gates: closed-end fund discounts.
