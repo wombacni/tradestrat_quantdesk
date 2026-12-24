@@ -38,7 +38,10 @@ grid = engine.run_grid(panel, signal, pre.grid, engine.Costs(**pre.costs), cash=
 head = validate.headline(pre, grid)          # the path the pre-registration fixed
 ```
 
-5. **Locked period and replication**, once, by someone from another team: `guard.locked_panel("my_id", frozen_hash, fetch, reader)` and
+5. **Dress rehearsal**, before the read: `rehearse.rehearse("my_id", run)` runs the real reader code on made-up prices under
+   the real locked rules (purpose, frozen grid, dates) and writes nothing. `reader.Read` and `reader.main` are the whole
+   command line of a read, `--check` included: use them instead of copying a `run_locked.py` (module text of `reader.py`).
+   **Locked period and replication**, once, by someone from another team: `guard.locked_panel("my_id", frozen_hash, fetch, reader)` and
    `guard.replication_panel("my_id", frozen_hash, "set name", fetch, reader)`. The read is logged before the data is loaded, so a crash
    counts too: try the loader on the development period first. Only the frozen grid runs there. Gates and placebos: `guard.side_panel`.
 6. **Verdict.** `tier.from_results(...)`, then `tier.check(...)`: nine criteria with numbers, and what is missing.
@@ -78,4 +81,5 @@ head = validate.headline(pre, grid)          # the path the pre-registration fix
 - A run at lag 0 without the label above is an upper bound. The tier check does not accept it as evidence.
 - A bug found late: `registry.mark_invalid({...}, reason)`, then run again. Rows are never edited.
 - Commit `registry.csv`, `locked_reads.csv` and `prereg/frozen.csv` right after use: git is their only backup.
+- Stocks with dead names: `quantdesk.us_panel.load(...)`; its `delisting("by_reason_v1")` is the `delisting=` argument here.
 - Tests of your own: set `QUANTDESK_NL_ROOT` to a temporary folder, so that nothing reaches the real registry.

@@ -81,6 +81,13 @@ initiative; when the owner asks for one, start from the sources named here and f
 - **Closed here because the data-layer optimisation session covers them:** 11 (reused tickers), 12 (the bench's
   `--check`), 15 (faults in the daily store; the Alpaca daily archive showed the old store wrong on about 60,000
   stock-days, see `docs/research/next-level/data/alpaca_daily.md`). If that session drops one, it comes back here.
+  **Done the same evening:** 11: `quantdesk/us_panel.py` keeps one company per column and ends a series with its last
+  trade, and the store refuses another company's prices under a known symbol. The effect on `earn_reaction` and
+  `pre_announce` is not measured; that is part of the reruns. 12: `scripts/nl/bench/rehearse.py` runs the real reader code
+  under the locked rules on made-up prices, `reader.py` is the shared command line of a read. 15: MTCH and SW are corrected
+  in `config/price_corrections.yaml`; FOX and FOXA needed nothing (the returns are right, the vendors only disagree on
+  which of two traded shares carried the symbol for five days). 18: the panel keeps the three moves of March 2020 as
+  real (MRO -47%, WPX -46%, CHK +96%); the old tests that used R2 are still to be checked in the reruns.
 - **8 (broker and markets for live trading from Germany): not needed now, and not a condition for any test.** Tests
   may use instruments regardless of whether the owner can trade them from Germany today.
 - **Reruns:** once the optimisation session has finished, the strategies that have run and look promising are

@@ -106,6 +106,9 @@ take 0.9 instead of 16 seconds. Every `daily` download rebuilds the copy; by han
 
 ## External research sets (`data/store/ext/`)
 
+**US stocks with the dead ones:** read `ext/alpaca_daily` through `quantdesk.us_panel.load(...)`, never file by file
+([data sheet](research/next-level/data/us_panel.md)).
+
 Research since 22 Dec 2026 also uses sets that are not part of the provider download: factor libraries (French, AQR,
 OSAP, JKP), 1,454 ETFs from inception, 54 indices, futures samples, Cboe indices and VIX futures, crypto, municipal
 closed-end funds, event calendars, and the sets added by the research lines. They live in `data/store/ext/<dataset>/`
