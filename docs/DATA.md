@@ -156,6 +156,73 @@ What is missing or needs care:
 - The vendor marks 28 sessions of the fund files and 4 of the stock files as degraded (dates in `QUALITY.md`).
 - No quotes: spreads are unknown, costs stay an assumption.
 
+## Alpaca minute bars (free)
+
+Raw one-minute bars with volume of the whole US tape (SIP), 1 Jan 2016 to today, pre-market and after-hours included, from
+the market-data service of the owner's free Alpaca account. Set up on 24 Dec 2026. **Never in git, never on the site.**
+
+- **What:** 300 funds (list with asset classes in `config/minute_archive.yaml`) and 763 stocks: every member of the S&P 500
+  or the Nasdaq-100 since 2016, the ones that left or were delisted included.
+- **Where:** `data/store/ext/alpaca_minutes/`: `bars/<LABEL>/<YYYY>.parquet` (raw prices), `state/` (finished months, what makes
+  a pull resumable), `corporate_actions.parquet`, `sessions.parquet`, `events.parquet`, `coverage.parquet`, `manifest.csv`,
+  `QUALITY.md`, `checks/`.
+- **Read it with** `minute_store.read_bars(ticker, ..., source="alpaca")`: the same columns and meaning as the Databento bars,
+  which stay the default. The vendor-adjusted SPY and QQQ series in `data/store/intraday/` are separate and unchanged.
+- **Pull** (keys in the environment, see step 3 of the download section below; one pull at a time, they share a rate limit):
+
+  ```bash
+  python scripts/data/alpaca_minutes.py pull --group etf --max-hours 6      # stop with Ctrl-C, start again: it goes on
+  python scripts/data/alpaca_minutes.py pull --group stock --max-hours 12
+  python scripts/data/alpaca_minutes.py actions                             # splits, spin-offs, dividends, renames
+  python scripts/data/alpaca_minutes.py prepare                             # calendar, events, checks; needs no keys
+  ```
+
+  `status` says how much is left. The running month is pulled again on a later day.
+
+**Terms** (read on 24 Dec 2026: Terms and Conditions, file dated 31 Aug 2021; Customer Agreement v25 of June 2026, section
+30). Use must be personal and non-commercial, by a non-professional. Reproducing, distributing, selling or commercially
+exploiting the data needs Alpaca's written consent; copying it to another computer or site for publication, distribution
+or a commercial enterprise is ruled out. Neither document forbids a private copy for one's own research, and neither allows
+it in so many words. So: keep it on the owner's machine, publish statistics only, and do not use it for an employer. The
+terms also say that the service is meant for residents of the United States.
+
+**What the free plan serves** (`scripts/data/alpaca_probe.py`, 24 Dec 2026):
+
+| Question | Answer |
+|---|---|
+| Delisted names | Yes: TWTR, ATVI, CELG, TWX, SIVB and CA all came back |
+| Renamed names | Yes: `asof` joins FB to META and AAXN to AXON. Not all: PX (LIN) and CBS, VIAC, PARA (SKYD) must be asked for by their old symbols, which the plan does (`config/ticker_changes.yaml`, `tape` in the config) |
+| Whole tape? | Yes: AAPL's summed minutes were 99.9 to 104% of the daily store's volume on four days, SPY 100.0% |
+| Raw prices | Yes: AAPL's last regular bar was 498.82 on 28 Aug 2020 and 128.85 on 31 Aug, against raw closes of 499.23 and 129.04 |
+| Rate limit | 200 calls a minute (response header), 10,000 bars a page |
+| Quotes (bid, ask) | Yes, from 2016 on (one minute of SPY looked at; nothing pulled) |
+| Corporate actions | Yes, from 2016 on: 35,845 rows for 1,100 symbols |
+
+Alpaca files some spin-offs as a forward split with an odd ratio (HON 2018: 1011 for 1000). Only simple share ratios count as
+splits, and every split must show in the raw prices, as with the Databento bars.
+
+**Sample of 24 Dec 2026** (10 funds and 10 stocks, whole history, 26.2 million bars, 0.69 GB); no split was refused:
+
+| | Funds | Stocks |
+|---|---|---|
+| Sessions present between first and last bar | 99.97% | 100% |
+| Regular minutes with a bar | 94.7% | 98.8% |
+| Last regular bar against the daily close, median / 95th percentile, bp | 1.57 / 12.29 | 1.35 / 7.71 |
+| Days off by more than 50 bp | 0.38% (VXX, SOXL) | 0.06% |
+| Volume against the daily volume, median | 1.003 | 1.044 |
+| Price gap to the Databento bars, median bp | 0.12 (2 funds) | 0.12 (6 stocks) |
+| Databento's share of the volume | 16.7% | 29.7% |
+
+What needs care:
+
+- **The last regular bar is not the official close**, as with the Databento bars. There is no auction price in this set.
+- **Volume against the daily store:** Yahoo also scales old volumes for spin-offs, so GE shows 0.68. The bars are right.
+- **Spin-offs and special dividends are not in the prices** (`read_events(source="alpaca")`, kind `distribution`).
+- **Two companies under one label:** AA, FOX, FOXA and SNDK (`segment` goes up by one).
+- A symbol that later meant something else is cut at the end of the member company; where no daily series shows that end,
+  the bars stop with the membership.
+- The funds were chosen among those that exist today: a cross section of them is survivorship-biased.
+
 ## Providers (`quantdesk/providers/`)
 
 Each provider implements `daily(tickers, start, end)` -> `(ticker, frame)` and/or
@@ -254,6 +321,9 @@ Reference data (`quantdesk/refdata.py`, `quantdesk/universe.py`):
    python scripts/fetch_data.py unpack    # verifies sha256, rebuilds data/store/
    python -m quantdesk.pipeline --source local --out site/data
    ```
+
+Better than the next option for research on stocks: the archive in "Alpaca minute bars (free)" above, which has the delisted
+names too.
 
 Optional: `intraday.stocks.enabled: true` in `config/data.yaml` (or `fetch_data.py intraday
 --region stocks`) pulls 1-minute bars for the 200 most liquid stocks (median dollar volume from
@@ -398,3 +468,16 @@ Generated JSON is not committed; it is built fresh on every deploy. Only the clo
 `history/metrics.csv`, the paper book files under `history/paper/` and `history/data_quality/deviations.csv`.
 The feed cache is committed to its own branch. Outputs built from the local store carry
 `data_source: "local"` and a `data_store` summary (provider, coverage, notes such as "CFD").
+
+## External sets added on 24 Dec 2026 (local only)
+
+Free sets from official or documented sources, in `data/store/ext/`, never in git: US, Japanese, British and German
+government yield curves with computed constant-maturity bond returns (`ust_gsw`, `jgb_mof`, `boe_curves`,
+`bund_curve`), BIS central bank policy rates with short-rate differentials against the dollar (`bis_policy_rates`),
+World Bank monthly commodity prices from 1960 (`worldbank_pinksheet`), Cboe put/call ratios to October 2019
+(`cboe_putcall`), and SEC filings as compiled by ZipLime: insider trades, fund holdings and 13F holdings
+(`sec_insider_trading`, `sec_nport_holdings`, `sec_13f`). The bond returns are computed from fitted yields, not traded
+prices. `index_changes_zenodo` is a cross-check of the membership files only and not a source: its workbooks carry a
+commercial vendor's name, so its licence label is doubtful. FINRA's daily short-volume files were not taken: the terms
+forbid automated retrieval. One sheet per set: `docs/research/next-level/data/INDEX.md`.
+
