@@ -1,0 +1,85 @@
+# Binance public archive (data.binance.vision): universe, tiers and renames for scripts/data/crypto_archive.py.
+# Data sheet, terms and limits: docs/research/next-level/data/crypto_archive.md. Read it before changing this.
+# The files are for own research and own-funds trading only and are never committed or published.
+
+root: ext/crypto_archive          # under the data store; never ext/crypto
+base_url: https://data.binance.vision
+list_url: https://s3-ap-northeast-1.amazonaws.com/data.binance.vision
+
+polite:
+  workers: 16
+  list_workers: 24
+  requests_per_second: 25         # no limit is posted for the archive; 418/429/403 stop the run
+  list_requests_per_second: 15
+  retries: 4
+  timeout_seconds: 120
+  min_free_gb: 40                 # pull stops before the disk has less than this
+  assumed_mb_per_second: 10       # only for the time estimate of `plan`; not measured
+
+universe:
+  quote: USDT
+  markets: [spot, um]             # um = USD-margined perpetuals
+  stable_and_fiat: [USDC, TUSD, BUSD, USDP, PAX, DAI, FDUSD, UST, USTC, SUSD, USDS, USDSB, USDE, USD1, XUSD,
+                    BFUSD, PYUSD, RLUSD, EUR, GBP, AUD, TRY, BRL, EURI, AEUR]
+  wrapped_and_commodity: [WBTC, WBETH, BNSOL, PAXG, XAUT]
+  # Perpetuals on things that are not coins (metals, shares). Review after each plan: Binance adds them often.
+  not_crypto_um: [XAU, XAG, XPT, XPD, COPPER, NATGAS, TSLA, NVDA, AAPL, MSFT, GOOGL, AMZN, META, COIN, HOOD,
+                  MSTR, CRCL, PLTR, INTC, MU, SNDK, QQQ, SPY]
+  # Binance lists many shares and funds since late 2025. A perpetual first seen from this month on is
+  # kept only if the coin also has a spot pair or is named below; review the names after each plan.
+  um_shares_listed_from: "2025-12"
+  um_coins_without_spot: [COLLECT, CYS, GUA, IR, MAGMA, POWER, RAVE, RLS, US, WET, AIA, ARX, AZTEC, BASED,
+                          BDXN, BIRB, BSB, BTW, CAP, EDGE, ELSA, FIGHT, GRVT, GWEI, INX, PHAROS, PONS, PRL,
+                          SKR, SLX, SPACE, SPORTFUN, TRIA, ZEST, 哈基米, 我踏马来了, 龙虾]
+  share_tokens_spot: {ending: B, listed_from: "2026-01"}
+  # Leveraged tokens: a stem that is itself a coin plus one of these endings (so JUP and SYRUP stay).
+  leveraged_endings: [UP, DOWN, BULL, BEAR]
+  leveraged_exact: [BULL, BEAR]
+  multiplier_prefixes: {"1000000": 1000000, "1000": 1000, "1M": 1000000}
+
+# A hole longer than this starts a new segment; a reused ticker (LUNA after May 2022) must not be joined.
+gap_days: 5
+# Metric files of this size or smaller hold only a header (seen after a contract ended).
+empty_file_bytes: 400
+# Parquet bytes per zip byte, measured on sample files; see the data sheet.
+# (klines 1.29, metrics 1.84, bookDepth one-minute 0.50 measured; fundingRate and aggTrades are guesses)
+parquet_per_zip: {klines: 1.25, fundingRate: 1.5, metrics: 1.8, bookDepth: 0.5, aggTrades: 0.06}
+
+tiers:
+  A:
+    klines: [1d, 1h]
+    funding: true
+    metrics: true
+  B:
+    klines: [5m]                  # all tiers fit the disk with 5m; write 1m here to take minute bars instead
+    report_also: [1m]
+  C:
+    years: [2021, 2022, 2023, 2024, 2025, 2026]
+    large: 30                     # most active spot coins of October to December of the year before
+    small: 70                     # drawn at random (seeded) from the rest; dead ones are in the draw
+    seed: quantdesk-crypto-c1
+    futures_aggtrades: false
+    book_depth: true              # USD-margined perpetuals of the same coins, from 2023-01
+    keep_raw: false               # verified zips are reduced to one-minute tables and deleted
+    large_trade_usdt: [10000, 100000]
+
+# symbol -> identity. `asset` is the company-like name that joins the pieces; `from`/`until` are UTC dates.
+# `verified: false` = taken from general knowledge, to be checked against the exchange's announcement
+# before a test relies on the joined history. Returns are never computed across a join by this script.
+renames:
+  - {symbol: LUNAUSDT, until: 2022-05-20, asset: LUNA_CLASSIC, verified: true}
+  - {symbol: LUNCUSDT, asset: LUNA_CLASSIC, verified: false}
+  - {symbol: LUNAUSDT, from: 2022-05-20, asset: LUNA2, verified: true}
+  - {symbol: BCCUSDT, asset: BCH, verified: false}
+  - {symbol: BCHABCUSDT, asset: BCH, verified: false}
+  - {symbol: BCHUSDT, asset: BCH, verified: false}
+  - {symbol: BCHSVUSDT, asset: BSV, verified: false}
+  - {symbol: VENUSDT, asset: VET, units_per_new: 100, verified: false}
+  - {symbol: ERDUSDT, asset: EGLD, units_per_new: 0.001, verified: false}
+  - {symbol: LENDUSDT, asset: AAVE, units_per_new: 0.01, verified: false}
+  - {symbol: MATICUSDT, asset: POL, verified: false}
+  - {symbol: FTMUSDT, asset: S, verified: false}
+  - {symbol: EOSUSDT, asset: A, verified: false}
+  - {symbol: RNDRUSDT, asset: RENDER, verified: false}
+  - {symbol: GALUSDT, asset: G, units_per_new: 60, verified: false}
+  - {symbol: BTTUSDT, asset: BTTC, units_per_new: 1000, verified: false}
