@@ -17,7 +17,7 @@ locked_end: 2026-12-11
 replication: []
 benchmark: "a ridge regression on the same features (M0); two one-number rules (sell the last month's winners; the stock's lead over its sector in 21 sessions); for the top tenth, the other eligible stocks of the same liquidity third"
 factors: []
-headline: walk_forward
+headline: grid_average
 grid: {}
 costs: {bps: 8, borrow_bps: 50, financing_spread: 0.025}
 cash: tbill
