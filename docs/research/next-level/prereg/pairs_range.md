@@ -169,7 +169,7 @@ same costs.
 
 *T7, minute bars.* Both forms on the same stocks: 15:30 prices on at least 80% of the last 63 sessions. The level at 15:30 is the total-return
 close times the traded 15:30 price over the traded close, so no later move is in the signal; on an early close 30 minutes before it. On 25 December
-1,191 of the 2,205 stocks had minute bars; both legs of 1,302 of the 3,404 candidates and 44 of 100 watched pairs. A pull for the S&P 400 and 600 is running.
+1,191 of the 2,205 stocks had minute bars; both legs of 1,302 of the 3,404 candidates and 44 of 100 watched pairs. (The pull for the S&P 400 and 600 members finished later that day; the run counts the covered pairs again.)
 Its version code is written into the config and this file by amendment before the run; nothing else may change with it. The bench's event book refuses
 an order decided on its fill day, so both forms use one own account, which a test ties to the engine.
 
