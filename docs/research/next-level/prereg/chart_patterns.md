@@ -11,7 +11,7 @@ published_evidence:
   - "Models with traders who quote at random around the current price (order-book simulations, from memory): they produce chart shapes. They explain why the shapes are seen, not what follows them"
 role: alpha
 universe: "members of the S&P MidCap 400 and SmallCap 600 lists public on the day, dead companies included, one share class per company, last price at least 5 USD, median dollar volume of 63 sessions at least 2 million USD on data to the day before: the eligible stocks of x_rs_short_map, by import"
-dataset: "ext/us_panel [us_panel@0d9b2563, built from alpaca_daily@57e2efb8 and daily@705ab3f5]; 1-minute bars ext/alpaca_minutes [alpaca_minutes: code written into config and this line by amendment before the run]; sectors from ext/us_smid_universe; ext/sec_fundamentals [sec_fundamentals@f1dd57c7] is loaded by the shared loader and not used"
+dataset: "ext/us_panel [us_panel@0d9b2563, built from alpaca_daily@57e2efb8 and daily@705ab3f5]; 1-minute bars ext/alpaca_minutes [alpaca_minutes@9d5da84d]; sectors from ext/us_smid_universe; ext/sec_fundamentals [sec_fundamentals@f1dd57c7] is loaded by the shared loader and not used"
 dev_start: 2017-01-03
 dev_end: 2021-12-31
 locked_start: 2022-01-03

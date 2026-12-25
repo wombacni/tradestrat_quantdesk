@@ -9,7 +9,7 @@ published_evidence:
   - "AGAINST, own results: x_rs_filter_map (large caps, 6 and 12 months: none of 16 comparisons with a momentum-only baseline held; the models had learned own volatility), path_shape (a network on the past year's path: rank correlation +0.004, t 0.3), learned_weights_v2 (rank correlation -0.005 from 2019)"
 role: alpha
 universe: "as x_rs_short_map: members of the S&P MidCap 400 and SmallCap 600 lists public on the day, one share class per company, last price at least 5 USD and median dollar volume of 63 sessions at least 2 million USD on data to the day before, a dated sector label"
-dataset: "ext/us_panel [us_panel@0d9b2563, built from alpaca_daily@57e2efb8 and daily@705ab3f5]; 1-minute bars ext/alpaca_minutes, cut into half-hours by x_rs_short_map [version code: the one in config/research/rs_short.yaml at the parent's run, written into this line by amendment]; sector and company number from ext/us_smid_universe; earnings dates from ext/sec_fundamentals [sec_fundamentals@f1dd57c7]"
+dataset: "ext/us_panel [us_panel@0d9b2563, built from alpaca_daily@57e2efb8 and daily@705ab3f5]; 1-minute bars ext/alpaca_minutes, cut into half-hours by x_rs_short_map [alpaca_minutes@9d5da84d]; sector and company number from ext/us_smid_universe; earnings dates from ext/sec_fundamentals [sec_fundamentals@f1dd57c7]"
 dev_start: 2017-01-03
 dev_end: 2021-12-31
 locked_start: 2022-01-03

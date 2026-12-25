@@ -12,7 +12,7 @@ published_evidence:
   - "Avramov, Cheng, Metzker 2023 (search summary read for the parents): AGAINST a tradable gain. Gains sit in stocks that are costly to trade"
 role: alpha
 universe: "members of the S&P MidCap 400 and SmallCap 600 lists public on the day (holdings of IJH and IJR), one share class per company, last price at least 5 USD and median dollar volume of 63 sessions at least 2 million USD on data to the day before, a dated sector label. Minute bars are no condition of eligibility, only of the minute blocks and the 15:30 form"
-dataset: "ext/us_panel [us_panel@0d9b2563, built from alpaca_daily@57e2efb8 and daily@705ab3f5]; 1-minute bars ext/alpaca_minutes (Alpaca, all US exchanges, regular session) [alpaca_minutes: code written into config and this line by amendment before the run, see section 1]; sector and company number from ext/us_smid_universe; earnings dates from ext/sec_fundamentals [sec_fundamentals@f1dd57c7]"
+dataset: "ext/us_panel [us_panel@0d9b2563, built from alpaca_daily@57e2efb8 and daily@705ab3f5]; 1-minute bars ext/alpaca_minutes (Alpaca, all US exchanges, regular session) [alpaca_minutes@9d5da84d]; sector and company number from ext/us_smid_universe; earnings dates from ext/sec_fundamentals [sec_fundamentals@f1dd57c7]"
 dev_start: 2017-01-03
 dev_end: 2021-12-31
 locked_start: 2022-01-03

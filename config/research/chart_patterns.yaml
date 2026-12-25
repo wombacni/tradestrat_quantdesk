@@ -3,7 +3,7 @@
 # sister map (config/research/rs_short.yaml) and are read from there. Lengths are sessions unless said.
 data_versions: {us_panel: us_panel@0d9b2563, alpaca_daily: alpaca_daily@57e2efb8, daily: daily@705ab3f5,
                 sec_fundamentals: sec_fundamentals@f1dd57c7}
-minute_version: null                    # alpaca_minutes@...: written by amendment before the run
+minute_version: "alpaca_minutes@9d5da84d"   # written by amendment before the run (25 Dec 2026)
 first_signal: "2017-01-03"
 dev_end: "2021-12-31"                   # the loaders refuse any later end
 seed: 20261228

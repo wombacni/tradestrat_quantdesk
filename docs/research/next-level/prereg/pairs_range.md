@@ -11,7 +11,7 @@ published_evidence:
   - "Nagel 2012, Evaporating liquidity, RFS (from memory): AGAINST the owner's claim. Short-term reversal earns most when volatility is high, not in quiet markets"
 role: alpha
 universe: "members of the Russell 1000, S&P MidCap 400 and SmallCap 600 lists public on the day (holdings of IWB, IJH, IJR), last price at least 5 USD and median dollar volume of 63 sessions at least 5 million USD on data to the day before; the leg sold short: 10 USD and 20 million USD; pairs only by an economic tie fixed in advance"
-dataset: "ext/us_panel [us_panel@0d9b2563, built from alpaca_daily@57e2efb8 and daily@705ab3f5]; hedge funds and the long market series ext/etf_daily [etf_daily@64f37c8a]; industry codes and company numbers from ext/us_smid_universe; 1-minute bars ext/alpaca_minutes for test T7 only [alpaca_minutes: code written into config and this line by amendment before the run]"
+dataset: "ext/us_panel [us_panel@0d9b2563, built from alpaca_daily@57e2efb8 and daily@705ab3f5]; hedge funds and the long market series ext/etf_daily [etf_daily@64f37c8a]; industry codes and company numbers from ext/us_smid_universe; 1-minute bars ext/alpaca_minutes for test T7 only [alpaca_minutes@9d5da84d]"
 dev_start: 2017-01-03
 dev_end: 2021-12-31
 locked_start: 2022-01-03
