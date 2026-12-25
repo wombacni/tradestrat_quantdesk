@@ -19,7 +19,16 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from . import full_data, lab, metrics, private_overlay, radar, research, world
+from . import (
+    exchange_holidays,
+    full_data,
+    lab,
+    metrics,
+    private_overlay,
+    radar,
+    research,
+    world,
+)
 from . import market as mkt
 from . import names as ticker_names
 from .backtest import run_backtest
@@ -515,6 +524,10 @@ def main():
         ap.error("refusing to record history from synthetic data")
     if private_overlay.begin_site(args.out):
         log.info("private build: nothing is left out")
+    try:  # exchange holidays (config/exchange_holidays.yaml) for the trading hours
+        exchange_holidays.write_json(args.out)
+    except Exception as exc:  # never stops the site: the page says "not yet published"
+        log.error("exchange holidays failed: %s", exc)
     try:  # committed research results only (history/): works for every source and on Pages
         t0 = datetime.now(UTC)
         n_lab = len(lab.write_lab_json(args.out, benchmarks=load_lab_benchmarks(args.source))

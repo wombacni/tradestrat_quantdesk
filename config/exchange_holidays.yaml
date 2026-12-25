@@ -1,0 +1,441 @@
+# Holidays and early closes of the listed exchanges. GENERATED: do not edit by hand.
+# Regenerate: uv run --locked --extra calendars python scripts/exchange_holidays.py
+# Weekday dates only; early closes are local exchange time. published_through: the last
+# year the source knows this exchange's holidays for (later years: weekly hours only).
+source: exchange_calendars 4.13.4
+generated: 2026-12-25
+valid_through: 2029
+exchanges:
+  NYSE:
+    calendar: XNYS
+    published_through: 2029
+    holidays:
+      - {date: 2026-01-01, name: "New Year's Day"}
+      - {date: 2026-01-19, name: "Dr. Martin Luther King Jr. Day"}
+      - {date: 2026-02-16, name: "President's Day"}
+      - {date: 2026-04-03, name: "Good Friday"}
+      - {date: 2026-05-25, name: "Memorial Day"}
+      - {date: 2026-06-19, name: "Juneteenth National Independence Day"}
+      - {date: 2026-07-03, name: "Independence Day"}
+      - {date: 2026-09-07, name: "Labor Day"}
+      - {date: 2026-11-26, name: "Thanksgiving"}
+      - {date: 2026-12-25, name: "Christmas Day"}
+      - {date: 2027-01-01, name: "New Year's Day"}
+      - {date: 2027-01-18, name: "Dr. Martin Luther King Jr. Day"}
+      - {date: 2027-02-15, name: "President's Day"}
+      - {date: 2027-03-26, name: "Good Friday"}
+      - {date: 2027-05-31, name: "Memorial Day"}
+      - {date: 2027-06-18, name: "Juneteenth National Independence Day"}
+      - {date: 2027-07-05, name: "Independence Day"}
+      - {date: 2027-09-06, name: "Labor Day"}
+      - {date: 2027-11-25, name: "Thanksgiving"}
+      - {date: 2027-12-24, name: "Christmas Day"}
+      - {date: 2028-01-17, name: "Dr. Martin Luther King Jr. Day"}
+      - {date: 2028-02-21, name: "President's Day"}
+      - {date: 2028-04-14, name: "Good Friday"}
+      - {date: 2028-05-29, name: "Memorial Day"}
+      - {date: 2028-06-19, name: "Juneteenth National Independence Day"}
+      - {date: 2028-07-04, name: "Independence Day"}
+      - {date: 2028-09-04, name: "Labor Day"}
+      - {date: 2028-11-23, name: "Thanksgiving"}
+      - {date: 2028-12-25, name: "Christmas Day"}
+      - {date: 2029-01-01, name: "New Year's Day"}
+      - {date: 2029-01-15, name: "Dr. Martin Luther King Jr. Day"}
+      - {date: 2029-02-19, name: "President's Day"}
+      - {date: 2029-03-30, name: "Good Friday"}
+      - {date: 2029-05-28, name: "Memorial Day"}
+      - {date: 2029-06-19, name: "Juneteenth National Independence Day"}
+      - {date: 2029-07-04, name: "Independence Day"}
+      - {date: 2029-09-03, name: "Labor Day"}
+      - {date: 2029-11-22, name: "Thanksgiving"}
+      - {date: 2029-12-25, name: "Christmas Day"}
+    early_closes:
+      - {date: 2026-11-27, close: "13:00"}
+      - {date: 2026-12-24, close: "13:00"}
+      - {date: 2027-11-26, close: "13:00"}
+      - {date: 2028-07-03, close: "13:00"}
+      - {date: 2028-11-24, close: "13:00"}
+      - {date: 2029-07-03, close: "13:00"}
+      - {date: 2029-11-23, close: "13:00"}
+      - {date: 2029-12-24, close: "13:00"}
+  Xetra:
+    calendar: XETR
+    published_through: 2029
+    holidays:
+      - {date: 2026-01-01, name: "New Year's Day"}
+      - {date: 2026-04-03, name: "Good Friday"}
+      - {date: 2026-04-06, name: "Easter Monday"}
+      - {date: 2026-05-01, name: "Labour Day"}
+      - {date: 2026-12-24, name: "Christmas Eve"}
+      - {date: 2026-12-25, name: "Christmas Day"}
+      - {date: 2026-12-31, name: "New Year's Eve"}
+      - {date: 2027-01-01, name: "New Year's Day"}
+      - {date: 2027-03-26, name: "Good Friday"}
+      - {date: 2027-03-29, name: "Easter Monday"}
+      - {date: 2027-12-24, name: "Christmas Eve"}
+      - {date: 2027-12-31, name: "New Year's Eve"}
+      - {date: 2028-04-14, name: "Good Friday"}
+      - {date: 2028-04-17, name: "Easter Monday"}
+      - {date: 2028-05-01, name: "Labour Day"}
+      - {date: 2028-12-25, name: "Christmas Day"}
+      - {date: 2028-12-26, name: "Boxing Day"}
+      - {date: 2029-01-01, name: "New Year's Day"}
+      - {date: 2029-03-30, name: "Good Friday"}
+      - {date: 2029-04-02, name: "Easter Monday"}
+      - {date: 2029-05-01, name: "Labour Day"}
+      - {date: 2029-12-24, name: "Christmas Eve"}
+      - {date: 2029-12-25, name: "Christmas Day"}
+      - {date: 2029-12-26, name: "Boxing Day"}
+      - {date: 2029-12-31, name: "New Year's Eve"}
+    early_closes:
+      - {date: 2026-12-30, close: "14:00"}
+      - {date: 2027-12-30, close: "14:00"}
+      - {date: 2028-12-29, close: "14:00"}
+      - {date: 2029-12-28, close: "14:00"}
+  LSE:
+    calendar: XLON
+    published_through: 2029
+    holidays:
+      - {date: 2026-01-01, name: "New Year's Day"}
+      - {date: 2026-04-03, name: "Good Friday"}
+      - {date: 2026-04-06, name: "Easter Monday"}
+      - {date: 2026-05-04, name: "Early May Bank Holiday"}
+      - {date: 2026-05-25, name: "Spring Bank Holiday"}
+      - {date: 2026-08-31, name: "Summer Bank Holiday"}
+      - {date: 2026-12-25, name: "Christmas Day"}
+      - {date: 2026-12-28, name: "Boxing Day (substitute)"}
+      - {date: 2027-01-01, name: "New Year's Day"}
+      - {date: 2027-03-26, name: "Good Friday"}
+      - {date: 2027-03-29, name: "Easter Monday"}
+      - {date: 2027-05-03, name: "Early May Bank Holiday"}
+      - {date: 2027-05-31, name: "Spring Bank Holiday"}
+      - {date: 2027-08-30, name: "Summer Bank Holiday"}
+      - {date: 2027-12-27, name: "Christmas Day (substitute)"}
+      - {date: 2027-12-28, name: "Boxing Day (substitute)"}
+      - {date: 2028-01-03, name: "New Year's Day"}
+      - {date: 2028-04-14, name: "Good Friday"}
+      - {date: 2028-04-17, name: "Easter Monday"}
+      - {date: 2028-05-01, name: "Early May Bank Holiday"}
+      - {date: 2028-05-29, name: "Spring Bank Holiday"}
+      - {date: 2028-08-28, name: "Summer Bank Holiday"}
+      - {date: 2028-12-25, name: "Christmas Day"}
+      - {date: 2028-12-26, name: "Boxing Day"}
+      - {date: 2029-01-01, name: "New Year's Day"}
+      - {date: 2029-03-30, name: "Good Friday"}
+      - {date: 2029-04-02, name: "Easter Monday"}
+      - {date: 2029-05-07, name: "Early May Bank Holiday"}
+      - {date: 2029-05-28, name: "Spring Bank Holiday"}
+      - {date: 2029-08-27, name: "Summer Bank Holiday"}
+      - {date: 2029-12-25, name: "Christmas Day"}
+      - {date: 2029-12-26, name: "Boxing Day"}
+    early_closes:
+      - {date: 2026-12-24, close: "12:30"}
+      - {date: 2026-12-31, close: "12:30"}
+      - {date: 2027-12-24, close: "12:30"}
+      - {date: 2027-12-31, close: "12:30"}
+      - {date: 2028-12-22, close: "12:30"}
+      - {date: 2028-12-29, close: "12:30"}
+      - {date: 2029-12-24, close: "12:30"}
+      - {date: 2029-12-31, close: "12:30"}
+  Euronext:
+    calendar: XPAR
+    published_through: 2029
+    holidays:
+      - {date: 2026-01-01, name: "New Year's Day"}
+      - {date: 2026-04-03, name: "Good Friday"}
+      - {date: 2026-04-06, name: "Easter Monday"}
+      - {date: 2026-05-01, name: "Labour Day"}
+      - {date: 2026-12-25, name: "Christmas Day"}
+      - {date: 2027-01-01, name: "New Year's Day"}
+      - {date: 2027-03-26, name: "Good Friday"}
+      - {date: 2027-03-29, name: "Easter Monday"}
+      - {date: 2028-04-14, name: "Good Friday"}
+      - {date: 2028-04-17, name: "Easter Monday"}
+      - {date: 2028-05-01, name: "Labour Day"}
+      - {date: 2028-12-25, name: "Christmas Day"}
+      - {date: 2028-12-26, name: "Boxing Day"}
+      - {date: 2029-01-01, name: "New Year's Day"}
+      - {date: 2029-03-30, name: "Good Friday"}
+      - {date: 2029-04-02, name: "Easter Monday"}
+      - {date: 2029-05-01, name: "Labour Day"}
+      - {date: 2029-12-25, name: "Christmas Day"}
+      - {date: 2029-12-26, name: "Boxing Day"}
+    early_closes:
+      - {date: 2026-12-24, close: "14:05"}
+      - {date: 2026-12-31, close: "14:05"}
+      - {date: 2027-12-24, close: "14:05"}
+      - {date: 2027-12-31, close: "14:05"}
+      - {date: 2029-12-24, close: "14:05"}
+      - {date: 2029-12-31, close: "14:05"}
+  SIX:
+    calendar: XSWX
+    published_through: 2029
+    holidays:
+      - {date: 2026-01-01, name: "New Year's Day"}
+      - {date: 2026-01-02, name: "Berchtold's Day"}
+      - {date: 2026-04-03, name: "Good Friday"}
+      - {date: 2026-04-06, name: "Easter Monday"}
+      - {date: 2026-05-01, name: "Labour Day"}
+      - {date: 2026-05-14, name: "Ascension Day"}
+      - {date: 2026-05-25, name: "Whit Monday"}
+      - {date: 2026-12-24, name: "Christmas Eve"}
+      - {date: 2026-12-25, name: "Christmas Day"}
+      - {date: 2026-12-31, name: "New Year's Eve"}
+      - {date: 2027-01-01, name: "New Year's Day"}
+      - {date: 2027-03-26, name: "Good Friday"}
+      - {date: 2027-03-29, name: "Easter Monday"}
+      - {date: 2027-05-06, name: "Ascension Day"}
+      - {date: 2027-05-17, name: "Whit Monday"}
+      - {date: 2027-12-24, name: "Christmas Eve"}
+      - {date: 2027-12-31, name: "New Year's Eve"}
+      - {date: 2028-04-14, name: "Good Friday"}
+      - {date: 2028-04-17, name: "Easter Monday"}
+      - {date: 2028-05-01, name: "Labour Day"}
+      - {date: 2028-05-25, name: "Ascension Day"}
+      - {date: 2028-06-05, name: "Whit Monday"}
+      - {date: 2028-08-01, name: "Swiss National Day"}
+      - {date: 2028-12-25, name: "Christmas Day"}
+      - {date: 2028-12-26, name: "Boxing Day"}
+      - {date: 2029-01-01, name: "New Year's Day"}
+      - {date: 2029-01-02, name: "Berchtold's Day"}
+      - {date: 2029-03-30, name: "Good Friday"}
+      - {date: 2029-04-02, name: "Easter Monday"}
+      - {date: 2029-05-01, name: "Labour Day"}
+      - {date: 2029-05-10, name: "Ascension Day"}
+      - {date: 2029-05-21, name: "Whit Monday"}
+      - {date: 2029-08-01, name: "Swiss National Day"}
+      - {date: 2029-12-24, name: "Christmas Eve"}
+      - {date: 2029-12-25, name: "Christmas Day"}
+      - {date: 2029-12-26, name: "Boxing Day"}
+      - {date: 2029-12-31, name: "New Year's Eve"}
+    early_closes: []
+  JPX:
+    calendar: XTKS
+    published_through: 2029
+    holidays:
+      - {date: 2026-01-01, name: "New Year's Day"}
+      - {date: 2026-01-02, name: "New Year's Holiday"}
+      - {date: 2026-01-12, name: "Coming of Age Day"}
+      - {date: 2026-02-11, name: "National Foundation Day"}
+      - {date: 2026-02-23, name: "Emperor Naruhito's Birthday"}
+      - {date: 2026-03-20, name: "Vernal Equinox Day"}
+      - {date: 2026-04-29, name: "Showa Day"}
+      - {date: 2026-05-04, name: "Greenery Day"}
+      - {date: 2026-05-05, name: "Children's Day"}
+      - {date: 2026-05-06, name: "Constitution Memorial Day"}
+      - {date: 2026-07-20, name: "Marine Day"}
+      - {date: 2026-08-11, name: "Mountain Day"}
+      - {date: 2026-09-21, name: "Respect for the Aged Day"}
+      - {date: 2026-09-22, name: "Citizens' Holiday"}
+      - {date: 2026-09-23, name: "Autumnal Equinox Day"}
+      - {date: 2026-10-12, name: "Sports Day"}
+      - {date: 2026-11-03, name: "Culture Day"}
+      - {date: 2026-11-23, name: "Labor Thanksgiving Day"}
+      - {date: 2026-12-31, name: "New Year's Holiday"}
+      - {date: 2027-01-01, name: "New Year's Day"}
+      - {date: 2027-01-11, name: "Coming of Age Day"}
+      - {date: 2027-02-11, name: "National Foundation Day"}
+      - {date: 2027-02-23, name: "Emperor Naruhito's Birthday"}
+      - {date: 2027-03-22, name: "Vernal Equinox Day"}
+      - {date: 2027-04-29, name: "Showa Day"}
+      - {date: 2027-05-03, name: "Constitution Memorial Day"}
+      - {date: 2027-05-04, name: "Greenery Day"}
+      - {date: 2027-05-05, name: "Children's Day"}
+      - {date: 2027-07-19, name: "Marine Day"}
+      - {date: 2027-08-11, name: "Mountain Day"}
+      - {date: 2027-09-20, name: "Respect for the Aged Day"}
+      - {date: 2027-09-23, name: "Autumnal Equinox Day"}
+      - {date: 2027-10-11, name: "Sports Day"}
+      - {date: 2027-11-03, name: "Culture Day"}
+      - {date: 2027-11-23, name: "Labor Thanksgiving Day"}
+      - {date: 2027-12-31, name: "New Year's Holiday"}
+      - {date: 2028-01-03, name: "New Year's Holiday"}
+      - {date: 2028-01-10, name: "Coming of Age Day"}
+      - {date: 2028-02-11, name: "National Foundation Day"}
+      - {date: 2028-02-23, name: "Emperor Naruhito's Birthday"}
+      - {date: 2028-03-20, name: "Vernal Equinox Day"}
+      - {date: 2028-05-03, name: "Constitution Memorial Day"}
+      - {date: 2028-05-04, name: "Greenery Day"}
+      - {date: 2028-05-05, name: "Children's Day"}
+      - {date: 2028-07-17, name: "Marine Day"}
+      - {date: 2028-08-11, name: "Mountain Day"}
+      - {date: 2028-09-18, name: "Respect for the Aged Day"}
+      - {date: 2028-09-22, name: "Autumnal Equinox Day"}
+      - {date: 2028-10-09, name: "Sports Day"}
+      - {date: 2028-11-03, name: "Culture Day"}
+      - {date: 2028-11-23, name: "Labor Thanksgiving Day"}
+      - {date: 2029-01-01, name: "New Year's Day"}
+      - {date: 2029-01-02, name: "New Year's Holiday"}
+      - {date: 2029-01-03, name: "New Year's Holiday"}
+      - {date: 2029-01-08, name: "Coming of Age Day"}
+      - {date: 2029-02-12, name: "National Foundation Day"}
+      - {date: 2029-02-23, name: "Emperor Naruhito's Birthday"}
+      - {date: 2029-03-20, name: "Vernal Equinox Day"}
+      - {date: 2029-04-30, name: "Showa Day"}
+      - {date: 2029-05-03, name: "Constitution Memorial Day"}
+      - {date: 2029-05-04, name: "Greenery Day"}
+      - {date: 2029-07-16, name: "Marine Day"}
+      - {date: 2029-09-17, name: "Respect for the Aged Day"}
+      - {date: 2029-09-24, name: "Autumnal Equinox Day"}
+      - {date: 2029-10-08, name: "Sports Day"}
+      - {date: 2029-11-23, name: "Labor Thanksgiving Day"}
+      - {date: 2029-12-31, name: "New Year's Holiday"}
+    early_closes: []
+  HKEX:
+    calendar: XHKG
+    published_through: 2029
+    holidays:
+      - {date: 2026-01-01, name: "New Year's Day"}
+      - {date: 2026-02-17, name: "Lunar New Year"}
+      - {date: 2026-02-18, name: "Lunar New Year"}
+      - {date: 2026-02-19, name: "Lunar New Year"}
+      - {date: 2026-04-03, name: "Good Friday"}
+      - {date: 2026-04-06, name: "Easter Monday"}
+      - {date: 2026-04-07, name: "Ching Ming Festival"}
+      - {date: 2026-05-01, name: "Labour Day"}
+      - {date: 2026-05-25, name: "Buddha's Birthday"}
+      - {date: 2026-06-19, name: "Tuen Ng Festival"}
+      - {date: 2026-07-01, name: "Hong Kong Special Region Establishment Day"}
+      - {date: 2026-10-01, name: "National Day"}
+      - {date: 2026-10-19, name: "Chung Yeung Festival"}
+      - {date: 2026-12-25, name: "Christmas Day"}
+      - {date: 2027-01-01, name: "New Year's Day"}
+      - {date: 2027-02-08, name: "Lunar New Year"}
+      - {date: 2027-02-09, name: "Lunar New Year"}
+      - {date: 2027-03-26, name: "Good Friday"}
+      - {date: 2027-03-29, name: "Easter Monday"}
+      - {date: 2027-04-05, name: "Ching Ming Festival"}
+      - {date: 2027-05-13, name: "Buddha's Birthday"}
+      - {date: 2027-06-09, name: "Tuen Ng Festival"}
+      - {date: 2027-07-01, name: "Hong Kong Special Region Establishment Day"}
+      - {date: 2027-09-16, name: "Day after Mid-Autumn Festival"}
+      - {date: 2027-10-01, name: "National Day"}
+      - {date: 2027-10-08, name: "Chung Yeung Festival"}
+      - {date: 2027-12-27, name: "Christmas Day (substitute)"}
+      - {date: 2028-01-26, name: "Lunar New Year"}
+      - {date: 2028-01-27, name: "Lunar New Year"}
+      - {date: 2028-01-28, name: "Lunar New Year"}
+      - {date: 2028-04-04, name: "Ching Ming Festival"}
+      - {date: 2028-04-14, name: "Good Friday"}
+      - {date: 2028-04-17, name: "Easter Monday"}
+      - {date: 2028-05-01, name: "Labour Day"}
+      - {date: 2028-05-02, name: "Buddha's Birthday"}
+      - {date: 2028-05-29, name: "Tuen Ng Festival"}
+      - {date: 2028-10-02, name: "National Day"}
+      - {date: 2028-10-04, name: "Day after Mid-Autumn Festival"}
+      - {date: 2028-10-26, name: "Chung Yeung Festival"}
+      - {date: 2028-12-25, name: "Christmas Day"}
+      - {date: 2028-12-26, name: "Boxing Day"}
+      - {date: 2029-01-01, name: "New Year's Day"}
+      - {date: 2029-02-13, name: "Lunar New Year"}
+      - {date: 2029-02-14, name: "Lunar New Year"}
+      - {date: 2029-02-15, name: "Lunar New Year"}
+      - {date: 2029-03-30, name: "Good Friday"}
+      - {date: 2029-04-02, name: "Easter Monday"}
+      - {date: 2029-04-04, name: "Ching Ming Festival"}
+      - {date: 2029-05-01, name: "Labour Day"}
+      - {date: 2029-05-21, name: "Buddha's Birthday"}
+      - {date: 2029-07-02, name: "Hong Kong Special Region Establishment Day"}
+      - {date: 2029-10-01, name: "National Day"}
+      - {date: 2029-10-16, name: "Chung Yeung Festival"}
+      - {date: 2029-12-25, name: "Christmas Day"}
+      - {date: 2029-12-26, name: "Boxing Day"}
+    early_closes:
+      - {date: 2026-02-16, close: "12:00"}
+      - {date: 2026-12-24, close: "12:00"}
+      - {date: 2026-12-31, close: "12:00"}
+      - {date: 2027-02-05, close: "12:00"}
+      - {date: 2027-12-24, close: "12:00"}
+      - {date: 2027-12-31, close: "12:00"}
+      - {date: 2028-01-25, close: "12:00"}
+      - {date: 2029-02-12, close: "12:00"}
+      - {date: 2029-12-24, close: "12:00"}
+      - {date: 2029-12-31, close: "12:00"}
+  SSE:
+    calendar: XSHG
+    published_through: 2026
+    holidays:
+      - {date: 2026-01-01, name: "New Year's Day"}
+      - {date: 2026-01-02, name: "New Year's Day"}
+      - {date: 2026-02-16, name: "Spring Festival"}
+      - {date: 2026-02-17, name: "Spring Festival"}
+      - {date: 2026-02-18, name: "Spring Festival"}
+      - {date: 2026-02-19, name: "Spring Festival"}
+      - {date: 2026-02-20, name: "Spring Festival"}
+      - {date: 2026-02-23, name: "Spring Festival"}
+      - {date: 2026-04-06, name: "Qingming Festival"}
+      - {date: 2026-05-01, name: "Labour Day"}
+      - {date: 2026-05-04, name: "Labour Day"}
+      - {date: 2026-05-05, name: "Labour Day"}
+      - {date: 2026-06-19, name: "Dragon Boat Festival"}
+      - {date: 2026-09-25, name: "Mid-Autumn Festival"}
+      - {date: 2026-10-01, name: "National Day"}
+      - {date: 2026-10-02, name: "National Day"}
+      - {date: 2026-10-05, name: "National Day"}
+      - {date: 2026-10-06, name: "National Day"}
+      - {date: 2026-10-07, name: "National Day"}
+    early_closes: []
+  NSE:
+    calendar: XBOM
+    published_through: 2026
+    holidays:
+      - {date: 2026-01-15, name: "Market holiday"}
+      - {date: 2026-01-26, name: "Republic Day"}
+      - {date: 2026-03-03, name: "Market holiday"}
+      - {date: 2026-03-26, name: "Market holiday"}
+      - {date: 2026-03-31, name: "Market holiday"}
+      - {date: 2026-04-03, name: "Good Friday"}
+      - {date: 2026-04-14, name: "Ambedkar Jayanti"}
+      - {date: 2026-05-01, name: "Maharashtra Day"}
+      - {date: 2026-05-28, name: "Market holiday"}
+      - {date: 2026-06-26, name: "Market holiday"}
+      - {date: 2026-09-14, name: "Market holiday"}
+      - {date: 2026-10-02, name: "Gandhi Jayanti"}
+      - {date: 2026-10-20, name: "Market holiday"}
+      - {date: 2026-11-10, name: "Market holiday"}
+      - {date: 2026-11-24, name: "Market holiday"}
+      - {date: 2026-12-25, name: "Christmas Day"}
+    early_closes: []
+  ASX:
+    calendar: XASX
+    published_through: 2029
+    holidays:
+      - {date: 2026-01-01, name: "New Year's Day"}
+      - {date: 2026-01-26, name: "Australia Day"}
+      - {date: 2026-04-03, name: "Good Friday"}
+      - {date: 2026-04-06, name: "Easter Monday"}
+      - {date: 2026-06-08, name: "King's Birthday"}
+      - {date: 2026-12-25, name: "Christmas Day"}
+      - {date: 2026-12-28, name: "Boxing Day (substitute)"}
+      - {date: 2027-01-01, name: "New Year's Day"}
+      - {date: 2027-01-26, name: "Australia Day"}
+      - {date: 2027-03-26, name: "Good Friday"}
+      - {date: 2027-03-29, name: "Easter Monday"}
+      - {date: 2027-06-14, name: "King's Birthday"}
+      - {date: 2027-12-27, name: "Christmas Day (substitute)"}
+      - {date: 2027-12-28, name: "Boxing Day (substitute)"}
+      - {date: 2028-01-03, name: "New Year's Day"}
+      - {date: 2028-01-26, name: "Australia Day"}
+      - {date: 2028-04-14, name: "Good Friday"}
+      - {date: 2028-04-17, name: "Easter Monday"}
+      - {date: 2028-04-25, name: "Anzac Day"}
+      - {date: 2028-06-12, name: "King's Birthday"}
+      - {date: 2028-12-25, name: "Christmas Day"}
+      - {date: 2028-12-26, name: "Boxing Day"}
+      - {date: 2029-01-01, name: "New Year's Day"}
+      - {date: 2029-01-26, name: "Australia Day"}
+      - {date: 2029-03-30, name: "Good Friday"}
+      - {date: 2029-04-02, name: "Easter Monday"}
+      - {date: 2029-04-25, name: "Anzac Day"}
+      - {date: 2029-06-11, name: "King's Birthday"}
+      - {date: 2029-12-25, name: "Christmas Day"}
+      - {date: 2029-12-26, name: "Boxing Day"}
+    early_closes:
+      - {date: 2026-12-24, close: "14:10"}
+      - {date: 2026-12-31, close: "14:10"}
+      - {date: 2027-12-24, close: "14:10"}
+      - {date: 2027-12-31, close: "14:10"}
+      - {date: 2028-12-22, close: "14:10"}
+      - {date: 2028-12-29, close: "14:10"}
+      - {date: 2029-12-24, close: "14:10"}
+      - {date: 2029-12-31, close: "14:10"}

@@ -8,7 +8,7 @@ import { fSgnPct } from "./lab-kit.js";
 import { loadMarket, loadHistory, loadLab, findMarket, biggestMove, srcLines, srcFlags, usNote } from "./market-data.js";
 import { loadPaper, bookLabel, hasRows, isPending, returnsOf, tone, rankList, missingText, whenShownAgain } from "./paper-data.js";
 import { leadLine, pickLead } from "./lead.js";
-import { exchangeStatus } from "./exchanges.js";
+import { exchangeStatus, holidayLines, calendarReady } from "./exchanges.js";
 import { mountGlobe } from "./globe.js";
 import { sparkTile, normalMeter, bigMove, rangesTile, rotationTile, sharpeRange, bookLines } from "./charts.js";
 
@@ -120,7 +120,7 @@ function exchangesTile() {
     key: "exchanges", title: "Exchanges", size: "medium", phone: [1, 3], at: [10, 3], cls: "deep", href: "#/markets/hours",
     label: `Exchanges, ${openText(n)}`,
     right: `<span class="d-open mono ${n > 0 ? "up" : ""}">${openText(n)}</span>`,
-    body: '<canvas class="globe" aria-hidden="true"></canvas>',
+    body: `<canvas class="globe" aria-hidden="true"></canvas><p class="ex-hol foot">${esc(holidayLines(exchangeStatus())[0] || "")}</p>`,
   });
 }
 function refreshExchanges(el) {
@@ -128,6 +128,7 @@ function refreshExchanges(el) {
   out.textContent = openText(n);
   out.classList.toggle("up", n > 0);
   el.querySelector("a.tt").setAttribute("aria-label", `Exchanges, ${openText(n)}`);
+  el.querySelector(".ex-hol").textContent = holidayLines(exchangeStatus())[0] || "";
 }
 
 // ------------------------------------------------------------------ paper book
@@ -340,6 +341,7 @@ export function initDesk() {
       fillResearch(results, near).catch((e) => { quiet(results)(e); quiet(near)(e); });
 
       mountGlobe(ex.querySelector("canvas"));
+      calendarReady.then(() => { if (ex.isConnected) refreshExchanges(ex); });
       const timer = setInterval(() => { if (ex.isConnected) refreshExchanges(ex); else clearInterval(timer); }, 30000);
     },
   });

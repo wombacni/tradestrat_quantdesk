@@ -53,6 +53,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from . import exchange_holidays as XH
 from . import paper_books as PB
 from . import paper_ledger as L
 from . import paper_log as PL
@@ -313,17 +314,19 @@ def is_last_session_of_month(day: pd.Timestamp, later_sessions: list) -> bool:
 
 
 def approx_later_sessions(day: pd.Timestamp) -> list:
-    """Weekdays after ``day`` in its month (holidays unknown): the fallback without a calendar."""
-    d = pd.Timestamp(day)
-    rng = pd.bdate_range(d + pd.Timedelta(days=1), d + pd.offsets.MonthEnd(0))
-    return list(rng)
+    """NYSE sessions after ``day`` in its month from the committed holiday calendar (the standing
+    rules outside it): the fallback without the broker's calendar."""
+    d = pd.Timestamp(day).date()
+    return [pd.Timestamp(x) for x in XH.nyse_month_sessions_after(d)]
 
 
 def next_month_end_session(day: pd.Timestamp) -> pd.Timestamp:
-    """Approximate next rebalance day (last weekday of the month; holidays not known)."""
+    """The next rebalance day: the last NYSE session of this month, or of the next one."""
     d = pd.Timestamp(day).normalize()
-    last = d + pd.offsets.BMonthEnd(0)
-    return last if last > d else (d + pd.offsets.BMonthEnd(1))
+    later = approx_later_sessions(d)
+    if later:
+        return later[-1]
+    return approx_later_sessions(d + pd.offsets.MonthBegin(1))[-1]
 
 
 # ------------------------------------------------------------------------------- signals
@@ -630,12 +633,15 @@ def load_yahoo(tickers: list[str], start: str) -> tuple[dict, dict]:
 
 
 def drop_incomplete(frames: dict, now: datetime | None = None) -> dict:
-    """Drop today's bar while the session may still be running (before 16:20 ET)."""
+    """Drop today's bar while the session may still be running: until 20 minutes after the NYSE
+    close, which is 13:00 ET on early-close days."""
     now_et = pd.Timestamp(now or datetime.now(UTC)).tz_convert(ET)
+    close = XH.nyse_close(now_et.date())
+    final = close.hour * 60 + close.minute + 20
     out = {}
     for k, f in frames.items():
         minute = now_et.hour * 60 + now_et.minute
-        if len(f) and f.index[-1].date() == now_et.date() and minute < 980:
+        if len(f) and f.index[-1].date() == now_et.date() and minute < final:
             f = f.iloc[:-1]
         out[k] = f
     return out
