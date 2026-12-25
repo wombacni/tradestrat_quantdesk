@@ -1,7 +1,7 @@
 # Work plan: from 22 Dec 2026 (after the department review)
 
-last_update: 2026-12-23 (high-beta and high-return lines: evidence and proposals written) by the research session
-status: STRATEGY BATCH OF 23 Dec 2026 FINISHED. Ten tests, none passed the bar; two are "interesting, unproven" (turning_point_lev, ndx_gold_mix). See docs/research/lines/high_return/STRATEGY_QUEUE.md and BATCH_RESULT.md there; what is left: RESUME.md there
+last_update: 2026-12-25
+status: no test has passed the desk's bar. The batch of 23-24 Dec, the reruns on better data and the tests of 25 Dec are finished; a crypto research programme is in preparation. Read "How to resume" first
 
 The plan of 21 Dec 2026 (realism rule, sector and VIX research, data layer, paper generation 2) is complete; it is
 in the git history of this file. Its realism rule is now in `CLAUDE.md` and `docs/RESULTS.md`.
@@ -10,6 +10,39 @@ Direction and reasons: `docs/research/department-review-2026-12/DECISION.md`. Pr
 `docs/research/next-level/PROTOCOL.md`. Owner preferences: pre-register first and wait for the owner's approval
 before any backtest of a new idea; delegate execution to cheaper models, review with the strongest; the owner
 approves merges.
+
+## How to resume (for a fresh session)
+
+`git fetch && gh pr list && git worktree list`. Read `DECISION.md` (`docs/research/department-review-2026-12/`),
+then this file, then the knowledge base (`docs/research/KNOWLEDGE_BASE.md`, above all the lessons of section 3).
+Before proposing a test, search `docs/research/knowledge_base.yaml` for the idea and its family. Do not start a
+backtest of a new idea without an approved pre-registration.
+
+### Where things stand on 25 Dec 2026
+
+**Finished.** No strategy has passed the bar.
+
+- The strategy batch of 23 and 24 Dec (waves 1 to 4): `docs/research/lines/high_return/BATCH_RESULT.md`, `RESUME.md`.
+- The data work of 24 Dec: checks before the price store, data versions, the checked US stock panel
+  (`quantdesk/us_panel.py`), the Alpaca daily and minute archives, fixed package versions (`uv.lock`).
+- Reruns on better data, waves 1 and 2; the check of rule R2.
+- Four relative-strength maps, `pairs_range`, `chart_patterns` (stage 1) and `x_rs_short_models`. The pairs line, the
+  line of learned models on small and mid caps and, at one to four weeks, the relative-strength line are closed.
+- Site and paper job: exchange holidays and early closes, the execution log, the swipe fix.
+
+**Running.** Six paper books and the site (`docs/HOSTING.md`). A crypto research programme is being planned (plans
+may appear under `docs/research/next-level/prereg/crypto_*.md`) and data is being downloaded on the owner's machine.
+The downloader and its data sheet are in pull request 75.
+
+**Waiting for the owner.**
+
+- A stage 2 of the chart engine (`docs/research/lines/high_return/notes/11_chart_engine_stage2.md`).
+- Whether to revise the `suspect` flag of the US panel on five days: 12 Aug 2019 and 9, 12, 16 and 18 March 2020.
+  The panel marks almost every close of those days as doubtful, and they look like real market moves.
+- An account for Nasdaq Data Link (free Quandl WIKI prices, dead names to 2018:
+  `docs/research/notes/stock_universe_data.md`).
+- The two-part book (open point 3) and a drawdown rule for the momentum book (open point 2).
+- The other points marked "open" in the table of "State of the open points" below.
 
 ## Research lines
 
@@ -97,6 +130,20 @@ initiative; when the owner asks for one, start from the sources named here and f
   rerun on the new data (the standing rule below; open point 1 is part of it).
 - Still open and waiting for the owner: 2, 3, 4, 5, 6, 7, 9, 17.
 
+### State of the open points on 25 Dec 2026
+
+| # | State |
+|---|---|
+| 1 | Done for the four momentum records (reruns, wave 1). Years before 2016 stay untested |
+| 2 to 5 | Open, not started; the owner decides |
+| 6 | Log fields done. Open: the IBS check that mixes timing with feed error |
+| 7 | Open: owner decision |
+| 8 | Not needed now; no condition for a test |
+| 9 | Open. Learned weights, the chart engine and the learned models on small and mid caps have been tried; none passed |
+| 10 to 16 | Closed or done (rulings above). 11 is measured: 0.02 points a year for `earn_reaction`, 0.8 for `pre_announce` |
+| 17 | Not started; four maps are done. The owner decides |
+| 18 | Done: checked, no verdict changes (`docs/research/notes/r2_check.md`) |
+
 Closed, not open points: small-cap quality, futures trend and carry (accepted verdicts); option selling, the VIX
 roll, carry through funds, overnight and calendar effects (explored and not continued). Parked behind its two
 gates: closed-end fund discounts.
@@ -128,8 +175,8 @@ See `DECISION.md` section 7 (item 1 is settled: the Cboe data was released and t
 - The high-beta proposals: `docs/research/lines/high_beta/PROPOSAL.md`, section 9 (seven decisions). P2 would start
   open point 1, P1 needs open point 8 first, and a shadow book for P2 touches open point 7.
 
-- Confirm or change the three group verdicts (`smallcap_quality`, `futures_trend_carry`, `cef_discounts`).
-- Approve, change or drop the proposed momentum work above.
+- The three group verdicts (`smallcap_quality`, `futures_trend_carry`, `cef_discounts`): accepted on 22 Dec 2026.
+- The current list is under "How to resume", "Waiting for the owner".
 - The points the documentation audit left open (`docs/research/AUDIT-2026-12-22.md`, "Left for the owner").
 
 ## Standing rule: retest on better data (owner, 24 Dec 2026)
@@ -198,9 +245,3 @@ One trial added by hand to each parent's line count (the register rows carry can
 - Found on the way: `ext/us_panel` marks almost every stock as `suspect` on 12 Aug 2019 and 9, 12, 16, 18 March 2020, real market-wide
   moves. It affects every test on that panel; small here. Not changed; the owner decides whether the flag is revised.
 - Details and viewer: `docs/research/next-level/results/chart_patterns/CHART_PATTERNS.md`.
-
-## How to resume (for a fresh session)
-
-`git fetch && gh pr list && git worktree list`. Read `DECISION.md`, then this file, then the newest file under
-`docs/research/lines/`. Before proposing a test, search `docs/research/knowledge_base.yaml` for the idea and its
-family. Do not start a backtest of a new idea without an approved pre-registration.

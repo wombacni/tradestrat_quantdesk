@@ -108,7 +108,12 @@ take 0.9 instead of 16 seconds. Every `daily` download rebuilds the copy; by han
 ## External research sets (`data/store/ext/`)
 
 **US stocks with the dead ones:** read `ext/alpaca_daily` through `quantdesk.us_panel.load(...)`, never file by file
-([data sheet](research/next-level/data/us_panel.md)).
+([data sheet](research/next-level/data/us_panel.md)). It covers 2016 on, with quarterly index lists as they were
+public. Read the sheet's limits first, above all the `suspect` flag on five whole-market days.
+
+**Crypto:** [`crypto`](research/next-level/data/crypto.md) holds Bitstamp and Kraken bars. A downloader for the
+Binance public archive is in pull request 75 (not yet on main); its terms allow personal research only, no
+redistribution, and an AI provider only as a processor that does not train on the data.
 
 Research since 22 Dec 2026 also uses sets that are not part of the provider download: factor libraries (French, AQR,
 OSAP, JKP), 1,454 ETFs from inception, 54 indices, futures samples, Cboe indices and VIX futures, crypto, municipal
@@ -229,6 +234,9 @@ daily pull's corporate actions (no `actions` run needed) and, where the daily st
 python scripts/data/alpaca_minutes.py pull --group smid --max-hours 14    # resumable
 python scripts/data/alpaca_minutes.py prepare
 ```
+
+On 25 Dec 2026 the archive holds 2,650 series: 300 funds, 763 stocks and 1,587 `smid` series, the last with about 926
+million bars.
 
 Limits: a company renamed within the lists can have two panel labels with the same history, and both are pulled. Do not
 rebuild the panel while a pull is unfinished: a series whose dates change is deleted and pulled again.
@@ -429,7 +437,8 @@ than 250 rows. Thresholds are in `config/data.yaml`.
 
 ## Known data biases
 
-- **Survivorship bias.** Free sources list tickers that exist *today*. The local universe adds
+- **Survivorship bias** (the daily store; for stocks from 2016 use `quantdesk.us_panel`, which holds the dead
+  names). Free sources list tickers that exist *today*. The local universe adds
   every past S&P 500 member, but Yahoo has no history for most delisted names, so they fail
   and stay out. Backtests on "today's" universe overstate returns. Use `members_on(date)` for
   point-in-time S&P 500 universes, and a survivorship-free vendor for serious stock selection.

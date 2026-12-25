@@ -218,8 +218,10 @@ the curves at zero and double cost.
 7. Benchmarks: the strategy must be compared with the benchmark of its universe (SPY for S&P 500
    and broad US, QQQ for Nasdaq-100) AND with an equal-weight holding of the same universe, so that
    gains from the choice of universe are not mistaken for skill.
-8. Survivorship: the store holds almost no delisted stocks. Report results for 2010 onward
-   separately; treat earlier stock-level results as too good.
+8. Survivorship: the daily store holds almost no delisted stocks. Report results for 2010 onward
+   separately; treat earlier stock-level results as too good. For US stocks from 2016 read
+   `quantdesk.us_panel`, which holds the dead companies and pays delistings by reason
+   (`docs/research/next-level/data/us_panel.md`).
 9. **Verdicts** (`summary.verdict`, `evidence.verdict`; the first rule that applies counts). The
    figures are those of the headline window.
    - `loses`: the headline metric is zero or less (`lags_benchmark` for an information ratio of a
@@ -235,7 +237,10 @@ the curves at zero and double cost.
 10. **Deflated Sharpe**: the lower of two readings, one with the spread of the tried settings'
     Sharpe ratios, one with the spread that estimates without any skill would have. `n_trials`
     counts every setting looked at. It tests against zero, not against the market.
-11. **Knowledge base.** Every result, passed or failed, gets an entry in `docs/research/knowledge_base.yaml` with
+11. **Reruns on better data** (`next-level/PROTOCOL.md`, amendment A16). A frozen rule run again on better data has the
+    id `<parent>_d1`, is pre-registered, changes nothing about the rule, and can lower the trust in a record but never
+    raise a tier. Done so far: `next-level/results/reruns_wave1` and `reruns_wave2`.
+12. **Knowledge base.** Every result, passed or failed, gets an entry in `docs/research/knowledge_base.yaml` with
     its data, period, headline, verdict, failure class, the data it read and what would reopen it
     (`docs/research/KNOWLEDGE_BASE.md`). A result without its entry is not finished
     (`docs/research/next-level/PROTOCOL.md`, amendment A12); `tests/test_knowledge_base.py` checks it.

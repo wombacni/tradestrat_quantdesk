@@ -3,7 +3,7 @@
 A one-person quant research desk. **Its goal is to find trading strategies that beat the market, and to test them
 so thoroughly that a good result can be trusted with money.**
 
-**Where it stands (22 Dec 2026): no strategy has passed the desk's own bar yet.** Sixty-six tests have a finished
+**Where it stands (25 Dec 2026): no strategy has passed the desk's own bar yet.** 105 tests have a finished
 record and every one of them is published here with its figures, including the ones that failed. That is the point
 of the method: a desk that shows its misses is a desk whose first pass will mean something. The closest candidates
 are a Nasdaq-100 momentum book, an index reversal rule and a diversified premia book; the table
@@ -15,10 +15,10 @@ it and uploads it to Cloudflare Pages behind a login; the public GitHub Pages co
 
 | | | As of |
 |---|---|---|
-| Tests with a finished record | **66**: 31 strategies, 18 overlay tests, 13 pre-registered ideas, 4 follow-up tests | 22 Dec 2026 |
-| Passed the desk's bar (Tier A) | **0** | 22 Dec 2026 |
-| Hypotheses in the knowledge base | **201**, with 45 exploratory checks and 83 ideas considered and not tested | 22 Dec 2026 |
-| Configurations counted as trials | about 5,000 in the older records; 2,645 rows in the trial register since | 22 Dec 2026 |
+| Tests with a finished record | **105**: 31 strategies, 18 overlay tests, 13 pre-registered ideas, 43 follow-up tests and reruns | 25 Dec 2026 |
+| Passed the desk's bar (Tier A) | **0** | 25 Dec 2026 |
+| Hypotheses in the knowledge base | **258**, with 52 exploratory checks and 92 ideas considered and not tested | 25 Dec 2026 |
+| Configurations counted as trials | about 5,000 in the older records; 5,508 rows in the trial register since | 25 Dec 2026 |
 | Best return-seeking candidate | Nasdaq-100 momentum: Sharpe 0.82, market beta 1.31, largest loss -45%, alpha t 0.86 against QQQ plus the momentum factor (whole record, unlevered) | 11 Dec 2026 |
 | Running forward | six frozen books in an Alpaca paper account, to measure execution | since 22 Dec 2026 |
 
@@ -41,7 +41,8 @@ Three facts the records hold that any work towards this goal has to start from:
   or QQQ for Nasdaq-100 momentum) and next to a blend of that index and T-bills at the same exposure. Only what is
   above the blend is called alpha.
 - **The momentum books have drawn down 45% and 65% unlevered,** and their edge over the index plus the momentum
-  factor is unproven. The stock data lacks delisted companies, which flatters every stock-level result.
+  factor is unproven. Run again with the companies that disappeared, they were not flattered from 2016 to 2018 on;
+  earlier years stay untested.
 - **Rules that limit drawdowns have been tested five times.** They lowered drawdowns by lowering exposure, and the
   price was return; a filter on the whole market protected, stops on single positions did not
   ([what the records say](docs/research/KNOWLEDGE_BASE.md#drawdown-rules-what-the-records-say)).
@@ -53,34 +54,35 @@ The owner's decisions are recorded in
 
 ```mermaid
 pie showData
-    title Main reason the 66 finished tests did not pass
-    "A simpler rule does as well" : 21
+    title Main reason the 105 finished tests did not pass
+    "A simpler rule does as well" : 26
+    "No edge before costs" : 17
     "The return is the benchmark's" : 15
-    "No edge before costs" : 9
+    "A measurement, or still open" : 12
+    "The sample cannot decide" : 8
+    "Faded after the first sample" : 8
     "Needed a price nobody could trade at" : 7
-    "Costs take it" : 6
-    "Faded after the first sample" : 3
-    "Rests on a data or cost assumption" : 2
-    "The sample cannot decide" : 2
-    "Chosen with hindsight" : 1
+    "Costs take it" : 7
+    "Rests on a data or cost assumption" : 3
+    "Chosen with hindsight" : 2
 ```
 
-One main reason per test, a judgement; 18 of the first slice are the VIX overlay tests. By family:
+One main reason per test, a judgement; 18 of the finished tests are the VIX overlay tests. By family:
 
 | Family | Finished tests | Exploratory | Ideas, untested | What the record says |
 |---|---|---|---|---|
-| Momentum | 5 | 3 | 6 | Earns its index's return and more through exposure; alpha unproven; more names or more rules added nothing |
-| Trend, long or cash | 5 | 1 | 1 | Halves large losses; no gain over the always-invested mix that can be told from chance |
-| Index reversal | 6 | 7 | 7 | Real after weak days, nearly gone a day later; the 15:40 form is mostly market exposure |
-| Pairs | 3 | 0 | 0 | Four designs, none works; unrelated made-up prices pass the selection test as often |
-| Swing, breakout, pullback, sector-relative, stock reversal | 12 | 0 | 1 | No edge before or after costs |
-| Opening range, sessions | 3 | 4 | 5 | Costs decide: published gross results reproduce and do not survive them |
-| Calendar and flows | 3 | 5 | 13 | Effects exist and are small |
-| VIX rules, overlays, risk rules | 22 | 1 | 3 | Lower drawdowns by lowering exposure; none beat the unchanged strategy |
+| Momentum | 16 | 7 | 10 | Earns its index's return and more through exposure; alpha unproven; more names or more rules added nothing |
+| Trend, long or cash | 6 | 1 | 2 | Halves large losses; no gain over the always-invested mix that can be told from chance |
+| Index reversal | 8 | 7 | 7 | Real after weak days, nearly gone a day later; the 15:40 form is mostly market exposure |
+| Pairs | 4 | 0 | 0 | No design works; the line is closed for these data |
+| Swing, breakout, pullback, sector-relative, stock reversal | 16 | 0 | 1 | No edge found before or after costs |
+| Opening range, sessions | 7 | 4 | 5 | Costs decide: published gross results reproduce and do not survive them |
+| Calendar and flows | 5 | 5 | 13 | Effects exist and are small |
+| VIX rules, overlays, risk rules | 23 | 1 | 4 | Lower drawdowns by lowering exposure; none beat the unchanged strategy |
 | Volatility premium, carry | 0 | 7 | 11 | Explored on real contracts; not continued |
-| Diversified premia and strategy books | 4 | 6 | 0 | Steadier than each part; extra return over 60/40 or a market blend not shown |
-| Stock selection on fundamentals | 1 | 3 | 20 | Long-only composite did not beat the market; needs data with dead companies |
-| Other (long and short premia, closed-end funds, credit, machine learning, method) | 2 | 8 | 16 | See the knowledge base |
+| Diversified premia and strategy books | 6 | 6 | 1 | Steadier than each part; extra return over 60/40 or a market blend not shown |
+| Stock selection on fundamentals | 7 | 3 | 21 | No long-only selection beat the market |
+| Other (long and short premia, closed-end funds, credit, machine learning, method) | 7 | 11 | 17 | Learned models and chart patterns: nothing about later prices passed |
 
 Every row is searchable: `python scripts/knowledge_base.py find momentum stop`, or read
 [`docs/research/KNOWLEDGE_BASE.md`](docs/research/KNOWLEDGE_BASE.md).
@@ -100,6 +102,7 @@ benchmark; square brackets are 95% intervals. Headlines are those of the correct
 | Core book `portfolio_core` | mix | Sharpe 0.99 [0.49, 1.53], 2010 to 2021; 0.53 since 2022 | Equity exposure with smaller drawdowns (-22% against -31%); not distinguishable from a SPY and T-bill blend. In the paper account |
 | Sector rotation, dual momentum | reference | IR -0.04 and -0.29 | Trail their benchmark. In the paper account as references |
 | DAX opening range `orb_dax_futures` | intraday | Sharpe 0.49 [-0.10, 1.09]; 0.23 at double cost | Not tradable on present evidence: tested on CFD quotes, breaks even at 4.3 points a round trip |
+| Tests of 23 to 25 Dec | batch, maps, models | none passed | [`docs/WORKPLAN.md`](docs/WORKPLAN.md), "How to resume" |
 | Everything else | | | Retired or closed; one entry each in the [knowledge base](docs/research/KNOWLEDGE_BASE.md#8-entries-by-family) |
 
 ## How a research idea moves
@@ -147,6 +150,7 @@ flowchart TB
         OFF["Official feeds: US Treasury, Bundesbank, ECB, NY Fed, FRED"]
         ALP["Alpaca: 1-minute bars and the paper account"]
         LIB["Research libraries: French, AQR, OSAP, JKP, Cboe, futures, crypto"]
+        ARC["Stock archives: Alpaca daily and minute bars, Databento minute bars"]
     end
     subgraph LIVE["Site path, GitHub Actions, every 30 minutes on trading days"]
         FEEDS["Feeds layer: adapters, credit budget, fetch planner"]
@@ -179,6 +183,7 @@ flowchart TB
     YH --> STORE
     ALP --> STORE
     LIB --> EXT
+    ARC --> EXT
     STORE --> RUN
     EXT --> RUN
     RUN --> REC
@@ -192,17 +197,18 @@ flowchart TB
   currencies, Yahoo covers indices, futures and volume, official feeds give yields; values are cross-checked and
   disagreements are logged. The browser never calls a data API ([`docs/DATA_LAYER.md`](docs/DATA_LAYER.md)).
 - **Research runs on a local store** that is never committed, because the repository is public: about 6,600 US
-  tickers from 2000, 1-minute bars for SPY, QQQ and a DAX CFD, and external sets with one data sheet each
+  tickers from 2000, a checked panel of US stocks from 2016 with the dead companies (`quantdesk/us_panel.py`), minute
+  bars of US stocks and funds, and external sets with one data sheet each
   ([`docs/DATA.md`](docs/DATA.md), [data index](docs/research/next-level/data/INDEX.md)). Only results are published.
-- **Known gaps:** no delisted US stocks (a quarter of index members are missing in 2005 to 2021), no dead
-  closed-end funds, no real futures bars, intraday bars for three instruments only. No paid data for now; Bloomberg
-  later (adapter stub in `quantdesk/providers/bloomberg.py`).
+- **Known gaps:** no delisted US stocks before 2016 (in the daily store a quarter of index members are missing in
+  2005 to 2021), no dead closed-end funds, no real futures bars. No paid data apart from one purchase of minute bars;
+  Bloomberg later (adapter stub in `quantdesk/providers/bloomberg.py`).
 - **What is still unseen** for a new test is listed by dataset in the
   [knowledge base](docs/research/KNOWLEDGE_BASE.md#4-what-data-has-been-read-and-what-is-still-unseen).
 
 ## Project status
 
-What was worked on, by area. The whole project is ten days old; all dates are from the git history and the
+What was worked on, by area. The whole project is under two weeks old; all dates are from the git history and the
 changelog.
 
 ```mermaid
@@ -212,49 +218,20 @@ timeline
     14 Dec : Momentum, swing and strategy books : Paper account generation 1 with two books
     21 Dec : Realism rule for tradable timing : Sector-relative and VIX research : Data layer with cross-checked feeds
     22 Dec : Audit, 49 corrected records and the protocol : Thirteen pre-registered ideas : Four follow-up tests : Department review and direction : Three research lines at the evidence stage : Paper account generation 2 with six books : Sector radar : Knowledge base and documentation audit
+    23 Dec : Strategy batch, waves 1 to 3 : Databento minute bars
+    24 Dec : Private site on Cloudflare : Checked US stock panel and minute archives : Reruns with dead companies
+    25 Dec : Relative strength, pairs, chart patterns and learned models on small and mid caps : Exchange holidays
 ```
 
-What comes next has no dates. The open points are parked: nothing in the last two columns is started until the
-owner asks for it ([`docs/WORKPLAN.md`](docs/WORKPLAN.md), "Open points").
-
-```mermaid
-flowchart LR
-    subgraph RUNNING["Running"]
-        direction TB
-        N1["Six paper books, measuring execution"]
-        N2["Site refresh every 30 minutes"]
-    end
-    subgraph WAITING["Waiting for the owner"]
-        direction TB
-        W2["Six paper books or three, and stop rules"]
-        W3["Eight log fields in the paper job"]
-        W4["Tradable markets from Germany"]
-    end
-    subgraph FIRST["Open points, momentum line, not started"]
-        direction TB
-        P1["Momentum rerun with delisted stocks"]
-        P2["Drawdown rules on the momentum book, pre-registered"]
-        P3["Two-part book with stated market exposure"]
-    end
-    subgraph LATER["Open points, later"]
-        direction TB
-        L1["Next-open form of the index reversal as a shadow book"]
-        L2["Rebuild of the core book"]
-        L3["Intraday strategies, a data question first"]
-    end
-    RUNNING ~~~ WAITING
-    WAITING ~~~ FIRST
-    FIRST ~~~ LATER
-```
+What comes next has no dates. Open points are parked: nothing is started until the owner asks for it. Where things
+stand and what waits for him is in [`docs/WORKPLAN.md`](docs/WORKPLAN.md), "How to resume".
 
 | Status | Item | Source |
 |---|---|---|
-| Done | Everything in the chart above | [`CHANGELOG.md`](CHANGELOG.md), [`docs/research/HISTORY.md`](docs/research/HISTORY.md) |
-| Running | Six paper books since 22 Dec 2026; site refresh | [`docs/PAPER_WORKFLOW.md`](docs/PAPER_WORKFLOW.md) |
-| Decided | The three research lines: verdicts accepted on 22 Dec 2026, no further research into these areas for now | `DECISION.md` section 8 |
-| Waiting for the owner | Number of paper books and stop rules; log fields; markets | [`docs/WORKPLAN.md`](docs/WORKPLAN.md), `DECISION.md` section 7 |
-| Open point, not started | Momentum books rerun with delisted stocks; one pre-registered test of drawdown rules; the two-part book | [`docs/WORKPLAN.md`](docs/WORKPLAN.md) |
-| Open point, later | Next-open reversal as a shadow book; rebuild of the core book; intraday strategies; more sophisticated methods along the [method ladder](docs/research/KNOWLEDGE_BASE.md#6-method-ladder-what-more-sophisticated-can-mean-here) | same |
+| Running | Six paper books since 22 Dec 2026; site refresh | [`docs/PAPER_WORKFLOW.md`](docs/PAPER_WORKFLOW.md), [`docs/HOSTING.md`](docs/HOSTING.md) |
+| In preparation | A crypto research programme; data is being downloaded locally | [`docs/WORKPLAN.md`](docs/WORKPLAN.md) |
+| Waiting for the owner | A stage 2 of the chart engine; the two-part book; a drawdown rule for the momentum book; number of paper books | [`docs/WORKPLAN.md`](docs/WORKPLAN.md) |
+| Closed | Pairs, learned models on small and mid caps, relative strength over one to four weeks; the three research lines of 22 Dec | [knowledge base](docs/research/KNOWLEDGE_BASE.md), `DECISION.md` section 8 |
 
 ## Run it locally
 
@@ -262,7 +239,7 @@ flowchart LR
 uv sync --locked --extra dev && source .venv/bin/activate   # uv: https://docs.astral.sh/uv/
 
 ruff check .                                     # lint
-pytest -q -n auto                                # about 1,000 tests, one to two minutes
+pytest -q -n auto                                # about 1,000 tests or more, a few minutes
 python -m quantdesk.pipeline --source synthetic  # offline build with clearly flagged synthetic prices
 
 python scripts/build_changelog.py                # history page data from git
@@ -288,11 +265,11 @@ thing to try.
 
 | Path | What it is |
 |---|---|
-| `quantdesk/` | The engine: backtest, metrics, validation, evidence convention, market page, sector radar, paper book |
+| `quantdesk/` | The engine: backtest, metrics, validation, evidence convention, market page, sector radar, paper book, local stores (`store.py`, `us_panel.py`, `minute_store.py`) |
 | `quantdesk/strategies/` | One module per strategy family |
 | `quantdesk/feeds/` | Multi-source data layer of the market page: adapters, budget, planner, validation, consensus |
 | `quantdesk/providers/` | Adapters for the local research store (Yahoo, Alpaca, Dukascopy, CSV, Bloomberg stub) |
-| `config/` | Parameters: `strategies.yaml`, `paper.yaml`, `market.yaml`, `data_sources.yaml`, research grids in `config/research/` |
+| `config/` | Parameters: `strategies.yaml`, `paper.yaml`, `market.yaml`, `data_sources.yaml`, `exchange_holidays.yaml` (generated), research grids in `config/research/` |
 | `scripts/` | Research runs, the corrections, the December programme (`scripts/nl/`), the knowledge-base tool |
 | `site/` | The dashboard: plain HTML, CSS and JavaScript, no build step, hand-written SVG charts |
 | `history/snapshots/` | Research records, one folder per run and strategy; never edited afterwards |
@@ -326,6 +303,7 @@ Reference:
 | [`docs/research/AUDIT-2026-12-22.md`](docs/research/AUDIT-2026-12-22.md) | Documentation audit: what was checked, fixed and left |
 | [`docs/DATA.md`](docs/DATA.md) | Data sources, the local store, external research sets, known biases |
 | [`docs/DATA_LAYER.md`](docs/DATA_LAYER.md) | Design of the multi-source feeds layer and its cross-checks |
+| [`docs/HOSTING.md`](docs/HOSTING.md) | What runs where, the market clock, secrets by name |
 | [`docs/MARKET.md`](docs/MARKET.md), [`docs/SECTOR_RADAR.md`](docs/SECTOR_RADAR.md) | Statistics of the market page and the sector radar |
 | [`docs/DASHBOARD.md`](docs/DASHBOARD.md) | Design system, boards, views and JSON contracts of the site |
 | [`docs/PAPER_WORKFLOW.md`](docs/PAPER_WORKFLOW.md) | How the six paper books share one account and how a change is approved |
@@ -337,7 +315,8 @@ Reference:
 - A research tool, not investment advice. Nothing here is a recommendation to buy or sell anything.
 - Every figure is a backtest on free data unless it says paper account. Backtests overstate what can be achieved;
   the corrected records remove the errors that were found, not the ones that were not.
-- Stock-level results lack delisted companies and are biased upwards by an unknown amount.
+- Older stock-level records lack delisted companies and can be biased upwards. Where they were run again with them, see
+  the reruns.
 - The paper account fills at the quote, not in the closing auction, and one year of it can detect only a Sharpe
   ratio of about 2.5. It measures execution.
 - Statements about vendor terms, costs and market access from Germany were not all verified at the source; the

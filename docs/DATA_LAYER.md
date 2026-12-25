@@ -434,6 +434,10 @@ for ETFs and FX with provenance and the footer. WP5's distribution and proxy rul
 
 ## Implementation notes (T4b)
 
+Since 25 Dec 2026 the site's trading hours and the paper job read a generated holiday file,
+`config/exchange_holidays.yaml` ([DASHBOARD.md](DASHBOARD.md), "Exchange holidays"). The feeds calendar below is separate.
+The site is private on Cloudflare Pages ([HOSTING.md](HOSTING.md)).
+
 Built as designed, with these differences:
 
 - **Calendars** (`feeds/calendar.py`): no `exchange_calendars` dependency. The standing holiday and
