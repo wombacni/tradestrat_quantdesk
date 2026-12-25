@@ -1,0 +1,178 @@
+# chart_patterns: constants of docs/research/next-level/prereg/chart_patterns.md. Not tunable: a changed value is a
+# different test and a new, counted set of trials. Universe, floors, thirds, delisting and costs are those of the
+# sister map (config/research/rs_short.yaml) and are read from there. Lengths are sessions unless said.
+data_versions: {us_panel: us_panel@0d9b2563, alpaca_daily: alpaca_daily@57e2efb8, daily: daily@705ab3f5,
+                sec_fundamentals: sec_fundamentals@f1dd57c7}
+minute_version: "alpaca_minutes@9d5da84d"   # written by amendment before the run (25 Dec 2026)
+first_signal: "2017-01-03"
+dev_end: "2021-12-31"                   # the loaders refuse any later end
+seed: 20261228
+horizons: [5, 10, 21]
+headline_horizon: 5
+
+# ------------------------------------------------------------------------------ part R: hand-written rules
+patterns:
+  cool_down: 10                         # the same rule in the same stock is silent for so long after a signal
+  usual_volatility: 63
+  usual_range: 20                       # average daily range (high over low, log) before the signal day
+  turning:                              # smoothed local extrema (Lo, Mamaysky, Wang 2000, from memory)
+    window: 60
+    bandwidth: 1.5                      # of the Gaussian kernel, fixed instead of cross-validated
+    snap: 1                             # the raw extreme is looked for this many sessions either side
+  base: {lengths: [15, 20, 25, 30, 35, 40], narrow: 0.2, own_past: 126}
+  flag: {pole: 10, advance: 0.15, sigmas: 3.0, shortest: 5, longest: 15, give_back: 0.5}
+  cup: {shortest: 30, longest: 120, rims: 0.05, depth: [0.12, 0.35], bottom_at: [0.25, 0.75],
+        round_share: 0.40, handle: [5, 15], handle_floor: 0.5, before: 60, advance: 0.20}
+  double_bottom: {lows: 0.03, apart: [10, 50], peak: 0.08, before: 10, fall: 0.10, since_low: 3}
+  triangle: {tops: 0.02, rising: 0.02, height: 0.05, span: [15, 55]}
+  decline: {window: 21, fall: 0.10, lowest_of: 10}        # what the two reversal candles need before them
+  hammer: {shadow: 2.0, upper: 0.10, range: 1.0}
+  engulfing: {body: 0.5}                # of the usual range
+volume_rule: {usual: 50, dry_window: 5, dry: 0.8, surge: 1.5}
+candle_rule: {close_at: 0.75, wide: 1.5}
+levels:
+  window: 60
+  touches: 3
+  width: 1.0                            # zone width in median daily ranges
+  range_window: 60                      # of the median daily range
+  break_volume: 1.0                     # times the 50-session mean
+  rejection_shadow: 0.5                 # upper shadow as a share of the day's range
+  most: 6                               # zones kept for the networks, the ones nearest to the close
+  clip: 5.0                             # distance to the nearest level, in median daily ranges
+profile:
+  sessions: 20
+  buckets: 24
+  width: 0.5                            # of a bucket in median daily ranges; centred on the close
+  covered: 0.8                          # share of the sessions with enough half-hours
+  zone: 0.5                             # a bucket belongs to the busiest zone from this share of its peak
+  thin: 0.2                             # a bucket is "air" below this share of the peak
+  gap: 3                                # thin buckets in a row, the one entered included
+round_numbers: {steps: [0.5, 1, 5, 10, 50, 100, 500], least: 0.04, below: 5, same_basis: 0.02}
+
+library:                                # labels, markers and members of the group tests; never tested singly
+  triple_bottom: {lows: 0.04, apart: [8, 30], peak: 0.06, fall: 0.10, since_low: 3}
+  inverse_head_shoulders: {head: 0.03, shoulders: 0.05, necks: 0.05, peak: 0.03, apart: [5, 25],
+                           fall: 0.10, since_low: 3}
+  rounding_bottom: {lengths: [30, 45, 60], fit: 0.70, vertex: [0.3, 0.7], depth: [0.10, 0.40]}
+  bands: {lengths: [20, 30, 40, 50], touch: 0.10, touches: 2, together: 6, apart: 5, least_width: 2.5,
+          most_width: 0.25, flat: 0.25, shrinks: 0.50, parallel: [0.80, 1.25], tilt: 1.5}
+  gap: {size: 0.25, filled_within: 20}  # size in usual ranges
+  breakaway_gap: {window: 20, quiet: 6.0, surge: 1.5}
+  exhaustion_gap: {window: 21, advance: 0.20, surge: 1.5}
+  doji: {body: 0.10, range: 1.0}
+  narrow: {sessions: 7}
+  morning_star: {body: 0.7, small: 0.3}
+  three_soldiers: {body: 0.5, close_at: 0.3, window: 21, fall: 0.05}
+  selling_climax: {window: 21, fall: 0.15, range: 2.0, surge: 3.0}
+  quiet_surge: {window: 10, quiet: 0.7, surge: 2.0, move: 1.0}
+
+rules:                                  # the list of tests; 73 in all
+  shapes: [base, flag, cup, double_bottom, triangle]
+  candles: [hammer, engulfing]
+  levels: [break, rejection, bounce, leave_zone, air_above]
+  level_horizons: [5, 10]
+  control: [round_surge, round_quiet]
+  control_horizons: [5]
+  group_horizon: 10                     # one test for each of the four groups below
+  library: [inverse_head_shoulders, head_shoulders, double_top, triple_top, triple_bottom, rounding_bottom,
+            pennant, rectangle, symmetrical_triangle, descending_triangle, rising_wedge, falling_wedge,
+            channel_up, channel_down, bear_flag, breakaway_gap, exhaustion_gap, gap_filled, doji,
+            morning_star, evening_star, shooting_star, bearish_engulfing, three_soldiers, inside_bar,
+            outside_bar, narrow_seven, selling_climax, buying_climax, quiet_surge]
+stats:
+  placebo_runs: 2000
+  bootstrap_draws: 2000
+  block_months: 3
+  false_discovery: 0.10
+  least_events: 100
+  least_months: 24
+  best_share: 0.10
+
+# ------------------------------------------------------------------------------ part L: the learned readers
+half_hours: {sessions: 10, covered_session: 7, covered_window: 0.8,
+             ended_gap: 0.10}           # ended series may be covered this much less than living ones
+numbers: {returns: [5, 21, 60], volume: [5, 60], volatility: 60, high: 60}
+picture:                                # Jiang, Kelly, Xiu 2023, from memory: 3 pixels a day, volume below
+  small: {days: 20, price_rows: 51, gap: 1, volume_rows: 12}
+  large: {days: 60, price_rows: 76, gap: 1, volume_rows: 19}
+sequence: {days: 60, usual_volume: 60, price_factor: 10.0, volume_clip: 4.0}
+models:                                 # sizes chosen by measured speed on this machine (plan, section 11)
+  picture_small: {channels: [32, 64, 128], dropout: 0.5}
+  picture_large: {channels: [16, 32, 64, 128], dropout: 0.5}
+  daily: {width: 96, blocks: 6, kernel: 5, dropout: 0.2, stride: 1}
+  half_hour: {width: 96, blocks: 6, kernel: 5, dropout: 0.2, stride: 2}
+  curved: {width: 64, blocks: 2, dropout: 0.1}            # small network on the plain numbers, beside L0
+  engine: {width: 96, blocks: 6, half_blocks: 4, kernel: 5, dropout: 0.2, stride: 2, embedding: 128}
+fit:
+  batch: 512
+  most_epochs: 12
+  patience: 2
+  weight_decay: 0.0001
+  rates: [0.0003, 0.001]                # the grid: learning rate, chosen on the end of the training window
+  validation: 0.15                      # last share of the training sessions
+  stride: 5                             # an epoch sees every fifth session, the next epoch the following ones
+  validation_stride: 5
+  gap_extra: 2                          # sessions beyond the horizon between training and what follows
+  seeds: [1, 2, 3, 4, 5]
+  seeds_beside: [1, 2]                  # versions beside: without pre-training, quarterly refits
+  ridge_penalties: [1, 10, 100, 1000, 10000]      # per 1,000 rows of training data
+pretrain: {start: "2005-01-03", end: "2016-12-30", universe: sp500, least_price: 5.0, rate: 0.0005,
+           fine_tune_factor: 0.3}       # learning rates of the fine-tuning are the grid times this
+walk: {first_test: "2019-01-02", step: 5, refits: {yearly: 12, quarterly: 3}, headline: yearly,
+       quarterly_for: [daily]}
+readings:
+  top: 0.1
+  newey_west: {5: 4, 10: 4, 21: 6}      # lags in weeks
+  volatility_groups: 5
+  false_discovery: 0.10
+costs: {source: rs_short.yaml}          # 8 basis points a side at the close, lowest liquidity third twice that
+seen: {top: 0.01, groups: 50}           # what the best model saw: the highest-ranked windows; least size of a group
+
+# ------------------------------------------------------------------------------ part E: the breakout engine
+range:                                  # "in a range": the longest N whose closes fit into the band
+  lengths: [40, 30, 20, 15, 10]
+  width: 2.0                            # highest over lowest close, in median daily ranges
+exit: {cap: 21, after: [5, 10]}
+balance: {window: 10, late: 2}          # sessions of the plain ratios; half-hours of the "last hour"
+formation: {windows: [10, 21], headline: 10, least_events: 300, hold: 10}
+groups:
+  continuation: [flag, cup, triangle, pennant, breakaway_gap, quiet_surge]
+  reversal: [double_bottom, hammer, engulfing, inverse_head_shoulders, triple_bottom, rounding_bottom,
+             falling_wedge, channel_down, morning_star, three_soldiers, selling_climax]
+  range: [base, rectangle, symmetrical_triangle, in_range]
+  bearish: [head_shoulders, double_top, triple_top, descending_triangle, rising_wedge, channel_up,
+            bear_flag, evening_star, shooting_star, bearish_engulfing, exhaustion_gap, buying_climax]
+  # in no group, because they point nowhere: gap_filled, doji, inside_bar, outside_bar, narrow_seven
+bearish_group: bearish                  # read downward; no early-against-waiting test
+boosted: {trees: [80], rate: 0.05, leaves: 15, least_leaf: 200, ridge: 10.0}   # curved E0; nothing chosen
+logistic: {strengths: [0.001, 0.1, 10.0]}      # scikit-learn's C, chosen on the end of the window
+engine: {hold: 5, hold_beside: 10, low_bins: 10}
+
+cluster: {k: 12, fit_on: 40000}       # k-means on the engine's embedding of the test windows
+explain:                                # written to the store only, never to the repository
+  sample: 300
+  extremes: 50
+  signals: 300                          # signals of the patterns, the same number of each
+  daily_bars: 120
+  build_up: 20
+  neighbours: 10
+  thumb_bars: 120                       # daily bars kept of every neighbour
+  neighbour_gap: 60                     # the same stock is no neighbour within so many sessions
+  after: 21
+
+calibration:                            # made-up panels only
+  panel_limit: 0.15                     # share of no-effect panels in which anything passes
+  rules: {panels: 60, stocks: 800, power_panels: 10, effects: [0.005, 0.01, 0.02]}
+  readers:
+    panels: 20
+    stocks: 200
+    power_panels: 5
+    effects: {shape: 0.004, balance: 0.01}      # drift a week per standard deviation (fake.py)
+    seeds: [1]
+    most_epochs: 3
+    rates: [0.001]
+    channels: [8, 16, 32]
+    width: 32
+    blocks: 2
+  real_size: {panels: 40, stocks: 900}  # cheap learners only: the bias of a reading grows with the number of stocks
+  readings_only: {panels: 200, correlations: [0.01, 0.02, 0.03, 0.04]}

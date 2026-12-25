@@ -69,7 +69,7 @@ initiative; when the owner asks for one, start from the sources named here and f
 | 14 | `earn_react_intraday` on event-window minute bars (added and done 24 Dec 2026) | Done: bars for the event windows bought for 1.61 USD, test run, Tier C, no second version named. | `results/earn_react_intraday/RESULT.md` |
 | 15 | Two faults in the daily store (added 24 Dec 2026) | Found while preparing minute bars: MTCH `close_raw` before 2020-07-01 is 3.502 times the traded price; FOX and FOXA on 12 to 18 March 2019 hold the when-issued new company. | `docs/DATA.md`, "Databento minute bars" |
 | 16 | Databento licence and public results (added 24 Dec 2026) | The licence is internal use. If the owner wants certainty, ask Databento before more results built on its data are shown publicly. | `docs/DATA.md`, "Databento minute bars" |
-| 17 | `rs_onset`, the strategy after the relative-strength maps (added and updated 24 Dec 2026) | **Not started; the owner decides.** Three maps (two on S&P 500 members, one on the S&P 400 and 600 with their dead names) found no onset edge; on smaller companies the onset figure comes from 2020 alone. Left standing, not confirmed: strength over 6 months against sector and market beyond plain momentum, about 2 points per half-year before costs. Advice: no strategy, and leave 2022 on unopened. If one more step is wanted: one pre-registered test of exactly that level on the locked years of both universes, read once. | `results/x_rs_onset_map/MAP.md`, `results/x_rs_filter_map/FILTER_MAP.md`, `results/x_rs_smid_map/SMID_MAP.md`; knowledge base `x_rs_smid_map` |
+| 17 | `rs_onset`, the strategy after the relative-strength maps (added 24 Dec, updated 25 Dec 2026) | **Not started; the owner decides.** Four maps (two on S&P 500 members, two on the S&P 400 and 600 with their dead names) found no onset edge and nothing at one to four weeks; on smaller companies the onset figure comes from 2020 alone. The fourth map (135 cells, minute bars) passed nothing, so by its plan the line is closed for those horizons. Left standing, not confirmed: strength over 6 months against sector and market beyond plain momentum, about 2 points per half-year before costs. Advice: no strategy, and leave 2022 on unopened. If one more step is wanted: one pre-registered test of exactly that level on the locked years of both universes, read once. | `results/x_rs_onset_map/MAP.md`, `results/x_rs_filter_map/FILTER_MAP.md`, `results/x_rs_smid_map/SMID_MAP.md`, `results/x_rs_short_map/SHORT_MAP.md`; knowledge base `x_rs_smid_map`, `x_rs_short_map` |
 | 18 | R2 treated real moves of March 2020 as splits (added 24 Dec 2026) | MRO and WPX on 9 March 2020 and CHK on 13 March 2020 were real moves. Earlier tests that applied R2 to 2020 (those that import it: `learned_weights_v2`, `ath_trend`, `path_shape`, `reversal_lowturn`, `slope_rank`, `trend_factor`; `ndx_leaders` does not use it) are to be checked in the reruns on better data. | `results/x_rs_filter_map/DEV_NOTES.md`; `config/research/rs_filter.yaml` |
 
 **Housekeeping by the owner, 24 Dec 2026 (evening). The table above is kept as the record; these rulings override it.**
@@ -167,6 +167,20 @@ One trial added by hand to each parent's line count (the register rows carry can
 - Six-month strength beyond momentum: +2.1 points, not confirmed (p 0.052).
 - No re-estimation of settings beats the fixed values; five years cannot say how often to re-estimate.
 - No strategy, no locked read. Details: `docs/research/next-level/results/x_rs_smid_map/SMID_MAP.md`.
+
+### Fourth relative-strength map: one to four weeks, minute bars (25 Dec 2026)
+
+- None of 135 cells passes; a stock that leads a leading sector does not go on leading over 5 to 21 sessions.
+- How the lead was earned does not matter; minute bars add nothing. No book was run.
+- Strong sectors did worse than weak ones over 21 sessions (-0.9 points): seen against the expected sign, not a finding.
+- No locked read. Details: `docs/research/next-level/results/x_rs_short_map/SHORT_MAP.md`.
+
+### Pairs in ranges (25 Dec 2026)
+
+- `pairs_range` (tied pairs, parent `pairs_vecm`): none of ten tests passes; industry pairs -1.56 net excess Sharpe, -0.24 before costs.
+- The owner's claim (pairs work in ranges) is not established: quiet-market trades lost less (p 0.16), the quiet book still loses.
+- Forming pairs monthly is worse than yearly. Both routes to a locked read are closed; 2022 on stays unopened.
+- Fifth failure of pairs: the line is closed for these data. Details: `docs/research/next-level/results/pairs_range/RESULT.md`.
 
 ## How to resume (for a fresh session)
 

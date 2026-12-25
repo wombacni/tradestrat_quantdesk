@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 41 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 50 | n/a |
+| Pre-registered follow-up tests | 42 | 0 |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 51 | n/a |
 | Research lines at the evidence stage (no backtest) | 5 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **254** | **0** |
+| **All entries** | **256** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,11 +40,11 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 103 |
+| Why it did not pass (main reason) | Tests, of 104 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 26 |
+| no edge before costs (`no_gross_edge`) | 16 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
-| no edge before costs (`no_gross_edge`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
 | the sample cannot decide (`low_power`) | 8 |
 | faded after the first sample (`decay`) | 8 |
@@ -279,11 +279,11 @@ Counts:
 <!-- KB:family_counts -->
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
-| Momentum (stocks and funds ranked on past return) | 3 | 13 | 6 |  | 10 | 1 | 33 |
+| Momentum (stocks and funds ranked on past return) | 3 | 13 | 7 |  | 10 | 1 | 34 |
 | Trend (long or cash on an asset's own trend) | 1 | 5 | 1 | 1 | 2 |  | 10 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 7 |  | 7 |  | 22 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
-| Pairs and relative value | 2 | 1 |  |  |  | 2 | 5 |
+| Pairs and relative value | 2 | 2 |  |  |  | 2 | 6 |
 | Swing, breakout and pullback setups | 6 |  |  |  |  | 1 | 7 |
 | Sector-relative stock rules | 5 | 2 |  |  |  |  | 7 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
@@ -325,6 +325,7 @@ sentences, intervals and sources are in the data file.
 | `x_rs_onset_map` | When a stock starts to beat its sector and the market (exploratory map) | exploratory | -0.00 [-0.01, 0.00] relative return over 6 months after a 3-month onset, minus the same momentum fifth, 2005-2018, before costs | Both falsifiers met (onset adds nothing to momentum; the rising line adds nothing provable). Exploratory, no… | no edge before costs |
 | `x_rs_filter_map` | What separates the later winners from the rest (second exploratory map, filters and learn… | exploratory | 0.02 [0.00, 0.04] share of later winners in the top 5% of scores, decision trees minus momentum only, test years 2011-2020 | All three falsifiers met. Exploratory, no tier, no rule proposed; advice against using the locked years in la… | a simpler rule does as well |
 | `x_rs_smid_map` | Relative-strength onsets, levels and the three open hints on smaller companies (third exp… | exploratory | 0.03 [-0.03, 0.09] relative return over 126 sessions after a 3-month onset minus a random member (test S4), 2017-2021, before costs | Five of five open, none confirmed, refuted or contradicted; the owner's claim is not shown. Exploratory, no t… | the sample cannot decide |
+| `x_rs_short_map` | Relative strength over one to four weeks on smaller companies, read from minute bars (fou… | exploratory | 0.00 [-0.00, 0.00] mean over the 24 cells of family A2 (stock and sector both lead), return per holding period of 5 to 21 sessions, 2017-2021, before costs | All five falsifiers met. Exploratory, no tier. By the plan the line is closed for one to four weeks and the l… | no edge before costs |
 | `first_momentum_books` | First momentum books (sector rotation and multi-asset trend, daily Yahoo build) | removed early, no record | No result was recorded. Both were removed the same day in release 0.7.0 when pullback and opening strategies replaced them; the reason is written now… | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
 | `state_switch` | Five Nasdaq-100 momentum names above the 200-day average, 15:40 dip buying in SPY and QQQ… | pre-registered test | -0.05 [-0.34, 0.22] excess Sharpe minus the momentum names always held (locked) | Tier C (capped at B: not blind). Criteria 2, 3, 4 and 7 missed; 6, 8, 9 not shown. Falsifiers fired: largest… | a simpler rule does as well |
 | `turnover_continuation` | One-month continuation in heavily traded S&P 500 stocks | pre-registered test | -0.00 [-0.01, 0.01] locked mean monthly book return minus the equal weight of the same heavily traded stocks, 10 bp | Tier C, falsified. Both falsifiers met: the rank correlation difference is not positive and the book is not a… | no edge before costs |
@@ -393,6 +394,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `pairs_vecm` | Cointegrated stock pairs with error correction, repaired version of a 2025 master's thesis | pre-registered test | -0.66 [-1.23, -0.11] excess Sharpe (locked) | Tier C, did not pass | no edge before costs |
 | `pairs_classic` | Classic pairs on hand-picked pairs (rolling hedge ratio) | removed early, no record | Sharpe -0.04 with 5 round trips in 20 years: the combined entry gate almost never opens. First published figure; no corrected record exists because p… | Replaced by pairs with discovery on 13 Dec 2026; kept in the config for comparison | chosen with hindsight |
 | `etf_basket_arbitrage` | ETF against its fitted constituent basket (XLK, XLE) | removed early, no record | No result was recorded. Removed the same day in release 0.7.0; the reason is written nowhere. | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
+| `pairs_range` | Stock pairs with an economic tie, in ranges and outside them, with the companies that dis… | pre-registered test | -1.56 [-2.45, -0.64] excess Sharpe, industry pairs, grid average, net, 2017-2021 | Tier C, did not pass; both routes to a locked read closed | no edge before costs |
 
 ### Swing, breakout and pullback setups
 

@@ -12,7 +12,7 @@ published_evidence:
   - "Avramov, Cheng, Metzker 2023 (search summary read for the parents): AGAINST a tradable gain. Gains sit in stocks that are costly to trade"
 role: alpha
 universe: "members of the S&P MidCap 400 and SmallCap 600 lists public on the day (holdings of IJH and IJR), one share class per company, last price at least 5 USD and median dollar volume of 63 sessions at least 2 million USD on data to the day before, a dated sector label. Minute bars are no condition of eligibility, only of the minute blocks and the 15:30 form"
-dataset: "ext/us_panel [us_panel@0d9b2563, built from alpaca_daily@57e2efb8 and daily@705ab3f5]; 1-minute bars ext/alpaca_minutes (Alpaca, all US exchanges, regular session) [alpaca_minutes: code written into config and this line by amendment before the run, see section 1]; sector and company number from ext/us_smid_universe; earnings dates from ext/sec_fundamentals [sec_fundamentals@f1dd57c7]"
+dataset: "ext/us_panel [us_panel@0d9b2563, built from alpaca_daily@57e2efb8 and daily@705ab3f5]; 1-minute bars ext/alpaca_minutes (Alpaca, all US exchanges, regular session) [alpaca_minutes@9d5da84d]; sector and company number from ext/us_smid_universe; earnings dates from ext/sec_fundamentals [sec_fundamentals@f1dd57c7]"
 dev_start: 2017-01-03
 dev_end: 2021-12-31
 locked_start: 2022-01-03
@@ -81,6 +81,12 @@ lowest third are covered, that third is reported as "minute blocks not measurabl
 
 *The minute archive is being extended* for the companies it lacks (about 1,580 of 1,788). Its version code does not exist yet. Before the
 run an amendment writes the code into the config and into this file's dataset line; nothing else may change with it.
+
+*Counted before any outcome was read (25 December 2026, with the complete minute archive):* about 900 eligible stocks a day; half-hour
+bars on 98.5% to 100% of eligible stock-days in every liquidity third and year, so the lowest third is measurable; 3 of 1,361 series
+have no minute file. One of the 252 event days, 12 August 2019, has only 95 eligible stocks, because the panel marks most closes of
+that day as doubtful (a known fault of the vendor's closes on five days). It stays an event day with the few stocks it has; the run
+stops only if more than three event days have fewer than a third of the usual number of eligible stocks.
 
 *Liquidity thirds:* by median dollar volume of the 63 sessions to t-1, among the eligible of the day.
 

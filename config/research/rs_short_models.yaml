@@ -1,0 +1,60 @@
+# x_rs_short_models: constants of docs/research/next-level/prereg/x_rs_short_models.md. Not tunable: a changed
+# value is a different test and a new, counted trial. Universe, eligibility, lines, blocks, costs and dates are
+# those of the parent and are read from config/research/rs_short.yaml, not repeated here.
+horizons: {headline: 5, beside: 10}     # sessions held from the close of t+1; the second one yearly only
+features:
+  simple: 21                            # sessions of the two one-number rules (reversal, X/S lead)
+  high: {sessions: 252, least: 200}     # distance to the highest close
+sequence:
+  sessions: 10                          # half-hour bars: 10 sessions x 13
+  daily: 63                             # daily relative returns
+  week: 7                               # daily returns a token holds (9 tokens)
+  cut: 6.0                              # values are divided by own volatility and cut here
+walk:
+  first_test: "2019-01-01"
+  schedules: {yearly: 12, quarterly: 3, monthly: 1}     # months between fits; yearly is the headline
+  extra_gap: 2                          # H + 2 sessions between the last training outcome and the first test session
+  blocks: 5                             # the training days in five equal blocks: the last one (20%) chooses,
+                                        # all five give the cross-fitted output of M3 for M3+
+models:
+  M0: {penalty: [0.001, 0.01, 0.1, 1.0, 10.0]}          # ridge, mean loss + penalty x squared weights
+  M1: {rate: 0.05, leaves: [8, 31], rows_a_leaf: [200, 1000], rounds: 400, patience: 50, bins: 127}
+  M2:                                   # fully connected; the choosing block picks the size
+    sizes:
+      - {layers: 4, units: 512, dropout: 0.3}           # about 0.8 million weights
+      - {layers: 5, units: 1024, dropout: 0.5}          # about 4.3 million weights
+    rate: 0.0005
+    decay: 0.05
+    batch: 2048
+    passes: 30
+    patience: 5
+  M3:                                   # small transformer on 10 session tokens and 9 daily tokens
+    sizes:
+      - {layers: 4, units: 192, heads: 8, inner: 768, dropout: 0.2}     # about 1.8 million weights
+    rate: 0.0003
+    decay: 0.05
+    batch: 1024
+    passes: 8
+    patience: 3
+seeds: 5                                # every network is the average of five
+warm: {passes: 1, rate: 0.3, old_rows: 3}               # monthly: one pass over the new rows and three times as
+                                        # many drawn from the older ones, at 0.3 of the learning rate
+read:
+  top: 0.1                              # top tenth by forecast
+  newey_west_lags: 4                    # weeks
+  bootstrap_draws: 10000
+  block_months: 3
+  false_discovery: 0.10
+calibration:                            # made-up panels; full network sizes, one final seed, yearly, H = 5
+  stocks: 200
+  seeds: 1
+  panels: 20
+  panel_limit: 0.15                     # share of noise panels in which a test of the family passes
+  t_limit: 2.5                          # the mean rank correlation of a model over all noise panels, as a t
+  power_panels: 4
+  lead: [0.003, 0.008]                  # planted drift a week, see tests_x_rs_short_map/fake.py
+  steady: [0.008]
+  real_size: {stocks: 850, panels: 40, models: [M0, M1], p_limit: 0.15}     # no-effect panels as wide as the real
+                                        # one: share with p below 0.05, for every confirmatory reading
+threads: 8                              # trees and ridge
+seed: 20261231

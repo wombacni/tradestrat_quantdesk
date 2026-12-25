@@ -1,0 +1,448 @@
+{
+ "id": "x_rs_short_map",
+ "exploratory": true,
+ "tier": null,
+ "coverage": {
+  "first": "2016-01-04",
+  "last": "2021-12-31",
+  "series": 1361,
+  "event_days": 252,
+  "years": {
+   "2017": {
+    "eligible_a_day": 912.5816733067729,
+    "gone_by_the_end": 166.97211155378486,
+    "minutes_covered_low": 0.9996074788365673,
+    "minutes_covered_mid": 0.9998559398614404,
+    "minutes_covered_high": 0.9847781623662681
+   },
+   "2018": {
+    "eligible_a_day": 912.99203187251,
+    "gone_by_the_end": 130.37450199203187,
+    "minutes_covered_low": 0.9994638560518883,
+    "minutes_covered_mid": 0.995967794724095,
+    "minutes_covered_high": 0.988467183895995
+   },
+   "2019": {
+    "eligible_a_day": 883.7619047619048,
+    "gone_by_the_end": 80.0436507936508,
+    "minutes_covered_low": 0.9996770721205598,
+    "minutes_covered_mid": 0.9965245972304543,
+    "minutes_covered_high": 0.9944303592620564
+   },
+   "2020": {
+    "eligible_a_day": 863.501976284585,
+    "gone_by_the_end": 43.790513833992094,
+    "minutes_covered_low": 0.9996708044715726,
+    "minutes_covered_mid": 0.9990525231719877,
+    "minutes_covered_high": 0.9979927408710955
+   },
+   "2021": {
+    "eligible_a_day": 922.2063492063492,
+    "gone_by_the_end": 20.26984126984127,
+    "minutes_covered_low": 0.9988911095351686,
+    "minutes_covered_mid": 0.9999483664433515,
+    "minutes_covered_high": 0.9998966034224267
+   }
+  },
+  "problems": [],
+  "lowest_third_covered": 0.999457213892147,
+  "lowest_third_measurable": true,
+  "thin_event_days": {
+   "2019-08-12": 95
+  }
+ },
+ "calibration": {
+  "panels": 60,
+  "power_panels": 10,
+  "placebo_runs": 2000,
+  "bootstrap_draws": 2000,
+  "stocks": 800,
+  "share_p_below_0.05": 0.048641975308641984,
+  "panels_with_a_pass": 0.05,
+  "power_a2": {
+   "0.001": 0.2,
+   "0.002": 0.9,
+   "0.003": 1.0,
+   "0.005": 1.0,
+   "0.008": 1.0
+  },
+  "power_block": {
+   "0.001": 0.1,
+   "0.002": 0.6,
+   "0.003": 1.0,
+   "0.005": 1.0,
+   "0.008": 1.0
+  },
+  "passed": true
+ },
+ "notes": {},
+ "cells": 135,
+ "passes": [],
+ "share_p_below_0.05": 0.007407407407407408,
+ "by_family": {
+  "A1": {
+   "cells": 12,
+   "in_set": 0,
+   "passes": 0,
+   "mean": 1.4227354779669413e-05
+  },
+  "A2": {
+   "cells": 24,
+   "in_set": 0,
+   "passes": 0,
+   "mean": -8.718399555353455e-06
+  },
+  "A3": {
+   "cells": 12,
+   "in_set": 0,
+   "passes": 0,
+   "mean": -0.0025165114046750074
+  },
+  "B": {
+   "cells": 72,
+   "in_set": 0,
+   "passes": 0,
+   "mean": -0.00038264099127395583
+  },
+  "C": {
+   "cells": 15,
+   "in_set": 0,
+   "passes": 0,
+   "mean": -0.0025537196088186373
+  }
+ },
+ "a2_average": {
+  "mean": 4.721309810330053e-06,
+  "wide_low": -0.00274514093945252,
+  "wide_high": 0.0027545835590731807
+ },
+ "described": {
+  "entry_1530_better": false,
+  "entry_1530": [
+   {
+    "difference": -0.00016235346398543404,
+    "low": -0.0006456116995551938,
+    "high": 0.00032090477158432573,
+    "months": 60
+   }
+  ],
+  "entry_forms_measured": true,
+  "exits": [
+   {
+    "exit": "hold 5",
+    "mean": 0.0003443949217694484,
+    "low": -0.0008420651944682572,
+    "high": 0.0015308550380071539,
+    "months": 58,
+    "events": 43590,
+    "sessions_held": 5.0,
+    "sessions_median": 5.0,
+    "mean_per_session": 6.792426771508186e-05,
+    "share_above_zero": 0.4944253269098417,
+    "never_came": 0.0,
+    "minus_hold_21": 0.0003567530331846957,
+    "minus_hold_21_low": -0.0018985487631759809,
+    "minus_hold_21_high": 0.0026120548295453724
+   },
+   {
+    "exit": "hold 10",
+    "mean": 0.00015908911959888972,
+    "low": -0.0016526693122531093,
+    "high": 0.001970847551450889,
+    "months": 58,
+    "events": 43590,
+    "sessions_held": 10.0,
+    "sessions_median": 10.0,
+    "mean_per_session": 2.226293329908079e-05,
+    "share_above_zero": 0.4874741913282863,
+    "never_came": 0.0,
+    "minus_hold_21": 0.00017144723101413984,
+    "minus_hold_21_low": -0.0015764615236621721,
+    "minus_hold_21_high": 0.0019193559856904518
+   },
+   {
+    "exit": "hold 21",
+    "mean": -1.235811141525011e-05,
+    "low": -0.0029004607370851933,
+    "high": 0.0028757445142546935,
+    "months": 58,
+    "events": 43590,
+    "sessions_held": 21.0,
+    "sessions_median": 21.0,
+    "mean_per_session": 1.619750112087104e-06,
+    "share_above_zero": 0.48128011011699934,
+    "never_came": 0.0,
+    "minus_hold_21": 0.0,
+    "minus_hold_21_low": 0.0,
+    "minus_hold_21_high": 0.0
+   },
+   {
+    "exit": "line below its mean",
+    "mean": 9.813604405020264e-05,
+    "low": -0.000516746731403378,
+    "high": 0.0007130188195037831,
+    "months": 58,
+    "events": 43590,
+    "sessions_held": 2.564051387933012,
+    "sessions_median": 1.0,
+    "mean_per_session": 3.40528688376552e-05,
+    "share_above_zero": 0.48043129158063774,
+    "never_came": 0.0015829318651066758,
+    "minus_hold_21": 0.00011049415546545036,
+    "minus_hold_21_low": -0.002629917909269268,
+    "minus_hold_21_high": 0.0028509062202001687
+   },
+   {
+    "exit": "gives back 1x",
+    "mean": 0.0010367905677594045,
+    "low": -0.0011383100138147955,
+    "high": 0.003211891149333604,
+    "months": 58,
+    "events": 43590,
+    "sessions_held": 6.417481073640744,
+    "sessions_median": 4.0,
+    "mean_per_session": 0.00016467156197799365,
+    "share_above_zero": 0.41734342739160357,
+    "never_came": 0.04576737783895389,
+    "minus_hold_21": 0.0010491486791746522,
+    "minus_hold_21_low": -0.000977192689394369,
+    "minus_hold_21_high": 0.0030754900477436738
+   },
+   {
+    "exit": "gives back 2x",
+    "mean": 0.0007413015430960466,
+    "low": -0.0014411963935673133,
+    "high": 0.0029237994797594066,
+    "months": 58,
+    "events": 43590,
+    "sessions_held": 9.116586373021335,
+    "sessions_median": 6.0,
+    "mean_per_session": 8.165921709495792e-05,
+    "share_above_zero": 0.3995641202110576,
+    "never_came": 0.04762560220233999,
+    "minus_hold_21": 0.0007536596545112959,
+    "minus_hold_21_low": -0.000988618547268007,
+    "minus_hold_21_high": 0.002495937856290599
+   },
+   {
+    "exit": "gives back 3x",
+    "mean": 0.0013998072779602738,
+    "low": -0.0015107972771200133,
+    "high": 0.004310411833040561,
+    "months": 58,
+    "events": 43590,
+    "sessions_held": 12.648153246157376,
+    "sessions_median": 9.0,
+    "mean_per_session": 0.00011452651973062465,
+    "share_above_zero": 0.3912135810965818,
+    "never_came": 0.06345492085340675,
+    "minus_hold_21": 0.0014121653893755227,
+    "minus_hold_21_low": -0.0002018493230327679,
+    "minus_hold_21_high": 0.003026180101783813
+   }
+  ],
+  "concentration": [
+   {
+    "what": "leaders L21 H10",
+    "events": 44687,
+    "mean": 0.00010804732252014383,
+    "share_above_zero": 0.4875690916821447,
+    "best_tenth_mean": 0.15282637131185317,
+    "worst_tenth_mean": -0.13858877282966334,
+    "best_tenth_of_total": 141.42176617076734,
+    "worst_tenth_of_total": -128.2466426230596,
+    "mean_without_best_tenth": -0.016857701989604464
+   },
+   {
+    "what": "family A1",
+    "events": 535455,
+    "mean": 7.091421589825304e-05,
+    "share_above_zero": 0.48847802336330787,
+    "best_tenth_mean": 0.16817815709444495,
+    "worst_tenth_mean": -0.15402575843834912,
+    "best_tenth_of_total": 237.15496891745755,
+    "worst_tenth_of_total": -217.1980867552333,
+    "mean_without_best_tenth": -0.018607474528746563
+   },
+   {
+    "what": "family A2",
+    "events": 281982,
+    "mean": 0.0002249491022932583,
+    "share_above_zero": 0.4846834195090467,
+    "best_tenth_mean": 0.1872498251470817,
+    "worst_tenth_mean": -0.1661807085744073,
+    "best_tenth_of_total": 83.24038422045172,
+    "worst_tenth_of_total": -73.87428010090277,
+    "mean_without_best_tenth": -0.020555428914882542
+   },
+   {
+    "what": "family A3",
+    "events": 694763,
+    "mean": -0.0008307861915363878,
+    "share_above_zero": 0.4799982152187149,
+    "best_tenth_mean": 0.15912354642715604,
+    "worst_tenth_mean": -0.14795002385254355,
+    "best_tenth_of_total": null,
+    "worst_tenth_of_total": null,
+    "mean_without_best_tenth": -0.01860340454601405
+   },
+   {
+    "what": "family B",
+    "events": 1034031,
+    "mean": -0.0006222246043317405,
+    "share_above_zero": 0.4929600756650429,
+    "best_tenth_mean": 0.1710299440337304,
+    "worst_tenth_mean": -0.16706153160040144,
+    "best_tenth_of_total": null,
+    "worst_tenth_of_total": null,
+    "mean_without_best_tenth": -0.019694667292152808
+   },
+   {
+    "what": "family C",
+    "events": 78499,
+    "mean": -0.0023911242138997223,
+    "share_above_zero": 0.4795220321277978,
+    "best_tenth_mean": 0.16107860239648902,
+    "worst_tenth_mean": -0.15538956036734805,
+    "best_tenth_of_total": null,
+    "worst_tenth_of_total": null,
+    "mean_without_best_tenth": -0.02055211337405458
+   }
+  ]
+ },
+ "tradable": {
+  "books": [],
+  "note": "no cell passes: no book was run",
+  "updating_beats_fixed": false,
+  "updating": [
+   {
+    "what": "A2 e1",
+    "updated": "yearly",
+    "months": 35,
+    "chosen": 0.00018141197266204927,
+    "fixed": 0.0009645544311246019,
+    "minus_fixed": -0.0007831424584625528,
+    "low": -0.003814008031954807,
+    "high": 0.0022477231150297016,
+    "changes": 2.0,
+    "settings_used": 3.0
+   },
+   {
+    "what": "A2 e1",
+    "updated": "quarterly",
+    "months": 35,
+    "chosen": -0.001030325063027549,
+    "fixed": 0.0009645544311246019,
+    "minus_fixed": -0.001994879494152151,
+    "low": -0.004964133912407388,
+    "high": 0.0009743749241030867,
+    "changes": 5.0,
+    "settings_used": 5.0
+   },
+   {
+    "what": "A2 e1",
+    "updated": "monthly",
+    "months": 35,
+    "chosen": 0.0007891802866276963,
+    "fixed": 0.0009645544311246019,
+    "minus_fixed": -0.00017537414449690574,
+    "low": -0.0026578246524117323,
+    "high": 0.002307076363417921,
+    "changes": 7.0,
+    "settings_used": 5.0
+   },
+   {
+    "what": "A2 e2",
+    "updated": "yearly",
+    "months": 35,
+    "chosen": -9.005696558096656e-05,
+    "fixed": 0.0011127762289968655,
+    "minus_fixed": -0.001202833194577832,
+    "low": -0.003331014176677361,
+    "high": 0.0009253477875216967,
+    "changes": 2.0,
+    "settings_used": 3.0
+   },
+   {
+    "what": "A2 e2",
+    "updated": "quarterly",
+    "months": 35,
+    "chosen": 0.00020693848878582664,
+    "fixed": 0.0011127762289968655,
+    "minus_fixed": -0.0009058377402110389,
+    "low": -0.0030603286101018013,
+    "high": 0.0012486531296797237,
+    "changes": 2.0,
+    "settings_used": 3.0
+   },
+   {
+    "what": "A2 e2",
+    "updated": "monthly",
+    "months": 35,
+    "chosen": 0.00012230629135968104,
+    "fixed": 0.0011127762289968655,
+    "minus_fixed": -0.0009904699376371846,
+    "low": -0.003099187474716991,
+    "high": 0.0011182475994426222,
+    "changes": 5.0,
+    "settings_used": 5.0
+   },
+   {
+    "what": "B best block",
+    "updated": "yearly",
+    "months": 35,
+    "chosen": -0.0011936910733908884,
+    "fixed": 0.00012704908146681288,
+    "minus_fixed": -0.0013207401548577006,
+    "low": -0.003473190423968403,
+    "high": 0.0008317101142530016,
+    "changes": 2.0,
+    "settings_used": 3.0
+   },
+   {
+    "what": "B best block",
+    "updated": "quarterly",
+    "months": 35,
+    "chosen": -0.002374316056325689,
+    "fixed": -0.0002878475309848332,
+    "minus_fixed": -0.0020864685253408556,
+    "low": -0.004420965911899102,
+    "high": 0.0002480288612173912,
+    "changes": 7.0,
+    "settings_used": 5.0
+   },
+   {
+    "what": "B best block",
+    "updated": "monthly",
+    "months": 35,
+    "chosen": -0.00303184700745935,
+    "fixed": -0.001974726447382951,
+    "minus_fixed": -0.0010571205600763993,
+    "low": -0.0035163260698081295,
+    "high": 0.001402084949655331,
+    "changes": 10.0,
+    "settings_used": 6.0
+   },
+   {
+    "what": "A2 average",
+    "updated": "all three",
+    "months": 35,
+    "chosen": null,
+    "fixed": null,
+    "minus_fixed": -0.0010087561615896106,
+    "low": -0.002959932256371225,
+    "high": 0.0009424199331920036,
+    "changes": null,
+    "settings_used": null
+   }
+  ]
+ },
+ "falsifiers": {
+  "owner_claim_short": true,
+  "how_earned_does_not_matter": true,
+  "minutes_add_nothing": true,
+  "no_passing_cell_tradable": true,
+  "updating_adds_nothing": true
+ },
+ "registry_rows": 135
+}

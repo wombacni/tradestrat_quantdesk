@@ -6119,6 +6119,73 @@ entries:
   - docs/research/next-level/prereg/x_rs_smid_map.md
   - docs/research/next-level/registry.csv
 
+- id: x_rs_short_map
+  title: Relative strength over one to four weeks on smaller companies, read from minute bars (fourth exploratory map)
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-25'
+  family: momentum
+  asset_class: US mid- and small-cap stocks
+  horizon: weeks
+  idea: Parent x_rs_smid_map. Does a stock that leads its sector, a sector that leads the market, or both, go on leading
+    over 5, 10 and 21 sessions, and does it matter how the lead was earned (steady, one jump, heavy trading, news, session
+    or night, first or last half-hour, late volume). 135 cells, all named first.
+  reason: Published evidence is two-sided at short horizons; a stock's lead over its sector is said to reverse, a sector's
+    to continue, and a lead earned with volume, news or in small steps to go on.
+  idea_source: 'Owner, 24 Dec 2026; parent x_rs_smid_map (amendment A13); concept docs/research/lines/high_return/notes/10_rs_rework.md.
+    From the lead''s memory or parents'' abstracts, none verified for this plan (Jegadeesh 1990; Lehmann 1990; Moskowitz,
+    Grinblatt 1999; Medhat, Schmeling 2022; Da, Gurun, Warachka 2014; Lou, Polk, Skouras 2019; Avramov, Cheng, Metzker
+    2023).'
+  data: ext/us_panel (S&P 400 and 600 by holdings of IJH and IJR, with delisting returns); ext/alpaca_minutes (1-minute
+    bars); ext/us_smid_universe (sectors); ext/sec_fundamentals (earnings release dates)
+  period: signals 2017-01-03 to 2021; prices to 2021-12-31
+  data_read:
+  - ext/us_panel, S&P 400 and 600 members, daily, dead names included | 2016-01-04 to 2021-12-31 | development, one run
+  - ext/alpaca_minutes, members only | 2016-01-04 to 2021-12-31 | development
+  - ext/sec_fundamentals, members only (earnings releases) | to 2021-12-31 | development
+  - 'left unread: all of the above from 2022-01-03 | - | not opened by this map'
+  result: 'No cell of 135 passes and none is in the false-discovery set (1 with p below 0.05). Both lines (the owner''s
+    claim, A2): -0.20 to 0.09 points per holding period, every range around zero; stock line alone within 0.10. Sector line:
+    against the expected sign, strong minus weak sectors -0.91 points over 21 sessions after a 21-session lead (-1.54 to
+    -0.29), open because the test was one-sided. Blocks: nothing passes; best late volume 0.19 over 10 sessions (p 0.035);
+    a lead earned in the last half-hour or with heavy trading was followed by lower returns (open, one-sided). Minute blocks
+    add nothing; the 15:30 entry is no better (-0.02, -0.07 to 0.03). No book was run. Updating the settings was 0.10 behind
+    the fixed value (-0.30 to 0.09).'
+  headline:
+    metric: mean over the 24 cells of family A2 (stock and sector both lead), return per holding period of 5 to 21 sessions,
+      2017-2021, before costs
+    value: 0.0000
+    lo: -0.0027
+    hi: 0.0028
+  benchmark: random stock of the same liquidity third on the same day; stocks of the same fifth of own return; same volatility fifth
+  verdict: All five falsifiers met. Exploratory, no tier. By the plan the line is closed for one to four weeks and the locked
+    years stay unopened.
+  failure_class: no_gross_edge
+  locked_read: none; nothing after 2021-12-31 was opened
+  trials: 135
+  reopen_if: 'Not on these data at these horizons. The sector line''s reversal and the lower return after a last-half-hour
+    or heavy-trading lead were seen after the run and may not be built on; either would need its own pre-registration and
+    data not read here, and the owner must ask. Of the four maps only the 6-month level hint of the earlier ones remains,
+    not confirmed.'
+  notes: '135 cells, 135 register rows; counts as one trial of the line high_return and adds to the cells of the three earlier
+    maps. Noise check on made-up panels: 4.9% of p-values below 0.05, a passing cell in 5% of panels. Power (10 panels each):
+    a planted lead of 0.2% a week in A2 passed in 9 of 10, 0.3% in all, 0.1% in 2 of 10. About 900 eligible stocks a day,
+    half-hour bars on 98.5 to 100% of stock-days, one thin event day (2019-08-12, 95 stocks). The model test x_rs_short_models
+    and chart_patterns are separate and not judged here.'
+  config: config/research/rs_short.yaml
+  links:
+    prereg: docs/research/next-level/prereg/x_rs_short_map.md
+    result: docs/research/next-level/results/x_rs_short_map/SHORT_MAP.md
+    code: scripts/nl/tests_x_rs_short_map
+  sources:
+  - docs/research/next-level/results/x_rs_short_map/SHORT_MAP.md
+  - docs/research/next-level/results/x_rs_short_map/result.json
+  - docs/research/next-level/results/x_rs_short_map/tests.csv
+  - docs/research/next-level/results/x_rs_short_map/after_x.csv
+  - docs/research/next-level/results/x_rs_short_map/entry_forms.csv
+  - docs/research/next-level/prereg/x_rs_short_map.md
+  - docs/research/next-level/registry.csv
+
 # ==== Early strategies removed or replaced on 13 Dec 2026 ====
 
 - id: pairs_classic
@@ -9463,3 +9530,61 @@ entries:
   - docs/research/next-level/results/reruns_wave2/RESULT.md
   - docs/research/next-level/results/reruns_wave2/result.json
   - docs/research/next-level/prereg/reruns_wave2.md
+
+- id: pairs_range
+  title: Stock pairs with an economic tie, in ranges and outside them, with the companies that disappeared
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-25'
+  family: pairs
+  parent: pairs_vecm
+  asset_class: US large-, mid- and small-cap stocks, long and short; sector funds as hedge for one family
+  horizon: weeks
+  idea: Parent pairs_vecm. Pairs only by a tie fixed in advance (same narrow industry as headline; share classes; one
+    stock against its peers; pairs without a tie as control), ranked inside it by the pull of the spread back to its
+    mean; does it earn more in quiet, trendless or industry ranges, with a 15:30 decision, or with other formation
+    frequencies.
+  reason: Companies in the same business should not drift apart for long; the owner's claim is that this works above
+    all while the market moves in a range.
+  idea_source: 'Owner''s order of 25 Dec 2026. From memory, not verified for this plan (Gatev, Goetzmann, Rouwenhorst
+    2006; Do, Faff 2010, 2012; Engelberg, Gao, Jagannathan 2009; Chen, Chen, Chen, Li 2019; Nagel 2012, against the
+    claim).'
+  data: ext/us_panel (Russell 1000, S&P MidCap 400 and SmallCap 600 lists, with delisting returns); ext/etf_daily;
+    ext/us_smid_universe (industry codes); ext/alpaca_minutes for the 15:30 test
+  period: development 2017-01-03 to 2021-12-31
+  data_read:
+  - ext/us_panel, members of the three lists, daily, dead names included | 2016-01-04 to 2021-12-31 | development, one
+    run
+  - ext/alpaca_minutes | to 2021-12-31 | development, test T7
+  - 'left unread: all of the above from 2022-01-03 | - | not opened by this test'
+  result: 'None of 10 tests passes. Industry pairs, excess Sharpe net -1.56 (-2.45 to -0.64), before costs -0.24 (-1.10
+    to 0.61); pairs without a tie -1.83. Quiet-market trades lost less (+0.12 points a trade against all, p 0.16), the
+    quiet book still -0.89; the raw definition turns the sign. Monthly formation worse than yearly (-1.19, interval
+    below zero). Share classes 0.81 before costs and borrow, 0.04 after costs.'
+  headline:
+    metric: excess Sharpe, industry pairs, grid average, net, 2017-2021
+    value: -1.56
+    lo: -2.45
+    hi: -0.64
+  benchmark: None (long and short)
+  verdict: Tier C, did not pass; both routes to a locked read closed
+  failure_class: no_gross_edge
+  locked_read: none; nothing after 2021-12-31 was opened
+  trials: 96
+  reopen_if: 'Not on these data: by the plan the line of pairs is closed. Fifth failure of pairs on the desk. The better
+    figure for yearly formation and the quiet-market direction were seen among described versions or did not pass, and
+    may not be built on; any new test needs the owner''s order, its own pre-registration and data not read here.'
+  notes: '96 register rows (6 development, 90 robustness and test rows), counted in the parent''s line. Noise check: 6.3%
+    of p-values below 0.05, a passing test in 15.0% of panels (on the limit). Five years detect a Sharpe of about 1.25.
+    A first run stopped in the bench guard while loading (a company number taken for a date) before any outcome was
+    read.'
+  config: config/research/pairs_range.yaml
+  links:
+    prereg: docs/research/next-level/prereg/pairs_range.md
+    result: docs/research/next-level/results/pairs_range/RESULT.md
+    code: scripts/nl/tests_pairs_range
+  sources:
+  - docs/research/next-level/results/pairs_range/RESULT.md
+  - docs/research/next-level/results/pairs_range/result.json
+  - docs/research/next-level/prereg/pairs_range.md
+  - docs/research/next-level/registry.csv

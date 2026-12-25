@@ -1,0 +1,80 @@
+# pairs_range: constants of docs/research/next-level/prereg/pairs_range.md. Not tunable: a changed value is a
+# different rule and a new, counted set of trials. The grid itself stands in the plan's front matter and here.
+data_versions: {us_panel: us_panel@0d9b2563, alpaca_daily: alpaca_daily@57e2efb8, daily: daily@705ab3f5,
+                etf_daily: etf_daily@64f37c8a}
+minute_version: "alpaca_minutes@9d5da84d"   # written by amendment before the run (25 Dec 2026)
+universe: [r1000, sp400, sp600]
+first_signal: "2017-01-03"
+dev_end: "2021-12-31"
+locked_from: "2022-01-03"               # the loaders refuse any later end
+lookback: 252
+market: SPY
+grid: {window: [126, 252], entry: [1.5, 2.0, 2.5]}
+floor: {price: 5.0, dollar_volume: 5000000, sessions: 63, least: 40}      # both legs, on data to t-1
+short_floor: {price: 10.0, dollar_volume: 20000000}                       # the leg that is sold short
+pinned: {sessions: 10, range: 0.01}     # closes this close together: a deal is pending, no entry
+formation:
+  every: {monthly: 1, quarterly: 3, yearly: 12}     # headline: monthly
+  size_ratio: 3.0                       # larger over smaller median dollar volume of 63 sessions
+  beta: [0.667, 1.5]                    # legs are equal in dollars, so the ratio must stay near one
+  half_life: [2, 21]
+  cost_multiple: 3.0                    # half the smallest entry gap must be worth this many round trips
+  list: 100                             # pairs watched until the next formation
+  list_per_stock: 2
+  control_chunk: 8000
+industry:
+  digits: 4
+  catch_all: [6798, 6770, 6799, 7389, 3990, 9995]   # no narrow industry: all REITs, shells, "not elsewhere"
+  peers_least: 5                        # other eligible stocks for "one against its peers"
+classes:                                # two share classes of one company; from names and filings, no price used
+  - [GOOGL, GOOG]
+  - [BF-A, BF-B]
+  - [HEI, HEI-A]
+  - [CENT, CENTA]
+  - [LEN, LEN-B]
+  - [LGF-A, LGF-B]
+  - [UAA, UA]
+  - ["VIA@2019", VIAB]
+  - [VIAC, VIACA]
+  - [DISCA, DISCK]
+  - [LSXMA, LSXMK]
+  - [FWONA, FWONK]
+  - [LBRDA, LBRDK]
+  - [NWSA, NWS]
+  - [ZG, Z]
+  - ["FOXA@2019", FOX]
+  - [FOXA, FOX]
+hedge:                                  # the fund sold against a cheap stock: by industry, else by sector
+  sic: {6021: KRE, 6022: KRE, 6035: KRE, 6036: KRE, 1311: XOP, 1381: OIH, 1389: OIH, 3533: OIH, 3674: SMH,
+        2834: XBI, 2836: XBI, 7372: IGV, 1531: ITB, 5651: XRT, 5311: XRT, 5331: XRT, 5661: XRT, 5940: XRT,
+        5961: XRT, 5990: XRT, 4213: IYT, 4011: IYT, 4731: IYT, 3312: XME}
+  sector: {Consumer Cyclical: XLY, Consumer Defensive: XLP, Energy: XLE, Financials: XLF, Health Care: XLV,
+           Industrials: XLI, Materials: XLB, Real Estate: IYR, Technology: XLK, Telecom & Media: XLC,
+           Utilities: XLU}
+trade:
+  exit: 0.0                             # the mean
+  diverge: 2.0                          # stop this many standard deviations beyond the entry
+  sessions: 42                          # time stop
+  open_pairs: 40
+  per_stock: 2
+  per_industry: 6
+size: {pair_vol: 0.008, cap: 0.05}      # yearly volatility a pair may add; gross of one pair, share of NAV
+range:
+  lasting: {held: 15, last: 21}          # a range: the raw condition held on this many of the last sessions
+  market: {window: 63, vol: 21, history: 1260, least: 1000, move_quantile: 0.5, vol_quantile: 0.8}
+  trend: {window: 63, limit: 0.6745}    # |return| over (daily volatility x root of the window)
+  industry: {window: 63, limit: 0.6745, vol: 21, history: 252, least: 126, vol_quantile: 0.8, names: 5}
+reversal: {windows: [5, 21], share: 0.2, step: 5, names: 5}
+costs:                                  # basis points a side, by median dollar volume of 63 sessions
+  headline: {above: [100000000, 15000000, 0], bps: [5, 15, 20]}           # protocol and cost_check's proposal
+  measured: {above: [100000000, 40000000, 15000000, 0], bps: [4, 6, 7, 11]}   # 75th percentiles at the close
+  fund: 5
+  borrow_bps: 50
+  borrow_harsh_bps: 300
+  financing_spread: 0.025
+delisting: {headline: by_reason_v1, beside: [flat_30, strict_v1]}
+minutes: {window: 63, covered: 0.8, ratio: [0.5, 2.0]}
+stats: {bootstrap_draws: 2000, block_months: 3, false_discovery: 0.10}
+calibration: {panels: 60, power_panels: 10, stocks: 400, limit: 0.08, panel_limit: 0.15,
+              effects: [0.01, 0.02, 0.03]}          # deviation of a planted gap that opens and closes
+seed: 20261228

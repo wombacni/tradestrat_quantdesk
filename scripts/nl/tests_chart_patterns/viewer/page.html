@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:">
+<title>Chart engine viewer</title>
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<header>
+  <b>Chart engine viewer</b>
+  <span id="madeup" class="tag warn" hidden>Made-up example data</span>
+  <span id="meta" class="sec"></span>
+  <nav>
+    <button id="tab-charts" class="tab on">Charts</button>
+    <button id="tab-clusters" class="tab">What the engine tells apart</button>
+  </nav>
+</header>
+<main id="view-charts">
+  <aside>
+    <div class="filters">
+      <label>Selected because<select id="f-why">
+        <option value="">any reason</option><option value="sample">sample</option>
+        <option value="top">highest forecasts</option><option value="bottom">lowest forecasts</option>
+        <option value="signal">rule signal</option></select></label>
+      <label>Model<select id="f-model"></select></label>
+      <label>Pattern (last 21 sessions)<select id="f-pattern"></select></label>
+      <label>Stock<input id="f-stock" type="search" placeholder="ticker"></label>
+      <label>From<input id="f-from" type="date"></label>
+      <label>To<input id="f-to" type="date"></label>
+      <label class="wide">Sort<select id="f-sort">
+        <option value="day">by date</option><option value="high">forecast, highest first</option>
+        <option value="low">forecast, lowest first</option></select></label>
+      <p class="sec small wide">The model sets the sort, the highest/lowest filter and the heat strip.</p>
+    </div>
+    <p id="count" class="sec small"></p>
+    <div id="list"></div>
+  </aside>
+  <section id="detail"></section>
+</main>
+<main id="view-clusters" hidden></main>
+<!--DATA-->
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

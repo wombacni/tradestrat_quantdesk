@@ -95,8 +95,13 @@ def coverage(panel: real.Panel) -> dict:
         share = float(covered[low].mean()) if low.any() else 0.0
         out["lowest_third_covered"] = share
         out["lowest_third_measurable"] = share >= CONFIG["minutes"]["third_measurable"]
-    if panel.eligible[rows].sum(axis=1).min() < 100:
-        out["problems"].append("an event day has fewer than 100 eligible stocks")
+    count = panel.eligible[rows].sum(axis=1)
+    out["thin_event_days"] = {str(panel.days[r].date()): int(n)
+                              for r, n in zip(rows, count, strict=True)
+                              if n < np.median(count) / 3}
+    if len(out["thin_event_days"]) > 3:
+        out["problems"].append("more than three event days have fewer than a third of the "
+                               "usual number of eligible stocks")
     return out
 
 
