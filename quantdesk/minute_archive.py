@@ -28,7 +28,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from . import minute_store, refdata, store, universes
+from . import alpaca_daily, minute_store, refdata, store, universes, us_panel
 from .providers import normalise_ticker
 from .providers.alpaca import NY
 
@@ -42,9 +42,10 @@ SLACK = pd.Timedelta(days=10)          # membership files end a few days after t
 @dataclass
 class Series:
     label: str
-    group: str                                   # "etf" or "stock"
+    group: str                                   # "etf", "stock" or "smid"
     klass: str = ""                              # asset class / sub class of a fund
     parts: list[tuple[str, pd.Timestamp, pd.Timestamp]] = field(default_factory=list)
+    asof: str | None = None                      # None: by the part's own end (``asof_for``)
 
     @property
     def start(self) -> pd.Timestamp:
@@ -193,14 +194,61 @@ def plan_stocks(cfg: dict, store_root=None) -> list[Series]:
     return out
 
 
+def plan_smid(cfg: dict, store_root=None) -> list[Series]:
+    """Mid and small caps: every series of the checked daily panel (``us_panel``) that was on one of
+    the lists of ``smid.universe`` since ``smid.members_from`` and that is not a series of the fund
+    or stock group. A series is pulled from its first to its last traded day in the panel (never
+    before ``start``), under the symbol and the ``asof`` with which ``alpaca_daily`` got its daily
+    bars; the API follows renames. One that still trades at the end of the panel stays open."""
+    start, want = pd.Timestamp(cfg["start"]), cfg["smid"]
+    p = us_panel.folder(store_root) / "price.parquet"
+    if not p.exists():
+        raise FileNotFoundError(f"group smid needs the checked daily panel: {p} is missing")
+    price = pd.read_parquet(p)
+    if "date" in price:
+        price = price.set_index("date")
+    calendar = pd.DatetimeIndex(price.index)
+    universe = store.root(store_root) / alpaca_daily.load_config()["universe"]
+    members = pd.read_parquet(universe / "membership.parquet",
+                              columns=["index", "date", "label", "known_from"])
+    names = us_panel.load_config()["indexes"]
+    members = members[members["index"].isin([names[n] for n in want["universe"]])]
+    spans = pd.concat(us_panel.member_days(members, calendar).values(), ignore_index=True)
+    first = calendar.searchsorted(pd.Timestamp(want["members_from"]))
+    spans = spans[(spans["stop"] > first) & spans["label"].isin(price.columns)]
+    have = {s.label for s in plan(cfg, "all", store_root)}
+    out = []
+    for lab, g in spans.groupby("label"):
+        if lab in have:
+            continue
+        days = price[lab].notna().to_numpy()
+        if not any(days[max(a, first):b].any()
+                   for a, b in zip(g["start"], g["stop"], strict=True)):
+            continue
+        traded = calendar[days]
+        live = traded[-1] >= calendar[-min(6, len(calendar))]
+        a, b = max(traded[0], start), FAR if live else traded[-1] + pd.Timedelta(days=1)
+        if a >= b:
+            continue
+        state = alpaca_daily.state_path(lab, store_root)
+        d = json.loads(state.read_text()) if state.exists() else {}
+        symbol = d.get("symbol") or lab.split("@")[0]
+        out.append(Series(lab, "smid", "", [(symbol, a, b)], d.get("asof") or None))
+    return out
+
+
 def plan(cfg: dict, group: str, store_root=None, only: list[str] | None = None) -> list[Series]:
-    """``group``: ``etf``, ``stock``, ``all`` or ``sample`` (the short list of the config)."""
-    if group not in ("etf", "stock", "all", "sample"):
+    """``group``: ``etf``, ``stock``, ``all`` (these two), ``smid`` or ``sample`` (the short list of
+    the config)."""
+    if group not in ("etf", "stock", "all", "sample", "smid"):
         raise ValueError(f"unknown group {group!r}")
-    out = plan_funds(cfg, store_root) if group != "stock" else []
-    if group != "etf":
-        have = {s.label for s in out}
-        out += [s for s in plan_stocks(cfg, store_root) if s.label not in have]
+    if group == "smid":
+        out = plan_smid(cfg, store_root)
+    else:
+        out = plan_funds(cfg, store_root) if group != "stock" else []
+        if group != "etf":
+            have = {s.label for s in out}
+            out += [s for s in plan_stocks(cfg, store_root) if s.label not in have]
     if only:
         want = {normalise_ticker(t) for t in only}
     elif group == "sample":
@@ -254,7 +302,7 @@ def asof_for(a: pd.Timestamp, b: pd.Timestamp, today: pd.Timestamp) -> str:
 
 def fetch_window(prov, s: Series, a: pd.Timestamp, b: pd.Timestamp,
                  today: pd.Timestamp) -> pd.DataFrame:
-    frames = [prov.raw_minute_bars(sym, max(a, x), min(b, y), asof_for(x, y, today))
+    frames = [prov.raw_minute_bars(sym, max(a, x), min(b, y), s.asof or asof_for(x, y, today))
               for sym, x, y in s.parts if max(a, x) < min(b, y)]
     return pd.concat(frames, ignore_index=True).drop_duplicates("ts", keep="last")
 
@@ -362,7 +410,8 @@ def pull_actions(prov, series: list[Series], store_root=None, start: str = "2016
     """Corporate actions of every symbol of the series -> ``corporate_actions.parquet``; rows of
     symbols asked for before are kept."""
     now = now or pd.Timestamp.now(tz=NY)
-    syms = sorted({x for s in series for x in [s.label, *(p[0] for p in s.parts)]})
+    # a label such as ``SYM@2018`` is ours, not a symbol: the API would refuse the whole request
+    syms = sorted({x for s in series for x in [s.label, *(p[0] for p in s.parts)] if "@" not in x})
     rows: list[dict] = []
     for i in range(0, len(syms), batch):
         rows += prov.corporate_actions(syms[i:i + batch], start, str(now.date()))

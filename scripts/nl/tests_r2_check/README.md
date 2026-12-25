@@ -1,0 +1,1 @@
+Measures where rule R2 rescaled a series and what six finished tests had on: `python scripts/nl/tests_r2_check/measure.py` (needs `QUANTDESK_STORE`; reads only, runs no strategy). Result: `docs/research/notes/r2_check.md`.

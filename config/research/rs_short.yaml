@@ -1,0 +1,59 @@
+# x_rs_short_map: constants of docs/research/next-level/prereg/x_rs_short_map.md. Not tunable: a changed value
+# is a different map and a new, counted set of cells.
+data_versions: {us_panel: us_panel@0d9b2563, alpaca_daily: alpaca_daily@57e2efb8, daily: daily@705ab3f5,
+                sec_fundamentals: sec_fundamentals@f1dd57c7}
+minute_version: null                    # alpaca_minutes@...: written by amendment before the run
+universe: [sp400, sp600]
+first_signal: "2017-01-03"
+dev_end: "2021-12-31"
+locked_from: "2022-01-03"               # the loaders refuse any later end
+lookback: 252                           # sessions the daily panel loads before the first signal
+floor: {price: 5.0, dollar_volume: 2000000, sessions: 63, least: 40}   # on data to t-1
+eligible: {closes: 63, window: 64}
+delisting: {headline: by_reason_v1, beside: [flat_30, strict_v1]}
+minutes:
+  half_hours: 13                        # from 09:30 New York
+  covered_session: 7                    # half-hours with a bar
+  covered_window: 0.8                   # share of the window's sessions
+  third_measurable: 0.6                 # share of eligible stock-days of the lowest third
+lines:
+  windows: [5, 10, 21, 42]
+  horizons: [5, 10, 21]
+  sector_least: 8                       # other eligible stocks of the sector
+  leader: 0.2                           # top share of X/S among the eligible of the day
+  sector_share: 0.3334                  # strong and weak sectors
+  step: 5                               # an event day every fifth session
+blocks:
+  windows: [10, 21]
+  share: 0.3334                         # "yes" and "no" among the day's leaders
+  least_leaders: 9
+  base: 63                              # sessions before the window: usual volume
+  expected: {steady_d: 1, steady_h: 1, one_jump: -1, traded: 1, session: 0, close_30: 1, morning_30: 0,
+             late_volume: 1, news: 1, strong_sector: 1}      # 0: tested in both directions
+  minute: [steady_h, session, close_30, morning_30, late_volume]
+pairs: {window: 21, horizon: 10, blocks: [steady_h, traded, session, close_30, news, strong_sector]}
+volatility: {sessions: 63, least: 50, groups: 5}
+stats:
+  placebo_runs: 2000
+  bootstrap_draws: 2000
+  block_months: 3
+  false_discovery: 0.10
+costs:                                  # basis points a side, 75th percentile of measured small-stock spreads
+  close: 8
+  at_1530: 8
+  at_1000: 25
+  first_price: 50
+  lowest_third_factor: 2.0
+adapt: {first_signals: "2019-01-01", every: {yearly: 12, quarterly: 3, monthly: 1}, fixed: {window: 21, horizon: 10},
+        least_months: 12}
+calibration: {limit: 0.08, panel_limit: 0.15, panels: 60, power_panels: 10, placebo_runs: 2000,
+              bootstrap_draws: 2000, stocks: 800,
+              effects: [0.001, 0.002, 0.003, 0.005, 0.008]}
+seed: 20261227
+describe:                               # part 2; no verdict rests on these
+  further: [5, 10, 21, 42]              # sessions of the further lead
+  ages: [5, 10, 21]                     # upper ends of the bands "sessions among the leaders", then the rest
+  exits: {window: 21, fixed: [5, 10, 21], line: 5, line_mean: 10, give_back: [1, 2, 3], usual: 63,
+          longest: 42}                  # longest: a signal exit that never comes sells here
+  concentration: {window: 21, horizon: 10, share: 0.1}
+  tails: 0.05

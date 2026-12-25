@@ -2,12 +2,15 @@
 
     python scripts/data/alpaca_minutes.py pull --group etf --max-hours 6   # Ctrl-C is fine
     python scripts/data/alpaca_minutes.py pull --group stock --max-hours 12
+    python scripts/data/alpaca_minutes.py pull --group smid --max-hours 12
     python scripts/data/alpaca_minutes.py actions           # splits, spin-offs, dividends, renames
     python scripts/data/alpaca_minutes.py prepare           # no keys, no network
     python scripts/data/alpaca_minutes.py status
 
 ``pull`` and ``actions`` need ALPACA_API_KEY / ALPACA_SECRET_KEY in the environment. Groups:
-``etf``, ``stock``, ``all``, ``sample``; or ``--tickers A,B``. A pull skips what is complete. Do not
+``etf``, ``stock``, ``all`` (these two), ``smid`` (S&P 400 and 600 series without bars in the two;
+needs ``ext/us_panel`` and ``ext/alpaca_daily``, whose corporate actions it uses, so no ``actions``
+run), ``sample``; or ``--tickers A,B``. A pull skips what is complete. Do not
 run two pulls at the same time: they would share one rate limit. ``prepare`` covers everything
 pulled so far, whatever the group, and writes ``sessions.parquet``, ``events.parquet``,
 ``coverage.parquet``, ``manifest.csv``, ``checks/`` and ``QUALITY.md`` beside the bars; the loader
@@ -31,6 +34,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[2]), str(Path(__file__).res
 
 import databento_prepare as dp  # noqa: E402
 
+from quantdesk import alpaca_daily as ad  # noqa: E402
 from quantdesk import minute_archive as ma  # noqa: E402
 from quantdesk import minute_store as ms  # noqa: E402
 from quantdesk import store as store_mod  # noqa: E402
@@ -91,22 +95,23 @@ def merge_steps(steps: pd.DataFrame, vendor: pd.DataFrame, ratio: pd.Series) -> 
 # ------------------------------------------------------------------------------- reference
 class Reference:
     """Unadjusted daily closes to check against: the daily store, else the desk's fund data
-    (``ext/etf_daily``) or the set of delisted stocks. ``close`` (where it is known) is adjusted: at
-    least for splits."""
+    (``ext/etf_daily``), the set of delisted stocks or, for the smid group, ``ext/alpaca_daily``.
+    ``close`` (where it is known) is adjusted: at least for splits."""
 
     def __init__(self, series: list[ma.Series], store):
         self.store = store
         p = store_mod.root(store) / "ext" / "us_stocks_delisted" / "clean" / "prices.parquet"
         syms = sorted({x[0] for s in series if s.group == "stock" for x in s.parts})
         self.free = pd.DataFrame(columns=["date", "symbol", "close", "volume"])
-        if p.exists():
+        if p.exists() and syms:          # an empty filter list is refused by pyarrow
             self.free = pd.read_parquet(p, columns=list(self.free.columns), filters=[
                 ("symbol", "in", syms), ("date", ">=", pd.Timestamp("2016-01-01"))])
         p = store_mod.root(store) / "ext" / "etf_daily" / "clean" / "daily.parquet"
         self.funds = pd.DataFrame(columns=["close", "volume", "split", "ticker"])
-        if p.exists():
+        funds = sorted(s.label for s in series if s.group == "etf")
+        if p.exists() and funds:
             f = pd.read_parquet(p, columns=list(self.funds.columns), filters=[
-                ("ticker", "in", sorted(s.label for s in series if s.group == "etf"))])
+                ("ticker", "in", funds)])
             self.funds = f[f.index >= "2015-12-01"]
 
     def fund(self, label: str) -> pd.DataFrame:
@@ -116,6 +121,18 @@ class Reference:
         later = sp[::-1].cumprod()[::-1].shift(-1, fill_value=1.0)
         return d[["close", "volume"]].assign(close_raw=d["close"] * later)
 
+    def smid(self, label: str) -> pd.DataFrame:
+        """``ext/alpaca_daily``: the vendor's own daily bars, so the closes are not a second source.
+        ``close`` is adjusted for splits, dividends and spin-offs."""
+        if not ad.bars_path(label, "raw", self.store).exists():
+            return pd.DataFrame(columns=["close_raw", "volume"])
+        raw = ad.read_bars(label, False, self.store)
+        out = raw[["close_best", "volume"]].rename(columns={"close_best": "close_raw"})
+        if ad.bars_path(label, "adj", self.store).exists():
+            out["close"] = ad.read_bars(label, True, self.store)["close_best"]
+        out.index = pd.DatetimeIndex(out.index).normalize()
+        return out[~out.index.duplicated()]
+
     def get(self, s: ma.Series, days: pd.DatetimeIndex) -> tuple[str, pd.DataFrame]:
         if store_mod.daily_path(s.label, self.store).exists():
             d = store_mod.read_daily_one(s.label, store=self.store, corrected=False)
@@ -124,6 +141,9 @@ class Reference:
         if s.group == "etf":
             x = self.fund(s.label)
             return ("fund set" if len(x) else "none"), x
+        if s.group == "smid":
+            x = self.smid(s.label)
+            return ("alpaca daily" if len(x) else "none"), x
         x = pd.concat([self.free[(self.free["symbol"] == sym) & (self.free["date"] >= a)
                                  & (self.free["date"] < b)] for sym, a, b in s.parts])
         x = x.set_index("date").sort_index().rename(columns={"close": "close_raw"})
@@ -255,8 +275,9 @@ def quality(out: Path, cov: pd.DataFrame, day: pd.DataFrame, steps: pd.DataFrame
             "volume against the daily volume, median", "volume, 5th to 95th percentile",
             "also in Databento", "price gap to it, median bp", "its share of the volume",
             "million bars", "GB"]
-    top = dp.md_table(pd.DataFrame([line(cov[cov["group"] == g], g) for g in ("etf", "stock")
-                                    if (cov["group"] == g).any()], columns=cols))
+    groups = [g for g in ("etf", "stock", "smid") if (cov["group"] == g).any()]
+    top = dp.md_table(pd.DataFrame([line(cov[cov["group"] == g], g) for g in groups],
+                                   columns=cols))
     nothing = sorted(s.label for s in asked if s.label not in cov.index)
     part = cov[(cov["missing_sessions"] > 0) | (cov["member_covered"] < cov["member_sessions"])]
     mm, nj = dp.mismatches(day), dp.night_jumps(day)
@@ -264,8 +285,9 @@ def quality(out: Path, cov: pd.DataFrame, day: pd.DataFrame, steps: pd.DataFrame
     bad = steps[steps["status"] != "ok"]
     txt = ["# Alpaca minute bars: quality report", "",
            "Written by `scripts/data/alpaca_minutes.py prepare`. Raw prices; gaps in basis points; "
-           "reference = the unadjusted close of the daily store, or of the set of delisted stocks "
-           "(column reference).", "", top, "", "## Asked for, nothing served", "",
+           "reference = the unadjusted close of the daily store, of the set of delisted stocks "
+           "or of ext/alpaca_daily (column reference).", "", top, "",
+           "## Asked for, nothing served", "",
            ", ".join(nothing) or "none", "", "## Missing sessions or membership days", "",
            dp.md_table(part.reset_index()[["ticker", "first", "last", "sessions",
                                            "missing_sessions", "member_sessions",
@@ -290,9 +312,13 @@ def prepare(series: list[ma.Series], cfg: dict, store=None) -> str:
     if not p.exists():
         log.warning("no corporate_actions.parquet: splits come from the daily store only")
     actions = pd.read_parquet(p) if p.exists() else pd.DataFrame()
+    # the smid group's actions are in the daily pull's file: the whole market, old symbols too
+    p = ad.base(store) / "corporate_actions.parquet"
+    market = pd.read_parquet(p) if p.exists() and any(s.group == "smid" for s in asked) else actions
     cal, ref, parts = calendar(store), Reference(asked, store), []
     for i, s in enumerate(asked, 1):
-        r = check_one(s, cal, actions, ref, (cfg.get("new_company") or {}).get(s.label), store)
+        r = check_one(s, cal, market if s.group == "smid" else actions, ref,
+                      (cfg.get("new_company") or {}).get(s.label), store)
         if r is not None:
             parts.append(r)
         if i % 50 == 0:
@@ -317,7 +343,7 @@ def prepare(series: list[ma.Series], cfg: dict, store=None) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("command", choices=["pull", "actions", "prepare", "status"])
-    ap.add_argument("--group", default="all", choices=["etf", "stock", "all", "sample"])
+    ap.add_argument("--group", default="all", choices=["etf", "stock", "all", "sample", "smid"])
     ap.add_argument("--tickers", help="comma-separated labels of the group")
     ap.add_argument("--max-hours", type=float, help="stop cleanly after this time")
     ap.add_argument("--workers", type=int, help="default: config")
@@ -329,6 +355,11 @@ def main(argv: list[str] | None = None) -> int:
     whole = a.command == "prepare"             # its tables are for the loader: never a part
     only = a.tickers.split(",") if a.tickers and not whole else None
     series = ma.plan(cfg, "all" if whole else a.group, a.store, only)
+    if whole:
+        try:
+            series += ma.plan(cfg, "smid", a.store)
+        except FileNotFoundError as exc:
+            log.warning("smid left out: %s", exc)
     if a.command == "prepare":
         print(prepare(series, cfg, a.store))
         return 0
