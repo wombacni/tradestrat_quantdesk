@@ -1,0 +1,221 @@
+{
+ "id": "x_rs_short_models",
+ "parent": "x_rs_short_map",
+ "exploratory": true,
+ "tier": null,
+ "coverage": {
+  "first": "2016-01-04",
+  "last": "2021-12-31",
+  "series": 1361,
+  "event_days": 252,
+  "years": {
+   "2017": {
+    "eligible_a_day": 912.5816733067729,
+    "gone_by_the_end": 166.97211155378486,
+    "minutes_covered_low": 0.9996074788365673,
+    "minutes_covered_mid": 0.9998559398614404,
+    "minutes_covered_high": 0.9847781623662681
+   },
+   "2018": {
+    "eligible_a_day": 912.99203187251,
+    "gone_by_the_end": 130.37450199203187,
+    "minutes_covered_low": 0.9994638560518883,
+    "minutes_covered_mid": 0.995967794724095,
+    "minutes_covered_high": 0.988467183895995
+   },
+   "2019": {
+    "eligible_a_day": 883.7619047619048,
+    "gone_by_the_end": 80.0436507936508,
+    "minutes_covered_low": 0.9996770721205598,
+    "minutes_covered_mid": 0.9965245972304543,
+    "minutes_covered_high": 0.9944303592620564
+   },
+   "2020": {
+    "eligible_a_day": 863.501976284585,
+    "gone_by_the_end": 43.790513833992094,
+    "minutes_covered_low": 0.9996708044715726,
+    "minutes_covered_mid": 0.9990525231719877,
+    "minutes_covered_high": 0.9979927408710955
+   },
+   "2021": {
+    "eligible_a_day": 922.2063492063492,
+    "gone_by_the_end": 20.26984126984127,
+    "minutes_covered_low": 0.9988911095351686,
+    "minutes_covered_mid": 0.9999483664433515,
+    "minutes_covered_high": 0.9998966034224267
+   }
+  },
+  "problems": [],
+  "lowest_third_covered": 0.999457213892147,
+  "lowest_third_measurable": true,
+  "thin_event_days": {
+   "2019-08-12": 95
+  }
+ },
+ "calibration": {
+  "panels": 20,
+  "mean_ic_as_made": {
+   "ic as made M1": 0.0016657011809553123,
+   "ic as made M2": 0.0026760243556677365,
+   "ic as made M3": 0.0033221471575963493,
+   "ic as made M3+": 0.007883326573183693
+  },
+  "panels_with_a_pass": 0.1,
+  "share_p_below_0.05": 0.03333333333333333,
+  "mean_ic": {
+   "ic M1": -3.583547034025887e-05,
+   "ic M2": 0.000391990609341981,
+   "ic M3": 0.0016682374084760483,
+   "ic M3+": 0.005120664313302983
+  },
+  "sd_ic": {
+   "ic M1": 0.012912371442158984,
+   "ic M2": 0.008717227999729496,
+   "ic M3": 0.005067408110994675,
+   "ic M3+": 0.008054958480936594
+  },
+  "t_ic": {
+   "ic M1": -0.012411437828510657,
+   "ic M2": 0.20110008572849827,
+   "ic M3": -1.1753194608808846,
+   "ic M3+": 0.06699317138439904
+  },
+  "t_ic_without_margin": {
+   "ic M1": -0.012411437828510657,
+   "ic M2": 0.20110008572849827,
+   "ic M3": 1.4722683337333622,
+   "ic M3+": 2.843007452267185
+  },
+  "power": {
+   "lead 0, steady 0.008": {
+    "pass M1 rank correlation above zero": 0.75,
+    "pass M1 top tenth after costs above zero": 0.5,
+    "pass M1 better than ridge": 0.0,
+    "pass M2 rank correlation above zero": 1.0,
+    "pass M2 top tenth after costs above zero": 0.5,
+    "pass M2 better than ridge": 0.0,
+    "pass M3 rank correlation above zero": 0.75,
+    "pass M3 top tenth after costs above zero": 0.0,
+    "pass M3 better than ridge": 0.0,
+    "pass M3+ rank correlation above zero": 1.0,
+    "pass M3+ top tenth after costs above zero": 0.75,
+    "pass M3+ better than ridge": 0.0,
+    "ic M0": 0.02560482514650931,
+    "ic M1": 0.024685659402156154,
+    "ic M2": 0.026940180300230723,
+    "ic M3": 0.01600636501222237,
+    "ic M3+": 0.025569817200349725
+   },
+   "lead 0.003, steady 0": {
+    "pass M1 rank correlation above zero": 0.0,
+    "pass M1 top tenth after costs above zero": 0.0,
+    "pass M1 better than ridge": 0.0,
+    "pass M2 rank correlation above zero": 0.0,
+    "pass M2 top tenth after costs above zero": 0.0,
+    "pass M2 better than ridge": 0.0,
+    "pass M3 rank correlation above zero": 0.0,
+    "pass M3 top tenth after costs above zero": 0.0,
+    "pass M3 better than ridge": 0.0,
+    "pass M3+ rank correlation above zero": 0.0,
+    "pass M3+ top tenth after costs above zero": 0.0,
+    "pass M3+ better than ridge": 0.0,
+    "ic M0": 0.015225620470524498,
+    "ic M1": 0.01380014174555309,
+    "ic M2": 0.010731671103739097,
+    "ic M3": 0.007946709931619276,
+    "ic M3+": 0.009198648019748458
+   },
+   "lead 0.008, steady 0": {
+    "pass M1 rank correlation above zero": 1.0,
+    "pass M1 top tenth after costs above zero": 1.0,
+    "pass M1 better than ridge": 0.0,
+    "pass M2 rank correlation above zero": 1.0,
+    "pass M2 top tenth after costs above zero": 1.0,
+    "pass M2 better than ridge": 0.0,
+    "pass M3 rank correlation above zero": 1.0,
+    "pass M3 top tenth after costs above zero": 0.5,
+    "pass M3 better than ridge": 0.0,
+    "pass M3+ rank correlation above zero": 1.0,
+    "pass M3+ top tenth after costs above zero": 1.0,
+    "pass M3+ better than ridge": 0.0,
+    "ic M0": 0.04968265487537765,
+    "ic M1": 0.05170492132642293,
+    "ic M2": 0.04640023070258603,
+    "ic M3": 0.03486265751134272,
+    "ic M3+": 0.04625830694031874
+   }
+  },
+  "largest_effect_found": {
+   "M1": true,
+   "M2": true,
+   "M3": true,
+   "M3+": true
+  },
+  "passed": true,
+  "stocks": 200,
+  "seeds": 1,
+  "config": "6b3e25fbda53",
+  "real_size": {
+   "panels": 40,
+   "share_p_below_0.05": {
+    "M0 rank correlation": 0.025,
+    "M0 top tenth after costs": 0.0,
+    "M0 top tenth before costs": 0.05,
+    "M0 as made": 0.05,
+    "M0 neutral to both": 0.05,
+    "M1 rank correlation": 0.075,
+    "M1 top tenth after costs": 0.0,
+    "M1 top tenth before costs": 0.05,
+    "M1 as made": 0.075,
+    "M1 neutral to both": 0.075,
+    "M1 better than ridge": 0.05,
+    "M1 better than ridge, as made": 0.025
+   },
+   "mean": {
+    "M0 rank correlation": -0.0004660789133109253,
+    "M0 top tenth after costs": -0.0012741404548790376,
+    "M0 top tenth before costs": -6.900515745600905e-05,
+    "M0 as made": 0.002701649269227711,
+    "M0 neutral to both": -0.0002503265875075911,
+    "M1 rank correlation": 0.0011254990884937192,
+    "M1 top tenth after costs": -0.0016384554545055482,
+    "M1 top tenth before costs": -6.998504120045654e-05,
+    "M1 as made": 0.001512105461043165,
+    "M1 neutral to both": 0.0012048081531620338,
+    "M1 better than ridge": 0.0015915780018046452,
+    "M1 better than ridge, as made": -0.0011895438081845455
+   },
+   "passed": true
+  }
+ },
+ "notes": {},
+ "sample_rows": 226542,
+ "test_weeks": 150,
+ "passes": [],
+ "falsifiers": {
+  "nothing_to_learn": true,
+  "adds_nothing_to_ridge": true,
+  "it_learned_volatility": {
+   "M1": true,
+   "M2": true,
+   "M3": true,
+   "M3+": true
+  },
+  "correlation_with_volatility": {
+   "M1": -0.05653583645645059,
+   "M2": -0.21848528200145778,
+   "M3": -0.14556671610291186,
+   "M3+": -0.17419474281355024
+  },
+  "no_gain_after_costs": true,
+  "half_hours_add_nothing": true,
+  "refitting_more_often_adds_nothing": true
+ },
+ "what_follows": {
+  "pass_all_three": [],
+  "and_the_book": [],
+  "next": "the line is closed"
+ },
+ "hours_of_fitting": 2.594055555555556,
+ "registry_rows": 32
+}

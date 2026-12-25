@@ -1,0 +1,57 @@
+{
+ "years": {
+  "2017": {
+   "ended": {
+    "stock_days": 41910,
+    "covered": 0.9781913624433309
+   },
+   "living": {
+    "stock_days": 187148,
+    "covered": 0.9984611109923697
+   }
+  },
+  "2018": {
+   "ended": {
+    "stock_days": 32724,
+    "covered": 0.971947194719472
+   },
+   "living": {
+    "stock_days": 196437,
+    "covered": 0.9983811603720276
+   }
+  },
+  "2019": {
+   "ended": {
+    "stock_days": 20171,
+    "covered": 0.9798225174755838
+   },
+   "living": {
+    "stock_days": 202537,
+    "covered": 0.9985780375931311
+   }
+  },
+  "2020": {
+   "ended": {
+    "stock_days": 11079,
+    "covered": 0.9867316544814514
+   },
+   "living": {
+    "stock_days": 207387,
+    "covered": 0.9994744125716656
+   }
+  },
+  "2021": {
+   "ended": {
+    "stock_days": 5108,
+    "covered": 1.0
+   },
+   "living": {
+    "stock_days": 227288,
+    "covered": 0.9993048467143008
+   }
+  }
+ },
+ "largest_gap": 0.026433965652555624,
+ "limit": 0.1,
+ "excluded": false
+}
