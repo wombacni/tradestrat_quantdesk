@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 36 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 49 | n/a |
+| Pre-registered follow-up tests | 41 | 0 |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 50 | n/a |
 | Research lines at the evidence stage (no backtest) | 5 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **248** | **0** |
+| **All entries** | **254** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,16 +40,16 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 98 |
+| Why it did not pass (main reason) | Tests, of 103 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 26 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | no edge before costs (`no_gross_edge`) | 15 |
+| not a failure (measurement or open) (`none`) | 12 |
 | the sample cannot decide (`low_power`) | 8 |
 | faded after the first sample (`decay`) | 8 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
 | costs take it (`costs`) | 7 |
-| not a failure (measurement or open) (`none`) | 7 |
 | rests on a data or cost assumption (`data_or_cost_assumption`) | 3 |
 | chosen with hindsight (`selection`) | 2 |
 <!-- /KB -->
@@ -285,7 +285,7 @@ Counts:
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
 | Pairs and relative value | 2 | 1 |  |  |  | 2 | 5 |
 | Swing, breakout and pullback setups | 6 |  |  |  |  | 1 | 7 |
-| Sector-relative stock rules | 5 |  |  |  |  |  | 5 |
+| Sector-relative stock rules | 5 | 2 |  |  |  |  | 7 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
 | Sessions: overnight, last half hour, intraday momentum |  | 3 | 3 |  | 5 |  | 11 |
 | Calendar and flow effects |  | 5 | 5 |  | 13 |  | 23 |
@@ -296,11 +296,11 @@ Counts:
 | Combining strategies | 2 |  | 6 | 1 | 1 |  | 10 |
 | Long and short premia across assets |  | 1 | 1 |  | 1 |  | 3 |
 | Carry |  |  | 2 |  | 3 |  | 5 |
-| Stock selection on fundamentals and published signals |  | 5 | 3 | 1 | 21 |  | 30 |
+| Stock selection on fundamentals and published signals |  | 7 | 3 | 1 | 21 |  | 32 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
 | Machine learning |  | 4 |  |  | 2 |  | 6 |
-| Method: the bar, power, evidence strength |  |  | 8 |  |  |  | 8 |
+| Method: the bar, power, evidence strength |  | 1 | 9 |  |  |  | 10 |
 <!-- /KB -->
 
 Headline figures are Sharpe ratios above T-bills, net of costs, at tradable timing, unless the cell says otherwise;
@@ -415,6 +415,8 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `sector_rel_reversal_conditioned` | Buy laggards, sell leaders, in selected stocks only | research record | 0.04 [-0.38, 0.40] Sharpe above T-bills | trails benchmark; audit advice: retire | no edge before costs |
 | `sector_rel_reversal_event` | Buy stocks that fall far behind their sector, hedged | research record | -0.31 [-0.85, 0.21] Sharpe above T-bills | loses; audit advice: retire | no edge before costs |
 | `sector_rel_reversal_monthly` | Monthly: buy sector laggards, sell sector leaders | research record | -0.27 [-0.81, 0.26] Sharpe above T-bills | loses; audit advice: retire | no edge before costs |
+| `sector_rel_resid_mom_d1` | Rerun of sector_rel_resid_mom on data with the dead names | pre-registered test | -0.56 [-1.11, -0.01] points a year, mean net return with the dead names minus without | Open by the reading rule: unchanged under by_reason_v1 and strict_v1 (lower beyond chance, below the size the… | not a failure (measurement or open) |
+| `sector_rel_high_leaders_d1` | Rerun of sector_rel_high_leaders on data with the dead names | pre-registered test | -0.96 [-1.61, -0.32] points a year, mean net return with the dead names minus without | Open by the reading rule: unchanged under by_reason_v1 (lower beyond chance, just under the size the plan cal… | not a failure (measurement or open) |
 
 ### Opening range breakout (intraday)
 
@@ -561,6 +563,8 @@ Considered and never tested: Carry (slope) plus trend on Treasury duration (IEF/
 | `short_term_mix` | Four short-term signals in one score (reversal, industry momentum, seasonality, low own r… | pre-registered test | -0.00 [-0.01, 0.00] locked mean monthly book return minus the equal weight of all eligible stocks, 10 bp | Tier C, falsified. Falsifier 2 (book not above the equal weight at double cost) met; falsifier 1 (rank correl… | no edge before costs |
 | `pre_announce` | Stocks due to report earnings where trading bunches around reports, held for the month | pre-registered test | -0.04 [-0.09, 0.03] mean return a year minus the equal-weight baseline, locked, 15 bp a side | Tier C. Falsifiers 2 and 3 met, 1 and 4 not. Criteria failed: 2, 3 (alpha t -2.06), 4 (deflated Sharpe 0.38)… | a simpler rule does as well |
 | `earn_react_intraday` | Earnings-reaction book bought during the day after the reaction instead of at its close | pre-registered test | 0.00 [-0.00, 0.00] difference in net return per event against the closing fill, locked, grid average | Tier C. No falsifier fired; criteria failed: 2, 3, 4, 5 and 7; 6, 8 and 9 not shown. | the sample cannot decide |
+| `earn_reaction_d1` | Rerun of earn_reaction on the checked panel, reused tickers cut | pre-registered test | 0.75 [-0.59, 2.15] points a year, mean net return on the checked panel minus on the old data | Unchanged under every delisting table. Still trails equal weight and SPY. The reused-ticker fault is negligib… | not a failure (measurement or open) |
+| `pre_announce_d1` | Rerun of pre_announce on the checked panel, reused tickers cut | pre-registered test | 0.82 [0.23, 1.63] points a year, one-year cell, reused tickers cut minus not cut | Unchanged in the headline cell; the average of both cells is open (better or unchanged by delisting table, wi… | not a failure (measurement or open) |
 
 Considered and never tested: Country value or long-term reversal alone (CAPE, 5-year losers) (`idea_x4_03`: reject); Long-term reversal across industries (`idea_x4_04`: reject); Global small value and profitability through ETFs (`idea_x4_09`: reserve); Quality-screened small caps (S&P 600 against Russell 2000) (`idea_x4_10`: reserve); Low risk within countries or sectors through minimum-volatility ETFs (`idea_x4_11`: reject); Equal weight against cap weight (`idea_x4_12`: reject); ETF form (equal mix of factor ETFs, optionally hedged) (`idea_x2_03`: reject); Betting against beta / defensive equity in ETF form (`idea_w2_14`: reject); Earnings-announcement premium (`idea_w4_02`: reject); Post-earnings-announcement drift in large caps (`idea_w4_01`: reject); Composite long, market hedged (`idea_x2_02`: reject); Buy the premia in a wrapper (funds or ETFs) (`idea_x1_03`: reject); Spin-offs, splits, special dividends, dividend month, ex-dividend (`idea_w4_08`: reject); Dividend and dividend-growth strategies (`idea_x4_13`: reject); Filing-text change ("Lazy prices") and 13F copying (`idea_w4_11`: reject); Insider purchases (Form 4) (`idea_w4_05`: reject); Index additions, deletions, reconstitution flows (`idea_w4_06`: reject); Short interest (`idea_w4_09`: reject); Customer-supplier and cross-stock lead-lag (`idea_w4_12`: reject); Quality, payout and momentum in large US stocks (reserve file) (`idea_quality_payout_mom`: reserve); Earnings-reaction book in small US stocks (`idea_hr_earnings_small`: book parked by the…).
 
@@ -600,4 +604,6 @@ Considered and never tested: Machine-learning composites of published signals (`
 | `x_expected_programme_passes` | Expected passes of the December programme if its priors were true (review team H) | exploratory | Expected Tier A count among the 12 ranked ideas at most 0.51 (0.30 with 10 years); chance of zero passes 59% (74%). | the programme could not have told a good research direction from a bad one | not a failure (measurement or open) |
 | `x_effort_audit` | Where the desk's effort went (review team H) | exploratory | Of 350 non-merge commits: testing ideas 49%, infrastructure, data and dashboard 27%, method and corrections 14%, paper 3%, generated 7%. | the balance is defensible; nothing was spent on survivorship-free data | not a failure (measurement or open) |
 | `x_cost_check` | Quoted half-spreads against the desk's cost assumptions (exploratory measurement) | exploratory | 2.36 median quoted half-spread of the S&P 500 / Nasdaq-100 draw, all times, bp a side | Most assumptions are conservative or about right; 2 bp for intraday single stocks is too low for S&P 500 name… | not a failure (measurement or open) |
+| `x_r2_check` | Rule R2 (split repair) checked against the checked US panel (exploratory data check) | exploratory | 0.08 largest direct effect on a headline, points of return a year | No verdict of the six tests (learned_weights_v2, ath_trend, path_shape, reversal_lowturn, slope_rank, trend_f… | not a failure (measurement or open) |
+| `reruns_wave2` | Reruns on better data, wave 2: two sector rules with the dead names, and the reused-ticke… | pre-registered test | Both sector rules open (-0.6 and -1.0 points a year under the main delisting table, flattered under flat_30). earn_reaction unchanged, fault 0.02 poi… | No tier change. Open point 11 is measured: small for earn_reaction, above the stated 0.5 points for pre_annou… | not a failure (measurement or open) |
 <!-- /KB -->

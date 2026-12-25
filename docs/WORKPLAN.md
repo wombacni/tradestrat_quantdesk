@@ -83,16 +83,19 @@ initiative; when the owner asks for one, start from the sources named here and f
   stock-days, see `docs/research/next-level/data/alpaca_daily.md`). If that session drops one, it comes back here.
   **Done the same evening:** 11: `quantdesk/us_panel.py` keeps one company per column and ends a series with its last
   trade, and the store refuses another company's prices under a known symbol. The effect on `earn_reaction` and
-  `pre_announce` is not measured; that is part of the reruns. 12: `scripts/nl/bench/rehearse.py` runs the real reader code
+  `pre_announce` is not measured; that is part of the reruns. **11 measured, 25 Dec (reruns, wave 2):** 0.02 points a
+  year for `earn_reaction`, 0.8 for `pre_announce`'s one-year cell; no verdict changes. 12: `scripts/nl/bench/rehearse.py` runs the real reader code
   under the locked rules on made-up prices, `reader.py` is the shared command line of a read. 15: MTCH and SW are corrected
   in `config/price_corrections.yaml`; FOX and FOXA needed nothing (the returns are right, the vendors only disagree on
   which of two traded shares carried the symbol for five days). 18: the panel keeps the three moves of March 2020 as
   real (MRO -47%, WPX -46%, CHK +96%); the old tests that used R2 are still to be checked in the reruns.
+  **18 checked (`docs/research/notes/r2_check.md`):** no verdict changes; SBNY on 29 March 2023 is very likely a fourth
+  wrong day, and the delisted set books the DISCA/DISCK split of August 2014 a day early.
 - **8 (broker and markets for live trading from Germany): not needed now, and not a condition for any test.** Tests
   may use instruments regardless of whether the owner can trade them from Germany today.
 - **Reruns:** once the optimisation session has finished, the strategies that have run and look promising are
-  rerun on the new data (the standing rule below; open point 1 is part of it, and point 18 on the split rule).
-- Still open and waiting for the owner: 2, 3, 4, 5, 6, 7, 9, 17, 18.
+  rerun on the new data (the standing rule below; open point 1 is part of it).
+- Still open and waiting for the owner: 2, 3, 4, 5, 6, 7, 9, 17.
 
 Closed, not open points: small-cap quality, futures trend and carry (accepted verdicts); option selling, the VIX
 roll, carry through funds, overnight and calendar effects (explored and not continued). Parked behind its two
@@ -149,6 +152,14 @@ rule needs no further order from the owner; a new strategy idea still does.
 
 One trial added by hand to each parent's line count (the register rows carry candidate reruns_wave1, hypothesis
 <parent>_d1).
+
+### Reruns, wave 2 (25 Dec 2026)
+
+- `sector_rel_resid_mom`, `sector_rel_high_leaders`: open (-0.6 and -1.0 points a year; flattered under `flat_30`).
+- `earn_reaction`: unchanged; the reused-ticker fault is 0.02 points a year.
+- `pre_announce`: unchanged in the headline cell; the fault is 0.8 points, above the stated "at most about 0.5".
+- Both earnings books still trail equal weight and SPY; both sector rules still trail SPY.
+- No tier or paper change. Details: `docs/research/next-level/results/reruns_wave2/RESULT.md`.
 
 ### Third relative-strength map on small and mid caps (24 Dec 2026)
 

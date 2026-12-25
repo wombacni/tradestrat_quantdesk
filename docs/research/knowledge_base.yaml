@@ -8997,6 +8997,49 @@ entries:
   - docs/research/notes/cost_check.md
   - config/research/cost_check.yaml
 
+- id: x_r2_check
+  title: Rule R2 (split repair) checked against the checked US panel (exploratory data check)
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-24'
+  family: method
+  asset_class: US large-cap stocks
+  horizon: n/a
+  idea: List the days rule R2 changed in the joined S&P 500 panel, check them against us_panel, and bound what each
+    wrong day could have done to the six tests that apply R2.
+  reason: R2 had treated real moves of March 2020 as splits (open point 18).
+  idea_source: docs/WORKPLAN.md, open point 18 (added 24 Dec 2026).
+  data: the tests' own data functions with and without R2, ext/us_panel, their saved results
+  period: days up to 2026-12-11
+  data_read:
+  - joined S&P 500 panel with and without R2, us_panel, saved results of the six tests | to 2026-12-11 | data check,
+    no strategy or backtest run
+  result: 'R2 changed 9 days. The five before 2016 are real splits, but for DISCA and DISCK (August 2014) the delisted
+    set already books the split a day early, so R2 doubles the level. MRO and WPX on 9 March 2020 and CHK on 13 March
+    2020 are wrong; SBNY on 29 March 2023 is very likely wrong too (judgement). Only MRO was an S&P 500 member on
+    its day. Direct effect on any headline at most 0.08 points a year (learned_weights_v2 0.08, trend_factor 0.07,
+    path_shape and the rest less or zero).'
+  headline:
+    metric: largest direct effect on a headline, points of return a year
+    value: 0.08
+    lo: null
+    hi: null
+  benchmark: the shortfall each test's result file states
+  verdict: 'No verdict of the six tests (learned_weights_v2, ath_trend, path_shape, reversal_lowturn, slope_rank,
+    trend_factor) can be expected to change. Open point 18 is answered. Exploratory, no tier; nothing is changed.'
+  failure_class: none
+  locked_read: none; saved results and data only
+  trials: null
+  reopen_if: A test with a margin of the order of 0.1 points a year applies R2, or delisted-set series are scanned
+    and more split rows booked on a wrong day are found.
+  notes: 'Rank correlations, fitted weights and training targets also saw the changed days; their effect was not
+    recomputed and the bound for them is judgement.'
+  links:
+    result: docs/research/notes/r2_check.md
+    code: scripts/nl/tests_r2_check
+  sources:
+  - docs/research/notes/r2_check.md
+
 - id: mom_rot_ndx100_d1
   title: Rerun of mom_rot_ndx100 on data with the dead names
   group: followups
@@ -9231,3 +9274,192 @@ entries:
   - docs/research/next-level/results/reruns_wave1/RESULT.md
   - docs/research/next-level/results/reruns_wave1/result.json
   - docs/research/next-level/prereg/reruns_wave1.md
+
+- id: sector_rel_resid_mom_d1
+  title: 'Rerun of sector_rel_resid_mom on data with the dead names'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-25'
+  family: sector_relative
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, data with the dead names: sector_rel_resid_mom is run again, unchanged, with the index members that had no price before.'
+  reason: 'Companies that were later bought or failed were mostly missing from the old price files, which may have flattered the record.'
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16.
+  data: data/store daily stocks and meta/sp500_membership.csv, plus ext/us_panel for members without a store price; meta/universe.csv sector labels; T-bill; SPY
+  period: 2017-02-02 to 2026-12-11
+  data_read:
+  - data/store daily stocks and meta/sp500_membership.csv, plus ext/us_panel for members without a store price; meta/universe.csv sector labels; T-bill; SPY | 2017-02-02 to 2026-12-11 | rerun, seen data, not blind
+  result: 'Same rule, data with the dead names. Against the old data run again: return a year 11.6% against 12.2% (SPY 13.9%), excess Sharpe 0.55 against 0.58, information ratio against SPY -0.34 against -0.24; -0.6 points a year (-1.1 to -0.008). strict_v1 -0.6 (-1.2 to -0.1), flat_30 -1.0 (-1.6 to -0.4) with Sharpe -0.05. 78 added companies held, 5.6% of name-days; 28 ended while held.'
+  headline:
+    metric: points a year, mean net return with the dead names minus without
+    value: -0.56
+    lo: -1.11
+    hi: -0.01
+  benchmark: 'SPY'
+  verdict: 'Open by the reading rule: unchanged under by_reason_v1 and strict_v1 (lower beyond chance, below the size the plan calls flattered), flattered under flat_30. The claim that missing dead names flattered the record is not shown either way. Still trails SPY. No tier change.'
+  failure_class: none
+  locked_read: none opened; every year used had been read before by the parent
+  trials: 1
+  reopen_if: 'The next data state that adds prices for members still missing or for years before the window (id _d2, same rule), or better evidence on what holders of ended series received.'
+  notes: 'result.json prints unchanged; that word uses the main delisting table only. Sector labels of added names come from another scheme (84.9% agreement on names with both, counted in the plan). 2013 to 2016 stays untested. Not blind.'
+  config: config/research/reruns_wave2.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave2.md
+    result: docs/research/next-level/results/reruns_wave2/RESULT.md
+    code: scripts/nl/tests_reruns_wave2
+  sources:
+  - docs/research/next-level/results/reruns_wave2/RESULT.md
+  - docs/research/next-level/results/reruns_wave2/result.json
+  - docs/research/next-level/prereg/reruns_wave2.md
+  - docs/research/next-level/registry.csv
+
+- id: sector_rel_high_leaders_d1
+  title: 'Rerun of sector_rel_high_leaders on data with the dead names'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-25'
+  family: sector_relative
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, data with the dead names: sector_rel_high_leaders is run again, unchanged, with the index members that had no price before.'
+  reason: 'Companies that were later bought or failed were mostly missing from the old price files, which may have flattered the record.'
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16.
+  data: data/store daily stocks and meta/sp500_membership.csv, plus ext/us_panel for members without a store price; meta/universe.csv sector labels; T-bill; SPY
+  period: 2017-01-04 to 2026-12-11
+  data_read:
+  - data/store daily stocks and meta/sp500_membership.csv, plus ext/us_panel for members without a store price; meta/universe.csv sector labels; T-bill; SPY | 2017-01-04 to 2026-12-11 | rerun, seen data, not blind
+  result: 'Same rule, data with the dead names. Against the old data run again: return a year 9.8% against 10.8% (SPY 13.9%), excess Sharpe 0.54 against 0.60, information ratio against SPY -0.50 against -0.39; -1.0 points a year (0.96; -1.6 to -0.3), Sharpe -0.06. strict_v1 -1.1 (-1.8 to -0.5), flat_30 -1.9 (-2.7 to -1.2). 86 added companies held, 6.4% of name-days; 47 ended while held.'
+  headline:
+    metric: points a year, mean net return with the dead names minus without
+    value: -0.96
+    lo: -1.61
+    hi: -0.32
+  benchmark: 'SPY'
+  verdict: 'Open by the reading rule: unchanged under by_reason_v1 (lower beyond chance, just under the size the plan calls flattered), flattered under flat_30 and strict_v1. The claim that missing dead names flattered the record is not shown either way. Still trails SPY. No tier change.'
+  failure_class: none
+  locked_read: none opened; every year used had been read before by the parent
+  trials: 1
+  reopen_if: 'The next data state that adds prices for members still missing or for years before the window (id _d2, same rule), or better evidence on what holders of ended series received.'
+  notes: 'result.json prints unchanged; that word uses the main delisting table only. Sector labels of added names come from another scheme (84.9% agreement on names with both, counted in the plan). 2013 to 2016 stays untested. Not blind.'
+  config: config/research/reruns_wave2.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave2.md
+    result: docs/research/next-level/results/reruns_wave2/RESULT.md
+    code: scripts/nl/tests_reruns_wave2
+  sources:
+  - docs/research/next-level/results/reruns_wave2/RESULT.md
+  - docs/research/next-level/results/reruns_wave2/result.json
+  - docs/research/next-level/prereg/reruns_wave2.md
+  - docs/research/next-level/registry.csv
+
+- id: earn_reaction_d1
+  title: 'Rerun of earn_reaction on the checked panel, reused tickers cut'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-25'
+  family: factor_themes
+  asset_class: US stocks, 5M to 100M USD traded a day
+  horizon: weeks
+  idea: 'Same rule, checked data: earn_reaction is run again, unchanged, on the old data, on the old data with reused tickers cut, and on the checked panel.'
+  reason: 'A delisted ticker later reused by another company was read as a gap, so a position could stay frozen and book a false jump (open point 11).'
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16.
+  data: data/store daily stocks, ext/us_stocks_delisted, ext/us_panel, ext/sec_fundamentals earnings calendar, 8-K items and security master; T-bill; SPY
+  period: 2019-01-02 to 2026-12-11
+  data_read:
+  - data/store daily stocks, ext/us_stocks_delisted, ext/us_panel, ext/sec_fundamentals earnings calendar, 8-K items and security master; T-bill; SPY | 2019-01-02 to 2026-12-11 | rerun, seen data, not blind
+  result: 'Average of holds 5, 20, 60. Old data, reused tickers cut, checked panel: return a year 1.9%, 1.9%, 2.8% (SPY 15.6%); excess Sharpe 0.01, 0.01, 0.06; lead over equal weight -3.5, -3.5, -3.0 points. The fault alone +0.02 points (-0.07 to 0.11). Panel against old data +0.8 (-0.6 to 2.1); flat_30 +0.6, strict_v1 +0.7. Frozen positions none; one flagged position (MDXG) per cell.'
+  headline:
+    metric: points a year, mean net return on the checked panel minus on the old data
+    value: 0.75
+    lo: -0.59
+    hi: 2.15
+  benchmark: 'equal weight of the universe at the book''s daily exposure, and SPY'
+  verdict: 'Unchanged under every delisting table. Still trails equal weight and SPY. The reused-ticker fault is negligible for this book. No tier change.'
+  failure_class: none
+  locked_read: none opened; every year used had been read before by the parent
+  trials: 1
+  reopen_if: 'A different rule or input under its own pre-registration; a data change alone does not reopen a book that trails its equal weight on every path.'
+  notes: 'C minus B mixes the fault, another price source, another delisting rule and another dollar volume. 15% of releases keep the old series. Not blind.'
+  config: config/research/reruns_wave2.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave2.md
+    result: docs/research/next-level/results/reruns_wave2/RESULT.md
+    code: scripts/nl/tests_reruns_wave2
+  sources:
+  - docs/research/next-level/results/reruns_wave2/RESULT.md
+  - docs/research/next-level/results/reruns_wave2/result.json
+  - docs/research/next-level/prereg/reruns_wave2.md
+  - docs/research/next-level/registry.csv
+
+- id: pre_announce_d1
+  title: 'Rerun of pre_announce on the checked panel, reused tickers cut'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-25'
+  family: factor_themes
+  asset_class: US stocks, 5M to 100M USD traded a day
+  horizon: weeks
+  idea: 'Same rule, checked data: pre_announce is run again, unchanged, on the old data, on the old data with reused tickers cut, and on the checked panel.'
+  reason: 'A delisted ticker later reused by another company was read as a gap, so a position could stay frozen and book a false jump (open point 11).'
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16.
+  data: data/store daily stocks, ext/us_stocks_delisted, ext/us_panel, ext/sec_fundamentals earnings calendar, 8-K items and security master; T-bill; SPY
+  period: 2019-01-02 to 2026-10-30
+  data_read:
+  - data/store daily stocks, ext/us_stocks_delisted, ext/us_panel, ext/sec_fundamentals earnings calendar, 8-K items and security master; T-bill; SPY | 2019-01-02 to 2026-10-30 | rerun, seen data, not blind
+  result: 'One-year cell (headline). Old data, reused tickers cut, checked panel: return a year 2.3%, 3.2%, 3.6% (SPY 16.9%); excess Sharpe 0.12, 0.15, 0.16; lead over equal weight -6.1, -5.5, -5.8 points. The fault alone +0.8 points (0.2 to 1.6). Panel against old data +1.0 (0.97; -1.8 to 3.6), flat_30 -0.5. Average of both cells from April 2020: fault +0.5 (0.2 to 1.0), panel +1.8 (-0.2 to 3.8; flat_30 +0.7).'
+  headline:
+    metric: points a year, one-year cell, reused tickers cut minus not cut
+    value: 0.82
+    lo: 0.23
+    hi: 1.63
+  benchmark: 'equal weight of the universe at the book''s daily exposure, and SPY'
+  verdict: 'Unchanged in the headline cell; the average of both cells is open (better or unchanged by delisting table, within chance). The statement of the record that the fault is at most about 0.5 points is falsified for the one-year cell (0.8). The fault made the book look worse. Still trails equal weight and SPY on every path. No tier change.'
+  failure_class: none
+  locked_read: none opened; every year used had been read before by the parent
+  trials: 1
+  reopen_if: 'A different rule or input under its own pre-registration; a data change alone does not reopen a book that trails its equal weight on every path.'
+  notes: 'Note on the parent record: DICE, NANO and PLT stayed frozen (3,624 sessions in all). On the average of both cells from April 2020 the fault is 0.51 points. The plan front matter names grid_average as headline, its text the one-year cell for this book; the text is followed. Not blind.'
+  config: config/research/reruns_wave2.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave2.md
+    result: docs/research/next-level/results/reruns_wave2/RESULT.md
+    code: scripts/nl/tests_reruns_wave2
+  sources:
+  - docs/research/next-level/results/reruns_wave2/RESULT.md
+  - docs/research/next-level/results/reruns_wave2/result.json
+  - docs/research/next-level/prereg/reruns_wave2.md
+  - docs/research/next-level/registry.csv
+
+- id: reruns_wave2
+  title: 'Reruns on better data, wave 2: two sector rules with the dead names, and the reused-ticker fault on two earnings books'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-25'
+  family: method
+  asset_class: US stocks
+  horizon: weeks to months
+  idea: 'Run two sector-relative rules again with the dead names, and measure on two earnings books what reading a reused ticker as a gap did.'
+  reason: 'Dead companies were mostly missing from the old price files, and a reused ticker could leave a position frozen.'
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16.
+  data: data/store daily stocks and meta/sp500_membership.csv, plus ext/us_panel for members without a store price; meta/universe.csv sector labels; T-bill; SPY; ext/us_stocks_delisted, ext/sec_fundamentals
+  period: 2017-01-04 to 2026-12-11 (earnings books from 2019-01-02)
+  data_read:
+  - data/store daily stocks and meta/sp500_membership.csv, plus ext/us_panel for members without a store price; meta/universe.csv sector labels; T-bill; SPY; ext/us_stocks_delisted, ext/sec_fundamentals | 2017-01-04 to 2026-12-11 (earnings books from 2019-01-02) | rerun, seen data, not blind
+  result: 'Both sector rules open (-0.6 and -1.0 points a year under the main delisting table, flattered under flat_30). earn_reaction unchanged, fault 0.02 points. pre_announce unchanged in the headline cell, fault 0.8 points. Entries sector_rel_resid_mom_d1, sector_rel_high_leaders_d1, earn_reaction_d1, pre_announce_d1.'
+  benchmark: 'each parent re-executed on the old data; SPY; equal weight for the earnings books'
+  verdict: 'No tier change. Open point 11 is measured: small for earn_reaction, above the stated 0.5 points for pre_announce.'
+  failure_class: none
+  locked_read: none opened; every year used had been read before
+  trials: 0
+  reopen_if: 'A data state that prices more of the missing members, or evidence on what holders of ended series received.'
+  notes: 'Summary of the four reruns; their trials are counted in the parents'' lines (one each), so none is counted here.'
+  config: config/research/reruns_wave2.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave2.md
+    result: docs/research/next-level/results/reruns_wave2/RESULT.md
+    code: scripts/nl/tests_reruns_wave2
+  sources:
+  - docs/research/next-level/results/reruns_wave2/RESULT.md
+  - docs/research/next-level/results/reruns_wave2/result.json
+  - docs/research/next-level/prereg/reruns_wave2.md
