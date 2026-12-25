@@ -29,10 +29,9 @@
     "source": "alpaca closing auction, sip"
    },
    "next_open": {
-    "price": null,
-    "date": null,
-    "source": "alpaca daily bar, sip",
-    "reason": "next_session_not_closed"
+    "price": 225.74,
+    "date": "2026-12-24",
+    "source": "alpaca daily bar, sip"
    }
   },
   "ADP": {
@@ -56,10 +55,9 @@
     "source": "alpaca closing auction, sip"
    },
    "next_open": {
-    "price": null,
-    "date": null,
-    "source": "alpaca daily bar, sip",
-    "reason": "next_session_not_closed"
+    "price": 313.75,
+    "date": "2026-12-24",
+    "source": "alpaca daily bar, sip"
    }
   },
   "AGG": {
@@ -83,10 +81,9 @@
     "source": "alpaca closing auction, sip"
    },
    "next_open": {
-    "price": null,
-    "date": null,
-    "source": "alpaca daily bar, sip",
-    "reason": "next_session_not_closed"
+    "price": 95.41,
+    "date": "2026-12-24",
+    "source": "alpaca daily bar, sip"
    }
   },
   "IBB": {
@@ -110,10 +107,9 @@
     "source": "alpaca closing auction, sip"
    },
    "next_open": {
-    "price": null,
-    "date": null,
-    "source": "alpaca daily bar, sip",
-    "reason": "next_session_not_closed"
+    "price": 221.835,
+    "date": "2026-12-24",
+    "source": "alpaca daily bar, sip"
    }
   },
   "MRNA": {
@@ -137,10 +133,9 @@
     "source": "alpaca closing auction, sip"
    },
    "next_open": {
-    "price": null,
-    "date": null,
-    "source": "alpaca daily bar, sip",
-    "reason": "next_session_not_closed"
+    "price": 254.81,
+    "date": "2026-12-24",
+    "source": "alpaca daily bar, sip"
    }
   },
   "OKTA": {
@@ -164,10 +159,9 @@
     "source": "alpaca closing auction, sip"
    },
    "next_open": {
-    "price": null,
-    "date": null,
-    "source": "alpaca daily bar, sip",
-    "reason": "next_session_not_closed"
+    "price": 231.55,
+    "date": "2026-12-24",
+    "source": "alpaca daily bar, sip"
    }
   },
   "PTC": {
@@ -191,10 +185,9 @@
     "source": "alpaca closing auction, sip"
    },
    "next_open": {
-    "price": null,
-    "date": null,
-    "source": "alpaca daily bar, sip",
-    "reason": "next_session_not_closed"
+    "price": 196.57,
+    "date": "2026-12-24",
+    "source": "alpaca daily bar, sip"
    }
   },
   "REGN": {
@@ -218,10 +211,9 @@
     "source": "alpaca closing auction, sip"
    },
    "next_open": {
-    "price": null,
-    "date": null,
-    "source": "alpaca daily bar, sip",
-    "reason": "next_session_not_closed"
+    "price": 1045.73,
+    "date": "2026-12-24",
+    "source": "alpaca daily bar, sip"
    }
   },
   "ROP": {
@@ -245,10 +237,9 @@
     "source": "alpaca closing auction, sip"
    },
    "next_open": {
-    "price": null,
-    "date": null,
-    "source": "alpaca daily bar, sip",
-    "reason": "next_session_not_closed"
+    "price": 449.97,
+    "date": "2026-12-24",
+    "source": "alpaca daily bar, sip"
    }
   },
   "VEEV": {
@@ -272,10 +263,9 @@
     "source": "alpaca closing auction, sip"
    },
    "next_open": {
-    "price": null,
-    "date": null,
-    "source": "alpaca daily bar, sip",
-    "reason": "next_session_not_closed"
+    "price": 273.94,
+    "date": "2026-12-24",
+    "source": "alpaca daily bar, sip"
    }
   },
   "WDAY": {
@@ -299,10 +289,9 @@
     "source": "alpaca closing auction, sip"
    },
    "next_open": {
-    "price": null,
-    "date": null,
-    "source": "alpaca daily bar, sip",
-    "reason": "next_session_not_closed"
+    "price": 163.43,
+    "date": "2026-12-24",
+    "source": "alpaca daily bar, sip"
    }
   },
   "XLE": {
@@ -326,10 +315,9 @@
     "source": "alpaca closing auction, sip"
    },
    "next_open": {
-    "price": null,
-    "date": null,
-    "source": "alpaca daily bar, sip",
-    "reason": "next_session_not_closed"
+    "price": 61.51,
+    "date": "2026-12-24",
+    "source": "alpaca daily bar, sip"
    }
   },
   "XLV": {
@@ -353,10 +341,9 @@
     "source": "alpaca closing auction, sip"
    },
    "next_open": {
-    "price": null,
-    "date": null,
-    "source": "alpaca daily bar, sip",
-    "reason": "next_session_not_closed"
+    "price": 180.5,
+    "date": "2026-12-24",
+    "source": "alpaca daily bar, sip"
    }
   }
  },
@@ -375,11 +362,10 @@
    "reject_reason": null,
    "fill_vs_tape_last_bp": 132.7078,
    "fill_vs_auction_bp": 128.6346,
-   "next_open_vs_fill_bp": null,
+   "next_open_vs_fill_bp": -45.4205,
    "mid_to_fill_bp": null,
    "fill_share_of_auction": 2.9076923971597662e-05,
    "gap_reasons": {
-    "next_open_vs_fill_bp": "next_session_not_closed",
     "mid_to_fill_bp": "no_quote"
    }
   },
@@ -397,11 +383,10 @@
    "reject_reason": null,
    "fill_vs_tape_last_bp": 89.494,
    "fill_vs_auction_bp": 101.44,
-   "next_open_vs_fill_bp": null,
+   "next_open_vs_fill_bp": -60.823,
    "mid_to_fill_bp": null,
    "fill_share_of_auction": 1.6084975463101065e-05,
    "gap_reasons": {
-    "next_open_vs_fill_bp": "next_session_not_closed",
     "mid_to_fill_bp": "no_quote"
    }
   },
@@ -419,11 +404,10 @@
    "reject_reason": null,
    "fill_vs_tape_last_bp": -10.9288,
    "fill_vs_auction_bp": -14.6781,
-   "next_open_vs_fill_bp": null,
+   "next_open_vs_fill_bp": 17.8496,
    "mid_to_fill_bp": null,
    "fill_share_of_auction": 0.0007643479979793099,
    "gap_reasons": {
-    "next_open_vs_fill_bp": "next_session_not_closed",
     "mid_to_fill_bp": "no_quote"
    }
   },
@@ -441,11 +425,10 @@
    "reject_reason": null,
    "fill_vs_tape_last_bp": -53.2796,
    "fill_vs_auction_bp": -81.7989,
-   "next_open_vs_fill_bp": null,
+   "next_open_vs_fill_bp": 99.0902,
    "mid_to_fill_bp": null,
    "fill_share_of_auction": 0.00017819594426030864,
    "gap_reasons": {
-    "next_open_vs_fill_bp": "next_session_not_closed",
     "mid_to_fill_bp": "no_quote"
    }
   },
@@ -463,11 +446,10 @@
    "reject_reason": null,
    "fill_vs_tape_last_bp": -244.2834,
    "fill_vs_auction_bp": -337.5377,
-   "next_open_vs_fill_bp": null,
+   "next_open_vs_fill_bp": 459.7512,
    "mid_to_fill_bp": null,
    "fill_share_of_auction": 3.967133466037837e-05,
    "gap_reasons": {
-    "next_open_vs_fill_bp": "next_session_not_closed",
     "mid_to_fill_bp": "no_quote"
    }
   },
@@ -485,11 +467,10 @@
    "reject_reason": null,
    "fill_vs_tape_last_bp": -98.8382,
    "fill_vs_auction_bp": -115.5494,
-   "next_open_vs_fill_bp": null,
+   "next_open_vs_fill_bp": 137.9159,
    "mid_to_fill_bp": null,
    "fill_share_of_auction": 3.7643773548746974e-05,
    "gap_reasons": {
-    "next_open_vs_fill_bp": "next_session_not_closed",
     "mid_to_fill_bp": "no_quote"
    }
   },
@@ -507,11 +488,10 @@
    "reject_reason": null,
    "fill_vs_tape_last_bp": 10.4419,
    "fill_vs_auction_bp": 5.0909,
-   "next_open_vs_fill_bp": null,
+   "next_open_vs_fill_bp": 2.0353,
    "mid_to_fill_bp": null,
    "fill_share_of_auction": 0.00016624511654970135,
    "gap_reasons": {
-    "next_open_vs_fill_bp": "next_session_not_closed",
     "mid_to_fill_bp": "no_quote"
    }
   },
@@ -529,11 +509,10 @@
    "reject_reason": null,
    "fill_vs_tape_last_bp": 11.9918,
    "fill_vs_auction_bp": 2.7795,
-   "next_open_vs_fill_bp": null,
+   "next_open_vs_fill_bp": 20.1221,
    "mid_to_fill_bp": null,
    "fill_share_of_auction": 3.348737525952716e-05,
    "gap_reasons": {
-    "next_open_vs_fill_bp": "next_session_not_closed",
     "mid_to_fill_bp": "no_quote"
    }
   },
@@ -551,11 +530,10 @@
    "reject_reason": null,
    "fill_vs_tape_last_bp": 73.7883,
    "fill_vs_auction_bp": 56.4213,
-   "next_open_vs_fill_bp": null,
+   "next_open_vs_fill_bp": 18.0337,
    "mid_to_fill_bp": null,
    "fill_share_of_auction": 5.642294640626133e-05,
    "gap_reasons": {
-    "next_open_vs_fill_bp": "next_session_not_closed",
     "mid_to_fill_bp": "no_quote"
    }
   },
@@ -573,11 +551,10 @@
    "reject_reason": null,
    "fill_vs_tape_last_bp": 13.1719,
    "fill_vs_auction_bp": 51.4195,
-   "next_open_vs_fill_bp": null,
+   "next_open_vs_fill_bp": 9.8659,
    "mid_to_fill_bp": null,
    "fill_share_of_auction": 7.694329920043088e-05,
    "gap_reasons": {
-    "next_open_vs_fill_bp": "next_session_not_closed",
     "mid_to_fill_bp": "no_quote"
    }
   },
@@ -595,11 +572,10 @@
    "reject_reason": null,
    "fill_vs_tape_last_bp": 57.4081,
    "fill_vs_auction_bp": 117.3435,
-   "next_open_vs_fill_bp": null,
+   "next_open_vs_fill_bp": -75.9048,
    "mid_to_fill_bp": null,
    "fill_share_of_auction": 5.1365745118503106e-05,
    "gap_reasons": {
-    "next_open_vs_fill_bp": "next_session_not_closed",
     "mid_to_fill_bp": "no_quote"
    }
   },
@@ -617,11 +593,10 @@
    "reject_reason": null,
    "fill_vs_tape_last_bp": 21.9673,
    "fill_vs_auction_bp": 8.1248,
-   "next_open_vs_fill_bp": null,
+   "next_open_vs_fill_bp": -12.9891,
    "mid_to_fill_bp": null,
    "fill_share_of_auction": 0.00012717792191275595,
    "gap_reasons": {
-    "next_open_vs_fill_bp": "next_session_not_closed",
     "mid_to_fill_bp": "no_quote"
    }
   },
@@ -639,11 +614,10 @@
    "reject_reason": null,
    "fill_vs_tape_last_bp": -7.244,
    "fill_vs_auction_bp": -23.9208,
-   "next_open_vs_fill_bp": null,
+   "next_open_vs_fill_bp": 65.2428,
    "mid_to_fill_bp": null,
    "fill_share_of_auction": 0.00028331977663434383,
    "gap_reasons": {
-    "next_open_vs_fill_bp": "next_session_not_closed",
     "mid_to_fill_bp": "no_quote"
    }
   }
