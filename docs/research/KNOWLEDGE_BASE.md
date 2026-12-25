@@ -27,10 +27,10 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Pre-registered ideas, December programme | 13 | 0 |
 | Pre-registered follow-up tests | 43 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 52 | n/a |
-| Research lines at the evidence stage (no backtest) | 5 | n/a |
+| Research lines at the evidence stage (no backtest) | 6 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **258** | **0** |
+| **All entries** | **259** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -279,7 +279,7 @@ Counts:
 <!-- KB:family_counts -->
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
-| Momentum (stocks and funds ranked on past return) | 3 | 13 | 7 |  | 10 | 1 | 34 |
+| Momentum (stocks and funds ranked on past return) | 3 | 13 | 7 | 1 | 10 | 1 | 35 |
 | Trend (long or cash on an asset's own trend) | 1 | 5 | 1 | 1 | 2 |  | 10 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 7 |  | 7 |  | 22 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
@@ -319,6 +319,7 @@ sentences, intervals and sources are in the data file.
 | `tech_momentum` | Technical momentum on three time frames, large US stocks | pre-registered test | 0.29 [-0.32, 0.88] excess Sharpe (locked) | Tier C, falsified (two of its own falsifiers met) | a simpler rule does as well |
 | `mom_fill` | Measurement: when the Nasdaq-100 momentum book is filled (decision day, next open, or a d… | pre-registered test | 5.00 [-2.80, 13.60] same-day ranking minus day-before ranking, points of return a year | Not decided: no fill differs beyond chance; the falsifier of "timing does not matter" did not fire. No change… | not a failure (measurement or open) |
 | `ndx_leaders` | Nasdaq-100 leaders board, ten names ranked by their own move against the index, with a 10… | pre-registered test | -0.02 [-0.38, 0.33] excess Sharpe minus QQQ's (locked) | Tier C. Criteria missed: 3 (alpha t 1.03 against QQQ, needed 3.0) and 6 (no set that can count passes); 9 not… | the sample cannot decide |
+| `line_crypto` | Research line: coins from minutes to weeks, with signed volume and dead coins (programme… | evidence stage, no backtest | No result: evidence and plans. 314 named tests: map 171 (154 on prices, 12 on risk, 5 on price paths), models 79 (after a search over 160 looks), eng… | Plans of 25 Dec 2026, released by the owner the same day with the decisions left to the lead: crypto_map, cry… | not a failure (measurement or open) |
 | `audit_rebalance_day_luck` | Rebalance-day luck in the momentum rotation books (audit, team 1A) | exploratory | Total-return Sharpe 0.62 on the month-end day against a median of 0.49 over 21 possible days (rank 3 of 21) in 2005-21; in 2022-26 the same day was n… | The S&P 500 book keeps up with SPY only on its own rebalance day | chosen with hindsight |
 | `x_momentum_rebalance_timing` | Momentum rotation: rebalance day around month end (review team C) | exploratory | Information ratios by offset: Nasdaq-100 0.61, 0.69, 0.48, 0.56, 0.64; S&P 500 0.44, 0.45, 0.36, 0.18, 0.17, in sample; no return difference signific… | tradable as tested; edge over the index unproven | not a failure (measurement or open) |
 | `x_momentum_vs_qqq_factor` | Is Nasdaq-100 momentum more than QQQ plus the momentum factor (review team A, D) | exploratory | A: mom_rot_ndx100 alpha against QQQ plus momentum 4.2% a year, t 0.86 (from 2022: 5.4%, t 0.47); against the academic six factors 10.8%, t 2.1. Core… | not demonstrably more than QQQ plus momentum | the return is the benchmark's |

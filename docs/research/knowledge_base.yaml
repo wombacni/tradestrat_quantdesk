@@ -4410,6 +4410,56 @@ entries:
   - docs/research/lines/high_return/notes/instruments_germany.md
   - docs/research/lines/high_return/notes/outside_view.md
 
+- id: line_crypto
+  title: 'Research line: coins from minutes to weeks, with signed volume and dead coins (programme of three plans)'
+  group: lines
+  status: evidence
+  tested_on: 2026-12-25
+  family: momentum
+  asset_class: crypto
+  horizon: minutes to weeks
+  idea: Test momentum, drawdown control, the balance of buyers and sellers, small-coin effects, pairs, learned models and the chart engine on large, middle and small coins of the Binance archive, dead coins included, with holding times from 15 minutes
+    to four weeks. Three plans on one shared base, written and not frozen.
+  reason: The owner asked on 25 Dec 2026 for momentum or for returns like holding with less loss, for several chances instead
+    of rare trades, for buyer and seller behaviour as information, and for what is worth testing in smaller coins, where fewer
+    institutions trade. The archive states the side of every trade, which the stock data do not.
+  idea_source: 'Owner''s requests of 25 Dec 2026; notes 11 and 12 of line_high_return and its note crypto.md (Han, Kang, Ryu;
+    Borri, Liu, Tsyvinski, Wu 2026; Wang, Pang 2026; Anastasopoulos et al. 2025; Kim, Hansen 2026; Cakici et al. 2024; BIS
+    WP 1087); no paper was opened for the plans.'
+  data: No backtest. Planned on ext/crypto_archive (Binance public archive, spot and perpetuals); only its file list was used
+    for counts, no price was read
+  period: n/a (planned development 2018 to 2024, locked 2025-01-01 to 2026-12-24)
+  data_read:
+  - 'none: nothing was backtested. File list only: 596 spot and 696 perpetual series kept, 197 and 46 of them ended'
+  result: 'No result: evidence and plans. 314 named tests: map 171 (154 on prices, 12 on risk, 5 on price paths), models 79 (after
+    a search over 160 looks), engine 64. By arithmetic the short level (to 4 hours) can see almost any effect and costs decide;
+    the middle level (to 3 days) needs 0.2 to 0.5 points and the long level (to 4 weeks) 1.2 points a week or more inside the
+    family. Priors: a rule that earns more than holding is proposed 0.12, also holds in the locked years 0.05; a drawdown rule
+    reaches the owner''s measure 0.20.'
+  benchmark: Other coins of the same size class at the same moment, net of beta; for trend and drawdown rules the same coins
+    held at the same average exposure; for models a ridge regression
+  verdict: 'Plans of 25 Dec 2026, released by the owner the same day with the decisions left to the lead: crypto_map, crypto_models, crypto_engine, all three run, frozen together before the first run; at most one rule goes to one read of 2025 and 2026'
+  failure_class: none
+  locked_read: n/a
+  trials: 0
+  reopen_if: 'n/a: open. Each plan gets its own entry with its result.'
+  notes: 'Not blind for trend rules: crypto_trend and crypto_trend_slow read Bitcoin, Ether and 37 other coins to December 2026,
+    so trend is judged without Bitcoin and Ether and the locked years are a check there. The archive''s terms allow own research
+    and own-funds trading only, no redistribution. Closest entries: crypto_trend, crypto_trend_slow, idea_t23, chart_patterns,
+    x_rs_short_map, x_rs_short_models, pairs_range, line_high_return.'
+  links:
+    result: docs/research/lines/crypto/PROGRAMME.md
+    prereg: docs/research/next-level/prereg/crypto_map.md
+    doc: docs/research/next-level/data/crypto_archive.md
+  sources:
+  - docs/research/lines/crypto/PROGRAMME.md
+  - docs/research/next-level/prereg/crypto_map.md
+  - docs/research/next-level/prereg/crypto_models.md
+  - docs/research/next-level/prereg/crypto_engine.md
+  - docs/research/next-level/data/crypto_archive.md
+  - docs/research/lines/high_return/notes/12_chart_engine_advanced_research.md
+  - docs/research/lines/high_return/notes/crypto.md
+
 # ==== Exploratory work of the audit, the bench and the review teams: hypotheses, not findings ====
 
 - id: audit_combinations
