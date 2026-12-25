@@ -9530,3 +9530,61 @@ entries:
   - docs/research/next-level/results/reruns_wave2/RESULT.md
   - docs/research/next-level/results/reruns_wave2/result.json
   - docs/research/next-level/prereg/reruns_wave2.md
+
+- id: pairs_range
+  title: Stock pairs with an economic tie, in ranges and outside them, with the companies that disappeared
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-25'
+  family: pairs
+  parent: pairs_vecm
+  asset_class: US large-, mid- and small-cap stocks, long and short; sector funds as hedge for one family
+  horizon: weeks
+  idea: Parent pairs_vecm. Pairs only by a tie fixed in advance (same narrow industry as headline; share classes; one
+    stock against its peers; pairs without a tie as control), ranked inside it by the pull of the spread back to its
+    mean; does it earn more in quiet, trendless or industry ranges, with a 15:30 decision, or with other formation
+    frequencies.
+  reason: Companies in the same business should not drift apart for long; the owner's claim is that this works above
+    all while the market moves in a range.
+  idea_source: 'Owner''s order of 25 Dec 2026. From memory, not verified for this plan (Gatev, Goetzmann, Rouwenhorst
+    2006; Do, Faff 2010, 2012; Engelberg, Gao, Jagannathan 2009; Chen, Chen, Chen, Li 2019; Nagel 2012, against the
+    claim).'
+  data: ext/us_panel (Russell 1000, S&P MidCap 400 and SmallCap 600 lists, with delisting returns); ext/etf_daily;
+    ext/us_smid_universe (industry codes); ext/alpaca_minutes for the 15:30 test
+  period: development 2017-01-03 to 2021-12-31
+  data_read:
+  - ext/us_panel, members of the three lists, daily, dead names included | 2016-01-04 to 2021-12-31 | development, one
+    run
+  - ext/alpaca_minutes | to 2021-12-31 | development, test T7
+  - 'left unread: all of the above from 2022-01-03 | - | not opened by this test'
+  result: 'None of 10 tests passes. Industry pairs, excess Sharpe net -1.56 (-2.45 to -0.64), before costs -0.24 (-1.10
+    to 0.61); pairs without a tie -1.83. Quiet-market trades lost less (+0.12 points a trade against all, p 0.16), the
+    quiet book still -0.89; the raw definition turns the sign. Monthly formation worse than yearly (-1.19, interval
+    below zero). Share classes 0.81 before costs and borrow, 0.04 after costs.'
+  headline:
+    metric: excess Sharpe, industry pairs, grid average, net, 2017-2021
+    value: -1.56
+    lo: -2.45
+    hi: -0.64
+  benchmark: None (long and short)
+  verdict: Tier C, did not pass; both routes to a locked read closed
+  failure_class: no_gross_edge
+  locked_read: none; nothing after 2021-12-31 was opened
+  trials: 96
+  reopen_if: 'Not on these data: by the plan the line of pairs is closed. Fifth failure of pairs on the desk. The better
+    figure for yearly formation and the quiet-market direction were seen among described versions or did not pass, and
+    may not be built on; any new test needs the owner''s order, its own pre-registration and data not read here.'
+  notes: '96 register rows (6 development, 90 robustness and test rows), counted in the parent''s line. Noise check: 6.3%
+    of p-values below 0.05, a passing test in 15.0% of panels (on the limit). Five years detect a Sharpe of about 1.25.
+    A first run stopped in the bench guard while loading (a company number taken for a date) before any outcome was
+    read.'
+  config: config/research/pairs_range.yaml
+  links:
+    prereg: docs/research/next-level/prereg/pairs_range.md
+    result: docs/research/next-level/results/pairs_range/RESULT.md
+    code: scripts/nl/tests_pairs_range
+  sources:
+  - docs/research/next-level/results/pairs_range/RESULT.md
+  - docs/research/next-level/results/pairs_range/result.json
+  - docs/research/next-level/prereg/pairs_range.md
+  - docs/research/next-level/registry.csv

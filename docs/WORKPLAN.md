@@ -175,6 +175,13 @@ One trial added by hand to each parent's line count (the register rows carry can
 - Strong sectors did worse than weak ones over 21 sessions (-0.9 points): seen against the expected sign, not a finding.
 - No locked read. Details: `docs/research/next-level/results/x_rs_short_map/SHORT_MAP.md`.
 
+### Pairs in ranges (25 Dec 2026)
+
+- `pairs_range` (tied pairs, parent `pairs_vecm`): none of ten tests passes; industry pairs -1.56 net excess Sharpe, -0.24 before costs.
+- The owner's claim (pairs work in ranges) is not established: quiet-market trades lost less (p 0.16), the quiet book still loses.
+- Forming pairs monthly is worse than yearly. Both routes to a locked read are closed; 2022 on stays unopened.
+- Fifth failure of pairs: the line is closed for these data. Details: `docs/research/next-level/results/pairs_range/RESULT.md`.
+
 ## How to resume (for a fresh session)
 
 `git fetch && gh pr list && git worktree list`. Read `DECISION.md`, then this file, then the newest file under
