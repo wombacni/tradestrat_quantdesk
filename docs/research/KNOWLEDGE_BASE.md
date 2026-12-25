@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 42 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 51 | n/a |
+| Pre-registered follow-up tests | 43 | 0 |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 52 | n/a |
 | Research lines at the evidence stage (no backtest) | 5 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **256** | **0** |
+| **All entries** | **258** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,10 +40,10 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 104 |
+| Why it did not pass (main reason) | Tests, of 105 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 26 |
-| no edge before costs (`no_gross_edge`) | 16 |
+| no edge before costs (`no_gross_edge`) | 17 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
 | the sample cannot decide (`low_power`) | 8 |
@@ -284,7 +284,7 @@ Counts:
 | Index reversal (buying index funds after weak days) | 5 | 3 | 7 |  | 7 |  | 22 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
 | Pairs and relative value | 2 | 2 |  |  |  | 2 | 6 |
-| Swing, breakout and pullback setups | 6 |  |  |  |  | 1 | 7 |
+| Swing, breakout and pullback setups | 6 | 1 |  |  |  | 1 | 8 |
 | Sector-relative stock rules | 5 | 2 |  |  |  |  | 7 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
 | Sessions: overnight, last half hour, intraday momentum |  | 3 | 3 |  | 5 |  | 11 |
@@ -299,7 +299,7 @@ Counts:
 | Stock selection on fundamentals and published signals |  | 7 | 3 | 1 | 21 |  | 32 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
-| Machine learning |  | 4 |  |  | 2 |  | 6 |
+| Machine learning |  | 4 | 1 |  | 2 |  | 7 |
 | Method: the bar, power, evidence strength |  | 1 | 9 |  |  |  | 10 |
 <!-- /KB -->
 
@@ -406,6 +406,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `qm_parabolic_short` | Short a stock after a very steep rise | research record | -0.06 [-0.50, 0.33] Sharpe above T-bills | loses; audit advice: retire | needed a price nobody could trade at |
 | `swing_ndx100` | Swing trades in strong Nasdaq-100 stocks after a jump | research record | -1.04 [-1.49, -0.64] information ratio against QQQ | trails benchmark; audit advice: retire | no edge before costs |
 | `swing_sp500` | Swing trades in strong S&P 500 stocks after a jump | research record | -0.57 [-1.07, -0.18] information ratio against SPY | trails benchmark; audit advice: retire | no edge before costs |
+| `chart_patterns` | Chart patterns by rule, networks that read charts, and an engine that forecasts forming p… | pre-registered test | 0.00 [-0.01, 0.01] tight base, the most frequent pattern, against a random stock of the same liquidity third over 10 sessions, 2017-2021, before costs | No test on later prices passes; eight of nine falsifiers met. Not met is 'patterns cannot be seen coming', wh… | no edge before costs |
 | `first_pullback_and_opening_momentum` | Long-term index pullback and opening intraday momentum (removed after an hour) | removed early, no record | No result was recorded. pullback_indices_lt, open_us_momentum, open_eu_momentum and the intraday_momentum mode were removed in release 0.7.1, about 5… | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
 
 ### Sector-relative stock rules
@@ -589,6 +590,7 @@ Considered and never tested: Commodity producer shares against the commodity (GD
 |---|---|---|---|---|---|
 | `learned_weights` | Learned weights on five of the dashboard's price metrics, against their equal-weight mix | pre-registered test | 0.98 mean rank correlation of the least-shrunk learned forecast with the equal-weight composite (stop above 0.9) | Stopped at the first falsifier: registered outcome "learning changes nothing". No tier (no return path). The… | not a failure (measurement or open) |
 | `learned_weights_v2` | Learned weights on five price metrics, signs learned from the data (second version) | pre-registered test | -0.00 [-0.07, 0.07] locked mean monthly rank correlation, learned minus equal-weight mix | Tier C. Falsifiers 2 (locked difference and own correlation not positive), 3 (nothing after momentum) and 4 (… | no edge before costs |
+| `x_rs_short_models` | Learned models (trees, a large network, a transformer on half-hour bars) on smaller compa… | exploratory | 0.01 [-0.00, 0.03] weekly rank correlation of the volatility-neutral forecast, network M2 (the best of the four learned models), 2019-2021 | All six falsifiers met. Exploratory, no tier. By the plan the line of learned models on this universe is clos… | no edge before costs |
 | `path_shape` | A small learned model on the shape of the past year's price path | pre-registered test | 0.01 [-0.03, 0.04] locked mean monthly rank correlation, learned minus 12-1 momentum | Tier C. Falsifier 4 (abroad) met, by a hair over the whole period; the stop (1) and the locked falsifiers 2 a… | no edge before costs |
 | `trend_factor` | Trend factor on moving averages of 3 to 1,000 days among S&P 500 members | pre-registered test | -0.01 [-0.03, 0.01] locked mean monthly rank correlation of the forecast | Tier C. Falsifiers 1, 2 and 3 met, 4 and 5 not. Criteria failed: 2, 3, 4; 6, 8, 9 not shown. Confirmatory p 0… | no edge before costs |
 

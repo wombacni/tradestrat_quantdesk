@@ -178,7 +178,9 @@ def refresh(s: Sample, data: md.Inputs, old: Fitted, end: int, rng: np.random.Ge
     mix = np.concatenate([fresh, rng.choice(old.rows, few, replace=False)])
     for kind, nets in old.nets.items():
         new.nets[kind] = [n.copy() for n in nets]
-        for n in new.nets[kind]:
+        for k, n in enumerate(new.nets[kind]):
+            # own dropout draws for each update: else they hang on whatever ran before this one
+            md.torch.manual_seed(CONFIG["seed"] + 1000 * end + 100 * NETS.index(kind) + k)
             for _ in range(WARM["passes"] if len(mix) else 0):
                 n.one_pass(mix, s.y[new.h], WARM["rate"])
     new.seconds["update"] = time.time() - clock

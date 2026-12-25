@@ -45,12 +45,14 @@ read:
   bootstrap_draws: 10000
   block_months: 3
   false_discovery: 0.10
+  margins: {M1: 0.0, M2: 0.0, M3: 0.003, M3+: 0.005}    # what the neutral rank correlation must exceed in tests 1
+                                        # and 3 and in the noise gate; M3+'s also in the falsifier M3+ minus M2 (plan, section 7a, 25 Dec 2026)
 calibration:                            # made-up panels; full network sizes, one final seed, yearly, H = 5
   stocks: 200
   seeds: 1
   panels: 20
   panel_limit: 0.15                     # share of noise panels in which a test of the family passes
-  t_limit: 2.5                          # the mean rank correlation of a model over all noise panels, as a t
+  t_limit: 2.5                          # mean neutral rank correlation over the noise panels minus the margin, as a t
   power_panels: 4
   lead: [0.003, 0.008]                  # planted drift a week, see tests_x_rs_short_map/fake.py
   steady: [0.008]

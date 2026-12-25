@@ -6186,6 +6186,134 @@ entries:
   - docs/research/next-level/prereg/x_rs_short_map.md
   - docs/research/next-level/registry.csv
 
+- id: x_rs_short_models
+  title: Learned models (trees, a large network, a transformer on half-hour bars) on smaller companies over one and two weeks
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-25'
+  family: machine_learning
+  asset_class: US mid- and small-cap stocks
+  horizon: weeks
+  idea: Parent x_rs_short_map. Does a model that sees all features of the fourth relative-strength map at once rank stocks
+    over the next 5 (headline) or 10 sessions better than a ridge regression on the same features and than two one-number
+    rules, and is anything left after costs; do half-hour bars or refitting quarterly or monthly help.
+  reason: A model may find interactions that a map of single measures misses; published gains of trees and networks over
+    linear models come from interactions.
+  idea_source: 'Owner, 24 Dec 2026; parent x_rs_short_map (amendment A13). From memory or notes of the desk, none verified
+    for this plan (Gu, Kelly, Xiu 2020; against: Avramov, Cheng, Metzker 2023).'
+  data: ext/us_panel (S&P 400 and 600 with delisting returns); ext/alpaca_minutes (half-hours); ext/us_smid_universe
+    (sectors); ext/sec_fundamentals (earnings release dates)
+  period: training from 2017-01-03; test weeks 2019-01 to 2021-12
+  data_read:
+  - ext/us_panel, S&P 400 and 600 members, daily, dead names included | 2016-01-04 to 2021-12-31 | development, one run
+  - ext/alpaca_minutes, members only | 2016-01-04 to 2021-12-31 | development
+  - ext/sec_fundamentals, members only (earnings releases) | to 2021-12-31 | development
+  - 'left unread: all of the above from 2022-01-03 | - | not opened by this test'
+  result: 'None of 12 tests passes. Rank correlation of the volatility-neutral forecast 0.0076 (trees), 0.0125 (network,
+    -0.0038 to 0.0283, p 0.10), 0.0023 (transformer), 0.0076 (both), all below ridge (0.0162). Top tenth against stocks of
+    the same liquidity third -0.41, -0.27, -0.24, -0.27 points a week after costs, also below zero before costs. Half-hour
+    bars add nothing (-0.0050, -0.0159 to 0.0066); quarterly and monthly refits add nothing (0.0000 and -0.0019). Books
+    trail their liquidity thirds by 10 to 17 points a year.'
+  headline:
+    metric: weekly rank correlation of the volatility-neutral forecast, network M2 (the best of the four learned models),
+      2019-2021
+    value: 0.0125
+    lo: -0.0038
+    hi: 0.0283
+  benchmark: ridge regression on the same features; random stock of the same liquidity third
+  verdict: All six falsifiers met. Exploratory, no tier. By the plan the line of learned models on this universe is closed
+    and the locked years stay unopened.
+  failure_class: no_gross_edge
+  locked_read: none; nothing after 2021-12-31 was opened
+  trials: 32
+  reopen_if: 'Not on this universe with other sizes, features or targets: closed by the plan. Ridge''s own rank correlation
+    and the gain of last month''s losers (mostly 2020) were yardsticks, seen after the run, and may not be built on. A new
+    test needs the owner''s order and data not read here.'
+  notes: '12 tests and 20 shown forecasts, 43 register rows with the books; counts as one trial of the line high_return.
+    Noise check: the first run failed for M3+ (t 2.84), margins of 0.003 (M3) and 0.005 (M3+) were added before the freeze;
+    the repeat used the same panels and is no independent evidence. Nothing passes with or without the margins. Power on
+    made-up panels of 200 stocks: 0.8% a week found in 4 of 4, 0.3% in 0 of 4. The training itself stopped after one tree
+    and one or two passes for the test year 2021.'
+  config: config/research/rs_short_models.yaml
+  links:
+    prereg: docs/research/next-level/prereg/x_rs_short_models.md
+    result: docs/research/next-level/results/x_rs_short_models/RESULT.md
+    code: scripts/nl/tests_x_rs_short_models
+  sources:
+  - docs/research/next-level/results/x_rs_short_models/RESULT.md
+  - docs/research/next-level/results/x_rs_short_models/result.json
+  - docs/research/next-level/results/x_rs_short_models/tests.csv
+  - docs/research/next-level/results/x_rs_short_models/models.csv
+  - docs/research/next-level/prereg/x_rs_short_models.md
+  - docs/research/next-level/registry.csv
+
+- id: chart_patterns
+  title: Chart patterns by rule, networks that read charts, and an engine that forecasts forming patterns (stage 1)
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-25'
+  family: swing_breakout
+  asset_class: US mid- and small-cap stocks
+  horizon: days to weeks
+  idea: Do textbook chart patterns, defined exactly and with volume, candles and price levels as separate conditions, beat a
+    random stock; does a network on pictures, daily or half-hour bars rank stocks better than six plain numbers; can the exit
+    of a range and the forming of a pattern be forecast; does acting on that forecast beat waiting for the signal.
+  reason: The owner's hypothesis that patterns arise from changing regimes of buyers and sellers and then break one way more
+    often, and that a pattern must be recognised before it is complete.
+  idea_source: 'Owner''s orders of 25 Dec 2026. From memory, not verified for this plan (Lo, Mamaysky, Wang 2000; Jiang,
+    Kelly, Xiu 2023; Osler 2003; Bulkowski; O''Neil). Closest entries: path_shape, trend_restart, qm_breakout, swing_sp500,
+    qm_episodic_pivot, tech_momentum, orb_in_play, short_term_mix.'
+  data: ext/us_panel (S&P 400 and 600 with delisting returns); ext/alpaca_minutes (half-hours); daily store, S&P 500
+    members 2005-2016, for pre-training only
+  period: rules 2017-01-03 to 2021-12-31; networks tested 2019-01 to 2021-12
+  data_read:
+  - ext/us_panel, S&P 400 and 600 members, daily, dead names included | 2016-01-04 to 2021-12-31 | development, one run
+  - ext/alpaca_minutes, members only | 2016-01-04 to 2021-12-31 | development
+  - daily store, S&P 500 members | 2005-01-03 to 2016-12-30 | pre-training of the networks, nothing measured on it
+  - 'left unread: all of the above from 2022-01-03 | - | not opened by this test'
+  result: 'None of 86 tests about later prices passes (73 rules, 13 for networks and engine). Best rules: thin air above
+    +0.46 points in 10 sessions (p 0.026), hammer +0.87 (p 0.046), neither in the false-discovery set. Volume adds +0.40,
+    -0.28, +0.59 points over 5, 10, 21 sessions (best p 0.06), a strong candle nothing. Networks above plain numbers in rank
+    correlation by 0.012 (pictures, p 0.08), 0.001 and 0.007 (half-hours, p 0.08); top tenths -0.17 to -0.28 points a week
+    after costs. Exit from a range: engine no better than plain numbers (Brier 0.206 against 0.203), picks -0.01 a week.
+    Forming patterns are forecast better than by plain numbers in all four groups (1.2% to 6.8% lower error; geometry, no
+    statement on prices). Early minus waiting +0.14, +0.05, -0.87 points, all intervals around zero.'
+  headline:
+    metric: tight base, the most frequent pattern, against a random stock of the same liquidity third over 10 sessions,
+      2017-2021, before costs
+    value: 0.0020
+    lo: -0.0053
+    hi: 0.0094
+  benchmark: random stock of the same day and liquidity third; same fifth of past-month return; ridge on plain numbers
+  verdict: No test on later prices passes; eight of nine falsifiers met. Not met is 'patterns cannot be seen coming', which
+    is geometry. No book, no rule proposed, the locked years stay unopened.
+  failure_class: no_gross_edge
+  locked_read: none; nothing after 2021-12-31 was opened
+  trials: 91
+  reopen_if: 'Only on the owner''s word as a stage 2, one stated change with its own pre-registration (amendment A13;
+    candidates in lines/high_return/notes/11_chart_engine_stage2.md). Better recognition of patterns is not what is missing.
+    Lower returns after a break of a resistance (-0.54 points in 10 sessions) were seen against the expected sign and may not
+    be built on. Pattern thresholds are not to be tuned on this result.'
+  notes: '91 tests in families of 73, 13 and 5, 91 register rows. 18 rule tests had fewer than 100 events (all of cup with
+    handle) and count as p = 1. Noise check passed (0 of 60 rule panels, 5 of 40 panels at real size, 0 of 20 network panels).
+    Power: an extra return of 0.5% after a base was found in 4 of 10 made-up panels, 1% in 9 of 10; the picture network beat
+    plain numbers in none of the planted panels, so its null is weak. Months count equally: the base''s small plus and the
+    range group''s gain for waiting rest on one or two events of March 2020. The panel marks almost every stock as doubtful on
+    five market-wide days; the effect here is small.'
+  config: config/research/chart_patterns.yaml
+  links:
+    prereg: docs/research/next-level/prereg/chart_patterns.md
+    result: docs/research/next-level/results/chart_patterns/CHART_PATTERNS.md
+    code: scripts/nl/tests_chart_patterns
+  sources:
+  - docs/research/next-level/results/chart_patterns/CHART_PATTERNS.md
+  - docs/research/next-level/results/chart_patterns/result.json
+  - docs/research/next-level/results/chart_patterns/rules.csv
+  - docs/research/next-level/results/chart_patterns/learned.csv
+  - docs/research/next-level/results/chart_patterns/readings.json
+  - docs/research/next-level/prereg/chart_patterns.md
+  - docs/research/next-level/registry.csv
+
 # ==== Early strategies removed or replaced on 13 Dec 2026 ====
 
 - id: pairs_classic

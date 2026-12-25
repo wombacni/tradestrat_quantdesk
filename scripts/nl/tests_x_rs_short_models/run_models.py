@@ -187,7 +187,8 @@ def falsifiers(t: pd.DataFrame, flat_ic: dict, reads: dict, again: pd.DataFrame,
             "correlation_with_volatility": {
                 m: float(reads[m].weekly["with_volatility"].mean()) for m in flat_ic},
             "no_gain_after_costs": none("after costs above zero"),
-            "half_hours_add_nothing": not bool((plus["low"] > 0).any()),
+            "half_hours_add_nothing": not bool(
+                (plus["low"] > CONFIG["read"]["margins"]["M3+"]).any()),
             "refitting_more_often_adds_nothing": not bool((average["low"] > 0).any())}
 
 
@@ -309,7 +310,9 @@ def verdict(got: pd.DataFrame) -> dict:
     """``ic``: of the forecasts neutral to volatility (see ``evaluate.family``)."""
     noise = got[(got["lead"] == 0) & (got["steady"] == 0)]
     ic = noise[[f"ic {m}" for m in ev.LEARNED]]
-    t = (ic.mean() / (ic.std(ddof=1) / np.sqrt(len(ic)))).to_dict()
+    error = ic.std(ddof=1) / np.sqrt(len(ic))
+    margin = pd.Series({f"ic {m}": CONFIG["read"]["margins"][m] for m in ev.LEARNED})
+    t = ((ic.mean() - margin) / error).to_dict()
     tests = [c for c in got if c.startswith("pass ")]
     planted = got[(got["lead"] > 0) | (got["steady"] > 0)]
     power = {f"lead {a:g}, steady {b:g}": {c: float(g[c].mean()) for c in [
@@ -324,6 +327,7 @@ def verdict(got: pd.DataFrame) -> dict:
            "panels_with_a_pass": float(noise["any_pass"].mean()),
            "share_p_below_0.05": float(noise["p_below_0.05"].mean()),
            "mean_ic": ic.mean().to_dict(), "sd_ic": ic.std(ddof=1).to_dict(), "t_ic": t,
+           "t_ic_without_margin": (ic.mean() / error).to_dict(),
            "power": power, "largest_effect_found": found}
     out["passed"] = bool(out["panels_with_a_pass"] <= CAL["panel_limit"]
                          and max(t.values()) <= CAL["t_limit"] and all(found.values()))

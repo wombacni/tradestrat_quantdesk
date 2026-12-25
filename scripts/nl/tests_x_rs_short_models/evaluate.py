@@ -172,15 +172,19 @@ CHECKS = {"ic": ("ic_same_vol", [f"ic_third{g}" for g in range(3)]),
 
 
 def test_row(name: str, model: str, column: str, a: pd.DataFrame,
-             b: pd.DataFrame | None = None, draws: int | None = None) -> dict:
-    """One test: a weekly reading of a forecast, or its paired difference to another forecast."""
+             b: pd.DataFrame | None = None, draws: int | None = None, margin: float = 0.0) -> dict:
+    """One test: a weekly reading of a forecast, or its paired difference to another forecast, is
+    above ``margin``. ``mean`` to ``high`` are after the margin, ``plain_`` before it. The checks
+    of the verdict (year, thirds, volatility fifth) stay against zero."""
     def series(k):
         return a[k] if b is None else a[k] - b[k]
     x = series(column).dropna()
     same_vol, thirds = CHECKS[column]
     years = x.groupby(x.index.year).sum()
     rest = x[x.index.year != years.idxmax()] if len(years) else x
-    return {"test": name, "model": model, "reading": column, **summarise(x, draws),
+    return {"test": name, "model": model, "reading": column, **summarise(x - margin, draws),
+            "margin": margin, **{f"plain_{k}": v for k, v in summarise(x, draws).items()
+                                 if k in ("mean", "t", "p")},
             "without_best_year": float(rest.mean()) if len(rest) else np.nan,
             "same_volatility": float(series(same_vol).mean()),
             **{f"third_{k}": float(series(c).mean())
@@ -193,7 +197,8 @@ def family(reads: dict[str, Read], flat: dict[str, Read],
     """The confirmatory family: three tests for each learned model, Benjamini-Hochberg over all.
     ``flat``: the readings of the forecasts made neutral to volatility. Tests of a rank correlation
     use those: volatile stocks have a lower median return at the same mean, so preferring calm
-    stocks earns a rank correlation and no money. The forecast as made stands beside (``raw_``)."""
+    stocks earns a rank correlation and no money. The forecast as made stands beside (``raw_``).
+    M3 and M3+ must exceed a margin, because their noise panels did not rule out a small bias."""
     out = []
     for m in LEARNED:
         if m not in reads:
@@ -203,7 +208,7 @@ def family(reads: dict[str, Read], flat: dict[str, Read],
                                    ("better than ridge", z, w["ic"] - reads["M0"].weekly["ic"],
                                     z0)):
             raw = summarise(x, draws)
-            out.append(test_row(f"{m} {name}", m, "ic", own, base, draws)
+            out.append(test_row(f"{m} {name}", m, "ic", own, base, draws, R["margins"][m])
                        | {"raw_mean": raw["mean"], "raw_t": raw["t"], "raw_p": raw["p"]})
         out.insert(-1, test_row(f"{m} top tenth after costs above zero", m, "top_net", w, None,
                                 draws))

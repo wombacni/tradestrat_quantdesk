@@ -182,6 +182,23 @@ One trial added by hand to each parent's line count (the register rows carry can
 - Forming pairs monthly is worse than yearly. Both routes to a locked read are closed; 2022 on stays unopened.
 - Fifth failure of pairs: the line is closed for these data. Details: `docs/research/next-level/results/pairs_range/RESULT.md`.
 
+### Learned models on small and mid caps, one and two weeks (25 Dec 2026)
+
+- `x_rs_short_models` (trees, a large network, a transformer on half-hour bars; parent `x_rs_short_map`): none of twelve tests passes.
+- All four models trail a ridge regression on the same numbers; their top tenths lose 0.24 to 0.41 points a week after costs.
+- Half-hour bars and refitting quarterly or monthly add nothing. The line of learned models on this universe is closed.
+- No rule proposed, no locked read. Details: `docs/research/next-level/results/x_rs_short_models/RESULT.md`.
+
+### Chart patterns and the chart engine, stage 1 (25 Dec 2026)
+
+- `chart_patterns`: none of the 86 tests about later prices passes (73 hand-written rules, 13 for networks and engine).
+- The engine sees forming patterns better than plain numbers do, in all four groups (geometry, not prices); early does not beat waiting.
+- Volume, candles, price levels: nothing shown. The direction of a break is forecast well, but not better than from plain numbers, and does not pay.
+- No book, no rule, no locked read. Stage 2 only on the owner's word (`docs/research/lines/high_return/notes/11_chart_engine_stage2.md`).
+- Found on the way: `ext/us_panel` marks almost every stock as `suspect` on 12 Aug 2019 and 9, 12, 16, 18 March 2020, real market-wide
+  moves. It affects every test on that panel; small here. Not changed; the owner decides whether the flag is revised.
+- Details and viewer: `docs/research/next-level/results/chart_patterns/CHART_PATTERNS.md`.
+
 ## How to resume (for a fresh session)
 
 `git fetch && gh pr list && git worktree list`. Read `DECISION.md`, then this file, then the newest file under
