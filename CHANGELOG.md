@@ -5,9 +5,12 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- Site build: a failed paper-book step now turns the run red after the site is deployed, so it is noticed; the site is still built.
 - Documentation brought up to date to 25 Dec 2026: where things stand (`docs/WORKPLAN.md`), lessons in the knowledge base, data index, hosting and paper-job timing.
 - Data (25 Dec 2026): the free minute-bar archive also covers the S&P 400 and 600 members (group `smid`, about 926 million bars; local, not published; `docs/DATA.md`).
 - Data (24 Dec 2026): daily bars of about 5,600 US names including dead ones, quarterly Russell and S&P 400/600 member lists, and MDAX/SDAX lists (the latter not usable for tests). Local, not published (`docs/research/next-level/data/INDEX.md`).
+- Data: plan and downloader for the Binance public archive (candles with taker-buy volume, signed trades, funding, open interest, depth; delisted coins kept), for the crypto research programme. No data in the repository.
+- Research note: how the chart engine could be made more advanced, and which order-book data is free (literature read on 25 Dec 2026).
 - Paper book: the check of the broker's positions after a close now knows exchange holidays, so a close run on a holiday still reconciles with the account.
 - **Chart patterns and a chart-reading engine (25 Dec 2026):** 37 chart patterns with volume, candles and price levels, three networks that read charts and an engine that forecasts forming patterns, tested on S&P 400 and 600 stocks to 2021. The engine sees patterns coming better than plain numbers do, but none of the 86 tests about later prices passes, and buying early does not beat waiting. No strategy follows. A local viewer shows how the engine reads a chart. `docs/research/next-level/results/chart_patterns/CHART_PATTERNS.md`.
 - **Learned models on smaller companies (25 Dec 2026):** boosted trees, a large network and a transformer on half-hour bars, tested on 2019 to 2021, do not rank S&P 400 and 600 stocks over one or two weeks better than a plain ridge regression, and their picks lose against stocks of the same liquidity; none of twelve tests passes and the line is closed. `docs/research/next-level/results/x_rs_short_models/RESULT.md`.
