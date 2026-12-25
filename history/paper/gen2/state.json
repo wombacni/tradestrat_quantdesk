@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated": "2026-12-24T18:54:21Z",
- "asof": "2026-12-23",
+ "updated": "2026-12-25T00:47:31Z",
+ "asof": "2026-12-24",
  "start": "2026-12-22",
  "generation": 2,
  "members": [
@@ -624,11 +624,11 @@
      "weight": 0.2
     },
     {
-     "symbol": "WDAY",
+     "symbol": "REGN",
      "weight": 0.2
     },
     {
-     "symbol": "REGN",
+     "symbol": "WDAY",
      "weight": 0.2
     },
     {
@@ -636,7 +636,7 @@
      "weight": 0.2
     },
     {
-     "symbol": "ADP",
+     "symbol": "ROP",
      "weight": 0.2
     }
    ],
@@ -647,28 +647,28 @@
    "signals": [
     {
      "symbol": "SPY",
-     "ibs": 0.98742138364781,
+     "ibs": 0.8192771084337389,
      "entry": false,
      "hold": false,
      "weight": 0.0
     },
     {
      "symbol": "QQQ",
-     "ibs": 0.9750130140551787,
+     "ibs": 0.5247311827957004,
      "entry": false,
      "hold": false,
      "weight": 0.0
     },
     {
      "symbol": "IWM",
-     "ibs": 1.0,
+     "ibs": 0.8047058823529315,
      "entry": false,
      "hold": false,
      "weight": 0.0
     },
     {
      "symbol": "DIA",
-     "ibs": 0.8884615384615315,
+     "ibs": 0.8606870229007602,
      "entry": false,
      "hold": false,
      "weight": 0.0
@@ -681,23 +681,23 @@
    "target": [
     {
      "symbol": "ACN",
-     "weight": 0.1956234961899858
+     "weight": 0.19478583130490104
     },
     {
      "symbol": "MRNA",
-     "weight": 0.1309562100411226
+     "weight": 0.13034073020959627
     },
     {
      "symbol": "OKTA",
-     "weight": 0.145526383052743
+     "weight": 0.1465387783558587
     },
     {
      "symbol": "PTC",
-     "weight": 0.16423976247622227
+     "weight": 0.16339646315375733
     },
     {
      "symbol": "VEEV",
-     "weight": 0.3636541482399263
+     "weight": 0.36493819697588675
     }
    ],
    "universe_size": 503
@@ -726,7 +726,7 @@
    "next_rebalance": "2026-12-31",
    "target": [
     {
-     "symbol": "AGG",
+     "symbol": "SPY",
      "weight": 1.0
     }
    ],
@@ -738,15 +738,15 @@
    "weights": [
     {
      "component": "meanrev_etf_opt",
-     "weight": 0.7781
+     "weight": 0.7768
     },
     {
      "component": "mom_rot_ndx100",
-     "weight": 0.1116
+     "weight": 0.1127
     },
     {
      "component": "mom_rot_sp500",
-     "weight": 0.1103
+     "weight": 0.1105
     }
    ]
   }
@@ -756,141 +756,141 @@
    {
     "rank": 1,
     "symbol": "MRNA",
-    "score": 2.5494560975908733,
-    "high_52w": 0.9372490524802509,
+    "score": 2.3801102457205014,
+    "high_52w": 0.9325650580310467,
     "in_book": true
    },
    {
     "rank": 2,
-    "symbol": "WDAY",
-    "score": 0.5476839854665294,
-    "high_52w": 0.7375170209478218,
+    "symbol": "REGN",
+    "score": 0.5630426075859618,
+    "high_52w": 0.9896556550758496,
     "in_book": true
    },
    {
     "rank": 3,
-    "symbol": "REGN",
-    "score": 0.522723183778725,
-    "high_52w": 0.9838374934330573,
+    "symbol": "WDAY",
+    "score": 0.44295948030438703,
+    "high_52w": 0.7568645020203896,
     "in_book": true
    },
    {
     "rank": 4,
     "symbol": "PLTR",
-    "score": 0.48559714363198014,
-    "high_52w": 0.9941640698259111,
+    "score": 0.4272557534775292,
+    "high_52w": 0.9957426482819611,
     "in_book": true
    },
    {
     "rank": 5,
-    "symbol": "ADP",
-    "score": 0.4055912600440301,
-    "high_52w": 0.9766939273005887,
+    "symbol": "ROP",
+    "score": 0.4154971185168215,
+    "high_52w": 0.9178999901738072,
     "in_book": true
    },
    {
     "rank": 6,
-    "symbol": "MSFT",
-    "score": 0.40118566779769327,
-    "high_52w": 0.8296131887283839,
+    "symbol": "GILD",
+    "score": 0.40205015249681186,
+    "high_52w": 0.9208222402762193,
     "in_book": false
    },
    {
     "rank": 7,
-    "symbol": "GILD",
-    "score": 0.38526164261010276,
-    "high_52w": 0.9131548258712631,
+    "symbol": "ADP",
+    "score": 0.3991456107245446,
+    "high_52w": 0.9926023065428288,
     "in_book": false
    },
    {
     "rank": 8,
-    "symbol": "ROP",
-    "score": 0.38509878790971097,
-    "high_52w": 0.9067543861931706,
+    "symbol": "AMGN",
+    "score": 0.3380491395381158,
+    "high_52w": 0.9816421066239586,
     "in_book": false
    },
    {
     "rank": 9,
-    "symbol": "ADSK",
-    "score": 0.3457545331826193,
-    "high_52w": 0.7163960932881693,
+    "symbol": "MSFT",
+    "score": 0.33529286822059445,
+    "high_52w": 0.8411864442212117,
     "in_book": false
    },
    {
     "rank": 10,
     "symbol": "CTAS",
-    "score": 0.32932033879999545,
-    "high_52w": 0.9848630383841518,
+    "score": 0.3197496371345834,
+    "high_52w": 0.9988625666954535,
     "in_book": false
    },
    {
     "rank": 11,
-    "symbol": "PYPL",
-    "score": 0.3066646513896367,
-    "high_52w": 0.9100504201722037,
+    "symbol": "ADSK",
+    "score": 0.3028635692707915,
+    "high_52w": 0.7259236802234491,
     "in_book": false
    },
    {
     "rank": 12,
-    "symbol": "AMGN",
-    "score": 0.28754873544237025,
-    "high_52w": 0.9763675675770842,
+    "symbol": "TRI",
+    "score": 0.2950238400245757,
+    "high_52w": 0.8009744510385775,
     "in_book": false
    },
    {
     "rank": 13,
-    "symbol": "TRI",
-    "score": 0.2811022203160449,
-    "high_52w": 0.7905497767939501,
+    "symbol": "IDXX",
+    "score": 0.2911695686125906,
+    "high_52w": 1.0,
     "in_book": false
    },
    {
     "rank": 14,
-    "symbol": "AAPL",
-    "score": 0.27074880581093885,
-    "high_52w": 0.9550677316751327,
+    "symbol": "PYPL",
+    "score": 0.2713646209661247,
+    "high_52w": 0.922147865001701,
     "in_book": false
    },
    {
     "rank": 15,
     "symbol": "GEHC",
-    "score": 0.25348807832659737,
-    "high_52w": 0.8985814667429406,
+    "score": 0.25627856983898445,
+    "high_52w": 0.9050599789821874,
     "in_book": false
    },
    {
     "rank": 16,
-    "symbol": "IDXX",
-    "score": 0.23800774229424837,
-    "high_52w": 0.9992826822229206,
+    "symbol": "AAPL",
+    "score": 0.24971681964222547,
+    "high_52w": 0.9641044379693682,
     "in_book": false
    },
    {
     "rank": 17,
     "symbol": "CRWD",
-    "score": 0.2316805051388604,
-    "high_52w": 0.9218605064478045,
+    "score": 0.20304093644635923,
+    "high_52w": 0.9310766272941808,
     "in_book": false
    },
    {
     "rank": 18,
     "symbol": "ABNB",
-    "score": 0.22610657405567158,
-    "high_52w": 0.9637795595985073,
+    "score": 0.19119265112554018,
+    "high_52w": 0.9691338326361548,
     "in_book": false
    },
    {
     "rank": 19,
-    "symbol": "PANW",
-    "score": 0.20587531847496865,
-    "high_52w": 1.0,
+    "symbol": "COST",
+    "score": 0.18191838087550338,
+    "high_52w": 0.951829817393848,
     "in_book": false
    },
    {
     "rank": 20,
-    "symbol": "SHOP",
-    "score": 0.20318939031624672,
-    "high_52w": 0.9958709659182918,
+    "symbol": "PAYX",
+    "score": 0.1757998490082444,
+    "high_52w": 0.8957906527503227,
     "in_book": false
    }
   ],
@@ -898,224 +898,224 @@
    {
     "rank": 1,
     "symbol": "MRNA",
-    "score": 2.5494560975908733,
-    "high_52w": 0.9372490524802509,
+    "score": 2.3801102457205014,
+    "high_52w": 0.9325650580310467,
     "in_book": true
    },
    {
     "rank": 2,
     "symbol": "ACN",
-    "score": 0.8023171434257135,
-    "high_52w": 0.7982834315569515,
+    "score": 0.837491043553223,
+    "high_52w": 0.8049507543641875,
     "in_book": true
    },
    {
     "rank": 3,
     "symbol": "PTC",
-    "score": 0.7414481980055252,
-    "high_52w": 0.997612995250014,
+    "score": 0.693743500971673,
+    "high_52w": 1.0,
     "in_book": true
    },
    {
     "rank": 4,
-    "symbol": "OKTA",
-    "score": 0.7296662341466642,
-    "high_52w": 0.9952621318283936,
+    "symbol": "VEEV",
+    "score": 0.5967553346323844,
+    "high_52w": 0.8493684919051049,
     "in_book": true
    },
    {
     "rank": 5,
-    "symbol": "VEEV",
-    "score": 0.699455913364674,
-    "high_52w": 0.8428367440926751,
+    "symbol": "OKTA",
+    "score": 0.5941422357834076,
+    "high_52w": 0.9926777923002561,
     "in_book": true
    },
    {
     "rank": 6,
-    "symbol": "CRL",
-    "score": 0.5902402288983277,
-    "high_52w": 0.9378622846638421,
+    "symbol": "SN",
+    "score": 0.5777393731635034,
+    "high_52w": 0.9307420900364957,
     "in_book": false
    },
    {
     "rank": 7,
-    "symbol": "SN",
-    "score": 0.5776687818541228,
-    "high_52w": 0.9259357131645756,
+    "symbol": "REGN",
+    "score": 0.5630426075859618,
+    "high_52w": 0.9896556550758496,
     "in_book": false
    },
    {
     "rank": 8,
-    "symbol": "WDAY",
-    "score": 0.5476839854665294,
-    "high_52w": 0.7375170209478218,
+    "symbol": "CRL",
+    "score": 0.5579606251810545,
+    "high_52w": 0.9579367001662198,
     "in_book": false
    },
    {
     "rank": 9,
-    "symbol": "REGN",
-    "score": 0.522723183778725,
-    "high_52w": 0.9838374934330573,
+    "symbol": "CTSH",
+    "score": 0.5402628523527115,
+    "high_52w": 0.7157956829128923,
     "in_book": false
    },
    {
     "rank": 10,
-    "symbol": "CTSH",
-    "score": 0.5126429810519813,
-    "high_52w": 0.704936007381114,
+    "symbol": "CBOE",
+    "score": 0.5008752919671673,
+    "high_52w": 0.9604620170208864,
     "in_book": false
    },
    {
     "rank": 11,
-    "symbol": "FDS",
-    "score": 0.5019517223536669,
-    "high_52w": 0.8850064277361717,
+    "symbol": "WDAY",
+    "score": 0.44295948030438703,
+    "high_52w": 0.7568645020203896,
     "in_book": false
    },
    {
     "rank": 12,
     "symbol": "PLTR",
-    "score": 0.48559714363198014,
-    "high_52w": 0.9941640698259111,
+    "score": 0.4272557534775292,
+    "high_52w": 0.9957426482819611,
     "in_book": false
    },
    {
     "rank": 13,
-    "symbol": "CBOE",
-    "score": 0.4517725179742511,
-    "high_52w": 0.9597674936364795,
+    "symbol": "BDX",
+    "score": 0.4193009665244496,
+    "high_52w": 0.9649243916811268,
     "in_book": false
    },
    {
     "rank": 14,
-    "symbol": "TYL",
-    "score": 0.4469031155636827,
-    "high_52w": 0.876387204654543,
+    "symbol": "ICE",
+    "score": 0.4166926282332999,
+    "high_52w": 0.9909316572626842,
     "in_book": false
    },
    {
     "rank": 15,
-    "symbol": "BDX",
-    "score": 0.4315660528809464,
-    "high_52w": 0.9568383118840641,
+    "symbol": "ROP",
+    "score": 0.4154971185168215,
+    "high_52w": 0.9178999901738072,
     "in_book": false
    },
    {
     "rank": 16,
-    "symbol": "MPC",
-    "score": 0.41847870615340055,
-    "high_52w": 0.7542418667249118,
+    "symbol": "MCK",
+    "score": 0.4135189019664631,
+    "high_52w": 0.9898419872047183,
     "in_book": false
    },
    {
     "rank": 17,
-    "symbol": "P",
-    "score": 0.40898310358948686,
-    "high_52w": 0.8867299570553113,
+    "symbol": "CME",
+    "score": 0.40589025914836196,
+    "high_52w": 0.9988923167934205,
     "in_book": false
    },
    {
     "rank": 18,
-    "symbol": "ADP",
-    "score": 0.4055912600440301,
-    "high_52w": 0.9766939273005887,
+    "symbol": "MPC",
+    "score": 0.40567367388791764,
+    "high_52w": 0.757157677769148,
     "in_book": false
    },
    {
     "rank": 19,
-    "symbol": "LH",
-    "score": 0.40181246324175723,
-    "high_52w": 0.9827371671840075,
+    "symbol": "GILD",
+    "score": 0.40205015249681186,
+    "high_52w": 0.9208222402762193,
     "in_book": false
    },
    {
     "rank": 20,
-    "symbol": "MSFT",
-    "score": 0.40118566779769327,
-    "high_52w": 0.8296131887283839,
+    "symbol": "TYL",
+    "score": 0.4011209197898724,
+    "high_52w": 0.887128226615969,
     "in_book": false
    }
   ]
  },
  "model": {
   "mom_rot_ndx100": {
-   "asof": "2026-12-23",
-   "nav": 99.95,
+   "asof": "2026-12-24",
+   "nav": 101.06403,
    "holdings": [
     {
      "symbol": "ADP",
-     "weight": 0.2
+     "weight": 0.201
     },
     {
      "symbol": "MRNA",
-     "weight": 0.2
+     "weight": 0.1968
     },
     {
      "symbol": "REGN",
-     "weight": 0.2
+     "weight": 0.199
     },
     {
      "symbol": "ROP",
-     "weight": 0.2
+     "weight": 0.2002
     },
     {
      "symbol": "WDAY",
-     "weight": 0.2
+     "weight": 0.203
     }
    ]
   },
   "meanrev_etf_opt": {
-   "asof": "2026-12-23",
+   "asof": "2026-12-24",
    "nav": 100.0,
    "holdings": []
   },
   "mom_rot_sp500": {
-   "asof": "2026-12-23",
-   "nav": 99.95,
+   "asof": "2026-12-24",
+   "nav": 100.33505,
    "holdings": [
     {
      "symbol": "ACN",
-     "weight": 0.1949
+     "weight": 0.1958
     },
     {
      "symbol": "MRNA",
-     "weight": 0.1299
+     "weight": 0.1288
     },
     {
      "symbol": "OKTA",
-     "weight": 0.1462
+     "weight": 0.1453
     },
     {
      "symbol": "PTC",
-     "weight": 0.1642
+     "weight": 0.164
     },
     {
      "symbol": "VEEV",
-     "weight": 0.3648
+     "weight": 0.3662
     }
    ]
   },
   "mom_rot_sectors": {
-   "asof": "2026-12-23",
-   "nav": 99.95,
+   "asof": "2026-12-24",
+   "nav": 100.6453,
    "holdings": [
     {
      "symbol": "IBB",
-     "weight": 0.3333
+     "weight": 0.3318
     },
     {
      "symbol": "XLE",
-     "weight": 0.3333
+     "weight": 0.3339
     },
     {
      "symbol": "XLV",
-     "weight": 0.3333
+     "weight": 0.3342
     }
    ]
   },
   "dual_momentum_etf": {
-   "asof": "2026-12-23",
-   "nav": 99.95,
+   "asof": "2026-12-24",
+   "nav": 99.960481,
    "holdings": [
     {
      "symbol": "AGG",
@@ -1124,20 +1124,20 @@
    ]
   },
   "portfolio_core": {
-   "asof": "2026-12-23",
-   "nav": 99.95,
+   "asof": "2026-12-24",
+   "nav": 100.1168,
    "holdings": [
     {
      "symbol": "ACN",
-     "weight": 0.0215
+     "weight": 0.0216
     },
     {
      "symbol": "ADP",
-     "weight": 0.0223
+     "weight": 0.0226
     },
     {
      "symbol": "MRNA",
-     "weight": 0.0366
+     "weight": 0.0364
     },
     {
      "symbol": "OKTA",
@@ -1149,167 +1149,167 @@
     },
     {
      "symbol": "REGN",
-     "weight": 0.0223
+     "weight": 0.0224
     },
     {
      "symbol": "ROP",
-     "weight": 0.0223
+     "weight": 0.0226
     },
     {
      "symbol": "VEEV",
-     "weight": 0.0402
+     "weight": 0.0405
     },
     {
      "symbol": "WDAY",
-     "weight": 0.0223
+     "weight": 0.0229
     }
    ]
   }
  },
  "alpaca": {
   "mom_rot_ndx100": {
-   "asof": "2026-12-23",
-   "nav": 100.0309,
-   "sleeve_equity": 16671.817,
+   "asof": "2026-12-24",
+   "nav": 101.09206,
+   "sleeve_equity": 16848.677,
    "holdings": [
     {
      "symbol": "ADP",
      "qty": 10.0,
-     "weight": 0.1874420766494738
+     "weight": 0.18849550996668202
     },
     {
      "symbol": "MRNA",
      "qty": 13.0,
-     "weight": 0.1965928450704226
+     "weight": 0.19355703761990156
     },
     {
      "symbol": "REGN",
      "qty": 3.0,
-     "weight": 0.18774317745096036
+     "weight": 0.1868710539882078
     },
     {
      "symbol": "ROP",
      "qty": 7.0,
-     "weight": 0.18753085536741812
+     "weight": 0.18784323743518186
     },
     {
      "symbol": "WDAY",
      "qty": 20.0,
-     "weight": 0.19526366474927231
+     "weight": 0.19828262276751202
     }
    ]
   },
   "meanrev_etf_opt": {
-   "asof": "2026-12-23",
-   "nav": 99.999998,
+   "asof": "2026-12-24",
+   "nav": 99.999996,
    "sleeve_equity": 16666.667,
    "holdings": []
   },
   "mom_rot_sp500": {
-   "asof": "2026-12-23",
-   "nav": 100.06588,
-   "sleeve_equity": 16677.646,
+   "asof": "2026-12-24",
+   "nav": 100.44478,
+   "sleeve_equity": 16740.797,
    "holdings": [
     {
      "symbol": "ACN",
      "qty": 14.0,
-     "weight": 0.1879437896364438
+     "weight": 0.18879865296112863
     },
     {
      "symbol": "MRNA",
      "qty": 8.0,
-     "weight": 0.1209379285864144
+     "weight": 0.1198795974219634
     },
     {
      "symbol": "OKTA",
      "qty": 10.0,
-     "weight": 0.13855073271384866
+     "weight": 0.13766967081716788
     },
     {
      "symbol": "PTC",
      "qty": 13.0,
-     "weight": 0.153114528560275
+     "weight": 0.15293298352153015
     },
     {
      "symbol": "VEEV",
      "qty": 22.0,
-     "weight": 0.3591597853978182
+     "weight": 0.36057782120062
     }
    ]
   },
   "mom_rot_sectors": {
-   "asof": "2026-12-23",
-   "nav": 100.32472,
-   "sleeve_equity": 16720.787,
+   "asof": "2026-12-24",
+   "nav": 101.02024,
+   "sleeve_equity": 16836.707,
    "holdings": [
     {
      "symbol": "IBB",
      "qty": 25.0,
-     "weight": 0.3311297506820449
+     "weight": 0.3296814495543827
     },
     {
      "symbol": "XLE",
      "qty": 90.0,
-     "weight": 0.33124039450998694
+     "weight": 0.33184637380664295
     },
     {
      "symbol": "XLV",
      "qty": 31.0,
-     "weight": 0.3332713842782588
+     "weight": 0.3341437175068564
     }
    ]
   },
   "dual_momentum_etf": {
-   "asof": "2026-12-23",
-   "nav": 100.14616,
-   "sleeve_equity": 16691.026,
+   "asof": "2026-12-24",
+   "nav": 100.1566,
+   "sleeve_equity": 16692.767,
    "holdings": [
     {
      "symbol": "AGG",
      "qty": 174.0,
-     "weight": 0.9943139218700351
+     "weight": 0.9943144772702349
     }
    ]
   },
   "portfolio_core": {
-   "asof": "2026-12-23",
-   "nav": 99.990458,
-   "sleeve_equity": 16665.077,
+   "asof": "2026-12-24",
+   "nav": 100.10068,
+   "sleeve_equity": 16683.447,
    "holdings": [
     {
      "symbol": "ACN",
      "qty": 1.0,
-     "weight": 0.013434681363287336
+     "weight": 0.01353197540693095
     },
     {
      "symbol": "ADP",
      "qty": 1.0,
-     "weight": 0.018751788545591477
+     "weight": 0.01903623371944003
     },
     {
      "symbol": "MRNA",
      "qty": 1.0,
-     "weight": 0.015128642676969778
+     "weight": 0.01503646102692996
     },
     {
      "symbol": "OKTA",
      "qty": 1.0,
-     "weight": 0.013865522933030476
+     "weight": 0.013814291568205487
     },
     {
      "symbol": "PTC",
      "qty": 1.0,
-     "weight": 0.011786923797338665
+     "weight": 0.011804515124566659
     },
     {
      "symbol": "VEEV",
      "qty": 2.0,
-     "weight": 0.03267551527228729
+     "weight": 0.032892483775422726
     },
     {
      "symbol": "WDAY",
      "qty": 2.0,
-     "weight": 0.019534263690766135
+     "weight": 0.02002463798831654
     }
    ]
   }

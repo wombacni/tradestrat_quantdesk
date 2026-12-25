@@ -6,7 +6,7 @@ import { viz, mountViz, redrawViz } from "./viz.js";
 import { esc, cls, tip, longDate, tzParts, zonedToUtc, HOME_TZ } from "./util.js";
 import { loadMarket, loadHistory, loadRadar, findMarket, srcLines, srcFlags, usNote } from "./market-data.js";
 import { leadCandidates, priceTime } from "./lead.js";
-import { exchangeStatus, sessionsNear, nowMs } from "./exchanges.js";
+import { exchangeStatus, sessionsNear, holidayLines, calendarReady, nowMs } from "./exchanges.js";
 import { sparkTile, normalMeter, rangesTile, rotationTile } from "./charts.js";
 import { movesTile, sectorsTile, stocksTile, volTile, hoursTile, gauge, px } from "./charts-markets.js";
 import { readings, kindWord, QUIET } from "./readings-view.js";
@@ -218,7 +218,7 @@ function hoursBox() {
     key: "hours", title: "Trading hours", size: "wide", phone: [2, 3], at: [1, 9], cls: "deep", href: "#/markets/hours",
     label: `Trading hours, ${openText(n)}`,
     right: `<span class="mk-open mono${n > 0 ? " up" : ""}">${openText(n)}</span>`,
-    body: viz((w, h) => { const d = lanes(nowMs()); return hoursTile(w, h, d.list, d.now); }),
+    body: `<p class="ex-hol">${esc(holidayLines(exchangeStatus(nowMs()))[0] || "")}</p>` + viz((w, h) => { const d = lanes(nowMs()); return hoursTile(w, h, d.list, d.now); }),
   });
 }
 
@@ -227,6 +227,7 @@ function refreshHours(el) {
   out.textContent = openText(n);
   out.classList.toggle("up", n > 0);
   el.querySelector("a.tt").setAttribute("aria-label", `Trading hours, ${openText(n)}`);
+  el.querySelector(".ex-hol").textContent = holidayLines(exchangeStatus(nowMs()))[0] || "";
   redrawViz(el);
 }
 
@@ -249,6 +250,7 @@ export function initMarketsBoard() {
       const range = m && findMarket(m, "^NDX") && part("range"), stocks = part("stocks"), hours = part("hours");
       if (range) fillRange(range, findMarket(m, "^NDX")).catch(quiet(range));
       if (stocks) fillStocks(stocks, m?.synthetic).catch(quiet(stocks));
+      calendarReady.then(() => { if (hours?.isConnected) refreshHours(hours); });
       const timer = setInterval(() => { if (hours.isConnected) refreshHours(hours); else clearInterval(timer); }, 30000);
     },
   });

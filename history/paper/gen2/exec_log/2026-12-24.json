@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "generation": 2,
+ "date": "2026-12-24",
+ "decision_time": "2026-12-24T12:38:34.756076567-05:00",
+ "window": {
+  "missed": false,
+  "reason": null
+ },
+ "symbols": {},
+ "orders": [],
+ "dividends": [],
+ "fees": [],
+ "backtest_trades": []
+}

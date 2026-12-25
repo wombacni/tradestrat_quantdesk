@@ -1,3 +1,4 @@
 date,ret,nav,gross_ret,cost,turnover,exposure,n_pos,holdings,sub,generation,version,signal_src
 2026-12-22,-0.0005,99.95,0,0.0005,1,1,1,AGG:1.0000,,2,1,daily
 2026-12-23,0,99.95,0,0,0,1,1,AGG:1.0000,,2,1,daily
+2026-12-24,0.00010486618,99.960481,0.00010486618,0,0,1,1,AGG:1.0000,,2,1,daily
