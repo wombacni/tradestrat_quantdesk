@@ -283,4 +283,15 @@ One entry of the line `technical`; 91 tests named. The learning rate (two values
 That is above the cap of 8 hours and was accepted by the lead on 25 Dec; nothing is cut. The number of epochs is an assumption (early stopping decides; the cap is 12) and other jobs were running. Were it to come to about 8 hours, this would be cut, in this order, by amendment before the run: the quarterly refits of L2 (1.1 h), the 60-session picture
 without pre-training (0.9 h), two of the five seeds of the 60-session picture (0.9 h). None of them touches a test but the last, which makes L1 a little noisier. Every finished fit is stored at once, so the run can also be split over two nights. The noise check is separate.
 
+**Counted on the real data before the freeze (25 December 2026; signals only, no outcome was read).** Events that count
+(eligible stock, development days, after the cool-down), 2017 to 2021: base 22,904; symmetrical triangle 10,764; rising wedge
+10,536; falling wedge 5,398; rounding bottom 4,187; triangle 3,579; break 3,281; engulfing 3,147; rejection 2,541; channel up
+2,280; descending triangle 2,237; rectangle 2,124; morning star 2,055; double bottom 1,958; breakaway gap 1,906; double top
+1,776; air above 1,710; hammer 1,468; inverse head and shoulders 925; triple bottom 913; head and shoulders 847; triple top 785;
+selling climax 720; bounce 671; buying climax 590; quiet surge 306; three soldiers 279; bear flag 238; flag 221; pennant 146;
+**cup 91** (below the floor of 100: its tests count as p = 1); the directionless ones: narrowest range of seven 73,060, inside
+bar 65,336, outside bar 59,235, doji 22,744, filled gap 9,884; controls: leaves the volume zone 36,968, round number quiet
+31,839, with a surge 11,094. Groups: continuation 5,801, reversal 18,146, range 27,366, bearish 22,377. Half-hour bars exist
+for 1,358 of 1,361 series and for every eligible stock-day counted. No threshold was changed after this count.
+
 **Code.** `scripts/nl/tests_chart_patterns/`, `config/research/chart_patterns.yaml`.
