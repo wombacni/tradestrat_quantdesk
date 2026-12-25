@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-25T02:46:15Z",
+ "updated": "2026-12-25T21:52:08Z",
  "asof": "2026-12-24",
  "start": "2026-12-22",
  "generation": 2,
@@ -612,7 +612,7 @@
   "ZBRA",
   "ZTS"
  ],
- "members_source": "wikipedia",
+ "members_source": "state.json of 2026-12-24",
  "rates_source": "FRED DTB3",
  "signals": {
   "mom_rot_ndx100": {
@@ -681,7 +681,7 @@
    "target": [
     {
      "symbol": "ACN",
-     "weight": 0.19478583130490104
+     "weight": 0.19478583130490096
     },
     {
      "symbol": "MRNA",
@@ -763,7 +763,7 @@
    {
     "rank": 2,
     "symbol": "REGN",
-    "score": 0.5630427586513505,
+    "score": 0.5630426075859618,
     "high_52w": 0.9896556550758496,
     "in_book": true
    },
@@ -798,7 +798,7 @@
    {
     "rank": 7,
     "symbol": "ADP",
-    "score": 0.3991456107245446,
+    "score": 0.39914570741750643,
     "high_52w": 0.9926023065428288,
     "in_book": false
    },
@@ -834,7 +834,7 @@
     "rank": 12,
     "symbol": "TRI",
     "score": 0.2950238400245757,
-    "high_52w": 0.8009744031404026,
+    "high_52w": 0.8009743552422335,
     "in_book": false
    },
    {
@@ -855,7 +855,7 @@
     "rank": 15,
     "symbol": "GEHC",
     "score": 0.25627856983898445,
-    "high_52w": 0.9050599005005496,
+    "high_52w": 0.9050599789821874,
     "in_book": false
    },
    {
@@ -906,7 +906,7 @@
     "rank": 2,
     "symbol": "ACN",
     "score": 0.837491043553223,
-    "high_52w": 0.8049507543641875,
+    "high_52w": 0.804950929539053,
     "in_book": true
    },
    {
@@ -940,7 +940,7 @@
    {
     "rank": 7,
     "symbol": "REGN",
-    "score": 0.5630427586513505,
+    "score": 0.5630426075859618,
     "high_52w": 0.9896556550758496,
     "in_book": false
    },
@@ -955,7 +955,7 @@
     "rank": 9,
     "symbol": "CTSH",
     "score": 0.5402628523527115,
-    "high_52w": 0.7157957473756787,
+    "high_52w": 0.7157956829128923,
     "in_book": false
    },
    {
@@ -1010,14 +1010,14 @@
    {
     "rank": 17,
     "symbol": "CME",
-    "score": 0.4058901612267154,
+    "score": 0.40589025914836196,
     "high_52w": 0.9988923167934205,
     "in_book": false
    },
    {
     "rank": 18,
     "symbol": "MPC",
-    "score": 0.40567375877958556,
+    "score": 0.40567367388791764,
     "high_52w": 0.757157677769148,
     "in_book": false
    },
