@@ -82,6 +82,12 @@ lowest third are covered, that third is reported as "minute blocks not measurabl
 *The minute archive is being extended* for the companies it lacks (about 1,580 of 1,788). Its version code does not exist yet. Before the
 run an amendment writes the code into the config and into this file's dataset line; nothing else may change with it.
 
+*Counted before any outcome was read (25 December 2026, with the complete minute archive):* about 900 eligible stocks a day; half-hour
+bars on 98.5% to 100% of eligible stock-days in every liquidity third and year, so the lowest third is measurable; 3 of 1,361 series
+have no minute file. One of the 252 event days, 12 August 2019, has only 95 eligible stocks, because the panel marks most closes of
+that day as doubtful (a known fault of the vendor's closes on five days). It stays an event day with the few stocks it has; the run
+stops only if more than three event days have fewer than a third of the usual number of eligible stocks.
+
 *Liquidity thirds:* by median dollar volume of the 63 sessions to t-1, among the eligible of the day.
 
 ## 2. The two lines
