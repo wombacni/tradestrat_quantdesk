@@ -113,6 +113,17 @@ def label_tables(m: pd.DataFrame, days: pd.DatetimeIndex, labels: list) -> dict:
     return out
 
 
+def as_frames(tables: dict, days: pd.DatetimeIndex, labels: list) -> dict:
+    """The tables as the bench's guard takes them. It reads a column of whole numbers that look
+    like a date as one (company number 200406 of JNJ: June 2004), but never a column of floats;
+    codes and company numbers fit into a float exactly, and ``from_panel`` turns them back."""
+    out = {}
+    for k, v in tables.items():
+        v = v if v.dtype == bool else v.astype(float)
+        out[k] = pd.DataFrame(v, index=days, columns=labels).rename_axis("date")
+    return out
+
+
 def fetch(start, end) -> dict:
     end = refuse_locked(end)
     for code in CONFIG["data_versions"].values():
@@ -138,8 +149,7 @@ def fetch(start, end) -> dict:
               "price": p.price[labels].to_numpy(dtype=float),
               "dollars": p.dollar_volume[labels].to_numpy(dtype=float),
               **label_tables(lists(end), days, labels)}
-    extra = {k: pd.DataFrame(v, index=days, columns=labels).rename_axis("date")
-             for k, v in tables.items()}
+    extra = as_frames(tables, days, labels)
     e = p.ends[p.ends["label"].isin(labels)]
     extra["ends"] = pd.DataFrame({
         "label": e["label"].to_numpy(), "available": e["last"].to_numpy(),

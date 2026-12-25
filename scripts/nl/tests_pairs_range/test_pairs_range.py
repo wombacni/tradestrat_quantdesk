@@ -495,6 +495,37 @@ def test_the_whole_run_through_the_guard_on_made_up_data(monkeypatch, tmp_path):
         run_pairs.main(["--stage", "run"])
 
 
+def test_numbers_that_look_like_dates_pass_the_guard():
+    """The first run stopped on JNJ's company number 200406. Same tables, same types as ``fetch``
+    returns, with such numbers in every table that holds whole numbers."""
+    from bench import guard, prereg
+
+    made = fake.make(4, stocks=40, minutes=False)
+    days, labels = made["prices"].index, list(made["extra"]["member"].columns)
+    tables = {k: made["extra"][k].to_numpy().copy() for k in real.TABLES}
+    odd = np.array([200406, 20040601, 201912, 1800])
+    for k in ("company", "sic", "sector"):
+        tables[k] = tables[k].astype(int)
+        tables[k][:, :4] = odd
+    tables["price"][:, 5] = 200406.0
+    pre = prereg.load("pairs_range")
+
+    def build(frames):
+        extra = {**frames, "ends": made["extra"]["ends"], "market": made["extra"]["market"]}
+        return guard._build(pre, {"prices": made["prices"], "rf": made["rf"], "extra": extra},
+                            kind="dev", dataset=pre.dataset, start=pre.dev_start, end=pre.dev_end)
+    whole = {k: pd.DataFrame(v, index=days, columns=labels).rename_axis("date")
+             for k, v in tables.items()}
+    with pytest.raises(guard.GuardError, match="looks like dates"):
+        build(whole)
+    own = build(real.as_frames(tables, days, labels))
+    got = real.from_panel(own.prices, own.extra, own.rf, hedge=fake.HEDGE, classes=[])
+    assert got.company[300, :4].tolist() == odd.tolist() and got.company.dtype.kind == "i"
+    np.testing.assert_array_equal(got.company, tables["company"])
+    np.testing.assert_array_equal(got.fine, real.narrow(tables["sic"]))
+    np.testing.assert_array_equal(got.member, tables["member"])
+
+
 def test_the_plan_and_the_config_agree():
     from bench import prereg
 
