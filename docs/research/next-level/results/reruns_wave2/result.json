@@ -1,0 +1,2251 @@
+{
+ "id": "reruns_wave2",
+ "prereg_sha256": "6a1d7ffb54d352e70ff09aff6b9bedbfac122aa5f8b69a205f983e80efdbd1e8",
+ "frozen_commit": "92e244a32d22ebb220f397c2faa3b0b3a6b2cb8f",
+ "code": {
+  "commit": "4993d76aba560488d462405271c9cf108c0df8f6",
+  "uncommitted": []
+ },
+ "data_versions": {
+  "us_panel": "us_panel@0d9b2563",
+  "alpaca_daily": "alpaca_daily@57e2efb8",
+  "daily": "daily@705ab3f5",
+  "rates": "rates@31550498",
+  "us_stocks_delisted": "us_stocks_delisted@720612c3",
+  "meta/universe.csv": "2d036751ff4ad7a4",
+  "ext/sec_fundamentals/raw/ZipLime__earnings-calendar/data/earnings/part-00000.parquet": "4cb9ecfb8caf87c3",
+  "ext/sec_fundamentals/raw/ZipLime__security-master/data/identifiers/part-00000.parquet": "75185af3f1dbe8d9",
+  "ext/sec_fundamentals/raw/ZipLime__sec-8k-events/data/items/*.parquet": "34284c2c8c151861"
+ },
+ "reruns": {
+  "sector_rel_resid_mom_d1": {
+   "parent": "sector_rel_resid_mom",
+   "window": [
+    "2017-02-02",
+    "2026-12-11"
+   ],
+   "coverage": {
+    "unpriced_member_days": {
+     "2016": [
+      23311,
+      1299
+     ],
+     "2017": [
+      19348,
+      1140
+     ],
+     "2018": [
+      16693,
+      799
+     ],
+     "2019": [
+      13912,
+      512
+     ],
+     "2020": [
+      11421,
+      357
+     ],
+     "2021": [
+      10090,
+      259
+     ],
+     "2022": [
+      8364,
+      46
+     ],
+     "2023": [
+      6276,
+      13
+     ],
+     "2024": [
+      5087,
+      8
+     ],
+     "2025": [
+      3468,
+      109
+     ],
+     "2026": [
+      1734,
+      337
+     ]
+    },
+    "unpriced_total": [
+     119704,
+     4879
+    ],
+    "gaps": 131,
+    "names_added": 118,
+    "verdicts": {
+     "same": 80,
+     "same, lists only": 37,
+     "not in the panel": 6,
+     "short hole": 6,
+     "not on the lists of the time": 1,
+     "same, returns only": 1
+    },
+    "verdict_days": {
+     "not in the panel": 3985,
+     "not on the lists of the time": 691,
+     "same": 103089,
+     "same, lists only": 10187,
+     "same, returns only": 1706,
+     "short hole": 46
+    },
+    "left_out": [
+     "AABA 2016-01-04 to 2017-06-16: not in the panel",
+     "AGN 2016-01-04 to 2020-05-11: not in the panel",
+     "ANDV 2016-01-04 to 2018-09-28: not on the lists of the time",
+     "BHGE 2016-01-04 to 2017-06-30: not in the panel",
+     "INFO 2017-06-02 to 2022-03-01: not in the panel",
+     "MON 2016-01-04 to 2018-06-06: not in the panel",
+     "PSKY 2025-08-08 to 2026-12-11: not in the panel"
+    ],
+    "returns_only": [
+     "NLSN"
+    ],
+    "lists_only": [
+     "ADT",
+     "ARG",
+     "BCR",
+     "BXLT",
+     "CAM",
+     "CPGX",
+     "CSRA",
+     "CVC",
+     "DD",
+     "DNB",
+     "DO",
+     "EMC",
+     "ESV",
+     "FTR",
+     "GAS",
+     "GGP",
+     "GMCR",
+     "HAR",
+     "HOT",
+     "LLTC",
+     "LM",
+     "LVLT",
+     "MJN",
+     "MNK",
+     "PCL",
+     "POM",
+     "RAI",
+     "SE",
+     "SNDK",
+     "SNI",
+     "SPLS",
+     "STJ",
+     "TE",
+     "TWC",
+     "TWX",
+     "WFM",
+     "XL"
+    ],
+    "sectors": {
+     "added": 118,
+     "sector_on_all_member_days": 110,
+     "on_some": 2,
+     "on_none": [
+      "ADT@2016",
+      "CAM",
+      "GMCR",
+      "PCL",
+      "POM",
+      "SNDK@2016"
+     ],
+     "member_days": 114822,
+     "member_days_with_a_sector": 113623,
+     "labelled_by_hand": [
+      "CSRA",
+      "FOX",
+      "FOXA@2019",
+      "FRC",
+      "HAR",
+      "LLTC",
+      "SBNY",
+      "SCG",
+      "SE",
+      "SNI",
+      "STJ"
+     ],
+     "by_sector": {
+      "Information Technology": 18,
+      "Health Care": 17,
+      "Communication": 16,
+      "Energy": 15,
+      "Financials": 10,
+      "Industrials": 9,
+      "Consumer Discretionary": 9,
+      "Consumer Staples": 7,
+      "Utilities": 5,
+      "Real Estate": 3,
+      "Materials": 3
+     }
+    }
+   },
+   "paths": {
+    "B": {
+     "first": "2017-02-02",
+     "last": "2026-12-11",
+     "days": 2479,
+     "return_a_year": 0.12230409020517552,
+     "mean_a_year": 0.1322302773459369,
+     "excess_sharpe": 0.5817990935867431,
+     "excess_sharpe_interval": [
+      0.1306308546984702,
+      1.1181967547870437
+     ],
+     "volatility": 0.18306974106593327,
+     "max_drawdown": -0.37681919903025896,
+     "benchmark_return_a_year": 0.13929560660545603,
+     "lead_a_year": -0.014991289167227053,
+     "information_ratio": -0.24465530466933275,
+     "information_ratio_interval": [
+      -0.7452614805498275,
+      0.22886575528844771
+     ],
+     "turnover_a_year": 2.787307712159859
+    },
+    "C": {
+     "first": "2017-02-02",
+     "last": "2026-12-11",
+     "days": 2479,
+     "return_a_year": 0.11618855202698763,
+     "mean_a_year": 0.126649293964146,
+     "excess_sharpe": 0.5531617935760946,
+     "excess_sharpe_interval": [
+      0.09957843971621302,
+      1.0840807809879967
+     ],
+     "volatility": 0.18245805694757325,
+     "max_drawdown": -0.3718701430134278,
+     "benchmark_return_a_year": 0.13929560660545603,
+     "lead_a_year": -0.02057227254901795,
+     "information_ratio": -0.3418684755609711,
+     "information_ratio_interval": [
+      -0.8315545630343284,
+      0.16362884312599285
+     ],
+     "turnover_a_year": 2.8096102280625357
+    },
+    "C_flat_30": {
+     "first": "2017-02-02",
+     "last": "2026-12-11",
+     "days": 2479,
+     "return_a_year": 0.11096095057124078,
+     "mean_a_year": 0.12196873627109917,
+     "excess_sharpe": 0.5272630667225637,
+     "excess_sharpe_interval": [
+      0.07572266787126003,
+      1.056571277241816
+     ],
+     "volatility": 0.18254316377355156,
+     "max_drawdown": -0.3718701430134279,
+     "benchmark_return_a_year": 0.13929560660545603,
+     "lead_a_year": -0.025252830242064796,
+     "information_ratio": -0.4192235898517472,
+     "information_ratio_interval": [
+      -0.9078148439515831,
+      0.07566926172142831
+     ],
+     "turnover_a_year": 2.8098302688491565
+    },
+    "C_strict_v1": {
+     "first": "2017-02-02",
+     "last": "2026-12-11",
+     "days": 2479,
+     "return_a_year": 0.11524764637189078,
+     "mean_a_year": 0.12580941172545132,
+     "excess_sharpe": 0.5484964731122256,
+     "excess_sharpe_interval": [
+      0.0959156958117732,
+      1.077872212033043
+     ],
+     "volatility": 0.1824787372413156,
+     "max_drawdown": -0.3718701430134277,
+     "benchmark_return_a_year": 0.13929560660545603,
+     "lead_a_year": -0.021412154787712634,
+     "information_ratio": -0.355858745176296,
+     "information_ratio_interval": [
+      -0.8477905063828353,
+      0.14875058786539191
+     ],
+     "turnover_a_year": 2.8099219719343247
+    },
+    "A": {
+     "first": "2017-02-02",
+     "last": "2026-12-11",
+     "days": 2479,
+     "return_a_year": 0.1222702313823445,
+     "mean_a_year": 0.1322083796945736,
+     "excess_sharpe": 0.5815363529320192,
+     "excess_sharpe_interval": [
+      0.13072251408860786,
+      1.1170364899211163
+     ],
+     "volatility": 0.18311479793579233,
+     "max_drawdown": -0.3768168675621718,
+     "benchmark_return_a_year": 0.13929560660545603,
+     "lead_a_year": -0.015013186818590343,
+     "information_ratio": -0.24509388476511,
+     "information_ratio_interval": [
+      -0.7449298172270147,
+      0.22741079809769066
+     ]
+    }
+   },
+   "code_and_correction_drift": {
+    "months": 119,
+    "days_that_differ": 2380,
+    "points_a_year": {
+     "difference": 2.1897651363294164e-05,
+     "lo": -0.00022434646813752115,
+     "hi": 0.00029959691910000277
+    },
+    "sharpe": {
+     "difference": 0.00026274065472375874,
+     "lo": -0.001182072057412209,
+     "hi": 0.0019361920982144943
+    }
+   },
+   "data_effect": {
+    "months": 119,
+    "days_that_differ": 2479,
+    "points_a_year": {
+     "difference": -0.0055809833817908995,
+     "lo": -0.011107248205786586,
+     "hi": -8.467677771146836e-05
+    },
+    "sharpe": {
+     "difference": -0.028637300010648126,
+     "lo": -0.06359942683780806,
+     "hi": 0.001712842760740746
+    }
+   },
+   "data_effect_other_delisting": {
+    "C_flat_30": {
+     "months": 119,
+     "days_that_differ": 2479,
+     "points_a_year": {
+      "difference": -0.010261541074837741,
+      "lo": -0.016078862039164504,
+      "hi": -0.00449993844521272
+     },
+     "sharpe": {
+      "difference": -0.054536026864179354,
+      "lo": -0.0942009481159557,
+      "hi": -0.021692582773451395
+     }
+    },
+    "C_strict_v1": {
+     "months": 119,
+     "days_that_differ": 2479,
+     "points_a_year": {
+      "difference": -0.00642086562048558,
+      "lo": -0.01203654848011023,
+      "hi": -0.0009015482294752807
+     },
+     "sharpe": {
+      "difference": -0.03330262047451715,
+      "lo": -0.06941148496146378,
+      "hi": -0.002633324088754535
+     }
+    }
+   },
+   "yearly_choices_that_change": {
+    "old": [],
+    "new": []
+   },
+   "new_names": {
+    "C": {
+     "added_names": {
+      "names": 78,
+      "spells": 153,
+      "share_of_name_days": 0.05566507889051987,
+      "mean_weight": 0.055318763949228106
+     },
+     "of_these_without_any_old_price": {
+      "names": 78,
+      "spells": 153,
+      "share_of_name_days": 0.05566507889051987,
+      "mean_weight": 0.055318763949228106
+     },
+     "ends_while_held": 28,
+     "of_these_added_names": 28,
+     "ends_by_reason": {
+      "stock_merger": 8,
+      "deal_pattern": 8,
+      "cash_merger": 7,
+      "good_standing": 5
+     }
+    },
+    "C_flat_30": {
+     "added_names": {
+      "names": 78,
+      "spells": 153,
+      "share_of_name_days": 0.05566507889051987,
+      "mean_weight": 0.0553305429380917
+     },
+     "of_these_without_any_old_price": {
+      "names": 78,
+      "spells": 153,
+      "share_of_name_days": 0.05566507889051987,
+      "mean_weight": 0.0553305429380917
+     },
+     "ends_while_held": 28,
+     "of_these_added_names": 28,
+     "ends_by_reason": {
+      "stock_merger": 8,
+      "deal_pattern": 8,
+      "cash_merger": 7,
+      "good_standing": 5
+     }
+    },
+    "C_strict_v1": {
+     "added_names": {
+      "names": 78,
+      "spells": 153,
+      "share_of_name_days": 0.05566507889051987,
+      "mean_weight": 0.05531991125473197
+     },
+     "of_these_without_any_old_price": {
+      "names": 78,
+      "spells": 153,
+      "share_of_name_days": 0.05566507889051987,
+      "mean_weight": 0.05531991125473197
+     },
+     "ends_while_held": 28,
+     "of_these_added_names": 28,
+     "ends_by_reason": {
+      "stock_merger": 8,
+      "deal_pattern": 8,
+      "cash_merger": 7,
+      "good_standing": 5
+     }
+    }
+   },
+   "reading": {
+    "reading": "unchanged",
+    "beyond_chance": null,
+    "claim_missing_names_flattered": "falsified for this record",
+    "drift_to_explain_first": false
+   }
+  },
+  "sector_rel_high_leaders_d1": {
+   "parent": "sector_rel_high_leaders",
+   "window": [
+    "2017-01-04",
+    "2026-12-11"
+   ],
+   "coverage": {
+    "unpriced_member_days": {
+     "2016": [
+      23311,
+      1299
+     ],
+     "2017": [
+      19348,
+      1140
+     ],
+     "2018": [
+      16693,
+      799
+     ],
+     "2019": [
+      13912,
+      512
+     ],
+     "2020": [
+      11421,
+      357
+     ],
+     "2021": [
+      10090,
+      259
+     ],
+     "2022": [
+      8364,
+      46
+     ],
+     "2023": [
+      6276,
+      13
+     ],
+     "2024": [
+      5087,
+      8
+     ],
+     "2025": [
+      3468,
+      109
+     ],
+     "2026": [
+      1734,
+      337
+     ]
+    },
+    "unpriced_total": [
+     119704,
+     4879
+    ],
+    "gaps": 131,
+    "names_added": 118,
+    "verdicts": {
+     "same": 80,
+     "same, lists only": 37,
+     "not in the panel": 6,
+     "short hole": 6,
+     "not on the lists of the time": 1,
+     "same, returns only": 1
+    },
+    "verdict_days": {
+     "not in the panel": 3985,
+     "not on the lists of the time": 691,
+     "same": 103089,
+     "same, lists only": 10187,
+     "same, returns only": 1706,
+     "short hole": 46
+    },
+    "left_out": [
+     "AABA 2016-01-04 to 2017-06-16: not in the panel",
+     "AGN 2016-01-04 to 2020-05-11: not in the panel",
+     "ANDV 2016-01-04 to 2018-09-28: not on the lists of the time",
+     "BHGE 2016-01-04 to 2017-06-30: not in the panel",
+     "INFO 2017-06-02 to 2022-03-01: not in the panel",
+     "MON 2016-01-04 to 2018-06-06: not in the panel",
+     "PSKY 2025-08-08 to 2026-12-11: not in the panel"
+    ],
+    "returns_only": [
+     "NLSN"
+    ],
+    "lists_only": [
+     "ADT",
+     "ARG",
+     "BCR",
+     "BXLT",
+     "CAM",
+     "CPGX",
+     "CSRA",
+     "CVC",
+     "DD",
+     "DNB",
+     "DO",
+     "EMC",
+     "ESV",
+     "FTR",
+     "GAS",
+     "GGP",
+     "GMCR",
+     "HAR",
+     "HOT",
+     "LLTC",
+     "LM",
+     "LVLT",
+     "MJN",
+     "MNK",
+     "PCL",
+     "POM",
+     "RAI",
+     "SE",
+     "SNDK",
+     "SNI",
+     "SPLS",
+     "STJ",
+     "TE",
+     "TWC",
+     "TWX",
+     "WFM",
+     "XL"
+    ],
+    "sectors": {
+     "added": 118,
+     "sector_on_all_member_days": 110,
+     "on_some": 2,
+     "on_none": [
+      "ADT@2016",
+      "CAM",
+      "GMCR",
+      "PCL",
+      "POM",
+      "SNDK@2016"
+     ],
+     "member_days": 114822,
+     "member_days_with_a_sector": 113623,
+     "labelled_by_hand": [
+      "CSRA",
+      "FOX",
+      "FOXA@2019",
+      "FRC",
+      "HAR",
+      "LLTC",
+      "SBNY",
+      "SCG",
+      "SE",
+      "SNI",
+      "STJ"
+     ],
+     "by_sector": {
+      "Information Technology": 18,
+      "Health Care": 17,
+      "Communication": 16,
+      "Energy": 15,
+      "Financials": 10,
+      "Industrials": 9,
+      "Consumer Discretionary": 9,
+      "Consumer Staples": 7,
+      "Utilities": 5,
+      "Real Estate": 3,
+      "Materials": 3
+     }
+    }
+   },
+   "paths": {
+    "B": {
+     "first": "2017-01-04",
+     "last": "2026-12-11",
+     "days": 2499,
+     "return_a_year": 0.10821565206669836,
+     "mean_a_year": 0.11366924118037942,
+     "excess_sharpe": 0.5982449439820252,
+     "excess_sharpe_interval": [
+      0.11498956922885407,
+      1.179133770700671
+     ],
+     "volatility": 0.14728595636579403,
+     "max_drawdown": -0.30865428256297245,
+     "benchmark_return_a_year": 0.1393140774761692,
+     "lead_a_year": -0.03344852417373573,
+     "information_ratio": -0.3859161384076009,
+     "information_ratio_interval": [
+      -0.8740558100257172,
+      0.11821191281888917
+     ],
+     "turnover_a_year": 6.793223672461735
+    },
+    "C": {
+     "first": "2017-01-04",
+     "last": "2026-12-11",
+     "days": 2499,
+     "return_a_year": 0.09787084661302181,
+     "mean_a_year": 0.10404346304912526,
+     "excess_sharpe": 0.5389416706277483,
+     "excess_sharpe_interval": [
+      0.05835896006225318,
+      1.1085298858004795
+     ],
+     "volatility": 0.1456322731413937,
+     "max_drawdown": -0.30554418120520155,
+     "benchmark_return_a_year": 0.1393140774761692,
+     "lead_a_year": -0.0430743023049899,
+     "information_ratio": -0.4950339073745637,
+     "information_ratio_interval": [
+      -0.9930718901467054,
+      0.00865528884837483
+     ],
+     "turnover_a_year": 6.776747475932134
+    },
+    "C_flat_30": {
+     "first": "2017-01-04",
+     "last": "2026-12-11",
+     "days": 2499,
+     "return_a_year": 0.08735918103225737,
+     "mean_a_year": 0.0944372268344988,
+     "excess_sharpe": 0.47259301540993875,
+     "excess_sharpe_interval": [
+      -0.003197813455348984,
+      1.0406702554504945
+     ],
+     "volatility": 0.14575133809322954,
+     "max_drawdown": -0.30554418120520155,
+     "benchmark_return_a_year": 0.1393140774761692,
+     "lead_a_year": -0.05268053851961636,
+     "information_ratio": -0.6050685141000686,
+     "information_ratio_interval": [
+      -1.0881137771702063,
+      -0.11117121343466257
+     ],
+     "turnover_a_year": 6.780071414493217
+    },
+    "C_strict_v1": {
+     "first": "2017-01-04",
+     "last": "2026-12-11",
+     "days": 2499,
+     "return_a_year": 0.09615079607668875,
+     "mean_a_year": 0.10247930963521622,
+     "excess_sharpe": 0.5280936486919501,
+     "excess_sharpe_interval": [
+      0.050131076449281775,
+      1.0972275718133178
+     ],
+     "volatility": 0.14566194340864222,
+     "max_drawdown": -0.30554418120520166,
+     "benchmark_return_a_year": 0.1393140774761692,
+     "lead_a_year": -0.04463845571889896,
+     "information_ratio": -0.5129941513866689,
+     "information_ratio_interval": [
+      -1.0055507963686934,
+      -0.01705004658168641
+     ],
+     "turnover_a_year": 6.777214574775903
+    },
+    "A": {
+     "first": "2017-01-04",
+     "last": "2026-12-11",
+     "days": 2499,
+     "return_a_year": 0.10828478788359197,
+     "mean_a_year": 0.11374084005217813,
+     "excess_sharpe": 0.5984861303775123,
+     "excess_sharpe_interval": [
+      0.11175402646010171,
+      1.1791238238827217
+     ],
+     "volatility": 0.14734623428458565,
+     "max_drawdown": -0.3086403672500456,
+     "benchmark_return_a_year": 0.1393140774761692,
+     "lead_a_year": -0.033376925301937005,
+     "information_ratio": -0.3845335099968685,
+     "information_ratio_interval": [
+      -0.8785095568119806,
+      0.13090743526351067
+     ]
+    }
+   },
+   "code_and_correction_drift": {
+    "months": 120,
+    "days_that_differ": 2394,
+    "points_a_year": {
+     "difference": -7.159887179872368e-05,
+     "lo": -0.000875490199728439,
+     "hi": 0.0007207999077343129
+    },
+    "sharpe": {
+     "difference": -0.0002411863954873139,
+     "lo": -0.00593580543930664,
+     "hi": 0.0054610442456925826
+    }
+   },
+   "data_effect": {
+    "months": 120,
+    "days_that_differ": 2499,
+    "points_a_year": {
+     "difference": -0.009625778131254169,
+     "lo": -0.01605949157662697,
+     "hi": -0.003158657449983735
+    },
+    "sharpe": {
+     "difference": -0.05930327335427665,
+     "lo": -0.10863809964281262,
+     "hi": -0.016570314622281073
+    }
+   },
+   "data_effect_other_delisting": {
+    "C_flat_30": {
+     "months": 120,
+     "days_that_differ": 2499,
+     "points_a_year": {
+      "difference": -0.01923201434588063,
+      "lo": -0.026724743399905524,
+      "hi": -0.011900183563027052
+     },
+     "sharpe": {
+      "difference": -0.12565192857208618,
+      "lo": -0.1925038790514018,
+      "hi": -0.07300631647873361
+     }
+    },
+    "C_strict_v1": {
+     "months": 120,
+     "days_that_differ": 2499,
+     "points_a_year": {
+      "difference": -0.011189931545163226,
+      "lo": -0.017784593955363723,
+      "hi": -0.004637982481402451
+     },
+     "sharpe": {
+      "difference": -0.0701512952900748,
+      "lo": -0.12292091387144914,
+      "hi": -0.026537250462456734
+     }
+    }
+   },
+   "yearly_choices_that_change": {
+    "old": [],
+    "new": []
+   },
+   "new_names": {
+    "C": {
+     "added_names": {
+      "names": 86,
+      "spells": 275,
+      "share_of_name_days": 0.06395824724767141,
+      "mean_weight": 0.06324022608963072
+     },
+     "of_these_without_any_old_price": {
+      "names": 86,
+      "spells": 275,
+      "share_of_name_days": 0.06395824724767141,
+      "mean_weight": 0.06324022608963072
+     },
+     "ends_while_held": 47,
+     "of_these_added_names": 47,
+     "ends_by_reason": {
+      "deal_pattern": 15,
+      "cash_merger": 13,
+      "good_standing": 10,
+      "stock_merger": 9
+     }
+    },
+    "C_flat_30": {
+     "added_names": {
+      "names": 86,
+      "spells": 275,
+      "share_of_name_days": 0.06395824724767141,
+      "mean_weight": 0.06326611647567924
+     },
+     "of_these_without_any_old_price": {
+      "names": 86,
+      "spells": 275,
+      "share_of_name_days": 0.06395824724767141,
+      "mean_weight": 0.06326611647567924
+     },
+     "ends_while_held": 47,
+     "of_these_added_names": 47,
+     "ends_by_reason": {
+      "deal_pattern": 15,
+      "cash_merger": 13,
+      "good_standing": 10,
+      "stock_merger": 9
+     }
+    },
+    "C_strict_v1": {
+     "added_names": {
+      "names": 86,
+      "spells": 275,
+      "share_of_name_days": 0.06395824724767141,
+      "mean_weight": 0.06324349695412117
+     },
+     "of_these_without_any_old_price": {
+      "names": 86,
+      "spells": 275,
+      "share_of_name_days": 0.06395824724767141,
+      "mean_weight": 0.06324349695412117
+     },
+     "ends_while_held": 47,
+     "of_these_added_names": 47,
+     "ends_by_reason": {
+      "deal_pattern": 15,
+      "cash_merger": 13,
+      "good_standing": 10,
+      "stock_merger": 9
+     }
+    }
+   },
+   "reading": {
+    "reading": "unchanged",
+    "beyond_chance": null,
+    "claim_missing_names_flattered": "falsified for this record",
+    "drift_to_explain_first": false
+   }
+  },
+  "earn_reaction_d1": {
+   "parent": "earn_reaction",
+   "window": [
+    "2019-01-02",
+    "2026-12-11"
+   ],
+   "coverage": {
+    "releases": 129786,
+    "by_verdict": {
+     "same": 105435,
+     "company not in the panel": 19162,
+     "same, returns only": 1650,
+     "no ticker or CIK": 1222,
+     "company in the panel at other times": 1027,
+     "returns differ": 416,
+     "CIK and ticker point to different series": 289,
+     "CIK only, not confirmed": 260,
+     "two series fit": 193,
+     "same, no second source": 79,
+     "ticker only, not confirmed": 53
+    },
+    "mapped": 107164,
+    "mapped_by_year": {
+     "2019": [
+      13376,
+      16192
+     ],
+     "2020": [
+      13908,
+      16621
+     ],
+     "2021": [
+      14441,
+      17261
+     ],
+     "2022": [
+      14726,
+      17758
+     ],
+     "2023": [
+      14240,
+      17454
+     ],
+     "2024": [
+      13738,
+      16717
+     ],
+     "2025": [
+      13255,
+      16155
+     ],
+     "2026": [
+      9480,
+      11628
+     ]
+    },
+    "companies_mapped": 5207,
+    "pairs": {
+     "same": 4744,
+     "same, no second source": 439,
+     "same, returns only": 134,
+     "CIK only, not confirmed": 121,
+     "returns differ": 46,
+     "ticker only, not confirmed": 43
+    },
+    "returns_differ": [
+     "ARIS ARIS: 982 days, 43.6% agree",
+     "ASCMA ASCMA: 206 days, 84.5% agree",
+     "AWH AWH@2017: 235 days, 38.3% agree",
+     "AXON AXON@2018: 442 days, 36.4% agree",
+     "B B: 1613 days, 58.5% agree",
+     "BBT BBT@2019: 857 days, 93.0% agree",
+     "BGC BGC@2018: 461 days, 68.8% agree",
+     "BTX BTX@2018: 613 days, 61.8% agree",
+     "CADE CADE: 1093 days, 81.5% agree",
+     "CBK CBK@2016: 150 days, 90.7% agree",
+     "CECO CECO@2019: 932 days, 61.1% agree",
+     "CHKE CHKE: 185 days, 68.6% agree",
+     "CNR CNR@2022: 731 days, 33.2% agree",
+     "COGT COGT@2017: 35 days, 22.9% agree",
+     "COR COR@2021: 1363 days, 72.5% agree",
+     "DNBF DNBF: 438 days, 93.4% agree",
+     "ECHO ECHO@2021: 1340 days, 64.1% agree",
+     "EDGE EDGE: 125 days, 90.4% agree",
+     "FLKS FLKS: 198 days, 92.9% agree",
+     "GCI GCI: 834 days, 85.3% agree",
+     "GEN GEN@2020: 1114 days, 41.7% agree",
+     "GWGH GWGH: 1017 days, 94.6% agree",
+     "HIVE HIVE: 757 days, 40.4% agree",
+     "HOS HOS: 851 days, 38.5% agree",
+     "HZN HZN: 1614 days, 45.8% agree",
+     "KONA KONA: 79 days, 86.1% agree",
+     "LODE LODE: 1862 days, 92.1% agree",
+     "MDXG MDXG: 2503 days, 90.2% agree",
+     "NVLN NVLN: 302 days, 93.7% agree",
+     "OSG OSG@2024: 1937 days, 51.1% agree",
+     "P P@2018: 617 days, 52.8% agree",
+     "PARA PARA: 817 days, 36.5% agree",
+     "PMTS PMTS: 2550 days, 90.9% agree",
+     "PRMW PRMW: 854 days, 79.4% agree",
+     "PTX PTX: 82 days, 85.4% agree",
+     "RBC RBC@2021: 1292 days, 81.4% agree",
+     "RPT RPT@2023: 1864 days, 75.0% agree",
+     "SAFE SAFE: 1438 days, 76.9% agree",
+     "SHOS SHOS: 377 days, 94.4% agree",
+     "TCRT TCRT: 645 days, 89.1% agree",
+     "TEN TEN: 1587 days, 46.6% agree",
+     "UAMY UAMY: 734 days, 95.0% agree",
+     "UAVS UAVS: 1201 days, 92.9% agree",
+     "VIA VIA@2019: 834 days, 77.8% agree",
+     "VIVO VIVO: 1630 days, 37.5% agree",
+     "WTW WTW@2018: 730 days, 58.4% agree"
+    ],
+    "columns_old": 6564,
+    "columns_new": 7073,
+    "old_series_kept": 1864,
+    "panel_series_that_end": 1909,
+    "panel_ends_without_a_delisting_entry": [],
+    "ends_by_reason": {
+     "cash_merger": 583,
+     "deal_pattern": 350,
+     "stock_merger": 294,
+     "good_standing": 248,
+     "distress": 237,
+     "renamed": 134,
+     "unknown": 62,
+     "worthless": 1
+    },
+    "long_gaps": 585,
+    "of_these_same_company": 53,
+    "tickers_cut": 403
+   },
+   "faulty_positions": {
+    "B": {
+     "{\"hold\": 5}": {
+      "positions": 3255,
+      "frozen_other_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "frozen_same_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "wrong_company": {
+       "positions": 1,
+       "which": [
+        "MDXG 2024-05-03 to 2024-05-09"
+       ],
+       "sessions": 5,
+       "booked_points_a_year": -0.0001446132075322368
+      },
+      "past_the_last_trade": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      }
+     },
+     "{\"hold\": 20}": {
+      "positions": 1677,
+      "frozen_other_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "frozen_same_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "wrong_company": {
+       "positions": 1,
+       "which": [
+        "MDXG 2024-05-03 to 2024-05-31"
+       ],
+       "sessions": 20,
+       "booked_points_a_year": -0.00019335646779554842
+      },
+      "past_the_last_trade": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      }
+     },
+     "{\"hold\": 60}": {
+      "positions": 940,
+      "frozen_other_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "frozen_same_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "wrong_company": {
+       "positions": 1,
+       "which": [
+        "MDXG 2024-05-03 to 2024-07-30"
+       ],
+       "sessions": 60,
+       "booked_points_a_year": 5.562049770328152e-05
+      },
+      "past_the_last_trade": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      }
+     }
+    },
+    "C": {
+     "{\"hold\": 5}": {
+      "positions": 3246,
+      "frozen_other_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "frozen_same_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "wrong_company": {
+       "positions": 1,
+       "which": [
+        "MDXG 2024-05-03 to 2024-05-09"
+       ],
+       "sessions": 5,
+       "booked_points_a_year": -0.00014461740157231564
+      },
+      "past_the_last_trade": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      }
+     },
+     "{\"hold\": 20}": {
+      "positions": 1675,
+      "frozen_other_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "frozen_same_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "wrong_company": {
+       "positions": 1,
+       "which": [
+        "MDXG 2024-05-03 to 2024-05-31"
+       ],
+       "sessions": 20,
+       "booked_points_a_year": -0.00019335258992405772
+      },
+      "past_the_last_trade": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      }
+     },
+     "{\"hold\": 60}": {
+      "positions": 946,
+      "frozen_other_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "frozen_same_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "wrong_company": {
+       "positions": 1,
+       "which": [
+        "MDXG 2024-05-03 to 2024-07-30"
+       ],
+       "sessions": 60,
+       "booked_points_a_year": 6.251566346157028e-05
+      },
+      "past_the_last_trade": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      }
+     }
+    },
+    "S": {
+     "{\"hold\": 5}": {
+      "positions": 3256,
+      "frozen_other_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "frozen_same_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "wrong_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "past_the_last_trade": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      }
+     },
+     "{\"hold\": 20}": {
+      "positions": 1677,
+      "frozen_other_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "frozen_same_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "wrong_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "past_the_last_trade": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      }
+     },
+     "{\"hold\": 60}": {
+      "positions": 940,
+      "frozen_other_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "frozen_same_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "wrong_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "past_the_last_trade": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      }
+     }
+    }
+   },
+   "readings": {
+    "grid_average": {
+     "cell": "average",
+     "start": "2019-01-02",
+     "paths": {
+      "B": {
+       "first": "2019-01-02",
+       "last": "2026-12-11",
+       "days": 1998,
+       "return_a_year": 0.018702149597572992,
+       "mean_a_year": 0.029717736025624213,
+       "excess_sharpe": 0.009418585514504172,
+       "excess_sharpe_interval": [
+        -0.5690626458400604,
+        0.6672872339479959
+       ],
+       "volatility": 0.14948329647176584,
+       "max_drawdown": -0.3225727939950075,
+       "benchmark_return_a_year": 0.15628845386708967,
+       "lead_a_year": -0.13426115267488126,
+       "information_ratio": -1.1937086594129394,
+       "information_ratio_interval": [
+        -1.8535972240503664,
+        -0.5586361885017392
+       ],
+       "turnover_a_year": 16.42895230951235
+      },
+      "C": {
+       "first": "2019-01-02",
+       "last": "2026-12-11",
+       "days": 1998,
+       "return_a_year": 0.027755233572618998,
+       "mean_a_year": 0.0372228222638106,
+       "excess_sharpe": 0.06348652151668262,
+       "excess_sharpe_interval": [
+        -0.6081065000924906,
+        0.7385045133743015
+       ],
+       "volatility": 0.14039212160416892,
+       "max_drawdown": -0.3245565841254465,
+       "benchmark_return_a_year": 0.15628845386708967,
+       "lead_a_year": -0.12675606643669485,
+       "information_ratio": -0.9676435507129943,
+       "information_ratio_interval": [
+        -1.6120937685550474,
+        -0.4416076773441489
+       ],
+       "turnover_a_year": 16.408887171881485
+      },
+      "C_flat_30": {
+       "first": "2019-01-02",
+       "last": "2026-12-11",
+       "days": 1998,
+       "return_a_year": 0.026224780012374715,
+       "mean_a_year": 0.03569242512618158,
+       "excess_sharpe": 0.0526931145627797,
+       "excess_sharpe_interval": [
+        -0.6087660425022879,
+        0.7237703655657086
+       ],
+       "volatility": 0.14010578749470196,
+       "max_drawdown": -0.3241475757535097,
+       "benchmark_return_a_year": 0.15628845386708967,
+       "lead_a_year": -0.12828646357432388,
+       "information_ratio": -0.9808622858067364,
+       "information_ratio_interval": [
+        -1.6037140289851104,
+        -0.4580650405888525
+       ],
+       "turnover_a_year": 16.4042345156815
+      },
+      "C_strict_v1": {
+       "first": "2019-01-02",
+       "last": "2026-12-11",
+       "days": 1998,
+       "return_a_year": 0.027335212529262964,
+       "mean_a_year": 0.03681494950471847,
+       "excess_sharpe": 0.06057850690376274,
+       "excess_sharpe_interval": [
+        -0.6091544632104131,
+        0.7377691959907844
+       ],
+       "volatility": 0.14039855263212794,
+       "max_drawdown": -0.32455658412544663,
+       "benchmark_return_a_year": 0.15628845386708967,
+       "lead_a_year": -0.12716393919578703,
+       "information_ratio": -0.9705607408549538,
+       "information_ratio_interval": [
+        -1.61052804351307,
+        -0.44564780135135934
+       ],
+       "turnover_a_year": 16.409308868111452
+      },
+      "S": {
+       "first": "2019-01-02",
+       "last": "2026-12-11",
+       "days": 1998,
+       "return_a_year": 0.018907935853463176,
+       "mean_a_year": 0.02992428087770825,
+       "excess_sharpe": 0.010798113580430401,
+       "excess_sharpe_interval": [
+        -0.5956273942162303,
+        0.6917216149643298
+       ],
+       "volatility": 0.14951371374898742,
+       "max_drawdown": -0.32406310564073015,
+       "benchmark_return_a_year": 0.15628845386708967,
+       "lead_a_year": -0.1340546078227972,
+       "information_ratio": -1.192380468064648,
+       "information_ratio_interval": [
+        -1.825303614791879,
+        -0.5863865382070439
+       ],
+       "turnover_a_year": 16.431646959174998
+      },
+      "A": {
+       "first": "2019-01-02",
+       "last": "2026-12-11",
+       "days": 1998,
+       "return_a_year": 0.018702149597572992,
+       "mean_a_year": 0.029717736025624213,
+       "excess_sharpe": 0.009418585514504172,
+       "excess_sharpe_interval": [
+        -0.5690626458400604,
+        0.6672872339479959
+       ],
+       "volatility": 0.14948329647176584,
+       "max_drawdown": -0.3225727939950075,
+       "benchmark_return_a_year": 0.15628845386708967,
+       "lead_a_year": -0.13426115267488126,
+       "information_ratio": -1.1937086594129394,
+       "information_ratio_interval": [
+        -1.8535972240503664,
+        -0.5586361885017392
+       ],
+       "turnover_a_year": 16.42895230951235
+      }
+     },
+     "lead_over_equal_weight_a_year": {
+      "B": -0.0347086137682656,
+      "C": -0.029827160610933823,
+      "S": -0.03492815008919621
+     },
+     "code_and_correction_drift": {
+      "months": 96,
+      "days_that_differ": 0,
+      "points_a_year": {
+       "difference": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "sharpe": {
+       "difference": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      }
+     },
+     "data_effect": {
+      "months": 96,
+      "days_that_differ": 1969,
+      "points_a_year": {
+       "difference": 0.007505086238186393,
+       "lo": -0.005900583085517463,
+       "hi": 0.02147775671241717
+      },
+      "sharpe": {
+       "difference": 0.05406793600217835,
+       "lo": -0.07534210763998028,
+       "hi": 0.16760811780661936
+      }
+     },
+     "fault_alone": {
+      "months": 96,
+      "days_that_differ": 237,
+      "points_a_year": {
+       "difference": 0.0002065448520840379,
+       "lo": -0.0006575215761758938,
+       "hi": 0.001064280777315361
+      },
+      "sharpe": {
+       "difference": 0.0013795280659261219,
+       "lo": -0.004675570446818645,
+       "hi": 0.0066764052824271605
+      }
+     },
+     "data_effect_other_delisting": {
+      "C_flat_30": {
+       "months": 96,
+       "days_that_differ": 1969,
+       "points_a_year": {
+        "difference": 0.005974689100557377,
+        "lo": -0.0068653861828725056,
+        "hi": 0.019674331822234565
+       },
+       "sharpe": {
+        "difference": 0.043274529048275466,
+        "lo": -0.08050756561224914,
+        "hi": 0.1536321672430917
+       }
+      },
+      "C_strict_v1": {
+       "months": 96,
+       "days_that_differ": 1969,
+       "points_a_year": {
+        "difference": 0.007097213479094251,
+        "lo": -0.006282291838792298,
+        "hi": 0.020928432435888916
+       },
+       "sharpe": {
+        "difference": 0.05115992138925836,
+        "lo": -0.07771991317829234,
+        "hi": 0.16456393138091444
+       }
+      }
+     },
+     "panel_series_held": {
+      "names": 1439,
+      "spells": 3182,
+      "share_of_name_days": 0.9693307164861373,
+      "mean_weight": 0.5668839285029694
+     },
+     "reading": {
+      "reading": "unchanged",
+      "beyond_chance": null,
+      "drift_to_explain_first": false,
+      "fault_at_most_half_a_point": true
+     }
+    }
+   }
+  },
+  "pre_announce_d1": {
+   "parent": "pre_announce",
+   "window": [
+    "2019-01-02",
+    "2026-10-30"
+   ],
+   "coverage": {
+    "releases": 129786,
+    "by_verdict": {
+     "same": 105583,
+     "company not in the panel": 19162,
+     "same, returns only": 1650,
+     "no ticker or CIK": 1222,
+     "company in the panel at other times": 1027,
+     "returns differ": 342,
+     "CIK and ticker point to different series": 289,
+     "CIK only, not confirmed": 260,
+     "two series fit": 193,
+     "ticker only, not confirmed": 53,
+     "same, no second source": 5
+    },
+    "mapped": 107238,
+    "mapped_by_year": {
+     "2019": [
+      13395,
+      16192
+     ],
+     "2020": [
+      13926,
+      16621
+     ],
+     "2021": [
+      14455,
+      17261
+     ],
+     "2022": [
+      14739,
+      17758
+     ],
+     "2023": [
+      14248,
+      17454
+     ],
+     "2024": [
+      13740,
+      16717
+     ],
+     "2025": [
+      13255,
+      16155
+     ],
+     "2026": [
+      9480,
+      11628
+     ]
+    },
+    "companies_mapped": 5282,
+    "pairs": {
+     "same": 4756,
+     "same, no second source": 503,
+     "same, returns only": 135,
+     "CIK only, not confirmed": 134,
+     "ticker only, not confirmed": 49,
+     "returns differ": 44
+    },
+    "returns_differ": [
+     "ARIS ARIS: 982 days, 43.6% agree",
+     "ASCMA ASCMA: 206 days, 84.5% agree",
+     "AWH AWH@2017: 350 days, 36.6% agree",
+     "AXON AXON@2018: 442 days, 36.4% agree",
+     "B B: 1613 days, 58.5% agree",
+     "BBT BBT@2019: 983 days, 92.7% agree",
+     "BGC BGC@2018: 582 days, 65.8% agree",
+     "BTX BTX@2018: 613 days, 61.8% agree",
+     "CADE CADE: 1093 days, 81.5% agree",
+     "CBK CBK@2016: 150 days, 90.7% agree",
+     "CECO CECO@2019: 1041 days, 59.5% agree",
+     "CHKE CHKE: 185 days, 68.6% agree",
+     "CLNY CLNY@2016: 218 days, 85.3% agree",
+     "CNR CNR@2022: 731 days, 33.2% agree",
+     "COGT COGT@2017: 35 days, 22.9% agree",
+     "COR COR@2021: 1479 days, 72.8% agree",
+     "DNBF DNBF: 438 days, 93.4% agree",
+     "ECHO ECHO@2021: 1460 days, 65.1% agree",
+     "EDGE EDGE: 125 days, 90.4% agree",
+     "FLKS FLKS: 198 days, 92.9% agree",
+     "GCI GCI: 946 days, 87.0% agree",
+     "GEN GEN@2020: 1249 days, 40.7% agree",
+     "HIVE HIVE: 883 days, 45.4% agree",
+     "HOS HOS: 968 days, 39.2% agree",
+     "HZN HZN: 1726 days, 46.8% agree",
+     "KONA KONA: 79 days, 86.1% agree",
+     "LODE LODE: 1862 days, 92.1% agree",
+     "MDXG MDXG: 2630 days, 90.7% agree",
+     "NEWP NEWP: 42 days, 92.9% agree",
+     "NVLN NVLN: 302 days, 93.7% agree",
+     "PARA PARA: 817 days, 36.5% agree",
+     "PMTS PMTS: 2667 days, 91.3% agree",
+     "PRMW PRMW: 956 days, 81.6% agree",
+     "PTX PTX: 82 days, 85.4% agree",
+     "RBC RBC@2021: 1418 days, 81.9% agree",
+     "SAFE SAFE: 1438 days, 76.9% agree",
+     "SGI SGI@2016: 115 days, 45.2% agree",
+     "SHOS SHOS: 377 days, 94.4% agree",
+     "TCRT TCRT: 645 days, 89.1% agree",
+     "TEN TEN: 1706 days, 47.3% agree",
+     "UAMY UAMY: 734 days, 95.0% agree",
+     "UAVS UAVS: 1201 days, 92.9% agree",
+     "VIA VIA@2019: 957 days, 73.8% agree",
+     "WTW WTW@2018: 842 days, 58.4% agree"
+    ],
+    "columns_old": 6935,
+    "columns_new": 7167,
+    "old_series_kept": 1883,
+    "panel_series_that_end": 1941,
+    "panel_ends_without_a_delisting_entry": [],
+    "ends_by_reason": {
+     "cash_merger": 569,
+     "deal_pattern": 393,
+     "stock_merger": 290,
+     "good_standing": 264,
+     "distress": 242,
+     "renamed": 120,
+     "unknown": 62,
+     "worthless": 1
+    },
+    "long_gaps": 638,
+    "of_these_same_company": 61,
+    "tickers_cut": 541
+   },
+   "faulty_positions": {
+    "B": {
+     "{\"conc_years\": 1}": {
+      "positions": 3368,
+      "frozen_other_company": {
+       "positions": 3,
+       "which": [
+        "S:DICE 2023-08-01 to 2026-09-30",
+        "S:NANO 2019-10-01 to 2026-10-30",
+        "S:PLT 2021-05-03 to 2025-08-29"
+       ],
+       "sessions": 3624,
+       "booked_points_a_year": -0.006042740437999166
+      },
+      "frozen_same_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "wrong_company": {
+       "positions": 2,
+       "which": [
+        "S:CADE 2022-01-03 to 2022-01-31",
+        "S:PRMW 2020-03-02 to 2020-03-31"
+       ],
+       "sessions": 42,
+       "booked_points_a_year": -0.001263572282223041
+      },
+      "past_the_last_trade": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      }
+     },
+     "{\"conc_years\": 4}": {
+      "positions": 3022,
+      "frozen_other_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "frozen_same_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "wrong_company": {
+       "positions": 1,
+       "which": [
+        "S:PRMW 2020-03-02 to 2020-03-31"
+       ],
+       "sessions": 22,
+       "booked_points_a_year": -0.0012461350522329955
+      },
+      "past_the_last_trade": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      }
+     }
+    },
+    "C": {
+     "{\"conc_years\": 1}": {
+      "positions": 3403,
+      "frozen_other_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "frozen_same_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "wrong_company": {
+       "positions": 3,
+       "which": [
+        "S:CADE 2022-01-03 to 2022-01-31",
+        "S:GCI 2020-02-03 to 2020-02-28",
+        "S:PRMW 2020-03-02 to 2020-03-31"
+       ],
+       "sessions": 61,
+       "booked_points_a_year": -0.0022732019043425174
+      },
+      "past_the_last_trade": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      }
+     },
+     "{\"conc_years\": 4}": {
+      "positions": 2600,
+      "frozen_other_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "frozen_same_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "wrong_company": {
+       "positions": 1,
+       "which": [
+        "S:PRMW 2020-03-02 to 2020-03-31"
+       ],
+       "sessions": 22,
+       "booked_points_a_year": -0.0011271612927729099
+      },
+      "past_the_last_trade": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      }
+     }
+    },
+    "S": {
+     "{\"conc_years\": 1}": {
+      "positions": 3368,
+      "frozen_other_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "frozen_same_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "wrong_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "past_the_last_trade": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      }
+     },
+     "{\"conc_years\": 4}": {
+      "positions": 3022,
+      "frozen_other_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "frozen_same_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "wrong_company": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      },
+      "past_the_last_trade": {
+       "positions": 0,
+       "which": [],
+       "sessions": 0,
+       "booked_points_a_year": 0.0
+      }
+     }
+    }
+   },
+   "readings": {
+    "one_year": {
+     "cell": "{\"conc_years\": 1}",
+     "start": "2019-01-02",
+     "paths": {
+      "B": {
+       "first": "2019-01-02",
+       "last": "2026-10-30",
+       "days": 1969,
+       "return_a_year": 0.02338798154395083,
+       "mean_a_year": 0.059911748526391764,
+       "excess_sharpe": 0.1175376350387866,
+       "excess_sharpe_interval": [
+        -0.5154973134005927,
+        0.8861630622398301
+       ],
+       "volatility": 0.2705735168872797,
+       "max_drawdown": -0.5059415233379514,
+       "benchmark_return_a_year": 0.16905161567312454,
+       "lead_a_year": -0.1147397780893246,
+       "information_ratio": -0.6792083262001375,
+       "information_ratio_interval": [
+        -1.3760768913524863,
+        0.036698107363667604
+       ],
+       "turnover_a_year": 21.44297309301825
+      },
+      "C": {
+       "first": "2019-01-02",
+       "last": "2026-10-30",
+       "days": 1969,
+       "return_a_year": 0.035699520743290414,
+       "mean_a_year": 0.06964784641896005,
+       "excess_sharpe": 0.15795836203764343,
+       "excess_sharpe_interval": [
+        -0.5575593510568769,
+        0.8926349150385182
+       ],
+       "volatility": 0.2629722708933077,
+       "max_drawdown": -0.5240124396199747,
+       "benchmark_return_a_year": 0.16905161567312454,
+       "lead_a_year": -0.10500368019675632,
+       "information_ratio": -0.5360870298401025,
+       "information_ratio_interval": [
+        -1.1253249789196689,
+        0.11567001314009814
+       ],
+       "turnover_a_year": 21.629066039037447
+      },
+      "C_flat_30": {
+       "first": "2019-01-02",
+       "last": "2026-10-30",
+       "days": 1969,
+       "return_a_year": 0.020797642224172463,
+       "mean_a_year": 0.05524879590296606,
+       "excess_sharpe": 0.10306216359866656,
+       "excess_sharpe_interval": [
+        -0.6050471460434708,
+        0.8334650295802692
+       ],
+       "volatility": 0.26333251416413583,
+       "max_drawdown": -0.551812483474525,
+       "benchmark_return_a_year": 0.16905161567312454,
+       "lead_a_year": -0.11940273071275032,
+       "information_ratio": -0.6084008828859439,
+       "information_ratio_interval": [
+        -1.2019243293407562,
+        0.04082209485796857
+       ],
+       "turnover_a_year": 21.642365113038302
+      },
+      "C_strict_v1": {
+       "first": "2019-01-02",
+       "last": "2026-10-30",
+       "days": 1969,
+       "return_a_year": 0.035699520743290414,
+       "mean_a_year": 0.06964784641896005,
+       "excess_sharpe": 0.15795836203764343,
+       "excess_sharpe_interval": [
+        -0.5575593510568769,
+        0.8926349150385182
+       ],
+       "volatility": 0.2629722708933077,
+       "max_drawdown": -0.5240124396199747,
+       "benchmark_return_a_year": 0.16905161567312454,
+       "lead_a_year": -0.10500368019675632,
+       "information_ratio": -0.5360870298401025,
+       "information_ratio_interval": [
+        -1.1253249789196689,
+        0.11567001314009814
+       ],
+       "turnover_a_year": 21.629066039037447
+      },
+      "S": {
+       "first": "2019-01-02",
+       "last": "2026-10-30",
+       "days": 1969,
+       "return_a_year": 0.031921730035499474,
+       "mean_a_year": 0.0681452393845048,
+       "excess_sharpe": 0.1481143071210479,
+       "excess_sharpe_interval": [
+        -0.5042392815419999,
+        0.9381350958283781
+       ],
+       "volatility": 0.2703051644055643,
+       "max_drawdown": -0.4991828261623258,
+       "benchmark_return_a_year": 0.16905161567312454,
+       "lead_a_year": -0.10650628723121155,
+       "information_ratio": -0.6318611165027752,
+       "information_ratio_interval": [
+        -1.3200979291260262,
+        0.0897414873490156
+       ],
+       "turnover_a_year": 21.437368617079684
+      },
+      "A": {
+       "first": "2019-01-02",
+       "last": "2026-10-30",
+       "days": 1969,
+       "return_a_year": 0.02338798154395083,
+       "mean_a_year": 0.059911748526391764,
+       "excess_sharpe": 0.1175376350387866,
+       "excess_sharpe_interval": [
+        -0.5154973134005927,
+        0.8861630622398301
+       ],
+       "volatility": 0.2705735168872797,
+       "max_drawdown": -0.5059415233379514,
+       "benchmark_return_a_year": 0.16905161567312454,
+       "lead_a_year": -0.1147397780893246,
+       "information_ratio": -0.6792083262001375,
+       "information_ratio_interval": [
+        -1.3760768913524863,
+        0.036698107363667604
+       ],
+       "turnover_a_year": 21.44297309301825
+      }
+     },
+     "lead_over_equal_weight_a_year": {
+      "B": -0.060923863332751314,
+      "C": -0.05789823388858992,
+      "S": -0.05537949268270597
+     },
+     "code_and_correction_drift": {
+      "months": 94,
+      "days_that_differ": 0,
+      "points_a_year": {
+       "difference": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "sharpe": {
+       "difference": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      }
+     },
+     "data_effect": {
+      "months": 94,
+      "days_that_differ": 1969,
+      "points_a_year": {
+       "difference": 0.009736097892568275,
+       "lo": -0.017685423165393625,
+       "hi": 0.03636968669366059
+      },
+      "sharpe": {
+       "difference": 0.04042072699885661,
+       "lo": -0.07980886798531056,
+       "hi": 0.14168398668229767
+      }
+     },
+     "fault_alone": {
+      "months": 94,
+      "days_that_differ": 1762,
+      "points_a_year": {
+       "difference": 0.008233490858113047,
+       "lo": 0.0023480125667643924,
+       "hi": 0.016283778604020367
+      },
+      "sharpe": {
+       "difference": 0.030576672082261322,
+       "lo": 0.008649470025430962,
+       "hi": 0.06351732202425123
+      }
+     },
+     "data_effect_other_delisting": {
+      "C_flat_30": {
+       "months": 94,
+       "days_that_differ": 1969,
+       "points_a_year": {
+        "difference": -0.0046629526234257075,
+        "lo": -0.034419187606365594,
+        "hi": 0.023875224407566117
+       },
+       "sharpe": {
+        "difference": -0.014475471440120125,
+        "lo": -0.14197815098933683,
+        "hi": 0.09298147769573804
+       }
+      },
+      "C_strict_v1": {
+       "months": 94,
+       "days_that_differ": 1969,
+       "points_a_year": {
+        "difference": 0.009736097892568275,
+        "lo": -0.017685423165393625,
+        "hi": 0.03636968669366059
+       },
+       "sharpe": {
+        "difference": 0.04042072699885661,
+        "lo": -0.07980886798531056,
+        "hi": 0.14168398668229767
+       }
+      }
+     },
+     "panel_series_held": {
+      "names": 955,
+      "spells": 3260,
+      "share_of_name_days": 0.9582004411785368,
+      "mean_weight": 0.8658960329990378
+     },
+     "reading": {
+      "reading": "unchanged",
+      "beyond_chance": null,
+      "drift_to_explain_first": false,
+      "fault_at_most_half_a_point": false
+     }
+    },
+    "grid_average": {
+     "cell": "average",
+     "start": "2020-04-01",
+     "paths": {
+      "B": {
+       "first": "2020-04-01",
+       "last": "2026-10-30",
+       "days": 1655,
+       "return_a_year": 0.1206851837931795,
+       "mean_a_year": 0.14130025778016153,
+       "excess_sharpe": 0.4758549964295856,
+       "excess_sharpe_interval": [
+        -0.30254796990029653,
+        1.276652965758325
+       ],
+       "volatility": 0.23424719017975285,
+       "max_drawdown": -0.4316650983845204,
+       "benchmark_return_a_year": 0.19408550388689516,
+       "lead_a_year": -0.05116357572063734,
+       "information_ratio": -0.3436692960876298,
+       "information_ratio_interval": [
+        -1.0483446724973884,
+        0.31553613011196724
+       ],
+       "turnover_a_year": 20.421412673405744
+      },
+      "C": {
+       "first": "2020-04-01",
+       "last": "2026-10-30",
+       "days": 1655,
+       "return_a_year": 0.14000816822173667,
+       "mean_a_year": 0.15913023551506875,
+       "excess_sharpe": 0.5446517597126154,
+       "excess_sharpe_interval": [
+        -0.2360884057540312,
+        1.372141440566082
+       ],
+       "volatility": 0.23739512684170463,
+       "max_drawdown": -0.4401836002281839,
+       "benchmark_return_a_year": 0.19408550388689516,
+       "lead_a_year": -0.03333359798573013,
+       "information_ratio": -0.2205481556040921,
+       "information_ratio_interval": [
+        -0.9248227843315867,
+        0.4788267641577194
+       ],
+       "turnover_a_year": 20.510725079946916
+      },
+      "C_flat_30": {
+       "first": "2020-04-01",
+       "last": "2026-10-30",
+       "days": 1655,
+       "return_a_year": 0.12783745353088283,
+       "mean_a_year": 0.1484684266432251,
+       "excess_sharpe": 0.49906834276984163,
+       "excess_sharpe_interval": [
+        -0.2906527385207762,
+        1.3266523351530475
+       ],
+       "volatility": 0.23771466659507662,
+       "max_drawdown": -0.453500629466287,
+       "benchmark_return_a_year": 0.19408550388689516,
+       "lead_a_year": -0.043995406857573784,
+       "information_ratio": -0.29052341781215935,
+       "information_ratio_interval": [
+        -1.0619129298420111,
+        0.4302152741213631
+       ],
+       "turnover_a_year": 20.520268034728616
+      },
+      "C_strict_v1": {
+       "first": "2020-04-01",
+       "last": "2026-10-30",
+       "days": 1655,
+       "return_a_year": 0.14000816822173667,
+       "mean_a_year": 0.15913023551506875,
+       "excess_sharpe": 0.5446517597126154,
+       "excess_sharpe_interval": [
+        -0.2360884057540312,
+        1.372141440566082
+       ],
+       "volatility": 0.23739512684170463,
+       "max_drawdown": -0.4401836002281839,
+       "benchmark_return_a_year": 0.19408550388689516,
+       "lead_a_year": -0.03333359798573013,
+       "information_ratio": -0.2205481556040921,
+       "information_ratio_interval": [
+        -0.9248227843315867,
+        0.4788267641577194
+       ],
+       "turnover_a_year": 20.510725079946916
+      },
+      "S": {
+       "first": "2020-04-01",
+       "last": "2026-10-30",
+       "days": 1655,
+       "return_a_year": 0.1263912895438457,
+       "mean_a_year": 0.14635326569949705,
+       "excess_sharpe": 0.4976881464735811,
+       "excess_sharpe_interval": [
+        -0.3072780650082151,
+        1.340685090565288
+       ],
+       "volatility": 0.2341239279890054,
+       "max_drawdown": -0.43066470442168747,
+       "benchmark_return_a_year": 0.19408550388689516,
+       "lead_a_year": -0.04611056780130182,
+       "information_ratio": -0.3100549137594473,
+       "information_ratio_interval": [
+        -1.0443284120532115,
+        0.36788377332403527
+       ],
+       "turnover_a_year": 20.41608292902907
+      },
+      "A": {
+       "first": "2020-04-01",
+       "last": "2026-10-30",
+       "days": 1655,
+       "return_a_year": 0.1206851837931795,
+       "mean_a_year": 0.14130025778016153,
+       "excess_sharpe": 0.4758549964295856,
+       "excess_sharpe_interval": [
+        -0.30254796990029653,
+        1.276652965758325
+       ],
+       "volatility": 0.23424719017975285,
+       "max_drawdown": -0.4316650983845204,
+       "benchmark_return_a_year": 0.19408550388689516,
+       "lead_a_year": -0.05116357572063734,
+       "information_ratio": -0.3436692960876298,
+       "information_ratio_interval": [
+        -1.0483446724973884,
+        0.31553613011196724
+       ],
+       "turnover_a_year": 20.421412673405744
+      }
+     },
+     "lead_over_equal_weight_a_year": {
+      "B": -0.028840790527295834,
+      "C": -0.014848695508987035,
+      "S": -0.025706071890610072
+     },
+     "code_and_correction_drift": {
+      "months": 79,
+      "days_that_differ": 0,
+      "points_a_year": {
+       "difference": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "sharpe": {
+       "difference": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      }
+     },
+     "data_effect": {
+      "months": 79,
+      "days_that_differ": 1655,
+      "points_a_year": {
+       "difference": 0.017829977734907215,
+       "lo": -0.0021205030983678583,
+       "hi": 0.03835320576887792
+      },
+      "sharpe": {
+       "difference": 0.06879676328302958,
+       "lo": -0.01350064420391508,
+       "hi": 0.1501496584052827
+      }
+     },
+     "fault_alone": {
+      "months": 79,
+      "days_that_differ": 1655,
+      "points_a_year": {
+       "difference": 0.005053007919335519,
+       "lo": 0.0015344644476488175,
+       "hi": 0.00980363498129301
+      },
+      "sharpe": {
+       "difference": 0.02183315004399533,
+       "lo": 0.006516463435519102,
+       "hi": 0.0434021347779367
+      }
+     },
+     "data_effect_other_delisting": {
+      "C_flat_30": {
+       "months": 79,
+       "days_that_differ": 1655,
+       "points_a_year": {
+        "difference": 0.007168168863063562,
+        "lo": -0.013674201218035222,
+        "hi": 0.028691352911190727
+       },
+       "sharpe": {
+        "difference": 0.023213346340255958,
+        "lo": -0.06326651389644375,
+        "hi": 0.10810203275291957
+       }
+      },
+      "C_strict_v1": {
+       "months": 79,
+       "days_that_differ": 1655,
+       "points_a_year": {
+        "difference": 0.017829977734907215,
+        "lo": -0.0021205030983678583,
+        "hi": 0.03835320576887792
+       },
+       "sharpe": {
+        "difference": 0.06879676328302958,
+        "lo": -0.01350064420391508,
+        "hi": 0.1501496584052827
+       }
+      }
+     },
+     "panel_series_held": {
+      "names": 1018,
+      "spells": 4701,
+      "share_of_name_days": 0.9592141331174215,
+      "mean_weight": 0.7660715198960871
+     },
+     "reading": {
+      "reading": "better",
+      "beyond_chance": false,
+      "drift_to_explain_first": false,
+      "fault_at_most_half_a_point": false
+     }
+    }
+   }
+  }
+ }
+}
