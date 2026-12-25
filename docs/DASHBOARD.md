@@ -259,13 +259,35 @@ return its tearsheet already publishes. With the private overlay (below, "Withhe
 ## Globe and exchanges
 
 `exchanges.js` holds ten exchanges (NYSE, Xetra, LSE, Euronext, SIX, JPX, HKEX, SSE, NSE, ASX) with their
-regular sessions; public holidays are not modelled. `globe.js` draws a dotted globe (Natural Earth land,
+regular sessions; holidays and early closes come from the calendar below. `globe.js` draws a dotted globe (Natural Earth land,
 embedded as a 1° bitmask) on Canvas 2D: small in the Desk's Exchanges tile, large in "Trading hours", where it can
 be dragged, names the cities and has six faint arcs. Open exchanges are green with a halo, closed ones small and
 grey, those on the far side hidden. At most about 30 frames a second, no drawing while the tab is hidden, a
 still globe under reduced motion, device pixel ratio capped at 2. The view lists open exchanges first (soonest
 close first), then closed ones (soonest open first), with the time in Berlin; the Markets tile draws the day's
 sessions as lanes. `?now=2026-12-11T14:30:00Z` previews another moment.
+
+## Exchange holidays
+
+`config/exchange_holidays.yaml` lists, per exchange, the weekday holidays with their names and the early closes
+with the closing time in local exchange time. It is generated from the package `exchange_calendars` (optional
+dependency `calendars`); the pipeline turns it into `site/data/holidays.json`, so neither CI nor the Pages build
+needs the package. The paper job reads the NYSE entries too (early close: today's bar counts 20 minutes after
+13:00 ET; month end without the broker's calendar).
+
+- A holiday shows as "Closed: <name>", an early close as "closes early at 13:00 local". The Desk and Markets
+  tiles name the exchanges with a holiday on the Berlin day, the full view also the next holiday of each.
+- SSE and NSE (lunar, government announced) are known only through `published_through` (2026 at the first
+  generation). Later years show the weekly hours with "holidays not yet published". The others are computed by
+  the package's rules; a new one-off closure needs a newer package.
+- NSE uses the BSE calendar (XBOM), the same holidays. Special sessions on holidays or weekends are not shown.
+  Where the package has no name for a date, the script names it by rule, or "Market holiday".
+
+Regenerate every year (a test fails once `valid_through` is less than next year) and when an exchange announces
+a change:
+
+    uv lock --upgrade-package exchange-calendars
+    uv run --locked --extra calendars python scripts/exchange_holidays.py
 
 ## Files (`site/assets/`)
 

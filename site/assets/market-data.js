@@ -1,4 +1,5 @@
 // The data of the site and everything said about one market. Pure functions, no DOM.
+import { exchangeStatus } from "./exchanges.js";
 import { getJSON, esc, price, sgnPct, longDate, homeTime, homeZone, tzParts, zonedToUtc, HOME_TZ } from "./util.js";
 import { leadCandidates, pickLead, priceTime } from "./lead.js";
 
@@ -98,7 +99,9 @@ export function usNote(m) {
   const a = list.find((x) => x.ticker === "^GSPC") || list.find((x) => x.ticker === "SPY"), t = a && priceTime(a);
   if (!t || t.live || !t.label) return "";
   const now = tzParts(Date.now(), "America/New_York"), at = (h, mi) => homeTime(zonedToUtc(now.y, now.mo, now.d, h, mi, "America/New_York"));
-  const rest = `US stocks trade from ${at(9, 30)} to ${at(16, 0)} Berlin time. Open markets update every 30 minutes.`;
+  const day = exchangeStatus().find((e) => e.id === "NYSE"), [eh, em] = (day.early || "16:00").split(":").map(Number);
+  const hours = day.holiday ? `US markets are closed today: ${day.holiday}.` : `US stocks trade from ${at(9, 30)} to ${at(eh, em)} Berlin time${day.early ? " today (early close)" : ""}.`;
+  const rest = `${hours} Open markets update every 30 minutes.`;
   return `<p class="usnote"><b>US prices: ${t.on === "today" ? "today’s close" : `close ${t.on}`}.</b><button type="button" class="info-btn" data-tip="${esc(rest)}" data-tip-title="US prices" aria-label="When US prices update">i</button></p>`;
 }
 
