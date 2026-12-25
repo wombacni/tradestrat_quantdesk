@@ -32,7 +32,7 @@ backtest of a new idea without an approved pre-registration.
 
 **Running.** Six paper books and the site (`docs/HOSTING.md`). A crypto research programme is being planned (plans
 may appear under `docs/research/next-level/prereg/crypto_*.md`) and data is being downloaded on the owner's machine.
-The downloader and its data sheet are in pull request 75.
+The downloader is `scripts/data/crypto_archive.py`; its data sheet is `docs/research/next-level/data/crypto_archive.md`.
 
 **Waiting for the owner.**
 

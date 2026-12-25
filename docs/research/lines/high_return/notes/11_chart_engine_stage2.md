@@ -16,7 +16,7 @@ false-discovery control, locked years.
 
 ## Taken from the proposal, as candidates
 
-1. **Learning without labels first.** Train the trunk on all bars the desk has (926 million minute bars, daily bars from
+1. **Learning without labels first.** Train the trunk on all bars the desk has (about 1.9 billion minute bars, 926 million of them for the S&P 400 and 600 members; daily bars from
    2005, about 5,600 US stocks from 2016) to rebuild masked parts of a window or to tell two views of the same window
    from others, then fit the small labelled task on top. Reason: stage 1 has only about 250 weeks of outcomes, and the
    picture model found little even in made-up data with a planted effect; published success with chart pictures used

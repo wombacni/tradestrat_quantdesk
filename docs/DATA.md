@@ -112,7 +112,7 @@ take 0.9 instead of 16 seconds. Every `daily` download rebuilds the copy; by han
 public. Read the sheet's limits first, above all the `suspect` flag on five whole-market days.
 
 **Crypto:** [`crypto`](research/next-level/data/crypto.md) holds Bitstamp and Kraken bars. A downloader for the
-Binance public archive is in pull request 75 (not yet on main); its terms allow personal research only, no
+Binance public archive is `scripts/data/crypto_archive.py` (data sheet `docs/research/next-level/data/crypto_archive.md`); its terms allow personal research only, no
 redistribution, and an AI provider only as a processor that does not train on the data.
 
 Research since 22 Dec 2026 also uses sets that are not part of the provider download: factor libraries (French, AQR,
