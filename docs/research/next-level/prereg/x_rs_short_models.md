@@ -28,7 +28,7 @@ falsified_if:
   - "a learned model adds something to a ridge regression: falsified if no learned model passes 'better than ridge'"
   - "what a model learned is more than volatility: falsified for a model if the rank correlation of its forecast, made neutral to own volatility, has no 95% interval above zero"
   - "the ranking pays: falsified if no learned model passes 'top tenth after costs above zero'"
-  - "half-hour bars add something to the table of features: falsified if M3+ minus M2 has no interval above zero in the weekly rank correlation of the neutral forecasts"
+  - "half-hour bars add something to the table of features: falsified if M3+ minus M2 has no interval above 0.005 (the margin of M3+, section 7a) in the weekly rank correlation of the neutral forecasts"
   - "refitting more often than once a year adds something: falsified if neither quarterly nor monthly minus yearly, averaged over the four learned models, has an interval above zero in the weekly rank correlation of the neutral forecasts"
 ---
 # x_rs_short_models: three learned models on small and mid caps, one and two weeks
@@ -148,6 +148,10 @@ return is answered by test 3, since ridge has that number, and by the comparison
 
 *p-value:* the larger of the Newey-West p and the bootstrap p; 1 on the wrong side.
 
+*Margins.* In tests 1 and 3 "above zero" holds for M1 and M2. **M3 must exceed 0.003 and M3+ 0.005,** against zero and against ridge (section 7a): the
+margin is taken off the weekly series before t, bootstrap and p. The figures without the margin are shown beside. Test 2 has no margin. The checks of the
+verdict below stay against zero.
+
 *Family control:* Benjamini-Hochberg at 10% over the 12. *Verdict,* as the parent: **passes** if inside the false-discovery set, with the same sign
 without its best calendar year, in at least two of the three liquidity thirds, and against stocks of the same volatility fifth. **Open** otherwise.
 
@@ -160,13 +164,48 @@ On the parent's made-up panels, yearly fits, H = 5, in three parts:
 - *40 panels without any effect as wide as the real one (850 stocks),* ridge and trees only, because small panels hide a small bias. For each
   confirmatory reading (and the top tenth before costs) the share of panels with p below 0.05 must not exceed 15%.
 - *20 panels without any effect, 200 stocks,* all models with networks of full size and one final seed. A test of the family may pass in at most 15% of them (3 of 20). The
-  mean rank correlation of each learned model's neutral forecast must be within noise: a t of at most 2.5 across the panels.
+  mean rank correlation of each learned model's neutral forecast minus its margin (section 7a), must be within noise: a t of at most 2.5 across the panels.
 - *12 panels with an effect, 200 stocks:* a drift for the stocks that led their sector (0.3% and 0.8% a week, 4 panels each) and one for steady leaders
   only (0.8%, 4 panels). With the largest drift every learned model must have a rank correlation, *as made,* with p below 0.05 in at least three of four panels. The question
   here is only whether the model learns.
 
 If any part fails, the real run does not start and the lead rules. The share of panels in which each test passes, by effect, is the power
 statement and goes into the result. It probably understates the power of the real run, which has about five times as many stocks a day and five seeds.
+
+## 7a. Noise check of 25 December and what was changed
+
+*Amendment of 25 December 2026, on the lead's ruling, before any real outcome was computed and before the plan was frozen.*
+
+The gate as first written asked for a t of at most 2.5 without a margin. The part with 850 stocks passed. **The network part failed as written for
+M3+: mean neutral rank correlation +0.0051, t 2.84.** More panels without any effect followed (200 stocks, full-size networks):
+
+| Panels without any effect | M3, mean (t) | M3+, mean (t) |
+|---|---|---|
+| Gate, 20 panels | +0.0017 (1.47) | +0.0051 (2.84) |
+| Batch 2, 20 new panels | +0.0031 (2.72) | +0.0033 (2.43) |
+| Batch 3, 15 new panels | -0.0015 (-1.01) | -0.0019 (-0.83) |
+| All 55 | +0.0013 (1.76) | +0.0026 (2.36) |
+
+Batch 3 was added after batch 2 had been seen. The pooled figures include the batch that raised the question.
+
+*Leak: none found.* The folds of the cross-fitting are purged with the gap, no scaler is fitted, and early stopping reads training rows only. Tests change all data
+after a day, at six refit dates and in all three schedules: no forecast of M3 or M3+ up to that day moves. One refit with full-size networks on the graphics chip gave a
+difference of exactly 0. One flaw came to light: the dropout draws of the *monthly* update hung on what had run before it. It is fixed (each update
+has its own seed) and does not touch the yearly fits, on which the tests and the noise check rest.
+
+*Residual artefact.* Scored against futures drawn afresh, which no fit can know, the volatility-neutral forecasts still have +0.0002 (M3+) and +0.0007 (M3): the rest of the
+skew that own volatility, being an estimate, does not take out. This is far less than the means above.
+
+*What was changed.* Chance is the likeliest reading, but a bias of about 0.003 cannot be excluded, so the two sequence models get no benefit of the doubt. Their
+margin is the pooled mean plus two standard errors (mean over t), rounded up:
+
+- M3: 0.0013 + 2 x (0.0013 / 1.76) = 0.0028, margin **0.003**.
+- M3+: 0.0026 + 2 x (0.0026 / 2.36) = 0.0048, margin **0.005**.
+
+The margins apply in tests 1 and 3 and in the noise gate. The margin of M3+ also applies in the falsifier on half-hour bars: M3+ adds something to M2 only if
+the 95% interval of the difference of their neutral rank correlations lies above 0.005. The falsifier on volatility and the verdict's checks by year, liquidity third
+and volatility fifth stay at zero. M1, M2, test 2, the other limits and the family of 12 are unchanged. The gate is run again with the margins
+before the real run.
 
 ## 8. The book
 

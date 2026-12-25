@@ -120,10 +120,60 @@ def test_a_fit_without_the_gap_would_be_caught(world, sample, tiny, monkeypatch)
     monkeypatch.setattr(walk, "reach", lambda h: 1)
     got = []
     for s in (sample, other):
-        f = walk.fit(s, md.Inputs(s, md.pick_device("cpu")), H, first, 1, which=("M0", "M2"))
-        got.append(walk.forecast(s, None, f, np.flatnonzero(s.row == day)))
-    for k in ("M0", "M2"):
+        f = walk.fit(s, md.Inputs(s, md.pick_device("cpu")), H, first, 1)
+        got.append(walk.forecast(s, f.nets["M2"][0].data, f, np.flatnonzero(s.row == day)))
+    for k in ("M0", "M2", "M3+"):
         assert np.abs(got[0][k] - got[1][k]).max() > 1e-4, k
+
+
+@pytest.fixture(scope="module")
+def two_years():
+    """(world, sample, forecasts of M3 and M3+ in every schedule), test period 2019 to May 2020."""
+    g = fake.make(8, stocks=90, start="2016-01-04", end="2020-05-29", lead=0.01)
+    s = sample_of(g)
+    return g, s, stacked_walk(s)
+
+
+def stacked_walk(s):
+    with run_models.small():
+        return walk.walk(s, H, ("yearly", "quarterly", "monthly"), 1, which=("M3", "M3+"),
+                         device="cpu", talk=False)[0]
+
+
+@pytest.mark.parametrize("start", ["2019-01-01", "2019-04-01", "2019-08-01", "2019-10-01",
+                                   "2020-01-01", "2020-04-01"])
+def test_the_stacked_model_sees_nothing_later_at_any_refit(two_years, start):
+    """Everything after the first test day of a refit is changed. Neither that day's forecast of
+    M3+ nor any earlier one moves; later ones do."""
+    g, s, base = two_years
+    day = int(s.row[s.row >= s.days.searchsorted(pd.Timestamp(start))].min())
+    other = sample_of(changed_after(g, day))
+    got = stacked_walk(other)
+    a, b = s.row <= day, other.row <= day
+    for schedule in base:
+        for k in ("M3", "M3+"):
+            x, y = base[schedule][k], got[schedule][k]
+            assert np.isfinite(x[s.row == day]).all()
+            np.testing.assert_allclose(x[a], y[b], atol=1e-6, err_msg=f"{schedule} {k}")
+            assert abs(np.nanmean(x[~a]) - np.nanmean(y[~b])) > 1e-6
+
+
+@pytest.mark.parametrize("year", [2019, 2020])
+def test_the_stacked_fit_ends_with_its_last_outcome(two_years, tiny, year):
+    """Everything after the last outcome a fit may see is changed, the gap included: choices, M3's
+    cross-fitted output and M3+'s weights stay the same."""
+    g, s, _ = two_years
+    first = s.days.searchsorted(pd.Timestamp(year, 1, 1))
+    last = first - (H + 2)
+    got = []
+    for one in (s, sample_of(changed_after(g, last))):
+        data = md.Inputs(one, md.pick_device("cpu"))
+        f = walk.fit(one, data, H, first, 1, which=("M3", "M3+"))
+        assert one.row[f.rows].max() + 1 + H <= last
+        got.append((f.settings, data.extra.numpy()[f.rows], md.average(f.nets["M3+"], f.rows)))
+    assert got[0][0] == got[1][0]
+    np.testing.assert_allclose(got[0][1], got[1][1], atol=1e-6)
+    np.testing.assert_allclose(got[0][2], got[1][2], atol=1e-6)
 
 
 def test_training_uses_all_that_is_allowed(sample):
@@ -382,6 +432,40 @@ def test_family_has_twelve_tests_and_needs_the_neutral_form():
     assert t["passes"].sum() == 4 and set(t.loc[t["passes"], "reading"]) == {"top_net"}
 
 
+def test_the_sequence_models_must_exceed_their_margin():
+    reads = {"M0": weekly_table(0.0, 0.0, 9)} | {
+        m: weekly_table(0.004, 0.005, k) for k, m in enumerate(ev.LEARNED)}
+    for r in reads.values():                             # the same series for every learned model
+        r.weekly["ic"] = 0.0 if r is reads["M0"] else reads["M1"].weekly["ic"]
+    t = ev.family(reads, reads, 500).set_index("test")
+    margins = CONFIG["read"]["margins"]
+    assert margins == {"M1": 0.0, "M2": 0.0, "M3": 0.003, "M3+": 0.005}
+    for name in ("rank correlation above zero", "better than ridge"):
+        own = t.loc[[f"{m} {name}" for m in ev.LEARNED]]
+        assert own["plain_mean"].nunique() == own["plain_p"].nunique() == 1
+        np.testing.assert_allclose(own["mean"], own["plain_mean"] - own["margin"])
+        assert own["margin"].tolist() == list(margins.values())
+        assert own["p"].iloc[0] == own["p"].iloc[1] == own["plain_p"].iloc[0]
+        assert own["p"].iloc[0] < own["p"].iloc[2] < own["p"].iloc[3]
+    top = t[t["reading"] == "top_net"]
+    assert (top["margin"] == 0).all() and (top["mean"] == top["plain_mean"]).all()
+
+
+@pytest.mark.parametrize("low, nothing", [(0.004, True), (0.006, False)])
+def test_half_hours_must_add_more_than_the_margin(low, nothing):
+    reads = {"M0": weekly_table(0.0, 0.0, 9)} | {m: weekly_table(0.01, 0.0, k)
+                                                for k, m in enumerate(ev.LEARNED)}
+    for r in reads.values():
+        r.weekly["with_volatility"] = 0.0
+    versus = pd.DataFrame({"a": ["M3+"] * 2, "b": ["M2"] * 2, "reading": ["ic"] * 2, "h": [H] * 2,
+                           "neutral": [True, False], "low": [low, 0.1]})
+    again = pd.DataFrame({"model": ["average of the learned"], "reading": ["ic"],
+                          "neutral": [True], "low": [-0.1]})
+    flat_ic = {m: {"low": 0.0} for m in ev.LEARNED}
+    got = run_models.falsifiers(ev.family(reads, reads, 300), flat_ic, reads, again, versus, H)
+    assert got["half_hours_add_nothing"] == nothing
+
+
 def test_what_follows_needs_all_three_and_the_book():
     t = pd.DataFrame({"model": ["M1"] * 3 + ["M2"] * 3, "passes": [True] * 5 + [False]})
     books = pd.DataFrame({"model": ["M1", "M2"], "beats_its_thirds": [False, True]})
@@ -430,6 +514,14 @@ def test_calibration_verdict():
     quiet, found = [line(0, False, 0) for _ in range(20)], [line(top, True, 0.05)] * 4
     assert run_models.verdict(pd.DataFrame(quiet + found))["passed"]
     assert not run_models.verdict(pd.DataFrame(quiet + [line(top, False, 0)] * 4))["passed"]
+    noise = pd.DataFrame(quiet + found)
+    of_noise = noise["lead"] == 0
+    for shift, ok in ((0.004, True), (0.012, False)):    # margin of M3+: 0.005
+        moved = noise.copy()
+        own = moved.loc[of_noise, "ic M3+"]
+        moved.loc[of_noise, "ic M3+"] = own - own.mean() + shift
+        got = run_models.verdict(moved)
+        assert got["passed"] == ok and got["t_ic_without_margin"]["ic M3+"] > 2.5
     loud = [line(0, k < 4, 0) for k in range(20)]
     assert not run_models.verdict(pd.DataFrame(loud + found))["passed"]
 
