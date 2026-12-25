@@ -6,7 +6,7 @@
 
 ## The answer
 
-**No pattern, no network and no forecast says where the price goes next. Of the 86 tests about later prices, none passes.**
+**No pattern, no network and no forecast was shown to say where the price goes next. Of the 86 tests about later prices, none passes.**
 
 **One thing does work: the engine sees patterns coming.** For all four groups of patterns it says better than plain numbers do
 which of them will complete in the next 10 sessions. That is knowledge about the shape of the chart, not about the price.
@@ -35,7 +35,8 @@ Eight of the plan's nine falsifiers are met. The ninth, "patterns cannot be seen
 - **Against a random stock:** the return minus the average of all eligible stocks of the same day and the same liquidity third (a
   third of the stocks by trading volume). All results below are measured this way.
 - **Interval (in brackets):** the range that would hold the true value in 95 of 100 repetitions. If it includes zero, the sign is not settled.
-- **p:** how often chance alone would do at least as well. An estimate on the wrong side has p = 1.
+- **p:** how often chance alone would do at least as well. An estimate on the wrong side has p = 1. For the rules
+  it is the larger of two: against a random stock, and against stocks with a similar past month.
 - **Passes:** still counts after correcting for the number of tests looked at together (a rule that lets at most about 10% of
   the finds be false), and holds without the best year, in two of three liquidity thirds and against stocks of the same volatility.
 - **Volatility:** how much a stock swings.
