@@ -1,0 +1,162 @@
+# crypto_archive: Binance public archive, spot and USD-margined perpetuals
+
+Scoped 25 Dec 2026. **Nothing has been downloaded** except three sample files (below). Store:
+`data/store/ext/crypto_archive/` (empty until the first pull). Code: `scripts/data/crypto_archive.py`, settings
+`config/crypto_archive.yaml`, tests `tests/test_crypto_archive.py`. No key, no account. No strategy was tested.
+It is separate from [crypto](crypto.md) (`ext/crypto`, Bitstamp and Kraken), which this never touches. That sheet
+says the Binance download of 22 Dec was cancelled; starting a pull reverses that decision, so the owner says so.
+
+```
+python scripts/data/crypto_archive.py plan                                   # listings only, about 30 min
+python scripts/data/crypto_archive.py pull --tier A --kinds klines,fundingRate
+python scripts/data/crypto_archive.py pull --tier A --kinds metrics
+python scripts/data/crypto_archive.py pull --tier B
+python scripts/data/crypto_archive.py pull --tier C
+python scripts/data/crypto_archive.py prepare --tier A                       # then B, C
+python scripts/data/crypto_archive.py status
+```
+
+`plan` must run once on the real store before a pull (it writes the file lists to `plan/`). A pull can be stopped
+and started again; each file is checked against its published `.CHECKSUM`.
+
+## Terms (read before the first pull)
+
+[Binance Vision Dataset Terms](https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md)
+v1.1 of 21 Dec 2026 and the [FAQ](https://data.binance.vision/faq.html) of the same day (both read):
+
+- CC BY-NC-SA 4.0, plus permission for personal trading with one's own funds (4.2). No redistribution, no hosting
+  for others: **never in git, never on the site**. Charts and aggregate statistics may be published if free and
+  without advertising (FAQ 15).
+- Automated download, FAQ 8: "Yes, subject to the posted download protocols, script guidelines and technical
+  access limits." No numeric limit for the archive was found. The script stops on HTTP 403, 418, 429 or 451.
+- An AI provider may see the data only as a processor that does not keep it or train on it (4.6, FAQ 13).
+  **The owner checks the training setting of the AI account before a session reads prices.**
+- The general Binance Terms of Use also apply (1.2) and were not read. Whether the owner's country may use the
+  service was not checked.
+
+## What exists
+
+Read on the bucket listing and on
+[binance-public-data](https://github.com/binance/binance-public-data).
+
+| Kind | Spot | USD-M futures | Files | Columns |
+|---|---|---|---|---|
+| klines 1s to 1mo (spot), 1m to 1mo | from 2017-08 | from 2020-01 | monthly and daily | open, high, low, close, volume, quote volume, **number of trades, taker buy base and quote volume** |
+| aggTrades, trades | yes | yes | monthly and daily | price, quantity, time, **buyer is maker** (the side) |
+| fundingRate | | from 2020-01 | monthly | time, interval, rate (schema not sampled) |
+| metrics, 5-minute | | from 2020-09 in this list | daily only | open interest (and value), top-trader and all-account long/short ratios, taker buy/sell volume ratio |
+| bookDepth | | from 2023-01-01 | daily only | every 30 s: depth and notional within 0.2, 1, 2, 3, 4, 5% on each side |
+| mark, index, premium index klines; bookTicker | | yes | not planned | bookTicker range not checked |
+| liquidation snapshots | | no such folder under `data/futures/um/` | | |
+
+Spot stamps are microseconds from 1 Jan 2025, milliseconds before; futures files have a header line, spot files
+none. Prepared bars carry `bar_end`, the time the bar **ended**: the daily bar of 1 January is dated 2 January
+00:00 UTC. Lag rules as in `prereg/crypto_trend.md`: a signal from `bar_end` t fills at the next close.
+
+## Survivorship
+
+**Delisted symbols stay in the archive**, with their files up to the end. Checked in the listing: spot BCCUSDT
+(2017-11 to 2018-11), VENUSDT (to 2018-10), MCOUSDT (to 2020-10), SRMUSDT (to 2022-11), ANCUSDT, MIRUSDT and
+TORNUSDT (to 2022-12), HNTUSDT (to 2022-10), BTSUSDT (to 2023-12); futures LUNAUSDT (to 2022-05), ANCUSDT,
+SRMUSDT. Traps:
+
+- **Reused symbol:** spot LUNAUSDT runs from 2020-08 to today and is two coins (old chain to May 2022, new chain
+  from 31 May 2022). The config splits it; any other hole above 5 days also starts a new identity.
+- Futures contracts that ended and were relisted appear as `XUSDTSETTLED`; they are kept.
+- FTT never left the listing although its value did.
+- This is one exchange's list. Coins never listed on Binance are absent, and a listing is itself a selection.
+- Whether the last days before every delisting are complete was not tested.
+
+## Universe
+
+USDT quote, spot and perpetuals. From `plan` of 25 Dec 2026, excluded: 50 leveraged tokens, 24 stable and fiat,
+7 wrapped and gold, 23 metal or share perpetuals by name, 131 tokenised shares (spot names ending in B, new in
+2026) and 241 perpetuals first seen from Dec 2025 that have no spot pair and are not on the coin list in the
+config. **The last two groups are rules of thumb and the coin list was written from the names, unchecked.**
+
+Kept, by year of the first file (alive / ended):
+
+| Market | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 | All |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| spot | 5/1 | 9/6 | 35/30 | 56/48 | 60/63 | 22/19 | 32/21 | 55/6 | 95/3 | 29/0 | 399/197 |
+| perpetual | | | | 72/9 | 50/9 | 21/7 | 93/5 | 130/1 | 239/9 | 45/6 | 650/46 |
+
+### Size by date (market capitalisation)
+
+| Source | Result |
+|---|---|
+| **Coin Metrics community API** (`community-api.coinmetrics.io`, keyless) | usable beside the fallback. `CapMrktEstUSD` for 864 assets, dead ones included, mostly from mid-2019; supply is project-reported (via CoinGecko) times price. CC BY-NC 4.0 per its [community page](https://kb.talostrading.com/coinmetrics/packages/coin-metrics-community-data) (10 requests per 6 s). By ticker it matches 476 of 727 spot names we saw before the share filter and **only 128 of 197 ended ones**. NC: the owner decides whether own-account trading is allowed under it. Not wired into the script |
+| CoinMarketCap historical snapshots | not to be used: [terms](https://coinmarketcap.com/terms/) 5.1.4 forbid robots and even manual copying or storing |
+| CoinGecko | not usable: free plan has 1 year of history, historical supply is enterprise only, the [API terms](https://www.coingecko.com/en/api_terms) forbid storing data |
+| CoinPaprika | free plan: 1 year of history (search result, plan page not read) |
+| Messari | needs a key |
+| Exchange announcements | binance.com terms not read; not needed for dates, the files show first and last trade |
+
+**Fallback and default: rank by trailing traded value on the exchange** (`quote_volume` of the daily klines). It is
+point in time and complete for dead coins. Weakness: it is not size; wash trading and attention spikes lift small
+coins, and a large, quiet coin ranks low. Use a median over 30 to 90 days, and a minimum age.
+
+## Tiers
+
+Sizes from the listing of 25 Dec 2026; parquet is an estimate from sample ratios. Times assume 10 requests a second
+and 10 MB a second (**not measured**); each file needs two requests.
+
+| Tier | Content | Files | Zip GB | Parquet GB | Hours |
+|---|---|---|---|---|---|
+| A, bars and funding | 1d and 1h, funding | 170,659 | 1.7 | 2.1 | 9.5 |
+| A, metrics | open interest, long/short | 574,787 | 6.5 | 11.6 | 32 |
+| B | 5m klines | 74,723 | 15.3 | 19.2 | 4.2 |
+| B, instead | 1m klines | 74,723 | 63.3 | 79.1 | 4.2 |
+| C, trades | spot aggTrades of the chosen coins | 9,065 | 273.9 downloaded | 16.4 kept | 8.9 with the book |
+| C, book | bookDepth of the same coins | 105,948 | 46.7 downloaded | 23.3 kept | (in the line above) |
+| not included | futures aggTrades of the same coins | 6,921 | 390.6 | 23.4 | 11 |
+
+**Disk:** about 216 GB free, the script keeps 40. A, B (5m) and C fit, with room to spare (`prepare` of C writes a
+second copy of the one-minute tables, about 40 GB). B at 1m does not fit together with A and C.
+
+**Tier C rule** (`config`): for each year 2021 to 2026, the 30 spot coins with the most `aggTrades` bytes (a proxy
+for the number of trades) in October to December of the year before, plus 70 drawn at random with a fixed seed from
+the rest that traded in all three months. Data are fetched only for the member year. 341 coins in all, 120 of them
+ended since. The zips are verified, reduced to one-minute tables (buy and sell value and orders, and large orders
+from 10,000 and 100,000 USDT; for the book the last snapshot of each minute) and deleted: changing the reduction
+means downloading again. `buy_orders` counts aggregate trades, not people.
+
+## Other venues (for cross-checks; nothing fetched)
+
+| Venue | Free, no account | Terms |
+|---|---|---|
+| Kraken | every trade with side `b`/`s`, from the start to 30 Sep 2026, 14 parts of about 2 GB, plus 2026 quarters ([support page](https://support.kraken.com/articles/360047543791-downloadable-historical-market-data-time-and-sales-)); OHLCVT already in `ext/crypto` | no separate terms on the page; see [crypto](crypto.md) |
+| Coinbase Exchange | candles 1m to 1d, 300 per request, no key, gaps where nothing traded ([docs](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles)) | market-data terms page answered 403: **not read**, so no download |
+| Bitstamp | OHLC API, in `ext/crypto` | terms behind a bot check: not read |
+| OKX | trades from 2021-09, candles 2023-07, funding 2022-03, order book L2 2023-03 ([page](https://www.okx.com/en-us/historical-data)); file sizes not shown | [API agreement](https://www.okx.com/en-us/help/okx-api-agreement) 9.4: personal, non-commercial use, no redistribution, no automated pulls beyond personal trading needs |
+| Bybit | `public.bybit.com`: daily futures trades from 2020-03, spot trades, monthly and daily | no terms found; `bybit.com` refuses automated reading (403), so its order-book page was not opened |
+| Hyperliquid | L2 snapshots and fills in S3, the reader pays the transfer: needs an AWS account | no terms on the [page](https://hyperliquid.gitbook.io/hyperliquid-docs/historical-data); may have holes |
+
+## Cash leg
+
+- USDT and USDC against USD: already in `ext/crypto/clean/kraken_daily.parquet` (`USDT` 2017-03 to 2026-12-21,
+  low close 0.904, 339 days more than 0.5% off par, many in the thin early years; `USDC` from 2020-01, 7 days).
+  A USDT price series is not a USD series: convert or show both on those days.
+- T-bill: `meta/rates.csv` (DTB3) ends 2026-12-10 and needs a refresh. Money held in USDT earns no T-bill rate.
+
+## Known faults to plan for
+
+- Exchange outages and maintenance leave missing or zero-trade bars; `QUALITY_<tier>.md` counts them. Their dates
+  were not collected here.
+- Renames and swaps: MATIC to POL, FTM to S, EOS to A, RNDR to RENDER, GAL to G (60), BTT to BTTC (1000), VEN to
+  VET (100), LEND to AAVE (100), ERD to EGLD. In the config, **unchecked** except LUNA. The script labels them and
+  never computes a return across the join.
+- `1000SHIB`-style contracts: one contract is 1000 coins; `units_per_asset` says so, prices stay as traded.
+- Wash volume on small pairs: not measured. Cross-check a small coin's volume with a second venue before using it.
+- Archive files are sometimes replaced (changes are logged in the repository). A pull keeps what it verified.
+- Fills: a kline close is a trade, not a quote. Small coins need a spread and impact assumption.
+
+## Sample files fetched (25 Dec 2026, checksums matched)
+
+`spot LUNAUSDT-1h-2026-11.zip` (30 kB), `um BTCUSDT-metrics-2026-12-20.zip` (12 kB),
+`um BTCUSDT-bookDepth-2026-12-20.zip` (553 kB). Kept in a session scratch folder, not in the store.
+
+## Do not use for
+
+Live signals (files arrive a day late); quotes, spreads or fills; market capitalisation; anything about coins never
+listed on Binance; joined histories of unchecked renames; publication of prices or series.
