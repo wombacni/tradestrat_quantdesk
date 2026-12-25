@@ -687,11 +687,15 @@ def _f(x):
 
 # --------------------------------------------------------------------------- record command
 def alpaca_in_sync(day: pd.Timestamp, now: datetime | None = None) -> bool:
-    """Do the account's positions still describe the close of ``day``? True until the next
-    weekday's open (holidays ignored)."""
+    """Do the account's positions still describe the close of ``day``? True until the open of
+    the next NYSE session (the committed holiday calendar; a weekday outside it counts as one)."""
     now_et = pd.Timestamp(now or datetime.now(UTC)).tz_convert(ET)
-    nxt = pd.Timestamp(day) + pd.offsets.BDay(1)
-    return now_et.tz_localize(None) < nxt.normalize() + pd.Timedelta(hours=9, minutes=30)
+    nxt = pd.Timestamp(day).normalize() + pd.Timedelta(days=1)
+    for _ in range(10):                       # no closure of the exchange lasts ten days
+        if XH.nyse_is_session(nxt.date()):
+            break
+        nxt += pd.Timedelta(days=1)
+    return now_et.tz_localize(None) < nxt + pd.Timedelta(hours=9, minutes=30)
 
 
 def fills_from_orders(orders: list[dict], sleeve_of: dict | None,

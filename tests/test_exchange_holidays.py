@@ -151,3 +151,18 @@ console.log(JSON.stringify({
     assert got["eve"]["NYSE"]["next"] == {"date": "2026-12-25", "name": "Christmas Day"}
     assert "holidays not yet published" in got["y2027"]["SSE"]["note"]
     assert "not yet published" not in got["y2027"]["NYSE"]["note"]
+
+
+def test_broker_positions_stay_in_sync_over_a_holiday():
+    """After the close of Thursday 24 Dec 2026 the account still describes that close on
+    Christmas Day and over the weekend, until Monday's open."""
+    import pandas as pd
+
+    from quantdesk import paper
+
+    day = pd.Timestamp("2026-12-24")
+    at = lambda text: pd.Timestamp(text, tz="America/New_York").tz_convert("UTC").to_pydatetime()  # noqa: E731
+    assert paper.alpaca_in_sync(day, at("2026-12-25 12:00"))
+    assert paper.alpaca_in_sync(day, at("2026-12-28 09:00"))
+    assert not paper.alpaca_in_sync(day, at("2026-12-28 09:31"))
+    assert not paper.alpaca_in_sync(pd.Timestamp("2026-12-22"), at("2026-12-23 09:31"))
