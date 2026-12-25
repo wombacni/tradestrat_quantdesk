@@ -20,6 +20,14 @@ The full record is `docs/research/department-review-2026-12/DECISION.md`. In sho
 - **Explored and not continued:** option selling, the VIX roll, carry through funds, overnight holding and
   calendar effects.
 
+## Since 23 Dec 2026
+
+Further rules have been tested: the batch of 23 and 24 Dec, pairs in ranges, chart patterns and learned models. None
+passed. They are not described here: read `docs/research/next-level/results/<id>/` and the knowledge base. The momentum
+and sector-relative records below were run again with the companies that disappeared
+(`docs/research/next-level/results/reruns_wave1`, `reruns_wave2`): the momentum records were not flattered from
+2016 to 2018 on, the sector rules earn somewhat less.
+
 ## Corrected results, 22 Dec 2026
 
 **These figures replace every result quoted further down.** The sections below describe the rules and keep the first results as history: many of

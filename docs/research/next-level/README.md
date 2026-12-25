@@ -4,6 +4,10 @@ Thirteen ideas were tested on 22 December 2026 under rules fixed before the firs
 the same day under the same rules. None passed. This folder is the public record. Start with `PROTOCOL.md`; the short account is in `docs/research/HISTORY.md`, and every
 result has an entry in `docs/research/KNOWLEDGE_BASE.md`.
 
+Later work uses the same folder: the strategy batch of 23 and 24 Dec, the reruns on better data (amendment A16) and the
+tests and exploratory maps of 25 Dec. None passed. The list of what is finished is in `docs/WORKPLAN.md`, "How to
+resume".
+
 | Path | What it is |
 |---|---|
 | `PROTOCOL.md` | The rules: timing, costs, statistics, the trial register, the bar (Tier A, B, C) and the dated amendments |

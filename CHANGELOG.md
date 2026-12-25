@@ -5,6 +5,10 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- Site build: a failed paper-book step now turns the run red after the site is deployed, so it is noticed; the site is still built.
+- Documentation brought up to date to 25 Dec 2026: where things stand (`docs/WORKPLAN.md`), lessons in the knowledge base, data index, hosting and paper-job timing.
+- Data (25 Dec 2026): the free minute-bar archive also covers the S&P 400 and 600 members (group `smid`, about 926 million bars; local, not published; `docs/DATA.md`).
+- Data (24 Dec 2026): daily bars of about 5,600 US names including dead ones, quarterly Russell and S&P 400/600 member lists, and MDAX/SDAX lists (the latter not usable for tests). Local, not published (`docs/research/next-level/data/INDEX.md`).
 - Data: plan and downloader for the Binance public archive (candles with taker-buy volume, signed trades, funding, open interest, depth; delisted coins kept), for the crypto research programme. No data in the repository.
 - Research note: how the chart engine could be made more advanced, and which order-book data is free (literature read on 25 Dec 2026).
 - Paper book: the check of the broker's positions after a close now knows exchange holidays, so a close run on a holiday still reconciles with the account.

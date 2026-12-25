@@ -63,6 +63,9 @@ loss on every one of them. -55% and -30% are the published averages for failures
 1999), not measured here. Show `flat_30` or `strict_v1` beside the headline.
 
 ## Known limits
+- **`suspect` on whole-market days:** on 12 Aug 2019 and 9, 12, 16 and 18 March 2020 the panel marks almost every
+  close as doubtful. These look like real market-wide moves. It affects every test that respects the flag; small in
+  `chart_patterns`, where it was found. Not changed: the owner decides.
 - **Look-back:** the data begin on 2016-01-04, so a 252-session signal starts in 2017; `load` refuses an earlier start.
 - **Quarterly lists.** They count from about 60 days after the quarter end (their filing date); lists before September 2019
   are reconstructed and count from the quarter end. A company taken over stays a member until its last trade.

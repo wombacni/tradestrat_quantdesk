@@ -18,6 +18,31 @@ and shows everything in full; the code repository stays public; the site runs wi
 GitHub Pages is switched off (`PUBLIC_SITE` = `off`, site unpublished). Everything committed to the public repository
 stays public, also `history/` and the branch `market-cache`.
 
+## The market clock: what starts when
+
+GitHub starts scheduled runs hours late, so `market-clock.yml` (`scripts/market_clock.py`) starts them by dispatch.
+It stays up from Monday to Friday and hands over to a new job every five hours. The crons in the workflows are only a
+backup. Early closes and holidays follow the NYSE calendar.
+
+| Event | When | Starts |
+|---|---|---|
+| Data refresh | :07 and :37, 06:07 to 21:37 UTC | `pages.yml` with `refresh=true` |
+| Paper trade job | 22 minutes before the NYSE close (15:38 New York time; 12:38 on an early close) | `paper.yml` |
+| Close run | 45 minutes after the NYSE close; on a holiday at 21:45 UTC | `pages.yml` with `close=true` |
+
+`python scripts/market_clock.py --list` prints today's events.
+
+## When the paper tab is stale
+
+1. In Actions, look for a "Market clock" run that is waiting or running. If there is none, start it by hand.
+2. Look for the close run of the last session ("Build data & deploy dashboard"). The step "Record paper book" may fail
+   while the run stays green (`continue-on-error`): open the step.
+3. Look for the last `paper.yml` run. "skipped: outside window" means it started too late; that day is not made up.
+4. Check that the last close run committed to `history/paper/` and that "Deploy to Cloudflare Pages" succeeded.
+5. Reload the page. A login that has run out makes its data requests fail.
+
+What the paper job records and how it books: [PAPER_WORKFLOW.md](PAPER_WORKFLOW.md).
+
 ## Secrets and variables
 
 Names only. Values are in the public repository's Settings, Secrets and variables, Actions. Never read, print or copy them.
