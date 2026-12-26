@@ -2,7 +2,7 @@
 
 Everything here is **screened, in-sample, development period only** (nothing after 2021-12-31 was computed). Code and
 trials: `scripts/research/search/events/` (`evlib.py` shared code; `batch1.py`, `batch2.py`, `batch3.py` screens, variants
-fixed in the docstrings before the run; `batch4.py`; second pass: `scrutiny_ev20.py`, `scrutiny_ev25.py`, `batch5.py`, `batch5_history.py`; `trials.csv` holds every look, 244 rows). Run with `QUANTDESK_STORE` set; `EV_SCRATCH` is a scratch folder in which
+fixed in the docstrings before the run; `batch4.py`; second pass: `scrutiny_ev20.py`, `scrutiny_ev25.py`, `batch5.py`, `batch5_history.py`; third pass: `batch6.py`; `trials.csv` holds every look, 261 rows). Run with `QUANTDESK_STORE` set; `EV_SCRATCH` is a scratch folder in which
 `batch1.py` keeps a reduced 8-K table (built on first use).
 
 ## Read this first: what was learned about this area (26 Dec 2026)
@@ -25,6 +25,11 @@ fixed in the docstrings before the run; `batch4.py`; second pass: `scrutiny_ev20
    once the looks are counted, and about half of it is the known month-end effect. See the "Scrutiny" blocks.
 7. **Calendar effects in funds** (17 ideas, 50 variants, `ev36` to `ev53`): of 50 looks about 2 or 3 pass t 2 by luck; 9 did, and only one
    survived older data and a placebo (`ev38`, small companies in the last week of June). Most effects are smaller than 10 bp of cost a round trip.
+8. **Third pass (26 Dec 2026): seven published ideas from `literature.md`, 17 looks, no new candidate.** Three were true out-of-sample looks for a paper:
+   the FOMC cycle (`ev57`) is reproduced to the paper's end (t 4.0) and then turns negative (t -1.7); routine against opportunistic insiders (`ev56`) keeps the right order but the
+   purchases worth following earn nothing; beta on announcement days (`ev58`) is gone. The samples of the other papers already contain all or most of 2016-2021, so those looks are no independent evidence.
+9. **Data found:** `ext/index_changes_zenodo/raw/S&P 500 Composition Changes 1970 - 2023.xlsx` has the true announcement day of nearly every S&P 500 change since 2000
+   (`ev24` had used the quarterly rule date only). Dividend **payment** dates exist in the store only from the second quarter of 2020.
 
 | id | idea | status | headline figure (development, net, lag 1) |
 |---|---|---|---|
@@ -72,6 +77,13 @@ fixed in the docstrings before the run; `batch4.py`; second pass: `scrutiny_ev20
 | ev40 | Tax-loss rebound in small-company funds | dropped | IWM minus SPY -40 bp (t -1.0), January +12 (t 0.2) |
 | ev47 | Lunar New Year in Asian funds | dropped | -17 bp before (t -0.7), -36 after |
 | ev53 | Pay-day savings on the 15th | dropped | SPY +10 bp (t 1.0), second half 0; IWM +1 |
+| ev57 | FOMC cycle: hold in even weeks | dropped, refuted after its sample | 1994-2016: +10.0 against -2.6 bp a day (t 4.0); 2017-2021: +0.8 against +12.6 (t -1.7) |
+| ev54 | S&P 500 additions: direct against migration from the S&P 400 | dropped; avoid rule | direct +153 bp (t 0.9), -13 without Tesla; migrations -100 bp (t -1.8) to the effective close |
+| ev55 | Announcement premium of early reporters | dropped | expected week +6 bp per event (t 0.5), late reporters +12; actual week (not tradable) +19 (t 1.4) |
+| ev56 | Opportunistic insiders, routine ones removed | dropped | +2 bp next month (t 0.1); routine purchases -58 (t -2.1) |
+| ev58 | High beta on announcement days | dropped | SPHB minus SPLV +5 bp on 422 days (t 0.8), cost 20 bp |
+| ev59 | Month-end forced-sale losers bought back | dropped | +21 bp (t 0.4), all losers +11 (t 0.5) |
+| ev60 | Market days with large dividend payments | needs data | payment dates only from 2020Q2; counts only, no return looked at |
 | ev26-ev33 | see "Ideas that need data or were not screened" | needs data / idea | none |
 
 ## Candidates
@@ -294,6 +306,63 @@ Second pass, funds (`batch5.py`; causes and windows in its docstring; count = oc
 - **ev51 Municipal bonds** (coupons reinvested; 14 years): January lives in 2008-2014. **ev52 Tax day** (29): what looked like a find after the tax day failed in 1955-1992. **ev53 Pay day** (347): nothing.
 - Not screened again because the knowledge base has them: month-end stock and bond flows (`stockbond_flow`), expiry week, turn of the month, jobs and CPI days in SPY, winter sectors.
 
+## Third pass: published ideas (`batch6.py`, variants fixed in its docstring; 26 Dec 2026)
+
+"Out of sample" means: years after the data of the paper. How each source was read is stated; none was read cover to cover.
+
+### ev57 (LT23): FOMC cycle, stocks in even weeks            status: dropped, the paper's pattern did not continue
+- Thesis and payer: news and leaks from the Fed come in a two-week rhythm; paid by holders who sell before the news. Cieslak, Morse, Vissing-Jorgensen, Journal of Finance 2019: definition and
+  tables read in the authors' [draft](http://www.stern.nyu.edu/sites/default/files/assets/documents/cycle_paper_cieslak_morse_vissingjorgensen.pdf) (data 1994-2013); the published version's data to 2016 are from a summary.
+- Rule as published: day 0 is the scheduled meeting; week 0 = weekdays -1 to 3, then 9-13, 19-23, 29-33. US market (French), 5 bp a side, about 50 trades a year.
+- **Out of sample, 2017-2021 (589 days in):** in +0.8 bp a day, out +12.6 (t of the difference -1.7); -1.5% a year above T-bills against 17.8% for the market; alpha -8.6% (t -1.8); no year of the five
+  clearly positive (+1, -24, -4, -12, -20 bp). Week 0 alone: -10.2 against +10.3 bp (t -2.1). March 2020 is only one of these years.
+- Paper's years 1994-2016 on our data: +10.0 against -2.6 bp (t 4.0), 9.2% a year above T-bills, Sharpe 0.69 against 0.44. So the coding is right and the pattern is what stopped.
+- Reading: a clean example of a published calendar pattern with t 4 that did not live on. Not turned round. The brief `idea_t13` ("found after the fact") was right.
+
+### ev54 (LT10): S&P 500 additions, direct against migration            status: dropped; an avoid rule at most
+- Thesis and payer: index funds must buy a direct addition; a stock coming from the S&P 400 is sold by mid-cap funds at the same time. Vijh and Wang 2022, Financial Management
+  ([paper](https://www.biz.uiowa.edu/faculty/avijh/SP_1.pdf), samples and Table 2 read): 2016-20, three days around the news: direct +4.2%, migrations -2.5%. Greenwood and Sammon: only a search summary
+  (NBER and Harvard copies refused automated reading). **Not out of sample:** the paper's data run to 2020; new here is only the tradable fill.
+- Count 2016-2021: 135 changes, 130 in the panel, 107 with a known day and 60 sessions of history (spin-offs out): 33 direct, 74 migrations. Median 3 sessions between fill and effective close.
+- Screen, bought at the close after the announcement evening, against SPY: direct +153 bp (t 0.9), median +24, **-13 without Tesla**; against the large-stock group +144 (t 0.9). Migrations -100 bp (t -1.8; against
+  the group -114, t -2.3; plus in 2019 and 2020). Migrations bought at the effective close, 6 sessions: +35 bp (t 0.7; paper +96), against the group +61 (t 1.3).
+- Reading: the jump is gone before a private investor can buy. The one usable thing: do not buy a stock promoted from the S&P 400 between the news and the effective day.
+
+### ev55 (LT01): announcement premium of the early reporters            status: dropped
+- Thesis and payer: the first reports of a season tell about the whole economy, so holders are paid for that risk by those who sell before the report. Gutierrez and Pfiffer, working paper of 31 Aug 2024
+  ([text](https://rogutierrez.net/files/Earnings-AnnPrem_Aug2024.pdf), pages 1-14 and Tables 1 and 5 read): 0.42% in the report week for the first half of reporters, 2009-22 0.30% (large 0.11, small 0.43), late ones nothing.
+  **Not out of sample:** its data run to early 2022.
+- Rule: calendar-quarter companies, report 15 to 60 days after quarter end, week of the EXPECTED report (last year's day + 364; right in 58% of cases), first half of the season, bought at the last close before the week, sold at its last close.
+- Screen, 48 initial weeks, 12,290 events, against the size group: +5.6 bp (t 0.5; large +1, small +13), book -1.6 points a year (t -1.3). Late reporters (control, 8,472): +12.4 (t 0.8), so the order is wrong.
+  By the actual week, as in the paper (needs the future): +18.9 bp (t 1.4; large +8, small +35), about half to two thirds of the paper's figure.
+- Reading: part of the published figure is there, but it sits in small stocks and mostly goes when the week must be guessed; the rest is below 10 to 30 bp of cost. Not run: early reports as a forecast for the market in the
+  late weeks (24 seasons, no power); for industry peers see `ev13`.
+
+### ev56 (LT12): opportunistic insiders only            status: dropped
+- Thesis: insiders who buy in the same month every year say nothing, the others know something; paid by those who treat all filings alike. Cohen, Malloy, Pomorski, Journal of Finance 2012 (abstract and a
+  [summary](http://corpgov.law.harvard.edu/2012/02/03/decoding-inside-information/): 0.82% a month value weighted). The exact definition was read in the appendix of
+  [Biggerstaff, Cicero, Wintoki](https://www.economics.utoronto.ca/index.php/index/research/downloadSeminarFile/12189). **Out of sample:** all of 2016-2021 lies after publication. New against `ev02`: the routine traders are removed.
+- Screen, officers and directors with trades in each of the three years before: opportunistic purchases held the next month +1.8 bp (1,592 events, t 0.1), book -2.4 points a year (t -0.7); held 126 sessions
+  +164 bp (t 0.7), median -199, book +0.7 (t 0.3; most of it 2020). Routine purchases (control) -58 bp (1,031 events, t -2.1), book -6.4 points (t -2.2).
+- Reading: the paper's order survives, its profit does not: the gap comes from the routine buyers lagging, not from the informed ones leading.
+
+### ev58 (LT24): high beta on announcement days            status: dropped
+- Savor and Wilson, JFE 2014 ([draft of June 2013](https://faculty.wharton.upenn.edu/wp-content/uploads/2013/06/draft20130612pp-full.pdf), introduction read; data to 2011): one unit of beta earned 10.3 bp on inflation, jobs and Fed days, -1.5 on others.
+- **Out of sample, 2012-2021, 422 days** (CPI, PPI, jobs, scheduled Fed days): SPHB minus SPLV +4.6 bp (t 0.8) against +1.8 on other days; against the other days +15 in 2012-16, -10 in 2017-21; a round trip costs 20 bp. SPY +3.6 bp on the days, +6.9 on the others.
+
+### ev59 (LT27): month-end losers bought back            status: dropped
+- Nathan, Suominen, Tasa 2026, not opened here (the scout read the appendix, which itself finds little). Large stocks, held from T-3 to T+3, 59 months 2017-2021: ten losers sold hardest +21 bp (t 0.4), all losers +11 (t 0.5),
+  winners -16 (t -0.7). Right order, no edge.
+
+### ev60 (LT02): market days with large dividend payments            status: needs data
+- Hartzmark and Solomon ([draft of 24 Oct 2021](https://www.acem.sjtu.edu.cn/sffs/2021w/pdfs/1.pdf), pages 1-15 and Table II read; journal version AER 2025 not read): the market earns 4.8 bp more (t 3.3) when that day's or the day before's payments are among the top
+  50 of the past 252 days, 12.8 bp (t 3.0) for the top 5, 1926 to 2018; paid by whoever sells to the reinvestors.
+- **Counts only.** Payment dates in the action feed: none in 2016-2018, 2 to 13% in 2019, 37% in 2020Q1, all from 2020Q2. Before that `process_date` is the ex-date. The delisted-stock file and the SEC file have none (the latter says so itself).
+  The ranking needs a year of history, so only half of 2021 would be left; one year at 2021's volatility has a standard error of 11 bp against an effect of 5.
+- Next step: payment dates 1993-2021 (CRSP `paydt`, or a paid dividend feed). The published rule needs about 100 days a year in the market; at 2 to 4 bp a round trip most of 5 bp is lost, so it is an overlay question for a book that trades anyway.
+
+Literature entries without data, not started: LT22 (dated headlines), LT25 (single preferred shares). LT08 belongs to the portfolio area.
+
 ## Ideas that need data or were not screened
 
 | id | idea | why it could pay | what is missing |
@@ -314,3 +383,42 @@ Second pass, funds (`batch5.py`; causes and windows in its docstring; count = oc
 2. Fund calendars are done: 17 ideas gave one small side trade. Another list of dates will mostly find chance.
 3. Worth a look: gilt, Bund and JGB auction dates (needs data), the corporate issuance calendar, index dividend payment days (reinvestment; needs payment dates and weights).
 4. Not worth a look: more single-stock event codes on 2016-2021 without the text of the news.
+5. The published ideas assigned to this area are done (third pass). What is left needs data: dividend payment dates (`ev60`), headlines, deal terms.
+
+## Frozen form proposed for ev20
+
+Proposal for the lead; nothing was run for it.
+
+- **Rule.** Long at the close of the day of each auction of a nominal Treasury bond with an original term of 30 years (new issues and reopenings, no TIPS); sold at the last close of the same month; T-bills on all
+  other days. A month without such an auction: T-bills. No signal, no parameter. The auction day is taken from the Treasury's announcement (at least 3 sessions ahead in 2009-2021); if an auction is moved, the day known on
+  the evening before counts. Auction closes at 13:00, order for the close in by 15:50 New York, so the fill on the same day is realistic (state it, since it is not lag 1 in form).
+- **Instruments.** TLT, total return, against the T-bill rate. 5 bp a side; 10 bp beside. Full weight, no leverage, no volatility sizing.
+- **Period.** 2022-01-03 to the last session available, one read. Development figures (2009-2021) stand as reported above.
+- **Comparison.** TLT held all the time at the rule's own average exposure in the period, the rest in T-bills. Beside it, information only: the plain version (session 11 to month end), and the two parts as own books:
+  auction close to the sixth-last close, and the last five sessions.
+- **Single claim.** The rule's net daily return is above that of the comparison: mean difference above zero, one-sided, t of at least 1.65 (Newey-West, 20 lags).
+- **Refuted if** the difference is zero or negative, **or** the auction part alone earns no more per day than the days outside the window. Between the two: not proven, no paper book.
+- **Power.** At the development strength (alpha t 4.6 in 13 years) five years would give a t near 2.9; at 60% of it about 1.7, a coin toss. After the count of looks the lower figure is the honest expectation.
+- **Not blind.** (1) The last five sessions of the month were read by the desk's `tsy_eom` for TLT and IEF from 2019 to December 2026 (locked Sharpe 0.44): the month-end part is not a new test and may not carry the claim, hence the
+  second refutation condition. (2) The large fall of long bonds in 2022-2023 is general knowledge; the comparison at equal exposure removes most of its effect, not all. (3) The start in 2009, the window and the fund were chosen with development data seen (29 looks).
+  Blind is only the stretch from the auction to the sixth-last session, 2022 on.
+- **Check before freezing:** that the auction file covers 2022 to today with announcement days; count, do not compute returns.
+
+## Frozen form proposed for ev25
+
+Proposal for the lead; nothing was run for it.
+
+- **Rule.** At the end of month t: S = sum of the total returns of the US market in the last four newsy months (January, April, July, October) completed by then. z = (S minus the mean of all monthly values of S so far) / their standard
+  deviation (at least 60 months). If month t+1 is itself newsy, z changes its sign. In the market in month t+1 if more than one third of all earlier values of z (at least 60) are below the present one; else T-bills. All past
+  values from July 1926 on; nothing is re-estimated otherwise. Order for the close of the first session of month t+1 (one session of delay).
+- **Instruments.** Signal and record: the US market of the French library (value weighted, total return) and its T-bill rate. Traded: SPY or a UCITS fund on a broad US index. 5 bp a side; 10 bp beside.
+- **Period.** 2022-01-03 to the last month available, one read.
+- **Comparison.** The market held all the time at a constant 68% (the rule's exposure in 1937-2021, fixed now), the rest in T-bills. Not the market itself, which the rule need not beat. Information only: the 12-month trend rule and the
+  rule's gain by newsy and other months.
+- **Single claim.** The rule's net return is above that of the comparison (mean daily difference above zero, one-sided, t of at least 1.65, 20 lags).
+- **Refuted if** the difference is negative and the slope of the market's monthly return on z is negative too. Anything else is "not proven".
+- **Power: too low to decide.** +2.2 points a year had t 2.8 in 85 years, so five years give an expected t near 0.7; even if the rule is as good as in the past, the claim would pass about one time in six and the difference would be
+  negative one time in four. A read now would spend the locked years for little. Proposal: freeze the rule, do not read, and let it run forward as a record; or pre-register the paper's slope on a panel of countries with its own months abroad (first two of
+  each quarter newsy) as the claim instead: more observations, though markets move together.
+- **Not blind.** (1) The paper's sample (US to 2021) is the development sample: the 1926-2021 figures confirm the paper and prove nothing new. (2) The US market of 2022-2026 has been read by many of the desk's tests, and its path is general
+  knowledge (fall in 2022, rise after); the rule's own positions in those years were never computed. (3) The lowest-third threshold and the long-only form are the desk's, chosen in development (32 looks). (4) Regions outside the US were looked at for 1996-2021, both month definitions.

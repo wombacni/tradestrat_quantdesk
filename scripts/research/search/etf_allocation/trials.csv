@@ -281,3 +281,280 @@ EA36,"V3 no trend share, 1.3 times, funds 2008",2008-05-06..2021-12-31,0.136,0.1
 EA32,"V1 best 5 of 20 commodities, same month",1980-11-05..2021-12-31,0.055,0.158,0.196,-0.559,0.314,-0.517,-0.005,-0.276,14.783,0.103,,2026-12-26
 EA36,"check long 1979, against own fixed weights",1979-07-10..2021-12-31,0.131,0.119,0.758,-0.324,0.583,-0.375,0.027,3.586,,,"half growth, half value, five hedges held",2026-12-26
 EA36,"check funds 2008, against own fixed weights",2008-05-06..2021-12-31,0.110,0.126,0.852,-0.316,0.655,-0.362,0.031,2.532,,,"half growth, half value, five hedges held",2026-12-26
+EA36,"sceptic long 1979: EA36 against style switch, hedges fixed",1979-07-10..2021-12-31,0.131,,0.758,-0.324,0.679,-0.336,0.012,2.500,,,"return difference +0.012 [+0.003, +0.022], Sharpe [-0.00, +0.16]",2026-12-26
+EA36,"sceptic long 1979: EA36 against hedges rotate, styles half each",1979-07-10..2021-12-31,0.131,,0.758,-0.324,0.671,-0.374,0.014,2.509,,,"return difference +0.012 [+0.001, +0.022], Sharpe [-0.01, +0.18]",2026-12-26
+EA36,sceptic long 1979: EA36 against own fixed weights,1979-07-10..2021-12-31,0.131,,0.758,-0.324,0.583,-0.375,0.027,3.511,,,"return difference +0.024 [+0.009, +0.039], Sharpe [+0.04, +0.30]",2026-12-26
+EA36,sceptic long 1979: EA36 against own average weights,1979-07-10..2021-12-31,0.131,,0.758,-0.324,0.587,-0.380,0.027,3.460,,,"return difference +0.023 [+0.007, +0.038], Sharpe [+0.03, +0.30]",2026-12-26
+EA36,"sceptic long 1979: EA36 against 60/40 stocks, bonds",1979-07-10..2021-12-31,0.131,,0.758,-0.324,0.633,-0.308,0.028,2.572,,,"return difference +0.020 [-0.003, +0.042], Sharpe [-0.07, +0.33]",2026-12-26
+EA36,sceptic long 1979: EA36 against stocks,1979-07-10..2021-12-31,0.131,,0.758,-0.324,0.526,-0.546,0.036,3.815,,,"return difference -0.001 [-0.028, +0.025], Sharpe [+0.07, +0.39]",2026-12-26
+EA36,sceptic long 1979: style switch against own fixed,1979-07-10..2021-12-31,0.118,,0.679,-0.336,0.583,-0.375,0.015,2.570,,,"return difference +0.012 [+0.001, +0.022], Sharpe [-0.00, +0.19]",2026-12-26
+EA36,sceptic long 1979: rotating hedges against own fixed,1979-07-10..2021-12-31,0.118,,0.671,-0.374,0.583,-0.375,0.013,2.617,,,"return difference +0.012 [+0.003, +0.022], Sharpe [+0.00, +0.17]",2026-12-26
+EA36,sceptic long 1979: from 2000-01: against own average weights,2000-01-03..2021-12-31,0.103,,0.692,-0.324,0.530,-0.380,0.028,2.529,,,"return difference +0.023 [+0.003, +0.046], Sharpe [-0.01, +0.34]",2026-12-26
+EA36,sceptic long 1979: from 2000-01: against own fixed weights,2000-01-03..2021-12-31,0.103,,0.692,-0.324,0.520,-0.375,0.030,2.624,,,"return difference +0.025 [+0.004, +0.048], Sharpe [-0.00, +0.35]",2026-12-26
+EA36,"sceptic long 1979: from 2000-01: against 60/40 stocks, bonds",2000-01-03..2021-12-31,0.103,,0.692,-0.324,0.581,-0.308,0.028,1.794,,,"return difference +0.027 [-0.002, +0.058], Sharpe [-0.14, +0.37]",2026-12-26
+EA36,sceptic long 1979: the 40% alone (at 100%) against five held,1979-07-10..2021-12-31,0.085,,0.467,-0.288,0.299,-0.131,0.027,2.324,,,"return difference +0.030 [+0.007, +0.054], Sharpe [-0.09, +0.41]",2026-12-26
+EA36,sceptic long 1979: the switch alone against half and half,1979-07-10..2021-12-31,0.153,,0.643,-0.527,0.544,-0.579,0.024,2.565,,,"return difference +0.020 [+0.002, +0.037], Sharpe [-0.00, +0.20]",2026-12-26
+EA36,sceptic long 1979: on S,1979-07-10..2021-12-31,,,,,,,0.036,3.815,,,"regression, 21 lags",2026-12-26
+EA36,sceptic long 1979: on S+BOND+USD,1979-07-10..2021-12-31,,,,,,,0.033,3.515,,,"regression, 21 lags",2026-12-26
+EA36,sceptic long 1979: on S+BOND+USD+GOLD+COMM,1979-07-10..2021-12-31,,,,,,,0.030,3.672,,,"regression, 21 lags",2026-12-26
+EA36,sceptic long 1979: on S+BOND+USD+TREND,1979-07-10..2021-12-31,,,,,,,0.028,3.084,,,"regression, 21 lags",2026-12-26
+EA36,sceptic long 1979: on S+BOND+USD+GOLD+COMM+GMV+TREND,1979-07-10..2021-12-31,,,,,,,0.026,3.476,,,"regression, 21 lags",2026-12-26
+EA36,"sceptic long 1979: weekday 0, hedge 42, style 50",1979-07-05..2021-12-31,0.118,,0.665,-0.336,,,0.017,2.111,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 0, hedge 42, style 100",1979-07-05..2021-12-31,0.125,,0.720,-0.391,,,0.023,2.945,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 0, hedge 42, style 150",1979-07-05..2021-12-31,0.121,,0.696,-0.383,,,0.020,2.533,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 0, hedge 63, style 50",1979-07-05..2021-12-31,0.117,,0.653,-0.343,,,0.015,1.841,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 0, hedge 63, style 100",1979-07-05..2021-12-31,0.124,,0.707,-0.398,,,0.022,2.661,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 0, hedge 63, style 150",1979-07-05..2021-12-31,0.119,,0.683,-0.392,,,0.019,2.293,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 0, hedge 84, style 50",1979-07-05..2021-12-31,0.117,,0.650,-0.329,,,0.015,1.837,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 0, hedge 84, style 100",1979-07-05..2021-12-31,0.124,,0.705,-0.385,,,0.021,2.697,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 0, hedge 84, style 150",1979-07-05..2021-12-31,0.119,,0.680,-0.379,,,0.018,2.305,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 1, hedge 42, style 50",1979-07-06..2021-12-31,0.123,,0.700,-0.354,,,0.021,2.612,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 1, hedge 42, style 100",1979-07-06..2021-12-31,0.128,,0.736,-0.411,,,0.025,3.220,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 1, hedge 42, style 150",1979-07-06..2021-12-31,0.123,,0.712,-0.406,,,0.022,2.847,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 1, hedge 63, style 50",1979-07-06..2021-12-31,0.123,,0.696,-0.313,,,0.021,2.520,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 1, hedge 63, style 100",1979-07-06..2021-12-31,0.127,,0.732,-0.374,,,0.025,3.128,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 1, hedge 63, style 150",1979-07-06..2021-12-31,0.123,,0.708,-0.370,,,0.022,2.786,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 1, hedge 84, style 50",1979-07-06..2021-12-31,0.121,,0.679,-0.321,,,0.018,2.312,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 1, hedge 84, style 100",1979-07-06..2021-12-31,0.125,,0.715,-0.380,,,0.023,2.923,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 1, hedge 84, style 150",1979-07-06..2021-12-31,0.121,,0.690,-0.377,,,0.020,2.533,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 2, hedge 42, style 50",1979-07-09..2021-12-31,0.121,,0.682,-0.383,,,0.019,2.404,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 2, hedge 42, style 100",1979-07-09..2021-12-31,0.128,,0.744,-0.380,,,0.026,3.413,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 2, hedge 42, style 150",1979-07-09..2021-12-31,0.124,,0.716,-0.369,,,0.022,2.931,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 2, hedge 63, style 50",1979-07-09..2021-12-31,0.122,,0.692,-0.344,,,0.020,2.474,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 2, hedge 63, style 100",1979-07-09..2021-12-31,0.130,,0.753,-0.342,,,0.027,3.505,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 2, hedge 63, style 150",1979-07-09..2021-12-31,0.125,,0.726,-0.332,,,0.024,3.061,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 2, hedge 84, style 50",1979-07-09..2021-12-31,0.122,,0.685,-0.339,,,0.019,2.428,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 2, hedge 84, style 100",1979-07-09..2021-12-31,0.129,,0.747,-0.337,,,0.026,3.458,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 2, hedge 84, style 150",1979-07-09..2021-12-31,0.124,,0.718,-0.328,,,0.023,2.969,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 3, hedge 42, style 50",1979-07-09..2021-12-31,0.124,,0.706,-0.345,,,0.021,2.767,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 3, hedge 42, style 100",1979-07-09..2021-12-31,0.129,,0.748,-0.340,,,0.026,3.380,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 3, hedge 42, style 150",1979-07-09..2021-12-31,0.123,,0.712,-0.350,,,0.022,2.821,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 3, hedge 63, style 50",1979-07-09..2021-12-31,0.125,,0.709,-0.316,,,0.022,2.777,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 3, hedge 63, style 100",1979-07-09..2021-12-31,0.130,,0.751,-0.311,,,0.027,3.412,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 3, hedge 63, style 150",1979-07-09..2021-12-31,0.124,,0.715,-0.324,,,0.023,2.875,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 3, hedge 84, style 50",1979-07-09..2021-12-31,0.122,,0.689,-0.307,,,0.020,2.484,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 3, hedge 84, style 100",1979-07-09..2021-12-31,0.127,,0.731,-0.314,,,0.025,3.112,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 3, hedge 84, style 150",1979-07-09..2021-12-31,0.122,,0.694,-0.315,,,0.020,2.558,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 4, hedge 42, style 50",1979-07-10..2021-12-31,0.118,,0.661,-0.310,,,0.016,1.973,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 4, hedge 42, style 100",1979-07-10..2021-12-31,0.125,,0.718,-0.324,,,0.022,2.953,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 4, hedge 42, style 150",1979-07-10..2021-12-31,0.123,,0.710,-0.344,,,0.021,2.803,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 4, hedge 63, style 50",1979-07-10..2021-12-31,0.124,,0.701,-0.310,,,0.021,2.477,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 4, hedge 63, style 100",1979-07-10..2021-12-31,0.131,,0.758,-0.324,,,0.027,3.511,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 4, hedge 63, style 150",1979-07-10..2021-12-31,0.129,,0.751,-0.342,,,0.026,3.403,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 4, hedge 84, style 50",1979-07-10..2021-12-31,0.119,,0.664,-0.301,,,0.016,1.956,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 4, hedge 84, style 100",1979-07-10..2021-12-31,0.126,,0.720,-0.313,,,0.023,2.948,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic long 1979: weekday 4, hedge 84, style 150",1979-07-10..2021-12-31,0.124,,0.711,-0.330,,,0.022,2.811,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: EA36 against style switch, hedges fixed",2008-05-06..2021-12-31,0.110,,0.852,-0.316,0.749,-0.345,0.017,1.749,,,"return difference +0.011 [-0.005, +0.031], Sharpe [-0.07, +0.24]",2026-12-26
+EA36,"sceptic funds 2008: EA36 against hedges rotate, styles half each",2008-05-06..2021-12-31,0.110,,0.852,-0.316,0.762,-0.333,0.014,1.983,,,"return difference +0.014 [+0.001, +0.026], Sharpe [-0.01, +0.19]",2026-12-26
+EA36,sceptic funds 2008: EA36 against own fixed weights,2008-05-06..2021-12-31,0.110,,0.852,-0.316,0.655,-0.362,0.031,2.516,,,"return difference +0.025 [+0.003, +0.049], Sharpe [-0.01, +0.38]",2026-12-26
+EA36,sceptic funds 2008: EA36 against own average weights,2008-05-06..2021-12-31,0.110,,0.852,-0.316,0.705,-0.357,0.025,2.040,,,"return difference +0.018 [-0.002, +0.042], Sharpe [-0.05, +0.32]",2026-12-26
+EA36,"sceptic funds 2008: EA36 against 60/40 stocks, bonds",2008-05-06..2021-12-31,0.110,,0.852,-0.316,0.914,-0.292,0.010,0.562,,,"return difference +0.006 [-0.026, +0.040], Sharpe [-0.36, +0.21]",2026-12-26
+EA36,sceptic funds 2008: EA36 against stocks,2008-05-06..2021-12-31,0.110,,0.852,-0.316,0.611,-0.515,0.038,2.760,,,"return difference -0.017 [-0.057, +0.027], Sharpe [+0.02, +0.45]",2026-12-26
+EA36,sceptic funds 2008: style switch against own fixed,2008-05-06..2021-12-31,0.097,,0.749,-0.345,0.655,-0.362,0.014,2.053,,,"return difference +0.014 [+0.001, +0.026], Sharpe [-0.01, +0.19]",2026-12-26
+EA36,sceptic funds 2008: rotating hedges against own fixed,2008-05-06..2021-12-31,0.096,,0.762,-0.333,0.655,-0.362,0.017,1.763,,,"return difference +0.012 [-0.005, +0.031], Sharpe [-0.07, +0.25]",2026-12-26
+EA36,sceptic funds 2008: from 2009-07: against own average weights,2009-07-01..2021-12-31,0.137,,1.171,-0.179,1.052,-0.227,0.022,1.810,,,"return difference +0.016 [-0.004, +0.038], Sharpe [-0.11, +0.32]",2026-12-26
+EA36,sceptic funds 2008: from 2009-07: against own fixed weights,2009-07-01..2021-12-31,0.137,,1.171,-0.179,1.002,-0.233,0.028,2.232,,,"return difference +0.023 [+0.002, +0.046], Sharpe [-0.08, +0.38]",2026-12-26
+EA36,"sceptic funds 2008: from 2009-07: against 60/40 stocks, bonds",2009-07-01..2021-12-31,0.137,,1.171,-0.179,1.341,-0.181,0.009,0.499,,,"return difference +0.007 [-0.024, +0.041], Sharpe [-0.51, +0.14]",2026-12-26
+EA36,sceptic funds 2008: the 40% alone (at 100%) against five held,2008-05-06..2021-12-31,0.050,,0.446,-0.246,0.361,-0.187,0.026,1.113,,,"return difference +0.029 [-0.012, +0.078], Sharpe [-0.35, +0.57]",2026-12-26
+EA36,sceptic funds 2008: the switch alone against half and half,2008-05-06..2021-12-31,0.139,,0.707,-0.500,0.607,-0.520,0.024,2.090,,,"return difference +0.023 [+0.002, +0.044], Sharpe [-0.00, +0.20]",2026-12-26
+EA36,sceptic funds 2008: on S,2008-05-06..2021-12-31,,,,,,,0.038,2.760,,,"regression, 21 lags",2026-12-26
+EA36,sceptic funds 2008: on S+BOND+USD,2008-05-06..2021-12-31,,,,,,,0.026,1.926,,,"regression, 21 lags",2026-12-26
+EA36,sceptic funds 2008: on S+BOND+USD+GOLD+COMM,2008-05-06..2021-12-31,,,,,,,0.026,2.167,,,"regression, 21 lags",2026-12-26
+EA36,sceptic funds 2008: on S+BOND+USD+TREND,2008-05-06..2021-12-31,,,,,,,0.019,1.439,,,"regression, 21 lags",2026-12-26
+EA36,sceptic funds 2008: on S+BOND+USD+GOLD+COMM+GMV+TREND,2008-05-06..2021-12-31,,,,,,,0.019,1.604,,,"regression, 21 lags",2026-12-26
+EA36,"sceptic funds 2008: weekday 0, hedge 42, style 50",2008-05-07..2021-12-31,0.103,,0.799,-0.319,,,0.026,2.165,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 0, hedge 42, style 100",2008-05-07..2021-12-31,0.115,,0.890,-0.319,,,0.037,3.102,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 0, hedge 42, style 150",2008-05-07..2021-12-31,0.106,,0.824,-0.345,,,0.029,2.315,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 0, hedge 63, style 50",2008-05-07..2021-12-31,0.093,,0.733,-0.333,,,0.018,1.397,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 0, hedge 63, style 100",2008-05-07..2021-12-31,0.106,,0.825,-0.333,,,0.029,2.315,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 0, hedge 63, style 150",2008-05-07..2021-12-31,0.097,,0.759,-0.359,,,0.021,1.616,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 0, hedge 84, style 50",2008-05-07..2021-12-31,0.094,,0.733,-0.328,,,0.018,1.406,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 0, hedge 84, style 100",2008-05-07..2021-12-31,0.106,,0.824,-0.328,,,0.029,2.293,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 0, hedge 84, style 150",2008-05-07..2021-12-31,0.097,,0.757,-0.354,,,0.021,1.585,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 1, hedge 42, style 50",2008-05-08..2021-12-31,0.096,,0.745,-0.316,,,0.018,1.497,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 1, hedge 42, style 100",2008-05-08..2021-12-31,0.104,,0.807,-0.328,,,0.026,2.118,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 1, hedge 42, style 150",2008-05-08..2021-12-31,0.100,,0.779,-0.347,,,0.022,1.819,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 1, hedge 63, style 50",2008-05-08..2021-12-31,0.097,,0.746,-0.287,,,0.018,1.443,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 1, hedge 63, style 100",2008-05-08..2021-12-31,0.104,,0.807,-0.298,,,0.026,2.057,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 1, hedge 63, style 150",2008-05-08..2021-12-31,0.101,,0.778,-0.318,,,0.022,1.760,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 1, hedge 84, style 50",2008-05-08..2021-12-31,0.095,,0.732,-0.300,,,0.016,1.262,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 1, hedge 84, style 100",2008-05-08..2021-12-31,0.103,,0.793,-0.312,,,0.024,1.885,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 1, hedge 84, style 150",2008-05-08..2021-12-31,0.099,,0.764,-0.332,,,0.021,1.586,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 2, hedge 42, style 50",2008-05-02..2021-12-31,0.090,,0.701,-0.349,,,0.012,1.004,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 2, hedge 42, style 100",2008-05-02..2021-12-31,0.104,,0.802,-0.339,,,0.024,2.091,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 2, hedge 42, style 150",2008-05-02..2021-12-31,0.098,,0.757,-0.352,,,0.019,1.555,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 2, hedge 63, style 50",2008-05-02..2021-12-31,0.101,,0.776,-0.292,,,0.021,1.737,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 2, hedge 63, style 100",2008-05-02..2021-12-31,0.114,,0.877,-0.298,,,0.034,2.755,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 2, hedge 63, style 150",2008-05-02..2021-12-31,0.108,,0.833,-0.302,,,0.029,2.293,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 2, hedge 84, style 50",2008-05-02..2021-12-31,0.097,,0.751,-0.316,,,0.018,1.458,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 2, hedge 84, style 100",2008-05-02..2021-12-31,0.111,,0.851,-0.305,,,0.031,2.495,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 2, hedge 84, style 150",2008-05-02..2021-12-31,0.104,,0.807,-0.319,,,0.025,2.008,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 3, hedge 42, style 50",2008-05-05..2021-12-31,0.096,,0.743,-0.301,,,0.018,1.476,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 3, hedge 42, style 100",2008-05-05..2021-12-31,0.107,,0.822,-0.316,,,0.028,2.309,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 3, hedge 42, style 150",2008-05-05..2021-12-31,0.106,,0.814,-0.329,,,0.027,2.173,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 3, hedge 63, style 50",2008-05-05..2021-12-31,0.094,,0.729,-0.284,,,0.016,1.277,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 3, hedge 63, style 100",2008-05-05..2021-12-31,0.104,,0.807,-0.296,,,0.026,2.085,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 3, hedge 63, style 150",2008-05-05..2021-12-31,0.103,,0.799,-0.309,,,0.025,2.003,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 3, hedge 84, style 50",2008-05-05..2021-12-31,0.096,,0.743,-0.298,,,0.018,1.419,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 3, hedge 84, style 100",2008-05-05..2021-12-31,0.107,,0.822,-0.315,,,0.028,2.235,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 3, hedge 84, style 150",2008-05-05..2021-12-31,0.106,,0.814,-0.328,,,0.027,2.129,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 4, hedge 42, style 50",2008-05-06..2021-12-31,0.094,,0.734,-0.313,,,0.016,1.321,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 4, hedge 42, style 100",2008-05-06..2021-12-31,0.113,,0.867,-0.325,,,0.033,2.702,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 4, hedge 42, style 150",2008-05-06..2021-12-31,0.105,,0.809,-0.356,,,0.025,2.077,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 4, hedge 63, style 50",2008-05-06..2021-12-31,0.092,,0.719,-0.306,,,0.014,1.124,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 4, hedge 63, style 100",2008-05-06..2021-12-31,0.110,,0.852,-0.316,,,0.031,2.516,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 4, hedge 63, style 150",2008-05-06..2021-12-31,0.102,,0.794,-0.347,,,0.023,1.909,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 4, hedge 84, style 50",2008-05-06..2021-12-31,0.095,,0.738,-0.307,,,0.016,1.327,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 4, hedge 84, style 100",2008-05-06..2021-12-31,0.113,,0.869,-0.319,,,0.033,2.689,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,"sceptic funds 2008: weekday 4, hedge 84, style 150",2008-05-06..2021-12-31,0.105,,0.811,-0.350,,,0.026,2.063,,,"spread, not a search; alpha against own fixed weights",2026-12-26
+EA36,sceptic long 1979: beside xa_trend,2008-03-03..2018-12-31,,,0.583,,0.476,,0.063,1.974,,,"2008-2018, alpha on the record",2026-12-26
+EA36,sceptic long 1979: beside rb_core,2008-03-03..2018-12-31,,,0.583,,0.620,,0.042,1.382,,,"2008-2018, alpha on the record",2026-12-26
+EA36,sceptic long 1979: beside ndx5,2008-03-03..2018-12-31,,,0.583,,0.746,,0.012,0.403,,,"2008-2018, alpha on the record",2026-12-26
+EA36,sceptic long 1979: beside two_part_filter,2008-03-03..2018-12-31,,,0.583,,0.808,,0.010,0.374,,,"2008-2018, alpha on the record",2026-12-26
+EA36,"sceptic long 1979: two thirds book, a third EA36",2008-03-03..2018-12-31,0.098,,0.798,-0.211,0.808,-0.173,,,,,"against pf_two_part_filter; daily reset, no cost between parts",2026-12-26
+EA36,sceptic long 1979: EA36 in place of the calm half,2008-03-03..2018-12-31,0.129,,0.768,-0.279,0.808,-0.173,,,,,"against pf_two_part_filter; daily reset, no cost between parts",2026-12-26
+EA36,"sceptic long 1979: two thirds book, a third 60/40",2008-03-03..2018-12-31,0.097,,0.845,-0.204,0.808,-0.173,,,,,"against pf_two_part_filter; daily reset, no cost between parts",2026-12-26
+EA36,sceptic funds 2008: beside xa_trend,2008-05-06..2018-12-31,,,0.611,,0.482,,0.049,1.878,,,"2008-2018, alpha on the record",2026-12-26
+EA36,sceptic funds 2008: beside rb_core,2008-05-06..2018-12-31,,,0.611,,0.637,,0.029,1.113,,,"2008-2018, alpha on the record",2026-12-26
+EA36,sceptic funds 2008: beside ndx5,2008-05-06..2018-12-31,,,0.611,,0.699,,0.013,0.552,,,"2008-2018, alpha on the record",2026-12-26
+EA36,sceptic funds 2008: beside two_part_filter,2008-05-06..2018-12-31,,,0.611,,0.797,,0.010,0.418,,,"2008-2018, alpha on the record",2026-12-26
+EA36,"sceptic funds 2008: two thirds book, a third EA36",2008-05-06..2018-12-31,0.095,,0.797,-0.214,0.797,-0.173,,,,,"against pf_two_part_filter; daily reset, no cost between parts",2026-12-26
+EA36,sceptic funds 2008: EA36 in place of the calm half,2008-05-06..2018-12-31,0.124,,0.767,-0.283,0.797,-0.173,,,,,"against pf_two_part_filter; daily reset, no cost between parts",2026-12-26
+EA36,"sceptic funds 2008: two thirds book, a third 60/40",2008-05-06..2018-12-31,0.098,,0.866,-0.201,0.797,-0.173,,,,,"against pf_two_part_filter; daily reset, no cost between parts",2026-12-26
+EA39,V1 HYG while the slope is above 1,2007-04-17..2021-12-31,0.067,0.110,0.584,-0.342,0.768,-0.159,-0.001,-0.056,1.496,0.577,against half,2026-12-26
+EA39,V2 HYG while the slope is above its 200-day average,2007-04-17..2021-12-31,0.044,0.108,0.381,-0.342,0.768,-0.159,-0.022,-1.222,7.752,0.346,against half,2026-12-26
+EA39,"V3 Baa bond or 10-year 1986, slope above 1",1986-01-07..2021-12-31,0.097,0.080,0.840,-0.219,0.708,-0.138,0.013,2.104,2.333,0.825,against half,2026-12-26
+EA40,V1 HYG while SPY is above its 100 days,2007-04-17..2021-12-31,0.060,0.073,0.739,-0.174,0.768,-0.159,0.031,1.845,8.704,0.679,against half,2026-12-26
+EA40,V2 Baa bond or 10-year 1986,1986-01-07..2021-12-31,0.110,0.079,0.984,-0.133,0.708,-0.138,0.025,4.625,10.333,0.917,against half,2026-12-26
+EA41,V1 five markets hedged by the interest gap,1999-01-12..2021-12-31,0.051,0.172,0.280,-0.617,0.249,-0.555,0.006,1.000,1.082,0.277,against half hedged,2026-12-26
+EA41,V2 DXJ or EWJ,2010-07-07..2021-12-31,0.067,0.196,0.402,-0.391,0.459,-0.347,-0.008,-0.556,12.713,0.370,against half,2026-12-26
+EA42,"V1 EMLC while the dollar falls, else EMB",2010-08-03..2021-12-31,0.030,0.094,0.306,-0.281,0.270,-0.227,0.006,0.544,10.518,0.250,against half,2026-12-26
+EA42,V2 else IEF,2010-08-03..2021-12-31,0.022,0.072,0.270,-0.144,0.277,-0.151,0.008,0.472,10.518,0.197,against half,2026-12-26
+EA43,V1 USO and UNG while the front fund leads,2010-06-08..2021-12-31,-0.023,0.161,-0.098,-0.562,-0.440,-0.926,0.025,0.673,6.759,-0.119,against held,2026-12-26
+EA43,V2 DBC while USO leads USL,2008-03-18..2021-12-31,-0.001,0.112,0.000,-0.394,-0.133,-0.764,0.009,0.374,7.254,-0.032,against DBC,2026-12-26
+EA44,V1 best 4 of 18 countries by dividend yield,1998-02-03..2021-12-31,0.039,0.234,0.207,-0.670,0.354,-0.615,-0.031,-2.474,2.412,0.201,against equal mix,2026-12-26
+EA44,V2 yield and momentum,1998-02-03..2021-12-31,0.061,0.223,0.298,-0.654,0.354,-0.615,-0.008,-0.528,6.128,0.285,against equal mix,2026-12-26
+EA45,V1 US or developed ex US 1990,1990-11-27..2021-12-31,0.093,0.172,0.469,-0.572,0.515,-0.545,0.004,0.359,12.222,0.433,against half,2026-12-26
+EA45,V2 SPY or EFA,2002-01-29..2021-12-31,0.084,0.199,0.444,-0.618,0.433,-0.578,0.005,0.449,11.249,0.415,against half,2026-12-26
+EA46,V1 3 calmest of 10 industries 1926,1926-09-20..2021-12-31,0.092,0.129,0.517,-0.775,0.454,-0.841,0.013,2.143,6.208,0.493,against market,2026-12-26
+EA46,V2 3 calmest of 9 sector funds,1999-03-30..2021-12-31,0.078,0.154,0.462,-0.440,0.397,-0.552,0.019,1.211,7.173,0.438,against SPY,2026-12-26
+EA47,"V1 best 10 of 49 industries, same month",1950-02-02..2021-12-31,0.135,0.157,0.637,-0.540,0.580,-0.567,0.014,2.207,18.051,0.522,against equal mix,2026-12-26
+EA47,"V2 best 3 of 9 sector funds, same month",2007-01-04..2021-12-31,0.071,0.207,0.395,-0.546,0.556,-0.525,-0.027,-1.864,15.800,0.357,against equal mix,2026-12-26
+EA48,V1 risky or calm half of industries by breadth 1928,1928-01-09..2021-12-31,0.108,0.174,0.505,-0.829,0.496,-0.854,0.004,0.938,11.344,0.472,against both halves,2026-12-26
+EA48,V2 cyclical or defensive sector funds by breadth,1999-05-25..2021-12-31,0.059,0.177,0.321,-0.467,0.480,-0.489,-0.022,-1.568,12.003,0.287,against both halves,2026-12-26
+EA49,"V1 half winners, half calm industries 1963",1963-08-02..2021-12-31,0.141,0.160,0.634,-0.490,0.692,-0.292,-0.000,-0.022,0.180,0.633,against half Treasuries,2026-12-26
+EA49,"V2 half QQQ, half SDY XLP XLU XLV",2006-02-02..2021-12-31,0.135,0.176,0.747,-0.467,0.999,-0.247,-0.027,-1.537,0.214,0.747,against half IEF,2026-12-26
+EA49,"V3 half QQQ, half SPLV USMV",2011-11-02..2021-12-31,0.182,0.157,1.102,-0.312,1.312,-0.123,-0.014,-0.567,0.160,1.102,against half IEF,2026-12-26
+EA50,"V1 best 2 of 7 bond funds, weekly",2008-04-01..2021-12-31,0.054,0.084,0.608,-0.133,0.797,-0.130,0.012,0.629,19.814,0.490,against equal mix,2026-12-26
+EA50,V2 monthly,2008-04-02..2021-12-31,0.050,0.085,0.560,-0.161,0.804,-0.130,0.008,0.412,9.802,0.501,against equal mix,2026-12-26
+EA52,"V1 TIP while commodities rise, else IEF",2006-07-05..2021-12-31,0.062,0.061,0.857,-0.094,0.656,-0.097,0.015,2.314,11.625,0.761,against half,2026-12-26
+EA54,"V1 GLD while the real yield falls, else bills",2004-11-23..2021-12-31,0.056,0.131,0.388,-0.389,0.458,-0.456,0.007,0.336,6.553,0.363,against GLD,2026-12-26
+EA54,V2 else UUP,2007-03-06..2021-12-31,0.069,0.146,0.477,-0.419,0.468,-0.196,0.026,0.901,12.684,0.433,against half,2026-12-26
+EA55,V1 credit funds after a 2 sd fall,2009-01-21..2021-12-31,0.030,0.074,0.370,-0.208,0.484,-0.091,0.005,0.347,4.910,0.337,against IEF,2026-12-26
+EA57,"V1 best 2 of 7 currencies 1977, futures",1977-09-20..2021-12-31,0.053,0.075,0.213,-0.314,0.065,-0.371,0.014,1.460,18.653,0.089,against six held,2026-12-26
+EA57,V2 funds,2007-06-05..2021-12-31,-0.022,0.076,-0.351,-0.486,-0.079,-0.233,-0.024,-1.435,23.895,-0.508,against equal mix,2026-12-26
+EA61,V1 growth while yields fall 1962,1962-06-05..2021-12-31,0.113,0.169,0.462,-0.529,0.508,-0.579,-0.003,-0.408,9.779,0.433,against half,2026-12-26
+EA61,"V2 IWF while yields fall, else IWD",2000-06-06..2021-12-31,0.076,0.202,0.394,-0.553,0.398,-0.555,0.002,0.185,10.862,0.367,against half,2026-12-26
+EA52,"V2 TIP while crude rises, else IEF",2003-12-16..2021-12-31,0.058,0.060,0.769,-0.107,0.575,-0.097,0.014,2.508,10.761,0.677,against half,2026-12-26
+EA52,V3 SCHP or SCHR by GSG,2010-08-10..2021-12-31,0.035,0.043,0.714,-0.068,0.640,-0.080,0.006,0.917,10.888,0.585,against half,2026-12-26
+EA52,check weekday 0 lag 1,2006-07-06..2021-12-31,0.064,,0.887,-0.095,0.661,-0.097,0.017,2.598,,,neighbour,2026-12-26
+EA52,check weekday 1 lag 1,2006-07-07..2021-12-31,0.061,,0.847,-0.091,0.657,-0.097,0.015,2.206,,,neighbour,2026-12-26
+EA52,check weekday 2 lag 1,2006-06-30..2021-12-31,0.061,,0.838,-0.094,0.659,-0.097,0.014,2.179,,,neighbour,2026-12-26
+EA52,check weekday 3 lag 1,2006-07-03..2021-12-31,0.060,,0.829,-0.093,0.654,-0.097,0.014,2.088,,,neighbour,2026-12-26
+EA52,check weekday 4 lag 4,2006-07-10..2021-12-31,0.061,,0.848,-0.093,0.654,-0.097,0.015,2.276,,,neighbour,2026-12-26
+EA40,V3 HYG and LQD or IEF by SPY,2007-04-17..2021-12-31,0.063,0.060,0.932,-0.109,0.816,-0.132,0.027,2.032,8.704,0.858,against half,2026-12-26
+EA40,check V1 from 2010,2010-01-04..2021-12-31,0.042,,0.613,-0.174,1.043,-0.101,0.009,0.546,,,sub-period,2026-12-26
+EA40,check V2 lag 1,1986-01-07..2021-12-31,0.110,,0.984,-0.133,0.708,-0.138,0.025,4.625,,,delay,2026-12-26
+EA40,check V2 lag 4,1986-01-10..2021-12-31,0.106,,0.950,-0.135,0.712,-0.138,0.021,4.008,,,delay,2026-12-26
+EA40,check V2 lag 10,1986-01-20..2021-12-31,0.092,,0.780,-0.147,0.712,-0.138,0.008,1.647,,,delay,2026-12-26
+EA66,V1 small or large by the Baa spread 1986,1986-06-10..2021-12-31,0.116,0.195,0.515,-0.580,0.517,-0.594,0.003,0.298,9.501,0.490,against half,2026-12-26
+EA66,V2 IWM or SPY,2000-06-06..2021-12-31,0.077,0.217,0.382,-0.567,0.410,-0.566,-0.003,-0.296,8.541,0.362,against half,2026-12-26
+EA67,V1 banks or utilities 1962,1962-06-05..2021-12-31,0.095,0.172,0.363,-0.582,0.420,-0.647,0.001,0.077,9.779,0.334,against half,2026-12-26
+EA67,V2 XLF or XLU,1998-12-29..2021-12-31,0.057,0.228,0.285,-0.634,0.358,-0.665,-0.002,-0.102,10.531,0.262,against half,2026-12-26
+EA68,V1 stocks after a month of falling oil 1986,1986-03-11..2021-12-31,0.073,0.134,0.375,-0.447,0.518,-0.274,-0.001,-0.080,10.607,0.335,against constant 0.46,2026-12-26
+EA29,second look long 1979,1979-07-10..2021-12-31,0.101,,0.592,-0.254,0.513,-0.157,0.031,2.301,,,against the equal mix of six,2026-12-26
+EA29,"second look long 1979, look-back mix",1979-07-10..2021-12-31,0.097,,0.626,-0.221,0.513,-0.157,0.025,2.370,,,against the equal mix of six,2026-12-26
+EA29,"second look long 1979, weekday 0",1979-07-05..2021-12-31,0.096,,0.551,-0.294,0.518,-0.157,0.026,1.896,,,neighbour,2026-12-26
+EA29,"second look long 1979, weekday 1",1979-07-06..2021-12-31,0.091,,0.504,-0.275,0.515,-0.157,0.021,1.541,,,neighbour,2026-12-26
+EA29,"second look long 1979, weekday 2",1979-07-09..2021-12-31,0.087,,0.469,-0.268,0.514,-0.157,0.018,1.272,,,neighbour,2026-12-26
+EA29,"second look long 1979, weekday 3",1979-07-09..2021-12-31,0.090,,0.498,-0.246,0.514,-0.157,0.021,1.516,,,neighbour,2026-12-26
+EA12,"second look long 1979, hedge rotation of EA36",1979-07-10..2021-12-31,0.113,,0.658,-0.345,0.565,-0.345,0.013,2.632,,,"60% stocks fixed, against its fixed mix",2026-12-26
+EA29,second look funds 2008,2008-05-06..2021-12-31,0.084,,0.695,-0.174,0.632,-0.164,0.050,1.764,,,against the equal mix of six,2026-12-26
+EA29,"second look funds 2008, look-back mix",2008-05-06..2021-12-31,0.058,,0.563,-0.195,0.632,-0.164,0.022,1.089,,,against the equal mix of six,2026-12-26
+EA29,"second look funds 2008, weekday 0",2008-05-07..2021-12-31,0.087,,0.715,-0.183,0.629,-0.164,0.054,1.917,,,neighbour,2026-12-26
+EA29,"second look funds 2008, weekday 1",2008-05-08..2021-12-31,0.081,,0.666,-0.201,0.632,-0.164,0.046,1.634,,,neighbour,2026-12-26
+EA29,"second look funds 2008, weekday 2",2008-05-02..2021-12-31,0.078,,0.647,-0.183,0.643,-0.164,0.044,1.545,,,neighbour,2026-12-26
+EA29,"second look funds 2008, weekday 3",2008-05-05..2021-12-31,0.071,,0.592,-0.210,0.637,-0.164,0.038,1.340,,,neighbour,2026-12-26
+EA12,"second look funds 2008, hedge rotation of EA36",2008-05-06..2021-12-31,0.096,,0.766,-0.328,0.662,-0.353,0.016,1.728,,,"60% stocks fixed, against its fixed mix",2026-12-26
+EA29,second look substitutes long 1982,1983-01-11..2021-12-31,0.059,,0.264,-0.368,0.340,-0.225,0.007,0.443,,,against the equal mix of six,2026-12-26
+EA29,"second look substitutes long 1982, look-back mix",1983-09-07..2021-12-31,0.062,,0.318,-0.293,0.323,-0.225,0.009,0.791,,,against the equal mix of six,2026-12-26
+EA29,"second look substitutes long 1982, weekday 0",1983-01-05..2021-12-31,0.058,,0.251,-0.387,0.350,-0.225,0.005,0.311,,,neighbour,2026-12-26
+EA29,"second look substitutes long 1982, weekday 1",1983-01-06..2021-12-31,0.061,,0.279,-0.361,0.347,-0.225,0.008,0.521,,,neighbour,2026-12-26
+EA29,"second look substitutes long 1982, weekday 2",1983-01-07..2021-12-31,0.056,,0.241,-0.330,0.346,-0.225,0.004,0.236,,,neighbour,2026-12-26
+EA29,"second look substitutes long 1982, weekday 3",1983-01-10..2021-12-31,0.048,,0.171,-0.396,0.344,-0.225,-0.004,-0.265,,,neighbour,2026-12-26
+EA12,"second look substitutes long 1982, hedge rotation of EA36",1983-01-11..2021-12-31,0.091,,0.522,-0.389,0.537,-0.370,0.001,0.199,,,"60% stocks fixed, against its fixed mix",2026-12-26
+EA29,second look substitute funds 2008,2008-05-06..2021-12-31,0.052,,0.449,-0.190,0.210,-0.218,0.041,1.510,,,against the equal mix of six,2026-12-26
+EA29,"second look substitute funds 2008, look-back mix",2008-05-06..2021-12-31,0.030,,0.302,-0.206,0.210,-0.218,0.018,0.931,,,against the equal mix of six,2026-12-26
+EA29,"second look substitute funds 2008, weekday 0",2008-05-07..2021-12-31,0.045,,0.400,-0.223,0.207,-0.218,0.035,1.333,,,neighbour,2026-12-26
+EA29,"second look substitute funds 2008, weekday 1",2008-05-08..2021-12-31,0.028,,0.256,-0.342,0.208,-0.218,0.019,0.697,,,neighbour,2026-12-26
+EA29,"second look substitute funds 2008, weekday 2",2008-05-02..2021-12-31,0.045,,0.393,-0.286,0.223,-0.218,0.034,1.262,,,neighbour,2026-12-26
+EA29,"second look substitute funds 2008, weekday 3",2008-05-05..2021-12-31,0.027,,0.241,-0.272,0.218,-0.218,0.017,0.614,,,neighbour,2026-12-26
+EA12,"second look substitute funds 2008, hedge rotation of EA36",2008-05-06..2021-12-31,0.039,,0.303,-0.398,0.241,-0.421,0.010,1.117,,,"60% stocks fixed, against its fixed mix",2026-12-26
+EA03,"second look French, share of four averages x2, weekday 4",1927-05-09..2021-12-31,0.129,,0.525,-0.685,0.417,-0.940,0.052,3.000,,,against a constant exposure of the same size,2026-12-26
+EA03,"second look French, share of four averages x2, weekday 0",1927-05-04..2021-12-31,0.143,,0.580,-0.718,0.421,-0.939,0.063,3.812,,,against a constant exposure of the same size,2026-12-26
+EA03,"second look French, share of four averages x2, weekday 1",1927-05-05..2021-12-31,0.142,,0.574,-0.727,0.422,-0.940,0.062,3.748,,,against a constant exposure of the same size,2026-12-26
+EA03,"second look French, share of four averages x2, weekday 2",1927-05-06..2021-12-31,0.140,,0.571,-0.711,0.421,-0.939,0.061,3.652,,,against a constant exposure of the same size,2026-12-26
+EA03,"second look French, share of four averages x2, weekday 3",1927-05-07..2021-12-31,0.143,,0.583,-0.682,0.422,-0.939,0.063,3.808,,,against a constant exposure of the same size,2026-12-26
+EA03,second look ^GDAXI,1989-01-10..2021-12-30,0.086,,0.343,-0.585,0.306,-0.851,0.037,1.111,,,against a constant exposure of the same size,2026-12-26
+EA03,second look ^FTSE,1985-01-02..2021-12-31,0.011,,0.016,-0.732,0.170,-0.669,-0.020,-0.804,,,against a constant exposure of the same size,2026-12-26
+EA03,second look ^FCHI,1991-03-05..2021-12-31,0.054,,0.243,-0.579,0.196,-0.775,0.030,0.944,,,against a constant exposure of the same size,2026-12-26
+EA03,second look ^N225,1966-01-18..2021-12-30,0.068,,0.214,-0.667,0.140,-0.923,0.030,1.236,,,against a constant exposure of the same size,2026-12-26
+EA03,second look ^HSI,1988-03-08..2021-12-31,0.072,,0.294,-0.616,0.268,-0.743,0.034,0.885,,,against a constant exposure of the same size,2026-12-26
+EA03,second look ^AXJO,1993-11-23..2021-12-31,0.028,,0.127,-0.461,0.212,-0.669,-0.003,-0.123,,,against a constant exposure of the same size,2026-12-26
+EA03,second look ^GSPTSE,1980-07-02..2021-12-31,0.085,,0.326,-0.415,0.167,-0.625,0.040,1.817,,,against a constant exposure of the same size,2026-12-26
+EA03,second look ^SSMI,1991-11-12..2021-12-30,0.075,,0.338,-0.745,0.314,-0.718,0.029,0.948,,,against a constant exposure of the same size,2026-12-26
+EA03,second look ^AEX,1993-10-12..2021-12-31,0.078,,0.339,-0.521,0.243,-0.868,0.046,1.308,,,against a constant exposure of the same size,2026-12-26
+EA03,second look ^BVSP,1994-05-03..2021-12-30,0.171,,0.532,-0.809,0.535,-0.773,0.070,1.152,,,against a constant exposure of the same size,2026-12-26
+EA03,second look ^KS11,1998-02-03..2021-12-30,0.115,,0.444,-0.694,0.326,-0.655,0.072,1.483,,,against a constant exposure of the same size,2026-12-26
+EA03,second look ^TWII,1998-11-24..2021-12-30,0.018,,0.140,-0.631,0.196,-0.773,0.001,0.024,,,against a constant exposure of the same size,2026-12-26
+EA34,sceptic pair IWF/IWD,2000-10-24..2021-12-31,0.106,0.193,0.547,-0.549,0.421,-0.555,0.027,2.644,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair IVW/IVE,2000-10-24..2021-12-31,0.091,0.192,0.477,-0.568,0.414,-0.555,0.014,1.485,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair VUG/VTV,2004-06-29..2021-12-31,0.108,0.193,0.569,-0.539,0.583,-0.549,0.000,0.029,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair IUSG/IUSV,2001-01-03..2021-12-31,0.102,0.195,0.528,-0.551,0.456,-0.558,0.017,1.768,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair SPYG/SPYV,2001-03-06..2021-12-31,0.097,0.192,0.510,-0.529,0.446,-0.545,0.017,1.643,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair ILCG/PWV,2005-08-02..2021-12-31,0.132,0.201,0.664,-0.481,0.583,-0.502,0.020,1.715,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair IWY/IWX,2010-03-02..2021-12-31,0.176,0.172,0.996,-0.308,0.904,-0.332,0.022,1.680,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair MGK/MGV,2008-05-28..2021-12-31,0.111,0.205,0.590,-0.512,0.644,-0.496,-0.007,-0.548,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair SCHG/SCHV,2010-06-02..2021-12-31,0.169,0.175,0.949,-0.324,0.922,-0.345,0.010,0.808,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair VONG/VONV,2011-02-23..2021-12-31,0.174,0.175,0.975,-0.317,0.846,-0.349,0.028,2.094,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair RPG/RPV,2006-08-01..2021-12-31,0.120,0.231,0.566,-0.620,0.549,-0.653,0.012,0.618,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair IWP/IWS,2002-01-08..2021-12-31,0.109,0.206,0.546,-0.573,0.531,-0.591,0.006,0.621,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair IJK/IJJ,2000-12-27..2021-12-31,0.107,0.214,0.521,-0.535,0.483,-0.550,0.010,1.267,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair VOT/VOE,2007-01-30..2021-12-31,0.096,0.223,0.486,-0.571,0.513,-0.591,-0.004,-0.328,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair IWO/IWN,2000-12-27..2021-12-31,0.103,0.239,0.475,-0.554,0.426,-0.587,0.014,1.352,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair IJT/IJS,2000-12-27..2021-12-31,0.109,0.236,0.500,-0.576,0.490,-0.582,0.004,0.544,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair VBK/VBR,2004-06-29..2021-12-31,0.107,0.228,0.507,-0.574,0.501,-0.597,0.003,0.327,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair SLYG/SLYV,2001-03-06..2021-12-31,0.116,0.227,0.539,-0.566,0.482,-0.602,0.016,1.618,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair RZG/RZV,2006-08-01..2021-12-31,0.076,0.273,0.372,-0.664,0.443,-0.681,-0.013,-0.608,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair EFG/EFV,2006-01-04..2021-12-31,0.050,0.221,0.283,-0.629,0.259,-0.612,0.006,0.672,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic pair French large G/V from 2000-01-01,2000-01-11..2021-12-31,0.114,0.214,0.543,-0.527,0.427,-0.579,0.031,2.055,,,"unchanged rule, against half and half",2026-12-26
+EA34,sceptic US French HML 1927,1926-11-08..2021-12-31,,,,,,,0.018,3.157,,,active return of the unchanged switch on a value factor,2026-12-26
+EA34,sceptic US French HML 1990,1990-07-03..2021-12-31,,,,,,,0.018,1.697,,,active return of the unchanged switch on a value factor,2026-12-26
+EA34,sceptic developed_ex_us French,1990-11-20..2021-12-31,,,,,,,0.026,3.635,,,active return of the unchanged switch on a value factor,2026-12-26
+EA34,sceptic europe French,1990-11-20..2021-12-31,,,,,,,0.033,4.150,,,active return of the unchanged switch on a value factor,2026-12-26
+EA34,sceptic japan French,1990-11-20..2021-12-31,,,,,,,0.014,1.565,,,active return of the unchanged switch on a value factor,2026-12-26
+EA34,sceptic asia_pacific_ex_japan French,1990-11-20..2021-12-31,,,,,,,0.004,0.456,,,active return of the unchanged switch on a value factor,2026-12-26
+EA34,"sceptic JKP value, 41 countries, equal mix",1995-01-01..2021-12-31,,,,,,,0.010,2.194,,,34 of 41 positive,2026-12-26
+EA34,"sceptic JKP value, 18 developed",1995-01-01..2021-12-31,,,,,,,0.009,1.603,,,active return of the unchanged switch,2026-12-26
+EA34,sceptic JKP value usa,2005-01-03..2021-12-31,,,,,,,-0.004,-0.314,,,active return of the unchanged switch on a value factor,2026-12-26
+EA65,V1 3 of 9 sectors by own yield,2005-01-04..2021-12-31,0.093,0.221,0.461,-0.682,0.564,-0.525,-0.015,-0.867,2.835,0.455,against equal mix,2026-12-26
+EA12,"second look, as in EA36",1983-01-11..2021-12-31,0.105,0.111,0.650,-0.345,0.585,-0.345,0.009,2.147,,,"60% stocks, long set 1983, against the fixed mix",2026-12-26
+EA12,"second look, 10-year for 20-year bond",1983-01-11..2021-12-31,0.102,0.111,0.629,-0.339,0.576,-0.345,0.008,1.852,,,"60% stocks, long set 1983, against the fixed mix",2026-12-26
+EA12,"second look, silver for gold",1983-01-11..2021-12-31,0.095,0.116,0.550,-0.380,0.547,-0.374,0.004,0.621,,,"60% stocks, long set 1983, against the fixed mix",2026-12-26
+EA12,"second look, commodities without energy and silver",1983-01-11..2021-12-31,0.101,0.111,0.620,-0.356,0.582,-0.341,0.006,1.435,,,"60% stocks, long set 1983, against the fixed mix",2026-12-26
+EA12,"second look, yen short for the dollar basket",1983-01-11..2021-12-31,0.108,0.112,0.677,-0.348,0.586,-0.360,0.012,2.702,,,"60% stocks, long set 1983, against the fixed mix",2026-12-26
+EA12,"second look, Swiss franc short",1983-01-11..2021-12-31,0.104,0.112,0.644,-0.361,0.581,-0.352,0.009,1.986,,,"60% stocks, long set 1983, against the fixed mix",2026-12-26
+EA52,check active return all,2006-07-05..2021-12-31,,,,,,,0.014,2.113,,,against half and half,2026-12-26
+EA52,check active return without 2008,2006-07-05..2021-12-31,,,,,,,0.008,1.316,,,against half and half,2026-12-26
+EA52,check active return from 2009-07,2009-07-01..2021-12-31,,,,,,,0.009,1.371,,,against half and half,2026-12-26
+EA36,sceptic funds 2008: orders only when a signal changes,2008-05-06..2021-12-31,0.110,0.121,0.879,-0.313,0.611,-0.515,0.042,2.874,,,"practice, not a new rule",2026-12-26

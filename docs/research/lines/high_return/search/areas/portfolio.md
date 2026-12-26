@@ -1,7 +1,7 @@
 # Area `portfolio`: from records to a book
 
-State: 26 Dec 2026, second agent. Everything here is **screened, in-sample**: development periods only, no locked period
-opened, 425 looks in `scripts/research/search/portfolio/trials.csv`. Later figures of old records are quoted from their
+State: 26 Dec 2026, third agent (five ideas from the literature, `lit.py`). Everything here is **screened, in-sample**: development periods only, no locked period
+opened, about 600 looks in `scripts/research/search/portfolio/trials.csv`. Later figures of old records are quoted from their
 published result files and were not used to choose anything.
 
 ## All ideas
@@ -10,6 +10,11 @@ published result files and were not used to choose anything.
 
 | Id | Idea | Status | Headline figure (development) |
 |---|---|---|---|
+| `pf_lt05` | Out only if the index is under its 10-month mean **and** unemployment is above its 12-month mean | **candidate** (risk control, published rule) | 1961-2021 US market 12.2% a year, loss -34% (held 10.6%, -55%); +1.9 points against the same exposure (t 2.0), positive on 21 of 21 decision days |
+| `pf_lt03` | Volatility sizing only in the top and bottom fifth of volatility | dropped | published form (up to 2 times) -0.6 to -3.0 points on 4 of 5 books; cash-account form 0 |
+| `pf_lt06` | Sleeve weights that fall with market volatility | dropped | long proxy 1973-2021 10.4%, -22% against 11.4%, -29% for half and half; no gain at the same exposure |
+| `pf_lt08` | Momentum trades 10 or 3 sessions before the month end | dropped | -4.4 to +1.1 points against month end, no t above 1.3; loss deeper |
+| `pf_lt04` | A managed-futures fund (WTMF, FMF) as the calm half | dropped / too short to judge | 2011-2018 book 6.3% with WTMF, 7.9% with T-bills, 9.0% existing |
 | `pf_stagger` | The market filter decided on four weekly dates, a quarter of the book each | **screened: use it as the form of the candidate** | 1928-2021: 14.5% a year, loss -62% (monthly 14.6%, -68%); the spread from the choice of date nearly disappears |
 | `pf_calm` | A calm half that is not bonds: gold, gold trend, a trend rule on 5 funds, against T-bills | screened; no sleeve beats the existing calm half on loss | 2008-18: existing 10.5%, loss -17%; T-bills 9.2%, -18%; gold 10.6%, -25% |
 | `pf_turn_filter` | Momentum book goes to T-bills only when the index lost over 12 months **and** over the last month | **candidate** (risk reduction) | 1928-2021: 14.6% a year against 14.0% plain, loss -68% against -84%; +1.8 points against the same exposure (t 2.0). Nasdaq book: no gain |
@@ -43,6 +48,11 @@ published result files and were not used to choose anything.
 6. **Risk weights bury momentum.** Inverse volatility and equal risk give momentum 3% to 6% and turn the book into a
    bond-like 3% a year. For a return goal, weight by family and money.
 7. **Start dates flatter.** The five-family book has a Sharpe of 1.22 from February 2009 and 0.70 from March 2008.
+8. **A second key from the economy helps the market filter.** The unemployment gate (`pf_lt05`) keeps the small loss of
+   the price filter and removes most of its false alarms. It is the strongest form of drawdown control seen in this
+   area, and it rests on few episodes (about half the gain is 2007-09).
+9. **Published volatility-timing results are long-short results.** On long-only books with a cash account, both
+   conditional targeting and volatility-dependent sleeve weights add nothing at the same exposure.
 
 ## Job 1: inventory of the records that are not refuted
 
@@ -118,6 +128,115 @@ All figures: `risk_forms.csv`.
 | Share falls with the drawdown | 12.5%, -64% | 21.0%, -29% | 14.0%, -32% | +0.6 (0.9) / -0.4 / +0.8 |
 | 200-day, Treasuries when out | W from 1962: 15.4%, -41% (plain 15.5%, -60%) | 21.7%, -44% | 18.9%, -33% | +1.9 (1.4) / -1.1 / +3.9 (1.2) |
 | 200-day, trend sleeve when out (2008-18) | | 12.9%, -38% (plain 16.7%, -46%) | 17.0%, -34% (plain 10.5%, -65%) | / -0.9 / +6.8 (1.7) |
+
+### pf_lt05: price filter gated by unemployment            status: candidate (risk control)
+- Group:        market timing, risk control
+- Thesis:       A fall under the 10-month average is usually a false alarm unless the labour market is turning too.
+- Edge:         Trend premium of the market, taken only in likely recessions; the other side is whoever holds through them.
+                Fails on fast falls without recession (1987, 2022-type) and on recoveries that come before unemployment turns.
+- Evidence:     CXO Advisory "market trend and economic trend" (page read by fetch: hold if either trend is positive,
+                uses revised unemployment, "mixed"). Philosophical Economics "growth-trend timing" (read: its growth
+                signal is retail sales, production or employment growth, **not** the unemployment rate). Practitioner
+                work. Desk: `idea_w2_08` listed it, never tested (noted "revised data").
+- Instruments:  an index fund or the momentum book, sold into T-bills and bought back; 0.6 switches a year.
+- Data:         **point in time**: first-printed unemployment from 1960 (`ext/calendars/clean/first_releases.parquet`),
+                only releases out by the signal day. Books: US market and published winners 1961-2021, SPY 2000-2021,
+                desk books 2005/07-2021. 10 bp on W, 5 bp else.
+- Screen:       `lit.py lt05`, `lt05.csv`. Two variants fixed before looking: the gate and the price rule alone.
+
+| Book | Plain: return, loss | Gate | Price alone | Gate, gain against same exposure (t) |
+|---|---|---|---|---|
+| US market 1961-2021 | 10.6%, -55% | 12.2%, -34% | 9.9%, -32% | +1.9 (2.0) |
+| Published winners 1961-2021 | 16.3%, -56% | 18.0%, -44% | 14.4%, -42% | +2.7 (2.8) |
+| SPY 2000-2021 | 7.5%, -55% | 11.2%, -34% | 9.0%, -21% | +3.8 (2.0) |
+| Nasdaq momentum 2007-2021 | 27.1%, -52% | 27.5%, -44% | 20.7%, -44% | +1.9 (0.9) |
+| S&P 500 momentum 2005-2021 | 15.8%, -67% | 21.1%, -32% | 16.4%, -34% | +5.2 (2.0) |
+| Momentum half 2008-2021 | 22.3%, -53% | 25.8%, -34% | 20.5%, -31% | +4.4 (1.7) |
+
+- Second look:  (`check_gate.py`, `lt05_check.csv`, checks fixed first) Gain positive on all 21 decision days in all five
+                books (market +0.9 to +2.1, W +1.6 to +2.9, N5 +1.0 to +3.5, S5 +3.8 to +5.9). Quarters and one more
+                day of delay: about the same. Without 2008: market +1.4, W +2.1. Sub-periods on the market: +1.6
+                (1961-85), +1.5 (1986-2006), +3.1 (2007-21). Against the turning-point filter on the same days: market
+                12.2% against 11.1% (loss equal), W 18.0% against 16.3% (-44% against -48%). Two-part book 2008-2018:
+                12.3% a year, loss -16% (turning point 10.5%, -17%).
+- Owner's measure: met on the market, SPY, S&P 500 momentum and the momentum half; not on W or the Nasdaq book (loss
+                falls by less than a third).
+- Reading:      risk reduction through a known premium, with a macro key. 18 spells out in 60 years; about half the sum
+                of the net gain is 2007-09, the 1974, 2002 and 1969-70 falls most of the rest. Since the practitioner publications
+                (about 2016) there was one spell, May 2020, and it cost 6%. US only: no first-printed unemployment for
+                other countries in the store. It was chosen from the literature, not from a search over averages.
+- Verdict:      keep as candidate, beside or instead of `pf_turn_filter`. Alone it trades too rarely for the owner; use
+                it as the gate of a book. Choosing it over the turning-point form after this comparison is selection.
+- Next step:    pre-register one question with the quarters form: does the gate cut the largest loss of the momentum
+                book by more than the same average share held? Unread data: the published winners and SPY from 2022 are
+                the least read; expect one or no spell there, so it can fail but hardly prove.
+
+### pf_lt03: conditional volatility targeting            status: dropped
+- Evidence:     Bongaerts, Kang, van Dijk, FAJ 2020 (journal PDF at repub.eur.nl, method section read as extracted
+                text): previous month's volatility against the quintiles of all earlier months; in the top and bottom
+                fifth scale to long-run volatility, at most 2 times; else 1.
+- Screen:       `lit.py lt03`, `lt03.csv`. V1 as published, V2 never above 1, V3 plain targeting (cap 2). Financing
+                T-bill + 2.5%, 5 bp (W 10). Gain against the same exposure, points a year, W 1938-2021 / market
+                1936-2021 / SPY 2010-21 / N5 2009-21 / S5 2007-21: V1 -0.6 / -0.7 / -3.0 / -1.8 / +2.4; V2 +0.1 / +0.0 /
+                -0.4 / +0.1 / +1.8 (no t above 1.3); V3 -0.4 / -1.1 / -3.6 / -2.0 / +1.1. N5 and S5 use 2 years of
+                history, not the paper's 10.
+- Reading:      V2 does cut the largest loss at the same exposure on all five (W -44% against -55%), with no extra
+                return; it does not meet the owner's measure on W or the market. The paper's momentum result is for the
+                long-short factor.
+- Verdict:      dropped: the market filters do more.
+
+### pf_lt06: sleeve weights that depend on market volatility            status: dropped
+- Evidence:     DeMiguel, Martin-Utrera, Uppal, Journal of Finance 2024 (journal PDF, method section read as extracted
+                text): weight of factor k = a_k + b_k / market volatility of the month, a and b not negative, mean-variance
+                (risk aversion 5) net of trading costs, expanding window from 120 months. Theirs: nine long-short factors.
+- Screen:       `lit.py lt06`, `lt06.csv`. Sleeves: published winners less 1% a year and 10-year Treasuries 1963-2021
+                (out of sample from 1973); the walk-forward weights then applied to the desk halves 2008-2018. D1 as
+                published with total at most 2 (a deviation), D2 constant weights (b = 0), D3 total at most 1.
+
+| Variant | Long proxy 1973-2021 | Same average weights | Desk two-part 2008-18 |
+|---|---|---|---|
+| D1 by volatility, up to 2 | 10.5%, -25% | 11.0%, -33% | 11.6%, -26% |
+| D2 constant | 10.5%, -32% | 11.2%, -35% | 9.6%, -34% |
+| D3 by volatility, up to 1 | 10.4%, -22% | 10.6%, -31% | 10.4%, -17% |
+| fixed half and half | 11.4%, -29% | | 10.0%, -33% |
+
+- Reading:      the estimate gives momentum a pure volatility scaling and Treasuries a constant weight, so this is
+                `pf_vol_size` on one half. Loss smaller, return not higher at the same exposure (long proxy -0.3 to -0.7
+                points; desk +0.7 to +1.1, t below 1).
+- Verdict:      dropped. D3 meets the owner's measure on the desk halves only, one episode (2008).
+
+### pf_lt08: momentum trades before the month end            status: dropped
+- Evidence:     Nathan, Suominen, Tasa 2026, internet appendix (PDF read; main paper not): losers are sold on sessions
+                T-9 to T-4. **The winners leg shows no window effect** (+4 bp a month, t 0.39), so a long-only winners
+                book has nothing to gain by the mechanism. Desk: `audit_rebalance_day_luck` already ran all 21 days and
+                `x_momentum_rebalance_timing` days -3 to +3; new here is only that the days were named by a paper.
+- Screen:       `lit.py lt08`, `lt08.csv`; the desk's books rebuilt with `scripts/nl/audit/rederive_momentum.py`, cut at
+                2021 (dead companies missing before 2016). Signal the day before the trade, 5 bp.
+
+| Trade at the close of | N5 2007-21 | S5 2005-21 | Half 2008-21 |
+|---|---|---|---|
+| month end | 27.2%, -52% | 16.1%, -67% | 22.5%, -53% |
+| T-10 | 26.7%, -62% | 10.9%, -79% | 20.5%, -60% |
+| T-3 | 28.1%, -59% | 17.5%, -73% | 23.8%, -60% |
+
+- Verdict:      dropped: differences inside date luck.
+
+### pf_lt04: a managed-futures fund as the calm half            status: dropped / too short to judge
+- Data:         `ext/etf_daily`: WTMF from January 2011, FMF from August 2013, DBMF from May 2019 (KMLM and CTA later:
+                too short). 2011-2021 holds no long fall of stocks, so the thesis (earning in long falls) **cannot be judged**.
+- Screen:       `lit.py lt04`, `lt04.csv`; momentum half with the turning-point filter; M1 WTMF, M2 FMF (from September
+                2013), M3 existing calm half three quarters and the two funds one quarter.
+
+| Span | With the fund | T-bills instead | Existing half instead |
+|---|---|---|---|
+| M1 2011-2018 | 6.3%, -21% | 7.9%, -18% | 9.0%, -16% |
+| M1 2011-2021 | 9.4%, -21% | 10.4%, -18% | not read |
+| M2 2013-2018 | 8.2%, -18% | 8.7%, -14% | 9.5%, -16% |
+| M3 2013-2018 | 9.2%, -16% | 8.7%, -14% | 9.5%, -16% |
+
+- Reading:      the funds themselves returned -2.7% (WTMF) and -0.4% (FMF) a year to 2018, with falls of 27% and 18%.
+- Verdict:      dropped: no help in the years that can be seen. A long proxy (`ext/aqr`, gross of fees) would test the
+                factor, not these funds.
 
 ### pf_calm: a calm half that is not bonds            status: screened (nothing replaces the existing half)
 - Group:        allocation
