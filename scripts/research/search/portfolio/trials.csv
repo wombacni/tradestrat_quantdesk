@@ -640,3 +640,9 @@ pf_lt05_sceptic,"price 10, unemployment 13",W,1961-04-17 2021-12-31,"cagr 0.1807
 pf_lt05_sceptic,"price 11, unemployment 11",W,1961-04-17 2021-12-31,"cagr 0.1789, mdd -0.438, sharpe 0.72, gain 2.55 t 2.76, avg 0.886, trades 0.63",2026-12-26
 pf_lt05_sceptic,"price 11, unemployment 12",W,1961-04-17 2021-12-31,"cagr 0.1799, mdd -0.438, sharpe 0.72, gain 2.60 t 2.82, avg 0.889, trades 0.56",2026-12-26
 pf_lt05_sceptic,"price 11, unemployment 13",W,1961-04-17 2021-12-31,"cagr 0.1807, mdd -0.438, sharpe 0.73, gain 2.67 t 2.90, avg 0.889, trades 0.56",2026-12-26
+pf_lt05_sceptic,gate against turning point without 2008 and 1969,market,1961-04-17 2021-12-31,0.31,2026-12-26
+pf_lt05_sceptic,gate against turning point without 2008 and 1969,W,1961-04-17 2021-12-31,0.75,2026-12-26
+pf_lt05_sceptic,"gate minus turning point, month end",N5,2007-03-01 2021-12-31,"growth +1.16 (-2.0 to +4.7), t 0.44, loss -44 against -41",2026-12-26
+pf_lt05_sceptic,"gate minus turning point, quarters",N5,2007-03-01 2021-12-31,"growth +2.93 (+0.7 to +5.6), t 1.64, loss -41 against -42",2026-12-26
+pf_lt05_sceptic,"gate minus turning point, month end",S5,2005-01-03 2021-12-31,"growth +4.69 (+1.7 to +8.4), t 1.92, loss -32 against -42",2026-12-26
+pf_lt05_sceptic,"gate minus turning point, quarters",S5,2005-01-03 2021-12-31,"growth +4.18 (+1.1 to +8.3), t 2.10, loss -32 against -39",2026-12-26

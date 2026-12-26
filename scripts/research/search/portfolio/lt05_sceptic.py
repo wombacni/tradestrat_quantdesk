@@ -98,7 +98,7 @@ clean = pd.read_parquet(lib.STORE / "ext/calendars/clean/first_releases.parquet"
 clean = clean[(clean.series == "UNRATE") & (clean.vintage <= END)].set_index("period")
 print("clean table equals my first prints:", bool(np.allclose(clean.value, firsts.value) and (clean.vintage.to_numpy() == firsts.vint.to_numpy()).all()))
 rev = []
-for i, (o, r_) in enumerate(firsts.iterrows()):
+for o, r_ in firsts.iterrows():
     row = TAB.loc[o].dropna()
     rev.append(row.iloc[-1] - r_.value)
 rev = np.array(rev)
@@ -250,4 +250,43 @@ for tag, bk, bps in (("market", mkt, 5), ("W", W, 10)):
             tab.append((o["cagr"], o["mdd"], o["gain"], o["t"]))
     t = np.array(tab)
     print(tag, "nine settings: cagr", t[:, 0].min().round(4), t[:, 0].max().round(4), "mdd", t[:, 1].min().round(3), t[:, 1].max().round(3), "gain", t[:, 2].min().round(2), t[:, 2].max().round(2), "t", t[:, 3].min().round(2), t[:, 3].max().round(2))
+lib.log_trial(trials)
+
+print("\n== 5 falls one by one, and the desk's books")
+FALLS = {"1962": ("1961-12-01", "1963-12-31"), "1966": ("1966-01-03", "1967-12-29"), "1968-70": ("1968-11-01", "1972-12-29"), "1973-74": ("1973-01-02", "1979-12-31"),
+         "1980-82": ("1980-01-02", "1983-12-30"), "1987": ("1987-08-01", "1989-12-29"), "1990": ("1990-06-01", "1991-12-31"), "1998": ("1998-06-01", "1999-12-31"),
+         "2000-02": ("2000-03-01", "2006-12-29"), "2007-09": ("2007-10-01", "2013-12-31"), "2020": ("2020-01-02", "2021-12-31")}
+for tag, bk, bps in (("market", mkt, 5), ("W", W, 10)):
+    R = {k: res(bk, hold(st), bps)[1] for k, st in forms.items() if k in ("gate", "turning point", "price alone")}
+    R["held"] = bk.loc[DAYS]
+    R["constant"] = lib.blend(bk.loc[DAYS], rf, e0.mean())
+    print(tag, "largest loss inside each stretch, %")
+    print(pd.DataFrame({k: {f: round(100 * lib.max_dd(r.loc[a:z])) for f, (a, z) in FALLS.items()} for k, r in R.items()}).T.to_string())
+    d = R["gate"] - R["turning point"]
+    for drop in ((), (2008,), (2008, 1969)):
+        y = d[~d.index.year.isin(drop)]
+        print("  gate minus turning point without", drop, "points a year", round(y.mean() * 25200, 2), "t", round(lib.stats.mean_t(y)["t"], 2))
+    log("gate against turning point without 2008 and 1969", tag, f"{y.mean() * 25200:.2f}")
+u12 = ue() == 1
+n5, s5 = lit.desk()
+for tag, bk, idx in (("N5", n5, lib.fund("QQQ")), ("S5", s5, lib.fund("SPY"))):
+    st = {"gate": under(10, idx) & u12.reindex(idx.index).ffill(), "turning point": ct.turn(idx, "turn_out") < 0.5}
+    f = lib.tbill(bk.index)
+    for kind in ("month end", "quarters"):
+        r = {}
+        for k, s in st.items():
+            e = (hold(s) if kind == "month end" else stagger(1.0 - s.astype(float))).reindex(bk.index).fillna(1.0)
+            r[k] = lit.run(bk, f, e, 5)
+        d = r["gate"] - r["turning point"]
+        p = pair(r["gate"], r["turning point"], f, n=2000)
+        fig = f"growth {100 * (lib.cagr(r['gate']) - lib.cagr(r['turning point'])):+.2f} ({100 * p[0][0]:+.1f} to {100 * p[0][1]:+.1f}), t {lib.stats.mean_t(d)['t']:.2f}, loss {100 * lib.max_dd(r['gate']):.0f} against {100 * lib.max_dd(r['turning point']):.0f}"
+        print(tag, kind, "gate minus turning point:", fig)
+        trials.append({"idea": "pf_lt05_sceptic", "variant": f"gate minus turning point, {kind}", "book": tag, "period": lit.span(bk), "figure": fig})
+base = hold(G).loc[DAYS]
+print("months in which a neighbour's holding differs from 10/12:", {(p, n): int((hold(under(p) & (UE[n] == 1)).loc[DAYS] != base).groupby(DAYS.to_period("M")).max().sum()) for p in (9, 10, 11) for n in (11, 12, 13)})
+old = pd.read_csv(lib.HERE / "trials.csv")
+o = old[(old.idea == "pf_lt05_check") & old.variant.str.startswith("day ") & old.book.isin(["market", "W"])]
+g = o.assign(g=o.figure.str.extract(r"gain (-?[\d.]+)")[0].astype(float))
+print("rank of the month end among 21 decision days:", {b: int(x.g.rank(ascending=False)[x.variant == "day 0"].iloc[0]) for b, x in g.groupby("book")})
+print("earlier looks:", old[old.idea.isin(["pf_lt05", "pf_lt05_check"])].idea.value_counts().to_dict(), "| rows in this area before:", int((old.idea != "pf_lt05_sceptic").sum()))
 lib.log_trial(trials)

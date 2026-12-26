@@ -1,5 +1,6 @@
+# ruff: noqa: E501, B007, B023, UP031
 """Data checks of the fetched European listings (large one-day moves, unchanged closes, gaps)."""
-import lib
+import exlib as lib
 
 for t, _, _ in lib.PAIRS + [("XEON.DE", None, "EUR")]:
     p = lib.eu(t)

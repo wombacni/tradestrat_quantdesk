@@ -1,3 +1,4 @@
+# ruff: noqa: E501, B007, B023, UP031
 """One-off fetch of daily history of European fund listings for the area ``executable_eu`` (lead's exception to the
 brief). Repository Yahoo provider only, at most 40 tickers, END FIXED at 2021-12-31 in the call (yfinance's end is
 exclusive, so the last day is 2021-12-30). Output goes to the session scratch folder only, never the repo or store."""

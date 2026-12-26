@@ -1,7 +1,7 @@
 # Area `portfolio`: from records to a book
 
 State: 26 Dec 2026, third agent (five ideas from the literature, `lit.py`). Everything here is **screened, in-sample**: development periods only, no locked period
-opened, about 600 looks in `scripts/research/search/portfolio/trials.csv`. Later figures of old records are quoted from their
+opened, about 650 looks in `scripts/research/search/portfolio/trials.csv`. Later figures of old records are quoted from their
 published result files and were not used to choose anything.
 
 ## All ideas
@@ -10,7 +10,7 @@ published result files and were not used to choose anything.
 
 | Id | Idea | Status | Headline figure (development) |
 |---|---|---|---|
-| `pf_lt05` | Out only if the index is under its 10-month mean **and** unemployment is above its 12-month mean | **candidate** (risk control, published rule) | 1961-2021 US market 12.2% a year, loss -34% (held 10.6%, -55%); +1.9 points against the same exposure (t 2.0), positive on 21 of 21 decision days |
+| `pf_lt05` | Out only if the index is under its 10-month mean **and** unemployment is above its 12-month mean | **candidate, downgraded by the sceptic** (gate for a book; not shown to beat `pf_turn_filter`) | Quarters form, 1961-2021 US market 11.7% a year, loss -34% (held 10.6%, -55%); +1.5 points against the same exposure (t 1.6); 11 separate falls, four carry it |
 | `pf_lt03` | Volatility sizing only in the top and bottom fifth of volatility | dropped | published form (up to 2 times) -0.6 to -3.0 points on 4 of 5 books; cash-account form 0 |
 | `pf_lt06` | Sleeve weights that fall with market volatility | dropped | long proxy 1973-2021 10.4%, -22% against 11.4%, -29% for half and half; no gain at the same exposure |
 | `pf_lt08` | Momentum trades 10 or 3 sessions before the month end | dropped | -4.4 to +1.1 points against month end, no t above 1.3; loss deeper |
@@ -50,7 +50,7 @@ published result files and were not used to choose anything.
 7. **Start dates flatter.** The five-family book has a Sharpe of 1.22 from February 2009 and 0.70 from March 2008.
 8. **A second key from the economy helps the market filter.** The unemployment gate (`pf_lt05`) keeps the small loss of
    the price filter and removes most of its false alarms. It is the strongest form of drawdown control seen in this
-   area, and it rests on few episodes (about half the gain is 2007-09).
+   area, and it rests on few episodes (the best of 11 falls is more than a third of the gain). See "Sceptic's reading".
 9. **Published volatility-timing results are long-short results.** On long-only books with a cash account, both
    conditional targeting and volatility-dependent sleeve weights add nothing at the same exposure.
 
@@ -165,11 +165,122 @@ All figures: `risk_forms.csv`.
                 of the net gain is 2007-09, the 1974, 2002 and 1969-70 falls most of the rest. Since the practitioner publications
                 (about 2016) there was one spell, May 2020, and it cost 6%. US only: no first-printed unemployment for
                 other countries in the store. It was chosen from the literature, not from a search over averages.
-- Verdict:      keep as candidate, beside or instead of `pf_turn_filter`. Alone it trades too rarely for the owner; use
+- Verdict:      (first screener; see the sceptic below) keep as candidate, beside or instead of `pf_turn_filter`. Alone it trades too rarely for the owner; use
                 it as the gate of a book. Choosing it over the turning-point form after this comparison is selection.
 - Next step:    pre-register one question with the quarters form: does the gate cut the largest loss of the momentum
                 book by more than the same average share held? Unread data: the published winners and SPY from 2022 are
                 the least read; expect one or no spell there, so it can fail but hardly prove.
+
+#### Sceptic's reading of pf_lt05 (26 Dec 2026, `lt05_sceptic.py`, 50 rows in `trials.csv`)
+
+**Verdict: keep as a candidate gate, downgraded.** The data are clean and the effect is real in the sample. It is not significant once
+falls are counted instead of days, it is not independent of its source, and it is not shown to beat `pf_turn_filter`.
+
+**1. Data: clean.** Rebuilt from the raw ALFRED vintage files with own code: 741 first prints, no month missing, identical to the table
+used, and the same holdings on every day. Releases came 5 days after the month end (median, at most 22). A print counts from the close
+of its release day and is traded at the next session's close at the earliest. The mean uses the last twelve **first prints**; with the whole vintage known that day
+the signal differs on 150 of 15,283 days. About half of all prints were revised within the vintages on file, by at most 0.4 points.
+
+| Same-exposure gain, points a year (t) | US market | Published winners |
+|---|---|---|
+| First prints | +1.9 (2.0) | +2.7 (2.8) |
+| Vintage of the day | +1.9 (2.0) | +2.6 (2.7) |
+| **One extra month of lag** | **+1.7 (1.8)**; 11.9% a year, -34% | **+2.5 (2.5)**; 17.9%, -42% |
+| Two extra months | +1.4 (1.5) | +1.8 (1.9) |
+
+**2. The count.** 18 spells, US market. "Net gain" is against holding (log points, after 5 bp a trade).
+
+| Out from | Back after | Market | T-bills | Net gain |
+|---|---|---|---|---|
+| Nov 1962 | Nov 1962 | +11.1% | 0.2% | -10.4 |
+| Jul 1969 | Jul 1969 | -6.4% | 0.6% | +7.1 |
+| Sep 1969 | Dec 1969 | -2.0% | 2.6% | +4.5 |
+| Mar 1970 | Sep 1970 | -6.3% | 4.1% | +10.5 |
+| Nov 1971 | Nov 1971 | 0.0% | 0.4% | +0.4 |
+| Feb 1974 | Jan 1975 | -17.9% | 8.1% | +27.3 |
+| Apr 1980 | May 1980 | +11.7% | 2.1% | -9.1 |
+| Nov 1981 | Nov 1981 | +4.4% | 1.0% | -3.4 |
+| Jan 1982 | Aug 1982 | -0.2% | 7.6% | +7.4 |
+| Feb 1990 | Mar 1990 | +4.2% | 1.2% | -3.0 |
+| Sep 1990 | Jan 1991 | +8.1% | 3.0% | -5.0 |
+| Nov 1998 | Nov 1998 | +6.5% | 0.4% | -6.0 |
+| Mar 2001 | Dec 2001 | -5.5% | 2.7% | +8.2 |
+| Feb 2002 | Mar 2002 | +2.3% | 0.4% | -1.9 |
+| May 2002 | Oct 2002 | -17.3% | 1.3% | +20.1 |
+| Jan 2003 | Feb 2003 | -4.4% | 0.0% | +4.4 |
+| Dec 2007 | Jun 2009 | -33.9% | 2.1% | +43.4 |
+| May 2020 | May 2020 | +5.6% | 0.0% | -5.5 |
+
+Spells less than a year apart belong to one fall: **11 falls, 6 with a gain, and four (1969-70, 1974, 2001-03, 2007-09) carry it.**
+
+| Points a year | All | Without the best fall | Without the best two | Bootstrap over falls, 95% | t over falls |
+|---|---|---|---|---|---|
+| Market, same exposure | +1.9 | +1.2 | +0.6 | -0.1 to +4.1 | 1.7 |
+| Market, against holding | +1.5 | +0.75 | +0.2 | -0.4 to +3.5 | 1.4 |
+| Winners, same exposure | +2.7 | +1.5 | +0.8 | +0.1 to +5.5 | 1.8 |
+| Winners, against holding | +1.5 | +0.4 | -0.1 | -0.6 to +4.0 | 1.2 |
+
+The daily t of 2.0 treats 15,000 days as the evidence. With 11 falls a t must pass about 2.2, and it is 1.7. The same path of exits put on
+other dates does as well in 1.6% (market) and 1.1% (winners) of all shifts, before any allowance for selection. The source picked
+unemployment as the best of seven growth series; times seven, that is about 0.1.
+The smaller loss is better spread: 1968-70 -37% to -12%, 1973-74 -48% to -25%, 2000-02 -49% to -28%, 2007-09 -55% to -20%. It did nothing in
+1962, 1966, 1987, 1998 and 2020 (the -34% is March 2020). On the winners 2000-02 fell -44% against -49%.
+
+**3. Against the right comparisons**, same days, 1961-2021. Paired differences "gate minus the other", bootstrap in two-year blocks.
+
+| US market | Return, loss | Exits | Growth, month end | Growth, quarters | Sharpe, month end |
+|---|---|---|---|---|---|
+| Gate | 12.2%, -34% (quarters 11.7%, -34%) | 18 | | | |
+| Price alone | 9.9%, -32% | 42 | +2.2 (0.7 to 3.7) | +1.8 (0.6 to 3.1) | +0.09 (-0.05 to 0.21) |
+| Unemployment alone | 9.7%, -34% | 40 | +2.5 (0.9 to 4.3) | +2.1 (0.6 to 3.8) | +0.13 (0.02 to 0.25) |
+| Turning point | 11.1%, -34% | 43 | +1.1 (-0.3 to 2.5) | +1.1 (0.0 to 2.2) | +0.08 (-0.02 to 0.19) |
+| Same average share | 10.0%, -50% | 0 | +2.2 (0.4 to 4.2) | +1.8 (0.0 to 3.6) | +0.16 (0.00 to 0.32) |
+| Held | 10.6%, -55% | 0 | +1.6 (-0.5 to 4.0) | +1.1 (-1.0 to 3.4) | +0.16 (0.00 to 0.32) |
+
+- Against the turning point on the other books, growth, month end / quarters: winners +1.7 (0.0 to 3.5) / +1.6 (0.3 to 2.9); Nasdaq book +1.2
+  (-2.0 to 4.7) / +2.9 (0.7 to 5.6); S&P 500 book +4.7 (1.7 to 8.4) / +4.2 (1.1 to 8.3). The two desk books hold one long fall, 2008.
+- **Mostly the same idea with fewer exits.** Both are out 11% to 12% of the time; 56% of the gate's days out are also the turning point's;
+  correlation 0.52. Without 2008 and 1969 the gate's lead is +0.3 points on the market (t 0.4) and +0.75 on the winners (t 1.0). The sign favours the
+  gate on all four books; the proof is missing, and preferring it now is selection.
+- **It acts once in 3.4 years** (18 exits in 61 years, none from 2010 to 2019). In quarters it gives about 2.5 order sessions a year on
+  average, bunched in recessions. It is a gate on other books and **not a strategy**: the owner would see nothing happen for years.
+
+**4. Luck.** Price 9 to 11 and unemployment 11 to 13 months, nine settings: market +1.9 to +2.05, winners +2.55 to +2.8, same loss. That is
+no extra evidence: a neighbour changes at most 9 of 729 months. **The decision day matters more:** +0.9 to +2.1 on the
+market, and the reported month end is the 2nd best of 21 days there and the 3rd best on the winners. Quote the quarters: **+1.5 (t 1.6)** and +2.35 (t 2.5).
+Looks before this check: 12 plus 117, after about 460 in this area.
+
+**The source.** Pages read by web fetch, through its summary; tables and charts there are images and were not readable.
+- The evidence line above is incomplete. Philosophical Economics has a second post,
+  [In Search of the Perfect Recession Indicator](https://www.philosophicaleconomics.com/?p=7644) (21 Feb 2016), with **exactly this rule**: unemployment against
+  its 12-month mean, price against its 10-month mean. It reports over 1.5 points a year above holding, 1930 to January 2016, revised data;
+  unemployment was the best of seven growth series. It repeats the test on **first prints from March 1961** and calls the better result
+  there probably luck. Ours against holding: +1.6 (month end), +1.1 (quarters).
+- [CXO Advisory](https://www.cxoadvisory.com/economic-indicators/combine-market-trend-and-economic-trend-signals/): 10.7% against 10.0%, 1948 to 2019, gross, mostly from the 2000s, other decades mixed, and it assumes the
+  figure is known at the month's own close.
+- **So 1961 to January 2016 is the source's own sample, down to the first prints: a replication, not a test.** After it, March 2016 to 2021, the gate made 18.3% a year
+  against 19.4% held (winners 16.1% against 17.2%), same loss, one spell.
+
+**5. Outside the US: needs data.** The store has no point-in-time labour series for another country. `jst_annual` has yearly unemployment, revised;
+not used. Candidates, from memory: the OECD's archive of original releases, the Bundesbank's real-time database. Daily market returns for
+Europe, Japan and Asia-Pacific are in the store (`ext/french`). A warning:
+[Newfound 2019](https://blog.thinknewfound.com/2019/11/global-growth-trend-timing/) (read) tested growth in **employment**, not unemployment, and found it late and unhelpful in Australia, Italy, Singapore and the UK, useful in Germany and Japan.
+
+**6. Frozen form, if the owner asks for a pre-registration**
+
+| | |
+|---|---|
+| Rule | At the close of day t-1: the index (total return) is under the mean of its level that day and the nine month ends before, **and** the newest first-printed unemployment rate released by then is above the mean of the last twelve first prints. Both true: out. Otherwise: in |
+| Timing | Four quarters of the book, decided for the closes of sessions 5, 10, 15 and the last of each month. Lag 1 |
+| Instruments | The two momentum books (N5 and S5, half each), sold into T-bills and bought back. Signal index SPY for both. 5 bp per unit moved, 10 bp beside |
+| Comparison | The same book held constantly at the gate's average share, same days. Beside it, no claim: `pf_turn_filter` in quarters |
+| Single claim | The gate's largest loss is smaller than that of the constant share |
+| Refutation | The largest loss is equal or larger. **Fewer than two separate falls with an exit in the test period: undecided**, never a pass |
+| Not blind | All US data to 2021 (source and desk). 2022 on is locked but its course is public: from general knowledge, stocks fell in 2022 while unemployment was low and falling, so the gate probably stayed in. A read there would mostly confirm what is known |
+| Where it could be tested | Other countries with original releases, one market index each, same settings, no refit. That needs the data of point 5 |
+
+At one separate fall in about 5.5 years, US data alone cannot settle this for decades. Recommendation: register the book with
+`pf_turn_filter` as planned, report the gate beside it without a claim, and open the gate's own test only if foreign first prints are bought or found.
 
 ### pf_lt03: conditional volatility targeting            status: dropped
 - Evidence:     Bongaerts, Kang, van Dijk, FAJ 2020 (journal PDF at repub.eur.nl, method section read as extracted
