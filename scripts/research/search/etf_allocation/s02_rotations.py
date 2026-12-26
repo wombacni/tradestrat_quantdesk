@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """EA04 to EA07, EA11, EA12, EA14, EA16, EA17: rotations and timing rules on plain funds."""
 import numpy as np
 import pandas as pd

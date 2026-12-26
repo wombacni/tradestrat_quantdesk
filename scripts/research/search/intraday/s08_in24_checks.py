@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """Checks on IN24 (session after a down session, only with the VIX over 20): what carries it? Development period only."""
 import sys
 

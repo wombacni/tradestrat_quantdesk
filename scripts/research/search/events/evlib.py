@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E702, E731, E741, B023, B905, B007, F841, SIM105, C416, UP
 """Shared code of the `events` search area: panel cut at the end of development, event books, trials log.
 
 Conventions. ``sig`` is the session index whose close is the last information used; the order is filled at the close

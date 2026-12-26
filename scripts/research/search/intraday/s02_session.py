@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """Session trades on funds: IN08 trend day, IN09 last half hour, IN14 gap, IN16 midday, IN21 afternoon after a break."""
 import sys
 

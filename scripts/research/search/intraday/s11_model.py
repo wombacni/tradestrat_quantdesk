@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """IN03 learned: which sessions pay? Evening decision from daily bars, 18 equity funds pooled, next session's return.
 Changed BEFORE the first look: daily bars from 2001 instead of the 15:40 state from 2016 (four test years were too few).
 Yearly walk-forward: fit on all earlier years (from 2001), first test year 2006, embargo one day by construction.

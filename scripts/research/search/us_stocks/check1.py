@@ -1,3 +1,4 @@
+# ruff: noqa: B023
 """Is the first-round survivor skill or a sector tilt? Book against the equal weight of the same
 sectors, of the stocks that could be ranked at all, year by year, with other sizes and timing.
 Rows go to trials.csv as checks."""
@@ -6,12 +7,11 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
-import sys
 import warnings
 
 import numpy as np
 import pandas as pd
-from engine import SECTORS, TRIALS, Sample, against, cagr, drawdown, mean_of, monthly, rank
+from engine import SECTORS, TRIALS, Sample, against, cagr, drawdown, monthly, rank
 from signals import Signals
 
 warnings.filterwarnings("ignore")

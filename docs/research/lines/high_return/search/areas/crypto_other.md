@@ -33,6 +33,7 @@ largest loss of 88%** (Sharpe 1.29). "t" is the alpha on holding.
 | co20 | Buy stable coins below their peg | dropped | many small gains, one loss of 98% (UST) |
 | co01 b, c | Carry switched on by funding; five highest-funding coins | dropped | worse than always on; c only breaks even |
 | co09 a, c | Exposure by the coins' own fall; half coins, half cash | dropped | a: weaker than b; c: simply holds less |
+| co31 to co35 | data scout: basis warning, dated carry, implied-volatility sizing, sentiment, chain activity | needs data | see "Data scout" |
 | co21 to co30 | not screened | idea / needs data | see the end |
 
 ## What I learned about this area (read this first)
@@ -50,6 +51,101 @@ largest loss of 88%** (Sharpe 1.29). "t" is the alpha on holding.
 weekends of Bitcoin and Ether (nearest cell K4, small coins), the ten most traded coins against Bitcoin (near K6 and T3), volatility state (near O1),
 loss limiter (near family R). **The three plans were not yet frozen on 26 December: nothing here may be used to change them.** Breadth, funding as a
 warning, open interest, new Binance listings and signed volume were left alone on purpose.
+
+## Data scout, 26 December 2026 (public pages only; nothing downloaded, nothing screened)
+
+"Summary" means a search-result summary, not the page itself. All sizes are estimates unless said.
+
+### Sources
+
+| Source | Contents, history, delivery | Terms, automated access | Dead instruments | Use |
+|---|---|---|---|---|
+| Binance archive, dated futures | klines per contract; coin-margined BTC and ETH quarterlies expiring 2020-09 to 2026-12, BTC in USDT from 2021-03 (listings read); ETH in USDT not listed by me | Binance Vision terms as in `crypto_archive.md`: CC BY-NC-SA 4.0 plus own-money trading, automated download allowed | yes, expired contracts stay | **usable**; not in the store's plan files |
+| Deribit volatility index (DVOL) | BTC and ETH, `public/get_volatility_index_data`, 1 s to 1 day, no key; BTC launched 31 Mar 2021 (summary), ETH start not found | terms of Jan 2021, clause 4.6: personal use only (read); current membership terms answered 403, not read; unauthenticated calls risk an IP ban (usage policy, read) | index, not relevant | **usable with care**: few, slow calls |
+| Deribit option trades, expired instruments | `expired=true` lists only recently expired ones (docs, read); no free bulk archive confirmed; Tardis gives the first day of each month free | as above | unclear | not usable now |
+| DefiLlama stablecoins | free official API `stablecoins.llama.fi`, supply per coin and chain (docs, read); history start and frequency not stated | terms (read): personal, non-commercial; no robots on the site, programmatic use only of the official API; no republishing | not checked (per-coin list) | **usable**; past values may be restated |
+| Coin Metrics community | daily per-asset network data; API without key, 10 requests per 6 s; CSV copy on GitHub updated daily (README read) | CC BY-NC 4.0; **owner decides whether own-account trading is non-commercial** | not checked | **usable if NC is fine**; which metrics are free, exchange flows above all, is not confirmed; some are being retired (summary) |
+| alternative.me fear and greed | daily 0 to 100, Bitcoin only, from Feb 2018 (third party); volatility 25, momentum/volume 25, social 15, surveys 15 (paused), dominance 10, searches 10 (read) | free, commercial use with attribution (read) | n/a | **usable**; method has changed, no vintages |
+| Blockchain.com charts | free BTC chain series | legal page shows only a link to a PDF of 11 Dec 2026, not read; a 2019 text limits scraping and caching (summary) | n/a | not until the PDF is read |
+| Glassnode free tier | basic metrics, daily, on the web page (FAQ, read); lag not stated | API only in paid plans | n/a | not usable for code |
+| CME futures by expiry | DataMine is paid; no free contract history found | CME data terms forbid scripts and robots (summary); I stopped there | n/a | not usable without buying |
+| Farside ETF flows | daily flow table | terms page answered 403; I stopped there | n/a | not usable |
+| Fund issuer pages, SEC filings | iShares shows the latest share count, filings are quarterly (summary) | issuer terms not read; automated sec.gov requests are ruled out by the programme | n/a | not usable for daily flows |
+| OKX funding and history | funding from 2022-03, trades 2021-09 (`crypto_archive.md`) | API agreement 9.4: no automated pulls beyond own trading needs | not checked | weak: starts late |
+| Kraken Futures | funding and candle endpoints (guide, read); history of matured contracts not confirmed | terms not read | unknown | cross-check only, unverified |
+| Hyperliquid funding | `fundingHistory`, 500 rows a call (third-party docs) | terms not found | unknown | cross-check only, short history |
+| Bybit; BitMEX | not opened (Bybit refuses automated reading); nothing found | unknown | unknown | not usable |
+
+### New ideas, ranked by my prior and by cost of the data
+
+| Rank | Id | Idea | Data to fetch |
+|---|---|---|---|
+| 1 | co31 | Futures basis as a warning state for holding coins | Binance dated klines, under 20 MB |
+| 2 | co33 | Size Bitcoin and Ether by implied instead of realised volatility | DVOL, under 1 MB |
+| 3 | co32 | Carry with dated futures, only when the locked rate beats T-bills | the same files as co31 |
+| 4 | co24 | Stablecoin supply growth | DefiLlama, a few MB |
+| 5 | co34 | Fear and greed extremes | one series, under 0.2 MB |
+| 6 | co35 | Chain activity against price | Coin Metrics CSV for two coins, a few MB |
+
+co25 (fund flows) has no usable source. co22 (selling volatility) needs option prices and is not open to a spot account. co23 (CME) needs bought data.
+
+## Needs data
+
+### co31: futures basis as a warning state            status: needs data
+- Group: carry used as risk state
+- Thesis: when dated futures trade far above spot, leverage is crowded, so holding spot is more dangerous in the following weeks.
+- Edge: buyers with borrowed money are forced out in falls; the holder who steps aside avoids being on their side. It stops when arbitrage money keeps the basis flat, as after 2022.
+- Evidence: Schmeling, Schrimpf, Todorov, BIS WP 1087, abstract read: high carry predicts price crashes. Paper body not read. Close to funding as a warning, which the programme holds (co01 left it alone).
+- Instruments: BTC and ETH spot only; weekly or daily, in or out. The futures are read, not traded.
+- Data: Binance quarterly klines BTC and ETH (coin-margined from 2020-09), 1h, months to 2024-12 only; under 20 MB. Spot from the store (Bitstamp, Kraken). Terms as the archive.
+- Question: after a day with annualised basis in its top fifth of the trailing year, is the next 28 days' worst fall of spot larger than otherwise, beyond what 28-day trend and volatility already say?
+- Weakness: four years, two falls (May 2021, 2022) carry it.
+
+### co32: carry with dated futures            status: needs data
+- Group: carry
+- Thesis: spot long and quarterly future short locks a known rate to expiry; enter only when it beats T-bills by a margin fixed in advance.
+- Edge: demand for leverage; unlike co01 the rate is known at entry. It ends as capital arrives.
+- Evidence: BIS WP 1087 abstract (read): carry averages above 10% a year in its sample, before arbitrage money grew. co01 a: 7.6 points over T-bills 2020 to 2024, little from 2022.
+- Instruments: variant only: needs futures at a venue the owner may use (not checked; Alpaca has none; CME micro is the alternative). Spot plus margin, a daily look.
+- Data: as co31, plus `meta/rates.csv`.
+- Question: what did contracts entered above T-bills plus 5 points earn to expiry after both legs' costs, and in how many of the quarters since 2022 was there an entry at all?
+
+### co33: implied volatility as the sizing input            status: needs data
+- Group: volatility, allocation
+- Thesis: the option market's 30-day forecast sizes a coin position better than trailing realised volatility.
+- Edge: option traders price known events and stress earlier than a trailing window. No extra return is claimed, only a steadier risk.
+- Evidence: none for sizing read. arXiv 2410.15195 (summary): a large variance premium in Bitcoin 2017 to 2022. Desk: volatility sizing is the programme's risk yardstick, and co09's check gave 86% a year, loss 80%.
+- Instruments: BTC, ETH spot, weekly.
+- Data: DVOL daily BTC and ETH from 2021 to 2024-12, under 1 MB, a handful of calls. Personal use only.
+- Question: at equal average exposure, does sizing by DVOL give a smaller largest loss and a higher Sharpe than sizing by 30-day realised volatility?
+- Weakness: under four years.
+
+### co24: stablecoin supply growth            status: needs data
+- Group: flows
+- Thesis: fast growth of dollar tokens is money waiting to buy coins.
+- Edge: doubtful. Issuance seems to answer demand and price, not to lead it.
+- Evidence: Lyons and Viswanath-Natraj, column of April 2020 (summary): no systematic price effect of issuance; Griffin and Shams claim one for 2017. A New York Fed post (summary): inflows follow good crypto days.
+- Instruments: BTC, ETH spot, weekly.
+- Data: DefiLlama `stablecoincharts/all`, daily supply to 2024-12, a few MB. No vintages: lag at least two days.
+- Question: does 28-day supply growth say anything about the next 28 days of BTC and ETH beyond their own 28-day trend?
+
+### co34: fear and greed extremes            status: needs data
+- Group: sentiment
+- Thesis: buy after extreme fear, hold less after extreme greed (or the opposite, followed as momentum: fix one before looking).
+- Edge: crowd overreaction. Half of the index is volatility and momentum, so this is likely trend in another form.
+- Evidence: mixed short-sample studies, one reports prediction over one week to a month (summaries); no out-of-sample test seen.
+- Instruments: BTC spot, weekly.
+- Data: the index from 2018-02, one series, under 0.2 MB, with attribution.
+- Question: does the level add to the next 7 days' return once 28-day return and volatility are in?
+
+### co35: chain activity against price            status: needs data
+- Group: value
+- Thesis: a price low against the number of active addresses earns more afterwards.
+- Edge: slow adoption data ignored in manias and panics. Exchange trading off the chain and address tricks weaken it.
+- Evidence: from memory only (network-value ratios; Liu and Tsyvinski report network factors tied to returns). Not read.
+- Instruments: BTC, ETH spot, monthly or weekly (fewer trades than the owner likes).
+- Data: Coin Metrics community, `AdrActCnt` and price for BTC and ETH to 2024-12, a few MB. NC licence.
+- Question: does market value per active address, against its own trailing two years, forecast the next 28 days beyond trend?
 
 ## Candidate
 
@@ -162,10 +258,10 @@ warning, open interest, new Binance listings and signed volume were left alone o
 | Id | Idea | Status and reason |
 |---|---|---|
 | co21 | Bitcoin and tokenised gold (PAXG, on Alpaca's list), weekly mix or rotation | idea; **lead to decide:** PAXG shows the gold price of 2022 to 2024, which is locked for gold funds |
-| co22 | Selling or buying Bitcoin volatility by its premium | needs data: Deribit volatility index and option prices |
-| co23 | Carry with CME micro futures instead of perpetuals | needs data: CME Bitcoin contracts by expiry (the store's futures set has none); perhaps the more realistic access |
-| co24 | Growth of stable coin supply as a buying signal | needs data: daily supply (DefiLlama, Coin Metrics; terms to check) |
-| co25 | Flows of the Bitcoin funds | needs data; starts January 2024, one year of development |
+| co22 | Selling or buying Bitcoin volatility by its premium | needs option prices; no free archive confirmed, not open to a spot account (scout) |
+| co23 | Carry with CME micro futures instead of perpetuals | needs data: CME Bitcoin contracts by expiry (the store's futures set has none); perhaps the more realistic access; scout: CME history is paid and its terms forbid robots |
+| co24 | Growth of stable coin supply as a buying signal | needs data: entry above |
+| co25 | Flows of the Bitcoin funds | no usable source: Farside refuses automated reading (scout) |
 | co26 | Buying before or after announced delistings | needs data: announcement dates. The archive shows only the last trade |
 | co27 | Breadth and market-wide states as timing | covered by the programme (O3); not touched |
 | co28 | Halving cycle, distance from the four-year mean | dropped by arithmetic: two or three events |

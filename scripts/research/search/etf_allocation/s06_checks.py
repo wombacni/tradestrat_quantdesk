@@ -1,9 +1,24 @@
+# ruff: noqa: E501
 """Checks of EA21 against simple books, a joint alpha for EA11, and the third round EA22 to EA25."""
 import sys
 
 import numpy as np
 import pandas as pd
-from lib import DEV_END, alpha_t, bill, boot_diff, french_market, lx, prices, rebalance_days, report, run, sharpe, simulate, trial
+from lib import (
+    DEV_END,
+    alpha_t,
+    bill,
+    boot_diff,
+    french_market,
+    lx,
+    prices,
+    rebalance_days,
+    report,
+    run,
+    sharpe,
+    simulate,
+    trial,
+)
 
 sel = set(sys.argv[1:]) if sys.argv[0].endswith("s06_checks.py") else set()
 fr = french_market()

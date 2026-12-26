@@ -1,9 +1,21 @@
+# ruff: noqa: E501
 """EA24 V3, EA26 to EA29."""
 import sys
 
 import numpy as np
 import pandas as pd
-from lib import bill, french_market, loaders, lx, prices, rebalance_days, report, run, simulate, yahoo_index
+from lib import (
+    bill,
+    french_market,
+    loaders,
+    lx,
+    prices,
+    rebalance_days,
+    report,
+    run,
+    simulate,
+    yahoo_index,
+)
 from s06_checks import funds, long_proxies
 
 sel = set(sys.argv[1:]) or {"24", "26", "27", "28", "29"}

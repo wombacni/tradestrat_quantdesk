@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E702, E731, E741, B023, B905, B007, F841, SIM105, C416, UP
 """Second batch of screens; variants fixed here before any figure was seen.
 usage: batch2.py divmonth|earpersist|peers|filings|ndx|taxloss|auctions|late|shares"""
 import sys

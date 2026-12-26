@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Minute bars of a few funds to one row a day (09:31, 09:35, 10:00, 15:40, close), 2016 to 2021 only.
 
 The table goes to the scratch folder, never into the repository.

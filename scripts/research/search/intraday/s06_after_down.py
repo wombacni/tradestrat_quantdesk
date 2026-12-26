@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """IN23 buy the session after a down session (index funds and sectors), found through IN11 C / IN22.
 Decision in the evening from the official bar, bought at the opening auction (A, B, C) or at 09:36 (check on minute
 bars from 2016), sold at the closing auction. Flat every night."""

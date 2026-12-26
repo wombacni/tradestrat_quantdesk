@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E702, E731, E741, B023, B905, B007, F841, SIM105, C416, UP
 """First screens of the events area. Variants were written here before any figure was seen.
 usage: batch1.py merger|insider|news|index|pead|season|premium|bigrev|split|dividend"""
 import sys
@@ -11,7 +12,14 @@ FUND = e.STORE / "ext/sec_fundamentals/raw"
 
 def items(codes):
     """8-K items filed 2016-2021 with the New York day on which they were public (from EDGAR acceptance)."""
-    i = pd.read_parquet(e.SCRATCH / "items8k.parquet", filters=[("item_code", "in", codes)])
+    f = e.SCRATCH / "items8k.parquet"
+    if not f.exists():
+        keep = ["cik", "item_code", "is_amendment", "knowledge_date", "filing_date"]
+        raw = pd.concat([pd.read_parquet(p, columns=keep) for p in
+                         sorted((FUND / "ZipLime__sec-8k-events/data/items").glob("*.parquet"))])
+        e.SCRATCH.mkdir(parents=True, exist_ok=True)
+        raw[raw["filing_date"].astype(str).str[:4] <= "2021"].to_parquet(f)
+    i = pd.read_parquet(f, filters=[("item_code", "in", codes)])
     i = i[~i["is_amendment"].astype(bool) & (i["filing_date"].astype(str) >= "2015-12-01")]
     i["day"] = e.ny(i["knowledge_date"]).dt.normalize()
     return e.to_labels(i[["cik", "item_code", "day"]])

@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """Third round: IN35 the fear entry one step earlier (15:45, bought at the close), IN36 oil fund within the day,
 IN37 fear by the index's own realised volatility instead of the VIX (US and foreign indices)."""
 import sys

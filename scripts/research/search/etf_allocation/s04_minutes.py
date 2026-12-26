@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """EA08 V3 (nights with a sale at 09:31 or 09:35 from minute bars) and EA09 (country funds faded at 15:40)."""
 import numpy as np
 import pandas as pd

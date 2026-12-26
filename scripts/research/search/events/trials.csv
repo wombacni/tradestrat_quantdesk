@@ -135,3 +135,111 @@ ev20,replication abroad jgb_mof 10y sessions 11+ against 1-10,1990-2008,"session
 ev20,replication abroad jgb_mof 10y sessions 11+ against 1-10,2009-2021,"sessions 11+ 1.1 bp/day, sessions 1-10 -0.0; difference t 1.89",2026-12-26
 ev20,replication abroad jgb_mof 30y sessions 11+ against 1-10,1990-2008,"sessions 11+ 4.1 bp/day, sessions 1-10 -0.2; difference t 1.62",2026-12-26
 ev20,replication abroad jgb_mof 30y sessions 11+ against 1-10,2009-2021,"sessions 11+ 4.8 bp/day, sessions 1-10 -1.9; difference t 3.57",2026-12-26
+ev34,"A newsy signal, top fifth",1930-1969,"0.9% a year over equal weight, t 0.89, turnover 0.66 a month",2026-12-26
+ev34,"A newsy signal, top fifth, 10 bp a side",1930-1969,"-0.7% a year over equal weight, t -0.74, turnover 0.66 a month",2026-12-26
+ev34,"A newsy signal, top fifth",1970-1999,"1.9% a year over equal weight, t 1.49, turnover 0.66 a month",2026-12-26
+ev34,"A newsy signal, top fifth, 10 bp a side",1970-1999,"0.3% a year over equal weight, t 0.22, turnover 0.66 a month",2026-12-26
+ev34,"A newsy signal, top fifth",2000-2021,"1.6% a year over equal weight, t 1.06, turnover 0.66 a month",2026-12-26
+ev34,"A newsy signal, top fifth, 10 bp a side",2000-2021,"-0.0% a year over equal weight, t -0.02, turnover 0.66 a month",2026-12-26
+ev34,"C plain 12-month momentum, top fifth",1930-1969,"3.5% a year over equal weight, t 2.49, turnover 0.21 a month",2026-12-26
+ev34,"C plain 12-month momentum, top fifth, 10 bp a side",1930-1969,"2.9% a year over equal weight, t 2.12, turnover 0.21 a month",2026-12-26
+ev34,"C plain 12-month momentum, top fifth",1970-1999,"5.2% a year over equal weight, t 3.51, turnover 0.22 a month",2026-12-26
+ev34,"C plain 12-month momentum, top fifth, 10 bp a side",1970-1999,"4.7% a year over equal weight, t 3.15, turnover 0.22 a month",2026-12-26
+ev34,"C plain 12-month momentum, top fifth",2000-2021,"2.3% a year over equal weight, t 1.24, turnover 0.22 a month",2026-12-26
+ev34,"C plain 12-month momentum, top fifth, 10 bp a side",2000-2021,"1.8% a year over equal weight, t 0.95, turnover 0.22 a month",2026-12-26
+ev34,B quiet months only,1930-1969,"1.8% a year, t 2.12",2026-12-26
+ev34,B quiet months only,1970-1999,"2.9% a year, t 2.74",2026-12-26
+ev34,B quiet months only,2000-2021,"1.4% a year, t 1.22",2026-12-26
+ev35,"TLT in window, SPY else",2009-2021,20.1% Sharpe 1.17 loss -27,2026-12-26
+ev35,SPY,2009-2021,15.9% Sharpe 0.89 loss -34,2026-12-26
+ev35,60/40,2009-2021,12.2% Sharpe 1.18 loss -20,2026-12-26
+ev35,"SPY outside window, bills inside",2009-2021,7.6% Sharpe 0.62 loss -24,2026-12-26
+ev35,"SPY inside window, bills outside",2009-2021,5.7% Sharpe 0.46 loss -24,2026-12-26
+ev35,"TLT in window, SPY else",2009-2014,25.9% Sharpe 1.42 loss -20,2026-12-26
+ev35,SPY,2009-2014,17.1% Sharpe 0.96 loss -27,2026-12-26
+ev35,60/40,2009-2014,13.0% Sharpe 1.33 loss -20,2026-12-26
+ev35,"SPY outside window, bills inside",2009-2014,9.0% Sharpe 0.72 loss -22,2026-12-26
+ev35,"SPY inside window, bills outside",2009-2014,5.1% Sharpe 0.45 loss -19,2026-12-26
+ev35,"TLT in window, SPY else",2015-2021,15.4% Sharpe 0.93 loss -27,2026-12-26
+ev35,SPY,2015-2021,14.8% Sharpe 0.83 loss -34,2026-12-26
+ev35,60/40,2015-2021,11.6% Sharpe 1.07 loss -18,2026-12-26
+ev35,"SPY outside window, bills inside",2015-2021,6.4% Sharpe 0.53 loss -24,2026-12-26
+ev35,"SPY inside window, bills outside",2015-2021,6.3% Sharpe 0.46 loss -24,2026-12-26
+ev25,scrutiny: beside the trend rule (same rule),1937-2021,alpha on market and 12-month trend rule 2.3% t 2.68 betas [0.48 0.25],2026-12-26
+ev25,scrutiny: against the market at the same exposure (same rule),1937-2021,exposure 0.68; excess 7.6%/y Sharpe 0.63; minus market at same exposure 2.2%/y t 2.75; alpha 2.7% t 3.14,2026-12-26
+ev25,scrutiny: beside the trend rule (same rule),1937-1969,alpha on market and 12-month trend rule 1.5% t 1.30 betas [0.5  0.29],2026-12-26
+ev25,scrutiny: against the market at the same exposure (same rule),1937-1969,exposure 0.70; excess 7.3%/y Sharpe 0.70; minus market at same exposure 1.5%/y t 1.26; alpha 1.9% t 1.57,2026-12-26
+ev25,scrutiny: beside the trend rule (same rule),1970-1999,alpha on market and 12-month trend rule 3.9% t 2.49 betas [0.49 0.07],2026-12-26
+ev25,scrutiny: against the market at the same exposure (same rule),1970-1999,exposure 0.64; excess 7.8%/y Sharpe 0.76; minus market at same exposure 3.2%/y t 2.22; alpha 4.0% t 2.62,2026-12-26
+ev25,scrutiny: beside the trend rule (same rule),2000-2021,alpha on market and 12-month trend rule 1.6% t 0.92 betas [0.46 0.36],2026-12-26
+ev25,scrutiny: against the market at the same exposure (same rule),2000-2021,exposure 0.71; excess 7.7%/y Sharpe 0.48; minus market at same exposure 2.1%/y t 1.21; alpha 2.4% t 1.31,2026-12-26
+ev25,"scrutiny placebo: newsy months [2, 5, 8, 11]",1937-2021,exposure 0.66; excess 4.3%/y Sharpe 0.39; minus market at same exposure -0.9%/y t -1.06; alpha 0.1% t 0.13,2026-12-26
+ev25,"scrutiny placebo: newsy months [3, 6, 9, 12]",1937-2021,exposure 0.65; excess 4.2%/y Sharpe 0.37; minus market at same exposure -0.9%/y t -1.09; alpha -0.1% t -0.17,2026-12-26
+ev25,scrutiny: the paper's own long-short rule on the US data (one look),1928-2021,"monthly, no cost, no lag: 1112 months, Sharpe 0.34 (paper 0.44 on CRSP 1926-2021) | 1929-2021 lag 1, 5 bp, scaled to market volatility: 6.2%/y Sharpe 0.36; alpha 6.2% t 3.51 beta -0.00; mean |weight| 0.28, max 6.0; market Sharpe 0.43 | 1937-1969 lag 1, 5 bp, scaled to market volatility: 1.5%/y Sharpe 0.30; alpha 1.5% t 1.64 beta -0.01; mean |weight| 0.24, max 1.2; market Sharpe 0.64 | 1970-1999 lag 1, 5 bp, scaled to market volatility: 2.6%/y Sharpe 0.55; alpha 3.1% t 3.04 beta -0.07; mean |weight| 0.22, max 0.8; market Sharpe 0.51 | 2000-2021 lag 1, 5 bp, scaled to market volatility: 1.8%/y Sharpe 0.30; alpha 2.2% t 1.81 beta -0.04; mean |weight| 0.18, max 0.7; market Sharpe 0.41",2026-12-26
+ev25,"scrutiny: abroad with the paper's months (Jan+Feb, Apr+May, ...), its interaction term (paper: negative)",1991-2021,europe_3_factors interaction -0.066 t -1.16; japan_3_factors interaction -0.164 t -3.46; asia_pacific_ex_japan_3_factors interaction -0.039 t -0.68; ,2026-12-26
+ev20,scrutiny: auction close to sixth-last close (own book),2009-2021,exposure 0.37; net excess 5.0%/y Sharpe 0.56 (2x cost 0.43) dd -13; alpha 3.2% t 1.80,2026-12-26
+ev20,scrutiny: auction close to sixth-last close (own book),2009-2014,exposure 0.36; net excess 6.5%/y Sharpe 0.72 (2x cost 0.59) dd -13; alpha 4.8% t 1.70,2026-12-26
+ev20,scrutiny: auction close to sixth-last close (own book),2015-2021,exposure 0.38; net excess 3.8%/y Sharpe 0.42 (2x cost 0.28) dd -12; alpha 1.8% t 0.81,2026-12-26
+ev20,scrutiny: last five sessions only (tsy_eom window),2009-2021,exposure 0.24; net excess 4.9%/y Sharpe 0.74 (2x cost 0.55) dd -13; alpha 3.9% t 2.58,2026-12-26
+ev20,scrutiny: last five sessions only (tsy_eom window),2009-2014,exposure 0.24; net excess 6.2%/y Sharpe 0.85 (2x cost 0.68) dd -13; alpha 5.0% t 2.08,2026-12-26
+ev20,scrutiny: last five sessions only (tsy_eom window),2015-2021,exposure 0.24; net excess 3.7%/y Sharpe 0.62 (2x cost 0.42) dd -11; alpha 2.9% t 1.54,2026-12-26
+ev20,scrutiny: rule A minus session 11 to month end,2009-2021,3.0%/y t 2.13,2026-12-26
+ev20,scrutiny: start years 2009..2016 and one year left out,2009-2021,"Sharpe by start ['1.05', '1.09', '0.96', '0.91', '0.86', '0.96', '0.80', '0.76']; leave-one-out 0.93 to 1.14",2026-12-26
+ev20,"scrutiny falsification: 20-year auctions, TLT",2020-05..2021,"n 21; five sessions to the auction -2 bp (t -0.0), after 3 (t 0.1); after minus before 4 (t 0.1)",2026-12-26
+ev36,"A laggard minus leader, last 5 sessions of quarter",2002-2021,"76 windows of 5 days; mean 38 bp, net 18, extra 38 (t 1.22; halves 59/16), median 29, 55% up, without best two 22; net 0.7%/y",2026-12-26
+ev36,B as A after moves above the past median,2002-2021,"31 windows of 5 days; mean 41 bp, net 21, extra 41 (t 0.71; halves 3/76), median 58, 55% up, without best two 2; net 0.3%/y",2026-12-26
+ev36,"C leader minus laggard, first 5 sessions after",2002-2021,"76 windows of 5 days; mean 48 bp, net 28, extra 48 (t 1.01; halves 62/34), median 74, 51% up, without best two 13; net 1.1%/y",2026-12-26
+ev37,A SPY 3 sessions to VIX settlement,1993-2021,"213 windows of 3 days; mean 19 bp, net 9, extra 7 (t 0.59; halves -10/25), median 32, 61% up, without best two 3; net 0.7%/y",2026-12-26
+ev37,B SPY 5 sessions after monthly expiry,1993-2021,"347 windows of 5 days; mean 8 bp, net -2, extra -11 (t -0.95; halves -22/-0), median 14, 52% up, without best two -16; net -0.2%/y",2026-12-26
+ev37,C SPY 5 sessions after quarterly expiry,1993-2021,"116 windows of 5 days; mean -8 bp, net -18, extra -28 (t -1.25; halves -44/-12), median -32, 40% up, without best two -43; net -0.7%/y",2026-12-26
+ev38,A IWM-SPY 5 sessions to the close,2000-2021,"18 windows of 5 days; mean 52 bp, net 32, extra 48 (t 2.17; halves 47/48), median 21, 78% up, without best two 24; net 0.3%/y",2026-12-26
+ev38,B IWM-SPY 5 sessions after,2000-2021,"18 windows of 5 days; mean -40 bp, net -60, extra -44 (t -1.15; halves -7/-81), median -59, 39% up, without best two -77; net -0.5%/y",2026-12-26
+ev38,C IWM-SPY June to the close,2000-2021,"18 windows of 18 days; mean 86 bp, net 66, extra 71 (t 2.08; halves 29/112), median 88, 72% up, without best two 46; net 0.5%/y",2026-12-26
+ev39,A SPY day before holidays,1993-2021,"251 windows of 1 days; mean 8 bp, net -2, extra 4 (t 0.72; halves -2/11), median 11, 56% up, without best two 1; net -0.2%/y",2026-12-26
+ev39,B IWM day before holidays,2000-2021,"191 windows of 1 days; mean 12 bp, net 2, extra 8 (t 0.90; halves 4/13), median 19, 57% up, without best two 2; net 0.2%/y",2026-12-26
+ev39,C QQQ day after holidays,1999-2021,"201 windows of 1 days; mean 11 bp, net 1, extra 6 (t 0.42; halves -7/19), median 19, 56% up, without best two -2; net 0.1%/y",2026-12-26
+ev40,A IWM-SPY last 5 + first 5 sessions,2000-2021,"21 windows of 10 days; mean -32 bp, net -52, extra -40 (t -0.95; halves -41/-40), median -18, 43% up, without best two -71; net -0.5%/y",2026-12-26
+ev40,B IWM-SPY January,2000-2021,"21 windows of 20 days; mean 29 bp, net 9, extra 12 (t 0.22; halves 53/-25), median 23, 52% up, without best two -46; net 0.1%/y",2026-12-26
+ev40,C IWC-SPY last 5 + first 5 sessions,2005-2021,"16 windows of 10 days; mean 14 bp, net -6, extra 21 (t 0.38; halves 35/6), median 29, 56% up, without best two -28; net -0.1%/y",2026-12-26
+ev41,A USO sessions 5-9,2006-2021,"188 windows of 5 days; mean -52 bp, net -62, extra -34 (t -0.98; halves 5/-74), median -2, 50% up, without best two -45; net -7.4%/y",2026-12-26
+ev41,B USL-USO sessions 5-9,2007-2021,"168 windows of 5 days; mean 46 bp, net 26, extra 25 (t 1.55; halves 0/50), median 18, 59% up, without best two 7; net 3.0%/y",2026-12-26
+ev41,C USL-USO sessions 1-4,2007-2021,"168 windows of 4 days; mean 2 bp, net -18, extra -14 (t -0.87; halves 14/-42), median 17, 60% up, without best two -19; net -2.1%/y",2026-12-26
+ev42,"A TLT on jobs, CPI, Fed days",2002-2021,"608 windows of 1 days; mean -0 bp, net -10, extra -3 (t -0.67; halves -2/-3), median 7, 53% up, without best two -4; net -3.2%/y",2026-12-26
+ev42,B IEF same,2002-2021,"608 windows of 1 days; mean 1 bp, net -9, extra -0 (t -0.15; halves 2/-2), median 3, 52% up, without best two -1; net -2.8%/y",2026-12-26
+ev42,C TLT the session before,2002-2021,"608 windows of 1 days; mean 1 bp, net -9, extra -2 (t -0.51; halves -1/-3), median 0, 50% up, without best two -3; net -2.9%/y",2026-12-26
+ev43,A TLT 5 sessions to refunding 30y auction,2002-2021,"58 windows of 5 days; mean -52 bp, net -62, extra -65 (t -2.38; halves -66/-63), median -15, 47% up, without best two -80; net -1.9%/y",2026-12-26
+ev43,B TLT 10 sessions after it,2002-2021,"58 windows of 10 days; mean 90 bp, net 80, extra 65 (t 2.11; halves 85/46), median 79, 62% up, without best two 42; net 2.4%/y",2026-12-26
+ev43,C TLT 10 sessions after other 30y auctions,2002-2021,"102 windows of 10 days; mean 51 bp, net 41, extra 27 (t 1.37; halves 33/20), median 61, 61% up, without best two 17; net 2.2%/y",2026-12-26
+ev44,A XLE-SPY February to April,1998-2021,"23 windows of 62 days; mean 328 bp, net 308, extra 308 (t 1.58; halves 661/-15), median 510, 61% up, without best two 157; net 3.1%/y",2026-12-26
+ev44,B UGA February to April,2008-2021,"13 windows of 62 days; mean 437 bp, net 427, extra 317 (t 0.45; halves 701/-11), median 804, 77% up, without best two -131; net 4.0%/y",2026-12-26
+ev44,C XOP-XLE February to April,2006-2021,"15 windows of 62 days; mean 318 bp, net 298, extra 330 (t 2.78; halves 265/386), median 298, 73% up, without best two 235; net 2.9%/y",2026-12-26
+ev45,A GLD September,2004-2021,"17 windows of 20 days; mean -35 bp, net -45, extra -103 (t -0.75; halves 197/-369), median -175, 41% up, without best two -221; net -0.5%/y",2026-12-26
+ev45,B GLD September and November,2004-2021,"34 windows of 20 days; mean 6 bp, net -4, extra -61 (t -0.62; halves 256/-379), median -51, 44% up, without best two -138; net -0.1%/y",2026-12-26
+ev45,"C GLD January, February",2004-2021,"17 windows of 39 days; mean 425 bp, net 415, extra 295 (t 1.83; halves 425/179), median 369, 76% up, without best two 143; net 4.1%/y",2026-12-26
+ev46,A XRT-SPY 20 sessions to Thanksgiving,2006-2021,"16 windows of 20 days; mean 81 bp, net 61, extra 61 (t 0.54; halves -74/196), median 36, 50% up, without best two -21; net 0.6%/y",2026-12-26
+ev46,B XLY-SPY same,1998-2021,"23 windows of 20 days; mean 85 bp, net 65, extra 61 (t 1.31; halves 58/63), median 104, 74% up, without best two 19; net 0.6%/y",2026-12-26
+ev46,C XRT-SPY 20 sessions after,2006-2021,"16 windows of 20 days; mean -122 bp, net -142, extra -142 (t -1.23; halves -97/-186), median -212, 38% up, without best two -248; net -1.5%/y",2026-12-26
+ev47,"A five Asian funds minus EFA, 5 sessions before",2001-2021,"20 windows of 5 days; mean -11 bp, net -31, extra -17 (t -0.70; halves -4/-29), median 13, 55% up, without best two -36; net -0.3%/y",2026-12-26
+ev47,"B same, 5 sessions after",2001-2021,"20 windows of 5 days; mean -31 bp, net -51, extra -36 (t -1.09; halves -87/14), median -25, 45% up, without best two -67; net -0.5%/y",2026-12-26
+ev47,C EWH minus EFA before,2001-2021,"20 windows of 5 days; mean -60 bp, net -80, extra -65 (t -1.58; halves -45/-85), median -44, 45% up, without best two -97; net -0.8%/y",2026-12-26
+ev48,A EWJ-EFA April,2001-2021,"20 windows of 21 days; mean -195 bp, net -215, extra -182 (t -2.60; halves -214/-150), median -181, 20% up, without best two -234; net -2.1%/y",2026-12-26
+ev48,B EWJ-EFA last 10 sessions of March,2001-2021,"20 windows of 10 days; mean 45 bp, net 25, extra 51 (t 1.09; halves 41/61), median -24, 45% up, without best two 9; net 0.2%/y",2026-12-26
+ev48,C EWJ April,1996-2021,"26 windows of 21 days; mean 153 bp, net 143, extra 133 (t 1.51; halves 135/130), median 161, 62% up, without best two 72; net 1.4%/y",2026-12-26
+ev49,A SPY November to April,1993-2021,"28 windows of 124 days; mean 686 bp, net 676, extra 215 (t 1.35; halves 131/299), median 662, 86% up, without best two 97; net 6.5%/y",2026-12-26
+ev49,B 17 country funds November to April,1996-2021,"25 windows of 124 days; mean 819 bp, net 809, extra 445 (t 2.26; halves 525/371), median 776, 84% up, without best two 288; net 7.8%/y",2026-12-26
+ev49,C SPY minus IEF November to April,2002-2021,"19 windows of 123 days; mean 569 bp, net 549, extra 206 (t 0.83; halves -11/401), median 642, 79% up, without best two -14; net 5.4%/y",2026-12-26
+ev51,"A MUB less half IEF, 15 Dec to 31 Jan",2007-2021,"14 windows of 31 days; mean 113 bp, net 93, extra 97 (t 1.81; halves 186/7), median 20, 86% up, without best two 27; net 0.9%/y",2026-12-26
+ev51,"B same, 15 June to 31 August",2007-2021,"14 windows of 55 days; mean 23 bp, net 3, extra -5 (t -0.15; halves 4/-13), median 42, 71% up, without best two -32; net 0.0%/y",2026-12-26
+ev51,"C same, 20 sessions to the tax day",2007-2021,"14 windows of 20 days; mean 57 bp, net 37, extra 47 (t 2.36; halves 78/16), median 48, 79% up, without best two 24; net 0.4%/y",2026-12-26
+ev52,A SPY 10 sessions to the tax day,1993-2021,"29 windows of 10 days; mean 37 bp, net 27, extra -2 (t -0.03; halves -78/70), median -14, 45% up, without best two -41; net 0.3%/y",2026-12-26
+ev52,B SPY 5 sessions after,1993-2021,"29 windows of 5 days; mean 113 bp, net 103, extra 94 (t 2.92; halves 144/48), median 112, 79% up, without best two 69; net 1.0%/y",2026-12-26
+ev53,A SPY 3 sessions from the 15th,1993-2021,"347 windows of 3 days; mean 22 bp, net 12, extra 10 (t 0.99; halves 20/-0), median 39, 61% up, without best two 6; net 1.4%/y",2026-12-26
+ev53,B IWM same,2000-2021,"259 windows of 3 days; mean 13 bp, net 3, extra 1 (t 0.08; halves -14/16), median 37, 56% up, without best two -3; net 0.4%/y",2026-12-26
+ev38,history of A: SMB last 5 sessions of June,1984-2003,"20 windows of 5 days; mean 114 bp, net 94, extra 116 (t 3.52; halves 42/189), median 48, 85% up, without best two 77; net 0.9%/y",2026-12-26
+ev38,history of C: SMB whole June,1984-2003,"20 windows of 21 days; mean 101 bp, net 81, extra 111 (t 1.34; halves -30/252), median 30, 55% up, without best two 19; net 0.8%/y",2026-12-26
+ev49,history of A: US market November to April,1927-1992,"65 windows of 132 days; mean 543 bp, net 533, extra 180 (t 1.05; halves 125/233), median 644, 72% up, without best two 121; net 5.2%/y",2026-12-26
+ev52,history of B: US market 5 sessions after tax day,1955-1992,"38 windows of 5 days; mean -11 bp, net -21, extra -22 (t -0.88; halves -49/5), median 28, 53% up, without best two -33; net -0.2%/y",2026-12-26
+ev38,check of A: IWM less its beta to SPY,2001-2021,"18 windows of 5 days; mean 69 bp, net 49, extra 70 (t 3.71; halves 89/52), median 23, 94% up, without best two 48; net 0.4%/y",2026-12-26
+ev44,check of C: XOP less its beta to XLE,2007-2021,"14 windows of 62 days; mean 379 bp, net 359, extra 375 (t 1.46; halves 216/534), median 167, 71% up, without best two 74; net 3.5%/y",2026-12-26
+ev38,"placebo: SMB last 5 sessions of March, Sept, Dec, 1984-2003",1984-2003,"59 windows of 5 days; mean 47 bp, net 27, extra 49 (t 2.42; halves 33/65), median 62, 66% up, without best two 40; net 0.8%/y",2026-12-26
+ev38,"placebo: IWM-SPY last 5 sessions of March, Sept, Dec, 2004-2021",2004-2021,"53 windows of 5 days; mean 1 bp, net -19, extra 0 (t 0.02; halves 1/-1), median -39, 43% up, without best two -10; net -0.6%/y",2026-12-26

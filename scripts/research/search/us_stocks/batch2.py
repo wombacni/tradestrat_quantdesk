@@ -1,3 +1,4 @@
+# ruff: noqa: B023
 """Second round, written after the first (so: chosen with sight of it). Usage: batch2.py S L L05
 
 US12 b: R&D / market value among companies with positive operating cash flow; c: ranked within
@@ -14,7 +15,6 @@ import sys
 import warnings
 
 import numpy as np
-import pandas as pd
 from engine import Sample, base_line, mean_of, screen
 from signals import Signals
 

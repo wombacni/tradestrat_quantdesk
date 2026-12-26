@@ -1,9 +1,22 @@
+# ruff: noqa: B023, E501
 """EA30, EA33 to EA35, the EA21 replication for foreign investors and the look-back mix."""
 import sys
 
-import numpy as np
 import pandas as pd
-from lib import DEV_END, bill, french_market, loaders, lx, prices, rebalance_days, report, run, sharpe, simulate, trial
+from lib import (
+    DEV_END,
+    bill,
+    french_market,
+    loaders,
+    lx,
+    prices,
+    rebalance_days,
+    report,
+    run,
+    sharpe,
+    simulate,
+    trial,
+)
 from s06_checks import H, funds, long_proxies, trend_share
 
 sel = set(sys.argv[1:]) or {"30", "33", "34", "35", "21"}

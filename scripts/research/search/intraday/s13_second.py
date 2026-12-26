@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """Second round, fixed after reading the first: IN30 losers of the day in fear (stocks, funds), IN31 before and after
 market holidays, IN32 how long to hold the fear entry, IN33 where in the session the fear gain is made, IN34 noon
 continuation after a two-sided morning (the mirror of IN16 C: seen sign, so only a consistency check)."""

@@ -1,7 +1,8 @@
+# ruff: noqa: E501, E702, E731, E741, B023, B905, B007, F841, SIM105, C416, UP
 """Look-ahead, dependence and joint checks of the two candidates (ev20, ev25). No new variant."""
+import newsy2 as n2
 import numpy as np
 import pandas as pd
-import newsy2 as n2
 from batch3 import etf, tb
 from bondauction import T
 

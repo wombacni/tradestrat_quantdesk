@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E702, E731, E741, B023, B905, B007, F841, SIM105, C416, UP
 """ev17 follow-up, variants fixed before this run: avoid long Treasuries in the 5 sessions up to and including a 30-year
 (10-year) auction, whose day is known a week or more ahead. Cost 5 bp a side (double 10)."""
 import evlib as e

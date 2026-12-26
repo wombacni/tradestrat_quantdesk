@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """IN24 reversal only while fear is high (Nagel 2012: the pay for providing liquidity rises with the VIX),
 IN25 continuation within the day only while fear is high (Gao and others 2018: stronger on volatile days).
 The VIX used is the close of the day BEFORE the signal day (its close comes at 16:15)."""

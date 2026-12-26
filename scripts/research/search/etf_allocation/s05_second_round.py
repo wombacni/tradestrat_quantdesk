@@ -1,9 +1,20 @@
+# ruff: noqa: E501
 """EA19, EA20, EA21: second round. Long samples first, funds second."""
 import sys
 
 import numpy as np
 import pandas as pd
-from lib import DEV_END, bill, french_market, lx, maxdd, prices, rebalance_days, report, run, sharpe, simulate
+from lib import (
+    DEV_END,
+    bill,
+    french_market,
+    lx,
+    prices,
+    rebalance_days,
+    report,
+    run,
+    simulate,
+)
 
 sel = set(sys.argv[1:]) or {"19", "20", "21"}
 fr = french_market()

@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E702, E731, E741, B023, B905, B007, F841, SIM105, C416, UP
 """ev06 replication on years the first screen did not use: 2009-07 to 2015-12, daily store (S&P 500 members of the day,
 survivors only: 65-79% of members have prices, more among the 100 most traded). Same rule as ev06 A and B: reaction of
 the first session with the news at least 5% away from the equal weight of the members, bought one close later, held 20.

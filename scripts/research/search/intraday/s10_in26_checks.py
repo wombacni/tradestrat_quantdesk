@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """Checks on IN26 (index held, but while the VIX is over 20 only after a down session). One position path per rule:
 night of t-1 to t and session of t are both decided in the evening of t-1; trades at the opening auction."""
 import sys

@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """IN05 session/night parts of stock momentum, IN10 VIX residual, IN11 sessions skipped, IN15 quiet range,
 IN17 data mornings, IN18 after the Fed, IN19 month-end hour."""
 import sys

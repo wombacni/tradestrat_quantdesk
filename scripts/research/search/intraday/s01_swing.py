@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """IN01 weak-day reversal at 15:40 (18 funds), IN04 late selling paid back overnight, IN02 out after a break."""
 from lib import *
 

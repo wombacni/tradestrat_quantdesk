@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Shared tools of the etf_allocation screens (search of 26 to 28 Dec 2026).
 
 THE CUT: every loader here drops all rows after DEV_END (2021-12-31) before anything is computed.

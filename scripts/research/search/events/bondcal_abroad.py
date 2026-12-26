@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E702, E731, E741, B023, B905, B007, F841, SIM105, C416, UP
 """ev20 replication: the plain rule (session 11 to month end) on computed 10- and 30-year government bond returns of Germany,
 Britain and Japan. Their auction calendars are not in the store. One look, to 2021-12-31."""
 import glob

@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """IN27 when a VIX fund loses (night or session), IN28 the fear sessions as an addition to a held index fund,
 IN29 forms of IN24 the owner could run (next-morning fill on minute bars, the triple fund for the session), power."""
 import sys

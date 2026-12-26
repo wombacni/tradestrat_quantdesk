@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E702, E731, E741, B023, B905, B007, F841, SIM105, C416, UP
 """Third batch; variants fixed here before any figure was seen.
 usage: batch3.py bondcal|credit|night|shortflow|spadds|newsy|ndxcheck"""
 import sys
@@ -5,7 +6,6 @@ import sys
 import evlib as e
 import numpy as np
 import pandas as pd
-from batch2 import tl
 
 
 def etf(tk, start=None):
@@ -44,7 +44,7 @@ def bondcal():
     """Bond calendar: long Treasuries only from the close of the 30-year auction day to the last close of the month
     (concession over, index buyers to come), T-bills otherwise. A: TLT; B: computed 30-year bond 1985 to July 2002
     (not read by the month-end test in this form); C: IEF with 10-year auctions."""
-    from bondauction import T, c10, c30, g
+    from bondauction import T, c30, g
 
     def pos(ix, days):
         p = np.zeros(len(ix), bool)

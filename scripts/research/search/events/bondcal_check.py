@@ -1,7 +1,7 @@
+# ruff: noqa: E501, E702, E731, E741, B023, B905, B007, F841, SIM105, C416, UP
 """ev20 comparison with the plain version of the idea, and the natural placebo (years without a monthly 30-year auction).
 Honest order of events: the TLT profile around auctions (bondprofile.py) had been seen before ev20 A was written."""
 import evlib as e
-import numpy as np
 import pandas as pd
 from batch3 import etf, timing
 from bondauction import T, c30, g

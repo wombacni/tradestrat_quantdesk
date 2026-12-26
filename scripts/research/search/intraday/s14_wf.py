@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """IN24 and IN28 B with the two settings re-chosen every January on all earlier years (from 1994 for SPY, 2000 for QQQ),
 random placement inside the fear days, and overlap with the desk's weak-close rule."""
 import itertools

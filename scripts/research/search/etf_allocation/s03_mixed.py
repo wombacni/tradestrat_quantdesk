@@ -1,7 +1,20 @@
+# ruff: noqa: E501
 """EA08, EA10, EA12 long, EA15, EA16: nights, VIX funds, rotating hedge, oil curve, duration."""
 import numpy as np
 import pandas as pd
-from lib import DEV_END, bill, french_market, loaders, lx, prices, rebalance_days, report, run, trial, yahoo_index
+from lib import (
+    DEV_END,
+    bill,
+    french_market,
+    loaders,
+    lx,
+    prices,
+    rebalance_days,
+    report,
+    run,
+    trial,
+    yahoo_index,
+)
 
 sel = set(__import__("sys").argv[1:]) or {"8", "10", "12", "15", "16"}
 fr = french_market()

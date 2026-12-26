@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """Shared tools of the area `intraday`. Development period only: every loader here cuts at 2021-12-31."""
 import csv
 import datetime as dt

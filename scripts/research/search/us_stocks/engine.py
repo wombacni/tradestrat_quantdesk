@@ -16,7 +16,7 @@ import pandas as pd
 OUT = Path("/private/tmp/claude-501/s/458681496549/scratchpad/search/us_stocks")
 HERE = Path(__file__).resolve().parent
 TRIALS = HERE / "trials.csv"
-START = {"S": "2016-12-30", "L": "2010-06-30", "L05": "2005-01-31"}
+START = {"S": "2016-12-30", "R": "2016-12-30", "L": "2010-06-30", "L05": "2005-01-31"}
 SECTORS = ("CONC", "COND", "ENER", "FINS", "FUND", "GOVT", "HLTH", "INDU", "MATR", "REAL", "SHEL",
            "TECH", "TLCM", "UNCL", "UTIL")
 
@@ -42,7 +42,7 @@ class Sample:
                                                          z["funds"])
         self.fund_names, self.pay, self.strict, self.sub = (list(z["fund_names"]), z["pay"],
                                                             z["strict"], z["sub"])
-        if tag[0] == "S":                      # smid.company_tables numbers sectors by its config
+        if tag[0] in "SR":                    # smid.company_tables numbers sectors by its config
             to = np.array([SECTORS.index(k) for k in (
                 "CONC", "COND", "ENER", "FINS", "FUND", "HLTH", "INDU", "MATR", "REAL", "TECH",
                 "TLCM", "UTIL")] + [-1])       # the order of config/research/rs_smid.yaml
@@ -73,7 +73,8 @@ class Sample:
             cols = np.flatnonzero(good[i] & np.isfinite(self.cik[t]))
             order = np.lexsort((-self.dv63[t, cols], self.cik[t, cols]))
             own = self.cik[t, cols][order]
-            good[i, cols[order][np.r_[False, own[1:] == own[:-1]]]] = False
+            twin = np.r_[False, own[1:] == own[:-1]][:len(own)]
+            good[i, cols[order][twin]] = False
         return good
 
     @cached_property
@@ -93,7 +94,7 @@ class Sample:
 
     @cached_property
     def mom(self) -> np.ndarray:
-        return self.past(252 if self.tag != "S" else 251, 21)
+        return self.past(251 if self.tag in "SR" else 252, 21)
 
     # ------------------------------------------------------------------------- filings
     def by_company(self, table: pd.DataFrame, column: str) -> np.ndarray:

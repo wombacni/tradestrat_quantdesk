@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """IN24 on data not looked at before: SPY before 2001, other funds of the same day, foreign indices (their own session).
 IN26: the index held, with the fear rule deciding only while the VIX is over 20."""
 import sys
@@ -58,6 +59,7 @@ def foreign():
 
 
 def in26():
+    """Forms B, C and the simple rule here choose the night with the same close and are VOID; s10 has the right ones."""
     for f in ("SPY", "QQQ", "IWM"):
         c, o = E["adj_close"][f].dropna(), E["adj_open"][f].dropna()
         nt, ss = o / c.shift(1) - 1, c / o - 1

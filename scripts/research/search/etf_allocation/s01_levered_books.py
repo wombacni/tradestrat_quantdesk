@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """EA01, EA02, EA03, EA13: books that use 2x funds, against SPY, QQQ and exposure-matched holdings."""
 import numpy as np
 import pandas as pd

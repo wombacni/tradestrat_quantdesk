@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """Cross-sections: IN06 end-of-day reversal, IN07 night losers, IN12 lead and lag, IN13 signed volume, IN20 same half hour."""
 import sys
 

@@ -27,8 +27,9 @@ END = "2021-12-31"
 def line(r, rf, spy):
     ex = monthly(r) - monthly(rf)
     a = against(r, spy, rf)
-    return (f"{cagr(r):.1%} vol {r.std() * 252 ** .5:.1%} Sharpe {ex.mean() / ex.std() * 12 ** .5:.2f}"
-            f" loss {drawdown(r):.0%} alpha to SPY {a['alpha']:+.1%} (t {a['alpha_t']:.1f})")
+    return (f"{cagr(r):.1%} vol {r.std() * 252 ** .5:.1%} Sharpe "
+            f"{ex.mean() / ex.std() * 12 ** .5:.2f} loss {drawdown(r):.0%} "
+            f"alpha to SPY {a['alpha']:+.1%} (t {a['alpha_t']:.1f})")
 
 
 s = Sample("L")
@@ -75,10 +76,9 @@ fac = lf.french_us_factors("monthly", "all").loc[:END]
 fac.index = fac.index + pd.offsets.MonthEnd(0)
 
 
-def quint(sig, side="top"):
+def quint(sig):
     p = lf.load_osap_ports(sig, variant="quintilesvw")
-    p = p[pd.to_datetime(p["date"]) <= END]
-    w = p.pivot_table(index="date", columns="port", values="ret")
+    w = p.loc[:END].dropna(how="all")
     w = w[[c for c in w.columns if str(c).upper() != "LS"]]
     w.index = pd.DatetimeIndex(w.index) + pd.offsets.MonthEnd(0)
     return w[max(w.columns)]

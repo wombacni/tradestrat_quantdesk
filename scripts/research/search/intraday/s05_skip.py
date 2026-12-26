@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """IN22 sit out the session after an up session (found as the mirror of IN11 C, so SPY and QQQ are seen data).
 Sold at the opening auction, bought back at the closing auction; decision in the evening, one a day."""
 import sys

@@ -1,3 +1,4 @@
+# ruff: noqa: B023
 """First screens, variants as fixed in areas/us_stocks.md. Usage: batch1.py S L"""
 
 from __future__ import annotations

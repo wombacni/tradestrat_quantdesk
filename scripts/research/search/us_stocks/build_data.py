@@ -1,11 +1,12 @@
 """Point-in-time inputs of the us_stocks screens, written to the scratch folder (never the repo).
 
-    <python> scripts/research/search/us_stocks/build_data.py panels | funda | flows
+    <python> scripts/research/search/us_stocks/build_data.py panels | outer | funda | flows
 
 Everything is cut at DEV_END before anything is computed: prices, lists, filings. ``S`` = S&P 400
 and 600 of quantdesk.us_panel (dead names in, delisting table by_reason_v1); ``L`` = S&P 500
 members, daily store joined with the delisted set (before 2016 mostly survivors, no delisting
-returns).
+returns); ``R`` = Russell 2000 members (holdings of IWM) that are in neither S&P 400 nor 600, built
+like S.
 """
 
 from __future__ import annotations
@@ -52,12 +53,60 @@ def month_rows(days: pd.DatetimeIndex) -> np.ndarray:
     return np.flatnonzero(np.r_[m[1:] != m[:-1], False])
 
 
-def panels() -> None:
+def small_panel(tag: str, universe: list[str], funds: list[str], without: list[str]) -> None:
     from quantdesk import store, us_panel
     from quantdesk.strategies.momentum_rotation import tbill_daily
+    p = us_panel.load(universe, start="2017-01-04", end=str(DEV_END.date()), extra=funds)
+    assert p.close.index[-1] <= DEV_END
+    names = [c for c in p.close.columns if c not in funds]
+    days = p.close.index
+    member = p.member[names]
+    if without:
+        q = us_panel.load(without, start="2017-01-04", end=str(DEV_END.date()), verify=False)
+        both = member.columns.intersection(q.member.columns)
+        member = member.copy()
+        member[both] = member[both] & ~q.member[both]
+    path = store_dir() / "ext/us_smid_universe/clean/membership.parquet"
+    m = pd.read_parquet(path, columns=["index", "date", "label", "known_from", "cik", "sector",
+                                       "sector_basis"])
+    index = [us_panel.load_config()["indexes"][u] for u in universe]
+    m = m[m["index"].isin(index) & (m["known_from"] <= DEV_END)]
+    m = m.sort_values(["known_from", "date"], kind="stable")
+    from tests_x_rs_smid_map import data as smid
+    cik, sector = smid.company_tables(m.assign(sector=m["sector"].where(
+        m["sector"].isin(smid.CONFIG["sectors"]))), days, names)
+    acts = pd.read_parquet(store_dir() / "ext/alpaca_daily/corporate_actions.parquet")
+    acts = acts[acts["type"].isin(["forward_splits", "reverse_splits"])]
+    acts = acts.assign(day=pd.to_datetime(acts["ex_date"]))
+    acts = acts[acts["day"] <= DEV_END].drop_duplicates(["symbol", "day"])
+    sym = pd.read_csv(store_dir() / "ext/us_smid_universe/clean/symbols.csv", dtype=str,
+                      keep_default_na=False).set_index("label")["symbol"]
+    by = {k: g for k, g in acts.groupby("symbol")}
+    split = np.ones((len(days), len(names)))
+    first = p.price[names].notna().to_numpy().argmax(axis=0)
+    for j, n in enumerate(names):
+        for r in by.get(sym.get(n, n), pd.DataFrame()).itertuples():
+            at = days.searchsorted(r.day)
+            if first[j] < at < len(days):
+                split[at, j] = float(r.new_rate) / float(r.old_rate)
+    rates = store.read_rates(store_dir()).loc[:DEV_END]
+    save(tag, days, names, p.close[names], p.price[names], p.dollar_volume[names], member, cik,
+         sector, np.cumprod(split, axis=0), p.suspect[names], tbill_daily(rates, days),
+         p.close[funds], pd.Series(p.delisting("by_reason_v1")).reindex(names),
+         pd.Series(p.delisting("strict_v1")).reindex(names), member)
+
+
+def outer() -> None:
+    small_panel("R", ["r2000"], ["SPY", "IWM"], ["sp400", "sp600"])
+
+
+def panels() -> None:
     from tests_reversal_lowturn import data as lowturn
     from tests_x_rs_filter_map import data as second
     from tests_x_rs_smid_map import data as smid
+
+    from quantdesk import store, us_panel
+    from quantdesk.strategies.momentum_rotation import tbill_daily
 
     # S -----------------------------------------------------------------------------------
     p = us_panel.load(["sp400", "sp600"], start="2017-01-04", end=str(DEV_END.date()),
@@ -130,7 +179,7 @@ def save(tag, days, names, close, price, dollars, member, cik, sector, split, su
 
 def companies() -> tuple[set, pd.DatetimeIndex]:
     out, at = set(), []
-    for tag in "SL":
+    for tag in "SLR":
         z = np.load(OUT / f"panel_{tag}.npz")
         c = z["cik"]
         out |= set(np.unique(c[np.isfinite(c)]).astype(int).tolist())
@@ -309,4 +358,4 @@ def flows() -> None:
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for step in sys.argv[1:]:
-        {"panels": panels, "funda": funda, "flows": flows}[step]()
+        {"panels": panels, "outer": outer, "funda": funda, "flows": flows}[step]()

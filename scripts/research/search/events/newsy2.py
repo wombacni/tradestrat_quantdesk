@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E702, E731, E741, B023, B905, B007, F841, SIM105, C416, UP
 """ev25 second look, fixed before running: the long-only rule B of batch3.newsy unchanged (market unless the corrected signal
 is in the lowest third of its own past), with daily data and lag 1 (trade at the close of the month's first session), 5 and
 10 bp a side; beside it the plain rule (12-month return above T-bills). Then the slope in four other regions (French,

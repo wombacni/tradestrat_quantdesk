@@ -1,7 +1,7 @@
+# ruff: noqa: E501
 """Neighbours of EA12, EA21 and EA29: look-back, weekday, one more day of delay, one asset left out.
 
 Every cell is a look and is counted in trials.csv (one row per cell). The fixed variants stay the headline."""
-import numpy as np
 import pandas as pd
 from lib import alpha_t, maxdd, sharpe, simulate, trial
 from s06_checks import H, funds, long_proxies, trend_share

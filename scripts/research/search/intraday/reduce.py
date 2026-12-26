@@ -1,3 +1,4 @@
+# ruff: noqa  (exploratory search code)
 """Reduce Alpaca minute bars ONCE to 5-minute tables, development period only (2016-01-04 to 2021-12-31).
 
 CUT: `END` is passed to the reader, so no bar from 2022 on is ever loaded.
