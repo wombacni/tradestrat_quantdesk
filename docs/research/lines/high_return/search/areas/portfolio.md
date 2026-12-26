@@ -568,3 +568,129 @@ through whole-share rounding under about 7% (with fractional shares from 1 USD i
 | QQQ, for comparison | 2008-21 | 19%, -49% | -16% (Sep 2008) | 22 months | 0 | 0 | one share |
 
 Read with it: every book here was looked at after the fact, on years in which US large stocks and, until 2021, bonds did well.
+
+## Fourth pass: gates across countries
+
+26 Dec 2026, after the second literature scout (LT28 to LT45). Development only, every series cut at 2021-12-31 on reading. Code: `gates_abroad.py`
+(rules, data sets and readings written in its docstring before the first figure), `gates_null.py` (checks added after it), `gates_mix.py`,
+`gates_auction.py`. Tables: `gates_abroad.csv`, `gates_mix_abroad.csv`, `gates_mix.csv`. 654 rows in `trials.csv`.
+
+**What a careful reader should now believe about the gate family**
+
+1. **The loss reduction is real outside the US.** In both data sets the gates lost less in falls than the same money held at a constant average
+   share, also without 2007-09, and far more clearly than on shuffled history without trends.
+2. **More return is not shown.** Expect about the return of holding. The extra over the same average share is 1 point a year (interval includes
+   zero) on national indices; it came from 1995 to 2012, and from June 2013 to 2021 it was **negative** in both sets (-0.6 to -2.4 points).
+3. **`pf_turn_filter` does not beat the plain 10-month trend abroad.** Per unit of exposure they are level. The turning point stays invested more
+   (83% against 68% of the time), so it keeps slightly more return and protects less. That is a choice of dose, not a better signal.
+4. **The unemployment key stays a US result nobody has confirmed.** No foreign first prints are in the store.
+
+### Inventory (counts only)
+
+| Set | Countries | From | Return | Cash |
+|---|---|---|---|---|
+| `ext/index_daily`, one index per country, 10 years or more | 27 | Japan 1965, Canada 1979, Britain and Australia 1984, Hong Kong, Singapore and Germany about 1987, 17 more by 1997, three from 2003 to 2008 | price only, except Germany, Norway, New Zealand, Brazil | central bank rate (`bis_policy_rates`), before it call money (FRED); **none** for Taiwan, Singapore, Hong Kong before 1998: US T-bill |
+| `ext/jkp` country markets, daily, 50 stocks or more | 39 without the US | 1984 to 2001 | total, dead companies included, in dollars | US T-bill |
+| `ext/french` regions | 4 | 1990 | total, in dollars | US T-bill; already read with both rules (`check_turn.py`) |
+| `ext/long_history` | 18 (JST, yearly); Germany monthly from 1960 | | yearly points and monthly averages: unfit for a monthly rule, not used | |
+
+- Denmark, Finland and South Africa have under 10 years of index data (they are in the JKP set). The "twelve foreign indices" of the ETF agents are a subset of the first line.
+- **Labour series with first prints for other countries: none.** `first_releases` and the raw ALFRED folder hold US series only; the one foreign
+  unemployment column (`jst_annual`) is yearly and revised, and was not used. **LT28 (own keys) and LT31 (vacancies): needs data.**
+  LT28 with the *US* key on foreign indices would be possible with the store; it was not run (not in this order).
+
+### pf_gates_abroad (LT29): one trend rule and the turning point, country by country            status: screened (loss reduction supported, extra return not)
+- Group:        market timing, risk control
+- Thesis:       if the gates are more than a reading of 11 US falls, unchanged rules must also cut losses in other countries.
+- Edge:         trend premium of stock markets; paid by holders who sell at the bottom. It costs in sideways years and quick recoveries.
+- Instruments:  country or region funds against T-bills; about 1.7 (trend) to 2.4 (turning point) units moved a year per country.
+- Data:         **L** (headline): 27 national indices, local currency, 2.5% a year added to price indices for dividends (as `ind_trend`), local cash.
+                **J**: 39 JKP markets. 10 bp per unit moved. Unfiltered index levels cannot be bought at these closes.
+- Rules:        one form each, frozen from the US work: *trend* = out under the mean of today's level and the nine month ends before; *turning point* = out
+                when down over 252 and over 21 sessions. Quarters on sessions 5, 10, 15 and the last; lag 1. No refit.
+- Independence: out of sample for the **settings**, not unseen data. Earlier reads: `ind_trend` (24 of these indices from 1995, other trend rules), `turning_point_lev`
+                (7 indices to 1994, same signal with leverage; its loss claim **failed** on most of them), EA03, EA19 and EA22 (12 indices), `check_turn.py` (3 regions), and Clare
+                and others (1995 to May 2013). The two sets overlap in countries and years: they are one test seen twice.
+- Looks:        4 pooled (2 rules, 2 sets), 132 by country, then the cuts and checks below.
+
+Mean over countries:
+
+| Set, rule | Held | Rule | Same average share held | Invested | Smaller loss than the share | Gain positive |
+|---|---|---|---|---|---|---|
+| L, trend | 9.3%, -61% | 9.3%, -35% | 8.4%, -44% | 68% | 21 of 27 | 20 of 27 |
+| L, turning point | 9.3%, -61% | 10.1%, -40% | 8.9%, -53% | 83% | 25 of 27 | 21 of 27 |
+| J, trend | 8.7%, -73% | 10.2%, -43% | 7.3%, -55% | 64% | 31 of 39 | 36 of 39 |
+| J, turning point | 8.7%, -73% | 10.8%, -52% | 8.1%, -65% | 80% | 34 of 39 | 32 of 39 |
+
+**The count.** 256 falls of 20% or more in L (541 in J), but countries fall together. An equal mix of the L countries had **14 separate falls** since 1966.
+The unit of evidence is therefore a calendar window of three years, all countries together: 19 windows in L (16 with a fall), 13 in J (12). Intervals: bootstrap over windows.
+
+| | L: trend | L: turning point | J: trend | J: turning point |
+|---|---|---|---|---|
+| Loss saved per fall against the same share, log points | **+10.6 (2.5 to 18.3)** | **+9.5 (1.9 to 16.9)** | **+10.8 (3.8 to 17.3)** | **+9.7 (2.8 to 16.6)** |
+| The same without 2007-09 | +6.8 (0.9 to 11.6) | +5.9 (0.8 to 10.6) | +7.6 (2.4 to 11.4) | +6.2 (1.6 to 10.0) |
+| Windows won | 11 of 16 | 11 of 16 | 11 of 12 | 10 of 12 |
+| Gain against the same share, points a year | +0.9 (-1.5 to 3.5) | +1.0 (-0.8 to 2.8) | +2.6 (-0.1 to 5.4) | +2.2 (0.0 to 4.7) |
+| without 2007-09 | -0.2 (-2.0 to 1.7) | +0.4 (-1.1 to 1.9) | +1.5 (-0.8 to 3.5) | +1.2 (-0.4 to 2.9) |
+| to 1994 / 1995 to May 2013 / June 2013 to 2021 | -0.3 / +2.8 / **-2.4** | +0.4 / +2.6 / **-1.8** | 0.0 / +5.1 / **-1.4** | -0.9 / +4.2 / **-0.6** |
+| developed countries only (cut made after the first look) | +0.6 (-1.9 to 3.3) | +0.7 (-1.2 to 2.6) | +1.2 (-1.8 to 4.0) | +0.8 (-1.7 to 3.5) |
+| emerging countries only | +1.4 (-1.2 to 4.6) | +1.6 (0.0 to 3.5) | +4.2 (1.4 to 7.5) | +3.8 (1.6 to 6.4) |
+
+**Turning point against trend**, paired: gain per exposure +0.1 (-1.0 to 1.1) in L and -0.4 (-1.3 to 0.5) in J; growth +0.7 (-0.7 to 2.0) and +0.6 (-0.9 to 2.0).
+In a fall the turning point loses 9 to 11 log points **more** (interval well clear of zero); its largest loss is the smaller one in only 5 of 27 and 6 of 39 countries.
+The US market says the same in this form (1961-2021, gain +0.4 against +0.5). So its lead was never a better signal, in the US or abroad: it is out of the market less often.
+
+**Is saving loss in falls automatic?** Partly it could be, because falls are picked afterwards. With the calendar cut into blocks of 21 sessions and shuffled (same order in
+all countries, 60 times, set L), the trend rule saves +1.4 log points per fall (5% to 95%: -0.7 to 3.6) and the turning point +0.8 (-0.7 to 2.4), against 10.6 and 9.5 in the real order.
+No shuffle came near. The gain is -0.5 on shuffled data; 3 of 60 (trend) and 0 of 60 (turning point) shuffles reached the real one. So there is
+trend in the sample as a whole; its size in return is what stays open.
+
+- Reading:      insurance that worked, at about no cost over the whole sample and at a clear cost since 2013. The larger gain in J sits in emerging markets, whose
+                indices include small, thinly traded shares: stale prices make trends look better than anyone could trade. Do not quote it as a return.
+- Weak points:  L before 1984 is Japan and Canada alone; US bills stand in for cash in three places; the windows are few (13 to 19), so the intervals are if anything too narrow;
+                the choice of 2007 as a window start was made knowing history (starts moved by one or two years: L gains still include zero, J turning point too).
+- Checks:       look-ahead test (later returns replaced, exposures unchanged) passed; Germany and Japan rebuilt with separate code, identical.
+- Verdict:      loss reduction supported abroad for the family; no claim of extra return; no preference between the two rules on evidence.
+- Next step:    in the pre-registration of the book, claim only the smaller loss against the same average share. Choose the rule by the exposure the owner wants
+                and say so. LT29's other question (one world signal for all countries) was not looked at.
+
+### pf_gates_mix (LT30): equal parts of the gates            status: screened, useful as a form, no new return
+- Form:         one, fixed before looking: a third each of trend, turning point and unemployment gate in the US, half each of the first two abroad; quarters as above; no reweighting.
+
+| Quarters | Trend | Turning point | Unemployment gate | **Mix** | Held |
+|---|---|---|---|---|---|
+| US market 1961-2021 | 9.8%, -30% | 10.6%, -32% | 11.7%, -34% | **10.8%, -31%** | 10.6%, -55% |
+| Published winners 1961-2021 | 15.0%, -39% | 16.0%, -41% | 17.6%, -43% | **16.3%, -40%** | 16.3%, -56% |
+| Nasdaq momentum 2007-2021 | 21.7%, -41% | 24.3%, -42% | 27.2%, -41% | **24.5%, -40%** | 27.1%, -52% |
+| S&P 500 momentum 2005-2021 | 17.7%, -29% | 16.8%, -39% | 20.9%, -32% | **18.6%, -31%** | 15.8%, -67% |
+| L, mean of 27 countries | 9.3%, -35% | 10.1%, -40% | needs data | **9.8%, -35%** | 9.3%, -61% |
+| J, mean of 39 countries | 10.2%, -43% | 10.8%, -52% | needs data | **10.6%, -45%** | 8.7%, -73% |
+
+- Same exposure: US market +0.8 points (t 0.9), winners +1.5 (1.8), Nasdaq book -0.1 (-0.1), S&P 500 book +3.2 (1.4); L +0.9 (-1.1 to 3.1), J +2.4 (0.0 to 5.1). Loss saved per fall
+                abroad +10.2 (2.4 to 17.7) and +10.4 (3.5 to 17.1), as good as the trend rule alone.
+- Decision day: with the whole decision on one of 21 days the market gain ranges from +0.1 to +1.2 (trend -0.1 to +1.1, turning point -1.0 to +1.3, gate +0.9 to +2.1);
+                with quarters from +0.7 to +0.8. **The quarters do most of that work; the mix adds a little.** On the Nasdaq book the sign still depends on the day (-0.4 to +0.9 in quarters).
+- Cost to the owner: about 8 to 11 order sessions a year instead of 1 to 7, each for a twelfth of the book.
+- Reading:      the mix keeps the loss reduction (within 3 points of the best gate everywhere) and gives the middle return. It removes the bet on one gate; it finds nothing.
+                The unemployment gate looks best alone in every US row, but it was chosen on these falls.
+- Verdict:      the honest default if the owner wants a gate and no choice between rules. Not a find, and not to be sold as one.
+- Next step:    if used, register it in this form, with the same single claim as above.
+
+### pf_lt34 (LT34): has the Treasury auction effect weakened?            status: checked, consistent with weakening, not proven
+- What:         only the auction part of `ev20` in its frozen form (TLT from the close of the 30-year auction day to the sixth-last close, else T-bills, 5 bp a side), events area's code, split fixed by the
+                order. No variants. The point figures of this split were already in `events.md`; new are the intervals (months drawn with replacement).
+
+| | Excess return a year | Sharpe | Alpha to TLT | Per auction, gross |
+|---|---|---|---|---|
+| 2009-2014 (70 auctions) | 6.5% (0.5 to 12.6) | 0.72 (0.05 to 1.39) | 4.8% (-0.2 to 9.7) | 66 bp (standard error 27) |
+| 2015-2021 (84) | 3.8% (-0.8 to 8.2) | 0.42 (-0.09 to 0.95), double cost 0.28 | 1.8% (-2.3 to 5.8) | 41 bp (19) |
+| later minus earlier | -2.8 (-10.5 to 4.7) | -0.29 (-1.15 to 0.54) | -2.9 (-9.3 to 3.5) | -25 bp (33) |
+
+- Reading:      the direction agrees with the New York Fed (weaker since 2015): about 40% less per auction. Our data cannot confirm it: the difference is well inside chance. "Ended after 2010"
+                is not what this window shows, but the 2010-2014 figure alone was not looked at. Since 2015 the auction part is not distinguishable from zero.
+- Verdict:      do not carry the auction part as an edge of its own. What supports `ev20` is the month-end part, which had its own fading (`tsy_eom`).
+
+### pf_lt39 (LT39): Europe's winners behind the filter            status: needs data
+- `ext/intl_stocks` (FTSE 100, DAX, CAC 40) holds **survivors only** (99 members of the three have no prices), and the note of `ext/de_midcaps` forbids counting any result on it.
+  Needed: European large and mid caps with delisted names, about 1995 on. Nothing was run.
+- The published regional portfolios include dead companies, but they are not a stock universe, and `check_turn.py` already read Europe's winners with both filters (+1.0 and +3.8 points). No second read.
