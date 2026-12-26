@@ -1,7 +1,7 @@
 # crypto_archive: Binance public archive, spot and USD-margined perpetuals
 
-Scoped 25 Dec 2026. **Nothing has been downloaded** except three sample files (below). Store:
-`data/store/ext/crypto_archive/` (empty until the first pull). Code: `scripts/data/crypto_archive.py`, settings
+Scoped 25 Dec 2026; the owner released the download the same day. Tier A (bars, funding) is complete since 26 Dec, tier B and
+the metrics follow, tier C waits. Store: `data/store/ext/crypto_archive/`. Code: `scripts/data/crypto_archive.py`, settings
 `config/crypto_archive.yaml`, tests `tests/test_crypto_archive.py`. No key, no account. No strategy was tested.
 It is separate from [crypto](crypto.md) (`ext/crypto`, Bitstamp and Kraken), which this never touches. That sheet
 says the Binance download of 22 Dec was cancelled; starting a pull reverses that decision, so the owner says so.
@@ -11,8 +11,9 @@ python scripts/data/crypto_archive.py plan                                   # l
 python scripts/data/crypto_archive.py pull --tier A --kinds klines,fundingRate
 python scripts/data/crypto_archive.py pull --tier A --kinds metrics
 python scripts/data/crypto_archive.py pull --tier B
-python scripts/data/crypto_archive.py pull --tier C
-python scripts/data/crypto_archive.py prepare --tier A                       # then B, C
+python scripts/data/crypto_archive.py plan --tier C                          # draws the coins; needs tier A's daily bars
+python scripts/data/crypto_archive.py pull --tier C                          # draws if need be, then batch by batch
+python scripts/data/crypto_archive.py prepare --tier A                       # not used by the crypto programme
 python scripts/data/crypto_archive.py status
 ```
 
@@ -107,19 +108,24 @@ and 10 MB a second (**not measured**); each file needs two requests.
 | A, metrics | open interest, long/short | 574,787 | 6.5 | 11.6 | 32 |
 | B | 5m klines | 74,723 | 15.3 | 19.2 | 4.2 |
 | B, instead | 1m klines | 74,723 | 63.3 | 79.1 | 4.2 |
-| C, trades | spot aggTrades of the chosen coins | 9,065 | 273.9 downloaded | 16.4 kept | 8.9 with the book |
-| C, book | bookDepth of the same coins | 105,948 | 46.7 downloaded | 23.3 kept | (in the line above) |
+| C, trades | spot aggTrades of the chosen coins, 2021 to 2024 | 4,503 | 195 downloaded | 12 kept | not measured |
+| C, book | bookDepth of the same coins, 2023 and 2024 | about 60,000 | about 26 downloaded | about 13 kept | |
 | not included | futures aggTrades of the same coins | 6,921 | 390.6 | 23.4 | 11 |
 
-**Disk:** about 216 GB free, the script keeps 40. A, B (5m) and C fit, with room to spare (`prepare` of C writes a
-second copy of the one-minute tables, about 40 GB). B at 1m does not fit together with A and C.
+**Disk:** the script keeps 40 GB free. A, B (5m) and C fit. B at 1m does not fit together with A and C.
 
-**Tier C rule** (`config`): for each year 2021 to 2026, the 30 spot coins with the most `aggTrades` bytes (a proxy
-for the number of trades) in October to December of the year before, plus 70 drawn at random with a fixed seed from
-the rest that traded in all three months. Data are fetched only for the member year. 341 coins in all, 120 of them
-ended since. The zips are verified, reduced to one-minute tables (buy and sell value and orders, and large orders
-from 10,000 and 100,000 USDT; for the book the last snapshot of each minute) and deleted: changing the reduction
-means downloading again. `buy_orders` counts aggregate trades, not people.
+**Tier C rule** (`config`, rule `floor-5m-v2`, 26 Dec 2026): for each year 2021 to 2024, the 30 spot coins with the most dollar
+volume in October to December of the year before that had cleared the floor by then (median daily volume of 30 days in a
+row of at least 5 million USD), plus 70 drawn at random with a fixed seed from the others above the floor on some day of
+the year. **2025 and 2026 are not drawn and not downloaded:** drawing the random part reads volumes of the locked years,
+and nothing of the crypto programme reads those before the owner opens them. The draw reads the daily bars of tier A and
+stops if they are incomplete. Data are fetched only for the member year; dead coins are in the draw.
+
+**Tier C pull:** in batches of at most 40 GB of zips. Every zip is checked against its checksum, reduced to a one-minute
+table, the table compared with the rows of the zip, and the zip deleted at once, so that only a few GB lie on the disk at
+a time. It can be stopped at any point and started again with the same command. The tables hold, for trades, buy and sell
+value and orders per minute, and those of large orders from 10,000 and 100,000 USDT; for the book the last snapshot of
+each minute. Changing the reduction means downloading again. `buy_orders` counts aggregate trades, not people.
 
 ## Other venues (for cross-checks; nothing fetched)
 

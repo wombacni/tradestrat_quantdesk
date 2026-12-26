@@ -49,7 +49,7 @@ far: no price was read, nothing was run, nothing is frozen.** Three plans hold e
 | | Part | Question | Tests that count |
 |---|---|---|---|
 | 0 | shared base | tables, eligibility, costs, statistics, made-up markets; counts of coins and signals | none |
-| 1 | **crypto_map** | which simple signals go with later returns, where and for how long? | 154 on prices, 12 on risk, 5 on price paths = **171** |
+| 1 | **crypto_map** | which simple signals go with later returns, where and for how long? | 154 on prices, 12 on risk = **166**; 5 on price paths are described only |
 | 2 | **crypto_models** | do models see more, and what do they find themselves? | 35 on models, up to 44 on discoveries = **79**, after a search over 160 |
 | 3 | **crypto_engine** | does the chart engine work on coins, and does the true balance help it? | 52 on prices, 12 on chart shapes = **64** |
 
@@ -201,5 +201,5 @@ You asked on 25 December to run everything without asking back. The lead decided
 - One exchange, about two cycles, and one factor that moves nearly all coins.
 - Size means trading volume, since no free history of market values is complete.
 - Spreads are estimated from trades. Exact quotes are not in the archive.
-- 314 named tests on the same seven years. Each part controls its own false finds; the programme as a whole will still show some.
+- 309 named tests on the same seven years. Each part controls its own false finds; the programme as a whole will still show some.
   That is why only one rule goes further.

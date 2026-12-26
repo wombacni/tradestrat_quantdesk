@@ -35,7 +35,7 @@ falsified_if:
   - "a rule makes about as much as holding with clearly less loss: not shown if no overlay of family R passes and none reaches the owner's measure in 80% of the bootstrap draws"
   - "crowding warns of falls: not shown if none of the three tests of family D passes"
   - "the balance of buyers and sellers says something about later prices: not shown if no cell of family B passes. If cells pass, the owner's reading (more buying is followed by gains) stands or falls with the sign, cell by cell"
-  - "prices are drawn to levels, held by them, or run on after breaking them: not shown if no test of the geometry family and no cell of B5 passes"
+  - "prices run on, or turn, after breaking a level: not shown if no cell of B5 passes. The five geometry cells are described only and decide nothing"
   - "small coins behave in a way of their own: not shown if no cell of family K passes"
   - "coins that belong together come back together, above all in quiet markets: not shown if no cell of family P passes; the quiet-market claim stands or falls with P3"
   - "short holding times pay: not shown if no cell of the short level passes, since these are tested after costs"
@@ -43,7 +43,8 @@ falsified_if:
 ---
 # crypto_map: what goes with later returns in coins, from minutes to weeks
 
-**Status.** Draft of 25 December 2026, not frozen. No price was read for it. Counts come from the archive's file list. Exploratory line, no tier.
+**Status.** Draft of 25 December 2026, with the lead's rulings of the same evening (last section), not frozen. No outcome was computed for it. Counts
+come from the archive's file list. Exploratory line, no tier.
 Overview for the owner: `docs/research/lines/crypto/PROGRAMME.md`. Sister plans: `crypto_models`, `crypto_engine`. **Sections 1 to 4 are the shared
 base of all three plans.**
 
@@ -70,9 +71,9 @@ XRP, XMR, BCH, ETC, DASH, ZEC, EOS) to the same day, and of 29 smaller coins fro
 ## 1. Data, universe, size classes
 
 *Development:* to 31 December 2024, every outcome window ends by then. *Locked and unopened:* 1 January 2025 to 24 December 2026. The archive comes in
-files named by month or day. **The loader refuses any file dated 2025 or later before it opens it,** and the development tables are built from the
-earlier files alone. The preparing step of the download (`QUALITY_*.md`) touches all files; nobody reads its price columns or its list of jumps for
-dates after 2024.
+files named by month or day. **The loader refuses any file dated 2025 or later before it opens it,** and the development tables are cut from the raw
+files dated 2024 or earlier alone. The downloader's `prepare` step is skipped: it writes the whole life of a coin into one file, locked years
+included. The version code of the plan is a hash over the development tables.
 
 *Identity.* A coin is `asset` plus `segment` of the prepared tables: a hole above five days, or a reused ticker such as LUNA after May 2022, starts a
 new coin. No return is computed across a rename the config marks as unverified: the old coin ends, the new one begins.
@@ -88,7 +89,8 @@ coin.
 
 *Suspicious volume.* Flagged and left out, with the results including them shown beside:
 - *volume without movement:* rank correlation of hourly dollar volume with the size of the hourly return over the 720 hours below 0.10;
-- *odd trade size:* median daily dollars per trade more than 5 times, or less than a fifth of, the median of its size class.
+- *odd trade size,* in the small class alone, where made volume is the worry: median daily dollars per trade more than 5 times, or less than a fifth
+  of, the median of the class. Large and middle coins are never removed by it.
 
 The thresholds are judgement. Before the freeze only the *number* of flagged coins is looked at; a filter that flags more than a tenth of the
 coin-days is reported to the lead, not adjusted. Bitcoin's volume from 8 July 2022 to 22 March 2023 is inflated by a zero-fee offer (from memory, to
@@ -110,12 +112,13 @@ guess). `--stage coverage` counts them by class, year and market before the free
 year: that year is "not measurable" for the small class.
 
 *Tables beyond bars.* Funding: perpetuals from 2020. Open interest and long/short ratios, 5 minutes: from September 2020. Signed trades by size: spot,
-up to 100 coins a year from 2021, **drawn only among coins that clear the USD 5 million floor at some time** (large: the 30 most traded; small: a
-seeded random 70 of the others above the floor). Depth within 1% of the price: perpetuals of the same coins from 2023. A value is used 5 minutes after
+up to 100 coins a year from 2021, **drawn only among coins that clear the USD 5 million floor at some time** (large: the 30 most traded in dollars,
+above the floor by then; small: a seeded random 70 of the others above the floor on some day of the year), **for 2021 to 2024 only:** drawing 2025 and 2026
+would read volumes of the locked years. Depth within 1% of the price: perpetuals of the same coins from 2023. A value is used 5 minutes after
 its own stamp at the earliest. Funding enters a signal only after it was paid.
 
 *No look-ahead through that draw.* The 30 are ranked on October to December of the year before, never on the year itself, or the sample would lean
-towards coins whose trading was about to grow. A drawn coin is read only on days on which it is eligible, and the cells on these tables (B6, B7)
+towards coins whose trading was about to grow. The 70 use the year itself for one thing only, that the coin was above the floor in it. A drawn coin is read only on days on which it is eligible, and the cells on these tables (B6, B7)
 compare drawn coins with drawn coins only.
 
 *Ends.* When a series ends, the holder gets the last traded close, less three times the usual cost (`last_close`, headline). Harsh variant beside, for
@@ -193,8 +196,17 @@ perpetuals only, are shown beside, and **never count for a pass**. *Idle cash* e
 With f the return from fill to fill + H:
 - **e1** = f minus the mean f of the other eligible coins of the same size class at the same moment;
 - **eb** = f minus beta times the equal-weight return of all eligible coins. Beta: slope of 4-hour returns on that market over 60 days (at least 120
-  values), cut to 0 to 3, then halfway to 1;
-- **e2** = eb minus the mean eb of the same fifth of own past return over the signal's own look-back: what is left beyond plain momentum or reversal.
+  values), cut to 0 to 3, then a quarter of the way to 1;
+- **e2** = eb minus the mean eb of the same fifth of own past return over the signal's own window: what is left beyond plain momentum or reversal. The
+  window is n where a cell has one; 24 hours for the positioning of B4 (72 for its funding) and for B5; one bar for the depth picture of B6; the
+  three days stated there for P;
+- **e_vol** = f minus the mean f of the other eligible coins of the same volatility class (fifths of the standard deviation of 30 daily returns). It
+  decides one thing: a passing cell keeps its sign in it (section 6).
+
+*One instrument.* The market of the traded return defines a cell, and a coin's signal is read there: no cell reads the trades of the spot pair and holds
+the perpetual. **The exception is a state,** which may come from the other market if it is known at the time. These cells trade spot and take a state
+or a date from perpetuals: the three of D (funding, open interest), the overlays O4, O5 and with them O6 on both bases (6 risk tests), and the two of
+K3 on the first perpetual of a coin (its date). The size class counts the volume of both markets for every cell.
 
 Beside, for every cell: f as it is, and net of beta times Bitcoin. *Groups* are fifths of the eligible coins of the moment (at least 20 eligible, 5 a
 group; inside the small class alone 15 and 3); "top minus bottom" is the test, and the group expected to do better is the long-only form.
@@ -202,20 +214,34 @@ group; inside the small class alone 15 and 3); "top minus bottom" is the test, a
 *Estimate.* Readings are averaged within a unit (day, week, month). A unit counts with its number of events, at most ten, so that neither one crash
 with a hundred events nor one lonely event decides (the second happened this week). The plain mean over units stands beside.
 
-*p-value:* the larger of (a) a placebo: every signal keeps its moment and passes to a random eligible coin of the same class (2,000 runs; on the short
-level whole coin-days are swapped, 500 runs with a normal tail), and (b) a bootstrap over blocks of units, 10,000 draws. The larger over the two
-readings named for the family counts. Two-sided unless said: twice the smaller side. Fewer than 100 events, or 60 days, 30 weeks or 24 months with
-events: p = 1, still counted.
+*p-value:* the larger of (a) a placebo: every signal keeps its moment and is dealt to a random eligible coin of the same class (on the short level a
+whole coin-day changes hands), and (b) a bootstrap over blocks of units, 10,000 draws. The larger over the two readings named for the family counts,
+and both must point the same way. Two-sided unless said: twice the smaller side. Fewer than 100 events, or 60 days, 30 weeks or 24 months with events
+(in each arm of a difference): p = 1, still counted.
+
+*The placebo is computed, then confirmed.* The mean and the variance over **all** deals have a closed form; with a normal tail they give the working
+p-value. Tails are heavy, so every cell that enters the false-discovery set is run again with **20,000 deals really drawn**, for that cell alone. The
+larger of the two p-values counts, and the set is formed again, once, with the confirmed values.
+
+| Families | What the placebo does |
+|---|---|
+| T2, T3, T4, B1 to B7, K1b, K2, K5, illiquid and lottery coins of K6, P1, P3 | the picks are dealt again among the coins of the class at the same moment |
+| K3 | a random eligible middle or small coin at the same moment |
+| P2 | every coin gets a random partner of its size class each month |
+| K6, small minus large | small and large coins are dealt again among both |
+| D, K1 | these choose moments: the states are moved in time against the returns |
+| K4 | the clock labels are dealt again inside the day (inside the week for the weekend) |
+| T1, R | none: the block bootstrap stands alone |
 
 *Short level: tested after costs.* With so many bars nearly every trace of trading mechanics is significant, earns nothing, and would loosen the
 control for all other cells. So its p-value is that of the held group's reading **after a round trip at 5 bp and the half-spread**. The figure before
 costs is shown.
 
-*Family control.* Benjamini-Hochberg at 10%, separately over three families: the **154 price tests**, the **12 risk tests**, the **5 geometry tests**.
-The last two can be true for mechanical reasons and must not loosen the first.
+*Family control.* Benjamini-Hochberg at 10%, separately over two families: the **154 price tests** and the **12 risk tests**. The second can be true for
+mechanical reasons and must not loosen the first. The five geometry cells have no verdict.
 
 *Heavy tails.* Beside every mean: median, mean without the best and worst 1% of events (picks and comparison coins alike), share of the gain from the
-best 1%. Above one half the result is labelled "rests on few events".
+best 1%. Above one half the result is labelled "rests on few events". The share of the best month stands beside.
 
 ## 5. The cells
 
@@ -268,16 +294,18 @@ is followed by the way back.
 | | top minus bottom fifth of: all-account long/short ratio; top traders' ratio over all accounts'; funding of 3 days; H = 24 h, 3 d, 7 d | eb, e2 | M 6, L 3 |
 | **B5** broken levels | first hourly close beyond a volume node, by one bucket, after at least 12 of 24 hours on the other side: upward and downward; H = 4 h (S), 24 h, 3 d (M) | eb, e2 | S 2, M 4 |
 | **B6** resting orders | top minus bottom fifth of (bids minus asks) over both, within 1% of the price; H = 1 h, 4 h, 24 h; 2023 and 2024 only | eb, e2 | S 2, M 1 |
-| **B7** large against small orders | imbalance of orders from 100,000 USDT (large class) or 10,000 (others) minus that of the rest, top minus bottom fifth; n = 4 h with H = 4 h, n = 24 h with H = 24 h, 3 d; the 100 coins of each year | eb, e2 | S 1, M 2 |
+| **B7** large against small orders | imbalance of orders from 100,000 USDT (large class) or 10,000 (others) minus that of the rest, top minus bottom fifth; n = 24 h with H = 24 h, 3 d on spot, the 100 coins of each year. The short form (n = 4 h, H = 4 h) reads and holds the perpetual: counted at p = 1, shown beside, never a pass | eb, e2 | S 1, M 2 |
 
 *Volume node.* Hourly dollar volume of the last 20 days, spread evenly between each bar's low and high, in buckets of a quarter of the median daily
 range (log), smoothed over three buckets. A node is a local peak of at least 1.5 times the median bucket. For the short cells: 48 hours of 5-minute
 bars, buckets of a quarter of the median 4-hour range.
 
-*G, geometry (5, own family).* **Attract:** a node lies on one side only, 0.5 to 2 median ranges away. Is it touched within 4 h, 24 h, 3 d more often
-than the empty mirror point? Cases above and below are pooled, so drift cancels. **Hold:** at the first touch after 12 hours away, does the price
-close half a range back before it closes half a range through, more often than at the same node shifted by a random 0.5 to 1.5 ranges? Short and
-middle form. These speak about paths, not about profit.
+*G, geometry (5 cells, described only).* **Attract:** a node lies on one side only, 0.5 to 2 median ranges away. Is it touched within 4 h, 24 h, 3 d
+more often than the empty mirror point? Nodes above and below count in equal parts; pooling them does not make drift cancel, because nodes lie where
+the price came from. **Hold:** at the first touch after 12 hours away, does the price close half a range back before it closes half a range through,
+more often than at the mirror point, as far away on the other side of the price? Decided within 4 hours (short form) or 3 days (middle form), else
+the case is dropped. Every case counts once: averages by unit are bent when the number of cases depends on what the price does. These speak about
+paths, not about profit: they have their own table, and no pass, route or falsifier depends on them.
 
 ### K, small coins (38), read on the small class only
 
@@ -326,22 +354,30 @@ both legs with fees, spread and funding; and pairs without the group condition.
 | long | 25 | 3 | 13 | 14 | | 55 |
 | **all** | **40** | **3** | **65** | **38** | **8** | **154** |
 
-With risk (12) and geometry (5): **171 tests**. Everything else is description.
+With risk (12): **166 tests with a verdict**. The 5 geometry cells and everything else are description.
 
 ## 6. Verdicts
 
 A price cell **passes** if all of this holds:
 1. inside the false-discovery set of the 154;
 2. same sign without its best calendar year, and by the plain mean over units;
-3. same sign in at least two of the three size classes. For family K instead: same sign in both halves of its sample, split at the middle unit;
+3. same sign in at least two of the three size classes. For families K and D instead: same sign in both halves of its sample, split at the middle
+   unit. And **same sign against coins of the same volatility class** (e_vol), so that a taste for calm or wild coins does not pass for a signal; not
+   asked of cells that time a basket (T1, D, K1, K4) nor of new listings, which have no volatility yet;
 4. **after 10 bp a side and the half-spread, long only,** the book of the group held has a daily difference to the equal weight of its coins' own
    classes with a 95% interval above zero;
 5. **it adds something:** alpha of that book with t of at least 2 (Newey-West, 7 lags; 28 on L) on four books together: all eligible coins at equal
    weight, the 28-day trend book of T1, last week's worst fifth held a week (24 hours each on S and M), the best fifth of 28 days held a week. All
    before costs, and again all after costs. A cell that *is* one of the four is not regressed on itself.
 
+*Books.* Slices of H over the decision step share the account. Books of events hold the live events equally: one position a coin (an event of a coin
+still held is skipped), at most a twentieth of the book in one coin. The comparison pays no costs. The bench's weights engine takes daily prices and
+one fixed cost a coin, so the paths are computed here on the level's own grid, with intraday fills, the half-spread of each fill and funding, and enter
+the bench as finished daily series (`bench.series`), which deducts the T-bill and writes the register row. A test compares such a path with the
+engine on a daily example with a fixed cost: same daily returns, same costs.
+
 T1, K1 and K4 time a basket instead of choosing coins: in points 3 and 4 they are compared with the same basket at the same average exposure (K1 and
-K4: small class only). The three tests of family D cannot pass as a book; they can be a warning.
+K4: small class only); the first K6 cell with all coins at the same average exposure. The three tests of family D cannot pass as a book; they can be a warning.
 
 Words: **passes**; **pattern without a tradable gain** (1 to 3 only); **warning** (1 to 3, but the finding is what to avoid or to sell short);
 **open** (the rest). "Open" is reported as "not shown with these data and tools", with the smallest effect that could have been seen. An effect found
@@ -359,7 +395,7 @@ Made-up panels at real size, with nothing linked to later returns: **60 panels**
 |---|---|---|
 | last trades jump between bid and ask | false reversal at 15 minutes | one full bar of delay; spread charged |
 | thin coins with stale prices | large "leads" small | delay; thin hours filter; prices only from bars with trades |
-| volatile coins have lower medians | calm coins look good on ranks | means are tested, not ranks |
+| volatile coins have lower medians | calm coins look good on ranks | means are tested, not ranks; sign against equally volatile coins |
 | betas differ in a rising market | volatile coins look strong | eb in every p-value |
 | a rising coin trades more and changes class | winners compared with the wrong class | class from 90 days, fixed at the signal |
 | volatility comes in clusters | risk overlays look skilful | equal exposure, comparison with O1, own family |
@@ -368,9 +404,17 @@ Made-up panels at real size, with nothing linked to later returns: **60 panels**
 | made volume | false surges | the filters of section 1 |
 | any wandering spread looks stretched and then tame | pairs seem to come back | z from data to t only; random partners as placebo; panels with spreads that are random walks |
 
-*Limits:* at most 8% of all p-values below 0.05; at most 15% of panels with a cell that is inside the price family's set. Beside: 10 panels for each
-trap alone (5 on S), where the mean estimate of no cell family may have a t above 2.5. If a limit is missed, the run does not start; the lead changes
-the plan by amendment, from made-up data only. *Power:* 10 panels for each planted effect: the best fifth by 28-day strength gains 0.1, 0.2, 0.4% a
+*Limits.* (1) At most 8% of all p-values below 0.05; for the short level the same before costs, since a cost hides a bias. (2) At most 15% of panels
+with a cell inside the price family's set, after confirmation. Made-up panels for S and for M and L are different ones: cells that a panel has no
+tables for stand at p = 1, and the k-th panels of both kinds are also read together. The 12 risk tests have the same limit. (3) *Traps:* 10 panels for
+each trap alone (5 on S). One limit for all looks together, a look being one cell family under one trap: the largest |t| of its mean estimate must stay
+under what a clean set exceeds in 5% of cases. With 390 looks that is |t| = 6.4 on 10 panels and 14.5 on 5. (4) *Beta:* calm minus volatile coins (fifths by
+30-day deviation), net of the market, 24 hours, on the noise panels, whose market rises about 80% a year: the mean over all of them, at least 24,
+lies within 2 basis points a day. A limit in size and not in t, because a small known bias is accepted: -1.3 bp on 24 panels in the first check. **So
+a bias of that size stays in the net-of-market reading.** It is about a tenth of what the middle level can detect in 24 hours (10 bp for one test alone,
+17 inside the family), and the check against coins of the same volatility class (section 6, point 3) is the protection against it.
+If a limit is missed, the run does not start; the lead changes the plan by amendment, from made-up data only. The geometry cells have no limit.
+*Power,* read before the confirmation by drawn deals: 10 panels for each planted effect: the best fifth by 28-day strength gains 0.1, 0.2, 0.4% a
 day; imbalance of 24 h the same; a rebound of 1, 2, 4% after a selling climax; a delay of one hour in small coins of a tenth, a fifth, two fifths of
 the large move; a pull that closes half of a twin spread in one or in three days.
 
@@ -402,20 +446,43 @@ the large move; a pull that closes half of a twin spread in one or in three days
 - Seven years, two cycles, one common factor. Long-level results will stay weak whatever they show.
 - Size is trading volume. The spread is an estimate. Order sizes are small by assumption.
 - Six short cells are clock times that others have looked at; they are in the family, not exempt.
-- B6 and B7 rest on up to 100 drawn coins a year, not on all; the count per day goes into the result.
+- B6 and B7 rest on up to 100 drawn coins a year, not on all; the count per day goes into the result. Trades by size of the perpetuals are not
+  downloaded (390 GB), so the short form of B7 may stay empty.
 - Twins are a rough tie: size and listing date say little about what a coin does. No history of sectors exists for the dead ones.
 - The locked read, if it comes, has 723 days: it can show that a rule broke, hardly that it works.
 
-**Size and time** (projected, not measured; `--time` measures on made-up data before the freeze). Reading the monthly files and cutting the shared
-tables: 3 to 5 hours, about 12 GB. Noise check: about 9 hours. The run: 1 hour for M and L, 4 to 6 for S. Two processes, 8 GB. **Every test uses
-5-minute bars or longer.** One-minute resolution enters in two places only, because the drawn tables are stored that way: **B6** (last depth picture
-of each minute) and **B7** (trades by size); both are summed or read at 5-minute marks. The waiting order is checked on 5-minute bars. The archive
-needs about 100 GB, all research tables of the three parts about 25 GB; the preparing step writes no second copy of the drawn tables, which are read
-where they are.
+**Size and time** (measured on made-up markets, one laptop). A panel of 150 coins takes about 1 minute for M and L and 2 for S; the full noise check has
+370 panels: 4 to 5 hours with two processes. A market with 220 to 270 eligible coins a day took 4.5 minutes and 12 GB for M and L (accepted), 5.5
+minutes and 6 GB for S; the whole run, with books and variants, should stay under one hour. Confirming a cell with 20,000 drawn deals takes up to a
+minute. Cutting the tables: about an hour (not measured), about 12 GB. **Every test uses 5-minute bars or longer.** One-minute resolution enters in
+two places only, because the drawn tables are stored that way: **B6** (last depth picture of each minute) and **B7** (trades by size); both are
+summed or read at 5-minute marks. The waiting order is checked on 5-minute bars.
 
-**Trials.** One map of the line `crypto`; 171 tests named. Register: one row per cell and book, purpose `dev`.
+**Trials.** One map of the line `crypto`; 166 tests named and 5 cells described. Register: one row per test and book, purpose `dev`.
 
-**Code (to be written).** Shared base `scripts/nl/crypto_base/` (loader with the date lock, eligibility, classes, costs, readings, statistics, made-up
-panels), `config/research/crypto_base.yaml`; this map `scripts/nl/tests_crypto_map/`, `config/research/crypto_map.yaml`. Reused from
-`tests_x_rs_short_map/evaluate.py`: block bootstrap, Benjamini-Hochberg, best-year check. The run refuses without the version code, a frozen plan and
-a passed noise check.
+**Code.** Shared base `scripts/nl/crypto_base/`, `config/research/crypto_base.yaml`; this map `scripts/nl/tests_crypto_map/`,
+`config/research/crypto_map.yaml`. The run refuses without the version code, a frozen plan, a ruling on every open point and a passed noise check of the
+same code and settings at full size.
+
+## Rulings before the freeze
+
+25 and 26 December 2026, by the lead, after the code was built and tried on made-up markets only. No real return had been computed.
+
+| | First draft | Now | Why |
+|---|---|---|---|
+| 1 | 2,000 deals counted | closed form over all deals, normal tail; cells inside the set confirmed by 20,000 drawn deals, the larger p counts | twice the smallest counted p was 0.0010, above the 0.00065 a lone cell needs; counting for every cell would take days |
+| 2 | one placebo for all | a placebo for each family (section 4) | dealing coins means nothing for cells that choose moments |
+| 3 | no t above 2.5 in any look | one limit for all looks together | about 17 clean looks in 390 would have failed by chance alone |
+| 4 | one set of 154 on every panel | missing cells at p = 1; paired panels as well | no made-up panel carries both levels |
+| 5 | nodes pooled; "so drift cancels"; comparison with a randomly shifted node | equal parts above and below, every case once, comparison with the mirror point | the sentence was wrong; on noise the short hold had p below 0.05 in 6 of 12 panels |
+| 6 | windows of e2, longest hold, weights of event books, market of B7 short left open | fixed in sections 4, 5 and 6 | one meaning each |
+| 7 | books through the bench engine | paths computed here, entered through `bench.series`, checked against the engine on a daily example | the engine takes daily dates and one fixed cost a coin |
+| 8 | geometry as a third family of 5 tests | described only | it speaks about paths, and missed its noise limit |
+| 9 | beta halfway to 1 | a quarter of the way; sign against equally volatile coins; a gate on calm coins: within 2 bp a day | half of the beta stayed in the net-of-market reading; a gate in t would fail with more panels, not with more bias |
+| 10 | tables of the `prepare` step | raw files dated by name | the prepared files mix the locked years in |
+| 11 | tier C drawn from all listed coins | drawn above the floor, ranked on the year before | as section 1 always said; the downloader did not do it |
+| 12 | 8 GB | 12 GB for the largest step | measured |
+| 13 | odd trade size against every class | small class alone | it removed the Bitcoin perpetual on 1,753 of 1,798 days, whose trades are large for honest reasons |
+| 14 | signal and return from one market | the same, except for states and dates (list in section 4) | funding and open interest exist for perpetuals only |
+| 15 | trades and depth drawn to 2026 | 2021 to 2024 | the draw reads the volumes of its year; the locked years stay closed until the owner opens them |
+| 16 | tier C pulled in one go | in batches of at most 40 GB, every table checked against the rows of its zip, the zip then deleted | disk space |
