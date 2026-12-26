@@ -369,3 +369,371 @@ Sizes are the authors' figures, mostly long and short, often gross. They are not
 - Closed-end fund discounts: published and plausible, but parked by the owner's ruling (`line_cef_discounts`, needs dead funds).
 - Odd-lot tenders, spin-offs, cash mergers: already in events (`ev26` to `ev28`); nothing new after 2015 worth adding.
 - Night against day in gold and coins: `IN08`, `ev22`, `co02`; costs. The New York Fed overnight drift is in futures hours and has faded (intraday area).
+
+# Second scout (26 Dec 2026)
+
+Eighteen further ideas, LT28 to LT45, all status **idea**. Nothing was screened or computed. The entries above are the first
+scout's and were not changed; where reading a source changes one of them, it says so under "What reading changed".
+
+## How far each source was read
+
+- **[full]**: the whole text of the paper read (figures cannot be seen in extracted text).
+- **[part: ...]**: the named sections read in the paper's own text.
+- **[page]**: a web page read through the fetch tool, which returns a digest and not the wording. Tables and figures shown as images are missing.
+- **[abs]**, **[sum]**, **[mem]**: abstract only; search summary only (**unverified**); from memory.
+- **(L)**: the published figure includes 2022 or later (coins: 2025), years that are locked for the desk's own data. It is public
+  knowledge, but do not use it to choose a variant.
+
+Refused automated reading or gave no answer: SSRN, Springer, Morningstar, Alpha Architect, City University, Frankfurt and
+Darmstadt repositories, Portfolioslab, Research Affiliates, Saarland and Liverpool repositories.
+
+| Source | Read |
+|---|---|
+| Clare, Seaton, Smith, Thomas, "Size Matters", York 15/06 ([pdf](https://www.york.ac.uk/media/economics/documents/discussionpapers/2015/1506.pdf)) | [full], tables included |
+| Zarattini, Pagani, Barbon, "Catching Crypto Trends" ([pdf](https://concretumgroup.com/wp-content/uploads/2026/02/Catching-Crypto-Trends.pdf)) | [full] except the appendix |
+| Goyal, Welch, Zafirov, RFS 2024 (open access, doi 10.1093/rfs/hhae044) | [part: introduction, technical indicators, credit standards, summary, conclusion] |
+| Garg, Goulding, Harvey, Mazzoleni, "Momentum Turning Points" ([draft](https://benny.aeaweb.org/conference/2021/preliminary/paper/492Ds6fk)) | [part: sections 4.2 to 6, appendix H] |
+| Fleming, Liu, Nguyen, New York Fed Staff Report 1188, Mar 2026, revised Oct 2026 ([pdf](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1188.pdf)) | [part: sections 1, 2, 4.1 to 4.3, 6] |
+| Somogyi, Wallen, Xu, "Treasury Auctions and Long-Term Bond Yields", May 2025 ([pdf](https://www.frbsf.org/wp-content/uploads/Somogyi-paper.pdf)) | [part: introduction, event study, 6.1 to 6.3] |
+| The same authors, 2026 version | not opened (404); its second fact read in Cavaleri's [discussion slides](https://filippocavaleri.github.io/files/discussions/2026TMC.pdf) |
+| Croci, Ehrhardt, Nowak, German squeeze-outs, 2012 version ([pdf](https://www.efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2012-Barcelona/papers/EFMA2012_0207_fullpaper.pdf)) | [part: introduction, event study, compensation and return sections] |
+| Jank, Roling, Smajlbegovic, "Flying Under the Radar" ([pdf](https://conference.nber.org/conf_papers/f89902.pdf)) | [part: introduction, data, section 6] |
+| Pang, Wang, "The Cryptocurrency Trend Factor Revisited", Nov 2026 ([arXiv](https://arxiv.org/abs/2611.01951)) | [part: abstract, introduction, cost tables] |
+| Borri, Liu, Tsyvinski, Wu, review of coins, 2026 ([arXiv](https://arxiv.org/abs/2510.14435)) | [part: stylised facts 1 and 2, arbitrage] |
+| Michaillat, recession detection, Oct 2026 ([arXiv](https://arxiv.org/abs/2506.09664)) | [part: abstract, introduction] |
+| Ehsani, Linnainmaa, residual momentum, 2022; Goyal, Jegadeesh, Subrahmanyam, "What Explains Momentum?", 2022 | [part: abstract, introduction, state results of the second] |
+| Kitron, Wengrowicz, 15-minute reversal in coins, Aug 2026 ([arXiv](https://arxiv.org/abs/2608.21888)) | [part: abstract, introduction] |
+| Dissertation on German insiders, TU Dortmund, trades 2005 to 2019 | [part: introduction, purchase results, conclusions] |
+| de Groot, Huij, Zhou, trading costs and reversal, conference version | [part: abstract, European results] |
+| Newfound, SentimenTrader, Philosophical Economics, Quantpedia parts 2 and 3, Man, Duke, Oxford, CFA digest, evidenceinvestor | [page] |
+
+## Theme 1: is the gate family real? (read this first)
+
+The family has two parts, and the literature treats them very differently.
+
+**1. The price trend is real across countries, as loss reduction and not as return.**
+- Clare and others [full]: the 10-month rule on 20 developed markets, each timed by itself, equal weights, June 1995 to May 2013: Sharpe 0.73
+  against 0.31, largest loss 19% against 58% (large companies); 12 emerging markets 0.61 against 0.28, 21% against 63%. Trading costs are argued to be
+  small, not deducted. The sample holds two long bear markets and stops in 2013. Ranking the markets by past return added little.
+- Turning points [part]: out only when 12-month and 1-month trends are both down is the long-only corner of this paper (slow after a
+  correction, fast after a rebound). With speeds estimated on data to 2003 and judged 2004 to 2018, 9 of 11 countries beat their best
+  fixed speed; Italy and Japan do not. Long and short, gross. **This is the best outside support for `pf_turn_filter`.**
+- Against: Goyal, Welch, Zafirov [part]: the technical composite has lagged as a predictor ever since February 2009; of 46 variables with
+  184 timing strategies only three beat always holding with significance, each in one of four forms. Huang, Li, Wang, Zhou, JFE 2020 [sum]: little evidence of time-series
+  momentum asset by asset.
+- Live funds: a listed 200-day fund on the S&P 500 (PTLC) made about 11.5% a year in ten years against 15.7% for SPY (L) [sum; a second source says 10.2% against 12.2%]. 34 tactical
+  funds of funds 2013 to 2023 (L) [page]: 2.3% a year with the dead ones included, a 60/40 fund about three times that; 22 of 34 closed, no survivor beat 60/40.
+
+**2. The labour-market key is a US finding. Outside the US the evidence is mixed to negative.**
+- SentimenTrader [page] tested this very rule (out only if the index is under its 12-month mean **and** unemployment above its 12-month
+  mean) with each country's own unemployment. Largest monthly loss, price only, cash when out: Germany **-53%** (1970 to 2019), Canada **-47%**
+  (1961 to 2019), Japan **-65%** (1971 to 2019), Australia -29% (1993 to 2019). The page gives no figure for holding. It says the rule sells too
+  late when shares peak long before unemployment turns.
+- The rule's own author (Philosophical Economics [page]): with each country's own data it **underperforms the plain trend rule**; with *US* data as the key it did well abroad.
+- Newfound [page], seven countries, 65 settings each, three months of data lag: fairly good in the US, Germany and Japan, mixed elsewhere;
+  Italy lost money with a larger loss than holding; employment a poor key in Australia, Italy, Singapore and Britain.
+- Quantpedia [page], US 1927 to 2022 (L), gross: plain 200-day rule Sharpe 0.52, loss -55%; with a (one-month) unemployment key 0.54, -55%. A mix of trend, yield curve and
+  three growth series reaches 0.60 and -25%, but it was assembled step by step on the same history, and unemployment was thrown out for false signals.
+- For the labour data themselves: Michaillat [part] detects US recessions in real time from unemployment **and vacancies**, with one false alarm since 1978 (2023 to 2024, L).
+
+**Reading.** Trust the price filter to cut losses, expect no extra return, and expect it to look bad in a decade without a long fall.
+Treat the extra 2 points a year of `pf_lt05` over the plain filter as unproven: the rule was found on the same US recessions the desk
+screened it on, so the good result is a reproduction and not a confirmation. Between the two candidates, `pf_turn_filter` has the better
+outside evidence. The cheap test that can hurt `pf_lt05` is LT28.
+
+**A second warning, for `ev20` (bond calendar).** The auction half has new evidence against it. The New York Fed [part]: price pressure around auctions
+is still there but clearly weaker in 2015 to 2024, within the day and over the 10-day window, because investment funds now buy at the auctions. The 2026 version of
+Somogyi and others (slides): after 2010 long yields **no longer fall** around auctions. The desk found alpha t 1.8 for this half (t 0.8 since 2015).
+The two agree. The month-end half is not touched by this. See LT34.
+
+## What reading changed in the first list
+
+- **LT17 (CTREND): drop.** After correcting timing and bookkeeping errors in the original code the weekly gross return falls from 4.07% to 0.05% and the Sharpe ratio
+  from 2.08 to 0.01; on the 100 largest coins 0.10% a week net (t 0.1). Without one broken coin 1.6% (t 2.1), still long and short.
+- **LT13 (smooth winners): raise.** In non-US data the smoothness measure wins the comparison of explanations for momentum [part].
+- **LT07 (coin breakouts): read, see LT36.** It is after costs of 10 bp only, and the published 18% a year comes with a volatility of 9%.
+- **LT26 (price against new addresses):** still significant from 2020 to September 2025 (L), -2.3% a week long and short (t -2.3). Needs data as before.
+
+## Ranked table
+
+Ranked by the prior that the effect is real **and** that this owner can capture it.
+
+| # | Id | Idea | Prior | Screen in | Data in store? |
+|---|---|---|---|---|---|
+| 1 | LT28 | The unemployment gate on foreign markets, with US and with own data | medium for the trend part, low-medium for the key | portfolio | US key yes, own keys no |
+| 2 | LT29 | One trend rule per country, twenty small decisions | medium (risk) | etf_allocation | yes |
+| 3 | LT30 | Average the surviving gates instead of choosing one | medium (risk) | portfolio | yes |
+| 4 | LT36 | Coin breakouts with a trailing exit against the programme's sign rule | medium (risk) | crypto, after the programme | yes |
+| 5 | LT37 | Two-week coin momentum: leave out the losers | medium-low | crypto (programme T2) | yes |
+| 6 | LT31 | Labour key from unemployment and vacancies | medium-low | portfolio | vacancies no |
+| 7 | LT41 | German squeeze-outs: cash offer plus the claim to a later top-up | effect medium-high, capture low-medium | none (forward log) | **no** |
+| 8 | LT39 | Europe's winners as the momentum half, behind the filter | medium-low | portfolio | yes (published portfolios) |
+| 9 | LT32 | Credit level or yield curve as the second key | medium-low | portfolio | mostly |
+| 10 | LT33 | Insiders in aggregate as the signal to come back | medium-low | portfolio / events | yes |
+| 11 | LT40 | Smooth winners outside the US | medium-low | us_stocks | check |
+| 12 | LT34 | Three days from every long Treasury auction | low-medium, decides `ev20` | events | yes |
+| 13 | LT35 | The afternoon after a Treasury auction | low-medium | intraday | check TLT and IEF minutes |
+| 14 | LT43 | German index changes, predicted before the announcement | low-medium | events | partly |
+| 15 | LT42 | Index deletions held for years, against small value | low-medium | us_stocks | partly |
+| 16 | LT38 | Coins before large token unlocks: do not hold | low-medium | crypto | **no** |
+| 17 | LT44 | Aggregate short interest as a warning | low-medium | portfolio | **no** |
+| 18 | LT45 | Check the desk's filter against live trend funds | measurement | portfolio | check |
+
+## Entries (in rank order)
+
+### LT28: the unemployment gate on foreign markets            status: idea
+- Group:        market timing, drawdown control; a test that can refute a candidate
+- Thesis:       if the labour key marks real recessions and not US luck, the frozen rule of `pf_lt05` must beat the plain price filter abroad.
+- Edge:         trend premium with fewer false alarms; paid by holders who sell at the bottom. It stops where shares peak long before unemployment turns.
+- Evidence:     SentimenTrader [page] ([test](https://sentimentrader.com/blog/testing-unemployment-models-for-other-countries-besides-the-us)), Philosophical Economics [page]
+                ([post](https://www.philosophicaleconomics.com/2016/02/uetrend/)), Newfound [page] ([test](https://blog.thinknewfound.com/2019/11/global-growth-trend-timing/)): figures above. Costs in none of them.
+- Instruments:  country or region funds against T-bills, 0.5 to 1 switch a year each; as the gate of a book.
+- Data:         `ext/index_daily` (54 indices, no dividends), French regions; US first-release unemployment. **Own-country unemployment is not in the store**
+                (OECD series, revised; first releases hard to get).
+- Screen:       a) US key, 10 to 20 foreign indices, frozen rule of `pf_lt05`; b) the plain 10-month rule on the same indices; c) own keys, once the data are there.
+                Judge the pooled difference a minus b at the same exposure, by country and with 2008 left out.
+- Versus dropped: `pf_lt05` states "US only"; nobody has run it abroad here. EA19 and EA22 took other rules abroad.
+- Next step:    portfolio, before any pre-registration of `pf_lt05`. If a is not above b, propose `pf_turn_filter` alone.
+
+### LT29: one trend rule per country            status: idea
+- Group:        trend, allocation
+- Thesis:       time each market by its own 10-month mean and hold them in equal parts: many small decisions instead of one large one.
+- Edge:         trend premium in country indices; diversification of the *timing* errors. It fails when all markets fall within weeks (1987, 2020).
+- Evidence:     Clare and others [full]: figures above; with all sizes and 32 markets from 2002: 14.7% a year, Sharpe 1.12, loss 18% against 13.9%, 0.56, 61%. Gross of costs; one trade per market
+                about every seven months. After 2013: **no published update found**. Anomalies between country indices mostly die of fund costs (Zaremba, Andreu 2018 [abs]),
+                but this rule trades little.
+- Instruments:  15 to 20 country funds or 5 to 8 region funds, monthly or split over four weeks; about 3 orders a month over 20 markets, which suits the owner's wish for regular trades.
+- Data:         17 country funds from 1996, French country and region data, `index_daily`. Development to 2021, so **2013-06 to 2021 is out of sample for the paper.**
+- Screen:       a) 10-month rule per country, equal weights; b) the same markets, one common signal from the world index; c) the turning-point rule per country. Against holding the average share.
+- Versus dropped: EA25 *ranked* countries; EA03 and EA22 timed one index; `xa_trend` mixes 31 asset classes; `ind_trend` read 24 country indices as a replication, so this is not unseen data.
+- Next step:    etf_allocation. The question is whether b is as good as a. If so the single filter is enough.
+
+### LT30: average the surviving gates instead of choosing one            status: idea
+- Group:        drawdown control, method
+- Thesis:       price filter, turning point, unemployment gate and newsy-month rule each rest on a few episodes. A quarter of the exposure on each avoids betting on the one that looked best.
+- Edge:         none of its own: less selection luck, smaller single decisions, more trading days.
+- Evidence:     Newfound [page] sets exposure by the share of 65 settings that vote "in"; intermediate mixes of slow and fast trend have smaller largest losses and mostly higher Sharpe ratios than either end in the US and
+                most of 11 countries (turning-point paper [part]). The desk: `pf_stagger` found the same for decision dates.
+- Instruments:  index fund or momentum book against T-bills, quarters bought and sold on the four weekly dates of `pf_stagger`.
+- Data:         all signals exist from 1961 (unemployment) in the store.
+- Screen:       a) four gates, a quarter each; b) turning point and price filter only, half each; c) no third. Against each gate alone, the middle one of the four, and the same average exposure.
+- Versus dropped: `pf_vol_size` and `pf_breadth` sized by *other* signals; no mix of the surviving gates was looked at. EA21 averaged four lengths of one filter.
+- Next step:    portfolio. Fix the four parts from the present list and do not reweight them. Do not sell it as a new find.
+
+### LT36: coin breakouts with a trailing exit            status: idea
+- Group:        trend, coins
+- Thesis:       buy a coin at a new high of 5 to 360 days and leave at a rising stop (the middle of the channel); average nine speeds; size by volatility.
+- Edge:         slow capital and attention; it fades as coins behave more like shares (their correlation with shares rose from 0.01 before 2020 to 0.39 after [part]).
+- Evidence:     Zarattini and others [full], January 2015 to 19 March 2025 (L for the last months), dead coins included, 365 days of listing, median volume above USD 2 million: 20 coins, 10 bp: 18% a year, volatility 9%, Sharpe
+                1.57, loss 11%, alpha on Bitcoin 10.8%, beta 0.08. Bitcoin alone 30%, loss 19% (gross). At 50 bp the 5-day speed falls from about 34 to 18%. At a volatility of 9% the portfolio must be largely in cash (my inference).
+                No split by period; they say most gains fell in 2017, 2020-21 and late 2023. Man [page]: best with 10 to 15 coins, breakouts with about 10. The desk: `crypto_trend` 1.57, then 0.54 locked.
+- Instruments:  spot, one check a day, orders only on an entry, an exit or a size change above 20%. Alpaca's list and fees are the bottleneck; the paper's cost tests stop at 50 bp.
+- Data:         Binance daily with dead pairs, to 2024.
+- Screen:       a) nine speeds with the trailing exit, eligible coins without Bitcoin and Ether; b) the programme's T1 rule, same coins and sizes; c) a on Alpaca's list at 26 bp. **Show 2022 to 2024 apart.**
+- Versus dropped: same paper as LT07, now read. Programme T1 covers trend by sign (close against n days ago, 7 to 112 days); **the breakout entry, the trailing exit and the 150 to 360 day speeds are missing there.**
+- Next step:    after the programme has run; its plans must not be changed because of this entry.
+
+### LT37: two-week coin momentum, leave out the losers            status: idea
+- Group:        momentum, coins
+- Thesis:       coins that rose most over two weeks go on for a week; the weaker half earns nothing.
+- Edge:         slow spread of attention among private holders.
+- Evidence:     Borri and others [part], value weighted, weekly, gross. From January 2020 to September 2025 (L) by fifths of the past two weeks: 0.1, 0.1, 0.9, 1.6, 2.1% a week; difference 2.1% (t 3.7); the coin market made 1.26%. Momentum over
+                12 and 24 months: nothing. Against: an unreviewed 2025-26 test finds a loss (L) [sum]. Costs of a weekly turnover are not deducted.
+- Instruments:  spot, weekly. Long only the part above the market counts: about 0.8% a week gross for the top fifth, with a high turnover against 0.5% a round trip at a retail venue.
+- Data:         Binance daily with dead pairs.
+- Screen:       a) equal weight of liquid coins without the weakest two fifths; b) top fifth; c) all coins. Net at 10 and 26 bp a side.
+- Versus dropped: `co07` compared Bitcoin with ten others. **Programme T2 covers the signal (14 days, 7 days held) as top minus bottom;** the exclusion form with its lower turnover is not named there.
+- Next step:    read T2 first. If T2 shows nothing at 14 and 7 days, drop this unseen.
+
+### LT31: labour key from unemployment and vacancies            status: idea (needs data)
+- Group:        market timing, macro
+- Thesis:       fewer vacancies *and* more unemployed mark a recession earlier and with fewer false alarms than unemployment alone.
+- Edge:         as `pf_lt05`; a cleaner clock for the same premium.
+- Evidence:     Michaillat [part]: both series are hardly revised; chosen by tests on past recessions, the method warned 5.2 months before the official announcement on average in the six recessions since 1978, with one false alarm, 2023 to 2024 (L).
+                It detects recessions; **no return test**.
+- Instruments:  as `pf_lt05`: 0.5 switches a year, so only as the gate of a book.
+- Data:         monthly vacancy rate (JOLTS from 2000, older series spliced by the literature) **not found in the store's data notes**; released a month late.
+- Screen:       a) price filter gated by "unemployment above and vacancies below their 12-month means"; b) `pf_lt05`; c) the plain filter.
+- Versus dropped: no labour series but unemployment was used.
+- Next step:    only if LT28 leaves the labour key alive. Few recessions: it can show a difference of dates, hardly of returns.
+
+### LT41: German squeeze-outs, cash plus the later top-up            status: idea (needs data)
+- Group:        event, legal claim; market-neutral
+- Thesis:       when an owner of 95% forces out the rest, the cash offer is often set low and courts raise it years later, **for every former holder**, also those who did not sue.
+- Edge:         holders sell because the case takes years and is a nuisance; the majority owner pays. It stops if offers become fair or the price after the news already contains the claim.
+- Evidence:     Croci, Ehrhardt, Nowak [part], 323 cases 2002 to 2011: price +9.5% in the five days around the news (no run-up before); 251 cases went to court; in finished cases the cash rose by 35% on average (appraisal 47.5%, average 43 months; actions
+                to void 13.5%, 9 months); after the cost of waiting 15.6% a year in the introduction, 21.6% on average in the results section (**the paper contradicts itself**; an early version). Law allows only increases. Lawyers' costs left out, finished cases only. Awards
+                bind for all holders, over 80% of 161 cases in 2005 to 2015 went to court (Oxford [page]). **The return of a buyer *after* the announcement is not reported.**
+- Instruments:  shares of the target at a German exchange, bought near the offer; cash comes back within months, the claim stays in the account. Few cases a year, thin trading, not at Alpaca.
+- Data:         none in the store: list of cases, offers, prices after the news, court results.
+- Screen:       not possible. Forward log on paper: for each new case the price against the offer on the day after the news. If it trades above the offer by more than a few percent, the claim is paid for.
+- Versus dropped: LT10, `ev01` and `ev27` are US deals; nothing German was listed.
+- Next step:    owner's decision whether such a slow side pocket interests him. Tax and the bank's handling of claims are open.
+
+### LT39: Europe's winners as the momentum half            status: idea
+- Group:        momentum, allocation
+- Thesis:       the momentum premium held up better in Europe than in the US; one fund replaces ten single stocks.
+- Edge:         slow reaction to news; paid by holders of losers.
+- Evidence:     MSCI Europe Momentum factsheet of 30 Nov 2026 (L) [part: returns and risk tables], gross: since June 1994 11.1% a year against 8.0% for the parent; ten years 11.9% against 10.2%; last twelve months 2.6% against 8.2%; largest loss -60% against -63%; turnover 105% a
+                year. The early years are probably back-calculated [mem]. Hühn and Scholz 2019 [sum]: medium-term momentum in weekly European data survives costs, short-term reversal does not. Residual
+                momentum: see the closed list.
+- Instruments:  a European fund on that index (IE00BQN1K786, from the desk's notes), sold into T-bills by the filter. Not at Alpaca; no obstacle in Germany.
+- Data:         French Europe size and momentum portfolios from 1990, gross, not tradable. The fund itself is young.
+- Screen:       a) Europe winners (big half), turning-point filter in quarters, half T-bills; b) the Europe market in the same frame; c) half US, half Europe winners.
+- Versus dropped: `idea_hr_europe_momentum` was parked for lack of dead names in stock data; published portfolios have them. `pf_turn_filter` saw Europe's winners with the filter (+1.0 points), not as a two-part book. `mom_div` read the same tables.
+- Next step:    portfolio. Report the gain over b, not over T-bills.
+
+### LT32: credit level or yield curve as the second key            status: idea
+- Group:        market timing, macro
+- Thesis:       leave only when credit is truly broken, or when the curve was inverted and the trend turns.
+- Edge:         recession risk shows in credit and in the curve before it shows in jobs. Blind to a fall without credit stress.
+- Evidence:     Harris, SSRN 7567001, 2026 [sum]: out of large US shares into Treasuries when the high-yield spread is at least 6.5 points and has not yet fallen 2 points from its six-month high; January 1997 to September 2026 (L): 13.0% against 10.2% a year, 0.8 changes a
+                year. One author, about three episodes. Quantpedia [page] ([part 3](https://quantpedia.com/avoid-equity-bear-markets-with-a-market-timing-strategy-part-3/)): curve above. Goyal and others [part]: the default yield shows no predictive power in or out of sample, the term spread is
+                weak, bank credit standards do well out of sample, though not in recent years.
+- Instruments:  index fund or Treasuries, under one switch a year; as a gate.
+- Data:         Baa and Aaa spreads and Treasury yields long; the high-yield spread only from about 1997 and its terms must be checked.
+- Screen:       a) price filter gated by the Baa spread in its top fifth of its own past; b) gated by an inverted curve in the last 12 months; c) a spread rule with its own exit (Harris) on Baa. Yardsticks: plain filter and `pf_lt05`.
+- Versus dropped: EA24 used credit *trend* as the signal, alone; EA66 for small against large. Neither gated a price filter by the *level*.
+- Next step:    portfolio, one run together with LT28, so that all second keys are judged by the same table. Expect most to equal the plain filter.
+
+### LT33: insiders in aggregate as the signal to come back            status: idea
+- Group:        market timing, information
+- Thesis:       managers of many companies buy together after falls that go too far. That is of little use for picking stocks, but may tell when a filter should return.
+- Edge:         insiders know their cash flows; the seller is whoever must cut risk. Stops when purchases are dominated by routine plans.
+- Evidence:     Huang, Lin 2019 [sum]: an index of non-routine insider trades predicts the US market in and out of sample; 3.3% a year of utility for a mean-variance investor. Against: a British study finds nothing [sum]; the German dissertation
+                [part] claims prediction, but in its size table only one-quarter lags are weakly significant (59 quarters).
+- Instruments:  brings forward the return of the index fund or the momentum book; about one event every few years.
+- Data:         `ext/sec_insider_trading` from 2006, filing dates.
+- Screen:       a) return early when the share of companies with opportunistic purchases over 30 days is in its top tenth of the past; b) the same with all purchases; c) return only by price (as now).
+- Versus dropped: `ev02`, `ev56`, US08 bought single stocks. `ev02` noted that good events bunch in March 2020, which is this effect.
+- Next step:    portfolio, with the case list printed. At most four or five cases to 2021: a helper, not a strategy.
+
+### LT40: smooth winners outside the US            status: idea
+- Group:        momentum refinement
+- Thesis:       as LT13, but tested where the US sample cannot have shaped it.
+- Edge:         holders underreact to news that comes in small steps.
+- Evidence:     Goyal, Jegadeesh, Subrahmanyam [part]: in developed and emerging non-US markets the discreteness measure wins the comparison between explanations; smooth winners less losers earn about 6% a year more than jumpy ones in developed markets. Momentum paid in rising and calm markets: about 16 to 18% a year long and short in calm states, -0.5 to 3% in volatile ones,
+                gross; most of the difference comes from the losers, which a long-only book does not hold.
+- Instruments:  extra filter in a European momentum book, monthly.
+- Data:         `ext/intl_stocks` has survivors only; look for the discreteness signal in `ext/jkp` or `ext/osap` first.
+- Screen:       a) published discreteness portfolios within winners, if present; b) the US form of LT13; c) none.
+- Versus dropped: US06, US14, US24 and US32 (long-only momentum in the US, nothing). A refinement cannot rescue a book without a base effect, so only the winners' half matters.
+- Next step:    us_stocks, together with LT13.
+
+### LT34: three days from every long Treasury auction            status: idea
+- Group:        flow, calendar; roughly weekly
+- Thesis:       yields fall on the day of an auction of more than 5 years and on the two days after; hold long Treasuries only then.
+- Edge:         the Treasury pays dealers and real buyers for taking supply. It ends when funds buy at the auction directly, which is what the New York Fed reports.
+- Evidence:     Somogyi and others, 2025 [part]: 517 windows 1994 to 2021, 22% of days, -1.04 bp each, 5.4 points in all, more than the whole fall in yields; Sharpe 1.02 gross; stronger without the 10-year auctions; much of it on the **second** day after, so lag 1 would not kill it. Against: their 2026
+                version and the New York Fed (see theme 1). The authors' own sample split has made the first claim doubtful.
+- Instruments:  TLT or IEF, bought at the close of the auction day, sold two closes later; up to about 40 windows a year now.
+- Data:         auction calendar, TLT and IEF from 2002, computed long bond before.
+- Screen:       a) all auctions of 7, 10, 20 and 30 years, from the close of the auction day, two sessions; b) without windows in the last five sessions of a month (the 7-year sale falls there); c) the 30-year alone. **1994-2009 and 2010-2021 apart.**
+- Versus dropped: `ev20` holds one auction to month end; `ev43` saw "other auctions +51 bp after (t 1.4)" over ten sessions. The pooled short window was not run.
+- Next step:    events. Read it as a check on `ev20`: nothing in 2010-2021 would mean the auction leg has no support and only the month-end part is left.
+
+### LT35: the afternoon after a Treasury auction            status: idea
+- Group:        flow, intraday
+- Thesis:       dealers sell before the 13:00 auction and buy back in the three hours after the result.
+- Edge:         limited dealer balance sheets; order flow explains most of it.
+- Evidence:     New York Fed [part]: 1,684 auctions, 1991 to 2024 (L): in a six-hour window the price dips by 1.3 bp (2 years) to over 17 bp (30 years), before and after added together, so very roughly 8 bp for the afternoon alone (my split). Weaker since 2015. The 30-year auction
+                moves only the 30-year bond; 5- to 10-year auctions move the whole curve. No such shape on Fed or jobs days.
+- Instruments:  TLT, IEF; buy about 13:05 New York, sell at the close; 24 to 36 days a year; must be automated. Cost 2 to 4 bp a round trip.
+- Data:         minute bars of TLT and IEF (check), 2016 on, so only the weak years.
+- Screen:       a) TLT after 30- and 20-year auctions; b) IEF or TLT after 7- and 10-year auctions; c) the same clock on other days.
+- Versus dropped: IN17 and IN18 looked at data mornings and the Fed; no auction was looked at within the day.
+- Next step:    intraday, one run. A gross figure under 6 bp ends it.
+
+### LT43: German index changes, predicted before the announcement            status: idea
+- Group:        event, forced flow
+- Thesis:       MDAX and SDAX follow published size rules, so changes can be computed in advance; index funds buy at one close.
+- Edge:         index funds may not trade early. Smaller stocks and fewer arbitrageurs than in the US.
+- Evidence:     A 2020 paper in the Journal of Asset Management (Franz, title from memory: "Forecasting index changes in the German DAX family") [sum]: 2010 to 2019, changes are predictable and still earn sizeable returns after the announcement. CFA digest [page] of
+                a study of 194 additions and 313 deletions to 2013: additions run up until two months after the change and give it all back five months later. In 2018 and 2021 the rules were changed [mem].
+- Instruments:  5 to 15 German shares a quarter at Xetra, held days to weeks. Not at Alpaca.
+- Data:         `ext/de_midcaps`: membership with announcement dates, prices for 87% of member-months since 2016. **Its data note forbids counting any result.** Short event windows around additions suffer less from missing dead names than deletions do [judgement].
+- Screen:       a) additions from the announcement plus one day to the effective close, against the index; b) the same from the effective close for 60 sessions (expected negative); c) none.
+- Versus dropped: `ev24` and `ev54` (US: gone before one can buy).
+- Next step:    the lead decides whether a description on that set is allowed. Without prediction of the changes, expect the US result.
+
+### LT42: index deletions held for years, against small value            status: idea
+- Group:        reversal, forced flow
+- Thesis:       companies thrown out after a long fall are sold by index funds without regard to price and recover over years.
+- Edge:         index funds and embarrassed holders sell. The rest may be plain small value.
+- Evidence:     Research Affiliates 2024 [sum]: over 5% a year for five years after deletion from the S&P 500, Russell 1000 or Nasdaq-100; **no lead over the large indices in the last ten years**, best and worst tenths +150% and -80%. Germany [page]: deletions beat *additions* by 77 points over
+                five years, data to 2013, mostly tiny groups. A fund on the idea exists since September 2024.
+- Instruments:  a slowly growing book of 30 to 80 names, reset once a year; few trades.
+- Data:         dead names only from 2016, so at most five years of forward returns in development.
+- Screen:       a) S&P 500 and 400 deletions 2016 on, held to 2021, against small value; b) the same against the equal weight of similar size; c) none.
+- Versus dropped: `ev04` held one year against the market (+1.6 points, t 0.3). New: horizon and benchmark. Low power is certain.
+- Next step:    us_stocks, last. A result needs the older data the store lacks.
+
+### LT38: coins before large token unlocks            status: idea (needs data)
+- Group:        event, supply; avoid list
+- Thesis:       large blocks of tokens become free on published dates; holders sell and hedge weeks before.
+- Edge:         insiders and early investors must diversify. The date is public, yet private buyers ignore it.
+- Evidence:     only vendor studies [sum]: Keyrock, 16,000 unlocks: 90% with price pressure, starting about 30 days before; Tokenomist: median -14.7% in the month before 164 large ones, raw and not against the market. No refereed study found.
+- Instruments:  spot: do not hold a coin in the 30 days before a release above about 1% of the free supply.
+- Data:         **unlock schedules are not in the store**; past schedules without later edits are hard to get.
+- Screen:       a) held coins less those with an unlock ahead; b) all; c) placebo dates.
+- Versus dropped: programme K3 tests new listings ("early holders sell for weeks"), the same cause without the dates. The unlock calendar is missing there.
+- Next step:    data scout: is there a dated, unedited schedule with terms that allow use?
+
+### LT44: aggregate short interest as a warning            status: idea (needs data)
+- Group:        market timing, information
+- Thesis:       when all stocks together are shorted more than their trend, the market does worse in the next months.
+- Edge:         short sellers are informed and pay to be early.
+- Evidence:     Rapach, Ringgenberg, Zhou 2016 as re-tested by Goyal, Welch, Zafirov [part] to 2021: one of four newer predictors with good results out of sample; the coefficient itself is no longer significant (t -1.8), and it does not beat holding with significance.
+- Instruments:  index fund against T-bills, monthly; or as a further key in LT32.
+- Data:         FINRA short interest, twice a month, not in the store; the paper's series starts in 1973.
+- Screen:       a) gate the price filter by it; b) sign rule alone; c) none.
+- Versus dropped: US20 and `idea_w4_09` meant single stocks.
+- Next step:    only if the FINRA files are fetched for US20 anyway.
+
+### LT45: check the desk's filter against live trend funds            status: idea (measurement)
+- Group:        method
+- Thesis:       a filter that works on paper should come close to funds that have run the same rule with real money.
+- Edge:         none. It measures the gap between simulation and practice.
+- Evidence:     PTLC follows the 200-day mean of the S&P 500 with a confirmation period; figures in theme 1 [sum]. Fee 0.60%.
+- Instruments:  none.
+- Data:         daily prices of PTLC and its sister funds from 2015, if among the 300 funds.
+- Screen:       a) the published rule simulated against the fund 2015 to 2021: tracking gap a year; b) the desk's turning-point and unemployment gates on the same days; c) none.
+- Versus dropped: not a strategy. No live yardstick has been used so far.
+- Next step:    portfolio, an hour's work. It tells how much to deduct from every filter result.
+
+## Coins: published effects against the desk's programme
+
+| Effect | Evidence after 2021 and after costs | In the programme? |
+|---|---|---|
+| Trend, several speeds, large coins | positive to March 2025 with 10 bp [full]; no split by year | T1, O2; breakout entry, trailing exit and speeds above 112 days **missing** (LT36) |
+| Momentum over 1 to 4 weeks between coins | gross significant to September 2025 [part]; net unproven | T2 |
+| Momentum over 12 and 24 months | none [part] | not covered, rightly |
+| Learned trend factor (CTREND) | does not survive a clean rebuild [part] | nearest: crypto_models; use the paper's error list as a checklist |
+| Size | halved since 2020 (t -1.7) [part] | K6 |
+| Price against new addresses | significant since 2020, gross [part] | **missing** (needs chain data, LT26) |
+| 15-minute reversal | in 90% of 183 pairs, every year from 2021; 1.3 bp gross against 5 bp cost [part] | T4, B; expect significance without profit |
+| Day against night, Bitcoin and Ether | rule chosen on 2016-20 lost 29% on Bitcoin in 2021-25; break-even 2 bp [page] | K4 (small coins only), `co02` |
+| Futures basis and funding | basis about 5% a year early 2026, near T-bills [sum] | O4 as a warning; not as income, `co01` |
+| Flows of the Bitcoin funds | follow the price; correlation with the next five days 0.03 [sum] | not covered, rightly |
+| New listings | nothing better than `co14` found | K3 |
+| Token unlocks | vendor studies only [sum] | **missing** (LT38) |
+
+## Closed by reading: do not bring these again
+
+- **Residual or idiosyncratic momentum.** Ehsani and Linnainmaa [part]: true firm-specific momentum was strong until 2002 and has nearly vanished since; much of the published alpha is a bet on low beta. It explains US06.
+- **Post-bankruptcy shares.** Duke [page]: +40 to 50% in 200 days on average, median zero, only in OTC stocks, and **gone in 2010 to 2019**.
+- **Spin-offs.** 140 US cases 2010 to 2022: no abnormal return over 36 months [sum]; positive results come from student theses.
+- **Public short positions in Germany as an avoid list.** Jank and others [part]: the loss of about 1% a month follows *secret* positions just below 0.5%. Positions that end at 0.5% or 0.6%, which are public, predict nothing significant.
+- **German insider purchases.** 20-day abnormal return 1.2% after the 2014 law against 2.4 to 4.7% before, counted from the trade and not from the report [part].
+- **German mid caps, momentum.** DAX, MDAX, SDAX 1988 to 2015: a premium only in the SDAX [sum]; no study found that is long only, net and after 2015.
+- **Bund auctions.** Little or no price dip for German debt, a clear one for Italian [sum].
+- **Weekly reversal in Europe.** Net positive only among the 100 largest stocks with a special trading rule, up to 20 bp a week long and short, data to about 2009 [part]; the desk's versions in the US failed.
+- **Closed-end funds and odd-lot tenders.** No study after 2010 with costs and dead funds, and none at all of odd-lot profits, was found. Both stay where they are (parked; `ev27`).
+- **Growth against defensive funds by rates, VIX and credit** (arXiv 2605.20636 [abs]): 2017 to 2026 (L), does not beat holding the growth funds.
+- **Weekly trading in general.** Apart from trend rules checked weekly (LT29, LT30) and coins (LT36, LT37) no weekly strategy in funds or large stocks with net evidence after 2010 was found.
+
+## For the next scout
+
+1. Read when a library is at hand: Goulding and others, JFE 2023 (final version); Hollstein and others 2025 on 81 countries (their summary says technical indicators are the exception that predicts out of sample; conflicts in detail
+   with Goyal and others); Somogyi and others 2026; Franz 2020; Blitz, Hanauer, Vidojevic 2020.
+2. More lists will not help much. The open question worth money is whether the filter family holds outside the US and after 2013, and the desk can answer most of it with data it has (LT28, LT29).
