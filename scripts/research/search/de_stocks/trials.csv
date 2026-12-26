@@ -1,0 +1,70 @@
+idea,variant,period,figure,date
+DE01,"JKP Germany ret_12_1, top less bottom third, gross",1990-01 to 2004-12,"+10.3% a year (t 2.3), beta -0.21, alpha +11.0% (t 2.5)",2026-12-26
+DE01,"JKP Germany ret_12_1, top less bottom third, gross",2005-01 to 2021-12,"+8.2% a year (t 2.2), beta -0.33, alpha +11.1% (t 3.5)",2026-12-26
+DE02,"JKP Germany prc_highprc_252d, top less bottom third, gross",1990-01 to 2004-12,"+11.1% a year (t 1.9), beta -0.59, alpha +13.2% (t 2.9)",2026-12-26
+DE02,"JKP Germany prc_highprc_252d, top less bottom third, gross",2005-01 to 2021-12,"+3.5% a year (t 0.8), beta -0.52, alpha +8.0% (t 2.8)",2026-12-26
+DE03,"JKP Germany niq_su, top less bottom third, gross",2005-01 to 2021-12,"+3.0% a year (t 1.8), beta -0.05, alpha +3.5% (t 2.1)",2026-12-26
+DE04,"JKP Germany ivol_capm_252d, top less bottom third, gross",1990-01 to 2004-12,"+10.5% a year (t 1.5), beta -0.44, alpha +12.0% (t 2.0)",2026-12-26
+DE04,"JKP Germany ivol_capm_252d, top less bottom third, gross",2005-01 to 2021-12,"+0.6% a year (t 0.2), beta -0.17, alpha +2.0% (t 0.9)",2026-12-26
+DE04,"JKP Germany cop_at, top less bottom third, gross",1991-02 to 2004-12,"+10.8% a year (t 2.8), beta +0.00, alpha +10.8% (t 2.8)",2026-12-26
+DE04,"JKP Germany cop_at, top less bottom third, gross",2005-01 to 2021-12,"+5.5% a year (t 3.0), beta -0.04, alpha +5.8% (t 3.2)",2026-12-26
+DE01,"Europe winners less their size group, long side, small to mid (size fifths 2 to 4)",1990-11 to 2004-12,"gross +7.5% a year (t 2.7); less 1.0 point cost +6.5%, double +5.5%; loss of winners -46%, of the group -33% (months)",2026-12-26
+DE01,"Europe winners less their size group, long side, small to mid (size fifths 2 to 4)",2005-01 to 2021-12,"gross +5.2% a year (t 3.2); less 1.0 point cost +4.2%, double +3.2%; loss of winners -54%, of the group -62% (months)",2026-12-26
+DE01,"Europe winners less their size group, long side, small to mid (size fifths 2 to 4)",2013-01 to 2021-12,"gross +4.8% a year (t 2.7); less 1.0 point cost +3.8%, double +2.8%; loss of winners -26%, of the group -29% (months)",2026-12-26
+DE01,"Europe winners less their size group, long side, largest fifth",1990-11 to 2004-12,"gross +3.3% a year (t 1.0); less 1.0 point cost +2.3%, double +1.3%; loss of winners -54%, of the group -45% (months)",2026-12-26
+DE01,"Europe winners less their size group, long side, largest fifth",2005-01 to 2021-12,"gross +1.1% a year (t 0.5); less 1.0 point cost +0.1%, double -0.9%; loss of winners -54%, of the group -60% (months)",2026-12-26
+DE01,"Europe winners less their size group, long side, largest fifth",2013-01 to 2021-12,"gross +1.5% a year (t 0.8); less 1.0 point cost +0.5%, double -0.5%; loss of winners -22%, of the group -25% (months)",2026-12-26
+DE08,"A MDAX less DAX, 20 Dec to end of January",1997-2021,"25 windows of 26 sessions: mean +133 bp, extra +113 (t 1.5), halves -1 / +219, median +206, up 80%, without best two +70; mean net of 30 bp +103, double +73",2026-12-26
+DE08,"B MDAX less DAX, end of December to end of January",1997-2021,"25 windows of 21 sessions: mean +159 bp, extra +142 (t 2.5), halves +129 / +154, median +179, up 84%, without best two +109; mean net of 30 bp +129, double +99",2026-12-26
+DE08,"C SDAX fund less DAX fund, 20 Dec to end of January",2010-2021,"12 windows of 26 sessions: mean +182 bp, extra +149 (t 2.1), halves +132 / +166, median +59, up 75%, without best two +69; mean net of 50 bp +132, double +82",2026-12-26
+DE09,A DAX in March and April,1988-2021,"34 windows of 42 sessions: mean +341 bp, extra +167 (t 1.5), halves +89 / +244, median +75, up 53%, without best two +64; mean net of 10 bp +331, double +321",2026-12-26
+DE09,B DAX in May and June,1988-2021,"34 windows of 42 sessions: mean +106 bp, extra -69 (t -0.6), halves +19 / -156, median -76, up 41%, without best two -140; mean net of 10 bp +96, double +86",2026-12-26
+DE10,"A 12 months without the last, cost x1",1997-04 to 2021-12,"10.4% a year, loss -59%; half and half 7.9%, -60%; MDAX 9.1%, -64%; DAX 6.2%; excess on half +2.3% (t 2.3), halves +4.0% / +0.6%; 1.4 switches a year",2026-12-26
+DE10,"A 12 months without the last, cost x2",1997-04 to 2021-12,"10.1% a year, loss -60%; half and half 7.9%, -60%; MDAX 9.1%, -64%; DAX 6.2%; excess on half +2.1% (t 2.1), halves +3.9% / +0.4%; 1.4 switches a year",2026-12-26
+DE10,"B 6 months, cost x1",1996-10 to 2021-12,"9.3% a year, loss -55%; half and half 8.7%, -60%; MDAX 9.7%, -64%; DAX 7.1%; excess on half +0.7% (t 0.7), halves +1.8% / -0.4%; 1.9 switches a year",2026-12-26
+DE10,"B 6 months, cost x2",1996-10 to 2021-12,"9.0% a year, loss -55%; half and half 8.7%, -60%; MDAX 9.7%, -64%; DAX 7.1%; excess on half +0.4% (t 0.4), halves +1.5% / -0.7%; 1.9 switches a year",2026-12-26
+DE10,"C 3 months, cost x1",1996-07 to 2021-12,"6.7% a year, loss -59%; half and half 8.7%, -60%; MDAX 9.7%, -64%; DAX 7.2%; excess on half -1.7% (t -1.6), halves -0.9% / -2.6%; 3.7 switches a year",2026-12-26
+DE10,"C 3 months, cost x2",1996-07 to 2021-12,"6.1% a year, loss -59%; half and half 8.7%, -60%; MDAX 9.7%, -64%; DAX 7.2%; excess on half -2.3% (t -2.1), halves -1.4% / -3.2%; 3.7 switches a year",2026-12-26
+DE11,"MDAX fund (index less fee), A trend, 10 bp",1997-04 to 2021-12,"9.4% a year, loss -26%, invested 72%; held 9.1%, -64%; same share held loss -50%, gain on it +1.8 points (t 0.9), halves +5.0 / -2.5, growth less holding +5.6% / -5.2% (split 2009-08)",2026-12-26
+DE11,"MDAX fund (index less fee), A trend, 20 bp",1997-04 to 2021-12,"9.3% a year, loss -26%, invested 72%; held 9.1%, -64%; same share held loss -50%, gain on it +1.6 points (t 0.8), halves +4.9 / -2.6, growth less holding +5.4% / -5.4% (split 2009-08)",2026-12-26
+DE11,"MDAX fund (index less fee), B turning point, 10 bp",1997-04 to 2021-12,"9.5% a year, loss -37%, invested 86%; held 9.1%, -64%; same share held loss -57%, gain on it +0.9 points (t 0.5), halves +4.1 / -2.8, growth less holding +4.8% / -4.4% (split 2009-08)",2026-12-26
+DE11,"MDAX fund (index less fee), B turning point, 20 bp",1997-04 to 2021-12,"9.2% a year, loss -38%, invested 86%; held 9.1%, -64%; same share held loss -57%, gain on it +0.7 points (t 0.4), halves +3.9 / -3.0, growth less holding +4.5% / -4.5% (split 2009-08)",2026-12-26
+DE11,"MDAX fund (index less fee), C half of each, 10 bp",1997-04 to 2021-12,"9.5% a year, loss -31%, invested 79%; held 9.1%, -64%; same share held loss -54%, gain on it +1.3 points (t 0.7), halves +4.6 / -2.6, growth less holding +5.2% / -4.7% (split 2009-08)",2026-12-26
+DE11,"MDAX fund (index less fee), C half of each, 20 bp",1997-04 to 2021-12,"9.3% a year, loss -31%, invested 79%; held 9.1%, -64%; same share held loss -54%, gain on it +1.2 points (t 0.6), halves +4.4 / -2.8, growth less holding +5.0% / -4.9% (split 2009-08)",2026-12-26
+DE08,check: MDAX less DAX in month 1,1997-2021,"25 years, +159 bp (t 2.8), halves +146 / +170, up 84%",2026-12-26
+DE08,check: MDAX less DAX in month 2,1997-2021,"25 years, +127 bp (t 1.7), halves +174 / +83, up 60%",2026-12-26
+DE08,check: MDAX less DAX in month 3,1996-2021,"26 years, -42 bp (t -0.7), halves +49 / -133, up 50%",2026-12-26
+DE08,check: MDAX less DAX in month 4,1996-2021,"26 years, -12 bp (t -0.2), halves -101 / +77, up 50%",2026-12-26
+DE08,check: MDAX less DAX in month 5,1996-2021,"26 years, +127 bp (t 2.8), halves +159 / +95, up 69%",2026-12-26
+DE08,check: MDAX less DAX in month 6,1996-2021,"26 years, -3 bp (t -0.1), halves -8 / +2, up 54%",2026-12-26
+DE08,check: MDAX less DAX in month 7,1996-2021,"26 years, +8 bp (t 0.1), halves -38 / +55, up 62%",2026-12-26
+DE08,check: MDAX less DAX in month 8,1996-2021,"26 years, +191 bp (t 3.1), halves +194 / +188, up 77%",2026-12-26
+DE08,check: MDAX less DAX in month 9,1996-2021,"26 years, +26 bp (t 0.3), halves +87 / -36, up 46%",2026-12-26
+DE08,check: MDAX less DAX in month 10,1996-2021,"26 years, -146 bp (t -2.3), halves -255 / -37, up 27%",2026-12-26
+DE08,check: MDAX less DAX in month 11,1996-2021,"26 years, -132 bp (t -2.2), halves -225 / -39, up 35%",2026-12-26
+DE08,check: MDAX less DAX in month 12,1996-2021,"26 years, -59 bp (t -0.7), halves -179 / +62, up 38%",2026-12-26
+DE08,check: window ends moved by up to 3 sessions (21 forms),1997-2021,"+112 to +217 bp, t 2.1 to 3.3",2026-12-26
+DE08,"check: MDAX fund less DAX fund, January",2010-2021,"12 years, +172 bp (t 2.7), halves +155 / +190, up 83%",2026-12-26
+DE08,"check: JKP Germany small less large thirds, January",1987-2004,"18 years, +244 bp (t 2.2), halves +189 / +300, up 67%; other months -44 bp a month",2026-12-26
+DE08,"check: JKP Germany small less large thirds, January",2005-2021,"17 years, +157 bp (t 2.5), halves +147 / +166, up 82%; other months -20 bp a month",2026-12-26
+DE08,"check: French Europe size fifths 2-4 less largest, January",1991-2004,"14 years, +139 bp (t 2.2), halves +78 / +199, up 86%; other months -10 bp a month",2026-12-26
+DE08,"check: French Europe size fifths 2-4 less largest, January",2005-2021,"17 years, +140 bp (t 3.2), halves +244 / +48, up 76%; other months +10 bp a month",2026-12-26
+DE08,"check: Britain FTSE 250 less 100, January, price indices",1986-2004,"19 years, +131 bp (t 2.0), halves +152 / +112, up 68%",2026-12-26
+DE08,"check: Britain FTSE 250 less 100, January, price indices",2005-2021,"17 years, +107 bp (t 2.0), halves +227 / +1, up 59%",2026-12-26
+DE08,"check: US S&P 400 less 500, January, price indices",1982-2004,"23 years, -58 bp (t -1.1), halves +21 / -131, up 43%",2026-12-26
+DE08,"check: US S&P 400 less 500, January, price indices",2005-2021,"17 years, +76 bp (t 1.8), halves +108 / +47, up 59%",2026-12-26
+DE10,check: A decided on each of 21 sessions,1997-2021,"excess +1.2% to +3.0%, median +2.2%, month end +2.3%; above zero 21 of 21",2026-12-26
+DE10,check: the same from August 2009,2009-2021,"excess -0.4% to +0.9%, median +0.4%, above zero 17 of 21",2026-12-26
+DE10,"check: look-backs of 9 to 15 months, with and without the last",1997-2021,"excess +0.6% to +2.3%, median +1.2%, above zero 14 of 14",2026-12-26
+DE10,check: the same picks shifted in time,1997-2021,"real +2.3%; 4% of 287 shifts do as well, mean -0.0%",2026-12-26
+DE10,"check: Britain, large or mid caps, 12-1",1987-01 to 2021-12,"excess +0.5% (t 0.6), halves -0.1% / +1.0%",2026-12-26
+DE10,"check: US, large or mid caps, 12-1",1982-02 to 2021-12,"excess +0.1% (t 0.2), halves +0.6% / -0.4%",2026-12-26
+DE10,"check: the two funds, 12-1",2010-01 to 2021-12,excess +1.3% (t 1.4),2026-12-26
+DE01,"check: Europe mid-size winners, beta and alpha to the size group",2005-2021,"beta 0.93, alpha +6.0% (t 3.8, cash not deducted); years above 14 of 17, best year +14.7%, worst -15.9%",2026-12-26
+DE01,"check: Europe mid-size winners behind half trend, half turning point, 20 bp",1991-07 to 2021-12,"15.1%, loss -36%, invested 77%; winners held 16.4%, -57%; size group 9.7%, -66%; same share loss -47%, gain on it +1.7 (t 1.4); gross of the book's own trades",2026-12-26
+DE01,"check: Europe mid-size winners behind half trend, half turning point, 20 bp",2005-01 to 2021-12,"13.0%, loss -32%, invested 75%; winners held 14.0%, -57%; size group 8.6%, -66%; same share loss -46%, gain on it +1.7 (t 0.9); gross of the book's own trades",2026-12-26
+DE01,"check: Europe mid-size winners behind half trend, half turning point, 20 bp",2013-01 to 2021-12,"12.0%, loss -32%, invested 75%; winners held 16.7%, -41%; size group 11.1%, -41%; same share loss -33%, gain on it -0.7 (t -0.4); gross of the book's own trades",2026-12-26
+DE08,"check: DAX all year, January in the MDAX, index less fees",1997-01 to 2021-12,"8.2%, -72% at 15 bp a switch; 7.9%, -72% at 30 bp a switch; DAX held 6.9%, -73%; MDAX held 9.8%, -64%",2026-12-26
+DE08,"check: MDAX less 0.65 times the DAX in January, index less fees",1997-2021,"25 years, +159 bp (t 2.7), halves +153 / +165, up 72%",2026-12-26
+DE08,"check: DAX all year, January in the MDAX, the two funds",2010-01 to 2021-12,"9.1%, -39% at 15 bp a switch; 8.8%, -39% at 30 bp a switch; DAX held 7.6%, -39%; MDAX held 12.9%, -39%",2026-12-26
+DE08,"check: MDAX less 0.84 times the DAX in January, the two funds",2010-2021,"12 years, +181 bp (t 3.1), halves +189 / +174, up 83%",2026-12-26
