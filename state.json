@@ -1,0 +1,207 @@
+{
+ "items": {
+  "twelvedata:*": {
+   "fails": 0,
+   "last_ok": "2026-12-26T02:29:27Z",
+   "breaker_until": null,
+   "last_try": "2026-12-26T02:29:27Z"
+  },
+  "yahoo:*": {
+   "fails": 0,
+   "last_ok": "2026-12-26T02:29:27Z",
+   "breaker_until": null,
+   "last_try": "2026-12-26T02:29:27Z"
+  },
+  "official:treasury_2 Yr": {
+   "fails": 0,
+   "last_ok": "2026-12-26T02:29:27Z",
+   "breaker_until": null,
+   "last_try": "2026-12-26T02:29:27Z"
+  },
+  "official:treasury_10 Yr": {
+   "fails": 0,
+   "last_ok": "2026-12-26T02:29:27Z",
+   "breaker_until": null,
+   "last_try": "2026-12-26T02:29:27Z"
+  },
+  "official:treasury_30 Yr": {
+   "fails": 0,
+   "last_ok": "2026-12-26T02:29:27Z",
+   "breaker_until": null,
+   "last_try": "2026-12-26T02:29:27Z"
+  },
+  "official:bundesbank_D.I.ZST.ZI.EUR.S1311.B.A604.R02XX.R.A.A._Z._Z.A": {
+   "fails": 0,
+   "last_ok": "2026-12-26T02:29:27Z",
+   "breaker_until": null,
+   "last_try": "2026-12-26T02:29:27Z"
+  },
+  "official:bundesbank_D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A": {
+   "fails": 0,
+   "last_ok": "2026-12-26T02:29:27Z",
+   "breaker_until": null,
+   "last_try": "2026-12-26T02:29:27Z"
+  },
+  "twelvedata:SPY": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:QQQ": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:IWM": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:DIA": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:RSP": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:XLK": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:XLC": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:XLY": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:XLF": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:XLI": {
+   "fails": 0,
+   "backfill": false
+  },
+  "official:fred_DGS2": {
+   "fails": 0,
+   "last_ok": "2026-12-26T02:29:27Z",
+   "breaker_until": null,
+   "last_try": "2026-12-26T02:29:27Z"
+  },
+  "official:fred_DGS10": {
+   "fails": 0,
+   "last_ok": "2026-12-26T02:29:27Z",
+   "breaker_until": null,
+   "last_try": "2026-12-26T02:29:27Z"
+  },
+  "official:fred_DGS30": {
+   "fails": 0,
+   "last_ok": "2026-12-26T02:29:27Z",
+   "breaker_until": null,
+   "last_try": "2026-12-26T02:29:27Z"
+  },
+  "official:ecb_YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y": {
+   "fails": 0,
+   "last_ok": "2026-12-26T02:29:27Z",
+   "breaker_until": null,
+   "last_try": "2026-12-26T02:29:27Z"
+  },
+  "twelvedata:XLB": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:XLE": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:XLV": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:XLP": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:XLU": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:XLRE": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:TLT": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:IEF": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:HYG": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:GLD": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:SLV": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:USO": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:UUP": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:EFA": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:IVW": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:IVE": {
+   "fails": 0,
+   "backfill": false
+  },
+  "twelvedata:EEM": {
+   "fails": 0,
+   "backfill": false
+  }
+ },
+ "not_on_plan": [],
+ "available": {
+  "twelvedata": true,
+  "yahoo": true,
+  "finnhub": false,
+  "fred": false
+ },
+ "contract_prev": {
+  "GC=F": {
+   "2026-12-22": 3635.800048828125,
+   "2026-12-23": 3607.0,
+   "2026-12-24": 3618.10009765625
+  },
+  "SI=F": {
+   "2026-12-22": 42.30500030517578,
+   "2026-12-23": 41.334999084472656,
+   "2026-12-24": 41.80500030517578
+  },
+  "BZ=F": {
+   "2026-12-22": 88.61000061035156,
+   "2026-12-23": 91.29000091552734,
+   "2026-12-24": 88.44000244140625
+  },
+  "CL=F": {
+   "2026-12-22": 81.62999725341797,
+   "2026-12-23": 84.30000305175781,
+   "2026-12-24": 81.27999877929688
+  }
+ }
+}
