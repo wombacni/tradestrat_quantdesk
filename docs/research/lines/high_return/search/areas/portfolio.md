@@ -11,6 +11,7 @@ published result files and were not used to choose anything.
 | Id | Idea | Status | Headline figure (development) |
 |---|---|---|---|
 | `pf_lt05` | Out only if the index is under its 10-month mean **and** unemployment is above its 12-month mean | **candidate, downgraded by the sceptic** (gate for a book; not shown to beat `pf_turn_filter`) | Quarters form, 1961-2021 US market 11.7% a year, loss -34% (held 10.6%, -55%); +1.5 points against the same exposure (t 1.6); 11 separate falls, four carry it |
+| `pf_lt05_own` | The same gate with each country's own first-printed unemployment | **screened: no support outside the US** (fifth pass) | 12 countries to March 1999: loses 12 log points more per fall than the plain trend (9 to 17); largest loss smaller in 1 of 12 |
 | `pf_lt03` | Volatility sizing only in the top and bottom fifth of volatility | dropped | published form (up to 2 times) -0.6 to -3.0 points on 4 of 5 books; cash-account form 0 |
 | `pf_lt06` | Sleeve weights that fall with market volatility | dropped | long proxy 1973-2021 10.4%, -22% against 11.4%, -29% for half and half; no gain at the same exposure |
 | `pf_lt08` | Momentum trades 10 or 3 sessions before the month end | dropped | -4.4 to +1.1 points against month end, no t above 1.3; loss deeper |
@@ -694,3 +695,84 @@ trend in the sample as a whole; its size in return is what stays open.
 - `ext/intl_stocks` (FTSE 100, DAX, CAC 40) holds **survivors only** (99 members of the three have no prices), and the note of `ext/de_midcaps` forbids counting any result on it.
   Needed: European large and mid caps with delisted names, about 1995 on. Nothing was run.
 - The published regional portfolios include dead companies, but they are not a stock universe, and `check_turn.py` already read Europe's winners with both filters (+1.0 and +3.8 points). No second read.
+
+## Fifth pass: the unemployment key with own-country first prints
+
+26 Dec 2026. Development only; this data ends in March 1999. Code: `vint_xls.py`, `vint_data.py`, `vint_gate.py` (rule, cut, control and reading in its docstring, written
+before any return was computed). Table: `vint_gate.csv`. 88 rows in `trials.csv`. Data sheet: `docs/research/next-level/data/macro_vintages.md`.
+
+**Verdict: no. In this data the unemployment key is worth nothing outside the US that the plain 10-month trend does not do better.** It gives up most of the protection in falls, and more
+return is not shown. The limit: the sample misses 2001-03 and 2007-09, so this is "no support", not a proof that the key cannot work.
+**For `pf_lt05`: keep it only as a comparison line beside the filter, without a claim. Do not pre-register it and do not choose it as the gate.**
+
+**Sources.** Dallas Fed used (its terms: "Reproduction of the Bank's information, data, or materials contained herein may be made without limitation as to quantity, provided it is
+not distributed for the purpose of private gain and is appropriately credited to the Bank"; automated access not mentioned, `robots.txt` leaves the files open).
+**OECD: blocked: its terms page refused automated reading (403), so the terms could not be checked.** Nothing was fetched there. That is the source with 1999 to 2021.
+
+### pf_lt05_own: price filter gated by the country's own unemployment            status: screened, no support
+- Form:         the sceptic's frozen form, one, no refit. Quarters of the book, lag 1, 10 bp. The source is quarterly, so "last twelve first prints" are the last four quarters.
+                Only the issue's month is known: a value counts from the end of the following month, about three months after the quarter's end.
+- Coverage:     18 of the 27 countries have a file; **12 can be judged** (1,000 sessions or more): Japan from 1974, Canada 1980, Britain and Australia 1985, Germany 1989, France, Switzerland and
+                Belgium 1991-92, Netherlands, Austria, Spain and Mexico 1993-95. Italy and South Korea are too short; Norway, Sweden, New Zealand and Turkey have no index history before 1999.
+- The count:    32 falls of 20% or more, in only **7 calendar windows** of three years (9 windows in all).
+
+| Mean of 12 countries | Return, loss | Same average share | Invested | Smaller loss than the share | Gain against the share, points a year | Loss saved per fall against the share, log points |
+|---|---|---|---|---|---|---|
+| Held | 16.3%, -40% | | 100% | | | |
+| Trend | 15.0%, -27% | 15.2%, -30% | 74% | 7 of 12 | -0.3 (-2.7 to 1.7) | **+9.3 (4.3 to 15.6)** |
+| Turning point | 16.3%, -35% | 16.1%, -35% | 88% | 3 of 12 | -0.1 (-0.9 to 1.1) | +5.8 (2.1 to 11.8) |
+| **Own key** | 16.6%, -37% | 15.7%, -36% | 88% | 3 of 12 | +0.4 (-1.2 to 1.5) | +4.1 (1.2 to 8.7) |
+
+| Own key minus | Gain per exposure | Growth | Loss saved per fall, own share | Raw result in a fall | Countries with the smaller loss |
+|---|---|---|---|---|---|
+| Trend | +0.6 (-1.0 to 2.9) | +1.0 (-1.0 to 2.9) | **-5.2 (-8.3 to -2.1)** | **-12.3 (-17.0 to -9.2)**, worse in 7 of 7 windows | 1 of 12 |
+| Turning point | +0.4 (-1.3 to 1.3) | +0.1 (-1.5 to 0.9) | -1.6 (-4.7 to 0.0) | -2.6 (-5.9 to -1.2) | 1 of 12 |
+
+Intervals: bootstrap over the calendar windows, as in the fourth pass. Double costs take 0.1 points from the own key and 0.2 from the other two.
+
+| By country: return, largest loss | Held | Trend | Turning point | Own key | Own key: gain against its share (t) |
+|---|---|---|---|---|---|
+| Japan 1974-99 | 7.9%, -61% | 8.5%, -26% | 8.4%, -55% | 6.6%, **-59%** | -1.0 (-0.6) |
+| Britain 1985-99 | 14.7%, -35% | 10.7%, -29% | 12.8%, -35% | 12.9%, -35% | -1.5 (-1.5) |
+| France 1991-99 | 13.8%, -32% | 9.2%, -22% | 12.3%, -32% | 12.3%, -32% | +0.3 (0.1) |
+| Belgium 1992-99 | 18.4%, -25% | 17.3%, -25% | 18.0%, -25% | 18.7%, -25% | +1.4 (1.0) |
+| Netherlands 1993-99 | 26.4%, -37% | 19.4%, -26% | 24.6%, -37% | 23.4%, -37% | -1.3 (-1.1) |
+| Spain 1994-99 | 28.7%, -34% | 23.8%, -29% | 28.3%, -34% | 32.6%, -34% | +5.8 (2.2): one spell, already out at the start |
+| Mexico 1995-99 | 22.0%, -46% | 34.2%, -21% | 27.7%, -26% | 24.9%, -46% | +0.9 (0.1) |
+| *Seasonal key:* Canada 1980-99 | 8.8%, -42% | 9.4%, -29% | 9.3%, -31% | 9.4%, -31% | +0.4 (0.3) |
+| Australia 1985-99 | 11.4%, -50% | 10.0%, -43% | 10.2%, -47% | 11.5%, -50% | +0.2 (0.2) |
+| Germany 1989-99 | 13.8%, -38% | 12.4%, -24% | 12.4%, -37% | 16.2%, -24% | +2.8 (1.2) |
+| Switzerland 1991-99 | 25.8%, -39% | 21.4%, -25% | 24.0%, -39% | 24.6%, -39% | +0.6 (0.4) |
+| Austria 1993-99 | 4.5%, -39% | 3.4%, -19% | 7.1%, -21% | 6.5%, -28% | +1.8 (0.6) |
+
+**A flaw found before any return was seen: in five countries the key is mostly the season.** The OECD printed their rates without seasonal adjustment, so the newest value is above the year's mean in
+winter. In Austria the key is on after every first-quarter print and never after the second or third; in Canada after every first-quarter print and after 8% of the third.
+Their better figures are therefore no evidence for a labour signal. The cut was fixed beforehand:
+
+| Cut | Loss saved per fall against the share | Gain against the share | Minus trend, loss saved | Smaller loss than the share |
+|---|---|---|---|---|
+| Usable key (7 countries, 18 falls) | +1.6 (-3.5 to 11.2) | -0.1 (-2.7 to 1.7) | **-9.2 (-16.6 to -3.1)** | **0 of 7** |
+| Seasonal key (5 countries, 14 falls) | +7.4 (-0.8 to 14.1) | +1.0 (-0.3 to 2.6) | -0.1 (-3.4 to 2.1) | 3 of 5 |
+
+**The published claim** (largest losses with own data stay high: Germany -53%, Canada -47%, Japan -65%, to 2019).
+- **Japan: yes.** -59% with the key, -61% held, -26% with the plain trend. Unemployment was still falling while shares fell from the end of 1989, so the key kept the money in for the whole first fall (-64 log points).
+- **Germany and Canada: cannot be said.** -24% (held -38%) and -31% (held -42%) here, but the spans hold neither 2000-03 nor 2007-09, and both keys are seasonal.
+
+**Can this data show anything? The US control** (fixed beforehand; US market, July 1974 to March 1999, 5 falls, 5 bp). Held 15.7%, -33%.
+
+| | Return, loss | Gain against the share | Saved per fall |
+|---|---|---|---|
+| Trend | 12.5%, -30% | -1.2 | +9.1 |
+| Turning point | 14.4%, -30% | -0.5 | +7.3 |
+| Monthly key, true release days | 14.6%, -33% | **-0.3** | +9.0 |
+| The key slowed like the foreign data | 13.7%, -33% | **-1.2** | +5.5 |
+
+- In these years **the key earned nothing extra in the US either**: its US gain comes mostly from 1969-74 and 2001-09 (sceptic's table). So the missing extra return abroad says little.
+- The slow data cost the US key about 3.5 log points per fall. The foreign shortfall against the trend is larger with a usable key (9.2), but part of it is the data and not the idea.
+
+- Reading:      a second key that keeps money in longer: more exposure, less protection, no better per unit of exposure. The same as LT28 (US key abroad) and LT32 (credit, curve).
+- Weak points:  one long series (Japan); the fall of 1998 is in 11 of 12 countries and was a fast fall no labour key can catch; quarterly rates; Japan's rate is marked unadjusted from 1991; breaks in definition (Netherlands 1989, Belgium 1991, before or at the start of their spans);
+                2.5% a year stands in for dividends; seven windows make the intervals too narrow if anything.
+- Checks:       look-ahead test (later returns and later issues replaced, exposures unchanged) passed in every country; Japan rebuilt with separate code, identical on every day.
+- Verdict:      no support outside the US. `pf_lt05` stays as a comparison line only. The gate, if there is one, is the trend, the turning point or their mix (fourth pass).
+- Next step:    none by default. Only the OECD's monthly issues from 1999 would add 2001-03 and 2007-09; someone would have to read its terms by hand first. A new test needs seasonally adjusted rates.

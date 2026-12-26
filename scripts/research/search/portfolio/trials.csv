@@ -1385,3 +1385,91 @@ pf_lt34,"ev20 auction part, frozen",TLT,2015-2021,"excess 3.8%/y (-0.8 to 8.2); 
 pf_lt34,"later minus earlier, excess",TLT,2009-2021,-2.76 (-10.48 to 4.72),2026-12-26
 pf_lt34,"later minus earlier, sharpe",TLT,2009-2021,-0.29 (-1.15 to 0.54),2026-12-26
 pf_lt34,"later minus earlier, alpha",TLT,2009-2021,-2.94 (-9.34 to 3.48),2026-12-26
+pf_lt05_own,trend quarters,Australia,1985-09-12 1999-03-31,"cagr 0.100, mdd -0.43, gain -1.05 t -0.54",2026-12-26
+pf_lt05_own,turn quarters,Australia,1985-09-12 1999-03-31,"cagr 0.102, mdd -0.47, gain -1.04 t -0.75",2026-12-26
+pf_lt05_own,own key quarters,Australia,1985-09-12 1999-03-31,"cagr 0.115, mdd -0.50, gain 0.22 t 0.16",2026-12-26
+pf_lt05_own,trend quarters,Austria,1993-12-20 1999-03-31,"cagr 0.034, mdd -0.19, gain -0.96 t -0.26",2026-12-26
+pf_lt05_own,turn quarters,Austria,1993-12-20 1999-03-31,"cagr 0.071, mdd -0.21, gain 2.32 t 0.68",2026-12-26
+pf_lt05_own,own key quarters,Austria,1993-12-20 1999-03-31,"cagr 0.065, mdd -0.28, gain 1.80 t 0.58",2026-12-26
+pf_lt05_own,trend quarters,Belgium,1992-05-19 1999-03-31,"cagr 0.173, mdd -0.25, gain 1.02 t 0.55",2026-12-26
+pf_lt05_own,turn quarters,Belgium,1992-05-19 1999-03-31,"cagr 0.180, mdd -0.25, gain 0.35 t 0.31",2026-12-26
+pf_lt05_own,own key quarters,Belgium,1992-05-19 1999-03-31,"cagr 0.187, mdd -0.25, gain 1.38 t 1.04",2026-12-26
+pf_lt05_own,trend quarters,Canada,1980-08-05 1999-03-31,"cagr 0.094, mdd -0.29, gain 0.34 t 0.21",2026-12-26
+pf_lt05_own,turn quarters,Canada,1980-08-05 1999-03-31,"cagr 0.093, mdd -0.31, gain 0.24 t 0.19",2026-12-26
+pf_lt05_own,own key quarters,Canada,1980-08-05 1999-03-31,"cagr 0.094, mdd -0.31, gain 0.43 t 0.33",2026-12-26
+pf_lt05_own,trend quarters,France,1991-04-09 1999-03-31,"cagr 0.092, mdd -0.22, gain -2.21 t -0.71",2026-12-26
+pf_lt05_own,turn quarters,France,1991-04-09 1999-03-31,"cagr 0.123, mdd -0.32, gain -0.20 t -0.11",2026-12-26
+pf_lt05_own,own key quarters,France,1991-04-09 1999-03-31,"cagr 0.123, mdd -0.32, gain 0.31 t 0.11",2026-12-26
+pf_lt05_own,trend quarters,Germany,1989-02-01 1999-03-31,"cagr 0.124, mdd -0.24, gain 0.41 t 0.14",2026-12-26
+pf_lt05_own,turn quarters,Germany,1989-02-01 1999-03-31,"cagr 0.124, mdd -0.37, gain -0.49 t -0.31",2026-12-26
+pf_lt05_own,own key quarters,Germany,1989-02-01 1999-03-31,"cagr 0.162, mdd -0.24, gain 2.79 t 1.24",2026-12-26
+pf_lt05_own,trend quarters,Japan,1974-07-01 1999-03-31,"cagr 0.085, mdd -0.26, gain 1.11 t 0.57",2026-12-26
+pf_lt05_own,turn quarters,Japan,1974-07-01 1999-03-31,"cagr 0.084, mdd -0.55, gain 0.65 t 0.38",2026-12-26
+pf_lt05_own,own key quarters,Japan,1974-07-01 1999-03-31,"cagr 0.066, mdd -0.59, gain -0.95 t -0.65",2026-12-26
+pf_lt05_own,trend quarters,Mexico,1995-01-03 1999-03-31,"cagr 0.342, mdd -0.21, gain 5.37 t 0.63",2026-12-26
+pf_lt05_own,turn quarters,Mexico,1995-01-03 1999-03-31,"cagr 0.277, mdd -0.26, gain 1.37 t 0.17",2026-12-26
+pf_lt05_own,own key quarters,Mexico,1995-01-03 1999-03-31,"cagr 0.249, mdd -0.46, gain 0.88 t 0.14",2026-12-26
+pf_lt05_own,trend quarters,Netherlands,1993-11-10 1999-03-31,"cagr 0.194, mdd -0.26, gain -3.82 t -1.09",2026-12-26
+pf_lt05_own,turn quarters,Netherlands,1993-11-10 1999-03-31,"cagr 0.246, mdd -0.37, gain -0.86 t -1.06",2026-12-26
+pf_lt05_own,own key quarters,Netherlands,1993-11-10 1999-03-31,"cagr 0.234, mdd -0.37, gain -1.34 t -1.14",2026-12-26
+pf_lt05_own,trend quarters,Spain,1994-08-11 1999-03-31,"cagr 0.238, mdd -0.29, gain 0.07 t 0.02",2026-12-26
+pf_lt05_own,turn quarters,Spain,1994-08-11 1999-03-31,"cagr 0.283, mdd -0.34, gain 1.01 t 0.73",2026-12-26
+pf_lt05_own,own key quarters,Spain,1994-08-11 1999-03-31,"cagr 0.326, mdd -0.34, gain 5.85 t 2.17",2026-12-26
+pf_lt05_own,trend quarters,Switzerland,1991-12-13 1999-03-31,"cagr 0.214, mdd -0.25, gain -0.30 t -0.10",2026-12-26
+pf_lt05_own,turn quarters,Switzerland,1991-12-13 1999-03-31,"cagr 0.240, mdd -0.39, gain -0.93 t -1.49",2026-12-26
+pf_lt05_own,own key quarters,Switzerland,1991-12-13 1999-03-31,"cagr 0.246, mdd -0.39, gain 0.60 t 0.38",2026-12-26
+pf_lt05_own,trend quarters,Britain,1985-01-31 1999-03-31,"cagr 0.107, mdd -0.29, gain -2.80 t -1.66",2026-12-26
+pf_lt05_own,turn quarters,Britain,1985-01-31 1999-03-31,"cagr 0.128, mdd -0.35, gain -1.37 t -1.30",2026-12-26
+pf_lt05_own,own key quarters,Britain,1985-01-31 1999-03-31,"cagr 0.129, mdd -0.35, gain -1.48 t -1.46",2026-12-26
+pf_lt05_own,"trend: gain against the same share, points a year",all countries,to 1999-03,"-0.3 (-2.7 to +1.7), t -0.2, windows won 5 of 9",2026-12-26
+pf_lt05_own,"trend: loss saved per fall against the same share, log points",all countries,to 1999-03,"+9.3 (+4.3 to +15.6), t 3.7, windows won 6 of 7; falls won 25 of 32",2026-12-26
+pf_lt05_own,"turn: gain against the same share, points a year",all countries,to 1999-03,"-0.1 (-0.9 to +1.1), t -0.1, windows won 5 of 9",2026-12-26
+pf_lt05_own,"turn: loss saved per fall against the same share, log points",all countries,to 1999-03,"+5.8 (+2.1 to +11.8), t 2.7, windows won 6 of 7; falls won 18 of 32",2026-12-26
+pf_lt05_own,"own key: gain against the same share, points a year",all countries,to 1999-03,"+0.4 (-1.2 to +1.5), t 0.5, windows won 5 of 9",2026-12-26
+pf_lt05_own,"own key: loss saved per fall against the same share, log points",all countries,to 1999-03,"+4.1 (+1.2 to +8.7), t 2.3, windows won 5 of 7; falls won 16 of 32",2026-12-26
+pf_lt05_own,own key minus trend: gain per exposure,all countries,to 1999-03,"+0.6 (-1.0 to +2.9), t 0.6, windows won 3 of 9",2026-12-26
+pf_lt05_own,own key minus trend: growth,all countries,to 1999-03,"+1.0 (-1.0 to +2.9), t 1.0, windows won 5 of 9",2026-12-26
+pf_lt05_own,own key minus trend: loss saved per fall against own share,all countries,to 1999-03,"-5.2 (-8.3 to -2.1), t -3.5, windows won 1 of 7",2026-12-26
+pf_lt05_own,own key minus trend: raw result in a fall,all countries,to 1999-03,"-12.3 (-17.0 to -9.2), t -7.5, windows won 0 of 7",2026-12-26
+pf_lt05_own,own key minus trend: countries better,all countries,to 1999-03,"growth 9, smaller loss 1, gain 10 of 12",2026-12-26
+pf_lt05_own,own key minus turn: gain per exposure,all countries,to 1999-03,"+0.4 (-1.3 to +1.3), t 0.7, windows won 4 of 9",2026-12-26
+pf_lt05_own,own key minus turn: growth,all countries,to 1999-03,"+0.1 (-1.5 to +0.9), t 0.2, windows won 5 of 9",2026-12-26
+pf_lt05_own,own key minus turn: loss saved per fall against own share,all countries,to 1999-03,"-1.6 (-4.7 to +0.0), t -1.7, windows won 1 of 7",2026-12-26
+pf_lt05_own,own key minus turn: raw result in a fall,all countries,to 1999-03,"-2.6 (-5.9 to -1.2), t -2.6, windows won 1 of 7",2026-12-26
+pf_lt05_own,own key minus turn: countries better,all countries,to 1999-03,"growth 7, smaller loss 1, gain 7 of 12",2026-12-26
+pf_lt05_own,"trend: gain against the same share, points a year",usable key,to 1999-03,"-0.3 (-3.1 to +1.7), t -0.2, windows won 4 of 9",2026-12-26
+pf_lt05_own,"trend: loss saved per fall against the same share, log points",usable key,to 1999-03,"+10.8 (+6.4 to +18.2), t 3.9, windows won 5 of 6; falls won 14 of 18",2026-12-26
+pf_lt05_own,"turn: gain against the same share, points a year",usable key,to 1999-03,"+0.0 (-1.0 to +1.2), t 0.1, windows won 5 of 9",2026-12-26
+pf_lt05_own,"turn: loss saved per fall against the same share, log points",usable key,to 1999-03,"+6.3 (+2.1 to +13.9), t 2.2, windows won 5 of 6; falls won 9 of 18",2026-12-26
+pf_lt05_own,"own key: gain against the same share, points a year",usable key,to 1999-03,"-0.1 (-2.7 to +1.7), t -0.1, windows won 4 of 9",2026-12-26
+pf_lt05_own,"own key: loss saved per fall against the same share, log points",usable key,to 1999-03,"+1.6 (-3.5 to +11.2), t 0.4, windows won 3 of 6; falls won 7 of 18",2026-12-26
+pf_lt05_own,own key minus trend: gain per exposure,usable key,to 1999-03,"+0.2 (-1.6 to +1.9), t 0.2, windows won 3 of 9",2026-12-26
+pf_lt05_own,own key minus trend: growth,usable key,to 1999-03,"+0.5 (-1.6 to +2.0), t 0.5, windows won 5 of 9",2026-12-26
+pf_lt05_own,own key minus trend: loss saved per fall against own share,usable key,to 1999-03,"-9.2 (-16.6 to -3.1), t -3.2, windows won 1 of 6",2026-12-26
+pf_lt05_own,own key minus trend: raw result in a fall,usable key,to 1999-03,"-15.5 (-23.6 to -9.1), t -5.1, windows won 0 of 6",2026-12-26
+pf_lt05_own,own key minus trend: countries better,usable key,to 1999-03,"growth 5, smaller loss 0, gain 5 of 7",2026-12-26
+pf_lt05_own,own key minus turn: gain per exposure,usable key,to 1999-03,"-0.2 (-3.2 to +1.4), t -0.2, windows won 3 of 9",2026-12-26
+pf_lt05_own,own key minus turn: growth,usable key,to 1999-03,"-0.6 (-3.4 to +0.9), t -0.5, windows won 4 of 9",2026-12-26
+pf_lt05_own,own key minus turn: loss saved per fall against own share,usable key,to 1999-03,"-4.7 (-11.9 to +0.3), t -1.8, windows won 2 of 6",2026-12-26
+pf_lt05_own,own key minus turn: raw result in a fall,usable key,to 1999-03,"-5.6 (-13.1 to -0.8), t -2.1, windows won 2 of 6",2026-12-26
+pf_lt05_own,own key minus turn: countries better,usable key,to 1999-03,"growth 3, smaller loss 0, gain 3 of 7",2026-12-26
+pf_lt05_own,"trend: gain against the same share, points a year",seasonal key,to 1999-03,"-0.2 (-2.6 to +2.1), t -0.2, windows won 4 of 7",2026-12-26
+pf_lt05_own,"trend: loss saved per fall against the same share, log points",seasonal key,to 1999-03,"+7.5 (-1.0 to +15.9), t 1.8, windows won 4 of 6; falls won 11 of 14",2026-12-26
+pf_lt05_own,"turn: gain against the same share, points a year",seasonal key,to 1999-03,"-0.2 (-1.8 to +1.7), t -0.2, windows won 2 of 7",2026-12-26
+pf_lt05_own,"turn: loss saved per fall against the same share, log points",seasonal key,to 1999-03,"+5.1 (-0.3 to +11.8), t 1.8, windows won 5 of 6; falls won 9 of 14",2026-12-26
+pf_lt05_own,"own key: gain against the same share, points a year",seasonal key,to 1999-03,"+1.0 (-0.3 to +2.6), t 1.3, windows won 5 of 7",2026-12-26
+pf_lt05_own,"own key: loss saved per fall against the same share, log points",seasonal key,to 1999-03,"+7.4 (-0.8 to +14.1), t 1.9, windows won 4 of 6; falls won 9 of 14",2026-12-26
+pf_lt05_own,own key minus trend: gain per exposure,seasonal key,to 1999-03,"+1.2 (-1.0 to +4.3), t 0.9, windows won 4 of 7",2026-12-26
+pf_lt05_own,own key minus trend: growth,seasonal key,to 1999-03,"+1.6 (-0.8 to +4.2), t 1.3, windows won 4 of 7",2026-12-26
+pf_lt05_own,own key minus trend: loss saved per fall against own share,seasonal key,to 1999-03,"-0.1 (-3.4 to +2.1), t -0.0, windows won 3 of 6",2026-12-26
+pf_lt05_own,own key minus trend: raw result in a fall,seasonal key,to 1999-03,"-8.3 (-12.5 to -5.0), t -4.2, windows won 0 of 6",2026-12-26
+pf_lt05_own,own key minus trend: countries better,seasonal key,to 1999-03,"growth 4, smaller loss 1, gain 5 of 5",2026-12-26
+pf_lt05_own,own key minus turn: gain per exposure,seasonal key,to 1999-03,"+1.1 (-0.5 to +3.3), t 1.1, windows won 3 of 7",2026-12-26
+pf_lt05_own,own key minus turn: growth,seasonal key,to 1999-03,"+1.0 (-0.7 to +3.1), t 1.0, windows won 3 of 7",2026-12-26
+pf_lt05_own,own key minus turn: loss saved per fall against own share,seasonal key,to 1999-03,"+2.3 (-3.2 to +5.7), t 1.0, windows won 3 of 6",2026-12-26
+pf_lt05_own,own key minus turn: raw result in a fall,seasonal key,to 1999-03,"+1.3 (-4.8 to +4.8), t 0.5, windows won 3 of 6",2026-12-26
+pf_lt05_own,own key minus turn: countries better,seasonal key,to 1999-03,"growth 4, smaller loss 1, gain 4 of 5",2026-12-26
+pf_lt05_own,US control: trend,US market,1974-07 to 1999-03,"cagr 0.125, mdd -0.30, gain -1.19 t -0.87, invested 0.79, held 0.157 -0.33, saved per fall +9.1 (5 falls)",2026-12-26
+pf_lt05_own,US control: turn,US market,1974-07 to 1999-03,"cagr 0.144, mdd -0.30, gain -0.48 t -0.47, invested 0.90, held 0.157 -0.33, saved per fall +7.3 (5 falls)",2026-12-26
+pf_lt05_own,US control: monthly key,US market,1974-07 to 1999-03,"cagr 0.146, mdd -0.33, gain -0.31 t -0.26, invested 0.90, held 0.157 -0.33, saved per fall +9.0 (5 falls)",2026-12-26
+pf_lt05_own,US control: coarse key,US market,1974-07 to 1999-03,"cagr 0.137, mdd -0.33, gain -1.24 t -1.13, invested 0.93, held 0.157 -0.33, saved per fall +5.5 (5 falls)",2026-12-26
