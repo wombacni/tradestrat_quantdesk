@@ -243,9 +243,9 @@ def profile(c: Chart, use: np.ndarray, chunk: int = 3000, what: str = "units") -
     t, i = np.nonzero(use & np.isfinite(c.close) & (span > 0))
     keep = t >= F["sessions"] - 1
     t, i = t[keep], i[keep]
-    typ, v = c.typ.T, getattr(c, what).T                    # a coin's bars lie next to each other
-    whole = c.units.T
-    typ, v, whole = (np.ascontiguousarray(x) for x in (typ, v, whole))
+    # a coin's bars lie next to each other
+    typ, whole = (np.ascontiguousarray(x.T) for x in (c.typ, c.units))
+    v = whole if what == "units" else np.ascontiguousarray(getattr(c, what).T)
     size = max(1, chunk * 960 // n)
     order = np.lexsort((t, i))
     back = np.arange(n)

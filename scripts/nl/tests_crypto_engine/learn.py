@@ -9,7 +9,9 @@ window, behind the same gap. The 1-hour networks of the pre-training stop at the
 
 from __future__ import annotations
 
+import gc
 import warnings
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 import numpy as np
@@ -42,6 +44,10 @@ class Shelf(walk.Shelf):
     def __init__(self, folder, data: str = ""):
         super().__init__(folder)
         self.key = f"{code_state()[:10]}{'_' + data.split('@')[-1] if data else ''}"
+
+    def has(self, name: str) -> bool:
+        path = self.path(name)
+        return path is not None and path.exists()
 
 
 # ------------------------------------------------------------------------------------ the dates
@@ -85,7 +91,7 @@ def month_rows(w: World, first: int, before: int, stop: int, seed: int) -> m.Row
 class Forecast:
     """``z``: outputs of the used test bars, mean over the seeds. ``first``: returns and exit alone,
     over the first seeds, as many as the engine without signed volume has. ``nets``: per stretch
-    (first row, row after the last, {seed: net})."""
+    (first row, row after the last, :class:`Kept`)."""
 
     z: Cells
     first: Cells
@@ -93,19 +99,63 @@ class Forecast:
     nets: list
 
 
-def pretrained(reader: en.Reader, hourly: World, year: int, seeds: list, shelf, small, say
-               ) -> dict:
-    """1-hour networks of the window that ends with the year before ``year``."""
-    fit, check = walk.split(hourly.y, hourly.use, start_of(hourly), begins(hourly.days, year))
-    out = {}
-    for s in seeds:
-        name = f"{reader.name}_h1_{year}_s{s}"
-        out[s], info = walk.shelved_fit(
-            shelf, name, reader, hourly.tape.where, small,
-            lambda s=s: m.train(reader, hourly.tape, fit, check, PARENT["pretrain"]["rate"], s,
-                                small=small, most_epochs=small["most_epochs"] if small else
-                                W["pretrain_epochs"]))
-        say(f"  {name}: {info['epochs']} epochs")
+class Kept(Mapping):
+    """Networks by seed off the chip: on the shelf's disk, or in the main memory where there is no
+    shelf. One is loaded when it is asked for."""
+
+    def __init__(self, reader: en.Reader, small, where):
+        self.how, self.own = (reader, small, where), {}
+
+    def keep(self, seed: int, net, shelf, name: str, key: int = 0) -> None:
+        """``name``, ``key``: where the shelf holds it."""
+        self.own[seed] = (shelf, name, key) if shelf.has(name) else {
+            k: v.detach().to("cpu", copy=True) for k, v in net.state_dict().items()}
+
+    def __getitem__(self, seed: int):
+        (reader, small, where), state = self.how, self.own[seed]
+        if isinstance(state, tuple):
+            shelf, name, key = state
+            state = shelf.get(name)["nets"][key]
+        net = reader.net(small)
+        net.load_state_dict(state)
+        return net.to(where)
+
+    def __iter__(self):
+        return iter(self.own)
+
+    def __len__(self) -> int:
+        return len(self.own)
+
+
+def release() -> None:
+    gc.collect()
+    if torch.backends.mps.is_available():
+        torch.mps.empty_cache()
+
+
+def pretrain(readers: list, make, where, shelf=None, small=None, say=print) -> dict:
+    """Name of the reader -> year -> 1-hour networks of the window that ends with the year before.
+    ``readers``: (reader, seeds). ``make`` cuts the 1-hour charts; they are not cut where every
+    network is on the shelf, and freed when this returns: nothing else needs them."""
+    shelf, hourly, out = shelf or Shelf(None), None, {}
+    for reader, seeds in readers:
+        for year in W["test_years"]:
+            kept = out.setdefault(reader.name, {}).setdefault(year, Kept(reader, small, where))
+            for s in seeds[: W["pretrain_seeds"]]:          # O13: later seeds start there too
+                name, net = f"{reader.name}_h1_{year}_s{s}", None
+                if not shelf.has(name):
+                    hourly = make() if hourly is None else hourly
+                    fit, check = walk.split(hourly.y, hourly.use, start_of(hourly),
+                                            begins(hourly.days, year))
+                    net, info = walk.shelved_fit(
+                        shelf, name, reader, where, small,
+                        lambda s=s, r=reader, f=fit, c=check, tape=hourly.tape: m.train(
+                            r, tape, f, c, PARENT["pretrain"]["rate"], s, small=small,
+                            most_epochs=small["most_epochs"] if small else W["pretrain_epochs"]))
+                    say(f"  {name}: {info['epochs']} epochs")
+                kept.keep(s, net, shelf, name)
+    del hourly
+    release()
     return out
 
 
@@ -124,6 +174,7 @@ def through_the_year(reader, w: World, size: str, year: int, nets: dict, log: li
     rate = [x["rate"] for x in log if not x.get("grid")] or [min(log, key=lambda x: x["loss"])
                                                             ["rate"]]
     first, stretches = start_of(w), months(w.days, year)
+    places = {s: (f"{reader.name}_{size}_{year}", s) for s in nets}
     scale = en.entropy(m.rates(walk.split(w.y, w.use, first, stretches[0][0])[0].y))
     moves = not small or small.get("updates", True)
     few = len(W["seeds_minus"]) if not small else len(small["seeds_minus"])
@@ -137,8 +188,9 @@ def through_the_year(reader, w: World, size: str, year: int, nets: dict, log: li
                     rows = month_rows(w, first, before, a, 1) if rows is None else rows
                     return en.update(reader, net, w.tape, rows, scale,
                                      rate[0] * W["update"]["rate"], s)
-                new[s], info = walk.shelved_fit(shelf, f"{reader.name}_{size}_{year}u{k + 1:02d}_"
-                                                f"s{s}", reader, w.tape.where, small, make)
+                places[s] = f"{reader.name}_{size}_{year}u{k + 1:02d}_s{s}", 0
+                new[s], info = walk.shelved_fit(shelf, places[s][0], reader, w.tape.where, small,
+                                                make)
             nets = new
         t, i = np.nonzero(w.use[a:b])
         t, total = t + a, 0.0
@@ -149,7 +201,10 @@ def through_the_year(reader, w: World, size: str, year: int, nets: dict, log: li
             if n == min(few, len(nets)):
                 out.first.fill(t, i, total[:, :FEW] / n)
         out.z.fill(t, i, total / len(nets))
-        out.nets.append((a, b, nets))
+        kept = Kept(reader, small, w.tape.where)
+        for s, net in nets.items():
+            kept.keep(s, net, shelf, *places[s])
+        out.nets.append((a, b, kept))
     out.log.append({"size": size, "year": year, "fits": log})
     say(f"  {reader.name} {size} {year}: forecasts done")
 
@@ -160,23 +215,23 @@ def empty(w: World) -> Forecast:
     return Forecast(Cells(use, len(m.OUTPUTS)), Cells(use, FEW), [], [])
 
 
-def networks(reader: en.Reader, hourly: World | None, worlds: dict, seeds: list, shelf=None,
+def networks(reader: en.Reader, begun: dict | None, worlds: dict, seeds: list, shelf=None,
              small=None, say=print) -> dict:
-    """Bar size -> forecast. The 4-hour networks start from the 1-hour ones of the same window, the
-    daily ones from the 4-hour ones as fitted in the same January."""
+    """Bar size -> forecast. ``begun``: the pre-trained networks by year (:func:`pretrain`). The
+    4-hour networks start from those of the same window, the daily ones from the 4-hour ones as
+    fitted in the same January."""
     out, shelf = {size: empty(w) for size, w in worlds.items()}, shelf or Shelf(None)
     for year in W["test_years"]:
         starts = None
-        if hourly is not None:
-            own = seeds[: W["pretrain_seeds"]]              # O13: later seeds start there too
-            first = pretrained(reader, hourly, year, own, shelf, small, say)
-            starts = {s: first[own[k % len(own)]] for k, s in enumerate(seeds)}
+        if begun is not None:
+            own = list(begun[year])
+            starts = {s: begun[year][own[k % len(own)]] for k, s in enumerate(seeds)}
         for size, w in worlds.items():
             nets, log = january(reader, w, size, year, seeds, starts, shelf, small, say)
             through_the_year(reader, w, size, year, nets, log, out[size], shelf, small, say)
             starts = nets
-        if torch.backends.mps.is_available():
-            torch.mps.empty_cache()
+        del nets, starts
+        release()
     return out
 
 

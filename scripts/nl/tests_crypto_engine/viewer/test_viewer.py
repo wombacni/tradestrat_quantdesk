@@ -149,6 +149,20 @@ def test_a_page_with_a_locked_day_is_not_built(example, tmp_path):
         build.build(tmp_path)
 
 
+def test_later_bars_of_a_locked_day_are_not_built(example, tmp_path):
+    folder, _ = example
+    index = json.loads((folder / "index.json").read_text())[:1]
+    for sub in ("records", "later"):
+        (tmp_path / sub).mkdir()
+        one = json.loads((folder / sub / f"{index[0]['id']}.json").read_text())
+        if sub == "later":
+            one["dates"][-1] = "2025-01-01 04:00"
+        (tmp_path / sub / f"{index[0]['id']}.json").write_text(json.dumps(one))
+    (tmp_path / "index.json").write_text(json.dumps(index))
+    with pytest.raises(SystemExit, match="past the development period"):
+        build.build(tmp_path)
+
+
 def test_no_real_page_inside_the_repository(example, monkeypatch):
     folder, _ = example
     monkeypatch.setattr(build, "in_temporary", lambda path: False)

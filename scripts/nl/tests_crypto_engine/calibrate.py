@@ -18,6 +18,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from crypto_base import stats
+from tests_chart_patterns.pictures import device
 from tests_crypto_map.calibrate import plain
 
 from . import evaluate as ev
@@ -94,18 +95,25 @@ def cheap(s: study.Study) -> tuple[dict, list]:
             "E0": e0, "E0_minus": learn.plain(s.world, False, [], narrow=True)}, rare
 
 
-def small_networks(w, studies: dict, small: dict, shelf=None, say=quiet) -> tuple[dict, dict]:
+def begun(w, small: dict | None, shelf=None, say=quiet) -> dict:
+    """The pre-training of both engines, before any other chart is cut: the 1-hour charts are the
+    largest tables of the run and are gone when this returns. ``small`` None: the plan's sizes."""
+    stop, c = f"{CONFIG['walk']['test_years'][-1]}-01-01", small or CONFIG["walk"]
+
+    def charts_():
+        m = market(w, stop=stop)
+        return study.prepare(m, spec("h1", _fine(m)), rules=False, stop=stop).world
+    return learn.pretrain([(nets.ENGINE, c["seeds"]), (nets.MINUS, c["seeds_minus"])], charts_,
+                          device(), shelf, small, say)
+
+
+def small_networks(first: dict, studies: dict, small: dict | None, shelf=None, say=quiet
+                   ) -> tuple[dict, dict]:
     """(bar size -> forecasts, bar size -> patterns too rare to learn) with networks of ``small``
-    sizes, pre-trained on 1-hour charts like the full ones; ``small`` None: the plan's sizes."""
-    stop = f"{CONFIG['walk']['test_years'][-1]}-01-01"
-    m = market(w, stop=stop)
-    hourly = study.prepare(m, spec("h1", _fine(m)), rules=False, stop=stop).world
-    del m
-    worlds = {k: s.world for k, s in studies.items()}
-    c = small or {"seeds": CONFIG["walk"]["seeds"], "seeds_minus": CONFIG["walk"]["seeds_minus"]}
-    engine = learn.networks(nets.ENGINE, hourly, worlds, c["seeds"], shelf, small, say)
-    minus = learn.networks(nets.MINUS, hourly, worlds, c["seeds_minus"], shelf, small, say)
-    del hourly
+    sizes that start from ``first`` (:func:`begun`); ``small`` None: the plan's sizes."""
+    worlds, c = {k: s.world for k, s in studies.items()}, small or CONFIG["walk"]
+    engine, minus = (learn.networks(r, first[r.name], worlds, c[k], shelf, small, say)
+                     for r, k in ((nets.ENGINE, "seeds"), (nets.MINUS, "seeds_minus")))
     out, rare = {}, {}
     for k, x in worlds.items():
         rare[k] = learn.rare(x)
@@ -135,6 +143,7 @@ def one_panel(args: tuple) -> str:
         else:
             import torch
 
+            first = begun(w, CAL["networks"]) if part == "networks" else None
             studies = studies_of(w, True, torch.device("cpu") if part == "real_size" else None)
             results = {}
             if part == "real_size":
@@ -143,7 +152,7 @@ def one_panel(args: tuple) -> str:
                 for k, s in studies.items():
                     got[k], rare[k] = cheap(s)
             else:
-                got, rare = small_networks(w, studies, CAL["networks"])
+                got, rare = small_networks(first, studies, CAL["networks"])
             for k, s in studies.items():
                 results |= ev.engine_results(s, got[k], rare[k])
             tests = [t for s in SIZES for t in (*engine_tests(s), *geometry_tests(s))]
@@ -168,7 +177,16 @@ def finds(p: pd.Series) -> bool:
     return bool(stats.benjamini_hochberg(p.to_numpy(float)).any())
 
 
+def planned() -> list[str]:
+    """The markets of the whole check at the plan's size, by name."""
+    return [job_name(j) for j in jobs({p: (CAL[p]["panels"], CAL[p].get("power_panels", 0))
+                                       for p in PARTS})]
+
+
 def summary(folder: Path, meta: dict) -> dict:
+    """Every limit has to be evaluated: a part without a p-value, a p that is no number or a planted
+    effect that was not looked for is a reason to fail. ``complete``: every planned market is
+    there, not only one of each part."""
     files = sorted(folder.glob("*.csv"))
     f = pd.concat([pd.read_csv(x) for x in files], ignore_index=True)
     f["job_effect"] = f["job_effect"].fillna("")
@@ -179,7 +197,13 @@ def summary(folder: Path, meta: dict) -> dict:
         one: dict = {"panels": int(none["job_seed"].nunique()),
                      "seconds_a_panel": float(g.groupby(["job_effect", "job_size", "job_seed"])[
                          "seconds"].first().mean())}
-        if len(p):
+        if price.any() and none.loc[price.reindex(none.index), "p"].isna().any():
+            reasons.append(f"{part}: a p-value is no number")
+        if not len(p):
+            reasons.append(f"{part}: no test had enough events on markets without an effect")
+        else:
+            one["never_enough_events"] = sorted(set(none.loc[price.reindex(none.index), "test"])
+                                                - set(p["test"]))
             hit = none[price].groupby("job_seed")["p"].apply(finds)
             one |= {"p_below_0.05": float((p["p"] < 0.05).mean()),
                     "by_test": (p["p"] < 0.05).groupby(p["test"]).mean().round(3).to_dict(),
@@ -207,18 +231,22 @@ def summary(folder: Path, meta: dict) -> dict:
                 for k, v in q.groupby("test")}
         out[part] = one
     out["balance_found"] = balance_found(f)
-    if out["balance_found"] is not None and out["balance_found"] < CAL["networks"]["least_found"]:
+    if out["balance_found"] is None:
+        reasons.append("the planted balance was not looked for")
+    elif out["balance_found"] < CAL["networks"]["least_found"]:
         reasons.append(f"the planted balance was found in {out['balance_found']} panels only")
-    out["complete"] = all(k in out for k in PARTS) and meta["full"]
+    out["missing"] = len(set(planned()) - {x.stem for x in files})
+    out["complete"] = bool(meta["full"]) and not out["missing"]
     out["passed"], out["reasons"] = out["complete"] and not reasons, reasons
     return out
 
 
 def balance_found(f: pd.DataFrame) -> int | None:
-    """Panels in which E2 or E3 finds the planted balance on some bar size."""
-    q = f[(f["job_part"] == "networks") & (f["job_effect"] == "balance")
-          & f["test"].str.startswith(("E2_", "E3_"))]
-    return int(q.groupby("job_seed")["in_set"].any().sum()) if len(q) else None
+    """Panels in which E2 and E3 both find the planted balance on one bar size, as a pass asks."""
+    q = f[(f["job_part"] == "networks") & (f["job_effect"] == "balance")]
+    got = [q.loc[q["test"].isin([f"E2_{k}", f"E3_{k}"])].groupby("job_seed")["in_set"].agg(
+        lambda x: len(x) == 2 and bool(x.all())) for k in SIZES]
+    return int(pd.concat(got, axis=1).any(axis=1).sum()) if len(q) else None
 
 
 def run(folder: Path, parts=PARTS, panels: int | None = None, power: int | None = None,

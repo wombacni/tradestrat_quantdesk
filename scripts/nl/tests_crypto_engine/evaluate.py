@@ -7,6 +7,7 @@ return of picked coins. Ranks appear in descriptions only.
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -15,6 +16,7 @@ from crypto_base import readings as rd
 from crypto_base import stats
 from tests_chart_patterns import evaluate as pe
 from tests_chart_patterns import targets as tg
+from tests_chart_patterns.patterns import cooled
 from tests_crypto_map import measure as ms
 
 from .inputs import Cells
@@ -24,12 +26,15 @@ from .study import Study
 
 H, BACK, E, EARLY = CONFIG["horizon"], CONFIG["past_return"], CONFIG["engine"], CONFIG["early"]
 CLASSES, AT = BASE["classes"]["names"], pe.AT
+# the p of a test is the larger over its two readings; the first gives the estimate
+READINGS = dict.fromkeys(("R1", "R2", "V", "G"), ("eb", "e2")) | dict.fromkeys(
+    ("E2", "E3", "S", "F"), ("e1", "eb"))
 
 
 @dataclass
 class Result:
-    """``samples``: one per reading that decides. ``picks``: bars x coins of the long-only form,
-    for books; ``other``: the second arm. ``more``: numbers beside."""
+    """``samples``: one per reading that decides (``READINGS``). ``picks``: bars x coins of the
+    long-only form, for books; ``other``: the second arm. ``more``: numbers beside."""
 
     test: Test
     samples: list = field(default_factory=list)
@@ -94,9 +99,13 @@ def weights(mask: np.ndarray) -> np.ndarray:
 
 def paid(s: Study, w: np.ndarray, rows: np.ndarray, hold: int) -> np.ndarray:
     """Cost of a slice against the slice it takes over from, ``hold`` bars before (the parent's
-    rule): the weights that change, each at 10 bp and its half-spread. NaN without picks."""
+    rule): the weights that change, each at 10 bp and its half-spread. NaN without picks. No slice
+    takes over where the moment ``hold`` bars later has no picks: then the sale is charged here."""
     old = np.concatenate([np.zeros((min(hold, len(w)), w.shape[1])), w[:-hold]])
-    cost = (np.abs(w - old) * s.frame.cost_side()[rows]).sum(axis=1)
+    side = s.frame.cost_side()[rows]
+    cost = (np.abs(w - old) * side).sum(axis=1)
+    m = max(len(w) - hold, 0)
+    cost[:m] += np.where(w[hold:].any(axis=1), 0.0, (w[:m] * side[hold:]).sum(axis=1))
     return np.where(w.any(axis=1), cost, np.nan)
 
 
@@ -185,11 +194,87 @@ def early_picks(s: Study, z: Cells, group: str, rare: list, rows) -> np.ndarray:
     return picks(some_member(z, names) * column(z, "exit_up"), rows, s.world.use, EARLY["share"])
 
 
-def early_against(s: Study, early: np.ndarray, signal: np.ndarray, rows, reading: str = "e1"
-                  ) -> stats.Sample:
-    """The reading over 10 bars from each one's own fill, a full round trip on both sides."""
-    e = s.frame.reading(reading, EARLY["hold"]) - s.frame.round_trip(EARLY["hold"])
-    return event_sample(s, early, signal & s.world.use, e, rows)
+def waiting_signals(s: Study, group: str, rare: list) -> np.ndarray:
+    """Completed signals of the patterns the early side can trade: those that can be learned."""
+    own = [n.rsplit("_", 1)[0] for n in members(group, rare)]
+    if not own:
+        return np.zeros(s.use.shape, dtype=bool)
+    return cooled(np.logical_or.reduce([s.hits[k] for k in own]) & s.use) & s.world.use
+
+
+class Pairs:
+    """Takes the drawn deals of two arms (``stats.deal_picks``) as differences within the unit."""
+
+    def __init__(self, two: stats.Sample, n: np.ndarray):
+        weight = np.minimum(n, BASE["stats"]["events_a_unit"])[:, None]
+        self.share = weight / np.maximum(two.n, 1) * np.array([1.0, -1.0])
+        self.total = np.zeros(stats.deals_wanted())
+
+    def deal(self, arm: int, unit: int, values: np.ndarray) -> None:
+        self.total += self.share[unit, arm] * values
+
+
+def paired(s: Study, a: np.ndarray, b: np.ndarray, e: np.ndarray, rows) -> stats.Sample:
+    """Arm a minus arm b inside each unit (week or month) that has both; a unit counts with the
+    events of its smaller arm, at most ten. Placebo as for events: in both arms every pick goes to a
+    random pool coin of its class at its moment."""
+    with no_deals():
+        two = event_sample(s, a, b, e, rows)
+    out, n = clock(s).sample(), np.where((two.n > 0).all(axis=1), two.n.min(axis=1), 0.0)
+
+    def minus(x, count, sign=-1):
+        y = np.divide(x, count, out=np.zeros_like(x), where=count > 0)
+        return y[:, 0] + sign * y[:, 1]
+    out.n[:, 0], out.s[:, 0], out.mu[:, 0] = n, n * minus(two.s, two.n), n * minus(two.mu, two.n)
+    out.var[:, 0] = n**2 * minus(two.var, two.n**2, 1)
+    for g in range(3):
+        c = two.n_class[:, :, g]
+        k = np.where((c > 0).all(axis=1), c.min(axis=1), 0.0)
+        out.n_class[:, 0, g], out.by_class[:, 0, g] = k, k * minus(two.by_class[:, :, g], c)
+    if stats.deals_wanted() and n.any():
+        got, inside = Pairs(two, n), np.zeros(len(a), dtype=bool)
+        inside[rows] = n[clock(s).unit[rows]] > 0
+        for arm, x in enumerate((a, b)):
+            t, i = np.nonzero(x & inside[:, None] & np.isfinite(e))
+            stats.deal_picks(got, stats.Dealer([BASE["seed"], 2, arm]), arm, clock(s).unit[t], e,
+                             s.frame.use, s.frame.cls, t, i)
+        out.drawn = np.stack([got.total, np.zeros_like(got.total)])
+    return out
+
+
+@contextmanager
+def no_deals():
+    """Samples without drawn deals inside ``stats.dealing`` (which does not nest)."""
+    runs, stats._RUNS[0] = stats._RUNS[0], 0
+    try:
+        yield
+    finally:
+        stats._RUNS[0] = runs
+
+
+def after_round_trip(s: Study, reading: str) -> np.ndarray:
+    """The reading over the 10 bars from the own fill, less a full round trip."""
+    return s.frame.reading(reading, EARLY["hold"]) - s.frame.round_trip(EARLY["hold"])
+
+
+def early_result(s: Study, test: Test, z: Cells, rare: list, rows) -> Result:
+    """Early purchases against waiting for the completed signal of the same patterns. Described:
+    against the signals of every pattern of the group, paired and as two plain means."""
+    g = test.of["group"]
+    a, b, e1 = early_picks(s, z, g, rare, rows), waiting_signals(s, g, rare), after_round_trip(
+        s, "e1")
+    x = [paired(s, a, b, after_round_trip(s, k), rows) for k in READINGS["F"]]
+    some = x[0].n[clock(s).unit[rows], 0] > 0
+    known = np.isfinite(e1[rows]) & some[:, None]
+    more = {"members": members(g, rare), "events": int((a[rows] & known).sum()),
+            "events_other": int((b[rows] & known).sum())}
+    if stats.deals_wanted():
+        return Result(test, x, None, a, b, EARLY["hold"], more)
+    every = s.groups[g] & s.world.use
+    more |= {"against_every_pattern": paired(s, a, every, e1, rows).estimate(),
+             "against_every_pattern_unpaired": event_sample(s, a, every, e1, rows).estimate()}
+    return Result(test, x, paired(s, a, b, after_round_trip(s, "e_vol"), rows), a, b,
+                  EARLY["hold"], more)
 
 
 def engine_results(s: Study, got: dict, rare: list, only: set | None = None
@@ -214,19 +299,16 @@ def engine_results(s: Study, got: dict, rare: list, only: set | None = None
         if only is not None and name not in only:
             continue
         both = a[rows], None if b is None else b[rows]
-        x, more = held_sample(s, rows, *both, pool, E["hold"])
+        (x, more), (x2, _) = (held_sample(s, rows, *both, pool, E["hold"], k)
+                              for k in READINGS[name[: -len(size) - 1]])
         vol = None if stats.deals_wanted() else held_sample(s, rows, *both, pool, E["hold"],
                                                             "e_vol")[0]
-        out[name] = Result(tests[name], [x], vol, a, b, E["hold"], more)
+        out[name] = Result(tests[name], [x, x2], vol, a, b, E["hold"], more)
     for g in EARLY["groups"]:
         name = f"F_{size}_{g}"
         if only is not None and name not in only:
             continue
-        a = early_picks(s, z, g, rare, rows)
-        x = early_against(s, a, s.groups[g], rows)
-        vol = None if stats.deals_wanted() else early_against(s, a, s.groups[g], rows, "e_vol")
-        out[name] = Result(tests[name], [x], vol, a, s.groups[g] & s.world.use, EARLY["hold"],
-                           {"members": members(g, rare)})
+        out[name] = early_result(s, tests[name], z, rare, rows)
     if only is not None:
         return out
     return out | geometry(s, got, rare, rows, inside, tests)
@@ -305,7 +387,8 @@ def row(r: Result, s: Study, draws: int, seed: int) -> dict:
            **{n: x.of_class(g) for g, n in enumerate(CLASSES)},
            **{f"year_{y}": v for y, v in x.years().items()}}
     if len(r.samples) > 1:
-        out |= {"mean_eb": x.estimate(), "mean_e2": r.samples[1].estimate()}
+        out |= {f"mean_{k}": y.estimate() for k, y in zip(READINGS[r.test.family], r.samples,
+                                                         strict=True)}
     return out | {k: v for k, v in r.more.items() if np.isscalar(v)}
 
 
@@ -393,6 +476,8 @@ def beside(r: Result, s: Study, extra: dict | None = None) -> dict:
     rows = slice(None) if r.test.family in ("R1", "R2", "V", "G") else test_rows(s.days)
 
     def mean(e):
+        if r.test.family == "F":
+            return paired(s, r.picks, r.other, e, rows).estimate()
         return event_sample(s, r.picks, r.other, e, rows).estimate()
     out = {"test": r.test.name, "f": mean(f.f(h)), "e1": mean(f.e1(h)), "eb": mean(f.eb(h)),
            "e2": mean(f.e2(h, BACK)),

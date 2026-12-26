@@ -254,6 +254,14 @@ def later(s: Study, t: int, i: int) -> dict:
             "range_ends": left if inside else None, "outcome": out, "completed": done}
 
 
+def near_charts(x: np.ndarray, t: np.ndarray, i: np.ndarray, at: int) -> np.ndarray:
+    """The parent's neighbours without later windows of the same coin whose bars show what followed
+    this one: that is told on request only."""
+    ahead = t - t[at]
+    keep = np.flatnonzero((i != i[at]) | (ahead <= 0) | (ahead >= X["bars"] + X["after"]))
+    return keep[neighbours(x[keep], t[keep], i[keep], int(np.searchsorted(keep, at)))]
+
+
 # ------------------------------------------------------------------------------------- writing
 def begin(folder: Path) -> None:
     from .viewer import build
@@ -290,7 +298,7 @@ def write(studies: dict, engine: dict, minus: dict, folder: Path, spaces: dict, 
             if (t, i) in blind:
                 one["without_balance"] = told(blind[t, i])
             if (t, i) in where:
-                near = neighbours(*space, where[t, i])
+                near = near_charts(*space, where[t, i])
                 one["neighbours"] = [key(s, space[1][j], space[2][j]) for j in near]
                 near_by |= {k: (size, int(space[1][j]), int(space[2][j]))
                             for k, j in zip(one["neighbours"], near, strict=True)}

@@ -349,6 +349,74 @@ def test_nothing_known_at_t_changes_with_later_data(studies, others, size):
     np.testing.assert_allclose(a.world.more[:n], b.world.more[:n], atol=1e-6)
 
 
+def test_every_detector_forgets_the_bars_after_its_own_signal(studies):
+    """Up to 40 signals of every rule and 200 other bars, each a column of its own: 400 bars to t
+    and 30 after it. With those 30 replaced nothing up to t may move, neither a signal nor a near
+    miss."""
+    back, ahead, rng = 400, 30, np.random.default_rng(8)
+    for s in studies.values():
+        c, cells = s.chart, set()
+        good = s.use.copy()
+        good[:back], good[-ahead - 1:] = False, False
+        for hit in s.hits.values():
+            t, i = np.nonzero(hit & good)
+            k = rng.permutation(len(t))[:40]
+            cells |= set(zip(t[k].tolist(), i[k].tolist(), strict=True))
+        t, i = np.nonzero(good)
+        k = rng.choice(len(t), 200, replace=False)
+        t, i = np.array(sorted(cells | set(zip(t[k].tolist(), i[k].tolist(), strict=True)))).T
+        rows = np.arange(-back + 1, ahead + 1)[:, None] + t
+        tab = {k: getattr(c, k)[rows, i].astype(float) for k in (
+            "open", "high", "low", "close", "volume", "quote", "net", "share")}
+        n, m = ahead, len(t)
+        other = {k: v.copy() for k, v in tab.items()}
+        move = np.exp(np.cumsum(rng.normal(0, 0.05, (n, m)), axis=0) + rng.choice([-1, 1], m))
+        for k in ("open", "high", "low", "close"):
+            other[k][back:] *= move
+        for k in ("volume", "quote"):
+            other[k][back:] *= np.exp(rng.normal(1, 1, (n, m)))
+        other["share"][back:] = rng.random((n, m))
+        other["net"][back:] = other["quote"][back:] * (2 * other["share"][back:] - 1)
+        got = []
+        for x in (tab, other):
+            b = charts.Chart(c.days[:back + ahead], *(x[k] for k in (
+                "open", "high", "low", "close", "volume")), x["close"], quote=x["quote"],
+                net=x["net"], share=x["share"])
+            use = np.zeros(b.close.shape, dtype=bool)
+            use[back - 25: back + ahead] = True
+            use &= np.isfinite(b.close)
+            z, r = lv.zones(b, use), tg.in_range(b)
+            got.append({**shapes.detect(b), **lv.level_signals(b, z),
+                        "break_down": shapes.break_down(b, z), "low": z.low, "high": z.high,
+                        "length": r.length, "top": r.top, "bottom": r.bottom,
+                        "k": shapes.stretch(b),
+                        **{f"mark {k}": v for k, v in study.marks(b).items()}})
+        for k in got[0]:
+            np.testing.assert_array_equal(got[0][k][:back], got[1][k][:back], err_msg=k)
+        seen = [k for k in shapes.SHAPES if got[0][k][back - 1].any()]
+        assert len(seen) >= 24
+
+
+@pytest.mark.parametrize("size", ["h1", "h4", "d1"])
+def test_inputs_at_random_times_ignore_later_data(size):
+    """Everything the networks and E0 read, the 1-hour charts of the pre-training included, with all
+    later prices, volumes and sides replaced at three random half-hours."""
+    w, rng = fake.world(33, COINS, "2021-02-01", "2021-08-31"), np.random.default_rng(12)
+    a = study.prepare(charts.market(w, cols=np.arange(COINS)), spec(size, 30), where=CPU,
+                      rules=size != "h1")
+    for _ in range(3):
+        when = pd.Timestamp("2021-06-01") + pd.Timedelta(minutes=30 * int(rng.integers(48 * 80)))
+        b = study.prepare(changed_after(w, when), spec(size, 30), where=CPU, rules=size != "h1")
+        n = int(a.days.searchsorted(when, side="right"))
+        np.testing.assert_array_equal(a.world.use[:n], b.world.use[:n])
+        t, i = np.nonzero(a.world.use[n - 12: n])
+        assert len(t) > 20
+        tt, ii = torch.as_tensor(t + n - 12), torch.as_tensor(i)
+        for signed in (True, False):
+            for x, y in zip(*(z.world.tape.engine(tt, ii, signed) for z in (a, b)), strict=True):
+                torch.testing.assert_close(x, y, atol=1e-4, rtol=1e-4)
+
+
 def test_no_window_begins_before_the_first_bar(studies):
     """A negative row would wrap round to the end of the table, that is to later data."""
     for s in studies.values():
@@ -467,7 +535,10 @@ def forecasts(studies, others):
     out = []
     for s in (studies, others):
         worlds = {k: v.world for k, v in s.items()}
-        one = learn.networks(nets.ENGINE, worlds["h4"], worlds, [1], None, SMALL, calibrate.quiet)
+        first = learn.pretrain([(nets.ENGINE, [1])], lambda w=worlds["h4"]: w, CPU, None, SMALL,
+                               calibrate.quiet)
+        one = learn.networks(nets.ENGINE, first["engine"], worlds, [1], None, SMALL,
+                             calibrate.quiet)
         out.append((one, {k: learn.plain(w, True, [0]) for k, w in worlds.items()}))
     return out
 
@@ -502,7 +573,9 @@ def test_the_daily_engine_starts_from_the_four_hour_one(studies, monkeypatch):
     worlds = {k: v.world for k, v in studies.items()}
     got = learn.networks(nets.ENGINE, None, worlds, [1], None, {**SMALL, "updates": False},
                          calibrate.quiet)
-    assert begun[0] is None and begun[1][1] is got["h4"].nets[0][2][1]
+    assert begun[0] is None
+    a, b = begun[1][1].state_dict(), got["h4"].nets[0][2][1].state_dict()
+    assert all(torch.equal(a[k], b[k]) for k in b)
 
 
 def test_later_seeds_start_from_the_three_pre_trained_ones(studies, monkeypatch):
@@ -512,25 +585,39 @@ def test_later_seeds_start_from_the_three_pre_trained_ones(studies, monkeypatch)
         begun.append(starts)
         raise RuntimeError("seen")
     monkeypatch.setattr(walk, "fit_nets", stop)
-    monkeypatch.setattr(learn, "pretrained", lambda r, h, y, seeds, *a: {s: s for s in seeds})
-    w = studies["h4"].world
-    for reader, seeds in ((nets.ENGINE, CONFIG["walk"]["seeds"]),
-                          (nets.MINUS, CONFIG["walk"]["seeds_minus"])):
+    monkeypatch.setattr(pm, "train", lambda *a, **k: (nets.ENGINE.net(SMALL),
+                        {"epochs": 1}))
+    w, both = studies["h4"].world, [(nets.ENGINE, CONFIG["walk"]["seeds"]),
+                                    (nets.MINUS, CONFIG["walk"]["seeds_minus"])]
+    first = learn.pretrain(both, lambda: w, CPU, None, small, calibrate.quiet)
+    assert {k: list(v[2022]) for k, v in first.items()} == {"engine": [1, 2, 3],
+                                                            "engine_minus": [1, 2]}
+    first = {k: {2022: {q: q for q in v[2022]}} for k, v in first.items()}
+    for reader, seeds in both:
         with pytest.raises(RuntimeError, match="seen"):
-            learn.networks(reader, w, {"h4": w}, seeds, None, small, calibrate.quiet)
+            learn.networks(reader, first[reader.name], {"h4": w}, seeds, None, small,
+                           calibrate.quiet)
     assert begun == [{1: 1, 2: 2, 3: 3, 4: 1, 5: 2}, {1: 1, 2: 2}]
 
 
 def test_finished_fits_are_kept(studies, tmp_path, monkeypatch):
     worlds = {"d1": studies["d1"].world}
 
-    def go():
-        return learn.networks(nets.MINUS, worlds["d1"], worlds, [1], learn.Shelf(
-            tmp_path, "crypto_archive@12345678"), SMALL, calibrate.quiet)["d1"]
-    a = go()
+    def go(cut):
+        shelf = learn.Shelf(tmp_path, "crypto_archive@12345678")
+        first = learn.pretrain([(nets.MINUS, [1])], cut, CPU, shelf, SMALL, calibrate.quiet)
+        return learn.networks(nets.MINUS, first["engine_minus"], worlds, [1], shelf, SMALL,
+                              calibrate.quiet)["d1"]
+    a = go(lambda: worlds["d1"])
+    # the months' networks lie on the disk, and one read back tells what was told
+    for first, stop, kept in a.nets:
+        assert all(isinstance(x, tuple) for x in kept.own.values())
+        t, i = np.nonzero(worlds["d1"].use[first:stop])
+        z = pm.to_probabilities(pm.predict(nets.MINUS, kept[1], worlds["d1"].tape, t + first, i))
+        np.testing.assert_allclose(a.z[t + first, i], z, atol=1e-5)
     monkeypatch.setattr(pm, "train", None)                  # would fail if called again
     monkeypatch.setattr(nets, "update", None)
-    b = go()
+    b = go(None)                                            # nor are the 1-hour charts cut again
     np.testing.assert_array_equal(a.z.data, b.z.data)
     names = {p.name for p in tmp_path.iterdir()}
     assert all("12345678" in n for n in names) and len(names) == 6   # start, January, 4 updates
@@ -577,6 +664,19 @@ def test_a_slice_pays_for_what_changes(studies):
     np.testing.assert_allclose(got[5:10], 0)                # kept
     np.testing.assert_allclose(got[10:15], 0.5 * cost[10:15, 0] + 0.5 * cost[10:15, 1])
     np.testing.assert_allclose(got[15:], 0)
+
+
+def test_a_slice_without_a_successor_pays_its_sale(studies):
+    """Nothing is picked at the moment that would take over: the coins are sold all the same."""
+    s, rows = studies["h4"], np.arange(600, 620)
+    w = np.zeros((20, COINS))
+    w[:7, 0] = 1.0                                          # from row 7 on nothing is in a range
+    cost = s.frame.cost_side()[rows][:, 0]
+    got = ev.paid(s, w, rows, 5)
+    np.testing.assert_allclose(got[:2], cost[:2])           # handed over to rows 5 and 6
+    np.testing.assert_allclose(got[2:5], cost[2:5] + cost[7:10])
+    np.testing.assert_allclose(got[5:7], cost[10:12])       # taken over, then sold
+    assert np.isnan(got[7:]).all()
 
 
 def test_picks_and_the_early_product(studies):
@@ -676,6 +776,60 @@ def test_which_tests_get_their_deals_drawn():
     assert ev.to_confirm(f[["test", "control"]]) == set()
 
 
+def test_early_and_waiting_are_paired_and_trade_the_same_patterns(studies):
+    from crypto_base import stats
+
+    s, rows, rng = studies["h4"], learn.test_rows(studies["h4"].days), np.random.default_rng(6)
+    z = learn.empty(s.world).z
+    z.data[:] = rng.random(z.data.shape)
+    t = next(x for x in settings.engine_tests("h4") if x.name == "F_h4_reversal")
+    rare = sorted({*learn.rare(s.world), "hammer_10", "engulfing_10"})
+    r = ev.early_result(s, t, z, rare, rows)
+    own = [n[:-3] for n in ev.members("reversal", rare)]
+    assert own and "hammer" not in own and [f"{k}_10" for k in own] == r.more["members"]
+    assert not (r.other & ~np.logical_or.reduce([s.hits[k] for k in own])).any()
+    assert r.other.sum() < s.groups["reversal"].sum()       # the rare ones are gone from it
+    assert np.isfinite(r.more["against_every_pattern"])
+    # by hand: a difference inside every week with both, weighted by the smaller arm, ten at most
+    unit, total, weight = ev.clock(s).unit, 0.0, 0.0
+    for k, x in zip(("e1", "eb"), r.samples, strict=True):
+        e, total, weight = ev.after_round_trip(s, k), 0.0, 0.0
+        for u in np.unique(unit[rows]):
+            v = [e[rows][unit[rows] == u][m[rows][unit[rows] == u]] for m in (r.picks, r.other)]
+            v = [q[np.isfinite(q)] for q in v]
+            n = min(10, *(len(q) for q in v))
+            total, weight = total + n * (v[0].mean() - v[1].mean() if n else 0), weight + n
+        assert x.arms == 1 and x.estimate() == pytest.approx(total / weight, abs=1e-6)
+    # the drawn deals and the closed form agree
+    with stats.dealing(2000):
+        y = ev.early_result(s, t, z, rare, rows).samples[0]
+        assert stats.deals_wanted() == 2000
+    mu, sd = r.samples[0].placebo()
+    assert y.estimate() == r.samples[0].estimate()
+    assert y.dealt().mean() == pytest.approx(mu, abs=4 * sd / np.sqrt(2000))
+    assert y.dealt().std() == pytest.approx(sd, rel=0.1)
+
+
+def test_the_engine_needs_the_reading_net_of_the_market_too(studies, monkeypatch):
+    """Picks of high beta in a rising market gain on their class and not net of beta: no pass."""
+    s = studies["h4"]
+    got = {k: learn.empty(s.world) for k in ("engine", "minus")}
+    rng = np.random.default_rng(4)
+    for v in got.values():
+        v.z.data[:], v.first.data[:] = rng.random(v.z.data.shape), rng.random(v.first.data.shape)
+    names = {t.name for t in settings.engine_tests("h4")}
+    r = ev.engine_results(s, got, learn.rare(s.world), names)
+    assert set(r) == names and all(len(x.samples) == 2 for x in r.values())
+    good, bad = {1: 0.001, -1: 0.9}, {1: 0.4, -1: 0.6}
+    for x in r.values():
+        seen = iter([(good, good), (bad, good)])            # e1, then eb
+        monkeypatch.setattr(ev.stats, "both_ways", lambda *a, q=seen, **k: next(q))
+        assert ev.decided(x, s, 100, 1)["p"] == 0.4
+    monkeypatch.undo()
+    row = ev.row(r["E2_h4"], s, 100, 1)
+    assert row["mean_e1"] == row["estimate"] and np.isfinite(row["mean_eb"])
+
+
 def test_bitcoin_leaves_volume_in_its_zero_fee_months(market):
     _, m = market
     long_ = fake.world(5, COINS, "2021-06-01", "2023-06-30")
@@ -745,8 +899,12 @@ def test_what_passes():
     assert v["V_h4_rejection"] == "warning"
     pays.loc[len(pays)] = ["R2_h4_accumulation", True, True]
     assert books.words(f, pays).set_index("test")["verdict"]["R2_h4_accumulation"] == "passes"
-    said = run_engine.falsifiers(f)
-    assert said["balance_reading"] == {"R2_h4_accumulation": "exhausted"}
+    said = run_engine.falsifiers(f)                         # a pattern without a gain opens nothing
+    assert said["balance_reading"] == {} and said["balance_tells_good_breaks_from_bad"]
+    assert said["levels_matter"] and not said["patterns_say_something_about_prices"]
+    paid = run_engine.falsifiers(books.words(f, pays))
+    assert paid["balance_reading"] == {"R2_h4_accumulation": "exhausted"}
+    assert not paid["balance_tells_good_breaks_from_bad"]
     assert not said["forecasting_the_break_pays"] and not said["early_beats_waiting"]
 
 
@@ -819,6 +977,15 @@ def test_a_record_holds_nothing_later(studies, others):
     assert explain.thumb(a, t, i) == explain.thumb(b, t, i)
 
 
+def test_similar_charts_do_not_tell_what_came_next():
+    """Later windows of the same coin whose 120 bars hold the 21 after t are no neighbours."""
+    t = np.array([1000, 900, 1061, 1140, 1141, 1061, 500] + list(range(2000, 2020)))
+    i = np.array([3, 3, 3, 3, 3, 4, 3] + [5] * 20)
+    x = np.r_[np.zeros(7), np.full(20, 9.0)][:, None]
+    near = explain.near_charts(x, t, i, 0)
+    assert set(near[:4]) == {1, 4, 5, 6} and not {0, 2, 3} & set(near)
+
+
 def test_coin_names():
     assert explain.coin("BTCUSDT/BTC/0") == "BTCUSDT" and explain.coin("SYN001") == "SYN001"
     assert explain.coin("LUNAUSDT/LUNA/1") == "LUNAUSDT-1"
@@ -831,6 +998,7 @@ def test_the_locked_years_are_refused():
             run_engine.main(["--stage", "coverage", "--end", end])
         with pytest.raises(settings.LockedDates):
             tables.load(end)
+    assert CONFIG["calibration"]["networks"]["updates"]     # the noise check moves month by month
     assert CONFIG["walk"]["test_years"] and calibrate.CAL["end"] <= settings.BASE["dev_end"]
 
 
@@ -860,6 +1028,8 @@ def test_a_run_needs_a_frozen_plan_rulings_and_a_noise_check(tmp_path, monkeypat
     monkeypatch.setitem(settings.BASE, "data_version", "")
     with pytest.raises(SystemExit, match="data_version"):
         run_engine.main(["--stage", "run"])
+    with pytest.raises(SystemExit, match="whole development period"):
+        run_engine.main(["--stage", "run", "--end", "2023-12-31"])
     monkeypatch.setitem(CONFIG, "u0", 0.03)                 # an edit voids the noise check
     with pytest.raises(SystemExit, match="other code"):
         run_engine.main(["--stage", "run"])
@@ -875,6 +1045,55 @@ def test_the_hash_covers_code_and_settings(monkeypatch):
     assert settings.code_state() == key
     monkeypatch.setitem(settings.PARENT["patterns"]["flag"], "advance", 0.16)
     assert settings.code_state() != key
+
+
+def markets(folder: Path, names: list, p: float = 0.5, enough: bool = True,
+            found: tuple | bool = ("E2_h4", "E3_h4")) -> None:
+    """Result files of made-up markets, as ``calibrate.one_panel`` leaves them."""
+    cal = calibrate.CAL
+    for j in calibrate.jobs({k: (cal[k]["panels"], cal[k].get("power_panels", 0))
+                             for k in calibrate.PARTS}):
+        if calibrate.job_name(j) not in names:
+            continue
+        tests = [t for s in settings.SIZES for t in (
+            settings.rule_tests(s) if j["part"] == "rules" else
+            (*settings.engine_tests(s), *settings.geometry_tests(s)))]
+        pd.DataFrame([{"test": t.name, "control": t.control, "p": p, "enough": enough,
+                       "in_set": j["effect"] == "balance" and t.name in (found or ()),
+                       "estimate": 0.01, "error": 0.01, "events": 500,
+                       "found_with_80": 0.01, "seconds": 1.0,
+                       **{f"job_{k}": v for k, v in j.items()}} for t in tests]).to_csv(
+            folder / f"{calibrate.job_name(j)}.csv", index=False)
+
+
+def test_the_noise_check_passes_only_with_every_limit_evaluated(tmp_path):
+    every, meta = calibrate.planned(), {"code_state": "x", "full": True}
+    assert len(every) == len(set(every)) == 60 + 6 * 10 + 40 + 20 + 5
+
+    def told(name, names, **more):
+        (tmp_path / name).mkdir()
+        markets(tmp_path / name, names, **more)
+        return calibrate.summary(tmp_path / name, meta)
+    good = told("good", every)
+    assert good["passed"] and good["complete"] and not good["reasons"] and good["missing"] == 0
+    # stopped in the third part: one market of it is there, the planted effect was never looked for
+    some = [n for n in every if not n.startswith("networks")] + ["networks_3000"]
+    got = told("stopped", some)
+    assert not got["complete"] and not got["passed"] and got["missing"] == 24
+    assert "the planted balance was not looked for" in got["reasons"]
+    got = told("few", every, enough=False)                  # no p-value is no pass
+    assert got["complete"] and not got["passed"] and len(got["reasons"]) == 3
+    assert not told("nan", every, p=np.nan)["passed"]
+    assert not told("blind", every, found=False)["passed"]
+    apart = told("apart", every, found=("E2_h4", "E3_d1"))  # never both on one bar size
+    assert apart["balance_found"] == 0 and not apart["passed"]
+    assert told("daily", every, found=("E2_d1", "E3_d1"))["passed"]
+    assert not told("loud", every, p=0.0001)["passed"]
+
+
+def test_books_belong_to_code_and_data(monkeypatch):
+    a, b = (books.shelf_name(f"crypto_archive@{x}") for x in ("11111111", "22222222"))
+    assert a != b and settings.code_state()[:12] in a and "11111111" in a
 
 
 def test_records_and_page_stay_out_of_the_repository(monkeypatch, tmp_path):

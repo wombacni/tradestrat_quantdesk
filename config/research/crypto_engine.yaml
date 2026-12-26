@@ -13,7 +13,7 @@ open_points:
   O3_u0:            {ruling: "ok, 26 Dec 2026: value and derivation go into the plan", now: "u0 = 0.0263: median over the parent's made-up eligible stock-days of the 60-session median range (three panels of 800 stocks), the same figure as u"}
   O4_one_hour:      {ruling: "ok, 26 Dec 2026", now: "1-hour charts: ten bars of twelve 5-minute bars for the second trunk; the last quarter is 15 minutes"}
   O5_engine_minus:  {ruling: "ok, 26 Dec 2026: own pre-training, its time in the table", now: "engine-minus has its own pre-training without signed volume (2 seeds; the plan's time table leaves it out); its signed inputs are set to zero, so both networks have the same size and start"}
-  O6_decisions:     {ruling: "ok, 26 Dec 2026", now: "the engine decides at every bar; E2, E3 and S pay for the change against the picks of 5 bars before (the parent's rule), F pays two full sides"}
+  O6_decisions:     {ruling: "ok, 26 Dec 2026, the sale included", now: "the engine decides at every bar; E2, E3 and S pay for the change against the picks of 5 bars before (the parent's rule) and for the sale where no picks take over, F pays two full sides"}
   O7_few_in_range:  {ruling: "ok, 26 Dec 2026", now: "no picks at a moment with fewer than 10 coins in a range (the parent's rule)"}
   O8_past_return:   {ruling: "ok, 26 Dec 2026", now: "e2 of every rule: fifths of the own return of 21 bars"}
   O9_plain_monthly: {ruling: "ok, 26 Dec 2026: E0 refitted monthly", now: "E0 and E0-minus are fitted again every month on all that is known, strength chosen each January; the plan names no schedule. Else the engine would win by being fresher"}
@@ -79,14 +79,14 @@ calibration:                            # made-up panels only
     panels: 20
     coins: 100
     power_panels: 5
-    least_found: 3                      # of the panels with the planted balance
+    least_found: 3                      # of the panels: E2 and E3 both, on one bar size
     seeds: [1]
     seeds_minus: [1]
     most_epochs: 2
     rates: [0.001]
     width: 32
     blocks: 2
-    updates: false
+    updates: true                       # month by month, as in the run
   effects:                              # return over the 10 bars after the fill
     base: [0.01, 0.02]                  # after a tight base
     accumulation: [0.02, -0.02]         # after a break with bought-up bars before it, and the sign turned

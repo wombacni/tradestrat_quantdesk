@@ -129,8 +129,10 @@ def parts(w, folder: Path, store: Path, draws: int, small: dict | None = None, d
           panel=None, team=None, register=False, every=False, processes: int = 2) -> dict:
     """Everything after the data check."""
     folder.mkdir(parents=True, exist_ok=True)
+    shelf, studies = learn.Shelf(store / "fits", data), {}
+    begun = calibrate.begun(w, small, shelf, say)
+    say("pre-training done, its 1-hour charts freed")
     m, um = charts.market(w), charts.market(w, "um") if w.um is not None else None
-    studies = {}
     for size in SIZES:
         studies[size] = study.prepare(m, spec(size, calibrate._fine(m)), processes=processes)
         say(f"charts ready: {size}, {int(studies[size].use.sum())} coin-bars")
@@ -141,14 +143,14 @@ def parts(w, folder: Path, store: Path, draws: int, small: dict | None = None, d
     first.to_csv(folder / "rules_alone.csv", index=False)
     say("the 40 rules stored (their set is formed with the engine's 12 tests)")
 
-    got, rare = calibrate.small_networks(w, studies, small, learn.Shelf(store / "fits", data), say)
+    got, rare = calibrate.small_networks(begun, studies, small, shelf, say)
     for size, s in studies.items():
         results |= ev.engine_results(s, got[size], rare[size])
     f = ev.confirm(ev.table(results, studies, tests, draws), studies, got, rare, draws)
     f[f["control"] == "price"].to_csv(folder / "tests.csv", index=False)
     say("all tests stored, deals drawn for those near the set")
     held = books.of_passing(f, results, studies, w, draws, panel, team, register,
-                            store / f"books_{code_state()[:12]}.json", every)
+                            store / books.shelf_name(data), every)
     held.to_csv(folder / "books.csv", index=False)
     f = books.words(f, held)
     shapes_ = f["control"] == "geometry"                    # described only, in their own table
@@ -181,6 +183,8 @@ def parts(w, folder: Path, store: Path, draws: int, small: dict | None = None, d
             "verdicts": price["verdict"].value_counts().to_dict(),
             "passes": price.loc[price["verdict"] == "passes", "test"].tolist(),
             "geometry_in_set": f.loc[(f["control"] == "geometry") & f["in_set"], "test"].tolist(),
+            "reported_only": {v: price.loc[price["verdict"] == v, "test"].tolist()
+                              for v in ("pattern without a tradable gain", "warning")},
             "falsified": falsifiers(f), "records": shown["records"]}
 
 
@@ -233,9 +237,11 @@ def again(m, path: Path, size: str, processes: int, shift: int = 0, first=None) 
 
 
 def falsifiers(f: pd.DataFrame) -> dict:
-    """True: "not shown" (plan, front matter). Geometry has no part in it."""
+    """True: "not shown" (plan, front matter). A test counts only if it passes all five points;
+    "pattern without a tradable gain" and "warning" are reported and open nothing. Geometry has no
+    part in it."""
     t = f.set_index("test")
-    good = t["verdict"].isin(["passes", "pattern without a tradable gain", "warning"])
+    good = t["verdict"] == "passes"
 
     def none(*families):
         return not bool(good[t["family"].isin(families)].any())
@@ -269,36 +275,41 @@ def clock(coins: int = 150, minutes: int = 5) -> dict:
         if torch.backends.mps.is_available():
             torch.mps.synchronize()
         return time.time()
+
+    def chip():
+        return torch.mps.driver_allocated_memory() / 1e9 if torch.backends.mps.is_available() else 0
     out, began = {"minutes_of_the_finest_bars": minutes}, time.time()
     w = fake.world(1, coins, minutes=minutes)
     last_ = f"{CONFIG['walk']['test_years'][-1]}-01-01"
     out["market"] = time.time() - began
-    worlds = {}
-    for size in ("h1", *SIZES):
+    out["memory_of_the_made_up_bars_gb"] = sum(x.nbytes for x in w.fine_spot.tables.values()) / 1e9
+
+    def cut(size):
         t = time.time()
         stop = last_ if size == "h1" else None
         m = charts.market(w, stop=stop)
-        s = study.prepare(m, spec(size, calibrate._fine(m)), rules=size != "h1", stop=stop,
+        x = study.prepare(m, spec(size, calibrate._fine(m)), rules=size != "h1", stop=stop,
                           processes=2)
-        worlds[size] = s.world
-        if size == "h4":
-            t0 = time.time()
-            learn.plain(s.world, True)
-            out["plain_numbers_h4"], t = time.time() - t0, t + time.time() - t0
         out[f"charts_{size}"] = time.time() - t
         say(f"  charts {size}: {out[f'charts_{size}']:.0f} s")
-    out["memory_of_the_charts_gb"] = _peak()
-    del s, m
-    w.fine_spot.tables.clear()                              # the real ones stay on the disk
+        return x
     out["weights"] = pm.size_of(nets.ENGINE.net())
     total, hours = 0.0, {}
     walk_ = CONFIG["walk"]
     n = len(walk_["seeds"]) + len(walk_["seeds_minus"])
     begun = min(walk_["pretrain_seeds"], len(walk_["seeds"])) + len(walk_["seeds_minus"])
-    for size, w in worlds.items():
+    # the order of the run: the 1-hour charts are gone before the others are cut
+    studies = {}
+    for size in ("h1", *SIZES):
+        if size == "h4":
+            studies = {k: cut(k) for k in SIZES}
+            t = time.time()
+            learn.plain(studies["h4"].world, True)
+            out["plain_numbers_h4"] = time.time() - t
+        x = cut(size).world if size == "h1" else studies[size].world
         speed, epochs = None, {"h1": CONFIG["walk"]["pretrain_epochs"]}.get(size, 5)
         for year in CONFIG["walk"]["test_years"]:
-            fit, check = walk.split(w.y, w.use, learn.start_of(w), learn.begins(w.days, year))
+            fit, check = walk.split(x.y, x.use, learn.start_of(x), learn.begins(x.days, year))
             samples = len(fit.t) / pm.FIT["stride"]
             if speed is None:
                 few = np.sort(np.random.default_rng(0).choice(len(fit.t), min(len(fit.t), 100_000),
@@ -306,12 +317,12 @@ def clock(coins: int = 150, minutes: int = 5) -> dict:
                 part = pm.Rows(fit.t[few], fit.i[few], fit.y[few])
                 k = np.arange(0, len(check.t), max(1, len(check.t) // 5000))
                 small = pm.Rows(check.t[k], check.i[k], check.y[k])
-                pm.train(nets.ENGINE, w.tape, part, small, 3e-4, 1, most_epochs=1)      # warm up
+                pm.train(nets.ENGINE, x.tape, part, small, 3e-4, 1, most_epochs=1)      # warm up
                 t = done()
-                _, info = pm.train(nets.ENGINE, w.tape, part, small, 3e-4, 1, most_epochs=2)
+                _, info = pm.train(nets.ENGINE, x.tape, part, small, 3e-4, 1, most_epochs=2)
                 seconds = done() - t
                 t = done()
-                pm.predict(nets.ENGINE, nets.ENGINE.net().to(w.tape.where), w.tape, small.t,
+                pm.predict(nets.ENGINE, nets.ENGINE.net().to(x.tape.where), x.tape, small.t,
                            small.i)
                 read = (done() - t) / len(small.t)
                 speed = (seconds - 3 * read * len(small.t)) / (2 * len(few) / pm.FIT["stride"])
@@ -325,19 +336,21 @@ def clock(coins: int = 150, minutes: int = 5) -> dict:
             kind = "pre-training" if size == "h1" else "January fits"
             hours[kind] = hours.get(kind, 0.0) + fits * one / 3600
             if size != "h1":
-                rows = learn.month_rows(w, learn.start_of(w), learn.begins(w.days, year),
-                                        learn.begins(w.days, year, 2), 1)
+                rows = learn.month_rows(x, learn.start_of(x), learn.begins(x.days, year),
+                                        learn.begins(x.days, year, 2), 1)
                 out[f"{size}_{year}"]["seconds_an_update"] = len(rows.t) * speed
                 total += 11 * n * len(rows.t) * speed
                 hours["updates"] = hours.get("updates", 0.0) + 11 * n * len(rows.t) * speed / 3600
-                a, b = learn.begins(w.days, year), learn.begins(w.days, year + 1)
-                total += n * read * w.use[a:b].sum()
-                out[f"{size}_{year}"]["eligible_a_bar"] = float(w.use[a:b].sum(axis=1).mean())
+                a, b = learn.begins(x.days, year), learn.begins(x.days, year + 1)
+                total += n * read * x.use[a:b].sum()
+                out[f"{size}_{year}"]["eligible_a_bar"] = float(x.use[a:b].sum(axis=1).mean())
         say(f"  {size}: {out[f'{size}_samples_a_second']:.0f} samples a second")
+        out[f"memory_of_the_chip_gb_{size}"] = chip()
+        out[f"memory_gb_{size}"] = _peak()
+        del x
+        learn.release()
+        out[f"memory_of_the_chip_gb_after_{size}"] = chip()
     out["hours_of_networks"], out["hours_by_part"] = total / 3600, hours
-    out["memory_gb"] = _peak()
-    out["memory_of_the_chip_gb"] = torch.mps.driver_allocated_memory() / 1e9 \
-        if torch.backends.mps.is_available() else None
     return out
 
 
@@ -370,6 +383,8 @@ def stage_run(args) -> None:
     pre, _ = prereg.require_frozen(ID)                      # refuses before any data is opened
     need_rulings()
     noise = noise_check()
+    if pd.Timestamp(args.end) != pd.Timestamp(BASE["dev_end"]):
+        raise SystemExit("a run reads the whole development period: leave --end out")
     if not BASE["data_version"]:
         raise SystemExit("data_version is not set: amend the plan and the config first")
     if tables.version() != BASE["data_version"]:

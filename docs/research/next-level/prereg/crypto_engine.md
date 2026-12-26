@@ -126,7 +126,8 @@ the same window (same heads, seven pre-training epochs at most, **three seeds**;
 at 0.3 of the rate. Five seeds. The gap covers the exit and the move after it, 31 bars. Daily bars are few (about 60,000 coin-days to the end of 2021,
 a guess), so the daily engine starts from the 4-hour one of the same window. Engine-: two seeds with a pre-training of their own, also without signed volume, and it is compared with the engine's first two seeds.
 
-*Decisions.* At every bar. E2, E3 and S pay for what changes against the picks of five bars before (the parent's rule); both sides of F pay a full round trip. No
+*Decisions.* At every bar. E2, E3 and S pay for what changes against the picks of five bars before (the parent's rule); where the moment five bars later
+has no picks, nothing takes over and the sale is charged as well (the parent left it out). Both sides of F pay a full round trip. No
 picks at a moment with fewer than ten coins in a range.
 
 | Test, on each bar size | Reading | Count |
@@ -134,10 +135,13 @@ picks at a moment with fewer than ten coins in a range.
 | **E2** | the best fifth of the coins in a range by probability of an upward exit, held 5 bars: e1 after 10 bp and the half-spread above zero | 2 |
 | **E3** | the same minus all coins in a range, both after costs | 2 |
 | **S** | the same book of the engine minus that of engine-, after costs | 2 |
-| **F** | early minus waiting, for continuation, reversal, range: the best fifth by P(a pattern of the group completes in 10 bars) x P(exit upward), against buying the completed signal; both held 10 bars, both charged a full round trip | 6 |
+| **F** | early minus waiting, for continuation, reversal, range: the best fifth by P(a pattern of the group completes in 10 bars) x P(exit upward), against buying the completed signal of the same patterns; both held 10 bars, both charged a full round trip | 6 |
 
-One-sided. A fifth instead of the parent's tenth, because a tenth of 100 coins is ten. Early minus waiting is averaged by event with the map's
-weights, since one trade in one month made the parent's largest figure.
+One-sided. p of all twelve: the larger over **e1 and eb** (net of the market), since in a rising market a forecast of upward exits may favour coins of
+high beta. The estimate shown is that of e1. A fifth instead of the parent's tenth, because a tenth of 100 coins is ten. **Early minus waiting is paired by unit**
+(week on 4-hour bars, month on daily bars): the difference of the two means inside every unit that has both, weighted by the events of its smaller arm,
+at most ten, since one trade in one month made the parent's largest figure. Both sides trade the same patterns: those with enough cases to be learned.
+Beside, described only: early against the completed signals of every pattern of the group, paired and as two plain means.
 
 *Geometry (12, own table, described only):* exit upward, Brier score: engine better than E0 (2), **E0 better than E0- (2: does the balance tell which way a range
 breaks?)**; formation better than E0, four groups (8). They are about the shape of the chart. No pass, route or falsifier rests on them: whether the balance tells which
@@ -169,8 +173,9 @@ effects. The parent needed 0.5 to 1 point on stocks.
 *Noise check before the run,* on the map's made-up panels with open, high, low and signed volume: 60 panels of real size for the rules (150 coins), 20
 with small networks (100 coins) for part E, 40 of real size with cheap learners in place of the networks. At most 15% of panels in each part may have
 a find among the price tests, at most 8% of p below 0.05. *Planted:* 1% and 2% after a tight base; a drift after breaks with accumulated buying, and
-the same with the sign turned; a recovery after a selling climax (to show how little this test sees of it); the parent's balance effect inside ranges. If the engine finds the parent's planted effect in fewer than 3 of 5 panels,
-the run does not start.
+the same with the sign turned; a recovery after a selling climax (to show how little this test sees of it); the parent's balance effect inside ranges. The networks move month by month here as in the run.
+If E2 **and** E3 do not both find the parent's planted effect on one bar size in at least 3 of 5 panels, the run does not start. Nor does it start while a planned
+panel is missing or a limit could not be evaluated.
 
 ## 6. What the owner sees
 
@@ -190,6 +195,8 @@ so neither prices nor the page go to git or the site.
 
 ## 7. What follows, fixed now
 
+Only **passes** (all five points) counts here and for the falsifiers. "Pattern without a tradable gain" and "warning" are reported and open nothing.
+
 - **Something passes and its book pays:** it is last in the common order of `crypto_map`, section 9. One rule, one read, the owner decides.
 - **Only geometry passes:** the engine stays a tool for looking at charts. No strategy.
 - **Nothing passes on prices:** "not shown with these data and tools", for coins as for stocks. The line of chart patterns then rests until there is a
@@ -202,6 +209,10 @@ so neither prices nor the page go to git or the site.
 - One factor for all percent thresholds is a simplification: some patterns will be more frequent than on stocks, others rare.
 - Taker volume says who was in a hurry, not who was right, and one large order can be split into many.
 - Resting orders are not seen; levels come from past prices and volumes only.
+- Spreads on the made-up markets are constant in time. If early and completed signals fall into dear and cheap weeks, the noise check cannot show the cost bias
+  between the two sides. Pairing by unit removes the part between units, not that inside them.
+- For whoever opens the locked period later: the loader of the shared base (`crypto_base/tables.py`, `load(end)`) refuses locked dates but does not shorten
+  the bars to an earlier end; the tables simply stop on 31 December 2024. This run refuses any other end.
 - Rows of the 4-hour and the daily study share the same months. They are not two confirmations.
 
 **Size and time.** Speeds measured on made-up markets with 5-minute bars, one network of 1.0 million weights, this machine: 5,200 to 5,400 charts a second in
@@ -216,10 +227,12 @@ training on 1-hour and 4-hour bars, 3,700 on daily bars; about half of that whil
 | monthly updates and forecasts | 3.3 | 7.0 |
 | E0, trees, drawn deals, readings, books, records, page | 1.5 | 1.5 |
 | **run** | **about 12** | **about 23** |
-| noise check (before it; 100 to 150 coins, so free of the number of real coins) | 6 | 8 |
+| noise check (before it; 100 to 150 coins, so free of the number of real coins) | not measured | 7 with two processes, 10 with one |
 
-The left column is arithmetic from the speeds above, not a measured run. Of the engine-'s hours, 2.0 are its own pre-training. Memory at 230 eligible coins:
-9 GB for the process and 11 GB for the chip, which share the same memory: **about 20 GB,** above the 12 GB first planned, so nothing else may run beside it.
+The left column is arithmetic from the speeds above, not a measured run. Of the engine-'s hours, 2.0 are its own pre-training. Noise check: one market of each part
+timed beside other jobs (76, 271 and 588 seconds; the monthly updates are 145 of the last, one hour over 25 markets). **Memory at 230 eligible coins,** process
+and chip together, scaled up from a measured market of 110 coins (about 82 eligible): **21 GB for minutes** while the 1-hour charts are cut, 18 GB in the
+pre-training, 14 GB after it. With all charts held at once, as first built, it would have been about 30 GB. So nothing large may run beside the pre-training.
 Finished fits are kept: the run can be split over nights. If it does come above 20 hours, engine- is updated yearly only, by amendment before the run. Disk: 5
 GB. **Bars:** built from the 5-minute files (half-hours, volume by price) and the hourly files; no one-minute data, and nothing from the drawn tables of trades
 by size and depth (tier C).
@@ -251,6 +264,19 @@ version code, a ruling on every open point and a passed noise check of the same 
 | O13 | size and time | accepted; three pre-training seeds because 220 to 270 coins a day are eligible in 2024; five seeds of fine-tuning |
 | | geometry | described only, in its own table; its two sentences left the front matter |
 | | the gate "3 of 5 panels" | decided by the full noise check |
+
+*Second round, 26 December 2026,* after an independent review of the code, still from made-up markets only:
+
+| | Point | Ruling |
+|---|---|---|
+| R1 | sale of picks that no later picks take over | charged (O6; the parent left it out) |
+| R2 | monthly updates in the noise check | on |
+| R3 | what counts for falsifiers and for section 7 | "passes" alone |
+| R4 | p of E2, E3, S and F | the larger over e1 and eb; the sign against equally volatile coins stays |
+| R5 | gate of the planted balance | E2 and E3 on the same bar size, in 3 of 5 panels |
+| R6 | early minus waiting | paired by unit, the same patterns on both sides; the unrestricted form beside |
+| R7 | memory | monthly networks on the disk; pre-training first, its 1-hour charts freed before the others are cut |
+| R8 | `load(end)` of the shared base | unchanged, noted in section 8 |
 
 *First, reduced noise check* (made-up data, code before these rulings and before the last edits of the shared base): 12 markets for the rules with
 2.5% of p-values below 0.05 and no find; 6 with trees and 4 with small networks, no find. Planted: accumulated buying of plus and minus 2% found with the right

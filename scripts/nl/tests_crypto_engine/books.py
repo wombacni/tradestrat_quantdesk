@@ -1,6 +1,6 @@
 """What a passing test earns as a long-only book, by the map's walker and the map's judge.
 
-Rules and early purchases: the live events share the account equally, a fifth each at most. The
+Rules and early purchases: the live events share the account equally, a twentieth each at most. The
 engine's picks: overlapping slices. Fill at the close of the next bar, 10 bp and the half-spread a
 side, compared with the equal weight of the same size classes.
 """
@@ -20,7 +20,7 @@ from tests_crypto_map.settings import Cell
 
 from .evaluate import Result
 from .learn import test_rows
-from .settings import ID, MAP
+from .settings import ID, MAP, code_state
 from .study import Study
 
 
@@ -82,6 +82,11 @@ def booked(path: mb.Path, r: Result, panel, team, register: bool, usdt) -> dict:
     except Ruin as e:
         return {"ruin": str(e)}
     return {"ruin": ""}
+
+
+def shelf_name(data: str = "") -> str:
+    """Finished books belong to one state of the code and one version of the data, as fits do."""
+    return f"books_{code_state()[:12]}{'_' + data.split('@')[-1] if data else ''}.json"
 
 
 def chances(got: dict) -> dict:

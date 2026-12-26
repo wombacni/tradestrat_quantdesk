@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 PLAN = "crypto_engine"
 DEV = ("2020-01-01", "2024-12-31")          # the plan's development period
+LAST = "2025-01-01 00:00"                   # end of its last bar
 
 
 def store_root() -> Path:
@@ -114,13 +115,17 @@ def build(source: Path, out: Path | None = None, clusters: Path | None = None) -
         index.append(summary(one))
         blocks.append(script(f"r-{one['id']}", one, "record"))
         if after.is_file():
-            blocks.append(script(f"l-{one['id']}", read(after), "later"))
+            then = read(after)
+            if max(then.get("dates") or [""]) > LAST:
+                raise SystemExit(f"not written: the later bars of {one['id']} reach past the "
+                                 "development period")
+            blocks.append(script(f"l-{one['id']}", then, "later"))
     small = source / "thumbs.json"                           # the neighbours' bars, by id
     if small.is_file():
         blocks += [script(f"t-{k}", v, "thumb") for k, v in read(small).items()]
     found = find_clusters(source, clusters)
-    late = [r["id"] for r in index if r["day"] > "2025-01-01 00:00"]
-    if late:                                                 # the last bar ends at that midnight
+    late = [r["id"] for r in index if r["day"] > LAST]
+    if late:
         raise SystemExit(f"not written: {late[0]} lies after the development period")
     days = [r["day"] for r in index]
     meta = {"plan": PLAN, "dev": DEV, "first": min(days, default=None),
