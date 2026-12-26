@@ -16,3 +16,5 @@ Found on 26 Dec 2026 while the noise checks were running. Nothing here is applie
    bands. The plans' 0.2% depth check cannot be computed. To be ruled at the freeze: the check is dropped and
    named as dropped, or replaced by the 1% band with the wording changed; no result may depend on it silently.
 4. Data version after the last pull and the rebuild: `crypto_archive@fe92662f`.
+5. Drafts for the freeze: `freeze_plans.patch` (the three plans; places marked TO FILL wait for the checks), `data_version.patch` (`crypto_base.yaml`; changes no code
+   hash), `missing_spreads.py` (the count of point 2), `freeze_checklist.md` (order, commands, what must be true). Not applied.
