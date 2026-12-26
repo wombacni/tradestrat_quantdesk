@@ -191,6 +191,137 @@ def _um(w, row):
     return later_changed(one, (row + 1) // 12 - 1).um
 
 
+# ------------------------------------------------------------------------------- standstills
+LOST = (24 * 180 + 3, 24 * 200 + 7, 24 * 245 + 23, 24 * 330 + 15)
+
+
+def with_standstills(w, rows=LOST):
+    """The same market with a standstill of an hour at each row; a decision falls on each."""
+    out = copy.copy(w)
+    for name in ("spot", "um"):
+        b = copy.copy(getattr(w, name))
+        b._cache, b.outage = {}, b.outage.copy()
+        b.outage[list(rows)] = True
+        setattr(out, name, b)
+    out.universe = {}
+    return out
+
+
+def test_pairs_survive_a_standstill_and_stay_on_their_hours(world):
+    """Decisions lost to a standstill leave holes: twins must be read on the 4-hour closes of the
+    decisions that are left, not one row beside them."""
+    a, b = (middle_long.Bench(w, "spot", "middle", start="2020-10-01")
+            for w in (world, with_standstills(world)))
+    assert len(b.rows) == len(a.rows) - 4
+    x, y = (pairs.Spreads(k).pairs(False)["events"] for k in (a, b))
+    at = [{(int(k.rows[r]), i, j) for r, i, j, *_ in e.tolist()} for k, e in ((a, x), (b, y))]
+    assert len(at[0]) > 100
+    # but for events on a lost row, and the silence they would have started, nothing moves
+    assert len(at[0] ^ at[1]) < 0.05 * len(at[0])
+
+
+def test_every_cell_and_book_survives_standstills(world):
+    w = with_standstills(world)
+    cells = settings.price_cells()
+    found = calibrate.scans(w, ("middle",))["middle"]
+    got = middle_long.run(w, cells, found, keep=True) | pairs.run(w, cells, runs=2, keep=True)
+    assert len(got) > 100
+    for name in ("T2_M_n24h_H24h", "B3_M_selling_H24h", "P1_M_behind_H24h", "T2_L_n7d_H7d"):
+        b, rows, mask = got[name].held[1]
+        p = books.bench_path(b, rows, mask, got[name].cell.h, got[name].cell.family in books.EVENTS)
+        assert np.isfinite(p.net()).all(), name
+
+
+@pytest.mark.parametrize("lost", [1, 2])
+def test_a_book_whose_first_decisions_lie_apart_keeps_its_step(world, lost):
+    b = middle_long.Bench(world, "spot", "middle", start="2021-01-01")
+    picks = b.v.use & (np.arange(b.b.n) % 7 == 0)
+    whole = picks.copy()
+    whole[lost] = False
+    a = books.bench_path(b, b.rows, whole, 24, False)
+    p = books.bench_path(b, np.delete(b.rows, lost), np.delete(picks, lost, axis=0), 24, False)
+    np.testing.assert_allclose(a.gross, p.gross, atol=1e-12)
+    np.testing.assert_allclose(a.turnover, p.turnover, atol=1e-12)
+
+
+def test_a_coin_whose_depth_begins_during_the_day_is_dealt_too(short_world, monkeypatch):
+    """The placebo of whole coin-days deals every coin that is picked on the day."""
+    class Late:
+        def __init__(self, src):
+            self.src = src
+
+        def __getattr__(self, k):
+            return getattr(self.src, k)
+
+        def load(self, first, stop):
+            t = dict(self.src.load(first, stop))
+            t["depth"] = t["depth"].copy()
+            early = (np.arange(first, stop) + 1) % 288 < 36
+            t["depth"][np.ix_(early, np.arange(t["depth"].shape[1]) % 2 == 1)] = np.nan
+            return t
+    monkeypatch.setitem(settings.C["B6"], "from", "2020-01-01")
+    seen, whole = [], stats.deal_days
+    monkeypatch.setattr(stats, "deal_days", lambda a, e, c: seen.append(a.sum(axis=1))
+                        or whole(a, e, c))
+    w = copy.copy(short_world)
+    w.short = Late(w.short)
+    short.run(w, [c for c in settings.price_cells() if c.name == "B6_S_H1h"], stop_after=1)
+    assert len(seen) > 10 and np.concatenate(seen) == pytest.approx(1.0, abs=1e-5)
+
+
+@pytest.mark.parametrize("level", ["middle", "long"])
+def test_the_waiting_order_is_compared_at_the_fills_of_its_level(short_world, level):
+    """Middle and long cells on 5-minute bars: buying at once there is the headline fill of the
+    level, so the waiting order rests at the close of the bar before it."""
+    from crypto_base import readings as rd
+
+    b = middle_long.Bench(short_world, "um", level, start="2021-01-15")
+    h, per = (24, 12) if level == "middle" else (7, 288)
+    f = b.v.f(h)
+    mask = b.v.use & np.isfinite(f) & (np.arange(b.b.n) < 40)
+    mask[b.rows + h + 3 >= len(b.b.times)] = False       # no bar follows the last close of all
+    at, k = np.nonzero(mask)
+    base = (b.rows[at] + 1) * per - 1
+    got = books.waiting(short_world.short, b.hourly, b.u, level, base, k, h * per * 5)
+    paid = np.cumsum(b.b.funding, axis=0, dtype=float)
+    o = b.v.out.paid_from
+    fund = paid[b.rows[at] + o + h, k] - paid[b.rows[at] + o, k]
+    want = f[at, k] + fund - 2 * rd.HEADLINE
+    assert got["orders"] > 500 and 0 < got["filled"] <= 1
+    # the spread charged differs by hours (here it never moves); prices are the same
+    hs = b.hourly.hs[0, k]
+    assert got["immediate_mean"] == pytest.approx(float((want - 2 * hs).mean()), abs=4e-4)
+
+
+def test_the_waiting_order_of_a_new_listing_has_a_size(world):
+    """Without 30 days of volume the order size was not a number, and with it the whole mean."""
+    b = middle_long.Bench(world, "spot", "long", start="2020-10-01")
+    u = b.u
+    assert np.isnan(u.order[0]).all()
+    assert books._order(u, 0, 0) == pytest.approx(500)
+    k = int(np.flatnonzero(u.eligible[300])[0])
+    assert books._order(u, 300, k) == pytest.approx(float(u.order[300, k]))
+
+
+def test_short_books_have_a_harsh_end_and_the_owners_condition(short_world, monkeypatch):
+    """A coin that dies inside a short hold: with ``half_lost`` its holder loses half more."""
+    from tests_crypto_map import describe
+
+    k = short_world.short
+    run = short.Run(short_world, [], end="half_lost")
+    same = short.Run(short_world, [])
+    i = next(j for j in np.flatnonzero(k.dead < len(k.days) - 20) if same.ended[j])
+    end = int(same.last_row[i])
+    first = end // 288 * 288 - 1
+    a, b = (short.Month(r, first - 288, first + 2 * 288).fills.price[:, i] for r in (same, run))
+    lo = short.Month(run, first - 288, first + 2 * 288).lo
+    assert b[end - lo + 5] == pytest.approx(a[end - lo + 5] / 2)
+    assert b[end - lo - 288] == a[end - lo - 288]
+    for entries, flat, want in ((24, 60, (True, True)), (23, 61, (False, False))):
+        got = describe._enough_chances({"round_trips_a_year": entries, "longest_flat_days": flat})
+        assert (got["often_enough"], got["never_long_flat"]) == want
+
+
 # --------------------------------------------------------------------------- planted effects
 def p_of(results, name, draws=500):
     return verdicts.decided(results[name], draws, 1)
@@ -288,20 +419,130 @@ def test_drawn_deals_of_the_short_level_agree(short_world, monkeypatch):
             assert x.mean() == pytest.approx(mu, abs=0.3 * sd), name
 
 
-def test_only_cells_inside_the_set_are_confirmed_and_the_set_is_formed_again():
+def test_cells_near_the_set_get_their_deals_drawn_before_it_is_formed():
     cells = settings.all_cells()
     t = verdicts.table({}, {}, cells, 100)
+    assert verdicts.to_confirm(t, cells) == []
+    for k in ("deal_up", "deal_down", "boot_up", "boot_down"):
+        t[k] = 0.5
     hit = ["T2_L_n28d_H7d", "B1_M_n24h_H24h", "T1_L_n28d_H1d"]
-    t.loc[t["cell"].isin(hit), "p"] = 1e-5
+    t.loc[t["cell"].isin(hit), ["p", "deal_up", "boot_up"]] = 1e-5
+    # falls after an event: the formula says 0.15, the deals may say far less
+    t.loc[t["cell"] == "B3_M_buying_H24h", ["deal_down", "boot_down"]] = 0.15, 0.001
+    # whatever the deals say of these, the bootstrap alone or the formula keeps them out
+    t.loc[t["cell"] == "B3_M_buying_H72h", ["deal_down", "boot_down"]] = 0.01, 0.06
+    t.loc[t["cell"] == "K2_M_best_H24h", ["deal_down", "boot_down"]] = 0.21, 0.001
+    t.loc[t["cell"] == "B7_S_n4h_H4h", ["deal_up", "boot_up"]] = 1e-5      # beside: never counted
     t = verdicts.form_sets(t)
-    assert [c.name for c in verdicts.to_confirm(t, cells)] == ["T2_L_n28d_H7d", "B1_M_n24h_H24h"]
+    assert [c.name for c in verdicts.to_confirm(t, cells)] == [
+        "T2_L_n28d_H7d", "B1_M_n24h_H24h", "B3_M_buying_H24h"]
     s = stats.Sample(80, np.repeat([0, 1], 40))
     s.add(np.repeat(np.arange(80), 3), np.random.default_rng(0).normal(1, 0.1, 240))
     s.given, s.drawn = (0.0, 0.01), np.random.default_rng(0).normal(0, 1, 2000)
     one = next(c for c in cells if c.name == hit[0])
-    got = verdicts.confirmed(t, {hit[0]: ms.Result(one, [s])}, 200, 1).set_index("cell")
+    got = verdicts.confirmed(t, {hit[0]: ms.Result(one, [s, s])}, 200, 1).set_index("cell")
     assert got.at[hit[0], "p"] > 0.1 and not got.at[hit[0], "in_set"]
     assert got.at[hit[1], "in_set"] and got.at[hit[0], "p_first"] == 1e-5
+    # and the other way round: the formula far too large, the drawn deals small
+    s.given, s.drawn = (0.0, 3.0), np.random.default_rng(0).normal(0, 0.1, 20000)
+    t["p"] = 1.0
+    got = verdicts.confirmed(t, {hit[0]: ms.Result(one, [s, s])}, 10000, 1).set_index("cell")
+    assert got.at[hit[0], "p"] < 0.0005 and got.at[hit[0], "in_set"]
+
+
+def test_falls_after_events_are_not_lost_to_the_normal_tail():
+    """Right-skewed returns: a clear fall after 150 events lies inside the normal tail's reach only
+    when the deals are drawn."""
+    rng = np.random.default_rng(0)
+    e = np.exp(rng.standard_t(3, (150, 30)).clip(-6, 6) * 0.9)
+    e[:, 0] = np.quantile(e, 0.12, axis=1)                     # the event coin does badly, always
+    clock = ms.Clock(pd.date_range("2021-01-01", periods=150, freq="7D"), "middle")
+    rows, cols = np.arange(150), np.zeros(150, int)
+    pool, cls = np.ones(e.shape, bool), np.zeros(e.shape, int)
+
+    def p(runs):
+        with stats.dealing(runs):
+            s = ms.events(clock, rows, cols, e, pool, cls)
+        return stats.both_ways(s, "week", 4, 200, 1, drawn_alone=True)[0][-1]
+    assert p(20000) < 0.2 * p(0)
+
+
+def test_the_states_of_d_move_by_the_hour(world):
+    """A daily series has about 2,500 places for a state: twice the smallest p was 0.0008, more than
+    the 0.00065 that a lone cell needs."""
+    c = next(c for c in settings.price_cells() if c.name == "D_L_O4_H7d")
+    seen = {}
+    whole = ms.shifted
+
+    def spy(clock, x, arm, least, runs, seed, step=1, finer=None):
+        seen.update(x=x, finer=finer)
+        return whole(clock, x, arm, least, runs, seed, step, finer)
+    ms.shifted = spy
+    try:
+        with stats.dealing(20000):
+            s = trend.run(world, [c])[c.name].samples[0]
+    finally:
+        ms.shifted = whole
+    x, finer = seen["x"], seen["finer"]
+    days = len(x)
+    assert finer.shape == (24, days)
+    k = np.isfinite(x) & np.isfinite(finer[0])
+    np.testing.assert_allclose(finer[0][k], x[k], atol=2e-3)      # no hour later: the day itself
+    late, after = finer[23][:-1], x[1:]                           # 23 hours: nearly the next day
+    k = np.isfinite(late) & np.isfinite(after)
+    assert k.sum() > 200 and np.corrcoef(late[k], after[k])[0, 1] > 0.98
+    assert len(s.drawn) == min(20000, (days - 56) * 24)
+    # over the 2,557 days of the plan every deal is there
+    assert (2557 - 56) * 24 > 60000 and 2 / 20001 < 0.0005 / 4
+
+
+def test_shifts_by_parts_find_what_is_there():
+    """By hand: the state falls on the moments with a value of 1; no other shift does as well."""
+    clock = ms.Clock(pd.date_range("2020-01-01", periods=400), "long")
+    x = np.zeros(400)
+    x[100:140] = 1.0
+    arm = np.where(x == 1, 0, 1)
+    hours = np.interp(np.arange(400 * 24) / 24, np.arange(400), x).reshape(400, 24).T
+    with stats.dealing(20000):
+        s = ms.shifted(clock, x, arm, 28, 10, 1, finer=hours)
+    assert len(s.drawn) == 344 * 24 and s.estimate() == pytest.approx(1.0)
+    assert (s.drawn >= s.estimate()).sum() == 0
+
+
+def test_trend_is_compared_with_coins_that_could_be_held(world):
+    d, u = world.days_of(world.spot), wd.universe(world)["spot"]
+    rule, whole = trend.trend_weights(d, u, 112, np.ones(d.n, bool))
+    young = u.eligible & ~np.isfinite(d.past(112))
+    assert young.any() and not whole[young].any()
+    assert ((rule == whole) | (rule == 0)).all()
+    assert whole[u.eligible & np.isfinite(d.past(112)) & np.isfinite(u.sigma)].min() > 0
+
+
+def test_every_price_cell_has_its_plain_returns_beside(world, short_world, monkeypatch):
+    monkeypatch.setattr(short.Run, "_small_years",
+                        lambda self: np.ones(len(self.u.eligible), bool))
+    cells = settings.price_cells()
+    found = calibrate.scans(world, ("middle",))["middle"]
+    got = middle_long.run(world, cells, found) | pairs.run(world, cells, runs=2) | trend.run(
+        world, cells) | short.run(short_world, cells, calibrate.scans(short_world, ("short",))[
+            "short"])
+    assert len(got) == 154
+    for name, r in got.items():
+        assert set(r.beside) == {"raw", "net_of_bitcoin"}, name
+    # by hand: the plain difference of the groups, before anything is taken off
+    c = next(c for c in cells if c.name == "T2_M_n24h_H24h")
+    r = middle_long.run(world, [c], keep=True)[c.name]
+    b, _, top = r.held[1]
+    f, s = b.v.f(24), r.beside["raw"]
+    low = r.held[-1][2]
+    ok = (top & np.isfinite(f)).any(axis=1) & (low & np.isfinite(f)).any(axis=1)
+    want = (np.nanmean(np.where(top, f, np.nan), axis=1)
+            - np.nanmean(np.where(low, f, np.nan), axis=1))[ok]
+    assert s.s[:, 0].sum() == pytest.approx(want.sum(), rel=1e-3)
+    t = verdicts.table(got, {}, settings.all_cells(), 50).set_index("cell")
+    assert t.at[c.name, "raw"] == pytest.approx(s.estimate())
+    assert t.loc[t["enough"].fillna(False).astype(bool) & (t["family"] != "D"),
+                 "net_of_bitcoin"].notna().all()
 
 
 def test_a_cell_has_to_keep_its_sign_among_equally_volatile_coins():
@@ -399,7 +640,7 @@ def test_a_book_by_hand():
     assert p.spread == pytest.approx(0.001 * p.turnover)
     assert p.compare == pytest.approx([0.5 / 3 * 0.10, 1.0 / 3 * 0.20, 0.0])
     assert p.net("retail") == pytest.approx(p.gross - p.turnover * 0.0025 - p.spread)
-    assert p.entries == 2
+    assert p.entries == 2 and p.round_trips == 1                  # coin 1 is still held
 
 
 def test_a_book_of_events_holds_a_coin_once_and_a_twentieth_at_most():
@@ -445,6 +686,24 @@ def test_a_long_book_agrees_with_the_bench_engine():
     np.testing.assert_allclose(p.gross[:-1], theirs.to_numpy()[:-1], atol=2e-5)
     # the engine books a trade on the day of the fill, the path on the day after it
     assert p.cost().sum() == pytest.approx(got.daily["cost"].sum(), rel=0.02)
+
+
+def test_a_book_that_trades_itself_to_ruin_fails_alone(world):
+    """Turning the account over every 15 minutes at 30 bp a side: the bench refuses the path, and
+    the other books still have to be judged."""
+    from bench.panel import synthetic_panel
+
+    from tests_crypto_map import describe
+
+    days = pd.date_range("2021-01-01", "2021-12-31")
+    panel = synthetic_panel(pd.DataFrame({"SYN": 1.0}, index=days),
+                            rf=pd.Series(0.0001, index=days), ppy=365)
+    x = np.zeros(365)
+    cell = settings.price_cells()[0]
+    dear = books.Path(days, x, x + 192, x + 192 * 0.002, x, x + 1, 1)
+    assert "trading costs" in describe._booked(dear, cell, panel, None, False, world)["ruin"]
+    fair = books.Path(days, x, x + 1, x + 0.001, x, x + 1, 1)
+    assert describe._booked(fair, cell, panel, None, False, world)["ruin"] == ""
 
 
 def test_a_book_goes_through_the_bench(world):

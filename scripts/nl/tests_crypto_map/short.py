@@ -54,7 +54,7 @@ class Month:
         paid = np.where(hour[:, None] >= 0, run.paid[np.maximum(hour, 0)], 0.0)
         ended = run.ended & (run.last_row < self.hi)
         self.fills = rd.fills(t["open"], t["close"], self.traded, ended, LEVEL["wait"] // 5,
-                              self.hs, paid)
+                              self.hs, paid, run.end)
         self.offset = 1 if run.early else 2
         self.cache: dict = {}
 
@@ -78,6 +78,16 @@ class Month:
 
     def f(self, h: int):
         return self.keep(("f", h), lambda: self.fills.forward(self.offset, h, self.offset - 1))
+
+    def net_of_bitcoin(self, h: int):
+        def make():
+            f, j = self.f(h), self.run.btc
+            return f - self.run.u.beta_btc[self.day][:, self.cols] * f[:, [j]] if j >= 0 else \
+                np.full(f.shape, np.nan, dtype=np.float32)
+        return self.keep(("btc", h), make)
+
+    def plain(self, h: int) -> tuple:
+        return ("raw", self.f(h)), ("net_of_bitcoin", self.net_of_bitcoin(h))
 
     def cost(self, h: int):
         """Fees at 5 bp a side and the half-spread at entry and exit, per signal row."""
@@ -122,11 +132,12 @@ class Run:
     """State that goes from month to month, and the samples of every cell."""
 
     def __init__(self, w: World, cells: list[Cell], found=None, early: bool = False,
-                 keep: bool = False, flagged: bool = False, calm: bool = False):
+                 keep: bool = False, flagged: bool = False, calm: bool = False,
+                 end: str = "last_close"):
         self.w, self.cells, self.src = w, cells, w.short
         o = BASE["outage"]                              # bars after a standstill without signal
         self.still = (o["before_minutes"] + calm * 60 * o["after_hours"]) // 5
-        self.u, self.early = wd.universe(w, flagged)["um"], early
+        self.u, self.early, self.end = wd.universe(w, flagged)["um"], early, end
         b, self.found, self.keep = w.um, found, keep
         self.cols = np.asarray(self.src.cols)
         btc = b.col(w.code(BASE["bitcoin"]))
@@ -145,6 +156,8 @@ class Run:
         self.net = {c.name: {s: [self.clock.sample() for _ in c.readings] for s in (1, -1)}
                     for c in self.cells}
         self.vol = {c.name: self.clock.sample() for c in self.cells}
+        self.beside = {c.name: {k: self.clock.sample() for k in ("raw", "net_of_bitcoin")}
+                       for c in self.cells}
         self.dealers: dict = {}
         self.gross = {c.name: [self.clock.sample() for _ in c.readings] for c in self.cells}
         self.silent: dict = defaultdict(lambda: np.full(len(self.cols), -10**9))
@@ -199,6 +212,9 @@ class Run:
         x = np.where(fit & np.isfinite(by_vol), by_vol, np.nan)
         diff = _row_mean(x, top) - _row_mean(x, bottom)
         self.vol[c.name].add(unit, diff)
+        for name, y in m.plain(c.h):
+            y = np.where(fit, y[r], np.nan)
+            self.beside[c.name][name].add(unit, _row_mean(y, top) - _row_mean(y, bottom))
         dealer = self.dealer(c)
         for k, e in enumerate(readings):
             fine = fit & np.isfinite(e) & np.isfinite(cost)
@@ -223,7 +239,7 @@ class Run:
                                                    / np.maximum(n, 1), np.nan)[ok], 0, g)
                 for d in np.unique(unit[ok]):
                     at = np.flatnonzero((unit == d) & ok)
-                    who = np.flatnonzero(fit[at[0]])
+                    who = np.flatnonzero(fit[at].any(axis=0))   # depth may begin during the day
                     mu, var = stats.deal_days(w[np.ix_(at, who)], net[np.ix_(at, who)],
                                               cls[at[0], who])
                     s.mu[d, 0] += mu
@@ -257,6 +273,8 @@ class Run:
         for a in (0, 1) if arm is not None else (0,):
             at = np.ones(len(r), dtype=bool) if arm is None else arm == a
             self.vol[c.name].add(self.unit(m.rows[r[at]]), by_vol[at], a)
+            for name, y in m.plain(c.h):
+                self.beside[c.name][name].add(self.unit(m.rows[r[at]]), y[r[at], k[at]], a)
         cost, unit = m.cost(c.h), self.unit(m.rows[r])
         g = m.cls[r, k]
         for i, e in enumerate(es):
@@ -425,13 +443,15 @@ class Run:
                         k = small & np.isfinite(f)
                         self.series[c.name].append(np.column_stack([
                             m.rows[r], rd.market_mean(f, k), rd.market_mean(f, large),
-                            rd.market_mean(m.cost(c.h)[r], k), high, low, m.day[r]]))
+                            rd.market_mean(m.cost(c.h)[r], k), high, low, m.day[r],
+                            rd.market_mean(m.net_of_bitcoin(c.h)[r], k)]))
         if by["K4"]:
             at = r[(m.rows[r] + 1) % (DAY // 6) == 0]
             h = by["K4"][0].h
             f, use = m.f(h)[at], m.small()[at]
             self.series["K4"].append(np.column_stack([
-                m.rows[at], rd.market_mean(f, use), rd.market_mean(m.cost(h)[at], use)]))
+                m.rows[at], rd.market_mean(f, use), rd.market_mean(m.cost(h)[at], use),
+                rd.market_mean(m.net_of_bitcoin(h)[at], use)]))
 
     def _late(self, m: Month, c: Cell, r, small, past, high) -> None:
         lag = m.past(c.of["n"])[r] - m.beta[r] * past[:, None]
@@ -449,7 +469,8 @@ class Run:
                 self._lead(c)
             elif c.family == "K4":
                 self._clock(c)
-            out[c.name] = ms.Result(c, self.gross[c.name], self.net[c.name])
+            out[c.name] = ms.Result(c, self.gross[c.name], self.net[c.name],
+                                    beside=self.beside[c.name])
             if c.readings != ("basket",):
                 out[c.name].vol = self.vol[c.name]
         return out
@@ -463,6 +484,8 @@ class Run:
         clock = self.clock.part(self.unit(t[:, 0].astype(int)))
         high, low = t[:, 4] == 1, t[:, 5] == 1
         self.gross[c.name] = [ms.shifted(clock, x, ms.states(high, low), 96, 200, 1)]
+        self.beside[c.name] = {k: ms.by_arm(clock, clock.unit, t[:, j], ms.states(high, low))
+                               for k, j in (("raw", 1), ("net_of_bitcoin", 7))}
         away = x - (np.nanmean(x) if np.isfinite(x).any() else 0.0) - t[:, 3]
         for side, on in ((1, high), (-1, low)):
             self.net[c.name][side] = [ms.shifted(clock, away, np.where(on, 0, -1), 96, 200, 2)]
@@ -484,6 +507,8 @@ class Run:
         block = (self.src.times[rows].hour // 4).to_numpy()
         arm = np.where(block == c.of["block"], 0, 1)
         self.gross[c.name] = [ms.dealt_in_unit(clock, t[:, 1], arm, clock.unit)]
+        self.beside[c.name] = {k: ms.dealt_in_unit(clock, t[:, j], arm, clock.unit)
+                               for k, j in (("raw", 1), ("net_of_bitcoin", 3))}
         for side in (1, -1):
             # one round trip a day: the held block's (or the other blocks') gain less its cost
             s = ms.dealt_in_unit(clock, side * t[:, 1], arm, clock.unit)

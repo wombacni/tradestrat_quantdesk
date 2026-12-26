@@ -40,6 +40,7 @@ START = {"spot": pd.Timestamp("2017-08-01"), "um": pd.Timestamp("2020-01-01")}
 FIELDS = ("open", "high", "low", "close", "quote", "buy", "trades")
 SIGNED = ("net", "vol", "net10", "vol10", "net100", "vol100")
 DELAY = pd.Timedelta(minutes=CONFIG["table_delay_minutes"])
+NOT_COINS = frozenset(CONFIG["identity"]["not_a_coin"])
 REQUIRE_ALL = True                        # run_map.py --allow-missing turns it off
 
 
@@ -171,6 +172,28 @@ def save(name: str, table: np.ndarray) -> None:
     part.replace(path)
 
 
+def without_copies(rows: dict) -> dict:
+    """The archive holds some ended perpetuals twice, under the symbol and under the symbol plus
+    SETTLED, with the same bars (BNX and TLM in 2022). Bars that the plain symbol has as well are
+    taken out of the copy, so that no coin counts twice. ``rows``: coin -> (asset, symbol, first
+    bar, tables)."""
+    out = dict(rows)
+    for name, (_, symbol, _, t) in rows.items():
+        plain = symbol
+        while plain.endswith("SETTLED"):
+            plain = plain[: -len("SETTLED")]
+        if plain == symbol:
+            continue
+        for _, s, _, other in rows.values():
+            if s == plain:
+                both = (t["trades"] > 0) & (t["trades"] == other["trades"])
+                for k, x in t.items():
+                    x[both] = np.nan if k in ("open", "high", "low", "close") else 0.0
+        if not (t["trades"] > 0).any():
+            del out[name]
+    return out
+
+
 def build_bars(say=print, processes: int = 2) -> dict:
     cfg = ca.load_config()
     files = complete(planned("A", "klines", "1h"), "hourly bars")
@@ -191,6 +214,7 @@ def build_bars(say=print, processes: int = 2) -> dict:
                         rows[name] = (asset, symbol, first, tables)
                 if n % 100 == 0:
                     say(f"  {market}: {n}/{len(jobs)} symbols")
+        rows = {k: v for k, v in without_copies(rows).items() if v[0] not in NOT_COINS}
         names = sorted(rows)
         for k in FIELDS:
             save(f"{market}_60/{k}", np.stack([rows[n][3][k] for n in names]))
@@ -242,11 +266,14 @@ def _fine(job) -> list[tuple]:
 
 
 def wanted_coins(w: World) -> dict[str, list[int]]:
-    """Coins that clear the floor on some day (before the volume filters): only these get 5-minute
-    tables."""
+    """Coins that clear the floor on some day (before the volume filters), and spot coins that did
+    so in their first week: K3 buys those, and without 5-minute bars they would have no spread."""
     universe(w)
-    return {b.market: np.flatnonzero(w.universe[b.market].before_flags.any(axis=0)).tolist()
-            for b in w.markets()}
+    out = {b.market: w.universe[b.market].before_flags.any(axis=0) for b in w.markets()}
+    if w.spot is not None:
+        b = w.spot
+        out["spot"] = out["spot"] | loud_start(by_day(b.quote), b.trades, b.first)
+    return {m: np.flatnonzero(k).tolist() for m, k in out.items()}
 
 
 def build_fine(say=print, processes: int = 2) -> dict:
@@ -261,12 +288,13 @@ def build_fine(say=print, processes: int = 2) -> dict:
         names = [b.names[i] for i in cols]
         done = json.loads(done_file.read_text()) if done_file.exists() else {}
         if done.get("names") != names:
-            done = {"names": names, "done": []}
+            done = {"names": names, "done": [], "from": {}}
             for k in (*FIELDS, "gap"):
                 np.lib.format.open_memmap(where / f"{k}.npy", mode="w+", dtype=np.float32,
                                           shape=(len(cols), len(times)))[:] = np.nan
             np.lib.format.open_memmap(where / "hs_day.npy", mode="w+", dtype=np.float32,
                                       shape=(len(cols), len(times) // 288))[:] = np.nan
+        done.setdefault("from", {})
         tables = {k: np.load(where / f"{k}.npy", mmap_mode="r+") for k in (*FIELDS, "gap",
                                                                             "hs_day")}
         at, by = {n: i for i, n in enumerate(names)}, {}
@@ -275,8 +303,11 @@ def build_fine(say=print, processes: int = 2) -> dict:
             life = b.times[[b.first[i], b.last[i]]]
             by.setdefault(table.at[b.names[i], "symbol"], []).append(
                 (b.names[i], str(life[0] - pd.Timedelta(hours=1)), str(life[1])))
+        # what a coin was cut from: files that came later, or another life, cut it again
+        now = {s: [sum(raw(f).exists() for f in files.get((m, s), [])), [list(x) for x in v]]
+               for s, v in by.items()}
         jobs = [(m, s, files.get((m, s), []), v, cfg) for s, v in sorted(by.items())
-                if not all(x[0] in done["done"] for x in v)]
+                if not all(x[0] in done["done"] for x in v) or done["from"].get(s) != now[s]]
         with ProcessPoolExecutor(processes) as pool:
             for n, got in enumerate(pool.map(_fine, jobs), 1):
                 for name, t, day in got:
@@ -284,7 +315,10 @@ def build_fine(say=print, processes: int = 2) -> dict:
                         tables[k][at[name]] = t[k]
                     tables["hs_day"][at[name]] = day
                     done["done"].append(name)
-                done_file.write_text(json.dumps(done))
+                done["from"][jobs[n - 1][1]] = now[jobs[n - 1][1]]
+                part = done_file.with_suffix(".part")
+                part.write_text(json.dumps(done))
+                part.replace(done_file)
                 if n % 25 == 0:
                     say(f"  {m} 5 minutes: {n}/{len(jobs)} symbols")
         btc = at.get(b.names[b.col(w.code(CONFIG["bitcoin"]))])
@@ -401,6 +435,9 @@ def _drawn(job) -> tuple:
 def build_drawn(say=print, processes: int = 2) -> dict:
     """Depth of the perpetuals; trades by size of each market whose trades were downloaded (spot;
     a cell never mixes the trades of one market with the prices of the other)."""
+    ca.check_tier_c(archive(), ca.load_config())       # a list of an older rule is not used
+    members = pd.read_csv(archive() / "plan" / "tierC_members.csv")
+    members[members["year"] < LOCKED_FROM.year].to_csv(folder() / "drawn.csv", index=False)
     coins, out = coin_table(), {}
     for market, kind, fields in (("um", "bookDepth", ("depth", "near")),
                                  ("spot", "aggTrades", SIGNED), ("um", "aggTrades", SIGNED)):
@@ -434,7 +471,8 @@ def coin_table() -> pd.DataFrame:
 def version() -> str:
     """Code of the development tables: a hash over every file."""
     h, base = hashlib.sha256(), folder()
-    for p in sorted(base.rglob("*.npy")) + [base / "coins.csv"]:
+    lists = [p for p in (base / "coins.csv", base / "drawn.csv") if p.exists()]
+    for p in sorted(base.rglob("*.npy")) + lists:
         with p.open("rb") as f:
             h.update(f"{p.relative_to(base)}\0{hashlib.file_digest(f, 'sha256').hexdigest()}\n"
                      .encode())
@@ -497,10 +535,12 @@ def only(b: Bars, keep: np.ndarray) -> Bars:
 
 
 def drawn_assets(assets: list) -> dict[int, np.ndarray]:
-    """Year -> assets whose trades by size and depth were drawn for it."""
-    cfg, out = ca.load_config(), {}
-    t = pd.read_csv(archive() / "plan" / "tierC_members.csv")
-    for y, g in t.groupby("year"):
+    """Year -> assets whose trades by size and depth were drawn for it: the list the tables were
+    cut from (part of the data version), nothing before they are."""
+    cfg, out, path = ca.load_config(), {}, folder() / "drawn.csv"
+    if not path.exists():
+        return out
+    for y, g in pd.read_csv(path).groupby("year"):
         if y < LOCKED_FROM.year:
             names = [ca.identity(s, "spot", pd.Timestamp(year=int(y), month=1, day=1).date(),
                                  cfg)[0] for s in g["symbol"]]
@@ -508,17 +548,28 @@ def drawn_assets(assets: list) -> dict[int, np.ndarray]:
     return out
 
 
+def by_day(quote: np.ndarray) -> np.ndarray:
+    """Hourly dollar volume summed by UTC day."""
+    days = quote.shape[0] // 24
+    return quote[: days * 24].reshape(days, 24, -1).sum(axis=1)
+
+
+def loud_start(daily: np.ndarray, trades: np.ndarray, first: np.ndarray) -> np.ndarray:
+    """Coins whose median daily volume of their first day, or first week, lay above the floor."""
+    out = np.zeros(daily.shape[1], dtype=bool)
+    for i in np.flatnonzero((trades > 0).any(axis=0)):
+        d = first[i] // 24
+        out[i] = any(np.median(daily[d: d + k, i]) >= CONFIG["eligible"]["dollar_volume"]
+                     for k in (1, 7))
+    return out
+
+
 def worth_keeping(quote: np.ndarray, trades: np.ndarray, asset: np.ndarray, first: np.ndarray
                   ) -> set:
     """Assets that clear the floor on some day, or did so in their first week (new listings)."""
-    e, days = CONFIG["eligible"], quote.shape[0] // 24
-    daily = quote[: days * 24].reshape(days, 24, -1).sum(axis=1)
-    ever = (pd.DataFrame(daily).rolling(e["days"]).median() >= e["dollar_volume"]).any().to_numpy(
-        copy=True)
-    for i in np.flatnonzero(~ever & (trades > 0).any(axis=0)):
-        d = first[i] // 24
-        ever[i] = any(np.median(daily[d: d + k, i]) >= e["dollar_volume"] for k in (1, 7))
-    return set(asset[ever].tolist())
+    e, daily = CONFIG["eligible"], by_day(quote)
+    ever = (pd.DataFrame(daily).rolling(e["days"]).median() >= e["dollar_volume"]).any().to_numpy()
+    return set(asset[ever | loud_start(daily, trades, first)].tolist())
 
 
 def load(end, fine: bool = True, trim: bool = True) -> World:
@@ -526,6 +577,9 @@ def load(end, fine: bool = True, trim: bool = True) -> World:
     ``trim``: without the coins that never clear the floor on either market."""
     refuse_locked(end)
     coins = coin_table()
+    if NOT_COINS & set(coins["asset"]):
+        raise SystemExit(f"the tables hold {sorted(NOT_COINS & set(coins['asset']))}, which are no "
+                         "coins: cut them again (--stage tables)")
     assets = sorted(coins["asset"].unique())
     seen, bars = {}, {}
     for m in ("spot", "um"):

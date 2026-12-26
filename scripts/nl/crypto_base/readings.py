@@ -231,7 +231,10 @@ class View:
         return self._keep(("e2", h, back), lambda: e2(self.eb(h), self.use, self.fifth(back)))
 
     def net_of_bitcoin(self, h: int, btc: int) -> np.ndarray:
+        """f minus the trailing beta to Bitcoin times Bitcoin's f; NaN in a market without it."""
         f = self.f(h)
+        if btc < 0:
+            return np.full(f.shape, np.nan, dtype=np.float32)
         return f - self.u.beta_btc[self.day] * f[:, [btc]]
 
     def spreads(self, h: int) -> np.ndarray:

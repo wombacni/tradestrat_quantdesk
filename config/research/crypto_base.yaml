@@ -9,7 +9,16 @@ locked_from: "2025-01-01"
 seed: 20261225
 quote_usd: {file: ext/crypto/clean/kraken_daily.parquet, coin: USDT, off_par: 0.01}
 
-identity: {gap_days: 5}                    # a longer hole starts a new coin
+identity:
+  gap_days: 5                              # a longer hole starts a new coin
+  # Not single coins, by asset name. Rule, applied once (26 Dec 2026) to all 1,768 series of the archive's listing that
+  # config/crypto_archive.yaml keeps or drops: out is (a) a perpetual on an index or a basket, (b) a stable coin or money
+  # of a state, (c) a wrapped or staked form of a coin that trades here itself. What each product is comes from memory.
+  # config/crypto_archive.yaml already drops leveraged tokens (UP, DOWN, BULL, BEAR), most stable and state money, wrapped
+  # Bitcoin and Ether, metals and shares. Kept: wNXM (NXM itself does not trade here), fan tokens, meme coins.
+  not_a_coin: [BTCDOM, DEFI, FOOTBALL, BLUEBIRD, DOTECO,   # (a) index perpetuals up to 2024
+               BKRW, USDSOLD, BETH,                        # (b), (b), (c) on spot up to 2024
+               ALL, RWUSD, KGST, U]                        # (a), (b), (b), (b): first listed after 2024
 bitcoin: BTC
 ether: ETH
 bitcoin_volume_inflated: ["2022-07-08", "2023-03-22"]   # Bitcoin leaves volume cells in these days
@@ -67,7 +76,7 @@ stats:
   least_units: {day: 60, week: 30, month: 24}
   best_share: 0.01                         # trimmed mean, share of the gain from the best events
   few_events_share: 0.5                    # above it: "rests on few events"
-  confirm_deals: 20000                     # drawn one by one for every cell inside the set
+  confirm_deals: 20000                     # really drawn, for the cells near the set
 
 # read before by crypto_trend (ten) and crypto_trend_slow (29)
 seen_coins: [BTC, ETH, LTC, XRP, XMR, BCH, ETC, DASH, ZEC, EOS,

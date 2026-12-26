@@ -8,25 +8,33 @@ from crypto_base import stats
 from crypto_base.settings import CONFIG as BASE
 
 from . import measure as ms
-from .settings import BLOCK, UNIT, Cell, null_of
+from .settings import BLOCK, CONFIG, UNIT, Cell, null_of
 
 CLASSES = BASE["classes"]["names"]
 
 
 def decided(r: ms.Result, draws: int, seed: int) -> dict:
     """p, direction and the sample that decides. Short level: after costs, and one of the two
-    groups must be held long (``direction``: which)."""
+    groups must be held long (``direction``: which). Drawn deals, where there are any, stand in the
+    place of the normal tail. ``deal``, ``boot``: the two parts of the p of each direction."""
     c = r.cell
     kind, block = UNIT[c.level], BLOCK[c.level]
+
+    def ways(s):
+        return stats.both_ways(s, kind, block, draws, seed, drawn_alone=True)
     if r.net is None:
-        by = [stats.sides(s, kind, block, draws, seed) for s in r.samples]
-        p, way = stats.combine(by, c.sided)
-        return {"p": p, "direction": way, "used": r.samples, "sign": float(way)}
-    worst = {}
-    for side, samples in r.net.items():
-        worst[side] = max(stats.sides(s, kind, block, draws, seed)[1] for s in samples)
+        both = [ways(s) for s in r.samples]
+        parts = {k: {s: max(x[i][s] for x in both) for s in (1, -1)}
+                 for i, k in enumerate(("deal", "boot"))}
+        p, way = stats.combine([{s: max(d[s], b[s]) for s in (1, -1)} for d, b in both], c.sided)
+        return {"p": p, "direction": way, "used": r.samples, "sign": float(way), **parts}
+    both = {side: [ways(s) for s in samples] for side, samples in r.net.items()}
+    parts = {k: {side: max(x[i][1] for x in both[side]) for side in both}
+             for i, k in enumerate(("deal", "boot"))}
+    worst = {side: max(max(d[1], b[1]) for d, b in both[side]) for side in both}
     way = 1 if worst[1] <= worst[-1] else -1
-    return {"p": min(1.0, 2 * worst[way]), "direction": way, "used": r.net[way], "sign": 1.0}
+    return {"p": min(1.0, 2 * worst[way]), "direction": way, "used": r.net[way], "sign": 1.0,
+            **parts}
 
 
 def free_p(r: ms.Result, draws: int, seed: int) -> float:
@@ -45,7 +53,10 @@ def row(r: ms.Result, draws: int, seed: int) -> dict:
     out = {"cell": c.name, "family": c.family, "control": c.control, "level": c.level,
            "horizon": c.h, "small_only": c.small, "p": 1.0 if c.beside else got["p"],
            "p_beside": got["p"] if c.beside else np.nan, "direction": got["direction"],
+           **{f"{k}_{n}": got[k][s] for k in ("deal", "boot")
+              for n, s in (("up", 1), ("down", -1))},
            "null": null_of(c), "times_a_basket": r.vol is None,
+           **{k: s.estimate() for k, s in r.beside.items()},
            "same_volatility": np.nan if r.vol is None else r.vol.estimate(),
            "estimate": est, "error": sd, "events": int(s.n[:, 0].sum()),
            "events_other": int(s.n[:, 1].sum()), "units": int((s.n[:, 0] > 0).sum()),
@@ -92,19 +103,33 @@ def form_sets(t: pd.DataFrame) -> pd.DataFrame:
 
 
 def to_confirm(t: pd.DataFrame, cells: list[Cell]) -> list[Cell]:
-    """The cells inside the price set whose p-value rests on deals (T1 has none)."""
-    inside = set(t.loc[t["in_set"] & (t["control"] == "price"), "cell"])
-    return [c for c in cells if c.name in inside and c.family != "T1"]
+    """The cells that get their deals drawn before the set is formed: the formula's p lies below 0.2
+    in one direction at least. The normal tail errs both ways: too small where rare gains are large,
+    far too large on the other side. T1 has no deals. A direction whose bootstrap alone, doubled,
+    exceeds the rate of the family (0.10) cannot enter the set whatever the deals say, nor help
+    another cell in: it is not drawn, which changes no set and no p below 0.10."""
+    if "deal_up" not in t:
+        return []
+    rate = BASE["stats"]["false_discovery"]
+    near = np.zeros(len(t), dtype=bool)
+    for way in ("up", "down"):
+        near |= ((t[f"deal_{way}"] < CONFIG["confirm_below"]) & (2 * t[f"boot_{way}"] <= rate)
+                 ).to_numpy()
+    near = set(t.loc[near & (t["control"] == "price"), "cell"])
+    return [c for c in cells if c.name in near and c.family != "T1" and not c.beside]
 
 
 def confirmed(t: pd.DataFrame, again: dict[str, ms.Result], draws: int, seed: int) -> pd.DataFrame:
-    """``again``: the same cells with drawn deals. The larger p counts; the sets are formed once
-    more."""
+    """``again``: the same cells with drawn deals, whose p counts; the sets are formed on it. What
+    hangs on the direction is written again too."""
     t = t.copy()
     t["p_first"], t["p_deals"] = t["p"], np.nan
     for i in t.index[t["cell"].isin(again)]:
-        p = decided(again[t.at[i, "cell"]], draws, seed)["p"]
-        t.at[i, "p_deals"], t.at[i, "p"] = p, max(p, t.at[i, "p"])
+        new = row(again[t.at[i, "cell"]], draws, seed)
+        for k, v in new.items():
+            if k in t.columns:
+                t.at[i, k] = v
+        t.at[i, "p_deals"] = new["p"]
     return steady(form_sets(t))
 
 

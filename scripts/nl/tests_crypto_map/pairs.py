@@ -14,7 +14,7 @@ from crypto_base.settings import CONFIG as BASE
 from crypto_base.stats import deals_wanted
 
 from . import measure as ms
-from .middle_long import Bench, _against_volatility, _kept
+from .middle_long import Bench, _against_volatility, _events_plain, _kept
 from .settings import CONFIG, C, Cell, bars, minutes
 
 P, Q = C["P"], CONFIG["quiet"]
@@ -125,7 +125,7 @@ class Spreads:
         m = (t.year * 12 + t.month).to_numpy()
         cut = np.r_[0, np.flatnonzero(np.diff(m)) + 1, len(m)]
         return [(int(a), int(z)) for a, z in zip(cut, cut[1:], strict=False)
-                if t[a].day == 1 and t[a].hour == 0]
+                if t[a].day == 1]                       # its first decision, midnight or later
 
     def half_year(self) -> np.ndarray:
         first = self.b.b.times[np.minimum(self.b.b.first, len(self.b.b.times) - 1)]
@@ -169,7 +169,8 @@ class Spreads:
                     continue
                 rows = slice(q - self.length, self.at[z - 1] + 1)
                 gap = self.log[rows][:, cols[i]] - self.log[rows][:, cols[j]]
-                hit = onset(z_of(gap, self.length), -P["z"])[self.length:]
+                # decisions lost to a standstill leave holes among the 4-hour rows
+                hit = onset(z_of(gap, self.length), -P["z"])[self.length:][self.at[a:z] - q]
                 hit &= v.use[a:z][:, cols[i]]
                 e, k = ms.once(hit, self.silence)
                 parts.append(np.column_stack([e + a, cols[i][k], cols[j][k],
@@ -236,6 +237,7 @@ def run(w, cells: list[Cell], keep=False, runs: int = 500, **variant) -> dict[st
         got = ms.Result(c, [ms.events(b.clock, r, k, e, v.use, v.cls, arm, seed=i)
                             for i, e in enumerate(es)])
         got.vol = _against_volatility(b.clock, v, r, k, c.h, arm)
+        got.beside = _events_plain(b, b.clock, v, r, k, c.h, arm)
         if c.family == "P2":
             for i, e in enumerate(es):
                 x = random_partners(b, found, e, deals_wanted() or runs, i)

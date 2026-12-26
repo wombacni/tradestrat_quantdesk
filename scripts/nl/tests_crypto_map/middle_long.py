@@ -108,11 +108,17 @@ def groups(bench: Bench, cell: Cell, top, bottom, use, back=None, arm=None, keep
         out.samples.append(ms.spread(bench.clock, top, bottom, e, use, v.cls, arm, seed=k))
     e = rd.e_vol(v.f(cell.h), use, v.u.sigma[v.day]) if own else v.e_vol(cell.h)
     out.vol = ms.spread(bench.clock, top, bottom, e, use, v.cls, arm, lean=True)
+    out.beside = {k: ms.spread(bench.clock, top, bottom, x, use, v.cls, arm, lean=True)
+                  for k, x in plain_returns(bench, v, cell.h)}
     if keep:
         out.held = {1: (bench, v.rows, top if arm is None else top & (arm == 0)[:, None]),
                     -1: (bench, v.rows, bottom if arm is None else top & (arm == 1)[:, None])}
         out.tails = _tails(v, cell, top, bottom, use, out.samples[0].estimate())
     return out
+
+
+def plain_returns(bench: Bench, v: rd.View, h: int) -> tuple:
+    return ("raw", v.f(h)), ("net_of_bitcoin", v.net_of_bitcoin(h, bench.btc))
 
 
 def _own(v: rd.View, name: str, h: int, back, use) -> np.ndarray:
@@ -249,6 +255,7 @@ def climax(b: Bench, c: Cell, keep=False) -> ms.Result:                         
                                  size[r2, k2], y[r2, k2], C["B3"]["match"]) for y in (e, by_vol))
     out = ms.Result(c, [ms.events(clock, r, k, e, use, v.cls, less=less)])
     out.vol = _against_volatility(clock, v, r, k, c.h, less=less_vol)
+    out.beside = _events_plain(b, clock, v, r, k, c.h)          # the events alone, no matched moves
     return _kept(out, b, v, r, k, e, keep)
 
 
@@ -262,6 +269,7 @@ def forced(b: Bench, c: Cell, keep=False) -> ms.Result:                         
     e = v.eb(c.h)
     out = ms.Result(c, [ms.events(clock, r, k, e, use, v.cls, arm)])
     out.vol = _against_volatility(clock, v, r, k, c.h, arm)
+    out.beside = _events_plain(b, clock, v, r, k, c.h, arm)
     return _kept(out, b, v, r, k, e, keep, arm)
 
 
@@ -272,6 +280,11 @@ def _against_volatility(clock, v, r, k, h, arm=None, less=0.0):
         at = np.ones(len(r), dtype=bool) if arm is None else arm == a
         s.add(clock.unit[r[at]], x[at], a)
     return s
+
+
+def _events_plain(b: Bench, clock, v, r, k, h, arm=None) -> dict:
+    return {name: ms.by_arm(clock, clock.unit[r], x[r, k], arm)
+            for name, x in plain_returns(b, v, h)}
 
 
 def _kept(out: ms.Result, b: Bench, v, r, k, e, keep, arm=None) -> ms.Result:
@@ -306,6 +319,7 @@ def broken(b: Bench, c: Cell, found: dict, keep=False) -> ms.Result:            
     es = [v.reading(x, c.h, back) for x in c.readings]
     out = ms.Result(c, [ms.events(clock, r, k, e, use, v.cls, seed=i) for i, e in enumerate(es)])
     out.vol = _against_volatility(clock, v, r, k, c.h)
+    out.beside = _events_plain(b, clock, v, r, k, c.h)
     return _kept(out, b, v, r, k, es[0], keep)
 
 
@@ -346,6 +360,8 @@ def large_lead(b: Bench, c: Cell, keep=False) -> ms.Result:                     
     beta = class_series(b)[2][v.day]
     x = basket(f, small) - beta * basket(f, v.use & (v.cls == LARGE))
     out = ms.Result(c, [ms.shifted(b.clock, x, ms.states(high, low), 42, 500, c.h)])
+    out.beside = {k: ms.by_arm(b.clock, b.clock.unit, basket(y, small), ms.states(high, low))
+                  for k, y in plain_returns(b, v, c.h)}
     if keep:
         out.held = {s: (b, v.rows, small & m[:, None]) for s, m in ((1, high), (-1, low))}
     return out
@@ -393,6 +409,7 @@ def quiet_volume(b: Bench, c: Cell, keep=False) -> ms.Result:                   
     out = ms.Result(c, [ms.events(clock, r, i, e, small, v.cls, arm, seed=j)
                         for j, e in enumerate(es)])
     out.vol = _against_volatility(clock, v, r, i, c.h, arm)
+    out.beside = _events_plain(b, clock, v, r, i, c.h, arm)
     return _kept(out, b, v, r, i, es[0], keep, arm)
 
 
@@ -404,6 +421,9 @@ def weekend(b: Bench, c: Cell, keep=False) -> ms.Result:                        
     late = np.asarray(t.day_of_week >= 5)
     arm = np.where(midnight, np.where(late, 0, 1), -1)
     out = ms.Result(c, [ms.dealt_in_unit(b.clock, x, arm, b.clock.unit)])
+    out.beside = {k: ms.dealt_in_unit(
+        b.clock, np.where(midnight, basket(y, _small(b)), np.nan), arm, b.clock.unit)
+        for k, y in plain_returns(b, v, c.h)}
     if keep:
         out.held = {s: (b, v.rows, _small(b) & (arm == a)[:, None]) for s, a in ((1, 0), (-1, 1))}
     return out
@@ -417,6 +437,8 @@ def premium(b: Bench, c: Cell, keep=False) -> ms.Result:                        
         k.samples.append(ms.spread(b.clock, small, large, v.f(c.h), small | large, v.cls,
                                    one_class=True))
         k.vol = ms.spread(b.clock, small, large, v.e_vol(c.h), small | large, v.cls, lean=True)
+        k.beside = {name: ms.spread(b.clock, small, large, x, small | large, v.cls, lean=True)
+                    for name, x in plain_returns(b, v, c.h)}
         if keep:
             k.held = {1: (b, v.rows, small), -1: (b, v.rows, large)}
         return k
@@ -483,6 +505,7 @@ def new_listing(b: Bench, c: Cell, keep=False) -> ms.Result:                    
                 y = e[row, pool[row] & np.isfinite(e[row])]
                 s.deal(0, b.clock.unit[row], dealer.pick(y))
     own.samples = [s1, s2]
+    own.beside = _events_plain(b, b.clock, v, r, k, c.h)
     if keep:
         mask = np.zeros(v.use.shape, dtype=bool)
         mask[r, k] = True

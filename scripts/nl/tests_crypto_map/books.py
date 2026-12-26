@@ -45,6 +45,7 @@ class Path:
     exposure: np.ndarray
     entries: int
     trades: np.ndarray = field(default_factory=lambda: np.zeros(0))
+    round_trips: int = 0                                  # positions that were entered and left
 
     def cost(self, fee: str = BASE["headline_fee"]) -> np.ndarray:
         return self.turnover * rd.fee(fee) + self.spread
@@ -62,7 +63,7 @@ class Walker:
         self.old_like = self.old.copy()
         self.busy = np.zeros(coins, dtype=int)            # steps a coin's last event is still held
         self.steps: list = []
-        self.entries = 0
+        self.entries = self.exits = 0
 
     def targets(self, picks: np.ndarray, use: np.ndarray, cls: np.ndarray):
         """(weights after each decision, the comparison's), steps x coins."""
@@ -107,6 +108,7 @@ class Walker:
         for k in range(len(w)):
             trade = np.abs(w[k] - self.now)
             self.entries += int(((w[k] > 1e-12) & (self.now <= 1e-12)).sum())
+            self.exits += int(((w[k] <= 1e-12) & (self.now > 1e-12)).sum())
             g = float(w[k] @ ret[k])
             self.steps.append((days[k], g, trade.sum(), float(trade @ hs[k]),
                                float(like[k] @ ret[k]), w[k].sum()))
@@ -119,7 +121,8 @@ class Walker:
         s = g[["gross", "turnover", "spread", "compare"]].sum().join(g["exposure"].mean())
         s = s.reindex(pd.date_range(s.index[0], s.index[-1]), fill_value=0.0)
         return Path(s.index, *(s[k].to_numpy() for k in ("gross", "turnover", "spread", "compare",
-                                                         "exposure")), self.entries)
+                                                         "exposure")), self.entries,
+                    round_trips=self.exits)
 
 
 def _rolled(x: np.ndarray, m: int, k: int) -> np.ndarray:
@@ -133,7 +136,7 @@ def _rolled(x: np.ndarray, m: int, k: int) -> np.ndarray:
 def bench_path(b: Bench, rows: np.ndarray, picks: np.ndarray, h: int, events: bool,
                end: str | None = None) -> Path:
     """Path of picks (signal rows x coins) of one bench, held ``h`` bars."""
-    step = int(rows[1] - rows[0]) if len(rows) > 1 else 1
+    step = int(np.diff(rows).min()) if len(rows) > 1 else 1  # the first two may lie apart
     grid = np.arange(rows[0], rows[-1] + 1, step)           # rows lost to a standstill: no picks
     at = np.searchsorted(grid, rows)
     full = np.zeros((len(grid), picks.shape[1]), dtype=bool)
@@ -248,7 +251,9 @@ def chances(path: Path) -> dict:
         best = max(best, flat)
     net = path.net()
     up, down = net[on & (net > 0)], net[on & (net < 0)]
-    return {"entries_a_year": path.entries / years, "share_of_days_invested": float(on.mean()),
+    return {"entries_a_year": path.entries / years,
+            "round_trips_a_year": path.round_trips / years,
+            "share_of_days_invested": float(on.mean()),
             "longest_flat_days": int(best),
             "hit_rate_days": float(len(up) / max(len(up) + len(down), 1)),
             "average_gain_day": float(up.mean()) if len(up) else np.nan,
@@ -359,7 +364,7 @@ def waiting(fine, hourly: wd.Bars, u: wd.Universe, level: str, rows: np.ndarray,
         out = float(table["open"][a + 1 + hold + tail[0], j])
         price = float(table["open"][a + 1 + first[0], j])
         d = max(wd.day_of(np.array([rows[k]]), 5)[0], 0)
-        usd, hs = float(u.order[d, cols[k]]), float(np.nan_to_num(hourly.hs[
+        usd, hs = _order(u, d, cols[k]), float(np.nan_to_num(hourly.hs[
             min(24 * (d + 1) - 1, len(hourly.hs) - 1), cols[k]]))
         p = np.concatenate([table[x][s, j] for x in ("open", "high", "low", "close")])
         got, _ = costs.waiting_fill(limit, usd, table["low"][s, j], (table["quote"] - table["buy"]
@@ -374,11 +379,23 @@ def waiting(fine, hourly: wd.Bars, u: wd.Universe, level: str, rows: np.ndarray,
             "waiting_mean": float(np.mean(wait_r)), "immediate_mean": float(np.mean(now_r))}
 
 
+def _order(u: wd.Universe, day: int, col: int) -> float:
+    """The largest order without impact; a new listing without 30 days of volume gets that of a coin
+    at the floor."""
+    usd = float(u.order[day, col])
+    return usd if np.isfinite(usd) else float(BASE["order"]["share_of_volume"]
+                                              * BASE["eligible"]["dollar_volume"])
+
+
 def larger_orders(b: Bench, rows: np.ndarray, picks: np.ndarray) -> float:
     """Extra cost a side of orders of 5,000 USD by the square-root rule, mean over the picks."""
     r, k = np.nonzero(picks)
-    d = np.maximum(wd.day_of(rows[r], b.b.minutes), 0)
-    x = costs.impact(BASE["order"]["beside_usd"], b.u.median_day[d, k], b.u.sigma[d, k]
+    return extra_cost(b.u, wd.day_of(rows[r], b.b.minutes), k)
+
+
+def extra_cost(u: wd.Universe, day: np.ndarray, cols: np.ndarray) -> float:
+    d = np.maximum(day, 0)
+    x = costs.impact(BASE["order"]["beside_usd"], u.median_day[d, cols], u.sigma[d, cols]
                      / np.sqrt(365))
     return float(np.nanmean(x)) if len(x) else np.nan
 

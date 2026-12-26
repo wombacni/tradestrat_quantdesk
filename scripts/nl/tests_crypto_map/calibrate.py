@@ -87,7 +87,7 @@ def everything(w: wd.World, draws: int, seed: int, say=None, keep=False, full=Fa
 
 def confirm(w: wd.World, t: pd.DataFrame, found: dict, draws: int, seed: int, say=None
             ) -> pd.DataFrame:
-    """Every cell inside the price set is computed again with 20,000 deals really drawn."""
+    """Cells near the set are computed again with 20,000 deals really drawn, before it is formed."""
     cells = verdicts.to_confirm(t, all_cells())
     again: dict = {}
     if cells:

@@ -18,7 +18,8 @@ class Result:
     """``samples``: one per reading; the sign of the estimate says which group did better.
     ``net``: short level only, after costs: +1 the group held long, -1 the other one held long.
     ``held``: what a long-only book of either direction buys (kept on request). ``vol``: the same
-    cell read against coins of the same volatility class (none for cells that time a basket)."""
+    cell read against coins of the same volatility class (none for cells that time a basket).
+    ``beside``: the same contrast of the plain return and of the return net of Bitcoin."""
 
     cell: Cell
     samples: list = field(default_factory=list)
@@ -27,6 +28,7 @@ class Result:
     tails: dict = field(default_factory=dict)
     note: str = ""
     vol: stats.Sample | None = None
+    beside: dict = field(default_factory=dict)
 
 
 class Clock:
@@ -50,6 +52,15 @@ class Clock:
         out.kind, out.size, out.month, out.year = self.kind, self.size, self.month, self.year
         out.times, out.unit = None, unit
         return out
+
+
+def by_arm(clock: Clock, unit: np.ndarray, x: np.ndarray, arm: np.ndarray | None) -> stats.Sample:
+    """Values with their units, in one arm or two (-1: left out): an estimate without a placebo."""
+    s = clock.sample()
+    for k in (0, 1) if arm is not None else (0,):
+        at = np.ones(len(x), dtype=bool) if arm is None else arm == k
+        s.add(unit[at], x[at], k)
+    return s
 
 
 # ------------------------------------------------------------------------- groups of a moment
@@ -153,10 +164,11 @@ def matched(key: np.ndarray, size: np.ndarray, key_c: np.ndarray, size_c: np.nda
 
 # -------------------------------------------------------------------------------- moments
 def shifted(clock: Clock, x: np.ndarray, arm: np.ndarray, least: int, runs: int, seed: int,
-            step: int = 1) -> stats.Sample:
+            step: int = 1, finer: np.ndarray | None = None) -> stats.Sample:
     """``x``: one value per moment (of a basket); ``arm``: 0, 1, or -1. The estimate is arm 0 minus
     arm 1. Placebo: the states are moved against the values by a random time (circular, at least
-    ``least`` moments, whole multiples of ``step``)."""
+    ``least`` moments, whole multiples of ``step``). ``finer``: part of a moment x moment, the
+    values as they are 0, 1, ... parts later, so that the states can move by parts of a moment."""
     s = clock.sample()
     ok = np.isfinite(x) & (arm >= 0)
     for k in (0, 1):
@@ -166,14 +178,16 @@ def shifted(clock: Clock, x: np.ndarray, arm: np.ndarray, least: int, runs: int,
     if n <= 2 * least + step or not ok.any():
         return s
     rng = np.random.default_rng([BASE["seed"], seed])
-    lo, hi = least // step, (n - least) // step
+    parts = 1 if finer is None else len(finer)
+    lo, hi = least * parts // step, (n - least) * parts // step
     if 0 < deals_wanted() < hi - lo or not deals_wanted():
         moves = rng.integers(lo, hi, size=deals_wanted() or runs) * step
     else:
         moves = np.arange(lo, hi) * step                    # confirmed: every shift there is
-    good, v, got = np.isfinite(x), np.nan_to_num(x), np.full(len(moves), np.nan)
+    tables = [x] if finer is None else [x, *finer[1:]]
+    tables, got = [(np.isfinite(y), np.nan_to_num(y)) for y in tables], np.full(len(moves), np.nan)
     for r, m in enumerate(moves):
-        a, est = np.roll(arm, m), []
+        (good, v), a, est = tables[m % parts], np.roll(arm, m // parts), []
         for k in (0, 1):
             at = np.flatnonzero(good & (a == k))
             c = np.bincount(clock.unit[at], minlength=clock.size)

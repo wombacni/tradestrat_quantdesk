@@ -7,8 +7,8 @@ Every p-value is the larger of a placebo and a bootstrap over blocks of units.
 The placebo deals a cell's picks again among the coins of the same class at the same moment. The
 mean and the variance over ALL such deals are known in closed form (sampling without replacement;
 for whole coin-days Hoeffding's permutation variance), moments are independent, so the tail is
-taken as normal. Tails are heavy: a cell that enters the false-discovery set is run again inside
-``dealing(20000)``, where the deals are really drawn, and the larger p counts.
+taken as normal. Tails are heavy: inside ``dealing(20000)`` the deals are really drawn. Then the
+larger p counts, or, with ``drawn_alone`` (the map), the drawn deals alone.
 """
 
 from __future__ import annotations
@@ -314,7 +314,59 @@ class Dealer:
 
 def deal_groups(s: Sample, dealer: Dealer, arm: int, unit: np.ndarray, a: np.ndarray, e: np.ndarray,
                 pool: np.ndarray, cls: np.ndarray) -> None:
-    """Groups of a moment: row by row, class by class."""
+    """Groups of a moment: every row and class is one block. Where a row gives one weight to its top
+    group and one to its bottom group, blocks with the same number of coins are drawn together."""
+    top, low = a.max(axis=1, initial=0), a.min(axis=1, initial=0)
+    even = ((a == 0) | (a == top[:, None]) | (a == low[:, None])).all()
+    if not even:
+        return _deal_rows(s, dealer, arm, unit, a, e, pool, cls)
+    if s.drawn is None:
+        s.drawn = np.zeros((2, dealer.runs))
+    n = s.n[unit, arm]
+    share = (np.ones(len(n)) if s.pooled else np.minimum(n, S["events_a_unit"]) / n)
+    for g in np.unique(cls[pool]):
+        k = pool & (cls == g)
+        order = np.argsort(np.where(k, dealer.rng.random(k.shape), 2.0), axis=1)   # coins shuffled
+        x = np.take_along_axis(np.where(k, e, 0.0), order, axis=1)
+        size, up, down = k.sum(axis=1), (k & (a > 0)).sum(axis=1), (k & (a < 0)).sum(axis=1)
+        for m in np.unique(size[up + down > 0]):
+            rows = np.flatnonzero((size == m) & (up + down > 0))
+            _deal_blocks(s.drawn[arm], dealer, x[rows, :m], up[rows], down[rows],
+                         (top * share)[rows], (low * share)[rows])
+
+
+def _deal_blocks(total: np.ndarray, dealer: Dealer, x: np.ndarray, up: np.ndarray, down: np.ndarray,
+                 top: np.ndarray, low: np.ndarray, at_once: int = 256) -> None:
+    """Blocks of one size (blocks x coins in random order): in a deal the first ``up`` places of the
+    permutation make the top group, the last ``down`` the bottom one."""
+    table, m = dealer.table(x.shape[1]), x.shape[1]
+    deal = np.arange(dealer.runs)
+
+    def taken(counts, last):
+        """Number of coins in the group -> place x deal, 1 where the coin at that place is in it."""
+        out, now = {}, np.zeros((m, dealer.runs), dtype=np.float32)
+        for c in range(1, int(counts.max(initial=0)) + 1):
+            now[table[:, m - c if last else c - 1], deal] = 1.0
+            if (counts == c).any():
+                out[c] = now.copy()
+        return out
+    groups = [(up, top, taken(up, False)), (down, low, taken(down, True))]
+    turn = dealer.rng.integers(dealer.runs, size=len(x))
+    for a in range(0, len(x), at_once):
+        s = slice(a, a + at_once)
+        made = np.zeros((len(x[s]), dealer.runs), dtype=np.float32)
+        for counts, weight, places in groups:
+            for c, who in places.items():
+                at = np.flatnonzero(counts[s] == c)
+                if len(at):
+                    made[at] += (x[s][at] * weight[s][at, None]).astype(np.float32) @ who
+        for row, t in zip(made, turn[s], strict=True):
+            total[: dealer.runs - t] += row[t:]
+            total[dealer.runs - t:] += row[:t]
+
+
+def _deal_rows(s, dealer, arm, unit, a, e, pool, cls) -> None:
+    """The same for any weights: row by row, class by class."""
     for t in range(len(a)):
         total = np.zeros(dealer.runs)
         for g in np.unique(cls[t, pool[t]]):
@@ -334,23 +386,33 @@ def deal_picks(s: Sample, dealer: Dealer, arm: int, unit: np.ndarray, e: np.ndar
 
 
 # --------------------------------------------------------------------------------- p-values
-def sides(sample: Sample, kind: str, block: int, draws: int, seed: int) -> dict[int, float]:
+def sides(sample: Sample, kind: str, block: int, draws: int, seed: int,
+          drawn_alone: bool = False) -> dict[int, float]:
     """One-sided p for "above zero" (+1) and "below zero" (-1): the larger of the two ways."""
+    deal, boot = both_ways(sample, kind, block, draws, seed, drawn_alone)
+    return {s: max(deal[s], boot[s]) for s in (1, -1)}
+
+
+def both_ways(sample: Sample, kind: str, block: int, draws: int, seed: int,
+              drawn_alone: bool = False) -> tuple[dict[int, float], dict[int, float]]:
+    """(placebo, bootstrap), each with its one-sided p for +1 and -1. Where deals were really drawn
+    the larger of them and the normal tail counts; ``drawn_alone``: they stand in its place."""
+    none = {1: 1.0, -1: 1.0}
     if not sample.enough(kind):
-        return {1: 1.0, -1: 1.0}
+        return none, none
     est = sample.estimate()
     boot = sample.bootstrap(draws, block, seed)
     if not len(boot):
-        return {1: 1.0, -1: 1.0}
+        return none, none
     mu, sd = sample.placebo()
     known = sample.given is not None or sample.var.any()       # else the bootstrap stands alone
     z = (est - mu) / sd if sd > 0 else 0.0
     deal = {s: float(norm.sf(s * z)) if known else 0.0 for s in (1, -1)}
     drawn = sample.dealt()
-    if drawn is not None:                                      # confirmed: the larger one counts
-        deal = {s: max(deal[s], (1 + (s * drawn >= s * est).sum()) / (1 + len(drawn)))
-                for s in (1, -1)}
-    return {s: max(deal[s], (1 + (s * boot <= 0).sum()) / (1 + len(boot))) for s in (1, -1)}
+    if drawn is not None:
+        got = {s: float((1 + (s * drawn >= s * est).sum()) / (1 + len(drawn))) for s in (1, -1)}
+        deal = got if drawn_alone else {s: max(deal[s], got[s]) for s in (1, -1)}
+    return deal, {s: float((1 + (s * boot <= 0).sum()) / (1 + len(boot))) for s in (1, -1)}
 
 
 def combine(by_reading: list[dict[int, float]], sided: int = 0) -> tuple[float, int]:

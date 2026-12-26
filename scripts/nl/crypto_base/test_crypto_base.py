@@ -191,6 +191,140 @@ def test_an_unfinished_download_is_refused(store):
         tables.build_bars(say=lambda x: None, processes=1)
 
 
+def test_what_is_no_single_coin_is_left_out(store, monkeypatch):
+    """Index and basket perpetuals, stable coins, wrapped forms: in no table, and tables that still
+    hold one are refused."""
+    listed = tables.NOT_COINS
+    assert {"BTCDOM", "DEFI", "FOOTBALL", "BLUEBIRD", "DOTECO", "BKRW", "BETH"} <= listed
+    assert not listed & {"BTC", "ETH", "JUP", "NXM"}
+    quiet = {"say": lambda x: None, "processes": 1}
+    tables.build_bars(**quiet)
+    assert "HOLE" in tables.load("2024-12-31", fine=False).assets
+    monkeypatch.setattr(tables, "NOT_COINS", frozenset({"HOLE"}))
+    with pytest.raises(SystemExit, match="HOLE"):
+        tables.load("2024-12-31", fine=False)
+    tables.build_bars(**quiet)
+    w = tables.load("2024-12-31", fine=False, trim=False)
+    assert "HOLE" not in w.assets and len(w.spot.names) == 6
+
+
+def test_a_perpetual_held_twice_by_the_archive_counts_once(store):
+    """The copy under the symbol plus SETTLED has the same bars; what it has alone stays."""
+    import csv
+    import gzip
+
+    root = store / "ext" / "crypto_archive"
+    path = root / "plan" / "files_A.csv.gz"
+    with gzip.open(path, "rt", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    for r in [r for r in rows if r["symbol"] in ("ETHUSDT", "MATICUSDT") and r["market"] == "um"]:
+        new = {**r, "symbol": r["symbol"] + "SETTLED",
+               "key": r["key"].replace(r["symbol"], r["symbol"] + "SETTLED")}
+        (root / "raw" / new["key"]).parent.mkdir(parents=True, exist_ok=True)
+        (root / "raw" / new["key"]).write_bytes((root / "raw" / r["key"]).read_bytes())
+        rows.append(new)
+        if r["symbol"] == "MATICUSDT" and r["date"] == "2022-05":  # here the plain one has a hole
+            rows.remove(r)
+    with gzip.open(path, "wt", newline="") as fh:
+        w = csv.DictWriter(fh, list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    tables.build_bars(say=lambda x: None, processes=1)
+    um = tables.load("2024-12-31", fine=False, trim=False).um
+    assert not [n for n in um.names if n.startswith("ETHUSDTSETTLED")]
+    for coin in ("ETH", "MATIC"):
+        mine = [i for i, n in enumerate(um.names) if n.startswith(coin)]
+        assert (um.traded[:, mine].sum(axis=1) <= 1).all()
+    copy_, plain = (um.names.index(x) for x in ("MATICUSDTSETTLED/MATIC/0", "MATICUSDT/POL/0"))
+    assert um.first[copy_] == um.last[plain] + 1
+
+
+def _step(store, tier, symbol, month):
+    """The raw file of one spot month."""
+    name = f"{symbol}-{'1h' if tier == 'A' else '5m'}-{month}.zip"
+    return next((store / "ext" / "crypto_archive" / "raw" / "data" / "spot").rglob(name))
+
+
+def test_five_minute_tables_are_cut_again_when_a_file_arrives_later(store, monkeypatch):
+    """Built with a hole (--allow-missing), then the file comes: the coin is cut again."""
+    quiet = {"say": lambda x: None, "processes": 1}
+    path = _step(store, "B", "BTCUSDT", "2022-05")
+    body = path.read_bytes()
+    path.unlink()
+    monkeypatch.setattr(tables, "REQUIRE_ALL", False)
+    tables.build_bars(**quiet)
+    tables.build_fine(**quiet)
+    row = int((pd.Timestamp("2022-05-20") - tables.START["spot"]) / pd.Timedelta("5min"))
+    k = tables.fine_coins("spot").index("BTCUSDT/BTC/0")
+
+    def trades():
+        return np.load(tables.folder() / "spot_5" / "trades.npy", mmap_mode="r")[k, row]
+    assert trades() == 0
+    path.write_bytes(body)
+    tables.build_fine(**quiet)
+    assert trades() > 0
+
+
+def test_a_loud_new_listing_gets_a_spread_although_it_never_clears_the_floor():
+    """K3 buys it after a day or a week; without 5-minute bars it would trade at no spread."""
+    w = fake.world(5, coins=40, start="2020-01-01", end="2020-06-30", traps=())
+    b = w.spot
+    i = int(np.flatnonzero(b.first > 24 * 25)[0])
+    d = b.first[i] // 24
+    for k in ("quote", "buy", "trades"):
+        getattr(b, k)[24 * (d + 8):, i] = 0                        # loud for a week, then dead
+    b.quote[24 * d: 24 * (d + 8), i] = 9e6 / 24
+    b._cache.clear()
+    w.universe = {}
+    assert not wd.universe(w)["spot"].before_flags[:, i].any()
+    assert i in tables.wanted_coins(w)["spot"]
+
+
+def test_the_drawn_list_is_that_of_the_tables(store):
+    """A list of the old rule is refused, and what the tests read is hashed with the tables."""
+    from crypto_base.tables import ca
+
+    tables.build_bars(say=lambda x: None, processes=1)
+    before = tables.version()
+    assert tables.drawn_assets(["BTC"]) == {}                      # nothing cut yet
+    with pytest.raises(ca.Stop, match="not drawn by the rule"):
+        tables.build_drawn(say=lambda x: None, processes=1)
+    pd.DataFrame({"year": [2022], "symbol": ["BTCUSDT"], "group": ["large"]}).to_csv(
+        tables.folder() / "drawn.csv", index=False)
+    assert tables.drawn_assets(["BTC", "ETH"])[2022].tolist() == [True, False]
+    assert tables.version() != before
+
+
+def test_values_beside_the_bars_wait_for_their_stamp_and_know_nothing_later():
+    times = tables.grid("um", 5)[:600]
+    stamps = pd.Series(times[:500])
+    x = np.arange(500, dtype=float)
+    got = tables.held(times, stamps, x)
+    assert np.isnan(got[0]) and got[1] == 0 and got[300] == 299    # five minutes after the stamp
+    assert np.isnan(got[-1])                                       # an hour old at most
+    y = np.where(np.arange(500) > 250, -1.0, x)
+    np.testing.assert_array_equal(got[:252], tables.held(times, stamps, y)[:252])
+
+
+def test_the_spread_of_an_hour_knows_nothing_later(tmp_path, monkeypatch):
+    monkeypatch.setattr(tables, "folder", lambda: tmp_path)
+    b = fake.world(3, coins=6, start="2020-01-01", end="2020-02-29").spot
+    rng = np.random.default_rng(0)
+    gap = rng.random((6, len(b.times) * 12)).astype(np.float32) / 100
+    day = rng.random((6, len(b.times) // 24)).astype(np.float32) / 100
+
+    def table(gap, day):
+        tables.hourly_spreads(b, list(range(6)), {"gap": gap, "hs_day": day}, tmp_path)
+        return np.load(tmp_path / "spot_60" / "hs.npy")
+    a, row = table(gap, day), 24 * 40 + 9
+    late_gap, late_day = gap.copy(), day.copy()
+    late_gap[:, (row + 1) * 12:] *= 9
+    late_day[:, 40:] *= 9                                          # day 40 has not ended
+    c = table(late_gap, late_day)
+    np.testing.assert_array_equal(a[:, : row + 1], c[:, : row + 1])
+    assert not np.array_equal(a, c)
+
+
 def test_a_checked_rename_is_joined():
     cfg = {"renames": [{"symbol": "AUSDT", "asset": "X", "verified": True},
                        {"symbol": "BUSDT", "asset": "X", "verified": True}]}
@@ -489,6 +623,32 @@ def test_the_closed_form_placebo_equals_drawn_deals():
     assert np.quantile(slow, q) == pytest.approx(np.quantile(fast, q), abs=0.25 * fast.std())
 
 
+def test_blocks_drawn_together_are_those_drawn_one_by_one():
+    """The quick way of dealing groups gives the distribution of the plain one."""
+    rng = np.random.default_rng(5)
+    rows, coins = 300, 60
+    e = np.exp(rng.standard_t(4, (rows, coins))) / 50
+    cls = np.where(np.arange(coins) < 15, 0, np.where(np.arange(coins) < 35, 1, 2))
+    cls, pool = np.tile(cls, (rows, 1)), rng.random((rows, coins)) < 0.8
+    t = rd.tiles(rng.random((rows, coins)), pool)
+    a = (t == 4) / (t == 4).sum(axis=1)[:, None] - (t == 0) / (t == 0).sum(axis=1)[:, None]
+    unit = np.arange(rows) // 6
+    got = []
+    for f in (stats.deal_groups, stats._deal_rows):
+        with stats.dealing(20000):
+            s, d = stats.Sample(50, np.zeros(50, int)), stats.Dealer(4)
+            s.add(unit, (a * np.where(pool, e, 0)).sum(axis=1), 0, *stats.deal_moments(
+                a, e, pool, cls))
+            f(s, d, 0, unit, a, e, pool, cls)
+        got.append(s.dealt())
+        mu, sd = s.placebo()
+        assert got[-1].mean() == pytest.approx(mu, abs=0.03 * sd)
+        assert got[-1].std() == pytest.approx(sd, rel=0.02)
+        assert np.abs(np.corrcoef(got[-1][:-1], got[-1][1:])[0, 1]) < 0.03
+    q = [0.001, 0.01, 0.1, 0.5, 0.9, 0.99, 0.999]
+    assert np.quantile(got[0], q) == pytest.approx(np.quantile(got[1], q), abs=0.15 * sd)
+
+
 def test_drawn_deals_are_as_good_as_independent():
     """The shared table of permutations must not tie the deals of one block to those of another."""
     rng = np.random.default_rng(3)
@@ -508,6 +668,12 @@ def test_the_larger_p_counts_once_deals_are_drawn():
     s = sample(np.full(60, 1.0), np.full(60, 3))
     s.given = (0.0, 0.2)                                         # closed form: five deviations
     before = stats.sides(s, "week", 4, 2000, 1)[1]
+    s.drawn = np.full(999, 0.0)                                  # a thin tail
+    assert stats.sides(s, "week", 4, 2000, 1, drawn_alone=True)[1] == pytest.approx(1 / 1000)
+    s.given = (0.0, 0.9)                                         # the formula sees next to nothing
+    assert stats.sides(s, "week", 4, 2000, 1)[1] > 0.1           # and the larger p counts, but for
+    assert stats.sides(s, "week", 4, 2000, 1, drawn_alone=True)[1] == pytest.approx(1 / 1000)
+    s.given = (0.0, 0.2)
     s.drawn = np.r_[np.zeros(950), np.full(50, 2.0)]             # heavy tail: one deal in twenty
     after = stats.sides(s, "week", 4, 2000, 1)[1]
     assert before < 0.001 and after == pytest.approx(51 / 1001)
@@ -613,6 +779,22 @@ def test_one_factor_moves_almost_everything(world):
     c = np.corrcoef(r.T)
     assert np.median(c[np.triu_indices(len(c), 1)]) > 0.2
     assert pd.Series(world.spot.past(1)[:, 0]).kurt() > 2                 # heavy tails
+
+
+def test_the_wandering_trap_ties_twins_whose_spread_never_comes_back():
+    r = {}
+    for on in (True, False):
+        traps = [t for t in fake.TRAPS if on or t != "wandering"]
+        k = fake.Maker(3, coins=60, start="2020-01-01", end="2021-12-31", traps=traps)
+        x = np.concatenate([k.returns(m)[0] for m in range(len(k.cuts) - 1)])
+        x = x - k.market[:, None] * k.beta
+        a, b = x[:, 0::2], x[:, 1::2]
+        r[on] = np.mean([np.corrcoef(a[:, i], b[:, i])[0, 1] for i in range(30)])
+        gap = np.cumsum((a - b).reshape(-1, 24, 30).sum(axis=1), axis=0)
+        # a walk: the gap of a day says nothing about its next change
+        c = np.mean([np.corrcoef(gap[:-1, i], np.diff(gap[:, i]))[0, 1] for i in range(30)])
+        assert abs(c) < 0.12
+    assert r[True] > 0.6 > 0.4 > r[False]
 
 
 def test_an_unknown_trap_or_effect_is_refused():

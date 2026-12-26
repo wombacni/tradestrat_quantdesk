@@ -73,10 +73,15 @@ XRP, XMR, BCH, ETC, DASH, ZEC, EOS) to the same day, and of 29 smaller coins fro
 *Development:* to 31 December 2024, every outcome window ends by then. *Locked and unopened:* 1 January 2025 to 24 December 2026. The archive comes in
 files named by month or day. **The loader refuses any file dated 2025 or later before it opens it,** and the development tables are cut from the raw
 files dated 2024 or earlier alone. The downloader's `prepare` step is skipped: it writes the whole life of a coin into one file, locked years
-included. The version code of the plan is a hash over the development tables.
+included. The version code of the plan is a hash over the development tables, the list of coins and the list of drawn coins they were cut with.
 
-*Identity.* A coin is `asset` plus `segment` of the prepared tables: a hole above five days, or a reused ticker such as LUNA after May 2022, starts a
+*Identity.* A coin is a symbol with its `asset` and `segment`, worked out from the raw files up to 2024: a hole above five days, or a reused ticker such as LUNA after May 2022, starts a
 new coin. No return is computed across a rename the config marks as unverified: the old coin ends, the new one begins.
+
+*Not a coin.* Left out of the universe, the market series and every test: perpetuals on an index or a basket (BTCDOM, DEFI, FOOTBALL, BLUEBIRD,
+DOTECO), stable coins and state money, and wrapped or staked forms of a coin that trades here itself (BETH). The list stands in
+`crypto_base.yaml` with its rule; it was drawn once from all 1,768 series of the archive's listing, and what each product is comes from memory.
+Leveraged tokens (50, UP, DOWN, BULL, BEAR), stable coins and shares were already dropped by the downloader's config.
 
 *Eligible.* Decided once a day at 00:00 UTC from bars that have ended, for spot and perpetuals separately, in force until the next 00:00:
 1. a daily bar on each of the last 30 days, and a trade in the last hour;
@@ -171,7 +176,8 @@ bp is the headline and the condition of every pass; 5 bp is what the short level
 bar says what buyers and sellers who crossed the spread paid on average: buyers taker_buy_quote / taker_buy_base; sellers (quote_volume -
 taker_buy_quote) / (volume - taker_buy_base). Half the gap over the close, median over the day's 5-minute bars, is the half-spread. Floor: half of the
 smallest price step of the day, and 0.5 bp. The charge at a fill is the larger of the median of the last 30 days and the value of the last 12 ended
-bars, so stress is priced as stress.
+bars, so stress is priced as stress. New listings that clear the floor in their first week only (K3) get 5-minute bars and a
+half-spread as well.
 - *Weakness:* inside a bar buyers cluster while the price rises, which bends the gap. On made-up bars with known spreads of 2 to 50 bp the estimate
   must lie within a factor of 1.5; if not, the larger of it and the high-low estimate of Abdi and Ranaldo (from memory) is used for all coins.
 - *Checks beside:* the high-low estimates of Corwin and Schultz and of Abdi and Ranaldo, which take volatility for spread; from 2023 the depth within
@@ -186,7 +192,8 @@ volume, factor 1, from memory). At the floor that adds about 20 bp a side.
 2. **Waiting (limit):** a buy order at the close of the bar before the fill bar, valid for 3 bars (short), 4 hours (middle) or 1 day (long). Filled
    only by trading *below* the limit, by the larger of one price step and 1 bp, and not in the first 5-minute bar. In each such bar at most 10% of
    what sellers sold in it, until the order is full. The rest expires and earns zero; the average is over all orders *placed*, so missed winners
-   count. Fees: 2, 10, 15 bp instead of 5, 10, 25. No spread on entry; exits are always immediate.
+   count. Fees: 2, 10, 15 bp instead of 5, 10, 25. No spread on entry; exits are always immediate. A new listing without 30 days of volume
+   gets the order of a coin at the floor, USD 500.
 
 *Funding* is charged at every funding time inside the holding period, at the archive's rate, on both sides of every comparison. *Shorts* exist on
 perpetuals only, are shown beside, and **never count for a pass**. *Idle cash* earns nothing (USDT); T-bills are deducted in Sharpe ratios.
@@ -208,7 +215,8 @@ the perpetual. **The exception is a state,** which may come from the other marke
 or a date from perpetuals: the three of D (funding, open interest), the overlays O4, O5 and with them O6 on both bases (6 risk tests), and the two of
 K3 on the first perpetual of a coin (its date). The size class counts the volume of both markets for every cell.
 
-Beside, for every cell: f as it is, and net of beta times Bitcoin. *Groups* are fifths of the eligible coins of the moment (at least 20 eligible, 5 a
+Beside, for every price cell and without a verdict: the same contrast in f as it is and in f net of beta times Bitcoin (events: the events alone,
+without matched moves; T1: the rule's own daily return; short level: before costs). *Groups* are fifths of the eligible coins of the moment (at least 20 eligible, 5 a
 group; inside the small class alone 15 and 3); "top minus bottom" is the test, and the group expected to do better is the long-only form.
 
 *Estimate.* Readings are averaged within a unit (day, week, month). A unit counts with its number of events, at most ten, so that neither one crash
@@ -219,9 +227,11 @@ whole coin-day changes hands), and (b) a bootstrap over blocks of units, 10,000 
 and both must point the same way. Two-sided unless said: twice the smaller side. Fewer than 100 events, or 60 days, 30 weeks or 24 months with events
 (in each arm of a difference): p = 1, still counted.
 
-*The placebo is computed, then confirmed.* The mean and the variance over **all** deals have a closed form; with a normal tail they give the working
-p-value. Tails are heavy, so every cell that enters the false-discovery set is run again with **20,000 deals really drawn**, for that cell alone. The
-larger of the two p-values counts, and the set is formed again, once, with the confirmed values.
+*The placebo is computed, then drawn.* The mean and the variance over **all** deals have a closed form; with a normal tail they give the working
+p-value. That tail errs both ways: where returns are skewed it is up to twelve times too small for gains after events and far too large for falls. So
+**before the set is formed** every cell whose computed p lies below 0.2 in a direction is run again with **20,000 deals really drawn**, and the drawn
+p stands in place of the computed one, in both directions. The set is then formed once. Left out are directions whose bootstrap alone, doubled,
+exceeds 0.10: whatever the deals say, they cannot enter the set nor change it. The smallest two-sided p is 0.0001; a lone cell needs 0.00065.
 
 | Families | What the placebo does |
 |---|---|
@@ -229,7 +239,7 @@ larger of the two p-values counts, and the set is formed again, once, with the c
 | K3 | a random eligible middle or small coin at the same moment |
 | P2 | every coin gets a random partner of its size class each month |
 | K6, small minus large | small and large coins are dealt again among both |
-| D, K1 | these choose moments: the states are moved in time against the returns |
+| D, K1 | these choose moments: the states are moved in time against the returns. D by whole hours: about 60,000 places from 2018 to 2024, of which 20,000 are drawn (by days there were 2,500, too few for a lone cell to pass) |
 | K4 | the clock labels are dealt again inside the day (inside the week for the weekend) |
 | T1, R | none: the block bootstrap stands alone |
 
@@ -253,7 +263,7 @@ used, spot on M and L (P too); the other market beside, without being called a c
 
 | Cells | Definition | Readings | Count |
 |---|---|---|---|
-| **T1** each coin's own trend | long while the close is above the close n days ago, n = 7, 14, 28, 56, 112; weight 1/N times min(1, 60%/sigma); all eligible coins without Bitcoin and Ether. Return minus that of holding the same coins at the same average exposure; one-sided | book difference | L 5 |
+| **T1** each coin's own trend | long while the close is above the close n days ago, n = 7, 14, 28, 56, 112; weight 1/N times min(1, 60%/sigma); all eligible coins with n days of history on the day, without Bitcoin and Ether. Return minus that of holding the same coins at the same average exposure; one-sided | book difference | L 5 |
 | **T2** strength between coins | top minus bottom fifth by past return. M: n = 24 h, 72 h with H = 12 h, 24 h, 3 d. L: n = 7, 14, 28, 56 days with H = 7, 14, 28 | e1, eb | M 6, L 12 |
 | **T3** strength against Bitcoin | the same by return minus beta times Bitcoin's, n = 7, 28 days, H = 7, 14, 28; and the filter: the same spread (H = 7) while Bitcoin is above its 50-day mean minus while below, n = 7, 28 | e1, eb | L 6 + 2 |
 | **T4** short momentum | n = 15 min, 1 h, 4 h with H = 15 min, 1 h, 4 h | e1, eb | S 9 |
@@ -380,7 +390,7 @@ T1, K1 and K4 time a basket instead of choosing coins: in points 3 and 4 they ar
 K4: small class only); the first K6 cell with all coins at the same average exposure. The three tests of family D cannot pass as a book; they can be a warning.
 
 Words: **passes**; **pattern without a tradable gain** (1 to 3 only); **warning** (1 to 3, but the finding is what to avoid or to sell short);
-**open** (the rest). "Open" is reported as "not shown with these data and tools", with the smallest effect that could have been seen. An effect found
+**too few** (fewer events or months than section 4 asks for: counted at p = 1, the limit is not relaxed); **open** (the rest). "Open" is reported as "not shown with these data and tools", with the smallest effect that could have been seen. An effect found
 only in the small class outside family K is described and may become a new plan; it does not pass here.
 
 An overlay of family R passes if it is in its set of 12 on both bases, its return after 10 bp is at least that of its base at equal average exposure
@@ -402,10 +412,10 @@ Made-up panels at real size, with nothing linked to later returns: **60 panels**
 | volume and volatility follow the hour | time cells and surges | surges against the coin's own 30 days |
 | buying and price rise together in the same bar | flow looks predictive | nothing of the fill bar enters a signal |
 | made volume | false surges | the filters of section 1 |
-| any wandering spread looks stretched and then tame | pairs seem to come back | z from data to t only; random partners as placebo; panels with spreads that are random walks |
+| any wandering spread looks stretched and then tame | pairs seem to come back | z from data to t only; random partners as placebo; panels with twins that move closely together and whose spread is a random walk |
 
 *Limits.* (1) At most 8% of all p-values below 0.05; for the short level the same before costs, since a cost hides a bias. (2) At most 15% of panels
-with a cell inside the price family's set, after confirmation. Made-up panels for S and for M and L are different ones: cells that a panel has no
+with a cell inside the price family's set, after the drawn deals. Made-up panels for S and for M and L are different ones: cells that a panel has no
 tables for stand at p = 1, and the k-th panels of both kinds are also read together. The 12 risk tests have the same limit. (3) *Traps:* 10 panels for
 each trap alone (5 on S). One limit for all looks together, a look being one cell family under one trap: the largest |t| of its mean estimate must stay
 under what a clean set exceeds in 5% of cases. With 390 looks that is |t| = 6.4 on 10 panels and 14.5 on 5. (4) *Beta:* calm minus volatile coins (fifths by
@@ -435,7 +445,8 @@ the large move; a pull that closes half of a twin spread in one or in three days
   before the engine; among cells the one with the smallest p-value of point 4 of section 6.
 - **A trend rule or a drawdown overlay** (T1, family R, or a book that mostly times the market) needs more than the locked read, because 2025 and 2026
   are known for it: a period on a paper account, with its length and what would end it fixed before it starts.
-- *Condition of a proposal, by the owner's wish:* at least 24 round trips a year and no flat spell above 60 days. Overlays are exempt: they hold coins
+- *Condition of a proposal, by the owner's wish:* at least 24 round trips a year and no flat spell above 60 days. A round trip is one
+  position in one coin, from its entry to its exit; adding to it or cutting it is none. Overlays are exempt: they hold coins
   most of the time.
 - **Nothing passes:** "not shown with these data and tools". The locked years stay closed. No threshold is tuned on the result; a changed definition
   is a new version (A13).
@@ -451,10 +462,10 @@ the large move; a pull that closes half of a twin spread in one or in three days
 - Twins are a rough tie: size and listing date say little about what a coin does. No history of sectors exists for the dead ones.
 - The locked read, if it comes, has 723 days: it can show that a rule broke, hardly that it works.
 
-**Size and time** (measured on made-up markets, one laptop). A panel of 150 coins takes about 1 minute for M and L and 2 for S; the full noise check has
-370 panels: 4 to 5 hours with two processes. A market with 220 to 270 eligible coins a day took 4.5 minutes and 12 GB for M and L (accepted), 5.5
-minutes and 6 GB for S; the whole run, with books and variants, should stay under one hour. Confirming a cell with 20,000 drawn deals takes up to a
-minute. Cutting the tables: about an hour (not measured), about 12 GB. **Every test uses 5-minute bars or longer.** One-minute resolution enters in
+**Size and time** (measured on made-up markets, one laptop). A panel of 150 coins takes about 1.6 minutes for M and L, drawn deals
+included, and 2.3 for S; the full noise check has 370 panels: about 5 hours with two processes. A market with 220 to 270 eligible coins a day took 4.5 minutes and 12 GB for M and L (accepted), 5.5
+minutes and 6 GB for S; the whole run, with books and variants, should stay under one hour. Drawing 20,000 deals takes 24 to 80
+seconds for the 7 to 25 cells of a panel that need it. Cutting the tables: about an hour (not measured; the hourly part took 36 seconds), about 31 GB for the 5-minute part. **Every test uses 5-minute bars or longer.** One-minute resolution enters in
 two places only, because the drawn tables are stored that way: **B6** (last depth picture of each minute) and **B7** (trades by size); both are
 summed or read at 5-minute marks. The waiting order is checked on 5-minute bars.
 
@@ -486,3 +497,10 @@ same code and settings at full size.
 | 14 | signal and return from one market | the same, except for states and dates (list in section 4) | funding and open interest exist for perpetuals only |
 | 15 | trades and depth drawn to 2026 | 2021 to 2024 | the draw reads the volumes of its year; the locked years stay closed until the owner opens them |
 | 16 | tier C pulled in one go | in batches of at most 40 GB, every table checked against the rows of its zip, the zip then deleted | disk space |
+| 17 | states of D moved by days | moved by hours | 2,500 places gave a smallest p of 0.0008; a lone cell needs 0.00065 |
+| 18 | index perpetuals in the universe | left out, with BKRW and BETH, by a list | an index is no coin; three of them were above the floor for 330 to 747 days |
+| 19 | T1 against all eligible coins | against those with n days of history | a coin the rule could never hold was in the comparison |
+| 20 | drawn deals for cells inside the set, the larger p counts (row 1) | for every cell with a computed p below 0.2 in a direction, before the set is formed; the drawn p counts | the normal tail hid falls after events |
+| 21 | trades counted as entries | as round trips of a position | one meaning |
+| 22 | the trap "wandering spread" was a switch without effect | twins move closely together, their spread is a random walk | the trap was named and not built |
+| 23 | a perpetual the archive holds twice counted twice (BNX, TLM in 2022) | once | the copy carries the ending SETTLED |

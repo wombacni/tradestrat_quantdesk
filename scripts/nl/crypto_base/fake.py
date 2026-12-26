@@ -5,7 +5,7 @@ return is its beta times a constant market drift. What they do hold are the trap
 (``TRAPS``): prices that jump between bid and ask, thin coins with old prices, unequal volatility,
 unequal betas in a rising market, coins that trade more after a rise and so change class, volatility
 in clusters, a daily clock, buying that goes with the price inside the same bar, made volume, and
-spreads between related coins that are random walks. One factor moves almost everything, tails are
+twins whose spread is a random walk. One factor moves almost everything, tails are
 heavy, coins are born, die, and sometimes crash first.
 
 ``Maker`` draws month by month from seeded streams, so 5-minute bars need not be kept in memory:
@@ -139,6 +139,8 @@ class Maker:
         g = rng.standard_normal((rows, SECTORS), dtype=np.float32)
         tail = np.exp(0.45 * rng.standard_normal((rows, n), dtype=np.float32) - 0.45**2)
         gap = None
+        if "wandering" in self.traps:                 # twins move closely together, their spread is
+            z[:, 1::2] = 0.6 * z[:, 1::2] + 0.8 * z[:, 0::2][:, : n // 2]        # a random walk
         if "pull" in self.effects:                    # twins share everything but a closing gap
             z[:, 1::2] = z[:, 0::2][:, : n // 2]
             tail[:, 1::2] = tail[:, 0::2][:, : n // 2]

@@ -6,8 +6,8 @@ base: crypto_base.yaml
 # Places where the first draft was silent, contradicted itself or could not be done as written, and what the lead
 # ruled on 25 Dec 2026 (plan, "Rulings before the freeze"). The run refuses while a `ruling` is empty.
 open_points:
-  R1_placebo:     {ruling: "ok", now: "mean and variance over all deals, normal tail; every cell inside the set is confirmed by 20,000 drawn deals, the larger p counts, the set is formed again once"}
-  R2_nulls:       {ruling: "ok", now: "D, K1: states shifted in time; K4: clock labels dealt again inside the day or week; first K6 cell: small and large dealt again among both; T1 and R: block bootstrap alone"}
+  R1_placebo:     {ruling: "ok", now: "mean and variance over all deals, normal tail; where that tail lies below 0.2 in a direction, 20,000 deals are really drawn before the set is formed and stand in its place, both tails"}
+  R2_nulls:       {ruling: "ok", now: "D, K1: states shifted in time (D by whole hours); K4: clock labels dealt again inside the day or week; first K6 cell: small and large dealt again among both; T1 and R: block bootstrap alone"}
   R3_trap_limit:  {ruling: "ok", now: "one limit for all looks together: exceeded by a clean set in 5% of cases"}
   R4_two_panels:  {ruling: "ok", now: "cells a made-up panel has no tables for stand at p = 1; and once for paired panels"}
   R5_geometry:    {ruling: "ok", now: "every case counts once, nodes above and below in equal parts, comparison with the mirror point"}
@@ -21,6 +21,7 @@ open_points:
   R8b_trade_size: {ruling: "ok", now: "the filter on odd trade sizes looks at the small class alone"}
   R9_beta:        {ruling: "ok", now: "beta drawn a quarter of the way to 1; a passing cell keeps its sign against coins of its volatility class; gate: the calm-coin sort over all noise panels within 2 bp a day"}
 
+confirm_below: 0.20                        # the formula's p of a direction below it: deals are drawn
 months_of_volume_filter: [B1, B2, B3, B3L, B5, B7, K5, G]   # Bitcoin leaves these in its zero-fee months
 
 cells:                                     # n: look-back; h: holding time; units m, h, d

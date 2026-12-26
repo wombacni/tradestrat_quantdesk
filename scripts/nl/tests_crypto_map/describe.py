@@ -54,7 +54,8 @@ def variants(w: World, cells: list[Cell], found: dict, say=None) -> pd.DataFrame
     if w.short is not None:
         for name, more in (("headline", {}), ("early_fill_upper_bound", {"early": True}),
                            ("with_flagged_coins", {"flagged": True}),
-                           ("calm_after_standstill", {"calm": True})):
+                           ("calm_after_standstill", {"calm": True}),
+                           ("half_lost", {"end": "half_lost"})):
             for k, r in short.run(w, price, found.get("short"), **more).items():
                 out[k][name] = r.samples[0].estimate()
     return pd.DataFrame(out.values())
@@ -205,8 +206,13 @@ def passing(w: World, t: pd.DataFrame, results: dict, run, draws: int, panel=Non
             if not run.picks.get(c.name) and c.family not in ("K1", "K4"):
                 out.append({"cell": c.name, "note": "no picks"})
                 continue
-            path, market, more = _short_book(run, c, side), "um", {}
+            path, market = _short_book(run, c, side), "um"
             at, k = _short_picks(run, c, side)
+            run.end = "half_lost"
+            harsh = _short_book(run, c, side)
+            run.end = "last_close"
+            more = {"half_lost_a_year": float(harsh.net().mean() * 365),
+                    "extra_cost_5000_usd": books.extra_cost(run.u, wd.day_of(at, 5), k)}
             wait = books.waiting(w.short, w.um, run.u, "short", at, k, c.h * 5)
         if (market, c.level) not in four:
             four[market, c.level] = books.four_books(w, market, c.level)
@@ -219,12 +225,33 @@ def passing(w: World, t: pd.DataFrame, results: dict, run, draws: int, panel=Non
         own = books.owner_measure(path.net(), whole, draws)
         row |= {f"owner_{k}": v for k, v in own.items()}
         row |= _in_dollars(w, path)
-        books.through_bench(path, c.name, c.level, panel, team, register, w.usdt)
-        row["passes"] = bool(row["pays"] and row["adds"])
+        row |= _booked(path, c, panel, team, register, w)
+        row["passes"] = bool(row["pays"] and row["adds"] and not row["ruin"])
+        row |= _enough_chances(row)
         out.append(row)
         if say:
             say(f"  book of {c.name}: pays {row['pays']}, adds {row['adds']}")
     return pd.DataFrame(out)
+
+
+def _booked(path, c: Cell, panel, team, register, w: World) -> dict:
+    """The register row of a book. The bench stops at an account that is lost (a book of a few
+    minutes can pay half its value a day in costs; the row is written then too): that fails the
+    book, not the run."""
+    from bench.engine import Ruin
+
+    try:
+        books.through_bench(path, c.name, c.level, panel, team, register, w.usdt)
+    except Ruin as e:
+        return {"ruin": str(e)}
+    return {"ruin": ""}
+
+
+def _enough_chances(row: dict) -> dict:
+    """The owner's condition for a proposal (plan, section 9). It decides no verdict."""
+    o = CONFIG["owner"]
+    return {"often_enough": bool(row["round_trips_a_year"] >= o["round_trips"]),
+            "never_long_flat": bool(row["longest_flat_days"] <= o["flat_days"])}
 
 
 def _in_dollars(w: World, path) -> dict:
@@ -301,7 +328,8 @@ def _trend_book(w: World, one, r, draws, panel, team, register) -> dict:
         k = trend.LAG - 1                                  # filled a day after the decision
         return books.Path(days, trend.earned(weights, ret)[at], turn[at - k], spread[at - k],
                           np.zeros(len(at)), weights.sum(axis=1)[at - trend.LAG],
-                          int(((weights > 0) & (drift <= 0)).sum()))
+                          int(((weights > 0) & (drift <= 0)).sum()),
+                          round_trips=int(((weights <= 0) & (drift > 0)).sum()))
     rule, whole = path(got["weights"]), path(got["full"])
     share = rule.exposure.mean() / whole.exposure.mean()
     rule.compare = whole.net() * share                       # the same coins, same exposure
@@ -312,12 +340,13 @@ def _trend_book(w: World, one, r, draws, panel, team, register) -> dict:
     row |= {f"owner_{k}": v for k, v in books.owner_measure(rule.net(), whole.net(),
                                                             draws).items()}
     row |= _in_dollars(w, rule)
-    books.through_bench(rule, c.name, "long", panel, team, register, w.usdt)
-    return row | {"passes": bool(row["pays"] and row["adds"])}
+    row |= _booked(rule, c, panel, team, register, w)
+    return row | {"passes": bool(row["pays"] and row["adds"] and not row["ruin"])} \
+        | _enough_chances(row)
 
 
 def verdict_words(t: pd.DataFrame, held: pd.DataFrame) -> pd.DataFrame:
-    """passes, pattern without a tradable gain, warning, open."""
+    """passes, pattern without a tradable gain, warning, open, too few (counted at p = 1)."""
     t = t.copy()
     good = set(held.loc[held["passes"].fillna(False).astype(bool), "cell"]) \
         if "passes" in held else set()
@@ -326,6 +355,8 @@ def verdict_words(t: pd.DataFrame, held: pd.DataFrame) -> pd.DataFrame:
     def word(r):
         if r.control != "price":
             return ""
+        if not r.enough:
+            return "too few"
         if not (r.in_set and r.steady):
             return "open"
         return "passes" if r.cell in good else "warning" if r.cell in warn else \

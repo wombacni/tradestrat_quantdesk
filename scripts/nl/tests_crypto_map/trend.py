@@ -47,11 +47,12 @@ def earned(w: np.ndarray, ret: np.ndarray) -> np.ndarray:
 
 # --------------------------------------------------------------------------------------- T1
 def trend_weights(d: Bars, u: Universe, n: int, coins: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """(rule, the same coins and sizing without it). ``coins``: which columns take part."""
-    use = u.eligible & coins[None, :] & np.isfinite(u.sigma) & (u.sigma > 0)
+    """(rule, the same coins and sizing without it): eligible coins with n days of history on both
+    sides. ``coins``: which columns take part."""
+    past = d.past(n)                                 # a coin without n days could never be held
+    use = u.eligible & coins[None, :] & np.isfinite(u.sigma) & (u.sigma > 0) & np.isfinite(past)
     size = np.where(use, np.minimum(1.0, C["T1"]["target"] / np.where(use, u.sigma, 1.0)), 0.0)
     size = size / np.maximum(use.sum(axis=1), 1)[:, None]
-    past = d.past(n)
     return np.where(np.nan_to_num(past) > 0, size, 0.0), size
 
 
@@ -84,6 +85,13 @@ def own_trend(w: World, c: Cell, leave: tuple = ("bitcoin", "ether"), market="sp
         a, b = gap(u.cls == g)
         s.add_class(clock.unit, (a - b)[days], 0, g)
     out.samples = [s]
+    btc = d.col(w.code(BASE["bitcoin"]))
+    lead = np.zeros(len(ret))
+    if btc >= 0:
+        lead[LAG:] = (rule * u.beta_btc).sum(axis=1)[:-LAG] * ret[LAG:, btc]
+    alone = earned(rule, ret)
+    out.beside = {k: ms.by_arm(clock, clock.unit, y[days], None)
+                  for k, y in (("raw", alone), ("net_of_bitcoin", alone - lead))}
     if keep:
         out.held = {"rule": x[days], "same_exposure": y[days], "whole": earned(whole, ret)[days],
                     "times": clock.times, "weights": rule, "full": whole}
@@ -308,6 +316,7 @@ def warnings_(w: World, cells: list[Cell], keep=False) -> dict[str, ms.Result]:
     """Seven days of P1 after crowded days minus other days."""
     d, u = w.days_of(w.spot), wd.universe(w)["spot"]
     crowd, out = crowding(w), {}
+    btc = d.col(w.code(BASE["bitcoin"]))
     rows = rd.signal_rows(d, "long")
     v = rd.View(d, u, "long", rows)
     clock = ms.Clock(d.times[rows], "long")
@@ -318,7 +327,27 @@ def warnings_(w: World, cells: list[Cell], keep=False) -> dict[str, ms.Result]:
         a, b = crowd["O4"][rows], crowd["O5"][rows]
         state = {"O4": a, "O5": b, "both": a * b}[c.of["state"]]
         arm = np.where(np.isfinite(state), np.where(state == 1, 0, 1), -1)
-        out[c.name] = ms.Result(c, [ms.shifted(clock, x, arm, 28, 500, 7)])
+        finer = by_the_hour(w.spot, large, enough, rows, c.h)
+        out[c.name] = ms.Result(c, [ms.shifted(clock, x, arm, 28, 500, 7, finer=finer)])
+        net = np.where(enough, rd.market_mean(v.net_of_bitcoin(c.h, btc), large), np.nan)
+        out[c.name].beside = {k: ms.by_arm(clock, clock.unit, y, arm)
+                              for k, y in (("raw", x), ("net_of_bitcoin", net))}
+    return out
+
+
+def by_the_hour(b: Bars, large: np.ndarray, enough: np.ndarray, rows: np.ndarray, days: int
+                ) -> np.ndarray:
+    """Hour x day: what the basket of a day earns if everything happens 0, 1, ... 23 hours later.
+    A daily series has too few places to move the states to: about 2,500 for a p of 1 in 1,540."""
+    f = rd.fills(b.close, b.close, b.traded, b.ended, 24, b.hs)
+    out = np.full((24, len(rows)), np.nan)
+    for k in range(24):
+        first = 24 * rows + 23 + 24 + k                          # filled a day after the decision
+        ok = first + 24 * days < len(b.times)
+        a = first[ok]
+        with np.errstate(invalid="ignore", divide="ignore"):
+            r = np.where(f.ok[a], f.price[a + 24 * days] / f.price[a] - 1, np.nan)
+        out[k, ok] = np.where(enough[ok], rd.market_mean(r, large[ok]), np.nan)
     return out
 
 
