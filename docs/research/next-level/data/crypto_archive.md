@@ -1,7 +1,7 @@
 # crypto_archive: Binance public archive, spot and USD-margined perpetuals
 
 Scoped 25 Dec 2026; the owner released the download the same day. Tier A (bars, funding) is complete since 26 Dec, tier B and
-the metrics follow, tier C waits. Store: `data/store/ext/crypto_archive/`. Code: `scripts/data/crypto_archive.py`, settings
+the metrics follow, tier C waits. The expired BTC and ETH quarterly futures are a separate set (section below). Store: `data/store/ext/crypto_archive/`. Code: `scripts/data/crypto_archive.py`, settings
 `config/crypto_archive.yaml`, tests `tests/test_crypto_archive.py`. No key, no account. No strategy was tested.
 It is separate from [crypto](crypto.md) (`ext/crypto`, Bitstamp and Kraken), which this never touches. That sheet
 says the Binance download of 22 Dec was cancelled; starting a pull reverses that decision, so the owner says so.
@@ -156,6 +156,32 @@ each minute. Changing the reduction means downloading again. `buy_orders` counts
 - Wash volume on small pairs: not measured. Cross-check a small coin's volume with a second venue before using it.
 - Archive files are sometimes replaced (changes are logged in the repository). A pull keeps what it verified.
 - Fills: a kline close is a trade, not a quote. Small coins need a spread and impact assumption.
+
+## Dated (quarterly delivery) futures, BTC and ETH (26 Dec 2026)
+
+Code `scripts/data/crypto_dated.py` (reuses the downloader: checksums, ledger, layout), test
+`tests/test_crypto_archive_dated.py`. Store: `ext/crypto_archive/dated_futures/`, its own root with `ledger.jsonl`,
+`plan/files_D.csv.gz`, `listing/` and `raw/data/futures/{um,cm}/monthly/klines/`. 4 requests a second.
+Zips only: `prepare` was not run. Terms as above.
+
+**Fetched:** 68 contracts, all that expired by 31 Dec 2024, 1d and 1h, 828 monthly files, 11.5 MB, all checksums
+matched, no file of a month after 2024-12.
+
+| Market | Contracts | Quarterly expiries (symbol `_YYMMDD`) | Bars from |
+|---|---|---|---|
+| coin-margined (`cm`), BTCUSD and ETHUSD | 18 + 18 | 200925 to 241227, every quarter | BTC 2020-06, ETH 2020-07 |
+| USD-margined (`um`), BTCUSDT and ETHUSDT | 16 + 16 | 210326 to 241227, every quarter | 2021-02 |
+
+Checks on stamps and trade counts (no price was looked at):
+
+- **Files run past delivery.** Some contracts have rows for days or months after expiry. Trades after delivery
+  (08:00 UTC on the expiry day) occur only in the one hourly bar 08:00 to 09:00; later rows have no trades. Drop
+  hourly bars ending after 08:00 of the expiry day and daily bars after the expiry day.
+- The daily bar of the expiry day covers 00:00 to delivery, although `bar_end` reads the next midnight.
+- Coin-margined 230929 and 231229 (BTC and ETH) lack 28 Aug to 1 Sep 2023 (96 hourly bars).
+- Coin-margined `volume` counts contracts (BTC 100 USD, ETH 10 USD each, from memory, check) and `quote_volume` is in
+  coins; USD-margined `volume` is in coins and `quote_volume` in USDT.
+- The two 200925 contracts and the first weeks of others are thin (many hours without a trade in 200925).
 
 ## Sample files fetched (25 Dec 2026, checksums matched)
 

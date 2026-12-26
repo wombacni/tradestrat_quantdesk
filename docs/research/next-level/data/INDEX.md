@@ -40,6 +40,9 @@ Verdict: *good* = passed the section 7 checks, use as described; *limits* = usab
 | [us_panel](us_panel.md) | **checked panel of the two above: returns, members, delisting returns by reason; the way to read them** | 2016 to 2026-12 | ready, limits in the sheet | same |
 | [de_midcaps](de_midcaps.md) | MDAX and SDAX members as of date, daily bars where free | see sheet, bars to 2026-12 | **do not use for any test** while dead names lack prices | same |
 | [index_changes_zenodo](index_changes_zenodo.md) | index constituent changes | to early 2023 | usable with limits (owner's ruling, 24 Dec 2026): checked from 2007 only; local use only | none |
+| [crypto_archive](crypto_archive.md) | Binance spot and perpetual bars, funding, metrics; expired BTC and ETH quarterly futures | from 2017-08; dated futures 2020-06 to 2024-12 | limits: one exchange; non-commercial terms; dated files run past delivery, cut them | none |
+| [crypto_onchain](crypto_onchain.md) | stablecoin supply (DefiLlama) | none | **blocked**: terms do not clearly allow storing the data | none |
+| [macro_vintages](macro_vintages.md) | first-printed unemployment outside the US, as known at the time (Dallas Fed OECD vintages) | quarterly, issues 1962-02 to 1998-11 | limits: ends 1998, many rates not seasonally adjusted | none |
 | us_stocks_delisted, filings | stock tests with delisted names, earnings dates | in work | | |
 
 The rows from `ust_gsw` down were added on 24 December 2026 (`scripts/nl/data/build_archive.py`, loaders in
