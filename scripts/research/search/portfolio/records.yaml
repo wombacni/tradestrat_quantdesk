@@ -1,0 +1,29 @@
+# One line per daily series. A new candidate of another area is added with ONE line here:
+#   my_id: {file: <path>, col: <column>, dev_end: "2021-12-31", family: <family>, role: return|calm|both, label: "<honest label>"}
+# file: .parquet or .csv, relative to $QUANTDESK_STORE (prefix "store:") or to the repository (prefix "repo:").
+# col: daily NET total return (T-bill on idle cash included). "a/b" = two-level column (a, b).
+# Optional: date (name of the date column), where: {column: value} (row filter), avg_by (mean over this column's
+# values per date), rf_add: true (series is an excess return; the T-bill is added), start.
+# dev_end is the end of the development period AS THE RECORD DEFINES IT. lib.load cuts there before anything is
+# computed, and never lets a stock or fund series past 2021-12-31 or a crypto series past 2024-12-31.
+#
+# splice: list of [entry, from-date] parts (the first is used until the next one starts).
+
+ndx5:      {splice: [[_ndx5_old, "2007-03-01"], [_ndx5_new, "2016-08-01"]], dev_end: "2021-12-31", family: momentum, role: return, label: "market exposure (beta 1.3) plus momentum premium"}
+sp5:       {splice: [[_sp5_old, "2005-01-03"], [_sp5_new, "2016-08-01"]], dev_end: "2021-12-31", family: momentum, role: return, label: "market exposure (beta 1.3) plus momentum premium"}
+leaders:   {file: "store:nl_results/ndx_leaders/dev_board_daily.parquet", col: "average/net", dev_end: "2018-12-31", family: momentum, role: return, label: "market exposure (beta 1.1), half the trading"}
+mom_div:   {file: "store:nl_results/multi_premium/dev/sleeves.parquet", date: date, col: mom_div, dev_end: "2018-12-31", family: momentum, role: return, label: "market exposure"}
+reversal:  {file: "store:nl_results/index_reversal_live/dev_daily.csv", date: date, col: "1540_net", dev_end: "2021-12-31", family: reversal, role: return, label: "mostly market exposure; alpha unproven"}
+rb_core:   {file: "store:nl_results/multi_premium/dev/sleeves.parquet", date: date, col: rb_core, dev_end: "2018-12-31", family: premia, role: calm, label: "known premia, risk reduction"}
+xa_trend:  {file: "store:nl_results/multi_premium/dev/sleeves.parquet", date: date, col: xa_trend, dev_end: "2018-12-31", family: trend, role: calm, label: "known premium, risk reduction"}
+crypto_trend: {file: "store:nl_results/multi_premium/dev/sleeves.parquet", date: date, col: crypto_trend, dev_end: "2018-12-31", family: crypto, role: both, label: "exposure to coins with a loss brake; faded"}
+gold_mix:  {file: "store:nl_results/ndx_gold_mix/dev_cells_daily.parquet", col: "average/net", dev_end: "2018-12-31", family: mix, role: return, label: "half market exposure, half gold; hindsight in gold"}
+multi_premium: {file: "store:nl_results/multi_premium/dev/daily_grid.parquet", date: date, col: net, avg_by: cell, dev_end: "2018-12-31", family: premia, role: calm, label: "known premia, risk reduction"}
+tsy_eom:   {file: "store:nl_results/multi_premium/dev/sleeves.parquet", date: date, col: tsy_eom, dev_end: "2018-12-31", family: calendar, role: calm, label: "small calendar premium in Treasuries"}
+intraday_band: {file: "store:nl_results/intraday_band/dev_daily.parquet", col: headline, rf_add: true, dev_end: "2021-12-31", family: intraday, role: calm, label: "unproven; costs decide (nothing left at 2 bp)"}
+
+# parts of the spliced series (frozen parameters, lag 1; the second part holds the companies that disappeared)
+_ndx5_old: {file: "store:nl_results/risk_layer/dev/mom_rot_ndx100_daily.parquet", col: "bare/net", dev_end: "2018-12-31"}
+_ndx5_new: {file: "store:nl_results/reruns_wave1/mom_rot_ndx100_d1/C_daily.parquet", col: net, dev_end: "2021-12-31"}
+_sp5_old:  {file: "store:nl_results/risk_layer/dev/mom_rot_sp500_daily.parquet", col: "bare/net", dev_end: "2018-12-31"}
+_sp5_new:  {file: "store:nl_results/reruns_wave1/mom_rot_sp500_d1/C_daily.parquet", col: net, dev_end: "2021-12-31"}

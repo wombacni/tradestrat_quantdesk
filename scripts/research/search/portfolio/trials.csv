@@ -1,0 +1,426 @@
+idea,variant,book,period,figure,date
+pf_risk_forms,vol_cap1,W,1928-11-01 2021-12-31,"gain -0.03 pts t -0.05, dSharpe 0.05, mdd -0.80",2026-12-26
+pf_risk_forms,vol_cap15,W,1928-11-01 2021-12-31,"gain 0.26 pts t 0.31, dSharpe 0.08, mdd -0.83",2026-12-26
+pf_risk_forms,var_cap15,W,1928-11-01 2021-12-31,"gain -1.43 pts t -1.12, dSharpe 0.03, mdd -0.88",2026-12-26
+pf_risk_forms,trend_out,W,1928-11-01 2021-12-31,"gain 1.36 pts t 1.25, dSharpe -0.00, mdd -0.64",2026-12-26
+pf_risk_forms,trend_half,W,1928-11-01 2021-12-31,"gain 0.68 pts t 1.25, dSharpe 0.03, mdd -0.75",2026-12-26
+pf_risk_forms,turn_out,W,1928-11-01 2021-12-31,"gain 1.78 pts t 2.04, dSharpe 0.07, mdd -0.68",2026-12-26
+pf_risk_forms,breadth_out,W,1928-11-01 2021-12-31,"gain 0.21 pts t 0.19, dSharpe -0.06, mdd -0.58",2026-12-26
+pf_risk_forms,panic_half,W,1928-11-01 2021-12-31,"gain 0.58 pts t 1.24, dSharpe 0.05, mdd -0.68",2026-12-26
+pf_risk_forms,panic_index,W,1928-11-01 2021-12-31,"gain 0.77 pts t 1.44, dSharpe 0.02, mdd -0.86",2026-12-26
+pf_risk_forms,down_index,W,1928-11-01 2021-12-31,"gain 0.91 pts t 1.66, dSharpe 0.02, mdd -0.86",2026-12-26
+pf_risk_forms,dd_half,W,1928-11-01 2021-12-31,"gain 0.07 pts t 0.12, dSharpe 0.05, mdd -0.69",2026-12-26
+pf_risk_forms,dd_time,W,1928-11-01 2021-12-31,"gain 0.14 pts t 0.24, dSharpe 0.05, mdd -0.66",2026-12-26
+pf_risk_forms,dd_linear,W,1928-11-01 2021-12-31,"gain 0.64 pts t 0.92, dSharpe 0.05, mdd -0.64",2026-12-26
+pf_risk_forms,hide_bonds,W,1962-01-03 2021-12-31,"gain 1.92 pts t 1.36, dSharpe 0.03, mdd -0.41",2026-12-26
+pf_risk_forms,vol_cap1,N5,2007-03-01 2021-12-31,"gain -2.36 pts t -1.73, dSharpe -0.06, mdd -0.51",2026-12-26
+pf_risk_forms,vol_cap15,N5,2007-03-01 2021-12-31,"gain -2.99 pts t -1.43, dSharpe -0.06, mdd -0.52",2026-12-26
+pf_risk_forms,var_cap15,N5,2007-03-01 2021-12-31,"gain -0.72 pts t -0.20, dSharpe 0.05, mdd -0.45",2026-12-26
+pf_risk_forms,trend_out,N5,2007-03-01 2021-12-31,"gain -1.30 pts t -0.43, dSharpe -0.11, mdd -0.44",2026-12-26
+pf_risk_forms,trend_half,N5,2007-03-01 2021-12-31,"gain -0.65 pts t -0.43, dSharpe -0.03, mdd -0.46",2026-12-26
+pf_risk_forms,turn_out,N5,2007-03-01 2021-12-31,"gain 0.13 pts t 0.07, dSharpe 0.01, mdd -0.41",2026-12-26
+pf_risk_forms,breadth_out,N5,2007-03-01 2021-12-31,"gain -0.45 pts t -0.13, dSharpe -0.05, mdd -0.38",2026-12-26
+pf_risk_forms,panic_half,N5,2007-03-01 2021-12-31,"gain -0.04 pts t -0.03, dSharpe 0.01, mdd -0.42",2026-12-26
+pf_risk_forms,panic_index,N5,2007-03-01 2021-12-31,"gain -0.14 pts t -0.11, dSharpe -0.03, mdd -0.55",2026-12-26
+pf_risk_forms,down_index,N5,2007-03-01 2021-12-31,"gain -0.39 pts t -0.26, dSharpe -0.04, mdd -0.55",2026-12-26
+pf_risk_forms,dd_half,N5,2007-03-01 2021-12-31,"gain -1.03 pts t -0.54, dSharpe -0.00, mdd -0.40",2026-12-26
+pf_risk_forms,dd_time,N5,2007-03-01 2021-12-31,"gain -0.13 pts t -0.07, dSharpe 0.04, mdd -0.41",2026-12-26
+pf_risk_forms,dd_linear,N5,2007-03-01 2021-12-31,"gain -0.44 pts t -0.21, dSharpe 0.00, mdd -0.29",2026-12-26
+pf_risk_forms,hide_bonds,N5,2007-03-01 2021-12-31,"gain -1.13 pts t -0.35, dSharpe -0.12, mdd -0.44",2026-12-26
+pf_risk_forms,hide_trend,N5,2008-01-02 2018-12-31,"gain -0.87 pts t -0.25, dSharpe -0.07, mdd -0.38",2026-12-26
+pf_risk_forms,vol_cap1,S5,2005-01-03 2021-12-31,"gain 0.47 pts t 0.47, dSharpe 0.04, mdd -0.50",2026-12-26
+pf_risk_forms,vol_cap15,S5,2005-01-03 2021-12-31,"gain -0.24 pts t -0.13, dSharpe 0.02, mdd -0.50",2026-12-26
+pf_risk_forms,var_cap15,S5,2005-01-03 2021-12-31,"gain -0.49 pts t -0.15, dSharpe 0.01, mdd -0.42",2026-12-26
+pf_risk_forms,trend_out,S5,2005-01-03 2021-12-31,"gain 2.95 pts t 0.98, dSharpe 0.11, mdd -0.34",2026-12-26
+pf_risk_forms,trend_half,S5,2005-01-03 2021-12-31,"gain 1.48 pts t 0.98, dSharpe 0.08, mdd -0.45",2026-12-26
+pf_risk_forms,turn_out,S5,2005-01-03 2021-12-31,"gain 0.98 pts t 0.43, dSharpe 0.05, mdd -0.42",2026-12-26
+pf_risk_forms,breadth_out,S5,2005-01-03 2021-12-31,"gain 2.11 pts t 0.70, dSharpe 0.07, mdd -0.33",2026-12-26
+pf_risk_forms,panic_half,S5,2005-01-03 2021-12-31,"gain -0.19 pts t -0.14, dSharpe 0.02, mdd -0.55",2026-12-26
+pf_risk_forms,panic_index,S5,2005-01-03 2021-12-31,"gain -0.24 pts t -0.15, dSharpe -0.01, mdd -0.65",2026-12-26
+pf_risk_forms,down_index,S5,2005-01-03 2021-12-31,"gain -1.29 pts t -0.74, dSharpe -0.05, mdd -0.65",2026-12-26
+pf_risk_forms,dd_half,S5,2005-01-03 2021-12-31,"gain -0.32 pts t -0.19, dSharpe 0.00, mdd -0.50",2026-12-26
+pf_risk_forms,dd_time,S5,2005-01-03 2021-12-31,"gain -1.23 pts t -0.72, dSharpe -0.02, mdd -0.52",2026-12-26
+pf_risk_forms,dd_linear,S5,2005-01-03 2021-12-31,"gain 0.85 pts t 0.37, dSharpe 0.06, mdd -0.32",2026-12-26
+pf_risk_forms,hide_bonds,S5,2005-01-03 2021-12-31,"gain 3.89 pts t 1.21, dSharpe 0.14, mdd -0.33",2026-12-26
+pf_risk_forms,hide_trend,S5,2008-01-02 2018-12-31,"gain 6.83 pts t 1.68, dSharpe 0.29, mdd -0.34",2026-12-26
+pf_turn_check,turn_out,europe,dev,"gain 1.01 pts t 0.68, mdd -0.47",2026-12-26
+pf_turn_check,trend_out,europe,dev,"gain 3.81 pts t 2.12, mdd -0.37",2026-12-26
+pf_turn_check,turn_out,japan,dev,"gain 2.70 pts t 1.63, mdd -0.48",2026-12-26
+pf_turn_check,trend_out,japan,dev,"gain 2.65 pts t 1.37, mdd -0.41",2026-12-26
+pf_turn_check,turn_out,asia_pacific_ex_japan,dev,"gain 2.24 pts t 1.26, mdd -0.46",2026-12-26
+pf_turn_check,trend_out,asia_pacific_ex_japan,dev,"gain 0.94 pts t 0.47, mdd -0.40",2026-12-26
+pf_turn_check,turn_out,"W 20 days, mean",dev,"gain 1.42 pts t 1.61, mdd -0.68",2026-12-26
+pf_turn_check,turn_out,"W 20 days, worst",dev,"gain 0.23 pts t 0.26, mdd -0.75",2026-12-26
+pf_turn_check,turn_out,"W 20 days, best",dev,"gain 2.63 pts t 3.05, mdd -0.58",2026-12-26
+pf_turn_check,turn_out,W lag 2,dev,"gain 1.45 pts t 1.64, mdd -0.68",2026-12-26
+pf_turn_check,trend_out,"W 20 days, mean",dev,"gain 1.26 pts t 1.16, mdd -0.64",2026-12-26
+pf_turn_check,trend_out,"W 20 days, worst",dev,"gain 0.48 pts t 0.45, mdd -0.64",2026-12-26
+pf_turn_check,trend_out,"W 20 days, best",dev,"gain 2.03 pts t 1.86, mdd -0.57",2026-12-26
+pf_turn_check,trend_out,W lag 2,dev,"gain 1.79 pts t 1.65, mdd -0.64",2026-12-26
+pf_turn_check,turn_out,"N5 20 days, mean",dev,"gain -0.91 pts t -0.34, mdd -0.42",2026-12-26
+pf_turn_check,turn_out,"N5 20 days, worst",dev,"gain -3.18 pts t -1.26, mdd -0.50",2026-12-26
+pf_turn_check,turn_out,"N5 20 days, best",dev,"gain 2.47 pts t 1.29, mdd -0.39",2026-12-26
+pf_turn_check,turn_out,N5 lag 2,dev,"gain 0.75 pts t 0.37, mdd -0.39",2026-12-26
+pf_turn_check,trend_out,"N5 20 days, mean",dev,"gain -0.83 pts t -0.27, mdd -0.42",2026-12-26
+pf_turn_check,trend_out,"N5 20 days, worst",dev,"gain -4.03 pts t -1.34, mdd -0.50",2026-12-26
+pf_turn_check,trend_out,"N5 20 days, best",dev,"gain 2.09 pts t 0.76, mdd -0.41",2026-12-26
+pf_turn_check,trend_out,N5 lag 2,dev,"gain 1.28 pts t 0.41, mdd -0.39",2026-12-26
+pf_turn_check,turn_out,"S5 20 days, mean",dev,"gain 1.13 pts t 0.46, mdd -0.43",2026-12-26
+pf_turn_check,turn_out,"S5 20 days, worst",dev,"gain -2.17 pts t -0.86, mdd -0.52",2026-12-26
+pf_turn_check,turn_out,"S5 20 days, best",dev,"gain 3.52 pts t 1.44, mdd -0.37",2026-12-26
+pf_turn_check,turn_out,S5 lag 2,dev,"gain 1.40 pts t 0.65, mdd -0.44",2026-12-26
+pf_turn_check,trend_out,"S5 20 days, mean",dev,"gain 2.72 pts t 0.90, mdd -0.36",2026-12-26
+pf_turn_check,trend_out,"S5 20 days, worst",dev,"gain -0.32 pts t -0.10, mdd -0.41",2026-12-26
+pf_turn_check,trend_out,"S5 20 days, best",dev,"gain 5.06 pts t 1.62, mdd -0.30",2026-12-26
+pf_turn_check,trend_out,S5 lag 2,dev,"gain 2.36 pts t 0.80, mdd -0.43",2026-12-26
+pf_books,five_equal,five_equal,from 2008-03 to 2018,"sharpe 0.70, cagr 0.079, mdd -0.32",2026-12-26
+pf_books,five_equal,five_equal,from 2009-02 to 2018,"sharpe 1.22, cagr 0.116, mdd -0.10",2026-12-26
+pf_books,five_inv_vol,five_inv_vol,from 2008-03 to 2018,"sharpe 0.53, cagr 0.031, mdd -0.20",2026-12-26
+pf_books,five_inv_vol,five_inv_vol,from 2009-02 to 2018,"sharpe 1.12, cagr 0.047, mdd -0.05",2026-12-26
+pf_books,five_eq_risk,five_eq_risk,from 2008-03 to 2018,"sharpe 0.57, cagr 0.034, mdd -0.20",2026-12-26
+pf_books,five_eq_risk,five_eq_risk,from 2009-02 to 2018,"sharpe 1.15, cagr 0.049, mdd -0.05",2026-12-26
+pf_books,two_part,two_part,from 2008-03 to 2018,"sharpe 0.71, cagr 0.100, mdd -0.33",2026-12-26
+pf_books,two_part,two_part,from 2009-02 to 2018,"sharpe 1.03, cagr 0.140, mdd -0.16",2026-12-26
+pf_books,two_part_filter,two_part_filter,from 2008-03 to 2018,"sharpe 0.81, cagr 0.105, mdd -0.17",2026-12-26
+pf_books,two_part_filter,two_part_filter,from 2009-02 to 2018,"sharpe 0.99, cagr 0.129, mdd -0.16",2026-12-26
+pf_books,four_equal,four_equal,from 2008-03 to 2018,"sharpe 0.61, cagr 0.069, mdd -0.32",2026-12-26
+pf_books,four_equal,four_equal,from 2009-02 to 2018,"sharpe 1.09, cagr 0.105, mdd -0.10",2026-12-26
+pf_books,four_inv_vol,four_inv_vol,from 2008-03 to 2018,"sharpe 0.45, cagr 0.027, mdd -0.20",2026-12-26
+pf_books,four_inv_vol,four_inv_vol,from 2009-02 to 2018,"sharpe 0.99, cagr 0.042, mdd -0.05",2026-12-26
+pf_long_two_part,"winners, filter",published,1963 to 2021,"sharpe 0.62, cagr 0.157, mdd -0.49",2026-12-26
+pf_long_two_part,60/40,published,1963 to 2021,"sharpe 0.53, cagr 0.094, mdd -0.32",2026-12-26
+pf_long_two_part,"half winners, half Treasuries",published,1963 to 2021,"sharpe 0.66, cagr 0.116, mdd -0.29",2026-12-26
+pf_long_two_part,the same with the filter,published,1963 to 2021,"sharpe 0.69, cagr 0.115, mdd -0.22",2026-12-26
+pf_books,core_rebuilt_eq,core_rebuilt_eq,from 2017-02 to 2018,"sharpe 1.05, cagr 0.180, mdd -0.18",2026-12-26
+pf_books,core_rebuilt_iv,core_rebuilt_iv,from 2017-02 to 2018,"sharpe 1.03, cagr 0.105, mdd -0.11",2026-12-26
+pf_owner_measure,two_part at 1.0,SPY,2008-03-03,p both 0.38,2026-12-26
+pf_owner_measure,two_part at 1.0,QQQ,2008-03-03,p both 0.08,2026-12-26
+pf_owner_measure,two_part at 1.5,SPY,2008-03-03,p both 0.01,2026-12-26
+pf_owner_measure,two_part at 1.5,QQQ,2008-03-03,p both 0.00,2026-12-26
+pf_owner_measure,two_part at SPY volatility (1.39),SPY,2008-03-03,p both 0.03,2026-12-26
+pf_owner_measure,two_part at SPY volatility (1.39),QQQ,2008-03-03,p both 0.01,2026-12-26
+pf_owner_measure,two_part_filter at 1.0,SPY,2008-03-03,p both 0.59,2026-12-26
+pf_owner_measure,two_part_filter at 1.0,QQQ,2008-03-03,p both 0.21,2026-12-26
+pf_owner_measure,two_part_filter at 1.5,SPY,2008-03-03,p both 0.29,2026-12-26
+pf_owner_measure,two_part_filter at 1.5,QQQ,2008-03-03,p both 0.21,2026-12-26
+pf_owner_measure,two_part_filter at SPY volatility (1.55),SPY,2008-03-03,p both 0.26,2026-12-26
+pf_owner_measure,two_part_filter at SPY volatility (1.55),QQQ,2008-03-03,p both 0.20,2026-12-26
+pf_owner_measure,five_equal at 1.0,SPY,2008-03-03,p both 0.33,2026-12-26
+pf_owner_measure,five_equal at 1.0,QQQ,2008-03-03,p both 0.03,2026-12-26
+pf_owner_measure,five_equal at 1.5,SPY,2008-03-03,p both 0.11,2026-12-26
+pf_owner_measure,five_equal at 1.5,QQQ,2008-03-03,p both 0.01,2026-12-26
+pf_owner_measure,five_equal at SPY volatility (1.77),SPY,2008-03-03,p both 0.04,2026-12-26
+pf_owner_measure,five_equal at SPY volatility (1.77),QQQ,2008-03-03,p both 0.01,2026-12-26
+pf_owner_measure,four_equal at 1.0,SPY,2008-03-03,p both 0.22,2026-12-26
+pf_owner_measure,four_equal at 1.0,QQQ,2008-03-03,p both 0.02,2026-12-26
+pf_owner_measure,four_equal at 1.5,SPY,2008-03-03,p both 0.07,2026-12-26
+pf_owner_measure,four_equal at 1.5,QQQ,2008-03-03,p both 0.00,2026-12-26
+pf_owner_measure,four_equal at SPY volatility (1.75),SPY,2008-03-03,p both 0.03,2026-12-26
+pf_owner_measure,four_equal at SPY volatility (1.75),QQQ,2008-03-03,p both 0.00,2026-12-26
+pf_owner_measure,core_rebuilt_eq at 1.0,SPY,2017-02-01,p both 0.41,2026-12-26
+pf_owner_measure,core_rebuilt_eq at 1.0,QQQ,2017-02-01,p both 0.02,2026-12-26
+pf_owner_measure,core_rebuilt_eq at 1.5,SPY,2017-02-01,p both 0.04,2026-12-26
+pf_owner_measure,core_rebuilt_eq at 1.5,QQQ,2017-02-01,p both 0.00,2026-12-26
+pf_owner_measure,core_rebuilt_eq at SPY volatility (1.20),SPY,2017-02-01,p both 0.39,2026-12-26
+pf_owner_measure,core_rebuilt_eq at SPY volatility (1.20),QQQ,2017-02-01,p both 0.01,2026-12-26
+pf_add,intraday_band,five_equal,2017-01-31 on,dSharpe 0.05,2026-12-26
+pf_add,intraday_band,five_inv_vol,2017-01-31 on,dSharpe 0.18,2026-12-26
+pf_add,intraday_band,five_eq_risk,2017-01-31 on,dSharpe 0.22,2026-12-26
+pf_add,intraday_band,four_equal,2017-01-31 on,dSharpe 0.09,2026-12-26
+pf_add,intraday_band,four_inv_vol,2017-01-31 on,dSharpe 0.24,2026-12-26
+pf_add,intraday_band,core_rebuilt_eq,2017-01-31 on,dSharpe 0.06,2026-12-26
+pf_add,intraday_band,core_rebuilt_iv,2017-01-31 on,dSharpe 0.05,2026-12-26
+pf_add,tsy_eom,five_equal,2007-01-31 on,dSharpe 0.12,2026-12-26
+pf_add,tsy_eom,five_inv_vol,2007-01-31 on,dSharpe 0.43,2026-12-26
+pf_add,tsy_eom,five_eq_risk,2007-01-31 on,dSharpe 0.47,2026-12-26
+pf_add,tsy_eom,four_equal,2007-01-31 on,dSharpe 0.10,2026-12-26
+pf_add,tsy_eom,four_inv_vol,2007-01-31 on,dSharpe 0.41,2026-12-26
+pf_add,tsy_eom,core_rebuilt_eq,2016-01-29 on,dSharpe -0.03,2026-12-26
+pf_add,tsy_eom,core_rebuilt_iv,2016-01-29 on,dSharpe 0.16,2026-12-26
+pf_stagger,monthly turn_out anchor 1,W,dev,"cagr 0.137, mdd -0.67",2026-12-26
+pf_stagger,monthly turn_out anchor 2,W,dev,"cagr 0.135, mdd -0.77",2026-12-26
+pf_stagger,monthly turn_out anchor 3,W,dev,"cagr 0.136, mdd -0.77",2026-12-26
+pf_stagger,monthly turn_out anchor 4,W,dev,"cagr 0.137, mdd -0.69",2026-12-26
+pf_stagger,monthly turn_out anchor 5,W,dev,"cagr 0.131, mdd -0.75",2026-12-26
+pf_stagger,monthly turn_out anchor 6,W,dev,"cagr 0.130, mdd -0.75",2026-12-26
+pf_stagger,monthly turn_out anchor 7,W,dev,"cagr 0.134, mdd -0.83",2026-12-26
+pf_stagger,monthly turn_out anchor 8,W,dev,"cagr 0.138, mdd -0.83",2026-12-26
+pf_stagger,monthly turn_out anchor 9,W,dev,"cagr 0.142, mdd -0.78",2026-12-26
+pf_stagger,monthly turn_out anchor 10,W,dev,"cagr 0.147, mdd -0.70",2026-12-26
+pf_stagger,monthly turn_out anchor 11,W,dev,"cagr 0.143, mdd -0.75",2026-12-26
+pf_stagger,monthly turn_out anchor 12,W,dev,"cagr 0.152, mdd -0.60",2026-12-26
+pf_stagger,monthly turn_out anchor 13,W,dev,"cagr 0.153, mdd -0.50",2026-12-26
+pf_stagger,monthly turn_out anchor 14,W,dev,"cagr 0.151, mdd -0.64",2026-12-26
+pf_stagger,monthly turn_out anchor 15,W,dev,"cagr 0.149, mdd -0.52",2026-12-26
+pf_stagger,monthly turn_out anchor 16,W,dev,"cagr 0.147, mdd -0.67",2026-12-26
+pf_stagger,monthly turn_out anchor 17,W,dev,"cagr 0.157, mdd -0.58",2026-12-26
+pf_stagger,monthly turn_out anchor 18,W,dev,"cagr 0.145, mdd -0.65",2026-12-26
+pf_stagger,monthly turn_out anchor 19,W,dev,"cagr 0.142, mdd -0.56",2026-12-26
+pf_stagger,monthly turn_out anchor 20,W,dev,"cagr 0.140, mdd -0.65",2026-12-26
+pf_stagger,monthly turn_out anchor 0,W,dev,"cagr 0.146, mdd -0.68",2026-12-26
+pf_stagger,monthly trend_out anchor 1,W,dev,"cagr 0.124, mdd -0.64",2026-12-26
+pf_stagger,monthly trend_out anchor 2,W,dev,"cagr 0.126, mdd -0.71",2026-12-26
+pf_stagger,monthly trend_out anchor 3,W,dev,"cagr 0.131, mdd -0.67",2026-12-26
+pf_stagger,monthly trend_out anchor 4,W,dev,"cagr 0.128, mdd -0.67",2026-12-26
+pf_stagger,monthly trend_out anchor 5,W,dev,"cagr 0.125, mdd -0.71",2026-12-26
+pf_stagger,monthly trend_out anchor 6,W,dev,"cagr 0.116, mdd -0.67",2026-12-26
+pf_stagger,monthly trend_out anchor 7,W,dev,"cagr 0.124, mdd -0.66",2026-12-26
+pf_stagger,monthly trend_out anchor 8,W,dev,"cagr 0.121, mdd -0.70",2026-12-26
+pf_stagger,monthly trend_out anchor 9,W,dev,"cagr 0.125, mdd -0.67",2026-12-26
+pf_stagger,monthly trend_out anchor 10,W,dev,"cagr 0.133, mdd -0.57",2026-12-26
+pf_stagger,monthly trend_out anchor 11,W,dev,"cagr 0.123, mdd -0.60",2026-12-26
+pf_stagger,monthly trend_out anchor 12,W,dev,"cagr 0.123, mdd -0.65",2026-12-26
+pf_stagger,monthly trend_out anchor 13,W,dev,"cagr 0.122, mdd -0.64",2026-12-26
+pf_stagger,monthly trend_out anchor 14,W,dev,"cagr 0.120, mdd -0.63",2026-12-26
+pf_stagger,monthly trend_out anchor 15,W,dev,"cagr 0.119, mdd -0.65",2026-12-26
+pf_stagger,monthly trend_out anchor 16,W,dev,"cagr 0.115, mdd -0.64",2026-12-26
+pf_stagger,monthly trend_out anchor 17,W,dev,"cagr 0.124, mdd -0.59",2026-12-26
+pf_stagger,monthly trend_out anchor 18,W,dev,"cagr 0.120, mdd -0.56",2026-12-26
+pf_stagger,monthly trend_out anchor 19,W,dev,"cagr 0.124, mdd -0.63",2026-12-26
+pf_stagger,monthly trend_out anchor 20,W,dev,"cagr 0.123, mdd -0.53",2026-12-26
+pf_stagger,monthly trend_out anchor 0,W,dev,"cagr 0.123, mdd -0.64",2026-12-26
+pf_stagger,S1 anchor 0,W,dev,"cagr 0.145, mdd -0.62",2026-12-26
+pf_stagger,S1 anchor 1,W,dev,"cagr 0.145, mdd -0.63",2026-12-26
+pf_stagger,S1 anchor 2,W,dev,"cagr 0.144, mdd -0.68",2026-12-26
+pf_stagger,S1 anchor 3,W,dev,"cagr 0.146, mdd -0.65",2026-12-26
+pf_stagger,S1 anchor 4,W,dev,"cagr 0.141, mdd -0.66",2026-12-26
+pf_stagger,S2 anchor 0,W,dev,"cagr 0.149, mdd -0.54",2026-12-26
+pf_stagger,S2 anchor 1,W,dev,"cagr 0.140, mdd -0.60",2026-12-26
+pf_stagger,S2 anchor 2,W,dev,"cagr 0.138, mdd -0.66",2026-12-26
+pf_stagger,S2 anchor 3,W,dev,"cagr 0.147, mdd -0.63",2026-12-26
+pf_stagger,S2 anchor 4,W,dev,"cagr 0.138, mdd -0.58",2026-12-26
+pf_stagger,S3 anchor 0,W,dev,"cagr 0.126, mdd -0.61",2026-12-26
+pf_stagger,S3 anchor 1,W,dev,"cagr 0.125, mdd -0.61",2026-12-26
+pf_stagger,S3 anchor 2,W,dev,"cagr 0.125, mdd -0.60",2026-12-26
+pf_stagger,S3 anchor 3,W,dev,"cagr 0.125, mdd -0.61",2026-12-26
+pf_stagger,S3 anchor 4,W,dev,"cagr 0.121, mdd -0.61",2026-12-26
+pf_stagger,monthly turn_out anchor 1,N5,dev,"cagr 0.255, mdd -0.45",2026-12-26
+pf_stagger,monthly turn_out anchor 2,N5,dev,"cagr 0.260, mdd -0.41",2026-12-26
+pf_stagger,monthly turn_out anchor 3,N5,dev,"cagr 0.237, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 4,N5,dev,"cagr 0.227, mdd -0.41",2026-12-26
+pf_stagger,monthly turn_out anchor 5,N5,dev,"cagr 0.227, mdd -0.48",2026-12-26
+pf_stagger,monthly turn_out anchor 6,N5,dev,"cagr 0.216, mdd -0.50",2026-12-26
+pf_stagger,monthly turn_out anchor 7,N5,dev,"cagr 0.226, mdd -0.43",2026-12-26
+pf_stagger,monthly turn_out anchor 8,N5,dev,"cagr 0.250, mdd -0.41",2026-12-26
+pf_stagger,monthly turn_out anchor 9,N5,dev,"cagr 0.246, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 10,N5,dev,"cagr 0.245, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 11,N5,dev,"cagr 0.250, mdd -0.42",2026-12-26
+pf_stagger,monthly turn_out anchor 12,N5,dev,"cagr 0.233, mdd -0.46",2026-12-26
+pf_stagger,monthly turn_out anchor 13,N5,dev,"cagr 0.269, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 14,N5,dev,"cagr 0.236, mdd -0.47",2026-12-26
+pf_stagger,monthly turn_out anchor 15,N5,dev,"cagr 0.230, mdd -0.46",2026-12-26
+pf_stagger,monthly turn_out anchor 16,N5,dev,"cagr 0.236, mdd -0.41",2026-12-26
+pf_stagger,monthly turn_out anchor 17,N5,dev,"cagr 0.251, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 18,N5,dev,"cagr 0.293, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 19,N5,dev,"cagr 0.269, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 20,N5,dev,"cagr 0.272, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 0,N5,dev,"cagr 0.264, mdd -0.41",2026-12-26
+pf_stagger,monthly trend_out anchor 1,N5,dev,"cagr 0.232, mdd -0.39",2026-12-26
+pf_stagger,monthly trend_out anchor 2,N5,dev,"cagr 0.201, mdd -0.40",2026-12-26
+pf_stagger,monthly trend_out anchor 3,N5,dev,"cagr 0.212, mdd -0.42",2026-12-26
+pf_stagger,monthly trend_out anchor 4,N5,dev,"cagr 0.242, mdd -0.39",2026-12-26
+pf_stagger,monthly trend_out anchor 5,N5,dev,"cagr 0.249, mdd -0.39",2026-12-26
+pf_stagger,monthly trend_out anchor 6,N5,dev,"cagr 0.222, mdd -0.39",2026-12-26
+pf_stagger,monthly trend_out anchor 7,N5,dev,"cagr 0.242, mdd -0.40",2026-12-26
+pf_stagger,monthly trend_out anchor 8,N5,dev,"cagr 0.259, mdd -0.41",2026-12-26
+pf_stagger,monthly trend_out anchor 9,N5,dev,"cagr 0.233, mdd -0.39",2026-12-26
+pf_stagger,monthly trend_out anchor 10,N5,dev,"cagr 0.216, mdd -0.46",2026-12-26
+pf_stagger,monthly trend_out anchor 11,N5,dev,"cagr 0.193, mdd -0.46",2026-12-26
+pf_stagger,monthly trend_out anchor 12,N5,dev,"cagr 0.181, mdd -0.50",2026-12-26
+pf_stagger,monthly trend_out anchor 13,N5,dev,"cagr 0.187, mdd -0.46",2026-12-26
+pf_stagger,monthly trend_out anchor 14,N5,dev,"cagr 0.203, mdd -0.42",2026-12-26
+pf_stagger,monthly trend_out anchor 15,N5,dev,"cagr 0.196, mdd -0.46",2026-12-26
+pf_stagger,monthly trend_out anchor 16,N5,dev,"cagr 0.219, mdd -0.40",2026-12-26
+pf_stagger,monthly trend_out anchor 17,N5,dev,"cagr 0.209, mdd -0.41",2026-12-26
+pf_stagger,monthly trend_out anchor 18,N5,dev,"cagr 0.231, mdd -0.39",2026-12-26
+pf_stagger,monthly trend_out anchor 19,N5,dev,"cagr 0.214, mdd -0.40",2026-12-26
+pf_stagger,monthly trend_out anchor 20,N5,dev,"cagr 0.217, mdd -0.39",2026-12-26
+pf_stagger,monthly trend_out anchor 0,N5,dev,"cagr 0.208, mdd -0.44",2026-12-26
+pf_stagger,S1 anchor 0,N5,dev,"cagr 0.243, mdd -0.42",2026-12-26
+pf_stagger,S1 anchor 1,N5,dev,"cagr 0.246, mdd -0.39",2026-12-26
+pf_stagger,S1 anchor 2,N5,dev,"cagr 0.263, mdd -0.39",2026-12-26
+pf_stagger,S1 anchor 3,N5,dev,"cagr 0.244, mdd -0.40",2026-12-26
+pf_stagger,S1 anchor 4,N5,dev,"cagr 0.241, mdd -0.43",2026-12-26
+pf_stagger,S2 anchor 0,N5,dev,"cagr 0.240, mdd -0.41",2026-12-26
+pf_stagger,S2 anchor 1,N5,dev,"cagr 0.218, mdd -0.42",2026-12-26
+pf_stagger,S2 anchor 2,N5,dev,"cagr 0.236, mdd -0.45",2026-12-26
+pf_stagger,S2 anchor 3,N5,dev,"cagr 0.245, mdd -0.39",2026-12-26
+pf_stagger,S2 anchor 4,N5,dev,"cagr 0.213, mdd -0.51",2026-12-26
+pf_stagger,S3 anchor 0,N5,dev,"cagr 0.219, mdd -0.41",2026-12-26
+pf_stagger,S3 anchor 1,N5,dev,"cagr 0.225, mdd -0.37",2026-12-26
+pf_stagger,S3 anchor 2,N5,dev,"cagr 0.224, mdd -0.40",2026-12-26
+pf_stagger,S3 anchor 3,N5,dev,"cagr 0.211, mdd -0.42",2026-12-26
+pf_stagger,S3 anchor 4,N5,dev,"cagr 0.218, mdd -0.38",2026-12-26
+pf_stagger,monthly turn_out anchor 1,S5,dev,"cagr 0.143, mdd -0.50",2026-12-26
+pf_stagger,monthly turn_out anchor 2,S5,dev,"cagr 0.125, mdd -0.47",2026-12-26
+pf_stagger,monthly turn_out anchor 3,S5,dev,"cagr 0.124, mdd -0.52",2026-12-26
+pf_stagger,monthly turn_out anchor 4,S5,dev,"cagr 0.161, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 5,S5,dev,"cagr 0.165, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 6,S5,dev,"cagr 0.165, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 7,S5,dev,"cagr 0.161, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 8,S5,dev,"cagr 0.180, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 9,S5,dev,"cagr 0.176, mdd -0.40",2026-12-26
+pf_stagger,monthly turn_out anchor 10,S5,dev,"cagr 0.164, mdd -0.36",2026-12-26
+pf_stagger,monthly turn_out anchor 11,S5,dev,"cagr 0.178, mdd -0.40",2026-12-26
+pf_stagger,monthly turn_out anchor 12,S5,dev,"cagr 0.182, mdd -0.32",2026-12-26
+pf_stagger,monthly turn_out anchor 13,S5,dev,"cagr 0.164, mdd -0.46",2026-12-26
+pf_stagger,monthly turn_out anchor 14,S5,dev,"cagr 0.170, mdd -0.46",2026-12-26
+pf_stagger,monthly turn_out anchor 15,S5,dev,"cagr 0.169, mdd -0.50",2026-12-26
+pf_stagger,monthly turn_out anchor 16,S5,dev,"cagr 0.192, mdd -0.37",2026-12-26
+pf_stagger,monthly turn_out anchor 17,S5,dev,"cagr 0.162, mdd -0.46",2026-12-26
+pf_stagger,monthly turn_out anchor 18,S5,dev,"cagr 0.173, mdd -0.47",2026-12-26
+pf_stagger,monthly turn_out anchor 19,S5,dev,"cagr 0.158, mdd -0.52",2026-12-26
+pf_stagger,monthly turn_out anchor 20,S5,dev,"cagr 0.169, mdd -0.49",2026-12-26
+pf_stagger,monthly turn_out anchor 0,S5,dev,"cagr 0.164, mdd -0.42",2026-12-26
+pf_stagger,monthly trend_out anchor 1,S5,dev,"cagr 0.170, mdd -0.38",2026-12-26
+pf_stagger,monthly trend_out anchor 2,S5,dev,"cagr 0.175, mdd -0.48",2026-12-26
+pf_stagger,monthly trend_out anchor 3,S5,dev,"cagr 0.192, mdd -0.31",2026-12-26
+pf_stagger,monthly trend_out anchor 4,S5,dev,"cagr 0.183, mdd -0.34",2026-12-26
+pf_stagger,monthly trend_out anchor 5,S5,dev,"cagr 0.181, mdd -0.34",2026-12-26
+pf_stagger,monthly trend_out anchor 6,S5,dev,"cagr 0.173, mdd -0.36",2026-12-26
+pf_stagger,monthly trend_out anchor 7,S5,dev,"cagr 0.182, mdd -0.34",2026-12-26
+pf_stagger,monthly trend_out anchor 8,S5,dev,"cagr 0.163, mdd -0.36",2026-12-26
+pf_stagger,monthly trend_out anchor 9,S5,dev,"cagr 0.174, mdd -0.33",2026-12-26
+pf_stagger,monthly trend_out anchor 10,S5,dev,"cagr 0.193, mdd -0.30",2026-12-26
+pf_stagger,monthly trend_out anchor 11,S5,dev,"cagr 0.161, mdd -0.35",2026-12-26
+pf_stagger,monthly trend_out anchor 12,S5,dev,"cagr 0.145, mdd -0.34",2026-12-26
+pf_stagger,monthly trend_out anchor 13,S5,dev,"cagr 0.130, mdd -0.41",2026-12-26
+pf_stagger,monthly trend_out anchor 14,S5,dev,"cagr 0.161, mdd -0.40",2026-12-26
+pf_stagger,monthly trend_out anchor 15,S5,dev,"cagr 0.140, mdd -0.40",2026-12-26
+pf_stagger,monthly trend_out anchor 16,S5,dev,"cagr 0.151, mdd -0.38",2026-12-26
+pf_stagger,monthly trend_out anchor 17,S5,dev,"cagr 0.161, mdd -0.37",2026-12-26
+pf_stagger,monthly trend_out anchor 18,S5,dev,"cagr 0.174, mdd -0.33",2026-12-26
+pf_stagger,monthly trend_out anchor 19,S5,dev,"cagr 0.176, mdd -0.34",2026-12-26
+pf_stagger,monthly trend_out anchor 20,S5,dev,"cagr 0.168, mdd -0.38",2026-12-26
+pf_stagger,monthly trend_out anchor 0,S5,dev,"cagr 0.171, mdd -0.34",2026-12-26
+pf_stagger,S1 anchor 0,S5,dev,"cagr 0.168, mdd -0.39",2026-12-26
+pf_stagger,S1 anchor 1,S5,dev,"cagr 0.168, mdd -0.39",2026-12-26
+pf_stagger,S1 anchor 2,S5,dev,"cagr 0.162, mdd -0.40",2026-12-26
+pf_stagger,S1 anchor 3,S5,dev,"cagr 0.159, mdd -0.39",2026-12-26
+pf_stagger,S1 anchor 4,S5,dev,"cagr 0.171, mdd -0.38",2026-12-26
+pf_stagger,S2 anchor 0,S5,dev,"cagr 0.188, mdd -0.32",2026-12-26
+pf_stagger,S2 anchor 1,S5,dev,"cagr 0.163, mdd -0.33",2026-12-26
+pf_stagger,S2 anchor 2,S5,dev,"cagr 0.170, mdd -0.33",2026-12-26
+pf_stagger,S2 anchor 3,S5,dev,"cagr 0.174, mdd -0.38",2026-12-26
+pf_stagger,S2 anchor 4,S5,dev,"cagr 0.161, mdd -0.39",2026-12-26
+pf_stagger,S3 anchor 0,S5,dev,"cagr 0.173, mdd -0.30",2026-12-26
+pf_stagger,S3 anchor 1,S5,dev,"cagr 0.175, mdd -0.32",2026-12-26
+pf_stagger,S3 anchor 2,S5,dev,"cagr 0.166, mdd -0.33",2026-12-26
+pf_stagger,S3 anchor 3,S5,dev,"cagr 0.167, mdd -0.36",2026-12-26
+pf_stagger,S3 anchor 4,S5,dev,"cagr 0.165, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 1,half 2008-18,dev,"cagr 0.141, mdd -0.35",2026-12-26
+pf_stagger,monthly turn_out anchor 2,half 2008-18,dev,"cagr 0.127, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 3,half 2008-18,dev,"cagr 0.126, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 4,half 2008-18,dev,"cagr 0.169, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 5,half 2008-18,dev,"cagr 0.175, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 6,half 2008-18,dev,"cagr 0.172, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 7,half 2008-18,dev,"cagr 0.168, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 8,half 2008-18,dev,"cagr 0.177, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 9,half 2008-18,dev,"cagr 0.174, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 10,half 2008-18,dev,"cagr 0.174, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 11,half 2008-18,dev,"cagr 0.193, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 12,half 2008-18,dev,"cagr 0.181, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 13,half 2008-18,dev,"cagr 0.176, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 14,half 2008-18,dev,"cagr 0.176, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 15,half 2008-18,dev,"cagr 0.182, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 16,half 2008-18,dev,"cagr 0.222, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 17,half 2008-18,dev,"cagr 0.183, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 18,half 2008-18,dev,"cagr 0.199, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 19,half 2008-18,dev,"cagr 0.171, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 20,half 2008-18,dev,"cagr 0.169, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 0,half 2008-18,dev,"cagr 0.175, mdd -0.34",2026-12-26
+pf_stagger,monthly trend_out anchor 1,half 2008-18,dev,"cagr 0.187, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 2,half 2008-18,dev,"cagr 0.197, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 3,half 2008-18,dev,"cagr 0.198, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 4,half 2008-18,dev,"cagr 0.192, mdd -0.27",2026-12-26
+pf_stagger,monthly trend_out anchor 5,half 2008-18,dev,"cagr 0.191, mdd -0.26",2026-12-26
+pf_stagger,monthly trend_out anchor 6,half 2008-18,dev,"cagr 0.184, mdd -0.31",2026-12-26
+pf_stagger,monthly trend_out anchor 7,half 2008-18,dev,"cagr 0.196, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 8,half 2008-18,dev,"cagr 0.196, mdd -0.29",2026-12-26
+pf_stagger,monthly trend_out anchor 9,half 2008-18,dev,"cagr 0.195, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 10,half 2008-18,dev,"cagr 0.210, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 11,half 2008-18,dev,"cagr 0.198, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 12,half 2008-18,dev,"cagr 0.187, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 13,half 2008-18,dev,"cagr 0.166, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 14,half 2008-18,dev,"cagr 0.181, mdd -0.29",2026-12-26
+pf_stagger,monthly trend_out anchor 15,half 2008-18,dev,"cagr 0.183, mdd -0.30",2026-12-26
+pf_stagger,monthly trend_out anchor 16,half 2008-18,dev,"cagr 0.188, mdd -0.31",2026-12-26
+pf_stagger,monthly trend_out anchor 17,half 2008-18,dev,"cagr 0.201, mdd -0.29",2026-12-26
+pf_stagger,monthly trend_out anchor 18,half 2008-18,dev,"cagr 0.196, mdd -0.29",2026-12-26
+pf_stagger,monthly trend_out anchor 19,half 2008-18,dev,"cagr 0.199, mdd -0.29",2026-12-26
+pf_stagger,monthly trend_out anchor 20,half 2008-18,dev,"cagr 0.170, mdd -0.32",2026-12-26
+pf_stagger,monthly trend_out anchor 0,half 2008-18,dev,"cagr 0.190, mdd -0.30",2026-12-26
+pf_stagger,S1 anchor 0,half 2008-18,dev,"cagr 0.178, mdd -0.34",2026-12-26
+pf_stagger,S1 anchor 1,half 2008-18,dev,"cagr 0.174, mdd -0.34",2026-12-26
+pf_stagger,S1 anchor 2,half 2008-18,dev,"cagr 0.171, mdd -0.34",2026-12-26
+pf_stagger,S1 anchor 3,half 2008-18,dev,"cagr 0.166, mdd -0.34",2026-12-26
+pf_stagger,S1 anchor 4,half 2008-18,dev,"cagr 0.184, mdd -0.34",2026-12-26
+pf_stagger,S2 anchor 0,half 2008-18,dev,"cagr 0.174, mdd -0.34",2026-12-26
+pf_stagger,S2 anchor 1,half 2008-18,dev,"cagr 0.161, mdd -0.34",2026-12-26
+pf_stagger,S2 anchor 2,half 2008-18,dev,"cagr 0.167, mdd -0.34",2026-12-26
+pf_stagger,S2 anchor 3,half 2008-18,dev,"cagr 0.178, mdd -0.34",2026-12-26
+pf_stagger,S2 anchor 4,half 2008-18,dev,"cagr 0.161, mdd -0.34",2026-12-26
+pf_stagger,S3 anchor 0,half 2008-18,dev,"cagr 0.195, mdd -0.27",2026-12-26
+pf_stagger,S3 anchor 1,half 2008-18,dev,"cagr 0.193, mdd -0.27",2026-12-26
+pf_stagger,S3 anchor 2,half 2008-18,dev,"cagr 0.190, mdd -0.26",2026-12-26
+pf_stagger,S3 anchor 3,half 2008-18,dev,"cagr 0.196, mdd -0.28",2026-12-26
+pf_stagger,S3 anchor 4,half 2008-18,dev,"cagr 0.190, mdd -0.28",2026-12-26
+pf_stagger_two,none,two part,2008-03 to 2018,"cagr 0.100, mdd -0.33",2026-12-26
+pf_stagger_two,monthly,two part,2008-03 to 2018,"cagr 0.105, mdd -0.17",2026-12-26
+pf_stagger_two,S1,two part,2008-03 to 2018,"cagr 0.106, mdd -0.16",2026-12-26
+pf_stagger_two,S2,two part,2008-03 to 2018,"cagr 0.104, mdd -0.16",2026-12-26
+pf_stagger_two,S3,two part,2008-03 to 2018,"cagr 0.113, mdd -0.12",2026-12-26
+pf_calm,"existing (rb_core, xa_trend)",two part,2008 (from Mar),"ret -0.109, loss -0.17",2026-12-26
+pf_calm,"existing (rb_core, xa_trend)",two part,2011,"ret -0.033, loss -0.16",2026-12-26
+pf_calm,"existing (rb_core, xa_trend)",two part,2015-16,"ret 0.143, loss -0.16",2026-12-26
+pf_calm,"existing (rb_core, xa_trend)",two part,2018,"ret -0.070, loss -0.15",2026-12-26
+pf_calm,"existing (rb_core, xa_trend)",two part,2008-18,"ret 1.947, loss -0.17",2026-12-26
+pf_calm,tbill,two part,2008 (from Mar),"ret -0.095, loss -0.15",2026-12-26
+pf_calm,tbill,two part,2011,"ret -0.063, loss -0.18",2026-12-26
+pf_calm,tbill,two part,2015-16,"ret 0.132, loss -0.14",2026-12-26
+pf_calm,tbill,two part,2018,"ret -0.055, loss -0.14",2026-12-26
+pf_calm,tbill,two part,2020,"ret 0.208, loss -0.17",2026-12-26
+pf_calm,tbill,two part,2008-18,"ret 1.584, loss -0.18",2026-12-26
+pf_calm,tbill,two part,2008-21,"ret 3.155, loss -0.18",2026-12-26
+pf_calm,gold,two part,2008 (from Mar),"ret -0.139, loss -0.25",2026-12-26
+pf_calm,gold,two part,2011,"ret -0.016, loss -0.13",2026-12-26
+pf_calm,gold,two part,2015-16,"ret 0.127, loss -0.17",2026-12-26
+pf_calm,gold,two part,2018,"ret -0.074, loss -0.16",2026-12-26
+pf_calm,gold,two part,2020,"ret 0.348, loss -0.21",2026-12-26
+pf_calm,gold,two part,2008-18,"ret 1.969, loss -0.25",2026-12-26
+pf_calm,gold,two part,2008-21,"ret 4.609, loss -0.25",2026-12-26
+pf_calm,goldtrend,two part,2008 (from Mar),"ret -0.220, loss -0.24",2026-12-26
+pf_calm,goldtrend,two part,2011,"ret -0.016, loss -0.13",2026-12-26
+pf_calm,goldtrend,two part,2015-16,"ret 0.094, loss -0.14",2026-12-26
+pf_calm,goldtrend,two part,2018,"ret -0.081, loss -0.16",2026-12-26
+pf_calm,goldtrend,two part,2020,"ret 0.348, loss -0.21",2026-12-26
+pf_calm,goldtrend,two part,2008-18,"ret 1.859, loss -0.27",2026-12-26
+pf_calm,goldtrend,two part,2008-21,"ret 4.105, loss -0.27",2026-12-26
+pf_calm,trend5,two part,2008 (from Mar),"ret -0.149, loss -0.19",2026-12-26
+pf_calm,trend5,two part,2011,"ret -0.062, loss -0.22",2026-12-26
+pf_calm,trend5,two part,2015-16,"ret 0.129, loss -0.16",2026-12-26
+pf_calm,trend5,two part,2018,"ret -0.095, loss -0.18",2026-12-26
+pf_calm,trend5,two part,2020,"ret 0.185, loss -0.25",2026-12-26
+pf_calm,trend5,two part,2008-18,"ret 2.011, loss -0.22",2026-12-26
+pf_calm,trend5,two part,2008-21,"ret 4.393, loss -0.25",2026-12-26
+pf_stagger_two,monthly day 1,two part,2008-03 to 2018,"cagr 0.089, mdd -0.20",2026-12-26
+pf_stagger_two,monthly day 2,two part,2008-03 to 2018,"cagr 0.081, mdd -0.19",2026-12-26
+pf_stagger_two,monthly day 3,two part,2008-03 to 2018,"cagr 0.081, mdd -0.18",2026-12-26
+pf_stagger_two,monthly day 4,two part,2008-03 to 2018,"cagr 0.102, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 5,two part,2008-03 to 2018,"cagr 0.105, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 6,two part,2008-03 to 2018,"cagr 0.104, mdd -0.17",2026-12-26
+pf_stagger_two,monthly day 7,two part,2008-03 to 2018,"cagr 0.101, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 8,two part,2008-03 to 2018,"cagr 0.105, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 9,two part,2008-03 to 2018,"cagr 0.104, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 10,two part,2008-03 to 2018,"cagr 0.104, mdd -0.17",2026-12-26
+pf_stagger_two,monthly day 11,two part,2008-03 to 2018,"cagr 0.114, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 12,two part,2008-03 to 2018,"cagr 0.108, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 13,two part,2008-03 to 2018,"cagr 0.106, mdd -0.17",2026-12-26
+pf_stagger_two,monthly day 14,two part,2008-03 to 2018,"cagr 0.106, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 15,two part,2008-03 to 2018,"cagr 0.109, mdd -0.19",2026-12-26
+pf_stagger_two,monthly day 16,two part,2008-03 to 2018,"cagr 0.127, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 17,two part,2008-03 to 2018,"cagr 0.109, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 18,two part,2008-03 to 2018,"cagr 0.116, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 19,two part,2008-03 to 2018,"cagr 0.103, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 20,two part,2008-03 to 2018,"cagr 0.103, mdd -0.18",2026-12-26
+pf_stagger_two,monthly day 0,two part,2008-03 to 2018,"cagr 0.105, mdd -0.17",2026-12-26

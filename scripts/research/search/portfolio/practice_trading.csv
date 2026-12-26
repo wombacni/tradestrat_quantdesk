@@ -1,0 +1,5 @@
+record,names,names in or out a month,orders a month at most,cash left by rounding 5k,cash left by rounding 10k,cash left by rounding 25k,cash left by rounding 50k,cash left by rounding 100k
+ndx5,4.9963,4.3385,7.1656,0.1394,0.0678,0.0277,0.0142,0.0068
+sp5,4.9832,5.6615,7.8139,0.1006,0.0459,0.0191,0.0094,0.0043
+rb_core,3.0000,0.0000,3.0000,0.0400,0.0190,0.0082,0.0039,0.0021
+xa_trend,28.3799,4.5152,30.6375,0.3274,0.1783,0.0748,0.0387,0.0199
