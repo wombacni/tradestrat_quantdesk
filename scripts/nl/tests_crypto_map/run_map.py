@@ -178,6 +178,12 @@ def parts(w: wd.World, folder: Path, store: Path, draws: int, panel=None, team=N
     risk_pass = verdicts.risk_passes(t, risk)
     risk_pass.to_csv(folder / "overlays.csv", index=False)
     write(folder / "risk.json", risk)
+    known = describe.yardstick(w, risk) if w.spot is not None else []
+    for r in known:
+        say(f"  {r['cell']}, the yardstick: {r['return_rule']:.1%} a year, largest loss "
+            f"{r['largest_loss_rule']:.1%}; holding {r['return_holding']:.1%}, "
+            f"{r['largest_loss_holding']:.1%}; the owner's measure is "
+            f"{'' if r['reaches_the_owners_measure'] else 'not '}reached")
     held = describe.passing(w, t, results, run, draws, panel, team, register, say, every,
                             store / f"books_{state[:12]}.json")
     held.to_csv(folder / "books.csv", index=False)
@@ -198,7 +204,7 @@ def parts(w: wd.World, folder: Path, store: Path, draws: int, panel=None, team=N
            "verdicts": price["verdict"].value_counts().to_dict(),
            "passes": price.loc[price["verdict"] == "passes", "cell"].tolist(),
            "overlays_that_pass": risk_pass.loc[risk_pass["passes"], "overlay"].tolist()
-           if len(risk_pass) else [],
+           if len(risk_pass) else [], "yardstick": known,
            "chosen_again": again, "falsifiers": describe.falsifiers(t, risk_pass, risk, again)}
     honest(t, held)
     return out

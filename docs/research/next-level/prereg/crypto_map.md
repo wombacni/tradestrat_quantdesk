@@ -284,7 +284,7 @@ used, spot on M and L (P too); the other market beside, without being called a c
 - **D (price family, L 3):** the 7-day return of P1 after crowded days minus other days, where crowded means the state of O4, of O5, or both at once.
   Two-sided.
 - **R (12 = 6 overlays x 2 bases, weekly returns, blocks of 3 months, one-sided):** the mean of the worst 5% of weekly returns is less bad than that
-  of *the same base held at the same average exposure*. For O2 to O6 the p-value is the larger of this and the same comparison with O1 at equal
+  of *the same base held at the same average exposure*. O1 is the yardstick and stands at p = 1 (section 6). For O2 to O6 the p-value is the larger of this and the same comparison with O1 at equal
   exposure: calm periods follow calm periods, so any rule that leaves in wild times looks good against plain holding.
 - **The owner's measure,** for T1, every overlay and every passing book: the share of bootstrap draws in which the return after costs is at least that
   of full holding **and** the largest loss at most two thirds of it. Shown always, tested never.
@@ -393,7 +393,9 @@ Words: **passes**; **pattern without a tradable gain** (1 to 3 only); **warning*
 **too few** (fewer events or months than section 4 asks for: counted at p = 1, the limit is not relaxed); **open** (the rest). "Open" is reported as "not shown with these data and tools", with the smallest effect that could have been seen. An effect found
 only in the small class outside family K is described and may become a new plan; it does not pass here.
 
-An overlay of family R passes if it is in its set of 12 on both bases, its return after 10 bp is at least that of its base at equal average exposure
+**O1 is the yardstick of family R and no test:** it stands at p = 1, is counted among the 12 and cannot pass. Its own p, its return and largest loss
+against holding and against holding at the same exposure, and whether it reaches the owner's measure are reported; that last fact counts for the
+falsifier. An overlay of family R passes if it is in its set of 12 on both bases, its return after 10 bp is at least that of its base at equal average exposure
 in both halves, and it does not rest on one calendar year.
 
 ## 7. Noise check, before the run
@@ -504,3 +506,19 @@ same code and settings at full size.
 | 21 | trades counted as entries | as round trips of a position | one meaning |
 | 22 | the trap "wandering spread" was a switch without effect | twins move closely together, their spread is a random walk | the trap was named and not built |
 | 23 | a perpetual the archive holds twice counted twice (BNX, TLM in 2022) | once | the copy carries the ending SETTLED |
+| 24 | O1 (volatility sizing) tested like the other overlays | the yardstick: p = 1, still among the 12, reported beside | its effect is known and mechanical wherever volatility clusters (below) |
+
+**Row 24, 26 December 2026.** The first full noise check (370 panels) passed every gate but one: 10 of 60 panels had a find in the risk family,
+16.7% against the limit of 15%. All of them were O1, on P1 in 7 panels and on P2 in 9; O2 to O6 had none. Holding less was not the reason, since the
+test compares at the same average exposure. The made-up markets hold clusters of volatility, one of the traps, and there sizing by volatility does
+soften the worst weeks. The same 60 markets without clusters gave 0 finds. For O1 these panels are therefore not without effect. O2 to O6 have to beat
+O1 and were guarded all along; O1 had no such guard. Means over the 60 panels and both bases, after costs:
+
+| | Mean exposure | Return a year | Largest loss |
+|---|---|---|---|
+| O1 | 0.94 | 49.6% | 59.6% |
+| held at the same exposure | 0.94 | 48.4% | 63.1% |
+| holding | 1 | 50.9% | 65.8% |
+
+No limit was changed, and a pass has become harder, not easier. The chance of 0.40 for family R near the top was written while O1 was still a test. The
+change voids the first check; the whole check is run again.

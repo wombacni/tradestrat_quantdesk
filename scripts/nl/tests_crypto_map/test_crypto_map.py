@@ -598,6 +598,48 @@ def test_an_overlay_that_only_holds_less_gains_nothing():
     assert got["estimate"] == pytest.approx(0) and got["p"] == 1.0
 
 
+def test_volatility_sizing_is_the_yardstick_and_never_a_find():
+    """The smallest p there is, on both bases: counted at 1 among the 12, its own beside. The others
+    are judged as before."""
+    cells = settings.risk_cells()
+    good = {"p": 1e-6, "halves": [1.0, 1.0], "without_worst_year": 1.0}
+    risk = {c.name: {**good, "p": 1e-6 if c.of["overlay"] in ("O1", "O3") else 0.5} for c in cells}
+    risk["R_O1_P1"]["owner"] = {"share": 0.9}
+    t = verdicts.table({}, risk, settings.all_cells(), 50).set_index("cell")
+    assert (t["control"] == "risk").sum() == 12
+    assert t.loc[["R_O1_P1", "R_O1_P2"], "p"].tolist() == [1.0, 1.0]
+    assert t.at["R_O1_P1", "p_beside"] == 1e-6 and np.isnan(t.at["R_O3_P1", "p_beside"])
+    assert set(t.index[t["in_set"]]) == {"R_O3_P1", "R_O3_P2"}
+    got = verdicts.risk_passes(t.reset_index(), risk).set_index("overlay")["passes"]
+    assert got["O3"] and not got["O1"]
+    # what it does for the owner still counts for the falsifier
+    from tests_crypto_map import describe
+
+    t = t.reset_index().assign(verdict="open")
+    none = pd.DataFrame({"overlay": ["O1"], "passes": [False]})
+    said = "like_holding_with_less_loss"
+    assert describe.falsifiers(t, none, risk, {})[said] is False
+    risk["R_O1_P1"]["owner"] = {"share": 0.1}
+    assert describe.falsifiers(t, none, risk, {})[said] is True
+
+
+def test_the_yardstick_is_reported_against_holding_and_the_same_exposure(world):
+    from tests_crypto_map import describe
+
+    cells = [c for c in settings.risk_cells() if c.of["overlay"] == "O1"]
+    risk = trend.overlays(world, cells, 200, 1, full=True)
+    got = describe.yardstick(world, risk)
+    assert [r["cell"] for r in got] == ["R_O1_P1", "R_O1_P2"]
+    for r in got:
+        g = risk[r["cell"]]
+        assert r["p_beside"] == g["p"] and r["exposure"] == pytest.approx(g["exposure"])
+        for mine, theirs in (("rule", "rule"), ("holding", "hold")):      # the family's own paths
+            assert r[f"return_{mine}"] == pytest.approx(g["owner"][f"return_{theirs}"])
+            assert r[f"largest_loss_{mine}"] == pytest.approx(g["owner"][f"largest_loss_{theirs}"])
+        assert r["largest_loss_same_exposure"] <= r["largest_loss_holding"]
+        assert r["reaches_the_owners_measure"] == (g["owner"]["share"] >= 0.8)
+
+
 def test_the_owners_measure():
     hold = np.random.default_rng(0).normal(0.001, 0.03, 1000)
     assert trend.owner_measure(hold, hold, 100)["share"] == 0

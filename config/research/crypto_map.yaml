@@ -69,6 +69,7 @@ geometry:
   hold: {away_hours: 12, half_range: 0.5, shift: [0.5, 1.5], compare: mirror, limit_hours: {short: 4, middle: 72}}
 quiet: {move_days: 63, vol_days: 21, past_days: 365, least: 180, wild_share: 0.2, of: 21, at_least: 15}
 
+yardstick: [O1]                            # overlays that others are measured by: p = 1, counted, never a pass
 overlays:
   bases: [P1, P2]
   target: 0.60                             # O1

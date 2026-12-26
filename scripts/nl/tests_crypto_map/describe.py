@@ -365,6 +365,33 @@ def verdict_words(t: pd.DataFrame, held: pd.DataFrame) -> pd.DataFrame:
     return t
 
 
+def yardstick(w: World, risk: dict) -> list[dict]:
+    """The overlay that the others are measured by, after costs: its own p, return and largest loss
+    against holding and against holding at the same average exposure, and the owner's measure."""
+    out, d = [], w.days_of(w.spot)
+    crowd, fee = trend.crowding(w), rd.HEADLINE
+    for name in CONFIG["overlays"]["bases"]:
+        base = trend.make_base(w, name)
+        days = np.arange(base.first, len(d.times))
+        for o in CONFIG["yardstick"]:
+            g = risk.get(f"R_{o}_{name}")
+            if g is None or not len(days):
+                continue
+            e = trend._shift(trend.exposures(w, base, crowd)[o])[days]
+            keep = base.turnover[days] * (fee + base.spread[days])
+            hold = base.ret[days] - keep
+            paths = {"rule": e * hold - np.abs(np.diff(e, prepend=1.0)) * (fee + base.spread[days]),
+                     "holding": hold, "same_exposure": e.mean() * hold}
+            row = {"cell": f"R_{o}_{name}", "p_beside": g["p"], "exposure": float(e.mean())}
+            for k, x in paths.items():
+                row |= {f"return_{k}": float(np.prod(1 + x) ** (365 / len(x)) - 1),
+                        f"largest_loss_{k}": float(trend.drawdown(x))}
+            share = g.get("owner", {}).get("share", np.nan)
+            out.append(row | {"owner_share": share, "reaches_the_owners_measure": bool(
+                share >= CONFIG["owner"]["falsifier"])})
+    return out
+
+
 def falsifiers(t: pd.DataFrame, risk_pass: pd.DataFrame, risk: dict, again: dict) -> dict:
     """True: not shown with these data and tools."""
     ok = t[t["verdict"] == "passes"]

@@ -81,10 +81,13 @@ def table(results: dict[str, ms.Result], risk: dict[str, dict], cells: list[Cell
     out = []
     for c in cells:
         if c.control == "risk":
-            g = risk.get(c.name, {"p": 1.0})
+            # sizing by volatility softens the worst weeks wherever volatility clusters: known, no
+            # discovery. It is the yardstick of the others; its own p stands beside
+            g, known = risk.get(c.name, {"p": 1.0}), c.of["overlay"] in CONFIG["yardstick"]
             out.append({"cell": c.name, "family": c.family, "control": "risk", "level": c.level,
-                        "p": g["p"], "direction": 1, "null": null_of(c),
-                        **{k: v for k, v in g.items() if not isinstance(v, (list, dict))}})
+                        "direction": 1, "null": null_of(c),
+                        **{k: v for k, v in g.items() if not isinstance(v, (list, dict))},
+                        "p": 1.0 if known else g["p"], "p_beside": g["p"] if known else np.nan})
         elif c.name in results:
             out.append(row(results[c.name], draws, seed))
         else:
