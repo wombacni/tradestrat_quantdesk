@@ -31,15 +31,13 @@ falsified_if:
   - "chart patterns say something about later prices of coins, in either direction: not shown if no test of R1 and G passes"
   - "the balance of buyers and sellers tells good breaks from bad ones (the owner's claim): not shown if no test of R2 passes"
   - "price levels matter: not shown if no test of V passes"
-  - "a pattern breaks one way with higher probability when one side has been pushing: not shown if plain numbers with the true balance do not forecast the exit better than without it"
-  - "the engine reads the exit better than plain numbers do: not shown if its Brier score is not better than that of E0 in the geometry set"
   - "forecasting the break pays: not shown if E2 and E3 do not both pass on one bar size"
   - "true signed volume makes the engine better: not shown if neither test S passes"
   - "seeing a pattern early beats waiting for it: not shown if no group passes the early test"
 ---
 # crypto_engine: does the chart engine work on coins, and does the true balance help it?
 
-**Status.** Draft of 25 December 2026, not frozen. No price was read. Second version of `chart_patterns` under amendment A13. **The one stated change:
+**Status.** Draft of 25 December 2026, with the lead's rulings of 26 December (last section), not frozen. No price was read. Second version of `chart_patterns` under amendment A13. **The one stated change:
 the market.** With it comes the one input stocks did not have, the side of every trade. What had to be adjusted for it is listed in section 1; the
 readings are also changed where the parent's result showed a weakness (two-sided rules, weights by event). Exploratory, no tier. Data, eligibility,
 size classes, costs, orders, ends and readings are sections 1 to 4 of `crypto_map`, by import.
@@ -49,6 +47,10 @@ balance of buyers and sellers around levels where orders cluster, and that a pat
 balance had to be guessed from the direction of half-hour bars. Here it is known. So: (1) do patterns, levels and breaks say something about later
 prices of coins, in either direction; (2) does the true balance tell good breaks from bad; (3) does the engine profit from it; (4) does early beat
 waiting?
+
+**What this test cannot say.** Whether prices recover after forced selling. The selling climax is one of eleven members of the bullish reversal group,
+and far too rare to speak for it: on made-up markets a recovery of 2% or 4% planted after it was found in none of six. That question belongs to
+`crypto_map`, cells B3, which have far more events. Nothing found or not found here bears on it.
 
 **Order and purity.** Third in the programme, run whatever the first two find, frozen before the first run of the first part. It takes the shared
 tables, costs and made-up panels, no result. It does not depend on `crypto_models` and may be built beside it.
@@ -65,10 +67,10 @@ tables, costs and made-up panels, no result. It does not depend on `crypto_model
 |---|---|---|
 | `patterns.py`, `library.py`, `levels.py`: 7 patterns, 30 of the library, zones, volume by price | the code; all lengths, in **bars** instead of sessions | percent thresholds (section 2); three gap patterns dropped, a market that never closes has no gaps: breakaway gap, exhaustion gap, filled gap; added: a support broken downward |
 | `targets.py`: range, exit within 21 bars, move after the exit, formation within 10 and 21 | all | returns against the size class; the balance |
-| `balance()`: volume of rising minus falling half-hours | the place in the network and in E0 | **replaced by bought minus sold by takers over all volume,** per bar, for its last quarter, and its running sum inside the range |
-| `models.py`: `Engine`, `SeriesNet`, training, ridge, logistic, trees | sizes and losses | one more channel in both trunks (share bought by takers); fine bars of another number |
+| `balance()`: volume of rising minus falling half-hours | the place in the network and in E0 | **replaced by bought minus sold by takers over all volume,** per bar, for its last quarter, and its running sum inside the range. In E0 the last one is the balance of the whole range so far |
+| `models.py`: `Engine`, `SeriesNet`, training, ridge, logistic, trees | sizes and losses | the share bought by takers as an eighth channel of the fine bars. In the trunk of bars it is the balance per bar in other words (balance = 2 x share - 1) and enters once; fine bars of another number |
 | half-hours, 13 a session, 10 sessions | the second trunk | 4-hour bars: 8 half-hours each for 10 bars; daily bars: 24 hours each for 10 days. Always complete, so the coverage rules fall away |
-| pre-training on S&P 500 charts | the idea | on **1-hour charts of the same coins** inside the training window |
+| pre-training on S&P 500 charts | the idea | on **1-hour charts of the same coins** inside the training window; their fine bars are twelve 5-minute bars each |
 | `walk.py`: gap, choices, shelf of finished fits | all | monthly updates (section 4) |
 | `evaluate.py`: placebo, bootstrap, neutral forecast, Brier, early against waiting, families | the functions | classes for thirds; units and event weights of the map; two-sided rules |
 | `explain.py`, `viewer/`, `EXPLAIN.md` | the records and the page | section 6 |
@@ -85,8 +87,10 @@ bar. *Horizon:* 10 bars (40 hours; 10 days), beside 5 and 21.
 *Percent thresholds.* The parent's thresholds (a pole of 15%, a cup of 12% to 35%, a fall of 10%) were set for stocks. A coin moves roughly three
 times as much in a day and about as much in 4 hours (rough figures, to be replaced by the count). So the logarithm of every percent threshold is
 multiplied by u / u0. u: the coin's median bar range (high over low, log) of 60 bars to t-1. u0: the median daily range of the made-up stocks on which
-the parent's thresholds were set, one number written into the config before the freeze. Nothing is fitted, nothing per pattern. Thresholds given in
-usual ranges, shares or ranks stay. `--stage counts` then counts signals by pattern, year and class, without outcomes. No threshold is changed after
+the parent's thresholds were set. **u0 = 0.0263:** the median, over all eligible stock-days, of the 60-session median range on three made-up panels of 800
+stocks of the parent (0.0260, 0.0263, 0.0266), the same figure as u. In practice the rule reads the chart stretched by u0/u (log) about the close of t,
+which is the same thing; shares inside a shape, such as the depth of a handle, are shares of the stretched chart. Nothing is fitted, nothing per pattern.
+Thresholds given in usual ranges or ranks stay. `--stage coverage` then counts signals by pattern, year and class, without outcomes. No threshold is changed after
 that count.
 
 *Minimum.* As the parent: a signal needs the bar of t, the body ends at t-1, a rule is silent for 10 bars after a signal. Below 100 events, or 30
@@ -104,18 +108,26 @@ bars.
 | **V** levels | resistance broken on volume, support broken on volume, rejection at a resistance, bounce off a support, leaves the busiest zone upward, enters thin air above; both bar sizes | 12 |
 | **G** groups | continuation (flag, cup, triangle, pennant, quiet surge), bullish reversal (11), range (base, rectangle, symmetrical triangle), bearish (11); both bar sizes | 8 |
 
-p: the larger over eb and e2, each the larger of placebo and block bootstrap (crypto_map, section 4). R2(b) *is* the owner's hypothesis in its
+p: the larger over eb and e2, each the larger of placebo and block bootstrap. As in crypto_map, section 4, the placebo is first
+computed; for every test with a computed p below 0.2 in a direction it is asked in, 20,000 deals are drawn before the set is formed, and the drawn p takes the place of the
+computed one. Not drawn: directions whose bootstrap alone gives a p above 0.10 (doubled where the test is read both ways). The set is formed once. e2 uses
+fifths of the own return of 21 bars. "Own 60 bars" are the 60 before the signal bar. Bitcoin leaves R2 and the four rules of V on volume (both breaks, the busiest
+zone, thin air) in its months without fees, and all of part E. R2(b) *is* the owner's hypothesis in its
 simplest form; a minus sign there is the opposite reading, that a break on built-up buying is exhausted.
 
 ## 4. The engine (12 price tests)
 
 *In a range, exit, formation, the four heads:* the parent's definitions word for word, with "bar" for "session". *E0:* the parent's plain numbers with
-the true balance in place of the guessed one. *E0-:* the same without any balance. *Engine-:* the engine without the taker channel and the balance.
+the true balance in place of the guessed one, fitted again every month on all that is known, its strength chosen each January; otherwise the engine would win by
+being fresher. *E0-:* the same without any balance. *Engine-:* the engine without the taker channel and the balance: these inputs are zero, so that size and start are the same.
 
 *Walk-forward.* Window grows from January 2020; test years **2022, 2023, 2024**. In full each January from networks pre-trained on 1-hour charts of
-the same window (same heads, seven pre-training epochs at most); updated each month with one pass over the new bars and three times as many old ones
+the same window (same heads, seven pre-training epochs at most, **three seeds**; seeds 4 and 5 start from the networks of seeds 1 and 2); updated each month with one pass over the new bars and three times as many old ones
 at 0.3 of the rate. Five seeds. The gap covers the exit and the move after it, 31 bars. Daily bars are few (about 60,000 coin-days to the end of 2021,
-a guess), so the daily engine starts from the 4-hour one of the same window. Engine-: two seeds, and it is compared with the engine's first two seeds.
+a guess), so the daily engine starts from the 4-hour one of the same window. Engine-: two seeds with a pre-training of their own, also without signed volume, and it is compared with the engine's first two seeds.
+
+*Decisions.* At every bar. E2, E3 and S pay for what changes against the picks of five bars before (the parent's rule); both sides of F pay a full round trip. No
+picks at a moment with fewer than ten coins in a range.
 
 | Test, on each bar size | Reading | Count |
 |---|---|---|
@@ -127,17 +139,20 @@ a guess), so the daily engine starts from the 4-hour one of the same window. Eng
 One-sided. A fifth instead of the parent's tenth, because a tenth of 100 coins is ten. Early minus waiting is averaged by event with the map's
 weights, since one trade in one month made the parent's largest figure.
 
-*Geometry (12, own family):* exit upward, Brier score: engine better than E0 (2), **E0 better than E0- (2: does the balance tell which way a range
-breaks?)**; formation better than E0, four groups (8). They are about the shape of the chart. A pass there is no pass on prices.
+*Geometry (12, own table, described only):* exit upward, Brier score: engine better than E0 (2), **E0 better than E0- (2: does the balance tell which way a range
+breaks?)**; formation better than E0, four groups (8). They are about the shape of the chart. No pass, route or falsifier rests on them: whether the balance tells which
+way a range breaks, and whether the engine reads the exit better than E0, is reported here and decides nothing.
 
-**Families:** Benjamini-Hochberg at 10% over the **52 price tests** and, apart, over the **12 geometry tests**. Together 64.
+**Families:** Benjamini-Hochberg at 10% over the **52 price tests** and, apart, over the **12 geometry tests**, so that these cannot loosen the first. Together 64.
 
 ## 5. Statistics and verdicts
 
 Units: week for 4-hour bars (blocks of 4), month for daily bars (blocks of 3). A rule **passes** by the five-point standard of `crypto_map`, section 6
-(its false-discovery set here, best year, two of three classes, long-only book at 10 bp, alpha beyond holding, trend, reversal and momentum). Part E
-passes on a bar size with E2 and E3 together; a group with its early test and an early book that itself pays after costs. A rule with a minus sign can
-only be a warning.
+(its false-discovery set here, best year, two of three classes, same sign against equally volatile coins, long-only book at 10 bp, alpha beyond holding, trend,
+reversal and momentum). Part E
+passes on a bar size with E2 and E3 together; a group with its early test and an early book that itself pays after costs. **The sign of the return
+that follows counts, not the pattern's name:** a signal followed by a higher return can be bought, also a "bearish" one; a signal followed by a lower return is a warning
+and opens no route. In R2, a contrast of two groups of breaks, a minus sign says that the opposite group did better, and that group's book is judged.
 
 *Power* (assumptions of the map).
 
@@ -154,7 +169,7 @@ effects. The parent needed 0.5 to 1 point on stocks.
 *Noise check before the run,* on the map's made-up panels with open, high, low and signed volume: 60 panels of real size for the rules (150 coins), 20
 with small networks (100 coins) for part E, 40 of real size with cheap learners in place of the networks. At most 15% of panels in each part may have
 a find among the price tests, at most 8% of p below 0.05. *Planted:* 1% and 2% after a tight base; a drift after breaks with accumulated buying, and
-the same with the sign turned; the parent's balance effect inside ranges. If the engine finds the parent's planted effect in fewer than 3 of 5 panels,
+the same with the sign turned; a recovery after a selling climax (to show how little this test sees of it); the parent's balance effect inside ranges. If the engine finds the parent's planted effect in fewer than 3 of 5 panels,
 the run does not start.
 
 ## 6. What the owner sees
@@ -189,24 +204,55 @@ so neither prices nor the page go to git or the site.
 - Resting orders are not seen; levels come from past prices and volumes only.
 - Rows of the 4-hour and the daily study share the same months. They are not two confirmations.
 
-**Size and time** (from the parent's measured 2,100 windows a second; to be measured again).
+**Size and time.** Speeds measured on made-up markets with 5-minute bars, one network of 1.0 million weights, this machine: 5,200 to 5,400 charts a second in
+training on 1-hour and 4-hour bars, 3,700 on daily bars; about half of that while other jobs use the graphics chip. Hours for 230 eligible coins at every bar of
+2022 to 2024 (a made-up market of 330 coins; seven pre-training and five fine-tuning epochs assumed):
 
-| Part | Hours |
-|---|---|
-| bars, zones, profiles, patterns on about 1.5 million coin-bars | 1.5 |
-| pre-training on 1-hour charts, 3 windows x 5 seeds | 4 |
-| engine, two bar sizes, 3 years x 5 seeds, monthly updates | 5 |
-| engine-, two seeds | 2 |
-| E0, trees, readings, records, page | 1.5 |
-| **run** | **14** |
-| noise check (before it) | 12 |
+| Part | Machine to itself | Shared, as measured |
+|---|---|---|
+| charts, patterns, levels, profiles | 0.2 | 0.2 |
+| pre-training on 1-hour charts, 3 windows: engine 3 seeds, engine- 2 seeds of its own | 4.9 (2.9 and 2.0) | 10.5 (6.3 and 4.2) |
+| January fits, two bar sizes, 3 years: engine 5 seeds, engine- 2, one more each for the second learning rate | 1.9 | 4.0 |
+| monthly updates and forecasts | 3.3 | 7.0 |
+| E0, trees, drawn deals, readings, books, records, page | 1.5 | 1.5 |
+| **run** | **about 12** | **about 23** |
+| noise check (before it; 100 to 150 coins, so free of the number of real coins) | 6 | 8 |
 
-Above 20 hours, engine- is updated yearly only and the 1-hour pre-training gets three seeds; by amendment before the run. Memory below 12 GB. Disk: 5
-GB. **Bars:** built from the 5-minute files (half-hours) and the hourly files; no one-minute data, and nothing from the drawn tables of trades by size
-and depth (tier C, only coins that clear the floor at some time).
+The left column is arithmetic from the speeds above, not a measured run. Of the engine-'s hours, 2.0 are its own pre-training. Memory at 230 eligible coins:
+9 GB for the process and 11 GB for the chip, which share the same memory: **about 20 GB,** above the 12 GB first planned, so nothing else may run beside it.
+Finished fits are kept: the run can be split over nights. If it does come above 20 hours, engine- is updated yearly only, by amendment before the run. Disk: 5
+GB. **Bars:** built from the 5-minute files (half-hours, volume by price) and the hourly files; no one-minute data, and nothing from the drawn tables of trades
+by size and depth (tier C).
 
-**Trials.** One entry of the line `crypto`, child of `chart_patterns`; 64 tests named. Register purpose `dev`.
+**Trials.** One entry of the line `crypto`, child of `chart_patterns`; 52 tests with a verdict and 12 described. Register purpose `dev`.
 
-**Code (to be written).** `scripts/nl/tests_crypto_engine/` as a thin layer over the parent's modules, whose session count and config become
-arguments; the parent's own tests must still pass unchanged. `config/research/crypto_engine.yaml`. The run refuses without a frozen plan, the version
-code and a passed noise check.
+**Code.** `scripts/nl/tests_crypto_engine/`, `config/research/crypto_engine.yaml`. The parent's modules are imported and never edited; the patterns with percent
+thresholds are written again for the stretched chart and checked, signal by signal, against the parent's own detectors. The run refuses without a frozen plan, the
+version code, a ruling on every open point and a passed noise check of the same code and settings at full size.
+
+## Rulings before the freeze
+
+26 December 2026, by the lead, after the code was built and tried on made-up markets only. No real price had been read by this test.
+
+| | Point | Ruling |
+|---|---|---|
+| O1 | the share bought by takers and the balance per bar are the same number | enters the trunk of bars once |
+| O2 | how a percent threshold is scaled | the rule reads the chart stretched by u0/u about the close of t |
+| O3 | u0 | 0.0263, derived in section 2 |
+| O4 | fine bars of the 1-hour charts | twelve 5-minute bars |
+| O5 | where engine- starts | from its own pre-training without signed volume; its time is in the table |
+| O6 | how often the engine decides, what a pick pays | at every bar; the change against the picks of five bars before |
+| O7 | few coins in a range | no picks below ten |
+| O8 | past return in e2 | 21 bars |
+| O9 | how often E0 is fitted | every month |
+| O10 | Bitcoin's months without fees | left out of R2, of the volume rules of V and of part E |
+| O11 | "a minus sign can only be a warning" | replaced: the sign of the return that follows counts, not the pattern's name (section 5) |
+| O12 | forced selling | not tested here; it belongs to `crypto_map` B3 |
+| O13 | size and time | accepted; three pre-training seeds because 220 to 270 coins a day are eligible in 2024; five seeds of fine-tuning |
+| | geometry | described only, in its own table; its two sentences left the front matter |
+| | the gate "3 of 5 panels" | decided by the full noise check |
+
+*First, reduced noise check* (made-up data, code before these rulings and before the last edits of the shared base): 12 markets for the rules with
+2.5% of p-values below 0.05 and no find; 6 with trees and 4 with small networks, no find. Planted: accumulated buying of plus and minus 2% found with the right
+sign in 3 of 3 on both bar sizes; 1% and 2% after a tight base in 3 of 3 on 4-hour bars, in 0 and 1 of 3 on daily bars; the balance inside ranges by E2, E3 and S
+in 2 of 2. Forming patterns are "foreseen" on 4-hour bars without any effect, as on stocks. The full check replaces these figures.
