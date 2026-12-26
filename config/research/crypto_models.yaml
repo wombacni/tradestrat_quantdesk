@@ -1,0 +1,99 @@
+# crypto_models: rules of docs/research/next-level/prereg/crypto_models.md. Constants of the shared base:
+# crypto_base.yaml. Not tunable: a changed value is a new version of the plan.
+id: crypto_models
+base: crypto_base.yaml
+
+# Rulings of the lead, 26 December 2026; reasons in the plan, "Rulings before the freeze". The full noise check and the run
+# refuse while a `ruling` is empty.
+open_points:
+  N1_book_reading: {ruling: "ok", now: "a book's p is the larger of the p on e1 and on eb"}
+  N2_dense: {ruling: "ok", now: "MF, 4 layers of 1,024, is fitted once a year and shown beside, in no family and not in M3"}
+  N3_refit_test: {ruling: "ok", now: "test 4 per day held (7 days divided by 7), unit month; the same seeds on both sides"}
+  N4_newey_west: {ruling: "ok", now: "lags are the block of the unit: 4 weeks, 3 months"}
+  N5_trap_limit: {ruling: "ok", now: "one limit for all looks together, derived as in crypto_map"}
+  N6_ties: {ruling: "ok", now: "equal forecasts are ordered by a seeded draw, not by the column of the coin"}
+  N7_planted_meet: {ruling: "ok", now: "the planted meeting is centred: neither feature alone has an effect"}
+  N8_marks: {ruling: "ok", now: "58 columns plus 3 marks for missing groups: 61 inputs"}
+  N9_cluster_net: {ruling: "ok", now: "clusters use seed 1 of the January 2023 fit; its 128 numbers are scaled by their spread to 2022"}
+  N10_rank_correlation: {ruling: "ok", now: "only rank correlations neutral to volatility and beta, against eb"}
+  N11_noise_schedule: {ruling: "ok", now: "the noise panels of the networks are fitted monthly"}
+  N12_noise_time: {ruling: "ok", now: "networks only on the planted panels meet and shape, three each"}
+  N13_same_volatility: {ruling: "ok", now: "tests 1 and 2 need the same sign against coins of the same volatility class"}
+  N14_one_instrument: {ruling: "ok", now: "states of the perpetual known at the time may serve a spot return; columns listed in the plan"}
+  N15_refit_bias: {ruling: "ok", now: "the limit and the margin rule hold for ridge and trees too"}
+  N16_flagged_coins: {ruling: "ok", now: "results including flagged coins are not built. Bitcoin's volume columns count as missing in its zero-fee months"}
+  N17_small_samples: {ruling: "ok", now: "Newey-West with one degree of freedom a block, less one"}
+
+horizons: [4, 24, 168]                     # hours; the last two decide at 00:00 UTC only
+slices: {4: 1, 24: 1, 168: 7}
+unit: {4: week, 24: week, 168: month}
+block: {week: 4, month: 3}
+newey_west: {week: 4, month: 3}            # N4
+newey_west_freedom: blocks                 # N17: units | blocks
+
+walk:
+  start: "2020-01-01"                      # first decision a fit may see
+  first_test: "2022-01-01"
+  end: "2024-12-31"
+  gap_hours: 24
+  choosing: 0.2                            # last share of the training days
+  schedules: {yearly: 12, quarterly: 3, monthly: 1}
+  headline: monthly
+target_cut: 3.0
+threads: 4                                 # of the trees and the linear algebra
+
+features:
+  past_year_least: 30                      # days before a market column can be scaled
+  node_cap: 10                             # median daily ranges: no node on that side
+
+models:
+  M0: {penalty: [0.001, 0.01, 0.1, 1, 10]}
+  M1: {rate: 0.05, rounds: 400, leaves: [8, 31], rows_a_leaf: [500, 2000], patience: 40}
+  M2: {width: 96, blocks: 6, kernel: 5, dropout: 0.1, embedding: 128, hours: 168, days: 120, rates: [0.0003, 0.001],
+       passes: 12, patience: 3, batch: 512, decay: 0.01}
+  MF: {layers: 4, units: 1024, dropout: 0.2, rates: [0.0003, 0.001], passes: 12, patience: 3, batch: 1024, decay: 0.05}
+dense: {run: true, schedules: [yearly]}    # N2
+seeds: 5
+seeds_quarterly: 2
+epoch_step: 5                              # an epoch sees every fifth decision
+validation_step: 3                         # and the choosing loss every third
+update: {rate: 0.3, old_rows: 3, passes: 1}
+
+books:
+  readings: [e1, eb]                       # N1: the larger p counts
+  enter: 5                                 # best of so many groups
+  stay: 3                                  # groups (of 5, 0 lowest) in which a coin is kept: 3 and 4
+  fee: spot
+refit: {horizons: [24, 168], unit: month, same_seeds: true}        # N3
+margins: {}                                # test name -> amount, by the rule of section 7 only
+passing: {alpha_t: 2.0, newey_west: {4: 7, 24: 7, 168: 28}, classes: 2}
+
+search:
+  start: "2020-01-01"
+  end: "2022-12-31"                        # no outcome that ends later enters the search
+  judge_end: "2024-12-31"
+  windows: [4, 24, 168, 672]               # hours
+  horizons: [24, 168]
+  most: 20
+  known_above: 0.7
+  clusters: {number: 12, windows: 40000, net_of: "2023-01-01", typical: 5}
+
+owner: {loss_share: 0.6667, round_trips: 24, flat_days: 60}
+
+calibration:
+  coins: 150
+  start: "2019-01-01"
+  end: "2024-12-31"
+  cheap: 40                                # M0, M1, monthly, library
+  networks: 10                             # M2, M3, one seed
+  power: {strength: 5, meet: 3, shape: 3}  # panels each size
+  limit_p: 0.08
+  limit_panels: 0.15
+  m2_fails_from: 0.30                      # M2's spread, each holding time: 3 of 10 panels with p < 0.05
+  bootstrap_draws: 2000
+  network_schedules: [yearly, monthly]     # N11: monthly is the headline
+  power_networks: [meet, shape]            # N12: planted effects shown to the networks as well
+  effects:
+    strength: [0.001, 0.003]               # a day, best fifth of 28 days
+    meet: [0.005]                          # a day, heavy buying in a falling coin
+    shape: [0.005]                         # a day, a zigzag of the last 24 hourly bars

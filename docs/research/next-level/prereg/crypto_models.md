@@ -37,7 +37,7 @@ falsified_if:
 ---
 # crypto_models: do learned models rank coins, and can they find signals nobody named?
 
-**Status.** Draft of 25 December 2026, not frozen. No price was read. Exploratory line, no tier. Data, eligibility, size classes, fills, costs, order
+**Status.** Draft of 25 December 2026, with the lead's rulings of 26 December (last section), not frozen. No outcome was computed on real prices. Exploratory line, no tier. Data, eligibility, size classes, fills, costs, order
 forms, ends, funding and readings (e1, eb, e2) are **sections 1 to 4 of `crypto_map`, by import**. This text says only what is added.
 
 **Question.** (1) Does a model that sees everything at once rank coins over the next 4 hours, 24 hours or 7 days, better than a ridge regression, and
@@ -80,8 +80,14 @@ fake a pass: **every test is on uncut mean returns.**
 | Market, same for all coins | market return of 24 h, 7 d, 28 d; Bitcoin above its 50-day mean; breadth; 3-day funding of the market | 6 |
 | Coin and clock | size class (3 marks); log of the days since its first bar; beta; hour block; weekend | 7 |
 
-58 columns. Coin columns become ranks of the moment from -1 to 1. A missing value is 0 with a mark for its group (no perpetual, no positioning data,
-too short a history). Market columns are scaled by their own past year. Ridge cannot use them in a comparison between coins; trees and networks can.
+58 columns, plus three marks for missing groups: 61 inputs. Coin columns become ranks of the moment from -1 to 1. A missing value is 0 with a mark for its group (no perpetual, no positioning data,
+too short a history). Bitcoin's columns made of volume count as missing in its zero-fee months.
+
+*States from the perpetual.* The spot coin is traded, and its own market gives the signal. These states come from the coin's perpetual, all known at the
+time (the exception of the map, section 4): the eight columns of the group Positioning; the 3-day funding of the market; the channels funding and change
+of open interest of M2; in the library measures 16 to 20 (funding, open interest, all-account ratio, perpetual minus spot imbalance, perpetual over spot).
+
+*Scaling.* Market columns are scaled by their own past year. Ridge cannot use them in a comparison between coins; trees and networks can.
 
 ## 3. Models
 
@@ -92,7 +98,10 @@ too short a history). Market columns are scaled by their own past year. Ridge ca
 | **M2** network on raw bars | two trunks of residual 1D convolutions (`SeriesNet` of `chart_patterns`, width 96, 6 blocks): the last 168 hourly and the last 120 daily bars. Channels: log return, high, low and close against the last close in units of own volatility, dollar volume over usual, **share bought by takers**, trades over usual, funding, change of open interest. Joined with the 58 columns into 128 numbers, three outputs, one for each horizon. About 1 million weights | passes, at most 12; rate 0.0003 or 0.001 |
 | **M3** mix | the mean of the ranks of M0, M1 and M2, equal parts, never fitted | nothing |
 
-Loss: squared error. Networks: the mean of 5 seeds. An epoch sees every fifth decision, the next the following ones. No larger network, no attention
+*Beside, outside the family:* MF, a fully connected network on the 61 inputs (4 layers of 1,024, 3.2 million weights), fitted once a year. It is in no
+test and not in M3.
+
+Loss: squared error. Networks: the mean of 5 seeds. An epoch sees every fifth decision, the next the following ones. No other larger network, no attention
 between coins, no ready-made time-series model: tried or read about this week, with reasons in note 12.
 
 ## 4. Walk-forward
@@ -110,20 +119,21 @@ between coins, no ready-made time-series model: tried or read about this week, w
 
 *Neutral spread:* the forecast's rank after a regression of the moment on the ranks of own volatility, its square, and beta; mean eb of the top minus
 the bottom fifth, before costs. This is a test of means, so the trap of calm coins with a higher median does not open; the regression keeps the model
-from living on beta. *Book:* the rule in the front matter, mean e1 after 10 bp and the half-spread on what is really traded.
+from living on beta. *Book:* the rule in the front matter, mean e1 and mean eb after 10 bp and the half-spread on what is really traded;
+**the larger of the two p-values counts**, in tests 2, 3 and 4.
 
 | Test | Models | Horizons | Count |
 |---|---|---|---|
 | 1. neutral spread above zero | M0, M1, M2, M3 | 4 h, 24 h, 7 d | 12 |
 | 2. book after costs above zero | M0, M1, M2, M3 | 3 | 12 |
 | 3. book after costs better than M0's, paired | M1, M2, M3 | 3 | 9 |
-| 4. fitted monthly minus yearly, and quarterly minus yearly: book after costs, mean of the four models and of 24 h and 7 d | all | | 2 |
+| 4. fitted monthly minus yearly, and quarterly minus yearly: book after costs per day held, mean of the four models and of 24 h and 7 d; the same seeds of M2 on both sides; unit month | all | | 2 |
 
-One-sided. Unit: week for 4 h and 24 h (blocks of 4), month for 7 d (blocks of 3). p: the larger of the block bootstrap (10,000 draws) and Newey-West.
-Benjamini-Hochberg at 10% over the 35. If the noise check of section 7 shows a bias, a margin is set by the rule stated there, before the freeze.
+One-sided. Unit: week for 4 h and 24 h (blocks of 4), month for 7 d (blocks of 3). p: the larger of the block bootstrap (10,000 draws) and Newey-West
+(lags: 4 weeks, 3 months; degrees of freedom: the number of blocks less one). Equal forecasts are put in a random order. Benjamini-Hochberg at 10% over the 35. If the noise check of section 7 shows a bias, a margin is set by the rule stated there, before the freeze.
 
 A model **passes at a horizon** with tests 1 and 2 (and 3, if it is not ridge) and with the map's points 2, 3 and 5: without its best year, in two of
-three size classes, and alpha t of at least 2 beyond holding, trend, reversal and momentum.
+three size classes and against coins of the same volatility class (asked of tests 1 and 2), and alpha t of at least 2 beyond holding, trend, reversal and momentum.
 
 ## 6. The discovery part: signals nobody named
 
@@ -148,7 +158,7 @@ Bars: 5 minutes for the 4-hour window, 1 hour for the others. *Search:* eb of th
 beta, two-sided; Benjamini-Hochberg at 10% over the 160; if more than 20 remain, the 20 smallest p. *Judging:* the same reading in the expected
 direction in 2023 and 2024.
 
-**B. Clusters.** The 128 inner numbers of M2 as fitted in January 2023 (trained to 2022), 12 clusters (k-means on 40,000 windows to 2022). Each window
+**B. Clusters.** The 128 inner numbers of M2 as fitted in January 2023 (seed 1, trained to 2022, each number in units of its spread), 12 clusters (k-means on 40,000 windows to 2022). Each window
 of 2023 and 2024 goes to its nearest cluster. Test: mean eb of a cluster's coins over 24 h and 7 d, two-sided: **24 tests**.
 
 *Family:* Benjamini-Hochberg at 10% over the at most 20 + 24 = **44** tests in the judging years. A confirmed feature whose ranks correlate above 0.7
@@ -162,11 +172,16 @@ else. For the owner: an average chart of every cluster, its most typical coins a
 Panels of `crypto_map` (150 coins, all its traps, nothing linked to later returns):
 - *Real width, cheap learners:* 40 panels with M0 and M1, monthly fits, and the whole library search. At most 8% of p-values below 0.05 and at most
   15% of panels with any pass on books or in the judging years.
-- *Networks:* 10 panels with M2 and M3 at full size, one seed, yearly fits. The mean of each confirmatory reading over the panels must have a t of at
-  most 2.5. If it has more, 10 panels are added and a margin is set: mean plus two standard errors, over all panels, rounded up. That is the only
-  permitted change, made once.
-- *Planted effects,* 5 panels each: the best fifth by a simple rule gains 0.1 or 0.3% a day; an effect only where two features meet (heavy buying
-  *and* falling price), which ridge cannot see; a shape in the raw bars that no column holds.
+- *Networks:* 10 panels with M2 and M3 at full size, one seed, fitted monthly like the headline. The check fails if M2's neutral
+  spread has p below 0.05 in 3 or more of the 10 at one of the three holding times; the lead is then told and nothing is adjusted. *Arithmetic:* if p is
+  right, 2 or more of 10 come by chance at one holding time in 8.6% of checks and at one of three in 24%, which is no gate; 3 or more in 1.2% and
+  3.4% (three holding times counted as independent).
+- *Leaning readings, ridge and trees included:* the mean of each confirmatory reading over its panels. One limit for all looks together, as in the map:
+  its t must stay under what a clean set exceeds in 5% of cases. If one is above, 10 panels are added and a margin is set: mean plus two standard
+  errors, over all panels, rounded up. That is the only permitted change, made once.
+- *Planted effects:* the best fifth by a simple rule gains 0.1 or 0.3% a day (5 panels each, ridge and trees only); an effect of 0.5% a day only where
+  two features meet (heavy buying *and* falling price, centred so that neither alone has one, which ridge cannot see), and a shape in the raw bars that
+  no column holds (0.5% a day for the fifth of the coins whose last 24 hourly returns change sign most often), 3 panels each, networks included.
 
 *Power by arithmetic* (assumptions of the map: 1.8% a day between best fifth and class): 1,096 test days find a gain of **0.14 points a day alone,
 0.20 inside the family of 35**, before costs. At 7 days that is 1.0 and 1.4 points a week. A paired difference to ridge needs about two thirds of
@@ -175,7 +190,7 @@ shown" will not mean "absent".** The judging years of the discovery part have 73
 
 ## 8. Description, no verdicts
 
-Rank correlations, raw and neutral; results on perpetuals at 5 bp and at 25 bp; books without the holding band; the short side; by size class, year,
+Rank correlations, only in the form neutral to volatility and beta; results on perpetuals at 5 bp and at 25 bp; books without the holding band; the short side; by size class, year,
 market state; what the model leans on (correlation of its forecast with volatility, beta, past returns, imbalance); permutation importance by group of
 features; trades a year, turnover and the longest flat spell; how often the choices changed; the waiting order for every book that passes.
 
@@ -197,27 +212,60 @@ features; trades a year, turnover and the longest flat spell; how often the choi
 - The library is written by people who know the literature. "Found by the machine" is true of the clusters, only partly of the library.
 - Networks on this machine's graphics chip repeat only up to rounding.
 
-**Size and time** (projected from the speeds measured on 25 December, about 1,000 windows a second assumed for the two trunks; `--time` measures it
-first).
+- **The network sees shapes in raw bars badly at realistic sizes.** The planted shape of 0.5% a day was not found by M2 (one panel; its spread was no
+  larger than on noise). It learns the same shape when the target is clean, and nothing at a correlation of 0.05. So "the network found nothing" will say
+  little about shapes in raw bars. `crypto_engine` is where shapes are asked about.
+- Results that include the coins flagged for suspicious volume are not built: they would need every fit a second time. After the lead's change to the
+  filter it flags 0.17% (spot) and 0.05% (perpetual) of the small coins' days (figures of the lead).
 
-| Part | Hours |
-|---|---|
-| features and windows | 1.5 |
-| M0 and M1, monthly, three horizons | 3 |
-| M2, three January fits x 5 seeds, monthly updates | 7 |
-| quarterly, 2 seeds | 4 |
-| library, clusters, readings, books | 1.5 |
-| **run** | **17** |
-| noise check (before it) | 13 |
+**Size and time** (measured on a made-up market of the real size, 150 coins, 1.04 million rows, on 26 December with other jobs on the machine;
+`--time` repeats it). M2 has 1.18 million weights, learns 1,800 rows a second and forecasts 4,200.
 
-If the measured time is above 24 hours, the quarterly fits of M2 go first, then seeds 4 and 5; both by amendment before the run. Finished fits are
-kept, so the run can be split over nights. Memory below 12 GB, windows are cut on the fly. Disk: 6 GB. **Bars:** 5 minutes only for the balance
-columns and the 4-hour library windows; the network reads hourly and daily bars, which exist for every coin. No one-minute data: the drawn tables of
-trades by size and depth (tier C, only coins that clear the floor at some time) are not among the inputs.
+| Part | Hours if M2 uses 2 to 4 passes | if it uses all 12 |
+|---|---|---|
+| **run** (everything, five seeds, all three schedules) | **5 to 6** | **12** |
+| noise check: 40 panels of ridge, trees and search, two at a time | 5 | 5 |
+| noise check: 10 panels of networks, monthly | 12 to 15 | 24 |
+| noise check: 16 planted panels, 6 of them with networks | 8 to 10 | 16 |
+| **noise check, all** | **25 to 30** | **45** |
+
+On noise M2 chose 1 to 3 passes. If the run is measured above 24 hours, the quarterly fits of M2 go first, then seeds 4 and 5; both by amendment before
+the run. Finished fits are kept, so both can be split over nights. Memory below 8 GB a process. **Bars:** 5 minutes only for the balance columns and the 4-hour library
+windows; the network reads hourly and daily bars, which exist for every coin. No one-minute data: the drawn tables of trades by size and depth (tier C,
+only coins that clear the floor at some time) are not among the inputs.
 
 **Trials.** One run of the line `crypto`: 4 models, 3 schedules, 3 horizons, 160 looks, 79 named tests. Register purpose `dev`.
 
-**Code (to be written).** `scripts/nl/tests_crypto_models/`, `config/research/crypto_models.yaml`, on `scripts/nl/crypto_base/`. Reused with changes:
+**Code.** `scripts/nl/tests_crypto_models/`, `config/research/crypto_models.yaml`, on `scripts/nl/crypto_base/`. Reused with changes:
 `tests_x_rs_short_models/walk.py` (periods, gap, choices, updates) and `models.py` (ridge, trees), `tests_chart_patterns/models.py` (`SeriesNet`,
 `train`), its shelf of finished fits and its clusters. The run refuses without a frozen plan, the version code, the result file of `crypto_map` and a
 passed noise check.
+
+## Rulings before the freeze
+
+26 December 2026, by the lead, after the code was built and tried on made-up markets only. No real return had been computed.
+
+| | First draft | Now | Why |
+|---|---|---|---|
+| N1 | books read on e1 | the larger p of e1 and eb | models learn beta, which earns e1 in a rising market: on 12 noise panels 6.8% of the book p-values were below 0.05, 1.5% with both |
+| N2 | no fully connected network | MF beside, once a year, outside the family | asked for by the lead |
+| N3, N15 | quarterly with 2 seeds against yearly with 5; limit for networks only | same seeds; the limit and the margin rule hold for ridge and trees too | on noise quarterly minus yearly was above zero (t 2.9 over 12 panels): later fits trade less and lean more on beta |
+| N4, N6, N8, N9 | open | lags, ties, marks, seed of the clusters as written above | one meaning each |
+| N5 | t of at most 2.5 for each reading | one limit for all looks together | 42 looks would have failed by chance about two times in three |
+| N7 | effect where two features meet | centred | without that, ridge sees a part of it |
+| N10 | rank correlations raw and neutral | neutral only | raw ones reward a taste for calm coins |
+| N11 | networks checked with yearly fits | monthly | monthly is the headline |
+| N12 | networks on all 20 planted panels | on two effects, three panels each | time |
+| N13 | the map's point 3 | with its new condition on the volatility class | the map changed |
+| N14 | perpetual data unmarked | states listed in section 2 | the map's rule on one instrument |
+| N16 | results with flagged coins | not built | section 10 |
+| N17 | Newey-West with the freedom of all units | one a block | 8.9% of the 7-day looks on noise had p below 0.05 |
+
+**What had been seen.** The changes N1, N3, N15 and N17 rest on 12 panels of ridge and trees. The full check uses 40 other seeds. One panel of networks, fitted
+yearly, had p = 0.002 for M2's 24-hour spread. Its seed is one of the ten of the full check, which decides. All these panels were
+made before the shared maker built twins that move closely together (row 22 of the map's rulings); the full check has them.
+
+**The base after its review** (commit c1618bd, 26 December). Taken over by import: index perpetuals, state money and staked forms of a coin are no coins and
+count in no market column, breadth or comparison; perpetuals the archive holds twice count once; the version code covers the list of drawn coins. New
+listings with 5-minute bars change nothing here, since only eligible coins have rows. No placebo is used in this plan, so the drawn deals of the map do
+not enter: p is the larger of bootstrap and Newey-West. A round trip is one position in one coin from entry to exit, as in the map.
