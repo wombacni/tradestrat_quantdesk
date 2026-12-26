@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-25T21:52:08Z",
+ "updated": "2026-12-26T02:33:51Z",
  "asof": "2026-12-24",
  "start": "2026-12-22",
  "generation": 2,
@@ -612,7 +612,7 @@
   "ZBRA",
   "ZTS"
  ],
- "members_source": "state.json of 2026-12-24",
+ "members_source": "wikipedia",
  "rates_source": "FRED DTB3",
  "signals": {
   "mom_rot_ndx100": {
@@ -681,7 +681,7 @@
    "target": [
     {
      "symbol": "ACN",
-     "weight": 0.19478583130490096
+     "weight": 0.19478583130490107
     },
     {
      "symbol": "MRNA",
@@ -798,7 +798,7 @@
    {
     "rank": 7,
     "symbol": "ADP",
-    "score": 0.39914570741750643,
+    "score": 0.3991456107245446,
     "high_52w": 0.9926023065428288,
     "in_book": false
    },
@@ -834,7 +834,7 @@
     "rank": 12,
     "symbol": "TRI",
     "score": 0.2950238400245757,
-    "high_52w": 0.8009743552422335,
+    "high_52w": 0.8009745468349444,
     "in_book": false
    },
    {
@@ -906,7 +906,7 @@
     "rank": 2,
     "symbol": "ACN",
     "score": 0.837491043553223,
-    "high_52w": 0.804950929539053,
+    "high_52w": 0.8049508419516107,
     "in_book": true
    },
    {
@@ -1010,7 +1010,7 @@
    {
     "rank": 17,
     "symbol": "CME",
-    "score": 0.40589025914836196,
+    "score": 0.4058901612267154,
     "high_52w": 0.9988923167934205,
     "in_book": false
    },
