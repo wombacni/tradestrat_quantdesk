@@ -222,8 +222,8 @@ class Shop:
         out = {"over_classes_a_day": gap["mean"], "over_classes_low": gap["low"],
                "over_classes_high": gap["high"], "pays": bool(gap["low"] > 0),
                "alpha_t_before": before["t"], "alpha_t_after": after["t"],
-               "adds": bool(np.nan_to_num(min(before["t"], after["t"]))
-                            >= CONFIG["passing"]["alpha_t"]),
+               # np.minimum keeps a missing t missing; min() would drop it and pass on the other
+               "adds": bool(np.minimum(before["t"], after["t"]) >= CONFIG["passing"]["alpha_t"]),
                **sister.concentration(path), **chance, **{f"owner_{n}": v for n, v in own.items()}}
         return out | self.in_dollars(path) | owners_measure(out)
 

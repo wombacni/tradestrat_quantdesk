@@ -125,9 +125,10 @@ def book(g: Grid, h: int, k: np.ndarray, held: np.ndarray, fee: float = FEE) -> 
     with np.errstate(invalid="ignore", divide="ignore"):
         paid_by = np.where(total > 0, paid_by / total, np.nan)
     net, gross = {}, {}
+    left = ~held.any(axis=1) & (paid > 0)                 # all sold: cash, less what selling cost
     for name, e in (("e1", g.e1[h][k]), ("eb", g.eb[h][k]), ("e_vol", g.e_vol[h][k])):
         parts = np.stack([mean_of(e, held & (cls == c)) for c in range(3)], axis=1)
-        gross[name] = Series(k, mean_of(e, held), parts)
+        gross[name] = Series(k, np.where(left, 0.0, mean_of(e, held)), parts)
         net[name] = Series(k, gross[name].x - paid, parts - paid_by)
     return Book(held, net, gross, trade.sum(axis=1))
 
@@ -215,6 +216,17 @@ def book_test(g: Grid, series: dict, kind: str, draws: int, margin: float) -> di
     return first | {"p": worst["p"], **{f"p_{n}": r["p"] for n, r in got.items()},
                     "same_volatility": sample_of(g, series["e_vol"], kind).estimate(),
                     "net_of_beta": sample_of(g, series["eb"], kind).estimate()}
+
+
+def find_book(g: Grid, h: int, k: np.ndarray, held: np.ndarray, draws: int) -> dict:
+    """The book of a confirmed find under the conditions of a model's book: the larger p of e1 and
+    eb, and :func:`steady`. Its family is that of the finds, so the p has a limit of its own."""
+    r = book_test(g, book(g, h, k, held).readings, CONFIG["unit"][h], draws, 0.0)
+    calm = steady(r)
+    return {"book_estimate": r["estimate"], "book_low": r.get("low", np.nan),
+            "book_high": r.get("high", np.nan), "book_net_of_beta": r["net_of_beta"],
+            "book_p_e1": r["p_e1"], "book_p_eb": r["p_eb"], "book_steady": calm,
+            "book_holds": bool(calm and r["enough"] and r["p"] < CONFIG["passing"]["find_p"])}
 
 
 class Judge:

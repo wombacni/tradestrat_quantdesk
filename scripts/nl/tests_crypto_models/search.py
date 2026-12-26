@@ -65,8 +65,7 @@ def judge(g: Grid, features: dict[str, np.ndarray], finds: pd.DataFrame, draws: 
     keep = between(g, k, CLUSTERS["net_of"], S["judge_end"])
     for r in finds.itertuples():
         s = reading(g, k[keep], features[r.feature][keep], r.horizon)
-        got = ev.read(g, s, CONFIG["unit"][r.horizon], draws, int(r.direction),
-                      CONFIG["margins"].get(f"{r.feature} {r.horizon}h", 0.0))
+        got = ev.read(g, s, CONFIG["unit"][r.horizon], draws, int(r.direction))
         calm = reading(g, k[keep], features[r.feature][keep], r.horizon, "e_vol")
         out.append({"name": f"{r.feature} {r.horizon}h", "kind": "feature", "feature": r.feature,
                     "horizon": r.horizon, "searched": r.estimate, **got,
@@ -136,6 +135,14 @@ def make_clusters(g: Grid, t, embed) -> Clusters:
     return out
 
 
+def held_by(g: Grid, t, c: Clusters, number: int, k: np.ndarray) -> np.ndarray:
+    """The coins of one cluster at the decisions ``k``."""
+    out = np.zeros(g.use.shape, dtype=bool)
+    mine = c.rows[c.label == number]
+    out[t.m[mine], t.i[mine]] = True
+    return out[k] & g.use[k]
+
+
 def judge_clusters(g: Grid, t, c: Clusters, draws: int) -> pd.DataFrame:
     """Mean eb of the coins of each cluster, two-sided. ``beside_neutral``: the same after a
     regression of eb on the ranks of volatility, its square and beta (no test)."""
@@ -149,7 +156,7 @@ def judge_clusters(g: Grid, t, c: Clusters, draws: int) -> pd.DataFrame:
         left = residual(e, use, ev.usual_takes(g, k, use))
         for n in range(CLUSTERS["number"]):
             mine = label[k] == n
-            r = event_read(g, k, e, mine, h, draws, CONFIG["margins"].get(f"cluster {n} {h}h", 0.0))
+            r = event_read(g, k, e, mine, h, draws)
             r["beside_neutral"] = event_read(g, k, left, mine, h, 100)["estimate"]
             out.append({"name": f"cluster {n} {h}h", "kind": "cluster", "cluster": n, "horizon": h,
                         "coins_a_day": float(mine.sum(axis=1).mean()), **r})
@@ -165,13 +172,12 @@ def residual(e: np.ndarray, use: np.ndarray, takes: list) -> np.ndarray:
     return np.where(ok, y - np.einsum("mck,mk->mc", a, w), np.nan)
 
 
-def event_read(g: Grid, k: np.ndarray, e: np.ndarray, mine: np.ndarray, h: int, draws: int,
-               margin: float = 0.0) -> dict:
+def event_read(g: Grid, k: np.ndarray, e: np.ndarray, mine: np.ndarray, h: int, draws: int
+               ) -> dict:
     """Two-sided reading of a group of coins that may be empty on many days."""
     cls = g.cls[k]
     parts = np.stack([ev.mean_of(e, mine & (cls == c)) for c in range(3)], axis=1)
-    return ev.read(g, ev.Series(k, ev.mean_of(e, mine), parts), CONFIG["unit"][h], draws, 0,
-                   margin)
+    return ev.read(g, ev.Series(k, ev.mean_of(e, mine), parts), CONFIG["unit"][h], draws, 0)
 
 
 # ----------------------------------------------------------------------------------- the verdict

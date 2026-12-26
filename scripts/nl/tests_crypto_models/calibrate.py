@@ -4,6 +4,11 @@
     networks   M0 to M3, one seed, the monthly update as headline, and the clusters
     power      the same models with one planted effect; networks where the settings name it
 
+They run in this order. Once all cheap panels are there the margins are derived from them, by the
+rule of the plan, and written to ``margins.json``; the dear panels start only if the cheap ones hold
+their limits. The panels themselves know no margins, so a margin never voids one, and the shares of
+small p-values are read without margins, which is the stricter way.
+
 One made-up market is one job. Its readings are stored as soon as it is ready, under the hash of
 code and settings, so the check can be stopped and started again and a later edit voids it. The fits
 of a network job are kept until the job is done.
@@ -20,18 +25,20 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from crypto_base import readings as rd
+from scipy.stats import binom
 from scipy.stats import t as student
 
 from . import evaluate as ev
 from . import made_up, pipeline
 from . import walk as wk
+from .library import NAMES
 from .search import correlation
 from .settings import CONFIG, HOURS, code_state
 
 CAL = CONFIG["calibration"]
 KEEP = ("name", "test", "kind", "model", "feature", "horizon", "p", "estimate", "low", "high", "t",
         "p_e1", "p_eb", "in_set", "steady", "enough", "direction", "found", "confirmed",
-        "beside_neutral")
+        "beside_neutral", "net_of_beta", "same_volatility")
 
 
 def jobs(cheap: int, networks: int, power: int | dict) -> list[dict]:
@@ -48,6 +55,45 @@ def jobs(cheap: int, networks: int, power: int | dict) -> list[dict]:
 
 def job_name(j: dict) -> str:
     return "_".join(str(j[k]) for k in ("kind", "name", "size", "seed") if k in j)
+
+
+LOOKS = len(NAMES) * len(CONFIG["search"]["horizons"])
+
+
+def must_be_read(kind: str) -> list[str]:
+    """The tests that every panel of this kind has to answer: a gate on a test that was not
+    computed would pass by itself."""
+    own = ("M0", "M1") if kind == "cheap" else ("M2", "M3")
+    schedules = CONFIG["walk"]["schedules"] if kind == "cheap" else CAL["network_schedules"]
+    return [f"{test} {m} {h}h" for h in HOURS for m in own for test in (
+        "spread", "book", "beats ridge") if (test, m) != ("beats ridge", "M0")] + [
+        f"{s} minus yearly" for s in schedules if s != "yearly"]
+
+
+def not_read(tests: pd.DataFrame, done: list[dict]) -> list[str]:
+    """Tests that some panel left without enough events or without a p-value."""
+    out = []
+    for kind in ("cheap", "networks"):
+        panels = sum(d["kind"] == kind for d in done)
+        if not panels:
+            continue
+        t = tests[tests["job"] == kind] if len(tests) else tests
+        good = t[t["enough"].astype(bool) & np.isfinite(t["p"].astype(float))] if len(t) else t
+        count = good["name"].value_counts() if len(good) else {}
+        out += [f"{kind}: {name} was read in {count.get(name, 0)} of {panels} panels"
+                for name in must_be_read(kind) if count.get(name, 0) < panels]
+        part, want = ("screen", LOOKS) if kind == "cheap" else ("judged", clusters_a_panel())
+        short = sum(sum(np.isfinite(r["p"] if r["p"] is not None else np.nan) for r in d.get(
+            part, []) if part == "screen" or r["kind"] == "cluster") < want
+            for d in done if d["kind"] == kind)
+        if short:
+            out.append(f"{kind}: {short} of {panels} panels lack looks of the search" if part ==
+                       "screen" else f"{kind}: {short} of {panels} panels lack cluster tests")
+    return out
+
+
+def clusters_a_panel() -> int:
+    return CONFIG["search"]["clusters"]["number"] * len(CONFIG["search"]["horizons"])
 
 
 def _rows(t: pd.DataFrame) -> list[dict]:
@@ -72,7 +118,7 @@ def one_job(args: tuple) -> str:
         fits = pipeline.fit(w, wk.Shelf(None if kind == "cheap" else shelf, "made_up"), which=which,
                             schedules=schedules, seeds=1, device=device, talk=False,
                             importance=False)
-        tests = ev.family(fits.g, fits.judges, draws)
+        tests = ev.family(fits.g, fits.judges, draws, margins={})
         out = {**job, "tests": _rows(tests), "beside": _beside(fits)}
         if kind != "power":                                 # there the question is the models
             found = pipeline.discover(w, fits.g, draws, fits if kind != "cheap" else None)
@@ -139,95 +185,186 @@ def rounded_up(x: float) -> float:
     return float(f"{np.ceil(x / unit) * unit:.3g}")
 
 
-def leaning(parts: list[tuple]) -> pd.DataFrame:
-    """``parts``: (group, table of :func:`over_panels`, sides of the test). Fails: the mean, less
-    the margin in force, has a t above what a clean set of so many looks exceeds in 5% of cases (the
-    limit of the map). A one-sided test can only fail on its good side."""
-    t = pd.concat([x.assign(group=g, sides=n) for g, x, n in parts if len(x)] or [
-        pd.DataFrame(columns=["name"])], ignore_index=True)
-    if not len(t):
-        return t
-    size = t["mean"].abs().where(t["sides"] == 2, t["mean"])
-    t["margin_in_force"] = t["name"].map(CONFIG["margins"]).astype(float).fillna(0.0)
-    t["t_after_margin"] = (size - t["margin_in_force"]) / t["error"]
-    t["limit"] = student.ppf(1 - 0.05 / 2 / len(t), t["panels"] - 1)
-    t["fails"] = t["t_after_margin"] > t["limit"]
-    t["margin_by_the_rule"] = [rounded_up(m + 2 * e) if f else 0.0 for m, e, f in zip(
-        size, t["error"], t["fails"], strict=True)]
-    return t
+def lean_limit(panels) -> np.ndarray:
+    """The t that a clean set of all looks of the plan exceeds somewhere in 5% of checks. Every look
+    is one-sided: a reading that leans to the bad side cannot fake a pass."""
+    looks = len(must_be_read("cheap")) + len(must_be_read("networks"))
+    return student.ppf(1 - 0.05 / looks, np.asarray(panels) - 1)
 
 
-def summary(done: list[dict]) -> dict:
+def leaning(tests: pd.DataFrame, group: str, margins: dict) -> pd.DataFrame:
+    """The mean of every confirmatory reading over the panels. A test on books counts the larger p
+    of e1 and eb, so it leans only if both do: the reading with the smaller t decides. ``margin``:
+    mean plus two standard errors of that reading, rounded up, where it fails without a margin."""
+    out = []
+    for name, g in tests.groupby("name", sort=False):
+        got = {}
+        for reading, column in ((("eb", "estimate"),) if g["test"].iloc[0] == "spread" else (
+                ("e1", "estimate"), ("eb", "net_of_beta"))):
+            x = g[column].astype(float).dropna()
+            if len(x) >= 3 and x.std() > 0:
+                got[reading] = (float(x.mean()), float(x.std() / np.sqrt(len(x))), len(x))
+        if not got:
+            continue
+        way = min(got, key=lambda r: got[r][0] / got[r][1])
+        mean, error, panels = got[way]
+        limit, held = float(lean_limit(panels)), margins.get(name, 0.0)
+        # with a margin another reading may be the milder one
+        after = min((m - held) / e for m, e, _ in got.values())
+        out.append({"name": name, "group": group, "panels": panels, "decides": way, "mean": mean,
+                    "error": error, "t": mean / error, "limit": limit, "margin_in_force": held,
+                    "t_after_margin": after, "fails": after > limit,
+                    "margin_by_the_rule": rounded_up(mean + 2 * error) if mean / error > limit
+                    else 0.0,
+                    **{f"{n}_{r}": v for r, (m, e, _) in got.items() for n, v in (
+                        ("mean", m), ("t", m / e))}})
+    return pd.DataFrame(out)
+
+
+def answered(tests: pd.DataFrame, kind: str) -> pd.DataFrame:
+    """The confirmatory tests of one kind of panel that had enough events."""
+    if not len(tests):
+        return tests
+    return tests[(tests["job"] == kind) & tests["name"].isin(must_be_read(kind))
+                 & tests["enough"].astype(bool)]
+
+
+def derive_margins(done: list[dict]) -> dict[str, float]:
+    """Test -> margin, from the cheap panels without an effect alone."""
+    c = answered(table(done, "tests"), "cheap")
+    t = leaning(c, "ridge and trees", {}) if len(c) else c
+    return {r.name_: r.margin_by_the_rule for r in t.rename(columns={"name": "name_"}).itertuples()
+            if r.margin_by_the_rule > 0} if len(t) else {}
+
+
+def chance_over(limit: float, tests: int, alike: float) -> float:
+    """How often a clean check has more than ``limit`` of its p-values below 0.05, by the binomial.
+    ``alike``: so many tests of a panel count as one, since they share coins and days."""
+    n = max(int(round(tests / alike)), 1)
+    return float(binom.sf(np.floor(limit * n + 1e-9), n, 0.05))
+
+
+def tests_of_the_plan() -> dict[str, int]:
+    """Number of p-values of each group in the full check."""
+    return {"models": len(must_be_read("cheap")) * CAL["cheap"],
+            "networks": len(must_be_read("networks")) * CAL["networks"],
+            "search": LOOKS * CAL["cheap"], "clusters": clusters_a_panel() * CAL["networks"]}
+
+
+SHARE = {"models": "ridge and trees", "networks": "networks", "search": "the search",
+         "clusters": "clusters"}
+
+
+def shares(groups: dict[str, pd.Series]) -> dict[str, dict]:
+    """Share of small p-values of each group that was run, with its own limit and the chance that a
+    clean check of the plan's size breaks it."""
+    out = {}
+    for k, p in groups.items():
+        if len(p):
+            limit = CAL["limit_p"][k]
+            share = float((p.astype(float) < 0.05).mean())
+            out[k] = {"tests": len(p), "share_p_below_0.05": share, "limit": limit,
+                      "chance_alone": chance_over(limit, tests_of_the_plan()[k], CAL["alike"][k]),
+                      "fails": share > limit}
+    return out
+
+
+BETA = ("e1 rewards beta in a rising market and ridge learns beta. What the held coins earn by "
+        "construction on e1 (beta times the drift) shows it without the luck of one history; "
+        "eb takes beta out, and a pass needs both")
+
+
+def beta_lean(tests: pd.DataFrame, beside: pd.DataFrame) -> dict:
+    """Ridge's book of seven days, described: why it leans on e1 and not on eb. Bp in seven days."""
+    name, h = f"M0 {HOURS[-1]}h", {"cause": BETA}
+    own = tests[(tests["job"] == "cheap") & (tests["name"] == f"book {name}")]
+    for k, x in (("e1_after_costs", own["estimate"]), ("eb_after_costs", own["net_of_beta"]), *(
+            (f"{r}_{word}", beside.loc[(beside["job"] == "cheap") & (beside["name"] == label),
+                                       "estimate"]) for r in ("e1", "eb") for word, label in (
+                ("before_costs", f"book before costs, {r}, {name}"),
+                ("by_construction", f"book, {r} by construction, {name}")) if len(beside))):
+        x = x.astype(float).dropna()
+        if len(x) >= 3 and x.std() > 0:
+            h[k] = {"mean_bp": float(x.mean() * 1e4),
+                    "t": float(x.mean() / x.std() * np.sqrt(len(x)))}
+    return h
+
+
+def summary(done: list[dict], margins: dict | None = None) -> dict:
+    """Every gate that the finished panels allow to read, and what is described beside them.
+    ``margins``: of :func:`derive_margins`; None: derived here."""
+    margins = derive_margins(done) if margins is None else margins
     tests, looks, judged, beside = (table(done, k) for k in ("tests", "screen", "judged", "beside"))
-    out: dict = {"panels": pd.Series([d["kind"] for d in done]).value_counts().to_dict(),
+    kinds = pd.Series([d["kind"] for d in done], dtype=object)
+    out: dict = {"panels": kinds.value_counts().to_dict(), "margins": margins,
                  "minutes_a_panel": {k: float(np.mean([d["seconds"] for d in done
                                                        if d["kind"] == k]) / 60)
-                                     for k in {d["kind"] for d in done}}, "reasons": []}
-    # cheap learners and the search
-    c = tests[(tests["job"] == "cheap") & tests["enough"].astype(bool)] if len(tests) else tests
+                                     for k in {d["kind"] for d in done}},
+                 "reasons": not_read(tests, done)}
+    c, n = (answered(tests, k) for k in ("cheap", "networks"))
+    s = looks[looks["job"] == "cheap"] if len(looks) else looks
+    d = judged[(judged["job"] == "cheap") & (judged["kind"] == "feature")] if len(
+        judged) else judged
+    own = judged[(judged["job"] == "networks") & (judged["kind"] == "cluster")] if len(
+        judged) else judged
+
+    def p(*parts):
+        return pd.concat([x["p"].astype(float) for x in parts if len(x)] or [
+            pd.Series(dtype=float)])
+    # each group of tests has a limit of its own: the many looks would hide the few models
+    out["shares"] = shares({"models": p(c), "networks": p(n), "search": p(s, d),
+                            "clusters": p(own)})
+    out["reasons"] += [f"{SHARE[k]}: more small p-values than allowed" for k, v in
+                       out["shares"].items() if v["fails"]]
     if len(c):
-        s, d = looks[looks["job"] == "cheap"], judged[(judged["job"] == "cheap")
-                                                      & (judged["kind"] == "feature")]
-        every = pd.concat([c["p"], s["p"], d["p"]]) if len(d) else pd.concat([c["p"], s["p"]])
         books = c[c["test"].isin(["book", "beats ridge", "refit"])]
         hit = books.groupby("seed")["in_set"].any()
         hit2 = (d.groupby("seed")["confirmed"].any() if len(d) else hit * False).reindex(
             hit.index).fillna(False).astype(bool)
-        got = {"share_p_below_0.05": float((every < 0.05).mean()),
-               "by_group": {**{k: float((g["p"] < 0.05).mean()) for k, g in c.groupby("test")},
-                            "search": float((s["p"] < 0.05).mean()),
-                            "judging years": float((d["p"] < 0.05).mean()) if len(d) else None},
-               "by_test": {k: float((g["p"] < 0.05).mean()) for k, g in c.groupby("name")},
-               "panels_with_a_find_on_books": float(hit.mean()),
-               "panels_with_a_confirmed_feature": float(hit2.mean()),
-               "panels_with_any": float((hit | hit2).mean()),
-               "panels_with_a_find_on_spreads": float(c[c["test"] == "spread"].groupby("seed")[
-                   "in_set"].any().mean()),
-               "features_judged_a_panel": float(len(d) / max(s["seed"].nunique(), 1))}
-        out["cheap"] = got
-        if got["share_p_below_0.05"] > CAL["limit_p"]:
-            out["reasons"].append("cheap learners: more small p-values than allowed")
-        if got["panels_with_any"] > CAL["limit_panels"]:
-            out["reasons"].append("cheap learners: a pass in too many panels")
-    # networks
-    n = tests[(tests["job"] == "networks") & (tests["model"].isin(["M2", "M3"])
-                                              | (tests["test"] == "refit"))
-              & tests["enough"].astype(bool)] if len(tests) else tests
-    own = judged[(judged["job"] == "networks") & (judged["kind"] == "cluster")] if len(
-        judged) else judged
+        out["cheap"] = {
+            "by_test": {k: float((g["p"] < 0.05).mean()) for k, g in c.groupby("name")},
+            "panels_with_a_find_on_books": float(hit.mean()),
+            "panels_with_a_confirmed_feature": float(hit2.mean()),
+            "panels_with_any": float((hit | hit2).mean()),
+            "panels_with_a_find_on_spreads": float(c[c["test"] == "spread"].groupby("seed")[
+                "in_set"].any().mean()),
+            "features_judged_a_panel": float(len(d) / max(s["seed"].nunique(), 1)) if len(s)
+            else 0.0}
+        if out["cheap"]["panels_with_any"] > CAL["limit_panels"]:
+            out["reasons"].append("ridge and trees: a pass in too many panels")
+        out["ridge_book_of_seven_days"] = beta_lean(tests, beside)
     if len(n):
         seen = n[(n["model"] == "M2") & (n["test"] == "spread")]
         low = {k: float((g["p"] < 0.05).mean()) for k, g in seen.groupby("name")}
-        out["networks"] = {"share_p_below_0.05": float((n["p"] < 0.05).mean()),
-                           "clusters_p_below_0.05": float((own["p"] < 0.05).mean()) if len(own)
-                           else None, "panels_with_p_below_0.05": low}
+        out["networks"] = {"panels_with_p_below_0.05": low}
         out["reasons"] += [f"networks: {k} has p below 0.05 in too many panels" for k, v in
                            low.items() if v >= CAL["m2_fails_from"] - 1e-9]
     # the mean of every confirmatory reading over the markets, one limit for all looks together
-    t = leaning([("ridge and trees", over_panels(c), 1), ("networks", over_panels(n), 1),
-                 ("networks", over_panels(own), 2)])
+    parts = [leaning(x, g, margins) for x, g in ((c, "ridge and trees"), (n, "networks")) if len(x)]
+    t = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
     if len(t):
         out["lean"] = {"looks": len(t), "table": t.to_dict("records")}
-        out["reasons"] += [f"{r.group}: {r.name_}" for r in t.rename(columns={
-            "name": "name_"}).itertuples() if r.fails]
+        out["reasons"] += [f"{g}: {name} leans" for g, name, bad in zip(
+            t["group"], t["name"], t["fails"], strict=True) if bad]
     if len(beside):
         out["beside"] = {k: over_panels(x).to_dict("records") for k, x in beside[
             beside["job"] != "power"].groupby("job")}
-    p = tests[tests["job"] == "power"] if len(tests) else tests
-    if len(p):
+    q = tests[tests["job"] == "power"] if len(tests) else tests
+    if len(q):
         out["power"] = {f"{k} {x:g}": {
             name: {"alone": float((g["p"] < 0.05).mean()), "in_the_set": float(g["in_set"].mean()),
                    "estimate": float(g["estimate"].astype(float).mean())}
-            for name, g in own.groupby("name", sort=False) if g["enough"].any()}
-            for (k, x), own in p.groupby(["effect", "size"])}
-    out["passed"] = bool("cheap" in out and "networks" in out and not out["reasons"])
+            for name, g in mine.groupby("name", sort=False) if g["enough"].any()}
+            for (k, x), mine in q.groupby(["effect", "size"])}
     return out
 
 
 # ------------------------------------------------------------------------------------------ run
 def run(folder: Path, cheap=None, networks=None, power=None, coins=None, start=None, end=None,
         draws=None, processes: int = 2, device=None, only: str | None = None, say=wk.say) -> dict:
-    """All jobs that are not stored yet, then the summary. ``full`` in it: the plan's sizes."""
+    """All jobs that are not stored yet, cheap ones first, then the summary over every finished
+    panel of this size. ``only``: a part of the jobs. ``full``: the plan's sizes and nothing left.
+    ``passed``: True or False for a full check, else None, with the reason in ``verdict``."""
     state = code_state()
     plan = {"cheap": CAL["cheap"], "networks": CAL["networks"], "power": CAL["power"],
             "coins": CAL["coins"], "start": CAL["start"], "end": CAL["end"],
@@ -235,12 +372,16 @@ def run(folder: Path, cheap=None, networks=None, power=None, coins=None, start=N
     asked = {"cheap": cheap, "networks": networks, "power": power, "coins": coins, "start": start,
              "end": end, "draws": draws}
     size = {k: plan[k] if v is None else v for k, v in asked.items()}
-    full = size == plan and only is None
+    real = size == plan
     tag = "_".join(str(size[k]) for k in ("coins", "start", "end", "draws"))
     where = Path(folder) / state[:12] / tag                 # jobs of the plan's size are shared
     where.mkdir(parents=True, exist_ok=True)
-    todo = [j for j in jobs(size["cheap"], size["networks"], size["power"])
-            if only is None or only in job_name(j)]
+    every = jobs(size["cheap"], size["networks"], size["power"])
+    todo = [j for j in every if only is None or only in job_name(j)]
+
+    def finished(kind=None):
+        return [json.loads((where / f"{job_name(j)}.json").read_text()) for j in every
+                if kind in (None, j["kind"]) and (where / f"{job_name(j)}.json").exists()]
     market = {k: size[k] for k in ("coins", "start", "end")}
     args = [(j, str(where), market, size["draws"], device) for j in todo
             if not (where / f"{job_name(j)}.json").exists()]
@@ -251,18 +392,47 @@ def run(folder: Path, cheap=None, networks=None, power=None, coins=None, start=N
         with ProcessPoolExecutor(processes) as pool:
             for i, name in enumerate(pool.map(one_job, light), 1):
                 say(f"  {i}/{len(light)} {name}, {(time.time() - began) / 60:.0f} minutes")
-    for a in args:                                          # one at a time on the graphics chip
-        if a[0]["kind"] != "cheap":
+    first = finished("cheap")
+    margins = None
+    if first and len(first) == size["cheap"]:
+        margins = derive_margins(first)
+        (where / "margins.json").write_text(json.dumps(plain(margins), indent=1) + "\n")
+        say(f"margins from {len(first)} cheap panels: {margins or 'none'}")
+    dear = [a for a in args if a[0]["kind"] != "cheap"]
+    if dear and real:
+        if margins is None:
+            raise SystemExit("the cheap panels come first: --stage calibrate --only cheap_none")
+        broken = summary(first, margins)["reasons"]
+        if broken:
+            say(f"the dear panels are not started: {broken}")
+            dear = []
+    if dear:                                                # one at a time on the graphics chip
+        for a in dear:
             say(f"  {one_job(a)}, {(time.time() - began) / 60:.0f} minutes")
     if code_state() != state:
         raise SystemExit("the code changed while the check ran: no summary written")
-    done = [json.loads((where / f"{job_name(j)}.json").read_text()) for j in todo]
+    done = finished()
+    full = real and len(done) == len(every)
     out = {"code_state": state, "full": full, **size, "minutes": (time.time() - began) / 60,
-           **summary(done)}
+           **summary(done, margins)}
+    out |= verdict(out, real, len(done), len(every))
     (where / "summary.json").write_text(json.dumps(plain(out), indent=1) + "\n")
     if full:
         (Path(folder) / "calibration.json").write_text(json.dumps(plain(out), indent=1) + "\n")
     return out
+
+
+def verdict(out: dict, real: bool, done: int, every: int) -> dict:
+    """What the check says. A check that is smaller than the plan's says nothing about the gates,
+    whether they hold or not: ``passed`` is None there, and never False or True."""
+    if not real:
+        return {"passed": None, "verdict": "too small to judge: a trial of the steps, whose gates "
+                                           "mean nothing at this size"}
+    if done < every:
+        word = "broken so far" if out["reasons"] else "none broken so far"
+        return {"passed": None, "verdict": f"not finished: {done} of {every} panels, {word}"}
+    ok = not out["reasons"]
+    return {"passed": ok, "verdict": "passed" if ok else "failed"}
 
 
 def plain(x):

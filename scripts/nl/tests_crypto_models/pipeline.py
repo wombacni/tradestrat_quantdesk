@@ -146,8 +146,9 @@ def everything(w: World, folder: Path, store: Path, data: str, draws: int, seeds
     passes = ev.models_that_pass(tests, adds)
     passes.to_csv(folder / "passes.csv", index=False)
     judged = found.judged.copy()
-    good = judged[(judged["kind"] == "feature") & (judged["confirmed"] | every)]
-    alike = search.known(g, found.features, sorted(set(good["feature"]))) if len(good) else {}
+    good = judged[judged["confirmed"] | every]
+    names = features_among(good)
+    alike = search.known(g, found.features, names) if names else {}
     judged["goes_with"] = [alike.get(n, ("", np.nan))[0] for n in judged.get(
         "feature", pd.Series(index=judged.index, dtype=object))]
     judged["correlation"] = [alike.get(n, ("", np.nan))[1] for n in judged.get(
@@ -155,28 +156,35 @@ def everything(w: World, folder: Path, store: Path, data: str, draws: int, seeds
     judged["origin"] = np.where(judged["kind"] == "cluster", "the network's own", np.where(
         judged["correlation"].abs() > S["known_above"], "known", "found by the search"))
     judged.to_csv(folder / "discoveries.csv", index=False)
+    held_of = {f"{m} {h}h": (head.k[h], head.book(m, h).held) for h in HOURS for m in head.z}
+    k = g.moments(24)
+    keep = search.between(g, k, S["clusters"]["net_of"], S["judge_end"])
+    k = k[keep]
     for r in good.itertuples():
-        k = g.moments(24)
-        keep = search.between(g, k, S["clusters"]["net_of"], S["judge_end"])
-        z = found.features[r.feature][keep] * int(r.direction)
-        k = k[keep]
-        held = ev.held_coins(z, g.use[k] & np.isfinite(z), CONFIG["slices"][r.horizon], g.day[k])
-        b = ev.book(g, r.horizon, k, held)
-        got = ev.read(g, b.readings["e1"], CONFIG["unit"][r.horizon], draws)
-        path = shop.path(g, r.horizon, k, held)
-        row = {"book_estimate": got["estimate"], "book_low": got["low"], "book_high": got["high"],
-               **shop.judge(r.horizon, path)}
-        rows.append({"rule": r.name, "kind": "feature", "horizon": r.horizon, **row})
-        paths[r.name] = path
+        row = {"rule": r.name, "kind": r.kind, "horizon": r.horizon}
+        if r.kind == "feature":
+            z = found.features[r.feature][keep] * int(r.direction)
+            held = ev.held_coins(z, g.use[k] & np.isfinite(z), CONFIG["slices"][r.horizon],
+                                 g.day[k])
+        elif found.clusters is not None and r.direction > 0:
+            held = search.held_by(g, t, found.clusters, int(r.cluster), k)
+        else:                                               # long only: what falls is a warning
+            rows.append(row | NO_BOOK)
+            continue
+        if not held.any():
+            rows.append(row | NO_BOOK)
+            continue
+        held_of[r.name] = k, held
+        paths[r.name] = path = shop.path(g, r.horizon, k, held)
+        rows.append(row | {"warning_only": False} | ev.find_book(g, r.horizon, k, held, draws)
+                    | shop.judge(r.horizon, path))
     books = pd.DataFrame(rows)
     winners = [f"{r.model} {r.horizon}h" for r in passes[passes["passes"]].itertuples()]
-    winners += [r.rule for r in books[books["kind"] == "feature"].itertuples()
-                if r.pays and r.adds and not every]
+    winners += [] if every else finds_that_pass(books)
     extra = []
     for r in books.itertuples():
-        if r.kind == "model" and (r.rule in winners or every):
-            k = head.k[r.horizon]
-            held = head.book(r.model, r.horizon).held
+        if r.rule in winners or (every and r.kind == "model"):
+            k, held = held_of[r.rule]
             harsh = shop.path(g, r.horizon, k, held, "half_lost")
             extra.append({"rule": r.rule, "half_lost_a_year": float(harsh.net().mean() * 365),
                           "extra_cost_5000_usd": shop.larger_orders(g, k, held),
@@ -223,13 +231,34 @@ def everything(w: World, folder: Path, store: Path, data: str, draws: int, seeds
             "fit_hours": float(log["seconds"].sum() / 3600), "paths": paths}
 
 
+def features_among(finds: pd.DataFrame) -> list[str]:
+    """Features of the library among the finds; a search without any leaves no such column."""
+    if "feature" not in finds:
+        return []
+    return sorted(set(finds.loc[finds["kind"] == "feature", "feature"]))
+
+
+NO_BOOK = {"warning_only": True, "book_holds": False, "pays": False, "adds": False,
+           "owners_measure": False}
+
+
+def finds_that_pass(books: pd.DataFrame) -> list[str]:
+    """Confirmed features and clusters whose book meets what is asked of a model's book (both
+    readings, best year, size classes, equally volatile coins), beats its classes and adds alpha."""
+    own = books[books["kind"].isin(["feature", "cluster"])]
+    return own.loc[own[["book_holds", "pays", "adds"]].eq(True).all(axis=1), "rule"].tolist()
+
+
 def in_order(rules) -> list[str]:
-    """The plan's order: a feature before any model, the simplest model first, at equal place the
-    longer holding time. Nothing is proposed here."""
+    """The plan's order: a feature before any model, the simplest model first, a cluster straight
+    after the network it is made of, at equal place the longer holding time. Nothing is proposed
+    here."""
     def place(name):
-        model, _, hours = name.partition(" ")
+        model, _, hours = name.rpartition(" ")
         h = int(hours[:-1]) if hours.endswith("h") and hours[:-1].isdigit() else 0
-        return (MODELS.index(model) + 1 if model in MODELS else 0, -h, name)
+        at = MODELS.index("M2") + 1.5 if model.startswith("cluster ") else (
+            MODELS.index(model) + 1 if model in MODELS else 0)
+        return (at, -h, name)
     return sorted(rules, key=place)
 
 

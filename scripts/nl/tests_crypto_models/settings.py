@@ -29,7 +29,7 @@ def open_points() -> list[str]:
 
 def _sister_config() -> dict:
     c = yaml.safe_load((base.ROOT / "config" / "research" / "crypto_map.yaml").read_text())
-    return {k: c[k] for k in ("nodes", "verdict", "owner")}
+    return {k: c[k] for k in ("nodes", "verdict", "owner", "states", "event_books")}
 
 
 def _own(leave: tuple = ()) -> dict:
@@ -42,12 +42,14 @@ def files() -> list[Path]:
     """The code a noise check belongs to, tests aside."""
     nl = HERE.parent
     return [*base.own_files(), *(nl / "tests_crypto_map" / f for f in SISTER),
-            nl / "tests_chart_patterns" / "models.py",
+            nl / "tests_chart_patterns" / "models.py", nl / "bench" / "stats.py",
             *(p for p in HERE.glob("*.py") if not p.name.startswith("test_"))]
 
 
 def code_state() -> str:
-    return base.code_hash(files(), base.CONFIG, _own(), _sister_config())
+    """Margins are left out, as the data version is: they are what the check finds, and the run
+    compares them with it."""
+    return base.code_hash(files(), base.CONFIG, _own(("margins",)), _sister_config())
 
 
 def fit_state() -> str:
@@ -58,5 +60,5 @@ def fit_state() -> str:
              *(HERE / f for f in FIT)]
     keep = ("horizons", "walk", "target_cut", "features", "models", "dense", "epoch_step",
             "validation_step", "update")
-    own = {k: CONFIG[k] for k in keep}
+    own = {k: CONFIG[k] for k in keep} | {"nodes": _sister_config()["nodes"]}
     return base.code_hash(paths, {k: v for k, v in base.CONFIG.items() if k != "stats"}, own)

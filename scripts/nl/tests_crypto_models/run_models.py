@@ -5,7 +5,9 @@
     $PY $RUN --check               # small made-up market, tiny models, every step, temporary folder
     $PY $RUN --time                # made-up market of the real size: seconds of each part, hours
     $PY $RUN --stage coverage      # real data: counts of rows only, no return is computed
-    $PY $RUN --stage calibrate     # made-up markets: noise and power; can be stopped, goes on
+    $PY $RUN --stage calibrate --only cheap_none   # first: 40 panels, and the margins from them
+    $PY $RUN --stage calibrate --only networks     # then: 10 panels of networks
+    $PY $RUN --stage calibrate     # last: planted effects and the verdict (alone: all in turn)
     $PY $RUN --stage run           # frozen plan only; can be stopped, finished fits are kept
 
 Statistics: docs/research/next-level/results/crypto_models/; fits, forecasts and clusters by coin:
@@ -156,8 +158,11 @@ def noise_check() -> dict:
         raise SystemExit("the noise check belongs to other code or settings: run it again")
     if not noise.get("full"):
         raise SystemExit("the noise check was not run at the plan's size")
-    if not noise.get("passed"):
+    if noise.get("passed") is not True:
         raise SystemExit(f"the noise check failed, nothing is run: {noise.get('reasons')}")
+    if noise.get("margins", {}) != CONFIG["margins"]:
+        raise SystemExit("the margins of the plan are not those the noise check derived: "
+                         f"{noise.get('margins', {})} (margins in the config, and the plan)")
     return noise
 
 
@@ -263,7 +268,7 @@ def check(folder: Path | None = None, device: str | None = None) -> dict:
                               start="2021-01-01", end="2022-12-31", draws=100, processes=1,
                               device=device)
     return {"folder": str(folder), "coverage": seen, "fits_on_the_shelf": kept, **got,
-            "calibration": {k: noise.get(k) for k in ("panels", "full", "passed")},
+            "calibration": {k: noise.get(k) for k in ("panels", "verdict", "passed")},
             "files": sorted(p.name for p in (folder / "results").iterdir())}
 
 
@@ -386,7 +391,7 @@ def main(argv=None) -> None:
         out = counts(tables.load(args.end))
         write(private() / "coverage.json", out)
     elif args.stage == "calibrate":
-        sizes = (args.cheap, args.networks, args.power, args.coins, args.only)
+        sizes = (args.cheap, args.networks, args.power, args.coins)
         if all(x is None for x in sizes):
             need_rulings()
         out = calibrate.run(args.folder or private() / "calibration", args.cheap, args.networks,

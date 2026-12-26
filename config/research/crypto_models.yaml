@@ -10,7 +10,7 @@ open_points:
   N2_dense: {ruling: "ok", now: "MF, 4 layers of 1,024, is fitted once a year and shown beside, in no family and not in M3"}
   N3_refit_test: {ruling: "ok", now: "test 4 per day held (7 days divided by 7), unit month; the same seeds on both sides"}
   N4_newey_west: {ruling: "ok", now: "lags are the block of the unit: 4 weeks, 3 months"}
-  N5_trap_limit: {ruling: "ok", now: "one limit for all looks together, derived as in crypto_map"}
+  N5_trap_limit: {ruling: "ok", now: "one limit for all looks together, one-sided; a book leans only if e1 and eb both do"}
   N6_ties: {ruling: "ok", now: "equal forecasts are ordered by a seeded draw, not by the column of the coin"}
   N7_planted_meet: {ruling: "ok", now: "the planted meeting is centred: neither feature alone has an effect"}
   N8_marks: {ruling: "ok", now: "58 columns plus 3 marks for missing groups: 61 inputs"}
@@ -23,6 +23,10 @@ open_points:
   N15_refit_bias: {ruling: "ok", now: "the limit and the margin rule hold for ridge and trees too"}
   N16_flagged_coins: {ruling: "ok", now: "results including flagged coins are not built. Bitcoin's volume columns count as missing in its zero-fee months"}
   N17_small_samples: {ruling: "ok", now: "Newey-West with one degree of freedom a block, less one"}
+  N18_share_by_group: {ruling: "ok", now: "the share of small p-values has a limit for each group: ridge and trees, networks, search, clusters"}
+  N19_margins: {ruling: "ok", now: "margins come from the cheap panels alone, are written after them and are not part of the check's code; no panels are added"}
+  N20_clusters: {ruling: "ok", now: "clusters of different panels are never averaged by number; their gate is the share of small p-values"}
+  N21_find_books: {ruling: "ok", now: "the book of a confirmed feature or cluster meets the conditions of a model's book"}
 
 horizons: [4, 24, 168]                     # hours; the last two decide at 00:00 UTC only
 slices: {4: 1, 24: 1, 168: 7}
@@ -65,8 +69,10 @@ books:
   stay: 3                                  # groups (of 5, 0 lowest) in which a coin is kept: 3 and 4
   fee: spot
 refit: {horizons: [24, 168], unit: month, same_seeds: true}        # N3
-margins: {}                                # test name -> amount, by the rule of section 7 only
-passing: {alpha_t: 2.0, newey_west: {4: 7, 24: 7, 168: 28}, classes: 2}
+margins: {}                                # test name -> amount: copied from margins.json of the noise check, which the
+                                           # run compares with it. Like the data version not part of the check's code
+passing: {find_p: 0.05,                    # N21: the larger p of e1 and eb of a confirmed find's book
+          alpha_t: 2.0, newey_west: {4: 7, 24: 7, 168: 28}, classes: 2}
 
 search:
   start: "2020-01-01"
@@ -87,7 +93,9 @@ calibration:
   cheap: 40                                # M0, M1, monthly, library
   networks: 10                             # M2, M3, one seed
   power: {strength: 5, meet: 3, shape: 3}  # panels each size
-  limit_p: 0.08
+  limit_p: {models: 0.08, search: 0.08, networks: 0.10, clusters: 0.10}   # N18: share of p below 0.05
+  alike: {models: 2, search: 2.5, networks: 3, clusters: 3}   # so many tests of a panel count as one in the binomial
+                                           # (12 trial panels: 1.8 for ridge and trees, 2.2 for the search)
   limit_panels: 0.15
   m2_fails_from: 0.30                      # M2's spread, each holding time: 3 of 10 panels with p < 0.05
   bootstrap_draws: 2000

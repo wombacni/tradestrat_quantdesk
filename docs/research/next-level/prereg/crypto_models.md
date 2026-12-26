@@ -163,22 +163,47 @@ of 2023 and 2024 goes to its nearest cluster. Test: mean eb of a cluster's coins
 
 *Family:* Benjamini-Hochberg at 10% over the at most 20 + 24 = **44** tests in the judging years. A confirmed feature whose ranks correlate above 0.7
 with the signal of a cell of the map is reported as "known"; the rest as "found by the search". What is confirmed is priced as a book like everything
-else. For the owner: an average chart of every cluster, its most typical coins and days, and what followed.
+else, and that book must meet what a model's book must meet: the larger p of e1 and eb below 0.05 (its family is that of the finds, not the 35), the same sign without its best
+year, in two of three size classes and against coins of the same volatility class, more than its classes, alpha t of at least 2. A cluster's book holds its coins, long only; a cluster whose coins fall
+is a warning. For the owner: an average chart of every cluster, its most typical coins and days, and what followed.
 
 **Named tests in this plan: 35 + at most 44 = 79, after a screen of 160.**
 
 ## 7. Noise check and power, before the run
 
 Panels of `crypto_map` (150 coins, all its traps, nothing linked to later returns):
-- *Real width, cheap learners:* 40 panels with M0 and M1, monthly fits, and the whole library search. At most 8% of p-values below 0.05 and at most
+- *Real width, cheap learners:* 40 panels with M0 and M1, monthly fits, and the whole library search. At most
   15% of panels with any pass on books or in the judging years.
 - *Networks:* 10 panels with M2 and M3 at full size, one seed, fitted monthly like the headline. The check fails if M2's neutral
   spread has p below 0.05 in 3 or more of the 10 at one of the three holding times; the lead is then told and nothing is adjusted. *Arithmetic:* if p is
   right, 2 or more of 10 come by chance at one holding time in 8.6% of checks and at one of three in 24%, which is no gate; 3 or more in 1.2% and
   3.4% (three holding times counted as independent).
-- *Leaning readings, ridge and trees included:* the mean of each confirmatory reading over its panels. One limit for all looks together, as in the map:
-  its t must stay under what a clean set exceeds in 5% of cases. If one is above, 10 panels are added and a margin is set: mean plus two standard
-  errors, over all panels, rounded up. That is the only permitted change, made once.
+- *No answer is no pass:* a panel that leaves one of the tests it was made for without enough events or without a p-value fails the check.
+- *Share of small p-values,* a limit for each group, since the many looks of the search would hide the few tests of the models. Tests of one panel share
+  coins and days, so a few of them count as one in the arithmetic (12 trial panels: 1.8 for ridge and trees, 2.2 for the search; for the other two assumed):
+
+  | Group | p-values | Limit below 0.05 | So many count as one | A clean check breaks it by chance in |
+  |---|---|---|---|---|
+  | ridge and trees | 17 x 40 = 680 | 8% | 2 | 0.7% |
+  | the search, its judged finds with it | 160 x 40 = 6,400 | 8% | 2.5 | below 0.1% |
+  | networks (M2, M3, monthly minus yearly) | 19 x 10 = 190 | **10%** | 3 | 3.7% (at 8%: 9.5%) |
+  | clusters, all of all panels | 24 x 10 = 240 | **10%** | 3 | 1.8% (at 8%: 10.5%) |
+
+  The two limits of 10% follow from this binomial arithmetic: 8% would break by chance in more than one clean check in twenty. The number of a cluster
+  means nothing from one panel to the next, so clusters are never averaged by number.
+- *Leaning readings, ridge and trees included:* the mean of each confirmatory reading over its panels. One limit for all 36 looks together (17 of ridge
+  and trees, 19 of networks): its t must stay under what a clean set exceeds in 5% of cases, 3.2 on 40 panels and 4.1 on 10. All looks are
+  one-sided. **A test on books leans only if e1 and eb both do,** as a pass needs both. Described beside: ridge's 7-day book leans on e1 alone,
+  because e1 rewards beta in a rising market and ridge learns beta (15 trial panels: +13 bp in seven days after costs, t 2.4; by construction, on three of
+  them, +24 bp before costs on e1 and +3.5 on eb).
+- *Margins* come from the 40 cheap panels without an effect alone: where a reading of ridge, trees or the refits is above the limit, its margin is the mean plus
+  two standard errors of the milder of its two readings, rounded up. No panels are added and networks get no margin: 10 more panels would change what
+  "3 of 10" means. If a network reading leans, the check has failed and the lead is told. Margins are written once, into the config and here,
+  before the freeze. They are results of the check and not part of its code; the run refuses if they differ from those the check derived. The shares above
+  are counted without margins, which is the stricter way.
+- *Order, enforced by the code:* `--stage calibrate --only cheap_none`, which ends with the margins; `--only networks`; then `--stage calibrate` for the planted
+  panels and the verdict. Finished panels are used again. The dear panels do not start if a limit is broken on the cheap ones. A check smaller than this one says
+  "too small to judge" and neither passes nor fails.
 - *Planted effects:* the best fifth by a simple rule gains 0.1 or 0.3% a day (5 panels each, ridge and trees only); an effect of 0.5% a day only where
   two features meet (heavy buying *and* falling price, centred so that neither alone has one, which ridge cannot see), and a shape in the raw bars that
   no column holds (0.5% a day for the fifth of the coins whose last 24 hourly returns change sign most often), 3 panels each, networks included.
@@ -199,6 +224,7 @@ features; trades a year, turnover and the longest flat spell; how often the choi
 - **A model passes at a horizon:** it competes with what passed in the other two plans under the one order of `crypto_map`, section 9. Among models
   the simplest first: M0, M1, M2, M3; at equal place the longer horizon.
 - **A discovered feature is confirmed and pays:** the same, as a rule of its own, before any model.
+- **A cluster is confirmed and pays:** the same, straight after M2, the network it is made of.
 - **Nothing passes:** no second set of features, sizes or targets on these years. "Not shown with these data and tools."
 - The refit table decides how often models are fitted from then on, whatever else happens: monthly stays the headline of later work only if test 4
   passes; else yearly.
@@ -228,6 +254,9 @@ features; trades a year, turnover and the longest flat spell; how often the choi
 | noise check: 10 panels of networks, monthly | 12 to 15 | 24 |
 | noise check: 16 planted panels, 6 of them with networks | 8 to 10 | 16 |
 | **noise check, all** | **25 to 30** | **45** |
+
+Measured again on 26 December beside the noise check of the map (M2 learns 1,260 rows a second instead of 1,800), 2 to 4 passes: cheap panels 6 hours,
+networks 16 to 21, planted 11 to 14, **33 to 41 in all**; the run 7 to 9. The table holds for a quieter machine.
 
 On noise M2 chose 1 to 3 passes. If the run is measured above 24 hours, the quarterly fits of M2 go first, then seeds 4 and 5; both by amendment before
 the run. Finished fits are kept, so both can be split over nights. Memory below 8 GB a process. **Bars:** 5 minutes only for the balance columns and the 4-hour library
@@ -260,6 +289,16 @@ passed noise check.
 | N14 | perpetual data unmarked | states listed in section 2 | the map's rule on one instrument |
 | N16 | results with flagged coins | not built | section 10 |
 | N17 | Newey-West with the freedom of all units | one a block | 8.9% of the 7-day looks on noise had p below 0.05 |
+
+After the independent review of the same day, again from made-up markets only (section 7 has the numbers):
+
+| | Before | Now | Why |
+|---|---|---|---|
+| N5 | leaning gate read books on e1 | a book leans only if e1 and eb both do; all looks one-sided | a pass needs both; ridge's lean on e1 is beta and would have stopped the check |
+| N18 | 8% of all p-values together | a limit for each group; 10% for networks and clusters | model tests with a quarter of their p-values below 0.05 passed, hidden among 6,400 looks |
+| N19 | 10 panels added, a margin voids the check | margins from the cheap panels, outside the check's code; none added | a margin would have cost all hours again; "3 of 10" stays defined |
+| N20 | clusters averaged by number | share of small p-values over all clusters and panels | their numbering is arbitrary |
+| N21 | a find's book: classes and alpha | the conditions of a model's book; clusters get a book too | one standard for all |
 
 **What had been seen.** The changes N1, N3, N15 and N17 rest on 12 panels of ridge and trees. The full check uses 40 other seeds. One panel of networks, fitted
 yearly, had p = 0.002 for M2's 24-hour spread. Its seed is one of the ten of the full check, which decides. All these panels were

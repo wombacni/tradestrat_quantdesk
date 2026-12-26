@@ -279,6 +279,39 @@ def test_no_forecast_of_any_model_and_schedule_uses_a_later_value(world, first, 
         first[0], settings.CONFIG["walk"]["schedules"][s])} for s in refits)
 
 
+@pytest.mark.parametrize("day", ["2021-12-01", "2022-01-01", "2022-02-01"])
+def test_nothing_built_from_the_forecasts_uses_a_later_value(world, first, day):
+    """The harsher change (half of the coins stop, volumes lose their sense), later refits, among
+    them updates of updates. Beside the forecasts: the mix, what is taken out of a forecast, the
+    coins held, and the clusters of the network with the windows they were given."""
+    row = int(np.searchsorted(world.spot.times, pd.Timestamp(day)))
+    second = forecasts(changed_after(world, row))
+    a, b = up_to(first, row)[0], up_to(second, row)[0]
+    assert set(a) == set(b) and {m for _, m in a} == set(ALL)
+    for key, x in a.items():
+        np.testing.assert_array_equal(x, b[key], err_msg=str(key))
+    for s in ("yearly", "quarterly", "monthly"):
+        one, two = (evaluate.Judge(run[0], tables_of(run, s)) for run in (first, second))
+        for h in settings.HOURS:
+            n, k = (j.g.rows[j.k[h]] <= row for j in (one, two))
+            for m in settings.MODELS:
+                np.testing.assert_array_equal(one.flat[m, h][n], two.flat[m, h][k])
+                np.testing.assert_array_equal(one.book(m, h).held[n], two.book(m, h).held[k])
+                assert one.book(m, h).held[n].any()
+    made = []
+    for g, t, f in (first, second):
+        tape = models.Tape(g, t, models.pick_device("cpu"))
+        net = models.make_net("M2", tape.columns)
+        net.load_state_dict(f.states["M2", YEARS[1][:7]])
+        c = search.make_clusters(g, t, lambda rows, net=net, tape=tape: models.predict(
+            "M2", net, tape, rows, embed=True))
+        made.append((c, g.rows[t.m[c.rows]] <= row))
+    (c, n), (d, k) = made
+    np.testing.assert_array_equal(c.centre, d.centre)
+    np.testing.assert_array_equal(c.label[n], d.label[k])
+    assert n.sum() > 500
+
+
 def test_a_fit_without_the_gap_fails_the_same_test(world, monkeypatch):
     monkeypatch.setattr(walk.Window, "seen", lambda self, first: self.has & (
         self.row < first)[:, None])
@@ -356,6 +389,8 @@ def test_codes_follow_the_settings_and_not_the_rulings():
     try:
         c["open_points"]["N2_dense"]["ruling"] = "ok"
         assert settings.code_state() == a
+        c["margins"]["book M0 168h"] = 0.001               # what the check finds does not void it
+        assert settings.code_state() == a
         c["search"]["most"] = 21
         assert settings.code_state() != a and settings.fit_state() == fit
         c["update"]["rate"] = 0.4
@@ -367,6 +402,21 @@ def test_codes_follow_the_settings_and_not_the_rulings():
                         (models, "M"), (evaluate, "B")):
             key = {"W": "walk", "S": "search", "M": "models", "B": "books"}[name]
             c[key] = _same(getattr(m, name), keep[key])
+
+
+def test_the_codes_cover_all_that_a_result_depends_on(monkeypatch):
+    """The Newey-West t comes from the bench, the states and the cap of event books from the
+    settings of the map, the volume nodes (columns of the table) too."""
+    names = [p.relative_to(ROOT / "scripts" / "nl").as_posix() for p in settings.files()]
+    for name in ("bench/stats.py", "tests_chart_patterns/models.py", "tests_crypto_map/books.py",
+                 "crypto_base/fake.py", "tests_crypto_models/evaluate.py"):
+        assert name in names
+    code, fit, sister = settings.code_state(), settings.fit_state(), settings._sister_config()
+    for key, both in (("states", False), ("event_books", False), ("nodes", True)):
+        monkeypatch.setattr(settings, "_sister_config", lambda key=key: sister | {
+            key: sister[key] | {"changed": 1}})
+        assert settings.code_state() != code
+        assert (settings.fit_state() != fit) is both
 
 
 def _same(live: dict, values: dict) -> dict:
@@ -524,6 +574,18 @@ def test_the_book_and_its_daily_path_agree(world, grid):
     assert path.entries - held[-1].sum() <= path.round_trips <= path.entries <= entered
 
 
+def test_an_alpha_that_is_missing_after_costs_adds_nothing(world, grid, monkeypatch):
+    shop = describe.Shop(world, draws=50)
+    k = grid.moments(24)
+    k = k[grid.times[k] >= pd.Timestamp(YEARS[1])][:-3]
+    path = shop.path(grid, 24, k, grid.use[k])
+    for before, after, adds in ((3.0, 2.5, True), (3.0, 1.0, False), (3.0, np.nan, False),
+                                (np.nan, 3.0, False)):
+        monkeypatch.setattr(describe.sister, "regress", lambda *a, t=(before, after): {
+            "alpha": 0.0, "t": t[a[3]]})
+        assert shop.judge(24, path)["adds"] is adds
+
+
 def test_a_reading_has_the_larger_p_and_a_margin_raises_it(grid):
     k = grid.moments(4)
     k = k[k > 200]
@@ -605,8 +667,54 @@ def test_the_owners_measure_and_the_order():
     for k, v in (("owner_return_rule", 0.39), ("owner_largest_loss_rule", 0.34),
                  ("round_trips_a_year", 23), ("longest_flat_days", 61)):
         assert not describe.owners_measure(good | {k: v})["owners_measure"], k
-    assert pipeline.in_order(["M2 24h", "M0 24h", "M0 168h", "imb_24h 24h"]) == [
-        "imb_24h 24h", "M0 168h", "M0 24h", "M2 24h"]
+    assert pipeline.in_order(["M3 24h", "cluster 3 24h", "cluster 1 168h", "M2 24h", "M0 24h",
+                              "M0 168h", "imb_24h 24h"]) == [
+        "imb_24h 24h", "M0 168h", "M0 24h", "M2 24h", "cluster 1 168h", "cluster 3 24h", "M3 24h"]
+
+
+def test_the_book_of_a_find_meets_what_a_models_book_must_meet(grid, monkeypatch):
+    k = grid.moments(24)
+    k = k[grid.times[k] >= pd.Timestamp(YEARS[1])][:-3]
+    held = evaluate.held_coins(np.random.default_rng(4).random((len(k), grid.use.shape[1])),
+                               grid.use[k], 1, grid.day[k])
+    good = {"p": 0.01, "p_e1": 0.01, "p_eb": 0.01, "estimate": 0.01, "direction": 1, "enough": True,
+            "net_of_beta": 0.01, "without_best_year": 0.01, "plain_mean": 0.01,
+            "same_volatility": 0.01, "large": 0.01, "middle": 0.01, "small": -0.01}
+    seen = []
+
+    def told(g, series, kind, draws, margin):
+        seen.append(set(series))
+        return row
+    monkeypatch.setattr(evaluate, "book_test", told)
+    for change, holds in (({}, True), ({"p": 0.06, "p_eb": 0.06}, False),
+                          ({"enough": False}, False), ({"without_best_year": -0.01}, False),
+                          ({"middle": -0.01}, False),
+                          ({"same_volatility": -0.01}, False)):
+        row = good | change
+        assert evaluate.find_book(grid, 24, k, held, 50)["book_holds"] is holds, change
+    assert seen[0] == {"e1", "eb", "e_vol"}
+    t = pd.DataFrame([{"rule": f"{kind} {n}", "kind": kind, "book_holds": n != 1, "pays": n != 2,
+                       "adds": n != 3} for kind in ("feature", "cluster") for n in range(4)]
+                     + [{"rule": "M0 24h", "kind": "model", "pays": True, "adds": True},
+                        {"rule": "falls", "kind": "cluster"} | pipeline.NO_BOOK])
+    assert pipeline.finds_that_pass(t) == ["feature 0", "cluster 0"]
+    alone = pd.DataFrame({"name": ["cluster 3 24h"], "kind": "cluster"})       # no feature found
+    assert pipeline.features_among(alone) == []
+    both = pd.concat([alone, pd.DataFrame({"kind": ["feature"] * 2, "feature": ["b", "a"]})])
+    assert pipeline.features_among(both) == ["a", "b"]
+
+
+def test_a_cluster_becomes_a_book_of_its_coins(grid, table):
+    k = grid.moments(24)
+    k = k[grid.times[k] >= pd.Timestamp(YEARS[1])]
+    rows = np.flatnonzero(np.isin(table.m, k))
+    c = search.Clusters(None, None, None, rows, (table.i[rows] % 5).astype(int), None)
+    held = search.held_by(grid, table, c, 3, k)
+    np.testing.assert_array_equal(held, grid.use[k] & (np.arange(grid.use.shape[1]) % 5 == 3))
+    held[10:20] = False                                    # empty for a while: selling still costs
+    b = evaluate.book(grid, 24, k, held)
+    assert b.readings["e1"].x[10] < 0 and b.gross["e1"].x[10] == 0
+    assert np.isnan(b.readings["e1"].x[11:20]).all() and np.isfinite(b.readings["e1"].x[20])
 
 
 def test_what_a_model_leans_on_is_seen(first):
@@ -680,37 +788,206 @@ def test_a_planted_zigzag_pays_the_coins_that_have_it():
 def job(kind, seed, estimate, p, **more):
     row = {"name": "book M2 24h", "test": "book", "model": "M2", "horizon": 24, "p": p,
            "estimate": estimate, "in_set": p < 0.001, "enough": True}
+    row["net_of_beta"] = estimate
     look = {"feature": "ret_24h", "horizon": 24, "p": 0.5, "estimate": 0.0, "enough": True}
     judged = {"name": "cluster 0 24h", "kind": "cluster", "p": 0.5, "estimate": 0.001 * (
         seed % 2 - 0.5), "confirmed": False}
-    return {"kind": kind, "name": "none", "seed": seed, "seconds": 60.0, "tests": [row],
-            "screen": [look], "judged": [judged], "beside": [], **more}
+    # the other tests of the panel: read, and exactly nothing in them
+    rest = [row | {"name": n, "test": n.rsplit(" ", 2)[0], "model": n.split()[-2], "p": 0.5,
+                   "estimate": 0.0, "net_of_beta": 0.0, "in_set": False}
+            for n in calibrate.must_be_read(kind) if n != row["name"]]
+    return {"kind": kind, "name": "none", "seed": seed, "seconds": 60.0, "tests": [row, *rest],
+            "screen": [dict(look) for _ in range(160)],
+            "judged": [dict(judged) for _ in range(24)], "beside": [],
+            **more}
+
+
+def reasons(done, margins=None):
+    return calibrate.summary(done, margins)["reasons"]
+
+
+def panels(kind, mean, first=0, e1=None, n=10, seed=1):
+    """``mean``: of eb over the panels, and of e1 where that has no mean of its own."""
+    out = []
+    for k, x in enumerate(np.random.default_rng(seed).normal(0, 1e-3, n)):
+        out.append(job(kind, first + k, x + (mean if e1 is None else e1), 0.5))
+        out[-1]["tests"][0]["net_of_beta"] = x + mean
+    return out
 
 
 def test_the_noise_check_fails_on_a_bias_and_names_the_margin():
-    rng = np.random.default_rng(1)
+    clean, fair = panels("cheap", 0), panels("networks", 0, 100, seed=2)
+    assert not reasons(clean + fair)
+    assert not reasons(clean + panels("networks", -9e-3, 100))           # the bad side
+    # networks: the check fails and no margin is made for them
+    got = calibrate.summary(clean + panels("networks", 5e-3, 100))
+    assert got["reasons"] == ["networks: book M2 24h leans"] and got["margins"] == {}
+    # ridge and trees: without a margin it fails, with the one the cheap panels give it holds
+    bent = [json.loads(json.dumps(d).replace("book M2 24h", "book M1 24h")) for d in panels(
+        "cheap", 5e-3)]
+    for d in bent:
+        d["tests"] = list({r["name"]: r for r in reversed(d["tests"])}.values())
+    assert reasons(bent + fair, {}) == ["ridge and trees: book M1 24h leans"]
+    margin = calibrate.derive_margins(bent + fair)
+    assert margin == calibrate.derive_margins(bent) and list(margin) == ["book M1 24h"]
+    x = np.array([next(r["estimate"] for r in d["tests"] if r["name"] == "book M1 24h")
+                  for d in bent])
+    assert margin["book M1 24h"] == pytest.approx(x.mean() + 2 * x.std(ddof=1) / 10**0.5, rel=0.1)
+    assert margin["book M1 24h"] >= x.mean() + 2 * x.std(ddof=1) / 10**0.5
+    assert not reasons(bent + fair, margin) and not reasons(bent + fair)
 
-    def panels(kind, mean, first=0):
-        return [job(kind, first + k, x, 0.5) for k, x in enumerate(rng.normal(mean, 1e-3, 10))]
-    clean, fair = panels("cheap", 0), panels("networks", 0, 100)
-    assert calibrate.summary(clean + fair)["passed"]
-    assert calibrate.summary(clean + panels("networks", -9e-3, 100))["passed"]   # the bad side
-    bent = clean + panels("networks", 5e-3, 100)
-    got = calibrate.summary(bent)
-    assert not got["passed"] and got["reasons"] == ["networks: book M2 24h"]
-    r = next(x for x in got["lean"]["table"] if x["fails"])
-    assert r["limit"] == pytest.approx(student.ppf(1 - 0.05 / 2 / 3, 9))
-    assert r["margin_by_the_rule"] == pytest.approx(r["mean"] + 2 * r["error"], rel=0.1)
-    assert calibrate.summary(panels("cheap", 5e-3) + fair)["reasons"] == [
-        "ridge and trees: book M2 24h"]
-    settings.CONFIG["margins"]["book M2 24h"] = r["margin_by_the_rule"]
-    try:
-        assert calibrate.summary(bent)["passed"]
-    finally:
-        settings.CONFIG["margins"].clear()
-    many = [job("cheap", k, x["tests"][0]["estimate"], 0.01 if k < 5 else 0.5)
-            for k, x in enumerate(clean)] + fair
-    assert "small p-values" in calibrate.summary(many)["reasons"][0]
+
+def test_a_book_leans_only_if_both_readings_do():
+    clean, fair = panels("cheap", 0), panels("networks", 0, 100, seed=2)
+    for e1, eb, leans in ((5e-3, 0.0, False), (0.0, 5e-3, False), (5e-3, 4e-3, True)):
+        got = calibrate.summary(clean + panels("networks", eb, 100, e1=e1))
+        assert (got["reasons"] == ["networks: book M2 24h leans"]) is leans, (e1, eb)
+        row = next(r for r in got["lean"]["table"] if r["name"] == "book M2 24h")
+        assert row["decides"] == ("e1" if e1 < eb else "eb")
+        assert row["mean_e1"] == pytest.approx(e1, abs=1e-3)
+        assert row["mean_eb"] == pytest.approx(eb, abs=1e-3)
+    # the limit: one for the 36 looks of the plan, whatever part of them is there
+    assert row["limit"] == pytest.approx(student.ppf(1 - 0.05 / 36, 9))
+    # a spread has one reading, which is net of beta already
+    bent = clean + fair
+    for d in bent[10:]:
+        own = next(r for r in d["tests"] if r["name"] == "spread M3 24h")
+        own["estimate"], own["net_of_beta"] = 5e-3 + 1e-3 * (d["seed"] % 2), np.nan
+    assert reasons(bent) == ["networks: spread M3 24h leans"]
+
+
+def test_the_lean_of_ridge_on_beta_is_described_and_not_judged():
+    cheap = panels("cheap", 0)
+    for k, d in enumerate(cheap):
+        own = next(r for r in d["tests"] if r["name"] == "book M0 168h")
+        own["estimate"], own["net_of_beta"] = 1.5e-3 + 1e-5 * k, 1e-5 * (-1) ** k
+        d["beside"] = [{"name": f"book, {r} by construction, M0 168h", "estimate": x + 1e-6 * k}
+                       for r, x in (("e1", 2.4e-3), ("eb", 3e-4))]
+    got = calibrate.summary(cheap)
+    assert not got["reasons"]
+    told = got["ridge_book_of_seven_days"]
+    assert told["e1_after_costs"]["mean_bp"] > 15 and told["e1_by_construction"]["mean_bp"] > 23
+    assert abs(told["eb_after_costs"]["t"]) < 2 and "beta" in told["cause"]
+
+
+def test_every_group_of_tests_has_its_own_limit():
+    """Small p-values of the few model tests used to vanish among the looks of the search."""
+    def hit(d, part, share, keep=lambda r: True):
+        rows = [r for r in d[part] if keep(r)]
+        for r in rows[: round(share * len(rows))]:
+            r["p"] = 0.01
+    for part, kind, word in (("tests", "cheap", "ridge and trees"),
+                             ("screen", "cheap", "the search"), ("judged", "networks", "clusters"),
+                             ("tests", "networks", "networks")):
+        for share, bad in ((0.05, False), (0.17, True)):
+            done = panels("cheap", 0) + panels("networks", 0, 100, seed=2)
+            for d in done:
+                if d["kind"] == kind:
+                    hit(d, part, share, lambda r: "spread M2" not in r.get("name", ""))
+            want = [f"{word}: more small p-values than allowed"] if bad else []
+            assert reasons(done) == want, (part, kind, share)
+    done = panels("cheap", 0) + panels("networks", 0, 100, seed=2)
+    for d in done[:10]:
+        hit(d, "tests", 0.25)
+    pooled = pd.concat([calibrate.table(done, k)["p"] for k in ("tests", "screen")])
+    assert (pooled < 0.05).mean() < 0.03 and reasons(done)
+
+
+def test_chance_alone_breaks_no_limit_in_more_than_one_check_in_twenty():
+    c, n = settings.CONFIG["calibration"], calibrate.tests_of_the_plan()
+    assert n == {"models": 680, "networks": 190, "search": 6400, "clusters": 240}
+    rng = np.random.default_rng(3)
+    for k, tests in n.items():
+        p = calibrate.chance_over(c["limit_p"][k], tests, c["alike"][k])
+        assert p <= 0.05, k
+        few = round(tests / c["alike"][k])                     # and by drawing it
+        drawn = (rng.binomial(few, 0.05, 40000) / few > c["limit_p"][k]).mean()
+        assert p == pytest.approx(drawn, abs=0.005)
+    # 8% would not do for the two small groups
+    assert calibrate.chance_over(0.08, n["networks"], c["alike"]["networks"]) > 0.05
+    assert calibrate.chance_over(0.08, n["clusters"], c["alike"]["clusters"]) > 0.05
+
+
+def test_clusters_are_not_averaged_by_their_number():
+    """Cluster 3 of one panel has nothing to do with cluster 3 of another."""
+    nets = panels("networks", 0, 100, seed=2)
+    for d in nets:
+        for k, r in enumerate(d["judged"]):
+            r["name"], r["estimate"] = f"cluster {k % 12} {24 if k < 12 else 168}h", 0.01 + 1e-5 * k
+    got = calibrate.summary(panels("cheap", 0) + nets)
+    assert not got["reasons"] and not any("cluster" in r["name"] for r in got["lean"]["table"])
+    assert got["shares"]["clusters"]["tests"] == 240
+    del nets[0]["judged"][0]
+    assert reasons(panels("cheap", 0) + nets) == [
+        "networks: 1 of 10 panels lack cluster tests"]
+
+
+@pytest.fixture
+def made_jobs(monkeypatch):
+    """The stages of the check with jobs that take no time."""
+    ran = []
+
+    def quick(args):
+        j, folder = args[0], Path(args[1])
+        got = job("cheap" if j["kind"] == "power" else j["kind"], j["seed"],
+                  1e-3 * (-1) ** j["seed"], 0.5)
+        ran.append(j["kind"])
+        (folder / f"{calibrate.job_name(j)}.json").write_text(json.dumps(got | j))
+        return calibrate.job_name(j)
+
+    class Here:
+        def __init__(self, *a):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return None
+
+        def map(self, f, x):
+            return [f(a) for a in x]
+    monkeypatch.setattr(calibrate, "one_job", quick)
+    monkeypatch.setattr(calibrate, "ProcessPoolExecutor", Here)
+    return ran
+
+
+def test_the_stages_come_in_order_and_use_what_is_there(made_jobs, tmp_path, monkeypatch):
+    def go(only=None):
+        return calibrate.run(tmp_path, only=only, say=lambda *a: None)
+    with pytest.raises(SystemExit, match="cheap panels come first"):
+        go("networks")
+    assert not made_jobs
+    a = go("cheap_none")
+    where = tmp_path / settings.code_state()[:12]
+    assert made_jobs == ["cheap"] * 40 and json.loads(next(where.rglob("margins.json")).read_text()
+                                                      ) == {}
+    assert a["passed"] is None and "40 of 66" in a["verdict"] and not a["full"]
+    assert not (tmp_path / "calibration.json").exists()
+    b = go("networks")
+    assert made_jobs[40:] == ["networks"] * 10 and "50 of 66" in b["verdict"]
+    # writing a margin down does not void the panels
+    monkeypatch.setitem(settings.CONFIG, "margins", {"book M0 168h": 0.001})
+    c = go()
+    assert made_jobs[50:] == ["power"] * 16
+    assert c["full"] and c["passed"] is True and c["verdict"] == "passed"
+    assert json.loads((tmp_path / "calibration.json").read_text())["passed"] is True
+    go()
+    assert len(made_jobs) == 66
+
+
+def test_dear_panels_do_not_start_after_a_broken_cheap_stage(made_jobs, tmp_path, monkeypatch):
+    monkeypatch.setattr(calibrate, "derive_margins", lambda done: {})
+    monkeypatch.setattr(calibrate, "summary", lambda done, m=None: {"reasons": ["broken"]})
+    got = calibrate.run(tmp_path, say=lambda *a: None)
+    assert made_jobs == ["cheap"] * 40 and got["passed"] is None and "broken" in got["verdict"]
+
+
+def test_a_small_check_says_that_it_judges_nothing(made_jobs, tmp_path):
+    got = calibrate.run(tmp_path, cheap=2, networks=1, power=0, coins=90, say=lambda *a: None)
+    assert got["passed"] is None and not got["full"]
+    assert got["verdict"].startswith("too small to judge")
+    assert not (tmp_path / "calibration.json").exists()
 
 
 def test_the_noise_check_fails_if_m2_finds_a_spread_in_too_many_panels():
@@ -719,8 +996,36 @@ def test_the_noise_check_fails_if_m2_finds_a_spread_in_too_many_panels():
         nets = [job("networks", 100 + k, (-1) ** k * 1e-3, 0.01 if k < hits else 0.5)
                 for k in range(10)]
         for j in nets:
-            j["tests"][0] |= {"name": "spread M2 24h", "test": "spread"}
-        assert calibrate.summary(clean + nets)["passed"] is passed
+            own = next(r for r in j["tests"] if r["name"] == "spread M2 24h")
+            own["p"] = j["tests"][0]["p"]
+        assert (not reasons(clean + nets)) is passed
+
+
+def test_a_gate_on_a_test_that_was_not_read_does_not_pass():
+    """Too few events, no p-value or no row at all: the panel says nothing, and nothing is no
+    pass. The gates used to look only at the panels that had an answer."""
+    def check(change=None):
+        out = [job("cheap", k, (-1) ** k * 1e-3, 0.5) for k in range(10)]
+        out += [job("networks", 100 + k, (-1) ** k * 1e-3, 0.5) for k in range(10)]
+        for d in out[10:] if change else []:
+            d["tests"] = [r for r in (change(dict(r)) for r in d["tests"]) if r]
+        return reasons(json.loads(json.dumps(calibrate.plain(out))))
+    assert not check()
+    name = "spread M2 24h"
+    for change in (lambda r: r | {"enough": r["name"] != name},
+                   lambda r: r | {"p": np.nan if r["name"] == name else r["p"]},
+                   lambda r: None if r["name"] == name else r):
+        assert check(change) == [f"networks: {name} was read in 0 of 10 panels"]
+
+
+def test_the_tests_a_panel_must_answer_are_those_of_the_family(first):
+    """The names the check asks for are the family's own, for ridge and trees and for networks."""
+    g, by = first[0], {s: evaluate.Judge(first[0], tables_of(first, s)) for s in (
+        "yearly", "quarterly", "monthly")}
+    names = set(evaluate.family(g, by, 20)["name"])
+    cheap, nets = calibrate.must_be_read("cheap"), calibrate.must_be_read("networks")
+    assert set(cheap) | set(nets) == names
+    assert len(cheap) == 6 + 6 + 3 + 2 and len(nets) == 6 + 6 + 6 + 1
 
 
 def test_the_noise_check_has_the_plans_panels():
@@ -771,7 +1076,14 @@ def test_the_run_refuses_step_by_step(monkeypatch, tmp_path):
         path.write_text(json.dumps(noise))
         with pytest.raises(SystemExit, match=word):
             run_models.ready()
-    path.write_text(json.dumps({"code_state": settings.code_state(), "full": True, "passed": True}))
+    good = {"code_state": settings.code_state(), "full": True, "passed": True}
+    path.write_text(json.dumps(good | {"passed": None}))       # a check that judged nothing
+    with pytest.raises(SystemExit, match="failed"):
+        run_models.ready()
+    path.write_text(json.dumps(good | {"margins": {"book M0 168h": 0.0012}}))
+    with pytest.raises(SystemExit, match="margins of the plan"):
+        run_models.ready()
+    monkeypatch.setitem(settings.CONFIG, "margins", {"book M0 168h": 0.0012})
     monkeypatch.setitem(BASE, "data_version", "")
     with pytest.raises(SystemExit, match="data_version"):
         run_models.ready()
