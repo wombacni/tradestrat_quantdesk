@@ -1,0 +1,57 @@
+kind,pair,a,b,h,part_a,part_b,mean,t,p,months,bh,passed
+fixed,quiet losers,"[""ret_21"", ""low""]","[""vol_5_63"", ""low""]",5,7.24,-1.08,5.74,1.413,0.083614,33,False,False
+fixed,quiet losers,"[""ret_21"", ""low""]","[""vol_5_63"", ""low""]",21,3.85,10.55,13.8,1.217,0.116446,32,False,False
+fixed,losers without news,"[""less_industry_5"", ""low""]","[""days_since_results"", ""high""]",5,1.34,-3.69,1.33,0.266,0.39613,33,False,False
+fixed,losers without news,"[""less_industry_5"", ""low""]","[""days_since_results"", ""high""]",21,2.54,-3.58,-0.27,-0.021,0.508424,32,False,False
+fixed,even winners,"[""ret_231_skip21"", ""high""]","[""even_path_252"", ""high""]",5,9.38,0.05,2.04,0.262,0.397647,24,False,False
+fixed,even winners,"[""ret_231_skip21"", ""high""]","[""even_path_252"", ""high""]",21,15.9,-2.57,8.91,0.386,0.351668,23,False,False
+fixed,quiet winners,"[""ret_231_skip21"", ""high""]","[""turnover_63"", ""low""]",5,9.38,-1.93,8.0,1.16,0.128952,24,False,False
+fixed,quiet winners,"[""ret_231_skip21"", ""high""]","[""turnover_63"", ""low""]",21,15.9,2.95,45.43,2.349,0.014101,23,False,False
+fixed,results: reaction goes on,"[""results_reaction"", ""high""]","[""drift_since_results"", ""high""]",5,6.18,0.34,-0.23,-0.04,0.515822,33,False,False
+fixed,results: reaction goes on,"[""results_reaction"", ""high""]","[""drift_since_results"", ""high""]",21,26.75,12.33,14.08,0.84,0.203548,32,False,False
+fixed,results: reaction and surprise,"[""results_reaction"", ""high""]","[""surprise_net_income"", ""high""]",5,6.18,-3.43,5.61,1.194,0.120598,33,False,False
+fixed,results: reaction and surprise,"[""results_reaction"", ""high""]","[""surprise_net_income"", ""high""]",21,26.75,-13.93,19.94,1.098,0.140284,32,False,False
+fixed,results: sales and income,"[""surprise_revenue"", ""high""]","[""surprise_net_income"", ""high""]",5,8.57,-3.43,6.47,1.156,0.128046,33,False,False
+fixed,results: sales and income,"[""surprise_revenue"", ""high""]","[""surprise_net_income"", ""high""]",21,35.59,-13.93,26.72,1.297,0.102101,32,False,False
+fixed,cheap winners,"[""earnings_yield"", ""high""]","[""ret_126"", ""high""]",5,-0.64,7.28,1.44,0.358,0.361468,30,False,False
+fixed,cheap winners,"[""earnings_yield"", ""high""]","[""ret_126"", ""high""]",21,-7.91,23.7,5.21,0.294,0.385394,29,False,False
+fixed,cheap and improving,"[""book_to_market"", ""high""]","[""roa_change"", ""high""]",5,3.09,-8.56,-7.49,-1.251,0.88993,33,False,False
+fixed,cheap and improving,"[""book_to_market"", ""high""]","[""roa_change"", ""high""]",21,5.59,-37.3,-36.24,-1.767,0.956425,32,False,False
+fixed,"cash profit, calm","[""cash_profit_assets"", ""high""]","[""risk_252"", ""low""]",5,11.49,2.1,19.51,2.549,0.008529,27,False,False
+fixed,"cash profit, calm","[""cash_profit_assets"", ""high""]","[""risk_252"", ""low""]",21,44.64,9.62,77.43,3.34,0.001315,26,True,True
+fixed,"cash profit, little investment","[""cash_profit_assets"", ""high""]","[""asset_growth"", ""low""]",5,11.49,4.51,8.11,1.753,0.044613,33,False,False
+fixed,"cash profit, little investment","[""cash_profit_assets"", ""high""]","[""asset_growth"", ""low""]",21,44.64,12.77,30.66,1.689,0.050603,32,False,False
+fixed,profitable and cheap,"[""gross_profit_assets"", ""high""]","[""book_to_market"", ""high""]",5,3.83,3.09,-1.47,-0.157,0.562007,33,False,False
+fixed,profitable and cheap,"[""gross_profit_assets"", ""high""]","[""book_to_market"", ""high""]",21,16.97,5.59,-7.48,-0.224,0.588011,32,False,False
+fixed,"cash behind the earnings, cheap","[""accruals"", ""low""]","[""ocf_to_price"", ""high""]",5,11.31,-1.3,-0.96,-0.148,0.558392,33,False,False
+fixed,"cash behind the earnings, cheap","[""accruals"", ""low""]","[""ocf_to_price"", ""high""]",21,35.18,-10.87,-7.12,-0.277,0.608001,32,False,False
+fixed,good companies that fell,"[""ret_5"", ""low""]","[""cash_profit_assets"", ""high""]",5,6.42,11.49,10.75,2.558,0.007734,33,False,False
+fixed,good companies that fell,"[""ret_5"", ""low""]","[""cash_profit_assets"", ""high""]",21,13.42,44.64,32.82,2.943,0.003057,32,True,False
+fixed,illiquid losers,"[""ret_21"", ""low""]","[""illiquid_21"", ""high""]",5,7.24,1.16,7.03,1.163,0.126641,33,False,False
+fixed,illiquid losers,"[""ret_21"", ""low""]","[""illiquid_21"", ""high""]",21,3.85,-3.03,11.21,0.738,0.233073,32,False,False
+fixed,near the high on volume,"[""off_high_252"", ""high""]","[""vol_5_63"", ""high""]",5,2.84,1.63,5.86,0.881,0.193152,27,False,False
+fixed,near the high on volume,"[""off_high_252"", ""high""]","[""vol_5_63"", ""high""]",21,23.42,1.87,25.69,1.289,0.104637,26,False,False
+fixed,quiet near the high,"[""risk_5_63"", ""low""]","[""off_high_252"", ""high""]",5,-3.42,2.84,4.76,0.712,0.241323,27,False,False
+fixed,quiet near the high,"[""risk_5_63"", ""low""]","[""off_high_252"", ""high""]",21,1.19,23.42,23.47,1.282,0.105735,26,False,False
+fixed,"bought in the session, sold at night","[""night_21"", ""low""]","[""session_21"", ""high""]",5,7.39,-4.36,2.37,0.617,0.270715,33,False,False
+fixed,"bought in the session, sold at night","[""night_21"", ""low""]","[""session_21"", ""high""]",21,7.75,-7.93,-0.42,-0.037,0.514572,32,False,False
+fixed,insiders buy what fell,"[""insiders_bought"", ""high""]","[""ret_126"", ""low""]",5,9.7,-7.13,3.92,0.217,0.414831,30,False,False
+fixed,insiders buy what fell,"[""insiders_bought"", ""high""]","[""ret_126"", ""low""]",21,37.63,-30.81,-8.08,-0.133,0.55238,29,False,False
+fixed,"fewer shares, cheap on cash","[""share_growth"", ""low""]","[""ocf_to_price"", ""high""]",5,-0.43,-1.3,-4.54,-0.634,0.734749,33,False,False
+fixed,"fewer shares, cheap on cash","[""share_growth"", ""low""]","[""ocf_to_price"", ""high""]",21,-6.79,-10.87,-21.87,-0.831,0.793805,32,False,False
+fixed,winners with new owners,"[""breadth_change"", ""high""]","[""ret_126"", ""high""]",5,-1.04,7.28,4.4,0.696,0.245908,30,False,False
+fixed,winners with new owners,"[""breadth_change"", ""high""]","[""ret_126"", ""high""]",21,-2.06,23.7,21.39,0.999,0.163138,29,False,False
+fixed,small best ideas,"[""focused_best_ideas"", ""high""]","[""market_value"", ""low""]",5,2.64,4.48,1.25,0.296,0.384702,33,False,False
+fixed,small best ideas,"[""focused_best_ideas"", ""high""]","[""market_value"", ""low""]",21,12.85,0.81,8.09,0.449,0.328351,32,False,False
+fixed,bought under a falling price,"[""sg_bar_21"", ""high""]","[""ret_21"", ""low""]",5,2.9,7.24,8.35,1.686,0.053011,23,False,False
+fixed,bought under a falling price,"[""sg_bar_21"", ""high""]","[""ret_21"", ""low""]",21,6.77,3.85,11.76,0.968,0.171997,22,False,False
+fixed,large trades under a falling price,"[""trade_size_5_own"", ""high""]","[""ret_5"", ""low""]",5,0.12,6.42,4.51,1.199,0.119574,33,False,False
+fixed,large trades under a falling price,"[""trade_size_5_own"", ""high""]","[""ret_5"", ""low""]",21,10.72,13.42,21.89,2.168,0.018976,32,False,False
+fixed,"strong in falls, near the high","[""strength_in_falls_63"", ""high""]","[""off_high_252"", ""high""]",5,3.71,2.84,5.97,0.861,0.198606,27,False,False
+fixed,"strong in falls, near the high","[""strength_in_falls_63"", ""high""]","[""off_high_252"", ""high""]",21,25.81,23.42,22.75,1.022,0.158328,26,False,False
+fixed,"last results good, next ones near","[""sessions_to_results"", ""low""]","[""results_reaction"", ""high""]",5,0.29,6.18,-0.29,-0.065,0.525772,27,False,False
+fixed,"last results good, next ones near","[""sessions_to_results"", ""low""]","[""results_reaction"", ""high""]",21,3.4,26.75,11.48,1.123,0.136101,26,False,False
+fixed,laggards of strong industries,"[""industry_ret_126"", ""high""]","[""less_industry_21"", ""low""]",5,2.27,1.98,-2.43,-0.583,0.717949,30,False,False
+fixed,laggards of strong industries,"[""industry_ret_126"", ""high""]","[""less_industry_21"", ""low""]",21,4.72,-7.17,-14.61,-1.082,0.855721,29,False,False
+fixed,early filers with good results,"[""filing_wait_change"", ""low""]","[""surprise_net_income"", ""high""]",5,1.69,-3.43,-0.8,-0.23,0.590282,33,False,False
+fixed,early filers with good results,"[""filing_wait_change"", ""low""]","[""surprise_net_income"", ""high""]",21,6.81,-13.93,-4.28,-0.285,0.61126,32,False,False

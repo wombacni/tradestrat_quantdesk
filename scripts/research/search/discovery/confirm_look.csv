@@ -1,0 +1,22 @@
+route,kind,name,end,h,mean,t,p,c_mean,c_t,c_p,months,half,held
+B,single,gross_margin,top,21,91.1385,3.8664,0.0003,40.3123,0.6677,0.2569,17,False,False
+B,single,year_ago_next5,bottom,5,18.7023,3.9318,0.0003,17.1675,1.6383,0.0599,18,True,False
+B,single,roa_change,bottom,21,57.8345,3.7049,0.0004,56.2736,1.3728,0.0944,17,True,False
+B,single,year_ago_next21,bottom,21,55.154,3.5583,0.0008,86.7758,2.641,0.0089,17,True,True
+B,single,leverage_change,top,21,51.7507,2.9549,0.003,81.0649,3.0608,0.0037,17,True,True
+B,single,surprise_gross_profit,top,21,98.5132,2.7844,0.0045,115.0001,1.6588,0.0583,17,True,False
+B,single,residual_63_skip21,top,5,12.7523,2.7663,0.0051,5.9978,0.6122,0.2743,18,False,False
+B,single,ocf_assets_change,bottom,21,33.6862,2.6356,0.0065,82.8532,2.9371,0.0048,17,True,True
+B,single,residual_126_skip21,top,21,42.0135,2.6742,0.0068,11.6504,0.3038,0.3826,17,False,False
+B,single,autocorr_63,bottom,21,26.8611,2.5813,0.0074,-50.8386,-1.2522,0.8857,17,False,False
+B,single,night_less_session_252,bottom,21,44.9903,2.6047,0.0076,0.6049,0.0161,0.4937,17,False,False
+B,single,book_to_market,bottom,21,56.0982,2.5545,0.0079,81.9776,2.0603,0.028,17,True,False
+B,single,ret_168_skip21,top,21,53.0076,2.5488,0.0087,64.9842,1.1012,0.1435,17,True,False
+B,single,results_reaction_two,top,21,37.8875,2.4095,0.0114,23.8803,0.773,0.2254,17,True,False
+B,single,last_less_first_63,bottom,21,39.3689,2.4355,0.0119,6.671,0.2502,0.4028,17,False,False
+B,single,accel_21_63,bottom,5,9.5167,2.3558,0.0124,20.6404,1.4003,0.0897,18,True,False
+B,single,sg_tick_21,top,5,5.8098,2.4074,0.0124,3.6699,0.6348,0.267,18,True,False
+B,single,filings_8k_63,bottom,21,18.9309,2.3382,0.013,4.1608,0.2793,0.3918,17,False,False
+B,single,night_less_session_63,bottom,21,29.9201,2.2999,0.0142,-16.2465,-0.422,0.6607,17,False,False
+B,single,cash_change,bottom,21,35.7173,2.2691,0.0152,80.7484,2.4616,0.0128,17,True,True
+A,pair,"cash profit, calm","[[""cash_profit_assets"", ""high""], [""risk_252"", ""low""]]",21,77.4301,3.3401,0.0013,73.6734,1.5186,0.0742,17,True,True
