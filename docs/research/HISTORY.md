@@ -212,6 +212,16 @@ timeline
 - **25 Dec.** Sector rules and earnings books rerun; relative strength, pairs in ranges, chart patterns and learned
   models on small and mid caps tested. None passed. A crypto programme is in preparation.
 
+## 26 and 27 December
+
+- **26 Dec.** The owner asked for a wide search. Agents screened about 300 ideas in nine areas on development years only and proposed
+  a portfolio with about half the S&P 500's loss and somewhat less expected return
+  ([`lines/high_return/search/`](lines/high_return/search/PORTFOLIO_DRAFT.md)). The Binance archive was completed.
+- **27 Dec.** The crypto programme ran, all three plans frozen beforehand. The map ran twice, because five coins had changed the
+  unit of their price. One trend rule passes narrowly, three models rank coins one day ahead and lose money, the chart engine finds
+  nothing that pays ([`lines/crypto/PROGRAMME.md`](lines/crypto/PROGRAMME.md), section 13). The owner asked for better recognition of
+  patterns; a second engine was built and measured on recognition alone.
+
 ## Open decisions
 
 The list as of 22 Dec. The current one is in [`../WORKPLAN.md`](../WORKPLAN.md), "How to resume". Details of the old

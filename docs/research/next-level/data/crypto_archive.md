@@ -1,8 +1,9 @@
 # crypto_archive: Binance public archive, spot and USD-margined perpetuals
 
-Scoped 25 Dec 2026; the owner released the download the same day. Tier A (bars, funding) is complete since 26 Dec, tier B and
-the metrics follow, tier C waits. The expired BTC and ETH quarterly futures are a separate set (section below). Store: `data/store/ext/crypto_archive/`. Code: `scripts/data/crypto_archive.py`, settings
-`config/crypto_archive.yaml`, tests `tests/test_crypto_archive.py`. No key, no account. No strategy was tested.
+Scoped 25 Dec 2026; the owner released the download the same day. **Complete (27 Dec 2026):** tier A with the metrics 745,446 files, 8.1 GB;
+tier B 74,723 files, 15.3 GB; tier C 58,743 files, 218 GB read and reduced, no failed file. On the disk: 39 GB. The expired BTC and ETH quarterly
+futures are a separate set (section below). The files were read by the three crypto tests, to 31 Dec 2024 only. Store: `data/store/ext/crypto_archive/`. Code: `scripts/data/crypto_archive.py`, settings
+`config/crypto_archive.yaml`, tests `tests/test_crypto_archive.py`. No key, no account.
 It is separate from [crypto](crypto.md) (`ext/crypto`, Bitstamp and Kraken), which this never touches. That sheet
 says the Binance download of 22 Dec was cancelled; starting a pull reverses that decision, so the owner says so.
 
@@ -46,7 +47,7 @@ Read on the bucket listing and on
 | aggTrades, trades | yes | yes | monthly and daily | price, quantity, time, **buyer is maker** (the side) |
 | fundingRate | | from 2020-01 | monthly | time, interval, rate (schema not sampled) |
 | metrics, 5-minute | | from 2020-09 in this list | daily only | open interest (and value), top-trader and all-account long/short ratios, taker buy/sell volume ratio |
-| bookDepth | | from 2023-01-01 | daily only | every 30 s: depth and notional within 0.2, 1, 2, 3, 4, 5% on each side |
+| bookDepth | | from 2023-01-01 | daily only | every 30 s: depth and notional within 1, 2, 3, 4, 5% on each side (the files of 2023 and 2024 have no 0.2% band) |
 | mark, index, premium index klines; bookTicker | | yes | not planned | bookTicker range not checked |
 | liquidation snapshots | | no such folder under `data/futures/um/` | | |
 
@@ -67,6 +68,19 @@ SRMUSDT. Traps:
 - FTT never left the listing although its value did.
 - This is one exchange's list. Coins never listed on Binance are absent, and a listing is itself a selection.
 - Whether the last days before every delisting are complete was not tested.
+
+## Development tables and token swaps
+
+The tests read tables cut once from the raw files, `nl_results/crypto_base/dev`, bars to 31 Dec 2024, version `crypto_archive@4284c263`.
+Builder and loader: `scripts/nl/crypto_base/tables.py`. Files dated 2025 or later are refused before they are opened.
+
+**Token swaps.** Five spot coins came back from a halt of about four days in another unit, up to 1,000 to 1, under the same symbol: COCOS, BTCST,
+DREP, SUN (2021) and QUICK (2023). A hole that short starts no new coin, so the swap stood in the first tables as a return. List with sources:
+`config/token_swaps.yaml`. The builder ends the old coin at the halt and starts a new one. The loader refuses tables with any further jump beyond threefold
+between two traded bars; `scripts/data/crypto_swaps.py --scan` lists them. **The files of 2025 and 2026 were not scanned.** Whoever is allowed to read
+them scans first.
+
+**Spreads** are estimated from what buyers and sellers paid on average in 5-minute bars. A coin without an estimate is not eligible.
 
 ## Universe
 

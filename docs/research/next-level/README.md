@@ -5,7 +5,8 @@ the same day under the same rules. None passed. This folder is the public record
 result has an entry in `docs/research/KNOWLEDGE_BASE.md`.
 
 Later work uses the same folder: the strategy batch of 23 and 24 Dec, the reruns on better data (amendment A16) and the
-tests and exploratory maps of 25 Dec. None passed. The list of what is finished is in `docs/WORKPLAN.md`, "How to
+tests and exploratory maps of 25 Dec. The three crypto tests of 27 Dec are here as well (`crypto_map`, `crypto_models`,
+`crypto_engine`). None reached a tier. The list of what is finished is in `docs/WORKPLAN.md`, "How to
 resume".
 
 | Path | What it is |

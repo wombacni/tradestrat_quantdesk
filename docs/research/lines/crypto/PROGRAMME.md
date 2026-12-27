@@ -1,7 +1,8 @@
 # Crypto: the research programme
 
-25 December 2026. The owner released the programme the same day and left the decisions to the lead (section 10). **Plans only so
-far: no price was read, nothing was run, nothing is frozen.** Three plans hold every definition:
+25 December 2026; results added on 27 December. The owner released the programme the same day and left the decisions to the lead
+(section 10). **All three parts have run: section 13 has the results.** Sections 1 to 12 are the text as written before any price was read.
+Three plans hold every definition:
 [`crypto_map`](../../next-level/prereg/crypto_map.md), [`crypto_models`](../../next-level/prereg/crypto_models.md),
 [`crypto_engine`](../../next-level/prereg/crypto_engine.md).
 
@@ -203,3 +204,39 @@ You asked on 25 December to run everything without asking back. The lead decided
 - Spreads are estimated from trades. Exact quotes are not in the archive.
 - 309 named tests on the same seven years. Each part controls its own false finds; the programme as a whole will still show some.
   That is why only one rule goes further.
+
+## 13. Results (27 December 2026)
+
+**One rule and three models passed their plans. None is a strategy to propose now.** 2025 and 2026 were not opened.
+
+| | `crypto_map` | `crypto_models` | `crypto_engine` |
+|---|---|---|---|
+| Tests | 154 on prices, 12 on risk | 35 on models, 34 on discoveries | 52 on prices, 12 on chart shapes |
+| Left after the control for false finds | 20 of 154; 0 of 12 | 21 of 35; 0 of 34 | 0 of 52 |
+| **Passed the plan** | **1:** hold a coin only above its price of 28 days ago | **3:** trees, network and their mix, one day ahead | **none** |
+| What it made | 24% a year, largest loss 35% (Bitcoin 30%, 81%), 2018 to 2024 | 7 bp a day more than coins of the same size, 2022 to 2024 | picks: -24 bp (4 hours), -7 bp (daily) after costs |
+| What speaks against it | t 2.17 where 2 is asked, all of the margin from March 2020; t 1.0 against Bitcoin with its own trend rule | the books **lost** 11% to 14% a year with a loss above 70%; nothing left at double costs; weaker since 2023 | patterns are seen coming, on random prices as well |
+| The owner's measure | not met against Bitcoin (36% of resampled histories) | not met | no rule to measure |
+| Details | [`CRYPTO_MAP.md`](../../next-level/results/crypto_map/CRYPTO_MAP.md) | [`CRYPTO_MODELS.md`](../../next-level/results/crypto_models/CRYPTO_MODELS.md) | [`CRYPTO_ENGINE.md`](../../next-level/results/crypto_engine/CRYPTO_ENGINE.md) |
+
+**Your questions, answered shortly**
+
+- **As much as holding, with clearly less loss?** Less loss: yes, with the trend rule. As much return: not against Bitcoin. All 12 drawdown tests failed.
+- **Short holding times?** None of 37 tests up to four hours pays after costs.
+- **Does buying lead to gains?** The sign is right where something shows (coins that had fallen), and it is too small to pay. In the models and the engine the known side of the trades adds almost nothing.
+- **Small coins?** Warnings only: after an extreme day they fall behind. Patterns work no better there.
+- **Fitting every month instead of every year?** A hint in favour (+1.8 bp a day, p 0.15), not shown. By the plan later models are fitted yearly.
+
+**What follows, by each plan's own rules**
+
+- **Map:** the 28-day trend rule goes on the common list. Before any proposal it needs a period on a paper account, since trend in 2025 and 2026 is partly known.
+- **Models:** the three passes stand behind it on the list, without the owner's measure. No second set of inputs or targets on these years.
+- **Engine:** no book, no rule. The line of chart patterns rests until there is a new kind of information.
+- **The one read of 2025 and 2026 stays unused.** Only the owner can order it. The scan for token swaps has to run on those files first.
+
+**Against the odds written down before** (section 8): "a rule that earns more than holding gets proposed" had 12% and did not happen. "A model that beats ridge" had 12% and did.
+
+**Three faults on the way.** Five coins had changed the unit of their price; the map ran twice because of it. The models' run stopped at its last step and was finished from its stored fits.
+One table of the models was wrong for the networks. Details and fixes: [`pending/README.md`](pending/README.md).
+
+**Beside the programme:** an audit of the chart engine found 28% of its patterns clean to a strict reader. A second version reaches 69%, on recognition alone. It waits for the owner's marks: [`engine2/STAGE1.md`](engine2/STAGE1.md).

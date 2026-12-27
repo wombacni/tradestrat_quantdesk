@@ -1,6 +1,6 @@
 # QuantDesk: project plan
 
-_Last updated: 25 Dec 2026 (data, architecture and roadmap brought up to date)_
+_Last updated: 27 Dec 2026 (status after the crypto programme and the strategy search; the rest as of 25 Dec)_
 
 > **Goal and direction, 22 Dec 2026.** The goal of the desk is to find strategies that outperform the market and
 > to test them so that the result can be trusted. After a review of all results the owner set the direction: for
@@ -17,7 +17,7 @@ _Last updated: 25 Dec 2026 (data, architecture and roadmap brought up to date)_
 
 **Find trading strategies that beat the market, and test them thoroughly enough that a good result can be
 trusted.** Otherwise one could hold the market and do nothing. The careful method below is the means to that end.
-As of 25 Dec 2026 no strategy has passed the desk's own bar; the closest candidates and what each has and has not
+As of 27 Dec 2026 no strategy has passed the desk's own bar; the closest candidates and what each has and has not
 shown are in the README and in the decision record (sections 2 and 9).
 
 Because the current focus is a return-seeking momentum strategy, two things are always reported side by side and
@@ -147,12 +147,12 @@ Four boards of tiles; each tile opens a full view with its own address.
 The original phases, with what became of each. The current work list is [WORKPLAN.md](WORKPLAN.md) ("How to resume" says
 where things stand); the direction is the decision record named at the top.
 
-| Phase (plan of 13 Dec 2026) | Status on 25 Dec 2026 |
+| Phase (plan of 13 Dec 2026) | Status on 27 Dec 2026 |
 |---|---|
 | 0: engine, backtester, metrics, static dashboard, Actions pipeline | Done (13 Dec) |
 | 0.5: market overview, hourly refresh, lifecycle status | Done (13 Dec); since then the multi-source data layer (21 Dec) and the sector radar (22 Dec) |
 | 1: make the research trustworthy (risk-free rate, walk-forward, sensitivity, trade lists, point-in-time universes) | Done and taken further: validation toolkit (13 Dec), results contract (14 Dec), tradable timing (21 Dec), audit and corrected records, pre-registration protocol and trial register (22 Dec), checked US stock panel with dead companies (24 Dec). Open: delisted prices before 2016 |
-| 2: more strategies (pairs discovery, residual momentum, short-term reversal, sector strategies, risk parity) | Tested, none passed. Pairs discovery, stock and index reversal, sector-relative rules, VIX rules, swing setups, momentum rotation, thirteen pre-registered ideas, four follow-up tests and the tests of 23 to 25 Dec are in the knowledge base. Not tested from the old list: Kalman hedge ratio, PCA residual reversal, ETF premium to net asset value |
+| 2: more strategies (pairs discovery, residual momentum, short-term reversal, sector strategies, risk parity) | Tested, none passed. Pairs discovery, stock and index reversal, sector-relative rules, VIX rules, swing setups, momentum rotation, thirteen pre-registered ideas, four follow-up tests, the tests of 23 to 27 Dec (coins included) and about 300 screened ideas are in the knowledge base. Not tested from the old list: Kalman hedge ratio, PCA residual reversal, ETF premium to net asset value |
 | 3: portfolio layer | Two books recorded (`portfolio_core`, `portfolio_multi`); three VIX overlays on six strategies (18 tests) improved none of them; the review's team D found the portfolio layer the most sensible place to work, with no edge shown. A rebuild of the core book needs a pre-registration |
 | 4: toward live | Paper trading on Alpaca runs since 14 Dec (two books) and 22 Dec 2026 (six books). Live trading is not planned |
 

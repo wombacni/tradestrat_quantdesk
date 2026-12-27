@@ -1,7 +1,7 @@
 # Work plan: from 22 Dec 2026 (after the department review)
 
-last_update: 2026-12-25
-status: no test has passed the desk's bar. The batch of 23-24 Dec, the reruns on better data and the tests of 25 Dec are finished; a crypto research programme is in preparation. Read "How to resume" first
+last_update: 2026-12-27
+status: no test has passed the desk's bar. The crypto programme (three tests) and the open strategy search are finished; a portfolio draft and the marks for the chart engine wait for the owner. Read "How to resume" first
 
 The plan of 21 Dec 2026 (realism rule, sector and VIX research, data layer, paper generation 2) is complete; it is
 in the git history of this file. Its realism rule is now in `CLAUDE.md` and `docs/RESULTS.md`.
@@ -18,7 +18,7 @@ then this file, then the knowledge base (`docs/research/KNOWLEDGE_BASE.md`, abov
 Before proposing a test, search `docs/research/knowledge_base.yaml` for the idea and its family. Do not start a
 backtest of a new idea without an approved pre-registration.
 
-### Where things stand on 25 Dec 2026
+### Where things stand on 27 Dec 2026
 
 **Finished.** No strategy has passed the bar.
 
@@ -29,14 +29,24 @@ backtest of a new idea without an approved pre-registration.
 - Four relative-strength maps, `pairs_range`, `chart_patterns` (stage 1) and `x_rs_short_models`. The pairs line, the
   line of learned models on small and mid caps and, at one to four weeks, the relative-strength line are closed.
 - Site and paper job: exchange holidays and early closes, the execution log, the swipe fix.
+- The crypto programme: `crypto_map`, `crypto_models`, `crypto_engine`, all run on 27 Dec. Results and what follows:
+  `docs/research/lines/crypto/PROGRAMME.md`, section 13.
+- The strategy search of 26 and 27 Dec: about 300 ideas in nine areas, in-sample only
+  (`docs/research/lines/high_return/search/`), and a first portfolio draft.
+- The second version of the chart engine, stage 1 (recognition only): `docs/research/lines/crypto/engine2/STAGE1.md`.
 
-**Running.** Six paper books and the site (`docs/HOSTING.md`). A crypto research programme is being planned (plans
-may appear under `docs/research/next-level/prereg/crypto_*.md`) and data is being downloaded on the owner's machine.
-The downloader is `scripts/data/crypto_archive.py`; its data sheet is `docs/research/next-level/data/crypto_archive.md`.
+**Running.** Six paper books and the site (`docs/HOSTING.md`). No test is running and nothing is frozen that has not run.
 
 **Waiting for the owner.**
 
-- A stage 2 of the chart engine (`docs/research/lines/high_return/notes/11_chart_engine_stage2.md`).
+- **The portfolio draft** (`docs/research/lines/high_return/search/PORTFOLIO_DRAFT.md`, section 6): is a book with somewhat less
+  expected return than the S&P 500 and about half its loss what he wants, although 60/40 is expected to do as well? If so, which form,
+  and which of the tests in section 5 are written up first.
+- **Coins:** whether the 28-day trend rule gets a paper account beside a plain 28-day trend on Bitcoin, and whether 2025 and 2026 are
+  ever read. The advice of all three results is: not now.
+- **The chart engine:** his marks on the 240 prepared charts (`STAGE1.md`, section 7). A stage 2 covers nine kinds of pattern at most and needs his word.
+- **Data:** the largest gap is US stocks with dead companies before 2016 (`docs/research/lines/high_return/search/DATA_SCOUT.md`). The free way
+  needs an account of his, the other one costs USD 499 a year.
 - Whether to revise the `suspect` flag of the US panel on five days: 12 Aug 2019 and 9, 12, 16 and 18 March 2020.
   The panel marks almost every close of those days as doubtful, and they look like real market moves.
 - An account for Nasdaq Data Link (free Quandl WIKI prices, dead names to 2018:
@@ -130,16 +140,16 @@ initiative; when the owner asks for one, start from the sources named here and f
   rerun on the new data (the standing rule below; open point 1 is part of it).
 - Still open and waiting for the owner: 2, 3, 4, 5, 6, 7, 9, 17.
 
-### State of the open points on 25 Dec 2026
+### State of the open points on 27 Dec 2026
 
 | # | State |
 |---|---|
 | 1 | Done for the four momentum records (reruns, wave 1). Years before 2016 stay untested |
-| 2 to 5 | Open, not started; the owner decides |
+| 2 to 5 | Open; the owner decides. For 2 and 3 the strategy search made in-sample screens and a draft (`search/PORTFOLIO_DRAFT.md`); no test was started |
 | 6 | Log fields done. Open: the IBS check that mixes timing with feed error |
 | 7 | Open: owner decision |
 | 8 | Not needed now; no condition for a test |
-| 9 | Open. Learned weights, the chart engine and the learned models on small and mid caps have been tried; none passed |
+| 9 | Open. Learned weights, the chart engine (stocks, then coins) and learned models (small and mid caps, then coins) have been tried. On coins three models rank one day ahead and still lose money |
 | 10 to 16 | Closed or done (rulings above). 11 is measured: 0.02 points a year for `earn_reaction`, 0.8 for `pre_announce` |
 | 17 | Not started; four maps are done. The owner decides |
 | 18 | Done: checked, no verdict changes (`docs/research/notes/r2_check.md`) |
@@ -245,3 +255,24 @@ One trial added by hand to each parent's line count (the register rows carry can
 - Found on the way: `ext/us_panel` marks almost every stock as `suspect` on 12 Aug 2019 and 9, 12, 16, 18 March 2020, real market-wide
   moves. It affects every test on that panel; small here. Not changed; the owner decides whether the flag is revised.
 - Details and viewer: `docs/research/next-level/results/chart_patterns/CHART_PATTERNS.md`.
+
+### Crypto programme (27 Dec 2026)
+
+- `crypto_map`: one of 154 price tests passes, narrowly (coins held only above their price of 28 days ago: 24% a year, largest loss 35%). No drawdown rule, nothing up to four hours.
+- `crypto_models`: trees, network and mix rank coins one day ahead and pass their plan. The books still lost 11% to 14% a year, and double costs take the gain.
+- `crypto_engine`: patterns are seen coming, none of 52 price tests passes. The line of chart patterns rests.
+- No tier, no proposal, no read of 2025 and 2026. Overview: `docs/research/lines/crypto/PROGRAMME.md`, section 13.
+- The code fixes that waited for the runs are applied. A new version of any of the three needs a new noise check: `docs/research/lines/crypto/pending/README.md`.
+- Open in the code: made-up markets have no token swap; the models' run needs 15 GB.
+
+### Strategy search (26 and 27 Dec 2026)
+
+- About 300 ideas in nine areas, 3,455 logged looks, development years only. One entry per area in the knowledge base (`search_*`).
+- What is left: filtered momentum, the Treasury calendar, newsy months, the breadth washout, a low-risk book of small companies, January in mid caps, a loss limiter on coins.
+- Portfolio A made 14.5% a year with a loss of 19% in 2008 to 2021. Expected are about 4 points above T-bills, less than the S&P 500 (5.4) and 60/40 (4.8).
+- Nothing is pre-registered or live.
+
+### Chart engine, second version, stage 1 (27 Dec 2026)
+
+- 69% of its fresh calls are clean to a strict reader, against 29% of the first version's. Nine of 19 kinds reach the target.
+- Random charts show as many patterns as real ones. Nothing is said about later prices.
