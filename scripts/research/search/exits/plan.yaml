@@ -1,0 +1,65 @@
+# Area `exits`: fixed 27/28 Dec 2026 BEFORE any return of this area was computed. Changes afterwards are listed in exits.md as deviations.
+known_before: >
+  Not blind. risk_layer (pre-registered, 22 Dec 2026) tested trailing stops (5 and 10 daily standard deviations, 15%, 3 average ranges), a time stop and
+  half exposure in drawdown on the same two five-name books, survivors only, development to 2018 and locked 2019 to 2026: stops cost return.
+  pf_dd_rule (portfolio) tested halving after a 20% fall. New here: dead companies, comparison at the same average exposure, re-entry and whipsaws,
+  fills compared (stop price, resting stop order, next close), moving-average exits, replacement of losers, a 94-year stand-in, the market filter on top.
+cut: "2021-12-31"
+timing: signal on the close of t-1, traded at the close of t; monthly rebalance at the last session of the month
+costs_bp_a_side: {stocks: 5, industries: 10, published_winners: 10, small: 15}   # double beside
+books:
+  N5: {universe: ndx100, signal: [126, 21], n: 5, weights: equal, filter_index: QQQ}
+  S5: {universe: sp500, signal: [126, 21], n: 5, weights: inv_vol, filter_index: SPY}
+  M10: half N5, half S5 (the desk's momentum half, 10 names)                       # HEADLINE book 1
+  P20: {universe: sp500, signal: [252, 21], n: 20, weights: equal, filter_index: SPY}  # HEADLINE book 2, the published-winners form with 20 names
+  P20_400: P20 on the S&P 400 (dead names in)                                      # replication
+  P20_600: P20 on the S&P 600                                                      # replication
+  I5: five best of 48 published US industries, 126/21, equal, 1928 on              # stand-in: complete, long, but no single-stock gaps
+  W: published top tenth of US stocks by 12-2 return, daily, 1928 on               # only for book-level rules (f)
+samples:
+  clean: "M10, N5, S5 from 2016-08-01; P20 and its replications from 2017-02-01; to 2021-12-31. The verdict rests on these."
+  old: "2007-04 (P20 2005) to 2016-07, survivors only (53% to 73% of members priced). Shown beside, never judged. Missing dead names make exits look worse than they are."
+  long: I5 and W from 1928-11
+halves: {clean: "2019-04-01", old: "2012-01-01", long: "1975-01-01"}
+rules:
+  a1: {kind: fixed, level: 0.10, ref: month, freed: cash}        # Han, Zhou, Zhu: 10% under the month's starting price
+  a2: {kind: fixed, level: 0.15, ref: month, freed: cash}        # their headline level
+  a3: {kind: fixed, level: 0.20, ref: purchase, freed: cash}
+  b1: {kind: chandelier, atr: 3, window: 22, freed: cash}
+  b2: {kind: chandelier, atr: 3, window: 22, freed: spread}      # freed money spread over the positions still held
+  b3: {kind: chandelier, atr: 5, window: 22, freed: cash}
+  c1: {kind: time, sessions: 20}     # no 126-session closing high in the last N sessions: a held name is replaced at the next month end
+  c2: {kind: time, sessions: 40}
+  c3: {kind: time, sessions: 63}
+  d1: {kind: mean, window: 50, reentry: month}
+  d2: {kind: mean, window: 100, reentry: month}
+  d3: {kind: mean, window: 50, reentry: daily}                   # bought back at the close after it closes above its mean again
+  e1: {kind: replace, share: 0.2, only_losers: false}            # sessions 5, 10, 15: worst fifth of the holdings since purchase replaced by the best names not held
+  e2: {kind: replace, share: 0.2, only_losers: true}             # the same, only if below the purchase price
+  e3: {kind: replace, share: 0.4, only_losers: false}
+  f1: {kind: book, loss: 0.15, back: high}                       # half the book; measured on the plain book's value
+  f2: {kind: book, loss: 0.15, back: 63}                         # back to full after 63 sessions, the high then starts anew
+  f3: {kind: book, loss: 0.25, back: high}
+reentry: a, b, d1, d2 = at the next month end if the book still wants the name (new purchase price, new high). A name the rule would sell that day is not bought (d only).
+control: weekly = the whole book ranked again on sessions 5, 10, 15 and the last (is e more than faster trading?)
+fills: {next_close: headline, order: "resting stop order: stop price, or the open if it gaps through (a only)", stop_price: "always the stop price, as many published tests"}
+comparisons:
+  plain: same book without the rule
+  same_exposure: k x plain + (1-k) x T-bills, k = average invested share of the rule / of the plain book. THE comparison.
+interval: months drawn in blocks of 1 and of 3, 10,000 times, the wider of the two; difference of mean monthly returns x 12
+clearly_improves: "gain at the same exposure with a 95% interval above zero on M10 or P20 (clean), positive in both halves of both books, and not below zero on I5. 18 rules are tried: one in 20 is luck."
+hzz: {set: "all members of S&P 400, 600, Russell 1000, 2000 of the day, price from USD 5, dollar volume from USD 3M, dead names in", sort: "tenths by months 7 to 2",
+      period: 2016-08 to 2021, legs: [winners, losers, winners less losers], levels: [0.10, 0.15], fills: [stop_price, paper, order, next_close],
+      paper: "low through the stop; from the next day on sold at (1 - level/2) x stop when touched, at the close if the high stays below it"}
+crashes:
+  - ["2008-01-01", "2009-02-28", fall]
+  - ["2009-03-01", "2009-05-31", rebound]
+  - ["2011-07-01", "2011-09-30", fall]
+  - ["2011-10-01", "2011-12-31", rebound]
+  - ["2015-07-01", "2016-02-29", fall]
+  - ["2016-03-01", "2016-05-31", rebound]
+  - ["2018-10-01", "2018-12-31", fall]
+  - ["2019-01-01", "2019-03-31", rebound]
+  - ["2020-02-20", "2020-03-23", fall]
+  - ["2020-03-24", "2020-05-31", rebound]
+whipsaw: exits after which the name was bought back within 63 sessions at a higher price; beside it the share of all exits with a higher price 21 sessions later
