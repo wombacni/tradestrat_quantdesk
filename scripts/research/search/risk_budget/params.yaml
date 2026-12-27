@@ -1,0 +1,51 @@
+# Area risk_budget. Written on 27 Dec 2026 BEFORE any figure of this area was computed. No rule of another area is changed.
+# Development only: funds, stocks and indices to 2021-12-31, coins to 2024-12-31 (cut on reading by the areas' own loaders).
+question: "at the largest loss (and, apart, at the volatility) of the plainly held benchmark, what does a loss-limited book return?"
+
+books:            # book, benchmark, longest history; risky share known each day, so a loan is charged only when scale x share > 1
+  index_mix:      {bench: US market, from: "1928-01-03", what: "US market behind equal parts of trend and turning point (LT30's form abroad), quarters, 10 bp", role: headline}
+  index_trend:    {bench: US market, from: "1928-01-03", what: "trend gate alone, quarters, 10 bp"}
+  index_turn:     {bench: US market, from: "1928-01-03", what: "turning point alone, quarters, 10 bp"}
+  winners_turn:   {bench: US market, from: "1928-11-01", what: "published winners less 1% a year for their trading, turning point in quarters, 10 bp"}
+  long_two_part:  {bench: US market, from: "1963-01-02", what: "half filtered winners, half 10-year Treasuries (pf_long_two_part, filter in quarters)"}
+  mom:            {bench: SPY, from: "2008-03-03", what: "the desk's filtered momentum half, quarters (pf_stagger)"}
+  portfolio_a:    {bench: SPY, from: "2008-03-03", what: "portfolio A of the draft"}
+  two_part:       {bench: SPY, from: "2008-03-03", to: "2018-12-31", what: "pf_two_part_filter in quarters; rb_core and xa_trend counted as fully invested (conservative)"}
+  coins:          {bench: Bitcoin, from: "2018-01-03", what: "five largest coins, own 28-day trend and 60% volatility (third pass, 'g')"}
+comparison_books:  # no claim; the simple thing a borrower could do instead
+  winners_plain: "published winners less 1%, no filter"
+  mom_plain: "desk momentum, no filter"
+  sixty_forty: "60/40 of SPY and IEF 2008 on; of US market and 10-year Treasuries 1963 on"
+countries: "set L of gates_abroad.py (27 national indices, local cash), mix of trend and turning point, 10 bp"
+
+scales: {equal_loss: "largest loss at daily closes equals the benchmark's", equal_vol: "daily volatility equals the benchmark's", fixed: [1.25, 1.5, 2.0]}
+financing:         # points a year above the T-bill on the borrowed part (scale x risky share above 1)
+  headline: 1.5
+  shown: [0.0, 0.8, 1.5, 3.0]   # 0.8 = S&P 500 futures roll of June 2026 as quoted in lines/high_beta (double the year before)
+  coins: 3.0                    # nobody was found who lends for coins at these rates; shown only as arithmetic
+reset: "scale restored daily, 5 bp on what that moves; month-end resets in the route simulation"
+bootstrap: {block_months: 6, coins_block_months: 3, draws: 10000, draws_resolved: 500, seed: 20261227}
+routes:            # simulated day by day on the US market behind the mix, at 1.25, 1.5, 2.0 and the equal-loss scale
+  futures: {spread: 0.8, reset: month end, forced_sale: none simulated, loss bounded by the money in the account only}
+  margin_low: {spread: 1.5, reset: month end, maintenance: 0.30}
+  margin_high: {spread: 3.0, reset: month end, maintenance: 0.30}
+  fund_2x: {fee: 0.6, swap: "measured: SSO against twice SPY less the bill, 2006 to 2021; plus 0.7 for DBPG against SSO (executable_eu.md)", reset: "fund daily; mix of 1x and 2x fund at month end"}
+  forced_sale: "equity under maintenance x assets at a close: at the next close the loan is repaid in full (exposure 1), back to scale at the next month end"
+  maintenance_shown: [0.30, 0.50]   # 0.50: what a broker may ask for concentrated or volatile holdings
+episodes:
+  bear: {"1929-32": ["1929-09-03", "1932-07-08"], "1937-38": ["1937-03-10", "1938-03-31"], "1973-74": ["1973-01-11", "1974-10-03"], "2000-02": ["2000-03-24", "2002-10-09"], "2007-09": ["2007-10-09", "2009-03-09"]}
+  whipsaw: {"2011": ["2011-01-01", "2011-12-31"], "2015-16": ["2015-01-01", "2016-12-31"], "2018": ["2018-01-01", "2018-12-31"]}
+  fast: {"1987": ["1987-10-01", "1987-12-31"], "2020": ["2020-02-19", "2020-04-30"]}
+forward:
+  market_premium: 7.3   # arithmetic, 1963 to 2021, as the draft
+  gate: "premium x average exposure, timing gain zero"
+  winners: "the same (since 2000 the winners earned the market's return)"
+  portfolio_a: "draft.yaml, central"
+  half: 0.5             # every expected excess return halved, the benchmark's too
+ten_years: {months: 120, draws: 2000, block_months: 12, loss: 0.5, note: "gates of the index are RUN AGAIN on the resampled market, other books resampled as finished returns"}
+halves: ["1928-01-03", "1974-12-31", "1975-01-02", "2021-12-31"]
+thirds: ["1928-01-03", "1959-12-31", "1960-01-04", "1990-12-31", "1991-01-02", "2021-12-31"]
+reading_fixed_before:
+  - "The reframing pays if the return at equal loss beats the benchmark with an interval above zero after 1.5 points of financing on the long index or winners history, AND the sign holds on the mean of the 27 countries and at the forward figures."
+  - "A scale above 2 is reported as not usable, whatever it returns."
+  - "The equal-loss scale is hindsight: beside it the scale fixed on one part of the history is applied to the other."
