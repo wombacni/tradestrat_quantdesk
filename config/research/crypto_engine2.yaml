@@ -29,3 +29,48 @@ checklist:
             body_second: 0.5, doji: 0.10, soldiers_body: 0.5, climax_trend: 3.0, climax_range: 2.0, climax_volume: 3.0,
             surge: 2.0, quiet: 0.7}
   levels: {touches: 3, apart: 5, beyond: 0.25, reach: 0.5, shadow: 0.5, node: 0.35, clear: 1.0}
+
+# ---------------------------------------------------------------------------------------------------
+# Stage 1 of the second version: detect2 (recognition). Every tolerance as [limit, ideal]: at the limit a condition is
+# just met (quality 50), at the ideal it could not be better (100). u: usual bar range, median of the 60 bars before t.
+detect2:
+  swings: [1.5, 2.5, 4.0, 6.0]  # sizes of a swing in u
+  warm: 130                     # bars a coin must have before the first call
+  shortest: 12
+  longest: 120                  # bars of a pattern
+  near: 0.75                    # a miss is narrow from this share of the limit on
+  usual_weight: 0.3333
+  quiet: 10                     # bars of silence on a side after a break has got its name
+  held: [2, 4]                  # bars since the last low
+  last_lows: 6                  # so many swing lows are combined to tops and bottoms
+  bowl_swings: 2.5              # bowls take their rims from swings of at least this size
+  dropped: []                   # kinds that are not called at all
+  first: {triple_bottom: 8, inverse_head_shoulders: 8, cup: 10, pennant: 8}   # points in the choice of the name alone: these contain
+                                # the plainer reading (three lows are also a rectangle, a handle a flag, a pennant a small triangle)
+  before: {bars: [25, 60], low_of: 0.8, new_low: [0.15, 0.0], spike: [0.40, 0.10]}
+  break: {beyond: 0.2, leaves: 3, late: [1.5, 0.4], volume: [1.0, 2.0], drying: [1.0, 0.6]}
+  double: {zigzag: 0.45, prior: [0.4, 1.5], level: [0.20, 0.0], apart: [10, 25], size: [3.5, 7.0], over: [0.05, 0.0],
+           neck_at: [0.2, 0.8]}
+  triple: {zigzag: 0.45, prior: [0.4, 1.5], level: [0.22, 0.0], apart: [8, 18], size: [3.5, 7.0], over: [0.05, 0.0],
+           spacing: [2.2, 1.0], inner: [0.6, 1.0]}
+  shoulders: {zigzag: 0.30, split: [0.65, 0.3], width: [2, 6], prior: [0.35, 1.5], size: [4.0, 8.0], least: [0.25, 0.5], deepest: [0.78, 0.5],
+              alike: [0.28, 0.0], time: [2.5, 1.0], neckline: [0.28, 0.0], bars: [14, 40], last: [0.16, 0.5], poke: [0.05, 0.0]}
+  bands: {last: 5, zigzag: 0.35, touch: 0.15, touch_least: 0.3, touch_gap: 0.07, shadow: 0.35, enters: [0.5, 1.0], poke_by: 0.15, each: [2, 3], together: [5, 7], turns: [4, 6],
+          reach: [0.6, 1.0], first: [0.27, 0.05], gap: [0.6, 0.3], outside: [0.08, 0.0], pokes: [2, 0],
+          flat: 0.2, parallel: [0.8, 1.25], shrinks: [0.6, 0.3], apex: [0.4, 0.95], rises: [0.3, 0.7],
+          level: [0.25, 0.0], tilt: [1.0, 2.0], tilt_least: 0.5,
+          bars: {rectangle: [15, 40], channel_down: [20, 50], ascending_triangle: [15, 40],
+                 symmetrical_triangle: [15, 40], falling_wedge: [18, 45]},
+          size: {rectangle: [2.5, 5.0], channel_down: [2.5, 5.0], ascending_triangle: [3.5, 7.0],
+                 symmetrical_triangle: [3.5, 7.0], falling_wedge: [3.5, 7.0]}}
+  flag: {size: [5.0, 9.0], straight: [0.5, 0.9], solid: [0.6, 0.9], steep: [0.6, 1.5], rebound: [0.6, 0.2],
+         rest_bars: 15, give_back: [0.5, 0.25], bars: [6, 20], bars_pennant: [7, 20], width: [0.5, 0.25], residual: [0.35, 0.15],
+         drift: [0.05, -0.15], converge: [0.72, 0.35], pole_bars: [6, 12],
+         leaves: 5}
+  cup: {size: [5.0, 9.0], prior: [1.0, 2.0], length: [20, 120], spike: [0.25, 0.05], rims: [0.20, 0.0],
+        round: [0.35, 0.5], fit: [0.7, 0.9], bottom_at: [0.25, 0.75],
+        floor_at: [0.2, 0.8], over: [0.05, 0.0], handle: [0.5, 0.2],
+        handle_least: [4, 8], handle_bars: [0.5, 0.2], handle_most: 40}
+  rounding: {size: [4.5, 8.0], length: [25, 120], fit: [0.75, 0.92], round: [0.3, 0.5], bottom_at: [0.3, 0.7],
+             floor_at: [0.2, 0.8],
+             over: [0.05, 0.0], spike: [0.25, 0.05], back: [0.8, 1.0]}
