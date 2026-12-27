@@ -1,0 +1,32 @@
+# Second pass of VO03: cover in stress on real VX futures. Written 27 Dec 2026 BEFORE any return was computed
+# (seen before writing: only which contracts were listed, their volume and open interest by quarter, to 2009).
+data:
+  cut: 2021-12-31, applied when the files are read (calendar dates of later expiries are read, no later price)
+  cover: long the first and second monthly VX contract, an equal fraction of the contracts moved from the first to the
+    second every trading day (roll of the short-term VIX futures index), at settlement prices, collateral in T-bills
+  cost: one tick (0.05) plus 0.0025 points a side on every contract bought or sold, the daily roll and the daily reset
+    included; stocks 5 bp a side; double beside
+  main_period: 2006-08 to 2021 (three-month index from 2006-07-17; both contracts present every day from 2006-09)
+  apart: 2004-04 to 2006-07, first settle above second settle in place of the two indices; no cover on days on which one
+    of the two contracts was not listed or not settled
+rule: 90% SPY, reset daily; 10% in the cover on day t+2 if VIX > VIX3M at the close of t (traded at the close of t+1);
+  else T-bills
+comparisons:
+  held: SPY
+  less: 90% SPY, 10% T-bills (same stock share); beside it SPY and T-bills at the rule's volatility
+  permanent: 90% SPY, 10% cover always
+  gate: turning-point filter on SPY (12 months and 1 month down), quarters on sessions 5, 10, 15 and the last
+    (pf_stagger S1), scaled so that its average stock share is 90%; above 100% financed at T-bills + 1.5%
+pair: 90% times the gate in SPY, plus the same 10% cover on the same days (also while the gate is out)
+headline: growth a year of the rule less "less", month-block bootstrap (5,000)
+owner: growth at least SPY's and largest loss at most two thirds of SPY's; share of 2,000 paired resamples (63 days)
+luck_measure_only:
+  - line at 0.95 and at 1.05
+  - one more day of lag
+  - cover of 5% and of 15%
+  - cover bought once a spell and left alone (no daily reset)
+  - no cover but the stock share halved on the same days
+  - VIXY in place of the futures, 2011 on
+  - pair with the cover scaled by the gate
+  - 1,000 rotations of the signal in time
+episodes: spells of held days; spells less than 21 sessions apart are one episode; result without the best and best two

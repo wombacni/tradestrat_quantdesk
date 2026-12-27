@@ -41,7 +41,7 @@ stock and bond funds, 10 bp for volatility products (assumed; no quote measureme
 
 | Id | Idea | Status | Headline figure |
 |---|---|---|---|
-| VO03 | SPY 90% plus 10% VIXY while VIX > VIX3M | **interesting, not proven** | 2011-2021 14.0%, DD -21%, SR 1.00 against 12.2%, -28%, 0.88 for less stock at the same volatility (t 1.5) |
+| VO03 | SPY 90% plus 10% VIXY while VIX > VIX3M | **not a candidate** (second pass, end of file) | 2011-2021 14.0%, DD -21%, SR 1.00 against 12.2%, -28%, 0.88 for less stock at the same volatility (t 1.5) |
 | VO08 | SVXY in the five sessions before the VIX settlement | **interesting, not proven** | 2011-2021 23.1%, DD -37%, SR 0.84 against 0.56 for SVXY at the same average share; below SPY (1.00) |
 | VO01 | Short volatility (SVXY) while VIX/VIX3M is low | dropped | SR 0.58 to 0.90 against SPY 1.00; rests on where the line lies in Feb 2018 |
 | VO02 | Small sized SVXY sleeve beside SPY | dropped | 90% SPY + 10% SVXY: SR 1.02 against 1.01 for SPY at the same volatility |
@@ -193,3 +193,145 @@ stock and bond funds, 10 bp for volatility products (assumed; no quote measureme
 document). It found only 2.25x long VIX products in Europe, no 1x long and no short one (search snippets, not proof).
 A paper account does not show this block. Whether Alpaca's paper account trades SVXY and VIXY, and what a broker would
 let him buy, he has to check; neither was verified here.
+
+## Second pass: cover in stress on real futures
+
+27 Dec 2026, second agent. Idea `VO03`. In-sample, to 2021-12-31; no locked row was read. Written form: `p2_plan.yaml`, fixed before any return was
+computed. Code `p2_*.py`; 67 rows marked `p2` in `trials.csv`.
+
+**In short.** On real contracts the cover does not hold what the first looks showed. From August 2006 to 2021 it added **0.4 points a year** to a book with
+the same stock share (interval -1.7 to +2.8, t 0.35). Two crises, 2008 and 2020, carry more than all of it: without them it cost 1.1 points a year. It
+came on early enough in most fast falls, so it is a real cover, and buyers paid for it about what it gave back. It misses the owner's measure, alone and
+with the trend gate. **Not a candidate for a pre-registration.**
+
+### What was known before, and what is not blind
+
+- `vix_term_regime` (retired): all in SPY while VIX/VIX3M of the day before is at or under a line picked from 0.95, 1.00 and 1.05, else T-bills. It **sells the stocks**. The
+  cover keeps 90% in stocks and buys volatility on the same days: same signal, other position.
+- Its retirement note quotes a Sharpe ratio of 0.01 for the years after 2021. I knew that figure and did not use it. **A later read of this lead would not be
+  fully blind**: the signal is known to have been poor there as an exit. The 2011 to 2021 funds had been seen twice, a modelled 2006 to 2010 once.
+- Team E2 used the same contracts for the opposite trade (short, -5%): net Sharpe 0.27 to 0.39.
+- The lead allowed the two Cboe sets for this pass (`DECISION.md`, section 8). Only statistics are kept here.
+
+### 1. The cover, built from contracts
+
+- Long the first and second monthly VX contract; every trading day an equal fraction of the contracts moves from the first to the second (the roll of the
+  short-term VIX futures index, as the ProShares prospectus describes it). Settlement prices, collateral in T-bills.
+- Cost: one tick (0.05) plus 0.0025 points a side on every contract traded, daily roll and daily reset to 10% included; stocks 5 bp. This took 0.4 points a year; doubled,
+  the gain over less stock is zero.
+- Both contracts settle every day from 22 August 2006. Before that 236 of 587 days lack one, and often fewer than 150 contracts traded a day.
+- **It tracks the real fund.** Against VIXY, 2011 to 2021: yearly growth differs by 0.2 points after the fund's fee (0.85%, from memory), no year by more than 2.8; daily
+  correlation 0.945, over five days 0.988. From 26 October 2020, when settlement moved from 16:15 to 16:00, the daily figure is 0.996. The gap before is the 15 minutes.
+- **The modelled 2008 was too large**, as suspected: +446% in the model, **+123%** on contracts.
+
+### 2. The rule against four comparisons
+
+Signal from the close of t-1 (index values of 16:15), traded at the close of t, earning from t+1. August 2006 to 2021.
+
+| Book | Growth | Sharpe | Largest loss | Worst month | 2006-10 | 2011-16 | 2017-21 |
+|---|---|---|---|---|---|---|---|
+| **90% SPY, 10% cover in stress** | **10.7%** | **0.65** | **-44%** (Oct 2007 to 9 Mar 2009) | -10.3% (Feb 2009) | 4.8%, -44% | 10.1%, -13% | 16.9%, -22% |
+| SPY held | 11.1% | 0.58 | -55% (same dates) | -16.5% (Oct 2008) | 1.8%, -55% | 12.4%, -19% | 18.4%, -34% |
+| Less stock: 90% SPY, 10% T-bills | 10.2% | 0.58 | -51% (same) | -14.7% (Oct 2008) | 2.1%, -51% | 11.2%, -17% | 16.7%, -31% |
+| Less stock at the rule's volatility (82% SPY) | 9.5% | 0.58 | -47% (same) | -13.2% (Oct 2008) | 2.3%, -47% | 10.2%, -15% | 15.3%, -28% |
+| 90% SPY, 10% cover always | 6.3% | 0.44 | -42% (Oct 2007 to 9 Mar 2009) | -9.0% (Feb 2009) | 0.1%, -42% | 5.5%, -11% | 13.1%, -19% |
+| Trend gate at the same 90% average | 11.4% | 0.73 | -30% (19 Feb to 23 Mar 2020) | -13.7% (Mar 2020) | 9.3%, -22% | 10.8%, -18% | 13.9%, -30% |
+
+The gate is `pf_turn_filter` on SPY in quarters (`pf_stagger` S1; identical to its code on all 3,883 days). It held 91.5% on average, scaled by 0.98.
+
+| The rule less | Points a year (95%, whole months resampled) | t |
+|---|---|---|
+| **less stock, 90/10 (headline)** | **+0.4 (-1.7 to +2.8)**; by period +2.6, -1.0, +0.2 | 0.35 |
+| less stock at the same volatility | +1.1 (-0.9 to +3.2) | 1.05 |
+| permanent cover | +4.0 (+0.8 to +7.1) | 2.55 |
+| trend gate | -0.6 (-4.1 to +2.9) | -0.36 |
+
+- The timing is real in one sense: it beats permanent cover, and only 3% of 1,000 shifts of the signal in time grew as much. It is not enough to pay for the cover.
+- Alpha to SPY +1.3% a year (t 1.3); 2006-10 +2.4% (t 1.4, the model had said +4.7%, t 2.6), 2011-21 +0.9% (t 0.8).
+- **A second day of lag** does no harm: +0.7 (t 0.6), loss -45%.
+- Neighbours, as a measure of luck: line at 0.95 -0.1, at 1.05 +0.9; cover of 5% +0.2, 15% +0.5; bought once a spell without a reset +1.3 (t 0.8, loss -37%); stocks halved instead of a
+  cover -0.8. All inside chance.
+- 2004-04 to 2006-07, first settle above second instead of the indices, apart from the rest: -0.5 (t -1.4), 7 short spells, no crisis; two of 23 held days have no price. It decides nothing.
+
+**Why the fund screen looked better.** It comes out again in this code (14.0%, -21%, 2011 to 2021). But (a) at the same 90% of stocks the fund added only +0.4 (t 0.3); the 1.6 points quoted
+were against a book with 80% stocks; (b) on contracts the same years give -0.5. Two fifths of the gap between fund and contracts are **one spell**: bought on 5 February 2018, the settle of 16:15 was far
+above the fund's price at 16:00. Another quarter is the higher cost assumed for contracts; the rest is the noise of the 15 minutes.
+*After the look*, contracts to 2010 and the fund from 2011, the kindest honest line: 11.3%, loss -44%, +1.0 over 90/10 (-1.1 to +3.3, t 0.9), without the two best episodes -0.6. The verdict is the same.
+
+### 3. The spells that carry it
+
+The cover was held on 485 days (12.5%), in 121 spells; 103 of them lasted five days or less and lost 26% of the book together. Spells less than a month apart make **39 episodes**: 15 gained, 24 lost.
+
+| | Log points of the book |
+|---|---|
+| Sep 2008 to Apr 2009 | +14.1 |
+| Jan to Apr 2020 | +9.4 |
+| Jul to Nov 2011 | +4.0 |
+| Aug to Oct 2015 | +2.4 |
+| the other 11 that gained | +7.0 |
+| the 24 that lost (Feb to Apr 2018 -5.2, Jul 2015 -2.8, Oct 2013 -2.3, May 2010 -2.1, Oct 2018 to Jan 2019 -1.9) | -30.7 |
+| **Sum in 15 years** | **+6.3** |
+
+| Against 90/10 | Points a year | Rule: growth, loss |
+|---|---|---|
+| all | +0.4 (t 0.35) | 10.7%, -44% |
+| without the best episode (2008) | -0.5 (t -0.5) | 9.7%, -52% |
+| without the best two (2008, 2020) | **-1.1** (t -1.5) | 9.0%, -52% |
+| without the best three | -1.4 (t -2.4) | 8.7%, -52% |
+
+In effect about four independent events. In the seven calm years (2012-14, 2016, 2017, 2019, 2021) the whipsaw cost 1.2 points a year.
+From October 2011 to February 2020 the cover lost **19%** against the same stocks with T-bills (12% with the fund's prices): eight years of paying.
+
+### 4. How fast it is
+
+| Fall | SPY, high to low | Index had lost when the cover was bought | Bought on | Cover added to the low | Book / 90/10 |
+|---|---|---|---|---|---|
+| **Autumn 2008** | -42% (11 Aug to 20 Nov) | 5% | 10 Sep, steadily from 12 Sep | +14.6 points | -28% / -38% |
+| **August 2015** | -12% (20 Jul to 25 Aug) | 7% | Fri 21 Aug | +2.6, nearly all on Mon 24 Aug | -8% / -11% |
+| **February 2018** | -10% (26 Jan to 8 Feb) | 8% | Mon 5 Feb, after the jump | **-1.9**, by April -5.3 | -11% / -9% |
+| **March 2020** | -34% (19 Feb to 23 Mar) | 8% | Tue 25 Feb | +11.0 | -22% / -31% |
+| Aug 2007 | -9% | 2% | 25 Jul | +4.0 | -4% / -8% |
+| Aug 2011 | -18% | 4% | 28 Jul | +7.2 | -10% / -17% |
+| Jan to Mar 2008 | -15% | 7% | 7 Jan | -1.1 | -15% / -14% |
+| May to Jul 2010 | -16% | 2% | 28 Apr | -2.2 | -16% / -14% |
+| Sep to Dec 2018 | -19% | 7% | 11 Oct | -0.2 | -18% / -18% |
+
+- It arrives after the first 2% to 8%. That is early in a crash that goes on (2008, 2011, 2020) and useless in a one-day shock (2018).
+- **It fails in slow falls**: the curve flips back and forth, and the volatility bought is already dear. From 7 January to 9 March 2009 SPY fell 27% and the cover, held on half the days, lost 0.4 points.
+- The cover's worst day for the book was -2.6% (6 February 2018): the unwinding of a spike it had bought at the top.
+
+### 5. The owner's measure (growth at least SPY's, largest loss at most two thirds of it)
+
+| Book | Growth less SPY's | Loss as a share of SPY's | Full period | Share of 2,000 resampled histories: both (growth, loss) |
+|---|---|---|---|---|
+| Rule | -0.4 | 0.80 | **no**, both halves missed | 8% (37%, 18%) |
+| 90% x gate, no cover | -0.5 | 0.49 | no (growth) | 35% (40%, 55%) |
+| Gate at the 90% average | +0.3 | 0.54 | yes | 36% (50%, 46%) |
+| Gate in full (91.5% on average) | +0.5 | 0.54 | **yes** | 37% (53%, 45%) |
+| **Pair: 90% x gate plus the 10% cover** | -0.2 | **0.34** | **no**, growth missed narrowly | **42%** (43%, 81%) |
+
+- **The pair**: 10.8% a year, Sharpe 0.80, loss **-19%** (Oct 2007 to 17 Sep 2008), worst month -8.3%. The two do cover each other's failures: the gate left March 2020 with -27% (at 90%), the pair with -18%; the gate handled 2008.
+- What the cover adds to the gated book in growth is +0.3 points (-1.8 to +2.6, t 0.2), without the best two episodes the pair makes 9.3% with a loss of -27%: **the smaller loss rests on 2020 alone**.
+- Since 2011 the pair trailed SPY by 3.6 points a year (2011-16) and 5.4 (2017-21); its even growth comes from 2008.
+- 184 of the 485 cover days fell while the gate held half its stocks or less: there the cover is a bet on volatility and not a cover. Scaled with the gate it adds -0.1 instead of +0.3; loss -19% as well.
+- My answer to the brief's question: the pair does **not** meet the measure where neither does alone. The gate alone meets it on this one history, the pair misses by 0.2 points; both are coin tosses in the resamples.
+
+### 6. Could the owner hold it?
+
+- **Instrument, to be checked by him; nothing here is verified.** US funds such as VIXY are often closed to EU retail clients. `executable_eu.md` found in Europe only notes with daily 2.25 times leverage on short-term VIX futures. From
+  memory these are debt of the issuer and are reset daily; 10% of cover would be about 4.4% of the book in them. No 2.25x note was tested here. Futures: one VX contract is 1,000 dollars times the VIX, so 10% fits a book of about 200,000 dollars at a VIX of 20; the Mini
+  contract (a tenth, since August 2020) one of about 20,000. Alpaca was not checked for either.
+- **Decay.** Held always, the cover costs 3.6 points of the book's return a year. In 11 of 15 full years the futures position lost, by 26% to 78% in ten of them. Forgetting to sell is the main danger; the rule needs a look every day.
+- **Size of the damage it did itself:** worst episode -5.2% of the book (February to April 2018; with the fund's prices the worst is -2.4%, July 2015), longest bleed -19%.
+- Work: about 8 spells a year, half of them of one or two days.
+
+### 7. Verdict: not a candidate
+
+It is insurance at about its fair price: a visible, fast cut in the largest crashes, paid for by eight lean years. The return claim fails on the first honest price series, the loss claim rests on two crises.
+
+- **The locked years could not settle it.** Reasoned from the years before 2022 only: 2.5 episodes a year, so about a dozen in five years; but episodes worth more than two points came four times in 15 years, so **one is to be
+  expected, and none at all in about one case of four**. At the measured strength five years give an expected t of 0.2; only an effect of 4 points a year would show. The result would say whether a crash happened, not whether the rule works.
+- So no frozen form is written, and the locked years should not be spent on it. This also holds for the pair: its one new claim (a smaller loss in fast crashes than the gate alone) needs a fast crash that the gate misses, and in 15 years only 2020 was a large one.
+- **What stays useful:** (a) if the owner wants a brake for fast crashes beside the trend gate, this one works at a cost of about 1 point in calm years, and he should judge it as an insurance premium; (b) the modelled fund of `SECOND_LOOKS.md` should not be used
+  again; (c) prices of 16:15 and 16:00 differ most on exactly the days that matter.
+- **Limits:** fills at the settlement price need a special order; the bootstrap keeps months but not crises whole; two earlier passes, nine neighbours and three books stand behind this idea; not rebuilt by a second person.
