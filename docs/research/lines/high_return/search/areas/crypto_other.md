@@ -508,3 +508,35 @@ The models' report used the same shared rule for its line "waiting orders do not
 - **For the next agent:** do not look for a cheaper way to trade this ranking. It could pay only inside a book that has another reason to hold large coins and pays about 10 bp a side; none is known here.
 - **Limits:** three years, one exchange; the measure of size is spot turnover; class, beta and volatility come from the recheck of the models (own code, agrees with the run); filled sales are taken to pay for purchases of the same wait; no order book, no queue.
 - **Code:** `p4_cache.py` (tables in scratch, under a minute), `p4_large.py`, `p4_execution.py`, `p4_checks.py`. Chain checks: taker book of the trees 7.5 bp over its class (run 7.6), trend 24.3% with a loss of 34.6% (map 24%, 35%).
+
+### 3. One more look: the ranking behind Bitcoin's trend
+
+**The gated ranking beats the gated basket clearly, but it misses both halves of the owner's money measure and earns less than Bitcoin. No test is proposed and no frozen form is written.**
+
+The combination was thought of after both halves had been seen. Form (`q3_gate` in `p4_variants.yaml`, written before any figure): the trees' best third of the 20 largest coins, held only while Bitcoin is above its price of 28 days ago, else cash.
+Six daily tranches; the ranking is one hour old at the trade, the gate at least a day, as in the third pass. 19 further rows in `trials.csv`; figures in `p4_gate.csv`.
+
+| 2022 to 2024, after costs | Return a year | Largest loss | Positions left a year | Longest flat, days | Owner's measure | Money half, resampled (blocks of 1 / 3 months) | Ten later starts: return / loss / both | At double costs |
+|---|---|---|---|---|---|---|---|---|
+| Bitcoin held | 26% | 67% | 0 | 0 | | | | 26% |
+| **Gated best third of 20** | **16%** | **58%** | 571 | 56 | **no** | 4 / 4% | 1 / 0 / 0 | -2%, loss 66% |
+| Bitcoin, same gate | 20% | 44% | 15 | 56 | no (return, round trips) | 23 / 24% | 0 / 1 / 0 | 16%, 46% |
+| 20 largest, same gate | -14% | 69% | 380 | 56 | no | 1 / 1% | 0 / 0 / 0 | -18%, 71% |
+| Best third, no gate | -0.4% | 81% | 926 | 0 | no | 0 / 0% | 2 / 0 / 0 | -24%, 86% |
+
+- **The figure that matters:** gated best third less gated basket, **7.9 bp a day (3.6 to 12.4)**, alpha t 3.8; 7.0 without the best month; 3, 14 and 6 bp in 2022, 2023 and 2024. At double costs 4.6 (0.6 to 8.9). The ranking works behind the gate too.
+- **It still does not pay.** Against Bitcoin held -2.4 bp a day (-17 to 13). Against *Bitcoin behind the same gate* 1.0 (-8 to 12), alpha t -0.1: the ranking only makes up for what large coins lose to Bitcoin.
+- **The loss half fails by far:** 58% against a limit of 45%. The gate cuts Bitcoin's loss to 44%, but in 2022 the coins lost 52% even behind it (Bitcoin gated: 41%).
+- **Years:** -52, +169 and +21%; Bitcoin -65, +156 and +121%. Without its best month (November 2024) the rule makes -3% a year.
+- **Neighbours, a measure of luck only:**
+
+| | Return, largest loss | Against its gated basket, bp a day | At double costs |
+|---|---|---|---|
+| **10 coins** | **45%, 49%** | 7.3 (1.4 to 14.0) | 24%, 59% |
+| best quarter | 16%, 61% | 8.0 | 0%, 68% |
+| 21 days | 3%, 64% | 7.6 | -13%, 67% |
+| 56 days (flat for 94 days) | 20%, 61% | 6.8 | 2%, 65% |
+
+- **The 10-coin neighbour must not be promoted.** It is the best of five forms, misses the loss limit too (49 against 45%), and is not shown to beat Bitcoin held (p 0.30) or gated (p 0.06). At double costs it trails Bitcoin. The gain over the basket is steady across all five; the return ranges from 3 to 45%, so the level is luck of the form.
+- **Limits:** one bear and one bull market. The resampled shares draw finished returns, which flatters gated rules (third pass). Later starts are cut from the running books, by quarter. Bitcoin's gated book differs little from the third pass's own (21%, 44%).
+- *Code:* `p4_gate.py`, with a check that the gate is always at least 24 hours old at the trade.

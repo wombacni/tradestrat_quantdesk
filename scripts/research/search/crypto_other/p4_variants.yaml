@@ -34,3 +34,12 @@ q2_execution:
 # It leaves the limit at a five-minute-old price while the market moves on, and then "fills" it at that price although the market is already
 # better: the order loses 24 bp in the wait after its fill, which no fair price path does. From here every bar after the order's moment counts, as the
 # order of this pass was worded ("a later bar trades strictly through"). Both forms are logged (p4-q2_skip, p4-q2).
+# One more look, ordered by the lead AFTER both halves were seen (27 Dec 2026). Written before any figure of it was computed.
+q3_gate:
+  rule: "book 'best third of 20' of q1 a (trees, equal parts, in at the best third, out below the better half), held only while Bitcoin is above its price of 28 days ago; else nothing, cash at zero"
+  timing: "six daily tranches as in q1 (ranking one hour old at the trade); gate = the third pass's rule a from its own table (p3_lib.past), at the last six-hourly moment at least 24 hours before the trade, the lag of the third pass"
+  costs: "10 bp a side plus the half-spread; double = twice both"
+  window: "2022-01-01 to 2024-12-31"
+  against: ["Bitcoin held", "Bitcoin with the same gate and tranches (beside: the third pass's own book from the same day)", "the 20 largest, equal parts, same gate: THE figure is the paired difference, calendar months drawn again", "the best third without the gate"]
+  measure: "owner's four conditions against Bitcoin held; money half in 5000 resampled histories, blocks of 1 and 3 months; ten later starts, every quarter from 2022-04 to 2024-07 (the third pass's half-years do not fit into three years)"
+  sceptic: "years; without the best month; neighbours one at a time as a luck measure: 10 coins, best quarter, 21 and 56 days"
