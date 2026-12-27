@@ -239,3 +239,138 @@ idea in "What a pre-registered test could be" above: one claim, on the second si
 
 **What follows, by the plan:** the area is closed in its share-book form. The note on the small-company fund with the market filter stays as it is (it was not part of the read). The 58 months are spent for this question and close
 variants; a new test needs months after October 2026 or data of single companies. Limits: published portfolios, before costs, low power, and `mom_div` had read the same file before (largest size fifth only).
+
+## Real funds and the filter: development figures (28 December 2026)
+
+Ordered by the owner for the pre-registered test `europe_smallcap_filter`. **To 31 December 2021 only; nothing later was fetched.** Euro, after 25 basis points per unit moved (double: 50), signal of the close before, traded at the close.
+Code and full tables: `scripts/nl/tests_europe_smallcap_filter/` (`select_form.py`, `develop.py`, `power.py`; `selection.csv`, `selection_falls.csv`, `development.csv`, `development_falls.csv`, `power.json`). Data sheet: `next-level/data/eu_funds.md`.
+Growth here is per calendar year; section 3 above counted 252 days a year on a series with 261, which made its figures 0.3 to 0.4 points too low (small fund 2010-21: 11.5% there, 11.9% here). At the old cost and day count the old figures come out again exactly.
+
+**In short**
+
+1. **The real fund did what the reconstructed one did.** 12.5% a year and -41% from 2010 to 2021, against 11.9% and -41%.
+2. **The owner is right about speed.** The present filter began to sell on 13 March 2020, with the market already 30% down. His daily crossing would have sold on 28 February, at 13%.
+3. **He pays for it in rising markets.** On the real fund from 2010 to 2021 his filter halved the largest loss (-22% against -41%) and cost **6.6 points a year**; the present one cost 3.2 and saved almost nothing (-39%).
+4. **No form is shown to earn more than another at the same share of money invested.** Not the owner's, not one of the desk's five.
+
+### Real fund against the reconstructed one
+
+| | Growth, largest loss 2010-21 | With the present filter |
+|---|---|---|
+| **Xtrackers MSCI Europe Small Cap** | 12.5%, -41% | 9.3%, -39% |
+| SPDR MSCI Europe Small Cap | 12.4%, -42% | 9.4%, -39% |
+| iShares STOXX Europe Small 200 (dividends missing before June 2013) | 10.2%, -38% | 6.8%, -37% |
+| iShares MSCI EMU Small Cap | 11.0%, -39% | 8.6%, -38% |
+| Reconstructed (second size fifth less 0.3%) | 11.9%, -41% | 9.2%, -39% |
+| *Xtrackers MSCI Europe (the market)* | 8.3%, -35% | 5.2%, -34% |
+
+Monthly correlation of the Xtrackers fund with the reconstructed one 0.97, with the SPDR fund 0.997. Single years differ by up to 9 points (2016: fund +0.5%, reconstructed +9.3%).
+
+### The present filter on the real fund
+
+Signal: the real European market fund, with the published market in front of 2008 as warm-up. Largest losses in 2008 to 2021: held 19 May 2008 to 2 March 2009, filtered 19 February to 18 March 2020.
+
+| | Held | Present filter | Double cost | Same average share held | Filter less that share, points a year (95%) |
+|---|---|---|---|---|---|
+| 2008-2021 | 9.5%, -55% | 8.7%, -39% | 8.0% | 8.1%, -48% (83% invested) | +0.1 (-4.9 to +5.5) |
+| **2010-2021** | 12.5%, -41% | **9.3%, -39%** | 8.8% | 11.0%, -37% (88%) | -1.7 (-4.8 to +1.3) |
+| 2010-2015 | 15.7%, -28% | 15.6%, -26% | 15.3% | 14.5%, -26% | +0.8 (-2.4 to +4.4) |
+| 2016-2021 | 9.4%, -41% | 3.3%, -39% | 2.6% | 7.9%, -36% | -4.4 (-9.9 to +0.1) |
+| *Reconstructed 2000-2021* | 8.0%, -65% | 10.4%, -39% | 9.8% | 7.0%, -57% | +3.1 (-0.6 to +7.1) |
+
+- Worst year 2011, -19% (fund -18%). About 1.2 whole exits a year, orders on 9 to 10 days. **59% of the exits bought back higher**; those cost 4.2 points a year before what the good exits saved.
+- Moving the four days by 1 to 4 sessions: 8.6% to 9.3% a year from 2010, loss -36% to -39%.
+
+### How late the present filter was
+
+What it asks is not whether the market has fallen *for* twelve months, but whether it stands *below its level of twelve months ago* and below that of one month ago. After a good year a market can fall far before that is true. Fall of the signal index on the day of the first sale:
+
+| Fall | High to low | **Present filter:** first quarter sold; half sold | First quarter back | **Owner's 10/50:** all sold |
+|---|---|---|---|---|
+| Europe 2008 (published) | 16 Jul 2007 to 9 Mar 2009, -57% | 7 Jan 2008 at **-12%**; 14 Jan at -13% | 22 Feb 2008 | 30 Jul 2007 at **-6%** |
+| Europe 2011 | 11 May to 22 Sep 2011, -23% | 5 Aug at **-15%**; 12 Aug at -15% | 22 Sep, the day of the low | 8 Jun at **-5%** |
+| Europe 2015-16 | 15 Apr 2015 to 11 Feb 2016, -26% | 15 Jan 2016 at **-20%**; 22 Jan at -18% | 22 Feb 2016 | 10 Jun 2015 at **-5%**, back 21 Jul |
+| Europe late 2018 | 7 Aug to 27 Dec 2018, -15% | 15 Oct at **-7%**; 22 Oct at -7% | 15 Nov | 6 Sep at **-4%** |
+| **Europe 2020** | 19 Feb to 18 Mar 2020, -35% | **13 Mar at -30%**; 20 Mar at -32%, after the low | 17 Apr | **28 Feb at -13%**, not back by the end of April |
+| **US 1987** | 25 Aug to 4 Dec 1987, -33% | **21 Oct at -23%**, two sessions after the crash; 30 Oct at -26% | | **15 Oct at -10%**, two sessions before it |
+
+In February to April 2020 the fund lost 19%, with the present filter 27%, with the owner's 7%. One day decided much in 1987: the next slower pair (20/100) sold on 20 October at -29%.
+
+### The owner's daily filter: four pairs
+
+**Rule written first** (settings file, block `selection`): daily, whole book, out when the short exponential mean is 0.5% below the long one, back when 0.5% above. Compared on 27 national indices (daily; Japan from 1965, Canada 1979, most from 1985 to 1997) and the US market (daily from July 1926), 279 falls of 20% or more in
+32 calendar windows of three years. Eligible: loss saved per fall at the same average share not below the present filter's. Winner: highest gain at the same share. Mean of the country figure and the US figure.
+
+| | Present | **10/50** | 20/100 | 50/200 | Price/100 |
+|---|---|---|---|---|---|
+| Loss saved per fall, log points | 9.1 | **13.4** | 12.4 | 10.8 | 14.2 |
+| less the present filter (99% range) | | **+4.2 (1.1 to 8.5)** | +3.2 (1.1 to 5.9) | +1.6 (-2.0 to 4.7) | +5.1 (1.4 to 9.8) |
+| Gain at the same share, points a year | +0.5 | **+0.5** | +0.2 | +0.2 | +0.1 |
+| less the present filter (99% range) | | **-0.1 (-1.8 to 1.7)** | -0.3 (-1.8 to 1.2) | -0.3 (-1.6 to 0.8) | -0.5 (-2.2 to 1.4) |
+| 27 countries: growth, largest loss (held 9.2%, -61%) | 9.6%, -41% | 8.6%, -34% | 8.5%, -37% | 8.3%, -40% | 7.9%, -37% |
+| US: growth, largest loss (held 10.1%, -84%) | 10.0%, -63% | 8.7%, -49% | 8.6%, -40% | 9.1%, -53% | 8.9%, -47% |
+| Share invested, countries / US | 83 / 86% | 64 / 68% | 67 / 72% | 71 / 76% | 66 / 70% |
+| **Exits a year**, countries / US | 1.1 / 0.9 | **2.1 / 2.0** | 1.1 / 1.0 | 0.5 / 0.4 | 3.7 / 3.1 |
+| Bought back higher | 66 / 63% | **74 / 78%** | 77 / 80% | 77 / 78% | 76 / 80% |
+| **False exits cost**, points a year | 3.5 / 2.7 | **6.0 / 5.4** | 4.4 / 4.2 | 3.2 / 2.9 | 6.4 / 4.9 |
+| Good exits saved, points a year | 4.3 / 2.9 | 6.6 / 5.2 | 4.4 / 3.4 | 2.7 / 2.1 | 7.0 / 5.5 |
+| Trading cost, points a year | 0.5 / 0.4 | 1.0 / 1.0 | 0.5 / 0.5 | 0.2 / 0.2 | 1.9 / 1.6 |
+| Gain at the same share since June 2013 | -2.1 / -1.3 | -3.4 / -0.5 | -2.6 / -0.7 | -3.3 / -4.0 | -3.6 / -2.7 |
+
+**Chosen: 10/50.** Fall of the national index when it first sold, mean of the countries, and what the book lost on the way to the low:
+
+| Fall (index) | Present: first sale at, book to the low | 10/50 | 20/100 | 50/200 | Price/100 |
+|---|---|---|---|---|---|
+| 2000-03 (-51%) | -19%, -30% | **-10%, -19%** | -14%, -19% | -18%, -18% | -11%, -24% |
+| 2007-09 (-58%) | -19%, -27% | **-9%, -13%** | -14%, -15% | -17%, -17% | -9%, -12% |
+| 2011 (-26%) | -13%, -19% | **-6%, -8%** | -9%, -9% | -13%, -13% | -5%, -9% |
+| 2015-16 (-24%) | -13%, -18% | **-7%, -12%** | -10%, -14% | -15%, -16% | -7%, -14% |
+| 2018 (-14%) | -5%, -10% | **-4%, -5%** | -5%, -5% | -6%, -7% | -4%, -5% |
+| 2020 (-33%) | -20%, -26% | **-8%, -8%** | -14%, -14% | -26%, -27% | -7%, -7% |
+| 1987, US (-33%) | -23%, -29% | **-10%, -10%** | -29%, -29% | -25%, -24% | -6%, -8% |
+
+- **Both sides of the trade.** Faster filters lose less in every fall, fast and slow. Outside the falls they give it back: three of four exits buy back higher, and growth is 0.6 points below holding in the countries and 1.4 in the US.
+- **50/200, the classic crossing, is no earlier than the present filter in 2020**, only smoother.
+- *Looked at after the choice:* in the US the gain of 10/50 at the same share came from 1928 to 1962 (+1.6 points a year); 1963 to 1989 it was 0.0, 1990 to 2021 -0.7, 2010 to 2021 -3.9. Old index prices followed the day before (correlation up to 0.20), which flatters fast filters.
+
+### The desk's five changes (third line, outside the verdict)
+
+Same data, rule and cost, in quarters:
+
+| | Loss saved per fall | less present (99%) | Gain at the same share | less present (99%) | Countries: growth, loss | US: growth, loss |
+|---|---|---|---|---|---|---|
+| Present | 9.1 | | +0.5 | | 9.6%, -41% | 10.0%, -63% |
+| `mix`: half trend, half turning point (LT30) | 10.3 | +1.1 (0.1 to 1.9) | +0.5 | 0.0 (-0.7 to 0.6) | 9.4%, -36% | 9.5%, -56% |
+| **`partial`: half out on 12 months, all on both** | 9.9 | +0.7 (-1.0 to 2.4) | **+0.6** | **+0.1 (-0.4 to 0.6)** | 9.0%, -39% | 10.1%, -53% |
+| `confirmed`: back only above the exit level | 10.5 | +1.4 (-1.1 to 4.0) | +0.4 | -0.2 (-1.3 to 0.7) | 8.4%, -41% | 10.1%, -43% |
+| `quick_back`: back on any of the four days | 7.7 | -1.5 (-3.1 to 0.2) | +0.3 | -0.3 (-0.9 to 0.3) | 9.9%, -45% | 9.5%, -72% |
+| `volatility`: also out in a storm | 10.5 | +1.4 (-1.0 to 5.1) | 0.0 | -0.5 (-1.1 to 0.0) | 9.1%, -39% | 9.0%, -52% |
+
+`quick_back` was not eligible. **Chosen: `partial`, by a tenth of a point: not shown better in development.** The faster way back did not help.
+
+### The three forms on the real fund
+
+Run once, after the choice. Growth a year, largest loss, exits a year:
+
+| | 2008-2021 | 2010-2021 | 2010-2015 | 2016-2021 | *Reconstructed 2000-2021* |
+|---|---|---|---|---|---|
+| Fund held | 9.5%, -55% | 12.5%, -41% | 15.7%, -28% | 9.4%, -41% | 8.0%, -65% |
+| Present | 8.7%, -39%, 1.2 | 9.3%, -39%, 1.0 | 15.6%, -26% | 3.3%, -39% | 10.4%, -39% |
+| **Owner's 10/50** | 7.5%, **-22%**, 2.2 | **5.9%, -22%**, 2.3 | 6.5%, -22% | 5.4%, -15% | **10.7%, -21%** |
+| `partial` | 6.6%, -39%, 0.9 | 7.2%, -39%, 0.8 | 14.2%, -23% | 0.6%, -39% | 8.8%, -39% |
+| *Plain 10-month trend, for comparison* | 9.1%, -28% | 8.5%, -28% | 11.4%, -15% | 5.7%, -28% | 10.6%, -28% |
+
+- Against the same average share, 2010-21: present -1.7 points a year (-4.8 to 1.3), owner's -3.0 (-8.6 to 2.8), `partial` -2.8 (-6.8 to 0.6). Every range includes zero.
+- Owner's form by year where it hurt: 2010 +8% (fund +30%), 2014 -8% (+6%), 2015 +13% (+25%), 2019 +12% (+33%). Where it helped: 2008 0% (-45%), 2018 -5% (-16%). Double cost: 4.7% a year from 2010.
+- On the broad market fund the owner's form made nothing at all from 2010 to 2021 (-0.1% a year, held 8.3%).
+- **The owner's measure** (return of holding, two thirds of its loss): on the real fund nothing meets it, in no period. On the reconstructed fund from 2000 the present filter and the owner's both do.
+
+### Chance of a pass in the test
+
+Pass: largest loss at most two thirds of the fund's and growth at most 2.5 points a year behind it. The three forms, in this order: present, owner's, `partial`. If the years are like 2000 to 2021: 41%, 60%, 44%. If like 2010 to 2021: 5%, 8%, 6%. If the filter is worthless: 9%, 15%, 15% (years like 2000 to 2021).
+
+### Limits
+
+- Many looks: ten forms and a yardstick on other data, four forms on the European lines. World markets fall together, so the 27 countries hold Europe's own falls too: **no independent confirmation**.
+- Costs are assumptions; the spread of these funds was not measured. Every sale can trigger tax; not counted. The owner's form needs a look every day and about 5 order days a year.
+- The first figures of 2009 of the Xtrackers fund rest on repaired prices (data sheet). Not rebuilt by a second person.

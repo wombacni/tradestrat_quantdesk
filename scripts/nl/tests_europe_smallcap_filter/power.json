@@ -1,0 +1,158 @@
+{
+ "2000 to 2021, reconstructed | as measured | present": {
+  "PASS": 0.4097951024487756,
+  "NOT SHOWN": 0.3808095952023988,
+  "AGAINST": 0.20939530234882558,
+  "loss part": 0.41329335332333833,
+  "growth part": 0.7926036981509246,
+  "no fall": 0.08995502248875563,
+  "median ratio": 0.7473147289974431,
+  "median behind": -0.6787207398095241
+ },
+ "2000 to 2021, reconstructed | worthless | present": {
+  "PASS": 0.0885,
+  "NOT SHOWN": 0.2845,
+  "AGAINST": 0.627,
+  "loss part": 0.12,
+  "growth part": 0.596,
+  "no fall": 0.0895,
+  "median ratio": 0.9797727921207529,
+  "median behind": 1.6228541605570523
+ },
+ "2000 to 2021, reconstructed | as measured | ema_10_50": {
+  "PASS": 0.6031984007996002,
+  "NOT SHOWN": 0.23388305847076463,
+  "AGAINST": 0.1629185407296352,
+  "loss part": 0.7476261869065467,
+  "growth part": 0.6546726636681659,
+  "no fall": 0.08995502248875563,
+  "median ratio": 0.4400021535043026,
+  "median behind": -0.8389500138138217
+ },
+ "2000 to 2021, reconstructed | worthless | ema_10_50": {
+  "PASS": 0.153,
+  "NOT SHOWN": 0.3495,
+  "AGAINST": 0.4975,
+  "loss part": 0.228,
+  "growth part": 0.427,
+  "no fall": 0.0895,
+  "median ratio": 0.8589888877005581,
+  "median behind": 3.6281634877888824
+ },
+ "2000 to 2021, reconstructed | as measured | partial": {
+  "PASS": 0.4352823588205897,
+  "NOT SHOWN": 0.34782608695652173,
+  "AGAINST": 0.21689155422288856,
+  "loss part": 0.4657671164417791,
+  "growth part": 0.6906546726636682,
+  "no fall": 0.08995502248875563,
+  "median ratio": 0.7008846514442676,
+  "median behind": 0.25200461932846085
+ },
+ "2000 to 2021, reconstructed | worthless | partial": {
+  "PASS": 0.1535,
+  "NOT SHOWN": 0.276,
+  "AGAINST": 0.5705,
+  "loss part": 0.2245,
+  "growth part": 0.5485,
+  "no fall": 0.0895,
+  "median ratio": 0.9404102298262683,
+  "median behind": 1.8509073657384523
+ },
+ "2000 to 2021, reconstructed | real windows | present": {
+  "PASS": 0.4368932038834951,
+  "NOT SHOWN": 0.4368932038834951,
+  "AGAINST": 0.1262135922330097,
+  "starts": 206
+ },
+ "2000 to 2021, reconstructed | real windows | ema_10_50": {
+  "PASS": 0.5485436893203883,
+  "NOT SHOWN": 0.28640776699029125,
+  "AGAINST": 0.1650485436893204,
+  "starts": 206
+ },
+ "2000 to 2021, reconstructed | real windows | partial": {
+  "PASS": 0.441747572815534,
+  "NOT SHOWN": 0.4223300970873786,
+  "AGAINST": 0.13592233009708737,
+  "starts": 206
+ },
+ "2010 to 2021, real funds | as measured | present": {
+  "PASS": 0.04847576211894053,
+  "NOT SHOWN": 0.30834582708645675,
+  "AGAINST": 0.6431784107946027,
+  "loss part": 0.053973013493253376,
+  "growth part": 0.4737631184407796,
+  "no fall": 0.12143928035982009,
+  "median ratio": 0.9418762384624009,
+  "median behind": 2.663744150352154
+ },
+ "2010 to 2021, real funds | worthless | present": {
+  "PASS": 0.0475,
+  "NOT SHOWN": 0.248,
+  "AGAINST": 0.7045,
+  "loss part": 0.056,
+  "growth part": 0.5825,
+  "no fall": 0.1215,
+  "median ratio": 0.9999999999999998,
+  "median behind": 1.9738309462738912
+ },
+ "2010 to 2021, real funds | as measured | ema_10_50": {
+  "PASS": 0.08345827086456771,
+  "NOT SHOWN": 0.3353323338330835,
+  "AGAINST": 0.5812093953023488,
+  "loss part": 0.38830584707646176,
+  "growth part": 0.1374312843578211,
+  "no fall": 0.12143928035982009,
+  "median ratio": 0.7723443373381675,
+  "median behind": 6.857216172585345
+ },
+ "2010 to 2021, real funds | worthless | ema_10_50": {
+  "PASS": 0.0775,
+  "NOT SHOWN": 0.2755,
+  "AGAINST": 0.647,
+  "loss part": 0.1315,
+  "growth part": 0.255,
+  "no fall": 0.1215,
+  "median ratio": 0.9999999999999986,
+  "median behind": 5.4007985080081085
+ },
+ "2010 to 2021, real funds | as measured | partial": {
+  "PASS": 0.05647176411794103,
+  "NOT SHOWN": 0.42978510744627685,
+  "AGAINST": 0.5137431284357821,
+  "loss part": 0.08345827086456771,
+  "growth part": 0.32233883058470764,
+  "no fall": 0.12143928035982009,
+  "median ratio": 0.9224601354210588,
+  "median behind": 3.9782922193266845
+ },
+ "2010 to 2021, real funds | worthless | partial": {
+  "PASS": 0.0795,
+  "NOT SHOWN": 0.2505,
+  "AGAINST": 0.67,
+  "loss part": 0.1265,
+  "growth part": 0.486,
+  "no fall": 0.1215,
+  "median ratio": 0.999999999999999,
+  "median behind": 2.6165190219893386
+ },
+ "2010 to 2021, real funds | real windows | present": {
+  "PASS": 0.0,
+  "NOT SHOWN": 0.1744186046511628,
+  "AGAINST": 0.8255813953488372,
+  "starts": 86
+ },
+ "2010 to 2021, real funds | real windows | ema_10_50": {
+  "PASS": 0.046511627906976744,
+  "NOT SHOWN": 0.29069767441860467,
+  "AGAINST": 0.6627906976744186,
+  "starts": 86
+ },
+ "2010 to 2021, real funds | real windows | partial": {
+  "PASS": 0.0,
+  "NOT SHOWN": 0.7441860465116279,
+  "AGAINST": 0.2558139534883721,
+  "starts": 86
+ }
+}
