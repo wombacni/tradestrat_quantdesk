@@ -1,8 +1,9 @@
 # crypto_archive: Binance public archive, spot and USD-margined perpetuals
 
-Scoped 25 Dec 2026. **Nothing has been downloaded** except three sample files (below). Store:
-`data/store/ext/crypto_archive/` (empty until the first pull). Code: `scripts/data/crypto_archive.py`, settings
-`config/crypto_archive.yaml`, tests `tests/test_crypto_archive.py`. No key, no account. No strategy was tested.
+Scoped 25 Dec 2026; the owner released the download the same day. **Complete (27 Dec 2026):** tier A with the metrics 745,446 files, 8.1 GB;
+tier B 74,723 files, 15.3 GB; tier C 58,743 files, 218 GB read and reduced, no failed file. On the disk: 39 GB. The expired BTC and ETH quarterly
+futures are a separate set (section below). The files were read by the three crypto tests, to 31 Dec 2024 only. Store: `data/store/ext/crypto_archive/`. Code: `scripts/data/crypto_archive.py`, settings
+`config/crypto_archive.yaml`, tests `tests/test_crypto_archive.py`. No key, no account.
 It is separate from [crypto](crypto.md) (`ext/crypto`, Bitstamp and Kraken), which this never touches. That sheet
 says the Binance download of 22 Dec was cancelled; starting a pull reverses that decision, so the owner says so.
 
@@ -11,8 +12,9 @@ python scripts/data/crypto_archive.py plan                                   # l
 python scripts/data/crypto_archive.py pull --tier A --kinds klines,fundingRate
 python scripts/data/crypto_archive.py pull --tier A --kinds metrics
 python scripts/data/crypto_archive.py pull --tier B
-python scripts/data/crypto_archive.py pull --tier C
-python scripts/data/crypto_archive.py prepare --tier A                       # then B, C
+python scripts/data/crypto_archive.py plan --tier C                          # draws the coins; needs tier A's daily bars
+python scripts/data/crypto_archive.py pull --tier C                          # draws if need be, then batch by batch
+python scripts/data/crypto_archive.py prepare --tier A                       # not used by the crypto programme
 python scripts/data/crypto_archive.py status
 ```
 
@@ -45,7 +47,7 @@ Read on the bucket listing and on
 | aggTrades, trades | yes | yes | monthly and daily | price, quantity, time, **buyer is maker** (the side) |
 | fundingRate | | from 2020-01 | monthly | time, interval, rate (schema not sampled) |
 | metrics, 5-minute | | from 2020-09 in this list | daily only | open interest (and value), top-trader and all-account long/short ratios, taker buy/sell volume ratio |
-| bookDepth | | from 2023-01-01 | daily only | every 30 s: depth and notional within 0.2, 1, 2, 3, 4, 5% on each side |
+| bookDepth | | from 2023-01-01 | daily only | every 30 s: depth and notional within 1, 2, 3, 4, 5% on each side (the files of 2023 and 2024 have no 0.2% band) |
 | mark, index, premium index klines; bookTicker | | yes | not planned | bookTicker range not checked |
 | liquidation snapshots | | no such folder under `data/futures/um/` | | |
 
@@ -66,6 +68,19 @@ SRMUSDT. Traps:
 - FTT never left the listing although its value did.
 - This is one exchange's list. Coins never listed on Binance are absent, and a listing is itself a selection.
 - Whether the last days before every delisting are complete was not tested.
+
+## Development tables and token swaps
+
+The tests read tables cut once from the raw files, `nl_results/crypto_base/dev`, bars to 31 Dec 2024, version `crypto_archive@4284c263`.
+Builder and loader: `scripts/nl/crypto_base/tables.py`. Files dated 2025 or later are refused before they are opened.
+
+**Token swaps.** Five spot coins came back from a halt of about four days in another unit, up to 1,000 to 1, under the same symbol: COCOS, BTCST,
+DREP, SUN (2021) and QUICK (2023). A hole that short starts no new coin, so the swap stood in the first tables as a return. List with sources:
+`config/token_swaps.yaml`. The builder ends the old coin at the halt and starts a new one. The loader refuses tables with any further jump beyond threefold
+between two traded bars; `scripts/data/crypto_swaps.py --scan` lists them. **The files of 2025 and 2026 were not scanned.** Whoever is allowed to read
+them scans first.
+
+**Spreads** are estimated from what buyers and sellers paid on average in 5-minute bars. A coin without an estimate is not eligible.
 
 ## Universe
 
@@ -107,19 +122,24 @@ and 10 MB a second (**not measured**); each file needs two requests.
 | A, metrics | open interest, long/short | 574,787 | 6.5 | 11.6 | 32 |
 | B | 5m klines | 74,723 | 15.3 | 19.2 | 4.2 |
 | B, instead | 1m klines | 74,723 | 63.3 | 79.1 | 4.2 |
-| C, trades | spot aggTrades of the chosen coins | 9,065 | 273.9 downloaded | 16.4 kept | 8.9 with the book |
-| C, book | bookDepth of the same coins | 105,948 | 46.7 downloaded | 23.3 kept | (in the line above) |
+| C, trades | spot aggTrades of the chosen coins, 2021 to 2024 | 4,503 | 195 downloaded | 12 kept | not measured |
+| C, book | bookDepth of the same coins, 2023 and 2024 | about 60,000 | about 26 downloaded | about 13 kept | |
 | not included | futures aggTrades of the same coins | 6,921 | 390.6 | 23.4 | 11 |
 
-**Disk:** about 216 GB free, the script keeps 40. A, B (5m) and C fit, with room to spare (`prepare` of C writes a
-second copy of the one-minute tables, about 40 GB). B at 1m does not fit together with A and C.
+**Disk:** the script keeps 40 GB free. A, B (5m) and C fit. B at 1m does not fit together with A and C.
 
-**Tier C rule** (`config`): for each year 2021 to 2026, the 30 spot coins with the most `aggTrades` bytes (a proxy
-for the number of trades) in October to December of the year before, plus 70 drawn at random with a fixed seed from
-the rest that traded in all three months. Data are fetched only for the member year. 341 coins in all, 120 of them
-ended since. The zips are verified, reduced to one-minute tables (buy and sell value and orders, and large orders
-from 10,000 and 100,000 USDT; for the book the last snapshot of each minute) and deleted: changing the reduction
-means downloading again. `buy_orders` counts aggregate trades, not people.
+**Tier C rule** (`config`, rule `floor-5m-v2`, 26 Dec 2026): for each year 2021 to 2024, the 30 spot coins with the most dollar
+volume in October to December of the year before that had cleared the floor by then (median daily volume of 30 days in a
+row of at least 5 million USD), plus 70 drawn at random with a fixed seed from the others above the floor on some day of
+the year. **2025 and 2026 are not drawn and not downloaded:** drawing the random part reads volumes of the locked years,
+and nothing of the crypto programme reads those before the owner opens them. The draw reads the daily bars of tier A and
+stops if they are incomplete. Data are fetched only for the member year; dead coins are in the draw.
+
+**Tier C pull:** in batches of at most 40 GB of zips. Every zip is checked against its checksum, reduced to a one-minute
+table, the table compared with the rows of the zip, and the zip deleted at once, so that only a few GB lie on the disk at
+a time. It can be stopped at any point and started again with the same command. The tables hold, for trades, buy and sell
+value and orders per minute, and those of large orders from 10,000 and 100,000 USDT; for the book the last snapshot of
+each minute. Changing the reduction means downloading again. `buy_orders` counts aggregate trades, not people.
 
 ## Other venues (for cross-checks; nothing fetched)
 
@@ -150,6 +170,32 @@ means downloading again. `buy_orders` counts aggregate trades, not people.
 - Wash volume on small pairs: not measured. Cross-check a small coin's volume with a second venue before using it.
 - Archive files are sometimes replaced (changes are logged in the repository). A pull keeps what it verified.
 - Fills: a kline close is a trade, not a quote. Small coins need a spread and impact assumption.
+
+## Dated (quarterly delivery) futures, BTC and ETH (26 Dec 2026)
+
+Code `scripts/data/crypto_dated.py` (reuses the downloader: checksums, ledger, layout), test
+`tests/test_crypto_archive_dated.py`. Store: `ext/crypto_archive/dated_futures/`, its own root with `ledger.jsonl`,
+`plan/files_D.csv.gz`, `listing/` and `raw/data/futures/{um,cm}/monthly/klines/`. 4 requests a second.
+Zips only: `prepare` was not run. Terms as above.
+
+**Fetched:** 68 contracts, all that expired by 31 Dec 2024, 1d and 1h, 828 monthly files, 11.5 MB, all checksums
+matched, no file of a month after 2024-12.
+
+| Market | Contracts | Quarterly expiries (symbol `_YYMMDD`) | Bars from |
+|---|---|---|---|
+| coin-margined (`cm`), BTCUSD and ETHUSD | 18 + 18 | 200925 to 241227, every quarter | BTC 2020-06, ETH 2020-07 |
+| USD-margined (`um`), BTCUSDT and ETHUSDT | 16 + 16 | 210326 to 241227, every quarter | 2021-02 |
+
+Checks on stamps and trade counts (no price was looked at):
+
+- **Files run past delivery.** Some contracts have rows for days or months after expiry. Trades after delivery
+  (08:00 UTC on the expiry day) occur only in the one hourly bar 08:00 to 09:00; later rows have no trades. Drop
+  hourly bars ending after 08:00 of the expiry day and daily bars after the expiry day.
+- The daily bar of the expiry day covers 00:00 to delivery, although `bar_end` reads the next midnight.
+- Coin-margined 230929 and 231229 (BTC and ETH) lack 28 Aug to 1 Sep 2023 (96 hourly bars).
+- Coin-margined `volume` counts contracts (BTC 100 USD, ETH 10 USD each, from memory, check) and `quote_volume` is in
+  coins; USD-margined `volume` is in coins and `quote_volume` in USDT.
+- The two 200925 contracts and the first weeks of others are thin (many hours without a trade in 200925).
 
 ## Sample files fetched (25 Dec 2026, checksums matched)
 

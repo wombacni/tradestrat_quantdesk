@@ -1,7 +1,9 @@
 """Plan, download and prepare the Binance public archive (data.binance.vision).
 
     python scripts/data/crypto_archive.py plan              listings only: counts, sizes, files
+    python scripts/data/crypto_archive.py plan --tier C     the drawn coins (needs the daily bars)
     python scripts/data/crypto_archive.py pull --tier A     download (resumable, checksummed)
+    python scripts/data/crypto_archive.py pull --tier C     all of tier C: draw, then batch by batch
     python scripts/data/crypto_archive.py prepare --tier A  parquet, identities, QUALITY.md
     python scripts/data/crypto_archive.py status
 
@@ -260,6 +262,45 @@ def next_month(month: str) -> str:
     return f"{y + m // 12}-{m % 12 + 1:02d}"
 
 
+# ---------------------------------------------------------------- the floor of tier C
+
+
+def daily_dollars(root: Path, symbols: list[str], last_year: int) -> pd.DataFrame:
+    """Dollar volume by UTC day and spot symbol, from the daily bars of tier A. Of each file only
+    the time and the dollar volume are read. Refuses while a planned file is missing: a coin whose
+    bars are not there yet would silently fall out of the draw."""
+    ledger, wanted = Ledger(root), set(symbols)
+    files = [
+        f
+        for f in read_files(root, "A", ["klines"])
+        if f["market"] == "spot"
+        and f["interval"] == "1d"
+        and f["symbol"] in wanted
+        and int(f["date"][:4]) <= last_year
+    ]
+    missing = [f for f in files if not have(root, f, ledger)]
+    if missing or not files:
+        raise Stop(
+            f"tier C is drawn from the daily bars of tier A, and {len(missing):,} of "
+            f"{len(files):,} spot files are not on disk or not verified. Finish "
+            "`pull --tier A --kinds klines` first, then run `plan --tier C`"
+        )
+    parts: dict[str, list] = {}
+    for f in files:
+        t = read_zip_csv((Path(root) / "raw" / f["key"]).read_bytes(), KLINE_COLS)
+        s = pd.Series(t["quote_volume"].to_numpy(float), index=to_utc(t["open_time"]))
+        parts.setdefault(f["symbol"], []).append(s)
+    out = {k: pd.concat(v).groupby(level=0).last() for k, v in parts.items()}
+    frame = pd.DataFrame(out)
+    return frame.reindex(pd.date_range(frame.index.min(), frame.index.max()))
+
+
+def above_floor(dollars: pd.DataFrame, c: dict) -> pd.DataFrame:
+    """Per day and coin: the median of the last ``floor_days`` days, all present, is high enough."""
+    n = c["floor_days"]
+    return dollars.rolling(n, min_periods=n).median() >= c["floor_usd"]
+
+
 # ---------------------------------------------------------------- plan
 
 
@@ -352,32 +393,40 @@ class Planner:
                 self.say(f"  {tier}: {n}/{len(jobs)} series listed")
         return out
 
-    def members(self, uni: pd.DataFrame, agg: pd.DataFrame) -> pd.DataFrame:
-        """Tier C: each year the most active and a random draw of the rest, on earlier data."""
+    def members(self, dollars: pd.DataFrame) -> pd.DataFrame:
+        """Tier C, drawn only among coins that clear the floor. Large: the most traded of October
+        to December of the year before, above the floor on some day by then, so that nothing of the
+        year itself is used. Small: a seeded random draw from the others above it in the year."""
         c, rows = self.cfg["tiers"]["C"], []
+        ok = above_floor(dollars, c)
         for year in c["years"]:
-            before = {f"{year - 1}-{m:02d}" for m in (10, 11, 12)}
-            q = agg[agg["date"].isin(before)].groupby("symbol")["size"].agg(["sum", "count"])
-            q = q[q["count"] == 3].sort_values("sum", ascending=False)
-            top = list(q.index[: c["large"]])
-            rest = sorted(q.index[c["large"] :])
+            q = dollars.loc[f"{year - 1}-10-01" : f"{year - 1}-12-31"]
+            whole = q.notna().groupby(q.index.month).any().sum() == 3
+            before = ok.loc[: f"{year - 1}-12-31"].any()
+            rank = q.sum()[whole & before].sort_values(ascending=False, kind="stable")
+            top = list(rank.index[: c["large"]])
+            during = ok.loc[f"{year}-01-01" : f"{year}-12-31"].any()
+            rest = sorted(set(during.index[during]) - set(top))
             rng = random.Random(f"{c['seed']}-{year}")
-            draw = rng.sample(rest, min(c["small"], len(rest)))
-            rows += [{"year": year, "symbol": s, "group": "large"} for s in top]
-            rows += [{"year": year, "symbol": s, "group": "small"} for s in sorted(draw)]
-        return pd.DataFrame(rows)
+            draw = sorted(rng.sample(rest, min(c["small"], len(rest))))
+            for group, names in (("large", top), ("small", draw)):
+                rows += [
+                    {"year": year, "symbol": s, "group": group, "rule": c["rule"]} for s in names
+                ]
+        return pd.DataFrame(rows, columns=["year", "symbol", "group", "rule"])
 
-    def run(self) -> dict:
-        cfg = self.cfg
+    def start(self) -> pd.DataFrame:
         months = self.ls.list(f"{TREE['spot']}/monthly/klines/BTCUSDT/1d/")["files"]
         self.newest_month = max(file_date(k) for k, _ in months)
         uni = self.drop_shares(self.universe())
+        kept = int(uni["excluded"].isna().sum())
+        self.say(f"universe: {kept} symbols kept of {len(uni)}; newest month {self.newest_month}")
+        return uni
+
+    def run(self, root: Path) -> dict:
+        cfg, uni = self.cfg, self.start()
         inc = uni[uni["excluded"].isna()]
         pairs = list(zip(inc["market"], inc["symbol"], strict=True))
-        self.say(
-            f"universe: {len(inc)} symbols kept of {len(uni)}; newest month {self.newest_month}"
-        )
-
         a, ta = [], cfg["tiers"]["A"]
         a += self.collect(
             [(m, "klines", s, iv, True) for m, s in pairs for iv in ta["klines"]], "A"
@@ -394,50 +443,49 @@ class Planner:
             iv: self.collect([(m, "klines", s, iv, True) for m, s in pairs], "B")
             for iv in tb["klines"] + tb.get("report_also", [])
         }
-
-        tc = cfg["tiers"]["C"]
-        spot = [s for m, s in pairs if m == "spot"]
-        agg = pd.DataFrame(self.collect([("spot", "aggTrades", s, None, True) for s in spot], "C"))
-        members = self.members(uni, agg)
-        wanted = {(r.symbol, r.year) for r in members.itertuples()}
-        c = agg[
-            [(s, int(d[:4])) in wanted for s, d in zip(agg["symbol"], agg["date"], strict=True)]
-        ]
-        c = c.to_dict("records")
-
-        by_base = {}
-        for s in um:
-            base = base_and_multiplier(
-                split_symbol(s, cfg["universe"]["quote"])[0], cfg["universe"]
-            )[0]
-            by_base.setdefault(base, []).append(s)
-        perp: dict[tuple[str, int], str] = {}
-        for r in members.itertuples():
-            base = base_and_multiplier(
-                split_symbol(r.symbol, cfg["universe"]["quote"])[0], cfg["universe"]
-            )[0]
-            for s in by_base.get(base, []):
-                perp[(s, r.year)] = r.symbol
-        names = sorted({s for s, _ in perp})
-        extra = []
-        if tc["book_depth"]:
-            files = self.collect([("um", "bookDepth", s, None, False) for s in names], "C")
-            extra += [f for f in files if (f["symbol"], int(f["date"][:4])) in perp]
-        fut = self.collect([("um", "aggTrades", s, None, True) for s in names], "C")
-        fut = [f for f in fut if (f["symbol"], int(f["date"][:4])) in perp]
-        c += extra + (fut if tc["futures_aggtrades"] else [])
-
-        return {
+        out = {
             "universe": uni,
-            "members": members,
             "A": a,
             "B": b[tb["klines"][0]],
-            "C": c,
-            "also": {
-                **{f"B_{iv}": b[iv] for iv in tb.get("report_also", [])},
-                "C_futures_aggTrades": fut,
-            },
+            "also": {f"B_{iv}": b[iv] for iv in tb.get("report_also", [])},
         }
+        try:
+            c = self.run_c(root, uni)
+        except Stop as e:  # a new archive: the daily bars come with the first pull
+            self.say(f"tier C is not planned yet: {e}")
+            return out
+        return {**out, **c, "also": {**out["also"], **c["also"]}}
+
+    def run_c(self, root: Path, uni: pd.DataFrame | None = None) -> dict:
+        """Members and files of tier C alone."""
+        cfg = self.cfg
+        uni = self.start() if uni is None else uni
+        inc, tc = uni[uni["excluded"].isna()], cfg["tiers"]["C"]
+        spot, um = (list(inc.loc[inc["market"] == m, "symbol"]) for m in ("spot", "um"))
+        members = self.members(daily_dollars(root, spot, max(tc["years"])))
+        wanted = {(r.symbol, r.year) for r in members.itertuples()}
+        jobs = [("spot", "aggTrades", s, None, True) for s in sorted({s for s, _ in wanted})]
+        c = [f for f in self.collect(jobs, "C") if (f["symbol"], int(f["date"][:4])) in wanted]
+
+        def coin(symbol):
+            u = cfg["universe"]
+            return base_and_multiplier(split_symbol(symbol, u["quote"])[0], u)[0]
+
+        by_base: dict[str, list] = {}
+        for s in um:
+            by_base.setdefault(coin(s), []).append(s)
+        perp = {(s, r.year) for r in members.itertuples() for s in by_base.get(coin(r.symbol), [])}
+        names = sorted({s for s, _ in perp})
+
+        def of_perps(kind, monthly):
+            files = self.collect([("um", kind, s, None, monthly) for s in names], "C")
+            return [f for f in files if (f["symbol"], int(f["date"][:4])) in perp]
+
+        if tc["book_depth"]:
+            c += of_perps("bookDepth", False)
+        fut = of_perps("aggTrades", True)
+        c += fut if tc["futures_aggtrades"] else []
+        return {"universe": uni, "members": members, "C": c, "also": {"C_futures_aggTrades": fut}}
 
 
 def life_table(uni: pd.DataFrame, files: list[dict]) -> pd.DataFrame:
@@ -476,33 +524,69 @@ def hours(files: int, gb: float, cfg: dict) -> float:
     return max(2 * files / p["requests_per_second"], gb * 1000 / p["assumed_mb_per_second"]) / 3600
 
 
+FILE_FIELDS = ["tier", "market", "kind", "interval", "symbol", "date", "key", "size"]
+
+
+def write_tier(out: Path, name: str, files: list[dict]) -> None:
+    with gzip.open(out / f"files_{name}.csv.gz", "wt", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, FILE_FIELDS)
+        w.writeheader()
+        w.writerows(files)
+
+
+def size_lines(name: str, files: list[dict], cfg: dict) -> list[str]:
+    s = summarise(files, cfg)
+    if s.empty:
+        return []
+    n, gb = int(s["files"].sum()), float(s["zip_gb"].sum())
+    label = f"tier {name}" if name in ("A", "B", "C") else f"option {name} (not in a tier)"
+    return [
+        "",
+        f"{label}: {n:,} files, {gb:,.1f} GB zip, {s['parquet_gb'].sum():,.1f} GB parquet "
+        f"(estimate), about {hours(n, gb, cfg):.1f} h",
+        s.round(2).to_string(),
+    ]
+
+
+def member_lines(members: pd.DataFrame, life: pd.DataFrame) -> list[str]:
+    dead = set(life[(life["market"] == "spot") & life["delisted"]]["symbol"])
+    return [
+        "",
+        f"tier C: {members['symbol'].nunique()} different coins over "
+        f"{members['year'].nunique()} years, {len(set(members['symbol']) & dead)} of them "
+        "delisted today",
+        pd.crosstab(members["year"], members["group"]).to_string(),
+    ]
+
+
+def write_tier_c(plan: dict, root: Path, cfg: dict, say=print) -> None:
+    """Tier C alone: the lists of the other tiers, which a pull may be reading, stay untouched."""
+    out = Path(root) / "plan"
+    plan["members"].to_csv(out / "tierC_members.csv", index=False)
+    write_tier(out, "C", plan["C"])
+    lines = [f"tier C planned {dt.datetime.now(dt.UTC):%Y-%m-%d %H:%M} UTC"]
+    lines += size_lines("C", plan["C"], cfg)
+    for name, files in plan["also"].items():
+        lines += size_lines(name, files, cfg)
+    lines += member_lines(plan["members"], pd.read_csv(out / "universe.csv"))
+    (out / "plan_C.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    say("\n".join(lines))
+
+
 def write_plan(plan: dict, root: Path, cfg: dict, say=print) -> None:
     out = Path(root) / "plan"
     out.mkdir(parents=True, exist_ok=True)
     life = life_table(plan["universe"], plan["A"])
     life.to_csv(out / "universe.csv", index=False)
-    plan["members"].to_csv(out / "tierC_members.csv", index=False)
     lines = [f"plan made {dt.datetime.now(dt.UTC):%Y-%m-%d %H:%M} UTC"]
     for name in ["A", "B", "C", *plan["also"]]:
-        files = plan[name] if name in plan else plan["also"][name]
-        if name in ("A", "B", "C"):
-            with gzip.open(out / f"files_{name}.csv.gz", "wt", encoding="utf-8", newline="") as fh:
-                w = csv.DictWriter(
-                    fh, ["tier", "market", "kind", "interval", "symbol", "date", "key", "size"]
-                )
-                w.writeheader()
-                w.writerows(files)
-        s = summarise(files, cfg)
-        if s.empty:
+        files = plan.get(name) if name in ("A", "B", "C") else plan["also"][name]
+        if files is None:  # tier C waits for the daily bars
+            lines += ["", f"tier {name}: not planned yet, see `plan --tier {name}`"]
             continue
-        n, gb = int(s["files"].sum()), float(s["zip_gb"].sum())
-        label = f"tier {name}" if name in ("A", "B", "C") else f"option {name} (not in a tier)"
-        lines += [
-            "",
-            f"{label}: {n:,} files, {gb:,.1f} GB zip, {s['parquet_gb'].sum():,.1f} GB parquet "
-            f"(estimate), about {hours(n, gb, cfg):.1f} h",
-            s.round(2).to_string(),
-        ]
+        if name in ("A", "B", "C"):
+            write_tier(out, name, files)
+        lines += size_lines(name, files, cfg)
     kept = life[life["excluded"].isna()]
     lines += [
         "",
@@ -517,16 +601,20 @@ def write_plan(plan: dict, root: Path, cfg: dict, say=print) -> None:
         "totals:",
         kept.groupby(["market", "delisted"]).size().to_string(),
     ]
-    m = plan["members"]
-    dead = set(life[(life["market"] == "spot") & life["delisted"]]["symbol"])
-    lines += [
-        "",
-        f"tier C: {m['symbol'].nunique()} different coins over {m['year'].nunique()} years, "
-        f"{len(set(m['symbol']) & dead)} of them delisted today",
-    ]
+    if "members" in plan:
+        plan["members"].to_csv(out / "tierC_members.csv", index=False)
+        lines += member_lines(plan["members"], life)
     text = "\n".join(lines)
     (out / "plan.txt").write_text(text + "\n", encoding="utf-8")
     say(text)
+
+
+def check_tier_c(root: Path, cfg: dict) -> None:
+    """The list of tier C on disk must come from the present rule."""
+    path, rule = Path(root) / "plan" / "tierC_members.csv", cfg["tiers"]["C"]["rule"]
+    drawn = set(pd.read_csv(path).get("rule", pd.Series(dtype=str))) if path.exists() else set()
+    if drawn != {rule}:
+        raise Stop(f"tier C on disk was not drawn by the rule {rule}: run `plan --tier C` first")
 
 
 def read_files(root: Path, tier: str, kinds: list[str] | None = None) -> list[dict]:
@@ -613,13 +701,81 @@ def download(root: Path, base_url: str, item: dict, http: Http, ledger: Ledger, 
     }
     tc = cfg["tiers"]["C"]
     if item["kind"] in ("aggTrades", "bookDepth") and not tc["keep_raw"]:
-        out = reduced_path(root, key)
-        out.parent.mkdir(parents=True, exist_ok=True)
-        reduce_file(item["kind"], body, tc).to_parquet(out, index=False, compression="zstd")
-        dest.unlink()
+        rec["rows"] = write_reduced(item["kind"], body, reduced_path(root, key), tc)
         rec["reduced"] = True
+        ledger.add(rec)  # from here on the table stands for the zip; `sweep` finishes a crash
+        dest.unlink()
+        return "new"
     ledger.add(rec)
     return "new"
+
+
+def write_reduced(kind: str, body: bytes, out: Path, tc: dict) -> int:
+    """Write the one-minute table of a zip, read it back and compare it with the rows of the zip.
+    Returns that number of rows; raises, and leaves no table, if they differ."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    part = out.with_suffix(".part")
+    reduce_file(kind, body, tc).to_parquet(part, index=False, compression="zstd")
+    rows, table = count_rows(body), pd.read_parquet(part)
+    if kind == "aggTrades":
+        found = int(table["buy_orders"].sum() + table["sell_orders"].sum())
+        fine = found == rows
+    else:  # the last picture of each minute: every minute once, one row per price band
+        stamp = pd.to_datetime(read_zip_csv(body)["timestamp"])
+        minutes, found = stamp.dt.floor("1min").nunique(), table["bar_end"].nunique()
+        fine = len(stamp) == rows and found == minutes
+    if not fine:
+        part.unlink()
+        raise ValueError(f"{out.name}: table and zip differ ({found} against {rows} rows)")
+    part.replace(out)
+    return rows
+
+
+def count_rows(body: bytes) -> int:
+    """Data rows of the one CSV in a zip, counted by its line ends, not by the CSV reader."""
+    lines, last = 0, b"\n"
+    with zipfile.ZipFile(io.BytesIO(body)) as z:
+        with z.open(z.namelist()[0]) as fh:
+            first = fh.read(1)
+            block = first
+            while block:
+                lines, last = lines + block.count(b"\n"), block[-1:]
+                block = fh.read(1 << 22)
+    return lines + (last != b"\n") - (bool(first) and not first.isdigit())
+
+
+# ---------------------------------------------------------------- tier C in batches
+
+
+def batches(files: list[dict], gb: float) -> list[list[dict]]:
+    """Files in their order, cut where the next one would lift a batch above ``gb``."""
+    out: list[list[dict]] = []
+    size = 0.0
+    for f in files:
+        if not out or size + f["size"] > gb * 1e9:
+            out.append([])
+            size = 0.0
+        out[-1].append(f)
+        size += f["size"]
+    return out
+
+
+def sweep(root: Path, files: list[dict], ledger: Ledger) -> int:
+    """Delete the zips whose checked table is on disk: what a crash between the two left behind."""
+    n = 0
+    for f in files:
+        raw = Path(root) / "raw" / f["key"]
+        if ledger.seen.get(f["key"], {}).get("reduced") and raw.exists():
+            if have(root, f, ledger):
+                raw.unlink()
+                n += 1
+    return n
+
+
+def zips_on_disk(root: Path, files: list[dict]) -> float:
+    """GB of the zips of these files that lie on the disk."""
+    paths = (Path(root) / "raw" / f["key"] for f in files)
+    return sum(p.stat().st_size for p in paths if p.exists()) / 1e9
 
 
 def pull(
@@ -635,8 +791,15 @@ def pull(
     p = cfg["polite"]
     http = http or Http(p["requests_per_second"], p["retries"], p["timeout_seconds"])
     root.mkdir(parents=True, exist_ok=True)
+    if tier == "C":
+        check_tier_c(root, cfg)
     ledger = Ledger(root)
-    todo = [f for f in read_files(root, tier, kinds) if not have(root, f, ledger)][:limit]
+    listed = read_files(root, tier, kinds)
+    if tier == "C" and (n := sweep(root, listed, ledger)):
+        say(f"tier C: {n} zips of finished tables deleted")
+    todo = [f for f in listed if not have(root, f, ledger)][:limit]
+    if tier == "C":  # zips that a stopped run left behind come first: that frees their space
+        todo.sort(key=lambda f: not (root / "raw" / f["key"]).exists())
     say(f"tier {tier}: {len(todo):,} files to fetch, {sum(f['size'] for f in todo) / 1e9:.1f} GB")
     counts = {"new": 0, "kept": 0, "bad_checksum": 0, "failed": 0}
     failures = []
@@ -652,14 +815,35 @@ def pull(
         except Exception as e:  # one bad file must not end a run of 100,000
             return item, "failed", repr(e)
 
-    start = time.monotonic()
-    with ThreadPoolExecutor(p["workers"]) as pool:
-        for n, (item, state, why) in enumerate(pool.map(one, todo), 1):
-            counts[state] += 1
-            if state in ("failed", "bad_checksum"):
-                failures.append({"key": item["key"], "state": state, "why": why})
-            if n % 1000 == 0:
-                say(f"  {n:,}/{len(todo):,} in {(time.monotonic() - start) / 3600:.2f} h {counts}")
+    start, n = time.monotonic(), 0
+    # Tier C goes batch by batch. Inside one each zip is deleted as soon as its table is checked, so
+    # far less than a batch lies on the disk; what failed stays there, and stops the next batch if
+    # it would no longer fit.
+    cap = cfg["tiers"]["C"].get("batch_gb", 40)
+    parts = batches(todo, cap) if tier == "C" else [todo]
+    for k, part in enumerate(parts, 1):
+        if tier == "C":
+            mine = {f["key"] for f in part}
+            held = zips_on_disk(root, [f for f in listed if f["key"] not in mine])
+            if held and held + sum(f["size"] for f in part) / 1e9 > cap:
+                raise Stop(f"{held:.1f} GB of zips on disk that failed, at most {cap} GB allowed")
+        with ThreadPoolExecutor(p["workers"]) as pool:
+            try:
+                for item, state, why in pool.map(one, part):
+                    n += 1
+                    counts[state] += 1
+                    if state in ("failed", "bad_checksum"):
+                        failures.append({"key": item["key"], "state": state, "why": why})
+                    if n % 1000 == 0:
+                        hours_ = (time.monotonic() - start) / 3600
+                        say(f"  {n:,}/{len(todo):,} in {hours_:.2f} h {counts}")
+            except BaseException:  # stopped by hand or by the server: do not work off the queue
+                http.stopped.set()
+                pool.shutdown(wait=False, cancel_futures=True)
+                raise
+        if tier == "C":
+            sweep(root, part, ledger)
+            say(f"  batch {k}/{len(parts)} done, {zips_on_disk(root, listed):.1f} GB of zips left")
     (root / f"failures_{tier}.json").write_text(json.dumps(failures, indent=1), encoding="utf-8")
     say(f"tier {tier} done: {counts}")
     return counts
@@ -920,8 +1104,22 @@ def main(argv: list[str] | None = None) -> int:
             p = cfg["polite"]
             http = Http(p["list_requests_per_second"], p["retries"], p["timeout_seconds"])
             lister = Lister(cfg["list_url"], root, http, args.refresh)
-            write_plan(Planner(cfg, lister, say).run(), root, cfg, say)
+            planner = Planner(cfg, lister, say)
+            if args.tier == "C":
+                write_tier_c(planner.run_c(root), root, cfg, say)
+            elif args.tier:
+                raise Stop("plan makes all tiers, or tier C alone")
+            else:
+                write_plan(planner.run(root), root, cfg, say)
         elif args.command == "pull":
+            if args.tier == "C":
+                try:
+                    check_tier_c(root, cfg)
+                except Stop:  # no list yet, or one of an older rule
+                    p = cfg["polite"]
+                    http = Http(p["list_requests_per_second"], p["retries"], p["timeout_seconds"])
+                    planner = Planner(cfg, Lister(cfg["list_url"], root, http), say)
+                    write_tier_c(planner.run_c(root), root, cfg, say)
             c = pull(root, args.tier, cfg, limit=args.limit, say=say, kinds=kinds)
             return 1 if c["failed"] or c["bad_checksum"] else 0
         elif args.command == "prepare":

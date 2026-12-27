@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 43 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 52 | n/a |
-| Research lines at the evidence stage (no backtest) | 5 | n/a |
+| Pre-registered follow-up tests | 46 | 0 |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 61 | n/a |
+| Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **258** | **0** |
+| **All entries** | **272** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,16 +40,16 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 105 |
+| Why it did not pass (main reason) | Tests, of 108 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 26 |
-| no edge before costs (`no_gross_edge`) | 17 |
+| no edge before costs (`no_gross_edge`) | 18 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
+| costs take it (`costs`) | 9 |
 | the sample cannot decide (`low_power`) | 8 |
 | faded after the first sample (`decay`) | 8 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
-| costs take it (`costs`) | 7 |
 | rests on a data or cost assumption (`data_or_cost_assumption`) | 3 |
 | chosen with hindsight (`selection`) | 2 |
 <!-- /KB -->
@@ -166,6 +166,29 @@ Two lessons from running code:
     dropped the bar of 24 Dec 2026, which closed at 13:00. It now takes the close from the holiday calendar plus 20
     minutes (`config/exchange_holidays.yaml`, pull request 70).
 
+From the crypto programme and the strategy search (26 and 27 Dec 2026):
+
+21. **A price jump after a short halt may be a change of the unit.** Five coins swapped old tokens for new ones, up to 1,000 to 1,
+    under the same symbol. The tables read it as a return; four finds of `crypto_map` appeared and three vanished once it was corrected.
+    Scan for jumps between two traded bars before the first test; the loader now refuses such tables (`config/token_swaps.yaml`).
+22. **A noise check cannot see a fault in the data.** Made-up markets hold only the faults somebody thought of. The token swaps passed
+    every noise check and were found by a second person recomputing the result with own code. Both are needed.
+23. **The path nobody tested is the one the real data take.** `crypto_models` stopped at its last step because nothing had been confirmed;
+    the check on made-up data had never ended that way. Run the whole path once with no find at all.
+24. **"Better than X" can mean "trades less than X".** After costs a network beat ridge at four hours although its forecasts were no better.
+    Ask for a lead before costs as well (ruling N9 of `crypto_models`). In the same way "early beats waiting" in `crypto_engine` only said that the finished patterns lost more:
+    show what each side makes alone.
+25. **Better than its group is not the same as making money.** The three models that pass in `crypto_models` beat coins of the same size by 7 bp a
+    day and lost 11% to 14% a year. State the return in money, the largest loss and double costs next to every relative figure.
+26. **Recognising a pattern and earning on it are two claims.** The second chart engine is right about the shape in 69% of its calls instead of 29%
+    (`crypto_engine2_stage1`), and random charts show as many clean patterns. Test the two apart.
+27. **A narrow pass can hang on one month.** The one pass of `crypto_map` meets "adds something" with t 2.17; without March 2020 it is 1.28, partly
+    because two comparison books were empty then. Look at every condition without its best month, and at what the comparison held.
+28. **A wide search finds the best of many settings.** After about 300 ideas the leading fund rotation was the best of 45 neighbouring settings (13.1%
+    a year; the middle one 10.3%, `search_etf_allocation`), and the best of 50 worthless stock rules reaches t 2.2 by luck (`search_us_stocks`). Quote the middle setting.
+29. **Compare like with like in a diagnosis.** The importance table of `crypto_models` set the mean of five networks against one network and made
+    even inputs that cannot matter look important.
+
 ### Drawdown rules: what the records say
 
 The owner's current focus is a momentum strategy with high returns and rules that limit the damage in downturns.
@@ -213,6 +236,9 @@ read with its time.
 | `ext/jkp`, `ext/osap`: published signals by country | `eq_composite` (US 2006 to 2025, 11 countries), `loser_eom` (15 countries 2000 to 2025), team G (13 themes and 176 signals, 2005 to 2021) | as listed | For a ranking of themes: 2022 to 2025. Team G's look means quality was chosen after seeing 2005 to 2021 |
 | `ext/index_daily`: 54 indices | `ind_trend` (24 country indices 1995 to 2026) | as listed | Indices before 1995 (not buyable, no dividends) |
 | `ext/intl_stocks`: 580 large stocks of five non-US indices, survivors only | `tech_momentum`, `risk_layer` | 2009 to 18 Dec 2026, read once on 22 Dec 2026 | Unread by any other family of rules, but no longer untouched |
+| `ext/crypto_archive`: Binance spot and perpetuals, dead coins included | `crypto_map`, `crypto_models`, `crypto_engine`, the audit and stage 1 of the second chart engine, `search_crypto_other` | 2017 to 2024 | **2025-01-01 to 2026-12-24.** Not blind for trend rules: `crypto_trend` and `crypto_trend_slow` read other sources to December 2026. The dated futures were counted, never used |
+| Development periods of nearly every set in the store | the strategy search (`line_strategy_search`), about 300 ideas | to 2021; coins to 2024 | As before: the search opened no locked period. But its candidates were chosen on these years, so only later years can test them |
+| `ext/macro_vintages` | `search_portfolio` | 1962 to 1998 | Nothing |
 | `ext/crypto` | `crypto_trend` | Bitcoin 2012 to 2026, Ether 2015 to 2026, eight old coins 2014 to 2026 | Nothing |
 | Municipal closed-end funds (71 funds, living only) | `muni_cef_january` | 2000 to 11 Dec 2026 | Dead funds, which no free source has |
 | Cboe option-strategy indices, VIX futures | review team E2 (exploratory) | to 31 Dec 2021 | 2022 to 2026 for option-selling and roll rules. VIX and VIX3M closes were read to 2026 by the VIX rules |
@@ -220,7 +246,7 @@ read with its time.
 | `ext/cef_universe`, `ext/cef_daily` (313 living closed-end funds); `ext/sec_fundamentals` and related sets; `futures_ext`; trend benchmark funds | nobody in a test | downloaded and described only | Everything; but the closed-end fund files hold survivors only and are unfit for a test of a rule |
 
 The short version: for US large caps and ETFs at daily frequency nothing is unseen. What is left is small or of a
-different kind: the S&P 400 and 600 stocks from 2022, early and fresh futures markets, the years after 2021 for the
+different kind: the S&P 400 and 600 stocks from 2022, coins from 2025, early and fresh futures markets, the years after 2021 for the
 ideas the review only explored to 2021, published portfolios in other regions, and data the desk does not have yet
 (dead companies before 2016, dead funds, real futures bars).
 
@@ -304,28 +330,28 @@ Counts:
 <!-- KB:family_counts -->
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
-| Momentum (stocks and funds ranked on past return) | 3 | 13 | 7 |  | 10 | 1 | 34 |
-| Trend (long or cash on an asset's own trend) | 1 | 5 | 1 | 1 | 2 |  | 10 |
-| Index reversal (buying index funds after weak days) | 5 | 3 | 7 |  | 7 |  | 22 |
+| Momentum (stocks and funds ranked on past return) | 3 | 14 | 8 | 1 | 10 | 1 | 37 |
+| Trend (long or cash on an asset's own trend) | 1 | 5 | 3 | 1 | 2 |  | 12 |
+| Index reversal (buying index funds after weak days) | 5 | 3 | 8 |  | 7 |  | 23 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
 | Pairs and relative value | 2 | 2 |  |  |  | 2 | 6 |
-| Swing, breakout and pullback setups | 6 | 1 |  |  |  | 1 | 8 |
+| Swing, breakout and pullback setups | 6 | 2 | 1 |  |  | 1 | 10 |
 | Sector-relative stock rules | 5 | 2 |  |  |  |  | 7 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
 | Sessions: overnight, last half hour, intraday momentum |  | 3 | 3 |  | 5 |  | 11 |
-| Calendar and flow effects |  | 5 | 5 |  | 13 |  | 23 |
+| Calendar and flow effects |  | 5 | 6 |  | 13 |  | 24 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
 | Volatility premium (option selling, VIX roll) |  |  | 5 |  | 8 |  | 13 |
 | Risk rules: stops, volatility sizing, leverage |  | 2 | 1 | 1 | 4 |  | 8 |
 | Diversified premia books |  | 4 |  |  |  |  | 4 |
-| Combining strategies | 2 |  | 6 | 1 | 1 |  | 10 |
+| Combining strategies | 2 |  | 7 | 2 | 1 |  | 12 |
 | Long and short premia across assets |  | 1 | 1 |  | 1 |  | 3 |
 | Carry |  |  | 2 |  | 3 |  | 5 |
-| Stock selection on fundamentals and published signals |  | 7 | 3 | 1 | 21 |  | 32 |
+| Stock selection on fundamentals and published signals |  | 7 | 4 | 1 | 21 |  | 33 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
-| Machine learning |  | 4 | 1 |  | 2 |  | 7 |
-| Method: the bar, power, evidence strength |  | 1 | 9 |  |  |  | 10 |
+| Machine learning |  | 5 | 1 |  | 2 |  | 8 |
+| Method: the bar, power, evidence strength |  | 1 | 10 |  |  |  | 11 |
 <!-- /KB -->
 
 Headline figures are Sharpe ratios above T-bills, net of costs, at tradable timing, unless the cell says otherwise;
@@ -344,6 +370,8 @@ sentences, intervals and sources are in the data file.
 | `tech_momentum` | Technical momentum on three time frames, large US stocks | pre-registered test | 0.29 [-0.32, 0.88] excess Sharpe (locked) | Tier C, falsified (two of its own falsifiers met) | a simpler rule does as well |
 | `mom_fill` | Measurement: when the Nasdaq-100 momentum book is filled (decision day, next open, or a d… | pre-registered test | 5.00 [-2.80, 13.60] same-day ranking minus day-before ranking, points of return a year | Not decided: no fill differs beyond chance; the falsifier of "timing does not matter" did not fire. No change… | not a failure (measurement or open) |
 | `ndx_leaders` | Nasdaq-100 leaders board, ten names ranked by their own move against the index, with a 10… | pre-registered test | -0.02 [-0.38, 0.33] excess Sharpe minus QQQ's (locked) | Tier C. Criteria missed: 3 (alpha t 1.03 against QQQ, needed 3.0) and 6 (no set that can count passes); 9 not… | the sample cannot decide |
+| `line_crypto` | Research line: coins from minutes to weeks, with signed volume and dead coins (programme… | evidence stage, no backtest | All three plans were run on 27 Dec 2026. Map: one of 154 price tests passes, narrowly (coins held only above their price of 28 days ago: 24% a year,… | All three plans finished, no tier. The common list holds the 28-day trend rule, then three models without the… | not a failure (measurement or open) |
+| `crypto_map` | Crypto map: trend, strength, drawdown rules, the balance of buyers and sellers, small-coi… | pre-registered test | 5.60 gain in bp a day of T1, 28 days, over the same coins at the same average exposure, before costs, 2018-2024 | Exploratory, no tier. One narrow pass that waits for crypto_models and crypto_engine; 153 price tests and 12… | costs take it |
 | `audit_rebalance_day_luck` | Rebalance-day luck in the momentum rotation books (audit, team 1A) | exploratory | Total-return Sharpe 0.62 on the month-end day against a median of 0.49 over 21 possible days (rank 3 of 21) in 2005-21; in 2022-26 the same day was n… | The S&P 500 book keeps up with SPY only on its own rebalance day | chosen with hindsight |
 | `x_momentum_rebalance_timing` | Momentum rotation: rebalance day around month end (review team C) | exploratory | Information ratios by offset: Nasdaq-100 0.61, 0.69, 0.48, 0.56, 0.64; S&P 500 0.44, 0.45, 0.36, 0.18, 0.17, in sample; no return difference signific… | tradable as tested; edge over the index unproven | not a failure (measurement or open) |
 | `x_momentum_vs_qqq_factor` | Is Nasdaq-100 momentum more than QQQ plus the momentum factor (review team A, D) | exploratory | A: mom_rot_ndx100 alpha against QQQ plus momentum 4.2% a year, t 0.86 (from 2022: 5.4%, t 0.47); against the academic six factors 10.8%, t 2.1. Core… | not demonstrably more than QQQ plus momentum | the return is the benchmark's |
@@ -356,6 +384,7 @@ sentences, intervals and sources are in the data file.
 | `turnover_continuation` | One-month continuation in heavily traded S&P 500 stocks | pre-registered test | -0.00 [-0.01, 0.01] locked mean monthly book return minus the equal weight of the same heavily traded stocks, 10 bp | Tier C, falsified. Both falsifiers met: the rank correlation difference is not positive and the book is not a… | no edge before costs |
 | `ath_trend` | Buy an S&P 500 member at a new all-time high and hold it until a wide trailing stop | pre-registered test | -0.35 [-0.84, 0.14] excess Sharpe minus SPY's (locked) | Tier C. Falsifiers 1, 3 and 4 met, 2 not. Criteria failed: 3 and 4; 6, 8, 9 not shown. | a simpler rule does as well |
 | `slope_rank` | Stocks on the Move, S&P 500 names ranked by regression slope times R-squared, sized by av… | pre-registered test | -0.02 [-0.09, 0.06] locked mean return a year minus SPY with T-bills at the frozen exposure, double cost | Tier C by its own falsifier (by the nine criteria B, cap B). Falsifier 1 met, falsifier 2 not. Criteria 3 (al… | a simpler rule does as well |
+| `search_de_stocks` | Strategy search, German shares: indices and published portfolios only | exploratory | No return of a single German share was computed: 249 of 526 companies have prices, the dead ones are missing. January in mid caps (DE08) is a small c… | Screened, in-sample; no tier. DE08 is a small candidate; DE01 is first in line once dead companies have prices | data or market access missing |
 | `mom_rot_ndx100_d1` | Rerun of mom_rot_ndx100 on data with the dead names | pre-registered test | 0.54 [-1.67, 2.83] points a year, mean net return with the dead names minus without | Unchanged; the claim that missing dead names flattered the record is falsified for 2016-08 to 2026-12. No tie… | not a failure (measurement or open) |
 | `mom_rot_sp500_d1` | Rerun of mom_rot_sp500 on data with the dead names | pre-registered test | 0.03 [-4.12, 4.00] points a year, mean net return with the dead names minus without | Unchanged; the claim that missing dead names flattered the record is falsified for 2016-08 to 2026-12. No tie… | not a failure (measurement or open) |
 | `mom_div_d1` | Rerun of mom_div on data with the dead names | pre-registered test | -0.43 [-1.08, 0.24] points a year, mean net return with the dead names minus without | Unchanged; still trails SPY. The claim that missing dead names flattered the record is falsified for 2017-02… | not a failure (measurement or open) |
@@ -376,6 +405,8 @@ Considered and never tested: Short-term momentum (high-turnover winners) and rev
 | `line_futures_trend_carry` | Research line: futures trend and carry | evidence stage, no backtest | Published trend Sharpe: 0.90 in 1990-2008, 0.13 in 2009-2022 (43 markets); SG Trend index 0.21 in 2010-2019. With 40 years of futures data the smalle… | Group verdict, accepted by the owner on 22 Dec 2026 (no further research into this area for now): trend is an… | the sample cannot decide |
 | `x_futures_trend_check` | Trend on futures (desk record quoted by the scan) (review team G) | exploratory | Sharpe 0.41 (95% -0.18 to 0.99), long or cash. D, for the ETF trend book: falls 0.05 times as much as SPY on the worst 5% of SPY days. | worth a pre-registration (futures trend plus carry, long and short) | not a failure (measurement or open) |
 | `crypto_trend_slow` | Bitcoin and Ether trend without the two fastest channels, second version of crypto_trend | pre-registered test | 0.57 [-0.50, 1.46] excess Sharpe (locked) | Tier C (cap B). Criteria missed: 5 (locked 0.57 against 1.58) and 6 (replication t 0.64); 8 and 9 not shown.… | faded after the first sample |
+| `search_etf_allocation` | Strategy search, funds: 57 allocation and rotation ideas | exploratory | No candidate left. EA36 looked best (13.1% a year, Sharpe 0.76, funds 2008 to 2021), but it was the best of 45 neighbouring settings; the middle one… | Screened, in-sample; no tier. No candidate; EA34, EA52, EA03, EA12, EA21 and EA26 kept as interesting | chosen with hindsight |
+| `search_crypto_other` | Strategy search, coins outside the crypto programme: 35 ideas, 20 screened | exploratory | One candidate, as risk reduction only: co09 b made 101% a year with a largest loss of 45% against 104% and 88% for half Bitcoin, half Ether (t 3.3),… | Screened, in-sample; no tier. co09 b kept as a loss limiter; it rests on two falls (2018 and 2022) | the return is the benchmark's |
 
 Considered and never tested: Hold managed-futures ETFs (DBMF, KMLM, CTA) as a sleeve (`idea_t02`: reserve); Breadth of the Nasdaq-100 members as a dial for index exposure (`idea_hb_breadth_dial`: reject as a rule).
 
@@ -398,6 +429,7 @@ Considered and never tested: Hold managed-futures ETFs (DBMF, KMLM, CTA) as a sl
 | `x_reversal_history_decay` | Index reversal: has it decayed, and where do gains come from (review team C) | exploratory | Four ETFs at lag 1: Sharpe 0.65 (2000-07), 0.25 (2008-21), 0.64 (2022-26); trend per trade flat (t 0.55). 36 of 569 trades with VIX above 30 average… | no visible decay, but weak evidence of alpha | the sample cannot decide |
 | `x_reversal_alpha_ex_2020_2022` | Index reversal alpha with and without 2020 and 2022 (review team A) | exploratory | Sharpe 0.78 [0.39, 1.18], alpha 2.0% a year (t 1.6). It earned 96% of its alpha in 2020 and 2022; without them alpha is 0.06% a year (t 0.07) and the… | alpha unproven | the return is the benchmark's |
 | `reversal_open_funds` | Next-day reversal in 24 equity funds, filled at the next open | pre-registered test | -0.74 [-1.50, -0.04] excess Sharpe minus that of the funds held at the frozen exposure (locked) | Tier C: all three falsifiers fired; criteria 3, 4, 5 and 6 missed, 8 and 9 not shown. | faded after the first sample |
+| `search_intraday` | Strategy search, minutes to a few days: 46 ideas in funds and liquid stocks | exploratory | One small candidate: IN42, buy the S&P 500 fund for three days when 8 of 9 sector funds are under their 10-day mean in an uptrend: 3.5% a year at 9%… | Screened, in-sample; no tier. IN42 is a small candidate; IN24 and IN28 are the known reversal signal | a simpler rule does as well |
 
 Considered and never tested: Negative index serial dependence (indexing, derivative and leveraged-ETF hedgin… (`idea_a1`: reject); IBS thresholds, RSI(2), trend filter and exit rules (`idea_a4`: reserve); Fade country ETF moves that only copy the US day (`idea_t24`: reserve); Condition the reversal on volatility or liquidity (VIX) (`idea_a3`: reject); Replication on international index ETFs and foreign indexes (`idea_a5`: reject); ETF cross-section reversal and multi-day drawdown dip buying (`idea_a7`: reject); Cross-market lead-lag (US leads other countries) (`idea_x4_21`: reject).
 
@@ -431,8 +463,10 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `qm_parabolic_short` | Short a stock after a very steep rise | research record | -0.06 [-0.50, 0.33] Sharpe above T-bills | loses; audit advice: retire | needed a price nobody could trade at |
 | `swing_ndx100` | Swing trades in strong Nasdaq-100 stocks after a jump | research record | -1.04 [-1.49, -0.64] information ratio against QQQ | trails benchmark; audit advice: retire | no edge before costs |
 | `swing_sp500` | Swing trades in strong S&P 500 stocks after a jump | research record | -0.57 [-1.07, -0.18] information ratio against SPY | trails benchmark; audit advice: retire | no edge before costs |
+| `crypto_engine` | Crypto, part three: chart patterns, price levels and the chart engine on coins, with the… | pre-registered test | -23.70 bp in 20 hours of the engine's best fifth of the coins in a range against their size class, 4-hour bars, after 10 bp and the half-spread a side, 2022-2024 | Exploratory, no tier. No price test passes, all six falsifiers met; no book, no rule, the locked years stay u… | no edge before costs |
 | `chart_patterns` | Chart patterns by rule, networks that read charts, and an engine that forecasts forming p… | pre-registered test | 0.00 [-0.01, 0.01] tight base, the most frequent pattern, against a random stock of the same liquidity third over 10 sessions, 2017-2021, before costs | No test on later prices passes; eight of nine falsifiers met. Not met is 'patterns cannot be seen coming', wh… | no edge before costs |
 | `first_pullback_and_opening_momentum` | Long-term index pullback and opening intraday momentum (removed after an hour) | removed early, no record | No result was recorded. pullback_indices_lt, open_us_momentum, open_eu_momentum and the intraday_momentum mode were removed in release 0.7.1, about 5… | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
+| `crypto_engine2_stage1` | Chart engine, second version, stage 1: does it recognise what a chart reader would accept | exploratory | 69.00 [65.00, 73.00] % of 470 fresh calls clean to a strict reader (first version: 29) | Exploratory, recognition only. Fewer than half of the kinds reach the target, so a stage 2 would cover nine a… | not a failure (measurement or open) |
 
 ### Sector-relative stock rules
 
@@ -483,6 +517,7 @@ Considered and never tested: Overnight versus intraday part of the reversal (ove
 | `x_macro_release_days` | Jobs report and CPI days (review team F) | exploratory | SPY 2010-2021: jobs day 12.0 bp against 5.6 other days (t 0.7, net Sharpe 0.27); CPI day -1.8 against 6.3 (t -1.0, net Sharpe -0.21). | nothing | no edge before costs |
 | `x_weekday_effects` | Day-of-week effects (review team F) | exploratory | No weekday stands out. | nothing; closed | no edge before costs |
 | `x_option_expiry_week` | Option-expiry week (review team F) | exploratory | SPY 2010-2021: 3.1 bp a day against 6.8 on other days, t of difference -0.9, net Sharpe 0.18; buy and hold 0.88. | nothing; closed | no edge before costs |
+| `search_events` | Strategy search, events and calendar: 60 ideas on single stocks and funds | exploratory | Two candidates. ev20: 12.2% a year, Sharpe 1.05, largest loss 13% in 2009 to 2021 (TLT held 4.5%, 23%); 0.4 to 0.8 after counting looks, about half o… | Screened, in-sample; no tier. ev20 and ev25 are candidates for a pre-registered test; both are parts of the p… | chosen with hindsight |
 
 Considered and never tested: Long equity index ETF around month-end (and the settlement-clock variant) (`idea_t07`: reject); Cross-sectional same-calendar-month seasonality across asset classes and countr… (`idea_t20`: reserve); Short duration before note/bond auctions, long after (`idea_t10`: reject); Rank S&P 500 stocks by their return in the same calendar month in past years (`idea_t19`: reject); (extra) End-of-month return predicts next month's S&P 500 (flow reversal) (`idea_a18`: reserve); Equities November-April, bills May-October (`idea_t17`: reject); Long SPY from the close before a scheduled FOMC day to the announcement (`idea_t11`: reject); Hold equity (and/or duration) on scheduled macro news days (`idea_t12`: reject); January, day-of-week, dividend month (`idea_t21`: reject); Long large caps in the week of the monthly option expiry (incl. triple witching… (`idea_t14`: reject); Hold the market on the day before exchange holidays (`idea_t18`: reject); Hold equities in even weeks of the FOMC cycle (`idea_t13`: reject); Market-wide dividend-payment price pressure (something extra) (`idea_w4_14`: reject).
 
@@ -551,12 +586,14 @@ Considered and never tested: Volatility-managed / volatility-targeted equity exp
 | `portfolio_core` | Core book: momentum and ETF reversal (inverse volatility) | research record | 0.99 [0.49, 1.53] Sharpe above T-bills | not proven; audit advice: improve | the return is the benchmark's |
 | `portfolio_multi` | Strategy book: momentum, reversal, DAX and pairs | research record | 1.15 [0.62, 1.68] Sharpe above T-bills | not proven; audit advice: retire | chosen with hindsight |
 | `line_high_return` | Research line: high-return strategies beyond a leveraged index fund (second round of the… | evidence stage, no backtest | No engine with evidence of a high return was found other than holding more of the market. No live stacked fund beat its index (PIMCO StocksPLUS 10.70… | Panel verdict of 23 Dec 2026, waiting for the owner: one combined book (leaders board 30% to 40%, index fund,… | not a failure (measurement or open) |
+| `line_strategy_search` | Research line: open search for strategies, about 300 ideas screened in-sample in nine are… | evidence stage, no backtest | Few ideas survived their first looks: the filtered momentum book, the Treasury calendar (ev20), newsy months (ev25), the breadth washout (IN42), a sm… | A catalogue and a draft of 26 Dec 2026, waiting for the owner; nothing is pre-registered or live | not a failure (measurement or open) |
 | `audit_combinations` | Nine rule-based combinations of the existing strategies (audit, team 1A) | exploratory | Six live books, equal capital: Sharpe 0.81 (0.28 to 1.42) in 2011-21 and 0.64 (-0.11 to 1.45) in 2022-26. All 23 streams, inverse volatility: 0.52 an… | No combination is demonstrably better; combining cuts drawdowns because it cuts exposure | the return is the benchmark's |
 | `x_core_vs_naive_blends` | Core book against index and T-bill blends (review team D) | exploratory | Sharpe 0.99 [0.44, 1.54] (2010-21), 0.53 (2022-26), 0.86 (2010-26). Sharpe difference 2010-21: SPY and bills +0.03 [-0.36, 0.39], QQQ and bills -0.14… | not distinguishable from naive books; smaller drawdown | the return is the benchmark's |
 | `x_core_hedged_residual` | Core book with market beta hedged out (review team D) | exploratory | SPY-hedged residual Sharpe 0.38 [-0.13, 0.88] (2010-21), 0.36 [-0.49, 1.21] (2022-26), 0.41 [-0.02, 0.85] (2010-26). Beta to SPY 0.65; SPY explains 6… | no edge shown; the portfolio layer is still the most sensible place to work | the sample cannot decide |
 | `x_independent_bets` | How many independent bets the books hold (review team D) | exploratory | Three core parts hold 1.9 bets, five single paper books 2.2 (average daily correlation 0.55), ten broader streams 5.8 (0.18). On the worst 5% of SPY… | count momentum once | not a failure (measurement or open) |
 | `x_rebuilt_books` | Rebuilt fixed-rule books chosen on data to 2021 (review team D) | exploratory | Chosen book (core plus 4 December streams, risk parity): Sharpe 1.64 (2010-21), 0.49 (2022-26), 1.23 (2010-26), max drawdown -4%, beta 0.06, 0.21 in… | no better return per unit of risk shown; equal weight by family, no target, no leverage | chosen with hindsight |
 | `x_core_plus_one_stream` | Core book plus one extra stream (review team D) | exploratory | Sharpe gain 2010-21: crypto +1.01 [0.43, 1.58], muni funds +0.20, Treasury month-end +0.18, trend -0.15; in 2022-26 all four lie between -0.06 and +0… | volatility and drawdown fall; a better return per unit of risk is not shown | the sample cannot decide |
+| `search_portfolio` | Strategy search, from records to a book: gates, sleeves, weights and the first portfolio… | exploratory | The filter lost nothing in return and cut the largest loss from 84% to 68% on published winners since 1928 (t 2.0 at equal exposure), with no gain on… | Screened, in-sample; no tier. Portfolio A is a draft for the owner, not live, not pre-registered; no expected… | chosen with hindsight |
 
 Considered and never tested: Stacked book (index exposure through futures or a 2x fund, the freed capital in… (`idea_hr_stacked_book`: parked by all six p…).
 
@@ -591,6 +628,7 @@ Considered and never tested: Carry (slope) plus trend on Treasury duration (IEF/
 | `short_term_mix` | Four short-term signals in one score (reversal, industry momentum, seasonality, low own r… | pre-registered test | -0.00 [-0.01, 0.00] locked mean monthly book return minus the equal weight of all eligible stocks, 10 bp | Tier C, falsified. Falsifier 2 (book not above the equal weight at double cost) met; falsifier 1 (rank correl… | no edge before costs |
 | `pre_announce` | Stocks due to report earnings where trading bunches around reports, held for the month | pre-registered test | -0.04 [-0.09, 0.03] mean return a year minus the equal-weight baseline, locked, 15 bp a side | Tier C. Falsifiers 2 and 3 met, 1 and 4 not. Criteria failed: 2, 3 (alpha t -2.06), 4 (deflated Sharpe 0.38)… | a simpler rule does as well |
 | `earn_react_intraday` | Earnings-reaction book bought during the day after the reaction instead of at its close | pre-registered test | 0.00 [-0.00, 0.00] difference in net return per event against the closing fill, locked, grid average | Tier C. No falsifier fired; criteria failed: 2, 3, 4, 5 and 7; 6, 8 and 9 not shown. | the sample cannot decide |
+| `search_us_stocks` | Strategy search, US stock selection: 42 ideas, weekly to monthly books of 10 to 50 names | exploratory | One candidate for lower risk, none for return: US23 c (cash profit among calm small companies) made 20.9% a year against 15.8% for the equal weight,… | Screened, in-sample; no tier. One candidate for lower risk (US23 c); nothing to pre-register: five years dete… | chosen with hindsight |
 | `earn_reaction_d1` | Rerun of earn_reaction on the checked panel, reused tickers cut | pre-registered test | 0.75 [-0.59, 2.15] points a year, mean net return on the checked panel minus on the old data | Unchanged under every delisting table. Still trails equal weight and SPY. The reused-ticker fault is negligib… | not a failure (measurement or open) |
 | `pre_announce_d1` | Rerun of pre_announce on the checked panel, reused tickers cut | pre-registered test | 0.82 [0.23, 1.63] points a year, one-year cell, reused tickers cut minus not cut | Unchanged in the headline cell; the average of both cells is open (better or unchanged by delisting table, wi… | not a failure (measurement or open) |
 
@@ -615,6 +653,7 @@ Considered and never tested: Commodity producer shares against the commodity (GD
 |---|---|---|---|---|---|
 | `learned_weights` | Learned weights on five of the dashboard's price metrics, against their equal-weight mix | pre-registered test | 0.98 mean rank correlation of the least-shrunk learned forecast with the equal-weight composite (stop above 0.9) | Stopped at the first falsifier: registered outcome "learning changes nothing". No tier (no return path). The… | not a failure (measurement or open) |
 | `learned_weights_v2` | Learned weights on five price metrics, signs learned from the data (second version) | pre-registered test | -0.00 [-0.07, 0.07] locked mean monthly rank correlation, learned minus equal-weight mix | Tier C. Falsifiers 2 (locked difference and own correlation not positive), 3 (nothing after momentum) and 4 (… | no edge before costs |
+| `crypto_models` | Crypto, part two: learned models that rank coins, a search for signals nobody named, and… | pre-registered test | 7.60 [2.40, 13.00] bp a day of the trees' long-only book over the coins of the same size class, 24 hours, after 10 bp and the half-spread a side, 2022-2024 | Exploratory, no tier. Three passes at 24 hours relative to the class, none with the owner's measure; no propo… | costs take it |
 | `x_rs_short_models` | Learned models (trees, a large network, a transformer on half-hour bars) on smaller compa… | exploratory | 0.01 [-0.00, 0.03] weekly rank correlation of the volatility-neutral forecast, network M2 (the best of the four learned models), 2019-2021 | All six falsifiers met. Exploratory, no tier. By the plan the line of learned models on this universe is clos… | no edge before costs |
 | `path_shape` | A small learned model on the shape of the past year's price path | pre-registered test | 0.01 [-0.03, 0.04] locked mean monthly rank correlation, learned minus 12-1 momentum | Tier C. Falsifier 4 (abroad) met, by a hair over the whole period; the stop (1) and the locked falsifiers 2 a… | no edge before costs |
 | `trend_factor` | Trend factor on moving averages of 3 to 1,000 days among S&P 500 members | pre-registered test | -0.01 [-0.03, 0.01] locked mean monthly rank correlation of the forecast | Tier C. Falsifiers 1, 2 and 3 met, 4 and 5 not. Criteria failed: 2, 3, 4; 6, 8, 9 not shown. Confirmatory p 0… | no edge before costs |
@@ -634,5 +673,6 @@ Considered and never tested: Machine-learning composites of published signals (`
 | `x_effort_audit` | Where the desk's effort went (review team H) | exploratory | Of 350 non-merge commits: testing ideas 49%, infrastructure, data and dashboard 27%, method and corrections 14%, paper 3%, generated 7%. | the balance is defensible; nothing was spent on survivorship-free data | not a failure (measurement or open) |
 | `x_cost_check` | Quoted half-spreads against the desk's cost assumptions (exploratory measurement) | exploratory | 2.36 median quoted half-spread of the S&P 500 / Nasdaq-100 draw, all times, bp a side | Most assumptions are conservative or about right; 2 bp for intraday single stocks is too low for S&P 500 name… | not a failure (measurement or open) |
 | `x_r2_check` | Rule R2 (split repair) checked against the checked US panel (exploratory data check) | exploratory | 0.08 largest direct effect on a headline, points of return a year | No verdict of the six tests (learned_weights_v2, ath_trend, path_shape, reversal_lowturn, slope_rank, trend_f… | not a failure (measurement or open) |
+| `search_literature` | Strategy search, literature: 45 published ideas read, five screened | exploratory | No candidate. No second key beats the plain trend filter: each keeps the money invested longer, earns a little more and loses more in falls (abroad 1… | Screened, in-sample; no tier. No candidate; LT01 to LT45 stay as a ranked list | a simpler rule does as well |
 | `reruns_wave2` | Reruns on better data, wave 2: two sector rules with the dead names, and the reused-ticke… | pre-registered test | Both sector rules open (-0.6 and -1.0 points a year under the main delisting table, flattered under flat_30). earn_reaction unchanged, fault 0.02 poi… | No tier change. Open point 11 is measured: small for earn_reaction, above the stated 0.5 points for pre_annou… | not a failure (measurement or open) |
 <!-- /KB -->

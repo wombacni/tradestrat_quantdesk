@@ -1,0 +1,17 @@
+inputs built; now with noise
+m: 690,696 values compared, 0 different
+i: 690,696 values compared, 0 different
+x: 42,132,456 values compared, 0 different
+vol: 690,696 values compared, 0 different
+seen: 2,072,088 values compared, 0 different
+seen_later: 1 values compared, 0 different
+y_seen: 2,072,088 values compared, 0 different
+y_unseen: 2,072,088 values compared, 3,302 different
+hour_bars: 12,636,000 values compared, 0 different
+day_bars: 8,971,560 values compared, 0 different
+M0 4h: fitted on 689,904 rows (stored: 689,904), 64 forecasts of 1 June 2023, largest difference 0.00e+00 (size of a forecast 1.49e-02)
+M0 24h: fitted on 689,270 rows (stored: 689,270), 64 forecasts of 1 June 2023, largest difference 0.00e+00 (size of a forecast 2.01e-02)
+M0 168h: fitted on 686,666 rows (stored: 686,666), 64 forecasts of 1 June 2023, largest difference 0.00e+00 (size of a forecast 3.41e-02)
+M1 4h: fitted on 689,904 rows (stored: 689,904), 64 forecasts of 1 June 2023, largest difference 0.00e+00 (size of a forecast 1.33e-02)
+M1 24h: fitted on 689,270 rows (stored: 689,270), 64 forecasts of 1 June 2023, largest difference 0.00e+00 (size of a forecast 1.83e-02)
+M1 168h: fitted on 686,666 rows (stored: 686,666), 64 forecasts of 1 June 2023, largest difference 0.00e+00 (size of a forecast 2.90e-02)

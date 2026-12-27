@@ -3,7 +3,7 @@
 A one-person quant research desk. **Its goal is to find trading strategies that beat the market, and to test them
 so thoroughly that a good result can be trusted with money.**
 
-**Where it stands (25 Dec 2026): no strategy has passed the desk's own bar yet.** 105 tests have a finished
+**Where it stands (27 Dec 2026): no strategy has passed the desk's own bar yet.** 108 tests have a finished
 record and every one of them is published here with its figures, including the ones that failed. That is the point
 of the method: a desk that shows its misses is a desk whose first pass will mean something. The closest candidates
 are a Nasdaq-100 momentum book, an index reversal rule and a diversified premia book; the table
@@ -15,10 +15,10 @@ it and uploads it to Cloudflare Pages behind a login; the public GitHub Pages co
 
 | | | As of |
 |---|---|---|
-| Tests with a finished record | **105**: 31 strategies, 18 overlay tests, 13 pre-registered ideas, 43 follow-up tests and reruns | 25 Dec 2026 |
-| Passed the desk's bar (Tier A) | **0** | 25 Dec 2026 |
-| Hypotheses in the knowledge base | **258**, with 52 exploratory checks and 92 ideas considered and not tested | 25 Dec 2026 |
-| Configurations counted as trials | about 5,000 in the older records; 5,508 rows in the trial register since | 25 Dec 2026 |
+| Tests with a finished record | **108**: 31 strategies, 18 overlay tests, 13 pre-registered ideas, 46 follow-up tests and reruns | 27 Dec 2026 |
+| Passed the desk's bar (Tier A) | **0** | 27 Dec 2026 |
+| Entries in the knowledge base | **272**, with 61 exploratory ones (eight of them hold about 300 screened ideas) and 92 ideas considered and not tested | 27 Dec 2026 |
+| Configurations counted as trials | about 5,000 in the older records; 6,229 rows in the trial register since, and 3,455 logged looks of the strategy search | 27 Dec 2026 |
 | Best return-seeking candidate | Nasdaq-100 momentum: Sharpe 0.82, market beta 1.31, largest loss -45%, alpha t 0.86 against QQQ plus the momentum factor (whole record, unlevered) | 11 Dec 2026 |
 | Running forward | six frozen books in an Alpaca paper account, to measure execution | since 22 Dec 2026 |
 
@@ -102,7 +102,7 @@ benchmark; square brackets are 95% intervals. Headlines are those of the correct
 | Core book `portfolio_core` | mix | Sharpe 0.99 [0.49, 1.53], 2010 to 2021; 0.53 since 2022 | Equity exposure with smaller drawdowns (-22% against -31%); not distinguishable from a SPY and T-bill blend. In the paper account |
 | Sector rotation, dual momentum | reference | IR -0.04 and -0.29 | Trail their benchmark. In the paper account as references |
 | DAX opening range `orb_dax_futures` | intraday | Sharpe 0.49 [-0.10, 1.09]; 0.23 at double cost | Not tradable on present evidence: tested on CFD quotes, breaks even at 4.3 points a round trip |
-| Tests of 23 to 25 Dec | batch, maps, models | none passed | [`docs/WORKPLAN.md`](docs/WORKPLAN.md), "How to resume" |
+| Tests of 23 to 27 Dec | batch, maps, models, coins | none reached a tier | [`docs/WORKPLAN.md`](docs/WORKPLAN.md), "How to resume" |
 | Everything else | | | Retired or closed; one entry each in the [knowledge base](docs/research/KNOWLEDGE_BASE.md#8-entries-by-family) |
 
 ## How a research idea moves
@@ -221,6 +221,8 @@ timeline
     23 Dec : Strategy batch, waves 1 to 3 : Databento minute bars
     24 Dec : Private site on Cloudflare : Checked US stock panel and minute archives : Reruns with dead companies
     25 Dec : Relative strength, pairs, chart patterns and learned models on small and mid caps : Exchange holidays
+    26 Dec : Crypto archive complete : Strategy search with about 300 screened ideas : First portfolio draft
+    27 Dec : Crypto programme with map, learned models and chart engine : Second chart engine, recognition only
 ```
 
 What comes next has no dates. Open points are parked: nothing is started until the owner asks for it. Where things
@@ -229,8 +231,8 @@ stand and what waits for him is in [`docs/WORKPLAN.md`](docs/WORKPLAN.md), "How 
 | Status | Item | Source |
 |---|---|---|
 | Running | Six paper books since 22 Dec 2026; site refresh | [`docs/PAPER_WORKFLOW.md`](docs/PAPER_WORKFLOW.md), [`docs/HOSTING.md`](docs/HOSTING.md) |
-| In preparation | A crypto research programme; data is being downloaded locally | [`docs/WORKPLAN.md`](docs/WORKPLAN.md) |
-| Waiting for the owner | A stage 2 of the chart engine; the two-part book; a drawdown rule for the momentum book; number of paper books | [`docs/WORKPLAN.md`](docs/WORKPLAN.md) |
+| Waiting for the owner | The [portfolio draft](docs/research/lines/high_return/search/PORTFOLIO_DRAFT.md) of the strategy search; his marks for a stage 2 of the chart engine; a paper account for the coin trend rule; the two-part book; a drawdown rule for the momentum book; number of paper books | [`docs/WORKPLAN.md`](docs/WORKPLAN.md) |
+| Finished | The crypto programme: one narrow pass and three relative ones, no strategy to propose | [`PROGRAMME.md`](docs/research/lines/crypto/PROGRAMME.md), section 13 |
 | Closed | Pairs, learned models on small and mid caps, relative strength over one to four weeks; the three research lines of 22 Dec | [knowledge base](docs/research/KNOWLEDGE_BASE.md), `DECISION.md` section 8 |
 
 ## Run it locally

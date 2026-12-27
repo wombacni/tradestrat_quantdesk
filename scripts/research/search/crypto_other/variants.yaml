@@ -1,0 +1,48 @@
+# Fixed on 26 Dec 2026 BEFORE any return was looked at. At most three variants an idea. Not tuned afterwards.
+# Development to 2024-12-31 (coins), to 2021-12-31 (US funds). Decision at 00:00 UTC on ended bars, fill 24 h later (lag 1)
+# unless said. Fees a side: spot retail 25 bp + 1 bp half-spread (double 52); perpetual 5 bp + 1 (double 12).
+common: {base: "half Bitcoin, half Ether, reset daily to weights when a trade is due", weeks: "decisions daily unless said"}
+co01_carry:
+  a: "spot long, perpetual short, BTC and ETH half each, always on, 2020 to 2024; capital 1.25 times the spot leg"
+  b: "the same, on while 7-day funding a year is above T-bill + 5 points, off below T-bill"
+  c: "five coins of the 20 most traded with the highest 7-day funding, chosen weekly, equal weight"
+co02_hours:   {a: "BTC, ETH held 21 to 23 UTC", b: "held 14 to 21 UTC (US day)", c: "held 00 to 08 UTC (Asian day)"}
+co03_weekend:
+  a: "weekend return (Friday 21 UTC to Sunday 22 UTC) below 0: long Monday 00 UTC for 24 h"
+  b: "same signal, long until Friday 21 UTC"
+  c: "hold always but the weekend (out Friday 21 UTC, in Monday 00 UTC)"
+co04_month_turn: {a: "held the last day and the first three days of a month", b: "held the last three and first five days"}
+co05_expiry:  {a: "long from last Friday of the month 08 UTC for 72 h", b: "long the 72 h before it"}
+co06_btc_eth: {a: "weekly, the one with the higher 28-day return", b: "as a, cash if its return is below 0", c: "as a with 90 days"}
+co07_dominance:
+  a: "weekly: basket of the 10 most traded coins without BTC if its 28-day return beats BTC's, else BTC"
+  b: "as a, cash if the better one is below 0"
+  c: "as a with 90 days"
+co08_dollar_demand:
+  a: "long while the 7-day mean of USDT in dollars is above its 90-day mean"
+  b: "long while the 7-day mean premium of Bitstamp BTC/USD over Binance BTC/USDT in dollars is above its 90-day mean"
+  c: "long while both"
+co09_protection:
+  a: "exposure = min(1, 2.5 x (value / highest value of 365 days of the BASE - 0.6)), traded when off by 0.1"
+  b: "as a with the strategy's own value and its own 365-day high (TIPP)"
+  c: "constant half in coins, half in T-bills, reset when off by 0.05: against its start weights left alone"
+co10_us_funds: {a: "long while QQQ above its 50-day mean", b: "long 24 h from 00 UTC after a rising QQQ day", c: "long while UUP below its 50-day mean"}
+co11_weekend_to_stocks: {a: "QQQ Monday open to close after BTC weekend loss worse than 3%, against other Mondays"}
+co12_sessions: {a: "long while the summed US-hours return of 28 days is above 0", b: "same for all other hours"}
+co13_vol_state: {a: "long while 5-day volatility is below 60-day volatility", b: "long while above"}
+co14_kraken_listing: {a: "bought on day 2 after a coin on Binance for 30 days gets a USD pair at Kraken, held 7 days, against the 10-coin basket", b: "held 28 days"}
+# Second round, fixed 26 Dec 2026 after the first screens, before these were looked at
+co05_control: {c: "all other Fridays 08 UTC for 72 h (control of a, no rule)"}
+co15_when_to_trade: {a: "by period: return 21 to 23 UTC; saving if every buy of co09 b waits for 21 UTC and every sale for 23 UTC, against 00 UTC"}
+co16_fomc: {a: "long the 24 h up to 14:00 New York on the day of a scheduled Fed decision", b: "long the 24 h after it"}
+co17_mix: {a: "half co09 b, half known 28-day trend, one book"}
+# Third round, fixed 26 Dec 2026 before these were looked at
+co18_cme_positions:   # CFTC report on CME Bitcoin futures, weekly, used the day after it was public plus a day
+  a: "long while asset managers' net long over open interest is higher than 4 weeks ago"
+  b: "long while small traders' net long over open interest is below its 52-week median"
+  c: "long while leveraged funds' net short over open interest is smaller than its 52-week median"
+co19_base: {a: "half BTC half ETH never reset", b: "reset monthly", c: "reset when off by five points"}
+co20_peg:             # every dollar stable coin at Kraken, dead ones included; one unit a trade; fee 26 bp a side
+  a: "hourly close below 0.99: bought an hour later, sold an hour after a close above 0.998 or at its last price"
+  b: "the same with 0.98"
+  c: "as a, sold after 30 days at the latest"

@@ -1,0 +1,108 @@
+# crypto_map: the cells and rules of docs/research/next-level/prereg/crypto_map.md, sections 5 to 8. Constants
+# of the shared base: crypto_base.yaml. Not tunable: a changed value is a new version of the plan.
+id: crypto_map
+base: crypto_base.yaml
+
+# Places where the first draft was silent, contradicted itself or could not be done as written, and what the lead
+# ruled on 25 Dec 2026 (plan, "Rulings before the freeze"). The run refuses while a `ruling` is empty.
+open_points:
+  R1_placebo:     {ruling: "ok", now: "mean and variance over all deals, normal tail; where that tail lies below 0.2 in a direction, 20,000 deals are really drawn before the set is formed and stand in its place, both tails"}
+  R2_nulls:       {ruling: "ok", now: "D, K1: states shifted in time (D by whole hours); K4: clock labels dealt again inside the day or week; first K6 cell: small and large dealt again among both; T1 and R: block bootstrap alone"}
+  R3_trap_limit:  {ruling: "ok", now: "one limit for all looks together: exceeded by a clean set in 5% of cases"}
+  R4_two_panels:  {ruling: "ok", now: "cells a made-up panel has no tables for stand at p = 1; and once for paired panels"}
+  R5_geometry:    {ruling: "ok", now: "every case counts once, nodes above and below in equal parts, comparison with the mirror point"}
+  R6a_look_backs: {ruling: "ok", now: "e2 uses the cell's own signal window: B4 24 hours, its funding 72 hours, B5 24 hours; B6 is a snapshot, one bar"}
+  R6b_longest:    {ruling: "ok", now: "a hold is decided within the longest holding time of its level: 4 hours, 3 days"}
+  R6c_event_books: {ruling: "ok", now: "live events equally, one position a coin, at most a twentieth of the book in one"}
+  R6d_instrument: {ruling: "ok", now: "B7 short reads and holds the perpetual; it is counted at p = 1 and shown beside"}
+  R6e_states:     {ruling: "ok", now: "the traded return defines a cell's instrument; a state of the market or a date may come from perpetuals: D, O4, O5, O6, the K3 cells on a first perpetual"}
+  R7_engine:      {ruling: "ok", now: "book paths on the level's own grid, through bench.series"}
+  R8_geometry_out: {ruling: "ok", now: "the five geometry cells are described only"}
+  R8b_trade_size: {ruling: "ok", now: "the filter on odd trade sizes looks at the small class alone"}
+  R9_beta:        {ruling: "ok", now: "beta drawn a quarter of the way to 1; a passing cell keeps its sign against coins of its volatility class; gate: the calm-coin sort over all noise panels within 2 bp a day"}
+
+confirm_below: 0.20                        # the formula's p of a direction below it: deals are drawn
+months_of_volume_filter: [B1, B2, B3, B3L, B5, B7, K5, G]   # Bitcoin leaves these in its zero-fee months
+
+cells:                                     # n: look-back; h: holding time; units m, h, d
+  T1: {level: long, n: [7d, 14d, 28d, 56d, 112d], target: 0.60, readings: [diff], sided: 1}
+  T2:
+    middle: {n: [24h, 72h], h: [12h, 24h, 72h], readings: [e1, eb]}
+    long: {n: [7d, 14d, 28d, 56d], h: [7d, 14d, 28d], readings: [e1, eb]}
+  T3:
+    long: {n: [7d, 28d], h: [7d, 14d, 28d], readings: [e1, eb]}
+    filter: {n: [7d, 28d], h: 7d, mean_days: 50}
+  T4: {short: {n: [15m, 1h, 4h], h: [15m, 1h, 4h], readings: [e1, eb]}}
+  D: {level: long, h: 7d, states: [O4, O5, both]}
+  B1:
+    short: {n: [1h, 4h], h: [15m, 1h, 4h]}
+    middle: {n: [4h, 24h], h: [12h, 24h, 72h]}
+    long: {n: [7d, 28d], h: [7d, 14d, 28d]}
+  B2:                                      # thirds of the balance inside the outer thirds of return
+    middle: {n: 24h, h: [24h, 72h]}
+    long: {n: 7d, h: [7d, 14d]}
+  B3: {usual_hours: 4, volume: 5, one_sided: 0.55, silence: 24h, match: 0.5, short: [1h, 4h], middle: [24h, 72h]}
+  B3L: {fall: 0.05, no_fall: 0.01, short: 4h, middle: 24h}
+  B4: {n: 24h, h: [24h, 72h], funding: 72h, long_h: 7d, back_ratio: 24h, back_funding: 72h}        # back: the signal's own window
+  B5: {short: 4h, middle: [24h, 72h], side_hours: 24, side_least: 12, back: 24h}
+  B6: {short: [1h, 4h], middle: 24h, from: "2023-01-01", back: 1bar}   # a snapshot
+  B7: {short: {n: 4h, h: [4h]}, middle: {n: 24h, h: [24h, 72h]}, large_cut: 100000, other_cut: 10000}
+  K1: {short: [15m, 1h, 4h], middle: [24h, 72h], share: 0.2, days: 30, days_long: 180}
+  K1b: {short: [1h, 4h], middle: [24h]}
+  K2: {pick: 3, n: 24h, middle: [24h, 72h], long: 7d}
+  K3: {after_days: [1, 7], h: [7d, 28d], spot_days: 30}
+  K4: {hours: 4}
+  K5: {volume: 3, middle: [24h, 72h], long: 7d, hour_volume: 5, short: 4h, silence: 24h}
+  K6: {h: [7d, 28d], basket_h: 28d, illiquid_days: 30, lottery_days: 28}
+  P: {spread_days: 20, z: 2, silence: 72h, h: [24h, 72h], back: 72h, twin_days: 60, twin_least: 0.3}
+
+nodes:
+  factor: 1.5
+  middle: {window_hours: 480, range_hours: 24}      # buckets of a quarter of the median range (log)
+  short: {window_hours: 48, range_hours: 4}
+  range_days: 20                                    # days the median range is taken over
+  bucket: 0.25
+geometry:
+  pool_cases: true                         # every case counts once, no cap by unit
+  attract: {short: [4h], middle: [24h, 72h], near: 0.5, far: 2.0,
+            balance: true}                 # nodes above and below count in equal parts
+  hold: {away_hours: 12, half_range: 0.5, shift: [0.5, 1.5], compare: mirror, limit_hours: {short: 4, middle: 72}}
+quiet: {move_days: 63, vol_days: 21, past_days: 365, least: 180, wild_share: 0.2, of: 21, at_least: 15}
+
+yardstick: [O1]                            # overlays that others are measured by: p = 1, counted, never a pass
+overlays:
+  bases: [P1, P2]
+  target: 0.60                             # O1
+  vol_days: 30
+  trend_days: [50, 200]                    # O2
+  breadth_days: 50                         # O3
+  breadth: 0.5
+  crowded: {percentile: 0.80, days: 365, least: 180, funding_days: 3, oi_days: 7, exposure: 0.5}
+  worst: 0.05
+  block_weeks: 13
+  least_coins: 5                           # P1 begins once so many large coins exist
+owner: {loss_share: 0.6667, round_trips: 24, flat_days: 60, draws: 10000, falsifier: 0.80}
+
+verdict: {alpha_t: 2.0, newey_west: {short: 7, middle: 7, long: 28}, block_days: {short: 7, middle: 28, long: 91}}
+event_books: {most: 0.05}
+adapt: {start: "2021-01-01", fixed: {n: 28d, h: 7d}}
+states: {days: 90, up: 0.20, down: -0.20}  # Bitcoin's past return, for the description
+
+calibration:
+  coins: 150
+  middle_long: {panels: 60, start: "2019-01-01", end: "2024-12-31"}
+  short: {panels: 20, start: "2020-11-01", end: "2024-12-31"}
+  trap_panels: {middle_long: 10, short: 5}
+  power_panels: 10
+  limit_p: 0.08
+  limit_panels: 0.15
+  trap_share: 0.05                         # a clean set of looks exceeds the common limit this often
+  calm: {panels: 24, most_bp: 2.0}         # calm minus volatile coins, eb over 24 hours, rising made-up markets:
+                                           # the mean over all noise panels (at least so many), bp a day
+  bootstrap_draws: 2000                    # in the made-up panels only
+  effects:
+    strength: [0.001, 0.002, 0.004]
+    imbalance: [0.001, 0.002, 0.004]
+    rebound: [0.01, 0.02, 0.04]
+    delay: [0.1, 0.2, 0.4]                 # short panels
+    pull: [1, 3]                           # days in which half of a twin spread closes

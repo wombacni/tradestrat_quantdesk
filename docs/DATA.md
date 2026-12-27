@@ -111,9 +111,11 @@ take 0.9 instead of 16 seconds. Every `daily` download rebuilds the copy; by han
 ([data sheet](research/next-level/data/us_panel.md)). It covers 2016 on, with quarterly index lists as they were
 public. Read the sheet's limits first, above all the `suspect` flag on five whole-market days.
 
-**Crypto:** [`crypto`](research/next-level/data/crypto.md) holds Bitstamp and Kraken bars. A downloader for the
-Binance public archive is `scripts/data/crypto_archive.py` (data sheet `docs/research/next-level/data/crypto_archive.md`); its terms allow personal research only, no
-redistribution, and an AI provider only as a processor that does not train on the data.
+**Crypto:** [`crypto`](research/next-level/data/crypto.md) holds Bitstamp and Kraken bars. The
+Binance public archive is complete in the local store since 26 Dec 2026 (`scripts/data/crypto_archive.py`, data sheet
+`docs/research/next-level/data/crypto_archive.md`). Tests read it through `scripts/nl/crypto_base/tables.py`, which refuses files
+dated 2025 or later and tables with an unlisted token swap (`config/token_swaps.yaml`). The archive's terms allow personal research
+only, no redistribution, and an AI provider only as a processor that does not train on the data.
 
 Research since 22 Dec 2026 also uses sets that are not part of the provider download: factor libraries (French, AQR,
 OSAP, JKP), 1,454 ETFs from inception, 54 indices, futures samples, Cboe indices and VIX futures, crypto, municipal

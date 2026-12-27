@@ -1,0 +1,7 @@
+overlay,in_set,return_held,no_single_year,passes
+O1,False,False,False,False
+O2,False,False,False,False
+O3,False,True,False,False
+O4,False,False,False,False
+O5,False,False,False,False
+O6,False,False,True,False

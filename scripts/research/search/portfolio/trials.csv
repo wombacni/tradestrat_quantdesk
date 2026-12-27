@@ -1,0 +1,1475 @@
+idea,variant,book,period,figure,date
+pf_risk_forms,vol_cap1,W,1928-11-01 2021-12-31,"gain -0.03 pts t -0.05, dSharpe 0.05, mdd -0.80",2026-12-26
+pf_risk_forms,vol_cap15,W,1928-11-01 2021-12-31,"gain 0.26 pts t 0.31, dSharpe 0.08, mdd -0.83",2026-12-26
+pf_risk_forms,var_cap15,W,1928-11-01 2021-12-31,"gain -1.43 pts t -1.12, dSharpe 0.03, mdd -0.88",2026-12-26
+pf_risk_forms,trend_out,W,1928-11-01 2021-12-31,"gain 1.36 pts t 1.25, dSharpe -0.00, mdd -0.64",2026-12-26
+pf_risk_forms,trend_half,W,1928-11-01 2021-12-31,"gain 0.68 pts t 1.25, dSharpe 0.03, mdd -0.75",2026-12-26
+pf_risk_forms,turn_out,W,1928-11-01 2021-12-31,"gain 1.78 pts t 2.04, dSharpe 0.07, mdd -0.68",2026-12-26
+pf_risk_forms,breadth_out,W,1928-11-01 2021-12-31,"gain 0.21 pts t 0.19, dSharpe -0.06, mdd -0.58",2026-12-26
+pf_risk_forms,panic_half,W,1928-11-01 2021-12-31,"gain 0.58 pts t 1.24, dSharpe 0.05, mdd -0.68",2026-12-26
+pf_risk_forms,panic_index,W,1928-11-01 2021-12-31,"gain 0.77 pts t 1.44, dSharpe 0.02, mdd -0.86",2026-12-26
+pf_risk_forms,down_index,W,1928-11-01 2021-12-31,"gain 0.91 pts t 1.66, dSharpe 0.02, mdd -0.86",2026-12-26
+pf_risk_forms,dd_half,W,1928-11-01 2021-12-31,"gain 0.07 pts t 0.12, dSharpe 0.05, mdd -0.69",2026-12-26
+pf_risk_forms,dd_time,W,1928-11-01 2021-12-31,"gain 0.14 pts t 0.24, dSharpe 0.05, mdd -0.66",2026-12-26
+pf_risk_forms,dd_linear,W,1928-11-01 2021-12-31,"gain 0.64 pts t 0.92, dSharpe 0.05, mdd -0.64",2026-12-26
+pf_risk_forms,hide_bonds,W,1962-01-03 2021-12-31,"gain 1.92 pts t 1.36, dSharpe 0.03, mdd -0.41",2026-12-26
+pf_risk_forms,vol_cap1,N5,2007-03-01 2021-12-31,"gain -2.36 pts t -1.73, dSharpe -0.06, mdd -0.51",2026-12-26
+pf_risk_forms,vol_cap15,N5,2007-03-01 2021-12-31,"gain -2.99 pts t -1.43, dSharpe -0.06, mdd -0.52",2026-12-26
+pf_risk_forms,var_cap15,N5,2007-03-01 2021-12-31,"gain -0.72 pts t -0.20, dSharpe 0.05, mdd -0.45",2026-12-26
+pf_risk_forms,trend_out,N5,2007-03-01 2021-12-31,"gain -1.30 pts t -0.43, dSharpe -0.11, mdd -0.44",2026-12-26
+pf_risk_forms,trend_half,N5,2007-03-01 2021-12-31,"gain -0.65 pts t -0.43, dSharpe -0.03, mdd -0.46",2026-12-26
+pf_risk_forms,turn_out,N5,2007-03-01 2021-12-31,"gain 0.13 pts t 0.07, dSharpe 0.01, mdd -0.41",2026-12-26
+pf_risk_forms,breadth_out,N5,2007-03-01 2021-12-31,"gain -0.45 pts t -0.13, dSharpe -0.05, mdd -0.38",2026-12-26
+pf_risk_forms,panic_half,N5,2007-03-01 2021-12-31,"gain -0.04 pts t -0.03, dSharpe 0.01, mdd -0.42",2026-12-26
+pf_risk_forms,panic_index,N5,2007-03-01 2021-12-31,"gain -0.14 pts t -0.11, dSharpe -0.03, mdd -0.55",2026-12-26
+pf_risk_forms,down_index,N5,2007-03-01 2021-12-31,"gain -0.39 pts t -0.26, dSharpe -0.04, mdd -0.55",2026-12-26
+pf_risk_forms,dd_half,N5,2007-03-01 2021-12-31,"gain -1.03 pts t -0.54, dSharpe -0.00, mdd -0.40",2026-12-26
+pf_risk_forms,dd_time,N5,2007-03-01 2021-12-31,"gain -0.13 pts t -0.07, dSharpe 0.04, mdd -0.41",2026-12-26
+pf_risk_forms,dd_linear,N5,2007-03-01 2021-12-31,"gain -0.44 pts t -0.21, dSharpe 0.00, mdd -0.29",2026-12-26
+pf_risk_forms,hide_bonds,N5,2007-03-01 2021-12-31,"gain -1.13 pts t -0.35, dSharpe -0.12, mdd -0.44",2026-12-26
+pf_risk_forms,hide_trend,N5,2008-01-02 2018-12-31,"gain -0.87 pts t -0.25, dSharpe -0.07, mdd -0.38",2026-12-26
+pf_risk_forms,vol_cap1,S5,2005-01-03 2021-12-31,"gain 0.47 pts t 0.47, dSharpe 0.04, mdd -0.50",2026-12-26
+pf_risk_forms,vol_cap15,S5,2005-01-03 2021-12-31,"gain -0.24 pts t -0.13, dSharpe 0.02, mdd -0.50",2026-12-26
+pf_risk_forms,var_cap15,S5,2005-01-03 2021-12-31,"gain -0.49 pts t -0.15, dSharpe 0.01, mdd -0.42",2026-12-26
+pf_risk_forms,trend_out,S5,2005-01-03 2021-12-31,"gain 2.95 pts t 0.98, dSharpe 0.11, mdd -0.34",2026-12-26
+pf_risk_forms,trend_half,S5,2005-01-03 2021-12-31,"gain 1.48 pts t 0.98, dSharpe 0.08, mdd -0.45",2026-12-26
+pf_risk_forms,turn_out,S5,2005-01-03 2021-12-31,"gain 0.98 pts t 0.43, dSharpe 0.05, mdd -0.42",2026-12-26
+pf_risk_forms,breadth_out,S5,2005-01-03 2021-12-31,"gain 2.11 pts t 0.70, dSharpe 0.07, mdd -0.33",2026-12-26
+pf_risk_forms,panic_half,S5,2005-01-03 2021-12-31,"gain -0.19 pts t -0.14, dSharpe 0.02, mdd -0.55",2026-12-26
+pf_risk_forms,panic_index,S5,2005-01-03 2021-12-31,"gain -0.24 pts t -0.15, dSharpe -0.01, mdd -0.65",2026-12-26
+pf_risk_forms,down_index,S5,2005-01-03 2021-12-31,"gain -1.29 pts t -0.74, dSharpe -0.05, mdd -0.65",2026-12-26
+pf_risk_forms,dd_half,S5,2005-01-03 2021-12-31,"gain -0.32 pts t -0.19, dSharpe 0.00, mdd -0.50",2026-12-26
+pf_risk_forms,dd_time,S5,2005-01-03 2021-12-31,"gain -1.23 pts t -0.72, dSharpe -0.02, mdd -0.52",2026-12-26
+pf_risk_forms,dd_linear,S5,2005-01-03 2021-12-31,"gain 0.85 pts t 0.37, dSharpe 0.06, mdd -0.32",2026-12-26
+pf_risk_forms,hide_bonds,S5,2005-01-03 2021-12-31,"gain 3.89 pts t 1.21, dSharpe 0.14, mdd -0.33",2026-12-26
+pf_risk_forms,hide_trend,S5,2008-01-02 2018-12-31,"gain 6.83 pts t 1.68, dSharpe 0.29, mdd -0.34",2026-12-26
+pf_turn_check,turn_out,europe,dev,"gain 1.01 pts t 0.68, mdd -0.47",2026-12-26
+pf_turn_check,trend_out,europe,dev,"gain 3.81 pts t 2.12, mdd -0.37",2026-12-26
+pf_turn_check,turn_out,japan,dev,"gain 2.70 pts t 1.63, mdd -0.48",2026-12-26
+pf_turn_check,trend_out,japan,dev,"gain 2.65 pts t 1.37, mdd -0.41",2026-12-26
+pf_turn_check,turn_out,asia_pacific_ex_japan,dev,"gain 2.24 pts t 1.26, mdd -0.46",2026-12-26
+pf_turn_check,trend_out,asia_pacific_ex_japan,dev,"gain 0.94 pts t 0.47, mdd -0.40",2026-12-26
+pf_turn_check,turn_out,"W 20 days, mean",dev,"gain 1.42 pts t 1.61, mdd -0.68",2026-12-26
+pf_turn_check,turn_out,"W 20 days, worst",dev,"gain 0.23 pts t 0.26, mdd -0.75",2026-12-26
+pf_turn_check,turn_out,"W 20 days, best",dev,"gain 2.63 pts t 3.05, mdd -0.58",2026-12-26
+pf_turn_check,turn_out,W lag 2,dev,"gain 1.45 pts t 1.64, mdd -0.68",2026-12-26
+pf_turn_check,trend_out,"W 20 days, mean",dev,"gain 1.26 pts t 1.16, mdd -0.64",2026-12-26
+pf_turn_check,trend_out,"W 20 days, worst",dev,"gain 0.48 pts t 0.45, mdd -0.64",2026-12-26
+pf_turn_check,trend_out,"W 20 days, best",dev,"gain 2.03 pts t 1.86, mdd -0.57",2026-12-26
+pf_turn_check,trend_out,W lag 2,dev,"gain 1.79 pts t 1.65, mdd -0.64",2026-12-26
+pf_turn_check,turn_out,"N5 20 days, mean",dev,"gain -0.91 pts t -0.34, mdd -0.42",2026-12-26
+pf_turn_check,turn_out,"N5 20 days, worst",dev,"gain -3.18 pts t -1.26, mdd -0.50",2026-12-26
+pf_turn_check,turn_out,"N5 20 days, best",dev,"gain 2.47 pts t 1.29, mdd -0.39",2026-12-26
+pf_turn_check,turn_out,N5 lag 2,dev,"gain 0.75 pts t 0.37, mdd -0.39",2026-12-26
+pf_turn_check,trend_out,"N5 20 days, mean",dev,"gain -0.83 pts t -0.27, mdd -0.42",2026-12-26
+pf_turn_check,trend_out,"N5 20 days, worst",dev,"gain -4.03 pts t -1.34, mdd -0.50",2026-12-26
+pf_turn_check,trend_out,"N5 20 days, best",dev,"gain 2.09 pts t 0.76, mdd -0.41",2026-12-26
+pf_turn_check,trend_out,N5 lag 2,dev,"gain 1.28 pts t 0.41, mdd -0.39",2026-12-26
+pf_turn_check,turn_out,"S5 20 days, mean",dev,"gain 1.13 pts t 0.46, mdd -0.43",2026-12-26
+pf_turn_check,turn_out,"S5 20 days, worst",dev,"gain -2.17 pts t -0.86, mdd -0.52",2026-12-26
+pf_turn_check,turn_out,"S5 20 days, best",dev,"gain 3.52 pts t 1.44, mdd -0.37",2026-12-26
+pf_turn_check,turn_out,S5 lag 2,dev,"gain 1.40 pts t 0.65, mdd -0.44",2026-12-26
+pf_turn_check,trend_out,"S5 20 days, mean",dev,"gain 2.72 pts t 0.90, mdd -0.36",2026-12-26
+pf_turn_check,trend_out,"S5 20 days, worst",dev,"gain -0.32 pts t -0.10, mdd -0.41",2026-12-26
+pf_turn_check,trend_out,"S5 20 days, best",dev,"gain 5.06 pts t 1.62, mdd -0.30",2026-12-26
+pf_turn_check,trend_out,S5 lag 2,dev,"gain 2.36 pts t 0.80, mdd -0.43",2026-12-26
+pf_books,five_equal,five_equal,from 2008-03 to 2018,"sharpe 0.70, cagr 0.079, mdd -0.32",2026-12-26
+pf_books,five_equal,five_equal,from 2009-02 to 2018,"sharpe 1.22, cagr 0.116, mdd -0.10",2026-12-26
+pf_books,five_inv_vol,five_inv_vol,from 2008-03 to 2018,"sharpe 0.53, cagr 0.031, mdd -0.20",2026-12-26
+pf_books,five_inv_vol,five_inv_vol,from 2009-02 to 2018,"sharpe 1.12, cagr 0.047, mdd -0.05",2026-12-26
+pf_books,five_eq_risk,five_eq_risk,from 2008-03 to 2018,"sharpe 0.57, cagr 0.034, mdd -0.20",2026-12-26
+pf_books,five_eq_risk,five_eq_risk,from 2009-02 to 2018,"sharpe 1.15, cagr 0.049, mdd -0.05",2026-12-26
+pf_books,two_part,two_part,from 2008-03 to 2018,"sharpe 0.71, cagr 0.100, mdd -0.33",2026-12-26
+pf_books,two_part,two_part,from 2009-02 to 2018,"sharpe 1.03, cagr 0.140, mdd -0.16",2026-12-26
+pf_books,two_part_filter,two_part_filter,from 2008-03 to 2018,"sharpe 0.81, cagr 0.105, mdd -0.17",2026-12-26
+pf_books,two_part_filter,two_part_filter,from 2009-02 to 2018,"sharpe 0.99, cagr 0.129, mdd -0.16",2026-12-26
+pf_books,four_equal,four_equal,from 2008-03 to 2018,"sharpe 0.61, cagr 0.069, mdd -0.32",2026-12-26
+pf_books,four_equal,four_equal,from 2009-02 to 2018,"sharpe 1.09, cagr 0.105, mdd -0.10",2026-12-26
+pf_books,four_inv_vol,four_inv_vol,from 2008-03 to 2018,"sharpe 0.45, cagr 0.027, mdd -0.20",2026-12-26
+pf_books,four_inv_vol,four_inv_vol,from 2009-02 to 2018,"sharpe 0.99, cagr 0.042, mdd -0.05",2026-12-26
+pf_long_two_part,"winners, filter",published,1963 to 2021,"sharpe 0.62, cagr 0.157, mdd -0.49",2026-12-26
+pf_long_two_part,60/40,published,1963 to 2021,"sharpe 0.53, cagr 0.094, mdd -0.32",2026-12-26
+pf_long_two_part,"half winners, half Treasuries",published,1963 to 2021,"sharpe 0.66, cagr 0.116, mdd -0.29",2026-12-26
+pf_long_two_part,the same with the filter,published,1963 to 2021,"sharpe 0.69, cagr 0.115, mdd -0.22",2026-12-26
+pf_books,core_rebuilt_eq,core_rebuilt_eq,from 2017-02 to 2018,"sharpe 1.05, cagr 0.180, mdd -0.18",2026-12-26
+pf_books,core_rebuilt_iv,core_rebuilt_iv,from 2017-02 to 2018,"sharpe 1.03, cagr 0.105, mdd -0.11",2026-12-26
+pf_owner_measure,two_part at 1.0,SPY,2008-03-03,p both 0.38,2026-12-26
+pf_owner_measure,two_part at 1.0,QQQ,2008-03-03,p both 0.08,2026-12-26
+pf_owner_measure,two_part at 1.5,SPY,2008-03-03,p both 0.01,2026-12-26
+pf_owner_measure,two_part at 1.5,QQQ,2008-03-03,p both 0.00,2026-12-26
+pf_owner_measure,two_part at SPY volatility (1.39),SPY,2008-03-03,p both 0.03,2026-12-26
+pf_owner_measure,two_part at SPY volatility (1.39),QQQ,2008-03-03,p both 0.01,2026-12-26
+pf_owner_measure,two_part_filter at 1.0,SPY,2008-03-03,p both 0.59,2026-12-26
+pf_owner_measure,two_part_filter at 1.0,QQQ,2008-03-03,p both 0.21,2026-12-26
+pf_owner_measure,two_part_filter at 1.5,SPY,2008-03-03,p both 0.29,2026-12-26
+pf_owner_measure,two_part_filter at 1.5,QQQ,2008-03-03,p both 0.21,2026-12-26
+pf_owner_measure,two_part_filter at SPY volatility (1.55),SPY,2008-03-03,p both 0.26,2026-12-26
+pf_owner_measure,two_part_filter at SPY volatility (1.55),QQQ,2008-03-03,p both 0.20,2026-12-26
+pf_owner_measure,five_equal at 1.0,SPY,2008-03-03,p both 0.33,2026-12-26
+pf_owner_measure,five_equal at 1.0,QQQ,2008-03-03,p both 0.03,2026-12-26
+pf_owner_measure,five_equal at 1.5,SPY,2008-03-03,p both 0.11,2026-12-26
+pf_owner_measure,five_equal at 1.5,QQQ,2008-03-03,p both 0.01,2026-12-26
+pf_owner_measure,five_equal at SPY volatility (1.77),SPY,2008-03-03,p both 0.04,2026-12-26
+pf_owner_measure,five_equal at SPY volatility (1.77),QQQ,2008-03-03,p both 0.01,2026-12-26
+pf_owner_measure,four_equal at 1.0,SPY,2008-03-03,p both 0.22,2026-12-26
+pf_owner_measure,four_equal at 1.0,QQQ,2008-03-03,p both 0.02,2026-12-26
+pf_owner_measure,four_equal at 1.5,SPY,2008-03-03,p both 0.07,2026-12-26
+pf_owner_measure,four_equal at 1.5,QQQ,2008-03-03,p both 0.00,2026-12-26
+pf_owner_measure,four_equal at SPY volatility (1.75),SPY,2008-03-03,p both 0.03,2026-12-26
+pf_owner_measure,four_equal at SPY volatility (1.75),QQQ,2008-03-03,p both 0.00,2026-12-26
+pf_owner_measure,core_rebuilt_eq at 1.0,SPY,2017-02-01,p both 0.41,2026-12-26
+pf_owner_measure,core_rebuilt_eq at 1.0,QQQ,2017-02-01,p both 0.02,2026-12-26
+pf_owner_measure,core_rebuilt_eq at 1.5,SPY,2017-02-01,p both 0.04,2026-12-26
+pf_owner_measure,core_rebuilt_eq at 1.5,QQQ,2017-02-01,p both 0.00,2026-12-26
+pf_owner_measure,core_rebuilt_eq at SPY volatility (1.20),SPY,2017-02-01,p both 0.39,2026-12-26
+pf_owner_measure,core_rebuilt_eq at SPY volatility (1.20),QQQ,2017-02-01,p both 0.01,2026-12-26
+pf_add,intraday_band,five_equal,2017-01-31 on,dSharpe 0.05,2026-12-26
+pf_add,intraday_band,five_inv_vol,2017-01-31 on,dSharpe 0.18,2026-12-26
+pf_add,intraday_band,five_eq_risk,2017-01-31 on,dSharpe 0.22,2026-12-26
+pf_add,intraday_band,four_equal,2017-01-31 on,dSharpe 0.09,2026-12-26
+pf_add,intraday_band,four_inv_vol,2017-01-31 on,dSharpe 0.24,2026-12-26
+pf_add,intraday_band,core_rebuilt_eq,2017-01-31 on,dSharpe 0.06,2026-12-26
+pf_add,intraday_band,core_rebuilt_iv,2017-01-31 on,dSharpe 0.05,2026-12-26
+pf_add,tsy_eom,five_equal,2007-01-31 on,dSharpe 0.12,2026-12-26
+pf_add,tsy_eom,five_inv_vol,2007-01-31 on,dSharpe 0.43,2026-12-26
+pf_add,tsy_eom,five_eq_risk,2007-01-31 on,dSharpe 0.47,2026-12-26
+pf_add,tsy_eom,four_equal,2007-01-31 on,dSharpe 0.10,2026-12-26
+pf_add,tsy_eom,four_inv_vol,2007-01-31 on,dSharpe 0.41,2026-12-26
+pf_add,tsy_eom,core_rebuilt_eq,2016-01-29 on,dSharpe -0.03,2026-12-26
+pf_add,tsy_eom,core_rebuilt_iv,2016-01-29 on,dSharpe 0.16,2026-12-26
+pf_stagger,monthly turn_out anchor 1,W,dev,"cagr 0.137, mdd -0.67",2026-12-26
+pf_stagger,monthly turn_out anchor 2,W,dev,"cagr 0.135, mdd -0.77",2026-12-26
+pf_stagger,monthly turn_out anchor 3,W,dev,"cagr 0.136, mdd -0.77",2026-12-26
+pf_stagger,monthly turn_out anchor 4,W,dev,"cagr 0.137, mdd -0.69",2026-12-26
+pf_stagger,monthly turn_out anchor 5,W,dev,"cagr 0.131, mdd -0.75",2026-12-26
+pf_stagger,monthly turn_out anchor 6,W,dev,"cagr 0.130, mdd -0.75",2026-12-26
+pf_stagger,monthly turn_out anchor 7,W,dev,"cagr 0.134, mdd -0.83",2026-12-26
+pf_stagger,monthly turn_out anchor 8,W,dev,"cagr 0.138, mdd -0.83",2026-12-26
+pf_stagger,monthly turn_out anchor 9,W,dev,"cagr 0.142, mdd -0.78",2026-12-26
+pf_stagger,monthly turn_out anchor 10,W,dev,"cagr 0.147, mdd -0.70",2026-12-26
+pf_stagger,monthly turn_out anchor 11,W,dev,"cagr 0.143, mdd -0.75",2026-12-26
+pf_stagger,monthly turn_out anchor 12,W,dev,"cagr 0.152, mdd -0.60",2026-12-26
+pf_stagger,monthly turn_out anchor 13,W,dev,"cagr 0.153, mdd -0.50",2026-12-26
+pf_stagger,monthly turn_out anchor 14,W,dev,"cagr 0.151, mdd -0.64",2026-12-26
+pf_stagger,monthly turn_out anchor 15,W,dev,"cagr 0.149, mdd -0.52",2026-12-26
+pf_stagger,monthly turn_out anchor 16,W,dev,"cagr 0.147, mdd -0.67",2026-12-26
+pf_stagger,monthly turn_out anchor 17,W,dev,"cagr 0.157, mdd -0.58",2026-12-26
+pf_stagger,monthly turn_out anchor 18,W,dev,"cagr 0.145, mdd -0.65",2026-12-26
+pf_stagger,monthly turn_out anchor 19,W,dev,"cagr 0.142, mdd -0.56",2026-12-26
+pf_stagger,monthly turn_out anchor 20,W,dev,"cagr 0.140, mdd -0.65",2026-12-26
+pf_stagger,monthly turn_out anchor 0,W,dev,"cagr 0.146, mdd -0.68",2026-12-26
+pf_stagger,monthly trend_out anchor 1,W,dev,"cagr 0.124, mdd -0.64",2026-12-26
+pf_stagger,monthly trend_out anchor 2,W,dev,"cagr 0.126, mdd -0.71",2026-12-26
+pf_stagger,monthly trend_out anchor 3,W,dev,"cagr 0.131, mdd -0.67",2026-12-26
+pf_stagger,monthly trend_out anchor 4,W,dev,"cagr 0.128, mdd -0.67",2026-12-26
+pf_stagger,monthly trend_out anchor 5,W,dev,"cagr 0.125, mdd -0.71",2026-12-26
+pf_stagger,monthly trend_out anchor 6,W,dev,"cagr 0.116, mdd -0.67",2026-12-26
+pf_stagger,monthly trend_out anchor 7,W,dev,"cagr 0.124, mdd -0.66",2026-12-26
+pf_stagger,monthly trend_out anchor 8,W,dev,"cagr 0.121, mdd -0.70",2026-12-26
+pf_stagger,monthly trend_out anchor 9,W,dev,"cagr 0.125, mdd -0.67",2026-12-26
+pf_stagger,monthly trend_out anchor 10,W,dev,"cagr 0.133, mdd -0.57",2026-12-26
+pf_stagger,monthly trend_out anchor 11,W,dev,"cagr 0.123, mdd -0.60",2026-12-26
+pf_stagger,monthly trend_out anchor 12,W,dev,"cagr 0.123, mdd -0.65",2026-12-26
+pf_stagger,monthly trend_out anchor 13,W,dev,"cagr 0.122, mdd -0.64",2026-12-26
+pf_stagger,monthly trend_out anchor 14,W,dev,"cagr 0.120, mdd -0.63",2026-12-26
+pf_stagger,monthly trend_out anchor 15,W,dev,"cagr 0.119, mdd -0.65",2026-12-26
+pf_stagger,monthly trend_out anchor 16,W,dev,"cagr 0.115, mdd -0.64",2026-12-26
+pf_stagger,monthly trend_out anchor 17,W,dev,"cagr 0.124, mdd -0.59",2026-12-26
+pf_stagger,monthly trend_out anchor 18,W,dev,"cagr 0.120, mdd -0.56",2026-12-26
+pf_stagger,monthly trend_out anchor 19,W,dev,"cagr 0.124, mdd -0.63",2026-12-26
+pf_stagger,monthly trend_out anchor 20,W,dev,"cagr 0.123, mdd -0.53",2026-12-26
+pf_stagger,monthly trend_out anchor 0,W,dev,"cagr 0.123, mdd -0.64",2026-12-26
+pf_stagger,S1 anchor 0,W,dev,"cagr 0.145, mdd -0.62",2026-12-26
+pf_stagger,S1 anchor 1,W,dev,"cagr 0.145, mdd -0.63",2026-12-26
+pf_stagger,S1 anchor 2,W,dev,"cagr 0.144, mdd -0.68",2026-12-26
+pf_stagger,S1 anchor 3,W,dev,"cagr 0.146, mdd -0.65",2026-12-26
+pf_stagger,S1 anchor 4,W,dev,"cagr 0.141, mdd -0.66",2026-12-26
+pf_stagger,S2 anchor 0,W,dev,"cagr 0.149, mdd -0.54",2026-12-26
+pf_stagger,S2 anchor 1,W,dev,"cagr 0.140, mdd -0.60",2026-12-26
+pf_stagger,S2 anchor 2,W,dev,"cagr 0.138, mdd -0.66",2026-12-26
+pf_stagger,S2 anchor 3,W,dev,"cagr 0.147, mdd -0.63",2026-12-26
+pf_stagger,S2 anchor 4,W,dev,"cagr 0.138, mdd -0.58",2026-12-26
+pf_stagger,S3 anchor 0,W,dev,"cagr 0.126, mdd -0.61",2026-12-26
+pf_stagger,S3 anchor 1,W,dev,"cagr 0.125, mdd -0.61",2026-12-26
+pf_stagger,S3 anchor 2,W,dev,"cagr 0.125, mdd -0.60",2026-12-26
+pf_stagger,S3 anchor 3,W,dev,"cagr 0.125, mdd -0.61",2026-12-26
+pf_stagger,S3 anchor 4,W,dev,"cagr 0.121, mdd -0.61",2026-12-26
+pf_stagger,monthly turn_out anchor 1,N5,dev,"cagr 0.255, mdd -0.45",2026-12-26
+pf_stagger,monthly turn_out anchor 2,N5,dev,"cagr 0.260, mdd -0.41",2026-12-26
+pf_stagger,monthly turn_out anchor 3,N5,dev,"cagr 0.237, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 4,N5,dev,"cagr 0.227, mdd -0.41",2026-12-26
+pf_stagger,monthly turn_out anchor 5,N5,dev,"cagr 0.227, mdd -0.48",2026-12-26
+pf_stagger,monthly turn_out anchor 6,N5,dev,"cagr 0.216, mdd -0.50",2026-12-26
+pf_stagger,monthly turn_out anchor 7,N5,dev,"cagr 0.226, mdd -0.43",2026-12-26
+pf_stagger,monthly turn_out anchor 8,N5,dev,"cagr 0.250, mdd -0.41",2026-12-26
+pf_stagger,monthly turn_out anchor 9,N5,dev,"cagr 0.246, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 10,N5,dev,"cagr 0.245, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 11,N5,dev,"cagr 0.250, mdd -0.42",2026-12-26
+pf_stagger,monthly turn_out anchor 12,N5,dev,"cagr 0.233, mdd -0.46",2026-12-26
+pf_stagger,monthly turn_out anchor 13,N5,dev,"cagr 0.269, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 14,N5,dev,"cagr 0.236, mdd -0.47",2026-12-26
+pf_stagger,monthly turn_out anchor 15,N5,dev,"cagr 0.230, mdd -0.46",2026-12-26
+pf_stagger,monthly turn_out anchor 16,N5,dev,"cagr 0.236, mdd -0.41",2026-12-26
+pf_stagger,monthly turn_out anchor 17,N5,dev,"cagr 0.251, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 18,N5,dev,"cagr 0.293, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 19,N5,dev,"cagr 0.269, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 20,N5,dev,"cagr 0.272, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 0,N5,dev,"cagr 0.264, mdd -0.41",2026-12-26
+pf_stagger,monthly trend_out anchor 1,N5,dev,"cagr 0.232, mdd -0.39",2026-12-26
+pf_stagger,monthly trend_out anchor 2,N5,dev,"cagr 0.201, mdd -0.40",2026-12-26
+pf_stagger,monthly trend_out anchor 3,N5,dev,"cagr 0.212, mdd -0.42",2026-12-26
+pf_stagger,monthly trend_out anchor 4,N5,dev,"cagr 0.242, mdd -0.39",2026-12-26
+pf_stagger,monthly trend_out anchor 5,N5,dev,"cagr 0.249, mdd -0.39",2026-12-26
+pf_stagger,monthly trend_out anchor 6,N5,dev,"cagr 0.222, mdd -0.39",2026-12-26
+pf_stagger,monthly trend_out anchor 7,N5,dev,"cagr 0.242, mdd -0.40",2026-12-26
+pf_stagger,monthly trend_out anchor 8,N5,dev,"cagr 0.259, mdd -0.41",2026-12-26
+pf_stagger,monthly trend_out anchor 9,N5,dev,"cagr 0.233, mdd -0.39",2026-12-26
+pf_stagger,monthly trend_out anchor 10,N5,dev,"cagr 0.216, mdd -0.46",2026-12-26
+pf_stagger,monthly trend_out anchor 11,N5,dev,"cagr 0.193, mdd -0.46",2026-12-26
+pf_stagger,monthly trend_out anchor 12,N5,dev,"cagr 0.181, mdd -0.50",2026-12-26
+pf_stagger,monthly trend_out anchor 13,N5,dev,"cagr 0.187, mdd -0.46",2026-12-26
+pf_stagger,monthly trend_out anchor 14,N5,dev,"cagr 0.203, mdd -0.42",2026-12-26
+pf_stagger,monthly trend_out anchor 15,N5,dev,"cagr 0.196, mdd -0.46",2026-12-26
+pf_stagger,monthly trend_out anchor 16,N5,dev,"cagr 0.219, mdd -0.40",2026-12-26
+pf_stagger,monthly trend_out anchor 17,N5,dev,"cagr 0.209, mdd -0.41",2026-12-26
+pf_stagger,monthly trend_out anchor 18,N5,dev,"cagr 0.231, mdd -0.39",2026-12-26
+pf_stagger,monthly trend_out anchor 19,N5,dev,"cagr 0.214, mdd -0.40",2026-12-26
+pf_stagger,monthly trend_out anchor 20,N5,dev,"cagr 0.217, mdd -0.39",2026-12-26
+pf_stagger,monthly trend_out anchor 0,N5,dev,"cagr 0.208, mdd -0.44",2026-12-26
+pf_stagger,S1 anchor 0,N5,dev,"cagr 0.243, mdd -0.42",2026-12-26
+pf_stagger,S1 anchor 1,N5,dev,"cagr 0.246, mdd -0.39",2026-12-26
+pf_stagger,S1 anchor 2,N5,dev,"cagr 0.263, mdd -0.39",2026-12-26
+pf_stagger,S1 anchor 3,N5,dev,"cagr 0.244, mdd -0.40",2026-12-26
+pf_stagger,S1 anchor 4,N5,dev,"cagr 0.241, mdd -0.43",2026-12-26
+pf_stagger,S2 anchor 0,N5,dev,"cagr 0.240, mdd -0.41",2026-12-26
+pf_stagger,S2 anchor 1,N5,dev,"cagr 0.218, mdd -0.42",2026-12-26
+pf_stagger,S2 anchor 2,N5,dev,"cagr 0.236, mdd -0.45",2026-12-26
+pf_stagger,S2 anchor 3,N5,dev,"cagr 0.245, mdd -0.39",2026-12-26
+pf_stagger,S2 anchor 4,N5,dev,"cagr 0.213, mdd -0.51",2026-12-26
+pf_stagger,S3 anchor 0,N5,dev,"cagr 0.219, mdd -0.41",2026-12-26
+pf_stagger,S3 anchor 1,N5,dev,"cagr 0.225, mdd -0.37",2026-12-26
+pf_stagger,S3 anchor 2,N5,dev,"cagr 0.224, mdd -0.40",2026-12-26
+pf_stagger,S3 anchor 3,N5,dev,"cagr 0.211, mdd -0.42",2026-12-26
+pf_stagger,S3 anchor 4,N5,dev,"cagr 0.218, mdd -0.38",2026-12-26
+pf_stagger,monthly turn_out anchor 1,S5,dev,"cagr 0.143, mdd -0.50",2026-12-26
+pf_stagger,monthly turn_out anchor 2,S5,dev,"cagr 0.125, mdd -0.47",2026-12-26
+pf_stagger,monthly turn_out anchor 3,S5,dev,"cagr 0.124, mdd -0.52",2026-12-26
+pf_stagger,monthly turn_out anchor 4,S5,dev,"cagr 0.161, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 5,S5,dev,"cagr 0.165, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 6,S5,dev,"cagr 0.165, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 7,S5,dev,"cagr 0.161, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 8,S5,dev,"cagr 0.180, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 9,S5,dev,"cagr 0.176, mdd -0.40",2026-12-26
+pf_stagger,monthly turn_out anchor 10,S5,dev,"cagr 0.164, mdd -0.36",2026-12-26
+pf_stagger,monthly turn_out anchor 11,S5,dev,"cagr 0.178, mdd -0.40",2026-12-26
+pf_stagger,monthly turn_out anchor 12,S5,dev,"cagr 0.182, mdd -0.32",2026-12-26
+pf_stagger,monthly turn_out anchor 13,S5,dev,"cagr 0.164, mdd -0.46",2026-12-26
+pf_stagger,monthly turn_out anchor 14,S5,dev,"cagr 0.170, mdd -0.46",2026-12-26
+pf_stagger,monthly turn_out anchor 15,S5,dev,"cagr 0.169, mdd -0.50",2026-12-26
+pf_stagger,monthly turn_out anchor 16,S5,dev,"cagr 0.192, mdd -0.37",2026-12-26
+pf_stagger,monthly turn_out anchor 17,S5,dev,"cagr 0.162, mdd -0.46",2026-12-26
+pf_stagger,monthly turn_out anchor 18,S5,dev,"cagr 0.173, mdd -0.47",2026-12-26
+pf_stagger,monthly turn_out anchor 19,S5,dev,"cagr 0.158, mdd -0.52",2026-12-26
+pf_stagger,monthly turn_out anchor 20,S5,dev,"cagr 0.169, mdd -0.49",2026-12-26
+pf_stagger,monthly turn_out anchor 0,S5,dev,"cagr 0.164, mdd -0.42",2026-12-26
+pf_stagger,monthly trend_out anchor 1,S5,dev,"cagr 0.170, mdd -0.38",2026-12-26
+pf_stagger,monthly trend_out anchor 2,S5,dev,"cagr 0.175, mdd -0.48",2026-12-26
+pf_stagger,monthly trend_out anchor 3,S5,dev,"cagr 0.192, mdd -0.31",2026-12-26
+pf_stagger,monthly trend_out anchor 4,S5,dev,"cagr 0.183, mdd -0.34",2026-12-26
+pf_stagger,monthly trend_out anchor 5,S5,dev,"cagr 0.181, mdd -0.34",2026-12-26
+pf_stagger,monthly trend_out anchor 6,S5,dev,"cagr 0.173, mdd -0.36",2026-12-26
+pf_stagger,monthly trend_out anchor 7,S5,dev,"cagr 0.182, mdd -0.34",2026-12-26
+pf_stagger,monthly trend_out anchor 8,S5,dev,"cagr 0.163, mdd -0.36",2026-12-26
+pf_stagger,monthly trend_out anchor 9,S5,dev,"cagr 0.174, mdd -0.33",2026-12-26
+pf_stagger,monthly trend_out anchor 10,S5,dev,"cagr 0.193, mdd -0.30",2026-12-26
+pf_stagger,monthly trend_out anchor 11,S5,dev,"cagr 0.161, mdd -0.35",2026-12-26
+pf_stagger,monthly trend_out anchor 12,S5,dev,"cagr 0.145, mdd -0.34",2026-12-26
+pf_stagger,monthly trend_out anchor 13,S5,dev,"cagr 0.130, mdd -0.41",2026-12-26
+pf_stagger,monthly trend_out anchor 14,S5,dev,"cagr 0.161, mdd -0.40",2026-12-26
+pf_stagger,monthly trend_out anchor 15,S5,dev,"cagr 0.140, mdd -0.40",2026-12-26
+pf_stagger,monthly trend_out anchor 16,S5,dev,"cagr 0.151, mdd -0.38",2026-12-26
+pf_stagger,monthly trend_out anchor 17,S5,dev,"cagr 0.161, mdd -0.37",2026-12-26
+pf_stagger,monthly trend_out anchor 18,S5,dev,"cagr 0.174, mdd -0.33",2026-12-26
+pf_stagger,monthly trend_out anchor 19,S5,dev,"cagr 0.176, mdd -0.34",2026-12-26
+pf_stagger,monthly trend_out anchor 20,S5,dev,"cagr 0.168, mdd -0.38",2026-12-26
+pf_stagger,monthly trend_out anchor 0,S5,dev,"cagr 0.171, mdd -0.34",2026-12-26
+pf_stagger,S1 anchor 0,S5,dev,"cagr 0.168, mdd -0.39",2026-12-26
+pf_stagger,S1 anchor 1,S5,dev,"cagr 0.168, mdd -0.39",2026-12-26
+pf_stagger,S1 anchor 2,S5,dev,"cagr 0.162, mdd -0.40",2026-12-26
+pf_stagger,S1 anchor 3,S5,dev,"cagr 0.159, mdd -0.39",2026-12-26
+pf_stagger,S1 anchor 4,S5,dev,"cagr 0.171, mdd -0.38",2026-12-26
+pf_stagger,S2 anchor 0,S5,dev,"cagr 0.188, mdd -0.32",2026-12-26
+pf_stagger,S2 anchor 1,S5,dev,"cagr 0.163, mdd -0.33",2026-12-26
+pf_stagger,S2 anchor 2,S5,dev,"cagr 0.170, mdd -0.33",2026-12-26
+pf_stagger,S2 anchor 3,S5,dev,"cagr 0.174, mdd -0.38",2026-12-26
+pf_stagger,S2 anchor 4,S5,dev,"cagr 0.161, mdd -0.39",2026-12-26
+pf_stagger,S3 anchor 0,S5,dev,"cagr 0.173, mdd -0.30",2026-12-26
+pf_stagger,S3 anchor 1,S5,dev,"cagr 0.175, mdd -0.32",2026-12-26
+pf_stagger,S3 anchor 2,S5,dev,"cagr 0.166, mdd -0.33",2026-12-26
+pf_stagger,S3 anchor 3,S5,dev,"cagr 0.167, mdd -0.36",2026-12-26
+pf_stagger,S3 anchor 4,S5,dev,"cagr 0.165, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 1,half 2008-18,dev,"cagr 0.141, mdd -0.35",2026-12-26
+pf_stagger,monthly turn_out anchor 2,half 2008-18,dev,"cagr 0.127, mdd -0.39",2026-12-26
+pf_stagger,monthly turn_out anchor 3,half 2008-18,dev,"cagr 0.126, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 4,half 2008-18,dev,"cagr 0.169, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 5,half 2008-18,dev,"cagr 0.175, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 6,half 2008-18,dev,"cagr 0.172, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 7,half 2008-18,dev,"cagr 0.168, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 8,half 2008-18,dev,"cagr 0.177, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 9,half 2008-18,dev,"cagr 0.174, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 10,half 2008-18,dev,"cagr 0.174, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 11,half 2008-18,dev,"cagr 0.193, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 12,half 2008-18,dev,"cagr 0.181, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 13,half 2008-18,dev,"cagr 0.176, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 14,half 2008-18,dev,"cagr 0.176, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 15,half 2008-18,dev,"cagr 0.182, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 16,half 2008-18,dev,"cagr 0.222, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 17,half 2008-18,dev,"cagr 0.183, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 18,half 2008-18,dev,"cagr 0.199, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 19,half 2008-18,dev,"cagr 0.171, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 20,half 2008-18,dev,"cagr 0.169, mdd -0.34",2026-12-26
+pf_stagger,monthly turn_out anchor 0,half 2008-18,dev,"cagr 0.175, mdd -0.34",2026-12-26
+pf_stagger,monthly trend_out anchor 1,half 2008-18,dev,"cagr 0.187, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 2,half 2008-18,dev,"cagr 0.197, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 3,half 2008-18,dev,"cagr 0.198, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 4,half 2008-18,dev,"cagr 0.192, mdd -0.27",2026-12-26
+pf_stagger,monthly trend_out anchor 5,half 2008-18,dev,"cagr 0.191, mdd -0.26",2026-12-26
+pf_stagger,monthly trend_out anchor 6,half 2008-18,dev,"cagr 0.184, mdd -0.31",2026-12-26
+pf_stagger,monthly trend_out anchor 7,half 2008-18,dev,"cagr 0.196, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 8,half 2008-18,dev,"cagr 0.196, mdd -0.29",2026-12-26
+pf_stagger,monthly trend_out anchor 9,half 2008-18,dev,"cagr 0.195, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 10,half 2008-18,dev,"cagr 0.210, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 11,half 2008-18,dev,"cagr 0.198, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 12,half 2008-18,dev,"cagr 0.187, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 13,half 2008-18,dev,"cagr 0.166, mdd -0.28",2026-12-26
+pf_stagger,monthly trend_out anchor 14,half 2008-18,dev,"cagr 0.181, mdd -0.29",2026-12-26
+pf_stagger,monthly trend_out anchor 15,half 2008-18,dev,"cagr 0.183, mdd -0.30",2026-12-26
+pf_stagger,monthly trend_out anchor 16,half 2008-18,dev,"cagr 0.188, mdd -0.31",2026-12-26
+pf_stagger,monthly trend_out anchor 17,half 2008-18,dev,"cagr 0.201, mdd -0.29",2026-12-26
+pf_stagger,monthly trend_out anchor 18,half 2008-18,dev,"cagr 0.196, mdd -0.29",2026-12-26
+pf_stagger,monthly trend_out anchor 19,half 2008-18,dev,"cagr 0.199, mdd -0.29",2026-12-26
+pf_stagger,monthly trend_out anchor 20,half 2008-18,dev,"cagr 0.170, mdd -0.32",2026-12-26
+pf_stagger,monthly trend_out anchor 0,half 2008-18,dev,"cagr 0.190, mdd -0.30",2026-12-26
+pf_stagger,S1 anchor 0,half 2008-18,dev,"cagr 0.178, mdd -0.34",2026-12-26
+pf_stagger,S1 anchor 1,half 2008-18,dev,"cagr 0.174, mdd -0.34",2026-12-26
+pf_stagger,S1 anchor 2,half 2008-18,dev,"cagr 0.171, mdd -0.34",2026-12-26
+pf_stagger,S1 anchor 3,half 2008-18,dev,"cagr 0.166, mdd -0.34",2026-12-26
+pf_stagger,S1 anchor 4,half 2008-18,dev,"cagr 0.184, mdd -0.34",2026-12-26
+pf_stagger,S2 anchor 0,half 2008-18,dev,"cagr 0.174, mdd -0.34",2026-12-26
+pf_stagger,S2 anchor 1,half 2008-18,dev,"cagr 0.161, mdd -0.34",2026-12-26
+pf_stagger,S2 anchor 2,half 2008-18,dev,"cagr 0.167, mdd -0.34",2026-12-26
+pf_stagger,S2 anchor 3,half 2008-18,dev,"cagr 0.178, mdd -0.34",2026-12-26
+pf_stagger,S2 anchor 4,half 2008-18,dev,"cagr 0.161, mdd -0.34",2026-12-26
+pf_stagger,S3 anchor 0,half 2008-18,dev,"cagr 0.195, mdd -0.27",2026-12-26
+pf_stagger,S3 anchor 1,half 2008-18,dev,"cagr 0.193, mdd -0.27",2026-12-26
+pf_stagger,S3 anchor 2,half 2008-18,dev,"cagr 0.190, mdd -0.26",2026-12-26
+pf_stagger,S3 anchor 3,half 2008-18,dev,"cagr 0.196, mdd -0.28",2026-12-26
+pf_stagger,S3 anchor 4,half 2008-18,dev,"cagr 0.190, mdd -0.28",2026-12-26
+pf_stagger_two,none,two part,2008-03 to 2018,"cagr 0.100, mdd -0.33",2026-12-26
+pf_stagger_two,monthly,two part,2008-03 to 2018,"cagr 0.105, mdd -0.17",2026-12-26
+pf_stagger_two,S1,two part,2008-03 to 2018,"cagr 0.106, mdd -0.16",2026-12-26
+pf_stagger_two,S2,two part,2008-03 to 2018,"cagr 0.104, mdd -0.16",2026-12-26
+pf_stagger_two,S3,two part,2008-03 to 2018,"cagr 0.113, mdd -0.12",2026-12-26
+pf_calm,"existing (rb_core, xa_trend)",two part,2008 (from Mar),"ret -0.109, loss -0.17",2026-12-26
+pf_calm,"existing (rb_core, xa_trend)",two part,2011,"ret -0.033, loss -0.16",2026-12-26
+pf_calm,"existing (rb_core, xa_trend)",two part,2015-16,"ret 0.143, loss -0.16",2026-12-26
+pf_calm,"existing (rb_core, xa_trend)",two part,2018,"ret -0.070, loss -0.15",2026-12-26
+pf_calm,"existing (rb_core, xa_trend)",two part,2008-18,"ret 1.947, loss -0.17",2026-12-26
+pf_calm,tbill,two part,2008 (from Mar),"ret -0.095, loss -0.15",2026-12-26
+pf_calm,tbill,two part,2011,"ret -0.063, loss -0.18",2026-12-26
+pf_calm,tbill,two part,2015-16,"ret 0.132, loss -0.14",2026-12-26
+pf_calm,tbill,two part,2018,"ret -0.055, loss -0.14",2026-12-26
+pf_calm,tbill,two part,2020,"ret 0.208, loss -0.17",2026-12-26
+pf_calm,tbill,two part,2008-18,"ret 1.584, loss -0.18",2026-12-26
+pf_calm,tbill,two part,2008-21,"ret 3.155, loss -0.18",2026-12-26
+pf_calm,gold,two part,2008 (from Mar),"ret -0.139, loss -0.25",2026-12-26
+pf_calm,gold,two part,2011,"ret -0.016, loss -0.13",2026-12-26
+pf_calm,gold,two part,2015-16,"ret 0.127, loss -0.17",2026-12-26
+pf_calm,gold,two part,2018,"ret -0.074, loss -0.16",2026-12-26
+pf_calm,gold,two part,2020,"ret 0.348, loss -0.21",2026-12-26
+pf_calm,gold,two part,2008-18,"ret 1.969, loss -0.25",2026-12-26
+pf_calm,gold,two part,2008-21,"ret 4.609, loss -0.25",2026-12-26
+pf_calm,goldtrend,two part,2008 (from Mar),"ret -0.220, loss -0.24",2026-12-26
+pf_calm,goldtrend,two part,2011,"ret -0.016, loss -0.13",2026-12-26
+pf_calm,goldtrend,two part,2015-16,"ret 0.094, loss -0.14",2026-12-26
+pf_calm,goldtrend,two part,2018,"ret -0.081, loss -0.16",2026-12-26
+pf_calm,goldtrend,two part,2020,"ret 0.348, loss -0.21",2026-12-26
+pf_calm,goldtrend,two part,2008-18,"ret 1.859, loss -0.27",2026-12-26
+pf_calm,goldtrend,two part,2008-21,"ret 4.105, loss -0.27",2026-12-26
+pf_calm,trend5,two part,2008 (from Mar),"ret -0.149, loss -0.19",2026-12-26
+pf_calm,trend5,two part,2011,"ret -0.062, loss -0.22",2026-12-26
+pf_calm,trend5,two part,2015-16,"ret 0.129, loss -0.16",2026-12-26
+pf_calm,trend5,two part,2018,"ret -0.095, loss -0.18",2026-12-26
+pf_calm,trend5,two part,2020,"ret 0.185, loss -0.25",2026-12-26
+pf_calm,trend5,two part,2008-18,"ret 2.011, loss -0.22",2026-12-26
+pf_calm,trend5,two part,2008-21,"ret 4.393, loss -0.25",2026-12-26
+pf_stagger_two,monthly day 1,two part,2008-03 to 2018,"cagr 0.089, mdd -0.20",2026-12-26
+pf_stagger_two,monthly day 2,two part,2008-03 to 2018,"cagr 0.081, mdd -0.19",2026-12-26
+pf_stagger_two,monthly day 3,two part,2008-03 to 2018,"cagr 0.081, mdd -0.18",2026-12-26
+pf_stagger_two,monthly day 4,two part,2008-03 to 2018,"cagr 0.102, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 5,two part,2008-03 to 2018,"cagr 0.105, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 6,two part,2008-03 to 2018,"cagr 0.104, mdd -0.17",2026-12-26
+pf_stagger_two,monthly day 7,two part,2008-03 to 2018,"cagr 0.101, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 8,two part,2008-03 to 2018,"cagr 0.105, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 9,two part,2008-03 to 2018,"cagr 0.104, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 10,two part,2008-03 to 2018,"cagr 0.104, mdd -0.17",2026-12-26
+pf_stagger_two,monthly day 11,two part,2008-03 to 2018,"cagr 0.114, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 12,two part,2008-03 to 2018,"cagr 0.108, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 13,two part,2008-03 to 2018,"cagr 0.106, mdd -0.17",2026-12-26
+pf_stagger_two,monthly day 14,two part,2008-03 to 2018,"cagr 0.106, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 15,two part,2008-03 to 2018,"cagr 0.109, mdd -0.19",2026-12-26
+pf_stagger_two,monthly day 16,two part,2008-03 to 2018,"cagr 0.127, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 17,two part,2008-03 to 2018,"cagr 0.109, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 18,two part,2008-03 to 2018,"cagr 0.116, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 19,two part,2008-03 to 2018,"cagr 0.103, mdd -0.16",2026-12-26
+pf_stagger_two,monthly day 20,two part,2008-03 to 2018,"cagr 0.103, mdd -0.18",2026-12-26
+pf_stagger_two,monthly day 0,two part,2008-03 to 2018,"cagr 0.105, mdd -0.17",2026-12-26
+pf_lt03,V1,W,1938-12-01 2021-12-31,"cagr 0.178, mdd -0.54, sharpe 0.71, gain -0.75 t -0.78",2026-12-26
+pf_lt03,V2,W,1938-12-01 2021-12-31,"cagr 0.161, mdd -0.44, sharpe 0.72, gain 0.08 t 0.21",2026-12-26
+pf_lt03,V3,W,1938-12-01 2021-12-31,"cagr 0.210, mdd -0.77, sharpe 0.71, gain -0.35 t -0.29",2026-12-26
+pf_lt03,V1,market,1936-08-01 2021-12-31,"cagr 0.107, mdd -0.59, sharpe 0.52, gain -0.75 t -1.00",2026-12-26
+pf_lt03,V2,market,1936-08-01 2021-12-31,"cagr 0.104, mdd -0.46, sharpe 0.57, gain 0.03 t 0.09",2026-12-26
+pf_lt03,V3,market,1936-08-01 2021-12-31,"cagr 0.117, mdd -0.77, sharpe 0.50, gain -1.05 t -1.06",2026-12-26
+pf_lt03,V1,SPY,2010-02-01 2021-12-31,"cagr 0.161, mdd -0.29, sharpe 0.84, gain -2.97 t -1.29",2026-12-26
+pf_lt03,V2,SPY,2010-02-01 2021-12-31,"cagr 0.148, mdd -0.28, sharpe 0.96, gain -0.38 t -0.43",2026-12-26
+pf_lt03,V3,SPY,2010-02-01 2021-12-31,"cagr 0.188, mdd -0.36, sharpe 0.84, gain -3.58 t -1.32",2026-12-26
+pf_lt03,V1,N5,2009-04-01 2021-12-31,"cagr 0.366, mdd -0.41, sharpe 1.08, gain -1.76 t -0.51",2026-12-26
+pf_lt03,V2,N5,2009-04-01 2021-12-31,"cagr 0.321, mdd -0.32, sharpe 1.14, gain 0.08 t 0.05",2026-12-26
+pf_lt03,V3,N5,2009-04-01 2021-12-31,"cagr 0.403, mdd -0.41, sharpe 1.10, gain -1.97 t -0.53",2026-12-26
+pf_lt03,V1,S5,2007-02-01 2021-12-31,"cagr 0.201, mdd -0.54, sharpe 0.70, gain 2.42 t 0.81",2026-12-26
+pf_lt03,V2,S5,2007-02-01 2021-12-31,"cagr 0.171, mdd -0.54, sharpe 0.69, gain 1.81 t 1.33",2026-12-26
+pf_lt03,V3,S5,2007-02-01 2021-12-31,"cagr 0.195, mdd -0.53, sharpe 0.65, gain 1.10 t 0.32",2026-12-26
+pf_lt05,U1 gate,market,1961-04-17 2021-12-31,"cagr 0.122, mdd -0.34, sharpe 0.60, gain 1.93 t 2.01",2026-12-26
+pf_lt05,U2 price alone,market,1961-04-17 2021-12-31,"cagr 0.099, mdd -0.32, sharpe 0.52, gain 0.65 t 0.58",2026-12-26
+pf_lt05,U1 gate,SPY,2000-01-04 2021-12-31,"cagr 0.112, mdd -0.34, sharpe 0.68, gain 3.80 t 1.95",2026-12-26
+pf_lt05,U2 price alone,SPY,2000-01-04 2021-12-31,"cagr 0.090, mdd -0.21, sharpe 0.63, gain 2.23 t 1.05",2026-12-26
+pf_lt05,U1 gate,W,1961-04-17 2021-12-31,"cagr 0.180, mdd -0.44, sharpe 0.73, gain 2.66 t 2.80",2026-12-26
+pf_lt05,U2 price alone,W,1961-04-17 2021-12-31,"cagr 0.144, mdd -0.42, sharpe 0.62, gain 1.00 t 0.78",2026-12-26
+pf_lt05,U1 gate,N5,2007-03-01 2021-12-31,"cagr 0.275, mdd -0.44, sharpe 0.95, gain 1.89 t 0.95",2026-12-26
+pf_lt05,U2 price alone,N5,2007-03-01 2021-12-31,"cagr 0.207, mdd -0.44, sharpe 0.79, gain -1.19 t -0.39",2026-12-26
+pf_lt05,U1 gate,S5,2005-01-03 2021-12-31,"cagr 0.211, mdd -0.32, sharpe 0.82, gain 5.21 t 1.99",2026-12-26
+pf_lt05,U2 price alone,S5,2005-01-03 2021-12-31,"cagr 0.164, mdd -0.34, sharpe 0.69, gain 2.23 t 0.75",2026-12-26
+pf_lt05,U1 gate,half,2008-03-03 2021-12-31,"cagr 0.258, mdd -0.34, sharpe 1.02, gain 4.38 t 1.73",2026-12-26
+pf_lt05,U2 price alone,half,2008-03-03 2021-12-31,"cagr 0.205, mdd -0.31, sharpe 0.90, gain 1.70 t 0.52",2026-12-26
+pf_lt06,"D1 by volatility, cap 2",long proxy,1973-02-01 2021-12-31,"cagr 0.105, mdd -0.25, sharpe 0.57, gain -0.50 t -0.72",2026-12-26
+pf_lt06,"D1 by volatility, cap 2",desk two-part,2008-03-03 2018-12-31,"cagr 0.116, mdd -0.26, sharpe 0.76, gain 0.74 t 0.33",2026-12-26
+pf_lt06,"D2 constant weights, cap 2",long proxy,1973-02-01 2021-12-31,"cagr 0.105, mdd -0.31, sharpe 0.52, gain -0.67 t -2.01",2026-12-26
+pf_lt06,"D2 constant weights, cap 2",desk two-part,2008-03-03 2018-12-31,"cagr 0.096, mdd -0.34, sharpe 0.66, gain -0.59 t -2.38",2026-12-26
+pf_lt06,"D3 by volatility, cap 1",long proxy,1973-02-01 2021-12-31,"cagr 0.104, mdd -0.22, sharpe 0.60, gain -0.29 t -0.50",2026-12-26
+pf_lt06,"D3 by volatility, cap 1",desk two-part,2008-03-03 2018-12-31,"cagr 0.104, mdd -0.17, sharpe 0.84, gain 1.06 t 0.82",2026-12-26
+pf_lt08,month end,N5,2007-03-01 2021-12-31,"cagr 0.272, mdd -0.52, sharpe 0.90, gain 0.00 t 0.00",2026-12-26
+pf_lt08,T-10 (before the window),N5,2007-03-01 2021-12-31,"cagr 0.267, mdd -0.62, sharpe 0.89, gain -0.34 t -0.12",2026-12-26
+pf_lt08,T-3 (after it),N5,2007-03-01 2021-12-31,"cagr 0.281, mdd -0.59, sharpe 0.92, gain 0.67 t 0.26",2026-12-26
+pf_lt08,month end,S5,2005-01-03 2021-12-31,"cagr 0.161, mdd -0.67, sharpe 0.61, gain 0.00 t 0.00",2026-12-26
+pf_lt08,T-10 (before the window),S5,2005-01-03 2021-12-31,"cagr 0.109, mdd -0.79, sharpe 0.45, gain -4.38 t -1.23",2026-12-26
+pf_lt08,T-3 (after it),S5,2005-01-03 2021-12-31,"cagr 0.175, mdd -0.73, sharpe 0.65, gain 1.15 t 0.42",2026-12-26
+pf_lt08,month end,half 2008-21,2008-03-03 2021-12-31,"cagr 0.225, mdd -0.53, sharpe 0.83, gain 0.00 t 0.00",2026-12-26
+pf_lt08,T-10 (before the window),half 2008-21,2008-03-03 2021-12-31,"cagr 0.205, mdd -0.60, sharpe 0.77, gain -1.52 t -0.56",2026-12-26
+pf_lt08,T-3 (after it),half 2008-21,2008-03-03 2021-12-31,"cagr 0.238, mdd -0.60, sharpe 0.87, gain 1.08 t 0.50",2026-12-26
+pf_lt04,M1 WTMF,"two part, M1 WTMF span to 2018",2011-02-01 2018-12-31,"cagr 0.063, mdd -0.21, sharpe 0.55",2026-12-26
+pf_lt04,T-bills (same days),"two part, M1 WTMF span to 2018",2011-02-01 2018-12-31,"cagr 0.079, mdd -0.18, sharpe 0.70",2026-12-26
+pf_lt04,existing half (same days),"two part, M1 WTMF span to 2018",2011-02-01 2018-12-31,"cagr 0.090, mdd -0.16, sharpe 0.75",2026-12-26
+pf_lt04,M1 WTMF,"two part, M1 WTMF span to 2021",2011-02-01 2021-12-31,"cagr 0.094, mdd -0.21, sharpe 0.70",2026-12-26
+pf_lt04,T-bills (same days),"two part, M1 WTMF span to 2021",2011-02-01 2021-12-31,"cagr 0.104, mdd -0.18, sharpe 0.81",2026-12-26
+pf_lt04,M2 FMF,"two part, M2 FMF span to 2018",2013-09-03 2018-12-31,"cagr 0.082, mdd -0.18, sharpe 0.60",2026-12-26
+pf_lt04,T-bills (same days),"two part, M2 FMF span to 2018",2013-09-03 2018-12-31,"cagr 0.087, mdd -0.14, sharpe 0.77",2026-12-26
+pf_lt04,existing half (same days),"two part, M2 FMF span to 2018",2013-09-03 2018-12-31,"cagr 0.095, mdd -0.16, sharpe 0.79",2026-12-26
+pf_lt04,M2 FMF,"two part, M2 FMF span to 2021",2013-09-03 2021-12-31,"cagr 0.114, mdd -0.20, sharpe 0.75",2026-12-26
+pf_lt04,T-bills (same days),"two part, M2 FMF span to 2021",2013-09-03 2021-12-31,"cagr 0.117, mdd -0.17, sharpe 0.88",2026-12-26
+pf_lt04,"M3 existing 3/4, funds 1/4","two part, M3 existing 3/4, funds 1/4 span to 2018",2013-09-03 2018-12-31,"cagr 0.092, mdd -0.16, sharpe 0.77",2026-12-26
+pf_lt04,T-bills (same days),"two part, M3 existing 3/4, funds 1/4 span to 2018",2013-09-03 2018-12-31,"cagr 0.087, mdd -0.14, sharpe 0.77",2026-12-26
+pf_lt04,existing half (same days),"two part, M3 existing 3/4, funds 1/4 span to 2018",2013-09-03 2018-12-31,"cagr 0.095, mdd -0.16, sharpe 0.79",2026-12-26
+pf_lt05_check,day 1,market,1961-04-17 2021-12-31,"cagr 0.124, mdd -0.34, gain 2.08",2026-12-26
+pf_lt05_check,day 2,market,1961-04-17 2021-12-31,"cagr 0.120, mdd -0.34, gain 1.77",2026-12-26
+pf_lt05_check,day 3,market,1961-04-17 2021-12-31,"cagr 0.116, mdd -0.34, gain 1.44",2026-12-26
+pf_lt05_check,day 4,market,1961-04-17 2021-12-31,"cagr 0.113, mdd -0.34, gain 1.14",2026-12-26
+pf_lt05_check,day 5,market,1961-04-17 2021-12-31,"cagr 0.111, mdd -0.34, gain 0.97",2026-12-26
+pf_lt05_check,day 6,market,1961-04-17 2021-12-31,"cagr 0.110, mdd -0.34, gain 0.89",2026-12-26
+pf_lt05_check,day 7,market,1961-04-17 2021-12-31,"cagr 0.111, mdd -0.34, gain 0.98",2026-12-26
+pf_lt05_check,day 8,market,1961-04-17 2021-12-31,"cagr 0.112, mdd -0.34, gain 1.07",2026-12-26
+pf_lt05_check,day 9,market,1961-04-17 2021-12-31,"cagr 0.114, mdd -0.34, gain 1.24",2026-12-26
+pf_lt05_check,day 10,market,1961-04-17 2021-12-31,"cagr 0.115, mdd -0.34, gain 1.33",2026-12-26
+pf_lt05_check,day 11,market,1961-04-17 2021-12-31,"cagr 0.114, mdd -0.34, gain 1.25",2026-12-26
+pf_lt05_check,day 12,market,1961-04-17 2021-12-31,"cagr 0.117, mdd -0.34, gain 1.53",2026-12-26
+pf_lt05_check,day 13,market,1961-04-17 2021-12-31,"cagr 0.119, mdd -0.34, gain 1.66",2026-12-26
+pf_lt05_check,day 14,market,1961-04-17 2021-12-31,"cagr 0.118, mdd -0.34, gain 1.63",2026-12-26
+pf_lt05_check,day 15,market,1961-04-17 2021-12-31,"cagr 0.119, mdd -0.34, gain 1.72",2026-12-26
+pf_lt05_check,day 16,market,1961-04-17 2021-12-31,"cagr 0.119, mdd -0.34, gain 1.67",2026-12-26
+pf_lt05_check,day 17,market,1961-04-17 2021-12-31,"cagr 0.118, mdd -0.34, gain 1.59",2026-12-26
+pf_lt05_check,day 18,market,1961-04-17 2021-12-31,"cagr 0.117, mdd -0.34, gain 1.49",2026-12-26
+pf_lt05_check,day 19,market,1961-04-17 2021-12-31,"cagr 0.120, mdd -0.34, gain 1.77",2026-12-26
+pf_lt05_check,day 20,market,1961-04-17 2021-12-31,"cagr 0.115, mdd -0.34, gain 1.29",2026-12-26
+pf_lt05_check,day 0,market,1961-04-17 2021-12-31,"cagr 0.122, mdd -0.34, gain 1.93",2026-12-26
+pf_lt05_check,quarters,market,1961-04-17 2021-12-31,"cagr 0.117, mdd -0.34, gain 1.49",2026-12-26
+pf_lt05_check,"month end, lag 2",market,1961-04-17 2021-12-31,"cagr 0.123, mdd -0.34, gain 2.10",2026-12-26
+pf_lt05_check,day 1,W,1961-04-17 2021-12-31,"cagr 0.183, mdd -0.44, gain 2.87",2026-12-26
+pf_lt05_check,day 2,W,1961-04-17 2021-12-31,"cagr 0.183, mdd -0.42, gain 2.85",2026-12-26
+pf_lt05_check,day 3,W,1961-04-17 2021-12-31,"cagr 0.175, mdd -0.42, gain 2.27",2026-12-26
+pf_lt05_check,day 4,W,1961-04-17 2021-12-31,"cagr 0.171, mdd -0.42, gain 1.99",2026-12-26
+pf_lt05_check,day 5,W,1961-04-17 2021-12-31,"cagr 0.169, mdd -0.42, gain 1.79",2026-12-26
+pf_lt05_check,day 6,W,1961-04-17 2021-12-31,"cagr 0.166, mdd -0.44, gain 1.57",2026-12-26
+pf_lt05_check,day 7,W,1961-04-17 2021-12-31,"cagr 0.170, mdd -0.44, gain 1.84",2026-12-26
+pf_lt05_check,day 8,W,1961-04-17 2021-12-31,"cagr 0.169, mdd -0.44, gain 1.88",2026-12-26
+pf_lt05_check,day 9,W,1961-04-17 2021-12-31,"cagr 0.172, mdd -0.44, gain 2.08",2026-12-26
+pf_lt05_check,day 10,W,1961-04-17 2021-12-31,"cagr 0.177, mdd -0.44, gain 2.43",2026-12-26
+pf_lt05_check,day 11,W,1961-04-17 2021-12-31,"cagr 0.174, mdd -0.44, gain 2.24",2026-12-26
+pf_lt05_check,day 12,W,1961-04-17 2021-12-31,"cagr 0.177, mdd -0.42, gain 2.53",2026-12-26
+pf_lt05_check,day 13,W,1961-04-17 2021-12-31,"cagr 0.179, mdd -0.44, gain 2.60",2026-12-26
+pf_lt05_check,day 14,W,1961-04-17 2021-12-31,"cagr 0.178, mdd -0.44, gain 2.56",2026-12-26
+pf_lt05_check,day 15,W,1961-04-17 2021-12-31,"cagr 0.178, mdd -0.44, gain 2.54",2026-12-26
+pf_lt05_check,day 16,W,1961-04-17 2021-12-31,"cagr 0.174, mdd -0.44, gain 2.22",2026-12-26
+pf_lt05_check,day 17,W,1961-04-17 2021-12-31,"cagr 0.172, mdd -0.44, gain 2.05",2026-12-26
+pf_lt05_check,day 18,W,1961-04-17 2021-12-31,"cagr 0.176, mdd -0.42, gain 2.31",2026-12-26
+pf_lt05_check,day 19,W,1961-04-17 2021-12-31,"cagr 0.178, mdd -0.42, gain 2.59",2026-12-26
+pf_lt05_check,day 20,W,1961-04-17 2021-12-31,"cagr 0.172, mdd -0.44, gain 1.98",2026-12-26
+pf_lt05_check,day 0,W,1961-04-17 2021-12-31,"cagr 0.180, mdd -0.44, gain 2.66",2026-12-26
+pf_lt05_check,quarters,W,1961-04-17 2021-12-31,"cagr 0.176, mdd -0.43, gain 2.35",2026-12-26
+pf_lt05_check,"month end, lag 2",W,1961-04-17 2021-12-31,"cagr 0.184, mdd -0.42, gain 3.05",2026-12-26
+pf_lt05_check,day 1,N5,2007-03-01 2021-12-31,"cagr 0.287, mdd -0.39, gain 2.74",2026-12-26
+pf_lt05_check,day 2,N5,2007-03-01 2021-12-31,"cagr 0.277, mdd -0.40, gain 1.95",2026-12-26
+pf_lt05_check,day 3,N5,2007-03-01 2021-12-31,"cagr 0.274, mdd -0.42, gain 1.73",2026-12-26
+pf_lt05_check,day 4,N5,2007-03-01 2021-12-31,"cagr 0.272, mdd -0.39, gain 1.73",2026-12-26
+pf_lt05_check,day 5,N5,2007-03-01 2021-12-31,"cagr 0.276, mdd -0.39, gain 2.04",2026-12-26
+pf_lt05_check,day 6,N5,2007-03-01 2021-12-31,"cagr 0.267, mdd -0.39, gain 1.68",2026-12-26
+pf_lt05_check,day 7,N5,2007-03-01 2021-12-31,"cagr 0.280, mdd -0.39, gain 2.27",2026-12-26
+pf_lt05_check,day 8,N5,2007-03-01 2021-12-31,"cagr 0.285, mdd -0.39, gain 2.85",2026-12-26
+pf_lt05_check,day 9,N5,2007-03-01 2021-12-31,"cagr 0.281, mdd -0.39, gain 2.37",2026-12-26
+pf_lt05_check,day 10,N5,2007-03-01 2021-12-31,"cagr 0.269, mdd -0.46, gain 1.58",2026-12-26
+pf_lt05_check,day 11,N5,2007-03-01 2021-12-31,"cagr 0.274, mdd -0.41, gain 1.86",2026-12-26
+pf_lt05_check,day 12,N5,2007-03-01 2021-12-31,"cagr 0.266, mdd -0.49, gain 0.98",2026-12-26
+pf_lt05_check,day 13,N5,2007-03-01 2021-12-31,"cagr 0.274, mdd -0.44, gain 1.74",2026-12-26
+pf_lt05_check,day 14,N5,2007-03-01 2021-12-31,"cagr 0.279, mdd -0.42, gain 2.14",2026-12-26
+pf_lt05_check,day 15,N5,2007-03-01 2021-12-31,"cagr 0.266, mdd -0.46, gain 1.08",2026-12-26
+pf_lt05_check,day 16,N5,2007-03-01 2021-12-31,"cagr 0.279, mdd -0.41, gain 2.28",2026-12-26
+pf_lt05_check,day 17,N5,2007-03-01 2021-12-31,"cagr 0.280, mdd -0.41, gain 2.36",2026-12-26
+pf_lt05_check,day 18,N5,2007-03-01 2021-12-31,"cagr 0.294, mdd -0.39, gain 3.49",2026-12-26
+pf_lt05_check,day 19,N5,2007-03-01 2021-12-31,"cagr 0.285, mdd -0.39, gain 2.68",2026-12-26
+pf_lt05_check,day 20,N5,2007-03-01 2021-12-31,"cagr 0.284, mdd -0.39, gain 2.62",2026-12-26
+pf_lt05_check,day 0,N5,2007-03-01 2021-12-31,"cagr 0.275, mdd -0.44, gain 1.89",2026-12-26
+pf_lt05_check,quarters,N5,2007-03-01 2021-12-31,"cagr 0.272, mdd -0.41, gain 1.65",2026-12-26
+pf_lt05_check,"month end, lag 2",N5,2007-03-01 2021-12-31,"cagr 0.286, mdd -0.39, gain 2.76",2026-12-26
+pf_lt05_check,day 1,S5,2005-01-03 2021-12-31,"cagr 0.215, mdd -0.32, gain 5.49",2026-12-26
+pf_lt05_check,day 2,S5,2005-01-03 2021-12-31,"cagr 0.215, mdd -0.35, gain 5.62",2026-12-26
+pf_lt05_check,day 3,S5,2005-01-03 2021-12-31,"cagr 0.214, mdd -0.35, gain 5.44",2026-12-26
+pf_lt05_check,day 4,S5,2005-01-03 2021-12-31,"cagr 0.209, mdd -0.32, gain 5.00",2026-12-26
+pf_lt05_check,day 5,S5,2005-01-03 2021-12-31,"cagr 0.209, mdd -0.32, gain 4.97",2026-12-26
+pf_lt05_check,day 6,S5,2005-01-03 2021-12-31,"cagr 0.207, mdd -0.33, gain 4.90",2026-12-26
+pf_lt05_check,day 7,S5,2005-01-03 2021-12-31,"cagr 0.207, mdd -0.33, gain 4.89",2026-12-26
+pf_lt05_check,day 8,S5,2005-01-03 2021-12-31,"cagr 0.199, mdd -0.33, gain 4.36",2026-12-26
+pf_lt05_check,day 9,S5,2005-01-03 2021-12-31,"cagr 0.209, mdd -0.32, gain 5.03",2026-12-26
+pf_lt05_check,day 10,S5,2005-01-03 2021-12-31,"cagr 0.213, mdd -0.32, gain 5.33",2026-12-26
+pf_lt05_check,day 11,S5,2005-01-03 2021-12-31,"cagr 0.201, mdd -0.32, gain 4.47",2026-12-26
+pf_lt05_check,day 12,S5,2005-01-03 2021-12-31,"cagr 0.195, mdd -0.34, gain 3.91",2026-12-26
+pf_lt05_check,day 13,S5,2005-01-03 2021-12-31,"cagr 0.193, mdd -0.35, gain 3.75",2026-12-26
+pf_lt05_check,day 14,S5,2005-01-03 2021-12-31,"cagr 0.207, mdd -0.32, gain 4.83",2026-12-26
+pf_lt05_check,day 15,S5,2005-01-03 2021-12-31,"cagr 0.203, mdd -0.32, gain 4.65",2026-12-26
+pf_lt05_check,day 16,S5,2005-01-03 2021-12-31,"cagr 0.200, mdd -0.32, gain 4.32",2026-12-26
+pf_lt05_check,day 17,S5,2005-01-03 2021-12-31,"cagr 0.196, mdd -0.35, gain 4.03",2026-12-26
+pf_lt05_check,day 18,S5,2005-01-03 2021-12-31,"cagr 0.207, mdd -0.32, gain 4.87",2026-12-26
+pf_lt05_check,day 19,S5,2005-01-03 2021-12-31,"cagr 0.219, mdd -0.32, gain 5.90",2026-12-26
+pf_lt05_check,day 20,S5,2005-01-03 2021-12-31,"cagr 0.213, mdd -0.32, gain 5.40",2026-12-26
+pf_lt05_check,day 0,S5,2005-01-03 2021-12-31,"cagr 0.211, mdd -0.32, gain 5.21",2026-12-26
+pf_lt05_check,quarters,S5,2005-01-03 2021-12-31,"cagr 0.209, mdd -0.32, gain 5.04",2026-12-26
+pf_lt05_check,"month end, lag 2",S5,2005-01-03 2021-12-31,"cagr 0.219, mdd -0.32, gain 5.87",2026-12-26
+pf_lt05_check,day 1,half,2008-03-03 2021-12-31,"cagr 0.254, mdd -0.34, gain 4.09",2026-12-26
+pf_lt05_check,day 2,half,2008-03-03 2021-12-31,"cagr 0.263, mdd -0.34, gain 4.87",2026-12-26
+pf_lt05_check,day 3,half,2008-03-03 2021-12-31,"cagr 0.255, mdd -0.34, gain 4.17",2026-12-26
+pf_lt05_check,day 4,half,2008-03-03 2021-12-31,"cagr 0.248, mdd -0.34, gain 3.57",2026-12-26
+pf_lt05_check,day 5,half,2008-03-03 2021-12-31,"cagr 0.246, mdd -0.34, gain 3.46",2026-12-26
+pf_lt05_check,day 6,half,2008-03-03 2021-12-31,"cagr 0.245, mdd -0.34, gain 3.46",2026-12-26
+pf_lt05_check,day 7,half,2008-03-03 2021-12-31,"cagr 0.247, mdd -0.34, gain 3.54",2026-12-26
+pf_lt05_check,day 8,half,2008-03-03 2021-12-31,"cagr 0.242, mdd -0.34, gain 3.24",2026-12-26
+pf_lt05_check,day 9,half,2008-03-03 2021-12-31,"cagr 0.252, mdd -0.34, gain 3.96",2026-12-26
+pf_lt05_check,day 10,half,2008-03-03 2021-12-31,"cagr 0.254, mdd -0.34, gain 4.08",2026-12-26
+pf_lt05_check,day 11,half,2008-03-03 2021-12-31,"cagr 0.255, mdd -0.34, gain 4.18",2026-12-26
+pf_lt05_check,day 12,half,2008-03-03 2021-12-31,"cagr 0.254, mdd -0.34, gain 3.99",2026-12-26
+pf_lt05_check,day 13,half,2008-03-03 2021-12-31,"cagr 0.253, mdd -0.34, gain 3.95",2026-12-26
+pf_lt05_check,day 14,half,2008-03-03 2021-12-31,"cagr 0.251, mdd -0.34, gain 3.80",2026-12-26
+pf_lt05_check,day 15,half,2008-03-03 2021-12-31,"cagr 0.248, mdd -0.34, gain 3.74",2026-12-26
+pf_lt05_check,day 16,half,2008-03-03 2021-12-31,"cagr 0.257, mdd -0.34, gain 4.34",2026-12-26
+pf_lt05_check,day 17,half,2008-03-03 2021-12-31,"cagr 0.255, mdd -0.34, gain 4.34",2026-12-26
+pf_lt05_check,day 18,half,2008-03-03 2021-12-31,"cagr 0.270, mdd -0.34, gain 5.41",2026-12-26
+pf_lt05_check,day 19,half,2008-03-03 2021-12-31,"cagr 0.267, mdd -0.34, gain 5.21",2026-12-26
+pf_lt05_check,day 20,half,2008-03-03 2021-12-31,"cagr 0.259, mdd -0.34, gain 4.48",2026-12-26
+pf_lt05_check,day 0,half,2008-03-03 2021-12-31,"cagr 0.258, mdd -0.34, gain 4.38",2026-12-26
+pf_lt05_check,quarters,half,2008-03-03 2021-12-31,"cagr 0.252, mdd -0.34, gain 3.92",2026-12-26
+pf_lt05_check,"month end, lag 2",half,2008-03-03 2021-12-31,"cagr 0.268, mdd -0.34, gain 5.24",2026-12-26
+pf_lt05_check,month end,two part,2008-03-03 2018-12-31,"cagr 0.123, mdd -0.16",2026-12-26
+pf_lt05_check,quarters,two part,2008-03-03 2018-12-31,"cagr 0.122, mdd -0.16",2026-12-26
+pf_lt05_sceptic,"rebuilt, first prints",market,1961-04-17 2021-12-31,"cagr 0.1219, mdd -0.342, sharpe 0.60, gain 1.93 t 2.01, avg 0.884, trades 0.59",2026-12-26
+pf_lt05_sceptic,as-known vintage of the day,market,1961-04-17 2021-12-31,"cagr 0.1212, mdd -0.342, sharpe 0.60, gain 1.88 t 1.96, avg 0.882, trades 0.63",2026-12-26
+pf_lt05_sceptic,"first prints, one month later",market,1961-04-17 2021-12-31,"cagr 0.1194, mdd -0.342, sharpe 0.59, gain 1.70 t 1.77, avg 0.884, trades 0.59",2026-12-26
+pf_lt05_sceptic,"first prints, two months later",market,1961-04-17 2021-12-31,"cagr 0.1160, mdd -0.342, sharpe 0.56, gain 1.41 t 1.51, avg 0.883, trades 0.73",2026-12-26
+pf_lt05_sceptic,"rebuilt, first prints",W,1961-04-17 2021-12-31,"cagr 0.1799, mdd -0.438, sharpe 0.73, gain 2.66 t 2.80, avg 0.884, trades 0.59",2026-12-26
+pf_lt05_sceptic,as-known vintage of the day,W,1961-04-17 2021-12-31,"cagr 0.1786, mdd -0.438, sharpe 0.72, gain 2.56 t 2.69, avg 0.882, trades 0.63",2026-12-26
+pf_lt05_sceptic,"first prints, one month later",W,1961-04-17 2021-12-31,"cagr 0.1790, mdd -0.422, sharpe 0.72, gain 2.54 t 2.53, avg 0.884, trades 0.59",2026-12-26
+pf_lt05_sceptic,"first prints, two months later",W,1961-04-17 2021-12-31,"cagr 0.1705, mdd -0.488, sharpe 0.69, gain 1.84 t 1.90, avg 0.883, trades 0.73",2026-12-26
+pf_lt05_sceptic,spells,market,1961-04-17 2021-12-31,"18 spells, 11 falls",2026-12-26
+pf_lt05_sceptic,spells,W,1961-04-17 2021-12-31,"18 spells, 11 falls",2026-12-26
+pf_lt05_sceptic,"gate, month end",market,1961-04-17 2021-12-31,"cagr 0.1219, mdd -0.342, sharpe 0.60, gain 1.93 t 2.01, avg 0.884, trades 0.59",2026-12-26
+pf_lt05_sceptic,"price alone, month end",market,1961-04-17 2021-12-31,"cagr 0.0995, mdd -0.323, sharpe 0.52, gain 0.65 t 0.58, avg 0.740, trades 1.39",2026-12-26
+pf_lt05_sceptic,"unemployment alone, month end",market,1961-04-17 2021-12-31,"cagr 0.0970, mdd -0.342, sharpe 0.47, gain 0.99 t 0.95, avg 0.671, trades 1.34",2026-12-26
+pf_lt05_sceptic,"turning point, month end",market,1961-04-17 2021-12-31,"cagr 0.1109, mdd -0.342, sharpe 0.52, gain 0.94 t 1.02, avg 0.888, trades 1.42",2026-12-26
+pf_lt05_sceptic,"gate, quarters",market,1961-04-17 2021-12-31,"cagr 0.1169, mdd -0.342, sharpe 0.58, gain 1.49 t 1.59, avg 0.879, trades 0.63",2026-12-26
+pf_lt05_sceptic,"price alone, quarters",market,1961-04-17 2021-12-31,"cagr 0.0985, mdd -0.300, sharpe 0.52, gain 0.49 t 0.48, avg 0.745, trades 1.40",2026-12-26
+pf_lt05_sceptic,"unemployment alone, quarters",market,1961-04-17 2021-12-31,"cagr 0.0955, mdd -0.342, sharpe 0.47, gain 0.85 t 0.84, avg 0.669, trades 1.25",2026-12-26
+pf_lt05_sceptic,"turning point, quarters",market,1961-04-17 2021-12-31,"cagr 0.1056, mdd -0.315, sharpe 0.51, gain 0.40 t 0.47, avg 0.883, trades 1.56",2026-12-26
+pf_lt05_sceptic,"gate, month end",W,1961-04-17 2021-12-31,"cagr 0.1799, mdd -0.438, sharpe 0.73, gain 2.66 t 2.80, avg 0.884, trades 0.59",2026-12-26
+pf_lt05_sceptic,"price alone, month end",W,1961-04-17 2021-12-31,"cagr 0.1438, mdd -0.422, sharpe 0.62, gain 1.00 t 0.78, avg 0.740, trades 1.39",2026-12-26
+pf_lt05_sceptic,"unemployment alone, month end",W,1961-04-17 2021-12-31,"cagr 0.1356, mdd -0.422, sharpe 0.58, gain 1.18 t 0.91, avg 0.671, trades 1.34",2026-12-26
+pf_lt05_sceptic,"turning point, month end",W,1961-04-17 2021-12-31,"cagr 0.1628, mdd -0.485, sharpe 0.65, gain 1.15 t 1.26, avg 0.888, trades 1.42",2026-12-26
+pf_lt05_sceptic,"gate, quarters",W,1961-04-17 2021-12-31,"cagr 0.1761, mdd -0.432, sharpe 0.71, gain 2.35 t 2.53, avg 0.879, trades 0.63",2026-12-26
+pf_lt05_sceptic,"price alone, quarters",W,1961-04-17 2021-12-31,"cagr 0.1500, mdd -0.388, sharpe 0.66, gain 1.40 t 1.19, avg 0.745, trades 1.40",2026-12-26
+pf_lt05_sceptic,"unemployment alone, quarters",W,1961-04-17 2021-12-31,"cagr 0.1306, mdd -0.422, sharpe 0.55, gain 0.73 t 0.58, avg 0.669, trades 1.25",2026-12-26
+pf_lt05_sceptic,"turning point, quarters",W,1961-04-17 2021-12-31,"cagr 0.1602, mdd -0.406, sharpe 0.65, gain 0.87 t 1.01, avg 0.883, trades 1.56",2026-12-26
+pf_lt05_sceptic,"price 9, unemployment 11",market,1961-04-17 2021-12-31,"cagr 0.1223, mdd -0.342, sharpe 0.60, gain 2.00 t 2.11, avg 0.879, trades 0.69",2026-12-26
+pf_lt05_sceptic,"price 9, unemployment 12",market,1961-04-17 2021-12-31,"cagr 0.1216, mdd -0.342, sharpe 0.60, gain 1.91 t 2.00, avg 0.882, trades 0.63",2026-12-26
+pf_lt05_sceptic,"price 9, unemployment 13",market,1961-04-17 2021-12-31,"cagr 0.1220, mdd -0.342, sharpe 0.60, gain 1.95 t 2.05, avg 0.882, trades 0.63",2026-12-26
+pf_lt05_sceptic,"price 10, unemployment 11",market,1961-04-17 2021-12-31,"cagr 0.1226, mdd -0.342, sharpe 0.61, gain 2.02 t 2.12, avg 0.881, trades 0.66",2026-12-26
+pf_lt05_sceptic,"price 10, unemployment 12",market,1961-04-17 2021-12-31,"cagr 0.1219, mdd -0.342, sharpe 0.60, gain 1.93 t 2.01, avg 0.884, trades 0.59",2026-12-26
+pf_lt05_sceptic,"price 10, unemployment 13",market,1961-04-17 2021-12-31,"cagr 0.1223, mdd -0.342, sharpe 0.61, gain 1.97 t 2.06, avg 0.884, trades 0.59",2026-12-26
+pf_lt05_sceptic,"price 11, unemployment 11",market,1961-04-17 2021-12-31,"cagr 0.1233, mdd -0.342, sharpe 0.61, gain 2.05 t 2.17, avg 0.886, trades 0.63",2026-12-26
+pf_lt05_sceptic,"price 11, unemployment 12",market,1961-04-17 2021-12-31,"cagr 0.1226, mdd -0.342, sharpe 0.60, gain 1.96 t 2.06, avg 0.889, trades 0.56",2026-12-26
+pf_lt05_sceptic,"price 11, unemployment 13",market,1961-04-17 2021-12-31,"cagr 0.1230, mdd -0.342, sharpe 0.61, gain 2.00 t 2.11, avg 0.889, trades 0.56",2026-12-26
+pf_lt05_sceptic,"price 9, unemployment 11",W,1961-04-17 2021-12-31,"cagr 0.1800, mdd -0.438, sharpe 0.73, gain 2.72 t 2.86, avg 0.879, trades 0.69",2026-12-26
+pf_lt05_sceptic,"price 9, unemployment 12",W,1961-04-17 2021-12-31,"cagr 0.1811, mdd -0.438, sharpe 0.73, gain 2.77 t 2.92, avg 0.882, trades 0.63",2026-12-26
+pf_lt05_sceptic,"price 9, unemployment 13",W,1961-04-17 2021-12-31,"cagr 0.1819, mdd -0.438, sharpe 0.73, gain 2.84 t 3.00, avg 0.882, trades 0.63",2026-12-26
+pf_lt05_sceptic,"price 10, unemployment 11",W,1961-04-17 2021-12-31,"cagr 0.1789, mdd -0.438, sharpe 0.72, gain 2.61 t 2.74, avg 0.881, trades 0.66",2026-12-26
+pf_lt05_sceptic,"price 10, unemployment 12",W,1961-04-17 2021-12-31,"cagr 0.1799, mdd -0.438, sharpe 0.73, gain 2.66 t 2.80, avg 0.884, trades 0.59",2026-12-26
+pf_lt05_sceptic,"price 10, unemployment 13",W,1961-04-17 2021-12-31,"cagr 0.1807, mdd -0.438, sharpe 0.73, gain 2.72 t 2.88, avg 0.884, trades 0.59",2026-12-26
+pf_lt05_sceptic,"price 11, unemployment 11",W,1961-04-17 2021-12-31,"cagr 0.1789, mdd -0.438, sharpe 0.72, gain 2.55 t 2.76, avg 0.886, trades 0.63",2026-12-26
+pf_lt05_sceptic,"price 11, unemployment 12",W,1961-04-17 2021-12-31,"cagr 0.1799, mdd -0.438, sharpe 0.72, gain 2.60 t 2.82, avg 0.889, trades 0.56",2026-12-26
+pf_lt05_sceptic,"price 11, unemployment 13",W,1961-04-17 2021-12-31,"cagr 0.1807, mdd -0.438, sharpe 0.73, gain 2.67 t 2.90, avg 0.889, trades 0.56",2026-12-26
+pf_lt05_sceptic,gate against turning point without 2008 and 1969,market,1961-04-17 2021-12-31,0.31,2026-12-26
+pf_lt05_sceptic,gate against turning point without 2008 and 1969,W,1961-04-17 2021-12-31,0.75,2026-12-26
+pf_lt05_sceptic,"gate minus turning point, month end",N5,2007-03-01 2021-12-31,"growth +1.16 (-2.0 to +4.7), t 0.44, loss -44 against -41",2026-12-26
+pf_lt05_sceptic,"gate minus turning point, quarters",N5,2007-03-01 2021-12-31,"growth +2.93 (+0.7 to +5.6), t 1.64, loss -41 against -42",2026-12-26
+pf_lt05_sceptic,"gate minus turning point, month end",S5,2005-01-03 2021-12-31,"growth +4.69 (+1.7 to +8.4), t 1.92, loss -32 against -42",2026-12-26
+pf_lt05_sceptic,"gate minus turning point, quarters",S5,2005-01-03 2021-12-31,"growth +4.18 (+1.1 to +8.3), t 2.10, loss -32 against -39",2026-12-26
+pf_draft,A,portfolio,2008-03-03 2021-12-31,"cagr 0.145, sharpe 1.01, mdd -0.19",2026-12-26
+pf_draft,A,10 bp between sleeves,2008-03-03 2021-12-31,"cagr 0.145, sharpe 1.01, mdd -0.19",2026-12-26
+pf_draft,SPY,beside A,2008-03-03 2021-12-31,"cagr 0.118, sharpe 0.62, mdd -0.51",2026-12-26
+pf_draft,QQQ,beside A,2008-03-03 2021-12-31,"cagr 0.185, sharpe 0.86, mdd -0.49",2026-12-26
+pf_draft,6040,beside A,2008-03-03 2021-12-31,"cagr 0.091, sharpe 0.79, mdd -0.32",2026-12-26
+pf_draft,"core half, T-bills",beside A,2008-03-03 2021-12-31,"cagr 0.109, sharpe 0.86, mdd -0.18",2026-12-26
+pf_draft,SPY and T-bills at the same beta,beside A,2008-03-03 2021-12-31,"cagr 0.059, sharpe 0.62, mdd -0.25",2026-12-26
+pf_draft,A with unemployment gate,comparison line,2008-03-03 2021-12-31,"cagr 0.164, sharpe 1.13, mdd -0.21",2026-12-26
+pf_draft,A with no filter,comparison line,2008-03-03 2021-12-31,"cagr 0.152, sharpe 0.95, mdd -0.33",2026-12-26
+pf_draft,A with SPY instead of momentum,comparison line,2008-03-03 2021-12-31,"cagr 0.098, sharpe 0.82, mdd -0.32",2026-12-26
+pf_draft,A,portfolio,2009-01-02 2021-12-31,"cagr 0.162, sharpe 1.11, mdd -0.19",2026-12-26
+pf_draft,A,10 bp between sleeves,2009-01-02 2021-12-31,"cagr 0.162, sharpe 1.10, mdd -0.19",2026-12-26
+pf_draft,SPY,beside A,2009-01-02 2021-12-31,"cagr 0.159, sharpe 0.89, mdd -0.34",2026-12-26
+pf_draft,QQQ,beside A,2009-01-02 2021-12-31,"cagr 0.232, sharpe 1.12, mdd -0.29",2026-12-26
+pf_draft,6040,beside A,2009-01-02 2021-12-31,"cagr 0.111, sharpe 1.08, mdd -0.19",2026-12-26
+pf_draft,"core half, T-bills",beside A,2009-01-02 2021-12-31,"cagr 0.122, sharpe 0.94, mdd -0.18",2026-12-26
+pf_draft,SPY and T-bills at the same beta,beside A,2009-01-02 2021-12-31,"cagr 0.094, sharpe 0.89, mdd -0.20",2026-12-26
+pf_draft,A with unemployment gate,comparison line,2009-01-02 2021-12-31,"cagr 0.176, sharpe 1.17, mdd -0.21",2026-12-26
+pf_draft,A with no filter,comparison line,2009-01-02 2021-12-31,"cagr 0.181, sharpe 1.16, mdd -0.21",2026-12-26
+pf_draft,A with SPY instead of momentum,comparison line,2009-01-02 2021-12-31,"cagr 0.121, sharpe 1.09, mdd -0.20",2026-12-26
+pf_draft,B,portfolio,2008-03-03 2018-12-31,"cagr 0.107, sharpe 0.87, mdd -0.16",2026-12-26
+pf_draft,B,10 bp between sleeves,2008-03-03 2018-12-31,"cagr 0.107, sharpe 0.87, mdd -0.16",2026-12-26
+pf_draft,SPY,beside B,2008-03-03 2018-12-31,"cagr 0.082, sharpe 0.47, mdd -0.51",2026-12-26
+pf_draft,QQQ,beside B,2008-03-03 2018-12-31,"cagr 0.136, sharpe 0.69, mdd -0.49",2026-12-26
+pf_draft,6040,beside B,2008-03-03 2018-12-31,"cagr 0.068, sharpe 0.63, mdd -0.32",2026-12-26
+pf_draft,"core half, T-bills",beside B,2008-03-03 2018-12-31,"cagr 0.093, sharpe 0.79, mdd -0.18",2026-12-26
+pf_draft,SPY and T-bills at the same beta,beside B,2008-03-03 2018-12-31,"cagr 0.036, sharpe 0.47, mdd -0.21",2026-12-26
+pf_draft,B with unemployment gate,comparison line,2008-03-03 2018-12-31,"cagr 0.122, sharpe 1.00, mdd -0.16",2026-12-26
+pf_draft,B with no filter,comparison line,2008-03-03 2018-12-31,"cagr 0.101, sharpe 0.73, mdd -0.32",2026-12-26
+pf_draft,B with SPY instead of momentum,comparison line,2008-03-03 2018-12-31,"cagr 0.058, sharpe 0.58, mdd -0.31",2026-12-26
+pf_draft,B,portfolio,2009-01-02 2018-12-31,"cagr 0.123, sharpe 0.99, mdd -0.16",2026-12-26
+pf_draft,B,10 bp between sleeves,2009-01-02 2018-12-31,"cagr 0.123, sharpe 0.99, mdd -0.16",2026-12-26
+pf_draft,SPY,beside B,2009-01-02 2018-12-31,"cagr 0.130, sharpe 0.81, mdd -0.27",2026-12-26
+pf_draft,QQQ,beside B,2009-01-02 2018-12-31,"cagr 0.191, sharpe 1.03, mdd -0.23",2026-12-26
+pf_draft,6040,beside B,2009-01-02 2018-12-31,"cagr 0.092, sharpe 1.00, mdd -0.18",2026-12-26
+pf_draft,"core half, T-bills",beside B,2009-01-02 2018-12-31,"cagr 0.107, sharpe 0.90, mdd -0.18",2026-12-26
+pf_draft,SPY and T-bills at the same beta,beside B,2009-01-02 2018-12-31,"cagr 0.072, sharpe 0.81, mdd -0.15",2026-12-26
+pf_draft,B with unemployment gate,comparison line,2009-01-02 2018-12-31,"cagr 0.132, sharpe 1.05, mdd -0.16",2026-12-26
+pf_draft,B with no filter,comparison line,2009-01-02 2018-12-31,"cagr 0.131, sharpe 1.00, mdd -0.16",2026-12-26
+pf_draft,B with SPY instead of momentum,comparison line,2009-01-02 2018-12-31,"cagr 0.083, sharpe 0.94, mdd -0.15",2026-12-26
+pf_draft,B_de,portfolio,2008-03-03 2018-12-31,"cagr 0.126, sharpe 1.00, mdd -0.15",2026-12-26
+pf_draft,B_de,10 bp between sleeves,2008-03-03 2018-12-31,"cagr 0.126, sharpe 1.00, mdd -0.15",2026-12-26
+pf_draft,SPY,beside B_de,2008-03-03 2018-12-31,"cagr 0.082, sharpe 0.47, mdd -0.51",2026-12-26
+pf_draft,QQQ,beside B_de,2008-03-03 2018-12-31,"cagr 0.136, sharpe 0.69, mdd -0.49",2026-12-26
+pf_draft,6040,beside B_de,2008-03-03 2018-12-31,"cagr 0.068, sharpe 0.63, mdd -0.32",2026-12-26
+pf_draft,"core half, T-bills",beside B_de,2008-03-03 2018-12-31,"cagr 0.093, sharpe 0.79, mdd -0.18",2026-12-26
+pf_draft,SPY and T-bills at the same beta,beside B_de,2008-03-03 2018-12-31,"cagr 0.037, sharpe 0.47, mdd -0.22",2026-12-26
+pf_draft,B_de,portfolio,2009-01-02 2018-12-31,"cagr 0.146, sharpe 1.14, mdd -0.14",2026-12-26
+pf_draft,B_de,10 bp between sleeves,2009-01-02 2018-12-31,"cagr 0.146, sharpe 1.14, mdd -0.14",2026-12-26
+pf_draft,SPY,beside B_de,2009-01-02 2018-12-31,"cagr 0.130, sharpe 0.81, mdd -0.27",2026-12-26
+pf_draft,QQQ,beside B_de,2009-01-02 2018-12-31,"cagr 0.191, sharpe 1.03, mdd -0.23",2026-12-26
+pf_draft,6040,beside B_de,2009-01-02 2018-12-31,"cagr 0.092, sharpe 1.00, mdd -0.18",2026-12-26
+pf_draft,"core half, T-bills",beside B_de,2009-01-02 2018-12-31,"cagr 0.107, sharpe 0.90, mdd -0.18",2026-12-26
+pf_draft,SPY and T-bills at the same beta,beside B_de,2009-01-02 2018-12-31,"cagr 0.072, sharpe 0.81, mdd -0.15",2026-12-26
+pf_draft,C_ea03,portfolio,2008-03-03 2021-12-31,"cagr 0.149, sharpe 1.02, mdd -0.19",2026-12-26
+pf_draft,C_ea03,10 bp between sleeves,2008-03-03 2021-12-31,"cagr 0.149, sharpe 1.02, mdd -0.19",2026-12-26
+pf_draft,SPY,beside C_ea03,2008-03-03 2021-12-31,"cagr 0.118, sharpe 0.62, mdd -0.51",2026-12-26
+pf_draft,QQQ,beside C_ea03,2008-03-03 2021-12-31,"cagr 0.185, sharpe 0.86, mdd -0.49",2026-12-26
+pf_draft,6040,beside C_ea03,2008-03-03 2021-12-31,"cagr 0.091, sharpe 0.79, mdd -0.32",2026-12-26
+pf_draft,"core half, T-bills",beside C_ea03,2008-03-03 2021-12-31,"cagr 0.109, sharpe 0.86, mdd -0.18",2026-12-26
+pf_draft,SPY and T-bills at the same beta,beside C_ea03,2008-03-03 2021-12-31,"cagr 0.061, sharpe 0.62, mdd -0.26",2026-12-26
+pf_draft,C_co09,portfolio,2016-04-04 2021-12-31,"cagr 0.217, sharpe 1.37, mdd -0.19",2026-12-26
+pf_draft,C_co09,10 bp between sleeves,2016-04-04 2021-12-31,"cagr 0.217, sharpe 1.36, mdd -0.19",2026-12-26
+pf_draft,SPY,beside C_co09,2016-04-04 2021-12-31,"cagr 0.177, sharpe 0.94, mdd -0.34",2026-12-26
+pf_draft,QQQ,beside C_co09,2016-04-04 2021-12-31,"cagr 0.260, sharpe 1.14, mdd -0.29",2026-12-26
+pf_draft,6040,beside C_co09,2016-04-04 2021-12-31,"cagr 0.117, sharpe 1.06, mdd -0.19",2026-12-26
+pf_draft,"core half, T-bills",beside C_co09,2016-04-04 2021-12-31,"cagr 0.124, sharpe 0.88, mdd -0.16",2026-12-26
+pf_draft,SPY and T-bills at the same beta,beside C_co09,2016-04-04 2021-12-31,"cagr 0.101, sharpe 0.94, mdd -0.19",2026-12-26
+pf_draft_extra,"A, US funds, USD",portfolio,2015-04-01 2021-12-30,"cagr 0.134, sharpe 0.90, mdd -0.19",2026-12-26
+pf_draft_extra,"A, US funds, seen in euro",portfolio,2015-04-02 2021-12-30,"cagr 0.126, sharpe 0.82, mdd -0.20",2026-12-26
+pf_draft_extra,"A, European funds, USD",portfolio,2015-04-01 2021-12-30,"cagr 0.132, sharpe 0.92, mdd -0.19",2026-12-26
+pf_draft_extra,"A, European funds, seen in euro",portfolio,2015-04-02 2021-12-30,"cagr 0.124, sharpe 0.83, mdd -0.20",2026-12-26
+pf_draft_extra,"SPY, same days, USD",portfolio,2015-04-01 2021-12-30,"cagr 0.153, sharpe 0.84, mdd -0.34",2026-12-26
+pf_draft_extra,"SPY, same days, seen in euro",portfolio,2015-04-02 2021-12-30,"cagr 0.145, sharpe 0.80, mdd -0.34",2026-12-26
+pf_draft_extra,"6040, same days, USD",portfolio,2015-04-01 2021-12-30,"cagr 0.104, sharpe 0.98, mdd -0.19",2026-12-26
+pf_draft_extra,"6040, same days, seen in euro",portfolio,2015-04-02 2021-12-30,"cagr 0.096, sharpe 0.80, mdd -0.19",2026-12-26
+pf_draft_extra,A on the days of C with coins,portfolio,2016-04-04 2021-12-31,"cagr 0.159, sharpe 1.02, mdd -0.19",2026-12-26
+pf_draft_extra,B where all sleeves exist,portfolio,2017-07-05 2018-12-31,"cagr 0.032, sharpe 0.18, mdd -0.14",2026-12-26
+pf_draft_extra,SPY beside B where all sleeves exist,portfolio,2017-07-05 2018-12-31,"cagr 0.041, sharpe 0.24, mdd -0.19",2026-12-26
+pf_draft_extra,6040 beside B where all sleeves exist,portfolio,2017-07-05 2018-12-31,"cagr 0.031, sharpe 0.21, mdd -0.11",2026-12-26
+pf_draft_extra,"A, equal money in half 2",portfolio,2008-03-03 2021-12-31,"cagr 0.152, sharpe 1.03, mdd -0.21",2026-12-26
+pf_draft_extra,A in 2013 to 2021,portfolio,2013-01-02 2021-12-31,"cagr 0.170, sharpe 1.18, mdd -0.19",2026-12-26
+pf_draft_extra,SPY in 2013 to 2021,portfolio,2013-01-02 2021-12-31,"cagr 0.165, sharpe 0.97, mdd -0.34",2026-12-26
+pf_draft_extra,6040 in 2013 to 2021,portfolio,2013-01-02 2021-12-31,"cagr 0.110, sharpe 1.12, mdd -0.19",2026-12-26
+pf_draft_extra,"A to 2018, the days of B",portfolio,2008-03-03 2018-12-31,"cagr 0.125, sharpe 0.94, mdd -0.18",2026-12-26
+pf_gates_abroad,trend: pooled gain,set L pooled,to 2021,"+0.86 (-1.53 to +3.45), share<=0 0.264, t over windows 0.6",2026-12-26
+pf_gates_abroad,trend: loss saved per fall,set L pooled,to 2021,"+10.59 (+2.54 to +18.28), share<=0 0.003, t over windows 2.6; 175 of 256 falls",2026-12-26
+pf_gates_abroad,turn: pooled gain,set L pooled,to 2021,"+1.00 (-0.77 to +2.78), share<=0 0.130, t over windows 1.1",2026-12-26
+pf_gates_abroad,turn: loss saved per fall,set L pooled,to 2021,"+9.49 (+1.87 to +16.85), share<=0 0.002, t over windows 2.4; 156 of 256 falls",2026-12-26
+pf_gates_abroad,"turn minus trend: turn minus trend, gain at own exposure",set L pooled,to 2021,"+0.14 (-0.99 to +1.13), share<=0 0.384, t over windows 0.3",2026-12-26
+pf_gates_abroad,"turn minus trend: turn minus trend, growth",set L pooled,to 2021,"+0.73 (-0.73 to +1.97), share<=0 0.153, t over windows 1.0",2026-12-26
+pf_gates_abroad,trend quarters,L Germany,1989-02-01 2021-12-30,"cagr 0.081, mdd -0.32, gain 0.97 t 0.52",2026-12-26
+pf_gates_abroad,turn quarters,L Germany,1989-02-01 2021-12-30,"cagr 0.084, mdd -0.43, gain 0.73 t 0.45",2026-12-26
+pf_gates_abroad,trend quarters,L Britain,1985-01-31 2021-12-31,"cagr 0.057, mdd -0.29, gain -1.46 t -1.12",2026-12-26
+pf_gates_abroad,turn quarters,L Britain,1985-01-31 2021-12-31,"cagr 0.069, mdd -0.35, gain -0.56 t -0.50",2026-12-26
+pf_gates_abroad,trend quarters,L France,1991-04-09 2021-12-31,"cagr 0.078, mdd -0.28, gain 1.37 t 0.78",2026-12-26
+pf_gates_abroad,turn quarters,L France,1991-04-09 2021-12-31,"cagr 0.077, mdd -0.37, gain 0.77 t 0.51",2026-12-26
+pf_gates_abroad,trend quarters,L Spain,1994-08-11 2021-12-30,"cagr 0.060, mdd -0.39, gain 0.66 t 0.33",2026-12-26
+pf_gates_abroad,turn quarters,L Spain,1994-08-11 2021-12-30,"cagr 0.064, mdd -0.43, gain 0.49 t 0.29",2026-12-26
+pf_gates_abroad,trend quarters,L Italy,1999-01-22 2021-12-30,"cagr 0.046, mdd -0.37, gain 2.27 t 0.96",2026-12-26
+pf_gates_abroad,turn quarters,L Italy,1999-01-22 2021-12-30,"cagr 0.035, mdd -0.43, gain 1.25 t 0.57",2026-12-26
+pf_gates_abroad,trend quarters,L Netherlands,1993-11-10 2021-12-31,"cagr 0.096, mdd -0.28, gain 2.15 t 1.04",2026-12-26
+pf_gates_abroad,turn quarters,L Netherlands,1993-11-10 2021-12-31,"cagr 0.095, mdd -0.37, gain 1.39 t 0.78",2026-12-26
+pf_gates_abroad,trend quarters,L Belgium,1992-05-19 2021-12-31,"cagr 0.083, mdd -0.36, gain 2.05 t 1.19",2026-12-26
+pf_gates_abroad,turn quarters,L Belgium,1992-05-19 2021-12-31,"cagr 0.086, mdd -0.39, gain 1.75 t 1.09",2026-12-26
+pf_gates_abroad,trend quarters,L Austria,1993-12-20 2021-12-30,"cagr 0.064, mdd -0.42, gain 0.40 t 0.20",2026-12-26
+pf_gates_abroad,turn quarters,L Austria,1993-12-20 2021-12-30,"cagr 0.096, mdd -0.40, gain 2.36 t 1.23",2026-12-26
+pf_gates_abroad,trend quarters,L Switzerland,1991-12-13 2021-12-30,"cagr 0.088, mdd -0.31, gain 0.98 t 0.62",2026-12-26
+pf_gates_abroad,turn quarters,L Switzerland,1991-12-13 2021-12-30,"cagr 0.103, mdd -0.39, gain 1.14 t 0.84",2026-12-26
+pf_gates_abroad,trend quarters,L Sweden,2009-12-28 2021-12-30,"cagr 0.065, mdd -0.31, gain -1.98 t -0.88",2026-12-26
+pf_gates_abroad,turn quarters,L Sweden,2009-12-28 2021-12-30,"cagr 0.073, mdd -0.32, gain -2.26 t -1.54",2026-12-26
+pf_gates_abroad,trend quarters,L Norway,2005-10-26 2021-12-30,"cagr 0.073, mdd -0.36, gain -1.16 t -0.39",2026-12-26
+pf_gates_abroad,turn quarters,L Norway,2005-10-26 2021-12-30,"cagr 0.093, mdd -0.31, gain -0.08 t -0.03",2026-12-26
+pf_gates_abroad,trend quarters,L Japan,1966-02-18 2021-12-30,"cagr 0.078, mdd -0.36, gain 0.90 t 0.70",2026-12-26
+pf_gates_abroad,turn quarters,L Japan,1966-02-18 2021-12-30,"cagr 0.086, mdd -0.58, gain 0.80 t 0.72",2026-12-26
+pf_gates_abroad,trend quarters,L Hong Kong,1988-02-10 2021-12-31,"cagr 0.075, mdd -0.38, gain -0.85 t -0.42",2026-12-26
+pf_gates_abroad,turn quarters,L Hong Kong,1988-02-10 2021-12-31,"cagr 0.087, mdd -0.53, gain -0.81 t -0.49",2026-12-26
+pf_gates_abroad,trend quarters,L China,1998-08-13 2021-12-31,"cagr 0.105, mdd -0.43, gain 3.21 t 1.28",2026-12-26
+pf_gates_abroad,turn quarters,L China,1998-08-13 2021-12-31,"cagr 0.073, mdd -0.55, gain -0.01 t -0.00",2026-12-26
+pf_gates_abroad,trend quarters,L Australia,1985-09-12 2021-12-31,"cagr 0.080, mdd -0.43, gain -0.24 t -0.20",2026-12-26
+pf_gates_abroad,turn quarters,L Australia,1985-09-12 2021-12-31,"cagr 0.078, mdd -0.47, gain -0.63 t -0.67",2026-12-26
+pf_gates_abroad,trend quarters,L New Zealand,2004-02-05 2021-12-31,"cagr 0.096, mdd -0.25, gain 0.74 t 0.53",2026-12-26
+pf_gates_abroad,turn quarters,L New Zealand,2004-02-05 2021-12-31,"cagr 0.108, mdd -0.28, gain 0.93 t 0.84",2026-12-26
+pf_gates_abroad,trend quarters,L Canada,1980-08-05 2021-12-31,"cagr 0.082, mdd -0.33, gain 0.48 t 0.40",2026-12-26
+pf_gates_abroad,turn quarters,L Canada,1980-08-05 2021-12-31,"cagr 0.090, mdd -0.33, gain 0.82 t 0.82",2026-12-26
+pf_gates_abroad,trend quarters,L Brazil,1996-08-15 2021-12-30,"cagr 0.122, mdd -0.49, gain -1.82 t -0.65",2026-12-26
+pf_gates_abroad,turn quarters,L Brazil,1996-08-15 2021-12-30,"cagr 0.167, mdd -0.43, gain 2.56 t 1.02",2026-12-26
+pf_gates_abroad,trend quarters,L Mexico,1993-01-05 2021-12-31,"cagr 0.142, mdd -0.46, gain -0.57 t -0.28",2026-12-26
+pf_gates_abroad,turn quarters,L Mexico,1993-01-05 2021-12-31,"cagr 0.159, mdd -0.32, gain 0.51 t 0.28",2026-12-26
+pf_gates_abroad,trend quarters,L South Korea,1998-02-04 2021-12-30,"cagr 0.098, mdd -0.43, gain 1.27 t 0.49",2026-12-26
+pf_gates_abroad,turn quarters,L South Korea,1998-02-04 2021-12-30,"cagr 0.100, mdd -0.47, gain 0.27 t 0.12",2026-12-26
+pf_gates_abroad,trend quarters,L Taiwan,1998-08-17 2021-12-30,"cagr 0.068, mdd -0.28, gain 1.15 t 0.49",2026-12-26
+pf_gates_abroad,turn quarters,L Taiwan,1998-08-17 2021-12-30,"cagr 0.074, mdd -0.41, gain 1.11 t 0.59",2026-12-26
+pf_gates_abroad,trend quarters,L India,1998-08-14 2021-12-31,"cagr 0.154, mdd -0.38, gain 0.94 t 0.40",2026-12-26
+pf_gates_abroad,turn quarters,L India,1998-08-14 2021-12-31,"cagr 0.161, mdd -0.42, gain 0.36 t 0.19",2026-12-26
+pf_gates_abroad,trend quarters,L Singapore,1989-02-13 2021-12-31,"cagr 0.070, mdd -0.30, gain 1.83 t 1.01",2026-12-26
+pf_gates_abroad,turn quarters,L Singapore,1989-02-13 2021-12-31,"cagr 0.085, mdd -0.36, gain 2.74 t 1.64",2026-12-26
+pf_gates_abroad,trend quarters,L Indonesia,1991-05-31 2021-12-30,"cagr 0.174, mdd -0.32, gain 3.78 t 1.63",2026-12-26
+pf_gates_abroad,turn quarters,L Indonesia,1991-05-31 2021-12-30,"cagr 0.195, mdd -0.40, gain 5.51 t 2.69",2026-12-26
+pf_gates_abroad,trend quarters,L Malaysia,1995-01-10 2021-12-31,"cagr 0.082, mdd -0.21, gain 2.86 t 1.30",2026-12-26
+pf_gates_abroad,turn quarters,L Malaysia,1995-01-10 2021-12-31,"cagr 0.091, mdd -0.34, gain 3.57 t 1.67",2026-12-26
+pf_gates_abroad,trend quarters,L Israel,1993-10-28 2021-12-30,"cagr 0.121, mdd -0.31, gain 2.09 t 1.07",2026-12-26
+pf_gates_abroad,turn quarters,L Israel,1993-10-28 2021-12-30,"cagr 0.111, mdd -0.36, gain 0.26 t 0.18",2026-12-26
+pf_gates_abroad,trend quarters,L Turkey,2002-12-25 2021-12-31,"cagr 0.182, mdd -0.29, gain 0.07 t 0.02",2026-12-26
+pf_gates_abroad,turn quarters,L Turkey,2002-12-25 2021-12-31,"cagr 0.196, mdd -0.37, gain 0.57 t 0.25",2026-12-26
+pf_gates_abroad,trend: pooled gain,set J pooled,to 2021,"+2.59 (-0.14 to +5.44), share<=0 0.030, t over windows 1.8",2026-12-26
+pf_gates_abroad,trend: loss saved per fall,set J pooled,to 2021,"+10.80 (+3.82 to +17.27), share<=0 0.001, t over windows 3.1; 347 of 541 falls",2026-12-26
+pf_gates_abroad,turn: pooled gain,set J pooled,to 2021,"+2.21 (+0.02 to +4.70), share<=0 0.024, t over windows 1.8",2026-12-26
+pf_gates_abroad,turn: loss saved per fall,set J pooled,to 2021,"+9.73 (+2.80 to +16.64), share<=0 0.001, t over windows 2.6; 299 of 541 falls",2026-12-26
+pf_gates_abroad,"turn minus trend: turn minus trend, gain at own exposure",set J pooled,to 2021,"-0.37 (-1.26 to +0.54), share<=0 0.801, t over windows -0.8",2026-12-26
+pf_gates_abroad,"turn minus trend: turn minus trend, growth",set J pooled,to 2021,"+0.57 (-0.90 to +1.99), share<=0 0.221, t over windows 0.7",2026-12-26
+pf_gates_abroad,trend quarters,J aus,1987-02-05 2021-12-31,"cagr 0.082, mdd -0.50, gain -0.32 t -0.17",2026-12-26
+pf_gates_abroad,turn quarters,J aus,1987-02-05 2021-12-31,"cagr 0.110, mdd -0.57, gain 1.27 t 0.80",2026-12-26
+pf_gates_abroad,trend quarters,J aut,1992-09-22 2021-12-30,"cagr 0.092, mdd -0.37, gain 3.03 t 1.50",2026-12-26
+pf_gates_abroad,turn quarters,J aut,1992-09-22 2021-12-30,"cagr 0.092, mdd -0.40, gain 2.24 t 1.18",2026-12-26
+pf_gates_abroad,trend quarters,J bel,1991-09-16 2021-12-31,"cagr 0.107, mdd -0.33, gain 1.55 t 0.91",2026-12-26
+pf_gates_abroad,turn quarters,J bel,1991-09-16 2021-12-31,"cagr 0.109, mdd -0.43, gain 0.54 t 0.37",2026-12-26
+pf_gates_abroad,trend quarters,J can,1985-02-12 2021-12-31,"cagr 0.089, mdd -0.32, gain 0.02 t 0.01",2026-12-26
+pf_gates_abroad,turn quarters,J can,1985-02-12 2021-12-31,"cagr 0.104, mdd -0.39, gain 0.51 t 0.39",2026-12-26
+pf_gates_abroad,trend quarters,J che,1990-08-03 2021-12-30,"cagr 0.095, mdd -0.32, gain 0.43 t 0.26",2026-12-26
+pf_gates_abroad,turn quarters,J che,1990-08-03 2021-12-30,"cagr 0.106, mdd -0.41, gain 0.40 t 0.28",2026-12-26
+pf_gates_abroad,trend quarters,J chl,1997-09-04 2021-12-30,"cagr 0.084, mdd -0.44, gain 4.23 t 1.76",2026-12-26
+pf_gates_abroad,turn quarters,J chl,1997-09-04 2021-12-30,"cagr 0.070, mdd -0.46, gain 2.43 t 1.14",2026-12-26
+pf_gates_abroad,trend quarters,J chn,1996-09-13 2021-12-31,"cagr 0.113, mdd -0.69, gain 4.30 t 1.46",2026-12-26
+pf_gates_abroad,turn quarters,J chn,1996-09-13 2021-12-31,"cagr 0.107, mdd -0.62, gain 2.39 t 1.04",2026-12-26
+pf_gates_abroad,trend quarters,J deu,1987-02-05 2021-12-30,"cagr 0.088, mdd -0.29, gain 1.05 t 0.64",2026-12-26
+pf_gates_abroad,turn quarters,J deu,1987-02-05 2021-12-30,"cagr 0.085, mdd -0.42, gain -0.03 t -0.02",2026-12-26
+pf_gates_abroad,trend quarters,J dnk,1994-09-28 2021-12-30,"cagr 0.131, mdd -0.29, gain 1.58 t 0.82",2026-12-26
+pf_gates_abroad,turn quarters,J dnk,1994-09-28 2021-12-30,"cagr 0.140, mdd -0.40, gain 1.01 t 0.62",2026-12-26
+pf_gates_abroad,trend quarters,J egy,2000-03-14 2021-12-30,"cagr 0.119, mdd -0.50, gain 6.95 t 2.23",2026-12-26
+pf_gates_abroad,turn quarters,J egy,2000-03-14 2021-12-30,"cagr 0.084, mdd -0.60, gain 2.77 t 1.06",2026-12-26
+pf_gates_abroad,trend quarters,J esp,1990-03-12 2021-12-30,"cagr 0.062, mdd -0.44, gain 0.16 t 0.09",2026-12-26
+pf_gates_abroad,turn quarters,J esp,1990-03-12 2021-12-30,"cagr 0.065, mdd -0.51, gain -0.18 t -0.12",2026-12-26
+pf_gates_abroad,trend quarters,J fin,1996-12-11 2021-12-30,"cagr 0.115, mdd -0.34, gain 1.34 t 0.56",2026-12-26
+pf_gates_abroad,turn quarters,J fin,1996-12-11 2021-12-30,"cagr 0.123, mdd -0.47, gain 0.98 t 0.50",2026-12-26
+pf_gates_abroad,trend quarters,J fra,1987-02-11 2021-12-31,"cagr 0.087, mdd -0.30, gain 0.50 t 0.28",2026-12-26
+pf_gates_abroad,turn quarters,J fra,1987-02-11 2021-12-31,"cagr 0.080, mdd -0.42, gain -1.01 t -0.72",2026-12-26
+pf_gates_abroad,trend quarters,J gbr,1987-02-11 2021-12-31,"cagr 0.070, mdd -0.46, gain -1.16 t -0.71",2026-12-26
+pf_gates_abroad,turn quarters,J gbr,1987-02-11 2021-12-31,"cagr 0.087, mdd -0.47, gain -0.52 t -0.39",2026-12-26
+pf_gates_abroad,trend quarters,J grc,1996-10-21 2021-12-31,"cagr 0.099, mdd -0.41, gain 8.02 t 2.44",2026-12-26
+pf_gates_abroad,turn quarters,J grc,1996-10-21 2021-12-31,"cagr 0.067, mdd -0.71, gain 5.47 t 1.76",2026-12-26
+pf_gates_abroad,trend quarters,J hkg,1989-05-01 2021-12-31,"cagr 0.091, mdd -0.42, gain 1.16 t 0.53",2026-12-26
+pf_gates_abroad,turn quarters,J hkg,1989-05-01 2021-12-31,"cagr 0.128, mdd -0.45, gain 3.34 t 1.72",2026-12-26
+pf_gates_abroad,trend quarters,J idn,1991-08-19 2021-12-30,"cagr 0.130, mdd -0.54, gain 6.69 t 1.72",2026-12-26
+pf_gates_abroad,turn quarters,J idn,1991-08-19 2021-12-30,"cagr 0.145, mdd -0.73, gain 7.28 t 1.97",2026-12-26
+pf_gates_abroad,trend quarters,J ind,1990-07-10 2021-12-31,"cagr 0.143, mdd -0.44, gain 5.10 t 1.85",2026-12-26
+pf_gates_abroad,turn quarters,J ind,1990-07-10 2021-12-31,"cagr 0.115, mdd -0.68, gain 0.74 t 0.32",2026-12-26
+pf_gates_abroad,trend quarters,J isr,1996-05-15 2021-12-30,"cagr 0.102, mdd -0.37, gain 1.03 t 0.41",2026-12-26
+pf_gates_abroad,turn quarters,J isr,1996-05-15 2021-12-30,"cagr 0.111, mdd -0.52, gain 0.02 t 0.01",2026-12-26
+pf_gates_abroad,trend quarters,J ita,1987-02-17 2021-12-30,"cagr 0.075, mdd -0.35, gain 2.67 t 1.39",2026-12-26
+pf_gates_abroad,turn quarters,J ita,1987-02-17 2021-12-30,"cagr 0.029, mdd -0.58, gain -2.04 t -1.27",2026-12-26
+pf_gates_abroad,trend quarters,J jor,2002-11-28 2021-12-30,"cagr 0.103, mdd -0.49, gain 4.40 t 2.10",2026-12-26
+pf_gates_abroad,turn quarters,J jor,2002-11-28 2021-12-30,"cagr 0.089, mdd -0.59, gain 1.27 t 0.89",2026-12-26
+pf_gates_abroad,trend quarters,J jpn,1987-02-24 2021-12-30,"cagr 0.069, mdd -0.27, gain 2.32 t 1.32",2026-12-26
+pf_gates_abroad,turn quarters,J jpn,1987-02-24 2021-12-30,"cagr 0.066, mdd -0.50, gain 1.58 t 0.95",2026-12-26
+pf_gates_abroad,trend quarters,J kor,1990-03-12 2021-12-30,"cagr 0.086, mdd -0.45, gain 4.79 t 1.61",2026-12-26
+pf_gates_abroad,turn quarters,J kor,1990-03-12 2021-12-30,"cagr 0.077, mdd -0.50, gain 3.80 t 1.23",2026-12-26
+pf_gates_abroad,trend quarters,J lka,1995-10-23 2021-12-31,"cagr 0.123, mdd -0.65, gain 4.71 t 1.58",2026-12-26
+pf_gates_abroad,turn quarters,J lka,1995-10-23 2021-12-31,"cagr 0.189, mdd -0.62, gain 8.71 t 3.50",2026-12-26
+pf_gates_abroad,trend quarters,J mex,1996-08-08 2021-12-31,"cagr 0.070, mdd -0.66, gain -1.00 t -0.37",2026-12-26
+pf_gates_abroad,turn quarters,J mex,1996-08-08 2021-12-31,"cagr 0.107, mdd -0.55, gain 1.12 t 0.47",2026-12-26
+pf_gates_abroad,trend quarters,J mys,1990-05-10 2021-12-31,"cagr 0.099, mdd -0.40, gain 4.42 t 1.72",2026-12-26
+pf_gates_abroad,turn quarters,J mys,1990-05-10 2021-12-31,"cagr 0.111, mdd -0.44, gain 4.96 t 1.78",2026-12-26
+pf_gates_abroad,trend quarters,J nld,1990-08-15 2021-12-31,"cagr 0.099, mdd -0.24, gain 1.03 t 0.55",2026-12-26
+pf_gates_abroad,turn quarters,J nld,1990-08-15 2021-12-31,"cagr 0.098, mdd -0.40, gain -0.08 t -0.05",2026-12-26
+pf_gates_abroad,trend quarters,J nor,1990-05-10 2021-12-30,"cagr 0.097, mdd -0.46, gain 2.47 t 1.02",2026-12-26
+pf_gates_abroad,turn quarters,J nor,1990-05-10 2021-12-30,"cagr 0.110, mdd -0.50, gain 2.80 t 1.27",2026-12-26
+pf_gates_abroad,trend quarters,J nzl,1994-11-28 2021-12-31,"cagr 0.099, mdd -0.35, gain 0.82 t 0.42",2026-12-26
+pf_gates_abroad,turn quarters,J nzl,1994-11-28 2021-12-31,"cagr 0.125, mdd -0.35, gain 2.06 t 1.20",2026-12-26
+pf_gates_abroad,trend quarters,J pak,1996-01-16 2021-12-31,"cagr 0.157, mdd -0.37, gain 8.90 t 2.82",2026-12-26
+pf_gates_abroad,turn quarters,J pak,1996-01-16 2021-12-31,"cagr 0.132, mdd -0.59, gain 5.75 t 2.08",2026-12-26
+pf_gates_abroad,trend quarters,J phl,1995-09-13 2021-12-31,"cagr 0.112, mdd -0.36, gain 6.67 t 2.34",2026-12-26
+pf_gates_abroad,turn quarters,J phl,1995-09-13 2021-12-31,"cagr 0.126, mdd -0.53, gain 7.43 t 2.79",2026-12-26
+pf_gates_abroad,trend quarters,J pol,1996-09-16 2021-12-30,"cagr 0.052, mdd -0.63, gain 1.01 t 0.36",2026-12-26
+pf_gates_abroad,turn quarters,J pol,1996-09-16 2021-12-30,"cagr 0.088, mdd -0.52, gain 3.90 t 1.52",2026-12-26
+pf_gates_abroad,trend quarters,J rus,1997-05-06 2021-12-30,"cagr 0.260, mdd -0.58, gain 7.14 t 1.42",2026-12-26
+pf_gates_abroad,turn quarters,J rus,1997-05-06 2021-12-30,"cagr 0.297, mdd -0.74, gain 7.75 t 1.72",2026-12-26
+pf_gates_abroad,trend quarters,J sgp,1990-03-27 2021-12-31,"cagr 0.100, mdd -0.25, gain 3.54 t 1.68",2026-12-26
+pf_gates_abroad,turn quarters,J sgp,1990-03-27 2021-12-31,"cagr 0.110, mdd -0.42, gain 3.42 t 1.78",2026-12-26
+pf_gates_abroad,trend quarters,J swe,1992-11-30 2021-12-30,"cagr 0.127, mdd -0.37, gain 0.22 t 0.10",2026-12-26
+pf_gates_abroad,turn quarters,J swe,1992-11-30 2021-12-30,"cagr 0.136, mdd -0.40, gain -0.50 t -0.27",2026-12-26
+pf_gates_abroad,trend quarters,J tha,1989-09-06 2021-12-30,"cagr 0.095, mdd -0.54, gain 4.00 t 1.36",2026-12-26
+pf_gates_abroad,turn quarters,J tha,1989-09-06 2021-12-30,"cagr 0.111, mdd -0.65, gain 4.79 t 1.77",2026-12-26
+pf_gates_abroad,trend quarters,J tur,1994-11-23 2021-12-31,"cagr 0.097, mdd -0.74, gain 1.51 t 0.35",2026-12-26
+pf_gates_abroad,turn quarters,J tur,1994-11-23 2021-12-31,"cagr 0.103, mdd -0.79, gain 0.75 t 0.20",2026-12-26
+pf_gates_abroad,trend quarters,J twn,1988-12-10 2021-12-30,"cagr 0.077, mdd -0.45, gain 2.82 t 1.06",2026-12-26
+pf_gates_abroad,turn quarters,J twn,1988-12-10 2021-12-30,"cagr 0.084, mdd -0.50, gain 3.26 t 1.47",2026-12-26
+pf_gates_abroad,trend quarters,J zaf,1987-04-10 2021-12-31,"cagr 0.075, mdd -0.58, gain 0.48 t 0.20",2026-12-26
+pf_gates_abroad,turn quarters,J zaf,1987-04-10 2021-12-31,"cagr 0.099, mdd -0.52, gain 1.63 t 0.79",2026-12-26
+pf_gates_mix,"trend, quarters 0",market,1961 or book start to 2021,"cagr 0.098, mdd -0.30, gain 0.49 t 0.48",2026-12-26
+pf_gates_mix,"turn, quarters 0",market,1961 or book start to 2021,"cagr 0.106, mdd -0.32, gain 0.40 t 0.47",2026-12-26
+pf_gates_mix,"gate, quarters 0",market,1961 or book start to 2021,"cagr 0.117, mdd -0.34, gain 1.49 t 1.59",2026-12-26
+pf_gates_mix,"mix, quarters 0",market,1961 or book start to 2021,"cagr 0.108, mdd -0.31, gain 0.80 t 0.92",2026-12-26
+pf_gates_mix,"trend, quarters 1",market,1961 or book start to 2021,"cagr 0.099, mdd -0.31, gain 0.57 t 0.55",2026-12-26
+pf_gates_mix,"turn, quarters 1",market,1961 or book start to 2021,"cagr 0.106, mdd -0.35, gain 0.44 t 0.51",2026-12-26
+pf_gates_mix,"gate, quarters 1",market,1961 or book start to 2021,"cagr 0.116, mdd -0.34, gain 1.45 t 1.53",2026-12-26
+pf_gates_mix,"mix, quarters 1",market,1961 or book start to 2021,"cagr 0.108, mdd -0.32, gain 0.82 t 0.95",2026-12-26
+pf_gates_mix,"trend, quarters 2",market,1961 or book start to 2021,"cagr 0.097, mdd -0.31, gain 0.38 t 0.37",2026-12-26
+pf_gates_mix,"turn, quarters 2",market,1961 or book start to 2021,"cagr 0.106, mdd -0.35, gain 0.42 t 0.50",2026-12-26
+pf_gates_mix,"gate, quarters 2",market,1961 or book start to 2021,"cagr 0.116, mdd -0.34, gain 1.41 t 1.51",2026-12-26
+pf_gates_mix,"mix, quarters 2",market,1961 or book start to 2021,"cagr 0.107, mdd -0.32, gain 0.74 t 0.86",2026-12-26
+pf_gates_mix,"trend, quarters 3",market,1961 or book start to 2021,"cagr 0.098, mdd -0.28, gain 0.44 t 0.43",2026-12-26
+pf_gates_mix,"turn, quarters 3",market,1961 or book start to 2021,"cagr 0.107, mdd -0.32, gain 0.51 t 0.59",2026-12-26
+pf_gates_mix,"gate, quarters 3",market,1961 or book start to 2021,"cagr 0.117, mdd -0.34, gain 1.47 t 1.58",2026-12-26
+pf_gates_mix,"mix, quarters 3",market,1961 or book start to 2021,"cagr 0.108, mdd -0.31, gain 0.81 t 0.94",2026-12-26
+pf_gates_mix,"trend, quarters 4",market,1961 or book start to 2021,"cagr 0.097, mdd -0.31, gain 0.36 t 0.35",2026-12-26
+pf_gates_mix,"turn, quarters 4",market,1961 or book start to 2021,"cagr 0.103, mdd -0.33, gain 0.16 t 0.19",2026-12-26
+pf_gates_mix,"gate, quarters 4",market,1961 or book start to 2021,"cagr 0.117, mdd -0.34, gain 1.47 t 1.57",2026-12-26
+pf_gates_mix,"mix, quarters 4",market,1961 or book start to 2021,"cagr 0.106, mdd -0.32, gain 0.67 t 0.78",2026-12-26
+pf_gates_mix,"trend, one day 1",market,1961 or book start to 2021,"cagr 0.100, mdd -0.32, gain 0.66 t 0.59",2026-12-26
+pf_gates_mix,"turn, one day 1",market,1961 or book start to 2021,"cagr 0.105, mdd -0.34, gain 0.43 t 0.44",2026-12-26
+pf_gates_mix,"gate, one day 1",market,1961 or book start to 2021,"cagr 0.124, mdd -0.34, gain 2.08 t 2.19",2026-12-26
+pf_gates_mix,"mix, one day 1",market,1961 or book start to 2021,"cagr 0.111, mdd -0.32, gain 1.06 t 1.18",2026-12-26
+pf_gates_mix,"trend, one day 2",market,1961 or book start to 2021,"cagr 0.096, mdd -0.36, gain 0.32 t 0.30",2026-12-26
+pf_gates_mix,"turn, one day 2",market,1961 or book start to 2021,"cagr 0.106, mdd -0.34, gain 0.55 t 0.57",2026-12-26
+pf_gates_mix,"gate, one day 2",market,1961 or book start to 2021,"cagr 0.120, mdd -0.34, gain 1.77 t 1.84",2026-12-26
+pf_gates_mix,"mix, one day 2",market,1961 or book start to 2021,"cagr 0.108, mdd -0.34, gain 0.88 t 1.00",2026-12-26
+pf_gates_mix,"trend, one day 3",market,1961 or book start to 2021,"cagr 0.101, mdd -0.32, gain 0.68 t 0.61",2026-12-26
+pf_gates_mix,"turn, one day 3",market,1961 or book start to 2021,"cagr 0.105, mdd -0.34, gain 0.42 t 0.44",2026-12-26
+pf_gates_mix,"gate, one day 3",market,1961 or book start to 2021,"cagr 0.116, mdd -0.34, gain 1.44 t 1.47",2026-12-26
+pf_gates_mix,"mix, one day 3",market,1961 or book start to 2021,"cagr 0.108, mdd -0.32, gain 0.85 t 0.96",2026-12-26
+pf_gates_mix,"trend, one day 4",market,1961 or book start to 2021,"cagr 0.104, mdd -0.34, gain 1.06 t 0.98",2026-12-26
+pf_gates_mix,"turn, one day 4",market,1961 or book start to 2021,"cagr 0.101, mdd -0.38, gain 0.07 t 0.07",2026-12-26
+pf_gates_mix,"gate, one day 4",market,1961 or book start to 2021,"cagr 0.113, mdd -0.34, gain 1.14 t 1.15",2026-12-26
+pf_gates_mix,"mix, one day 4",market,1961 or book start to 2021,"cagr 0.107, mdd -0.34, gain 0.76 t 0.83",2026-12-26
+pf_gates_mix,"trend, one day 5",market,1961 or book start to 2021,"cagr 0.100, mdd -0.32, gain 0.64 t 0.58",2026-12-26
+pf_gates_mix,"turn, one day 5",market,1961 or book start to 2021,"cagr 0.094, mdd -0.49, gain -0.59 t -0.62",2026-12-26
+pf_gates_mix,"gate, one day 5",market,1961 or book start to 2021,"cagr 0.111, mdd -0.34, gain 0.97 t 0.97",2026-12-26
+pf_gates_mix,"mix, one day 5",market,1961 or book start to 2021,"cagr 0.102, mdd -0.32, gain 0.34 t 0.38",2026-12-26
+pf_gates_mix,"trend, one day 6",market,1961 or book start to 2021,"cagr 0.097, mdd -0.32, gain 0.39 t 0.36",2026-12-26
+pf_gates_mix,"turn, one day 6",market,1961 or book start to 2021,"cagr 0.089, mdd -0.46, gain -1.02 t -1.13",2026-12-26
+pf_gates_mix,"gate, one day 6",market,1961 or book start to 2021,"cagr 0.110, mdd -0.34, gain 0.89 t 0.90",2026-12-26
+pf_gates_mix,"mix, one day 6",market,1961 or book start to 2021,"cagr 0.100, mdd -0.32, gain 0.09 t 0.11",2026-12-26
+pf_gates_mix,"trend, one day 7",market,1961 or book start to 2021,"cagr 0.098, mdd -0.33, gain 0.41 t 0.38",2026-12-26
+pf_gates_mix,"turn, one day 7",market,1961 or book start to 2021,"cagr 0.096, mdd -0.40, gain -0.35 t -0.36",2026-12-26
+pf_gates_mix,"gate, one day 7",market,1961 or book start to 2021,"cagr 0.111, mdd -0.34, gain 0.98 t 1.00",2026-12-26
+pf_gates_mix,"mix, one day 7",market,1961 or book start to 2021,"cagr 0.103, mdd -0.32, gain 0.35 t 0.39",2026-12-26
+pf_gates_mix,"trend, one day 8",market,1961 or book start to 2021,"cagr 0.097, mdd -0.33, gain 0.44 t 0.40",2026-12-26
+pf_gates_mix,"turn, one day 8",market,1961 or book start to 2021,"cagr 0.098, mdd -0.42, gain -0.25 t -0.26",2026-12-26
+pf_gates_mix,"gate, one day 8",market,1961 or book start to 2021,"cagr 0.112, mdd -0.34, gain 1.07 t 1.08",2026-12-26
+pf_gates_mix,"mix, one day 8",market,1961 or book start to 2021,"cagr 0.103, mdd -0.32, gain 0.42 t 0.46",2026-12-26
+pf_gates_mix,"trend, one day 9",market,1961 or book start to 2021,"cagr 0.095, mdd -0.32, gain 0.18 t 0.16",2026-12-26
+pf_gates_mix,"turn, one day 9",market,1961 or book start to 2021,"cagr 0.103, mdd -0.38, gain 0.22 t 0.22",2026-12-26
+pf_gates_mix,"gate, one day 9",market,1961 or book start to 2021,"cagr 0.114, mdd -0.34, gain 1.24 t 1.26",2026-12-26
+pf_gates_mix,"mix, one day 9",market,1961 or book start to 2021,"cagr 0.105, mdd -0.32, gain 0.55 t 0.60",2026-12-26
+pf_gates_mix,"trend, one day 10",market,1961 or book start to 2021,"cagr 0.096, mdd -0.32, gain 0.31 t 0.28",2026-12-26
+pf_gates_mix,"turn, one day 10",market,1961 or book start to 2021,"cagr 0.107, mdd -0.33, gain 0.56 t 0.56",2026-12-26
+pf_gates_mix,"gate, one day 10",market,1961 or book start to 2021,"cagr 0.115, mdd -0.34, gain 1.33 t 1.37",2026-12-26
+pf_gates_mix,"mix, one day 10",market,1961 or book start to 2021,"cagr 0.107, mdd -0.32, gain 0.74 t 0.80",2026-12-26
+pf_gates_mix,"trend, one day 11",market,1961 or book start to 2021,"cagr 0.091, mdd -0.32, gain -0.08 t -0.07",2026-12-26
+pf_gates_mix,"turn, one day 11",market,1961 or book start to 2021,"cagr 0.106, mdd -0.32, gain 0.50 t 0.50",2026-12-26
+pf_gates_mix,"gate, one day 11",market,1961 or book start to 2021,"cagr 0.114, mdd -0.34, gain 1.25 t 1.27",2026-12-26
+pf_gates_mix,"mix, one day 11",market,1961 or book start to 2021,"cagr 0.104, mdd -0.32, gain 0.56 t 0.60",2026-12-26
+pf_gates_mix,"trend, one day 12",market,1961 or book start to 2021,"cagr 0.096, mdd -0.30, gain 0.38 t 0.34",2026-12-26
+pf_gates_mix,"turn, one day 12",market,1961 or book start to 2021,"cagr 0.106, mdd -0.35, gain 0.49 t 0.49",2026-12-26
+pf_gates_mix,"gate, one day 12",market,1961 or book start to 2021,"cagr 0.117, mdd -0.34, gain 1.53 t 1.56",2026-12-26
+pf_gates_mix,"mix, one day 12",market,1961 or book start to 2021,"cagr 0.107, mdd -0.30, gain 0.80 t 0.88",2026-12-26
+pf_gates_mix,"trend, one day 13",market,1961 or book start to 2021,"cagr 0.094, mdd -0.31, gain 0.12 t 0.11",2026-12-26
+pf_gates_mix,"turn, one day 13",market,1961 or book start to 2021,"cagr 0.107, mdd -0.40, gain 0.50 t 0.53",2026-12-26
+pf_gates_mix,"gate, one day 13",market,1961 or book start to 2021,"cagr 0.119, mdd -0.34, gain 1.66 t 1.71",2026-12-26
+pf_gates_mix,"mix, one day 13",market,1961 or book start to 2021,"cagr 0.107, mdd -0.32, gain 0.77 t 0.86",2026-12-26
+pf_gates_mix,"trend, one day 14",market,1961 or book start to 2021,"cagr 0.096, mdd -0.32, gain 0.36 t 0.33",2026-12-26
+pf_gates_mix,"turn, one day 14",market,1961 or book start to 2021,"cagr 0.109, mdd -0.33, gain 0.79 t 0.82",2026-12-26
+pf_gates_mix,"gate, one day 14",market,1961 or book start to 2021,"cagr 0.118, mdd -0.34, gain 1.63 t 1.69",2026-12-26
+pf_gates_mix,"mix, one day 14",market,1961 or book start to 2021,"cagr 0.109, mdd -0.31, gain 0.93 t 1.04",2026-12-26
+pf_gates_mix,"trend, one day 15",market,1961 or book start to 2021,"cagr 0.096, mdd -0.33, gain 0.37 t 0.34",2026-12-26
+pf_gates_mix,"turn, one day 15",market,1961 or book start to 2021,"cagr 0.108, mdd -0.33, gain 0.69 t 0.70",2026-12-26
+pf_gates_mix,"gate, one day 15",market,1961 or book start to 2021,"cagr 0.119, mdd -0.34, gain 1.72 t 1.79",2026-12-26
+pf_gates_mix,"mix, one day 15",market,1961 or book start to 2021,"cagr 0.109, mdd -0.33, gain 0.93 t 1.04",2026-12-26
+pf_gates_mix,"trend, one day 16",market,1961 or book start to 2021,"cagr 0.097, mdd -0.34, gain 0.48 t 0.43",2026-12-26
+pf_gates_mix,"turn, one day 16",market,1961 or book start to 2021,"cagr 0.108, mdd -0.38, gain 0.72 t 0.74",2026-12-26
+pf_gates_mix,"gate, one day 16",market,1961 or book start to 2021,"cagr 0.119, mdd -0.34, gain 1.67 t 1.72",2026-12-26
+pf_gates_mix,"mix, one day 16",market,1961 or book start to 2021,"cagr 0.109, mdd -0.34, gain 0.96 t 1.06",2026-12-26
+pf_gates_mix,"trend, one day 17",market,1961 or book start to 2021,"cagr 0.099, mdd -0.34, gain 0.63 t 0.58",2026-12-26
+pf_gates_mix,"turn, one day 17",market,1961 or book start to 2021,"cagr 0.115, mdd -0.40, gain 1.34 t 1.43",2026-12-26
+pf_gates_mix,"gate, one day 17",market,1961 or book start to 2021,"cagr 0.118, mdd -0.34, gain 1.59 t 1.64",2026-12-26
+pf_gates_mix,"mix, one day 17",market,1961 or book start to 2021,"cagr 0.112, mdd -0.34, gain 1.19 t 1.34",2026-12-26
+pf_gates_mix,"trend, one day 18",market,1961 or book start to 2021,"cagr 0.095, mdd -0.34, gain 0.28 t 0.26",2026-12-26
+pf_gates_mix,"turn, one day 18",market,1961 or book start to 2021,"cagr 0.112, mdd -0.36, gain 1.02 t 1.09",2026-12-26
+pf_gates_mix,"gate, one day 18",market,1961 or book start to 2021,"cagr 0.117, mdd -0.34, gain 1.49 t 1.54",2026-12-26
+pf_gates_mix,"mix, one day 18",market,1961 or book start to 2021,"cagr 0.109, mdd -0.34, gain 0.93 t 1.06",2026-12-26
+pf_gates_mix,"trend, one day 19",market,1961 or book start to 2021,"cagr 0.100, mdd -0.32, gain 0.67 t 0.60",2026-12-26
+pf_gates_mix,"turn, one day 19",market,1961 or book start to 2021,"cagr 0.108, mdd -0.36, gain 0.69 t 0.74",2026-12-26
+pf_gates_mix,"gate, one day 19",market,1961 or book start to 2021,"cagr 0.120, mdd -0.34, gain 1.77 t 1.82",2026-12-26
+pf_gates_mix,"mix, one day 19",market,1961 or book start to 2021,"cagr 0.110, mdd -0.33, gain 1.05 t 1.20",2026-12-26
+pf_gates_mix,"trend, one day 20",market,1961 or book start to 2021,"cagr 0.093, mdd -0.34, gain 0.10 t 0.10",2026-12-26
+pf_gates_mix,"turn, one day 20",market,1961 or book start to 2021,"cagr 0.105, mdd -0.37, gain 0.45 t 0.49",2026-12-26
+pf_gates_mix,"gate, one day 20",market,1961 or book start to 2021,"cagr 0.115, mdd -0.34, gain 1.29 t 1.34",2026-12-26
+pf_gates_mix,"mix, one day 20",market,1961 or book start to 2021,"cagr 0.105, mdd -0.34, gain 0.62 t 0.71",2026-12-26
+pf_gates_mix,"trend, one day 0",market,1961 or book start to 2021,"cagr 0.099, mdd -0.32, gain 0.65 t 0.58",2026-12-26
+pf_gates_mix,"turn, one day 0",market,1961 or book start to 2021,"cagr 0.111, mdd -0.34, gain 0.94 t 1.02",2026-12-26
+pf_gates_mix,"gate, one day 0",market,1961 or book start to 2021,"cagr 0.122, mdd -0.34, gain 1.93 t 2.01",2026-12-26
+pf_gates_mix,"mix, one day 0",market,1961 or book start to 2021,"cagr 0.112, mdd -0.32, gain 1.18 t 1.33",2026-12-26
+pf_gates_mix,"trend, quarters 0",W,1961 or book start to 2021,"cagr 0.150, mdd -0.39, gain 1.40 t 1.19",2026-12-26
+pf_gates_mix,"turn, quarters 0",W,1961 or book start to 2021,"cagr 0.160, mdd -0.41, gain 0.87 t 1.01",2026-12-26
+pf_gates_mix,"gate, quarters 0",W,1961 or book start to 2021,"cagr 0.176, mdd -0.43, gain 2.35 t 2.53",2026-12-26
+pf_gates_mix,"mix, quarters 0",W,1961 or book start to 2021,"cagr 0.163, mdd -0.40, gain 1.54 t 1.75",2026-12-26
+pf_gates_mix,"trend, quarters 1",W,1961 or book start to 2021,"cagr 0.151, mdd -0.40, gain 1.48 t 1.25",2026-12-26
+pf_gates_mix,"turn, quarters 1",W,1961 or book start to 2021,"cagr 0.160, mdd -0.42, gain 0.83 t 0.94",2026-12-26
+pf_gates_mix,"gate, quarters 1",W,1961 or book start to 2021,"cagr 0.175, mdd -0.42, gain 2.31 t 2.44",2026-12-26
+pf_gates_mix,"mix, quarters 1",W,1961 or book start to 2021,"cagr 0.163, mdd -0.41, gain 1.54 t 1.73",2026-12-26
+pf_gates_mix,"trend, quarters 2",W,1961 or book start to 2021,"cagr 0.150, mdd -0.40, gain 1.39 t 1.18",2026-12-26
+pf_gates_mix,"turn, quarters 2",W,1961 or book start to 2021,"cagr 0.164, mdd -0.42, gain 1.14 t 1.34",2026-12-26
+pf_gates_mix,"gate, quarters 2",W,1961 or book start to 2021,"cagr 0.175, mdd -0.42, gain 2.26 t 2.42",2026-12-26
+pf_gates_mix,"mix, quarters 2",W,1961 or book start to 2021,"cagr 0.164, mdd -0.41, gain 1.60 t 1.83",2026-12-26
+pf_gates_mix,"trend, quarters 3",W,1961 or book start to 2021,"cagr 0.150, mdd -0.34, gain 1.42 t 1.23",2026-12-26
+pf_gates_mix,"turn, quarters 3",W,1961 or book start to 2021,"cagr 0.162, mdd -0.42, gain 1.07 t 1.23",2026-12-26
+pf_gates_mix,"gate, quarters 3",W,1961 or book start to 2021,"cagr 0.176, mdd -0.42, gain 2.32 t 2.51",2026-12-26
+pf_gates_mix,"mix, quarters 3",W,1961 or book start to 2021,"cagr 0.164, mdd -0.40, gain 1.61 t 1.84",2026-12-26
+pf_gates_mix,"trend, quarters 4",W,1961 or book start to 2021,"cagr 0.146, mdd -0.40, gain 1.10 t 0.94",2026-12-26
+pf_gates_mix,"turn, quarters 4",W,1961 or book start to 2021,"cagr 0.159, mdd -0.43, gain 0.78 t 0.91",2026-12-26
+pf_gates_mix,"gate, quarters 4",W,1961 or book start to 2021,"cagr 0.175, mdd -0.44, gain 2.22 t 2.40",2026-12-26
+pf_gates_mix,"mix, quarters 4",W,1961 or book start to 2021,"cagr 0.161, mdd -0.41, gain 1.37 t 1.57",2026-12-26
+pf_gates_mix,"trend, one day 1",W,1961 or book start to 2021,"cagr 0.149, mdd -0.45, gain 1.37 t 1.07",2026-12-26
+pf_gates_mix,"turn, one day 1",W,1961 or book start to 2021,"cagr 0.157, mdd -0.43, gain 0.69 t 0.70",2026-12-26
+pf_gates_mix,"gate, one day 1",W,1961 or book start to 2021,"cagr 0.183, mdd -0.44, gain 2.87 t 3.06",2026-12-26
+pf_gates_mix,"mix, one day 1",W,1961 or book start to 2021,"cagr 0.164, mdd -0.42, gain 1.65 t 1.80",2026-12-26
+pf_gates_mix,"trend, one day 2",W,1961 or book start to 2021,"cagr 0.151, mdd -0.42, gain 1.57 t 1.24",2026-12-26
+pf_gates_mix,"turn, one day 2",W,1961 or book start to 2021,"cagr 0.157, mdd -0.43, gain 0.74 t 0.76",2026-12-26
+pf_gates_mix,"gate, one day 2",W,1961 or book start to 2021,"cagr 0.183, mdd -0.42, gain 2.85 t 2.92",2026-12-26
+pf_gates_mix,"mix, one day 2",W,1961 or book start to 2021,"cagr 0.165, mdd -0.42, gain 1.72 t 1.91",2026-12-26
+pf_gates_mix,"trend, one day 3",W,1961 or book start to 2021,"cagr 0.155, mdd -0.42, gain 1.84 t 1.43",2026-12-26
+pf_gates_mix,"turn, one day 3",W,1961 or book start to 2021,"cagr 0.158, mdd -0.43, gain 0.83 t 0.88",2026-12-26
+pf_gates_mix,"gate, one day 3",W,1961 or book start to 2021,"cagr 0.175, mdd -0.42, gain 2.27 t 2.30",2026-12-26
+pf_gates_mix,"mix, one day 3",W,1961 or book start to 2021,"cagr 0.164, mdd -0.42, gain 1.65 t 1.82",2026-12-26
+pf_gates_mix,"trend, one day 4",W,1961 or book start to 2021,"cagr 0.159, mdd -0.42, gain 2.24 t 1.81",2026-12-26
+pf_gates_mix,"turn, one day 4",W,1961 or book start to 2021,"cagr 0.154, mdd -0.43, gain 0.48 t 0.49",2026-12-26
+pf_gates_mix,"gate, one day 4",W,1961 or book start to 2021,"cagr 0.171, mdd -0.42, gain 1.99 t 1.95",2026-12-26
+pf_gates_mix,"mix, one day 4",W,1961 or book start to 2021,"cagr 0.163, mdd -0.42, gain 1.57 t 1.67",2026-12-26
+pf_gates_mix,"trend, one day 5",W,1961 or book start to 2021,"cagr 0.153, mdd -0.42, gain 1.63 t 1.30",2026-12-26
+pf_gates_mix,"turn, one day 5",W,1961 or book start to 2021,"cagr 0.148, mdd -0.53, gain -0.10 t -0.11",2026-12-26
+pf_gates_mix,"gate, one day 5",W,1961 or book start to 2021,"cagr 0.169, mdd -0.42, gain 1.79 t 1.76",2026-12-26
+pf_gates_mix,"mix, one day 5",W,1961 or book start to 2021,"cagr 0.158, mdd -0.42, gain 1.11 t 1.21",2026-12-26
+pf_gates_mix,"trend, one day 6",W,1961 or book start to 2021,"cagr 0.148, mdd -0.42, gain 1.25 t 0.99",2026-12-26
+pf_gates_mix,"turn, one day 6",W,1961 or book start to 2021,"cagr 0.146, mdd -0.45, gain -0.34 t -0.37",2026-12-26
+pf_gates_mix,"gate, one day 6",W,1961 or book start to 2021,"cagr 0.166, mdd -0.44, gain 1.57 t 1.55",2026-12-26
+pf_gates_mix,"mix, one day 6",W,1961 or book start to 2021,"cagr 0.155, mdd -0.42, gain 0.83 t 0.93",2026-12-26
+pf_gates_mix,"trend, one day 7",W,1961 or book start to 2021,"cagr 0.152, mdd -0.42, gain 1.50 t 1.19",2026-12-26
+pf_gates_mix,"turn, one day 7",W,1961 or book start to 2021,"cagr 0.155, mdd -0.43, gain 0.53 t 0.53",2026-12-26
+pf_gates_mix,"gate, one day 7",W,1961 or book start to 2021,"cagr 0.170, mdd -0.44, gain 1.84 t 1.84",2026-12-26
+pf_gates_mix,"mix, one day 7",W,1961 or book start to 2021,"cagr 0.160, mdd -0.42, gain 1.30 t 1.39",2026-12-26
+pf_gates_mix,"trend, one day 8",W,1961 or book start to 2021,"cagr 0.151, mdd -0.42, gain 1.53 t 1.20",2026-12-26
+pf_gates_mix,"turn, one day 8",W,1961 or book start to 2021,"cagr 0.160, mdd -0.43, gain 0.92 t 0.93",2026-12-26
+pf_gates_mix,"gate, one day 8",W,1961 or book start to 2021,"cagr 0.169, mdd -0.44, gain 1.88 t 1.87",2026-12-26
+pf_gates_mix,"mix, one day 8",W,1961 or book start to 2021,"cagr 0.161, mdd -0.42, gain 1.45 t 1.54",2026-12-26
+pf_gates_mix,"trend, one day 9",W,1961 or book start to 2021,"cagr 0.146, mdd -0.42, gain 1.07 t 0.83",2026-12-26
+pf_gates_mix,"turn, one day 9",W,1961 or book start to 2021,"cagr 0.162, mdd -0.46, gain 1.09 t 1.08",2026-12-26
+pf_gates_mix,"gate, one day 9",W,1961 or book start to 2021,"cagr 0.172, mdd -0.44, gain 2.08 t 2.10",2026-12-26
+pf_gates_mix,"mix, one day 9",W,1961 or book start to 2021,"cagr 0.161, mdd -0.42, gain 1.42 t 1.48",2026-12-26
+pf_gates_mix,"trend, one day 10",W,1961 or book start to 2021,"cagr 0.151, mdd -0.42, gain 1.54 t 1.21",2026-12-26
+pf_gates_mix,"turn, one day 10",W,1961 or book start to 2021,"cagr 0.165, mdd -0.42, gain 1.33 t 1.32",2026-12-26
+pf_gates_mix,"gate, one day 10",W,1961 or book start to 2021,"cagr 0.177, mdd -0.44, gain 2.43 t 2.53",2026-12-26
+pf_gates_mix,"mix, one day 10",W,1961 or book start to 2021,"cagr 0.165, mdd -0.42, gain 1.77 t 1.88",2026-12-26
+pf_gates_mix,"trend, one day 11",W,1961 or book start to 2021,"cagr 0.144, mdd -0.42, gain 1.02 t 0.78",2026-12-26
+pf_gates_mix,"turn, one day 11",W,1961 or book start to 2021,"cagr 0.162, mdd -0.43, gain 1.11 t 1.09",2026-12-26
+pf_gates_mix,"gate, one day 11",W,1961 or book start to 2021,"cagr 0.174, mdd -0.44, gain 2.24 t 2.25",2026-12-26
+pf_gates_mix,"mix, one day 11",W,1961 or book start to 2021,"cagr 0.161, mdd -0.42, gain 1.46 t 1.52",2026-12-26
+pf_gates_mix,"trend, one day 12",W,1961 or book start to 2021,"cagr 0.149, mdd -0.32, gain 1.44 t 1.08",2026-12-26
+pf_gates_mix,"turn, one day 12",W,1961 or book start to 2021,"cagr 0.163, mdd -0.43, gain 1.14 t 1.12",2026-12-26
+pf_gates_mix,"gate, one day 12",W,1961 or book start to 2021,"cagr 0.177, mdd -0.42, gain 2.53 t 2.51",2026-12-26
+pf_gates_mix,"mix, one day 12",W,1961 or book start to 2021,"cagr 0.165, mdd -0.34, gain 1.71 t 1.79",2026-12-26
+pf_gates_mix,"trend, one day 13",W,1961 or book start to 2021,"cagr 0.146, mdd -0.34, gain 1.15 t 0.89",2026-12-26
+pf_gates_mix,"turn, one day 13",W,1961 or book start to 2021,"cagr 0.167, mdd -0.43, gain 1.41 t 1.43",2026-12-26
+pf_gates_mix,"gate, one day 13",W,1961 or book start to 2021,"cagr 0.179, mdd -0.44, gain 2.60 t 2.64",2026-12-26
+pf_gates_mix,"mix, one day 13",W,1961 or book start to 2021,"cagr 0.165, mdd -0.39, gain 1.73 t 1.85",2026-12-26
+pf_gates_mix,"trend, one day 14",W,1961 or book start to 2021,"cagr 0.148, mdd -0.36, gain 1.34 t 1.05",2026-12-26
+pf_gates_mix,"turn, one day 14",W,1961 or book start to 2021,"cagr 0.163, mdd -0.39, gain 1.14 t 1.12",2026-12-26
+pf_gates_mix,"gate, one day 14",W,1961 or book start to 2021,"cagr 0.178, mdd -0.44, gain 2.56 t 2.66",2026-12-26
+pf_gates_mix,"mix, one day 14",W,1961 or book start to 2021,"cagr 0.165, mdd -0.37, gain 1.69 t 1.80",2026-12-26
+pf_gates_mix,"trend, one day 15",W,1961 or book start to 2021,"cagr 0.148, mdd -0.34, gain 1.43 t 1.11",2026-12-26
+pf_gates_mix,"turn, one day 15",W,1961 or book start to 2021,"cagr 0.162, mdd -0.41, gain 1.08 t 1.04",2026-12-26
+pf_gates_mix,"gate, one day 15",W,1961 or book start to 2021,"cagr 0.178, mdd -0.44, gain 2.54 t 2.62",2026-12-26
+pf_gates_mix,"mix, one day 15",W,1961 or book start to 2021,"cagr 0.164, mdd -0.34, gain 1.69 t 1.80",2026-12-26
+pf_gates_mix,"trend, one day 16",W,1961 or book start to 2021,"cagr 0.141, mdd -0.40, gain 0.76 t 0.58",2026-12-26
+pf_gates_mix,"turn, one day 16",W,1961 or book start to 2021,"cagr 0.168, mdd -0.43, gain 1.65 t 1.66",2026-12-26
+pf_gates_mix,"gate, one day 16",W,1961 or book start to 2021,"cagr 0.174, mdd -0.44, gain 2.22 t 2.30",2026-12-26
+pf_gates_mix,"mix, one day 16",W,1961 or book start to 2021,"cagr 0.162, mdd -0.39, gain 1.55 t 1.67",2026-12-26
+pf_gates_mix,"trend, one day 17",W,1961 or book start to 2021,"cagr 0.146, mdd -0.42, gain 1.17 t 0.91",2026-12-26
+pf_gates_mix,"turn, one day 17",W,1961 or book start to 2021,"cagr 0.171, mdd -0.42, gain 1.85 t 1.89",2026-12-26
+pf_gates_mix,"gate, one day 17",W,1961 or book start to 2021,"cagr 0.172, mdd -0.44, gain 2.05 t 2.09",2026-12-26
+pf_gates_mix,"mix, one day 17",W,1961 or book start to 2021,"cagr 0.164, mdd -0.40, gain 1.69 t 1.82",2026-12-26
+pf_gates_mix,"trend, one day 18",W,1961 or book start to 2021,"cagr 0.145, mdd -0.44, gain 1.03 t 0.79",2026-12-26
+pf_gates_mix,"turn, one day 18",W,1961 or book start to 2021,"cagr 0.166, mdd -0.42, gain 1.40 t 1.44",2026-12-26
+pf_gates_mix,"gate, one day 18",W,1961 or book start to 2021,"cagr 0.176, mdd -0.42, gain 2.31 t 2.37",2026-12-26
+pf_gates_mix,"mix, one day 18",W,1961 or book start to 2021,"cagr 0.164, mdd -0.42, gain 1.59 t 1.72",2026-12-26
+pf_gates_mix,"trend, one day 19",W,1961 or book start to 2021,"cagr 0.148, mdd -0.42, gain 1.29 t 0.96",2026-12-26
+pf_gates_mix,"turn, one day 19",W,1961 or book start to 2021,"cagr 0.157, mdd -0.45, gain 0.60 t 0.62",2026-12-26
+pf_gates_mix,"gate, one day 19",W,1961 or book start to 2021,"cagr 0.178, mdd -0.42, gain 2.59 t 2.57",2026-12-26
+pf_gates_mix,"mix, one day 19",W,1961 or book start to 2021,"cagr 0.163, mdd -0.42, gain 1.50 t 1.62",2026-12-26
+pf_gates_mix,"trend, one day 20",W,1961 or book start to 2021,"cagr 0.140, mdd -0.47, gain 0.66 t 0.51",2026-12-26
+pf_gates_mix,"turn, one day 20",W,1961 or book start to 2021,"cagr 0.157, mdd -0.48, gain 0.65 t 0.68",2026-12-26
+pf_gates_mix,"gate, one day 20",W,1961 or book start to 2021,"cagr 0.172, mdd -0.44, gain 1.98 t 2.06",2026-12-26
+pf_gates_mix,"mix, one day 20",W,1961 or book start to 2021,"cagr 0.158, mdd -0.45, gain 1.10 t 1.21",2026-12-26
+pf_gates_mix,"trend, one day 0",W,1961 or book start to 2021,"cagr 0.144, mdd -0.42, gain 1.00 t 0.78",2026-12-26
+pf_gates_mix,"turn, one day 0",W,1961 or book start to 2021,"cagr 0.163, mdd -0.48, gain 1.15 t 1.26",2026-12-26
+pf_gates_mix,"gate, one day 0",W,1961 or book start to 2021,"cagr 0.180, mdd -0.44, gain 2.66 t 2.80",2026-12-26
+pf_gates_mix,"mix, one day 0",W,1961 or book start to 2021,"cagr 0.164, mdd -0.42, gain 1.61 t 1.79",2026-12-26
+pf_gates_mix,"trend, quarters 0",N5,1961 or book start to 2021,"cagr 0.217, mdd -0.41, gain -0.74 t -0.26",2026-12-26
+pf_gates_mix,"turn, quarters 0",N5,1961 or book start to 2021,"cagr 0.243, mdd -0.42, gain -1.31 t -0.67",2026-12-26
+pf_gates_mix,"gate, quarters 0",N5,1961 or book start to 2021,"cagr 0.272, mdd -0.41, gain 1.65 t 0.82",2026-12-26
+pf_gates_mix,"mix, quarters 0",N5,1961 or book start to 2021,"cagr 0.245, mdd -0.40, gain -0.13 t -0.07",2026-12-26
+pf_gates_mix,"trend, quarters 1",N5,1961 or book start to 2021,"cagr 0.226, mdd -0.37, gain -0.15 t -0.05",2026-12-26
+pf_gates_mix,"turn, quarters 1",N5,1961 or book start to 2021,"cagr 0.246, mdd -0.39, gain -1.08 t -0.55",2026-12-26
+pf_gates_mix,"gate, quarters 1",N5,1961 or book start to 2021,"cagr 0.280, mdd -0.39, gain 2.23 t 1.08",2026-12-26
+pf_gates_mix,"mix, quarters 1",N5,1961 or book start to 2021,"cagr 0.252, mdd -0.38, gain 0.34 t 0.17",2026-12-26
+pf_gates_mix,"trend, quarters 2",N5,1961 or book start to 2021,"cagr 0.227, mdd -0.39, gain -0.10 t -0.04",2026-12-26
+pf_gates_mix,"turn, quarters 2",N5,1961 or book start to 2021,"cagr 0.263, mdd -0.39, gain 0.31 t 0.17",2026-12-26
+pf_gates_mix,"gate, quarters 2",N5,1961 or book start to 2021,"cagr 0.282, mdd -0.39, gain 2.45 t 1.19",2026-12-26
+pf_gates_mix,"mix, quarters 2",N5,1961 or book start to 2021,"cagr 0.259, mdd -0.39, gain 0.89 t 0.46",2026-12-26
+pf_gates_mix,"trend, quarters 3",N5,1961 or book start to 2021,"cagr 0.206, mdd -0.42, gain -1.80 t -0.65",2026-12-26
+pf_gates_mix,"turn, quarters 3",N5,1961 or book start to 2021,"cagr 0.244, mdd -0.40, gain -1.20 t -0.63",2026-12-26
+pf_gates_mix,"gate, quarters 3",N5,1961 or book start to 2021,"cagr 0.276, mdd -0.42, gain 1.89 t 0.94",2026-12-26
+pf_gates_mix,"mix, quarters 3",N5,1961 or book start to 2021,"cagr 0.243, mdd -0.41, gain -0.37 t -0.19",2026-12-26
+pf_gates_mix,"trend, quarters 4",N5,1961 or book start to 2021,"cagr 0.210, mdd -0.38, gain -1.27 t -0.44",2026-12-26
+pf_gates_mix,"turn, quarters 4",N5,1961 or book start to 2021,"cagr 0.241, mdd -0.43, gain -1.43 t -0.70",2026-12-26
+pf_gates_mix,"gate, quarters 4",N5,1961 or book start to 2021,"cagr 0.278, mdd -0.39, gain 2.14 t 1.04",2026-12-26
+pf_gates_mix,"mix, quarters 4",N5,1961 or book start to 2021,"cagr 0.244, mdd -0.39, gain -0.18 t -0.09",2026-12-26
+pf_gates_mix,"trend, one day 1",N5,1961 or book start to 2021,"cagr 0.215, mdd -0.39, gain -0.46 t -0.15",2026-12-26
+pf_gates_mix,"turn, one day 1",N5,1961 or book start to 2021,"cagr 0.255, mdd -0.45, gain -0.23 t -0.11",2026-12-26
+pf_gates_mix,"gate, one day 1",N5,1961 or book start to 2021,"cagr 0.287, mdd -0.39, gain 2.74 t 1.27",2026-12-26
+pf_gates_mix,"mix, one day 1",N5,1961 or book start to 2021,"cagr 0.254, mdd -0.39, gain 0.68 t 0.32",2026-12-26
+pf_gates_mix,"trend, one day 2",N5,1961 or book start to 2021,"cagr 0.191, mdd -0.40, gain -3.06 t -1.00",2026-12-26
+pf_gates_mix,"turn, one day 2",N5,1961 or book start to 2021,"cagr 0.260, mdd -0.41, gain -0.05 t -0.02",2026-12-26
+pf_gates_mix,"gate, one day 2",N5,1961 or book start to 2021,"cagr 0.277, mdd -0.40, gain 1.95 t 0.89",2026-12-26
+pf_gates_mix,"mix, one day 2",N5,1961 or book start to 2021,"cagr 0.244, mdd -0.39, gain -0.39 t -0.20",2026-12-26
+pf_gates_mix,"trend, one day 3",N5,1961 or book start to 2021,"cagr 0.210, mdd -0.42, gain -1.23 t -0.40",2026-12-26
+pf_gates_mix,"turn, one day 3",N5,1961 or book start to 2021,"cagr 0.237, mdd -0.39, gain -1.35 t -0.57",2026-12-26
+pf_gates_mix,"gate, one day 3",N5,1961 or book start to 2021,"cagr 0.274, mdd -0.42, gain 1.73 t 0.79",2026-12-26
+pf_gates_mix,"mix, one day 3",N5,1961 or book start to 2021,"cagr 0.242, mdd -0.39, gain -0.28 t -0.14",2026-12-26
+pf_gates_mix,"trend, one day 4",N5,1961 or book start to 2021,"cagr 0.239, mdd -0.39, gain 0.87 t 0.29",2026-12-26
+pf_gates_mix,"turn, one day 4",N5,1961 or book start to 2021,"cagr 0.227, mdd -0.41, gain -2.15 t -0.83",2026-12-26
+pf_gates_mix,"gate, one day 4",N5,1961 or book start to 2021,"cagr 0.272, mdd -0.39, gain 1.73 t 0.71",2026-12-26
+pf_gates_mix,"mix, one day 4",N5,1961 or book start to 2021,"cagr 0.248, mdd -0.39, gain 0.15 t 0.07",2026-12-26
+pf_gates_mix,"trend, one day 5",N5,1961 or book start to 2021,"cagr 0.249, mdd -0.39, gain 1.75 t 0.58",2026-12-26
+pf_gates_mix,"turn, one day 5",N5,1961 or book start to 2021,"cagr 0.227, mdd -0.48, gain -2.16 t -0.85",2026-12-26
+pf_gates_mix,"gate, one day 5",N5,1961 or book start to 2021,"cagr 0.276, mdd -0.39, gain 2.04 t 0.84",2026-12-26
+pf_gates_mix,"mix, one day 5",N5,1961 or book start to 2021,"cagr 0.252, mdd -0.39, gain 0.54 t 0.24",2026-12-26
+pf_gates_mix,"trend, one day 6",N5,1961 or book start to 2021,"cagr 0.222, mdd -0.39, gain 0.06 t 0.02",2026-12-26
+pf_gates_mix,"turn, one day 6",N5,1961 or book start to 2021,"cagr 0.216, mdd -0.50, gain -3.18 t -1.26",2026-12-26
+pf_gates_mix,"gate, one day 6",N5,1961 or book start to 2021,"cagr 0.267, mdd -0.39, gain 1.68 t 0.68",2026-12-26
+pf_gates_mix,"mix, one day 6",N5,1961 or book start to 2021,"cagr 0.237, mdd -0.39, gain -0.48 t -0.21",2026-12-26
+pf_gates_mix,"trend, one day 7",N5,1961 or book start to 2021,"cagr 0.248, mdd -0.39, gain 1.81 t 0.57",2026-12-26
+pf_gates_mix,"turn, one day 7",N5,1961 or book start to 2021,"cagr 0.226, mdd -0.43, gain -2.35 t -0.95",2026-12-26
+pf_gates_mix,"gate, one day 7",N5,1961 or book start to 2021,"cagr 0.280, mdd -0.39, gain 2.27 t 1.08",2026-12-26
+pf_gates_mix,"mix, one day 7",N5,1961 or book start to 2021,"cagr 0.254, mdd -0.40, gain 0.58 t 0.27",2026-12-26
+pf_gates_mix,"trend, one day 8",N5,1961 or book start to 2021,"cagr 0.269, mdd -0.39, gain 3.30 t 1.19",2026-12-26
+pf_gates_mix,"turn, one day 8",N5,1961 or book start to 2021,"cagr 0.250, mdd -0.41, gain -0.70 t -0.31",2026-12-26
+pf_gates_mix,"gate, one day 8",N5,1961 or book start to 2021,"cagr 0.285, mdd -0.39, gain 2.85 t 1.35",2026-12-26
+pf_gates_mix,"mix, one day 8",N5,1961 or book start to 2021,"cagr 0.270, mdd -0.39, gain 1.82 t 0.87",2026-12-26
+pf_gates_mix,"trend, one day 9",N5,1961 or book start to 2021,"cagr 0.234, mdd -0.39, gain 0.59 t 0.20",2026-12-26
+pf_gates_mix,"turn, one day 9",N5,1961 or book start to 2021,"cagr 0.246, mdd -0.39, gain -0.95 t -0.42",2026-12-26
+pf_gates_mix,"gate, one day 9",N5,1961 or book start to 2021,"cagr 0.281, mdd -0.39, gain 2.37 t 1.11",2026-12-26
+pf_gates_mix,"mix, one day 9",N5,1961 or book start to 2021,"cagr 0.256, mdd -0.37, gain 0.67 t 0.32",2026-12-26
+pf_gates_mix,"trend, one day 10",N5,1961 or book start to 2021,"cagr 0.212, mdd -0.46, gain -0.91 t -0.29",2026-12-26
+pf_gates_mix,"turn, one day 10",N5,1961 or book start to 2021,"cagr 0.245, mdd -0.39, gain -0.90 t -0.41",2026-12-26
+pf_gates_mix,"gate, one day 10",N5,1961 or book start to 2021,"cagr 0.269, mdd -0.46, gain 1.58 t 0.75",2026-12-26
+pf_gates_mix,"mix, one day 10",N5,1961 or book start to 2021,"cagr 0.244, mdd -0.42, gain -0.07 t -0.04",2026-12-26
+pf_gates_mix,"trend, one day 11",N5,1961 or book start to 2021,"cagr 0.194, mdd -0.41, gain -2.69 t -0.87",2026-12-26
+pf_gates_mix,"turn, one day 11",N5,1961 or book start to 2021,"cagr 0.250, mdd -0.42, gain -0.58 t -0.27",2026-12-26
+pf_gates_mix,"gate, one day 11",N5,1961 or book start to 2021,"cagr 0.274, mdd -0.41, gain 1.86 t 0.89",2026-12-26
+pf_gates_mix,"mix, one day 11",N5,1961 or book start to 2021,"cagr 0.241, mdd -0.41, gain -0.47 t -0.22",2026-12-26
+pf_gates_mix,"trend, one day 12",N5,1961 or book start to 2021,"cagr 0.177, mdd -0.49, gain -4.10 t -1.31",2026-12-26
+pf_gates_mix,"turn, one day 12",N5,1961 or book start to 2021,"cagr 0.233, mdd -0.46, gain -1.91 t -0.75",2026-12-26
+pf_gates_mix,"gate, one day 12",N5,1961 or book start to 2021,"cagr 0.266, mdd -0.49, gain 0.98 t 0.48",2026-12-26
+pf_gates_mix,"mix, one day 12",N5,1961 or book start to 2021,"cagr 0.227, mdd -0.48, gain -1.68 t -0.74",2026-12-26
+pf_gates_mix,"trend, one day 13",N5,1961 or book start to 2021,"cagr 0.193, mdd -0.44, gain -3.16 t -1.00",2026-12-26
+pf_gates_mix,"turn, one day 13",N5,1961 or book start to 2021,"cagr 0.269, mdd -0.39, gain 0.81 t 0.42",2026-12-26
+pf_gates_mix,"gate, one day 13",N5,1961 or book start to 2021,"cagr 0.274, mdd -0.44, gain 1.74 t 0.85",2026-12-26
+pf_gates_mix,"mix, one day 13",N5,1961 or book start to 2021,"cagr 0.246, mdd -0.42, gain -0.20 t -0.10",2026-12-26
+pf_gates_mix,"trend, one day 14",N5,1961 or book start to 2021,"cagr 0.210, mdd -0.42, gain -1.36 t -0.44",2026-12-26
+pf_gates_mix,"turn, one day 14",N5,1961 or book start to 2021,"cagr 0.236, mdd -0.47, gain -1.79 t -0.70",2026-12-26
+pf_gates_mix,"gate, one day 14",N5,1961 or book start to 2021,"cagr 0.279, mdd -0.42, gain 2.14 t 1.03",2026-12-26
+pf_gates_mix,"mix, one day 14",N5,1961 or book start to 2021,"cagr 0.243, mdd -0.42, gain -0.34 t -0.15",2026-12-26
+pf_gates_mix,"trend, one day 15",N5,1961 or book start to 2021,"cagr 0.191, mdd -0.46, gain -2.61 t -0.83",2026-12-26
+pf_gates_mix,"turn, one day 15",N5,1961 or book start to 2021,"cagr 0.230, mdd -0.46, gain -2.29 t -0.91",2026-12-26
+pf_gates_mix,"gate, one day 15",N5,1961 or book start to 2021,"cagr 0.266, mdd -0.46, gain 1.08 t 0.53",2026-12-26
+pf_gates_mix,"mix, one day 15",N5,1961 or book start to 2021,"cagr 0.230, mdd -0.45, gain -1.27 t -0.57",2026-12-26
+pf_gates_mix,"trend, one day 16",N5,1961 or book start to 2021,"cagr 0.201, mdd -0.41, gain -1.97 t -0.62",2026-12-26
+pf_gates_mix,"turn, one day 16",N5,1961 or book start to 2021,"cagr 0.236, mdd -0.41, gain -1.71 t -0.66",2026-12-26
+pf_gates_mix,"gate, one day 16",N5,1961 or book start to 2021,"cagr 0.279, mdd -0.41, gain 2.28 t 1.11",2026-12-26
+pf_gates_mix,"mix, one day 16",N5,1961 or book start to 2021,"cagr 0.240, mdd -0.41, gain -0.46 t -0.20",2026-12-26
+pf_gates_mix,"trend, one day 17",N5,1961 or book start to 2021,"cagr 0.198, mdd -0.41, gain -1.85 t -0.61",2026-12-26
+pf_gates_mix,"turn, one day 17",N5,1961 or book start to 2021,"cagr 0.251, mdd -0.39, gain -0.49 t -0.21",2026-12-26
+pf_gates_mix,"gate, one day 17",N5,1961 or book start to 2021,"cagr 0.280, mdd -0.41, gain 2.36 t 1.13",2026-12-26
+pf_gates_mix,"mix, one day 17",N5,1961 or book start to 2021,"cagr 0.245, mdd -0.39, gain 0.00 t 0.00",2026-12-26
+pf_gates_mix,"trend, one day 18",N5,1961 or book start to 2021,"cagr 0.231, mdd -0.39, gain 0.69 t 0.23",2026-12-26
+pf_gates_mix,"turn, one day 18",N5,1961 or book start to 2021,"cagr 0.293, mdd -0.39, gain 2.47 t 1.29",2026-12-26
+pf_gates_mix,"gate, one day 18",N5,1961 or book start to 2021,"cagr 0.294, mdd -0.39, gain 3.49 t 1.59",2026-12-26
+pf_gates_mix,"mix, one day 18",N5,1961 or book start to 2021,"cagr 0.275, mdd -0.39, gain 2.21 t 1.07",2026-12-26
+pf_gates_mix,"trend, one day 19",N5,1961 or book start to 2021,"cagr 0.212, mdd -0.41, gain -0.68 t -0.22",2026-12-26
+pf_gates_mix,"turn, one day 19",N5,1961 or book start to 2021,"cagr 0.269, mdd -0.39, gain 0.57 t 0.30",2026-12-26
+pf_gates_mix,"gate, one day 19",N5,1961 or book start to 2021,"cagr 0.285, mdd -0.39, gain 2.68 t 1.24",2026-12-26
+pf_gates_mix,"mix, one day 19",N5,1961 or book start to 2021,"cagr 0.257, mdd -0.39, gain 0.86 t 0.41",2026-12-26
+pf_gates_mix,"trend, one day 20",N5,1961 or book start to 2021,"cagr 0.211, mdd -0.39, gain -0.76 t -0.25",2026-12-26
+pf_gates_mix,"turn, one day 20",N5,1961 or book start to 2021,"cagr 0.272, mdd -0.39, gain 0.84 t 0.51",2026-12-26
+pf_gates_mix,"gate, one day 20",N5,1961 or book start to 2021,"cagr 0.284, mdd -0.39, gain 2.62 t 1.20",2026-12-26
+pf_gates_mix,"mix, one day 20",N5,1961 or book start to 2021,"cagr 0.258, mdd -0.39, gain 0.90 t 0.46",2026-12-26
+pf_gates_mix,"trend, one day 0",N5,1961 or book start to 2021,"cagr 0.207, mdd -0.44, gain -1.19 t -0.39",2026-12-26
+pf_gates_mix,"turn, one day 0",N5,1961 or book start to 2021,"cagr 0.264, mdd -0.41, gain 0.13 t 0.07",2026-12-26
+pf_gates_mix,"gate, one day 0",N5,1961 or book start to 2021,"cagr 0.275, mdd -0.44, gain 1.89 t 0.95",2026-12-26
+pf_gates_mix,"mix, one day 0",N5,1961 or book start to 2021,"cagr 0.250, mdd -0.42, gain 0.28 t 0.14",2026-12-26
+pf_gates_mix,"trend, quarters 0",S5,1961 or book start to 2021,"cagr 0.177, mdd -0.29, gain 3.42 t 1.22",2026-12-26
+pf_gates_mix,"turn, quarters 0",S5,1961 or book start to 2021,"cagr 0.168, mdd -0.39, gain 1.24 t 0.56",2026-12-26
+pf_gates_mix,"gate, quarters 0",S5,1961 or book start to 2021,"cagr 0.209, mdd -0.32, gain 5.04 t 1.98",2026-12-26
+pf_gates_mix,"mix, quarters 0",S5,1961 or book start to 2021,"cagr 0.186, mdd -0.31, gain 3.23 t 1.39",2026-12-26
+pf_gates_mix,"trend, quarters 1",S5,1961 or book start to 2021,"cagr 0.176, mdd -0.32, gain 3.19 t 1.12",2026-12-26
+pf_gates_mix,"turn, quarters 1",S5,1961 or book start to 2021,"cagr 0.168, mdd -0.39, gain 1.30 t 0.57",2026-12-26
+pf_gates_mix,"gate, quarters 1",S5,1961 or book start to 2021,"cagr 0.211, mdd -0.32, gain 5.19 t 2.03",2026-12-26
+pf_gates_mix,"mix, quarters 1",S5,1961 or book start to 2021,"cagr 0.186, mdd -0.33, gain 3.23 t 1.39",2026-12-26
+pf_gates_mix,"trend, quarters 2",S5,1961 or book start to 2021,"cagr 0.163, mdd -0.33, gain 2.23 t 0.79",2026-12-26
+pf_gates_mix,"turn, quarters 2",S5,1961 or book start to 2021,"cagr 0.162, mdd -0.40, gain 0.81 t 0.39",2026-12-26
+pf_gates_mix,"gate, quarters 2",S5,1961 or book start to 2021,"cagr 0.204, mdd -0.33, gain 4.61 t 1.81",2026-12-26
+pf_gates_mix,"mix, quarters 2",S5,1961 or book start to 2021,"cagr 0.178, mdd -0.33, gain 2.55 t 1.12",2026-12-26
+pf_gates_mix,"trend, quarters 3",S5,1961 or book start to 2021,"cagr 0.159, mdd -0.36, gain 1.83 t 0.66",2026-12-26
+pf_gates_mix,"turn, quarters 3",S5,1961 or book start to 2021,"cagr 0.159, mdd -0.39, gain 0.60 t 0.28",2026-12-26
+pf_gates_mix,"gate, quarters 3",S5,1961 or book start to 2021,"cagr 0.204, mdd -0.33, gain 4.61 t 1.81",2026-12-26
+pf_gates_mix,"mix, quarters 3",S5,1961 or book start to 2021,"cagr 0.175, mdd -0.35, gain 2.35 t 1.03",2026-12-26
+pf_gates_mix,"trend, quarters 4",S5,1961 or book start to 2021,"cagr 0.168, mdd -0.34, gain 2.67 t 0.96",2026-12-26
+pf_gates_mix,"turn, quarters 4",S5,1961 or book start to 2021,"cagr 0.171, mdd -0.38, gain 1.58 t 0.72",2026-12-26
+pf_gates_mix,"gate, quarters 4",S5,1961 or book start to 2021,"cagr 0.206, mdd -0.32, gain 4.80 t 1.90",2026-12-26
+pf_gates_mix,"mix, quarters 4",S5,1961 or book start to 2021,"cagr 0.183, mdd -0.34, gain 3.02 t 1.31",2026-12-26
+pf_gates_mix,"trend, one day 1",S5,1961 or book start to 2021,"cagr 0.165, mdd -0.38, gain 2.39 t 0.80",2026-12-26
+pf_gates_mix,"turn, one day 1",S5,1961 or book start to 2021,"cagr 0.143, mdd -0.50, gain -0.71 t -0.29",2026-12-26
+pf_gates_mix,"gate, one day 1",S5,1961 or book start to 2021,"cagr 0.215, mdd -0.32, gain 5.49 t 2.12",2026-12-26
+pf_gates_mix,"mix, one day 1",S5,1961 or book start to 2021,"cagr 0.176, mdd -0.35, gain 2.39 t 1.03",2026-12-26
+pf_gates_mix,"trend, one day 2",S5,1961 or book start to 2021,"cagr 0.157, mdd -0.50, gain 1.81 t 0.60",2026-12-26
+pf_gates_mix,"turn, one day 2",S5,1961 or book start to 2021,"cagr 0.125, mdd -0.47, gain -2.10 t -0.79",2026-12-26
+pf_gates_mix,"gate, one day 2",S5,1961 or book start to 2021,"cagr 0.215, mdd -0.35, gain 5.62 t 2.08",2026-12-26
+pf_gates_mix,"mix, one day 2",S5,1961 or book start to 2021,"cagr 0.167, mdd -0.42, gain 1.78 t 0.76",2026-12-26
+pf_gates_mix,"trend, one day 3",S5,1961 or book start to 2021,"cagr 0.177, mdd -0.31, gain 3.42 t 1.13",2026-12-26
+pf_gates_mix,"turn, one day 3",S5,1961 or book start to 2021,"cagr 0.124, mdd -0.52, gain -2.17 t -0.86",2026-12-26
+pf_gates_mix,"gate, one day 3",S5,1961 or book start to 2021,"cagr 0.214, mdd -0.35, gain 5.44 t 2.13",2026-12-26
+pf_gates_mix,"mix, one day 3",S5,1961 or book start to 2021,"cagr 0.174, mdd -0.32, gain 2.23 t 0.99",2026-12-26
+pf_gates_mix,"trend, one day 4",S5,1961 or book start to 2021,"cagr 0.178, mdd -0.34, gain 3.36 t 1.17",2026-12-26
+pf_gates_mix,"turn, one day 4",S5,1961 or book start to 2021,"cagr 0.161, mdd -0.39, gain 0.80 t 0.31",2026-12-26
+pf_gates_mix,"gate, one day 4",S5,1961 or book start to 2021,"cagr 0.209, mdd -0.32, gain 5.00 t 1.92",2026-12-26
+pf_gates_mix,"mix, one day 4",S5,1961 or book start to 2021,"cagr 0.184, mdd -0.35, gain 3.05 t 1.27",2026-12-26
+pf_gates_mix,"trend, one day 5",S5,1961 or book start to 2021,"cagr 0.189, mdd -0.31, gain 4.25 t 1.44",2026-12-26
+pf_gates_mix,"turn, one day 5",S5,1961 or book start to 2021,"cagr 0.165, mdd -0.39, gain 1.23 t 0.46",2026-12-26
+pf_gates_mix,"gate, one day 5",S5,1961 or book start to 2021,"cagr 0.209, mdd -0.32, gain 4.97 t 1.95",2026-12-26
+pf_gates_mix,"mix, one day 5",S5,1961 or book start to 2021,"cagr 0.190, mdd -0.31, gain 3.48 t 1.46",2026-12-26
+pf_gates_mix,"trend, one day 6",S5,1961 or book start to 2021,"cagr 0.183, mdd -0.34, gain 3.76 t 1.27",2026-12-26
+pf_gates_mix,"turn, one day 6",S5,1961 or book start to 2021,"cagr 0.165, mdd -0.39, gain 1.22 t 0.47",2026-12-26
+pf_gates_mix,"gate, one day 6",S5,1961 or book start to 2021,"cagr 0.207, mdd -0.33, gain 4.90 t 1.93",2026-12-26
+pf_gates_mix,"mix, one day 6",S5,1961 or book start to 2021,"cagr 0.187, mdd -0.33, gain 3.30 t 1.40",2026-12-26
+pf_gates_mix,"trend, one day 7",S5,1961 or book start to 2021,"cagr 0.182, mdd -0.34, gain 3.84 t 1.29",2026-12-26
+pf_gates_mix,"turn, one day 7",S5,1961 or book start to 2021,"cagr 0.161, mdd -0.39, gain 0.91 t 0.36",2026-12-26
+pf_gates_mix,"gate, one day 7",S5,1961 or book start to 2021,"cagr 0.207, mdd -0.33, gain 4.89 t 1.91",2026-12-26
+pf_gates_mix,"mix, one day 7",S5,1961 or book start to 2021,"cagr 0.186, mdd -0.32, gain 3.21 t 1.38",2026-12-26
+pf_gates_mix,"trend, one day 8",S5,1961 or book start to 2021,"cagr 0.170, mdd -0.36, gain 3.03 t 1.00",2026-12-26
+pf_gates_mix,"turn, one day 8",S5,1961 or book start to 2021,"cagr 0.180, mdd -0.39, gain 2.40 t 0.90",2026-12-26
+pf_gates_mix,"gate, one day 8",S5,1961 or book start to 2021,"cagr 0.199, mdd -0.33, gain 4.36 t 1.65",2026-12-26
+pf_gates_mix,"mix, one day 8",S5,1961 or book start to 2021,"cagr 0.185, mdd -0.33, gain 3.27 t 1.32",2026-12-26
+pf_gates_mix,"trend, one day 9",S5,1961 or book start to 2021,"cagr 0.175, mdd -0.33, gain 3.38 t 1.09",2026-12-26
+pf_gates_mix,"turn, one day 9",S5,1961 or book start to 2021,"cagr 0.176, mdd -0.40, gain 2.05 t 0.78",2026-12-26
+pf_gates_mix,"gate, one day 9",S5,1961 or book start to 2021,"cagr 0.209, mdd -0.32, gain 5.03 t 1.91",2026-12-26
+pf_gates_mix,"mix, one day 9",S5,1961 or book start to 2021,"cagr 0.189, mdd -0.33, gain 3.49 t 1.41",2026-12-26
+pf_gates_mix,"trend, one day 10",S5,1961 or book start to 2021,"cagr 0.190, mdd -0.30, gain 4.81 t 1.52",2026-12-26
+pf_gates_mix,"turn, one day 10",S5,1961 or book start to 2021,"cagr 0.164, mdd -0.36, gain 1.10 t 0.42",2026-12-26
+pf_gates_mix,"gate, one day 10",S5,1961 or book start to 2021,"cagr 0.213, mdd -0.32, gain 5.33 t 2.12",2026-12-26
+pf_gates_mix,"mix, one day 10",S5,1961 or book start to 2021,"cagr 0.192, mdd -0.30, gain 3.75 t 1.54",2026-12-26
+pf_gates_mix,"trend, one day 11",S5,1961 or book start to 2021,"cagr 0.165, mdd -0.35, gain 2.84 t 0.88",2026-12-26
+pf_gates_mix,"turn, one day 11",S5,1961 or book start to 2021,"cagr 0.178, mdd -0.40, gain 2.30 t 0.93",2026-12-26
+pf_gates_mix,"gate, one day 11",S5,1961 or book start to 2021,"cagr 0.201, mdd -0.32, gain 4.47 t 1.67",2026-12-26
+pf_gates_mix,"mix, one day 11",S5,1961 or book start to 2021,"cagr 0.184, mdd -0.34, gain 3.21 t 1.29",2026-12-26
+pf_gates_mix,"trend, one day 12",S5,1961 or book start to 2021,"cagr 0.135, mdd -0.34, gain 0.15 t 0.05",2026-12-26
+pf_gates_mix,"turn, one day 12",S5,1961 or book start to 2021,"cagr 0.182, mdd -0.32, gain 2.70 t 1.07",2026-12-26
+pf_gates_mix,"gate, one day 12",S5,1961 or book start to 2021,"cagr 0.195, mdd -0.34, gain 3.91 t 1.42",2026-12-26
+pf_gates_mix,"mix, one day 12",S5,1961 or book start to 2021,"cagr 0.172, mdd -0.31, gain 2.25 t 0.89",2026-12-26
+pf_gates_mix,"trend, one day 13",S5,1961 or book start to 2021,"cagr 0.125, mdd -0.44, gain -0.86 t -0.27",2026-12-26
+pf_gates_mix,"turn, one day 13",S5,1961 or book start to 2021,"cagr 0.164, mdd -0.46, gain 1.08 t 0.44",2026-12-26
+pf_gates_mix,"gate, one day 13",S5,1961 or book start to 2021,"cagr 0.193, mdd -0.35, gain 3.75 t 1.37",2026-12-26
+pf_gates_mix,"mix, one day 13",S5,1961 or book start to 2021,"cagr 0.162, mdd -0.36, gain 1.33 t 0.54",2026-12-26
+pf_gates_mix,"trend, one day 14",S5,1961 or book start to 2021,"cagr 0.156, mdd -0.40, gain 1.71 t 0.56",2026-12-26
+pf_gates_mix,"turn, one day 14",S5,1961 or book start to 2021,"cagr 0.170, mdd -0.46, gain 1.69 t 0.69",2026-12-26
+pf_gates_mix,"gate, one day 14",S5,1961 or book start to 2021,"cagr 0.207, mdd -0.32, gain 4.83 t 1.83",2026-12-26
+pf_gates_mix,"mix, one day 14",S5,1961 or book start to 2021,"cagr 0.179, mdd -0.36, gain 2.74 t 1.13",2026-12-26
+pf_gates_mix,"trend, one day 15",S5,1961 or book start to 2021,"cagr 0.160, mdd -0.40, gain 2.37 t 0.77",2026-12-26
+pf_gates_mix,"turn, one day 15",S5,1961 or book start to 2021,"cagr 0.169, mdd -0.50, gain 1.65 t 0.67",2026-12-26
+pf_gates_mix,"gate, one day 15",S5,1961 or book start to 2021,"cagr 0.203, mdd -0.32, gain 4.65 t 1.74",2026-12-26
+pf_gates_mix,"mix, one day 15",S5,1961 or book start to 2021,"cagr 0.180, mdd -0.36, gain 2.89 t 1.19",2026-12-26
+pf_gates_mix,"trend, one day 16",S5,1961 or book start to 2021,"cagr 0.155, mdd -0.38, gain 1.69 t 0.55",2026-12-26
+pf_gates_mix,"turn, one day 16",S5,1961 or book start to 2021,"cagr 0.192, mdd -0.37, gain 3.52 t 1.44",2026-12-26
+pf_gates_mix,"gate, one day 16",S5,1961 or book start to 2021,"cagr 0.200, mdd -0.32, gain 4.32 t 1.68",2026-12-26
+pf_gates_mix,"mix, one day 16",S5,1961 or book start to 2021,"cagr 0.184, mdd -0.35, gain 3.18 t 1.31",2026-12-26
+pf_gates_mix,"trend, one day 17",S5,1961 or book start to 2021,"cagr 0.155, mdd -0.38, gain 1.51 t 0.51",2026-12-26
+pf_gates_mix,"turn, one day 17",S5,1961 or book start to 2021,"cagr 0.162, mdd -0.46, gain 0.89 t 0.39",2026-12-26
+pf_gates_mix,"gate, one day 17",S5,1961 or book start to 2021,"cagr 0.196, mdd -0.35, gain 4.03 t 1.54",2026-12-26
+pf_gates_mix,"mix, one day 17",S5,1961 or book start to 2021,"cagr 0.173, mdd -0.38, gain 2.15 t 0.90",2026-12-26
+pf_gates_mix,"trend, one day 18",S5,1961 or book start to 2021,"cagr 0.175, mdd -0.33, gain 3.34 t 1.12",2026-12-26
+pf_gates_mix,"turn, one day 18",S5,1961 or book start to 2021,"cagr 0.173, mdd -0.47, gain 1.94 t 0.87",2026-12-26
+pf_gates_mix,"gate, one day 18",S5,1961 or book start to 2021,"cagr 0.207, mdd -0.32, gain 4.87 t 1.87",2026-12-26
+pf_gates_mix,"mix, one day 18",S5,1961 or book start to 2021,"cagr 0.187, mdd -0.35, gain 3.38 t 1.45",2026-12-26
+pf_gates_mix,"trend, one day 19",S5,1961 or book start to 2021,"cagr 0.187, mdd -0.34, gain 4.30 t 1.39",2026-12-26
+pf_gates_mix,"turn, one day 19",S5,1961 or book start to 2021,"cagr 0.158, mdd -0.52, gain 0.65 t 0.27",2026-12-26
+pf_gates_mix,"gate, one day 19",S5,1961 or book start to 2021,"cagr 0.219, mdd -0.32, gain 5.90 t 2.25",2026-12-26
+pf_gates_mix,"mix, one day 19",S5,1961 or book start to 2021,"cagr 0.190, mdd -0.32, gain 3.62 t 1.56",2026-12-26
+pf_gates_mix,"trend, one day 20",S5,1961 or book start to 2021,"cagr 0.169, mdd -0.38, gain 2.77 t 0.95",2026-12-26
+pf_gates_mix,"turn, one day 20",S5,1961 or book start to 2021,"cagr 0.169, mdd -0.49, gain 1.44 t 0.69",2026-12-26
+pf_gates_mix,"gate, one day 20",S5,1961 or book start to 2021,"cagr 0.213, mdd -0.32, gain 5.40 t 2.07",2026-12-26
+pf_gates_mix,"mix, one day 20",S5,1961 or book start to 2021,"cagr 0.186, mdd -0.35, gain 3.20 t 1.40",2026-12-26
+pf_gates_mix,"trend, one day 0",S5,1961 or book start to 2021,"cagr 0.164, mdd -0.34, gain 2.23 t 0.75",2026-12-26
+pf_gates_mix,"turn, one day 0",S5,1961 or book start to 2021,"cagr 0.164, mdd -0.42, gain 0.98 t 0.43",2026-12-26
+pf_gates_mix,"gate, one day 0",S5,1961 or book start to 2021,"cagr 0.211, mdd -0.32, gain 5.21 t 1.99",2026-12-26
+pf_gates_mix,"mix, one day 0",S5,1961 or book start to 2021,"cagr 0.181, mdd -0.33, gain 2.81 t 1.18",2026-12-26
+pf_gates_mix,mix: pooled gain,set L pooled,to 2021,"+0.93 (-1.11 to +3.09), share<=0 0.199, t over windows 0.8",2026-12-26
+pf_gates_mix,mix: loss saved per fall,set L pooled,to 2021,"+10.15 (+2.37 to +17.69), share<=0 0.002, t over windows 2.5; 168 of 256 falls",2026-12-26
+pf_gates_mix,mix quarters,L Germany,1989-02-01 2021-12-30,"cagr 0.083, mdd -0.35, gain 0.85 t 0.53",2026-12-26
+pf_gates_mix,mix quarters,L Britain,1985-01-31 2021-12-31,"cagr 0.064, mdd -0.32, gain -1.01 t -0.90",2026-12-26
+pf_gates_mix,mix quarters,L France,1991-04-09 2021-12-31,"cagr 0.079, mdd -0.31, gain 1.08 t 0.72",2026-12-26
+pf_gates_mix,mix quarters,L Spain,1994-08-11 2021-12-30,"cagr 0.063, mdd -0.37, gain 0.58 t 0.34",2026-12-26
+pf_gates_mix,mix quarters,L Italy,1999-01-22 2021-12-30,"cagr 0.042, mdd -0.39, gain 1.76 t 0.82",2026-12-26
+pf_gates_mix,mix quarters,L Netherlands,1993-11-10 2021-12-31,"cagr 0.096, mdd -0.31, gain 1.77 t 0.98",2026-12-26
+pf_gates_mix,mix quarters,L Belgium,1992-05-19 2021-12-31,"cagr 0.085, mdd -0.33, gain 1.90 t 1.21",2026-12-26
+pf_gates_mix,mix quarters,L Austria,1993-12-20 2021-12-30,"cagr 0.081, mdd -0.41, gain 1.38 t 0.76",2026-12-26
+pf_gates_mix,mix quarters,L Switzerland,1991-12-13 2021-12-30,"cagr 0.096, mdd -0.31, gain 1.06 t 0.78",2026-12-26
+pf_gates_mix,mix quarters,L Sweden,2009-12-28 2021-12-30,"cagr 0.069, mdd -0.31, gain -2.12 t -1.31",2026-12-26
+pf_gates_mix,mix quarters,L Norway,2005-10-26 2021-12-30,"cagr 0.085, mdd -0.33, gain -0.61 t -0.24",2026-12-26
+pf_gates_mix,mix quarters,L Japan,1966-02-18 2021-12-30,"cagr 0.083, mdd -0.42, gain 0.85 t 0.76",2026-12-26
+pf_gates_mix,mix quarters,L Hong Kong,1988-02-10 2021-12-31,"cagr 0.082, mdd -0.41, gain -0.83 t -0.50",2026-12-26
+pf_gates_mix,mix quarters,L China,1998-08-13 2021-12-31,"cagr 0.090, mdd -0.44, gain 1.61 t 0.78",2026-12-26
+pf_gates_mix,mix quarters,L Australia,1985-09-12 2021-12-31,"cagr 0.079, mdd -0.45, gain -0.44 t -0.44",2026-12-26
+pf_gates_mix,mix quarters,L New Zealand,2004-02-05 2021-12-31,"cagr 0.102, mdd -0.27, gain 0.84 t 0.72",2026-12-26
+pf_gates_mix,mix quarters,L Canada,1980-08-05 2021-12-31,"cagr 0.087, mdd -0.33, gain 0.65 t 0.64",2026-12-26
+pf_gates_mix,mix quarters,L Brazil,1996-08-15 2021-12-30,"cagr 0.147, mdd -0.45, gain 0.37 t 0.15",2026-12-26
+pf_gates_mix,mix quarters,L Mexico,1993-01-05 2021-12-31,"cagr 0.152, mdd -0.39, gain -0.03 t -0.02",2026-12-26
+pf_gates_mix,mix quarters,L South Korea,1998-02-04 2021-12-30,"cagr 0.101, mdd -0.39, gain 0.77 t 0.35",2026-12-26
+pf_gates_mix,mix quarters,L Taiwan,1998-08-17 2021-12-30,"cagr 0.072, mdd -0.32, gain 1.13 t 0.58",2026-12-26
+pf_gates_mix,mix quarters,L India,1998-08-14 2021-12-31,"cagr 0.159, mdd -0.37, gain 0.65 t 0.34",2026-12-26
+pf_gates_mix,mix quarters,L Singapore,1989-02-13 2021-12-31,"cagr 0.078, mdd -0.32, gain 2.29 t 1.41",2026-12-26
+pf_gates_mix,mix quarters,L Indonesia,1991-05-31 2021-12-30,"cagr 0.186, mdd -0.30, gain 4.65 t 2.29",2026-12-26
+pf_gates_mix,mix quarters,L Malaysia,1995-01-10 2021-12-31,"cagr 0.087, mdd -0.25, gain 3.22 t 1.57",2026-12-26
+pf_gates_mix,mix quarters,L Israel,1993-10-28 2021-12-30,"cagr 0.117, mdd -0.31, gain 1.17 t 0.76",2026-12-26
+pf_gates_mix,mix quarters,L Turkey,2002-12-25 2021-12-31,"cagr 0.191, mdd -0.29, gain 0.32 t 0.14",2026-12-26
+pf_gates_mix,mix: pooled gain,set J pooled,to 2021,"+2.40 (+0.01 to +5.05), share<=0 0.025, t over windows 1.8",2026-12-26
+pf_gates_mix,mix: loss saved per fall,set J pooled,to 2021,"+10.38 (+3.49 to +17.08), share<=0 0.001, t over windows 2.9; 330 of 541 falls",2026-12-26
+pf_gates_mix,mix quarters,J aus,1987-02-05 2021-12-31,"cagr 0.097, mdd -0.54, gain 0.48 t 0.30",2026-12-26
+pf_gates_mix,mix quarters,J aut,1992-09-22 2021-12-30,"cagr 0.093, mdd -0.38, gain 2.63 t 1.45",2026-12-26
+pf_gates_mix,mix quarters,J bel,1991-09-16 2021-12-31,"cagr 0.109, mdd -0.36, gain 1.04 t 0.70",2026-12-26
+pf_gates_mix,mix quarters,J can,1985-02-12 2021-12-31,"cagr 0.097, mdd -0.35, gain 0.27 t 0.20",2026-12-26
+pf_gates_mix,mix quarters,J che,1990-08-03 2021-12-30,"cagr 0.101, mdd -0.36, gain 0.41 t 0.29",2026-12-26
+pf_gates_mix,mix quarters,J chl,1997-09-04 2021-12-30,"cagr 0.078, mdd -0.41, gain 3.33 t 1.60",2026-12-26
+pf_gates_mix,mix quarters,J chn,1996-09-13 2021-12-31,"cagr 0.112, mdd -0.64, gain 3.35 t 1.38",2026-12-26
+pf_gates_mix,mix quarters,J deu,1987-02-05 2021-12-30,"cagr 0.087, mdd -0.33, gain 0.51 t 0.37",2026-12-26
+pf_gates_mix,mix quarters,J dnk,1994-09-28 2021-12-30,"cagr 0.137, mdd -0.34, gain 1.30 t 0.79",2026-12-26
+pf_gates_mix,mix quarters,J egy,2000-03-14 2021-12-30,"cagr 0.103, mdd -0.52, gain 4.86 t 1.88",2026-12-26
+pf_gates_mix,mix quarters,J esp,1990-03-12 2021-12-30,"cagr 0.065, mdd -0.46, gain -0.01 t -0.01",2026-12-26
+pf_gates_mix,mix quarters,J fin,1996-12-11 2021-12-30,"cagr 0.120, mdd -0.34, gain 1.16 t 0.59",2026-12-26
+pf_gates_mix,mix quarters,J fra,1987-02-11 2021-12-31,"cagr 0.085, mdd -0.34, gain -0.25 t -0.18",2026-12-26
+pf_gates_mix,mix quarters,J gbr,1987-02-11 2021-12-31,"cagr 0.079, mdd -0.37, gain -0.84 t -0.62",2026-12-26
+pf_gates_mix,mix quarters,J grc,1996-10-21 2021-12-31,"cagr 0.086, mdd -0.56, gain 6.74 t 2.29",2026-12-26
+pf_gates_mix,mix quarters,J hkg,1989-05-01 2021-12-31,"cagr 0.110, mdd -0.42, gain 2.25 t 1.17",2026-12-26
+pf_gates_mix,mix quarters,J idn,1991-08-19 2021-12-30,"cagr 0.140, mdd -0.59, gain 6.99 t 1.97",2026-12-26
+pf_gates_mix,mix quarters,J ind,1990-07-10 2021-12-31,"cagr 0.131, mdd -0.50, gain 2.92 t 1.28",2026-12-26
+pf_gates_mix,mix quarters,J isr,1996-05-15 2021-12-30,"cagr 0.108, mdd -0.43, gain 0.52 t 0.25",2026-12-26
+pf_gates_mix,mix quarters,J ita,1987-02-17 2021-12-30,"cagr 0.053, mdd -0.43, gain 0.31 t 0.20",2026-12-26
+pf_gates_mix,mix quarters,J jor,2002-11-28 2021-12-30,"cagr 0.096, mdd -0.54, gain 2.83 t 1.80",2026-12-26
+pf_gates_mix,mix quarters,J jpn,1987-02-24 2021-12-30,"cagr 0.068, mdd -0.38, gain 1.95 t 1.22",2026-12-26
+pf_gates_mix,mix quarters,J kor,1990-03-12 2021-12-30,"cagr 0.084, mdd -0.41, gain 4.30 t 1.50",2026-12-26
+pf_gates_mix,mix quarters,J lka,1995-10-23 2021-12-31,"cagr 0.157, mdd -0.62, gain 6.71 t 2.77",2026-12-26
+pf_gates_mix,mix quarters,J mex,1996-08-08 2021-12-31,"cagr 0.090, mdd -0.60, gain 0.06 t 0.03",2026-12-26
+pf_gates_mix,mix quarters,J mys,1990-05-10 2021-12-31,"cagr 0.106, mdd -0.34, gain 4.69 t 1.86",2026-12-26
+pf_gates_mix,mix quarters,J nld,1990-08-15 2021-12-31,"cagr 0.099, mdd -0.29, gain 0.48 t 0.30",2026-12-26
+pf_gates_mix,mix quarters,J nor,1990-05-10 2021-12-30,"cagr 0.105, mdd -0.42, gain 2.63 t 1.22",2026-12-26
+pf_gates_mix,mix quarters,J nzl,1994-11-28 2021-12-31,"cagr 0.113, mdd -0.35, gain 1.44 t 0.84",2026-12-26
+pf_gates_mix,mix quarters,J pak,1996-01-16 2021-12-31,"cagr 0.146, mdd -0.40, gain 7.33 t 2.70",2026-12-26
+pf_gates_mix,mix quarters,J phl,1995-09-13 2021-12-31,"cagr 0.120, mdd -0.44, gain 7.05 t 2.75",2026-12-26
+pf_gates_mix,mix quarters,J pol,1996-09-16 2021-12-30,"cagr 0.071, mdd -0.52, gain 2.45 t 0.98",2026-12-26
+pf_gates_mix,mix quarters,J rus,1997-05-06 2021-12-30,"cagr 0.282, mdd -0.63, gain 7.45 t 1.67",2026-12-26
+pf_gates_mix,mix quarters,J sgp,1990-03-27 2021-12-31,"cagr 0.106, mdd -0.32, gain 3.48 t 1.85",2026-12-26
+pf_gates_mix,mix quarters,J swe,1992-11-30 2021-12-30,"cagr 0.133, mdd -0.35, gain -0.14 t -0.07",2026-12-26
+pf_gates_mix,mix quarters,J tha,1989-09-06 2021-12-30,"cagr 0.105, mdd -0.57, gain 4.40 t 1.67",2026-12-26
+pf_gates_mix,mix quarters,J tur,1994-11-23 2021-12-31,"cagr 0.105, mdd -0.75, gain 1.13 t 0.31",2026-12-26
+pf_gates_mix,mix quarters,J twn,1988-12-10 2021-12-30,"cagr 0.082, mdd -0.40, gain 3.04 t 1.36",2026-12-26
+pf_gates_mix,mix quarters,J zaf,1987-04-10 2021-12-31,"cagr 0.089, mdd -0.47, gain 1.06 t 0.52",2026-12-26
+pf_gates_null,"trend: gain, points a year","set L, 60 shuffles",to 2021,"real +0.86, shuffled median -0.51 (5% -1.45, 95% +0.61), shuffles at least as good 0.05",2026-12-26
+pf_gates_null,"trend: loss saved per fall, log points","set L, 60 shuffles",to 2021,"real +10.59, shuffled median +1.44 (5% -0.70, 95% +3.55), shuffles at least as good 0.00",2026-12-26
+pf_gates_null,"trend: largest loss against the constant share, points","set L, 60 shuffles",to 2021,"real +9.47, shuffled median -6.05 (5% -10.73, 95% +1.96), shuffles at least as good 0.00",2026-12-26
+pf_gates_null,"turn: gain, points a year","set L, 60 shuffles",to 2021,"real +1.00, shuffled median -0.54 (5% -1.13, 95% +0.23), shuffles at least as good 0.00",2026-12-26
+pf_gates_null,"turn: loss saved per fall, log points","set L, 60 shuffles",to 2021,"real +9.49, shuffled median +0.84 (5% -0.71, 95% +2.36), shuffles at least as good 0.00",2026-12-26
+pf_gates_null,"turn: largest loss against the constant share, points","set L, 60 shuffles",to 2021,"real +12.41, shuffled median -0.75 (5% -5.21, 95% +3.90), shuffles at least as good 0.00",2026-12-26
+pf_gates_null,trend: loss saved without 2007-09,set L,to 2021,"+6.82 (+0.93 to +11.59), share<=0 0.010, t over windows 2.4",2026-12-26
+pf_gates_null,trend: gain emerging,set L,to 2021,"+1.35 (-1.22 to +4.61), share<=0 0.190, t over windows 0.9; 10 countries",2026-12-26
+pf_gates_null,trend: gain developed,set L,to 2021,"+0.62 (-1.91 to +3.28), share<=0 0.323, t over windows 0.5; 17 countries",2026-12-26
+pf_gates_null,turn: loss saved without 2007-09,set L,to 2021,"+5.93 (+0.76 to +10.58), share<=0 0.007, t over windows 2.3",2026-12-26
+pf_gates_null,turn: gain emerging,set L,to 2021,"+1.59 (-0.02 to +3.54), share<=0 0.027, t over windows 1.7; 10 countries",2026-12-26
+pf_gates_null,turn: gain developed,set L,to 2021,"+0.72 (-1.20 to +2.63), share<=0 0.232, t over windows 0.7; 17 countries",2026-12-26
+pf_gates_null,trend: loss saved without 2007-09,set J,to 2021,"+7.55 (+2.38 to +11.42), share<=0 0.002, t over windows 3.1",2026-12-26
+pf_gates_null,trend: gain emerging,set J,to 2021,"+4.22 (+1.38 to +7.49), share<=0 0.001, t over windows 2.6; 20 countries",2026-12-26
+pf_gates_null,trend: gain developed,set J,to 2021,"+1.15 (-1.81 to +3.96), share<=0 0.219, t over windows 0.8; 19 countries",2026-12-26
+pf_gates_null,turn: loss saved without 2007-09,set J,to 2021,"+6.21 (+1.57 to +9.95), share<=0 0.004, t over windows 2.7",2026-12-26
+pf_gates_null,turn: gain emerging,set J,to 2021,"+3.83 (+1.63 to +6.41), share<=0 0.000, t over windows 3.0; 20 countries",2026-12-26
+pf_gates_null,turn: gain developed,set J,to 2021,"+0.78 (-1.65 to +3.46), share<=0 0.289, t over windows 0.6; 19 countries",2026-12-26
+pf_lt34,"ev20 auction part, frozen",TLT,2009-2021,"excess 5.0%/y (1.3 to 8.7); Sharpe 0.56 (0.15 to 0.97), double cost 0.43; alpha 3.2% (0.0 to 6.3), t 1.8; per auction 53 bp gross (se 16, n 154, median 47, up 58%)",2026-12-26
+pf_lt34,"ev20 auction part, frozen",TLT,2009-2014,"excess 6.5%/y (0.5 to 12.6); Sharpe 0.72 (0.05 to 1.39), double cost 0.59; alpha 4.8% (-0.2 to 9.7), t 1.7; per auction 66 bp gross (se 27, n 70, median 59, up 64%)",2026-12-26
+pf_lt34,"ev20 auction part, frozen",TLT,2015-2021,"excess 3.8%/y (-0.8 to 8.2); Sharpe 0.42 (-0.09 to 0.95), double cost 0.28; alpha 1.8% (-2.3 to 5.8), t 0.8; per auction 41 bp gross (se 19, n 84, median 35, up 54%)",2026-12-26
+pf_lt34,"later minus earlier, excess",TLT,2009-2021,-2.76 (-10.48 to 4.72),2026-12-26
+pf_lt34,"later minus earlier, sharpe",TLT,2009-2021,-0.29 (-1.15 to 0.54),2026-12-26
+pf_lt34,"later minus earlier, alpha",TLT,2009-2021,-2.94 (-9.34 to 3.48),2026-12-26
+pf_lt05_own,trend quarters,Australia,1985-09-12 1999-03-31,"cagr 0.100, mdd -0.43, gain -1.05 t -0.54",2026-12-26
+pf_lt05_own,turn quarters,Australia,1985-09-12 1999-03-31,"cagr 0.102, mdd -0.47, gain -1.04 t -0.75",2026-12-26
+pf_lt05_own,own key quarters,Australia,1985-09-12 1999-03-31,"cagr 0.115, mdd -0.50, gain 0.22 t 0.16",2026-12-26
+pf_lt05_own,trend quarters,Austria,1993-12-20 1999-03-31,"cagr 0.034, mdd -0.19, gain -0.96 t -0.26",2026-12-26
+pf_lt05_own,turn quarters,Austria,1993-12-20 1999-03-31,"cagr 0.071, mdd -0.21, gain 2.32 t 0.68",2026-12-26
+pf_lt05_own,own key quarters,Austria,1993-12-20 1999-03-31,"cagr 0.065, mdd -0.28, gain 1.80 t 0.58",2026-12-26
+pf_lt05_own,trend quarters,Belgium,1992-05-19 1999-03-31,"cagr 0.173, mdd -0.25, gain 1.02 t 0.55",2026-12-26
+pf_lt05_own,turn quarters,Belgium,1992-05-19 1999-03-31,"cagr 0.180, mdd -0.25, gain 0.35 t 0.31",2026-12-26
+pf_lt05_own,own key quarters,Belgium,1992-05-19 1999-03-31,"cagr 0.187, mdd -0.25, gain 1.38 t 1.04",2026-12-26
+pf_lt05_own,trend quarters,Canada,1980-08-05 1999-03-31,"cagr 0.094, mdd -0.29, gain 0.34 t 0.21",2026-12-26
+pf_lt05_own,turn quarters,Canada,1980-08-05 1999-03-31,"cagr 0.093, mdd -0.31, gain 0.24 t 0.19",2026-12-26
+pf_lt05_own,own key quarters,Canada,1980-08-05 1999-03-31,"cagr 0.094, mdd -0.31, gain 0.43 t 0.33",2026-12-26
+pf_lt05_own,trend quarters,France,1991-04-09 1999-03-31,"cagr 0.092, mdd -0.22, gain -2.21 t -0.71",2026-12-26
+pf_lt05_own,turn quarters,France,1991-04-09 1999-03-31,"cagr 0.123, mdd -0.32, gain -0.20 t -0.11",2026-12-26
+pf_lt05_own,own key quarters,France,1991-04-09 1999-03-31,"cagr 0.123, mdd -0.32, gain 0.31 t 0.11",2026-12-26
+pf_lt05_own,trend quarters,Germany,1989-02-01 1999-03-31,"cagr 0.124, mdd -0.24, gain 0.41 t 0.14",2026-12-26
+pf_lt05_own,turn quarters,Germany,1989-02-01 1999-03-31,"cagr 0.124, mdd -0.37, gain -0.49 t -0.31",2026-12-26
+pf_lt05_own,own key quarters,Germany,1989-02-01 1999-03-31,"cagr 0.162, mdd -0.24, gain 2.79 t 1.24",2026-12-26
+pf_lt05_own,trend quarters,Japan,1974-07-01 1999-03-31,"cagr 0.085, mdd -0.26, gain 1.11 t 0.57",2026-12-26
+pf_lt05_own,turn quarters,Japan,1974-07-01 1999-03-31,"cagr 0.084, mdd -0.55, gain 0.65 t 0.38",2026-12-26
+pf_lt05_own,own key quarters,Japan,1974-07-01 1999-03-31,"cagr 0.066, mdd -0.59, gain -0.95 t -0.65",2026-12-26
+pf_lt05_own,trend quarters,Mexico,1995-01-03 1999-03-31,"cagr 0.342, mdd -0.21, gain 5.37 t 0.63",2026-12-26
+pf_lt05_own,turn quarters,Mexico,1995-01-03 1999-03-31,"cagr 0.277, mdd -0.26, gain 1.37 t 0.17",2026-12-26
+pf_lt05_own,own key quarters,Mexico,1995-01-03 1999-03-31,"cagr 0.249, mdd -0.46, gain 0.88 t 0.14",2026-12-26
+pf_lt05_own,trend quarters,Netherlands,1993-11-10 1999-03-31,"cagr 0.194, mdd -0.26, gain -3.82 t -1.09",2026-12-26
+pf_lt05_own,turn quarters,Netherlands,1993-11-10 1999-03-31,"cagr 0.246, mdd -0.37, gain -0.86 t -1.06",2026-12-26
+pf_lt05_own,own key quarters,Netherlands,1993-11-10 1999-03-31,"cagr 0.234, mdd -0.37, gain -1.34 t -1.14",2026-12-26
+pf_lt05_own,trend quarters,Spain,1994-08-11 1999-03-31,"cagr 0.238, mdd -0.29, gain 0.07 t 0.02",2026-12-26
+pf_lt05_own,turn quarters,Spain,1994-08-11 1999-03-31,"cagr 0.283, mdd -0.34, gain 1.01 t 0.73",2026-12-26
+pf_lt05_own,own key quarters,Spain,1994-08-11 1999-03-31,"cagr 0.326, mdd -0.34, gain 5.85 t 2.17",2026-12-26
+pf_lt05_own,trend quarters,Switzerland,1991-12-13 1999-03-31,"cagr 0.214, mdd -0.25, gain -0.30 t -0.10",2026-12-26
+pf_lt05_own,turn quarters,Switzerland,1991-12-13 1999-03-31,"cagr 0.240, mdd -0.39, gain -0.93 t -1.49",2026-12-26
+pf_lt05_own,own key quarters,Switzerland,1991-12-13 1999-03-31,"cagr 0.246, mdd -0.39, gain 0.60 t 0.38",2026-12-26
+pf_lt05_own,trend quarters,Britain,1985-01-31 1999-03-31,"cagr 0.107, mdd -0.29, gain -2.80 t -1.66",2026-12-26
+pf_lt05_own,turn quarters,Britain,1985-01-31 1999-03-31,"cagr 0.128, mdd -0.35, gain -1.37 t -1.30",2026-12-26
+pf_lt05_own,own key quarters,Britain,1985-01-31 1999-03-31,"cagr 0.129, mdd -0.35, gain -1.48 t -1.46",2026-12-26
+pf_lt05_own,"trend: gain against the same share, points a year",all countries,to 1999-03,"-0.3 (-2.7 to +1.7), t -0.2, windows won 5 of 9",2026-12-26
+pf_lt05_own,"trend: loss saved per fall against the same share, log points",all countries,to 1999-03,"+9.3 (+4.3 to +15.6), t 3.7, windows won 6 of 7; falls won 25 of 32",2026-12-26
+pf_lt05_own,"turn: gain against the same share, points a year",all countries,to 1999-03,"-0.1 (-0.9 to +1.1), t -0.1, windows won 5 of 9",2026-12-26
+pf_lt05_own,"turn: loss saved per fall against the same share, log points",all countries,to 1999-03,"+5.8 (+2.1 to +11.8), t 2.7, windows won 6 of 7; falls won 18 of 32",2026-12-26
+pf_lt05_own,"own key: gain against the same share, points a year",all countries,to 1999-03,"+0.4 (-1.2 to +1.5), t 0.5, windows won 5 of 9",2026-12-26
+pf_lt05_own,"own key: loss saved per fall against the same share, log points",all countries,to 1999-03,"+4.1 (+1.2 to +8.7), t 2.3, windows won 5 of 7; falls won 16 of 32",2026-12-26
+pf_lt05_own,own key minus trend: gain per exposure,all countries,to 1999-03,"+0.6 (-1.0 to +2.9), t 0.6, windows won 3 of 9",2026-12-26
+pf_lt05_own,own key minus trend: growth,all countries,to 1999-03,"+1.0 (-1.0 to +2.9), t 1.0, windows won 5 of 9",2026-12-26
+pf_lt05_own,own key minus trend: loss saved per fall against own share,all countries,to 1999-03,"-5.2 (-8.3 to -2.1), t -3.5, windows won 1 of 7",2026-12-26
+pf_lt05_own,own key minus trend: raw result in a fall,all countries,to 1999-03,"-12.3 (-17.0 to -9.2), t -7.5, windows won 0 of 7",2026-12-26
+pf_lt05_own,own key minus trend: countries better,all countries,to 1999-03,"growth 9, smaller loss 1, gain 10 of 12",2026-12-26
+pf_lt05_own,own key minus turn: gain per exposure,all countries,to 1999-03,"+0.4 (-1.3 to +1.3), t 0.7, windows won 4 of 9",2026-12-26
+pf_lt05_own,own key minus turn: growth,all countries,to 1999-03,"+0.1 (-1.5 to +0.9), t 0.2, windows won 5 of 9",2026-12-26
+pf_lt05_own,own key minus turn: loss saved per fall against own share,all countries,to 1999-03,"-1.6 (-4.7 to +0.0), t -1.7, windows won 1 of 7",2026-12-26
+pf_lt05_own,own key minus turn: raw result in a fall,all countries,to 1999-03,"-2.6 (-5.9 to -1.2), t -2.6, windows won 1 of 7",2026-12-26
+pf_lt05_own,own key minus turn: countries better,all countries,to 1999-03,"growth 7, smaller loss 1, gain 7 of 12",2026-12-26
+pf_lt05_own,"trend: gain against the same share, points a year",usable key,to 1999-03,"-0.3 (-3.1 to +1.7), t -0.2, windows won 4 of 9",2026-12-26
+pf_lt05_own,"trend: loss saved per fall against the same share, log points",usable key,to 1999-03,"+10.8 (+6.4 to +18.2), t 3.9, windows won 5 of 6; falls won 14 of 18",2026-12-26
+pf_lt05_own,"turn: gain against the same share, points a year",usable key,to 1999-03,"+0.0 (-1.0 to +1.2), t 0.1, windows won 5 of 9",2026-12-26
+pf_lt05_own,"turn: loss saved per fall against the same share, log points",usable key,to 1999-03,"+6.3 (+2.1 to +13.9), t 2.2, windows won 5 of 6; falls won 9 of 18",2026-12-26
+pf_lt05_own,"own key: gain against the same share, points a year",usable key,to 1999-03,"-0.1 (-2.7 to +1.7), t -0.1, windows won 4 of 9",2026-12-26
+pf_lt05_own,"own key: loss saved per fall against the same share, log points",usable key,to 1999-03,"+1.6 (-3.5 to +11.2), t 0.4, windows won 3 of 6; falls won 7 of 18",2026-12-26
+pf_lt05_own,own key minus trend: gain per exposure,usable key,to 1999-03,"+0.2 (-1.6 to +1.9), t 0.2, windows won 3 of 9",2026-12-26
+pf_lt05_own,own key minus trend: growth,usable key,to 1999-03,"+0.5 (-1.6 to +2.0), t 0.5, windows won 5 of 9",2026-12-26
+pf_lt05_own,own key minus trend: loss saved per fall against own share,usable key,to 1999-03,"-9.2 (-16.6 to -3.1), t -3.2, windows won 1 of 6",2026-12-26
+pf_lt05_own,own key minus trend: raw result in a fall,usable key,to 1999-03,"-15.5 (-23.6 to -9.1), t -5.1, windows won 0 of 6",2026-12-26
+pf_lt05_own,own key minus trend: countries better,usable key,to 1999-03,"growth 5, smaller loss 0, gain 5 of 7",2026-12-26
+pf_lt05_own,own key minus turn: gain per exposure,usable key,to 1999-03,"-0.2 (-3.2 to +1.4), t -0.2, windows won 3 of 9",2026-12-26
+pf_lt05_own,own key minus turn: growth,usable key,to 1999-03,"-0.6 (-3.4 to +0.9), t -0.5, windows won 4 of 9",2026-12-26
+pf_lt05_own,own key minus turn: loss saved per fall against own share,usable key,to 1999-03,"-4.7 (-11.9 to +0.3), t -1.8, windows won 2 of 6",2026-12-26
+pf_lt05_own,own key minus turn: raw result in a fall,usable key,to 1999-03,"-5.6 (-13.1 to -0.8), t -2.1, windows won 2 of 6",2026-12-26
+pf_lt05_own,own key minus turn: countries better,usable key,to 1999-03,"growth 3, smaller loss 0, gain 3 of 7",2026-12-26
+pf_lt05_own,"trend: gain against the same share, points a year",seasonal key,to 1999-03,"-0.2 (-2.6 to +2.1), t -0.2, windows won 4 of 7",2026-12-26
+pf_lt05_own,"trend: loss saved per fall against the same share, log points",seasonal key,to 1999-03,"+7.5 (-1.0 to +15.9), t 1.8, windows won 4 of 6; falls won 11 of 14",2026-12-26
+pf_lt05_own,"turn: gain against the same share, points a year",seasonal key,to 1999-03,"-0.2 (-1.8 to +1.7), t -0.2, windows won 2 of 7",2026-12-26
+pf_lt05_own,"turn: loss saved per fall against the same share, log points",seasonal key,to 1999-03,"+5.1 (-0.3 to +11.8), t 1.8, windows won 5 of 6; falls won 9 of 14",2026-12-26
+pf_lt05_own,"own key: gain against the same share, points a year",seasonal key,to 1999-03,"+1.0 (-0.3 to +2.6), t 1.3, windows won 5 of 7",2026-12-26
+pf_lt05_own,"own key: loss saved per fall against the same share, log points",seasonal key,to 1999-03,"+7.4 (-0.8 to +14.1), t 1.9, windows won 4 of 6; falls won 9 of 14",2026-12-26
+pf_lt05_own,own key minus trend: gain per exposure,seasonal key,to 1999-03,"+1.2 (-1.0 to +4.3), t 0.9, windows won 4 of 7",2026-12-26
+pf_lt05_own,own key minus trend: growth,seasonal key,to 1999-03,"+1.6 (-0.8 to +4.2), t 1.3, windows won 4 of 7",2026-12-26
+pf_lt05_own,own key minus trend: loss saved per fall against own share,seasonal key,to 1999-03,"-0.1 (-3.4 to +2.1), t -0.0, windows won 3 of 6",2026-12-26
+pf_lt05_own,own key minus trend: raw result in a fall,seasonal key,to 1999-03,"-8.3 (-12.5 to -5.0), t -4.2, windows won 0 of 6",2026-12-26
+pf_lt05_own,own key minus trend: countries better,seasonal key,to 1999-03,"growth 4, smaller loss 1, gain 5 of 5",2026-12-26
+pf_lt05_own,own key minus turn: gain per exposure,seasonal key,to 1999-03,"+1.1 (-0.5 to +3.3), t 1.1, windows won 3 of 7",2026-12-26
+pf_lt05_own,own key minus turn: growth,seasonal key,to 1999-03,"+1.0 (-0.7 to +3.1), t 1.0, windows won 3 of 7",2026-12-26
+pf_lt05_own,own key minus turn: loss saved per fall against own share,seasonal key,to 1999-03,"+2.3 (-3.2 to +5.7), t 1.0, windows won 3 of 6",2026-12-26
+pf_lt05_own,own key minus turn: raw result in a fall,seasonal key,to 1999-03,"+1.3 (-4.8 to +4.8), t 0.5, windows won 3 of 6",2026-12-26
+pf_lt05_own,own key minus turn: countries better,seasonal key,to 1999-03,"growth 4, smaller loss 1, gain 4 of 5",2026-12-26
+pf_lt05_own,US control: trend,US market,1974-07 to 1999-03,"cagr 0.125, mdd -0.30, gain -1.19 t -0.87, invested 0.79, held 0.157 -0.33, saved per fall +9.1 (5 falls)",2026-12-26
+pf_lt05_own,US control: turn,US market,1974-07 to 1999-03,"cagr 0.144, mdd -0.30, gain -0.48 t -0.47, invested 0.90, held 0.157 -0.33, saved per fall +7.3 (5 falls)",2026-12-26
+pf_lt05_own,US control: monthly key,US market,1974-07 to 1999-03,"cagr 0.146, mdd -0.33, gain -0.31 t -0.26, invested 0.90, held 0.157 -0.33, saved per fall +9.0 (5 falls)",2026-12-26
+pf_lt05_own,US control: coarse key,US market,1974-07 to 1999-03,"cagr 0.137, mdd -0.33, gain -1.24 t -1.13, invested 0.93, held 0.157 -0.33, saved per fall +5.5 (5 falls)",2026-12-26

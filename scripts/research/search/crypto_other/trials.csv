@@ -1,0 +1,109 @@
+idea,variant,period,figure_seen,date
+know,comparator,2016-04-01..2024-12-31,"net 93.0% S 1.43 dd -67% alpha t 2.1 shift p 0.01",2026-12-26
+co02,a,2016-04-01..2024-12-31,"net -79.8% S -6.55 dd -100% alpha t -21.9 shift p 0.00",2026-12-26
+co02,b,2016-04-01..2024-12-31,"net -83.0% S -3.75 dd -100% alpha t -16.8 shift p 1.00",2026-12-26
+co02,c,2016-04-01..2024-12-31,"net -84.3% S -4.42 dd -100% alpha t -20.9 shift p 1.00",2026-12-26
+co03,a,2016-04-01..2024-12-31,"net -5.2% S -0.21 dd -53% alpha t -1.7 shift p 0.42",2026-12-26
+co03,b,2016-04-01..2024-12-31,"net 8.8% S 0.38 dd -77% alpha t -1.4 shift p 0.47",2026-12-26
+co03,c,2016-04-01..2024-12-31,"net 11.5% S 0.48 dd -96% alpha t -5.0 shift p 0.81",2026-12-26
+co04,a,2016-04-01..2024-12-31,"net 19.1% S 0.73 dd -53% alpha t 1.3 shift p 0.09",2026-12-26
+co04,b,2016-04-01..2024-12-31,"net 36.3% S 0.98 dd -53% alpha t 1.4 shift p 0.15",2026-12-26
+co05,a,2016-04-01..2024-12-31,"net 12.8% S 0.60 dd -31% alpha t 1.2 shift p 0.09",2026-12-26
+co05,b,2016-04-01..2024-12-31,"net -4.8% S -0.18 dd -75% alpha t -1.5 shift p 0.79",2026-12-26
+co06,a,2016-04-01..2024-12-31,"net 99.0% S 1.21 dd -86% alpha t 0.2 shift p 0.06",2026-12-26
+co06,b,2016-04-01..2024-12-31,"net 88.9% S 1.20 dd -89% alpha t 1.0 shift p 0.02",2026-12-26
+co06,c,2016-04-01..2024-12-31,"net 92.2% S 1.16 dd -92% alpha t -0.2 shift p 0.16",2026-12-26
+co08,a,2018-01-15..2024-12-31,"net 36.2% S 0.81 dd -77% alpha t 1.3 shift p 0.03",2026-12-26
+co08,b,2018-01-15..2024-12-31,"net 20.9% S 0.58 dd -68% alpha t 0.4 shift p 0.09",2026-12-26
+co08,c,2018-01-15..2024-12-31,"net 23.6% S 0.69 dd -45% alpha t 1.3 shift p 0.02",2026-12-26
+co09,a,2016-04-01..2024-12-31,"net 78.3% S 1.54 dd -52% alpha t 2.6 shift p 0.02",2026-12-26
+co09,b,2016-04-01..2024-12-31,"net 100.7% S 1.71 dd -45% alpha t 3.3 shift p 0.01",2026-12-26
+co10,a,2016-04-01..2021-12-31,"net 178.3% S 1.77 dd -82% alpha t 1.6 shift p 0.08",2026-12-26
+co10,b,2016-04-01..2021-12-31,"net -9.6% S 0.05 dd -89% alpha t -2.7 shift p 0.76",2026-12-26
+co10,c,2016-04-01..2021-12-31,"net 49.3% S 0.94 dd -84% alpha t -0.8 shift p 0.29",2026-12-26
+co12,a,2016-04-01..2024-12-31,"net 56.6% S 1.05 dd -86% alpha t 0.5 shift p 0.22",2026-12-26
+co12,b,2016-04-01..2024-12-31,"net 93.3% S 1.38 dd -76% alpha t 1.9 shift p 0.01",2026-12-26
+co13,a,2016-04-01..2024-12-31,"net 26.9% S 0.67 dd -82% alpha t -1.1 shift p 0.80",2026-12-26
+co13,b,2016-04-01..2024-12-31,"net 21.2% S 0.60 dd -80% alpha t -1.1 shift p 0.20",2026-12-26
+co01,a,2020..2024,"retail 26+6: ret 12.9% over bills 9.6% vol 1.3% S 7.16 dd -0.9% on 100% by year ret/over bills 2020:16.1%/15.9% 2021:27.4%/27.4% 2022:1.1%/-0.9% 2023:5.8%/0.6% 2024:9.4%/4.4% largest rise inside a week 43%",2026-12-26
+co01,b,2020..2024,"retail 26+6: ret 10.5% over bills 7.4% vol 1.4% S 5.16 dd -2.7% on 72% by year ret/over bills 2020:15.4%/15.1% 2021:26.5%/26.4% 2022:-1.5%/-3.5% 2023:1.2%/-4.0% 2024:7.5%/2.4% largest rise inside a week 43%",2026-12-26
+co01,c,2020..2024,"retail 26+6: ret 3.3% over bills 0.7% vol 5.1% S 0.14 dd -19.6% on 91% by year ret/over bills 2020:8.6%/8.5% 2021:26.7%/26.6% 2022:-7.1%/-9.1% 2023:-9.1%/-14.2% 2024:-3.1%/-8.2% largest rise inside a week 114%",2026-12-26
+co07,a,2018-04-01..2024,"net 11.8% S 0.54 dd -85% | half basket half BTC 22.2% S 0.65 dd -86% | BTC 47.3% S 0.92 dd -77% | basket -5.6% S 0.40 dd -93% | alpha on both -10.6% t -1.1 | switches a year 12 | year rule/half 2018:-59%/-55% 2019:88%/33% 2020:179%/178% 2021:119%/172% 2022:-79%/-80% 2023:87%/112% 2024:12%/96% 2025:1%/0%",2026-12-26
+co07,b,2018-04-01..2024,"net 25.8% S 0.68 dd -75% | half basket half BTC 22.2% S 0.65 dd -86% | BTC 47.3% S 0.92 dd -77% | basket -5.6% S 0.40 dd -93% | alpha on both 13.5% t 0.8 | switches a year 10 | year rule/half 2018:-63%/-55% 2019:77%/33% 2020:181%/178% 2021:131%/172% 2022:-20%/-80% 2023:74%/112% 2024:-20%/96% 2025:0%/0%",2026-12-26
+co07,c,2018-04-01..2024,"net 28.2% S 0.72 dd -86% | half basket half BTC 22.2% S 0.65 dd -86% | BTC 47.3% S 0.92 dd -77% | basket -5.6% S 0.40 dd -93% | alpha on both 2.6% t 0.3 | switches a year 5 | year rule/half 2018:-55%/-55% 2019:54%/33% 2020:228%/178% 2021:102%/172% 2022:-75%/-80% 2023:186%/112% 2024:62%/96% 2025:0%/0%",2026-12-26
+co11,a,2016..2021,"Mondays after BTC weekend < -3%: 39, open to close 17 bp against 7 bp, t 0.6; overnight gap -7 against 5 bp; 2020-21 only: 76 against 23 bp, n 11",2026-12-26
+co14,a,2018..2024,"138 listings in 40 months: coin minus basket mean 1.8% median -1.3% by month 2.3% t 1.1; below basket 57%; 2018:0.9%(2) 2019:1.6%(7) 2020:0.0%(11) 2021:4.4%(26) 2022:1.2%(64) 2023:-1.5%(3) 2024:2.1%(25)",2026-12-26
+co14,b,2018..2024,"135 listings in 39 months: coin minus basket mean -0.3% median -4.7% by month 0.6% t 0.2; below basket 62%; 2018:7.5%(2) 2019:4.2%(7) 2020:5.9%(11) 2021:5.5%(26) 2022:-1.2%(64) 2023:-4.6%(3) 2024:-9.6%(22)",2026-12-26
+co09,b check: as screened,to 2024-12-31,"ret 96.3% dd -43% hold 100.5% dd -88% t 3.2",2026-12-26
+co09,b check: window 180 floor 0.5,to 2024-12-31,"ret 95.0% dd -63% hold 100.5% dd -88% t 2.8",2026-12-26
+co09,b check: window 180 floor 0.6,to 2024-12-31,"ret 92.4% dd -56% hold 100.5% dd -88% t 2.9",2026-12-26
+co09,b check: window 180 floor 0.7,to 2024-12-31,"ret 86.4% dd -54% hold 100.5% dd -88% t 3.0",2026-12-26
+co09,b check: window 270 floor 0.5,to 2024-12-31,"ret 96.9% dd -58% hold 100.5% dd -88% t 2.9",2026-12-26
+co09,b check: window 270 floor 0.6,to 2024-12-31,"ret 90.9% dd -53% hold 100.5% dd -88% t 2.9",2026-12-26
+co09,b check: window 270 floor 0.7,to 2024-12-31,"ret 72.6% dd -46% hold 100.5% dd -88% t 2.4",2026-12-26
+co09,b check: window 365 floor 0.5,to 2024-12-31,"ret 98.4% dd -48% hold 100.5% dd -88% t 3.1",2026-12-26
+co09,b check: window 365 floor 0.6,to 2024-12-31,"ret 96.3% dd -43% hold 100.5% dd -88% t 3.2",2026-12-26
+co09,b check: window 365 floor 0.7,to 2024-12-31,"ret 85.3% dd -37% hold 100.5% dd -88% t 3.1",2026-12-26
+co09,b check: window 540 floor 0.5,to 2024-12-31,"ret 79.5% dd -64% hold 100.5% dd -88% t 2.1",2026-12-26
+co09,b check: window 540 floor 0.6,to 2024-12-31,"ret 72.8% dd -61% hold 100.5% dd -88% t 2.2",2026-12-26
+co09,b check: window 540 floor 0.7,to 2024-12-31,"ret 40.2% dd -51% hold 100.5% dd -88% t 1.1",2026-12-26
+co09,b check: window 730 floor 0.5,to 2024-12-31,"ret 80.2% dd -58% hold 100.5% dd -88% t 2.3",2026-12-26
+co09,b check: window 730 floor 0.6,to 2024-12-31,"ret 72.2% dd -55% hold 100.5% dd -88% t 2.3",2026-12-26
+co09,b check: window 730 floor 0.7,to 2024-12-31,"ret 34.2% dd -44% hold 100.5% dd -88% t 1.3",2026-12-26
+co09,b check: two days late,to 2024-12-31,"ret 92.4% dd -43% hold 100.5% dd -88% t 3.0",2026-12-26
+co09,b check: double cost,to 2024-12-31,"ret 92.0% dd -43% hold 100.5% dd -88% t 3.0",2026-12-26
+co09,b check: start 2016-10-01,to 2024-12-31,"ret 99.2% dd -43% hold 100.2% dd -88% t 3.3",2026-12-26
+co09,b check: start 2017-04-01,to 2024-12-31,"ret 87.9% dd -43% hold 83.1% dd -88% t 3.1",2026-12-26
+co09,b check: start 2017-10-01,to 2024-12-31,"ret 64.4% dd -43% hold 52.2% dd -88% t 2.8",2026-12-26
+co09,b check: start 2018-04-01,to 2024-12-31,"ret 41.9% dd -39% hold 46.4% dd -81% t 1.6",2026-12-26
+co09,b check: start 2018-10-01,to 2024-12-31,"ret 40.0% dd -39% hold 57.5% dd -76% t 1.0",2026-12-26
+co09,b check: start 2019-04-01,to 2024-12-31,"ret 61.3% dd -39% hold 77.5% dd -76% t 1.6",2026-12-26
+co09,b check: start 2019-10-01,to 2024-12-31,"ret 49.3% dd -40% hold 72.3% dd -76% t 0.9",2026-12-26
+co09,b check: start 2020-04-01,to 2024-12-31,"ret 79.9% dd -39% hold 91.3% dd -76% t 1.9",2026-12-26
+co09,b check: start 2020-10-01,to 2024-12-31,"ret 68.0% dd -39% hold 72.0% dd -76% t 1.8",2026-12-26
+co09,b check: start 2021-04-01,to 2024-12-31,"ret 23.3% dd -39% hold 17.8% dd -76% t 1.0",2026-12-26
+co09,b check: start 2021-10-01,to 2024-12-31,"ret 31.9% dd -40% hold 18.0% dd -76% t 1.6",2026-12-26
+co09,b check: BTC alone,to 2024-12-31,"ret 83.7% dd -44% hold 85.7% dd -83% t 3.1",2026-12-26
+co09,b check: ETH alone,to 2024-12-31,"ret 38.2% dd -62% hold 91.4% dd -94% t 0.4",2026-12-26
+co09,b check: BTC 2015 to Mar 2016,to 2024-12-31,"ret -18.0% dd -37% hold 32.5% dd -42% t -2.2",2026-12-26
+co09,b check: LTC,to 2024-12-31,"ret 27.7% dd -55% hold 2.3% dd -94% t 1.3",2026-12-26
+co09,b check: XRP,to 2024-12-31,"ret 43.0% dd -60% hold 33.2% dd -95% t 1.1",2026-12-26
+co09,b check: XMR,to 2024-12-31,"ret 21.7% dd -61% hold 4.3% dd -93% t 1.1",2026-12-26
+co09,b check: BCH,to 2024-12-31,"ret 26.6% dd -59% hold -5.0% dd -98% t 1.1",2026-12-26
+co09,b check: ETC,to 2024-12-31,"ret 25.5% dd -55% hold 1.4% dd -92% t 0.9",2026-12-26
+co09,b check: DASH,to 2024-12-31,"ret 12.1% dd -67% hold -27.4% dd -99% t 1.2",2026-12-26
+co09,b check: ZEC,to 2024-12-31,"ret 3.7% dd -68% hold -20.9% dd -98% t 0.3",2026-12-26
+co09,b check: EOS,to 2024-12-31,"ret -2.6% dd -59% hold -30.6% dd -98% t 0.0",2026-12-26
+co05,c,2016-04-01..2024-12-31,"net 1.7% S 0.19 dd -76% expo 33% | gross 39.1% | hold 103.8% S 1.29 dd -88% | same exposure 37.3% dd -46% | alpha -18.2% t -1.6, on trend too t -1.6 | shift p 0.45 | 16-18: S 0.79/1.62 19-21: S 0.52/1.65 22-24: S -0.93/0.48 | best year 2018 nan%",2026-12-26
+co09,c from 2016-04,to 2024,"reset 53.5% dd -62%, 11 resets a year | left alone 85.3% dd -87% | holding 100.5%",2026-12-26
+co09,c from 2018-01,to 2024,"reset 23.9% dd -62%, 9 resets a year | left alone 22.7% dd -67% | holding 33.1%",2026-12-26
+co09,c from 2020-01,to 2024,"reset 44.7% dd -48%, 8 resets a year | left alone 61.3% dd -73% | holding 83.6%",2026-12-26
+co09,c from 2021-11,to 2024,"reset 6.3% dd -48%, 7 resets a year | left alone 2.1% dd -40% | holding 4.1%",2026-12-26
+co15,a,2016-04..2024,"21 to 23 UTC, half BTC half ETH: 16-18: 4.8 bp (t 0.7) 19-21: 13.9 bp (t 4.2) 22-24: 4.3 bp (t 1.6)",2026-12-26
+co15,a,2016-04..2024,"00 UTC: 100.7% dd -45% | buys 21, sales 23 UTC: 101.4% dd -45% (decision then known 21 h before a buy, 23 h before a sale)",2026-12-26
+co17,a,2016-04-01..2024-12-31,"net 97.7% S 1.61 dd -54% expo 55% | gross 93.5% | hold 103.8% S 1.29 dd -88% | same exposure 61.3% dd -65% | alpha 26.8% t 2.9, on trend too t 2.5 | shift p 0.00 | 16-18: S 2.18/1.62 19-21: S 1.89/1.65 22-24: S 0.65/0.48 | best year 2017 41%",2026-12-26
+co16,a,2016-04-01..2024-12-31,"net 2.0% S 0.05 dd -20% expo 2% | gross 6.8% | hold 103.8% S 1.29 dd -88% | same exposure 2.4% dd -4% | alpha 0.6% t 0.2, on trend too t 0.1 | shift p 0.15 | 16-18: S 0.04/1.62 19-21: S 0.43/1.65 22-24: S 0.20/0.48 | best year 2020 299%",2026-12-26
+co16,b,2016-04-01..2024-12-31,"net 1.4% S 0.03 dd -30% expo 2% | gross 6.5% | hold 103.8% S 1.29 dd -88% | same exposure 2.4% dd -4% | alpha -1.3% t -0.3, on trend too t -0.3 | shift p 0.14 | 16-18: S 0.10/1.62 19-21: S 0.84/1.65 22-24: S -0.38/0.48 | best year 2020 nan%",2026-12-26
+co09,b against simple rules,2017-01-01..2024-12-31,"co09b 101% S 1.78 dd -43% | hold 104% S 1.31 dd -88% | mean200 108% S 1.51 dd -63% | trend28 99% S 1.48 dd -77% | volsized 86% S 1.32 dd -80% | alpha of co09b on all four 13.5% t 2.4; correlation with volsized 0.84, mean200 0.90",2026-12-26
+co09,b against simple rules,2017-01-01..2020-12-31,"co09b 184% S 2.36 dd -43% | hold 191% S 1.67 dd -88% | mean200 199% S 1.94 dd -63% | trend28 168% S 1.86 dd -77% | volsized 148% S 1.72 dd -80% | alpha of co09b on all four 23.3% t 2.4; correlation with volsized 0.82, mean200 0.88",2026-12-26
+co09,b against simple rules,2021-01-01..2024-12-31,"co09b 42% S 1.09 dd -39% | hold 43% S 0.87 dd -76% | mean200 44% S 0.97 dd -46% | trend28 48% S 1.02 dd -40% | volsized 40% S 0.87 dd -74% | alpha of co09b on all four 4.5% t 0.9; correlation with volsized 0.86, mean200 0.94",2026-12-26
+co09,b against simple rules,2019-01-01..2024-12-31,"co09b 59% S 1.34 dd -39% | hold 75% S 1.15 dd -76% | mean200 58% S 1.13 dd -62% | trend28 68% S 1.22 dd -59% | volsized 70% S 1.20 dd -74% | alpha of co09b on all four 7.4% t 1.2; correlation with volsized 0.85, mean200 0.90",2026-12-26
+co18,a,2018-05-13..2024-12-31,"net -5.6% S 0.13 dd -76% expo 55% | gross 13.0% | hold 39.4% S 0.79 dd -80% | same exposure 28.0% dd -56% | alpha -24.0% t -1.7, on trend too t -1.7 | shift p 0.91 | 16-18: S -1.07/-1.82 19-21: S 0.82/1.65 22-24: S -0.33/0.48 | best year 2019 nan%",2026-12-26
+co18,b,2019-04-07..2024-12-31,"net 38.1% S 0.81 dd -78% expo 60% | gross 50.7% | hold 72.7% S 1.09 dd -78% | same exposure 47.5% dd -56% | alpha -0.8% t -0.1, on trend too t 0.1 | shift p 0.42 | 19-21: S 1.35/1.66 22-24: S 0.34/0.48 | best year 2021 nan%",2026-12-26
+co18,c,2019-04-07..2024-12-31,"net 11.2% S 0.40 dd -44% expo 30% | gross 19.6% | hold 72.7% S 1.09 dd -78% | same exposure 24.3% dd -32% | alpha -4.9% t -0.4, on trend too t -0.5 | shift p 0.59 | 19-21: S 0.21/1.66 22-24: S 0.72/0.48 | best year 2022 nan%",2026-12-26
+co19,a,2016-04..2024,"ret 88.7% S 1.18 dd -90% resets a year 0 | 16-18: 973% 19-21: 2055% 22-24: 19%",2026-12-26
+co19,b,2016-04..2024,"ret 103.7% S 1.29 dd -88% resets a year 12 | 16-18: 1656% 19-21: 2093% 22-24: 40%",2026-12-26
+co19,c,2016-04..2024,"ret 103.3% S 1.29 dd -88% resets a year 10 | 16-18: 1626% 19-21: 2094% 22-24: 40%",2026-12-26
+co20,a,2017..2024,"221 trades net mean 0.64% median -0.32% hit 42% sum 141%, without UST 239% | DAI: 4 trades mean 0.08% worst -0% median days 1.6 PYUSD: 2 trades mean 0.33% worst -1% median days 0.1 TUSD: 167 trades mean -0.11% worst -5% median days 0.3 USDC: 1 trades mean 4.90% worst 5% median days 2.4 USDG: 2 trades mean -0.40% worst -0% median days 0.3 USDS: 7 trades mean 33.92% worst -3% median days 0.2 USDT: 37 trades mean 0.37% worst -2% median days 0.7 UST: 1 trades mean -98.05% worst -98% median days 969.0 | year trades/sum 2017:24/4% 2018:7/5% 2019:5/1% 2020:2/-0% 2022:3/-95% 2023:58/-10% 2024:122/235% | longest 969 days",2026-12-26
+co20,b,2017..2024,"49 trades net mean 3.42% median 0.49% hit 53% sum 168%, without UST 266% | DAI: 3 trades mean 1.26% worst -0% median days 1.5 TUSD: 24 trades mean -0.05% worst -2% median days 0.5 USDC: 1 trades mean 4.90% worst 5% median days 2.4 USDG: 1 trades mean -0.46% worst -0% median days 0.5 USDS: 4 trades mean 59.75% worst -3% median days 3.3 USDT: 15 trades mean 1.32% worst -2% median days 2.1 UST: 1 trades mean -97.95% worst -98% median days 967.2 | year trades/sum 2017:7/10% 2018:5/6% 2019:3/3% 2020:1/-0% 2022:2/-97% 2023:6/7% 2024:25/239% | longest 967 days",2026-12-26
+co20,c,2017..2024,"254 trades net mean 2.34% median -0.39% hit 41% sum 593%, without UST 237% | DAI: 4 trades mean 0.08% worst -0% median days 1.6 PYUSD: 2 trades mean 0.33% worst -1% median days 0.1 TUSD: 167 trades mean -0.11% worst -5% median days 0.3 USDC: 1 trades mean 4.90% worst 5% median days 2.4 USDG: 2 trades mean -0.40% worst -0% median days 0.3 USDS: 7 trades mean 33.92% worst -3% median days 0.2 USDT: 38 trades mean 0.31% worst -2% median days 0.7 UST: 33 trades mean 10.80% worst -99% median days 30.1 | year trades/sum 2017:24/4% 2018:8/3% 2019:5/1% 2020:2/-0% 2022:10/75% 2023:70/288% 2024:135/222% | longest 30 days",2026-12-26
+co09,b on earlier Bitcoin,2012-08..2016-03,"ret 80% dd -66% S 1.41 | hold 181% dd -85% S 1.56 | same exposure 63% dd -43% | alpha t 0.9",2026-12-26
+co01,a: double fees; large-venue fees; capital 1.5 (three more readings),2020..2024,"see catalogue",2026-12-26
+co01,b: double fees; large-venue fees; capital 1.5 (three more readings),2020..2024,"see catalogue",2026-12-26
+co01,c: double fees; large-venue fees; capital 1.5 (three more readings),2020..2024,"see catalogue",2026-12-26
+co15,"all eight three-hour blocks of the day, BTC and ETH",2016-04..2024,"21 to 24 UTC 17, 11 and 2 bp by period; no other block above t 2.2",2026-12-26
+co09,"b and 28-day trend on resampled histories, blocks of 1 days",2016-04..2024,"owner's measure 1 to 17 percent for b, 0 to 6 for the trend",2026-12-26
+co09,"b and 28-day trend on resampled histories, blocks of 30 days",2016-04..2024,"owner's measure 1 to 17 percent for b, 0 to 6 for the trend",2026-12-26
+co09,"b and 28-day trend on resampled histories, blocks of 90 days",2016-04..2024,"owner's measure 1 to 17 percent for b, 0 to 6 for the trend",2026-12-26
+co09,"b and 28-day trend on resampled histories, blocks of 365 days",2016-04..2024,"owner's measure 1 to 17 percent for b, 0 to 6 for the trend",2026-12-26
+co09,b by calendar year,2016-04..2024,"behind holding in 5 of 8 full years, ahead in 2018, 2019, 2022",2026-12-26

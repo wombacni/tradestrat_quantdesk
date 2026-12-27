@@ -1,0 +1,19 @@
+# Books of job 3. Rules fixed on 26 Dec 2026 before any combined figure was computed. One line per book.
+#   sleeves: families, each a list of record ids of records.yaml (equal money inside a family: momentum counts once)
+#   rule: equal | inverse_vol | equal_risk (252 days, month end, data to the day before, held from the day after)
+#   fixed: weights instead of a rule. filter: {family: turn_out} puts the market filter of job 2 on that family.
+# A family enters at the first month end with 252 days of returns. To test a new candidate: one line in records.yaml,
+# then `python combine.py add <id>` (correlations and the marginal gain), then its id in a book below.
+window: ["2006-01-03", "2018-12-31"]     # warm-up from 2006; figures from 2008-03 (crash included) and 2009-02; rb_core and xa_trend are read to 2018 only
+books:
+  five_equal:     {sleeves: {momentum: [ndx5, sp5], reversal: [reversal], premia: [rb_core], trend: [xa_trend], crypto: [crypto_trend]}, rule: equal}
+  five_inv_vol:   {sleeves: {momentum: [ndx5, sp5], reversal: [reversal], premia: [rb_core], trend: [xa_trend], crypto: [crypto_trend]}, rule: inverse_vol}
+  five_eq_risk:   {sleeves: {momentum: [ndx5, sp5], reversal: [reversal], premia: [rb_core], trend: [xa_trend], crypto: [crypto_trend]}, rule: equal_risk}
+  two_part:       {sleeves: {momentum: [ndx5, sp5], calm: [rb_core, xa_trend]}, fixed: {momentum: 0.5, calm: 0.5}}
+  two_part_filter: {sleeves: {momentum: [ndx5, sp5], calm: [rb_core, xa_trend]}, fixed: {momentum: 0.5, calm: 0.5}, filter: {momentum: turn_out}}
+  # added after the first look, as a check that the coins do not carry the result
+  four_equal:     {sleeves: {momentum: [ndx5, sp5], reversal: [reversal], premia: [rb_core], trend: [xa_trend]}, rule: equal}
+  four_inv_vol:   {sleeves: {momentum: [ndx5, sp5], reversal: [reversal], premia: [rb_core], trend: [xa_trend]}, rule: inverse_vol}
+  # open point 5 (core book rebuilt: momentum once, the 15:40 form of the reversal); both records run to 2021
+  core_rebuilt_eq: {sleeves: {momentum: [ndx5, sp5], reversal: [reversal]}, rule: equal, window: ["2015-01-02", "2021-12-31"], report_from: ["2017-02-01"], singles: [ndx5, sp5, reversal]}
+  core_rebuilt_iv: {sleeves: {momentum: [ndx5, sp5], reversal: [reversal]}, rule: inverse_vol, window: ["2015-01-02", "2021-12-31"], report_from: ["2017-02-01"], singles: [ndx5, sp5, reversal]}

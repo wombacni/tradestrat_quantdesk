@@ -1,0 +1,56 @@
+idea,variant,period,figure,date
+exec_tracking_void,SXR8.DE vs SPY,2010-11-02..2021-12-30,"corr 0.978, gap a year -0.0028 own ccy",2026-12-26
+exec_tracking_void,IUSA.DE vs SPY,2008-01-02..2021-12-30,"corr 0.974, gap a year -0.0136 own ccy",2026-12-26
+exec_tracking_void,SXRV.DE vs QQQ,2010-11-02..2021-12-30,"corr 0.973, gap a year -0.0026 own ccy",2026-12-26
+exec_tracking_void,EQQQ.DE vs QQQ,2009-02-03..2021-12-30,"corr 0.839, gap a year -0.0291 own ccy",2026-12-26
+exec_tracking_void,IS04.DE vs TLT,2015-04-01..2021-12-30,"corr 0.975, gap a year -0.0009 own ccy",2026-12-26
+exec_tracking_void,IUSM.DE vs IEF,2009-02-03..2021-12-30,"corr 0.919, gap a year -0.0109 own ccy",2026-12-26
+exec_tracking_void,IUST.DE vs TIP,2008-10-16..2021-12-30,"corr 0.784, gap a year -0.0008 own ccy",2026-12-26
+exec_tracking_void,IB01.L vs BIL,2019-02-22..2021-12-30,"corr 0.875, gap a year +0.0031 own ccy",2026-12-26
+exec_tracking_void,XFFE.DE vs BIL,2009-01-12..2021-12-30,"corr 0.013, gap a year -0.0000 own ccy",2026-12-26
+exec_tracking_void,IUSU.DE vs SHY,2008-01-02..2021-12-30,"corr 0.353, gap a year -0.0045 own ccy",2026-12-26
+exec_tracking_void,4GLD.DE vs GLD,2009-11-13..2021-12-30,"corr 0.982, gap a year +0.0039 own ccy",2026-12-26
+exec_tracking_void,8PSG.DE vs GLD,2013-07-01..2021-12-30,"corr 0.980, gap a year +0.0018 own ccy",2026-12-26
+exec_tracking_void,SXRS.DE vs DBC,2018-05-03..2021-12-30,"corr 0.893, gap a year -0.0167 own ccy",2026-12-26
+exec_tracking_void,XDBC.DE vs DBC,2008-01-02..2021-12-30,"corr 0.954, gap a year -0.0035 own ccy",2026-12-26
+exec_tracking_void,DBPG.DE vs SSO,2010-07-16..2021-12-30,"corr 0.983, gap a year -0.0073 own ccy",2026-12-26
+exec_tracking_void,LQQ.PA vs QLD,2015-01-02..2021-12-30,"corr 0.985, gap a year +0.0025 own ccy",2026-12-26
+exec_tracking,SXR8.DE vs SPY,2010-11-02..2021-12-30,"corr 0.978, gap a year -0.0028 own ccy",2026-12-26
+exec_tracking,IUSA.DE vs SPY,2014-01-02..2021-12-30,"corr 0.981, gap a year -0.0040 own ccy",2026-12-26
+exec_tracking,SXRV.DE vs QQQ,2010-11-02..2021-12-30,"corr 0.973, gap a year -0.0026 own ccy",2026-12-26
+exec_tracking,EQQQ.DE vs QQQ,2014-01-02..2021-12-30,"corr 0.774, gap a year -0.0019 own ccy",2026-12-26
+exec_tracking,IS04.DE vs TLT,2015-04-01..2021-12-30,"corr 0.975, gap a year -0.0009 own ccy",2026-12-26
+exec_tracking,IUSM.DE vs IEF,2014-01-02..2021-12-30,"corr 0.951, gap a year +0.0002 own ccy",2026-12-26
+exec_tracking,IUST.DE vs TIP,2008-10-16..2021-12-30,"corr 0.784, gap a year -0.0008 own ccy",2026-12-26
+exec_tracking,IB01.L vs BIL,2019-02-22..2021-12-30,"corr 0.875, gap a year +0.0031 own ccy",2026-12-26
+exec_tracking,XFFE.DE vs BIL,2009-01-12..2021-12-30,"corr 0.013, gap a year -0.0000 own ccy",2026-12-26
+exec_tracking,IUSU.DE vs SHY,2014-01-02..2021-12-30,"corr 0.503, gap a year +0.0004 own ccy",2026-12-26
+exec_tracking,4GLD.DE vs GLD,2009-11-13..2021-12-30,"corr 0.982, gap a year +0.0039 own ccy",2026-12-26
+exec_tracking,8PSG.DE vs GLD,2013-07-01..2021-12-30,"corr 0.980, gap a year +0.0018 own ccy",2026-12-26
+exec_tracking,SXRS.DE vs DBC,2018-05-03..2021-12-30,"corr 0.893, gap a year -0.0167 own ccy",2026-12-26
+exec_tracking,XDBC.DE vs DBC,2008-01-02..2021-12-30,"corr 0.954, gap a year -0.0035 own ccy",2026-12-26
+exec_tracking,DBPG.DE vs SSO,2010-07-16..2021-12-30,"corr 0.983, gap a year -0.0073 own ccy",2026-12-26
+exec_tracking,LQQ.PA vs QLD,2015-01-02..2021-12-30,"corr 0.985, gap a year +0.0025 own ccy",2026-12-26
+exec_EA52,US funds TIP or IEF,2014-01-07..2021-12-30,"USD 5.0%, loss -8%, Sharpe 0.84; EUR 7.5%, loss -16%",2026-12-26
+exec_EA52,US funds TIP or IEF: half and half,2014-01-07..2021-12-30,"USD 3.8%, loss -8%, Sharpe 0.63; EUR 6.2%, loss -17%",2026-12-26
+exec_EA52,IUST or IUSM,2014-01-07..2021-12-30,"USD 5.1%, loss -8%, Sharpe 0.60; EUR 7.6%, loss -15%",2026-12-26
+exec_EA52,IUST or IUSM: half and half,2014-01-07..2021-12-30,"USD 3.9%, loss -7%, Sharpe 0.45; EUR 6.3%, loss -17%",2026-12-26
+exec_EA03,SSO or bills,2010-07-28..2021-12-30,"USD 20.2%, loss -29%, Sharpe 0.87; EUR 21.7%, loss -30%",2026-12-26
+exec_EA03,SSO or bills: SPY held,2010-07-28..2021-12-30,"USD 15.8%, loss -34%, Sharpe 0.93; EUR 17.2%, loss -34%",2026-12-26
+exec_EA03,DBPG or bills,2010-07-28..2021-12-30,"USD 18.0%, loss -31%, Sharpe 0.78; EUR 19.5%, loss -35%",2026-12-26
+exec_EA03,DBPG or bills: SXR8 held,2010-11-03..2021-12-30,"USD 15.2%, loss -34%, Sharpe 0.88; EUR 17.4%, loss -34%",2026-12-26
+exec_ev20,"TLT, bought the auction day (as screened)",2015-04-01..2021-12-30,"USD 8.6%, loss -12%, Sharpe 0.74; EUR 7.8%, loss -22%",2026-12-26
+exec_ev20,TLT held,2015-04-01..2021-12-30,"USD 4.1%, loss -21%, Sharpe 0.30; EUR 3.3%, loss -28%",2026-12-26
+exec_ev20,"IS04, bought at the next Xetra close",2015-04-02..2021-12-30,"USD 8.2%, loss -12%, Sharpe 0.76; EUR 7.3%, loss -21%",2026-12-26
+exec_ev20,IS04 held,2015-04-02..2021-12-30,"USD 3.9%, loss -23%, Sharpe 0.28; EUR 3.0%, loss -28%",2026-12-26
+exec_filter,US cash (T-bill) while out,2008-03-03..2021-12-30,"USD 20.9%, loss -34%, Sharpe 0.84; EUR 23.5%, loss -33%",2026-12-26
+exec_filter,IB01 while out from 2019,2008-03-03..2021-12-30,"USD 20.9%, loss -34%, Sharpe 0.84; EUR 23.5%, loss -33%",2026-12-26
+exec_two,"T-bill calm half, US",2008-03-03..2021-12-30,"USD 10.9%, loss -18%, Sharpe 0.83; EUR 13.2%, loss -21%",2026-12-26
+exec_two,"T-bill calm half, IB01 from 2019",2008-03-03..2021-12-30,"USD 10.9%, loss -18%, Sharpe 0.83; EUR 13.2%, loss -21%",2026-12-26
+exec_two,"gold calm half, GLD",2009-11-16..2021-12-30,"USD 13.3%, loss -21%, Sharpe 0.86; EUR 15.8%, loss -22%",2026-12-26
+exec_two,"gold calm half, Xetra-Gold",2009-11-16..2021-12-30,"USD 13.5%, loss -20%, Sharpe 0.87; EUR 16.0%, loss -22%",2026-12-26
+exec_rbcore,rebuilt on US funds,2014-02-04..2018-12-31,"USD 2.7%, loss -7%, Sharpe 0.44; EUR 6.2%, loss -13%",2026-12-26
+exec_two,rb_core rebuilt on US funds + xa_trend (US record),2014-02-04..2018-12-31,"USD 7.6%, loss -16%, Sharpe 0.63; EUR 11.3%, loss -18%",2026-12-26
+exec_rbcore,European funds,2014-02-04..2018-12-31,"USD 2.9%, loss -9%, Sharpe 0.32; EUR 6.4%, loss -12%",2026-12-26
+exec_two,rb_core European funds + xa_trend (US record),2014-02-04..2018-12-31,"USD 7.7%, loss -16%, Sharpe 0.64; EUR 11.4%, loss -18%",2026-12-26
+exec_rbcore,record rb_core (check of the rebuild),2014-02-04..2018-12-31,"USD 2.7%, loss -7%, Sharpe 0.44; EUR 6.2%, loss -13%",2026-12-26

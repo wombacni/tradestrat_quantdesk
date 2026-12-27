@@ -1,0 +1,22 @@
+# Token swaps in the Binance archive that changed the unit of a price under an unchanged symbol, after a halt shorter
+# than the five days that start a new coin (config/research/crypto_base.yaml, identity.gap_days). Read by
+# scripts/data/crypto_swaps.py and by the table builder, which split each coin there, as a longer hole would have. Drawn on 27 Dec 2026 by
+# `crypto_swaps.py --scan` over all 870 series and 346 pairs of a spot series with its perpetual, bars to 2024-12-31.
+#   last, back:  end of the last hour with a trade before the halt, and of the first one after it (UTC)
+#   factor:      first price after the halt over the last one before it, as the exchange set it
+#   source:      what a public page says; "tables" = the ratio alone
+tables: nl_results/crypto_base/dev
+before: crypto_archive@fe92662f            # the tables the list was drawn from; the script refuses any other
+fold: 3                                    # --scan: a gap between two bars beyond this factor, either way
+moves: []                                  # jumps that were looked at and are real: {market, coin, back}. The loader lets them pass
+cases:
+  - {market: spot, coin: COCOSUSDT/COCOS/0, last: "2021-01-19 02:00", back: "2021-01-23 03:00", factor: 1000.0,
+     source: "tables (exactly 1000.00000); no public page found"}
+  - {market: spot, coin: BTCSTUSDT/BTCST/0, last: "2021-03-15 07:00", back: "2021-03-19 08:00", factor: 0.1,
+     source: "CoinMarketCap: redenomination 1:10 on 15 March 2021 (STP-4)"}
+  - {market: spot, coin: DREPUSDT/DREP/0, last: "2021-03-29 04:00", back: "2021-04-02 05:00", factor: 100.0,
+     source: "CoinDesk, DREP: swap 100:1, 5 March to 1 September 2021"}
+  - {market: spot, coin: SUNUSDT/SUN/0, last: "2021-06-14 04:00", back: "2021-06-18 05:00", factor: 0.001,
+     source: "CoinMarketCap: redenomination 1:1000 from 26 May 2021"}
+  - {market: spot, coin: QUICKUSDT/QUICK/0, last: "2023-07-17 03:00", back: "2023-07-21 09:00", factor: 0.001,
+     source: "ChainCatcher, 21 July 2023: Binance completed the swap 1:1000"}

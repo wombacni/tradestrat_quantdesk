@@ -54,13 +54,21 @@ tiers:
     klines: [5m]                  # all tiers fit the disk with 5m; write 1m here to take minute bars instead
     report_also: [1m]
   C:
-    years: [2021, 2022, 2023, 2024, 2025, 2026]
-    large: 30                     # most active spot coins of October to December of the year before
-    small: 70                     # drawn at random (seeded) from the rest; dead ones are in the draw
+    # Not 2025 and 2026: drawing the random part reads volumes of the locked years, and nothing of the crypto
+    # programme reads those before the owner opens them. Add them then, not before.
+    years: [2021, 2022, 2023, 2024]
+    # Only coins that clear the floor at some time (median daily dollar volume of 30 days in a row), read from
+    # the daily bars of tier A, which must be complete. `plan --tier C` draws them; an older list is not pulled.
+    rule: floor-5m-v2
+    floor_usd: 5000000
+    floor_days: 30
+    large: 30                     # most traded (dollars) in October to December of the year BEFORE, above the floor by then
+    small: 70                     # drawn at random (seeded) from the others above the floor in the year; dead ones included
     seed: quantdesk-crypto-c1
     futures_aggtrades: false
     book_depth: true              # USD-margined perpetuals of the same coins, from 2023-01
-    keep_raw: false               # verified zips are reduced to one-minute tables and deleted
+    keep_raw: false               # each zip is reduced to a one-minute table, checked against it, and deleted
+    batch_gb: 40                  # size of one batch of zips; no more than this may ever lie on the disk
     large_trade_usdt: [10000, 100000]
 
 # symbol -> identity. `asset` is the company-like name that joins the pieces; `from`/`until` are UTC dates.

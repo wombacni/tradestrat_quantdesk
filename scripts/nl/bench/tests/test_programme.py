@@ -17,6 +17,11 @@ from conftest import git
 REAL = Path(__file__).resolve().parents[4] / "docs" / "research" / "next-level" / "prereg"
 IDS = sorted(p.stem for p in REAL.glob("*.md") if re.match(r"^[a-z][a-z0-9_]*$", p.stem))
 NAMES = ["AAA", "BBB", "CCC"]
+# Training years before the first judged year, for plans whose walk-forward is the test's own and
+# starts earlier than the bench's default of five years: both are fitted from January 2020 and
+# judged from January 2022. Their files are frozen; a new plan of this kind says ``headline:
+# grid_average`` (its grid is empty, so there is nothing to choose) and needs no line here.
+OWN_WALK = {"crypto_engine": 2.0, "crypto_models": 2.0}
 
 
 @pytest.fixture
@@ -126,7 +131,14 @@ def test_the_whole_path_of_every_candidate(programme, name):
     assert dev.eval_start >= pd.Timestamp(pre.dev_start) and dev.ppy == pre.ppy
     grid = run(dev, pre, "dev")
     assert grid.results[0].diagnostics["settings"]["financing_spread"] >= 0.025  # amendment A1
-    head = validate.headline(pre, grid)
+    if name in OWN_WALK:
+        assert (pre.headline, pre.grid) == ("walk_forward", {})
+        with pytest.raises(ValueError, match="no fold"):      # the default still refuses, loudly
+            validate.headline(pre, grid)
+    head = validate.headline(pre, grid, min_train_years=OWN_WALK.get(
+        name, validate.MIN_TRAIN_YEARS))
+    if name in OWN_WALK:
+        assert [f["test"][0][:4] for f in head.folds] == ["2022", "2023", "2024"]
     locked = run(guard.locked_panel(name, digest, load(pre), "reader"), pre, "locked")
     sets = {}
     for one in pre.replication:
@@ -171,7 +183,9 @@ def test_the_whole_path_of_every_candidate(programme, name):
         assert "needed 3.0" in verdict["criteria"][3]["sentence"]
     if name == "stockbond_flow":
         assert inputs.max_tier == "B" and inputs.needs_factors  # A8 and A6
-    assert not inputs.pbo_gate and "tier_with_pbo_gate" in verdict  # A4
+    # A4: no gate for a grid average; it stays one where a choice by fold is the headline
+    assert inputs.pbo_gate is (pre.headline == "walk_forward")
+    assert "tier_with_pbo_gate" in verdict
     if name == "multi_premium":
         assert inputs.mix_base in ("SPY", "60/40")
     if name == "index_reversal_live":

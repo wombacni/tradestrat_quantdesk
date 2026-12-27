@@ -1,0 +1,18 @@
+d1 rows to 2023-06-15: 1567; 151,941,204 values compared, different: none; tables that differ after the cut: 65
+d1 COCOSUSDT/COCOS/0 swap; own columns that are ever eligible: 1 bars span [('2021-01-24 00:00', '2023-05-30 00:00')] first eligible ['2021-03-09 00:00']
+d1 BTCSTUSDT/BTCST/0 swap; own columns that are ever eligible: 2 bars span [('2021-01-14 00:00', '2021-03-16 00:00'), ('2021-03-20 00:00', '2022-11-29 00:00')] first eligible ['2021-02-26 00:00', '2021-04-18 00:00']
+d1 DREPUSDT/DREP/0 swap; own columns that are ever eligible: 2 bars span [('2020-01-17 00:00', '2021-03-30 00:00'), ('2021-04-03 00:00', '2024-04-04 00:00')] first eligible ['2021-03-23 00:00', '2021-05-02 00:00']
+d1 SUNUSDT/SUN/0 swap; own columns that are ever eligible: 2 bars span [('2020-09-22 00:00', '2021-06-15 00:00'), ('2021-06-19 00:00', '2025-01-01 00:00')] first eligible ['2021-02-26 00:00', '2021-07-18 00:00']
+d1 QUICKUSDT/QUICK/0 swap; own columns that are ever eligible: 1 bars span [('2023-07-22 00:00', '2025-01-01 00:00')] first eligible ['2024-09-20 00:00']
+d1: 573 records, engine: 21774 forecasts, largest difference 0.0006, missing 0
+d1: 573 records, without balance: 21774 forecasts, largest difference 0.0008, missing 0
+d1: 573 records, build-up: 10666 forecasts, largest difference 0.0007, missing 0
+h4 rows to 2023-06-15: 9402; 583,616,084 values compared, different: none; tables that differ after the cut: 65
+h4 COCOSUSDT/COCOS/0 swap; own columns that are ever eligible: 1 bars span [('2021-01-23 04:00', '2023-05-29 08:00')] first eligible ['2021-03-09 00:00']
+h4 BTCSTUSDT/BTCST/0 swap; own columns that are ever eligible: 2 bars span [('2021-01-13 08:00', '2021-03-15 08:00'), ('2021-03-19 08:00', '2022-11-28 04:00')] first eligible ['2021-02-26 00:00', '2021-04-18 00:00']
+h4 DREPUSDT/DREP/0 swap; own columns that are ever eligible: 2 bars span [('2020-01-16 16:00', '2021-03-29 04:00'), ('2021-04-02 08:00', '2024-04-03 04:00')] first eligible ['2021-03-23 00:00', '2021-05-02 00:00']
+h4 SUNUSDT/SUN/0 swap; own columns that are ever eligible: 2 bars span [('2020-09-21 16:00', '2021-06-14 04:00'), ('2021-06-18 08:00', '2025-01-01 00:00')] first eligible ['2021-02-26 00:00', '2021-07-18 00:00']
+h4 QUICKUSDT/QUICK/0 swap; own columns that are ever eligible: 1 bars span [('2023-07-21 12:00', '2025-01-01 00:00')] first eligible ['2024-09-20 00:00']
+h4: 579 records, engine: 22002 forecasts, largest difference 0.0007, missing 0
+h4: 579 records, without balance: 22002 forecasts, largest difference 0.0009, missing 0
+h4: 579 records, build-up: 11729 forecasts, largest difference 0.0009, missing 0

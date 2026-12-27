@@ -1,0 +1,109 @@
+idea,variant,book,period,figure,date
+LT32,trend,market,1961-04-17 2021-12-31,"cagr 0.098, mdd -0.30, gain 0.49 (-1.07 to 2.15); loss saved per fall +14.82 (+7.66 to +23.21), share<=0 0.000, t over windows 3.6; without 2007-09 +12.0 (+6.3 to +18.7); falls 13 won 13, windows won 13/13",2026-12-26
+LT32,turn,market,1961-04-17 2021-12-31,"cagr 0.106, mdd -0.32, gain 0.40 (-0.42 to 1.29); loss saved per fall +10.17 (+3.42 to +17.90), share<=0 0.001, t over windows 2.6; without 2007-09 +7.5 (+2.1 to +13.4); falls 13 won 10, windows won 10/13",2026-12-26
+LT32,unemp,market,1961-04-17 2021-12-31,"cagr 0.117, mdd -0.34, gain 1.49 (0.10 to 3.09); loss saved per fall +11.60 (+1.55 to +23.59), share<=0 0.010, t over windows 2.0; without 2007-09 +7.6 (-0.3 to +16.6); falls 13 won 6, windows won 6/13",2026-12-26
+LT32,A credit,market,1961-04-17 2021-12-31,"cagr 0.105, mdd -0.34, gain 0.55 (-0.85 to 1.98); loss saved per fall +10.55 (+0.23 to +22.29), share<=0 0.021, t over windows 1.8; without 2007-09 +6.9 (-1.6 to +17.0); falls 13 won 6, windows won 6/13",2026-12-26
+LT32,B curve,market,1961-04-17 2021-12-31,"cagr 0.111, mdd -0.54, gain 0.99 (-0.04 to 2.09); loss saved per fall +6.49 (-0.67 to +14.85), share<=0 0.041, t over windows 1.6; without 2007-09 +7.7 (+0.2 to +16.3); falls 13 won 5, windows won 5/13",2026-12-26
+LT32,C spread,market,1961-04-17 2021-12-31,"cagr 0.076, mdd -0.34, gain -0.62 (-2.47 to 1.38); loss saved per fall +5.19 (-5.28 to +16.00), share<=0 0.172, t over windows 0.9; without 2007-09 +2.9 (-7.4 to +13.7); falls 13 won 6, windows won 6/13",2026-12-26
+LT32,turn minus trend,market,same,minus trend: gain -0.09 (-1.31 to +1.16); loss saved against own share per fall -4.7 (-6.5 to -2.6); raw fall -10.9 (-13.8 to -8.0),2026-12-26
+LT32,unemp minus trend,market,same,minus trend: gain +1.00 (-0.16 to +2.14); loss saved against own share per fall -3.2 (-8.2 to +1.8); raw fall -9.3 (-13.8 to -5.1),2026-12-26
+LT32,A credit minus trend,market,same,minus trend: gain +0.05 (-0.77 to +0.91); loss saved against own share per fall -4.3 (-9.4 to +0.8); raw fall -9.2 (-13.8 to -4.8),2026-12-26
+LT32,B curve minus trend,market,same,minus trend: gain +0.50 (-1.08 to +1.99); loss saved against own share per fall -8.3 (-18.1 to -0.7); raw fall -15.4 (-26.3 to -7.6),2026-12-26
+LT32,C spread minus trend,market,same,minus trend: gain -1.11 (-2.57 to +0.44); loss saved against own share per fall -9.6 (-16.8 to -1.9); raw fall -3.4 (-11.0 to +4.7),2026-12-26
+LT32,trend,W,1961-04-17 2021-12-31,"cagr 0.150, mdd -0.39, gain 1.40 (-0.73 to 3.77); loss saved per fall +13.25 (+6.54 to +21.24), share<=0 0.000, t over windows 3.3; without 2007-09 +10.3 (+5.4 to +16.1); falls 13 won 12, windows won 12/13",2026-12-26
+LT32,turn,W,1961-04-17 2021-12-31,"cagr 0.160, mdd -0.41, gain 0.87 (-0.37 to 2.15); loss saved per fall +7.81 (+1.95 to +14.69), share<=0 0.003, t over windows 2.3; without 2007-09 +5.3 (+0.7 to +10.4); falls 13 won 7, windows won 7/13",2026-12-26
+LT32,unemp,W,1961-04-17 2021-12-31,"cagr 0.176, mdd -0.43, gain 2.35 (0.75 to 4.31); loss saved per fall +9.85 (-0.37 to +21.69), share<=0 0.032, t over windows 1.7; without 2007-09 +5.7 (-2.1 to +15.0); falls 13 won 6, windows won 6/13",2026-12-26
+LT32,A credit,W,1961-04-17 2021-12-31,"cagr 0.164, mdd -0.42, gain 1.50 (-0.14 to 3.40); loss saved per fall +8.88 (-0.49 to +19.61), share<=0 0.034, t over windows 1.6; without 2007-09 +5.2 (-2.3 to +13.8); falls 13 won 6, windows won 6/13",2026-12-26
+LT32,B curve,W,1961-04-17 2021-12-31,"cagr 0.164, mdd -0.58, gain 1.07 (-0.37 to 2.73); loss saved per fall +3.91 (-2.93 to +11.94), share<=0 0.149, t over windows 1.0; without 2007-09 +5.6 (-0.9 to +13.5); falls 13 won 5, windows won 5/13",2026-12-26
+LT32,C spread,W,1961-04-17 2021-12-31,"cagr 0.105, mdd -0.42, gain -0.95 (-3.59 to 1.90); loss saved per fall +3.47 (-7.06 to +14.33), share<=0 0.269, t over windows 0.6; without 2007-09 +1.1 (-8.8 to +11.8); falls 13 won 6, windows won 6/13",2026-12-26
+LT32,turn minus trend,W,same,minus trend: gain -0.53 (-1.88 to +0.82); loss saved against own share per fall -5.4 (-8.0 to -2.6); raw fall -11.9 (-15.2 to -8.5),2026-12-26
+LT32,unemp minus trend,W,same,minus trend: gain +0.95 (-0.65 to +2.63); loss saved against own share per fall -3.4 (-9.8 to +3.3); raw fall -9.7 (-15.8 to -3.6),2026-12-26
+LT32,A credit minus trend,W,same,minus trend: gain +0.10 (-1.05 to +1.47); loss saved against own share per fall -4.4 (-10.4 to +1.3); raw fall -9.5 (-15.1 to -4.2),2026-12-26
+LT32,B curve minus trend,W,same,minus trend: gain -0.33 (-3.06 to +1.93); loss saved against own share per fall -9.3 (-20.5 to -0.8); raw fall -16.7 (-28.8 to -8.0),2026-12-26
+LT32,C spread minus trend,W,same,minus trend: gain -2.34 (-4.82 to +0.41); loss saved against own share per fall -9.8 (-18.6 to -0.3); raw fall -3.3 (-12.4 to +6.3),2026-12-26
+LT32,trend,N5,2007-03-01 2021-12-31,"cagr 0.217, mdd -0.41, gain -0.74 (-4.70 to 3.31); loss saved per fall +6.31 (-0.67 to +10.23), share<=0 0.049, t over windows 1.8; without 2007-09 +5.0 (-4.3 to +10.1); falls 4 won 3, windows won 3/4",2026-12-26
+LT32,turn,N5,2007-03-01 2021-12-31,"cagr 0.243, mdd -0.42, gain -1.31 (-3.35 to 0.74); loss saved per fall +1.71 (-2.81 to +9.91), share<=0 0.313, t over windows 0.4; without 2007-09 -2.4 (-3.2 to -1.6); falls 4 won 1, windows won 1/4",2026-12-26
+LT32,unemp,N5,2007-03-01 2021-12-31,"cagr 0.272, mdd -0.41, gain 1.65 (0.90 to 2.37); loss saved per fall +1.84 (-3.84 to +12.17), share<=0 0.318, t over windows 0.4; without 2007-09 -3.3 (-4.3 to -2.3); falls 4 won 1, windows won 1/4",2026-12-26
+LT32,A credit,N5,2007-03-01 2021-12-31,"cagr 0.240, mdd -0.41, gain 0.63 (-3.70 to 4.94); loss saved per fall +2.90 (-5.96 to +11.76), share<=0 0.309, t over windows 0.6; without 2007-09 -0.2 (-7.8 to +11.2); falls 4 won 2, windows won 2/4",2026-12-26
+LT32,B curve,N5,2007-03-01 2021-12-31,"cagr 0.241, mdd -0.59, gain -2.00 (-4.81 to 0.68); loss saved per fall -3.91 (-13.09 to +2.29), share<=0 0.742, t over windows -0.9; without 2007-09 +0.5 (-1.1 to +3.4); falls 4 won 1, windows won 1/4",2026-12-26
+LT32,C spread,N5,2007-03-01 2021-12-31,"cagr 0.166, mdd -0.39, gain 2.76 (-3.13 to 10.29); loss saved per fall -3.59 (-19.13 to +11.96), share<=0 0.683, t over windows -0.4; without 2007-09 -6.7 (-24.7 to +18.1); falls 4 won 2, windows won 2/4",2026-12-26
+LT32,turn minus trend,N5,same,minus trend: gain -0.57 (-3.70 to +3.21); loss saved against own share per fall -4.6 (-11.6 to +2.4); raw fall -10.3 (-15.5 to -5.1),2026-12-26
+LT32,unemp minus trend,N5,same,minus trend: gain +2.39 (-1.18 to +5.88); loss saved against own share per fall -4.5 (-12.4 to +3.5); raw fall -9.0 (-15.5 to -2.4),2026-12-26
+LT32,A credit minus trend,N5,same,minus trend: gain +1.36 (-2.34 to +6.99); loss saved against own share per fall -3.4 (-9.7 to +1.5); raw fall -4.7 (-10.5 to +0.0),2026-12-26
+LT32,B curve minus trend,N5,same,minus trend: gain -1.27 (-5.83 to +2.92); loss saved against own share per fall -10.2 (-23.1 to +3.0); raw fall -17.4 (-32.6 to -4.3),2026-12-26
+LT32,C spread minus trend,N5,same,minus trend: gain +3.49 (-4.75 to +10.57); loss saved against own share per fall -9.9 (-21.5 to +1.7); raw fall +4.6 (-9.4 to +18.6),2026-12-26
+LT32,trend,S5,2005-01-03 2021-12-31,"cagr 0.177, mdd -0.29, gain 3.42 (-2.56 to 11.13); loss saved per fall +21.81 (+3.82 to +55.82), share<=0 0.000, t over windows 1.3; without 2007-09 +4.7 (+3.4 to +6.6); falls 4 won 4, windows won 4/4",2026-12-26
+LT32,turn,S5,2005-01-03 2021-12-31,"cagr 0.168, mdd -0.39, gain 1.24 (-2.04 to 4.99); loss saved per fall +14.05 (-1.51 to +43.59), share<=0 0.260, t over windows 1.0; without 2007-09 -0.7 (-2.3 to +0.8); falls 4 won 2, windows won 2/4",2026-12-26
+LT32,unemp,S5,2005-01-03 2021-12-31,"cagr 0.209, mdd -0.32, gain 5.04 (1.06 to 11.98); loss saved per fall +18.90 (-3.31 to +62.62), share<=0 0.316, t over windows 0.9; without 2007-09 -3.0 (-3.6 to -2.4); falls 4 won 1, windows won 1/4",2026-12-26
+LT32,A credit,S5,2005-01-03 2021-12-31,"cagr 0.190, mdd -0.32, gain 4.08 (-1.49 to 11.50); loss saved per fall +17.68 (-4.62 to +55.68), share<=0 0.263, t over windows 0.9; without 2007-09 -1.6 (-5.6 to +4.5); falls 4 won 2, windows won 2/4",2026-12-26
+LT32,B curve,S5,2005-01-03 2021-12-31,"cagr 0.152, mdd -0.67, gain -0.13 (-1.43 to 0.88); loss saved per fall +0.32 (-3.25 to +5.51), share<=0 0.432, t over windows 0.1; without 2007-09 +1.7 (-1.5 to +7.8); falls 4 won 1, windows won 1/4",2026-12-26
+LT32,C spread,S5,2005-01-03 2021-12-31,"cagr 0.114, mdd -0.32, gain 1.52 (-6.86 to 11.72); loss saved per fall +7.49 (-13.05 to +28.55), share<=0 0.280, t over windows 0.6; without 2007-09 -3.8 (-15.8 to +14.6); falls 4 won 2, windows won 2/4",2026-12-26
+LT32,turn minus trend,S5,same,minus trend: gain -2.17 (-6.97 to +2.13); loss saved against own share per fall -7.8 (-12.4 to -4.4); raw fall -13.8 (-23.8 to -7.4),2026-12-26
+LT32,unemp minus trend,S5,same,minus trend: gain +1.62 (-1.15 to +4.49); loss saved against own share per fall -2.9 (-9.2 to +6.9); raw fall -7.8 (-12.4 to -2.2),2026-12-26
+LT32,A credit minus trend,S5,same,minus trend: gain +0.66 (-1.68 to +3.72); loss saved against own share per fall -4.1 (-10.0 to +1.8); raw fall -6.2 (-11.2 to -1.1),2026-12-26
+LT32,B curve minus trend,S5,same,minus trend: gain -3.55 (-11.54 to +2.14); loss saved against own share per fall -21.5 (-58.9 to +0.7); raw fall -29.6 (-74.1 to -3.4),2026-12-26
+LT32,C spread minus trend,S5,same,minus trend: gain -1.89 (-6.88 to +3.59); loss saved against own share per fall -14.3 (-27.3 to +2.8); raw fall -1.7 (-11.2 to +11.3),2026-12-26
+LT28,unemp US key,set L Germany,to 2021,"cagr 0.109, mdd -0.40, gain 3.06 t 1.75",2026-12-26
+LT28,unemp US key,set L Britain,to 2021,"cagr 0.084, mdd -0.35, gain 0.85 t 0.70",2026-12-26
+LT28,unemp US key,set L France,to 2021,"cagr 0.095, mdd -0.38, gain 2.47 t 1.51",2026-12-26
+LT28,unemp US key,set L Spain,to 2021,"cagr 0.079, mdd -0.49, gain 1.80 t 0.97",2026-12-26
+LT28,unemp US key,set L Italy,to 2021,"cagr 0.060, mdd -0.49, gain 3.94 t 1.72",2026-12-26
+LT28,unemp US key,set L Netherlands,to 2021,"cagr 0.121, mdd -0.37, gain 3.80 t 1.95",2026-12-26
+LT28,unemp US key,set L Belgium,to 2021,"cagr 0.100, mdd -0.40, gain 3.04 t 1.81",2026-12-26
+LT28,unemp US key,set L Austria,to 2021,"cagr 0.084, mdd -0.54, gain 1.05 t 0.52",2026-12-26
+LT28,unemp US key,set L Switzerland,to 2021,"cagr 0.116, mdd -0.39, gain 2.27 t 1.58",2026-12-26
+LT28,unemp US key,set L Sweden,to 2021,"cagr 0.098, mdd -0.32, gain -0.80 t -1.05",2026-12-26
+LT28,unemp US key,set L Norway,to 2021,"cagr 0.105, mdd -0.35, gain 0.78 t 0.26",2026-12-26
+LT28,unemp US key,set L Japan,to 2021,"cagr 0.100, mdd -0.45, gain 2.04 t 1.72",2026-12-26
+LT28,unemp US key,set L Hong Kong,to 2021,"cagr 0.110, mdd -0.59, gain 1.19 t 0.75",2026-12-26
+LT28,unemp US key,set L China,to 2021,"cagr 0.117, mdd -0.48, gain 3.46 t 1.58",2026-12-26
+LT28,unemp US key,set L Australia,to 2021,"cagr 0.099, mdd -0.50, gain 1.33 t 1.28",2026-12-26
+LT28,unemp US key,set L New Zealand,to 2021,"cagr 0.123, mdd -0.30, gain 2.53 t 1.89",2026-12-26
+LT28,unemp US key,set L Canada,to 2021,"cagr 0.097, mdd -0.37, gain 1.46 t 1.35",2026-12-26
+LT28,unemp US key,set L Brazil,to 2021,"cagr 0.150, mdd -0.65, gain 1.80 t 0.79",2026-12-26
+LT28,unemp US key,set L Mexico,to 2021,"cagr 0.154, mdd -0.48, gain 0.11 t 0.08",2026-12-26
+LT28,unemp US key,set L South Korea,to 2021,"cagr 0.098, mdd -0.51, gain -0.09 t -0.05",2026-12-26
+LT28,unemp US key,set L Taiwan,to 2021,"cagr 0.087, mdd -0.43, gain 2.06 t 0.95",2026-12-26
+LT28,unemp US key,set L India,to 2021,"cagr 0.192, mdd -0.38, gain 2.71 t 1.28",2026-12-26
+LT28,unemp US key,set L Singapore,to 2021,"cagr 0.060, mdd -0.65, gain 0.40 t 0.25",2026-12-26
+LT28,unemp US key,set L Indonesia,to 2021,"cagr 0.157, mdd -0.64, gain 2.50 t 1.33",2026-12-26
+LT28,unemp US key,set L Malaysia,to 2021,"cagr 0.037, mdd -0.79, gain -0.80 t -0.61",2026-12-26
+LT28,unemp US key,set L Israel,to 2021,"cagr 0.133, mdd -0.42, gain 2.36 t 1.48",2026-12-26
+LT28,unemp US key,set L Turkey,to 2021,"cagr 0.208, mdd -0.33, gain 1.22 t 0.51",2026-12-26
+LT28,trend pooled,set L,to 2021,"gain +0.86 (-1.52 to +3.53), share<=0 0.254, t over windows 0.6;  loss saved per fall +10.59 (+2.45 to +18.36), share<=0 0.003, t over windows 2.6; without 2007-09 +6.8 (+1.0 to +11.5); falls 256 won 175, windows won 11/16; gain without 2007-09 -0.2 (-2.0 to +1.7); to 1994 -0.31; 1995 to 2013-05 +2.84; 2013-06 to 2021 -2.38",2026-12-26
+LT28,turn pooled,set L,to 2021,"gain +1.00 (-0.73 to +2.80), share<=0 0.128, t over windows 1.1;  loss saved per fall +9.49 (+1.99 to +16.95), share<=0 0.002, t over windows 2.4; without 2007-09 +5.9 (+0.7 to +10.6); falls 256 won 156, windows won 11/16; gain without 2007-09 +0.4 (-1.1 to +1.9); to 1994 +0.42; 1995 to 2013-05 +2.60; 2013-06 to 2021 -1.76",2026-12-26
+LT28,unemp pooled,set L,to 2021,"gain +1.76 (-0.41 to +4.24), share<=0 0.062, t over windows 1.5;  loss saved per fall +8.88 (-3.68 to +23.28), share<=0 0.122, t over windows 1.2; without 2007-09 +2.2 (-4.2 to +11.6); falls 256 won 96, windows won 6/16; gain without 2007-09 +0.9 (-0.8 to +2.8); to 1994 +0.90; 1995 to 2013-05 +3.33; 2013-06 to 2021 -0.83",2026-12-26
+LT28,unemp minus trend,set L,to 2021,"gain +0.91 (-0.32 to +2.13); growth +1.49 (+0.13 to +2.72); loss saved against own share per fall -1.7 (-8.8 to +5.6); raw fall -12.3 (-18.5 to -6.3); countries better: growth 24, smaller loss 2, gain 23 of 27",2026-12-26
+LT28,unemp minus turn,set L,to 2021,"gain +0.76 (-0.32 to +1.78); growth +0.76 (-0.51 to +1.94); loss saved against own share per fall -0.6 (-7.8 to +6.9); raw fall -3.2 (-10.3 to +4.1); countries better: growth 20, smaller loss 8, gain 20 of 27",2026-12-26
+LT35,A TLT,TLT,2016-2021,"gross 8.6 bp (se 4.5), n 93",2026-12-26
+LT35,A TLT,TLT,2016-2018,"gross 3.8 bp (se 4.9), n 36",2026-12-26
+LT35,A TLT,TLT,2019-2021,"gross 11.6 bp (se 6.7), n 57",2026-12-26
+LT35,B IEF,IEF,2016-2021,"gross 0.6 bp (se 1.0), n 153",2026-12-26
+LT35,B IEF,IEF,2016-2018,"gross 1.3 bp (se 1.3), n 75",2026-12-26
+LT35,B IEF,IEF,2019-2021,"gross -0.1 bp (se 1.4), n 78",2026-12-26
+LT35,C placebo TLT,TLT,2016-2021,"gross -0.4 bp (se 1.0), n 1254",2026-12-26
+LT35,C placebo TLT,TLT,2016-2018,"gross 0.1 bp (se 1.0), n 637",2026-12-26
+LT35,C placebo TLT,TLT,2019-2021,"gross -0.9 bp (se 1.8), n 617",2026-12-26
+LT35,C placebo IEF,IEF,2016-2021,"gross -0.4 bp (se 0.4), n 1253",2026-12-26
+LT35,C placebo IEF,IEF,2016-2018,"gross -0.1 bp (se 0.5), n 637",2026-12-26
+LT35,C placebo IEF,IEF,2019-2021,"gross -0.7 bp (se 0.6), n 616",2026-12-26
+LT42,A small value IWN,deletions book,2016-2021,"rel -3.8%/y (t -0.55), alpha -6.4 (t -0.99), events 167",2026-12-26
+LT42,A small value IWN,deletions book,2016-2018,"rel -17.0%/y (t -2.28), alpha -16.3 (t -2.19), events 167",2026-12-26
+LT42,A small value IWN,deletions book,2019-2021,"rel 8.7%/y (t 0.76), alpha 4.4 (t 0.43), events 167",2026-12-26
+LT42,B size-matched equal weight,deletions book,2016-2021,"rel -3.2%/y (t -0.43), alpha -7.9 (t -1.16), events 167",2026-12-26
+LT42,B size-matched equal weight,deletions book,2016-2018,"rel -11.1%/y (t -1.63), alpha -12.4 (t -1.97), events 167",2026-12-26
+LT42,B size-matched equal weight,deletions book,2019-2021,"rel 4.3%/y (t 0.33), alpha -3.5 (t -0.30), events 167",2026-12-26
+LT45,"A published rule, simulated",PTLC on SPY,2015-06-22 2021-12-31,sim 0.096 fund 0.091 gap 0.49,2026-12-26
+LT45,"held, less the same fee (reference)",PTLC on SPY,2015-06-22 2021-12-31,sim 0.147 fund 0.091 gap 5.58,2026-12-26
+LT45,"A published rule, simulated",PTMC on IJH,2015-06-22 2021-12-31,sim 0.098 fund 0.066 gap 3.17,2026-12-26
+LT45,"held, less the same fee (reference)",PTMC on IJH,2015-06-22 2021-12-31,sim 0.109 fund 0.066 gap 4.26,2026-12-26
+LT45,"A published rule, simulated",PTNQ on QQQ,2015-06-22 2021-12-31,sim 0.159 fund 0.142 gap 1.68,2026-12-26
+LT45,"held, less the same fee (reference)",PTNQ on QQQ,2015-06-22 2021-12-31,sim 0.220 fund 0.142 gap 7.80,2026-12-26
+LT45,B trend,desk on SPY vs PTLC gross,2015-06-22 2021-12-31,sim 0.110 fund 0.097 gap 1.24,2026-12-26
+LT45,B turn,desk on SPY vs PTLC gross,2015-06-22 2021-12-31,sim 0.111 fund 0.097 gap 1.38,2026-12-26
+LT45,B unemp,desk on SPY vs PTLC gross,2015-06-22 2021-12-31,sim 0.135 fund 0.097 gap 3.74,2026-12-26
+LT45,A published rule with the Oct 2020 upper trigger,PTLC on SPY,2015-06-22 2021-12-31,sim 0.096 fund 0.091 gap 0.49,2026-12-26
+LT45,A published rule with the Oct 2020 upper trigger,PTMC on IJH,2015-06-22 2021-12-31,sim 0.075 fund 0.066 gap 0.86,2026-12-26
+LT45,A published rule with the Oct 2020 upper trigger,PTNQ on QQQ,2015-06-22 2021-12-31,sim 0.131 fund 0.142 gap -1.10,2026-12-26
+LT33,count only: falls in the reliable span,US market,2009-2021,"falls of 20%: SPY 1 (2020); total market 3 (2011 -20.3, 2018 -20.4, 2020 -34); no rule run",2026-12-26
+LT43,data check only,de_midcaps,-,no shares outstanding or free float in the store; no rule run,2026-12-26

@@ -1,0 +1,47 @@
+diff -ru a/scripts/nl/crypto_base/tables.py b/scripts/nl/crypto_base/tables.py
+--- a/scripts/nl/crypto_base/tables.py	2026-12-26 15:54:45
++++ b/scripts/nl/crypto_base/tables.py	2026-12-26 15:54:45
+@@ -278,7 +278,7 @@
+ 
+ def build_fine(say=print, processes: int = 2) -> dict:
+     cfg, files = ca.load_config(), complete(planned("B", "klines", "5m"), "5-minute bars")
+-    w = load(DEV_END, fine=False)
++    w = load(DEV_END, fine=False, trim=False)      # every hourly coin: the spreads lie beside them
+     coins, out = coin_table(), {}
+     for b in w.markets():
+         m, cols = b.market, wanted_coins(w)[b.market]
+diff -ru a/scripts/nl/crypto_base/test_crypto_base.py b/scripts/nl/crypto_base/test_crypto_base.py
+--- a/scripts/nl/crypto_base/test_crypto_base.py	2026-12-26 15:54:45
++++ b/scripts/nl/crypto_base/test_crypto_base.py	2026-12-26 15:54:45
+@@ -185,6 +185,31 @@
+     assert tables.version() == tables.version()
+ 
+ 
++def test_spreads_lie_on_the_hourly_coins_when_one_never_clears_the_floor(store):
++    """``load`` leaves such a coin out; the table of spreads must keep its row, without a value."""
++    for path in (store / "ext" / "crypto_archive" / "raw").rglob("ETHUSDT-1h-*.zip"):
++        with zipfile.ZipFile(path) as z:
++            t = pd.read_csv(z.open(z.namelist()[0]), header=None, dtype=str)
++        head = t.iloc[0, 0] == "open_time"
++        t = t.iloc[1:] if head else t
++        t = t.apply(pd.to_numeric)
++        t[[5, 7, 9, 10]] *= 1e-6                                   # volumes: far below the floor
++        t.columns = list(_klines("2022-04-01", 1, 60, 1.0).columns)
++        path.write_bytes(_zip(t, header=head))
++    quiet = {"say": lambda x: None, "processes": 1}
++    tables.build_bars(**quiet)
++    for _ in range(2):                                # the second time over old spreads
++        tables.build_fine(**quiet)
++        for m in ("spot", "um"):
++            coins = tables.coin_table().query("market == @m")["coin"].tolist()
++            hs = np.load(tables.folder() / f"{m}_60" / "hs.npy")
++            assert len(hs) == len(coins)
++            with_spread = [n for n, x in zip(coins, hs, strict=True) if np.isfinite(x).any()]
++            assert with_spread == tables.fine_coins(m) and "ETHUSDT/ETH/0" not in with_spread
++        w = tables.load("2024-12-31")
++        assert "ETHUSDT/ETH/0" not in w.spot.names and np.isfinite(w.spot.hs[-1]).all()
++
++
+ def test_an_unfinished_download_is_refused(store):
+     next((store / "ext" / "crypto_archive" / "raw").rglob("ETHUSDT-1h-2022-05.zip")).unlink()
+     with pytest.raises(SystemExit, match="wait for the download"):

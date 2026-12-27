@@ -1,0 +1,38 @@
+# Portfolio draft (26 Dec 2026). Everything in this file was written BEFORE any combined figure was computed.
+# Rules of the sleeves are those of their areas, unchanged; no sleeve was re-tuned.
+#
+# Shape: two halves of the money, reset to half each at every month end (drift in between), 5 bp per unit moved.
+#   Half 1: momentum (N5 and S5 half each) with the turning-point market filter decided in quarters (pf_stagger S1).
+#   Half 2: the sleeves listed below at equal risk, i.e. money in inverse proportion to each sleeve's own volatility
+#           over all its development days, rounded to 5% of the half, constant over time. (The volatility is known only
+#           afterwards; the return is not used.) A sleeve that does not exist yet has its share in T-bills.
+# Interesting form: a small fixed share is taken from portfolio A pro rata. Reported only if it differs materially:
+#   return by more than 1 point a year, or largest loss by more than 3 points, against A on the same days.
+start: "2008-03-03"          # first day of the two-part books of the area (the crash is inside)
+second_start: "2009-01-02"   # all sleeves of A exist (ev20 begins)
+bps: 5
+portfolios:
+  A: {half2: [ev20, ev25, in42], end: "2021-12-31"}
+  B: {half2: [rb_core, xa_trend, ev20, us39b], end: "2018-12-31"}   # rb_core and xa_trend end their development in 2018
+  B_de: {half2: [rb_core, ev20], end: "2018-12-31"}                 # B without what cannot be run from Germany
+  C_ea03: {base: A, add: {ea03: 0.10}, end: "2021-12-31"}
+  C_co09: {base: A, add: {co09: 0.05}, end: "2021-12-31", start: "2016-04-04"}
+# Comparison lines (no claim): the core half with T-bills in half 2; A with the unemployment gate instead of the filter;
+# A without any filter; half SPY and the same half 2; SPY and T-bills at A's beta; SPY; QQQ; 60/40 (SPY, IEF).
+starts: {ev20: "2009-01-02", us39b: "2017-07-05"}
+bootstrap: {block_months: 6, draws: 4000, seed: 20261226}
+#
+# Forward expectation, points a year above T-bills. "area" = the figure of the area file (its sceptic where there is
+# one); "lead's haircut" = the area file gives no forward figure and this is this draft's own cut.
+market_premium: {central: long_run, low: 4.0}  # long_run = arithmetic mean excess return of the US market 1963-2021
+bond_premium: {central: long_run, low: 1.0}    # 10-year Treasury return computed from yields less bills, 1963-2021 (only for 60/40)
+forward:
+  mom:      {central: "premium*exposure", low: "premium*exposure", why: "portfolio.md: since 2000 the winners earned about the market's return; the filter's gain is absent on the Nasdaq book (-1.3) and small on the S&P book (+1.2): taken as zero"}
+  ev20:     {central: "sharpe 0.6", low: "sharpe 0.4", why: "events.md: 0.4 to 0.8 survives the count of looks; middle and lower end"}
+  ev25:     {central: "premium*exposure+1.0", low: "premium*exposure", why: "events.md: about 2 points at 68% exposure, unproven since 2000; half of it (haircut of this draft), and nothing"}
+  in42:     {central: "1.5", low: "0", why: "intraday.md gives alpha 2.9 and says t 3.0 is worth less than it looks; half of it (haircut of this draft), and nothing"}
+  rb_core:  {central: "sharpe 0.65", low: "sharpe 0.33", why: "portfolio.md: later figure of the record; half of it"}
+  xa_trend: {central: "sharpe 0.46", low: "sharpe 0.23", why: "portfolio.md: later figure of the record; half of it"}
+  us39b:    {central: "1.0", low: "0", why: "us_stocks.md: US23 c 0 to 2 points over its universe, about 1"}
+  ea03:     {central: "2*premium*exposure-1.0", low: "2*premium*exposure-1.0", why: "etf_allocation.md: the known trend premium with borrowed money; timing taken as zero, 1 point for fund fee and financing"}
+  co09:     {central: "0", low: "0", why: "crypto_other.md: risk reduction, no proof of extra return, and no forecast for coins exists there"}

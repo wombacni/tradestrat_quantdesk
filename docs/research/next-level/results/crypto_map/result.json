@@ -1,0 +1,653 @@
+{
+ "id": "crypto_map",
+ "exploratory": true,
+ "tier": null,
+ "coverage": {
+  "markets": {
+   "spot": {
+    "coins": 468,
+    "ever_eligible": 438,
+    "ended": 97,
+    "ended_after_being_eligible": 90,
+    "years": {
+     "2017": {
+      "trading_a_day": 2.88889,
+      "above_the_floor": 0.888889,
+      "flagged_share": 0.0,
+      "eligible": 0.888889,
+      "least_on_a_day": 0,
+      "large": 0.888889,
+      "middle": 0.0,
+      "small": 0.0,
+      "small_measurable": false
+     },
+     "2018": {
+      "trading_a_day": 13.2384,
+      "above_the_floor": 8.46849,
+      "flagged_share": 0.0109997,
+      "eligible": 8.37534,
+      "least_on_a_day": 0,
+      "large": 8.37534,
+      "middle": 0.0,
+      "small": 0.0,
+      "small_measurable": false
+     },
+     "2019": {
+      "trading_a_day": 48.1452,
+      "above_the_floor": 11.4877,
+      "flagged_share": 0.00429287,
+      "eligible": 11.4384,
+      "least_on_a_day": 8,
+      "large": 11.4384,
+      "middle": 0.0,
+      "small": 0.0,
+      "small_measurable": false
+     },
+     "2020": {
+      "trading_a_day": 118.339,
+      "above_the_floor": 26.3443,
+      "flagged_share": 0.000311139,
+      "eligible": 26.3361,
+      "least_on_a_day": 10,
+      "large": 17.9508,
+      "middle": 8.13661,
+      "small": 0.248634,
+      "small_measurable": false
+     },
+     "2021": {
+      "trading_a_day": 230.414,
+      "above_the_floor": 150.647,
+      "flagged_share": 0.00172771,
+      "eligible": 150.386,
+      "least_on_a_day": 49,
+      "large": 20.0,
+      "middle": 39.1945,
+      "small": 91.1918,
+      "small_measurable": true
+     },
+     "2022": {
+      "trading_a_day": 314.356,
+      "above_the_floor": 104.89,
+      "flagged_share": 0.00169779,
+      "eligible": 104.712,
+      "least_on_a_day": 42,
+      "large": 19.8,
+      "middle": 36.4,
+      "small": 48.5123,
+      "small_measurable": true
+     },
+     "2023": {
+      "trading_a_day": 331.556,
+      "above_the_floor": 78.5836,
+      "flagged_share": 0.000348639,
+      "eligible": 78.5562,
+      "least_on_a_day": 39,
+      "large": 19.8603,
+      "middle": 30.9562,
+      "small": 27.7397,
+      "small_measurable": true
+     },
+     "2024": {
+      "trading_a_day": 365.06,
+      "above_the_floor": 145.418,
+      "flagged_share": 0.000225466,
+      "eligible": 145.385,
+      "least_on_a_day": 91,
+      "large": 19.5847,
+      "middle": 36.7842,
+      "small": 89.0164,
+      "small_measurable": true
+     }
+    },
+    "history_days_of_eligible": {
+     "lower_quarter": 641.271,
+     "median": 1195.75,
+     "upper_quarter": 1579.52
+    },
+    "hours_without_trade_share_of_eligible": 0.000771619,
+    "outage_hours": 339,
+    "flagged_share": 0.00123284
+   },
+   "um": {
+    "coins": 395,
+    "ever_eligible": 365,
+    "ended": 59,
+    "ended_after_being_eligible": 55,
+    "years": {
+     "2020": {
+      "trading_a_day": 38.8033,
+      "above_the_floor": 27.8497,
+      "flagged_share": 0.0,
+      "eligible": 27.8497,
+      "least_on_a_day": 0,
+      "large": 16.1831,
+      "middle": 11.1421,
+      "small": 0.52459,
+      "small_measurable": false
+     },
+     "2021": {
+      "trading_a_day": 111.778,
+      "above_the_floor": 107.121,
+      "flagged_share": 0.0,
+      "eligible": 107.121,
+      "least_on_a_day": 68,
+      "large": 19.9918,
+      "middle": 38.8767,
+      "small": 48.2521,
+      "small_measurable": true
+     },
+     "2022": {
+      "trading_a_day": 138.899,
+      "above_the_floor": 128.427,
+      "flagged_share": 6.39986e-05,
+      "eligible": 128.419,
+      "least_on_a_day": 87,
+      "large": 18.6247,
+      "middle": 36.9863,
+      "small": 72.8082,
+      "small_measurable": true
+     },
+     "2023": {
+      "trading_a_day": 185.214,
+      "above_the_floor": 171.025,
+      "flagged_share": 0.000640779,
+      "eligible": 170.915,
+      "least_on_a_day": 130,
+      "large": 19.9918,
+      "middle": 39.8877,
+      "small": 111.036,
+      "small_measurable": true
+     },
+     "2024": {
+      "trading_a_day": 272.366,
+      "above_the_floor": 240.65,
+      "flagged_share": 0.000386021,
+      "eligible": 240.557,
+      "least_on_a_day": 200,
+      "large": 19.9918,
+      "middle": 39.9508,
+      "small": 180.615,
+      "small_measurable": true
+     }
+    },
+    "history_days_of_eligible": {
+     "lower_quarter": 272.375,
+     "median": 551.5,
+     "upper_quarter": 1370.71
+    },
+    "hours_without_trade_share_of_eligible": 0.000625961,
+    "outage_hours": 10,
+    "flagged_share": 0.000312158
+   }
+  },
+  "problems": [],
+  "to_the_lead": [],
+  "first_broad_month_spot": "2020-03-01",
+  "listings": {
+   "1": 336,
+   "7": 276,
+   "0": 78
+  },
+  "quiet_market": {
+   "quiet_days_by_year": {
+    "2017": 0,
+    "2018": 194,
+    "2019": 154,
+    "2020": 118,
+    "2021": 174,
+    "2022": 177,
+    "2023": 135,
+    "2024": 100
+   },
+   "quiet_phases": 20
+  },
+  "days_usdt_off_par": {
+   "2017": 27,
+   "2018": 68,
+   "2019": 29,
+   "2020": 1
+  }
+ },
+ "calibration": {
+  "code_state": "070393d3ac8dccdc873371bb4be935b06b407b9e1476cf662dac1c3d0933eefa",
+  "full": true,
+  "coins": 150,
+  "years": null,
+  "draws": 2000,
+  "minutes": 326.478,
+  "panels": 370,
+  "seconds_a_panel": {
+   "middle_long": 94.4101,
+   "short": 136.177
+  },
+  "noise": {
+   "tests_seen": 8460,
+   "share_p_below_0.05": 0.0399527,
+   "by_family": {
+    "B1": 0.047619,
+    "B2": 0.08125,
+    "B3": 0.003125,
+    "B3L": 0.0125,
+    "B4": 0.0490196,
+    "B5": 0.0285714,
+    "B6": 0.03,
+    "B7": 0.025,
+    "D": 0.05,
+    "K1": 0.0222222,
+    "K1b": 0.01,
+    "K2": 0.0444444,
+    "K3": 0.0,
+    "K4": 0.0166667,
+    "K5": 0.05,
+    "K6": 0.0566667,
+    "P1": 0.025,
+    "P2": 0.0166667,
+    "P3": 0.0666667,
+    "R": 0.0,
+    "T1": 0.03,
+    "T2": 0.0537037,
+    "T3": 0.0916667,
+    "T4": 0.0
+   },
+   "short_before_costs_p_below_0.05": 0.0333333,
+   "panels_with_a_find": {
+    "middle_long": 0.0333333,
+    "short": 0.0,
+    "paired": 0.05
+   },
+   "panels_with_a_risk_find": 0.0,
+   "described_geometry_p_below_0.05": {
+    "G_M_attract_H24h": 0.0166667,
+    "G_M_attract_H72h": 0.0833333,
+    "G_M_hold_H72h": 0.05,
+    "G_S_attract_H4h": 0.1,
+    "G_S_hold_H4h": 0.05
+   },
+   "calm": {
+    "panels": 60,
+    "mean_bp_a_day": -0.232303,
+    "t": -0.449485
+   }
+  },
+  "traps": {
+   "looks": 389,
+   "limits": {
+    "3 panels": 87.0795,
+    "4 panels": 25.5269,
+    "5 panels": 14.4911,
+    "10 panels": 6.35656
+   },
+   "largest_t": {
+    "3 panels": 1.78335,
+    "4 panels": 2.92291,
+    "5 panels": 6.85539,
+    "10 panels": 5.17129
+   },
+   "largest": [
+    {
+     "trap": "made_volume",
+     "made": "short",
+     "family": "B7",
+     "level": "short",
+     "panels": 5,
+     "mean": 1.01324,
+     "t": 6.85539,
+     "limit": 14.4911,
+     "fails": false
+    },
+    {
+     "trap": "wandering",
+     "made": "middle_long",
+     "family": "K1",
+     "level": "middle",
+     "panels": 10,
+     "mean": 0.683319,
+     "t": 5.17129,
+     "limit": 6.35656,
+     "fails": false
+    },
+    {
+     "trap": "betas",
+     "made": "short",
+     "family": "B7",
+     "level": "short",
+     "panels": 5,
+     "mean": -1.80672,
+     "t": -4.87851,
+     "limit": 14.4911,
+     "fails": false
+    },
+    {
+     "trap": "bounce",
+     "made": "short",
+     "family": "B1",
+     "level": "short",
+     "panels": 5,
+     "mean": -0.758676,
+     "t": -4.75793,
+     "limit": 14.4911,
+     "fails": false
+    },
+    {
+     "trap": "volatility",
+     "made": "short",
+     "family": "K5",
+     "level": "short",
+     "panels": 5,
+     "mean": -0.83938,
+     "t": -4.44466,
+     "limit": 14.4911,
+     "fails": false
+    },
+    {
+     "trap": "wandering",
+     "made": "short",
+     "family": "K5",
+     "level": "short",
+     "panels": 5,
+     "mean": 0.8427,
+     "t": 4.3811,
+     "limit": 14.4911,
+     "fails": false
+    },
+    {
+     "trap": "made_volume",
+     "made": "middle_long",
+     "family": "B1",
+     "level": "long",
+     "panels": 10,
+     "mean": -0.791184,
+     "t": -4.27501,
+     "limit": 6.35656,
+     "fails": false
+    },
+    {
+     "trap": "flow",
+     "made": "middle_long",
+     "family": "T2",
+     "level": "middle",
+     "panels": 10,
+     "mean": -0.906631,
+     "t": -4.09272,
+     "limit": 6.35656,
+     "fails": false
+    },
+    {
+     "trap": "made_volume",
+     "made": "short",
+     "family": "K1",
+     "level": "short",
+     "panels": 5,
+     "mean": 1.35115,
+     "t": 3.98619,
+     "limit": 14.4911,
+     "fails": false
+    },
+    {
+     "trap": "wandering",
+     "made": "middle_long",
+     "family": "B6",
+     "level": "middle",
+     "panels": 10,
+     "mean": -0.816592,
+     "t": -3.78169,
+     "limit": 6.35656,
+     "fails": false
+    },
+    {
+     "trap": "stale",
+     "made": "middle_long",
+     "family": "K2",
+     "level": "middle",
+     "panels": 10,
+     "mean": -0.334893,
+     "t": -3.58976,
+     "limit": 6.35656,
+     "fails": false
+    },
+    {
+     "trap": "clusters",
+     "made": "short",
+     "family": "K1",
+     "level": "short",
+     "panels": 5,
+     "mean": 1.65167,
+     "t": 3.51712,
+     "limit": 14.4911,
+     "fails": false
+    }
+   ],
+   "fails": []
+  },
+  "power": {
+   "delay 0.1": {
+    "inside_the_set": {
+     "K1_S_H1h": 0.0,
+     "K1b_S_H1h": 0.0
+    },
+    "alone": {
+     "K1_S_H1h": 0.0,
+     "K1b_S_H1h": 0.0
+    },
+    "any_of_the_set": 0.0
+   },
+   "delay 0.2": {
+    "inside_the_set": {
+     "K1_S_H1h": 0.0,
+     "K1b_S_H1h": 0.0
+    },
+    "alone": {
+     "K1_S_H1h": 0.0,
+     "K1b_S_H1h": 0.0
+    },
+    "any_of_the_set": 0.0
+   },
+   "delay 0.4": {
+    "inside_the_set": {
+     "K1_S_H1h": 0.0,
+     "K1b_S_H1h": 0.0
+    },
+    "alone": {
+     "K1_S_H1h": 0.0,
+     "K1b_S_H1h": 0.0
+    },
+    "any_of_the_set": 0.0
+   },
+   "imbalance 0.001": {
+    "inside_the_set": {
+     "B1_M_n24h_H24h": 0.2
+    },
+    "alone": {
+     "B1_M_n24h_H24h": 0.6
+    },
+    "any_of_the_set": 0.3
+   },
+   "imbalance 0.002": {
+    "inside_the_set": {
+     "B1_M_n24h_H24h": 1.0
+    },
+    "alone": {
+     "B1_M_n24h_H24h": 1.0
+    },
+    "any_of_the_set": 1.0
+   },
+   "imbalance 0.004": {
+    "inside_the_set": {
+     "B1_M_n24h_H24h": 1.0
+    },
+    "alone": {
+     "B1_M_n24h_H24h": 1.0
+    },
+    "any_of_the_set": 1.0
+   },
+   "pull 1": {
+    "inside_the_set": {
+     "P2_M_twin_H24h": 1.0,
+     "P2_M_twin_H72h": 1.0
+    },
+    "alone": {
+     "P2_M_twin_H24h": 1.0,
+     "P2_M_twin_H72h": 1.0
+    },
+    "any_of_the_set": 1.0
+   },
+   "pull 3": {
+    "inside_the_set": {
+     "P2_M_twin_H24h": 1.0,
+     "P2_M_twin_H72h": 1.0
+    },
+    "alone": {
+     "P2_M_twin_H24h": 1.0,
+     "P2_M_twin_H72h": 1.0
+    },
+    "any_of_the_set": 1.0
+   },
+   "rebound 0.01": {
+    "inside_the_set": {
+     "B3_M_selling_H24h": 0.7
+    },
+    "alone": {
+     "B3_M_selling_H24h": 1.0
+    },
+    "any_of_the_set": 0.7
+   },
+   "rebound 0.02": {
+    "inside_the_set": {
+     "B3_M_selling_H24h": 1.0
+    },
+    "alone": {
+     "B3_M_selling_H24h": 1.0
+    },
+    "any_of_the_set": 1.0
+   },
+   "rebound 0.04": {
+    "inside_the_set": {
+     "B3_M_selling_H24h": 1.0
+    },
+    "alone": {
+     "B3_M_selling_H24h": 1.0
+    },
+    "any_of_the_set": 1.0
+   },
+   "strength 0.001": {
+    "inside_the_set": {
+     "T2_L_n28d_H7d": 0.0,
+     "T3_L_n28d_H7d": 0.0
+    },
+    "alone": {
+     "T2_L_n28d_H7d": 0.4,
+     "T3_L_n28d_H7d": 0.4
+    },
+    "any_of_the_set": 0.1
+   },
+   "strength 0.002": {
+    "inside_the_set": {
+     "T2_L_n28d_H7d": 0.8,
+     "T3_L_n28d_H7d": 0.8
+    },
+    "alone": {
+     "T2_L_n28d_H7d": 1.0,
+     "T3_L_n28d_H7d": 1.0
+    },
+    "any_of_the_set": 0.8
+   },
+   "strength 0.004": {
+    "inside_the_set": {
+     "T2_L_n28d_H7d": 1.0,
+     "T3_L_n28d_H7d": 1.0
+    },
+    "alone": {
+     "T2_L_n28d_H7d": 1.0,
+     "T3_L_n28d_H7d": 1.0
+    },
+    "any_of_the_set": 1.0
+   }
+  },
+  "reasons": [],
+  "passed": true
+ },
+ "data_version": "crypto_archive@4284c263",
+ "tests": 166,
+ "price_tests": 154,
+ "in_set": [
+  "T1_L_n7d_H1d",
+  "T1_L_n14d_H1d",
+  "T1_L_n28d_H1d",
+  "T1_L_n56d_H1d",
+  "B1_L_n7d_H28d",
+  "T3_L_filter_n28d_H7d",
+  "B2_M_fallen_n24h_H24h",
+  "B2_M_fallen_n24h_H72h",
+  "B3_M_buying_H72h",
+  "B4_M_all_ratio_H24h",
+  "B4_M_all_ratio_H72h",
+  "B4_L_all_ratio_H7d",
+  "B4_M_top_over_all_H24h",
+  "B4_M_funding_H24h",
+  "B4_M_funding_H72h",
+  "B4_L_funding_H7d",
+  "K1b_M_H24h",
+  "K2_M_best_H24h",
+  "K2_M_worst_H24h",
+  "K6_L_lottery_H28d"
+ ],
+ "verdicts": {
+  "open": 132,
+  "pattern without a tradable gain": 16,
+  "too few": 4,
+  "passes": 1,
+  "warning": 1
+ },
+ "passes": [
+  "T1_L_n28d_H1d"
+ ],
+ "overlays_that_pass": [],
+ "yardstick": [
+  {
+   "cell": "R_O1_P1",
+   "p_beside": 0.754725,
+   "exposure": 0.768519,
+   "return_rule": -0.0490932,
+   "largest_loss_rule": 0.875818,
+   "return_holding": -0.0679586,
+   "largest_loss_holding": 0.909121,
+   "return_same_exposure": 0.020537,
+   "largest_loss_same_exposure": 0.810484,
+   "owner_share": 0.0,
+   "reaches_the_owners_measure": false
+  },
+  {
+   "cell": "R_O1_P2",
+   "p_beside": 0.811419,
+   "exposure": 0.756155,
+   "return_rule": -0.0149786,
+   "largest_loss_rule": 0.8751,
+   "return_holding": -0.038811,
+   "largest_loss_holding": 0.909427,
+   "return_same_exposure": 0.0521917,
+   "largest_loss_same_exposure": 0.803994,
+   "owner_share": 0.0,
+   "reaches_the_owners_measure": false
+  }
+ ],
+ "chosen_again": {
+  "mean": 0.0,
+  "low": 0.0,
+  "high": 0.0,
+  "months": 47,
+  "changes": 0
+ },
+ "falsifiers": {
+  "momentum_in_coins": false,
+  "like_holding_with_less_loss": true,
+  "crowding_warns": true,
+  "balance_says_something": true,
+  "levels_matter": true,
+  "small_coins_of_their_own": true,
+  "pairs_come_back": true,
+  "quiet_markets_matter": true,
+  "short_holding_pays": true,
+  "choosing_again_helps": true
+ },
+ "registry_rows": 166
+}

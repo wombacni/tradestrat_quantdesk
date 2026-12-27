@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Muster beurteilen</title>
+<style>
+:root{--bg:#121212;--surface:#1b1b1b;--deep:#161616;--raised:#282828;--line:#363636;--text:#f4f4f4;--sec:#b0b0b0;
+--faint:#7a7a7a;--up:#58d39b;--down:#ff7b72;--note:#9db2ff;--touch:#ffb454;--vol:#3d4450;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font:400 15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+button,select,textarea{font:inherit;color:inherit;border:1px solid transparent;background:var(--raised);border-radius:10px}
+button{cursor:pointer;padding:8px 14px}
+button:hover{border-color:var(--faint)}
+select{height:38px;padding:0 10px;width:100%}
+textarea{width:100%;padding:8px 10px;resize:vertical;min-height:58px}
+:focus-visible{outline:2px solid var(--note);outline-offset:1px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 20px;border-bottom:1px solid var(--line)}
+header b{font-size:16px;letter-spacing:-.01em}
+#bar{flex:1;min-width:120px;height:6px;border-radius:3px;background:var(--raised);overflow:hidden}
+#bar i{display:block;height:100%;background:var(--note);width:0}
+.sec{color:var(--sec)}.small{font-size:13px}
+.primary{background:var(--text);color:#111;font-weight:560}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:16px;padding:16px 20px}
+#left{display:flex;flex-direction:column;min-height:0;gap:10px}
+#ask{font-size:21px;font-weight:560;letter-spacing:-.02em}
+#ask small{display:block;font-size:14px;font-weight:400;color:var(--sec);letter-spacing:0;margin-top:2px}
+#chart{flex:1;min-height:340px;min-width:0;background:var(--surface);border-radius:16px;padding:8px;overflow:hidden}
+#chart svg{display:block;width:100%;height:100%}
+svg text{font:500 11.5px var(--mono);fill:var(--sec)}
+#right{overflow:auto;display:flex;flex-direction:column;gap:12px;padding-bottom:12px}
+.card{background:var(--surface);border-radius:16px;padding:14px}
+.marks{display:grid;gap:8px}
+.marks button{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;font-size:16px}
+kbd{font:500 12px var(--mono);border:1px solid var(--faint);border-radius:5px;padding:1px 7px;color:var(--sec)}
+.marks button.on{background:var(--text);color:#111;font-weight:600}.marks button.on kbd{color:#333;border-color:#777}
+label{display:block;font-size:13px;color:var(--sec);margin:12px 0 4px}
+.nav{display:flex;gap:8px}.nav button{flex:1}
+#list{list-style:none;font-size:13.5px;margin-top:8px}
+#list li{display:grid;grid-template-columns:20px 1fr;padding:3px 0;color:var(--text)}
+#list li.o{color:var(--sec)}#list li.u{color:var(--sec)}
+#list li b{font-weight:600}.y{color:var(--up)}.n{color:var(--down)}
+#warn{background:#4a2f12;padding:8px 20px}
+.keys{font-size:12.5px;color:var(--sec);line-height:2}
+dialog{margin:auto;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:620px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog code{font:13px var(--mono);overflow-wrap:anywhere;color:var(--sec)}dialog p,dialog li{margin:8px 0}dialog ul{padding-left:20px}
+@media (max-width:900px){body{height:auto}main{grid-template-columns:1fr}#chart{height:60vh;flex:none}}
+</style>
+</head>
+<body>
+<header>
+  <b>Muster beurteilen</b>
+  <span id="count" class="sec"></span>
+  <div id="bar"><i></i></div>
+  <button id="help">Anleitung</button>
+  <button id="load">Gespeicherte Datei laden</button>
+  <button id="save" class="primary">Urteile speichern</button>
+  <input id="file" type="file" accept=".json" hidden>
+</header>
+<div id="warn" hidden>Dieser Browser merkt sich die Urteile nicht. Bitte vor dem Schließen auf „Urteile speichern“ klicken.</div>
+<main>
+  <section id="left"><h1 id="ask"></h1><div id="chart"></div></section>
+  <aside id="right">
+    <div class="card">
+      <div class="marks" id="marks"></div>
+      <label for="name" id="name-label"></label>
+      <select id="name"></select>
+      <label for="note">Notiz (freiwillig): Was stört dich, was siehst du?</label>
+      <textarea id="note"></textarea>
+    </div>
+    <div class="nav"><button id="back">← Zurück</button><button id="next">Weiter →</button><button id="open">Nächstes offene</button></div>
+    <div class="card" id="check">
+      <div id="stage"></div>
+      <button id="show">Prüfliste zeigen</button>
+      <ul id="list"></ul>
+    </div>
+    <p class="keys"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> urteilen &nbsp; <kbd>→</kbd> weiter &nbsp; <kbd>←</kbd> zurück &nbsp; <kbd>N</kbd> Name &nbsp; <kbd>T</kbd> Notiz &nbsp; <kbd>P</kbd> Prüfliste &nbsp; <kbd>O</kbd> nächstes offene &nbsp; <kbd>S</kbd> speichern</p>
+  </aside>
+</main>
+<dialog id="intro">
+  <h2>So geht es</h2>
+  <ul>
+    <li>Du siehst nacheinander <span id="many"></span> Charts. Die letzte Kerze ist der Moment der Entscheidung. Was danach kam, wird nie gezeigt.</li>
+    <li>Beurteile nur, ob das Muster <b>wirklich da</b> ist, nicht ob du es handeln würdest: <kbd>1</kbd> echtes Muster, <kbd>2</kbd> grenzwertig, <kbd>3</kbd> kein Muster.</li>
+    <li>Ist da ein Muster, aber ein anderes? Wähle den Namen aus (<kbd>N</kbd>).</li>
+    <li>Bei einem Teil der Charts sieht die Maschine nichts. Dort ist deine Frage: Hat sie etwas übersehen?</li>
+    <li>Die Prüfliste der Maschine erscheint erst nach deinem Urteil, damit sie dich nicht beeinflusst. Danach mit <kbd>→</kbd> weiter.</li>
+    <li>Der Browser merkt sich alles, du kannst jederzeit aufhören. Am Ende (oder zwischendurch) auf „Urteile speichern“ klicken und die Datei in den Ordner dieser Seite legen:<br><code id="where"></code></li>
+  </ul>
+  <p>Orange Kreise sind die Punkte, die eine Linie berührt. Graue Linie: die Bewegung in das Muster hinein. Heller Balken links: eine übliche Kerzenlänge dieser Münze. Gestrichelt: die Linie über die letzte Kerze hinaus.</p>
+  <form method="dialog"><button class="primary">Los geht es</button></form>
+</dialog>
+<script>
+const DATA=/*DATA*/null;
+"use strict";
+const $=id=>document.getElementById(id),C=DATA.charts,KEY="muster-"+DATA.set;
+let M={},at=0,since=Date.now(),kept=true;
+try{M=JSON.parse(localStorage.getItem(KEY)||"{}");localStorage.setItem(KEY,JSON.stringify(M))}catch(e){kept=false;$("warn").hidden=false}
+const keep=()=>{if(kept)try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){kept=false;$("warn").hidden=false}};
+const TEXT={found:["Echtes Muster","Grenzwertig","Kein Muster"],none:["Ja, hier ist ein Muster","Vielleicht, grenzwertig","Nein, hier ist nichts"]};
+const WORD=["real","borderline","not"];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function draw(q){
+  const box=$("chart"),W=Math.max(420,box.clientWidth-16),H=Math.max(320,box.clientHeight-16),L=22,R=66,n=q.c.length,ahead=q.lines.length?Math.max(3,Math.round(n*.05)):2,top=14,vh=H*.15,vb=H-6,ph=H-vh-54;
+  let lo=Math.min(...q.l),hi=Math.max(...q.h);const pad=.05*(hi-lo);lo-=pad;hi+=pad;
+  const step=(W-L-R)/(n+ahead),x=k=>L+(k+.5)*step,y=v=>top+(hi-v)/(hi-lo)*ph,b=Math.max(1,step*.66);
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Kerzenchart mit Volumen"><defs><clipPath id="cp"><rect x="${L}" y="2" width="${W-L-R}" height="${ph+24}"/></clipPath></defs>`;
+  const pct=v=>(Math.exp(v*q.u)-1)*100,span=pct(hi)-pct(lo),raw=span/6,p10=10**Math.floor(Math.log10(raw)),tick=[1,2,5,10].map(m=>m*p10).find(m=>m>=raw);
+  for(let v=Math.ceil(pct(lo)/tick)*tick;v<pct(hi);v+=tick){const yy=y(Math.log(1+v/100)/q.u);if(!isFinite(yy))continue;
+    s+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#2a2a2a"/><text x="${W-R+8}" y="${yy+4}">${(Math.abs(v)<1e-9?0:v).toLocaleString("de-DE",{maximumFractionDigits:tick<1?1:0,signDisplay:"exceptZero"})} %</text>`}
+  for(let k=0;k<n;k++){const u=q.c[k]>=q.o[k],f=u?"var(--up)":"var(--down)",a=y(Math.max(q.o[k],q.c[k])),z=y(Math.min(q.o[k],q.c[k]));
+    s+=`<line x1="${x(k)}" x2="${x(k)}" y1="${y(q.h[k])}" y2="${y(q.l[k])}" stroke="${f}"/><rect x="${x(k)-b/2}" y="${a}" width="${b}" height="${Math.max(1,z-a)}" fill="${f}"/><rect x="${x(k)-b/2}" y="${vb-q.v[k]*vh}" width="${b}" height="${q.v[k]*vh}" fill="var(--vol)"/>`}
+  s+=`<text x="${L}" y="${vb-vh-6}">Volumen</text><g clip-path="url(#cp)" fill="none">`;
+  for(const l of q.lines){
+    if(l.curve){s+=`<polyline points="${l.curve.map(p=>x(p[0])+","+y(p[1])).join(" ")}" stroke="var(--note)" stroke-width="2.5"/>`;continue}
+    const mv=l.what==="move",g=(l.pb-l.pa)/Math.max(1,l.b-l.a);
+    s+=`<line x1="${x(l.a)}" y1="${y(l.pa)}" x2="${x(l.b)}" y2="${y(l.pb)}" stroke="${mv?"var(--faint)":"var(--note)"}" stroke-width="${mv?1.5:2.5}"/>`;
+    if(!mv&&l.what!=="pole"&&l.what!=="level"&&l.b>=n-1)s+=`<line x1="${x(l.b)}" y1="${y(l.pb)}" x2="${x(l.b+ahead)}" y2="${y(l.pb+g*ahead)}" stroke="var(--note)" stroke-width="2" stroke-dasharray="5 5"/>`}
+  const w=q.points.map(p=>p[0]);
+  if(w.length&&!w.includes("touch")&&!w.includes("floor")&&!w.includes("foot"))s+=`<polyline points="${q.points.map(p=>x(p[1])+","+y(p[2])).join(" ")}" stroke="var(--note)" stroke-width="1.3" opacity=".8"/>`;
+  for(const p of q.points)s+=`<circle cx="${x(p[1])}" cy="${y(p[2])}" r="6" stroke="var(--touch)" stroke-width="2.2"/>`;
+  s+=`</g><rect x="8" y="${top+ph-ph/(hi-lo)}" width="4" height="${ph/(hi-lo)}" fill="var(--text)"/></svg>`;
+  return s}
+function done(){return C.filter(c=>M[c.id]&&M[c.id].mark).length}
+function show(){
+  const c=C[at],m=M[c.id]||{},none=c.kind==="none",seen=!!m.mark||m.open;
+  $("ask").innerHTML=none?`Die Maschine sieht hier nichts. Und du?<small>Hat sie ein Muster übersehen, das an der letzten Kerze bricht oder kurz davor steht?</small>`
+    :`${esc(c.name)}<small>${c.kind==="forming"?"Noch nicht fertig: Die Maschine meint, dass dieses Muster gerade entsteht. Siehst du das auch?":"Ausbruch nach "+(c.side>0?"oben":"unten")+" an der letzten Kerze. Ist das Muster wirklich da?"}</small>`;
+  $("marks").innerHTML=TEXT[none?"none":"found"].map((t,k)=>`<button data-k="${k}" class="${m.mark===WORD[k]?"on":""}" aria-pressed="${m.mark===WORD[k]}"><kbd>${k+1}</kbd>${t}</button>`).join("");
+  $("name-label").textContent=none?"Welches Muster siehst du?":"Anderes Muster als vorgeschlagen? Dann hier wählen:";
+  $("name").innerHTML=`<option value="">${none?"bitte wählen":"Name passt"}</option>`+DATA.names.map(([k,t])=>`<option value="${k}">${esc(t)}</option>`).join("")+`<option value="other">etwas anderes (siehe Notiz)</option>`;
+  $("name").value=m.name||"";$("note").value=m.note||"";
+  $("check").hidden=none;$("show").hidden=seen;$("list").hidden=$("stage").hidden=!seen;
+  if(!none){
+    $("stage").innerHTML=`<b>Stand: ${c.k} von ${c.n} Bedingungen erfüllt</b><br><span class="sec small">${esc(c.step)}${c.others.length?" · auch lesbar als: "+c.others.map(esc).join(", "):""}</span>`;
+    $("list").innerHTML=c.items.map(i=>`<li class="${i.s==="open"?"o":i.need?"":"u"}"><b class="${i.s==="ok"?"y":i.s==="no"?"n":""}">${i.s==="ok"?"✓":i.s==="no"?"✗":"○"}</b><span>${esc(i.t)}${i.need?"":" (üblich, nicht nötig)"}${i.s==="open"?" – noch offen":""}</span></li>`).join("")}
+  const d=done();$("count").textContent=`Chart ${at+1} von ${C.length} · ${d} beurteilt`;$("bar").firstElementChild.style.width=100*d/C.length+"%";
+  $("back").disabled=at===0;$("next").disabled=at===C.length-1;$("chart").innerHTML=draw(c)}
+const go=k=>{at=Math.min(C.length-1,Math.max(0,k));since=Date.now();document.activeElement.blur();show()};
+const put=o=>{const id=C[at].id;M[id]={...(M[id]||{}),...o};keep()};
+function mark(k){const m=M[C[at].id]||{},o={mark:WORD[k],when:new Date().toISOString()};
+  if(!m.mark){o.first=WORD[k];o.seconds=Math.min(600,Math.round((Date.now()-since)/1000));o.saw_list_before=!!m.open}
+  put(o);show()}
+const reveal=()=>{if(C[at].kind!=="none"){put({open:true});show()}};
+function openNext(){const n=C.length;for(let j=1;j<=n;j++){const k=(at+j)%n;if(!(M[C[k].id]||{}).mark)return go(k)}alert("Alle Charts sind beurteilt. Bitte jetzt auf „Urteile speichern“ klicken.")}
+function bundle(){return{format:"quantdesk-marks-1",set:DATA.set,saved:new Date().toISOString(),charts:C.length,marked:done(),
+  marks:C.filter(c=>M[c.id]&&M[c.id].mark).map(c=>{const{open,...m}=M[c.id];return{id:c.id,...m}})}}
+function save(){const a=document.createElement("a"),t=new Date().toISOString().slice(0,10);
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(bundle(),null,1)],{type:"application/json"}));a.download=`marks_${t}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  $("count").textContent=`${done()} Urteile gespeichert: marks_${t}.json (Download-Ordner)`}
+$("marks").onclick=e=>{const b=e.target.closest("button");if(b)mark(+b.dataset.k)};
+$("name").onchange=e=>{put({name:e.target.value});e.target.blur()};
+$("note").oninput=e=>put({note:e.target.value});
+$("back").onclick=()=>go(at-1);$("next").onclick=()=>go(at+1);$("open").onclick=openNext;$("show").onclick=reveal;$("save").onclick=save;
+$("help").onclick=()=>$("intro").showModal();$("load").onclick=()=>$("file").click();
+$("file").onchange=async e=>{try{const f=JSON.parse(await e.target.files[0].text());if(f.set!==DATA.set)throw 0;for(const{id,...m}of f.marks)M[id]=m;keep();show()}catch(x){alert("Diese Datei gehört nicht zu diesen Charts.")}e.target.value=""};
+addEventListener("resize",()=>{$("chart").innerHTML=draw(C[at])});
+document.onkeydown=e=>{if($("intro").open||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target.tagName;
+  if(t==="TEXTAREA"||t==="SELECT"){if(e.key==="Escape")e.target.blur();return}
+  const k=e.key.toLowerCase(),f={"1":()=>mark(0),"2":()=>mark(1),"3":()=>mark(2),arrowright:()=>go(at+1),arrowleft:()=>go(at-1),n:()=>$("name").focus(),t:()=>$("note").focus(),p:reveal,o:openNext,s:save}[k];
+  if(f){e.preventDefault();f()}};
+$("many").textContent=C.length;$("where").textContent=DATA.folder;
+const first=C.findIndex(c=>!(M[c.id]||{}).mark);at=first<0?0:first;show();if(!done())$("intro").showModal();
+</script>
+</body>
+</html>

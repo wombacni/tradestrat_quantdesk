@@ -1,0 +1,101 @@
+{
+ "code_state": "7eb950ff3371",
+ "with finds": {
+  "errors": {
+   "frozen": "",
+   "finish": "",
+   "repaired": ""
+  },
+  "confirmed": [
+   "cluster 0 24h",
+   "cluster 1 24h",
+   "cluster 3 24h",
+   "cluster 4 24h",
+   "cluster 5 24h",
+   "cluster 6 24h",
+   "cluster 8 24h",
+   "cluster 9 24h",
+   "cluster 10 24h",
+   "cluster 11 24h"
+  ],
+  "files": [
+   "books.csv",
+   "choices.csv",
+   "discoveries.csv",
+   "fits.csv",
+   "importance.csv",
+   "models.csv",
+   "passes.csv",
+   "returned",
+   "screen.csv",
+   "store/clusters.csv",
+   "store/clusters.npz",
+   "store/forecasts.npz",
+   "tests.csv",
+   "uses.csv"
+  ],
+  "finish_equals_frozen": [
+   "books.csv",
+   "choices.csv",
+   "discoveries.csv",
+   "fits.csv",
+   "importance.csv",
+   "models.csv",
+   "passes.csv",
+   "returned",
+   "screen.csv",
+   "store/clusters.csv",
+   "store/clusters.npz",
+   "store/forecasts.npz",
+   "tests.csv",
+   "uses.csv"
+  ],
+  "differ_from_frozen": [],
+  "only_in_finish": [],
+  "finish_equals_repaired_in_all": true
+ },
+ "without finds": {
+  "errors": {
+   "frozen": "KeyError: \"['book_holds'] not in index\"",
+   "finish": "",
+   "repaired": ""
+  },
+  "confirmed": [],
+  "files": [
+   "books.csv",
+   "choices.csv",
+   "discoveries.csv",
+   "fits.csv",
+   "importance.csv",
+   "models.csv",
+   "passes.csv",
+   "returned",
+   "screen.csv",
+   "store/clusters.csv",
+   "store/clusters.npz",
+   "store/forecasts.npz",
+   "tests.csv",
+   "uses.csv"
+  ],
+  "finish_equals_frozen": [
+   "choices.csv",
+   "discoveries.csv",
+   "fits.csv",
+   "passes.csv",
+   "screen.csv",
+   "tests.csv"
+  ],
+  "differ_from_frozen": [],
+  "only_in_finish": [
+   "books.csv",
+   "importance.csv",
+   "models.csv",
+   "returned",
+   "store/clusters.csv",
+   "store/clusters.npz",
+   "store/forecasts.npz",
+   "uses.csv"
+  ],
+  "finish_equals_repaired_in_all": true
+ }
+}
