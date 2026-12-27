@@ -101,9 +101,9 @@ co09,b on earlier Bitcoin,2012-08..2016-03,"ret 80% dd -66% S 1.41 | hold 181% d
 co01,a: double fees; large-venue fees; capital 1.5 (three more readings),2020..2024,"see catalogue",2026-12-26
 co01,b: double fees; large-venue fees; capital 1.5 (three more readings),2020..2024,"see catalogue",2026-12-26
 co01,c: double fees; large-venue fees; capital 1.5 (three more readings),2020..2024,"see catalogue",2026-12-26
-co15,all eight three-hour blocks of the day, BTC and ETH,2016-04..2024,"21 to 24 UTC 17, 11 and 2 bp by period; no other block above t 2.2",2026-12-26
-co09,b and 28-day trend on resampled histories, blocks of 1 days,2016-04..2024,"owner's measure 1 to 17 percent for b, 0 to 6 for the trend",2026-12-26
-co09,b and 28-day trend on resampled histories, blocks of 30 days,2016-04..2024,"owner's measure 1 to 17 percent for b, 0 to 6 for the trend",2026-12-26
-co09,b and 28-day trend on resampled histories, blocks of 90 days,2016-04..2024,"owner's measure 1 to 17 percent for b, 0 to 6 for the trend",2026-12-26
-co09,b and 28-day trend on resampled histories, blocks of 365 days,2016-04..2024,"owner's measure 1 to 17 percent for b, 0 to 6 for the trend",2026-12-26
+co15,"all eight three-hour blocks of the day, BTC and ETH",2016-04..2024,"21 to 24 UTC 17, 11 and 2 bp by period; no other block above t 2.2",2026-12-26
+co09,"b and 28-day trend on resampled histories, blocks of 1 days",2016-04..2024,"owner's measure 1 to 17 percent for b, 0 to 6 for the trend",2026-12-26
+co09,"b and 28-day trend on resampled histories, blocks of 30 days",2016-04..2024,"owner's measure 1 to 17 percent for b, 0 to 6 for the trend",2026-12-26
+co09,"b and 28-day trend on resampled histories, blocks of 90 days",2016-04..2024,"owner's measure 1 to 17 percent for b, 0 to 6 for the trend",2026-12-26
+co09,"b and 28-day trend on resampled histories, blocks of 365 days",2016-04..2024,"owner's measure 1 to 17 percent for b, 0 to 6 for the trend",2026-12-26
 co09,b by calendar year,2016-04..2024,"behind holding in 5 of 8 full years, ahead in 2018, 2019, 2022",2026-12-26

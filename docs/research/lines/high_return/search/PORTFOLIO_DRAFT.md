@@ -213,3 +213,54 @@ comes out at 96% and -43% to 2024 with the daily code of the area's own check, a
 `draft_*.csv`, statistics only. 85 rows were added to `trials.csv`, most of them comparison lines. `ev25` is traded in SPY here, its record is on the published US market.
 Costs are those of the areas plus 5 bp for the monthly reset; doubling the latter changes nothing visible. Added after the first run and marked as such in the code: A on B's days.
 No locked return was read. Later figures of old records are quoted from the area files.
+
+## 7. After the crypto programme (27 December 2026)
+
+Added after the three crypto tests had run. Sections 1 to 6 are unchanged. No price was read for this section: the figures come from the three
+write-ups, the rest is arithmetic on them and marked so.
+
+**In short.** Coins change nothing in the proposal. One rule could become a small sleeve, but its extra return over a plain trend on Bitcoin is not shown. At 5% of the money
+it would add about 0.4 points a year if it holds up as well as the desk's last coin trend rule did, and nothing if it does not.
+
+### What the three results add
+
+| Result | What it offers | Why it is not more |
+|---|---|---|
+| **28-day trend on coins** ([`crypto_map`](../../../next-level/results/crypto_map/CRYPTO_MAP.md)) | 24% a year with a largest loss of 35%, 2018 to 2024 (2020 to 2024 alone: positive in four of five years, -29% in 2022). Bitcoin 30% and 81% | a narrow pass; alpha t 1.0 against Bitcoin held together with its own 28-day trend; the gain is about half as large since 2022; up to two and a half years below an old high |
+| **Learned models** ([`crypto_models`](../../../next-level/results/crypto_models/CRYPTO_MODELS.md)) | trees, network and mix pass their plan one day ahead: 7 bp a day over coins of the same size | the books lost 11% to 14% a year with a loss above 70%, while Bitcoin made 26%. Nothing is left at double costs or at 25 bp a side |
+| **Chart engine** ([`crypto_engine`](../../../next-level/results/crypto_engine/CRYPTO_ENGINE.md)) | nothing for a portfolio | none of 52 price tests passes |
+
+So only the trend rule can be discussed as a sleeve. `co09 b`, the loss limiter that waited for this programme, was not tested by it. Its nearest relatives, the drawdown rules of the map, all failed.
+
+### Portfolio A with a small coin sleeve: what to expect
+
+The sleeve would take its money from the washout part, which sits in T-bills most of the time.
+
+| | 5% of the money | 10% |
+|---|---|---|
+| Development figure of the rule, times the share (24% a year) | +1.2 points | +2.4 |
+| **Expected:** the Sharpe ratio shrinks as that of `crypto_trend` did (1.57 to 0.54), so 0.84 becomes 0.29, or about 8 points a year above cash | **+0.4 points** | +0.8 |
+| Low case: the rule earns nothing | 0 | 0 |
+| Its largest loss so far (35%), as a cost to the whole book | -1.7 points | -3.5 |
+| Twice that loss | -3.5 points | -7 |
+
+- **A is then expected to make about 4.4 points a year above T-bills instead of 4.0.** The S&P 500 stays at 5.4, 60/40 at 4.8. The gap is far inside the error of
+  every one of these figures.
+- I did not compute how the sleeve moves with the other parts, since that needs prices. In a sudden fall of everything it may lose together with the momentum half.
+- **It does not fit a small account as tested.** The rule holds about 100 coins in parts of a few tenths of a percent and makes three round trips a day. 5% of 40,000 dollars are 2,000 dollars,
+  so a position would be a few dollars.
+- **The simple form is a 28-day trend on Bitcoin alone:** about 15 round trips a year, 36% a year with a loss of 65% in the same years. That was not a planned test. The desk already knows that trend on Bitcoin and Ether lost against T-bills in 2025 and 2026.
+- At the 25 bp a side of a private account the tested rule keeps most of its return (its average return falls from 26 to 23 points a year), because it trades slowly for its size.
+
+**My advice:** leave A without coins. If the owner wants some, the honest reason is to hold a little Bitcoin with a brake, not a found edge. Then at most 5%, in the simple form, beside a paper account of the tested rule.
+
+### What would need a plan first, and what only the owner can order
+
+| Step | Needs |
+|---|---|
+| Paper account: the tested rule beside a plain 28-day trend on Bitcoin | the owner's word and a frozen rule with version and size. The trend rule must have this period before any proposal, by the plan of the map |
+| A coin sleeve inside portfolio A (share, form, reset) | a pre-registration, fixed together with the tests of section 5: it is a new claim about the whole book |
+| Trend on Bitcoin alone, or on a handful of coins | a pre-registration of its own. All its years are read, so only forward months count |
+| A slower or cheaper learned model | a new plan and a new noise check. The advice of the result is against it at private costs |
+| **The one read of 2025 and 2026 for coins** | **the owner alone.** The advice of all three results is not now: for the trend rule it confirms a true effect of the tested size in about 64 of 100 cases, of the recent size in 28 |
+| **The locked years of stocks and funds (2022 on)** | **the owner alone,** as in section 5 |
