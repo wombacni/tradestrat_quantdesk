@@ -1,0 +1,34 @@
+{
+ "twins_24h": {
+  "events": 4330,
+  "eb": 0.002499
+ },
+ "twins_72h": {
+  "events": 4320,
+  "eb": 0.00382898
+ },
+ "twins_any_listing_date_24h": {
+  "events": 6244,
+  "eb": 0.00343324
+ },
+ "twins_any_listing_date_72h": {
+  "events": 6235,
+  "eb": 0.00456551
+ },
+ "two_legs_twins_24h": {
+  "events": 9319,
+  "after_costs": -0.0014788
+ },
+ "two_legs_bitcoin_ether_24h": {
+  "events": 11047,
+  "after_costs": -0.00842315
+ },
+ "two_legs_twins_72h": {
+  "events": 9305,
+  "after_costs": 0.000441945
+ },
+ "two_legs_bitcoin_ether_72h": {
+  "events": 11042,
+  "after_costs": -0.00642357
+ }
+}

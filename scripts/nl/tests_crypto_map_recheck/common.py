@@ -31,7 +31,10 @@ class Rows:
         self.btc = int(self.d["btc"])
 
     def hourly(self, name: str) -> np.ndarray:
-        return np.array(np.load(WORK / f"{self.m}_{name}.npy", mmap_mode="r")[self.t])
+        path = WORK / f"{self.m}_{name}.npy"
+        if name[0] == "p" and self.m == "spot" and not path.exists():
+            path = WORK / f"{self.m}_f{name[1:]}.npy"             # spot pays no funding
+        return np.array(np.load(path, mmap_mode="r")[:, self.t]).T
 
     def units(self, kind: str) -> np.ndarray:
         if kind == "month":

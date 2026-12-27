@@ -29,11 +29,14 @@ def slices(pick, m):
     return np.maximum(c[e] - c[np.maximum(e - m, 0)], 0) / m
 
 
-def end_fifth(d, x, high):
+def end_fifth(d, x, high, least=25):
+    """The best or worst fifth. The plan asks for five coins in the top and in the bottom fifth of
+    the row; that is the case from 25 coins on. ``least=20``: held from 20 coins on."""
     v = pd.DataFrame(np.where(d.use & np.isfinite(x), x, np.nan))
-    r = v.rank(axis=1, method="first", ascending=not high).to_numpy()
-    n = np.isfinite(v.to_numpy()).sum(axis=1)[:, None]
-    return (r <= n / 5) & (n >= 20)
+    r = v.rank(axis=1, method="first").to_numpy()
+    n = np.isfinite(r).sum(axis=1)[:, None]
+    t = np.floor((np.nan_to_num(r, nan=1) - 1) * 5 / np.maximum(n, 1))
+    return np.isfinite(r) & (t == (4 if high else 0)) & (n >= least)
 
 
 def main():
@@ -54,7 +57,7 @@ def main():
     btc = net["Bitcoin held"].to_numpy()
     btc_trend = net["Bitcoin above its price 28 days ago (not a planned test)"].to_numpy()
     # the run's comparison books begin in March 2020, the first month with 20 eligible coins
-    broad, late = (int(np.argmax(net.index >= x)) for x in ("2020-03-01", "2021-01-01"))
+    broad, late = (int(np.argmax(net.index >= x)) for x in ("2020-03-02", "2021-01-01"))
     out = []
     for n in (7, 14, 28, 56, 112):
         own = book(d, weights(d, n)[0])
@@ -82,6 +85,26 @@ def main():
                         "t_2021_on": alpha(y[late:], z[late:], 28)[1],
                     }
                 )
+    # how much hangs on the crash of March 2020: with 20 to 24 eligible coins the books of the
+    # losers and the winners are empty by the plan's least group size; without it they hold coins
+    own = book(d, weights(d, 28)[0])
+    frail = []
+    for least in (25, 20):
+        loose = [other["all coins"], slices(end_fifth(d, d.past(7), False, least), 7),
+                 slices(end_fifth(d, p28, True, least), 7)]
+        for start in ("2020-03-02", "2020-04-01", "2020-07-01", "2021-01-01"):
+            k = int(np.flatnonzero(d.day == start)[0])
+            for kind in ("gross", "net"):
+                made = []
+                for w in loose:
+                    w = w.copy()
+                    w[: k if start == "2020-03-02" else 0] = 0
+                    made.append(book(d, w)[kind][k:])
+                a, t = alpha(own[kind][k:], np.c_[tuple(made)], 28)
+                frail.append({"books_hold_from_coins": least, "from": start, "returns": kind,
+                              "alpha_a_year": a, "t": t})
+    pd.DataFrame(frail).to_csv(WORK / "adds_frail.csv", index=False)
+    print(pd.DataFrame(frail).round(3).to_string())
     t = pd.DataFrame(out)
     t.to_csv(WORK / "adds.csv", index=False)
     print(t.round(3).to_string())

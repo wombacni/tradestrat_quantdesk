@@ -1,4 +1,5 @@
-"""Independent recomputation and probes of the tests that sort coins (B4, T2, T3, B1, K1b, K2)."""
+"""Independent recomputation and probes of the tests that sort coins (T2, T3, B1, B2, B4, K1b, K2,
+K6)."""
 
 from __future__ import annotations
 
@@ -36,12 +37,12 @@ class Case:
     def __init__(self, name):
         self.name = name
         fam, level = name.split("_")[:2]
-        self.h = {"H24h": 24, "H72h": 72, "H7d": 7, "H12h": 12}[name.split("_")[-1]]
+        self.h = {"H24h": 24, "H72h": 72, "H7d": 7, "H28d": 28}[name.split("_")[-1]]
         self.unit_kind = "week" if level == "M" else "month"
         perp = fam == "B4"
         first = "2021-01-01" if perp else "2020-03-01"
         self.r = r = Rows("um" if perp else "spot", 4 if level == "M" else 24, first)
-        self.use, self.arm = r.use, None
+        self.arm = None
         if level == "M":
             self.f, self.later = r.hourly(f"f{self.h}"), r.hourly(f"g{self.h}")
             self.price = r.hourly(f"p{self.h}")
@@ -76,44 +77,93 @@ class Case:
         return out
 
     def build(self, fam, name, level):
+        """``x``: the signal. ``pick(x, rows)``: the two groups. ``pool``: the coins that the
+        readings compare with, as in the run."""
         r, long = self.r, level == "L"
         self.past = self.lag_level(1) if long else r.hourly("past24")
-        self.sort = None
-        small = r.use & (r.cls == 2) & r.small_years()[:, None]
+        self.pool, self.pick = r.use, self.outer_fifths
+        self.small = r.use & (r.cls == 2) & r.small_years()[:, None]
         if fam == "B4":
-            all_ = r.hourly("ls_all")
             if "funding" in name:
                 self.x = r.hourly("fund72")
                 self.past = self.lag_level(3) if long else self.past72()
             else:
-                self.x = r.hourly("ls_top") / all_ if "top" in name else all_
-            self.use = r.use & np.isfinite(self.x)
-            self.sort = fifths
+                self.x = r.hourly("ls_all")
+                if "top" in name:
+                    with np.errstate(all="ignore"):
+                        self.x = r.hourly("ls_top") / self.x
+            self.pool = r.use & np.isfinite(self.x)
         elif name.startswith("T2_M_n24h"):
-            self.x, self.sort = self.past, fifths
-        elif name.startswith("B1_M_n24h"):
-            self.x, self.sort = r.hourly("imb24"), fifths
-            self.use = r.use.copy()
+            self.x = self.past
+        elif fam in ("B1", "B2"):
+            self.pool = r.use.copy()
             z = (r.time >= "2022-07-08") & (r.time < "2023-03-24")
-            self.use[z, r.btc] = False
+            self.pool[z, r.btc] = False
+            if long:
+                self.past, self.x = self.lag_level(7), self.week_balance()
+            else:
+                self.x = r.hourly("imb24")
+            if fam == "B2":
+                self.fallen = tile(self.past, self.pool, 3) == 0
+                self.pick = self.thirds_of_the_fallen
         elif fam == "T3":
             past = self.lag_level(28)
             self.x = past - r.d["beta_btc"][r.day] * past[:, [r.btc]]
-            self.sort = fifths
             btc = pd.Series(r.d["level"][:, r.btc].astype(float))
             m50 = btc.rolling(50).mean()
             self.arm = np.where(m50.notna(), np.where(btc > m50, 0, 1), -1)[r.day]
         elif fam == "K2":
-            self.use = small & np.isfinite(self.past)
-            x = pd.DataFrame(np.where(self.use, self.past, np.nan))
-            rank = x.rank(axis=1, method="first", ascending="worst" in name).to_numpy()
-            enough = (self.use.sum(axis=1) >= 15)[:, None]
-            self.top = (rank <= 3) & enough
-            self.low = self.use & ~self.top & enough
+            self.x, self.pick = self.past, self.three
         elif fam == "K1b":
-            self.late(small)
-        if self.sort:
-            self.top, self.low = self.sort(self.x, self.use)
+            large = mean(self.past, r.use & (r.cls == 0))
+            q = pd.Series(large).rolling(180 * 6, min_periods=180 * 6)
+            self.high = large >= q.quantile(0.8).to_numpy()
+            self.x, self.pick = self.past - r.beta * large[:, None], self.latest_fifth
+        elif fam == "K6":
+            day = self.r.d["level"].astype(float)
+            one = np.full(day.shape, np.nan)
+            with np.errstate(all="ignore"):
+                one[1:] = day[1:] / day[:-1] - 1
+            self.x = pd.DataFrame(one).rolling(28).max().to_numpy()[r.day]
+            self.pool, self.pick = self.small, self.small_fifths
+        self.top, self.low = self.pick(self.x, np.arange(len(r.t)))
+
+    def week_balance(self):
+        d, day = self.r.d, self.r.day
+        buy, all_ = (pd.DataFrame(d[k]).fillna(0).rolling(7).sum().to_numpy()[day]
+                     for k in ("buy", "quote"))
+        with np.errstate(all="ignore"):
+            return np.where(all_ > 0, 2 * buy / all_ - 1, np.nan)
+
+    def outer_fifths(self, x, k):
+        use = (self.pool if self.name[:2] in ("B1",) else self.r.use)[k] & np.isfinite(x)
+        return fifths(x, use)
+
+    def small_fifths(self, x, k):
+        return fifths(x, self.small[k] & np.isfinite(x), 15, 3)
+
+    def thirds_of_the_fallen(self, x, k):
+        t = tile(x, self.pool[k] & self.fallen[k], 3)
+        top, low = t == 2, t == 0
+        ok = (self.pool[k] & np.isfinite(x)).sum(axis=1) >= 20
+        ok &= (top.sum(axis=1) >= 5) & (low.sum(axis=1) >= 5)
+        return top & ok[:, None], low & ok[:, None]
+
+    def three(self, x, k):
+        use = self.small[k] & np.isfinite(x)
+        v = pd.DataFrame(np.where(use, x, np.nan))
+        rank = v.rank(axis=1, method="first", ascending="worst" in self.name).to_numpy()
+        ok = (use.sum(axis=1) >= 15)[:, None]
+        top = (rank <= 3) & ok
+        return top, use & ~top & ok
+
+    def latest_fifth(self, x, k):
+        """Small coins that lag their beta most while large coins had a top-fifth day."""
+        use = self.small[k] & self.high[k][:, None] & np.isfinite(x)
+        t = tile(x, use, 5)
+        ok = ((t >= 0).sum(axis=1) >= 15) & ((t == 0).sum(axis=1) >= 3)
+        top = (t == 0) & ok[:, None]
+        return top, use & ~top & ok[:, None]
 
     def past72(self):
         lev = self.r.hourly("past24").astype(float)
@@ -126,25 +176,10 @@ class Case:
         out[ok] = (1 + lev[ok]) * (1 + lev[a[ok]]) * (1 + lev[b[ok]]) - 1
         return out
 
-    def late(self, small):
-        """Small coins that lag their beta most while large coins had a top-fifth day."""
-        r = self.r
-        large = mean(self.past, r.use & (r.cls == 0))
-        q = pd.Series(large).rolling(180 * 6, min_periods=180 * 6)
-        high = large >= q.quantile(0.8).to_numpy()
-        self.lag = self.past - r.beta * large[:, None]
-        x = np.where(high[:, None], self.lag, np.nan)
-        use = small & np.isfinite(x)
-        t = tile(x, use, 5)
-        ok = ((t >= 0).sum(axis=1) >= 15) & ((t == 0).sum(axis=1) >= 3)
-        self.use = small
-        self.top = (t == 0) & ok[:, None]
-        self.low = small & ~self.top & ok[:, None]
-
     # ------------------------------------------------------------------------------ figures
     def gap(self, e, top=None, low=None):
         top, low = self.top if top is None else top, self.low if low is None else low
-        return mean(e, top & self.use) - mean(e, low & self.use)
+        return mean(e, top) - mean(e, low)
 
     def value(self, e, keep=None, top=None, low=None):
         x = self.gap(e, top, low)
@@ -165,17 +200,17 @@ NAMES = {
     "T2": ("e1", "eb"),
     "T3": ("e1", "eb"),
     "B1": ("eb", "e2"),
+    "B2": ("eb", "e2"),
+    "K6": ("e1", "eb"),
     "K2": ("e1", "eb"),
     "K1b": ("e1", "eb"),
 }
 
 
-def check(name: str, deals: int = 2000) -> dict:
+def check(name: str, deals: int = 500) -> dict:
     c = Case(name)
     r = c.r
-    e = readings(r, c.f, c.use if name[:2] in ("K2",) else r.use, c.past)
-    if name.startswith("K2") or name.startswith("K1b"):
-        e = readings(r, c.f, r.use, c.past)
+    e = readings(r, c.f, c.pool, c.past)
     two = NAMES[name.split("_")[0]]
     out = {"cell": name}
     boot, deal = [], []
@@ -185,9 +220,8 @@ def check(name: str, deals: int = 2000) -> dict:
         boot.append(p)
         out[f"t_{n}"] = c.value(e[n]) / se
         if c.arm is None and deals:
-            deal.append(
-                deals_p(c.unit, c.top, c.low, e[n].astype(np.float32), c.use, r.cls, deals)[1]
-            )
+            v, use = e[n].astype(np.float32), c.pool & np.isfinite(e[n])
+            deal.append(deals_p(c.unit, c.top, c.low, v, use, r.cls, deals)[1])
     out["p_blocks"] = max(boot)
     out["p_deals"] = max(deal) if deal else np.nan
     main = e[two[0]]
@@ -195,15 +229,15 @@ def check(name: str, deals: int = 2000) -> dict:
     # which side it comes from: the better group (held long) and the worse one
     good, bad = (c.top, c.low) if s > 0 else (c.low, c.top)
     ones = np.ones(len(c.unit), bool) if c.arm is None else c.arm == (0 if s > 0 else 1)
-    out["better_group_vs_class"] = average(c.unit, mean(e["e1"], good & c.use), ones) * BP
-    out["worse_group_vs_class"] = average(c.unit, mean(e["e1"], bad & c.use), ones) * BP
-    out["better_group_raw"] = average(c.unit, mean(e["raw"], good & c.use), ones) * BP
-    out["worse_group_raw"] = average(c.unit, mean(e["raw"], bad & c.use), ones) * BP
-    out["trip_cost_spot"] = 2 * (10 + average(c.unit, mean(c.hs, good & c.use), ones) * BP)
+    out["better_group_vs_class"] = average(c.unit, mean(e["e1"], good), ones) * BP
+    out["worse_group_vs_class"] = average(c.unit, mean(e["e1"], bad), ones) * BP
+    out["better_group_raw"] = average(c.unit, mean(e["raw"], good), ones) * BP
+    out["worse_group_raw"] = average(c.unit, mean(e["raw"], bad), ones) * BP
+    out["trip_cost_spot"] = 2 * (10 + average(c.unit, mean(c.hs, good), ones) * BP)
     # probes
-    ep = readings(r, c.price, r.use, c.past)[two[0]]
+    ep = readings(r, c.price, c.pool, c.past)[two[0]]
     out["price_only"] = c.value(ep) * BP
-    out["one_bar_later"] = c.value(readings(r, c.later, r.use, c.past)[two[0]]) * BP
+    out["one_bar_later"] = c.value(readings(r, c.later, c.pool, c.past)[two[0]]) * BP
     out["same_volatility"] = c.value(e["vol"]) * BP
     for g, k in enumerate(("large", "middle", "small")):
         mine = r.cls == g
@@ -215,40 +249,34 @@ def check(name: str, deals: int = 2000) -> dict:
     month = np.asarray(r.time.year * 12 + r.time.month)
     left = {m: c.value(main, keep=month != m) for m in np.unique(month)}
     out["without_best_month"] = min(left.values(), key=lambda v: s * v) * BP
-    v = np.concatenate([(s * main)[c.top & c.use], (-s * main)[c.low & c.use]])
+    v = np.concatenate([(s * main)[c.top], (-s * main)[c.low]])
     cut = np.nanquantile(v, 0.99)
     sign = np.where(c.top, s, np.where(c.low, -s, 0))
     with np.errstate(invalid="ignore"):
         out["without_best_1pct"] = c.value(np.where(sign * main > cut, np.nan, main)) * BP
-        wide = np.nanquantile(np.abs(main[(c.top | c.low) & c.use]), 0.99)
+        wide = np.nanquantile(np.abs(main[c.top | c.low]), 0.99)
         out["without_both_1pct"] = c.value(np.where(np.abs(main) > wide, np.nan, main)) * BP
         out["cut_at_both_1pct"] = c.value(np.clip(main, -wide, wide)) * BP
-    out["events"] = int((c.top & c.use).any(axis=1).sum())
-    if c.sort:
-        out |= placebos(c, main, out[two[0]] / BP)
-    return out
+    out["events"] = int(c.top.any(axis=1).sum())
+    if name.startswith("K6"):                   # the plan's eb: net of all eligible coins
+        out["eb_against_all_coins"] = c.value(c.f - r.beta * mean(c.f, r.use)[:, None]) * BP
+    return out | placebos(c, main, out[two[0]] / BP)
 
 
-def placebos(c: Case, e: np.ndarray, est: float, runs: int = 200) -> dict:
+def placebos(c: Case, e: np.ndarray, est: float, runs: int = 100) -> dict:
     """The signal moved in time by a random 30 to 700 days; and whole signal histories handed to
     other coins, which keeps how lasting the signal of a coin is. One decision a day is enough."""
+    k = np.arange(len(c.unit))
     c = copy.copy(c)
     if c.unit_kind == "week":
         k = np.flatnonzero(c.r.time.hour == 0)
-        c.r = copy.copy(c.r)
-        c.r.use, c.x, c.unit, e = c.r.use[k], c.x[k], c.unit[k], e[k]
-        c.use, c.arm = c.use[k], None
+        c.x, c.unit, e = c.x[k], c.unit[k], e[k]
     rng, n = np.random.default_rng(11), len(c.x)
-    per = 1
     moved, swapped = [], []
     for _ in range(runs):
-        k = int(rng.integers(30, min(700, n // per - 30))) * per
-        x = np.roll(c.x, k, axis=0)
-        t, b = c.sort(x, c.r.use & np.isfinite(x))
-        moved.append(c.value(e, top=t, low=b))
-        x = c.x[:, rng.permutation(c.x.shape[1])]
-        t, b = c.sort(x, c.r.use & np.isfinite(x))
-        swapped.append(c.value(e, top=t, low=b))
+        moved.append(np.roll(c.x, int(rng.integers(30, min(700, n - 30))), axis=0))
+        moved[-1] = c.value(e, None, *c.pick(moved[-1], k))
+        swapped.append(c.value(e, None, *c.pick(c.x[:, rng.permutation(c.x.shape[1])], k)))
     a, b = np.array(moved), np.array(swapped)
     return {
         "moved_mean": a.mean() * BP,
@@ -274,6 +302,10 @@ CELLS = (
     "K2_M_best_H72h",
     "K2_M_worst_H24h",
     "K2_M_worst_H72h",
+    "B1_L_n7d_H28d",
+    "B2_M_fallen_n24h_H24h",
+    "B2_M_fallen_n24h_H72h",
+    "K6_L_lottery_H28d",
     "T2_M_n24h_H24h",
     "B1_M_n24h_H24h",
 )

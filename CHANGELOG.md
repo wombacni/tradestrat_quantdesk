@@ -5,6 +5,8 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Crypto map (27 Dec 2026):** 166 tests on Binance coins, 2018 to 2024, dead coins included. One price test passes, narrowly: holding coins only while they are above their price of 28 days ago made 24% a year with a largest loss of 35%, against 30% and 81% for Bitcoin. No signal up to four hours pays after costs and no drawdown rule passes. 2025 and 2026 stay unopened. `docs/research/next-level/results/crypto_map/CRYPTO_MAP.md`.
+- **Token swaps in the crypto tables (27 Dec 2026):** five coins changed the unit of their price after a short halt, and the research tables read that as a price move of up to a thousandfold. The coins are now split at the swap (`scripts/data/crypto_swaps.py`); the crypto map was run again.
 - Data: plan and downloader for the Binance public archive (candles with taker-buy volume, signed trades, funding, open interest, depth; delisted coins kept), for the crypto research programme. No data in the repository.
 - Research note: how the chart engine could be made more advanced, and which order-book data is free (literature read on 25 Dec 2026).
 - Paper book: the check of the broker's positions after a close now knows exchange holidays, so a close run on a holiday still reconciles with the account.

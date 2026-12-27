@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 43 | 0 |
+| Pre-registered follow-up tests | 44 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 52 | n/a |
 | Research lines at the evidence stage (no backtest) | 6 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **259** | **0** |
+| **All entries** | **260** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,16 +40,16 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 105 |
+| Why it did not pass (main reason) | Tests, of 106 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 26 |
 | no edge before costs (`no_gross_edge`) | 17 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
+| costs take it (`costs`) | 8 |
 | the sample cannot decide (`low_power`) | 8 |
 | faded after the first sample (`decay`) | 8 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
-| costs take it (`costs`) | 7 |
 | rests on a data or cost assumption (`data_or_cost_assumption`) | 3 |
 | chosen with hindsight (`selection`) | 2 |
 <!-- /KB -->
@@ -279,7 +279,7 @@ Counts:
 <!-- KB:family_counts -->
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
-| Momentum (stocks and funds ranked on past return) | 3 | 13 | 7 | 1 | 10 | 1 | 35 |
+| Momentum (stocks and funds ranked on past return) | 3 | 14 | 7 | 1 | 10 | 1 | 36 |
 | Trend (long or cash on an asset's own trend) | 1 | 5 | 1 | 1 | 2 |  | 10 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 7 |  | 7 |  | 22 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
@@ -320,6 +320,7 @@ sentences, intervals and sources are in the data file.
 | `mom_fill` | Measurement: when the Nasdaq-100 momentum book is filled (decision day, next open, or a d… | pre-registered test | 5.00 [-2.80, 13.60] same-day ranking minus day-before ranking, points of return a year | Not decided: no fill differs beyond chance; the falsifier of "timing does not matter" did not fire. No change… | not a failure (measurement or open) |
 | `ndx_leaders` | Nasdaq-100 leaders board, ten names ranked by their own move against the index, with a 10… | pre-registered test | -0.02 [-0.38, 0.33] excess Sharpe minus QQQ's (locked) | Tier C. Criteria missed: 3 (alpha t 1.03 against QQQ, needed 3.0) and 6 (no set that can count passes); 9 not… | the sample cannot decide |
 | `line_crypto` | Research line: coins from minutes to weeks, with signed volume and dead coins (programme… | evidence stage, no backtest | No result: evidence and plans. 314 named tests: map 171 (154 on prices, 12 on risk, 5 on price paths), models 79 (after a search over 160 looks), eng… | Plans of 25 Dec 2026, released by the owner the same day with the decisions left to the lead: crypto_map, cry… | not a failure (measurement or open) |
+| `crypto_map` | Crypto map: trend, strength, drawdown rules, the balance of buyers and sellers, small-coi… | pre-registered test | 5.60 gain in bp a day of T1, 28 days, over the same coins at the same average exposure, before costs, 2018-2024 | Exploratory, no tier. One narrow pass that waits for crypto_models and crypto_engine; 153 price tests and 12… | costs take it |
 | `audit_rebalance_day_luck` | Rebalance-day luck in the momentum rotation books (audit, team 1A) | exploratory | Total-return Sharpe 0.62 on the month-end day against a median of 0.49 over 21 possible days (rank 3 of 21) in 2005-21; in 2022-26 the same day was n… | The S&P 500 book keeps up with SPY only on its own rebalance day | chosen with hindsight |
 | `x_momentum_rebalance_timing` | Momentum rotation: rebalance day around month end (review team C) | exploratory | Information ratios by offset: Nasdaq-100 0.61, 0.69, 0.48, 0.56, 0.64; S&P 500 0.44, 0.45, 0.36, 0.18, 0.17, in sample; no return difference signific… | tradable as tested; edge over the index unproven | not a failure (measurement or open) |
 | `x_momentum_vs_qqq_factor` | Is Nasdaq-100 momentum more than QQQ plus the momentum factor (review team A, D) | exploratory | A: mom_rot_ndx100 alpha against QQQ plus momentum 4.2% a year, t 0.86 (from 2022: 5.4%, t 0.47); against the academic six factors 10.8%, t 2.1. Core… | not demonstrably more than QQQ plus momentum | the return is the benchmark's |

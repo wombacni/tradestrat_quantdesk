@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from common import START, WORK, bootstrap_p, by_unit
+from common import START, WORK, by_unit
 
 BP, FEE = 1e4, 0.0010
 RUNS = 10000
@@ -170,7 +170,7 @@ def judge(x, unit, seed=7):
 def bases(d: Days, large: bool):
     """Equal parts of the eligible (large) coins, set on Mondays, drifting between them."""
     pick = d.use & (d.cls == 0) if large else d.use
-    monday = (d.day + pd.Timedelta(days=1)).dayofweek == 0  # the midnight that ends the day
+    monday = (d.day + pd.Timedelta(days=1)).day_of_week == 0  # the midnight that ends the day
     out, now = np.zeros(pick.shape), np.zeros(pick.shape[1])
     for t in range(len(out)):
         g = now * (1 + d.ret[t])
@@ -372,4 +372,3 @@ def yearly_sum(x):
 
 if __name__ == "__main__":
     main()
-    _ = bootstrap_p

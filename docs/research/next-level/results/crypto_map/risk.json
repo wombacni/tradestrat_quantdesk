@@ -1,0 +1,254 @@
+{
+ "R_O1_P1": {
+  "estimate": -0.00963339,
+  "p": 0.754725,
+  "against_o1": null,
+  "exposure": 0.768519,
+  "halves": [
+   -0.000540274,
+   7.02238e-05
+  ],
+  "without_worst_year": -0.0225304,
+  "changes_a_year": 122.382,
+  "owner": {
+   "share": 0.0,
+   "return_at_least": 0.573,
+   "loss_cut": 0.0002,
+   "return_rule": -0.0490932,
+   "return_hold": -0.0679586,
+   "largest_loss_rule": 0.875818,
+   "largest_loss_hold": 0.909121
+  }
+ },
+ "R_O2_P1": {
+  "estimate": -0.0269006,
+  "p": 0.928607,
+  "against_o1": -0.0202234,
+  "exposure": 0.532119,
+  "halves": [
+   0.00103789,
+   -4.34599e-05
+  ],
+  "without_worst_year": -0.0350917,
+  "changes_a_year": 24.5907,
+  "owner": {
+   "share": 0.0966,
+   "return_at_least": 0.914,
+   "loss_cut": 0.0981,
+   "return_rule": 0.222859,
+   "return_hold": -0.0679586,
+   "largest_loss_rule": 0.729394,
+   "largest_loss_hold": 0.909121
+  }
+ },
+ "R_O3_P1": {
+  "estimate": -0.0539792,
+  "p": 0.992501,
+  "against_o1": -0.0483097,
+  "exposure": 0.452409,
+  "halves": [
+   0.00192396,
+   5.39164e-06
+  ],
+  "without_worst_year": -0.0536242,
+  "changes_a_year": 21.0165,
+  "owner": {
+   "share": 0.3613,
+   "return_at_least": 0.9737,
+   "loss_cut": 0.364,
+   "return_rule": 0.420123,
+   "return_hold": -0.0679586,
+   "largest_loss_rule": 0.702434,
+   "largest_loss_hold": 0.909121
+  }
+ },
+ "R_O4_P1": {
+  "estimate": -0.0157509,
+  "p": 0.999,
+  "against_o1": -0.0040107,
+  "exposure": 0.936545,
+  "halves": [
+   -0.000428951,
+   -0.000221985
+  ],
+  "without_worst_year": -0.0164977,
+  "changes_a_year": 10.2938,
+  "owner": {
+   "share": 0.0,
+   "return_at_least": 0.0335,
+   "loss_cut": 0.0,
+   "return_rule": -0.16129,
+   "return_hold": -0.0679586,
+   "largest_loss_rule": 0.909156,
+   "largest_loss_hold": 0.909121
+  }
+ },
+ "R_O5_P1": {
+  "estimate": -0.00747226,
+  "p": 0.994101,
+  "against_o1": 0.00464456,
+  "exposure": 0.966706,
+  "halves": [
+   1.04472e-05,
+   -0.0001176
+  ],
+  "without_worst_year": -0.00958533,
+  "changes_a_year": 23.4469,
+  "owner": {
+   "share": 0.0,
+   "return_at_least": 0.2777,
+   "loss_cut": 0.0,
+   "return_rule": -0.0831166,
+   "return_hold": -0.0679586,
+   "largest_loss_rule": 0.909121,
+   "largest_loss_hold": 0.909121
+  }
+ },
+ "R_O6_P1": {
+  "estimate": 0.0100392,
+  "p": 0.167983,
+  "against_o1": 0.0192066,
+  "exposure": 0.73126,
+  "halves": [
+   0.000401754,
+   -5.52743e-05
+  ],
+  "without_worst_year": 0.0060705,
+  "changes_a_year": 88.4978,
+  "owner": {
+   "share": 0.0007,
+   "return_at_least": 0.9513,
+   "loss_cut": 0.0008,
+   "return_rule": 0.108002,
+   "return_hold": -0.0679586,
+   "largest_loss_rule": 0.790859,
+   "largest_loss_hold": 0.909121
+  }
+ },
+ "R_O1_P2": {
+  "estimate": -0.0135645,
+  "p": 0.811419,
+  "against_o1": null,
+  "exposure": 0.756155,
+  "halves": [
+   -0.000475825,
+   3.09166e-05
+  ],
+  "without_worst_year": -0.0242082,
+  "changes_a_year": 124.669,
+  "owner": {
+   "share": 0.0,
+   "return_at_least": 0.5843,
+   "loss_cut": 0.0001,
+   "return_rule": -0.0149786,
+   "return_hold": -0.038811,
+   "largest_loss_rule": 0.8751,
+   "largest_loss_hold": 0.909427
+  }
+ },
+ "R_O2_P2": {
+  "estimate": -0.032053,
+  "p": 0.957104,
+  "against_o1": -0.0224954,
+  "exposure": 0.532119,
+  "halves": [
+   0.00116684,
+   3.71796e-05
+  ],
+  "without_worst_year": -0.0386706,
+  "changes_a_year": 24.5907,
+  "owner": {
+   "share": 0.083,
+   "return_at_least": 0.9296,
+   "loss_cut": 0.0848,
+   "return_rule": 0.287462,
+   "return_hold": -0.038811,
+   "largest_loss_rule": 0.761705,
+   "largest_loss_hold": 0.909427
+  }
+ },
+ "R_O3_P2": {
+  "estimate": -0.0592182,
+  "p": 0.994501,
+  "against_o1": -0.0511031,
+  "exposure": 0.452409,
+  "halves": [
+   0.00202204,
+   0.000345815
+  ],
+  "without_worst_year": -0.0585879,
+  "changes_a_year": 21.0165,
+  "owner": {
+   "share": 0.4097,
+   "return_at_least": 0.9871,
+   "loss_cut": 0.4113,
+   "return_rule": 0.553592,
+   "return_hold": -0.038811,
+   "largest_loss_rule": 0.649138,
+   "largest_loss_hold": 0.909427
+  }
+ },
+ "R_O4_P2": {
+  "estimate": -0.0154963,
+  "p": 0.9984,
+  "against_o1": 0.0013082,
+  "exposure": 0.936545,
+  "halves": [
+   -0.00050416,
+   -0.000321378
+  ],
+  "without_worst_year": -0.0167542,
+  "changes_a_year": 10.2938,
+  "owner": {
+   "share": 0.0,
+   "return_at_least": 0.0245,
+   "loss_cut": 0.0,
+   "return_rule": -0.159586,
+   "return_hold": -0.038811,
+   "largest_loss_rule": 0.912364,
+   "largest_loss_hold": 0.909427
+  }
+ },
+ "R_O5_P2": {
+  "estimate": -0.00748329,
+  "p": 0.9968,
+  "against_o1": 0.00986033,
+  "exposure": 0.966706,
+  "halves": [
+   -2.87935e-05,
+   -0.000113682
+  ],
+  "without_worst_year": -0.00934553,
+  "changes_a_year": 23.4469,
+  "owner": {
+   "share": 0.0,
+   "return_at_least": 0.2133,
+   "loss_cut": 0.0,
+   "return_rule": -0.0615193,
+   "return_hold": -0.038811,
+   "largest_loss_rule": 0.909427,
+   "largest_loss_hold": 0.909427
+  }
+ },
+ "R_O6_P2": {
+  "estimate": 0.00683796,
+  "p": 0.233777,
+  "against_o1": 0.019915,
+  "exposure": 0.728787,
+  "halves": [
+   0.0004373,
+   2.49698e-06
+  ],
+  "without_worst_year": 0.00324406,
+  "changes_a_year": 88.6408,
+  "owner": {
+   "share": 0.0009,
+   "return_at_least": 0.9556,
+   "loss_cut": 0.0009,
+   "return_rule": 0.155579,
+   "return_hold": -0.038811,
+   "largest_loss_rule": 0.790859,
+   "largest_loss_hold": 0.909427
+  }
+ }
+}

@@ -23,18 +23,6 @@ TABLES = Path(os.environ["QUANTDESK_STORE"]) / "nl_results" / "crypto_base" / "d
 WORK = Path(os.environ["RECHECK_WORK"])
 START = {"spot": pd.Timestamp("2017-08-01"), "um": pd.Timestamp("2020-01-01")}
 FEE, HOLE = 0.0010, 120
-# Token swaps under an unchanged symbol, after a halt of about four days: the hour in which trading
-# came back, and new price units per old one (the power of ten next to the jump in the tables).
-# RECHECK_SWAPS=adjusted turns the earlier prices into the new units; without it they stay as the
-# run read them; =dropped leaves the five coins out.
-SWAPS = {
-    "DREPUSDT/DREP/0": 100.0,
-    "BTCSTUSDT/BTCST/0": 0.1,
-    "SUNUSDT/SUN/0": 0.001,
-    "COCOSUSDT/COCOS/0": 1000.0,
-    "QUICKUSDT/QUICK/0": 0.001,
-}
-MODE = os.environ.get("RECHECK_SWAPS", "as_run")
 HOLDS = (24, 72)
 
 
@@ -91,18 +79,6 @@ def outcome(got, good, paid, hold: int, delay: int) -> np.ndarray:
     return out
 
 
-def adjusted(o: np.ndarray, c: np.ndarray, on: np.ndarray, factor: float) -> None:
-    """Prices before the swap in the units after it. The swap is the trade after a halt of more than
-    90 hours at which the price moved most."""
-    k = np.flatnonzero(on)
-    jump = np.where(np.diff(k) > 90, np.abs(np.log(c[k[1:]] / c[k[:-1]])), 0.0)
-    back = k[1:][np.argmax(jump)]
-    if not 0.3 < c[back] / c[k[k < back][-1]] / factor < 3:
-        raise ValueError("no such swap in the table")
-    o[:back] *= factor
-    c[:back] *= factor
-
-
 def rank_correlation(quote: np.ndarray, size: np.ndarray) -> float:
     a, b = pd.Series(quote).rank().to_numpy(), pd.Series(size).rank().to_numpy()
     return float(np.corrcoef(a, b)[0, 1])
@@ -130,50 +106,35 @@ def one_market(m: str, coins: pd.DataFrame) -> dict:
             "fill",
             "fill_ok",
             "open",
-            "high",
+            "buy",
         )
     }
     flags = {k: np.zeros((days, n), bool) for k in ("pre", "traded", "over")}
-    hourly = {
-        k: np.lib.format.open_memmap(WORK / f"{m}_{k}.npy", "w+", np.float32, (hours, n))
-        for k in (
-            "f24",
-            "f72",
-            "g24",
-            "g72",
-            "p24",
-            "p72",
-            "past24",
-            "past1",
-            "q24",
-            "quote",
-            "share",
-            "hs",
-            "imb24",
-            "fund72",
-        )
-    }
+    kinds = ["f24", "f72", "g24", "g72", "past24", "past1", "q24", "quote", "share", "hs", "imb24"]
+    kinds += ["p24", "p72", "fund72"] if m == "um" else []
+    for k in kinds:                                          # coin x hour, as the tables are
+        np.lib.format.open_memmap(WORK / f"{m}_{k}.npy", "w+", np.float32, (n, hours))
     four = np.full((hours // 4, n), np.nan, np.float32)
     for j in range(n):
+        if j % 20 == 0:                                      # little of the files stays in memory
+            hourly = {x: np.load(WORK / f"{m}_{x}.npy", mmap_mode="r+") for x in kinds}
         o, c, q, b, k, hs = (
             np.array(table(m, x)[j]) for x in ("open", "close", "quote", "buy", "trades", "hs")
         )
         fund = np.nan_to_num(np.array(table(m, "funding")[j])) if m == "um" else None
         on = k > 0
-        swap = SWAPS.get(coins["coin"][j]) if m == "spot" and MODE != "as_run" else None
-        if not on.any() or (swap and MODE == "dropped"):
+        if not on.any():
             continue
-        if swap:
-            adjusted(o, c, on, swap)
         last = np.flatnonzero(on)[-1]
         over = last < hours - 1 - HOLE
         level = carried(c, on)
         got, good = due(o, on, c, hs, over, 24)
         paid = None if fund is None else np.cumsum(fund, dtype=float)
         for h in HOLDS:
-            hourly[f"f{h}"][:, j] = outcome(got, good, paid, h, 2)
-            hourly[f"g{h}"][:, j] = outcome(got, good, paid, h, 3)
-            hourly[f"p{h}"][:, j] = outcome(got, good, None, h, 2)
+            hourly[f"f{h}"][j] = outcome(got, good, paid, h, 2)
+            hourly[f"g{h}"][j] = outcome(got, good, paid, h, 3)
+            if m == "um":
+                hourly[f"p{h}"][j] = outcome(got, good, None, h, 2)
         q, b = np.nan_to_num(q), np.nan_to_num(b)
         r1 = change(level, 1)
         q24, b24 = summed(q, 24), summed(b, 24)
@@ -186,9 +147,10 @@ def one_market(m: str, coins: pd.DataFrame) -> dict:
                 ("share", b / q),
                 ("hs", hs),
                 ("imb24", 2 * b24 / q24 - 1),
-                ("fund72", summed(fund, 72) if m == "um" else np.nan),
             ):
-                hourly[name][:, j] = x
+                hourly[name][j] = x
+        if m == "um":
+            hourly["fund72"][j] = summed(fund, 72)
         four[:, j] = change(level[3::4], 1)
         # days
         t = on.reshape(days, 24)
@@ -228,14 +190,13 @@ def one_market(m: str, coins: pd.DataFrame) -> dict:
             ("fill", fill),
             ("fill_ok", fine),
             ("open", do),
+            ("buy", db),
         ):
             daily[name][:, j] = x
         if fund is not None:
             daily["funding"][:, j] = fund.reshape(days, 24).sum(axis=1)
         flags["pre"][:, j], flags["traded"][:, j] = ok, some
         flags["over"][:, j] = over & (np.arange(days) > last // 24)
-    for x in hourly.values():
-        x.flush()
     still = np.array(np.load(TABLES / f"{m}_5" / "still.npy", mmap_mode="r")).astype(bool)
     return daily | flags | {"four": four, "outage": still.reshape(-1, 12).any(axis=1)}
 
@@ -247,10 +208,10 @@ def fine_table(m: str, name: str, coins: pd.DataFrame) -> None:
     names = json.loads((TABLES / f"{m}_5" / "done.json").read_text())["names"]
     at = {c: j for j, c in enumerate(coins["coin"])}
     x = np.load(TABLES / f"{m}_5" / f"{name}.npy", mmap_mode="r")
-    out = np.full((x.shape[1] // 12, len(coins)), np.nan, np.float32)
+    out = np.full((len(coins), x.shape[1] // 12), np.nan, np.float32)
     for i, c in enumerate(names):
         if c in at:
-            out[:, at[c]] = np.array(x[i, 11::12])
+            out[at[c]] = np.array(x[i, 11::12])
     np.save(WORK / f"{m}_{name}.npy", out)
 
 
