@@ -84,3 +84,4 @@ NC11,"A, B, C repurchase announced",2017-02..2021-12,"not run: the 8-K index in 
 NC01,"B without 2020, less list, before costs",2017-02..2021-12,-13.7 (t -0.9),,2026-12-27 21:24
 NC10,"A without 2020, less list, before costs",2017-02..2021-12,-22.7 (t -1.4),,2026-12-27 21:24
 NC05,"C without 2020, less list, before costs",2017-02..2021-12,-17.4 (t -2.1),,2026-12-27 21:24
+2026-12-27,lead,NC09 D,quote check,evening half-spread sample 240 (174 quoted): median 14.5 bp mean 31.3; quoted trades net 34 bp (t 1.1) and 3 bp after half-spread; unquoted 160 bp; dropped

@@ -160,3 +160,24 @@ close, USD 0.0035 a share a side; double beside. t clustered by day, by week as 
 
 Splits shown for every idea, not counted as variants and not to be chosen from: after the close against before the open, list, year. About 33 looks: the best of
 33 worthless rules reaches t 2.1 in the middle case and about 3.0 in one case of twenty.
+
+## Lead's quote check of NC09 D (27 December 2026)
+
+Evening quotes for the seed-fixed sample of 240 trades (48 a year) were read from Alpaca's market-data service
+by the lead (script and spread table in the scratch folder, not in the repository; the fetch did not see
+outcomes). Window: 18:00 to 18:02 New York time on the evening, and 10:00 to 10:02 the next session.
+
+- A two-sided quote existed in the window for 174 of 240 trades. Half-spread there: median 14.5 bp, mean 31.3,
+  75th percentile 37, 90th 81; by list (median): S&P 500 10, S&P 400 30, S&P 600 38. Median quoted size at the
+  smaller side: 100 shares. Next morning: median 5.6 bp, mean 8.0.
+- The sample's modelled net result: 68.5 bp (t 2.5). **It sits where nobody quoted:** the 66 trades without a
+  two-sided quote average 160 bp (t 2.6); the 174 with a quote average 34 bp (t 1.1), and 3 bp (t 0.1) after the
+  measured evening half-spread (an upper bound on the extra cost, since the model already enters at the high of
+  the first traded minute).
+- Subset with a half-spread of at most 25 bp (63% of the quoted): 45 bp net, 35 bp after the half-spread
+  (t 1.0, n 109).
+
+**Verdict: dropped as a trade.** The gain is largest where there was no market to buy in, and where a market
+existed the spread takes what is left. The pre-registration condition (half-spread under about 25 bp) is not met
+on the mean, and the tight-spread subset is not distinguishable from zero. One look, no variant; logged in
+`trials.csv`.
