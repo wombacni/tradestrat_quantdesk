@@ -3,11 +3,13 @@
 State: 27 Dec 2026, first agent. Everything is **screened, in-sample**, on data cut at 2021-12-31. No locked period was
 read. Code, the variant list fixed beforehand (`plan.yaml`) and 182 looks (`trials.csv`):
 `scripts/research/search/factors_futures/`. **No candidate**: what screens well cannot be held by the owner.
+A second pass (same day, 231 more looks, at the end of this file) asked whether a private account can hold it: **no**.
 
 ## All ideas
 
 | Id | Idea | Status | Headline (to 2021) |
 |---|---|---|---|
+| `ff_t4` | Carry and trend in small contracts, 25,000 to 100,000 dollars | **dropped** as a book for him | 2009-21 Sharpe 0.30, 0.39, 0.73 at 25, 50, 100 thousand against 0.92 on 52 markets; nothing earned in 2016-21 |
 | `ff_t2` | Time-series carry on 52 futures | **interesting, not executable** | 2009-21: 8.0% a year over T-bills at 10% volatility, Sharpe 0.81 (long everything 0.26), loss -16%; 1980-2008 0.76, -44% |
 | `ff_f5` | What is left of anomalies after publication (a measurement) | **done, use it** | long-short 8.3% a year in sample, 3.7% after (44%); long leg over the market 5.7% to 1.5% (26%) |
 | `ff_t1` | Trend on 52 futures | interesting as insurance, not a return source | 2009-21 Sharpe 0.59 monthly (0.34 without 2014), 0.31 weekly, 0.50 weekly long or out |
@@ -172,3 +174,198 @@ Gupta and Kelly): 0.76 against 0.86, but beta 0.00 and alpha 1.4% (t 3.1; 2016-2
 V1 HML weighted by its book-to-market spread (French, one month skipped): 1964-2021 SR 0.23 against 0.33, alpha -0.3%.
 V2 themes while their 5-year return is below its average: alpha -0.1% (t -0.1). V3 themes while their past year is up:
 alpha 0.6% (t 1.3), 2016-21 0.1%. Only HML has a true spread in the store.
+
+## Second pass: a futures book a private investor can run
+
+27 Dec 2026. Plan fixed before any figure: `p2_plan.yaml`. Code `p2_*.py`, tables `p2_small.csv`, `p2_contracts.csv`, `p2_calm.csv`.
+Data: only `futures_proxies` (its sheet: repository GPL-3.0, rights to the prices unclear, private research only). `futures_ext` was not opened (no
+licence). Cut at 2021-12-31. All returns are over T-bills unless said otherwise. The first pass's carry series was rebuilt exactly before use.
+
+**In short.** Since 2009 the carry result is mostly the rise of stocks and bonds, held because short rates were zero. Simply holding both did better.
+The 23 markets with small contracts keep about three quarters of the Sharpe ratio, and whole contracts take most of the rest below 100,000
+dollars. As a calm half it did no better than 10-year Treasuries. **Dropped as a book for the owner.**
+
+### 1. What is left of the carry result
+
+**Where it comes from** (net contribution a year to the 52-market book at 10% volatility):
+
+| Class | 1980-2008 | 2009-2021 | of which long, short | Long all the class at the same size, 2009-21 | Positions long: before 2009, since |
+|---|---|---|---|---|---|
+| equity indices | -0.2% | **4.5%** | 4.8%, -0.3% | 5.2% | 18%, **89%** |
+| bonds | 2.4% | **2.9%** | 3.8%, -0.9% | 4.9% | 79%, 82% |
+| currencies | 2.3% | 1.0% | -0.6%, 1.7% | -2.4% | 57%, 50% |
+| metals | 1.6% | -0.4% | 0.5%, -0.9% | 1.2% | 21%, 14% |
+| energy | 1.4% | -0.1% | -0.9%, 0.8% | -1.8% | 49%, 37% |
+| farm goods | 0.2% | 0.3% | 0.9%, -0.6% | 1.3% | 32%, 33% |
+
+- **Stocks and bonds gave 7.4 of 8.2 points since 2009.** Long stocks and bonds without any signal: Sharpe **1.36** (14.7% a year at the same volatility).
+  Carry on the same 20 markets: 1.27. Carry on everything else: **0.15** (0.75 before 2009). The fair comparison is therefore 0.81 against 1.36;
+  the first pass's "long everything 0.26" was an easy one, because commodities and currencies fell.
+- **Why stocks were held:** the carry of a stock index is its dividend yield less the short rate. With bills near zero it was positive almost everywhere.
+  From 1980 to 2008 the same rule was short stocks four fifths of the time and earned nothing on them. In the 28 years with bills above 2% the
+  book made 6.6% a year (stocks -0.4%), in the 14 years below 12.4% (stocks 4.8%).
+- **Neutral within each class** (first pass's V2, best against worst third) carry made -0.3% a year after costs since 2009. Splitting V1 instead, the
+  common direction of each class gave 6.5 of its 10.3 points gross and the choice within classes 3.8 (stocks -0.2, bonds 0.5, the other four 0.5 to 1.0
+  each). So a small choice effect may exist before costs, but the tradable neutral form did not collect it.
+- Of 10.2 points gross since 2009, 7.2 are the average position of each market held throughout (known only afterwards), 3.1 are timing. Before 2009: 2.3
+  and 6.8. Alpha over long-stock and long-bond baskets since 2009: 4.0% a year, **t 1.6** (1980-2008: 5.2%, t 2.4).
+
+**By decade** (Sharpe; long stocks and bonds in brackets): 1980s 0.44 (0.27), 1990s 0.73 (1.06), 2000-08 1.13 (0.72), 2009-12 0.44 (1.88), 2013-21 0.97 (1.17).
+
+**The -44%:** from 10 July 1985 to 16 October 1987, level again in August 1992. Energy cost 29 points, 21 of them in heating oil, then
+almost the only energy market in the set (short in autumn 1985, turned long just before the oil price collapsed in early 1986), stocks 12 (short in a bull market), metals 10. Only 23 to 27 markets existed. The second loss, -29% from June 2005
+to February 2008, came from metals (-17) and farm goods (-11).
+
+**The list of markets.** Sharpe of 300 random lists of 52 from 108 different markets, same number per class:
+
+| | 1980-2008: own list, middle, 5 to 95% | 2009-2021: own list, middle, 5 to 95% |
+|---|---|---|
+| Carry | 0.76, 0.71, 0.50 to 0.91 | **0.81, 0.55, 0.31 to 0.87** |
+| Trend, 12 months | 1.18, 1.11, 0.92 to 1.25 | 0.59, 0.85, 0.67 to 1.06 |
+
+The first list beat 93% of random lists for carry: **0.55 is the fairer figure.** For trend it beat 2%, but the wide list holds thin markets (coal, steel, milk)
+whose costs are understated here and whose prices may move late. All of them are markets that are alive today. AQR's own trend series shows 0.23.
+
+**Costs.** The first pass assumed 2 basis points a side (financial), 5 (metals, energy), 8 (farm). The set also has a recorded half spread and commission per
+market, from recent years: middle values 0.5 to 0.9 (financial), about 2 (metals, energy), 3.5 (farm). The entry for the Nordic index OMX is about 141
+and looks like a unit error; it was left in. Two sides are charged at every roll.
+
+| Carry, Sharpe | 1980-2008 | 2009-2021 |
+|---|---|---|
+| assumed, double | 0.76, 0.63 | 0.81, 0.61 |
+| recorded, double | 0.82, 0.74 | 0.84, 0.65 |
+
+Costs are not the problem of the 52-market book. For the decades before electronic trading both sets are too low.
+
+**Looks.** The first pass logged 65 rows on futures, 21 of them on carry with three variants. Carry was the best of six futures rules.
+
+**Published.** Koijen, Moskowitz, Pedersen, Vrugt, "Carry" (JFE 2018): accepted manuscript read from the public repository of Copenhagen Business School
+([PDF](https://research-api.cbs.dk/ws/files/57294842/lasse_heje_pedersen_et_al_carry_acceptedmanuscript.pdf); data section, Tables 2, 6 and 9, Appendix D).
+- Their **timing** form against zero, which is this rule: 0.93 for all classes, gross, 1972 to September 2012. Stocks 0.41, bonds 0.65, commodities 0.40, currencies
+  0.78. It includes credit, Treasuries by maturity and options, which no futures book here has. They note that it is close to holding long in some classes.
+- Their best-known figure (1.20) is the long-short form, the one that made nothing here after 2009.
+- Their worst times: August 1972 to September 1975, March 1980 to June 1982, August 2008 to February 2009 (long-short form).
+- **Most of this sample lies inside theirs**; 2013 to 2021 is outside. There this rule made 0.97 (alpha over stocks and bonds 6.2%, t 2.1; over all six
+  class baskets 3.1%, t 1.5). So it did not die after the sample, but that is one stretch of zero rates.
+- Baltas (2017), 52 futures, 1990 to January 2016: 0.79 to 1.04 gross (only a [summary](https://cxoadvisory.com/value-premium/carry-trade-across-futures-asset-classes) read).
+
+### 2. What a small account can hold
+
+**All contract facts are from memory: the owner must check the contract list of his broker.** Of the 52 markets 23 have a small or low-risk contract:
+
+| Contract | Value at the end of 2021, dollars | Its usual swing in a year, dollars | Share of days held 2009-21 at 25, 50, 100 thousand |
+|---|---|---|---|
+| Micro S&P 500 (MES), 5 dollars a point | 23,800 | 2,900 | 2%, 26%, 68% |
+| Micro Nasdaq-100 (MNQ), 2 dollars | 32,700 | 4,800 | 0, 0, 38% |
+| Micro-DAX (FDXS), 1 euro | 18,100 | 2,900 | 0, 4%, 25% |
+| 2-year and 5-year Treasury notes, full size | 218,100; 120,900 | up to 4,400; 3,100 | 0; 0; 17% and 26% |
+| Micro Ultra 10-Year, Micro Ultra Bond (stand-ins: a tenth of the 10-year and long bond) | 13,000; 16,000 | 600; 1,300 | 50% and 4%; 57% and 41%; 76% and 56% |
+| Micro currencies: M6A, MCD, MSF, M6E, M6B, MJY | 7,300 to 14,200 | 550 to 1,000 | 2 to 28%; 39 to 56%; 54 to 87% |
+| Micro gold (10 ounces), silver (1,000 ounces), copper (2,500 pounds) | 18,300; 23,400; 11,200 | 2,500; 5,500; 2,300 | 0; 20%, 0, 32%; 40%, 22%, 50% |
+| Micro crude oil (100 barrels), micro natural gas (1,000 MMBtu) | 7,500; 3,600 | 2,100; 1,200 | 25%, 65%; 58%, 78%; 80%, 87% |
+| Micro corn, wheat, soybeans, meal, oil (**only since 2025**) | 3,000 to 6,700 | 600 to 1,200 | 4 to 49%; 51 to 79%; 65 to 88% |
+
+- Small contracts that were not used: Micro Russell, Micro Dow, Micro Euro Stoxx (near copies, short files); Micro Bitcoin and Ether (files from 2017 and
+  2021, no class of their own); micro yield contracts (no history in the set); micro gasoline and heating oil (thin).
+- **Only a fund:** the other stock indices and government bonds (ETFs), platinum, palladium, Brent, gasoline, sugar, cotton, cocoa, coffee, cattle and hogs (ETCs); all
+  long only, so the short half of the rule is missing. Some of the stock indices also have mini contracts. Peso, New Zealand dollar, krona and krone: neither.
+- **The smallest sensible position is one contract.** One Nasdaq micro swings by about as much in a year (4,800 dollars) as the whole 50,000-dollar account is meant to (5,000).
+
+**The unchanged rules in whole contracts.** Decided once a month, each contract worth what it was at the end of 2021 in every year, positions that round to zero are zero.
+Costs: recorded half spread (twice that where only the big contract has one) plus commission. Three forms fixed beforehand.
+
+| 2009-2021: a year, Sharpe, largest loss | Carry | Trend, 12 months | **Half and half** | Half and half, double cost |
+|---|---|---|---|---|
+| 52 markets, fractional | 8.0%, 0.81, -16% | 5.7%, 0.59, -21% | **9.4%, 0.92, -16%** | |
+| 23 markets, fractional | 5.2%, 0.55, -24% | 4.3%, 0.46, -32% | **6.7%, 0.69, -23%** | |
+| 100,000 dollars | 3.2%, 0.36, -29% | 4.5%, 0.50, -26% | **7.5%, 0.73, -19%** | 0.64 |
+| 50,000 dollars | 4.2%, 0.46, -21% | 2.9%, 0.38, -25% | **3.5%, 0.39, -24%** | 0.30 |
+| 25,000 dollars | 2.9%, 0.40, -19% | 0.8%, 0.18, -15% | **2.0%, 0.30, -26%** | 0.20 |
+
+| Half and half, 2009-2021 | 25,000 | 50,000 | 100,000 |
+|---|---|---|---|
+| Markets held, of 23 | 3.6 | 9.2 | 13.4 |
+| Tracking error against the fractional 23 (correlation) | 8.1% (0.63) | 5.6% (0.85) | 3.4% (0.95) |
+| Margin: average, highest (**assumed** 5 daily swings) | 4%, 14% | 7%, 15% | 9%, 19% |
+| Position changes, rolls a year | 19, 22 | 43, 50 | 65, 68 |
+| Sharpe if the account is 80 to 120% of the size: lowest, middle, highest | 0.12, 0.35, 0.57 | 0.33, 0.42, 0.64 | 0.48, 0.73, 0.96 |
+| Worst day, worst month, dollars | -900, -3,400 | -2,700, -5,800 | -4,400, -12,400 |
+| 2016-2021, a year | -2.4% | -0.7% | +0.3% |
+| Sharpe 1984-2008 (52 markets: 1.25) | 0.64 | 1.05 | 0.99 |
+
+- **What is lost:** going from 52 to 23 markets costs about 0.23 of the Sharpe ratio (0.92 to 0.69). Rounding costs nothing on average at 100,000, about 0.27
+  at 50,000 and 0.34 to 0.39 at 25,000. At 25,000 it is three or four random leftovers of the rule, not the rule.
+- **Rounding is luck:** a 50,000-dollar account moved by a fifth gets anything from 0.33 to 0.64.
+- **From 2016 to 2021 none of the three sizes earned anything worth naming**, nor did the fractional 23 markets (-0.9% a year); at 25 and 50 thousand the high of
+  February 2016 was not reached again by the end of 2021. The 52 markets made 3.0% a year.
+- The 23 are not an unlucky pick: 300 random lists of 23 from the 52 have a middle Sharpe of 0.61 for carry and 0.49 for trend.
+- With the prices of the time instead of end-2021 values the small accounts look better (half and half 0.69, 0.62, 0.64), because old contracts were smaller. That is not
+  today's problem. If contract values have risen since 2021, today's rounding is worse than shown.
+- The half-and-half form uses monthly trend, which the first pass had already shown to be the better one: a small head start.
+- A test with data cut at 2015-06-30 gave the same contracts before the cut: no look-ahead.
+
+### 3. As the calm half
+
+One fixed form: half momentum, half calm, reset monthly; total returns, with T-bills earned on all cash of the futures account (a broker may pay less).
+
+| March 2008 to 2021, the draft's momentum book | Alone: a year, Sharpe, loss | **Half and half with momentum** | Correlation with momentum |
+|---|---|---|---|
+| existing calm half | 7.3%, 1.32, -8% | **14.5%, 1.01, -19%** | 0.55 |
+| carry and trend, 25,000 | 2.2%, 0.26, -25% | 12.0%, 0.92, -19% | -0.11 |
+| carry and trend, 50,000 | 4.1%, 0.40, -23% | 13.1%, 0.96, -17% | -0.18 |
+| carry and trend, 100,000 | 7.2%, 0.66, -19% | 14.7%, 1.01, -17% | 0.04 |
+| 10-year Treasuries | 3.5%, 0.42, -14% | **12.7%, 1.02, -14%** | -0.23 |
+| gold | 3.7%, 0.26, -45% | 13.1%, 0.83, -21% | 0.02 |
+| T-bills | 0.5%, -, 0% | 10.9%, 0.86, -18% | |
+
+From 1984 with a stand-in for momentum (published winners, 1% a year charged, the same market filter): book with carry and trend at 50,000 13.7%, Sharpe 0.84,
+loss -29%; with Treasuries 11.4%, 0.75, -22%; with gold 9.7%, 0.51, -30%; with T-bills 9.2%, 0.58, -25%. The gain over Treasuries comes from the years before 2009.
+
+**The worst stock months** (the calm half alone):
+
+| | October 1987 | March 2000 to October 2002 | Sept 2008 to Feb 2009 | 4th quarter 2018 | Feb and March 2020 |
+|---|---|---|---|---|---|
+| US market | -23% | -49% | -42% | -15% | -20% |
+| existing calm half | - | - | -6% | 0% | -1% |
+| carry and trend, 25,000 | +3% | +21% | 0% | **-12%** | +8% |
+| carry and trend, 50,000 | **-8%** | +49% | +4% | **-8%** | +12% |
+| carry and trend, 100,000 | -3% | +47% | +1% | **-8%** | +10% |
+| the same on 52 markets | +5% | +97% | +11% | -6% | +9% |
+| 10-year Treasuries | +6% | +35% | +8% | +4% | +8% |
+| gold | +3% | +4% | +12% | +7% | +4% |
+
+- It protects in long falls (2000 to 2002) and did in spring 2020. It **lost together with stocks** in October 1987 (long the
+  S&P 500) and at the end of 2018 (natural gas, crude oil and gold; the 50,000 account held no stock index then). Treasuries gained in all five. That is five episodes, all with stocks and bonds moving apart, as they need not do in an inflation.
+- On 19 October 1987 the 50,000-dollar account would have lost **14% in one day**, 13.6 points of it from a single S&P 500 contract. The 52-market book lost 4.8%.
+
+### 4. What to expect, and what could be tested
+
+- **My expectation (a judgement, not a measurement):** Sharpe 0.3 to 0.4 for the wide book, about 0.2 to 0.3 at 50,000 dollars, so 2 to 3 points a year above T-bills with a
+  10% swing and a loss of 25 to 30% at some point; at 25,000 nearly nothing. Reasons: the fair carry figure is 0.55, trend since 2009 is 0.1 to 0.2 in published series, and
+  the part that paid most was the zero short rate. With bills above the dividend yield the same rule is **short US stocks**, as from 1980 to 2008,
+  when that earned nothing.
+- **A test on the locked years cannot settle it.** The set ends in March 2024, so 27 months. At a true Sharpe of 0.3 the expected t is 0.45, with a 7% chance of passing 1.96 and
+  a 33% chance of a loss even if the rule works. With new data to the end of 2026 (60 months): t 0.67, 10%, 25%. A t of 2 at 0.3 needs about 44 years. Only a large
+  failure could show. The claim to register would be "carry earns more than long stocks and bonds at equal volatility", and it failed that in development. **I
+  recommend not spending the read.** Only the owner can order it.
+
+**What he would do.** Once a month, on the last evening: update about 23 prices and curves, compute the contracts, place about 4 orders the next day (50,000 dollars). About once a week:
+move a contract that is about to expire into the next one (50 rolls a year, two trades each). Every day: check that free cash covers the margin.
+
+**What is dangerous for a beginner:**
+- **Leverage hides in the contract.** One small contract looks like a 2,000-dollar deposit and moves like 24,000 dollars of stocks. A loss is taken from the account every evening, in cash.
+- **Margin calls.** Exchanges raise the deposit exactly when markets are wild. If the cash is short, the broker closes positions at the worst moment, without asking.
+- **Jumps.** The Swiss franc rose 16% in one day in January 2015; one short micro contract cost about 2,300 dollars. Stop orders do not help against a jump.
+- **Dates.** Forgetting a roll can mean delivery: Treasury notes, currencies, gold and silver are delivered; small stock-index, crude, gas, copper and grain contracts settle in cash (from
+  memory). One must leave deliverable contracts before the first notice day. Crude oil traded below zero on 20 April 2020.
+- **Germany:** futures are open to private clients only through brokers that rule out extra payments; margin above 50,000 euro counts double at one of them
+  (`lines/futures_trend_carry/EVIDENCE.md`). Taxes and currency were not modelled.
+
+### ff_t4: carry and trend in small contracts            status: dropped as a book for the owner
+- Group:        carry, trend
+- Thesis, edge: as `ff_t1` and `ff_t2`; here only the question whether a private account can collect it.
+- Data:         `futures_proxies`, 23 of the 52 markets, 1984 to 2021; three fixed forms, three account sizes.
+- Screen:       tables above; 231 rows with idea `P2-1` to `P2-3` in `trials.csv`.
+- Reading:      a known premium that since 2009 was mostly long stocks and bonds; the small version keeps the work and the leverage and loses most of the return.
+- Verdict:      **dropped**: below 100,000 dollars rounding decides the result; at 100,000 the book matched the existing calm half and Treasuries, did not beat them, and earned nothing in 2016-21.
+- Next step:    none. It would be worth another look only with several hundred thousand dollars for this part alone, or if a cheap European fund offers carry and trend together.

@@ -1,0 +1,68 @@
+# Second pass, written 27 Dec 2026 BEFORE any figure of this pass was computed. Data cut at 2021-12-31.
+# Set used: futures_proxies (pysystemtrade files; repository GPL-3.0, price rights unclear, private research only).
+# futures_ext is NOT used (no licence).
+rules_unchanged_from_first_pass:
+  carry: "T2 V1: sign of the 63-day mean carry, month end, six classes with equal risk, inverse volatility, 10% target, lag 1"
+  trend: "T1 V1: sign of the past 12 months, month end, same sizing"
+small_account_variants:       # three, fixed
+  S1: carry alone
+  S2: trend alone
+  S3: "half carry, half trend (each at the same trailing volatility), the calm-half form"
+known_before: "the first pass showed monthly trend better than weekly (0.59 against 0.31 for 2009-21); S3 uses the monthly one
+  because the owner can run it once a month. Its result is flattered by that knowledge; the weekly mix T2 V3 is shown beside."
+sceptic_part:                 # readings of the same rule, no new rule
+  - class and side contributions; class direction against choice within the class; static average position against timing
+  - passive (long every market) per class, and equity plus bonds only
+  - by decade; the three deepest losses with dates and the classes that made them
+  - "random lists: 300 draws of 52 from the wide list with the same class counts; 300 draws of the tradable counts from the 52"
+  - costs: assumed 2/5/8 bp a side, and the source's recorded half spread plus commission per market; each doubled
+wide_list:                    # one market per underlying, at least 5 years of data to 2021, no sector, volatility or money-market contracts
+  equity: [AEX, BOVESPA, CAC, DAX, DJSTX-SMALL, DOW, EU-DIV30, EU-MID, EURO600, EUROSTX, FTSE100, FTSE250, FTSECHINAA, HANG, IBEX, KOSPI, MSCIEAFA, MSCISING, NASDAQ, NIKKEI, OMX, RUSSELL, SMI, SMI-MID, SP400, SP500, TOPIX]
+  bond: [BOBL, BONO, BTP, BTP3, BUND, BUXL, CAD10, CAD5, CH10, GILT, JGB, KR10, KR3, OAT, SHATZ, US10, US2, US20, US30, US5]
+  fx: [AUD, BRE, CAD, CHF, CLP, CNH, CZK, DX, EUR, EURCHF, GBP, GBPEUR, INR, JPY, MXP, NOK, NZD, PLN, RUR, SEK, YENEUR, ZAR]
+  metals: [COPPER, GOLD, IRON, PALLAD, PLAT, SILVER, STEEL]
+  energy: [BRENT_W, COAL, COAL-GEORDIE, CRUDE_W, ETHANOL, GASOIL, GASOILINE, GAS_US, HEATOIL]
+  ags: [CANOLA, COCOA, COCOA_LDN, COFFEE, CORN, COTTON2, FEEDCOW, LEANHOG, LIVECOW, MILK, MILLWHEAT, OATIES, OJ, REDWHEAT, RICE, ROBUSTA, SOYBEAN, SOYMEAL, SOYOIL, SUGAR11, SUGAR_WHITE, WHEAT, WHEAT_ICE]
+tradable:                     # members of the 52 with a small contract; file, currency units per point, commission a side (file or assumed)
+  # contract facts from memory: the owner must check his broker's contract list
+  equity:
+    SP500_micro: {name: "Micro E-mini S&P 500 (MES)", mult: 5, comm: 0.62}
+    NASDAQ_micro: {name: "Micro E-mini Nasdaq-100 (MNQ)", mult: 2, comm: 0.62}
+    DAX: {name: "Micro-DAX (FDXS), EUR", mult: 1, comm: 0.40, fx: EUR}
+  bond:
+    US2: {name: "2-year note, full size (ZT)", mult: 2000, comm: 1.51}
+    US5: {name: "5-year note, full size (ZF)", mult: 1000, comm: 1.51}
+    US10: {name: "10-year, a tenth (stands for Micro Ultra 10-Year, MTN)", mult: 100, comm: 0.85}
+    US20: {name: "long bond, a tenth (stands for Micro Ultra Bond, MWN)", mult: 100, comm: 0.85}
+  fx:
+    AUD_micro: {name: "M6A", mult: 10000, comm: 0.41}
+    CAD_micro: {name: "MCD", mult: 10000, comm: 0.41}
+    CHF_micro: {name: "MSF", mult: 12500, comm: 0.41}
+    EUR_micro: {name: "M6E", mult: 12500, comm: 0.41}
+    GBP_micro: {name: "M6B", mult: 6250, comm: 0.41}
+    JPY_mini: {name: "a tenth of 6J (MJY)", mult: 1250000, comm: 0.41}
+  metals:
+    GOLD_micro: {name: "MGC, 10 ounces", mult: 10, comm: 0.77}
+    SILVER: {name: "SIL, 1,000 ounces", mult: 1000, comm: 1.27}
+    COPPER-micro: {name: "MHG, 2,500 pounds", mult: 2500, comm: 1.47}
+  energy:
+    CRUDE_W_micro: {name: "MCL, 100 barrels", mult: 100, comm: 0.77}
+    GAS_US_mini: {name: "MNG, 1,000 MMBtu", mult: 1000, comm: 0.77}
+  ags:   # micro grains exist since 2025 only; cents a bushel, so 500 bushels are 5 dollars a cent
+    CORN_mini: {name: "MZC, 500 bushels", mult: 5, comm: 0.85}
+    WHEAT_mini: {name: "MZW, 500 bushels", mult: 5, comm: 0.85}
+    SOYBEAN_mini: {name: "MZS, 500 bushels", mult: 5, comm: 0.85}
+    SOYMEAL: {name: "MZM, 10 short tons", mult: 10, comm: 0.85}
+    SOYOIL: {name: "MZL, 6,000 pounds", mult: 60, comm: 0.85}
+not_used: "Micro Russell, Micro Dow, Micro Euro Stoxx (not in the 52, short files or near copies); micro Bitcoin and Ether
+  (file from 2017-12 and 2021-02, no class of their own); micro yield contracts (no history in the set); micro gasoline and heating oil (thin)"
+accounts_usd: [25000, 50000, 100000]
+contract_value: "headline: each contract is worth what it was worth at the end of 2021, in every year (today's problem of size
+  put on all of history); beside it: the prices of the time, where old contracts look smaller than they are now"
+costs_small: "recorded half spread (points) plus commission per contract and side, two sides at each roll; doubled beside"
+margin: "assumption: 5 daily standard deviations of the contract (60-day), not a quoted margin"
+calm_half: "half momentum, half calm, reset monthly; 2008-03 to 2021 with the draft's filtered momentum book; from 1984 with the
+  published winners (top tenth, 1% a year cost, filter turn_out) as stand-in; calm: existing, S3 at 25/50/100, S3 unrounded,
+  S3 on 52 markets, 10-year Treasuries, gold, T-bills"
+crash_months: {1987-10: [1987-10-01, 1987-10-31], 2000-2002: [2000-03-24, 2002-10-09], 2008-09..2009-02: [2008-09-01, 2009-02-28],
+  2018-Q4: [2018-10-01, 2018-12-31], 2020-02..03: [2020-02-01, 2020-03-31]}
