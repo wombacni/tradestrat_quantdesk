@@ -21,7 +21,7 @@ locked_end: 2026-12-24
 replication: []
 benchmark: "a strict reader for recognition; for forecasts a plain break of the 20-bar extreme without a pattern, the coin's own usual share, zones moved to random distances, and random charts of the same bars; for money the other coins of the same size class after costs"
 factors: []
-headline: walk_forward
+headline: grid_average
 grid: {}
 costs: {bps: 10, borrow_bps: 0, financing_spread: 0.025}
 cash: zero
