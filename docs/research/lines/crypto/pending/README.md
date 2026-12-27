@@ -1,4 +1,7 @@
-# Pending before the freeze of the crypto plans
+# Points that waited during the crypto programme
+
+**State, 27 Dec 2026, after all three runs: the code fixes are applied** (section "Applied after the runs" at the end). The text before it is
+the record of how each point was found; "not applied" there means at that time.
 
 Found on 26 Dec 2026 while the noise checks were running. Nothing here is applied to hashed code.
 
@@ -62,3 +65,38 @@ git apply docs/research/lines/crypto/pending/amendment_swaps.patch
     - memory: one process holds 15 GB at the search. Build the raw bars for the network only when a fit or the clusters need them;
     - `describe.importance` compares the forecast of five seeds with one of seed 1 that saw dealt inputs. It has to compare seed 1 with seed 1. The table
       `importance.csv` of the run is wrong for M2 and MF because of it; the right one is `recheck/importance_seed1.csv`.
+
+## Applied after the runs (27 Dec 2026)
+
+The results are final. No test was run again and no figure of a result file was touched. The fixes are for future use.
+
+| Point | What was done | Test |
+|---|---|---|
+| 1 | `hs_fix.patch` applied to `tables.py` | `test_spreads_lie_on_the_hourly_coins_when_one_never_clears_the_floor` |
+| 2 | A coin without a spread estimate is never eligible, with or without the volume filters, new listings (K3) included. The floor of 0.5 bp alone no longer counts as an estimate. On the tables of the runs no coin-day was concerned | `test_a_coin_without_a_spread_is_never_eligible`, `test_the_floor_alone_is_no_estimate_of_a_spread` |
+| 3 | The table `near` is out of the builder, the loader and the map's coverage. The empty file in the store stays where it is; it is part of the data version | `test_the_depth_is_that_within_one_percent` |
+| 8, 9 | The builder reads `config/token_swaps.yaml` and splits the coins itself (bars, 5-minute bars, spreads, trades by size). The loader refuses tables in which a price moves more than threefold between two traded bars, unless the move is listed there as real. `--apply` is no longer needed after a rebuild | `test_the_builder_splits_a_listed_swap_and_the_loader_refuses_an_unlisted_one`, `test_the_builder_cuts_as_the_patch_of_the_first_tables_did` |
+| 12, 14 | `finds_that_pass` answers "none" where nothing was confirmed. The finishing script stays as the record of how the run was completed; it refuses the new code | `test_the_run_ends_when_nothing_of_the_search_is_confirmed` |
+| 14 | `describe.importance` compares seed 1 with seed 1. The table of the run stays as it was written; the right one for the two networks is `recheck/importance_seed1.csv` | `test_the_importance_of_a_network_compares_seed_one_with_seed_one` |
+| found at the gate | The map's short level kept some tables in a cache keyed by `id()`, which `tests/test_cache_identity.py` forbids. The key is now a name. The results are not concerned: every array used as a key lived as long as the cache itself | `tests/test_cache_identity.py` |
+
+**Checked on the real raw files** (development years only): for the five coins the new builder gives the bars, 5-minute bars and trades by size that lie in the store.
+The loader's check passes on the store's tables and takes about 10 seconds.
+
+**Code states**
+
+| | Of the runs | Now |
+|---|---|---|
+| `crypto_map` | `070393d3ac8d` | `41702e74fa4f` |
+| `crypto_models` (fits) | `7eb950ff3371` (`a6a8ae4c58`) | `dea37b9cbeab` (`b6fbe5e831`) |
+| `crypto_engine` | `584e49afff84` | `8d64b869b7e8` |
+
+The noise checks in the store belong to the old states. `--stage run` was tried for all three and refuses: "the noise check belongs to other code or settings: run it
+again". A new version of any of the three needs its own plan, a full noise check (5 to 30 hours) and a freeze.
+
+**Still open**
+
+- **A swap in the made-up markets.** They are made as finished tables and never pass the builder, so a halt with a change of units there would test nothing. A useful trap
+  has to write made-up archive files and send them through `tables.py`. The loader's refusal covers the fault meanwhile.
+- **Memory of the models' run:** one process holds 15 GB at the search. Not changed.
+- **Before any read of 2025 and 2026** the scan has to run on the files of those years (point 10).

@@ -698,10 +698,36 @@ def test_the_book_of_a_find_meets_what_a_models_book_must_meet(grid, monkeypatch
                      + [{"rule": "M0 24h", "kind": "model", "pays": True, "adds": True},
                         {"rule": "falls", "kind": "cluster"} | pipeline.NO_BOOK])
     assert pipeline.finds_that_pass(t) == ["feature 0", "cluster 0"]
+    models_alone = t.loc[t["kind"] == "model", ["rule", "kind", "pays", "adds"]]
+    assert pipeline.finds_that_pass(models_alone) == []        # nothing confirmed: no such column
     alone = pd.DataFrame({"name": ["cluster 3 24h"], "kind": "cluster"})       # no feature found
     assert pipeline.features_among(alone) == []
     both = pd.concat([alone, pd.DataFrame({"kind": ["feature"] * 2, "feature": ["b", "a"]})])
     assert pipeline.features_among(both) == ["a", "b"]
+
+
+def test_the_run_ends_when_nothing_of_the_search_is_confirmed(world, tmp_path, monkeypatch):
+    """The real run stopped here: its noise check had never gone this way."""
+    confirm = search.confirm
+    monkeypatch.setattr(search, "confirm", lambda *a: confirm(*a).assign(confirmed=False))
+    got = pipeline.everything(world, tmp_path / "results", tmp_path / "store", "made up", 50,
+                              seeds=1, device="cpu", say=lambda *_: None)
+    assert got["confirmed"] == [] and got["falsifiers"]["finds_signals_of_its_own"]
+    books = pd.read_csv(tmp_path / "results" / "books.csv")
+    assert set(books["kind"]) == {"model"} and "book_holds" not in books
+    assert {"models.csv", "uses.csv", "importance.csv"} <= {
+        p.name for p in (tmp_path / "results").iterdir()}
+
+
+def test_the_importance_of_a_network_compares_seed_one_with_seed_one(grid, table):
+    """Inputs that were not changed cost nothing, whatever the other seeds say."""
+    rng = np.random.default_rng(0)
+    one, other = (rng.normal(0, 1, (len(table.m), 3)).astype(np.float32) for _ in range(2))
+    f = walk.Forecasts(z={"yearly": {"M2": (one + other) / 2, "M0": other}},
+                       seeds={"yearly": {("M2", 1): one, ("M2", 2): other}},
+                       mixed={"M2": {"market": one}, "M0": {"market": other}})
+    got = describe.importance(grid, table, f, None)
+    assert len(got) == 6 and (got["lost"] == 0).all() and np.isfinite(got["spread"]).all()
 
 
 def test_a_cluster_becomes_a_book_of_its_coins(grid, table):
@@ -1040,13 +1066,14 @@ def test_the_noise_check_has_the_plans_panels():
 
 
 # -------------------------------------------------------------------------------------- refusals
-def test_the_run_refuses_without_a_frozen_plan(monkeypatch):
+def test_the_run_refuses_without_a_frozen_plan(monkeypatch, tmp_path):
     def opened(*a, **k):
         raise AssertionError("data was opened")
     monkeypatch.setattr(run_models.tables, "load", opened)
     from bench import prereg
 
-    with pytest.raises(prereg.PreregError):
+    monkeypatch.setattr(prereg, "frozen_path", lambda: tmp_path / "frozen.csv")   # as before it
+    with pytest.raises(prereg.PreregError, match="not frozen"):
         run_models.main(["--stage", "run"])
 
 

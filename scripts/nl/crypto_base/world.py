@@ -177,7 +177,7 @@ def to_days(b: Bars) -> Bars:
                 None if b.outage is None else b.outage[ends], b.continued)
 
 
-LEVEL_TABLES = ("oi", "ls_all", "ls_top", "depth", "near")          # a value at a time, not a sum
+LEVEL_TABLES = ("oi", "ls_all", "ls_top", "depth")          # a value at a time, not a sum
 
 
 # ------------------------------------------------------------------------------------ world
@@ -213,10 +213,13 @@ class World:
 # --------------------------------------------------------------------------------- universe
 @dataclass
 class Universe:
-    """Day x coin, what is known at the midnight that ends day d. ``cls`` -1: below the floor."""
+    """Day x coin, what is known at the midnight that ends day d. ``cls`` -1: below the floor.
+    ``priced``: there is an estimate of the spread at that moment. A coin without one is never
+    eligible, with or without the filters, since its trades would be charged no spread."""
 
     eligible: np.ndarray
-    before_flags: np.ndarray
+    before_flags: np.ndarray           # rules 1 to 3 alone: the builder asks before spreads exist
+    priced: np.ndarray
     flagged: np.ndarray
     cls: np.ndarray
     beta: np.ndarray
@@ -338,7 +341,8 @@ def _universe(w: World, b: Bars, pre: tuple, cls_asset: np.ndarray) -> Universe:
     cls = np.where(ok, cls_asset[-size:][:, b.asset], -1).astype(np.int8)
     corr, move, hour = hour_statistics(b, volume)
     flagged = _flags(d, ok, cls, corr)
-    el = ok & ~flagged
+    priced = np.isfinite(b.hs[23::24][:size])
+    el = ok & priced & ~flagged
     r4 = four_hour_returns(b)
     force = np.vstack([np.zeros((1, b.n), dtype=bool), el[:-1]]).repeat(6, axis=0)
     with np.errstate(invalid="ignore"):
@@ -352,7 +356,7 @@ def _universe(w: World, b: Bars, pre: tuple, cls_asset: np.ndarray) -> Universe:
     shape = (size, b.n)
     o = CONFIG["order"]
     return Universe(
-        el, ok, flagged, cls, slopes(r4, market, ends),
+        el, ok, priced, flagged, cls, slopes(r4, market, ends),
         slopes(r4, r4[:, btc], ends) if btc >= 0 else np.ones(shape, np.float32),
         pd.DataFrame(daily).rolling(30, min_periods=30).std().to_numpy(np.float32) * np.sqrt(365),
         1.4826 * move, 1.4826 * rolling_median(np.abs(daily), 30, 30), hour, volume,
@@ -369,7 +373,7 @@ def universe(w: World, with_flagged: bool = False) -> dict[str, Universe]:
         w.universe = {b.market: _universe(w, b, pre[b.market], cls) for b in w.markets()}
     if not with_flagged:
         return w.universe
-    return {k: replace(u, eligible=u.before_flags) for k, u in w.universe.items()}
+    return {k: replace(u, eligible=u.before_flags & u.priced) for k, u in w.universe.items()}
 
 
 def day_of(rows: np.ndarray, minutes: int) -> np.ndarray:

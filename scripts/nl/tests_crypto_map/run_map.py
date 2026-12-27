@@ -148,13 +148,6 @@ def spreads(w: wd.World, most: int = 400) -> dict:
         t = pd.DataFrame(rows, columns=["class", "charged", "abdi_ranaldo", "corwin_schultz"])
         out[b.market] = {BASE["classes"]["names"][int(k)]: {**g.median().to_dict(), "days": len(g)}
                          for k, g in t.groupby("class")}
-        near = b.more.get("near")
-        if near is not None:
-            share = x.order / near[23::24]
-            ok = x.eligible & np.isfinite(share)
-            out[b.market]["order_over_depth_within_0.2%"] = {
-                n: float(np.median(share[ok & (x.cls == g)])) for g, n in enumerate(
-                    BASE["classes"]["names"]) if (ok & (x.cls == g)).any()}
     return out
 
 

@@ -763,13 +763,14 @@ def test_a_book_goes_through_the_bench(world):
 
 
 # ---------------------------------------------------------------------------------- refusals
-def test_the_run_refuses_without_a_frozen_plan(monkeypatch):
+def test_the_run_refuses_without_a_frozen_plan(monkeypatch, tmp_path):
     def opened(*a, **k):
         raise AssertionError("data was opened")
     monkeypatch.setattr(run_map.tables, "load", opened)
     from bench import prereg
 
-    with pytest.raises(prereg.PreregError):
+    monkeypatch.setattr(prereg, "frozen_path", lambda: tmp_path / "frozen.csv")   # as before it
+    with pytest.raises(prereg.PreregError, match="not frozen"):
         run_map.main(["--stage", "run"])
 
 

@@ -186,10 +186,11 @@ class Run:
             r = r[near[r] == 0]
         return r
 
-    def readings(self, m: Month, c: Cell, r: np.ndarray, use, back=None) -> list[np.ndarray]:
-        own = use is not None
-        use = m.use if use is None else use
-        key = ("rd", c.h, back, id(use) if own else 0, len(r))
+    def readings(self, m: Month, c: Cell, r: np.ndarray, use, back=None, own: str = ""
+                 ) -> list[np.ndarray]:
+        """``own``: name of the cell's own pool of coins, "" for all eligible ones."""
+        use = use if own else m.use
+        key = ("rd", c.h, back, own, len(r))
 
         def make():
             f, cls, beta, k = m.f(c.h)[r], m.cls[r], m.beta[r], use[r]
@@ -202,13 +203,13 @@ class Run:
         got = m.keep(key, make)
         return [got[x] for x in (*c.readings, "e_vol")]
 
-    def sort(self, m: Month, c: Cell, r, top, bottom, use, back=None, own=False) -> None:
+    def sort(self, m: Month, c: Cell, r, top, bottom, use, back=None, own: str = "") -> None:
         """Top and bottom groups at the decisions ``r``: every side after costs, day by day."""
         cost, cls = m.cost(c.h)[r], m.cls[r]
         rows = m.rows[r]
         unit = self.unit(rows)
         fit = use[r]
-        *readings, by_vol = self.readings(m, c, r, use if own else None, back)
+        *readings, by_vol = self.readings(m, c, r, use, back, own)
         x = np.where(fit & np.isfinite(by_vol), by_vol, np.nan)
         diff = _row_mean(x, top) - _row_mean(x, bottom)
         self.vol[c.name].add(unit, diff)
@@ -339,7 +340,7 @@ class Run:
             self.sort(m, c, r, *outer(("past", n), m.past(n), m.use), m.use)
         for c in by["B1"]:
             n, use = c.of["n"], m.without_btc()
-            self.sort(m, c, r, *outer(("imb", n), m.imbalance(n), use), use, back=n, own=True)
+            self.sort(m, c, r, *outer(("imb", n), m.imbalance(n), use), use, back=n, own="no_btc")
         if by["B6"] or by["B7"]:
             drawn = self.drawn(m)
         for c in by["B6"]:
@@ -350,7 +351,7 @@ class Run:
             use = m.keep("depth_use", lambda x=x, late=late: m.use & drawn & np.isfinite(x)
                          & np.asarray(late)[:, None])
             self.sort(m, c, r, *outer("depth", x, use), use, back=bars(C["B6"]["back"], "short"),
-                      own=True)
+                      own="depth")
         for c in by["B7"]:
             n = c.of["n"]
             if "net" not in m.t:                             # no trades by size on perpetuals
@@ -358,7 +359,7 @@ class Run:
             x = by_size(*(m.total(k, n) for k in ("net", "vol", "net10", "vol10", "net100",
                                                   "vol100")), m.cls == LARGE)
             use = m.keep("size_use", lambda x=x: m.without_btc() & drawn & np.isfinite(x))
-            self.sort(m, c, r, *outer("size", x, use), use, back=n, own=True)
+            self.sort(m, c, r, *outer("size", x, use), use, back=n, own="size")
 
     def drawn(self, m: Month) -> np.ndarray:
         year, out = m.times.year.to_numpy(), np.zeros(m.use.shape, dtype=bool)

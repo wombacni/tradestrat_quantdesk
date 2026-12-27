@@ -462,7 +462,8 @@ def listings(b: Bench, perp: wd.Bars | None, after: int) -> tuple[np.ndarray, np
         new = ~d.continued if d.continued is not None else np.ones(d.n, dtype=bool)
         for i in np.flatnonzero(new & (d.first > 0) & (d.first < len(d.times))):
             t = d.first[i] + after - 1
-            if t < len(d.times) and np.median(d.quote[d.first[i]: t + 1, i]) >= floor:
+            if t < len(d.times) and np.isfinite(d.hs[t, i]) and np.median(
+                    d.quote[d.first[i]: t + 1, i]) >= floor:                 # and has a spread
                 rows.append(t)
                 cols.append(i)
         return np.array(rows, dtype=int), np.array(cols, dtype=int)

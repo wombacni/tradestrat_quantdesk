@@ -2,7 +2,10 @@
 
 A swap changes the unit of a price (1,000 old tokens become one new one) under an unchanged symbol.
 The builder starts a new coin after a hole of more than five days; five swaps came back after about
-four, so the change of units stood in the tables as a price move. This script treats each case of
+four, so the change of units stood in the tables as a price move. Since 27 December 2026 the builder
+reads the list itself, and the loader refuses tables with a jump that nobody has looked at (it uses
+``scan`` of this file). ``--apply`` is how the tables of that day were corrected and is only for
+tables that an older builder made. It treats each case of
 ``config/token_swaps.yaml`` as the builder treats a longer hole: the coin ends at its last trade,
 and a new one (segment + 1) starts at the first trade after it. No return, signal window or outcome
 spans the swap, and the 30 days of history start again.
@@ -15,8 +18,7 @@ spans the swap, and the 30 days of history start again.
 ``--apply`` writes every new table to a folder beside the old ones and compares both; only then
 the originals are moved, unchanged, to ``dev_before_swaps_<date>`` and the new ones take their
 place. The manifest ``swaps.json`` holds the cases, the hash of every file before and after and both
-data versions. It has to be applied again after any rebuild of the tables (``run_map.py --stage
-tables``).
+data versions.
 """
 
 from __future__ import annotations
@@ -83,13 +85,13 @@ def fine_names(folder: Path, market: str) -> list[str]:
 
 
 # ------------------------------------------------------------------------------------- the scan
-def scan(folder: Path, fold: float = 3.0) -> pd.DataFrame:
+def scan(folder: Path, fold: float = 3.0, grids: tuple = (60, 5)) -> pd.DataFrame:
     """Every place where a coin's first price after a bar lies more than ``fold`` times away from
     its last price before it, on hourly and 5-minute bars. Inside running trade the two are next to
     each other, whatever happens inside a bar, so crashes such as LUNA in May 2022 do not show."""
     out, coins = [], coin_table(folder)
     for m in START:
-        for minutes in (60, 5):
+        for minutes in grids:
             where = folder / f"{m}_{minutes}"
             if not (where / "close.npy").exists():
                 continue

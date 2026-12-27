@@ -166,19 +166,21 @@ def uses(j: ev.Judge) -> pd.DataFrame:
 
 def importance(g: Grid, t, f, j: ev.Judge) -> pd.DataFrame:
     """How much of the neutral spread at 00:00 UTC is lost when one group of inputs comes from
-    another coin (fits of January)."""
+    another coin (fits of January). The dealt inputs of a network went through seed 1 alone, so its
+    own forecast is that of seed 1 as well, not the mean of the seeds."""
     out = []
     for m, groups in f.mixed.items():
+        own = f.seeds.get("yearly", {}).get((m, 1), f.z["yearly"][m])
         for c, h in enumerate(HOURS):
             k = g.moments(24)
-            whole = t.spread(f.z["yearly"][m][:, c], g.use.shape)[k]
+            whole = t.spread(own[:, c], g.use.shape)[k]
             k = k[np.isfinite(whole).any(axis=1)]
             use, e = g.use[k], g.eb[h][k]
             takes = ev.usual_takes(g, k, use)
 
             def value(z, k=k, use=use, e=e, takes=takes):
                 return _mean(ev.spread(g, k, ev.neutral(z, use, takes), e).x)
-            full = value(t.spread(f.z["yearly"][m][:, c], g.use.shape)[k])
+            full = value(t.spread(own[:, c], g.use.shape)[k])
             for name, z in groups.items():
                 got = value(t.spread(z[:, c], g.use.shape)[k])
                 out.append({"model": m, "horizon": h, "group": name, "spread": full,

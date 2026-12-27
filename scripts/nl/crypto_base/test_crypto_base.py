@@ -185,6 +185,119 @@ def test_tables_from_the_archive(store):
     assert tables.version() == tables.version()
 
 
+def test_spreads_lie_on_the_hourly_coins_when_one_never_clears_the_floor(store):
+    """``load`` leaves such a coin out; the table of spreads must keep its row, without a value."""
+    for path in (store / "ext" / "crypto_archive" / "raw").rglob("ETHUSDT-1h-*.zip"):
+        with zipfile.ZipFile(path) as z:
+            t = pd.read_csv(z.open(z.namelist()[0]), header=None, dtype=str)
+        head = t.iloc[0, 0] == "open_time"
+        t = t.iloc[1:] if head else t
+        t = t.apply(pd.to_numeric)
+        t[[5, 7, 9, 10]] *= 1e-6                                   # volumes: far below the floor
+        t.columns = list(_klines("2022-04-01", 1, 60, 1.0).columns)
+        path.write_bytes(_zip(t, header=head))
+    quiet = {"say": lambda x: None, "processes": 1}
+    tables.build_bars(**quiet)
+    for _ in range(2):                                # the second time over old spreads
+        tables.build_fine(**quiet)
+        for m in ("spot", "um"):
+            coins = tables.coin_table().query("market == @m")["coin"].tolist()
+            hs = np.load(tables.folder() / f"{m}_60" / "hs.npy")
+            assert len(hs) == len(coins)
+            with_spread = [n for n, x in zip(coins, hs, strict=True) if np.isfinite(x).any()]
+            assert with_spread == tables.fine_coins(m) and "ETHUSDT/ETH/0" not in with_spread
+        w = tables.load("2024-12-31")
+        assert "ETHUSDT/ETH/0" not in w.spot.names
+        assert np.isfinite(w.spot.hs[w.spot.last, np.arange(w.spot.n)]).all()
+
+
+def _swapped(store, factor: float) -> dict:
+    """Spot ETH comes back on 30 April after four days, in another unit. Returns
+    the case as the list holds it."""
+    last, back = pd.Timestamp("2022-04-26 03:00"), pd.Timestamp("2022-04-30 05:00")
+    files = sorted(p for p in (store / "ext" / "crypto_archive" / "raw").rglob("ETHUSDT-*.zip")
+                   if "spot" in p.parts)                             # 1h first, April first
+    unit = None
+    for path in files:
+        with zipfile.ZipFile(path) as z:
+            t = pd.read_csv(z.open(z.namelist()[0]), header=None)
+        end = pd.to_datetime(t[0], unit="ms") + pd.Timedelta(
+            minutes=60 if "-1h-" in path.name else 5)
+        new = end > back - pd.Timedelta(hours=1)
+        if unit is None:                      # so that the first price after is ``factor`` times
+            unit = factor * t.loc[end == last, 4].item() / t.loc[end == back, 1].item()
+        t[[1, 2, 3, 4]] = t[[1, 2, 3, 4]].mul(np.where(new, unit, 1.0), axis=0)
+        t[[5, 9]] = t[[5, 9]].div(np.where(new, unit, 1.0), axis=0)
+        t = t[(end <= last) | new]
+        t.columns = list(_klines("2022-04-01", 1, 60, 1.0).columns)
+        path.write_bytes(_zip(t, header=False))
+    return {"market": "spot", "coin": "ETHUSDT/ETH/0", "last": str(last), "back": str(back),
+            "factor": factor, "source": "made up"}
+
+
+def test_the_builder_splits_a_listed_swap_and_the_loader_refuses_an_unlisted_one(store,
+                                                                                 monkeypatch):
+    from crypto_base.tables import swaps
+
+    quiet, case = {"say": lambda x: None, "processes": 1}, _swapped(store, 100.0)
+    told = {"cases": [], "fold": 3, "moves": []}
+    monkeypatch.setattr(swaps, "config", lambda: told)
+    tables.build_bars(**quiet)
+    with pytest.raises(SystemExit, match="price jump.*ETHUSDT/ETH/0"):
+        tables.load("2024-12-31", fine=False)
+    with pytest.raises(SystemExit, match="price jump"):               # nor are spreads cut from it
+        tables.build_fine(**quiet)
+    told["moves"] = [{"market": "spot", "coin": case["coin"], "back": case["back"]}]
+    assert case["coin"] in tables.load("2024-12-31", fine=False).spot.names     # looked at, real
+
+    told.update(moves=[], cases=[case])
+    tables.build_bars(**quiet)
+    tables.build_fine(**quiet)
+    w = tables.load("2024-12-31")
+    b = w.spot
+    old, new = b.names.index("ETHUSDT/ETH/0"), b.names.index("ETHUSDT/ETH/1")
+    assert b.asset[old] == b.asset[new] and b.continued[new] and not b.continued[old]
+    assert b.times[b.last[old]] == pd.Timestamp(case["last"])
+    assert b.times[b.first[new]] == pd.Timestamp(case["back"])
+    assert np.nanmax(np.abs(b.past(24 * 5))) < 0.5                    # no return spans the swap
+    five = w.fine_spot
+    a = five.load(0, len(five.times))["trades"][:, [five.names.index(b.names[i])
+                                                    for i in (old, new)]] > 0
+    assert five.times[np.flatnonzero(a[:, 0])[-1]] == pd.Timestamp(case["last"])
+    assert five.times[np.argmax(a[:, 1])] == pd.Timestamp(case["back"]) - pd.Timedelta(minutes=55)
+    assert "ETHUSDT/ETH/1" not in w.um.names                         # listed for spot alone
+
+    # trades by size come by symbol: each coin leaves the rows of the other alone
+    cut = tables.beyond_swap("spot")
+    assert not a[cut["ETHUSDT/ETH/0"], 0].any() and not a[cut["ETHUSDT/ETH/1"], 1].any()
+    assert a[: cut["ETHUSDT/ETH/0"].start, 0].any() and tables.beyond_swap("um") == {}
+    told["cases"] = [case | {"factor": 10.0}]
+    with pytest.raises(SystemExit, match="do not show the swap"):
+        tables.build_bars(**quiet)
+
+
+def test_the_builder_cuts_as_the_patch_of_the_first_tables_did(store, monkeypatch, tmp_path):
+    """Hourly bars, 5-minute bars, spreads and lists: the same, bit for bit."""
+    from crypto_base.tables import swaps
+
+    quiet, case = {"say": lambda x: None, "processes": 1}, _swapped(store, 100.0)
+    told = {"cases": [], "fold": 3, "moves": []}
+    monkeypatch.setattr(swaps, "config", lambda: told)
+    with monkeypatch.context() as m:
+        m.setattr(tables, "refuse_jumps", lambda fine: None)          # as the first builder was
+        tables.build_bars(**quiet)
+        tables.build_fine(**quiet)
+    swaps.apply(tables.folder(), {"before": tables.version(), "cases": [case]}, "2026-01-01",
+                lambda *_: None)
+    patched = tables.version()
+    tables.folder().rename(tmp_path / "patched")
+    tables.folder().mkdir()
+    told["cases"] = [case]
+    tables.build_bars(**quiet)
+    tables.build_fine(**quiet)
+    assert tables.version() == patched
+
+
 def test_an_unfinished_download_is_refused(store):
     next((store / "ext" / "crypto_archive" / "raw").rglob("ETHUSDT-1h-2022-05.zip")).unlink()
     with pytest.raises(SystemExit, match="wait for the download"):
@@ -278,6 +391,23 @@ def test_a_loud_new_listing_gets_a_spread_although_it_never_clears_the_floor():
     w.universe = {}
     assert not wd.universe(w)["spot"].before_flags[:, i].any()
     assert i in tables.wanted_coins(w)["spot"]
+
+
+def test_the_depth_is_that_within_one_percent(tmp_path, monkeypatch):
+    """The archive has no band closer to the price; no table claims one."""
+    path = tmp_path / "AUSDT-bookDepth-2023-01-01.parquet"
+    ends = tables.grid("um", 5)[320000:320002]
+    t = pd.DataFrame([(e, p, 3.0 if p == -1.0 else 1.0) for e in ends for p in (-5.0, -1.0, 1.0,
+                                                                                5.0)],
+                     columns=["bar_end", "percentage", "notional"])
+    monkeypatch.setattr(tables.ca, "reduced_path", lambda *_: path)
+    for rows, known in ((t, True), (t[t["percentage"].abs() > 1], False)):
+        rows.to_parquet(path)
+        _, _, got = tables._drawn(("bookDepth", "um", 0, [{"key": "x"}]))
+        assert (got is not None) is known
+        if known:
+            assert set(got) == {"depth"} and np.nanmax(got["depth"]) == 0.5
+    assert "near" not in wd.LEVEL_TABLES
 
 
 def test_the_drawn_list_is_that_of_the_tables(store):
@@ -513,6 +643,34 @@ def test_an_odd_trade_size_is_looked_at_in_the_small_class_alone():
     after = wd.universe(w)["spot"]
     assert after.before_flags[day, picks].all()
     assert after.flagged[day, picks].tolist() == [False, False, True]
+
+
+def test_a_coin_without_a_spread_is_never_eligible():
+    """Its trades would be charged no spread. The rules before the filters do not ask for one: the
+    builder needs them before there are spreads."""
+    def world():
+        return fake.world(5, coins=60, start="2020-01-01", end="2020-04-30", traps=())
+    w = world()
+    before = wd.universe(w)["spot"]
+    day = 100
+    i, j = np.flatnonzero(before.eligible[day])[:2]
+    assert before.priced[before.eligible].all()
+    w = world()
+    w.spot.hs[:, i] = np.nan                                    # never
+    w.spot.hs[24 * day: 24 * day + 24, j] = np.nan              # on one day
+    for flagged in (False, True):
+        u = wd.universe(w, with_flagged=flagged)["spot"]
+        assert not u.eligible[:, i].any() and u.before_flags[day, i]
+        assert not u.eligible[day, j] and u.eligible[day - 1, j] and u.eligible[day + 1, j]
+    assert i in tables.wanted_coins(w)["spot"]
+
+
+def test_the_floor_alone_is_no_estimate_of_a_spread():
+    daily = np.array([[np.nan, 0.001], [np.nan, np.nan]])
+    recent = np.array([[np.nan, np.nan], [0.00001, np.nan]])
+    got = costs.charged(daily, recent, np.array([0, 1]))
+    assert np.isnan(got[0, 0]) and got[1, 0] == pytest.approx(0.00005)
+    assert got[:, 1] == pytest.approx([0.001, 0.001])
 
 
 def test_only_assets_that_ever_clear_the_floor_are_kept():

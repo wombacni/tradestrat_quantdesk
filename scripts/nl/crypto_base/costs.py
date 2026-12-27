@@ -90,10 +90,12 @@ def day_values(gap, o, h, lo, c, per: int = 288, high_low: bool = HS["use_high_l
 
 def charged(daily: np.ndarray, recent: np.ndarray, day: np.ndarray) -> np.ndarray:
     """The larger of the median of the last 30 ended days and the value of the last 12 ended bars.
-    ``daily``: day x coin. ``recent``: signal rows x coin. ``day``: last ended day of each row."""
+    ``daily``: day x coin. ``recent``: signal rows x coin. ``day``: last ended day of each row. NaN
+    where neither is known: the floor alone is no estimate, and such a coin is not eligible."""
     med = pd.DataFrame(daily).rolling(HS["days"], min_periods=1).median().to_numpy()
     out = np.where(day[:, None] >= 0, med[np.maximum(day, 0)], np.nan)
-    return np.fmax(np.fmax(out, recent), HS["floor_bps"] / 1e4).astype(np.float32)
+    known = np.fmax(out, recent)
+    return np.maximum(known, HS["floor_bps"] / 1e4).astype(np.float32)        # NaN stays NaN
 
 
 def last_bars(gap: np.ndarray, n: int = HS["last_bars"]) -> np.ndarray:

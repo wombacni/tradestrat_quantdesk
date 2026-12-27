@@ -244,7 +244,10 @@ NO_BOOK = {"warning_only": True, "book_holds": False, "pays": False, "adds": Fal
 
 def finds_that_pass(books: pd.DataFrame) -> list[str]:
     """Confirmed features and clusters whose book meets what is asked of a model's book (both
-    readings, best year, size classes, equally volatile coins), beats its classes and adds alpha."""
+    readings, best year, size classes, equally volatile coins), beats its classes and adds alpha.
+    Where nothing was confirmed the table holds models alone and none of a find's columns."""
+    if "book_holds" not in books:
+        return []
     own = books[books["kind"].isin(["feature", "cluster"])]
     return own.loc[own[["book_holds", "pays", "adds"]].eq(True).all(axis=1), "rule"].tolist()
 

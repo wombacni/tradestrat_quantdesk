@@ -1005,8 +1005,10 @@ def test_the_locked_years_are_refused():
 def test_a_run_needs_a_frozen_plan_rulings_and_a_noise_check(tmp_path, monkeypatch):
     from bench import prereg
 
-    with pytest.raises(prereg.PreregError):
-        run_engine.main(["--stage", "run"])
+    with monkeypatch.context() as m:
+        m.setattr(prereg, "frozen_path", lambda: tmp_path / "frozen.csv")         # as before it
+        with pytest.raises(prereg.PreregError, match="not frozen"):
+            run_engine.main(["--stage", "run"])
     monkeypatch.setattr(prereg, "require_frozen", lambda _: (None, None))
     monkeypatch.setitem(CONFIG["open_points"], "O99", {"ruling": "", "now": "x"})
     with pytest.raises(SystemExit, match="not ruled"):

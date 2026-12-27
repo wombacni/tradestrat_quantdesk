@@ -1,6 +1,6 @@
 # Checklist: freeze the three crypto plans, then run
 
-Prepared 26 December 2026, 19:30. Nothing here has been done.
+Prepared 26 December 2026, 19:30. **All done by 27 December 2026.** Kept as the record; what differed (token swaps, the second freeze, the models' stop) is in [`README.md`](README.md).
 
 ## What the gates look at
 
@@ -76,7 +76,7 @@ Not `python -m bench.prereg freeze-all`: it would freeze every plan of the desk 
 
 ## 4. After the runs
 
-- [ ] Knowledge-base entry for each result folder (`tests/test_knowledge_base.py` fails without) and a line in `CHANGELOG.md`.
-- [ ] Engine report: tests of S6 as "no power"; the run's own `found_with_80` beside every "not shown"; geometry without any claim about markets.
-- [ ] Count of missing spreads in every report (S1).
-- [ ] Apply `hs_fix.patch`; add "a coin without a spread is not eligible" to `world.py` with a test; take `near` out of `tables.py` and `run_map.py`. This changes all three code hashes.
+- [x] Knowledge-base entry for each result folder (`tests/test_knowledge_base.py` fails without) and a line in `CHANGELOG.md`.
+- [x] Engine report: tests of S6 as "no power"; the run's own `found_with_80` beside every "not shown"; geometry without any claim about markets.
+- [x] Count of missing spreads in every report (S1).
+- [x] Apply `hs_fix.patch`; add "a coin without a spread is not eligible" to `world.py` with a test; take `near` out of `tables.py` and `run_map.py`. This changes all three code hashes.

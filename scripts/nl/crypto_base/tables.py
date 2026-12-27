@@ -35,6 +35,7 @@ from .world import Bars, World, day_of, forward_fill, universe
 
 sys.path.insert(0, str(ROOT / "scripts" / "data"))
 import crypto_archive as ca  # noqa: E402
+import crypto_swaps as swaps  # noqa: E402
 
 START = {"spot": pd.Timestamp("2017-08-01"), "um": pd.Timestamp("2020-01-01")}
 FIELDS = ("open", "high", "low", "close", "quote", "buy", "trades")
@@ -116,15 +117,39 @@ def coin_name(symbol: str, asset: str, segment: int, cfg: dict) -> str:
     return base if joined(base, cfg) and not segment else f"{symbol}/{base}/{segment}"
 
 
-def split_coins(f: pd.DataFrame, cfg: dict) -> list[tuple[str, str, pd.DataFrame]]:
-    """(coin, asset, bars) for each identity in a prepared series: no return ever crosses two."""
+def at_swap(name: str, g: pd.DataFrame, cases: list[dict]) -> list[tuple[str, pd.DataFrame]]:
+    """A listed token swap (``config/token_swaps.yaml``) changed the unit of the price after a halt
+    too short to start a new coin: the coin ends there and a new one (segment + 1) starts, as after
+    a longer hole. Refuses bars that cover the halt and do not show it as listed."""
+    for c in (c for c in cases if c["coin"] == name):
+        last, back = pd.Timestamp(c["last"]), pd.Timestamp(c["back"])
+        on = g[g["trades"] > 0]
+        old, new = on[on["bar_end"] < back], on[on["bar_end"] >= back]
+        if old.empty or new.empty:                 # the files end before it, or start after it
+            return [(name, g)]
+        ratio = float(new["open"].iloc[0]) / float(old["close"].iloc[-1])
+        if (old["bar_end"].iloc[-1], new["bar_end"].iloc[0]) != (last, back) or abs(
+                ratio / c["factor"] - 1) > 0.01:
+            raise SystemExit(f"{name}: the files do not show the swap of {back} as it is listed in "
+                             f"{swaps.CONFIG.name}")
+        return [(name, g[g["bar_end"] < back]), (swaps.next_name(name), g[g["bar_end"] >= back])]
+    return [(name, g)]
+
+
+def split_coins(f: pd.DataFrame, cfg: dict, cases: list[dict] = ()
+                ) -> list[tuple[str, str, pd.DataFrame]]:
+    """(coin, asset, bars) for each identity in a prepared series: no return ever crosses two, nor a
+    token swap of ``cases``."""
     out = []
     for (asset, segment), g in f.groupby(["asset", "segment"], sort=False):
         name = coin_name(str(g["symbol"].iloc[0]), asset, int(segment), cfg)
         if "/" not in name:                                   # a checked join: one unit throughout
             g = g.assign(**{c: g[c] / g["units_per_asset"] for c in ("open", "high", "low",
                                                                      "close")})
-        out.append((name, asset.split("#")[0], g))
+        out += [(n, asset.split("#")[0], part) for n, part in at_swap(name, g, cases)]
+    names = [n for n, _, _ in out]
+    if len(set(names)) < len(names):
+        raise SystemExit(f"two pieces of one symbol have the same name: {names}")
     return out
 
 
@@ -154,14 +179,14 @@ def bar_rows(g: pd.DataFrame, times: pd.DatetimeIndex) -> dict[str, np.ndarray]:
 
 
 def _hourly(job) -> list[tuple]:
-    market, symbol, items, cfg = job
+    market, symbol, items, cfg, cases = job
     f = ca.build_series([read_bytes(raw(i)) for i in items if raw(i).exists()], market, symbol,
                         "1h", cfg) if any(raw(i).exists() for i in items) else pd.DataFrame()
     if f.empty:
         return []
     times = grid(market, 60)
     return [(name, asset, symbol, str(g["bar_end"].iloc[0]), str(g["bar_end"].iloc[-1]),
-             bar_rows(g, times)) for name, asset, g in split_coins(f, cfg)]
+             bar_rows(g, times)) for name, asset, g in split_coins(f, cfg, cases)]
 
 
 def save(name: str, table: np.ndarray) -> None:
@@ -200,7 +225,8 @@ def build_bars(say=print, processes: int = 2) -> dict:
     absent = missing(files)
     coins = []
     for market in ("spot", "um"):
-        jobs = [(market, s, v, cfg) for (m, s), v in files.items() if m == market]
+        cases = [c for c in swaps.config()["cases"] if c["market"] == market]
+        jobs = [(market, s, v, cfg, cases) for (m, s), v in files.items() if m == market]
         rows: dict = {}
         with ProcessPoolExecutor(processes) as pool:
             for n, got in enumerate(pool.map(_hourly, jobs, chunksize=4), 1):
@@ -252,7 +278,7 @@ def _fine(job) -> list[tuple]:
         return []
     f = ca.build_series([read_bytes(raw(i)) for i in have], market, symbol, "5m", cfg)
     times, out = grid(market, 5), []
-    for name, first, last in wanted:                    # the identity comes from the hourly bars
+    for name, first, last in wanted:     # the identity, swaps included, comes from the hourly bars
         g = f[(f["bar_end"] > pd.Timestamp(first)) & (f["bar_end"] <= pd.Timestamp(last))]
         t = bar_rows(g, times)
         live = g[g["trades"] > 0]
@@ -278,7 +304,7 @@ def wanted_coins(w: World) -> dict[str, list[int]]:
 
 def build_fine(say=print, processes: int = 2) -> dict:
     cfg, files = ca.load_config(), complete(planned("B", "klines", "5m"), "5-minute bars")
-    w = load(DEV_END, fine=False)
+    w = load(DEV_END, fine=False, trim=False)      # every hourly coin: the spreads lie beside them
     coins, out = coin_table(), {}
     for b in w.markets():
         m, cols = b.market, wanted_coins(w)[b.market]
@@ -409,18 +435,15 @@ def _drawn(job) -> tuple:
         return kind, i, None
     t = pd.concat([read_reduced(p) for p in paths], ignore_index=True)
     if kind == "bookDepth":
-        out, times = {}, grid("um", 5)
-        for name, band in (("depth", 1.0), ("near", 0.2)):
-            b = t[t["percentage"].abs() == band]
-            side = b.pivot_table(index="bar_end", columns=b["percentage"] > 0, values="notional",
-                                 aggfunc="last")
-            if side.shape[1] < 2:                            # the narrow band came later
-                out[name] = np.full(len(times), np.nan, dtype=np.float32)
-                continue
-            bid, ask = side[False], side[True]
-            x = (bid - ask) / (bid + ask) if name == "depth" else np.minimum(bid, ask)
-            out[name] = held(times, x.index.to_series(), x.to_numpy(), 3)
-        return kind, i, out
+        # the archive holds the bands from 1% to 5% of the price; nothing closer to it
+        b = t[t["percentage"].abs() == 1.0]
+        side = b.pivot_table(index="bar_end", columns=b["percentage"] > 0, values="notional",
+                             aggfunc="last")
+        if side.shape[1] < 2:
+            return kind, i, None
+        bid, ask = side[False], side[True]
+        x = (bid - ask) / (bid + ask)
+        return kind, i, {"depth": held(grid("um", 5), x.index.to_series(), x.to_numpy(), 3)}
     # sums of five one-minute bars, usable one more bar (5 minutes) after they ended
     end = t["bar_end"].dt.ceil("5min") + DELAY
     d = {"net": t["buy_quote"] - t["sell_quote"], "vol": t["buy_quote"] + t["sell_quote"]}
@@ -432,6 +455,16 @@ def _drawn(job) -> tuple:
     return kind, i, {k: place(times, g.index.to_series(), g[k].to_numpy(), 0.0) for k in SIGNED}
 
 
+def beyond_swap(market: str) -> dict[str, slice]:
+    """Coin -> the 5-minute rows that belong to the other side of its token swap. The files beside
+    the bars go by symbol, so both coins would get all of them."""
+    out, times = {}, grid(market, 5)
+    for c in (c for c in swaps.config()["cases"] if c["market"] == market):
+        at = int(times.searchsorted(pd.Timestamp(c["back"]) - pd.Timedelta(hours=1), side="right"))
+        out |= {c["coin"]: slice(at, None), swaps.next_name(c["coin"]): slice(0, at)}
+    return out
+
+
 def build_drawn(say=print, processes: int = 2) -> dict:
     """Depth of the perpetuals; trades by size of each market whose trades were downloaded (spot;
     a cell never mixes the trades of one market with the prices of the other)."""
@@ -439,14 +472,14 @@ def build_drawn(say=print, processes: int = 2) -> dict:
     members = pd.read_csv(archive() / "plan" / "tierC_members.csv")
     members[members["year"] < LOCKED_FROM.year].to_csv(folder() / "drawn.csv", index=False)
     coins, out = coin_table(), {}
-    for market, kind, fields in (("um", "bookDepth", ("depth", "near")),
+    for market, kind, fields in (("um", "bookDepth", ("depth",)),
                                  ("spot", "aggTrades", SIGNED), ("um", "aggTrades", SIGNED)):
         files = {k: v for k, v in planned("C", kind).items() if k[0] == market}
         if not files and (market, kind) == ("um", "aggTrades"):
             continue
         complete(files, f"{market} {kind}")
         symbol = coins[coins["market"] == market].set_index("coin")["symbol"]
-        names, times = fine_coins(market), grid(market, 5)
+        names, times, not_its = fine_coins(market), grid(market, 5), beyond_swap(market)
         tables = {k: _stack(f"{market}_5/{k}", (len(names), len(times))) for k in fields}
         jobs = [(kind, market, i, files.get((market, symbol[n]), [])) for i, n in enumerate(names)]
         with ProcessPoolExecutor(processes) as pool:
@@ -454,6 +487,8 @@ def build_drawn(say=print, processes: int = 2) -> dict:
                 for k in fields:
                     none = np.nan if kind == "bookDepth" else 0.0
                     tables[k][i] = none if got is None else got[k]
+                    if names[i] in not_its:
+                        tables[k][i, not_its[names[i]]] = none
                 if n % 25 == 0:
                     say(f"  {kind}: {n}/{len(jobs)} coins")
         out[f"{market} {kind}"] = {"coins": sum(bool(j[3]) for j in jobs)}
@@ -572,10 +607,26 @@ def worth_keeping(quote: np.ndarray, trades: np.ndarray, asset: np.ndarray, firs
     return set(asset[ever | loud_start(daily, trades, first)].tolist())
 
 
+def refuse_jumps(fine: bool) -> None:
+    """A price that moves beyond ``fold`` times between two traded bars is a change of its unit
+    until somebody has looked at it: the tables are refused, unless it is listed as a real move."""
+    cfg = swaps.config()
+    found = swaps.scan(folder(), cfg["fold"], (60, 5) if fine else (60,))
+    real = {(c["market"], c["coin"], pd.Timestamp(c["back"])) for c in cfg.get("moves") or []}
+    left = [(m, c, str(back)) for m, c, back in zip(found["market"], found["coin"], found["back"],
+                                                    strict=True)
+            if (m, c, back.ceil("1h")) not in real]                   # listed by the hourly bar
+    if left:
+        raise SystemExit(f"the tables hold {len(left)} price jump(s) between two bars, first "
+                         f"{left[:3]}: a token swap? List it in {swaps.CONFIG.name} and cut the "
+                         "tables again (scripts/data/crypto_swaps.py --scan)")
+
+
 def load(end, fine: bool = True, trim: bool = True) -> World:
     """The development tables as a :class:`World`. ``fine``: with the 5-minute perpetuals.
     ``trim``: without the coins that never clear the floor on either market."""
     refuse_locked(end)
+    refuse_jumps(fine)
     coins = coin_table()
     if NOT_COINS & set(coins["asset"]):
         raise SystemExit(f"the tables hold {sorted(NOT_COINS & set(coins['asset']))}, which are no "
@@ -608,7 +659,7 @@ def load(end, fine: bool = True, trim: bool = True) -> World:
         f = Fine(bars[m])
         still = np.array(f.tables["still"])
         bars[m].outage = still.reshape(-1, 12).any(axis=1)
-        for k in ("oi", "ls_all", "ls_top", "depth", "near"):
+        for k in ("oi", "ls_all", "ls_top", "depth"):
             if k in f.tables:
                 x = np.full(bars[m].close.shape, np.nan, dtype=np.float32)
                 x[:, f.cols] = np.array(f.tables[k][:, 11::12])[f.at].T
