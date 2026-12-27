@@ -143,6 +143,29 @@ Each lesson names the entries that support it. They are the desk's own evidence,
     (`x_dax_opening_range_cost`); holding only overnight breaks even at 1.9 to 2.8 basis points a side
     (`x_overnight_only`).
 
+13. **A forecast that only prefers calm stocks gets a positive rank correlation and earns nothing.** A test on ranks
+    needs a volatility-neutral form, or must be replaced by a test on mean returns (`x_rs_short_models`, and the noise
+    check of `chart_patterns`).
+14. **"A pattern can be predicted to complete" is partly geometry.** It describes the shape of the chart and says
+    nothing about later prices; early buying on that forecast did not beat waiting (`chart_patterns`).
+15. **Missing dead companies flattered some records and not others.** The four momentum records were not flattered
+    from 2016 to 2018 on (`reruns_wave1`). The two sector rules earn 0.6 and 1.0 points a year less with the dead
+    names (`reruns_wave2`: open, and more under the harshest delisting table).
+16. **A noise check must be run at the real size of the test.** In `chart_patterns` the small made-up panels without
+    any effect had no find, while the check at real size had one in 5 of 40 panels (limit 6).
+17. **A model that finds little in made-up data with a planted effect says little on real data.** The picture network
+    of `chart_patterns` beat plain numbers in none of those panels, so its "not shown" is weak evidence.
+18. **Where the result before costs is about zero or below, no cost saving rescues it.** The pairs book of
+    `pairs_range` had an excess Sharpe of -0.24 before costs and -1.56 after.
+
+Two lessons from running code:
+
+19. **A company number can look like a date to the bench's guard.** `pairs_range` stopped while loading because company
+    number 200406 was taken for a date. Pass codes and tables so that they cannot be read as dates.
+20. **On an early-close day, use the exchange's real close.** The paper book's close run assumed 16:20 New York time and
+    dropped the bar of 24 Dec 2026, which closed at 13:00. It now takes the close from the holiday calendar plus 20
+    minutes (`config/exchange_holidays.yaml`, pull request 70).
+
 ### Drawdown rules: what the records say
 
 The owner's current focus is a momentum strategy with high returns and rules that limit the damage in downturns.
@@ -167,9 +190,9 @@ Tested: the opening range on QQQ and on the DAX (`open_us_orb`, `open_eu_orb`, `
 reversal decided at 15:40 (`meanrev_etf_opt_1540`, `index_reversal_live`, and the execution checks
 `x_reversal_fill_timing`, `x_reversal_decision_minute`, `x_reversal_next_open_entry`), intraday momentum in the
 last half hour (`x_intraday_momentum_us`, `x_dax_last_half_hour`), and holding only overnight (`x_overnight_only`).
-The store holds 1-minute bars for SPY and QQQ from 2016 and for a DAX CFD from October 2013, and nothing else. A
-wider intraday universe is a data question before it is a strategy question, and costs are the first number to
-state (lesson 12).
+Since 24 Dec 2026 the local store also holds minute bars of single US stocks and funds (Databento and Alpaca,
+[`../DATA.md`](../DATA.md)); tests on them are in the entries of wave 4 and of the maps and models of 25 Dec. For the
+DAX there is only the CFD. Costs stay the first number to state (lesson 12).
 
 ## 4. What data has been read, and what is still unseen
 
@@ -181,7 +204,9 @@ read with its time.
 |---|---|---|---|
 | Local store: US stocks, daily (index members as of each date, survivors only) | every stock record; `mom_div`, `loser_eom`, `tech_momentum`, `pairs_vecm`, `risk_layer` | 2000 to 11 Dec 2026. The years from 2022 were read two or three times by the records and again by these five tests | Nothing. New evidence can only come from future months or from the delisted companies that are missing |
 | Local store and `ext/etf_daily`: US-listed ETFs, daily | the ETF records; `rb_core`, `xa_trend`, `xs_premia`, `tsy_eom`, `stockbond_flow`, `index_reversal_live` (four funds), `pairs_vecm` (60 funds), `multi_premium` | Inception to 18 Dec 2026; the locked years from 2019 were read by five tests | Funds outside the lists used, but their years are the same years |
-| 1-minute bars, SPY and QQQ | `open_us_orb`, `meanrev_etf_opt_1540`, `index_reversal_live`, review teams C and F | 2016 to 11 Dec 2026 | Nothing. IWM and DIA have no minute bars |
+| 1-minute bars, SPY and QQQ | `open_us_orb`, `meanrev_etf_opt_1540`, `index_reversal_live`, review teams C and F | 2016 to 11 Dec 2026 | Nothing |
+| Databento and Alpaca minute bars of single stocks and funds | the minute-bar tests of 23 and 24 Dec (Nasdaq-100 stocks), `x_rs_short_map`, `x_rs_short_models`, `chart_patterns` | as each entry lists; the three of 25 Dec to 2021 | For S&P 400 and 600 stocks: 2022 on. Most of the 300 funds: no test has read their minute bars |
+| `ext/us_panel`, S&P 400 and 600 members, dead names included | `x_rs_smid_map`, `x_rs_short_map`, `x_rs_short_models`, `chart_patterns`, `pairs_range` (S&P 1500) | 2016 to 2021 | 2022 to 2026 |
 | 1-minute bars, DAX CFD | `open_eu_orb`, `orb_dax_futures`, `index_reversal_live` (replication and two checks), team F (to 2021) | October 2013 to 11 Dec 2026 | Real futures bars are not in the store |
 | `ext/futures_proxies`: 252 futures markets to March 2024 | `xa_trend` (19 markets 1984 to 2006; 46 markets 2008 to March 2024), `xs_premia` (36 markets 1990 to March 2024), `trend_restart` (48 markets, July 1984 to 2012), single contracts in `rb_core`, `tsy_eom`, `stockbond_flow`, `multi_premium`; team G | as listed | **20 markets before July 1984** (1972 to 1984; small, mostly farm goods); **43 markets never loaded** (2002 to March 2024; new markets, known years). `trend_restart` left 2013 to March 2024 closed for its own rule. Nothing after March 2024 in this set; `futures_ext` reaches September 2025 and no test has used it. Known error: SUGAR_WHITE 1989 to 1994 |
 | `ext/french`: industries, momentum and factor portfolios | `ind_trend` (48 industries 1946 to October 2026), `mom_div` (size by momentum, US 1927 to 2004, other regions 1990 to 2026), `loser_eom` (momentum deciles 1963 to 1979); factor regressions of the audit | as listed | Other tables. Published portfolios are gross and not tradable |
@@ -194,10 +219,10 @@ read with its time.
 | `ext/fx_rates`, `ext/calendars` | review teams E and F (exploratory) | to 2021 | 2022 to 2026 for carry and calendar rules |
 | `ext/cef_universe`, `ext/cef_daily` (313 living closed-end funds); `ext/sec_fundamentals` and related sets; `futures_ext`; trend benchmark funds | nobody in a test | downloaded and described only | Everything; but the closed-end fund files hold survivors only and are unfit for a test of a rule |
 
-The short version: for US stocks and ETFs at daily frequency nothing is unseen. What is left is small or of a
-different kind: early and fresh futures markets, the years after 2021 for the ideas the review only explored to
-2021, published portfolios in other regions, and data the desk does not have yet (delisted stocks, dead funds,
-real futures bars, intraday bars beyond three instruments).
+The short version: for US large caps and ETFs at daily frequency nothing is unseen. What is left is small or of a
+different kind: the S&P 400 and 600 stocks from 2022, early and fresh futures markets, the years after 2021 for the
+ideas the review only explored to 2021, published portfolios in other regions, and data the desk does not have yet
+(dead companies before 2016, dead funds, real futures bars).
 
 ## 5. Before you propose a test
 
@@ -238,14 +263,14 @@ hyper-parameter setting counted as a trial. "Higher Sharpe in development" shows
 |---|---|---|---|---|
 | 1. Better-specified simple rules | The same signals with volatility scaling, regime conditioning, risk budgeting, staggered tranches, averaged grids | Low: one to three parameters each. Needs no new data | The unchanged rule and "the same book held smaller" as baselines; the grid average as headline, never the best cell | `risk_layer`, the 18 VIX overlays, the trend filter in momentum rotation: lower drawdowns, no gain in return per unit of risk. `mom_div` (30 to 100 names, four tranches): calmer than five names, no more return. `rb_core`: alpha t 1.83 against 60/40 |
 | 2. Cross-sectional and multi-signal models | Ranking on several signals at once; composites; several time frames | Medium. Breadth helps only through independent bets: 48 industries are about three bets, 40 ETFs about ten (`IDEAS.md`, section 2). Stock panels need the dead companies | Each signal's own result reported; the equal-weight composite and the single best-known signal as baselines; signals fixed before the run | `eq_composite` (ten signal families): active Sharpe -0.20 in development. `tech_momentum` (three time frames): below plain momentum. `xs_premia` (value, momentum and yield on 40 ETFs): -0.71. `multi_premium` (six sleeves): the best result of the programme, 0.78 locked, alpha t 1.75 against 60/40 |
-| 3. Statistical learning with strong regularisation | Ridge, lasso, elastic net, shallow trees with constraints on a fixed feature set | High: the hyper-parameters and the feature set are trials too. Needs a long, wide, survivor-free panel; gains in the literature come from small, costly stocks | Nested walk-forward (tuning inside each training window only); purged and embargoed cross-validation; a trial count that includes every hyper-parameter and feature set tried; a complexity penalty or a cap on the degrees of freedom fixed in advance; the linear equal-weight composite as the baseline to beat | None tested. Considered and rejected for lack of data: `idea_w4_13` |
+| 3. Statistical learning with strong regularisation | Ridge, lasso, elastic net, shallow trees with constraints on a fixed feature set | High: the hyper-parameters and the feature set are trials too. Needs a long, wide, survivor-free panel; gains in the literature come from small, costly stocks | Nested walk-forward (tuning inside each training window only); purged and embargoed cross-validation; a trial count that includes every hyper-parameter and feature set tried; a complexity penalty or a cap on the degrees of freedom fixed in advance; the linear equal-weight composite as the baseline to beat | `learned_weights`, `learned_weights_v2`, `chart_patterns`, `x_rs_short_models` (also larger networks): none passed; on small and mid caps every model trailed a ridge regression |
 | 4. State-space and regime models | Kalman hedge ratios, hidden Markov regimes, change-point rules | High, and hard to see: few regimes mean few independent observations (`vix_spike_spy` has about 15 episodes; eight recessions for macro filters, `idea_w2_08`) | Filtered states only, never smoothed ones; first-release data for macro inputs; the number of regime switches reported as the effective sample; the static rule as baseline; a placebo on made-up data | `vix_term_regime`: 0.92 before 2022, 0.01 since. `risk_layer` R3 (less exposure in turbulent markets): +4.7 points in 2008, -10.2 in 2020. `pairs_vecm`: unrelated made-up prices pass the cointegration test as often as real pairs. Kalman hedge ratios were planned on 13 Dec and never tested |
 | 5. Portfolio-level optimisation | Mean-variance, risk parity, hierarchical weights across strategies | Medium to high: weights fitted in sample concentrate on whatever looked best. Needs parts with an edge | Weights from a rule fixed in advance (already in the protocol, section 6); equal weight by family as baseline; the chosen book checked once on a period not used for choosing | `portfolio_multi`: 97% of the weight in pairs. Team D's 32 books: rank correlation of 0.13 between periods, the chosen book 1.64 then 0.49 (`x_rebuilt_books`). `audit_combinations`: no mix demonstrably better than SPY, the core book or its best part |
 | 6. Alternative data | Text and filings, flows, options-implied measures, order-book data | Highest: short histories, many candidate features, and the vendor's own selection. Costs money, which the owner has ruled out for now | Point-in-time stamps for every value; the history must pass the power line before any fit; each dataset counted as a family of trials; the price-only rule as baseline | None tested. Considered and rejected: filing-text changes and 13F copying (`idea_w4_11`, faded after 2015), free options-implied signals (`idea_w2_15`, the strong results used private data), short interest (`idea_w4_09`, five years of free data), ETF flows (`idea_w2_13`, no free data) |
 
 How to read it for the momentum focus: rung 1 is where the proposed next work sits (a drawdown rule on the
-momentum book, a book with stated exposure). Rungs 2 and 3 on single stocks wait for a panel that includes
-dead companies, because without it a model learns the survivors. Rung 4 needs the most care for the fewest
+momentum book, a book with stated exposure). Rungs 2 and 3 on single stocks need a panel with the dead companies,
+because without it a model learns the survivors; `quantdesk/us_panel.py` is that panel from 2016. Rung 4 needs the most care for the fewest
 observations. None of this says that complexity cannot find an edge; it says what a result would have to look like
 before the desk believes it.
 

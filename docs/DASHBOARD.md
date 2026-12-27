@@ -92,18 +92,21 @@ above. Below 1080 px the board switch floats at the bottom; from 1080 px it sits
 ## Boards and full views
 
 **Swipe between boards** (`swipe.js`). On a board page a finger moving sideways drags the board, with its
-neighbour in the order of the navigation coming in beside it (left: next, right: previous; no wrap-around). The
+neighbour in the order of the navigation coming in beside it (left: next, right: previous; no wrap-around). A board
+away from the middle is slightly smaller and dimmer, and the mark in the navigation runs along with the finger. The
 direction is fixed after 8 px: sideways is at least 1.2 times as far across as up or down, anything else stays the
-browser's scroll. On release the board changes, exactly as a tap on the navigation would, when it was dragged a
-quarter of the screen width or flicked (0.35 px/ms from 24 px on); otherwise, or when flicked back, it springs
-back. At the first and last board it resists (30% of the finger's way) and springs back. A tap on the navigation
-slides the same way (230 ms, transforms only). Under reduced motion nothing follows and the switch is instant.
+browser's scroll. On release the board changes, exactly as a tap on the navigation would, when it was dragged 22%
+of the screen width or flicked (0.3 px/ms from 24 px on); otherwise, or when flicked back, it springs back. At the
+first and last board it resists (30% of the finger's way). A slide lasts 240 to 420 ms, by the way left and the
+finger's speed (transforms and opacity only). Under reduced motion nothing follows and the switch is instant.
 The gesture belongs to the page wherever it starts on a board, also on tiles and tile drawings (they have no
 crosshair). Kept by the element: a slider or text field, a box that can still scroll that way (tile strips, wide
 tables), a chart with a crosshair (`.chart`: full views, which never swipe), and 20 px at either screen edge
 (browser back and forward). Nothing happens with text selected, inside a full view or the menu. All listeners are
-passive; `touch-action: pan-y` on the page keeps vertical scrolling the browser's own. The neighbouring board is
-drawn when a drag first reveals it and then kept. Back and other links change boards as before, without the slide.
+passive; `touch-action: pan-y` on the page keeps vertical scrolling the browser's own. The other boards are drawn
+ahead in the background (not with the browser's data saver on), so a swipe does not bring in a placeholder. The page
+and the board column clip sideways overflow, so a phone does not zoom out during a swipe. Back and other links
+change boards without the slide.
 
 A tile opens into its full view: the whole screen below 760 px, a centred panel (at most 1180 x 800) above. The
 tile grows into the panel and shrinks back (not under reduced motion); the page behind does not move. The close

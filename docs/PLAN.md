@@ -1,6 +1,6 @@
 # QuantDesk: project plan
 
-_Last updated: 22 Dec 2026 (documentation audit: goal, architecture, data and roadmap brought up to date)_
+_Last updated: 25 Dec 2026 (data, architecture and roadmap brought up to date)_
 
 > **Goal and direction, 22 Dec 2026.** The goal of the desk is to find strategies that outperform the market and
 > to test them so that the result can be trusted. After a review of all results the owner set the direction: for
@@ -17,7 +17,7 @@ _Last updated: 22 Dec 2026 (documentation audit: goal, architecture, data and ro
 
 **Find trading strategies that beat the market, and test them thoroughly enough that a good result can be
 trusted.** Otherwise one could hold the market and do nothing. The careful method below is the means to that end.
-As of 22 Dec 2026 no strategy has passed the desk's own bar; the closest candidates and what each has and has not
+As of 25 Dec 2026 no strategy has passed the desk's own bar; the closest candidates and what each has and has not
 shown are in the README and in the decision record (sections 2 and 9).
 
 Because the current focus is a return-seeking momentum strategy, two things are always reported side by side and
@@ -45,8 +45,8 @@ How the work is done:
 - every change (code, parameters, design) is a git commit and is visible on the dashboard
 
 Not goals for now: live trading with real money, strategies that depend on speed or an information advantage,
-paid data feeds (owner, 22 Dec 2026: no paid data in any form until the move to Bloomberg). Strategies that trade
-more often on 1-minute or 5-minute bars are a later option, not excluded.
+paid data feeds (owner, 22 Dec 2026; the one exception since, ordered by him, is the Databento minute bars).
+Strategies that trade more often on 1-minute or 5-minute bars have been tested since 23 Dec; none passed.
 
 The first plan (13 Dec 2026) named three families, pairs trading, momentum and ETF against its constituent basket,
 on daily data only. Momentum and the ETF basket were replaced the same day by trend pullback and opening strategies;
@@ -67,7 +67,7 @@ the history is in [research/HISTORY.md](research/HISTORY.md).
             │  5. quantdesk.paper record, build (close run) → paper.json                      │
             │  6. close run commits history/metrics.csv, history/paper/, data-quality log     │
             │  7. upload site/ → Cloudflare Pages, behind a login (docs/HOSTING.md)           │
-            │ paper.yml  (15:38 ET) quantdesk.paper trade → market orders, Alpaca             │
+            │ paper.yml  (22 min before the close) paper trade → market orders, Alpaca        │
             │ market-clock.yml      starts the runs on time (GitHub's own schedule is late)   │
             │ ci.yml                lint, tests, synthetic pipeline, paper-book change gate   │
             └─────────────────────────────────────────────────────────────────────────────────┘
@@ -120,9 +120,11 @@ merges. A change to a paper book needs the owner's explicit yes ([PAPER_WORKFLOW
 | Yields and policy rates | US Treasury, Bundesbank, ECB, NY Fed | Official daily values; FRED (API key) as a cross-check |
 | Strategies on the site | Yahoo daily, cached | The daily Pages job cannot reproduce the research runs; research records are read from `history/snapshots/` |
 | Paper account | Alpaca paper API | Orders at 15:38 ET for the close; daily bars respect the free plan's 15-minute limit |
-| Research store (local) | Yahoo daily (about 6,600 US tickers from 2000), Alpaca 1-minute QQQ and SPY (2016 on), Dukascopy 1-minute DAX CFD (2013 on), S&P 500 membership, FRED DTB3 | Downloaded once with `scripts/fetch_data.py`, read with `--source local` |
+| Research store (local) | Yahoo daily (about 6,600 US tickers from 2000), Alpaca 1-minute QQQ and SPY (2016 on), Dukascopy 1-minute DAX CFD (2013 on), S&P 500 membership, FRED DTB3 | Downloaded once with `scripts/fetch_data.py`, read with `--source local`. Every write is checked; `scripts/data_version.py` names the state of a dataset |
+| US stocks with the dead ones (local) | Alpaca daily bars from 2016, read through the checked panel `quantdesk/us_panel.py` | Members of S&P 500/400/600 and Russell lists by quarter |
+| Minute bars (local) | Databento (Nasdaq-100 stocks, May 2018 on, bought); Alpaca (funds, large, mid and small cap members, 2016 on, free) | [DATA.md](DATA.md). Never committed |
 | External research sets (local, `data/store/ext/`) | French, AQR, OSAP, JKP factor libraries, 1,454 ETFs, 54 indices, futures samples, Cboe indices and VIX futures, crypto, municipal closed-end funds, calendars and more | One data sheet each: [research/next-level/data/INDEX.md](research/next-level/data/INDEX.md). Never committed |
-| Known gap | Delisted US stocks, point-in-time fundamentals | 25% of index members are missing in 2005 to 2021, so stock-level results are biased upwards. No paid source is bought; a free delisted set covers part |
+| Known gap | Delisted stocks before 2016, point-in-time fundamentals, dead closed-end funds, real futures bars | In the daily store 25% of index members are missing in 2005 to 2021, so the older stock records can be too good |
 | Later | Bloomberg | Adapter stub `quantdesk/providers/bloomberg.py`; API if available, otherwise a manual export |
 
 ## 4. Dashboard (summary, details in [DASHBOARD.md](DASHBOARD.md))
@@ -142,15 +144,15 @@ Four boards of tiles; each tile opens a full view with its own address.
 
 ## 5. Roadmap
 
-The original phases, with what became of each. The current work list is [WORKPLAN.md](WORKPLAN.md); the direction is
-the decision record named at the top.
+The original phases, with what became of each. The current work list is [WORKPLAN.md](WORKPLAN.md) ("How to resume" says
+where things stand); the direction is the decision record named at the top.
 
-| Phase (plan of 13 Dec 2026) | Status on 22 Dec 2026 |
+| Phase (plan of 13 Dec 2026) | Status on 25 Dec 2026 |
 |---|---|
 | 0: engine, backtester, metrics, static dashboard, Actions pipeline | Done (13 Dec) |
 | 0.5: market overview, hourly refresh, lifecycle status | Done (13 Dec); since then the multi-source data layer (21 Dec) and the sector radar (22 Dec) |
-| 1: make the research trustworthy (risk-free rate, walk-forward, sensitivity, trade lists, point-in-time universes) | Done and taken further: validation toolkit (13 Dec), results contract (14 Dec), tradable timing (21 Dec), audit and corrected records, pre-registration protocol and trial register (22 Dec). Open: prices of delisted stocks |
-| 2: more strategies (pairs discovery, residual momentum, short-term reversal, sector strategies, risk parity) | Tested, none passed. Pairs discovery, stock and index reversal, sector-relative rules, VIX rules, swing setups, momentum rotation, thirteen pre-registered ideas and four follow-up tests are in the knowledge base. Not tested from the old list: Kalman hedge ratio, PCA residual reversal, ETF premium to net asset value |
+| 1: make the research trustworthy (risk-free rate, walk-forward, sensitivity, trade lists, point-in-time universes) | Done and taken further: validation toolkit (13 Dec), results contract (14 Dec), tradable timing (21 Dec), audit and corrected records, pre-registration protocol and trial register (22 Dec), checked US stock panel with dead companies (24 Dec). Open: delisted prices before 2016 |
+| 2: more strategies (pairs discovery, residual momentum, short-term reversal, sector strategies, risk parity) | Tested, none passed. Pairs discovery, stock and index reversal, sector-relative rules, VIX rules, swing setups, momentum rotation, thirteen pre-registered ideas, four follow-up tests and the tests of 23 to 25 Dec are in the knowledge base. Not tested from the old list: Kalman hedge ratio, PCA residual reversal, ETF premium to net asset value |
 | 3: portfolio layer | Two books recorded (`portfolio_core`, `portfolio_multi`); three VIX overlays on six strategies (18 tests) improved none of them; the review's team D found the portfolio layer the most sensible place to work, with no edge shown. A rebuild of the core book needs a pre-registration |
 | 4: toward live | Paper trading on Alpaca runs since 14 Dec (two books) and 22 Dec 2026 (six books). Live trading is not planned |
 

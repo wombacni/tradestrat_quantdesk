@@ -44,6 +44,16 @@ close job logs the same IBS against the official daily bar in `gen2/ibs_check.cs
 exit flags disagree on more than a few percent of days after some weeks, the free IEX feed is not
 good enough for this book.
 
+## Trading days
+
+The trade job runs 22 minutes before the NYSE close, early closes included. The close run follows 45 minutes after the
+close; on a weekday without a session it runs at 21:45 UTC. The market clock starts both; GitHub's own schedule is only a
+backup ([HOSTING.md](HOSTING.md), "The market clock" and "When the paper tab is stale").
+
+Holidays and early closes come from `config/exchange_holidays.yaml` (generated once a year, [DASHBOARD.md](DASHBOARD.md),
+"Exchange holidays"). The close run takes a day's bar 20 minutes after the real close. The reconciliation with the
+broker stays valid until the next session opens, so a close run on a holiday still reconciles.
+
 ## Netting and the virtual ledger
 
 1. Each book decides its own target at the close (month end for the momentum books, daily for the

@@ -4,7 +4,7 @@ name: Paper trading (orders before the close)
 # (docs/DASHBOARD.md "Paper book", quantdesk/paper.py). Two crons because GitHub schedules in
 # UTC: 19:38 UTC is 15:38 ET in summer (EDT), 20:38 UTC is 15:38 ET in winter (EST). The other
 # one fires outside US market hours or too early/late; `trade` asks Alpaca's clock and only acts
-# when the market is open with 8 to 25 minutes to the close, so the wrong one logs
+# when the market is open with 12 to 25 minutes to the close, so the wrong one logs
 # "skipped: outside window" and exits 0. The clock also handles half days (13:00 close).
 #
 # GitHub starts scheduled jobs late, here by hours (15 to 18 Dec 2026), so these crons are only a

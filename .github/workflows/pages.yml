@@ -182,6 +182,7 @@ jobs:
       # the Alpaca part is skipped with a note and the model book still runs. A failure here
       # must not stop the site from deploying.
       - name: Record paper book
+        id: paper_record
         if: steps.mode.outputs.mode == 'close'
         continue-on-error: true
         env:
@@ -190,6 +191,7 @@ jobs:
         run: python -m quantdesk.paper record
 
       - name: Build paper book data
+        id: paper_build
         if: steps.fetch.outputs.noop != 'true'
         continue-on-error: true
         run: python -m quantdesk.paper build --out site/data
@@ -240,6 +242,14 @@ jobs:
         if: steps.fetch.outputs.noop != 'true' && vars.PUBLIC_SITE != 'off'
         with:
           path: site
+
+      # The paper steps above may fail without stopping the site. Say so at the end, so that the
+      # run is red and the owner gets the mail, with the site already deployed.
+      - name: Report a failed paper step
+        if: always() && (steps.paper_record.outcome == 'failure' || steps.paper_build.outcome == 'failure')
+        run: |
+          echo "::error::a paper book step failed; the site was deployed without its update"
+          exit 1
 
   deploy:
     needs: build

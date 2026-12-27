@@ -202,9 +202,20 @@ timeline
   delisted stocks; one pre-registered test of drawdown rules on the momentum book; the two-part book with stated
   market exposure.
 
+## 23 to 25 December
+
+- **23 and 24 Dec.** The owner asked for strategies to be tested. A batch of four waves, most on daily data and the
+  last on minute bars: none passed the bar ([`lines/high_return/BATCH_RESULT.md`](lines/high_return/BATCH_RESULT.md)).
+- **24 Dec.** The site went private on Cloudflare. The data got checks before every write, version codes, a checked US
+  stock panel with the dead companies and minute-bar archives ([`../DATA.md`](../DATA.md)). Momentum records were run
+  again on it (amendment A16).
+- **25 Dec.** Sector rules and earnings books rerun; relative strength, pairs in ranges, chart patterns and learned
+  models on small and mid caps tested. None passed. A crypto programme is in preparation.
+
 ## Open decisions
 
-For the owner; details in `DECISION.md` section 7, `../WORKPLAN.md` and `AUDIT-2026-12-22.md` section 4.
+The list as of 22 Dec. The current one is in [`../WORKPLAN.md`](../WORKPLAN.md), "How to resume". Details of the old
+points: `DECISION.md` section 7 and `AUDIT-2026-12-22.md` section 4.
 
 1. Approve, change or drop the proposed momentum work (rerun with delisted stocks, drawdown rules, two-part book).
 2. Confirm or change the three group verdicts on the research lines; approve or drop their optional measurements
