@@ -1,0 +1,14 @@
+# Volatility area: ideas ranked by prior, variants written 26/27 Dec 2026 BEFORE any screen was run.
+# All: data cut at 2021-12-31; signal on closes of day t, filled at the close of t+1; costs a side
+# 5 bp stock funds, 10 bp volatility products (assumption, not measured), double beside.
+VO01: {name: short volatility through SVXY gated by the term structure, v: [VIX/VIX3M < 1.0, VIX/VIX3M < 0.9, VIX/VIX3M < 1.0 and VIX9D/VIX < 1.0]}
+VO02: {name: sized short-volatility sleeve (gate of VO01 v1), v: [95% SPY + 5% SVXY, 90% SPY + 10% SVXY, T-bills + 10% SVXY]}
+VO03: {name: long volatility as crash cover against holding less stock, v: [90% SPY + 10% VIXY while VIX/VIX3M > 1, 95% SPY + 5% VIXY always, 90% SPY + 10% VIXM always]}
+VO04: {name: VVIX warning for stocks, v: [out above 80th pct of trailing 252 days, out above 90th pct, out while 5-day rise above 2 sd of trailing 252 days]}
+VO05: {name: SKEW warning, v: [half while 21-day mean above 80th pct of trailing 5 years, half above 90th, half below 20th]}
+VO06: {name: variance risk premium as a size, v: [monthly 1.5 or 0.5 above or below expanding median, monthly 2 x expanding percentile, quarterly (63-day mean) 1.5 or 0.5]}
+VO07: {name: volatility targeting with 5-minute realised variance, v: [5-minute 21 days, 5-minute 5 days, mean of 1 5 21 days], plain: daily returns same windows and constant}
+VO08: {name: calendar patterns in SVXY, v: [Friday close to Monday close, week of the third Friday, five sessions up to the VIX settlement Wednesday]}
+VO09: {name: short volatility after a VIX jump, v: [VIX +20% in a day hold 5 days, +30% hold 5 days, +20% then wait for VIX < VIX3M hold 10 days]}
+VO10: {name: bond volatility index (VXTLT) as warning, v: [SPY out above 80th pct of 252 days, TLT out above 80th, 50/50 SPY TLT out above 80th]}
+VO11: {name: implied correlation (COR3M) as warning, v: [half SPY above 80th pct of 252 days, half above 90th, half below 20th]}
