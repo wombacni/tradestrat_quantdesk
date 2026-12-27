@@ -3,7 +3,7 @@
 # Lines marked GAP fix something the plan leaves open; they wait for the lead (open_points in crypto_map.yaml).
 archive: ext/crypto_archive                # raw files, dated by name; nothing named 2025 or later is opened
 tables: nl_results/crypto_base/dev         # development tables cut from them (never committed)
-data_version: "crypto_archive@fe92662f"    # crypto_archive@xxxxxxxx, printed by run_map.py --stage tables
+data_version: "crypto_archive@4284c263"    # crypto_archive@xxxxxxxx, printed by run_map.py --stage tables
 dev_end: "2024-12-31"
 locked_from: "2025-01-01"
 seed: 20261225

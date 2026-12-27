@@ -12,7 +12,7 @@ published_evidence:
   - "Note 12 found no study showing that a consolidation breaks in the direction of accumulated signed volume"
 role: alpha
 universe: "as crypto_map: spot coins above the floor, point in time, dead ones included"
-dataset: "ext/crypto_archive [crypto_archive@fe92662f]; USDT in USD from ext/crypto (Kraken daily)"
+dataset: "ext/crypto_archive [crypto_archive@4284c263]; USDT in USD from ext/crypto (Kraken daily)"
 dev_start: 2020-01-01
 dev_end: 2024-12-31
 locked_start: 2025-01-01
@@ -358,3 +358,33 @@ nearest is the cup with 109 events in 63 weeks. Hammer and surge come more often
 market. By the measured speeds that is about 6 hours of networks and 7 to 8 in all on a free machine, twice that on a shared one. **Memory is less certain:** the 1-hour charts are cut for
 every coin that was ever eligible before 2024, 364 of them, against about 310 behind the 21 GB of section 8, and the real tables lie beside them. Expect 25 GB or more of 32 (estimate,
 not measured). Nothing else runs beside the pre-training.
+
+## Amendment 1, 27 December 2026: token swaps in the tables
+
+**What was found.** A check of the first run of `crypto_map` found five coins whose price changed its unit under an unchanged symbol. The exchange stopped them for about four
+days, and trading came back in new tokens. Section 1 of `crypto_map` starts a new coin after a hole above **five** days, so the change of units stood in the tables as a price move:
+
+| Coin (spot) | Last trade, first trade after (UTC, end of the hour) | Price after over before | Eligible on the last day before |
+|---|---|---|---|
+| COCOS | 19 Jan 2021 02:00, 23 Jan 03:00 | 1,000 | no |
+| BTCST | 15 Mar 2021 07:00, 19 Mar 08:00 | 0.1 | yes, small |
+| DREP | 29 Mar 2021 04:00, 2 Apr 05:00 | 100 | yes, small |
+| SUN | 14 Jun 2021 04:00, 18 Jun 05:00 | 0.001 | yes, small |
+| QUICK | 17 Jul 2023 03:00, 21 Jul 09:00 | 0.001 | no |
+
+The list comes from a scan of all 870 series for a first price more than three times away from the last one before it, on hourly and 5-minute bars to 31 December 2024. It found
+these five and no perpetual. The ratios are round to within 0.01%. Public pages state the ratio for BTCST, DREP, SUN and QUICK; for COCOS the evidence is the ratio alone. In 346 pairs of a spot
+series with its perpetual no further change of units shows. A change smaller than threefold after a halt would not be listed; the halts of twelve hours or more were read by eye and show none.
+
+**What changes.** The tables alone. `scripts/data/crypto_swaps.py` (list: `config/token_swaps.yaml`) treats each swap as section 1 treats a longer hole: the coin ends at its last trade before the
+halt, a new coin starts at the first trade after it, and its 30 days of history start again. No return, signal or outcome spans the swap. The holder gets the last traded
+close less three times the cost, as at every end. For all five coins the rows equal, bit for bit, what the builder itself cuts from the raw files with a limit of 3.5 days. All other rows are
+unchanged. Spot series: 475 before, 480 after. Eligible coins a day by year, size classes, listings and quiet markets are the same; no coin above the floor lacks a spread.
+
+**Data version.** `crypto_archive@fe92662f` before, **`crypto_archive@4284c263`** now. The old tables are kept.
+
+**What does not change.** No rule, test, threshold, cost, order or prior; no code of the three tests and no setting but the data version. The code states of the noise checks hold
+(`070393d3ac8d`, `7eb950ff3371`, `584e49afff84`). *The checks could not have shown this fault:* the made-up markets have no halt with a change of units.
+
+**What was known when this was written.** The result of the first run of `crypto_map`, on the old tables. The run of this test had begun at 03:04 on the old tables and was stopped during pre-training, with
+five 1-hour networks fitted; no rule, forecast or test had been computed. It starts again from nothing. Nothing in this plan was changed because of the map's result.
