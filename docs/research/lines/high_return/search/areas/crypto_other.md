@@ -412,3 +412,99 @@ are left 71 times a year, so on that reading the rule meets all four conditions 
 3. Code: `p3_cache.py` (table in scratch, 20 seconds), `p3_lib.py` (books in parts), `p3_limiters.py`, `p3_checks.py`, `p3_basis.py`, `p3_new.py`, `p3_weekend.py`. Five Bitcoin rules were computed a second time with separate daily arithmetic: loss and return agree within 1.5 points. Prices, volumes and eligibility
    after June 2021 replaced by noise moved no earlier target.
 4. Limits: spot alone sets the size class behind one filter against made volume; idle USDT earns nothing; no impact; the parts are averaged daily without a cost.
+
+## Fourth pass: the models' information among large coins, and patient execution (27 December 2026)
+
+**Nothing is left that meets the owner's measure or clearly beats Bitcoin after costs, so no test on 2025 and 2026 is proposed.** The trees' information does exist among large coins, as strong as among small ones. It
+improves a basket that itself falls far behind Bitcoin. Waiting orders save nothing at equal fees.
+
+**In-sample and not blind:** three passes and the programme had read these years. Decisions from 2022 to 2024 (the only years with forecasts), trend from 2018. Nothing dated 2025 or later was read and nothing was refitted.
+The tables in the store load: the shared check finds no unlisted price jump, hourly or five-minute. Variants: `p4_variants.yaml`, written before the first figure. 273 rows in `trials.csv`.
+
+### 1. Is there skill among large coins? Yes, before costs
+
+Best less worst third by the forecast, freed from volatility and beta, return net of beta, 24 hours, bp a day, mean of six decision hours. Intervals from calendar months drawn again.
+
+| Rank by turnover | Trees (M1) | Network (M2) | Mix (M3) | Ridge (M0) |
+|---|---|---|---|---|
+| **1 to 10** | **34 (17 to 52)** | 6 (-14 to 24) | 34 (17 to 52) | 27 (10 to 45) |
+| **1 to 20** | **38 (27 to 50)** | 16 (2 to 28) | 38 (26 to 51) | 26 (14 to 39) |
+| 21 to 60 | 27 (19 to 36) | 19 (9 to 28) | 28 (17 to 38) | 10 (-2 to 21) |
+| beyond 60 | 34 (18 to 56) | 30 (15 to 46) | 31 (15 to 49) | 13 (2 to 25) |
+
+- Chain check: all coins by fifths at 00 UTC give 37.4 bp (the run: 37.7).
+- The trees among the 20 largest: 24, 58 and 30 bp in 2022, 2023 and 2024. About half of it is avoiding the worst third.
+
+### The three books
+
+Six books (decided at 00, 04 ... 20 UTC, traded an hour later), 10 bp a side plus the half-spread. "Basket" = the same coins in equal parts, same rule and costs. Trees only; the other models: `p4_books.csv`.
+
+| Book | Return a year | Largest loss | Positions left a year | Against its basket, bp a day | At double costs: return; against basket | Against Bitcoin, bp a day |
+|---|---|---|---|---|---|---|
+| **Bitcoin held** | **26%** | **67%** | 0 | | 26% | |
+| 10 largest, equal parts | -14% | 85% | 63 | | -17% | -6.7 (-22 to 7) |
+| 20 largest, equal parts | -33% | 86% | 142 | | -35% | -13.0 (-26 to -1) |
+| a: 10, best third doubled | -8% | 85% | 63 | 1.9 (0.1 to 3.8) | -14%; 0.7 | -4.8 (-21 to 9) |
+| a: 20, best third doubled | -26% | 84% | 142 | 3.0 (1.3 to 4.6) | -32%; 1.1 | -10.0 (-22 to 2) |
+| a: 20, best third alone | -0.4% | 81% | 926 | **10.8 (5.7 to 16.1)** | -24%; 3.9 (-1.3 to 9.2) | -2.2 (-14 to 10) |
+| b: 70% Bitcoin, 30% best of 20 | 19% | 71% | 854 | 2.3 (0.2 to 4.4) | 11%; 0.5 | -0.9 (-4.6 to 2.9) |
+| **b: 70% Bitcoin, 30% best of 10** | **26%** | **70%** | 410 | 2.5 (0.3 to 4.8) | 17%; 0.7 | 0.5 (-3.9 to 4.8) |
+| c: 10 without the worst third | 9% | 82% | 445 | 6.5 (2.0 to 11.2) | -9%; 2.4 | -0.3 (-15 to 13) |
+| c: 20 without the worst third | -8% | 81% | 1,035 | **8.7 (5.0 to 12.8)** | -26%; 3.5 (-0.3 to 7.5) | -4.3 (-17 to 9) |
+
+- **Owner's measure: failed by every book, in every model, at both costs.** The loss half would need 45%; the best book of any model has 68%. It held in none of 2,000 resampled histories, and from none of ten quarterly starts in the four books checked. A book that is always
+  invested in coins could not have met it in 2022: this part was decided by the design, not by the model.
+- **The universe problem is not "small coins" but "not Bitcoin".** Large coins also fell as a group against Bitcoin: 7 to 13 bp a day. The model wins back 2 to 11.
+- **The one tie with Bitcoin is not skill.** b with 10 coins makes 25.8% against 25.7%, loses more, and has an alpha on Bitcoin of 0.2 bp a day (t 0.1). It leads from all ten starts, by 0.1 to 52 points a year, but the same
+  mix *without* the model leads from one of them only, so the model helps, too little to tell from luck (p 0.41). Without its best month (November 2024) it is behind; at double costs it leads from four starts.
+- **What is solid is the gain over the basket.** "20, best third alone" and "20 without the worst third": alpha t 3.8 and 4.3, 9.9 and 7.9 bp without the best month, 72 and 78% of months up, none of 100 copies with the forecasts moved in time as good.
+  At double costs the gain is no longer clear for the trees; of all models only the mix without its worst third of 20 keeps one (5.4 bp, 0.8 to 9.9).
+- **It dies quickly and needs cheap trades:** 8.1 and 7.1 bp when traded four hours later, 2.3 and 3.2 a day later; at 25 bp a side 2.1 and 2.2 bp (p 0.22, 0.13), with a return of -30% a year for both.
+
+### 2. Do waiting orders change the verdict? No
+
+A purchase waits at the last five-minute close less the half-spread (the bid proxy), a sale mirrored. It is filled when a later bar trades beyond the limit by a price step or 1 bp. Small orders, always whole. Bars, not order books.
+Fees: *10/10* = 10 bp waiting and taking (the plan's figure for the archive venue, so only the spread can be saved); *15/25* = Alpaca's lowest tier (`docs.alpaca.markets/docs/crypto-fees`, read today).
+
+| Per side, bp | Trees, 30 min | Trees, 2 h | Trend, 30 min | Trend, 2 h |
+|---|---|---|---|---|
+| filled | 88% | 93% | 89% | 94% |
+| half-spread not paid | +2.3 | +2.5 | +2.4 | +2.6 |
+| better price of the filled orders | +1.9 | +2.3 | +2.0 | +2.3 |
+| **price that ran away from the unfilled ones** | **-9.0** | **-10.4** | **-9.8** | **-9.7** |
+| **sum: patient, then taker, against taking at once** | **-4.7** | **-5.5** | **-5.4** | **-4.9** |
+
+**The adverse selection, measured directly** (trees, 30 minutes; next 24 hours in the order's direction): filled orders +1 bp, unfilled +87 bp (difference -127 to -45). The whole gap arises *during* the wait. After it, both groups do alike (11 and 14 bp).
+For the trend rule the gap has the same sign but is not clear (-8 against +50 bp).
+
+| | Cost of a round trip, 10/10 | Book, a year | Against taking, bp a day | Cost, 15/25 | Book, a year |
+|---|---|---|---|---|---|
+| **Trees, 24 hours:** taker | 26 bp | -12% | | 56 bp | -42% |
+| patient 30 min, then taker | 35 | -23% | -3.6 (-4.2 to -3.1) | 48 | -35% |
+| maker only, 30 min | 16 | -19% | -2.8 (-5.7 to -0.1) | 26 | -28% |
+| maker only, 2 h | 15 | -18% | -2.2 (-4.2 to -0.4) | 25 | -27% |
+| **Trend, 28 days:** taker | 26 | 24.3% | | 56 | 20.0% |
+| patient 30 min, then taker | 36 | 22.7% | -0.3 (-0.5 to -0.2) | 49 | 21.0% |
+| maker only, 30 min | 15 | 24.2% | 0.0 (-0.5 to 0.5) | 25 | 22.9% |
+| maker only, 2 h | 15 | 24.6% | 0.1 (-0.3 to 0.5) | 25 | 23.2% |
+
+- **"Maker only" looks cheap and is not.** Its round trip costs 10 bp less, but the missed purchases are those that rise and the missed sales those that fall. For the trees that costs more than it saves.
+- **Against its size class the trees' book gains 7.5 bp a day as taker, 8.0 and 8.3 as maker only, 3.9 and 3.3 with the taker at the end.** The small lead of maker only was not tested. The loss above is mostly the market's own move while an order waits, which this reading leaves out.
+- **At Alpaca's fees waiting does help, by the fee difference alone** (3 to 6 bp a day for the trees, 0.2 to 0.7 for the trend). The trees' gain over their class is then -1 to 5 bp, never clear of chance on both sides, and the book still loses 27% a year or more.
+  The spreads are those of the archive venue; Alpaca's own are not known here and are probably wider.
+- **The trend rule is insensitive:** 24 against 24%, largest loss 35 to 37%.
+- *A limit at the last close* (2 hours) lies between the two: -3.3 bp a side for both books.
+
+**A correction made after the first figures.** I first used the shared layer's rule that the first five-minute bar never fills. It leaves the limit at an old price while the market moves, then "fills" it there although the market is already better:
+filled orders lost another 24 bp within the wait. That form gave -16 to -20 bp a side. The table counts every later bar, as this pass was worded. All forms are logged (`*_skip.csv`).
+The models' report used the same shared rule for its line "waiting orders do not help"; its size is probably overstated, its sign stands here.
+**The other bound:** if a trade *at* the limit already filled the order, waiting would cost 0.6 and 1.0 bp a side for the trees and 2.6 and 1.6 for the trend (bid proxy); a limit at the last close would save 0.4 and 0.3. Even the optimistic form saves next to nothing at equal fees.
+
+### Verdict and what a locked read could settle
+
+- **Skill among large coins: shown before costs, in-sample. A strategy: no.** Q1 and N28 are both dropped as routes to a book the owner could hold.
+- **No frozen form is written,** since nothing passed. For the record: 24 months would show the trees' gain over the basket of 20 (8.7 bp) with an expected t near 3.5 if it is all true and 1.8 if half is. That would prove a ranking, at costs the owner
+  does not have, inside a basket that lost to Bitcoin. It is not worth the read.
+- **For the next agent:** do not look for a cheaper way to trade this ranking. It could pay only inside a book that has another reason to hold large coins and pays about 10 bp a side; none is known here.
+- **Limits:** three years, one exchange; the measure of size is spot turnover; class, beta and volatility come from the recheck of the models (own code, agrees with the run); filled sales are taken to pay for purchases of the same wait; no order book, no queue.
+- **Code:** `p4_cache.py` (tables in scratch, under a minute), `p4_large.py`, `p4_execution.py`, `p4_checks.py`. Chain checks: taker book of the trees 7.5 bp over its class (run 7.6), trend 24.3% with a loss of 34.6% (map 24%, 35%).
