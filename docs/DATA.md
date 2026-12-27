@@ -287,6 +287,10 @@ What needs care:
   the bars stop with the membership.
 - The funds were chosen among those that exist today: a cross section of them is survivorship-biased.
 
+### Known faults
+
+- 27 Dec 2026: stocks are in this archive because they were index members at some time up to December 2026, so having bars leans upward (+10 to +13 bp a month); use it only for members of the day. Coverage, affected results and a second, smaller gap: [note](research/notes/minute_archive_hindsight.md).
+
 ## Providers (`quantdesk/providers/`)
 
 Each provider implements `daily(tickers, start, end)` -> `(ticker, frame)` and/or
