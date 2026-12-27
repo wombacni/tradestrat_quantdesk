@@ -9814,7 +9814,10 @@ entries:
     engine's signals
   result: '69% of 470 fresh calls are clean (interval 65% to 73%), against 29% of the first version''s. Nine of 19 kinds reach the target
     of 70%. It names 29% of the old signals that were clean. Random walks show as many patterns as real coins (117 against 86 in 10,000
-    bars). 7,947 calls compared with later bars changed: no difference.'
+    bars). 7,947 calls compared with later bars changed: no difference.
+    The owner then marked 240 charts: he sees a real pattern in 86% (78% to 91%) of 114 calls and agrees with the name in 79%
+    (71% to 85%); half of 48 signals the audit had rejected are real to him. Rules changed on half of his charts: names right in
+    86% (74% to 93%) of the calls judged on the other half, before 77%.'
   headline:
     metric: '% of 470 fresh calls clean to a strict reader (first version: 29)'
     value: 69
@@ -9826,7 +9829,7 @@ entries:
   failure_class: none
   locked_read: none; 2025-01-01 on unopened
   trials: 0
-  reopen_if: The owner's own marks on the 240 prepared charts; then a frozen plan for stage 2 on his word.
+  reopen_if: The owner's second round of marks (240 new charts are ready); then a frozen plan for stage 2 on his word.
   notes: 'The reader was the agent that built the rules. The audit found clean patterns of the first engine no better than a plain breakout
     after costs. Closest entries: chart_patterns, crypto_engine, path_shape.'
   config: config/research/crypto_engine2.yaml
@@ -9838,6 +9841,56 @@ entries:
   - docs/research/lines/crypto/engine2/STAGE1.md
   - docs/research/lines/crypto/engine2/AUDIT.md
   - docs/research/lines/crypto/engine2/crypto_engine2_DRAFT.md
+  - docs/research/lines/crypto/engine2/MARKS1.md
+
+- id: crypto_engine2_context
+  title: 'Chart engine, second version: does a pattern go on in the direction of the impulse before it'
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-27'
+  family: swing_breakout
+  asset_class: crypto spot, dead coins included
+  horizon: hours to days
+  idea: Triangles, rectangles and flags are continuation formations, so after a strong impulse with high volume the pattern should
+    go on in the impulse's direction (the owner's example, a symmetrical triangle after a strong, loud fall). Measured from the bar
+    at which a clean shape stands and only the break is missing.
+  reason: The textbooks call these formations pauses of a move; the side that pushed before is expected to push again.
+  idea_source: The owner, 27 Dec 2026; Edwards and Magee, Murphy, Bulkowski (from memory)
+  data: ext/crypto_archive, development tables crypto_archive@4284c263, 4-hour and daily bars of spot coins
+  period: 2020-01-01 to 2024-12-31
+  data_read:
+  - ext/crypto_archive, spot coins | 2020 to 2024-12-31 | what followed 20,565 shapes and 15,371 pauses without a shape; years
+    read before by crypto_engine, crypto_map and crypto_models, not blind
+  result: 'Not as a general rule. On 4-hour bars 51.2% (error 0.9) of 11,807 patterns go two usual ranges in the impulse''s
+    direction first, after an equal pause without a pattern 50.6%, on the same bars dealt again 50.2%; daily 49.0% (2.4). 61%
+    break with the impulse, on dealt bars 60%: geometry. The owner''s example, strong, loud and downward: 56.1% (2.8) of 1,033,
+    pauses 46.9%; its mirror image upward 48.4%, pauses 51.9%. Trades with the break lose 16 bp after costs on 4-hour bars.'
+  headline:
+    metric: points more often in the impulse's direction than after the same impulse and a pause without a pattern, 4-hour bars
+    value: 0.6
+    lo: -1.7
+    hi: 2.9
+  benchmark: The same impulse followed by a pause without a pattern; the coins' own bars dealt again; random walks; the coin's
+    usual share
+  verdict: Exploratory, descriptive, nothing frozen. The general claim is not shown; the downward half is a hint from one row of
+    many that its mirror image contradicts
+  failure_class: no_better_than_simpler
+  locked_read: none; 2025-01-01 on unopened
+  trials: 140
+  reopen_if: A frozen stage 2 on the owner's word, with both directions in one test and beside it the rival reading that after a
+    strong, loud move coins with a clean pattern fall whichever way they came from, confirmed on data that has not been asked.
+  notes: '140 rows of one table fixed before the first look; 6 of the 123 with enough cases lie beyond twice their error, about as
+    many as chance gives. The same work added the impulse, the class of the textbooks, a gauge of buyers and sellers and reversal
+    zones to every call; gauge and zones are untested. Closest entries: crypto_engine, crypto_engine2_stage1, crypto_map (coins
+    fall behind after a buying climax).'
+  config: config/research/crypto_engine2.yaml
+  links:
+    result: docs/research/lines/crypto/engine2/CONTEXT.md
+    doc: docs/research/lines/crypto/engine2/crypto_engine2_stage2_DRAFT.md
+    code: scripts/nl/tests_crypto_engine2
+  sources:
+  - docs/research/lines/crypto/engine2/CONTEXT.md
+  - docs/research/lines/crypto/engine2/crypto_engine2_stage2_DRAFT.md
 
 - id: mom_rot_ndx100_d1
   title: Rerun of mom_rot_ndx100 on data with the dead names

@@ -1,6 +1,7 @@
 # The chart engine, version 2, stage 1: recognition
 
 27 December 2026. Built and measured on 2020 to 2024; nothing from 2025 on was read, nothing is frozen, no price after a signal was looked at.
+**Later the same day the owner marked the 240 charts; the rules, and the proposals of section 6, are changed in [`MARKS1.md`](MARKS1.md).** This page describes the engine before that (today: `ENGINE2_RULES=stage1`).
 Basis: [`AUDIT.md`](AUDIT.md), [`DESIGN.md`](DESIGN.md). Stage 2 (who pushes, zones, forecast, money) is not part of this.
 
 ## The answer
@@ -164,4 +165,4 @@ Checked in a browser over a local address: all 240 charts draw, marks survive, t
 
 - Code: `detect2.py` (rules), `made_up.py` (drawings, walks), `coins.py`, `measure.py`, `first_version.py`, `fresh.py`, `sheets.py`, `render2.py`, `mark/` in `scripts/nl/tests_crypto_engine2/`; tests in `tests/test_crypto_engine2.py`.
 - With prices, in the store only (`nl_results/crypto_engine2/`): `stage1/` (all calls, tables, `fresh/` with the 48 sheets and the marks), `mark/`.
-- Again: `measure.py all`, `ahead`, `walks`, `tables` (about 30 minutes together, three processes); `first_version.py`; `fresh.py report`; `mark/build.py`.
+- Again, with `ENGINE2_RULES=stage1`: `measure.py all` (first, since saved calls are only read by the code that made them), `ahead`, `walks`, `tables` (about 30 minutes together, three processes); `first_version.py`; `fresh.py report`; `mark/build.py`.

@@ -15,13 +15,17 @@ import numpy as np
 from . import detect2 as d2
 
 
-def chart(s: d2.Series, t: int, points=(), lines=(), start: int | None = None) -> dict:
-    """``points``: (what, bar, log price); ``lines`` as in :class:`detect2.Call`."""
+def chart(s: d2.Series, t: int, points=(), lines=(), start: int | None = None,
+          wide: bool = False) -> dict:
+    """``points``: (what, bar, log price); ``lines`` as in :class:`detect2.Call`. ``wide``: more of
+    what lies before the pattern, and the first bar's place in the series as ``from``."""
     start = t - 60 if start is None else int(start)
     t = int(t)
     long_ = t - start
     first = min([start, *(q["a"] for q in lines)])
-    a = max(0, min(t - int(np.clip(long_ + max(25, 0.6 * long_), 60, 200)), first - 3))
+    back = np.clip(2.4 * long_, 110, 230) if wide else np.clip(long_ + max(25, 0.6 * long_), 60,
+                                                               200)
+    a = max(0, min(t - int(back), first - 3))
     u, now = float(s.unit[t]), float(s.close[t])
 
     def y(v):
@@ -32,6 +36,8 @@ def chart(s: d2.Series, t: int, points=(), lines=(), start: int | None = None) -
     v = s.volume[w]
     out["v"] = np.round(v / max(v.max(), 1e-12), 3).tolist()
     out["u"] = u
+    if wide:
+        out["from"] = a
     out["points"] = [[w_, int(k) - a, y(p)] for w_, k, p in points if k >= a]
     out["lines"] = []
     for q in lines:

@@ -26,11 +26,11 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
 | Pre-registered follow-up tests | 46 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 61 | n/a |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 62 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **272** | **0** |
+| **All entries** | **273** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -335,7 +335,7 @@ Counts:
 | Index reversal (buying index funds after weak days) | 5 | 3 | 8 |  | 7 |  | 23 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
 | Pairs and relative value | 2 | 2 |  |  |  | 2 | 6 |
-| Swing, breakout and pullback setups | 6 | 2 | 1 |  |  | 1 | 10 |
+| Swing, breakout and pullback setups | 6 | 2 | 2 |  |  | 1 | 11 |
 | Sector-relative stock rules | 5 | 2 |  |  |  |  | 7 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
 | Sessions: overnight, last half hour, intraday momentum |  | 3 | 3 |  | 5 |  | 11 |
@@ -467,6 +467,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `chart_patterns` | Chart patterns by rule, networks that read charts, and an engine that forecasts forming p… | pre-registered test | 0.00 [-0.01, 0.01] tight base, the most frequent pattern, against a random stock of the same liquidity third over 10 sessions, 2017-2021, before costs | No test on later prices passes; eight of nine falsifiers met. Not met is 'patterns cannot be seen coming', wh… | no edge before costs |
 | `first_pullback_and_opening_momentum` | Long-term index pullback and opening intraday momentum (removed after an hour) | removed early, no record | No result was recorded. pullback_indices_lt, open_us_momentum, open_eu_momentum and the intraday_momentum mode were removed in release 0.7.1, about 5… | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
 | `crypto_engine2_stage1` | Chart engine, second version, stage 1: does it recognise what a chart reader would accept | exploratory | 69.00 [65.00, 73.00] % of 470 fresh calls clean to a strict reader (first version: 29) | Exploratory, recognition only. Fewer than half of the kinds reach the target, so a stage 2 would cover nine a… | not a failure (measurement or open) |
+| `crypto_engine2_context` | Chart engine, second version: does a pattern go on in the direction of the impulse before… | exploratory | 0.60 [-1.70, 2.90] points more often in the impulse's direction than after the same impulse and a pause without a pattern, 4-hour bars | Exploratory, descriptive, nothing frozen. The general claim is not shown; the downward half is a hint from on… | a simpler rule does as well |
 
 ### Sector-relative stock rules
 

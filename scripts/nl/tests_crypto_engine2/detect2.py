@@ -20,14 +20,25 @@ the shape itself is built from bars up to t-1, bar t can only break it.
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import numpy as np
 import yaml
 
-CONFIG = yaml.safe_load((Path(__file__).resolve().parents[3] / "config" / "research"
-                         / "crypto_engine2.yaml").read_text())["detect2"]
+ALL = yaml.safe_load((Path(__file__).resolve().parents[3] / "config" / "research"
+                      / "crypto_engine2.yaml").read_text())
+RULES = os.environ.get("ENGINE2_RULES", "marks1")              # "stage1": as measured in STAGE1.md
+
+
+def laid_over(base: dict, more: dict) -> dict:
+    """``base`` with the numbers of ``more`` in their places."""
+    return base | {k: laid_over(base[k], v) if isinstance(v, dict) and isinstance(base.get(k), dict)
+                   else v for k, v in more.items()}
+
+
+CONFIG = ALL["detect2"] if RULES == "stage1" else laid_over(ALL["detect2"], ALL[RULES])
 K = CONFIG
 
 # the bullish name -> the name of its twin upside down
@@ -36,10 +47,23 @@ TURNED = {"inverse_head_shoulders": "head_shoulders", "double_bottom": "double_t
           "falling_wedge": "rising_wedge", "channel_down": "channel_up", "flag": "bear_flag",
           "symmetrical_triangle": "symmetrical_triangle", "rectangle": "rectangle",
           "pennant": "pennant"}
+# triangles and wedges broken against the books; read upward they have the other name
+AGAINST = {"descending_triangle": "ascending_triangle", "rising_wedge": "falling_wedge"}
 KINDS = ("head_shoulders", "inverse_head_shoulders", "double_top", "double_bottom", "triple_top",
          "triple_bottom", "ascending_triangle", "descending_triangle", "symmetrical_triangle",
          "falling_wedge", "rising_wedge", "channel_down", "channel_up", "rectangle", "flag",
          "bear_flag", "pennant", "cup", "rounding_bottom")
+
+
+def mirrored(name: str) -> str | None:
+    """The name of a shape, read upward, once the chart is turned back; None: it has no twin."""
+    return TURNED.get(name) or AGAINST.get(name)
+
+
+def usual_side(name: str) -> int:
+    """The side on which the books expect the break: 1 up, -1 down, 0 either."""
+    own, twin = TURNED.get(name), {v for k, v in TURNED.items() if k != v}
+    return 0 if own == name else -1 if name in twin else 1
 
 
 # ------------------------------------------------------------------------------------ conditions
@@ -334,8 +358,7 @@ def drying(c: View, early: slice, late: slice) -> Item:
 
 def spike(c: View, x: int, height: float) -> Item:
     """A low that is one shadow is no low a reader trusts."""
-    near = c.c[max(0, x - 2): min(x + 3, c.t)].min()
-    return most("not a single spike", (near - c.l[x]) / height, K["before"]["spike"])
+    return most("not a single spike", _wick(c, x) / height, K["before"]["spike"])
 
 
 # ------------------------------------------------------------------------------- tops and bottoms
@@ -349,6 +372,8 @@ def double(c: View, x: int, m: int, y: int) -> Shape | None:
                     or abs(one - two) > r["level"][0] / K["near"] * height):
         return None
     lows = [k for k, s in turns_in(c.h, c.l, x, y, r["zigzag"] * height) if s < 0]
+    if "same_level" in r:                                      # one well above the two is no third
+        lows = [k for k in lows if (float(c.l[k]) - (one + two) / 2) / height <= r["same_level"]]
     over = float((c.h[x: t].max() - top) / height)
     prior, k = before(c, x, top, height, y - x, r)
     items = [
@@ -391,6 +416,9 @@ def triple(c: View, x: int, a: int, y: int, b: int, z: int) -> Shape | None:
         least("lows far enough apart", min(gaps), r["apart"]),
         most("even spacing", max(gaps) / min(gaps), r["spacing"]),
         least("both rallies between them", (min(one, two) - mean) / height, r["inner"]),
+        *([most("both rallies end on one level", abs(one - two) / height, r["necks"]),
+           most("middle low reaches the level", (float(three[1]) - float(three[0] + three[2]) / 2)
+                / height, r["middle"])] if "necks" in r else []),
         between("exactly three lows", len(lows), (2.9, 3.1)),
         least("height against noise", height / c.u, r["size"]),
         most("no higher high skipped", (c.h[x: t].max() - top) / height, r["over"]),
@@ -444,6 +472,8 @@ def shoulders(c: View, x: int, a: int, y: int, b: int, z: int | None) -> Shape |
         least("height against noise", height / c.u, r["size"]),
         most("one head and no second", split, r["split"]),
         spike(c, y, height)]
+    if "wick" in r:                                            # a shoulder that is one shadow
+        items.append(most("left shoulder is no mere shadow", _wick(c, x) / left, r["wick"]))
     done = z is not None
     skipped = float(c.l[x] - c.l[x: a + 1].min())              # a deeper low inside a shoulder
     if done:
@@ -456,6 +486,9 @@ def shoulders(c: View, x: int, a: int, y: int, b: int, z: int | None) -> Shape |
         else true("shoulders alike", False, grows=True)]
     if done:
         gaps = (y - x, z - y)
+        if "clear" in r:                                       # in price, not from the neckline
+            nearer = min(float(c.l[x]), float(c.l[z])) - float(c.l[y])
+            items.append(least("head beyond both shoulders", nearer / height, r["clear"]))
         items += [
             most("time symmetry", max(gaps) / min(gaps), r["time"]),
             least("long enough", z - x, r["bars"]),
@@ -478,6 +511,11 @@ def shoulders(c: View, x: int, a: int, y: int, b: int, z: int | None) -> Shape |
                  [line("move", k, c.h[k], x, c.l[x]),
                   line("neck", x, neck(x), t, neck(t), [a, b])],
                  x, "right shoulder" if done else "second trough")
+
+
+def _wick(c: View, x: int) -> float:
+    """How far the low at x lies under every close beside it."""
+    return float(c.c[max(0, x - 2): min(x + 3, c.t)].min() - c.l[x])
 
 
 def _alike(left, right, height, rule):
@@ -535,6 +573,11 @@ def band_name(up: float, lo: float) -> str | None:
         return "symmetrical_triangle"
     if up < -flat and lo < -flat:
         return "falling_wedge"
+    if K.get("either_side"):
+        if up < -flat and abs(lo) <= flat:
+            return "descending_triangle"
+        if up > flat and lo > flat:
+            return "rising_wedge"
     return None
 
 
@@ -585,6 +628,7 @@ def between_lines(c: View, a: int, u0: float, us: float, l0: float, sl: float, z
     name = name or band_name(us * (n - 1) / begin, sl * (n - 1) / begin)
     if name is None:
         return None
+    twin = AGAINST.get(name, name)                             # whose limits it shares
     up, lo, many, turns = _reach(c, z, (u0, us), (l0, sl), near)
     if c.early and (len(up) < 2 or len(lo) < 2):
         return None
@@ -608,8 +652,11 @@ def between_lines(c: View, a: int, u0: float, us: float, l0: float, sl: float, z
         most("no long stretch without a touch", gap / n, r["gap"]),
         most("closes stay inside", outside, r["outside"]),
         most("few shadows through the lines", poke, r["pokes"]),
-        least("long enough", n, r["bars"][name], grows=True),
-        least("height against noise", tall / c.u, r["size"][name])]
+        least("long enough", n, r["bars"][twin], grows=True),
+        least("height against noise", tall / c.u, r["size"][twin])]
+    if "far" in r:                                             # one shadow right across the shape
+        items.append(most("no shadow far beyond the lines", max(
+            float((c.h[a: t] - upper).max()), float((lower - c.l[a: t]).max())) / w, r["far"]))
     if name == "rectangle":
         items.append(most("lines level", max(abs(us), abs(sl)) * (n - 1) / w, r["level"]))
     elif name == "channel_down":
@@ -625,8 +672,9 @@ def between_lines(c: View, a: int, u0: float, us: float, l0: float, sl: float, z
         room = (float(c.h[back].max()) - (l0 + sl * a) if c.l[a] - (l0 + sl * a) <= near(a)
                 else (u0 + us * a) - float(c.l[back].min())) / begin
         items.append(least("begins after the move into it", room, r["enters"]))
-        if name == "ascending_triangle":
-            items.append(least("lows rise", sl * (n - 1) / begin, r["rises"], grows=True))
+        if twin == "ascending_triangle":
+            slope = sl if name == twin else -us
+            items.append(least("lows rise", slope * (n - 1) / begin, r["rises"], grows=True))
     items += broke(c, u0 + us * t, u0 + us * (t - 1), max([a, *up, *lo]), 0.5 * n)
     items.append(drying(c, slice(a, a + n // 2), slice(a + n // 2, t)))
     pts = sorted([("touch", k, float(c.h[k])) for k in up] + [("touch", k, float(c.l[k]))
@@ -637,8 +685,10 @@ def between_lines(c: View, a: int, u0: float, us: float, l0: float, sl: float, z
 
 
 # ------------------------------------------------------------------------------- flags and bowls
-def flag(c: View, foot: int, p: int, converge: bool) -> Shape | None:
-    r, t = K["flag"], c.t
+def flag(c: View, foot: int, p: int, converge: bool, long_: bool = False) -> Shape | None:
+    """``long_``: a run of up to ``pole_bars`` and a pause of several weeks, with limits of its
+    own; a reader still calls it a flag, the books rather a channel or rectangle after a rise."""
+    r, t = K["flag"] | (K["flag"]["long"] if long_ else {}), c.t
     pole = float(c.h[p] - c.l[foot])
     m = t - 1 - p
     if m < 3 or pole < K["near"] * r["size"][0] * c.u:
@@ -657,6 +707,10 @@ def flag(c: View, foot: int, p: int, converge: bool) -> Shape | None:
     rh, rl = h - h.mean() - sh * x, lo - lo.mean() - sl * x
     mean = max(float(h.mean() - lo.mean()), 1e-9)
     begin, end = mean - (sh - sl) * (m - 1) / 2, mean + (sh - sl) * (m - 1) / 2
+    tilt = min(-sh, sl) * (m - 1) / max(begin, 1e-9)           # both lines have to slope
+    narrows = sh < 0 < sl and tilt >= r.get("tilt", [0.0])[0]
+    if long_ and not 1 <= m / (p - foot) <= r["pause_to_pole"]:
+        return None
     items = [
         least("pole against noise", pole / c.u, r["size"]),
         least("pole is a straight run", straight, r["straight"]),
@@ -671,24 +725,31 @@ def flag(c: View, foot: int, p: int, converge: bool) -> Shape | None:
         most("orderly, between two lines", float(max(np.ptp(rh), np.ptp(rl))) / pole,
              r["residual"])]
     if converge:
-        items += [true("highs fall and lows rise", sh < 0 < sl, grows=True),
+        items += [true("highs fall and lows rise", narrows, grows=True),
                   most("lines converge", max(end, 0) / max(begin, 1e-9), r["converge"],
                        grows=True)]
     else:
         items.append(most("drifts sideways or back", sc * (m - 1) / pole, r["drift"]))
-        items.append(true("not a pennant", not (sh < 0 < sl and end <= r["converge"][0] * begin)))
+        items.append(true("not a pennant", not (narrows and end <= r["converge"][0] * begin)))
+        if long_:                                              # weeks of pause need two lines
+            z = turns_in(c.h, c.l, p, t - 1, 0.5 * mean)
+            ups, los = (sum(s == side for _, s in z) for side in (1, -1))
+            items.append(least("price swings from side to side", min(ups, los), r["swings"],
+                               grows=True))
     at = float(h.mean()) + float(rh.max()), float(lo.mean()) + float(rl.min())
     e0, e1 = -(m - 1) / 2, (m + 1) / 2
     level = max(at[0] + sh * e1, float(h[-r["leaves"]:].max()))   # the line and the last bars
     items += broke(c, level, level, p, r["bars"][1])
     items.append(drying(c, slice(foot, p + 1), slice(p + 1, t)))
-    return Shape("pennant" if converge else "flag", items,
+    name = "pennant" if converge and not K.get("pennant_is_flag") else "flag"
+    return Shape(name, items,
                  [("foot", foot, float(c.l[foot])), ("top", p, float(c.h[p]))],
                  [line("pole", foot, c.l[foot], p, c.h[p]),
                   line("upper", p + 1, at[0] + sh * e0, t, at[0] + sh * e1,
                        [p + 1 + int(np.argmax(rh))]),
                   line("lower", p + 1, at[1] + sl * e0, t, at[1] + sl * e1,
-                       [p + 1 + int(np.argmin(rl))])], foot, f"pause of {m} bars")
+                       [p + 1 + int(np.argmin(rl))])], foot,
+                 f"pause of {m} bars" + (", narrowing" if converge and name == "flag" else ""))
 
 
 def _bowl(c: View, a: int, b: int, rim: float) -> tuple[float, float, float]:
@@ -783,8 +844,9 @@ def rounding(c: View, left: int) -> Shape | None:
 
 
 # -------------------------------------------------------------------------------------- proposals
-def propose(c: View, breaking: bool) -> list[Shape]:
-    """Every judged candidate at bar t, read upward. ``breaking``: only what bar t breaks."""
+def propose(c: View, breaking: bool, pauses: bool = False) -> list[Shape]:
+    """Every judged candidate at bar t, read upward. ``breaking``: only what bar t breaks.
+    ``pauses``: only shapes between two lines and flags."""
     out: dict = {}
 
     def add(key, make, *a):
@@ -795,8 +857,10 @@ def propose(c: View, breaking: bool) -> list[Shape]:
     for size in K["swings"]:
         z = [(k, s) for k, s in c.points(size) if t - k <= K["longest"]]
         lows, highs = [k for k, s in z if s < 0], [k for k, s in z if s > 0]
-        _lows(c, lows[-K["last_lows"]:], highs, breaking, now - room, add)
         _bands(c, highs[-K["bands"]["last"]:], lows[-K["bands"]["last"]:], breaking, add)
+        if pauses:
+            continue
+        _lows(c, lows[-K["last_lows"]:], highs, breaking, now - room, add)
         if size >= K["bowl_swings"]:
             for j, right in enumerate(highs[::-1][:3]):
                 if t - right > K["cup"]["handle_most"]:
@@ -815,6 +879,14 @@ def propose(c: View, breaking: bool) -> list[Shape]:
             if p - foot >= 2:
                 for conv in (False, True):
                     add(("flag", foot, p, conv), flag, c, foot, p, conv)
+    if "long" in K["flag"] and t > K["warm"] // 2:
+        lo, hi = K["flag"]["long"]["bars"]
+        for a, b in ((lo, (lo + hi) // 2), ((lo + hi) // 2, hi)):  # the top of either half
+            p = t - 1 - b + int(np.argmax(c.h[t - 1 - b: t - a]))
+            for back in K["flag"]["long"]["pole_bars"]:
+                foot = p - back + int(np.argmin(c.l[p - back: p]))
+                if p - foot >= K["flag"]["long"]["least_pole"]:
+                    add(("long flag", foot, p), flag, c, foot, p, False, True)
     return [s.settled() for s in out.values() if s is not None]
 
 
@@ -895,9 +967,9 @@ def _call(c: View, best: Shape, others: list[Shape], turned: bool, complete: boo
     needed = [x for x in best.items if x.needed]
     names = {}
     for s in others:
-        name = TURNED[s.name] if turned else s.name
+        name = mirrored(s.name) if turned else s.name
         names[name] = max(names.get(name, 0.0), round(s.quality, 1))
-    own = TURNED[best.name] if turned else best.name
+    own = mirrored(best.name) if turned else best.name
     names.pop(own, None)
 
     def flip(d: dict) -> dict:
@@ -910,15 +982,29 @@ def _call(c: View, best: Shape, others: list[Shape], turned: bool, complete: boo
 
 
 def allowed(name: str, turned: bool) -> bool:
-    return (name in TURNED if turned else True) and (
-        TURNED[name] if turned else name) not in K["dropped"]
+    own = mirrored(name) if turned else name
+    return own is not None and own not in K["dropped"]
 
 
-def at_bar(c: View, turned: bool, breaking: bool, grades=("clean",)) -> list[Shape]:
+# conditions that make the name: while one of them is open the shape is something else
+NAMING = {"highs fall and lows rise", "lines converge", "lows rise", "channel slopes"}
+
+
+def shown(s: Shape) -> bool:
+    """May a forming shape be shown under its name? A pennant whose lines run side by side is a
+    flag, head and shoulders without the right shoulder are a peak, and a triangle that has not
+    broken is expected on the side of the books."""
+    if K.get("name_first") and (s.step == "second trough" or s.name in AGAINST or any(
+            x.key in NAMING and not x.met for x in s.items)):
+        return False
+    return True
+
+
+def at_bar(c: View, turned: bool, breaking: bool, grades=("clean",), pauses=False) -> list[Shape]:
     """Judged shapes of the wanted verdicts at one bar, best quality first."""
     with np.errstate(all="ignore"):
-        got = [s for s in propose(c, breaking) if allowed(s.name, turned)
-               and s.complete is breaking and s.verdict in grades]
+        got = [s for s in propose(c, breaking, pauses) if allowed(s.name, turned)
+               and s.complete is breaking and s.verdict in grades and (breaking or shown(s))]
     return sorted(got, key=lambda s: (grades.index(s.verdict), -s.quality - K["first"].get(
         s.name, 0), s.name, s.start))
 
