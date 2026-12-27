@@ -12,7 +12,7 @@ published_evidence:
   - "Own results: x_rs_short_models (US small caps: ridge ahead of trees and three networks, no top tenth paid), x_rs_filter_map, path_shape, learned_weights_v2, chart_patterns"
 role: alpha
 universe: "as crypto_map: spot coins above the floor, point in time, dead ones included; features of a coin's perpetual where it has one"
-dataset: "ext/crypto_archive [crypto_archive@PENDING: the version code is written here and into the config by amendment before the run]; USDT in USD from ext/crypto (Kraken daily)"
+dataset: "ext/crypto_archive [crypto_archive@fe92662f]; USDT in USD from ext/crypto (Kraken daily)"
 dev_start: 2020-01-01
 dev_end: 2024-12-31
 locked_start: 2025-01-01
@@ -29,15 +29,15 @@ ppy: 365
 max_tier: C
 falsified_if:
   - "there is something to learn: not shown if no model, ridge included, has a neutral spread above zero inside the false-discovery set"
-  - "a learned model adds something to ridge: not shown if none of M1, M2, M3 beats M0 inside the set"
+  - "a learned model adds something to ridge: not shown if none of M1, M2, M3 beats M0 inside the set; a difference counts only if the same model's own neutral spread is inside the set and the difference is above zero before costs (ruling N9)"
   - "the ranking pays: not shown if no model's long-only book beats its size classes after 10 bp and the half-spread inside the set"
-  - "raw bars with true signed volume hold more than the table: not shown if M2 minus M0 does not pass at any horizon"
+  - "raw bars with true signed volume hold more than the table: not shown if M2 minus M0 does not pass at any horizon; a pass counts only under the two conditions of ruling N9"
   - "fitting again every month helps: not shown if neither monthly minus yearly nor quarterly minus yearly passes"
   - "the engine finds signals of its own: not shown if no feature of the library and no cluster of the network passes in 2023 and 2024"
 ---
 # crypto_models: do learned models rank coins, and can they find signals nobody named?
 
-**Status.** Draft of 25 December 2026, with the lead's rulings of 26 December (last section), not frozen. No outcome was computed on real prices. Exploratory line, no tier. Data, eligibility, size classes, fills, costs, order
+**Status.** Written on 25 December 2026, with the lead's rulings up to the freeze (last section); hash and time of the freeze stand in `frozen.csv`. No outcome was computed on real prices. Exploratory line, no tier. Data, eligibility, size classes, fills, costs, order
 forms, ends, funding and readings (e1, eb, e2) are **sections 1 to 4 of `crypto_map`, by import**. This text says only what is added.
 
 **Question.** (1) Does a model that sees everything at once rank coins over the next 4 hours, 24 hours or 7 days, better than a ridge regression, and
@@ -308,3 +308,70 @@ made before the shared maker built twins that move closely together (row 22 of t
 count in no market column, breadth or comparison; perpetuals the archive holds twice count once; the version code covers the list of drawn coins. New
 listings with 5-minute bars change nothing here, since only eligible coins have rows. No placebo is used in this plan, so the drawn deals of the map do
 not enter: p is the larger of bootstrap and Newey-West. A round trip is one position in one coin from entry to exit, as in the map.
+
+### Last rulings before the freeze
+
+26 December 2026, by the lead. S1 to S4 of `crypto_map` (last section) hold here by import:
+- **S1.** A coin without a half-spread is never eligible. No code checks it; the count of such coin-days on the tables of this version is zero, and the run refuses
+  other tables.
+- **S2.** Depth within 0.2% of the price is used nowhere in this plan or its code. Nothing changes.
+- **S3.** The table of hourly half-spreads was rebuilt once; the correction enters the code after the three runs.
+- **S4, not blind.** An agent of the strategy search screened other coin ideas on the development years (108 looks: hours, weekends, ten large coins against
+  Bitcoin, trend, volatility sizing, funding as income). No feature, model, horizon or limit of this plan was changed because of it.
+
+**S5, noise check** (code and settings `7eb950ff3371`, made-up markets only).
+
+| Part | Panels | Result |
+|---|---|---|
+| ridge, trees and search, no effect | 40 of 40 (26 Dec) | within every limit: 3.2% of the model p-values and 4.6% of the search p-values below 0.05 (limit 8%); a find on books in 1 of 40 panels, no confirmed feature |
+| margins | from these 40 | **none** (`margins: {}` in the config, as the check derived) |
+| networks, no effect | 10 of 10 (26 Dec) | within every limit: M2's spread has p below 0.05 in 0, 0 and 1 of 10 panels at 4 h, 24 h, 7 d (3 fail); 4.7% of the network p-values and 2.9% of the cluster p-values below 0.05 (limit 10%); largest leaning t 1.6 (limit 4.1), of ridge and trees 0.8 (limit 3.2) |
+| planted effects | 16 of 16 (27 Dec) | strength 0.1% a day: not found (0 to 20% of 5 panels in the set); 0.3%: found by ridge and trees. Two features that meet, 0.5% a day: found by trees and the mix at 4 and 24 h, not by M2. Shape in raw bars, 0.5% a day: found by none |
+| verdict | 66 of 66 | **passed**, 27 December 2026, 02:14 |
+
+*Reading of 27 December.* The check ran in three starts (cheap panels, networks, planted effects) under one code state; the shares above cover all 66 panels, none is missing.
+Known already: ridge's 7-day book leans on e1 (+14 bp after costs, t 3.2) and not on eb (-6 bp); a pass needs both. The same taste for beta shows in the mix: its 7-day forecast correlates with beta by
+0.35 (t 3.6 over 10 panels), its book makes +8 bp on e1 (t 1.0) and -2 on eb. That is the lean ruling N1 is about, described and in no gate; the readings that decide do not lean.
+
+**What the gates do not catch: "better than ridge" at 4 hours can be found without any learning.** On the 10 noise panels M2 minus M0 had p below 0.05 in 6 and was inside the set of 35 in 2. Before costs the
+two books were equal there (0.1 to 0.4 bp); after costs M2 was 2 to 3 bp ahead because it trades less. It was also "found" in 2 of 3 panels of each planted effect, neither of which its spread
+found. No model can pass by this, since a pass also asks for tests 1 and 2, and M2's 4-hour book lost money in every panel. But test 3 is what the second and the fourth falsifier name. **The report
+therefore shows the difference before costs and the spread of the same model beside every find of test 3,** and says "trades less" where only the costs differ. The test, its p and the set stay as they are.
+
+**Ruling N9 (lead, 27 December 2026, before the freeze, from the made-up markets only).** Because test 3 can be found on pure noise by trading less, a find of test 3 counts for the second
+and the fourth falsifier only if (a) the same model's own neutral spread (test 1) at that horizon is inside the false-discovery set and (b) the difference to M0 before costs is above zero.
+This only makes both statements harder to show; the test, its p, the set and every pass rule of a model are unchanged. No real outcome was known when this was written.
+
+*Smallest effect found with 80% probability* in basis points over the holding time, from the intervals of the made-up markets (alone; as the first of 35). The run prints its own first figure.
+
+| Test | 4 hours | 24 hours | 7 days |
+|---|---|---|---|
+| spread | 1.5 to 1.7; 2.2 to 2.5 | 9; 13 to 14 | 48 to 55; 70 to 80 |
+| book after costs (e1) | 0.8 to 1.7; 1.2 to 2.5 | 5 to 7; 7 to 10 | 26 to 45; 38 to 65 |
+| its start on noise, which an effect has to make up first (e1) | -2 to -9 | -3 to -7 | -15 to +14 |
+| better than ridge | 0.8 to 2.0; 1.2 to 2.8 | 4 to 7; 6 to 10 | 22 to 50; 32 to 73 |
+| monthly or quarterly minus yearly, a day held | | 2; 3 | |
+
+| Planted, share of panels in the set | 4 hours | 24 hours | 7 days |
+|---|---|---|---|
+| strength 0.3% a day: spread of M0, M1 | 80%, 100% | 100%, 100% | 100%, 100% |
+| its books | 20%, 0% | 80%, 100% | 80%, 100% |
+| M1 better than ridge | 20% | 20% | 20% |
+| two features meet, 0.5%: spread of M1, M2, M3 | 100%, 0%, 100% | 100%, 0%, 100% | none |
+| its books | none | 100%, 0%, 33% | none |
+| better than ridge | 100%, 67%, 100% | 100%, 67%, 100% | none |
+| shape, 0.5%: spread of M1, M2, M3 | none | none | none |
+
+*Tests without power.* A test counts as such if the check did not find it in most panels at the larger planted size (0.3% a day; 0.5% for what only learned models can see). A line for the wording of
+the report only (judgement, fixed before the run). These **16 of 35** are reported as **"no power"**, never as "nothing there", unless they pass:
+- the books at 4 hours, all four models (4): costs take more than the planted effects give;
+- everything else about M2 (8): its spread found neither planted effect, and its lead over ridge came with none. **So "raw bars hold more than the table" can be shown by this run, hardly refuted;**
+- M1 and M3 better than ridge at 7 days (2);
+- monthly and quarterly minus yearly (2): no effect that changes with time was planted, so nothing is known about them beyond the table.
+
+Weak though not on the list: M3 at 7 days and its 24-hour book, never tried with a simple effect. *The search and the clusters:* no planted effect was sent through them. Their power is the arithmetic of section 7
+alone (0.24 points a day). No feature reached the judging years in any of the 40 panels, so the second half of the search is untried on noise; 31 of the 240 cluster tests had too few events.
+
+*Counts on real coins* (`--stage coverage`, 26 December, no outcome): 1,105,406 rows, 10,949 decisions, 432 coins; 26, 150, 105, 78 and 145 coins a decision in 2020 to 2024, small ones 0.2, 91, 49, 27 and 89.
+84% of the rows have a perpetual. The data check found no problem. The networks' first window, 2020 and 2021, therefore rests mostly on 2021. *Memory:* this count reached 16.7 GB and the noise check
+12.4, not the "below 8 GB" of section 10: nothing large runs beside the run.

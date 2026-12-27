@@ -12,7 +12,7 @@ published_evidence:
   - "Note 12 found no study showing that a consolidation breaks in the direction of accumulated signed volume"
 role: alpha
 universe: "as crypto_map: spot coins above the floor, point in time, dead ones included"
-dataset: "ext/crypto_archive [crypto_archive@PENDING: the version code is written here and into the config by amendment before the run]; USDT in USD from ext/crypto (Kraken daily)"
+dataset: "ext/crypto_archive [crypto_archive@fe92662f]; USDT in USD from ext/crypto (Kraken daily)"
 dev_start: 2020-01-01
 dev_end: 2024-12-31
 locked_start: 2025-01-01
@@ -37,7 +37,7 @@ falsified_if:
 ---
 # crypto_engine: does the chart engine work on coins, and does the true balance help it?
 
-**Status.** Draft of 25 December 2026, with the lead's rulings of 26 December (last section), not frozen. No price was read. Second version of `chart_patterns` under amendment A13. **The one stated change:
+**Status.** Written on 25 December 2026, with the lead's rulings up to the freeze (last section); hash and time of the freeze stand in `frozen.csv`. No outcome was computed. Second version of `chart_patterns` under amendment A13. **The one stated change:
 the market.** With it comes the one input stocks did not have, the side of every trade. What had to be adjusted for it is listed in section 1; the
 readings are also changed where the parent's result showed a weakness (two-sided rules, weights by event). Exploratory, no tier. Data, eligibility,
 size classes, costs, orders, ends and readings are sections 1 to 4 of `crypto_map`, by import.
@@ -282,3 +282,79 @@ version code, a ruling on every open point and a passed noise check of the same 
 2.5% of p-values below 0.05 and no find; 6 with trees and 4 with small networks, no find. Planted: accumulated buying of plus and minus 2% found with the right
 sign in 3 of 3 on both bar sizes; 1% and 2% after a tight base in 3 of 3 on 4-hour bars, in 0 and 1 of 3 on daily bars; the balance inside ranges by E2, E3 and S
 in 2 of 2. Forming patterns are "foreseen" on 4-hour bars without any effect, as on stocks. The full check replaces these figures.
+
+### Last rulings before the freeze
+
+26 December 2026, by the lead. S1 to S4 of `crypto_map` (last section) hold here by import:
+- **S1.** A coin without a half-spread is never eligible. No code checks it; the count of such coin-days on the tables of this version is zero, and the run refuses
+  other tables.
+- **S2.** Depth within 0.2% of the price is used nowhere in this plan or its code. Nothing changes.
+- **S3.** The table of hourly half-spreads was rebuilt once; the correction enters the code after the three runs.
+- **S4, not blind.** An agent of the strategy search screened other coin ideas on the development years (108 looks). None used chart patterns, levels or signed
+  volume, and nothing in this plan was changed because of it.
+
+**S5, noise check, full size: passed** (code and settings `584e49afff84`, 26 December, 09:25 to 19:20, 185 of 185 made-up markets).
+
+| Part, no effect planted | Markets | p below 0.05 (limit 8%) | Markets with a find (limit 15%) |
+|---|---|---|---|
+| 40 rules, 150 coins | 60 | 3.3% (R1 3.7%, R2 6.3%, V 2.1%, G 2.5%) | 2 of 60 |
+| 12 engine tests, trees in the networks' place, 150 coins | 40 | 2.5% | 1 of 40 |
+| 12 engine tests, small networks, 100 coins | 20 | 1.7% | 0 of 20 |
+
+No market carried all 52 tests. With every rule market joined to every engine market afterwards and the set formed over 52, 1.7% had a find.
+
+- **E2 and E3 cannot come out "found" on noise,** because they are read after costs (28 bp a round trip for E2, 9 bp for E3). Before costs their mean is -1.4 to +1.2 bp with
+  trees and -6.3 to 0.0 bp with networks: no lean upward that the cost would hide.
+- **Largest lean of a rule:** R2 accumulation on daily bars, -20 bp (t -3 among 38 looks), against 131 bp that it can detect alone. Noted, not corrected.
+- **Planted balance** (1% for each standard deviation, inside ranges): E2, E3 and S found on both bar sizes in 5 of 5 markets; the gate asked for 3. The effect that reached
+  the picks was large, 1.1 to 1.3 points in 20 hours and 2.8 to 3.1 in five days, four to twelve times what is detectable inside the family. It shows that the engine works, not that it sees small effects.
+- **Finds spill over.** With the balance planted, "early beats waiting" was found as well (F, 60 to 100% of markets); with accumulation planted, so were the 4-hour base, double bottom,
+  triangle and "buying at the break". A pass of F is evidence for early buying only if E2 and E3 do not explain it; a pass of R2 (a) only beside R2 (b).
+- **Geometry says nothing about markets.** Without any effect on prices the networks "foresee" forming patterns in 95 to 100% of markets and read the 4-hour exit better than E0 in 75%
+  (trees: 100%). Only "the balance tells the exit" (E0 against E0-) is clean: 0 of 20 with networks, 2 of 40 with trees on 4-hour bars, 5 of 5 where it was planted.
+  The zeros of the check's file for forming patterns with trees mean "not computed".
+
+*Smallest effect found with 80% probability,* in basis points for each trade, from the spread of the made-up markets (normal approximation; inside the family: as the first
+of 52). The run prints the first figure for every test from its own data (`found_with_80`); that one counts. Inside the family it is 1.4 times as large for R1, R2, V and G, and 1.3 times for E, S
+and F (for these the first figure here is already one-sided and so a little smaller than the printed one).
+
+| Test | 4 hours (held 40 hours; E, S: 20) alone, in the family | Daily (held 10 days; E, S: 5) alone, in the family |
+|---|---|---|
+| E2, after costs (before them 28 more) | 7 to 9; 11 to 13 | 40 to 51; 60 to 77 |
+| E3, after costs | 6 to 8; 9 to 11 | 34 to 44; 50 to 66 |
+| S | 2; 3 to 4 | 12 to 17; 18 to 26 |
+| F reversal, range | 12 to 15; 17 to 22 | 75 to 97; 112 to 145 |
+| F continuation | 28 to 33; 42 to 49 | 167 to 209; **251 to 314** |
+| groups G | 9 to 24; 13 to 34 | 62 to 140; 87 to 197 |
+| base | 11; 16 | 76; 107 |
+| engulfing, triangle, double bottom | 22 to 30; 30 to 43 | 143 to 194; **201 to 273** |
+| hammer | 51; 72 | 398; **560** |
+| cup, flag | 111; **156** | **too few events in every market** (22 and 33) |
+| R2 accumulation | 21; 30 | 134; 189 |
+| R2 buying | 33; 46 | 168; **236** |
+| R2 surge | 55; 77 | 386; **543**, enough events in 2 of 60 markets |
+| V leaves the busiest zone | 8; 11 | 49; 69 |
+| V break, broken support, rejection | 28 to 29; 40 to 42 | 170 to 199; **240 to 281** |
+| V bounce, thin air above | 48; 68 | 327 to 346; **461 to 487** |
+
+**S6, tests without power.** A test counts as such if it needs more than 100 bp (4 hours) or 200 bp (daily) inside the family, the sizes this plan itself planted (judgement,
+fixed before the run). These **16 of 52** are reported as **"no power"** and never as "nothing there", unless they pass or the run's own figure is below the line:
+- 4 hours: cup, flag;
+- daily: cup, flag, hammer, double bottom, triangle, engulfing (the last two just over the line); buying at the break, surge; break, broken support, rejection, bounce, thin air
+  above; early continuation.
+
+Any other test that the run finds with too few events, or above the line, joins them. Weak though not on the list: **the daily base and the daily range group.** Of 1% and 2% planted
+after a base only 0.3 to 0.6 points reached the reading, and it was found in 0 to 2 of 10 markets. **So on daily bars R1 and V are hardly asked at all:** one of seven and one of six
+tests have power. The falsifiers about patterns and levels then rest on the 4-hour bars, and the result says so. *Forced selling* stays outside this test: a recovery of 2% or 4%
+was found in none of 20 markets; a market has about 34 climaxes on 4-hour bars and in 17 of 20 none on daily ones.
+
+*The made-up markets are not the real one.* 150 made-up coins give 107 to 111 eligible coins a day in 2022 to 2024, the real spot market 105, 79 and 145: about as many. The real years 2020
+(26) and 2021 (150) differ more. How often patterns occur on real coins is not in this check; `--stage coverage` counts it (26 December, no outcome): **too few
+events on real coins for three tests, all daily and all on the list of S6: cup (9 events), flag (55, in 27 months), bounce off a support (85).** They stand at p = 1. No 4-hour test is below the minimum; the
+nearest is the cup with 109 events in 63 weeks. Hammer and surge come more often than on the made-up markets (daily 372 against 116, and 366 against 75). *Usual bar range over that of the parent's stocks,* the
+"roughly three times" of section 2: median by year 2.5 to 4.3 on daily bars, 0.9 to 1.7 on 4-hour bars. Daily coin-days to the end of 2021 (section 4 guessed 60,000): 64,378.
+
+**S7, size and time.** Section 8 assumed 230 eligible coins at every bar. The count is 110 on average in 2022 to 2024, and the training windows hold about 1.8 times the coin-hours of the timed
+market. By the measured speeds that is about 6 hours of networks and 7 to 8 in all on a free machine, twice that on a shared one. **Memory is less certain:** the 1-hour charts are cut for
+every coin that was ever eligible before 2024, 364 of them, against about 310 behind the 21 GB of section 8, and the real tables lie beside them. Expect 25 GB or more of 32 (estimate,
+not measured). Nothing else runs beside the pre-training.

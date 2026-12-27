@@ -15,7 +15,7 @@ published_evidence:
   - "Own results: crypto_trend and crypto_trend_slow (trend cuts the drawdown, not shown to raise the return); pairs_range (stock pairs lost before costs, no range test passed), pairs_vecm (unrelated made-up prices pass a statistical pair test as often as real ones)"
 role: alpha
 universe: "USDT-quoted spot pairs and USD-margined perpetuals of the Binance public archive, dead ones included, without stablecoins, wrapped coins, leveraged tokens, metals and shares; median daily dollar volume of 30 ended days at least 5 million USD, applied point in time"
-dataset: "ext/crypto_archive [crypto_archive@PENDING: the version code is written here and into the config by amendment before the run]; USDT in USD from ext/crypto (Kraken daily)"
+dataset: "ext/crypto_archive [crypto_archive@fe92662f]; USDT in USD from ext/crypto (Kraken daily)"
 dev_start: 2018-01-01
 dev_end: 2024-12-31
 locked_start: 2025-01-01
@@ -43,7 +43,7 @@ falsified_if:
 ---
 # crypto_map: what goes with later returns in coins, from minutes to weeks
 
-**Status.** Draft of 25 December 2026, with the lead's rulings of the same evening (last section), not frozen. No outcome was computed for it. Counts
+**Status.** Written on 25 December 2026, with the lead's rulings up to the freeze (last section); hash and time of the freeze stand in `frozen.csv`. No outcome was computed for it. Counts
 come from the archive's file list. Exploratory line, no tier.
 Overview for the owner: `docs/research/lines/crypto/PROGRAMME.md`. Sister plans: `crypto_models`, `crypto_engine`. **Sections 1 to 4 are the shared
 base of all three plans.**
@@ -172,7 +172,7 @@ before the run.
 *Fees a side:* **5 bp** (perpetual, large venue, immediate order), **10 bp** (spot, large venue), **25 bp** (retail spot). Scenarios, not offers. 10
 bp is the headline and the condition of every pass; 5 bp is what the short level is tested at.
 
-*Half-spread, from the bars.* The archive holds no best bid and ask, and the depth bands begin at 0.2% from the price, too wide for a spread. But each
+*Half-spread, from the bars.* The archive holds no best bid and ask, and its depth bands begin at 1% from the price, far too wide for a spread. But each
 bar says what buyers and sellers who crossed the spread paid on average: buyers taker_buy_quote / taker_buy_base; sellers (quote_volume -
 taker_buy_quote) / (volume - taker_buy_base). Half the gap over the close, median over the day's 5-minute bars, is the half-spread. Floor: half of the
 smallest price step of the day, and 0.5 bp. The charge at a fill is the larger of the median of the last 30 days and the value of the last 12 ended
@@ -180,8 +180,8 @@ bars, so stress is priced as stress. New listings that clear the floor in their 
 half-spread as well.
 - *Weakness:* inside a bar buyers cluster while the price rises, which bends the gap. On made-up bars with known spreads of 2 to 50 bp the estimate
   must lie within a factor of 1.5; if not, the larger of it and the high-low estimate of Abdi and Ranaldo (from memory) is used for all coins.
-- *Checks beside:* the high-low estimates of Corwin and Schultz and of Abdi and Ranaldo, which take volatility for spread; from 2023 the depth within
-  0.2%, against the order size.
+- *Checks beside:* the high-low estimates of Corwin and Schultz and of Abdi and Ranaldo, which take volatility for spread. The check of the order size
+  against the depth within 0.2% is dropped: the archive has no such band (last section, S2).
 
 *Order size.* Market impact is ignored only for orders up to **0.01% of the coin's median daily volume, at most USD 10,000**: USD 500 at the floor.
 Beside: every passing book with orders of USD 5,000 and the square-root rule (daily volatility times the root of the order's share of the daily
@@ -522,3 +522,113 @@ O1 and were guarded all along; O1 had no such guard. Means over the 60 panels an
 
 No limit was changed, and a pass has become harder, not easier. The chance of 0.40 for family R near the top was written while O1 was still a test. The
 change voids the first check; the whole check is run again.
+
+### Last rulings before the freeze
+
+26 December 2026, by the lead. They hold for all three plans, which import sections 1 to 4. None changes code, a threshold or a test.
+
+| | Point | Ruling |
+|---|---|---|
+| S1 | a coin without a half-spread | **is never eligible.** The code does not check it: it would charge such a coin the fee alone. The tables of this version hold no such case, and the run refuses any other tables; so the rule holds by count (below). The check enters the code after the three runs |
+| S2 | depth within 0.2% of the price | **dropped, and named as dropped.** The archive holds the bands from 1% to 5% only; the table `near` is empty. It was a comparison beside the spreads, printed by `--stage spreads`, and is read by no cell, cost, eligibility rule, book or verdict of any of the three plans. The 1% band cannot take its place: the tables keep its imbalance (B6), not its size. **That orders of the assumed size have no impact therefore rests on section 3 alone and is not checked against a book** |
+| S3 | the table of hourly half-spreads | `build_fine` left out spot coins that never clear the floor, so the table had 463 rows for 475 coins and could not be read. It was rebuilt with a one-word correction (`trim=False`) from a copy; for every shared coin it equals the old one bit by bit; perpetuals were not affected. The correction (`pending/hs_fix.patch`) enters the code after the three runs, so that the hashes of the noise checks hold. Until then `--stage tables --step fine` is not run. The tables are those of version `crypto_archive@fe92662f` |
+
+*Count for S1* (`docs/research/lines/crypto/pending/missing_spreads.py`, reported again with the result):
+
+| | Spot | Perpetuals |
+|---|---|---|
+| coin-days above the floor, to 31 December 2024 | 192,239 | 246,670 |
+| without a spread at the signal | 0 | 0 |
+| without one in some traded hour of the 29 days after | 0 | 0 |
+| no daily estimate in the last 30 days, so that only the floor of 0.5 bp would be charged | 0 | 0 |
+| new listings of K3 above the floor, after day 1 or day 7: cases, without a spread | 636, 0 | |
+
+*Eligible coins a day* (section 1 assumed about 100 from 2021): spot 26, 150, 105, 79, 145 and perpetuals 28, 107, 128, 171, 241 in 2020 to 2024. Small spot coins:
+0.2 a day in 2020, so that year is not measurable for the small class; 28 to 91 after it. The volume filters flag 0.1% of spot and 0.03% of perpetual coin-days.
+
+*Real data opened before the freeze:* the tables were cut, coins and signals counted, the half-spread compared with two other estimates on 400 coin-days a
+market, missing spreads counted. The count of quiet phases uses Bitcoin's past moves. No outcome of a signal or a rule was computed by this programme.
+
+**S4, not blind.** On 26 December, before the freeze, an agent of the strategy search screened other coin ideas on the development years
+(`docs/research/lines/high_return/search/areas/crypto_other.md`, 108 looks; coins to 31 December 2024, nothing later opened). It saw Bitcoin and Ether by hour of
+the day and over weekends (near K4), the ten most traded other coins against Bitcoin (near T3 and K6), 28-day trend in US and other hours (near T1), volatility
+states (near O1), a loss limiter, trend and volatility sizing on Bitcoin and Ether (near family R), coins new at Kraken (near K3), and carry with
+funding as income (funding is a warning in D and O4). It left breadth, funding as a warning, open interest, new Binance listings and signed volume alone.
+**No cell, threshold, order or prior of the three plans was changed because of it.** What it touched is not blind here: a pass in K3, K4, K6, T1, T3 or family R names this
+note in the same sentence.
+
+**S5, noise checks.** Made-up markets only.
+
+| Check | Code and settings | Ended | Panels | Result |
+|---|---|---|---|---|
+| `crypto_map`, first | `4b7d72eff440` | 26 Dec, 09:24 | 370 | **failed one limit:** finds in the risk family in 10 of 60 panels (16.7%, limit 15%), all of them O1. Row 24 above: O1 became the yardstick, no limit was moved |
+| `crypto_map`, second | `070393d3ac8d` | 27 Dec, 00:48 | 370 of 370 | **passed.** 4.0% of 8,460 p-values below 0.05, 3.3% on the short level before costs (limit 8%). Panels with a find: M and L 2 of 60, S 0 of 20, paired 1 of 20, risk 0 of 60 (limit 15%). Calm coins -0.2 bp a day (limit 2). Largest t of a trap 5.2 on 10 panels (limit 6.4) and 6.9 on 5 (limit 14.5) |
+| `crypto_models` | `7eb950ff3371` | 27 Dec, 02:14 | 66 | passed, see that plan |
+| `crypto_engine` | `584e49afff84` | 26 Dec, 19:20 | 185 | passed, see that plan |
+
+*Why O1 and not a wider limit.* On these markets volatility comes in clusters, and sizing by volatility then does soften the worst weeks: the test found something
+true and mechanical, not an error. An overlay has to beat that, so O1 is what the others are measured by.
+
+*How to read the second check* (27 December). It uses the seeds of the first. Of 13,560 p-values only the 120 of O1 differ, which now stand at 1; "risk 0 of 60" follows from that ruling and
+is no new evidence. The share of 4.0% is pulled down by cells that cannot give a small p (short cells after costs, too few events): among the middle and long
+cells with enough events it is 5.1%, on the long level alone 7.0%. Highest by family: T3 9.2%, B2 8.1%; the limit holds for all families together. Two cells
+stand out on noise and carry this note if they pass: the Bitcoin filter of T3 at 28 days (p below 0.05 in 10 of 60 panels, in both directions) and D after high open interest
+(-46 bp in 7 days, t -3.6, against 426 bp that it could detect). On five panels a trap must reach t = 14.5 to fail: for the short level that gate is weak.
+
+*Planted effects of the second check,* share of 10 panels in which the cell was in the set (before the drawn deals):
+
+| Planted | Cell | Smallest size | Middle | Largest |
+|---|---|---|---|---|
+| strength, 0.1, 0.2, 0.4% a day | T2 and T3, 28 days, held 7 | 0% | 80% | 100% |
+| imbalance, the same sizes | B1, 24 h, held 24 h | 20% | 100% | 100% |
+| rebound after a selling climax, 1, 2, 4% | B3, 24 h | 70% | 100% | 100% |
+| twin spread, half closed in 3 days, in 1 day | P2, 24 h and 3 d | 100% | | 100% |
+| one hour's delay of small coins, 0.1, 0.2, 0.4 of the move | K1, 1 h, after costs | 0% | 0% | 0% |
+| the same | K1b, 1 h, after costs | 0% | 0% | 0% |
+
+- **The short level sees what pays, not what is there.** The delay was plain before costs in K1 (14, 28, 54 bp in an hour, p below 0.05 in every panel), but a round trip cost 30 bp in small coins there.
+  K1b did not see it before costs either (at most 0.4 bp): when all small coins are late together, none lags the others.
+  The real half-spreads are smaller than the made-up ones: medians of 0.8 to 1.3 bp on perpetuals (400 random coin-days), so about 12 to 13 bp a round trip at 5 bp a side against 23 to 30.
+- **Finds spill over.** A planted twin pull also puts T2 on the middle level, K2 and P1 in the set; a planted imbalance also B2 and the two ratios of B4. Neighbouring cells that pass
+  together are one finding until e2 or the book tells them apart.
+
+*Smallest effect found with 80% probability,* in basis points over the holding time, from the spread of the made-up markets (normal approximation; inside the family: as the first of 154). The run prints
+the first figure for every cell from its own data (`found_with_80`); that one counts.
+
+| Cells | 24 h: alone; in the family | 3 days | 7 days | 14 days | 28 days |
+|---|---|---|---|---|---|
+| T2 | 8 to 9; 12 to 14 | 15 to 24; 22 to 37 | 69 to 80; 105 to 122 | 115 to 147; 175 to 224 | 178 to 274; 270 to 417 |
+| T3 (filter) | | | 66 to 77; 101 to 117 (127 to 148; **192 to 224**) | 111 to 144; 169 to 218 | 171 to 256; 259 to 389 |
+| B1, B2, B4, B6, B7 | 5 to 10; 7 to 16 | 12 to 29; 18 to 44 | 41 to 62; 63 to 94 | 77 to 109; 117 to 166 | 133 to 198; 203 to 300 |
+| B3, B3L, B5 | 8 to 52; 12 to 79 | 14 to 51; 22 to 78 | | | |
+| K1, K1b | 15 to 20; **22 to 30** | 62; **94** | | | |
+| K2 | 18; 27 to 28 | 36 to 39; 55 to 59 | 82 to 87; 125 to 132 | | |
+| K3 | | | 597 to 647; **906 to 982** | | 1,121 to 1,341; **1,701 to 2,035** |
+| K4, weekend | 51; **78** | | | | |
+| K5 (split by imbalance) | 44; 67 (84; **127**) | 74; **113** (154; **234**) | 144; **218** | | |
+| K6 size | | | | | 238; 361 |
+| K6 illiquid, lottery | | | 140 to 145; **213 to 220** | | 496 to 534; **752 to 810** |
+| P1, P2, P3 | 13 to 16; 20 to 24 | 21 to 58; 31 to 88 | | | |
+| D | | | 281 to 512; **426 to 777** | | |
+
+T1: 3 to 4 bp a day alone, 5 to 6 in the family, that is **17 to 21 points a year** over holding at the same exposure. Short level, on top of the costs, in the family: at most 9 bp for T4, B1, B5, B6, K1
+and K1b; 39 to 73 for B3, 29 for K5, 16 to 25 for K4.
+
+*Cells without power.* A line for the wording of the report only (judgement, fixed before the run); no verdict hangs on it. A sort or a basket counts as without power if it needs more than 0.2% a day
+inside the family, an event more than 1% (up to 3 days) or 2% (7 days and longer), sizes planted here. These **37 of 154** are reported as **"no power"**, never as "nothing there", unless they pass or
+the run's own figure is below the line:
+- **T, 7 of 40:** all five of T1, by section 2 and the 17 to 21 points above, not by the line, which is made for sorts; the two with the Bitcoin filter.
+- **D, 3 of 3.** Both states at once had too few months in every panel.
+- **B, 1 of 65:** forced closing on the short level (B3L; too few events in 19 of 20 panels). The short form of B7 stands at p = 1 by rule.
+- **K, 26 of 38:** K1 on the middle level (2); K1b (3; the two short ones because they missed every planted delay); all of K3 (6); all of K4 (7); K5 except 24 hours on the middle level and the short form (4); illiquid and lottery coins of K6 (4).
+- **P, none.** P3 rests on the number of quiet markets.
+
+**So a "not shown" for the falsifiers on crowding and on small coins (12 of 38 cells have power) means "hardly asked".** For drawdown control see the next paragraph.
+
+*Risk family.* No effect was planted, so its power is not measured. On noise O2 to O5 lie 1.6 to 3.5 points behind O1 in the mean of the worst 5% of weeks: leaving at random moments
+softens them less than always holding less. From the spread between panels they would have to beat chance by 5 to 8 points to be found inside the 12, O6 by about 3; sizing by volatility itself gains 1.1. The eight tests
+of O2 to O5 are therefore reported as "no power" too. The owner's measure is shown for all of them and is what is left to read.
+
+*Counts on real coins that bear on this* (`--stage coverage`, no outcome): new listings above the floor 336 after day 1 and 276 after day 7, against 48 on the made-up markets, which by the square root of the number of events brings K3 to roughly 340 to
+720 bp inside the family, still above the line. **First perpetuals on a coin with 30 days of spot: 78, below the minimum of 100, so these two cells of K3 stand at p = 1.** Quiet markets: 20 phases, 1,052 days from 2018 to 2024. Hours of outage: 339 on
+spot, 10 on perpetuals. USDT was more than 1% off par on 125 days, one of them after 2019. No event of B3, B3L, B5, K2, K5 or P was counted beforehand; the run applies the minimum of section 4 to them.
