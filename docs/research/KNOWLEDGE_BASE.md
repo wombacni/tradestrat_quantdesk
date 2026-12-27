@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 45 | 0 |
+| Pre-registered follow-up tests | 46 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 52 | n/a |
 | Research lines at the evidence stage (no backtest) | 6 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **261** | **0** |
+| **All entries** | **262** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,13 +40,13 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 107 |
+| Why it did not pass (main reason) | Tests, of 108 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 26 |
 | no edge before costs (`no_gross_edge`) | 18 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
-| costs take it (`costs`) | 8 |
+| costs take it (`costs`) | 9 |
 | the sample cannot decide (`low_power`) | 8 |
 | faded after the first sample (`decay`) | 8 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
@@ -299,7 +299,7 @@ Counts:
 | Stock selection on fundamentals and published signals |  | 7 | 3 | 1 | 21 |  | 32 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
-| Machine learning |  | 4 | 1 |  | 2 |  | 7 |
+| Machine learning |  | 5 | 1 |  | 2 |  | 8 |
 | Method: the bar, power, evidence strength |  | 1 | 9 |  |  |  | 10 |
 <!-- /KB -->
 
@@ -593,6 +593,7 @@ Considered and never tested: Commodity producer shares against the commodity (GD
 |---|---|---|---|---|---|
 | `learned_weights` | Learned weights on five of the dashboard's price metrics, against their equal-weight mix | pre-registered test | 0.98 mean rank correlation of the least-shrunk learned forecast with the equal-weight composite (stop above 0.9) | Stopped at the first falsifier: registered outcome "learning changes nothing". No tier (no return path). The… | not a failure (measurement or open) |
 | `learned_weights_v2` | Learned weights on five price metrics, signs learned from the data (second version) | pre-registered test | -0.00 [-0.07, 0.07] locked mean monthly rank correlation, learned minus equal-weight mix | Tier C. Falsifiers 2 (locked difference and own correlation not positive), 3 (nothing after momentum) and 4 (… | no edge before costs |
+| `crypto_models` | Crypto, part two: learned models that rank coins, a search for signals nobody named, and… | pre-registered test | 7.60 [2.40, 13.00] bp a day of the trees' long-only book over the coins of the same size class, 24 hours, after 10 bp and the half-spread a side, 2022-2024 | Exploratory, no tier. Three passes at 24 hours relative to the class, none with the owner's measure; no propo… | costs take it |
 | `x_rs_short_models` | Learned models (trees, a large network, a transformer on half-hour bars) on smaller compa… | exploratory | 0.01 [-0.00, 0.03] weekly rank correlation of the volatility-neutral forecast, network M2 (the best of the four learned models), 2019-2021 | All six falsifiers met. Exploratory, no tier. By the plan the line of learned models on this universe is clos… | no edge before costs |
 | `path_shape` | A small learned model on the shape of the past year's price path | pre-registered test | 0.01 [-0.03, 0.04] locked mean monthly rank correlation, learned minus 12-1 momentum | Tier C. Falsifier 4 (abroad) met, by a hair over the whole period; the stop (1) and the locked falsifiers 2 a… | no edge before costs |
 | `trend_factor` | Trend factor on moving averages of 3 to 1,000 days among S&P 500 members | pre-registered test | -0.01 [-0.03, 0.01] locked mean monthly rank correlation of the forecast | Tier C. Falsifiers 1, 2 and 3 met, 4 and 5 not. Criteria failed: 2, 3, 4; 6, 8, 9 not shown. Confirmatory p 0… | no edge before costs |

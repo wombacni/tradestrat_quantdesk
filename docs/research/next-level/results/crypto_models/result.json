@@ -1,0 +1,1384 @@
+{
+ "id": "crypto_models",
+ "parent": "crypto_map",
+ "exploratory": true,
+ "tier": null,
+ "coverage": {
+  "rows": 1105406,
+  "decisions": 10949,
+  "coins": 435,
+  "problems": [],
+  "years": {
+   "2020": {
+    "decisions": 2190,
+    "coins_a_decision": 26.2475,
+    "large": 17.9283,
+    "middle": 8.08493,
+    "small": 0.234247
+   },
+   "2021": {
+    "decisions": 2184,
+    "coins_a_decision": 150.064,
+    "large": 20.0,
+    "middle": 39.1429,
+    "small": 90.9212
+   },
+   "2022": {
+    "decisions": 2190,
+    "coins_a_decision": 105.047,
+    "large": 19.8,
+    "middle": 36.4603,
+    "small": 48.7863
+   },
+   "2023": {
+    "decisions": 2189,
+    "coins_a_decision": 78.2567,
+    "large": 19.863,
+    "middle": 30.8986,
+    "small": 27.4952
+   },
+   "2024": {
+    "decisions": 2196,
+    "coins_a_decision": 145.186,
+    "large": 19.5874,
+    "middle": 36.7842,
+    "small": 88.8142
+   }
+  },
+  "share_with_perpetual": 0.836477,
+  "five_minute_bars": true
+ },
+ "calibration": {
+  "code_state": "7eb950ff33719f0c8b05ef071f8bc874bc23c7420c2af0bf51f532e2d9f58685",
+  "full": true,
+  "cheap": {
+   "by_test": {
+    "beats ridge M1 168h": 0.025,
+    "beats ridge M1 24h": 0.05,
+    "beats ridge M1 4h": 0.0,
+    "book M0 168h": 0.025,
+    "book M0 24h": 0.025,
+    "book M0 4h": 0.0,
+    "book M1 168h": 0.0,
+    "book M1 24h": 0.0,
+    "book M1 4h": 0.0,
+    "monthly minus yearly": 0.075,
+    "quarterly minus yearly": 0.075,
+    "spread M0 168h": 0.075,
+    "spread M0 24h": 0.05,
+    "spread M0 4h": 0.075,
+    "spread M1 168h": 0.025,
+    "spread M1 24h": 0.025,
+    "spread M1 4h": 0.025
+   },
+   "panels_with_a_find_on_books": 0.025,
+   "panels_with_a_confirmed_feature": 0.0,
+   "panels_with_any": 0.025,
+   "panels_with_a_find_on_spreads": 0.025,
+   "features_judged_a_panel": 0.0
+  },
+  "networks": {
+   "panels_with_p_below_0.05": {
+    "spread M2 168h": 0.1,
+    "spread M2 24h": 0.0,
+    "spread M2 4h": 0.0
+   }
+  },
+  "power": {
+   "meet 0.005": {
+    "spread M0 4h": {
+     "alone": 0.333333,
+     "in_the_set": 0.333333,
+     "estimate": 0.000122529
+    },
+    "book M0 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000604638
+    },
+    "spread M1 4h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.000933294
+    },
+    "book M1 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000219628
+    },
+    "beats ridge M1 4h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.00038501
+    },
+    "spread M2 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -2.8464e-06
+    },
+    "book M2 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000348383
+    },
+    "beats ridge M2 4h": {
+     "alone": 0.666667,
+     "in_the_set": 0.666667,
+     "estimate": 0.000256255
+    },
+    "spread M3 4h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.000624281
+    },
+    "book M3 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.00032453
+    },
+    "beats ridge M3 4h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.000280108
+    },
+    "spread M0 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 0.000167074
+    },
+    "book M0 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.0013535
+    },
+    "spread M1 24h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.00833759
+    },
+    "book M1 24h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.0025123
+    },
+    "beats ridge M1 24h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.0038658
+    },
+    "spread M2 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 2.27157e-05
+    },
+    "book M2 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000517022
+    },
+    "beats ridge M2 24h": {
+     "alone": 0.666667,
+     "in_the_set": 0.666667,
+     "estimate": 0.000836473
+    },
+    "spread M3 24h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.0052085
+    },
+    "book M3 24h": {
+     "alone": 0.333333,
+     "in_the_set": 0.333333,
+     "estimate": 0.000523971
+    },
+    "beats ridge M3 24h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.00187747
+    },
+    "spread M0 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000735271
+    },
+    "book M0 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.00125885
+    },
+    "spread M1 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000983753
+    },
+    "book M1 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000643077
+    },
+    "beats ridge M1 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 0.000615776
+    },
+    "spread M2 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000248304
+    },
+    "book M2 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.00203631
+    },
+    "beats ridge M2 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000777457
+    },
+    "spread M3 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000240303
+    },
+    "book M3 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.00124829
+    },
+    "beats ridge M3 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 1.05617e-05
+    },
+    "monthly minus yearly": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 2.72092e-05
+    }
+   },
+   "shape 0.005": {
+    "spread M0 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 3.85753e-05
+    },
+    "book M0 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000280852
+    },
+    "spread M1 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 1.24537e-05
+    },
+    "book M1 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000934098
+    },
+    "beats ridge M1 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000653245
+    },
+    "spread M2 4h": {
+     "alone": 0.333333,
+     "in_the_set": 0.0,
+     "estimate": 9.25474e-05
+    },
+    "book M2 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000178186
+    },
+    "beats ridge M2 4h": {
+     "alone": 0.666667,
+     "in_the_set": 0.666667,
+     "estimate": 0.000102666
+    },
+    "spread M3 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 4.73903e-05
+    },
+    "book M3 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000368258
+    },
+    "beats ridge M3 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -8.74068e-05
+    },
+    "spread M0 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 0.000225099
+    },
+    "book M0 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000242731
+    },
+    "spread M1 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000247339
+    },
+    "book M1 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000842507
+    },
+    "beats ridge M1 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000599774
+    },
+    "spread M2 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 0.000407854
+    },
+    "book M2 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000477222
+    },
+    "beats ridge M2 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000234491
+    },
+    "spread M3 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 0.000247186
+    },
+    "book M3 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000312261
+    },
+    "beats ridge M3 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -6.95288e-05
+    },
+    "spread M0 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 0.000415635
+    },
+    "book M0 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 0.00113679
+    },
+    "spread M1 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.00190702
+    },
+    "book M1 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.00083552
+    },
+    "beats ridge M1 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.00197231
+    },
+    "spread M2 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 0.000841021
+    },
+    "book M2 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000795185
+    },
+    "beats ridge M2 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.00193198
+    },
+    "spread M3 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000697648
+    },
+    "book M3 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 0.000182631
+    },
+    "beats ridge M3 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000954162
+    },
+    "monthly minus yearly": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": 6.32808e-05
+    }
+   },
+   "strength 0.001": {
+    "spread M0 4h": {
+     "alone": 0.2,
+     "in_the_set": 0.0,
+     "estimate": 7.23263e-05
+    },
+    "book M0 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.00016983
+    },
+    "spread M1 4h": {
+     "alone": 0.4,
+     "in_the_set": 0.2,
+     "estimate": 7.36531e-05
+    },
+    "book M1 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000755468
+    },
+    "beats ridge M1 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000585637
+    },
+    "spread M0 24h": {
+     "alone": 0.2,
+     "in_the_set": 0.0,
+     "estimate": 0.000387505
+    },
+    "book M0 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -7.70466e-05
+    },
+    "spread M1 24h": {
+     "alone": 0.2,
+     "in_the_set": 0.0,
+     "estimate": 0.000150717
+    },
+    "book M1 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000521689
+    },
+    "beats ridge M1 24h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000444642
+    },
+    "spread M0 168h": {
+     "alone": 0.6,
+     "in_the_set": 0.2,
+     "estimate": 0.00445
+    },
+    "book M0 168h": {
+     "alone": 0.4,
+     "in_the_set": 0.0,
+     "estimate": 0.00227767
+    },
+    "spread M1 168h": {
+     "alone": 0.4,
+     "in_the_set": 0.0,
+     "estimate": 0.00254629
+    },
+    "book M1 168h": {
+     "alone": 0.2,
+     "in_the_set": 0.0,
+     "estimate": 0.0021427
+    },
+    "beats ridge M1 168h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -0.000134966
+    }
+   },
+   "strength 0.003": {
+    "spread M0 4h": {
+     "alone": 0.8,
+     "in_the_set": 0.8,
+     "estimate": 0.000211346
+    },
+    "book M0 4h": {
+     "alone": 0.2,
+     "in_the_set": 0.2,
+     "estimate": -4.94829e-05
+    },
+    "spread M1 4h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.000273242
+    },
+    "book M1 4h": {
+     "alone": 0.0,
+     "in_the_set": 0.0,
+     "estimate": -7.56758e-05
+    },
+    "beats ridge M1 4h": {
+     "alone": 0.2,
+     "in_the_set": 0.2,
+     "estimate": -2.61928e-05
+    },
+    "spread M0 24h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.00151924
+    },
+    "book M0 24h": {
+     "alone": 0.8,
+     "in_the_set": 0.8,
+     "estimate": 0.000643205
+    },
+    "spread M1 24h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.00175677
+    },
+    "book M1 24h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.000959725
+    },
+    "beats ridge M1 24h": {
+     "alone": 0.2,
+     "in_the_set": 0.2,
+     "estimate": 0.000316518
+    },
+    "spread M0 168h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.0089766
+    },
+    "book M0 168h": {
+     "alone": 0.8,
+     "in_the_set": 0.8,
+     "estimate": 0.00478851
+    },
+    "spread M1 168h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.0102402
+    },
+    "book M1 168h": {
+     "alone": 1.0,
+     "in_the_set": 1.0,
+     "estimate": 0.00603433
+    },
+    "beats ridge M1 168h": {
+     "alone": 0.2,
+     "in_the_set": 0.2,
+     "estimate": 0.00124582
+    }
+   }
+  },
+  "coins": 150,
+  "start": "2019-01-01",
+  "end": "2024-12-31",
+  "draws": 2000,
+  "minutes": 402.832,
+  "panels": {
+   "cheap": 40,
+   "power": 16,
+   "networks": 10
+  },
+  "margins": {},
+  "minutes_a_panel": {
+   "power": 25.1762,
+   "cheap": 5.80072,
+   "networks": 73.8824
+  },
+  "reasons": [],
+  "shares": {
+   "models": {
+    "tests": 680,
+    "share_p_below_0.05": 0.0323529,
+    "limit": 0.08,
+    "chance_alone": 0.0073019,
+    "fails": false
+   },
+   "networks": {
+    "tests": 190,
+    "share_p_below_0.05": 0.0473684,
+    "limit": 0.1,
+    "chance_alone": 0.0374446,
+    "fails": false
+   },
+   "search": {
+    "tests": 6400,
+    "share_p_below_0.05": 0.0464063,
+    "limit": 0.08,
+    "chance_alone": 6.7912e-11,
+    "fails": false
+   },
+   "clusters": {
+    "tests": 240,
+    "share_p_below_0.05": 0.0291667,
+    "limit": 0.1,
+    "chance_alone": 0.0184031,
+    "fails": false
+   }
+  },
+  "ridge_book_of_seven_days": {
+   "cause": "e1 rewards beta in a rising market and ridge learns beta. What the held coins earn by construction on e1 (beta times the drift) shows it without the luck of one history; eb takes beta out, and a pass needs both",
+   "e1_after_costs": {
+    "mean_bp": 14.3586,
+    "t": 3.15878
+   },
+   "eb_after_costs": {
+    "mean_bp": -5.74103,
+    "t": -2.19873
+   },
+   "e1_before_costs": {
+    "mean_bp": 22.9123,
+    "t": 5.40772
+   },
+   "e1_by_construction": {
+    "mean_bp": 20.1762,
+    "t": 12.8038
+   },
+   "eb_before_costs": {
+    "mean_bp": 2.84802,
+    "t": 1.16673
+   },
+   "eb_by_construction": {
+    "mean_bp": 3.89742,
+    "t": 10.9238
+   }
+  },
+  "lean": {
+   "looks": 36,
+   "table": [
+    {
+     "name": "spread M0 4h",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "eb",
+     "mean": 7.08255e-06,
+     "error": 1.21313e-05,
+     "t": 0.583824,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": 0.583824,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": 7.08255e-06,
+     "t_eb": 0.583824,
+     "mean_e1": null,
+     "t_e1": null
+    },
+    {
+     "name": "book M0 4h",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "eb",
+     "mean": -0.000295745,
+     "error": 2.35316e-05,
+     "t": -12.568,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": -12.568,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000295745,
+     "t_eb": -12.568,
+     "mean_e1": -0.000254188,
+     "t_e1": -9.34988
+    },
+    {
+     "name": "spread M1 4h",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "eb",
+     "mean": -6.69357e-06,
+     "error": 1.03608e-05,
+     "t": -0.64605,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": -0.64605,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -6.69357e-06,
+     "t_eb": -0.64605,
+     "mean_e1": null,
+     "t_e1": null
+    },
+    {
+     "name": "book M1 4h",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "eb",
+     "mean": -0.000875889,
+     "error": 5.31545e-05,
+     "t": -16.4782,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": -16.4782,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000875889,
+     "t_eb": -16.4782,
+     "mean_e1": -0.000851435,
+     "t_e1": -14.7819
+    },
+    {
+     "name": "beats ridge M1 4h",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "eb",
+     "mean": -0.000580145,
+     "error": 4.74433e-05,
+     "t": -12.2282,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": -12.2282,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000580145,
+     "t_eb": -12.2282,
+     "mean_e1": -0.000597247,
+     "t_e1": -12.1837
+    },
+    {
+     "name": "spread M0 24h",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "eb",
+     "mean": 3.26715e-05,
+     "error": 6.26015e-05,
+     "t": 0.521896,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": 0.521896,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": 3.26715e-05,
+     "t_eb": 0.521896,
+     "mean_e1": null,
+     "t_e1": null
+    },
+    {
+     "name": "book M0 24h",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "eb",
+     "mean": -0.000514052,
+     "error": 6.3749e-05,
+     "t": -8.06369,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": -8.06369,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000514052,
+     "t_eb": -8.06369,
+     "mean_e1": -0.000258951,
+     "t_e1": -2.83642
+    },
+    {
+     "name": "spread M1 24h",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "eb",
+     "mean": -4.95507e-05,
+     "error": 4.56459e-05,
+     "t": -1.08554,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": -1.08554,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -4.95507e-05,
+     "t_eb": -1.08554,
+     "mean_e1": null,
+     "t_e1": null
+    },
+    {
+     "name": "book M1 24h",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "eb",
+     "mean": -0.000729131,
+     "error": 6.05238e-05,
+     "t": -12.047,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": -12.047,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000729131,
+     "t_eb": -12.047,
+     "mean_e1": -0.000572943,
+     "t_e1": -6.63173
+    },
+    {
+     "name": "beats ridge M1 24h",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "e1",
+     "mean": -0.000313992,
+     "error": 7.1875e-05,
+     "t": -4.36858,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": -4.36858,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000215079,
+     "t_eb": -3.84901,
+     "mean_e1": -0.000313992,
+     "t_e1": -4.36858
+    },
+    {
+     "name": "spread M0 168h",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "eb",
+     "mean": 9.30522e-06,
+     "error": 0.000390012,
+     "t": 0.0238588,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": 0.0238588,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": 9.30522e-06,
+     "t_eb": 0.0238588,
+     "mean_e1": null,
+     "t_e1": null
+    },
+    {
+     "name": "book M0 168h",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "eb",
+     "mean": -0.000574103,
+     "error": 0.000261107,
+     "t": -2.19873,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": -2.19873,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000574103,
+     "t_eb": -2.19873,
+     "mean_e1": 0.00143586,
+     "t_e1": 3.15878
+    },
+    {
+     "name": "spread M1 168h",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "eb",
+     "mean": -0.000712295,
+     "error": 0.000394368,
+     "t": -1.80617,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": -1.80617,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000712295,
+     "t_eb": -1.80617,
+     "mean_e1": null,
+     "t_e1": null
+    },
+    {
+     "name": "book M1 168h",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "eb",
+     "mean": -0.000894021,
+     "error": 0.000249824,
+     "t": -3.57861,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": -3.57861,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000894021,
+     "t_eb": -3.57861,
+     "mean_e1": 0.000297456,
+     "t_e1": 0.671231
+    },
+    {
+     "name": "beats ridge M1 168h",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "e1",
+     "mean": -0.0011384,
+     "error": 0.000276617,
+     "t": -4.11545,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": -4.11545,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000319916,
+     "t_eb": -1.41129,
+     "mean_e1": -0.0011384,
+     "t_e1": -4.11545
+    },
+    {
+     "name": "monthly minus yearly",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "eb",
+     "mean": 1.31056e-05,
+     "error": 1.71366e-05,
+     "t": 0.764773,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": 0.764773,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": 1.31056e-05,
+     "t_eb": 0.764773,
+     "mean_e1": 1.75565e-05,
+     "t_e1": 0.833409
+    },
+    {
+     "name": "quarterly minus yearly",
+     "group": "ridge and trees",
+     "panels": 40,
+     "decides": "eb",
+     "mean": -2.65775e-08,
+     "error": 1.68477e-05,
+     "t": -0.00157752,
+     "limit": 3.19378,
+     "margin_in_force": 0.0,
+     "t_after_margin": -0.00157752,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -2.65775e-08,
+     "t_eb": -0.00157752,
+     "mean_e1": 5.93536e-06,
+     "t_e1": 0.297262
+    },
+    {
+     "name": "spread M2 4h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "eb",
+     "mean": -1.50003e-05,
+     "error": 1.67036e-05,
+     "t": -0.898031,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": -0.898031,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -1.50003e-05,
+     "t_eb": -0.898031,
+     "mean_e1": null,
+     "t_e1": null
+    },
+    {
+     "name": "book M2 4h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "eb",
+     "mean": -0.000221312,
+     "error": 4.57595e-05,
+     "t": -4.83643,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": -4.83643,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000221312,
+     "t_eb": -4.83643,
+     "mean_e1": -0.000219378,
+     "t_e1": -4.72414
+    },
+    {
+     "name": "beats ridge M2 4h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "e1",
+     "mean": 3.47275e-05,
+     "error": 6.27475e-05,
+     "t": 0.553449,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": 0.553449,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": 4.74738e-05,
+     "t_eb": 0.771356,
+     "mean_e1": 3.47275e-05,
+     "t_e1": 0.553449
+    },
+    {
+     "name": "spread M3 4h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "eb",
+     "mean": 8.59322e-06,
+     "error": 1.95278e-05,
+     "t": 0.440052,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": 0.440052,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": 8.59322e-06,
+     "t_eb": 0.440052,
+     "mean_e1": null,
+     "t_e1": null
+    },
+    {
+     "name": "book M3 4h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "eb",
+     "mean": -0.000311904,
+     "error": 2.96044e-05,
+     "t": -10.5357,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": -10.5357,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000311904,
+     "t_eb": -10.5357,
+     "mean_e1": -0.00029523,
+     "t_e1": -8.44965
+    },
+    {
+     "name": "beats ridge M3 4h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "eb",
+     "mean": -4.31179e-05,
+     "error": 1.8847e-05,
+     "t": -2.28779,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": -2.28779,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -4.31179e-05,
+     "t_eb": -2.28779,
+     "mean_e1": -4.11243e-05,
+     "t_e1": -2.20173
+    },
+    {
+     "name": "spread M2 24h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "eb",
+     "mean": -2.60607e-05,
+     "error": 0.000117238,
+     "t": -0.222288,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": -0.222288,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -2.60607e-05,
+     "t_eb": -0.222288,
+     "mean_e1": null,
+     "t_e1": null
+    },
+    {
+     "name": "book M2 24h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "e1",
+     "mean": -0.000588282,
+     "error": 4.98841e-05,
+     "t": -11.793,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": -11.793,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000596819,
+     "t_eb": -11.5128,
+     "mean_e1": -0.000588282,
+     "t_e1": -11.793
+    },
+    {
+     "name": "beats ridge M2 24h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "e1",
+     "mean": -0.000274629,
+     "error": 0.000151264,
+     "t": -1.81555,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": -1.81555,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000144315,
+     "t_eb": -0.989158,
+     "mean_e1": -0.000274629,
+     "t_e1": -1.81555
+    },
+    {
+     "name": "spread M3 24h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "eb",
+     "mean": 0.000127702,
+     "error": 7.99204e-05,
+     "t": 1.59786,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": 1.59786,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": 0.000127702,
+     "t_eb": 1.59786,
+     "mean_e1": null,
+     "t_e1": null
+    },
+    {
+     "name": "book M3 24h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "eb",
+     "mean": -0.000385403,
+     "error": 7.27754e-05,
+     "t": -5.29579,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": -5.29579,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000385403,
+     "t_eb": -5.29579,
+     "mean_e1": -0.000257654,
+     "t_e1": -2.13742
+    },
+    {
+     "name": "beats ridge M3 24h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "e1",
+     "mean": 5.59987e-05,
+     "error": 7.57777e-05,
+     "t": 0.738986,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": 0.738986,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": 6.71011e-05,
+     "t_eb": 0.867156,
+     "mean_e1": 5.59987e-05,
+     "t_e1": 0.738986
+    },
+    {
+     "name": "spread M2 168h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "eb",
+     "mean": -5.72277e-05,
+     "error": 0.000817247,
+     "t": -0.070025,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": -0.070025,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -5.72277e-05,
+     "t_eb": -0.070025,
+     "mean_e1": null,
+     "t_e1": null
+    },
+    {
+     "name": "book M2 168h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "e1",
+     "mean": -0.00149409,
+     "error": 0.000333721,
+     "t": -4.47708,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": -4.47708,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.00152553,
+     "t_eb": -4.35434,
+     "mean_e1": -0.00149409,
+     "t_e1": -4.47708
+    },
+    {
+     "name": "beats ridge M2 168h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "e1",
+     "mean": -0.00260618,
+     "error": 0.000935567,
+     "t": -2.78567,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": -2.78567,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.00154061,
+     "t_eb": -2.15404,
+     "mean_e1": -0.00260618,
+     "t_e1": -2.78567
+    },
+    {
+     "name": "spread M3 168h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "eb",
+     "mean": 0.000175481,
+     "error": 0.000621559,
+     "t": 0.282324,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": 0.282324,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": 0.000175481,
+     "t_eb": 0.282324,
+     "mean_e1": null,
+     "t_e1": null
+    },
+    {
+     "name": "book M3 168h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "eb",
+     "mean": -0.000238775,
+     "error": 0.000443639,
+     "t": -0.538218,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": -0.538218,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000238775,
+     "t_eb": -0.538218,
+     "mean_e1": 0.000790875,
+     "t_e1": 1.03714
+    },
+    {
+     "name": "beats ridge M3 168h",
+     "group": "networks",
+     "panels": 10,
+     "decides": "eb",
+     "mean": -0.000253859,
+     "error": 0.00021748,
+     "t": -1.16727,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": -1.16727,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -0.000253859,
+     "t_eb": -1.16727,
+     "mean_e1": -0.000321218,
+     "t_e1": -1.07113
+    },
+    {
+     "name": "monthly minus yearly",
+     "group": "networks",
+     "panels": 10,
+     "decides": "eb",
+     "mean": -3.00565e-06,
+     "error": 2.19236e-05,
+     "t": -0.137097,
+     "limit": 4.07523,
+     "margin_in_force": 0.0,
+     "t_after_margin": -0.137097,
+     "fails": false,
+     "margin_by_the_rule": 0.0,
+     "mean_eb": -3.00565e-06,
+     "t_eb": -0.137097,
+     "mean_e1": 3.336e-05,
+     "t_e1": 1.08369
+    }
+   ]
+  },
+  "passed": true,
+  "verdict": "passed"
+ },
+ "code_state": "7eb950ff33719f0c8b05ef071f8bc874bc23c7420c2af0bf51f532e2d9f58685",
+ "data_version": "crypto_archive@4284c263",
+ "tests": 35,
+ "judged": 34,
+ "looks": 160,
+ "in_set": [
+  "spread M0 4h",
+  "spread M1 4h",
+  "beats ridge M1 4h",
+  "spread M2 4h",
+  "beats ridge M2 4h",
+  "spread M3 4h",
+  "beats ridge M3 4h",
+  "spread M0 24h",
+  "spread M1 24h",
+  "book M1 24h",
+  "beats ridge M1 24h",
+  "spread M2 24h",
+  "book M2 24h",
+  "beats ridge M2 24h",
+  "spread M3 24h",
+  "book M3 24h",
+  "beats ridge M3 24h",
+  "spread M0 168h",
+  "spread M1 168h",
+  "spread M2 168h",
+  "spread M3 168h"
+ ],
+ "models_that_pass": [
+  {
+   "model": "M1",
+   "horizon": 24
+  },
+  {
+   "model": "M2",
+   "horizon": 24
+  },
+  {
+   "model": "M3",
+   "horizon": 24
+  }
+ ],
+ "finds": 10,
+ "confirmed": [],
+ "rules_that_pass": [
+  "M1 24h",
+  "M2 24h",
+  "M3 24h"
+ ],
+ "candidates_with_the_owners_measure": [],
+ "falsifiers": {
+  "something_to_learn": false,
+  "adds_to_ridge": false,
+  "ranking_pays": false,
+  "raw_bars_hold_more": false,
+  "monthly_helps": true,
+  "finds_signals_of_its_own": true,
+  "any_model_passes": true
+ },
+ "refits_with_equal_seeds": {
+  "estimate": 0.000153333,
+  "low": -4.41706e-05,
+  "high": 0.000365475,
+  "p": 0.0923048
+ },
+ "fit_hours": 3.73761,
+ "registry_rows": 292
+}

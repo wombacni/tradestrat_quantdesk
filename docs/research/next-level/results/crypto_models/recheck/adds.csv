@@ -1,0 +1,10 @@
+,M0,M1,M2,M3
+returns of all coins cut at the day's best and worst 1%,2.3 / 2.6 (p 0.221),7.1 / 7.1 (p 0.003),8.0 / 7.7 (p 0.005),8.7 / 9.3 (p 0.005)
+returns of all coins cut at -19% and +24%,1.7 / 2.2 (p 0.258),6.8 / 6.7 (p 0.004),7.8 / 7.4 (p 0.004),8.9 / 9.4 (p 0.003)
+"alpha on four simple books, before costs, bp (t)",7.3 (2.95),18.0 (6.46),12.0 (4.43),14.9 (5.45)
+"alpha on four simple books, after costs, bp (t)",0.1 (0.05),9.5 (3.28),8.5 (2.92),7.5 (2.65)
+"alpha on all coins and Bitcoin, bp (t)",-0.2 (-0.06),7.6 (2.71),7.2 (2.58),7.2 (2.52)
+"alpha of the gain on the map's four signals, bp (t)",-1.8 (-0.67),7.8 (2.61),6.9 (2.32),6.2 (2.13)
+neutral spread without the six simple signals,16.4 (p 0.001),31.3 (p 0.000),26.0 (p 0.000),30.9 (p 0.000)
+"the same after costs, 2022",6.0 (1.49),13.9 (2.85),11.5 (2.28),15.0 (3.00)
+"the same after costs, 2023 and 2024",-4.5 (-1.50),6.1 (1.83),5.8 (1.75),2.5 (0.82)

@@ -1,0 +1,13 @@
+model,horizon,in_set,steady,adds,passes
+M0,4,False,False,False,False
+M1,4,False,False,False,False
+M2,4,False,False,False,False
+M3,4,False,False,False,False
+M0,24,False,False,False,False
+M1,24,True,True,True,True
+M2,24,True,True,True,True
+M3,24,True,True,True,True
+M0,168,False,False,False,False
+M1,168,False,False,False,False
+M2,168,False,True,False,False
+M3,168,False,False,False,False

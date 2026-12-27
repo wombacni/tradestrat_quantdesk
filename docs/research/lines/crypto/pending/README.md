@@ -49,3 +49,16 @@ git apply docs/research/lines/crypto/pending/amendment_swaps.patch
 # 5. the map's run, then the engine's, then the models'; the calibration folders stay where they are
 ```
 `crypto_models` holds no run. The three `coverage.json` in the store are counts on the old tables.
+
+## After the models' run (27 Dec 2026): the stop at the end
+
+12. **Fault.** `crypto_models` stopped at its last steps: `pipeline.finds_that_pass` asks for the column `book_holds`, which only the book of a confirmed find
+    brings. On real coins nothing of the search was confirmed, so the column was missing (KeyError). The noise check never went that way: it calls
+    `discover` and not `everything`, and `--check` runs with `every=True`, which skips the function.
+13. **How it was finished.** `scripts/nl/tests_crypto_models_finish/finish.py`, outside every hash: the frozen code runs from the start with the 453 stored
+    fits, and without a confirmed find the function answers "none". Hashed files are unchanged (`7eb950ff3371`). Proof: `results/crypto_models/recheck/finish_proof.json`.
+14. **Proper fix, after the runs** (it changes the code state of the models):
+    - in `finds_that_pass`, first `if "book_holds" not in books: return []`, with a test that runs `everything` on a market without any find and `every=False`;
+    - memory: one process holds 15 GB at the search. Build the raw bars for the network only when a fit or the clusters need them;
+    - `describe.importance` compares the forecast of five seeds with one of seed 1 that saw dealt inputs. It has to compare seed 1 with seed 1. The table
+      `importance.csv` of the run is wrong for M2 and MF because of it; the right one is `recheck/importance_seed1.csv`.

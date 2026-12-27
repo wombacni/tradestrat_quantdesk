@@ -4523,6 +4523,64 @@ entries:
 
 # ==== Exploratory work of the audit, the bench and the review teams: hypotheses, not findings ====
 
+- id: crypto_models
+  title: 'Crypto, part two: learned models that rank coins, a search for signals nobody named, and monthly against yearly fits'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-27'
+  family: machine_learning
+  asset_class: crypto spot, dead coins included
+  horizon: hours to one week
+  idea: Do ridge, boosted trees, a network on raw bars with signed volume, or their mix rank coins over 4 hours, 24 hours and 7 days,
+    does a learned model beat ridge, does a long-only book pay after costs, what does a search over 80 features and the network's
+    own clusters find, and does fitting every month beat fitting every year.
+  reason: Many weak signals together may say more than each alone, coins change faster than stocks, and the archive states the side
+    of every trade.
+  idea_source: 'Owner''s orders of 25 Dec 2026; from desk note 12, no paper opened for the plan: Shen, Xiu 2025; Cakici et al. 2024;
+    Anastasopoulos et al. 2025; Wang, Pang 2026; own parents x_rs_short_models and chart_patterns.'
+  data: ext/crypto_archive, development tables crypto_archive@4284c263 (Binance public archive, spot, hourly and 5-minute bars with
+    taker-buy volume; states of the coin's perpetual); ext/crypto for USDT in USD
+  period: 2020-01-01 to 2024-12-31; models tested 2022-01-01 to 2024-12-31, the search judged on 2023 and 2024
+  data_read:
+  - ext/crypto_archive, spot coins above the floor and their perpetuals | 2019-12 to 2024-12-31 | development, one run
+  - 'left unread: ext/crypto_archive from 2025-01-01 to 2026-12-24 | - | not opened by this test'
+  result: 'Trees, network and mix pass all conditions at 24 hours: 7.6, 6.8 and 7.1 bp a day over the size class after 10 bp and the
+    half-spread a side (p 0.004, 0.020, 0.017), as good net of beta. In absolute terms the books lost 11% to 14% a year with a largest
+    loss of 73% to 79% (all coins -36%, Bitcoin +26%). Gone at double costs (-2 to +2 bp) and at 25 bp a side; 5.6, 3.9 and 2.4 bp in
+    2023 and 2024 together (p 0.09 to 0.34); a forecast one day old is worthless. All 12 spreads are in the false-discovery set (trees
+    38 bp a day at 24 hours, ridge 19). No book pays at 4 hours or 7 days. Search: 10 finds of 160 looks, none confirmed; no cluster of 24
+    tests. Monthly minus yearly +1.8 bp a day (p 0.15, no power). Signed volume adds almost nothing to trees or network.'
+  headline:
+    metric: bp a day of the trees' long-only book over the coins of the same size class, 24 hours, after 10 bp and the half-spread a
+      side, 2022-2024
+    value: 7.6
+    lo: 2.4
+    hi: 13.0
+  benchmark: Other coins of the same size class at the same moment, and net of beta; ridge on the same table; coins of the same
+    volatility; holding, 28-day trend, last losers and 28-day winners for the alpha
+  verdict: Exploratory, no tier. Three passes at 24 hours relative to the class, none with the owner's measure; no proposal, the locked
+    years stay unopened
+  failure_class: costs
+  locked_read: none; 2025-01-01 to 2026-12-24 unopened
+  trials: 229
+  reopen_if: 'On the owner''s word, as a new plan: costs of about 5 bp a side, or a version that trades much less (the ranking fades within
+    a day). Volume traded near the top of the 7-day range was the only find that kept its direction clearly (p 0.0065, 0.0029 needed);
+    it needs a plan of its own and years not read here.'
+  notes: 'The run stopped at its last steps (missing column when nothing is confirmed) and was finished from the 453 stored fits by a
+    script outside the hashed code; the six files already written came out byte for byte the same. All 35 tests recomputed with own
+    code. No look-ahead: later data replaced by noise changed no input. The run''s importance table is wrong for the two networks.
+    Register: 292 rows. Closest entries: crypto_map, crypto_engine, x_rs_short_models, line_crypto.'
+  config: config/research/crypto_models.yaml
+  links:
+    prereg: docs/research/next-level/prereg/crypto_models.md
+    result: docs/research/next-level/results/crypto_models/CRYPTO_MODELS.md
+    code: scripts/nl/tests_crypto_models
+  sources:
+  - docs/research/next-level/results/crypto_models/CRYPTO_MODELS.md
+  - docs/research/next-level/results/crypto_models/result.json
+  - docs/research/next-level/results/crypto_models/recheck/probes.csv
+  - docs/research/next-level/prereg/crypto_models.md
+  - docs/research/next-level/registry.csv
 - id: crypto_engine
   title: 'Crypto, part three: chart patterns, price levels and the chart engine on coins, with the true balance of buyers and sellers'
   group: followups
