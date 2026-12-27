@@ -33,7 +33,9 @@ largest loss of 88%** (Sharpe 1.29). "t" is the alpha on holding.
 | co20 | Buy stable coins below their peg | dropped | many small gains, one loss of 98% (UST) |
 | co01 b, c | Carry switched on by funding; five highest-funding coins | dropped | worse than always on; c only breaks even |
 | co09 a, c | Exposure by the coins' own fall; half coins, half cash | dropped | a: weaker than b; c: simply holds less |
-| co31 to co35 | data scout: basis warning, dated carry, implied-volatility sizing, sentiment, chain activity | needs data | see "Data scout" |
+| co31, co32 | futures basis as a warning; carry with dated futures | co31 dropped, co32 measured only | see "Third pass" |
+| co33 to co35 | data scout: implied-volatility sizing, sentiment, chain activity | needs data | see "Data scout" |
+| co36 to co39 | weekend after a rising week; quarterly expiry; dominance turns; shocks | co36 a interesting, the rest dropped | see "Third pass" |
 | co21 to co30 | not screened | idea / needs data | see the end |
 
 ## What I learned about this area (read this first)
@@ -91,7 +93,7 @@ co25 (fund flows) has no usable source. co22 (selling volatility) needs option p
 
 ## Needs data
 
-### co31: futures basis as a warning state            status: needs data
+### co31: futures basis as a warning state            status: dropped (third pass)
 - Group: carry used as risk state
 - Thesis: when dated futures trade far above spot, leverage is crowded, so holding spot is more dangerous in the following weeks.
 - Edge: buyers with borrowed money are forced out in falls; the holder who steps aside avoids being on their side. It stops when arbitrage money keeps the basis flat, as after 2022.
@@ -101,7 +103,7 @@ co25 (fund flows) has no usable source. co22 (selling volatility) needs option p
 - Question: after a day with annualised basis in its top fifth of the trailing year, is the next 28 days' worst fall of spot larger than otherwise, beyond what 28-day trend and volatility already say?
 - Weakness: four years, two falls (May 2021, 2022) carry it.
 
-### co32: carry with dated futures            status: needs data
+### co32: carry with dated futures            status: measured only, blocked by access (third pass)
 - Group: carry
 - Thesis: spot long and quarterly future short locks a known rate to expiry; enter only when it beats T-bills by a margin fixed in advance.
 - Edge: demand for leverage; unlike co01 the rate is known at entry. It ends as capital arrives.
@@ -288,3 +290,125 @@ Read in part: [Borri, Liu, Tsyvinski, Wu](https://arxiv.org/html/2510.14435v4). 
 [Mourey, Shahrour, Şoiman on weekends](https://ideas.repec.org/p/hal/journl/hal-05415054.html);
 [Vasileiou on the turn of the month](https://www.inderscience.com/info/inarticle.php?artid=129336), against it [Ergün](https://econpapers.repec.org/RePEc:ahs:journl:v:9:y:2024:i:1:p:43-60);
 [CryptoQuant on the US premium](https://cryptoquant.com/blog/6b045e2925900016f066580b-Coinbase-Premium-Index-Explained-How-to-Read-US-Spot-Demand-for-Bitcoin) (a vendor).
+
+## Third pass, after the programme (27 December 2026)
+
+**In-sample and not blind:** the programme and the first agent had read these years. Spot in USDT from the shared tables (dead coins in, token swaps split), 3 January 2018 to
+31 December 2024. Nothing dated 2025 or later was opened. Variants: `p3_variants.yaml`, written before the first figure. 33 new variants, with checks 201 rows in `trials.csv`.
+
+### Part 1: which simple loss limiter for someone who holds coins?
+
+**None meets the whole measure of the owner. Every filter on Bitcoin cuts the loss; none is shown to earn more than Bitcoin.** 10 bp a side plus the half-spread, a day of delay. Each rule is the mean
+of four books that decide at 00, 06, 12 and 18 UTC (LT37: seven weekdays). *Money half* = return at least Bitcoin's and loss at most two thirds of it. *Round trips* = positions entered
+and left in one book. *Resampled* = share of histories in which the money half holds against Bitcoin / Ether / basket (blocks of three months, as the map).
+
+| Rule | Return a year | Largest loss | Round trips; days with orders, a year | Longest flat, days | Double costs | Money half against BTC, ETH, basket | Whole measure against BTC | Resampled |
+|---|---|---|---|---|---|---|---|---|
+| Bitcoin held | 30% | 81% | 0 | 0 | 30% | | | |
+| Ether held | 21% | 94% | 0 | 0 | 21% | | | |
+| all eligible coins, equal parts | -2% | 90% | 201; 53 | 26 | -4% | | | |
+| five largest held | -1% | 92% | 13; 32 | 4 | -2% | no, no, no | no | 0 / 0 / 0% |
+| **a** Bitcoin above its price of 28 days ago | 39% | 68% | 15; 30 | 56 | 34% | no, no, no | no | 19 / 29 / 45% |
+| **b** co09 b, BTC and ETH | 45% | 42% | 0; 26 | 0 | 45% | **yes, yes, yes** | no (round trips) | 65 / 73 / 90% |
+| **c** LT36, 20 coins, sized as published | 9% | 12% | 264; 293 | 14 | 8% | no, no, yes | no | 24 / 36 / 63% |
+| c' LT36 without the sizing | 26% | 48% | 264; 291 | 14 | 23% | no, yes, yes | no | 40 / 52 / 81% |
+| **c' the nine breakout speeds on Bitcoin** | 31% | 45% | 11; 81 | 15 | 29% | **yes, yes, yes** | no (round trips), see below | 41 / 56 / 80% |
+| **d** LT37 without the losers | 6% | 91% | 751; 51 | 26 | 2% | no, no, no | no | 0 / 0 / 0% |
+| d' LT37, best fifth | 13% | 93% | 434; 50 | 26 | 5% | no, no, no | no | 0 / 0 / 0% |
+| **e** Bitcoin at 60% volatility | 33% | 73% | 0; 8 | 0 | 33% | no, no, no | no | 0 / 7 / 15% |
+| **f** a times e | 41% | 54% | 15; 32 | 56 | 37% | **yes, yes, yes** | no (round trips) | 37 / 51 / 68% |
+| **g** five largest, own 28-day trend | 32% | 63% | 79; 118 | 35 | 27% | no, no, no | no | 14 / 26 / 46% |
+| g five largest, co09 b | 30% | 52% | 10; 27 | 4 | 29% | no, yes, yes | no | 33 / 48 / 75% |
+| g five largest, 60% volatility | 8% | 84% | 13; 61 | 4 | 7% | no, no, no | no | 0 / 0 / 2% |
+| **g five largest, trend and volatility** | 30% | 38% | 79; 134 | 35 | 27% | no (30.27 against 30.32%), yes, yes | **misses by a hair** | 43 / 55 / 80% |
+
+Neighbours: a with 21 days 37% and 57% loss, 35 days 48% and 60% (flat for 87 days); b on Bitcoin 42%, 44%; on Ether 44%, 44% (flat for 152 days); e at 40% 30%, 64%, at 80% 34%, 74%;
+f at 40% 36%, 42%, at 80% 42%, 60%. All figures, the other holdings, single years, one-month blocks and a retail fee of 25 bp: `p3_limiters.csv`.
+
+**What the table hides**
+
+- **Two of the three "yes" are photo finishes.** The nine speeds beat Bitcoin's return by 0.4 points and miss it at double costs or a day later; f's loss of 54.0% stands against a limit of 54.1% and misses it at double costs. Only co09 b has room, and it owes it to its start (below).
+- **The resampled column flatters every rule.** It mixes the finished months, in which the rule had already left in 2018 and 2022. Rules *run again* on resampled prices (1,000 histories) meet the money half
+  against Bitcoin far less often. This reconciles the 65% of co09 b with the first agent's 1 to 17%.
+
+| Rules run again | a | e | f | nine speeds on BTC | co09 b | co09 b on BTC |
+|---|---|---|---|---|---|---|
+| both halves, blocks of 1 / 3 / 12 months | 11 / 9 / 4% | 0 / 0 / 0% | 19 / 18 / 11% | **28 / 39 / 40%** | 18 / 23 / 27% | 16 / 23 / 31% |
+| return half, 3 months | 52% | 58% | 54% | 43% | 39% | 38% |
+| loss half, 3 months | 12% | 0% | 26% | **83%** | 54% | 61% |
+
+- **The start matters most.** January 2018 lies just after a peak. From ten later half-yearly starts (July 2018 to January 2023) the money half against Bitcoin holds in 4 of 10 for a, 2 for co09 b, 1 for co09 b on Bitcoin
+  and **0 for every other rule** tested (nine speeds, f, e, LT36, all of g). The losses stay small (f 47% against 77%, nine speeds 45%); the return falls short, by little for f (50 against 51% from July 2018, 65 against 71% from January 2019).
+- **Without 2018 and 2022 no rule earns as much as Bitcoin** (134% a year; the best, a at 35 days, 116%). As before: two events.
+- **No rule beats the plain trend a in return.** Paired differences have t between -0.6 and 0.3. The loss is smaller than a's in 87 to 100% of histories (g with trend alone: 50%).
+- **Against Bitcoin at the same average exposure** (nine speeds: 40% invested) holding made 18% with a loss of 45%, the rule 31% with 45%. So the rule does not lose less than *holding less*; it earned more for it, with t 1.6.
+  Alpha on Bitcoin: a t 1.5, f 2.0, co09 b 2.3, LT36 1.9, g with trend and volatility 1.7. On Bitcoin *and* its trend nothing planned as a main form reaches 2 (co09 b 1.9, f 1.8). The one neighbour above it is f at 40% (2.1). 21 rules were tried.
+- **Why volatility sizing is the map's yardstick:** calm weeks follow calm weeks, so any rule that leaves in wild times looks good against plain holding. Alone it does not help here: loss 73%. Bitcoin's bear markets were slow, not only wild. On top of the trend it takes 14 points off the loss at no cost in return.
+- **LT37 is dead on these coins** (T2 had said so): the basket with fewer losers is still the basket. **LT36 as published** keeps its promise (loss 12%, Sharpe 1.06) but holds 8% in coins: no answer to the owner's aim.
+- **Luck of the date:** single books of a differ from 33 to 43% a year by the hour alone; with one decision a week from 33 to 51% by weekday, loss 62% for the mix and up to 70% for one. Use parts.
+- **A day later** changes little (f 38%, nine speeds 30%, g with trend and volatility 29%).
+- **Bitstamp, February 2016 to 2017:** every rule trailed Bitcoin (237 to 343% a year against 554%) and lost 27 to 34% against 35%.
+
+**Order of preference:** *the nine breakout speeds on Bitcoin.* It is published, needs no chosen length, is never flat for more than 15 days, and holds the loss half best when run again. *Second:* f. The nine speeds are nine small positions; counted one by one they
+are left 71 times a year, so on that reading the rule meets all four conditions in 2018 to 2024. That is generous: it is one coin, a neighbour and not the main form of c, and half a coin flip on return. co09 b keeps its place as "risk reduction"; its best figure is its start date.
+
+### Part 2: the basis of the dated futures
+
+**co31, dropped: a high basis was no warning.** Coin-margined quarterly futures from June 2020, nearest contract with at least 30 days left, against spot in dollars, mean of 7 days; high = top fifth of its last year; judged from December 2020 (Bitcoin) and January 2021 (Ether).
+
+| After a high basis against other days | Bitcoin | Ether |
+|---|---|---|
+| next 7 days | 1.7 against 0.9% | 2.0 against 0.7% |
+| next 28 days | 5.8 against 3.4% | 8.7 against 1.9% |
+| worst fall within 28 days | -8.2 against -9.6% | -7.5 against -12.8% (difference 5.3 points, 1.0 to 9.6) |
+| trend a, then with "out while the basis is high" | 52%, loss 49%, then **16%, 49%** (t -2.1) | 26%, 50%, then **16%, 49%** |
+
+- The sign is the wrong way round: the basis is high in bull markets, so it is trend in another form. It was never high in 2022, the year that mattered. Beside 28-day return and volatility a higher basis goes with somewhat deeper falls in Bitcoin (t -2.1) and not in Ether (-0.3).
+  13 and 15 spells only. This does not refute the published link to crashes; it is useless as a gate here.
+
+**co32, a measurement only (carry is blocked for the owner):**
+- Mean yearly basis of Bitcoin 2020 to 2024: 10, 16, 2, 6, 12%; of Ether 12, 16, 0, 5, 12%.
+- Spot long and the future short, rolled with 30 days left, after costs, per dollar of spot: Bitcoin 5.9% a year (13.1, 3.0, 0.2, 12.1% in 2021 to 2024), Ether 5.8% (12.2, 1.4, -0.7, 11.7%). T-bills paid 0, 2.0, 5.1 and 4.6%.
+- On the way it was up to 12% (Bitcoin) and 17% (Ether) under water when the basis widened, before margin. It beat T-bills clearly in 2021 and 2024 only.
+
+### Part 3: new ideas of hours to days
+
+| Id | Rule (half BTC, half ETH unless said) | Gross, net a trade | Trades | Verdict |
+|---|---|---|---|---|
+| **co36 a** | bought Friday 21 UTC after a rising week, sold Monday 00 UTC | **97, 76 bp** (t 3.3) | 187 | **interesting, not proven** |
+| co36 b | the same after a falling week | 32, 11 bp (t 1.1) | 178 | dropped |
+| co36 c | Monday 00 to 12 UTC after a rising week | -3, -24 bp | 203 | dropped |
+| co37 | days around quarterly expiry | not looked at | 28 | dropped by arithmetic: only 3 points an event could be seen |
+| co38 a, b | 20 large coins or Bitcoin, by whichever is ahead of its 10- or 20-day mean | 25%, 39% a year, loss 86%, 83% | 350 to 520 a year | dropped (t 0.1, 1.0 on Bitcoin) |
+| co38 c | a, and out in Bitcoin's downtrend | 49%, loss 69%; 35% at double costs | 370 a year | dropped: t 1.1 beyond plain trend |
+| co39 a | 48 hours after a jump of 1.5 usual days | 68, 47 bp (t 2.6) | 512 | dropped: beside the 28-day trend the jump adds -34 and -15 bp |
+| co39 b, c | 48 hours after a fall; only in an uptrend | 7, -14 bp; 18, -3 bp | 406; 180 | dropped, no rebound |
+
+### co36 a: the weekend after a rising week            status: screened, interesting
+- Group: short momentum, clock. Thesis: private buyers have time at the weekend and buy what rose; professional sellers and the funds are away. Who pays: whoever sells to them. It would stop if weekend trading became professional. No study was read.
+- Screen: 20% a year after costs, money at work in 15% of the time, largest loss 32%, Sharpe 0.94, 27 trades a year, 44 bp a trade left at a retail fee of 25 bp. Alpha on Bitcoin and its trend 15% a year, t 2.0. Signal of 18 UTC, bought 21 UTC.
+- For it: the same sign in Bitcoin on Bitstamp 2015 to 2017 (120 against -60 bp, difference t 2.8) and in 20 other coins (96 against 7 bp, t 1.8). It stands three hours later (69 bp).
+- Against it: **the difference to falling weeks has t 1.6 only**, and any weekend made 66 bp. Beside the 28-day trend the week adds 48 bp (t 1.1). Bitcoin alone 51 bp (t 1.9). 2020 made 5 bp, 2022 lost 41. Without its five best weekends 63 bp.
+  Weeks that end on Sunday do as well (100 bp), on Friday or Saturday nothing. It is the best of nine new variants, and its return is below Bitcoin's. The longest time out was 82 days.
+- Next step: it is the only item here that is *unseen* in 2025 and 2026 as far as this desk knows. See below.
+
+### What a pre-registered test could settle
+
+| | Nine speeds on Bitcoin | co36 a |
+|---|---|---|
+| Owner's week | one coin on the paper account, a look a day at a fixed hour, orders on about 80 days a year, each a ninth of the money or more; from a few hundred euros | one look on Friday evening, in about every second week two purchases, two sales at Sunday midnight UTC as timed orders; from a few hundred euros |
+| Costs | 28% a year at 25 bp a side instead of 31% | 44 bp a trade instead of 76 |
+| Locked years | 24 months. Trend on Bitcoin in 2025 and 2026 is partly known to have lost: a check, no proof | 103 weekends, about 53 trades, not seen |
+| Expected t | alpha on Bitcoin about 0.9 (alpha of 7 years scaled); in resampled 24 months 0.5 on average, above 1.65 in 12% | about 1.7 if all of the 97 bp is true, 0.9 if half is |
+| What it could settle | only whether the rule broke, and the loss half. The money half would hold by chance: the resampled 24 months meet it in 46%, and *simply holding 40% in Bitcoin* meets it in 38% | whether the gross gain has the right sign; not its size, and not that it beats any weekend |
+
+- **My choice: neither read now.** Two years cannot tell a loss limiter from holding less Bitcoin. If the owner wants something running, the nine speeds go on paper beside two yardsticks: 40% Bitcoin held and the plain 28-day trend. The question would be the loss, not the return.
+- If one read is ordered, co36 a is the better use of the locked data: one line, fixed as written, one-sided on rising minus falling weekends, with a power below one half stated in advance. The token-swap scan is not needed for Bitcoin and Ether.
+- Whether the owner may use Alpaca's coin trading is still not checked.
+
+### For the next agent
+1. The limiter question is answered as far as these seven years can answer it. More rules on Bitcoin's price will differ by start date, not by skill.
+2. Always run the rule again on resampled prices. Resampling finished returns gave two to three times the share for co09 b.
+3. Code: `p3_cache.py` (table in scratch, 20 seconds), `p3_lib.py` (books in parts), `p3_limiters.py`, `p3_checks.py`, `p3_basis.py`, `p3_new.py`, `p3_weekend.py`. Five Bitcoin rules were computed a second time with separate daily arithmetic: loss and return agree within 1.5 points. Prices, volumes and eligibility
+   after June 2021 replaced by noise moved no earlier target.
+4. Limits: spot alone sets the size class behind one filter against made volume; idle USDT earns nothing; no impact; the parts are averaged daily without a cost.
