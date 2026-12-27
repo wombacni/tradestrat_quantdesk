@@ -1,7 +1,7 @@
 # Area `europe_momentum`: winners among Europe's smaller companies
 
 State: 27 Dec 2026, one agent. 8 measurements (EM1 to EM8), 128 rows in `scripts/research/search/europe_momentum/trials.csv` (23 marked `added`: checks made after the first tables).
-Everything is **screened, in-sample**; no return after 31 December 2021 was read. The plan (`plan.yaml`) was fixed before the first return of this area. **No candidate.**
+The screen is **in-sample**; it read no return after 31 December 2021. Afterwards, on the owner's order, one pre-registered read of 2022 to 2026 (last section): **not shown**. The plan (`plan.yaml`) was fixed before the first return of this area. **No candidate.**
 No company-level data was used: only published portfolios, which include dead companies.
 
 ## In plain words (read first)
@@ -19,7 +19,7 @@ No company-level data was used: only published portfolios, which include dead co
 
 | Id | Question | Status | Headline |
 |---|---|---|---|
-| EM1 | Winners less own size group, Europe | **interesting, not tradable as a sure gain** | fifth 2: +8.3 (t 4.4) 2010-21; +3.2 (t 1.2) 2016-21 without 2020 |
+| EM1 | Winners less own size group, Europe | **not shown from 2022; share book closed** | fifth 2: +8.3 (t 4.4) 2010-21; +3.2 (t 1.2) 2016-21 without 2020 |
 | EM2 | By country | done | 13 of 13 above zero 2010-21, long less short, t over 2 in five |
 | EM3 | Do the two data sets agree? | done | correlation 0.96; country sorts earn 3.4 points less than the pan-European one |
 | EM4 | Why Europe and not the US? | partly answered | no proof that the US lost it and Europe kept it; Europe was always about 5 points higher |
@@ -207,13 +207,13 @@ Rule fixed before looking: in fifths 2 **and** 3, 2010-21 **and** 2016-21, gross
 - **What a pre-registered test could be:** the published winners less their own group, fifths 2 and 3 together, January 2022 to October 2026 (58 months, already in the store, unread by me). One question: above zero before cost? Error 2.8 points: a true 8 points pass (t 1.65) with 88%, 5 points with 55%, 3 points with 28%.
   It costs nothing but uses up the read, and a pass would still not show a gain after cost and tax. **Do it only as the gate before any purchase of European prices.** The lead decides.
 
-### EM1: small European winners            status: screened, interesting, not a candidate
+### EM1: small European winners            status: read once for 2022 to 2026, not shown; share-book form closed
 - Group:        momentum
 - Thesis, edge: news on little-followed companies spreads slowly; early sellers pay. It stays because trading is dear, so little is left. Ends in rebounds (2009: -19) and if spreads fall.
 - Evidence:     sections 1 to 3; `DE01`, `SW14`; knowledge base `idea_hr_europe_momentum`, `search_de_stocks`.
 - Instruments:  30 euro-area names of EUR 0.6 to 2.5 bn, monthly, at a German broker; EUR 50,000 or more because of fees. Not at Alpaca.
 - Data:         `ext/french`, `ext/jkp`, to 2021. Missing: single stocks with dead names; long sides by country.
-- Next step:    none now; see the gate above.
+- Next step:    none; the gate above was run on 27 December 2026 (last section).
 
 ## Method, limits, mistakes
 
@@ -223,3 +223,19 @@ Rule fixed before looking: in fifths 2 **and** 3, 2010-21 **and** 2016-21, gross
 - Turnover is from US stocks, spreads from institutional orders, fee and currency are assumptions. Spread figures for 2022 and 2023 were read; they are costs, not returns.
 - The first start stopped on punctuation in `plan.yaml` before any figure; two lines were reworded without changing their content. A thesis with German spread data (TU Muenchen) refused automated reading and was left alone.
 - Not rebuilt by a second person.
+
+## The one read of 2022 to 2026 (27 December 2026)
+
+Pre-registered as `europe_momentum_oos` (`next-level/prereg/europe_momentum_oos.md`), ordered by the owner, run once by the lead on the 58 months January 2022 to October 2026. It differs from the
+idea in "What a pre-registered test could be" above: one claim, on the second size fifth alone, with a pass at one-sided p below 0.05.
+
+- **The claim:** winners of the second size fifth, value weights, less their own size group, before costs: **+2.0 points a year** (95% range -4.4 to +8.4, one-sided p 0.270). The range still contains the 8.3 points of 2010 to 2021.
+- **Secondary, no pass rule:** the third fifth +3.9 (p 0.132); the second fifth in equal weights +2.1 (p 0.245); the published long-short momentum factor +7.9 (p 0.042).
+- **By year:** 2022 +3.5, 2023 -5.4, 2024 +4.0, 2025 +3.1, 2026 (ten months) +4.5.
+- **After the plan's assumed costs** (arithmetic on the gross figure) the second fifth is negative in every country group, at central and at high cost.
+- **Power, stated before the read:** 26%, 54% and 87% chance of a pass at a true 3, 5 and 8 points.
+
+**Reading, fixed in the plan:** NOT SHOWN: not shown, consistent with a smaller effect or none.
+
+**What follows, by the plan:** the area is closed in its share-book form. The note on the small-company fund with the market filter stays as it is (it was not part of the read). The 58 months are spent for this question and close
+variants; a new test needs months after October 2026 or data of single companies. Limits: published portfolios, before costs, low power, and `mom_div` had read the same file before (largest size fifth only).

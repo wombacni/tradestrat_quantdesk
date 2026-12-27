@@ -8737,9 +8737,11 @@ entries:
   idea_source: High-return line, candidates A5 and A7 (23 Dec 2026); notes/momentum_beyond_megacaps.md
   prior: not stated
   result: 'Not tested. Live: the MSCI Europe Momentum index beat its parent by 2.9 points a year in 2014 to 2025 and trails by 6.8 in 2026 to November; worst loss -60.5%. The desk''s mom_div found big winners outside the US at -0.55% a year from 2010. No free prices of dead German names.'
-  verdict: own book parked; the fund is the owner's separate allocation choice (literature only, never tested by the desk)
+  verdict: Own share book closed in this form after europe_momentum_oos (27 Dec 2026, published portfolios, not shown); the fund is the owner's
+    separate allocation choice (literature only, never tested by the desk)
   failure_class: not_tested
-  reopen_if: Prices of dead names and point-in-time membership for MDAX and SDAX (Bloomberg).
+  reopen_if: Prices of dead names and point-in-time membership for MDAX and SDAX (Bloomberg). The published months 2022-01 to 2026-10 are
+    spent (europe_momentum_oos); a retest needs months after 2026-10 or data of single companies.
   links:
     doc: docs/research/lines/high_return/PROPOSAL.md
   sources:
@@ -10372,4 +10374,56 @@ entries:
   - docs/research/next-level/results/pairs_range/RESULT.md
   - docs/research/next-level/results/pairs_range/result.json
   - docs/research/next-level/prereg/pairs_range.md
+  - docs/research/next-level/registry.csv
+
+- id: europe_momentum_oos
+  title: 'Europe, published size-by-momentum portfolios: did the winners among smaller companies beat their size group from 2022'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-27'
+  family: momentum
+  asset_class: European stocks, published portfolios
+  horizon: months
+  idea: The winners of months 12 to 2 in Europe's second size fifth (companies of about EUR 1 billion) earned more than their own size
+    group from January 2022 to October 2026, before costs. One claim, one read.
+  reason: News on little-followed companies spreads slowly and trading them is dear; from 2010 to 2021 the published gain was 8.3 points
+    a year before costs.
+  idea_source: Strategy search, area europe_momentum (26 and 27 Dec 2026); Fama, French 2012; the owner's order of 27 Dec 2026
+  data: ext/french Europe_25_Portfolios_ME_Prior_12_2 (value and equal weighted returns, number of firms, average firm size; monthly)
+    and Europe_Mom_Factor
+  period: 2022-01-31 to 2026-10-31 (58 months)
+  data_read:
+  - ext/french Europe_25_Portfolios_ME_Prior_12_2 and Europe_Mom_Factor | 2010-01 to 2021-12 | development, seen data
+  - the same | 2022-01-01 to 2026-10-31 | locked, read once (mom_div had read the largest size fifth of this file before)
+  result: 'Winners less own size group, second fifth, value weights, before costs: +2.0 points a year (-4.4 to +8.4, one-sided p 0.270).
+    Secondaries without a pass rule: third fifth +3.9 (p 0.132), equal weights +2.1 (p 0.245), published long-short factor +7.9
+    (p 0.042). By year 2022 to 2026: +3.5, -5.4, +4.0, +3.1, +4.5. After the plan''s assumed costs the second fifth is negative in every
+    country group.'
+  headline:
+    metric: points a year, winners less own size group, second size fifth, before costs, 2022-01 to 2026-10
+    value: 2.0
+    lo: -4.4
+    hi: 8.4
+  benchmark: The same size group, all five momentum portfolios of the size fifth weighted by number of firms times average size
+  verdict: 'NOT SHOWN: not shown, consistent with a smaller effect or none. By the plan the share-book form of the area is closed; the
+    note on a small-company fund with the market filter stays. The 58 months are spent for this question and close variants'
+  failure_class: low_power
+  locked_read: 2022-01-01 to 2026-10-31, one read on 27 Dec 2026, on the owner's order (locked_reads.csv)
+  trials: 1
+  reopen_if: Months after October 2026 or data of single companies (with those that disappeared). Not other size fifths, weights,
+    look-backs, long less short or parts of Europe in this file on the read months.
+  notes: 'Limits: published portfolios of an outside author (he sets companies, limits and dead names), dollars, before costs; no
+    measurement of any country or of a book the owner could trade. Power stated before the read: 26%, 54% and 87% at a true 3, 5 and 8
+    points. The secondaries are reported only and carry no pass. Closest entries: idea_hr_europe_momentum, mom_div, search_de_stocks.'
+  config: config/research/europe_momentum_oos.yaml
+  links:
+    prereg: docs/research/next-level/prereg/europe_momentum_oos.md
+    result: docs/research/next-level/results/europe_momentum_oos/RESULT.md
+    doc: docs/research/lines/high_return/search/areas/europe_momentum.md
+    code: scripts/nl/tests_europe_momentum_oos
+  sources:
+  - docs/research/next-level/results/europe_momentum_oos/RESULT.md
+  - docs/research/next-level/results/europe_momentum_oos/result.json
+  - docs/research/next-level/prereg/europe_momentum_oos.md
+  - docs/research/next-level/locked_reads.csv
   - docs/research/next-level/registry.csv
