@@ -1,0 +1,51 @@
+# Second pass on SW14 c: small-company momentum on published long history. Written 27 Dec 2026 BEFORE any figure of
+# this pass. Everything is cut at 2021-12-31 on loading. One written form of each measurement, no tuning.
+# Seen before by this area (check_r2000.py): published winners less the plain mean of five, size fifths 1 to 3, value
+# weighted, daily file, four periods 1963 to 2021. By `portfolio`: US top tenth of all sizes, and BIG winners abroad.
+# By `de_stocks`: Europe, fifths 2 to 5, value weighted. New: equal weights, 1927 to 1962, true group weights, Japan,
+# Asia-Pacific, costs, losses, the filter on small winners, and the bridge.
+data: ext/french 25 portfolios size x prior 12-2 (monthly; formed monthly, month t-12 to t-2, so the signal is a month old
+  at the trade), US 1927 on, Europe, Japan, Asia-Pacific without Japan, North America November 1990 on
+measure:
+  winners: the portfolio with the highest prior return in each size fifth (published breakpoints, NYSE in the US)
+  own_group: all five portfolios of the size fifth, weighted by number x mean size (value weighted) or number (equal weighted)
+  market: published market return of the same region
+  figure: mean monthly difference x 12, in points a year
+  interval: month blocks of 1 and of 3, 5000 draws, the wider 95% range; t with the larger error
+  periods_us: [1927-1962, 1963-1993, 1994-2009, 2010-2021, 2010-2016]   # the last one: no overlap with SW14 c
+  periods_regions: [1990-2009, 2010-2021]
+  gradient: winners' advantage in fifth 1 and in fifth 2 less that in fifth 5
+  beta_check: advantage regressed on the own group's return over T-bills, 1994-2009 and 2010-2021
+cross_check: ext/osap Mom12m, small winners less all small (ports_ff93style), 1963 on, same periods; ext/jkp only if a size split exists
+cost_bp_a_side:            # half-spread plus commission. 2010 on: the desk's charges (5, 15, 20), smallest fifth my assumption.
+  # earlier: from memory, Stoll and Whaley 1983 (round trip about 6.8% smallest tenth, 2.7% largest, 1955-79), Novy-Marx and Velikov 2016
+  "1927-1962": [300, 200, 150, 120, 100]
+  "1963-1993": [250, 130, 100, 75, 60]
+  "1994-2009": [120, 50, 30, 20, 12]
+  "2010-2021": [60, 20, 15, 10, 5]
+  regions: [120, 60, 35, 20, 10]        # all years; SDAX 60 and MDAX 19 are the desk's only figures
+turnover:
+  winners: measured on the desk's own stocks 2017 to 2021 (S&P 500, 400, 600, Russell 2000), best fifth by 12-1 inside each
+    size bucket, renewed monthly, equal and value weights; the same figure for all years and regions (assumption)
+  group: no cost charged to the group held (against the strategy)
+drawdown:
+  episodes: [1929-09 to 1932-06, 1932-07 to 1932-08, 1937-03 to 1938-03, 1973-01 to 1974-09, 1987-09 to 1987-11,
+    2000-03 to 2002-09, 2007-11 to 2009-02, 2009-03 to 2009-05, 2020-02 to 2020-03]
+  monthly: largest loss of winners, own group and market, value weighted
+  filter: turning point in quarters exactly as pf_stagger S1 (out if the market lost over 252 and over 21 sessions; decided on
+    sessions 5, 10, 15 and the last; signal to t-1, traded at the close of t), T-bills when out, daily value-weighted portfolios
+    (daily file is formed DAILY, so not the same portfolio), cost of the size fifth and period for each move and for the turnover
+  against: the same winners at the filter's mean share; the own group held; the group with the same filter; the market held
+  regions: the same, 1992-07 to 2021, bucket of the bridge
+  owner: return at least the market's (and the group's), largest loss at most two thirds
+bridge:
+  breakpoints: from the published mean sizes; b2 = geometric mean of fifths 2 and 3, b3 of 3 and 4, b4 of 4 and 5,
+    b1 = 2 x size of fifth 2 less b2. Beside it the NYSE 20th percentile of ext/jkp
+  market_value: shares from filings public on the day x price (us_stocks/engine.py)
+  sw14_names: best fifth by 12-1 among eligible Russell 2000 members outside the S&P 400 and 600, month ends 2017 to 2021
+  own_panel: winners less own bucket in each bucket 2017 to 2021 (seen years, one form), beside the published figure
+verdict_rule: >
+  The bucket is the published fifth with most SW14 c names, found from the bridge before the return tables are opened.
+  Worth a pre-registered test only if ALL hold in that bucket: (1) US 2010-2021 net advantage at least +2 points in both value
+  and equal weights; (2) not below zero at double cost; (3) net above zero in at least three of the four regions 2010-2021;
+  (4) expected t over the locked years of at least 1.65 at the net estimate. (1) to (3) without (4): real perhaps, not testable here.

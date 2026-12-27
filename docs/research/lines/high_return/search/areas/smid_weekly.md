@@ -197,3 +197,152 @@ A stock rule goes on only with t over 2 against the universe after cost, above z
 
 How SW12 differs from the maps: `x_rs_smid_map` and `x_rs_short_map` measured strength over all days of a window, against sector and market; no cell of theirs
 looks at the market's falling days alone (their test lists were read). N18 (reversal without a filing) is not repeated: `ev03`, `IS06`.
+
+---
+
+# Second pass: small-company momentum on published long history
+
+27 Dec 2026, second agent. Question: does `SW14 c` (12-1 winners among Russell 2000 members outside the S&P 1500, +8.1 points a year, t 1.7, 2017 to 2021) hold on data it was not found on?
+Plan, costs and the rule for the verdict were fixed first (`p2_plan.yaml`). 131 new rows in `trials.csv`, marked `P2` (127 with figures on returns, 3 without, 1 void). Nothing after 31 December 2021 was
+used. Points a year = mean monthly difference x 12, arithmetic. **Verdict: no pre-registered test.**
+
+## In plain words
+
+1. **Small winners did beat other small companies for ninety years, and by less and less.** Second-smallest fifth, where these names sit: +6.6 points a year from 1963 to 1993 (t 5.3), +3.6 to 2009 (t 1.3),
+   +2.9 from 2010 to 2021 (t 1.4), and only +1.7 (t 0.9) from 2010 to 2016, before the years in which the desk found it.
+2. **After costs about one point is left,** and nothing at double cost. In the decades when the effect was large, trading ate it.
+3. **It is somewhat stronger in small than in large companies, but that is not proven for the size he would trade:** +1.6 points (t 1.7) over 1963 to 2021. It is clear only for the smallest fifth
+   (+3.5, t 3.2), where costs take more than all of the gain.
+4. **It is not a micro-cap trap.** Equal and value weights agree, and only 16% of the SW14 c names are in the smallest fifth. He could trade them without moving the price. The gain is too small, not too hard to reach.
+5. **It does not serve the wish "return of holding with clearly less fall".** From 2010 on small winners returned 16.5% a year after costs with a loss of -50%; the plain market 15.3% with -34%.
+   The market filter made it worse in these years (13.8%, -51%).
+6. **Abroad it depends on the place:** strong in Europe (+8.3, t 4.4, 2010 to 2021) and Asia-Pacific (+11.9, t 4.5), weak in Japan (+2.0, t 0.9) and North America (+2.3, t 1.2).
+
+## 1. What the published data holds
+
+| Set | Sort | From | Companies in fifth 2, and in its winners (June 2021) | Mean size of fifth 2, June 2021 |
+|---|---|---|---|---|
+| `ext/french`, US | 5 x 5 by market value and return of months 12 to 2, value and equal weights, monthly; daily file formed daily | Jan 1927 | 574, 139 | USD 1.9 bn (fifth 1: 0.3 bn) |
+| North America | the same (monthly); daily file by days 250 to 20 | Nov 1990 | 611, 178 | 2.9 bn |
+| Europe | | Nov 1990 | 613, 194 | 1.1 bn |
+| Japan | | Nov 1990 | 601, 98 | 0.4 bn |
+| Asia-Pacific without Japan | | Nov 1990 | 499, 162 | **0.3 bn** |
+| `ext/osap` | `Mom12m` in 2 x 3 form (`ports_ff93style`) | Jul 1927 | halves only | |
+| `ext/jkp` | past-return factors by country, **no size split**: not usable here | | | |
+
+- Dead companies are inside by construction. US limits are fifths of the **NYSE** companies, so the smallest fifth holds most small Nasdaq names (about 1,540 of 3,250 companies in June 2021). Abroad the limits follow each
+  region's own market (from memory), so "fifth 2" is not the same size everywhere. The month between signal and trade is left out in the sort, so no order depends on that day's close.
+- **Not everything was unseen.** The first pass had read US winners in fifths 1 to 3 from 1963 (value weighted), `portfolio` the top tenth of all US stocks and the largest winners abroad, `de_stocks` Europe's fifths 2 to 5.
+  New: 1927 to 1962, equal weights, the comparison with the true group, Japan and Asia-Pacific small winners, costs, losses, filter.
+
+## 2. Winners less their own size group, before cost (t)
+
+| US | 1927-62 | 1963-93 | 1994-2009 | **2010-21** | 2010-16 |
+|---|---|---|---|---|---|
+| Fifth 1 (smallest), value / equal weights | +2.2 (0.6) / +0.8 (0.2) | +8.2 (6.5) / +6.5 (4.9) | +7.6 (2.4) / +6.0 (1.9) | **+2.4 (1.2) / +3.4 (1.7)** | +1.7 (0.8) / +3.3 (1.4) |
+| **Fifth 2** | +5.5 (2.5) / +5.6 (2.5) | +6.6 (5.3) / +6.6 (5.3) | +3.6 (1.3) / +3.8 (1.3) | **+2.9 (1.4) / +2.7 (1.3)** | +1.7 (0.9) / +1.3 (0.6) |
+| Fifth 3 | +4.3 (2.0) / +4.7 (2.2) | +7.2 (5.2) / +7.2 (5.2) | +2.4 (0.9) / +2.5 (0.9) | +1.7 (0.8) / +2.0 (1.0) | +0.4 (0.2) / +0.3 (0.1) |
+| Fifth 4 | +6.6 (3.4) / +6.6 (3.4) | +5.8 (4.0) / +6.0 (4.2) | +2.1 (0.7) / +2.0 (0.7) | +0.7 (0.4) / +1.0 (0.5) | -0.6 (-0.3) / -0.3 (-0.1) |
+| Fifth 5 (largest) | +4.1 (2.5) / +5.0 (2.8) | +5.3 (3.1) / +5.0 (3.3) | +1.7 (0.7) / +2.5 (0.9) | +0.5 (0.2) / +0.4 (0.2) | +1.0 (0.4) / +1.3 (0.6) |
+
+- 95% range of fifth 2 in 2010 to 2021: -1.2 to +7.1 (value), -1.5 to +7.0 (equal). Above its group in about four of five years. Less the **market**: +3.7 (t 1.0) before cost, +2.1 (t 0.6) after.
+- Market risk explains none of it: the slope of the advantage on the own group is about zero from 1994 on.
+- **Smaller is better?** Fifth 2 less fifth 5: +1.4, +1.3, +1.8, +2.4 in the four periods, no t above 1.1; 1963 to 2021 together +1.6 (1.7) value, +1.7 (2.0) equal weights. Fifth 1 less fifth 5: +3.5 (3.2), +2.4 (2.2).
+- Second copy of the data (`ext/osap`, halves, group weighted by number): small winners +2.5 (2.2), +0.5 (0.3), **+0.2 (0.1)** in the last three periods. Coarser (top 30%, small half) and less favourable.
+
+| Fifth 2, value weights | 1990-2009 | **2010-21** | After cost, 60 bp a side | At double cost |
+|---|---|---|---|---|
+| Europe | +9.5 (3.9) | **+8.3 (4.4)** | +3.5 (1.9) | -1.3 |
+| Asia-Pacific without Japan | +6.8 (2.2) | **+11.9 (4.5)** | +7.2 (2.7) | +2.4 |
+| Japan | -0.5 (-0.2) | +2.0 (0.9) | -2.8 | -7.6 |
+| North America | +6.9 (1.9) | +2.3 (1.2) | -2.4 (at US cost +0.7) | -7.2 |
+
+Equal weights give the same picture (Europe +8.7, Asia-Pacific +12.2, Japan +2.0, North America +2.0). Large companies: +1.5, +0.9, +0.7, +1.8, none with t above 1.
+Asia-Pacific's fifth 2 are companies of USD 0.3 bn on average: 60 bp is probably far too kind there. Europe agrees with `DE01` (same data, so no second proof).
+
+## 3. Costs
+
+**The turnover in the task (0.9 to 1.0 a year) is too low.** Measured on the desk's stocks, 2017 to 2021, best fifth renewed monthly: **4.0 to 4.1 a year one way in fifth 2**, 3.8 to 3.9 in fifth 3, 3.1 to 3.7 in fifths 4 and 5. The same figure
+was used for all years and regions (assumption). Fifth 1 shows 6.1, but on only 114 stocks, most of it stocks crossing the limit; with 4.0 it still loses (below).
+
+| US, value weights: advantage after cost (at double cost) | 1963-93 | 1994-2009 | 2010-21 | Cost a side, bp |
+|---|---|---|---|---|
+| Fifth 1, turnover 4.0 | -11.8 | -2.0 | -2.4 | 250, 120, 60 |
+| **Fifth 2** | -3.7 (-14.1) | -0.4 (-4.4) | **+1.3 (-0.3)**; equal weights +1.1 (-0.6) | 130, 50, 20 |
+| Fifth 3 | -0.4 (-8.0) | +0.2 (-2.1) | +0.5 (-0.6) | 100, 30, 15 |
+| Fifth 4 | +0.6 (-4.5) | +0.7 (-0.6) | 0.0 (-0.7) | 75, 20, 10 |
+| Fifth 5 | +1.1 (-3.1) | +0.9 (+0.1) | +0.1 (-0.2) | 60, 12, 5 |
+
+- 2010 on: the desk's own charges (5, 15, 20 bp by volume); 10 and 60 bp are mine. The cost check measured less for small stocks at the close (median 4.4 bp, 75th percentile 7.8), without price impact and without dead names.
+- Earlier years **from memory and rough:** Stoll and Whaley 1983 (about 6.8% a round trip in the smallest tenth, 2.7% in the largest), Novy-Marx and Velikov 2016 for the shape. 1927 to 1962 at 100 to 300 bp: negative in every fifth.
+- Literature, from memory: Lesmond, Schill and Zhou find the profit gone after costs; Frazzini, Israel and Moskowitz find a large manager's own costs far lower. With modern spreads the cost is no longer what decides: the gross effect has shrunk to
+  2 or 3 points. The group is charged nothing for being held.
+
+## 4. Losses, and the market filter
+
+Value weights, month ends, before cost: winners / own group / market.
+
+| | Fifth 1 | **Fifth 2** | Fifth 5 |
+|---|---|---|---|
+| Largest loss 1927-2021 | -76 / -89 / -84% | **-78 / -90 / -84%** | -77 / -83 / -84% |
+| from 1963 | -59 / -71 / -50 | -57 / -63 / -50 | -50 / -49 / -50 |
+| from 2010 | -38 / -41 / -20 | -39 / -37 / -20 | -17 / -18 / -20 |
+| July and August 1932 | +80 / +185 / +83 | **+78 / +160 / +83** | +38 / +79 / +83 |
+| March to May 2009 | +26 / +54 / +26 | **+17 / +42 / +26** | +8 / +24 / +26 |
+
+**Held without a short side, small winners do not fall harder than small companies; they miss the rebound.** The known crashes of 1932 and 2009 are mostly the losers that a short seller holds. The price is long stretches behind:
+at worst 42% behind their own group (1933), 33% since 1994.
+
+The desk's filter (turning point, four tranches, `pf_stagger` S1; my code gives its known 14.5% and -62% again), fifth 2, daily, after cost:
+
+| | Winners | **With filter** | Same mean share held | Own group held | Market held |
+|---|---|---|---|---|---|
+| US 1994-2021 | 13.2%, -60% | **13.2%, -51%** | 12.4%, -56% | 12.2%, -61% | 10.9%, -55% |
+| US 2010-2021 | 16.5%, -50% | **13.8%, -51%** | 16.0%, -49% | 15.2%, -48% | 15.3%, -34% |
+| US 1928-2021, before cost | 17.6%, -72% | 17.4%, -65% | 15.8%, -65% | 14.2%, -79% | 9.4%, -84% |
+| Europe 1992-2021 | 14.6%, -61% | 13.6%, -40% | 12.7%, -54% | 9.4%, -68% | 7.8%, -62% |
+| Europe 2010-2021 | 14.4%, -42% | 9.0%, -40% | 12.0%, -35% | 9.7%, -44% | 7.1%, -36% |
+
+- Gain of the filter over the same share held, US: +0.6 points from 1994 (t 0.4), -2.0 from 2010 (t -1.2). It does not see a fall of five weeks (2020).
+- **The owner's measure** (return at least that of holding, loss at most two thirds) against the market is missed in every US period and in fifths 2, 3 and 5. Europe meets it for 1992 to 2021 and misses it from 2010.
+- **Not independent evidence for the filter:** it was built on US winners of 1928 to 2021. The portfolios differ, the signal and the market falls are the same. Europe, Japan and Asia-Pacific had been used to check it with large winners.
+- The daily file is formed daily, the tables above monthly: the advantage agrees from 2010 (+2.9 both), and is higher daily in 1994 to 2009 (+5.2 against +3.6), so the 1994 row flatters.
+
+## 5. Bridge to what he could trade
+
+- **Where the SW14 c names sit:** 16% in published fifth 1, **48% in fifth 2**, 29% in fifth 3, 7% in fifth 4. Limits estimated from the published mean sizes (about USD 0.4 to 0.8 bn, 1.8 to 2.8, 4.5 to 7.0; the
+  files give no limits); with the NYSE 20th percentile of `ext/jkp`, 17% are below it. Market value from filings, known for 98%: median **USD 1.4 bn**, a tenth under 0.5 bn.
+- **Trading volume:** median USD 15 M a day, a twentieth under 3.7 M. With 40 names an order is USD 625 to 2,500 for an account of 25,000 to 100,000: at the median 0.004% to 0.016% of a day's volume, in the thinnest twentieth 0.07%.
+  **Size is no obstacle.** What limits him is the spread and whole shares (3% to 8% idle, first pass).
+- **Published advantage at this size mix:** 2010 to 2021 **+2.3 (value) and +2.5 (equal weights) before cost**, 95% range -1.4 to +6.1; 2010 to 2016 +1.2; 2017 to 2021 +3.8 and +4.3. SW14 c showed +9.5 before cost in those last years:
+  a kind stretch explains about 4 points, the rest is not in the published portfolios and is best taken for luck of this list.
+- The desk's own stocks in the same fifths, 2017 to 2021 before cost (seen years): fifth 2 +6.4 (t 1.2), fifth 3 +5.7 (1.4), fifth 4 -1.4, fifth 1 -6.8 (t -0.9, 23 names), equal weights. No t above 2 except value-weighted fifth 5 (+9.1, 41 names, published -0.6).
+- **So the first agent's "1 to 3 points before cost" stands. After cost: about 1 point** (cost of SW14 c 1.4 points a year), perhaps 1.7 at the measured spreads.
+
+## 6. Verdict
+
+The rule was: a test only if all four hold in fifth 2.
+
+| Condition | Found | |
+|---|---|---|
+| Net at least +2 points, US 2010-21, both weights | +1.3 and +1.1 | fails |
+| Not below zero at double cost | -0.3 and -0.6 | fails |
+| Net above zero in three of four regions | two (three if North America pays US cost) | fails |
+| Expected t of at least 1.65 in the locked years | 0.2 to 0.5 | fails |
+
+- **Status: `SW14 c` dropped as a lead for a test.** Real as history, too small today, and it carries more loss than the market. It is not shown to be zero.
+- **What 2022 on could settle:** 60 months at a tracking error of about 10.6% a year (from the first pass: error 4.8 points over 4.9 years). At +1 net the expected t is 0.2, at +1.7 it is 0.4. A fair chance (80%) of seeing one point
+  needs some 900 years, of seeing 2.3 points 170. A good result there would prove nothing, a bad one neither. Reading them would only use them up.
+- **How this relates to the desk's verdicts:** agrees with `US06` and `US14` (no long-only edge in single US stocks) and with `ff_f5` (long legs keep about a quarter after publication; here fifth 2 keeps 2.9 of 6.6). It does not touch the
+  two momentum books (large companies, five names, `benchmark_beta`), but the published advantage of large winners since 2010 is +0.5 (t 0.2): no support for them either.
+- **If he wants small-company momentum anyway,** it is a taste, not an edge: 40 names from the best fifth, a quarter renewed each week, no market filter, at most a small share of the book, on paper, beside a small-company fund.
+- **The one place where momentum still shows is Europe's smaller companies** (+8.3 before cost, t 4.4, hardly less than before 2010). It is not tradable at Alpaca, dies at double the assumed cost, and the desk lacks the prices: that is `DE01`, "needs data", parked with the
+  owner. The published European series from 2022 would show at t of about 2.8 whether the gross effect goes on, if it kept its size; it says nothing about what he would keep. Nothing was started.
+
+## Method, limits, mistakes
+
+- Files: `p2_plan.yaml` (plan), `p2_bridge.py`, `p2_published.py`, `p2_losses.py`, `p2_check.py` (written after the tables: size mix, pooled gradient, fifth 1 at turnover 4.0, filter check). The bridge was run before any return table, to choose the fifth.
+- Own group = all five portfolios of the fifth, weighted by number (and mean size). It contains the winners themselves (about a quarter). Against the published size fifths, formed yearly, it correlates 0.98 to 0.999 and differs by at most 0.5 points a year.
+- t and ranges from month blocks of 1 and 3, the wider one. About 70 US and 110 regional differences were read, and as many against the market: single t values around 2 mean little; the reading rests on the pattern.
+- Costs before 2010 and all regional ones are assumptions. Equal weights rebalanced monthly gain a little from bouncing prices in the smallest fifth, on both sides of the difference.
+- Three starts stopped at a punctuation error in the plan file before any figure; only punctuation was changed. Not rebuilt by a second person.
