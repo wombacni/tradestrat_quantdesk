@@ -1,0 +1,31 @@
+# crypto_engine2 (DRAFT, nothing frozen): numbers of the reader's checklist, version 2 of 27 Dec 2026. Version 1 was
+# written before any detection was looked at; it was corrected on half A of the audit sample and is measured on half B. Outside every hash of the three crypto tests (each reads its files by name).
+# u: the coin's usual bar range (median of 60 bars, log high over low). height: of the pattern itself. "at least" / "at most"
+# is said by the key in the code; a criterion missed by less than `near` counts as near.
+near: 0.75
+checklist:
+  zigzag: 0.35                  # of the height: smaller swings inside a pattern do not count
+  touch: 0.20                   # of the height or mean width: how near a swing must come to a line
+  size: 3.0                     # height in u
+  settle: 2                     # bars around the engine's low in which the true low is taken
+  new_low: 0.25                 # of the height: how much lower the ten bars before may have been
+  before: {beyond: 0.35, least_bars: 15}       # the move came from half a height beyond the neck or edge
+  late: 1.5                     # the break comes within so many times the last leg
+  double: {zigzag: 0.5, level: 0.25, apart: 10, neck_at: [0.2, 0.8]}
+  triple: {zigzag: 0.5, level: 0.25, apart: 8, spacing: 2.5, inner: 0.5}
+  shoulders: {zigzag: 0.5, deepest: 0.80, least: 0.25, alike: 0.30, time: 2.5, neckline: 0.35, bars: 12, clear: 1.0}
+  triangle: {level: 0.15, rising: 0.20, line: 0.30, bars: 15, apex: [0.35, 0.95]}
+  bands: {each: 2, together: 5, turns: 4, first: 0.40, gap: 0.60,
+          bars: {rectangle: 15, triangle: 15, wedge: 15, channel: 20},
+          size: {rectangle: 2.5, triangle: 3.0, wedge: 3.0, channel: 2.5}, apex: [0.5, 0.95], tilt: 1.0,
+          flat: 0.25, shrinks: 0.6, parallel: [0.75, 1.33]}
+  base: {bars: 15, flat: 0.4, tight: 0.75, touches: 2, level: 0.20, size: 1.5}
+  flag: {size: 5.0, straight: 0.45, solid: 0.6, rebound: 0.6, rest_bars: 15,
+         give_back: 0.5, bars: [5, 20], width: 0.5, residual: 0.35, converge: 0.67}
+  cup: {size: 5.0, rims: 0.20, spike: 0.25, round: 0.35, fit: 0.4,
+        bottom_at: [0.25, 0.75], handle: 0.5, handle_bars: 0.5, before: 1.4}
+  rounding: {size: 4.0, fit: 0.7, round: 0.30, bottom_at: [0.25, 0.65], rim: 0.35}
+  candles: {trend: 2.0, trend_bars: 10, body_small: 0.33, shadow: 2.0, upper: 0.10, range: 1.0, body_first: 0.15,
+            body_second: 0.5, doji: 0.10, soldiers_body: 0.5, climax_trend: 3.0, climax_range: 2.0, climax_volume: 3.0,
+            surge: 2.0, quiet: 0.7}
+  levels: {touches: 3, apart: 5, beyond: 0.25, reach: 0.5, shadow: 0.5, node: 0.35, clear: 1.0}
