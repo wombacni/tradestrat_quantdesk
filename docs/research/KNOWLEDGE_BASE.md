@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 44 | 0 |
+| Pre-registered follow-up tests | 45 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 52 | n/a |
 | Research lines at the evidence stage (no backtest) | 6 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **260** | **0** |
+| **All entries** | **261** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,10 +40,10 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 106 |
+| Why it did not pass (main reason) | Tests, of 107 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 26 |
-| no edge before costs (`no_gross_edge`) | 17 |
+| no edge before costs (`no_gross_edge`) | 18 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
 | costs take it (`costs`) | 8 |
@@ -284,7 +284,7 @@ Counts:
 | Index reversal (buying index funds after weak days) | 5 | 3 | 7 |  | 7 |  | 22 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
 | Pairs and relative value | 2 | 2 |  |  |  | 2 | 6 |
-| Swing, breakout and pullback setups | 6 | 1 |  |  |  | 1 | 8 |
+| Swing, breakout and pullback setups | 6 | 2 |  |  |  | 1 | 9 |
 | Sector-relative stock rules | 5 | 2 |  |  |  |  | 7 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
 | Sessions: overnight, last half hour, intraday momentum |  | 3 | 3 |  | 5 |  | 11 |
@@ -408,6 +408,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `qm_parabolic_short` | Short a stock after a very steep rise | research record | -0.06 [-0.50, 0.33] Sharpe above T-bills | loses; audit advice: retire | needed a price nobody could trade at |
 | `swing_ndx100` | Swing trades in strong Nasdaq-100 stocks after a jump | research record | -1.04 [-1.49, -0.64] information ratio against QQQ | trails benchmark; audit advice: retire | no edge before costs |
 | `swing_sp500` | Swing trades in strong S&P 500 stocks after a jump | research record | -0.57 [-1.07, -0.18] information ratio against SPY | trails benchmark; audit advice: retire | no edge before costs |
+| `crypto_engine` | Crypto, part three: chart patterns, price levels and the chart engine on coins, with the… | pre-registered test | -23.70 bp in 20 hours of the engine's best fifth of the coins in a range against their size class, 4-hour bars, after 10 bp and the half-spread a side, 2022-2024 | Exploratory, no tier. No price test passes, all six falsifiers met; no book, no rule, the locked years stay u… | no edge before costs |
 | `chart_patterns` | Chart patterns by rule, networks that read charts, and an engine that forecasts forming p… | pre-registered test | 0.00 [-0.01, 0.01] tight base, the most frequent pattern, against a random stock of the same liquidity third over 10 sessions, 2017-2021, before costs | No test on later prices passes; eight of nine falsifiers met. Not met is 'patterns cannot be seen coming', wh… | no edge before costs |
 | `first_pullback_and_opening_momentum` | Long-term index pullback and opening intraday momentum (removed after an hour) | removed early, no record | No result was recorded. pullback_indices_lt, open_us_momentum, open_eu_momentum and the intraday_momentum mode were removed in release 0.7.1, about 5… | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
 

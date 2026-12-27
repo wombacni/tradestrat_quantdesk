@@ -1,0 +1,572 @@
+{
+ "h4": {
+  "exit": {
+   "coins_in_a_range": 46.8911,
+   "engine": [
+    {
+     "forecast": 0.134764,
+     "observed": 0.153029,
+     "n": 30517
+    },
+    {
+     "forecast": 0.195428,
+     "observed": 0.200839,
+     "n": 30517
+    },
+    {
+     "forecast": 0.248807,
+     "observed": 0.249042,
+     "n": 30517
+    },
+    {
+     "forecast": 0.310079,
+     "observed": 0.311105,
+     "n": 30517
+    },
+    {
+     "forecast": 0.382381,
+     "observed": 0.381132,
+     "n": 30517
+    },
+    {
+     "forecast": 0.463555,
+     "observed": 0.458236,
+     "n": 30517
+    },
+    {
+     "forecast": 0.549558,
+     "observed": 0.540846,
+     "n": 30517
+    },
+    {
+     "forecast": 0.636204,
+     "observed": 0.626733,
+     "n": 30517
+    },
+    {
+     "forecast": 0.717506,
+     "observed": 0.711243,
+     "n": 30517
+    },
+    {
+     "forecast": 0.80886,
+     "observed": 0.792771,
+     "n": 30517
+    }
+   ],
+   "E0": [
+    {
+     "forecast": 0.127272,
+     "observed": 0.149687,
+     "n": 30517
+    },
+    {
+     "forecast": 0.156271,
+     "observed": 0.183111,
+     "n": 30517
+    },
+    {
+     "forecast": 0.215418,
+     "observed": 0.237114,
+     "n": 30517
+    },
+    {
+     "forecast": 0.293389,
+     "observed": 0.313268,
+     "n": 30517
+    },
+    {
+     "forecast": 0.382228,
+     "observed": 0.389553,
+     "n": 30517
+    },
+    {
+     "forecast": 0.480868,
+     "observed": 0.459514,
+     "n": 30517
+    },
+    {
+     "forecast": 0.585084,
+     "observed": 0.541501,
+     "n": 30517
+    },
+    {
+     "forecast": 0.689493,
+     "observed": 0.631615,
+     "n": 30517
+    },
+    {
+     "forecast": 0.786044,
+     "observed": 0.739031,
+     "n": 30517
+    },
+    {
+     "forecast": 0.838851,
+     "observed": 0.780581,
+     "n": 30517
+    }
+   ]
+  },
+  "forming": [
+   {
+    "pattern": "flag",
+    "usual_frequency": 0.00315839,
+    "average_precision": 0.0680186,
+    "average_precision_E0": 0.0139384
+   },
+   {
+    "pattern": "cup",
+    "verdict": "not learnable"
+   },
+   {
+    "pattern": "triangle",
+    "usual_frequency": 0.0268889,
+    "average_precision": 0.143326,
+    "average_precision_E0": 0.0659967
+   },
+   {
+    "pattern": "pennant",
+    "usual_frequency": 0.00130495,
+    "average_precision": 0.02125,
+    "average_precision_E0": 0.00594268
+   },
+   {
+    "pattern": "quiet_surge",
+    "usual_frequency": 0.0112909,
+    "average_precision": 0.0293506,
+    "average_precision_E0": 0.0263216
+   },
+   {
+    "pattern": "double_bottom",
+    "usual_frequency": 0.0167103,
+    "average_precision": 0.0882605,
+    "average_precision_E0": 0.0279976
+   },
+   {
+    "pattern": "hammer",
+    "usual_frequency": 0.0231317,
+    "average_precision": 0.087753,
+    "average_precision_E0": 0.0688581
+   },
+   {
+    "pattern": "engulfing",
+    "usual_frequency": 0.0345706,
+    "average_precision": 0.115503,
+    "average_precision_E0": 0.0968351
+   },
+   {
+    "pattern": "inverse_head_shoulders",
+    "usual_frequency": 0.0102888,
+    "average_precision": 0.104442,
+    "average_precision_E0": 0.0218918
+   },
+   {
+    "pattern": "triple_bottom",
+    "usual_frequency": 0.00845074,
+    "average_precision": 0.081458,
+    "average_precision_E0": 0.0230343
+   },
+   {
+    "pattern": "rounding_bottom",
+    "usual_frequency": 0.0328121,
+    "average_precision": 0.264056,
+    "average_precision_E0": 0.124813
+   },
+   {
+    "pattern": "falling_wedge",
+    "usual_frequency": 0.0755891,
+    "average_precision": 0.325183,
+    "average_precision_E0": 0.175937
+   },
+   {
+    "pattern": "channel_down",
+    "usual_frequency": 0.018018,
+    "average_precision": 0.141211,
+    "average_precision_E0": 0.0463344
+   },
+   {
+    "pattern": "morning_star",
+    "usual_frequency": 0.0164451,
+    "average_precision": 0.0660119,
+    "average_precision_E0": 0.0499243
+   },
+   {
+    "pattern": "three_soldiers",
+    "usual_frequency": 0.0032519,
+    "average_precision": 0.00470433,
+    "average_precision_E0": 0.00379109
+   },
+   {
+    "pattern": "selling_climax",
+    "usual_frequency": 0.0181576,
+    "average_precision": 0.0833486,
+    "average_precision_E0": 0.0435051
+   },
+   {
+    "pattern": "base",
+    "usual_frequency": 0.16662,
+    "average_precision": 0.362966,
+    "average_precision_E0": 0.325691
+   },
+   {
+    "pattern": "rectangle",
+    "usual_frequency": 0.0129406,
+    "average_precision": 0.0561979,
+    "average_precision_E0": 0.0253156
+   },
+   {
+    "pattern": "symmetrical_triangle",
+    "usual_frequency": 0.138768,
+    "average_precision": 0.382891,
+    "average_precision_E0": 0.261294
+   },
+   {
+    "pattern": "in_range",
+    "usual_frequency": 0.652491,
+    "average_precision": 0.822071,
+    "average_precision_E0": 0.720252
+   },
+   {
+    "pattern": "head_shoulders",
+    "usual_frequency": 0.00970824,
+    "average_precision": 0.0944926,
+    "average_precision_E0": 0.0188908
+   },
+   {
+    "pattern": "double_top",
+    "usual_frequency": 0.0183293,
+    "average_precision": 0.113852,
+    "average_precision_E0": 0.0409132
+   },
+   {
+    "pattern": "triple_top",
+    "usual_frequency": 0.00923092,
+    "average_precision": 0.101986,
+    "average_precision_E0": 0.0294007
+   },
+   {
+    "pattern": "descending_triangle",
+    "usual_frequency": 0.0308623,
+    "average_precision": 0.146463,
+    "average_precision_E0": 0.0717129
+   },
+   {
+    "pattern": "rising_wedge",
+    "usual_frequency": 0.0702591,
+    "average_precision": 0.362769,
+    "average_precision_E0": 0.172125
+   },
+   {
+    "pattern": "channel_up",
+    "usual_frequency": 0.0124437,
+    "average_precision": 0.133472,
+    "average_precision_E0": 0.0495648
+   },
+   {
+    "pattern": "bear_flag",
+    "usual_frequency": 0.00519466,
+    "average_precision": 0.0333718,
+    "average_precision_E0": 0.00692092
+   },
+   {
+    "pattern": "evening_star",
+    "usual_frequency": 0.0150104,
+    "average_precision": 0.0609231,
+    "average_precision_E0": 0.0489632
+   },
+   {
+    "pattern": "shooting_star",
+    "usual_frequency": 0.0126182,
+    "average_precision": 0.0502332,
+    "average_precision_E0": 0.0401343
+   },
+   {
+    "pattern": "bearish_engulfing",
+    "usual_frequency": 0.0364254,
+    "average_precision": 0.150764,
+    "average_precision_E0": 0.128338
+   },
+   {
+    "pattern": "buying_climax",
+    "usual_frequency": 0.0170215,
+    "average_precision": 0.0806184,
+    "average_precision_E0": 0.0484419
+   }
+  ]
+ },
+ "d1": {
+  "exit": {
+   "coins_in_a_range": 43.312,
+   "engine": [
+    {
+     "forecast": 0.100071,
+     "observed": 0.147686,
+     "n": 4645
+    },
+    {
+     "forecast": 0.16196,
+     "observed": 0.193541,
+     "n": 4645
+    },
+    {
+     "forecast": 0.218543,
+     "observed": 0.227175,
+     "n": 4644
+    },
+    {
+     "forecast": 0.283508,
+     "observed": 0.274763,
+     "n": 4644
+    },
+    {
+     "forecast": 0.359197,
+     "observed": 0.349483,
+     "n": 4644
+    },
+    {
+     "forecast": 0.446532,
+     "observed": 0.430233,
+     "n": 4644
+    },
+    {
+     "forecast": 0.543956,
+     "observed": 0.508613,
+     "n": 4644
+    },
+    {
+     "forecast": 0.63929,
+     "observed": 0.603144,
+     "n": 4644
+    },
+    {
+     "forecast": 0.728292,
+     "observed": 0.678941,
+     "n": 4644
+    },
+    {
+     "forecast": 0.82662,
+     "observed": 0.745263,
+     "n": 4644
+    }
+   ],
+   "E0": [
+    {
+     "forecast": 0.10616,
+     "observed": 0.140151,
+     "n": 4645
+    },
+    {
+     "forecast": 0.129093,
+     "observed": 0.155651,
+     "n": 4645
+    },
+    {
+     "forecast": 0.1736,
+     "observed": 0.196813,
+     "n": 4644
+    },
+    {
+     "forecast": 0.236957,
+     "observed": 0.282084,
+     "n": 4644
+    },
+    {
+     "forecast": 0.315764,
+     "observed": 0.352498,
+     "n": 4644
+    },
+    {
+     "forecast": 0.412518,
+     "observed": 0.429587,
+     "n": 4644
+    },
+    {
+     "forecast": 0.525124,
+     "observed": 0.521533,
+     "n": 4644
+    },
+    {
+     "forecast": 0.647626,
+     "observed": 0.612618,
+     "n": 4644
+    },
+    {
+     "forecast": 0.766476,
+     "observed": 0.709087,
+     "n": 4644
+    },
+    {
+     "forecast": 0.834735,
+     "observed": 0.758829,
+     "n": 4644
+    }
+   ]
+  },
+  "forming": [
+   {
+    "pattern": "flag",
+    "verdict": "not learnable"
+   },
+   {
+    "pattern": "cup",
+    "verdict": "not learnable"
+   },
+   {
+    "pattern": "triangle",
+    "usual_frequency": 0.020865,
+    "average_precision": 0.126934,
+    "average_precision_E0": 0.0466828
+   },
+   {
+    "pattern": "pennant",
+    "verdict": "not learnable"
+   },
+   {
+    "pattern": "quiet_surge",
+    "usual_frequency": 0.00861798,
+    "average_precision": 0.0164555,
+    "average_precision_E0": 0.0198447
+   },
+   {
+    "pattern": "double_bottom",
+    "usual_frequency": 0.0179499,
+    "average_precision": 0.120959,
+    "average_precision_E0": 0.0340768
+   },
+   {
+    "pattern": "hammer",
+    "verdict": "not learnable"
+   },
+   {
+    "pattern": "engulfing",
+    "usual_frequency": 0.0466,
+    "average_precision": 0.0994811,
+    "average_precision_E0": 0.105406
+   },
+   {
+    "pattern": "inverse_head_shoulders",
+    "verdict": "not learnable"
+   },
+   {
+    "pattern": "triple_bottom",
+    "usual_frequency": 0.00999482,
+    "average_precision": 0.0970978,
+    "average_precision_E0": 0.0177516
+   },
+   {
+    "pattern": "rounding_bottom",
+    "usual_frequency": 0.0389934,
+    "average_precision": 0.221762,
+    "average_precision_E0": 0.168586
+   },
+   {
+    "pattern": "falling_wedge",
+    "usual_frequency": 0.0739922,
+    "average_precision": 0.256857,
+    "average_precision_E0": 0.153455
+   },
+   {
+    "pattern": "channel_down",
+    "verdict": "not learnable"
+   },
+   {
+    "pattern": "morning_star",
+    "verdict": "not learnable"
+   },
+   {
+    "pattern": "three_soldiers",
+    "verdict": "not learnable"
+   },
+   {
+    "pattern": "selling_climax",
+    "verdict": "not learnable"
+   },
+   {
+    "pattern": "base",
+    "usual_frequency": 0.121655,
+    "average_precision": 0.357509,
+    "average_precision_E0": 0.259328
+   },
+   {
+    "pattern": "rectangle",
+    "usual_frequency": 0.00865197,
+    "average_precision": 0.0452198,
+    "average_precision_E0": 0.0152692
+   },
+   {
+    "pattern": "symmetrical_triangle",
+    "usual_frequency": 0.144483,
+    "average_precision": 0.296406,
+    "average_precision_E0": 0.239715
+   },
+   {
+    "pattern": "in_range",
+    "usual_frequency": 0.66639,
+    "average_precision": 0.779838,
+    "average_precision_E0": 0.731897
+   },
+   {
+    "pattern": "head_shoulders",
+    "verdict": "not learnable"
+   },
+   {
+    "pattern": "double_top",
+    "usual_frequency": 0.0182388,
+    "average_precision": 0.137058,
+    "average_precision_E0": 0.0359393
+   },
+   {
+    "pattern": "triple_top",
+    "usual_frequency": 0.00707966,
+    "average_precision": 0.104314,
+    "average_precision_E0": 0.0304762
+   },
+   {
+    "pattern": "descending_triangle",
+    "usual_frequency": 0.0371151,
+    "average_precision": 0.129797,
+    "average_precision_E0": 0.0786567
+   },
+   {
+    "pattern": "rising_wedge",
+    "usual_frequency": 0.054776,
+    "average_precision": 0.267518,
+    "average_precision_E0": 0.16156
+   },
+   {
+    "pattern": "channel_up",
+    "usual_frequency": 0.0147797,
+    "average_precision": 0.120623,
+    "average_precision_E0": 0.0502852
+   },
+   {
+    "pattern": "bear_flag",
+    "verdict": "not learnable"
+   },
+   {
+    "pattern": "evening_star",
+    "usual_frequency": 0.0117116,
+    "average_precision": 0.0501297,
+    "average_precision_E0": 0.0467798
+   },
+   {
+    "pattern": "shooting_star",
+    "usual_frequency": 0.00850749,
+    "average_precision": 0.0310081,
+    "average_precision_E0": 0.0226327
+   },
+   {
+    "pattern": "bearish_engulfing",
+    "usual_frequency": 0.0324662,
+    "average_precision": 0.133144,
+    "average_precision_E0": 0.119776
+   },
+   {
+    "pattern": "buying_climax",
+    "usual_frequency": 0.0121791,
+    "average_precision": 0.0461001,
+    "average_precision_E0": 0.0302884
+   }
+  ]
+ }
+}

@@ -4523,6 +4523,70 @@ entries:
 
 # ==== Exploratory work of the audit, the bench and the review teams: hypotheses, not findings ====
 
+- id: crypto_engine
+  title: 'Crypto, part three: chart patterns, price levels and the chart engine on coins, with the true balance of buyers and sellers'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-27'
+  family: swing_breakout
+  asset_class: crypto spot, dead coins included
+  horizon: hours to days
+  idea: Second version of chart_patterns, one stated change, the market. Do 34 chart patterns and six price-level rules on 4-hour and
+    daily bars say something about later prices, does the known side of every trade tell good breaks from bad, does an engine that
+    forecasts the exit of a range and forming patterns earn anything after costs, and does buying early beat waiting for the
+    finished pattern.
+  reason: The owner's hypothesis that patterns arise from a changing balance of buyers and sellers around levels where orders
+    cluster. On stocks that balance had to be guessed; the archive of coins states it.
+  idea_source: 'Owner''s orders of 25 Dec 2026; parent chart_patterns (amendment A13); from desk note 12, no paper opened for the plan:
+    Osler 2002; Lo, Mamaysky, Wang 2000; Llorente et al. 2002; Barardehi et al. 2022.'
+  data: ext/crypto_archive, development tables crypto_archive@4284c263 (Binance public archive, spot, 5-minute and hourly bars with
+    taker-buy volume); perpetuals described only
+  period: rules 2020-01-01 to 2024-12-31; engine tested 2022-01-01 to 2024-12-31, networks fitted each January and updated monthly
+  data_read:
+  - ext/crypto_archive, spot coins above the floor | 2019-03 to 2024-12-31 | development, one complete run (a first start on
+    crypto_archive@fe92662f was stopped during pre-training)
+  - ext/crypto_archive, perpetuals | 2020 to 2024-12-31 | description only
+  - 'left unread: ext/crypto_archive from 2025-01-01 to 2026-12-24 | - | not opened by this test'
+  result: 'None of 52 price tests passes and none is in the false-discovery set (smallest p 0.029, 0.0019 needed). The engine''s best
+    fifth of the coins in a range earns -0.2 bp in 20 hours against its size class before costs and -23.7 after them (13 bp would
+    have been seen); daily +12.5 and -7.3. Signed volume adds 0.8 bp to the engine on 4-hour bars (4 would have been seen), and breaks after
+    accumulated buying do no better (-10 bp, p 0.45). Early minus waiting is above zero in all six groups (+6 to +253 bp, best p
+    0.029), because buying the finished pattern lost more; early purchases alone do not pay after costs. No advantage in small coins.
+    Forming patterns are forecast better than by plain numbers (error 2.3% to 6.2% lower), as they are on made-up prices without any
+    effect: geometry. The way a range breaks is forecast slightly worse than by plain numbers.'
+  headline:
+    metric: bp in 20 hours of the engine's best fifth of the coins in a range against their size class, 4-hour bars, after 10 bp and
+      the half-spread a side, 2022-2024
+    value: -23.7
+    lo: null
+    hi: null
+  benchmark: Other coins of the same size class at the same moment, and net of beta; for the engine all coins in a range, the engine
+    without signed volume, and a regression on plain numbers; for rules also the same fifth of own past return
+  verdict: Exploratory, no tier. No price test passes, all six falsifiers met; no book, no rule, the locked years stay unopened
+  failure_class: no_gross_edge
+  locked_read: none; 2025-01-01 to 2026-12-24 unopened
+  trials: 64
+  reopen_if: 'Only with a new kind of information, not a new network, and on the owner''s word. Not with other thresholds. On daily bars
+    17 of 20 rules had no power by the run''s own figures; more coins or years would be needed to ask them. Lower returns after
+    finished bullish patterns on daily bars were seen and may not be built on.'
+  notes: '52 tests with a verdict and 12 of geometry, 64 register rows. 21 of the 52 have no power, 16 of them named before the run.
+    Noise check passed at full size (3 finds in 120 made-up markets). The run took 3 hours instead of 7 to 8 because training stopped early
+    as planned; all 531 fits are of the corrected data. Independent recomputation from the stored networks agrees within 1 bp; replacing
+    every price after a date by noise changes nothing before it. Closest entries: chart_patterns, crypto_map, trend_restart,
+    qm_breakout, path_shape, line_crypto.'
+  config: config/research/crypto_engine.yaml
+  links:
+    prereg: docs/research/next-level/prereg/crypto_engine.md
+    result: docs/research/next-level/results/crypto_engine/CRYPTO_ENGINE.md
+    code: scripts/nl/tests_crypto_engine
+  sources:
+  - docs/research/next-level/results/crypto_engine/CRYPTO_ENGINE.md
+  - docs/research/next-level/results/crypto_engine/result.json
+  - docs/research/next-level/results/crypto_engine/tests.csv
+  - docs/research/next-level/results/crypto_engine/geometry.csv
+  - docs/research/next-level/prereg/crypto_engine.md
+  - docs/research/next-level/registry.csv
+
 - id: audit_combinations
   title: Nine rule-based combinations of the existing strategies (audit, team 1A)
   group: exploratory
