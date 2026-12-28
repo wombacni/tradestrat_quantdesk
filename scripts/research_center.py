@@ -66,7 +66,7 @@ DATA_FIELDS = ("id", "department", "source", "url", "terms", "size_gb", "needed_
                "point_in_time", "dead_names", "second_source", "status", "date")
 DATA_STATUSES = ("requested", "approved", "refused", "loaded", "owner")
 
-MIN_FREE_GB = 30        # stays free on the laptop after any download
+MIN_FREE_GB = 50        # stays free on the laptop after any download (owner, 28 December 2026)
 COMPUTE_SLOTS = 4       # ten cores, two processes a worker (PROTOCOL.md, section 8), one pair spare
 SAVE_MINUTES = 25       # forecast below this: tell everybody to save
 SAVE_PERCENT = 92       # or a reading above this

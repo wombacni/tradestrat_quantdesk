@@ -111,7 +111,7 @@ Missing data may be loaded after the head approved it. The data engineer writes 
 
 The head approves only if all of this holds:
 
-1. **Room:** `python scripts/research_center.py disk <GB>` says "enough" (twice the size, and 30 GB stay free).
+1. **Room:** `python scripts/research_center.py disk <GB>` says "enough" (twice the size, and 50 GB stay free: owner, 28 December 2026). The same holds for large intermediate files.
 2. **Terms:** free, open to automated reading, no account, no key, no accepted terms, no payment, storing allowed. Else status `owner`: he decides.
 3. **Trust:** a named origin, a second source to check a sample against, dead names or a clear statement that they are missing, and when each
    value became known. Data without the last two may describe, never prove.
