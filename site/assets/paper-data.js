@@ -1,11 +1,11 @@
 // The paper book as figures and words, without DOM: every reading of data/paper.json (schema in docs/DASHBOARD.md,
 // "Paper book") that the Paper board, its views and the Desk share. Paper trading only: no real money.
 import { esc, isNum, fPct, fSgnPct, dLong } from "./lab-kit.js";
-import { loadPaper as loadBook } from "./market-data.js";
+import { loadPaper as loadBook, loadPaperLive } from "./market-data.js";
 import { loadNames, tickerHtml } from "./tickers.js";
 
-/** paper.json, with the ticker names ready, so that no row moves when they arrive. */
-export const loadPaper = () => Promise.all([loadBook(), loadNames()]).then(([d]) => d);
+/** paper.json with the ticker names ready, so that no row moves when they arrive; the account during the day is `live`. */
+export const loadPaper = () => Promise.all([loadBook(), loadPaperLive(), loadNames()]).then(([d, live]) => (d ? { ...d, live } : d));
 
 export const NOTE = "Paper trading: simulated and paper-account results only, no real money.";
 export const APPROVAL = "Awaiting approval: this version is recorded as a model shadow; no orders go to Alpaca until the owner approves it (docs/PAPER_WORKFLOW.md).";

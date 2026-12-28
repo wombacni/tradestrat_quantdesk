@@ -14,6 +14,7 @@ import { bookMini, gapRows, workColumns, fillDots } from "./charts-paper.js";
 import { missingText } from "./paper-data.js";
 import { addCompareTile } from "./compare.js";
 import { namedHtml } from "./tickers.js";
+import { liveOf, liveTime } from "./paper-live.js";
 
 // ------------------------------------------------------------------ layout
 /** `n` tiles in rows of at most `per`, each row sharing the 12 columns out: [{ c, row, w }]. */
@@ -151,7 +152,19 @@ function linesTile(t, d) {
   });
 }
 
+/** The account now, when this build could read it; else the record of the last close. */
+function accountNowTile(t, l) {
+  const at = liveTime(l), stocks = l.positions.reduce((s, p) => s + (p.value || 0), 0), word = l.open ? "today" : "last session";
+  return put(t, {
+    title: "Account", size: "half", cls: "high", href: "#/paper/positions",
+    right: `<span class="mono">${at}</span>`,
+    label: `Paper account, read ${at}: ${usd(l.equity)}, ${word} ${fSgnPct(l.today, 2)}. Stocks ${usd(stocks)}, cash ${usd(l.cash)}`,
+    body: `<div class="pb-money"><p class="pb-equity mono">${usd(l.equity)}</p><p class="mono ${tone(l.today)}">${fSgnPct(l.today, 2)} <small class="pb-of">${word}</small></p><p class="pb-small">Stocks ${usd(stocks)}<br>Cash ${usd(l.cash)}</p></div>`,
+  });
+}
+
 function accountTile(t, d) {
+  if (liveOf(d)) return accountNowTile(t, liveOf(d));
   const a = accountOf(d), h = heldOf(d);
   const day = h?.asof || a.asof;
   const split = h ? `Stocks ${usd(h.invested)} · cash ${usd(h.cash)}` : "";
@@ -249,7 +262,7 @@ function tileHtml(state, t, d) {
 function leadHtml(d, state) {
   const h1 = `<h1>${esc(headline(d))}</h1>`;
   if (state === "missing") return `<div class="lead wide pb-lead">${PAPER_TAG}${h1}</div>`;
-  const facts = [d.start ? startWord(d.start) : "", state === "running" && d.asof ? `figures of the close of ${dLong(d.asof)}, not live` : "", heldOf(d) ? "" : missingText(d)].filter(Boolean);
+  const facts = [d.start ? startWord(d.start) : "", state === "running" && d.asof ? (liveOf(d) ? `books: close of ${dLong(d.asof)}; account: ${liveTime(liveOf(d))}` : `figures of the close of ${dLong(d.asof)}, not live`) : "", heldOf(d) ? "" : missingText(d)].filter(Boolean);
   return `<div class="lead wide pb-lead">${PAPER_TAG}${h1}
     <p class="pb-facts">${facts.map((f) => `<span>${esc(f)}</span>`).join("")}${infoBtn("pb-about", "Paper book")}</p>
     <div class="info" id="pb-about">${aboutHtml(d)}</div></div>`;
