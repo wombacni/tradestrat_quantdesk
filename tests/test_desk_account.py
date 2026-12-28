@@ -320,3 +320,13 @@ def test_the_site_file_has_the_agreed_form():
 def test_state_goes_through_json():
     s = go("2026-12-28 16:07").state
     assert State.load(json.loads(json.dumps(s.dump()))).daily == s.daily
+
+
+def test_a_waiting_run_takes_a_later_trade_along():
+    """desk-trade.yml starts no second run while one waits; so that run must read the newest state."""
+    flows = Path(__file__).resolve().parents[1] / ".github/workflows"
+    asked = (flows / "desk-trade.yml").read_text()
+    assert "a run that waits already will take the trade along" in asked
+    first = yaml.safe_load((flows / "pages.yml").read_text())["jobs"]["build"]["steps"][0]
+    assert first["uses"].startswith("actions/checkout")
+    assert first["with"]["ref"] == "${{ github.ref }}"  # the branch, not the commit of the request

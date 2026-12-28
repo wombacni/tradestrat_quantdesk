@@ -54,8 +54,11 @@ jobs:
     outputs:
       noop: ${{ steps.fetch.outputs.noop }}
     steps:
+      # The branch as it stands when the run begins, not when it was asked for: a run can wait minutes for the one before
+      # it, and an own trade that arrives meanwhile counts on being taken along (desk-trade.yml starts no second run).
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref }}
           fetch-depth: 0               # full history for the changelog page
 
       - uses: ./.github/actions/setup
