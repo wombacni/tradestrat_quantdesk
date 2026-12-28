@@ -129,10 +129,12 @@ the authority.
 | `#/markets/sectors[/outliers]` | the eleven sectors, or the outliers of the whole market |
 | `#/markets/sector/<ETF or market>[/<unusual, leaders, laggards, largest>[/<1d, 1w, 1m, 3m, 1y>]]` | one sector or the whole market |
 | `#/markets/stock/<ticker>[/<span>]` | one stock |
-| `#/research` | **Research**: headline and facts; test results; pipeline; strategies by credibility; closest to passing; return and risk; correlation; new ideas; audit; log |
+| `#/research` | **Research**: headline and facts; test results; latest results; pipeline; strategies by credibility; closest to passing; return and risk; correlation; new ideas; audit; log |
 | `#/research/list[/<result, audit or stage>[/<value>]]` | leaderboard |
 | `#/research/s/<id>[/<tab>[/<sub>]]` | one strategy: `overview`, `returns`, `risk`, `robustness`, `trades`, `history`, `method`, `live/<perf, signals, setup, research, returns>` |
 | `#/research/log[/<entries, builds or changes>]` | log: results, research log, live builds, site changes |
+| `#/research/tests[/<search or documents>]` | **All tests**: every entry of the knowledge base newest first, the strategy search, the documents; search and filters |
+| `#/research/t/<id>`, `#/research/c/<key>` | one test, one idea of the strategy search |
 | `#/research/map`, `#/research/correlation`, `#/research/ideas` | return and risk, correlation matrix, New ideas December 2026 |
 | `#/paper` | **Paper**: the books; before the first close the account split and one tile per book, afterwards all books in one tile, one tile per book, account, fills, model against account, money at work, positions |
 | `#/paper/<performance, shortfall, positions or fills>` | the paper book as a whole, four tabs |
@@ -186,12 +188,17 @@ closed below 760 px and open above).
   five time spans, the line against the index, a scatter of stocks and the four lists. Stock: the lists it is on,
   its line against sector and market, five spans, ten risk figures. Stale data names its date.
 - **Search** (in the menu behind the brand, with theme, data sources and data quality, and "Site changes"): at
-  most eight hits from markets, sectors, strategies, books and stocks. An exact ticker (or merged share class
+  most eight hits from markets, sectors, strategies, books, stocks and tests. An exact ticker (or merged share class
   such as GOOG) comes first unless the word begins a market's name ("dow"); "google" and "facebook" find Alphabet
   and Meta.
 - **Leaderboard**: one row per strategy, most credible first, ten shown (six on a phone), then "Show all";
   sorting and filters by test result, audit, stage, family and universe; overlay variants show on request, "Live config, not yet
   evaluated" is a list of its own.
+- **All tests** (`findings.json`, `quantdesk/findings.py`): one row per entry of the knowledge base, newest first, with
+  the plain sentence, the outcome and the main reason; ideas nobody tested only under their own filter or in a search. A
+  test's page: what was tested, the figure with its range, how far to trust it, what would reopen it, links to GitHub
+  and, where there is a record, to the strategy page. The strategy search shows the first look beside the last one.
+  Sources and wording: [RESULTS.md](RESULTS.md), "How a result gets onto the site".
 - **Strategy**: head (test result, audit chip, stage, verdict sentence, "Out of sample" or "In sample" span),
   headline figure, key figures with a period switch, then the tabs. "Trades" only with a trade log, "Live build"
   only for a strategy in the live config; one without a research record shows an evidence note and the live
@@ -329,8 +336,10 @@ a change:
 | `map-view.js` | view: return and risk |
 | `correlation-view.js` | view: correlation |
 | `ideas-view.js` | view: New ideas |
+| `findings-view.js` | views: all tests, one test, one idea of the strategy search |
+| `findings-data.js` | loading `findings*.json` and the rules that filter, group and word them |
 | `programme-2026-12.js` | the thirteen ideas of December 2026 and the report's path |
-| `research-views.css` | log, map, correlation, ideas |
+| `research-views.css` | log, map, correlation, ideas, all tests |
 | `research.css` | shared research pieces, Research board, leaderboard |
 | `paper-board.js`, `paper.css` | Paper board |
 | `paper-view.js` | view: the paper book, four tabs |

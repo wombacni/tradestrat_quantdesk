@@ -1,0 +1,337 @@
+{
+ "id": "crypto_engine2_models",
+ "exploratory": true,
+ "tier": null,
+ "calibration": {
+  "code_state": "e50142d952ea1f42cc00d0ddd70c49b9e2bc30946d1a1b85b42face57b87a15e",
+  "full": true,
+  "minutes_a_market": 3.27438,
+  "cases_without_a_spread": 0,
+  "cases_over_a_halt": 0,
+  "noise": {
+   "markets": 20,
+   "p_values": 300,
+   "p_below_0.05": 0.00333333,
+   "p_below_0.05_by_test": {
+    "P1": 0.0,
+    "P2": 0.0,
+    "P3": 0.0,
+    "complete: network": 0.0,
+    "complete: network over the simple ones": 0.0,
+    "complete: regression": 0.0,
+    "complete: trees": 0.0,
+    "goes_on: network": 0.0,
+    "goes_on: network over the simple ones": 0.0,
+    "goes_on: regression": 0.0,
+    "goes_on: trees": 0.0,
+    "way: network": 0.0,
+    "way: network over the simple ones": 0.05,
+    "way: regression": 0.0,
+    "way: trees": 0.0
+   },
+   "markets_with_a_find": 0.0,
+   "won": {},
+   "mean_gap": {
+    "P1": -0.00245551,
+    "P2": -0.00284781,
+    "P3": -0.0039995,
+    "complete: network": -0.0045295,
+    "complete: network over the simple ones": -0.00152418,
+    "complete: regression": -0.00379021,
+    "complete: trees": -0.00374976,
+    "goes_on: network": -0.00288088,
+    "goes_on: network over the simple ones": -0.000864794,
+    "goes_on: regression": -0.00242644,
+    "goes_on: trees": -0.00333751,
+    "way: network": -0.00250159,
+    "way: network over the simple ones": -0.000656066,
+    "way: regression": -0.00271308,
+    "way: trees": -0.00286419
+   },
+   "mean_error": {
+    "P1": 0.00255758,
+    "P2": 0.00456261,
+    "P3": 0.00477197,
+    "complete: network": 0.00554696,
+    "complete: network over the simple ones": 0.00336368,
+    "complete: regression": 0.00465644,
+    "complete: trees": 0.00447944,
+    "goes_on: network": 0.00159535,
+    "goes_on: network over the simple ones": 0.00126347,
+    "goes_on: regression": 0.00185435,
+    "goes_on: trees": 0.00177549,
+    "way: network": 0.00158704,
+    "way: network over the simple ones": 0.00127001,
+    "way: regression": 0.0018507,
+    "way: trees": 0.00179953
+   },
+   "cases": {
+    "P1": 775.25,
+    "P2": 222.2,
+    "P3": 196.85,
+    "complete: network": 3986.7,
+    "complete: network over the simple ones": 3986.7,
+    "complete: regression": 3986.7,
+    "complete: trees": 3986.7,
+    "goes_on: network": 4241.05,
+    "goes_on: network over the simple ones": 4241.05,
+    "goes_on: regression": 4241.05,
+    "goes_on: trees": 4241.05,
+    "way: network": 5791.95,
+    "way: network over the simple ones": 5791.95,
+    "way: regression": 5791.95,
+    "way: trees": 5791.95
+   }
+  },
+  "spreads": {
+   "markets": 20,
+   "p_values": 60,
+   "p_below_0.05": 0.0,
+   "p_below_0.05_by_test": {
+    "P1": 0.0,
+    "P2": 0.0,
+    "P3": 0.0
+   },
+   "markets_with_a_find": 0.0,
+   "won": {},
+   "mean_gap": {
+    "P1": -0.0124344,
+    "P2": -0.0141543,
+    "P3": -0.0129707
+   },
+   "mean_error": {
+    "P1": 0.00255767,
+    "P2": 0.00456283,
+    "P3": 0.00477217
+   },
+   "cases": {
+    "P1": 775.25,
+    "P2": 222.2,
+    "P3": 196.85
+   }
+  },
+  "momentum": {
+   "markets": 3,
+   "p_values": 45,
+   "p_below_0.05": 0.0222222,
+   "p_below_0.05_by_test": {
+    "P1": 0.0,
+    "P2": 0.0,
+    "P3": 0.0,
+    "complete: network": 0.0,
+    "complete: network over the simple ones": 0.0,
+    "complete: regression": 0.0,
+    "complete: trees": 0.0,
+    "goes_on: network": 0.0,
+    "goes_on: network over the simple ones": 0.0,
+    "goes_on: regression": 0.0,
+    "goes_on: trees": 0.333333,
+    "way: network": 0.0,
+    "way: network over the simple ones": 0.0,
+    "way: regression": 0.0,
+    "way: trees": 0.0
+   },
+   "markets_with_a_find": 0.0,
+   "won": {},
+   "mean_gap": {
+    "P1": 0.00942483,
+    "P2": 0.0113449,
+    "P3": -0.00618757,
+    "complete: network": -0.00323515,
+    "complete: network over the simple ones": -0.000351934,
+    "complete: regression": -0.00196961,
+    "complete: trees": -0.0021595,
+    "goes_on: network": -0.00110713,
+    "goes_on: network over the simple ones": -0.00856013,
+    "goes_on: regression": -0.000950326,
+    "goes_on: trees": 0.000938526,
+    "way: network": 2.80765e-05,
+    "way: network over the simple ones": -0.00311394,
+    "way: regression": 0.000407943,
+    "way: trees": -0.000790854
+   },
+   "mean_error": {
+    "P1": 0.00324174,
+    "P2": 0.0053653,
+    "P3": 0.00601387,
+    "complete: network": 0.00560537,
+    "complete: network over the simple ones": 0.00309649,
+    "complete: regression": 0.0065502,
+    "complete: trees": 0.00404303,
+    "goes_on: network": 0.00342416,
+    "goes_on: network over the simple ones": 0.00241294,
+    "goes_on: regression": 0.00317437,
+    "goes_on: trees": 0.00329694,
+    "way: network": 0.00398955,
+    "way: network over the simple ones": 0.00166674,
+    "way: regression": 0.00349355,
+    "way: trees": 0.003674
+   },
+   "cases": {
+    "P1": 645.0,
+    "P2": 244.0,
+    "P3": 176.333,
+    "complete: network": 3743.67,
+    "complete: network over the simple ones": 3743.67,
+    "complete: regression": 3743.67,
+    "complete: trees": 3743.67,
+    "goes_on: network": 3937.67,
+    "goes_on: network over the simple ones": 3937.67,
+    "goes_on: regression": 3937.67,
+    "goes_on: trees": 3937.67,
+    "way: network": 5734.33,
+    "way: network over the simple ones": 5734.33,
+    "way: regression": 5734.33,
+    "way: trees": 5734.33
+   }
+  },
+  "planted": {
+   "figures": {
+    "size": 0.2,
+    "tests": {
+     "way: network": {
+      "found": 3,
+      "of": 3,
+      "won": 3,
+      "estimate": 0.0175901
+     },
+     "way: network over the simple ones": {
+      "found": 0,
+      "of": 3,
+      "won": 0,
+      "estimate": -0.013662
+     },
+     "way: regression": {
+      "found": 3,
+      "of": 3,
+      "won": 3,
+      "estimate": 0.0226608
+     },
+     "way: trees": {
+      "found": 3,
+      "of": 3,
+      "won": 3,
+      "estimate": 0.0307479
+     }
+    }
+   },
+   "bars": {
+    "size": 0.2,
+    "tests": {
+     "way: network": {
+      "found": 3,
+      "of": 3,
+      "won": 3,
+      "estimate": 0.0152365
+     },
+     "way: network over the simple ones": {
+      "found": 3,
+      "of": 3,
+      "won": 3,
+      "estimate": 0.0153079
+     },
+     "way: regression": {
+      "found": 0,
+      "of": 3,
+      "won": 0,
+      "estimate": -0.00156558
+     },
+     "way: trees": {
+      "found": 0,
+      "of": 3,
+      "won": 0,
+      "estimate": -0.00259741
+     }
+    }
+   },
+   "completes": {
+    "size": 0.2,
+    "tests": {
+     "complete: network": {
+      "found": 3,
+      "of": 3,
+      "won": 3,
+      "estimate": 0.0407605
+     },
+     "complete: network over the simple ones": {
+      "found": 0,
+      "of": 3,
+      "won": 0,
+      "estimate": -0.0172594
+     },
+     "complete: regression": {
+      "found": 3,
+      "of": 3,
+      "won": 3,
+      "estimate": 0.0481688
+     },
+     "complete: trees": {
+      "found": 3,
+      "of": 3,
+      "won": 3,
+      "estimate": 0.0580199
+     }
+    }
+   }
+  },
+  "network_sees_what_no_figure_holds": true,
+  "charts": {
+   "random walks": {
+    "bars": 16080,
+    "checklist": 0.341853,
+    "picture": 0.309391,
+    "regression": 0.306219,
+    "trees": 0.31194
+   },
+   "dealt charts": {
+    "bars": 14026,
+    "checklist": 0.3152,
+    "picture": 0.250677,
+    "regression": 0.283046,
+    "trees": 0.286967
+   }
+  },
+  "complete": true,
+  "passed": true,
+  "reasons": []
+ },
+ "data_version": "crypto_archive@4284c263",
+ "code_state": "e50142d952ea1f42cc00d0ddd70c49b9e2bc30946d1a1b85b42face57b87a15e",
+ "fit_state": "98ac6264bf93c6fcf95d04452d728a08bc182662556980244d511661fd12b290",
+ "frozen_commit": "cc2f612cd36b8cf493066d2f8a54c2cdc698e93e",
+ "tests": 15,
+ "verdicts": {
+  "complete: regression": "not shown",
+  "complete: trees": "not shown",
+  "complete: network": "not shown",
+  "way: regression": "not shown",
+  "way: trees": "not shown",
+  "way: network": "not shown",
+  "goes_on: regression": "not shown",
+  "goes_on: trees": "not shown",
+  "goes_on: network": "not shown",
+  "complete: network over the simple ones": "not shown",
+  "way: network over the simple ones": "not shown",
+  "goes_on: network over the simple ones": "not shown",
+  "P1": "not shown",
+  "P2": "not shown",
+  "P3": "not shown"
+ },
+ "in_set": [],
+ "engine_keeps": {
+  "complete": "none",
+  "way": "none",
+  "goes_on": "none"
+ },
+ "outcome": "no model foretells more than the shape: no percentage of a direction is shown",
+ "checks": {
+  "coin_bars": 1105091,
+  "weeks": 306,
+  "coins": 436,
+  "bitcoin_bars_left_out": 1548,
+  "unpriced_coin_days_above_the_floor": 0,
+  "cases_without_a_spread": 0,
+  "cases_over_a_halt": 0
+ },
+ "registry_rows": 20
+}

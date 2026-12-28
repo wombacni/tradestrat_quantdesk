@@ -21,6 +21,7 @@ import yaml
 
 from . import (
     exchange_holidays,
+    findings,
     full_data,
     lab,
     metrics,
@@ -536,6 +537,10 @@ def main():
                  (datetime.now(UTC) - t0).total_seconds())
     except Exception as exc:
         log.error("lab.json failed: %s", exc)
+    try:  # every test of the knowledge base, the strategy search and the pages under docs/
+        log.info("findings: %d entries", len(findings.write_json(args.out)["tests"]))
+    except Exception as exc:  # never stops the site: the views say that the data is missing
+        log.error("findings.json failed: %s", exc)
     if args.record_history and args.source == "yahoo":
         try:                      # close run: roll the day's source comparisons up into main
             from .feeds.cache import Cache

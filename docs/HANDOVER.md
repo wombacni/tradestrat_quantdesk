@@ -52,6 +52,11 @@ If a shared module really has to change (for example `scripts/nl/bench/`), wait 
 | Trial register, locked reads | `research/next-level/registry.csv`, [`locked_reads.csv`](research/next-level/locked_reads.csv) |
 | Run files of the chart engine (marks, weights, charts) | store, `nl_results/crypto_engine2/`, never in git |
 
+**How a result gets onto the site.** Everything in the knowledge base is on the site: Research, "Latest results" and "All
+tests", with a page per test, the strategy search and all documents. It is built from `knowledge_base.yaml`, the catalogue and
+`docs/` with every push to `main`, so a new result needs only its result page and its entry with a `plain` sentence
+([`RESULTS.md`](RESULTS.md), "How a result gets onto the site"). Work on a branch is not on the site before it is merged.
+
 | If you want | Read |
 |---|---|
 | The direction of the research and verdicts to 22 December | [`research/department-review-2026-12/DECISION.md`](research/department-review-2026-12/DECISION.md) |

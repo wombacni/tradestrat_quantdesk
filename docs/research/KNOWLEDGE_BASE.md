@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 49 | 0 |
+| Pre-registered follow-up tests | 50 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 63 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **277** | **0** |
+| **All entries** | **278** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,9 +40,9 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 111 |
+| Why it did not pass (main reason) | Tests, of 112 |
 |---|---|
-| a simpler rule does as well (`no_better_than_simpler`) | 27 |
+| a simpler rule does as well (`no_better_than_simpler`) | 28 |
 | no edge before costs (`no_gross_edge`) | 18 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
@@ -70,6 +70,7 @@ Main reason each finished test did not pass (records and pre-registered tests; o
 | On what data and period? | `data`, `period`, and `data_read` (dataset, period, what was read) |
 | With what result? | `result` (sentence with interval), `headline` (number), `benchmark` |
 | How was it judged? | `verdict` (test result and audit advice, or tier and criteria missed) |
+| What came out, in plain words? | `plain` (one or two sentences for the owner; the site shows it first) |
 | Why did it fail, in one word? | `failure_class` (section 7) |
 | Is its later period still untouched? | `locked_read` |
 | How many settings were looked at? | `trials` |
@@ -84,7 +85,8 @@ ran no backtest. `idea`: considered from the literature, never tested. `removed`
 record.
 
 **To add an entry:** copy a neighbour in the same group of the data file, fill every field from the result files,
-run `python scripts/knowledge_base.py check`, then `render`, and commit both files with the result.
+with a `plain` sentence (the entry is what the site shows, [`../RESULTS.md`](../RESULTS.md), "How a result gets onto the
+site"), run `python scripts/knowledge_base.py check`, then `render`, and commit both files with the result.
 
 ## 3. Lessons that recur
 
@@ -196,6 +198,13 @@ From the read of the European fund (28 Dec 2026):
     (2023: 8.7% against 13.1%). Faster forms chosen on the same development history grew less still. The speed that helped in
     2020, a fall of weeks, did not help in 2022, a slow slide with rallies. Before a timing rule is trusted, ask for a pass on
     unseen falls of both kinds, fast and slow, and a gain over the same average exposure held all the time.
+
+From the second attempt with networks (28 Dec 2026):
+
+31. **"Sees it earlier" needs a chance level, and a contest of two readers needs neutral charts.** In `crypto_engine2_models` three models named
+    6 to 11 points more of the coming breaks than the checklist, and just as many more where no break came: they name common shapes more often.
+    Equal precision of first calls did not catch it. And half of the charts the owner judged were the checklist's own calls with its name on them.
+    Count finds at moments without the event as well, and deal the charts of both sides without a name.
 
 ### Drawdown rules: what the records say
 
@@ -358,7 +367,7 @@ Counts:
 | Stock selection on fundamentals and published signals |  | 7 | 4 | 1 | 21 |  | 33 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
-| Machine learning |  | 5 | 1 |  | 2 |  | 8 |
+| Machine learning |  | 6 | 1 |  | 2 |  | 9 |
 | Method: the bar, power, evidence strength |  | 1 | 10 |  |  |  | 11 |
 <!-- /KB -->
 
@@ -670,6 +679,7 @@ Considered and never tested: Commodity producer shares against the commodity (GD
 | `x_rs_short_models` | Learned models (trees, a large network, a transformer on half-hour bars) on smaller compa… | exploratory | 0.01 [-0.00, 0.03] weekly rank correlation of the volatility-neutral forecast, network M2 (the best of the four learned models), 2019-2021 | All six falsifiers met. Exploratory, no tier. By the plan the line of learned models on this universe is clos… | no edge before costs |
 | `path_shape` | A small learned model on the shape of the past year's price path | pre-registered test | 0.01 [-0.03, 0.04] locked mean monthly rank correlation, learned minus 12-1 momentum | Tier C. Falsifier 4 (abroad) met, by a hair over the whole period; the stop (1) and the locked falsifiers 2 a… | no edge before costs |
 | `trend_factor` | Trend factor on moving averages of 3 to 1,000 days among S&P 500 members | pre-registered test | -0.01 [-0.03, 0.01] locked mean monthly rank correlation of the forecast | Tier C. Falsifiers 1, 2 and 3 met, 4 and 5 not. Criteria failed: 2, 3, 4; 6, 8, 9 not shown. Confirmatory p 0… | no edge before costs |
+| `crypto_engine2_models` | Chart engine, second version, model stage: does a neural network see patterns better than… | pre-registered test | -37.70 [-44.50, -31.00] points of agreement with the owner's eye, network less checklist, 220 charts of his second round (R1) | Exploratory, no tier. The checklist stays the recogniser; the network names nothing by itself. R5 and R6 (ear… | a simpler rule does as well |
 
 Considered and never tested: Machine-learning composites of published signals (`idea_w4_13`: reject); Learned weights on the dashboard's price and volume metrics (ridge towards equa… (`idea_hr_learned_weights`: tested on 23 Dec 20…).
 

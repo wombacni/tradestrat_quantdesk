@@ -1,5 +1,8 @@
 # The second attempt for neural networks: ready for the freeze
 
+> **Has run (28 December 2026).** The network does not see like the owner, no model foretells more than the shape, nothing pays:
+> [`CRYPTO_ENGINE2_MODELS.md`](../../../next-level/results/crypto_engine2_models/CRYPTO_ENGINE2_MODELS.md). This page is the state before the freeze.
+
 28 December 2026. Built, tested and tried on training years only; nothing frozen, no claim tested. No model of this stage has been looked at on a bar after 31 December 2021, and this stage has not opened the owner's second round of marks. **The noise check passed in its second run; the next step is the lead's freeze.**
 Plan: [`crypto_engine2_models.md`](../../../next-level/prereg/crypto_engine2_models.md). Stage 2 is a plan of its own and unchanged by this one.
 

@@ -22,6 +22,7 @@ import { initLog } from "./log-view.js";
 import { initMap } from "./map-view.js";
 import { initCorrelation } from "./correlation-view.js";
 import { initIdeas } from "./ideas-view.js";
+import { initFindings } from "./findings-view.js";
 import { initPaperBoard } from "./paper-board.js";
 import { initPaperViews } from "./paper-view.js";
 import { initCompare } from "./compare.js";
@@ -50,6 +51,7 @@ initLog();
 initMap();
 initCorrelation();
 initIdeas();
+initFindings();
 initPaperBoard();
 initCompare();
 initPaperViews(); // before the book view, which takes every other #/paper/<x>
