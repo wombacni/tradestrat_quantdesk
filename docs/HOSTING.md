@@ -11,7 +11,7 @@ and shows everything in full; the code repository stays public; the site runs wi
 | | `pages.yml` ("Build data & deploy dashboard"): fetches market data, builds the site, uploads it; after the close it also records the paper books and commits `history/` | market clock, push to `main`, by hand |
 | | `paper.yml`: sends the paper books' orders at 15:38 New York time and commits its signals, intents and execution log (`docs/PAPER_WORKFLOW.md`, "Execution log") | market clock |
 | | `desk-trade.yml`: takes an own trade of the desk account from an issue the owner opened ([DESK_ACCOUNT.md](DESK_ACCOUNT.md), "Own trades"). Paper money | an issue |
-| | `ci.yml`: lint, tests, synthetic build; `data-smoke.yml`: test of the data sources, by hand | pull request, push |
+| | `ci.yml`: lint, tests, synthetic build, side by side in parts (`scripts/ci_shard.py`), "test" sums them up; `data-smoke.yml`: test of the data sources, by hand | pull request, push |
 | **Cloudflare Pages** | The only copy of the site. **Cloudflare Access** lets only the owner in (login with GitHub). The address is in the log of the step "Deploy to Cloudflare Pages"; the project name is the variable `CLOUDFLARE_PAGES_PROJECT` | upload by `pages.yml` |
 | **Private repository** `wombacni/quantdesk-private` | Daily files of the research records that cannot be public ("Private data" below), and the tables of the extra depot. No code | read by `pages.yml` |
 | | `coin-demand.yml`, its only workflow (source: `deploy/private/coin-demand.yml` here): pulls the coins' day and works the extra depot out ("The extra depot" below) | its own crons, 08:23 to 15:23 UTC, by hand |
