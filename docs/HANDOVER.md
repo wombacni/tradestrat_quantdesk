@@ -2,6 +2,36 @@
 
 For a new session without memory of the last three days. Read `CLAUDE.md` first, then this page, then what it points to.
 
+## Two sessions at once (from 28 December, about 11:00): read this before you touch anything
+
+The owner works with a **second session on a new strategy** while the session that wrote this page (below: *the engine session*) finishes the chart engine's model stage. Both may work at the same time under these rules. This section is removed by the engine session when it has merged its last piece; while it stands, it holds.
+
+**What the engine session still does (expected until the evening of 28 December)**
+
+1. Noise check of the model stage (running, 8 processes, started 09:28, about 3 hours), then the freeze of `crypto_engine2_models`, its recognition stage, its run (30 to 45 minutes), an independent recomputation and the result page.
+2. A last pull request from `research/chart-engine2` into `main` with that result. Everything else of 26 to 28 December is merged to `main` before (first pull request of 28 December).
+
+**The engine session's ground: do not edit, move or delete**
+
+| | |
+|---|---|
+| Worktree | `.claude/worktrees/determined-lovelace-e779e9`, branch `research/chart-engine2`. Do not check that branch out anywhere else, do not push to it |
+| Code and settings that a running check hashes (an edit voids hours of work) | `scripts/nl/tests_crypto_engine2/`, `scripts/nl/tests_crypto_engine2_models/`, `scripts/nl/crypto_base/`, `scripts/nl/tests_crypto_map/`, `config/research/crypto_engine2*.yaml`, `config/research/crypto_base.yaml`, `config/research/crypto_map.yaml` |
+| Plans and pages | `docs/research/next-level/prereg/crypto_engine2*.md`, `docs/research/lines/crypto/engine2/`, `docs/research/next-level/results/crypto_engine2*/`, `tests/test_crypto_engine2*.py` |
+| Store | `nl_results/crypto_engine2/` (the owner's marks, weights, noise checks). Read nothing there: the marks are behind a gate |
+| This page | the engine session updates it at its last merge; add to "Open points" if you must, change nothing else |
+
+If a shared module really has to change (for example `scripts/nl/bench/`), wait until this section is gone, or tell the owner.
+
+**The second session's ground**
+
+- An **own worktree and branch cut from `main`** after the first pull request of 28 December is merged (`git fetch && git log origin/main` must show the handover page). New code in an own folder (`scripts/nl/tests_<id>/` or `scripts/research/<area>/`), own settings file `config/research/<family>.yaml`, own plan `prereg/<id>.md`.
+- **Files both sessions append to** (`docs/research/next-level/prereg/frozen.csv`, `registry.csv`, `locked_reads.csv`, `docs/research/knowledge_base.yaml`, `CHANGELOG.md`, `docs/WORKPLAN.md`): add your lines only at the end or in your own section, never reorder or reformat. Whoever merges second takes `main` in first, keeps both sides' lines, and runs `python scripts/knowledge_base.py render` again (`docs/research/KNOWLEDGE_BASE.md` is generated: on a conflict, render anew instead of merging by hand).
+- Freeze **your plan only** (`prereg.freeze('<id>', 'HEAD')`), never `freeze-all`: it would freeze the model stage's plan before its noise check is in.
+- **The laptop is shared** (M1 Max, 32 GB). Until the engine session is done: at most 4 processes and 10 GB for your runs, no training on the graphics chip, nothing that fills the disk (about 119 GB free). Stop only processes you started; `run_models.py` and `run_engine2.py` processes belong to the engine session.
+- Crypto 2025 and 2026 and stocks and funds from 2022-01-03 are locked as for everyone (rules below). The chart engine, its networks and anything using the owner's marks are not your topic.
+- Before you propose a test, search the knowledge base and the catalogue of the search (below): about 370 ideas were tried in three days, most of them without success.
+
 ## The answer
 
 - **No strategy has passed the desk's bar, and none is proposed as a source of extra return.** The one thing that held in many
