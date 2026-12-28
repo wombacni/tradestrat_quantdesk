@@ -91,6 +91,8 @@ opened or turned, and the price against it, before costs and funding. As positio
 **The value of now.** Between two days of the archive every build of the site values each position at the spot price of `data-api.binance.vision`, Binance's public address for market data. The page then shows value, profit and "today" (since the end of the last closed day) as estimated, with the time.
 A coin without a spot price keeps its last one and says so; below half of the money nothing is estimated and the last day stands. Funding and costs since then are not in it, nor the trades of 01:00 UTC of the running day. Nothing is decided or booked from it, and the next closed day replaces it.
 
+**The day of the start.** What the rule buys is known at 00:00 UTC, the price of 01:00 only a day later. Until then the page shows the positions with the price of 00:00 as a provisional entry and says so (`through` lies before `start`). Nothing of it is kept: with the first closed day the purchase is worked out anew.
+
 `desk_extra.json` has the form of a book of `desk_account.json` below, at the end of the last closed day. Fields of its own:
 
 ```

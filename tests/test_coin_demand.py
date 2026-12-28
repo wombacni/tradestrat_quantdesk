@@ -465,6 +465,30 @@ def test_the_past_may_not_change(tmp_path, cfg):
     assert (tmp_path / "book.json").read_bytes() == kept
 
 
+def test_the_day_of_the_start_is_shown_with_provisional_entries():
+    T, held = small()
+    start = T.days[-1] + tables.DAY                          # its own table is not there yet
+    held.loc[start] = [0.3, -0.4]
+    cfg = {**CFG, "start": f"{start:%Y-%m-%d}"}
+    d = run.view(T, held, {}, cfg, start + pd.Timedelta(hours=22))
+    assert publish.problem(d) is None and d["status"] == "running"
+    assert d["through"] < d["start"] == "2026-03-07" and d["daily"] == [["2026-03-06", 10000.0]]
+    assert_adds_up(d)
+    a, b = sorted(d["positions"], key=lambda p: p["symbol"])
+    assert (a["side"], a["share"], b["side"], b["share"]) == ("long", 0.3, "short", -0.4)
+    assert a["entry"] == a["price"] == pytest.approx(100 * 1.01 ** 11) and a["pnl"] == 0
+    assert d["costs"] == pytest.approx(7000 * 6e-4) and d["equity"] == pytest.approx(9995.8)
+    assert [t["time"] for t in d["trades"]] == ["2026-03-07T01:00:00Z"] * 2
+    # with the first table the day is worked out anew, from the price of 01:00
+    T, held = small(days=7)
+    held.loc[start] = [0.3, -0.4]
+    d = run.view(T, held, {}, cfg, start + pd.Timedelta(hours=37))
+    (a,) = (p for p in d["positions"] if p["symbol"] == "A")
+    assert d["through"] == "2026-03-07" and a["entry"] == pytest.approx(100 * 1.01 ** 12)
+    late = {**cfg, "start": "2026-03-09"}
+    assert run.view(T, held, {}, late, start)["status"] == "waiting"
+
+
 def test_nothing_is_filled_in_before_the_start():
     state = {"through": "2026-03-03"}
     with pytest.raises(SystemExit, match="nothing of the past"):
