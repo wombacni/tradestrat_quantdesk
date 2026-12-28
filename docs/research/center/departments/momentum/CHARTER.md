@@ -1,0 +1,29 @@
+# Department `momentum` (short code `mo`)
+
+**Question.** Which form of buying strength earns a high return that is more than the market's own? This is the owner's focus
+(`department-review-2026-12/DECISION.md`, section 9). High market exposure is accepted if it is named.
+
+## Ground covered: do not walk it again
+
+- Rotation among Nasdaq-100 and S&P 500 leaders, with dead names; three time frames; residual and sector-relative strength; onset and one to four weeks
+  (four maps); stops, volatility sizing, VIX overlays, chart patterns; Europe's smaller companies. Search `momentum`, `rs_`, `sector_rel`, `best_stock`.
+- What stands, unproven: the best three S&P 500 stocks of the past half year (`best_stock`, one of 100 variants, once lost 71%; runs on paper),
+  US industries 1927 to 2014 (best three 13.7% against 9.5% a year, t 2.8, before costs), strength over six months beyond plain momentum (about 2 points, p 0.052).
+- A market filter lowers losses and did not add return. Stops did no better than holding less.
+
+## Current direction
+
+1. **Concentration.** Why does a book of three to ten leaders do better than a tenth of the market, and is it payment for a risk that can be named? Test it where nobody looked: published
+   industry and country portfolios, other regions, the older decades.
+2. **Settings that adapt:** look-back, number of names and holding time re-estimated from past data only, against the fixed rule and against an average over all settings.
+3. **Crash behaviour:** what the literature knows about momentum crashes that is not one of the rules tried here.
+
+## Data
+
+`quantdesk.us_panel` (2016 on, dead names), `ext/french`, `ext/jkp`, `ext/osap`, `ext/index_daily`, `ext/etf_daily`. Stocks before 2016 lack dead names. The years from 2022 were read
+for large US stocks many times: a read there is a check, not a test.
+
+## Sources to start with
+
+Jegadeesh and Titman; Asness, Moskowitz and Pedersen; Daniel and Moskowitz (crashes); Barroso and Santa-Clara; Moskowitz and Grinblatt (industries); Novy-Marx; Blitz (residual); Geczy and
+Samonov (two centuries); critics of each. Named from memory: read them before citing.

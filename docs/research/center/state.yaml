@@ -1,0 +1,11 @@
+# Written by scripts/research_center.py (start, stage, close). The head of research changes
+# `parallel` and `queue` by hand. Guide: docs/research/center/README.md
+parallel: 2
+queue:
+- momentum
+- masters
+- crypto
+- events_flow
+- models
+- cross_asset
+rounds: []

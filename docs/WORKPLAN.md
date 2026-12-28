@@ -21,6 +21,9 @@ then this file, then the knowledge base (`docs/research/KNOWLEDGE_BASE.md`, abov
 Before proposing a test, search `docs/research/knowledge_base.yaml` for the idea and its family. Do not start a
 backtest of a new idea without an approved pre-registration.
 
+**The research center** (owner's order of 28 Dec 2026) is the way new research runs: `/research-center`, handbook
+`docs/research/center/README.md`, state in `docs/research/center/state.yaml`. The open points below still need the owner's word.
+
 ### Where things stand on 27 Dec 2026
 
 **Finished.** No strategy has passed the bar.

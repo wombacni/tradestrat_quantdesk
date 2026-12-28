@@ -74,6 +74,7 @@ CATALOGUE_FIELDS = {  # column of the catalogue -> field
 DOC_GROUPS = [
     ("docs/", "The desk"),
     ("docs/research/", "Research overview"),
+    ("docs/research/center/", "Research center"),
     ("docs/research/department-review-2026-12/", "Review of December 2026"),
     ("docs/research/next-level/results/", "Results"),
     ("docs/research/next-level/prereg/", "Plans, fixed before the test"),
@@ -87,7 +88,7 @@ DOC_GROUPS = [
     ("docs/research/notes/", "Notes"),
 ]
 # working files of a run, and parts of the site's own design history
-SKIP_NAMES = {"STATUS.md", "SITE_ENTRIES.md", "DEV_NOTES.md"}
+SKIP_NAMES = {"STATUS.md", "JOURNAL.md", "SITE_ENTRIES.md", "DEV_NOTES.md"}
 SKIP_PREFIXES = ("docs/redesign/",)
 
 

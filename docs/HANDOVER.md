@@ -23,6 +23,7 @@ Until the evening of 28 December a section stood here that kept a second session
 
 | What | Where |
 |---|---|
+| **Research center**: departments of agents under a head of research, started with `/research-center` (set up 28 December, no round has run yet) | handbook [`research/center/README.md`](research/center/README.md), state `research/center/state.yaml` |
 | Work of 26 to 28 December | branch `research/chart-engine2`, to be merged into `main` by the lead on 28 December; check `git log main` |
 | Price store | `data/store/` of the **main checkout** (never committed). A worktree does not have it: set `QUANTDESK_STORE` ([`DATA.md`](DATA.md), "The local data store") |
 | Licensed series for the site | private repository `quantdesk-private`, local clone `data/store/private_site`; set `QUANTDESK_PRIVATE_REPO` |
