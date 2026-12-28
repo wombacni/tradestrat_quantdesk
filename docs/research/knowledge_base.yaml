@@ -20,6 +20,10 @@
 # failure_class: no_gross_edge | costs | benchmark_beta | no_better_than_simpler | decay | low_power |
 #           data_or_cost_assumption | untradable_fill | selection | tail_risk | not_testable | not_tested | none
 # data_read: "dataset | period | what was read": the record of which data is no longer unseen.
+# plain:    one or two sentences for the owner, who is an investor and not a statistician: what came out, in words and
+#           with at most the two figures that matter. The site shows it first (docs/RESULTS.md, "How a result gets onto
+#           the site"). Without it the site shows the record's verdict sentence, else `verdict`.
+# headline.unit: "fraction" where the value is a share or return written as a fraction (0.034 is shown as 3.40%).
 
 entries:
 
@@ -195,6 +199,8 @@ entries:
     hi: 1.33
   benchmark: SPY
   verdict: 'not proven; audit advice: retire'
+  plain: Buying index funds after weak days earned well over cash up to 2021, but a gain beyond the market is not shown,
+    and the later years were much weaker.
   failure_class: untradable_fill
   locked_read: 'later years read 3 times: not untouched'
   trials: 72
@@ -243,6 +249,8 @@ entries:
     hi: 1.38
   benchmark: SPY
   verdict: 'not proven; audit advice: improve'
+  plain: Buying SPY and QQQ after weak days, decided at 15:40, earned well over cash in both periods, but a gain beyond
+    the market is not shown.
   failure_class: benchmark_beta
   locked_read: 'later years read 3 times: not untouched'
   trials: 72
@@ -717,6 +725,8 @@ entries:
     hi: 1.53
   benchmark: SPY
   verdict: 'not proven; audit advice: improve'
+  plain: Momentum and buying after weak days in one book earned well over cash, but a gain beyond the market is not
+    shown, and the later years were weaker.
   failure_class: benchmark_beta
   locked_read: 'later years read 3 times: not untouched'
   trials: 554
@@ -764,6 +774,8 @@ entries:
     hi: 1.68
   benchmark: SPY
   verdict: 'not proven; audit advice: retire'
+  plain: The mix of four strategies earned well over cash up to 2021, but too many settings were tried to rule out luck,
+    and the later years were weaker.
   failure_class: selection
   locked_read: 'later years read 3 times: not untouched'
   trials: 554
@@ -1419,6 +1431,8 @@ entries:
     hi: 1.38
   benchmark: SPY
   verdict: 'not proven; audit advice: retire'
+  plain: Leaving the S&P 500 when the market's fear gauges turn worked up to 2021 and earned nothing over cash after
+    it.
   failure_class: decay
   locked_read: 'later years read 2 times: not untouched'
   trials: 106
@@ -2306,6 +2320,8 @@ entries:
     hi: 1.45
   benchmark: the same coins with the same volatility sizing and no trend signal
   verdict: 'Tier C; criteria missed: 5 (locked period: 0.54, needed 0.79); neither falsifier met'
+  plain: Holding Bitcoin and Ether only in an uptrend kept the losses below half of those from simply holding, but the
+    return edge faded after 2022.
   failure_class: decay
   locked_read: yes, once, 2023-01-01 to 2026-12-18; not blind (a public rerun of a similar rule through October 2026 had
     been read)
@@ -2364,6 +2380,7 @@ entries:
     hi: 1.04
   benchmark: value-weighted US market of the same source
   verdict: 'Tier C; criteria missed: 2, 3, 4, 5, 7, 8 (6 not counted); falsifiers 1 and 2 met, falsifier 3 not met'
+  plain: Ten weak stock signals mixed together trailed the market in large US stocks.
   failure_class: no_gross_edge
   locked_read: yes, once, 2019-01-31 to 2025-12-31; not blind (fund records read; the return of value stocks in 2021 and
     2022 was public)
@@ -2420,6 +2437,8 @@ entries:
   benchmark: always invested with the same sizing (B1) and the same rules run on the market alone (B2)
   verdict: 'Tier C; criteria missed: none failed outright (8 not shown; 3 met only by the diversifier route); falsifier
     2 met (did not beat B2 in the country set)'
+  plain: Going in and out of 48 US industries by their trend worked, but one trend rule on the whole market does just
+    as well.
   failure_class: benchmark_beta
   locked_read: yes, once, 2019-01-02 to 2026-10-30; no 'not blind' statement in the files
   trials: 112
@@ -2480,6 +2499,8 @@ entries:
     hi: 1.09
   benchmark: SPY and QQQ half and half, and SPY
   verdict: 'Tier C; criteria missed: 3, 4, 6, 7; no falsifier met (falsifier 2 avoided by 0.02)'
+  plain: Buying index funds near the day's low made money, but not provably more than the market gave; ten days carry
+    the profit, and on the German index it lost.
   failure_class: benchmark_beta
   locked_read: yes, once, 2022-01-03 to 2026-12-11 (locked_reads.csv shows 2022-01-03 to 2026-12-18); not blind (family
     read many times before)
@@ -2540,6 +2561,7 @@ entries:
     hi: 0.65
   benchmark: none (hedged); alpha against SPY
   verdict: 'Tier C; criteria missed: 2, 3, 4, 5, 6, 7, 8; falsifier 2 met (negative at double cost)'
+  plain: Weak stocks do fall before the end of the month, but the pattern earns only what the trading costs.
   failure_class: costs
   locked_read: yes, once, 2019-01-02 to 2026-12-11; locked_reads.csv counts 1 earlier read by others
   trials: 63
@@ -2598,6 +2620,7 @@ entries:
   benchmark: equal weight of all eligible stocks, SPY, and the live five-name book at lag 1
   verdict: 'Tier C; criteria missed: 3, and 6 only in part (US yes, non-US no); falsifiers 1 and 2 met (mechanical tier
     would be B)'
+  plain: Spreading momentum over 30 to 100 stocks did not beat the five-stock rule it was meant to replace.
   failure_class: benchmark_beta
   locked_read: yes, once, 2022-01-03 to 2026-12-11; not blind (public results read through fund records)
   trials: 92
@@ -2655,6 +2678,8 @@ entries:
   benchmark: 60/40 (SPY and IEF); also rb_core alone and SPY
   verdict: 'Tier C; criteria missed: 3 (adds something) and, under ruling C23, 6; neither falsifier met. RESULT.md states
     Tier B by the criteria'
+  plain: The best result of the December programme. Six ideas in one book ran more steadily than 60/40, but the lead
+    is too small to prove.
   failure_class: low_power
   locked_read: yes, once, 2019-01-02 to 2026-12-11; not blind (holds development years of two sleeves and public results
     of several)
@@ -2709,6 +2734,7 @@ entries:
     hi: 1.54
   benchmark: MUB
   verdict: 'Tier C; criteria missed: 5 (8 not shown); falsifiers 1 and 2 met, falsifier 3 not met'
+  plain: Municipal bond funds still rebound in January, but the gain fell from 3.1% to 0.6% after 2019.
   failure_class: decay
   locked_read: yes, once, 2019-07-01 to 2026-12-11; no published figure after January 2019 had been found
   trials: 31
@@ -2767,6 +2793,8 @@ entries:
   benchmark: 60% SPY and 40% IEF; also 60% SPY and 40% T-bills
   verdict: 'Tier C; criteria missed: 3, 4; falsifier 1 met (not above 60/40 in both older samples); criteria alone give
     Tier B'
+  plain: Dividing money between stocks, bonds, gold and commodities by their risk was calmer than 60/40, but not better
+    per unit of risk.
   failure_class: benchmark_beta
   locked_read: yes, once, 2019-01-02 to 2026-12-18; locked_reads.csv counts 1 earlier read by others
   trials: 49
@@ -2818,6 +2846,7 @@ entries:
     hi: 0.95
   benchmark: none (long-short); alpha against SPY and IEF excess returns and a five-day reversal
   verdict: 'Tier C; criteria missed: 2, 3, 4, 5, 7; falsifiers 2 and 3 met, and the locked-period ruling'
+  plain: Trading ahead of the funds that rebalance to 60/40 was too weak after costs.
   failure_class: costs
   locked_read: yes, once, 2023-03-20 to 2026-12-18; not blind (public result of about zero had been read)
   trials: 50
@@ -2871,6 +2900,8 @@ entries:
     hi: 1.04
   benchmark: IEF held at the same average exposure
   verdict: 'Tier C; criteria missed: 6; falsifier 1 met, falsifiers 2 and 3 not met (tier program alone gives B)'
+  plain: Buying long US government bonds before month-end worked in the US, but four other countries did not confirm
+    it.
   failure_class: data_or_cost_assumption
   locked_read: yes, once, 2019-01-02 to 2026-12-18; not blind (a public IEF result for 2019 to 2026 had been read)
   trials: 25
@@ -2927,6 +2958,7 @@ entries:
   benchmark: the same weights with the trend signal always on; 60/40 also shown
   verdict: 'Tier C; criteria missed: 3, 4; falsifier 2 met (no gain to a SPY and T-bill mix in development); criteria alone
     give Tier B'
+  plain: Holding 31 funds only in uptrends made losses smaller, but did not improve a stock portfolio after 2008.
   failure_class: benchmark_beta
   locked_read: yes, once, 2019-01-02 to 2026-12-18; not blind (a public result for a similar universe had been read)
   trials: 171
@@ -2985,6 +3017,7 @@ entries:
     hi: 0.5
   benchmark: none (market neutral); alpha against SPY
   verdict: 'Tier C; criteria missed: 2, 3, 4, 5, 6, 7, 8; falsifier 2 met (negative development mean), falsifier 1 not met'
+  plain: Value, momentum and yield on 40 funds, bought and sold against each other, lost money.
   failure_class: no_gross_edge
   locked_read: yes, once, 2019-01-02 to 2026-12-18; semi-out-of-sample (the period had been read by other candidates)
   trials: 26
@@ -3046,6 +3079,8 @@ entries:
   benchmark: SPY, equal weight of the same stocks, plain 12-month momentum with the same number of names, the index with
     a 10-month filter
   verdict: Tier C, falsified (two of its own falsifiers met)
+  plain: Stocks whose monthly, weekly and daily trends agree did not beat plain momentum, nor the index with a trend
+    filter.
   failure_class: no_better_than_simpler
   locked_read: yes, once; not blind (earlier studies had read these US stocks to 2026)
   trials: 324
@@ -3097,6 +3132,8 @@ entries:
     hi: 0.19
   benchmark: The same strategy without the layer, and the same strategy held at a smaller constant share
   verdict: 'Tier C, falsified (falsifier 2 met: negative abroad); not recommended for any live book'
+  plain: One common set of stops, sizing and crisis rules did not improve seven strategies. Tight stops cost about 4
+    points of return a year.
   failure_class: no_better_than_simpler
   locked_read: yes, once; not blind (volatility targets and VIX overlays had been tried on these books; the locked years
     were known)
@@ -3151,6 +3188,8 @@ entries:
     hi: 1.26
   benchmark: The plain trend rule on the same markets with the same sizing; a random level between the low and the high
   verdict: Tier C, stopped after development (all three falsifiers met)
+  plain: Buying when an uptrend starts again earned its money from the uptrend, not from the pattern. Random price levels
+    worked as well.
   failure_class: no_better_than_simpler
   locked_read: 'no: the locked period, both replication sets and the fund set were left unread and remain usable for another
     idea'
@@ -3200,6 +3239,7 @@ entries:
     hi: -0.11
   benchmark: None (long and short)
   verdict: Tier C, did not pass
+  plain: Most ties between two stocks are chance and do not last. In the later years the pairs lost money.
   failure_class: no_gross_edge
   locked_read: yes, once
   trials: 58
@@ -3320,6 +3360,7 @@ entries:
     -0.62. Excess return a year 2.9%, 5.0%, 0.2%; before cost 6.2%, 8.2%, 4.6%. Break-even cost a side 1.9, 2.6 and 1.1
     bp. From May 2024 Sharpe -0.24.'
   headline:
+    unit: fraction
     metric: excess return a year minus that of the funds held at the same average exposure (locked)
     value: 0.034
     lo: -0.013
@@ -3661,6 +3702,8 @@ entries:
   verdict: 'Stopped at the first falsifier: registered outcome "learning changes nothing". No tier (no return path).
     The stop came from the fallback clause of the estimator, not from learned weights that matched equal weights, so
     the question whether learning helps is still open.'
+  plain: 'Stopped early: a safeguard in the method kept the learned weights almost equal, so whether learning helps
+    stayed open. The second version answered it.'
   failure_class: none
   locked_read: no. Stopped in development; the locked period and both replication sets are unread by this test. Not
     blind (the US stock years were read by earlier tests)
@@ -4059,6 +4102,7 @@ entries:
     -3.5, -5.9 points a year at 5, 15, 30 bp. Published announcement-return top tenth minus average, before cost: 5.4% a
     year 1971-1992, 5.4% 1993-2010, 1.0% 2011-2025.'
   headline:
+    unit: fraction
     metric: mean return a year minus the equal-weight baseline, locked, 15 bp a side
     value: -0.035
     lo: -0.069
@@ -4185,6 +4229,8 @@ entries:
   benchmark: A plain small-cap index fund
   verdict: 'Group verdict, accepted by the owner on 22 Dec 2026 (no further research into this area for now): no return test; an allocation choice a fund
     already delivers'
+  plain: A fair expectation for small, profitable companies is 0 to 1 point a year over the index. That is too little
+    for our data to prove, and a fund already offers it.
   failure_class: low_power
   locked_read: n/a
   trials: 0
@@ -4228,6 +4274,8 @@ entries:
   benchmark: The iMGP DBi Managed Futures UCITS ETF (US history through DBMF from May 2019)
   verdict: 'Group verdict, accepted by the owner on 22 Dec 2026 (no further research into this area for now): trend is an allocation choice, not a question
     the desk can decide; no futures book, no carry sleeve; benchmark fund named'
+  plain: Following trends in futures can spread risk, but the realistic gain is too small to prove even with 40 years
+    of data, and a listed fund already does it.
   failure_class: low_power
   locked_read: n/a
   trials: 0
@@ -4273,6 +4321,8 @@ entries:
   benchmark: Not fixed
   verdict: 'Group verdict, accepted by the owner on 22 Dec 2026 (no further research into this area for now): park behind two gates, a broker order preview
     and then a Bloomberg data check; stop if the data gate fails'
+  plain: Buying closed-end funds far below the value of what they hold looks good in published studies, but free data
+    lacks the funds that disappeared, so it cannot be tested honestly yet.
   failure_class: not_testable
   locked_read: n/a
   trials: 0
@@ -4325,6 +4375,8 @@ entries:
     P2 a ten-name leaders board at a stated exposure, a measurement inside open point 1). Parked: day and night momentum, levered
     calm winners, earnings-backed momentum. Rejected: state-conditional selection, breadth as an exposure dial, volume-conditioned
     momentum. The beta top-up rule was withdrawn by all five members'
+  plain: 'A review of published evidence, no test. It led to three tests: the Nasdaq-100 with some borrowed money, leverage
+    by turning points, and a board of ten leading stocks.'
   failure_class: none
   locked_read: n/a
   trials: 0
@@ -4384,6 +4436,8 @@ entries:
     with shrinkage towards equal weights; reads of published earnings and Europe momentum portfolios; index calls parked behind
     four checks at the broker. Parked: stacked book, earnings-reaction book, German mid-cap momentum, catastrophe bonds. Rejected:
     earnings gate, index momentum rule as a book'
+  plain: A review of published evidence, no test. It found no source of high returns other than holding more of the
+    market.
   failure_class: none
   locked_read: n/a
   trials: 0
@@ -4439,6 +4493,8 @@ entries:
     held at the same average exposure; for models a ridge regression
   verdict: 'All three plans finished, no tier. The common list holds the 28-day trend rule, then three models without the owner''s measure; nothing
     is proposed for the read of 2025 and 2026, which only the owner can order'
+  plain: The coin programme is finished. One trend rule passed narrowly, as protection against losses. The models rank
+    coins, but their books lost money, and chart patterns did not pay.
   failure_class: none
   locked_read: n/a
   trials: 0
@@ -4485,6 +4541,8 @@ entries:
     trend sleeve cannot.'
   benchmark: SPY, QQQ, 60/40, and the plain version of each idea
   verdict: A catalogue and a draft of 26 Dec 2026, waiting for the owner; nothing is pre-registered or live
+  plain: An open search through several hundred ideas. None is proven to beat the market. What remains is a filter that
+    makes losses smaller and a few small building blocks.
   failure_class: none
   locked_read: n/a
   trials: 0
@@ -4538,6 +4596,8 @@ entries:
     beta; beside them Bitcoin, Ether and the equal weight of all eligible coins held
   verdict: Exploratory, no tier. One narrow pass that waits for crypto_models and crypto_engine; 153 price tests and 12 drawdown
     tests did not pass
+  plain: One of 154 tests on coin prices passed, narrowly. Holding coins only while they are above their price of 28
+    days ago made 24% a year with a largest loss of 35%; Bitcoin made 30% with 81%.
   failure_class: costs
   locked_read: none; 2025-01-01 to 2026-12-24 unopened. For trend rules these years are partly known
   trials: 166
@@ -4601,6 +4661,7 @@ entries:
     volatility; holding, 28-day trend, last losers and 28-day winners for the alpha
   verdict: Exploratory, no tier. Three passes at 24 hours relative to the class, none with the owner's measure; no proposal, the locked
     years stay unopened
+  plain: The models do rank coins one day ahead, but the books built on them still lost 11% to 14% a year.
   failure_class: costs
   locked_read: none; 2025-01-01 to 2026-12-24 unopened
   trials: 229
@@ -4662,6 +4723,7 @@ entries:
   benchmark: Other coins of the same size class at the same moment, and net of beta; for the engine all coins in a range, the engine
     without signed volume, and a regression on plain numbers; for rules also the same fifth of own past return
   verdict: Exploratory, no tier. No price test passes, all six falsifiers met; no book, no rule, the locked years stay unopened
+  plain: The computer sees chart patterns coming, but none of 52 tests on what the price does next passes.
   failure_class: no_gross_edge
   locked_read: none; 2025-01-01 to 2026-12-24 unopened
   trials: 64
@@ -4708,6 +4770,8 @@ entries:
     the best part contains zero. Without hindsight the mix is worse than SPY in both periods.'
   benchmark: SPY, the core book, the best single part
   verdict: No combination is demonstrably better; combining cuts drawdowns because it cuts exposure
+  plain: None of nine ways to combine the existing strategies is clearly better. Losses shrink because less money is
+    at risk.
   failure_class: benchmark_beta
   locked_read: 2022 on read again (already read before)
   trials: 62
@@ -4745,6 +4809,8 @@ entries:
     2.0% a year (t 1.7), 1.5% (t 1.2) at double cost. The best 10 days supply all of the alpha.
   benchmark: SPY
   verdict: Real but almost untradable a day late; the 15:40 form is the audit's first idea to improve
+  plain: After a weak close index funds do rise more than on other days, but waiting a day loses the gain. Deciding
+    at 15:40 keeps much of it.
   failure_class: low_power
   locked_read: no separate holdout
   trials: 36
@@ -4778,6 +4844,8 @@ entries:
     in every rotation book.
   benchmark: The same rule on other trading days
   verdict: The S&P 500 book keeps up with SPY only on its own rebalance day
+  plain: The S&P 500 momentum book keeps up with the index only on its own trading day of the month. Part of its record
+    is luck of the calendar.
   failure_class: selection
   locked_read: 2022 on read again (already read before)
   trials: null
@@ -4812,6 +4880,7 @@ entries:
     0.5 and 59% at 0.8.'
   benchmark: n/a
   verdict: The bar does not pass noise; it rejects most true effects of the size the ideas list expects
+  plain: Our pass mark lets almost nothing false through, but it also rejects most genuine advantages of modest size.
   failure_class: none
   locked_read: n/a
   trials: null
@@ -4853,6 +4922,7 @@ entries:
     after haircut 0.45, 0.37, 0.49; SPY 0.58.'
   benchmark: SPY and an equal-beta SPY and T-bill blend
   verdict: not worth it as a source of alpha; no pre-registered test proposed
+  plain: Funds that sell options on the index earned less for their risk than the index itself.
   failure_class: benchmark_beta
   locked_read: not pre-registered; computed to 2021 only; 2022 on unseen by this team; E2 index history from 1993 for BXMD
     and from 2002 for BXM, cut at 2021-12-31
@@ -4891,6 +4961,7 @@ entries:
     -8%), beta 0.15, alpha -2.2% a year (t -1.1), alpha 2018-21 -5.7% (t -1.5). From 1993 alpha t 0.7.'
   benchmark: SPY (Sharpe 0.58) and an equal-beta SPY and T-bill blend
   verdict: not worth it; no pre-registered test proposed
+  plain: Selling options with a capped loss earned nothing, even before costs.
   failure_class: no_gross_edge
   locked_read: not pre-registered; computed to 2021 only (from 1993); 2022 on unseen by this team
   trials: null
@@ -4923,6 +4994,7 @@ entries:
     alpha 2018-21 +5.0% (t 1.0); alpha 2013-2017 -2.5% (t -3.3).
   benchmark: SPY and an equal-beta SPY and T-bill blend
   verdict: no hidden winner
+  plain: Insuring the index permanently with put options showed no reliable gain.
   failure_class: benchmark_beta
   locked_read: not pre-registered; computed to 2021 only; 2022 on unseen by this team; history from 1993 also read
   trials: null
@@ -4954,6 +5026,7 @@ entries:
     4.1), 0.1 in 2018-2021 (t 0.0); the median stayed positive. figures.json also gives 89.5 in 2008-2012 (t 0.68).'
   benchmark: none
   verdict: supports not pursuing option selling for alpha
+  plain: Sellers of options used to be paid well for other people's fear. On average that pay was gone in 2018 to 2021.
   failure_class: decay
   locked_read: not pre-registered; computed to 2021 only; 2022 on unseen by this team
   trials: null
@@ -4992,6 +5065,7 @@ entries:
     -0.8% (t -0.8). Always short: VIXY 0.61, alpha -0.9% (t -1.2); front month 0.31, alpha -2.1% (t -2.6).'
   benchmark: SPY; alpha against SPY
   verdict: not worth it, more firmly on real contracts; no pre-registered test proposed
+  plain: Betting on falling volatility mostly earns the stock market's return in another form.
   failure_class: benchmark_beta
   locked_read: not pre-registered; computed to 2021 only; 2022 on unseen by this team; E2 also reports rows from 2007-12-06,
     cut at 2021-12-31
@@ -5029,6 +5103,7 @@ entries:
     ETFs, 2 against 2: -0.28, alpha t -2.7.'
   benchmark: none for Sharpe; alpha against SPY
   verdict: not worth it
+  plain: Buying currencies with high interest against those with low interest showed no convincing gain.
   failure_class: low_power
   locked_read: not pre-registered; computed to 2021 only; 2022 on unseen by this team
   trials: null
@@ -5061,6 +5136,7 @@ entries:
   result: 'IEF when the curve is upward: Sharpe 0.52, against 0.56 for holding IEF.'
   benchmark: holding IEF
   verdict: not worth it
+  plain: Holding government bonds only when long rates are above short rates did no better than simply holding them.
   failure_class: benchmark_beta
   locked_read: not pre-registered; computed to 2021 only; 2022 on unseen by this team
   trials: null
@@ -5094,6 +5170,8 @@ entries:
     side 1.9, 2.7, 2.8 bp. No conditional version exceeds a net t of 1.5.'
   benchmark: buy and hold
   verdict: no research line
+  plain: Most of the market's gain falls in the night, but trading in and out every day eats the advantage at normal
+    costs.
   failure_class: costs
   locked_read: not pre-registered; computed to 2021 only; 2022 on unseen by this team; 2000-2021 looked at
   trials: null
@@ -5126,6 +5204,7 @@ entries:
   result: 'SPY 2010-2021: 8.0 bp a day against 5.5 on other days, t of difference 0.5, net Sharpe 0.47; buy and hold 0.88.'
   benchmark: other days; buy and hold
   verdict: closed; no research line
+  plain: Stocks rose a little more around the turn of the month, but not beyond chance.
   failure_class: no_gross_edge
   locked_read: not pre-registered; computed to 2021 only; 2022 on unseen by this team; 2000-2021 looked at
   trials: null
@@ -5158,6 +5237,8 @@ entries:
     bp (t 2.3, 95 events), 0.7% a year net.'
   benchmark: other days; buy and hold 0.88
   verdict: closed; too rare to prove
+  plain: Stocks rose more on days of central bank decisions, but these are too few to prove anything, and the effect
+    has shrunk.
   failure_class: low_power
   locked_read: not pre-registered; computed to 2021 only; 2022 on unseen by this team; 2000-2021 looked at
   trials: null
@@ -5192,6 +5273,7 @@ entries:
     -1.0, net Sharpe -0.21).'
   benchmark: other days; buy and hold 0.88
   verdict: nothing
+  plain: Days with new jobs or inflation figures were not reliably better or worse for stocks than other days.
   failure_class: no_gross_edge
   locked_read: not pre-registered; computed to 2021 only; 2022 on unseen by this team; 2000-2021 looked at
   trials: null
@@ -5222,6 +5304,7 @@ entries:
   result: No weekday stands out.
   benchmark: other days; buy and hold
   verdict: nothing; closed
+  plain: No day of the week stands out.
   failure_class: no_gross_edge
   locked_read: not pre-registered; computed to 2021 only; 2022 on unseen by this team; 2000-2021 looked at
   trials: null
@@ -5252,6 +5335,7 @@ entries:
   result: 'SPY 2010-2021: 3.1 bp a day against 6.8 on other days, t of difference -0.9, net Sharpe 0.18; buy and hold 0.88.'
   benchmark: other days; buy and hold
   verdict: nothing; closed
+  plain: The week in which options expire was no better than other weeks.
   failure_class: no_gross_edge
   locked_read: not pre-registered; computed to 2021 only; 2022 on unseen by this team; 2000-2021 looked at
   trials: null
@@ -5283,6 +5367,7 @@ entries:
     1.0 and 1.7 bp gross (t 1.2 and 1.6).'
   benchmark: none
   verdict: nothing
+  plain: The first half hour says next to nothing about the last half hour in US index funds.
   failure_class: no_gross_edge
   locked_read: not pre-registered; computed on 2016-2021; 2022 on unseen by this team
   trials: null
@@ -5315,6 +5400,8 @@ entries:
     0.51 without 2020, -0.07 at 3 points; break-even 2.6 points a round trip; 2017, 2019 and 2021 lose at 1.5 points.'
   benchmark: T-bill; the sketch adds a DAX and cash blend and always long in the same half hour
   verdict: at most one pre-registered test, only if the owner will trade futures
+  plain: The German index tends to go on in the day's direction in the last half hour, but only very cheap futures trading
+    would leave a profit.
   failure_class: costs
   locked_read: not pre-registered; computed to 2021 only; the DAX 2022-2026 period was already used for opening-range work,
     so a read of it is only semi-out-of-sample
@@ -5352,6 +5439,7 @@ entries:
     long-leg alpha 2.128% a year (Newey-West t 3.822), beta 0.948.'
   benchmark: market
   verdict: hypothesis for new data, not a finding; small-cap quality ranked to fund next
+  plain: 'Sound, profitable companies did somewhat better than the market before costs: a hint, not a finding.'
   failure_class: low_power
   locked_read: not pre-registered; published portfolios read for 2005-2021; the desk had already read JKP to 2025 in eq_composite
   trials: null
@@ -5390,6 +5478,7 @@ entries:
     t 0.3); size 0.05 (t 0.2; alpha t -1.1); profit growth 0.07 (t 0.3; alpha t -0.1).'
   benchmark: market
   verdict: none stood out on long leg minus market; low risk and profitability show a long-leg alpha t above 3
+  plain: None of twelve other well-known stock themes clearly beat the market for a buyer from 2005 to 2021.
   failure_class: low_power
   locked_read: not pre-registered; published portfolios read for 2005-2021; the desk had already read JKP to 2025 in eq_composite
   trials: null
@@ -5424,6 +5513,7 @@ entries:
     more; 23 long legs with t of 2 or more against the market.'
   benchmark: market
   verdict: about what chance gives (OSAP top deciles)
+  plain: Of 176 published stock signals about as many beat the market from 2005 to 2021 as chance would give.
   failure_class: decay
   locked_read: not pre-registered; published portfolios read for 2005-2021; the desk had already read JKP to 2025 in eq_composite
   trials: null
@@ -5456,6 +5546,8 @@ entries:
     the worst 5% of SPY days.'
   benchmark: none stated
   verdict: worth a pre-registration (futures trend plus carry, long and short)
+  plain: 'An older figure of the desk, quoted for comparison: following trends in futures earned something, but within
+    the range of chance.'
   failure_class: none
   locked_read: not pre-registered; futures proxies read to March 2024, including 2022 on; the sets were already read for
     xa_trend and xs_premia
@@ -5494,6 +5586,8 @@ entries:
   benchmark: none stated
   verdict: 'G: fund futures trend plus carry, expect a diversifier. E: futures carry worth a test only after buying data,
     low priority.'
+  plain: 'An older figure of the desk, quoted for comparison: value, momentum and yield on futures earned a little,
+    and it faded after 2012.'
   failure_class: none
   locked_read: not pre-registered; futures proxies read to March 2024, including 2022 on
   trials: null
@@ -5530,6 +5624,8 @@ entries:
     a side. Entry signal differs from the official bar on 11% of symbol-days.'
   benchmark: same-close and lag-1 forms
   verdict: tradable with changes; mostly market exposure, alpha unproven
+  plain: Buying after a weak day looks best at a price nobody can get. Deciding at 15:40 keeps about three quarters
+    of the result, waiting a day about half.
   failure_class: none
   locked_read: not pre-registered; reads 2016-2026 (existing frozen rule)
   trials: null
@@ -5564,6 +5660,8 @@ entries:
     Decisions in the last 14 minutes all score above 1.0, seen after 30 tries.'
   benchmark: the tested 15:40 form
   verdict: the live job is not quite the tested rule; do not pick the best point
+  plain: The later in the day the decision, the better the result looked. That was seen after 30 tries and must not
+    be used to pick the best minute.
   failure_class: low_power
   locked_read: not pre-registered; computed to 2021 only; 2022 on unseen for the other decision minutes
   trials: null
@@ -5599,6 +5697,8 @@ entries:
     4.5% a year, t 2.7, 2000-2021; MDY, IJR, RSP, VTI 0.45 at 5 bp and 0.15 at 10 bp.'
   benchmark: lag 1 at the close
   verdict: pre-register one next-open form and shadow it
+  plain: Buying at the next morning's opening looked better than waiting for the next close in 2016 to 2021. A later
+    test did not confirm it.
   failure_class: none
   locked_read: not pre-registered; computed to 2021 on the new form, but the project had tested next-open fills on an older
     version of the rule including later years, so the holdout is not fully clean
@@ -5633,6 +5733,8 @@ entries:
     intraday 5.6 bp (other days 0.0), gross; 15:49 signal 2016-2021 overnight 1.2 bp (t 0.2), next session 13.2 bp (t 2.3).'
   benchmark: all days or other days
   verdict: keep the close-to-close exit; do not move to a next-open exit
+  plain: The gain after a weak day comes during the next session, not overnight. Selling at the next opening would give
+    it away.
   failure_class: no_gross_edge
   locked_read: not pre-registered; computed to 2021 only; 2022 on unseen by these teams
   trials: null
@@ -5666,6 +5768,8 @@ entries:
     record''s alpha is 1.4% a year (t 0.9); the DAX replication was -0.27.'
   benchmark: none
   verdict: no visible decay, but weak evidence of alpha
+  plain: 'Buying after weak days has not visibly faded, but the evidence for a gain beyond the market is weak: a few
+    very good days carry most of the profit.'
   failure_class: low_power
   locked_read: not pre-registered; reads 2000-2026 (existing frozen rule; parameters chosen on 2008-2021)
   trials: null
@@ -5700,6 +5804,8 @@ entries:
     a year.'
   benchmark: the index (information ratio)
   verdict: tradable as tested; edge over the index unproven
+  plain: On which day around month-end the momentum books trade makes no clear difference. Whether they beat the index
+    is unproven.
   failure_class: none
   locked_read: not pre-registered; computed to 2021 only, in sample
   trials: null
@@ -5733,6 +5839,7 @@ entries:
     1.2 points (FDAX), 1.3 (FDXM), 1.8 (FDXS) with a one-point spread. A: Sharpe fell from 0.49 to 0.23 at double cost.'
   benchmark: none
   verdict: not tradable on present evidence
+  plain: The German opening breakout earns about 0.04% a trade before costs, too thin to rely on after real costs.
   failure_class: costs
   locked_read: not pre-registered; existing record read; development figures to 2023
   trials: null
@@ -5767,6 +5874,8 @@ entries:
     0.56]; against QQQ and bills 2010-26: 0.00 [-0.30, 0.30]. Drawdown -22% against -31% for the SPY blend.'
   benchmark: volatility-matched SPY or QQQ and T-bill blends, 60/40, volatility-targeted SPY
   verdict: not distinguishable from naive books; smaller drawdown
+  plain: The desk's core book had smaller losses than simple mixes of index funds and cash, but no provably better return
+    for its risk.
   failure_class: benchmark_beta
   locked_read: not pre-registered; reads 2010-2026 (component later years had been read before)
   trials: null
@@ -5800,6 +5909,7 @@ entries:
     (t 1.3); up and down capture 77% and 55%.
   benchmark: SPY (and QQQ)
   verdict: no edge shown; the portfolio layer is still the most sensible place to work
+  plain: Once the market's share is taken out, what is left of the core book is positive but within chance.
   failure_class: low_power
   locked_read: not pre-registered; reads 2010-2026
   trials: null
@@ -5834,6 +5944,7 @@ entries:
     2x.'
   benchmark: SPY
   verdict: drawdown is what rules leverage out
+  plain: Running the core book with borrowed money makes deep losses too likely.
   failure_class: tail_risk
   locked_read: not pre-registered; reads 2010-2026
   trials: null
@@ -5867,6 +5978,7 @@ entries:
     0.05, Treasury month-end about 0.
   benchmark: SPY (tail beta)
   verdict: count momentum once
+  plain: The three parts of the core book amount to only about two independent bets.
   failure_class: none
   locked_read: not pre-registered; reads 2011-2026
   trials: null
@@ -5902,6 +6014,8 @@ entries:
     between periods 0.13 over 24 variants; mean Sharpe 0.98 then 0.42. Levering to 10% volatility needs 5.4x.'
   benchmark: portfolio_core (0.99, 0.53, 0.86) and naive books
   verdict: no better return per unit of risk shown; equal weight by family, no target, no leverage
+  plain: Rebuilt mixes looked excellent up to 2021 and ordinary after it. Which mix was best in one period said little
+    about the next.
   failure_class: selection
   locked_read: 'not pre-registered; reads 2022-26 for every book (semi-out-of-sample: every component''s later years had
     been read before)'
@@ -5938,6 +6052,7 @@ entries:
     all four lie between -0.06 and +0.05. The 15:40 reversal added +0.39 [-0.05, 0.83] in 2022-26.'
   benchmark: portfolio_core alone
   verdict: volatility and drawdown fall; a better return per unit of risk is not shown
+  plain: One more strategy beside the core book made it calmer. A better return for the risk is not shown.
   failure_class: low_power
   locked_read: not pre-registered; reads 2010-2026 (semi-out-of-sample)
   trials: null
@@ -5970,6 +6085,7 @@ entries:
     alpha is 0.06% a year (t 0.07) and the remaining Sharpe of 0.60 is market exposure.
   benchmark: SPY
   verdict: alpha unproven
+  plain: Almost all of the rule's gain beyond the market came from two years, 2020 and 2022.
   failure_class: benchmark_beta
   locked_read: not pre-registered; reads the whole record to 2026
   trials: null
@@ -6004,6 +6120,7 @@ entries:
     1.2 and 0.6 against QQQ; beta 1.31 and 1.27.'
   benchmark: QQQ plus momentum factor; SPY; QQQ; six factors
   verdict: not demonstrably more than QQQ plus momentum
+  plain: The Nasdaq momentum book is not shown to be more than the Nasdaq-100 plus the well-known momentum effect.
   failure_class: benchmark_beta
   locked_read: not pre-registered; reads the whole record to 2026
   trials: null
@@ -6039,6 +6156,7 @@ entries:
     there.'
   benchmark: zero and SPY alpha
   verdict: none is proven; continuing is a judgement
+  plain: At their measured strength the desk's best records would need between 16 and 199 years of data to be proven.
   failure_class: low_power
   locked_read: not pre-registered; reads all eight records to 2026
   trials: null
@@ -6072,6 +6190,7 @@ entries:
     10 years.'
   benchmark: none
   verdict: proposed rules; continuing is a judgement, not a result
+  plain: A simulation of when to stop or promote a paper book. Even after ten years many books, good or bad, stay undecided.
   failure_class: low_power
   locked_read: not pre-registered; simulated; no new market years
   trials: null
@@ -6104,6 +6223,7 @@ entries:
     for no edge and 10% for pure market exposure.'
   benchmark: the project's own calibration (Tier A 16% at 0.5, 59% at 0.8)
   verdict: the bar is not calibrated for true Sharpe 0.5-0.7
+  plain: Our pass mark would miss most strategies with a genuine but modest advantage.
   failure_class: none
   locked_read: not pre-registered; synthetic data only; no market years used
   trials: null
@@ -6136,6 +6256,7 @@ entries:
     14): 7, +0.4%, 2 (both DAX breakout). Combined books (n 2): 2, +2.1%, 1.'
   benchmark: alpha as recorded in the table
   verdict: the better corner is ETF or portfolio level, long-only, low turnover, mainly from cheap premia
+  plain: Rules on funds and on whole portfolios did better than rules that pick single stocks. None of it is proven.
   failure_class: none
   locked_read: not pre-registered; existing records only; no new years
   trials: null
@@ -6165,6 +6286,8 @@ entries:
   result: Expected Tier A count among the 12 ranked ideas at most 0.51 (0.30 with 10 years); chance of zero passes 59% (74%).
   benchmark: zero observed passes
   verdict: the programme could not have told a good research direction from a bad one
+  plain: 'The December programme was too small to tell a good direction of research from a bad one: no pass at all was
+    the likeliest outcome.'
   failure_class: none
   locked_read: not pre-registered; no market data read
   trials: null
@@ -6198,6 +6321,8 @@ entries:
     paper 3%, generated 7%.'
   benchmark: none
   verdict: the balance is defensible; nothing was spent on survivorship-free data
+  plain: 'A count of where the work went up to 22 December: about half into testing ideas, a quarter into data and the
+    site.'
   failure_class: none
   locked_read: not pre-registered; no market data read
   trials: null
@@ -6239,6 +6364,7 @@ entries:
     24%), but 5.0% of the stocks that show it become winners against 5.1% of all. Durations equal those of random starts,
     do not drift, and no update frequency has a case.'
   headline:
+    unit: fraction
     metric: relative return over 6 months after a 3-month onset, minus the same momentum fifth, 2005-2018, before costs
     value: -0.0041
     lo: -0.0131
@@ -6246,6 +6372,7 @@ entries:
   benchmark: random member on the same dates; members of the same 12-1 momentum fifth; SPY
   verdict: Both falsifiers met (onset adds nothing to momentum; the rising line adds nothing provable). Exploratory, no
     tier. The strategy rs_onset is not started; the owner decides.
+  plain: A stock that starts to beat its sector and the market does no better afterwards than other recent winners.
   failure_class: no_gross_edge
   locked_read: none; nothing after 2018-12-31 was opened
   trials: 135
@@ -6301,6 +6428,7 @@ entries:
     and little else. The two hints of the first map on 2019 to 2021: 3.1 points (0.3 to 5.6, p 0.19) and 2.1 (0.2 to 3.8,
     p 0.24), both open.'
   headline:
+    unit: fraction
     metric: share of later winners in the top 5% of scores, decision trees minus momentum only, test years 2011-2020
     value: 0.0206
     lo: 0.0019
@@ -6308,6 +6436,8 @@ entries:
   benchmark: members of the same 12-1 momentum fifth; the momentum-only model; the share of the worst 5% beside the best
   verdict: All three falsifiers met. Exploratory, no tier, no rule proposed; advice against using the locked years in large
     US stocks.
+  plain: No filter and no model picked out the later big winners reliably. Volatile stocks become big winners more often,
+    and big losers too.
   failure_class: no_better_than_simpler
   locked_read: none; nothing from 2022-01-03 on was opened
   trials: 96
@@ -6361,6 +6491,7 @@ entries:
     later best-5% stocks over 252 sessions is 5.7% against 5.1% of all, within noise. No re-estimation of settings beats
     the fixed value. Median episode 66 to 76 sessions by start year.'
   headline:
+    unit: fraction
     metric: relative return over 126 sessions after a 3-month onset minus a random member (test S4), 2017-2021, before costs
     value: 0.034
     lo: -0.0261
@@ -6368,6 +6499,8 @@ entries:
   benchmark: random member on the same day; members of the same 12-1 momentum fifth; same volatility fifth; 40% IJH and 60% IJR
   verdict: Five of five open, none confirmed, refuted or contradicted; the owner's claim is not shown. Exploratory, no
     tier. Advice (the owner decides) is no strategy and no locked read from this map.
+  plain: On smaller companies the gain after a new show of strength comes almost entirely from 2020. Neither confirmed
+    nor refuted.
   failure_class: low_power
   locked_read: none; nothing after 2021-12-31 was opened
   trials: 152
@@ -6426,6 +6559,7 @@ entries:
     add nothing; the 15:30 entry is no better (-0.02, -0.07 to 0.03). No book was run. Updating the settings was 0.10 behind
     the fixed value (-0.30 to 0.09).'
   headline:
+    unit: fraction
     metric: mean over the 24 cells of family A2 (stock and sector both lead), return per holding period of 5 to 21 sessions,
       2017-2021, before costs
     value: 0.0000
@@ -6434,6 +6568,7 @@ entries:
   benchmark: random stock of the same liquidity third on the same day; stocks of the same fifth of own return; same volatility fifth
   verdict: All five falsifiers met. Exploratory, no tier. By the plan the line is closed for one to four weeks and the locked
     years stay unopened.
+  plain: Recent strength of a smaller company, or of its sector, said nothing useful about its next one to four weeks.
   failure_class: no_gross_edge
   locked_read: none; nothing after 2021-12-31 was opened
   trials: 135
@@ -6497,6 +6632,8 @@ entries:
   benchmark: ridge regression on the same features; random stock of the same liquidity third
   verdict: All six falsifiers met. Exploratory, no tier. By the plan the line of learned models on this universe is closed
     and the locked years stay unopened.
+  plain: Large learned models forecast smaller companies no better than a simple formula, and their picks trailed comparable
+    stocks.
   failure_class: no_gross_edge
   locked_read: none; nothing after 2021-12-31 was opened
   trials: 32
@@ -6553,6 +6690,7 @@ entries:
     Forming patterns are forecast better than by plain numbers in all four groups (1.2% to 6.8% lower error; geometry, no
     statement on prices). Early minus waiting +0.14, +0.05, -0.87 points, all intervals around zero.'
   headline:
+    unit: fraction
     metric: tight base, the most frequent pattern, against a random stock of the same liquidity third over 10 sessions,
       2017-2021, before costs
     value: 0.0020
@@ -6561,6 +6699,8 @@ entries:
   benchmark: random stock of the same day and liquidity third; same fifth of past-month return; ridge on plain numbers
   verdict: No test on later prices passes; eight of nine falsifiers met. Not met is 'patterns cannot be seen coming', which
     is geometry. No book, no rule proposed, the locked years stay unopened.
+  plain: Neither the classic chart patterns nor networks that read charts foresaw later stock prices. The computer sees
+    patterns forming, but that says nothing about the price.
   failure_class: no_gross_edge
   locked_read: none; nothing after 2021-12-31 was opened
   trials: 91
@@ -9058,6 +9198,7 @@ entries:
     baseline at double cost -0.16 points a month. Turnover 20 times a year, cost 1.0% a year. French big winners lagged
     large stocks by 0.19 points a month since 1926 (t -2.4, lag 0, no turnover cut).'
   headline:
+    unit: fraction
     metric: locked mean monthly book return minus the equal weight of the same heavily traded stocks, 10 bp
     value: -0.00156
     lo: -0.0096
@@ -9116,6 +9257,7 @@ entries:
     against 11.7% for the baseline. Published large-loser portfolios beat large stocks by 0.09 (French, t 1.05, lag 0)
     and 0.01 points a month (OSAP, one day late, t 0.07).'
   headline:
+    unit: fraction
     metric: locked mean monthly book return minus the equal weight of the same quiet stocks, 10 bp
     value: -0.000034
     lo: -0.0016
@@ -9226,6 +9368,7 @@ entries:
     rank correlation 0.001 (t 0.1); no part has one. Book minus equal weight at double cost -0.25 points a month. Development: 9.9% against 10.8%. Published
     parts, gross and same close: US composite +0.17 points a month (t 9.4; from 2012 0.07, t 1.85), developed ex US +0.25 (t 3.8; from 2012 0.07, t 1.0).'
   headline:
+    unit: fraction
     metric: locked mean monthly book return minus the equal weight of all eligible stocks, 10 bp
     value: -0.00249
     lo: -0.00536
@@ -9282,6 +9425,7 @@ entries:
     3.9% and 6.1% (equal weight 8.1% and 10.5%). Book minus equal weight locked -1.4, -3.5, -6.5 points a year at 5, 15,
     30 bp; large companies +0.9 at 15 bp (t 0.4). Release in the predicted month: 88% and 87%.'
   headline:
+    unit: fraction
     metric: mean return a year minus the equal-weight baseline, locked, 15 bp a side
     value: -0.035
     lo: -0.094
@@ -9339,6 +9483,7 @@ entries:
     SPY 0.37. Five foreign indices (survivors) 0.45, index basket at exposure 0.53. US industries 1927-1999: 0.82 against
     0.48 for the market at exposure.'
   headline:
+    unit: fraction
     metric: locked mean return a year minus SPY with T-bills at the frozen exposure, double cost
     value: -0.0176
     lo: -0.0901
@@ -9393,6 +9538,7 @@ entries:
     (-15.5 to 6.3) in development (1,903 events), 6.2 bp (-3.4 to 15.6) locked (1,632); before cost 0.5 and 11.2 bp;
     at double cost -9.5 and 1.2 bp. Locked by time: -14.0, 16.4, 18.8, 3.5 bp.'
   headline:
+    unit: fraction
     metric: difference in net return per event against the closing fill, locked, grid average
     value: 0.00062
     lo: -0.00034
@@ -9452,6 +9598,8 @@ entries:
   benchmark: the assumed cost per side of each kind of test
   verdict: Most assumptions are conservative or about right; 2 bp for intraday single stocks is too low for S&P
     500 names and early in the day. Exploratory, no tier; nothing is changed.
+  plain: Measured trading spreads show that most of our cost assumptions are about right or too careful. Only day trading
+    in large single stocks is dearer than assumed.
   failure_class: none
   locked_read: none; quotes only, no return was read
   trials: null
@@ -9498,6 +9646,8 @@ entries:
   benchmark: the shortfall each test's result file states
   verdict: 'No verdict of the six tests (learned_weights_v2, ath_trend, path_shape, reversal_lowturn, slope_rank,
     trend_factor) can be expected to change. Open point 18 is answered. Exploratory, no tier; nothing is changed.'
+  plain: A faulty repair of a few stock splits in the data moves no result by more than 0.08 points a year. No verdict
+    changes.
   failure_class: none
   locked_read: none; saved results and data only
   trials: null
@@ -9535,6 +9685,8 @@ entries:
   benchmark: Equal weight of the same eligible stocks; SPY; plain calm and plain profit books
   verdict: 'Screened, in-sample; no tier. One candidate for lower risk (US23 c); nothing to pre-register: five years detect 6 points,
     about 1 is expected'
+  plain: None of 42 ways to pick US stocks is shown to earn more. Calm small companies that earn cash came out best,
+    mainly as a way to lower the risk.
   failure_class: selection
   locked_read: none; US stocks and funds from 2022-01-03 unopened by the search
   trials: 361
@@ -9570,6 +9722,8 @@ entries:
     1.5.
   benchmark: The same funds held half and half or at fixed weights; SPY; plain trend
   verdict: Screened, in-sample; no tier. No candidate; EA34, EA52, EA03, EA12, EA21 and EA26 kept as interesting
+  plain: None of 57 ways to switch between funds is left as a candidate. The best-looking ones were the lucky setting
+    among many.
   failure_class: selection
   locked_read: none; US stocks and funds from 2022-01-03 unopened by the search
   trials: 559
@@ -9605,6 +9759,8 @@ entries:
     costs in 2016 to 2021. The FOMC cycle reversed after its paper''s sample.'
   benchmark: TLT held; the market at the same exposure; the size group for single stocks
   verdict: Screened, in-sample; no tier. ev20 and ev25 are candidates for a pre-registered test; both are parts of the portfolio draft
+  plain: News and events of single stocks paid nothing after costs. Two calendar rules looked good at first and weakened
+    when checked again.
   failure_class: selection
   locked_read: none; US stocks and funds from 2022-01-03 unopened by the search
   trials: 261
@@ -9641,6 +9797,8 @@ entries:
     learned model does worse than the plain rule.'
   benchmark: The funds held; the existing reversal book; the group for single stocks
   verdict: Screened, in-sample; no tier. IN42 is a small candidate; IN24 and IN28 are the known reversal signal
+  plain: Within a day, funds and large stocks move too little to pay for the trading. One small idea looked promising
+    and failed on older years.
   failure_class: no_better_than_simpler
   locked_read: none; US stocks and funds from 2022-01-03 unopened by the search
   trials: 460
@@ -9676,6 +9834,7 @@ entries:
     points a year of the live fund that runs it, with single years off by -7 to +10.'
   benchmark: The plain trend filter; the live fund
   verdict: Screened, in-sample; no tier. No candidate; LT01 to LT45 stay as a ranked list
+  plain: 45 published ideas read, five of them computed. No second signal improves on a plain trend filter.
   failure_class: no_better_than_simpler
   locked_read: none; US stocks and funds from 2022-01-03 unopened by the search
   trials: 108
@@ -9715,6 +9874,8 @@ entries:
   benchmark: The same book at the filter's average exposure; SPY, QQQ, 60/40
   verdict: Screened, in-sample; no tier. Portfolio A is a draft for the owner, not live, not pre-registered; no expected advantage over
     60/40
+  plain: A trend filter cut the largest loss of past winners since 1928 from 84% to 68% at no cost in return. The portfolio
+    built on it is expected to earn less than the S&P 500, with much smaller losses.
   failure_class: selection
   locked_read: none; US stocks and funds from 2022-01-03 unopened by the search
   trials: 1474
@@ -9753,6 +9914,8 @@ entries:
     effects faded from 17 to 2 bp a day. Carry paid -1.1, -0.3 and +2.8 points over T-bills in 2022 to 2024.'
   benchmark: Half Bitcoin, half Ether held; the 28-day trend rule
   verdict: Screened, in-sample; no tier. co09 b kept as a loss limiter; it rests on two falls (2018 and 2022)
+  plain: One rule that holds fewer coins after losses halved the largest loss. Most other coin ideas are the known 28-day
+    trend in disguise.
   failure_class: benchmark_beta
   locked_read: none; crypto from 2025-01-01 unopened by the search
   trials: 108
@@ -9787,6 +9950,8 @@ entries:
     mid-size winners beat their size group by 5.2 points a year gross (t 3.2).'
   benchmark: DAX fund; the size group of the published portfolios
   verdict: Screened, in-sample; no tier. DE08 is a small candidate; DE01 is first in line once dead companies have prices
+  plain: German shares cannot be tested honestly here, because companies that disappeared have no prices. Only indices
+    and published portfolios were looked at.
   failure_class: not_testable
   locked_read: none; US stocks and funds from 2022-01-03 unopened by the search
   trials: 69
@@ -9833,6 +9998,8 @@ entries:
   benchmark: The same index held at the tool's average share; the present filter; the 10-month rule; holding
   verdict: In-sample; no tier. The evidence picks a family (trend over a few weeks to half a year) and not a tool. Choice between the
     rule's pick and kalman is the lead's
+  plain: Faster trend tools avoid clearly more of large falls than our present filter. None is shown to earn more, and
+    since 2010 none beat staying invested.
   failure_class: selection
   locked_read: none
   trials: 301
@@ -9882,6 +10049,8 @@ entries:
   benchmark: The first version's calls of the same kinds; the same detector on random charts
   verdict: Exploratory, recognition only. Fewer than half of the kinds reach the target, so a stage 2 would cover nine at most; nothing
     is frozen and nothing is said about money
+  plain: A strict reader accepts 69% of the second engine's patterns, against 29% of the first one's. Random charts
+    show at least as many patterns as real ones.
   failure_class: none
   locked_read: none; 2025-01-01 on unopened
   trials: 0
@@ -9930,6 +10099,8 @@ entries:
     usual share
   verdict: Exploratory, descriptive, nothing frozen. The general claim is not shown; the downward half is a hint from one row of
     many that its mirror image contradicts
+  plain: 'A pattern does not generally go on in the direction of the move before it: 51.2% of the time, against 50.6%
+    after pauses without a pattern.'
   failure_class: no_better_than_simpler
   locked_read: none; 2025-01-01 on unopened
   trials: 140
@@ -9987,6 +10158,8 @@ entries:
     pattern, all three. Zones: levels at random places. Trades: zero after costs, and plain breaks or random levels before costs'
   verdict: 'Exploratory, no tier. Reading aid without a direction: the engine may describe, it shows no arrow and no percentage; no
     book, no rule, the locked years stay unopened'
+  plain: The engine sees patterns as the owner does, 106 of 114 calls right. It cannot say where the price goes, and
+    no trade is shown to pay. A reading aid.
   failure_class: low_power
   locked_read: none; 2025-01-01 to 2026-12-24 unopened
   trials: 9
@@ -10042,6 +10215,8 @@ entries:
   benchmark: QQQ
   verdict: Unchanged; the claim that missing dead names flattered the record is falsified for 2016-08 to 2026-12.
     No tier change.
+  plain: 'Adding the companies that disappeared did not change the Nasdaq-100 momentum book: 34.3% a year against 33.4%
+    on the old data.'
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10091,6 +10266,8 @@ entries:
   benchmark: SPY
   verdict: Unchanged; the claim that missing dead names flattered the record is falsified for 2016-08 to 2026-12.
     No tier change.
+  plain: 'Adding the companies that disappeared did not change the S&P 500 momentum book: 20.5% a year against 19.8%
+    on the old data.'
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10140,6 +10317,8 @@ entries:
   benchmark: SPY, and equal weight of its eligible names
   verdict: Unchanged; still trails SPY. The claim that missing dead names flattered the record is falsified for
     2017-02 to 2026-12. No tier change.
+  plain: 'Adding the companies that disappeared did not change broad stock momentum: 11.7% a year against 12.2% on the
+    old data. It still trails SPY (13.9%).'
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10190,6 +10369,8 @@ entries:
   benchmark: QQQ
   verdict: 'Open by the reading rule: better under by_reason_v1 (within chance), unchanged under flat_30 and strict_v1.
     Not flattered under any table. No tier change.'
+  plain: With the companies that disappeared the Nasdaq-100 leaders board made 21.6% a year against 19.6% on the old
+    data. The difference is within chance.
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10231,6 +10412,8 @@ entries:
   benchmark: each parent re-executed on the old data; QQQ, SPY
   verdict: The claim that missing dead names flattered the record is falsified for all four, only in the windows
     tested. No tier change.
+  plain: Missing companies had not made our four momentum records look better than they are, in the years that could
+    be checked.
   failure_class: none
   locked_read: none opened; every year used had been read before
   trials: 0
@@ -10270,6 +10453,8 @@ entries:
     hi: -0.01
   benchmark: 'SPY'
   verdict: 'Open by the reading rule: unchanged under by_reason_v1 and strict_v1 (lower beyond chance, below the size the plan calls flattered), flattered under flat_30. The claim that missing dead names flattered the record is not shown either way. Still trails SPY. No tier change.'
+  plain: With the companies that disappeared this rule made a little less, 11.6% a year against 12.2%, and still trails
+    SPY (13.9%).
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10309,6 +10494,8 @@ entries:
     hi: -0.32
   benchmark: 'SPY'
   verdict: 'Open by the reading rule: unchanged under by_reason_v1 (lower beyond chance, just under the size the plan calls flattered), flattered under flat_30 and strict_v1. The claim that missing dead names flattered the record is not shown either way. Still trails SPY. No tier change.'
+  plain: With the companies that disappeared this rule made a little less, 9.8% a year against 10.8%, and still trails
+    SPY (13.9%).
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10348,6 +10535,7 @@ entries:
     hi: 2.15
   benchmark: 'equal weight of the universe at the book''s daily exposure, and SPY'
   verdict: 'Unchanged under every delisting table. Still trails equal weight and SPY. The reused-ticker fault is negligible for this book. No tier change.'
+  plain: 'Cleaner data changes little: 2.8% a year against 1.9% on the old data, far behind SPY (15.6%).'
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10387,6 +10575,7 @@ entries:
     hi: 1.63
   benchmark: 'equal weight of the universe at the book''s daily exposure, and SPY'
   verdict: 'Unchanged in the headline cell; the average of both cells is open (better or unchanged by delisting table, within chance). The statement of the record that the fault is at most about 0.5 points is falsified for the one-year cell (0.8). The fault made the book look worse. Still trails equal weight and SPY on every path. No tier change.'
+  plain: On cleaner data the book made 3.6% a year against 2.3% on the old data, still far behind SPY (16.9%).
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10421,6 +10610,8 @@ entries:
   result: 'Both sector rules open (-0.6 and -1.0 points a year under the main delisting table, flattered under flat_30). earn_reaction unchanged, fault 0.02 points. pre_announce unchanged in the headline cell, fault 0.8 points. Entries sector_rel_resid_mom_d1, sector_rel_high_leaders_d1, earn_reaction_d1, pre_announce_d1.'
   benchmark: 'each parent re-executed on the old data; SPY; equal weight for the earnings books'
   verdict: 'No tier change. Open point 11 is measured: small for earn_reaction, above the stated 0.5 points for pre_announce.'
+  plain: 'Four more records checked on better data. No verdict changes: two sector rules look slightly worse, two earnings
+    books slightly better.'
   failure_class: none
   locked_read: none opened; every year used had been read before
   trials: 0
@@ -10473,6 +10664,8 @@ entries:
     hi: -0.64
   benchmark: None (long and short)
   verdict: Tier C, did not pass; both routes to a locked read closed
+  plain: Pairs of stocks from the same industry lost money, in quiet markets as well, and showed no gain even before
+    costs.
   failure_class: no_gross_edge
   locked_read: none; nothing after 2021-12-31 was opened
   trials: 96
@@ -10525,6 +10718,8 @@ entries:
   benchmark: The same size group, all five momentum portfolios of the size fifth weighted by number of firms times average size
   verdict: 'NOT SHOWN: not shown, consistent with a smaller effect or none. By the plan the share-book form of the area is closed; the
     note on a small-company fund with the market filter stays. The 58 months are spent for this question and close variants'
+  plain: Since 2022 the winners among Europe's smaller companies were 2.0 points a year ahead of their group before
+    costs. That is within chance, and costs take it.
   failure_class: low_power
   locked_read: 2022-01-01 to 2026-10-31, one read on 27 Dec 2026, on the owner's order (locked_reads.csv)
   trials: 1
@@ -10579,6 +10774,8 @@ entries:
   verdict: 'Primary (present filter) AGAINST: it insured next to nothing, or cost more than twice the bearable price. Second
     (page_hinkley) AGAINST. Third (kalman) NOT SHOWN: neither shown nor refuted. By the plan the present filter on small-company
     funds is closed, and page_hinkley is closed on these funds; no paper proposal follows'
+  plain: The filter did not help. It made 2.2% a year with a largest loss of 31.3%; simply holding the fund made 3.5%
+    with 32.6%.
   failure_class: no_better_than_simpler
   locked_read: 2022-01-01 to 2026-11-30, one read on 28 Dec 2026, on the owner's order (locked_reads.csv)
   trials: 7
@@ -10635,6 +10832,7 @@ entries:
   benchmark: zero after costs; Bitcoin and the same trend rule on Bitcoin alone for the alpha
   verdict: 'Neutral book: against. Trend book: not shown on two years, but it held nine tenths of its development figure; Tier C by the protocol,
     the best open candidate of the coin work. Owner, 28 Dec 2026: first success, kept under observation (rule unchanged from 22 Dec 2026)'
+  plain: "Trading coins against each other on eight signals failed in 2025 and 2026. Following the trend of 60 coins up and down held up well, but two years cannot prove it."
   failure_class: low_power
   locked_read: 2025-01-01 to 2026-12-24, read once on 2026-12-28; nothing left unread in this archive
   trials: 85
@@ -10672,6 +10870,7 @@ entries:
     trend 0.94 and 0.45. Basis momentum 0.53, -0.28 and 0.22 in the three periods.'
   benchmark: zero above T-bills
   verdict: Screened, no tier. Dropped; the premia between markets faded, trend is what is left
+  plain: "Eight published signals on 57 futures worked to 2012 and faded after it. Only following trends kept something."
   failure_class: decay
   locked_read: none; 2022 to September 2025 unopened by this rule
   trials: 54
@@ -10714,6 +10913,7 @@ entries:
   benchmark: zero after costs for the books between coins; T-bills for carry
   verdict: 'America: not shown by a narrow margin, and the signal faded: rank correlation with the next five days 0.070 in 2021, 0.022 in 2024, 0.003 in 2026;
     the gain of 2025 and 2026 came from the short side in a falling market. Tier C, weak candidate. Carry: against. Korea: no sign.'
+  plain: "Buying coins with rising American demand narrowly missed being shown, and the signal has faded. Earning the gap between spot and perpetual lost against T-bills."
   failure_class: low_power
   locked_read: 2025-01-01 to 2026-12-24, read once on 2026-12-28; the first run stopped at a technical fault and preliminary figures were seen
   trials: 56
@@ -10750,6 +10950,7 @@ entries:
     cost 0.64 and -0.04, both together 0.31 (t 0.7). Conditions made it worse. Worst day 16 standard deviations.'
   benchmark: zero
   verdict: Screened, no tier. Dropped; the premium is real and mostly eaten by costs, the tail is large
+  plain: "Fear in Bitcoin and Ether options was overpaid, but trading costs take most of it and the bad days are very bad."
   failure_class: costs
   locked_read: none; the index from 2025 on was not fetched
   trials: 36
@@ -10781,6 +10982,7 @@ entries:
     0.38, with none 1.44. By year 2.0, 1.3, 0.3, 0.1. Worst day 12 standard deviations.'
   benchmark: zero
   verdict: Screened, no tier. Missed its own bar (0.8 with t above 2) on t; 2025 and 2026 left closed
+  plain: "Selling 30-day options on Bitcoin and Ether earned something from 2021 to 2024, less every year, and missed the mark set beforehand."
   failure_class: low_power
   locked_read: none; the index from 2025 on was not fetched
   trials: 54
@@ -10812,6 +11014,7 @@ entries:
     thresholds lose after 2021.'
   benchmark: zero on the margin, no T-bill interest on it
   verdict: Screened, no tier. Shelved; nearly nothing in calm years, below T-bills on the margin in three of four years
+  plain: "Earning the difference in financing between two coin exchanges paid in 2021 and in most years since less than T-bills."
   failure_class: decay
   locked_read: none; Bybit from 2025 on was not fetched
   trials: 36
@@ -10851,6 +11054,7 @@ entries:
     value: 1.05
   benchmark: SPY with dividends; equal weight of the members abroad
   verdict: 'Not shown, Tier C. The picture is the luckiest of twelve starting months. The half-year form with three names is worth watching, not proven.'
+  plain: "Buying last year's best S&P 500 stock is not shown to beat the index; the famous picture is the luckiest of twelve starting months. The best three of the past half year look better, but fell by up to 71%."
   failure_class: low_power
   locked_read: 2022-01-03 to 2026-12-11, read on 2026-12-28, not blind
   trials: 206
@@ -10892,6 +11096,7 @@ entries:
     hi: 2.19
   benchmark: zero
   verdict: 'Small coins not shown, Bitcoin and Ether against. The premium was gone in 2025 and 2026 and small coins paid no more than large ones.'
+  plain: "Selling volatility on coins earned nothing in 2025 and 2026. The premium of earlier years was gone."
   failure_class: decay
   locked_read: 2025-01-01 to 2026-12-24, read once on 2026-12-28
   trials: 7
@@ -10906,3 +11111,75 @@ entries:
   - docs/research/next-level/results/coin_options/RESULT.md
   - docs/research/next-level/results/coin_options/result.json
   - docs/research/next-level/prereg/coin_options.md
+- id: crypto_engine2_models
+  title: 'Chart engine, second version, model stage: does a neural network see patterns better than the checklist, does any model foretell what
+    a pattern does, does it pay'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-28'
+  family: machine_learning
+  asset_class: crypto spot, dead coins included
+  horizon: hours to days
+  idea: Second attempt for neural networks after crypto_engine, one stated change, learned models in place of the checklist and of the
+    fixed statements. A picture network learns the strict checklist's judgement and is measured against the owner's eye. Regression, trees and a
+    network then forecast whether a detected pattern completes, which way the price goes first and whether a break goes on. Three
+    purchases follow the surest forecasts.
+  reason: The first network had learned loose labels, 38% of which were no pattern to a strict reader, so its failure said little
+    about seeing.
+  idea_source: 'The owner, 28 Dec 2026; Jiang, Kelly, Xiu 2023; Kaczmarek, Pukthuanthong 2026 (against); parent crypto_engine2
+    (amendment A13)'
+  data: ext/crypto_archive, development tables crypto_archive@4284c263 (Binance public archive, spot), 4-hour bars, for recognition also
+    daily bars; the owner's two rounds of marks, for recognition only
+  period: 2020-01-01 to 2024-12-31; networks for recognition learned to 2021-12-31, forecasts tested on 2022 to 2024
+  data_read:
+  - ext/crypto_archive, spot coins above the floor | 2019-03 to 2024-12-31 | development, one run; years read before by crypto_engine,
+    crypto_map, crypto_models, crypto_engine2_context and crypto_engine2, not blind
+  - the owner's second round of marks, 240 charts | - | read before by crypto_engine2 for the checklist; now used up for these networks too
+  - 'left unread: ext/crypto_archive from 2025-01-01 to 2026-12-24 | - | not opened by this test'
+  result: 'Recognition: the network agrees with the owner on 45% of 220 charts, the checklist on 83% (gap -37.7 points, -44 to -31). Where
+    the checklist is silent it tells his real patterns from none in 68% of pairs, a regression in 69%. It names 62% of the breaks five
+    bars ahead, the checklist 56%, regression 63%, trees 67%, at equal precision of 20%; made as quiet as the checklist where nothing
+    comes, no model is earlier (network -2.4 points, trees -2.3; second look, after the result). Forecasts: none of nine claims and
+    three leads is in the false-discovery set. Completion is told better than the usual share (0.021 to 0.030 log loss, p 0.0001),
+    not better than the shape alone (-0.004 to -0.005); made-up markets without any effect give the same. No model beats the usual share on direction.
+    Purchases -43, 0 and +55 bp after costs, largest p 0.97, 0.92 and 0.23.'
+  headline:
+    metric: points of agreement with the owner's eye, network less checklist, 220 charts of his second round (R1)
+    value: -37.7
+    lo: -44.5
+    hi: -31.0
+  benchmark: 'Recognition: the checklist on the same charts. Forecast: the usual share, the shape on charts without meaning, the shape on
+    real patterns, the same impulse without a pattern, shape and impulse together, all five. Network: regression and trees. Money: zero
+    after costs, the patterns the model leaves and what shape and impulse alone would buy'
+  verdict: 'Exploratory, no tier. The checklist stays the recogniser; the network names nothing by itself. R5 and R6 (earlier) won by the
+    letter of the plan, but not at an equal chance level. No percentage is shown, no money test passes, the line of learned models on
+    these years rests, the locked years stay unopened'
+  plain: A second, fair try for the neural network. It agrees with the owner on 45 of 100 charts, the fixed rules on 83. No model
+    knows more about what a pattern does next than its shape tells, and no trade is shown to pay.
+  failure_class: no_better_than_simpler
+  locked_read: none; 2025-01-01 to 2026-12-24 unopened
+  trials: 20
+  reopen_if: Not on 2020 to 2024 with another network, limit or label; the plan foresees no third attempt on these years. Recognition alone
+    could be asked again with many more charts the owner names himself, without a suggested name and dealt from the calls of both sides.
+  notes: 'Recomputed with own code from the stored forecasts and the finished networks: all 57 forecast gaps, R1, R2, R5 and R6 equal; R3, R4,
+    the purchases and the fits not recomputed. Direction could be seen from a hit share of 55 to 57 of 100, not 52. Half of the 220 charts are
+    the checklist''s own calls and he saw its name first; on the other 108 it leads by 7 points (76 against 68 right). His round was read
+    by crypto_engine2 before this plan was frozen; no mark entered the training. The plan contradicts itself on whether "may
+    become" carries a percentage; open for the lead. The noise check passed on its second run. Closest entries: crypto_engine,
+    crypto_engine2, crypto_engine2_stage1, crypto_models, x_rs_short_models, chart_patterns.'
+  config: config/research/crypto_engine2_models.yaml
+  links:
+    prereg: docs/research/next-level/prereg/crypto_engine2_models.md
+    result: docs/research/next-level/results/crypto_engine2_models/CRYPTO_ENGINE2_MODELS.md
+    doc: docs/research/lines/crypto/engine2/MODELS_READY.md
+    code: scripts/nl/tests_crypto_engine2_models
+  sources:
+  - docs/research/next-level/results/crypto_engine2_models/CRYPTO_ENGINE2_MODELS.md
+  - docs/research/next-level/results/crypto_engine2_models/result.json
+  - docs/research/next-level/results/crypto_engine2_models/tests.csv
+  - docs/research/next-level/results/crypto_engine2_models/recognition.json
+  - docs/research/next-level/results/crypto_engine2_models/recheck/forecasts.csv
+  - docs/research/next-level/results/crypto_engine2_models/recheck/eye_by_origin.csv
+  - docs/research/next-level/results/crypto_engine2_models/recheck/early.csv
+  - docs/research/next-level/prereg/crypto_engine2_models.md
+  - docs/research/next-level/registry.csv

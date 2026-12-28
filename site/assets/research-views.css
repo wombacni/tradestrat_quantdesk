@@ -1,4 +1,4 @@
-/* Log, return and risk, correlation, new ideas (log-, map-, correlation- and ideas-view.js). */
+/* Log, return and risk, correlation, new ideas, all tests (log-, map-, correlation-, ideas- and findings-view.js). */
 
 .rv-line { display: flex; align-items: center; gap: 10px; min-height: 22px; }
 .rv-meta { font-size: 12.5px; color: var(--sec); }
@@ -158,4 +158,57 @@
   .rv-narrow { display: flex; flex-direction: column; gap: 8px; align-items: stretch; min-width: 0; }
   .rv-narrow > .more-btn { align-self: flex-start; }
   .rv-prow .rv-pt small { white-space: normal; line-height: 1.3; }
+}
+
+/* all tests: the list, one test, one idea of the strategy search */
+.fd { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.fd-head { display: flex; flex-direction: column; gap: 6px; }
+.fd-note { max-width: 76ch; font-size: 13.5px; line-height: 1.5; color: var(--sec); }
+.fd-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.fd-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.fd-tools .find { height: 44px; border-radius: 22px; }
+.fd-body { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.fd-group > h3 { margin-bottom: 4px; font-size: 12.5px; font-weight: 520; color: var(--sec); }
+.fd-row { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 8px; padding: 12px 10px; }
+.fd-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.fd-main b { font-weight: 540; line-height: 1.3; overflow-wrap: anywhere; }
+.fd-main > span { font-size: 13.5px; line-height: 1.45; color: var(--sec); }
+.fd-tag { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.fd-tag small { font-size: 12px; color: var(--sec); }
+.vt.run i, .vt.fd-less_loss i, .vt.fd-block i { background: var(--text); }
+.vt.fd-interesting i, .vt.fd-measured i { background: var(--sec); }
+.vt.none i, .vt.fd-no_data i { background: none; border: 1.5px solid var(--sec); }
+.fd-docs { display: flex; flex-direction: column; }
+.fd-docs .disc { border-top: 1px solid var(--line); }
+.fd-docs .disc:first-child { border-top: 0; }
+.fd-doc { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 48px; padding: 6px 0; color: var(--text); }
+.fd-doc b { font-weight: 500; line-height: 1.35; }
+.fd-doc small { font-size: 11.5px; line-height: 1.35; color: var(--sec); overflow-wrap: anywhere; }
+.fd-area { display: grid; gap: 2px 16px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.45; }
+.fd-area:first-of-type { border-top: 0; }
+.fd-area b { font-weight: 520; }
+.fd-area b a { display: inline-flex; align-items: center; gap: 4px; }
+.fd-area span { color: var(--sec); }
+.fd-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; color: var(--sec); }
+.fd-one .say { max-width: 60ch; text-wrap: pretty; }
+.fd-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.fd-links .pill { display: inline-flex; align-items: center; gap: 6px; }
+.fd-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+.fd-text { font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.fd-text p + p, .fd-text dl + p, .fd-text p + dl, .fd-text .fd-fig + dl, .fd-text p + ul { margin-top: 10px; }
+.fd-text ul { display: flex; flex-direction: column; gap: 6px; padding-left: 16px; }
+.fd-dl { display: grid; gap: 8px; }
+.fd-dl dt { font-size: 12px; color: var(--sec); }
+.fd-num { font-size: 30px; line-height: 36px; font-weight: 520; letter-spacing: -.04em; }
+.fd-what { font-size: 13px; line-height: 1.45; color: var(--sec); }
+.fd-range { margin-top: 10px; }
+.fd-range small { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: var(--sec); }
+@media (min-width: 760px) {
+  .fd-tools { grid-template-columns: minmax(0, 1fr) 240px; }
+  .fd-tools:has(.fd-fam[hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .fd-row { grid-template-columns: minmax(0, 1fr) 216px; gap: 24px; }
+  .fd-tag { flex-direction: column; align-items: flex-start; }
+  .fd-tag small { padding-left: 9px; }
+  .fd-area { grid-template-columns: 200px minmax(0, 1fr); }
+  .fd-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

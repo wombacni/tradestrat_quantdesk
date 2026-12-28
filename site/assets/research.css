@@ -158,6 +158,21 @@
 .rb-forest .rb .iv { position: relative; pointer-events: none; }
 .rb-forest .n small { display: block; font: 500 11px/12px var(--sans); letter-spacing: 0; color: var(--sec); white-space: nowrap; }
 
+/* the newest tests: two columns on a laptop, the first five on a phone */
+#board-research .rb-latest { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); flex: 1; min-height: 0; }
+#board-research .rb-latest .rowlink { grid-template-columns: 44px minmax(0, 1fr); align-items: start; align-content: center; gap: 0 10px; height: 100%; }
+.rb-latest .d { font-size: 11.5px; line-height: 17px; color: var(--sec); white-space: nowrap; }
+.rb-latest .tx { min-width: 0; }
+.rb-latest .tx b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 17px; font-weight: 540; }
+.rb-latest .tx small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: 12px; line-height: 15.5px; color: var(--sec); }
+.rb-latest .vt { display: none; }
+@media (max-width: 1079px) { .rb-latest .rowlink:nth-child(n + 6) { display: none !important; } }
+@media (min-width: 1080px) {
+  #board-research .rb-latest { grid-template: repeat(4, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); grid-auto-flow: column; gap: 0 24px; }
+  #board-research .rb-latest .rowlink { grid-template-columns: 48px minmax(0, 1fr) auto; }
+  .rb-latest .vt { display: inline-flex; }
+}
+
 .rb-best { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; flex: none; margin-bottom: 8px; font-size: 13.5px; line-height: 17px; font-weight: 560; }
 .rb-checks { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 0 12px; list-style: none; }
 .rb-checks li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 6px; min-width: 0; font-size: 11.5px; }

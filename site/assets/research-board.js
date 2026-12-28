@@ -4,11 +4,12 @@ import { registerBoard } from "./router.js";
 import { tile, rowLink } from "./tiles.js";
 import { viz } from "./viz.js";
 import {
-  esc, tip, isNum, VLABEL, VORDER, VCOLOR, STAGES, STAGE_LABEL, PIPELINE_EXPLAIN, AUDIT, adviceBy, shortName, infoBtn, dotRange, dShort, checksOf,
+  esc, tip, isNum, VLABEL, VORDER, VCOLOR, STAGES, STAGE_LABEL, PIPELINE_EXPLAIN, AUDIT, adviceBy, shortName, infoBtn, dotRange, dShort, dLong, checksOf,
 } from "./lab-kit.js";
 import { loadLab, rowsOf, headlineOf, closestOf, factsOf, mapPoints, corrModel, logRows, axisOf, tradable, figText } from "./lab-data.js";
 import { mapTile, corTile, ideasTile, logDays, logTile } from "./charts-research.js";
 import { PROGRAMME } from "./programme-2026-12.js";
+import { loadFindings, tested, outcomeTag } from "./findings-data.js";
 
 const LIST = "#/research/list";
 const toStrategy = (id) => `#/research/s/${encodeURIComponent(id)}`;
@@ -16,15 +17,17 @@ const nothing = (text) => `<p class="d-none">${text}</p>`;
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // ------------------------------------------------------------------ headline
-function leadHtml(lab, strats, nVar) {
+function leadHtml(lab, strats, nVar, found) {
   const { h1 } = headlineOf(strats, nVar);
   const best = closestOf(strats)[0];
   const facts = factsOf(lab);
+  // the newest result of all, also of a test without a strategy page
+  const last = found?.last > facts.last ? `Last result ${dLong(found.last)}` : facts.lastText;
   const synth = lab.benchmark_synthetic
     ? tip("SPY and QQQ prices are synthetic in this build, so excess returns and every relative figure are not real.", "Synthetic benchmark", { title: "Synthetic benchmark", cls: "tag rb-synth" })
     : "";
   return `<div class="lead wide rb-lead">${synth}<h1><a href="${best ? toStrategy(best.s.id) : LIST}">${esc(h1)}</a></h1>
-    <p class="rb-facts"><span>${esc(facts.lastText)}</span>${infoBtn("rb-facts", "About these results")}</p>
+    <p class="rb-facts"><span>${esc(last)}</span>${infoBtn("rb-facts", "About these results")}</p>
     <div class="info" id="rb-facts">${facts.facts.map((f) => `<p>${f}</p>`).join("")}</div></div>`;
 }
 
@@ -60,6 +63,22 @@ function resultsTile(strats) {
   });
 }
 
+/** The newest entries of the knowledge base: every test, also those without a strategy page. */
+function latestTile(found) {
+  const rows = tested(found).slice(0, 8), n = tested(found).length, passed = found?.counts.passed || 0;
+  const right = `${n} tests · ${passed ? `${passed} passed` : "none passed"}`;
+  const t = tile({
+    key: "latest", title: "Latest results", size: "large", phone: [2, 6], at: [1, 3], href: "#/research/tests",
+    label: `Latest results of ${right}`, right,
+    body: rows.length ? `<div class="rows rb-latest">${rows.map((r) => rowLink({
+      href: `#/research/t/${encodeURIComponent(r.id)}`,
+      label: `${dShort(r.date)}, ${r.title}: ${r.plain}`,
+      body: `<span class="d mono">${dShort(r.date)}</span><span class="tx"><b>${esc(r.title)}</b><small>${esc(r.plain)}</small></span>${outcomeTag(found, r.outcome)}`,
+    })).join("")}</div>` : nothing("The list of tests is not in this build."),
+  });
+  return t.replace("--w:6", "--w:12");
+}
+
 function stageTile(strats) {
   const count = Object.fromEntries(STAGES.map((x) => [x, strats.filter((s) => s.stage === x).length]));
   const steps = STAGES.filter((s) => s !== "retired");
@@ -85,7 +104,7 @@ function forestTile(strats) {
     body: `<span class="nm">${esc(shortName(s.name))}</span><span class="rb">${tradable(s) ? dotRange(s, ...axis) : ""}</span><span class="n mono">${figText(s)}${marks(s).map((m) => `<small>${m}</small>`).join("")}</span>`,
   })).join("")}</div>`;
   const t = tile({
-    key: "forest", title: "Strategies", size: "large", phone: [2, 7], at: [1, 3], href: LIST,
+    key: "forest", title: "Strategies", size: "large", phone: [2, 7], at: [1, 7], href: LIST,
     label: `Strategies by credibility, ${passed ? `${passed} passed` : "none proven"}`,
     right: `${passed ? `${passed} passed` : "none proven"} · by credibility`, body,
   });
@@ -98,7 +117,7 @@ const CHECK = { zero: "Above zero", base: "Beats unchanged", range: "95% range",
 function closestTile(lab, strats, nVar) {
   const best = closestOf(strats)[0];
   const passed = strats.filter((s) => s.verdict === "pass").length;
-  const head = { key: "closest", title: "Closest to passing", size: "medium", phone: [2, 3], at: [7, 3] };
+  const head = { key: "closest", title: "Closest to passing", size: "medium", phone: [2, 3], at: [7, 7] };
   if (!best) return tile({ ...head, body: nothing("No open record") });
   const s = best.s, checks = checksOf(s);
   const { lede } = headlineOf(strats, nVar);
@@ -117,7 +136,7 @@ function mapBox(lab, strats) {
   const best = closestOf(strats)[0]?.s;
   const refs = m.points.filter((p) => p.hollow).map((p) => p.id);
   return tile({
-    key: "map", title: "Return and risk", size: "medium", phone: [1, 3], at: [10, 3], cls: "deep", href: "#/research/map",
+    key: "map", title: "Return and risk", size: "medium", phone: [1, 3], at: [10, 7], cls: "deep", href: "#/research/map",
     label: `Return and risk: ${m.points.length} points${refs.length ? `, with ${refs.join(" and ")}` : ""}${best ? `; highlighted ${shortName(best.name)}` : ""}`,
     body: m.points.length ? viz((w, h) => mapTile(w, h, m.points, best?.id, "CAGR against annual volatility")) : nothing("No statistics to plot."),
   });
@@ -127,7 +146,7 @@ function correlationTile(lab) {
   const c = corrModel(lab);
   const said = c.hi ? `: most alike ${c.nameAt(c.hi.a)} and ${c.nameAt(c.hi.b)}, least alike ${c.nameAt(c.lo.a)} and ${c.nameAt(c.lo.b)}` : "";
   return tile({
-    key: "correlation", title: "Correlation", size: "medium", phone: [1, 3], at: [1, 9], href: "#/research/correlation",
+    key: "correlation", title: "Correlation", size: "medium", phone: [1, 3], at: [1, 13], href: "#/research/correlation",
     label: `Correlation of ${c.order?.length || 0} strategies${said}`,
     body: c.empty ? nothing(c.empty) : viz((w, h) => corTile(w, h, c.vals, "Correlation matrix of daily returns")),
   });
@@ -135,7 +154,7 @@ function correlationTile(lab) {
 
 function ideasBox() {
   return tile({
-    key: "ideas", title: "New ideas", size: "large", phone: [2, 5], at: [4, 9], href: "#/research/ideas",
+    key: "ideas", title: "New ideas", size: "large", phone: [2, 5], at: [4, 13], href: "#/research/ideas",
     label: `New ideas, December 2026: ${PROGRAMME.length} tested, none passed`,
     right: `${PROGRAMME.length} tested, none passed`,
     body: `<p class="rb-key">December 2026 <span><i class="rb-before"></i>before</span><span><i class="rb-later"></i>later</span></p>${viz((w, h) => ideasTile(w, h, PROGRAMME, "Sharpe above the T-bill of each idea, before and later"))}`,
@@ -148,7 +167,7 @@ function auditTile(strats) {
   const byLead = strats.filter((s) => s.audit && adviceBy(s.audit) === "Lead").length;
   const color = { improve: "var(--text)", hold: "var(--sec)", retire: "var(--faint)" };
   return tile({
-    key: "audit", title: "Advice", right: byLead ? `${byLead} by the lead` : "", size: "wide", phone: [2, 2], at: [7, 7], href: `${LIST}/audit`,
+    key: "audit", title: "Advice", right: byLead ? `${byLead} by the lead` : "", size: "wide", phone: [2, 2], at: [7, 11], href: `${LIST}/audit`,
     label: `Advice of the audit and the lead: ${keys.map((a) => `${a} ${count[a]}`).join(", ")}${byLead ? `, of these ${byLead} by the lead` : ""}`,
     body: `<div class="rb-bar" aria-hidden="true">${keys.filter((a) => count[a]).map((a) => `<i style="flex:${count[a]};background:${color[a]}"></i>`).join("")}</div>
       <div class="rb-cells" style="--n:${keys.length}">${keys.map((a) => `<a href="${LIST}/audit/${a}" aria-label="${cap(a)}: ${count[a]}"><b class="mono">${count[a]}</b><span><i class="dot" style="background:${color[a]}"></i>${cap(a)}</span></a>`).join("")}</div>`,
@@ -160,7 +179,7 @@ function logTileBox(lab) {
   const days = logDays(rows);
   const old = rows.filter((l) => l.superseded).length;
   return tile({
-    key: "log", title: "Log", size: "medium", phone: [2, 2], at: [10, 9], href: "#/research/log",
+    key: "log", title: "Log", size: "medium", phone: [2, 2], at: [10, 13], href: "#/research/log",
     label: `Research log: ${rows.length} entries${days.length ? `, ${dShort(days[0].date)} to ${dShort(days.at(-1).date)}` : ""}${old ? `, ${old} superseded, drawn dimmed` : ""}`,
     right: `<span class="mono">${rows.length}</span> entries`,
     body: days.length ? viz((w, h) => logTile(w, h, days, dShort, "Research log entries per day, by test result")) : nothing("Nothing recorded yet."),
@@ -175,13 +194,13 @@ export function initResearchBoard() {
     path: "#/research",
     title: "Research",
     async render(root) {
-      const lab = await loadLab().catch(() => null);
+      const [lab, found] = await Promise.all([loadLab().catch(() => null), loadFindings()]);
       const all = rowsOf(lab).map((r) => r.s);
       const strats = all.filter((s) => !s.variant_of), nVar = all.length - strats.length;
       if (!lab) { root.innerHTML = UNAVAILABLE; return; }
-      if (!strats.length) { root.innerHTML = `${leadHtml(lab, strats, nVar)}${UNAVAILABLE}`; return; }
-      root.innerHTML = `${leadHtml(lab, strats, nVar)}<div class="grid">${[
-        resultsTile(strats), stageTile(strats), forestTile(strats), closestTile(lab, strats, nVar), mapBox(lab, strats),
+      if (!strats.length) { root.innerHTML = `${leadHtml(lab, strats, nVar, found)}${UNAVAILABLE}`; return; }
+      root.innerHTML = `${leadHtml(lab, strats, nVar, found)}<div class="grid">${[
+        resultsTile(strats), latestTile(found), stageTile(strats), forestTile(strats), closestTile(lab, strats, nVar), mapBox(lab, strats),
         correlationTile(lab), ideasBox(), auditTile(strats), logTileBox(lab),
       ].join("")}</div>`;
     },

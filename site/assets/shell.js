@@ -4,6 +4,7 @@ import { $, $$, esc, calm } from "./util.js";
 import { icon } from "./icons.js";
 import { fly, pullDown, shuts, spring } from "./gesture.js";
 import { loadMarket, loadLab, loadPaper, loadRadar, allMarkets, dataMoment, dataSourcesText } from "./market-data.js";
+import { loadFindings } from "./findings-data.js";
 
 const phone = () => matchMedia("(max-width: 759px)").matches;
 const PAGE_BG = { dark: "#121212", light: "#efefed" };
@@ -77,7 +78,7 @@ const menuOpen = () => !$("#menu").hidden;
 
 function menuHtml() {
   const theme = root.dataset.theme;
-  return `<label class="find">${icon("search", 18)}<input id="find" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Find" aria-label="Find a market, stock or strategy" role="combobox" aria-controls="found" aria-expanded="false" aria-autocomplete="list"></label>
+  return `<label class="find">${icon("search", 18)}<input id="find" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Find" aria-label="Find a market, stock, strategy or test" role="combobox" aria-controls="found" aria-expanded="false" aria-autocomplete="list"></label>
     <div id="found" role="listbox" aria-label="Results"></div>
     <div class="m-theme"><span>Theme</span><div class="seg" role="group" aria-label="Theme">${["dark", "light"].map((t) => `<button type="button" data-set-theme="${t}" aria-pressed="${t === theme}"><span>${t === "dark" ? "Dark" : "Light"}</span></button>`).join("")}</div></div>
     <div class="m-data"><h3>Data sources</h3><p id="m-dq">–</p></div>
@@ -126,8 +127,8 @@ function placeMenu() {
 }
 
 async function loadSearch() {
-  const [m, lab, paper, radar] = await Promise.all([loadMarket().catch(() => null), loadLab(), loadPaper(), loadRadar()]);
-  found = { m, lab, paper, radar };
+  const [m, lab, paper, radar, tests] = await Promise.all([loadMarket().catch(() => null), loadLab(), loadPaper(), loadRadar(), loadFindings()]);
+  found = { m, lab, paper, radar, tests };
   if (!menuOpen()) return;
   $("#m-dq").textContent = (m && dataSourcesText(m)) || "–";
   search();
@@ -151,11 +152,11 @@ function marketKind(i) {
   return `${word} · ${t.replace("^", "")}`;
 }
 
-/** At most eight hits: markets, sectors, strategies, books, stocks. */
+/** At most eight hits: markets, sectors, strategies, books, stocks, tests. */
 function matches(q) {
   const s = norm(q);
   if (!s || !found) return [];
-  const { m, lab, paper, radar } = found;
+  const { m, lab, paper, radar, tests } = found;
   const has = (...xs) => xs.some((x) => x && norm(x).includes(s));
   // names that begin with the words come before names that only contain them
   const rank = (list, name) => list.sort((a, b) => Number(norm(name(b)).startsWith(s)) - Number(norm(name(a)).startsWith(s)));
@@ -195,6 +196,10 @@ function matches(q) {
       else out.unshift(stock(exact));
     }
   }
+  // last, because their names hold many words; a test with a strategy page is found above
+  const pages = new Set((lab?.strategies || []).map((x) => x.id));
+  rank((tests?.tests || []).filter((r) => !pages.has(r.id) && has(r.title, r.id)), (r) => r.title)
+    .forEach((r) => out.push({ name: r.title, kind: r.date ? "Test" : "Idea", href: `#/research/t/${encodeURIComponent(r.id)}` }));
   return out.slice(0, 8);
 }
 

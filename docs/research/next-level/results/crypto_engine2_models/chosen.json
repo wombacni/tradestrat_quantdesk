@@ -1,0 +1,126 @@
+{
+ "by_held_back_loss": [
+  {
+   "kind": "complete",
+   "year": 2022,
+   "best": "network",
+   "limits": [
+    0.126864,
+    0.406886
+   ],
+   "held_base": 0.56635,
+   "regression": 0.544677,
+   "trees": 0.551435,
+   "network": 0.533562
+  },
+  {
+   "kind": "complete",
+   "year": 2023,
+   "best": "network",
+   "limits": [
+    0.0583866,
+    0.448913
+   ],
+   "held_base": 0.547291,
+   "regression": 0.512355,
+   "trees": 0.495847,
+   "network": 0.477968
+  },
+  {
+   "kind": "complete",
+   "year": 2024,
+   "best": "network",
+   "limits": [
+    0.0669026,
+    0.339403
+   ],
+   "held_base": 0.493875,
+   "regression": 0.459877,
+   "trees": 0.460148,
+   "network": 0.453632
+  },
+  {
+   "kind": "way",
+   "year": 2022,
+   "best": "trees",
+   "limits": [
+    0.445373,
+    0.602802
+   ],
+   "held_base": 0.691486,
+   "regression": 0.688728,
+   "trees": 0.682917,
+   "network": 0.684791
+  },
+  {
+   "kind": "way",
+   "year": 2023,
+   "best": "trees",
+   "limits": [
+    0.43343,
+    0.552309
+   ],
+   "held_base": 0.694044,
+   "regression": 0.680251,
+   "trees": 0.675005,
+   "network": 0.678334
+  },
+  {
+   "kind": "way",
+   "year": 2024,
+   "best": "network",
+   "limits": [
+    0.489943,
+    0.532084
+   ],
+   "held_base": 0.693259,
+   "regression": 0.692619,
+   "trees": 0.692514,
+   "network": 0.691514
+  },
+  {
+   "kind": "goes_on",
+   "year": 2022,
+   "best": "network",
+   "limits": [
+    0.44437,
+    0.529728
+   ],
+   "held_base": 0.697116,
+   "regression": 0.692858,
+   "trees": 0.69776,
+   "network": 0.692329
+  },
+  {
+   "kind": "goes_on",
+   "year": 2023,
+   "best": "network",
+   "limits": [
+    0.41376,
+    0.598477
+   ],
+   "held_base": 0.694121,
+   "regression": 0.684169,
+   "trees": 0.687401,
+   "network": 0.681891
+  },
+  {
+   "kind": "goes_on",
+   "year": 2024,
+   "best": "trees",
+   "limits": [
+    0.478132,
+    0.547643
+   ],
+   "held_base": 0.692557,
+   "regression": 0.692865,
+   "trees": 0.690907,
+   "network": 0.692069
+  }
+ ],
+ "engine_keeps": {
+  "complete": "none",
+  "way": "none",
+  "goes_on": "none"
+ }
+}

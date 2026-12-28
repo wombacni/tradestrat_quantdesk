@@ -1,0 +1,639 @@
+{
+ "network": "picture",
+ "round_two_left_out": 11,
+ "eye": {
+  "round two": {
+   "charts": 229,
+   "judged": 220,
+   "agreement": {
+    "checklist": 0.827273,
+    "picture": 0.45,
+    "picture, shown half A": 0.490909,
+    "regression": 0.8,
+    "trees": 0.790909
+   },
+   "R1": {
+    "picture": {
+     "charts": 220,
+     "only_first_right": 3,
+     "only_second_right": 86,
+     "difference": -0.377273,
+     "low": -0.444939,
+     "high": -0.309607,
+     "p": 1.0
+    },
+    "picture, shown half A": {
+     "charts": 220,
+     "only_first_right": 3,
+     "only_second_right": 77,
+     "difference": -0.336364,
+     "low": -0.402501,
+     "high": -0.270227,
+     "p": 1.0
+    },
+    "regression": {
+     "charts": 220,
+     "only_first_right": 1,
+     "only_second_right": 7,
+     "difference": -0.0272727,
+     "low": -0.0522124,
+     "high": -0.00233306,
+     "p": 0.996094
+    },
+    "trees": {
+     "charts": 220,
+     "only_first_right": 4,
+     "only_second_right": 12,
+     "difference": -0.0363636,
+     "low": -0.0716745,
+     "high": -0.00105273,
+     "p": 0.989365
+    }
+   },
+   "R2": {
+    "picture": {
+     "real": 16,
+     "none": 61,
+     "area": 0.683402,
+     "p": 0.0125106
+    },
+    "picture, shown half A": {
+     "real": 16,
+     "none": 61,
+     "area": 0.727459,
+     "p": 0.00271006
+    },
+    "regression": {
+     "real": 16,
+     "none": 61,
+     "area": 0.685451,
+     "p": 0.010689
+    },
+    "trees": {
+     "real": 16,
+     "none": 61,
+     "area": 0.569672,
+     "p": 0.198368
+    }
+   },
+   "by_family": {
+    "head and shoulders": {
+     "checklist": 0.75,
+     "picture": 0.125,
+     "picture, shown half A": 0.125,
+     "regression": 0.75,
+     "trees": 0.688,
+     "charts": 16
+    },
+    "double": {
+     "checklist": 0.833,
+     "picture": 0.444,
+     "picture, shown half A": 0.333,
+     "regression": 0.778,
+     "trees": 0.833,
+     "charts": 18
+    },
+    "triple": {
+     "checklist": 0.75,
+     "picture": 0.0,
+     "picture, shown half A": 0.125,
+     "regression": 0.5,
+     "trees": 0.375,
+     "charts": 8
+    },
+    "ascending, descending triangle": {
+     "checklist": 0.789,
+     "picture": 0.211,
+     "picture, shown half A": 0.263,
+     "regression": 0.684,
+     "trees": 0.737,
+     "charts": 19
+    },
+    "symmetrical triangle": {
+     "checklist": 0.889,
+     "picture": 0.333,
+     "picture, shown half A": 0.444,
+     "regression": 0.889,
+     "trees": 0.778,
+     "charts": 9
+    },
+    "wedges": {
+     "checklist": 0.609,
+     "picture": 0.174,
+     "picture, shown half A": 0.217,
+     "regression": 0.609,
+     "trees": 0.609,
+     "charts": 23
+    },
+    "channels": {
+     "checklist": 0.824,
+     "picture": 0.118,
+     "picture, shown half A": 0.294,
+     "regression": 0.824,
+     "trees": 0.824,
+     "charts": 17
+    },
+    "rectangle": {
+     "checklist": 0.8,
+     "picture": 0.4,
+     "picture, shown half A": 0.4,
+     "regression": 0.8,
+     "trees": 0.8,
+     "charts": 5
+    },
+    "flags": {
+     "checklist": 0.909,
+     "picture": 0.636,
+     "picture, shown half A": 0.591,
+     "regression": 0.864,
+     "trees": 0.864,
+     "charts": 22
+    },
+    "bowls": {
+     "checklist": 0.812,
+     "picture": 0.062,
+     "picture, shown half A": 0.5,
+     "regression": 0.75,
+     "trees": 0.625,
+     "charts": 16
+    },
+    "nothing": {
+     "checklist": 0.91,
+     "picture": 0.881,
+     "picture, shown half A": 0.851,
+     "regression": 0.925,
+     "trees": 0.94,
+     "charts": 67
+    }
+   },
+   "missed_by_the_checklist": {
+    "charts": 15,
+    "picture": 0,
+    "picture, shown half A": 0,
+    "regression": 0,
+    "trees": 1
+   }
+  },
+  "round one, half B": {
+   "charts": 120,
+   "judged": 104,
+   "agreement": {
+    "checklist": 0.721154,
+    "picture": 0.471154,
+    "picture, shown half A": 0.519231,
+    "regression": 0.692308,
+    "trees": 0.663462
+   },
+   "R1": {
+    "picture": {
+     "charts": 104,
+     "only_first_right": 5,
+     "only_second_right": 31,
+     "difference": -0.25,
+     "low": -0.352361,
+     "high": -0.147639,
+     "p": 0.999999
+    },
+    "picture, shown half A": {
+     "charts": 104,
+     "only_first_right": 5,
+     "only_second_right": 26,
+     "difference": -0.201923,
+     "low": -0.299414,
+     "high": -0.104432,
+     "p": 0.999983
+    },
+    "regression": {
+     "charts": 104,
+     "only_first_right": 0,
+     "only_second_right": 3,
+     "difference": -0.0288462,
+     "low": -0.0610144,
+     "high": 0.00332209,
+     "p": 1.0
+    },
+    "trees": {
+     "charts": 104,
+     "only_first_right": 0,
+     "only_second_right": 6,
+     "difference": -0.0576923,
+     "low": -0.102504,
+     "high": -0.0128803,
+     "p": 1.0
+    }
+   },
+   "R2": {
+    "picture": {
+     "real": 13,
+     "none": 26,
+     "area": 0.550296,
+     "p": 0.311511
+    },
+    "picture, shown half A": {
+     "real": 13,
+     "none": 26,
+     "area": 0.627219,
+     "p": 0.102727
+    },
+    "regression": {
+     "real": 13,
+     "none": 26,
+     "area": 0.522189,
+     "p": 0.417315
+    },
+    "trees": {
+     "real": 13,
+     "none": 26,
+     "area": 0.532544,
+     "p": 0.37721
+    }
+   },
+   "by_family": {
+    "head and shoulders": {
+     "checklist": 0.5,
+     "picture": 0.0,
+     "picture, shown half A": 0.0,
+     "regression": 0.5,
+     "trees": 0.5,
+     "charts": 6
+    },
+    "double": {
+     "checklist": 0.778,
+     "picture": 0.333,
+     "picture, shown half A": 0.222,
+     "regression": 0.778,
+     "trees": 0.667,
+     "charts": 9
+    },
+    "triple": {
+     "checklist": 0.333,
+     "picture": 0.333,
+     "picture, shown half A": 0.333,
+     "regression": 0.333,
+     "trees": 0.333,
+     "charts": 3
+    },
+    "ascending, descending triangle": {
+     "checklist": 0.667,
+     "picture": 0.111,
+     "picture, shown half A": 0.111,
+     "regression": 0.667,
+     "trees": 0.667,
+     "charts": 9
+    },
+    "symmetrical triangle": {
+     "checklist": 0.6,
+     "picture": 0.0,
+     "picture, shown half A": 0.4,
+     "regression": 0.6,
+     "trees": 0.6,
+     "charts": 5
+    },
+    "wedges": {
+     "checklist": 0.6,
+     "picture": 0.4,
+     "picture, shown half A": 0.6,
+     "regression": 0.5,
+     "trees": 0.5,
+     "charts": 10
+    },
+    "channels": {
+     "checklist": 0.875,
+     "picture": 0.25,
+     "picture, shown half A": 0.25,
+     "regression": 0.875,
+     "trees": 0.875,
+     "charts": 8
+    },
+    "rectangle": {
+     "checklist": 0.333,
+     "picture": 0.0,
+     "picture, shown half A": 0.0,
+     "regression": 0.0,
+     "trees": 0.0,
+     "charts": 3
+    },
+    "flags": {
+     "checklist": 0.818,
+     "picture": 0.636,
+     "picture, shown half A": 0.727,
+     "regression": 0.818,
+     "trees": 0.636,
+     "charts": 11
+    },
+    "bowls": {
+     "checklist": 0.857,
+     "picture": 0.286,
+     "picture, shown half A": 0.857,
+     "regression": 0.714,
+     "trees": 0.714,
+     "charts": 7
+    },
+    "nothing": {
+     "checklist": 0.788,
+     "picture": 0.879,
+     "picture, shown half A": 0.788,
+     "regression": 0.788,
+     "trees": 0.788,
+     "charts": 33
+    }
+   },
+   "missed_by_the_checklist": {
+    "charts": 13,
+    "picture": 0,
+    "picture, shown half A": 1,
+    "regression": 0,
+    "trees": 0
+   }
+  }
+ },
+ "same": {
+  "noise": {
+   "checklist": {
+    "calls": 532,
+    "same": 0.68797,
+    "shared": 532,
+    "same_of_shared": 0.68797,
+    "checklist_same_of_shared": 0.68797
+   },
+   "picture": {
+    "calls": 410,
+    "same": 0.84878,
+    "shared": 247,
+    "same_of_shared": 0.874494,
+    "checklist_same_of_shared": 0.838057,
+    "test": {
+     "charts": 247,
+     "only_first_right": 26,
+     "only_second_right": 17,
+     "difference": 0.0364372,
+     "low": -0.0153987,
+     "high": 0.0882732,
+     "p": 0.111026
+    }
+   },
+   "regression": {
+    "calls": 473,
+    "same": 0.682875,
+    "shared": 440,
+    "same_of_shared": 0.7,
+    "checklist_same_of_shared": 0.720455,
+    "test": {
+     "charts": 440,
+     "only_first_right": 5,
+     "only_second_right": 14,
+     "difference": -0.0204545,
+     "low": -0.0397772,
+     "high": -0.00113193,
+     "p": 0.990395
+    }
+   },
+   "trees": {
+    "calls": 484,
+    "same": 0.667355,
+    "shared": 466,
+    "same_of_shared": 0.682403,
+    "checklist_same_of_shared": 0.712446,
+    "test": {
+     "charts": 466,
+     "only_first_right": 3,
+     "only_second_right": 17,
+     "difference": -0.0300429,
+     "low": -0.0486539,
+     "high": -0.0114319,
+     "p": 0.999799
+    }
+   }
+  },
+  "earlier": {
+   "checklist": {
+    "calls": 532,
+    "same": 0.832707,
+    "shared": 532,
+    "same_of_shared": 0.832707,
+    "checklist_same_of_shared": 0.832707
+   },
+   "picture": {
+    "calls": 410,
+    "same": 0.821951,
+    "shared": 247,
+    "same_of_shared": 0.854251,
+    "checklist_same_of_shared": 0.890688,
+    "test": {
+     "charts": 247,
+     "only_first_right": 11,
+     "only_second_right": 20,
+     "difference": -0.0364372,
+     "low": -0.0803844,
+     "high": 0.00750989,
+     "p": 0.964622
+    }
+   },
+   "regression": {
+    "calls": 473,
+    "same": 0.820296,
+    "shared": 440,
+    "same_of_shared": 0.838636,
+    "checklist_same_of_shared": 0.861364,
+    "test": {
+     "charts": 440,
+     "only_first_right": 8,
+     "only_second_right": 18,
+     "difference": -0.0227273,
+     "low": -0.0453416,
+     "high": -0.00011295,
+     "p": 0.98552
+    }
+   },
+   "trees": {
+    "calls": 484,
+    "same": 0.81405,
+    "shared": 466,
+    "same_of_shared": 0.824034,
+    "checklist_same_of_shared": 0.862661,
+    "test": {
+     "charts": 466,
+     "only_first_right": 4,
+     "only_second_right": 22,
+     "difference": -0.0386266,
+     "low": -0.0597844,
+     "high": -0.0174688,
+     "p": 0.999956
+    }
+   }
+  },
+  "coarser": {
+   "checklist": {
+    "calls": 532,
+    "same": 0.317669,
+    "shared": 532,
+    "same_of_shared": 0.317669,
+    "checklist_same_of_shared": 0.317669
+   },
+   "picture": {
+    "calls": 410,
+    "same": 0.373171,
+    "shared": 247,
+    "same_of_shared": 0.425101,
+    "checklist_same_of_shared": 0.384615,
+    "test": {
+     "charts": 247,
+     "only_first_right": 26,
+     "only_second_right": 16,
+     "difference": 0.0404858,
+     "low": -0.0106918,
+     "high": 0.0916635,
+     "p": 0.0820747
+    }
+   },
+   "regression": {
+    "calls": 473,
+    "same": 0.300211,
+    "shared": 440,
+    "same_of_shared": 0.311364,
+    "checklist_same_of_shared": 0.340909,
+    "test": {
+     "charts": 440,
+     "only_first_right": 5,
+     "only_second_right": 18,
+     "difference": -0.0295455,
+     "low": -0.0507296,
+     "high": -0.00836133,
+     "p": 0.9987
+    }
+   },
+   "trees": {
+    "calls": 484,
+    "same": 0.291322,
+    "shared": 466,
+    "same_of_shared": 0.300429,
+    "checklist_same_of_shared": 0.341202,
+    "test": {
+     "charts": 466,
+     "only_first_right": 4,
+     "only_second_right": 23,
+     "difference": -0.0407725,
+     "low": -0.0623118,
+     "high": -0.0192333,
+     "p": 0.999975
+    }
+   }
+  }
+ },
+ "early": {
+  "checklist": {
+   "calls": 17151,
+   "precision": 0.203137,
+   "breaks": 4642,
+   "found": 0.557949,
+   "lead": 11.0
+  },
+  "picture": {
+   "calls": 14843,
+   "precision": 0.207034,
+   "breaks": 4642,
+   "found": 0.61913,
+   "lead": 18.0,
+   "more_found": 0.0611805,
+   "low": 0.0443362,
+   "high": 0.0774538,
+   "p": 0.00049975,
+   "precision_against": 0.00389678
+  },
+  "regression": {
+   "calls": 18765,
+   "precision": 0.198082,
+   "breaks": 4642,
+   "found": 0.632055,
+   "lead": 15.0,
+   "more_found": 0.074106,
+   "low": 0.0595976,
+   "high": 0.0884951,
+   "p": 0.00049975,
+   "precision_against": -0.00505531
+  },
+  "trees": {
+   "calls": 19144,
+   "precision": 0.20701,
+   "breaks": 4642,
+   "found": 0.665015,
+   "lead": 14.0,
+   "more_found": 0.107066,
+   "low": 0.0955006,
+   "high": 0.118724,
+   "p": 0.00049975,
+   "precision_against": 0.00387319
+  }
+ },
+ "random": {
+  "random walks": {
+   "bars": 16080,
+   "checklist": 0.341853,
+   "picture": 0.309391,
+   "regression": 0.306219,
+   "trees": 0.31194
+  },
+  "dealt charts": {
+   "bars": 14026,
+   "checklist": 0.3152,
+   "picture": 0.250677,
+   "regression": 0.283046,
+   "trees": 0.286967
+  }
+ },
+ "claims": {
+  "R1": {
+   "p": 1.0,
+   "figure": -0.377273,
+   "holds": false,
+   "in_set": false,
+   "won": false
+  },
+  "R2": {
+   "p": 0.0125106,
+   "figure": 0.683402,
+   "best_simple": 0.685451,
+   "holds": false,
+   "in_set": true,
+   "won": false
+  },
+  "R3": {
+   "p": 0.964622,
+   "figure": -0.0364372,
+   "holds": false,
+   "in_set": false,
+   "won": false
+  },
+  "R5": {
+   "p": 0.00049975,
+   "figure": 0.0611805,
+   "precision_against": 0.00389678,
+   "holds": true,
+   "in_set": true,
+   "won": true
+  },
+  "R6": {
+   "p": 0.00049975,
+   "figure": 0.107066,
+   "precision_against": 0.00387319,
+   "holds": true,
+   "in_set": true,
+   "won": true
+  },
+  "R4": {
+   "won": true,
+   "figure": {
+    "random walks": [
+     0.309391,
+     0.341853
+    ],
+    "dealt charts": [
+     0.250677,
+     0.3152
+    ]
+   }
+  },
+  "the_network_recognises_better": false
+ },
+ "code_state": "e50142d952ea1f42cc00d0ddd70c49b9e2bc30946d1a1b85b42face57b87a15e"
+}
