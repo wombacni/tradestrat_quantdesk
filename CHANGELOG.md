@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **The extra depot shows its positions on the first day already:** with the price of 00:00 UTC as a provisional entry, replaced by the true one a day later.
 - **The extra depot begins on 28 December 2026:** on the owner's wish a day earlier. The rule had decided for that day before anybody knew its prices, so nothing is picked with hindsight.
 - **The extra depot in full (28 Dec 2026):** "Coin demand from America" can be followed like the other books: price, entry and profit of every position in per cent and dollars, its trades, closed and open result, and the bar of positions in profit and at a loss. Between two closed days each position is estimated at Binance's spot price of now, marked with the time. Only on the private site.
 - **An extra depot for "Coin demand from America" (28 Dec 2026):** the Paper page gets a separate simulated depot of 10,000 dollars for the rule that compares Coinbase with Binance, apart from the three books of our account. Unproven, its signal has faded, and its figures are one day behind. Its prices stay in the owner's private repository. It begins on the day set in `config/coin_demand.yaml`. `docs/DESK_ACCOUNT.md`, "The extra depot".

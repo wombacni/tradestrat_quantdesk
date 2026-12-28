@@ -44,6 +44,11 @@ export function courseOf(d) {
   const more = !!e && day > dates.at(-1);
   return more ? { dates: [...dates, day], value: [...value, e.ret], now: true } : { dates, value, now: false };
 }
+/** The day of the start, before its own prices are out: what is held is known, the entry prices are provisional. */
+export const isFirst = (d) => d?.status === "running" && d.through < d.start;
+const closeOf = (d) => (isFirst(d) ? `start of ${dShort(d.start)}` : `end of ${dShort(d.through)}`);
+const nextDay = (day) => new Date(Date.parse(`${day}T00:00:00Z`) + 864e5).toISOString().slice(0, 10);
+const firstText = (d) => `The depot bought on ${dShort(d.start)}. The entry prices are provisional: they are those of 00:00 UTC, an hour before the purchase. The true ones come around noon UTC on ${dShort(nextDay(d.start))} and replace them.`;
 /** What stands above the figures: "" when all is as usual. */
 export function stateOf(d, now = Date.now()) {
   if (!d) return NO_EXTRA;
@@ -83,7 +88,7 @@ const DIFFERENT = [
 export function extraSection(d) {
   const said = stateOf(d), run = d?.status === "running", x = run ? asBook(d) : null, now = nowOf(d), c = courseOf(d);
   const stat = (k, v) => `<div><dt>${esc(k)}</dt><dd class="mono ${tone(v)}">${fSgnPct(v, 2)}</dd></div>`;
-  const when = !run ? "" : now ? `estimated, ${whenText(now.time)}` : `end of ${dShort(d.through)}`, day = now ? "Today" : "Last day";
+  const when = !run ? "" : now ? `estimated, ${whenText(now.time)}` : closeOf(d), day = now ? "Today" : "Last day";
   const body = !run ? `<p class="pb-none">${esc(said)}</p>` : `<div class="da-top"><p class="da-eq mono">${fUsd(x.equity)}</p><dl>${stat(day, x.today)}${stat(`Since ${dShort(d.start)}`, x.ret)}</dl></div>
       ${c.value.length > 2 ? viz((w, h) => courseLine(w, h, c.value, { base: 0, label: "Extra depot since the start" }), "da-line") : '<div class="da-line"></div>'}
       <p class="da-split"><span>Long <b class="mono">${fUsd(x.long)}</b></span><span>Short <b class="mono">${fUsd(x.short_)}</b></span><span>${x.positions.length} coins</span></p>`;
@@ -99,28 +104,28 @@ const usd = (v) => `<span class="mono ${tone(v)}">${fUsdSg(v)}</span>`;
 
 /** Above the figures of a tab: what is late, and which time and which prices they are of. */
 function timeNote(d) {
-  const now = nowOf(d), said = stateOf(d), old = now ? now.positions.filter((p) => !p).length : 0, end = dShort(d.through);
-  const what = now ? `Estimated at ${whenText(now.time)} with the spot prices of Binance. ${old ? `${old} ${old === 1 ? "coin has" : "coins have"} no such price and ${old === 1 ? "keeps" : "keep"} the one from the end of ${end}. ` : ""}The last closed day is ${end}: ${fUsd(d.equity)}.`
-    : `Prices from the end of ${end} (UTC). There is no estimate of now in this build.`;
-  return `${said ? `<p class="pv-line dk-note">${esc(said)}</p>` : ""}<p class="pv-line dk-note">${esc(what)}</p>`;
+  const now = nowOf(d), said = stateOf(d), old = now ? now.positions.filter((p) => !p).length : 0, end = closeOf(d);
+  const what = now ? `Estimated at ${whenText(now.time)} with the spot prices of Binance. ${old ? `${old} ${old === 1 ? "coin has" : "coins have"} no such price and ${old === 1 ? "keeps" : "keep"} the one from the ${end}. ` : ""}${isFirst(d) ? "" : `The last closed day is ${dShort(d.through)}: ${fUsd(d.equity)}.`}`
+    : `Prices from the ${end} (UTC). There is no estimate of now in this build.`;
+  return `${said ? `<p class="pv-line dk-note">${esc(said)}</p>` : ""}${isFirst(d) ? `<p class="pv-line dk-note">${esc(firstText(d))}</p>` : ""}<p class="pv-line dk-note">${esc(what)}</p>`;
 }
 
 function overview(box, d, signal) {
-  const x = asBook(d), now = nowOf(d), c = courseOf(d), end = dShort(d.through);
-  box.innerHTML = `${timeNote(d)}${figures(x, "dx-f", now ? { value: "Value, estimated", since: `since the end of ${end}` } : { value: `Value, end of ${end}`, day: "Last day", since: `on ${end}` })}${winBar(x)}
+  const x = asBook(d), now = nowOf(d), c = courseOf(d), end = closeOf(d);
+  box.innerHTML = `${timeNote(d)}${figures(x, "dx-f", now ? { value: "Value, estimated", since: `since the ${end}` } : { value: `Value, ${end}`, day: "Last day", since: isFirst(d) ? "costs of the purchase" : `on ${dShort(d.through)}` })}${winBar(x)}
     <section class="rs-card dk-course"><div class="dk-chart"></div>${line(`${c.now ? "The last point is the estimate of now. " : ""}Nothing before the start is filled in. The rule aims at no market exposure, so there is no benchmark.`)}</section>
     <div class="pv-two"><div class="pv-tab">${card("Money", splitBar(x), { meta: "simulated" })}${card("What to expect", line(TEXT.proof) + line(TEXT.faded))}</div>
-    ${card("Result", facts([["Closed parts", usd(d.realised)], ["Open positions", usd(d.open_result)], ["Funding", usd(d.funding)], ["Costs", usd(-d.costs)], ["Together", usd(d.equity - d.initial)]]), { cls: "dk-rule", meta: `closed days, to the end of ${end}`, info: "<p>Closed parts: price gains of everything that was sold or bought back, against the average entry. Open positions: the same for what is still held. Costs and funding stand apart, as in our other books.</p>" })}</div>
+    ${card("Result", facts([["Closed parts", usd(d.realised)], ["Open positions", usd(d.open_result)], ["Funding", usd(d.funding)], ["Costs", usd(-d.costs)], ["Together", usd(d.equity - d.initial)]]), { cls: "dk-rule", meta: isFirst(d) ? "at the purchase" : `closed days, to the ${end}`, info: "<p>Closed parts: price gains of everything that was sold or bought back, against the average entry. Open positions: the same for what is still held. Costs and funding stand apart, as in our other books.</p>" })}</div>
     ${card("The depot", facts([["Money", esc(TEXT.apart)], ["Rule", esc(TEXT.rule)], ["Decides", "Every day at 00:00 UTC, trades at 01:00 UTC"], ["Closed days", esc(TEXT.behind)], ["Estimate", esc(TEXT.now)], ["Trades", d.n_trades.toLocaleString("en-US")], ["Funding", `${received(d.funding)}, of it provisional: ${received(d.funding_provisional)}. ${esc(fundingText(d))}`]]), { cls: "dk-rule" })}`;
   returnChart($(".dk-chart", box), { x: c.dates, signal, label: "Return since the start", none: "The chart appears after the second day.", lines: [{ name: "Extra depot", values: c.value, color: "var(--text)", width: 2 }] });
 }
 
 function positions(box, d, signal) {
-  const now = nowOf(d), end = dShort(d.through), x = asBook(d), at = now && `${whenText(now.time)}, estimated`;
+  const now = nowOf(d), end = closeOf(d), x = asBook(d), at = now && `${whenText(now.time)}, estimated`;
   box.innerHTML = `${timeNote(d)}<div class="pv-tab"></div>${line("Entry is the average price paid. It moves when a position is added to, which can happen every day. Gains are before costs and funding.")}`;
   positionsTab($(".pv-tab", box), x, x, signal, {
-    head: positionHead(false, { day: now ? "today" : "last day", course: false }), note: (p) => (p.stale ? `price of ${end}` : ""),
-    extra: (p) => [["Price of", now && !p.stale ? at : `end of ${end}${now ? ", no spot price" : ""}`], ["Share set by the rule", fPct(Math.abs(p.share), 1)]],
+    head: positionHead(false, { day: now ? "today" : "last day", course: false }), note: (p) => (p.stale ? `price from the ${end}` : ""),
+    extra: (p) => [["Price of", now && !p.stale ? at : `${end}${now ? ", no spot price" : ""}`], ["Share set by the rule", fPct(Math.abs(p.share), 1)]],
   });
 }
 
@@ -129,7 +134,7 @@ function trades(box, d, signal) {
   const quiet = (d.small || []).filter((r) => !seen.has(r[0])).map((r) => line(`${dLong(r[0])}: ${smallText(d, r[0]).replace(/^and /, "")}.`)).join("");
   tradesTab(box, x, x, signal, {
     group: (t) => [tradeDay(t), smallText(d, t.time.slice(0, 10))].filter(Boolean).join(", "),
-    foot: `${quiet}${line(`${d.n_trades.toLocaleString("en-US")} trades since the start. ${listed === 300 ? "The newest 300" : `Those ${listed}`} that the rule decided itself, of a dollar or more, are listed. Every day all positions are also brought back to their shares, because prices have moved them. These small trades are added up beside the day. They are paid for like all others.`)}`,
+    foot: `${isFirst(d) ? line(firstText(d)) : ""}${quiet}${line(`${d.n_trades.toLocaleString("en-US")} trades since the start. ${listed === 300 ? "The newest 300" : `Those ${listed}`} that the rule decided itself, of a dollar or more, are listed. Every day all positions are also brought back to their shares, because prices have moved them. These small trades are added up beside the day. They are paid for like all others.`)}`,
   });
 }
 

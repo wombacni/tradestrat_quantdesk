@@ -175,17 +175,23 @@ def view(T: Tables, held: pd.DataFrame, true: dict, cfg: dict, now: pd.Timestamp
     """``book.json``, in the form of a book of the desk account (docs/DESK_ACCOUNT.md): the depot at
     the end of the last day, with every position's price, entry and profit, and the latest trades.
     It holds prices of Binance: only the private site may show it. Prices and quantities are those
-    of one coin, also where the contract is for a thousand."""
+    of one coin, also where the contract is for a thousand. On the day of the start, before its
+    table is there, ``through`` lies before it and the entries are provisional (book.first)."""
     start, end = pd.Timestamp(cfg["start"]) if cfg["start"] else None, T.days[-1] + DAY
     money = float(cfg["initial"])
     head = {"schema": SCHEMA, "id": "america", "name": cfg["name"], "generated": iso(now),
             "start": f"{start:%Y-%m-%d}" if start is not None else None, "initial": money}
-    if start is None or start > T.days[-1]:
+    if start is None or start > end:
         return {**head, "status": "waiting"}
-    c = book.run(T, held, start, money, true, cfg["rule"])
-    value, day = c.daily[-1][1], T.days[-1]
+    last, day = T.prices.loc[end], T.days[-1]
+    if start == end:
+        c = book.first(T, held, start, money, cfg["rule"])
+        value = c.cash + float((c.qty * last).sum())
+    else:
+        c = book.run(T, held, start, money, true, cfg["rule"])
+        value = c.daily[-1][1]
     before = c.daily[-2][1] if len(c.daily) > 1 else money
-    last, old, rows = T.prices.loc[end], T.prices.loc[day], []
+    old, rows, decided = T.prices.loc[day], [], held.loc[max(start, day)]
     for s in c.qty.index[c.qty != 0]:
         q, p, e, (coin, size) = c.qty[s], last[s], c.entry[s], unit(s)
         side = 1 if q > 0 else -1
@@ -194,7 +200,7 @@ def view(T: Tables, held: pd.DataFrame, true: dict, cfg: dict, now: pd.Timestamp
             "symbol": coin, "kind": "coin", "side": "long" if q > 0 else "short",
             "qty": _r(abs(q) * size, 8), "entry": _r(e["price"] / size, 12),
             "entry_date": e["date"], "price": _r(p / size, 12), "before": _r(old[s] / size, 12),
-            "value": _r(q * p, 2), "weight": _r(q * p / value), "share": _r(held.at[day, s]),
+            "value": _r(q * p, 2), "weight": _r(q * p / value), "share": _r(decided[s]),
             "today": _r(side * (p / base - 1)), "today_usd": _r(q * (p - base), 2),
             "pnl": _r(side * (p / e["price"] - 1)), "pnl_usd": _r(q * (p - e["price"]), 2)})
     rows.sort(key=lambda r: -abs(r["value"]))

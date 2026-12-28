@@ -63,6 +63,30 @@ def rate(true: dict, T: Tables, day: pd.Timestamp, coin: str, hour: int
     return first, None if month is None else month.get(at, 0.0)
 
 
+def first(T: Tables, held: pd.DataFrame, start: pd.Timestamp, money: float, cfg: dict) -> Course:
+    """The day of the start before its own table is there. The rule has decided at 00:00, so what it
+    buys is known, only the price of 01:00 is not: the one of 00:00 stands in for it. Provisional,
+    nothing of it is kept: with the first table ``run`` works the day out anew."""
+    c, book = Course(), Book("america", float(money))
+    price, w = T.prices.loc[start], held.loc[start]
+    spread = T.spread.ffill(limit=5).fillna(cfg["missing_half_spread_bp"] * 1e-4).loc[start]
+    c.money = (w * money).where(price.notna(), 0.0)
+    c.filled = start + FILL * H
+    want = {s: usd / price[s] for s, usd in c.money[c.money != 0].items()}
+    for r in book.rebalance({"depot": want}, price, f"{c.filled:%Y-%m-%dT%H:%M:%SZ}",
+                            lambda s: cfg["fee_bp"] * 1e-4 + spread[s], ""):
+        c.n_trades += int(r["value"] > 0.005)
+        r["why"] = why(w[r["symbol"]], 0.0)
+        if r["value"] >= LISTED:
+            c.trades.append(r)
+        elif r["value"] > 0.005:
+            n = c.small.setdefault(f"{start:%Y-%m-%d}", [0, 0.0, 0.0])
+            n[:] = n[0] + 1, n[1] + r["value"], n[2] + r["cost"]
+    c.qty = pd.Series(book.net(), dtype=float).reindex(held.columns).fillna(0.0)
+    c.cash, c.entry, c.costs = book.cash, book.entry, book.costs
+    return c
+
+
 def run(T: Tables, held: pd.DataFrame, start: pd.Timestamp, money: float, true: dict, cfg: dict
         ) -> Course:
     """From ``start`` (a day: decided at its 00:00, bought at its 01:00) to the last table."""
