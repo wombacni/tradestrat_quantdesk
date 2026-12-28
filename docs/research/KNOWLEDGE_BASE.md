@@ -203,8 +203,8 @@ From the two books on coin perpetuals (28 Dec 2026):
     liquid coins, a placebo, one signal left out at a time, a second person's code) and had -0.27 in 2025 and 2026. They test the code and the
     settings. The simple trend book looked worse in development and held: prefer the rule that also works in years and markets it was not built on.
 32. **Decide at several hours of the day.** The same trend rule had 0.63 decided once a day and 0.88 as four parts six hours apart: the luck of the hour averages out.
-33. **Look for the signal in data the others do not use.** Of twelve signals between coins, the eight from Binance alone failed together in 2025 and 2026; the two from
-    another exchange with other customers (Coinbase) held, and the same rule on Kraken did too. A second source of the same thesis is a better check than more probes on the first.
+33. **Look at the ranking, not only at the profit.** The book on American demand made 1.07 in its read while its score no longer ranked the coins (0.012 against 0.039, 0.003 in 2026): the
+    gain came from shorts in a falling market. Yearly rank correlations would have shown the fade in development. Put them into the plan of every book that ranks.
 34. **A high Sharpe ratio on carry says little about the years ahead.** Spot against perpetual had 3.2 in development, nearly all of it in one hot year, and lost against T-bills in the read.
 
 ### Drawdown rules: what the records say
@@ -629,7 +629,7 @@ Considered and never tested: Stacked book (index exposure through futures or a 2
 |---|---|---|---|---|---|
 | `xs_premia` | Market-neutral value, momentum and yield on 40 ETFs | pre-registered test | -0.42 [-1.19, 0.50] excess Sharpe (locked) | Tier C; criteria missed: 2, 3, 4, 5, 6, 7, 8; falsifier 2 met (negative development mean), falsifier 1 not met | no edge before costs |
 | `x_futures_premia_check` | Value, momentum and yield on futures (desk record quoted by the scan) (review team G, E) | exploratory | G: Sharpe 0.38, 0.15 at double cost, 1990 to March 2024. E: the same replication faded to 0.12 after October 2012. | G: fund futures trend plus carry, expect a diversifier. E: futures carry worth a test only after buying data,… | not a failure (measurement or open) |
-| `coin_premia` | American and Korean demand between coins (Coinbase, Upbit), and spot against perpetual en… | pre-registered test | 1.07 [-0.19, 2.35] Sharpe ratio of the America book on the locked years, after costs and funding | America: not shown by a narrow margin, but two thirds of the development figure held, a second exchange and a… | the sample cannot decide |
+| `coin_premia` | American and Korean demand between coins (Coinbase, Upbit), and spot against perpetual en… | pre-registered test | 1.07 [-0.19, 2.35] Sharpe ratio of the America book on the locked years, after costs and funding | America: not shown by a narrow margin, and the signal faded: rank correlation with the next five days 0.070 i… | the sample cannot decide |
 
 Considered and never tested: Country-only composite (value + momentum + yield, 19 country ETFs) (`idea_x1_04`: reject).
 
