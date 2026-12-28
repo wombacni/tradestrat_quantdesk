@@ -1,0 +1,67 @@
+# Market-neutral books from several signals (search of 28 Dec 2026, on the owner's request of that day).
+# Written BEFORE any return of these books was computed. Signs and windows come from the publications named, not from a fit.
+# Nearest entries: ff_t2, xs_premia, x_futures_premia_check (one signal at a time), crypto_map B4, crypto_models (long only).
+# New here: basis momentum, skewness, hedging pressure, value and seasonality on futures; the short side of coins on
+# perpetuals as a book; signals held together, trading only beyond a band.
+futures:
+  design: ["1980-01-01", "2012-12-31"]     # signs are fixed; the construction may be looked at here only
+  check: ["2013-01-01", "2021-12-31"]      # looked at after the construction is fixed
+  locked: ["2022-01-01", "2025-09-30"]     # one read, after a frozen plan
+  lag: 2                                   # signal to the close of d, fill at the close of d+1, earns from d+2
+  decide: W-WED                            # four weekly tranches of a monthly holding time
+  tranches: 4
+  target_vol: 0.10
+  cost_bp_side: {equity: 2, bond: 2, fx: 2, metals: 5, energy: 5, ags: 8}
+  # Bonds by the protocol's rule (one tick plus fee, section 3); 2 bp for all was several ticks for short bonds. Set on
+  # 28 Dec 2026 after the first look at the design years; every table shows the flat 2 bp as well.
+  cost_bond_bp: {US2: 0.5, US5: 0.9, US10: 1.6, US20: 2.8, SHATZ: 0.6, BOBL: 1.0, BUND: 0.9, GILT: 1.2, JGB: 0.8,
+                 CAD10: 1.0, BTP: 1.0, OAT: 1.0, KR3: 1.1, KR10: 1.0, CH10: 2.0}
+  band: 0.5                                # trade a market only when it is off target by half a mean position
+  markets:
+    equity: [SP500, NASDAQ, DAX, FTSE100, CAC, IBEX, OMX, AEX, HANG, NIKKEI, TOPIX, KOSPI, SMI, FTSECHINAA, MSCISING, RUSSELL]
+    bond: [US2, US5, US10, US20, SHATZ, BOBL, BUND, GILT, JGB, CAD10, BTP, OAT, KR3, KR10, CH10]
+    fx: [AUD, CAD, CHF, EUR, GBP, JPY, MXP, NZD, NOK, SEK, BRE, ZAR, PLN, CZK]
+    metals: [GOLD, SILVER, COPPER, PLAT, PALLAD]
+    energy: [CRUDE_W, BRENT_W, GAS_US, HEATOIL, GASOILINE, GASOIL]
+    ags: [CORN, WHEAT, REDWHEAT, SOYBEAN, SOYMEAL, SOYOIL, SUGAR11, COTTON2, COCOA, COFFEE, ROBUSTA, LEANHOG, LIVECOW, FEEDCOW, CANOLA]
+  signals:                                 # group: all commodities are one group for sorts between markets
+    carry: Koijen, Moskowitz, Pedersen, Vrugt 2018; annualised slope of the curve, 12 months averaged in commodities
+    mom: Asness, Moskowitz, Pedersen 2013; past 12 months without the last, between markets
+    trend: Moskowitz, Ooi, Pedersen 2012; own past 1, 3 and 12 months over own volatility (not market neutral)
+    bmom: Boons, Prado 2019; 12-month return of the near contract less that of the next contract
+    skew: Fernandez-Perez, Frijns, Fuertes, Miffre 2018; minus the skewness of 12 months of daily returns
+    value: Asness, Moskowitz, Pedersen 2013; minus the past 5-year return
+    season: Keloharju, Linnainmaa, Nyberg 2016; mean return of the coming calendar month in up to 10 earlier years
+    hedge: Basu, Miffre 2013; commercials' net short share of open interest, 52 weeks (CFTC)
+crypto:
+  design: ["2021-01-01", "2024-12-31"]     # NOT blind: the map and the models read these years
+  locked: ["2025-01-01", "2026-12-24"]     # one read, after a frozen plan
+  decide_hour: 0                           # signal at 00:00 UTC, fill at the close of the bar that ends 01:00
+  fee_bp_side: 5                           # taker, perpetuals; plus the measured half-spread; funding paid and received
+  universe: {top: 60, median_days: 30, least_usd_day: 10000000, least_days: 60}
+  signals:
+    funding: minus the mean funding of 7 days (carry; crypto_map B4)
+    mom: 28-day return over volatility, last day left out (Liu, Tsyvinski, Wu 2022)
+    lowvol: minus the 30-day deviation (Ang and others 2006 for shares)
+    max: minus the largest daily gain of 28 days (Bali, Cakici, Whitelaw 2011)
+    crowd: minus the ratio of accounts long to short (crypto_map B4)
+    top: top traders' ratio over that of all accounts (crypto_map B4)
+    oi: minus the 7-day growth of open interest (crowding)
+    flow: taker purchases less sales over volume, 7 days (crypto_map B1)
+  young:                                   # written before the first look, 28 Dec 2026
+    reason: insiders and early holders sell after a listing (Ritter 1991 for shares; Momtaz 2020 for coins)
+    first_day: 7                           # days after the first bar of the perpetual
+    last_day: 90
+    new_coin_days: 180                     # variant "new coin": first spot bar at most this long ago, or no spot at all
+    least_names: 3                         # below it the book is flat
+    most_a_name: 0.10
+  trend:                                   # written before the first look, 28 Dec 2026
+    reason: Moskowitz, Ooi, Pedersen 2012; Liu, Tsyvinski 2021 for coins; long and short, funding charged
+    days: [7, 14, 28, 56, 112]             # mean of the five signs, no choice among them
+    vol_target: 0.20
+  final:                                   # the two books as they go into the plan (28 Dec 2026, before any 2025 price)
+    hours: [0, 6, 12, 18]                  # four equal parts, decided at these hours, each filled one hour later
+    vol_target: 0.15                       # by the part's own trailing volatility
+    vol_span: 60
+    vol_least: 40
+    most_gross: 3.0
