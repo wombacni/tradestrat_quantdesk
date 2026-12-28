@@ -71,7 +71,10 @@ def entry(**kw):
 
 
 @pytest.mark.parametrize("kw, expected", [
-    ({}, "failed"),
+    ({}, "faded"),
+    ({"failure_class": "decay"}, "faded"),
+    ({"failure_class": "no_gross_edge"}, "failed"),
+    ({"failure_class": "low_power", "interesting": "Held up. Missing: months."}, "promising"),
     ({"failure_class": "low_power"}, "open"),
     ({"failure_class": "none"}, "measured"),
     ({"status": "in_progress", "failure_class": "none"}, "running"),

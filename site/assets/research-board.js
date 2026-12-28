@@ -20,8 +20,8 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 function leadHtml(lab, strats, nVar, found) {
   const best = closestOf(strats)[0];
   // every test of the desk counts, also those without a strategy page; without the list the strategies alone
-  const n = tested(found).length, passed = found?.counts.passed || 0;
-  const h1 = n ? `${n} tests so far, ${passed ? `${passed} passed` : "none has passed"}.` : headlineOf(strats, nVar).h1;
+  const n = tested(found).length, passed = found?.counts.passed || 0, hope = found?.counts.promising || 0;
+  const h1 = n ? `${n} tests so far, ${passed ? `${passed} passed` : "none has passed"}${hope ? `, ${hope} ${hope === 1 ? "looks" : "look"} interesting` : ""}.` : headlineOf(strats, nVar).h1;
   const href = n ? "#/research/tests" : best ? toStrategy(best.s.id) : LIST;
   const facts = factsOf(lab);
   // the newest result of all, also of a test without a strategy page

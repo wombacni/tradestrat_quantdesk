@@ -26,7 +26,9 @@ So for a new result:
    cannot stay invisible unnoticed.
 
 The site's word for the outcome follows from `status` and `failure_class` (`outcome()` in `quantdesk/findings.py`):
-*Not decidable* for `low_power` and `not_testable`, *Measurement* for `none`, *Not tested* for ideas, *Running* for
+*Interesting, not proven* where the entry has the field `interesting` (three conditions,
+`research/KNOWLEDGE_BASE.md`, section 2), *Not decidable* for `low_power` and `not_testable`, *Faded or too costly* for
+`decay` and `costs`, *Measurement* for `none`, *Not tested* for ideas, *Running* for
 `in_progress`, *Passed* only where the verdict says so, and *No gain shown* for every other reason. The data files hold
 statistics and sentences from committed pages only, never a series.
 

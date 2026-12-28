@@ -72,6 +72,7 @@ Main reason each finished test did not pass (records and pre-registered tests; o
 | How was it judged? | `verdict` (test result and audit advice, or tier and criteria missed) |
 | What came out, in plain words? | `plain` (one or two sentences for the owner; the site shows it first) |
 | Why did it fail, in one word? | `failure_class` (section 7) |
+| Is it worth watching although unproven, why, and what is missing? | `interesting` (only where the conditions below hold) |
 | Is its later period still untouched? | `locked_read` |
 | How many settings were looked at? | `trials` |
 | What would make a retest worth it? | `reopen_if` |
@@ -83,6 +84,12 @@ computed by the audit or a review team without pre-registration; treat it as a h
 it looked at is no longer unseen for that idea. `evidence`: a research line that read the literature and the data and
 ran no backtest. `idea`: considered from the literature, never tested. `removed`: an early strategy that left no
 record.
+
+**Interesting, not proven (`interesting`).** Not a pass and no advice to trade. An entry gets the field only when all three hold:
+(1) after costs it was ahead of its yardstick in the years it was built on and in the years after; (2) none of its own
+pre-registered falsifiers was met; (3) nothing known explains the gain away: it has not faded, does not hang on one
+episode, does not live on a price nobody gets, and a simpler rule does not do the same, so only the short sample is
+missing (`failure_class: low_power`). `check` tests what a machine can test. The field goes when later months break the first condition.
 
 **To add an entry:** copy a neighbour in the same group of the data file, fill every field from the result files,
 with a `plain` sentence (the entry is what the site shows, [`../RESULTS.md`](../RESULTS.md), "How a result gets onto the
