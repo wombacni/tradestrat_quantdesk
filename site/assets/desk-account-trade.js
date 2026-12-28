@@ -8,7 +8,7 @@ import { loadDeskAccount } from "./market-data.js";
 import { loadNames, nameOf } from "./tickers.js";
 import { PAPER_TAG } from "./paper-data.js";
 import {
-  SIDES, KINDS, cleanSymbol, cleanUsd, problemsOf, issueUrl, ownBook, waitingOf, kindOf, loadKinds, kindInNames, roomOf, nameFor, fUsd,
+  SIDES, KINDS, cleanSymbol, cleanUsd, problemsOf, issueUrl, ownBook, waitingOf, kindOf, loadKinds, kindInNames, roomOf, nameFor, fUsd, guesses,
 } from "./desk-account-data.js";
 import { segHtml, bindSeg, waitingRow } from "./desk-account-kit.js";
 
@@ -23,7 +23,7 @@ function formHtml(t, held) {
     <div class="dt-held" role="group" aria-label="Position to close">${held.map((p) => `<button type="button" class="pill" data-held="${esc(p.symbol)}" aria-pressed="false"><b class="mono">${esc(p.symbol)}</b><span class="mono">${fUsd(p.value)}</span></button>`).join("")}</div>
     <div class="dt-kind">${segHtml(KINDS, t.kind, "Kind")}</div>
     <div class="dt-f dt-symbol"><label for="dt-s">Symbol</label>
-      <input id="dt-s" class="mono" type="text" value="${esc(t.symbol)}" placeholder="NVDA" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="16" aria-describedby="dt-sh"><p class="dt-h" id="dt-sh" role="status"></p></div>
+      <input id="dt-s" class="mono" type="text" value="${esc(t.symbol)}" placeholder="NVDA" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="16" aria-describedby="dt-sh"><p class="dt-h" id="dt-sh" role="status"></p><div class="dt-quick dt-near" role="group" aria-label="Did you mean" hidden></div></div>
     <div class="dt-f dt-usd"><label for="dt-u">Amount in dollars</label>
       <input id="dt-u" class="mono" type="text" inputmode="numeric" placeholder="1500" autocomplete="off" enterkeyhint="done" maxlength="12" aria-describedby="dt-uh"><div class="dt-quick" role="group" aria-label="Common amounts">${QUICK.map((v) => `<button type="button" class="pill mono" data-usd="${v}">${fUsd(v)}</button>`).join("")}</div><p class="dt-h" id="dt-uh" role="status"></p></div>
     <p class="say dt-say" aria-live="polite"></p>
@@ -45,6 +45,7 @@ function mount(el, t, d, ctx) {
   if (t.side === "close" && !held.length) t.side = "buy";
   el.innerHTML = `<div class="dt">${formHtml(t, held)}<div class="dt-by">${sideHtml(own)}</div></div>`;
   const form = $(".dt-form", el), sym = $("#dt-s", el), usd = $("#dt-u", el), send = $(".dt-send", el);
+  let sure = ""; // a symbol nobody here knows, sent all the same: a second press on Send means it
   let tried = false; // errors speak up only after the first attempt to send
   const now = () => ({ ...t, symbol: sym.value, usd: usd.value });
   const hint = (id, text, bad) => { const p = $(id, el); p.textContent = text; p.classList.toggle("bad", !!bad); };
@@ -61,7 +62,11 @@ function mount(el, t, d, ctx) {
     // what the symbol stands for, so that a typing error is seen before it is sent
     const known = kindInNames(s), other = x.kind === "coin" ? ["stock", "etf"].includes(known) : known === "crypto";
     const name = pos ? nameFor({ ...pos, book: own }) : other ? "" : nameOf(s);
-    if (tried && wrong.symbol) hint("#dt-sh", wrong.symbol, true);
+    const near = closing ? [] : guesses(x.symbol, x.kind), box = $(".dt-near", el);
+    if (near.length && !(s && sure === s)) wrong.symbol = `${String(x.symbol).trim().toUpperCase()} is not known here. Did you mean ${near.length > 1 ? "one of these" : "this"}?`;
+    box.hidden = !near.length;
+    box.innerHTML = near.map((n) => `<button type="button" class="pill" data-near="${esc(n.symbol)}"><b class="mono">${esc(n.symbol)}</b>${n.name ? ` ${esc(n.name)}` : ""}</button>`).join("");
+    if ((tried || near.length) && wrong.symbol) hint("#dt-sh", wrong.symbol, tried);
     else if (!s) hint("#dt-sh", x.kind === "stock" ? "US stocks and funds such as SPY." : "The short name, for example BTC.");
     else if (other && !pos) hint("#dt-sh", `${s} is known here as ${known === "crypto" ? "a coin" : "a stock or fund"}: ${nameOf(s)}. Is ${word(KINDS, x.kind)} right?`);
     else hint("#dt-sh", [name || "No name on file: please check the spelling.", pos ? `Held now: ${fUsd(pos.value)}.` : x.side === "sell" && own ? "Not held: selling opens a short position." : ""].filter(Boolean).join(" · "));
@@ -83,6 +88,7 @@ function mount(el, t, d, ctx) {
     const wrong = update();
     if (wrong.symbol || wrong.usd) {
       e?.preventDefault();
+      if (!wrong.usd) sure = cleanSymbol(sym.value, t.kind);
       if (t.side !== "close") (wrong.symbol ? sym : usd).focus();
       return;
     }
@@ -97,6 +103,8 @@ function mount(el, t, d, ctx) {
   }, { signal });
   form.addEventListener("input", () => { $(".dt-done", el).hidden = true; update(); }, { signal });
   form.addEventListener("click", (e) => {
+    const near = e.target.closest("[data-near]");
+    if (near) { sym.value = near.dataset.near; $(".dt-done", el).hidden = true; update(); return; }
     const h = e.target.closest("[data-held]"), q = e.target.closest("[data-usd]");
     if (h) { sym.value = h.dataset.held; t.kind = kindOf(held.find((p) => p.symbol === sym.value), d, kindInNames); }
     if (q) usd.value = q.dataset.usd;
