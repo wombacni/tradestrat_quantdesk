@@ -10,7 +10,7 @@ needed_for: [cr_delisting_short]
 point_in_time: The hour of the notice is the value itself. Notices are sometimes amended the same day (12 August 2024, VGX added); the later hour then counts for the added coin.
 dead_names: Yes by construction. Completeness is checked against the spot pairs that end in ext/crypto_archive; a pair that ends without a notice found is listed as missing, renamed coins are named as such.
 second_source: Two independent reports for each notice, and the last trading day in the archive
-status: approved
+status: loaded
 decision: >-
   Approved (head, 28 December 2026): facts only, by hand, a few dozen single pages, no files loaded. A site is used only if its robots.txt and terms, read before the first page, do
   not forbid it; a site that refuses is left out. The list of events starts from the pairs that ended in the archive, not from what the press reported, so that quiet cases are not

@@ -34,7 +34,10 @@ The table uses the coin list of the development, as in the plan.
 - **Side:** both faded alike. The long third gained 0.18 of a daily deviation in five days in 2021 and 0.02 in 2024, the short third 0.12 and 0.02.
 - **Horizon:** the next day faded first (0.033 to 0.006); at twenty days 0.103 to 0.032.
 - **Kraken:** the same parts there are weaker (both 0.014, t 1.8) and near zero in 2024 (-0.008).
-- **Caution:** even the fall of the whole score inside these years is not proven (t -1.1). Of about 70 slopes looked at, a handful pass t 2, which is what chance gives. What the parts did in 2025 and 2026 was not looked at.
+- **Caution:** even the fall of the whole score inside these years is not proven (t -1.1). Of about 70 slopes looked at, a handful pass t 2, which is what chance gives.
+
+**Correction (head, 28 December 2026): the parts are on record for 2025 and 2026, and I had overlooked it.** The volume share alone stands in `results/coin_premia/result.json` (`us_share`: Sharpe 0.41, 5.8% a year, largest loss -21%, against 1.07, 12.9% and -11% for `America`), and `why_weaker.py` had printed the parts. Run again
+unchanged ([output](../notes/crypto-r01_why_weaker.txt)), next five days, 2025 and 2026 together: volume share 0.005 (t 0.4), price gap 0.015 (t 1.4), both 0.012 (t 1.1). So **after 2024 it was the volume share that stopped ranking**, and the form the older years suggest did worse on the only later years there are.
 
 ## Why: four reasons checked, none explains it
 
@@ -47,7 +50,8 @@ The table uses the coin list of the development, as in the plan.
 
 Past returns, volume jumps, funding, momentum and low volatility do not explain the score either (0.024 to 0.029 left of 0.036).
 
-**Conclusion: `America` cannot honestly be refined.** "Volume share alone" is the only form the figures suggest, and it would be a setting picked on the years that show it, with no reason and no unread sample.
+**Conclusion: `America` cannot honestly be refined.** "Volume share alone" is the only form the figures suggest, and it would be a setting picked on the years that show it, with no reason and no unread sample. In 2025 and 2026 it did worse than the unchanged rule.
+Only days to come can judge: plan [`coin_america_forward`](../../../../next-level/prereg/coin_america_forward.md).
 
 ## What is unread
 
@@ -58,8 +62,7 @@ Past returns, volume jumps, funding, momentum and low volatility do not explain 
 | Flows of the funds | No source open to automated reading. The scout's best excerpt: flows follow the price (0.54) and say nothing of the next five days (0.03) |
 | Months to come | A rank correlation of 0.040 shows in one year, 0.020 in four, 0.012 (2025 and 2026) in about eleven |
 
-**Terms of Coinbase:** the page refused (403) and was not worked around. The interface's own documentation says that use of the data means agreeing to those terms. The stored candles, on which `America` rests, were fetched under terms nobody here has read. Nothing more should be
-fetched there until the owner has read them. The data engineer's report also says that Gemini's agreement counts as accepted by use; he made 13 requests there, which should not be repeated without the owner's word.
+**Terms of Coinbase and Gemini:** cleared by the owner on 28 December 2026: he read them himself; private use for research is allowed, raw data is never committed (`data/coin_exchanges.md`). For every other site the rule stands: terms first, and where use counts as consent, the owner decides.
 
 ## Ideas and decisions
 
@@ -79,14 +82,36 @@ What is left without the ten best days is a figure of performance. For the new i
 (LT07, LT36: another setting, and the published history charges no funding and fills at the signal's price); shorts before token unlocks (no free source that shows what was known when; against similar coins the fall is 2.6% for established ones); new perpetuals sold short
 (on record, 0.31); buying after forced closings (the evidence speaks against it); supply growth (139 coins, not as known at the time, terms with the owner); a rule on fund flows.
 
+## Conditions of the test (head, gate 1)
+
+(a) The list of events comes from the spot pairs that ended in the archive; notices are then found for each, missing ones counted; the table is closed with its hash before a price of an event of 2025 or 2026 is opened.
+(b) The claim is the lead over matched coins shorted on the same days; the plain short and the short against Bitcoin stand beside it. (c) The unit is the notice. (d) Funding, spread, squeezes and forced closing are in the headline.
+(e) Events without a contract open to new positions at entry are out by rule, and counted. (f) One account rule fixed beforehand; twice the size as arithmetic. (g) Power for the lead over matched coins; if the read cannot decide, tell the head before the freeze.
+(h) One form; the 13 events to 2024 serve the code path and the spread of outcomes.
+
 ## Plan of each screen
+
+No screen in this round. The test has its own plan: `docs/research/next-level/prereg/cr_delisting_short.md`.
 
 ## Results
 
 ## The skeptic
 
+Full note: [`crypto-r01_skeptic_plan.md`](../notes/crypto-r01_skeptic_plan.md).
+
+**Delisting short: not put forward for the freeze.** Coins that lost more than 30% in two days without any notice went on trailing their five nearest coins by 5.4% in four days (2022 to 2024, error 1.9, five collapses left out; 9.3% with them). Seven of the 12 known events had fallen that much, and their matches 21 points less. The lead over
+matched coins would therefore show the fall and not the notice. Against equally deep falls the read sees 11% at 80% power; the vendor's figure leaves about 10% if it holds in full (found in about 70 of 100 cases) and 2% if half of it does (11 of 100). New notices alone need ten years or more to show 5% (twenty and more with the yardstick's own error). My first planning figure of 5.5% overlooked this.
+Also on the way: Binance closes the perpetual mostly four to seven days after the notice, so 55 coins in 18 notices could be held for 3.9 days on average, not six; for 81 of 88 coins a tag or a vote had made the risk public weeks before; the vendor's sample is largely the same notices.
+
+**Forward plan of `America`:** three faults mended (branches of the second form, missing data, one pinned function for the ranking), and one found by myself while mending: 12 to 27% of the universe never had a pair at Coinbase, so the first limit for missing candles would have blocked every look. A second reading asked for four more repairs (one data rule, checked by the program before any figure; one program for ranking and money; a fixed list of perpetuals; a guard against early looks); all are in.
+
 ## The recomputation
 
+None: nothing was run that needs one. The figures of `coin_premia` to 2024 were reproduced twice (`what_faded_checks.py`, `forward_ic.py`), and 2,771 stored candles of December 2024 equal a new download exactly.
+
 ## What the next round should do
+
+A hint, not a card: deep falls in small coins go on. It was seen in a skeptic's check, on 66 to 82 coin-days, among several cuts; the coin map had something like it on record (K2, the day's worst three small coins -45 bp the next day, -62 bp in three, one of them left the set). It would need its own card with a payer, and counting of how many such falls
+2025 and 2026 hold.
 
 ## Feedback of the head

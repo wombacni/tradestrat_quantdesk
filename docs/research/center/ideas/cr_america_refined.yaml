@@ -16,8 +16,7 @@ data: >-
   on the error of the daily rank correlation (0.0083 over 3.7 years), one year shows 0.040, four years 0.020, and the 0.012 of 2025 and 2026 would take about eleven years.
 status: rejected
 decision: >-
-  No reason found explains the fade, and no unread sample can judge a new form (head, 28 December 2026). What the diagnosis leaves: the price gap has hardly ranked coins since 2022,
-  the volume share did (0.038, t 4.0, no fall to 2024 that can be told from chance). If that still holds, about one year of months to come would show it. Whether a frozen form is
-  written down and watched is the owner's decision, after he has read Coinbase's terms.
+  Rejected as a test on the past (head, 28 December 2026): no reason found explains the fade, no unread sample can judge a new form, and the volume share alone did worse than the
+  unchanged rule in 2025 and 2026 (0.41 against 1.07). Its successor is the forward plan `coin_america_forward`.
 kb:
 date: 2026-12-28
