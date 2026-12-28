@@ -1,0 +1,57 @@
+id: ml_setting_persistence
+title: Does choosing a rule's look-back from past data beat holding all look-backs at once
+family: method
+group: followups
+status: preregistered
+asset_class: US industries, countries, US factors, futures (published portfolios and contracts)
+horizon: months
+period: 1926-07 to 2021-12, choices from 1941 on
+tested_on: '2026-12-28'
+idea: >-
+  Two rules (relative strength, own trend) with seven look-backs from 1 to 24 months in 14 groups of markets. Each year take the look-back that was best over the last ten years, or hold all seven in equal parts. Beside it: a fresh choice
+  against the choice made ten years earlier.
+idea_source: >-
+  Head of research, 28 Dec 2026, from the owner's preference for settings that are estimated anew. Etienne et al. 2025 (arXiv 2510.23150), Levy and Lopes 2021 (arXiv 2106.08420), both read in parts; Vojtko and Padysak 2019 (Quantpedia).
+reason: >-
+  A choice can beat the average only if the ranking of the settings lasts by more than the smoothing the choice gives up. The desk's own figures compared choosing with a setting picked in hindsight.
+data: ext/french (49 industries, T-bill), ext/jkp (21 country markets, 153 US factors), ext/futures_proxies (49 futures markets)
+data_read:
+- ext/french, ext/jkp, ext/futures_proxies | 1926-07-01 to 2021-12-31 | development, read once by this test; not blind, trend had been read on most of them
+locked_read: none; nothing after 2021 was read
+benchmark: the average of all seven settings of the same rule on the same markets and months
+no_record: "A comparison of two ways to set a rule, without a strategy of its own."
+headline:
+  metric: Sharpe ratio, yearly choice minus average of all settings, net, mean over groups held alone
+  value: -0.053
+  lo: -0.113
+  hi: 0.007
+plain: >-
+  For a rule's look-back, hold all settings at once instead of picking the best of the past ten years: within a group of markets picking brought no gain worth having. Whether fresh estimates beat old ones stays open.
+result: >-
+  Yearly choice minus average: -0.053 Sharpe (-0.113 to 0.007), second version -0.041 (-0.098 to 0.016); at double cost -0.043 (-0.098 to 0.011). About half a point a year at a swing of 10%. Fresh choice minus ten-year-old choice:
+  +0.018 (-0.061 to 0.097), second version +0.036 (-0.021 to 0.092). The choice came out 0.05 better than a typical single setting (-0.005 to 0.104), but holding all seven was worth 0.10. The leave-out estimates lie between -0.064 and -0.041.
+  All groups in one book, looked at afterwards: choice +0.03 (-0.06 to 0.12), largest loss 18% against 25% for the average.
+verdict: >-
+  Take the average, inside a group of markets: a gain of 0.05 Sharpe or more from choosing is ruled out on average over the groups. Not shown that choosing is worse. Not shown that a fresh choice beats an old one, and up to 0.10 stays
+  possible. Open for all groups held together. No tier (measurement).
+failure_class: no_better_than_simpler
+trials: 33
+reopen_if: >-
+  A test of the joint book of all groups would be a new question with its own plan. Other settings (volatility windows, weights between rules), faster ways of choosing, or years after 2021.
+notes: >-
+  Two readings of one sentence of the plan (futures rows on Sundays dropped before or after computing returns) move the figures by more than the plan's tolerance, not the verdict; the second version's order is the better one. An end of the
+  interval may miss in up to 13% instead of 5% if all groups share one ranking. Without the five worst of 81 years the difference is about zero. Lesson 2 of the knowledge base compares with hindsight; the inventory of 18 comparisons is
+  on the round page. Closest entries: trend_restart, x_rs_smid_map, mom_rot_ndx100, x_rebuilt_books.
+config: config/research/ml_setting_persistence.yaml
+links:
+  prereg: docs/research/next-level/prereg/ml_setting_persistence.md
+  result: docs/research/next-level/results/ml_setting_persistence/RESULT.md
+  code: scripts/research/center/models/persistence
+sources:
+- docs/research/next-level/results/ml_setting_persistence/RESULT.md
+- docs/research/next-level/results/ml_setting_persistence/result.json
+- docs/research/next-level/prereg/ml_setting_persistence.md
+- docs/research/center/departments/models/rounds/models-r01.md
+- docs/research/center/departments/models/notes/models-r01_skeptic_result.md
+- docs/research/center/departments/models/notes/models-r01_checker.md
+- docs/research/next-level/registry.csv

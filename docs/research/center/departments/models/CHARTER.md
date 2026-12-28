@@ -10,8 +10,14 @@
 
 ## Current direction
 
-1. **Learn the decision, not the forecast:** weights with costs, bands and risk inside the objective, against the same signals with a fixed rule.
-2. **When does re-estimation help at all?** One clean measurement across the desk's existing rules: fixed settings, yearly choice, average of all settings, shrunk choice. This serves every department.
+**Owner's word, 28 December 2026 (goes before the points below):** he is looking for strategies with a high return. More swing is accepted if the return pays for it; swing alone is no reason to reject an idea.
+The measurement of round 1 is finished as planned. From round 2 on, the first card must be a rule that seeks a high return, stated in money a year with its largest loss beside the index.
+His paper books are not a subject of the department's research or criticism unless he asks.
+
+1. **Few inputs that seek a high return** (head, after round 1): three to ten mid-sized or small stocks picked by three to five signals that each have a reason, equal weights first, learned weights only beside them. Say first what the unread years from 2022 can show.
+   Round 1 (`ml_setting_persistence`): inside a group of markets the average of all look-backs is as good as last decade's best; whether fresh estimates beat old ones is open. No second measurement of that kind.
+   For every plan: data rules as ordered steps, and the checker's readings answered before the freeze.
+2. **Learn the decision, not the forecast:** weights with costs, bands and risk inside the objective, against the same signals with a fixed rule.
 3. **Few inputs, strong priors:** combinations of three to ten signals that each have a reason. No new search over hundreds.
 
 ## Data and traps

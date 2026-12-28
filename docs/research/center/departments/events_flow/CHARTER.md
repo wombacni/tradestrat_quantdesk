@@ -10,6 +10,11 @@
 
 ## Current direction
 
+**Round 1 (head, 28 December 2026; owner's word: focus on finding new, profitable strategies, high return, swing accepted).** A rule of **many short, independent bets** in mid-sized and small US stocks: something happens (a filing, a burst of volume, a gap), the price goes on or comes back over hours to a few days, and thousands
+of cases decide whether it pays after costs. Slow books of few names cannot be decided with the years at hand; this can. Minute bars and daily bars of S&P 400 and 600 members with dead names run from 2016, and **2022 on is unread** for them. His paper books are no subject.
+
+Then:
+
 1. **Events with a text.** The desk knows only that a filing came, not what it says. Which free source of filing text or headlines can be used under its terms, with the time it was known? A data question
    first. (No contact address is given to the SEC; sec.gov is not used.)
 2. **Forced sellers over weeks, not minutes:** index deletions, spin-offs, fund closures, tax selling, dividend cuts. Few events a year, so say first what the sample can show.

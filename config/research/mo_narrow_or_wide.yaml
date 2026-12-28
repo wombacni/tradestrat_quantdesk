@@ -1,0 +1,80 @@
+# What it costs and risks to hold only a few of the winners. Screen of the research center, round momentum-r01.
+# Plan: docs/research/center/departments/momentum/rounds/momentum-r01.md. Written before any return was computed.
+end: "2021-12-31"                       # cut in the loader; later years stay closed
+draws: 5000
+seed: 20261228
+number_rule: a name draws a uniform number when it enters the slice and keeps it until it leaves; a book holds the N highest
+horizons_years: [1, 3, 5, 10]
+places:
+  stocks:
+    data: S&P 500 members as loaded by scripts/research/best_stock/run.py
+    first: "2001-01-01"
+    apart: [["2001-01-01", "2015-12-31"], ["2016-01-01", "2021-12-31"]]
+    watch_months: 6
+    skip_months: 0
+    hold_months: 6                      # six starts, one set of random numbers for all; books: one start, and six parts left alone (headline)
+    lag_days: 1
+    slice: 0.10
+    names: [1, 3, 5, 10, 20]
+    cost_bp_side: 5
+    index: SPY                          # context, 2016 to 2021 only
+    cost_multiples: [0, 1, 2]
+  industries:
+    data: ext/french 49_industry_portfolios vw_returns_monthly
+    first: "1927-07-01"
+    apart: [["1963-07-01", "2021-12-31"]]
+    watch_months: 12
+    skip_months: 1
+    hold_months: 1
+    slice: 0.3333
+    names: [1, 3, 5]
+    cost_bp_side: 10
+    index: French Mkt-RF plus RF
+  countries:
+    data: ext/jkp all_countries_mkt_monthly_vw_cap, excess of the T-bill; the bill (French RF) is added back
+    first: "1987-01-01"
+    members: [usa, can, gbr, deu, fra, ita, esp, prt, nld, bel, che, aut, swe, nor, dnk, fin, irl, grc, aus, nzl, jpn, hkg, sgp, isr]
+    min_shares: 10                      # on the signal date
+    watch_months: 12
+    skip_months: 1
+    hold_months: 1
+    slice: 0.3333
+    names: [1, 3]
+    cost_bp_side: 10
+    # Changed on 28 December 2026 after the real run: the JKP region `developed` holds 20 to 22 countries without the US (found by the skeptic, checked by the quant:
+    # weight of the US 0.10 beside world_ex_us, 0.38 in `world`). `world` holds the US and also emerging markets. A corrected yardstick; no book depends on it.
+    index: ext/jkp all_regions_mkt_monthly_vw_cap, world
+reading:
+  growth_cost_points: 0.5
+  unlucky_tenth_less_money: 0.20
+  largest_loss_deeper_points: 5
+  arithmetic_within_share: 0.25
+  score_on: mean yearly return          # growth percentile beside it
+  joined_score: 1.645
+  single_place_score: 2.13
+  # tell_head_below_percentile: 20      struck on 28 December 2026 before any real figure (owner's word); not used
+dead_series: {table: by_reason_v1, match_days: 10, no_entry: 0.0}   # the whole table, by ticker and date; real, random and slice alike
+# Added on 28 December 2026 after the first real run (the quant found them; it raised the result, both sets of figures are on the round page): days on which the delisted
+# set behind stock_join shows a fall no holder had, a split or spin-off without its row. The return of the day counts as zero: earlier closes are scaled to that day's close.
+false_days:
+  - [CERN.dl, "2011-06-27", "2 for 1, distributed 24 June 2011"]
+  - [MRO.dl, "2011-07-01", "Marathon Petroleum spun off, 1 for 2, 30 June 2011"]
+  - [COG.dl, "2012-01-26", "2 for 1, distributed 25 January 2012"]
+  - [CERN.dl, "2013-07-01", "2 for 1, distributed 28 June 2013"]
+  - [VAR.dl, "2017-01-30", "Varex spun off, 0.4 for 1, 28 January 2017"]
+  - [TGNA.dl, "2017-06-01", "Cars.com spun off, 1 for 3, 31 May 2017"]
+  - [ARNC.dl, "2020-04-01", "old Arconic split in two, 1 April 2020"]
+checks:
+  redraw_every_date: true
+  slice_fifth: {stocks: 0.20}
+  double_cost: [stocks]
+  without_best_name: true               # real and random books alike
+sector_groups:                          # 49 industries, eight groups
+  consumer_goods: [Agric, Food, Soda, Beer, Smoke, Toys, Books, Hshld, Clths, Autos, Txtls]
+  shops_and_services: [Fun, PerSv, BusSv, Whlsl, Rtail, Meals, Trans]
+  health: [Hlth, MedEq, Drugs]
+  materials_and_building: [Chems, Rubbr, BldMt, Cnstr, Steel, Paper, Boxes, FabPr]
+  machines_and_defence: [Mach, ElcEq, Aero, Ships, Guns, LabEq]
+  mining_energy_utilities: [Gold, Mines, Coal, Oil, Util]
+  technology_and_telephone: [Telcm, Hardw, Softw, Chips]
+  finance_and_other: [Banks, Insur, RlEst, Fin, Other]

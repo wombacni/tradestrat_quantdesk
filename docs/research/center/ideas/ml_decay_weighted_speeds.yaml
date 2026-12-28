@@ -1,0 +1,19 @@
+id: ml_decay_weighted_speeds
+department: models
+title: Weight trend speeds by how long each signal lasts
+thesis: >
+  Trade part of the way towards a target in which slow signals count more, because a position taken on them stays right for longer. Weights follow from the measured decay of each signal, not from its past
+  profit. Rival: equal weights on the same speeds with the trading speed set in the same way.
+who_pays: Whoever pays the trend premium in futures; in the desk's records it nearly vanished after mid-2013.
+source: Garleanu and Pedersen, Dynamic Trading with Predictable Returns and Transaction Costs, early version, https://web-docs.stern.nyu.edu/volatility/docs/Lasse.pdf (parts, scout B; Sharpe 0.54 against 0.44, commodity futures 1996 to 2009, in sample, quadratic costs)
+nearest: [xa_trend, trend_restart, crypto_trend_slow]
+new: Weights from the decay of the signal, which can be measured better than its profit. The desk only used equal weights over speeds.
+data: >
+  ext/futures_proxies to 2021, about 45 years, one book. Smallest difference seen at 80%: about 0.12 Sharpe (2.8 x 0.3 / root of 45; the gap of 0.3 of the book's own swing is an assumption, not measured).
+  Expected 0.05 at most: half of an in-sample +0.10 that was found under price impact, which a private investor does not have. Not decidable.
+status: rejected
+decision: >-
+  0.12 Sharpe needed, 0.05 at most expected, from one in-sample figure under price impact that a private investor does not have; and it would lead to a futures trend book, which the
+  owner closed.
+kb:
+date: 2026-12-28

@@ -1,0 +1,21 @@
+id: ml_band_or_learned_cost
+department: models
+title: Is it learning, or just trading less? A fixed no-trade band against costs inside the fit
+thesis: >
+  Tilt the market towards size, value and 12-month strength. Cross two choices: coefficients fitted yearly with or without costs, and no band against a fixed band. If the band alone gives the gain, the
+  whole direction of learning the decision reduces to "trade less" for a private investor.
+who_pays: The premia of the three signals, which have shrunk since publication; the band itself earns nothing, it saves cost.
+source: >
+  Brandt, Santa-Clara, Valkanov, Parametric Portfolio Policies, author copy 2007, https://rady.ucsd.edu/_files/faculty-research/valkanov/parametric-portfolio.pdf (parts, scout B: band +4.1 points a year of
+  certainty equivalent, costs in the fit +0.6 to +0.7, US stocks 1974 to 2002); Chen and Velikov 2020, FEDS 2020-039 (parts, scout B: about 8 bp a month left after publication and 2005)
+nearest: [learned_weights_v2, ndx_leaders, x_rs_short_models]
+new: Same signals on both sides, so that learning and trading less are measured apart. The untested idea N17 (LT15) was run once as SW15 on 3.5 years and lost.
+data: >
+  ext/french size, value and momentum portfolios 1963 to 2021, monthly. At 5 bp a side, turning over the whole book once a month costs 0.6% a year, which bounds the saving. Smallest difference seen at 80%: about
+  0.7 points a year (2.8 x 2% / root of 58 years; the 2% gap between the two books is an assumption, not measured). Expected 0.1 to 0.3. Not decidable for slow signals; fast signals died before costs or on costs.
+status: rejected
+decision: >-
+  At 5 basis points the whole saving is smaller than the smallest visible difference (0.1 to 0.3 expected, 0.7 needed). Reopen for a rule with high turnover that earns something
+  before costs.
+kb:
+date: 2026-12-28

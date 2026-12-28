@@ -1,6 +1,6 @@
 # Other coin exchanges: Coinbase, Upbit, Bybit, Hyperliquid, Deribit
 
-Fetched 28 December 2026 through the public market-data interfaces, no key, below the stated rates. Private research; never committed, not to be republished. The terms of Coinbase, Upbit, Bybit and Hyperliquid were **not read**; Deribit's allow personal use
+Fetched 28 December 2026 through the public market-data interfaces, no key, below the stated rates. Private research; never committed, not to be republished. **Coinbase and Gemini: the owner read the terms himself and says that private use for research is allowed (28 December 2026, in chat); no redistribution.** The terms of Upbit, Bybit and Hyperliquid were **not read**; Deribit's allow personal use
 (earlier note in `search/areas/crypto_other.md`). Code: `scripts/research/coin_premia/fetch_*.py`. Every folder has a `provenance.jsonl` unless noted.
 
 | Folder in `ext/` | What | Span | Dead coins |

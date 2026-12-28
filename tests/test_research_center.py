@@ -35,6 +35,8 @@ def desk(tmp_path):
     for kind in ("ideas", "data_requests"):
         for p in (tmp_path / rc.CENTER / kind).glob("*.yaml"):
             p.unlink()
+    for p in (tmp_path / rc.CENTER / "departments").glob("*/rounds/*.md"):
+        p.unlink()                                  # pages of real rounds
     return tmp_path
 
 

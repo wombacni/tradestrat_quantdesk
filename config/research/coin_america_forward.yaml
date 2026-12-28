@@ -1,0 +1,15 @@
+# Settings of the plan coin_america_forward. The rule itself is config/research/coin_premia.yaml, unchanged.
+parent: coin_premia
+forms:
+  unchanged: the score of `America` as frozen in coin_premia (price gap 3 days, volume share 7 against 60 days, ranked, summed)
+  share_alone: the volume share alone, same book
+primary: unchanged
+horizon_days: 5
+looks:
+  first: {to: "2027-12-31", success_t: 3.29, stop_if_rank_correlation_at_or_below: 0.0}
+  last: {to: "2030-12-31", success_t: 1.65}
+newey_west_lags: 10
+fees_bp_side: [5, 10, 25]
+better_form: {p: 0.05, money_difference_above_zero_at_bp: [5, 10], largest_loss_at_most_times: 1.25}
+enough_data: {least_coins: 20, share_of_days: 0.9}
+ends_early_least_days: 365
