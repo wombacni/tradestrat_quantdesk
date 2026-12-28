@@ -1,6 +1,6 @@
 # Written by scripts/research_center.py (start, stage, close). The head of research
 # changes `parallel` and `queue` by hand. Guide: docs/research/center/README.md
-parallel: 3
+parallel: 2
 queue:
 - crypto
 - momentum
