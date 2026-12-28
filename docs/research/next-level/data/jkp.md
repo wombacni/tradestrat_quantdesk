@@ -14,6 +14,8 @@
 | `portfolios__usa_all_factors_{monthly_vw_cap,monthly_vw,daily_vw_cap}` | tercile portfolios |
 | `industry__usa_{ff49,gics}_monthly_vw_cap` | industry returns |
 
+**The region `developed` does not contain the US** (found on 28 December 2026: its best mix of countries gives the US a weight of 0.00). For the world with the US take `world`.
+
 Returns are decimal, in USD, excess of the US T-bill; factors are top minus bottom tercile, signed as
 in the original paper (documentation). Capped VW weights by market equity capped at the NYSE 80th
 percentile. Offered but not downloaded: factors by size segment (the one file name tried returned

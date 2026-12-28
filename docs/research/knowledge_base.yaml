@@ -11188,3 +11188,50 @@ entries:
   - docs/research/next-level/results/crypto_engine2_models/recheck/early.csv
   - docs/research/next-level/prereg/crypto_engine2_models.md
   - docs/research/next-level/registry.csv
+
+- id: mo_narrow_or_wide
+  title: The three strongest of the winners against the whole group of winners, in stocks, US industries and country markets
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-28'
+  family: momentum
+  asset_class: US large-cap stocks, US industry portfolios, developed country markets
+  horizon: 1 to 6 months
+  idea: Buy only the best three of the strongest slice (tenth of the S&P 500, third of 49 US industries, third of 24 country markets) instead of the whole slice; 5,000 random books of 1 to 20 names
+    from the same slice show what holding few does by itself.
+  reason: The most extreme winners may stay too cheap because investors avoid a book that hangs on a few names. The papers read show no such pay among countries.
+  idea_source: 'Question of the department charter, changed by the head of research at gate 1. Daniel, Moskowitz, version of 2014 (table 1); Andreu, Swinkels, Tjong-A-Tjoe 2011 (tables 2, 4, 6)'
+  data: S&P 500 members as loaded by best_stock (stock_join and us_panel); ext/french 49 industries; ext/jkp country and world markets
+  period: Stocks June 2001 to 2021, industries 1927 to 2021, countries 1987 to 2021
+  data_read:
+  - S&P 500 members daily (stock_join and us_panel) | 2000-07 to 2021-12-31 | screen, seen data
+  - ext/french 49 industries monthly | 1926-07 to 2021-12-31 | screen; best 1 to 5 against the market were known
+  - ext/jkp, 24 developed country markets, developed region and world, monthly | 1985-12 to 2021-12-31 | screen
+  result: 'After costs, a year: stocks in six parts 15.1% against 11.3% for the slice and 8.7% for SPY (lead over the slice 5.2 points, -0.5 to 10.9, t 1.79; over SPY 8.0, -0.6 to 16.7, t 1.82; smallest visible 7.2 and 11.0). Of sixteen first years from 2002 to 2017, all to 2021, the three lead the slice from all and SPY from
+    fourteen by 1.2 to 8.5 points; from 2006 and 2008 level. Industries 16.8, 14.5, 10.2% (lead over the slice 3.1, 0.9 to 5.3, t 2.75; over the market 7.2, t 4.38), mixed since 2000: ahead from nearly every first year, but since 2006 only because of 2020. Countries 11.7, 10.7, 8.8% (1.6 over the slice, t 1.16), behind slice and world
+    from every first year since 2003. Largest losses 71, 73, 68%. The slice with borrowed money at the same swing comes within 0.5 to 1.6 points (t below 0.7). Order inside the slice: joined score 3.34 against 1.645 fixed before, industries alone pass, stocks and countries alone do not. Random threes cost 0.6 points of growth a year against the slice
+    in six parts (0.45 to 0.61 by random numbers), 1.2 with one start, industries 0.4, countries 0.2, as arithmetic says.'
+  headline:
+    metric: points a year, best three less the strongest third, US industries 1927 to 2021, after costs
+    value: 3.1
+    lo: 0.9
+    hi: 5.3
+  benchmark: The whole slice, random books from it, and the index (SPY, US market, world with the US)
+  verdict: 'Screened, no tier. The lead of the three strongest stocks holds over most spans and is not proven: twenty years are too few and half of the early members have no price. Industries proven over 94 years but carried by 2020 since 2006 and not buyable; countries faded since about 2003'
+  plain: "The three strongest S&P 500 stocks earned more than the index over most spans from 2001 to 2021, with losses of up to 71% on the way. Twenty years are too few to rule out luck."
+  failure_class: low_power
+  locked_read: none; 2022 on not opened by this screen
+  trials: 57
+  reopen_if: Prices of the companies that left the S&P 500 before 2016 (they show whether the early lead is an artefact; only the owner can buy them), or many years to come.
+  notes: 'Not blind; the stock setting was the best of its column in best_stock, with 2015 to 2026 in view, so the later lead is no independent evidence. To 2015 the priced members ran at least 1.5 points a year ahead of all members. A first version of this entry read the lead as faded from one cut at 2006, the least favourable of sixteen; corrected at the result review. Seven false days (splits and spin-offs without a row in the delisted set) were mended after the first run, which raised the stock result from 14.4 to 15.1% a year; best_stock carries
+    the same days. Its loss table for dead stocks is all but empty, without effect here. JKP "developed" does not contain the US. Industries and countries are baskets nobody can buy. Recomputed by a second agent with own code: 15.14, 16.80, 11.71%, joined 3.38; the world index was put in after that. Closest
+    entries: best_stock, mom_div, ndx_leaders, mom_rot_sectors.'
+  config: config/research/mo_narrow_or_wide.yaml
+  links:
+    result: docs/research/center/departments/momentum/rounds/momentum-r01.md
+    code: scripts/research/center/momentum
+  sources:
+  - docs/research/center/departments/momentum/rounds/momentum-r01.md
+  - docs/research/center/departments/momentum/notes/momentum-r01_quant.md
+  - docs/research/center/departments/momentum/notes/momentum-r01_skeptic_result.md
+  - docs/research/center/departments/momentum/notes/momentum-r01_checker.md

@@ -24,12 +24,12 @@ data: >-
   The spread is decidable: thousands of books on the same dates. The order inside the slice hardly: lead a year for 80% power, stocks in six parts 6.9 points (9.7 if the real three are 1.4 times as
   noisy), industries 2.3 (3.3), countries 2.4 (3.4). Expected from the published tenths, applied to the real shares: 3.1 and 2.2 for industries and countries at full slope, half of it after publication;
   for stocks unknown. All three joined: power 0.87 at the full slope, 0.30 at half.
-status: approved
+status: tested
 decision: >-
   Approved in changed form only (head, 28 December 2026). As written the headline cannot be decided: with 9 to 16 countries the best third is 4 or 5 names, so best three against best
   third is hardly a contrast. With the card's own yardstick (the slope of US stock tenths, half left) the joined effect to expect is 0.9 points a year, not 1.5, against 1.2 to 1.7
   that can be seen; without the yearly countries 1.3 against 1.7 to 2.4. The yearly country place is dropped. New main question: what does holding few cost and risk, measured on many
   random books drawn from the same strongest slice, and where does the real best-three book lie among them. The mean difference is reported beside it with its smallest visible
   effect.
-kb:
+kb: mo_narrow_or_wide
 date: 2026-12-28

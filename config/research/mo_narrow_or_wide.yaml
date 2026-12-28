@@ -41,7 +41,9 @@ places:
     slice: 0.3333
     names: [1, 3]
     cost_bp_side: 10
-    index: ext/jkp all_regions_mkt_monthly_vw_cap, developed   # for beta and worst falls only
+    # Changed on 28 December 2026 after the real run: the JKP region `developed` holds 20 to 22 countries without the US (found by the skeptic, checked by the quant:
+    # weight of the US 0.10 beside world_ex_us, 0.38 in `world`). `world` holds the US and also emerging markets. A corrected yardstick; no book depends on it.
+    index: ext/jkp all_regions_mkt_monthly_vw_cap, world
 reading:
   growth_cost_points: 0.5
   unlucky_tenth_less_money: 0.20
@@ -50,7 +52,18 @@ reading:
   score_on: mean yearly return          # growth percentile beside it
   joined_score: 1.645
   single_place_score: 2.13
-  tell_head_below_percentile: 20        # real six parts, mean return, 2001-2021 and 2016-2021
+  # tell_head_below_percentile: 20      struck on 28 December 2026 before any real figure (owner's word); not used
+dead_series: {table: by_reason_v1, match_days: 10, no_entry: 0.0}   # the whole table, by ticker and date; real, random and slice alike
+# Added on 28 December 2026 after the first real run (the quant found them; it raised the result, both sets of figures are on the round page): days on which the delisted
+# set behind stock_join shows a fall no holder had, a split or spin-off without its row. The return of the day counts as zero: earlier closes are scaled to that day's close.
+false_days:
+  - [CERN.dl, "2011-06-27", "2 for 1, distributed 24 June 2011"]
+  - [MRO.dl, "2011-07-01", "Marathon Petroleum spun off, 1 for 2, 30 June 2011"]
+  - [COG.dl, "2012-01-26", "2 for 1, distributed 25 January 2012"]
+  - [CERN.dl, "2013-07-01", "2 for 1, distributed 28 June 2013"]
+  - [VAR.dl, "2017-01-30", "Varex spun off, 0.4 for 1, 28 January 2017"]
+  - [TGNA.dl, "2017-06-01", "Cars.com spun off, 1 for 3, 31 May 2017"]
+  - [ARNC.dl, "2020-04-01", "old Arconic split in two, 1 April 2020"]
 checks:
   redraw_every_date: true
   slice_fifth: {stocks: 0.20}

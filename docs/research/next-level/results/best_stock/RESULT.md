@@ -54,6 +54,8 @@ US industries 1927 to 2014, free of the survivor gap: best three 13.7% a year ag
 
 ## Faults
 
+- **Seven false days** (found on 28 December 2026 by `mo_narrow_or_wide`): splits and spin-offs without a row in the delisted set count as falls; one of them, Cabot Oil in January 2012, was held by the best three. Not mended here, the figures of this page stand as read. In the later test the repair raised the best three in six parts from 14.4% to 15.1%
+  a year (June 2001 to 2021, after costs). The loss table for dead stocks is all but empty in this code; in that test it had no effect.
 - **A stock counted twice.** The first run held Sandisk twice in 2026 (two sources joined by ticker instead of by interval; Baker Hughes, Johnson Controls and CBS likewise). Found by the lead and by the second agent independently, mended after the run; a check now stops such pairs. Claim before: 21.8% a year, Sharpe 0.64, t 0.91. The verdict is the same.
 - **Dates.** Figures begin when all starting months run: 12, 12 in December 2015 and January 2002, 6, 6 in June 2015 and June 2001. With January to November 2015 the claim is 20.4% against 12.7% (t 0.94).
 - **Before 2016** a half to a fifth of the members have no price. The second agent puts the flattery at 1 to 4 points a year (judgement). No pick since 2001 died while it was held; 933 picks were checked, no false price moved one of the top places except Cabot Oil in 2011 (missing).

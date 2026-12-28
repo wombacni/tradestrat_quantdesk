@@ -1,6 +1,6 @@
 # Round momentum-r01
 
-28 December 2026. Stage: `testing`; the plan below waits for the head. No return of any rule was computed so far.
+28 December 2026. Stage: `testing` finished, handed in for `result_review`.
 
 ## What I change after the last feedback
 
@@ -148,7 +148,158 @@ Main rows: 23 (stocks 14, industries 5, countries 4).
 **10. Limits known now.** No rankable stock ends while held for any signal up to December 2015 (skeptic's count), in 2016 to 2021 16 to 48 cases a year: **the ten-year stock risk is a lower bound.** 2016 to 2021 holds one separate five-year window. The spread is the luck of names within the history that happened, not the luck of history itself.
 Industries and countries are baskets that cannot be bought in this form. `best_stock` had drawn one random stock out of the ten best of each January (median 57,000 from 10,000, 5% above 370,000); this is the full curve of that thought.
 
+### Additions of 28 December 2026, after the head's reading and before the run
+
+The plan above is the text of commit `9f330b5` and stays unchanged. The head accepted it with these additions; nothing was computed on returns in between.
+
+**a. What a stock earns after its series ends.** Rule of `best_stock`, quoted from `config/research/best_stock.yaml`: "A stock whose series ends is paid its last price less the loss of the table by_reason_v1 (0 where unknown and not in distress)"; in the code
+(`Market.__init__`) the price then stays unchanged until the holding time is over, so the money lies idle without interest and is placed anew at the next choice. Real three, random books and slice use this one rule, from the same price table. Counted for signals of 2016 to 2021:
+names of the slice, and of the real three, whose series ended while held, by the reason in `ext/us_panel/ends.parquet` (cash merger, stock merger, renamed, distress, good standing, unknown), and the loss charged. A change of ticker that ends one series and starts another is listed by name.
+
+**b. Two kinds of range.** The 5,000 books share one history. Their percentiles are called **spread of the books** and say what luck of names did in this history. They are never called an interval, and no standard error is divided by the root of the number of books.
+A **confidence interval** stands only at the mean lead of the real three over the slice and comes from months (Newey-West). Where both occur in one table, each column carries its word.
+
+**c. Headline table in money.** 10,000 in the six-part book of random threes after 1, 3, 5 and 10 years: unlucky tenth, middle, lucky tenth, and the slice beside it, after costs once. A window starts at every month. The three figures are the 10th, 50th and 90th percentile of book over slice, pooled over
+all books and windows, times the middle window of the slice; so the table shows luck of names and not luck of the starting year. The number of separate windows stands beside it, and the slice's worst and best window. Years 2001 to 2021, and 2016 to 2021 apart for 1, 3 and 5 years.
+The real six parts stand in a line of their own.
+
+**d. Against section 7, cell by cell.** All twelve cells and the tenth cells of the lucky side are set beside the simulation. A cell is named when it leaves the expectation by more than a third: growth cost on the cost, chances on their distance from 50%, tenths on the logarithm of the money ratio.
+For each named cell the cause is looked for in this order: own volatility differs from the assumption, names move together, fat tails, fault in the code.
+
+**e. The whole path once without an effect.** Before any real figure a made-up market without order runs through the complete path to the finished tables, then the checks of section 8, then the lead reads them, then the real run.
+
+**f.** Struck, see the next heading.
+
+### Changes of 28 December 2026, second set: after the checks on made-up data, before any real figure
+
+At this point no return, ranking or result of the three places had been computed: `trials.csv` held its header only and the result folder only `made_up` and `checks`. Reason for 1 to 3: the owner's word of today, passed on by the head. He looks for strategies with a high return,
+accepts more swing for it, and his paper book is no subject of this department.
+
+1. **Struck:** in section 6 the reading "For the paper book" (20th percentile, question to the head), and addition f with it. The setting `tell_head_below_percentile` is set aside. Where the plan says "paper account" or "paper book", the form is meant in which `best_stock` was tested; it is called **six parts**.
+2. **Order of the result.** First the return: did the best three earn more than the slice, and more than the index, in money and in points a year, with a confidence interval from months and the smallest lead that could have been seen. Then cost and spread of few names, as the yardstick any concentrated rule has to beat.
+   A larger swing is stated and not held against the rule.
+3. The index therefore stands beside the real three in all places and years, with its limit in the same line (stocks before 2016: later leavers are missing, which flatters book and slice against the index; countries: equal weights against a region that is mostly the US). Chances of the random books against the index stay as planned.
+4. **Dead series: the rule as it is written, not as the code of `best_stock` runs it.** Its loader reads the table of losses for one index and to January 2020 only, eight names, all with a loss of 0 (found by the quant, repeated by the lead). So nothing was ever charged there. Here the whole table `by_reason_v1` is charged, matched by ticker *and* date (within
+   ten days), to real, random and slice alike; no entry means 0. Cases and losses are counted. The check against `book` of `best_stock` uses that code's own table.
+5. **Six parts left alone drift apart** (in a made-up market one part held 69% at the end). That is the plan and stays. Every period and window begins with equal sixths; the figure for 2001 to 2021 says how much the largest part held.
+6. The formula of the arithmetic holds for one start and for the monthly places; beside the six parts stands half of the squared active volatility, without a reading of its own.
+7. **Power, corrected.** With names of unequal volatility, which is closer to the truth, the leads named in section 7 are found less often than 80%: stocks 6.9 points 48%, industries 2.3 points 68%, countries 2.4 points 69%. With equal volatility 83, 81 and 74%. A miss says even less than section 7 claims.
+
+What the checks showed (made-up markets, tables in [`notes/momentum-r01_quant.md`](../notes/momentum-r01_quant.md)): the whole path runs to finished tables; places of the real three are even without order (industries failed at first, passed on 2,000 fresh markets); mean score near zero with unequal volatility
+(-0.01, 0.00, -0.06), joined score passes in 5.0%; a planted lead of 15 points is found in 97 to 100%; no choice depends on later prices; the path equals `book` of `best_stock` to 3e-15.
+
 ## Results
+
+### `mo_narrow_or_wide`
+
+Run on 28 December 2026, to 31 December 2021, after trading costs once unless said. Real three = the best three of the slice. A mean lead is twelve times the mean monthly difference; its confidence interval comes from months (Newey-West, 12).
+Tables: [`notes/momentum-r01_quant.md`](../notes/momentum-r01_quant.md), "Phase 2"; looks: `scripts/research/center/momentum/trials.csv`.
+
+**Answer.** The best three earned more than their slice and more than the index in all three places. **In stocks the lead holds over nearly every span and is proven in none:** 15.1% a year against 8.7% for SPY from June 2001 to 2021 (t 1.82), with a loss of up to 71% on the way. In industries it is proven over 94 years (t 2.75 over the slice, 4.38 over the market)
+and mixed since 2000: ahead over nearly every span, but since 2006 only because of the one year 2020. Among countries it is gone since about 2003. No candidate yet: the stock lead cannot be told from luck with twenty years, half of them on half a universe, and the industry baskets cannot be bought.
+
+*Corrected at the result review.* The first version said the stock lead "was made by 2005" and rested on one cut, at 2006. That cut was found after the yearly table had been seen and is the least favourable of all; the head showed it with the table of all first years below. A late cut against a rule deserves the same distrust as one for it.
+
+**1. The return**
+
+| | Real three, % a year | Slice | Index | 10,000 became: three / slice / index | Largest loss: three / slice / index |
+|---|---|---|---|---|---|
+| **S&P 500 stocks, six parts**, June 2001 to 2021 | **15.1** | 11.3 | 8.7 (SPY) | 181,775 / 89,911 / 55,542 | -71 / -59 / -55% |
+| of that 2016 to 2021, dead companies included | 22.9 | 16.0 | 17.5 | 34,496 / 24,326 / 26,370 | -37 / -35 / -34% |
+| **49 US industries** 1927 to 2021 | **16.8** | 14.5 | 10.2 (US market) | 23.7 / 3.6 / 0.1 billion | -73 / -77 / -84% |
+| **24 country markets** 1987 to 2021, dollars | **11.7** | 10.7 | 8.8 (world with the US) | 482,331 / 347,817 / 194,154 | -68 / -65 / -57% |
+
+| Lead of the real three, points a year | Over the slice (95% interval; t) | Smallest visible | Over the index (95% interval; t) | Smallest visible |
+|---|---|---|---|---|
+| Stocks, six parts | 5.2 (-0.5 to 10.9; 1.79) | 7.2 | 8.0 (-0.6 to 16.7; 1.82) | 11.0 |
+| **Industries** | **3.1 (0.9 to 5.3; 2.75)** | 2.8 | **7.2 (4.0 to 10.5; 4.38)** | 4.1 |
+| Countries | 1.6 (-1.1 to 4.4; 1.16) | 3.5 | 3.6 (-1.5 to 8.7; 1.39) | 6.4 |
+
+**Every first year instead of one cut.** Compound % a year from the start of that year to the end of 2021 (stocks: the head's table, repeated by the lead). All spans end in 2021 and share their last years, so sixteen spans are not sixteen proofs; they describe, they do not test.
+
+| **Stocks**, from | 2002 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Real three | 14.9 | 17.5 | 14.6 | 12.7 | 10.8 | 11.8 | 11.2 | 19.3 | 20.5 | 19.7 | 24.7 | 22.0 | 18.1 | 21.6 | 24.1 | 23.7 |
+| Slice | 11.5 | 13.1 | 11.7 | 11.0 | 10.0 | 10.1 | 9.9 | 15.5 | 15.4 | 14.7 | 17.1 | 16.4 | 13.2 | 13.5 | 15.9 | 16.5 |
+| SPY | 9.4 | 11.2 | 10.5 | 10.6 | 10.8 | 10.6 | 11.0 | 15.6 | 14.9 | 14.9 | 16.3 | 16.2 | 14.8 | 14.8 | 17.5 | 18.2 |
+
+| **Industries**, from | 2000 | 02 | 04 | 06 | 08 | 10 | 12 | 14 | 16 | 17 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Real three | 14.8 | 15.3 | 13.3 | 13.1 | 11.2 | 17.1 | 19.7 | 16.9 | 20.0 | 19.3 |
+| Slice | 11.1 | 12.1 | 11.7 | 11.6 | 11.2 | 15.7 | 16.7 | 14.3 | 17.2 | 18.1 |
+| US market | 7.9 | 10.0 | 11.0 | 11.2 | 11.3 | 15.3 | 16.7 | 14.6 | 17.6 | 18.5 |
+| Lead over the market | 7.0 | 5.3 | 2.4 | 1.9 | -0.1 | 1.8 | 3.1 | 2.3 | 2.3 | 0.9 |
+| **the same without 2020** | 5.3 | 3.3 | 0.1 | -0.7 | -3.2 | -1.8 | -1.3 | -3.3 | -5.6 | -9.2 |
+
+| **Countries**, from | 1988 | 91 | 94 | 97 | 2000 | 02 | 03 | 05 | 08 | 10 | 13 | 17 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Real three | 12.5 | 10.7 | 9.6 | 9.2 | 7.5 | 9.7 | 9.5 | 5.9 | 2.0 | 6.7 | 6.5 | 9.9 |
+| Slice | 10.8 | 10.0 | 9.6 | 9.0 | 7.3 | 9.3 | 9.9 | 6.8 | 3.0 | 7.1 | 7.7 | 11.1 |
+| World with the US | 8.5 | 9.0 | 8.5 | 8.4 | 7.6 | 9.5 | 10.9 | 8.5 | 6.4 | 9.5 | 10.2 | 11.8 |
+
+- **Stocks: a lead in nearly every span, proven in none.** Ahead of the slice from all sixteen first years (0.8 to 8.2 points a year) and of SPY from fourteen of them by 1.2 to 8.5; from 2006 and 2008 the two are level. From 2010 it is 20.5 against 14.9%. One bad stretch, 2006 to 2009, takes the lead away for those who begin just before it.
+  What speaks against trusting it: to 2005 only 247 to 285 of 500 members have a price, and from 2003 to 2015 the priced members together ran 1.5 points a year ahead of the fund that holds all 500 equally, so the early lead is flattered by at least about that much. The setting (half a year watched and held) was picked in `best_stock` with its result in view,
+  2015 to 2026 included, so the later lead is no independent evidence either. The slice with borrowed money comes close (point 2). And t is 1.79 over the slice, 1.82 over SPY: luck is not excluded.
+  NVIDIA, ATI, Micron, Pulte and Corning account for the lead over the slice; taking the best name out of the real and the random books alike leaves the place of the real three unchanged, so this is how a skewed book works and not a fault. With one start instead of six parts: 13.6% a year, between 8.3 and 20.2 by starting month.
+- **Industries: proven over the whole time, mixed since 2000.** Ahead of slice and market from 89 of 90 first years between 1928 and 2017, not from 2008. The later leads are not proven (from 2000 4.9 points of mean return over the slice, t 1.85; from 2010 2.0, t 0.65) and **hang on 2020**, when the three led the slice by 35 points: without that year they
+  trail the market from every first year from 2006 on. Leaving out the best year always lowers a figure, so this does not show that the effect is dead; it shows that since 2006 one year carried it. It was not blind (`best_stock` had shown the best three against the market). Four of ten picks are baskets with fewer than ten companies, the lead over the market
+  would be gone at 104 basis points a side, and nobody can buy these baskets; the desk's rotation of sector funds (`mom_rot_sectors`) did not beat SPY from 2005 to 2021.
+- **Countries: faded.** Ahead of the slice, or level with it, from every first year to 2002; behind both slice and world from every first year from 2003 on.
+
+**2. The rival for somebody who wants the return: the slice with borrowed money.** Borrowed at the T-bill rate plus 2.5% until it swings like the real three (size set with hindsight, computed by the skeptic), the slice makes 13.2% in stocks, 15.9% in industries and 11.2% among countries.
+The real three are ahead by 1.6, 0.7 and 0.5 points of mean return (t 0.69, 0.61, 0.34). They reach their return without a loan; a better choice than the average winner is not shown beyond that.
+
+**3. The order inside the slice**
+
+| | Place in mean return ("better picks?") | Place in growth ("more money?") | Score |
+|---|---|---|---|
+| Stocks, six parts | 98 of 100 | 95 | 1.75 |
+| Industries | above 99 | above 99 | 2.75 |
+| Countries | 94 | 87 | 1.30 |
+| **Joined** (needed 1.645) | | | **3.34** |
+
+By the rule fixed beforehand the order is worth more than luck **for the three places joined and for industries alone (needed 2.13), not for stocks alone or countries alone.** About half of it is more market exposure of the strongest names; with that taken out the joined score is 1.87 and without industries 1.10 (the skeptic's reading, not the plan's rule).
+
+**4. What few names cost: the yardstick for every concentrated rule**
+
+Random books of three from the same slice. The ranges are the **spread of the books**, luck of names within the history that happened, not confidence intervals.
+
+| Random threes against their slice | Growth cost a year, before trading costs | Arithmetic | Behind the slice after 1 / 10 years | Unlucky / lucky tenth after 1 year | Unlucky tenth after 10 years |
+|---|---|---|---|---|---|
+| Stocks, six parts | 0.6 points | 0.55 | 53 / 58% | -12 / +13% | -36% |
+| Stocks, one start | 1.2 | 1.13 | 53 / 60% | -18 / +19% | -51% |
+| Industries | 0.4 | 0.36 | 52 / 56% | -10 / +11% | -31% |
+| Countries | 0.2 | 0.21 | 51 / 54% | -8 / +8% | -24% |
+
+Chances and tenths before trading costs; after them the unlucky tenth after ten years is -36, -51, -32 and -26%.
+
+| Six parts of random stock threes, after costs: 10,000 became after | 1 year | 3 years | 5 years | 10 years |
+|---|---|---|---|---|
+| Unlucky tenth | 10,153 | 11,470 | 13,910 | 16,462 |
+| Middle | 11,423 | 14,081 | 18,197 | 24,251 |
+| Lucky tenth | 12,970 | 17,579 | 24,274 | 36,388 |
+| Slice, middle window (worst, best) | 11,514 (4,961 to 17,185) | 14,393 (5,106 to 26,382) | 18,823 (7,845 to 32,749) | 25,771 (17,494 to 53,985) |
+| Real three, middle window | 11,926 | 15,983 | 22,304 | 33,273 |
+| Separate windows | 20 | 6 | 4 | 2 |
+| *2016 to 2021:* unlucky, middle, lucky; slice | 10,229, 11,441, 12,976; 11,556 | 11,406, 13,893, 17,281; 14,205 | 15,407, 20,098, 27,304; 20,887 | no window |
+
+- **"Costs nothing worth naming"** (below 0.5 points): yes for three industries and three countries, no for three stocks with one start. For three stocks in six parts the figure of 0.6 is **not settled**: with other random numbers it lies between 0.45 and 0.61 (checker). One stock costs 3.6 points with one start, 1.7 in six parts; five 0.7 and 0.35; ten 0.3 and 0.2.
+- **"The arithmetic explains the cost":** yes, within a quarter in every open cell. The cost of narrowness is a number that follows from how far the names drift apart, not a discovery.
+- **"Risks nothing worth naming":** no, for three names in every place, as foretold.
+- So a rule that picks three stocks and holds them in six parts has to choose better than its slice by a good half point a year to break even, and by about 7 points for twenty years of data to show it.
+
+**5. Against section 7.** Of 24 cells one is off by more than a third: three stocks with one start cost 1.2 points instead of 1.9. The names of the slice drifted apart by 28.6% a year, not by the assumed 35%, and dividing by the slice's own return takes a little more; fat tails add 0.03. Nothing is broken.
+
+**6. Faults on the way**
+
+| Fault | Found by | Effect |
+|---|---|---|
+| Seven false days in the delisted set behind `stock_join` (splits and spin-offs without a row) | quant, after the first run | Mended with a zero return on the day. **It raised the result:** stocks 14.4 to 15.1% a year, lead over the slice 4.65 (t 1.58) to 5.21 (t 1.79), joined score 3.20 to 3.34. The verdict is the same. The skeptic found the search even-handed and one more such day (TGNA 2015) without effect |
+| The country index was empty in the first run | quant | figures against the index only |
+| **JKP "developed" does not contain the US.** Plan, code and two reports called it "mostly the US" | skeptic | replaced by the world with the US: lead over the index 4.6 (t 1.75) to 3.6 (t 1.39) |
+| The loss table for dead stocks in the code of `best_stock` is all but empty | quant | none here: 37 cases in the slice, one known payment of +0.2%, no loss |
+
+87 rows: 80 of quant and skeptic, 30 of them superseded, 6 of the lead and 1 of the head (cuts of the yearly tables): 57 looks count. Limits: section 10 of the plan.
 
 ## The skeptic
 
@@ -264,8 +415,63 @@ Scripts of this check, not in the repository: `counts.py`, `stockcounts.py`, `si
 | 12 Small faults | Share classes counted, gaps ruled, formula settled, 18 windows, 1963 on beside 1927 on, best name taken from both sides |
 | 14 The owner's needs | One and three years, companies really held, years to proof, and one place at which the head is told |
 
+### On the result of `mo_narrow_or_wide`
+
+In full: [`notes/momentum-r01_skeptic_result.md`](../notes/momentum-r01_skeptic_result.md). He rebuilt real three and slice with his own loops (same returns and t values in all three places), followed one trade in Cabot Oil by hand from the raw price to the money (-13.4% true, -11.1% in the engine, because the split day counts as zero), and logged 19 looks.
+
+1. The slice with borrowed money was missing as a rival; against it the three are 0.5 to 1.6 points ahead, t below 0.7. Only industries over the borrowed *index* survive (5.3 points, t 2.91), and most of that lead belongs to the slice.
+2. Industries stop after 2009, except for 2020. 3. The country index did not contain the US. 4. Countries: nothing since 2000.
+5. Stocks from 2006 on equal SPY; the early years stand on half a universe. 6. The stock setting was chosen with its result in view. 7. "More than luck" only for the three places joined.
+8. The chosen industries are small corners. 9. The seven days: honest. 10. "The other names added nothing" is true of any skewed book.
+
+Attacks that failed: drift of the six parts, dependence of the places, look-ahead, stock costs, text against tables. **His verdict: stands with these limits.** The country index was repeated, the other points stand in the results above, **except the reading of points 2 and 5:** "stocks from 2006 on equal SPY" rests on the least favourable of sixteen first years, chosen after the yearly table had been seen. The lead had taken it over into the answer; the head sent it back.
+
 ## The recomputation
+
+[`notes/momentum-r01_checker.md`](../notes/momentum-r01_checker.md), own code (`recheck_mo_narrow_or_wide.py`) from plan and settings alone, first table saved before anything of the quant's was opened. **Agrees.**
+
+| After costs, checker / quant | Stocks, six parts | Industries | Countries |
+|---|---|---|---|
+| Real three, % a year | 15.14 / 15.13 | 16.80 / 16.80 | 11.71 / 11.71 |
+| Slice | 11.27 / 11.26 | 14.49 / 14.49 | 10.67 / 10.67 |
+| Largest loss of the three | -70.9 / -71.0% | -73.4 / -73.5% | -68.3 / -68.3% |
+| Growth cost of random threes, points | 0.55 / 0.61 | 0.38 / 0.37 | 0.24 / 0.23 |
+| Unlucky tenth after 10 years, before costs | -35.8 / -36.0% | -30.4 / -30.6% | -23.8 / -24.2% |
+| Lead over the slice (t) | 5.22 (1.79) / 5.21 (1.79) | 3.09 (2.75) / 3.09 (2.75) | 1.63 (1.16) / 1.64 (1.16) |
+| Score; joined 3.38 / 3.34 | 1.74 / 1.75 | 2.82 / 2.75 | 1.30 / 1.30 |
+
+Monthly returns of the real three correlate 1.0000 on the same days. Gaps: other random numbers; the quant's periods run between fill days (2016 to 2021: 22.9% against 22.2% by calendar months). The checker used the same region without the US as index; the repeat with the world was made after his check and is **not** recomputed,
+but the skeptic had found 8.8% for it on his own. The plan left open: compound or logarithmic growth, the day of valuation, costs inside the chances, the first purchase.
 
 ## What the next round should do
 
+A rule that seeks a high return comes first. Where to look, by this round and the record: in the **published baskets** the lead of long-only winners has been small or carried by single years since about 2006 (industries above; largest winners +0.5 points from 2010, `portfolio`). In the **three strongest stocks** it is large in most spans up to 2021 and undecided.
+Borrowing for winners or for a two-part book was looked at and dropped (`RB02`, `RB05`), country and sector funds as well (`EA25`, `mom_rot_sectors`). Not again.
+
+| | Rule | Expected return a year | What the data can judge |
+|---|---|---|---|
+| 1 | **The strongest US industries without leaving out the last month, held through their largest companies.** Single stocks turn back after a strong month, industries go on (Moskowitz and Grinblatt, from memory, to be read first); the 12-2 ranking used here throws that month away. Nearest: `EA14` ranked on one month alone, weekly, and was dropped | 12 to 14% against 10 to 11% for the market: 2 to 3 points, half or less of the 7.5 points since 1963, because of the fading. Largest loss as the market's or worse, about -50 to -65% | The ranking on French baskets, daily since 1926, one day later: the gain of the last month to about 2 to 3 points. 2006 to 2021 is shown for every first year, with and without 2020; if it stands only on 2020, the rule is dropped. The version with real companies only whether it follows the baskets, not whether it wins |
+| 2 | **Winners among mid-sized US companies** (fourth size fifth, months 12 to 2, all of them, monthly), to be bought as shares of the S&P 400 | 12 to 14%: 2 to 3 points over the market; I found no figure of ours for this fifth | Published portfolios 1927 to 2021, to about 3 points. The second fifth was read and faded (`smid_weekly`), so the years since 2006 decide first, all first years shown |
+
+The expected returns are my judgement from the figures named, not measurements. These two rules lean on an effect that has been weak in published baskets since about 2006; if the first look at those years is empty, the round should say so and stop. **That sentence does not hold for the three strongest stocks.**
+
+**3. What could decide the stock lead** (expected, if it is real: 5 to 8 points a year over SPY before the flattery is taken off, at a loss of up to 71%)
+
+| Way | What it is | What it would show |
+|---|---|---|
+| **Prices of the companies that left the index before 2016** | No free file was found (`DATA_US_HISTORY.md`, 27 December 2026). Bought: Sharadar, stock prices with delisted companies from December 1997, USD 299 a year, with fundamentals 499; its bundle page names S&P 500 additions and removals from 1998. Free but behind an account and without export: QuantConnect's cloud, from 1998. **Both are the owner's decision** | Whether the lead of 2001 to 2015 survives with the missing half of the members; this can remove or confirm the flattery. Three new years, 1998 to 2000, that nobody here has read. **Not a proof:** with 24 years the smallest visible lead is still about 10 points over SPY and 7 over the slice. The same file would allow the frozen rule on other US companies outside the index, which would be new evidence |
+| **Months to come** | The rule runs on, unchanged | Little for a long time: five new years alone show a lead over SPY of 22 points a year. Together with the twenty years at hand a true lead of 8 points over SPY needs about 18 more years, and 5 points over the slice about 22 |
+
+So the purchase would answer the sharper question first, whether the lead is an artefact of missing companies; time alone will not decide it soon. The visible leads here come from the volatility and t values of this round.
+
 ## Feedback of the head
+
+28 December 2026. **Outcome: `not_decidable`.** The question that matters to the owner, whether the three strongest stocks earn more than the index, stays open: 15.1% against 8.7% a year from June 2001 to 2021, ahead over nearly every span, t 1.82, with a loss of up to 71% on the way.
+
+- **Good.** The team contradicted the charter's premise with the desk's own figures, said at once that no unseen stock data exists, and found that the tested form is six parts and not one book of three. The skeptic's first attack saved the score from a fault that would have made a true lead of 3 points look like chance.
+  The checks before the figures, the seven false days reported although mending them raised the result, and the wrong country index found by our own side: that is how a result earns trust. I recomputed the industries with my own code: the same to the digit.
+- **Weak, twice in the same way.** At gate 1 the expected effect was taken from another contrast than the one tested. At the result the verdict on stocks rested on one late cut, the least favourable of sixteen, although lead and skeptic had both written that such cuts "describe, do not test".
+  Strictness is not the same as pessimism: a cut that kills a rule needs the same proof as one that saves it. Before a sentence says "since year X", all first years are shown.
+- **Where next.** A rule that seeks a high return comes first (owner's word). Of the two proposals I prefer the industries ranked with the last month in, because 95 years can judge the ranking; the step to companies one can buy has to be in the plan from the start, not at the end.
+  The spans without 2020 are part of the first look, all of them.
+- **Where not.** No further look at the best three S&P 500 stocks on 2001 to 2021: 57 looks here and 100 cells before are enough. No country rotation: ahead of nothing since 2003. No measurement of name luck again; the yardstick stands (three stocks in six parts cost about half a point of growth a year, with one start 1.2).

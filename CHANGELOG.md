@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Research center, first result (28 Dec 2026):** the three strongest S&P 500 stocks made 15.1% a year against 8.7% for the index from June 2001 to 2021 and led over nearly every span, with a loss of up to 71% on the way; twenty years cannot rule out luck. The strongest three of 49 US industries led for decades, since 2006 only because of 2020; country markets faded. What holding few names costs by itself is measured. `docs/research/center/departments/momentum/rounds/momentum-r01.md`.
 - **Research center (28 Dec 2026):** `/research-center` starts a head of research who runs six departments of agents one after the other (momentum, great investors, coins, events and flows, learned models, cross-asset), checks ideas for repeats, approves data, judges results and gives feedback. Its pages have their own group under Research, "All tests", Documents; its tests appear like every other test. Handbook: `docs/research/center/README.md`.
 - **Test results in finer groups (28 Dec 2026):** "Interesting, not proven" for tests that were ahead before and after and lack only months, each with the reason and what is missing (four so far, by three written conditions); "Faded or too costly" apart from "No gain shown".
 - **Research counts every test (28 Dec 2026):** the headline of the Research page names all tests of the knowledge base and opens their list; before it named only the strategies with a full backtest, which now have their own tile "Full backtests".

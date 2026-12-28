@@ -11,8 +11,12 @@ queue:
 rounds:
 - id: momentum-r01
   department: momentum
-  stage: testing
+  stage: closed
   started: '2026-12-28T18:06:56+00:00'
+  outcome: not_decidable
+  feedback: The best three S&P 500 stocks led the index over nearly every span to 2021, with losses up to 71%, but
+    twenty years cannot rule out luck; next a buyable form of industry strength, no more looks at these years.
+  closed: '2026-12-28T20:09:09+00:00'
 - id: models-r01
   department: models
   stage: testing
