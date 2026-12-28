@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 56 | 0 |
+| Pre-registered follow-up tests | 57 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 71 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **292** | **0** |
+| **All entries** | **293** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,9 +40,9 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 118 |
+| Why it did not pass (main reason) | Tests, of 119 |
 |---|---|
-| a simpler rule does as well (`no_better_than_simpler`) | 29 |
+| a simpler rule does as well (`no_better_than_simpler`) | 30 |
 | no edge before costs (`no_gross_edge`) | 18 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | the sample cannot decide (`low_power`) | 14 |
@@ -399,7 +399,7 @@ Counts:
 | Stock selection on fundamentals and published signals |  | 7 | 5 | 1 | 21 |  | 34 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
-| Machine learning |  | 6 | 1 |  | 2 |  | 9 |
+| Machine learning |  | 7 | 1 |  | 2 |  | 10 |
 | Method: the bar, power, evidence strength |  | 2 | 10 |  |  |  | 12 |
 <!-- /KB -->
 
@@ -725,6 +725,7 @@ Considered and never tested: Commodity producer shares against the commodity (GD
 | `path_shape` | A small learned model on the shape of the past year's price path | pre-registered test | 0.01 [-0.03, 0.04] locked mean monthly rank correlation, learned minus 12-1 momentum | Tier C. Falsifier 4 (abroad) met, by a hair over the whole period; the stop (1) and the locked falsifiers 2 a… | no edge before costs |
 | `trend_factor` | Trend factor on moving averages of 3 to 1,000 days among S&P 500 members | pre-registered test | -0.01 [-0.03, 0.01] locked mean monthly rank correlation of the forecast | Tier C. Falsifiers 1, 2 and 3 met, 4 and 5 not. Criteria failed: 2, 3, 4; 6, 8, 9 not shown. Confirmatory p 0… | no edge before costs |
 | `crypto_engine2_models` | Chart engine, second version, model stage: does a neural network see patterns better than… | pre-registered test | -37.70 [-44.50, -31.00] points of agreement with the owner's eye, network less checklist, 220 charts of his second round (R1) | Exploratory, no tier. The checklist stays the recogniser; the network names nothing by itself. R5 and R6 (ear… | a simpler rule does as well |
+| `ml_coin_week_rank` | Coins ranked a week ahead by three learners, long the best fifth and short the worst on p… | pre-registered test | 1.38 [0.47, 2.37] Sharpe ratio, main form, net, 2022 to 2024 | SUSPECT by the frozen plan (four of nine hurdles missed); without the error check, and by a second person's f… | a simpler rule does as well |
 
 Considered and never tested: Machine-learning composites of published signals (`idea_w4_13`: reject); Learned weights on the dashboard's price and volume metrics (ridge towards equa… (`idea_hr_learned_weights`: tested on 23 Dec 20…).
 

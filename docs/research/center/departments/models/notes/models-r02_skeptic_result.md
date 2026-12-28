@@ -28,7 +28,7 @@
 | Funding (C receives 2.5, D pays 0.4) | 2.8 | +0.22 |
 | Costs (C trades 0.59 a day against 0.67; 0.28 against 0.32) | 1.5 | +0.18 |
 
-So the ordinary explanation holds: **on price the two are the same.** Weights are not the reason: both hold 55 coins, 36 effective ones, largest 6%, equally tilted to calm coins. The years differ: D is better in 2023, C in 2024.
+So the ordinary explanation holds: **on price the two are the same.** Weights are not the reason: both hold 55 coins, 36 effective ones, largest 6%, equally tilted to calm coins. The years differ: D is better in 2023, C in 2022 and 2024.
 
 **Ranks.** 0.077 against 0.086, difference -0.009, error 0.014. To pass, ours had to lead by about 0.018.
 - *The tested figure is mostly calm.* Minus own volatility alone has 0.113 with the same outcome (lesson 13 of the desk). Our mix agrees 0.30 with calm, hers 0.14.
@@ -38,7 +38,7 @@ So the ordinary explanation holds: **on price the two are the same.** Weights ar
 
 **Leak: no sign.** A leak would lift the ranking; ours is low and below hers. In the first seven days after the three January fits it is 0.10, 0.18, -0.08 (few weeks, no pattern). Filled a day later 81% is kept. The leak test before the freeze stands.
 
-**The gap of 0.44 bp a day: explained in full.** The published outcome adds up the funding *rates*; the engine pays rate times the price at the stamp. That difference alone is 0.447; the rest is -0.005. The engine is right, the published way is an approximation. The largest gap (66 bp a day, part of 8 November 2022) is 64 bp of this kind: short FTT, sold at 22.02, ended at 1.59, high rates on a price that had collapsed. What is left at most is 30 bp (1 April 2022, the hole in the unfilled tables, which the main form does not have). The condition could have failed for a reason that is no fault.
+**The gap of 0.44 bp a day: explained in full.** The published outcome adds up the funding *rates*; the engine pays rate times the price at the stamp. That difference alone is 0.447; the rest is -0.005. The engine is right, the published way is an approximation. The largest gap (66 bp a day, part of 8 November 2022) is 64 bp of this kind: short FTT, sold at 22.02, ended at 1.59, high rates on a price that had collapsed. What is left at most is 30 bp (1 April 2022): 13 coins without a trade at the fill, because this check runs on the unfilled tables; the main form does not have that hole. The next two (10 and 11 June 2022) are one coin each without a trade at the fill (TLM, ICP). The condition could have failed for a reason that is no fault.
 
 **False prices: none found.** The 40 largest coin-days of the main form agree with the coin's spot price, largest distance 4.6 points. Funding rates lie within -3% and +2%; nothing beyond.
 
@@ -97,11 +97,11 @@ Inside the closings of the safe form (18.3 points given up against holding to th
 - **Size classes** (read): large -3, middle 19, small 24 points. Yet the form on the 60 largest makes 48%: "large" is a third by spot volume, not the 60 largest.
 - **Coins:** 148 of 305 above zero. Ten best 42 points, ten worst -26.
 - **The best fifth is not good, it is lucky in the right place:** its middle coin does -133 bp in seven days less beta, no better than the third fifth (-124); its mean is +32. The worst fifth is bad in both (-187 and -54). Best less worst: 86 bp in the mean, 53 in the middle.
-- **Days:** ten best 55% of the return. Ten worst take 41% away; without both, 35.5% are left. Hurdle 6 cuts one side only, so 18.4% is a hard, not a fair, figure.
+- **Days:** ten best 55% of the return. Ten worst take 41% away; without both, 35.5% a year are left. Hurdle 6 cuts one side only, so its 18.4% is a hard figure, not a fair one.
 - **7 June 2022:** +23.2%, of it 19.1 from UNFI, which rose 4.5 times (3.42 to 18.78; spot the same). Next day -11.5%. Without that day alone 32.5% a year, Sharpe ratio 1.25; without 4 to 12 June 35.7% and **1.42**. The ratio does not need it.
 
 **Funding, 11.0 points.** Real: rates from the exchange's archive, within its limits, paid at stamps while the position was held; a holder would have got them. But:
-- **6.8 of 11 points come from 0.4% of the pieces** (3% or more of their size in a week). TRB, LOOM, UNFI and BLZ alone give 5.7, mostly September and October 2023, when longs were paid up to 3% every four or eight hours in a squeeze. Earning it means being long in exactly the coin that everybody is forced out of, in small size.
+- **6.8 of 11 points come from 0.4% of the pieces** (3% or more of their size in a week). TRB, LOOM, UNFI and BLZ alone give 5.7, of it 4.7 in September and October 2023, when longs were paid up to 3% every four or eight hours in a squeeze. Earning it means being long in exactly the coin that everybody is forced out of, in small size.
 - The everyday rate (up to 0.01%) nets 1.0 point: shorts get 6.6, longs pay 5.6.
 - By year 8, 22 and 3 points. **2024 has 3.** Eleven a year is no forecast.
 

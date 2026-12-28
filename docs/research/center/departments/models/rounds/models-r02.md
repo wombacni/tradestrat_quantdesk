@@ -1,6 +1,6 @@
 # models-r02: learned ranking of coins, long the best and short the worst on perpetuals
 
-Stage: `testing`, step 1: plan, code and leak test done, waits for the freeze (28 December 2026). **No return of a new book has been computed.** Every performance figure below is published in this repository, quoted from a source, or arithmetic from those (marked).
+Stage: `testing`: first version finished (29 December 2026), second version being planned. **Up to the section "Results" no return of a new book had been computed:** every performance figure there is published in this repository, quoted from a source, or arithmetic from those (marked).
 
 ## What I change after the last feedback
 
@@ -131,6 +131,25 @@ No screen, a test: [`prereg/ml_coin_week_rank.md`](../../../../next-level/prereg
 
 Second look, on the third version, code and leak test: **freeze after four small lines**, all worked in: a real run leaves a row before it computes; a repeat carries its reason and overwrites nothing; two sentences say what the cap and part (c) of the leak test do not do. His seven hand cases of the engine came out as worked out beforehand.
 *His warning:* a short that is renewed after a rise keeps its old entry price and is closed sooner, so forced closing may cost more than the 10 points a year in the table of chances.
+
+## Results
+
+One run on 28 December 2026, plan frozen at `ccb212b795`. Page: [`RESULT.md`](../../../../next-level/results/ml_coin_week_rank/RESULT.md).
+
+- **Main form 40.3% a year, largest loss 23.8%, Sharpe ratio 1.38. Verdict SUSPECT,** hurdles 2, 3, 5 and 9 missed; without hurdle 9 STOP. No read by the plan.
+- **Half to two thirds of it is the book that failed.** Without its eight signals 12.8% a year are left, and -17% in 2024. The learners are not shown to beat the plain mean of the eight.
+- **My limit in hurdle 9 was a coin toss** (0.5 with a chance error of 0.66). It made the word, not the stop.
+- **My arithmetic of 2.1 was wrong in the volatility:** 29% a year, not 17.6%. The return came as expected.
+- *The skeptic on the result* (`notes/models-r02_skeptic_result.md`): stands with limits; no error, no leak, no false price.
+
+## The recomputation
+
+`notes/models-r02_checker.md`, own code from plan and settings alone: **agrees with named differences.** Main, safe and rest book with a daily correlation of 1.00000, hurdles 1 to 8 the same. At hurdle 9 his figure is 0.489 instead of 0.510, below the limit of 0.5, so his word is STOP.
+*What I take from it:* he had named the unclear sentence before the freeze, among 25, and I settled the others. A limit that a chance error larger than itself can cross does not belong into a gate.
+
+## Version 2
+
+On the owner's word of 28 December and under amendment A13: `ml_coin_week_rank_v2`, the same ranking with fixed, fully paid stakes, then one read of 2025 and 2026 on the head's order. Plan: [`ml_coin_week_rank_v2.md`](../../../../next-level/prereg/ml_coin_week_rank_v2.md).
 
 ## Size of step 2, on paper
 

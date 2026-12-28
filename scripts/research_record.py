@@ -149,8 +149,15 @@ def best_three(spec: dict) -> pd.DataFrame:
     return pd.DataFrame(r).assign(exposure=1.0)
 
 
-MAKERS = {f.__name__: f for f in (coin_trend, coin_america, coin_straddles, best_three)}
-MARGIN = {"coin_trend", "coin_america", "coin_straddles"}
+def coin_week(spec: dict) -> pd.DataFrame:
+    """The saved days of one form of the week-ahead ranking; net is the positions' return alone."""
+    d = pd.read_parquet(store() / "nl_results" / spec["files"][0])
+    d = d[d["form"] == spec["form"]].set_index("date")
+    return d[["net", "net_2x", "gross", "exposure"]]
+
+
+MAKERS = {f.__name__: f for f in (coin_trend, coin_america, coin_straddles, best_three, coin_week)}
+MARGIN = {"coin_trend", "coin_america", "coin_straddles", "coin_week"}
 
 
 # ---------------------------------------------------------------- one record

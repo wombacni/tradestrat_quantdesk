@@ -103,3 +103,4 @@ date,id,metric,point,lo,hi,double_cost,verdict,source,note
 2026-12-22,xa_trend,sharpe,0.5551,0.0619,1.0386,0.5017,inconclusive,ext/etf_daily; ext/futures_proxies (19 and 46 markets),first result
 2026-12-22,xs_premia,sharpe,-0.7105,-1.1559,-0.1855,-0.8368,loses,ext/etf_daily; ext/futures_proxies; ext/aqr for the gate read,first result
 2026-12-28,cr_fall_goes_on,sharpe,0.7553,-0.3356,1.6908,0.6273,no_edge,"ext/crypto_archive (Binance USD-margined perpetuals, hourly and 5-minute bars, funding, order book of drawn coins 2023 and 2024)",first result
+2026-12-28,ml_coin_week_rank,sharpe,1.4037,0.3790,2.4401,1.1132,inconclusive,"ext/crypto_archive (Binance spot and USD-margined perpetuals, hourly bars, funding, half-spreads, positioning), stored forecasts of crypto_models",first result

@@ -1,0 +1,21 @@
+{
+ "command": "python scripts/research_record.py ml_coin_week_rank",
+ "data_source": "ext/crypto_archive (Binance spot and USD-margined perpetuals, hourly bars, funding, half-spreads, positioning), stored forecasts of crypto_models",
+ "run_date": "2026-12-28",
+ "universe": "crypto perpetuals",
+ "candidate": "ml_coin_week_rank",
+ "known_biases": [
+  "Half to two thirds of the gain is a set of eight signals that failed in 2025 and 2026; the new part had faded by 2024.",
+  "Positions of 1.85 times the money without forced closing. With a margin for each coin 14.6% a year were left of 40.3%.",
+  "The capital behind the perpetuals is counted at the T-bill rate, so the Sharpe ratio is that of the positions."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/ml_coin_week_rank.md",
+ "result": "docs/research/next-level/results/ml_coin_week_rank/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

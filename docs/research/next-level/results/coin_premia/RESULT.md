@@ -90,3 +90,5 @@ Every year was positive (2024: 4.2%). The pair was put together after both reads
 - No tier: Tier C by the protocol. A candidate to watch, not a proof. Coinbase and Upbit are read to 24 December 2026; only months to come can test the rule again.
 - Upbit serves living pairs only. Coinbase also serves delisted ones.
 - Short positions in small coins, forced closing, exchange failure, taxes, larger orders and access from Germany are not modelled.
+
+**Open point, 29 December 2026:** by its file names the archive's funding ends with November 2026, while prices go on to 24 December. Funding is probably missing in the last three weeks of this read (about 21 of 720 days). Not checked, so that these days are not opened for it; the effect should be small.
