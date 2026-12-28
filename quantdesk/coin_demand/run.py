@@ -1,9 +1,9 @@
 """``python -m quantdesk.coin_demand.run --folder coin_demand [--no-pull]``: the extra depot's run.
 
 It works on a folder of the owner's PRIVATE repository: pulls the days that are missing, works the
-depot out anew and writes ``book.json`` (the only file the site shows), ``positions.json`` (what a
-later valuation needs: quantities and last prices, never shown) and ``state.json``. Safe to start
-as often as one likes: without a new day it changes nothing. The log names counts only.
+depot out anew and writes ``book.json`` (the only file the site takes, and only the private site)
+and ``state.json``. Safe to start as often as one likes: without a new day it changes nothing. The
+log names counts only.
 """
 
 from __future__ import annotations
@@ -27,7 +27,8 @@ log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "config" / "coin_demand.yaml"
 UNIVERSE = ROOT / "config" / "crypto_archive.yaml"
-SCHEMA = 1
+SCHEMA = 2
+SHOWN_TRADES = 300
 
 
 def now_utc() -> pd.Timestamp:
@@ -166,46 +167,59 @@ def positions_by_day(folder: Path, cfg: dict, state: dict) -> tuple[Tables, pd.D
     return T, held
 
 
-def view(T: Tables, held: pd.DataFrame, true: dict, cfg: dict, now: pd.Timestamp
-         ) -> tuple[dict, dict]:
-    """(book.json, positions.json). Nothing in the first lets a price be worked out: shares and
-    dollars are those of the last fill, where dollars = share x the depot's money."""
+def _r(x, digits: int = 6):
+    return round(float(x), digits)
+
+
+def view(T: Tables, held: pd.DataFrame, true: dict, cfg: dict, now: pd.Timestamp) -> dict:
+    """``book.json``, in the form of a book of the desk account (docs/DESK_ACCOUNT.md): the depot at
+    the end of the last day, with every position's price, entry and profit, and the latest trades.
+    It holds prices of Binance: only the private site may show it. Prices and quantities are those
+    of one coin, also where the contract is for a thousand."""
     start, end = pd.Timestamp(cfg["start"]) if cfg["start"] else None, T.days[-1] + DAY
     money = float(cfg["initial"])
     head = {"schema": SCHEMA, "id": "america", "name": cfg["name"], "generated": iso(now),
             "start": f"{start:%Y-%m-%d}" if start is not None else None, "initial": money}
     if start is None or start > T.days[-1]:
-        return {**head, "status": "waiting"}, {}
+        return {**head, "status": "waiting"}
     c = book.run(T, held, start, money, true, cfg["rule"])
     value, day = c.daily[-1][1], T.days[-1]
     before = c.daily[-2][1] if len(c.daily) > 1 else money
-    w = held.loc[day]
-    old = held.loc[day - DAY] if day > start else w * 0
-    rows = [{"symbol": unit(s)[0], "side": "long" if w[s] > 0 else "short",
-             "weight": round(float(w[s]), 4), "value": round(float(c.money[s]), 2),
-             "change": round(float(w[s] - old[s]), 4)}
-            for s in sorted(w.index[w.abs() > 1e-9], key=lambda s: -abs(w[s]))]
-    shown = {**head, "status": "running", "through": f"{day:%Y-%m-%d}", "asof": iso(end),
-             "filled": iso(c.filled), "equity": round(value, 2),
-             "ret": round(value / money - 1, 6), "before": round(before, 2),
-             "last_day": round(value / before - 1, 6), "last_day_usd": round(value - before, 2),
-             "long": round(sum(r["value"] for r in rows if r["value"] > 0), 2),
-             "short_": round(sum(r["value"] for r in rows if r["value"] < 0), 2),
-             "daily": [[f"{start - DAY:%Y-%m-%d}", money],
-                       *([d, round(v, 2)] for d, v in c.daily)],
-             "costs": round(c.costs, 2), "funding": round(c.funding, 2),
-             "funding_provisional": round(c.provisional, 2),
-             "corrections": [[m, round(v, 2)] for m, v in sorted(c.correction.items())],
-             "n_trades": c.n_trades, "positions": rows}
-    last, nxt = T.prices.loc[end], held.loc[end]
-    inner = {"through": f"{day:%Y-%m-%d}", "asof": iso(end), "filled": iso(c.filled),
-             "equity": value,
-             "positions": [{"coin": s, "symbol": plain(s), "base": unit(s)[0],
-                            "unit": unit(s)[1], "qty": float(c.qty[s]), "price": float(last[s])}
-                           for s in c.qty.index[c.qty != 0]],
-             "next": {"decided": iso(end), "filled": iso(end + H),
-                      "weights": {s: float(x) for s, x in nxt[nxt != 0].items()}}}
-    return shown, inner
+    last, old, rows = T.prices.loc[end], T.prices.loc[day], []
+    for s in c.qty.index[c.qty != 0]:
+        q, p, e, (coin, size) = c.qty[s], last[s], c.entry[s], unit(s)
+        side = 1 if q > 0 else -1
+        base = e["price"] if pd.Timestamp(e["time"][:-1]) > day else old[s]
+        rows.append({
+            "symbol": coin, "kind": "coin", "side": "long" if q > 0 else "short",
+            "qty": _r(abs(q) * size, 8), "entry": _r(e["price"] / size, 12),
+            "entry_date": e["date"], "price": _r(p / size, 12), "before": _r(old[s] / size, 12),
+            "value": _r(q * p, 2), "weight": _r(q * p / value), "share": _r(held.at[day, s]),
+            "today": _r(side * (p / base - 1)), "today_usd": _r(q * (p - base), 2),
+            "pnl": _r(side * (p / e["price"] - 1)), "pnl_usd": _r(q * (p - e["price"]), 2)})
+    rows.sort(key=lambda r: -abs(r["value"]))
+    trades = [{"time": t["time"], "symbol": unit(t["symbol"])[0], "side": t["side"],
+               "qty": _r(t["qty"] * unit(t["symbol"])[1], 8),
+               "price": _r(t["price"] / unit(t["symbol"])[1], 12), "value": _r(t["value"], 2),
+               "cost": _r(t["cost"], 3), "why": t["why"]} for t in c.trades[-SHOWN_TRADES:]][::-1]
+    shown = trades[-1]["time"][:10] if len(c.trades) > SHOWN_TRADES else head["start"]
+    at_end = c.qty * last
+    return {**head, "status": "running", "through": f"{day:%Y-%m-%d}", "asof": iso(end),
+            "filled": iso(c.filled), "equity": _r(value, 2), "ret": _r(value / money - 1),
+            "before": _r(before, 2), "today": _r(value / before - 1),
+            "today_usd": _r(value - before, 2), "cash": _r(c.cash, 2),
+            "long": _r(at_end[at_end > 0].sum(), 2), "short_": _r(at_end[at_end < 0].sum(), 2),
+            "daily": [[f"{start - DAY:%Y-%m-%d}", money], *([d, _r(v, 2)] for d, v in c.daily)],
+            "costs": _r(c.costs, 2), "funding": _r(c.funding, 2),
+            "funding_provisional": _r(c.provisional, 2),
+            "corrections": [[m, _r(v, 2)] for m, v in sorted(c.correction.items())],
+            "realised": _r(c.realised, 2),
+            "open_result": _r(sum(c.qty[s] * (last[s] - c.entry[s]["price"])
+                                  for s in c.qty.index[c.qty != 0]), 2),
+            "n_trades": c.n_trades, "positions": rows, "trades": trades,
+            # by day: number, dollars and cost of the trades that are not listed
+            "small": [[d, n, _r(v, 2), _r(k, 3)] for d, (n, v, k) in sorted(c.small.items())
+                      if d >= shown]}
 
 
 def note_start(state: dict, start: str | None) -> None:
@@ -226,11 +240,11 @@ def compute(folder: Path, cfg: dict, now: pd.Timestamp) -> dict:
     state = load(folder / "state.json")
     note_start(state, cfg["start"] and str(cfg["start"]))
     T, held = positions_by_day(folder, cfg, state)
-    shown, inner = view(T, held, read_funding(folder / "funding"), cfg, now)
+    shown = view(T, held, read_funding(folder / "funding"), cfg, now)
     old = load(folder / "book.json")
     if {**old, "generated": 0} != {**shown, "generated": 0}:     # nothing new, nothing to commit
         jdump(folder / "book.json", shown)
-        jdump(folder / "positions.json", inner)
+    (folder / "positions.json").unlink(missing_ok=True)          # of an earlier form of this code
     jdump(folder / "state.json", state)
     return shown
 

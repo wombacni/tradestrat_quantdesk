@@ -217,6 +217,44 @@ def test_a_day_of_the_depot_adds_up():
     assert late.daily == [["2026-03-06", pytest.approx(first + 50)]]      # nothing before the start
 
 
+def test_entry_profit_and_trades_as_in_the_other_books():
+    T, held = small(days=7, funding="")
+    cfg = {**CFG, "start": "2026-03-03"}
+    t = held.index
+    held.loc[t >= "2026-03-04", "AUSDT"] = 0.6                         # the rule wants more
+    held.loc[t >= "2026-03-05", "BUSDT"] = 0.0                         # closed
+    held.loc[t >= "2026-03-06", "AUSDT"] = -0.2                        # turned
+    c = book.run(T, held, pd.Timestamp("2026-03-03"), 10000, {}, CFG["rule"])
+    got = [(x["time"][8:10], x["symbol"], x["side"], x["why"]) for x in c.trades]
+    assert got == [("03", "AUSDT", "buy", "New position"), ("03", "BUSDT", "sell", "New position"),
+                   ("04", "AUSDT", "buy", "Larger long share"),
+                   ("05", "BUSDT", "buy", "Position closed"),
+                   ("06", "AUSDT", "sell", "Turned short")]
+    assert set(c.small) == {"2026-03-04", "2026-03-05", "2026-03-07"}  # only prices had moved them
+    assert c.n_trades == len(c.trades) + sum(n for n, *_ in c.small.values())
+    assert c.costs == pytest.approx(sum(x["cost"] for x in c.trades)
+                                    + sum(x[2] for x in c.small.values()))
+    d = run.view(T, held, {}, cfg, pd.Timestamp("2026-03-08 12:00"))
+    assert publish.problem(d) is None
+    assert_adds_up(d)
+    (p,), fill = d["positions"], 100 * 1.01 ** 10
+    # turned on the 6th at its fill, made larger or smaller since: the entry is an average price
+    assert p["side"] == "short" and p["entry_date"] == "2026-03-06" and p["entry"] >= fill * 0.999
+    assert p["pnl"] == pytest.approx(-(p["price"] / p["entry"] - 1), abs=1e-6) and p["pnl"] < 0
+    assert p["today"] == pytest.approx(-(p["price"] / p["before"] - 1), abs=1e-6)
+    assert p["share"] == -0.2 and [x[0] for x in d["small"]] == sorted(c.small)
+
+
+def test_a_contract_for_a_thousand_shows_prices_of_one_coin():
+    T, held = small(funding="")
+    for f in (T.close, T.usd, T.prices, T.spread, held):
+        f.columns = ["1000AUSDT", "BUSDT"]
+    d = run.view(T, held, {}, {**CFG, "start": "2026-03-03"}, pd.Timestamp("2026-03-08"))
+    p = next(p for p in d["positions"] if p["side"] == "long")
+    assert p["symbol"] == "A" and p["price"] == pytest.approx(0.1 * 1.01**11)
+    assert p["qty"] * p["price"] == pytest.approx(p["value"], abs=0.01)
+
+
 def test_true_funding_replaces_the_provisional_one():
     T, held = small()
     held["BUSDT"] = 0.0
@@ -364,16 +402,19 @@ def test_missed_days_are_made_up_with_the_same_result(tmp_path, cfg, caplog):
     assert go(b, cfg, "2026-03-04 20:00", web)[0] == 0
     assert files(b) == two and web.asked == 0
 
-    # the log and the file of the site: counts, dates and dollars of the depot only
-    assert publish.problem(shown) is None
-    inner = json.loads((b / "positions.json").read_text())
-    assert {p["symbol"] for p in inner["positions"]} == {
-        p["symbol"] + "USDT" for p in shown["positions"]}
-    for p in inner["positions"]:
-        assert f"{p['price']:.4f}" not in caplog.text + json.dumps(shown)
-        assert f"{abs(p['qty']):.3f}" not in json.dumps(shown)
-    assert sum(p["value"] for p in shown["positions"]) == pytest.approx(
-        shown["long"] + shown["short_"], abs=0.02)
+    # the file is in the agreed form, adds up, and the log holds none of it
+    assert publish.problem(shown) is None and not (b / "positions.json").exists()
+    assert_adds_up(shown)
+    for p in shown["positions"]:
+        assert f"{p['price']:.4f}" not in caplog.text and f"{p['value']:.2f}" not in caplog.text
+
+
+def assert_adds_up(d):
+    rows, near = d["positions"], {"abs": 0.05}
+    assert d["cash"] + sum(p["value"] for p in rows) == pytest.approx(d["equity"], **near)
+    assert d["open_result"] == pytest.approx(sum(p["pnl_usd"] for p in rows), abs=0.2)
+    parts = d["realised"] + d["open_result"] + d["funding"] - d["costs"]
+    assert parts == pytest.approx(d["equity"] - d["initial"], **near)
 
 
 def test_a_day_that_is_not_complete_waits(tmp_path, cfg):
@@ -442,7 +483,6 @@ def test_without_a_start_it_waits(tmp_path, cfg):
     _, shown = go(tmp_path, {**cfg, "start": None}, "2026-01-20 12:00")
     assert shown["status"] == "waiting" and "daily" not in shown and "positions" not in shown
     assert publish.problem(shown) is None
-    assert json.loads((tmp_path / "positions.json").read_text()) == {}
 
 
 def test_the_tables_never_go_into_this_repository():
@@ -451,43 +491,82 @@ def test_the_tables_never_go_into_this_repository():
 
 
 # ------------------------------------------------------------------ the door to the site
-GOOD = {"schema": 1, "id": "america", "name": "x", "generated": "x", "start": "2026-03-01",
-        "status": "running", "through": "2026-03-02", "asof": "x", "filled": "x",
-        "initial": 10000, "equity": 10010.5, "ret": 0.00105, "before": 10000.0, "last_day": 0.00105,
-        "last_day_usd": 10.5, "long": 5000.0, "short_": -5000.0,
+def position(symbol, side, qty, price, entry):
+    sign = 1 if side == "long" else -1
+    return {"symbol": symbol, "kind": "coin", "side": side, "qty": qty, "entry": entry,
+            "entry_date": "2026-03-01", "price": price, "before": price,
+            "value": sign * qty * price,
+            "weight": sign * qty * price / 10010.5, "share": 0.1 * sign, "today": 0.0,
+            "today_usd": 0.0, "pnl": sign * (price / entry - 1),
+            "pnl_usd": sign * qty * (price - entry)}
+
+
+GOOD = {"schema": 2, "id": "america", "name": "x", "generated": "x", "start": "2026-03-01",
+        "status": "running", "through": "2026-03-01", "asof": "2026-03-02T00:00:00Z", "filled": "x",
+        "initial": 10000, "equity": 10010.5, "ret": 0.00105, "before": 10000.0, "today": 0.00105,
+        "today_usd": 10.5, "cash": 10010.5, "long": 5000.0, "short_": -5000.0,
         "daily": [["2026-02-28", 10000], ["2026-03-01", 10010.5]], "costs": 1.0, "funding": 0.0,
-        "funding_provisional": 0.0, "corrections": [["2026-02", -1.2]], "n_trades": 2,
-        "positions": [{"symbol": "A", "side": "long", "weight": 0.5, "value": 5000.0,
-                       "change": 0.1}]}
+        "funding_provisional": 0.0, "corrections": [["2026-02", -1.2]], "realised": 0.0,
+        "open_result": 11.5, "n_trades": 5, "small": [["2026-03-01", 2, 3.5, 0.002]],
+        "positions": [position("A", "long", 40.0, 125.0, 100.0),
+                      position("PEPE", "short", 500000.0, 0.008, 0.01),
+                      position("NOSPOT", "short", 10.0, 100.0, 100.0)],
+        "trades": [{"time": "x", "symbol": "A", "side": "buy", "qty": 40.0, "price": 100.0,
+                    "value": 4000.0, "cost": 2.4, "why": "New position"}]}
 
 
-def test_only_agreed_figures_pass(tmp_path, capsys):
+def down():
+    raise OSError("no answer")
+
+
+def test_only_the_agreed_form_passes(tmp_path):
     private, out = tmp_path / "private", tmp_path / "out"
     f = private / "coin_demand" / "book.json"
     f.parent.mkdir(parents=True)
-    (f.parent / "positions.json").write_text('{"price": 123.456}')
+    said = []
 
-    def take(d):
+    def take(d, **more):
         f.write_text(json.dumps(d))
-        assert publish.main(["--private", str(private), "--out", str(out)]) == 0
+        said.append(publish.take(private, out, down, **more))
         return [p.name for p in out.glob("*")] if out.exists() else []
 
     assert take(GOOD) == ["desk_extra.json"]
     assert json.loads((out / "desk_extra.json").read_text()) == GOOD
-    position = GOOD["positions"][0]
-    for bad in ({**GOOD, "price": 123.456}, {**GOOD, "schema": 2}, {**GOOD, "status": "x"},
-                {**GOOD, "positions": [{**position, "qty": 123.456}]},
-                {**GOOD, "positions": [{**position, "weight": "123.456"}]},
-                {**GOOD, "positions": [{**position, "symbol": 123.456}]},
+    p, t = GOOD["positions"][0], GOOD["trades"][0]
+    for bad in ({**GOOD, "volume": 123.456}, {**GOOD, "schema": 1}, {**GOOD, "status": "x"},
+                {**GOOD, "positions": [{**p, "volume": 123.456}]},
+                {**GOOD, "positions": [{**p, "weight": "123.456"}]},
+                {**GOOD, "positions": [{**p, "symbol": 123.456}]}, {**GOOD, "positions": ["x"]},
+                {**GOOD, "trades": [{**t, "side": "x"}]},
+                {**GOOD, "small": [["2026-03-01", 2]]},
                 {**GOOD, "daily": [["2026-03-01", 1, 123.456]]},
                 {**GOOD, "daily": [["AUSDT", 123.456]]},
                 {k: v for k, v in GOOD.items() if k != "costs"}, [123.456]):
-        assert take(bad) == []                               # nor is the file of before left lying
-    said = capsys.readouterr().out
-    assert "refused" in said and "123.456" not in said and "10010" not in said
+        assert take(bad) == [] and "refused" in said[-1]     # nor is the file of before left lying
+    waiting = {k: GOOD[k] for k in publish.WAITING} | {"status": "waiting", "start": None}
+    assert take(waiting) == take({**waiting, "schema": 1}) == ["desk_extra.json"]
+    # a build that may be published gets nothing, whatever the file is
+    assert take(GOOD, public=True) == [] and "may be published" in said[-1]
     f.unlink()
-    assert publish.main(["--private", str(private), "--out", str(out)]) == 0
-    assert not list(out.glob("*")) and "no file" in capsys.readouterr().out
+    assert "no file" in publish.take(private, out, down) and not list(out.glob("*"))
+    assert not any(x in y for y in said for x in ("123.456", "10010", "125", "4000"))
+
+
+@pytest.mark.parametrize(("site", "there"), [("off", True), ("", False), ("on", False),
+                                             ("OFF", False), (None, False)])
+def test_the_command_refuses_unless_the_site_is_private(tmp_path, monkeypatch, capsys, site, there):
+    monkeypatch.setattr(publish, "spot_prices", down)
+    monkeypatch.setattr(publish.take, "__defaults__", (down, False))
+    if site is None:
+        monkeypatch.delenv("PUBLIC_SITE", raising=False)
+    else:
+        monkeypatch.setenv("PUBLIC_SITE", site)
+    (tmp_path / "p/coin_demand").mkdir(parents=True)
+    (tmp_path / "p/coin_demand/book.json").write_text(json.dumps(GOOD))
+    out = tmp_path / "out"
+    assert publish.main(["--private", str(tmp_path / "p"), "--out", str(out)]) == 0
+    assert (out / "desk_extra.json").exists() is there
+    assert ("refused" in capsys.readouterr().out) is not there
 
 
 def test_the_public_repository_holds_no_table():
@@ -508,41 +587,32 @@ def test_nothing_reads_the_live_interface():
     assert "fapi" not in json.dumps(CFG["fetch"])
 
 
-HELD = {"asof": GOOD["asof"], "positions": [
-    {"base": "A", "unit": 1.0, "qty": 40.0, "price": 125.0},
-    {"base": "PEPE", "unit": 1000.0, "qty": -500.0, "price": 8.0},
-    {"base": "NOSPOT", "unit": 1.0, "qty": -10.0, "price": 100.0}]}
-
-
 def test_the_value_of_now_is_an_estimate_from_what_has_a_price():
     now = dt.datetime(2026, 3, 2, 14, 7, tzinfo=dt.UTC)
     spot = {"AUSDT": 126.0, "PEPEUSDT": 0.00784}
-    e = publish.estimate(GOOD, HELD, lambda: spot, now)
-    # 40 x 1 up, 500 x 0.16 up on the short side; the coin without a pair stands still
-    assert e == {"equity": 10130.5, "ret": 0.01305, "time": "2026-03-02T14:07:00Z", "live": 0.9}
+    e = publish.estimate(GOOD, lambda: spot, now)
+    # 40 x 1 up, 500,000 x 0.00016 up on the short side; the coin without a pair stands still
+    assert (e["equity"], e["ret"], e["live"]) == (10130.5, 0.01305, 0.9)
+    assert (e["today_usd"], e["time"]) == (120.0, "2026-03-02T14:07:00Z")
+    assert e["today"] == pytest.approx(120 / 10010.5, abs=1e-6)
+    assert (e["long"], e["short_"]) == (5040.0, -4920.0)
+    a, pepe, none = e["positions"]
+    assert none is None
+    assert a == {"price": 126.0, "value": 5040.0, "today": 0.008, "today_usd": 40.0, "pnl": 0.26,
+                 "pnl_usd": 1040.0}
+    assert (pepe["today"], pepe["pnl"], pepe["pnl_usd"]) == (0.02, 0.216, 1080.0)
     other = {**spot, "PEPEUSDT": 7.84}                     # another coin of that name: left alone
-    assert publish.estimate(GOOD, HELD, lambda: other, now)["live"] == 0.5
-    assert publish.estimate(GOOD, HELD, lambda: {"PEPEUSDT": 0.00784}, now) is None   # below half
-
-    def never():
-        raise AssertionError("asked for prices")
-
-    assert publish.estimate(GOOD, {**HELD, "asof": "2026-02-01T00:00:00Z"}, never, now) is None
-    assert publish.estimate({"status": "waiting"}, HELD, never, now) is None
+    assert publish.estimate(GOOD, lambda: other, now)["positions"][1] is None
+    assert publish.estimate(GOOD, lambda: {"PEPEUSDT": 0.00784}, now) is None        # below half
+    assert publish.estimate({"status": "waiting"}, down, now) is None
 
 
-def test_without_prices_the_closed_day_stands_and_no_price_gets_out(tmp_path, capsys):
+def test_the_estimate_comes_on_top_and_the_log_names_counts_only(tmp_path):
     private, out = tmp_path / "private", tmp_path / "out"
     (private / "coin_demand").mkdir(parents=True)
     (private / "coin_demand/book.json").write_text(json.dumps(GOOD))
-    (private / "coin_demand/positions.json").write_text(json.dumps(HELD))
-
-    def down():
-        raise OSError("no answer")
-
     assert "without an estimate" in publish.take(private, out, down)
-    assert json.loads((out / "desk_extra.json").read_text()) == GOOD
     said = publish.take(private, out, lambda: {"AUSDT": 126.0, "PEPEUSDT": 0.00784})
-    text = (out / "desk_extra.json").read_text()
-    assert "with an estimate" in said and set(json.loads(text)) == set(GOOD) | {"estimate"}
-    assert not any(x in text + said for x in ("125.0", "126.0", "0.00784", "qty"))
+    d = json.loads((out / "desk_extra.json").read_text())
+    assert {k: v for k, v in d.items() if k != "estimate"} == GOOD and len(d["estimate"]) == 9
+    assert said == "extra depot: running, 3 positions, with an estimate of now"

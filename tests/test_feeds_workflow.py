@@ -165,19 +165,20 @@ def test_the_gate_of_the_private_overlay(tmp_path):
         assert ("::warning::" in done.stdout) == bool(key and public != "off")
 
 
-def test_the_extra_depot_lets_only_its_figures_through():
+def test_only_the_file_of_the_extra_depot_reaches_the_private_site():
     steps = load()["jobs"]["build"]["steps"]
     names = [s.get("name") for s in steps]
     checkout = steps[names.index("Check out the private overlay")]["with"]
     # the tables of prices never come onto the public repository's runner
     assert checkout["sparse-checkout-cone-mode"] is False
     assert checkout["sparse-checkout"].split() == [
-        "/*", "!/coin_demand/*", "/coin_demand/book.json", "/coin_demand/positions.json"]
+        "/*", "!/coin_demand/*", "/coin_demand/book.json"]
     take = steps[names.index("Take the extra depot's figures")]
     assert names.index("Check out the private overlay") < names.index(take["name"])
     assert names.index(take["name"]) < names.index("Deploy to Cloudflare Pages")
     assert "vars.PUBLIC_SITE == 'off' && steps.overlay.outcome == 'success'" in take["if"]
-    assert take["continue-on-error"] is True and "env" not in take
+    assert take["continue-on-error"] is True
+    assert take["env"] == {"PUBLIC_SITE": "${{ vars.PUBLIC_SITE }}"}      # the code asks again
     assert take["run"] == ("python -m quantdesk.coin_demand.publish --private private_data "
                            "--out site/data")
     # nobody else touches the folder, and no step prints it
