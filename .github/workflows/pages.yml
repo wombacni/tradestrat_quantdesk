@@ -196,6 +196,19 @@ jobs:
         continue-on-error: true
         run: python -m quantdesk.paper build --out site/data
 
+      # the paper account during the day (quantdesk/paper_live.py): value, positions and their
+      # course, read from Alpaca with every build, about every 30 minutes. It only reads. The file
+      # holds account figures and prices, so it is written for the private site only. When it
+      # fails the page shows the record of the last close.
+      - name: Read the paper account
+        if: steps.fetch.outputs.noop != 'true' && vars.PUBLIC_SITE == 'off'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python -m quantdesk.paper_live --out site/data
+
       - name: Commit metric history
         if: steps.mode.outputs.mode == 'close'
         run: |

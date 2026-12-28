@@ -183,6 +183,8 @@ So gaps agree beyond the fifth digit, counts exactly, p within 0.02. Drawing coi
 | always | no percentage without its figure of geometry; not that a pattern raises the chance of a gain. No setting is tuned on a result, **and a third attempt for networks on these years is not planned** |
 
 **Two points need the lead's ruling:**
+**Ruled by the lead on 28 December 2026:** (1) no percentage is shown: the stricter of the two lines of the plan holds; (2) "may become" is not built for now. The owner may ask for it; it would then come from the trees alone, without a number, with the words "four of five do not come".
+
 1. **The plan contradicts itself on one number.** R6 gives "may become" the trees' probability; "nothing won" allows no percentage at all, and none may stand without its figure of geometry, which these trees do not have. Until it is ruled: no number. The line "The outcome" in `result.json` speaks only of a percentage *of a direction*; the plan is wider.
 2. **Whether "may become" is worth building.** The plan permits it. This page's advice: if it is built, from the trees alone, with the words "four of five do not come". The network adds nothing there that the trees do not do better.
 

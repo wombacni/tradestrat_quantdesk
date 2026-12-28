@@ -2,42 +2,21 @@
 
 For a new session without memory of the last three days. Read `CLAUDE.md` first, then this page, then what it points to.
 
-## Two sessions at once (from 28 December, about 11:00): read this before you touch anything
+## Two sessions at once: the engine session finished on 28 December (evening)
 
-The owner works with a **second session on a new strategy** while the session that wrote this page (below: *the engine session*) finishes the chart engine's model stage. Both may work at the same time under these rules. This section is removed by the engine session when it has merged its last piece; while it stands, it holds.
+Until the evening of 28 December a section stood here that kept a second session off the chart engine's code while its checks ran. **Both stages have run and are merged; the ground is free.** What stays from it:
 
-**What the engine session still does (expected until the evening of 28 December)**
-
-1. Noise check of the model stage (running, 8 processes, started 09:28, about 3 hours), then the freeze of `crypto_engine2_models`, its recognition stage, its run (30 to 45 minutes), an independent recomputation and the result page.
-2. A last pull request from `research/chart-engine2` into `main` with that result. Everything else of 26 to 28 December is merged to `main` before (first pull request of 28 December).
-
-**The engine session's ground: do not edit, move or delete**
-
-| | |
-|---|---|
-| Worktree | `.claude/worktrees/determined-lovelace-e779e9`, branch `research/chart-engine2`. Do not check that branch out anywhere else, do not push to it |
-| Code and settings that a running check hashes (an edit voids hours of work) | `scripts/nl/tests_crypto_engine2/`, `scripts/nl/tests_crypto_engine2_models/`, `scripts/nl/crypto_base/`, `scripts/nl/tests_crypto_map/`, `config/research/crypto_engine2*.yaml`, `config/research/crypto_base.yaml`, `config/research/crypto_map.yaml` |
-| Plans and pages | `docs/research/next-level/prereg/crypto_engine2*.md`, `docs/research/lines/crypto/engine2/`, `docs/research/next-level/results/crypto_engine2*/`, `tests/test_crypto_engine2*.py` |
-| Store | `nl_results/crypto_engine2/` (the owner's marks, weights, noise checks). Read nothing there: the marks are behind a gate |
-| This page | the engine session updates it at its last merge; add to "Open points" if you must, change nothing else |
-
-If a shared module really has to change (for example `scripts/nl/bench/`), wait until this section is gone, or tell the owner.
-
-**The second session's ground**
-
-- An **own worktree and branch cut from `main`** after the first pull request of 28 December is merged (`git fetch && git log origin/main` must show the handover page). New code in an own folder (`scripts/nl/tests_<id>/` or `scripts/research/<area>/`), own settings file `config/research/<family>.yaml`, own plan `prereg/<id>.md`.
-- **Files both sessions append to** (`docs/research/next-level/prereg/frozen.csv`, `registry.csv`, `locked_reads.csv`, `docs/research/knowledge_base.yaml`, `CHANGELOG.md`, `docs/WORKPLAN.md`): add your lines only at the end or in your own section, never reorder or reformat. Whoever merges second takes `main` in first, keeps both sides' lines, and runs `python scripts/knowledge_base.py render` again (`docs/research/KNOWLEDGE_BASE.md` is generated: on a conflict, render anew instead of merging by hand).
-- Freeze **your plan only** (`prereg.freeze('<id>', 'HEAD')`), never `freeze-all`: it would freeze the model stage's plan before its noise check is in.
-- **The laptop is shared** (M1 Max, 32 GB). Until the engine session is done: at most 4 processes and 10 GB for your runs, no training on the graphics chip, nothing that fills the disk (about 119 GB free). Stop only processes you started; `run_models.py` and `run_engine2.py` processes belong to the engine session.
-- Crypto 2025 and 2026 and stocks and funds from 2022-01-03 are locked as for everyone (rules below). The chart engine, its networks and anything using the owner's marks are not your topic.
-- Before you propose a test, search the knowledge base and the catalogue of the search (below): about 370 ideas were tried in three days, most of them without success.
+- Files several sessions append to (`prereg/frozen.csv`, `registry.csv`, `locked_reads.csv`, `knowledge_base.yaml`, `CHANGELOG.md`, `WORKPLAN.md`): add at the end or in your own section; whoever merges second takes `main` in first, keeps both sides' lines and runs `python scripts/knowledge_base.py render` (the tables in `KNOWLEDGE_BASE.md` are generated; lessons are numbered by hand, so check for a number used twice).
+- Freeze your plan only, never `freeze-all`.
+- Stop only processes you started; the laptop (M1 Max, 32 GB) may be shared.
+- The owner's marks in the store (`nl_results/crypto_engine2/mark*/`) are for recognition only and are opened only through the stage's own gated functions.
 
 ## The answer
 
 - **No strategy has passed the desk's bar, and none is proposed as a source of extra return.** The one thing that held in many
   markets is a market trend filter as *loss reduction*; on a European small-company fund it did not hold in the locked years.
 - **Six paper books and the site run without anyone** ([`HOSTING.md`](HOSTING.md)). No paper book changes without the owner's explicit yes.
-- **One run was still open on 28 December:** the noise check of the chart engine's model stage (below).
+- **The chart engine's model stage has run (28 December):** none of its 15 forecast and money tests is shown, and the checklist stays the recogniser ([result](research/next-level/results/crypto_engine2_models/CRYPTO_ENGINE2_MODELS.md)).
 - **The owner was asked what he still needs before plans for the surviving search candidates are written.** No answer is on record. Ask him.
 
 ## Where things are
@@ -117,8 +96,7 @@ selectable tools beat staying invested. The rule's pick was Page-Hinkley.
 | Result [`CRYPTO_ENGINE2.md`](research/next-level/results/crypto_engine2/CRYPTO_ENGINE2.md) | recognition passed (106 of 114); none of nine tests on later prices is in the set; no trade pays. A reading aid without a direction |
 
 **Model stage** ([`MODELS_READY.md`](research/lines/crypto/engine2/MODELS_READY.md), plan
-[`crypto_engine2_models.md`](research/next-level/prereg/crypto_engine2_models.md)): noise check running on 28 December; result page to
-follow: see `research/next-level/results/crypto_engine2_models/` if it exists. Stage 2 was run before this plan was frozen, against the
+[`crypto_engine2_models.md`](research/next-level/prereg/crypto_engine2_models.md)): frozen and run on 28 December after its second noise check passed. Result: [`CRYPTO_ENGINE2_MODELS.md`](research/next-level/results/crypto_engine2_models/CRYPTO_ENGINE2_MODELS.md): no model foretells more than the shape gives; the network agrees with the owner on 45% of 220 charts, the checklist on 83% (half of those charts were the checklist's own calls); R5 and R6 ("names breaks earlier") are won by the letter and do not hold at an equal chance level (lesson 36). Stage 2 was run before this plan was frozen, against the
 planned order (MODELS_READY.md). An edit of a code module named in the plan voids its noise check.
 
 ## Rules a new session must respect
@@ -159,7 +137,12 @@ catalogue lists the stage 2 plan as "drafted, not frozen". The round has been ma
 | Check the paper `trade_log` and `exec_log` after the rebalance of 31 December 2026 | [`PAPER_WORKFLOW.md`](PAPER_WORKFLOW.md), "Execution log" | lead |
 | The nightly check task is paused; proposals wait in `.claude/nightly/INBOX.md` of the main checkout until the owner says ship | owner's setting | owner |
 | Flaws of stage 2: D3 could not have passed (too few shuffled cases); the frozen plan's status line still says "Not frozen" | `CRYPTO_ENGINE2.md`, note on D3 and remark 1 | lead |
-| Model stage: finish the noise check, freeze, run, write the result and the knowledge-base entry | `MODELS_READY.md` | lead |
+| Viewer line "may become" (plan of the model stage): **ruled by the lead, 28 December: not built for now, and no percentage is shown.** The owner may ask for it | `CRYPTO_ENGINE2_MODELS.md`, last section | owner |
+| Second session, 28 December: `coin_neutral` read once, coins of 2025 and 2026 are spent. **The owner calls the coin trend long and short his "first success, kept under observation"** (0.81 in the read, not proven, Tier C). He can trade perpetuals. Open: at which fee, and whether it shall run as a paper book (needs his explicit yes). Rule unchanged from 22 December 2026 on | [`coin_neutral/RESULT.md`](research/next-level/results/coin_neutral/RESULT.md) | owner |
+| Second session, 28 December: `coin_premia` read once, Coinbase, Upbit and Binance spot of 2025 and 2026 are spent. American demand between coins made 1.07 (p 0.055, not shown), but its score hardly ranks the coins any more (0.070 in 2021, 0.003 in 2026): a weak candidate. Spot against perpetual failed. Fees looked up: 4.5 to 6 bp a side at the common exchanges, 20 to 25 at two simple products (table in the result). Open: which exchange the owner uses, and whether either shall run as a paper book | [`coin_premia/RESULT.md`](research/next-level/results/coin_premia/RESULT.md) | owner |
+| **Second paper platform, waiting for the owner:** he looks into accounts of his own. Findings of 28 December: Binance and Bybit have the best demo for perpetuals (570 and 950 contracts, prices close to the live market); eToro and Trading 212 have a demo for stocks with a fixed key; Interactive Brokers needs a running gateway, Saxo's simulation has no prices. Whether GitHub's servers may call the coin exchanges is not tested. **To be run on paper then, after his explicit yes:** (1) coin trend, rule of `coin_neutral` `trend` unchanged, four decisions a day; (2) best three S&P 500 stocks of the past half year held half a year (`best_stock`), which could also run at Alpaca. American demand between coins: only if he asks, its signal faded | [`coin_neutral/RESULT.md`](research/next-level/results/coin_neutral/RESULT.md), [`best_stock/RESULT.md`](research/next-level/results/best_stock/RESULT.md) | owner |
+| `best_stock`: best three S&P 500 stocks of the past half year held for half a year led in every starting month since 2015 (t 1.84 over 2001 to 2026, largest loss 71%, picked among 100 cells): worth watching, not proven | [`best_stock/RESULT.md`](research/next-level/results/best_stock/RESULT.md) | owner |
+| Selling volatility on coins is closed: nothing left in 2025 and 2026 on real trades (`coin_options`). Prediction markets: Kalshi's agreement forbids collecting data; other sources not looked at | [`coin_options/RESULT.md`](research/next-level/results/coin_options/RESULT.md), [`notes/volatility_scout.md`](research/notes/volatility_scout.md) | none |
 | Older parked points (drawdown rules, two-part book, stop rules of paper books and others) | `WORKPLAN.md`, "Open points" | owner |
 
 ## Lessons that matter next

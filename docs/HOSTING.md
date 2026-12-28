@@ -54,7 +54,7 @@ Names only. Values are in the public repository's Settings, Secrets and variable
 | `PRIVATE_DATA_KEY` | secret | Read-only deploy key of the private repository | `pages.yml`: "May the private overlay be used?", "Check out the private overlay" |
 | `TWELVEDATA_API_KEY`, `FINNHUB_API_KEY`, `FRED_API_KEY` | secrets | Market data. Without them the build falls back to Yahoo and official feeds | `pages.yml`: "Fetch market data"; `data-smoke.yml` |
 | `STOOQ_API_KEY` | secret | Market data, test only | `data-smoke.yml` |
-| `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` | secrets | The Alpaca paper account | `paper.yml`: "Trade at the close"; `pages.yml`: "Record paper book" |
+| `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` | secrets | The Alpaca paper account | `paper.yml`: "Trade at the close"; `pages.yml`: "Record paper book", "Read the paper account" |
 | `PUBLIC_SITE` | variable | `off` = no copy on GitHub Pages, and the private overlay may be used. Any other value = a public copy is published and the overlay is refused | `pages.yml`: the overlay steps, the build, the GitHub Pages steps |
 | `CLOUDFLARE_PAGES_PROJECT` | variable | Name of the Cloudflare project, default `quantdesk` | `pages.yml`: "Deploy to Cloudflare Pages" |
 
