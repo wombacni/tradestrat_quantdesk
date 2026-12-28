@@ -30,3 +30,7 @@ run the noise check at real size (lesson 16). A run over 4 GB or 20 minutes need
 ## Sources to start with
 
 Gu, Kelly and Xiu; Jensen, Kelly, Malamud and Pedersen (costs in learning); DeMiguel and others on simple weights; Lopez de Prado on testing; Avramov and others on costs of learned strategies. From memory: read before citing.
+
+## Owner's word on `ml_coin_week_rank` (28 December 2026)
+
+He wants the week-ahead ranking of coins studied further although step 1 missed its gate ("zu knapp an der Hürde"). Second version by protocol amendment A13: one change (one margin for the whole account), then one read of 2025 and 2026. The verdict of the first version stays as it is.
