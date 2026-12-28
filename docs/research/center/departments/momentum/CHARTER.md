@@ -13,6 +13,10 @@
 
 ## Current direction
 
+**Owner's word, 28 December 2026 (goes before the points below):** he is looking for strategies with a high return. More swing is accepted if the return pays for it; swing alone is no reason to reject an idea.
+From round 2 on, the first card must be a rule that seeks a high return, stated in money a year with its largest loss beside the index. Measurements of risk alone come second.
+His paper books are not a subject of the department's research or criticism unless he asks.
+
 1. **Concentration.** Why does a book of three to ten leaders do better than a tenth of the market, and is it payment for a risk that can be named? Test it where nobody looked: published
    industry and country portfolios, other regions, the older decades.
 2. **Settings that adapt** are measured by `models` in its first round (head, 28 December 2026), so that two teams do not count the same trials. Here they enter only as the second form of a rule that is

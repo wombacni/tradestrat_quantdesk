@@ -10,6 +10,10 @@
 
 ## Current direction
 
+**Owner's word, 28 December 2026 (goes before the points below):** he is looking for strategies with a high return. More swing is accepted if the return pays for it; swing alone is no reason to reject an idea.
+The measurement of round 1 is finished as planned. From round 2 on, the first card must be a rule that seeks a high return, stated in money a year with its largest loss beside the index.
+His paper books are not a subject of the department's research or criticism unless he asks.
+
 1. **First (head, 28 December 2026): when does re-estimation help at all?** One clean measurement across many simple rules, markets and decades: fixed settings, yearly choice from past data, average of all
    settings, shrunk choice. The answer is a paired difference, not a strategy, and serves every department. Momentum's look-back, number of names and holding time belong to it.
 2. **Learn the decision, not the forecast:** weights with costs, bands and risk inside the objective, against the same signals with a fixed rule.
