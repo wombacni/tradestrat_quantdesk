@@ -1,17 +1,20 @@
 # Work plan: from 22 Dec 2026 (after the department review)
 
-last_update: 2026-12-27
-status: no test has passed the desk's bar. The crypto programme (three tests) and the open strategy search are finished; a portfolio draft and the marks for the chart engine wait for the owner. Read "How to resume" first
+last_update: 2026-12-28
+status: no test has passed the desk's bar. The crypto programme (three tests), the open strategy search and stage 2 of the second chart engine are finished; the engine's model stage is pending; the portfolio proposal waits for the owner. Read "How to resume" and `docs/HANDOVER.md` first
 
 The plan of 21 Dec 2026 (realism rule, sector and VIX research, data layer, paper generation 2) is complete; it is
 in the git history of this file. Its realism rule is now in `CLAUDE.md` and `docs/RESULTS.md`.
 
 Direction and reasons: `docs/research/department-review-2026-12/DECISION.md`. Protocol:
 `docs/research/next-level/PROTOCOL.md`. Owner preferences: pre-register first and wait for the owner's approval
-before any backtest of a new idea; delegate execution to cheaper models, review with the strongest; the owner
-approves merges.
+before any backtest of a new idea; delegate execution to cheaper models, review with the strongest; merges need no
+extra approval once the lead has checked them and the checks are green (owner, 23 December 2026); changes to the
+paper books and purchases of data stay with the owner.
 
 ## How to resume (for a fresh session)
+
+State of 28 Dec 2026, what was done and the open points: **`docs/HANDOVER.md`**.
 
 `git fetch && gh pr list && git worktree list`. Read `DECISION.md` (`docs/research/department-review-2026-12/`),
 then this file, then the knowledge base (`docs/research/KNOWLEDGE_BASE.md`, above all the lessons of section 3).
@@ -31,9 +34,12 @@ backtest of a new idea without an approved pre-registration.
 - Site and paper job: exchange holidays and early closes, the execution log, the swipe fix.
 - The crypto programme: `crypto_map`, `crypto_models`, `crypto_engine`, all run on 27 Dec. Results and what follows:
   `docs/research/lines/crypto/PROGRAMME.md`, section 13.
-- The strategy search of 26 and 27 Dec: about 300 ideas in nine areas, in-sample only
-  (`docs/research/lines/high_return/search/`), and a first portfolio draft.
-- The second version of the chart engine, stage 1 (recognition only): `docs/research/lines/crypto/engine2/STAGE1.md`.
+- The strategy search of 26 to 28 Dec: about 370 ideas computed, about 70 listed only, 9,000 rows in 23 trial logs, in-sample
+  only (`docs/research/lines/high_return/search/CATALOGUE.md`), and a portfolio proposal (`PORTFOLIO_PROPOSAL.md` there).
+- Two locked reads ordered by the owner: `europe_momentum_oos` (not shown) and `europe_smallcap_filter` (against).
+- The second version of the chart engine: stage 1 (`docs/research/lines/crypto/engine2/STAGE1.md`) and stage 2, done 28 Dec
+  (recognition holds, no direction, no money: `docs/research/next-level/results/crypto_engine2/CRYPTO_ENGINE2.md`).
+  The models stage is pending (`engine2/MODELS_READY.md`).
 
 **Running.** Six paper books and the site (`docs/HOSTING.md`). No test is running and nothing is frozen that has not run.
 
@@ -44,7 +50,8 @@ backtest of a new idea without an approved pre-registration.
   and which of the tests in section 5 are written up first.
 - **Coins:** whether the 28-day trend rule gets a paper account beside a plain 28-day trend on Bitcoin, and whether 2025 and 2026 are
   ever read. The advice of all three results is: not now.
-- **The chart engine:** his marks on the 240 prepared charts (`STAGE1.md`, section 7). A stage 2 covers nine kinds of pattern at most and needs his word.
+- **The chart engine:** whether it is also tested on US daily shares (`docs/HANDOVER.md`, "Open points"). Both rounds of marks are in;
+  no further round is to be asked for now.
 - **Data:** the largest gap is US stocks with dead companies before 2016 (`docs/research/lines/high_return/search/DATA_SCOUT.md`). The free way
   needs an account of his, the other one costs USD 499 a year.
 - Whether to revise the `suspect` flag of the US panel on five days: 12 Aug 2019 and 9, 12, 16 and 18 March 2020.
@@ -267,12 +274,22 @@ One trial added by hand to each parent's line count (the register rows carry can
 
 ### Strategy search (26 and 27 Dec 2026)
 
-- About 300 ideas in nine areas, 3,455 logged looks, development years only. One entry per area in the knowledge base (`search_*`).
+- Counted on 28 Dec 2026 (end of the search): about 370 ideas computed and about 70 listed only (the catalogue's own count of
+  distinct ideas; its table has 84 rows, many grouping several ideas), 9,000 rows in the 23 files
+  `scripts/research/search/*/trials.csv` (summed; not 9,000 independent looks). Development years only. One entry per area in the
+  knowledge base (`search_*`). Catalogue: `docs/research/lines/high_return/search/CATALOGUE.md`.
 - What is left: filtered momentum, the Treasury calendar, newsy months, the breadth washout, a low-risk book of small companies, January in mid caps, a loss limiter on coins.
-- Portfolio A made 14.5% a year with a loss of 19% in 2008 to 2021. Expected are about 4 points above T-bills, less than the S&P 500 (5.4) and 60/40 (4.8).
+- At 27 Dec: portfolio A made 14.5% a year with a loss of 19% in 2008 to 2021. Expected are about 4 points above T-bills, less than the S&P 500 (5.4) and 60/40 (4.8).
 - Nothing is pre-registered or live.
 
 ### Chart engine, second version, stage 1 (27 Dec 2026)
 
 - 69% of its fresh calls are clean to a strict reader, against 29% of the first version's. Nine of 19 kinds reach the target.
 - Random charts show as many patterns as real ones. Nothing is said about later prices.
+
+### Chart engine, second version, stage 2 (28 Dec 2026)
+
+- Recognition holds: 106 of 114 calls right in the owner's second round. None of nine tests on later prices is in the set;
+  a reading aid without a direction. No book, no rule, no read of 2025 and 2026.
+- The models stage (`crypto_engine2_models`) is pending: noise check running on 28 Dec, nothing to report yet.
+- Details: `docs/research/next-level/results/crypto_engine2/CRYPTO_ENGINE2.md`; state and open points: `docs/HANDOVER.md`.

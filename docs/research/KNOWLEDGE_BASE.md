@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 46 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 61 | n/a |
+| Pre-registered follow-up tests | 49 | 0 |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 63 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **272** | **0** |
+| **All entries** | **277** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,14 +40,14 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 108 |
+| Why it did not pass (main reason) | Tests, of 111 |
 |---|---|
-| a simpler rule does as well (`no_better_than_simpler`) | 26 |
+| a simpler rule does as well (`no_better_than_simpler`) | 27 |
 | no edge before costs (`no_gross_edge`) | 18 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
+| the sample cannot decide (`low_power`) | 10 |
 | costs take it (`costs`) | 9 |
-| the sample cannot decide (`low_power`) | 8 |
 | faded after the first sample (`decay`) | 8 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
 | rests on a data or cost assumption (`data_or_cost_assumption`) | 3 |
@@ -189,6 +189,14 @@ From the crypto programme and the strategy search (26 and 27 Dec 2026):
 29. **Compare like with like in a diagnosis.** The importance table of `crypto_models` set the mean of five networks against one network and made
     even inputs that cannot matter look important.
 
+From the read of the European fund (28 Dec 2026):
+
+30. **A filter that looked like cheap insurance over 2000 to 2021 saved nothing in the one fall of the locked years.** In
+    `europe_smallcap_filter` the present filter lost 23.8% in 2022 against 22.1% for the fund and then trailed in the recovery
+    (2023: 8.7% against 13.1%). Faster forms chosen on the same development history grew less still. The speed that helped in
+    2020, a fall of weeks, did not help in 2022, a slow slide with rallies. Before a timing rule is trusted, ask for a pass on
+    unseen falls of both kinds, fast and slow, and a gain over the same average exposure held all the time.
+
 ### Drawdown rules: what the records say
 
 The owner's current focus is a momentum strategy with high returns and rules that limit the damage in downturns.
@@ -236,7 +244,7 @@ read with its time.
 | `ext/jkp`, `ext/osap`: published signals by country | `eq_composite` (US 2006 to 2025, 11 countries), `loser_eom` (15 countries 2000 to 2025), team G (13 themes and 176 signals, 2005 to 2021) | as listed | For a ranking of themes: 2022 to 2025. Team G's look means quality was chosen after seeing 2005 to 2021 |
 | `ext/index_daily`: 54 indices | `ind_trend` (24 country indices 1995 to 2026) | as listed | Indices before 1995 (not buyable, no dividends) |
 | `ext/intl_stocks`: 580 large stocks of five non-US indices, survivors only | `tech_momentum`, `risk_layer` | 2009 to 18 Dec 2026, read once on 22 Dec 2026 | Unread by any other family of rules, but no longer untouched |
-| `ext/crypto_archive`: Binance spot and perpetuals, dead coins included | `crypto_map`, `crypto_models`, `crypto_engine`, the audit and stage 1 of the second chart engine, `search_crypto_other` | 2017 to 2024 | **2025-01-01 to 2026-12-24.** Not blind for trend rules: `crypto_trend` and `crypto_trend_slow` read other sources to December 2026. The dated futures were counted, never used |
+| `ext/crypto_archive`: Binance spot and perpetuals, dead coins included | `crypto_map`, `crypto_models`, `crypto_engine`, the audit and stages 1 and 2 of the second chart engine (`crypto_engine2`), `search_crypto_other` | 2017 to 2024 | **2025-01-01 to 2026-12-24.** Not blind for trend rules: `crypto_trend` and `crypto_trend_slow` read other sources to December 2026. The dated futures were counted, never used |
 | Development periods of nearly every set in the store | the strategy search (`line_strategy_search`), about 300 ideas | to 2021; coins to 2024 | As before: the search opened no locked period. But its candidates were chosen on these years, so only later years can test them |
 | `ext/macro_vintages` | `search_portfolio` | 1962 to 1998 | Nothing |
 | `ext/crypto` | `crypto_trend` | Bitcoin 2012 to 2026, Ether 2015 to 2026, eight old coins 2014 to 2026 | Nothing |
@@ -330,12 +338,12 @@ Counts:
 <!-- KB:family_counts -->
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
-| Momentum (stocks and funds ranked on past return) | 3 | 14 | 8 | 1 | 10 | 1 | 37 |
-| Trend (long or cash on an asset's own trend) | 1 | 5 | 3 | 1 | 2 |  | 12 |
+| Momentum (stocks and funds ranked on past return) | 3 | 15 | 8 | 1 | 10 | 1 | 38 |
+| Trend (long or cash on an asset's own trend) | 1 | 6 | 4 | 1 | 2 |  | 14 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 8 |  | 7 |  | 23 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
 | Pairs and relative value | 2 | 2 |  |  |  | 2 | 6 |
-| Swing, breakout and pullback setups | 6 | 2 | 1 |  |  | 1 | 10 |
+| Swing, breakout and pullback setups | 6 | 3 | 2 |  |  | 1 | 12 |
 | Sector-relative stock rules | 5 | 2 |  |  |  |  | 7 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
 | Sessions: overnight, last half hour, intraday momentum |  | 3 | 3 |  | 5 |  | 11 |
@@ -390,8 +398,9 @@ sentences, intervals and sources are in the data file.
 | `mom_div_d1` | Rerun of mom_div on data with the dead names | pre-registered test | -0.43 [-1.08, 0.24] points a year, mean net return with the dead names minus without | Unchanged; still trails SPY. The claim that missing dead names flattered the record is falsified for 2017-02… | not a failure (measurement or open) |
 | `ndx_leaders_d1` | Rerun of ndx_leaders on data with the dead names | pre-registered test | 1.57 [-0.44, 3.69] points a year, mean net return with the dead names minus without | Open by the reading rule: better under by_reason_v1 (within chance), unchanged under flat_30 and strict_v1. N… | not a failure (measurement or open) |
 | `reruns_wave1` | Reruns on better data, wave 1: did missing dead names flatter four momentum records | pre-registered test | Three records unchanged (mom_rot_ndx100, mom_rot_sp500, mom_div: +0.5, +0.0 and -0.4 points a year). ndx_leaders open: better under the main delistin… | The claim that missing dead names flattered the record is falsified for all four, only in the windows tested.… | not a failure (measurement or open) |
+| `europe_momentum_oos` | Europe, published size-by-momentum portfolios: did the winners among smaller companies be… | pre-registered test | 2.00 [-4.40, 8.40] points a year, winners less own size group, second size fifth, before costs, 2022-01 to 2026-10 | NOT SHOWN: not shown, consistent with a smaller effect or none. By the plan the share-book form of the area i… | the sample cannot decide |
 
-Considered and never tested: Short-term momentum (high-turnover winners) and reversal-timed entry (`idea_b17`: reserve); 52-week high (`idea_b10`: reject); Sector-neutral vs industry momentum; factor momentum (`idea_b13`: reject); Frog in the pan / trend clarity (`idea_b15`: reject); All-time-high entry, wide trailing stop, single stocks (`idea_x3c`: reject); Long winners among coins (`idea_t23`: reject); Beta-targeted momentum (index exposure added when the winners are low-beta) (`idea_hb_beta_target`: withdrawn by all fi…); Momentum when it is paid (winners in favourable market states, the index otherw… (`idea_hb_state_momentum`: reject); Day and night momentum (ranking on the past intraday return) (`idea_hb_day_night`: reserve); Momentum in European and German mid caps (own book or a Europe momentum fund) (`idea_hr_europe_momentum`: own book parked; th…).
+Considered and never tested: Short-term momentum (high-turnover winners) and reversal-timed entry (`idea_b17`: reserve); 52-week high (`idea_b10`: reject); Sector-neutral vs industry momentum; factor momentum (`idea_b13`: reject); Frog in the pan / trend clarity (`idea_b15`: reject); All-time-high entry, wide trailing stop, single stocks (`idea_x3c`: reject); Long winners among coins (`idea_t23`: reject); Beta-targeted momentum (index exposure added when the winners are low-beta) (`idea_hb_beta_target`: withdrawn by all fi…); Momentum when it is paid (winners in favourable market states, the index otherw… (`idea_hb_state_momentum`: reject); Day and night momentum (ranking on the past intraday return) (`idea_hb_day_night`: reserve); Momentum in European and German mid caps (own book or a Europe momentum fund) (`idea_hr_europe_momentum`: Own share book clos…).
 
 ### Trend (long or cash on an asset's own trend)
 
@@ -407,6 +416,8 @@ Considered and never tested: Short-term momentum (high-turnover winners) and rev
 | `crypto_trend_slow` | Bitcoin and Ether trend without the two fastest channels, second version of crypto_trend | pre-registered test | 0.57 [-0.50, 1.46] excess Sharpe (locked) | Tier C (cap B). Criteria missed: 5 (locked 0.57 against 1.58) and 6 (replication t 0.64); 8 and 9 not shown.… | faded after the first sample |
 | `search_etf_allocation` | Strategy search, funds: 57 allocation and rotation ideas | exploratory | No candidate left. EA36 looked best (13.1% a year, Sharpe 0.76, funds 2008 to 2021), but it was the best of 45 neighbouring settings; the middle one… | Screened, in-sample; no tier. No candidate; EA34, EA52, EA03, EA12, EA21 and EA26 kept as interesting | chosen with hindsight |
 | `search_crypto_other` | Strategy search, coins outside the crypto programme: 35 ideas, 20 screened | exploratory | One candidate, as risk reduction only: co09 b made 101% a year with a largest loss of 45% against 104% and 88% for half Bitcoin, half Ether (t 3.3),… | Screened, in-sample; no tier. co09 b kept as a loss limiter; it rests on two falls (2018 and 2022) | the return is the benchmark's |
+| `trend_toolkit` | Trend and turning-point toolkit: 53 tools for leaving large falls early, one setting each… | exploratory | 1.38 [-0.23, 3.18] gain of the picked form against the same average share held, points a year | In-sample; no tier. The evidence picks a family (trend over a few weeks to half a year) and not a tool. Choic… | chosen with hindsight |
+| `europe_smallcap_filter` | A real European small-company fund behind three market filters, one read from 2022: did t… | pre-registered test | -1.20 [-6.70, 4.40] points a year, present filter less the same average share held, after 25 bp, 2022-01 to 2026-11 | Primary (present filter) AGAINST: it insured next to nothing, or cost more than twice the bearable price. Sec… | a simpler rule does as well |
 
 Considered and never tested: Hold managed-futures ETFs (DBMF, KMLM, CTA) as a sleeve (`idea_t02`: reserve); Breadth of the Nasdaq-100 members as a dial for index exposure (`idea_hb_breadth_dial`: reject as a rule).
 
@@ -467,6 +478,8 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `chart_patterns` | Chart patterns by rule, networks that read charts, and an engine that forecasts forming p… | pre-registered test | 0.00 [-0.01, 0.01] tight base, the most frequent pattern, against a random stock of the same liquidity third over 10 sessions, 2017-2021, before costs | No test on later prices passes; eight of nine falsifiers met. Not met is 'patterns cannot be seen coming', wh… | no edge before costs |
 | `first_pullback_and_opening_momentum` | Long-term index pullback and opening intraday momentum (removed after an hour) | removed early, no record | No result was recorded. pullback_indices_lt, open_us_momentum, open_eu_momentum and the intraday_momentum mode were removed in release 0.7.1, about 5… | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
 | `crypto_engine2_stage1` | Chart engine, second version, stage 1: does it recognise what a chart reader would accept | exploratory | 69.00 [65.00, 73.00] % of 470 fresh calls clean to a strict reader (first version: 29) | Exploratory, recognition only. Fewer than half of the kinds reach the target, so a stage 2 would cover nine a… | not a failure (measurement or open) |
+| `crypto_engine2_context` | Chart engine, second version: does a pattern go on in the direction of the impulse before… | exploratory | 0.60 [-1.70, 2.90] points more often in the impulse's direction than after the same impulse and a pause without a pattern, 4-hour bars | Exploratory, descriptive, nothing frozen. The general claim is not shown; the downward half is a hint from on… | a simpler rule does as well |
+| `crypto_engine2` | Chart engine, second version, stage 2: a reading aid. Is the pattern there, does what sur… | pre-registered test | 2.80 [-0.70, 6.30] points more often in the direction of a strong, loud impulse than after the same impulse and a pause without a pattern, 4-hour bars (D1) | Exploratory, no tier. Reading aid without a direction: the engine may describe, it shows no arrow and no perc… | the sample cannot decide |
 
 ### Sector-relative stock rules
 

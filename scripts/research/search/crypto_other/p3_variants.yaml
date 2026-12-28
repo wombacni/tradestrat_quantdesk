@@ -1,0 +1,48 @@
+# Third pass, after the crypto programme. Fixed on 27 Dec 2026 BEFORE any figure of this pass was looked at; not tuned afterwards.
+# Development to 2024-12-31, spot pairs in USDT of the Binance archive (shared tables, dead coins in, token swaps split).
+# NOT BLIND: the programme and the first agent have read these years.
+common:
+  window: "2018-01-03 to 2024-12-31 (as the map's book table); warm-up from the start of the tables, Bitcoin and Ether before their first archive bar from Bitstamp and Kraken"
+  timing: "decision on prices up to time t, traded 24 h later (lag 1)"
+  staggering: "D = four books that decide once a day at 00, 06, 12, 18 UTC; W = seven books that decide once a week, one per weekday, at 00 UTC. The figure is the mean of the books' daily returns; the range over the books is shown as the luck of the date"
+  schedule: "D for all rules but LT37 (weekly by its source); W of every D rule beside, as a second look at the luck of the date"
+  costs: "a side: taker fee 10 bp plus the shared layer's half-spread at the fill; double = twice both; retail = 25 bp plus the half-spread"
+  trade: "entry, exit, or size off by more than a fifth of the target; co09 as in its first form (off by a tenth of the book); a coin that ended is sold at its last price less three times the cost"
+  marks: "00 UTC daily; idle USDT earns nothing; no leverage"
+  owner: "return at least holding's AND largest loss at most 2/3 of holding's; at least 24 round trips a year (positions entered and left, mean of the books); never longer than 60 days without a position"
+  resampling: "whole calendar months of the paired daily returns, 5000 histories, blocks of 1 month (headline) and 3 months (as the map)"
+hold: {btc: "", eth: "", basket: "all eligible coins, equal parts, reset weekly", five: "g without a filter"}
+limiters:
+  a_trend: {rule: "Bitcoin while above its price of 28 days ago", neighbours: [21, 35]}
+  b_co09: {rule: "co09 b unchanged on half Bitcoin half Ether, started flat-out invested on the first day", neighbours: ["on Bitcoin alone", "on Ether alone"]}
+  c_lt36:
+    rule: "20 most traded eligible coins (30-day median volume, 365 days of listing, chosen monthly), equal parts; in each the mean of nine speeds 5,10,20,30,60,90,150,250,360: in at a close at the highest of n days, out below a stop = highest mid of the channel (closes) since entry; size min(1, 25% / 90-day volatility)"
+    neighbours: ["the same without the volatility sizing", "nine speeds on Bitcoin alone without the sizing"]
+  d_lt37: {rule: "weekly: all eligible coins but the weakest two fifths by 14-day return, equal parts", neighbours: ["the best fifth", "all eligible (= hold basket)"]}
+  e_voltarget: {rule: "Bitcoin at min(1, 60% / volatility of 30 days)", neighbours: ["40%", "80%"]}
+  f_trend_vol: {rule: "a times e", neighbours: ["40%", "80%"]}
+  g_five:
+    rule: "the five eligible coins with the highest 30-day median volume, chosen monthly (books choose on day 1, 8, 15, 22), equal parts"
+    filters: ["each coin's own 28-day trend", "co09 b on the basket", "60% volatility target on the basket", "trend and volatility target per coin"]
+co31_basis:
+  measure: "coin-margined quarterly future (USD), nearest contract with at least 30 days left, 00 UTC close over the USD spot (Binance USDT price times USDT in USD), annualised by days to expiry, mean of 7 days; high = above the 80th percentile of its last 365 days (at least 180)"
+  a: "next 7 days' return, high minus other days, Bitcoin and Ether"
+  b: "next 28 days' return and worst fall from the entry price, high minus other days; and beside 28-day return and volatility in one regression"
+  c: "gate: rule a_trend (Bitcoin; Ether beside) and out while the basis is high"
+co32_carry: "measurement only: spot long, the same future short, from the day the contract becomes the nearest with at least 30 days left ... held to its last 30 days, then the next; both legs' costs; against T-bills"
+co36_week_into_weekend:      # half Bitcoin, half Ether; the week's move = Monday 00 to Friday 18 UTC; bought Friday 21, sold Monday 00 UTC unless said; signal 3 h old
+  a: "held over the weekend after a rising week"
+  b: "held over the weekend after a falling week"
+  c: "held Monday 00 to 12 UTC after a rising week and weekend taken together (known Sunday 21 UTC)"
+co37_quarterly_expiry: "dropped by arithmetic before any look: 28 expiries from 2018 to 2024; a 72-hour return of Bitcoin varies by about 6 points, so the mean has an error of 1.1 points and only 3 points an event could be seen; co05 a holds the same Fridays"
+co38_dominance_turns:        # differs from co07 by speed, dead coins, 20 coins; decided D
+  a: "basket of the 20 most traded without Bitcoin while basket over Bitcoin is above its 10-day mean, else Bitcoin"
+  b: "the same with 20 days"
+  c: "a, and out while Bitcoin is below its price of 28 days ago"
+co39_shock:                  # time series, half Bitcoin half Ether, each on its own; checked every 6 hours, traded 6 h later, held 48 h
+  a: "bought after a 24-hour return above +1.5 usual days (deviation of 30 days)"
+  b: "bought after a 24-hour return below -1.5 usual days"
+  c: "b only while the coin is above its price of 28 days ago"
+# Notes after the run (nothing above was changed): the first carry figure rescaled the coins every day; replaced by coins fixed for
+# each contract (both logged). Checks of co36 a and co39 a (p3_weekend.py) and of part 1 (p3_checks.py) were added after the
+# screens; they use the same settings.

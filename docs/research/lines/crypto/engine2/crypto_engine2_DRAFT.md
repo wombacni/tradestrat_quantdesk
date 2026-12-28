@@ -38,6 +38,8 @@ falsified_if:
 ---
 # crypto_engine2: patterns a reader accepts, and what is behind them
 
+> **Replaced on 27 December 2026 by [`crypto_engine2_stage2_DRAFT.md`](crypto_engine2_stage2_DRAFT.md),** written after the owner's first marks. Kept as it was.
+>
 > **DRAFT, not frozen, 27 December 2026.** No code of this version exists beyond the audit, nothing was run, nothing may be run on it. It lies here and not in `next-level/prereg/`, where a draft adds a failing case to
 > `bench/tests/test_programme.py` and would be swept up by `bench.prereg freeze-all`. Its front matter passes the parser; it moves there as `crypto_engine2.md` when it is ready to freeze.
 > Numbers marked (open) wait for a ruling or for the owner's marks. Design with reasons: [`DESIGN.md`](DESIGN.md); audit: [`AUDIT.md`](AUDIT.md).

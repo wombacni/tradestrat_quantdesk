@@ -8737,9 +8737,11 @@ entries:
   idea_source: High-return line, candidates A5 and A7 (23 Dec 2026); notes/momentum_beyond_megacaps.md
   prior: not stated
   result: 'Not tested. Live: the MSCI Europe Momentum index beat its parent by 2.9 points a year in 2014 to 2025 and trails by 6.8 in 2026 to November; worst loss -60.5%. The desk''s mom_div found big winners outside the US at -0.55% a year from 2010. No free prices of dead German names.'
-  verdict: own book parked; the fund is the owner's separate allocation choice (literature only, never tested by the desk)
+  verdict: Own share book closed in this form after europe_momentum_oos (27 Dec 2026, published portfolios, not shown); the fund is the owner's
+    separate allocation choice (literature only, never tested by the desk)
   failure_class: not_tested
-  reopen_if: Prices of dead names and point-in-time membership for MDAX and SDAX (Bloomberg).
+  reopen_if: Prices of dead names and point-in-time membership for MDAX and SDAX (Bloomberg). The published months 2022-01 to 2026-10 are
+    spent (europe_momentum_oos); a retest needs months after 2026-10 or data of single companies.
   links:
     doc: docs/research/lines/high_return/PROPOSAL.md
   sources:
@@ -9716,8 +9718,11 @@ entries:
   failure_class: selection
   locked_read: none; US stocks and funds from 2022-01-03 unopened by the search
   trials: 1474
-  reopen_if: The owner's word on the draft; then the tests of its section 5, fixed together.
-  notes: 'Portfolio after about 300 screened ideas. Closest entries: portfolio_core, multi_premium, rb_core, risk_layer.'
+  reopen_if: The owner's word on the draft; then the tests of its section 5, fixed together. The filter on a European
+    small-company fund was read once (europe_smallcap_filter, AGAINST); a new test of it there needs months after November 2026.
+  notes: 'Portfolio after about 300 screened ideas. Closest entries: portfolio_core, multi_premium, rb_core, risk_layer.
+    Since 28 Dec 2026: the European half of portfolio 3 was tested on a real fund from 2022 and the filter did not help
+    (europe_smallcap_filter).'
   links:
     result: docs/research/lines/high_return/search/PORTFOLIO_DRAFT.md
     code: scripts/research/search/portfolio
@@ -9794,6 +9799,57 @@ entries:
   - docs/research/lines/high_return/search/areas/de_stocks.md
   - scripts/research/search/de_stocks/trials.csv
 
+- id: trend_toolkit
+  title: 'Trend and turning-point toolkit: 53 tools for leaving large falls early, one setting each, on 30 stock markets'
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-28'
+  family: trend
+  asset_class: stock indices of 28 countries, Nasdaq-100, US small companies; Bitcoin beside them
+  horizon: weeks to months
+  idea: 'A faster market filter than the present one (out when down over 12 months and 1 month): moving averages (EMA 10/50, 20/100, 50/200,
+    adaptive, lag-free), return signs over several horizons, channels, volatility triggers and targeting, hidden Markov and jump models,
+    CUSUM and Bayesian change points, one-sided Kalman, Hodrick-Prescott and L1 filters, drawdown rules, divergence, a learned
+    classifier, and seven ensembles. The aim: stay in through ordinary setbacks, be out for a large part of falls of 20% and more.'
+  reason: The present filter acts late; the owner finds a 12-month condition pointless because most corrections are shorter.
+  idea_source: Owner's order of 28 Dec 2026; survey of the literature with every source marked page, abstract or memory
+  data: ext/french daily market, ext/index_daily (27 national indices, Nasdaq-100, Russell 2000), ext/crypto bitstamp daily
+  period: 1928 to 2021; Bitcoin 2013 to 2024
+  data_read:
+  - ext/french daily US market and ext/index_daily, 29 indices | to 2021-12-31 | in-sample, 48 tools that can be chosen and five beside
+  - ext/crypto bitstamp Bitcoin | 2013 to 2024-12-31 | beside the rest
+  result: 'Medium-speed trend tools avoid 50% to 65% of falls of 20% and more, the present filter 26% (17% of fast falls, no more than
+    holding its average share); 33 tools are better there beyond chance (max-t over all). No tool earns more at the same exposure beyond
+    chance, and none grew faster than holding from 2010 on. Every second exit is a false alarm; about 60% of the first half year of the
+    rebound is missed. The frozen rule picks page_hinkley (64% avoided, invested 49% of the time, gain +1.4 points a year, -0.2 to 3.2),
+    a narrow pass that changes without Europe or without 2007-09; its score also rewards holding little. Best on most measures but named
+    after the outcome: kalman (59% avoided, +1.9, -0.5 to 4.8). No gain on random walks or shuffled history. Warnings of a reversal
+    (divergence, steep rises) and volatility rules added nothing.'
+  headline:
+    metric: gain of the picked form against the same average share held, points a year
+    value: 1.38
+    lo: -0.23
+    hi: 3.18
+  benchmark: The same index held at the tool's average share; the present filter; the 10-month rule; holding
+  verdict: In-sample; no tier. The evidence picks a family (trend over a few weeks to half a year) and not a tool. Choice between the
+    rule's pick and kalman is the lead's
+  failure_class: selection
+  locked_read: none
+  trials: 301
+  reopen_if: A large fall in years nobody has read. The test on a European small-company fund (europe_smallcap_filter, 2022 to
+    November 2026) adopted no form; European fund prices from 2022 are spent for filter questions.
+  notes: 'Closest entries: search_portfolio (present filter, 10-month rule), turning_point_lev, risk_layer, ind_trend, idea_w2_08.
+    About 24 independent calendar windows hold all 291 large falls.
+    Out of sample (europe_smallcap_filter, 28 Dec 2026): the rule''s pick page_hinkley failed (AGAINST), kalman was NOT SHOWN.'
+  links:
+    result: docs/research/lines/high_return/trend_toolkit/RESULTS.md
+    code: scripts/nl/trend_toolkit
+  sources:
+  - docs/research/lines/high_return/trend_toolkit/RESULTS.md
+  - docs/research/lines/high_return/trend_toolkit/PROTOCOL.md
+  - docs/research/lines/high_return/trend_toolkit/SURVEY.md
+  - scripts/nl/trend_toolkit/trials.csv
+
 - id: crypto_engine2_stage1
   title: 'Chart engine, second version, stage 1: does it recognise what a chart reader would accept'
   group: exploratory
@@ -9814,7 +9870,10 @@ entries:
     engine's signals
   result: '69% of 470 fresh calls are clean (interval 65% to 73%), against 29% of the first version''s. Nine of 19 kinds reach the target
     of 70%. It names 29% of the old signals that were clean. Random walks show as many patterns as real coins (117 against 86 in 10,000
-    bars). 7,947 calls compared with later bars changed: no difference.'
+    bars). 7,947 calls compared with later bars changed: no difference.
+    The owner then marked 240 charts: he sees a real pattern in 86% (78% to 91%) of 114 calls and agrees with the name in 79%
+    (71% to 85%); half of 48 signals the audit had rejected are real to him. Rules changed on half of his charts: names right in
+    86% (74% to 93%) of the calls judged on the other half, before 77%.'
   headline:
     metric: '% of 470 fresh calls clean to a strict reader (first version: 29)'
     value: 69
@@ -9826,7 +9885,7 @@ entries:
   failure_class: none
   locked_read: none; 2025-01-01 on unopened
   trials: 0
-  reopen_if: The owner's own marks on the 240 prepared charts; then a frozen plan for stage 2 on his word.
+  reopen_if: The owner's second round of marks (240 new charts are ready); then a frozen plan for stage 2 on his word.
   notes: 'The reader was the agent that built the rules. The audit found clean patterns of the first engine no better than a plain breakout
     after costs. Closest entries: chart_patterns, crypto_engine, path_shape.'
   config: config/research/crypto_engine2.yaml
@@ -9838,6 +9897,120 @@ entries:
   - docs/research/lines/crypto/engine2/STAGE1.md
   - docs/research/lines/crypto/engine2/AUDIT.md
   - docs/research/lines/crypto/engine2/crypto_engine2_DRAFT.md
+  - docs/research/lines/crypto/engine2/MARKS1.md
+
+- id: crypto_engine2_context
+  title: 'Chart engine, second version: does a pattern go on in the direction of the impulse before it'
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-27'
+  family: swing_breakout
+  asset_class: crypto spot, dead coins included
+  horizon: hours to days
+  idea: Triangles, rectangles and flags are continuation formations, so after a strong impulse with high volume the pattern should
+    go on in the impulse's direction (the owner's example, a symmetrical triangle after a strong, loud fall). Measured from the bar
+    at which a clean shape stands and only the break is missing.
+  reason: The textbooks call these formations pauses of a move; the side that pushed before is expected to push again.
+  idea_source: The owner, 27 Dec 2026; Edwards and Magee, Murphy, Bulkowski (from memory)
+  data: ext/crypto_archive, development tables crypto_archive@4284c263, 4-hour and daily bars of spot coins
+  period: 2020-01-01 to 2024-12-31
+  data_read:
+  - ext/crypto_archive, spot coins | 2020 to 2024-12-31 | what followed 20,565 shapes and 15,371 pauses without a shape; years
+    read before by crypto_engine, crypto_map and crypto_models, not blind
+  result: 'Not as a general rule. On 4-hour bars 51.2% (error 0.9) of 11,807 patterns go two usual ranges in the impulse''s
+    direction first, after an equal pause without a pattern 50.6%, on the same bars dealt again 50.2%; daily 49.0% (2.4). 61%
+    break with the impulse, on dealt bars 60%: geometry. The owner''s example, strong, loud and downward: 56.1% (2.8) of 1,033,
+    pauses 46.9%; its mirror image upward 48.4%, pauses 51.9%. Trades with the break lose 16 bp after costs on 4-hour bars.'
+  headline:
+    metric: points more often in the impulse's direction than after the same impulse and a pause without a pattern, 4-hour bars
+    value: 0.6
+    lo: -1.7
+    hi: 2.9
+  benchmark: The same impulse followed by a pause without a pattern; the coins' own bars dealt again; random walks; the coin's
+    usual share
+  verdict: Exploratory, descriptive, nothing frozen. The general claim is not shown; the downward half is a hint from one row of
+    many that its mirror image contradicts
+  failure_class: no_better_than_simpler
+  locked_read: none; 2025-01-01 on unopened
+  trials: 140
+  reopen_if: A frozen stage 2 on the owner's word, with both directions in one test and beside it the rival reading that after a
+    strong, loud move coins with a clean pattern fall whichever way they came from, confirmed on data that has not been asked.
+  notes: '140 rows of one table fixed before the first look; 6 of the 123 with enough cases lie beyond twice their error, about as
+    many as chance gives. The same work added the impulse, the class of the textbooks, a gauge of buyers and sellers and reversal
+    zones to every call; gauge and zones are untested. Closest entries: crypto_engine, crypto_engine2_stage1, crypto_map (coins
+    fall behind after a buying climax).'
+  config: config/research/crypto_engine2.yaml
+  links:
+    result: docs/research/lines/crypto/engine2/CONTEXT.md
+    doc: docs/research/lines/crypto/engine2/crypto_engine2_stage2_DRAFT.md
+    code: scripts/nl/tests_crypto_engine2
+  sources:
+  - docs/research/lines/crypto/engine2/CONTEXT.md
+  - docs/research/lines/crypto/engine2/crypto_engine2_stage2_DRAFT.md
+
+- id: crypto_engine2
+  title: 'Chart engine, second version, stage 2: a reading aid. Is the pattern there, does what surrounds it tell the direction, does it pay'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-28'
+  family: swing_breakout
+  asset_class: crypto spot, dead coins included
+  horizon: hours to days
+  idea: Second version of crypto_engine, one stated change, what counts as a pattern is judged by a reader's checklist set on the owner's
+    marks. Then nine tests on 4-hour bars. Do triangles, rectangles and flags go on in the direction of a strong, loud impulse
+    (also after falls alone, and for symmetrical triangles), do strong price zones turn the price, does the pressure of buyers
+    inside a pattern tell the side, and do three purchases built on this pay after costs.
+  reason: The textbooks call these formations pauses of a move. Prices are said to turn at past levels, and buyers in a hurry inside
+    a pattern should show who will win.
+  idea_source: 'The owner, 27 Dec 2026; Edwards and Magee, Murphy, Bulkowski (from memory); Garzarelli et al. 2014 (abstract); parent
+    crypto_engine (amendment A13)'
+  data: ext/crypto_archive, development tables crypto_archive@4284c263 (Binance public archive, spot), 4-hour bars; the owner's second
+    round of marks, 240 charts, for recognition only
+  period: 2020-01-01 to 2024-12-31
+  data_read:
+  - ext/crypto_archive, spot coins above the floor | 2019-03 to 2024-12-31 | development, one run; years read before by crypto_engine,
+    crypto_map, crypto_models and crypto_engine2_context, not blind
+  - 'left unread: ext/crypto_archive from 2025-01-01 to 2026-12-24 | - | not opened by this test'
+  result: 'Recognition holds: 106 of 114 calls right under the engine''s name (86 needed), one "no pattern", all ten kinds stay. None of
+    nine tests is in the false-discovery set. After a strong, loud impulse a pattern goes on 2.8 points (error 1.8) more often than
+    after a pause without a pattern (p 0.15 over three comparisons). After falls alone +10.7 (3.1) over the pauses, +5.8 (2.2) over
+    the usual share, +4.9 (2.7) over bars dealt again: p 0.037, 0.011 needed; the same 1,039 cases had been seen before the freeze.
+    Symmetrical triangles after a fall: 95 cases, too few. Strong zones hold 2.3 points (0.6) less often than random levels. Pressure
+    -0.7 points (1.2). Trades after costs +16 bp (39), -42 (19) and -44 (10).'
+  headline:
+    metric: points more often in the direction of a strong, loud impulse than after the same impulse and a pause without a pattern,
+      4-hour bars (D1)
+    value: 2.8
+    lo: -0.7
+    hi: 6.3
+  benchmark: 'Direction: the coin''s usual share, the same detector on bars dealt again, and the same impulse with a pause that holds no
+    pattern, all three. Zones: levels at random places. Trades: zero after costs, and plain breaks or random levels before costs'
+  verdict: 'Exploratory, no tier. Reading aid without a direction: the engine may describe, it shows no arrow and no percentage; no
+    book, no rule, the locked years stay unopened'
+  failure_class: low_power
+  locked_read: none; 2025-01-01 to 2026-12-24 unopened
+  trials: 9
+  reopen_if: Not on 2020 to 2024 and not with other limits; the plan foresees no second attempt on these years. The hint after falls
+    (three of four cases are bear flags) could only be asked on data nobody has read, as a frozen plan on the owner's word.
+  notes: 'All of D1, D2, D4 and Z recomputed with own code from the run''s list of cases: equal to the last digit. The gap of D2 over the
+    pauses is half made by the pauses, which do worse than usual; without flags nothing is left over the usual share. The zones''
+    lag is steady (five of five years, three of three classes) and only in part a lean of the method; it was noticed afterwards and is no claim. By the
+    noise check only the zones had power for a plausible effect (3 points). The check passed on its third run, after one money test
+    was dropped. Closest entries: crypto_engine, crypto_engine2_stage1, crypto_engine2_context, crypto_map, chart_patterns.'
+  config: config/research/crypto_engine2_stage2.yaml
+  links:
+    prereg: docs/research/next-level/prereg/crypto_engine2.md
+    result: docs/research/next-level/results/crypto_engine2/CRYPTO_ENGINE2.md
+    doc: docs/research/lines/crypto/engine2/CONTEXT.md
+    code: scripts/nl/tests_crypto_engine2
+  sources:
+  - docs/research/next-level/results/crypto_engine2/CRYPTO_ENGINE2.md
+  - docs/research/next-level/results/crypto_engine2/result.json
+  - docs/research/next-level/results/crypto_engine2/tests.csv
+  - docs/research/next-level/results/crypto_engine2/recognition.json
+  - docs/research/next-level/results/crypto_engine2/recheck/recompute.csv
+  - docs/research/next-level/prereg/crypto_engine2.md
+  - docs/research/next-level/registry.csv
 
 - id: mom_rot_ndx100_d1
   title: Rerun of mom_rot_ndx100 on data with the dead names
@@ -10319,4 +10492,111 @@ entries:
   - docs/research/next-level/results/pairs_range/RESULT.md
   - docs/research/next-level/results/pairs_range/result.json
   - docs/research/next-level/prereg/pairs_range.md
+  - docs/research/next-level/registry.csv
+
+- id: europe_momentum_oos
+  title: 'Europe, published size-by-momentum portfolios: did the winners among smaller companies beat their size group from 2022'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-27'
+  family: momentum
+  asset_class: European stocks, published portfolios
+  horizon: months
+  idea: The winners of months 12 to 2 in Europe's second size fifth (companies of about EUR 1 billion) earned more than their own size
+    group from January 2022 to October 2026, before costs. One claim, one read.
+  reason: News on little-followed companies spreads slowly and trading them is dear; from 2010 to 2021 the published gain was 8.3 points
+    a year before costs.
+  idea_source: Strategy search, area europe_momentum (26 and 27 Dec 2026); Fama, French 2012; the owner's order of 27 Dec 2026
+  data: ext/french Europe_25_Portfolios_ME_Prior_12_2 (value and equal weighted returns, number of firms, average firm size; monthly)
+    and Europe_Mom_Factor
+  period: 2022-01-31 to 2026-10-31 (58 months)
+  data_read:
+  - ext/french Europe_25_Portfolios_ME_Prior_12_2 and Europe_Mom_Factor | 2010-01 to 2021-12 | development, seen data
+  - the same | 2022-01-01 to 2026-10-31 | locked, read once (mom_div had read the largest size fifth of this file before)
+  result: 'Winners less own size group, second fifth, value weights, before costs: +2.0 points a year (-4.4 to +8.4, one-sided p 0.270).
+    Secondaries without a pass rule: third fifth +3.9 (p 0.132), equal weights +2.1 (p 0.245), published long-short factor +7.9
+    (p 0.042). By year 2022 to 2026: +3.5, -5.4, +4.0, +3.1, +4.5. After the plan''s assumed costs the second fifth is negative in every
+    country group.'
+  headline:
+    metric: points a year, winners less own size group, second size fifth, before costs, 2022-01 to 2026-10
+    value: 2.0
+    lo: -4.4
+    hi: 8.4
+  benchmark: The same size group, all five momentum portfolios of the size fifth weighted by number of firms times average size
+  verdict: 'NOT SHOWN: not shown, consistent with a smaller effect or none. By the plan the share-book form of the area is closed; the
+    note on a small-company fund with the market filter stays. The 58 months are spent for this question and close variants'
+  failure_class: low_power
+  locked_read: 2022-01-01 to 2026-10-31, one read on 27 Dec 2026, on the owner's order (locked_reads.csv)
+  trials: 1
+  reopen_if: Months after October 2026 or data of single companies (with those that disappeared). Not other size fifths, weights,
+    look-backs, long less short or parts of Europe in this file on the read months.
+  notes: 'Limits: published portfolios of an outside author (he sets companies, limits and dead names), dollars, before costs; no
+    measurement of any country or of a book the owner could trade. Power stated before the read: 26%, 54% and 87% at a true 3, 5 and 8
+    points. The secondaries are reported only and carry no pass. Closest entries: idea_hr_europe_momentum, mom_div, search_de_stocks.
+    The note on the fund with the filter was tested on 28 Dec 2026 and did not hold (europe_smallcap_filter).'
+  config: config/research/europe_momentum_oos.yaml
+  links:
+    prereg: docs/research/next-level/prereg/europe_momentum_oos.md
+    result: docs/research/next-level/results/europe_momentum_oos/RESULT.md
+    doc: docs/research/lines/high_return/search/areas/europe_momentum.md
+    code: scripts/nl/tests_europe_momentum_oos
+  sources:
+  - docs/research/next-level/results/europe_momentum_oos/RESULT.md
+  - docs/research/next-level/results/europe_momentum_oos/result.json
+  - docs/research/next-level/prereg/europe_momentum_oos.md
+  - docs/research/next-level/locked_reads.csv
+  - docs/research/next-level/registry.csv
+
+- id: europe_smallcap_filter
+  title: 'A real European small-company fund behind three market filters, one read from 2022: did the insurance work at a bearable price'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-28'
+  family: trend
+  asset_class: European stocks, one fund of smaller companies (Xtrackers MSCI Europe Small Cap, in euro)
+  horizon: weeks to months
+  idea: A market filter on the European market keeps a small-company fund out of a large part of its worst fall without giving up
+    too much growth. Three claims, one read; the present filter (pf_stagger S1) is primary, page_hinkley (the trend toolkit's pick
+    by its pre-fixed rule) second, kalman (named with hindsight) third.
+  reason: Trend filters cut the largest loss in many markets in development; the owner asked for faster forms beside the present one.
+  idea_source: Owner's orders of 28 Dec 2026; search_portfolio (present filter); trend_toolkit (page_hinkley, kalman)
+  data: 'ext/eu_funds: Yahoo daily closes of European funds through the desk''s provider (XXSC.DE fund, XMEU.DE signal, XEON.DE cash)'
+  period: 2022-01-03 to 2026-11-30 (1251 days)
+  data_read:
+  - ext/eu_funds, the European funds | 2008 to 2021-12-31 | development, seen data
+  - the same | 2022-01-01 to 2026-11-30 | locked, read once
+  result: 'Fund held +3.5% a year, largest loss -32.6%. Present filter +2.2%, -31.3% (0.96 of the fund''s loss); 2022 -23.8% against
+    -22.1%. page_hinkley -3.4%, -27.2%, invested 42%, every exit bought back higher. kalman -1.2%, -27.8% (0.85). Beside, no
+    verdict: 10-day against 50-day mean -4.1%, -23.6%, 13 exits; vote of seven tools -0.1%, -19.1% (0.59); plain 10-month rule
+    +0.5%, -19.5% (0.60). No form was better on both growth and loss than the same average share held constantly. Much the same
+    with the sister fund as signal, at double cost and on the other small-company fund lines.'
+  headline:
+    metric: points a year, present filter less the same average share held, after 25 bp, 2022-01 to 2026-11
+    value: -1.2
+    lo: -6.7
+    hi: 4.4
+  benchmark: The same fund held all the time; also the same average share held constantly
+  verdict: 'Primary (present filter) AGAINST: it insured next to nothing, or cost more than twice the bearable price. Second
+    (page_hinkley) AGAINST. Third (kalman) NOT SHOWN: neither shown nor refuted. By the plan the present filter on small-company
+    funds is closed, and page_hinkley is closed on these funds; no paper proposal follows'
+  failure_class: no_better_than_simpler
+  locked_read: 2022-01-01 to 2026-11-30, one read on 28 Dec 2026, on the owner's order (locked_reads.csv)
+  trials: 7
+  reopen_if: Months after November 2026. The prices of European funds from 2022 on are spent for filter questions, in every form,
+    also the other tools of the toolkit and other averages.
+  notes: 'Limits: one market and one fund of the claims; about five years with one large fall (2022) and no second one; the test
+    was not blind to the general course of 2022; the faster forms were chosen on development data to 2021; costs are assumptions,
+    tax not counted; not rebuilt by a second person. Tier C at most. Closest entries: search_portfolio, trend_toolkit,
+    europe_momentum_oos, turning_point_lev.'
+  config: config/research/europe_smallcap_filter.yaml
+  links:
+    prereg: docs/research/next-level/prereg/europe_smallcap_filter.md
+    result: docs/research/next-level/results/europe_smallcap_filter/RESULT.md
+    doc: docs/research/lines/high_return/search/areas/europe_momentum.md
+    code: scripts/nl/tests_europe_smallcap_filter
+  sources:
+  - docs/research/next-level/results/europe_smallcap_filter/RESULT.md
+  - docs/research/next-level/results/europe_smallcap_filter/result.json
+  - docs/research/next-level/prereg/europe_smallcap_filter.md
+  - docs/research/next-level/locked_reads.csv
   - docs/research/next-level/registry.csv

@@ -18,9 +18,9 @@ sys.path[:0] = [p for p in (str(NL), str(NL / "data"), str(NL.parents[1])) if p 
 from tests_crypto_engine2 import detect2 as d2  # noqa: E402
 from tests_crypto_engine2.audit.data import CLASSES, LAST, STORE, Panel  # noqa: E402
 
-FOLDER = STORE / "nl_results" / "crypto_engine2" / "stage1"
+FOLDER = STORE / "nl_results" / "crypto_engine2" / d2.RULES      # "marks1" or "stage1"
 SEED = 20261228                                   # the audit used 20261227
-WORKERS = 3
+WORKERS = 6
 _panels: dict = {}
 
 

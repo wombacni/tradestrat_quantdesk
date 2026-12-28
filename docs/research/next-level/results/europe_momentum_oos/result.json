@@ -1,0 +1,141 @@
+{
+ "claim": {
+  "months": 58,
+  "points": 1.997549938115956,
+  "error": 3.2578227942627107,
+  "t": 0.6131548780473275,
+  "lo": -4.430991661351554,
+  "hi": 8.38233083309575,
+  "p_one_sided": 0.26974605078984204,
+  "t_plain": 0.6120248928601786,
+  "tracking": 7.175496097199104,
+  "months_above": 0.5344827586206896
+ },
+ "reading": "NOT SHOWN",
+ "secondary": {
+  "third fifth, value weights": {
+   "months": 58,
+   "points": 3.880652652853646,
+   "error": 3.556895098332002,
+   "t": 1.0910225198020231,
+   "lo": -3.3117177772654207,
+   "hi": 10.730727175049642,
+   "p_one_sided": 0.1321735652869426,
+   "t_plain": 1.076384660372271,
+   "tracking": 7.926120045661429,
+   "months_above": 0.5862068965517241
+  },
+  "second fifth, equal weights": {
+   "months": 58,
+   "points": 2.1262935858319874,
+   "error": 3.1481824162693646,
+   "t": 0.6754035518537937,
+   "lo": -4.217386313857366,
+   "hi": 8.286280633143711,
+   "p_one_sided": 0.24495100979804038,
+   "t_plain": 0.6752670649211483,
+   "tracking": 6.9226286377187725,
+   "months_above": 0.5517241379310345
+  },
+  "published momentum factor, long less short": {
+   "months": 58,
+   "points": 7.926206896551724,
+   "error": 4.795423628487965,
+   "t": 1.6528689664589484,
+   "lo": -2.0919827586206905,
+   "hi": 16.887,
+   "p_one_sided": 0.041991601679664065,
+   "t_plain": 1.6362958139429873,
+   "tracking": 10.64944460605448,
+   "months_above": 0.6724137931034483
+  }
+ },
+ "by_year": {
+  "2022": {
+   "points": 3.5073382765574515,
+   "months": 12
+  },
+  "2023": {
+   "points": -5.436841445676249,
+   "months": 12
+  },
+  "2024": {
+   "points": 4.0147109403141075,
+   "months": 12
+  },
+  "2025": {
+   "points": 3.062178603186038,
+   "months": 12
+  },
+  "2026": {
+   "points": 4.507438326512438,
+   "months": 10
+  }
+ },
+ "net_second_fifth": {
+  "euro area without taxed names": {
+   "central": -1.122450061884044,
+   "high": -2.802450061884044
+  },
+  "United Kingdom": {
+   "central": -4.722450061884044,
+   "high": -6.4024500618840445
+  },
+  "Switzerland": {
+   "central": -2.722450061884044,
+   "high": -4.4024500618840445
+  },
+  "Nordics": {
+   "central": -2.722450061884044,
+   "high": -4.4024500618840445
+  },
+  "taxed French names": {
+   "central": -2.722450061884044,
+   "high": -4.4024500618840445
+  }
+ },
+ "net_third_fifth": {
+  "euro area without taxed names": {
+   "central": 1.8786526528536456,
+   "high": 1.185652652853646
+  },
+  "United Kingdom": {
+   "central": -1.5863473471463547,
+   "high": -2.2793473471463543
+  },
+  "Switzerland": {
+   "central": 0.338652652853646,
+   "high": -0.3543473471463545
+  },
+  "Nordics": {
+   "central": 0.338652652853646,
+   "high": -0.3543473471463545
+  },
+  "taxed French names": {
+   "central": 0.338652652853646,
+   "high": -0.3543473471463545
+  }
+ },
+ "sharpe": {
+  "claim": 0.2783849243393336,
+  "third": 0.4896030630999366,
+  "equal": 0.30715118448599443,
+  "factor": 0.7442835931599168
+ },
+ "id": "europe_momentum_oos",
+ "reader": "lead (Claude Fable 5.2), on the owner's order of 27 Dec 2026",
+ "prereg_sha256": "6f781f5bda00c78dd418fed04f53fb86bbcca908a55345b58929b4255a237270",
+ "commit": "0abdeb4769c6cb59776bda248098b31666ed6f48",
+ "written": "2026-12-27T21:19:56Z",
+ "period": [
+  "2022-01-31",
+  "2026-10-31"
+ ],
+ "files": {
+  "ret_vw": "15aa174ec2340daae9d9e6dd1d7f1478ad3b3b3b60b40357afb900f4a6534ee8",
+  "ret_ew": "ac3ef9e3b3268ba391b0a8d0d13ecd5273f8ab6a083742b913e080348fd4f701",
+  "firms": "5bfdc2634c247190e997994591657c8523ee203b15be7e0b475d8828adc7f253",
+  "size": "51261f294e76cc1e22a456687483c938c314cb2a36723db69c290b27ca28bd36",
+  "factor": "80ac4add5a923ef1d52179e7d8947fc7c7c259ecbc2332c7e894c77357110947"
+ }
+}

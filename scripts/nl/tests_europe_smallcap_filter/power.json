@@ -1,0 +1,200 @@
+{
+ "2000 to 2021, reconstructed | as measured | present": {
+  "PASS": 0.39430284857571213,
+  "PASSED BY HOLDING LESS": 0.0024987506246876563,
+  "NOT SHOWN": 0.39030484757621187,
+  "AGAINST": 0.2128935532233883,
+  "loss part": 0.4097951024487756,
+  "growth part": 0.767616191904048,
+  "no fall": 0.09745127436281859,
+  "median ratio": 0.7489807723365123,
+  "median behind": -0.3631636984822162,
+  "median share": 0.838269680436477,
+  "beats the same share": 0.5337331334332833
+ },
+ "2000 to 2021, reconstructed | worthless | present": {
+  "PASS": 0.074,
+  "PASSED BY HOLDING LESS": 0.004,
+  "NOT SHOWN": 0.3025,
+  "AGAINST": 0.6195,
+  "loss part": 0.1005,
+  "growth part": 0.592,
+  "no fall": 0.0975,
+  "median ratio": 0.9731078627635574,
+  "median behind": 1.6434406619140252,
+  "median share": 0.838315761825645,
+  "beats the same share": 0.1995
+ },
+ "2000 to 2021, reconstructed | as measured | page_hinkley": {
+  "PASS": 0.42278860569715143,
+  "PASSED BY HOLDING LESS": 0.1294352823588206,
+  "NOT SHOWN": 0.19140429785107446,
+  "AGAINST": 0.2563718140929535,
+  "loss part": 0.7336331834082959,
+  "growth part": 0.5937031484257871,
+  "no fall": 0.09745127436281859,
+  "median ratio": 0.45469035441035305,
+  "median behind": 0.08585401787095659,
+  "median share": 0.5261106780982073,
+  "beats the same share": 0.47176411794102946
+ },
+ "2000 to 2021, reconstructed | worthless | page_hinkley": {
+  "PASS": 0.114,
+  "PASSED BY HOLDING LESS": 0.092,
+  "NOT SHOWN": 0.269,
+  "AGAINST": 0.525,
+  "loss part": 0.3775,
+  "growth part": 0.4435,
+  "no fall": 0.0975,
+  "median ratio": 0.8185815858192254,
+  "median behind": 3.5273685709364786,
+  "median share": 0.5255155186752217,
+  "beats the same share": 0.177
+ },
+ "2000 to 2021, reconstructed | as measured | kalman": {
+  "PASS": 0.6181909045477262,
+  "PASSED BY HOLDING LESS": 0.01899050474762619,
+  "NOT SHOWN": 0.2303848075962019,
+  "AGAINST": 0.13243378310844578,
+  "loss part": 0.7171414292853573,
+  "growth part": 0.7251374312843578,
+  "no fall": 0.09745127436281859,
+  "median ratio": 0.4607568646871911,
+  "median behind": -1.4302776566479602,
+  "median share": 0.7298985167837627,
+  "beats the same share": 0.6326836581709145
+ },
+ "2000 to 2021, reconstructed | worthless | kalman": {
+  "PASS": 0.104,
+  "PASSED BY HOLDING LESS": 0.017,
+  "NOT SHOWN": 0.307,
+  "AGAINST": 0.572,
+  "loss part": 0.177,
+  "growth part": 0.485,
+  "no fall": 0.0975,
+  "median ratio": 0.9427523666430129,
+  "median behind": 2.639846988011818,
+  "median share": 0.7304245792692847,
+  "beats the same share": 0.1815
+ },
+ "2000 to 2021, reconstructed | real windows | present": {
+  "PASS": 0.4368932038834951,
+  "PASSED BY HOLDING LESS": 0.0,
+  "NOT SHOWN": 0.4368932038834951,
+  "AGAINST": 0.1262135922330097,
+  "starts": 206
+ },
+ "2000 to 2021, reconstructed | real windows | page_hinkley": {
+  "PASS": 0.5145631067961165,
+  "PASSED BY HOLDING LESS": 0.009708737864077669,
+  "NOT SHOWN": 0.0825242718446602,
+  "AGAINST": 0.3932038834951456,
+  "starts": 206
+ },
+ "2000 to 2021, reconstructed | real windows | kalman": {
+  "PASS": 0.616504854368932,
+  "PASSED BY HOLDING LESS": 0.0,
+  "NOT SHOWN": 0.1262135922330097,
+  "AGAINST": 0.25728155339805825,
+  "starts": 206
+ },
+ "2010 to 2021, real funds | as measured | present": {
+  "PASS": 0.06896551724137931,
+  "PASSED BY HOLDING LESS": 0.0,
+  "NOT SHOWN": 0.3078460769615192,
+  "AGAINST": 0.6231884057971014,
+  "loss part": 0.08495752123938032,
+  "growth part": 0.47426286856571714,
+  "no fall": 0.11744127936031984,
+  "median ratio": 0.9418762384624004,
+  "median behind": 2.6738865657336186,
+  "median share": 0.8775060144346432,
+  "beats the same share": 0.12693653173413294
+ },
+ "2010 to 2021, real funds | worthless | present": {
+  "PASS": 0.0555,
+  "PASSED BY HOLDING LESS": 0.0,
+  "NOT SHOWN": 0.264,
+  "AGAINST": 0.6805,
+  "loss part": 0.0635,
+  "growth part": 0.5785,
+  "no fall": 0.1175,
+  "median ratio": 0.9999999999999996,
+  "median behind": 2.026711755850774,
+  "median share": 0.8780024192431757,
+  "beats the same share": 0.1475
+ },
+ "2010 to 2021, real funds | as measured | page_hinkley": {
+  "PASS": 0.30334832583708143,
+  "PASSED BY HOLDING LESS": 0.04547726136931534,
+  "NOT SHOWN": 0.25687156421789104,
+  "AGAINST": 0.39430284857571213,
+  "loss part": 0.6866566716641679,
+  "growth part": 0.3818090954522739,
+  "no fall": 0.11744127936031984,
+  "median ratio": 0.5442958482734931,
+  "median behind": 4.964458407232463,
+  "median share": 0.4817813765182186,
+  "beats the same share": 0.392303848075962
+ },
+ "2010 to 2021, real funds | worthless | page_hinkley": {
+  "PASS": 0.0735,
+  "PASSED BY HOLDING LESS": 0.025,
+  "NOT SHOWN": 0.233,
+  "AGAINST": 0.6685,
+  "loss part": 0.3505,
+  "growth part": 0.216,
+  "no fall": 0.1175,
+  "median ratio": 0.8926769495817778,
+  "median behind": 6.551147444355188,
+  "median share": 0.48159893400985987,
+  "beats the same share": 0.1355
+ },
+ "2010 to 2021, real funds | as measured | kalman": {
+  "PASS": 0.10794602698650675,
+  "PASSED BY HOLDING LESS": 0.0014992503748125937,
+  "NOT SHOWN": 0.31434282858570717,
+  "AGAINST": 0.5762118940529735,
+  "loss part": 0.3683158420789605,
+  "growth part": 0.13193403298350825,
+  "no fall": 0.11744127936031984,
+  "median ratio": 0.78986379458909,
+  "median behind": 6.529436603830185,
+  "median share": 0.7703464947622884,
+  "beats the same share": 0.1024487756121939
+ },
+ "2010 to 2021, real funds | worthless | kalman": {
+  "PASS": 0.0935,
+  "PASSED BY HOLDING LESS": 0.0,
+  "NOT SHOWN": 0.2485,
+  "AGAINST": 0.658,
+  "loss part": 0.118,
+  "growth part": 0.358,
+  "no fall": 0.1175,
+  "median ratio": 0.9999999999999998,
+  "median behind": 3.974881697617383,
+  "median share": 0.7711896989205631,
+  "beats the same share": 0.151
+ },
+ "2010 to 2021, real funds | real windows | present": {
+  "PASS": 0.0,
+  "PASSED BY HOLDING LESS": 0.0,
+  "NOT SHOWN": 0.1744186046511628,
+  "AGAINST": 0.8255813953488372,
+  "starts": 86
+ },
+ "2010 to 2021, real funds | real windows | page_hinkley": {
+  "PASS": 0.2558139534883721,
+  "PASSED BY HOLDING LESS": 0.0,
+  "NOT SHOWN": 0.03488372093023256,
+  "AGAINST": 0.7093023255813954,
+  "starts": 86
+ },
+ "2010 to 2021, real funds | real windows | kalman": {
+  "PASS": 0.0,
+  "PASSED BY HOLDING LESS": 0.0,
+  "NOT SHOWN": 0.12790697674418605,
+  "AGAINST": 0.872093023255814,
+  "starts": 86
+ }
+}

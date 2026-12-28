@@ -1,0 +1,45 @@
+# Fourth pass. Fixed on 27 Dec 2026 BEFORE any figure of this pass was looked at; not tuned afterwards.
+# NOT BLIND: every year to 2024 was read by the programme and by three passes. Nothing dated 2025 or later is read.
+# Forecasts: the stored monthly walk-forward forecasts for 24 hours of the models' run (forecasts.npz); nothing is refitted.
+common:
+  window: "decisions from 2022-01-01 to 2024-12-31 (the only years with forecasts); last mark: close of 31 Dec 2024"
+  model: "M1 (trees) is the main form; M2 (network) and M3 (mean rank of ridge, trees, network) stand beside as neighbours"
+  timing: "decided every four hours on ended bars, traded one hour later as in the run; six books, one per decision hour, a sixth of the money each"
+  size: "median daily spot dollar volume of 30 ended days (shared layer), among the rows the run held eligible at that moment"
+  costs: "a side: 10 bp plus the shared layer's half-spread at the fill; double = twice both; an ended coin leaves at its last price less three times the cost"
+  trade: "weights are set anew when a coin enters, leaves or changes its class of weight, or is off by more than a fifth of its target"
+  chance: "calendar months drawn again with replacement, 5000 times, paired"
+  owner: "return at least holding's AND largest loss at most two thirds of it; at least 24 round trips a year; never longer than 60 days without a position"
+q0_skill:
+  measure: "best less worst third (all coins: fifth, as the run) of the forecast's rank freed from volatility, its square and beta over all eligible coins; reading: return less beta times the mean of all eligible coins, 24 hours, before costs"
+  groups: ["1 to 10 by turnover", "1 to 20", "21 to 60", "beyond 60", "all, by fifths (must repeat the run's 38 bp at 00 UTC)"]
+  beside: "the plain forecast and the plain return in the same groups"
+q1_books:      # band everywhere: in at the best (worst) third, stays so while in the better (worse) half
+  a: {rule: "largest coins, those in the model's best third at double weight", variants: ["10 coins", "20 coins", "20 coins, only the best third, nothing else"]}
+  b: {rule: "70% Bitcoin, 30% in the best third of the largest coins without Bitcoin, equal parts", variants: ["of 20", "of 10"], control: "70% Bitcoin, 30% in all of these coins"}
+  c: {rule: "largest coins without the model's worst third, equal parts", variants: ["10 coins", "20 coins"]}
+  against: "the same coins in equal parts (same trading rule, same costs) and Bitcoin held"
+q2_execution:
+  orders: "(i) the 24-hour book of M1 as run: decided 00 UTC, orders at 01 UTC, in at the best fifth, stays in the best two fifths, all eligible coins; (ii) the map's 28-day trend rule T1: decided 00 UTC, orders 00 UTC a day later, 2018 to 2024"
+  reference: "first traded price after the order's moment; taker pays the half-spread and the taker fee on it"
+  limits:
+    A: "bid proxy (last 5-minute close less the half-spread; sales: plus), 30 minutes"
+    B: "bid proxy, 2 hours"
+    C: "last 5-minute close, 2 hours (partly not a waiting order: the close may be the ask)"
+  fill: "a bar after the first one trades beyond the limit by the larger of a price step and 1 bp (rule of the shared layer); small orders, always whole"
+  unfilled: ["taker at the end of the wait", "dropped; tried again a day later if still wanted"]
+  fees: {archive venue: "10 bp waiting and taking (plan; no saving)", Alpaca lowest tier: "15 bp waiting, 25 bp taking (docs.alpaca.markets/docs/crypto-fees, read 27 Dec 2026)"}
+  adverse_selection: "return from the end of the wait and from the order's moment to the next day's order time, filled less unfilled orders, signed by the order's side"
+# Correction after the first run of q2 (nothing else changed): the shared layer's rule "the first bar never fills" was used first.
+# It leaves the limit at a five-minute-old price while the market moves on, and then "fills" it at that price although the market is already
+# better: the order loses 24 bp in the wait after its fill, which no fair price path does. From here every bar after the order's moment counts, as the
+# order of this pass was worded ("a later bar trades strictly through"). Both forms are logged (p4-q2_skip, p4-q2).
+# One more look, ordered by the lead AFTER both halves were seen (27 Dec 2026). Written before any figure of it was computed.
+q3_gate:
+  rule: "book 'best third of 20' of q1 a (trees, equal parts, in at the best third, out below the better half), held only while Bitcoin is above its price of 28 days ago; else nothing, cash at zero"
+  timing: "six daily tranches as in q1 (ranking one hour old at the trade); gate = the third pass's rule a from its own table (p3_lib.past), at the last six-hourly moment at least 24 hours before the trade, the lag of the third pass"
+  costs: "10 bp a side plus the half-spread; double = twice both"
+  window: "2022-01-01 to 2024-12-31"
+  against: ["Bitcoin held", "Bitcoin with the same gate and tranches (beside: the third pass's own book from the same day)", "the 20 largest, equal parts, same gate: THE figure is the paired difference, calendar months drawn again", "the best third without the gate"]
+  measure: "owner's four conditions against Bitcoin held; money half in 5000 resampled histories, blocks of 1 and 3 months; ten later starts, every quarter from 2022-04 to 2024-07 (the third pass's half-years do not fit into three years)"
+  sceptic: "years; without the best month; neighbours one at a time as a luck measure: 10 coins, best quarter, 21 and 56 days"

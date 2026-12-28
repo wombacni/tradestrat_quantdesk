@@ -1,0 +1,77 @@
+# Settings of the trend and turning-point toolkit (scripts/nl/trend_toolkit). Written on 28 December 2026 BEFORE any tool
+# was run on a market. No value was chosen on outcomes: published values where they exist, else a plain number with its reason.
+# "scale": the settings multiplied by 0.8 and 1.25 for the two neighbours (a measure of luck, never a choice).
+# "execution": daily = the state is checked every day and traded when it moved by at least `band`;
+#              quarters = the desk's form, a quarter of the book on sessions 5, 10, 15 and the last of each month.
+# Sources marked (page) were read on a page or abstract on 28 December 2026, (memory) were not opened.
+execution:
+  band: 0.10          # a held share is changed only if the wanted one differs by a tenth: keeps the smooth tools from trading daily dust
+  anchors: [5, 10, 15, 0]
+  bps: 10             # per unit moved, as in the desk's fourth pass; 20 beside it
+odds: {out: 0.30, back: 0.50}   # tools that give a probability of an upward drift: out when it falls under 30%, back at even odds
+
+tools:
+  # 1 averages
+  ten_month:    {family: averages, execution: quarters, params: {months: 10}, scale: [months], why: "Faber 2007 (memory); the desk's plain trend rule: level under the mean of itself and nine month ends"}
+  sma_200:      {family: averages, params: {n: 200, band: 0.01}, scale: [n], why: "Brock, Lakonishok, LeBaron 1992 (memory): 200 days with a 1% band"}
+  sma_50_200:   {family: averages, params: {fast: 50, slow: 200, band: 0.0}, scale: [fast, slow], why: "the golden and death cross, common practice"}
+  ema_10_50:    {family: averages, params: {fast: 10, slow: 50, band: 0.005}, scale: [fast, slow], why: "the owner's idea, short: shortest pair in common use; band as in the parallel test"}
+  ema_20_100:   {family: averages, params: {fast: 20, slow: 100, band: 0.005}, scale: [fast, slow], why: "the owner's idea, middle: one month against five"}
+  ema_50_200:   {family: averages, params: {fast: 50, slow: 200, band: 0.005}, scale: [fast, slow], why: "the owner's idea, long"}
+  macd:         {family: averages, params: {fast: 12, slow: 26, signal: 9}, scale: [fast, slow, signal], why: "Appel's published 12, 26, 9 (memory): line against its signal line"}
+  kama:         {family: averages, params: {n: 10, fast: 2, slow: 30, filter: 1.0}, scale: [n, slow], why: "Kaufman's 10, 2, 30; filter of one standard deviation of the average's moves, his advice for shares (memory)"}
+  vidya:        {family: averages, params: {n: 50, m: 9, band: 0.01}, scale: [n], why: "Chande's momentum oscillator of 9 days (memory); base length 50, because 12 is a trader's length and this is a market filter"}
+  frama:        {family: averages, params: {n: 16, band: 0.01}, scale: [n], why: "Ehlers 2005: 16 days (memory); closes instead of highs and lows, so that it runs before 1962"}
+  hma:          {family: averages, params: {n: 55}, scale: [n], why: "Hull's average; 55 days is the usual swing length (memory); direction of the average"}
+  zlema:        {family: averages, params: {fast: 20, slow: 100, band: 0.005}, scale: [fast, slow], why: "Ehlers and Way 2010 (memory): same lengths as ema_20_100, so the only difference is the lag correction"}
+  # 2 momentum over several horizons
+  tsmom_12:     {family: momentum, params: {n: 252}, scale: [n], why: "Moskowitz, Ooi, Pedersen 2012: sign of the 12-month excess return"}
+  tsmom_multi:  {family: momentum, params: {horizons: [21, 63, 252]}, scale: [horizons], why: "Hurst, Ooi, Pedersen 2017 (page, abstract): 1, 3 and 12 months in equal parts"}
+  present:      {family: momentum, execution: quarters, params: {slow: 252, fast: 21}, scale: [slow, fast], why: "the desk's present filter pf_stagger: out when down over 12 months AND 1 month"}
+  turn_blend:   {family: momentum, execution: quarters, params: {slow: 252, fast: 21}, scale: [slow, fast], why: "Goulding, Harvey, Mazzoleni 2023 (page, abstract): half slow, half fast; Bull 1, Correction and Rebound half, Bear 0"}
+  turn_dyn:     {family: momentum, execution: quarters, params: {slow: 252, fast: 21, ahead: 21, need: 252}, scale: [slow, fast], why: "the same four states; a state is held only if the 21 sessions after it earned more than cash so far (at least 252 finished days, else the present filter)"}
+  # 3 breakouts, channels, bands, strength
+  donchian:     {family: breakout, params: {enter: 55, leave: 20}, scale: [enter, leave], why: "the Turtles' second system, 55 and 20 days (memory), on closes"}
+  donchian_ens: {family: breakout, params: {lengths: [5, 10, 20, 30, 60, 90, 150, 250, 360]}, scale: [lengths], why: "Zarattini, Pagani, Barbon 2025, nine speeds with a stop at the middle of the channel (as used in crypto_other.md)"}
+  keltner:      {family: breakout, params: {n: 20, atr: 10, width: 2.0}, scale: [n, atr], needs: hl, why: "common form after Raschke: 20-day average, 2 average true ranges (memory)"}
+  bollinger:    {family: breakout, params: {n: 20, width: 2.0}, scale: [n], why: "Bollinger's 20 and 2 (memory), used as a trend tool: in above the upper band, out below the lower"}
+  supertrend:   {family: breakout, params: {atr: 10, width: 3.0}, scale: [atr, width], needs: hl, why: "Seban's 10 and 3 (memory): trailing stop on both sides"}
+  slope_t:      {family: strength, params: {n: 252, t: 2.0}, scale: [n], why: "Baltas and Kosowski 2020: t-statistic of the 12-month slope, limits of 2 (memory); held between the limits"}
+  efficiency:   {family: strength, params: {n: 63, er: 0.3}, scale: [n], why: "Kaufman's efficiency ratio; one quarter; 0.3 is the usual line between noise and trend (memory)"}
+  adx:          {family: strength, params: {n: 14, level: 25}, scale: [n], needs: hl, why: "Wilder 1978: 14 days; 25 as the line of a trend (memory)"}
+  # 4 volatility
+  vol_target:   {family: volatility, params: {halflife: 20, start: 252}, scale: [halflife], why: "Harvey and others 2018 (page, summary): half-life of 20 days; target = median of its own past; never above 1"}
+  vol_inverse:  {family: volatility, params: {n: 21, start: 252}, scale: [n], why: "Moreira and Muir 2017 (page, abstract): last month's variance; never above 1"}
+  semi_vol:     {family: volatility, params: {halflife: 20, start: 252}, scale: [halflife], why: "as vol_target, falling days only"}
+  range_vol:    {family: volatility, params: {n: 21, start: 252}, scale: [n], needs: hl, why: "Yang and Zhang 2000 estimator from open, high, low, close, one month, as Baltas and Kosowski use it (memory)"}
+  vol_shock:    {family: volatility, params: {halflife: 5, start: 252, high: 2.0, low: 1.25, back: 20, drop: 10}, scale: [halflife, high], why: "fast-crash trigger: volatility of about a week at twice its median while the index is down over 10 sessions; back when it has calmed to 1.25 or the index is over its 20-day mean. Plain numbers"}
+  # 5 regimes
+  hmm2:         {family: regime, params: {start: 504, refit: 252, steps: 20, out: 0.7, back: 0.3}, scale: [out], why: "two Gaussian states on daily returns (Hamilton 1989; Bulla and others 2011, page, abstract); refitted yearly on all past days, FILTERED probability; out at 70% for the wild state, back at 30%"}
+  jump_model:   {family: regime, params: {start: 504, window: 3000, refit: 126, penalty: 50.0}, scale: [penalty], why: "Shu, Yu, Mulvey 2024 (page, full text): downside deviation 10 days, Sortino ratios 20 and 60 days, 3,000-day window, half-yearly refit, penalty 50"}
+  # 6 change points
+  cusum:        {family: change, params: {shift: 0.2, arl: 504, vol: 60}, scale: [arl], why: "Page 1954 (memory): looks for a drift of 0.2 daily standard deviations; limit set for one false alarm in two years on a market without drift (Siegmund's formula)"}
+  page_hinkley: {family: change, params: {shift: 0.2, arl: 504, vol: 60}, scale: [arl], why: "the same limits, measured from the mean since the last alarm"}
+  bocpd:        {family: change, params: {hazard: 250, longest: 1000, vol: 60}, scale: [hazard], why: "Adams and MacKay 2007 (page, abstract): one change a year expected; probability that the present stretch has an upward mean"}
+  # 7 trend extraction, one-sided
+  kalman:       {family: filter, params: {lengths: [20, 40, 60, 125, 250], start: 504, refit: 252, vol: 60}, scale: [lengths], why: "drift as a random walk seen through noise; its speed is chosen each year by likelihood on past days only"}
+  hp_filter:    {family: filter, params: {horizon: 130, window: 504}, scale: [horizon], why: "Hodrick-Prescott on past days only; penalty 10.27 x 0.5 x (T/2pi)^4, T = 130 sessions (Dao 2014, page, full text)"}
+  l1_filter:    {family: filter, params: {window: 260, parts: 2, every: 5}, scale: [window], why: "Kim, Koh, Boyd, Gorinevsky 2009; penalty as the mean of the largest useful one of two halves (Dao 2014, page); solved once a week"}
+  # 8 distance from the high
+  filter_rule:  {family: drawdown, params: {down: 0.10, up: 0.10}, scale: [down, up], why: "Alexander 1961: out 10% under the high since entry, back 10% above the low since exit (memory); 10% is what the trade calls a correction"}
+  high52:       {family: drawdown, params: {n: 252, out: 0.90, back: 0.95}, scale: [n], why: "George and Hwang 2004 nearness to the 52-week high (memory): out under 90%, back above 95%"}
+  grossman_zhou: {family: drawdown, params: {n: 252, limit: 0.25}, scale: [limit], why: "Grossman and Zhou 1993 (page, listing): share falls in line with the loss from the high, nothing at 25%; high of the last year so that it can come back"}
+  # 9 reversal warnings
+  divergence:   {family: reversal, params: {n: 14, look: 63, gap: 5.0, apart: 10, hold: 21}, scale: [look, hold], why: "Wilder's RSI of 14; new quarterly high with an RSI at least 5 points under that of the high before: out for a month. Plain numbers, no careful source exists"}
+  parabolic:    {family: reversal, params: {n: 126, z: 2.5, near: 20, back: 50, hold: 63}, scale: [n, z], why: "Greenwood, Shleifer, You 2019 (page, summary): crashes follow steep rises. A half-year rise of 2.5 usual ones arms it, the first close under the 20-day mean sells"}
+  range_bands:  {family: reversal, params: {n: 63, er: 0.2, bands: 20, width: 2.0}, scale: [n, bands], why: "in a market without direction (efficiency under 0.2): out above the upper band, back at the mean or when a trend starts"}
+  climax:       {family: reversal, params: {fast: 20, slow: 100, band: 0.005, z: 2.5, drop: 2.0, look: 63, hold: 42}, scale: [z, hold], needs: volume, why: "ema_20_100 with an early way back for two months after a selling climax: volume 2.5 deviations above the quarter's mean on a fall of two usual days"}
+  # 11 learned
+  logit:        {family: learned, params: {start: 1260, refit: 252, ahead: 21, C: 0.1, out: 0.10, back: 0.05}, scale: [out], why: "ridge logistic regression on eight readings of this library, target: next 21 sessions under cash; yearly refit, 23 sessions left out before it; out when the odds of a bad month are 10 points above the usual"}
+  # ensembles, fixed before looking
+  speeds:       {family: ensemble, params: {pairs: [[8, 32], [16, 64], [32, 128], [64, 256]]}, why: "mean of four exponential pairs, each twice as slow as the one before (the usual ladder of trend funds)"}
+  speeds_crash: {family: ensemble, params: {}, why: "speeds, and nothing held while vol_shock is on"}
+  turn_126_21:  {family: ensemble, execution: quarters, params: {slow: 126, fast: 21}, scale: [slow, fast], why: "the present filter with half a year instead of a year as the slow leg: one change only"}
+  turn_daily:   {family: ensemble, params: {slow: 252, fast: 21, hold: 10}, scale: [slow, fast], why: "the present filter looked at every day, at least 10 sessions between switches: one change only"}
+  present_crash: {family: ensemble, params: {}, why: "the present filter in quarters, and nothing held while vol_shock is on: supplement instead of replacement"}
+  two_key:      {family: ensemble, params: {depth: 0.10, high: 252, exit: [20, 100], back: [10, 50], band: 0.005, hold: 10, steps: [0, 5]}, scale: [depth], why: "the owner's balance: out needs BOTH more than an ordinary setback (10% under the year's high, or vol_shock) AND a falling 20/100 trend; back when 10/50 turns up; half at once, half five sessions later"}
+  vote:         {family: ensemble, params: {members: [ten_month, ema_20_100, tsmom_multi, donchian, jump_model, bocpd, kalman], out: 0.35, back: 0.65}, scale: [out], why: "one member per family that measures direction; out when about two thirds say so, back when two thirds say so"}

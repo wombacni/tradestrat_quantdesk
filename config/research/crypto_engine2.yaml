@@ -74,3 +74,30 @@ detect2:
   rounding: {size: [4.5, 8.0], length: [25, 120], fit: [0.75, 0.92], round: [0.3, 0.5], bottom_at: [0.3, 0.7],
              floor_at: [0.2, 0.8],
              over: [0.05, 0.0], spike: [0.25, 0.05], back: [0.8, 1.0]}
+
+# ---------------------------------------------------------------------------------------------------
+# After the owner's first 240 marks (27 Dec 2026): laid over detect2. Set on half A of his charts; every change with its
+# reason in docs/research/lines/crypto/engine2/MARKS1.md. ENGINE2_RULES=stage1 gives the engine of STAGE1.md again.
+marks1:
+  either_side: true             # a triangle or wedge may break against the books and keeps its name
+  name_first: true              # a forming shape is named only when what makes the name is there
+  first: {flag: 8}              # a pause after a pole is a flag, whatever its lines are called
+  pennant_is_flag: true         # he calls a narrowing pause after a pole a flag as well
+  double: {same_level: 0.15}    # a low this much of the height above the two is no third one
+  triple: {necks: [0.25, 0.0], middle: [0.11, 0.0]}
+  shoulders: {wick: [0.6, 0.2], clear: [0.2, 0.5], least: [0.30, 0.5]}
+  bands: {far: [0.75, 0.0]}
+  flag: {tilt: [0.08, 0.3],
+         long: {size: [8.0, 14.0], straight: [0.30, 0.7], give_back: [0.6, 0.3], steep: [0.3, 0.8], bars: [21, 50], pole_bars: [12, 20, 30],
+                least_pole: 7, pause_to_pole: 4.0, swings: [2, 3], leaves: 5}}
+
+# ---------------------------------------------------------------------------------------------------
+# What surrounds a pattern (context.py). Chosen before any outcome was looked at. u: usual bar range.
+context:
+  impulse: {longest: 60, back: 0.5, beside: 3, usual_volume: 50, strong: 5.0, strong_height: 1.0}
+                                # the longest leg of up to 60 bars that never gave back more than half of itself;
+                                # "strong" from 5 u and the height of the pattern on
+  trend: {mean: 120, slope: 20, least: 60, swing: 4.0}
+  gauge: {windows: 60, least: 20, fit: 60, outer: 0.25, swing: 2.5, last_push: 5, usual_pressure: 0.05}
+  zones: {bars: 250, least_bars: 100, step: 0.25, swing: 2.5, far: 10.0, memory: 125, turns: 3, many: 5, busy: 0.9, apart: 1.5,
+          most: 6, most_levels: 600}

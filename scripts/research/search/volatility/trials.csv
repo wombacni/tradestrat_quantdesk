@@ -1,0 +1,144 @@
+idea,variant,period,figure,date
+VO01,"plain: always held, as traded",2011-10-07 to 2021-12-31,cagr 0.100 sr 0.56 dd -0.95 same-vol sr 1.01 alpha -0.057 t -0.3,2026-12-27
+VO01,"v1 ratio<1, as traded",2011-10-07 to 2021-12-31,cagr 0.273 sr 0.73 dd -0.67 same-vol sr 1.01 alpha 0.068 t 0.5,2026-12-27
+VO01,"v2 ratio<0.9, as traded",2011-10-07 to 2021-12-31,cagr 0.295 sr 0.90 dd -0.36 same-vol sr 1.01 alpha 0.190 t 1.8,2026-12-27
+VO01,"v3 ratio<1 and 9d<1, as traded",2011-10-07 to 2021-12-31,cagr 0.167 sr 0.58 dd -0.51 same-vol sr 1.01 alpha 0.037 t 0.3,2026-12-27
+VO01,"plain: always held, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.135 sr 0.52 dd -0.77 same-vol sr 1.01 alpha -0.079 t -1.0,2026-12-27
+VO01,"v1 ratio<1, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.185 sr 0.69 dd -0.45 same-vol sr 1.01 alpha 0.022 t 0.3,2026-12-27
+VO01,"v2 ratio<0.9, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.137 sr 0.68 dd -0.32 same-vol sr 1.01 alpha 0.066 t 1.0,2026-12-27
+VO01,"v3 ratio<1 and 9d<1, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.082 sr 0.42 dd -0.49 same-vol sr 1.01 alpha -0.023 t -0.3,2026-12-27
+VO01,"plain: always held, -1x throughout",2011-10-07 to 2021-12-31,cagr 0.052 sr 0.53 dd -0.98 same-vol sr 1.01 alpha -0.153 t -0.9,2026-12-27
+VO01,"v1 ratio<1, -1x throughout",2011-10-07 to 2021-12-31,cagr 0.286 sr 0.72 dd -0.75 same-vol sr 1.01 alpha 0.060 t 0.4,2026-12-27
+VO01,"v2 ratio<0.9, -1x throughout",2011-10-07 to 2021-12-31,cagr 0.264 sr 0.75 dd -0.59 same-vol sr 1.01 alpha 0.163 t 1.3,2026-12-27
+VO01,"v3 ratio<1 and 9d<1, -1x throughout",2011-10-07 to 2021-12-31,cagr 0.131 sr 0.50 dd -0.76 same-vol sr 1.01 alpha -0.006 t -0.0,2026-12-27
+VO02,"v1 95 SPY + 5 SVXY, as traded",2011-10-07 to 2021-12-31,cagr 0.180 sr 1.02 dd -0.33 same-vol sr 1.01 alpha 0.003 t 0.5,2026-12-27
+VO02,"v2 90 SPY + 10 SVXY, as traded",2011-10-07 to 2021-12-31,cagr 0.190 sr 1.02 dd -0.32 same-vol sr 1.01 alpha 0.007 t 0.5,2026-12-27
+VO02,"v3 bills + 10 SVXY, as traded",2011-10-07 to 2021-12-31,cagr 0.042 sr 0.73 dd -0.09 same-vol sr 1.01 alpha 0.007 t 0.5,2026-12-27
+VO02,"v1 95 SPY + 5 SVXY, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.172 sr 1.01 dd -0.33 same-vol sr 1.01 alpha 0.001 t 0.3,2026-12-27
+VO02,"v2 90 SPY + 10 SVXY, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.175 sr 1.01 dd -0.32 same-vol sr 1.01 alpha 0.002 t 0.3,2026-12-27
+VO02,"v3 bills + 10 SVXY, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.027 sr 0.69 dd -0.05 same-vol sr 1.01 alpha 0.002 t 0.3,2026-12-27
+VO03,v1 90 SPY + 10 VIXY while inverted,2011-01-07 to 2021-12-31,cagr 0.140 sr 0.99 dd -0.21 same-vol sr 0.88 alpha 0.018 t 1.5,2026-12-27
+VO03,v2 95 SPY + 5 VIXY always,2011-01-07 to 2021-12-31,cagr 0.121 sr 0.88 dd -0.26 same-vol sr 0.88 alpha 0.001 t 0.2,2026-12-27
+VO03,v3 90 SPY + 10 VIXM always,2011-01-07 to 2021-12-31,cagr 0.121 sr 0.92 dd -0.25 same-vol sr 0.88 alpha 0.006 t 0.9,2026-12-27
+VO01,"check ratio<0.85 delay+0, as traded",2011-10-07 to 2021-12-31,cagr 0.034 sr 0.24 dd -0.70 same-vol sr 1.01 alpha 0.002 t 0.0,2026-12-27
+VO01,"check ratio<0.88 delay+0, as traded",2011-10-07 to 2021-12-31,cagr 0.141 sr 0.55 dd -0.50 same-vol sr 1.01 alpha 0.078 t 0.8,2026-12-27
+VO01,"check ratio<0.92 delay+0, as traded",2011-10-07 to 2021-12-31,cagr 0.274 sr 0.80 dd -0.63 same-vol sr 1.01 alpha 0.153 t 1.2,2026-12-27
+VO01,"check ratio<0.95 delay+0, as traded",2011-10-07 to 2021-12-31,cagr 0.267 sr 0.74 dd -0.64 same-vol sr 1.01 alpha 0.108 t 0.8,2026-12-27
+VO01,"check ratio<0.9 delay+1, as traded",2011-10-07 to 2021-12-31,cagr 0.200 sr 0.66 dd -0.55 same-vol sr 1.01 alpha 0.105 t 0.9,2026-12-27
+VO01,"check ratio<1.0 delay+1, as traded",2011-10-07 to 2021-12-31,cagr 0.095 sr 0.55 dd -0.93 same-vol sr 1.01 alpha 0.011 t 0.1,2026-12-27
+VO01,"check ratio<0.85 delay+0, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.014 sr 0.13 dd -0.47 same-vol sr 1.01 alpha -0.016 t -0.3,2026-12-27
+VO01,"check ratio<0.88 delay+0, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.051 sr 0.33 dd -0.45 same-vol sr 1.01 alpha -0.000 t -0.0,2026-12-27
+VO01,"check ratio<0.92 delay+0, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.143 sr 0.65 dd -0.46 same-vol sr 1.01 alpha 0.054 t 0.7,2026-12-27
+VO01,"check ratio<0.95 delay+0, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.155 sr 0.64 dd -0.47 same-vol sr 1.01 alpha 0.032 t 0.4,2026-12-27
+VO01,"check ratio<0.9 delay+1, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.096 sr 0.50 dd -0.36 same-vol sr 1.01 alpha 0.022 t 0.3,2026-12-27
+VO01,"check ratio<1.0 delay+1, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.138 sr 0.55 dd -0.62 same-vol sr 1.01 alpha -0.009 t -0.1,2026-12-27
+VO03,check ratio>0.95 delay+0,2011-01-07 to 2021-12-31,cagr 0.133 sr 1.00 dd -0.21 same-vol sr 0.88 alpha 0.020 t 1.6,2026-12-27
+VO03,check ratio>1.05 delay+0,2011-01-07 to 2021-12-31,cagr 0.149 sr 1.02 dd -0.20 same-vol sr 0.88 alpha 0.022 t 1.6,2026-12-27
+VO03,check ratio>1.0 delay+1,2011-01-07 to 2021-12-31,cagr 0.142 sr 1.00 dd -0.21 same-vol sr 0.88 alpha 0.019 t 1.5,2026-12-27
+VO03,check ratio>1.0 delay+-1,2011-01-07 to 2021-12-31,cagr 0.143 sr 1.02 dd -0.21 same-vol sr 0.88 alpha 0.022 t 1.6,2026-12-27
+VO04,v1 out above 80th,2007-10-01 to 2021-12-31,cagr 0.089 sr 0.65 dd -0.39 same-vol sr 0.56 alpha 0.037 t 1.4,2026-12-27
+VO04,v2 out above 90th,2007-10-01 to 2021-12-31,cagr 0.104 sr 0.67 dd -0.40 same-vol sr 0.56 alpha 0.038 t 1.4,2026-12-27
+VO04,v3 out on 5-day rise > 2 sd,2007-10-01 to 2021-12-31,cagr 0.120 sr 0.67 dd -0.54 same-vol sr 0.56 alpha 0.030 t 1.3,2026-12-27
+VO05,v1 half above 80th,1995-06-01 to 2021-12-31,cagr 0.096 sr 0.48 dd -0.55 same-vol sr 0.51 alpha -0.003 t -0.5,2026-12-27
+VO05,v2 half above 90th,1995-06-01 to 2021-12-31,cagr 0.097 sr 0.48 dd -0.55 same-vol sr 0.51 alpha -0.004 t -0.6,2026-12-27
+VO05,v3 half below 20th,1995-06-01 to 2021-12-31,cagr 0.109 sr 0.55 dd -0.47 same-vol sr 0.51 alpha 0.009 t 1.3,2026-12-27
+VO10,v1 SPY out,2005-03-01 to 2021-12-31,cagr 0.087 sr 0.63 dd -0.39 same-vol sr 0.56 alpha 0.034 t 1.6,2026-12-27
+VO10,v2 TLT out,2005-03-01 to 2021-12-31,cagr 0.034 sr 0.26 dd -0.23 same-vol sr 0.42 alpha -0.007 t -0.4,2026-12-27
+VO10,v3 half SPY half TLT out,2005-03-01 to 2021-12-31,cagr 0.065 sr 0.81 dd -0.15 same-vol sr 0.56 alpha 0.038 t 2.8,2026-12-27
+VO11,v1 half above 80th,2007-02-01 to 2021-12-31,cagr 0.086 sr 0.56 dd -0.47 same-vol sr 0.56 alpha 0.005 t 0.4,2026-12-27
+VO11,v2 half above 90th,2007-02-01 to 2021-12-31,cagr 0.094 sr 0.58 dd -0.51 same-vol sr 0.56 alpha 0.008 t 0.6,2026-12-27
+VO11,v3 half below 20th,2007-02-01 to 2021-12-31,cagr 0.100 sr 0.54 dd -0.53 same-vol sr 0.56 alpha -0.002 t -0.3,2026-12-27
+VO06,v1 median 1.5/0.5,1996-04-03 to 2021-12-31,cagr 0.092 sr 0.41 dd -0.65 same-vol sr 0.48 alpha -0.007 t -0.4,2026-12-27
+VO06,v2 2 x percentile,1996-04-03 to 2021-12-31,cagr 0.093 sr 0.39 dd -0.68 same-vol sr 0.48 alpha 0.001 t 0.0,2026-12-27
+VO06,v3 quarterly 1.5/0.5,1996-07-03 to 2021-12-31,cagr 0.092 sr 0.42 dd -0.51 same-vol sr 0.48 alpha -0.003 t -0.2,2026-12-27
+VO08,"v1 weekend, as traded",2011-10-07 to 2021-12-31,cagr -0.018 sr 0.07 dd -0.77 same-vol sr 1.01 alpha -0.082 t -1.0,2026-12-27
+VO08,"v2 expiry week, as traded",2011-10-07 to 2021-12-31,cagr 0.126 sr 0.55 dd -0.33 same-vol sr 1.01 alpha 0.060 t 0.8,2026-12-27
+VO08,"v3 five days to settlement, as traded",2011-10-07 to 2021-12-31,cagr 0.231 sr 0.84 dd -0.37 same-vol sr 1.01 alpha 0.135 t 1.6,2026-12-27
+VO08,"v1 weekend, -0.5x throughout",2011-10-07 to 2021-12-31,cagr -0.072 sr -0.35 dd -0.70 same-vol sr 1.01 alpha -0.135 t -2.5,2026-12-27
+VO08,"v2 expiry week, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.053 sr 0.36 dd -0.29 same-vol sr 1.01 alpha -0.002 t -0.0,2026-12-27
+VO08,"v3 five days to settlement, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.137 sr 0.76 dd -0.37 same-vol sr 1.01 alpha 0.060 t 1.0,2026-12-27
+VO09,"v1 +20% hold 5, as traded",2011-10-07 to 2021-12-31,cagr -0.237 sr -0.37 dd -0.97 same-vol sr 1.01 alpha -0.256 t -1.8,2026-12-27
+VO09,"v2 +30% hold 5, as traded",2011-10-07 to 2021-12-31,cagr -0.058 sr -0.23 dd -0.58 same-vol sr 1.01 alpha -0.103 t -1.8,2026-12-27
+VO09,"v3 +20% then contango 10, as traded",2011-10-07 to 2021-12-31,cagr 0.020 sr 0.20 dd -0.60 same-vol sr 1.01 alpha -0.038 t -0.4,2026-12-27
+VO09,"v1 +20% hold 5, -0.5x throughout",2011-10-07 to 2021-12-31,cagr -0.102 sr -0.36 dd -0.81 same-vol sr 1.01 alpha -0.171 t -1.9,2026-12-27
+VO09,"v2 +30% hold 5, -0.5x throughout",2011-10-07 to 2021-12-31,cagr -0.039 sr -0.27 dd -0.47 same-vol sr 1.01 alpha -0.081 t -1.9,2026-12-27
+VO09,"v3 +20% then contango 10, -0.5x throughout",2011-10-07 to 2021-12-31,cagr 0.040 sr 0.29 dd -0.43 same-vol sr 1.01 alpha -0.013 t -0.2,2026-12-27
+VO07,"5min 21d, momentum book",2017-01-10 to 2021-12-31,cagr 0.278 sr 1.10 dd -0.23 same-vol sr 0.92 alpha 0.152 t 1.6,2026-12-27
+VO07,"5min 5d, momentum book",2017-01-10 to 2021-12-31,cagr 0.288 sr 1.19 dd -0.21 same-vol sr 0.92 alpha 0.170 t 1.9,2026-12-27
+VO07,"5min 1-5-21, momentum book",2017-01-10 to 2021-12-31,cagr 0.291 sr 1.20 dd -0.21 same-vol sr 0.92 alpha 0.172 t 1.9,2026-12-27
+VO07,"daily 21d (plain), momentum book",2017-01-10 to 2021-12-31,cagr 0.274 sr 1.08 dd -0.23 same-vol sr 0.92 alpha 0.148 t 1.6,2026-12-27
+VO07,"daily 5d (plain), momentum book",2017-01-10 to 2021-12-31,cagr 0.295 sr 1.22 dd -0.21 same-vol sr 0.92 alpha 0.177 t 1.9,2026-12-27
+VO07,"daily 1-5-21 (plain), momentum book",2017-01-10 to 2021-12-31,cagr 0.296 sr 1.20 dd -0.23 same-vol sr 0.92 alpha 0.177 t 1.9,2026-12-27
+VO07,"5min 21d, QQQ",2017-01-10 to 2021-12-31,cagr 0.193 sr 1.32 dd -0.14 same-vol sr 0.92 alpha 0.082 t 2.0,2026-12-27
+VO07,"5min 5d, QQQ",2017-01-10 to 2021-12-31,cagr 0.202 sr 1.44 dd -0.15 same-vol sr 0.92 alpha 0.097 t 2.2,2026-12-27
+VO07,"5min 1-5-21, QQQ",2017-01-10 to 2021-12-31,cagr 0.207 sr 1.49 dd -0.15 same-vol sr 0.92 alpha 0.101 t 2.3,2026-12-27
+VO07,"daily 21d (plain), QQQ",2017-01-10 to 2021-12-31,cagr 0.189 sr 1.28 dd -0.14 same-vol sr 0.92 alpha 0.078 t 1.8,2026-12-27
+VO07,"daily 5d (plain), QQQ",2017-01-10 to 2021-12-31,cagr 0.200 sr 1.43 dd -0.13 same-vol sr 0.92 alpha 0.097 t 2.2,2026-12-27
+VO07,"daily 1-5-21 (plain), QQQ",2017-01-10 to 2021-12-31,cagr 0.191 sr 1.36 dd -0.14 same-vol sr 0.92 alpha 0.089 t 1.9,2026-12-27
+VO03,"p2 tracking against VIXY, all",2011-01-06 to 2021-12-31,"corr daily 0.945, 5 days 0.988; log growth a year futures less fee -0.692, fund -0.695, difference +0.002; autocorr of the daily difference -0.43",2026-12-27
+VO03,"p2 tracking against VIXY, settled 16:15",2011-01-05 to 2020-10-23,"corr daily 0.938, 5 days 0.991; log growth a year futures less fee -0.617, fund -0.621, difference +0.003; autocorr of the daily difference -0.43",2026-12-27
+VO03,"p2 tracking against VIXY, settled 16:00",2020-10-27 to 2021-12-31,"corr daily 0.996, 5 days 0.999; log growth a year futures less fee -1.397, fund -1.396, difference -0.002; autocorr of the daily difference -0.49",2026-12-27
+VO03,p2 held,2006-08 to 2021-12,growth 11.1% vol 20.0% sharpe 0.58 loss -55.2% (2007-10-09 to 2009-03-09) worst month -16.5% 2008-10,2026-12-27
+VO03,p2 less 90/10,2006-08 to 2021-12,growth 10.2% vol 18.0% sharpe 0.58 loss -50.9% (2007-10-09 to 2009-03-09) worst month -14.7% 2008-10,2026-12-27
+VO03,p2 RULE,2006-08 to 2021-12,growth 10.7% vol 16.3% sharpe 0.65 loss -44.4% (2007-10-09 to 2009-03-09) worst month -10.3% 2009-02,2026-12-27
+VO03,p2 permanent,2006-08 to 2021-12,growth 6.3% vol 13.8% sharpe 0.44 loss -42.3% (2007-10-12 to 2009-03-09) worst month -9.0% 2009-02,2026-12-27
+VO03,p2 gate at 90%,2006-08 to 2021-12,growth 11.4% vol 15.2% sharpe 0.73 loss -29.6% (2020-02-19 to 2020-03-23) worst month -13.7% 2020-03,2026-12-27
+VO03,"p2 gate alone, 90% x gate",2006-08 to 2021-12,growth 10.5% vol 13.9% sharpe 0.72 loss -27.3% (2020-02-19 to 2020-03-23) worst month -12.4% 2020-03,2026-12-27
+VO03,"p2 gate alone, full",2006-08 to 2021-12,growth 11.5% vol 15.4% sharpe 0.73 loss -30.0% (2020-02-19 to 2020-03-23) worst month -13.9% 2020-03,2026-12-27
+VO03,p2 PAIR,2006-08 to 2021-12,growth 10.8% vol 12.7% sharpe 0.80 loss -19.0% (2007-10-09 to 2008-09-17) worst month -8.3% 2018-12,2026-12-27
+VO03,"p2 less, rule's volatility",2006-08 to 2021-12,growth 9.5% vol 16.3% sharpe 0.58 loss -46.9% (2007-10-09 to 2009-03-09) worst month -13.2% 2008-10,2026-12-27
+VO03,p2 RULE less less 90/10,2006-08 to 2021-12,"+0.41% a year [-1.74%, +2.81%] t 0.35 share<=0 0.392",2026-12-27
+VO03,"p2 RULE less less, rule's volatility",2006-08 to 2021-12,"+1.09% a year [-0.88%, +3.18%] t 1.05 share<=0 0.154",2026-12-27
+VO03,p2 RULE less permanent,2006-08 to 2021-12,"+4.04% a year [+0.76%, +7.10%] t 2.55 share<=0 0.007",2026-12-27
+VO03,p2 RULE less gate at 90%,2006-08 to 2021-12,"-0.64% a year [-4.08%, +2.87%] t -0.36 share<=0 0.647",2026-12-27
+VO03,p2 RULE less held,2006-08 to 2021-12,"-0.38% a year [-3.02%, +2.48%] t -0.27 share<=0 0.638",2026-12-27
+VO03,"p2 PAIR less gate alone, 90% x gate",2006-08 to 2021-12,"+0.28% a year [-1.83%, +2.62%] t 0.24 share<=0 0.434",2026-12-27
+VO03,"p2 PAIR less gate alone, full",2006-08 to 2021-12,"-0.62% a year [-3.03%, +2.03%] t -0.48 share<=0 0.705",2026-12-27
+VO03,p2 PAIR less RULE,2006-08 to 2021-12,"+0.17% a year [-2.99%, +3.58%] t 0.10 share<=0 0.477",2026-12-27
+VO03,p2 PAIR less held,2006-08 to 2021-12,"-0.21% a year [-5.07%, +5.15%] t -0.08 share<=0 0.559",2026-12-27
+VO03,"p2 owner's measure, less 90/10",2006-08 to 2021-12,"growth -0.87%, loss ratio 0.92; resamples both 0%, growth 6%, loss 0%",2026-12-27
+VO03,"p2 owner's measure, RULE",2006-08 to 2021-12,"growth -0.42%, loss ratio 0.80; resamples both 8%, growth 37%, loss 18%",2026-12-27
+VO03,"p2 owner's measure, permanent",2006-08 to 2021-12,"growth -4.80%, loss ratio 0.77; resamples both 1%, growth 3%, loss 37%",2026-12-27
+VO03,"p2 owner's measure, gate at 90%",2006-08 to 2021-12,"growth +0.29%, loss ratio 0.54; resamples both 36%, growth 50%, loss 46%",2026-12-27
+VO03,"p2 owner's measure, gate alone, 90% x gate",2006-08 to 2021-12,"growth -0.54%, loss ratio 0.49; resamples both 35%, growth 40%, loss 55%",2026-12-27
+VO03,"p2 owner's measure, gate alone, full",2006-08 to 2021-12,"growth +0.45%, loss ratio 0.54; resamples both 37%, growth 53%, loss 45%",2026-12-27
+VO03,"p2 owner's measure, PAIR",2006-08 to 2021-12,"growth -0.24%, loss ratio 0.34; resamples both 42%, growth 43%, loss 81%",2026-12-27
+VO03,"p2 owner's measure, less, rule's volatility",2006-08 to 2021-12,"growth -1.62%, loss ratio 0.85; resamples both 0%, growth 6%, loss 0%",2026-12-27
+VO03,p2 cost x0,2006-08 to 2021-12,rule growth 11.1% vol 16.3% sharpe 0.67 loss -43.6% (2007-10-09 to 2009-03-09) worst month -10.2% 2009-02; diff to less +0.84%; pair 11.4% -18.2%,2026-12-27
+VO03,p2 cost x2,2006-08 to 2021-12,rule growth 10.2% vol 16.3% sharpe 0.62 loss -45.1% (2007-10-09 to 2009-03-09) worst month -10.4% 2009-02; diff to less -0.03%; pair 10.3% -20.0%,2026-12-27
+VO03,p2 spells,2006-08 to 2021-12,"121 spells, 44 gained, median -0.27%, sum +6.3% (log), gains +56.8%, losses -50.6%, effective number 8.1",2026-12-27
+VO03,p2 without the best 1 spells,2006-08 to 2021-12,"growth 9.6% loss -51.9%, against less -0.54% [-2.36%, +1.50%] t -0.56; pair 9.9% -21.8%",2026-12-27
+VO03,p2 without the best 2 spells,2006-08 to 2021-12,"growth 8.9% loss -51.9%, against less -1.21% [-2.59%, +0.25%] t -1.66; pair 9.2% -27.3%",2026-12-27
+VO03,p2 without the best 3 spells,2006-08 to 2021-12,"growth 8.4% loss -51.9%, against less -1.61% [-2.84%, -0.48%] t -2.72; pair 8.7% -27.3%",2026-12-27
+VO03,p2 episodes,2006-08 to 2021-12,"39 episodes, 15 gained, median -0.44%, sum +6.3% (log), gains +36.9%, losses -30.7%, effective number 4.3",2026-12-27
+VO03,p2 without the best 1 episodes,2006-08 to 2021-12,"growth 9.7% loss -51.9%, against less -0.51% [-2.29%, +1.51%] t -0.52; pair 9.9% -21.9%",2026-12-27
+VO03,p2 without the best 2 episodes,2006-08 to 2021-12,"growth 9.0% loss -51.9%, against less -1.12% [-2.50%, +0.33%] t -1.54; pair 9.3% -27.3%",2026-12-27
+VO03,p2 without the best 3 episodes,2006-08 to 2021-12,"growth 8.7% loss -51.9%, against less -1.38% [-2.55%, -0.29%] t -2.41; pair 9.0% -27.3%",2026-12-27
+VO03,p2 line 0.95,2006-08 to 2021-12,"growth 10.2% vol 15.4% sharpe 0.64 loss -42.4% (2007-10-09 to 2009-03-09) worst month -9.0% 2009-02; against less -0.05% [-2.66%, +2.66%] t -0.03",2026-12-27
+VO03,p2 line 1.05,2006-08 to 2021-12,"growth 11.2% vol 16.8% sharpe 0.66 loss -46.3% (2007-10-09 to 2009-03-09) worst month -9.8% 2009-02; against less +0.91% [-1.06%, +3.42%] t 0.78",2026-12-27
+VO03,p2 one more day of lag,2006-08 to 2021-12,"growth 11.0% vol 16.3% sharpe 0.66 loss -45.2% (2007-10-09 to 2009-03-09) worst month -9.2% 2009-02; against less +0.70% [-1.25%, +3.00%] t 0.64",2026-12-27
+VO03,"p2 cover 5% (95% stocks), base 95/5",2006-08 to 2021-12,"growth 10.9% vol 18.0% sharpe 0.61 loss -50.0% (2007-10-09 to 2009-03-09) worst month -11.8% 2008-10; against less +0.23% [-0.85%, +1.44%] t 0.39",2026-12-27
+VO03,"p2 cover 15% (85% stocks), base 85/15",2006-08 to 2021-12,"growth 10.3% vol 14.7% sharpe 0.68 loss -38.2% (2007-10-09 to 2009-03-09) worst month -10.1% 2009-02; against less +0.53% [-2.67%, +4.09%] t 0.31",2026-12-27
+VO03,"p2 bought once a spell, no reset",2006-08 to 2021-12,"growth 11.6% vol 15.5% sharpe 0.73 loss -36.5% (2007-10-09 to 2009-03-09) worst month -10.4% 2009-02; against less +1.30% [-1.69%, +4.88%] t 0.77",2026-12-27
+VO03,"p2 stocks halved on the same days, no cover",2006-08 to 2021-12,"growth 9.3% vol 13.8% sharpe 0.65 loss -40.9% (2007-10-09 to 2009-03-09) worst month -9.4% 2009-02; against less -0.82% [-2.91%, +1.31%] t -0.75",2026-12-27
+VO03,"p2 pair, cover scaled by the gate",2006-08 to 2021-12,"growth 10.4% vol 12.7% sharpe 0.77 loss -18.9% (2007-10-09 to 2009-01-20) worst month -8.4% 2018-12; against less -0.14% [-1.88%, +1.88%] t -0.14",2026-12-27
+VO03,"p2 pair, one more day of lag",2006-08 to 2021-12,"growth 11.2% vol 12.8% sharpe 0.82 loss -20.4% (2007-10-09 to 2008-09-17) worst month -8.1% 2018-12; against less +0.57% [-1.33%, +2.81%] t 0.53",2026-12-27
+VO03,p2 VIXY in place of the futures,2011-01 to 2021-12,"growth 14.0% vol 13.6% sharpe 0.99 loss -21.3% (2020-02-19 to 2020-03-23) worst month -7.3% 2018-12; against less +0.36% [-1.76%, +3.11%] t 0.29",2026-12-27
+VO03,"p2 futures, the same days",2011-01 to 2021-12,"growth 13.0% vol 13.7% sharpe 0.92 loss -22.1% (2020-02-19 to 2020-03-23) worst month -7.3% 2018-12; against less -0.47% [-2.77%, +2.34%] t -0.36",2026-12-27
+VO03,"p2 SPY, the same days",2011-01 to 2021-12,"growth 14.9% vol 16.9% sharpe 0.88 loss -33.7% (2020-02-19 to 2020-03-23) worst month -12.5% 2020-03; against less +1.22% [+0.37%, +2.02%] t 2.94",2026-12-27
+VO03,p2 1000 rotations of the signal,2006-08 to 2021-12,"rule 0.1015, loss -0.444; share of rotations with at least that growth 0.032, with that loss or less 0.008, both 0.007; median 0.0886",2026-12-27
+VO03,p2 apart: 2004-04 to 2006-07 on the futures ratio,2004-04 to 2006-07,"growth 6.3% vol 9.5% sharpe 0.39 loss -6.3% (2004-04-05 to 2004-08-06) worst month -2.9% 2004-07; against less -0.52% [-1.29%, +0.12%] t -1.39",2026-12-27
+VO03,p2 timeline Aug 2007,2007-07-01 to 2007-08-31,top 2007-07-19; low 2007-08-15; spy -9.0%; signal 2007-07-24; bought 2007-07-25; spy_when_bought -2.2%; less -8.1%; rule -4.3%; pair -4.3%; cover_to_low 4.0%; cover_to_end 3.4%; on_days_top_to_low 15 of 19,2026-12-27
+VO03,p2 timeline Jan 2008,2007-12-01 to 2008-03-31,top 2007-12-10; low 2008-03-10; spy -15.4%; signal 2008-01-04; bought 2008-01-07; spy_when_bought -6.7%; less -13.9%; rule -14.8%; pair -12.5%; cover_to_low -1.1%; cover_to_end -2.0%; on_days_top_to_low 26 of 61,2026-12-27
+VO03,p2 timeline autumn 2008,2008-08-01 to 2008-12-31,top 2008-08-11; low 2008-11-20; spy -41.9%; signal 2008-09-09; bought 2008-09-10; spy_when_bought -5.3%; less -38.4%; rule -27.9%; pair 6.1%; cover_to_low 14.6%; cover_to_end 13.5%; on_days_top_to_low 50 of 72,2026-12-27
+VO03,p2 timeline May 2010,2010-04-15 to 2010-07-31,top 2010-04-23; low 2010-07-02; spy -15.7%; signal 2010-04-27; bought 2010-04-28; spy_when_bought -2.0%; less -14.2%; rule -16.0%; pair -16.0%; cover_to_low -2.2%; cover_to_end -2.2%; on_days_top_to_low 16 of 49,2026-12-27
+VO03,p2 timeline Aug 2011,2011-07-01 to 2011-10-31,top 2011-07-07; low 2011-10-03; spy -18.4%; signal 2011-07-27; bought 2011-07-28; spy_when_bought -3.8%; less -16.6%; rule -9.9%; pair -9.9%; cover_to_low 7.2%; cover_to_end 4.5%; on_days_top_to_low 39 of 61,2026-12-27
+VO03,p2 timeline Aug 2015,2015-07-15 to 2015-10-31,top 2015-07-20; low 2015-08-25; spy -11.9%; signal 2015-08-20; bought 2015-08-21; spy_when_bought -6.9%; less -10.8%; rule -8.4%; pair -8.4%; cover_to_low 2.6%; cover_to_end 2.3%; on_days_top_to_low 2 of 26,2026-12-27
+VO03,p2 timeline Feb 2018,2018-01-15 to 2018-04-30,top 2018-01-26; low 2018-02-08; spy -10.1%; signal 2018-02-02; bought 2018-02-05; spy_when_bought -7.9%; less -9.1%; rule -10.8%; pair -10.8%; cover_to_low -1.9%; cover_to_end -5.3%; on_days_top_to_low 3 of 9,2026-12-27
+VO03,p2 timeline Dec 2018,2018-09-15 to 2019-01-31,top 2018-09-20; low 2018-12-24; spy -19.3%; signal 2018-10-10; bought 2018-10-11; spy_when_bought -6.9%; less -17.5%; rule -17.6%; pair -16.1%; cover_to_low -0.2%; cover_to_end -2.0%; on_days_top_to_low 25 of 65,2026-12-27
+VO03,p2 timeline Mar 2020,2020-02-01 to 2020-05-15,top 2020-02-19; low 2020-03-23; spy -33.7%; signal 2020-02-24; bought 2020-02-25; spy_when_bought -7.6%; less -30.7%; rule -22.1%; pair -18.3%; cover_to_low 11.0%; cover_to_end 9.1%; on_days_top_to_low 19 of 23,2026-12-27
+VO03,"p2 after the look: contracts to 2010, fund from 2011, against less 90/10",2006-08 to 2021-12,"growth 11.3% vol 16.2% sharpe 0.69 loss -44.4% (2007-10-09 to 2009-03-09) worst month -10.3% 2009-02; against less 90/10 +1.00% [-1.05%, +3.34%] t 0.89; alpha 1.88% t 1.92; owner both 12% growth 51% loss 22%",2026-12-27
+VO03,"p2 after the look: contracts to 2010, fund from 2011, against less at the rule's volatility (81% stocks)",2006-08 to 2021-12,"growth 11.3% vol 16.2% sharpe 0.69 loss -44.4% (2007-10-09 to 2009-03-09) worst month -10.3% 2009-02; against less at the rule's volatility (81% stocks) +1.72% [-0.12%, +3.76%] t 1.75; alpha 1.88% t 1.92; owner both 12% growth 51% loss 22%",2026-12-27
+VO03,p2 after the look: the same,2006-08 to 2021-12,without the two best episodes -0.56% a year,2026-12-27
+VO03,p2 alpha by period,2006-08-01 to 2010-12-31,"alpha of the rule on contracts +2.39% (t 1.38), beta 0.81",2026-12-27
+VO03,p2 alpha by period,2011-01-07 to 2021-12-31,"alpha of the rule on contracts +0.94% (t 0.75), beta 0.79",2026-12-27

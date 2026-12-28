@@ -1,0 +1,78 @@
+# crypto_engine2, stage 2: numbers of the plan docs/research/next-level/prereg/crypto_engine2.md.
+# The detector, the checklist and the definitions of impulse, gauge and zones are in crypto_engine2.yaml and are used as they
+# are there. Nothing here is tuned on a result; every number was set before the noise check, from the definitions of
+# CONTEXT.md (part 1 and 5) or from made-up markets.
+id: crypto_engine2
+bars: {hours: 4, warm_up: "2019-03-01", first_signal: "2020-01-01"}
+
+# The event: the first bar at which a clean shape stands and only the break is missing (direction.py).
+event: {step: 3, away: 2.0, within: 20, break_within: 40, quiet: 20}
+# "Strong" and "loud" were the upper thirds of 17,179 events of all ten kinds (CONTEXT.md). Fixed as numbers, so that a
+# reader can use them on a live chart. Strong: size of the impulse in usual ranges. Loud: its volume over the 50 bars before.
+impulse: {strong: 13.36, loud: 1.42}
+families:
+  symmetrical triangle: [symmetrical_triangle]
+  other triangles: [ascending_triangle, descending_triangle]
+  rectangle: [rectangle]
+  flag: [flag, bear_flag]
+  wedge: [falling_wedge, rising_wedge]
+  channel: [channel_up, channel_down]
+continuation: [symmetrical triangle, other triangles, rectangle, flag]
+
+pause: {tries: 3, nearest: 10, moves: [10, 30, 60]}   # lengths tried at a bar; pauses beside each event; they agree in
+                                               # the impulse, length, range, place and in the last moves over so many bars
+dealt: {stretch: 120, draws: 2}                # bars drawn again inside stretches of 20 days
+gauge: {bins: 10, block: 250}                  # bought share dealt among bars of like movement
+zones: {every: 20, watch: 20, strong: 80, reach: 0.25, turn: 1.5, within: 20, distance: [1.5, 6.0],
+        random: 4, apart: 1.0}
+money: {hold: 10, out: 20, plain: 20, quiet: 10}
+
+tests:
+  forecast: [D1, D2, D3, D4, Z, P]
+  money: [M1, M2, M4]                          # M3 went after the noise check: under momentum it led its pauses
+won: {points: 0.03, years: 4, classes: 2, busiest: 3}
+
+# The owner's second round of marks (tier i). Fixed before his file is read.
+recognition:
+  right: [86, 114]                             # at least: right under the engine's name
+  not_a_pattern: 12                            # at most
+  of_twelve: 8                                 # a kind stays from 8 of 12 on; with six charts from 4 of 6
+  steady: [9, 12]                              # the same mark on charts shown twice
+  least_kinds: 5                               # of the ten kinds; fewer: nothing below is run
+  kinds:                                       # read together, because mirror images share their rules
+    head and shoulders: [head_shoulders, inverse_head_shoulders]
+    double: [double_top, double_bottom]
+    triple: [triple_top, triple_bottom]
+    ascending, descending triangle: [ascending_triangle, descending_triangle]
+    symmetrical triangle: [symmetrical_triangle]
+    wedges: [falling_wedge, rising_wedge]
+    channels: [channel_up, channel_down]
+    rectangle: [rectangle]
+    flags: [flag, bear_flag]
+    bowls: [cup, rounding_bottom]
+  sorts: [long flag, against the books]        # new in round two, six charts each, read together
+
+calibration:
+  coins: 150
+  start: "2019-03-01"
+  end: "2024-12-31"
+  draws: 10000
+  impulse: {strong: 6.0, loud: 1.10}           # made-up impulses are smaller: as many cases as the real limits give
+  dealt_share: 0.7                             # of the coins in the one dealt draw of a made-up market
+  momentum: {30: 0.08, 60: 0.06}               # drift a bar for each usual move of so many bars before; in turn
+  markets: {noise: 40, momentum: 12, go_on: 5, zone: 5, pressure: 5, money: 5, support: 5}
+  # zone: the push moves the levels beside a zone as well, so 0.15 makes a gap of about 5 points to them, not of 15
+  planted: {go_on: 0.08, zone: 0.15, pressure: 0.12, money: 0.0100, support: 0.0100}
+  curve:                                       # planted into the outcomes of the markets without an effect
+    go_on: [0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.16, 0.20]
+    go_on_down: [0.04, 0.06, 0.08, 0.10, 0.12, 0.16, 0.20]
+    triangle_down: [0.10, 0.15, 0.20, 0.25, 0.30]
+    zone: [0.01, 0.02, 0.03, 0.04, 0.06]
+    pressure: [0.02, 0.04, 0.06, 0.08, 0.10, 0.12]
+    money: [0.0025, 0.0050, 0.0075, 0.0100, 0.0150, 0.0200, 0.0300]
+  repeats: 5
+  limit_p: 0.08
+  limit_markets: 0.15
+  limit_lean: 0.33                             # part of the momentum that may be left against the pauses, on average
+  limit_momentum: 1                            # markets with any find where only momentum was planted
+  least_found: 4                               # of 5: D1 at 8 points, Z at 6 points

@@ -1,0 +1,7 @@
+# Written 2026-12-27 23:21, before any table of the final period existed. Order: t of the cost-adjusted book in CONFIRM.
+rules:
+  - {id: R1, kind: single, name: ocf_assets_change, end: bottom, h: 21}
+  - {id: R2, kind: single, name: cash_change, end: bottom, h: 21}
+  - {id: R3, kind: single, name: year_ago_next21, end: bottom, h: 21}
+  - {id: R4, kind: single, name: leverage_change, end: top, h: 21}
+  - {id: R5, kind: pair, name: "cash profit, calm", parts: [[cash_profit_assets, high], [risk_252, low]], h: 21}

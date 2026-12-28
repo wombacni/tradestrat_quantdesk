@@ -1,0 +1,76 @@
+# Settings of docs/research/next-level/prereg/europe_smallcap_filter.md. Frozen with it: a change after the freeze stops the run.
+# The block "selection" was written on 28 December 2026 BEFORE any figure of any filter was computed for this test, on any data
+# (seen before it: only the yearly returns of the held European funds to 2021, in the data check).
+id: europe_smallcap_filter
+signal: XMEU.DE              # broad European market fund: stand-in for the published European market the area used
+fund: XXSC.DE                # the small-company fund of the claims
+cash: XEON.DE                # euro overnight money; its own return, negative from 2015 to 2021
+funds:
+  XXSC.DE: {isin: LU0322253906, name: Xtrackers MSCI Europe Small Cap, income: accumulating, check: SMC.PA, dollars_until: 2008-12-31,
+    sha256: 85ad327d27c19861f6d8a8e17f4d2e0a78babe554f576b6cd028cbae66b862b4}
+  SMC.PA: {isin: IE00BKWQ0M75, name: "SPDR MSCI Europe Small Cap (Paris line)", income: accumulating, check: EXSE.DE,
+    sha256: 676ea09bade6fe995d25ea977763138fc0d8df319a273a40bfa1e27e649ff6aa}
+  EXSE.DE: {isin: DE000A0D8QZ7, name: iShares STOXX Europe Small 200, income: distributing, check: SMC.PA,
+    sha256: c8c3ed800a1775fd1c5fd52fb0b51b289a6cc7416421474edfbbed56d47a7f37}
+  SXRJ.DE: {isin: IE00B3VWMM18, name: iShares MSCI EMU Small Cap, income: accumulating, check: SMC.PA,
+    sha256: bbca6323839c33d572c9a123b65ab8ba3977f3e2f1783af6e94a5a5501991687}
+  XMEU.DE: {isin: LU0274209237, name: Xtrackers MSCI Europe, income: accumulating, check: EUNK.DE, dollars_until: 2008-12-31,
+    sha256: 408446ada1df1f8fc92170171342823ac825573b08e0b5ec025a2e4b20351e40}
+  EUNK.DE: {isin: IE00B4K48X80, name: iShares Core MSCI Europe, income: accumulating, check: XMEU.DE,
+    sha256: db9a8a7404c74356f71155800f924a75b8bfac332ee6348f52521456b0dec146}
+  XEON.DE: {isin: LU0290358497, name: Xtrackers II EUR Overnight Rate Swap, income: accumulating,
+    sha256: d49fd06ad2d93bb4162ac3b9519d7dab25da4bce7fb118a5e7cf83411aee968b}
+bad_print: {limit: 0.07, days: 21}   # a price more than 7% off the TRAILING 21-day median of its ratio to the check fund is dropped
+costs: {unit: 25, double: 50}      # basis points per unit moved: half spread 10 (small fund) and 1 (money fund), two order fees of 7
+rule:                        # the present filter: pf_stagger S1, unchanged
+  slow: 252                  # out when the signal index is down over 252 sessions
+  fast: 21                   # AND down over 21 sessions
+  days: [5, 10, 15, 0]       # a quarter of the book each on these sessions of the month (0 = last); signal of the close before
+
+claim:                       # the same for every form; fixed from the development years, before the power was computed
+  loss_ratio: 0.6667         # PASS: largest loss at most two thirds of the held fund's AND ...
+  margin: 2.5                # ... growth at most 2.5 points a year behind it (since 2010 the filter cost 2.3 in the reconstructed series)
+  against_ratio: 0.90        # AGAINST: largest loss above nine tenths of the held fund's (nothing insured) OR ...
+  against_margin: 5.0        # ... growth more than twice the margin behind
+  least_fall: 0.20           # a held fund that never lost 20% was no test of an insurance: NOT SHOWN
+  least_share: 0.60          # added 28 December 2026 on the lead's ruling, before any figure of the second and third form on a European fund:
+                             # a PASS with less than 60% of the judged years invested reads PASSED BY HOLDING LESS, unless the form also had
+                             # at least the growth AND a smaller largest loss than the same fund held at the form's own average share
+power: {sims: 2000, block_months: 24, months: 59, warm_up_months: 72, seed: 59}
+
+forms: {primary: present, second: page_hinkley, third: kalman}   # the lead's rulings of 28 December 2026 after the trend toolkit (plan, section 4)
+beside: [ema_10_50, partial, vote, trend]   # described, no verdict: owner's example, desk's change, toolkit's ensemble, plain 10-month rule
+toolkit: config/research/trend_toolkit.yaml # settings of page_hinkley, kalman and vote; the toolkit's own functions are called
+bootstrap: {runs: 5000, seed: 1}   # whole months, blocks of 1 and 3, the wider range
+development:                 # what --stage check must find again: growth a year and largest loss in %, 25 bp a unit
+  "2008-2021": {held: [9.5, -55.4], present: [8.7, -38.8], page_hinkley: [10.4, -14.6], kalman: [7.3, -29.0], ema_10_50: [7.5, -22.0], partial: [6.6, -38.8], vote: [7.0, -24.1], trend: [9.1, -28.2]}
+  "2010-2021": {held: [12.5, -41.2], present: [9.3, -38.8], page_hinkley: [9.7, -14.6], kalman: [5.4, -29.0], ema_10_50: [5.9, -22.0], partial: [7.2, -38.8], vote: [5.8, -24.1], trend: [8.5, -28.2]}
+sister_signal: EUNK.DE       # the same claims with a second fund on the same index as signal: secondary, no pass rule
+
+# HISTORY. The block below chose ema_10_50 and partial in the first draft of this plan. The owner then called the averages "only an example" and
+# the lead replaced them as claims by the toolkit's forms. Both stay in the test, described beside it.
+selection:                   # how the second and the third form were chosen in the first draft: fixed before any candidate was computed
+  data: "27 national indices (gates_abroad.local_set, daily, local money) and the US market (published, daily, July 1926 on, T-bill), all cut at 2021-12-31; no European fund"
+  form: "signal of the close before, traded at the close, 25 bp per unit moved (the cost of this test)"
+  measures:
+    saved: "log points of loss saved per fall of 20% or more against the same index held at the form's own average share"
+    gain: "points a year against the same yardstick"
+  weight: "the mean of the country figure and the US figure"
+  eligible: "saved not lower than the present filter's"
+  winner: "highest gain among the eligible; if none is eligible, the highest saved"
+  shown_better: "the paired difference in gain to the present filter has a 99% interval above zero: bootstrap over calendar windows of three years, all series together, 20,000 draws, seed 28"
+  reported_too: "switches a year, exits followed by a re-entry at a higher price and what they cost, the fast falls 1987, 2011, 2015-16, 2018, 2020 and the slow ones 2000-03 and 2007-09. No part of the choice"
+  owner:                     # SECOND claim: the owner's order of 28 December 2026, a daily filter of exponential means
+    form: "whole book, checked every day: out when the short mean is more than 0.5% below the long one, back when it is more than 0.5% above. One band for all pairs. Reason: touching lines would otherwise trade day after day at 25 bp"
+    band: 0.005
+    pairs:                   # four, no grid; days of the exponential mean (span)
+      ema_10_50: "the shortest pair in common use: the owner's wish for an early exit"
+      ema_20_100: "one month against five: between the two others"
+      ema_50_200: "the classic crossing, near the desk's long-tested 200-day rule"
+      ema_1_100: "the price itself against its 100-day mean: the limiting case of a short mean"
+  desk:                      # THIRD line, secondary, outside the verdict: the desk's own changes, in quarters on the days above
+    mix: "half the book follows the 10-month trend, half the turning point. Reason: LT30, removes the bet on one gate"
+    partial: "half out when down over 12 months, fully out when down over 1 month too. Reason: the 12-month condition is the early part of the signal"
+    confirmed: "after an exit back in only when up over 1 month AND above the index level of the exit, or up over 12 months. Reason: rallies inside long falls are false returns"
+    quick_back: "exits on each quarter's own date, but every quarter that is out returns on the next of the four dates on which the signal is off. Reason: rebounds are fast (2009, 2020); an early way back was the one breadth form that looked good (BG06)"
+    volatility: "also out when down over 1 month while the volatility of 21 sessions is in the top fifth of its own past (at least 252 values). Reason: fast crashes start near a high (1987, 2020); top fifth as in LT03"

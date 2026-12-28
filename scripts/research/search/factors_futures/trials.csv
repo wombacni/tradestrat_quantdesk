@@ -1,0 +1,414 @@
+idea,variant,period,figure,date
+F1,V1,1928-1963,ret 2.0% vol 3.4% SR 0.59 dd -21% | bench 2.3% SR 0.64 dd -18% | alpha 1.2% beta 0.42 t 1.2,2026-12-27
+F1,V1,1964-2015,ret 1.5% vol 2.2% SR 0.72 dd -17% | bench 2.6% SR 1.41 dd -7% | alpha 0.9% beta 0.25 t 1.2,2026-12-27
+F1,V1,2016-2021,ret 0.1% vol 2.5% SR 0.06 dd -5% | bench 0.6% SR 0.34 dd -6% | alpha 0.1% beta 0.01 t 0.2,2026-12-27
+F1,V1,2019-2021,ret 0.5% vol 3.2% SR 0.18 dd -5% | bench 0.0% SR 0.01 dd -6% | alpha 0.6% beta -0.09 t 0.4,2026-12-27
+F1,V1,1964-2021,ret 1.4% vol 2.2% SR 0.64 dd -17% | bench 2.4% SR 1.31 dd -7% | alpha 0.8% beta 0.24 t 1.3,2026-12-27
+F1,V2,1928-1963,ret 1.8% vol 3.1% SR 0.60 dd -19% | bench 2.3% SR 0.64 dd -18% | alpha 1.5% beta 0.21 t 1.5,2026-12-27
+F1,V2,1964-2015,ret 0.9% vol 2.4% SR 0.39 dd -19% | bench 2.6% SR 1.41 dd -7% | alpha 0.6% beta 0.14 t 0.7,2026-12-27
+F1,V2,2016-2021,ret 0.1% vol 3.0% SR 0.04 dd -6% | bench 0.6% SR 0.34 dd -6% | alpha 0.1% beta 0.05 t 0.1,2026-12-27
+F1,V2,2019-2021,ret 0.7% vol 3.9% SR 0.20 dd -6% | bench 0.0% SR 0.01 dd -6% | alpha 0.7% beta -0.03 t 0.4,2026-12-27
+F1,V2,1964-2021,ret 0.8% vol 2.5% SR 0.35 dd -19% | bench 2.4% SR 1.31 dd -7% | alpha 0.6% beta 0.13 t 0.7,2026-12-27
+F1,V3,1928-1963,ret 1.2% vol 3.4% SR 0.36 dd -32% | bench 2.3% SR 0.64 dd -18% | alpha 1.4% beta -0.01 t 1.2,2026-12-27
+F1,V3,1964-2015,ret 1.5% vol 2.2% SR 0.70 dd -11% | bench 2.6% SR 1.41 dd -7% | alpha 1.1% beta 0.16 t 2.0,2026-12-27
+F1,V3,2016-2021,ret 0.7% vol 2.1% SR 0.34 dd -4% | bench 0.6% SR 0.34 dd -6% | alpha 0.8% beta -0.08 t 0.9,2026-12-27
+F1,V3,2019-2021,ret 0.9% vol 2.6% SR 0.36 dd -4% | bench 0.0% SR 0.01 dd -6% | alpha 0.9% beta 0.01 t 0.7,2026-12-27
+F1,V3,1964-2021,ret 1.4% vol 2.2% SR 0.67 dd -11% | bench 2.4% SR 1.31 dd -7% | alpha 1.1% beta 0.14 t 2.2,2026-12-27
+F2,V1,1991-2015,ret 1.3% vol 1.6% SR 0.80 dd -8% | bench 1.6% SR 0.98 dd -9% | alpha 0.5% beta 0.49 t 1.4,2026-12-27
+F2,V1,2016-2021,ret 0.4% vol 1.6% SR 0.23 dd -4% | bench 0.9% SR 0.66 dd -4% | alpha -0.4% beta 0.77 t -0.5,2026-12-27
+F2,V1,1991-2021,ret 1.1% vol 1.6% SR 0.68 dd -8% | bench 1.5% SR 0.93 dd -9% | alpha 0.4% beta 0.52 t 1.1,2026-12-27
+F2,V1,countries better than always long,2 of 22,2026-12-27
+F2,V2,1991-2015,ret 1.0% vol 1.5% SR 0.65 dd -7% | bench 1.6% SR 0.98 dd -9% | alpha 0.3% beta 0.45 t 0.8,2026-12-27
+F2,V2,2016-2021,ret 0.4% vol 1.8% SR 0.26 dd -4% | bench 0.9% SR 0.66 dd -4% | alpha -0.3% beta 0.84 t -0.4,2026-12-27
+F2,V2,1991-2021,ret 0.9% vol 1.6% SR 0.56 dd -7% | bench 1.5% SR 0.93 dd -9% | alpha 0.2% beta 0.50 t 0.6,2026-12-27
+F2,V2,countries better than always long,1 of 22,2026-12-27
+F2,V3,1991-2015,ret 1.5% vol 1.7% SR 0.87 dd -5% | bench 1.5% SR 0.90 dd -9% | alpha 1.7% beta 0.01 t 3.0,2026-12-27
+F2,V3,2016-2021,ret 0.4% vol 1.5% SR 0.27 dd -3% | bench 0.9% SR 0.66 dd -4% | alpha 0.5% beta -0.00 t 0.9,2026-12-27
+F2,V3,1991-2021,ret 1.2% vol 1.6% SR 0.76 dd -5% | bench 1.4% SR 0.86 dd -9% | alpha 1.4% beta 0.01 t 3.1,2026-12-27
+F2,V3,countries better than always long,1 of 22,2026-12-27
+F4a,V1,1928-1963,ret 4.9% vol 2.8% SR 1.71 dd -5% | bench 2.3% SR 0.64 dd -18% | alpha 4.8% beta 0.24 t 6.8,2026-12-27
+F4a,V1,1964-2015,ret 6.7% vol 2.8% SR 2.38 dd -6% | bench 2.6% SR 1.41 dd -7% | alpha 4.8% beta 0.70 t 6.7,2026-12-27
+F4a,V1,2016-2021,ret 1.2% vol 1.5% SR 0.83 dd -3% | bench 0.6% SR 0.34 dd -6% | alpha 0.9% beta 0.58 t 2.2,2026-12-27
+F4a,V1,2019-2021,ret 1.4% vol 1.5% SR 0.90 dd -3% | bench 0.0% SR 0.01 dd -6% | alpha 1.4% beta 0.58 t 1.9,2026-12-27
+F4a,V1,1964-2021,ret 6.2% vol 2.7% SR 2.27 dd -6% | bench 2.4% SR 1.31 dd -7% | alpha 4.4% beta 0.71 t 6.8,2026-12-27
+F4a,V1,"themes with better Sharpe, all years",11 of 13,2026-12-27
+F4a,V2,1928-1963,ret 4.5% vol 3.2% SR 1.40 dd -8% | bench 2.3% SR 0.64 dd -18% | alpha 3.3% beta 0.64 t 7.6,2026-12-27
+F4a,V2,1964-2015,ret 5.8% vol 2.4% SR 2.38 dd -5% | bench 2.6% SR 1.41 dd -7% | alpha 3.1% beta 1.02 t 6.2,2026-12-27
+F4a,V2,2016-2021,ret 1.4% vol 2.1% SR 0.67 dd -7% | bench 0.6% SR 0.34 dd -6% | alpha 0.7% beta 1.17 t 2.2,2026-12-27
+F4a,V2,2019-2021,ret 1.0% vol 2.4% SR 0.43 dd -7% | bench 0.0% SR 0.01 dd -6% | alpha 1.0% beta 1.17 t 1.5,2026-12-27
+F4a,V2,1964-2021,ret 5.4% vol 2.4% SR 2.22 dd -7% | bench 2.4% SR 1.31 dd -7% | alpha 2.8% beta 1.04 t 6.4,2026-12-27
+F4a,V2,"themes with better Sharpe, all years",12 of 13,2026-12-27
+F4a,V3,1928-1963,ret 4.1% vol 2.5% SR 1.61 dd -4% | bench 2.3% SR 0.65 dd -18% | alpha 3.8% beta 0.27 t 7.4,2026-12-27
+F4a,V3,1964-2015,ret 7.5% vol 2.9% SR 2.47 dd -5% | bench 2.6% SR 1.41 dd -7% | alpha 5.1% beta 0.87 t 7.1,2026-12-27
+F4a,V3,2016-2021,ret 1.6% vol 2.0% SR 0.82 dd -5% | bench 0.6% SR 0.34 dd -6% | alpha 1.2% beta 0.80 t 2.1,2026-12-27
+F4a,V3,2019-2021,ret 1.8% vol 2.1% SR 0.86 dd -5% | bench 0.0% SR 0.01 dd -6% | alpha 1.8% beta 0.81 t 1.7,2026-12-27
+F4a,V3,1964-2021,ret 6.9% vol 2.9% SR 2.34 dd -5% | bench 2.4% SR 1.31 dd -7% | alpha 4.6% beta 0.88 t 7.3,2026-12-27
+F4a,V3,"themes with better Sharpe, all years",11 of 13,2026-12-27
+F4b,V1,1928-1963,ret 2.6% SR 0.30 | HML 4.9% SR 0.54 | alpha -1.1% t -0.9,2026-12-27
+F4b,V1,1964-2015,ret 2.6% SR 0.35 | HML 3.8% SR 0.43 | alpha 0.2% t 0.3,2026-12-27
+F4b,V1,2016-2021,ret -5.3% SR -0.20 | HML -4.7% SR -0.32 | alpha 2.0% t 1.5,2026-12-27
+F4b,V1,2019-2021,ret -9.8% SR -0.31 | HML -8.0% SR -0.46 | alpha 3.6% t 3.8,2026-12-27
+F4b,V1,1964-2021,ret 1.8% SR 0.23 | HML 2.9% SR 0.33 | alpha -0.3% t -0.4,2026-12-27
+F4b,V2,1928-1963,ret 1.1% vol 3.2% SR 0.36 dd -18% | bench 2.0% SR 0.51 dd -23% | alpha 0.4% beta 0.39 t 0.5,2026-12-27
+F4b,V2,1964-2015,ret 2.2% vol 2.8% SR 0.79 dd -22% | bench 2.6% SR 1.41 dd -7% | alpha -0.0% beta 0.86 t -0.1,2026-12-27
+F4b,V2,2016-2021,ret 0.8% vol 2.8% SR 0.29 dd -10% | bench 0.6% SR 0.34 dd -6% | alpha 0.1% beta 1.22 t 0.2,2026-12-27
+F4b,V2,2019-2021,ret 0.2% vol 3.8% SR 0.08 dd -10% | bench 0.0% SR 0.01 dd -6% | alpha 0.3% beta 1.42 t 0.3,2026-12-27
+F4b,V2,1964-2021,ret 2.0% vol 2.8% SR 0.74 dd -22% | bench 2.4% SR 1.31 dd -7% | alpha -0.1% beta 0.88 t -0.1,2026-12-27
+F4b,V3,1928-1963,ret 2.6% vol 3.5% SR 0.74 dd -17% | bench 2.3% SR 0.65 dd -18% | alpha 0.8% beta 0.79 t 1.2,2026-12-27
+F4b,V3,1964-2015,ret 2.4% vol 2.0% SR 1.19 dd -7% | bench 2.6% SR 1.41 dd -7% | alpha 0.7% beta 0.67 t 1.2,2026-12-27
+F4b,V3,2016-2021,ret 0.4% vol 2.2% SR 0.18 dd -4% | bench 0.6% SR 0.34 dd -6% | alpha 0.1% beta 0.50 t 0.2,2026-12-27
+F4b,V3,2019-2021,ret 0.4% vol 2.7% SR 0.16 dd -4% | bench 0.0% SR 0.01 dd -6% | alpha 0.4% beta 0.42 t 0.4,2026-12-27
+F4b,V3,1964-2021,ret 2.2% vol 2.0% SR 1.07 dd -7% | bench 2.4% SR 1.31 dd -7% | alpha 0.6% beta 0.66 t 1.3,2026-12-27
+F5,op ls,to 2021,n 205 in-sample 8.29% post 3.68% left 44% 2005-21 3.40%,2026-12-27
+F5,op long,to 2021,n 205 in-sample 5.69% post 1.50% left 26% 2005-21 0.53%,2026-12-27
+F5,decilesvw ls,to 2021,n 176 in-sample 6.48% post 2.02% left 31% 2005-21 1.93%,2026-12-27
+F5,decilesvw long,to 2021,n 176 in-sample 2.81% post -0.20% left -7% 2005-21 -0.37%,2026-12-27
+F5,liqscreen_me_gt_nyse20pct ls,to 2021,n 203 in-sample 6.08% post 2.55% left 42% 2005-21 2.05%,2026-12-27
+F5,liqscreen_me_gt_nyse20pct long,to 2021,n 203 in-sample 3.93% post 0.81% left 21% 2005-21 0.27%,2026-12-27
+F5,liqscreen_price_gt_5 ls,to 2021,n 206 in-sample 6.78% post 2.44% left 36% 2005-21 2.13%,2026-12-27
+F5,liqscreen_price_gt_5 long,to 2021,n 206 in-sample 4.28% post -0.06% left -1% 2005-21 -0.63%,2026-12-27
+F3a,V1 vs market,1964-2021,ret 13.8% vol 16.1% SR 0.88 dd -54% | bench 11.5% SR 0.75 dd -58% | alpha 2.5% beta 0.95 t 9.8,2026-12-27
+F3a,V1 vs market,1964-1992,ret 14.2% vol 12.5% SR 1.13 dd -44% | bench 11.9% SR 0.95 dd -50% | alpha 2.5% beta 0.96 t 8.4,2026-12-27
+F3a,V1 vs market,1993-2021,ret 13.3% vol 19.0% SR 0.75 dd -54% | bench 11.2% SR 0.64 dd -58% | alpha 2.4% beta 0.95 t 6.0,2026-12-27
+F3a,V1 vs market,2005-2021,ret 11.5% vol 20.8% SR 0.63 dd -54% | bench 10.5% SR 0.58 dd -58% | alpha 1.3% beta 0.96 t 4.1,2026-12-27
+F3a,V1 vs market,2016-2021,ret 16.2% vol 19.7% SR 0.86 dd -37% | bench 15.3% SR 0.81 dd -39% | alpha 1.6% beta 0.94 t 2.2,2026-12-27
+F3a,V1 vs all legs,1964-2021,ret 13.8% vol 16.1% SR 0.88 dd -54% | bench 13.9% SR 0.89 dd -55% | alpha -0.1% beta 1.00 t -0.9,2026-12-27
+F3a,V1 vs all legs,1964-1992,ret 14.2% vol 12.5% SR 1.13 dd -44% | bench 14.4% SR 1.15 dd -44% | alpha -0.2% beta 1.01 t -1.6,2026-12-27
+F3a,V1 vs all legs,1993-2021,ret 13.3% vol 19.0% SR 0.75 dd -54% | bench 13.4% SR 0.76 dd -55% | alpha -0.0% beta 0.99 t -0.2,2026-12-27
+F3a,V1 vs all legs,2005-2021,ret 11.5% vol 20.8% SR 0.63 dd -54% | bench 11.8% SR 0.64 dd -55% | alpha -0.1% beta 0.98 t -0.4,2026-12-27
+F3a,V1 vs all legs,2016-2021,ret 16.2% vol 19.7% SR 0.86 dd -37% | bench 16.6% SR 0.87 dd -39% | alpha 0.1% beta 0.96 t 0.2,2026-12-27
+F3a,V2 vs market,1964-2021,ret 14.2% vol 16.0% SR 0.91 dd -53% | bench 11.5% SR 0.75 dd -58% | alpha 2.9% beta 0.95 t 9.5,2026-12-27
+F3a,V2 vs market,1964-1992,ret 14.7% vol 12.6% SR 1.16 dd -43% | bench 11.9% SR 0.95 dd -50% | alpha 2.9% beta 0.96 t 7.7,2026-12-27
+F3a,V2 vs market,1993-2021,ret 13.6% vol 18.8% SR 0.77 dd -53% | bench 11.2% SR 0.64 dd -58% | alpha 2.8% beta 0.94 t 6.0,2026-12-27
+F3a,V2 vs market,2005-2021,ret 11.9% vol 20.6% SR 0.65 dd -53% | bench 10.5% SR 0.58 dd -58% | alpha 1.7% beta 0.95 t 5.1,2026-12-27
+F3a,V2 vs market,2016-2021,ret 16.2% vol 19.7% SR 0.86 dd -38% | bench 15.3% SR 0.81 dd -39% | alpha 1.6% beta 0.94 t 2.3,2026-12-27
+F3a,V2 vs all legs,1964-2021,ret 14.2% vol 16.0% SR 0.91 dd -53% | bench 13.9% SR 0.89 dd -55% | alpha 0.3% beta 1.00 t 1.3,2026-12-27
+F3a,V2 vs all legs,1964-1992,ret 14.7% vol 12.6% SR 1.16 dd -43% | bench 14.4% SR 1.15 dd -44% | alpha 0.2% beta 1.01 t 0.7,2026-12-27
+F3a,V2 vs all legs,1993-2021,ret 13.6% vol 18.8% SR 0.77 dd -53% | bench 13.4% SR 0.76 dd -55% | alpha 0.4% beta 0.98 t 1.1,2026-12-27
+F3a,V2 vs all legs,2005-2021,ret 11.9% vol 20.6% SR 0.65 dd -53% | bench 11.8% SR 0.64 dd -55% | alpha 0.4% beta 0.98 t 1.2,2026-12-27
+F3a,V2 vs all legs,2016-2021,ret 16.2% vol 19.7% SR 0.86 dd -38% | bench 16.6% SR 0.87 dd -39% | alpha 0.2% beta 0.96 t 0.4,2026-12-27
+F3a,V3 vs market,1964-2021,ret 13.3% vol 15.9% SR 0.86 dd -54% | bench 11.5% SR 0.75 dd -58% | alpha 2.2% beta 0.94 t 6.3,2026-12-27
+F3a,V3 vs market,1964-1992,ret 14.0% vol 12.4% SR 1.12 dd -45% | bench 11.9% SR 0.95 dd -50% | alpha 2.5% beta 0.95 t 6.2,2026-12-27
+F3a,V3 vs market,1993-2021,ret 12.6% vol 18.8% SR 0.72 dd -54% | bench 11.2% SR 0.64 dd -58% | alpha 1.8% beta 0.94 t 3.3,2026-12-27
+F3a,V3 vs market,2005-2021,ret 10.8% vol 20.9% SR 0.60 dd -54% | bench 10.5% SR 0.58 dd -58% | alpha 0.6% beta 0.97 t 1.2,2026-12-27
+F3a,V3 vs market,2016-2021,ret 15.5% vol 19.9% SR 0.82 dd -38% | bench 15.3% SR 0.81 dd -39% | alpha 0.6% beta 0.97 t 0.7,2026-12-27
+F3a,V3 vs all legs,1964-2021,ret 13.3% vol 15.9% SR 0.86 dd -54% | bench 13.9% SR 0.89 dd -55% | alpha -0.4% beta 0.99 t -1.9,2026-12-27
+F3a,V3 vs all legs,1964-1992,ret 14.0% vol 12.4% SR 1.12 dd -45% | bench 14.4% SR 1.15 dd -44% | alpha -0.2% beta 0.99 t -0.8,2026-12-27
+F3a,V3 vs all legs,1993-2021,ret 12.6% vol 18.8% SR 0.72 dd -54% | bench 13.4% SR 0.76 dd -55% | alpha -0.6% beta 0.99 t -1.8,2026-12-27
+F3a,V3 vs all legs,2005-2021,ret 10.8% vol 20.9% SR 0.60 dd -54% | bench 11.8% SR 0.64 dd -55% | alpha -0.8% beta 1.00 t -2.3,2026-12-27
+F3a,V3 vs all legs,2016-2021,ret 15.5% vol 19.9% SR 0.82 dd -38% | bench 16.6% SR 0.87 dd -39% | alpha -0.9% beta 0.99 t -1.3,2026-12-27
+F3a,all legs equal vs market,1964-2021,ret 13.9% vol 16.0% SR 0.89 dd -55% | bench 11.5% SR 0.75 dd -58% | alpha 2.6% beta 0.95 t 10.6,2026-12-27
+F3a,all legs equal vs market,1964-1992,ret 14.4% vol 12.3% SR 1.15 dd -44% | bench 11.9% SR 0.95 dd -50% | alpha 2.7% beta 0.95 t 11.1,2026-12-27
+F3a,all legs equal vs market,1993-2021,ret 13.4% vol 19.0% SR 0.76 dd -55% | bench 11.2% SR 0.64 dd -58% | alpha 2.5% beta 0.95 t 5.9,2026-12-27
+F3a,all legs equal vs market,2005-2021,ret 11.8% vol 21.0% SR 0.64 dd -55% | bench 10.5% SR 0.58 dd -58% | alpha 1.4% beta 0.97 t 6.3,2026-12-27
+F3a,all legs equal vs market,2016-2021,ret 16.6% vol 20.0% SR 0.87 dd -39% | bench 15.3% SR 0.81 dd -39% | alpha 1.5% beta 0.98 t 3.0,2026-12-27
+F3b,V1 vs SPY,2014-05 to 2021,ret 12.8% vol 18.3% SR 0.75 dd -34% | bench 15.1% SR 0.89 dd -34% | alpha -0.4% beta 0.89 t -0.3,2026-12-27
+F3b,V1 vs SPY,2018-2021,ret 12.1% vol 22.1% SR 0.63 dd -34% | bench 17.5% SR 0.88 dd -34% | alpha -3.1% beta 0.90 t -1.3,2026-12-27
+F3b,V1 vs equal funds,2014-05 to 2021,ret 12.8% vol 18.3% SR 0.75 dd -34% | bench 13.9% SR 0.83 dd -36% | alpha 0.3% beta 0.90 t 0.2,2026-12-27
+F3b,V1 vs equal funds,2018-2021,ret 12.1% vol 22.1% SR 0.63 dd -34% | bench 14.2% SR 0.73 dd -36% | alpha -0.4% beta 0.89 t -0.2,2026-12-27
+F3b,V2 vs SPY,2014-05 to 2021,ret 12.7% vol 18.0% SR 0.75 dd -34% | bench 15.1% SR 0.89 dd -34% | alpha -0.3% beta 0.87 t -0.2,2026-12-27
+F3b,V2 vs SPY,2018-2021,ret 12.1% vol 21.8% SR 0.64 dd -34% | bench 17.5% SR 0.88 dd -34% | alpha -2.8% beta 0.88 t -1.2,2026-12-27
+F3b,V2 vs equal funds,2014-05 to 2021,ret 12.7% vol 18.0% SR 0.75 dd -34% | bench 13.9% SR 0.83 dd -36% | alpha 0.3% beta 0.89 t 0.2,2026-12-27
+F3b,V2 vs equal funds,2018-2021,ret 12.1% vol 21.8% SR 0.64 dd -34% | bench 14.2% SR 0.73 dd -36% | alpha -0.2% beta 0.88 t -0.1,2026-12-27
+F3b,V3 vs SPY,2014-05 to 2021,ret 13.4% vol 18.3% SR 0.78 dd -34% | bench 15.0% SR 0.90 dd -34% | alpha -0.5% beta 0.95 t -0.2,2026-12-27
+F3b,V3 vs SPY,2018-2021,ret 15.3% vol 22.6% SR 0.75 dd -34% | bench 17.5% SR 0.88 dd -34% | alpha -1.2% beta 0.97 t -0.3,2026-12-27
+F3b,V3 vs equal funds,2014-05 to 2021,ret 13.4% vol 18.3% SR 0.78 dd -34% | bench 13.8% SR 0.83 dd -36% | alpha 0.2% beta 0.97 t 0.1,2026-12-27
+F3b,V3 vs equal funds,2018-2021,ret 15.3% vol 22.6% SR 0.75 dd -34% | bench 14.2% SR 0.73 dd -36% | alpha 1.4% beta 0.98 t 0.5,2026-12-27
+F3b,equal funds vs SPY,2014-05 to 2021,ret 13.8% vol 17.4% SR 0.83 dd -36% | bench 15.0% SR 0.90 dd -34% | alpha -0.7% beta 0.98 t -0.5,2026-12-27
+F3b,equal funds vs SPY,2018-2021,ret 14.2% vol 21.4% SR 0.73 dd -36% | bench 17.5% SR 0.88 dd -34% | alpha -2.8% beta 1.00 t -1.2,2026-12-27
+T1,V1,1980-2008,excess ret 12.3% vol 10.3% SR 1.18 dd -20% | passive ret 5.5% SR 0.58 dd -56% | alpha 11.3% beta 0.21 t 6.0,2026-12-27
+T1,V1,2009-2021,excess ret 5.7% vol 10.3% SR 0.59 dd -21% | passive ret 2.2% SR 0.26 dd -47% | alpha 6.7% beta -0.09 t 1.7,2026-12-27
+T1,V1,2013-2021,excess ret 8.3% vol 10.7% SR 0.80 dd -21% | passive ret -1.4% SR -0.08 dd -47% | alpha 9.0% beta -0.24 t 2.0,2026-12-27
+T1,V1,1980-2021,excess ret 10.2% vol 10.3% SR 1.00 dd -21% | passive ret 4.5% SR 0.47 dd -56% | alpha 10.1% beta 0.10 t 5.3,2026-12-27
+T1,V1,2009-2021 double cost and lag 0,SR 2009-21 at double cost 0.44; lag 0 0.60,2026-12-27
+T1,V2,1980-2008,excess ret 13.1% vol 10.4% SR 1.23 dd -14% | passive ret 5.5% SR 0.58 dd -56% | alpha 12.6% beta 0.11 t 6.5,2026-12-27
+T1,V2,2009-2021,excess ret 2.8% vol 10.4% SR 0.31 dd -35% | passive ret 2.2% SR 0.26 dd -47% | alpha 4.1% beta -0.18 t 1.1,2026-12-27
+T1,V2,2013-2021,excess ret 3.9% vol 10.8% SR 0.41 dd -35% | passive ret -1.4% SR -0.08 dd -47% | alpha 4.5% beta -0.29 t 1.0,2026-12-27
+T1,V2,1980-2021,excess ret 9.7% vol 10.4% SR 0.95 dd -35% | passive ret 4.5% SR 0.47 dd -56% | alpha 10.2% beta 0.01 t 5.3,2026-12-27
+T1,V2,2009-2021 double cost and lag 0,SR 2009-21 at double cost 0.06; lag 0 0.43,2026-12-27
+T1,V3,1980-2008,excess ret 12.4% vol 10.4% SR 1.18 dd -27% | passive ret 5.5% SR 0.58 dd -56% | alpha 8.3% beta 0.72 t 5.4,2026-12-27
+T1,V3,2009-2021,excess ret 4.8% vol 10.7% SR 0.50 dd -20% | passive ret 2.2% SR 0.26 dd -47% | alpha 3.7% beta 0.60 t 1.6,2026-12-27
+T1,V3,2013-2021,excess ret 4.1% vol 10.5% SR 0.43 dd -20% | passive ret -1.4% SR -0.08 dd -47% | alpha 5.1% beta 0.56 t 1.8,2026-12-27
+T1,V3,1980-2021,excess ret 10.0% vol 10.5% SR 0.96 dd -27% | passive ret 4.5% SR 0.47 dd -56% | alpha 7.0% beta 0.68 t 5.2,2026-12-27
+T1,V3,2009-2021 double cost and lag 0,SR 2009-21 at double cost 0.29; lag 0 0.57,2026-12-27
+T2,V1,1980-2008,excess ret 7.4% vol 10.1% SR 0.76 dd -44% | passive ret 5.5% SR 0.58 dd -56% | alpha 9.5% beta -0.25 t 4.5,2026-12-27
+T2,V1,2009-2021,excess ret 8.0% vol 10.1% SR 0.81 dd -16% | passive ret 2.2% SR 0.26 dd -47% | alpha 9.1% beta -0.19 t 3.5,2026-12-27
+T2,V1,2013-2021,excess ret 9.9% vol 10.4% SR 0.97 dd -15% | passive ret -1.4% SR -0.08 dd -47% | alpha 10.3% beta -0.21 t 3.2,2026-12-27
+T2,V1,1980-2021,excess ret 7.6% vol 10.1% SR 0.78 dd -44% | passive ret 4.5% SR 0.47 dd -56% | alpha 9.3% beta -0.23 t 5.6,2026-12-27
+T2,V1,2009-2021 double cost and lag 0,SR 2009-21 at double cost 0.61; lag 0 0.78,2026-12-27
+T2,V2,1980-2008,excess ret 4.5% vol 10.1% SR 0.49 dd -46% | passive ret 5.5% SR 0.58 dd -56% | alpha 2.7% beta 0.38 t 1.6,2026-12-27
+T2,V2,2009-2021,excess ret -0.3% vol 10.1% SR 0.02 dd -37% | passive ret 2.2% SR 0.26 dd -47% | alpha -1.3% beta 0.48 t -0.7,2026-12-27
+T2,V2,2013-2021,excess ret -3.3% vol 10.3% SR -0.27 dd -37% | passive ret -1.4% SR -0.08 dd -47% | alpha -2.7% beta 0.45 t -1.3,2026-12-27
+T2,V2,1980-2021,excess ret 3.0% vol 10.1% SR 0.34 dd -46% | passive ret 4.5% SR 0.47 dd -56% | alpha 1.4% beta 0.42 t 1.1,2026-12-27
+T2,V2,2009-2021 double cost and lag 0,SR 2009-21 at double cost -0.22; lag 0 0.02,2026-12-27
+T2,V3,1980-2008,excess ret 13.4% vol 10.5% SR 1.25 dd -15% | passive ret 5.5% SR 0.58 dd -56% | alpha 14.0% beta -0.09 t 7.6,2026-12-27
+T2,V3,2009-2021,excess ret 8.1% vol 10.6% SR 0.79 dd -21% | passive ret 2.2% SR 0.26 dd -47% | alpha 9.2% beta -0.21 t 2.9,2026-12-27
+T2,V3,2013-2021,excess ret 9.9% vol 10.9% SR 0.92 dd -21% | passive ret -1.4% SR -0.08 dd -47% | alpha 10.2% beta -0.28 t 2.5,2026-12-27
+T2,V3,1980-2021,excess ret 11.7% vol 10.5% SR 1.11 dd -21% | passive ret 4.5% SR 0.47 dd -56% | alpha 12.6% beta -0.13 t 7.6,2026-12-27
+T2,V3,2009-2021 double cost and lag 0,SR 2009-21 at double cost 0.51; lag 0 0.86,2026-12-27
+T1,V2 class equity,2009-2021,SR 0.16 (1980-2008 0.39) contribution 0.6% a year,2026-12-27
+T1,V2 class bond,2009-2021,SR 0.43 (1980-2008 0.56) contribution 1.5% a year,2026-12-27
+T1,V2 class fx,2009-2021,SR -0.10 (1980-2008 0.86) contribution -0.3% a year,2026-12-27
+T1,V2 class metals,2009-2021,SR -0.16 (1980-2008 0.58) contribution -0.5% a year,2026-12-27
+T1,V2 class energy,2009-2021,SR 0.47 (1980-2008 0.69) contribution 2.1% a year,2026-12-27
+T1,V2 class ags,2009-2021,SR -0.01 (1980-2008 0.49) contribution -0.0% a year,2026-12-27
+T1,fund AQMIX,from start,2010-01-06..2021 excess ret -0.2% SR 0.03 dd -31%; monthly corr with own book 0.74; own book same months SR 0.34,2026-12-27
+T1,fund RYMTX,from start,2007-03-05..2021 excess ret -1.1% SR -0.07 dd -37%; monthly corr with own book 0.60; own book same months SR 0.47,2026-12-27
+T1,fund WTMF,from start,2011-01-06..2021 excess ret -1.8% SR -0.23 dd -35%; monthly corr with own book 0.36; own book same months SR 0.34,2026-12-27
+T1,fund FMF,from start,2013-08-05..2021 excess ret -0.8% SR 0.01 dd -26%; monthly corr with own book 0.37; own book same months SR 0.39,2026-12-27
+T1,fund DBMF,from start,2019-05-09..2021 excess ret 8.0% SR 0.68 dd -11%; monthly corr with own book 0.53; own book same months SR 0.75,2026-12-27
+T3,existing calm half | half alone,2008-03 to 2021,ret 7.3% vol 5.1% SR 1.32 dd -8%,2026-12-27
+T3,existing calm half | book: half momentum + half this,2008-03 to 2021,ret 14.5% vol 13.8% SR 1.01 dd -19%,2026-12-27
+T3,V1 trend book | half alone,2008-03 to 2021,ret 3.8% vol 10.8% SR 0.35 dd -33%,2026-12-27
+T3,V1 trend book | book: half momentum + half this,2008-03 to 2021,ret 12.9% vol 13.6% SR 0.92 dd -19%,2026-12-27
+T3,V2 half existing half trend | half alone,2008-03 to 2021,ret 5.7% vol 5.9% SR 0.89 dd -11%,2026-12-27
+T3,V2 half existing half trend | book: half momentum + half this,2008-03 to 2021,ret 13.8% vol 13.3% SR 0.99 dd -18%,2026-12-27
+T3,V3 fund AQMIX | half alone,2010-02 to 2021,ret 0.6% vol 9.1% SR 0.06 dd -27%,2026-12-27
+T3,V3 fund AQMIX | book: half momentum + half this,2010-02 to 2021,ret 11.9% vol 13.9% SR 0.85 dd -19%,2026-12-27
+T3,extra: trend T1 V1 | half alone,2008-03 to 2021,ret 5.8% vol 10.5% SR 0.54 dd -20%,2026-12-27
+T3,extra: trend T1 V1 | book: half momentum + half this,2008-03 to 2021,ret 13.9% vol 14.1% SR 0.96 dd -19%,2026-12-27
+T3,extra: carry T2 V1 | half alone,2008-03 to 2021,ret 10.0% vol 10.3% SR 0.92 dd -15%,2026-12-27
+T3,extra: carry T2 V1 | book: half momentum + half this,2008-03 to 2021,ret 16.2% vol 13.6% SR 1.13 dd -15%,2026-12-27
+T3,extra: trend and carry T2 V3 | half alone,2008-03 to 2021,ret 9.7% vol 10.9% SR 0.85 dd -21%,2026-12-27
+T3,extra: trend and carry T2 V3 | book: half momentum + half this,2008-03 to 2021,ret 16.0% vol 13.8% SR 1.11 dd -16%,2026-12-27
+check,T1V1,2009-2021,"2009-21 SR 0.59, without 2014 0.34; 2015-21 0.22; worst-SPY-months mean 0.3%; corr trend V1 1.00",2026-12-27
+check,T1V2,2009-2021,"2009-21 SR 0.31, without 2014 0.10; 2015-21 0.11; worst-SPY-months mean 2.4%; corr trend V1 0.70",2026-12-27
+check,T2V1,2009-2021,"2009-21 SR 0.81, without 2014 0.63; 2015-21 0.54; worst-SPY-months mean 0.6%; corr trend V1 0.26",2026-12-27
+check,T2V3,2009-2021,"2009-21 SR 0.79, without 2014 0.57; 2015-21 0.50; worst-SPY-months mean 1.9%; corr trend V1 0.65",2026-12-27
+T2,V1 class equity,2009-2021,SR 0.84 (1980-2008 -0.04) contribution 4.5% a year; mean net position 0.4x,2026-12-27
+T2,V1 class bond,2009-2021,SR 0.64 (1980-2008 0.49) contribution 2.9% a year; mean net position 1.3x,2026-12-27
+T2,V1 class fx,2009-2021,SR 0.26 (1980-2008 0.68) contribution 1.0% a year; mean net position -0.1x,2026-12-27
+T2,V1 class metals,2009-2021,SR -0.06 (1980-2008 0.36) contribution -0.4% a year; mean net position -0.3x,2026-12-27
+T2,V1 class energy,2009-2021,SR -0.03 (1980-2008 0.31) contribution -0.1% a year; mean net position -0.0x,2026-12-27
+T2,V1 class ags,2009-2021,SR 0.10 (1980-2008 0.09) contribution 0.3% a year; mean net position -0.2x,2026-12-27
+P2-1,carry V1,1980-1989,excess ret 3.9% vol 9.9% SR 0.44 dd -44%,2026-12-27
+P2-1,carry V1,1990-1999,excess ret 7.1% vol 10.1% SR 0.73 dd -15%,2026-12-27
+P2-1,carry V1,2000-2008,excess ret 11.8% vol 10.4% SR 1.13 dd -29%,2026-12-27
+P2-1,carry V1,2009-2012,excess ret 3.8% vol 9.4% SR 0.44 dd -16%,2026-12-27
+P2-1,carry V1,2013-2021,excess ret 9.9% vol 10.4% SR 0.97 dd -15%,2026-12-27
+P2-1,carry V1,1980-2008,excess ret 7.4% vol 10.1% SR 0.76 dd -44%,2026-12-27
+P2-1,carry V1,2009-2021,excess ret 8.0% vol 10.1% SR 0.81 dd -16%,2026-12-27
+P2-1,long every market,1980-1989,excess ret -2.3% vol 10.0% SR -0.18 dd -56%,2026-12-27
+P2-1,long every market,1990-1999,excess ret 7.7% vol 10.0% SR 0.80 dd -24%,2026-12-27
+P2-1,long every market,2000-2008,excess ret 12.1% vol 10.6% SR 1.14 dd -24%,2026-12-27
+P2-1,long every market,2009-2012,excess ret 11.0% vol 9.5% SR 1.15 dd -14%,2026-12-27
+P2-1,long every market,2013-2021,excess ret -1.4% vol 11.1% SR -0.08 dd -47%,2026-12-27
+P2-1,long every market,1980-2008,excess ret 5.5% vol 10.2% SR 0.58 dd -56%,2026-12-27
+P2-1,long every market,2009-2021,excess ret 2.2% vol 10.7% SR 0.26 dd -47%,2026-12-27
+P2-1,long equity and bonds only,1980-1989,excess ret 2.2% vol 10.2% SR 0.27 dd -25%,2026-12-27
+P2-1,long equity and bonds only,1990-1999,excess ret 10.9% vol 10.2% SR 1.06 dd -21%,2026-12-27
+P2-1,long equity and bonds only,2000-2008,excess ret 7.0% vol 10.1% SR 0.72 dd -19%,2026-12-27
+P2-1,long equity and bonds only,2009-2012,excess ret 18.9% vol 9.5% SR 1.88 dd -10%,2026-12-27
+P2-1,long equity and bonds only,2013-2021,excess ret 12.9% vol 10.9% SR 1.17 dd -25%,2026-12-27
+P2-1,long equity and bonds only,1980-2008,excess ret 6.6% vol 10.2% SR 0.68 dd -25%,2026-12-27
+P2-1,long equity and bonds only,2009-2021,excess ret 14.7% vol 10.5% SR 1.36 dd -25%,2026-12-27
+P2-1,carry on equity and bonds only,1980-1989,excess ret 1.4% vol 10.1% SR 0.19 dd -38%,2026-12-27
+P2-1,carry on equity and bonds only,1990-1999,excess ret 0.4% vol 10.2% SR 0.09 dd -31%,2026-12-27
+P2-1,carry on equity and bonds only,2000-2008,excess ret 6.2% vol 10.7% SR 0.62 dd -34%,2026-12-27
+P2-1,carry on equity and bonds only,2009-2012,excess ret 18.0% vol 9.2% SR 1.84 dd -10%,2026-12-27
+P2-1,carry on equity and bonds only,2013-2021,excess ret 10.9% vol 10.4% SR 1.05 dd -15%,2026-12-27
+P2-1,carry on equity and bonds only,1980-2008,excess ret 2.5% vol 10.3% SR 0.29 dd -38%,2026-12-27
+P2-1,carry on equity and bonds only,2009-2021,excess ret 13.1% vol 10.0% SR 1.27 dd -15%,2026-12-27
+P2-1,carry without equity and bonds,1980-1989,excess ret 4.5% vol 10.1% SR 0.49 dd -43%,2026-12-27
+P2-1,carry without equity and bonds,1990-1999,excess ret 7.7% vol 10.2% SR 0.78 dd -22%,2026-12-27
+P2-1,carry without equity and bonds,2000-2008,excess ret 10.4% vol 10.5% SR 1.00 dd -27%,2026-12-27
+P2-1,carry without equity and bonds,2009-2012,excess ret -6.7% vol 9.6% SR -0.68 dd -32%,2026-12-27
+P2-1,carry without equity and bonds,2013-2021,excess ret 4.6% vol 10.5% SR 0.48 dd -23%,2026-12-27
+P2-1,carry without equity and bonds,1980-2008,excess ret 7.4% vol 10.3% SR 0.75 dd -43%,2026-12-27
+P2-1,carry without equity and bonds,2009-2021,excess ret 1.0% vol 10.2% SR 0.15 dd -32%,2026-12-27
+P2-1,alpha against class baskets,1980-2008,alpha over long equity and long bond baskets 5.2% (t 2.4); over all six 5.9% (t 2.8); corr with long equity-bond book -0.02,2026-12-27
+P2-1,alpha against class baskets,2009-2021,alpha over long equity and long bond baskets 4.0% (t 1.6); over all six 3.0% (t 1.8); corr with long equity-bond book 0.34,2026-12-27
+P2-1,alpha against class baskets,2013-2021,alpha over long equity and long bond baskets 6.2% (t 2.1); over all six 3.1% (t 1.5); corr with long equity-bond book 0.34,2026-12-27
+P2-1,class equity,1980-2008,"SR -0.04, net -0.2% a year = long 0.7% + short -0.8%; gross -0.1% = class direction -0.6% + within 0.5%; long all of the class at the same size 1.5% (SR 0.36); long share 18%",2026-12-27
+P2-1,class equity,2009-2021,"SR 0.84, net 4.5% a year = long 4.8% + short -0.3%; gross 4.7% = class direction 4.9% + within -0.2%; long all of the class at the same size 5.2% (SR 0.81); long share 89%",2026-12-27
+P2-1,class bond,1980-2008,"SR 0.49, net 2.4% a year = long 2.7% + short -0.3%; gross 2.6% = class direction 2.1% + within 0.6%; long all of the class at the same size 3.0% (SR 0.53); long share 79%",2026-12-27
+P2-1,class bond,2009-2021,"SR 0.64, net 2.9% a year = long 3.8% + short -0.9%; gross 3.4% = class direction 2.9% + within 0.5%; long all of the class at the same size 4.9% (SR 0.85); long share 82%",2026-12-27
+P2-1,class fx,1980-2008,"SR 0.68, net 2.3% a year = long 1.6% + short 0.7%; gross 2.5% = class direction 1.5% + within 1.0%; long all of the class at the same size 0.9% (SR 0.19); long share 57%",2026-12-27
+P2-1,class fx,2009-2021,"SR 0.26, net 1.0% a year = long -0.6% + short 1.7%; gross 1.3% = class direction 0.3% + within 1.0%; long all of the class at the same size -2.4% (SR -0.39); long share 50%",2026-12-27
+P2-1,class metals,1980-2008,"SR 0.36, net 1.6% a year = long 0.8% + short 0.8%; gross 1.8% = class direction 0.6% + within 1.1%; long all of the class at the same size -0.1% (SR -0.02); long share 21%",2026-12-27
+P2-1,class metals,2009-2021,"SR -0.06, net -0.4% a year = long 0.5% + short -0.9%; gross -0.1% = class direction -1.1% + within 1.0%; long all of the class at the same size 1.2% (SR 0.18); long share 14%",2026-12-27
+P2-1,class energy,1980-2008,"SR 0.31, net 1.4% a year = long 1.9% + short -0.5%; gross 1.7% = class direction 1.2% + within 0.5%; long all of the class at the same size 2.3% (SR 0.39); long share 49%",2026-12-27
+P2-1,class energy,2009-2021,"SR -0.03, net -0.1% a year = long -0.9% + short 0.8%; gross 0.3% = class direction -0.7% + within 1.0%; long all of the class at the same size -1.8% (SR -0.26); long share 37%",2026-12-27
+P2-1,class ags,1980-2008,"SR 0.09, net 0.2% a year = long 0.6% + short -0.4%; gross 0.5% = class direction -0.1% + within 0.6%; long all of the class at the same size 0.9% (SR 0.24); long share 32%",2026-12-27
+P2-1,class ags,2009-2021,"SR 0.10, net 0.3% a year = long 0.9% + short -0.6%; gross 0.7% = class direction 0.2% + within 0.5%; long all of the class at the same size 1.3% (SR 0.28); long share 33%",2026-12-27
+P2-1,static against timing,1980-2008,"gross 9.0% a year, of which the average position of each market held all the time (known only afterwards) 2.3%, timing 6.8%",2026-12-27
+P2-1,static against timing,2009-2021,"gross 10.2% a year, of which the average position of each market held all the time (known only afterwards) 7.2%, timing 3.1%",2026-12-27
+P2-1,by level of the bill rate,1980-2021,"years with bills above 2%: 28, book 6.6% (equity -0.4%, bonds 2.2%); at or below 2%: 14, book 12.4% (equity 4.8%, bonds 3.4%)",2026-12-27
+P2-1,loss 1,1980-2021,"-44% from 1985-07-10 to 1987-10-16, back 1992-08-10; sum by class equity -12%, bond -5%, fx -0%, metals -10%, energy -29%, ags 1%; markets ready 23 to 27",2026-12-27
+P2-1,loss 2,1980-2021,"-29% from 2005-06-30 to 2008-02-27, back 2012-02-06; sum by class equity -4%, bond -6%, fx 4%, metals -17%, energy 1%, ags -11%; markets ready 45 to 47",2026-12-27
+P2-1,loss 3,1980-2021,"-16% from 2010-09-28 to 2011-04-11, back 2012-01-06; sum by class equity 5%, bond -6%, fx 5%, metals -9%, energy -12%, ags -0%; markets ready 50 to 51",2026-12-27
+P2-1,"cost assumed 2/5/8 bp, times 1",1980-2008,excess ret 7.4% vol 10.1% SR 0.76 dd -44%,2026-12-27
+P2-1,"cost assumed 2/5/8 bp, times 1",2009-2021,excess ret 8.0% vol 10.1% SR 0.81 dd -16%,2026-12-27
+P2-1,"cost assumed 2/5/8 bp, times 2",1980-2008,excess ret 6.0% vol 10.1% SR 0.63 dd -45%,2026-12-27
+P2-1,"cost assumed 2/5/8 bp, times 2",2009-2021,excess ret 5.8% vol 10.1% SR 0.61 dd -17%,2026-12-27
+P2-1,"cost recorded half spread and commission, times 1",1980-2008,excess ret 8.0% vol 10.1% SR 0.82 dd -43%,2026-12-27
+P2-1,"cost recorded half spread and commission, times 1",2009-2021,excess ret 8.2% vol 10.1% SR 0.84 dd -16%,2026-12-27
+P2-1,"cost recorded half spread and commission, times 2",1980-2008,excess ret 7.2% vol 10.1% SR 0.74 dd -43%,2026-12-27
+P2-1,"cost recorded half spread and commission, times 2",2009-2021,excess ret 6.3% vol 10.1% SR 0.65 dd -17%,2026-12-27
+P2-1,"wide list, all 108 markets, carry",1980-2008,excess ret 7.8% vol 10.1% SR 0.79 dd -44%,2026-12-27
+P2-1,"wide list, all 108 markets, carry",2009-2021,excess ret 6.6% vol 10.0% SR 0.69 dd -19%,2026-12-27
+P2-1,"wide list, all 108 markets, trend",1980-2008,excess ret 12.9% vol 10.3% SR 1.24 dd -20%,2026-12-27
+P2-1,"wide list, all 108 markets, trend",2009-2021,excess ret 9.7% vol 10.3% SR 0.95 dd -22%,2026-12-27
+P2-1,"random 52 of the wide list, carry",1980-2008,"Sharpe of 300 random lists, 5/25/50/75/95%: [0.5, 0.62, 0.71, 0.78, 0.91]; share below 0.4: 1%",2026-12-27
+P2-1,"random 52 of the wide list, carry",2009-2021,"Sharpe of 300 random lists, 5/25/50/75/95%: [0.31, 0.45, 0.55, 0.66, 0.87]; share below 0.4: 16%",2026-12-27
+P2-1,"random 52 of the wide list, trend",1980-2008,"Sharpe of 300 random lists, 5/25/50/75/95%: [0.92, 1.04, 1.11, 1.17, 1.25]; share below 0.4: 0%",2026-12-27
+P2-1,"random 52 of the wide list, trend",2009-2021,"Sharpe of 300 random lists, 5/25/50/75/95%: [0.67, 0.77, 0.85, 0.93, 1.06]; share below 0.4: 0%",2026-12-27
+P2-1,"own list against random lists, carry",2009-2021,Sharpe 0.81 is above 93% of the random lists,2026-12-27
+P2-1,"own list against random lists, trend",2009-2021,Sharpe 0.59 is above 2% of the random lists,2026-12-27
+P2-1,"random 23 of the 52, carry",1980-2008,"Sharpe of 300 random lists, 5/25/50/75/95%: [0.43, 0.57, 0.66, 0.76, 0.91]; share below 0.4: 4%",2026-12-27
+P2-1,"random 23 of the 52, carry",2009-2021,"Sharpe of 300 random lists, 5/25/50/75/95%: [0.26, 0.45, 0.61, 0.71, 0.91]; share below 0.4: 18%",2026-12-27
+P2-1,"random 23 of the 52, trend",1980-2008,"Sharpe of 300 random lists, 5/25/50/75/95%: [0.88, 1.0, 1.06, 1.14, 1.24]; share below 0.4: 0%",2026-12-27
+P2-1,"random 23 of the 52, trend",2009-2021,"Sharpe of 300 random lists, 5/25/50/75/95%: [0.28, 0.4, 0.49, 0.59, 0.72]; share below 0.4: 25%",2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | existing calm half | alone",2008-03 to 2021,ret 7.3% vol 5.1% SR 1.32 dd -8%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | existing calm half | half and half",2008-03 to 2021,ret 14.5% vol 13.8% SR 1.01 dd -19%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | carry and trend, 25k | alone",2008-03 to 2021,ret 2.2% vol 7.6% SR 0.26 dd -25%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | carry and trend, 25k | half and half",2008-03 to 2021,ret 12.0% vol 12.6% SR 0.92 dd -19%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | carry and trend, 50k | alone",2008-03 to 2021,ret 4.1% vol 9.9% SR 0.40 dd -23%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | carry and trend, 50k | half and half",2008-03 to 2021,ret 13.1% vol 13.2% SR 0.96 dd -17%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | carry and trend, 100k | alone",2008-03 to 2021,ret 7.2% vol 10.7% SR 0.66 dd -19%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | carry and trend, 100k | half and half",2008-03 to 2021,ret 14.7% vol 14.1% SR 1.01 dd -17%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | carry and trend, 23 markets fractional | alone",2008-03 to 2021,ret 7.5% vol 10.6% SR 0.69 dd -20%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | carry and trend, 23 markets fractional | half and half",2008-03 to 2021,ret 14.9% vol 14.0% SR 1.02 dd -17%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | carry and trend, 52 markets | alone",2008-03 to 2021,ret 10.7% vol 10.7% SR 0.95 dd -16%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | carry and trend, 52 markets | half and half",2008-03 to 2021,ret 16.5% vol 14.1% SR 1.12 dd -17%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | carry alone, 50k | alone",2008-03 to 2021,ret 5.3% vol 10.1% SR 0.51 dd -21%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | carry alone, 50k | half and half",2008-03 to 2021,ret 13.8% vol 12.8% SR 1.03 dd -16%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | trend alone, 50k | alone",2008-03 to 2021,ret 3.1% vol 8.3% SR 0.34 dd -24%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | trend alone, 50k | half and half",2008-03 to 2021,ret 12.5% vol 13.0% SR 0.93 dd -19%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | 10-year Treasuries | alone",2008-03 to 2021,ret 3.5% vol 7.7% SR 0.42 dd -14%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | 10-year Treasuries | half and half",2008-03 to 2021,ret 12.7% vol 12.0% SR 1.02 dd -14%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | gold | alone",2008-03 to 2021,ret 3.7% vol 18.0% SR 0.26 dd -45%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | gold | half and half",2008-03 to 2021,ret 13.1% vol 15.7% SR 0.83 dd -21%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | T-bills | alone",2008-03 to 2021,ret 0.5% vol 0.1% SR nan dd 0%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | T-bills | half and half",2008-03 to 2021,ret 10.9% vol 12.4% SR 0.86 dd -18%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | momentum half itself | alone",2008-03 to 2021,ret 21.2% vol 24.9% SR 0.88 dd -34%,2026-12-27
+P2-3,"2008-03 to 2021, draft momentum | US market | alone",2008-03 to 2021,ret 12.2% vol 20.8% SR 0.63 dd -51%,2026-12-27
+P2-3,"1984 to 2021, published winners | carry and trend, 25k | alone",1984 to 2021,ret 6.9% vol 7.2% SR 0.51 dd -25%,2026-12-27
+P2-3,"1984 to 2021, published winners | carry and trend, 25k | half and half",1984 to 2021,ret 11.2% vol 11.2% SR 0.72 dd -22%,2026-12-27
+P2-3,"1984 to 2021, published winners | carry and trend, 50k | alone",1984 to 2021,ret 11.6% vol 10.1% SR 0.82 dd -23%,2026-12-27
+P2-3,"1984 to 2021, published winners | carry and trend, 50k | half and half",1984 to 2021,ret 13.7% vol 12.3% SR 0.84 dd -29%,2026-12-27
+P2-3,"1984 to 2021, published winners | carry and trend, 100k | alone",1984 to 2021,ret 13.0% vol 10.6% SR 0.90 dd -19%,2026-12-27
+P2-3,"1984 to 2021, published winners | carry and trend, 100k | half and half",1984 to 2021,ret 14.3% vol 12.6% SR 0.87 dd -25%,2026-12-27
+P2-3,"1984 to 2021, published winners | carry and trend, 23 markets fractional | alone",1984 to 2021,ret 14.0% vol 10.5% SR 1.00 dd -20%,2026-12-27
+P2-3,"1984 to 2021, published winners | carry and trend, 23 markets fractional | half and half",1984 to 2021,ret 14.8% vol 12.5% SR 0.91 dd -25%,2026-12-27
+P2-3,"1984 to 2021, published winners | carry and trend, 52 markets | alone",1984 to 2021,ret 15.7% vol 10.5% SR 1.14 dd -16%,2026-12-27
+P2-3,"1984 to 2021, published winners | carry and trend, 52 markets | half and half",1984 to 2021,ret 15.7% vol 12.4% SR 0.98 dd -21%,2026-12-27
+P2-3,"1984 to 2021, published winners | carry alone, 50k | alone",1984 to 2021,ret 7.7% vol 9.6% SR 0.48 dd -21%,2026-12-27
+P2-3,"1984 to 2021, published winners | carry alone, 50k | half and half",1984 to 2021,ret 11.7% vol 11.5% SR 0.74 dd -25%,2026-12-27
+P2-3,"1984 to 2021, published winners | trend alone, 50k | alone",1984 to 2021,ret 10.7% vol 9.3% SR 0.79 dd -24%,2026-12-27
+P2-3,"1984 to 2021, published winners | trend alone, 50k | half and half",1984 to 2021,ret 13.1% vol 12.5% SR 0.79 dd -30%,2026-12-27
+P2-3,"1984 to 2021, published winners | 10-year Treasuries | alone",1984 to 2021,ret 7.2% vol 7.4% SR 0.54 dd -14%,2026-12-27
+P2-3,"1984 to 2021, published winners | 10-year Treasuries | half and half",1984 to 2021,ret 11.4% vol 10.9% SR 0.74 dd -22%,2026-12-27
+P2-3,"1984 to 2021, published winners | gold | alone",1984 to 2021,ret 3.5% vol 16.1% SR 0.09 dd -48%,2026-12-27
+P2-3,"1984 to 2021, published winners | gold | half and half",1984 to 2021,ret 9.7% vol 13.4% SR 0.51 dd -30%,2026-12-27
+P2-3,"1984 to 2021, published winners | T-bills | alone",1984 to 2021,ret 3.3% vol 0.2% SR nan dd 0%,2026-12-27
+P2-3,"1984 to 2021, published winners | T-bills | half and half",1984 to 2021,ret 9.2% vol 10.7% SR 0.58 dd -25%,2026-12-27
+P2-3,"1984 to 2021, published winners | momentum half itself | alone",1984 to 2021,ret 14.4% vol 21.7% SR 0.58 dd -49%,2026-12-27
+P2-3,"1984 to 2021, published winners | US market | alone",1984 to 2021,ret 11.7% vol 17.7% SR 0.53 dd -55%,2026-12-27
+P2-2,"S3, 25k, account size varied 80 to 120%",2009-2021,"Sharpe 2009-21 min 0.12, median 0.35, max 0.57; 1984-2008 median 0.69",2026-12-27
+P2-2,"S3, 50k, account size varied 80 to 120%",2009-2021,"Sharpe 2009-21 min 0.33, median 0.42, max 0.64; 1984-2008 median 1.10",2026-12-27
+P2-2,"S3, 100k, account size varied 80 to 120%",2009-2021,"Sharpe 2009-21 min 0.48, median 0.73, max 0.96; 1984-2008 median 1.02",2026-12-27
+P2-2,"S3, 25k, time under water and 2016-21",2009-2021,longest time below the old high 5.8 years from 2016-02-29; 2016-21 excess ret -2.4% SR -0.25,2026-12-27
+P2-2,"S3, 50k, time under water and 2016-21",2009-2021,longest time below the old high 5.8 years from 2016-02-29; 2016-21 excess ret -0.7% SR -0.02,2026-12-27
+P2-2,"S3, 100k, time under water and 2016-21",2009-2021,longest time below the old high 5.5 years from 2015-12-17; 2016-21 excess ret 0.3% SR 0.09,2026-12-27
+P2-2,"S3, 23, time under water and 2016-21",2009-2021,longest time below the old high 5.8 years from 2016-02-25; 2016-21 excess ret -0.9% SR -0.04,2026-12-27
+P2-2,"S3, 52, time under water and 2016-21",2009-2021,longest time below the old high 1.4 years from 2016-01-21; 2016-21 excess ret 3.0% SR 0.33,2026-12-27
+P2-2,"S1 carry, 52 markets, fractional",1984-2008,excess ret 6.9% vol 10.1% SR 0.71 dd -44%,2026-12-27
+P2-2,"S1 carry, 52 markets, fractional",2009-2021,excess ret 8.0% vol 10.1% SR 0.81 dd -16%,2026-12-27
+P2-2,"S1 carry, 52 markets, fractional",2013-2021,excess ret 9.9% vol 10.4% SR 0.97 dd -15%,2026-12-27
+P2-2,"S1 carry, 23 markets, fractional",1984-2008,excess ret 6.4% vol 10.2% SR 0.66 dd -26%,2026-12-27
+P2-2,"S1 carry, 23 markets, fractional",2009-2021,excess ret 5.2% vol 10.2% SR 0.55 dd -24%,2026-12-27
+P2-2,"S1 carry, 23 markets, fractional",2013-2021,excess ret 3.7% vol 10.4% SR 0.40 dd -24%,2026-12-27
+P2-2,"S1 carry, 25k whole contracts, values 2021",1984-2008,excess ret 2.0% vol 6.6% SR 0.33 dd -23%,2026-12-27
+P2-2,"S1 carry, 25k whole contracts, values 2021",2009-2021,excess ret 2.8% vol 7.7% SR 0.40 dd -19%,2026-12-27
+P2-2,"S1 carry, 25k whole contracts, values 2021",2013-2021,excess ret 1.0% vol 7.4% SR 0.17 dd -19%,2026-12-27
+P2-2,"S1 carry, 25k whole contracts, double cost",1984-2008,excess ret 1.5% vol 6.6% SR 0.26 dd -24%,2026-12-27
+P2-2,"S1 carry, 25k whole contracts, double cost",2009-2021,excess ret 2.0% vol 7.7% SR 0.30 dd -22%,2026-12-27
+P2-2,"S1 carry, 25k whole contracts, double cost",2013-2021,excess ret 0.1% vol 7.4% SR 0.05 dd -22%,2026-12-27
+P2-2,"S1 carry, 25k whole contracts, values then",1984-2008,excess ret 2.7% vol 9.4% SR 0.33 dd -32%,2026-12-27
+P2-2,"S1 carry, 25k whole contracts, values then",2009-2021,excess ret 4.1% vol 8.9% SR 0.50 dd -42%,2026-12-27
+P2-2,"S1 carry, 25k whole contracts, values then",2013-2021,excess ret 1.8% vol 9.4% SR 0.23 dd -42%,2026-12-27
+P2-2,"S1 carry, 50k whole contracts, values 2021",1984-2008,excess ret 4.3% vol 9.2% SR 0.50 dd -29%,2026-12-27
+P2-2,"S1 carry, 50k whole contracts, values 2021",2009-2021,excess ret 4.2% vol 10.2% SR 0.46 dd -21%,2026-12-27
+P2-2,"S1 carry, 50k whole contracts, values 2021",2013-2021,excess ret 3.0% vol 10.6% SR 0.33 dd -21%,2026-12-27
+P2-2,"S1 carry, 50k whole contracts, double cost",1984-2008,excess ret 3.6% vol 9.2% SR 0.43 dd -31%,2026-12-27
+P2-2,"S1 carry, 50k whole contracts, double cost",2009-2021,excess ret 3.1% vol 10.2% SR 0.35 dd -22%,2026-12-27
+P2-2,"S1 carry, 50k whole contracts, double cost",2013-2021,excess ret 1.7% vol 10.6% SR 0.21 dd -22%,2026-12-27
+P2-2,"S1 carry, 50k whole contracts, values then",1984-2008,excess ret 4.8% vol 9.8% SR 0.52 dd -23%,2026-12-27
+P2-2,"S1 carry, 50k whole contracts, values then",2009-2021,excess ret 3.8% vol 10.2% SR 0.41 dd -23%,2026-12-27
+P2-2,"S1 carry, 50k whole contracts, values then",2013-2021,excess ret 2.0% vol 10.5% SR 0.24 dd -23%,2026-12-27
+P2-2,"S1 carry, 100k whole contracts, values 2021",1984-2008,excess ret 4.9% vol 9.7% SR 0.54 dd -24%,2026-12-27
+P2-2,"S1 carry, 100k whole contracts, values 2021",2009-2021,excess ret 3.2% vol 10.2% SR 0.36 dd -29%,2026-12-27
+P2-2,"S1 carry, 100k whole contracts, values 2021",2013-2021,excess ret 3.1% vol 10.5% SR 0.34 dd -29%,2026-12-27
+P2-2,"S1 carry, 100k whole contracts, double cost",1984-2008,excess ret 4.2% vol 9.7% SR 0.47 dd -25%,2026-12-27
+P2-2,"S1 carry, 100k whole contracts, double cost",2009-2021,excess ret 2.1% vol 10.2% SR 0.25 dd -33%,2026-12-27
+P2-2,"S1 carry, 100k whole contracts, double cost",2013-2021,excess ret 1.8% vol 10.5% SR 0.23 dd -33%,2026-12-27
+P2-2,"S1 carry, 100k whole contracts, values then",1984-2008,excess ret 4.2% vol 10.0% SR 0.46 dd -32%,2026-12-27
+P2-2,"S1 carry, 100k whole contracts, values then",2009-2021,excess ret 3.8% vol 10.3% SR 0.41 dd -23%,2026-12-27
+P2-2,"S1 carry, 100k whole contracts, values then",2013-2021,excess ret 3.0% vol 10.8% SR 0.32 dd -23%,2026-12-27
+P2-2,"S2 trend, 52 markets, fractional",1984-2008,excess ret 13.2% vol 10.4% SR 1.25 dd -15%,2026-12-27
+P2-2,"S2 trend, 52 markets, fractional",2009-2021,excess ret 5.7% vol 10.3% SR 0.59 dd -21%,2026-12-27
+P2-2,"S2 trend, 52 markets, fractional",2013-2021,excess ret 8.3% vol 10.7% SR 0.80 dd -21%,2026-12-27
+P2-2,"S2 trend, 23 markets, fractional",1984-2008,excess ret 12.4% vol 10.5% SR 1.17 dd -14%,2026-12-27
+P2-2,"S2 trend, 23 markets, fractional",2009-2021,excess ret 4.3% vol 10.1% SR 0.46 dd -32%,2026-12-27
+P2-2,"S2 trend, 23 markets, fractional",2013-2021,excess ret 5.1% vol 10.5% SR 0.53 dd -32%,2026-12-27
+P2-2,"S2 trend, 25k whole contracts, values 2021",1984-2008,excess ret 3.9% vol 5.2% SR 0.77 dd -10%,2026-12-27
+P2-2,"S2 trend, 25k whole contracts, values 2021",2009-2021,excess ret 0.7% vol 4.7% SR 0.18 dd -15%,2026-12-27
+P2-2,"S2 trend, 25k whole contracts, values 2021",2013-2021,excess ret 0.7% vol 5.3% SR 0.15 dd -15%,2026-12-27
+P2-2,"S2 trend, 25k whole contracts, double cost",1984-2008,excess ret 3.6% vol 5.2% SR 0.71 dd -10%,2026-12-27
+P2-2,"S2 trend, 25k whole contracts, double cost",2009-2021,excess ret 0.2% vol 4.7% SR 0.07 dd -18%,2026-12-27
+P2-2,"S2 trend, 25k whole contracts, double cost",2013-2021,excess ret -0.0% vol 5.3% SR 0.02 dd -17%,2026-12-27
+P2-2,"S2 trend, 25k whole contracts, values then",1984-2008,excess ret 7.7% vol 8.7% SR 0.89 dd -16%,2026-12-27
+P2-2,"S2 trend, 25k whole contracts, values then",2009-2021,excess ret 1.9% vol 6.1% SR 0.35 dd -20%,2026-12-27
+P2-2,"S2 trend, 25k whole contracts, values then",2013-2021,excess ret 1.3% vol 6.7% SR 0.23 dd -20%,2026-12-27
+P2-2,"S2 trend, 50k whole contracts, values 2021",1984-2008,excess ret 9.4% vol 9.7% SR 0.98 dd -19%,2026-12-27
+P2-2,"S2 trend, 50k whole contracts, values 2021",2009-2021,excess ret 2.9% vol 8.4% SR 0.38 dd -25%,2026-12-27
+P2-2,"S2 trend, 50k whole contracts, values 2021",2013-2021,excess ret 5.0% vol 9.3% SR 0.58 dd -25%,2026-12-27
+P2-2,"S2 trend, 50k whole contracts, double cost",1984-2008,excess ret 8.8% vol 9.7% SR 0.92 dd -19%,2026-12-27
+P2-2,"S2 trend, 50k whole contracts, double cost",2009-2021,excess ret 2.0% vol 8.4% SR 0.28 dd -28%,2026-12-27
+P2-2,"S2 trend, 50k whole contracts, double cost",2013-2021,excess ret 4.0% vol 9.3% SR 0.47 dd -28%,2026-12-27
+P2-2,"S2 trend, 50k whole contracts, values then",1984-2008,excess ret 11.0% vol 9.7% SR 1.12 dd -13%,2026-12-27
+P2-2,"S2 trend, 50k whole contracts, values then",2009-2021,excess ret 4.4% vol 9.4% SR 0.50 dd -29%,2026-12-27
+P2-2,"S2 trend, 50k whole contracts, values then",2013-2021,excess ret 4.6% vol 10.3% SR 0.49 dd -29%,2026-12-27
+P2-2,"S2 trend, 100k whole contracts, values 2021",1984-2008,excess ret 11.4% vol 9.6% SR 1.17 dd -13%,2026-12-27
+P2-2,"S2 trend, 100k whole contracts, values 2021",2009-2021,excess ret 4.5% vol 9.8% SR 0.50 dd -26%,2026-12-27
+P2-2,"S2 trend, 100k whole contracts, values 2021",2013-2021,excess ret 5.6% vol 10.5% SR 0.57 dd -26%,2026-12-27
+P2-2,"S2 trend, 100k whole contracts, double cost",1984-2008,excess ret 10.8% vol 9.6% SR 1.11 dd -13%,2026-12-27
+P2-2,"S2 trend, 100k whole contracts, double cost",2009-2021,excess ret 3.6% vol 9.8% SR 0.41 dd -28%,2026-12-27
+P2-2,"S2 trend, 100k whole contracts, double cost",2013-2021,excess ret 4.5% vol 10.5% SR 0.47 dd -28%,2026-12-27
+P2-2,"S2 trend, 100k whole contracts, values then",1984-2008,excess ret 11.5% vol 10.2% SR 1.12 dd -14%,2026-12-27
+P2-2,"S2 trend, 100k whole contracts, values then",2009-2021,excess ret 2.5% vol 10.0% SR 0.30 dd -31%,2026-12-27
+P2-2,"S2 trend, 100k whole contracts, values then",2013-2021,excess ret 2.9% vol 10.4% SR 0.33 dd -31%,2026-12-27
+P2-2,"S3 half and half, 52 markets, fractional",1984-2008,excess ret 13.1% vol 10.3% SR 1.25 dd -20%,2026-12-27
+P2-2,"S3 half and half, 52 markets, fractional",2009-2021,excess ret 9.4% vol 10.4% SR 0.92 dd -16%,2026-12-27
+P2-2,"S3 half and half, 52 markets, fractional",2013-2021,excess ret 11.8% vol 10.6% SR 1.10 dd -16%,2026-12-27
+P2-2,"S3 half and half, 23 markets, fractional",1984-2008,excess ret 12.1% vol 10.5% SR 1.14 dd -16%,2026-12-27
+P2-2,"S3 half and half, 23 markets, fractional",2009-2021,excess ret 6.7% vol 10.2% SR 0.69 dd -23%,2026-12-27
+P2-2,"S3 half and half, 23 markets, fractional",2013-2021,excess ret 5.8% vol 10.4% SR 0.60 dd -23%,2026-12-27
+P2-2,"S3 half and half, 25k whole contracts, values 2021",1984-2008,excess ret 4.3% vol 6.9% SR 0.64 dd -22%,2026-12-27
+P2-2,"S3 half and half, 25k whole contracts, values 2021",2009-2021,excess ret 2.0% vol 7.6% SR 0.30 dd -26%,2026-12-27
+P2-2,"S3 half and half, 25k whole contracts, values 2021",2013-2021,excess ret 0.7% vol 7.9% SR 0.13 dd -26%,2026-12-27
+P2-2,"S3 half and half, 25k whole contracts, double cost",1984-2008,excess ret 3.8% vol 6.9% SR 0.57 dd -24%,2026-12-27
+P2-2,"S3 half and half, 25k whole contracts, double cost",2009-2021,excess ret 1.2% vol 7.7% SR 0.20 dd -29%,2026-12-27
+P2-2,"S3 half and half, 25k whole contracts, double cost",2013-2021,excess ret -0.2% vol 7.9% SR 0.02 dd -29%,2026-12-27
+P2-2,"S3 half and half, 25k whole contracts, values then",1984-2008,excess ret 8.6% vol 9.4% SR 0.93 dd -17%,2026-12-27
+P2-2,"S3 half and half, 25k whole contracts, values then",2009-2021,excess ret 6.3% vol 9.4% SR 0.69 dd -30%,2026-12-27
+P2-2,"S3 half and half, 25k whole contracts, values then",2013-2021,excess ret 4.4% vol 9.9% SR 0.48 dd -30%,2026-12-27
+P2-2,"S3 half and half, 50k whole contracts, values 2021",1984-2008,excess ret 10.5% vol 10.0% SR 1.05 dd -22%,2026-12-27
+P2-2,"S3 half and half, 50k whole contracts, values 2021",2009-2021,excess ret 3.5% vol 10.0% SR 0.39 dd -24%,2026-12-27
+P2-2,"S3 half and half, 50k whole contracts, values 2021",2013-2021,excess ret 2.4% vol 10.3% SR 0.28 dd -24%,2026-12-27
+P2-2,"S3 half and half, 50k whole contracts, double cost",1984-2008,excess ret 9.8% vol 10.0% SR 0.99 dd -22%,2026-12-27
+P2-2,"S3 half and half, 50k whole contracts, double cost",2009-2021,excess ret 2.5% vol 10.0% SR 0.30 dd -26%,2026-12-27
+P2-2,"S3 half and half, 50k whole contracts, double cost",2013-2021,excess ret 1.4% vol 10.3% SR 0.18 dd -26%,2026-12-27
+P2-2,"S3 half and half, 50k whole contracts, values then",1984-2008,excess ret 10.5% vol 10.1% SR 1.04 dd -16%,2026-12-27
+P2-2,"S3 half and half, 50k whole contracts, values then",2009-2021,excess ret 6.0% vol 10.1% SR 0.62 dd -18%,2026-12-27
+P2-2,"S3 half and half, 50k whole contracts, values then",2013-2021,excess ret 5.6% vol 10.4% SR 0.57 dd -18%,2026-12-27
+P2-2,"S3 half and half, 100k whole contracts, values 2021",1984-2008,excess ret 10.3% vol 10.5% SR 0.99 dd -16%,2026-12-27
+P2-2,"S3 half and half, 100k whole contracts, values 2021",2009-2021,excess ret 7.4% vol 10.6% SR 0.73 dd -19%,2026-12-27
+P2-2,"S3 half and half, 100k whole contracts, values 2021",2013-2021,excess ret 7.3% vol 10.7% SR 0.72 dd -19%,2026-12-27
+P2-2,"S3 half and half, 100k whole contracts, double cost",1984-2008,excess ret 9.7% vol 10.5% SR 0.93 dd -17%,2026-12-27
+P2-2,"S3 half and half, 100k whole contracts, double cost",2009-2021,excess ret 6.4% vol 10.6% SR 0.64 dd -22%,2026-12-27
+P2-2,"S3 half and half, 100k whole contracts, double cost",2013-2021,excess ret 6.2% vol 10.7% SR 0.62 dd -22%,2026-12-27
+P2-2,"S3 half and half, 100k whole contracts, values then",1984-2008,excess ret 11.0% vol 10.3% SR 1.06 dd -14%,2026-12-27
+P2-2,"S3 half and half, 100k whole contracts, values then",2009-2021,excess ret 6.4% vol 10.5% SR 0.64 dd -29%,2026-12-27
+P2-2,"S3 half and half, 100k whole contracts, values then",2013-2021,excess ret 4.7% vol 10.5% SR 0.49 dd -29%,2026-12-27

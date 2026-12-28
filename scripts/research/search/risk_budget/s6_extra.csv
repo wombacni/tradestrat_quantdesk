@@ -1,0 +1,32 @@
+what,period,value,note
+mix 1.5x against index at 1.19x (same average size),1928-2021,"11.2%, -73% against 10.1%, -89%",difference +1.11 (-1.52 to +3.86)
+mix 2.0x against index at 1.58x (same average size),1928-2021,"12.7%, -84% against 10.9%, -96%",difference +1.81 (-1.78 to +5.63)
+mix 1.5x against index at 1.22x (same average size),1963-2021,"12.3%, -43% against 11.6%, -63%",difference +0.69 (-1.96 to +3.70)
+mix 2.0x against index at 1.63x (same average size),1963-2021,"13.7%, -55% against 12.5%, -78%",difference +1.22 (-2.44 to +5.43)
+mix 1.5x against index at 1.21x (same average size),2000-2021,"10.8%, -39% against 8.3%, -63%",difference +2.48 (-2.66 to +8.81)
+mix 2.0x against index at 1.61x (same average size),2000-2021,"12.6%, -51% against 8.7%, -77%",difference +3.90 (-3.21 to +12.70)
+mix 1.5x against index at 1.38x (same average size),2013-2021,"18.5%, -36% against 21.8%, -45%",difference -3.23 (-8.38 to +1.14)
+mix 2.0x against index at 1.84x (same average size),2013-2021,"23.4%, -46% against 27.4%, -56%",difference -4.06 (-10.46 to +1.66)
+"expected growth of mix 1.25x minus the index, loan at bill + 1.5",1928-2021,-0.05,gate may cost -0.04 points a year at scale 1 before nothing is left
+"expected growth of mix 1.25x minus the index, loan at bill + 2.45",1928-2021,-0.22,gate may cost -0.18 points a year at scale 1 before nothing is left
+"expected growth of mix 1.5x minus the index, loan at bill + 1.5",1928-2021,0.64,gate may cost +0.43 points a year at scale 1 before nothing is left
+"expected growth of mix 1.5x minus the index, loan at bill + 2.45",1928-2021,0.29,gate may cost +0.19 points a year at scale 1 before nothing is left
+"expected growth of mix 2.0x minus the index, loan at bill + 1.5",1928-2021,1.66,gate may cost +0.83 points a year at scale 1 before nothing is left
+"expected growth of mix 2.0x minus the index, loan at bill + 2.45",1928-2021,0.93,gate may cost +0.46 points a year at scale 1 before nothing is left
+"tracking difference to the index, mix 1.5x, points a year",1928-2021,10.4,years for t 2 at 0.6 points: 1206; at 1.7 points: 150
+"expected growth of mix 1.25x minus the index, loan at bill + 1.5",1963-2021,0.07,gate may cost +0.06 points a year at scale 1 before nothing is left
+"expected growth of mix 1.25x minus the index, loan at bill + 2.45",1963-2021,-0.11,gate may cost -0.09 points a year at scale 1 before nothing is left
+"expected growth of mix 1.5x minus the index, loan at bill + 1.5",1963-2021,0.86,gate may cost +0.57 points a year at scale 1 before nothing is left
+"expected growth of mix 1.5x minus the index, loan at bill + 2.45",1963-2021,0.48,gate may cost +0.32 points a year at scale 1 before nothing is left
+"expected growth of mix 2.0x minus the index, loan at bill + 1.5",1963-2021,2.09,gate may cost +1.04 points a year at scale 1 before nothing is left
+"expected growth of mix 2.0x minus the index, loan at bill + 2.45",1963-2021,1.31,gate may cost +0.65 points a year at scale 1 before nothing is left
+"tracking difference to the index, mix 1.5x, points a year",1963-2021,9.6,years for t 2 at 0.6 points: 1025; at 1.7 points: 128
+sessions with a gate order a year; share moved a year,1963-2021,10.6; 1.47,
+"portfolio A 1.0x at the expected figures: growth above bills, middle and bad decade's largest loss",2008-2021,"3.97; -27%, -45%","SPY 5.37; -45%, -67%"
+"portfolio A 1.25x at the expected figures: growth above bills, middle and bad decade's largest loss",2008-2021,"4.65; -33%, -54%","SPY 5.37; -45%, -67%"
+"portfolio A 1.5x at the expected figures: growth above bills, middle and bad decade's largest loss",2008-2021,"5.13; -40%, -62%","SPY 5.37; -45%, -67%"
+"portfolio A 1.75x at the expected figures: growth above bills, middle and bad decade's largest loss",2008-2021,"5.39; -45%, -68%","SPY 5.37; -45%, -67%"
+mix 1.0x at the expected figures: middle and bad decade's largest loss,1928-2021,"-28%, -42%","index -42%, -69%"
+mix 1.25x at the expected figures: middle and bad decade's largest loss,1928-2021,"-35%, -52%","index -42%, -69%"
+mix 1.5x at the expected figures: middle and bad decade's largest loss,1928-2021,"-42%, -61%","index -42%, -69%"
+winners filtered at equal loss since 2000,2000-2021,scale 1.32,minus index +2.16 (-5.15 to +9.74)

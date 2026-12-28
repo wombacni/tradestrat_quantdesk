@@ -7,6 +7,9 @@ quality, taken from the fresh audit, so that the owner can be compared with that
 patterns that are only forming, first-version signals the first audit rejected, and windows in
 which the second version sees nothing. ``viewer.html`` does not say where a chart comes from, nor
 the coin or the date; ``key.json`` beside it does and is read by ``marks_report.py``.
+
+This made the first round (27 December 2026) and is kept as its record; its calls came from the
+rules of stage 1 (``ENGINE2_RULES=stage1``). The second round: ``build2.py``.
 """
 
 from __future__ import annotations
@@ -37,11 +40,21 @@ def item(x: d2.Item, side: int) -> dict:
     return {"t": de.turned(de.RULES[x.key], side), "s": state, "need": x.needed}
 
 
-def cell(s: d2.Series, c: d2.Call, kind: str) -> dict:
-    return sheets.of_call(s, c) | {
+def cell_of(drawn: dict, c: d2.Call, kind: str) -> dict:
+    return drawn | {
         "kind": kind, "name": de.NAMES[c.name], "side": c.side, "k": c.k, "n": c.n,
         "step": de.step(c.step, c.side), "others": [de.NAMES[n] for n, _ in c.others],
         "items": [item(x, c.side) for x in c.items]}
+
+
+def cell(s: d2.Series, c: d2.Call, kind: str) -> dict:
+    return cell_of(sheets.of_call(s, c), c, kind)
+
+
+def closed(c: d2.Call) -> d2.Call:
+    """A signal of the first engine is said to be complete: nothing is open."""
+    c.step, c.items = "break", [replace(x, open_=False) for x in c.items]
+    return c
 
 
 def key(c: d2.Call | None, **more) -> dict:
@@ -134,8 +147,7 @@ def rejected(rng, n: int) -> list:
                 a, s = ck.piece_at(r.size, r.i, r.t) or (0, None)
                 c = fv.as_call(s, r, a) if s is not None and r.t - a > d2.K["warm"] else None
                 if c is not None:
-                    c.step = "break"                          # said to be complete: nothing is open
-                    c.items = [replace(x, open_=False) for x in c.items]
+                    c = closed(c)
                     out.append((cell(s, c, "found"), key(
                         c, source="v1", size=r.size, i=int(r.i), t=int(r.t), eye="not",
                         why=r.why)))

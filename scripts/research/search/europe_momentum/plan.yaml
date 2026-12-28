@@ -1,0 +1,51 @@
+# Area europe_momentum: plan, written 27 Dec 2026 BEFORE any return of this area was computed. One form of each measurement.
+# Already seen by others: Europe size fifths 2 to 5, value weights (de_stocks); fifth 2 in both weights 1990-2009 and 2010-21, with the
+# filter in dollars 1992-2021 and 2010-21 (smid_weekly). New: four sub-periods, all fifths, countries, euro, costs by country, episodes, filter in euro.
+# Before this plan only company counts and mean sizes, dates of series and published cost figures were read.
+cut: 2021-12-31                     # applied on loading; nothing later is read
+periods: [[1990, 1999], [2000, 2009], [2010, 2015], [2016, 2021], [2010, 2021]]
+french:
+  tables: europe 25 portfolios size x prior 12-2, monthly, value and equal weights (Bloomberg data per file header); US beside it
+  figure: highest prior-return portfolio less all five portfolios of the size fifth (weights number x mean size, or number), mean monthly x 12
+  interval: month blocks of 1 and 3, 5000 draws, wider 95% range, t with the larger error (code of smid_weekly p2_published.boot)
+  euro: the same difference divided by (1 + change of dollars per euro), from 1999-02 (ECB)
+jkp:
+  table: all_countries_all_factors_monthly_vw_cap, ret_12_1 (top less bottom third within the country, capped value weights, dollars)
+  limit: long less short only. No size groups and no long legs outside the US in the store
+  countries: [deu, gbr, fra, che, ita, nld, esp, bel, aut]
+  nordics: [swe, nor, dnk, fin]     # equal mean
+  europe: all 13 countries, weighted by number of stocks; equal weights beside it
+  own_currency: divided by (1 + change of dollars per local currency), from 1999-02
+  long_side_estimate: country spread x share of the spread that was the winners' advantage in ext/french Europe, fifths 2 to 4, same period. ESTIMATE
+agreement: monthly correlation and difference of means, jkp europe against the published European momentum factor (French WML), 1990-11 to 2021
+reasons:                            # what each reason predicts, one check each
+  costs_protect: larger advantage in smaller fifths; and larger in small financial centres (be, at, dk, fi, no) than in large ones (de, gb, fr, it, es, nl, se, ch)
+  few_quant_funds: no fall from 1990-2009 to 2010-2021 in Europe, a fall in the US
+  country_or_currency_bets: the within-country sort (jkp) then earns much less than the pan-European sort (French)
+costs:                              # one side, basis points; sources in the area file
+  half_spread:                      # Oxera/Virtu A9.7 bands (EUR 200-500m about 95, EUR 0.5-5bn about 24 round trip, 2010-19), log interpolation to the fifth's mean size
+    central: {2: 24, 3: 11}
+    high: {2: 45, 3: 20}            # about double; SDAX effective half spread 2003-06 was 44, FTSE 250 simple average late 2023 about 23
+  fee: 15                           # ASSUMPTION: EUR 5 an order of EUR 3,300 (100,000 euros in 30 names)
+  currency: 20                      # ASSUMPTION, each way, not for euro names
+  buy_tax: {gbr: 50, fra_above_1bn: 40, ita_above_500m: 20, esp_above_1bn: 20}
+  turnover: {2: 4.0, 3: 3.85}       # one way a year, measured by smid_weekly on US stocks
+groups: {euro area without taxed names: [0, 0], United Kingdom: [20, 50], Switzerland: [20, 0], Nordics: [20, 0], taxed French names: [0, 40]}   # currency, tax on purchases
+slower_form: {turnover_factor: 0.55, gross_factor: 0.90}   # NOT COMPUTED here: Novy-Marx and Velikov, momentum with a 10%/20% buy/hold band: turnover 34.5 to 18.8, gross 1.33 to 1.20 (US, long and short)
+losses:
+  data: europe 25 portfolios, prior 250-20, DAILY formed, value weights, turned into euro (ECB), 1999-02 to 2021; market = published European market in euro
+  filter: pf_stagger S1 unchanged (out while the European market lost over 252 and over 21 sessions; quarters on sessions 5, 10, 15 and last; signal to t-1, traded at the close of t); cash = ECB deposit or call rate
+  books:
+    winners net: fifth 2, turnover 4.0, a side 24 + 15 bp from 2010, 45 + 15 before; the same a side for filter moves
+    winners with filter: and the same winners at the mean share the filter held
+    small group held as a fund: 0.30% a year (Xtrackers MSCI Europe Small Cap), with the filter 10 bp a side
+    market held: 0.10% a year
+  spans: [2000-2021, 2010-2021]
+  episodes: {2000-03: [2000-03, 2003-03], 2007-09: [2007-06, 2009-03], 2009 rebound: [2009-04, 2009-09], 2011: [2011-05, 2011-09], 2020: [2020-02, 2020-03]}
+  owner: return at least that of the thing held, largest loss at most two thirds of it (market held; small group held)
+tax_example: >
+  26.375% on realised share gains; equity funds 70% taxable. A book that turns over four times a year is taxed on nearly all of its gain each year,
+  a fund at the sale after 20 years (advance lump sum left out). Break-even advantage of the share book at 8% a year. An illustration, no advice.
+verdict_rule: >
+  Worth pursuing as an own share book only if, in fifth 2 AND 3, euro names, 2010-2021 and 2016-2021: gross t above 2, net at central cost above +2 points and not
+  below zero at high cost, and both data sets show momentum in at least two thirds of the countries. If gross holds but net does not: fund form or nothing.

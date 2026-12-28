@@ -1,0 +1,302 @@
+idea,variant,book,period,figure,date
+tt_ten_month,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.441, gain 0.67, lead -0.16, exits 0.85, false cost 3.90",2026-12-28
+tt_sma_200,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.530, gain 0.71, lead -0.09, exits 1.56, false cost 4.66",2026-12-28
+tt_sma_50_200,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.387, gain 0.40, lead -0.56, exits 0.62, false cost 3.69",2026-12-28
+tt_ema_10_50,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.617, gain 0.94, lead -0.05, exits 2.05, false cost 6.33",2026-12-28
+tt_ema_20_100,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.505, gain 0.54, lead -0.33, exits 1.06, false cost 4.56",2026-12-28
+tt_ema_50_200,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.361, gain 0.22, lead -0.53, exits 0.45, false cost 3.18",2026-12-28
+tt_macd,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.610, gain -1.68, lead -3.69, exits 9.85, false cost 17.51",2026-12-28
+tt_kama,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.674, gain 0.58, lead -0.76, exits 5.20, false cost 11.00",2026-12-28
+tt_vidya,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.590, gain 0.82, lead 0.03, exits 2.19, false cost 5.44",2026-12-28
+tt_frama,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.589, gain -1.75, lead -3.23, exits 7.62, false cost 15.62",2026-12-28
+tt_hma,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.653, gain 0.11, lead -1.34, exits 6.01, false cost 12.06",2026-12-28
+tt_zlema,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.700, gain 0.50, lead -1.33, exits 3.48, false cost 10.31",2026-12-28
+tt_tsmom_12,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.472, gain 0.55, lead -0.45, exits 2.47, false cost 4.48",2026-12-28
+tt_tsmom_multi,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.597, gain 0.37, lead -0.60, exits 6.26, false cost 8.54",2026-12-28
+tt_present,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.258, gain 0.94, lead 0.76, exits 1.05, false cost 3.37",2026-12-28
+tt_turn_blend,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.454, gain 0.13, lead -0.72, exits 1.64, false cost 5.31",2026-12-28
+tt_turn_dyn,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.363, gain -0.20, lead -0.89, exits 1.32, false cost 4.99",2026-12-28
+tt_donchian,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.811, gain 0.75, lead -1.37, exits 2.81, false cost 9.11",2026-12-28
+tt_donchian_ens,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.694, gain -0.08, lead -1.61, exits 5.28, false cost 9.27",2026-12-28
+tt_keltner,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.715, gain 0.91, lead -0.39, exits 2.02, false cost 7.03",2026-12-28
+tt_present on the days of keltner,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.276, gain 1.03, lead 0.89, exits 1.06, false cost 3.40",2026-12-28
+tt_bollinger,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.709, gain 0.36, lead -1.44, exits 2.44, false cost 8.71",2026-12-28
+tt_supertrend,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.692, gain 0.44, lead -0.92, exits 4.32, false cost 10.40",2026-12-28
+tt_present on the days of supertrend,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.276, gain 1.03, lead 0.89, exits 1.06, false cost 3.40",2026-12-28
+tt_slope_t,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.296, gain 0.73, lead -0.17, exits 0.32, false cost 2.35",2026-12-28
+tt_efficiency,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.069, gain -0.95, lead -0.86, exits 0.82, false cost 1.73",2026-12-28
+tt_adx,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.451, gain -1.24, lead -1.69, exits 3.59, false cost 6.93",2026-12-28
+tt_present on the days of adx,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.276, gain 1.03, lead 0.89, exits 1.06, false cost 3.40",2026-12-28
+tt_vol_target,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.201, gain -0.48, lead -0.45, exits 0.32, false cost 1.89",2026-12-28
+tt_vol_inverse,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.348, gain -0.89, lead -1.12, exits 1.48, false cost 4.83",2026-12-28
+tt_semi_vol,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.246, gain -0.37, lead -0.33, exits 0.51, false cost 2.30",2026-12-28
+tt_range_vol,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.210, gain -0.55, lead -0.44, exits 0.72, false cost 2.65",2026-12-28
+tt_present on the days of range_vol,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.276, gain 1.03, lead 0.89, exits 1.06, false cost 3.40",2026-12-28
+tt_vol_shock,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.216, gain -0.59, lead -0.44, exits 1.80, false cost 4.11",2026-12-28
+tt_hmm2,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.417, gain -1.48, lead -1.91, exits 4.07, false cost 8.49",2026-12-28
+tt_jump_model,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.532, gain -0.10, lead -1.20, exits 0.59, false cost 4.03",2026-12-28
+tt_cusum,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.631, gain 0.32, lead -1.82, exits 0.36, false cost 4.23",2026-12-28
+tt_page_hinkley,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.640, gain 1.38, lead -0.57, exits 0.55, false cost 4.76",2026-12-28
+tt_bocpd,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.523, gain 0.21, lead -0.36, exits 1.98, false cost 5.66",2026-12-28
+tt_kalman,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.595, gain 1.90, lead 1.16, exits 1.72, false cost 4.58",2026-12-28
+tt_hp_filter,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.337, gain 0.26, lead -0.36, exits 0.55, false cost 3.34",2026-12-28
+tt_l1_filter,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.457, gain 0.17, lead -0.87, exits 0.92, false cost 4.74",2026-12-28
+tt_filter_rule,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.453, gain 0.56, lead 0.01, exits 1.36, false cost 5.71",2026-12-28
+tt_high52,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.607, gain 0.27, lead -0.87, exits 0.90, false cost 4.52",2026-12-28
+tt_grossman_zhou,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.459, gain -0.23, lead -0.83, exits 1.38, false cost 4.39",2026-12-28
+tt_divergence,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.170, gain -0.60, lead -1.84, exits 1.95, false cost 5.33",2026-12-28
+tt_parabolic,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.091, gain -0.26, lead -0.38, exits 0.74, false cost 1.14",2026-12-28
+tt_range_bands,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.067, gain -1.00, lead -1.76, exits 3.02, false cost 5.01",2026-12-28
+tt_climax,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.419, gain -0.02, lead -0.94, exits 1.12, false cost 4.76",2026-12-28
+tt_present on the days of climax,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.334, gain 0.70, lead 0.53, exits 1.07, false cost 3.38",2026-12-28
+tt_logit,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.059, gain -1.09, lead -1.23, exits 0.93, false cost 2.67",2026-12-28
+tt_speeds,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.496, gain 0.59, lead -0.09, exits 1.31, false cost 4.54",2026-12-28
+tt_speeds_crash,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.576, gain 0.38, lead -0.38, exits 1.81, false cost 5.42",2026-12-28
+tt_turn_126_21,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.293, gain 0.77, lead 0.48, exits 1.30, false cost 3.96",2026-12-28
+tt_turn_daily,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.266, gain 0.54, lead 0.25, exits 2.19, false cost 5.38",2026-12-28
+tt_present_crash,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.405, gain 0.40, lead 0.17, exits 1.99, false cost 5.31",2026-12-28
+tt_two_key,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.418, gain 0.62, lead 0.17, exits 1.17, false cost 4.32",2026-12-28
+tt_vote,"default, 10 bp",30 stock markets,to 2021-12-31,"score 0.561, gain 1.18, lead 0.34, exits 1.13, false cost 4.29",2026-12-28
+tt_ten_month,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.438, gain 0.41, lead -0.42, exits 0.85, false cost 4.09",2026-12-28
+tt_sma_200,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.524, gain 0.24, lead -0.56, exits 1.56, false cost 5.04",2026-12-28
+tt_sma_50_200,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.384, gain 0.21, lead -0.74, exits 0.62, false cost 3.82",2026-12-28
+tt_ema_10_50,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.611, gain 0.33, lead -0.66, exits 2.05, false cost 6.78",2026-12-28
+tt_ema_20_100,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.500, gain 0.22, lead -0.65, exits 1.06, false cost 4.80",2026-12-28
+tt_ema_50_200,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.359, gain 0.09, lead -0.66, exits 0.45, false cost 3.28",2026-12-28
+tt_macd,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.585, gain -4.63, lead -6.65, exits 9.85, false cost 19.60",2026-12-28
+tt_kama,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.659, gain -0.99, lead -2.32, exits 5.20, false cost 12.11",2026-12-28
+tt_vidya,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.583, gain 0.17, lead -0.63, exits 2.19, false cost 5.95",2026-12-28
+tt_frama,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.568, gain -4.04, lead -5.52, exits 7.62, false cost 17.23",2026-12-28
+tt_hma,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.637, gain -1.69, lead -3.15, exits 6.01, false cost 13.36",2026-12-28
+tt_zlema,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.690, gain -0.54, lead -2.38, exits 3.48, false cost 11.05",2026-12-28
+tt_tsmom_12,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.466, gain -0.19, lead -1.19, exits 2.47, false cost 5.02",2026-12-28
+tt_tsmom_multi,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.580, gain -1.52, lead -2.49, exits 6.26, false cost 9.89",2026-12-28
+tt_present,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.253, gain 0.62, lead 0.44, exits 1.05, false cost 3.58",2026-12-28
+tt_turn_blend,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.448, gain -0.35, lead -1.21, exits 1.64, false cost 5.67",2026-12-28
+tt_turn_dyn,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.358, gain -0.60, lead -1.29, exits 1.32, false cost 5.25",2026-12-28
+tt_donchian,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.806, gain -0.09, lead -2.22, exits 2.81, false cost 9.76",2026-12-28
+tt_donchian_ens,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.681, gain -1.66, lead -3.20, exits 5.28, false cost 10.52",2026-12-28
+tt_keltner,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.710, gain 0.31, lead -0.99, exits 2.02, false cost 7.45",2026-12-28
+tt_present on the days of keltner,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.270, gain 0.71, lead 0.57, exits 1.06, false cost 3.60",2026-12-28
+tt_bollinger,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.702, gain -0.37, lead -2.17, exits 2.44, false cost 9.22",2026-12-28
+tt_supertrend,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.680, gain -0.85, lead -2.22, exits 4.32, false cost 11.30",2026-12-28
+tt_present on the days of supertrend,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.270, gain 0.71, lead 0.57, exits 1.06, false cost 3.60",2026-12-28
+tt_slope_t,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.294, gain 0.63, lead -0.27, exits 0.32, false cost 2.42",2026-12-28
+tt_efficiency,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.063, gain -1.19, lead -1.11, exits 0.82, false cost 1.89",2026-12-28
+tt_adx,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.438, gain -2.32, lead -2.77, exits 3.59, false cost 7.72",2026-12-28
+tt_present on the days of adx,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.270, gain 0.71, lead 0.57, exits 1.06, false cost 3.60",2026-12-28
+tt_vol_target,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.200, gain -0.58, lead -0.54, exits 0.32, false cost 1.96",2026-12-28
+tt_vol_inverse,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.343, gain -1.33, lead -1.56, exits 1.48, false cost 5.12",2026-12-28
+tt_semi_vol,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.243, gain -0.52, lead -0.48, exits 0.51, false cost 2.41",2026-12-28
+tt_range_vol,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.207, gain -0.76, lead -0.65, exits 0.72, false cost 2.80",2026-12-28
+tt_present on the days of range_vol,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.270, gain 0.71, lead 0.57, exits 1.06, false cost 3.60",2026-12-28
+tt_vol_shock,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.210, gain -1.13, lead -0.98, exits 1.80, false cost 4.48",2026-12-28
+tt_hmm2,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.401, gain -2.70, lead -3.13, exits 4.07, false cost 9.28",2026-12-28
+tt_jump_model,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.530, gain -0.28, lead -1.38, exits 0.59, false cost 4.16",2026-12-28
+tt_cusum,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.629, gain 0.21, lead -1.93, exits 0.36, false cost 4.31",2026-12-28
+tt_page_hinkley,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.638, gain 1.21, lead -0.74, exits 0.55, false cost 4.86",2026-12-28
+tt_bocpd,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.516, gain -0.39, lead -0.95, exits 1.98, false cost 6.11",2026-12-28
+tt_kalman,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.589, gain 1.38, lead 0.64, exits 1.72, false cost 4.94",2026-12-28
+tt_hp_filter,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.334, gain 0.10, lead -0.52, exits 0.55, false cost 3.44",2026-12-28
+tt_l1_filter,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.453, gain -0.10, lead -1.14, exits 0.92, false cost 4.94",2026-12-28
+tt_filter_rule,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.448, gain 0.16, lead -0.40, exits 1.36, false cost 5.97",2026-12-28
+tt_high52,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.603, gain 0.00, lead -1.15, exits 0.90, false cost 4.74",2026-12-28
+tt_grossman_zhou,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.454, gain -0.64, lead -1.24, exits 1.38, false cost 4.73",2026-12-28
+tt_divergence,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.168, gain -1.19, lead -2.42, exits 1.95, false cost 5.68",2026-12-28
+tt_parabolic,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.090, gain -0.48, lead -0.60, exits 0.74, false cost 1.31",2026-12-28
+tt_range_bands,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.062, gain -1.91, lead -2.66, exits 3.02, false cost 5.51",2026-12-28
+tt_climax,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.414, gain -0.35, lead -1.28, exits 1.12, false cost 5.01",2026-12-28
+tt_present on the days of climax,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.328, gain 0.38, lead 0.21, exits 1.07, false cost 3.59",2026-12-28
+tt_logit,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.054, gain -1.37, lead -1.51, exits 0.93, false cost 2.87",2026-12-28
+tt_speeds,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.491, gain 0.20, lead -0.49, exits 1.31, false cost 4.84",2026-12-28
+tt_speeds_crash,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.570, gain -0.16, lead -0.92, exits 1.81, false cost 5.83",2026-12-28
+tt_turn_126_21,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.288, gain 0.38, lead 0.10, exits 1.30, false cost 4.22",2026-12-28
+tt_turn_daily,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.257, gain -0.11, lead -0.40, exits 2.19, false cost 5.80",2026-12-28
+tt_present_crash,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.398, gain -0.20, lead -0.43, exits 1.99, false cost 5.72",2026-12-28
+tt_two_key,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.414, gain 0.27, lead -0.18, exits 1.17, false cost 4.56",2026-12-28
+tt_vote,"default, 25 bp",30 stock markets,to 2021-12-31,"score 0.556, gain 0.84, lead 0.01, exits 1.13, false cost 4.54",2026-12-28
+tt_ten_month,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.467, gain 0.63, lead -0.26, exits 1.01, false cost 4.41",2026-12-28
+tt_sma_200,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.563, gain 0.89, lead 0.04, exits 1.75, false cost 5.06",2026-12-28
+tt_sma_50_200,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.418, gain 0.17, lead -0.82, exits 0.82, false cost 4.26",2026-12-28
+tt_ema_10_50,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.636, gain 0.94, lead -0.10, exits 2.49, false cost 7.10",2026-12-28
+tt_ema_20_100,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.539, gain 0.98, lead 0.09, exits 1.30, false cost 4.87",2026-12-28
+tt_ema_50_200,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.418, gain 0.45, lead -0.34, exits 0.57, false cost 3.46",2026-12-28
+tt_macd,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.590, gain -2.75, lead -4.79, exits 12.21, false cost 19.90",2026-12-28
+tt_kama,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.647, gain -0.17, lead -1.55, exits 6.11, false cost 12.13",2026-12-28
+tt_vidya,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.625, gain 1.05, lead 0.20, exits 2.51, false cost 5.94",2026-12-28
+tt_frama,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.588, gain -2.37, lead -3.91, exits 8.49, false cost 16.75",2026-12-28
+tt_hma,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.639, gain -0.53, lead -2.01, exits 6.80, false cost 13.24",2026-12-28
+tt_zlema,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.685, gain -0.12, lead -2.00, exits 4.25, false cost 11.67",2026-12-28
+tt_tsmom_12,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.474, gain 0.47, lead -0.54, exits 2.92, false cost 5.28",2026-12-28
+tt_tsmom_multi,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.603, gain 0.09, lead -0.92, exits 7.09, false cost 9.53",2026-12-28
+tt_present,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.258, gain 0.94, lead 0.75, exits 1.13, false cost 3.52",2026-12-28
+tt_turn_blend,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.457, gain 0.35, lead -0.53, exits 1.70, false cost 5.40",2026-12-28
+tt_turn_dyn,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.365, gain -0.22, lead -0.90, exits 1.29, false cost 4.99",2026-12-28
+tt_donchian,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.806, gain 0.71, lead -1.47, exits 3.51, false cost 10.19",2026-12-28
+tt_donchian_ens,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.702, gain -0.28, lead -1.83, exits 6.50, false cost 10.36",2026-12-28
+tt_bollinger,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.711, gain 0.23, lead -1.65, exits 2.69, false cost 9.52",2026-12-28
+tt_slope_t,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.331, gain 0.39, lead -0.57, exits 0.43, false cost 3.23",2026-12-28
+tt_efficiency,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.095, gain -1.20, lead -1.10, exits 1.31, false cost 2.50",2026-12-28
+tt_vol_target,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.211, gain -0.46, lead -0.41, exits 0.40, false cost 2.07",2026-12-28
+tt_vol_inverse,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.358, gain -0.82, lead -1.06, exits 1.91, false cost 5.27",2026-12-28
+tt_semi_vol,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.260, gain -0.36, lead -0.32, exits 0.66, false cost 2.59",2026-12-28
+tt_vol_shock,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.306, gain -0.96, lead -0.98, exits 3.48, false cost 6.66",2026-12-28
+tt_hmm2,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.436, gain -1.64, lead -2.11, exits 4.80, false cost 9.20",2026-12-28
+tt_jump_model,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.566, gain 0.04, lead -1.13, exits 0.66, false cost 4.28",2026-12-28
+tt_cusum,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.653, gain 0.62, lead -1.60, exits 0.43, false cost 4.49",2026-12-28
+tt_page_hinkley,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.653, gain 1.66, lead -0.35, exits 0.64, false cost 5.11",2026-12-28
+tt_bocpd,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.530, gain 0.46, lead -0.10, exits 2.12, false cost 5.73",2026-12-28
+tt_kalman,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.612, gain 1.88, lead 1.13, exits 1.74, false cost 4.70",2026-12-28
+tt_hp_filter,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.368, gain 0.05, lead -0.61, exits 0.72, false cost 3.99",2026-12-28
+tt_l1_filter,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.506, gain 0.29, lead -0.78, exits 1.19, false cost 5.18",2026-12-28
+tt_filter_rule,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.490, gain 0.28, lead -0.38, exits 2.01, false cost 7.22",2026-12-28
+tt_high52,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.593, gain 0.41, lead -0.61, exits 0.94, false cost 4.58",2026-12-28
+tt_grossman_zhou,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.545, gain -0.20, lead -1.05, exits 1.80, false cost 5.02",2026-12-28
+tt_divergence,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.111, gain -0.39, lead -1.46, exits 2.15, false cost 4.99",2026-12-28
+tt_parabolic,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.190, gain -0.68, lead -0.95, exits 1.80, false cost 2.59",2026-12-28
+tt_range_bands,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.056, gain -0.85, lead -1.45, exits 3.05, false cost 4.48",2026-12-28
+tt_logit,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.094, gain -1.14, lead -1.37, exits 1.77, false cost 3.71",2026-12-28
+tt_turn_126_21,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.323, gain 0.50, lead 0.21, exits 1.41, false cost 4.28",2026-12-28
+tt_turn_daily,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.302, gain 0.32, lead -0.02, exits 2.60, false cost 5.98",2026-12-28
+tt_two_key,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.441, gain 0.59, lead 0.06, exits 1.27, false cost 4.59",2026-12-28
+tt_vote,neighbour x0.8,30 stock markets,to 2021-12-31,"score 0.526, gain 1.00, lead 0.31, exits 1.04, false cost 4.17",2026-12-28
+tt_ten_month,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.423, gain 0.80, lead 0.02, exits 0.73, false cost 3.40",2026-12-28
+tt_sma_200,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.495, gain 1.03, lead 0.28, exits 1.29, false cost 3.81",2026-12-28
+tt_sma_50_200,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.345, gain 0.47, lead -0.43, exits 0.49, false cost 3.24",2026-12-28
+tt_ema_10_50,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.585, gain 0.89, lead -0.06, exits 1.71, false cost 5.72",2026-12-28
+tt_ema_20_100,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.463, gain 0.72, lead -0.11, exits 0.84, false cost 3.96",2026-12-28
+tt_ema_50_200,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.313, gain -0.14, lead -0.84, exits 0.38, false cost 3.01",2026-12-28
+tt_macd,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.660, gain -0.56, lead -2.56, exits 7.96, false cost 15.29",2026-12-28
+tt_kama,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.672, gain 0.80, lead -0.51, exits 4.58, false cost 10.13",2026-12-28
+tt_vidya,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.547, gain 0.66, lead -0.09, exits 1.97, false cost 5.02",2026-12-28
+tt_frama,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.620, gain -1.06, lead -2.48, exits 7.09, false cost 14.66",2026-12-28
+tt_hma,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.659, gain 0.26, lead -1.16, exits 5.01, false cost 10.89",2026-12-28
+tt_zlema,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.698, gain 0.96, lead -0.83, exits 2.78, false cost 8.95",2026-12-28
+tt_tsmom_12,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.410, gain -0.47, lead -1.48, exits 2.15, false cost 4.54",2026-12-28
+tt_tsmom_multi,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.580, gain 0.02, lead -0.92, exits 5.51, false cost 7.93",2026-12-28
+tt_present,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.219, gain 0.36, lead 0.20, exits 0.91, false cost 3.31",2026-12-28
+tt_turn_blend,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.429, gain -0.32, lead -1.14, exits 1.44, false cost 5.12",2026-12-28
+tt_turn_dyn,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.333, gain -0.41, lead -1.22, exits 1.19, false cost 5.09",2026-12-28
+tt_donchian,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.805, gain 1.00, lead -1.10, exits 2.24, false cost 7.99",2026-12-28
+tt_donchian_ens,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.687, gain 0.10, lead -1.41, exits 4.40, false cost 8.33",2026-12-28
+tt_bollinger,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.701, gain 0.70, lead -1.02, exits 2.11, false cost 7.92",2026-12-28
+tt_slope_t,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.256, gain -0.05, lead -0.94, exits 0.27, false cost 2.62",2026-12-28
+tt_efficiency,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.022, gain -0.58, lead -0.51, exits 0.46, false cost 1.16",2026-12-28
+tt_vol_target,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.187, gain -0.48, lead -0.45, exits 0.25, false cost 1.73",2026-12-28
+tt_vol_inverse,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.339, gain -0.79, lead -1.01, exits 1.15, false cost 4.21",2026-12-28
+tt_semi_vol,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.228, gain -0.36, lead -0.33, exits 0.39, false cost 2.04",2026-12-28
+tt_vol_shock,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.147, gain -0.44, lead -0.24, exits 0.94, false cost 2.44",2026-12-28
+tt_hmm2,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.397, gain -1.19, lead -1.54, exits 3.26, false cost 7.45",2026-12-28
+tt_jump_model,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.501, gain -0.61, lead -1.68, exits 0.53, false cost 4.26",2026-12-28
+tt_cusum,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.592, gain -0.17, lead -2.33, exits 0.31, false cost 4.08",2026-12-28
+tt_page_hinkley,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.631, gain 1.03, lead -0.94, exits 0.46, false cost 4.44",2026-12-28
+tt_bocpd,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.514, gain 0.14, lead -0.41, exits 1.85, false cost 5.42",2026-12-28
+tt_kalman,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.600, gain 1.71, lead 0.97, exits 1.71, false cost 4.71",2026-12-28
+tt_hp_filter,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.314, gain 0.50, lead -0.10, exits 0.42, false cost 2.54",2026-12-28
+tt_l1_filter,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.419, gain 0.34, lead -0.65, exits 0.73, false cost 4.05",2026-12-28
+tt_filter_rule,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.397, gain 0.76, lead 0.36, exits 0.93, false cost 4.29",2026-12-28
+tt_high52,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.612, gain 0.04, lead -1.24, exits 0.86, false cost 4.49",2026-12-28
+tt_grossman_zhou,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.386, gain -0.29, lead -0.65, exits 1.02, false cost 3.71",2026-12-28
+tt_divergence,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.203, gain -0.53, lead -1.93, exits 1.70, false cost 5.36",2026-12-28
+tt_parabolic,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.041, gain -0.02, lead -0.05, exits 0.21, false cost 0.29",2026-12-28
+tt_range_bands,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.071, gain -1.33, lead -2.23, exits 2.86, false cost 5.40",2026-12-28
+tt_logit,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.040, gain -0.80, lead -0.87, exits 0.43, false cost 1.68",2026-12-28
+tt_turn_126_21,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.280, gain 0.72, lead 0.47, exits 1.12, false cost 3.69",2026-12-28
+tt_turn_daily,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.245, gain 0.55, lead 0.30, exits 1.91, false cost 4.55",2026-12-28
+tt_two_key,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.362, gain 0.66, lead 0.34, exits 1.02, false cost 3.89",2026-12-28
+tt_vote,neighbour x1.25,30 stock markets,to 2021-12-31,"score 0.543, gain 0.93, lead 0.06, exits 1.08, false cost 4.30",2026-12-28
+tt_ten_month,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.051, mdd -0.75, gain 23.8",2026-12-28
+tt_sma_200,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.105, mdd -0.71, gain 30.9",2026-12-28
+tt_sma_50_200,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.992, mdd -0.82, gain 26.5",2026-12-28
+tt_ema_10_50,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.175, mdd -0.72, gain 36.5",2026-12-28
+tt_ema_20_100,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.169, mdd -0.70, gain 35.4",2026-12-28
+tt_ema_50_200,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.038, mdd -0.78, gain 25.1",2026-12-28
+tt_macd,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.168, mdd -0.67, gain 39.3",2026-12-28
+tt_kama,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.114, mdd -0.66, gain 34.7",2026-12-28
+tt_vidya,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.087, mdd -0.76, gain 28.4",2026-12-28
+tt_frama,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.301, mdd -0.66, gain 39.4",2026-12-28
+tt_hma,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.937, mdd -0.81, gain 25.1",2026-12-28
+tt_zlema,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.063, mdd -0.70, gain 31.1",2026-12-28
+tt_tsmom_12,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.350, mdd -0.71, gain 33.7",2026-12-28
+tt_tsmom_multi,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.235, mdd -0.70, gain 32.6",2026-12-28
+tt_present,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.327, mdd -0.73, gain 21.8",2026-12-28
+tt_turn_blend,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.128, mdd -0.70, gain 26.3",2026-12-28
+tt_turn_dyn,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.201, mdd -0.73, gain 18.0",2026-12-28
+tt_donchian,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.032, mdd -0.70, gain 44.8",2026-12-28
+tt_donchian_ens,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.034, mdd -0.64, gain 37.8",2026-12-28
+tt_keltner,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.917, mdd -0.72, gain 22.1",2026-12-28
+tt_bollinger,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.052, mdd -0.70, gain 26.8",2026-12-28
+tt_supertrend,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.123, mdd -0.64, gain 34.8",2026-12-28
+tt_slope_t,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.167, mdd -0.71, gain 29.7",2026-12-28
+tt_efficiency,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.079, mdd -0.85, gain 0.7",2026-12-28
+tt_adx,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.857, mdd -0.80, gain 7.7",2026-12-28
+tt_vol_target,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.986, mdd -0.81, gain -6.4",2026-12-28
+tt_vol_inverse,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.646, mdd -0.75, gain -20.1",2026-12-28
+tt_semi_vol,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.002, mdd -0.82, gain -3.0",2026-12-28
+tt_range_vol,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.831, mdd -0.81, gain -14.9",2026-12-28
+tt_vol_shock,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.928, mdd -0.88, gain -7.1",2026-12-28
+tt_hmm2,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.539, mdd -0.84, gain -20.9",2026-12-28
+tt_jump_model,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.960, mdd -0.85, gain 16.0",2026-12-28
+tt_cusum,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.913, mdd -0.81, gain 13.2",2026-12-28
+tt_page_hinkley,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.795, mdd -0.74, gain 25.3",2026-12-28
+tt_bocpd,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.226, mdd -0.75, gain 21.9",2026-12-28
+tt_kalman,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.025, mdd -0.80, gain 18.5",2026-12-28
+tt_hp_filter,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.222, mdd -0.74, gain 32.7",2026-12-28
+tt_l1_filter,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.076, mdd -0.71, gain 33.8",2026-12-28
+tt_filter_rule,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.060, mdd -0.71, gain 24.8",2026-12-28
+tt_high52,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.691, mdd -0.64, gain 37.2",2026-12-28
+tt_grossman_zhou,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.848, mdd -0.65, gain 36.4",2026-12-28
+tt_divergence,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.150, mdd -0.87, gain -49.3",2026-12-28
+tt_parabolic,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.095, mdd -0.80, gain 4.9",2026-12-28
+tt_range_bands,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.779, mdd -0.84, gain -2.8",2026-12-28
+tt_climax,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.177, mdd -0.75, gain 27.3",2026-12-28
+tt_logit,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 0.946, mdd -0.85, gain 7.7",2026-12-28
+tt_speeds,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.165, mdd -0.70, gain 31.4",2026-12-28
+tt_speeds_crash,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.022, mdd -0.76, gain 24.7",2026-12-28
+tt_turn_126_21,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.016, mdd -0.78, gain 11.4",2026-12-28
+tt_turn_daily,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.318, mdd -0.78, gain 23.5",2026-12-28
+tt_present_crash,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.138, mdd -0.82, gain 13.7",2026-12-28
+tt_two_key,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.119, mdd -0.77, gain 28.0",2026-12-28
+tt_vote,"default, 10 bp",Bitcoin,to 2024-12-31,"cagr 1.145, mdd -0.74, gain 27.7",2026-12-28
+tt_bollinger,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.01,2026-12-28
+tt_cusum,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.13,2026-12-28
+tt_divergence,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.00,2026-12-28
+tt_donchian,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.07,2026-12-28
+tt_donchian_ens,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.04,2026-12-28
+tt_efficiency,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.00,2026-12-28
+tt_ema_10_50,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.23,2026-12-28
+tt_ema_20_100,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.18,2026-12-28
+tt_ema_50_200,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.12,2026-12-28
+tt_filter_rule,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.18,2026-12-28
+tt_frama,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.01,2026-12-28
+tt_grossman_zhou,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.15,2026-12-28
+tt_high52,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.27,2026-12-28
+tt_hma,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.04,2026-12-28
+tt_hp_filter,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.04,2026-12-28
+tt_kalman,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.32,2026-12-28
+tt_kama,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.07,2026-12-28
+tt_macd,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.01,2026-12-28
+tt_page_hinkley,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.10,2026-12-28
+tt_parabolic,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.00,2026-12-28
+tt_present,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.05,2026-12-28
+tt_present_crash,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.10,2026-12-28
+tt_range_bands,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.00,2026-12-28
+tt_semi_vol,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.07,2026-12-28
+tt_slope_t,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.10,2026-12-28
+tt_sma_200,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.34,2026-12-28
+tt_sma_50_200,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.09,2026-12-28
+tt_speeds,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.18,2026-12-28
+tt_speeds_crash,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.12,2026-12-28
+tt_ten_month,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.15,2026-12-28
+tt_tsmom_12,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.10,2026-12-28
+tt_tsmom_multi,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.10,2026-12-28
+tt_turn_126_21,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.04,2026-12-28
+tt_turn_blend,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.04,2026-12-28
+tt_turn_daily,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.07,2026-12-28
+tt_turn_dyn,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.04,2026-12-28
+tt_two_key,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.26,2026-12-28
+tt_vidya,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.30,2026-12-28
+tt_vol_inverse,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.09,2026-12-28
+tt_vol_shock,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.01,2026-12-28
+tt_vol_target,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.06,2026-12-28
+tt_zlema,rule run again on 200 resampled markets,US market,to 2021-12-31,owner's measure 0.02,2026-12-28

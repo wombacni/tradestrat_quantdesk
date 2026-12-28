@@ -80,6 +80,10 @@ DRAWN = [(k, False) for k in mu.SHAPES] + [(k, True) for k in mu.SHAPES if k in 
 @pytest.mark.parametrize("kind, turned", DRAWN)
 def test_a_textbook_drawing_is_found_and_scored_high(kind, turned):
     name = d2.TURNED[kind] if turned else kind
+    if name in d2.K["dropped"]:
+        pytest.skip("not called")
+    if name == "pennant" and d2.K.get("pennant_is_flag"):
+        name = "bear_flag" if turned else "flag"
     found = 0
     for seed in range(5):
         s = mu.drawn(kind, seed=seed, turned=turned)
@@ -100,6 +104,73 @@ def test_the_twin_upside_down_gets_the_same_checklist():
         a, b = d2.scan(s)[-1], d2.scan(flipped)[-1]
         assert (d2.TURNED[a.name], a.t, a.quality, a.k) == (b.name, b.t, b.quality, b.k)
         assert a.side == -b.side
+
+
+# ------------------------------------------------------------- what the owner's first marks changed
+after_marks = pytest.mark.skipif(d2.RULES == "stage1", reason="rules set after the first marks")
+
+
+def names(points, seed=0, turned=False):
+    p = [(k, -v) for k, v in points] if turned else points
+    return [(c.name, c.side) for c in d2.scan(mu.chart(p, seed))]
+
+
+@after_marks
+@pytest.mark.parametrize("turned", (False, True))
+def test_a_triangle_may_break_against_the_books_and_keeps_its_name(turned):
+    # flat tops, rising lows, then the close below them
+    p = [(0, -4), (15, 8), (24, 0), (33, 8), (41, 3), (48, 8), (54, 5), (57, 6.5), (61, 1)]
+    name = "descending_triangle" if turned else "ascending_triangle"
+    side = 1 if turned else -1
+    got = sum((name, side) in names(p, seed, turned) for seed in range(6))
+    assert got >= 4
+    assert d2.usual_side(name) == -side
+    assert d2.mirrored(d2.mirrored(name)) == name
+
+
+@after_marks
+@pytest.mark.parametrize("turned", (False, True))
+def test_a_long_pause_after_a_long_pole_is_a_flag(turned):
+    p = [(0, 0), (18, 18), (24, 12.5), (30, 16), (37, 11), (43, 14.5), (50, 9.8), (53, 14.5)]
+    found = 0
+    for seed in range(6):
+        s = mu.chart([(k, -v) for k, v in p] if turned else p, seed)
+        found += any(c.name == ("bear_flag" if turned else "flag") and c.t - next(
+            k for w, k, _ in c.points if w == "top") > 21 for c in d2.scan(s))
+    assert found >= 4
+
+
+@after_marks
+def test_a_pennant_is_called_a_flag_and_said_to_narrow():
+    c = next(c for seed in range(6) for c in d2.scan(mu.drawn("pennant", seed=seed), forming=True)
+             if c.name == "flag" and not c.complete and c.step.endswith("narrowing"))
+    assert not any(n == "pennant" for n, _ in c.others)
+
+
+@after_marks
+def test_a_forming_pattern_is_named_only_when_the_name_is_earned():
+    seen = [c for seed in range(3) for c in d2.scan(mu.walk(900, seed), forming=True)
+            if not c.complete]
+    assert len(seen) > 20
+    for c in seen:
+        assert c.step != "second trough"                       # no right shoulder yet
+        assert not [x.key for x in c.items if x.key in d2.NAMING and not x.met]
+        assert d2.usual_side(c.name) in (0, c.side)            # as the books expect it
+
+
+@after_marks
+def test_rallies_that_end_on_two_levels_make_no_triple_bottom():
+    p = [(0, 15), (25, 0), (36, 7), (47, 0.3), (58, 4.6), (69, 0), (79, 9)]
+    assert not any(n == "triple_bottom" for seed in range(4) for n, _ in names(p, seed))
+
+
+@after_marks
+def test_the_rules_of_stage_one_are_still_there():
+    base = d2.ALL["detect2"]
+    assert "either_side" not in base and base["dropped"] == [] and base["flag"].keys() < d2.K[
+        "flag"].keys()
+    assert d2.laid_over({"a": {"b": 1, "c": 2}, "d": 3}, {"a": {"b": 9}}) == {
+        "a": {"b": 9, "c": 2}, "d": 3}
 
 
 # ------------------------------------------------------------------------- the audit's main faults
@@ -236,6 +307,57 @@ def test_every_condition_and_step_has_german_words():
     assert de.turned("Genau drei Ts", -1) == "Genau drei Hochs"
 
 
+def test_the_halves_are_dealt_within_origin_and_kind():
+    from collections import Counter
+
+    from tests_crypto_engine2.mark import held_out as ho
+
+    charts = {f"c{k:03d}": {"source": "v2" if k % 3 else "v1", "name": "flag" if k % 2 else "cup"}
+              for k in range(48)}
+    h = ho.halves(charts)
+    assert h == ho.halves(dict(reversed(charts.items()))) and Counter(h.values()) == {"A": 24,
+                                                                                      "B": 24}
+    for k in (("v2", "flag"), ("v1", "cup")):
+        own = Counter(h[i] for i, c in charts.items() if (c["source"], c["name"]) == k)
+        assert abs(own["A"] - own["B"]) <= 1
+
+
+def test_a_direction_given_after_the_engines_view_does_not_count():
+    from tests_crypto_engine2.mark import marks_report as mr
+
+    charts = {k: {"source": "v2", "size": "h4", "i": 1, "t": 9, "side": 1, "again": None,
+                  "context": {"expects": -1, "gauge": g}} for k, g in (("a", 50), ("b", -50),
+                                                                       ("c", 5))}
+    charts["d"] = charts["a"] | {"again": "a"}
+    marks = {"marks": [
+        {"id": "a", "mark": "real", "way": "down", "way_first": "up", "way_saw_engine": False},
+        {"id": "b", "mark": "not", "way": "down", "way_first": "down", "way_saw_engine": True},
+        {"id": "c", "mark": "real"},
+        {"id": "d", "mark": "not", "way_first": "up", "way_saw_engine": False}]}
+    v = mr.views(marks, {"charts": charts}).set_index("id")
+    assert v.index.tolist() == ["a", "c"]
+    assert v.loc["a", ["his", "books", "gauge"]].tolist() == [1, -1, 1]
+    assert v.loc["c", ["his", "gauge"]].tolist() == [0, 0]
+    assert mr.steadiness(marks, {"charts": charts}) == {
+        "twice": 1, "same mark": 0, "real against not": 1, "direction twice": 1,
+        "same direction": 1}
+
+
+def test_the_context_has_german_words_for_every_class():
+    from tests_crypto_engine2 import context as cx
+    from tests_crypto_engine2.mark import german as de
+
+    q = {"way": -1, "bars": 1, "size": 7.2, "per_height": 1.4, "volume": 2.1, "push": 0.2,
+         "retraced": 0.4}
+    for name in d2.KINDS:
+        for strong in (True, False):
+            kind, side = cx.textbook(name, -1, strong)
+            r = {"impulse": q, "strong": strong, "dries": 0.6, "before": {"trend": -1},
+                 "now": {"trend": 0}, "class": kind, "expects": side}
+            assert "abwärts" in de.around(r) and "Verkäufer" in de.around(r)
+            assert de.book(r).startswith("Lehrbuch: ")
+
+
 def test_the_report_counts_the_marks_by_origin():
     from tests_crypto_engine2.mark import marks_report as mr
 
@@ -248,9 +370,11 @@ def test_the_report_counts_the_marks_by_origin():
     charts["c0"] = {"source": "none"}
     marks = [{"id": k, "mark": "real" if k[0] in "ac" else "not"} for k in charts]
     marks[0]["mark"] = "borderline"
+    marks[1]["name"] = "rectangle"                             # a pattern, but not that one
     f = mr.joined({"set": "x", "marks": marks}, {"set": "x", "charts": charts})
     t = mr.by_kind(f[f["source"] == "v2"])
     assert t.loc["flag", "real"] == 9 and t.loc["flag", "precision"] == 0.9
+    assert t.loc["flag", "right"] == 8
     assert mr.by_kind(f[f["source"] == "v1"]).loc["all", "real"] == 0
     s = mr.separating(f[f["source"] != "none"])
     assert s.index[0] == "prior move" and s.iloc[0]["difference"] > 1

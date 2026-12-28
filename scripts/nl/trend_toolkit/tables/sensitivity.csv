@@ -1,0 +1,9 @@
+case,chosen,bounds had to be doubled,inside,names
+as fixed,page_hinkley,False,8,ema_50_200 slope_t efficiency vol_target semi_vol page_hinkley high52 parabolic
+bounds halved,page_hinkley,True,8,ema_50_200 slope_t efficiency vol_target semi_vol page_hinkley high52 parabolic
+bounds doubled,page_hinkley,False,36,ten_month sma_200 sma_50_200 ema_20_100 ema_50_200 vidya tsmom_12 present turn_dyn slope_t efficiency vol_target vol_inverse semi_vol vol_shock jump_model cusum page_hinkley bocpd kalman hp_filter l1_filter filter_rule high52 grossman_zhou divergence parabolic range_bands logit speeds speeds_crash turn_126_21 turn_daily present_crash two_key vote
+without 2007-09,slope_t,False,6,slope_t efficiency vol_target semi_vol parabolic logit
+without Europe,high52,False,7,ema_50_200 slope_t efficiency vol_target semi_vol high52 parabolic
+US market alone,kalman,False,14,ten_month sma_200 ema_50_200 present turn_dyn slope_t efficiency vol_target semi_vol kalman hp_filter high52 logit two_key
+from 2010,divergence,False,4,efficiency divergence parabolic logit
+falls of 30% and more,high52,False,8,ema_50_200 slope_t efficiency vol_target semi_vol page_hinkley high52 parabolic

@@ -1,6 +1,7 @@
 # QuantDesk: notes for contributors and AI assistants
 
 - Read `docs/PLAN.md` first; strategy logic is explained in `docs/STRATEGIES.md`.
+- State of the work and open points for a new session: `docs/HANDOVER.md` (28 Dec 2026).
 - Direction of the research (owner's decision of 22 Dec 2026, verdicts on every strategy, what is and is not
   pursued): `docs/research/department-review-2026-12/DECISION.md`. Read it before proposing strategy work.
 - What is parked and may be picked up later is in `docs/WORKPLAN.md`, section "Open points". Do not start an open

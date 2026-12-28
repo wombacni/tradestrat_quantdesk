@@ -107,3 +107,496 @@ co09,"b and 28-day trend on resampled histories, blocks of 30 days",2016-04..202
 co09,"b and 28-day trend on resampled histories, blocks of 90 days",2016-04..2024,"owner's measure 1 to 17 percent for b, 0 to 6 for the trend",2026-12-26
 co09,"b and 28-day trend on resampled histories, blocks of 365 days",2016-04..2024,"owner's measure 1 to 17 percent for b, 0 to 6 for the trend",2026-12-26
 co09,b by calendar year,2016-04..2024,"behind holding in 5 of 8 full years, ahead in 2018, 2019, 2022",2026-12-26
+co31,c gate BTC,2021..2024,"trend with gate 15.7% dd -49%; trend 51.8% dd -49%; hold 47.8% dd -77%",2026-12-27
+co31,c gate ETH,2021..2024,"trend with gate 15.8% dd -49%; trend 25.6% dd -50%; hold 25.5% dd -79%",2026-12-27
+co31,a BTC next 7 days,2021..2024,"high 1.7% other 0.9% difference 0.8% [-1.4% 2.9%] 13 spells",2026-12-27
+co31,b BTC next 28 days,2021..2024,"high 5.8% other 3.4% difference 2.4% [-5.1% 10.1%] 13 spells",2026-12-27
+co31,b BTC worst fall in 28 days,2021..2024,"high -8.2% other -9.6% difference 1.4% [-1.8% 4.7%] 13 spells",2026-12-27
+co31,a ETH next 7 days,2021..2024,"high 2.0% other 0.7% difference 1.3% [-0.9% 3.4%] 15 spells",2026-12-27
+co31,b ETH next 28 days,2021..2024,"high 8.7% other 1.9% difference 6.7% [-4.0% 18.5%] 15 spells",2026-12-27
+co31,b ETH worst fall in 28 days,2021..2024,"high -7.5% other -12.8% difference 5.3% [1.0% 9.6%] 15 spells",2026-12-27
+co32,"measurement, daily rescaled",2020-06..2024,"BTC 4.7% a year, ETH 3.3%; replaced, coins must stay fixed for a contract",2026-12-27
+co32,"measurement, coins fixed for each contract",2020-06..2024,"BTC 5.9% a year, ETH 5.8%, before T-bills",2026-12-27
+co36,a weekend after a rising week,2018..2024,"187 events gross 97 bp net 76 t 3.3",2026-12-27
+co36,b weekend after a falling week,2018..2024,"178 events gross 32 bp net 11 t 1.1",2026-12-27
+co36,c Monday 00 to 12 after a rising week,2018..2024,"203 events gross -3 bp net -24 t -0.2",2026-12-27
+co39,a after a jump,2018..2024,"512 events gross 68 bp net 47 t 2.6",2026-12-27
+co39,b after a fall,2018..2024,"406 events gross 7 bp net -14 t 0.2",2026-12-27
+co39,c after a fall in an uptrend,2018..2024,"180 events gross 18 bp net -3 t 0.4",2026-12-27
+co38,a 10 days,2018..2024,"net 24.8% dd -86% t 0.1",2026-12-27
+co38,b 20 days,2018..2024,"net 38.9% dd -83% t 1.0",2026-12-27
+co38,c 10 days and trend,2018..2024,"net 49.2% dd -69% t 1.1",2026-12-27
+co36,check a as screened,to 2024-12-31,"after rise 97 bp (n 187, t 3.3), after fall 32 (n 178), difference t 1.6",2026-12-27
+co36,check a weeks that end on Tue 00 UTC,to 2024-12-31,"after rise 56 bp (n 194, t 1.5), after fall 32 (n 171), difference t 0.4",2026-12-27
+co36,check a weeks that end on Wed 00 UTC,to 2024-12-31,"after rise 70 bp (n 198, t 1.7), after fall -24 (n 167), difference t 1.5",2026-12-27
+co36,check a weeks that end on Thu 00 UTC,to 2024-12-31,"after rise 70 bp (n 192, t 1.7), after fall 8 (n 172), difference t 1.0",2026-12-27
+co36,check a weeks that end on Fri 00 UTC,to 2024-12-31,"after rise -11 bp (n 204, t -0.3), after fall 46 (n 160), difference t -0.9",2026-12-27
+co36,check a weeks that end on Sat 00 UTC,to 2024-12-31,"after rise 24 bp (n 197, t 0.7), after fall -16 (n 167), difference t 0.7",2026-12-27
+co36,check a weeks that end on Sun 00 UTC,to 2024-12-31,"after rise 100 bp (n 189, t 3.0), after fall -8 (n 175), difference t 2.2",2026-12-27
+co36,check a three hours later,to 2024-12-31,"after rise 69 bp (n 187, t 2.4), after fall 18 (n 178), difference t 1.2",2026-12-27
+co36,check a BTC,to 2024-12-31,"after rise 51 bp (n 190, t 1.9), after fall 32 (n 175), difference t 0.5",2026-12-27
+co36,check a ETH,to 2024-12-31,"after rise 149 bp (n 186, t 3.7), after fall 27 (n 179), difference t 2.3",2026-12-27
+co36,check a Bitcoin on Bitstamp 2015 to 2017,to 2024-12-31,"after rise 120 bp (n 97, t 2.9), after fall -60 (n 52), difference t 2.8",2026-12-27
+co36,check a 20 other coins from Saturday 00,to 2024-12-31,"after rise 96 bp (n 174, t 2.8), after fall 7 (n 191), difference t 1.8",2026-12-27
+co39,check a BTC: beside the 28-day trend,2018..2024,"jump -34 bp t -0.9; 2022-24 36 bp t 0.7",2026-12-27
+co39,check a ETH: beside the 28-day trend,2018..2024,"jump -15 bp t -0.3; 2022-24 15 bp t 0.3",2026-12-27
+p3-a,"a BTC, 28-day trend",2018-01-03..2024-12-31,"net 38.7% dd -68% trips 15 t on BTC 1.5; weekly 41.9% dd -62%",2026-12-27
+p3-a,a' 21 days,2018-01-03..2024-12-31,"net 36.5% dd -57% trips 17 t on BTC 1.4; weekly 37.6% dd -55%",2026-12-27
+p3-a,a' 35 days,2018-01-03..2024-12-31,"net 47.8% dd -60% trips 12 t on BTC 2.0; weekly 43.4% dd -56%",2026-12-27
+p3-b,b co09 on BTC and ETH,2018-01-03..2024-12-31,"net 45.0% dd -42% trips 0 t on BTC 2.3; weekly 43.7% dd -47%",2026-12-27
+p3-b,b' co09 on BTC,2018-01-03..2024-12-31,"net 42.5% dd -44% trips 0 t on BTC 2.5; weekly 43.1% dd -46%",2026-12-27
+p3-b,b' co09 on ETH,2018-01-03..2024-12-31,"net 43.6% dd -44% trips 0 t on BTC 1.8; weekly 40.8% dd -53%",2026-12-27
+p3-c,"c LT36, 20 coins, sized",2018-01-03..2024-12-31,"net 8.6% dd -12% trips 264 t on BTC 1.9; weekly 7.3% dd -13%",2026-12-27
+p3-c,c' LT36 without sizing,2018-01-03..2024-12-31,"net 25.6% dd -48% trips 264 t on BTC 1.3; weekly 21.2% dd -50%",2026-12-27
+p3-c,c' nine speeds on BTC,2018-01-03..2024-12-31,"net 30.7% dd -45% trips 11 t on BTC 1.6; weekly 29.2% dd -44%",2026-12-27
+p3-d,"d LT37, without the losers",2018-01-03..2024-12-31,"net 6.2% dd -91% trips 751 t on BTC -0.3; weekly nan% dd nan%",2026-12-27
+p3-d,"d' LT37, best fifth",2018-01-03..2024-12-31,"net 13.5% dd -93% trips 434 t on BTC 0.2; weekly nan% dd nan%",2026-12-27
+p3-e,"e BTC, volatility 60%",2018-01-03..2024-12-31,"net 33.1% dd -73% trips 0 t on BTC 0.9; weekly 34.7% dd -73%",2026-12-27
+p3-e,e' volatility 40%,2018-01-03..2024-12-31,"net 30.4% dd -64% trips 0 t on BTC 1.0; weekly 29.9% dd -63%",2026-12-27
+p3-e,e' volatility 80%,2018-01-03..2024-12-31,"net 33.6% dd -74% trips 0 t on BTC 1.0; weekly 32.3% dd -75%",2026-12-27
+p3-f,"f BTC, trend and volatility 60%",2018-01-03..2024-12-31,"net 40.6% dd -54% trips 15 t on BTC 2.0; weekly 42.3% dd -48%",2026-12-27
+p3-f,f' 40%,2018-01-03..2024-12-31,"net 36.4% dd -42% trips 15 t on BTC 2.2; weekly 36.3% dd -39%",2026-12-27
+p3-f,f' 80%,2018-01-03..2024-12-31,"net 41.5% dd -60% trips 15 t on BTC 1.8; weekly 42.4% dd -54%",2026-12-27
+p3-g,"g five, own trend",2018-01-03..2024-12-31,"net 31.8% dd -63% trips 79 t on BTC 1.1; weekly 29.9% dd -64%",2026-12-27
+p3-g,"g five, co09",2018-01-03..2024-12-31,"net 29.8% dd -52% trips 10 t on BTC 1.3; weekly 27.3% dd -56%",2026-12-27
+p3-g,"g five, volatility 60%",2018-01-03..2024-12-31,"net 7.8% dd -84% trips 13 t on BTC -0.7; weekly 14.6% dd -80%",2026-12-27
+p3-g,"g five, trend and volatility",2018-01-03..2024-12-31,"net 30.3% dd -38% trips 79 t on BTC 1.7; weekly 28.3% dd -40%",2026-12-27
+p3-a,"check a BTC, 28-day trend: start 2018-07",to 2024-12-31,"net 52.6% dd -52%; Bitcoin 51.1% -77%",2026-12-27
+p3-b,check b co09 on BTC and ETH: start 2018-07,to 2024-12-31,"net 28.2% dd -51%; Bitcoin 51.1% -77%",2026-12-27
+p3-b,check b' co09 on BTC: start 2018-07,to 2024-12-31,"net 36.1% dd -44%; Bitcoin 51.1% -77%",2026-12-27
+p3-c,"check c LT36, 20 coins, sized: start 2018-07",to 2024-12-31,"net 9.2% dd -12%; Bitcoin 51.1% -77%",2026-12-27
+p3-c,check c' LT36 without sizing: start 2018-07,to 2024-12-31,"net 28.3% dd -48%; Bitcoin 51.1% -77%",2026-12-27
+p3-c,check c' nine speeds on BTC: start 2018-07,to 2024-12-31,"net 38.8% dd -45%; Bitcoin 51.1% -77%",2026-12-27
+p3-e,"check e BTC, volatility 60%: start 2018-07",to 2024-12-31,"net 46.3% dd -73%; Bitcoin 51.1% -77%",2026-12-27
+p3-f,"check f BTC, trend and volatility 60%: start 2018-07",to 2024-12-31,"net 49.7% dd -47%; Bitcoin 51.1% -77%",2026-12-27
+p3-g,"check g five, own trend: start 2018-07",to 2024-12-31,"net 38.6% dd -53%; Bitcoin 51.1% -77%",2026-12-27
+p3-g,"check g five, co09: start 2018-07",to 2024-12-31,"net 11.9% dd -53%; Bitcoin 51.1% -77%",2026-12-27
+p3-g,"check g five, trend and volatility: start 2018-07",to 2024-12-31,"net 34.2% dd -38%; Bitcoin 51.1% -77%",2026-12-27
+p3-a,"check a BTC, 28-day trend: start 2019-01",to 2024-12-31,"net 70.5% dd -52%; Bitcoin 71.3% -77%",2026-12-27
+p3-b,check b co09 on BTC and ETH: start 2019-01,to 2024-12-31,"net 59.0% dd -40%; Bitcoin 71.3% -77%",2026-12-27
+p3-b,check b' co09 on BTC: start 2019-01,to 2024-12-31,"net 60.2% dd -44%; Bitcoin 71.3% -77%",2026-12-27
+p3-c,"check c LT36, 20 coins, sized: start 2019-01",to 2024-12-31,"net 10.7% dd -12%; Bitcoin 71.3% -77%",2026-12-27
+p3-c,check c' LT36 without sizing: start 2019-01,to 2024-12-31,"net 33.3% dd -48%; Bitcoin 71.3% -77%",2026-12-27
+p3-c,check c' nine speeds on BTC: start 2019-01,to 2024-12-31,"net 44.9% dd -45%; Bitcoin 71.3% -77%",2026-12-27
+p3-e,"check e BTC, volatility 60%: start 2019-01",to 2024-12-31,"net 62.6% dd -73%; Bitcoin 71.3% -77%",2026-12-27
+p3-f,"check f BTC, trend and volatility 60%: start 2019-01",to 2024-12-31,"net 65.4% dd -47%; Bitcoin 71.3% -77%",2026-12-27
+p3-g,"check g five, own trend: start 2019-01",to 2024-12-31,"net 52.3% dd -53%; Bitcoin 71.3% -77%",2026-12-27
+p3-g,"check g five, co09: start 2019-01",to 2024-12-31,"net 38.9% dd -52%; Bitcoin 71.3% -77%",2026-12-27
+p3-g,"check g five, trend and volatility: start 2019-01",to 2024-12-31,"net 43.9% dd -38%; Bitcoin 71.3% -77%",2026-12-27
+p3-a,"check a BTC, 28-day trend: start 2019-07",to 2024-12-31,"net 50.3% dd -50%; Bitcoin 47.9% -77%",2026-12-27
+p3-b,check b co09 on BTC and ETH: start 2019-07,to 2024-12-31,"net 40.1% dd -40%; Bitcoin 47.9% -77%",2026-12-27
+p3-b,check b' co09 on BTC: start 2019-07,to 2024-12-31,"net 39.3% dd -44%; Bitcoin 47.9% -77%",2026-12-27
+p3-c,"check c LT36, 20 coins, sized: start 2019-07",to 2024-12-31,"net 8.2% dd -12%; Bitcoin 47.9% -77%",2026-12-27
+p3-c,check c' LT36 without sizing: start 2019-07,to 2024-12-31,"net 24.0% dd -48%; Bitcoin 47.9% -77%",2026-12-27
+p3-c,check c' nine speeds on BTC: start 2019-07,to 2024-12-31,"net 32.5% dd -45%; Bitcoin 47.9% -77%",2026-12-27
+p3-e,"check e BTC, volatility 60%: start 2019-07",to 2024-12-31,"net 42.3% dd -73%; Bitcoin 47.9% -77%",2026-12-27
+p3-f,"check f BTC, trend and volatility 60%: start 2019-07",to 2024-12-31,"net 46.1% dd -47%; Bitcoin 47.9% -77%",2026-12-27
+p3-g,"check g five, own trend: start 2019-07",to 2024-12-31,"net 39.0% dd -53%; Bitcoin 47.9% -77%",2026-12-27
+p3-g,"check g five, co09: start 2019-07",to 2024-12-31,"net 20.4% dd -52%; Bitcoin 47.9% -77%",2026-12-27
+p3-g,"check g five, trend and volatility: start 2019-07",to 2024-12-31,"net 33.6% dd -38%; Bitcoin 47.9% -77%",2026-12-27
+p3-a,"check a BTC, 28-day trend: start 2020-01",to 2024-12-31,"net 74.7% dd -49%; Bitcoin 67.0% -77%",2026-12-27
+p3-b,check b co09 on BTC and ETH: start 2020-01,to 2024-12-31,"net 52.2% dd -40%; Bitcoin 67.0% -77%",2026-12-27
+p3-b,check b' co09 on BTC: start 2020-01,to 2024-12-31,"net 48.9% dd -44%; Bitcoin 67.0% -77%",2026-12-27
+p3-c,"check c LT36, 20 coins, sized: start 2020-01",to 2024-12-31,"net 10.1% dd -12%; Bitcoin 67.0% -77%",2026-12-27
+p3-c,check c' LT36 without sizing: start 2020-01,to 2024-12-31,"net 31.5% dd -48%; Bitcoin 67.0% -77%",2026-12-27
+p3-c,check c' nine speeds on BTC: start 2020-01,to 2024-12-31,"net 42.2% dd -45%; Bitcoin 67.0% -77%",2026-12-27
+p3-e,"check e BTC, volatility 60%: start 2020-01",to 2024-12-31,"net 55.7% dd -73%; Bitcoin 67.0% -77%",2026-12-27
+p3-f,"check f BTC, trend and volatility 60%: start 2020-01",to 2024-12-31,"net 64.4% dd -47%; Bitcoin 67.0% -77%",2026-12-27
+p3-g,"check g five, own trend: start 2020-01",to 2024-12-31,"net 56.4% dd -53%; Bitcoin 67.0% -77%",2026-12-27
+p3-g,"check g five, co09: start 2020-01",to 2024-12-31,"net 28.3% dd -52%; Bitcoin 67.0% -77%",2026-12-27
+p3-g,"check g five, trend and volatility: start 2020-01",to 2024-12-31,"net 47.5% dd -38%; Bitcoin 67.0% -77%",2026-12-27
+p3-a,"check a BTC, 28-day trend: start 2020-07",to 2024-12-31,"net 69.7% dd -49%; Bitcoin 67.6% -77%",2026-12-27
+p3-b,check b co09 on BTC and ETH: start 2020-07,to 2024-12-31,"net 69.1% dd -40%; Bitcoin 67.6% -77%",2026-12-27
+p3-b,check b' co09 on BTC: start 2020-07,to 2024-12-31,"net 62.0% dd -44%; Bitcoin 67.6% -77%",2026-12-27
+p3-c,"check c LT36, 20 coins, sized: start 2020-07",to 2024-12-31,"net 10.2% dd -12%; Bitcoin 67.6% -77%",2026-12-27
+p3-c,check c' LT36 without sizing: start 2020-07,to 2024-12-31,"net 32.1% dd -48%; Bitcoin 67.6% -77%",2026-12-27
+p3-c,check c' nine speeds on BTC: start 2020-07,to 2024-12-31,"net 45.7% dd -45%; Bitcoin 67.6% -77%",2026-12-27
+p3-e,"check e BTC, volatility 60%: start 2020-07",to 2024-12-31,"net 62.2% dd -73%; Bitcoin 67.6% -77%",2026-12-27
+p3-f,"check f BTC, trend and volatility 60%: start 2020-07",to 2024-12-31,"net 60.9% dd -47%; Bitcoin 67.6% -77%",2026-12-27
+p3-g,"check g five, own trend: start 2020-07",to 2024-12-31,"net 52.4% dd -53%; Bitcoin 67.6% -77%",2026-12-27
+p3-g,"check g five, co09: start 2020-07",to 2024-12-31,"net 43.7% dd -52%; Bitcoin 67.6% -77%",2026-12-27
+p3-g,"check g five, trend and volatility: start 2020-07",to 2024-12-31,"net 44.6% dd -38%; Bitcoin 67.6% -77%",2026-12-27
+p3-a,"check a BTC, 28-day trend: start 2021-01",to 2024-12-31,"net 37.8% dd -49%; Bitcoin 34.1% -77%",2026-12-27
+p3-b,check b co09 on BTC and ETH: start 2021-01,to 2024-12-31,"net 41.2% dd -40%; Bitcoin 34.1% -77%",2026-12-27
+p3-b,check b' co09 on BTC: start 2021-01,to 2024-12-31,"net 33.0% dd -44%; Bitcoin 34.1% -77%",2026-12-27
+p3-c,"check c LT36, 20 coins, sized: start 2021-01",to 2024-12-31,"net 8.1% dd -12%; Bitcoin 34.1% -77%",2026-12-27
+p3-c,check c' LT36 without sizing: start 2021-01,to 2024-12-31,"net 27.0% dd -48%; Bitcoin 34.1% -77%",2026-12-27
+p3-c,check c' nine speeds on BTC: start 2021-01,to 2024-12-31,"net 23.3% dd -45%; Bitcoin 34.1% -77%",2026-12-27
+p3-e,"check e BTC, volatility 60%: start 2021-01",to 2024-12-31,"net 31.3% dd -73%; Bitcoin 34.1% -77%",2026-12-27
+p3-f,"check f BTC, trend and volatility 60%: start 2021-01",to 2024-12-31,"net 32.1% dd -47%; Bitcoin 34.1% -77%",2026-12-27
+p3-g,"check g five, own trend: start 2021-01",to 2024-12-31,"net 32.6% dd -53%; Bitcoin 34.1% -77%",2026-12-27
+p3-g,"check g five, co09: start 2021-01",to 2024-12-31,"net 32.3% dd -52%; Bitcoin 34.1% -77%",2026-12-27
+p3-g,"check g five, trend and volatility: start 2021-01",to 2024-12-31,"net 30.7% dd -38%; Bitcoin 34.1% -77%",2026-12-27
+p3-a,"check a BTC, 28-day trend: start 2021-07",to 2024-12-31,"net 29.4% dd -49%; Bitcoin 32.3% -77%",2026-12-27
+p3-b,check b co09 on BTC and ETH: start 2021-07,to 2024-12-31,"net 31.2% dd -39%; Bitcoin 32.3% -77%",2026-12-27
+p3-b,check b' co09 on BTC: start 2021-07,to 2024-12-31,"net 42.0% dd -39%; Bitcoin 32.3% -77%",2026-12-27
+p3-c,"check c LT36, 20 coins, sized: start 2021-07",to 2024-12-31,"net 4.2% dd -12%; Bitcoin 32.3% -77%",2026-12-27
+p3-c,check c' LT36 without sizing: start 2021-07,to 2024-12-31,"net 4.2% dd -45%; Bitcoin 32.3% -77%",2026-12-27
+p3-c,check c' nine speeds on BTC: start 2021-07,to 2024-12-31,"net 17.0% dd -40%; Bitcoin 32.3% -77%",2026-12-27
+p3-e,"check e BTC, volatility 60%: start 2021-07",to 2024-12-31,"net 33.1% dd -73%; Bitcoin 32.3% -77%",2026-12-27
+p3-f,"check f BTC, trend and volatility 60%: start 2021-07",to 2024-12-31,"net 28.9% dd -47%; Bitcoin 32.3% -77%",2026-12-27
+p3-g,"check g five, own trend: start 2021-07",to 2024-12-31,"net 14.3% dd -53%; Bitcoin 32.3% -77%",2026-12-27
+p3-g,"check g five, co09: start 2021-07",to 2024-12-31,"net 18.0% dd -42%; Bitcoin 32.3% -77%",2026-12-27
+p3-g,"check g five, trend and volatility: start 2021-07",to 2024-12-31,"net 20.3% dd -38%; Bitcoin 32.3% -77%",2026-12-27
+p3-a,"check a BTC, 28-day trend: start 2022-01",to 2024-12-31,"net 21.1% dd -44%; Bitcoin 26.5% -67%",2026-12-27
+p3-b,check b co09 on BTC and ETH: start 2022-01,to 2024-12-31,"net 12.1% dd -38%; Bitcoin 26.5% -67%",2026-12-27
+p3-b,check b' co09 on BTC: start 2022-01,to 2024-12-31,"net 22.6% dd -37%; Bitcoin 26.5% -67%",2026-12-27
+p3-c,"check c LT36, 20 coins, sized: start 2022-01",to 2024-12-31,"net 4.7% dd -9%; Bitcoin 26.5% -67%",2026-12-27
+p3-c,check c' LT36 without sizing: start 2022-01,to 2024-12-31,"net 2.4% dd -37%; Bitcoin 26.5% -67%",2026-12-27
+p3-c,check c' nine speeds on BTC: start 2022-01,to 2024-12-31,"net 19.5% dd -26%; Bitcoin 26.5% -67%",2026-12-27
+p3-e,"check e BTC, volatility 60%: start 2022-01",to 2024-12-31,"net 28.3% dd -64%; Bitcoin 26.5% -67%",2026-12-27
+p3-f,"check f BTC, trend and volatility 60%: start 2022-01",to 2024-12-31,"net 22.1% dd -42%; Bitcoin 26.5% -67%",2026-12-27
+p3-g,"check g five, own trend: start 2022-01",to 2024-12-31,"net 2.8% dd -45%; Bitcoin 26.5% -67%",2026-12-27
+p3-g,"check g five, co09: start 2022-01",to 2024-12-31,"net 5.0% dd -46%; Bitcoin 26.5% -67%",2026-12-27
+p3-g,"check g five, trend and volatility: start 2022-01",to 2024-12-31,"net 13.6% dd -32%; Bitcoin 26.5% -67%",2026-12-27
+p3-a,"check a BTC, 28-day trend: start 2022-07",to 2024-12-31,"net 39.8% dd -35%; Bitcoin 85.4% -35%",2026-12-27
+p3-b,check b co09 on BTC and ETH: start 2022-07,to 2024-12-31,"net 40.5% dd -29%; Bitcoin 85.4% -35%",2026-12-27
+p3-b,check b' co09 on BTC: start 2022-07,to 2024-12-31,"net 49.2% dd -27%; Bitcoin 85.4% -35%",2026-12-27
+p3-c,"check c LT36, 20 coins, sized: start 2022-07",to 2024-12-31,"net 6.9% dd -9%; Bitcoin 85.4% -35%",2026-12-27
+p3-c,check c' LT36 without sizing: start 2022-07,to 2024-12-31,"net 10.1% dd -31%; Bitcoin 85.4% -35%",2026-12-27
+p3-c,check c' nine speeds on BTC: start 2022-07,to 2024-12-31,"net 28.6% dd -21%; Bitcoin 85.4% -35%",2026-12-27
+p3-e,"check e BTC, volatility 60%: start 2022-07",to 2024-12-31,"net 83.0% dd -33%; Bitcoin 85.4% -35%",2026-12-27
+p3-f,"check f BTC, trend and volatility 60%: start 2022-07",to 2024-12-31,"net 39.6% dd -34%; Bitcoin 85.4% -35%",2026-12-27
+p3-g,"check g five, own trend: start 2022-07",to 2024-12-31,"net 15.1% dd -45%; Bitcoin 85.4% -35%",2026-12-27
+p3-g,"check g five, co09: start 2022-07",to 2024-12-31,"net 32.3% dd -32%; Bitcoin 85.4% -35%",2026-12-27
+p3-g,"check g five, trend and volatility: start 2022-07",to 2024-12-31,"net 24.5% dd -32%; Bitcoin 85.4% -35%",2026-12-27
+p3-a,"check a BTC, 28-day trend: start 2023-01",to 2024-12-31,"net 75.4% dd -32%; Bitcoin 137.7% -26%",2026-12-27
+p3-b,check b co09 on BTC and ETH: start 2023-01,to 2024-12-31,"net 65.6% dd -28%; Bitcoin 137.7% -26%",2026-12-27
+p3-b,check b' co09 on BTC: start 2023-01,to 2024-12-31,"net 93.6% dd -24%; Bitcoin 137.7% -26%",2026-12-27
+p3-c,"check c LT36, 20 coins, sized: start 2023-01",to 2024-12-31,"net 10.8% dd -9%; Bitcoin 137.7% -26%",2026-12-27
+p3-c,check c' LT36 without sizing: start 2023-01,to 2024-12-31,"net 22.1% dd -31%; Bitcoin 137.7% -26%",2026-12-27
+p3-c,check c' nine speeds on BTC: start 2023-01,to 2024-12-31,"net 49.7% dd -21%; Bitcoin 137.7% -26%",2026-12-27
+p3-e,"check e BTC, volatility 60%: start 2023-01",to 2024-12-31,"net 137.0% dd -26%; Bitcoin 137.7% -26%",2026-12-27
+p3-f,"check f BTC, trend and volatility 60%: start 2023-01",to 2024-12-31,"net 74.5% dd -32%; Bitcoin 137.7% -26%",2026-12-27
+p3-g,"check g five, own trend: start 2023-01",to 2024-12-31,"net 29.0% dd -45%; Bitcoin 137.7% -26%",2026-12-27
+p3-g,"check g five, co09: start 2023-01",to 2024-12-31,"net 47.5% dd -31%; Bitcoin 137.7% -26%",2026-12-27
+p3-g,"check g five, trend and volatility: start 2023-01",to 2024-12-31,"net 40.9% dd -32%; Bitcoin 137.7% -26%",2026-12-27
+p3-a,"check a BTC, 28-day trend: one day later",to 2024-12-31,"net 37.4% dd -67%; Bitcoin 30.3% -81%",2026-12-27
+p3-b,check b co09 on BTC and ETH: one day later,to 2024-12-31,"net 44.2% dd -42%; Bitcoin 30.3% -81%",2026-12-27
+p3-b,check b' co09 on BTC: one day later,to 2024-12-31,"net 42.1% dd -46%; Bitcoin 30.3% -81%",2026-12-27
+p3-c,"check c LT36, 20 coins, sized: one day later",to 2024-12-31,"net 7.8% dd -13%; Bitcoin 30.3% -81%",2026-12-27
+p3-c,check c' LT36 without sizing: one day later,to 2024-12-31,"net 21.2% dd -51%; Bitcoin 30.3% -81%",2026-12-27
+p3-c,check c' nine speeds on BTC: one day later,to 2024-12-31,"net 29.5% dd -42%; Bitcoin 30.3% -81%",2026-12-27
+p3-e,"check e BTC, volatility 60%: one day later",to 2024-12-31,"net 32.4% dd -73%; Bitcoin 30.3% -81%",2026-12-27
+p3-f,"check f BTC, trend and volatility 60%: one day later",to 2024-12-31,"net 37.5% dd -54%; Bitcoin 30.3% -81%",2026-12-27
+p3-g,"check g five, own trend: one day later",to 2024-12-31,"net 31.6% dd -61%; Bitcoin 30.3% -81%",2026-12-27
+p3-g,"check g five, co09: one day later",to 2024-12-31,"net 25.5% dd -55%; Bitcoin 30.3% -81%",2026-12-27
+p3-g,"check g five, trend and volatility: one day later",to 2024-12-31,"net 28.9% dd -44%; Bitcoin 30.3% -81%",2026-12-27
+p3-a,check a: Bitstamp Feb 2016 to 2017,to 2024-12-31,"net 343.0% dd -34%; Bitcoin 553.7% -35%",2026-12-27
+p3-e,check e: Bitstamp Feb 2016 to 2017,to 2024-12-31,"net 327.2% dd -30%; Bitcoin 553.7% -35%",2026-12-27
+p3-f,check f: Bitstamp Feb 2016 to 2017,to 2024-12-31,"net 237.1% dd -28%; Bitcoin 553.7% -35%",2026-12-27
+p3-c,check c' BTC: Bitstamp Feb 2016 to 2017,to 2024-12-31,"net 304.5% dd -28%; Bitcoin 553.7% -35%",2026-12-27
+p3-b,check b' BTC: Bitstamp Feb 2016 to 2017,to 2024-12-31,"net 321.2% dd -27%; Bitcoin 553.7% -35%",2026-12-27
+p3-a,"check a: rules run again on resampled months, blocks 1",2018..2024,"owner's money measure 11%, return 41%, loss 15%",2026-12-27
+p3-e,"check e: rules run again on resampled months, blocks 1",2018..2024,"owner's money measure 0%, return 55%, loss 0%",2026-12-27
+p3-f,"check f: rules run again on resampled months, blocks 1",2018..2024,"owner's money measure 19%, return 43%, loss 30%",2026-12-27
+p3-c,"check c' BTC: rules run again on resampled months, blocks 1",2018..2024,"owner's money measure 28%, return 31%, loss 78%",2026-12-27
+p3-b,"check b: rules run again on resampled months, blocks 1",2018..2024,"owner's money measure 18%, return 31%, loss 53%",2026-12-27
+p3-b,"check b' BTC: rules run again on resampled months, blocks 1",2018..2024,"owner's money measure 16%, return 28%, loss 61%",2026-12-27
+p3-a,"check a: rules run again on resampled months, blocks 3",2018..2024,"owner's money measure 9%, return 52%, loss 12%",2026-12-27
+p3-e,"check e: rules run again on resampled months, blocks 3",2018..2024,"owner's money measure 0%, return 58%, loss 0%",2026-12-27
+p3-f,"check f: rules run again on resampled months, blocks 3",2018..2024,"owner's money measure 18%, return 54%, loss 26%",2026-12-27
+p3-c,"check c' BTC: rules run again on resampled months, blocks 3",2018..2024,"owner's money measure 39%, return 43%, loss 83%",2026-12-27
+p3-b,"check b: rules run again on resampled months, blocks 3",2018..2024,"owner's money measure 23%, return 39%, loss 54%",2026-12-27
+p3-b,"check b' BTC: rules run again on resampled months, blocks 3",2018..2024,"owner's money measure 23%, return 38%, loss 61%",2026-12-27
+p3-a,"check a: rules run again on resampled months, blocks 12",2018..2024,"owner's money measure 4%, return 58%, loss 6%",2026-12-27
+p3-e,"check e: rules run again on resampled months, blocks 12",2018..2024,"owner's money measure 0%, return 58%, loss 0%",2026-12-27
+p3-f,"check f: rules run again on resampled months, blocks 12",2018..2024,"owner's money measure 11%, return 62%, loss 16%",2026-12-27
+p3-c,"check c' BTC: rules run again on resampled months, blocks 12",2018..2024,"owner's money measure 40%, return 49%, loss 84%",2026-12-27
+p3-b,"check b: rules run again on resampled months, blocks 12",2018..2024,"owner's money measure 27%, return 47%, loss 60%",2026-12-27
+p3-b,"check b' BTC: rules run again on resampled months, blocks 12",2018..2024,"owner's money measure 31%, return 48%, loss 69%",2026-12-27
+p3,"paired: b, b', c' BTC, f, f' 40, g trend+vol, g trend against a, resampled quarters",2018..2024,"loss smaller in 87 to 100% (g own trend 50%), return better in 29 to 66%, no t above 0.6",2026-12-27
+p3,without 2018 and 2022: all rules of part 1,2018..2024,"no rule earns as much as Bitcoin (134%); best a' 35 days 116%",2026-12-27
+p3,"24 resampled months: c' BTC, f, b, a",2018..2024,"owner's money half met in 46, 46, 57, 34%; the same average exposure held constant meets it in 38, 36, 36, 27%",2026-12-27
+p4-q0,M0 neutral spread, turnover 1 to 10,2022..2024,"27.4 bp a day (9.9 to 45.1) p 0.002",2026-12-27
+p4-q0,M0 plain spread, turnover 1 to 10,2022..2024,"34.0 bp a day (7.4 to 64.0) p 0.006",2026-12-27
+p4-q0,M0 neutral spread, turnover 1 to 20,2022..2024,"26.3 bp a day (13.8 to 39.1) p 0.001",2026-12-27
+p4-q0,M0 plain spread, turnover 1 to 20,2022..2024,"33.1 bp a day (17.3 to 50.1) p 0.000",2026-12-27
+p4-q0,M0 neutral spread, turnover 21 to 60,2022..2024,"10.1 bp a day (-1.8 to 20.5) p 0.050",2026-12-27
+p4-q0,M0 plain spread, turnover 21 to 60,2022..2024,"16.1 bp a day (2.7 to 27.4) p 0.011",2026-12-27
+p4-q0,M0 neutral spread, turnover beyond 60,2022..2024,"13.3 bp a day (2.3 to 25.0) p 0.009",2026-12-27
+p4-q0,M0 plain spread, turnover beyond 60,2022..2024,"14.5 bp a day (2.0 to 28.7) p 0.010",2026-12-27
+p4-q0,M0 neutral spread, turnover all, fifths,2022..2024,"20.1 bp a day (10.3 to 29.2) p 0.000",2026-12-27
+p4-q0,M0 plain spread, turnover all, fifths,2022..2024,"23.4 bp a day (9.8 to 35.8) p 0.001",2026-12-27
+p4-q0,M1 neutral spread, turnover 1 to 10,2022..2024,"33.7 bp a day (16.9 to 52.4) p 0.000",2026-12-27
+p4-q0,M1 plain spread, turnover 1 to 10,2022..2024,"42.1 bp a day (26.1 to 59.2) p 0.000",2026-12-27
+p4-q0,M1 neutral spread, turnover 1 to 20,2022..2024,"37.6 bp a day (26.6 to 49.9) p 0.000",2026-12-27
+p4-q0,M1 plain spread, turnover 1 to 20,2022..2024,"41.8 bp a day (30.0 to 54.2) p 0.000",2026-12-27
+p4-q0,M1 neutral spread, turnover 21 to 60,2022..2024,"27.0 bp a day (19.0 to 35.5) p 0.000",2026-12-27
+p4-q0,M1 plain spread, turnover 21 to 60,2022..2024,"33.9 bp a day (23.4 to 44.3) p 0.000",2026-12-27
+p4-q0,M1 neutral spread, turnover beyond 60,2022..2024,"34.2 bp a day (18.0 to 55.9) p 0.000",2026-12-27
+p4-q0,M1 plain spread, turnover beyond 60,2022..2024,"37.5 bp a day (21.2 to 59.2) p 0.000",2026-12-27
+p4-q0,M1 neutral spread, turnover all, fifths,2022..2024,"41.8 bp a day (30.6 to 54.1) p 0.000",2026-12-27
+p4-q0,M1 plain spread, turnover all, fifths,2022..2024,"49.4 bp a day (37.1 to 62.4) p 0.000",2026-12-27
+p4-q0,M2 neutral spread, turnover 1 to 10,2022..2024,"6.4 bp a day (-14.1 to 23.8) p 0.255",2026-12-27
+p4-q0,M2 plain spread, turnover 1 to 10,2022..2024,"20.9 bp a day (-3.7 to 41.9) p 0.048",2026-12-27
+p4-q0,M2 neutral spread, turnover 1 to 20,2022..2024,"15.8 bp a day (2.5 to 28.0) p 0.009",2026-12-27
+p4-q0,M2 plain spread, turnover 1 to 20,2022..2024,"20.8 bp a day (4.5 to 35.6) p 0.007",2026-12-27
+p4-q0,M2 neutral spread, turnover 21 to 60,2022..2024,"19.0 bp a day (9.3 to 28.2) p 0.000",2026-12-27
+p4-q0,M2 plain spread, turnover 21 to 60,2022..2024,"19.1 bp a day (8.0 to 29.2) p 0.000",2026-12-27
+p4-q0,M2 neutral spread, turnover beyond 60,2022..2024,"29.6 bp a day (14.7 to 45.9) p 0.000",2026-12-27
+p4-q0,M2 plain spread, turnover beyond 60,2022..2024,"31.7 bp a day (18.2 to 46.1) p 0.000",2026-12-27
+p4-q0,M2 neutral spread, turnover all, fifths,2022..2024,"22.2 bp a day (10.7 to 33.0) p 0.000",2026-12-27
+p4-q0,M2 plain spread, turnover all, fifths,2022..2024,"26.4 bp a day (11.1 to 39.5) p 0.001",2026-12-27
+p4-q0,M3 neutral spread, turnover 1 to 10,2022..2024,"34.4 bp a day (16.8 to 51.8) p 0.000",2026-12-27
+p4-q0,M3 plain spread, turnover 1 to 10,2022..2024,"41.9 bp a day (20.3 to 62.2) p 0.000",2026-12-27
+p4-q0,M3 neutral spread, turnover 1 to 20,2022..2024,"38.4 bp a day (26.3 to 50.5) p 0.000",2026-12-27
+p4-q0,M3 plain spread, turnover 1 to 20,2022..2024,"40.7 bp a day (27.1 to 54.0) p 0.000",2026-12-27
+p4-q0,M3 neutral spread, turnover 21 to 60,2022..2024,"27.9 bp a day (17.1 to 37.6) p 0.000",2026-12-27
+p4-q0,M3 plain spread, turnover 21 to 60,2022..2024,"32.7 bp a day (18.9 to 44.8) p 0.000",2026-12-27
+p4-q0,M3 neutral spread, turnover beyond 60,2022..2024,"30.9 bp a day (15.4 to 49.2) p 0.000",2026-12-27
+p4-q0,M3 plain spread, turnover beyond 60,2022..2024,"34.0 bp a day (19.5 to 52.1) p 0.000",2026-12-27
+p4-q0,M3 neutral spread, turnover all, fifths,2022..2024,"38.7 bp a day (28.8 to 48.6) p 0.000",2026-12-27
+p4-q0,M3 plain spread, turnover all, fifths,2022..2024,"44.8 bp a day (29.9 to 58.6) p 0.000",2026-12-27
+p4-q1-,Bitcoin held 1 - costs x1,2022..2024,"net 25.7% dd -67%",2026-12-27
+p4-q1-,largest, equal parts 10 - costs x1,2022..2024,"net -14.3% dd -85%",2026-12-27
+p4-q1-,largest, equal parts 10 - costs x2,2022..2024,"net -16.7% dd -86%",2026-12-27
+p4-q1-,largest, equal parts 20 - costs x1,2022..2024,"net -33.1% dd -86%",2026-12-27
+p4-q1-,largest, equal parts 20 - costs x2,2022..2024,"net -34.6% dd -87%",2026-12-27
+p4-q1-,70% Bitcoin, 30% largest 10 - costs x1,2022..2024,"net 14.8% dd -71%",2026-12-27
+p4-q1-,70% Bitcoin, 30% largest 10 - costs x2,2022..2024,"net 14.5% dd -71%",2026-12-27
+p4-q1-,70% Bitcoin, 30% largest 20 - costs x1,2022..2024,"net 9.8% dd -70%",2026-12-27
+p4-q1-,70% Bitcoin, 30% largest 20 - costs x2,2022..2024,"net 9.3% dd -70%",2026-12-27
+p4-q1a,tilt 10 M0 costs x1,2022..2024,"net -6.0% dd -82%; against basket 1.9 bp a day p 0.071",2026-12-27
+p4-q1a,tilt 10 M0 costs x2,2022..2024,"net -11.3% dd -83%; against basket 1.0 bp a day p 0.212",2026-12-27
+p4-q1a,tilt 20 M0 costs x1,2022..2024,"net -26.4% dd -84%; against basket 2.2 bp a day p 0.010",2026-12-27
+p4-q1a,tilt 20 M0 costs x2,2022..2024,"net -31.4% dd -85%; against basket 0.9 bp a day p 0.175",2026-12-27
+p4-q1a,best 20 M0 costs x1,2022..2024,"net -6.2% dd -74%; against basket 7.7 bp a day p 0.019",2026-12-27
+p4-q1a,best 20 M0 costs x2,2022..2024,"net -23.6% dd -81%; against basket 2.7 bp a day p 0.227",2026-12-27
+p4-q1b,swap 20 M0 costs x1,2022..2024,"net 17.2% dd -69%; against basket 1.7 bp a day p 0.066",2026-12-27
+p4-q1b,swap 20 M0 costs x2,2022..2024,"net 11.4% dd -70%; against basket 0.4 bp a day p 0.351",2026-12-27
+p4-q1b,swap 10 M0 costs x1,2022..2024,"net 23.7% dd -68%; against basket 1.8 bp a day p 0.085",2026-12-27
+p4-q1b,swap 10 M0 costs x2,2022..2024,"net 16.6% dd -70%; against basket 0.3 bp a day p 0.396",2026-12-27
+p4-q1c,avoid 10 M0 costs x1,2022..2024,"net 12.0% dd -75%; against basket 5.9 bp a day p 0.079",2026-12-27
+p4-q1c,avoid 10 M0 costs x2,2022..2024,"net -1.4% dd -77%; against basket 3.2 bp a day p 0.231",2026-12-27
+p4-q1c,avoid 20 M0 costs x1,2022..2024,"net -9.7% dd -75%; against basket 7.1 bp a day p 0.004",2026-12-27
+p4-q1c,avoid 20 M0 costs x2,2022..2024,"net -22.8% dd -81%; against basket 3.4 bp a day p 0.109",2026-12-27
+p4-q1a,tilt 10 M1 costs x1,2022..2024,"net -8.0% dd -85%; against basket 1.9 bp a day p 0.021",2026-12-27
+p4-q1a,tilt 10 M1 costs x2,2022..2024,"net -14.3% dd -86%; against basket 0.7 bp a day p 0.205",2026-12-27
+p4-q1a,tilt 20 M1 costs x1,2022..2024,"net -25.6% dd -84%; against basket 3.0 bp a day p 0.001",2026-12-27
+p4-q1a,tilt 20 M1 costs x2,2022..2024,"net -32.0% dd -87%; against basket 1.1 bp a day p 0.081",2026-12-27
+p4-q1a,best 20 M1 costs x1,2022..2024,"net -0.4% dd -81%; against basket 10.8 bp a day p 0.000",2026-12-27
+p4-q1a,best 20 M1 costs x2,2022..2024,"net -24.4% dd -85%; against basket 3.9 bp a day p 0.071",2026-12-27
+p4-q1b,swap 20 M1 costs x1,2022..2024,"net 18.9% dd -71%; against basket 2.3 bp a day p 0.019",2026-12-27
+p4-q1b,swap 20 M1 costs x2,2022..2024,"net 10.9% dd -73%; against basket 0.5 bp a day p 0.299",2026-12-27
+p4-q1b,swap 10 M1 costs x1,2022..2024,"net 25.8% dd -70%; against basket 2.5 bp a day p 0.014",2026-12-27
+p4-q1b,swap 10 M1 costs x2,2022..2024,"net 17.3% dd -72%; against basket 0.7 bp a day p 0.269",2026-12-27
+p4-q1c,avoid 10 M1 costs x1,2022..2024,"net 8.9% dd -82%; against basket 6.5 bp a day p 0.002",2026-12-27
+p4-q1c,avoid 10 M1 costs x2,2022..2024,"net -8.5% dd -85%; against basket 2.4 bp a day p 0.149",2026-12-27
+p4-q1c,avoid 20 M1 costs x1,2022..2024,"net -8.1% dd -81%; against basket 8.7 bp a day p 0.000",2026-12-27
+p4-q1c,avoid 20 M1 costs x2,2022..2024,"net -25.8% dd -85%; against basket 3.5 bp a day p 0.037",2026-12-27
+p4-q1a,tilt 10 M2 costs x1,2022..2024,"net -10.0% dd -84%; against basket 1.4 bp a day p 0.164",2026-12-27
+p4-q1a,tilt 10 M2 costs x2,2022..2024,"net -14.0% dd -85%; against basket 0.9 bp a day p 0.260",2026-12-27
+p4-q1a,tilt 20 M2 costs x1,2022..2024,"net -29.3% dd -85%; against basket 1.7 bp a day p 0.087",2026-12-27
+p4-q1a,tilt 20 M2 costs x2,2022..2024,"net -32.9% dd -87%; against basket 0.9 bp a day p 0.251",2026-12-27
+p4-q1a,best 20 M2 costs x1,2022..2024,"net -20.1% dd -84%; against basket 5.4 bp a day p 0.096",2026-12-27
+p4-q1a,best 20 M2 costs x2,2022..2024,"net -30.7% dd -87%; against basket 2.1 bp a day p 0.313",2026-12-27
+p4-q1b,swap 20 M2 costs x1,2022..2024,"net 12.2% dd -71%; against basket 0.8 bp a day p 0.301",2026-12-27
+p4-q1b,swap 20 M2 costs x2,2022..2024,"net 8.4% dd -72%; against basket -0.1 bp a day p 0.531",2026-12-27
+p4-q1b,swap 10 M2 costs x1,2022..2024,"net 19.8% dd -70%; against basket 1.2 bp a day p 0.241",2026-12-27
+p4-q1b,swap 10 M2 costs x2,2022..2024,"net 13.6% dd -71%; against basket -0.1 bp a day p 0.528",2026-12-27
+p4-q1c,avoid 10 M2 costs x1,2022..2024,"net -9.3% dd -83%; against basket 2.1 bp a day p 0.290",2026-12-27
+p4-q1c,avoid 10 M2 costs x2,2022..2024,"net -18.2% dd -84%; against basket 0.0 bp a day p 0.489",2026-12-27
+p4-q1c,avoid 20 M2 costs x1,2022..2024,"net -23.9% dd -84%; against basket 3.9 bp a day p 0.082",2026-12-27
+p4-q1c,avoid 20 M2 costs x2,2022..2024,"net -32.1% dd -87%; against basket 1.4 bp a day p 0.310",2026-12-27
+p4-q1a,tilt 10 M3 costs x1,2022..2024,"net -5.3% dd -84%; against basket 2.5 bp a day p 0.020",2026-12-27
+p4-q1a,tilt 10 M3 costs x2,2022..2024,"net -10.6% dd -85%; against basket 1.6 bp a day p 0.086",2026-12-27
+p4-q1a,tilt 20 M3 costs x1,2022..2024,"net -24.6% dd -83%; against basket 3.1 bp a day p 0.002",2026-12-27
+p4-q1a,tilt 20 M3 costs x2,2022..2024,"net -29.7% dd -85%; against basket 1.8 bp a day p 0.036",2026-12-27
+p4-q1a,best 20 M3 costs x1,2022..2024,"net 3.0% dd -78%; against basket 11.1 bp a day p 0.002",2026-12-27
+p4-q1a,best 20 M3 costs x2,2022..2024,"net -16.7% dd -81%; against basket 5.9 bp a day p 0.054",2026-12-27
+p4-q1b,swap 20 M3 costs x1,2022..2024,"net 19.2% dd -69%; against basket 2.3 bp a day p 0.035",2026-12-27
+p4-q1b,swap 20 M3 costs x2,2022..2024,"net 12.8% dd -71%; against basket 0.9 bp a day p 0.232",2026-12-27
+p4-q1b,swap 10 M3 costs x1,2022..2024,"net 26.1% dd -69%; against basket 2.5 bp a day p 0.039",2026-12-27
+p4-q1b,swap 10 M3 costs x2,2022..2024,"net 18.5% dd -71%; against basket 0.9 bp a day p 0.239",2026-12-27
+p4-q1c,avoid 10 M3 costs x1,2022..2024,"net 14.5% dd -79%; against basket 7.3 bp a day p 0.021",2026-12-27
+p4-q1c,avoid 10 M3 costs x2,2022..2024,"net 0.4% dd -80%; against basket 4.4 bp a day p 0.096",2026-12-27
+p4-q1c,avoid 20 M3 costs x1,2022..2024,"net -4.4% dd -77%; against basket 9.2 bp a day p 0.000",2026-12-27
+p4-q1c,avoid 20 M3 costs x2,2022..2024,"net -18.6% dd -82%; against basket 5.4 bp a day p 0.014",2026-12-27
+p4-q2_skip,trees 24 h, limit A bid, 30 min, all,to 2024-12-31,"filled 77%, saved a side -16.3 bp, next day filled -13 unfilled 92",2026-12-27
+p4-q2_skip,trees 24 h, limit A bid, 30 min, buys,to 2024-12-31,"filled 77%, saved a side -16.1 bp, next day filled -3 unfilled 102",2026-12-27
+p4-q2_skip,trees 24 h, limit A bid, 30 min, sales,to 2024-12-31,"filled 77%, saved a side -16.5 bp, next day filled -23 unfilled 83",2026-12-27
+p4-q2_skip,trees 24 h, limit B bid, 2 h, all,to 2024-12-31,"filled 87%, saved a side -18.0 bp, next day filled -14 unfilled 178",2026-12-27
+p4-q2_skip,trees 24 h, limit B bid, 2 h, buys,to 2024-12-31,"filled 87%, saved a side -17.5 bp, next day filled -4 unfilled 189",2026-12-27
+p4-q2_skip,trees 24 h, limit B bid, 2 h, sales,to 2024-12-31,"filled 87%, saved a side -18.5 bp, next day filled -24 unfilled 167",2026-12-27
+p4-q2_skip,trees 24 h, limit C close, 2 h, all,to 2024-12-31,"filled 89%, saved a side -17.4 bp, next day filled -11 unfilled 199",2026-12-27
+p4-q2_skip,trees 24 h, limit C close, 2 h, buys,to 2024-12-31,"filled 89%, saved a side -17.2 bp, next day filled -1 unfilled 208",2026-12-27
+p4-q2_skip,trees 24 h, limit C close, 2 h, sales,to 2024-12-31,"filled 89%, saved a side -17.5 bp, next day filled -21 unfilled 191",2026-12-27
+p4-q2_skip,trend 28 days, limit A bid, 30 min, all,to 2024-12-31,"filled 77%, saved a side -19.8 bp, next day filled -22 unfilled 65",2026-12-27
+p4-q2_skip,trend 28 days, limit A bid, 30 min, buys,to 2024-12-31,"filled 78%, saved a side -19.3 bp, next day filled -7 unfilled 103",2026-12-27
+p4-q2_skip,trend 28 days, limit A bid, 30 min, sales,to 2024-12-31,"filled 75%, saved a side -20.4 bp, next day filled -37 unfilled 32",2026-12-27
+p4-q2_skip,trend 28 days, limit B bid, 2 h, all,to 2024-12-31,"filled 88%, saved a side -17.2 bp, next day filled -16 unfilled 107",2026-12-27
+p4-q2_skip,trend 28 days, limit B bid, 2 h, buys,to 2024-12-31,"filled 90%, saved a side -16.7 bp, next day filled 3 unfilled 133",2026-12-27
+p4-q2_skip,trend 28 days, limit B bid, 2 h, sales,to 2024-12-31,"filled 87%, saved a side -17.6 bp, next day filled -36 unfilled 86",2026-12-27
+p4-q2_skip,trend 28 days, limit C close, 2 h, all,to 2024-12-31,"filled 90%, saved a side -17.9 bp, next day filled -15 unfilled 116",2026-12-27
+p4-q2_skip,trend 28 days, limit C close, 2 h, buys,to 2024-12-31,"filled 91%, saved a side -17.4 bp, next day filled 4 unfilled 150",2026-12-27
+p4-q2_skip,trend 28 days, limit C close, 2 h, sales,to 2024-12-31,"filled 89%, saved a side -18.4 bp, next day filled -34 unfilled 90",2026-12-27
+p4-q2_skip,trees 24 h, taker, unfilled taker, fees archive 10/10,to 2024-12-31,"net -12.1% dd -79%, against taker 0.0 bp a day, over class 7.5 p 0.005",2026-12-27
+p4-q2_skip,trees 24 h, A bid, 30 min, unfilled taker, fees archive 10/10,to 2024-12-31,"net -44.2% dd -89%, against taker -12.5 bp a day, over class -5.0 p 0.954",2026-12-27
+p4-q2_skip,trees 24 h, A bid, 30 min, unfilled dropped, fees archive 10/10,to 2024-12-31,"net -35.0% dd -84%, against taker -9.7 bp a day, over class 3.3 p 0.092",2026-12-27
+p4-q2_skip,trees 24 h, B bid, 2 h, unfilled taker, fees archive 10/10,to 2024-12-31,"net -46.9% dd -90%, against taker -13.7 bp a day, over class -6.2 p 0.990",2026-12-27
+p4-q2_skip,trees 24 h, B bid, 2 h, unfilled dropped, fees archive 10/10,to 2024-12-31,"net -35.7% dd -84%, against taker -9.5 bp a day, over class 4.1 p 0.072",2026-12-27
+p4-q2_skip,trees 24 h, C close, 2 h, unfilled taker, fees archive 10/10,to 2024-12-31,"net -46.0% dd -90%, against taker -13.3 bp a day, over class -5.8 p 0.983",2026-12-27
+p4-q2_skip,trees 24 h, C close, 2 h, unfilled dropped, fees archive 10/10,to 2024-12-31,"net -38.3% dd -85%, against taker -10.5 bp a day, over class 2.4 p 0.196",2026-12-27
+p4-q2_skip,trees 24 h, taker, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net -42.2% dd -89%, against taker 0.0 bp a day, over class -4.0 p 0.916",2026-12-27
+p4-q2_skip,trees 24 h, A bid, 30 min, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net -54.6% dd -94%, against taker -6.6 bp a day, over class -10.6 p 1.000",2026-12-27
+p4-q2_skip,trees 24 h, A bid, 30 min, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net -41.4% dd -87%, against taker -1.1 bp a day, over class 0.5 p 0.417",2026-12-27
+p4-q2_skip,trees 24 h, B bid, 2 h, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net -55.5% dd -94%, against taker -7.1 bp a day, over class -11.1 p 1.000",2026-12-27
+p4-q2_skip,trees 24 h, B bid, 2 h, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net -42.9% dd -88%, against taker -1.2 bp a day, over class 0.9 p 0.371",2026-12-27
+p4-q2_skip,trees 24 h, C close, 2 h, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net -54.4% dd -94%, against taker -6.5 bp a day, over class -10.4 p 1.000",2026-12-27
+p4-q2_skip,trees 24 h, C close, 2 h, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net -45.3% dd -89%, against taker -2.3 bp a day, over class -0.9 p 0.619",2026-12-27
+p4-q2_skip,trend 28 days, taker, unfilled taker, fees archive 10/10,to 2024-12-31,"net 24.3% dd -35%, against taker 0.0 bp a day",2026-12-27
+p4-q2_skip,trend 28 days, A bid, 30 min, unfilled taker, fees archive 10/10,to 2024-12-31,"net 18.7% dd -39%, against taker -1.3 bp a day",2026-12-27
+p4-q2_skip,trend 28 days, A bid, 30 min, unfilled dropped, fees archive 10/10,to 2024-12-31,"net 20.8% dd -41%, against taker -0.8 bp a day",2026-12-27
+p4-q2_skip,trend 28 days, B bid, 2 h, unfilled taker, fees archive 10/10,to 2024-12-31,"net 19.4% dd -39%, against taker -1.1 bp a day",2026-12-27
+p4-q2_skip,trend 28 days, B bid, 2 h, unfilled dropped, fees archive 10/10,to 2024-12-31,"net 22.3% dd -38%, against taker -0.4 bp a day",2026-12-27
+p4-q2_skip,trend 28 days, C close, 2 h, unfilled taker, fees archive 10/10,to 2024-12-31,"net 19.2% dd -39%, against taker -1.1 bp a day",2026-12-27
+p4-q2_skip,trend 28 days, C close, 2 h, unfilled dropped, fees archive 10/10,to 2024-12-31,"net 21.9% dd -39%, against taker -0.5 bp a day",2026-12-27
+p4-q2_skip,trend 28 days, taker, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net 20.0% dd -39%, against taker 0.0 bp a day",2026-12-27
+p4-q2_skip,trend 28 days, A bid, 30 min, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net 16.7% dd -41%, against taker -0.8 bp a day",2026-12-27
+p4-q2_skip,trend 28 days, A bid, 30 min, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net 19.5% dd -43%, against taker -0.1 bp a day",2026-12-27
+p4-q2_skip,trend 28 days, B bid, 2 h, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net 17.7% dd -41%, against taker -0.5 bp a day",2026-12-27
+p4-q2_skip,trend 28 days, B bid, 2 h, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net 21.0% dd -40%, against taker 0.2 bp a day",2026-12-27
+p4-q2_skip,trend 28 days, C close, 2 h, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net 17.6% dd -41%, against taker -0.6 bp a day",2026-12-27
+p4-q2_skip,trend 28 days, C close, 2 h, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net 20.6% dd -40%, against taker 0.1 bp a day",2026-12-27
+p4-q2,trees 24 h, limit A bid, 30 min, all,to 2024-12-31,"filled 88%, saved a side -4.7 bp, next day filled 1 unfilled 87",2026-12-27
+p4-q2,trees 24 h, limit A bid, 30 min, buys,to 2024-12-31,"filled 88%, saved a side -4.5 bp, next day filled 11 unfilled 92",2026-12-27
+p4-q2,trees 24 h, limit A bid, 30 min, sales,to 2024-12-31,"filled 88%, saved a side -4.9 bp, next day filled -10 unfilled 82",2026-12-27
+p4-q2,trees 24 h, limit B bid, 2 h, all,to 2024-12-31,"filled 93%, saved a side -5.6 bp, next day filled 1 unfilled 153",2026-12-27
+p4-q2,trees 24 h, limit B bid, 2 h, buys,to 2024-12-31,"filled 93%, saved a side -4.9 bp, next day filled 11 unfilled 159",2026-12-27
+p4-q2,trees 24 h, limit B bid, 2 h, sales,to 2024-12-31,"filled 93%, saved a side -6.2 bp, next day filled -10 unfilled 148",2026-12-27
+p4-q2,trees 24 h, limit C close, 2 h, all,to 2024-12-31,"filled 96%, saved a side -3.3 bp, next day filled 6 unfilled 164",2026-12-27
+p4-q2,trees 24 h, limit C close, 2 h, buys,to 2024-12-31,"filled 96%, saved a side -3.1 bp, next day filled 16 unfilled 169",2026-12-27
+p4-q2,trees 24 h, limit C close, 2 h, sales,to 2024-12-31,"filled 96%, saved a side -3.4 bp, next day filled -4 unfilled 160",2026-12-27
+p4-q2,trend 28 days, limit A bid, 30 min, all,to 2024-12-31,"filled 89%, saved a side -5.4 bp, next day filled -8 unfilled 50",2026-12-27
+p4-q2,trend 28 days, limit A bid, 30 min, buys,to 2024-12-31,"filled 90%, saved a side -5.5 bp, next day filled 11 unfilled 72",2026-12-27
+p4-q2,trend 28 days, limit A bid, 30 min, sales,to 2024-12-31,"filled 88%, saved a side -5.4 bp, next day filled -27 unfilled 31",2026-12-27
+p4-q2,trend 28 days, limit B bid, 2 h, all,to 2024-12-31,"filled 94%, saved a side -4.9 bp, next day filled -7 unfilled 83",2026-12-27
+p4-q2,trend 28 days, limit B bid, 2 h, buys,to 2024-12-31,"filled 95%, saved a side -4.3 bp, next day filled 11 unfilled 136",2026-12-27
+p4-q2,trend 28 days, limit B bid, 2 h, sales,to 2024-12-31,"filled 93%, saved a side -5.4 bp, next day filled -25 unfilled 45",2026-12-27
+p4-q2,trend 28 days, limit C close, 2 h, all,to 2024-12-31,"filled 97%, saved a side -3.2 bp, next day filled -4 unfilled 71",2026-12-27
+p4-q2,trend 28 days, limit C close, 2 h, buys,to 2024-12-31,"filled 97%, saved a side -2.8 bp, next day filled 12 unfilled 169",2026-12-27
+p4-q2,trend 28 days, limit C close, 2 h, sales,to 2024-12-31,"filled 96%, saved a side -3.7 bp, next day filled -20 unfilled -8",2026-12-27
+p4-q2,trees 24 h, taker, unfilled taker, fees archive 10/10,to 2024-12-31,"net -12.1% dd -79%, against taker 0.0 bp a day, over class 7.5 p 0.005",2026-12-27
+p4-q2,trees 24 h, A bid, 30 min, unfilled taker, fees archive 10/10,to 2024-12-31,"net -22.9% dd -81%, against taker -3.6 bp a day, over class 3.9 p 0.089",2026-12-27
+p4-q2,trees 24 h, A bid, 30 min, unfilled dropped, fees archive 10/10,to 2024-12-31,"net -18.6% dd -79%, against taker -2.8 bp a day, over class 7.9 p 0.003",2026-12-27
+p4-q2,trees 24 h, B bid, 2 h, unfilled taker, fees archive 10/10,to 2024-12-31,"net -24.8% dd -82%, against taker -4.2 bp a day, over class 3.3 p 0.128",2026-12-27
+p4-q2,trees 24 h, B bid, 2 h, unfilled dropped, fees archive 10/10,to 2024-12-31,"net -17.5% dd -79%, against taker -2.2 bp a day, over class 8.3 p 0.003",2026-12-27
+p4-q2,trees 24 h, C close, 2 h, unfilled taker, fees archive 10/10,to 2024-12-31,"net -19.8% dd -81%, against taker -2.5 bp a day, over class 5.0 p 0.046",2026-12-27
+p4-q2,trees 24 h, C close, 2 h, unfilled dropped, fees archive 10/10,to 2024-12-31,"net -16.2% dd -79%, against taker -1.6 bp a day, over class 7.7 p 0.004",2026-12-27
+p4-q2,trees 24 h, taker, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net -42.2% dd -89%, against taker 0.0 bp a day, over class -4.0 p 0.916",2026-12-27
+p4-q2,trees 24 h, A bid, 30 min, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net -35.2% dd -86%, against taker 3.1 bp a day, over class -0.9 p 0.609",2026-12-27
+p4-q2,trees 24 h, A bid, 30 min, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net -27.8% dd -82%, against taker 5.3 bp a day, over class 4.7 p 0.050",2026-12-27
+p4-q2,trees 24 h, B bid, 2 h, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net -35.9% dd -86%, against taker 2.9 bp a day, over class -1.1 p 0.644",2026-12-27
+p4-q2,trees 24 h, B bid, 2 h, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net -27.4% dd -82%, against taker 5.8 bp a day, over class 4.8 p 0.054",2026-12-27
+p4-q2,trees 24 h, C close, 2 h, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net -31.0% dd -84%, against taker 4.9 bp a day, over class 0.9 p 0.381",2026-12-27
+p4-q2,trees 24 h, C close, 2 h, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net -26.7% dd -82%, against taker 6.2 bp a day, over class 4.1 p 0.086",2026-12-27
+p4-q2,trend 28 days, taker, unfilled taker, fees archive 10/10,to 2024-12-31,"net 24.3% dd -35%, against taker 0.0 bp a day",2026-12-27
+p4-q2,trend 28 days, A bid, 30 min, unfilled taker, fees archive 10/10,to 2024-12-31,"net 22.7% dd -36%, against taker -0.3 bp a day",2026-12-27
+p4-q2,trend 28 days, A bid, 30 min, unfilled dropped, fees archive 10/10,to 2024-12-31,"net 24.2% dd -37%, against taker -0.0 bp a day",2026-12-27
+p4-q2,trend 28 days, B bid, 2 h, unfilled taker, fees archive 10/10,to 2024-12-31,"net 22.9% dd -36%, against taker -0.3 bp a day",2026-12-27
+p4-q2,trend 28 days, B bid, 2 h, unfilled dropped, fees archive 10/10,to 2024-12-31,"net 24.6% dd -36%, against taker 0.1 bp a day",2026-12-27
+p4-q2,trend 28 days, C close, 2 h, unfilled taker, fees archive 10/10,to 2024-12-31,"net 23.4% dd -35%, against taker -0.2 bp a day",2026-12-27
+p4-q2,trend 28 days, C close, 2 h, unfilled dropped, fees archive 10/10,to 2024-12-31,"net 24.4% dd -35%, against taker 0.0 bp a day",2026-12-27
+p4-q2,trend 28 days, taker, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net 20.0% dd -39%, against taker 0.0 bp a day",2026-12-27
+p4-q2,trend 28 days, A bid, 30 min, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net 21.0% dd -38%, against taker 0.2 bp a day",2026-12-27
+p4-q2,trend 28 days, A bid, 30 min, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net 22.9% dd -38%, against taker 0.6 bp a day",2026-12-27
+p4-q2,trend 28 days, B bid, 2 h, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net 21.3% dd -37%, against taker 0.3 bp a day",2026-12-27
+p4-q2,trend 28 days, B bid, 2 h, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net 23.2% dd -37%, against taker 0.7 bp a day",2026-12-27
+p4-q2,trend 28 days, C close, 2 h, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net 21.8% dd -37%, against taker 0.4 bp a day",2026-12-27
+p4-q2,trend 28 days, C close, 2 h, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net 23.0% dd -37%, against taker 0.7 bp a day",2026-12-27
+p4-q2_touch,trees 24 h, limit A bid, 30 min, all,to 2024-12-31,"filled 94%, saved a side -0.6 bp, next day filled 5 unfilled 111",2026-12-27
+p4-q2_touch,trees 24 h, limit A bid, 30 min, buys,to 2024-12-31,"filled 93%, saved a side -0.6 bp, next day filled 14 unfilled 121",2026-12-27
+p4-q2_touch,trees 24 h, limit A bid, 30 min, sales,to 2024-12-31,"filled 94%, saved a side -0.5 bp, next day filled -5 unfilled 100",2026-12-27
+p4-q2_touch,trees 24 h, limit B bid, 2 h, all,to 2024-12-31,"filled 96%, saved a side -1.0 bp, next day filled 5 unfilled 181",2026-12-27
+p4-q2_touch,trees 24 h, limit B bid, 2 h, buys,to 2024-12-31,"filled 96%, saved a side -0.8 bp, next day filled 14 unfilled 195",2026-12-27
+p4-q2_touch,trees 24 h, limit B bid, 2 h, sales,to 2024-12-31,"filled 96%, saved a side -1.2 bp, next day filled -5 unfilled 166",2026-12-27
+p4-q2_touch,trees 24 h, limit C close, 2 h, all,to 2024-12-31,"filled 99%, saved a side 0.4 bp, next day filled 9 unfilled 211",2026-12-27
+p4-q2_touch,trees 24 h, limit C close, 2 h, buys,to 2024-12-31,"filled 99%, saved a side 0.4 bp, next day filled 19 unfilled 222",2026-12-27
+p4-q2_touch,trees 24 h, limit C close, 2 h, sales,to 2024-12-31,"filled 99%, saved a side 0.4 bp, next day filled -1 unfilled 199",2026-12-27
+p4-q2_touch,trend 28 days, limit A bid, 30 min, all,to 2024-12-31,"filled 93%, saved a side -2.6 bp, next day filled -5 unfilled 38",2026-12-27
+p4-q2_touch,trend 28 days, limit A bid, 30 min, buys,to 2024-12-31,"filled 93%, saved a side -3.0 bp, next day filled 13 unfilled 64",2026-12-27
+p4-q2_touch,trend 28 days, limit A bid, 30 min, sales,to 2024-12-31,"filled 92%, saved a side -2.1 bp, next day filled -23 unfilled 14",2026-12-27
+p4-q2_touch,trend 28 days, limit B bid, 2 h, all,to 2024-12-31,"filled 96%, saved a side -1.6 bp, next day filled -4 unfilled 57",2026-12-27
+p4-q2_touch,trend 28 days, limit B bid, 2 h, buys,to 2024-12-31,"filled 97%, saved a side -1.3 bp, next day filled 13 unfilled 130",2026-12-27
+p4-q2_touch,trend 28 days, limit B bid, 2 h, sales,to 2024-12-31,"filled 96%, saved a side -2.0 bp, next day filled -21 unfilled -0",2026-12-27
+p4-q2_touch,trend 28 days, limit C close, 2 h, all,to 2024-12-31,"filled 99%, saved a side 0.3 bp, next day filled -1 unfilled -12",2026-12-27
+p4-q2_touch,trend 28 days, limit C close, 2 h, buys,to 2024-12-31,"filled 99%, saved a side 0.8 bp, next day filled 14 unfilled 307",2026-12-27
+p4-q2_touch,trend 28 days, limit C close, 2 h, sales,to 2024-12-31,"filled 98%, saved a side -0.1 bp, next day filled -16 unfilled -218",2026-12-27
+p4-q2_touch,trees 24 h, taker, unfilled taker, fees archive 10/10,to 2024-12-31,"net -12.1% dd -79%, against taker 0.0 bp a day, over class 7.5 p 0.005",2026-12-27
+p4-q2_touch,trees 24 h, A bid, 30 min, unfilled taker, fees archive 10/10,to 2024-12-31,"net -13.4% dd -79%, against taker -0.4 bp a day, over class 7.1 p 0.009",2026-12-27
+p4-q2_touch,trees 24 h, A bid, 30 min, unfilled dropped, fees archive 10/10,to 2024-12-31,"net -14.5% dd -79%, against taker -1.2 bp a day, over class 8.6 p 0.002",2026-12-27
+p4-q2_touch,trees 24 h, B bid, 2 h, unfilled taker, fees archive 10/10,to 2024-12-31,"net -14.5% dd -79%, against taker -0.8 bp a day, over class 6.7 p 0.012",2026-12-27
+p4-q2_touch,trees 24 h, B bid, 2 h, unfilled dropped, fees archive 10/10,to 2024-12-31,"net -11.2% dd -78%, against taker -0.0 bp a day, over class 9.4 p 0.001",2026-12-27
+p4-q2_touch,trees 24 h, C close, 2 h, unfilled taker, fees archive 10/10,to 2024-12-31,"net -11.1% dd -79%, against taker 0.3 bp a day, over class 7.8 p 0.004",2026-12-27
+p4-q2_touch,trees 24 h, C close, 2 h, unfilled dropped, fees archive 10/10,to 2024-12-31,"net -9.7% dd -78%, against taker 0.6 bp a day, over class 9.0 p 0.000",2026-12-27
+p4-q2_touch,trees 24 h, taker, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net -42.2% dd -89%, against taker 0.0 bp a day, over class -4.0 p 0.916",2026-12-27
+p4-q2_touch,trees 24 h, A bid, 30 min, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net -26.1% dd -82%, against taker 6.7 bp a day, over class 2.7 p 0.177",2026-12-27
+p4-q2_touch,trees 24 h, A bid, 30 min, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net -24.8% dd -81%, against taker 6.7 bp a day, over class 5.1 p 0.045",2026-12-27
+p4-q2_touch,trees 24 h, B bid, 2 h, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net -26.5% dd -82%, against taker 6.6 bp a day, over class 2.6 p 0.187",2026-12-27
+p4-q2_touch,trees 24 h, B bid, 2 h, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net -22.3% dd -80%, against taker 7.8 bp a day, over class 5.7 p 0.028",2026-12-27
+p4-q2_touch,trees 24 h, C close, 2 h, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net -23.0% dd -81%, against taker 7.8 bp a day, over class 3.9 p 0.087",2026-12-27
+p4-q2_touch,trees 24 h, C close, 2 h, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net -21.3% dd -81%, against taker 8.3 bp a day, over class 5.2 p 0.035",2026-12-27
+p4-q2_touch,trend 28 days, taker, unfilled taker, fees archive 10/10,to 2024-12-31,"net 24.3% dd -35%, against taker 0.0 bp a day",2026-12-27
+p4-q2_touch,trend 28 days, A bid, 30 min, unfilled taker, fees archive 10/10,to 2024-12-31,"net 23.6% dd -34%, against taker -0.2 bp a day",2026-12-27
+p4-q2_touch,trend 28 days, A bid, 30 min, unfilled dropped, fees archive 10/10,to 2024-12-31,"net 25.1% dd -35%, against taker 0.2 bp a day",2026-12-27
+p4-q2_touch,trend 28 days, B bid, 2 h, unfilled taker, fees archive 10/10,to 2024-12-31,"net 23.8% dd -34%, against taker -0.1 bp a day",2026-12-27
+p4-q2_touch,trend 28 days, B bid, 2 h, unfilled dropped, fees archive 10/10,to 2024-12-31,"net 25.3% dd -34%, against taker 0.2 bp a day",2026-12-27
+p4-q2_touch,trend 28 days, C close, 2 h, unfilled taker, fees archive 10/10,to 2024-12-31,"net 24.4% dd -34%, against taker 0.0 bp a day",2026-12-27
+p4-q2_touch,trend 28 days, C close, 2 h, unfilled dropped, fees archive 10/10,to 2024-12-31,"net 25.1% dd -34%, against taker 0.2 bp a day",2026-12-27
+p4-q2_touch,trend 28 days, taker, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net 20.0% dd -39%, against taker 0.0 bp a day",2026-12-27
+p4-q2_touch,trend 28 days, A bid, 30 min, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net 21.9% dd -36%, against taker 0.4 bp a day",2026-12-27
+p4-q2_touch,trend 28 days, A bid, 30 min, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net 23.7% dd -37%, against taker 0.8 bp a day",2026-12-27
+p4-q2_touch,trend 28 days, B bid, 2 h, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net 22.3% dd -36%, against taker 0.5 bp a day",2026-12-27
+p4-q2_touch,trend 28 days, B bid, 2 h, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net 23.9% dd -36%, against taker 0.9 bp a day",2026-12-27
+p4-q2_touch,trend 28 days, C close, 2 h, unfilled taker, fees Alpaca 15/25,to 2024-12-31,"net 22.9% dd -36%, against taker 0.6 bp a day",2026-12-27
+p4-q2_touch,trend 28 days, C close, 2 h, unfilled dropped, fees Alpaca 15/25,to 2024-12-31,"net 23.7% dd -36%, against taker 0.8 bp a day",2026-12-27
+p4-check,M1 best 20: as tested,2022..2024,"10.8 bp (5.7 to 16.1); alpha on its basket 10.8 bp t 3.8, beta 0.97",2026-12-27
+p4-check,M1 best 20: without the best month; months up,2022..2024,"9.9 bp; 72%",2026-12-27
+p4-check,M1 best 20: traded 5 hours after the decision,2022..2024,"8.1 bp p 0.002",2026-12-27
+p4-check,M1 best 20: traded 25 hours after the decision,2022..2024,"2.3 bp p 0.193",2026-12-27
+p4-check,M1 best 20: 25 bp a side,2022..2024,"2.1 bp p 0.218; return -29.6%",2026-12-27
+p4-check,M1 best 20: ten starts, 2022-01 to 2024-04,2022..2024,"return at least Bitcoin's in 2, loss at most two thirds in 0, both in 0",2026-12-27
+p4-check,M1 best 20: forecasts moved in time, 100 trials,2022..2024,"mean -2.8 bp, best 2.8, as good in 0%",2026-12-27
+p4-check,M1 avoid 20: as tested,2022..2024,"8.7 bp (5.0 to 12.8); alpha on its basket 8.7 bp t 4.3, beta 0.99",2026-12-27
+p4-check,M1 avoid 20: without the best month; months up,2022..2024,"7.9 bp; 78%",2026-12-27
+p4-check,M1 avoid 20: traded 5 hours after the decision,2022..2024,"7.1 bp p 0.000",2026-12-27
+p4-check,M1 avoid 20: traded 25 hours after the decision,2022..2024,"3.2 bp p 0.050",2026-12-27
+p4-check,M1 avoid 20: 25 bp a side,2022..2024,"2.2 bp p 0.133; return -29.5%",2026-12-27
+p4-check,M1 avoid 20: ten starts, 2022-01 to 2024-04,2022..2024,"return at least Bitcoin's in 0, loss at most two thirds in 0, both in 0",2026-12-27
+p4-check,M1 avoid 20: forecasts moved in time, 100 trials,2022..2024,"mean -6.2 bp, best -1.3, as good in 0%",2026-12-27
+p4-check,M1 avoid 10: as tested,2022..2024,"6.5 bp (2.0 to 11.2); alpha on its basket 6.6 bp t 2.6, beta 0.97",2026-12-27
+p4-check,M1 avoid 10: without the best month; months up,2022..2024,"5.4 bp; 64%",2026-12-27
+p4-check,M1 avoid 10: traded 5 hours after the decision,2022..2024,"5.2 bp p 0.015",2026-12-27
+p4-check,M1 avoid 10: traded 25 hours after the decision,2022..2024,"3.7 bp p 0.074",2026-12-27
+p4-check,M1 avoid 10: 25 bp a side,2022..2024,"1.0 bp p 0.343; return -13.1%",2026-12-27
+p4-check,M1 avoid 10: ten starts, 2022-01 to 2024-04,2022..2024,"return at least Bitcoin's in 7, loss at most two thirds in 0, both in 0",2026-12-27
+p4-check,M1 swap 10: as tested,2022..2024,"2.5 bp (0.3 to 4.8); alpha on its basket 2.6 bp t 2.0, beta 0.99",2026-12-27
+p4-check,M1 swap 10: without the best month; months up,2022..2024,"1.9 bp; 61%",2026-12-27
+p4-check,M1 swap 10: traded 5 hours after the decision,2022..2024,"1.8 bp p 0.042",2026-12-27
+p4-check,M1 swap 10: traded 25 hours after the decision,2022..2024,"0.3 bp p 0.375",2026-12-27
+p4-check,M1 swap 10: 25 bp a side,2022..2024,"0.2 bp p 0.449; return 14.8%",2026-12-27
+p4-check,M1 swap 10: ten starts, 2022-01 to 2024-04,2022..2024,"return at least Bitcoin's in 10, loss at most two thirds in 0, both in 0",2026-12-27
+p4-check,M1 swap 10, ten starts, costs x1, margins,2022..2024,"25.8%/25.7% 34.2%/29.9% 96.5%/85.4% 112.7%/100.9% 154.4%/137.7% 113.5%/97.0% 140.6%/110.7% 221.3%/169.8% 134.1%/120.9% 64.4%/43.5%",2026-12-27
+p4-check,M1 swap 10, ten starts, costs x2, margins,2022..2024,"17.3%/25.7% 25.2%/29.9% 83.2%/85.4% 98.2%/100.9% 137.2%/137.7% 98.5%/97.0% 123.3%/110.7% 199.0%/169.8% 118.1%/120.9% 52.6%/43.5%",2026-12-27
+p4-check,control 70/30 of 10, ten starts,2022..2024,"14.8% 21.5% 76.2% 86.2% 124.7% 86.4% 108.8% 168.4% 111.4% 44.7%",2026-12-27
+p4-check,M1 swap 10 against Bitcoin,2022..2024,"without best month -0.3 bp a day (2024-11); alpha on Bitcoin 0.2 bp t 0.1 beta 1.03; dd from starts -70%/-67% -67%/-66% -35%/-35% -31%/-26% -31%/-26% -31%/-26% -31%/-26% -31%/-26% -31%/-26% -31%/-25%",2026-12-27
+p4-q3,gated best third costs x1,2022..2024,"net 15.7% dd -58% flat 56 d owner False; against its basket 7.9 bp a day (3.6 to 12.4) p 0.000",2026-12-27
+p4-q3,Bitcoin held costs x1,2022..2024,"net 25.7% dd -67% flat 0 d owner False",2026-12-27
+p4-q3,Bitcoin, same gate costs x1,2022..2024,"net 19.8% dd -44% flat 56 d owner False",2026-12-27
+p4-q3,20 largest, same gate costs x1,2022..2024,"net -13.7% dd -69% flat 56 d owner False",2026-12-27
+p4-q3,best third, no gate costs x1,2022..2024,"net -0.4% dd -81% flat 0 d owner False; against its basket 10.8 bp a day (5.7 to 16.1) p 0.000",2026-12-27
+p4-q3,neighbour: 10 coins costs x1,2022..2024,"net 45.3% dd -49% flat 56 d owner False; against its basket 7.3 bp a day (1.4 to 14.0) p 0.008",2026-12-27
+p4-q3,neighbour: best quarter costs x1,2022..2024,"net 16.2% dd -61% flat 56 d owner False; against its basket 8.0 bp a day (2.5 to 13.6) p 0.002",2026-12-27
+p4-q3,neighbour: 21 days costs x1,2022..2024,"net 3.2% dd -63% flat 49 d owner False; against its basket 7.6 bp a day (3.0 to 12.3) p 0.001",2026-12-27
+p4-q3,neighbour: 56 days costs x1,2022..2024,"net 19.8% dd -61% flat 94 d owner False; against its basket 6.8 bp a day (2.7 to 11.2) p 0.001",2026-12-27
+p4-q3,gated best third costs x2,2022..2024,"net -2.0% dd -66% flat 56 d owner False; against its basket 4.6 bp a day (0.6 to 8.9) p 0.015",2026-12-27
+p4-q3,Bitcoin held costs x2,2022..2024,"net 25.7% dd -67% flat 0 d owner False",2026-12-27
+p4-q3,Bitcoin, same gate costs x2,2022..2024,"net 16.1% dd -45% flat 56 d owner False",2026-12-27
+p4-q3,20 largest, same gate costs x2,2022..2024,"net -17.6% dd -71% flat 56 d owner False",2026-12-27
+p4-q3,best third, no gate costs x2,2022..2024,"net -24.4% dd -85% flat 0 d owner False; against its basket 3.9 bp a day (-1.3 to 9.2) p 0.071",2026-12-27
+p4-q3,neighbour: 10 coins costs x2,2022..2024,"net 23.9% dd -59% flat 56 d owner False; against its basket 4.1 bp a day (-1.7 to 10.4) p 0.088",2026-12-27
+p4-q3,neighbour: best quarter costs x2,2022..2024,"net -0.4% dd -68% flat 56 d owner False; against its basket 5.0 bp a day (-0.3 to 10.4) p 0.032",2026-12-27
+p4-q3,neighbour: 21 days costs x2,2022..2024,"net -12.6% dd -67% flat 49 d owner False; against its basket 4.4 bp a day (0.1 to 8.9) p 0.022",2026-12-27
+p4-q3,neighbour: 56 days costs x2,2022..2024,"net 2.3% dd -65% flat 94 d owner False; against its basket 3.4 bp a day (-0.3 to 7.4) p 0.035",2026-12-27
+p4-q3,third pass's own book of rule a from 2022-01,2022..2024,"net 21.1% dd -44% trips 15 flat 56",2026-12-27
