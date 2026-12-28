@@ -220,6 +220,8 @@ def test_climax_brings_back_early(slow_bear):
 
 @pytest.mark.parametrize("name", names())
 def test_no_tool_knows_the_future(name):
+    if name == "logit":
+        pytest.importorskip("sklearn")  # not installed on the build machine
     d = walk(2100, 11)
     full = state(name, d)
     for t in (700, 1337, 1849):
@@ -232,6 +234,8 @@ def test_no_tool_knows_the_future(name):
 
 @pytest.mark.parametrize("name", names())
 def test_other_later_prices_change_nothing_held_before(name):
+    if name == "logit":
+        pytest.importorskip("sklearn")  # not installed on the build machine
     d = walk(1900, 12)
     t = 1500
     z = walk(1900, 13)
@@ -334,6 +338,7 @@ def test_perfect_foresight_and_holding_are_the_ends_of_the_scale():
 
 
 def test_every_setting_has_a_reason_and_neighbours_run():
+    pytest.importorskip("sklearn")  # the learned tool needs it; not installed on the build machine
     d = walk(1300, 20)
     for n, t in SETTINGS["tools"].items():
         assert len(t["why"]) > 20, n
@@ -344,6 +349,7 @@ def test_every_setting_has_a_reason_and_neighbours_run():
 
 
 def test_the_library_is_fast():
+    pytest.importorskip("sklearn")  # the learned tool needs it; not installed on the build machine
     d = walk(7560, 21)
     t, cache = time.time(), {}
     for n in names():
