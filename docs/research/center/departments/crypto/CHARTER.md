@@ -30,6 +30,9 @@ Then:
 
 ## Data
 
+**Binance first (owner, 28 December 2026):** Binance is the source for every coin analysis, for history and for running books, because it is the largest exchange. Other exchanges only where a comparison or the idea itself needs them; the plan
+then says why. Its live interface refuses some servers and is not worked around: use the public archive (`data.binance.vision`, files of the day before).
+
 `ext/crypto_archive` (development to 31 December 2024), `ext/coin_exchanges`. **2025 and 2026 are spent** for trend, eight cross-coin signals, demand by region, carry and options.
 Traps: token swaps, thin coins, living pairs only on Upbit, fees of the exchange the owner uses (4.5 to 25 bp a side). DefiLlama's terms are not settled.
 
