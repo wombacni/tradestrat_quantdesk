@@ -15,7 +15,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "week_rank"))
 import wr_figures as wf  # noqa: E402
 import wr_settings  # noqa: E402,F401
 from crypto_base import readings as rd  # noqa: E402
-from tests_crypto_models.features import ranks  # noqa: E402
 from tests_crypto_models.search import correlation  # noqa: E402
 
 W = Path(sys.argv[1])
@@ -173,3 +172,14 @@ x["fsum"] = np.asarray(flat)[dl["part"] == q]
 x["fund"] = (g["funding"] / E)[dl["part"] == q]
 print(sw.loc[big].round(1).to_string())
 print(top1, x.sort_values("gain").iloc[[0, 1, 2, -3, -2, -1]][["name", "units", "entry_price", "exit_price", "why", "gain", "fund", "fsum"]].to_string())
+print("== the parts whose gap is not funding: what the engine made of a coin against its published outcome")
+for day in ("2022-04-01", "2022-06-10", "2022-06-11"):
+    q = int(np.flatnonzero(gap.index == day)[0])
+    x = dl[dl["part"] == q]
+    gain_ = pd.Series((g[dl["part"] == q].sum(axis=1) / (np.abs(x["units"]) * x["entry_price"])).to_numpy(), x["coin"].to_numpy(int)).groupby(level=0).sum()
+    for side, sign in (("top", 1), ("low", -1)):
+        for j in np.flatnonzero(u[side][d0[q]]):
+            k = u["pick"][d0[q], j]
+            own_, pub = gain_.get(k, np.nan), sign * fu[d0[q], j]
+            if not abs(own_ - pub) < .03:
+                print("  ", day, side, b.names[k], "engine", round(float(own_), 3), "published", round(float(pub), 3), x.loc[x["coin"] == k, "why"].tolist(), "entry, exit row", x.loc[x["coin"] == k, ["entry", "exit"]].to_numpy().tolist())

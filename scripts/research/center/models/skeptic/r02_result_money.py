@@ -194,3 +194,6 @@ bm = sh(x["main"][i].reshape(N, -1))
 for c in ("60 largest", "monthly fits", "cap alone", "rest book", "known part", "trees alone", "safe form"):
     v = sh(x[c][i].reshape(N, -1)) - bm
     print(f"   {c} less main: {sh(nets[c].to_numpy()) - sh(nets['main'].to_numpy()):+.2f}, error {v.std():.2f}, share above zero {np.mean(v > 0):.2f}")
+four = np.isin(asset, ["TRB", "LOOM", "UNFI", "BLZ"])
+autumn = (idx >= "2023-09-01") & (idx <= "2023-10-31")
+print("funding of TRB, LOOM, UNFI, BLZ", round(fu[:, :, four].sum() * yr, 3), "of it September and October 2023", round(fu[autumn][:, :, four].sum() * yr, 3), "; all coins in these two months", round(fu[autumn].sum() * yr, 3))
