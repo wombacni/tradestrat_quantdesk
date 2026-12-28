@@ -1,0 +1,28 @@
+id: ma_cheap_winners_fund
+department: masters
+title: The cheap winners of James O'Shaughnessy, as two audited funds have bought them since 1996 and 2003
+thesis: >-
+  Once a year buy, in equal parts, the 50 US stocks above 175 million dollars (or the 30 between 1 and 10 billion) with the highest price rise over twelve months, among those that cost less than 1.5 times
+  their yearly sales, earned more than the year before and rose over three and six months. Cheap and already rising companies are still doubted when they recover.
+who_pays: >-
+  Holders who sell a recovering company too early because they remember its bad years, and funds that may not hold an unloved name. Plausible and published for value and for momentum; nobody has shown it for this
+  formula.
+source: >-
+  Fund pages, read 28 December 2026: https://www.hennessyfunds.com/funds/cornerstone-growth and https://www.hennessyfunds.com/funds/cornerstone-midcap (formula, all calendar years, returns to 30 November 2026;
+  as answers of the fetch tool, one table checked by compounding it). SEC holdings reports of both funds in the store (names only). NOT read: the book "What Works on Wall Street", the prospectus.
+  The house sells the funds.
+nearest: [search_us_stocks, x_rs_smid_map, mo_narrow_or_wide]
+new: >-
+  Money that really followed a written stock formula for 29 and 22 years, net of all costs: the desk has no other such record. In the search the mix of quality, value and momentum (US05) and small winners
+  (SW14) were looked at on 2017 to 2021 only; the sales limit on winners and the yearly renewal were not.
+data: >-
+  us_panel with dead names from 2016, filings from 2009, both funds' lists for 28 quarter ends from October 2019. Independent bets: 30 to 50 names, chosen once a year, in truth about one bet on a style a year.
+  After fees the Growth fund led small companies by 1.8 points a year (29 years, t 0.9) and the S&P 500 by 0.1; the Mid Cap 30 led mid caps by 1.4 (22 years, t 0.6) and the S&P 500 by 1.0. Before the fee of
+  1.3 points that is about 3 over their size group. Half of it off, because these are two survivors of one house: 1.5 to expect. Visible: 5.4 to 6.4 with the full life of the funds, 13 in the unread
+  years 2022 to 2026. Worst calendar year -43.7% (2008). Unread by the desk: S&P 400 and 600 from 2022.
+status: rejected
+decision: >-
+  Thirty years of real money made what the S&P 500 made (9.4% against 10.1% a year since 1996; 11.3% against 10.9% since 2003). One choice a year cannot be judged on five unread
+  years (13 points needed, 1.5 expected). Reopen only as a building block of a rule with many more bets.
+kb:
+date: 2026-12-28

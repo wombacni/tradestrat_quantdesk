@@ -1,0 +1,25 @@
+id: ma_calm_profit_loan
+department: masters
+title: Calm and profitable large companies held with a loan of one and a half times ("Buffett's Alpha")
+thesis: >-
+  Each month hold the calmest and most profitable large US companies with 1.5 dollars of stock for each dollar of own money. Unborrowed such a book earns about the index with less swing; the loan turns the
+  spare risk into return.
+who_pays: >-
+  Investors who may not or will not borrow and buy wild stocks instead to get a high return. They bid those up and leave calm ones cheap; the ban on borrowing in funds and pensions lasts.
+source: >-
+  Frazzini, Kabiller, Pedersen, "Buffett's Alpha", draft of 21 November 2013, http://docs.lhpedersen.com/BuffettsAlpha.pdf (scout: full, tables 1 to 5; lead: the scout's copy of tables 2 and 4 only; the
+  authors work for AQR, which sells such funds). Against: Novy-Marx, "Understanding Defensive Equity", 2016, and Novy-Marx, Velikov, "Betting Against Betting Against Beta", 2018 version
+  (scout: excerpts).
+nearest: [x_factor_themes_other, search_us_stocks, turning_point_lev, idea_w2_14]
+new: The loan. The desk knows the unborrowed book (US23, US16) as a calmer way to earn the index; it borrowed against timing rules only.
+data: >-
+  Published portfolios (ext/french) 1963 to 2021, known to the desk; US stocks daily. One bet on a style, decided monthly; far fewer than twelve independent bets a year. On the desk's record for the published
+  book of 1976 to 2021 (13.0% against 12.4%, alpha 1.8, t 3.7) a loan at one point over T-bills gives about 17% a year, of which 2.4 points are more than the index held with the same market exposure; the
+  largest loss grows from 38% to roughly 55%. Half off for publication: 1 point to expect, 2 visible. Since 2013 no sign: Berkshire level with the S&P 500 to 2025, calm funds 5.2% against 13.8% a year in the
+  last five years (search excerpt). In the paper the unborrowed long book led the market by 0.9 points before costs and trailed in four of seven periods.
+status: rejected
+decision: >-
+  About one point a year beyond the same market exposure, two needed to see it; the rest of the 17% is borrowed market with a loss of about 55%. An allocation choice, not a new
+  strategy.
+kb:
+date: 2026-12-28

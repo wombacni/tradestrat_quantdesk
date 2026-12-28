@@ -31,9 +31,17 @@ rounds:
   started: '2026-12-28T19:37:11+00:00'
 - id: masters-r01
   department: masters
-  stage: scouting
+  stage: closed
   started: '2026-12-28T20:09:21+00:00'
+  outcome: useful_negative
+  feedback: No published rule of a known investor promises a high return that can still be collected and proven;
+    next only sources with code, costs and many bets.
+  closed: '2026-12-28T20:37:22+00:00'
 - id: events_flow-r01
   department: events_flow
   stage: scouting
   started: '2026-12-28T20:20:53+00:00'
+- id: models-r02
+  department: models
+  stage: scouting
+  started: '2026-12-28T20:37:22+00:00'

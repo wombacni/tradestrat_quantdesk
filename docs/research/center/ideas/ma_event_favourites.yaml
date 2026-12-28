@@ -1,0 +1,24 @@
+id: ma_event_favourites
+department: masters
+title: Resting orders for the favourite in event contracts (Kalshi, Polymarket), held to settlement
+thesis: >-
+  The find of the racetrack mathematicians, that the crowd overpays for long shots, on event contracts: rest a buy order at 70 to 95 cents one to four days before the end, one position an event, and hold it.
+who_pays: Amateurs who buy cheap long shots and trade at once. Contracts at 1 to 10 cents lost takers about 73% of their stake after fees (read off a graph).
+source: >-
+  Buergi, Deng, Whelan, "Makers and Takers", CESifo working paper 12122, 2025, https://www.ifo.de/DocDL/cesifo1_wp12122.pdf (scout, tables and text; not opened by the lead); further studies in
+  notes/masters-r01_betting.md.
+nearest: [search_events]
+new: >-
+  A market and a payer the desk never tested. Not a new thought: the review of December 2026 left prediction markets out because the German regulator bars taking part (DECISION.md, section on what is not
+  pursued), and the hand-over notes that Kalshi forbids collecting its data.
+data: >-
+  Not in the store. Kalshi forbids storing its data, Polymarket forbids automated collection and trading from Germany. One open set exists (Hugging Face, vgregoire/polymarket-users, 119 GB, 2022 to
+  March 2026); using that site means accepting its terms, so the owner would decide. About 1,000 separate events a year, fewer independent. Published gain 1.9% a contract after the fees of 2021 to 2025 for resting
+  buyers at 50 cents and more; on Polymarket 0.3 to 0.8% before fees at 90 cents and more. With a spread of about 33% a bet, 1,000 independent bets show 2.9% and 3,000 show 1.7%, if every order were filled.
+  Whether a small resting order is filled at all is unknown. Small gains against a total loss a bet, not a high return.
+status: rejected
+decision: >-
+  Data and access need the owner's acceptance of terms, the desk had left the market out in December 2026, and what is hoped for (1 to 2% a bet) is about what could be seen. His
+  decision, not a research question now.
+kb:
+date: 2026-12-28
