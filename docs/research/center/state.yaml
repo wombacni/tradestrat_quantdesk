@@ -1,5 +1,5 @@
-# Written by scripts/research_center.py (start, stage, close). The head of research changes
-# `parallel` and `queue` by hand. Guide: docs/research/center/README.md
+# Written by scripts/research_center.py (start, stage, close). The head of research
+# changes `parallel` and `queue` by hand. Guide: docs/research/center/README.md
 parallel: 2
 queue:
 - momentum
@@ -8,4 +8,12 @@ queue:
 - events_flow
 - models
 - cross_asset
-rounds: []
+rounds:
+- id: momentum-r01
+  department: momentum
+  stage: scouting
+  started: '2026-12-28T18:06:56+00:00'
+- id: models-r01
+  department: models
+  stage: scouting
+  started: '2026-12-28T18:06:56+00:00'

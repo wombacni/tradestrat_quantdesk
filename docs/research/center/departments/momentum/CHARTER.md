@@ -15,7 +15,8 @@
 
 1. **Concentration.** Why does a book of three to ten leaders do better than a tenth of the market, and is it payment for a risk that can be named? Test it where nobody looked: published
    industry and country portfolios, other regions, the older decades.
-2. **Settings that adapt:** look-back, number of names and holding time re-estimated from past data only, against the fixed rule and against an average over all settings.
+2. **Settings that adapt** are measured by `models` in its first round (head, 28 December 2026), so that two teams do not count the same trials. Here they enter only as the second form of a rule that is
+   tested anyway (handbook, section 5).
 3. **Crash behaviour:** what the literature knows about momentum crashes that is not one of the rules tried here.
 
 ## Data

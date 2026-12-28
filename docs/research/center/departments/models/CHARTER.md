@@ -10,8 +10,9 @@
 
 ## Current direction
 
-1. **Learn the decision, not the forecast:** weights with costs, bands and risk inside the objective, against the same signals with a fixed rule.
-2. **When does re-estimation help at all?** One clean measurement across the desk's existing rules: fixed settings, yearly choice, average of all settings, shrunk choice. This serves every department.
+1. **First (head, 28 December 2026): when does re-estimation help at all?** One clean measurement across many simple rules, markets and decades: fixed settings, yearly choice from past data, average of all
+   settings, shrunk choice. The answer is a paired difference, not a strategy, and serves every department. Momentum's look-back, number of names and holding time belong to it.
+2. **Learn the decision, not the forecast:** weights with costs, bands and risk inside the objective, against the same signals with a fixed rule.
 3. **Few inputs, strong priors:** combinations of three to ten signals that each have a reason. No new search over hundreds.
 
 ## Data and traps
