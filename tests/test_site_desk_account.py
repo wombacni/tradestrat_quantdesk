@@ -126,3 +126,23 @@ def test_a_symbol_nobody_knows_brings_up_what_was_meant(tmp_path):
        ["Bitcoin", "coin"]]
         .map((a) => D.guesses(...a).map((g) => g.symbol)))""")
     assert got == [["NVDA"], ["NVDA"], ["MSFT"], ["NVDA"], [], [], [], [], ["BTC"]]
+
+
+def test_a_trade_on_its_way_shows_until_a_build_has_dealt_with_it(tmp_path):
+    text = ("id,time,symbol,kind,side,usd\n90,2026-12-28T18:48:29Z,NVDIA,stock,buy,2500\n"
+            "95,2026-12-28T19:40:49Z,TPR,stock,buy,1000\n96,2026-12-28T19:50:00Z,BRK-B,stock,buy,500")
+    at = "Date.parse('2026-12-28T19:49:40Z')"
+    got = data(tmp_path, f"""await import("./desk-account-sent.js").then((S) => {{
+      const list = S.parseOrders({json.dumps(text)}), now = {at} + 60e3;
+      const sent = (symbol, usd, at) => ({{ symbol, kind: "stock", side: "buy", usd, at }});
+      const see = (book, mine = []) =>
+        S.onTheWay(book, list, mine, now).map((t) => [t.symbol, t.stage]);
+      return [list.length, S.parseOrders("<html>").length,
+        see({{ orders_done: ["90"], waiting: [{{ id: "95" }}] }}),
+        see({{ orders_done: ["90", "95", "96"] }}, [sent("BRK.B", "500", {at})]),
+        see({{ orders_done: ["90", "95", "96"] }},
+          [sent("KO", "100", {at}), sent("PG", "100", {at} - 3e6)]),
+        see({{ orders_done: ["90", "95", "96"] }}, [sent("TPR", "1000", {at})]),
+        see({{}})];
+    }})""")
+    assert got == [3, 0, [["BRK-B", "taken"]], [], [["KO", "sent"]], [["TPR", "sent"]], []]

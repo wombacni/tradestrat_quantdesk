@@ -343,11 +343,11 @@ Top-level fields:
   `fallback` and `roll_suspected`.
 - **Header:** the overall as-of ("Updated ...") in the top bar.
 
-## 4. Scheduling (`.github/workflows/pages.yml`)
+## 4. Scheduling (`.github/workflows/market-data.yml`, `pages.yml`)
 
 | Trigger | Cron (UTC) | Mode | Credits |
 |---|---|---|---|
-| Intraday | `7,37 6-21 * * 1-5` | `intraday`: planner fetches only stale items of open markets; 06:07 also finalises TD EOD | as section 2 |
+| Intraday (`market-data.yml`, then a build) | `7,37 6-21 * * 1-5` | `intraday`: planner fetches only stale items of open markets; 06:07 also finalises TD EOD | as section 2 |
 | Close | `30 22 * * 1-5` (keep; update the `CLOSE_RUN` comparison) | `close`: final quotes, full Yahoo history, official yields, deviations roll-up, metrics history, paper book | ETF post-close already done |
 | Push to main, `workflow_dispatch` | | `cache-only` (zero credits) unless the dispatch input `refresh: true` | 0 |
 | Smoke test (WP0) | `workflow_dispatch` only, separate workflow | `smoke` | ≤ 24 |

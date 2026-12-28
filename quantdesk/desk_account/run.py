@@ -184,7 +184,11 @@ def view_book(e: Engine, k: str) -> dict:
         "next": next_step(cfg, st.done.get(k, ""), e.now),
         "costs": _r(b.costs, 2), "funding": _r(b.funding, 2), "n_trades": b.n_trades,
         "positions": rows, "trades": shown,
-        "waiting": e.waiting if cfg["type"] == "own" else []}
+        "waiting": e.waiting if cfg["type"] == "own" else [],
+        # own trades this run has dealt with, booked or refused: what the list on GitHub holds
+        # beyond them is still on its way (site/assets/desk-account-sent.js)
+        **({"orders_done": sorted(filter(None, st.done.get(k, "").split(",")))}
+           if cfg["type"] == "own" else {})}
 
 
 def view(e: Engine) -> dict:

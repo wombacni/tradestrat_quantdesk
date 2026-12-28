@@ -13,10 +13,9 @@ def load():
 def test_crons_and_close_run_string():
     doc = load()
     crons = [s["cron"] for s in doc[True]["schedule"]]       # PyYAML reads `on:` as True
-    assert crons == ["7,37 6-21 * * 1-5", "30 22 * * 1-5"]
+    assert crons == ["30 22 * * 1-5"]                        # the rest: market-data.yml
     text = WF.read_text()
     assert "github.event.schedule == '30 22 * * 1-5'" in text      # CLOSE_RUN matches the cron
-    assert "github.event.schedule == '7,37 6-21 * * 1-5'" in text
     inputs = doc[True]["workflow_dispatch"]["inputs"]
     assert inputs["refresh"]["default"] is False                    # dispatch spends nothing by default
     assert inputs["close"]["default"] is False and "inputs.close == 'true'" in text
@@ -32,6 +31,26 @@ def test_data_secrets_on_exactly_one_step():
     for name, job in load()["jobs"].items():
         if name != "build":
             assert not any(k in str(job) for k in DATA_SECRETS)
+
+
+def test_market_data_come_from_a_workflow_that_blocks_no_build():
+    doc = yaml.safe_load(Path(".github/workflows/market-data.yml").read_text())
+    assert [s["cron"] for s in doc[True]["schedule"]] == ["7,37 6-21 * * 1-5"]
+    assert doc["concurrency"]["group"] not in (load()["concurrency"]["group"], "market-clock")
+    steps = doc["jobs"]["fetch"]["steps"]
+    names = [s.get("name") for s in steps]
+    with_secret = [s["name"] for s in steps if any(k in str(s) for k in DATA_SECRETS)]
+    assert with_secret == ["Fetch market data"]
+    fetch = steps[names.index("Fetch market data")]
+    assert "quantdesk.feeds.run --mode intraday" in fetch["run"]
+    # restored, fetched, saved, and only then the build, which reads the branch
+    order = ["Restore market cache", "Fetch market data", "Save market cache",
+             "Start the site's build"]
+    assert [n for n in names if n in order] == order
+    start = steps[-1]
+    assert start["run"] == "bash scripts/start_build.sh" and start["if"] == "always()"
+    text = Path("scripts/start_build.sh").read_text()
+    assert "gh workflow run pages.yml --ref main -f coins=true" in text and "pending" in text
 
 
 def test_timeout_noop_and_no_trace():
@@ -63,7 +82,9 @@ def test_sector_radar_step():
     assert step["env"] == {"MODE": "${{ steps.mode.outputs.mode }}"}
     # the snapshot takes every file of the cache folder, the radar included
     save = steps[names.index("Save market cache")]
-    assert save["working-directory"] == "history/market_cache" and "git add -A" in save["run"]
+    assert save["run"] == "bash scripts/save_market_cache.sh"
+    script = Path("scripts/save_market_cache.sh").read_text()
+    assert "cd history/market_cache\n" in script and "git add -A" in script
     assert steps[names.index("Restore market cache")]["with"]["path"] == "history/market_cache"
 
 

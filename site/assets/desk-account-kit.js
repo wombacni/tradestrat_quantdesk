@@ -100,7 +100,7 @@ export function tradeRow(t, { note = "" } = {}) {
 export const tradeDay = (t) => dLong(homeDay(t.time));
 
 /** A trade that waits for its price. */
-export const waitingRow = (t) => `<li class="dk-row"><div class="dk-sum dk-t"><span class="dk-id"><b><span class="dk-side">${t.side === "buy" ? "Buy" : t.side === "close" ? "Close" : "Sell"}</span> <span class="mono">${esc(t.symbol)}</span></b><small>sent ${esc(whenText(t.time))}</small></span>${pair(Number(t.usd) > 0 ? fUsd(Number(t.usd)) : "all of it", "waiting")}</div></li>`;
+export const waitingRow = (t) => `<li class="dk-row"><div class="dk-sum dk-t"><span class="dk-id"><b><span class="dk-side">${t.side === "buy" ? "Buy" : t.side === "close" ? "Close" : "Sell"}</span> <span class="mono">${esc(t.symbol)}</span></b><small>sent ${esc(whenText(t.time))}</small></span>${pair(Number(t.usd) > 0 ? fUsd(Number(t.usd)) : "all of it", t.stage === "sent" ? "tap Create on GitHub" : t.stage === "taken" ? "taken, being booked" : "waiting")}</div></li>`;
 
 // ------------------------------------------------------------------ lists
 /**

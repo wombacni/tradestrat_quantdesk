@@ -44,6 +44,11 @@ price and is closed at it after five days. Bitget keeps about 60 days of hourly 
 The page cannot store anything, so "Send" opens a prefilled GitHub issue; the owner taps "Create". `desk-trade.yml` takes issues of the repository's owner whose title begins with "Desk trade", reads four lines strictly (`symbol`, `kind`, `side`, `usd`), adds them to `history/desk/own_orders.csv`, answers, closes the issue and starts a run.
 Coins are booked at the next run, stocks at the first run with an open market. A sale without a position is a short sale. Refused: unknown symbols, more than the book's money, closing nothing. **The repository is public, so these trades are public.**
 
+**On its way.** From the press on Send until a build has dealt with it, a trade stands among the waiting ones of the own book: first as sent from this
+browser (ten minutes at most, in case "Create" was never tapped), then as taken, read from the public list of own trades on GitHub
+(`site/assets/desk-account-sent.js`; without a login, at most once a minute). `orders_done` in the data says which trades a build has booked or
+refused. While something is on its way an open page asks for new figures every 45 seconds.
+
 ## `desk_account.json` (schema 1)
 
 Shares are decimals (0.0123 = 1.23%), money is US dollars, times are ISO in UTC, dates are `YYYY-MM-DD`. A missing figure is `null`, never 0.
@@ -62,6 +67,7 @@ Shares are decimals (0.0123 = 1.23%), money is US dollars, times are ISO in UTC,
             positions: [{ symbol, name, kind: "stock" | "coin", side: "long" | "short", qty, entry, entry_date, price, before, value, weight,   // value is negative for a short; weight = value / equity of the book
                           today, today_usd, pnl, pnl_usd, group, course: [[time, price]] }],                            // today, pnl: from the owner's side (a falling short is +)
             trades: [{ time, symbol, name, side: "buy" | "sell", qty, price, value, cost, why }],                       // newest first
-            waiting: [{ time, symbol, kind, side, usd, why }] }],       // own trades that wait for the market to open
+            orders_done: [id],                                             // own book only: trades booked or refused so far
+            waiting: [{ id, time, symbol, kind, side, usd, why }] }],       // own trades that wait for the market to open
   notes: [text, ...] }
 ```

@@ -57,6 +57,5 @@ jobs:
           TAKEN: ${{ steps.order.outputs.taken }}
         run: |
           gh issue close "$NUMBER" --comment "$TEXT"
-          # a run that waits already will take the trade along; another one would push it out of the queue
-          waiting="$(gh run list --workflow pages.yml --limit 10 --json status --jq '[.[]|select(.status=="pending" or .status=="queued")]|length')"
-          if [[ "$TAKEN" == "true" && "$waiting" == "0" ]]; then gh workflow run pages.yml --ref main -f coins=true; fi
+          # a build that waits already takes the trade along: it reads the newest state (pages.yml)
+          if [[ "$TAKEN" == "true" ]]; then bash scripts/start_build.sh; fi

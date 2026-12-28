@@ -1,27 +1,22 @@
 name: Build data & deploy dashboard
 
-# Data layer (docs/DATA_LAYER.md): scheduled runs fetch market data server-side into a committed
-# cache (orphan branch `market-cache`), then build the static site from that cache. The browser
-# never calls a data API, so opening the page costs zero credits.
+# Builds the static site from what is committed and cached, brings the desk account to now and
+# deploys. The browser never calls a data API, so opening the page costs zero credits. Fresh market
+# data come from a workflow of their own (market-data.yml), which starts this one when it is done:
+# it takes minutes, and builds run one at a time, so nothing here may wait for it.
 #
-# GitHub starts scheduled runs hours late, so the crons are a backup. The market clock
-# (market-clock.yml) dispatches this workflow at :07 and :37 (refresh=true) and
-# 45 minutes after the NYSE close (close=true).
-#
-#  - intraday  `7,37 6-21 * * 1-5`: refetch only stale items of open markets, within the Twelve
-#              Data budget (640 of 800 credits a day). Offsets avoid the top-of-hour congestion.
-#              Every run builds and deploys (--always): the desk account holds coins.
-#  - coins     nights and weekends, dispatched by the market clock (coins=true): cache-only, no
-#              credits, but the desk account is brought to now.
-#  - close     `30 22 * * 1-5`: final quotes, full Yahoo history, official yields, deviation
-#              roll-up, metrics history, paper book.
-#  - push to main and workflow_dispatch: cache-only (zero credits) unless the dispatch input
-#              `refresh` is true.
+#  - build     every start but the close: cache-only, no credits, two to three minutes. Started by
+#              market-data.yml (:07 and :37 on trading days), by the market clock at night and on
+#              weekends (coins=true), by an own trade (desk-trade.yml) and by a push to main.
+#  - close     `30 22 * * 1-5` as a backup, started by the market clock 45 minutes after the NYSE
+#              close (close=true; GitHub starts scheduled runs hours late): final quotes, full Yahoo
+#              history, official yields, deviation roll-up, metrics history, paper book. It fetches
+#              itself, because its record needs the final prices.
+#  - refresh   by hand only: fetch inside this run (spends Twelve Data credits).
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "7,37 6-21 * * 1-5"
     - cron: "30 22 * * 1-5"
   workflow_dispatch:
     inputs:
@@ -34,7 +29,7 @@ on:
         type: boolean
         default: false
       coins:
-        description: "Nights and weekends: no market data are fetched, only the desk account"
+        description: "Cache-only build: no market data are fetched, the desk account is brought to now"
         type: boolean
         default: false
 
@@ -50,7 +45,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20            # a run paces Twelve Data at 6 credits a minute: about 6-8 min
+    timeout-minutes: 20            # the close run paces Twelve Data at 6 credits a minute
     outputs:
       noop: ${{ steps.fetch.outputs.noop }}
     steps:
@@ -76,12 +71,10 @@ jobs:
           EVENT: ${{ github.event_name }}
           # the close cron: keep this expression in step with `schedule:` above
           CLOSE_RUN: ${{ github.event.schedule == '30 22 * * 1-5' || github.event.inputs.close == 'true' }}
-          INTRADAY_RUN: ${{ github.event.schedule == '7,37 6-21 * * 1-5' }}
           REFRESH: ${{ github.event.inputs.refresh }}
         run: |
           mode=cache-only
           if [[ "$CLOSE_RUN" == "true" ]]; then mode=close
-          elif [[ "$INTRADAY_RUN" == "true" ]]; then mode=intraday
           elif [[ "$EVENT" == "workflow_dispatch" && "$REFRESH" == "true" ]]; then mode=intraday
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
@@ -125,20 +118,7 @@ jobs:
 
       - name: Save market cache
         if: always() && steps.mode.outputs.mode != 'cache-only' && steps.fetch.outputs.noop != 'true'
-        working-directory: history/market_cache
-        run: |
-          [[ -d .git ]] || { git init -q; git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"; }
-          # reuse the credentials actions/checkout stored for the main repository
-          hdr="$(git -C "$GITHUB_WORKSPACE" config --local --get http.https://github.com/.extraheader || true)"
-          [[ -z "$hdr" ]] || git config http.https://github.com/.extraheader "$hdr"
-          git config user.name "quantdesk-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # one commit, replaced every run: neither main nor the changelog gets 30 commits a day
-          git checkout -q --orphan snapshot
-          git add -A
-          git commit -q -m "market cache $(date -u +%FT%TZ)" || exit 0
-          git push -q --force origin HEAD:refs/heads/market-cache \
-            || echo "::warning::could not push the market cache; the next run starts from the old one"
+        run: bash scripts/save_market_cache.sh
 
       # Private overlay (docs/HOSTING.md, "Private data"): daily files of the records whose public
       # snapshot holds only statistics. Used ONLY while the site is private: with PUBLIC_SITE other

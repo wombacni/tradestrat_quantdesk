@@ -1,4 +1,5 @@
 // The data of the site and everything said about one market. Pure functions, no DOM.
+import { withSent } from "./desk-account-sent.js";
 import { exchangeStatus } from "./exchanges.js";
 import { getJSON, esc, price, sgnPct, longDate, homeTime, homeZone, tzParts, zonedToUtc, HOME_TZ } from "./util.js";
 import { leadCandidates, pickLead, priceTime } from "./lead.js";
@@ -16,7 +17,7 @@ export const loadPaper = () => optional("paper.json");
 /** The paper account during the day (quantdesk/paper_live.py), or null. */
 export const loadPaperLive = () => optional("paper_live.json");
 /** Our own paper account (docs/DESK_ACCOUNT.md), or null when this build has none (or one of another schema). */
-export const loadDeskAccount = () => optional("desk_account.json").then((d) => (d && d.schema === 1 && d.books?.length ? d : null));
+export const loadDeskAccount = () => optional("desk_account.json").then((d) => (d && d.schema === 1 && d.books?.length ? withSent(d) : null));
 /** The index of the stock radar, or null when this build has none (or one of another schema). */
 export const loadRadar = () => optional("radar/index.json").then((d) => (d && d.schema === 1 && d.sectors?.length ? d : null));
 

@@ -6,8 +6,10 @@ import { forgetJSON } from "./util.js";
 import { refresh } from "./router.js";
 import { initWhen } from "./shell.js";
 import { quiet } from "./gesture.js";
+import { expecting } from "./desk-account-sent.js";
 
 const EVERY = 4 * 60e3; // ms between two questions
+const SOON = 45e3; // ms between two questions while an own trade is on its way
 const QUIET = 4e3; // ms without a touch, a key or a scroll before the page is changed
 const ASK = ["data/desk_account.json", "data/market.json"]; // the first that is there tells the time of the build
 
@@ -41,7 +43,7 @@ async function ask() {
   asked = Date.now();
   const now = await builtAt();
   running = false;
-  if (!now || now === seen) return;
+  if (!now || (now === seen && !expecting())) return; // a trade on its way may have moved on without a new build
   const first = !seen;
   seen = now;
   if (!first) apply();
@@ -51,5 +53,6 @@ export function initFresh() {
   for (const e of ["touchstart", "touchmove", "wheel", "keydown", "pointerdown"]) addEventListener(e, () => { touched = Date.now(); }, { passive: true, capture: true });
   setTimeout(ask, 3000); // what the page was loaded with
   setInterval(ask, EVERY);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - asked > 60e3) ask(); });
+  setInterval(() => { if (expecting()) ask(); }, SOON);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && (expecting() || Date.now() - asked > 60e3)) ask(); });
 }

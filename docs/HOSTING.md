@@ -27,12 +27,19 @@ backup. Early closes and holidays follow the NYSE calendar.
 
 | Event | When | Starts |
 |---|---|---|
-| Data refresh | :07 and :37, 06:07 to 21:37 UTC | `pages.yml` with `refresh=true` |
+| Data refresh | :07 and :37, 06:07 to 21:37 UTC | `market-data.yml`, which starts `pages.yml` when it is done |
 | Desk account | :07 and :37 at all other hours and on weekends; coins never close | `pages.yml` with `coins=true` (no market data fetched, no credits) |
 | Paper trade job | 22 minutes before the NYSE close (15:38 New York time; 12:38 on an early close) | `paper.yml` |
 | Close run | 45 minutes after the NYSE close; on a holiday at 21:45 UTC | `pages.yml` with `close=true` |
 
 `python scripts/market_clock.py --list` prints today's events.
+
+**Builds run one at a time and are kept short,** so that an own trade is booked within a few minutes. (1) Market data, which
+take about four minutes, are fetched by `market-data.yml` beside the builds, not in them. (2) The bootstrap intervals of the
+research records, two thirds of the former build time, are remembered from the last build under a fingerprint of the numbers
+that go in (`quantdesk/stats_cache.py`; statistics only, kept in the Actions cache with the prices). A changed record is
+computed anew by itself. (3) A build that had to wait reads the newest state when its turn comes; whoever wants a build while
+one waits starts none (`scripts/start_build.sh`), or it would push that one out of the queue.
 
 ## When the paper tab is stale
 
@@ -54,7 +61,7 @@ Names only. Values are in the public repository's Settings, Secrets and variable
 | `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_API_KEY` | secret | Upload to Cloudflare Pages. Either name; the value must be an API token (Account / Cloudflare Pages / Edit), never the Global API Key | `pages.yml`: "Is the Cloudflare copy set up?", "Deploy to Cloudflare Pages" |
 | `CLOUDFLARE_ACCOUNT_ID` | secret | The Cloudflare account | `pages.yml`: "Deploy to Cloudflare Pages" |
 | `PRIVATE_DATA_KEY` | secret | Read-only deploy key of the private repository | `pages.yml`: "May the private overlay be used?", "Check out the private overlay" |
-| `TWELVEDATA_API_KEY`, `FINNHUB_API_KEY`, `FRED_API_KEY` | secrets | Market data. Without them the build falls back to Yahoo and official feeds | `pages.yml`: "Fetch market data"; `data-smoke.yml` |
+| `TWELVEDATA_API_KEY`, `FINNHUB_API_KEY`, `FRED_API_KEY` | secrets | Market data. Without them the build falls back to Yahoo and official feeds | "Fetch market data" in `market-data.yml` and, for the close run, in `pages.yml`; `data-smoke.yml` |
 | `STOOQ_API_KEY` | secret | Market data, test only | `data-smoke.yml` |
 | `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` | secrets | The Alpaca paper account | `paper.yml`: "Trade at the close"; `pages.yml`: "Record paper book", "Run the desk account", "Read the paper account" |
 | `PUBLIC_SITE` | variable | `off` = no copy on GitHub Pages, and the private overlay may be used. Any other value = a public copy is published and the overlay is refused | `pages.yml`: the overlay steps, the build, the GitHub Pages steps |

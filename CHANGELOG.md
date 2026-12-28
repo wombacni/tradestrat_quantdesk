@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Own trades are booked within minutes (28 Dec 2026):** the site builds in about a third of the time, because finished statistics are remembered and market data are fetched beside the builds; a sent trade shows as waiting at once.
 - **Own trades no longer miss a run (28 Dec 2026):** a trade that arrived while a site build was waiting for its turn was left out of that build and booked only with the next one, up to half an hour later.
 - **Own trades catch a slip of the finger (28 Dec 2026):** a symbol that is not known, or a company name ("NVDIA", "Microsoft"), brings up the right symbol to tap before anything is sent.
 - **New research reaches every widget (28 Dec 2026):** 18 tests of 22 and 28 December have their strategy page, curves and a place in the leaderboard, return and risk, the correlation, the pipeline and the advice; the log lists every test; "New ideas" shows the strategies tested last by itself. A new test without a record, or a reason for having none, fails the checks.
