@@ -113,11 +113,11 @@ def test_every_swiped_bar_is_wired():
 
 @needs_node
 def test_a_flight_that_takes_over_goes_on_where_the_old_one_is(tmp_path):
-    """However late the first picture comes: the new flight is timed from the moment it was asked."""
+    """However late the first picture comes: the new flight is timed from when it was asked."""
     got = js(
         tmp_path,
-        """const el = { animate: () => ({ startTime: null, cancel() {} }) }, pose = (x) => ({ x });
-        const parts = [{ el, pose }];
+        """const el = { animate: () => ({ startTime: null, cancel() {} }) };
+        const parts = [{ el, pose: (x) => ({ x }) }];
         const a = g.fly(parts, g.spring(200, 0, -0.5), null, 1000), s = a.now(1060);
         const b = g.fly(parts, g.spring(s.x, 0, s.v), null, 1060);
         const out = [a.now(1000).x, ...[1060, 1090, 1150].map((t) => a.now(t).x - b.now(t).x)];
