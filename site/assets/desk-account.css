@@ -117,8 +117,8 @@ details[open] > .dk-sum .ic { transform: rotate(180deg); }
 .dk-wl p { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; font-size: 13px; color: var(--sec); }
 .dk-wl b { font-size: 15px; font-weight: 560; }
 .dk-wl p > span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 7px; }
-.dk-wl .wl-up b { color: var(--up); }
-.dk-wl .wl-down b { color: var(--down); }
+.dk-wl .wl-up { color: var(--up); }
+.dk-wl .wl-down { color: var(--down); }
 .dk-wl .wl-down { justify-content: flex-end; text-align: right; }
 .dk-wl small { font-size: 12px; white-space: nowrap; }
 .dk-wlb { display: flex; gap: 3px; height: 10px; }
