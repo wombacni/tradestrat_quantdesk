@@ -42,7 +42,7 @@ function show(el) {
   el.classList.remove("b-park", "b-rest", "b-warm");
   el.classList.add("b-side");
 }
-const nav = () => document.getElementById("nav");
+const mark = () => document.querySelector("#nav i");
 const html = document.documentElement;
 
 const boards = pager({
@@ -68,9 +68,17 @@ const boards = pager({
     aim();
     return { el: old, y: scrollY - top };
   },
-  extra: () => [{ el: nav().querySelector("i"), pose: (x) => ({ transform: `translateX(${Math.max(0, Math.min(links().length - 1, order(currentBoard()) - x / wide)) * 100}%)` }) }],
+  // the mark of the navigation, and the names in it, which move against it and so stand still (style.css, .nav i)
+  extra() {
+    const n = links().length, at = order(currentBoard()), place = (x) => Math.max(0, Math.min(n - 1, at - x / wide));
+    return [
+      { el: mark(), pose: (x) => ({ transform: `translateX(${place(x) * 100}%)` }) },
+      { el: mark().firstElementChild, pose: (x) => ({ transform: `translateX(${(place(x) * -100) / n}%)` }) },
+    ];
+  },
   settled() {
-    nav().querySelector("i").style.transform = "";
+    mark().style.transform = mark().firstElementChild.style.transform = "";
+    mark().getBoundingClientRect(); // taken over without a transition, which comes back with the next line
     html.classList.remove("sliding");
   },
 });

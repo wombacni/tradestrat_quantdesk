@@ -93,7 +93,9 @@ above. Below 1080 px the board switch floats at the bottom; from 1080 px it sits
 
 **Swipe between boards** (`swipe.js`). On a board page a finger moving sideways drags the board, with its
 neighbour in the order of the navigation coming in beside it (left: next, right: previous; no wrap-around). A board
-away from the middle is slightly smaller and dimmer, and the mark in the navigation runs along with the finger. The
+away from the middle is slightly smaller and dimmer, and the mark in the navigation runs along with the finger. It
+carries the names once more in its own ink, held in place, so each letter changes colour where its edge passes; the bar
+itself is solid and looks the same at rest and in motion. The
 direction is fixed after 8 px: sideways is at least 1.2 times as far across as up or down, anything else stays the
 browser's scroll. On release the board changes, exactly as a tap on the navigation would, when it was dragged 22%
 of the screen width or flicked (0.3 px/ms from 24 px on); otherwise, or when flicked back, it springs back. At the
