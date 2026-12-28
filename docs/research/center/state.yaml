@@ -43,5 +43,5 @@ rounds:
   started: '2026-12-28T20:20:53+00:00'
 - id: models-r02
   department: models
-  stage: scouting
+  stage: testing
   started: '2026-12-28T20:37:22+00:00'

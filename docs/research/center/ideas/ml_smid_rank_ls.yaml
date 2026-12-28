@@ -1,0 +1,16 @@
+id: ml_smid_rank_ls
+department: models
+title: Learned ranking of mid-sized and small US companies, long and short, from 2022
+thesis: Rank the members of the S&P 400 and 600 each week with the ridge of x_rs_short_models, buy the best fifth, sell short the worst, about 1,000 names.
+who_pays: Slow holders of smaller companies; no evidence on record that they do.
+source: Own result, knowledge base entry x_rs_short_models (opened).
+nearest: [x_rs_short_models, x_rs_short_map, ma_formulas_worldquant]
+new: Only the short side and the unread years from 2022; the model is known.
+data: >-
+  us_panel, 2022 to 2026 unread for this family. Published weekly rank correlation 0.016 (ridge), 0.002 to 0.013 (learned). Arithmetic with an assumed spread of 5% between stocks in a week: best less worst fifth about 23 bp a week before costs; at an assumed 70% renewed a week and 15 bp a side about 42 bp of
+  cost, borrowing not counted. The top tenth lost against its group before costs. Expected after costs: below zero. Advice of the lead: reject.
+status: rejected
+decision: >-
+  About 23 bp a week of edge against 42 bp of cost.
+kb:
+date: 2026-12-28

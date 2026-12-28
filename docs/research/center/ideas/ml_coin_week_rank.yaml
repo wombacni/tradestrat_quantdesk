@@ -1,0 +1,25 @@
+id: ml_coin_week_rank
+department: models
+title: Coins ranked a week ahead by three learners, long the best fifth and short the worst on perpetuals
+thesis: >-
+  Each day at 00:00 UTC rank all eligible coins with a perpetual by the stored week-ahead forecast (mean of the ranks of ridge, trees and network, never fitted), take out volatility, its square and beta, buy the best fifth and
+  sell the worst fifth short in equal parts, one seventh of the book a day, each part held seven days.
+who_pays: >-
+  Mostly those who hold the coins in the worst fifth: 71% (monthly fits) to 87% (yearly fits) of the published ranking lies there. What the models use most (at 24 hours) is past returns, place in the range and positioning. No forced trader can be named; this is the weak point of the reason.
+source: >-
+  Own result, docs/research/next-level/results/crypto_models/models.csv (opened). Against: Pang and Wang 2026, https://arxiv.org/abs/2611.01951 (main text read by the scout).
+nearest: [crypto_models, coin_neutral, coin_premia, x_rs_short_models]
+new: >-
+  The week-ahead forecasts were judged only as a long-only spot book and set aside for lack of power. Here both sides, on perpetuals, in the form in which the spread was measured. No new learner, input or window. Not coin_neutral: 61 inputs instead of 8 and 20, learned from all
+  spot coins, rank correlation 0.47 to 0.52 with its eight signals and 0.22 to 0.27 with its trees.
+data: >-
+  Stored forecasts 2022 to 2024; for 2025 and 2026 the raw files are in the store, the inputs must be built (no download). Edge 12.6 bp a day (yearly fits, on perpetuals, after funding), cost 2.4; at 2024's strength 10.2. Expected 28 to 37% a year after costs if it lasts, 14% at half, zero if it
+  fades like coin_neutral; largest loss 13 to 32% by arithmetic, more in truth. About 0.32 of capital traded a day, 15 to 27 coins a side. 723 days show 31% a year or more (Sharpe 1.8). 2025 and 2026 are read for other coin rules, not for these forecasts: not blind.
+status: approved
+decision: >-
+  Approved as a pre-registered test in two steps (head, 28 December 2026): the week-ahead ranking of crypto_models, long the best and short the worst fifth on Binance perpetuals, a
+  seventh of the book a day, yearly fits as main form. An edge of about four to five times its cost in published figures and many bets a day; against it stands the neutral book of
+  coin_neutral, which failed in 2025 and 2026 and shares about a quarter of the ranking. Step 1 is the book on 2022 to 2024 from stored forecasts; step 2, one read of 2025 and 2026,
+  only if step 1 clears hurdles fixed beforehand and the gap between 2.1 by arithmetic and 0.55 to 0.71 of the related trees is explained.
+kb:
+date: 2026-12-28
