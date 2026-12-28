@@ -11316,3 +11316,180 @@ entries:
   - docs/research/center/departments/models/notes/models-r01_skeptic_result.md
   - docs/research/center/departments/models/notes/models-r01_checker.md
   - docs/research/next-level/registry.csv
+
+- id: coin_america_fade
+  title: What faded in the book on American coin demand
+  family: long_short_premia
+  group: exploratory
+  status: exploratory
+  asset_class: crypto perpetuals, dead coins included
+  horizon: 1 to 20 days
+  period: 2021-04-01 to 2024-12-31; the parts in 2025 and 2026 from older output
+  tested_on: '2026-12-28'
+  idea: Split the score of `America` (parent coin_premia) into price gap and volume share, and look by year, size of coin, side, horizon and exchange at which part stopped ranking the coins, and why.
+  idea_source: Owner's question of 28 Dec 2026, whether the book can be refined
+  reason: A refinement is only honest if a reason explains the fade; else it is another setting picked on known years.
+  data: ext/coinbase_daily, ext/coinbase_daily_full and ext/kraken_daily cut at 2024-12-31, ext/crypto_archive (Binance spot and perpetuals)
+  data_read:
+  - ext/coinbase_daily, ext/kraken_daily, Binance perpetuals | 2021-04-01 to 2024-12-31 | diagnosis of a rule on record, not blind
+  - the same without Kraken | 2025-01-01 to 2026-12-21 | no new look; why_weaker.py of coin_premia run again unchanged to have its output on file
+  locked_read: none new; 2025 and 2026 were read by coin_premia
+  benchmark: a rank correlation of zero with the next five days, after market and volatility
+  plain: American buyers' higher price for a coin has hardly told winners from losers since 2022, and their rising share of trading stopped doing so in 2025. Nothing we checked explains why.
+  result: >-
+    Rank correlation with the next five days by year 2021 to 2024. Price gap 0.046, 0.002, 0.017, 0.004 (all 0.015, t 1.9). Volume share 0.054, 0.024, 0.049, 0.028 (all 0.038, t 4.0), no fall in these years that can be told
+    from chance (t -0.4). In 2025 and 2026, from older output: volume share 0.005 (t 0.4), price gap 0.015 (t 1.4), whole score 0.012 (t 1.1). The volume share alone as a book made 5.8% a year with a largest loss of 21%
+    (Sharpe 0.41) there, against 12.9% and 11% (1.07) for the unchanged rule. Larger half of the coins 0.050, smaller 0.022 (to 2024). Long and short side faded alike. Kraken 0.014 (t 1.8). No return of a changed rule was computed.
+  verdict: >-
+    Exploratory, no tier. Shown: the volume share ranked coins to 2024. Not shown: that it still does, that the price gap did after 2021, that the whole score fell inside 2021 to 2024 (t -1.1), or any reason. Funds from January
+    2024, a narrower gap, new coins at Coinbase and funding in disguise do not explain it. No refined form: the one the older years suggest did worse in 2025 and 2026.
+  failure_class: decay
+  trials: 11
+  reopen_if: Only days to come can judge; the plan coin_america_forward fixes how (first look after 2027, last after 2030).
+  notes: >-
+    Oversight: the first version of this diagnosis and the head's answer said that nothing was known of the parts after 2024. It was on record: us_share in results/coin_premia/result.json, and the parts in the output of
+    why_weaker.py. About 70 slopes over time were looked at; the strongest (coins at Coinbase before April 2021, t -2.9) is what so many looks can give by chance. The figures of coin_premia were reproduced first.
+  sources:
+  - docs/research/center/departments/crypto/rounds/crypto-r01.md
+  - docs/research/center/departments/crypto/notes/crypto-r01_what_faded.txt
+  - docs/research/center/departments/crypto/notes/crypto-r01_what_faded_checks.txt
+  - docs/research/center/departments/crypto/notes/crypto-r01_why_weaker.txt
+  - scripts/research/center/crypto/trials.csv
+  links:
+    code: scripts/research/center/crypto/what_faded.py
+    result: docs/research/center/departments/crypto/rounds/crypto-r01.md
+
+- id: coin_america_market_filter
+  title: Less long in a falling market, less short in a rising one, on the book of American coin demand
+  family: long_short_premia
+  group: exploratory
+  status: exploratory
+  asset_class: crypto perpetuals, dead coins included
+  horizon: days to weeks, market state over months
+  period: 2021-04-01 to 2024-12-29; 2025-01-01 to 2026-12-21 as seen data
+  tested_on: '2026-12-28'
+  idea: While Bitcoin's 20-day EMA is below its 200-day EMA the longs of `America` (parent coin_premia) are cut to a share m, while it is above the shorts are; a band of 3 to 5% around the slow EMA stops false turns. 36 forms.
+  idea_source: The owner, 28 Dec 2026, from looking at Bitcoin's chart
+  reason: The side that fights the market should lose less, as falls and rises of coins last for months.
+  data: ext/coinbase_daily_full, ext/crypto_archive (Binance perpetuals, Bitcoin spot), ext/crypto (Bitcoin since 2012)
+  data_read:
+  - Coinbase candles, Binance perpetuals | 2021-04-01 to 2024-12-29 | screen, not blind
+  - the same | 2025-01-01 to 2026-12-21 | seen data for this book, decided nothing
+  - Bitcoin alone | 2012 to 2026 | read before for trend rules
+  locked_read: none new
+  benchmark: the unchanged book; the unchanged book plus the same bet on the market; the book held smaller; half book, half coin trend
+  plain: Cutting longs in falling and shorts in rising markets made this coin book riskier, not safer. Money rose a little, the largest loss more than doubled. The tolerance band avoided most false signals.
+  result: >-
+    2021 to 2024 after 5 bp, main form (EMA 20/200, 4% band, half size): 24.4% a year with a largest loss of 21.9% against 20.2% and 9.4% unchanged; Sharpe 1.32 against 1.69, lead -0.37 (90% interval -1.75 to 0.95). None of the 36 forms had a higher
+    Sharpe ratio than the unchanged book; middle 1.05, best 1.68. The unchanged book plus the same bet in Bitcoin 1.79, in the mean coin 1.43. One of five market phases brought 14.9 of 16.0 points of extra money. Seen years 2025 and 2026: 12.2% and -16.6% against
+    12.9% and -10.6%, Sharpe 0.57 against 1.07. Of 29 crossings since 2017, 11 turned back within 30 days; the 4% band avoided 10 and saw real turns a median six days later.
+  verdict: >-
+    Exploratory, no tier. NO USE by the reading fixed beforehand: no form beats the unchanged book for its risk, in either period. That the filter does harm is not proven (five phases; smallest visible lead 1.3). The book has no market position; the filter gives it
+    one of about 0.2 of the money. A trend bet is better held beside the book than cut into it.
+  failure_class: no_better_than_simpler
+  trials: 36
+  reopen_if: A book whose choice of coins fails on the side that fights the market; here the cut coins still beat the mean coin by 6 points a year before costs, on the money cut.
+  notes: >-
+    Pair and band were chosen by the owner from the chart of the same years. Main form and its comparison with the market bet recomputed by a second agent with own code (same figures to the last digit). At 25 bp a side the filter leads by 0.08, because it trades less.
+  sources:
+  - docs/research/center/departments/crypto/rounds/crypto-r01.md
+  - docs/research/center/departments/crypto/notes/crypto-r01_market_filter_2021_24.txt
+  - docs/research/center/departments/crypto/notes/crypto-r01_market_filter_seen_2025_26.txt
+  - docs/research/center/departments/crypto/notes/crypto-r01_market_filter_check.txt
+  links:
+    code: scripts/research/center/crypto/market_filter.py
+    config: config/research/cr_america_market_filter.yaml
+    result: docs/research/center/departments/crypto/rounds/crypto-r01.md
+
+- id: ef_results_fall_short
+  title: Short sale of stocks down a tenth on bad results, with a waiting order
+  family: factor_themes
+  group: exploratory
+  status: exploratory
+  asset_class: US stocks, S&P 1500 and Nasdaq-100 members of the day, dead companies included
+  horizon: hours
+  period: 2017-02-01 to 2021-12-31
+  tested_on: '2026-12-28'
+  idea: >-
+    A stock that has traded 10% or more under its last close by 10:00 on a results morning goes on falling. Sell it short with a limit one cent over the last price, live from 10:02 to 10:11, filled only when a minute bar trades through it;
+    buy it back in the closing auction; five places of a fifth.
+  idea_source: IS02 C and P05 short of the strategy search (27 Dec 2026); screen approved by the head of research, round events_flow-r01
+  reason: Holders sell through the day; short sellers may not hit the bid after a fall of 10% (Rule 201), so the gap closes slowly. The question was what is left when the order has to wait.
+  data: ext/alpaca_minutes, ext/alpaca_daily (official closes), earnings calendar of ext/sec_fundamentals
+  data_read:
+  - ext/alpaca_minutes and ext/alpaca_daily, members of the day | 2017-02-01 to 2021-12-31 | one screen, fill of a signal already known on these years, not blind
+  locked_read: none; nothing from 2022 on was opened
+  benchmark: the same cases sold at 10:02 without the rule; other stocks of the same list and day; SPY
+  headline:
+    metric: return a signal after 7 bp of cost, a signal not filled counts as zero, bp
+    value: 31.1
+    lo: -3.6
+    hi: 65.8
+  plain: Stocks that crash on bad results tend to fall further that day, but sellers bound by the short-sale rule caught only half of it, and most of that came from a single year.
+  result: >-
+    525 signals. Sold at 10:01 without the rule 72.4 bp before cost (t 3.6, the known figure, rebuilt), at 10:02 66.0; with the waiting order 36.7 (t 2.1), after 7 bp 31.1 (t 1.8), after 14 bp 25.5. Filled 81% of the signals with 45.6 bp from the limit
+    to the close, not filled 196.6. By year after cost 97.5, 23.7, 19.1, -4.3, 9.5; each day once 21.4; without the ten best days -5.3. Account 6.0% a year, largest loss 8.8%, 77% of days empty; 2018 to 2021 2.4% a year.
+  verdict: >-
+    Dropped: three of six conditions fixed before the run were missed (31 a signal against 50, 21 by day against 35, below zero without the ten best days). Exploratory, no tier. The signal was chosen after a first look, so the screen could stop the idea, not confirm it;
+    it does not show that the effect is absent.
+  failure_class: untradable_fill
+  trials: 42
+  reopen_if: Quotes that show what a permitted order really gets in the first minutes, or options on these stocks, and data nobody has read; not other settings on 2017 to 2021.
+  notes: >-
+    The trials are all rows of the log for this idea, made-up data and checks included; about 90 earlier looks on the same years come on top. In 199 of 423 fills the price stood above the limit when the order went live; the rule may refuse such an order (27.1 bp a signal if so).
+    Easy borrowing was assumed and is unproven.
+  sources:
+  - docs/research/center/departments/events_flow/rounds/events_flow-r01.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r01_fall_result.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r01_skeptic_fall_plan.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r01_skeptic_fall_result.md
+  - scripts/research/center/events_flow/trials.csv
+  links:
+    code: scripts/research/center/events_flow/fall_run.py
+    result: docs/research/center/departments/events_flow/rounds/events_flow-r01.md
+    config: config/research/ef_results_fall_short.yaml
+
+- id: cr_fall_goes_on
+  title: Shorting a coin after a deep fall, against five coins like it
+  family: long_short_premia
+  group: followups
+  status: preregistered
+  asset_class: crypto perpetuals, dead coins included
+  horizon: 2 to 6 days
+  period: 2022-01-01 to 2024-12-31 (step 1); later steps not opened
+  tested_on: '2026-12-28'
+  idea: A coin that lost 20 or 30% against the median coin within one to three days goes on trailing; sell its perpetual short, buy five matched coins, hold two to six days, stop at +20%; average of 18 settings.
+  idea_source: Own finding, a check of the desk's skeptic on another plan (28 Dec 2026)
+  reason: Buyers of the dip with borrowed money come in while the coin falls (accounts long to short double) and are gone four days later (open interest down 12%).
+  data: ext/crypto_archive (Binance USD-margined perpetuals, hourly and 5-minute bars, funding, order book of drawn coins 2023 and 2024)
+  data_read:
+  - ext/crypto_archive perpetuals | 2022-01-01 to 2024-12-31 | development, not blind; run once after the freeze
+  locked_read: none; 2025 and 2026 not opened for this rule, 2020 and 2021 neither
+  benchmark: zero after costs; five similar coins on the same days
+  headline:
+    value: 0.74
+    lo: -0.13
+    hi: 1.68
+    metric: Sharpe ratio of the main form on 2022 to 2024 after costs (90% interval of the mean over the deviation)
+  plain: Betting against coins after a deep fall made 7% a year from 2022 to 2024, but nearly all of it came from three collapses in 2022, and 2024 lost money. The test ended there.
+  result: >-
+    Main form +7.0% a year after costs (90% interval -1.2 to +15.8%), largest loss 10.1%, p 0.085. 2022 +14.0%, 2023 +11.6%, 2024 -4.7%. Without the three best cases (LUNA, ANC, FTT) +1.7% a year. 18 of 18 settings above zero, in 2024 six. The short earned 7.6% a year, the matched
+    coins lost 0.7%; without five collapses the short made 0.9%. At 25 bp a side 4.5%. 223 falls, a quarter of the entries stopped.
+  verdict: >-
+    Stopped in development: one of seven conditions fixed beforehand failed, 2024 alone above zero. Refutes the size first seen (2.7% net a case), not half of it. Tier C.
+  failure_class: low_power
+  trials: 18
+  config: config/research/cr_fall_goes_on.yaml
+  reopen_if: >-
+    A reason that does not come from this page, and falls that nobody has looked at (from 2027 on); 2022 to 2024 may only try the code. A filter on delisting notices, depth, stop or market state on these years is no new test.
+  notes: >-
+    Recomputed by a second agent with own code: all 1,684 entries the same. One member knew before the freeze that 2024 lay below the three-year mean; the condition on 2024 was older. The first sight (5.6% in four days) shrank to 2.7% net once only first days counted, matched coins had not fallen and
+    falls after delisting notices were in. Closest entries: crypto_map (K2), coin_neutral.
+  sources:
+  - docs/research/next-level/results/cr_fall_goes_on/RESULT.md
+  - docs/research/next-level/results/cr_fall_goes_on/result.json
+  - docs/research/next-level/prereg/cr_fall_goes_on.md
+  links:
+    code: scripts/research/center/crypto/falls
+    prereg: docs/research/next-level/prereg/cr_fall_goes_on.md
+    result: docs/research/next-level/results/cr_fall_goes_on/RESULT.md

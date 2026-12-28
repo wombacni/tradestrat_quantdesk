@@ -1,0 +1,134 @@
+Checker, crypto-r01, cr_fall_goes_on, step 1 (decisions 2022-01-01 to 2024-12-31). Code: scripts/research/center/crypto/checker/fall_step1.py
+PART A: own figures, written before anything under falls/ was opened.
+
+joined SETTLED pieces: [('BNXUSDTSETTLED/BNX/0', 'BNXUSDT/BNX/0', 120), ('BNXUSDTSETTLED/BNX/1', 'BNXUSDT/BNX/0', 244)]
+
+== main form, 100,000 dollars, 5 bp: money a year 6.92%  deviation 9.38%  largest loss 10.19%  Sharpe 0.738  p 0.0855  90% -1.28 to 15.76%
+   2022: money a year 13.95%  dev 13.28%  loss 6.53%
+   2023: money a year 11.61%  dev 3.32%  loss 2.02%
+   2024: money a year -4.78%  dev 8.74%  loss 10.19%
+   short alone: money a year 7.61%  dev 12.15%  loss 10.07%
+   five alone: money a year -0.70%  dev 6.63%  loss 10.10%
+   part s_price: 9.51% a year
+   part s_fund: -1.14% a year
+   part s_cost: -0.75% a year
+   part l_price: -0.26% a year
+   part l_fund: 0.04% a year
+   part l_cost: -0.48% a year
+entries 1684, a setting a year 31.2; stopped 422 (25.1%), forced 0, opened above stop 0; kinds {'time': 1217, 'stop': 422, 'end': 45}
+coin-days 366 | book used on share of fills 0.202
+not taken: {'cap of three a day': 73, '60 per cent open': 13}
+collapse coins among cases: ['ANCUSDT/ANC/0', 'FTTUSDT/FTT/0', 'LUNA2USDT/LUNA2/0', 'LUNAUSDT/LUNA_CLASSIC/0', 'RAYUSDT/RAY/0', 'SRMUSDT/SRM/0'] 85
+three best cases: [('LUNAUSDT/LUNA_CLASSIC/0', '2022-05-10', 7.128), ('ANCUSDT/ANC/0', '2022-05-10', 5.261), ('FTTUSDT/FTT/0', '2022-11-09', 3.484)]
+18 settings (days, depth, hold: money a year %, entries, stopped %, largest loss %):
+   1 20% 2:    8.17    76   22.4   12.30
+   1 20% 4:   10.27    76   27.6    9.99
+   1 20% 6:    9.32    76   32.9   14.39
+   1 30% 2:    1.98    25   36.0    7.27
+   1 30% 4:    4.72    25   36.0    6.69
+   1 30% 6:    4.46    25   36.0    6.65
+   2 20% 2:    6.36   153   19.6   13.96
+   2 20% 4:    8.99   153   22.2   18.39
+   2 20% 6:    3.19   153   30.1   34.52
+   2 30% 2:    6.27    42   26.2    8.08
+   2 30% 4:    8.70    42   26.2    8.15
+   2 30% 6:    8.85    42   33.3    7.75
+   3 20% 2:    2.76   215   14.9   21.53
+   3 20% 4:    9.26   212   22.2   23.17
+   3 20% 6:    7.33   207   30.0   33.67
+   3 30% 2:    6.22    54   22.2   11.01
+   3 30% 4:    7.94    54   29.6    9.43
+   3 30% 6:    9.73    54   31.5    9.29
+stress hours 2022-2024: ['2022-05-11 13:00:00']
+conditions of step 1:
+   1 net mean > 0, p <= 0.10: holds  (6.92%, p 0.0855)
+   2 largest loss <= 50%: holds  (10.19%)
+   3 without five collapses > 0: holds  (1.69%)
+   4 without three best cases > 0: holds  (1.63%)
+   5 2024 alone > 0: MISS  (-4.78%)
+   6 settings above zero >= 12: holds  (18 of 18)
+   7 stress line > 0: holds  (6.65%)
+stress exits: 36
+beside: 10,000 dollars: money a year 7.17%
+beside: 10 bp and 2x spread: money a year 5.96%
+entry fills: hourly against 5-minute differ by more than 0.1%: 0, 5-minute bar missing: 0; raw 5m read for []
+
+== own list: coin-days with a fall of 20%: 503, without a fill bar 0 []
+30 largest rises within six days (rise from the 01:00 close to the highest 5-minute high)
+ 1 UNFIUSDT/UNFI/0            2022-06-02 fall   -20% rise  1615% | case ['3/20%'], taken 3 of 3 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 1
+ 2 BELUSDT/BEL/0              2022-06-03 fall   -24% rise   229% | no new case (quiet days after an earlier case) | held from earlier days ['2022-06-02'] (6) | short open at the peak 0, stopped within 6 days 6
+ 3 SRMUSDT/SRM/0              2022-11-14 fall   -67% rise   143% | no new case (quiet days after an earlier case) | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 13
+ 4 FTTUSDT/FTT/0              2022-11-10 fall   -88% rise   112% | no new case (quiet days after an earlier case) | held from earlier days ['2022-11-09'] (18) | short open at the peak 18, stopped within 6 days 0
+ 5 TRBUSDT/TRB/0              2022-07-29 fall   -25% rise   108% | case ['2/20%', '3/20%'], taken 6 of 6 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 6
+ 6 1000RATSUSDT/RATS/0        2024-06-20 fall   -23% rise    96% | case ['3/20%'], taken 3 of 3 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 2
+ 7 RENUSDT/REN/0              2024-11-29 fall   -32% rise    89% | case ['3/30%'], taken 3 of 3 | held from earlier days ['2024-11-28'] (4) | short open at the peak 0, stopped within 6 days 7
+ 8 SPELLUSDT/SPELL/0          2024-02-24 fall   -21% rise    82% | case ['1/20%'], taken 3 of 3 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 3
+ 9 MAVIAUSDT/MAVIA/0          2024-07-06 fall   -23% rise    79% | case ['2/20%', '3/20%'], taken 6 of 6 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 6
+10 BNXUSDT/BNX/1              2024-07-12 fall   -23% rise    79% | case ['1/20%', '3/20%'], taken 6 of 6 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 6
+11 BONDUSDT/BOND/0            2024-07-11 fall   -39% rise    77% | no new case (quiet days after an earlier case) | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 18
+12 AGLDUSDT/AGLD/0            2024-12-23 fall   -21% rise    73% | case ['1/20%'], taken 3 of 3 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 3
+13 1000SATSUSDT/SATS/0        2024-07-06 fall   -20% rise    71% | case ['2/20%'], taken 3 of 3 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 3
+14 BNXUSDT/BNX/1              2024-06-30 fall   -40% rise    69% | case ['2/30%', '3/30%'], taken 6 of 6 | held from earlier days ['2024-06-29'] (9) | short open at the peak 0, stopped within 6 days 12
+15 UNFIUSDT/UNFI/0            2022-06-13 fall   -25% rise    68% | no new case (quiet days after an earlier case) | held from earlier days ['2022-06-10', '2022-06-11'] (8) | short open at the peak 8, stopped within 6 days 6
+16 LITUSDT/LIT/0              2022-06-17 fall   -20% rise    68% | case ['3/20%'], taken 3 of 3 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 3
+17 AGLDUSDT/AGLD/0            2024-12-29 fall   -23% rise    67% | no new case (quiet days after an earlier case) | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 9
+18 AMBUSDT/AMB/0              2024-08-05 fall   -25% rise    65% | case ['1/20%', '2/20%'], taken 6 of 6 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 6
+19 HIGHUSDT/HIGH/0            2024-06-05 fall   -22% rise    60% | case ['2/20%'], taken 3 of 3 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 3
+20 BICOUSDT/BICO/0            2024-04-06 fall   -26% rise    60% | case ['2/20%'], taken 3 of 3 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 3
+21 FLMUSDT/FLM/0              2022-07-26 fall   -32% rise    59% | case ['3/20%', '3/30%'], taken 6 of 6 | held from earlier days ['2022-07-24', '2022-07-25'] (10) | short open at the peak 0, stopped within 6 days 6
+22 BLZUSDT/BLZ/0              2024-04-16 fall   -25% rise    57% | case ['2/20%', '3/20%'], taken 6 of 6 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 6
+23 TRBUSDT/TRB/0              2023-09-18 fall   -35% rise    53% | case ['1/20%', '1/30%', '2/20%', '2/30%'], taken 12 of 12 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 12
+24 SOLUSDT/SOL/0              2022-11-10 fall   -47% rise    53% | case ['1/20%', '1/30%', '2/20%', '2/30%', '3/20%', '3/30%'], taken 16 of 18 | not taken: {'60 per cent open': 2} | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 16
+25 MASKUSDT/MASK/0            2022-11-10 fall   -26% rise    53% | no new case (quiet days after an earlier case) | held from earlier days ['2022-11-09'] (6) | short open at the peak 0, stopped within 6 days 6
+26 GALAUSDT/GALA/0            2022-05-12 fall   -21% rise    53% | case ['3/20%'], taken 3 of 3 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 3
+27 GRTUSDT/GRT/0              2022-05-13 fall   -23% rise    52% | case ['2/20%'], taken 3 of 3 | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 3
+28 KEYUSDT/KEY/0              2024-11-29 fall   -45% rise    51% | no new case (quiet days after an earlier case) | held from earlier days ['2024-11-27', '2024-11-28'] (11) | short open at the peak 5, stopped within 6 days 11
+29 SANDUSDT/SAND/0            2024-11-28 fall   -21% rise    49% | case ['3/20%'], taken 2 of 3 | not taken: {'60 per cent open': 1} | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 0
+30 1000XECUSDT/XEC/0          2022-05-13 fall   -21% rise    48% | case ['2/20%'], taken 0 of 3 | not taken: {'cap of three a day': 3} | held from earlier days [] (0) | short open at the peak 0, stopped within 6 days 0
+
+Checks: raw 5-minute zips against the tables on all 1684 case paths (entry, exit, stops, no missed stop): 0 differences.
+Stops: paid 20.0% to 30.7% over entry (middle 21.1%), none reaches forced closing.
+
+PART B: comparison with crypto-r01_falls_step1.txt and falls/step1_daily.parquet (opened after part A).
+
+VERDICT: agrees. Step 1 is missed on one condition, 2024 alone, on both ways.
+
+                                   checker (first run)  checker (2nd reading)  quant
+money a year                        6.92%                6.95%                 6.95%
+deviation                           9.38%                9.38%                 9.4%
+largest loss                       10.19%               10.14%                10.14%
+Sharpe ratio                        0.738                0.741                 0.741
+p, 10,000 fortnight draws           0.086                0.085                 0.085
+2022 / 2023 / 2024               13.95/11.61/-4.78    13.99/11.6/-4.73      14.0/11.6/-4.7
+entries / stopped                  1684 / 422           1684 / 422            1684 / 422
+short alone / five alone          7.61 / -0.70          .                    7.6 / -0.7
+without five collapses              1.69%                .                     1.7%
+without three best cases            1.63%                .                     1.7%
+settings above zero                18 of 18              .                    18 of 18
+stress line                         6.65%                .                     6.7%
+daily correlation with the quant    0.999997             1.000000
+largest daily difference            0.033%               0.00025%
+
+Case by case (1684 entries): same coins, days, settings, matched fives and exit reasons; price and funding parts equal to
+1e-6 in every entry; not taken: 73 (three a day) and 13 (60% open) on both sides.
+
+THE ONE GAP (0.036 points a year, costs only: short leg 0.030, five 0.006). Which half-spread belongs to a fill at a full
+hour. Checker: the table's value at the hour that ends at the fill (that bar has ended). Quant: the value one hour earlier,
+at every fill, taking section 9's "Half-spread of the moment: the last whole hour's value, the hour of the fill left out"
+for all fills; the sentence stands in the paragraph on the stop. Both readings can be defended; neither is a fault. No
+condition moves. With his reading my code gives his series. The age of the book minute (10 minutes against 1) changes nothing.
+
+OWN LIST of the 30 largest rises (one line per coin and rise): full list in part A. No fill bar is missing in any of the
+503 coin-days with a fall of 20%. 22 lines are a case on that day: all entries taken in 19; partly in 2 (SOL 10 Nov 2022,
+16 of 18; SAND 28 Nov 2024, 2 of 3; 60% open); none in 1 (1000XEC 13 May 2022, three larger cases that day).
+8 lines are no new case because of the five quiet days (BEL, SRM, FTT, BOND, UNFI, AGLD, MASK, KEY): the earlier case was
+either already stopped, or still held (then the stop is set from its own entry). No loss is missing: on all case paths the
+raw 5-minute files show no stop that was not booked.
+
+GAPS OF THE PLAN
+1. Half-spread of a fill at a full hour (above).
+2. Pause while held: it does not say whether the five are sold with the short (never happened 2022 to 2024).
+3. Six traded hours when one of them is "no hour": five are enough, or one more back (no effect on the cases).
+4. The list of 30 rises: one line per coin-day or per rise; I took per rise.
+
+Extra, not asked by the plan (seeds 1 to 5, p 0.080 to 0.086; block length 1, 7, 28 days, p 0.095, 0.076, 0.090).

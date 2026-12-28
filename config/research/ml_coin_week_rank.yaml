@@ -1,0 +1,49 @@
+# Settings of docs/research/next-level/prereg/ml_coin_week_rank.md, part of that plan. Written 28 December 2026 before any return of the book was computed.
+id: ml_coin_week_rank
+forecasts: nl_results/crypto_models/run/forecasts.npz      # column 2 = 168 hours; read only
+tables: nl_results/crypto_base/dev                         # end on 31 December 2024
+out: nl_results/center/ml_coin_week_rank
+fits: {main: yearly, beside: monthly}
+models: [M0, M1, M2]                                       # M3 = mean of their ranks, equal parts, never fitted
+hours: [0, 4, 8, 12, 16, 20]                               # main form: all six, equal parts
+hold_days: 7
+fill_after_hours: 1
+groups: 5
+least_coins: 20
+evaluate: {start: "2022-01-08", end: "2024-12-31"}
+fee_bp: 5
+fee_bp_harsh: 10
+half_spread_missing_bp: 20
+end_cost_times: 3
+safe: {cap_of_equity: 0.04, margin_of_value: 0.4, close_at_move: 0.36, most_margin_of_equity: 0.9}
+holes:                                                     # first missing hour (bar end, UTC), hours; filled from spot
+  - {start: "2022-02-26 01:00", hours: 72}
+  - {start: "2022-04-01 01:00", hours: 48}
+left_out_beside: [["2022-02-26", "2022-03-08"], ["2022-04-01", "2022-04-11"]]
+largest_perpetuals: 60
+filled_late_hours: 24
+leak_test: {noise_from: "2024-01-08 00:00", january: "2024-01-01", network_largest_difference: 0.0001, refit_seed: 1, refit_rank_gap: 0.02}
+reconcile_bp_a_day: 0.5
+forecast_step: {least_gap: 0.5, p: 0.10}
+kept_when_late: 0.6
+bootstrap: {draws: 10000, block_weeks: 4, seed: 20261228}
+newey_west_weeks: 4
+published_bp_a_week: {yearly: 88.026, monthly: 106.691, tolerance: 1.0}
+sister: {trees_daily: 0.55, trees_half_way: 0.71, start: "2021-07-02", end: "2024-12-29", tolerance: 0.02}
+# Gate and limits of hurdles 1 and 2 set by the head of research on 28 December 2026, before any return of the book existed (plan, section 7)
+gate: {must: [1, 2, 5, 6, 9], others: [3, 4, 7, 8], others_missed_at_most: 1}
+hurdles:
+  h1_sharpe_5bp: 1.3
+  h1_sharpe_10bp: 0.9
+  h2_safe_return: 0.15
+  h2_safe_largest_loss: 0.50
+  h3_sharpe_2024: 0.8
+  h4_sharpe_60_largest: 0.8
+  h5_alpha_t: 2.0
+  h5_alpha_share: 0.5
+  h5_rest_share: 0.5
+  h5_rest_sharpe: 0.8
+  h6_without_ten_days: 0.0
+  h6_without_three_coins_share: 0.5
+  h7_each_hour_sharpe: 0.8
+  h8_2024_share_of_earlier: 0.5

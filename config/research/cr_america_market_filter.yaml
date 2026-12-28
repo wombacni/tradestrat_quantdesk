@@ -1,0 +1,25 @@
+# Screen cr_america_market_filter (owner's wish of 28 Dec 2026, band added by him the same evening). Everything fixed before the first figure.
+# Parent: coin_premia, book America, unchanged.
+parent:
+  candles: coinbase_daily_full        # the coin list of the read; 1.69 in 2021-24 and 1.07 in 2025-26 without a filter
+  panel: nl_results/coin_neutral/panel/h00
+state:                                # rising or falling; closes of 00:00 UTC, known at the decision, filled at 01:00
+  ema: {adjust: false, first: first close of the series}
+  price: Bitcoin, Binance spot daily closes from August 2017
+  A: {fast: 20, slow: 200}            # the owner's pair
+  B: {fast: close, slow: 200}
+  C: {fast: 50, slow: 200}
+  D: {fast: [10, 20, 50], slow: [100, 200]}   # share of the six pairs that say falling; the band is applied to each pair
+  E: {fast: 20, slow: 200, price: mean coin of the universe, daily equal weights, close-to-close returns to the decision, coins of the day before}
+band:                                 # rising when fast / slow - 1 is above +b, falling when below -b
+  keep: inside the band the last state stays (before the first exit, the sign of the difference)
+  neutral: inside the band no filter, the book runs unchanged
+variants:
+  A: {bands: [0.0, 0.03, 0.04, 0.05], inside: [keep, neutral], strength_m: [0.75, 0.5, 0.25, 0.0]}   # band 0 once: 28 forms
+  B_C_D_E: {bands: [0.0, 0.04], inside: [keep], strength_m: [0.5]}                                   # 8 forms
+main: {state: A, band: 0.04, inside: keep, m: 0.5}
+fees_bp_side: [5, 10, 25]
+periods: {decide: ["2021-04-01", "2024-12-29"], seen: ["2025-01-01", "2026-12-21"]}
+bootstrap: {draws: 5000, mean_block_days: 60, seed: 20261228, interval: [0.05, 0.95]}
+shortest_phase_days: 10               # a shorter phase joins the one before; for counting and points by phase only
+widen: percentiles are moved outwards on made-up series until they hold in 90 of 100

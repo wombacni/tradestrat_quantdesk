@@ -5,6 +5,10 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Shorting coins after a deep fall (29 Dec 2026):** 7.0% a year after costs in 2022 to 2024 with a largest loss of 10%, but three collapses of 2022 made nearly all of it and 2024 lost 4.7%; stopped as fixed beforehand, 2025 and 2026 stay unread. `docs/research/next-level/results/cr_fall_goes_on/RESULT.md`.
+- **Shorting stocks after a crash on results, with an order the short-sale rule allows (28 Dec 2026):** 31 bp a signal were left after costs in 2017 to 2021 instead of 65, because the stocks that fell most got away; below the hurdle of 50 fixed beforehand, dropped. `docs/research/center/departments/events_flow/rounds/events_flow-r01.md`.
+- **A market filter on the coin book of American demand (28 Dec 2026):** less long in a falling and less short in a rising market (Bitcoin's 20- against 200-day EMA with a band of 3 to 5%) made 24.4% a year with a largest loss of 22% in 2021 to 2024, the unchanged book 20.2% with 9%. None of 36 forms was better for its risk. The band did avoid 10 of 11 false crossings. `docs/research/center/departments/crypto/rounds/crypto-r01.md`.
+- **The coin book of American demand cannot be refined on the past (28 Dec 2026):** the price gap has hardly ranked coins since 2022, no reason found explains the fade; new days of 2027 to 2030 will judge the unchanged rule (`coin_america_forward`, frozen).
 - **"Our account" says less (28 Dec 2026):** the line on the days from 22 to 28 December is gone from the heading and from under the chart; it stays in the tab "Rules".
 - **The extra depot shows its positions on the first day already:** with the price of 00:00 UTC as a provisional entry, replaced by the true one a day later.
 - **The extra depot begins on 28 December 2026:** on the owner's wish a day earlier. The rule had decided for that day before anybody knew its prices, so nothing is picked with hindsight.

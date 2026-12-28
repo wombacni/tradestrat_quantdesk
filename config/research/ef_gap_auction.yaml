@@ -1,0 +1,50 @@
+# Settings of the plan ef_gap_auction (docs/research/next-level/prereg/ef_gap_auction.md). Fixed before any return of an event.
+periods:
+  dev: ["2017-02-01", "2021-12-31"]
+  locked: ["2022-01-03", "2026-12-24"]   # not loaded; only on the head's written order
+universe:
+  lists: [S&P 500, Nasdaq-100, S&P 400, S&P 600]   # members of the day, dead companies in
+  least_last_close_usd: 5
+  least_median_turnover_usd: 5000000     # 20 sessions to the day before
+signal:
+  least_atr: 0.01                        # of the last close, known the evening before
+  atr_sessions: 14                       # to the day before
+  rungs_atr: [0.75, 1.0, 1.25, 1.5]      # a quarter of the place each; the average is the main form
+  seen_share_of_first_rung: 0.75         # last price seen by 09:27 at least 0.75 x 0.75 ATR away
+  price_seen_by: "09:27"
+  shown_seen_by: "09:20"
+  results_known_by: "09:20"
+  largest_move_seen: 0.40
+fill:
+  better_than_limit_by_usd: 0.01         # a print at the limit itself is no fill
+  latest_opening: "15:30"
+exit: official closing auction of the day
+yardstick:
+  no_order_and_gap_under_atr: 0.5
+  least_stocks: 20
+costs:
+  floor_bp_round_trip: 7
+  place_usd_of_the_claim: 2500           # a tenth of 25,000 dollars; q = whole place in percent of the median daily turnover
+  impact_bp_at_1pct_turnover: {open: 37.5, close: 12.5}   # square root of the order's share of the median daily turnover
+  fees_bp: 1
+  shown_multiple: 2
+account:
+  sizes_usd: [25000, 10000, 100000]      # judged at the first
+  places_a_side: 10
+  shown_orders_a_side: 20
+test:
+  newey_west_lag: 5
+  p_one_sided: 0.05
+  best_days_out: 10
+  list_gap_atr: 0.5                      # days on which the list gaps (down for purchases, up for short sales): its cases are left out in condition 3
+false_prices:
+  official_opening: [O, Q]               # largest print of any exchange, O first
+  official_close: ["6", M]                # the same for the close
+  least_share_of_usual_print: 0.25       # median size of the last 20 official opening prints, at least 10
+  usual_print: {last: 20, least: 10}
+  shown_later_volume: {share_of_largest_minute: 0.25, until: "09:44"}   # description only: it looks past the entry
+  outside_minute_range_bp: 10            # own minute and the one before
+  overnight_step_points: 3
+  close_apart: 0.01
+  independent_price_most_drop_bp: 3
+seed: 20261228

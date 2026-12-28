@@ -1,0 +1,44 @@
+id: cr_fall_goes_on
+title: Shorting a coin after a deep fall, against five coins like it
+family: long_short_premia
+group: followups
+status: preregistered
+asset_class: crypto perpetuals, dead coins included
+horizon: 2 to 6 days
+period: 2022-01-01 to 2024-12-31 (step 1); later steps not opened
+tested_on: '2026-12-28'
+idea: A coin that lost 20 or 30% against the median coin within one to three days goes on trailing; sell its perpetual short, buy five matched coins, hold two to six days, stop at +20%; average of 18 settings.
+idea_source: Own finding, a check of the desk's skeptic on another plan (28 Dec 2026)
+reason: Buyers of the dip with borrowed money come in while the coin falls (accounts long to short double) and are gone four days later (open interest down 12%).
+data: ext/crypto_archive (Binance USD-margined perpetuals, hourly and 5-minute bars, funding, order book of drawn coins 2023 and 2024)
+data_read:
+- ext/crypto_archive perpetuals | 2022-01-01 to 2024-12-31 | development, not blind; run once after the freeze
+locked_read: none; 2025 and 2026 not opened for this rule, 2020 and 2021 neither
+benchmark: zero after costs; five similar coins on the same days
+headline:
+  value: 0.74
+  lo: -0.13
+  hi: 1.68
+  metric: Sharpe ratio of the main form on 2022 to 2024 after costs (90% interval of the mean over the deviation)
+plain: Betting against coins after a deep fall made 7% a year from 2022 to 2024, but nearly all of it came from three collapses in 2022, and 2024 lost money. The test ended there.
+result: >-
+  Main form +7.0% a year after costs (90% interval -1.2 to +15.8%), largest loss 10.1%, p 0.085. 2022 +14.0%, 2023 +11.6%, 2024 -4.7%. Without the three best cases (LUNA, ANC, FTT) +1.7% a year. 18 of 18 settings above zero, in 2024 six. The short earned 7.6% a year, the matched
+  coins lost 0.7%; without five collapses the short made 0.9%. At 25 bp a side 4.5%. 223 falls, a quarter of the entries stopped.
+verdict: >-
+  Stopped in development: one of seven conditions fixed beforehand failed, 2024 alone above zero. Refutes the size first seen (2.7% net a case), not half of it. Tier C.
+failure_class: low_power
+trials: 18
+config: config/research/cr_fall_goes_on.yaml
+reopen_if: >-
+  A reason that does not come from this page, and falls that nobody has looked at (from 2027 on); 2022 to 2024 may only try the code. A filter on delisting notices, depth, stop or market state on these years is no new test.
+notes: >-
+  Recomputed by a second agent with own code: all 1,684 entries the same. One member knew before the freeze that 2024 lay below the three-year mean; the condition on 2024 was older. The first sight (5.6% in four days) shrank to 2.7% net once only first days counted, matched coins had not fallen and
+  falls after delisting notices were in. Closest entries: crypto_map (K2), coin_neutral.
+sources:
+- docs/research/next-level/results/cr_fall_goes_on/RESULT.md
+- docs/research/next-level/results/cr_fall_goes_on/result.json
+- docs/research/next-level/prereg/cr_fall_goes_on.md
+links:
+  code: scripts/research/center/crypto/falls
+  prereg: docs/research/next-level/prereg/cr_fall_goes_on.md
+  result: docs/research/next-level/results/cr_fall_goes_on/RESULT.md

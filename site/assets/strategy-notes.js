@@ -133,6 +133,18 @@ export const NOTES = {
     why: "New money from one region reaches prices there first and the rest of the market a little later.",
     risks: "The signal hardly ranks the coins any more, the later gain came from the short side in a falling market, and it needs very low fees.",
   },
+  cr_fall_goes_on: {
+    summary: "Sells a coin short after it has fallen a fifth or a third against the other coins within three days, and buys five similar coins for the same money.",
+    steps: [
+      "A fall of 20 or 30% against the median coin over one, two or three days; held two, four or six days.",
+      "The result is the average of all 18 settings, a tenth of a setting's money a case.",
+      "The short is closed when the coin rises 20% above the entry price.",
+      "Costs are 5 bp a side, the measured half-spread, the effect of the order on the price, and funding.",
+      "Full result: docs/research/next-level/results/cr_fall_goes_on/RESULT.md.",
+    ],
+    why: "Many people buy a falling coin with borrowed money and have to leave again a few days later.",
+    risks: "Nearly all of the gain came from three coins that collapsed in 2022. Rebounds of 20% and more hit a quarter of the cases.",
+  },
   best_stock: {
     summary: "Buys the three S&P 500 stocks that rose most over the past half year and holds them for half a year.",
     steps: [

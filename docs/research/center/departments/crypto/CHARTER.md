@@ -11,18 +11,8 @@
 
 ## Current direction
 
-**First task of round 1 (head, 28 December 2026; a wish of the owner passed on by another session):** can the book on American demand between coins (`America` of `coin_premia`) be refined, and does the refined form hold?
-
-- Start from what is known: 1.57 in development, 1.07 in 2025 and 2026 (p 0.055, not shown), 0.81 at 10 bp a side, 0.20 without the ten best days, and a score whose ranking power fell from 0.070 (2021) to 0.003 (2026).
-  Find out first **what faded** (the price gap or the volume share, which coins, long or short side), before anything is tuned.
-- 2025 and 2026 are spent for demand by region, and the desk has looked at them again since (a split by rising and falling months, `scripts/research/coin_premia/up_down_months.py`: one look of 28 December 2026, no variant; yearly sums and the strongest months were printed
-  with it. Count it in the first `trials.csv` of the round).
-  A form that looks better there proves nothing. Look first for something unread: another American exchange, or months to come.
-- What "good" means is fixed in the plan before any figure. Every variant counts.
-- The owner looks for a high return and accepts swing. State the result in money and largest loss, at the fee he can really get.
-- A new book in the own paper account is **not** part of the round. It needs the owner's yes to the head after the verdict.
-
-**Second task of round 1 (owner's wish, 28 December 2026):** a market filter on that book: less long in a falling market, less short in a rising one, state from Bitcoin's daily EMA 20 against EMA 200 and variants (`cr_america_market_filter`). Judged against the unchanged book and against the same net bet on the market by itself.
+**After round 1 (head, 29 December 2026):** the owner looks for new, profitable strategies with a high return; swing accepted, positions fully paid, no leverage. First a new idea with many bets a year and a payer that can be seen in the data; second the coin trend: when does it pay, and can its state be seen in time?
+Closed: any new form of `America` before the look of its forward plan (after 2027), market filters on it, shorts after falls or delisting notices on 2022 to 2024. A first sight is cut by year and by single case before it becomes a card.
 
 Then:
 

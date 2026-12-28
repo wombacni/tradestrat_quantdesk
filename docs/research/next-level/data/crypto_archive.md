@@ -37,6 +37,11 @@ v1.1 of 21 Dec 2026 and the [FAQ](https://data.binance.vision/faq.html) of the s
 - The general Binance Terms of Use also apply (1.2) and were not read. Whether the owner's country may use the
   service was not checked.
 
+## Two holes in the perpetual bars of 2022
+
+Found on 28 December 2026 by the research center (`models-r02`, `crypto-r01`): **48 perpetuals have no bars for 72 hours from 26 February 2022, 01:00 UTC, and 49 none for 48 hours from 1 April 2022, 01:00 UTC**, while the same coins traded on spot in every hour. A rule that takes a missing bar for a standing price sees a jump at the end.
+Tables built before that day hold them (`crypto_base/dev`, the panels of `coin_neutral` and `coin_premia`). New tests fill them from spot or shut them out and say which. What they do to the older records is not measured yet.
+
 ## What exists
 
 Read on the bucket listing and on

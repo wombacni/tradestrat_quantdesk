@@ -1,0 +1,25 @@
+id: ma_formulas_worldquant
+department: masters
+title: The 101 published formulas of WorldQuant, all of them in one netted book
+thesis: >-
+  Every day score each stock with 101 fixed formulas on price and volume, add the 101 positions with equal weight, trade only the net. Buy the high, sell short the low scores, as many dollars each way, held
+  for one to six days.
+who_pays: >-
+  Traders in a hurry, who move a price for a day or two and pay for being served at once.
+source: >-
+  Kakushadze, "101 Formulaic Alphas", 2015, https://arxiv.org/pdf/1601.00991 (read by the lead, graphs and legal appendix skimmed; the formulas belong to WorldQuant, 80 of 101 were in use).
+  Against: https://github.com/rubylian1012/alpha101_us_equities (README as answer of the fetch tool; unreviewed, today's index members only): ten of the formulas on the S&P 500, 2010 to 2026.
+nearest: [short_term_mix, resid_reversal_sp500, x_rs_short_models, search_us_stocks]
+new: >-
+  Fixed formulas of a working house instead of features tried by us; netting; one day instead of the 5 and 21 sessions of the discovery search. The average of all formulas, so no choice is left.
+data: >-
+  us_panel (open, high, low, close, volume), industry codes, 2016 to 2021; S&P 400 and 600 from 2022 unread. By far the most bets: about 1,000 names a day. It could decide its claim: about 3.5 to 6
+  points a year visible in five years. But table 1 gives 4.4 bp earned for each dollar traded, before costs, 2010 to 2013. Netted that could have been 15% a year on one dollar each of stock held, before costs; if a
+  quarter to two fifths is left, it breaks even at 3 to 6 bp a side. The later rebuild breaks even at 0.3 to 2.3 bp a formula, and the ten together lose after 5 bp. In mid and small companies the desk measured spreads of 6 to 11 bp a side (upper quarter).
+  Expected after costs: below zero.
+status: rejected
+decision: >-
+  Enough bets, but about 4.5 bp earned for each dollar traded before costs and falling since; a private buyer pays as much or more. Reopen for a market with lower costs than the
+  edge.
+kb:
+date: 2026-12-28

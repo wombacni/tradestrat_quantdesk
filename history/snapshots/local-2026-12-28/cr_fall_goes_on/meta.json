@@ -1,0 +1,20 @@
+{
+ "command": "python scripts/research_record.py cr_fall_goes_on",
+ "data_source": "ext/crypto_archive (Binance USD-margined perpetuals, hourly and 5-minute bars, funding, order book of drawn coins 2023 and 2024)",
+ "run_date": "2026-12-28",
+ "universe": "crypto perpetuals, dead coins included",
+ "candidate": "cr_fall_goes_on",
+ "known_biases": [
+  "Three collapses of 2022 carry nearly all of the gain; without them 1.7% a year.",
+  "2024 lost money, which ended the test. 2020, 2021, 2025 and 2026 were not opened for this rule."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/cr_fall_goes_on.md",
+ "result": "docs/research/next-level/results/cr_fall_goes_on/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

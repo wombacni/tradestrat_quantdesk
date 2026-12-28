@@ -1,0 +1,83 @@
+crypto-r01, market filter on America: the checker's own figures (written before the quant's code or notes were opened)
+Code: scripts/research/center/crypto/checker/market_filter_check.py. Returns, deviation, loss as shares of one unit; 0.2444 = 24.4% a year.
+
+Bitcoin spot closes: 2017-08-17 to 2026-12-24 3417 days, none missing
+
+== 2021-04-01..2024-12-29, 5 bp ==
+                 1 parent  main form  2 mean coin  2 Bitcoin
+ret                0.2017     0.2444       0.2961     0.2946
+dev                0.1192     0.1852       0.2065     0.1647
+sharpe             1.6920     1.3195       1.4337     1.7890
+maxloss           -0.0936    -0.2194      -0.1891    -0.1430
+maxloss from 0    -0.0936    -0.2194      -0.1891    -0.1430
+turnover          51.5916    38.7233      54.1772    53.1967
+net size          -0.0030     0.0716       0.0716     0.0716
+gross size         0.8146     0.6116       0.8870     0.9889
+days            1369.0000  1369.0000    1369.0000  1369.0000
+before costs (price and funding):
+         1 parent  main form  2 mean coin  2 Bitcoin
+ret        0.2357     0.2699       0.3318     0.3295
+dev        0.1192     0.1852       0.2065     0.1647
+sharpe     1.9768     1.4571       1.6067     2.0004
+maxloss   -0.0924    -0.2053      -0.1698    -0.1339
+lead of the main form (Sharpe, points a year), after costs | before costs
+  over 1 parent     -0.373 +4.26 | -0.520 +3.42
+  over 2 mean coin  -0.114 -5.17 | -0.150 -6.20
+  over 2 Bitcoin    -0.470 -5.02 | -0.543 -5.96
+rows falling 459, rising 910; mean coins in the universe 60.0; rows with no coin in the universe 0
+
+== 2025-01-01..2026-12-21 (seen), 5 bp ==
+                1 parent  main form  2 mean coin  2 Bitcoin
+ret               0.1290     0.1220       0.1005     0.1773
+dev               0.1204     0.2126       0.2277     0.1748
+sharpe            1.0714     0.5738       0.4416     1.0142
+maxloss          -0.1056    -0.1663      -0.1430    -0.1634
+maxloss from 0   -0.1056    -0.1663      -0.1430    -0.1634
+turnover         62.4392    47.6563      65.6221    64.0670
+net size         -0.0141    -0.0022      -0.0022    -0.0022
+gross size        0.9909     0.7428       1.0603     1.2094
+days            720.0000   720.0000     720.0000   720.0000
+before costs (price and funding):
+         1 parent  main form  2 mean coin  2 Bitcoin
+ret        0.1697     0.1530       0.1435     0.2188
+dev        0.1204     0.2126       0.2277     0.1748
+sharpe     1.4096     0.7199       0.6302     1.2520
+maxloss   -0.0856    -0.1554      -0.1387    -0.1494
+lead of the main form (Sharpe, points a year), after costs | before costs
+  over 1 parent     -0.498 -0.70 | -0.690 -1.66
+  over 2 mean coin  +0.132 +2.14 | +0.090 +0.95
+  over 2 Bitcoin    -0.440 -5.53 | -0.532 -6.58
+rows falling 326, rising 394; mean coins in the universe 60.0; rows with no coin in the universe 0
+
+state on 2021-04-01: rising
+changes of state (decision row; close that made it is the day before):
+  2021-06-06  (close of 2021-06-05)  -> falling
+  2021-08-12  (close of 2021-08-11)  -> rising
+  2022-01-07  (close of 2022-01-06)  -> falling
+  2023-02-03  (close of 2023-02-02)  -> rising
+  2025-11-17  (close of 2025-11-16)  -> falling
+  2026-09-05  (close of 2026-09-04)  -> rising
+  2026-11-18  (close of 2026-11-17)  -> falling
+
+== Checks of the inputs (not part of the screen)
+Panel against the raw zips, BTCUSDT and ADAUSDT perpetual, 2022-01, 2025-11, 2026-09 (26 days each): close = bar ending 00:00 of the row, fill = bar ending 01:00,
+funding_held = the 24 hours after the fill; relative gaps below 6e-8, funding gaps below 2e-16.
+Bitcoin spot read from the zips against Bitstamp, 2018 on (3,277 days): middle gap 6 bp, 99th percentile 2.2%, correlation of daily returns 0.994; no day missing.
+Coinbase candles not checked against their source (no download allowed). The parent equals read.regions(...)['America'] day by day: 1.69 and 1.07.
+
+== Comparison with the quant (opened only after the figures above were saved)
+The quant's parent(), bitcoin(), rising(), cut(), with_bet() and book, run in memory, against my daily series, both periods, parent, main form, mean coin, Bitcoin:
+daily and monthly correlation 1.000000, largest daily gap 3e-17, Sharpe gap 0.0000, same days (1369 and 720), no row with a different state.
+His saved table 2021-24 (crypto-r01_market_filter_2021_24.txt) shows the same figures; the state changes by year agree. Number of trades: not defined for this book, turnover agrees.
+His saved table 2025-26 (crypto-r01_market_filter_seen_2025_26.txt), written while I compared, shows the same figures too.
+Shared inputs, so agreement cannot show a fault in them: panel, Coinbase candles, the parent's signal and book functions.
+Not checked: the other 33 forms, comparisons 3 and 4, intervals, verdict, phases, crossings, 10 and 25 bp.
+
+== Places where the plan can be read in two ways, and my choice
+1. Mean coin of comparison 2: the day's whole universe (60 coins every day), not only coins with a Coinbase price; state E's mean coin takes 'the coins of the day before', the bet does not say which day. Would move 'mean coin'.
+2. 'Before costs': price and funding (fee and spread out). Price alone would move every before-cost figure.
+3. 'Leads in points': difference of return a year (mean x 365), not the sum over the period (x 3.75 in 2021-24, x 1.97 in 2025-26).
+4. 'Net position': signed money summed over coins, not beta. Would move both comparisons 2.
+5. Dates of a change of state: the decision row; the close that made it is the day before. The lists differ by one day under the other naming.
+6. Largest loss: peak from the period's first day or from zero; both computed, no difference.
+7. 'Fee 5 bp and half-spread' for the netted position: netted coin by coin before costs (the plan says one position a coin); no other reading taken.

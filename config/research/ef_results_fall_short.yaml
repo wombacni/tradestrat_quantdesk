@@ -1,0 +1,27 @@
+# Screen ef_results_fall_short, round events_flow-r01. Plan: docs/research/center/departments/events_flow/rounds/events_flow-r01.md.
+# Everything fixed before the first new figure. Minutes are counted from 9:30 (10:00 = 30). bp = hundredths of a percent.
+years: {start: "2017-02-01", end: "2021-12-31"}      # the end is cut and asserted in every reader
+old_tables: /private/tmp/claude-501/s/458681496549/scratchpad/search/intraday_stocks    # read only
+out: nl_results/center/ef_results_fall_short         # under $QUANTDESK_STORE; prices and names stay there
+step0: {cases: 525, bp: 72.4}
+stocks: {min_last_close: 5, min_turnover_20d: 20000000, max_gap_days: 5}
+signal: {gap_atr: 1, volume_times: 3, fall: 0.10}
+order:
+  bar: 30                                            # the bar of 10:00, complete at 10:01:00
+  back_to: 26                                        # no trade in it: the last close of the bars 9:56 to 9:59
+  over: 0.01                                         # limit = that close plus one cent
+  live: [32, 41]                                     # bars 10:02 to 10:11
+fill: {cent: 0.01, bp: 2}                            # high above the limit by both; price = the limit
+exit: {window: [380, 399], differ: 0.01}             # a bar from 15:50 to 16:09, else the next traded price; list from 1%
+cost_bp: [7, 14]                                     # round trip, a filled case; no borrow fee
+ladder: {seen_bar: 31, open_bar: 32, near: 5}        # (a) and (b) first bar from 10:01, (c) from 10:02, at most five minutes later as in the seen form
+account: {places: 5}
+shown:
+  against: [0.10, 0.20, 0.30]
+  best_days: 10
+  without_year: 2020
+  easy: {lists: [1, 2], turnover: 50000000, price: 10} # (S&P 500, Nasdaq-100 or 400, or 50 million a day) and last close from 10
+  easy_count: 445                                    # counted by the skeptic before any figure
+  higher_fill_bp: 10
+bootstrap: {draws: 5000, mean_block_days: 20, seed: 20261228, interval: [0.05, 0.95]}
+hurdle: {signal_net: 50, day_net: 35, without_best_days: 0, easy_net: 25, account_year: 5, account_loss: 20}

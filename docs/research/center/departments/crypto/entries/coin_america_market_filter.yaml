@@ -1,0 +1,41 @@
+id: coin_america_market_filter
+title: Less long in a falling market, less short in a rising one, on the book of American coin demand
+family: long_short_premia
+group: exploratory
+status: exploratory
+asset_class: crypto perpetuals, dead coins included
+horizon: days to weeks, market state over months
+period: 2021-04-01 to 2024-12-29; 2025-01-01 to 2026-12-21 as seen data
+tested_on: '2026-12-28'
+idea: While Bitcoin's 20-day EMA is below its 200-day EMA the longs of `America` (parent coin_premia) are cut to a share m, while it is above the shorts are; a band of 3 to 5% around the slow EMA stops false turns. 36 forms.
+idea_source: The owner, 28 Dec 2026, from looking at Bitcoin's chart
+reason: The side that fights the market should lose less, as falls and rises of coins last for months.
+data: ext/coinbase_daily_full, ext/crypto_archive (Binance perpetuals, Bitcoin spot), ext/crypto (Bitcoin since 2012)
+data_read:
+- Coinbase candles, Binance perpetuals | 2021-04-01 to 2024-12-29 | screen, not blind
+- the same | 2025-01-01 to 2026-12-21 | seen data for this book, decided nothing
+- Bitcoin alone | 2012 to 2026 | read before for trend rules
+locked_read: none new
+benchmark: the unchanged book; the unchanged book plus the same bet on the market; the book held smaller; half book, half coin trend
+plain: Cutting longs in falling and shorts in rising markets made this coin book riskier, not safer. Money rose a little, the largest loss more than doubled. The tolerance band avoided most false signals.
+result: >-
+  2021 to 2024 after 5 bp, main form (EMA 20/200, 4% band, half size): 24.4% a year with a largest loss of 21.9% against 20.2% and 9.4% unchanged; Sharpe 1.32 against 1.69, lead -0.37 (90% interval -1.75 to 0.95). None of the 36 forms had a higher
+  Sharpe ratio than the unchanged book; middle 1.05, best 1.68. The unchanged book plus the same bet in Bitcoin 1.79, in the mean coin 1.43. One of five market phases brought 14.9 of 16.0 points of extra money. Seen years 2025 and 2026: 12.2% and -16.6% against
+  12.9% and -10.6%, Sharpe 0.57 against 1.07. Of 29 crossings since 2017, 11 turned back within 30 days; the 4% band avoided 10 and saw real turns a median six days later.
+verdict: >-
+  Exploratory, no tier. NO USE by the reading fixed beforehand: no form beats the unchanged book for its risk, in either period. That the filter does harm is not proven (five phases; smallest visible lead 1.3). The book has no market position; the filter gives it
+  one of about 0.2 of the money. A trend bet is better held beside the book than cut into it.
+failure_class: no_better_than_simpler
+trials: 36
+reopen_if: A book whose choice of coins fails on the side that fights the market; here the cut coins still beat the mean coin by 6 points a year before costs, on the money cut.
+notes: >-
+  Pair and band were chosen by the owner from the chart of the same years. Main form and its comparison with the market bet recomputed by a second agent with own code (same figures to the last digit). At 25 bp a side the filter leads by 0.08, because it trades less.
+sources:
+- docs/research/center/departments/crypto/rounds/crypto-r01.md
+- docs/research/center/departments/crypto/notes/crypto-r01_market_filter_2021_24.txt
+- docs/research/center/departments/crypto/notes/crypto-r01_market_filter_seen_2025_26.txt
+- docs/research/center/departments/crypto/notes/crypto-r01_market_filter_check.txt
+links:
+  code: scripts/research/center/crypto/market_filter.py
+  config: config/research/cr_america_market_filter.yaml
+  result: docs/research/center/departments/crypto/rounds/crypto-r01.md

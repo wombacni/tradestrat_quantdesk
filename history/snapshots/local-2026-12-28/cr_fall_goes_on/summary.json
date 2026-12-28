@@ -1,0 +1,50 @@
+{
+ "id": "cr_fall_goes_on",
+ "name": "Shorting coins after a deep fall",
+ "verdict": "no_edge",
+ "verdict_text": "Betting against coins after a deep fall made 7% a year from 2022 to 2024, but nearly all of it came from three collapses in 2022, and 2024 lost money. The test ended there. Positive, but the 95% range includes zero: luck explains it as well.",
+ "metric": "sharpe",
+ "point": 0.7553417007075964,
+ "lo": -0.3355550124701667,
+ "hi": 1.6908243428056984,
+ "double_cost": 0.627301033176656,
+ "deflated_sharpe": 0.26790356525734355,
+ "n_trials": 18,
+ "period": [
+  "2022-01-03",
+  "2024-12-31"
+ ],
+ "source": "ext/crypto_archive (Binance USD-margined perpetuals, hourly and 5-minute bars, funding, order book of drawn coins 2023 and 2024)",
+ "run_date": "2026-12-28",
+ "universe": "crypto perpetuals, dead coins included",
+ "benchmark": null,
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+  "Three collapses of 2022 carry nearly all of the gain; without them 1.7% a year.",
+  "2024 lost money, which ended the test. 2020, 2021, 2025 and 2026 were not opened for this rule."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.7553417007075964,
+ "total_sharpe": 1.1843146712788875,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "long_short_premia",
+ "result_doc": "docs/research/next-level/results/cr_fall_goes_on/RESULT.md",
+ "audit": {
+  "date": "2026-12-29",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: three collapses of 2022 made nearly all of the gain and 2024 lost money, so nothing is left to follow."
+ }
+}

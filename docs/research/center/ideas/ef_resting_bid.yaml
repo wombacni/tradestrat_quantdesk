@@ -1,0 +1,18 @@
+id: ef_resting_bid
+department: events_flow
+title: A bid resting two daily ranges under the last close, sold in the closing auction
+thesis: Whoever sells in a hurry empties the order book; a waiting buy order is paid for standing there. Filled only when a minute bar trades through the limit, out in the closing auction.
+who_pays: The hurried or forced seller within the day. But fast traders take the good fills and leave the falls that go on.
+source: >
+  Linnainmaa 2010 (abstract; private investors' waiting orders are filled when it is bad to be filled); Brogaard and others 2016 (excerpt; fast traders supply into jumps of single stocks);
+  Zawadowski and others 2004 (excerpt; +1.1% to +2.1% within an hour, 2000 to 2002); Alvarez 2021 (blog; his own live version was slipping).
+nearest: [IS12, IS06, ev03, N18]
+new: The order type; all neighbours bought with a market order after the fall. IS12 bought a minute late and lost 4 bp; at the price of the signal bar it would have had +5.
+data: >
+  Minute bars to 2021. 4,751 cases a year on 239 days, so 5 to 10 bp would be visible. Expected 0 (-10 to +10) a fill against a cost of 2 to 5: if prices are fair, the mean gain of a waiting order is nil whatever its distance, only the half-spread
+  can be earned, and the better informed take it back.
+status: rejected
+decision: >-
+  Expected gain a fill of zero, by the lead's own judgement and by the published finding that waiting bids are filled when it is bad to be filled.
+kb:
+date: 2026-12-28

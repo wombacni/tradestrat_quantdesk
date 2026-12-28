@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 55 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 68 | n/a |
+| Pre-registered follow-up tests | 56 | 0 |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 71 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **288** | **0** |
+| **All entries** | **292** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,12 +40,12 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 117 |
+| Why it did not pass (main reason) | Tests, of 118 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 29 |
 | no edge before costs (`no_gross_edge`) | 18 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
-| the sample cannot decide (`low_power`) | 13 |
+| the sample cannot decide (`low_power`) | 14 |
 | not a failure (measurement or open) (`none`) | 12 |
 | costs take it (`costs`) | 9 |
 | faded after the first sample (`decay`) | 9 |
@@ -235,6 +235,8 @@ From the first round of the research center (28 Dec 2026):
 39. **Hold all sensible settings before you choose one.** In `ml_setting_persistence` the look-back that was best over ten years was a little better than a typical one, but holding all seven was worth twice as much: choice minus average -0.05 Sharpe (-0.11 to +0.01), a gain of 0.05 ruled out inside a group of
     markets. For all groups in one book the question is open, and so is whether a fresh choice beats an old one. A measure of how long rankings last cannot answer this: it said "choosing pays" with one bad setting and nothing gained.
 40. **A plan's data rules are steps in an order.** "Weekend rows are dropped" was read in two ways (before or after returns are computed) and moved the result by more than the tolerance. Let the checker write down his readings before the freeze.
+41. **Cut a first sight by year and by single case before it becomes a card.** `cr_fall_goes_on` rested on 5.6% in four days after deep falls of coins. Counted once a fall, with clean partners and all costs it was 2.7%, three collapses of 2022 carried it, and 2024 lost money.
+42. **Power measured on real outcomes must be centred within each year.** In the same test a script that centred over three years showed the skeptic where the last year lay before the plan was frozen. The head then set the bar himself, without knowing the figure.
 
 ### Drawdown rules: what the records say
 
@@ -392,9 +394,9 @@ Counts:
 | Risk rules: stops, volatility sizing, leverage |  | 2 | 1 | 1 | 4 |  | 8 |
 | Diversified premia books |  | 4 |  |  |  |  | 4 |
 | Combining strategies | 2 |  | 7 | 2 | 1 |  | 12 |
-| Long and short premia across assets |  | 2 | 1 |  | 1 |  | 4 |
+| Long and short premia across assets |  | 3 | 3 |  | 1 |  | 7 |
 | Carry |  |  | 4 |  | 3 |  | 7 |
-| Stock selection on fundamentals and published signals |  | 7 | 4 | 1 | 21 |  | 33 |
+| Stock selection on fundamentals and published signals |  | 7 | 5 | 1 | 21 |  | 34 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
 | Machine learning |  | 6 | 1 |  | 2 |  | 9 |
@@ -662,6 +664,9 @@ Considered and never tested: Stacked book (index exposure through futures or a 2
 | `xs_premia` | Market-neutral value, momentum and yield on 40 ETFs | pre-registered test | -0.42 [-1.19, 0.50] excess Sharpe (locked) | Tier C; criteria missed: 2, 3, 4, 5, 6, 7, 8; falsifier 2 met (negative development mean), falsifier 1 not met | no edge before costs |
 | `x_futures_premia_check` | Value, momentum and yield on futures (desk record quoted by the scan) (review team G, E) | exploratory | G: Sharpe 0.38, 0.15 at double cost, 1990 to March 2024. E: the same replication faded to 0.12 after October 2012. | G: fund futures trend plus carry, expect a diversifier. E: futures carry worth a test only after buying data,… | not a failure (measurement or open) |
 | `coin_premia` | American and Korean demand between coins (Coinbase, Upbit), and spot against perpetual en… | pre-registered test | 1.07 [-0.19, 2.35] Sharpe ratio of the America book on the locked years, after costs and funding | America: not shown by a narrow margin, and the signal faded: rank correlation with the next five days 0.070 i… | the sample cannot decide |
+| `coin_america_fade` | What faded in the book on American coin demand | exploratory | Rank correlation with the next five days by year 2021 to 2024. Price gap 0.046, 0.002, 0.017, 0.004 (all 0.015, t 1.9). Volume share 0.054, 0.024, 0.… | Exploratory, no tier. Shown: the volume share ranked coins to 2024. Not shown: that it still does, that the p… | faded after the first sample |
+| `coin_america_market_filter` | Less long in a falling market, less short in a rising one, on the book of American coin d… | exploratory | 2021 to 2024 after 5 bp, main form (EMA 20/200, 4% band, half size): 24.4% a year with a largest loss of 21.9% against 20.2% and 9.4% unchanged; Shar… | Exploratory, no tier. NO USE by the reading fixed beforehand: no form beats the unchanged book for its risk,… | a simpler rule does as well |
+| `cr_fall_goes_on` | Shorting a coin after a deep fall, against five coins like it | pre-registered test | 0.74 [-0.13, 1.68] Sharpe ratio of the main form on 2022 to 2024 after costs (90% interval of the mean over the deviation) | Stopped in development: one of seven conditions fixed beforehand failed, 2024 alone above zero. Refutes the s… | the sample cannot decide |
 
 Considered and never tested: Country-only composite (value + momentum + yield, 19 country ETFs) (`idea_x1_04`: reject).
 
@@ -692,6 +697,7 @@ Considered and never tested: Carry (slope) plus trend on Treasury duration (IEF/
 | `search_us_stocks` | Strategy search, US stock selection: 42 ideas, weekly to monthly books of 10 to 50 names | exploratory | One candidate for lower risk, none for return: US23 c (cash profit among calm small companies) made 20.9% a year against 15.8% for the equal weight,… | Screened, in-sample; no tier. One candidate for lower risk (US23 c); nothing to pre-register: five years dete… | chosen with hindsight |
 | `earn_reaction_d1` | Rerun of earn_reaction on the checked panel, reused tickers cut | pre-registered test | 0.75 [-0.59, 2.15] points a year, mean net return on the checked panel minus on the old data | Unchanged under every delisting table. Still trails equal weight and SPY. The reused-ticker fault is negligib… | not a failure (measurement or open) |
 | `pre_announce_d1` | Rerun of pre_announce on the checked panel, reused tickers cut | pre-registered test | 0.82 [0.23, 1.63] points a year, one-year cell, reused tickers cut minus not cut | Unchanged in the headline cell; the average of both cells is open (better or unchanged by delisting table, wi… | not a failure (measurement or open) |
+| `ef_results_fall_short` | Short sale of stocks down a tenth on bad results, with a waiting order | exploratory | 31.10 [-3.60, 65.80] return a signal after 7 bp of cost, a signal not filled counts as zero, bp | Dropped: three of six conditions fixed before the run were missed (31 a signal against 50, 21 by day against… | needed a price nobody could trade at |
 
 Considered and never tested: Country value or long-term reversal alone (CAPE, 5-year losers) (`idea_x4_03`: reject); Long-term reversal across industries (`idea_x4_04`: reject); Global small value and profitability through ETFs (`idea_x4_09`: reserve); Quality-screened small caps (S&P 600 against Russell 2000) (`idea_x4_10`: reserve); Low risk within countries or sectors through minimum-volatility ETFs (`idea_x4_11`: reject); Equal weight against cap weight (`idea_x4_12`: reject); ETF form (equal mix of factor ETFs, optionally hedged) (`idea_x2_03`: reject); Betting against beta / defensive equity in ETF form (`idea_w2_14`: reject); Earnings-announcement premium (`idea_w4_02`: reject); Post-earnings-announcement drift in large caps (`idea_w4_01`: reject); Composite long, market hedged (`idea_x2_02`: reject); Buy the premia in a wrapper (funds or ETFs) (`idea_x1_03`: reject); Spin-offs, splits, special dividends, dividend month, ex-dividend (`idea_w4_08`: reject); Dividend and dividend-growth strategies (`idea_x4_13`: reject); Filing-text change ("Lazy prices") and 13F copying (`idea_w4_11`: reject); Insider purchases (Form 4) (`idea_w4_05`: reject); Index additions, deletions, reconstitution flows (`idea_w4_06`: reject); Short interest (`idea_w4_09`: reject); Customer-supplier and cross-stock lead-lag (`idea_w4_12`: reject); Quality, payout and momentum in large US stocks (reserve file) (`idea_quality_payout_mom`: reserve); Earnings-reaction book in small US stocks (`idea_hr_earnings_small`: book parked by the…).
 

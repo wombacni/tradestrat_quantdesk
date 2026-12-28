@@ -1,0 +1,62 @@
+## 1. counts, no return. A case: first day on which the fall against the median coin passes the depth, none for the same coin in the five days before; median traded value of 30 days before the fall at least 1 million
+1 days, 20%: cases {2020: 1, 2021: 18, 2022: 20, 2023: 16, 2024: 41} | separate days {2020: 1, 2021: 14, 2022: 14, 2023: 16, 2024: 37} | coins 70 | most on one day 4
+1 days, 30%: cases {2020: 1, 2021: 2, 2022: 9, 2023: 5, 2024: 11} | separate days {2020: 1, 2021: 2, 2022: 7, 2023: 5, 2024: 10} | coins 26 | most on one day 2
+1 days, 40%: cases {2020: 0, 2021: 1, 2022: 5, 2023: 0, 2024: 3} | separate days {2020: 0, 2021: 1, 2022: 5, 2023: 0, 2024: 3} | coins 9 | most on one day 1
+2 days, 20%: cases {2020: 5, 2021: 40, 2022: 44, 2023: 37, 2024: 77} | separate days {2020: 5, 2021: 38, 2022: 26, 2023: 35, 2024: 65} | coins 119 | most on one day 8
+2 days, 30%: cases {2020: 1, 2021: 7, 2022: 10, 2023: 11, 2024: 20} | separate days {2020: 1, 2021: 7, 2022: 7, 2023: 11, 2024: 18} | coins 40 | most on one day 3
+2 days, 40%: cases {2020: 1, 2021: 0, 2022: 8, 2023: 3, 2024: 6} | separate days {2020: 1, 2021: 0, 2022: 6, 2023: 3, 2024: 6} | coins 18 | most on one day 2
+3 days, 20%: cases {2020: 7, 2021: 86, 2022: 68, 2023: 46, 2024: 114} | separate days {2020: 5, 2021: 63, 2022: 39, 2023: 40, 2024: 80} | coins 165 | most on one day 13
+3 days, 30%: cases {2020: 3, 2021: 11, 2022: 14, 2023: 14, 2024: 26} | separate days {2020: 3, 2021: 10, 2022: 11, 2023: 14, 2024: 24} | coins 55 | most on one day 3
+3 days, 40%: cases {2020: 1, 2021: 1, 2022: 8, 2023: 4, 2024: 8} | separate days {2020: 1, 2021: 1, 2022: 6, 2023: 4, 2024: 8} | coins 21 | most on one day 2
+coins that could fall, mean a day {2020: 25.0, 2021: 100.0, 2022: 132.0, 2023: 168.0, 2024: 251.0}
+contracts with a positioning file, mean a day {2020: 1.0, 2021: 12.0, 2022: 142.0, 2023: 189.0, 2024: 275.0, 2025: 441.0, 2026: 524.0} older than 60 days {2020: 1.0, 2021: 1.0, 2022: 127.0, 2023: 175.0, 2024: 256.0, 2025: 400.0, 2026: 514.0}
+   estimate 1 days 20%: cases at the lowest, mean, highest yearly rate of 2022 to 2024: {'2025': (38, 54, 64), '2026': (47, 68, 81)}
+   estimate 1 days 30%: cases at the lowest, mean, highest yearly rate of 2022 to 2024: {'2025': (12, 19, 27), '2026': (15, 24, 34)}
+   estimate 1 days 40%: cases at the lowest, mean, highest yearly rate of 2022 to 2024: {'2025': (0, 7, 15), '2026': (0, 8, 19)}
+   estimate 2 days 20%: cases at the lowest, mean, highest yearly rate of 2022 to 2024: {'2025': (87, 113, 132), '2026': (110, 143, 166)}
+   estimate 2 days 30%: cases at the lowest, mean, highest yearly rate of 2022 to 2024: {'2025': (26, 29, 31), '2026': (33, 37, 40)}
+   estimate 2 days 40%: cases at the lowest, mean, highest yearly rate of 2022 to 2024: {'2025': (7, 13, 24), '2026': (9, 17, 30)}
+   estimate 3 days 20%: cases at the lowest, mean, highest yearly rate of 2022 to 2024: {'2025': (108, 164, 203), '2026': (136, 206, 257)}
+   estimate 3 days 30%: cases at the lowest, mean, highest yearly rate of 2022 to 2024: {'2025': (33, 39, 42), '2026': (42, 49, 53)}
+   estimate 3 days 40%: cases at the lowest, mean, highest yearly rate of 2022 to 2024: {'2025': (9, 15, 24), '2026': (12, 19, 30)}
+
+## 2. what it costs on such days
+2 days 20%: cases 200 (left out 3: last week of 2024 or no bar) | half-spread at the fill, bp: median 2.6, nine tenths below 6.1, most 22; same coins 10 to 40 days before 1.5 | traded in the hour of the fill, median 10.22 million, tenth 1.72 | funding a short gets (+) or pays (-) over four days: mean -0.54%, median +0.10%, worst tenth below -1.26%, worst -33.7%
+     funding by year {2020: 0.0003, 2021: 0.0059, 2022: -0.0211, 2023: -0.0061, 2024: -0.0023}
+     book within 1% on the bid side in the two hours after the decision (2023 and 2024, drawn coins): 27 cases, median 270 thousand dollars, least 58
+2 days 30%: cases 49 (left out 0: last week of 2024 or no bar) | half-spread at the fill, bp: median 3.0, nine tenths below 9.4, most 22; same coins 10 to 40 days before 1.5 | traded in the hour of the fill, median 21.78 million, tenth 2.74 | funding a short gets (+) or pays (-) over four days: mean -2.03%, median +0.06%, worst tenth below -6.02%, worst -33.7%
+     funding by year {2020: -0.0016, 2021: 0.0065, 2022: -0.0782, 2023: -0.009, 2024: -0.0079}
+     book within 1% on the bid side in the two hours after the decision (2023 and 2024, drawn coins): 5 cases, median 284 thousand dollars, least 127
+2 days 40%: cases 18 (left out 0: last week of 2024 or no bar) | half-spread at the fill, bp: median 3.5, nine tenths below 9.8, most 22; same coins 10 to 40 days before 1.4 | traded in the hour of the fill, median 33.36 million, tenth 8.92 | funding a short gets (+) or pays (-) over four days: mean -4.60%, median -0.20%, worst tenth below -12.39%, worst -33.7%
+     funding by year {2020: -0.0016, 2022: -0.0978, 2023: 0.0012, 2024: -0.008}
+     book within 1% on the bid side in the two hours after the decision (2023 and 2024, drawn coins): 1 cases, median 240 thousand dollars, least 240
+
+## 2b. who is on the other side: positions of other people around a case, no price
+2 days 20%: accounts long to short, log change against the median coin, during the two days of the fall: median +0.75, up in 81% of 154; over the four days after: median -0.00, up in 49%
+2 days 20%: open interest in coins, log change against the median coin, during the two days of the fall: median -0.00, up in 50% of 154; over the four days after: median -0.13, up in 22%
+2 days 20%: buyers less sellers at the market on the day of the fall, share of volume against the median coin: median -0.002
+2 days 30%: accounts long to short, log change against the median coin, during the two days of the fall: median +0.95, up in 71% of 41; over the four days after: median -0.02, up in 46%
+2 days 30%: open interest in coins, log change against the median coin, during the two days of the fall: median +0.41, up in 73% of 41; over the four days after: median -0.21, up in 21%
+2 days 30%: buyers less sellers at the market on the day of the fall, share of volume against the median coin: median +0.009
+
+## 3. overlap with the trend book, from positions alone (one part, 00:00)
+2 days 20%: cases 183, not in the trend book's 60 coins or flat 62%, short there 17%, long there 21%, size where short, median 0.19% of the money (this card plans several percent)
+2 days 30%: cases 45, not in the trend book's 60 coins or flat 62%, short there 20%, long there 18%, size where short, median 0.18% of the money (this card plans several percent)
+2 days 40%: cases 17, not in the trend book's 60 coins or flat 59%, short there 29%, long there 12%, size where short, median 0.19% of the money (this card plans several percent)
+
+## 4. the seen cell: more than 30% in two days, no notice, 2022 to 2024, four days on
+   no 5-minute bar at the fill, left out: LUNAUSDT 2022-05-13
+   no 5-minute bar at the fill, left out: ANCUSDT 2022-05-14
+all | cases 80 days 68 | rose by 20, 30, 45% inside: [0.23, 0.17, 0.1] | largest rise 1.12
+   held four days: mean of days +9.3% (error 2.6%), median case +8.9%, gains in 72%, worst case -60%, deviation 24%, without the three best cases +8.8%
+   forced closing at +45%, margin lost: mean of days +7.0% (error 2.8%), median case +8.7%, gains in 69%, worst case -57%, deviation 28%, without the three best cases +5.1%
+   stop at +20%, filled at the worse price: mean of days +8.7% (error 2.4%), median case +8.5%, gains in 68%, worst case -33%, deviation 24%, without the three best cases +7.0%
+   stop at +30%, filled at the worse price: mean of days +7.6% (error 2.6%), median case +8.7%, gains in 69%, worst case -43%, deviation 26%, without the three best cases +5.7%
+without LUNA, FTT, SRM, ANC, RAY | cases 66 days 63 | rose by 20, 30, 45% inside: [0.21, 0.17, 0.08] | largest rise 0.67
+   held four days: mean of days +5.4% (error 2.1%), median case +8.0%, gains in 70%, worst case -60%, deviation 15%, without the three best cases +3.6%
+   forced closing at +45%, margin lost: mean of days +3.2% (error 2.7%), median case +8.0%, gains in 68%, worst case -57%, deviation 19%, without the three best cases +1.5%
+   stop at +20%, filled at the worse price: mean of days +5.2% (error 2.1%), median case +8.0%, gains in 68%, worst case -33%, deviation 14%, without the three best cases +3.4%
+   stop at +30%, filled at the worse price: mean of days +3.7% (error 2.5%), median case +8.0%, gains in 68%, worst case -43%, deviation 17%, without the three best cases +1.7%
+
+## 5. chance over the cuts already made (signs turned at random by fortnight, 4,000 times; deviations, fat tails and overlaps kept)
+block t of the cells {('-9 -0.3', 4): 2.7, ('-0.3 -0.2', 4): 1.8, ('-0.2 -0.15', 4): 0.7, ('-0.15 -0.1', 4): 0.8, ('-0.1 -0.08', 4): -0.5, ('-9 -0.1', 4): 2.2, ('-9 -0.15', 4): 3.0, ('-9 -0.2', 4): 2.9, ('deep, five out', 4): 2.2, ('deep, 2023 on', 4): 2.2, ('20%, five out', 4): 2.4} | best of all 3.0 | chance of a best cell at least so good 0.012 | of one at least as good as the deep cell without the five 0.155 | that cell alone 0.007

@@ -1,0 +1,36 @@
+id: cr_fall_goes_on
+department: crypto
+title: Short a coin after a deep fall against the other coins, hedged with coins like it
+thesis: >-
+  A coin that has lost 20% or more against the median coin within one to three days goes on trailing similar coins for some days. Sell its perpetual short at 01:00 UTC after the day of the fall, buy five matched coins for the same money, close after a few days, with a stop at +20% bought at the
+  price really available. One main form: the average of 18 sub-books (fall over 1, 2, 3 days; 20 or 30%; held 2, 4, 6 days), no best cell.
+who_pays: >-
+  Buyers of the dip who borrow. Checkable and there, without any return: during the two days of the fall the ratio of accounts long to short rises to about twice its level against the median coin (up in 81% of 154 cases), and over the next four days open interest shrinks by 13% (20% falls) and 21%
+  (30% falls), in four of five cases. So they come in while it falls and are out again soon after, by will or by force. They keep coming, because a coin that has halved looks cheap. Not found: sellers in haste on the day itself (buyers and sellers at the market in balance), and only a mild retreat of
+  market makers (half-spread 1.5 to about 3 bp). Whether the leavers are closed by force cannot be seen: the archive has no closings.
+source: >-
+  Own finding, a check of the desk's skeptic on another card (scripts/research/center/crypto/skeptic/placebo.py). Published work seen in a search result only, not opened: most of it finds the opposite for small coins (last day's losers do better, more than 3,600 coins), continuation for the largest
+  coins and after abnormal days (Caporale, Plastun).
+nearest: [crypto_map, coin_neutral, co39, cr_delisting_short]
+new: >-
+  crypto_map K2 took the day's worst three small spot coins, however deep the fall, and held nothing short on perpetuals (-45 bp the next day, p 0.0006; three days left the set after a data fault was mended). co39 looked at Bitcoin-size coins after 1.5 usual days. New: a fixed deep fall, the short
+  side on perpetuals with funding and stops, matched coins as the other leg.
+data: >-
+  All figures without a new return: notes/crypto-r01_fall_card.txt. SEEN: 2022 to 2024, gross lead over five matched coins in four days (every day a coin was that far down, not only the first): falls over 18%: 4.7% (error 1.1; 271 coin-days), 3.5% (1.0) without five collapses; over 26%: 9.3% (2.6)
+  and 5.4% (2.1). Falls of 8 to 15% nothing.
+  NOT SEEN by these cuts: 2020 and 2021 (45 cases of 20% in two days; K2 read the years on spot coins, one-day reversal and seven-day momentum of 60 coins were read from 2021 on), 40% depth, 1 and 3 days, holds other than 2, 4, 6 days. 2025 and 2026: read for trend and rankings, not for this rule, nothing opened.
+  CASES (first day, 20% in two days): 5, 40, 44, 37, 77 in 2020 to 2024; estimated from the number of contracts, not from prices: 113 (87 to 132) in 2025, 143 (110 to 166) in 2026. At 30%: 1, 7, 10, 11, 20; estimated 29 and 37.
+  COSTS on such days: half-spread median 2.6 bp, nine tenths below 6; a median of 270,000 dollars bid within 1% (27 cases). Four trades cost about 0.3% of a case at 5 bp a side, 0.5 at 10, 1.1 at 25. Funding over four days: median +0.1%, mean -0.5%, worst tenth below -1.3%, worst -34%.
+  REBOUNDS in the seen cell over 26%: 23% of cases rose 20% inside four days, 10% rose 45%. Mean lead 9.3% held, 8.7% with a stop at +20%, 7.6% with one at +30%, 7.0% if forced out at +45%. Worst case -60% held, -33% with the stop at +20%. Without the five collapses 5.4, 5.2, 3.7, 3.2%.
+  POWER, by days (about 205 separate days in 2025 and 2026, deviation of a day 14 to 17%): lead visible at 80% power 2.4 to 3.0%. Seen lead 3.5% found in 90 to 97 of 100 cases, half of it in 42 to 53. After costs and funding 2.7%, or 0.9% if half is left: 87 or 23 of 100. 2020 and 2021 alone show only 5%.
+  MONEY, assumption: 130 cases a year, 10% of the money a case, at most 30% short a day, about 14% of the money at work on average: 35% a year if the seen lead holds, 12% if half does. Largest loss to plan for 15 to 25%; the day to fear is one like 10 October 2025, when everything falls and turns within hours.
+  OVERLAP with the trend book, by positions: 62% of the cases are not in it, 17% short there, 21% long; where short, 0.2% of the money. Nearly none.
+  AGAINST, strongest: found while looking for something else, in the last of six rows. Signs turned at random over all cuts made: a best cell this good comes in 1.2 of 100 cases; one as good as the deep cell without the five collapses in 15. For falls of 18 to 26% the plain short made nothing (0.3% in four
+  days): the gain came from the matched coins that rose. In 2024 falls over 10% showed no lead at all.
+status: tested
+decision: >-
+  Approved as a pre-registered test (head, 28 December 2026): a payer that can be seen in the positions (borrowed dip buyers, gone four days later), several hundred cases, costs
+  small beside the lead, almost no overlap with the trend book, and 2025 and 2026 unread for this rule. Order: 2020 and 2021 as a first check, then one read of 2025 and 2026 after
+  freeze. Main form is the average of the 18 settings with the stop at +20%. The claim is money after costs, funding and stops; the lead over matched coins stands beside it.
+kb: cr_fall_goes_on
+date: 2026-12-28

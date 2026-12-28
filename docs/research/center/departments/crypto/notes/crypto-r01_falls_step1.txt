@@ -1,0 +1,296 @@
+cr_fall_goes_on, step1: 2022-01-01 to 2024-12-31
+A miss refutes the seen size of the effect (2.7% net a case), not half of it.
+days 2022-01-01 to 2024-12-31, 18 settings; a daily return is dated by the day of the decision; 100,000 dollars, 5 bp unless said; idle money earns nothing
+
+MAIN FORM, net                                  +7.0% a year (-1.2% to +15.8%), deviation  9.4%, ratio +0.74, largest loss -10.1% 
+   one-sided p 0.091 (Newey-West, 14 lags), error of the mean +5.2% a year; share of the 10,000 draws of fortnights with a mean of zero or below 0.085
+size at which the largest loss would be 25%, as arithmetic: 24.7% of a setting's money a case, +17.1% a year
+before fees, spread and impact                  +8.1% a year (-0.1% to +17.1%), deviation  9.4%, ratio +0.87, largest loss -9.3%
+10 bp a side                                    +6.3% a year (-1.9% to +15.2%), deviation  9.4%, ratio +0.67, largest loss -10.6%
+25 bp a side                                    +4.5% a year (-3.8% to +13.3%), deviation  9.4%, ratio +0.48, largest loss -12.6%
+twice the spread                                +6.7% a year (-1.5% to +15.5%), deviation  9.4%, ratio +0.71, largest loss -10.3%
+10 bp and twice the spread                      +6.0% a year (-2.1% to +14.8%), deviation  9.4%, ratio +0.64, largest loss -10.9%
+account of 10,000 dollars                       +7.2% a year (-1.0% to +16.1%), deviation  9.4%, ratio +0.77, largest loss -10.0%
+twice the size, by arithmetic                  +13.9% a year (-2.5% to +31.6%), deviation 18.8%, ratio +0.74, largest loss -20.3%
+STRESS LINE                                     +6.7% a year (-1.4% to +15.3%), deviation  9.5%, ratio +0.70, largest loss -10.1% | shorts closed by force 36
+without LUNA, FTT, SRM, ANC, RAY                +1.7% a year (-5.6% to +8.6%), deviation  6.3%, ratio +0.27, largest loss -10.1%
+without the three best cases                    +1.7% a year (-5.7% to +8.7%), deviation  6.5%, ratio +0.26, largest loss -10.1% | ['LUNAUSDT 2022-05-10', 'ANCUSDT 2022-05-10', 'FTTUSDT 2022-11-09']
+without the best fortnight                      +2.6% a year (-4.4% to +9.4%), deviation  7.3%, ratio +0.36, largest loss -10.1%
+
+Which leg earns (no verdict)
+short leg alone                                 +7.6% a year (-1.8% to +18.6%), deviation 12.2%, ratio +0.63, largest loss -10.1%
+the five alone                                  -0.7% a year (-5.8% to +4.0%), deviation  6.6%, ratio -0.10, largest loss -10.1%
+pair against Bitcoin                            +6.6% a year (-2.4% to +16.8%), deviation 10.5%, ratio +0.63, largest loss -10.5%
+lead of a fall before costs and funding: +1.0% (-0.8% to +2.8%), 223 falls, middle +1.9%, above zero 56%
+   weeks with the mean coin rising: 89, a week: pair +0.13%, short -0.10%, five +0.23%
+   weeks with the mean coin falling: 69, a week: pair +0.13%, short +0.46%, five -0.33%
+
+The 18 settings, net a year (cases)
+   fall over 1 days, 20%, held 2:    +8.2% (76) |   fall over 1 days, 20%, held 4:   +10.3% (76) |   fall over 1 days, 20%, held 6:    +9.4% (76)
+   fall over 1 days, 30%, held 2:    +2.0% (25) |   fall over 1 days, 30%, held 4:    +4.7% (25) |   fall over 1 days, 30%, held 6:    +4.5% (25)
+   fall over 2 days, 20%, held 2:    +6.4% (153) |   fall over 2 days, 20%, held 4:    +9.0% (153) |   fall over 2 days, 20%, held 6:    +3.3% (153)
+   fall over 2 days, 30%, held 2:    +6.3% (42) |   fall over 2 days, 30%, held 4:    +8.7% (42) |   fall over 2 days, 30%, held 6:    +8.9% (42)
+   fall over 3 days, 20%, held 2:    +2.8% (215) |   fall over 3 days, 20%, held 4:    +9.3% (212) |   fall over 3 days, 20%, held 6:    +7.4% (207)
+   fall over 3 days, 30%, held 2:    +6.2% (54) |   fall over 3 days, 30%, held 4:    +8.0% (54) |   fall over 3 days, 30%, held 6:    +9.8% (54)
+   above zero 18 of 18, middle +7.7%, best +10.3% (1, 0.2, 4)
+
+By year: {2022: '+14.0%, 436 entries, 93 cases on 59 days, 59 falls', 2023: '+11.6%, 387 entries, 83 cases on 71 days, 48 falls', 2024: '-4.7%, 861 entries, 190 cases on 125 days, 117 falls'}
+   2024: one member of the team knew a relative figure of 2024 before the freeze
+
+Cases 1684, mean net +2.2%, middle +2.3%, gains 59%; ends: {'time': 1199, 'stop': 422, 'contract ended': 45, 'end of the tables': 18}
+   stops 25% of the cases; of them the bar opened above the stop 0%, paid more than 25% above entry 8%, most paid +30.7%
+   funding of a case, both legs: mean -0.35%, worst -18.79%; half-spread at the fills: middle 1.5 bp, none known 0; dollars in the book from the archive 20% of the fills, else 36,000
+   worst ten cases:
+      MASKUSDT         2022-11-09 (3, 0.2, 6): -32.0%, stop, paid +20.0% against entry
+      PEOPLEUSDT       2022-05-12 (2, 0.2, 2): -31.3%, stop, paid +20.6% against entry
+      PEOPLEUSDT       2022-05-12 (2, 0.2, 4): -31.3%, stop, paid +20.6% against entry
+      PEOPLEUSDT       2022-05-12 (2, 0.2, 6): -31.3%, stop, paid +20.6% against entry
+      PEOPLEUSDT       2022-05-12 (1, 0.2, 6): -31.2%, stop, paid +20.6% against entry
+      PEOPLEUSDT       2022-05-12 (1, 0.3, 2): -31.2%, stop, paid +20.6% against entry
+      PEOPLEUSDT       2022-05-12 (1, 0.3, 4): -31.2%, stop, paid +20.6% against entry
+      PEOPLEUSDT       2022-05-12 (1, 0.3, 6): -31.2%, stop, paid +20.6% against entry
+      PEOPLEUSDT       2022-05-12 (1, 0.2, 2): -31.2%, stop, paid +20.6% against entry
+      PEOPLEUSDT       2022-05-12 (1, 0.2, 4): -31.2%, stop, paid +20.6% against entry
+
+All falls: coin, first entry, entries, net money of the pair over all settings (share of the account), ends
+   1000BONKUSDT     2024-03-08   6   -0.70%  {'stop': 6}
+   1000BONKUSDT     2024-11-25   3   +0.18%  {'time': 3}
+   1000CATUSDT      2024-12-20   3   -0.40%  {'stop': 3}
+   1000FLOKIUSDT    2024-11-24   3   +0.26%  {'time': 3}
+   1000LUNCUSDT     2023-12-08   3   +0.10%  {'time': 3}
+   1000RATSUSDT     2024-03-07   6   -0.21%  {'time': 3, 'stop': 3}
+   1000RATSUSDT     2024-04-14   6   +0.17%  {'time': 6}
+   1000RATSUSDT     2024-06-20   3   -0.32%  {'stop': 2, 'time': 1}
+   1000SATSUSDT     2024-07-06   3   -0.39%  {'stop': 3}
+   1INCHUSDT        2023-07-20   3   +0.06%  {'time': 3}
+   ACEUSDT          2024-08-06   3   +0.08%  {'time': 3}
+   AEVOUSDT         2024-05-16  12   -0.39%  {'time': 8, 'stop': 4}
+   AEVOUSDT         2024-07-06   3   -0.23%  {'stop': 3}
+   AGLDUSDT         2023-09-29   9   +0.55%  {'time': 9}
+   AGLDUSDT         2023-10-27   6   -0.26%  {'time': 6}
+   AGLDUSDT         2023-12-08   6   +0.10%  {'time': 6}
+   AGLDUSDT         2024-11-15  12   -0.11%  {'time': 12}
+   AGLDUSDT         2024-12-23   9   -0.96%  {'stop': 9}
+   AKROUSDT         2022-05-27   3   +0.02%  {'contract ended': 3}
+   AMBUSDT          2024-08-05   9   -1.02%  {'stop': 8, 'time': 1}
+   ANCUSDT          2022-05-09  18   +6.30%  {'contract ended': 11, 'time': 7}
+   APEUSDT          2024-10-24   6   +0.08%  {'time': 6}
+   API3USDT         2023-08-09   6   -0.52%  {'time': 3, 'stop': 3}
+   ARKMUSDT         2024-03-12   6   -0.08%  {'time': 6}
+   ARKUSDT          2023-11-28   6   +0.29%  {'time': 6}
+   ARKUSDT          2024-09-24   6   -0.25%  {'time': 4, 'stop': 2}
+   ARPAUSDT         2023-05-28  12   +1.21%  {'time': 12}
+   ATAUSDT          2024-04-06  15   -0.71%  {'stop': 10, 'time': 5}
+   ATOMUSDT         2022-01-29   3   +0.10%  {'time': 3}
+   AUCTIONUSDT      2024-08-23   9   +0.42%  {'time': 9}
+   BADGERUSDT       2024-03-27   6   +0.33%  {'time': 6}
+   BAKEUSDT         2022-04-03   6   +0.33%  {'time': 6}
+   BAKEUSDT         2023-12-08   6   -0.04%  {'time': 6}
+   BAKEUSDT         2023-12-29  12   +0.76%  {'time': 12}
+   BAKEUSDT         2024-06-24  12   +0.23%  {'time': 12}
+   BAKEUSDT         2024-08-21   6   +0.31%  {'time': 6}
+   BANANAUSDT       2024-12-03   3   +0.05%  {'time': 3}
+   BELUSDT          2022-05-12   6   -0.13%  {'time': 3, 'stop': 3}
+   BELUSDT          2022-06-02  15   -0.67%  {'stop': 9, 'time': 6}
+   BELUSDT          2024-04-12  15   +0.67%  {'time': 15}
+   BICOUSDT         2024-04-06   3   -0.34%  {'stop': 3}
+   BIGTIMEUSDT      2023-12-16   3   +0.37%  {'time': 3}
+   BIGTIMEUSDT      2024-09-22   3   -0.08%  {'time': 2, 'stop': 1}
+   BLZUSDT          2022-06-16   3   +0.23%  {'time': 3}
+   BLZUSDT          2024-04-16   6   -0.69%  {'stop': 6}
+   BLZUSDT          2024-05-21   3   +0.19%  {'time': 3}
+   BLZUSDT          2024-07-01   6   -0.07%  {'time': 6}
+   BLZUSDT          2024-12-19  18   -2.21%  {'stop': 18}
+   BNTUSDT          2023-11-14  18   +0.62%  {'time': 18}
+   BNXUSDT          2022-12-04  15   +2.44%  {'time': 15}
+   BNXUSDT#2        2023-06-12   6   +0.04%  {'time': 6}
+   BNXUSDT#2        2024-05-30   3   -0.04%  {'time': 3}
+   BNXUSDT#2        2024-06-29  15   -1.51%  {'stop': 12, 'time': 3}
+   BNXUSDT#2        2024-07-12   9   -0.88%  {'stop': 9}
+   BNXUSDT#2        2024-09-22   3   +0.15%  {'time': 3}
+   BNXUSDT#2        2024-10-07   3   -0.04%  {'time': 3}
+   BONDUSDT         2023-12-26  15   +0.16%  {'time': 15}
+   BONDUSDT         2024-07-09  27   -2.70%  {'stop': 21, 'time': 6}
+   BONDUSDT         2024-09-22  12   +0.32%  {'time': 12}
+   BONDUSDT         2024-12-13   9   +0.07%  {'contract ended': 7, 'time': 2}
+   CHZUSDT          2022-11-21   6   +0.58%  {'time': 6}
+   CKBUSDT          2024-02-17   3   -0.11%  {'stop': 2, 'time': 1}
+   COSUSDT          2024-12-16  15   +0.22%  {'time': 15}
+   COTIUSDT         2024-02-29   6   +0.37%  {'time': 6}
+   CRVUSDT          2022-05-20   3   -0.20%  {'stop': 2, 'time': 1}
+   CRVUSDT          2023-08-01   6   -0.54%  {'time': 4, 'stop': 2}
+   CRVUSDT          2024-06-14   3   -0.34%  {'stop': 2, 'time': 1}
+   CYBERUSDT        2023-11-04   3   -0.07%  {'time': 2, 'stop': 1}
+   DARUSDT          2024-03-01   3   -0.06%  {'time': 3}
+   DENTUSDT         2022-05-14   3   -0.06%  {'time': 3}
+   DUSKUSDT         2022-06-16   6   -0.10%  {'time': 5, 'stop': 1}
+   DYDXUSDT         2022-01-24   6   +0.10%  {'time': 6}
+   ENSUSDT          2022-05-05   6   +0.07%  {'time': 6}
+   FETUSDT          2024-06-30   3   -0.06%  {'time': 3}
+   FLMUSDT          2022-06-15   9   +0.10%  {'time': 7, 'stop': 2}
+   FLMUSDT          2022-07-24  18   +0.24%  {'time': 12, 'stop': 6}
+   FLMUSDT          2023-06-23   9   +0.29%  {'time': 9}
+   FLMUSDT          2023-09-24  18   +0.67%  {'time': 18}
+   FRONTUSDT        2024-03-19  15   +3.22%  {'time': 15}
+   FTMUSDT          2022-05-12   9   -0.92%  {'stop': 9}
+   FTTUSDT          2022-11-09  18   +3.50%  {'time': 12, 'contract ended': 6}
+   GALAUSDT         2022-05-12   3   -0.39%  {'stop': 3}
+   GALAUSDT         2022-11-04   3   -0.28%  {'stop': 3}
+   GALUSDT          2024-04-30   6   -0.26%  {'time': 6}
+   GMTUSDT          2022-05-27   9   -1.33%  {'stop': 9}
+   GMTUSDT          2024-01-10   6   +0.17%  {'time': 6}
+   GMTUSDT          2024-12-31   3   +0.05%  {'end of the tables': 3}
+   GRTUSDT          2022-05-13   3   -0.04%  {'stop': 3}
+   GTCUSDT          2022-11-07   3   -0.01%  {'time': 3}
+   GTCUSDT          2023-03-29   6   +0.12%  {'time': 6}
+   GTCUSDT          2024-12-17   6   -0.46%  {'time': 6}
+   HBARUSDT         2024-04-27   3   +0.05%  {'time': 3}
+   HIGHUSDT         2024-06-05  24   +1.87%  {'time': 18, 'stop': 6}
+   HNTUSDT          2022-09-02   3   +0.12%  {'time': 3}
+   HNTUSDT          2023-03-18   6   +0.44%  {'contract ended': 4, 'time': 2}
+   ICXUSDT          2022-01-01   3   +0.05%  {'time': 3}
+   ICXUSDT          2022-05-13   3   -0.09%  {'stop': 2, 'time': 1}
+   IDEXUSDT         2024-03-28   3   +0.10%  {'time': 3}
+   IDUSDT           2024-03-22  18   +0.45%  {'time': 18}
+   IOTXUSDT         2023-12-08   3   -0.02%  {'time': 3}
+   JASMYUSDT        2023-05-11  15   +0.16%  {'time': 15}
+   JOEUSDT          2024-03-22   3   +0.07%  {'stop': 2, 'time': 1}
+   JTOUSDT          2024-04-06   6   +0.12%  {'time': 6}
+   KEYUSDT          2024-03-18   9   +0.03%  {'stop': 6, 'time': 3}
+   KEYUSDT          2024-10-04   6   +0.08%  {'time': 6}
+   KEYUSDT          2024-11-27  14   -0.84%  {'stop': 11, 'time': 3}
+   KLAYUSDT         2022-11-02   3   +0.59%  {'time': 3}
+   KNCUSDT          2022-05-04   9   +1.01%  {'time': 9}
+   KNCUSDT          2022-09-19   6   +0.39%  {'time': 6}
+   KNCUSDT          2024-06-18   3   -0.05%  {'time': 3}
+   KSMUSDT          2024-11-25   9   +0.11%  {'time': 7, 'stop': 2}
+   LDOUSDT          2024-06-29   3   +0.00%  {'time': 3}
+   LEVERUSDT        2023-10-04  15   +0.84%  {'time': 15}
+   LEVERUSDT        2024-06-13  18   -0.58%  {'time': 18}
+   LINAUSDT         2022-05-12   6   -0.17%  {'time': 3, 'stop': 3}
+   LINAUSDT         2023-06-04   9   +0.55%  {'time': 9}
+   LINAUSDT         2024-04-15   3   -0.14%  {'time': 2, 'stop': 1}
+   LITUSDT          2022-06-17   3   -0.41%  {'stop': 3}
+   LITUSDT          2022-11-07   3   +0.05%  {'time': 3}
+   LPTUSDT          2024-02-21   3   +0.34%  {'time': 3}
+   LQTYUSDT         2023-11-07   9   +0.12%  {'time': 9}
+   LUNA2USDT        2023-12-08   3   +0.01%  {'time': 3}
+   LUNAUSDT         2022-01-29   3   +0.08%  {'time': 3}
+   LUNAUSDT         2022-05-10  18   +7.14%  {'contract ended': 12, 'time': 6}
+   MAGICUSDT        2023-03-26   3   +0.08%  {'time': 3}
+   MASKUSDT         2022-11-09   6   -1.02%  {'stop': 6}
+   MASKUSDT         2022-11-21   3   -0.06%  {'time': 2, 'stop': 1}
+   MASKUSDT         2024-01-09   6   -0.02%  {'time': 4, 'stop': 2}
+   MAVIAUSDT        2024-04-27  12   -0.94%  {'stop': 9, 'time': 3}
+   MAVIAUSDT        2024-07-06   6   -0.69%  {'stop': 6}
+   MAVUSDT          2024-01-21   3   -0.34%  {'time': 2, 'stop': 1}
+   MDTUSDT          2023-11-30  18   +1.76%  {'time': 18}
+   MEMEUSDT         2024-03-06   6   +0.16%  {'stop': 4, 'time': 2}
+   MKRUSDT          2023-03-17   3   +0.11%  {'time': 3}
+   MTLUSDT          2023-06-09   3   -0.24%  {'time': 3}
+   MTLUSDT          2023-09-18   6   -0.05%  {'time': 6}
+   MYROUSDT         2024-11-21   3   +0.36%  {'time': 3}
+   NEIROETHUSDT     2024-11-23   3   +0.00%  {'time': 3}
+   NEIROUSDT        2024-11-17   3   +0.08%  {'time': 3}
+   NEIROUSDT        2024-12-04   6   -0.35%  {'time': 3, 'stop': 3}
+   NEIROUSDT        2024-12-20   3   -0.03%  {'time': 3}
+   NEOUSDT          2024-12-07   3   -0.03%  {'time': 3}
+   NKNUSDT          2022-07-19   3   +0.08%  {'time': 3}
+   NKNUSDT          2022-11-05   9   -0.05%  {'time': 9}
+   NMRUSDT          2023-09-05   9   +0.59%  {'time': 9}
+   NMRUSDT          2024-03-13   3   -0.04%  {'time': 3}
+   NOTUSDT          2024-08-27   3   -0.24%  {'time': 3}
+   NTRNUSDT         2024-03-01   3   +0.22%  {'time': 3}
+   OCEANUSDT        2022-11-10   5   +0.04%  {'time': 5}
+   OGNUSDT          2022-03-24   3   +0.24%  {'time': 3}
+   OGNUSDT          2023-07-26   3   -0.36%  {'stop': 3}
+   OMGUSDT          2024-06-04  15   +0.19%  {'time': 15}
+   OMUSDT           2024-04-18   6   +0.24%  {'time': 6}
+   PENDLEUSDT       2024-07-03   3   -0.13%  {'time': 3}
+   PEOPLEUSDT       2022-05-12  15   -2.56%  {'stop': 15}
+   PEOPLEUSDT       2024-01-10   6   -0.53%  {'stop': 6}
+   PEOPLEUSDT       2024-07-05  15   -0.45%  {'time': 9, 'stop': 6}
+   PERPUSDT         2023-09-11  12   +1.65%  {'time': 12}
+   PHBUSDT          2023-12-26   6   +0.18%  {'time': 6}
+   PHBUSDT          2024-03-13   6   +0.02%  {'time': 6}
+   POPCATUSDT       2024-11-25   3   +0.22%  {'time': 3}
+   POWRUSDT         2024-01-08  18   +1.24%  {'time': 18}
+   RAYUSDT          2022-11-09  12   -0.36%  {'stop': 9, 'time': 3}
+   REEFUSDT         2022-11-10   6   +0.04%  {'stop': 3, 'time': 3}
+   REEFUSDT         2024-08-13   9   +0.17%  {'time': 9}
+   REEFUSDT         2024-10-16  24   +2.77%  {'time': 21, 'stop': 3}
+   RENUSDT          2023-11-05   9   +0.83%  {'time': 9}
+   RENUSDT          2024-11-28   7   -0.97%  {'stop': 7}
+   RIFUSDT          2024-01-13   3   +0.07%  {'time': 3}
+   RLCUSDT          2022-07-04   6   +0.35%  {'time': 6}
+   ROSEUSDT         2022-05-13   3   -0.05%  {'stop': 3}
+   RSRUSDT          2022-10-11   3   +0.07%  {'time': 3}
+   RSRUSDT          2024-12-06   6   +0.21%  {'time': 6}
+   RVNUSDT          2022-09-17   9   +0.83%  {'time': 9}
+   SANDUSDT         2024-11-28   2   +0.05%  {'time': 2}
+   SFPUSDT          2022-11-20   9   +0.53%  {'time': 9}
+   SOLUSDT          2022-11-10  16   -1.82%  {'stop': 16}
+   SPELLUSDT        2024-02-24   3   -0.29%  {'stop': 3}
+   SRMUSDT          2022-11-10  13   -0.92%  {'stop': 13}
+   STEEMUSDT        2024-12-31   3   -0.13%  {'end of the tables': 3}
+   STMXUSDT         2023-07-26   3   -0.18%  {'stop': 2, 'time': 1}
+   STORJUSDT        2023-07-07   6   +0.45%  {'time': 6}
+   STORJUSDT        2023-12-25   3   +0.21%  {'time': 3}
+   SUNUSDT          2024-12-05   8   +0.10%  {'time': 8}
+   SXPUSDT          2023-04-06   6   +0.32%  {'time': 6}
+   TLMUSDT          2022-05-13   6   -0.18%  {'stop': 6}
+   TNSRUSDT         2024-06-12   3   +0.18%  {'time': 3}
+   TNSRUSDT         2024-07-06   3   -0.31%  {'stop': 3}
+   TOKENUSDT        2024-08-23   6   -0.05%  {'time': 6}
+   TOMOUSDT         2023-06-19   3   +0.15%  {'time': 2, 'stop': 1}
+   TOMOUSDT         2023-06-30  15   +0.26%  {'time': 15}
+   TOMOUSDT         2023-08-25   9   -0.33%  {'time': 5, 'stop': 4}
+   TOMOUSDT         2023-11-04   6   +0.28%  {'time': 6}
+   TRBUSDT          2022-07-29   6   -0.93%  {'stop': 6}
+   TRBUSDT          2022-08-31  18   +1.46%  {'time': 18}
+   TRBUSDT          2023-09-18  15   -1.75%  {'stop': 15}
+   TRBUSDT          2023-11-10  15   +0.53%  {'time': 15}
+   TRBUSDT          2024-01-01  15   +1.54%  {'time': 15}
+   TRBUSDT          2024-04-15   3   -0.09%  {'time': 3}
+   TRXUSDT          2022-06-15   3   -0.22%  {'stop': 3}
+   TRXUSDT          2024-12-05   9   +0.11%  {'time': 9}
+   TURBOUSDT        2024-11-25   3   +0.00%  {'time': 3}
+   UNFIUSDT         2022-06-02  21   -0.35%  {'time': 14, 'stop': 7}
+   UNFIUSDT         2022-07-31   9   -0.18%  {'time': 7, 'stop': 2}
+   UNFIUSDT         2023-09-10   6   +0.08%  {'time': 6}
+   UNFIUSDT         2024-10-27   3   +0.36%  {'contract ended': 2, 'time': 1}
+   UXLINKUSDT       2024-12-29   6   +0.11%  {'end of the tables': 5, 'time': 1}
+   WAVESUSDT        2022-04-05   9   +0.52%  {'time': 9}
+   WAVESUSDT        2022-05-13   3   -0.11%  {'stop': 3}
+   WAVESUSDT        2024-06-04  18   +0.74%  {'time': 18}
+   XEMUSDT          2024-01-26   9   +0.32%  {'time': 9}
+   XEMUSDT          2024-06-04  18   +0.54%  {'time': 18}
+   XLMUSDT          2024-12-05   3   +0.09%  {'time': 3}
+   XMRUSDT          2022-06-15   6   +0.02%  {'time': 6}
+   XMRUSDT          2024-02-07  18   -2.41%  {'stop': 18}
+   XRPUSDT          2024-12-05   6   -0.15%  {'time': 6}
+   XVGUSDT          2024-04-05  15   -0.60%  {'time': 8, 'stop': 7}
+   XVGUSDT          2024-12-07   6   -0.06%  {'time': 6}
+   XVSUSDT          2024-04-15   5   -0.06%  {'time': 5}
+   YFIUSDT          2023-11-19  18   +1.10%  {'time': 18}
+   ZENUSDT          2024-12-28   9   +0.00%  {'end of the tables': 7, 'time': 2}
+   ZETAUSDT         2024-09-22   3   -0.33%  {'stop': 3}
+   ZRXUSDT          2024-03-22  18   +0.84%  {'time': 14, 'stop': 4}
+
+correlation with the coin trend: 0.2
+correlation with Bitcoin: -0.03
+
+Cases not taken: {'60% open': 13, 'more than three new cases that day': 73}
+fills without a 5-minute bar at 01:00: none
+notes:
+   none
+
+Conditions
+   yes net mean above zero at a one-sided p of at most 0.10
+   yes largest loss at most 50%
+   yes above zero without LUNA, FTT, SRM, ANC, RAY
+   yes above zero without the three best cases
+   NO  2024 alone above zero
+   yes at least 12 of 18 settings above zero
+   yes stress line above zero
+step1: stopped in development

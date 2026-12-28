@@ -1,0 +1,22 @@
+Output of scripts/research/center/events_flow/power_plan.py, 28 Dec 2026. No return of an event stock was read with its sign.
+
+chosen by 9:27 price, cap a side None
+  long: orders a year 6007 (median 10, p90 33, most 704); filled stocks a year 2570 on 229 days; full positions a day 5.43; with ten places the account is turned 137 times; lists {1: 0.65, 2: 0.19, 3: 0.16}; by year {2017: 1180, 2018: 1588, 2019: 1840, 2020: 5749, 2021: 2167}; error by day 5.5 bp, visible 2.8 err 15.4; range ratio 1.6
+  short: orders a year 6332 (median 16, p90 44, most 637); filled stocks a year 2166 on 235 days; full positions a day 4.48; with ten places the account is turned 113 times; lists {1: 0.61, 2: 0.2, 3: 0.19}; by year {2017: 1437, 2018: 1378, 2019: 1378, 2020: 4491, 2021: 1869}; error by day 4.4 bp, visible 2.8 err 12.3; range ratio 1.44
+  both legs: error 3.6 visible 10.1  one-sided 5% needs 5.9 ; 80% power at 9.0
+
+chosen by 9:27 price, cap a side 10
+  long: orders a year 2030 (median 10, p90 10, most 10); filled stocks a year 856 on 228 days; full positions a day 2.22; with ten places the account is turned 56 times; lists {1: 0.55, 2: 0.2, 3: 0.24}; by year {2017: 883, 2018: 926, 2019: 945, 2020: 632, 2021: 786}; error by day 6.2 bp, visible 2.8 err 17.4; range ratio 1.79
+  short: orders a year 2263 (median 10, p90 10, most 10); filled stocks a year 907 on 233 days; full positions a day 2.36; with ten places the account is turned 60 times; lists {1: 0.54, 2: 0.21, 3: 0.25}; by year {2017: 909, 2018: 817, 2019: 822, 2020: 974, 2021: 897}; error by day 5.8 bp, visible 2.8 err 16.2; range ratio 1.67
+  both legs: error 4.5 visible 12.6  one-sided 5% needs 7.4 ; 80% power at 11.2
+
+chosen by 9:27 price, cap a side 20
+  long: orders a year 2835 (median 10, p90 20, most 20); filled stocks a year 1081 on 229 days; full positions a day 2.62; with ten places the account is turned 66 times; lists {1: 0.59, 2: 0.19, 3: 0.22}; by year {2017: 1035, 2018: 1138, 2019: 1175, 2020: 924, 2021: 995}; error by day 6.2 bp, visible 2.8 err 17.4; range ratio 1.74
+  short: orders a year 3593 (median 16, p90 20, most 20); filled stocks a year 1214 on 235 days; full positions a day 2.88; with ten places the account is turned 73 times; lists {1: 0.56, 2: 0.21, 3: 0.23}; by year {2017: 1118, 2018: 1036, 2019: 1051, 2020: 1420, 2021: 1293}; error by day 4.9 bp, visible 2.8 err 13.7; range ratio 1.58
+  both legs: error 4.1 visible 11.5  one-sided 5% needs 6.7 ; 80% power at 10.2
+
+chosen by the opening itself (not possible, for comparison), cap a side None
+  long: orders a year 5755 (median 7, p90 20, most 1302); filled stocks a year 5755 on 246 days; full positions a day 10.70; with ten places the account is turned 270 times; lists {1: 0.44, 2: 0.27, 3: 0.29}; by year {2017: 3210, 2018: 3365, 2019: 4191, 2020: 13101, 2021: 4175}; error by day 4.4 bp, visible 2.8 err 12.3; range ratio 1.59
+  short: orders a year 4550 (median 8, p90 22, most 1151); filled stocks a year 4550 on 246 days; full positions a day 8.12; with ten places the account is turned 205 times; lists {1: 0.43, 2: 0.27, 3: 0.29}; by year {2017: 3644, 2018: 2771, 2019: 2898, 2020: 9043, 2021: 3814}; error by day 3.4 bp, visible 2.8 err 9.5; range ratio 1.4
+  both legs: error 2.8 visible 7.8  one-sided 5% needs 4.6 ; 80% power at 7.0
+years 4.87
