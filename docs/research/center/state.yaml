@@ -1,6 +1,6 @@
 # Written by scripts/research_center.py (start, stage, close). The head of research
 # changes `parallel` and `queue` by hand. Guide: docs/research/center/README.md
-parallel: 2
+parallel: 3
 queue:
 - crypto
 - momentum
@@ -17,3 +17,7 @@ rounds:
   department: models
   stage: testing
   started: '2026-12-28T18:06:56+00:00'
+- id: crypto-r01
+  department: crypto
+  stage: scouting
+  started: '2026-12-28T19:37:11+00:00'
