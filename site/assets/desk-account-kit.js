@@ -56,8 +56,8 @@ const pair = (main, sub, cls = "") => `<span class="dk-n mono"><b${cls ? ` class
 const symbolHtml = (x) => (strange(x) ? `<b class="mono">${esc(x.symbol)}</b>` : tickerHtml(x.symbol));
 const facts = (rows) => `<dl class="dk-dl">${rows.filter(([, v]) => v !== "" && v != null).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
 
-/** The head of the columns, from 760 px. */
-export const positionHead = (close = false) => `<div class="dk-row dk-head${close ? " has-x" : ""}" aria-hidden="true"><div class="dk-sum"><span>Position</span><span>Today</span><span>Price</span><span>Change today</span><span>Since entry</span><span>Value</span></div></div>`;
+/** The head of the columns, from 760 px. `day`: what the change is of, `course`: whether the rows have a small line. */
+export const positionHead = (close = false, { day = "today", course = true } = {}) => `<div class="dk-row dk-head${close ? " has-x" : ""}" aria-hidden="true"><div class="dk-sum"><span>Position</span><span>${course ? "Today" : ""}</span><span>Price</span><span>Change ${esc(day)}</span><span>Since entry</span><span>Value</span></div></div>`;
 
 /**
  * One position as a row that opens: name and value above, today and since entry below. p: { symbol, name, side,
@@ -67,7 +67,7 @@ export const positionHead = (close = false) => `<div class="dk-row dk-head${clos
 export function positionRow(p, { note = "", extra = [], close = "" } = {}) {
   const short = p.side === "short";
   return `<li class="dk-row${close ? " has-x" : ""}"><details><summary class="dk-sum">
-      <span class="dk-id"><b class="mono">${esc(p.symbol)}</b><small>${short ? '<i class="dk-short">short</i> ' : ""}${esc(p.name || "")}${note ? `<span class="dk-wi"> · ${esc(note)}</span>` : ""}</small></span>
+      <span class="dk-id"><b class="mono">${esc(p.symbol)}</b><small>${short ? '<i class="dk-short">short</i> ' : ""}${esc(p.name || "")}${note ? `<span class="dk-wi">${p.name ? " · " : ""}${esc(note)}</span>` : ""}</small></span>
       <span class="dk-sp">${spark(p)}</span>
       ${pair(fPrice(p.price), `<span class="dk-p ${tone(p.today)}">${fSgnPct(p.today, 2)}</span>`)}
       <span class="dk-n mono dk-w"><b class="${tone(p.today)}">${fSgnPct(p.today, 2)}</b><small>${fUsdSg(p.today_usd)}</small></span>

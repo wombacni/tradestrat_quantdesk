@@ -154,31 +154,65 @@ def extra(tmp_path, expr):
                           f"console.log(JSON.stringify({expr}));")
 
 
-def test_the_extra_depot_says_what_is_missing_late_or_provisional(tmp_path):
-    book = {
-        "schema": 1, "status": "running", "start": "2026-03-01", "through": "2026-03-03",
+def depot(**more):
+    def position(symbol, side, price):
+        return {"symbol": symbol, "kind": "coin", "side": side, "qty": 50, "entry": 100,
+                "entry_date": "2026-03-01", "price": price, "before": 99, "share": 0.5,
+                "value": 50 * price * (1 if side == "long" else -1), "weight": 0.5, "today": 0.01,
+                "today_usd": 1, "pnl": 0.02, "pnl_usd": 100}
+    return {
+        "schema": 2, "status": "running", "start": "2026-03-01", "through": "2026-03-03",
         "asof": "2026-03-04T00:00:00Z", "equity": 10100, "initial": 10000, "ret": 0.01,
-        "last_day": 0.002, "long": 5000, "short_": -4900, "corrections": [["2026-02", -1.25]],
+        "before": 10080, "today": 0.002, "today_usd": 20, "cash": 9900, "long": 5100,
+        "short_": -4900, "corrections": [["2026-02", -1.25]],
         "daily": [["2026-02-28", 10000], ["2026-03-01", 10050], ["2026-03-02", 10080],
                   ["2026-03-03", 10100]],
-        "positions": [{"symbol": "AAA", "side": "long", "weight": 0.5, "value": 5000,
-                       "change": 0.1}],
-    }
-    d = json.dumps(book)
+        "positions": [position("AAA", "long", 102), position("BBB", "short", 98)],
+        "small": [["2026-03-03", 12, 80.5, 0.05]], "trades": [], **more}
+
+
+NOW = {"time": "2026-03-04T15:07:00Z", "live": 0.6, "equity": 10150, "ret": 0.015,
+       "today": 0.00495, "today_usd": 50, "long": 5150, "short_": -4900,
+       "positions": [{"price": 103, "value": 5150, "today": 0.0098, "today_usd": 50, "pnl": 0.03,
+                      "pnl_usd": 150}, None]}
+
+
+def test_the_extra_depot_says_what_is_missing_late_or_provisional(tmp_path):
+    d = json.dumps(depot())
     at = "Date.parse('{}')".format
     got = extra(tmp_path, f"""[X.stateOf(null), X.stateOf({{status: 'waiting', start: null}}),
       X.stateOf({{status: 'waiting', start: '2026-03-01'}}),
       X.stateOf({d}, {at('2026-03-05T12:00Z')}),
       X.stateOf({d}, {at('2026-03-06T12:00Z')}), X.fundingText({d}), X.courseOf({d}).value.at(-1),
       X.extraRoute(['paper', 'extra']), X.extraRoute(['paper', 'extra', 'nothing']),
-      X.extraSection({d}), X.extraSection(null)]""")
+      X.extraSection({d}), X.extraSection(null), X.extraRoute(['paper', 'extra', 'trades']),
+      X.smallText({d}, '2026-03-03'), X.smallText({d}, '2026-03-02')]""")
     assert got[0] == "The extra depot has no figures in this build."
     assert got[1] == "It has not begun yet." and got[2].startswith("It begins on 1 Mar")
     assert got[3] == "" and got[4].startswith("New figures are late.")
     assert "provisional" in got[5] and "−$1.25 for February 2026" in got[5]
     assert got[6] == pytest.approx(0.01) and got[7] == {"tab": "overview"} and got[8] is None
-    assert "$10,100" in got[9] and "not proven" in got[9] and "one day behind" in got[9]
-    assert "no figures" in got[10]
+    assert "$10,100" in got[9] and "not proven" in got[9] and "end of 3 Mar" in got[9]
+    assert "estimated" not in got[9].split("</header>")[1]
+    assert "no figures" in got[10] and got[11] == {"tab": "trades"}
+    assert got[12] == "and 12 small trades back to the shares: $80.50, cost $0.05"
+    assert got[13] == ""
+
+
+def test_the_extra_depot_shows_the_prices_of_now_as_an_estimate(tmp_path):
+    d = json.dumps(depot(estimate=NOW))
+    old = json.dumps(depot(estimate={**NOW, "time": "2026-03-03T23:00:00Z"}))
+    x, c, tile, stale, closed = extra(tmp_path, f"""[X.asBook({d}), X.courseOf({d}),
+      X.extraSection({d}), X.asBook({old}), X.asBook({json.dumps(depot())})]""")
+    assert (x["equity"], x["before"], x["today_usd"], x["asof"]) == (10150, 10100, 50, NOW["time"])
+    a, b = x["positions"]
+    assert (a["price"], a["before"], a["pnl_usd"], a["entry"]) == (103, 102, 150, 100)
+    assert a["weight"] == pytest.approx(5150 / 10150) and "stale" not in a
+    # without a price of now: its last one, its profit to then, and no figure for today
+    assert (b["price"], b["pnl_usd"], b["today"], b["stale"]) == (98, 100, None, True)
+    assert c["now"] and c["dates"][-1] == "2026-03-04" and c["value"][-1] == 0.015
+    assert "estimated, " in tile and "$10,150" in tile
+    assert stale["equity"] == closed["equity"] == 10100 and closed["today_usd"] == 20
 
 
 def test_the_bar_counts_positions_above_and_below_their_entry(tmp_path):
