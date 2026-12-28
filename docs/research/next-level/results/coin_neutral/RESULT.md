@@ -3,6 +3,8 @@
 28 December 2026. Plan: [`coin_neutral.md`](../../prereg/coin_neutral.md), frozen and pushed before the read (commit `ee7a8645`). Perpetuals on Binance, dead coins included, the 60 most traded. After 5 bp and
 the half-spread a side, funding charged. Sharpe ratios are a year, idle cash earns nothing.
 
+> **Status, set by the owner on 28 December 2026: first success, kept under observation** (the `trend` book only). This is a decision to watch it, not a new verdict: the test below still reads NOT SHOWN, Tier C. The owner can trade perpetuals; the fee is not on record yet. Observation starts with the first day after the read, 22 December 2026, with the rule unchanged. No paper book was opened.
+
 ## The answer
 
 | Book | Development 2021-24 | **Read, January 2025 to December 2026** | 95% interval | p | Verdict |
