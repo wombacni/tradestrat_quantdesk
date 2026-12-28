@@ -191,6 +191,15 @@ def view_book(e: Engine, k: str) -> dict:
            if cfg["type"] == "own" else {})}
 
 
+def refusals(state: State, now: pd.Timestamp) -> list[str]:
+    """Own trades that could not be booked, for a day at most and only until a later one was: then
+    the owner has seen it and gone on."""
+    booked = max((utc(t["time"]) for t in state.trades if t["why"] == "own trade"), default=None)
+    return [f"Own trade in {x['symbol']} not booked: {x['why']}." for x in state.refused
+            if now - utc(x["time"]) < pd.Timedelta(days=1)
+            and (booked is None or booked <= utc(x["time"]))]
+
+
 def view(e: Engine) -> dict:
     books = []
     for k in e.on:
@@ -204,8 +213,7 @@ def view(e: Engine) -> dict:
     days = sorted({d for b in books for d, _ in b["daily"]})
     by = [dict(map(tuple, b["daily"])) for b in books]
     daily = [[d, round(sum(x[d] for x in by), 2)] for d in days if all(d in x for x in by)]
-    e.notes += [f"Own trade in {x['symbol']} not booked: {x['why']}." for x in e.state.refused
-                if e.now - utc(x["time"]) < pd.Timedelta(days=3)]
+    e.notes += refusals(e.state, e.now)
     times = sorted(set.intersection(*(set(t for t, _ in b["course"]) for b in books))
                    if books else set())
     now = [dict(map(tuple, b["course"])) for b in books]

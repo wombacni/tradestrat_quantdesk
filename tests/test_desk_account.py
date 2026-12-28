@@ -4,6 +4,7 @@ import copy
 import json
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -330,3 +331,15 @@ def test_a_waiting_run_takes_a_later_trade_along():
     first = yaml.safe_load((flows / "pages.yml").read_text())["jobs"]["build"]["steps"][0]
     assert first["uses"].startswith("actions/checkout")
     assert first["with"]["ref"] == "${{ github.ref }}"  # the branch, not the commit of the request
+
+
+def test_a_refused_trade_is_named_until_the_owner_has_gone_on():
+    now = pd.Timestamp("2026-12-28T20:00:00Z")
+    state = SimpleNamespace(trades=[], refused=[])
+    state.refused = [{"time": "2026-12-28T18:52:00Z", "symbol": "NVDIA", "why": "no price"}]
+    assert run.refusals(state, now) == ["Own trade in NVDIA not booked: no price."]
+    assert run.refusals(state, now + pd.Timedelta(days=1)) == []
+    state.trades = [{"time": "2026-12-28T19:00:00Z", "why": "decision"}]
+    assert len(run.refusals(state, now)) == 1               # another book's trade says nothing
+    state.trades.append({"time": "2026-12-28T19:00:00Z", "why": "own trade"})
+    assert run.refusals(state, now) == []
