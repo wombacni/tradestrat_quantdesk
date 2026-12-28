@@ -148,6 +148,14 @@ jobs:
           ssh-key: ${{ secrets.PRIVATE_DATA_KEY }}
           path: private_data
           persist-credentials: false
+          # everything but the extra depot's tables of prices: they never come onto this runner. book.json is
+          # for the site; positions.json is for a valuation only and is never copied to the site, a log or a cache
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/coin_demand/*
+            /coin_demand/book.json
+            /coin_demand/positions.json
       - name: Warn when the private overlay is missing
         if: steps.overlay.outcome == 'failure'
         run: echo "::warning::The private overlay could not be checked out (deploy key?). Withheld records show statistics only."
@@ -229,6 +237,14 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python -m quantdesk.paper_live --out site/data
+
+      # the extra depot "Coin demand from America" (quantdesk/coin_demand, docs/DESK_ACCOUNT.md): worked out
+      # once a day in the private repository. Only its finished figures are taken, key by key, and only
+      # while the site is private. Without them the page says so.
+      - name: Take the extra depot's figures
+        if: steps.fetch.outputs.noop != 'true' && vars.PUBLIC_SITE == 'off' && steps.overlay.outcome == 'success'
+        continue-on-error: true
+        run: python -m quantdesk.coin_demand.publish --private private_data --out site/data
 
       - name: Commit metric history
         if: steps.mode.outputs.mode == 'close'

@@ -163,3 +163,86 @@ def test_the_gate_of_the_private_overlay(tmp_path):
                                    "GITHUB_OUTPUT": str(out)})
         assert out.read_text() == f"on={want}\n"
         assert ("::warning::" in done.stdout) == bool(key and public != "off")
+
+
+def test_the_extra_depot_lets_only_its_figures_through():
+    steps = load()["jobs"]["build"]["steps"]
+    names = [s.get("name") for s in steps]
+    checkout = steps[names.index("Check out the private overlay")]["with"]
+    # the tables of prices never come onto the public repository's runner
+    assert checkout["sparse-checkout-cone-mode"] is False
+    assert checkout["sparse-checkout"].split() == [
+        "/*", "!/coin_demand/*", "/coin_demand/book.json", "/coin_demand/positions.json"]
+    take = steps[names.index("Take the extra depot's figures")]
+    assert names.index("Check out the private overlay") < names.index(take["name"])
+    assert names.index(take["name"]) < names.index("Deploy to Cloudflare Pages")
+    assert "vars.PUBLIC_SITE == 'off' && steps.overlay.outcome == 'success'" in take["if"]
+    assert take["continue-on-error"] is True and "env" not in take
+    assert take["run"] == ("python -m quantdesk.coin_demand.publish --private private_data "
+                           "--out site/data")
+    # nobody else touches the folder, and no step prints it
+    assert [s["name"] for s in steps if "coin_demand" in str(s)] == [
+        "Check out the private overlay", "Take the extra depot's figures"]
+    for s in steps:
+        if "private_data" in str(s.get("run", "")):
+            assert s is take
+
+
+PRIVATE = Path("deploy/private/coin-demand.yml")
+
+
+def test_the_private_workflow_publishes_nothing():
+    text, doc = PRIVATE.read_text(), yaml.safe_load(PRIVATE.read_text())
+    assert not Path(".github/workflows/coin-demand.yml").exists()        # it does not run here
+    assert doc["permissions"] == {"contents": "write"} and list(doc["jobs"]) == ["pull"]
+    assert doc["concurrency"]["cancel-in-progress"] is False
+    steps = doc["jobs"]["pull"]["steps"]
+    uses = {s["uses"].split("@")[0] for s in steps if "uses" in s}
+    assert uses == {"actions/checkout", "actions/setup-python"}          # no artifact, page or cache
+    for word in ("secrets.", "upload", "pages:", "id-token", "wrangler", "set -x", "printenv",
+                 "cat ", "head ", "cache:"):
+        assert word not in text, word
+    code = next(s["with"] for s in steps if s.get("name") == "Check out the code")
+    assert (code["repository"], code["ref"], code["persist-credentials"]) == (
+        "wombacni/tradestrat_quantdesk", "main", False)
+    # everything that costs time waits for a new day; what is kept lies in the private checkout
+    first = [s.get("name") for s in steps].index("Is there a new day?")
+    for s in steps[first + 1:-1]:
+        assert s["if"] == "steps.look.outputs.go == 'true'"
+    adds = [x.strip() for s in steps for x in str(s.get("run", "")).splitlines() if "git add" in x]
+    assert adds == ["git add coin_demand"]
+    keep = next(s for s in steps if s.get("name") == "Keep them here")
+    assert keep["working-directory"] == "private"
+
+
+def test_the_private_workflow_ends_at_once_without_a_new_day(tmp_path):
+    import datetime as dt
+    import os
+    import subprocess
+
+    import pytest
+
+    if subprocess.run(["date", "-u", "-d", "2026-01-01 +1 day", "+%F"],
+                      capture_output=True).returncode:
+        pytest.skip("needs GNU date, as on the runner")
+    steps = yaml.safe_load(PRIVATE.read_text())["jobs"]["pull"]["steps"]
+    run = next(s for s in steps if s.get("id") == "look")["run"]
+    days = tmp_path / "private" / "coin_demand" / "days"
+    days.mkdir(parents=True)
+    stub = tmp_path / "bin" / "curl"
+    stub.parent.mkdir()
+    today = dt.datetime.now(dt.UTC).date()
+    for ago, event, there, want in ((1, "schedule", 0, "false"), (2, "schedule", 0, "true"),
+                                    (2, "schedule", 1, "false"), (5, "schedule", 0, "true"),
+                                    (1, "workflow_dispatch", 1, "true")):
+        for f in days.iterdir():
+            f.unlink()
+        (days / f"{today - dt.timedelta(days=ago)}.csv").write_text("")
+        stub.write_text(f"#!/bin/sh\nexit {there}\n")
+        stub.chmod(0o755)
+        out = tmp_path / "out"
+        out.write_text("")
+        subprocess.run(["bash", "-e", "-c", run], check=True, cwd=tmp_path, capture_output=True,
+                       env={**os.environ, "EVENT": event, "GITHUB_OUTPUT": str(out),
+                            "PATH": f"{stub.parent}:{os.environ['PATH']}"})
+        assert out.read_text() == f"go={want}\n", (ago, event, there)
