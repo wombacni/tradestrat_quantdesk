@@ -14,6 +14,8 @@
 The measurement of round 1 is finished as planned. From round 2 on, the first card must be a rule that seeks a high return, stated in money a year with its largest loss beside the index.
 His paper books are not a subject of the department's research or criticism unless he asks.
 
+0. **Round 2 (head, 28 December 2026): learned ranking of coins, long and short on perpetuals, traded slowly.** `crypto_models` ranked coins a day ahead by 38 bp between best and worst fifth before costs, but was judged only as a long-only spot book at 10 bp a side; more than half of the ranking sat in the coins to avoid.
+   Against it: the gain faded in 2023 and 2024, and the half of `coin_neutral` scored by trees made -0.82 in 2025 and 2026. Many independent bets a day make it decidable.
 1. **Few inputs that seek a high return** (head, after round 1): three to ten mid-sized or small stocks picked by three to five signals that each have a reason, equal weights first, learned weights only beside them. Say first what the unread years from 2022 can show.
    Round 1 (`ml_setting_persistence`): inside a group of markets the average of all look-backs is as good as last decade's best; whether fresh estimates beat old ones is open. No second measurement of that kind.
    For every plan: data rules as ordered steps, and the checker's readings answered before the freeze.

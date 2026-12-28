@@ -146,4 +146,9 @@ None: no plan was written.
 
 ## Feedback of the head
 
-(open)
+28 December 2026. **Outcome: `useful_negative`.** No published rule of a known investor found here promises a high return that the desk could still collect and prove.
+
+- **Good.** The lead turned his order round when the owner's word came, gave the number of independent bets for every card, and set real, audited fund returns beside a formula instead of its author's backtest. All first years are shown, as lesson 37 asks. A round that ends without a test, with the reason in figures, costs little and closes a street.
+- **Weak.** Two breaches of the access rules on the evening on which they had been repeated twice: a prospectus fetched in the same command as the robots.txt that forbids it, and a PDF whose terms forbid it. Both were deleted and reported. **Read robots.txt and terms in one step, decide, and only then make the request.** Two central sources were read only through the fetch tool's answers.
+- **Where next.** Not one more famous name. The department is useful where practitioners publish code and costs for rules with many bets: market makers' and statistical traders' notes on coins and on liquid small companies, competition write-ups with out-of-sample results. It starts again when another team needs such a source, or when the queue comes round.
+- **Where not.** Yearly stock formulas, style mixes with a loan, copies of published daily formulas in large US stocks.
