@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **New research reaches every widget (28 Dec 2026):** 18 tests of 22 and 28 December have their strategy page, curves and a place in the leaderboard, return and risk, the correlation, the pipeline and the advice; the log lists every test; "New ideas" shows the strategies tested last by itself. A new test without a record, or a reason for having none, fails the checks.
 - **The bar at the bottom moves cleanly (28 Dec 2026):** after a swipe between boards the mark no longer jumps back and slides a second time (Safari on the iPhone), the names stay readable while it passes, and the bar no longer changes its look during a swipe.
 - **Research center (28 Dec 2026):** `/research-center` starts a head of research who runs six departments of agents one after the other (momentum, great investors, coins, events and flows, learned models, cross-asset), checks ideas for repeats, approves data, judges results and gives feedback. Its pages have their own group under Research, "All tests", Documents; its tests appear like every other test. Handbook: `docs/research/center/README.md`.
 - **Test results in finer groups (28 Dec 2026):** "Interesting, not proven" for tests that were ahead before and after and lack only months, each with the reason and what is missing (four so far, by three written conditions); "Faded or too costly" apart from "No gain shown".

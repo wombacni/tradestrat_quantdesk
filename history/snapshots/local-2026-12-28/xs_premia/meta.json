@@ -1,0 +1,19 @@
+{
+ "command": "python scripts/research_record.py xs_premia",
+ "data_source": "ext/etf_daily; ext/futures_proxies; ext/aqr for the gate read",
+ "run_date": "2026-12-22",
+ "universe": "country, sector, bond and commodity ETFs, market neutral",
+ "candidate": "xs_premia",
+ "known_biases": [
+  "See the result page."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/xs_premia.md",
+ "result": "docs/research/next-level/results/xs_premia/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

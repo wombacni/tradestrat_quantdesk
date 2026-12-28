@@ -1,0 +1,62 @@
+# Which daily series of a finished test becomes its strategy record (scripts/research_record.py).
+# One entry per test with a return path of its own; the words (what, data, verdict in plain language, trials) come from
+# the knowledge base. `check`: the published Sharpe ratios above T-bills, before and later; the record is refused when
+# the series does not give them again. Tests without a path carry `no_record` with the reason in the knowledge base.
+# `run`: the folder of the day a record is written; a later record names its own.
+run: local-2026-12-28
+records:
+  # --- 28 December 2026
+  coin_neutral:
+    name: "Coin trend: 60 coins, long and short"
+    maker: coin_trend
+    split: ["2021-03-01", "2024-12-29", "2025-01-01", "2026-12-21"]
+    check: [0.92, 0.81]
+    benchmark: null
+    caveats:
+      - "The test had two books. This is the trend book; the neutral book of eight signals failed its read."
+      - "The capital behind the perpetuals is counted at the T-bill rate, so the Sharpe ratio is that of the positions."
+      - "At 25 bp a side about 0.25 is left of the Sharpe ratio."
+  coin_premia:
+    name: "Coin demand from America"
+    maker: coin_america
+    split: ["2021-04-01", "2024-12-29", "2025-01-01", "2026-12-21"]
+    check: [1.57, 1.07]
+    benchmark: null
+    caveats:
+      - "The signal faded: it ranked the coins well in 2021 and hardly at all in 2026. The later gain came from the short side."
+      - "The test also held a book with Korea and one of spot against perpetual; both did worse."
+      - "The capital behind the perpetuals is counted at the T-bill rate, so the Sharpe ratio is that of the positions."
+  best_stock:
+    name: "Best three S&P 500 stocks of the past half year"
+    maker: best_three
+    split: ["2001-01-01", "2021-12-31", "2022-01-03", "2026-12-11"]
+    check: [null, null]
+    whole: 0.62
+    benchmark: SPY
+    picked: true
+    caveats:
+      - "Not the claim that was tested: the best three over half a year were picked from 100 variants after all of them had been seen."
+      - "The largest loss was 71%. Many companies that left the index before 2015 are missing, which flatters the early years."
+  coin_options:
+    name: "Selling hedged straddles on SOL, XRP and BNB"
+    maker: coin_straddles
+    split: ["2025-01-02", "2026-12-24", null, null]
+    check: [0.02, null]
+    benchmark: null
+    caveats:
+      - "Only 2025 and 2026, read once: earlier trades of small coins do not exist. The size is scaled to 15% volatility afterwards."
+  # --- 22 December 2026: the programme and its follow-ups
+  multi_premium: {name: "Diversified premium portfolio: six ideas in one book", files: [multi_premium/dev/daily_grid.parquet, multi_premium/locked/daily_grid.parquet], pick: {cell: average}, check: [1.09, 0.78]}
+  crypto_trend: {name: "Bitcoin and Ether only in an uptrend", files: [crypto_trend/trend_daily.parquet, crypto_trend/locked/trend_daily.parquet], pick: average, calendar: true, check: [1.57, 0.54], benchmark: null}
+  tsy_eom: {name: "Long Treasuries at the month end", files: [tsy_eom/dev_daily.csv, tsy_eom/locked_daily.csv], check: [0.71, 0.44]}
+  rb_core: {name: "Risk-balanced core: stocks, bonds, gold, commodities", files: [rb_core/dev_daily.parquet, rb_core/locked_daily.parquet], pick: {book: rule, cell: average}, check: [0.75, 0.65]}
+  xa_trend: {name: "Trend over 31 funds from four asset classes", files: [xa_trend/dev_daily.parquet, xa_trend/locked_daily.parquet], pick: {series: average}, check: [0.56, 0.46]}
+  index_reversal_live: {name: "Index reversal before the close, fixed average of rules", files: [index_reversal_live/dev_daily.csv, index_reversal_live/locked_daily.csv], prefix: "1540_", check: [0.75, 0.59], at_1540: true}
+  ind_trend: {name: "Trend over 48 US industries", files: ["ind_trend/dev_20261222T020152Z/dev_candidate_daily.parquet", "ind_trend/read_20261222T021129Z/locked_candidate_daily.parquet"], pick: average, check: [0.61, 0.55]}
+  mom_div: {name: "Broad stock momentum, 30 to 100 names", files: [mom_div/dev/daily/grid_average.parquet, mom_div/locked/daily/grid_average.parquet], check: [0.50, 0.37]}
+  muni_cef_january: {name: "Municipal bond funds in January", files: [muni_cef_january/dev_daily.csv, muni_cef_january/locked_daily.csv], pick: {path: grid_average}, check: [1.10, 0.48]}
+  stockbond_flow: {name: "Trading ahead of 60/40 rebalancing", files: [stockbond_flow/dev_daily_headline.csv, stockbond_flow/locked_daily_headline.csv], check: [0.15, -0.05]}
+  loser_eom: {name: "Selling weak stocks short before the month end", files: [loser_eom/dev/daily/grid_average.parquet, loser_eom/locked/daily/grid_average.parquet], check: [-0.05, -0.11]}
+  xs_premia: {name: "Market-neutral premia on 40 funds", files: ["xs_premia/dev_20261222T053341Z/dev_daily.parquet", "xs_premia/read_20261222T055150Z/locked_daily.parquet"], pick: average, check: [-0.71, -0.42]}
+  tech_momentum: {name: "Momentum with agreeing monthly, weekly and daily trends", files: [tech_momentum/dev/daily/grid_average.parquet, tech_momentum/locked/daily/grid_average.parquet], check: [0.40, 0.29]}
+  pairs_vecm: {name: "Stock pairs with a tested tie", files: [pairs_vecm/dev/daily/grid_average.parquet, pairs_vecm/locked/daily/grid_average.parquet], check: [0.30, -0.66]}

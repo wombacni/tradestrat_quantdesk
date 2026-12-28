@@ -192,6 +192,11 @@ By itself, with the merge to `main` ([`RESULTS.md`](../../RESULTS.md), "How a re
 | `docs/research/center/departments/<department>/entries/<id>.yaml` | the draft entry; the head puts it into `knowledge_base.yaml` |
 | `config/research/<id>.yaml`, `scripts/research/center/<department>/` | settings, code, `trials.csv` |
 
+A pre-registered test with daily returns also gets its **strategy record** before the merge (`scripts/research_record.py`,
+steps in `RESULTS.md`): only then does it stand in the leaderboard, return and risk, the correlation, the pipeline, "New
+ideas" and, with its figures, in the log. The quant leaves the saved daily series (net, at double cost, T-bill rate, exposure) in the
+test's folder of the store; a test without one says why in `no_record`. `knowledge_base.py check` fails when both are missing.
+
 The draft names under `sources` and `links` only files that exist. The head runs `knowledge_base.py check`, `render`, `research_center.py check` and the tests.
 
 ## 10. What the head may decide, and what stays with the owner

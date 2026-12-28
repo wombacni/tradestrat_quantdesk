@@ -84,3 +84,21 @@ date,id,metric,point,lo,hi,double_cost,verdict,source,note
 2026-12-23,night_day,sharpe,0.4857,-0.4527,1.6468,-0.0100,inconclusive,"Local research store: opening and closing auction prices and 1-minute bars of Nasdaq-100 members (Databento, Nasdaq prints), daily closes, T-bill rate FRED DTB3",first result
 2026-12-23,orb_in_play,sharpe,-1.0182,-2.0555,-0.0672,-2.0454,inconclusive,"Local research store: 1-minute bars with volume and cross prices of Nasdaq-100 members (Databento, Nasdaq prints), T-bill rate FRED DTB3",first result
 2026-12-24,earn_react_intraday,sharpe,-0.0622,-0.8706,0.8645,-0.2347,no_edge,"Licensed minute bars (internal use, not published), local daily closes, a delisted-stock set, SEC earnings releases, T-bill rate FRED DTB3",first result
+2026-12-28,best_stock,sharpe,0.5604,0.1253,1.0095,0.5542,inconclusive,"stock_join sp500 with us_panel where it has no price; SPY; abroad ext/intl_stocks, ext/french",first result
+2026-12-28,coin_neutral,sharpe,0.8649,-0.1364,1.7950,0.7313,no_edge,"ext/crypto_archive (Binance USD-margined perpetuals, hourly and 5-minute bars, funding, positioning)",first result
+2026-12-28,coin_options,sharpe,-0.0093,-1.5155,2.2187,-0.3068,loses,"ext/deribit_option_trades (public trade history), closes and funding of Binance perpetuals",first result
+2026-12-28,coin_premia,sharpe,1.6006,0.5939,2.6987,1.3188,inconclusive,"ext/coinbase_daily_full, ext/upbit_daily_full, ext/crypto_archive (Binance spot and perpetuals), ext/crypto (Kraken) for the check",first result
+2026-12-22,crypto_trend,sharpe,1.5168,0.7226,2.2106,1.4231,inconclusive,"ext/crypto: Bitstamp daily BTC-USD and ETH-USD; Kraken archive (LTC, XRP, XMR, BCH, ETC, DASH, ZEC, EOS)",first result
+2026-12-22,ind_trend,sharpe,0.6141,0.1880,1.0257,0.5751,inconclusive,ext/french 48_industry_portfolios_daily; ext/index_daily (24 non-US country indices),first result
+2026-12-22,index_reversal_live,sharpe,0.7456,0.1581,1.3786,0.6356,inconclusive,"data/store 1-minute bars of SPY and QQQ and daily closes; ^VIX; ext/etf_daily (MDY, IJR, RSP, VTI); ^GDAXI 1-minute bars",first result
+2026-12-22,loser_eom,sharpe,-0.0475,-0.5026,0.4705,-0.2222,loses,data/store daily stocks and meta/sp500_membership.csv; ext/jkp daily country factors; ext/french daily momentum deciles,first result
+2026-12-22,mom_div,sharpe,0.5041,0.0959,0.9662,0.4894,lags_benchmark,"data/store daily stocks and meta/sp500_membership.csv; ext/french 25 size x momentum portfolios (US, Europe, Japan, Asia Pacific ex Japan)",first result
+2026-12-22,multi_premium,sharpe,1.0936,0.5008,1.6732,1.0118,inconclusive,daily returns and positions of the six frozen rules; ext/futures_proxies and ext/french for the replication,first result
+2026-12-22,muni_cef_january,sharpe,1.0983,0.4282,1.6615,0.9578,inconclusive,data/store/daily (closed-end funds and MUB) with a distribution overlay in ext/muni_cef,first result
+2026-12-22,pairs_vecm,sharpe,0.3013,-0.3257,0.8908,0.0909,no_edge,"Local store, daily bars of S&P 500 members as of each date; ext/etf_daily (60 funds)",first result
+2026-12-22,rb_core,sharpe,0.7482,0.2075,1.3040,0.7450,inconclusive,"ext/etf_daily; ext/french daily market and T-bill; ext/futures_proxies (US20, US10, GOLD, FTSE100, GILT)",first result
+2026-12-22,stockbond_flow,sharpe,0.1459,-0.2446,0.5086,-0.1036,no_edge,"ext/etf_daily (SPY, IEF, TLT); ext/futures_proxies (FTSE100, GILT, DAX, BUND, TOPIX, JGB)",first result
+2026-12-22,tech_momentum,sharpe,0.4034,-0.0789,0.8821,0.3864,no_edge,"Local store, daily bars of S&P 500 members as of each date; ext/intl_stocks (members of FTSE 100, DAX, CAC 40, Nikkei 225, S&P/TSX 60, survivors only)",first result
+2026-12-22,tsy_eom,sharpe,0.7148,0.2683,1.1532,0.4051,inconclusive,"ext/etf_daily (IEF, TLT); ext/futures_proxies (GILT, CAD10, JGB, CH10, US10, US20)",first result
+2026-12-22,xa_trend,sharpe,0.5551,0.0619,1.0386,0.5017,inconclusive,ext/etf_daily; ext/futures_proxies (19 and 46 markets),first result
+2026-12-22,xs_premia,sharpe,-0.7105,-1.1559,-0.1855,-0.8368,loses,ext/etf_daily; ext/futures_proxies; ext/aqr for the gate read,first result

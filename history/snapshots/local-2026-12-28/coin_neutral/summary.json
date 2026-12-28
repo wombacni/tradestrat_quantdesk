@@ -1,0 +1,67 @@
+{
+ "id": "coin_neutral",
+ "name": "Coin trend: 60 coins, long and short",
+ "verdict": "no_edge",
+ "verdict_text": "Trading coins against each other on eight signals failed in 2025 and 2026. Following the trend of 60 coins up and down held up well, but two years cannot prove it. Positive, but the 95% range includes zero: luck explains it as well.",
+ "metric": "sharpe",
+ "point": 0.8649477532167555,
+ "lo": -0.13638613720195963,
+ "hi": 1.7950397049903422,
+ "double_cost": 0.7312804010179501,
+ "deflated_sharpe": 0.20383249850432317,
+ "n_trials": 85,
+ "period": [
+  "2021-03-02",
+  "2024-12-30"
+ ],
+ "source": "ext/crypto_archive (Binance USD-margined perpetuals, hourly and 5-minute bars, funding, positioning)",
+ "run_date": "2026-12-28",
+ "universe": "crypto perpetuals, dead coins included",
+ "benchmark": null,
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+  "The test had two books. This is the trend book; the neutral book of eight signals failed its read.",
+  "The capital behind the perpetuals is counted at the T-bill rate, so the Sharpe ratio is that of the positions.",
+  "At 25 bp a side about 0.25 is left of the Sharpe ratio."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.8649477532167555,
+ "total_sharpe": 1.0828929943661376,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "trend",
+ "result_doc": "docs/research/next-level/results/coin_neutral/RESULT.md",
+ "holdout": {
+  "period": [
+   "2025-01-02",
+   "2026-12-11"
+  ],
+  "point": 0.8303986165872128,
+  "lo": -0.6157609717383847,
+  "hi": 2.1008324549201,
+  "double_cost": 0.674756075786805,
+  "excess_sharpe": 0.8303986165872128,
+  "total_sharpe": 1.1140153067023641,
+  "alpha_ann": null,
+  "alpha_t": null,
+  "beta": null,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "improve",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: the trend book kept nine tenths of its strength in 2025 and 2026, so watch it unchanged on the desk's own paper account; two years cannot prove it and fees decide what is left."
+ }
+}

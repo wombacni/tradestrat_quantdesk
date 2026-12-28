@@ -16,13 +16,26 @@ by hand. Three sources, each with its place under Research:
 | A record folder `history/snapshots/<run>/<strategy_id>/` (below) | In addition a strategy page with curves, risk and robustness, and a row in the leaderboard | `quantdesk/lab.py` -> `lab.json`, `lab/<id>.json` |
 | A row in the table of the strategy search (`research/lines/high_return/search/CATALOGUE.md`) or a page under `docs/` | "All tests", parts "Strategy search" and "Documents" | `quantdesk/findings.py` -> `findings-search.json`, `findings-documents.json` |
 
+Every widget under Research fills itself from these files; none is kept by hand:
+
+| Widget | From |
+|---|---|
+| Headline, "Latest results", "All tests" | the knowledge base |
+| "Log" (tile and view) | the knowledge base, and `history/lab_log.csv` for tests with a record |
+| "Full backtests", "Strategies", "Closest to passing", "Pipeline", "Advice", "Return and risk", "Correlation", "New ideas" | the strategy records |
+
 So for a new result:
 
 1. Write the result page (`docs/research/next-level/results/<id>/`).
 2. Add the entry in the knowledge base with a `plain` sentence: what came out, for an investor who is not a statistician.
    It is the first thing the site shows. No tier, test statistic or name of a criterion in it.
-3. `python scripts/knowledge_base.py check`, then `render`, and `pytest -q tests/test_findings.py tests/test_knowledge_base.py`.
-4. Merge to `main`. The next build shows it at the top of "Latest results". A folder without an entry fails the tests; it
+3. Write the strategy record, so that the result also stands in the leaderboard, return and risk, the correlation, the
+   pipeline, "New ideas" and the log with its figures: add the test's saved daily series to `config/research_records.yaml`,
+   a line of advice to `config/audit_verdicts.yaml`, then `python scripts/research_record.py <id>` (it refuses a series
+   that does not give the published figures) and `python -m quantdesk.lab record`. Commit and push the private clone
+   first ([HOSTING.md](HOSTING.md)). A test without daily returns of its own says why in the field `no_record` instead.
+4. `python scripts/knowledge_base.py check` (it fails when step 3 was left out), then `render`, and `pytest -q tests/test_findings.py tests/test_knowledge_base.py`.
+5. Merge to `main`. The next build shows it at the top of "Latest results". A folder without an entry fails the tests; it
    cannot stay invisible unnoticed.
 
 The site's word for the outcome follows from `status` and `failure_class` (`outcome()` in `quantdesk/findings.py`):

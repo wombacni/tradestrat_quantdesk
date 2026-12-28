@@ -1,0 +1,64 @@
+{
+ "id": "xs_premia",
+ "name": "Market-neutral premia on 40 funds",
+ "verdict": "loses",
+ "verdict_text": "Value, momentum and yield on 40 funds, bought and sold against each other, lost money. It earned less than T-bills after costs.",
+ "metric": "sharpe",
+ "point": -0.710469977830012,
+ "lo": -1.1558902271008207,
+ "hi": -0.18554169212891872,
+ "double_cost": -0.836784385154235,
+ "deflated_sharpe": 1.0842271063459312e-05,
+ "n_trials": 26,
+ "period": [
+  "2009-01-02",
+  "2018-12-31"
+ ],
+ "source": "ext/etf_daily; ext/futures_proxies; ext/aqr for the gate read",
+ "run_date": "2026-12-22",
+ "universe": "country, sector, bond and commodity ETFs, market neutral",
+ "benchmark": "SPY",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": -0.710469977830012,
+ "total_sharpe": -0.5632005240835404,
+ "alpha_ann": -0.015983671849881226,
+ "alpha_t": -2.1033299729367823,
+ "beta": -0.017584204111610765,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "long_short_premia",
+ "result_doc": "docs/research/next-level/results/xs_premia/RESULT.md",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-18"
+  ],
+  "point": -0.4153893416954647,
+  "lo": -1.210359363478379,
+  "hi": 0.3963893584509749,
+  "double_cost": -0.5293523276341653,
+  "excess_sharpe": -0.4153893416954647,
+  "total_sharpe": 0.6568459990321709,
+  "alpha_ann": -0.010689521972269026,
+  "alpha_t": -1.0584290303148884,
+  "beta": -0.002098510094905258,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: it lost against T-bills in both periods."
+ }
+}

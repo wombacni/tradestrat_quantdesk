@@ -1,0 +1,64 @@
+{
+ "id": "loser_eom",
+ "name": "Selling weak stocks short before the month end",
+ "verdict": "loses",
+ "verdict_text": "Weak stocks do fall before the end of the month, but the pattern earns only what the trading costs. It earned less than T-bills after costs.",
+ "metric": "sharpe",
+ "point": -0.047529563385648205,
+ "lo": -0.5026364382216354,
+ "hi": 0.4704621151923805,
+ "double_cost": -0.22222282253823877,
+ "deflated_sharpe": 0.005390131072798604,
+ "n_trials": 63,
+ "period": [
+  "2005-01-03",
+  "2018-12-31"
+ ],
+ "source": "data/store daily stocks and meta/sp500_membership.csv; ext/jkp daily country factors; ext/french daily momentum deciles",
+ "run_date": "2026-12-22",
+ "universe": "US large-cap stocks",
+ "benchmark": "SPY",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": -0.047529563385648205,
+ "total_sharpe": 0.08314094086601205,
+ "alpha_ann": 0.003989807788690392,
+ "alpha_t": 0.16177300547648812,
+ "beta": -0.11116456589434726,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "calendar",
+ "result_doc": "docs/research/next-level/results/loser_eom/RESULT.md",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-11"
+  ],
+  "point": -0.10711290431327905,
+  "lo": -0.8266337449330433,
+  "hi": 0.7054227589571658,
+  "double_cost": -0.2760689768818475,
+  "excess_sharpe": -0.10711290431327905,
+  "total_sharpe": 0.17777867329898128,
+  "alpha_ann": -0.002787386917399965,
+  "alpha_t": -0.07392174441245697,
+  "beta": -0.05789109584232319,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: the pattern earns what the trading costs."
+ }
+}

@@ -134,10 +134,10 @@ the authority.
 | `#/research` | **Research**: headline (all tests of the knowledge base) and facts; full backtests; latest results; pipeline; strategies by credibility; closest to passing; return and risk; correlation; new ideas; audit; log |
 | `#/research/list[/<result, audit or stage>[/<value>]]` | leaderboard |
 | `#/research/s/<id>[/<tab>[/<sub>]]` | one strategy: `overview`, `returns`, `risk`, `robustness`, `trades`, `history`, `method`, `live/<perf, signals, setup, research, returns>` |
-| `#/research/log[/<entries, builds or changes>]` | log: results, research log, live builds, site changes |
+| `#/research/log[/<entries, builds or changes>]` | log: results and research log (every test of the knowledge base; those with a record with their figure), live builds, site changes |
 | `#/research/tests[/<search or documents>]` | **All tests**: every entry of the knowledge base newest first, the strategy search, the documents; search and filters |
 | `#/research/t/<id>`, `#/research/c/<key>` | one test, one idea of the strategy search |
-| `#/research/map`, `#/research/correlation`, `#/research/ideas` | return and risk, correlation matrix, New ideas December 2026 |
+| `#/research/map`, `#/research/correlation`, `#/research/ideas` | return and risk, correlation matrix, New ideas: the strategies tested last, filled from the records, and the programme of December 2026 |
 | `#/paper` | **Paper**: the books; before the first close the account split and one tile per book, afterwards all books in one tile, one tile per book, account, fills, model against account, money at work, positions |
 | `#/paper/<performance, shortfall, positions or fills>` | the paper book as a whole, four tabs |
 | `#/paper/compare[/<1y or ytd>[/<id,id,... or none>]]` | **Compare strategies**: up to six tested strategies, see below |

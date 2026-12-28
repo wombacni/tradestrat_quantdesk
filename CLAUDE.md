@@ -16,7 +16,8 @@
   hypothesis tested or considered; guide and lessons in `docs/research/KNOWLEDGE_BASE.md`;
   `python scripts/knowledge_base.py find <words>`). A result is not finished until its entry exists:
   add it with the result, then `python scripts/knowledge_base.py render`. `tests/test_knowledge_base.py`
-  fails when a record, a result folder or a research line has no entry.
+  fails when a record, a result folder or a research line has no entry, or a pre-registered test has neither a strategy
+  record nor the reason why not: `docs/RESULTS.md`, "How a result gets onto the site", is the one checklist.
 - Backtest contract: strategies return target weights at the close of day t; the engine applies them
   to t+1 returns. Never use data after t inside `run()`. Add a look-ahead test for new strategies.
   Orders for the close must be in by 15:50 ET, so a rule whose signal needs the day-t close is only
