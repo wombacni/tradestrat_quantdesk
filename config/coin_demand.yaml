@@ -4,7 +4,7 @@
 
 # PLACEHOLDER, set by the lead on the day the depot goes live: a UTC date like "2026-12-29". The depot buys the position
 # the rule holds at 00:00 UTC of that day, at 01:00 UTC. While it is null the tables are kept and the depot has not begun.
-# Never set it to a day before the one it is added on, and never change it afterwards.
+# A day before the last one of the tables is refused, and so is a change once the depot has begun.
 start: null
 
 name: "Coin demand from America"

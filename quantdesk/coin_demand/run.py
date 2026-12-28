@@ -208,18 +208,29 @@ def view(T: Tables, held: pd.DataFrame, true: dict, cfg: dict, now: pd.Timestamp
     return shown, inner
 
 
+def note_start(state: dict, start: str | None) -> None:
+    """The start is noted by the first run that sees it. It may not lie before the tables' last day
+    (that would fill in a past) and may not be changed once the depot has begun."""
+    old, last = state.get("start"), state["through"]
+    if old == start:
+        return
+    if old and old <= last:
+        raise SystemExit("the depot has begun: its start may not be changed")
+    if start and start < last:
+        raise SystemExit(f"start lies before {last}, the last day of the tables: nothing of the "
+                         "past is filled in. Set the day of today.")
+    state["start"] = start
+
+
 def compute(folder: Path, cfg: dict, now: pd.Timestamp) -> dict:
     state = load(folder / "state.json")
-    if state.get("start") and state["start"] != cfg["start"]:
-        raise SystemExit("the depot has begun: its start may not be changed")
+    note_start(state, cfg["start"] and str(cfg["start"]))
     T, held = positions_by_day(folder, cfg, state)
     shown, inner = view(T, held, read_funding(folder / "funding"), cfg, now)
     old = load(folder / "book.json")
     if {**old, "generated": 0} != {**shown, "generated": 0}:     # nothing new, nothing to commit
         jdump(folder / "book.json", shown)
         jdump(folder / "positions.json", inner)
-    if shown["status"] == "running":
-        state["start"] = str(cfg["start"])
     jdump(folder / "state.json", state)
     return shown
 

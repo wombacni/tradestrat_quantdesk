@@ -319,6 +319,7 @@ def start_folder(folder, cfg):
         q = pd.Series({r["coin"]: r["usd"] for r in rows})
         before = pd.concat([before, q.to_frame(d).T])
     run.jdump(folder / "state.json", state)
+    run.compute(folder, cfg, FIRST + 3 * DAY)                     # notes the start
 
 
 @pytest.fixture
@@ -420,6 +421,18 @@ def test_the_past_may_not_change(tmp_path, cfg):
     with pytest.raises(SystemExit, match="start may not be changed"):
         run.compute(tmp_path, {**cfg, "start": "2026-02-18"}, pd.Timestamp("2026-03-04 13:00"))
     assert (tmp_path / "book.json").read_bytes() == kept
+
+
+def test_nothing_is_filled_in_before_the_start():
+    state = {"through": "2026-03-03"}
+    with pytest.raises(SystemExit, match="nothing of the past"):
+        run.note_start(state, "2026-03-02")
+    run.note_start(state, "2026-03-04")                      # not begun: it may still be moved
+    run.note_start(state, "2026-03-05")
+    state["through"] = "2026-03-08"                          # days that were missed come later
+    run.note_start(state, "2026-03-05")
+    with pytest.raises(SystemExit, match="may not be changed"):
+        run.note_start(state, None)
 
 
 def test_without_a_start_it_waits(tmp_path, cfg):
