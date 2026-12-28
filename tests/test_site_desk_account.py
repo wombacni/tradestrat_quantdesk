@@ -179,3 +179,15 @@ def test_the_extra_depot_says_what_is_missing_late_or_provisional(tmp_path):
     assert got[6] == pytest.approx(0.01) and got[7] == {"tab": "overview"} and got[8] is None
     assert "$10,100" in got[9] and "not proven" in got[9] and "one day behind" in got[9]
     assert "no figures" in got[10]
+
+
+def test_the_bar_counts_positions_above_and_below_their_entry(tmp_path):
+    book = {"positions": [{"pnl": 0.02, "pnl_usd": 20}, {"pnl": 0.00006, "pnl_usd": 0.1},
+                          {"pnl": -0.01, "pnl_usd": -5}, {"pnl": 0, "pnl_usd": 0}, {"pnl": None}]}
+    got = data(tmp_path, f"""[D.winLoss({json.dumps(book)}), D.winLoss({{ positions: [] }}),
+      D.wholePercents([1, 1, 1]), D.wholePercents([27, 23, 0]), D.wholePercents([0, 0, 0])]""")
+    assert got[0] == {"up": 2, "down": 1, "flat": 1, "n": 4, "upUsd": 20.1, "downUsd": -5}
+    assert got[1] is None
+    both = data(tmp_path, f"D.winLoss({json.dumps({'books': [book, book]})})")
+    assert (both["n"], both["up"], both["downUsd"]) == (8, 4, -10)
+    assert got[2] == [34, 33, 33] and got[3] == [54, 46, 0] and got[4] == [0, 0, 0]
