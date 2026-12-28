@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E731, B905, I001, F401
 """Checker, crypto-r01, plan cr_fall_goes_on: own case finder, written from the plan alone.
 
 Counts cases under the readings the plan allows. Uses nothing later than the decision at 00:00, apart

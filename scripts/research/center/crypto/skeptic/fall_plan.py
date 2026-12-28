@@ -1,4 +1,4 @@
-# ruff: noqa: E501
+# ruff: noqa: E501, B007, B023
 """Skeptic, plan cr_fall_goes_on, before the freeze. Days to 31 December 2024.
 
 Printed: counts, caps, sizes, betas, deviations, correlations and how often the plan's conditions hold when a made-up effect is added to CENTRED outcomes.

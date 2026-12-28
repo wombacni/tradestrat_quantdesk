@@ -6,8 +6,8 @@
 At least 30 GB stay free on the laptop; tell the head before writing more than 5 GB.
 
 Round `crypto-r01`, stage `testing`, 28 December 2026. Closed inside the round: `cr_delisting_short` rejected; `coin_america_forward` frozen (do not touch plan, settings, `forward_ic.py`, `forward_fetch.py`).
-**Now:** head's decisions on `cr_fall_goes_on` (28 December 2026, late): odds accepted, one claim, step 1 with p at most 0.10 by fortnight draws, two conditions put back to their wording before the skeptic's leak. Plan and settings changed; `rc-quant` changes `falls/` and runs the worlds again (rows in `nl_results/center/crypto/falls/worlds/`). The lead has read all six files.
-Next: his report, odds into section 8 of the plan (marked @@ODDS@@), `--compare` and counts, short report, the head commits and freezes. **No return of the rule for any year before the freeze.**
+**Now:** `cr_fall_goes_on` is ready for the head to read, commit and freeze: plan `docs/research/next-level/prereg/cr_fall_goes_on.md`, settings `config/research/cr_fall_goes_on.yaml`, code `scripts/research/center/crypto/falls/` (30 tests). **No return of the rule for any year before the freeze.** Nobody runs.
+After the freeze (from the working folder, `QUANTDESK_STORE` set, through `research_center.py run --`): `falls/build.py 2021-09-01 2024-12-31`, then `falls/report.py step1` (runs once). If it passes: `build.py 2020-01-01 2022-01-07`, `report.py step2`. Then `rc-checker` with own code and his list of the 30 largest rises, `rc-skeptic` on the result, report. Step 3 only on the head's written order.
 A leak to keep in mind: the skeptic saw how the rule's 2024 mean lies against its mean of 2022 to 2024 (a faulty script); direction not passed on, in `trials.csv`.
 Done: screen `cr_america_market_filter`: NO USE, recomputed (round page, entry `entries/coin_america_market_filter.yaml`). Card `cr_fall_goes_on` written, status `proposed`.
 **Prices of 2025 and 2026 stay closed for `cr_fall_goes_on` until the head's written order.**
@@ -25,3 +25,4 @@ Newest first: date and time, who, what was done, where the files are, what comes
 - 28 Dec 2026, lead: head's second decision; figures for `cr_fall_goes_on` begun; screen of the market filter planned.
 - 28 Dec 2026, lead: market filter run, recomputed and written down; card `cr_fall_goes_on` handed to the head.
 - 28 Dec 2026, lead: plan repaired and read against the checker's list; code written, tests on made-up markets still running; interim report to the head.
+- 28 Dec 2026, lead: head's gates in (p 0.10, largest loss 50%, two old wordings back), code tested, plan handed over for the freeze.

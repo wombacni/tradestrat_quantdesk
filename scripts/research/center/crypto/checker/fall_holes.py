@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E731, B905, I001, F401
 """Checker, crypto-r01: hours in which many living contracts show no trade (holes in the archive)."""
 
 from __future__ import annotations

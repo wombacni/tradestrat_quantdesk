@@ -162,9 +162,20 @@ class Book:
             q = r if M.traded[r, i] else int(rows[np.searchsorted(rows, r)])
             ways.append((12 * q + 11.25, Out(12 * q + 11, float(M.close[q, i]), "time" if r == 24 * (k + h) else "end of the tables", 12 * q + 11)))
         got = min(ways, key=lambda w: w[0])[1]
+        if got.why == "contract ended":
+            self.new_life(i, k, int(end), E)
         if got.why in ("stop", "pause", "pause, new unit") and got.px >= E * (1 + CFG["forced_closing"]["at_rise"]) * (1 - 1e-12):
             got.forced = True
         return got
+
+    def new_life(self, i: int, k: int, end: int, E: float) -> None:
+        """For the notes only: the same symbol trades again within thirty days of the end of a contract that was held short."""
+        nxt = self.M.after(i)
+        if nxt >= 0 and (first := int(self.rows(nxt)[0])) - end <= 30 * 24:
+            o = self.M.five(nxt, 12 * first, 12 * first + 12)[0]
+            o = o[np.isfinite(o)]
+            px = float(o[0]) if len(o) else float(self.M.close[first, nxt])
+            self.notes.append(f"new life after the end: {self.M.name(i)} {self.M.day(k).date()}, back after {(first - end) / 24:.1f} days; result of the short at its first price {1 - px / E:+.1%} (changes no figure)")
 
     def after_stop(self, i: int, j: int) -> tuple[float, int]:
         """Close of the next bar with trades after the bar of the stop; none left in this life: the high alone counts."""
@@ -238,9 +249,18 @@ class Book:
     def book_case(self, c: int, i: int, k: int, others: list[int], o: Out, a: int, z: int, daily: list, fills: list) -> None:
         E, e = self.entry(i, k), 288 * k + 11
         last = z - a
+
+        def unpaid(y: int, j: int) -> None:
+            """A coin held while its bars come from a piece without known funding: counted as zero, and listed."""
+            for u, v in self.M.pieces.get(y, ()):
+                lo, hi = max(24 * k + 1, u), min(j // 12, v)
+                if lo <= hi and not np.any(self.M.funding[lo : hi + 1, y]):
+                    self.notes.append(f"no funding known: {self.M.name(y)} held from {self.M.day(k).date()}, {hi - lo + 1} hours in the piece under ...SETTLED")
+
         self.check(i, 24 * k)
         if o.why == "time" and self.M.traded[o.j // 12, i]:
             self.check(i, o.j // 12)
+        unpaid(i, o.j)
         px = E * (1 + CFG["forced_closing"]["margin_share"]) if o.forced else o.px  # the whole margin is lost and no more
 
         def put(j_x: int, w: float, kinds: tuple[int, int], x: np.ndarray, y: np.ndarray) -> None:
@@ -257,6 +277,7 @@ class Book:
         for y in others:
             self.check(y, 24 * k)
             q, j = self.sold(y, k, o)
+            unpaid(y, j)
             w = SHARE / len(others)
             put(j, w, (1, 3), *self.leg(y, k, j, q))
             fills.append((c, 1, y, e, k - a, 1, w, 1, False))

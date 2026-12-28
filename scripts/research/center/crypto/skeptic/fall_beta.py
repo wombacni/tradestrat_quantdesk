@@ -1,4 +1,4 @@
-# ruff: noqa: E501
+# ruff: noqa: E501, B007, B023
 """Skeptic, plan cr_fall_goes_on: beta of the pair while held, from centred daily moves of fall_plan.py (2022 to 2024). Slopes only, no mean printed."""
 import os
 from pathlib import Path

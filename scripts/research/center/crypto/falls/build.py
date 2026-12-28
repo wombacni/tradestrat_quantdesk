@@ -131,17 +131,51 @@ def hourly(job) -> dict | None:
             **{k: f[c].to_numpy(float) for k, c in (("close", "close"), ("high", "high"), ("quote", "quote_volume"), ("trades", "trades"))}}
 
 
+def plain_of(symbol: str) -> str:
+    return symbol.replace("SETTLED", "")
+
+
+BARS = ("at", "life", "close", "high", "quote", "trades")
+
+
 def without_copies(got: dict[str, dict]) -> dict[str, dict]:
     """The archive holds some ended contracts twice, the second time as `...SETTLED`: bars the plain symbol has as well are taken out of the copy."""
     out = {}
     for s, g in got.items():
-        plain = got.get(s.replace("SETTLED", "")) if s.endswith("SETTLED") else None
+        plain = got.get(plain_of(s)) if s.endswith("SETTLED") else None
         if plain is not None:
             same = pd.Series(plain["trades"], plain["at"]).reindex(g["at"]).to_numpy() == g["trades"]
-            g = g | {k: g[k][~same] for k in ("at", "life", "close", "high", "quote", "trades")}
+            g = g | {k: g[k][~same] for k in BARS}
             if not len(g["at"]):
                 continue
         out[s] = g
+    return out
+
+
+def join_pieces(got: dict[str, dict], t0: pd.Timestamp) -> dict[str, dict]:
+    """What is left of a `...SETTLED` piece is the end of the contract of that symbol whose last hourly bar lies at most an hour before the piece's first one (hours
+    in which Bitcoin did not trade are none): its bars are joined to it and the lives counted anew. Without such a contract it stays a coin of its own."""
+    out = dict(got)
+    clock = np.arange(max(int(g["at"][-1]) for g in got.values()) + 2)
+    if "BTCUSDT" in got:
+        clock = np.cumsum(np.isin(clock, got["BTCUSDT"]["at"]))
+    pieces = [(int(g["at"][g["life"] == x][0]), s, x) for s, g in got.items() if s.endswith("SETTLED") and plain_of(s) in got for x in np.unique(g["life"])]
+    for first, s, x in sorted(pieces):
+        g, p = out[s], out[plain_of(s)]
+        m = g["life"] == x
+        last, before = int(g["at"][m][-1]), p["at"][p["at"] < first]
+        if not len(before) or clock[first] - clock[before[-1]] > 1 or np.any((p["at"] >= first) & (p["at"] <= last)):
+            continue
+        new = {k: np.r_[p[k], g[k][m]] for k in BARS}
+        order = np.argsort(new["at"], kind="stable")
+        new = {k: v[order] for k, v in new.items()}
+        new["life"], new["jumps"] = lives(pd.DataFrame({"bar_end": t0 + (new["at"] + 1) * H1, "close": new["close"]}))
+        out[plain_of(s)] = p | new | {"pieces": [*p.get("pieces", []), (s, first, last)]}
+        rest = {k: g[k][~m] for k in BARS}
+        if len(rest["at"]):
+            out[s] = g | rest
+        else:
+            del out[s]
     return out
 
 
@@ -158,7 +192,7 @@ def hourly_tables(a: str, b: str, pool, only: set[str] | None = None) -> tuple[d
     T = int((t1 - t0) / H1)
     ks, fs, ours = listing("klines", "A", a, b), listing("fundingRate", "A", a, b), contracts() if only is None else only
     jobs = [(s, k, fs.get(s, []), t0, t1) for s, k in sorted(ks.items()) if s in ours]
-    got = without_copies({g["sym"]: g for g in pool.map(hourly, jobs, chunksize=4) if g})
+    got = join_pieces(without_copies({g["sym"]: g for g in pool.map(hourly, jobs, chunksize=4) if g}), t0)
     cols = [(s, x) for s, g in got.items() for x in np.unique(g["life"])]
     X = {k: np.full((T, len(cols)), np.nan, d) for k, d in (("close", np.float64), ("high", np.float64), ("quote", np.float32))} | {"funding": np.zeros((T, len(cols)), np.float32)}
     rows, jumps = [], []
@@ -173,7 +207,7 @@ def hourly_tables(a: str, b: str, pool, only: set[str] | None = None) -> tuple[d
         X["funding"][r[ok], c] = g["pay"].to_numpy()[ok]
         before = [j for j in g["jumps"] if j["bar_end"] == t0 + (at[0] + 1) * H1]
         rows.append({"symbol": s, "life": int(x), "first": t0 + (at[0] + 1) * H1, "last": t0 + (at[-1] + 1) * H1,
-                     "why": "first in the span" if x == 1 else "new unit of the price" if before and before[0]["read as"] == "new unit" else "more than five days without a trade"})
+                     "piece": ";".join(f"{q}:{u}:{v}" for q, u, v in g.get("pieces", []) if at[0] <= u <= at[-1]), "why": "first in the span" if x == 1 else "new unit of the price" if before and before[0]["read as"] == "new unit" else "more than five days without a trade"})
     for s, g in got.items():
         jumps += [{"symbol": s} | j for j in g["jumps"]]
     return X, pd.DataFrame(rows), jumps
@@ -183,8 +217,10 @@ def hourly_tables(a: str, b: str, pool, only: set[str] | None = None) -> tuple[d
 
 def fine(job) -> dict:
     """Half-spread at every full hour, and the 5-minute bars kept."""
-    sym, keys, columns, a, b = job                                               # columns: (column, first hour row, last hour row, windows)
-    f = bars(keys, "5m", a, b)
+    sym, keys, pieces, columns, a, b = job                                               # columns: (column, first hour row, last hour row, windows)
+    f = [bars(keys, "5m", a, b)] + [bars(k, "5m", a + u * H1, a + (v + 1) * H1) for k, u, v in pieces]      # the joined end of a contract, from its own files
+    f = [x for x in f if x is not None]
+    f = pd.concat(f, ignore_index=True).drop_duplicates("bar_end").sort_values("bar_end") if f else None
     n = int((b - a) / BAR)
     if f is None:
         return {"sym": sym, "hs": None, "keep": []}
@@ -227,8 +263,13 @@ def fine_tables(M: Market, a: str, b: str, names: pd.DataFrame, pool) -> dict:
         if i in need or i == M.btc:
             r = np.flatnonzero(M.traded[:, i])
             w = [(0, n)] if i == M.btc else spans(need.get(i, []), n)
+            nxt = M.after(i)
+            if nxt >= 0 and any(r[-1] < 24 * (k + max(HOLDS)) for k in need.get(i, [])):                    # held at the end of a life: the first hour of the next one
+                f = 12 * int(np.flatnonzero(M.traded[:, nxt])[0])
+                by.setdefault(M.symbols[i], []).append((nxt, f // 12, M.T - 1, [(f, f + 12)]))
             by.setdefault(M.symbols[i], []).append((i, r[0], r[-1], w))
-    jobs = [(s, files.get(s, []), c, t0, t0 + M.T * H1) for s, c in by.items()]
+    joined = {s: [(q, int(u), int(v)) for x in g if x for q, u, v in (y.split(":") for y in x.split(";"))] for s, g in names.fillna("").groupby("symbol").piece}
+    jobs = [(s, files.get(s, []), [(files.get(q, []), u, v) for q, u, v in joined.get(s, [])], c, t0, t0 + M.T * H1) for s, c in by.items()]
     hs, keep = np.full((M.T, M.N), np.nan, np.float32), []
     for g in pool.map(fine, jobs, chunksize=2):
         for i, *_ in by[g["sym"]] if g["hs"] is not None else ():
@@ -271,6 +312,11 @@ def write(folder: Path, a: str, X: dict, names: pd.DataFrame, jumps: list[dict],
     (folder / "done.json").write_text(json.dumps({"t0": a, "data": "crypto_archive raw zips"}))
 
 
+def pieces_of(names: pd.DataFrame) -> dict[int, list[tuple[int, int]]]:
+    """Column -> first and last hour of the parts joined from `...SETTLED`."""
+    return {i: [tuple(map(int, y.split(":")[1:])) for y in x.split(";")] for i, x in enumerate(names.piece.fillna("")) if x}
+
+
 def load(a: str, b: str) -> Market:
     d = home() / f"{a}_{b}"
     if not (d / "done.json").exists():
@@ -281,6 +327,7 @@ def load(a: str, b: str) -> Market:
         w.setdefault(int(c), []).append((int(s), *(x[k][at : at + n] for k in ("open", "high", "close"))))
         at += n
     M = Market(a, names.symbol, H["close"], H["high"], H["quote"], H["hs"], H["funding"], names.life, w)
+    M.pieces = pieces_of(names)
     M.book = Book(M)
     return M
 
@@ -296,7 +343,7 @@ def compare(count: int = 40) -> None:
     ours = contracts()
     rest = sorted(set(um.symbol) & ours - set(named))
     pick = named + sorted(np.random.default_rng(20261228).choice(rest, count - len(named), replace=False).tolist())
-    also = {f"{s}SETTLED" for s in pick} & set(ours)
+    also = {s for s in ours if plain_of(s) in {plain_of(x) for x in pick}} - set(pick)      # both halves of a contract that is split over two symbols
     with ProcessPoolExecutor(2) as pool:
         X, names, jumps = hourly_tables("2020-01-01", "2024-12-31", pool, only=set(pick) | also)
     desk = np.load(dev / "um_60/close.npy", mmap_mode="r")
@@ -304,9 +351,10 @@ def compare(count: int = 40) -> None:
     hour = (np.arange(X["close"].shape[0]) + 1) % 24
     at = np.isin(hour, (0, 1))
     n = differ = mine_only = desk_only = 0
-    for s in sorted(set(names.symbol)):
-        m, d = X["close"][at][:, (names.symbol == s).to_numpy()], np.asarray(desk[(um.symbol == s).to_numpy()], float).T[at]
-        d = np.where(np.asarray(trades[(um.symbol == s).to_numpy()]).T[at] > 0, d, np.nan)
+    here, there = names.symbol.map(plain_of), um.symbol.map(plain_of)            # a contract and its `...SETTLED` piece together: here they are joined, at the desk not
+    for s in sorted(set(here)):
+        m, d = X["close"][at][:, (here == s).to_numpy()], np.asarray(desk[(there == s).to_numpy()], float).T[at]
+        d = np.where(np.asarray(trades[(there == s).to_numpy()]).T[at] > 0, d, np.nan)
         p, q = np.nanmax(np.c_[m, np.full(len(m), np.nan)], axis=1), np.nanmax(np.c_[d, np.full(len(d), np.nan)], axis=1)
         both = np.isfinite(p) & np.isfinite(q)
         bad = both & (np.abs(p / q - 1) > 1e-6)
@@ -315,6 +363,7 @@ def compare(count: int = 40) -> None:
         if m.shape[1] != d.shape[1]:
             print(f"  {s}: {m.shape[1]} lives here, {d.shape[1]} at the desk")
     print(f"contracts {len(pick)} (and {sorted(also)}); closes at 00:00 and 01:00 in both {n}, of them different by more than 0.0001%: {differ}; only here {mine_only}, only at the desk {desk_only}")
+    print("joined:", names[names.piece != ""][["symbol", "life", "first", "last", "piece"]].to_string(index=False))
     print("lives after the first:", names[names.life > 1].to_string(index=False))
     print("jumps beyond threefold:", pd.DataFrame(jumps).to_string(index=False) if jumps else "none")
 
@@ -335,7 +384,7 @@ def main() -> None:
     print("jumps beyond threefold:\n", pd.DataFrame(jumps).to_string() if jumps else "none")
     print("lives after the first:\n", names[names.life > 1].to_string())
     cut = names[names.symbol.str.endswith("SETTLED")]
-    print("pieces under ...SETTLED:\n", cut.to_string())
+    print("pieces under ...SETTLED, joined:\n", names[names.piece != ""].to_string(), "\nleft as coins of their own:\n", cut.to_string())
     swaps = yaml.safe_load((ROOT / "config/token_swaps.yaml").read_text())["cases"]
     print("listed new units of perpetuals:", [c["coin"] for c in swaps if c["market"] == "um"])
     print(f"{out}: {sum(p.stat().st_size for p in out.iterdir()) / 1e6:.0f} MB, {time.time() - t:.0f} s")

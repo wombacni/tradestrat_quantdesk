@@ -55,6 +55,7 @@ class Market:
         self.never = np.array([b in CFG["universe"]["no_cases_in"] for b in self.base])
         self.valid = self.traded[:, self.btc]                                    # an hour in which Bitcoin did not trade is no hour
         self._last = None
+        self.pieces: dict[int, list[tuple[int, int]]] = {}                       # hours joined from a `...SETTLED` file, which has no funding file
 
     def day(self, k: int) -> pd.Timestamp:
         return self.t0 + pd.Timedelta(days=int(k))
@@ -213,8 +214,22 @@ def desk_market() -> Market:
     out = excluded()
     at = [i for i, s in enumerate(um.symbol) if s not in out and base_of(s) not in NOT]
     X = {k: np.asarray(np.load(dev / f"um_60/{k}.npy", mmap_mode="r")[at], np.float64).T for k in ("close", "quote", "trades")}
-    close = np.where(X["trades"] > 0, X["close"], np.nan)
-    return Market("2020-01-01", um.symbol[at], close, None, X["quote"], lives=[int(x.rsplit("/", 1)[1]) + 1 for x in um.coin[at]])
+    close, symbols = np.where(X["trades"] > 0, X["close"], np.nan), list(um.symbol[at])
+    clock, gone = np.cumsum(np.isfinite(close[:, symbols.index("BTCUSDT")])), []
+    for c, s in enumerate(symbols):                                              # the end of a contract under `...SETTLED` joined to it, as in build.py
+        if s.endswith("SETTLED"):
+            r = np.flatnonzero(np.isfinite(close[:, c]))
+            for p in [j for j, x in enumerate(symbols) if x == s.replace("SETTLED", "")]:
+                q = np.flatnonzero(np.isfinite(close[:, p]))
+                q = q[q < r[0]] if len(r) else q[:0]
+                if len(q) and clock[r[0]] - clock[q[-1]] <= 1 and not np.isfinite(close[r[0] : r[-1] + 1, p]).any():
+                    close[r, p], X["quote"][r, p] = close[r, c], X["quote"][r, c]
+                    print(f"joined: {s} to {symbols[p]}, {pd.Timestamp('2020-01-01') + pd.Timedelta(hours=int(r[0]) + 1)} to {pd.Timestamp('2020-01-01') + pd.Timedelta(hours=int(r[-1]) + 1)}")
+                    gone.append(c)
+                    break
+    keep = [c for c in range(len(symbols)) if c not in gone]
+    life = [int(x.rsplit("/", 1)[1]) + 1 for x in um.coin[at]]
+    return Market("2020-01-01", [symbols[c] for c in keep], close[:, keep], None, X["quote"][:, keep], lives=[life[c] for c in keep])
 
 
 def main() -> None:

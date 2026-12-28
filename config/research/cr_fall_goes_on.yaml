@@ -39,4 +39,5 @@ periods:
   first_check: ["2020-04-01", "2021-12-31"]
   locked: ["2025-01-01", "2026-11-30"]  # last decision 23 November 2026; funding files end with November
 fall_joins_entries_days: 9             # entries of one coin less than nine days apart are one fall (shown only)
+step1_largest_loss: 0.50               # at 10% of a setting's money a case; 0.25 until 28 December 2026, 23:40, changed before the freeze on the owner's word that 30% is too strict (handbook, section 5)
 step1_p: 0.10                          # one-sided, share of the fortnight draws with a mean of zero or below

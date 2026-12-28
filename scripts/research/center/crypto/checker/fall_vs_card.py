@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E731, B905, I001, F401
 """Checker, crypto-r01: why own case counts differ from the card's, one reading changed at a time.
 Days without a counting coin, fills without a bar, book and lives around the cases. No return of the rule."""
 

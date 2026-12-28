@@ -322,6 +322,21 @@ def test_pause_with_a_new_life_and_a_price_threefold_away():
     assert x.paid == pytest.approx(0.0) and not x.forced                         # the worse is the price before
 
 
+def test_a_new_life_after_the_end_is_noted_and_changes_nothing():
+    def held(days: int):
+        c, v = calm()
+        n = 288 * 130
+        c = {s: np.r_[x, np.full(n - N5, x[-1])] for s, x in c.items()}
+        cut, back = FILL + 1 + 12 * 20, FILL + 1 + 12 * 20 + 288 * days
+        f = c["FALLUSDT"]
+        c["FALLUSDT"] = np.where(np.arange(n) < cut, f, np.nan)
+        return go(c | {"NEW": np.where(np.arange(n) >= back, 90.0, np.nan)}, v | {"NEW": 1e7}, lives={"NEW": ("FALLUSDT", 2)})[2]
+    R, Q = held(20), held(40)
+    assert pick(R).why == pick(Q).why == "contract ended"
+    assert [n for n in R.notes if "new life after the end" in n and "-20.0%" in n and "20.0 days" in n] and not any("new life" in n for n in Q.notes)
+    assert np.array_equal(R.money(), Q.money())
+
+
 # ------------------------------------------------------------------ no look ahead
 
 def test_no_look_ahead():
@@ -377,10 +392,11 @@ def test_statistics():
 def test_gates_and_verdict():
     good = {"mean": 1e-3, "error": 1e-4, "p": 0.01, "loss": -0.2, "settings": 12, "without five": 1, "without three cases": 1, "p of the draws": 0.1, "2024": 1, "stress": 1, "10 bp, twice the spread": 1, "without the best fortnight": 1}
     assert all(report.step1(good).values()) and len(report.step1(good)) == 7 and report.step3(good)[0] == "SHOWN"
-    for k, bad in (("mean", 0), ("loss", -0.26), ("settings", 11), ("without five", 0), ("without three cases", 0), ("p of the draws", 0.101), ("2024", 0), ("stress", 0)):
+    for k, bad in (("mean", 0), ("loss", -0.51), ("settings", 11), ("without five", 0), ("without three cases", 0), ("p of the draws", 0.101), ("2024", 0), ("stress", 0)):
         assert sum(not x for x in report.step1(good | {k: bad}).values()) == 1, k
+    assert all(report.step1(good | {"loss": -0.49}).values()) and report.step3(good | {"loss": -0.49})[0] == "SHOWN"
     assert report.step3(good | {"mean": 0})[0] == "AGAINST"
-    for k, bad in (("p", 0.051), ("loss", -0.36), ("without three cases", 0), ("stress", 0), ("10 bp, twice the spread", 0), ("without the best fortnight", 0)):
+    for k, bad in (("p", 0.051), ("loss", -0.51), ("without three cases", 0), ("stress", 0), ("10 bp, twice the spread", 0), ("without the best fortnight", 0)):
         assert report.step3(good | {k: bad})[0] == "NOT SHOWN", k
     assert all(report.step2(good | {"mean": -0.9e-4}).values()) and not all(report.step2(good | {"mean": -1.1e-4}).values())
 
@@ -428,6 +444,9 @@ def test_builder(tmp_path, monkeypatch):
     f[FILL + 1 + 12 * 30 :] = 7500
     c["AUSDT"][288 * 5 : 288 * 12] = np.nan
     c["FALLUSDTSETTLED"] = np.where(np.arange(n) >= 288 * 60, f, np.nan)
+    whole = c["BBUSDT"].copy()
+    c["BBUSDT"] = np.where(np.arange(n) < 288 * 81, whole, np.nan)               # a matched coin whose last days stand under SETTLED
+    c["BBUSDTSETTLED"] = np.where((np.arange(n) >= 288 * 81) & (np.arange(n) < 288 * 88), whole, np.nan)
     files = []
     end = t0 + pd.to_timedelta((np.arange(n) + 1) * 5, unit="min")
     for s, x in c.items():
@@ -463,7 +482,8 @@ def test_builder(tmp_path, monkeypatch):
         map = staticmethod(lambda f, jobs, chunksize=1: map(f, jobs))
     a, b = str(t0.date()), str((t0 + pd.Timedelta(days=94)).date())
     X, names, jumps = build.hourly_tables(a, b, Here)
-    assert "JOUSDT" not in set(names.symbol) and "FALLUSDTSETTLED" not in set(names.symbol)
+    assert "JOUSDT" not in set(names.symbol) and not any(s.endswith("SETTLED") for s in names.symbol)
+    assert names[names.symbol == "BBUSDT"].piece.tolist() == [f"BBUSDTSETTLED:{24 * 81}:{24 * 88 - 1}"]
     assert names[names.symbol == "FALLUSDT"].why.tolist() == ["first in the span", "new unit of the price"] and names[names.symbol == "AUSDT"].life.tolist() == [1, 2]
     assert [j["read as"] for j in jumps if j["symbol"] == "FALLUSDT"] == ["new unit"]
     M = Market(a, names.symbol, X["close"], X["high"], X["quote"], funding=X["funding"], lives=names.life)
@@ -473,12 +493,38 @@ def test_builder(tmp_path, monkeypatch):
     k = M.k(DAY)
     assert k == K0 and M.funding[24 * k + 7, i["BBUSDT"]] == pytest.approx(1e-4) and M.funding[24 * k + 8, i["BBUSDT"]] == 0
     assert M.hs[24 * 90 - 1, i["CUSDT"]] == pytest.approx(3e-4, rel=0.02)       # by then most of the thirty days stand still: no price step, the gap counts
+    assert M.pieces == {i["BBUSDT"]: [(24 * 81, 24 * 88 - 1)]}
+    x = M.five(i["BBUSDT"], 288 * 81 - 5, 288 * 81 + 200)[2]
+    assert np.isfinite(x).all() and np.allclose(x, whole[288 * 81 - 5 : 288 * 81 + 200]) and M.five(i["FALLUSDT#2"], FILL + 1 + 12 * 30, FILL + 1 + 12 * 30 + 3)[0].tolist() == [7500.0] * 3
     o, h, x = M.five(i["FALLUSDT"], FILL - 3, FILL + 5)
     assert np.allclose(x, 75) and M.close[24 * k, i["FALLUSDT"]] == 75
     assert np.allclose(Cases(M).hours()[24 * k : 24 * k + 5], 0)
     R = Book(M, Cases(M)).run(DAY, DAY, str((t0 + pd.Timedelta(days=90)).date()))
     x = pick(R)
     assert len(R.cases) == 9 and x.why == "pause, new unit" and x.forced and R.from_book == 0 and R.no_spread == 0 and not R.missing
+
+
+def test_pieces_under_settled_are_joined():
+    """The end of a contract stands under SETTLED: joined where it follows within an hour, left alone where it does not; the symbol's next contract is its next life."""
+    def g(s: str, at: np.ndarray, price: float) -> dict:
+        x = np.full(len(at), price)
+        return {"sym": s, "at": at, "life": build.lives(pd.DataFrame({"bar_end": T0 + (at + 1) * build.H1, "close": x}))[0], "jumps": [], "pay": pd.Series(dtype=float), "close": x, "high": x, "quote": x, "trades": at + 5}
+    h = np.arange
+    got = {"BTCUSDT": g("BTCUSDT", np.r_[h(0, 202), h(205, 2000)], 1), "AUSDT": g("AUSDT", np.r_[h(0, 100), h(400, 2000)], 1), "AUSDTSETTLED": g("AUSDTSETTLED", h(50, 180), 1),
+           "BUSDT": g("BUSDT", h(0, 202), 1), "BUSDTSETTLED": g("BUSDTSETTLED", h(205, 260), 1), "BUSDTSETTLEDSETTLED": g("BUSDTSETTLEDSETTLED", h(260, 300), 1),
+           "CUSDT": g("CUSDT", h(0, 100), 1), "CUSDTSETTLED": g("CUSDTSETTLED", h(103, 150), 1), "DUSDT": g("DUSDT", np.r_[h(0, 100), h(170, 400)], 1), "DUSDTSETTLED": g("DUSDTSETTLED", h(100, 150), 1)}
+    out = build.join_pieces(build.without_copies(got), T0)
+    assert set(out) == {"BTCUSDT", "AUSDT", "BUSDT", "CUSDT", "CUSDTSETTLED", "DUSDT"}
+    assert out["AUSDT"]["at"].tolist() == [*range(180), *range(400, 2000)] and out["AUSDT"]["life"][[0, 179, 180]].tolist() == [1, 1, 2] and out["AUSDT"]["pieces"] == [("AUSDTSETTLED", 100, 179)]
+    assert len(out["BUSDT"]["pieces"]) == 2 and out["BUSDT"]["at"][-1] == 299 and set(out["BUSDT"]["life"]) == {1}      # Bitcoin did not trade in the hours between
+    assert set(out["DUSDT"]["life"]) == {1}                                      # back after less than five days
+
+
+def test_funding_of_a_joined_piece_is_listed_when_held():
+    M = world.from_bars(T0, *calm()[:1])
+    M.pieces = {2: [(24 * K0 + 10, 24 * K0 + 20)], 3: [(24 * K0 - 30, 24 * K0 - 20)]}
+    R = Book(M, Cases(M)).run(DAY, DAY, "2021-04-05")
+    assert len(R.notes) == 1 and "no funding known: FALLUSDT" in R.notes[0] and "11 hours" in R.notes[0]
 
 
 # ------------------------------------------------------------------ whole made-up markets

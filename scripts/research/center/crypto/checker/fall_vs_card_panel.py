@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E731, B905, I001, F401
 """Checker, crypto-r01: the card's counts come from another panel (coin_neutral, h00). Which 2022 cases of the
 two-day settings differ under the card's reading? Rows to 31 December 2024 only, filtered on reading."""
 

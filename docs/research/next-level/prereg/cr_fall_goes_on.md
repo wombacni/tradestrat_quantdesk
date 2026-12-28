@@ -28,7 +28,7 @@ falsified_if:
 ---
 # cr_fall_goes_on: a deep fall goes on
 
-**Status.** Draft of 28 December 2026, not frozen. No return of this rule has been computed for any year. No price of 2025 or 2026 was opened for it. **Conditions as before the leak:** the skeptic's later wording of two of them (best falls instead of best cases, any 60 minutes instead of full hours) was taken back on the head's order. Two rules came after the leak and stay: one claim instead of two, and what happens in a pause while a case is held (section 2), which can only make the result worse where it is unclear. **The leak:** a faulty script of the skeptic showed him how the mean of 2024 lies against the mean of 2022 to 2024 (no level). He told neither the direction nor the size to the lead; the 2024 condition of section 7 stands as it was written before.
+**Status.** Written on 28 December 2026; whether and at which commit it is frozen stands in `frozen.csv`. No return of this rule has been computed for any year. No price of 2025 or 2026 was opened for it. **Conditions as before the leak:** the skeptic's later wording of two of them (best falls instead of best cases, any 60 minutes instead of full hours) was taken back on the head's order. Two rules came after the leak and stay: one claim instead of two, and what happens in a pause while a case is held (section 2), which can only make the result worse where it is unclear. **The leak:** a faulty script of the skeptic showed him how the mean of 2024 lies against the mean of 2022 to 2024 (no level). He told neither the direction nor the size to the lead; the 2024 condition of section 7 stands as it was written before.
 
 **Plainly.** A coin loses a fifth or a third against the other coins within three days. Many people buy it with borrowed money, because it looks cheap. Does it go on lagging, so that a short in it against five similar coins earns money after all costs, stops and squeezes?
 
@@ -45,7 +45,7 @@ Over all cuts then made, a best cell this good comes by chance in 1.2 of 100 cas
 
 ## 2. Names
 
-A coin is a **symbol and a life**: a hole of more than five days in the trades, or a jump beyond threefold after a pause (a new unit of the price), starts a new life. All tables (hourly, 5-minute, funding, book) are read by symbol and time stamp, never by a made-up name; a table `names.csv` lists symbol, life, first and last trade, and the reason for each new life. **A pause while a case is held:** the short closes at the first price after it, also when a new life begins there. If that price is more than threefold away and the coin is on the desk's list of new units (`config/token_swaps.yaml`), it closes at the last price before; if it is not on the list, both are printed and the worse one counts. **The run stops** if the price at a fill differs
+A coin is a **symbol and a life**: a hole of more than five days in the trades, or a jump beyond threefold after a pause (a new unit of the price), starts a new life. All tables (hourly, 5-minute, funding, book) are read by symbol and time stamp, never by a made-up name; a table `names.csv` lists symbol, life, first and last trade, and the reason for each new life. **A pause of more than one hour and up to five days while a case is held:** the short closes at the first price after it, also when a new life begins there. A gap of more than five days is the end of the contract (section 5); if the symbol comes back within 30 days, the result at that price is printed, but does not count. If that price is more than threefold away and the coin is on the desk's list of new units (`config/token_swaps.yaml`), it closes at the last price before; if it is not on the list, both are printed and the worse one counts. **The run stops** if the price at a fill differs
 by more than 0.1% between the hourly and the 5-minute table. Every case found ends with an outcome or stands in a printed list with the reason. The checker makes, with own code, a list of the 30 largest rises within six days after a fall of 20%; each must be a case or have a reason.
 
 "Trades" means volume above zero; the archive goes on printing bars for dead contracts.
@@ -88,7 +88,7 @@ rising and falling weeks of the mean coin. If only the short earns and the pair 
 | | Must be |
 |---|---|
 | Net mean of the main form | above zero at a one-sided p of at most 0.10: at most a tenth of 10,000 draws of fortnights has a mean of zero or below (set by the head before the freeze) |
-| Largest loss (sum of daily returns) | at most 25% |
+| Largest loss (sum of daily returns), at 10% of a setting's money a case | at most **50%**. It was 25% in the draft; changed on 28 December 2026, before the freeze and before any figure of the rule: the owner finds a limit of 30% too strict, the 50% was set by the head for all rules that seek a high return (handbook, section 5) |
 | Without LUNA, FTT, SRM, ANC, RAY | above zero |
 | Without the three best cases (a case: one coin on one day, all settings together) | above zero |
 | **2024 alone** | above zero. This is the warning sign: falls above 10% had no lead there. The result says beside it that one member of the team knew a relative figure of 2024 before the freeze |
@@ -100,8 +100,10 @@ One miss and the test ends as "stopped in development"; 2020 and 2021 stay close
 **Step 2: April 2020 to December 2021, once.** About 45 cases of 20% in two days; it sees only a lead of 5%. It cannot prove, it can warn: net money more than one error below zero ends the test. Then report to the head.
 
 **Step 3: 2025 and 2026, one read, on the head's written order.**
-- **The claim: money.** Mean net daily return of the main form, one-sided, Newey-West with 14 lags. **SHOWN** if p is at most 0.05 and it stays above zero (1) at 10 bp and twice the spread, (2) without the three best cases, (3) without the best fortnight, (4) in the stress line, and (5) the largest loss is at most 35%. **AGAINST** if zero or below. Else **NOT SHOWN**.
+- **The claim: money.** Mean net daily return of the main form, one-sided, Newey-West with 14 lags. **SHOWN** if p is at most 0.05 and it stays above zero (1) at 10 bp and twice the spread, (2) without the three best cases, (3) without the best fortnight, (4) in the stress line, and (5) the largest loss is at most 50% (35% in the draft; set by the head on 28 December 2026 before the freeze and before any figure of the rule, for the reason named in step 1). **AGAINST** if zero or below. Else **NOT SHOWN**.
 - **One claim, not two.** The money of the pair and the lead over matched coins are the same trades with other weights; a second verdict would say the first one twice. The lead of a fall before costs, the short leg alone and the pair against Bitcoin are shown with intervals and without a verdict.
+
+**The first table of every result** has the money a year and the largest loss side by side.
 
 **Always shown:** 90% interval by drawing fortnights; all 18 settings, the middle and the best; years; the worst ten cases with reason of exit; share of stops and of jumps over the stop; funding, mean and worst; cases and days a year; correlation with the coin trend and with Bitcoin; case table without prices.
 
@@ -117,9 +119,20 @@ Expected from 2025 and 2026: 54, 113, 164 cases a year at 20% over one, two, thr
 | Size a case at which that loss would be 25%, middle; nine in ten | 16%; 9.5% | 25%; 16% |
 | Money a year at that size | 10%; 6% | 48%; 31% |
 
-Without any effect the largest loss at 10% would be 21% in the middle. The page repeats this with the real largest loss.
+For a loss of 50% size and money are twice as large. Without any effect the largest loss at 10% would be 21% in the middle. The page repeats this with the real largest loss.
 
-**Odds of passing:** @@ODDS@@
+**Odds of passing**, from the final program on made-up markets with about the real number of coins (`falls/world.py`; 200 markets without an effect, 100 with each planted one):
+
+| True effect | None: a case loses its costs, -0.7% | Half: +0.8 to 1.1% net a case | Full: +2.7% net a case |
+|---|---|---|---|
+| Step 1 passes, in 100 | 4 | 24 | 71 |
+| The read alone says SHOWN | 1 | 23 | 79 |
+| Both (product) | below 1 | 6 | 56 |
+| Money a year, 2022 to 2024; 2025 and 2026 | -2%; -4% | 3%; 8% | 9%; 21% |
+| Largest loss of the read, middle; nine in ten below | 21%; 35% | 12%; 21% | 8%; 13% |
+
+At a true net gain of exactly zero, with the older limits, 10 of 100 passed step 1 and 5.5 the read. **The shares with an effect are probably too high for step 1:** the made-up markets swing 8% a year there, the skeptic measured about 11% on real centred outcomes; with 11% the limit on p alone lets the full effect through in about 54 of 100 cases.
+With six crashes of the whole market and no effect: 1 of 50 passes step 1, none is SHOWN. **The limit on the largest loss changes nothing here:** the shares are the same at 25 and at 50%, because the limit on p fails first. The older years bring less money even with the full effect, because fewer coins were listed: about 32 cases a year and setting.
 
 **So a real but halved effect would almost always end as "stopped" or NOT SHOWN.** 1,640 entries of 2020 to 2024 are only about 220 falls. Step 2 catches a true loss of 2.7% a case in roughly 36 of 100. If the read says NOT SHOWN, the rule stays written down and months to come go on.
 
@@ -132,7 +145,7 @@ Settings: `config/research/cr_fall_goes_on.yaml`. Code: `scripts/research/center
 The checker read the plan before the freeze and wrote down where it could be read in two ways ([his list](../../center/departments/crypto/notes/crypto-r01_fall_readings.md)). These are the answers; where his list and this section are silent, his column "I take" holds. They go before the text above.
 
 **Data.** One builder, `falls/build.py`, makes the tables of every step from the raw files, 2020 to 2026, keyed by symbol and life; for 2020 to 2024 its closes at 00:00 and 01:00 must equal the desk's tables. Contracts: the list of `universe.csv` with its exclusions as it stands at the freeze, the hand-kept rule for perpetuals first listed from December 2025 included. A jump beyond threefold
-between two hourly bars that both traded is a move and is booked; after a pause of more than one hour it starts a new life. All such jumps are printed. The monthly funding files end in November 2026: **the last day of decision is 23 November 2026, the last mark 30 November 2026.** No other source is used for funding.
+between two hourly bars that both traded is a move and is booked; after a pause of more than one hour it starts a new life. All such jumps are printed. The archive keeps the last hours of some ended contracts under `...SETTLED`: copies are dropped, and what is left is joined to the contract that ended at most one hour before. The monthly funding files end in November 2026: **the last day of decision is 23 November 2026, the last mark 30 November 2026.** No other source is used for funding.
 
 **Who counts.** For each length n apart. 60 days with trades up to the decision. The 30 days run from day d-n-29 to d-n, a day without trades counts as 0. Trades in the last six hours, and in the hour that ends where the fall begins (this shuts out the days after the archive's holes of February and April 2022). An hour in which Bitcoin did not trade either is no hour. Bitcoin and Ether count for the median coin, are never a case and never a matched coin.
 A case that could not be traded (cap, fewer than five candidates, no fill bar) still opens its five quiet days.

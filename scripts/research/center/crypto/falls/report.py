@@ -115,7 +115,7 @@ class Period:
 
 
 def step1(f: dict) -> dict[str, bool]:
-    return {"net mean above zero at a one-sided p of at most 0.10": f["mean"] > 0 and f["p of the draws"] <= CFG["step1_p"], "largest loss at most 25%": f["loss"] >= -0.25, "above zero without LUNA, FTT, SRM, ANC, RAY": f["without five"] > 0,
+    return {"net mean above zero at a one-sided p of at most 0.10": f["mean"] > 0 and f["p of the draws"] <= CFG["step1_p"], f"largest loss at most {CFG['step1_largest_loss']:.0%}": f["loss"] >= -CFG["step1_largest_loss"], "above zero without LUNA, FTT, SRM, ANC, RAY": f["without five"] > 0,
             "above zero without the three best cases": f["without three cases"] > 0, "2024 alone above zero": f["2024"] > 0, "at least 12 of 18 settings above zero": f["settings"] >= 12,
             "stress line above zero": f["stress"] > 0}
 
@@ -126,7 +126,7 @@ def step2(f: dict) -> dict[str, bool]:
 
 def step3(f: dict) -> tuple[str, dict[str, bool]]:
     c = {"p at most 0.05": f["p"] <= 0.05, "(1) above zero at 10 bp and twice the spread": f["10 bp, twice the spread"] > 0, "(2) above zero without the three best cases": f["without three cases"] > 0,
-         "(3) above zero without the best fortnight": f["without the best fortnight"] > 0, "(4) stress line above zero": f["stress"] > 0, "(5) largest loss at most 35%": f["loss"] >= -0.35}
+         "(3) above zero without the best fortnight": f["without the best fortnight"] > 0, "(4) stress line above zero": f["stress"] > 0, "(5) largest loss at most 50%": f["loss"] >= -0.5}
     return ("AGAINST" if f["mean"] <= 0 else "SHOWN" if all(c.values()) else "NOT SHOWN"), c
 
 

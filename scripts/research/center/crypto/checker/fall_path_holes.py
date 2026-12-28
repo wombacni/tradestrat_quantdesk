@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E731, B905, I001, F401
 """Checker, crypto-r01: 5-minute bars missing inside the holding time of a case (existence only,
 no price), and cases on the day after the exchange's empty hour. No return of the rule."""
 

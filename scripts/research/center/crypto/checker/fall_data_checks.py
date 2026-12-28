@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E731, B905, I001, F401
 """Checker, crypto-r01, plan cr_fall_goes_on: what the tables hold, read before the freeze.
 
 No return of the rule is computed. All tables end on 31 December 2024.

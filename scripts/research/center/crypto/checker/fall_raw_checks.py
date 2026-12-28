@@ -1,3 +1,4 @@
+# ruff: noqa: E501, E731, B905, I001, F401
 """Checker, crypto-r01: a few values against the archive's own zips (files to 2024 only)."""
 
 from __future__ import annotations
