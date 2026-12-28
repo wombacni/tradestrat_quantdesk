@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Research center (28 Dec 2026):** `/research-center` starts a head of research who runs six departments of agents one after the other (momentum, great investors, coins, events and flows, learned models, cross-asset), checks ideas for repeats, approves data, judges results and gives feedback. Its pages have their own group under Research, "All tests", Documents; its tests appear like every other test. Handbook: `docs/research/center/README.md`.
 - **Test results in finer groups (28 Dec 2026):** "Interesting, not proven" for tests that were ahead before and after and lack only months, each with the reason and what is missing (four so far, by three written conditions); "Faded or too costly" apart from "No gain shown".
 - **Research counts every test (28 Dec 2026):** the headline of the Research page names all tests of the knowledge base and opens their list; before it named only the strategies with a full backtest, which now have their own tile "Full backtests".
 - **The site under the finger (28 Dec 2026):** swipe left and right between the tabs of a view; close a view by pulling it down from anywhere when it is at its top; boards, tabs and views follow the finger and carry its speed on; a tap in a chart that changes something further down glides there, with a way back; long names and wide tables no longer make a phone scroll sideways. A page that stays open takes over new figures by itself.

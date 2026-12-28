@@ -221,6 +221,17 @@ What this does not change (the lead's reading, to be corrected by the owner if w
     bar, one stopped before a test for too few events. What came out:
     `docs/research/lines/high_return/BATCH_RESULT.md`, section "Wave 4 (23-24 Dec 2026): minute bars of Nasdaq-100 stocks".
 
+**28 Dec 2026 (in chat), the research center:**
+
+12. **The owner ordered a research center:** departments of four to six agents that research and test quantitative strategies in different
+    directions, under a head of research who starts them one after the other, prevents repeated work, approves data downloads (room on the disk,
+    trust, use), gives feedback that the teams must act on, and sees that everything is documented here and on the site. One command starts it.
+    At most 10 Opus or 15 Sonnet agents at the same time. The usage limit does not restrict the research; the head watches it so that
+    work is saved in time and taken up again. Handbook: `docs/research/center/README.md`.
+    The lead's reading, to be corrected by him if wrong: while the center runs, his approval of each new area and each pre-registration is
+    replaced by the gates of the head (handbook, section 10). The bar of the protocol is unchanged. Points 1, 2 and 4 of this section stay in force:
+    no paid data, no contact address to the SEC, no research into the three closed lines. The paper books stay his.
+
 ## 9. The goal, restated by the owner
 
 **22 Dec 2026, evening (in chat; paraphrased closely).** Recorded because the owner asked that the

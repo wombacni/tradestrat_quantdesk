@@ -6,6 +6,8 @@
   pursued): `docs/research/department-review-2026-12/DECISION.md`. Read it before proposing strategy work.
 - What is parked and may be picked up later is in `docs/WORKPLAN.md`, section "Open points". Do not start an open
   point, a pre-registration or a new research area on your own initiative: the owner asks for it first.
+  Exception: the research center (`/research-center`, handbook `docs/research/center/README.md`). When the owner has
+  started it, its head and its agents (`rc-*`) choose ideas and plans themselves within section 10 of the handbook.
   The goal (section 9 there): find strategies that beat the market, tested so that the result can be trusted.
 - Standing rule (owner, 24 Dec 2026): when data gains quality (dead companies get prices, a longer or cleaner
   set), rerun the frozen rules that beat or narrowly trailed their benchmark on it; see `docs/WORKPLAN.md`,

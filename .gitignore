@@ -19,3 +19,6 @@ site/data/**/*.json
 history/market_cache/
 # private overlay checked out by the Pages workflow (docs/HOSTING.md): never committed here
 /private_data/
+
+# research center: signal, signs of life, usage readings of the running session
+.claude/research-center/
