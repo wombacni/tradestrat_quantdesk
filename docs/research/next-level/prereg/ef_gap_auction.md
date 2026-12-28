@@ -30,7 +30,7 @@ falsified_if:
 ---
 # ef_gap_auction: the other side of the opening auction
 
-**Status: DRAFT, third form, 28 December 2026, not frozen.** After two attacks of the skeptic, the readings of checker and quant, and the check of the loaded auctions. Not joined with any later price.
+**Status: third form, 28 December 2026; whether and at which commit it is frozen stands in `frozen.csv`.** After two attacks of the skeptic, the readings of checker and quant, and the check of the loaded auctions. Not joined with any later price.
 
 **Plainly.** Some people must sell at the open after a bad night, others must buy after a good one. They want the open, not the price. We offer to take the other side at a price fixed beforehand, inside the opening auction, where nobody pays a spread, and leave in the closing auction of the same day. Does that pay after costs?
 
@@ -51,7 +51,7 @@ Nearest: `NC01`, `IS02`, `IS04`, `IN07`, `P05` (all bought or sold at 9:31, 9:36
 
 **The evening before (D-1, after the close).** Known: last official close, ATR (mean true range of the 14 sessions to D-1, in percent of the last close), lists, ex-days.
 
-1. In are members of the day; last close from 5 dollars; median turnover of 20 sessions from 5 million dollars; **ATR from 1% of the last close** (a company with an agreed takeover hardly moves: a tiny step would count as a large gap there).
+1. In are members of the day; last close from 5 dollars; median turnover of 20 sessions from 5 million dollars; **ATR from 1% of the last close** (a company with an agreed takeover hardly moves: a tiny step would count as a large gap there). This takes out 1.2% of the stock-days and 1.7% of the order days.
 2. Out: ex-day of a split, spin-off, special dividend or new share on D; sessions whose ATR window holds a listed false day of the panel (note `data`, section 5) or a split without repair; early-close days. An ordinary dividend with ex-day D is taken off the last close.
 3. Four limits a side: last close times (1 - k x ATR) for a purchase, (1 + k x ATR) for a short sale, k = 0.75, 1, 1.25, 1.5; rounded to the cent away from the last close.
 4. Short side out where Rule 201 is in force on D: the stock traded 10% or more under its previous close during D-1.
@@ -99,13 +99,14 @@ Why O and not Q first, as the first forms said: Q is sent by the listing exchang
 
 **What stays open:** a wrong NYSE price of normal size before November 2020. One per cent of such prints would make about 0.8 bp in the main figure (skeptic).
 
-**A bar that was missed, said openly.** The draft wanted at most 2% "unsound" NYSE prints, measured as "the print's minute is not the largest from 9:30 to 9:44 and the print is under a quarter of it". The NYSE has **2.6%** on order days. On Nasdaq names, where the print is proven true, it is 4.3%: the measure counts days on which more is traded later, not false prints. The bar is therefore not lowered but given up as a wrong measure,
-and the two tests under point 3 stand in its place. They were chosen after the figure was seen; the head decides.
+**A bar that was missed, said openly.** The draft wanted at most 2% "unsound" NYSE prints, measured as "the print's minute is not the largest from 9:30 to 9:44 and the print is under a quarter of it". The NYSE has **2.6%** on all days with a pre-market move of the needed size (2.0% on the plan's exact 35,022 order days, after all exclusions). On Nasdaq names, where the print is proven true, it is 4.3% (3.1%): the measure counts days on which more is traded later, not false prints. The bar is therefore not lowered but given up as a wrong measure,
+and the two tests under point 3 stand in its place. They were chosen after the figure was seen. **The head has accepted them on 29 December 2026, before any return:** the old measure calls 3 to 4% of proven Nasdaq prints unsound, so it cannot tell false from true.
 The measure must not be used as a repair either: on every one of these days the larger volume comes **after** our entry, so dropping them could choose the outcome (3% of cases that are 100 bp worse than the rest would add 3 bp). They stay in the verdict and are shown apart.
 
 **Repairs, in this order, each counted; none uses anything after the print's own minute except (iv), which compares two sources of the close:** (i) print under a quarter of the median size of the stock's last 20 official opening prints (split-adjusted, at least 10 of them): out; (ii) price more than 10 bp outside the low-high range of the bar of its own minute and of the minute before: out; (iii) overnight step of raw prices and
 panel more than 3 points apart: out; (iv) official close and raw daily close more than 1% apart: out.
-**The verdict is given on the repaired cases;** without repairs beside it. Every case over 40% either way is looked at by hand before any return is computed.
+On the plan's exact order days (55,928, of them NYSE 35,022, Nasdaq 20,847) the repairs take out 11, 2, 16 and 16 cases; 10 have no opening auction. Left: 55,873 (repair (iv) for the close of the day itself comes with the run). In repair (iii) ten of the 16 are good cases whose raw close of D-1 is wrong, two (HR) false orders, two (MRK, IBM) look like spin-offs in no list, two are unexplained; in the last four the panel had settled a disputed step with the help of the day's close, which touches four cases at most.
+**The verdict is given on the repaired cases;** without repairs beside it. Every opening over 40% either way was looked at by hand before any return: 50 among all eligible stocks, 4 of them order days (three on 9 March 2020, one on 9 November 2020, all late NYSE openings). In all 50 the daily open and, where they exist, the second source and the 9:27 price show a move of the same direction, in 42 of the same size (within 5 points). In eight the auction came minutes after the first trade elsewhere and at another price, always with far more than the usual size; three of these are order days. No fault of the data is shown, so none is taken out.
 
 **Controls after the run:**
 
@@ -139,7 +140,7 @@ panel more than 3 points apart: out; (iv) official close and raw daily close mor
 | passes all, of 100 | 0 | 4 | 20 | **54** | 89 | 99 |
 | account of 25,000 dollars, a year | -8% | 0% | 3% | 7% | 10% | 16% |
 
-The finished program on 300 made-up markets of its own finds 15 at 10 bp and **49 at 13.5**, and at a true net lead of zero a false "worth a read" in 4.5 of 100. The lower figures are the ones to quote.
+The finished program on 300 made-up markets of its own finds 15 at 10 bp and **49 at 13.5**, and at a true net lead of zero a false "worth a read" in 4.5 of 100; repeated on the final text (200 markets each) 48 and 4.0. The lower figures are the ones to quote.
 
 **At the expected size this test is a coin toss: 49 in 100.** The first lines of the result page say so whatever comes out, with the net lead, its 95% interval and what the verdict refutes. If the lead lies above zero but misses p 0.05, the page says: "The estimate is x bp (from a to b). A true lead of the expected size would have been missed in about half of all such tests; this result neither shows nor refutes it." No second form is run on these years for that reason.
 
@@ -148,6 +149,8 @@ So **a STOP does not refute the idea at the size I expect; it refutes about 20 b
 **If the head orders the read** (2022-01-03 to 2026-12-24, once, by an `rc-checker`): CONFIRMED if the net lead passes p 0.05, no FALSE PRICE, and the account ends above zero; AGAINST at zero or below; else NOT SHOWN. Its error is assumed to be that of development; it is counted from pre-market and opening data of those years before the read, without returns. Tier B at most: no replication set exists.
 
 ## 6. Money
+
+**Without a loan (owner, 29 December 2026: fixed stakes, fully paid, nothing shared).** Ten places a side of a tenth each need twice the account for some hours. The result therefore shows the account **fully paid** first: every place a twentieth of the account, that is half of the return and half of the loss of the form below, as arithmetic; no order, no case and no verdict changes with it.
 
 Account of 25,000 dollars (10,000 and 100,000 beside it), ten places a side, step 7, **not hedged**: the net exposure is 18% of the account on average and over 40% on one day in ten. Shown: return a year, volatility, largest loss, worst single day with its number of positions, days without an order and without a fill, times the account is turned, share of the money lost to
 whole shares (at 10,000 dollars about 85% is placed), each year; at base and twice the cost; before cost; SPY and its open-to-close return beside it. Beside it, chosen from never: twenty orders a side with the same size of a place; the same account with SPY sold or bought against the net exposure at the opening.

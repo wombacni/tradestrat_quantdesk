@@ -4,11 +4,11 @@
 
 Round `events_flow-r01`, 28 Dec 2026, stage `testing`. Round page: `rounds/events_flow-r01.md`.
 - **Card 2 `ef_results_fall_short`: finished, dropped** by the hurdle fixed before the run. Result and skeptic on the round page, entry `entries/ef_results_fall_short.yaml`, card `tested`.
-- **Card 1 `ef_gap_auction`:** the head accepts the plan in substance. **No return of an event before the freeze.**
-  - Auctions are in `ext/alpaca_auctions` (sheet `docs/research/next-level/data/alpaca_auctions.md`). Checks done, section 4 of the plan is in its third form: official opening = largest O print of any exchange; repair (i) = under a quarter of the stock's usual opening print; later volume is only a description. The skeptic's second look: freeze once that is in. The missed 2% bar is said openly there; the head decides.
-  - Odds: 49 of 100 at 13.5 bp (program of the quant); Nasdaq names alone 29 of 100 (`notes/events_flow-r01_power_nasdaq.txt`).
-  - Runs: the quant brings `gap_*.py` to the final text, tests, 200 made-up markets, then `gap_run.py checks` on the real auctions and `over40.csv`.
-  - **Next:** his report; openings over 40% decided by hand without a later price; report to the head; he freezes; one run; skeptic; checker.
+- **Card 1 `ef_gap_auction`: plan, code and checks of the prints are ready; waiting for the head to read and freeze.** No return of an event was computed.
+  - Plan: `docs/research/next-level/prereg/ef_gap_auction.md` (the freeze tool parses it). Settings: `config/research/ef_gap_auction.yaml`, `ef_gap_auction_build.yaml`. Code: `scripts/research/center/events_flow/gap_*.py`, 35 tests, note `notes/events_flow-r01_gap_build.md`.
+  - Checks: `gap_run.py checks` done, results in the store `nl_results/center/ef_gap_auction/`; `over40.csv` has a verdict for all 50 rows (keep).
+  - The head decides: the missed 2% bar (plan, section 4). Odds 48 to 49 of 100 at the expected size.
+  - **Next after the freeze:** `gap_run.py run` once (quant), result page with the coin-toss sentence first, skeptic on the result, checker recomputes from the plan alone.
 
 ## Log
 

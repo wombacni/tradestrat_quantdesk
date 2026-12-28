@@ -33,11 +33,23 @@ Order set of the plan, February 2017 to 2021: **55,928 order days** (purchases 5
 
 ## Made-up markets on the last text
 
-MARKETS
+Bp a day, both legs, before cost. "False gain" = lead less the lead of the same market with true prices. The program states an error of 3.5; the spread over 200 markets is 3.5.
+
+| Planted | Markets | Lead | Verdicts and remark |
+|---|---|---|---|
+| nothing | 100 | -0.6 (error 0.4) | worth a read: none (95%: under 3%); account -6.4% a year |
+| a gain equal to the cost (net zero) | 200 | 7.1 (0.3) | **worth a read 4.0% (1.4)**, p at most 0.05 in 4.0% (1.4) |
+| 13.5 bp | 200 | 13.2 (0.3) | **worth a read 48% (3.5)** |
+| small false NYSE prints on 5% of days | 80 | -0.5 (0.4) | all found; false gain 3.9 (0.1) without repairs, **0.1 (0.1) repaired** |
+| false NYSE prints of usual size on 1% of days | 40 | 0.2 (0.6) | none found; false gain 0.6 (0.1): the open point of section 4 |
+| large later minutes on 30% of the order days that end badly | 40 | -0.3 (0.6) | false gain **0.0**; the old rule would have added **19.6 bp (0.3)** |
+| the same, at a gain equal to the cost | 100 | 6.8 (0.4) | worth a read 3.0% (1.7); false gain 0.0, old rule 19.1 (0.2) |
+
+The small prints are small by construction (0.5% to 20% of the usual size): this proves the program, not that real false prints are small.
 
 ## Tests
 
-TESTS
+`gap_test.py`: 35 of 35 pass (27 by hand, 3 on the small made-up store, 5 on made-up markets).
 - Hand cases for every point of section 9 that touches the code: M, 6 and raw daily close; largest O of any exchange, Q only without an O; 15:30:01; a day without auction data; 1% of range; a stock over 40% away is no like stock; a dividend of 5%;
   the false days with 14 sessions; the usual size with a split; the last 60 sessions of a company; early closes in the account.
 - Repairs (i) to (iii) do not move when everything after the print's own minute is replaced by noise.
