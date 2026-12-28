@@ -22,3 +22,11 @@ periods: {biased: ["2001-01-01", "2014-12-31"], picture: ["2015-01-01", "2026-12
 claim: {watch_months: 12, hold_months: 12, names: [1, 2, 3]}   # mean of the three, all starting months
 random_draws: 5000
 abroad: {indexes: [FTSE, DAX, CAC, NIKKEI, TSX60], cost_bp_side: 10, first: "2009-01-01"}
+three_half_year:                           # the owner's request of 28 Dec 2026 after the grid had been seen; description, no claim
+  watch_months: 6
+  hold_months: 6
+  names: 3
+  filter: SPY with dividends above the mean of its last `filter_days` closes at the end of a month; else T-bills from the next close until a month end says otherwise
+  filter_days: 200                         # fixed before the run; 100 and 300 are shown to see whether it hangs on the number
+  neighbours: [100, 300]
+  cost: 5 bp of the whole money at each switch

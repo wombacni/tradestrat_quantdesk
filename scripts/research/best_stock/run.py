@@ -21,6 +21,7 @@ CFG = yaml.safe_load((ROOT / "config/research/best_stock.yaml").read_text())
 STORE = Path(os.environ["QUANTDESK_STORE"])
 PLAN = "best_stock"
 LOCKED = pd.Timestamp("2022-01-03")
+TWIN = 0.9995
 
 
 def load(end: str) -> dict:
@@ -34,9 +35,9 @@ def load(end: str) -> dict:
     folder = STORE / "ext/us_panel"
     up = pd.read_parquet(folder / "close.parquet").loc[:end]
     live_all = {}
-    have = set(j.missing.label) if hasattr(j.missing, "label") else set()
+    have = set(zip(j.missing.label, pd.to_datetime(j.missing.start), strict=True))    # by interval: a ticker can have two lives
     for x in raw.itertuples():
-        if x.ticker not in have or x.ticker not in up:
+        if (x.ticker, x.start) not in have or x.ticker not in up:
             continue
         on = (up.index >= x.start) & ((up.index < x.end) if pd.notna(x.end) else True)
         if (up[x.ticker].notna().to_numpy() & on).sum() > 20:
@@ -45,10 +46,27 @@ def load(end: str) -> dict:
         close[col] = up[parts[0][0]].reindex(close.index)
         flag = np.logical_or.reduce([p[1] for p in parts])
         member[col] = pd.Series(flag, up.index).reindex(close.index).fillna(False).astype(bool)
+    close, member = close.copy(), member.copy()
+    twins = same_stock_twice(close, member)
+    gone = sorted({b if b.endswith(".up") else a for a, b, _ in twins if a.endswith(".up") or b.endswith(".up")})
+    close, member = close.drop(columns=gone), member.drop(columns=gone)          # a member under two tickers: the store's series stays
     paid = us_panel.load(["r1000"], start="2020-01-02", end="2020-01-31", lookback=0).delisting("by_reason_v1")
     spy = pd.read_parquet(STORE / "daily_wide/close.parquet", columns=["SPY"]).SPY.loc[:end].reindex(close.index)
     cash = pd.read_csv(STORE / "meta/rates.csv", parse_dates=["date"]).set_index("date").dtb3.reindex(close.index, method="ffill") / 100
-    return {"close": close, "member": member.reindex(columns=close.columns).fillna(False).astype(bool), "bench": spy, "cash": cash, "paid": paid, "added": sorted(live_all)}
+    return {"close": close, "member": member.reindex(columns=close.columns).fillna(False).astype(bool), "bench": spy, "cash": cash, "paid": paid, "added": sorted(set(live_all) - set(gone)), "twins": twins}
+
+
+def same_stock_twice(close: pd.DataFrame, member: pd.DataFrame) -> list[tuple[str, str, float]]:
+    """Pairs of columns that are members on the same days and move alike (merger partners reach 0.997, one stock twice 0.9995)."""
+    r = close.pct_change(fill_method=None).where(member.reindex(columns=close.columns).fillna(False).astype(bool)).iloc[1:]
+    out = []
+    for _, g in r.groupby(r.index.year):
+        x = g.loc[:, g.notna().sum() > 15]
+        if x.shape[1] < 2:
+            continue
+        c = np.triu(np.nan_to_num(x.corr(min_periods=15).to_numpy()), 1)
+        out += [(x.columns[a], x.columns[b], round(float(c[a, b]), 5)) for a, b in np.argwhere(c > TWIN)]
+    return sorted(set(out))
 
 
 class Market:
