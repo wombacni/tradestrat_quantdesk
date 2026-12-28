@@ -10753,7 +10753,7 @@ entries:
   failure_class: costs
   locked_read: none; the index from 2025 on was not fetched
   trials: 36
-  reopen_if: Option quotes that show a cost well below 2.5 volatility points.
+  reopen_if: Done as x_coin_straddle with a measured cost.
   notes: 'Marked with a flat curve at the index, an approximation; costs are assumed, not measured. Closest entries: idea_w2_01, idea_x4_16.'
   config: config/research/coin_premia.yaml
   links:
@@ -10761,6 +10761,37 @@ entries:
     code: scripts/research/coin_premia/variance_screen.py
   sources:
   - docs/research/next-level/results/coin_premia/RESULT.md
+
+- id: x_coin_straddle
+  title: Selling 30-day straddles on Bitcoin and Ether at a measured cost, hedged daily with the perpetual
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-28'
+  family: volatility_premium
+  asset_class: options on Bitcoin and Ether
+  horizon: 30 days, sold in daily parts
+  idea: Sell a thirtieth of a 30-day straddle at the money each day, hold to its end, hedge the whole book once a day.
+  reason: As x_coin_variance; a straddle needs no far strikes, and spreads near the money are narrow.
+  idea_source: 'Owner''s request of 28 Dec 2026; scout report in docs/research/notes/volatility_scout.md'
+  data: ext/deribit_dvol, closes of Binance perpetuals, small samples of Deribit trades (December 2024) and Binance option files (2023)
+  period: 2021-03-25 to 2024-12-31
+  data_read:
+  - ext/deribit_dvol | 2021-03-24 to 2024-12-31 | screen
+  result: 'With the volatility at the money 2.7 and 2.6 points below the index: both 0.83 (t 1.8), Bitcoin 1.13 (t 2.4), Ether 0.43. With 3.8 and 5.5 points
+    0.38, with none 1.44. By year 2.0, 1.3, 0.3, 0.1. Worst day 12 standard deviations.'
+  benchmark: zero
+  verdict: Screened, no tier. Missed its own bar (0.8 with t above 2) on t; 2025 and 2026 left closed
+  failure_class: low_power
+  locked_read: none; the index from 2025 on was not fetched
+  trials: 54
+  reopen_if: A record of real quotes over months that fixes the price at which one can sell.
+  notes: 'The gap between index and volatility at the money rests on three days. Closest entries: x_coin_variance, idea_w2_01.'
+  config: config/research/coin_premia.yaml
+  links:
+    result: docs/research/notes/volatility_scout.md
+    code: scripts/research/coin_premia/straddle_screen.py
+  sources:
+  - docs/research/notes/volatility_scout.md
 
 - id: x_coin_venues
   title: Funding between Binance and Bybit, long the cheaper perpetual and short the dearer

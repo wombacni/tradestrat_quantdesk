@@ -77,3 +77,14 @@ final:                                     # as they go into the plan `coin_prem
 check_kraken:                              # fixed on 28 Dec 2026 before the read had printed its verdicts; description, no claim
   question: does the demand of dollar buyers show on a second exchange, Kraken, with the unchanged rule of `America`?
   source: ext/crypto, Kraken daily bars (USD pairs)
+straddle:                                  # written 28 Dec 2026 after `variance` was dropped and before the first run of this form
+  reason: as `variance`; what was new is a measured cost, and a straddle can be traded where a strip of all strikes is dear
+  form: >
+    each day a thirtieth of a 30-day straddle at the money is sold on Bitcoin and Ether, held to its end, the whole book hedged
+    once a day at 00:00 UTC with the perpetual (Black-Scholes delta); marked at one volatility for all strikes
+  sold_at: DVOL less the gap between the index and the volatility at the money, measured on Deribit trades of 3, 17 and 26 Dec 2024 (2.7 points on Bitcoin, 2.6 on Ether; Binance's option files of 2023 say 3.8 and 5.5)
+  cost: {option_fee_of_underlying: 0.0003, half_spread_points: 0.4, hedge_bp: 6}   # spread: 5,042 Deribit trades of 17 and 19 Dec 2024 by the scout
+  size: vega proportional to 1 / volatility
+  variants: {always: headline, rich: as in `variance`}
+  stress: {half_spread_points: [0.4, 0.8, 1.2]}
+  next: the index from 2025 on is unread; it is opened only with a frozen plan and only if the headline is above 0.8 with t above 2
