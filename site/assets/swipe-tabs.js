@@ -9,13 +9,14 @@
 //
 // Who owns a gesture is as between boards (swipe.js): the direction is fixed within the first pixels, 20 px at
 // either screen edge are the browser's, a slider, a field or a box that can still scroll that way keeps it, and
-// up and down is the page's. A chart with a crosshair (`.chart`) keeps a slow drag; a quick flick across it
-// changes the tab, where a crosshair would show nothing anyway. `data-no-swipe` on an element keeps its own.
+// up and down is the page's. On a chart with a crosshair (`.chart`) a finger that moves off at once changes the
+// tab like everywhere else; one that rests for a moment first reads the chart, as in the apps people know. Where
+// there is no tab on that side the chart keeps the finger. `data-no-swipe` on an element keeps its own.
 // A bar inside the content of another (the live build of a strategy) comes first and hands on at its ends.
 // Only for full views: they lie over an inert #app, so the swipe between boards never sees these fingers.
 import { EDGE, direction, pager, perFrame, quiet, scrollable, still, tracker, turn } from "./gesture.js";
 
-const CHART_MS = 280, CHART_MIN = 48, CHART_SPEED = 0.45; // across a chart: this quick, this far, this fast
+const HOLD = 180; // ms a finger rests on a chart before it moves, to read the chart instead of changing the tab
 const FADE = 0.6; // how much dimmer the content is when it is a whole screen away
 const COPY_MAX = 6000; // elements: a larger tab is not copied, the new one then slides in alone
 const OWN = "input, select, textarea, [contenteditable], [role=slider], [data-no-swipe]";
@@ -275,7 +276,7 @@ function start(ev) {
   const moving = views.find((e) => e.ride.pages.busy), pane = paneOf(views[0].el);
   const held = !!moving?.ride.pages.grab(); // a slide still on its way stops under the finger
   g = { id: t.identifier, x0: t.clientX, y0: t.clientY, t0: ev.timeStamp, base: 0, views, e: held ? moving : null, held, pane, top: pane.scrollTop,
-    can: held ? {} : scrollable(el, pane), chart: !held && !!el.closest(".chart"), across: false, way: tracker() };
+    can: held ? {} : scrollable(el, pane), chart: held ? null : el.closest(".chart"), across: false, way: tracker() };
   g.way.add(ev.timeStamp, t.clientX);
 }
 
@@ -289,13 +290,16 @@ function follow(ev) {
     if (way !== "x" || Math.abs(g.pane.scrollTop - g.top) > 2 || (dx < 0 ? g.can.right : g.can.left)) { if (g.held) back(); g = null; return; }
     const side = dx < 0 ? 1 : -1; // a finger moving left brings in what lies to the right
     const open = ({ el }) => { const tabs = tabsOf(barOf(el)), i = at(tabs); return i >= 0 && !!tabs[i + side]; };
-    g.e ||= g.views.find(open) || g.views[g.views.length - 1]; // at the very end the outermost resists
+    const next = g.views.find(open);
+    if (g.chart && (!next || ev.timeStamp - g.t0 >= HOLD)) { g = null; return; } // the chart's
+    if (g.chart) g.chart.dispatchEvent(new Event("touchcancel")); // it puts its crosshair away; does not bubble
+    g.e ||= next || g.views[g.views.length - 1]; // at the very end the outermost resists
     g.across = true;
-    if (!g.chart) g.x0 = t.clientX; // from here on one to one
-    if (!g.chart && !still()) { g.e.ride.aim(); g.e.ride.pages.start(); g.base = g.e.ride.pages.x; }
+    g.x0 = t.clientX; // from here on one to one
+    if (!still()) { g.e.ride.aim(); g.e.ride.pages.start(); g.base = g.e.ride.pages.x; }
   }
   g.way.add(ev.timeStamp, t.clientX);
-  if (g.chart || still()) return; // a chart shows its crosshair until the finger is lifted
+  if (still()) return; // nothing follows the finger; the switch comes on release
   drag(g.e.ride, g.base + t.clientX - g.x0);
 }
 
@@ -303,13 +307,9 @@ function lift(ev) {
   const t = g && [...ev.changedTouches].find((x) => x.identifier === g.id);
   if (!t) return;
   if (g.across && g.e.el.isConnected) {
-    const { ride } = g.e, dx = t.clientX - g.x0, ms = Math.max(1, ev.timeStamp - g.t0), v = g.way.speed(ev.timeStamp);
+    const { ride } = g.e, dx = t.clientX - g.x0, v = g.way.speed(ev.timeStamp);
     swallow = ev.timeStamp + 400;
-    if (g.chart) {
-      const flick = ms <= CHART_MS && Math.abs(dx) >= CHART_MIN && Math.abs(dx) / ms >= CHART_SPEED, side = dx < 0 ? 1 : -1;
-      if (flick && still()) ride.jump(side);
-      else if (flick) { ride.aim(); ride.pages.start(); ride.pages.release(v, side); }
-    } else if (still()) {
+    if (still()) {
       const side = turn(dx, v, g.pane.clientWidth);
       if (side) ride.jump(side);
     } else { drag.flush(); ride.pages.release(v); }

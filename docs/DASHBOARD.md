@@ -790,8 +790,8 @@ wait for them (`.b-park`, `.st-park`). Under reduced motion nothing follows and 
 element it switches, marked `data-swipe-body` (else the one after the bar). A release presses the neighbour's
 button, so address, history and state follow as on a tap. With `tabDeck(body, keys, draw, { signal })` each tab is
 drawn once and kept, and the neighbour comes in under the finger; without one it is drawn after the release. Fields,
-sliders and boxes that can still scroll that way keep their gesture. A chart with a crosshair keeps a slow drag; a
-quick flick across it (under 280 ms) changes the tab. Mark only parts of a view, never filters or period switches.
+sliders and boxes that can still scroll that way keep their gesture. On a chart with a crosshair a finger that
+moves off at once changes the tab; one that rests for 180 ms first reads the chart, and so does any finger where there is no tab on that side. Mark only parts of a view, never filters or period switches.
 
 **Pull down to close.** A full view and the explanation sheet close by a downward finger that starts anywhere on
 them, as long as nothing under it is scrolled down. A view goes back through the history as with the X; of two views
