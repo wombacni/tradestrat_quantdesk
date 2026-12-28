@@ -77,6 +77,8 @@ A clean "no" is worth as much as a find. Nobody is praised for a high figure, on
 
 ## 4. No work twice
 
+**What the center is for (owner, 28 December 2026): finding new, profitable strategies.** The knowledge base is there to avoid double work, not to be worked on: a measurement or a second look at an old result is started only when a strategy in hand needs it.
+
 1. `python scripts/research_center.py search <words>` before anything else, at least three searches with different words. It looks through the
    knowledge base, the catalogue of the strategy search, the list of untested ground and the cards of all departments, also the rejected ones.
 2. Every idea gets a card `ideas/<id>.yaml` (form in section 7). `nearest` names the closest earlier work, `new` says what is different. "Other
