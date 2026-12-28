@@ -1,6 +1,6 @@
 # models-r01: when does re-estimating a setting help at all?
 
-Stage: scouting done, 28 December 2026. Department `models`. **No figure of a rule's performance was computed.** Every figure below is on record in this repository, quoted from a source, or a
+Stage: testing, plan ready for the freeze, 28 December 2026. Department `models`. **No figure of a rule's performance was computed.** Every figure below is on record in this repository, quoted from a source, or a
 second moment or simulation (marked).
 
 ## What I change after the last feedback
@@ -88,6 +88,8 @@ and six by trend there), look-back 1, 3, 6, 9, 12, 18, 24 months, to 2021. "Spre
 6. One choice for all units together: needs 0.16 to 0.41. Described at most.
 7. Fixed 12 months against the average: needs 0.07 to 0.12 on all years, 0.09 to 0.14 on the years outside the study that made it famous (own ranking per unit).
 
+*Correction of 28 December, evening:* these first figures counted some futures markets twice (mini and micro contracts) and kept countries with hyperinflation. The plan uses 14 units without either; the figures there replace the ones above.
+
 ## Ideas and decisions
 
 Order of preference. Decisions are the head's.
@@ -102,17 +104,27 @@ Order of preference. Decisions are the head's.
 Dropped as repeats, no card: a learner that chooses holdings with the cost inside (N17, LT15; run once as SW15, -6.7 points a year after cost, `research/lines/high_return/search/areas/smid_weekly.md`; the charter's list does not name it);
 how often to refit a model (`crypto_models`, `x_rs_short_models`, `pairs_range`); one choice per market, class or all in trend rules (`trend_restart`, question 4).
 
+**Decision of the head (gate 1):** `ml_setting_persistence` approved as a pre-registered test with six conditions, look-back only; the other three rejected.
+
 ## Plan of each screen
 
-Not written: waits for the head's decision.
+No screen. The test's plan: `docs/research/next-level/prereg/ml_setting_persistence.md`, settings `config/research/ml_setting_persistence.yaml`, code `scripts/research/center/models/persistence/`.
+How it got its form, all on made-up truths, before any real figure:
+
+1. *First draft:* judged by whether rankings of years agree (pairs of years 1 to 10 apart, the only one of nine candidates that sees decade-long rankings well and has one break-even for all). It fell (see the skeptic).
+2. *Second:* the gain itself, D = yearly choice minus average, errors by calendar year. Kept.
+3. *Third, final:* books compared at volatility one; "choosing pays" also needs K (choice better than a typical single setting); second question F = fresh choice minus the choice made ten years earlier, which is zero for any ranking that never changes and so tests re-estimation as such.
 
 ## Results
 
-None.
+None. The real data have not been read.
 
 ## The skeptic
 
-Not yet asked.
+Two attacks on the plan, `notes/models-r01_skeptic_plan.md`.
+
+- *First: falls.* The measure of persistence sees how unequal settings are, not what a choice gains: with one poor setting it said "choosing pays" in 99% of worlds with no gain. Six further faults (family rule without effect, wrong one-month wording, choice at its own fill price, a hurdle taken as known, and others). All repaired.
+- *Second: stands after named repairs.* "Choosing pays" appeared without skill when rules lose money (59% at a rule Sharpe of -0.30, now 5%); the two sides carried different risk; the question "yearly or once" had a wrong error (replaced by F); wording; eleven gaps in the text. All repaired; he asked for no third attack if the final table includes rules that earn nothing and the error rates hold. They do, with the limit stated in the plan (5 to 14% for D when all groups share one ranking).
 
 ## The recomputation
 
