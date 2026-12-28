@@ -23,11 +23,11 @@ data: >
   computed. Published portfolios are gross and cannot be bought; costs are applied to turnover at 5 bp and 10 bp. 18 units count as about 6 independent ones. Smallest effect
   (scripts/research/center/models/r01_power.py, demeaned data with planted truths): yearly choice minus average 0.10 to 0.20 Sharpe, expected -0.08 to +0.08, so not decidable unless the spread is 0.20;
   lasting spread at the break-even of 0.10 is found in 89% of cases if every unit has its own ranking, 73% if all share one, and excluded in 83% and 39% if there is none; a spread of 0.15 is excluded in 100% and 80%.
-status: approved
+status: tested
 decision: >-
   Approved as a pre-registered test, look-back only (head, 28 December 2026). Conditions: a primary measure that also sees rankings which last a decade and then change, since that is
   the case for re-estimation; a decision table fixed beforehand with the chance of each verdict under each planted truth (above zero is not above break-even); a break-even computed
   by a rule fixed before the figures; long-only books described beside it; no result offered as a futures strategy. Futures to 2021 may be used: xa_trend and x_futures_eight_signals
   have read them.
-kb:
+kb: ml_setting_persistence
 date: 2026-12-28

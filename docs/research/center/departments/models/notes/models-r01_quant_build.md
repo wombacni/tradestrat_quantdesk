@@ -72,8 +72,8 @@ Real calendars, gaps, volatilities and correlations; fat tails. "Drift": every m
 ## Command for the real run (after the freeze, with the code in the frozen commit)
 
 ```
-export QUANTDESK_STORE=/Users/wombacni/Documents/tradestrat_quantdesk/data/store
-PY=/Users/wombacni/Documents/tradestrat_quantdesk/.venv/bin/python
+export QUANTDESK_STORE=<main checkout>/data/store
+PY=<main checkout>/.venv/bin/python
 $PY scripts/research_center.py run -- $PY scripts/research/center/models/persistence/run.py --real --series <new folder of the store>
 ```
 
@@ -119,4 +119,4 @@ Average scaled a second time, no volatility one, second question E (yearly minus
 
 ## Run times
 
-One case 2 to 3 s; table of chances 4.5 minutes, random prices 3.6 minutes (two processes); tests 5 s. Made-up output: `/private/tmp/claude-501/s/348917095205/scratchpad/ml_persistence/<case>/`.
+One case 2 to 3 s; table of chances 4.5 minutes, random prices 3.6 minutes (two processes); tests 5 s. Made-up output: `<scratch folder>/ml_persistence/<case>/`.

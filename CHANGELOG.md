@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Choosing a setting or holding all of them (28 Dec 2026):** a rule's look-back picked each year from the last ten years did not beat holding all seven look-backs at once in 14 groups of markets from 1941 to 2021 (-0.05 Sharpe, -0.11 to +0.01); a gain worth having is ruled out inside a group. Whether fresh estimates beat old ones stays open. `docs/research/next-level/results/ml_setting_persistence/RESULT.md`.
 - **Research center, first result (28 Dec 2026):** the three strongest S&P 500 stocks made 15.1% a year against 8.7% for the index from June 2001 to 2021 and led over nearly every span, with a loss of up to 71% on the way; twenty years cannot rule out luck. The strongest three of 49 US industries led for decades, since 2006 only because of 2020; country markets faded. What holding few names costs by itself is measured. `docs/research/center/departments/momentum/rounds/momentum-r01.md`.
 - **Own trades no longer miss a run (28 Dec 2026):** a trade that arrived while a site build was waiting for its turn was left out of that build and booked only with the next one, up to half an hour later.
 - **Own trades catch a slip of the finger (28 Dec 2026):** a symbol that is not known, or a company name ("NVDIA", "Microsoft"), brings up the right symbol to tap before anything is sent.

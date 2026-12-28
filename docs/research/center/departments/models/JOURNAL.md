@@ -2,17 +2,18 @@
 
 ## Resume here
 
-Round `models-r01`, stage `testing`: **the fresh skeptic says "freeze"; waiting for the head to commit, push and freeze and to name the commit. Nobody is running. No real mean, Sharpe ratio, D, F or K has been computed.**
-
-- Plan `docs/research/next-level/prereg/ml_setting_persistence.md`, config `config/research/ml_setting_persistence.yaml`, code `scripts/research/center/models/persistence/`. The freeze must name the commit with the last repairs; change nothing in plan, config, `persistence/` or `loaders_xasset.py` afterwards, the run refuses otherwise.
-- After the word of the head, once: `export QUANTDESK_STORE=<main checkout>/data/store; $PY scripts/research_center.py run -- $PY scripts/research/center/models/persistence/run.py --real --series $QUANTDESK_STORE/nl_results/center/ml_setting_persistence` (writes 33 register rows, result in `docs/research/next-level/results/ml_setting_persistence/`).
-- Then `rc-skeptic` on the result, `rc-checker` from plan and config alone (tolerance and what follows from a fault: plan, section 6), result page with sentences (a) to (c) of the plan and "F hides a ranking that changes only once" at its top, draft entry `entries/ml_setting_persistence.yaml`, card, round page.
-- Round 2: three return-seeking directions stand on the round page.
+Round `models-r01`: **handed in on 28 December 2026, waits for the head's verdict and feedback. Nobody is running.** The one real run is made; never start it again.
+- Result: `docs/research/next-level/results/ml_setting_persistence/RESULT.md`. Verdict 2, take the average, for groups held alone; second question not shown; open for all groups in one book.
+- Draft entry `entries/ml_setting_persistence.yaml`, card `tested` (`kb` points to the entry the head puts in), 33 register rows, `trials.csv`. Second version `scripts/research/center/models/check/`.
+- For the head to decide: whether the Sunday rows count as two readings of the text (the lead says yes, plan section 6) or as a fault of the first version (then one corrected run).
+- Round 2: return-seeking rules, three directions on the round page. Lesson: write data rules as ordered steps, and let the checker read the plan before the freeze.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-28, skeptic and checker on the result, result page, draft entry, card, round page. Handed in.
+- 2026-12-28, lead: plan frozen by the head at 29e4a936; the one real run made.
 - 2026-12-28, lead: gate 2: output folders, personal paths, rule for a fault in the code; fresh skeptic found that the real run would have stopped in `register()`; repaired and checked; "freeze".
 - 2026-12-28, lead: second attack repaired (volatility one, K, F), final code rerun on made-up data, table of chances in the plan, round page updated.
 - 2026-12-28, lead: skeptic's seven faults repaired, plan rewritten, config written.

@@ -19,9 +19,17 @@ rounds:
   closed: '2026-12-28T20:09:09+00:00'
 - id: models-r01
   department: models
-  stage: testing
+  stage: closed
   started: '2026-12-28T18:06:56+00:00'
+  outcome: useful_negative
+  feedback: Inside a group of markets the average of all look-backs is as good as last decade's best; fresh against
+    old estimates stays open; next a rule that seeks a high return among mid-sized and small stocks.
+  closed: '2026-12-28T20:16:54+00:00'
 - id: crypto-r01
   department: crypto
   stage: testing
   started: '2026-12-28T19:37:11+00:00'
+- id: masters-r01
+  department: masters
+  stage: scouting
+  started: '2026-12-28T20:09:21+00:00'

@@ -112,7 +112,7 @@ The futures list is "in the config", and there is no config. "The mean value at 
 | 5. Long-only beside it, no verdict | yes |
 | 6. Not only the one-month setting; futures as material | futures yes; the check states a falsehood (fault 2) |
 
-Check scripts (not in the repository): `/private/tmp/claude-501/s/348917095205/scratchpad/models_skeptic/` (`shapes.py`, `last.py`, `hnoise.py`, `random_prices.py`, `direct.py`, `scalecost.py`, `split.py`).
+Check scripts (not in the repository): `<scratch folder>/models_skeptic/` (`shapes.py`, `last.py`, `hnoise.py`, `random_prices.py`, `direct.py`, `scalecost.py`, `split.py`).
 
 # Second attack, on the rewritten plan (28 December 2026)
 
@@ -220,7 +220,7 @@ November y-1, held from the fill of December y-1 to that of December y. Average 
 Choices the text leaves open and I would have had to make: does the average enter from cash on the first day of D, or run on from before? The same for the single settings in K and for the choice in F. Must a member be present at the start of the look-back, or only have a carried price there?
 What is a missing month of a unit worth (zero, or left out)? What is "the last 120" if a month in between is empty?
 
-Scripts: `/private/tmp/claude-501/s/348917095205/scratchpad/models_skeptic2/` (`own.py`, `compare.py`, `rebuild.py`, `presence.py`, `ftest.py`, `ftest2.py`, `pricesF.py`, `reg.py`). Computed unless marked "read" or "suspected".
+Scripts: `<scratch folder>/models_skeptic2/` (`own.py`, `compare.py`, `rebuild.py`, `presence.py`, `ftest.py`, `ftest2.py`, `pricesF.py`, `reg.py`). Computed unless marked "read" or "suspected".
 
 ## Findings, worst first
 

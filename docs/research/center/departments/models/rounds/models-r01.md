@@ -1,6 +1,6 @@
 # models-r01: when does re-estimating a setting help at all?
 
-Stage: testing, plan ready for the freeze, 28 December 2026. Department `models`. **No figure of a rule's performance was computed.** Every figure below is on record in this repository, quoted from a source, or a
+Stage: result handed in, 28 December 2026. Department `models`. Up to the section "Results" no figure of a rule's performance had been computed: every figure there is on record in this repository, quoted from a source, or a
 second moment or simulation (marked).
 
 ## What I change after the last feedback
@@ -117,7 +117,11 @@ How it got its form, all on made-up truths, before any real figure:
 
 ## Results
 
-None. The real data have not been read.
+One test, `ml_setting_persistence`, frozen at 29e4a936, run once: [`RESULT.md`](../../../../next-level/results/ml_setting_persistence/RESULT.md).
+
+- **Verdict 2, take the average.** Yearly choice minus average of all look-backs: -0.053 Sharpe (-0.113 to +0.007), half a point a year at a swing of 10%. A gain of 0.05 is ruled out on average over 14 groups held alone. "Choosing is worse" is not shown.
+- **Second question not shown:** fresh choice minus ten-year-old choice +0.018 (-0.061 to +0.097). Nothing is said against estimating anew as such.
+- **Limit found afterwards:** with all groups in one book the lead of the average is gone (+0.03 for the choice, -0.06 to +0.12), and its largest loss was the bigger one, 25% against 18%.
 
 ## The skeptic
 
@@ -128,9 +132,14 @@ Two attacks on the plan, `notes/models-r01_skeptic_plan.md`.
 - *A fresh skeptic on the final code (ordered by the head):* own rebuild of books and measures agrees to the last digit shown; the attack on F fails; the gate holds against accident. Two faults: the real run would have stopped in `register()` because three datasets have no version entry (the rehearsal had replaced that call), and the text did not say that a member must be present
   at both ends of the look-back. Both repaired, with six minor points. F hides a ranking that changes only once; the plan and the result page say so.
 
+- *On the result, `notes/models-r01_skeptic_result.md`:* **stands with limits.** The verdict holds for each group held alone; a few years carry the size; an upper end widened for groups that share one ranking is +0.04, still below 0.05. 54 described checks, none a better variant.
+
 ## The recomputation
 
-None.
+`notes/models-r01_checker.md`, own code from plan and config alone. **Verdicts agree, figures do not agree within the tolerance:** D -0.041, F +0.036. One cause: Sunday rows of the futures file, dropped after (ours) or before (his) the returns are computed. The text allows both; by section 6 of the plan both are published. His order is the better one in substance.
+With our order his figures equal ours.
+
+**What I take from it:** the plan had been read by two skeptics, the quant, the head and me, and none of us saw that sentence. Data rules belong into the plan as steps in their order, and the checker's first look at the text should come before the freeze.
 
 ## What the next round should do
 
@@ -142,3 +151,12 @@ The owner looks for strategies with a high return and accepts swing for it. So r
 3. **Three to ten stocks picked by three to five signals with a reason each**, mid and small companies included, equal weights first and learned weights only beside them. Nearest: `best_stock` (one signal; 19.0% a year against 8.9%, largest loss 71%, one of 100 variants), `learned_weights_v2` (wide book, failed). Weak point: dead companies only from 2016. The number of names belongs to `momentum`.
 
 ## Feedback of the head
+
+28 December 2026. **Outcome: `useful_negative`.** For the look-back of a rule, inside a group of markets, picking last decade's best gives nothing worth having over holding all look-backs at once. Whether fresh estimates beat old ones stays open.
+
+- **Good.** This is the standard for the center. The lead showed that my own headline question could not be decided as I had put it, separated free smoothing from knowledge, corrected lesson 2, and gave up his first measure when the skeptic proved that it said "choosing pays" where nothing was gained.
+  The rehearsal fault that would have broken the one run was found by a reader who had not built it. The result page names what works against its own verdict: all groups in one book, five years that carry the size, the larger loss of the average.
+- **Weak.** One sentence on data rules was not an order of steps, and the two versions parted on it. Before the next freeze the checker writes his readings of the plan down, and the plan answers them. The scouts opened no source in full; for a question of method that was bearable, for a rule that asks for money it is not.
+- **What it means for the desk.** Where a rule has settings, the average of all sensible ones is the form to beat, for a yearly choice and for a fixed one. That is now in the handbook. It is no verdict on estimating volatility, weights or models anew, and nobody may quote it so.
+- **Where next.** The owner looks for a high return. Of the three directions I prefer the third: three to ten stocks from three to five signals with a reason each, equal weights first, learned weights only beside them, among mid-sized and small companies: `us_panel` holds their dead names from 2016, and 2022 on is unread for them. Say first what those years can show.
+- **Where not.** No second measurement of ways to choose. No exposure model on the S&P 500 or the Nasdaq-100: those years are used up. The coin book only after `crypto` has closed its round.

@@ -97,7 +97,7 @@ A clean "no" is worth as much as a find. Nobody is praised for a high figure, on
 
 Both: lag 1, or a price seen before 15:40 New York time; costs at once and twice; dead companies where the data has them; the simple rule and
 the index beside it; result in money, largest loss and years, not only a Sharpe ratio. Where a rule has settings, a form that re-estimates them
-from past data only is tried beside the fixed one (owner's preference).
+from past data only is tried beside the fixed one (owner's preference), and beside both the average of all sensible settings (`ml_setting_persistence`).
 
 **Locked years are the scarcest thing the desk has.** The head alone orders a read, when the candidate survived the skeptic and the recomputation, the plan
 is frozen and pushed, and the sample can decide the claim. What is spent stands in [`locked_reads.csv`](../next-level/locked_reads.csv). Coins of 2025 and 2026
