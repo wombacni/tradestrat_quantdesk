@@ -1,13 +1,24 @@
 name: CI
 
+# The same checks as ever, side by side instead of one after the other: about three minutes instead
+# of ten. "test" at the end is green only when every part is; look at that one before a merge.
 on:
   pull_request:
   push:
     branches: [main]
 
+# a new push to a pull request ends the checks of the state before; runs on main always finish
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
-  test:
+  checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,14 +28,64 @@ jobs:
           extras: "--extra dev"
       - name: Lint
         run: ruff check .
-      - name: Unit tests
-        run: pytest -q -n auto
-      - name: Tests of the research bench
-        run: pytest -q -n auto -p no:cacheprovider scripts/nl/bench/tests
-      - name: Pipeline smoke test (synthetic data, no network)
-        run: python -m quantdesk.pipeline --source synthetic --out /tmp/site-data
       # forward paper book (docs/PAPER_WORKFLOW.md): a changed book needs a version bump, its
       # research record, matching frozen parameters and a CHANGELOG line
       - name: Paper book change gate
         if: github.event_name == 'pull_request'
         run: python scripts/check_paper_change.py --base-ref origin/${{ github.base_ref }}
+      - name: Pipeline smoke test (synthetic data, no network)
+        run: python -m quantdesk.pipeline --source synthetic --out /tmp/site-data
+
+  # every file is in exactly one part (scripts/ci_shard.py, tests/test_ci_shard.py)
+  unit:
+    name: unit tests ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false            # show everything that fails, not only the first
+      matrix:
+        part: ["1/3", "2/3", "3/3"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+        with:
+          extras: "--extra dev"
+      - run: |
+          files="$(python scripts/ci_shard.py tests "${{ matrix.part }}")"
+          # shellcheck disable=SC2086
+          pytest -q -n auto $files
+
+  bench:
+    name: research bench ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ["1/2", "2/2"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+        with:
+          extras: "--extra dev"
+      - run: |
+          files="$(python scripts/ci_shard.py scripts/nl/bench/tests "${{ matrix.part }}")"
+          # shellcheck disable=SC2086
+          pytest -q -n auto -p no:cacheprovider $files
+
+  test:
+    needs: [checks, unit, bench]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Every part must be green
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do [[ "$r" == "success" ]] || exit 1; done
