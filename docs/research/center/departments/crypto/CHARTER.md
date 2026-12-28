@@ -22,6 +22,8 @@
 - The owner looks for a high return and accepts swing. State the result in money and largest loss, at the fee he can really get.
 - A new book in the own paper account is **not** part of the round. It needs the owner's yes to the head after the verdict.
 
+**Second task of round 1 (owner's wish, 28 December 2026):** a market filter on that book: less long in a falling market, less short in a rising one, state from Bitcoin's daily EMA 20 against EMA 200 and variants (`cr_america_market_filter`). Judged against the unchanged book and against the same net bet on the market by itself.
+
 Then:
 
 1. **What makes the coin trend pay and when does it stop:** breadth, market state, funding, size of coins. The aim is an understanding that could end the rule in time, not a better past.
