@@ -323,7 +323,7 @@ def test_state_goes_through_json():
 
 
 def test_a_waiting_run_takes_a_later_trade_along():
-    """desk-trade.yml starts no second run while one waits; so that run must read the newest state."""
+    """desk-trade.yml starts no second run while one waits; so that one must read the newest."""
     flows = Path(__file__).resolve().parents[1] / ".github/workflows"
     asked = (flows / "desk-trade.yml").read_text()
     assert "a run that waits already will take the trade along" in asked
