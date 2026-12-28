@@ -3,3 +3,4 @@ id,time,symbol,kind,side,usd
 91,2026-12-28T18:53:08Z,NVDA,stock,buy,2500
 93,2026-12-28T19:10:33Z,HPQ,stock,buy,2500
 94,2026-12-28T19:12:27Z,TMUS,stock,buy,1000
+95,2026-12-28T19:40:49Z,TPR,stock,buy,1000
