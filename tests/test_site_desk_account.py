@@ -126,3 +126,102 @@ def test_a_symbol_nobody_knows_brings_up_what_was_meant(tmp_path):
        ["Bitcoin", "coin"]]
         .map((a) => D.guesses(...a).map((g) => g.symbol)))""")
     assert got == [["NVDA"], ["NVDA"], ["MSFT"], ["NVDA"], [], [], [], [], ["BTC"]]
+
+
+def test_a_trade_on_its_way_shows_until_a_build_has_dealt_with_it(tmp_path):
+    text = ("id,time,symbol,kind,side,usd\n90,2026-12-28T18:48:29Z,NVDIA,stock,buy,2500\n"
+            "95,2026-12-28T19:40:49Z,TPR,stock,buy,1000\n96,2026-12-28T19:50:00Z,BRK-B,stock,buy,500")
+    at = "Date.parse('2026-12-28T19:49:40Z')"
+    got = data(tmp_path, f"""await import("./desk-account-sent.js").then((S) => {{
+      const list = S.parseOrders({json.dumps(text)}), now = {at} + 60e3;
+      const sent = (symbol, usd, at) => ({{ symbol, kind: "stock", side: "buy", usd, at }});
+      const see = (book, mine = []) =>
+        S.onTheWay(book, list, mine, now).map((t) => [t.symbol, t.stage]);
+      return [list.length, S.parseOrders("<html>").length,
+        see({{ orders_done: ["90"], waiting: [{{ id: "95" }}] }}),
+        see({{ orders_done: ["90", "95", "96"] }}, [sent("BRK.B", "500", {at})]),
+        see({{ orders_done: ["90", "95", "96"] }},
+          [sent("KO", "100", {at}), sent("PG", "100", {at} - 3e6)]),
+        see({{ orders_done: ["90", "95", "96"] }}, [sent("TPR", "1000", {at})]),
+        see({{}})];
+    }})""")
+    assert got == [3, 0, [["BRK-B", "taken"]], [], [["KO", "sent"]], [["TPR", "sent"]], []]
+
+
+def extra(tmp_path, expr):
+    return node(tmp_path, "globalThis.localStorage = { getItem: () => null, setItem() {} };\n"
+                          "import * as X from './desk-extra.js';\n"
+                          f"console.log(JSON.stringify({expr}));")
+
+
+def depot(**more):
+    def position(symbol, side, price):
+        return {"symbol": symbol, "kind": "coin", "side": side, "qty": 50, "entry": 100,
+                "entry_date": "2026-03-01", "price": price, "before": 99, "share": 0.5,
+                "value": 50 * price * (1 if side == "long" else -1), "weight": 0.5, "today": 0.01,
+                "today_usd": 1, "pnl": 0.02, "pnl_usd": 100}
+    return {
+        "schema": 2, "status": "running", "start": "2026-03-01", "through": "2026-03-03",
+        "asof": "2026-03-04T00:00:00Z", "equity": 10100, "initial": 10000, "ret": 0.01,
+        "before": 10080, "today": 0.002, "today_usd": 20, "cash": 9900, "long": 5100,
+        "short_": -4900, "corrections": [["2026-02", -1.25]],
+        "daily": [["2026-02-28", 10000], ["2026-03-01", 10050], ["2026-03-02", 10080],
+                  ["2026-03-03", 10100]],
+        "positions": [position("AAA", "long", 102), position("BBB", "short", 98)],
+        "small": [["2026-03-03", 12, 80.5, 0.05]], "trades": [], **more}
+
+
+NOW = {"time": "2026-03-04T15:07:00Z", "live": 0.6, "equity": 10150, "ret": 0.015,
+       "today": 0.00495, "today_usd": 50, "long": 5150, "short_": -4900,
+       "positions": [{"price": 103, "value": 5150, "today": 0.0098, "today_usd": 50, "pnl": 0.03,
+                      "pnl_usd": 150}, None]}
+
+
+def test_the_extra_depot_says_what_is_missing_late_or_provisional(tmp_path):
+    d = json.dumps(depot())
+    at = "Date.parse('{}')".format
+    got = extra(tmp_path, f"""[X.stateOf(null), X.stateOf({{status: 'waiting', start: null}}),
+      X.stateOf({{status: 'waiting', start: '2026-03-01'}}),
+      X.stateOf({d}, {at('2026-03-05T12:00Z')}),
+      X.stateOf({d}, {at('2026-03-06T12:00Z')}), X.fundingText({d}), X.courseOf({d}).value.at(-1),
+      X.extraRoute(['paper', 'extra']), X.extraRoute(['paper', 'extra', 'nothing']),
+      X.extraSection({d}), X.extraSection(null), X.extraRoute(['paper', 'extra', 'trades']),
+      X.smallText({d}, '2026-03-03'), X.smallText({d}, '2026-03-02')]""")
+    assert got[0] == "The extra depot has no figures in this build."
+    assert got[1] == "It has not begun yet." and got[2].startswith("It begins on 1 Mar")
+    assert got[3] == "" and got[4].startswith("New figures are late.")
+    assert "provisional" in got[5] and "−$1.25 for February 2026" in got[5]
+    assert got[6] == pytest.approx(0.01) and got[7] == {"tab": "overview"} and got[8] is None
+    assert "$10,100" in got[9] and "not proven" in got[9] and "end of 3 Mar" in got[9]
+    assert "estimated" not in got[9].split("</header>")[1]
+    assert "no figures" in got[10] and got[11] == {"tab": "trades"}
+    assert got[12] == "and 12 small trades back to the shares: $80.50, cost $0.05"
+    assert got[13] == ""
+
+
+def test_the_extra_depot_shows_the_prices_of_now_as_an_estimate(tmp_path):
+    d = json.dumps(depot(estimate=NOW))
+    old = json.dumps(depot(estimate={**NOW, "time": "2026-03-03T23:00:00Z"}))
+    x, c, tile, stale, closed = extra(tmp_path, f"""[X.asBook({d}), X.courseOf({d}),
+      X.extraSection({d}), X.asBook({old}), X.asBook({json.dumps(depot())})]""")
+    assert (x["equity"], x["before"], x["today_usd"], x["asof"]) == (10150, 10100, 50, NOW["time"])
+    a, b = x["positions"]
+    assert (a["price"], a["before"], a["pnl_usd"], a["entry"]) == (103, 102, 150, 100)
+    assert a["weight"] == pytest.approx(5150 / 10150) and "stale" not in a
+    # without a price of now: its last one, its profit to then, and no figure for today
+    assert (b["price"], b["pnl_usd"], b["today"], b["stale"]) == (98, 100, None, True)
+    assert c["now"] and c["dates"][-1] == "2026-03-04" and c["value"][-1] == 0.015
+    assert "estimated, " in tile and "$10,150" in tile
+    assert stale["equity"] == closed["equity"] == 10100 and closed["today_usd"] == 20
+
+
+def test_the_bar_counts_positions_above_and_below_their_entry(tmp_path):
+    book = {"positions": [{"pnl": 0.02, "pnl_usd": 20}, {"pnl": 0.00006, "pnl_usd": 0.1},
+                          {"pnl": -0.01, "pnl_usd": -5}, {"pnl": 0, "pnl_usd": 0}, {"pnl": None}]}
+    got = data(tmp_path, f"""[D.winLoss({json.dumps(book)}), D.winLoss({{ positions: [] }}),
+      D.wholePercents([1, 1, 1]), D.wholePercents([27, 23, 0]), D.wholePercents([0, 0, 0])]""")
+    assert got[0] == {"up": 2, "down": 1, "flat": 1, "n": 4, "upUsd": 20.1, "downUsd": -5}
+    assert got[1] is None
+    both = data(tmp_path, f"D.winLoss({json.dumps({'books': [book, book]})})")
+    assert (both["n"], both["up"], both["downUsd"]) == (8, 4, -10)
+    assert got[2] == [34, 33, 33] and got[3] == [54, 46, 0] and got[4] == [0, 0, 0]

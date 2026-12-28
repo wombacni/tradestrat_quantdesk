@@ -28,6 +28,7 @@ from . import (
     private_overlay,
     radar,
     research,
+    stats_cache,
     world,
 )
 from . import market as mkt
@@ -523,6 +524,7 @@ def main():
     install_log_redaction()               # a key can never reach a log line
     if args.source == "synthetic" and args.record_history:
         ap.error("refusing to record history from synthetic data")
+    stats_cache.use(CACHE_DIR / "stats" / "sharpe_ci.json")   # intervals of the last build
     if private_overlay.begin_site(args.out):
         log.info("private build: nothing is left out")
     try:  # exchange holidays (config/exchange_holidays.yaml) for the trading hours
@@ -570,9 +572,11 @@ def main():
     except Exception as exc:  # never stops the site
         log.error("ticker names failed: %s", exc)
     if args.skip_strategies:
+        stats_cache.save()
         return
     m = build(args.config, args.out, args.source, args.record_history,
               research_dir=args.research_dir, run_research=args.research)
+    log.info("bootstrap intervals: %d of %d taken from the last build", *stats_cache.save())
     for s in m["strategies"]:
         mt = s["metrics"]
         log.info("%-24s CAGR %6.1f%%  Sharpe %5.2f  MaxDD %6.1f%%", s["id"],

@@ -308,7 +308,8 @@ class Engine:
                     self._refuse(o, "no price for this symbol")
                     continue
             if quote is None:
-                self.waiting.append({**{f: o[f] for f in ("time", "symbol", "kind", "side", "usd")},
+                kept = ("id", "time", "symbol", "kind", "side", "usd")
+                self.waiting.append({**{f: o[f] for f in kept},
                                      "why": "waits for the market to open"})
                 continue
             seen.add(o["id"])

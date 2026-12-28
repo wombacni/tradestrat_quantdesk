@@ -10,7 +10,7 @@ import { PAPER_TAG, tone } from "./paper-data.js";
 import { courseLine } from "./charts-paper.js";
 import {
   AFTERWARDS, deskHref, tradeHref, fUsd, fUsdSg, whenText, asofOf, bookOf, splitOf, positionsOf, tradesOf, waitingOf, aheadOf,
-  sinceStart, duringToday, onOneAxis, kindOf, kindInNames, loadKinds, roomOf, nameFor, nextText,
+  winLoss, wholePercents, sinceStart, duringToday, onOneAxis, kindOf, kindInNames, loadKinds, roomOf, nameFor, nextText,
 } from "./desk-account-data.js";
 import { tabbed, segHtml, bindSeg, positionHead, positionRow, tradeRow, tradeDay, waitingRow, listBox, returnChart } from "./desk-account-kit.js";
 
@@ -31,12 +31,13 @@ const runNotes = (d) => (d.notes || []).map((x) => `<p class="pv-line dk-note">$
 const fundingWord = (v) => (!isNum(v) || Math.abs(v) < 0.005 ? "none" : `${fUsd(Math.abs(v))} ${v > 0 ? "received" : "paid"}`);
 
 // ------------------------------------------------------------------ overview
-function figures(x, id) {
+/** The strip of figures. `words`: { value, day, since } for a book whose figures are of another time than now. */
+export function figures(x, id, words = {}) {
   const s = splitOf(x), ahead = aheadOf(x);
   const list = positionsOf(x), count = (side) => { const n = list.filter((p) => (p.side === "short") === (side === "short")).length; return `${n} ${n === 1 ? "position" : "positions"}`; };
   return figStrip(id, [
-    { k: "Value", v: fUsd(x.equity), s: `started with ${fUsd(x.initial)}` },
-    { k: "Today", v: fSgnPct(x.today, 2), klass: tone(x.today), s: isNum(x.today_usd) ? `${fUsdSg(x.today_usd)} since the last daily close` : "no last daily close to compare with" },
+    { k: words.value || "Value", v: fUsd(x.equity), s: `started with ${fUsd(x.initial)}` },
+    { k: words.day || "Today", v: fSgnPct(x.today, 2), klass: tone(x.today), s: isNum(x.today_usd) ? `${fUsdSg(x.today_usd)} ${words.since || "since the last daily close"}` : "no last daily close to compare with" },
     { k: "Since the start", v: fSgnPct(x.ret, 2), klass: tone(x.ret), s: x.benchmark ? `${esc(x.benchmark)} ${fSgnPct(x.bench_ret, 2)}${ahead == null ? "" : `, ${ahead >= 0 ? "ahead" : "behind"} by ${fSgnPct(Math.abs(ahead), 2).slice(1)}`}` : fUsdSg(x.equity - x.initial) },
     ...(s.short < 0 ? [{ k: "Long", v: fUsd(s.long), s: count("long") }, { k: "Short", v: fUsd(s.short), s: count("short") }] : []),
     { k: "Cash", v: fUsd(s.cash), s: s.short < 0 ? "with the proceeds of short sales" : `${fUsd(s.long)} in positions` },
@@ -86,7 +87,7 @@ function bookRow(b) {
 
 function accountOverview(box, d, signal) {
   const next = d.books.filter((b) => b.next);
-  box.innerHTML = `${figures(d, "dk-f")}${runNotes(d)}
+  box.innerHTML = `${figures(d, "dk-f")}${winBar(d)}${runNotes(d)}
     ${card("Books", `<div class="list">${d.books.map(bookRow).join("")}</div>`, { meta: `since the start · prices of ${whenText(asofOf(d))}` })}
     ${chartHtml()}
     <div class="pv-two">${next.length ? card("Next decisions", dl(next.map((b) => [esc(b.short), nextWord(b)])), { cls: "dk-rule" }) : ""}
@@ -95,11 +96,23 @@ function accountOverview(box, d, signal) {
 }
 
 /** Long, short and cash as shares of the book. */
-function splitBar(b) {
+export function splitBar(b) {
   const s = splitOf(b), rows = [["long", "Long", s.long], ["short", "Short", Math.abs(s.short)], ["cash", "Not invested", roomOf(b)]].filter(([, , v]) => v > 0.005);
   const label = rows.map(([, l, v]) => `${l} ${fUsd(v)}`).join(", ");
   return `<div class="dk-split" role="img" aria-label="${esc(label)}">${rows.map(([k, , v]) => `<i class="${k}" style="flex:${v.toFixed(2)}"></i>`).join("")}</div>
     <p class="dk-key">${rows.map(([k, l, v]) => `<span><i class="${k}"></i>${l} <b class="mono">${fUsd(v)}</b></span>`).join("")}</p>`;
+}
+
+/** One slim bar: how many positions stand above their entry and how many below. */
+export function winBar(x) {
+  const w = winLoss(x);
+  if (!w) return "";
+  const [up, down, flat] = wholePercents([w.up, w.down, w.flat]);
+  const side = (k, n, pct, usd, word) => `<span class="wl-${k}"><b class="mono">${pct}%</b><span>${n} ${word}${n ? ` <small class="mono">${fUsdSg(usd)}</small>` : ""}</span></span>`;
+  const seg = (k, n) => (n ? `<i class="${k}" style="flex:${n}"></i>` : "");
+  return `<section class="dk-wl" role="img" aria-label="${w.up} of ${w.n} positions in profit, ${up}%, ${esc(fUsdSg(w.upUsd))}; ${w.down} at a loss, ${down}%, ${esc(fUsdSg(w.downUsd))}${w.flat ? `; ${w.flat} unchanged` : ""}">
+    <p>${side("up", w.up, up, w.upUsd, "in profit")}${side("down", w.down, down, w.downUsd, "at a loss")}</p>
+    <div class="dk-wlb">${seg("up", w.up)}${seg("flat", w.flat)}${seg("down", w.down)}</div>${w.flat ? `<p class="dk-wlf">${w.flat} unchanged, ${flat}%</p>` : ""}</section>`;
 }
 
 const waitingCard = (x) => {
@@ -111,7 +124,7 @@ function bookOverview(box, b, d, signal) {
   const own = b.kind === "own", empty = own && !(b.positions || []).length && !(b.trades || []).length;
   box.innerHTML = `${own ? `<div class="dk-act">${addBtn()}</div>` : ""}${waitingCard(b)}
     ${empty ? `<section class="rs-card">${none("No trades yet. The first one is filled at the first price after you send it.")}</section>` : ""}
-    ${figures(b, "dk-f")}${runNotes(d)}
+    ${figures(b, "dk-f")}${winBar(b)}${runNotes(d)}
     ${empty ? "" : chartHtml()}
     <div class="pv-two">${empty ? "" : card("Money", splitBar(b), { meta: "simulated" })}
     ${card("The book", dl([
@@ -126,7 +139,9 @@ function bookOverview(box, b, d, signal) {
 }
 
 // ------------------------------------------------------------------ positions, trades, rules
-function positionsTab(box, x, d, signal) {
+/** Positions of the account or a book. `extra(p)`: more facts of a position [[label, html]], `note(p)`: a word after its
+ *  name, `head`: the head of the columns. */
+export function positionsTab(box, x, d, signal, { extra = () => [], note = () => "", head = positionHead() } = {}) {
   const all = positionsOf(x), many = !!x.books, own = all.filter((p) => p.book.kind === "own"), rest = all.filter((p) => p.book.kind !== "own");
   const list = (host, items, opts) => listBox(host, {
     items, signal, first: 15, text: (p) => `${p.symbol} ${nameFor(p)}`,
@@ -149,18 +164,19 @@ function positionsTab(box, x, d, signal) {
   }
   if (others) {
     list($(".dk-rest", box), rest, {
-      label: "Positions", empty: "No position: the book is in cash.", head: positionHead(),
-      row: (p) => positionRow({ ...p, name: nameFor(p) }, { note: many ? p.book.short : "", extra: many ? [["Book", esc(p.book.short)]] : [] }),
+      label: "Positions", empty: "No position: the book is in cash.", head,
+      row: (p) => positionRow({ ...p, name: nameFor(p) }, { note: many ? p.book.short : note(p), extra: [...(many ? [["Book", esc(p.book.short)]] : []), ...extra(p)] }),
     });
   }
 }
 
-function tradesTab(box, x, d, signal) {
+/** Trades of the account or a book. `group(t)`: the heading of a day, `foot`: what stands below instead of the count. */
+export function tradesTab(box, x, d, signal, { group = tradeDay, foot = null } = {}) {
   const items = tradesOf(x), total = (x.books || [x]).reduce((s, b) => s + (b.n_trades || 0), 0);
-  box.innerHTML = `${x.kind === "own" ? `<div class="dk-act">${addBtn()}</div>` : ""}${waitingCard(x)}<section class="rs-card dk-tr"></section>${total > items.length ? `<p class="pv-line">${total.toLocaleString("en-US")} trades since the start; the newest ${items.length} are listed.</p>` : ""}`;
+  box.innerHTML = `${x.kind === "own" ? `<div class="dk-act">${addBtn()}</div>` : ""}${waitingCard(x)}<section class="rs-card dk-tr"></section>${foot != null ? foot : total > items.length ? `<p class="pv-line">${total.toLocaleString("en-US")} trades since the start; the newest ${items.length} are listed.</p>` : ""}`;
   listBox($(".dk-tr", box), {
     items, signal, first: 20, label: "Trades", empty: "No trades yet.", text: (t) => `${t.symbol} ${nameFor(t)}`,
-    filters: [["buy", "Buys", (t) => t.side === "buy"], ["sell", "Sells", (t) => t.side === "sell"]], group: tradeDay,
+    filters: [["buy", "Buys", (t) => t.side === "buy"], ["sell", "Sells", (t) => t.side === "sell"]], group,
     row: (t) => tradeRow({ ...t, name: nameFor(t) }, { note: x.books ? t.book.short : "" }),
   });
 }
