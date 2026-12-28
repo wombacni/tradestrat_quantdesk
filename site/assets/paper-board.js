@@ -1,5 +1,6 @@
-// The Paper board. layout() decides which tiles exist and where they stand (order of the list: order on the
-// phone); the rest draws them. All figures and words come from paper-data.js. Paper money only.
+// The Paper board: first both accounts side by side, then our own account (desk-account-board.js), then Alpaca.
+// layout() decides which Alpaca tiles exist and where they stand (order of the list: order on the phone); the
+// rest draws them. All figures and words come from paper-data.js and desk-account-data.js. Paper money only.
 import { registerBoard } from "./router.js";
 import { tile } from "./tiles.js";
 import { viz, mountViz } from "./viz.js";
@@ -8,13 +9,15 @@ import { esc, isNum, fPct, fSgnPct, dLong, dShort, infoBtn } from "./lab-kit.js"
 import {
   loadPaper, PAPER_TAG, bookLabel, shortBook, bookHref, isPending, hasRows, startWord, statusPill, stateOf, closesOf,
   headline, returnsOf, tone, rankList, bookSeries, allSeries, gapOf, investedOf, allFills, accountOf, aboutHtml,
-  usd, shares, heldOf, openShares, whenShownAgain,
+  usd, shares, heldOf, openShares, whenShownAgain, missingText,
 } from "./paper-data.js";
 import { bookMini, gapRows, workColumns, fillDots } from "./charts-paper.js";
-import { missingText } from "./paper-data.js";
 import { addCompareTile } from "./compare.js";
 import { namedHtml } from "./tickers.js";
 import { liveOf, liveTime } from "./paper-live.js";
+import { loadPaperLive, loadDeskAccount } from "./market-data.js";
+import { leadOf, loadKinds } from "./desk-account-data.js";
+import { overviewTile, deskOverview, deskSection } from "./desk-account-board.js";
 
 // ------------------------------------------------------------------ layout
 /** `n` tiles in rows of at most `per`, each row sharing the 12 columns out: [{ c, row, w }]. */
@@ -53,16 +56,14 @@ export function layout(d) {
 
   const acc = accountOf(d);
   const gap = books.some((b) => gapOf(b)), pos = !!heldOf(d) || acc.unallocated.length > 0;
-  const money = acc.equity != null, fills = allFills(d).length > 0;
+  const fills = allFills(d).length > 0; // the account itself stands in the overview above
   const lines = 12 - (gap ? 3 : 0) - (pos ? 3 : 0);
   const bottom = 5 + Math.ceil(n / 6) * 2;
-  const half = money && fills ? 1 : 2; // on the phone
   add("lines", 1, 1, lines, 4, [2, 4]);
-  if (money) add("account", 1, bottom, 3, 2, [half, 2]);
-  if (fills) add("fills", 10, bottom, 3, 2, [half, 2]);
   bookTiles(6, 5, 2, 2);
   if (gap) add("gap", 1 + lines, 1, 3, 4, [2, 4]);
-  add("work", money ? 4 : 1, bottom, 12 - (money ? 3 : 0) - (fills ? 3 : 0), 2, [2, 2]);
+  add("work", 1, bottom, 12 - (fills ? 3 : 0), 2, [2, 2]);
+  if (fills) add("fills", 10, bottom, 3, 2, [2, 2]);
   if (pos) add("positions", 10, 1, 3, 4, [2, 4]);
   return { state, tiles };
 }
@@ -152,30 +153,6 @@ function linesTile(t, d) {
   });
 }
 
-/** The account now, when this build could read it; else the record of the last close. */
-function accountNowTile(t, l) {
-  const at = liveTime(l), stocks = l.positions.reduce((s, p) => s + (p.value || 0), 0), word = l.open ? "today" : "last session";
-  return put(t, {
-    title: "Account", size: "half", cls: "high", href: "#/paper/positions",
-    right: `<span class="mono">${at}</span>`,
-    label: `Paper account, read ${at}: ${usd(l.equity)}, ${word} ${fSgnPct(l.today, 2)}. Stocks ${usd(stocks)}, cash ${usd(l.cash)}`,
-    body: `<div class="pb-money"><p class="pb-equity mono">${usd(l.equity)}</p><p class="mono ${tone(l.today)}">${fSgnPct(l.today, 2)} <small class="pb-of">${word}</small></p><p class="pb-small">Stocks ${usd(stocks)}<br>Cash ${usd(l.cash)}</p></div>`,
-  });
-}
-
-function accountTile(t, d) {
-  if (liveOf(d)) return accountNowTile(t, liveOf(d));
-  const a = accountOf(d), h = heldOf(d);
-  const day = h?.asof || a.asof;
-  const split = h ? `Stocks ${usd(h.invested)} · cash ${usd(h.cash)}` : "";
-  return put(t, {
-    title: "Account", size: "half", cls: "high", href: "#/paper/positions",
-    right: day ? `<span class="mono">${dShort(day)} close</span>` : "",
-    label: `Paper account at the close of ${dLong(day)}: ${usd(a.equity)}${a.ret == null ? "" : `, ${fSgnPct(a.ret, 2)} since the start`}${h ? `. ${split}` : ""}`,
-    body: `<div class="pb-money"><p class="pb-equity mono">${usd(a.equity)}</p>${a.ret == null ? "" : `<p class="mono ${tone(a.ret)}">${fSgnPct(a.ret, 2)}</p>`}${h ? `<p class="pb-small">Stocks ${usd(h.invested)}<br>Cash ${usd(h.cash)}</p>` : ""}</div>`,
-  });
-}
-
 function fillsTile(t, d) {
   const all = allFills(d), values = all.map((f) => f.slippage_bp).filter(isNum);
   const missing = all.length - values.length;
@@ -252,29 +229,51 @@ function positionsTile(t, d) {
   });
 }
 
-const RUNNING = { lines: linesTile, account: accountTile, fills: fillsTile, gap: gapTile, work: workTile, positions: positionsTile };
+const RUNNING = { lines: linesTile, fills: fillsTile, gap: gapTile, work: workTile, positions: positionsTile };
 function tileHtml(state, t, d) {
   if (t.b) return state === "waiting" ? waitingTile(t, d) : bookTile(t, d);
   return state === "waiting" ? sleeveTile(t, d) : RUNNING[t.key](t, d);
 }
 
-// ------------------------------------------------------------------ the board
-function leadHtml(d, state) {
-  const h1 = `<h1>${esc(headline(d))}</h1>`;
-  if (state === "missing") return `<div class="lead wide pb-lead">${PAPER_TAG}${h1}</div>`;
-  const facts = [d.start ? startWord(d.start) : "", state === "running" && d.asof ? (liveOf(d) ? `books: close of ${dLong(d.asof)}; account: ${liveTime(liveOf(d))}` : `figures of the close of ${dLong(d.asof)}, not live`) : "", heldOf(d) ? "" : missingText(d)].filter(Boolean);
-  return `<div class="lead wide pb-lead">${PAPER_TAG}${h1}
-    <p class="pb-facts">${facts.map((f) => `<span>${esc(f)}</span>`).join("")}${infoBtn("pb-about", "Paper book")}</p>
-    <div class="info" id="pb-about">${aboutHtml(d)}</div></div>`;
+// ------------------------------------------------------------------ the overview: one tile per account
+/** What the Alpaca account shows above: { equity, today, ret, ... }, or null when this build knows no value. */
+export function alpacaOverview(d, live) {
+  const l = liveOf({ live }), a = accountOf(d), h = heldOf(d);
+  if (!l && a.equity == null) return null;
+  const equity = l ? l.equity : a.equity, day = h?.asof || a.asof;
+  return {
+    equity, today: l ? l.today : null, todayWord: !l || l.open ? "Today" : "Last session",
+    ret: l && a.initial ? equity / a.initial - 1 : l ? null : a.ret, start: d?.start || null,
+    when: l ? liveTime(l) : `${dShort(day)} close`,
+    split: l ? [["Stocks", l.positions.reduce((s, p) => s + (p.value || 0), 0)], ["Cash", l.cash]] : h ? [["Stocks", h.invested], ["Cash", h.cash]] : [],
+    values: l ? l.course.map((c) => c[1]) : [], base: l ? l.before : null, span: "today",
+  };
 }
 
-/** The whole board as html; `d` is data/paper.json or null. */
-export function boardHtml(d) {
+const NO_FILE = { desk: "Our own account is not in this build", alpaca: "The Alpaca account has no value in this build" };
+
+function leadHtml({ d, desk, ours, alpaca }) {
+  const h1 = leadOf(ours, alpaca) || (d ? headline(d) : "No paper account in this build.");
+  const facts = [ours?.start ? startWord(ours.start) : d?.start ? startWord(d.start) : "", ours ? `new figures about every ${desk.every_minutes ?? 30} minutes` : "", ours ? "" : NO_FILE.desk, alpaca || !(ours || d) ? "" : NO_FILE.alpaca].filter(Boolean);
+  return `<div class="lead wide pb-lead">${PAPER_TAG}<h1>${esc(h1)}</h1>${ours || alpaca || d ? `<p class="pb-facts">${facts.map((f) => `<span>${esc(f)}</span>`).join("")}</p>` : ""}</div>`;
+}
+
+/** The Alpaca part of the board: heading with the state of its books, then the tiles. */
+function alpacaSection(d, live, filled) {
   const { state, tiles } = layout(d);
-  if (state === "missing") return `${leadHtml(d, state)}<p class="pb-missing">No paper book in this build.</p>`;
-  // the one filled tile: the account; where a build has no account figures, the board's first tile
-  const filled = tiles.some((t) => t.key === "account") ? "account" : tiles[0]?.key;
-  return `${leadHtml(d, state)}<div class="grid pb-${state}">${tiles.map((t) => tileHtml(state, { ...t, filled: t.key === filled }, d)).join("")}</div>`;
+  if (state === "missing") return `<section class="pb-sec"><header class="pb-h"><h2>Alpaca</h2></header><p class="pb-missing">${liveOf({ live }) ? "The books and their orders are not in this build, only the value of the account." : "The Alpaca books are not in this build."}</p></section>`;
+  const facts = [headline(d), state === "running" && d.asof ? `Books: close of ${dLong(d.asof)}.` : "", heldOf(d) ? "" : missingText(d)].filter(Boolean);
+  // the one filled tile of the board stands in the overview; without one, the first tile here
+  return `<section class="pb-sec" aria-labelledby="pb-alpaca"><header class="pb-h"><h2 id="pb-alpaca">Alpaca</h2>${infoBtn("pb-about", "Paper book")}<p>${esc(facts.join(" "))}</p></header><div class="info" id="pb-about">${aboutHtml(d)}</div>
+    <div class="grid pb-${state}">${tiles.map((t, i) => tileHtml(state, { ...t, filled: !filled && !i }, d)).join("")}</div></section>`;
+}
+
+/** The whole board as html. d: data/paper.json, live: data/paper_live.json, desk: data/desk_account.json; each may be null. */
+export function boardHtml({ d = null, live = null, desk = null } = {}) {
+  const ours = desk && deskOverview(desk), alpaca = alpacaOverview(d, live);
+  const two = [ours, alpaca].filter(Boolean).length, w = two === 2 ? 6 : 12;
+  const over = two ? `<div class="grid pb-over">${ours ? overviewTile({ ...ours, key: "ours", title: "Our account", href: "#/paper/desk", w, c: 1, filled: true }) : ""}${alpaca ? overviewTile({ ...alpaca, key: "alpaca", title: "Alpaca", href: "#/paper/positions", w, c: two === 2 ? 7 : 1, filled: !ours }) : ""}</div>` : "";
+  return `${leadHtml({ d, desk, ours, alpaca })}${over}${desk ? deskSection(desk) : ""}${d || alpaca ? alpacaSection(d, live, two > 0) : ""}<section class="pb-sec pb-tests"></section>`;
 }
 
 export function initPaperBoard() {
@@ -282,11 +281,19 @@ export function initPaperBoard() {
     path: "#/paper",
     title: "Paper",
     async render(root) {
-      const d = await loadPaper().catch(() => null);
-      root.innerHTML = boardHtml(d);
-      await addCompareTile(root);
-      // a load that failed is not for good: try once more when the board is opened again
-      if (!d) whenShownAgain(root, async () => { await this.render(root); mountViz(root); });
+      const load = async () => { const [d, live, desk] = await Promise.all([loadPaper().catch(() => null), loadPaperLive(), loadDeskAccount(), loadKinds()]); return { d, live, desk }; };
+      const parts = (x) => [x.d, x.live, x.desk].filter(Boolean).length;
+      const draw = async (x) => {
+        root.innerHTML = boardHtml(x);
+        await addCompareTile(root.querySelector(".pb-tests")); // backtests: under both accounts, part of neither
+        if (parts(x) === 3) return;
+        // a load that failed is not for good: try once more when the board is opened again
+        whenShownAgain(root, async () => {
+          const again = await load();
+          if (parts(again) > parts(x)) { await draw(again); mountViz(root); }
+        });
+      };
+      await draw(await load());
     },
   });
 }

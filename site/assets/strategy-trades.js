@@ -28,6 +28,7 @@ export function render(root, t, { signal }) {
   const priced = rec.some((r) => isNum(r.entry_price)); // private trade logs hold the prices
   const recent = rec.length ? table({
     head: ["Exit", "Symbol", "Side", "Days", ...(priced ? ["Entry price", "Exit price"] : []), "Result", "Exit reason"],
+    fold: priced ? { 2: 1, 3: [1, (n) => `${n} days`], 4: [1, (v) => `in ${v}`], 5: [1, (v) => `out ${v}`], 7: 6 } : { 2: 1, 3: [1, (n) => `${n} days`], 5: 4 },
     align: ["l", "l", "l", "r", ...(priced ? ["r", "r"] : []), "r", "l"],
     rows: rec.map((r, i) => ({ cls: capCls(i, 10, 8), grp: "sv-trd", cells: [dShort(r.exit_date) + `<small class="sv-sub">${yr(r.exit_date)}</small>`, r.symbol ? (String(r.symbol).includes("/") ? pairHtml(r.symbol) : namedHtml(String(r.symbol))) : "–", r.side === "short" ? `<span class="down">short</span>` : `long`, isNum(r.days) ? String(r.days) : "–", ...(priced ? [fNum(r.entry_price), fNum(r.exit_price)] : []), `<span class="${dir(basisR ? r.r_multiple : r.ret)}">${f(basisR ? r.r_multiple : r.ret)}</span>`, esc0(r.exit_reason ?? "–")] })),
   }) + `<div class="more-wrap">${more("sv-trd", rec.length, 10, { phone: 8 })}</div>` : none("No trades in the log.");

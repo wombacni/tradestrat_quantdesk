@@ -129,7 +129,7 @@ the authority.
 | `#/markets/sectors[/outliers]` | the eleven sectors, or the outliers of the whole market |
 | `#/markets/sector/<ETF or market>[/<unusual, leaders, laggards, largest>[/<1d, 1w, 1m, 3m, 1y>]]` | one sector or the whole market |
 | `#/markets/stock/<ticker>[/<span>]` | one stock |
-| `#/research` | **Research**: headline and facts; test results; latest results; pipeline; strategies by credibility; closest to passing; return and risk; correlation; new ideas; audit; log |
+| `#/research` | **Research**: headline (all tests of the knowledge base) and facts; full backtests; latest results; pipeline; strategies by credibility; closest to passing; return and risk; correlation; new ideas; audit; log |
 | `#/research/list[/<result, audit or stage>[/<value>]]` | leaderboard |
 | `#/research/s/<id>[/<tab>[/<sub>]]` | one strategy: `overview`, `returns`, `risk`, `robustness`, `trades`, `history`, `method`, `live/<perf, signals, setup, research, returns>` |
 | `#/research/log[/<entries, builds or changes>]` | log: results, research log, live builds, site changes |
@@ -784,3 +784,37 @@ Pages without server rewrites. The Pages build stamps asset addresses with the c
 
 If the dashboard outgrows this (e.g. interactive parameter sweeps in the browser), the upgrade path
 is Vite + a small framework, with the same JSON contract.
+
+## Fingers: tabs, closing, and being taken to a change (28 Dec 2026)
+
+`gesture.js` holds what all of them share, and what is said above about swiping between boards now rests on it. The
+finger moves things one to one from the point where the direction became clear, drawn once a frame, with nothing
+measured on the way. A release goes on at the finger's speed on a critically damped spring (no bounce) that runs as
+a browser animation; the page does its own work (the address, drawing) two frames later. The point where it would
+come to rest decides (place plus 200 ms of the speed, against 22% of the width). A new finger catches what still
+moves. At an end it gives way less and less. Boards and tabs that are not shown wait laid out, so a swipe need not
+wait for them (`.b-park`, `.st-park`). Under reduced motion nothing follows and the change is instant.
+
+**Tabs** (`swipe-tabs.js`). `swipeTabs(el, { signal, deck })`: `el` holds a bar marked `data-swipe-tabs` and the
+element it switches, marked `data-swipe-body` (else the one after the bar). A release presses the neighbour's
+button, so address, history and state follow as on a tap. With `tabDeck(body, keys, draw, { signal })` each tab is
+drawn once and kept, and the neighbour comes in under the finger; without one it is drawn after the release. Fields,
+sliders and boxes that can still scroll that way keep their gesture. On a chart with a crosshair a finger that
+moves off at once changes the tab; one that rests for 180 ms first reads the chart, and so does any finger where there is no tab on that side. Mark only parts of a view, never filters or period switches.
+
+**Pull down to close.** A full view and the explanation sheet close by a downward finger that starts anywhere on
+them, as long as nothing under it is scrolled down. A view goes back through the history as with the X; of two views
+on top of each other only the upper one goes.
+
+**Being taken to a change** (`reveal.js`). `reveal(el, { from, back, ask, signal })`, called after a choice that
+changes `el`: if too little of it can be seen, its box scrolls there (350 to 600 ms, any touch, wheel or key stops
+it), it lights up briefly, and "Back to chart" leads back. Where `el` and the chart `from` both fit, it moves only
+as far as both are seen. `ask` is for picking several in a row: a small button instead of moving by itself.
+
+**Tables on a phone.** `table({ fold })` in `lab-kit.js` puts the lesser columns in small type under the main ones, so
+that nothing scrolls sideways; wider screens show every column as before.
+
+## New figures on an open page
+
+`site/assets/fresh.js` asks every four minutes, and when the reader comes back to the tab, for `desk_account.json` (else `market.json`). When its `generated` has changed, the board on screen is drawn again where it stands (`router.refresh`), the others when they are next
+shown, and an open view of the paper accounts keeps its place and tab. It waits while a finger moves, a key is pressed, something is typed or selected, and does nothing in a hidden tab. Other open views keep their figures until they are opened again.

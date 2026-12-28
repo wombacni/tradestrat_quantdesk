@@ -29,6 +29,20 @@
 .hm td.sel { outline: 2px solid var(--note); outline-offset: -2px; }
 .hm td:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
 @media (min-width: 760px) { .hm td { height: 32px; } }
+@media (max-width: 375px) { .hm td > span { min-width: 38px; } }
+/* twelve months on a phone: each year in two rows of six, so that nothing scrolls sideways */
+@media (max-width: 759px) {
+  .hm.mh, .hm.mh :is(thead, tbody) { display: block; }
+  .hm.mh tr { display: grid; grid-template-columns: 38px repeat(6, minmax(0, 1fr)) 48px; gap: 2px; margin-bottom: 7px; }
+  .hm.mh thead tr { margin-bottom: 4px; }
+  .hm.mh :is(.hm-r, .hm-t) { grid-row: 1 / 3; position: static; display: grid; align-items: center; box-shadow: none; }
+  .hm.mh .hm-r { grid-column: 1; padding: 0; }
+  .hm.mh .hm-t { grid-column: 8; justify-items: center; }
+  .hm.mh td { display: grid; align-items: center; height: 40px; }
+  .hm.mh td.hm-t { height: auto; }
+  .hm.mh td > span { min-width: 0; }
+  .hm.mh th { font-size: 11.5px; padding: 1px 0; }
+}
 
 /* -------------------------------------------------------------- legend: spans, or buttons for legendToggles */
 .lg { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; font-size: 12px; color: var(--sec); }

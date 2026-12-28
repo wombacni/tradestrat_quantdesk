@@ -5,6 +5,7 @@ import { loadMarket, dataMoment, srcMark, srcFlags, flagText } from "./market-da
 import { priceTime } from "./lead.js";
 import { rotationMap, linesChart, legendToggles } from "./charts.js";
 import { failed } from "./tiles.js";
+import { reveal } from "./reveal.js";
 import { tickerHtml } from "./tickers.js";
 
 const MAP_INFO = "Right = the sector is beating the S&P 500 on trend. Up = that lead is growing. Sectors usually cycle clockwise: Improving → Leading → Weakening → Lagging. The faint trail shows the past weeks. Tap a sector to hold its tooltip.";
@@ -162,7 +163,12 @@ async function open(el, _params, ctx) {
   if (points.length) {
     rotationMap($(".rt-map", el), {
       points, name: (t) => shortName(m, t), selected: chosen, signal: ctx.signal,
-      onSelect: (t) => { chosen = t; $(".rt-pick", el).innerHTML = pickedHtml(m, t); },
+      onSelect: (t) => {
+        chosen = t;
+        const pick = $(".rt-pick", el);
+        pick.innerHTML = pickedHtml(m, t);
+        reveal(pick, { from: $(".rt-map", el), back: "Back to map", signal: ctx.signal });
+      },
     });
   }
   if (day) {

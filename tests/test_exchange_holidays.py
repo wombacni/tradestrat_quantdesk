@@ -119,7 +119,7 @@ def test_month_end_without_the_brokers_calendar_knows_holidays():
 # ------------------------------------------------------------------------------ site
 @pytest.mark.skipif(NODE is None, reason="needs Node")
 def test_site_status_uses_the_calendar(tmp_path):
-    for f in ("exchanges.js", "util.js", "icons.js"):
+    for f in ("exchanges.js", "util.js", "icons.js", "gesture.js"):
         shutil.copy(ASSETS / f, tmp_path / f)
     (tmp_path / "package.json").write_text('{"type": "module"}')
     (tmp_path / "cal.json").write_text(json.dumps(XH.site_data(DOC)))

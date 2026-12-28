@@ -6,6 +6,7 @@ __pycache__/
 .ruff_cache/
 # price cache (restored by actions/cache in CI)
 data/cache/
+data/desk_account/
 # local market data store and transfer bundle (scripts/fetch_data.py; never committed)
 data/store/
 data/bundle/

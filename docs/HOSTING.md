@@ -7,9 +7,10 @@ and shows everything in full; the code repository stays public; the site runs wi
 
 | Where | What | How it starts |
 |---|---|---|
-| **GitHub Actions**, public repository `wombacni/tradestrat_quantdesk` | `market-clock.yml`: starts the other runs on time | itself, on weekdays |
+| **GitHub Actions**, public repository `wombacni/tradestrat_quantdesk` | `market-clock.yml`: starts the other runs on time | itself, all week |
 | | `pages.yml` ("Build data & deploy dashboard"): fetches market data, builds the site, uploads it; after the close it also records the paper books and commits `history/` | market clock, push to `main`, by hand |
 | | `paper.yml`: sends the paper books' orders at 15:38 New York time and commits its signals, intents and execution log (`docs/PAPER_WORKFLOW.md`, "Execution log") | market clock |
+| | `desk-trade.yml`: takes an own trade of the desk account from an issue the owner opened ([DESK_ACCOUNT.md](DESK_ACCOUNT.md), "Own trades"). Paper money | an issue |
 | | `ci.yml`: lint, tests, synthetic build; `data-smoke.yml`: test of the data sources, by hand | pull request, push |
 | **Cloudflare Pages** | The only copy of the site. **Cloudflare Access** lets only the owner in (login with GitHub). The address is in the log of the step "Deploy to Cloudflare Pages"; the project name is the variable `CLOUDFLARE_PAGES_PROJECT` | upload by `pages.yml` |
 | **Private repository** `wombacni/quantdesk-private` | Daily files of the research records that cannot be public ("Private data" below). No code, no workflow | read by `pages.yml` |
@@ -21,12 +22,13 @@ stays public, also `history/` and the branch `market-cache`.
 ## The market clock: what starts when
 
 GitHub starts scheduled runs hours late, so `market-clock.yml` (`scripts/market_clock.py`) starts them by dispatch.
-It stays up from Monday to Friday and hands over to a new job every five hours. The crons in the workflows are only a
+It stays up all week and hands over to a new job every five hours. The crons in the workflows are only a
 backup. Early closes and holidays follow the NYSE calendar.
 
 | Event | When | Starts |
 |---|---|---|
 | Data refresh | :07 and :37, 06:07 to 21:37 UTC | `pages.yml` with `refresh=true` |
+| Desk account | :07 and :37 at all other hours and on weekends; coins never close | `pages.yml` with `coins=true` (no market data fetched, no credits) |
 | Paper trade job | 22 minutes before the NYSE close (15:38 New York time; 12:38 on an early close) | `paper.yml` |
 | Close run | 45 minutes after the NYSE close; on a holiday at 21:45 UTC | `pages.yml` with `close=true` |
 
@@ -54,7 +56,7 @@ Names only. Values are in the public repository's Settings, Secrets and variable
 | `PRIVATE_DATA_KEY` | secret | Read-only deploy key of the private repository | `pages.yml`: "May the private overlay be used?", "Check out the private overlay" |
 | `TWELVEDATA_API_KEY`, `FINNHUB_API_KEY`, `FRED_API_KEY` | secrets | Market data. Without them the build falls back to Yahoo and official feeds | `pages.yml`: "Fetch market data"; `data-smoke.yml` |
 | `STOOQ_API_KEY` | secret | Market data, test only | `data-smoke.yml` |
-| `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` | secrets | The Alpaca paper account | `paper.yml`: "Trade at the close"; `pages.yml`: "Record paper book", "Read the paper account" |
+| `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` | secrets | The Alpaca paper account | `paper.yml`: "Trade at the close"; `pages.yml`: "Record paper book", "Run the desk account", "Read the paper account" |
 | `PUBLIC_SITE` | variable | `off` = no copy on GitHub Pages, and the private overlay may be used. Any other value = a public copy is published and the overlay is refused | `pages.yml`: the overlay steps, the build, the GitHub Pages steps |
 | `CLOUDFLARE_PAGES_PROJECT` | variable | Name of the Cloudflare project, default `quantdesk` | `pages.yml`: "Deploy to Cloudflare Pages" |
 

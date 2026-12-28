@@ -18,15 +18,18 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // ------------------------------------------------------------------ headline
 function leadHtml(lab, strats, nVar, found) {
-  const { h1 } = headlineOf(strats, nVar);
   const best = closestOf(strats)[0];
+  // every test of the desk counts, also those without a strategy page; without the list the strategies alone
+  const n = tested(found).length, passed = found?.counts.passed || 0, hope = found?.counts.promising || 0;
+  const h1 = n ? `${n} tests so far, ${passed ? `${passed} passed` : "none has passed"}${hope ? `, ${hope} ${hope === 1 ? "looks" : "look"} interesting` : ""}.` : headlineOf(strats, nVar).h1;
+  const href = n ? "#/research/tests" : best ? toStrategy(best.s.id) : LIST;
   const facts = factsOf(lab);
   // the newest result of all, also of a test without a strategy page
   const last = found?.last > facts.last ? `Last result ${dLong(found.last)}` : facts.lastText;
   const synth = lab.benchmark_synthetic
     ? tip("SPY and QQQ prices are synthetic in this build, so excess returns and every relative figure are not real.", "Synthetic benchmark", { title: "Synthetic benchmark", cls: "tag rb-synth" })
     : "";
-  return `<div class="lead wide rb-lead">${synth}<h1><a href="${best ? toStrategy(best.s.id) : LIST}">${esc(h1)}</a></h1>
+  return `<div class="lead wide rb-lead">${synth}<h1><a href="${href}">${esc(h1)}</a></h1>
     <p class="rb-facts"><span>${esc(last)}</span>${infoBtn("rb-facts", "About these results")}</p>
     <div class="info" id="rb-facts">${facts.facts.map((f) => `<p>${f}</p>`).join("")}</div></div>`;
 }
@@ -56,8 +59,8 @@ function resultsTile(strats) {
     return `<${tag}${count[v] ? ` href="${LIST}/result/${v}" aria-label="${VLABEL[v]}: ${count[v]}, ${share(v)}"` : ""}><b class="mono">${count[v]}<small>${share(v)}</small></b><span><i class="dot" style="background:${color[v]}"></i>${VLABEL[v]}</span></${tag}>`;
   }).join("");
   return tile({
-    key: "results", title: "Test results", size: "wide", phone: [2, 2], at: [1, 1], cls: filled ? "high signal" : "high", href: `${LIST}/result`,
-    label: `Test results: ${count.pass} of ${strats.length} passed, ${VORDER.map((v) => `${VLABEL[v]} ${count[v]}, ${share(v)}`).join("; ")}`,
+    key: "results", title: "Full backtests", size: "wide", phone: [2, 2], at: [1, 1], cls: filled ? "high signal" : "high", href: `${LIST}/result`,
+    label: `Strategies with a full backtest: ${count.pass} of ${strats.length} passed, ${VORDER.map((v) => `${VLABEL[v]} ${count[v]}, ${share(v)}`).join("; ")}`,
     right: `<span class="mono">${count.pass} of ${strats.length} passed</span>`,
     body: `<div class="units" aria-hidden="true">${units}</div><div class="rb-cells rb-five" style="--n:${VORDER.length}">${legend}</div>`,
   });

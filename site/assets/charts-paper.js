@@ -62,6 +62,25 @@ export function bookMini(w, h, series, { big = false, label = "Model against its
 }
 
 /**
+ * The course of an account or book as one line around its dashed starting level, a dot at the end; `bench` is a
+ * second, dashed line. Returns "" without two values.
+ * @param {number} w
+ * @param {number} h
+ * @param {(number|null)[]} values
+ * @param {{base?: number, bench?: (number|null)[]|null, label?: string}} [opts] base: the level at the start.
+ */
+export function courseLine(w, h, values, { base = 0, bench = null, label = "" } = {}) {
+  const has = (values || []).filter(isNum);
+  if (has.length < 2) return "";
+  const n = values.length, [lo, hi] = domain([base, ...has, ...(bench || []).filter(isNum)]);
+  const x = (i) => 1 + (i * (w - 6)) / (n - 1), y = lin([lo, hi], h - 4, 4);
+  const pts = (list) => list.map((v, i) => (isNum(v) ? [x(i), y(v)] : null)).filter(Boolean);
+  const own = pts(values), [ex, ey] = own.at(-1);
+  return svg(w, h, line(0, y(base), w, y(base), "var(--faint)", 'stroke-dasharray="2 4"') + (bench ? path(pts(bench), "var(--sec)", 1.2, dashed) : "")
+    + path(own, "var(--text)", 1.8) + circle(ex, ey, 3, "var(--text)"), label);
+}
+
+/**
  * Model against account, one row per book: model a filled dot, account a hollow dot, the bar between them is
  * the shortfall (account minus model; down colour when it trailed), its figure at the right in percent.
  * A row with alpaca null is greyed and says "no fills".

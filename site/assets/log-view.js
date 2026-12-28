@@ -5,6 +5,8 @@ import { loadLab, loadManifest, loadRuns, loadChangelog, logRows, resultRows } f
 import { linesChart, legendToggles } from "./charts.js";
 import { svg, line, text, circle, ticks } from "./viz.js";
 import { failed } from "./tiles.js";
+import { swipeTabs, tabDeck } from "./swipe-tabs.js";
+import { reveal } from "./reveal.js";
 
 const REPO = "https://github.com/wombacni/tradestrat_quantdesk";
 export const TABS = [["results", "Results"], ["entries", "Research log"], ["builds", "Live builds"], ["changes", "Site changes"]];
@@ -126,7 +128,7 @@ function drawResults(box, rows, records, signal) {
     }
     return best?.row || null;
   };
-  el.addEventListener("click", (e) => { const row = under(e); if (row) choose(row); }, { signal });
+  el.addEventListener("click", (e) => { const row = under(e); if (row) { choose(row); reveal(read, { from: el, signal }); } }, { signal });
   el.addEventListener("keydown", (e) => {
     const list = chartRows(rows), i = list.indexOf(picked), step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
     if (e.key === "Enter" && picked) { e.preventDefault(); location.hash = `#/research/s/${encodeURIComponent(picked.id)}`; return; }
@@ -256,32 +258,21 @@ async function open(el, { tab }, ctx) {
   let now = TABS.some(([k]) => k === tab) ? tab : "results";
   if (tab && tab !== now) ctx.replace("#/research/log");
   el.innerHTML = `<p class="say">${headline(rows, commits)}</p>
-    <div class="pills rv-tabs" role="group" aria-label="Part of the log">${TABS.map(([k, l]) => `<button type="button" class="pill" data-t="${k}" aria-pressed="${k === now}">${l}</button>`).join("")}</div>
-    <div class="rv-body"></div>`;
+    <div class="pills rv-tabs" data-swipe-tabs role="group" aria-label="Part of the log">${TABS.map(([k, l]) => `<button type="button" class="pill" data-t="${k}" aria-pressed="${k === now}">${l}</button>`).join("")}</div>
+    <div class="rv-body" data-swipe-body></div>`;
   const body = $(".rv-body", el);
-  let tabCtrl = null; // the charts of a tab end with it
-  const stop = () => tabCtrl?.abort();
-  ctx.signal.addEventListener("abort", stop);
-  const show = () => {
-    stop();
-    tabCtrl = new AbortController();
-    setTags(now);
-    if (now === "results") {
-      body.innerHTML = `${chartCard(rows)}${resultsHtml(rows, ids)}`;
-      drawResults(body, rows, records, tabCtrl.signal);
-    } else if (now === "entries") body.innerHTML = entriesHtml(log, data);
-    else if (now === "builds") drawBuilds(body, manifest, hist, tabCtrl.signal);
-    else body.innerHTML = changesHtml(commits);
-  };
+  // each part is drawn once and kept, so that its neighbour can come in under a finger
+  const deck = tabDeck(body, TABS.map(([k]) => k), (box, part, signal) => {
+    if (part === "results") {
+      box.innerHTML = `${chartCard(rows)}${resultsHtml(rows, ids)}`;
+      drawResults(box, rows, records, signal);
+    } else if (part === "entries") box.innerHTML = entriesHtml(log, data);
+    else if (part === "builds") drawBuilds(box, manifest, hist, signal);
+    else box.innerHTML = changesHtml(commits);
+  }, { signal: ctx.signal });
+  const show = () => { setTags(now); deck.show(now); };
   show();
-  // the chosen part in view on the sideways strip, also the last one
-  const pills = $(".rv-tabs", el);
-  const reveal = () => {
-    const on = $('[aria-pressed="true"]', pills).getBoundingClientRect(), box = pills.getBoundingClientRect();
-    pills.scrollLeft += on.left + on.width / 2 - (box.left + box.width / 2);
-  };
-  reveal();
-  requestAnimationFrame(reveal);
+  swipeTabs(el, { signal: ctx.signal, deck }); // it also keeps the chosen part in sight on the bar
   $(".rv-tabs", el).addEventListener("click", (e) => {
     const b = e.target.closest("button[data-t]");
     if (!b || b.dataset.t === now) return;

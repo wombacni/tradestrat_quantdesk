@@ -31,6 +31,7 @@ export function render(root, t, { P, pk, bmName, info, signal }) {
   const drawdowns = dds.length ? table({
     head: ["Depth", "Peak", "Trough", "Recovered", "Length", "To trough", "To recover"],
     cls: "stick1",
+    fold: { 2: 1, 5: 1, 4: 0, 6: 3 },
     rows: dds.map((d) => ({ cells: [`<span class="down">${fPct(d.depth)}</span>`, dLong(d.start), dLong(d.trough), d.recovered ? dLong(d.recovery) : `<span class="note">not yet</span>`, dur(d.length_days), dur(d.days_to_trough), d.recovered ? dur(d.days_to_recover) : "–"] })),
   }) : none("No drawdown table in this record.");
   const regimes = rg
@@ -52,6 +53,7 @@ export function render(root, t, { P, pk, bmName, info, signal }) {
       const max = Math.max(0.05, ...cov.flatMap((x) => [Math.abs(x.strategy_return ?? 0), Math.abs(x.benchmark_return ?? 0)]));
       box.innerHTML = table({
         head: ["Window", "Strategy", esc(bmName), "Strategy worst dip", `${esc(bmName)} worst dip`, ""],
+        fold: { 2: 1, 4: 3, 5: null },
         rows: st.map((x) => x.covered
           ? { cells: [`${esc(x.window)}${range(x)}`, `<span class="${dir(x.strategy_return)}">${fSgnPct(x.strategy_return)}</span>`, `<span class="${dir(x.benchmark_return)}">${fSgnPct(x.benchmark_return)}</span>`, fPct(x.strategy_max_drawdown), fPct(x.benchmark_max_drawdown), pairBars(x.strategy_return, x.benchmark_return, max)] }
           : { cls: "dimrow", cells: [`${esc(x.window)}${range(x)}`, `<span class="sec sv-nocover">not covered by this record's period</span>`, "", "", "", ""] }),
@@ -64,6 +66,7 @@ export function render(root, t, { P, pk, bmName, info, signal }) {
     const max = Math.max(0.05, ...rows.flatMap((x) => [Math.abs(x.strategy_ann_return ?? 0), Math.abs(x.benchmark_ann_return ?? 0)]));
     box.innerHTML = table({
       head: ["", "Months", "Strategy, a year", `${esc(bmName)}, a year`, "Hit rate", ""],
+      fold: { 1: [0, (n) => `${n} months`], 3: 2, 5: null },
       rows: rows.map((x) => ({ cells: [esc(x.regime), String(x.n_months), `<span class="${dir(x.strategy_ann_return)}">${fSgnPct(x.strategy_ann_return)}</span>`, `<span class="${dir(x.benchmark_ann_return)}">${fSgnPct(x.benchmark_ann_return)}</span>`, `${fPct(x.strategy_hit_rate, 0)} <span class="sec">/ ${fPct(x.benchmark_hit_rate, 0)}</span>`, pairBars(x.strategy_ann_return, x.benchmark_ann_return, max)] })),
       cls: "stick1 regime",
     });

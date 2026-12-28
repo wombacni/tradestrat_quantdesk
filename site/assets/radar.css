@@ -172,6 +172,13 @@
   .rd-sub .rd-tag { display: none; }
   .rd-th .c-why { display: none; }
 }
+/* a phone: no scrolling sideways. The name, the line, the chosen time span and one more column (.ex: what the list is
+   sorted by, else the volume); the switch above changes the span, a tap opens the stock with all its figures */
+@media (max-width: 759px) {
+  .rd-t { min-width: 0; }
+  .rd-tr { grid-template-columns: minmax(0, 1fr) 72px 56px 60px; }
+  .rd-tr > :is(.c-h, .c-rv, .c-vol):not(.cur, .ex) { display: none; }
+}
 @media (min-width: 1080px) {
   .rd-wt { display: none; }
   .rd-tr { grid-template-columns: minmax(170px, 1.5fr) 96px repeat(5, 54px) 52px 84px minmax(120px, 1fr); column-gap: 10px; }

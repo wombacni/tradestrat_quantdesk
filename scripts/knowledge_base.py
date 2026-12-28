@@ -135,6 +135,22 @@ def expected_ids(root: Path = ROOT) -> dict[str, str]:
     return need
 
 
+def _interesting(e: dict) -> list[str]:
+    """What a machine can check of the conditions for ``interesting`` (KNOWLEDGE_BASE.md, 2)."""
+    if "interesting" not in e:
+        return []
+    i, out = e.get("id", "?"), []
+    if not str(e["interesting"] or "").strip():
+        out.append(f"{i}: 'interesting' needs the reason and what is missing")
+    if e.get("status") not in ("preregistered", "record"):
+        out.append(f"{i}: 'interesting' is for tests with rules, not for a first look at the data")
+    if e.get("failure_class") != "low_power":
+        out.append(f"{i}: 'interesting' needs failure_class low_power, no known reason against it")
+    if not ((e.get("headline") or {}).get("value") or 0) > 0:
+        out.append(f"{i}: 'interesting' needs a main figure above zero")
+    return out
+
+
 def problems(entries: list[dict], root: Path = ROOT) -> list[str]:
     out: list[str] = []
     seen = Counter(e.get("id") for e in entries)
@@ -158,6 +174,7 @@ def problems(entries: list[dict], root: Path = ROOT) -> list[str]:
                     out.append(f"{i}: tested entry without '{k}'")
             if e.get("failure_class") == "not_tested":
                 out.append(f"{i}: a tested entry cannot have failure_class not_tested")
+        out += _interesting(e)
         for p in _paths(e):
             if p.startswith(("/", "~")) or ".." in p:
                 out.append(f"{i}: path must be relative to the repository: {p}")

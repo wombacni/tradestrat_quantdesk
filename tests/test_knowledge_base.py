@@ -71,3 +71,12 @@ def test_a_newer_run_folder_adds_records_and_drops_none(tmp_path):
         "new": "history/snapshots/local-2026-12-23/new",
         "rerun": "history/snapshots/local-2026-12-23/rerun",
     }
+
+
+def test_interesting_is_only_for_results_that_lack_nothing_but_months():
+    good = {"id": "x", "interesting": "Held up. Missing: months.", "status": "preregistered",
+            "failure_class": "low_power", "headline": {"value": 0.8}}
+    assert kb._interesting(good) == []
+    for bad in ({"interesting": " "}, {"status": "exploratory"}, {"failure_class": "decay"},
+                {"headline": {"value": -0.1}}, {"headline": None}):
+        assert len(kb._interesting(good | bad)) == 1, bad

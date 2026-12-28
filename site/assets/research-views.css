@@ -44,7 +44,7 @@
 .rv-dots { position: relative; height: 220px; overflow: hidden; cursor: crosshair; touch-action: pan-y; border-radius: 8px; }
 .rv-dots > svg { position: absolute; inset: 0; }
 .rv-read { min-height: 40px; align-content: center; }
-.rv-read .rv-link { min-height: 32px; display: inline-flex; align-items: center; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.rv-read .rv-link { min-height: 40px; display: inline-flex; align-items: center; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 759px) { .rv-tag2 { display: none !important; } }
 @media (min-width: 760px) { .rv-phone { display: none !important; } }
 .rv-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--sec); }
@@ -52,7 +52,7 @@
 .rv-legend i { width: 8px; height: 8px; border-radius: 50%; }
 .rv-legend i.hollow { border: 2px solid var(--sec); }
 .rv-tabs { flex: none; }
-.rv-body { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.rv-body > .st-page { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
 /* live builds: eight series colours */
 .rv-builds { --s1: #6ea8fe; --s2: #2dd4bf; --s3: #b197fc; --s4: #f783c5; --s5: #c5d86d; --s6: #56c2e6; --s7: #cbbfa8; --s8: #a3a9b3; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
@@ -117,7 +117,8 @@
   .rv-cm thead th { padding-top: 0; padding-bottom: 0; }
   .rv-cm thead th button { height: 24px; min-height: 24px; }
   .rv-cm th.hm-r { max-width: 118px; }
-  .rv-cm .hm-l { max-width: 108px; font-size: 11.5px; }
+  .rv-cm .hm-l { width: 108px; max-width: 108px; font-size: 11.5px; }
+  .rv-cm .rv-hl { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; font-size: 11px; line-height: 13px; text-align: left; }
 }
 @media (min-width: 1080px) {
   .rv-corhead { flex-direction: row; align-items: center; gap: 20px; }
@@ -156,6 +157,7 @@
   .rv-wide { display: none; }
   .rv-narrow { display: flex; flex-direction: column; gap: 8px; align-items: stretch; min-width: 0; }
   .rv-narrow > .more-btn { align-self: flex-start; }
+  .rv-prow .rv-pt small { white-space: normal; line-height: 1.3; }
 }
 
 /* all tests: the list, one test, one idea of the strategy search */
@@ -174,6 +176,8 @@
 .fd-tag { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
 .fd-tag small { font-size: 12px; color: var(--sec); }
 .vt.run i, .vt.fd-less_loss i, .vt.fd-block i { background: var(--text); }
+.fd-cards > .fd-wide { grid-column: 1 / -1; }
+.vt.fd-promising i { background: var(--fill); }
 .vt.fd-interesting i, .vt.fd-measured i { background: var(--sec); }
 .vt.none i, .vt.fd-no_data i { background: none; border: 1.5px solid var(--sec); }
 .fd-docs { display: flex; flex-direction: column; }

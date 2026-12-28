@@ -25,6 +25,26 @@ const COLS = {
   volume: ["Volume", (v) => thousands(v)],
 };
 
+/** On a phone: the column a figure stands under (small, with its word), or null for one that has no room there. */
+const UNDER = {
+  id: null, side: "symbol", days: "symbol", setup: "symbol", entry_price: "symbol", exit_price: "symbol", stop: "symbol",
+  a_entry_price: "symbol", a_exit_price: "symbol", b_entry_price: "symbol", b_exit_price: "symbol", entry_date: "exit_date",
+  weight: "ret", cost: "ret", book_ret: "ret", r_multiple: "ret", exit_reason: "ret",
+  open: "date", volume: "date", low: "high", adjusted: "close",
+};
+const PLAIN = new Set(["side", "setup", "exit_reason", "r_multiple"]); // these say themselves what they are
+/** The fold of lab-kit's table() for these columns; one whose place is missing stays a column. */
+export function foldOf(cols) {
+  const fold = {};
+  cols.forEach((c, i) => {
+    if (!(c in UNDER)) return;
+    const to = UNDER[c] == null ? null : cols.indexOf(UNDER[c]);
+    if (to === null) fold[i] = null;
+    else if (to >= 0) fold[i] = [to, (v) => (PLAIN.has(c) ? v : `${COLS[c][0].toLowerCase()} ${v}`)];
+  });
+  return fold;
+}
+
 /** Draw the table into `host`. src: an index, or {columns, data: rows}. */
 export function fullTable(host, src, { signal, label = "rows" } = {}) {
   const n = src.data ? src.data.length : src.rows, cols = src.columns;
@@ -51,7 +71,7 @@ export function fullTable(host, src, { signal, label = "rows" } = {}) {
     try { rows = await rowsOf(from, to); } catch { rows = null; }
     if (mine !== run || signal?.aborted) return;
     const known = cols.map((c) => COLS[c] || [c.replace(/_/g, " "), text]);
-    body.innerHTML = rows ? table({ head: known.map((c) => c[0]), align: known.map((c) => (c[2] ? "l" : "r")), rows: rows.map((r) => ({ cells: r.map((v, i) => known[i][1](v)) })) })
+    body.innerHTML = rows ? table({ fold: foldOf(cols), head: known.map((c) => c[0]), align: known.map((c) => (c[2] ? "l" : "r")), rows: rows.map((r) => ({ cells: r.map((v, i) => known[i][1](v)) })) })
       : none(`These ${label} could not be loaded.`);
   };
   nav.addEventListener("click", (e) => {

@@ -13,7 +13,7 @@ export const loadDocuments = () => optional("findings-documents.json");
 export const tested = (found) => (found?.tests || []).filter((r) => r.outcome !== "untested");
 
 // the dots of the test results (.vt in research.css): bright, open; grey, a measurement; dim, no gain shown
-const DOT = { passed: "pass", open: "inconclusive", measured: "no_edge", failed: "", running: "run", untested: "none" };
+const DOT = { passed: "pass", promising: "", open: "inconclusive", faded: "", measured: "no_edge", failed: "", running: "run", untested: "none" };
 export const outcomeTag = (found, key) => `<span class="vt fd-${esc(key)} ${DOT[key] || ""}"><i></i>${esc(found?.outcomes?.[key] || key)}</span>`;
 
 const words = (q) => String(q || "").toLowerCase().split(/\s+/).filter(Boolean);

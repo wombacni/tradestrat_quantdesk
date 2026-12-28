@@ -2,12 +2,12 @@
 // Nothing here touches the DOM at load time; app.js calls initShell() once, the router drives the panel.
 import { $, $$, esc, calm } from "./util.js";
 import { icon } from "./icons.js";
+import { fly, pullDown, shuts, spring } from "./gesture.js";
 import { loadMarket, loadLab, loadPaper, loadRadar, allMarkets, dataMoment, dataSourcesText } from "./market-data.js";
 import { loadFindings } from "./findings-data.js";
 
-const EASE = "cubic-bezier(.22,.8,.24,1)";
-const PAGE_BG = { dark: "#121212", light: "#efefed" };
 const phone = () => matchMedia("(max-width: 759px)").matches;
+const PAGE_BG = { dark: "#121212", light: "#efefed" };
 
 let app, shell, pane, ghost, target, pbody, root;
 let actions = { onClose() {}, onBack() {} };
@@ -36,7 +36,7 @@ export function setNav(id) {
 }
 
 /** The time of the newest data; "Synthetic data" stays in sight under it. */
-async function initWhen() {
+export async function initWhen() {
   const el = $("#when");
   let m;
   try { m = await loadMarket(); } catch { el.textContent = "No data"; return; }
@@ -267,7 +267,6 @@ function initKeys() {
 // ------------------------------------------------------------------ the panel
 const isOpen = () => root.classList.contains("focus");
 const box = (e) => { const r = e.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; };
-const frame = (r, radius, color) => ({ left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, borderRadius: radius, backgroundColor: color });
 const surface = (e) => {
   for (; e; e = e.parentElement) {
     const c = getComputedStyle(e).backgroundColor;
@@ -290,6 +289,35 @@ function unhide() {
   $$("[data-hid]").forEach((e) => { e.style.visibility = ""; e.removeAttribute("data-hid"); });
 }
 function hide(o) { if (o) { o.style.visibility = "hidden"; o.dataset.hid = "1"; } }
+
+/**
+ * The panel on its way between two boxes. It lies at `home` all the time and is only scaled and moved, its content
+ * and the copy of the tile scaled back so that nothing is stretched: transforms alone, which the browser carries on
+ * while the page draws the view. Corners and colour follow beside it. `v`: the finger's speed downwards.
+ */
+function morph(from, to, home, { r0, r1, c0, c1, v = 0, ms = 0.4 }, done) {
+  const S = { x: spring(from.left, to.left, 0, ms), y: spring(from.top, to.top, v, ms), w: spring(from.width, to.width, 0, ms), h: spring(from.height, to.height, 0, ms) };
+  const long = Math.max(S.x.ms, S.y.ms, S.w.ms, S.h.ms), tile = from.width < to.width ? from.width : to.width;
+  const box = (t) => ({ l: S.x.at(t).x, t: S.y.at(t).x, sx: Math.max(0.01, S.w.at(t).x / home.width), sy: Math.max(0.01, S.h.at(t).x / home.height), k: t / long });
+  const last = { l: to.left, t: to.top, sx: to.width / home.width, sy: to.height / home.height, k: 1 };
+  const time = { at: (t) => ({ x: t, v: 1 }), ms: long, to: long }; // the parts below take the time as their place
+  const of = (f) => (t) => f(t >= long ? last : box(t));
+  const flight = fly([
+    { el: shell, pose: of((q) => ({ transform: `translate(${q.l - home.left}px, ${q.t - home.top}px) scale(${q.sx}, ${q.sy})` })) },
+    { el: pane, pose: of((q) => ({ transform: `scale(1, ${q.sx / q.sy})` })) },
+    { el: ghost, pose: of((q) => { const g = (q.sx * home.width) / tile; return { transform: `scale(${g / q.sx}, ${g / q.sy})` }; }) },
+  ], time, done);
+  fly([{ el: shell, pose: of((q) => { const c = r0 + (r1 - r0) * q.k; return { borderRadius: `${c / q.sx}px / ${c / q.sy}px` }; }) }], time);
+  shell.animate([{ backgroundColor: c0 }, { backgroundColor: c1 }], { duration: long * 0.6, easing: "ease-out", fill: "both" });
+  return { ...flight, ms: long };
+}
+/** Lay the panel at its final place, ready to be scaled. */
+function layAt(home) {
+  Object.assign(shell.style, { left: `${home.left}px`, top: `${home.top}px`, width: `${home.width}px`, height: `${home.height}px`, transformOrigin: "0 0", willChange: "transform" });
+  pane.style.width = `${home.width}px`;
+  pane.style.height = `${home.height}px`;
+  pane.style.transformOrigin = ghost.style.transformOrigin = "0 0";
+}
 
 /** A still copy of the tile, which fades while the panel grows. */
 function putGhost(o, r) {
@@ -316,24 +344,12 @@ function putGhost(o, r) {
   ghost.append(c);
 }
 
-/** Runs `fn` once when the animation ends, or by the clock: a page in the background never reports the end. */
-function after(animation, ms, id, fn) {
-  let timer = 0, ran = false;
-  const once = () => {
-    if (ran || id !== run) return;
-    ran = true;
-    clearTimeout(timer);
-    fn();
-  };
-  animation.onfinish = once;
-  timer = setTimeout(once, ms + 120);
-}
-
 const settle = () => {
   stopAll(); // one that has not run must not hold the content invisible
   shell.classList.add("open");
   shell.removeAttribute("style");
   pane.removeAttribute("style");
+  ghost.removeAttribute("style");
   ghost.innerHTML = "";
 };
 
@@ -346,29 +362,27 @@ export function showPanel(origin, { instant = false } = {}) {
   shell.inert = false;
   shell.className = "";
   shell.removeAttribute("style");
-  const to = box(target), radius = getComputedStyle(target).borderTopLeftRadius;
-  const from = o ? box(o) : middle(), bg = o ? surface(o) : "", r0 = o ? getComputedStyle(o).borderTopLeftRadius : "20px";
+  const to = box(target), radius = parseFloat(getComputedStyle(target).borderTopLeftRadius) || 0;
+  const from = o ? box(o) : middle(), bg = o ? surface(o) : "", r0 = o ? parseFloat(getComputedStyle(o).borderTopLeftRadius) || 0 : 20;
   putGhost(o, from);
-  // the content has its final size from the start: only the frame around it moves
-  pane.style.width = `${to.width}px`;
-  pane.style.height = `${to.height}px`;
-  Object.assign(shell.style, frame(to, radius, ""));
+  layAt(to); // the content has its final size from the start: only the frame around it moves
   root.classList.add("lock", "focus");
   app.inert = true;
   hide(o);
   $("#close").focus({ preventScroll: true });
   if (instant || calm()) return settle();
   const end = getComputedStyle(root).getPropertyValue("--surface").trim();
-  after(shell.animate([frame(from, r0, bg || end), frame(to, radius, end)], { duration: 440, easing: EASE }), 440, id, settle);
-  pane.animate([{ opacity: 0 }, { opacity: 0, offset: 0.22 }, { opacity: 1 }], { duration: 380, easing: "ease-out" });
-  ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 190, easing: "ease-out", fill: "forwards" });
+  morph(from, to, to, { r0, r1: radius, c0: bg || end, c1: end }, () => { if (id === run) settle(); });
+  pane.animate([{ opacity: 0 }, { opacity: 0, offset: 0.22 }, { opacity: 1 }], { duration: 340, easing: "ease-out", fill: "backwards" });
+  ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, easing: "ease-out", fill: "forwards" });
 }
 
 /** `y`: the page position to return to (null when another board is shown now). */
 export function hidePanel(origin, { instant = false, y = null } = {}) {
   const id = ++run;
-  const from = box(shell), style = getComputedStyle(shell);
-  const r1 = shell.style.transform ? "28px" : style.borderTopLeftRadius, now = style.backgroundColor;
+  const from = box(shell), style = getComputedStyle(shell), home = box(target), v = pull?.v || 0;
+  const r1 = pull ? 28 : parseFloat(style.borderTopLeftRadius) || 0, now = style.backgroundColor;
+  endPull();
   stopAll();
   unhide();
   if (y != null) scrollTo(0, y);
@@ -377,10 +391,7 @@ export function hidePanel(origin, { instant = false, y = null } = {}) {
   putGhost(o, to);
   hide(o);
   shell.classList.remove("open");
-  shell.style.transform = "";
-  pane.style.width = `${from.width}px`;
-  pane.style.height = `${from.height}px`;
-  Object.assign(shell.style, frame(to, "20px", ""));
+  layAt(home);
   root.classList.remove("focus");
   document.title = boardTitle;
   // the page answers again at once, also to a second tap while the panel is still shrinking
@@ -393,6 +404,7 @@ export function hidePanel(origin, { instant = false, y = null } = {}) {
     shell.inert = false;
     shell.removeAttribute("style");
     pane.removeAttribute("style");
+    ghost.removeAttribute("style");
     pbody.innerHTML = ghost.innerHTML = "";
     unhide();
     root.classList.remove("lock");
@@ -402,9 +414,10 @@ export function hidePanel(origin, { instant = false, y = null } = {}) {
   };
   if (document.activeElement && shell.contains(document.activeElement)) document.activeElement.blur();
   if (instant || calm()) return done();
-  after(shell.animate([frame(from, r1, now), { ...frame(to, "20px", bg), opacity: o ? 1 : 0 }], { duration: 380, easing: EASE, fill: "forwards" }), 380, id, done);
+  morph(from, to, home, { r0: r1, r1: 20, c0: now, c1: bg, v, ms: 0.36 }, done);
   pane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: "ease-out", fill: "forwards" });
-  ghost.animate([{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], { duration: 330, easing: "ease-out", fill: "forwards" });
+  ghost.animate([{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], { duration: 300, easing: "ease-out", fill: "forwards" });
+  if (!o) shell.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease-out", fill: "forwards" });
 }
 
 /** A fresh element for a view, with the skeleton that shows while it is empty. */
@@ -414,6 +427,7 @@ export function panelContent({ dir = 0, canBack = false, title = "" } = {}) {
   $("#back").hidden = !canBack;
   pbody.innerHTML = `<div class="view${dir ? " swap" : ""}" style="--dir:${dir || 1}"></div><div class="view-skel" role="status" aria-label="Loading"><i></i><i></i><i></i></div>`;
   pbody.scrollTop = 0;
+  if (pull?.gone) pullBack(); // a pull closed the view above this one: the panel comes back up with this one
   if (held) $("#close").focus({ preventScroll: true });
   return pbody.firstElementChild;
 }
@@ -428,54 +442,94 @@ export function setHead({ title = "", tags = [] } = {}) {
   if (title) document.title = `${title} · QuantDesk`;
 }
 
-/** Cancels the touch moves that would reach the page behind: `html.lock` alone does not hold it on iOS. */
-function holdTouch(el) {
-  let x = 0, y = 0;
-  el.addEventListener("touchstart", (e) => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
-  el.addEventListener("touchmove", (e) => {
-    if (e.touches.length > 1 || e.target.closest?.('input[type="range"]')) return;
-    const dx = e.touches[0].clientX - x, dy = e.touches[0].clientY - y;
-    x += dx;
-    y += dy;
-    const down = Math.abs(dy) >= Math.abs(dx);
-    for (let n = e.target; n && n !== el.parentElement; n = n.parentElement) {
-      if (down ? n.scrollHeight <= n.clientHeight + 1 : n.scrollWidth <= n.clientWidth + 1) continue;
-      const s = getComputedStyle(n);
-      if (!/auto|scroll/.test(down ? s.overflowY : s.overflowX)) continue;
-      if (!down || (dy > 0 ? n.scrollTop > 0 : n.scrollTop + n.clientHeight < n.scrollHeight - 1)) return;
-    }
-    if (e.cancelable) e.preventDefault();
-  }, { passive: false });
+// ------------------------------------------------------------------ pulled down to close
+let pull = null; // { d, v, tall, flight, gone }: the panel under a finger, or on its way back or out
+const under = (d, tall) => 1 - Math.min(1, d / tall); // 1 at its place, 0 at the bottom of the screen
+/** The panel d px down: a little smaller and rounder, and the board beneath brighter. */
+function lower(d) {
+  if (!pull) return;
+  pull.d = d;
+  const k = under(d, pull.tall);
+  shell.style.transform = `translate3d(0, ${d}px, 0) scale(${0.92 + 0.08 * k})`;
+  if (d < 60 || !pull.round) { pull.round = d >= 60; shell.style.borderRadius = `${pull.r + (28 - pull.r) * Math.min(1, d / 60)}px`; }
+  $("#scrim").style.opacity = String(k);
+}
+/** The panel is closing now: the frame takes over from where the pull left it, the board goes on getting brighter. */
+function endPull() {
+  if (!pull) return;
+  const scrim = $("#scrim"), opacity = getComputedStyle(scrim).opacity;
+  clearTimeout(pull.timer);
+  pull.flight?.stop();
+  pull = null;
+  shell.removeAttribute("style");
+  scrim.style.transition = scrim.style.opacity = "";
+  if (!calm()) scrim.animate([{ opacity }, { opacity: 0 }], { duration: 340, easing: "ease-out" });
+}
+/** Let it run from where it is to `to` px down. */
+function glide(to, v, done) {
+  const { tall } = pull;
+  pull.flight?.stop();
+  const pose = (d) => ({ transform: `translate3d(0, ${d}px, 0) scale(${0.92 + 0.08 * under(d, tall)})` });
+  pull.flight = fly([{ el: shell, pose }, { el: $("#scrim"), pose: (d) => ({ opacity: String(under(d, tall)) }) }], spring(pull.d, to, v), done);
+}
+function pullBack(v = 0) {
+  clearTimeout(pull.timer);
+  pull.gone = false;
+  if (pull.flight) pull.d = pull.flight.now().x;
+  const rest = () => { pull = null; shell.getAnimations().forEach((a) => a.id === "round" && a.cancel()); shell.style.transform = shell.style.borderRadius = shell.style.transformOrigin = shell.style.willChange = ""; const c = $("#scrim").style; c.opacity = c.transition = ""; };
+  if (calm()) { pull.flight?.stop(); return rest(); }
+  shell.animate([{ borderRadius: getComputedStyle(shell).borderRadius }, { borderRadius: `${pull.r}px` }], { duration: 300, easing: "ease-in", fill: "forwards" }).id = "round";
+  glide(0, v, rest);
 }
 
 function initPanel() {
-  const head = $("#phead"), scrim = $("#scrim");
+  const scrim = $("#scrim");
   $("#close").addEventListener("click", () => actions.onClose());
   scrim.addEventListener("click", () => actions.onClose());
   $("#back").addEventListener("click", () => actions.onBack());
-  holdTouch(shell);
-  holdTouch(scrim);
-  // phone: pull the header down to put the tile back
-  let y0 = null, d = 0;
-  head.addEventListener("pointerdown", (e) => {
-    if (!phone() || e.target.closest("button, a") || !shell.classList.contains("open")) return;
-    y0 = e.clientY;
-    d = 0;
-    head.setPointerCapture(e.pointerId);
+  pullDown(scrim, {});
+  // from anywhere on the panel: down puts the tile back, or leaves the upper of two views
+  pullDown(shell, {
+    on: () => shell.classList.contains("open") && !shell.inert && !pull?.gone,
+    hold() {
+      if (!pull?.flight) return null;
+      const d = pull.flight.now().x;
+      pull.flight.stop();
+      pull.flight = null;
+      shell.getAnimations().forEach((a) => a.cancel());
+      pull.round = false;
+      lower(d);
+      return d;
+    },
+    start(x, y) {
+      if (!pull) {
+        const b = box(shell);
+        pull = { d: 0, v: 0, tall: innerHeight - b.top, r: parseFloat(getComputedStyle(shell).borderTopLeftRadius) || 0, round: false, flight: null, gone: false };
+        shell.style.transformOrigin = `${x - b.left}px ${y - b.top}px`; // it shrinks around the finger
+        shell.style.willChange = "transform";
+      }
+      scrim.style.transition = "none";
+    },
+    move: lower,
+    release(d, v) {
+      if (!pull) return;
+      if (!shuts(d, v, pull.tall)) return pullBack(v);
+      pull.v = Math.max(0, v);
+      pull.gone = true;
+      // the way back goes through the history and answers a moment later: until then it moves on
+      if (!calm()) glide(Math.min(pull.tall, d + pull.v * 120), pull.v);
+      pull.timer = setTimeout(() => { if (pull?.gone) pullBack(); }, 900);
+      const mine = pull;
+      let left = false;
+      const leave = () => {
+        if (left || pull !== mine) return;
+        left = true;
+        if ($("#back").hidden) actions.onClose();
+        else actions.onBack();
+      };
+      if (calm()) return leave();
+      requestAnimationFrame(() => setTimeout(leave)); // once it is on its way: closing is work for the page
+      setTimeout(leave, 100);
+    },
   });
-  head.addEventListener("pointermove", (e) => {
-    if (y0 == null) return;
-    d = Math.max(0, e.clientY - y0);
-    shell.style.transform = `translateY(${d}px) scale(${1 - Math.min(d, 400) / 3200})`;
-    shell.style.borderRadius = `${Math.min(28, d / 3)}px`;
-  });
-  const end = (e) => {
-    if (y0 == null) return;
-    y0 = null;
-    if (d > 90 && e.type === "pointerup") return actions.onClose();
-    if (d && !calm()) shell.animate([{ transform: shell.style.transform }, { transform: "none" }], { duration: 220, easing: EASE });
-    shell.style.transform = shell.style.borderRadius = "";
-  };
-  head.addEventListener("pointerup", end);
-  head.addEventListener("pointercancel", end);
 }

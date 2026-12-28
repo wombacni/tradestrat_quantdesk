@@ -3,6 +3,7 @@ import { esc } from "./util.js";
 import { barsChart, heatTable, bindHeat, heatStyle, readoutHtml } from "./charts-lab.js";
 import { isNum, fNum, fPct, fSgnPct, dir, MONTHS, table, card, none, capCls, more, whyNoDaily } from "./lab-kit.js";
 import { C, legend, lineBlock } from "./strategy-overview.js";
+import { reveal } from "./reveal.js";
 
 export function render(root, t, { bmName, signal }) {
   const grid = t.tables?.monthly_grid, cy = t.tables?.calendar_years || [], c = t.curves || {};
@@ -31,6 +32,7 @@ export function render(root, t, { bmName, signal }) {
     bindHeat($(".sv-heat"), (r, col) => {
       const i = yrs[r], v = grid.returns[i][col];
       $(".sv-heatread").innerHTML = `<span>${months[col]} ${grid.years[i]}: <b class="${dir(v)}">${fSgnPct(v)}</b></span>`;
+      reveal($(".sv-heatread"), { from: root.querySelector(".sv-heat td.sel"), back: "Back to the table", signal });
     }, { signal });
   }
 

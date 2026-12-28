@@ -16,6 +16,8 @@ export const PAPER_TAG = '<span class="tag">Paper money</span>';
 const LABEL = { portfolio_core: "Core", meanrev_etf_opt: "Reversal", meanrev_etf_opt_1540: "Reversal", mom_rot_ndx100: "NDX mom.", mom_rot_sp500: "S&P mom.", mom_rot_sectors: "Sectors", dual_momentum_etf: "Dual mom." };
 /** One or two words for charts and small tiles (plain text). */
 export const bookLabel = (b) => LABEL[b.id] || String(b.name || b.id).split(/[:,]/)[0];
+/** The name as html: the short label on a phone, the full one from 760 px (w-long, w-short in style.css). */
+export const nameHtml = (b, full = shortBook(b.name)) => (full === bookLabel(b) ? esc(full) : `<span class="w-long" aria-hidden="true">${esc(full)}</span><span class="w-short">${esc(bookLabel(b))}</span>`);
 /** The name as in the list (plain text). */
 export const shortBook = (n) => String(n || "").replace(/^Index-ETF reversal.*/, "Index-ETF reversal").replace(/^Core book:.*/, "Core book").replace(/ members as of each date$/, "").replace(/^Dual momentum, .*/, "Dual momentum");
 export const bookHref = (b) => `#/paper/${encodeURIComponent(b.id)}`;

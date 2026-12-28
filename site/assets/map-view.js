@@ -6,6 +6,8 @@ import { loadLab, mapPoints, closestOf } from "./lab-data.js";
 import { leaderboardKeep } from "./leaderboard-view.js";
 import { pointsChart } from "./charts-lab.js";
 import { failed } from "./tiles.js";
+import { reveal } from "./reveal.js";
+import { swipeTabs } from "./swipe-tabs.js";
 
 export const MAP_INFO = "Every strategy as a point over its headline period, after costs (in sample for the records marked so); SPY and QQQ are the reference points. The Sharpe view is above the T-bill for all points, or total return for all of them. Up and to the left is better in the first view (more return for less volatility); up and to the right in the second (higher Sharpe, shallower drawdown). Greyed points are hidden by the leaderboard filters. Tap a point for its numbers, tap again to open it.";
 const MODES = [["rv", "Return vs volatility"], ["sd", "Sharpe vs drawdown"]];
@@ -50,8 +52,8 @@ async function open(el, _params, ctx) {
     <div class="info" id="rv-info-map">${MAP_INFO}<p class="rv-note"></p></div>
     <div class="rv-map">
       <div class="rv-mapmain">
-        <div class="seg rv-mode" role="group" aria-label="View">${MODES.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === ui.mode}"><span>${l}</span></button>`).join("")}</div>
-        <div class="plot rv-points"></div>
+        <div class="seg rv-mode" data-swipe-tabs role="group" aria-label="View">${MODES.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === ui.mode}"><span>${l}</span></button>`).join("")}</div>
+        <div class="plot rv-points" data-swipe-body></div>
       </div>
       <div class="rv-foot">${nVar ? `<button type="button" class="pill rv-variants" aria-pressed="${ui.variants}"></button>` : ""}</div>
       <div class="well rv-card" aria-live="polite"></div>
@@ -82,7 +84,7 @@ async function open(el, _params, ctx) {
       points: now.points.map((p) => ({ id: p.id, x: p.x, y: p.y, r: p.r, hollow: p.hollow, dim: p.dim, label: p.label, color: p.kind === "reference" ? "var(--note)" : "var(--text)" })),
       xFmt: pct0, yFmt: rv ? pct0 : one, xLabel: now.xLabel, yLabel: now.yLabel, selected: ui.picked, signal: ctrl.signal,
       label: `Risk and return, ${MODES.find(([k]) => k === ui.mode)[1]}`,
-      onSelect: (p) => show(p?.id ?? null),
+      onSelect: (p) => { show(p?.id ?? null); if (p) reveal(side, { from: plot, signal: ctx.signal }); },
       onOpen: (p) => { if (p && records[p.id]) location.hash = `#/research/s/${encodeURIComponent(p.id)}`; },
     });
   };
@@ -96,6 +98,7 @@ async function open(el, _params, ctx) {
     $$(".rv-mode button", el).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     draw();
   }, { signal: ctx.signal });
+  swipeTabs(el, { signal: ctx.signal });
   vb?.addEventListener("click", () => { ui.variants = !ui.variants; draw(); }, { signal: ctx.signal });
 }
 

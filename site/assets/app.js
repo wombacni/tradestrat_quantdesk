@@ -2,6 +2,7 @@
 import { initInfo } from "./util.js";
 import { initShell } from "./shell.js";
 import { startRouter } from "./router.js";
+import { initFresh } from "./fresh.js";
 import { initSwipe } from "./swipe.js";
 import { initTickers } from "./tickers.js";
 import { initDesk } from "./desk.js";
@@ -27,6 +28,8 @@ import { initPaperBoard } from "./paper-board.js";
 import { initPaperViews } from "./paper-view.js";
 import { initCompare } from "./compare.js";
 import { initBook } from "./book-view.js";
+import { initDeskAccount } from "./desk-account-view.js";
+import { initDeskTrade } from "./desk-account-trade.js";
 
 initInfo();
 initShell();
@@ -54,6 +57,9 @@ initIdeas();
 initFindings();
 initPaperBoard();
 initCompare();
+initDeskTrade();
+initDeskAccount();
 initPaperViews(); // before the book view, which takes every other #/paper/<x>
 initBook();
 startRouter();
+initFresh();

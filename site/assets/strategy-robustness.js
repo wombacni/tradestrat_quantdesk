@@ -2,6 +2,7 @@
 import { esc, capCls, more } from "./util.js";
 import { isNum, fNum, fPct, table, yr, thousands, METRIC, card, none, isExcess, DSR_EXPLAIN, dsrHot } from "./lab-kit.js";
 import { barsChart, pointsChart, heatTable, bindHeat, heatStyle, readoutHtml } from "./charts-lab.js";
+import { reveal } from "./reveal.js";
 
 const pv = (v) => (v == null ? "none" : typeof v === "number" ? String(+v.toFixed(4)) : String(v).replace(/_/g, " ")); // null: the setting is off
 const samep = (a, b) => !!a && !!b && Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => a[k] === b[k]);
@@ -133,7 +134,7 @@ function sensView(t) {
         grid.style.setProperty("--n", yv.length);
         grid.innerHTML = `<div class="scroll-x">${heatTable({ rows: yv.map((v) => esc(pv(v))), cols: xv.map((v) => esc(pv(v))), values: m, fmt: (v) => fNum(v, 2), color: (v) => heatStyle(v, scale), mark: isNum(cx) && isNum(cy) ? [cy, cx] : null, cls: "sg", corner: `${esc0(ya)} ↓ / ${esc0(xa)} →` })}</div>`;
         out.innerHTML = `Outlined cell: the chosen setting${isNum(cx) ? "" : " (not on these axes)"}. Tap a cell for its value.`;
-        bindHeat(grid.firstElementChild, (r, c2) => { out.innerHTML = `<span>${esc0(ya)} <b>${esc(pv(yv[r]))}</b>, ${esc0(xa)} <b>${esc(pv(xv[c2]))}</b>: in-sample <b>${fNum(m[r][c2])}</b> (other parameters averaged)</span>`; }, { signal });
+        bindHeat(grid.firstElementChild, (r, c2) => { out.innerHTML = `<span>${esc0(ya)} <b>${esc(pv(yv[r]))}</b>, ${esc0(xa)} <b>${esc(pv(xv[c2]))}</b>: in-sample <b>${fNum(m[r][c2])}</b> (other parameters averaged)</span>`; reveal(out, { from: grid, back: "Back to the table", signal }); }, { signal });
       };
       draw();
       box.querySelector(".sd-sx").addEventListener("change", (e) => { xa = e.target.value; draw(); }, { signal });
@@ -187,7 +188,7 @@ function scatterView(t) {
       pointsChart(box.querySelector(".sd-sq"), {
         points, diag: true, diagLabel: "later = in-sample", square: true, xFmt: (v) => fNum(v, 1), yFmt: (v) => fNum(v, 1),
         xLabel: `in-sample ${words(m.metric)} →`, yLabel: `later years ${words(m.metric)} ↑`,
-        selected: start >= 0 ? start : null, onSelect: show, label: "Choice years against later years", signal,
+        selected: start >= 0 ? start : null, onSelect: (p) => { show(p); if (p) reveal(out, { from: box, signal }); }, label: "Choice years against later years", signal,
       });
     },
   };
@@ -232,7 +233,7 @@ function costView(t, sharpeLabel) {
         };
       };
       if (base >= 0) out.innerHTML = read(lv[base]);
-      chart = pointsChart(host, { ...opts(), label: "Result by trading cost", signal, onSelect: (p) => { if (p) out.innerHTML = read(shown[p.id]); } });
+      chart = pointsChart(host, { ...opts(), label: "Result by trading cost", signal, onSelect: (p) => { if (p) { out.innerHTML = read(shown[p.id]); reveal(out, { from: host, signal }); } } });
       box.querySelector(".sd-metric").addEventListener("click", (e) => {
         const b = e.target.closest("button[data-k]");
         if (!b || b.dataset.k === metric) return;

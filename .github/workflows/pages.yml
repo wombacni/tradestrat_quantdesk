@@ -10,7 +10,9 @@ name: Build data & deploy dashboard
 #
 #  - intraday  `7,37 6-21 * * 1-5`: refetch only stale items of open markets, within the Twelve
 #              Data budget (640 of 800 credits a day). Offsets avoid the top-of-hour congestion.
-#              A run with nothing open and nothing due sets noop=true and skips build and deploy.
+#              Every run builds and deploys (--always): the desk account holds coins.
+#  - coins     nights and weekends, dispatched by the market clock (coins=true): cache-only, no
+#              credits, but the desk account is brought to now.
 #  - close     `30 22 * * 1-5`: final quotes, full Yahoo history, official yields, deviation
 #              roll-up, metrics history, paper book.
 #  - push to main and workflow_dispatch: cache-only (zero credits) unless the dispatch input
@@ -29,6 +31,10 @@ on:
         default: false
       close:
         description: "Close run: fetch, record metrics and the paper book, commit history"
+        type: boolean
+        default: false
+      coins:
+        description: "Nights and weekends: no market data are fetched, only the desk account"
         type: boolean
         default: false
 
@@ -97,7 +103,7 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
           mkdir -p history/market_cache
-          python -m quantdesk.feeds.run --mode "${{ steps.mode.outputs.mode }}"
+          python -m quantdesk.feeds.run --mode "${{ steps.mode.outputs.mode }}" --always
 
       # sector radar (quantdesk/radar.py, docs/MARKET.md section 5): built once a day in the close
       # run, into the market cache, so the snapshot below carries it. Other runs only build it when
@@ -195,6 +201,38 @@ jobs:
         if: steps.fetch.outputs.noop != 'true'
         continue-on-error: true
         run: python -m quantdesk.paper build --out site/data
+
+      # our own simulated account (quantdesk/desk_account, docs/DESK_ACCOUNT.md): brings its books from
+      # the last run to now, day and night because coins never close. The Alpaca keys only read
+      # prices. The state lies in data/desk_account; the close run also writes history/desk (committed).
+      # The state goes into a cache of its own, saved right after the step: the cache above is only
+      # saved when the whole job succeeds, and a lost state would book own trades a second time.
+      - name: Load the desk account's state
+        if: steps.fetch.outputs.noop != 'true' && vars.PUBLIC_SITE == 'off'
+        uses: actions/cache/restore@v4
+        with:
+          path: data/desk_account
+          key: desk-account-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: desk-account-
+      - name: Run the desk account
+        id: desk
+        if: steps.fetch.outputs.noop != 'true' && vars.PUBLIC_SITE == 'off'
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          MODE: ${{ steps.mode.outputs.mode }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: |
+          EXTRA=""
+          if [[ "$MODE" == "close" ]]; then EXTRA="--record"; fi
+          python -m quantdesk.desk_account.run --out site/data $EXTRA
+      - name: Keep the desk account's state
+        if: always() && steps.desk.outcome != 'skipped' && hashFiles('data/desk_account/state/state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/desk_account
+          key: desk-account-${{ github.run_id }}-${{ github.run_attempt }}
 
       # the paper account during the day (quantdesk/paper_live.py): value, positions and their
       # course, read from Alpaca with every build, about every 30 minutes. It only reads. The file

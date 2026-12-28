@@ -85,8 +85,8 @@ function parse(hash) {
   if (a === "s") return { redirect: b ? `#/research/s/${parts.slice(1).map(enc).join("/")}` : "#/research" };
   if (a === "history") return { redirect: "#/research/log" };
   if (BOARDS.includes(a) && parts.length === 1) return { board: a };
-  // a book has one page: anything behind its id leads there
-  if (a === "paper" && b !== "compare" && parts.length > 2) return { redirect: `#/paper/${enc(b)}` };
+  // a book has one page: anything behind its id leads there (our own account has tabs and books of its own)
+  if (a === "paper" && b !== "compare" && b !== "desk" && parts.length > 2) return { redirect: `#/paper/${enc(b)}` };
   if (findView(hash)) return { view: hash, board: BOARDS.includes(a) ? a : "desk" };
   return null;
 }
@@ -188,8 +188,9 @@ function showBoard(id, animate) {
   if (!boards.has(id)) return;
   boardShown();
   const b = makeBoard(id);
-  boards.forEach((x, k) => { if (x.wrap) x.wrap.hidden = k !== id; });
-  b.wrap.classList.remove("b-warm");
+  // a board beside this one stays laid out: moving in or out with a swipe, or parked for the next (swipe.js)
+  boards.forEach((x, k) => { if (x.wrap) x.wrap.hidden = k !== id && !x.wrap.matches(".b-side, .b-park"); });
+  b.wrap.classList.remove("b-warm", "b-park", "b-rest");
   setNav(id);
   clearTimeout(arriveTimer);
   boards.forEach((x) => x.root?.classList.remove("arrive"));
@@ -203,10 +204,10 @@ function showBoard(id, animate) {
 }
 const stagger = (root) => root.querySelectorAll(".tile, .lead").forEach((el, i) => el.style.setProperty("--i", Math.min(i, 14)));
 
-async function renderBoard(id) {
+async function renderBoard(id, { keep = false } = {}) {
   const b = boards.get(id);
   b.done = true;
-  b.root.innerHTML = "";
+  if (!keep) b.root.innerHTML = ""; // drawn again with new figures, the old ones stay until the new are there
   try {
     await b.def.render(b.root);
     mountViz(b.root);
@@ -215,6 +216,27 @@ async function renderBoard(id) {
     console.error(e);
     b.root.innerHTML = failed("Could not load this board.");
   }
+}
+
+/** New data are there (fresh.js): the board on screen is drawn again where it stands, the others when they are
+    next shown. An open view of the paper accounts too, at its place; any other view keeps its figures until it
+    is opened again, so that nothing the reader set there is lost. */
+export async function refresh() {
+  const y = scrollY;
+  boards.forEach((b, id) => {
+    if (!b.root || id === S.b) return;
+    b.done = false;
+    delete b.wrap.dataset.drawn;
+  });
+  const b = boards.get(S.b);
+  if (b?.root) {
+    b.root.style.minHeight = `${b.root.offsetHeight}px`;
+    await renderBoard(S.b, { keep: true });
+    b.root.style.minHeight = "";
+    if (scrollY !== y) scrollTo(0, y);
+  }
+  const top = S.s[S.s.length - 1];
+  if (top && current?.hash === top && /^#\/paper\/(?!compare|desk\/trade)/.test(top)) renderView(top, { keep: true, title: document.getElementById("ptitle")?.textContent || "" });
 }
 
 // ------------------------------------------------------------------ views
@@ -235,7 +257,8 @@ function stopView() {
   current = null;
 }
 
-function renderView(hash, { dir = 0, title = "" } = {}) {
+function renderView(hash, { dir = 0, title = "", growing = false, keep = false } = {}) {
+  const stay = keep ? panelScroll() : 0;
   stopView();
   const found = findView(hash);
   const el = panelContent({ dir, canBack: S.s.length > 1, title });
@@ -259,7 +282,7 @@ function renderView(hash, { dir = 0, title = "" } = {}) {
     },
     missing: (message) => { if (here()) missing(message); },
   };
-  const back = dir < 0 ? depthScroll[S.s.length] : 0;
+  const back = keep ? stay : dir < 0 ? depthScroll[S.s.length] : 0;
   const fail = (e) => {
     if (ctrl.signal.aborted) return;
     console.error(e);
@@ -267,6 +290,9 @@ function renderView(hash, { dir = 0, title = "" } = {}) {
   };
   // not awaited: the panel opens while the data is still on its way
   (async () => {
+    // a panel that is growing sets off first; it runs on its own while the view is drawn
+    if (growing) await new Promise((go) => { requestAnimationFrame(() => setTimeout(go)); setTimeout(go, 120); });
+    if (ctrl.signal.aborted) return;
     const opening = found.view.open(el, found.params, ctx);
     mountViz(el);
     const handle = await opening;
@@ -300,7 +326,7 @@ function apply(next, { instant = false } = {}) {
     originHash = top;
     scrolls[S.b] = scrollY;
     showPanel(from, { instant });
-    renderView(top, { title: from?.querySelector(".tt, .nm")?.textContent.trim() || "" });
+    renderView(top, { title: from?.querySelector(".tt, .nm")?.textContent.trim() || "", growing: !instant && !calm() });
   } else if (a && !b) {
     stopView();
     const to = origin?.isConnected ? origin : findOrigin(prev.s[0]);

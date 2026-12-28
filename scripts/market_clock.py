@@ -2,11 +2,13 @@
 
 GitHub starts `schedule:` runs hours late (15 to 18 Dec 2026: 2.5 to more than 10 hours), which
 misses the 15:50 ET cutoff for market-on-close orders. Runs started by `workflow_dispatch` begin
-within seconds. So one job stays up from Monday to Friday, nights included (it hands over to a new
+within seconds. So one job stays up all week (it hands over to a new
 job every 5 hours), and dispatches each event at its minute:
 
 - the data refresh (pages.yml, refresh=true) at :07 and :37 from 06:07 to 21:37 UTC
 - the paper trade job (paper.yml) 22 minutes before the NYSE close, early closes included
+- nights and weekends every 30 minutes, at the same minutes, the desk account alone (pages.yml,
+  coins=true): coins never close, and that run fetches no other market data
 - the close run (pages.yml, close=true) 45 minutes after the NYSE close (22:45 in Frankfurt, half an
   hour after the VIX stops); 21:45 UTC on a weekday without a NYSE session
 
@@ -33,6 +35,7 @@ CLOSE_AFTER = pd.Timedelta(minutes=45)
 PAPER_LATEST = pd.Timedelta(minutes=14)          # later than this the window (12 min) is missed
 COMMANDS = {
     "refresh": ["workflow", "run", "pages.yml", "-f", "refresh=true"],
+    "coins": ["workflow", "run", "pages.yml", "-f", "coins=true"],
     "close": ["workflow", "run", "pages.yml", "-f", "close=true"],
     "paper": ["workflow", "run", "paper.yml", "-f", "dry_run=false"],
     "chain": ["workflow", "run", "market-clock.yml"],
@@ -46,20 +49,19 @@ class Event:
 
 
 def events(day: date) -> list[Event]:
-    """The day's events in UTC, in order; none on weekends."""
-    if day.weekday() >= 5:
-        return []
+    """The day's events in UTC, in order; on weekends the desk account only."""
     t0 = pd.Timestamp(day, tz="UTC")
+    marks = [t0 + pd.Timedelta(hours=h, minutes=m) for h in range(24) for m in (7, 37)]
+    if day.weekday() >= 5:
+        return [Event(at, "coins") for at in marks]
     s = calendar.session("XNYS", day)
     close = s[1] + CLOSE_AFTER if s else t0 + pd.Timedelta(hours=21, minutes=45)
     out = [Event(close, "close")]
     if s is not None:
         out.append(Event(s[1] - PAPER_BEFORE_CLOSE, "paper"))
-    for h in range(6, 22):
-        for m in (7, 37):
-            at = t0 + pd.Timedelta(hours=h, minutes=m)
-            if not pd.Timedelta(0) <= close - at <= pd.Timedelta(minutes=15):   # the close run
-                out.append(Event(at, "refresh"))                                # fetches anyway
+    for at in marks:
+        if not pd.Timedelta(0) <= close - at <= pd.Timedelta(minutes=15):       # the close run
+            out.append(Event(at, "refresh" if 6 <= at.hour < 22 else "coins"))  # fetches anyway
     return sorted(out)
 
 
@@ -67,7 +69,8 @@ def overdue(now: pd.Timestamp) -> list[str]:
     """What a clock that starts in the middle of the day does at once."""
     evs = events(now.date())
     out = []
-    if any(e.name == "refresh" and e.at <= now for e in evs) and now < evs[-1].at:
+    last = max((e.at for e in evs if e.name in ("refresh", "close")), default=now)
+    if any(e.name == "refresh" and e.at <= now for e in evs) and now < last:
         out.append("refresh")
     grace = PAPER_BEFORE_CLOSE - PAPER_LATEST
     if any(e.name == "paper" and e.at <= now <= e.at + grace for e in evs):

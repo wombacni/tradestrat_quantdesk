@@ -145,6 +145,7 @@ export function testHtml(found, r) {
     <p class="fd-note">${esc(r.title)}</p>
     <div class="fd-links">${r.record ? `<a class="pill" href="#/research/s/${enc(r.id)}">Strategy page</a>` : ""}${first ? ext(first[0], first[1], "fd-first") : ""}${rest.map(([l, u]) => ext(l, u)).join("")}</div>
     <div class="fd-cards">
+    ${r.interesting ? card("Why it is interesting", para(r.interesting), { cls: "fd-text fd-wide" }) : ""}
     ${card("What was tested", `${para(r.idea)}${facts([["Market", r.asset], ["Holding time", r.horizon], ["Data", r.data], ["Period", r.period]])}`, { cls: "fd-text" })}
     ${figureCard(r)}
     ${card("How far to trust it", `${r.why ? `<p>Main reason: ${esc(r.why.charAt(0).toLowerCase() + r.why.slice(1))}.</p>` : ""}${r.limits.length ? `<ul>${r.limits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${r.notes ? disclose("Notes of the desk", para(r.notes)) : ""}`, { cls: "fd-text" })}

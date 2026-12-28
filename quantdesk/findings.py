@@ -35,13 +35,16 @@ SCHEMA = 1
 # what a reader wants to know first, in the order the site offers it
 OUTCOMES = {
     "passed": "Passed",
+    "promising": "Interesting, not proven",
     "open": "Not decidable",
+    "faded": "Faded or too costly",
     "failed": "No gain shown",
     "measured": "Measurement",
     "running": "Running",
     "untested": "Not tested",
 }
 OPEN_REASONS = {"low_power", "not_testable"}
+FADED_REASONS = {"decay", "costs"}   # there was a gain once, or before costs
 LINK_LABELS = {
     "result": "Full result", "prereg": "Plan", "doc": "Background", "record": "Record",
     "code": "Code", "script": "Script",
@@ -137,7 +140,11 @@ def outcome(entry: dict) -> str:
         return "passed"
     if reason == "none":
         return "measured"
-    return "open" if reason in OPEN_REASONS else "failed"
+    if entry.get("interesting"):   # the conditions are checked by scripts/knowledge_base.py
+        return "promising"
+    if reason in OPEN_REASONS:
+        return "open"
+    return "faded" if reason in FADED_REASONS else "failed"
 
 
 def _title(title: str) -> str:
@@ -204,6 +211,7 @@ def tests(entries: list[dict], records: dict[str, str], kb, root: Path = ROOT) -
             "why": why,
             # the owner's sentence, else the record's, else the verdict as the desk wrote it
             "plain": _sentence(e.get("plain") or records.get(e["id"]) or e["verdict"]),
+            "interesting": e.get("interesting"),
             "verdict": _sentence(e["verdict"]),
             "family": e["family"],
             "asset": _cap(str(e["asset_class"])),

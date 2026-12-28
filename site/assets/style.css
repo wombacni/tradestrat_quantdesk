@@ -71,7 +71,8 @@ svg text.t { fill: var(--text); }
 .nav a { position: relative; z-index: 1; display: grid; place-items: center; height: 46px; border-radius: 23px; font-size: 14px; font-weight: 540; color: var(--sec); transition: color .2s; user-select: none; -webkit-user-select: none; }
 .nav a[aria-current="page"] { color: var(--bg); }
 .nav i { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: 23px; background: var(--text); transform: translateX(calc(var(--at, 0) * 100%)); transition: transform .36s var(--ease); }
-.nav.drag i { transition: none; } /* under the finger (swipe.js) */
+.sliding .nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--raised); } /* no blur over moving boards (swipe.js) */
+.sliding .nav i { transition: none; }
 @media (max-width: 759px) { .w-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (min-width: 760px) { .w-short { display: none; } }
 @media (min-width: 1080px) {
@@ -140,9 +141,32 @@ html:not(.lock) body { touch-action: pan-y; }
 html { overflow-x: clip; }
 #app { overflow-x: clip; }
 #boards { position: relative; }
-#boards > .b-side { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; }
+#boards > .b-side { position: absolute; top: 0; left: 0; width: 100%; }
+/* a drawn board waiting beside the page: laid out, so that a swipe need not wait for that; not seen, no room taken */
 /* a board drawn ahead in the background (router.js, warmBoard): laid out, not seen */
+#boards > .b-park { position: absolute; top: 0; left: 0; width: 100%; height: 0; overflow: clip; visibility: hidden; }
+/* its drawings are done: out of the page's own work, and shown again without a new look at every style in it */
+@supports (content-visibility: hidden) { #boards > .b-park.b-rest { content-visibility: hidden; visibility: visible; } }
 #boards > .b-warm:not(.b-side) { position: absolute; top: 0; left: 0; width: 100%; visibility: hidden; pointer-events: none; }
+
+/* between the tabs of a full view (swipe-tabs.js). A tab of a deck waits laid out but unseen; the still copy of an
+   old tab lies over the new one; the mark of the bar is an element of its own while it moves, under the words and
+   over the buttons' ground */
+.st-view { touch-action: pan-y pinch-zoom; }
+.st-deck, .st-host { position: relative; }
+.st-page.st-park { position: absolute; top: 0; left: 0; width: 100%; height: 0; overflow: clip; visibility: hidden; }
+@supports (content-visibility: hidden) { .st-page.st-park.st-rest { content-visibility: hidden; visibility: visible; } } /* as .b-rest */
+.st-page.st-side { position: absolute; top: 0; left: 0; width: 100%; }
+.st-copy { position: absolute !important; margin: 0 !important; pointer-events: none; }
+.st-drag { position: relative; isolation: isolate; }
+.st-mark { position: absolute; left: 0; z-index: -1; transform-origin: 0 50%; pointer-events: none; }
+.st-drag > .pill { position: relative; background: transparent; transition: none; }
+.st-drag > .pill::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--raised); }
+.st-drag > .pill[aria-pressed="true"] { color: color-mix(in srgb, var(--text) calc(var(--st-p, 0) * 100%), var(--bg)); }
+.st-drag > .pill.st-next { color: color-mix(in srgb, var(--bg) calc(var(--st-p, 0) * 100%), var(--text)); }
+.seg.st-drag button[aria-pressed] span { background: transparent; transition: none; }
+.st-go > .pill, .st-go > button { transition: color .18s; }
+.st-still > button, .st-still > button > span { transition: none !important; }
 
 /* ================================================================ grid and tiles ================ */
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: var(--row); gap: var(--gap); }
@@ -392,6 +416,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border: 0; bo
 /* a ticker that says what it is (tickers.js); above a tile's covering link, with a larger target */
 .tk { position: relative; z-index: 2; cursor: pointer; font-family: var(--mono); font-weight: 560; letter-spacing: -.02em; white-space: nowrap; text-decoration: underline dotted var(--faint); text-underline-offset: 3px; }
 .tk::after { content: ""; position: absolute; inset: -8px -4px; }
+@media (pointer: coarse) { .tk::after { inset: -13px -6px; } }
 .tk.on { text-decoration-color: var(--text); }
 .tag .tk, .sd-nm .tk:not(.sd-tk) { font: inherit; letter-spacing: inherit; }
 .tkn { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; max-width: 100%; }
@@ -406,6 +431,17 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border: 0; bo
 .ipop-b .tk-full { font-size: 15px; font-weight: 560; }
 .ipop-b .tk-kind { font-size: 12.5px; color: var(--sec); }
 .ipop.small .ipop-b a { display: inline-block; padding: 10px 0; }
+
+/* a choice that changes something out of sight (reveal.js): the part lights up, a small button leads there or back */
+.lit { position: relative; }
+.lit::after { content: ""; position: absolute; z-index: 1; inset: -6px; border-radius: var(--r-in); background: var(--note); opacity: 0; pointer-events: none; animation: lit .9s ease-out; }
+@keyframes lit { from { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .lit::after { opacity: .12; } }
+.rev-pill { position: absolute; z-index: 25; left: 50%; bottom: calc(14px + var(--sb)); display: inline-flex; align-items: center; height: 44px; max-width: calc(100% - 32px); padding: 0 18px; border-radius: 22px; background: var(--text); color: var(--bg); font-size: 13.5px; font-weight: 540; white-space: nowrap; opacity: 0; transform: translate(-50%, 10px); transition: opacity .2s, transform .2s var(--ease); }
+.rev-pill[data-up="1"] { background: var(--press); color: var(--text); }
+.rev-pill.on { opacity: 1; transform: translate(-50%, 0); }
+body > .rev-pill { position: fixed; bottom: calc(80px + var(--sb)); }
+@media (min-width: 1080px) { body > .rev-pill { bottom: 24px; } }
 
 /* ================================================================ states ================ */
 .skel i, .board-skel i, .view-skel i { display: block; border-radius: 8px; background: var(--raised); animation: pulse 1.4s ease-in-out infinite; }

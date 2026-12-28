@@ -1,0 +1,62 @@
+name: Desk trade
+
+# An own trade of the desk account (docs/DESK_ACCOUNT.md). The site opens a prefilled issue; when the
+# owner sends it, the four checked values go into history/desk/own_orders.csv and the next run books
+# them. Simulated money: nothing here can reach a broker. Issues of anyone else are ignored.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write            # the list of own trades
+  issues: write              # answer and close
+  actions: write             # start the site's run
+
+concurrency:                 # one group per issue: trades sent in a row must not push each other out
+  group: desk-trade-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  take:
+    if: github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Desk trade')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: ./.github/actions/setup
+      # another trade or the close run may push at the same time: start again from the newest main
+      - name: Read the trade and keep it
+        id: order
+        env:                 # never put the text of an issue into a command
+          BODY: ${{ github.event.issue.body }}
+          NUMBER: ${{ github.event.issue.number }}
+          CREATED: ${{ github.event.issue.created_at }}
+        run: |
+          git config user.name "quantdesk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            : > "$RUNNER_TEMP/answer"
+            GITHUB_OUTPUT="$RUNNER_TEMP/answer" python -m quantdesk.desk_account.order
+            [[ -f history/desk/own_orders.csv ]] && git add history/desk/own_orders.csv
+            if git diff --cached --quiet; then cat "$RUNNER_TEMP/answer" >> "$GITHUB_OUTPUT"; exit 0; fi
+            git commit -q -m "data: own trade of the desk account"
+            if git push -q origin HEAD:main; then cat "$RUNNER_TEMP/answer" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep $((RANDOM % 8 + 2))
+          done
+          echo "text=Not taken: it could not be stored just now. Please send it again." >> "$GITHUB_OUTPUT"
+          echo "taken=false" >> "$GITHUB_OUTPUT"
+      - name: Answer, close, and start a run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          TEXT: ${{ steps.order.outputs.text }}
+          TAKEN: ${{ steps.order.outputs.taken }}
+        run: |
+          gh issue close "$NUMBER" --comment "$TEXT"
+          # a run that waits already will take the trade along; another one would push it out of the queue
+          waiting="$(gh run list --workflow pages.yml --limit 10 --json status --jq '[.[]|select(.status=="pending" or .status=="queued")]|length')"
+          if [[ "$TAKEN" == "true" && "$waiting" == "0" ]]; then gh workflow run pages.yml --ref main -f coins=true; fi

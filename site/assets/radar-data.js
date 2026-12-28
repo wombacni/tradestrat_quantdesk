@@ -93,9 +93,9 @@ export const codeTag = (code) => `<span class="tag">${tickerHtml(code)}</span>`;
 export const infoButton = (info, label, title) =>
   `<button type="button" class="info-btn" data-info="${info}"${title ? ` data-info-title="${esc(title)}"` : ""} aria-label="${esc(label)}">i</button>`;
 
-/** A switch of real buttons. items: [key, label]. */
-export function seg(id, items, active, label, cls = "") {
-  return `<div class="seg rd-seg${cls ? ` ${cls}` : ""}" id="${id}" role="group" aria-label="${esc(label)}">${items.map(([k, l]) =>
+/** A switch of real buttons. items: [key, label]. `swipe`: its lists are tabs, which a finger changes too. */
+export function seg(id, items, active, label, cls = "", swipe = false) {
+  return `<div class="seg rd-seg${cls ? ` ${cls}` : ""}" id="${id}"${swipe ? " data-swipe-tabs" : ""} role="group" aria-label="${esc(label)}">${items.map(([k, l]) =>
     `<button type="button" data-k="${k}" aria-pressed="${String(k) === String(active)}"><span>${l}</span></button>`).join("")}</div>`;
 }
 /** Tell `onPick` the chosen key and mark it. */

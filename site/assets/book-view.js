@@ -4,7 +4,7 @@ import { registerView } from "./router.js";
 import { $, esc, tip, more, capCls, isNum, fNum, fPct, fSgnPct, dir, dLong, dShort, thousands, figStrip, table, card, disclose, none } from "./lab-kit.js";
 import { linesChart } from "./charts.js";
 import { readoutHtml } from "./charts-lab.js";
-import { statusTip } from "./paper-view.js";
+import { statusTip, fold } from "./paper-view.js";
 import {
   loadPaper, PAPER_TAG, NOTE, APPROVAL, EXPLAIN, bookLabel, shortBook, isPending, hasRows, startWord, returnsOf, tone, bookSeries,
   holdingsOf, fillsOf, sourceLine, signalLine, noteLabel,
@@ -45,7 +45,7 @@ function facts(b) {
 function signals(b) {
   const s = b.signals || {};
   let out = `<p class="pv-sig">${signalLine(b)}</p>`;
-  if (s.signals) out += table({ head: ["ETF", "IBS", "Rule says"], rows: s.signals.map((x) => ({ cells: [namedHtml(x.symbol), fNum(x.ibs, 2), x.entry ? '<span class="hot">buy (IBS below the entry level)</span>' : x.hold ? "hold" : "flat"] })) });
+  if (s.signals) out += table({ cls: "pv-ibs", head: ["ETF", "IBS", "Rule says"], rows: s.signals.map((x) => ({ cells: [namedHtml(x.symbol), fNum(x.ibs, 2), x.entry ? '<span class="hot">buy (IBS below the entry level)</span>' : x.hold ? "hold" : "flat"] })) });
   else if (s.target) out += table({ head: ["Target symbol", "Weight"], rows: s.target.map((x) => ({ cells: [namedHtml(x.symbol), fPct(x.weight, 0)] })) });
   if (b.sub_sleeves?.length) out += table({ head: ["Sub-sleeve", "Share of the book"], align: ["l", "r"], rows: b.sub_sleeves.map((x) => ({ cells: [`<b>${esc(x.component)}</b>`, fPct(x.weight, 1)] })) });
   return out;
@@ -54,7 +54,7 @@ function signals(b) {
 function holdings(b) {
   const hold = holdingsOf(b);
   return hold.length
-    ? table({ cls: "pv-hold", head: ["Symbol", "Target (model)", "In the account", "Shares held"], rows: hold.map((h) => ({ cells: [namedHtml(h.symbol), fPct(h.model, 1), b.alpaca && h.qty == null ? "not held" : fPct(h.alpaca, 1), thousands(b.alpaca ? h.qty ?? 0 : null)] })) })
+    ? table({ cls: "pv-hold", head: ["Symbol", "Target (model)", "In the account", "Shares held"], rows: hold.map((h) => ({ cells: [namedHtml(h.symbol), fPct(h.model, 1), fold(b.alpaca && h.qty == null ? "not held" : fPct(h.alpaca, 1), b.alpaca && h.qty ? `${thousands(h.qty)} sh` : ""), thousands(b.alpaca ? h.qty ?? 0 : null)] })) })
     : none("No positions: the book is in cash.");
 }
 
@@ -63,7 +63,7 @@ function fillTable(fills) {
   const btn = more("pv-bf", fills.length, FILL_ROWS);
   return table({
     cls: "pv-bfills", head: ["Date", "Symbol", "Side", "Qty", "How", "Slippage"], align: ["l", "l", "l", "r", "l", "r"],
-    rows: fills.map((f, i) => ({ cls: capCls(i, FILL_ROWS), grp: "pv-bf", cells: [dShort(f.date), namedHtml(f.symbol), esc(f.side), thousands(f.qty), f.kind === "cross" ? "crossed at the close" : "market order", isNum(f.slippage_bp) ? `${fNum(f.slippage_bp, 1)} bp` : "–"] })),
+    rows: fills.map((f, i) => ({ cls: capCls(i, FILL_ROWS), grp: "pv-bf", cells: [fold(dShort(f.date), esc(f.side)), namedHtml(f.symbol), esc(f.side), thousands(f.qty), f.kind === "cross" ? "crossed at the close" : "market order", fold(isNum(f.slippage_bp) ? `${fNum(f.slippage_bp, 1)} bp` : "–", f.kind === "cross" ? "crossed" : "market")] })),
   }) + (btn ? `<div class="more-wrap">${btn}</div>` : "");
 }
 
@@ -74,7 +74,7 @@ function leaders(list) {
       const score = l.score ?? l.score_6_1;
       return {
         cls: l.in_book ? "pv-held" : "",
-        cells: [esc(l.rank), namedHtml(l.symbol), `<span class="${dir(score)}">${fSgnPct(score, 0)}</span>`,
+        cells: [esc(l.rank), namedHtml(l.symbol), fold(`<span class="${dir(score)}">${fSgnPct(score, 0)}</span>`, [l.in_book ? "held" : "", isNum(l.high_52w) ? `${fPct(l.high_52w, 0)} of high` : ""].filter(Boolean).join(", ")),
           `<span class="pv-hibar" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, (l.high_52w ?? 0) * 100))}%"></i></span> ${isNum(l.high_52w) ? fPct(l.high_52w, 0) : "–"}`,
           l.in_book ? '<span class="tagb">held</span>' : ""],
       };
