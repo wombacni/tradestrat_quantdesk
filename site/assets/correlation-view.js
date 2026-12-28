@@ -4,6 +4,7 @@ import { $, esc, tip, fNum, thousands, none } from "./lab-kit.js";
 import { loadLab, corrModel } from "./lab-data.js";
 import { heatTable, bindHeat } from "./charts-lab.js";
 import { failed } from "./tiles.js";
+import { reveal } from "./reveal.js";
 
 const trunc = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 const info = (min) => `How closely two strategies' daily returns move together, on the days both have a return (blank: fewer than ${min} shared days). 1 means the same bet, 0 unrelated, below 0 opposite. Tap or hover a cell for the pair and the number of shared days.`;
@@ -39,9 +40,11 @@ async function open(el, _params, ctx) {
   if (m.empty) return;
   const wrap = $(".rv-matrix", el), read = $(".rv-pair", el);
   const show = (r, c) => { read.innerHTML = `<span>${readHtml(m, r, c)}</span>`; };
-  bindHeat(wrap, show, { signal: ctx.signal });
+  let ready = false; // the pair chosen at the start moves nothing
+  bindHeat(wrap, (r, c) => { show(r, c); if (ready) reveal(read, { from: wrap, back: "Back to matrix", signal: ctx.signal }); }, { signal: ctx.signal });
   // the most alike pair is chosen at the start, so that the readout says something
   if (m.hi) wrap.querySelector(`td[data-r="${m.order.indexOf(m.hi.a)}"][data-c="${m.order.indexOf(m.hi.b)}"]`)?.click();
+  ready = true;
   wrap.addEventListener("mouseover", (e) => { const td = e.target.closest("td[data-r]"); if (td) show(+td.dataset.r, +td.dataset.c); }, { signal: ctx.signal });
 }
 

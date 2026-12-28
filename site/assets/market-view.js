@@ -9,6 +9,7 @@ import { linkedCharts, rangesChart, movesChart, normalChart, seriesChart, readAt
 import { viz, mountViz } from "./viz.js";
 import { tickerHtml } from "./tickers.js";
 import { failed } from "./tiles.js";
+import { reveal } from "./reveal.js";
 
 const RANGE_INFO = "Grey bands: 20-day average ±1σ and ±2σ (Bollinger). Shaded cone to the right: where price should stay over the next month with 68% (inner) and 95% (outer) probability, based on today's volatility.";
 const MOVES_INFO = "Each bar is that day's move divided by the normal daily move at the time. Blue bars are beyond 2× normal: about 1 day in 20 if markets behaved normally.";
@@ -246,6 +247,7 @@ function bindSector(el, m, item, signal) {
   buttons.forEach((b) => b.addEventListener("click", () => {
     buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     put(el, "sector", sectorSentence(m, item.key, b.dataset.rel));
+    reveal($('[data-v="sector"]', el), { from: b, signal });
   }, { signal }));
 }
 

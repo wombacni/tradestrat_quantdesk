@@ -85,8 +85,8 @@ function parse(hash) {
   if (a === "s") return { redirect: b ? `#/research/s/${parts.slice(1).map(enc).join("/")}` : "#/research" };
   if (a === "history") return { redirect: "#/research/log" };
   if (BOARDS.includes(a) && parts.length === 1) return { board: a };
-  // a book has one page: anything behind its id leads there
-  if (a === "paper" && b !== "compare" && parts.length > 2) return { redirect: `#/paper/${enc(b)}` };
+  // a book has one page: anything behind its id leads there (our own account has tabs and books of its own)
+  if (a === "paper" && b !== "compare" && b !== "desk" && parts.length > 2) return { redirect: `#/paper/${enc(b)}` };
   if (findView(hash)) return { view: hash, board: BOARDS.includes(a) ? a : "desk" };
   return null;
 }
@@ -188,8 +188,9 @@ function showBoard(id, animate) {
   if (!boards.has(id)) return;
   boardShown();
   const b = makeBoard(id);
-  boards.forEach((x, k) => { if (x.wrap) x.wrap.hidden = k !== id; });
-  b.wrap.classList.remove("b-warm");
+  // a board beside this one stays laid out: moving in or out with a swipe, or parked for the next (swipe.js)
+  boards.forEach((x, k) => { if (x.wrap) x.wrap.hidden = k !== id && !x.wrap.matches(".b-side, .b-park"); });
+  b.wrap.classList.remove("b-warm", "b-park", "b-rest");
   setNav(id);
   clearTimeout(arriveTimer);
   boards.forEach((x) => x.root?.classList.remove("arrive"));
@@ -235,7 +236,7 @@ function stopView() {
   current = null;
 }
 
-function renderView(hash, { dir = 0, title = "" } = {}) {
+function renderView(hash, { dir = 0, title = "", growing = false } = {}) {
   stopView();
   const found = findView(hash);
   const el = panelContent({ dir, canBack: S.s.length > 1, title });
@@ -267,6 +268,9 @@ function renderView(hash, { dir = 0, title = "" } = {}) {
   };
   // not awaited: the panel opens while the data is still on its way
   (async () => {
+    // a panel that is growing sets off first; it runs on its own while the view is drawn
+    if (growing) await new Promise((go) => { requestAnimationFrame(() => setTimeout(go)); setTimeout(go, 120); });
+    if (ctrl.signal.aborted) return;
     const opening = found.view.open(el, found.params, ctx);
     mountViz(el);
     const handle = await opening;
@@ -300,7 +304,7 @@ function apply(next, { instant = false } = {}) {
     originHash = top;
     scrolls[S.b] = scrollY;
     showPanel(from, { instant });
-    renderView(top, { title: from?.querySelector(".tt, .nm")?.textContent.trim() || "" });
+    renderView(top, { title: from?.querySelector(".tt, .nm")?.textContent.trim() || "", growing: !instant && !calm() });
   } else if (a && !b) {
     stopView();
     const to = origin?.isConnected ? origin : findOrigin(prev.s[0]);

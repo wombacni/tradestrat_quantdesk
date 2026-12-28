@@ -65,7 +65,7 @@
 .d-close .rb .viz { position: absolute; inset: 0; }
 .d-close .nm { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
 .d-close .nm > span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.d-close .nm small, .d-close .n small { flex: none; font: 500 10.5px var(--sans); letter-spacing: 0; color: var(--sec); }
+.d-close .nm small, .d-close .n small { flex: none; font: 500 11px var(--sans); letter-spacing: 0; color: var(--sec); }
 .d-close .n small { margin-right: 4px; }
 
 /* trading hours */

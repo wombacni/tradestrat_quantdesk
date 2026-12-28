@@ -61,11 +61,12 @@
 }
 .sd-chips { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; align-items: center; }
 .sd-pc { display: inline-block; max-width: 100%; padding: 2px 7px; border-radius: 6px; background: var(--press); font: 400 12px var(--mono); overflow-wrap: anywhere; }
+@media (pointer: coarse) { button.sd-pc::after { inset: -12px -4px; } }
 .sd-pc em { font-style: normal; color: var(--sec); margin-right: 4px; }
 .sd-pc.chg, .sd-pc.best { color: var(--note); }
 .sd-pc.live { color: var(--up); }
 .sd-chips .tipb { min-height: 28px; }
-.sd-chips .tipb::after { inset: -4px -2px; } /* a dense grid: neighbours keep their taps */
+.sd-chips .tipb::after { inset: -6px -2px; } /* a dense grid: neighbours keep their taps */
 
 /* ---------------------------------------------------------------- sensitivity and deflated Sharpe */
 .sd-tools { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 10px; }
@@ -145,6 +146,7 @@
 .sd-kvl dt { font-size: 13px; color: var(--sec); }
 .sd-kvl dd { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
 @media (min-width: 1080px) { .sd-kvl > div { grid-template-columns: 130px minmax(0, 1fr); } }
+@media (max-width: 759px) { pre.sd-code { white-space: pre-wrap; overflow-wrap: anywhere; } }
 .sd-code { max-width: 100%; max-height: 360px; overflow: auto; margin-bottom: 8px; padding: 12px; border-radius: 12px; background: var(--press); font: 400 12.5px/1.5 var(--mono); }
 
 /* ---------------------------------------------------------------- live build */
@@ -191,7 +193,7 @@ button.sd-row[aria-pressed="true"], .sd-row.sel { background: var(--press); bord
 .sd-pb { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--press); font: 400 12px/1.4 var(--sans); color: var(--sec); }
 .sd-pb.in { color: var(--up); }
 .sd-pb.go, .sd-pb.armed { color: var(--note); }
-.sd-rz { display: block; width: 100%; padding: 4px 0; }
+.sd-rz { display: block; width: 100%; padding: 5px 0; }
 .sd-zone { position: relative; display: block; height: 6px; border-radius: 3px; background: var(--press); }
 .sd-zone b { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--faint); }
 .sd-zone i { position: absolute; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--text); }
@@ -230,3 +232,11 @@ button.sd-row[aria-pressed="true"], .sd-row.sel { background: var(--press); bord
 .sd-heat td { min-width: 36px; padding: 6px 2px; border-radius: 4px; text-align: center; }
 .sd-heat .stick1 { position: sticky; left: 0; z-index: 1; min-width: 38px; background: var(--hm-bg, var(--surface)); text-align: left; }
 .sd-heat .sd-year { font-weight: 640; }
+/* a phone: each year in two rows of six, as the monthly returns of a record (charts-lab.css, .mh) */
+@media (max-width: 759px) {
+  .sd-heat, .sd-heat :is(thead, tbody) { display: block; }
+  .sd-heat tr { display: grid; grid-template-columns: 38px repeat(6, minmax(0, 1fr)) 46px; gap: 2px; margin-bottom: 7px; }
+  .sd-heat td { min-width: 0; }
+  .sd-heat tr > :first-child { grid-column: 1; grid-row: 1 / 3; align-self: center; position: static; }
+  .sd-heat tr > :last-child { grid-column: 8; grid-row: 1 / 3; display: grid; place-items: center; }
+}

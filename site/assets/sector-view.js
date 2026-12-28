@@ -11,6 +11,8 @@ import {
   sectorLine, shownSpan, rebase, levels, times2, spanTable, ownRow, howSized,
 } from "./radar-data.js";
 import { pricesHtml, drawPrices } from "./stock-view.js";
+import { reveal } from "./reveal.js";
+import { swipeTabs } from "./swipe-tabs.js";
 
 const FIVE_MKT = "1D, 1W, 1M, 3M and 1Y are 1, 5, 21, 63 and 252 trading days. Returns include dividends. “Rose” is the share of stocks with a gain, “beat the index” the share that did better than the S&amp;P 500 fund.";
 const FIVE_SEC = `1D, 1W, 1M, 3M and 1Y are 1, 5, 21, 63 and 252 trading days. Returns include dividends. Differences and own moves are in percentage points. ${howSized("the market")}`;
@@ -150,7 +152,10 @@ export function tableHtml(idx, sec, file, tab, h) {
     const on = sort?.key === key;
     return `<span role="columnheader" class="${cls}" aria-sort="${on ? (sort.dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-sort="${key}">${label}<em aria-hidden="true">${on ? (sort.dir > 0 ? "↑" : "↓") : ""}</em></button></span>`;
   };
-  const head = `<div role="row" class="rd-tr rd-th">${th("nm", "Stock", "c-nm")}<span role="columnheader" class="c-line">vs ${lineVs}</span>${HZL.map((l, i) => th(String(i), l, `c-h${i === h ? " cur" : ""}`)).join("")}${th("rv", "Volume", "c-rv")}${th("volp", "Volatility", "c-vol")}<span role="columnheader" class="c-why">Why listed</span></div>`;
+  // a phone shows the name, the line, the chosen time span and one more: what it is sorted by, else the volume
+  const more1 = sort && sort.key !== "nm" && sort.key !== String(h) ? sort.key : "rv";
+  const ex = (key) => (key === more1 ? " ex" : "");
+  const head = `<div role="row" class="rd-tr rd-th">${th("nm", "Stock", "c-nm")}<span role="columnheader" class="c-line">vs ${lineVs}</span>${HZL.map((l, i) => th(String(i), l, `c-h${i === h ? " cur" : ""}${ex(String(i))}`)).join("")}${th("rv", "Volume", `c-rv${ex("rv")}`)}${th("volp", "Volatility", `c-vol${ex("volp")}`)}<span role="columnheader" class="c-why">Why listed</span></div>`;
   const body = rows.map((r, k) => {
     const cut = capCls(k, CAP, CAP_PHONE);
     const b = baseOf(idx, sec, file, r), z = zOf(sec, r);
@@ -158,9 +163,9 @@ export function tableHtml(idx, sec, file, tab, h) {
     return `<div role="row" class="rd-tr${cut ? ` ${cut}` : ""}" data-grp="rd-list">
       <span role="cell" class="c-nm"><a href="${stockHref(r.t)}">${esc(r.n)}</a><span class="rd-sub">${tickerHtml(r.t, { cls: "rd-tk mono" })}${tags.map((t) => `<span class="rd-tag">${esc(t)}</span>`).join("")}</span></span>
       <span role="cell" class="c-line">${miniLine(relLine(idx, sec, file, r, h))}</span>
-      ${HZL.map((l, i) => { const v = less(r.ret[i], b[i]); return `<span role="cell" class="mono c-h${i === h ? " cur" : ""} ${far(z[i]) ? "note" : dir(v)}">${pts(v)}${far(z[i]) ? '<span class="sr"> unusual</span>' : ""}</span>`; }).join("")}
-      <span role="cell" class="mono c-rv${r.rv >= FAR ? " note" : ""}">${r.rv == null ? "–" : `${r.rv.toFixed(1)}×`}</span>
-      <span role="cell" class="c-vol">${r.volp == null ? '<span class="mono sec">–</span>' : `${gauge(r.volp)}<span class="rd-vp mono" aria-hidden="true">percentile ${Math.round(r.volp * 100)}</span>`}</span>
+      ${HZL.map((l, i) => { const v = less(r.ret[i], b[i]); return `<span role="cell" class="mono c-h${i === h ? " cur" : ""}${ex(String(i))} ${far(z[i]) ? "note" : dir(v)}">${pts(v)}${far(z[i]) ? '<span class="sr"> unusual</span>' : ""}</span>`; }).join("")}
+      <span role="cell" class="mono c-rv${ex("rv")}${r.rv >= FAR ? " note" : ""}">${r.rv == null ? "–" : `${r.rv.toFixed(1)}×`}</span>
+      <span role="cell" class="c-vol${ex("volp")}">${r.volp == null ? '<span class="mono sec">–</span>' : `${gauge(r.volp)}<span class="rd-vp mono" aria-hidden="true">percentile ${Math.round(r.volp * 100)}</span>`}</span>
       <span role="cell" class="c-why${why || tags.length ? "" : " none-why"}">${tags.length ? `<span class="rd-wt">${esc(tags.join(" · "))}${why ? " · " : ""}</span>` : ""}<span>${esc(why)}</span></span></div>`;
   }).join("");
   const label = `${sec.name}: ${tab}`;
@@ -191,11 +196,11 @@ export function sectorViewHtml(idx, sec, file, tab) {
       ${block("rd-i-scat", "Short against long", seg("rd-scat", [["sector", isMkt ? "own sector" : "sector"], ["market", "market"]], scatPick, "Compare against", "rd-scat"), SCAT_INFO, '<div class="readout" data-v="dot" aria-live="polite"></div><div class="rd-plot" data-v="scatter"></div><p class="sr" data-v="scattext"></p>')}
     </div>
     <section class="rd-block rd-list" aria-label="Stocks">
-      <div class="rd-ctl">${seg("rd-tab", LTABS, tab, "Which stocks", "rd-wide")}${seg("rd-vs", [["sector", "against sector"], ["market", "against market"]], state[vsKey(sec)], "Compare against", "rd-wide")}</div>
+      <div class="rd-ctl">${seg("rd-tab", LTABS, tab, "Which stocks", "rd-wide", true)}${seg("rd-vs", [["sector", "against sector"], ["market", "against market"]], state[vsKey(sec)], "Compare against", "rd-wide")}</div>
       <div class="rd-lnote">${infoButton("rd-i-list", "How to read this list", "How to read this list")}
         <span class="rd-sel"><select id="rd-sort" aria-label="Order of the list"><option value="">As listed</option>${HZL.map((l, i) => `<option value="${i}">By ${l}</option>`).join("")}<option value="rv">By volume</option><option value="volp">By volatility</option><option value="nm">By name</option></select></span></div>
       <div class="info" id="rd-i-list"><p data-v="note">${esc(listNote(idx, sec, tab, state.h))}</p>${LIST_COLUMNS}</div>
-      <div data-v="table">${tableHtml(idx, sec, file, tab, state.h)}</div>
+      <div data-v="table" data-swipe-body>${tableHtml(idx, sec, file, tab, state.h)}</div>
     </section>`;
 }
 
@@ -243,7 +248,7 @@ function show(el, idx, sec, file, tab, ctx, signal, go) {
     read(null);
     plot = scatterChart(box, d.points, {
       quads: QUADS, xLabel: `3 months vs ${d.against}, points →`, yLabel: `1 week vs ${d.against}, points ↑`,
-      fmt: (v) => signed(v, 0), hit: d.many ? 7 : 17, label: d.text, signal, onSelect: read,
+      fmt: (v) => signed(v, 0), hit: d.many ? 7 : 17, label: d.text, signal, onSelect: (p) => { read(p); if (p) reveal($("dot"), { from: box, signal }); },
       onOpen: (p) => openView(stockHref(p.stock.t)),
     });
     $("scattext").textContent = d.text;
@@ -276,6 +281,7 @@ function show(el, idx, sec, file, tab, ctx, signal, go) {
 
   bindSeg(el, "rd-hz", (k) => { state.h = +k; redraw(); }, signal);
   bindSeg(el, "rd-tab", (k) => { tab = k; state.sort = null; links(); table(); address(); }, signal);
+  swipeTabs(el, { signal });
   bindSeg(el, "rd-vs", (k) => { state[vsKey(sec)] = k; table(); }, signal);
   bindSeg(el, "rd-scat", (k) => { state.scat = scatPick = k; scatter(); }, signal);
   el.querySelector("#rd-sel").addEventListener("change", (e) => go(e.target.value, tab, true), { signal });

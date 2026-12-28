@@ -1,12 +1,14 @@
 // The live build of a strategy: the backtest of this build, signals by family, setup, research grid, returns.
 import { $$, esc, getJSON, pct, sgnPct, num, fix1, cls, clamp, capCls, more, tip } from "./util.js";
 import { icon } from "./icons.js";
+import { swipeTabs } from "./swipe-tabs.js";
 import { fmtDate, card, head, infoBtn, none, table, shortName } from "./lab-kit.js";
 import { loadLive, loadManifest, loadRuns, loadLab } from "./lab-data.js";
 import { tickerHtml, namedHtml, nameOf as fullName } from "./tickers.js";
 import { linesChart } from "./charts.js";
 import { fullTable, fPrice } from "./full-table.js";
 import { pointsChart, heatStyle, readoutHtml } from "./charts-lab.js";
+import { reveal } from "./reveal.js";
 
 const REPO = "https://github.com/wombacni/tradestrat_quantdesk";
 export const STABS = [["perf", "Performance"], ["signals", "Signals"], ["setup", "Setup"], ["research", "Research"], ["returns", "Returns"], ["full", "Full history"]];
@@ -77,6 +79,7 @@ export async function renderLive(root, id, sub, { signal, onSub } = {}) {
   if (signal?.aborted) return;
   if (!d) { root.innerHTML = none(NO_DATA); return; }
   content(root, d, man, sub, { signal, onSub });
+  swipeTabs(root, { signal });
 }
 
 /** The page of one live file; also what the Node checks render. */
@@ -92,8 +95,8 @@ export function content(root, d, man, sub, { signal, onSub } = {}) {
       stat("Max drawdown", pct(m.max_drawdown), `Calmar ${num(m.calmar)}`, { klass: "down" }),
       stat("Volatility", pct(m.vol), `in the market ${pct(m.time_in_market, 0)} of the time`),
     ), { meta: `${fmtDate(m.start)} – ${fmtDate(m.end)}`, info: `This strategy replayed over this build's data, after ${d.cost_bps} bps costs per unit of turnover. It is a simulation on the data the strategy was designed on, not an out-of-sample test: for that, see the research record. CAGR = average yearly growth; Sharpe ratio = return per unit of risk, here with no T-bill rate taken off, so not comparable with the figures above; max drawdown = the worst fall from a peak.` })}
-    <div class="pills sd-subs" role="group" aria-label="Live build">${tabs.map(([k, l]) => `<button type="button" class="pill" data-k="${k}" aria-pressed="${k === cur}">${l}</button>`).join("")}</div>
-    <div class="sd-body"></div>
+    <div class="pills sd-subs" data-swipe-tabs role="group" aria-label="Live build">${tabs.map(([k, l]) => `<button type="button" class="pill" data-k="${k}" aria-pressed="${k === cur}">${l}</button>`).join("")}</div>
+    <div class="sd-body" data-swipe-body></div>
   </div>`;
   const body = root.querySelector(".sd-body");
   let ctrl = null;
@@ -428,7 +431,7 @@ function research(root, d, man, signal) {
   }));
   const start = rs.trials.indexOf(best);
   if (start >= 0) out.innerHTML = read(rs.trials[start]);
-  pointsChart(root.querySelector(".sd-sq"), { points, diag: true, diagLabel: "OOS = IS", xFmt: axis, yFmt: axis, xLabel: "in-sample Sharpe →", yLabel: "out-of-sample Sharpe ↑", selected: start >= 0 ? start : null, onSelect: (p) => { if (p) out.innerHTML = read(rs.trials[p.id]); }, label: "In-sample against out-of-sample Sharpe", signal });
+  pointsChart(root.querySelector(".sd-sq"), { points, diag: true, diagLabel: "OOS = IS", xFmt: axis, yFmt: axis, xLabel: "in-sample Sharpe →", yLabel: "out-of-sample Sharpe ↑", selected: start >= 0 ? start : null, onSelect: (p) => { if (p) { out.innerHTML = read(rs.trials[p.id]); reveal(out, { from: root.querySelector(".sd-sq"), signal }); } }, label: "In-sample against out-of-sample Sharpe", signal });
 }
 
 // ------------------------------------------------------------------ returns and positions

@@ -3,6 +3,7 @@ import { registerView } from "./router.js";
 import { esc } from "./util.js";
 import { icon } from "./icons.js";
 import { tickerHtml } from "./tickers.js";
+import { swipeTabs } from "./swipe-tabs.js";
 import {
   HZ, HZL, state, pts, chg, whole, dir, less, day, over, sectorHref, stockHref, loadIndex, synthTag, infoButton, seg, bindSeg,
   hzItems, noneHtml, closeNote, sectorsLine, reasonText, chanceText,
@@ -101,8 +102,8 @@ export function sectorsHtml(idx, first) {
       </section>
       <section class="rd-block rd-outp" aria-labelledby="rd-out-h">
         <div class="rd-h"><h3 id="rd-out-h">Outliers</h3>${idx.stale ? `<span class="rd-stale">data of ${day(idx.asof)}</span>` : ""}<a class="rd-all" href="${sectorHref("market")}">Whole market${icon("arrow", 14)}</a></div>
-        <div class="rd-ctl">${seg("rd-outt", [["unusual", "Unusual"], ["leaders", "Leaders"], ["laggards", "Laggards"]], state.out, "Which stocks", "rd-wide")}<span class="rd-vs">vs S&amp;P 500</span></div>
-        <ul class="rd-orows" data-v="out" role="list">${outlierRows(idx, state.h, state.out)}</ul>
+        <div class="rd-ctl">${seg("rd-outt", [["unusual", "Unusual"], ["leaders", "Leaders"], ["laggards", "Laggards"]], state.out, "Which stocks", "rd-wide", true)}<span class="rd-vs">vs S&amp;P 500</span></div>
+        <ul class="rd-orows" data-v="out" data-swipe-body role="list">${outlierRows(idx, state.h, state.out)}</ul>
         <p class="rd-chance" data-v="chance">${chanceHtml(idx, state.h)}</p>
       </section>
     </div>`;
@@ -130,6 +131,7 @@ async function open(el, { outliers }, ctx) {
   bindSeg(el, "rd-hz", (k) => { state.h = +k; sectors(); others(); }, ctx.signal);
   bindSeg(el, "rd-mode", (k) => { state.abs = k === "abs"; sectors(); }, ctx.signal);
   bindSeg(el, "rd-outt", (k) => { state.out = k; others(); }, ctx.signal);
+  swipeTabs(el, { signal: ctx.signal });
 }
 
 export function initSectors() {

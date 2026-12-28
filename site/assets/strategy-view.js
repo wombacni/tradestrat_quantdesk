@@ -3,6 +3,7 @@
 import { registerView } from "./router.js";
 import { esc, clamp, tip } from "./util.js";
 import { mountViz } from "./viz.js";
+import { swipeTabs, tabDeck } from "./swipe-tabs.js";
 import { failed } from "./tiles.js";
 import {
   isNum, fNum, fSg, fPct, fSgnPct, dir, dLong, yr, thousands, VLABEL, famLabel, shortName,
@@ -265,8 +266,8 @@ function frame(el, t, { id, rest, rows, live }, ctx) {
       ${base ? `<div class="sv-base">${base}</div>` : ""}
       <div class="sv-foots">${foots}</div>
     </section>
-    <div class="pills sv-tabs" role="group" aria-label="Sections">${TABS.map(([k, l]) => `<button type="button" class="pill" data-k="${k}" aria-pressed="${k === cur}">${l}</button>`).join("")}</div>
-    <div class="sv-body"></div>
+    <div class="pills sv-tabs" data-swipe-tabs role="group" aria-label="Sections">${TABS.map(([k, l]) => `<button type="button" class="pill" data-k="${k}" aria-pressed="${k === cur}">${l}</button>`).join("")}</div>
+    <div class="sv-body" data-swipe-body></div>
   </div>`;
 
   const root = el.querySelector(".sv-view");
@@ -294,26 +295,19 @@ function frame(el, t, { id, rest, rows, live }, ctx) {
     ctx.signal.addEventListener("abort", () => ro.disconnect(), { once: true });
   }
 
-  // each tab has its own signal: its charts and listeners end when it is replaced
-  let tabCtl = null;
-  ctx.signal.addEventListener("abort", () => tabCtl?.abort(), { once: true });
-  const drawTab = () => {
-    tabCtl?.abort();
-    tabCtl = new AbortController();
-    const box = document.createElement("div");
-    box.className = "sv-tab";
-    body.replaceChildren(box);
-    const signal = tabCtl.signal;
+  // a tab is drawn once and kept, so that its neighbour can come in under a finger; each has its own signal
+  const deck = tabDeck(body, TABS.map(([k]) => k), (box, tab, signal) => {
+    box.classList.add("sv-tab");
     const c = { P: P(), pk, bmName, info, id, live, sub, signal, ctx, go };
     try {
-      if (cur === "live") renderLive(box, id, sub || "perf", { signal, onSub: (s) => { sub = s; ctx.replace(address()); } })?.catch((e) => console.error(e));
-      else RENDER[cur](box, t, c);
+      if (tab === "live") renderLive(box, id, sub || "perf", { signal, onSub: (s) => { sub = s; ctx.replace(address()); } })?.catch((e) => console.error(e));
+      else RENDER[tab](box, t, c);
       mountViz(box);
     } catch (e) {
       console.error(e);
       box.innerHTML = failed("Could not load this view.");
     }
-  };
+  }, { signal: ctx.signal });
   /** Another tab, without the page moving: what is above the pills is unchanged, and the body keeps its room. */
   const hold = () => {
     const pane = el.closest("#pbody");
@@ -321,19 +315,16 @@ function frame(el, t, { id, rest, rows, live }, ctx) {
   };
   const press = () => {
     pills.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === cur)));
-    const on = pills.querySelector('[aria-pressed="true"]');
-    if (!on) return;
-    const a = on.getBoundingClientRect(), z = pills.getBoundingClientRect();
-    if (a.left < z.left || a.right > z.right) pills.scrollLeft += a.left - z.left - 20;
   };
   function go(tab, to = "") {
-    if (!TABS.some(([k]) => k === tab) || (tab === cur && to === sub)) return;
+    if (!TABS.some(([k]) => k === tab) || (tab === cur && (!to || to === sub))) return;
     cur = tab;
-    sub = to;
+    // the live build keeps its own part; a link to another part draws it again
+    if (tab === "live" && to && to !== sub) { sub = to; deck.drop("live"); }
     ctx.replace(address());
     hold();
     press();
-    drawTab();
+    deck.show(cur);
   }
 
   pills.addEventListener("click", (e) => {
@@ -346,11 +337,13 @@ function frame(el, t, { id, rest, rows, live }, ctx) {
     pk = periodPick[id] = b.dataset.k;
     root.querySelectorAll(".sv-period button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     drawFigs();
-    if (["overview", "returns", "risk"].includes(cur)) { hold(); drawTab(); }
+    hold();
+    deck.drop("overview", "returns", "risk"); // the tabs that show the chosen period
+    deck.show(cur);
   }, { signal: ctx.signal });
 
-  drawTab();
-  requestAnimationFrame(() => { if (!ctx.signal.aborted) press(); });
+  deck.show(cur);
+  swipeTabs(el, { signal: ctx.signal, deck }); // it also keeps the chosen tab in sight on the bar
 }
 
 export function initStrategy() {

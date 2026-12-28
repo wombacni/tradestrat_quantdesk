@@ -61,7 +61,7 @@
   .mk-seg { flex: none; }
   .mk-seg .seg { width: 340px; }
 }
-.mk-table { display: flex; flex-direction: column; gap: 4px; }
+.mk-table, .mk-table > .st-page { display: flex; flex-direction: column; gap: 4px; }
 .mk-row { grid-template-columns: minmax(0, 1fr) 70px 62px 56px 34px; column-gap: 8px; }
 .mk-row.mk-sec { grid-template-columns: minmax(0, 1fr) 68px 72px 62px; }
 .lrow.mk-row > .n { font-size: 13px; }

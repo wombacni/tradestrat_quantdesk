@@ -1,5 +1,6 @@
 // Shared helpers: data loading, number formats, and the one explanation sheet / popover of the site.
 import { icon } from "./icons.js";
+import { fly, pullDown, shuts, spring } from "./gesture.js";
 
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -171,58 +172,44 @@ let pop = null, scrim = null, cur = null; // cur: { anchor, sheet, hover }
 let hideTimer = 0, hoverTimer = 0, leaveTimer = 0, placeFrame = 0, wired = false;
 let eatClick = 0; // a finger that only closes a small box must not open what lies under it
 
-/** Swipe a bottom sheet down by its handle to close it (a tap on a .grab / .ipop-grab handle closes too). */
-export function bindSheetDrag(sheetEl, close, handleSelector = ".grab") {
-  let y0 = null, dy = 0, v = 0, lastY = 0, lastT = 0, onGrip = false;
-  sheetEl.addEventListener("pointerdown", (e) => {
-    const h = e.target.closest(handleSelector);
-    if (!h || !sheetEl.contains(h) || e.button > 0) return;
-    if (e.target.closest("button:not(.grab, .ipop-grab), a, input, select")) return;
-    if (sheetEl.getBoundingClientRect().bottom < innerHeight - 2) return; // a popover, not a sheet
-    onGrip = !!e.target.closest(".grab, .ipop-grab");
-    y0 = lastY = e.clientY; lastT = e.timeStamp; dy = 0; v = 0;
-    sheetEl.setPointerCapture?.(e.pointerId);
-    sheetEl.style.transition = "none";
+/**
+ * A bottom sheet closes by a downward pull from anywhere on it, once its text stands at the top; a tap on the
+ * handle closes too. `shown()` says whether it is a sheet now (and not a box beside its trigger). The page behind
+ * stays where it is: no overflow or position change (both jump on iOS), only its touch moves are cancelled.
+ */
+export function bindSheetDrag(sheetEl, close, { shown = () => true, grip = ".grab", veil = null } = {}) {
+  let tall = 1, d0 = 0, flight = null;
+  const pose = (d) => ({ transform: `translate3d(0, ${d}px, 0)` });
+  const place = (d) => { d0 = d; sheetEl.style.transform = pose(d).transform; if (veil) veil.style.opacity = String(1 - Math.min(1, d / tall)); };
+  const free = () => { flight = null; sheetEl.style.transition = sheetEl.style.transform = ""; if (veil) veil.style.transition = veil.style.opacity = ""; };
+  pullDown(sheetEl, {
+    on: () => shown(),
+    hold() {
+      if (!flight) return null;
+      const d = flight.now().x;
+      flight.stop();
+      flight = null;
+      place(d);
+      return d;
+    },
+    start() {
+      tall = sheetEl.offsetHeight || 1;
+      sheetEl.style.transition = "none";
+      if (veil) veil.style.transition = "none";
+    },
+    move: place,
+    release(d, v) {
+      if (shuts(d, v, tall)) { // slides on from here, at the speed of the finger
+        const s = spring(d, tall * 1.05, v), out = () => { place(tall * 1.05); void sheetEl.offsetWidth; close(); free(); };
+        if (calm()) return out();
+        flight = null;
+        sheetEl.style.pointerEvents = "none";
+        fly([{ el: sheetEl, pose }, ...(veil ? [{ el: veil, pose: (x) => ({ opacity: String(1 - Math.min(1, x / tall)) }) }] : [])], s, () => { sheetEl.style.pointerEvents = ""; out(); });
+      } else if (calm()) free();
+      else flight = fly([{ el: sheetEl, pose }], spring(d0, 0, v), free);
+    },
   });
-  sheetEl.addEventListener("pointermove", (e) => {
-    if (y0 == null) return;
-    const dt = e.timeStamp - lastT;
-    if (dt > 0) v = (e.clientY - lastY) / dt;
-    lastY = e.clientY; lastT = e.timeStamp;
-    dy = Math.max(0, e.clientY - y0);
-    sheetEl.style.transform = `translateY(${dy}px)`;
-  });
-  const end = (e) => {
-    if (y0 == null) return;
-    y0 = null;
-    sheetEl.style.transition = "";
-    const tapped = e.type === "pointerup" && onGrip && dy < 6;
-    const flick = e.type === "pointerup" && v > 0.5 && dy > 14 && e.timeStamp - lastT < 90;
-    const far = e.type === "pointerup" && dy > 70;
-    if (tapped || flick || far) close();
-    sheetEl.style.transform = ""; // springs back, or slides on from here when it was closed
-  };
-  sheetEl.addEventListener("pointerup", end);
-  sheetEl.addEventListener("pointercancel", end);
-}
-
-// The page behind a sheet stays where it is: no overflow or position change (both jump on iOS), only the
-// touch moves that would reach it are cancelled.
-function holdPage(el) {
-  let x = 0, y = 0;
-  el.addEventListener("touchstart", (e) => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
-  el.addEventListener("touchmove", (e) => {
-    if (!cur?.sheet || e.touches.length > 1) return;
-    const dx = e.touches[0].clientX - x, dy = e.touches[0].clientY - y;
-    x += dx; y += dy;
-    const body = e.target.closest?.(".ipop-b");
-    if (body && Math.abs(dx) > Math.abs(dy)) {
-      for (let n = e.target; n && n !== pop; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 1) return;
-    }
-    const scrolls = body && body.scrollHeight > body.clientHeight + 1 && (dy > 0 ? body.scrollTop > 0 : body.scrollTop + body.clientHeight < body.scrollHeight - 1);
-    if (!scrolls && e.cancelable) e.preventDefault();
-  }, { passive: false });
-  el.addEventListener("wheel", (e) => { if (cur?.sheet && !e.target.closest?.(".ipop-b")) e.preventDefault(); }, { passive: false });
+  sheetEl.addEventListener("click", (e) => { if (e.target.closest(grip) && shown()) close(); });
 }
 
 function build() {
@@ -241,9 +228,9 @@ function build() {
   document.body.append(scrim, pop);
   pop.querySelector(".ipop-x").addEventListener("click", () => closeInfo());
   scrim.addEventListener("click", () => closeInfo()); // not on pointerdown: the tap would fall through to the page
-  bindSheetDrag(pop, () => closeInfo(), ".ipop-grab, .ipop-h");
-  holdPage(pop);
-  holdPage(scrim);
+  bindSheetDrag(pop, () => closeInfo(), { shown: () => !!cur?.sheet, grip: ".ipop-grab", veil: scrim });
+  pullDown(scrim, {});
+  for (const el of [pop, scrim]) el.addEventListener("wheel", (e) => { if (cur?.sheet && !e.target.closest?.(".ipop-b")) e.preventDefault(); }, { passive: false });
   pop.addEventListener("pointerenter", () => clearTimeout(leaveTimer));
   pop.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !cur?.anchor?.contains(e.relatedTarget)) leaveSoon(); });
 }

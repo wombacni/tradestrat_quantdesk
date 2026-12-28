@@ -26,6 +26,8 @@ import { initPaperBoard } from "./paper-board.js";
 import { initPaperViews } from "./paper-view.js";
 import { initCompare } from "./compare.js";
 import { initBook } from "./book-view.js";
+import { initDeskAccount } from "./desk-account-view.js";
+import { initDeskTrade } from "./desk-account-trade.js";
 
 initInfo();
 initShell();
@@ -52,6 +54,8 @@ initCorrelation();
 initIdeas();
 initPaperBoard();
 initCompare();
+initDeskTrade();
+initDeskAccount();
 initPaperViews(); // before the book view, which takes every other #/paper/<x>
 initBook();
 startRouter();

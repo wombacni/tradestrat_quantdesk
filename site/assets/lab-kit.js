@@ -172,16 +172,27 @@ export function figStrip(id, items, cols = "", { cap = 0, notes = "" } = {}) {
   return `<div class="kfw" id="${id}"><div class="kfs ${cols}">${items.map(tile).join("")}</div>${btn ? `<div class="more-wrap kf-more">${btn}</div>` : ""}${notes ? disclose("Notes", notes, { cls: "kf-notes" }) : ""}</div>`;
 }
 
-/** A table with optional per-row explanation behind an (i). rows: [{cells: [html], info?, cls?, grp?}] */
-export function table({ head: cols, rows, cls = "", align = null }) {
+/**
+ * A table with optional per-row explanation behind an (i). rows: [{cells: [html], info?, cls?, grp?}]
+ * fold: how it fits a phone without scrolling sideways. { 4: 1 } puts column 4 in small type under column 1, its
+ * head under that head; { 5: [0, (html) => "ends " + html] } with words of its own (and no head); { 6: null }
+ * leaves a column to wider screens. Several under one column share its small line.
+ */
+export function table({ head: cols, rows, cls = "", align = null, fold = null }) {
   const al = (i) => (align ? align[i] : i === 0 ? "l" : "r");
+  const gone = (i) => (fold && i in fold ? " t-wide" : ""); // off the phone, as a column
+  const kids = cols.map((_, j) => Object.keys(fold || {}).filter((i) => fold[i] != null && [fold[i]].flat()[0] === j).map(Number));
+  const under = (cells, j, isHead) => {
+    const parts = kids[j].map((i) => { const say = Array.isArray(fold[i]) ? fold[i][1] : null; return !cells[i] || (isHead && say) ? "" : say ? say(cells[i]) : cells[i]; }).filter(Boolean);
+    return parts.length ? `<small class="t-un">${parts.map((x) => `<span>${x}</span>`).join(" · ")}</small>` : "";
+  };
   const cell = (r, c, i) => {
     const first = i ? "" : " stick1";
-    if (i || !r.info) return `<td class="t${al(i)}${first} ${i ? "n" : ""}">${c}</td>`;
+    if (i || !r.info) return `<td class="t${al(i)}${first}${gone(i)} ${i ? "n" : ""}">${c}${under(r.cells, i)}</td>`;
     const id = `rs-t${++seq}`;
-    return `<td class="t${al(i)}${first}">${c}${iButton(c, id)}<div class="info" id="${id}">${r.info}</div></td>`;
+    return `<td class="t${al(i)}${first}">${c}${iButton(c, id)}<div class="info" id="${id}">${r.info}</div>${under(r.cells, i)}</td>`;
   };
-  return `<div class="scroll-x tbw"><table class="tb ${cls}"><thead><tr>${cols.map((h, i) => `<th class="t${al(i)}${i ? "" : " stick1"}">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr class="${r.cls || ""}"${r.grp ? ` data-grp="${r.grp}"` : ""}>${r.cells.map((c, i) => cell(r, c, i)).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="scroll-x tbw"><table class="tb ${cls}${fold ? " t-fold" : ""}"><thead><tr>${cols.map((h, i) => `<th class="t${al(i)}${i ? "" : " stick1"}${gone(i)}">${h}${under(cols, i, true)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr class="${r.cls || ""}"${r.grp ? ` data-grp="${r.grp}"` : ""}>${r.cells.map((c, i) => cell(r, c, i)).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
 /** Strategy vs benchmark as two thin bars on one scale, around a zero line. */

@@ -7,6 +7,7 @@ import { tile, failed } from "./tiles.js";
 import { getJSON } from "./util.js";
 import { $, $$, esc, isNum, fPct, fSgnPct, dLong, dir, pill, auditTag, table, none, infoBtn, famLabel, VLABEL, TWO_JUDGMENTS } from "./lab-kit.js";
 import { linesChart } from "./charts.js";
+import { reveal } from "./reveal.js";
 
 export const MAX = 6;
 const PERIODS = { "1y": "Last 12 months", ytd: "Year to date" };
@@ -96,6 +97,7 @@ function tableHtml(d, period, chosen) {
   return table({
     cls: "cmp-tb",
     head: ["Strategy", "Return", "Volatility", "Largest loss", "Minus SPY", "Record ends"],
+    fold: { 2: 3, 4: 1, 5: [0, (end) => `ends ${end}`] },
     rows: chosen.map(({ s, slot }) => {
       const p = s.periods?.[period], why = missing(s, d, period);
       const note = [why || (s.daily ? "" : "no daily path: return from the record's figures"), s.tradable ? "" : "not tradable"].filter(Boolean).join(" · ");
@@ -206,6 +208,8 @@ async function open(el, params, ctx) {
     else if (picked.size < MAX) picked.set(id, [...Array(MAX).keys()].find((k) => ![...picked.values()].includes(k)));
     draw();
     address();
+    // several are picked in a row: the reader is asked, not moved
+    reveal($(".cmp-main", el), { from: list, back: "Back to the list", ask: `${picked.size} selected, see chart`, signal: ctx.signal });
   }, { signal: ctx.signal });
   $(".seg", el).addEventListener("click", (e) => {
     const b = e.target.closest("button[data-p]");

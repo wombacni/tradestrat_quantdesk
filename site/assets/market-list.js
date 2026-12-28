@@ -5,6 +5,7 @@ import { loadMarket, findMarket, srcMark } from "./market-data.js";
 import { leadCandidates, pickLead } from "./lead.js";
 import { px } from "./charts-markets.js";
 import { failed } from "./tiles.js";
+import { swipeTabs, tabDeck } from "./swipe-tabs.js";
 import { tickerHtml } from "./tickers.js";
 
 const SUB = { Equities: "index", Commodities: "futures", Sectors: "sector", "US ETFs": "fund", "Cross-asset": "fund", Style: "fund", Volatility: "volatility" };
@@ -105,18 +106,21 @@ async function open(el, params, ctx) {
     if (tab.sectors && known(WIN)) state.win = params.per;
     else if (!tab.sectors && tab.id !== "top" && known(PER)) state.per = params.per;
   }
-  el.innerHTML = `<div class="mk-top"><div class="pills mk-tabs" role="group" aria-label="Markets">${tabs.map((t) => `<button type="button" class="pill" data-tab="${t.id}" aria-pressed="${t === tab}">${t.label}${t.badge ? ` <span class="mk-badge mono">${t.badge}<span class="sr"> moves beyond twice a normal day</span></span>` : ""}</button>`).join("")}</div>
+  el.innerHTML = `<div class="mk-top"><div class="pills mk-tabs" data-swipe-tabs role="group" aria-label="Markets">${tabs.map((t) => `<button type="button" class="pill" data-tab="${t.id}" aria-pressed="${t === tab}">${t.label}${t.badge ? ` <span class="mk-badge mono">${t.badge}<span class="sr"> moves beyond twice a normal day</span></span>` : ""}</button>`).join("")}</div>
     <div class="mk-ctl"><div class="mk-seg"></div><button type="button" class="info-btn" data-info="mk-i-list" data-info-title="These figures" aria-label="Explain these figures">i</button><div class="info" id="mk-i-list">${INFO}</div></div></div>
-    <div class="mk-table"></div>`;
+    <div class="mk-table" data-swipe-body></div>`;
   const strip = $(".mk-tabs", el);
   edgeFade(strip);
 
+  // each tab is drawn once and kept, so that its neighbour can come in under a finger
+  const deck = tabDeck($(".mk-table", el), tabs.map((t) => t.id), (box, id) => {
+    const t = tabs.find((x) => x.id === id);
+    box.innerHTML = t.sectors ? sectorTable(t) : marketTable(t);
+  }, { signal: ctx.signal });
   const draw = () => {
     $$("[data-tab]", strip).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tab === tab.id)));
     $(".mk-seg", el).innerHTML = periodSeg(tab);
-    $(".mk-table", el).innerHTML = tab.sectors ? sectorTable(tab) : marketTable(tab);
-    const on = $('[aria-pressed="true"]', strip);
-    if (on && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = Math.max(0, on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2);
+    deck.show(tab.id);
   };
   const show = (t) => { tab = t; draw(); ctx.replace(address(tab)); };
 
@@ -126,6 +130,7 @@ async function open(el, params, ctx) {
     else if (p) {
       if (tab.sectors) state.win = p.dataset.per;
       else state.per = p.dataset.per;
+      deck.drop(); // the period is in every tab's figures
       show(tab);
       $(`[data-per="${p.dataset.per}"]`, el)?.focus({ preventScroll: true });
     }
@@ -141,6 +146,7 @@ async function open(el, params, ctx) {
     if (held) $('[aria-pressed="true"]', strip).focus({ preventScroll: true });
   }, { signal: ctx.signal });
   draw();
+  swipeTabs(el, { signal: ctx.signal, deck }); // it also keeps the chosen tab in sight on the bar
 }
 
 export function initMarketList() {

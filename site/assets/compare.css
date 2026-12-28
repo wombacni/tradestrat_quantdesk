@@ -40,6 +40,11 @@
 .cmp-row input { flex: none; width: 18px; height: 18px; accent-color: var(--text); }
 .cmp-row:has(input:checked) { background: var(--raised); box-shadow: inset 3px 0 0 var(--k); }
 .cmp-list li { --k: var(--line); }
+/* a phone reads the whole name: two lines rather than an ellipsis */
+@media (max-width: 759px) {
+  .cmp-row .cmp-nm { padding: 4px 0; }
+  .cmp-row .cmp-nm > span, .cmp-read span em { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; }
+}
 .cmp-row b { font-size: 12.5px; font-weight: 500; }
 @media (min-width: 1080px) {
   .cmp { grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: auto auto; column-gap: 20px; }
