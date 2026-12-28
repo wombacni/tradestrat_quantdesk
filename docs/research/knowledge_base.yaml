@@ -9718,8 +9718,11 @@ entries:
   failure_class: selection
   locked_read: none; US stocks and funds from 2022-01-03 unopened by the search
   trials: 1474
-  reopen_if: The owner's word on the draft; then the tests of its section 5, fixed together.
-  notes: 'Portfolio after about 300 screened ideas. Closest entries: portfolio_core, multi_premium, rb_core, risk_layer.'
+  reopen_if: The owner's word on the draft; then the tests of its section 5, fixed together. The filter on a European
+    small-company fund was read once (europe_smallcap_filter, AGAINST); a new test of it there needs months after November 2026.
+  notes: 'Portfolio after about 300 screened ideas. Closest entries: portfolio_core, multi_premium, rb_core, risk_layer.
+    Since 28 Dec 2026: the European half of portfolio 3 was tested on a real fund from 2022 and the filter did not help
+    (europe_smallcap_filter).'
   links:
     result: docs/research/lines/high_return/search/PORTFOLIO_DRAFT.md
     code: scripts/research/search/portfolio
@@ -9833,10 +9836,11 @@ entries:
   failure_class: selection
   locked_read: none
   trials: 301
-  reopen_if: The pre-registered test on European small-company funds (europe_smallcap_filter) adopts one form; or a large fall in years
-    nobody has read.
+  reopen_if: A large fall in years nobody has read. The test on a European small-company fund (europe_smallcap_filter, 2022 to
+    November 2026) adopted no form; European fund prices from 2022 are spent for filter questions.
   notes: 'Closest entries: search_portfolio (present filter, 10-month rule), turning_point_lev, risk_layer, ind_trend, idea_w2_08.
-    About 24 independent calendar windows hold all 291 large falls.'
+    About 24 independent calendar windows hold all 291 large falls.
+    Out of sample (europe_smallcap_filter, 28 Dec 2026): the rule''s pick page_hinkley failed (AGAINST), kalman was NOT SHOWN.'
   links:
     result: docs/research/lines/high_return/trend_toolkit/RESULTS.md
     code: scripts/nl/trend_toolkit
@@ -10464,7 +10468,8 @@ entries:
     look-backs, long less short or parts of Europe in this file on the read months.
   notes: 'Limits: published portfolios of an outside author (he sets companies, limits and dead names), dollars, before costs; no
     measurement of any country or of a book the owner could trade. Power stated before the read: 26%, 54% and 87% at a true 3, 5 and 8
-    points. The secondaries are reported only and carry no pass. Closest entries: idea_hr_europe_momentum, mom_div, search_de_stocks.'
+    points. The secondaries are reported only and carry no pass. Closest entries: idea_hr_europe_momentum, mom_div, search_de_stocks.
+    The note on the fund with the filter was tested on 28 Dec 2026 and did not hold (europe_smallcap_filter).'
   config: config/research/europe_momentum_oos.yaml
   links:
     prereg: docs/research/next-level/prereg/europe_momentum_oos.md
@@ -10475,5 +10480,59 @@ entries:
   - docs/research/next-level/results/europe_momentum_oos/RESULT.md
   - docs/research/next-level/results/europe_momentum_oos/result.json
   - docs/research/next-level/prereg/europe_momentum_oos.md
+  - docs/research/next-level/locked_reads.csv
+  - docs/research/next-level/registry.csv
+
+- id: europe_smallcap_filter
+  title: 'A real European small-company fund behind three market filters, one read from 2022: did the insurance work at a bearable price'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-28'
+  family: trend
+  asset_class: European stocks, one fund of smaller companies (Xtrackers MSCI Europe Small Cap, in euro)
+  horizon: weeks to months
+  idea: A market filter on the European market keeps a small-company fund out of a large part of its worst fall without giving up
+    too much growth. Three claims, one read; the present filter (pf_stagger S1) is primary, page_hinkley (the trend toolkit's pick
+    by its pre-fixed rule) second, kalman (named with hindsight) third.
+  reason: Trend filters cut the largest loss in many markets in development; the owner asked for faster forms beside the present one.
+  idea_source: Owner's orders of 28 Dec 2026; search_portfolio (present filter); trend_toolkit (page_hinkley, kalman)
+  data: 'ext/eu_funds: Yahoo daily closes of European funds through the desk''s provider (XXSC.DE fund, XMEU.DE signal, XEON.DE cash)'
+  period: 2022-01-03 to 2026-11-30 (1251 days)
+  data_read:
+  - ext/eu_funds, the European funds | 2008 to 2021-12-31 | development, seen data
+  - the same | 2022-01-01 to 2026-11-30 | locked, read once
+  result: 'Fund held +3.5% a year, largest loss -32.6%. Present filter +2.2%, -31.3% (0.96 of the fund''s loss); 2022 -23.8% against
+    -22.1%. page_hinkley -3.4%, -27.2%, invested 42%, every exit bought back higher. kalman -1.2%, -27.8% (0.85). Beside, no
+    verdict: 10-day against 50-day mean -4.1%, -23.6%, 13 exits; vote of seven tools -0.1%, -19.1% (0.59); plain 10-month rule
+    +0.5%, -19.5% (0.60). No form was better on both growth and loss than the same average share held constantly. Much the same
+    with the sister fund as signal, at double cost and on the other small-company fund lines.'
+  headline:
+    metric: points a year, present filter less the same average share held, after 25 bp, 2022-01 to 2026-11
+    value: -1.2
+    lo: -6.7
+    hi: 4.4
+  benchmark: The same fund held all the time; also the same average share held constantly
+  verdict: 'Primary (present filter) AGAINST: it insured next to nothing, or cost more than twice the bearable price. Second
+    (page_hinkley) AGAINST. Third (kalman) NOT SHOWN: neither shown nor refuted. By the plan the present filter on small-company
+    funds is closed, and page_hinkley is closed on these funds; no paper proposal follows'
+  failure_class: no_better_than_simpler
+  locked_read: 2022-01-01 to 2026-11-30, one read on 28 Dec 2026, on the owner's order (locked_reads.csv)
+  trials: 7
+  reopen_if: Months after November 2026. The prices of European funds from 2022 on are spent for filter questions, in every form,
+    also the other tools of the toolkit and other averages.
+  notes: 'Limits: one market and one fund of the claims; about five years with one large fall (2022) and no second one; the test
+    was not blind to the general course of 2022; the faster forms were chosen on development data to 2021; costs are assumptions,
+    tax not counted; not rebuilt by a second person. Tier C at most. Closest entries: search_portfolio, trend_toolkit,
+    europe_momentum_oos, turning_point_lev.'
+  config: config/research/europe_smallcap_filter.yaml
+  links:
+    prereg: docs/research/next-level/prereg/europe_smallcap_filter.md
+    result: docs/research/next-level/results/europe_smallcap_filter/RESULT.md
+    doc: docs/research/lines/high_return/search/areas/europe_momentum.md
+    code: scripts/nl/tests_europe_smallcap_filter
+  sources:
+  - docs/research/next-level/results/europe_smallcap_filter/RESULT.md
+  - docs/research/next-level/results/europe_smallcap_filter/result.json
+  - docs/research/next-level/prereg/europe_smallcap_filter.md
   - docs/research/next-level/locked_reads.csv
   - docs/research/next-level/registry.csv

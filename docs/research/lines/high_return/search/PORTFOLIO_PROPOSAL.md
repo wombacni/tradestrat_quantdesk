@@ -26,6 +26,12 @@ Ich schlage dir drei Depots zum Anschauen vor. „Erwartet" heißt: vorsichtig g
 **Mein Rat:** Depot 1 mit Anleihen auf dem Papierkonto. Für echtes Geld, wenn überhaupt, die Form von Depot 3, nachdem du bei deinem Broker geprüft hast, was du kaufen kannst.
 Wenn dir kleinere Verluste nicht wichtig sind, ist der einfache Indexfonds die bessere Wahl.
 
+> **Nachtrag 28. Dezember 2026.** Depot 3 wurde für den Europa-Teil geprüft (`europe_smallcap_filter`, Januar 2022 bis November 2026, ein Blick): Der Filter hat beim Fonds kleiner europäischer Firmen **nicht geholfen**. Mit Filter +2,2 % im Jahr und größter Verlust -31,3 %, einfach gehalten +3,5 % und -32,6 %; 2022 -23,8 % gegen -22,1 %.
+> Depot 3 heißt damit: die Fonds halten; der Filter ist dort nicht gestützt. Der US-Teil wurde dabei nicht geprüft.
+>
+> **Note of 28 December 2026.** The European half of portfolio 3 was tested (`europe_smallcap_filter`, one read of January 2022 to November 2026): the filter did **not** help for the European small-company fund. With the filter +2.2% a year and a largest loss of -31.3%, held +3.5% and -32.6%; 2022 -23.8% against -22.1%.
+> Portfolio 3 is now "holding the funds; the filter is not supported there". The US half was not read by this test.
+
 **Eine Frage an dich:** Du hast gesagt, dass du noch etwas brauchst, bevor wir die Pläne für die übrig gebliebenen Kandidaten schreiben. Was genau fehlt dir?
 
 ## What changed since the first draft
@@ -125,6 +131,12 @@ Growth a year above T-bills in the honest reading; largest losses.
 ## Portfolio 3: with real money from Germany
 
 **Half in an S&P 500 fund, half in a fund of smaller European companies, each behind its own filter. Money that is out waits in a T-bill or euro overnight fund.**
+
+> **Nachtrag 28. Dezember 2026.** Depot 3 wurde für den Europa-Teil geprüft (`europe_smallcap_filter`, Januar 2022 bis November 2026, ein Blick): Der Filter hat beim Fonds kleiner europäischer Firmen **nicht geholfen**. Mit Filter +2,2 % im Jahr und größter Verlust -31,3 %, einfach gehalten +3,5 % und -32,6 %; 2022 -23,8 % gegen -22,1 %.
+> Depot 3 heißt damit: die Fonds halten; der Filter ist dort nicht gestützt. Der US-Teil wurde dabei nicht geprüft.
+>
+> **Note of 28 December 2026.** The European half of portfolio 3 was tested (`europe_smallcap_filter`, one read of January 2022 to November 2026): the filter did **not** help for the European small-company fund. With the filter +2.2% a year and a largest loss of -31.3%, held +3.5% and -32.6%; 2022 -23.8% against -22.1%.
+> Portfolio 3 is now "holding the funds; the filter is not supported there". The US half was not read by this test.
 
 | Part | Product (ISIN) | Rule |
 |---|---|---|

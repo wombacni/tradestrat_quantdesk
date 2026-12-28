@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 47 | 0 |
+| Pre-registered follow-up tests | 48 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 63 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **275** | **0** |
+| **All entries** | **276** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,9 +40,9 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 109 |
+| Why it did not pass (main reason) | Tests, of 110 |
 |---|---|
-| a simpler rule does as well (`no_better_than_simpler`) | 26 |
+| a simpler rule does as well (`no_better_than_simpler`) | 27 |
 | no edge before costs (`no_gross_edge`) | 18 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
@@ -189,6 +189,14 @@ From the crypto programme and the strategy search (26 and 27 Dec 2026):
 29. **Compare like with like in a diagnosis.** The importance table of `crypto_models` set the mean of five networks against one network and made
     even inputs that cannot matter look important.
 
+From the read of the European fund (28 Dec 2026):
+
+30. **A filter that looked like cheap insurance over 2000 to 2021 saved nothing in the one fall of the locked years.** In
+    `europe_smallcap_filter` the present filter lost 23.8% in 2022 against 22.1% for the fund and then trailed in the recovery
+    (2023: 8.7% against 13.1%). Faster forms chosen on the same development history grew less still. The speed that helped in
+    2020, a fall of weeks, did not help in 2022, a slow slide with rallies. Before a timing rule is trusted, ask for a pass on
+    unseen falls of both kinds, fast and slow, and a gain over the same average exposure held all the time.
+
 ### Drawdown rules: what the records say
 
 The owner's current focus is a momentum strategy with high returns and rules that limit the damage in downturns.
@@ -331,7 +339,7 @@ Counts:
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
 | Momentum (stocks and funds ranked on past return) | 3 | 15 | 8 | 1 | 10 | 1 | 38 |
-| Trend (long or cash on an asset's own trend) | 1 | 5 | 4 | 1 | 2 |  | 13 |
+| Trend (long or cash on an asset's own trend) | 1 | 6 | 4 | 1 | 2 |  | 14 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 8 |  | 7 |  | 23 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
 | Pairs and relative value | 2 | 2 |  |  |  | 2 | 6 |
@@ -409,6 +417,7 @@ Considered and never tested: Short-term momentum (high-turnover winners) and rev
 | `search_etf_allocation` | Strategy search, funds: 57 allocation and rotation ideas | exploratory | No candidate left. EA36 looked best (13.1% a year, Sharpe 0.76, funds 2008 to 2021), but it was the best of 45 neighbouring settings; the middle one… | Screened, in-sample; no tier. No candidate; EA34, EA52, EA03, EA12, EA21 and EA26 kept as interesting | chosen with hindsight |
 | `search_crypto_other` | Strategy search, coins outside the crypto programme: 35 ideas, 20 screened | exploratory | One candidate, as risk reduction only: co09 b made 101% a year with a largest loss of 45% against 104% and 88% for half Bitcoin, half Ether (t 3.3),… | Screened, in-sample; no tier. co09 b kept as a loss limiter; it rests on two falls (2018 and 2022) | the return is the benchmark's |
 | `trend_toolkit` | Trend and turning-point toolkit: 53 tools for leaving large falls early, one setting each… | exploratory | 1.38 [-0.23, 3.18] gain of the picked form against the same average share held, points a year | In-sample; no tier. The evidence picks a family (trend over a few weeks to half a year) and not a tool. Choic… | chosen with hindsight |
+| `europe_smallcap_filter` | A real European small-company fund behind three market filters, one read from 2022: did t… | pre-registered test | -1.20 [-6.70, 4.40] points a year, present filter less the same average share held, after 25 bp, 2022-01 to 2026-11 | Primary (present filter) AGAINST: it insured next to nothing, or cost more than twice the bearable price. Sec… | a simpler rule does as well |
 
 Considered and never tested: Hold managed-futures ETFs (DBMF, KMLM, CTA) as a sleeve (`idea_t02`: reserve); Breadth of the Nasdaq-100 members as a dial for index exposure (`idea_hb_breadth_dial`: reject as a rule).
 

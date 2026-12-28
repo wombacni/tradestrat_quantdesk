@@ -307,3 +307,15 @@ Development figures without any European index:
 | logit | 0.9 | 19% / 24% / **43%** | 4.3% | 2.7 | 5%, 8%, 7% (6%) | 19% | -1.1 | -1.2 | 0 of 30 |
 
 Five tools at their own, shorter span (highs, lows or volume needed) beside the present filter on the same days: `tables/all_tools.csv`.
+
+## After the locked read on a European fund
+
+Added 28 December 2026. `europe_smallcap_filter` read the Xtrackers MSCI Europe Small Cap fund once, January 2022 to November 2026, after 25 basis points (`next-level/results/europe_smallcap_filter/RESULT.md`). The fund held made +3.5% a year, largest loss -32.6%.
+
+| Toolkit form | Growth a year, largest loss | Invested | Reading |
+|---|---|---|---|
+| `page_hinkley` (the frozen rule's pick) | -3.4%, -27.2% | 42% | AGAINST |
+| `kalman` (named after the outcome) | -1.2%, -27.8% | 84% | NOT SHOWN |
+| `vote` (beside, no verdict) | -0.1%, -19.1% | 80% | none |
+
+**The toolkit's pick failed out of sample.** This is one fund market and one large fall; none of the three was better on both growth and loss than its own average share held all the time.

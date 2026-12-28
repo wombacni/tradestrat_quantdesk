@@ -406,3 +406,25 @@ Pass: largest loss at most two thirds of the fund's and growth at most 2.5 point
 - Many looks: ten forms and a yardstick on other data (the toolkit: 53 tools on 30 markets), seven forms on the European lines and three signals. World markets fall together, so the 27 countries hold Europe's own falls too: **no independent confirmation**.
 - Costs are assumptions; the spread of these funds was not measured. Every sale can trigger tax; not counted. The daily forms need a look every day and give 1 to 5 order days a year.
 - The first figures of 2009 of the Xtrackers fund rest on repaired prices (data sheet). Not rebuilt by a second person.
+
+## The one read of the fund with the filter, 2022 onwards (28 December 2026)
+
+Pre-registered as `europe_smallcap_filter` (`next-level/prereg/europe_smallcap_filter.md`), ordered by the owner, run once by the lead. Xtrackers MSCI Europe Small Cap in euro, 3 January 2022 to 30 November 2026,
+after 25 basis points. The fund held made +3.5% a year with a largest loss of -32.6%. Result: `next-level/results/europe_smallcap_filter/RESULT.md`.
+
+| Form | Growth a year, largest loss | Share of the fund's loss | Reading |
+|---|---|---|---|
+| **Present filter (primary)** | +2.2%, -31.3% | 0.96 | **AGAINST**: it insured next to nothing (at most two thirds was required) |
+| `page_hinkley` (second; the toolkit rule's pick) | -3.4%, -27.2% | 0.84 | **AGAINST**: 6.9 points a year behind, invested 42% of the time, every exit bought back higher |
+| `kalman` (third; named with hindsight) | -1.2%, -27.8% | 0.85 | **NOT SHOWN** |
+| beside: 10-day against 50-day mean | -4.1%, -23.6% | 0.72 | no verdict; 13 exits |
+| beside: vote of seven tools | -0.1%, -19.1% | 0.59 | no verdict |
+| beside: plain 10-month rule | +0.5%, -19.5% | 0.60 | no verdict |
+
+- In 2022 the present filter lost 23.8% against 22.1% for the fund.
+- **Against the same average share held all the time no form was better on both growth and loss.**
+- Much the same with the sister fund as signal, at double cost and on the other small-company fund lines.
+
+**What follows, by the plan:** the present filter on small-company funds is closed, and `page_hinkley` is closed on these funds. No paper proposal follows. The prices of European funds from 2022 on are spent for filter
+questions; a new test needs months after November 2026. Limits: one fund market, about five years with one large fall (2022) and no second one; the test was not blind to the general course of 2022; the faster forms were
+chosen on development data to 2021; not rebuilt by a second person.
