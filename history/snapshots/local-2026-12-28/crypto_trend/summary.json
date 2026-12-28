@@ -1,0 +1,64 @@
+{
+ "id": "crypto_trend",
+ "name": "Bitcoin and Ether only in an uptrend",
+ "verdict": "inconclusive",
+ "verdict_text": "Holding Bitcoin and Ether only in an uptrend kept the losses below half of those from simply holding, but the return edge faded after 2022. The 95% range is above zero, but its return beyond the market is not significant (t below 2).",
+ "metric": "sharpe",
+ "point": 1.5168254804559287,
+ "lo": 0.722553467498065,
+ "hi": 2.210598753699513,
+ "double_cost": 1.423124734638897,
+ "deflated_sharpe": 0.9745166188661013,
+ "n_trials": 77,
+ "period": [
+  "2015-01-02",
+  "2022-12-30"
+ ],
+ "source": "ext/crypto: Bitstamp daily BTC-USD and ETH-USD; Kraken archive (LTC, XRP, XMR, BCH, ETC, DASH, ZEC, EOS)",
+ "run_date": "2026-12-22",
+ "universe": "crypto",
+ "benchmark": null,
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 1.5168254804559287,
+ "total_sharpe": 1.5960397306090521,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "trend",
+ "result_doc": "docs/research/next-level/results/crypto_trend/RESULT.md",
+ "holdout": {
+  "period": [
+   "2023-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.5317275854463736,
+  "lo": -0.5728701472008816,
+  "hi": 1.4209429490487784,
+  "double_cost": 0.3523608671183475,
+  "excess_sharpe": 0.5317275854463736,
+  "total_sharpe": 0.8771808241858202,
+  "alpha_ann": null,
+  "alpha_t": null,
+  "beta": null,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "hold",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: losses less than half of those from holding the coins, but the gain faded after 2022; the slower form replaced it."
+ }
+}

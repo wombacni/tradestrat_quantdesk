@@ -1,0 +1,49 @@
+{
+ "id": "coin_options",
+ "name": "Selling hedged straddles on SOL, XRP and BNB",
+ "verdict": "loses",
+ "verdict_text": "Selling volatility on coins earned nothing in 2025 and 2026. The premium of earlier years was gone. It earned less than T-bills after costs.",
+ "metric": "sharpe",
+ "point": -0.009280778189232551,
+ "lo": -1.5155259678605666,
+ "hi": 2.2187252973718192,
+ "double_cost": -0.30681069468026945,
+ "deflated_sharpe": 0.08075731177109169,
+ "n_trials": 7,
+ "period": [
+  "2025-01-02",
+  "2026-12-11"
+ ],
+ "source": "ext/deribit_option_trades (public trade history), closes and funding of Binance perpetuals",
+ "run_date": "2026-12-28",
+ "universe": "options on coins (Deribit)",
+ "benchmark": null,
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+  "Only 2025 and 2026, read once: earlier trades of small coins do not exist. The size is scaled to 15% volatility afterwards."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": -0.009280778189232551,
+ "total_sharpe": 0.24467773475972004,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "volatility_premium",
+ "result_doc": "docs/research/next-level/results/coin_options/RESULT.md",
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: the pay for selling volatility on small coins was gone in 2025 and 2026 and nothing is left at double cost."
+ }
+}

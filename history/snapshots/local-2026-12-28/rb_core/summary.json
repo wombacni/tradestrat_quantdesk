@@ -1,0 +1,64 @@
+{
+ "id": "rb_core",
+ "name": "Risk-balanced core: stocks, bonds, gold, commodities",
+ "verdict": "inconclusive",
+ "verdict_text": "Dividing money between stocks, bonds, gold and commodities by their risk was calmer than 60/40, but not better per unit of risk. The 95% range is above zero, but the deflated Sharpe is below 0.95.",
+ "metric": "sharpe",
+ "point": 0.7481620771696024,
+ "lo": 0.20750904827535643,
+ "hi": 1.3040132094359662,
+ "double_cost": 0.7449589775875088,
+ "deflated_sharpe": 0.6680418974567105,
+ "n_trials": 49,
+ "period": [
+  "2005-12-01",
+  "2018-12-31"
+ ],
+ "source": "ext/etf_daily; ext/french daily market and T-bill; ext/futures_proxies (US20, US10, GOLD, FTSE100, GILT)",
+ "run_date": "2026-12-22",
+ "universe": "multi-asset ETFs",
+ "benchmark": "SPY",
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.7481620771696024,
+ "total_sharpe": 0.9292051291927064,
+ "alpha_ann": 0.03472431769656592,
+ "alpha_t": 2.251735770645911,
+ "beta": 0.1475299998141151,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "risk_premia_mix",
+ "result_doc": "docs/research/next-level/results/rb_core/RESULT.md",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-18"
+  ],
+  "point": 0.6535283902461405,
+  "lo": 0.028923403296118613,
+  "hi": 1.34680636475021,
+  "double_cost": 0.6511553023704288,
+  "excess_sharpe": 0.6535283902461405,
+  "total_sharpe": 1.0321162632752694,
+  "alpha_ann": 0.02027866039210683,
+  "alpha_t": 0.984191844774761,
+  "beta": 0.21226170292793184,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "hold",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: calmer than 60/40 but not better for its risk; useful as a part and as a yardstick for others."
+ }
+}

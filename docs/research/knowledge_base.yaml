@@ -2381,6 +2381,7 @@ entries:
   benchmark: value-weighted US market of the same source
   verdict: 'Tier C; criteria missed: 2, 3, 4, 5, 7, 8 (6 not counted); falsifiers 1 and 2 met, falsifier 3 not met'
   plain: Ten weak stock signals mixed together trailed the market in large US stocks.
+  no_record: "Published portfolios with monthly returns, no daily series."
   failure_class: no_gross_edge
   locked_read: yes, once, 2019-01-31 to 2025-12-31; not blind (fund records read; the return of value stocks in 2021 and
     2022 was public)
@@ -3135,6 +3136,7 @@ entries:
   verdict: 'Tier C, falsified (falsifier 2 met: negative abroad); not recommended for any live book'
   plain: One common set of stops, sizing and crisis rules did not improve seven strategies. Tight stops cost about 4
     points of return a year.
+  no_record: "A layer on seven other strategies, measured as a change to them."
   failure_class: no_better_than_simpler
   locked_read: yes, once; not blind (volatility targets and VIX overlays had been tried on these books; the locked years
     were known)
@@ -3191,6 +3193,7 @@ entries:
   verdict: Tier C, stopped after development (all three falsifiers met)
   plain: Buying when an uptrend starts again earned its money from the uptrend, not from the pattern. Random price levels
     worked as well.
+  no_record: "Stopped after the first period; the later years were never opened."
   failure_class: no_better_than_simpler
   locked_read: 'no: the locked period, both replication sets and the fund set were left unread and remain usable for another
     idea'
@@ -3707,6 +3710,7 @@ entries:
     the question whether learning helps is still open.'
   plain: 'Stopped early: a safeguard in the method kept the learned weights almost equal, so whether learning helps
     stayed open. The second version answered it.'
+  no_record: "Stopped before it had a book of its own."
   failure_class: none
   locked_read: no. Stopped in development; the locked period and both replication sets are unread by this test. Not
     blind (the US stock years were read by earlier tests)
@@ -4601,6 +4605,7 @@ entries:
     tests did not pass
   plain: One of 154 tests on coin prices passed, narrowly. Holding coins only while they are above their price of 28
     days ago made 24% a year with a largest loss of 35%; Bitcoin made 30% with 81%.
+  no_record: "A map of many signals, not one strategy."
   failure_class: costs
   locked_read: none; 2025-01-01 to 2026-12-24 unopened. For trend rules these years are partly known
   trials: 166
@@ -4665,6 +4670,7 @@ entries:
   verdict: Exploratory, no tier. Three passes at 24 hours relative to the class, none with the owner's measure; no proposal, the locked
     years stay unopened
   plain: The models do rank coins one day ahead, but the books built on them still lost 11% to 14% a year.
+  no_record: "A comparison of models; no single strategy was fixed."
   failure_class: costs
   locked_read: none; 2025-01-01 to 2026-12-24 unopened
   trials: 229
@@ -4727,6 +4733,7 @@ entries:
     without signed volume, and a regression on plain numbers; for rules also the same fifth of own past return
   verdict: Exploratory, no tier. No price test passes, all six falsifiers met; no book, no rule, the locked years stay unopened
   plain: The computer sees chart patterns coming, but none of 52 tests on what the price does next passes.
+  no_record: "Recognises chart patterns; no strategy came out of it."
   failure_class: no_gross_edge
   locked_read: none; 2025-01-01 to 2026-12-24 unopened
   trials: 64
@@ -6704,6 +6711,7 @@ entries:
     is geometry. No book, no rule proposed, the locked years stay unopened.
   plain: Neither the classic chart patterns nor networks that read charts foresaw later stock prices. The computer sees
     patterns forming, but that says nothing about the price.
+  no_record: "Measures patterns against random entries; it has no book."
   failure_class: no_gross_edge
   locked_read: none; nothing after 2021-12-31 was opened
   trials: 91
@@ -10163,6 +10171,7 @@ entries:
     book, no rule, the locked years stay unopened'
   plain: The engine sees patterns as the owner does, 106 of 114 calls right. It cannot say where the price goes, and
     no trade is shown to pay. A reading aid.
+  no_record: "Recognises chart patterns; no strategy came out of it."
   failure_class: low_power
   locked_read: none; 2025-01-01 to 2026-12-24 unopened
   trials: 9
@@ -10220,6 +10229,7 @@ entries:
     No tier change.
   plain: 'Adding the companies that disappeared did not change the Nasdaq-100 momentum book: 34.3% a year against 33.4%
     on the old data.'
+  no_record: "A rerun of an existing strategy on better data; its figures stand here."
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10271,6 +10281,7 @@ entries:
     No tier change.
   plain: 'Adding the companies that disappeared did not change the S&P 500 momentum book: 20.5% a year against 19.8%
     on the old data.'
+  no_record: "A rerun of an existing strategy on better data; its figures stand here."
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10322,6 +10333,7 @@ entries:
     2017-02 to 2026-12. No tier change.
   plain: 'Adding the companies that disappeared did not change broad stock momentum: 11.7% a year against 12.2% on the
     old data. It still trails SPY (13.9%).'
+  no_record: "A rerun of an existing strategy on better data; its figures stand here."
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10374,6 +10386,7 @@ entries:
     Not flattered under any table. No tier change.'
   plain: With the companies that disappeared the Nasdaq-100 leaders board made 21.6% a year against 19.6% on the old
     data. The difference is within chance.
+  no_record: "A rerun of an existing strategy on better data; its figures stand here."
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10417,6 +10430,7 @@ entries:
     tested. No tier change.
   plain: Missing companies had not made our four momentum records look better than they are, in the years that could
     be checked.
+  no_record: "Reruns of existing strategies on better data, summed up."
   failure_class: none
   locked_read: none opened; every year used had been read before
   trials: 0
@@ -10458,6 +10472,7 @@ entries:
   verdict: 'Open by the reading rule: unchanged under by_reason_v1 and strict_v1 (lower beyond chance, below the size the plan calls flattered), flattered under flat_30. The claim that missing dead names flattered the record is not shown either way. Still trails SPY. No tier change.'
   plain: With the companies that disappeared this rule made a little less, 11.6% a year against 12.2%, and still trails
     SPY (13.9%).
+  no_record: "A rerun of an existing strategy on better data; its figures stand here."
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10499,6 +10514,7 @@ entries:
   verdict: 'Open by the reading rule: unchanged under by_reason_v1 (lower beyond chance, just under the size the plan calls flattered), flattered under flat_30 and strict_v1. The claim that missing dead names flattered the record is not shown either way. Still trails SPY. No tier change.'
   plain: With the companies that disappeared this rule made a little less, 9.8% a year against 10.8%, and still trails
     SPY (13.9%).
+  no_record: "A rerun of an existing strategy on better data; its figures stand here."
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10539,6 +10555,7 @@ entries:
   benchmark: 'equal weight of the universe at the book''s daily exposure, and SPY'
   verdict: 'Unchanged under every delisting table. Still trails equal weight and SPY. The reused-ticker fault is negligible for this book. No tier change.'
   plain: 'Cleaner data changes little: 2.8% a year against 1.9% on the old data, far behind SPY (15.6%).'
+  no_record: "A rerun of an existing strategy on better data; its figures stand here."
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10579,6 +10596,7 @@ entries:
   benchmark: 'equal weight of the universe at the book''s daily exposure, and SPY'
   verdict: 'Unchanged in the headline cell; the average of both cells is open (better or unchanged by delisting table, within chance). The statement of the record that the fault is at most about 0.5 points is falsified for the one-year cell (0.8). The fault made the book look worse. Still trails equal weight and SPY on every path. No tier change.'
   plain: On cleaner data the book made 3.6% a year against 2.3% on the old data, still far behind SPY (16.9%).
+  no_record: "A rerun of an existing strategy on better data; its figures stand here."
   failure_class: none
   locked_read: none opened; every year used had been read before by the parent
   trials: 1
@@ -10615,6 +10633,7 @@ entries:
   verdict: 'No tier change. Open point 11 is measured: small for earn_reaction, above the stated 0.5 points for pre_announce.'
   plain: 'Four more records checked on better data. No verdict changes: two sector rules look slightly worse, two earnings
     books slightly better.'
+  no_record: "Reruns of existing strategies on better data, summed up."
   failure_class: none
   locked_read: none opened; every year used had been read before
   trials: 0
@@ -10669,6 +10688,7 @@ entries:
   verdict: Tier C, did not pass; both routes to a locked read closed
   plain: Pairs of stocks from the same industry lost money, in quiet markets as well, and showed no gain even before
     costs.
+  no_record: "Stopped early; no daily series was stored."
   failure_class: no_gross_edge
   locked_read: none; nothing after 2021-12-31 was opened
   trials: 96
@@ -10723,6 +10743,7 @@ entries:
     note on a small-company fund with the market filter stays. The 58 months are spent for this question and close variants'
   plain: Since 2022 the winners among Europe's smaller companies were 2.0 points a year ahead of their group before
     costs. That is within chance, and costs take it.
+  no_record: "Published portfolios with monthly returns, no daily series."
   failure_class: low_power
   locked_read: 2022-01-01 to 2026-10-31, one read on 27 Dec 2026, on the owner's order (locked_reads.csv)
   trials: 1
@@ -10779,6 +10800,7 @@ entries:
     funds is closed, and page_hinkley is closed on these funds; no paper proposal follows'
   plain: The filter did not help. It made 2.2% a year with a largest loss of 31.3%; simply holding the fund made 3.5%
     with 32.6%.
+  no_record: "Compares two forms of one filter on a fund; no strategy of its own."
   failure_class: no_better_than_simpler
   locked_read: 2022-01-01 to 2026-11-30, one read on 28 Dec 2026, on the owner's order (locked_reads.csv)
   trials: 7
@@ -11161,6 +11183,7 @@ entries:
     these years rests, the locked years stay unopened'
   plain: A second, fair try for the neural network. It agrees with the owner on 45 of 100 charts, the fixed rules on 83. No model
     knows more about what a pattern does next than its shape tells, and no trade is shown to pay.
+  no_record: "Recognises chart patterns; no strategy came out of it."
   failure_class: no_better_than_simpler
   locked_read: none; 2025-01-01 to 2026-12-24 unopened
   trials: 20

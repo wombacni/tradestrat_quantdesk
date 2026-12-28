@@ -1,0 +1,21 @@
+{
+ "command": "python scripts/research_record.py coin_neutral",
+ "data_source": "ext/crypto_archive (Binance USD-margined perpetuals, hourly and 5-minute bars, funding, positioning)",
+ "run_date": "2026-12-28",
+ "universe": "crypto perpetuals, dead coins included",
+ "candidate": "coin_neutral",
+ "known_biases": [
+  "The test had two books. This is the trend book; the neutral book of eight signals failed its read.",
+  "The capital behind the perpetuals is counted at the T-bill rate, so the Sharpe ratio is that of the positions.",
+  "At 25 bp a side about 0.25 is left of the Sharpe ratio."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/coin_neutral.md",
+ "result": "docs/research/next-level/results/coin_neutral/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "command": "python scripts/research_record.py tsy_eom",
+ "data_source": "ext/etf_daily (IEF, TLT); ext/futures_proxies (GILT, CAD10, JGB, CH10, US10, US20)",
+ "run_date": "2026-12-22",
+ "universe": "US Treasury ETFs",
+ "candidate": "tsy_eom",
+ "known_biases": [
+  "See the result page."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/tsy_eom.md",
+ "result": "docs/research/next-level/results/tsy_eom/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

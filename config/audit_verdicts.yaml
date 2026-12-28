@@ -69,6 +69,25 @@ strategies:
   orb_in_play: {verdict: hold, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, the opening-range breakout lost money in 2018 to 2022, earned only a little over T-bills from 2023 and nothing at double cost, and the result depends on how the order is filled."}
   night_day: {verdict: retire, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, holding the momentum winners only overnight earned less than holding the same stocks all day in all three periods, so hold them all day."}
   band_stocks: {verdict: retire, by: lead, date: "2026-12-23", reason: "Lead's advice after the test, not the audit's: Tier C, the noise band on Nasdaq-100 stocks lost money after 2 bp a side in 2018 to 2022 and again from 2023, because it trades about 975 times the account a year for a move before cost that is close to zero."}
+  # written with their records on 28 Dec 2026 (scripts/research_record.py)
+  coin_neutral: {verdict: improve, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: the trend book kept nine tenths of its strength in 2025 and 2026, so watch it unchanged on the desk's own paper account; two years cannot prove it and fees decide what is left."}
+  coin_premia: {verdict: hold, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: the book with American demand narrowly missed its mark, but its signal hardly ranks the coins any more, so wait for new months rather than tune it."}
+  best_stock: {verdict: hold, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: the best three of half a year led the index but were picked from 100 variants and fell by up to 71%, so watch them on paper only."}
+  coin_options: {verdict: retire, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: the pay for selling volatility on small coins was gone in 2025 and 2026 and nothing is left at double cost."}
+  multi_premium: {verdict: improve, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: the review of December 2026 named it the closest miss: a steadier book with a lead over 60/40 too small to prove."}
+  rb_core: {verdict: hold, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: calmer than 60/40 but not better for its risk; useful as a part and as a yardstick for others."}
+  xa_trend: {verdict: hold, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: smaller losses in every sample, but it did not improve a stock portfolio after 2008."}
+  crypto_trend: {verdict: hold, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: losses less than half of those from holding the coins, but the gain faded after 2022; the slower form replaced it."}
+  tsy_eom: {verdict: hold, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: the month-end gain in long US bonds was not confirmed in four other countries."}
+  index_reversal_live: {verdict: hold, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: the rule behind it made money, but ten days carry the profit and it lost on the German index."}
+  muni_cef_january: {verdict: hold, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: the January gain shrank after 2019 and a history with dead funds is needed before another look."}
+  ind_trend: {verdict: retire, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: one trend rule on the whole market did as well as 48 industries."}
+  mom_div: {verdict: retire, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: spreading momentum over more stocks did not beat the five-stock rule it was meant to replace."}
+  stockbond_flow: {verdict: retire, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: too weak after costs, with nothing left since 2023."}
+  loser_eom: {verdict: retire, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: the pattern earns what the trading costs."}
+  xs_premia: {verdict: retire, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: it lost against T-bills in both periods."}
+  tech_momentum: {verdict: retire, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: it did not beat plain momentum, nor the index with a trend filter."}
+  pairs_vecm: {verdict: retire, by: lead, date: "2026-12-28", reason: "Lead's advice after the test, not the audit's: most ties between two stocks are chance and do not last; it lost in the later years."}
 
 # all 18 VIX overlay tests (ids "<strategy>__ov_o1..o3")
 overlays: {verdict: retire, reason: "Overlays on existing strategies lowered the result in 16 of 18 cases since 2022."}

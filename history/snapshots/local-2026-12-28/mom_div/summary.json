@@ -1,0 +1,64 @@
+{
+ "id": "mom_div",
+ "name": "Broad stock momentum, 30 to 100 names",
+ "verdict": "lags_benchmark",
+ "verdict_text": "Spreading momentum over 30 to 100 stocks did not beat the five-stock rule it was meant to replace. Nothing is left once its share of the market's return is removed.",
+ "metric": "sharpe",
+ "point": 0.504060907634902,
+ "lo": 0.0959096292410979,
+ "hi": 0.96618313993172,
+ "double_cost": 0.4893829795633248,
+ "deflated_sharpe": 0.3369329418435401,
+ "n_trials": 92,
+ "period": [
+  "2005-01-03",
+  "2021-12-31"
+ ],
+ "source": "data/store daily stocks and meta/sp500_membership.csv; ext/french 25 size x momentum portfolios (US, Europe, Japan, Asia Pacific ex Japan)",
+ "run_date": "2026-12-22",
+ "universe": "US large-cap stocks",
+ "benchmark": "SPY",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.504060907634902,
+ "total_sharpe": 0.5592283975495971,
+ "alpha_ann": -0.0018773811339876123,
+ "alpha_t": -0.10837175328687998,
+ "beta": 1.0279771633315133,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "momentum",
+ "result_doc": "docs/research/next-level/results/mom_div/RESULT.md",
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.3663402355576014,
+  "lo": -0.29453892599286596,
+  "hi": 1.0395857805718867,
+  "double_cost": 0.3488450847420336,
+  "excess_sharpe": 0.3663402355576014,
+  "total_sharpe": 0.5570018733061766,
+  "alpha_ann": 0.010616083737367716,
+  "alpha_t": 0.2212950679563656,
+  "beta": 0.9855449881937601,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: spreading momentum over more stocks did not beat the five-stock rule it was meant to replace."
+ }
+}

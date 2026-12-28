@@ -1,0 +1,64 @@
+{
+ "id": "ind_trend",
+ "name": "Trend over 48 US industries",
+ "verdict": "inconclusive",
+ "verdict_text": "Going in and out of 48 US industries by their trend worked, but one trend rule on the whole market does just as well. The 95% range is above zero, but the deflated Sharpe is below 0.95.",
+ "metric": "sharpe",
+ "point": 0.6140930772020299,
+ "lo": 0.18795350973971742,
+ "hi": 1.0257343021099798,
+ "double_cost": 0.5751327118199897,
+ "deflated_sharpe": 0.5410049702073317,
+ "n_trials": 112,
+ "period": [
+  "2000-01-03",
+  "2018-12-31"
+ ],
+ "source": "ext/french 48_industry_portfolios_daily; ext/index_daily (24 non-US country indices)",
+ "run_date": "2026-12-22",
+ "universe": "US industry portfolios",
+ "benchmark": "SPY",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.6140930772020299,
+ "total_sharpe": 0.7791720305508854,
+ "alpha_ann": 0.040259465328624316,
+ "alpha_t": 2.824771708216936,
+ "beta": 0.3442515850104883,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "trend",
+ "result_doc": "docs/research/next-level/results/ind_trend/RESULT.md",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-10-30"
+  ],
+  "point": 0.5535243126015198,
+  "lo": -0.09373190519037604,
+  "hi": 1.1926568263670883,
+  "double_cost": 0.5106511960795108,
+  "excess_sharpe": 0.5535243126015198,
+  "total_sharpe": 0.8482116728972221,
+  "alpha_ann": 0.0031597883442312045,
+  "alpha_t": 0.1224770593139856,
+  "beta": 0.34736383760542766,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: one trend rule on the whole market did as well as 48 industries."
+ }
+}

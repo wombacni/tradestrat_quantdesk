@@ -1,0 +1,19 @@
+{
+ "command": "python scripts/research_record.py multi_premium",
+ "data_source": "daily returns and positions of the six frozen rules; ext/futures_proxies and ext/french for the replication",
+ "run_date": "2026-12-22",
+ "universe": "multi-asset portfolio",
+ "candidate": "multi_premium",
+ "known_biases": [
+  "See the result page."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/multi_premium.md",
+ "result": "docs/research/next-level/results/multi_premium/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

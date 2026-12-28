@@ -1,0 +1,64 @@
+{
+ "id": "tsy_eom",
+ "name": "Long Treasuries at the month end",
+ "verdict": "inconclusive",
+ "verdict_text": "Buying long US government bonds before month-end worked in the US, but four other countries did not confirm it. The 95% range is above zero, but the deflated Sharpe is below 0.95.",
+ "metric": "sharpe",
+ "point": 0.7148459769890284,
+ "lo": 0.26832024613536454,
+ "hi": 1.1531732963127717,
+ "double_cost": 0.40510707858138606,
+ "deflated_sharpe": 0.8181546532442476,
+ "n_trials": 25,
+ "period": [
+  "2002-08-01",
+  "2018-12-31"
+ ],
+ "source": "ext/etf_daily (IEF, TLT); ext/futures_proxies (GILT, CAD10, JGB, CH10, US10, US20)",
+ "run_date": "2026-12-22",
+ "universe": "US Treasury ETFs",
+ "benchmark": "SPY",
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.7148459769890284,
+ "total_sharpe": 1.2563002763611524,
+ "alpha_ann": 0.01834033149116116,
+ "alpha_t": 3.4125473151550967,
+ "beta": -0.02085801821637906,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "calendar",
+ "result_doc": "docs/research/next-level/results/tsy_eom/RESULT.md",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-18"
+  ],
+  "point": 0.44002096915596667,
+  "lo": -0.19413561408166966,
+  "hi": 1.02520687278246,
+  "double_cost": 0.13422101297692032,
+  "excess_sharpe": 0.44002096915596667,
+  "total_sharpe": 1.6432443670962564,
+  "alpha_ann": 0.010242350045900761,
+  "alpha_t": 1.3521214682381846,
+  "beta": 0.0006033145577195448,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "hold",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: the month-end gain in long US bonds was not confirmed in four other countries."
+ }
+}

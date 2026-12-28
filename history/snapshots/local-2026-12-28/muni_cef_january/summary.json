@@ -1,0 +1,64 @@
+{
+ "id": "muni_cef_january",
+ "name": "Municipal bond funds in January",
+ "verdict": "inconclusive",
+ "verdict_text": "Municipal bond funds still rebound in January, but the gain fell from 3.1% to 0.6% after 2019. The general checks are met on the older years, but the test missed the marks its own plan had set.",
+ "metric": "sharpe",
+ "point": 1.0983241643913817,
+ "lo": 0.4281669337466559,
+ "hi": 1.6614973539579503,
+ "double_cost": 0.9577918101276419,
+ "deflated_sharpe": 0.9812792701953118,
+ "n_trials": 31,
+ "period": [
+  "2007-12-03",
+  "2019-06-28"
+ ],
+ "source": "data/store/daily (closed-end funds and MUB) with a distribution overlay in ext/muni_cef",
+ "run_date": "2026-12-22",
+ "universe": "municipal bond closed-end funds",
+ "benchmark": "SPY",
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 1.0983241643913817,
+ "total_sharpe": 1.2635563961933034,
+ "alpha_ann": 0.03666541383901619,
+ "alpha_t": 2.5604202932130535,
+ "beta": 0.013180876116204592,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "closed_end_funds",
+ "result_doc": "docs/research/next-level/results/muni_cef_january/RESULT.md",
+ "holdout": {
+  "period": [
+   "2019-07-01",
+   "2026-12-11"
+  ],
+  "point": 0.4774959236452512,
+  "lo": -0.6898802140397505,
+  "hi": 1.5097982865482078,
+  "double_cost": 0.24970280061055092,
+  "excess_sharpe": 0.4774959236452512,
+  "total_sharpe": 1.9809698501191875,
+  "alpha_ann": 0.00824947497973214,
+  "alpha_t": 0.8892456072278954,
+  "beta": 0.0060020405936728,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "hold",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: the January gain shrank after 2019 and a history with dead funds is needed before another look."
+ }
+}

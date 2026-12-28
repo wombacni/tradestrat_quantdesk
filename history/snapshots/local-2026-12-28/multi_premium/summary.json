@@ -1,0 +1,64 @@
+{
+ "id": "multi_premium",
+ "name": "Diversified premium portfolio: six ideas in one book",
+ "verdict": "inconclusive",
+ "verdict_text": "The best result of the December programme. Six ideas in one book ran more steadily than 60/40, but the lead is too small to prove. The 95% range is above zero, but the deflated Sharpe is below 0.95.",
+ "metric": "sharpe",
+ "point": 1.093594076230793,
+ "lo": 0.5007646547287234,
+ "hi": 1.6732283004985022,
+ "double_cost": 1.0117695592084641,
+ "deflated_sharpe": 0.7969404717881367,
+ "n_trials": 128,
+ "period": [
+  "2009-01-02",
+  "2018-12-31"
+ ],
+ "source": "daily returns and positions of the six frozen rules; ext/futures_proxies and ext/french for the replication",
+ "run_date": "2026-12-22",
+ "universe": "multi-asset portfolio",
+ "benchmark": "SPY",
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 1.093594076230793,
+ "total_sharpe": 1.1800413915071428,
+ "alpha_ann": 0.02718962964495457,
+ "alpha_t": 2.4081841489673215,
+ "beta": 0.1583765357285744,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "risk_premia_mix",
+ "result_doc": "docs/research/next-level/results/multi_premium/RESULT.md",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-11"
+  ],
+  "point": 0.7830958174708136,
+  "lo": 0.15069047942677444,
+  "hi": 1.4631186911410294,
+  "double_cost": 0.7043378338268415,
+  "excess_sharpe": 0.7830958174708136,
+  "total_sharpe": 1.3003715358248726,
+  "alpha_ann": 0.01612175645839601,
+  "alpha_t": 1.193801745202636,
+  "beta": 0.19714166259699284,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "improve",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: the review of December 2026 named it the closest miss: a steadier book with a lead over 60/40 too small to prove."
+ }
+}

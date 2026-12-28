@@ -8,6 +8,8 @@ import importlib.util
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("knowledge_base", ROOT / "scripts/knowledge_base.py")
 kb = importlib.util.module_from_spec(spec)
@@ -80,3 +82,23 @@ def test_interesting_is_only_for_results_that_lack_nothing_but_months():
     for bad in ({"interesting": " "}, {"status": "exploratory"}, {"failure_class": "decay"},
                 {"headline": {"value": -0.1}}, {"headline": None}):
         assert len(kb._interesting(good | bad)) == 1, bad
+
+
+def test_a_test_without_a_record_says_why(tmp_path):
+    """Else it would be missing from half of the Research page without anybody noticing."""
+    e = {"id": "x", "status": "preregistered"}
+    assert len(kb.without_record([e], tmp_path)) == 1
+    assert kb.without_record([e | {"no_record": "Monthly returns only."}], tmp_path) == []
+    folder = tmp_path / "history/snapshots/run/x"
+    folder.mkdir(parents=True)
+    (folder / "summary.json").write_text("{}")
+    assert kb.without_record([e], tmp_path) == []
+    assert len(kb.without_record([e | {"no_record": "Old reason."}], tmp_path)) == 1
+
+
+def test_every_configured_record_is_written():
+    root = Path(kb.ROOT)
+    cfg = yaml.safe_load((root / "config/research_records.yaml").read_text())
+    for i, spec in cfg["records"].items():
+        run = spec.get("run", cfg["run"])
+        assert (root / "history/snapshots" / run / i / "summary.json").exists(), i

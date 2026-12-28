@@ -1,0 +1,19 @@
+{
+ "command": "python scripts/research_record.py stockbond_flow",
+ "data_source": "ext/etf_daily (SPY, IEF, TLT); ext/futures_proxies (FTSE100, GILT, DAX, BUND, TOPIX, JGB)",
+ "run_date": "2026-12-22",
+ "universe": "US equity and Treasury ETFs, long-short",
+ "candidate": "stockbond_flow",
+ "known_biases": [
+  "See the result page."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/stockbond_flow.md",
+ "result": "docs/research/next-level/results/stockbond_flow/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

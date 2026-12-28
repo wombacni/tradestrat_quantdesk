@@ -1,0 +1,19 @@
+{
+ "command": "python scripts/research_record.py coin_options",
+ "data_source": "ext/deribit_option_trades (public trade history), closes and funding of Binance perpetuals",
+ "run_date": "2026-12-28",
+ "universe": "options on coins (Deribit)",
+ "candidate": "coin_options",
+ "known_biases": [
+  "Only 2025 and 2026, read once: earlier trades of small coins do not exist. The size is scaled to 15% volatility afterwards."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/coin_options.md",
+ "result": "docs/research/next-level/results/coin_options/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

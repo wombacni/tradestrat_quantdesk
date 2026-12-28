@@ -1,0 +1,21 @@
+{
+ "command": "python scripts/research_record.py coin_premia",
+ "data_source": "ext/coinbase_daily_full, ext/upbit_daily_full, ext/crypto_archive (Binance spot and perpetuals), ext/crypto (Kraken) for the check",
+ "run_date": "2026-12-28",
+ "universe": "crypto perpetuals, dead coins included",
+ "candidate": "coin_premia",
+ "known_biases": [
+  "The signal faded: it ranked the coins well in 2021 and hardly at all in 2026. The later gain came from the short side.",
+  "The test also held a book with Korea and one of spot against perpetual; both did worse.",
+  "The capital behind the perpetuals is counted at the T-bill rate, so the Sharpe ratio is that of the positions."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/coin_premia.md",
+ "result": "docs/research/next-level/results/coin_premia/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

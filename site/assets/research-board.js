@@ -6,9 +6,8 @@ import { viz } from "./viz.js";
 import {
   esc, tip, isNum, VLABEL, VORDER, VCOLOR, STAGES, STAGE_LABEL, PIPELINE_EXPLAIN, AUDIT, adviceBy, shortName, infoBtn, dotRange, dShort, dLong, checksOf,
 } from "./lab-kit.js";
-import { loadLab, rowsOf, headlineOf, closestOf, factsOf, mapPoints, corrModel, logRows, axisOf, tradable, figText } from "./lab-data.js";
+import { loadLab, rowsOf, headlineOf, closestOf, factsOf, mapPoints, corrModel, logRows, newestOf, axisOf, tradable, figText } from "./lab-data.js";
 import { mapTile, corTile, ideasTile, logDays, logTile } from "./charts-research.js";
-import { PROGRAMME } from "./programme-2026-12.js";
 import { loadFindings, tested, outcomeTag } from "./findings-data.js";
 
 const LIST = "#/research/list";
@@ -155,12 +154,14 @@ function correlationTile(lab) {
   });
 }
 
-function ideasBox() {
+/** The strategies tested last, whichever they are: a new record moves in by itself. */
+function ideasBox(lab) {
+  const list = newestOf(lab, null, 13);
   return tile({
     key: "ideas", title: "New ideas", size: "large", phone: [2, 5], at: [4, 13], href: "#/research/ideas",
-    label: `New ideas, December 2026: ${PROGRAMME.length} tested, none passed`,
-    right: `${PROGRAMME.length} tested, none passed`,
-    body: `<p class="rb-key">December 2026 <span><i class="rb-before"></i>before</span><span><i class="rb-later"></i>later</span></p>${viz((w, h) => ideasTile(w, h, PROGRAMME, "Sharpe above the T-bill of each idea, before and later"))}`,
+    label: `New ideas: the ${list.length} strategies tested last, Sharpe ratio before and later`,
+    right: list.length ? `newest ${dShort(list[0].date)}` : "",
+    body: list.length ? `<p class="rb-key">Tested last <span><i class="rb-before"></i>before</span><span><i class="rb-later"></i>later</span></p>${viz((w, h) => ideasTile(w, h, list, "Sharpe above the T-bill of each strategy, before and later"))}` : nothing("No strategy was measured before and later."),
   });
 }
 
@@ -177,8 +178,8 @@ function auditTile(strats) {
   });
 }
 
-function logTileBox(lab) {
-  const rows = logRows(lab);
+function logTileBox(lab, found) {
+  const rows = logRows(lab, found);
   const days = logDays(rows);
   const old = rows.filter((l) => l.superseded).length;
   return tile({
@@ -204,7 +205,7 @@ export function initResearchBoard() {
       if (!strats.length) { root.innerHTML = `${leadHtml(lab, strats, nVar, found)}${UNAVAILABLE}`; return; }
       root.innerHTML = `${leadHtml(lab, strats, nVar, found)}<div class="grid">${[
         resultsTile(strats), latestTile(found), stageTile(strats), forestTile(strats), closestTile(lab, strats, nVar), mapBox(lab, strats),
-        correlationTile(lab), ideasBox(), auditTile(strats), logTileBox(lab),
+        correlationTile(lab), ideasBox(lab), auditTile(strats), logTileBox(lab, found),
       ].join("")}</div>`;
     },
   });

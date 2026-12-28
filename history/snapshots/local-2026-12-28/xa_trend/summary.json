@@ -1,0 +1,64 @@
+{
+ "id": "xa_trend",
+ "name": "Trend over 31 funds from four asset classes",
+ "verdict": "inconclusive",
+ "verdict_text": "Holding 31 funds only in uptrends made losses smaller, but did not improve a stock portfolio after 2008. The 95% range is above zero, but the deflated Sharpe is below 0.95, and its return beyond the market is not significant (t below 2).",
+ "metric": "sharpe",
+ "point": 0.5551114586752356,
+ "lo": 0.06193508430259104,
+ "hi": 1.038582653363571,
+ "double_cost": 0.5017150621946159,
+ "deflated_sharpe": 0.191755030902671,
+ "n_trials": 171,
+ "period": [
+  "2008-01-02",
+  "2018-12-31"
+ ],
+ "source": "ext/etf_daily; ext/futures_proxies (19 and 46 markets)",
+ "run_date": "2026-12-22",
+ "universe": "multi-asset ETFs",
+ "benchmark": "SPY",
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.5551114586752356,
+ "total_sharpe": 0.7256048416163875,
+ "alpha_ann": 0.013863407900393159,
+ "alpha_t": 1.6952604417462902,
+ "beta": 0.017630584805175,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "trend",
+ "result_doc": "docs/research/next-level/results/xa_trend/RESULT.md",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-18"
+  ],
+  "point": 0.45760692363157934,
+  "lo": -0.19709958280957182,
+  "hi": 1.1481917788503273,
+  "double_cost": 0.4030151756959504,
+  "excess_sharpe": 0.45760692363157934,
+  "total_sharpe": 1.4968951169603746,
+  "alpha_ann": 0.00405619122115126,
+  "alpha_t": 0.4584879178931451,
+  "beta": 0.062408967778712306,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "hold",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: smaller losses in every sample, but it did not improve a stock portfolio after 2008."
+ }
+}

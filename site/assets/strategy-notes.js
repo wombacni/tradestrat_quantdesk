@@ -109,6 +109,194 @@ export const NOTES = {
     why: "Forced selling into a weak close, by option hedgers, leveraged funds and index products, tends to reverse (Baltussen and co-authors; Nagel 2012).",
     risks: "Exposure is highest just after falls, so a second bad day hurts more. The gain over constant leverage is within chance and rests on a few days. The 15:40 form can be tested only from 2016. US-listed funds cannot be bought by EU retail clients.",
   },
+  coin_neutral: {
+    summary: "Follows the trend of the 60 most traded coins, long and short, with perpetual contracts. The second book of the same test, eight signals between coins, failed and is not shown here.",
+    steps: [
+      "A coin counts when its median volume of 30 days is at least 10 million dollars a day and it has 60 days of prices.",
+      "The score is the mean direction over 7, 14, 28, 56 and 112 days; calmer coins get more money.",
+      "Four parts, decided at 0, 6, 12 and 18 hours UTC and filled an hour later. Sized to 15% volatility a year, at most three times the capital.",
+      "Costs are 5 bp a side plus the measured half-spread; funding is paid and received.",
+      "Full result: docs/research/next-level/results/coin_neutral/RESULT.md.",
+    ],
+    why: "Traders react late and then follow each other, so moves in coins tend to go on for weeks.",
+    risks: "Two later years cannot prove it, and most of the gain is gone at five times the fee. Perpetuals can be closed out by the exchange in a sudden move.",
+  },
+  coin_premia: {
+    summary: "Buys coins that Americans are paying up for on Coinbase and sells those they are not, with as much long as short.",
+    steps: [
+      "Two signals: the three-day price gap between Coinbase and Binance, and Coinbase's share of the volume over 7 days against the 60 days before.",
+      "No net money and no net market exposure, 15% volatility a year.",
+      "Each day a fifth of the way to the target, and only for coins well off it.",
+      "Costs are 5 bp a side plus the measured half-spread; funding is paid and received.",
+      "Full result: docs/research/next-level/results/coin_premia/RESULT.md.",
+    ],
+    why: "New money from one region reaches prices there first and the rest of the market a little later.",
+    risks: "The signal hardly ranks the coins any more, the later gain came from the short side in a falling market, and it needs very low fees.",
+  },
+  best_stock: {
+    summary: "Buys the three S&P 500 stocks that rose most over the past half year and holds them for half a year.",
+    steps: [
+      "Members of the index on the day of the signal, ranked by total return over six months.",
+      "Decided at the last close of a month, bought at the next close, not touched for six months. All six starting months are averaged.",
+      "Costs are 5 bp a side. A stock that disappears is paid its last price less a loss for the way it ended.",
+      "Full result: docs/research/next-level/results/best_stock/RESULT.md.",
+    ],
+    why: "Strong stocks tend to stay strong for some months; three names keep that effect undiluted.",
+    risks: "Three names can lose most of their value together: the largest loss was 71%. The form was picked from 100 variants, and many companies that left the index before 2016 are missing.",
+  },
+  coin_options: {
+    summary: "Sells 30-day straddles on SOL, XRP and BNB every day at the price sellers really got, and hedges the price move once a day.",
+    steps: [
+      "Sold at the median volatility of trades that a seller started in the last 12 hours, only on days with at least two such trades.",
+      "A thirtieth of the position each day, held to its end, hedged at midnight UTC with the perpetual.",
+      "Costs are the exchange's fees for options and delivery and 5 bp on each change of the hedge.",
+      "Full result: docs/research/next-level/results/coin_options/RESULT.md.",
+    ],
+    why: "Buyers of protection usually pay more than the swings that follow are worth.",
+    risks: "The premium had gone by 2025, a single wild day costs months of income, and how much can be sold at these prices is not known.",
+  },
+  multi_premium: {
+    summary: "Puts six frozen rules into one book with budgets fixed in advance: the risk-balanced core, broad trend, broad stock momentum, crypto trend, and small parts for month-end Treasuries and January in municipal bond funds.",
+    steps: [
+      "Core and trend get one unit of risk each, stock momentum a half; the crypto part stays small.",
+      "The month-end and January rules are added on top at a half and at 0.3 of their own size.",
+      "Reset once a month on data up to the day before; costs of 2 to 15 bp a side by fund.",
+      "Full result: docs/research/next-level/results/multi_premium/RESULT.md.",
+    ],
+    why: "Mixing sources of return that move apart is the one lever that needs no forecast.",
+    risks: "Not blind: some parts had been seen before. The lead over a plain mix of stocks and bonds is too small to prove, and it earned less money than that mix.",
+  },
+  rb_core: {
+    summary: "Holds stocks, Treasuries, gold and commodities (SPY, IEF, GLD, DBC), each with a share that shrinks as its price swings grow.",
+    steps: [
+      "Shares are one over the volatility, measured over about 3 months, 1 year or 3 years; with and without commodities. All six versions are averaged.",
+      "Reset once a month, no leverage. Costs are 2 to 5 bp a side.",
+      "Full result: docs/research/next-level/results/rb_core/RESULT.md.",
+    ],
+    why: "Investors who cannot borrow overpay for risky assets, so calm assets give more for each unit of risk.",
+    risks: "It lives on bonds, which can fall together with stocks as in 2022.",
+  },
+  xa_trend: {
+    summary: "Holds each of 31 funds for stocks, bonds, commodities and currencies only while it is in an uptrend; the rest sits in T-bills.",
+    steps: [
+      "Three trend rules (breakout, moving average, direction of the past return), fast and slow, on 12 and on 31 funds: twelve versions, averaged.",
+      "Risk is balanced over four classes. Costs are 2 to 5 bp a side.",
+      "Full result: docs/research/next-level/results/xa_trend/RESULT.md.",
+    ],
+    why: "Investors react slowly and then follow each other, and central banks and hedgers trade without seeking profit.",
+    risks: "Trend rules lose in markets that turn back and forth, and this one missed much of the rise in stocks.",
+  },
+  crypto_trend: {
+    summary: "Holds Bitcoin and Ether only while they are in an uptrend, else cash.",
+    steps: [
+      "Nine channel lengths, averaged; the size shrinks as volatility grows.",
+      "Decided on the finished UTC day, filled one day later. Costs are 27.5 bp a side.",
+      "Full result: docs/research/next-level/results/crypto_trend/RESULT.md.",
+    ],
+    why: "No cash flow anchors the price, and attention-driven buying and forced selling carry moves on.",
+    risks: "The gain per unit of risk since 2023 is about a third of what it was, and both coins were picked knowing they had grown. A slower form with fewer trades was tested afterwards.",
+  },
+  tsy_eom: {
+    summary: "Holds long US Treasuries (IEF or TLT) for the last few sessions of each month, else T-bills.",
+    steps: [
+      "Bought 2, 3, 4 or 5 sessions before the month ends and sold at its end; eight versions, averaged.",
+      "Costs are 2 bp a side for TLT and 5 bp for IEF, 24 trades a year.",
+      "Full result: docs/research/next-level/results/tsy_eom/RESULT.md.",
+    ],
+    why: "Bond indices add long bonds at the month end, and index funds must buy them then at any price.",
+    risks: "It was not confirmed in four other countries, and at double cost much of the gain is gone.",
+  },
+  index_reversal_live: {
+    summary: "Buys SPY and QQQ shortly before the close on days when they trade near their low, and sells a day or a few days later.",
+    steps: [
+      "The place of the price within the day's range is read at 15:40 New York, filled at the close.",
+      "Sold the next day, or once the price is back in the upper half of its range; eight versions, averaged.",
+      "Costs are 2 bp a side, about 50 to 75 round trips a year.",
+      "Full result: docs/research/next-level/results/index_reversal_live/RESULT.md.",
+    ],
+    why: "Near the close index products and hedgers all trade in the direction of the day; whoever takes the other side is paid for it.",
+    risks: "Ten days carry the profit, and on the German index the same rule lost.",
+  },
+  ind_trend: {
+    summary: "Holds each of 48 US industries only while it is in an uptrend, else T-bills.",
+    steps: [
+      "Five trend rules and two ways of sizing, all averaged.",
+      "Tested on published industry portfolios, which cannot be bought as such. Costs are 5 bp a side.",
+      "Full result: docs/research/next-level/results/ind_trend/RESULT.md.",
+    ],
+    why: "News reaches whole industries slowly.",
+    risks: "One trend rule on the whole market did as well, so the 48 industries add trading and nothing else.",
+  },
+  mom_div: {
+    summary: "Holds 30 to 100 S&P 500 stocks with the strongest past year, meant to replace the five-stock momentum book.",
+    steps: [
+      "Members as of each date, price above 5 dollars, enough trading.",
+      "Four staggered parts, so that no single rebalancing day decides. Costs are 5 bp a side.",
+      "Full result: docs/research/next-level/results/mom_div/RESULT.md.",
+    ],
+    why: "Investors react slowly to news about a company and follow later.",
+    risks: "It earned what the market earned. Many companies that failed are missing from the early years.",
+  },
+  muni_cef_january: {
+    summary: "Buys closed-end funds with US municipal bonds at the end of December and holds them through January.",
+    steps: [
+      "All funds, or only those that fell during the year; with and without a hedge in the bond fund MUB; two entry days. Eight versions, averaged.",
+      "Costs are 15 bp a side. Money not in use earns T-bills.",
+      "Full result: docs/research/next-level/results/muni_cef_january/RESULT.md.",
+    ],
+    why: "Private investors sell losers for tax reasons before the year ends, and the market is too small for large money to step in.",
+    risks: "The January gain shrank after 2019, and funds that no longer exist are missing.",
+  },
+  stockbond_flow: {
+    summary: "Trades stocks against Treasuries ahead of the rebalancing that funds with fixed 60/40 weights have to do.",
+    steps: [
+      "Long or short SPY against IEF or TLT, after stocks and bonds have drifted apart and near the month end.",
+      "Decided on data up to the day before, filled at the close. Costs are 2 to 5 bp a side.",
+      "Full result: docs/research/next-level/results/stockbond_flow/RESULT.md.",
+    ],
+    why: "Pension and target-date funds must sell what has risen and buy what has fallen, whatever the price.",
+    risks: "It trades a lot, and little is left once ordinary short-term reversal is taken out.",
+  },
+  loser_eom: {
+    summary: "Sells the weakest S&P 500 stocks short in the days before the month ends and buys SPY against them.",
+    steps: [
+      "Short for the six sessions before selling for month-end cash stops.",
+      "Costs are 5 bp a side for stocks and 2 bp for SPY, plus 0.5% a year to borrow the shares.",
+      "Full result: docs/research/next-level/results/loser_eom/RESULT.md.",
+    ],
+    why: "Funds that need cash at the month end must sell a few days earlier, and they sell losers first.",
+    risks: "The gap is about as large as one round trip costs, and weak stocks can be far dearer to borrow than assumed.",
+  },
+  xs_premia: {
+    summary: "Buys the cheaper, stronger and higher-yielding of 40 funds and sells the others short, within stocks, bonds, commodities and currencies.",
+    steps: [
+      "Ranks on value, momentum and yield within each group, four staggered parts.",
+      "Costs are 5 bp a side plus 0.5% a year to borrow; money from short sales earns nothing.",
+      "Full result: docs/research/next-level/results/xs_premia/RESULT.md.",
+    ],
+    why: "Three well-known premia that tend to offset each other's bad years.",
+    risks: "With funds the signals did not work before any cost, and the short side is expensive for a private account.",
+  },
+  tech_momentum: {
+    summary: "Buys S&P 500 momentum stocks only when their monthly, weekly and daily trends agree, else cash.",
+    steps: [
+      "Monthly close above its mean of 10 or 12 months, short weekly average above the long one, the same on daily prices; then the strongest past year.",
+      "Checked once a week on the last session's data. Eight versions, averaged. Costs are 5 bp a side.",
+      "Full result: docs/research/next-level/results/tech_momentum/RESULT.md.",
+    ],
+    why: "Momentum is well documented; that several time frames together work better is a belief of practitioners.",
+    risks: "It did no better than plain momentum, and trend rules on single stocks did not protect in 2008.",
+  },
+  pairs_vecm: {
+    summary: "Trades pairs of S&P 500 stocks from the same sector whose prices are tied together by a statistical test: buys the laggard and sells the leader until the gap closes.",
+    steps: [
+      "Pairs are chosen anew on past prices only; several variants, averaged.",
+      "Members as of each date, price above 5 dollars, enough trading. Costs are 5 bp a side plus 0.5% a year to borrow.",
+      "Full result: docs/research/next-level/results/pairs_vecm/RESULT.md.",
+    ],
+    why: "Two companies driven by the same business should not drift apart for long.",
+    risks: "Most ties are chance and do not last; the later years lost money.",
+  },
   crypto_trend_slow: {
     summary: "Bitcoin and Ether, long or cash, by the parent trend rule without its two fastest channels. Tested to see whether that cuts trading cost.",
     steps: [

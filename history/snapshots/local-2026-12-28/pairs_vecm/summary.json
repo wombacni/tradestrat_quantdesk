@@ -1,0 +1,64 @@
+{
+ "id": "pairs_vecm",
+ "name": "Stock pairs with a tested tie",
+ "verdict": "no_edge",
+ "verdict_text": "Most ties between two stocks are chance and do not last. In the later years the pairs lost money. Positive, but the 95% range includes zero: luck explains it as well.",
+ "metric": "sharpe",
+ "point": 0.3012759099381858,
+ "lo": -0.32570994810390247,
+ "hi": 0.890777139686586,
+ "double_cost": 0.09086306468356761,
+ "deflated_sharpe": 0.09675371105221114,
+ "n_trials": 58,
+ "period": [
+  "2005-01-03",
+  "2016-12-30"
+ ],
+ "source": "Local store, daily bars of S&P 500 members as of each date; ext/etf_daily (60 funds)",
+ "run_date": "2026-12-22",
+ "universe": "US large-cap stocks, long and short; 60 ETFs as replication",
+ "benchmark": "SPY",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.3012759099381858,
+ "total_sharpe": 0.9930190659782993,
+ "alpha_ann": 0.003786920519779634,
+ "alpha_t": 0.7428622696293288,
+ "beta": 0.019793264057023696,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "pairs",
+ "result_doc": "docs/research/next-level/results/pairs_vecm/RESULT.md",
+ "holdout": {
+  "period": [
+   "2017-01-03",
+   "2026-12-11"
+  ],
+  "point": -0.6617464642847543,
+  "lo": -1.2253932664073037,
+  "hi": -0.13347374553627253,
+  "double_cost": -0.8735583568693838,
+  "excess_sharpe": -0.6617464642847543,
+  "total_sharpe": 0.8069743111079963,
+  "alpha_ann": -0.012939654258740125,
+  "alpha_t": -2.3994479827504893,
+  "beta": 0.011865253758564176,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: most ties between two stocks are chance and do not last; it lost in the later years."
+ }
+}

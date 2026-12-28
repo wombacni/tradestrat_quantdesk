@@ -83,13 +83,13 @@ def test_every_strategy_loads_without_nan(built):
 def test_fields_the_scripts_read_exist(built):
     index, sheets = built
     rows = index["strategies"]
-    # a script that takes lab.json is listed, so its reads are checked; correlation-view.js only
-    # hands it to corrModel (lab-data.js)
+    # a script that takes lab.json is listed, so its reads are checked; correlation-view.js and
+    # ideas-view.js only hand it to corrModel and newestOf (lab-data.js)
     takes = {
         p.name for p in ASSETS.glob("*.js")
         if re.search(r"\bloadLab\b|\blab\??\.strategies\b", p.read_text())
     } - {"market-data.js"}  # where loadLab is defined
-    assert takes <= {*ROW_READERS, "correlation-view.js"}
+    assert takes <= {*ROW_READERS, "correlation-view.js", "ideas-view.js"}
     assert not _reads("correlation-view.js", "s", "r.s")
     for name, (objects, part) in ROW_READERS.items():
         keys = _reads(name, *objects, part=part)

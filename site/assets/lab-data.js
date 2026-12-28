@@ -111,17 +111,34 @@ export function axisOf(items) {
 
 // ------------------------------------------------------------------ research log
 /** The log of lab.json, newest first. prev: the figure before, only when both were measured the same way. */
-export function logRows(lab) {
+// A test without a strategy of its own has no figure to follow; its place and colour come from its outcome.
+const TONE = { passed: "pass", promising: "inconclusive", open: "inconclusive", faded: "no_edge", failed: "no_edge", measured: "no_edge", running: "no_edge" };
+/** Every test of the knowledge base that has no strategy record, as rows of the log (`found`: findings.json). */
+export function testRows(lab, found) {
+  const known = new Set([...(lab?.log || []).map((l) => l.id), ...(lab?.strategies || []).map((s) => s.id)]);
+  return (found?.tests || []).filter((t) => t.date && TONE[t.outcome] && !known.has(t.id))
+    .map((t) => ({ test: true, id: t.id, date: t.date, name: t.title, outcome: t.outcome, verdict: TONE[t.outcome], point: null, lo: null, hi: null, prev: null, first: true, note: t.plain, superseded: false, old: false }));
+}
+/** Strategies the knowledge base calls interesting though unproven: their rows say so instead of the mechanical result. */
+const promising = (found) => new Set((found?.tests || []).filter((t) => t.outcome === "promising").map((t) => t.id));
+const newestFirst = (rows) => rows.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)); // stable inside a day
+/** The strategies tested last that were measured before and later: for "New ideas". */
+export const newestOf = (lab, found = null, n = Infinity) => (lab?.strategies || []).filter((s) => !s.variant_of && isNum(s.point) && isNum(s.holdout?.point) && s.run_date)
+  .map((s) => ({ id: s.id, name: shortName(s.name), date: s.run_date, verdict: s.verdict, hope: promising(found).has(s.id), dev: s.point, later: s.holdout.point }))
+  .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.later - a.later)).slice(0, n);
+
+export function logRows(lab, found = null) {
   const log = lab?.log || [], names = Object.fromEntries((lab?.strategies || []).map((s) => [s.id, s]));
   // entries from before a record's correction were measured differently: no arrow across that line
   const old = (l) => { const s = names[l.id]; return !!(s?.correction && s.run_date && l.date < s.run_date); };
-  const last = {};
-  return log.map((l) => { const p = last[l.id]; last[l.id] = l; return { ...l, superseded: old(l), prev: p && old(p) === old(l) ? p.point : null, first: !p }; }).reverse();
+  const last = {}, hope = promising(found);
+  return newestFirst(log.map((l) => { const p = last[l.id]; last[l.id] = l; return { ...l, superseded: old(l), hope: hope.has(l.id) && !old(l), prev: p && old(p) === old(l) ? p.point : null, first: !p }; }).reverse().concat(testRows(lab, found)));
 }
 /** Every row of every record's history, newest first (for the log). */
-export function resultRows(lab) {
-  return (lab?.strategies || []).flatMap((s) => (s.history || []).map((h) => ({ ...h, id: s.id, name: s.name, metric: s.metric, old: !!(s.correction && s.run_date && h.date < s.run_date) })))
-    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+export function resultRows(lab, found = null) {
+  const hope = promising(found);
+  return newestFirst((lab?.strategies || []).flatMap((s) => (s.history || []).map((h) => ({ ...h, id: s.id, name: s.name, metric: s.metric, hope: hope.has(s.id), old: !!(s.correction && s.run_date && h.date < s.run_date) })))
+    .concat(testRows(lab, found)));
 }
 
 // ------------------------------------------------------------------ correlation

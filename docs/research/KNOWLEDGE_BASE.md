@@ -76,6 +76,7 @@ Main reason each finished test did not pass (records and pre-registered tests; o
 | Is its later period still untouched? | `locked_read` |
 | How many settings were looked at? | `trials` |
 | What would make a retest worth it? | `reopen_if` |
+| Why has it no strategy page? | `no_record` (only where a test has no daily returns of its own) |
 | Where is the proof? | `links` (pre-registration, result, record, code), `sources` |
 
 **Kinds of entry (`status`).** `record`: a research record in `history/snapshots/`, corrected on 22 Dec 2026.
@@ -93,7 +94,7 @@ missing (`failure_class: low_power`). `check` tests what a machine can test. The
 
 **To add an entry:** copy a neighbour in the same group of the data file, fill every field from the result files,
 with a `plain` sentence (the entry is what the site shows, [`../RESULTS.md`](../RESULTS.md), "How a result gets onto the
-site"), run `python scripts/knowledge_base.py check`, then `render`, and commit both files with the result.
+site"), write its strategy record or say in `no_record` why it has none, run `python scripts/knowledge_base.py check`, then `render`, and commit both files with the result.
 
 ## 3. Lessons that recur
 
