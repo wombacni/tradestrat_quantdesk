@@ -114,3 +114,15 @@ def test_the_line_ends_at_the_figure_beside_it(tmp_path):
     # without a last daily close nothing is measured against zero
     empty = data(tmp_path, "D.duringToday({before: null, course: []})")
     assert empty == {"times": [], "value": []}
+
+
+def test_a_symbol_nobody_knows_brings_up_what_was_meant(tmp_path):
+    names = {s: {"kind": k, "name": n} for s, k, n in (
+        ("NVDA", "stock", "Nvidia"), ("MSFT", "stock", "Microsoft"), ("SPY", "etf", "S&P 500"),
+        ("BTC", "crypto", "Bitcoin"))}
+    got = data(tmp_path, f"""(globalThis.fetch = async () => ({{ ok: true, status: 200,
+        json: async () => ({{ names: {json.dumps(names)} }}) }}), await D.loadKinds(),
+      [["NVDIA"], ["nvdia"], ["Microsoft"], ["NDVA"], ["NVDA"], ["XY"], ["QQQQQ"], ["Bitcoin"],
+       ["Bitcoin", "coin"]]
+        .map((a) => D.guesses(...a).map((g) => g.symbol)))""")
+    assert got == [["NVDA"], ["NVDA"], ["MSFT"], ["NVDA"], [], [], [], [], ["BTC"]]

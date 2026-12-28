@@ -164,6 +164,29 @@ export function issueOf({ symbol, kind, side, usd }) {
   const s = cleanSymbol(symbol, kind), amount = side === "close" ? "all" : String(cleanUsd(usd));
   return { title: `Desk trade: ${side} ${s} ${amount}`, body: `symbol: ${s}\nkind: ${kind}\nside: ${side}\nusd: ${amount}` };
 }
+/** How many letters apart two words are, two swapped neighbours counting as one; anything beyond 1 is 2. */
+function apart(a, b) {
+  if (a === b) return 0;
+  if (Math.abs(a.length - b.length) > 1) return 2;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  const x = a.slice(i), y = b.slice(i);
+  return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2)) ? 1 : 2;
+}
+/** What may have been meant by a symbol nobody here knows: [{ symbol, name }], the company's name counts too
+ *  ("NVDIA", "Microsoft"). Empty for a known symbol and for less than four letters. */
+export function guesses(symbol, kind = "stock") {
+  const q = String(symbol ?? "").trim().toUpperCase();
+  if (q.length < 4 || kinds[q]) return [];
+  const out = [];
+  for (const [s, e] of Object.entries(kinds)) {
+    if ((e.kind === "crypto") !== (kind === "coin") || !["stock", "etf", "crypto"].includes(e.kind)) continue;
+    const word = String(e.name || "").toUpperCase().split(/[^A-Z0-9]+/)[0];
+    const byName = word.length < 4 ? 2 : word.startsWith(q) ? 0 : apart(q, word), far = Math.min(byName, apart(q, s) + 0.5);
+    if (far < 2) out.push({ symbol: s, name: e.name || "", far });
+  }
+  return out.sort((a, b) => a.far - b.far || a.symbol.length - b.symbol.length).slice(0, 3).map(({ symbol: s, name }) => ({ symbol: s, name }));
+}
 export function issueUrl(trade) {
   const { title, body } = issueOf(trade);
   return `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;

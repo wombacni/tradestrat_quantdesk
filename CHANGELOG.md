@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Own trades catch a slip of the finger (28 Dec 2026):** a symbol that is not known, or a company name ("NVDIA", "Microsoft"), brings up the right symbol to tap before anything is sent.
 - **New research reaches every widget (28 Dec 2026):** 18 tests of 22 and 28 December have their strategy page, curves and a place in the leaderboard, return and risk, the correlation, the pipeline and the advice; the log lists every test; "New ideas" shows the strategies tested last by itself. A new test without a record, or a reason for having none, fails the checks.
 - **The bar at the bottom moves cleanly (28 Dec 2026):** after a swipe between boards the mark no longer jumps back and slides a second time (Safari on the iPhone), the names stay readable while it passes, and the bar no longer changes its look during a swipe.
 - **Research center (28 Dec 2026):** `/research-center` starts a head of research who runs six departments of agents one after the other (momentum, great investors, coins, events and flows, learned models, cross-asset), checks ideas for repeats, approves data, judges results and gives feedback. Its pages have their own group under Research, "All tests", Documents; its tests appear like every other test. Handbook: `docs/research/center/README.md`.
