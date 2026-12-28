@@ -1,6 +1,6 @@
 id: ef_results_fall_short
 title: Short sale of stocks down a tenth on bad results, with a waiting order
-family: intraday_events
+family: factor_themes
 group: exploratory
 status: exploratory
 asset_class: US stocks, S&P 1500 and Nasdaq-100 members of the day, dead companies included
