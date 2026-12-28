@@ -30,6 +30,20 @@
 
 Coinbase and Kraken books correlate 0.35. In the read, without the ten best days 0.20 is left. The all-years column contains the years `America` was picked on.
 
+## What a private client pays (looked up 28 December 2026, orders at the market, first tier)
+
+| Exchange | Fee a side | Source | Trend; America; half and half, 2025-26 |
+|---|---|---|---|
+| Hyperliquid | 4.5 bp | its documentation | 0.82; 1.10; 1.38 |
+| Binance | 5 bp (4.5 paid in BNB) | its FAQ, updated 1 May 2026; the fee table did not load | 0.81; 1.07; 1.35 |
+| Bitget | 6 bp | its support page of April 2025; the fee table did not load | 0.79; 1.02; 1.30 |
+| Kraken, OKX, Backpack in the EU | 5 bp | a comparison site, 25 December 2026; not confirmed on their own pages | as Binance |
+| One Trading | 20 bp below 10,000 dollars a month, then 8 | its fee page | |
+| Kraken "Perps" in the app | 25 bp | its fee page | 0.31; 0.03; 0.26 |
+
+Each further basis point costs the trend 0.25% and America 0.55% of the money a year. Prices of the study are Binance's; other exchanges have fewer coins and wider spreads, which is not measured. Bitget has taken no new clients from Germany since 16 January 2026
+(its own notice); that Binance has served no new EU clients since July 2026 is reported by a third party only. ESMA said on 24 February 2026 that perpetuals probably fall under its rules for CFDs (at most 2:1 for private clients). Trend held 0.24 of the money on average (most 0.68), America 0.88 (most 2.02).
+
 ## Beside the coin trend (description, not a claim of the plan)
 
 | Half and half | Sharpe | Return a year | Largest loss |
