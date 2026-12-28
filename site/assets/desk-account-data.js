@@ -47,7 +47,7 @@ export const deskHref = (id = "", tab = "") => `#/paper/desk${id ? `/${encodeURI
 export const tradeHref = (side = "", symbol = "", kind = "") =>
   `#/paper/desk/trade${[side, symbol, kind].filter(Boolean).map((x) => `/${encodeURIComponent(x)}`).join("")}`;
 export const KIND_WORD = { stocks: "Stocks", coins: "Coins", own: "Your own trades" };
-/** What the page always says about the first days. */
+/** What the tab "Rules" says about the first days (owner, 28 Dec 2026: not in the heading, not under the chart). */
 export const AFTERWARDS = "The days from 22 to 28 December 2026 were computed afterwards, with rules that were fixed before.";
 
 export const bookOf = (d, id) => (d?.books || []).find((b) => b.id === id) || null;

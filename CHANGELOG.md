@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **"Our account" says less (28 Dec 2026):** the line on the days from 22 to 28 December is gone from the heading and from under the chart; it stays in the tab "Rules".
 - **The extra depot shows its positions on the first day already:** with the price of 00:00 UTC as a provisional entry, replaced by the true one a day later.
 - **The extra depot begins on 28 December 2026:** on the owner's wish a day earlier. The rule had decided for that day before anybody knew its prices, so nothing is picked with hindsight.
 - **The extra depot in full (28 Dec 2026):** "Coin demand from America" can be followed like the other books: price, entry and profit of every position in per cent and dollars, its trades, closed and open result, and the bar of positions in profit and at a loss. Between two closed days each position is estimated at Binance's spot price of now, marked with the time. Only on the private site.

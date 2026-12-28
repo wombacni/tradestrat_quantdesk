@@ -73,7 +73,7 @@ function chartCard(box, x, books, signal) {
   if (!hasDay && bar) bar.hidden = true;
   draw("start");
 }
-const chartHtml = () => `<section class="rs-card dk-course">${segHtml([["start", "Since the start"], ["today", "Today"]], "start", "Time shown", { cls: "dk-span" })}<div class="dk-chart"></div><p class="pv-line">${AFTERWARDS}</p></section>`;
+const chartHtml = () => `<section class="rs-card dk-course">${segHtml([["start", "Since the start"], ["today", "Today"]], "start", "Time shown", { cls: "dk-span" })}<div class="dk-chart"></div></section>`;
 
 /** One book as a row that leads to it. */
 function bookRow(b) {
