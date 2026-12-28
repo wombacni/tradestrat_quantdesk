@@ -15,7 +15,8 @@
 
 - Start from what is known: 1.57 in development, 1.07 in 2025 and 2026 (p 0.055, not shown), 0.81 at 10 bp a side, 0.20 without the ten best days, and a score whose ranking power fell from 0.070 (2021) to 0.003 (2026).
   Find out first **what faded** (the price gap or the volume share, which coins, long or short side), before anything is tuned.
-- 2025 and 2026 are spent for demand by region, and the desk has looked at them again since (a split by rising and falling months, reported by the other session, in no result file: to be redone and counted before it is used).
+- 2025 and 2026 are spent for demand by region, and the desk has looked at them again since (a split by rising and falling months, `scripts/research/coin_premia/up_down_months.py`: one look of 28 December 2026, no variant; yearly sums and the strongest months were printed
+  with it. Count it in the first `trials.csv` of the round).
   A form that looks better there proves nothing. Look first for something unread: another American exchange, or months to come.
 - What "good" means is fixed in the plan before any figure. Every variant counts.
 - The owner looks for a high return and accepts swing. State the result in money and largest loss, at the fee he can really get.
