@@ -1,0 +1,234 @@
+{
+ "panel": {
+  "coins": 436,
+  "coin_bars": 1105091,
+  "weeks": 306,
+  "coins_a_bar": 100.951,
+  "bitcoin_bars_left_out": 1548,
+  "unpriced_coin_days_above_the_floor": 0
+ },
+ "events": {
+  "cases": 17283,
+  "weeks": 259,
+  "years": {
+   "2020": 892,
+   "2021": 5021,
+   "2022": 3714,
+   "2023": 2747,
+   "2024": 4909
+  },
+  "classes": {
+   "large": 3311,
+   "middle": 5218,
+   "small": 8754
+  }
+ },
+ "events_by_name": {
+  "ascending_triangle": 1224,
+  "bear_flag": 3520,
+  "channel_down": 1501,
+  "channel_up": 1671,
+  "descending_triangle": 1385,
+  "falling_wedge": 1067,
+  "flag": 3117,
+  "rectangle": 1431,
+  "rising_wedge": 1157,
+  "symmetrical_triangle": 1210
+ },
+ "four_families": {
+  "cases": 11887,
+  "weeks": 259,
+  "years": {
+   "2020": 639,
+   "2021": 3377,
+   "2022": 2547,
+   "2023": 1924,
+   "2024": 3400
+  },
+  "classes": {
+   "large": 2271,
+   "middle": 3555,
+   "small": 6061
+  }
+ },
+ "D1": {
+  "cases": 2695,
+  "weeks": 243,
+  "years": {
+   "2020": 169,
+   "2021": 759,
+   "2022": 561,
+   "2023": 445,
+   "2024": 761
+  },
+  "classes": {
+   "large": 521,
+   "middle": 776,
+   "small": 1398
+  }
+ },
+ "D2": {
+  "cases": 1042,
+  "weeks": 136,
+  "years": {
+   "2020": 54,
+   "2021": 187,
+   "2022": 374,
+   "2023": 113,
+   "2024": 314
+  },
+  "classes": {
+   "large": 212,
+   "middle": 326,
+   "small": 504
+  }
+ },
+ "D3": {
+  "cases": 253,
+  "weeks": 117,
+  "years": {
+   "2020": 28,
+   "2021": 90,
+   "2022": 63,
+   "2023": 36,
+   "2024": 36
+  },
+  "classes": {
+   "large": 62,
+   "middle": 66,
+   "small": 125
+  }
+ },
+ "D4": {
+  "cases": 95,
+  "weeks": 40,
+  "years": {
+   "2020": 8,
+   "2021": 30,
+   "2022": 45,
+   "2023": 6,
+   "2024": 6
+  },
+  "classes": {
+   "large": 27,
+   "middle": 24,
+   "small": 44
+  }
+ },
+ "up": {
+  "cases": 1653,
+  "weeks": 224,
+  "years": {
+   "2020": 115,
+   "2021": 572,
+   "2022": 187,
+   "2023": 332,
+   "2024": 447
+  },
+  "classes": {
+   "large": 309,
+   "middle": 450,
+   "small": 894
+  }
+ },
+ "P": {
+  "cases": 16890,
+  "weeks": 258,
+  "years": {
+   "2020": 803,
+   "2021": 4898,
+   "2022": 3652,
+   "2023": 2713,
+   "2024": 4824
+  },
+  "classes": {
+   "large": 3195,
+   "middle": 5115,
+   "small": 8580
+  }
+ },
+ "pauses": {
+  "cases": 23628,
+  "weeks": 260,
+  "years": {
+   "2020": 1130,
+   "2021": 6792,
+   "2022": 4713,
+   "2023": 3659,
+   "2024": 7334
+  },
+  "classes": {
+   "large": 4266,
+   "middle": 6771,
+   "small": 12591
+  }
+ },
+ "pauses_strong_and_loud": {
+  "cases": 3429,
+  "weeks": 240,
+  "years": {
+   "2020": 223,
+   "2021": 972,
+   "2022": 631,
+   "2023": 498,
+   "2024": 1105
+  },
+  "classes": {
+   "large": 591,
+   "middle": 980,
+   "small": 1858
+  }
+ },
+ "Z_strong_zones_reached": {
+  "cases": 21047,
+  "weeks": 258,
+  "years": {
+   "2020": 1032,
+   "2021": 6109,
+   "2022": 3998,
+   "2023": 3586,
+   "2024": 6322
+  },
+  "classes": {
+   "large": 3955,
+   "middle": 6213,
+   "small": 10879
+  }
+ },
+ "Z_random_levels_reached": {
+  "cases": 63307,
+  "weeks": 259,
+  "years": {
+   "2020": 2962,
+   "2021": 18458,
+   "2022": 12396,
+   "2023": 10311,
+   "2024": 19180
+  },
+  "classes": {
+   "large": 12125,
+   "middle": 18807,
+   "small": 32375
+  }
+ },
+ "strong_supports_reached": 11377,
+ "busiest_three_weeks_share": {
+  "D1": 0.123191,
+  "D2": 0.296545,
+  "P": 0.0399236
+ },
+ "limits": {
+  "strong": 13.36,
+  "loud": 1.42
+ },
+ "balance_of_the_pauses": {
+  "size": 0.25,
+  "loud": 0.28,
+  "n": 0.04,
+  "range": -0.13,
+  "back": 0.04,
+  "move_10": 0.05,
+  "move_30": 0.1,
+  "move_60": 0.14
+ }
+}

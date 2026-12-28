@@ -1,5 +1,8 @@
 # Stage 2 of the second chart engine: noise check passed, ready to freeze
 
+**Frozen and run on 28 December 2026.** Result: [`CRYPTO_ENGINE2.md`](../../../next-level/results/crypto_engine2/CRYPTO_ENGINE2.md).
+Recognition holds (106 of 114); none of the nine tests on later prices is in the set: a reading aid without a direction. The text below is from before the run.
+
 **Update, 28 December, morning.** The lead ruled L0: M3 dropped (`drop_m3.patch` applied). The noise check was run once more on the same 77 markets and **passed all five rules** (code state `0bcbd8b35a7e`; momentum: one find in 12, M1; no effect: 0 of 310 p below 0.05; planted D1 4 of 5, Z 5 of 5). Figures in section 7 of the plan. The text below is the page as it stood before the ruling.
 
 ---

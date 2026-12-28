@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 48 | 0 |
+| Pre-registered follow-up tests | 49 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 63 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **276** | **0** |
+| **All entries** | **277** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,14 +40,14 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 110 |
+| Why it did not pass (main reason) | Tests, of 111 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 27 |
 | no edge before costs (`no_gross_edge`) | 18 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
+| the sample cannot decide (`low_power`) | 10 |
 | costs take it (`costs`) | 9 |
-| the sample cannot decide (`low_power`) | 9 |
 | faded after the first sample (`decay`) | 8 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
 | rests on a data or cost assumption (`data_or_cost_assumption`) | 3 |
@@ -244,7 +244,7 @@ read with its time.
 | `ext/jkp`, `ext/osap`: published signals by country | `eq_composite` (US 2006 to 2025, 11 countries), `loser_eom` (15 countries 2000 to 2025), team G (13 themes and 176 signals, 2005 to 2021) | as listed | For a ranking of themes: 2022 to 2025. Team G's look means quality was chosen after seeing 2005 to 2021 |
 | `ext/index_daily`: 54 indices | `ind_trend` (24 country indices 1995 to 2026) | as listed | Indices before 1995 (not buyable, no dividends) |
 | `ext/intl_stocks`: 580 large stocks of five non-US indices, survivors only | `tech_momentum`, `risk_layer` | 2009 to 18 Dec 2026, read once on 22 Dec 2026 | Unread by any other family of rules, but no longer untouched |
-| `ext/crypto_archive`: Binance spot and perpetuals, dead coins included | `crypto_map`, `crypto_models`, `crypto_engine`, the audit and stage 1 of the second chart engine, `search_crypto_other` | 2017 to 2024 | **2025-01-01 to 2026-12-24.** Not blind for trend rules: `crypto_trend` and `crypto_trend_slow` read other sources to December 2026. The dated futures were counted, never used |
+| `ext/crypto_archive`: Binance spot and perpetuals, dead coins included | `crypto_map`, `crypto_models`, `crypto_engine`, the audit and stages 1 and 2 of the second chart engine (`crypto_engine2`), `search_crypto_other` | 2017 to 2024 | **2025-01-01 to 2026-12-24.** Not blind for trend rules: `crypto_trend` and `crypto_trend_slow` read other sources to December 2026. The dated futures were counted, never used |
 | Development periods of nearly every set in the store | the strategy search (`line_strategy_search`), about 300 ideas | to 2021; coins to 2024 | As before: the search opened no locked period. But its candidates were chosen on these years, so only later years can test them |
 | `ext/macro_vintages` | `search_portfolio` | 1962 to 1998 | Nothing |
 | `ext/crypto` | `crypto_trend` | Bitcoin 2012 to 2026, Ether 2015 to 2026, eight old coins 2014 to 2026 | Nothing |
@@ -343,7 +343,7 @@ Counts:
 | Index reversal (buying index funds after weak days) | 5 | 3 | 8 |  | 7 |  | 23 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
 | Pairs and relative value | 2 | 2 |  |  |  | 2 | 6 |
-| Swing, breakout and pullback setups | 6 | 2 | 2 |  |  | 1 | 11 |
+| Swing, breakout and pullback setups | 6 | 3 | 2 |  |  | 1 | 12 |
 | Sector-relative stock rules | 5 | 2 |  |  |  |  | 7 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
 | Sessions: overnight, last half hour, intraday momentum |  | 3 | 3 |  | 5 |  | 11 |
@@ -479,6 +479,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `first_pullback_and_opening_momentum` | Long-term index pullback and opening intraday momentum (removed after an hour) | removed early, no record | No result was recorded. pullback_indices_lt, open_us_momentum, open_eu_momentum and the intraday_momentum mode were removed in release 0.7.1, about 5… | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
 | `crypto_engine2_stage1` | Chart engine, second version, stage 1: does it recognise what a chart reader would accept | exploratory | 69.00 [65.00, 73.00] % of 470 fresh calls clean to a strict reader (first version: 29) | Exploratory, recognition only. Fewer than half of the kinds reach the target, so a stage 2 would cover nine a… | not a failure (measurement or open) |
 | `crypto_engine2_context` | Chart engine, second version: does a pattern go on in the direction of the impulse before… | exploratory | 0.60 [-1.70, 2.90] points more often in the impulse's direction than after the same impulse and a pause without a pattern, 4-hour bars | Exploratory, descriptive, nothing frozen. The general claim is not shown; the downward half is a hint from on… | a simpler rule does as well |
+| `crypto_engine2` | Chart engine, second version, stage 2: a reading aid. Is the pattern there, does what sur… | pre-registered test | 2.80 [-0.70, 6.30] points more often in the direction of a strong, loud impulse than after the same impulse and a pause without a pattern, 4-hour bars (D1) | Exploratory, no tier. Reading aid without a direction: the engine may describe, it shows no arrow and no perc… | the sample cannot decide |
 
 ### Sector-relative stock rules
 

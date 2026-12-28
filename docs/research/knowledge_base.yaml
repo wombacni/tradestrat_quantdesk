@@ -9948,6 +9948,70 @@ entries:
   - docs/research/lines/crypto/engine2/CONTEXT.md
   - docs/research/lines/crypto/engine2/crypto_engine2_stage2_DRAFT.md
 
+- id: crypto_engine2
+  title: 'Chart engine, second version, stage 2: a reading aid. Is the pattern there, does what surrounds it tell the direction, does it pay'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-28'
+  family: swing_breakout
+  asset_class: crypto spot, dead coins included
+  horizon: hours to days
+  idea: Second version of crypto_engine, one stated change, what counts as a pattern is judged by a reader's checklist set on the owner's
+    marks. Then nine tests on 4-hour bars. Do triangles, rectangles and flags go on in the direction of a strong, loud impulse
+    (also after falls alone, and for symmetrical triangles), do strong price zones turn the price, does the pressure of buyers
+    inside a pattern tell the side, and do three purchases built on this pay after costs.
+  reason: The textbooks call these formations pauses of a move. Prices are said to turn at past levels, and buyers in a hurry inside
+    a pattern should show who will win.
+  idea_source: 'The owner, 27 Dec 2026; Edwards and Magee, Murphy, Bulkowski (from memory); Garzarelli et al. 2014 (abstract); parent
+    crypto_engine (amendment A13)'
+  data: ext/crypto_archive, development tables crypto_archive@4284c263 (Binance public archive, spot), 4-hour bars; the owner's second
+    round of marks, 240 charts, for recognition only
+  period: 2020-01-01 to 2024-12-31
+  data_read:
+  - ext/crypto_archive, spot coins above the floor | 2019-03 to 2024-12-31 | development, one run; years read before by crypto_engine,
+    crypto_map, crypto_models and crypto_engine2_context, not blind
+  - 'left unread: ext/crypto_archive from 2025-01-01 to 2026-12-24 | - | not opened by this test'
+  result: 'Recognition holds: 106 of 114 calls right under the engine''s name (86 needed), one "no pattern", all ten kinds stay. None of
+    nine tests is in the false-discovery set. After a strong, loud impulse a pattern goes on 2.8 points (error 1.8) more often than
+    after a pause without a pattern (p 0.15 over three comparisons). After falls alone +10.7 (3.1) over the pauses, +5.8 (2.2) over
+    the usual share, +4.9 (2.7) over bars dealt again: p 0.037, 0.011 needed; the same 1,039 cases had been seen before the freeze.
+    Symmetrical triangles after a fall: 95 cases, too few. Strong zones hold 2.3 points (0.6) less often than random levels. Pressure
+    -0.7 points (1.2). Trades after costs +16 bp (39), -42 (19) and -44 (10).'
+  headline:
+    metric: points more often in the direction of a strong, loud impulse than after the same impulse and a pause without a pattern,
+      4-hour bars (D1)
+    value: 2.8
+    lo: -0.7
+    hi: 6.3
+  benchmark: 'Direction: the coin''s usual share, the same detector on bars dealt again, and the same impulse with a pause that holds no
+    pattern, all three. Zones: levels at random places. Trades: zero after costs, and plain breaks or random levels before costs'
+  verdict: 'Exploratory, no tier. Reading aid without a direction: the engine may describe, it shows no arrow and no percentage; no
+    book, no rule, the locked years stay unopened'
+  failure_class: low_power
+  locked_read: none; 2025-01-01 to 2026-12-24 unopened
+  trials: 9
+  reopen_if: Not on 2020 to 2024 and not with other limits; the plan foresees no second attempt on these years. The hint after falls
+    (three of four cases are bear flags) could only be asked on data nobody has read, as a frozen plan on the owner's word.
+  notes: 'All of D1, D2, D4 and Z recomputed with own code from the run''s list of cases: equal to the last digit. The gap of D2 over the
+    pauses is half made by the pauses, which do worse than usual; without flags nothing is left over the usual share. The zones''
+    lag is steady (five of five years, three of three classes) and only in part a lean of the method; it was noticed afterwards and is no claim. By the
+    noise check only the zones had power for a plausible effect (3 points). The check passed on its third run, after one money test
+    was dropped. Closest entries: crypto_engine, crypto_engine2_stage1, crypto_engine2_context, crypto_map, chart_patterns.'
+  config: config/research/crypto_engine2_stage2.yaml
+  links:
+    prereg: docs/research/next-level/prereg/crypto_engine2.md
+    result: docs/research/next-level/results/crypto_engine2/CRYPTO_ENGINE2.md
+    doc: docs/research/lines/crypto/engine2/CONTEXT.md
+    code: scripts/nl/tests_crypto_engine2
+  sources:
+  - docs/research/next-level/results/crypto_engine2/CRYPTO_ENGINE2.md
+  - docs/research/next-level/results/crypto_engine2/result.json
+  - docs/research/next-level/results/crypto_engine2/tests.csv
+  - docs/research/next-level/results/crypto_engine2/recognition.json
+  - docs/research/next-level/results/crypto_engine2/recheck/recompute.csv
+  - docs/research/next-level/prereg/crypto_engine2.md
+  - docs/research/next-level/registry.csv
+
 - id: mom_rot_ndx100_d1
   title: Rerun of mom_rot_ndx100 on data with the dead names
   group: followups

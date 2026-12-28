@@ -1,0 +1,87 @@
+{
+ "R1": {
+  "passes": true,
+  "right": 106,
+  "shown": 114,
+  "not_a_pattern": 1,
+  "without_a_mark": 0
+ },
+ "R2": {
+  "head and shoulders": {
+   "charts": 12,
+   "right": 12,
+   "needed": 8,
+   "stays": true
+  },
+  "double": {
+   "charts": 12,
+   "right": 11,
+   "needed": 8,
+   "stays": true
+  },
+  "triple": {
+   "charts": 6,
+   "right": 6,
+   "needed": 4,
+   "stays": true
+  },
+  "ascending, descending triangle": {
+   "charts": 12,
+   "right": 10,
+   "needed": 8,
+   "stays": true
+  },
+  "symmetrical triangle": {
+   "charts": 6,
+   "right": 6,
+   "needed": 4,
+   "stays": true
+  },
+  "wedges": {
+   "charts": 12,
+   "right": 12,
+   "needed": 8,
+   "stays": true
+  },
+  "channels": {
+   "charts": 12,
+   "right": 12,
+   "needed": 8,
+   "stays": true
+  },
+  "rectangle": {
+   "charts": 6,
+   "right": 4,
+   "needed": 4,
+   "stays": true
+  },
+  "flags": {
+   "charts": 12,
+   "right": 11,
+   "needed": 8,
+   "stays": true
+  },
+  "bowls": {
+   "charts": 12,
+   "right": 12,
+   "needed": 8,
+   "stays": true
+  }
+ },
+ "R3": {
+  "charts": 12,
+  "right": 10,
+  "needed": 8,
+  "stay": true
+ },
+ "R4": {
+  "twice": 12,
+  "same mark": 11,
+  "steady": true
+ },
+ "dropped": [],
+ "drop_new_sorts": false,
+ "go_on": true,
+ "reasons": [],
+ "file": "marks2_2026-12-27.json"
+}
