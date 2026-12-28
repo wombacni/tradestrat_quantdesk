@@ -26,11 +26,11 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
 | Pre-registered follow-up tests | 51 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 66 | n/a |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 67 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **282** | **0** |
+| **All entries** | **283** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -359,7 +359,7 @@ Counts:
 | Sessions: overnight, last half hour, intraday momentum |  | 3 | 3 |  | 5 |  | 11 |
 | Calendar and flow effects |  | 5 | 6 |  | 13 |  | 24 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
-| Volatility premium (option selling, VIX roll) |  |  | 6 |  | 8 |  | 14 |
+| Volatility premium (option selling, VIX roll) |  |  | 7 |  | 8 |  | 15 |
 | Risk rules: stops, volatility sizing, leverage |  | 2 | 1 | 1 | 4 |  | 8 |
 | Diversified premia books |  | 4 |  |  |  |  | 4 |
 | Combining strategies | 2 |  | 7 | 2 | 1 |  | 12 |
@@ -581,6 +581,7 @@ Considered and never tested: Long equity index ETF around month-end (and the set
 | `x_variance_risk_premium` | Implied minus realised variance over time (review team E) | exploratory | VIX squared minus next-21-day realised variance: 116 variance points in 1993-2007 (t 6.9), 83 in 2013-2017 (t 4.1), 0.1 in 2018-2021 (t 0.0); the med… | supports not pursuing option selling for alpha | faded after the first sample |
 | `x_vix_roll_futures` | VIX futures roll (short volatility) (review team E, E2) | exploratory | E (VIXY, conditional): net Sharpe 0.74 (0.22 to 1.29), gross 0.80, double cost 0.67, alpha +0.25% a year (t 0.4), 2018-2021 0.38, max loss -4.2%, wor… | not worth it, more firmly on real contracts; no pre-registered test proposed | the return is the benchmark's |
 | `x_coin_variance` | Selling 30-day variance on Bitcoin and Ether | exploratory | Implied volatility above later realised by 10.3 points on Bitcoin and 6.8 on Ether. Sharpe before costs 1.11 and 0.35; after 2.5 points of cost 0.64… | Screened, no tier. Dropped; the premium is real and mostly eaten by costs, the tail is large | costs take it |
+| `x_coin_straddle` | Selling 30-day straddles on Bitcoin and Ether at a measured cost, hedged daily with the p… | exploratory | With the volatility at the money 2.7 and 2.6 points below the index: both 0.83 (t 1.8), Bitcoin 1.13 (t 2.4), Ether 0.43. With 3.8 and 5.5 points 0.3… | Screened, no tier. Missed its own bar (0.8 with t above 2) on t; 2025 and 2026 left closed | the sample cannot decide |
 
 Considered and never tested: Short-volatility carry with VIX ETPs, filtered by term structure (and VRP) (`idea_w2_01`: reserve); Term-structure spread: short front-month vs long mid-term VIX exposure (`idea_w2_03`: reserve); Timed long volatility as a hedge or diversifier (`idea_w2_02`: reject); Option-writing ETFs as a way to get the variance premium (`idea_x4_16`: reject); Free options-implied timing signals (SKEW, put-call, VIX9D/VIX, VVIX) (`idea_w2_15`: reject); Variance risk premium as a predictor of equity returns (SPY in/out) (`idea_w2_04`: reject); Shorting both sides of leveraged/inverse ETF pairs (decay harvest) (`idea_w2_12`: reject); Dealer gamma and dark-pool indices (SqueezeMetrics GEX, DIX) (`idea_w2_16`: reject).
 
