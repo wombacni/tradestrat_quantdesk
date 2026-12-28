@@ -245,3 +245,118 @@ Items with at least 300 filings (a filing counts under each of its items):
 
 By hour of acceptance (New York): 6h 3,284; 7h 3,348; 8h 5,428; 9h 3,692; 10h to 15h 1,300 to 1,900 each; 16h 25,519; 17h 10,276;
 18h to 22h 3,200 together.
+
+## 8. What a program could see at 9:27 (pre-market indication)
+
+`data_premarket.py build`, then `report` (with `data_counts_lib.py`); tables `t8_cases.csv`, `t8_orders.csv`, `pre.parquet`. Population:
+member-days after the exclusion steps of section 5, **no results since the last close** (1,736,897 of 1,764,714; Feb 2017 to 2021).
+Cases = daily open at least k ATR under (down) or over (up) the last close. Pre-market = minute bars that ended by 9:27; "last" = the last
+such bar's close. "Seen" = last price at least 0.75 x k ATR in the same direction. Split by NYSE/Nasdaq as in section 1.
+
+### Cases
+
+| k | side | set | cases | a trade before 9:27 | seen | minutes since last trade p50 / p90 | morning USD p50 / p25 |
+|---|---|---|---|---|---|---|---|
+| 0.75 | down | all | 28,040 | 55% | 45% | 6 / 86 | 186k / 34k |
+| 0.75 | up | all | 22,167 | 59% | 48% | 4 / 75 | 265k / 43k |
+| 1 | down | 500/NDX | 5,928 | 82% | 71% | 2 / 67 | 646k / 117k |
+| 1 | down | 400 | 3,512 | 49% | 39% | 9 / 108 | 77k / 18k |
+| 1 | down | 600 | 3,772 | 40% | 31% | 9 / 100 | 45k / 11k |
+| 1 | down | all | 13,212 | 61% | 51% | 4 / 85 | 255k / 41k |
+| 1 | down | NYSE | 7,100 | 62% | 52% | 4 / 85 | 243k / 43k |
+| 1 | down | NASDAQ | 4,010 | 64% | 54% | 5 / 86 | 393k / 56k |
+| 1 | down | unknown | 2,001 | 53% | 43% | 5 / 81 | 105k / 22k |
+| 1 | up | 500/NDX | 3,877 | 87% | 75% | 1 / 43 | 1,349k / 193k |
+| 1 | up | 400 | 2,377 | 59% | 47% | 5 / 81 | 165k / 30k |
+| 1 | up | 600 | 2,971 | 52% | 41% | 5 / 86 | 73k / 17k |
+| 1 | up | all | 9,225 | 68% | 56% | 2 / 64 | 403k / 54k |
+| 1 | up | NYSE | 4,589 | 69% | 56% | 2 / 60 | 389k / 53k |
+| 1 | up | NASDAQ | 2,699 | 70% | 59% | 3 / 67 | 624k / 71k |
+| 1 | up | unknown | 1,856 | 65% | 54% | 2 / 65 | 256k / 41k |
+| 1.25 | down | all | 7,178 | 65% | 54% | 3 / 81 | 342k / 48k |
+| 1.25 | up | all | 5,140 | 72% | 62% | 1 / 56 | 621k / 66k |
+| 1.5 | down | all | 4,102 | 68% | 58% | 2 / 70 | 540k / 60k |
+| 1.5 | up | all | 3,364 | 74% | 63% | 1 / 54 | 965k / 79k |
+
+By year, k = 1, a trade / seen: 2017 down 57/45%; 2018 down 67/56%; 2019 down 63/52%; 2020 down 58/49%; 2021 down 73/59%; 2017 up 59/48%; 2018 up 68/57%; 2019 up 71/58%; 2020 up 69/58%; 2021 up 75/61%.
+
+### Orders sent on the pre-market price (the reverse)
+
+Every stock-day whose last pre-market price is at least 0.75 x k ATR away gets a limit-on-open order at k. Each order reserves buying power.
+
+| k | side | orders a year | median a day | p90 | most | filled at k (daily open) | filled, both-rule of section 1 |
+|---|---|---|---|---|---|---|---|
+| 0.75 | down | 5,954 | 10 | 33 | 704 | 43% | 39% |
+| 0.75 | up | 6,276 | 15 | 44 | 637 | 34% | 32% |
+| 0.75 | both sides | 12,230 | 30 | 79 | 705 | 38% | 36% |
+| 1 | down | 3,611 | 6 | 17 | 672 | 38% | 34% |
+| 1 | up | 3,471 | 9 | 22 | 595 | 31% | 28% |
+| 1 | both sides | 7,082 | 17 | 40 | 673 | 34% | 31% |
+| 1.25 | down | 2,283 | 4 | 11 | 612 | 35% | 30% |
+| 1.25 | up | 2,081 | 6 | 13 | 510 | 31% | 29% |
+| 1.25 | both sides | 4,364 | 11 | 24 | 613 | 33% | 30% |
+| 1.5 | down | 1,513 | 3 | 8 | 507 | 32% | 28% |
+| 1.5 | up | 1,370 | 4 | 9 | 446 | 32% | 30% |
+| 1.5 | both sides | 2,883 | 7 | 16 | 507 | 32% | 29% |
+
+k = 1 by set (both sides):
+
+| set | orders a year | median a day | p90 | most | filled |
+|---|---|---|---|---|---|
+| 500/NDX | 3,986 | 8 | 24 | 386 | 36% |
+| 400 | 1,498 | 4 | 9 | 168 | 34% |
+| 600 | 1,598 | 5 | 11 | 135 | 30% |
+| 2017 | 4,940 | 16 | 29 | 130 | 34% |
+| 2018 | 5,456 | 17 | 31 | 196 | 29% |
+| 2019 | 5,219 | 16 | 31 | 210 | 32% |
+| 2020 | 12,638 | 19 | 126 | 673 | 42% |
+| 2021 | 6,952 | 19 | 41 | 444 | 26% |
+| NYSE | 3,696 | 8 | 21 | 404 | 34% |
+| NASDAQ | 2,244 | 6 | 14 | 200 | 34% |
+| unknown | 1,097 | 3 | 7 | 85 | 35% |
+
+**Reading.** The pre-market price recognises about half of the down cases at k = 1 (S&P 500/Nasdaq-100 71%, 400 39%, 600 31%); in the S&P
+400 and 600 most cases have no trade or no price far enough. So an order rule built on it takes a different, selected set of cases than
+"every gap of k ATR": a test must select on the 9:27 price and fill on the open, never select on the open. About a third of the orders
+fill. Data limits: the bars are the consolidated tape as stored today, one-minute resolution, no quotes; an indication feed at 9:27 may
+show less.
+
+## 9. Size of the auctions
+
+Same cases. Opening: Nasdaq-100 official cross (Databento, from May 2018); otherwise the largest minute of 9:30 to 9:44, an **upper
+bound**, on the Nasdaq cross days a median 2.4 times the cross. Closing: same day's cross, or the largest bar 16:00 to 16:04, also an upper
+bound, median 2.1 times the cross. Turnover: median of the 20 sessions before (stored daily volume, itself somewhat high). Share = order / the
+percentile shown. Table `t9_size.csv` (also k = 0.75 and 1.5).
+
+| k = 1 | set | n | USD p10 | p25 | p50 | 1,000 USD: share at p10 / p25 / p50 | 10,000 USD: share at p10 / p25 / p50 |
+|---|---|---|---|---|---|---|---|
+| down: open, upper bound | 500/NDX | 5,689 | 1.11m | 2.80m | 7.38m | 0.09 / 0.036 / 0.014% | 0.9 / 0.36 / 0.14% |
+| down: close, upper bound | 500/NDX | 5,646 | 15.16m | 26.03m | 50.79m | 0.007 / 0.004 / 0.002% | 0.066 / 0.038 / 0.02% |
+| down: daily turnover | 500/NDX | 5,924 | 84.77m | 126.30m | 221.18m | 0.001 / 0.001 / 0% | 0.012 / 0.008 / 0.005% |
+| down: open, upper bound | 400 | 3,202 | 195k | 423k | 962k | 0.51 / 0.24 / 0.1% | 5.1 / 2.4 / 1% |
+| down: close, upper bound | 400 | 3,411 | 2.96m | 4.47m | 7.24m | 0.034 / 0.022 / 0.014% | 0.34 / 0.22 / 0.14% |
+| down: daily turnover | 400 | 3,496 | 16.53m | 24.38m | 37.38m | 0.006 / 0.004 / 0.003% | 0.061 / 0.041 / 0.027% |
+| down: open, upper bound | 600 | 3,450 | 65k | 146k | 395k | 1.5 / 0.68 / 0.25% | 15 / 6.8 / 2.5% |
+| down: close, upper bound | 600 | 3,699 | 647k | 1.21m | 2.35m | 0.15 / 0.083 / 0.043% | 1.5 / 0.83 / 0.42% |
+| down: daily turnover | 600 | 3,735 | 3.05m | 5.43m | 10.06m | 0.033 / 0.018 / 0.01% | 0.33 / 0.18 / 0.099% |
+| down: open cross | NDX cross | 1,146 | 1.53m | 2.68m | 5.57m | 0.066 / 0.037 / 0.018% | 0.66 / 0.37 / 0.18% |
+| down: close cross | NDX cross | 1,146 | 12.43m | 19.69m | 37.28m | 0.008 / 0.005 / 0.003% | 0.08 / 0.051 / 0.027% |
+| down: open, upper bound, same days | NDX cross | 1,146 | 3.93m | 7.93m | 17.09m | 0.025 / 0.013 / 0.006% | 0.26 / 0.13 / 0.059% |
+| down: close, upper bound, same days | NDX cross | 1,146 | 26.97m | 42.57m | 80.83m | 0.004 / 0.002 / 0.001% | 0.037 / 0.023 / 0.012% |
+| up: open, upper bound | 500/NDX | 3,876 | 2.12m | 4.06m | 9.87m | 0.047 / 0.025 / 0.01% | 0.47 / 0.25 / 0.1% |
+| up: close, upper bound | 500/NDX | 3,846 | 15.11m | 24.73m | 47.59m | 0.007 / 0.004 / 0.002% | 0.066 / 0.04 / 0.021% |
+| up: daily turnover | 500/NDX | 3,875 | 76.61m | 113.23m | 201.62m | 0.001 / 0.001 / 0% | 0.013 / 0.009 / 0.005% |
+| up: open, upper bound | 400 | 2,374 | 366k | 676k | 1.40m | 0.27 / 0.15 / 0.072% | 2.7 / 1.5 / 0.72% |
+| up: close, upper bound | 400 | 2,359 | 3.24m | 4.96m | 7.83m | 0.031 / 0.02 / 0.013% | 0.31 / 0.2 / 0.13% |
+| up: daily turnover | 400 | 2,372 | 15.26m | 22.28m | 34.30m | 0.007 / 0.004 / 0.003% | 0.066 / 0.045 / 0.029% |
+| up: open, upper bound | 600 | 2,949 | 106k | 239k | 535k | 0.94 / 0.42 / 0.19% | 9.4 / 4.2 / 1.9% |
+| up: close, upper bound | 600 | 2,956 | 694k | 1.25m | 2.49m | 0.14 / 0.08 / 0.04% | 1.4 / 0.8 / 0.4% |
+| up: daily turnover | 600 | 2,959 | 2.68m | 4.76m | 9.14m | 0.037 / 0.021 / 0.011% | 0.37 / 0.21 / 0.11% |
+| up: open cross | NDX cross | 666 | 1.83m | 3.60m | 7.99m | 0.055 / 0.028 / 0.013% | 0.55 / 0.28 / 0.12% |
+| up: close cross | NDX cross | 666 | 12.43m | 20.68m | 36.74m | 0.008 / 0.005 / 0.003% | 0.08 / 0.048 / 0.027% |
+| up: open, upper bound, same days | NDX cross | 666 | 5.67m | 10.39m | 26.79m | 0.018 / 0.01 / 0.004% | 0.18 / 0.096 / 0.037% |
+| up: close, upper bound, same days | NDX cross | 666 | 27.06m | 44.69m | 80.79m | 0.004 / 0.002 / 0.001% | 0.037 / 0.022 / 0.012% |
+
+**Reading.** The thin end is the S&P 600 opening: at the 10th percentile even the upper bound is about 65k USD (10,000 USD = 15%); if
+the Nasdaq-100 ratio of 2.4 carried over (not measured there) the print would be near 27k and the share over a third. 1,000 USD an order is
+small against every percentile shown (about 4% at worst on that assumption). The closing auction is some ten times the opening one.

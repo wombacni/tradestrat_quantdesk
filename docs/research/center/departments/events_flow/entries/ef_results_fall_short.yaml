@@ -1,0 +1,47 @@
+id: ef_results_fall_short
+title: Short sale of stocks down a tenth on bad results, with a waiting order
+family: intraday_events
+group: exploratory
+status: exploratory
+asset_class: US stocks, S&P 1500 and Nasdaq-100 members of the day, dead companies included
+horizon: hours
+period: 2017-02-01 to 2021-12-31
+tested_on: '2026-12-28'
+idea: >-
+  A stock that has traded 10% or more under its last close by 10:00 on a results morning goes on falling. Sell it short with a limit one cent over the last price, live from 10:02 to 10:11, filled only when a minute bar trades through it;
+  buy it back in the closing auction; five places of a fifth.
+idea_source: IS02 C and P05 short of the strategy search (27 Dec 2026); screen approved by the head of research, round events_flow-r01
+reason: Holders sell through the day; short sellers may not hit the bid after a fall of 10% (Rule 201), so the gap closes slowly. The question was what is left when the order has to wait.
+data: ext/alpaca_minutes, ext/alpaca_daily (official closes), earnings calendar of ext/sec_fundamentals
+data_read:
+- ext/alpaca_minutes and ext/alpaca_daily, members of the day | 2017-02-01 to 2021-12-31 | one screen, fill of a signal already known on these years, not blind
+locked_read: none; nothing from 2022 on was opened
+benchmark: the same cases sold at 10:02 without the rule; other stocks of the same list and day; SPY
+headline:
+  metric: return a signal after 7 bp of cost, a signal not filled counts as zero, bp
+  value: 31.1
+  lo: -3.6
+  hi: 65.8
+plain: Stocks that crash on bad results tend to fall further that day, but sellers bound by the short-sale rule caught only half of it, and most of that came from a single year.
+result: >-
+  525 signals. Sold at 10:01 without the rule 72.4 bp before cost (t 3.6, the known figure, rebuilt), at 10:02 66.0; with the waiting order 36.7 (t 2.1), after 7 bp 31.1 (t 1.8), after 14 bp 25.5. Filled 81% of the signals with 45.6 bp from the limit
+  to the close, not filled 196.6. By year after cost 97.5, 23.7, 19.1, -4.3, 9.5; each day once 21.4; without the ten best days -5.3. Account 6.0% a year, largest loss 8.8%, 77% of days empty; 2018 to 2021 2.4% a year.
+verdict: >-
+  Dropped: three of six conditions fixed before the run were missed (31 a signal against 50, 21 by day against 35, below zero without the ten best days). Exploratory, no tier. The signal was chosen after a first look, so the screen could stop the idea, not confirm it;
+  it does not show that the effect is absent.
+failure_class: untradable_fill
+trials: 42
+reopen_if: Quotes that show what a permitted order really gets in the first minutes, or options on these stocks, and data nobody has read; not other settings on 2017 to 2021.
+notes: >-
+  The trials are all rows of the log for this idea, made-up data and checks included; about 90 earlier looks on the same years come on top. In 199 of 423 fills the price stood above the limit when the order went live; the rule may refuse such an order (27.1 bp a signal if so).
+  Easy borrowing was assumed and is unproven.
+sources:
+- docs/research/center/departments/events_flow/rounds/events_flow-r01.md
+- docs/research/center/departments/events_flow/notes/events_flow-r01_fall_result.md
+- docs/research/center/departments/events_flow/notes/events_flow-r01_skeptic_fall_plan.md
+- docs/research/center/departments/events_flow/notes/events_flow-r01_skeptic_fall_result.md
+- scripts/research/center/events_flow/trials.csv
+links:
+  code: scripts/research/center/events_flow/fall_run.py
+  result: docs/research/center/departments/events_flow/rounds/events_flow-r01.md
+  config: config/research/ef_results_fall_short.yaml

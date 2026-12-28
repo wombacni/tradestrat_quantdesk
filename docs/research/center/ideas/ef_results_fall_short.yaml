@@ -2,7 +2,7 @@ id: ef_results_fall_short
 department: events_flow
 title: Sell short what has fallen a tenth on bad results, with an order the short-sale rule allows
 thesis: >
-  A stock that is down 10% or more at 10:00 on the morning after results goes on falling to the close. Sell it short with a resting limit one cent over the last price, valid ten minutes, and buy it back in the closing auction. At most five at a time.
+  A stock that has traded 10% or more under its last close by 10:00 on the morning after results goes on falling to the close. Sell it short with a resting limit one cent over the last price, valid ten minutes, and buy it back in the closing auction. At most five at a time.
 who_pays: >
   Holders who sell through the day because funds decide slowly and work large orders. Short sellers, who would close the gap at once, may not hit the bid after a fall of 10% (Rule 201 of Regulation SHO, that day and the next). The rule stands, so the cause stands.
 source: >
@@ -15,9 +15,9 @@ new: >
 data: >
   Minute bars and 8-K item 2.02, members of the day. Seen, before costs, 10:01 to the close: 72 bp (t 3.6, 107 a year, over USD 20M traded a day), by year 151, 54, 80, 13, 47; the wider set from 9:31 80 bp over like stocks, 56 of it left at 10:01 (161 a year).
   2022 to 2026 unread: about 530 to 800 cases, smallest visible effect 50 to 40 bp (one-sided 5%, 80%, from the error of 20 bp seen on 525 cases). Expected after a cut by half for the choice: 30 to 40 bp; cost about 7. So one read decides only if most of the seen effect is real.
-status: approved
+status: tested
 decision: >-
   Approved as a screen of the fill only, 2017 to 2021 (head, 28 December 2026): how much of the 72 bp seen is left when the order has to wait over the bid. One form as written. The
   signal was chosen after a first look, so this screen can stop the idea and cannot confirm it. A read of 2022 on is a separate decision.
-kb:
+kb: ef_results_fall_short
 date: 2026-12-28

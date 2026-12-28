@@ -26,11 +26,11 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
 | Pre-registered follow-up tests | 55 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 70 | n/a |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 71 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **290** | **0** |
+| **All entries** | **291** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing

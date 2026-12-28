@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Shorting stocks after a crash on results, with an order the short-sale rule allows (28 Dec 2026):** 31 bp a signal were left after costs in 2017 to 2021 instead of 65, because the stocks that fell most got away; below the hurdle of 50 fixed beforehand, dropped. `docs/research/center/departments/events_flow/rounds/events_flow-r01.md`.
 - **A market filter on the coin book of American demand (28 Dec 2026):** less long in a falling and less short in a rising market (Bitcoin's 20- against 200-day EMA with a band of 3 to 5%) made 24.4% a year with a largest loss of 22% in 2021 to 2024, the unchanged book 20.2% with 9%. None of 36 forms was better for its risk. The band did avoid 10 of 11 false crossings. `docs/research/center/departments/crypto/rounds/crypto-r01.md`.
 - **The coin book of American demand cannot be refined on the past (28 Dec 2026):** the price gap has hardly ranked coins since 2022, no reason found explains the fade; new days of 2027 to 2030 will judge the unchanged rule (`coin_america_forward`, frozen).
 - **Choosing a setting or holding all of them (28 Dec 2026):** a rule's look-back picked each year from the last ten years did not beat holding all seven look-backs at once in 14 groups of markets from 1941 to 2021 (-0.05 Sharpe, -0.11 to +0.01); a gain worth having is ruled out inside a group. Whether fresh estimates beat old ones stays open. `docs/research/next-level/results/ml_setting_persistence/RESULT.md`.
