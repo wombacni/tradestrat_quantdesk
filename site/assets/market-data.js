@@ -18,6 +18,8 @@ export const loadPaper = () => optional("paper.json");
 export const loadPaperLive = () => optional("paper_live.json");
 /** Our own paper account (docs/DESK_ACCOUNT.md), or null when this build has none (or one of another schema). */
 export const loadDeskAccount = () => optional("desk_account.json").then((d) => (d && d.schema === 1 && d.books?.length ? withSent(d) : null));
+/** The extra depot beside it (quantdesk/coin_demand), one day behind, or null when this build has none. */
+export const loadDeskExtra = () => optional("desk_extra.json").then((d) => (d && d.schema === 1 ? d : null));
 /** The index of the stock radar, or null when this build has none (or one of another schema). */
 export const loadRadar = () => optional("radar/index.json").then((d) => (d && d.schema === 1 && d.sectors?.length ? d : null));
 

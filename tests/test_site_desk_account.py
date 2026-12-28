@@ -146,3 +146,36 @@ def test_a_trade_on_its_way_shows_until_a_build_has_dealt_with_it(tmp_path):
         see({{}})];
     }})""")
     assert got == [3, 0, [["BRK-B", "taken"]], [], [["KO", "sent"]], [["TPR", "sent"]], []]
+
+
+def extra(tmp_path, expr):
+    return node(tmp_path, "globalThis.localStorage = { getItem: () => null, setItem() {} };\n"
+                          "import * as X from './desk-extra.js';\n"
+                          f"console.log(JSON.stringify({expr}));")
+
+
+def test_the_extra_depot_says_what_is_missing_late_or_provisional(tmp_path):
+    book = {
+        "schema": 1, "status": "running", "start": "2026-03-01", "through": "2026-03-03",
+        "asof": "2026-03-04T00:00:00Z", "equity": 10100, "initial": 10000, "ret": 0.01,
+        "last_day": 0.002, "long": 5000, "short_": -4900, "corrections": [["2026-02", -1.25]],
+        "daily": [["2026-02-28", 10000], ["2026-03-01", 10050], ["2026-03-02", 10080],
+                  ["2026-03-03", 10100]],
+        "positions": [{"symbol": "AAA", "side": "long", "weight": 0.5, "value": 5000,
+                       "change": 0.1}],
+    }
+    d = json.dumps(book)
+    at = "Date.parse('{}')".format
+    got = extra(tmp_path, f"""[X.stateOf(null), X.stateOf({{status: 'waiting', start: null}}),
+      X.stateOf({{status: 'waiting', start: '2026-03-01'}}),
+      X.stateOf({d}, {at('2026-03-05T12:00Z')}),
+      X.stateOf({d}, {at('2026-03-06T12:00Z')}), X.fundingText({d}), X.courseOf({d}).value.at(-1),
+      X.extraRoute(['paper', 'extra']), X.extraRoute(['paper', 'extra', 'nothing']),
+      X.extraSection({d}), X.extraSection(null)]""")
+    assert got[0] == "The extra depot has no figures in this build."
+    assert got[1] == "It has not begun yet." and got[2].startswith("It begins on 1 Mar")
+    assert got[3] == "" and got[4].startswith("New figures are late.")
+    assert "provisional" in got[5] and "−$1.25 for February 2026" in got[5]
+    assert got[6] == pytest.approx(0.01) and got[7] == {"tab": "overview"} and got[8] is None
+    assert "$10,100" in got[9] and "not proven" in got[9] and "one day behind" in got[9]
+    assert "no figures" in got[10]

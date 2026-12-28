@@ -1,4 +1,5 @@
-// The Paper board: first both accounts side by side, then our own account (desk-account-board.js), then Alpaca.
+// The Paper board: first both accounts side by side, then our own account (desk-account-board.js), the extra depot
+// (desk-extra.js), then Alpaca.
 // layout() decides which Alpaca tiles exist and where they stand (order of the list: order on the phone); the
 // rest draws them. All figures and words come from paper-data.js and desk-account-data.js. Paper money only.
 import { registerBoard } from "./router.js";
@@ -15,9 +16,10 @@ import { bookMini, gapRows, workColumns, fillDots } from "./charts-paper.js";
 import { addCompareTile } from "./compare.js";
 import { namedHtml } from "./tickers.js";
 import { liveOf, liveTime } from "./paper-live.js";
-import { loadPaperLive, loadDeskAccount } from "./market-data.js";
+import { loadPaperLive, loadDeskAccount, loadDeskExtra } from "./market-data.js";
 import { leadOf, loadKinds } from "./desk-account-data.js";
 import { overviewTile, deskOverview, deskSection } from "./desk-account-board.js";
+import { extraSection } from "./desk-extra.js";
 
 // ------------------------------------------------------------------ layout
 /** `n` tiles in rows of at most `per`, each row sharing the 12 columns out: [{ c, row, w }]. */
@@ -268,12 +270,13 @@ function alpacaSection(d, live, filled) {
     <div class="grid pb-${state}">${tiles.map((t, i) => tileHtml(state, { ...t, filled: !filled && !i }, d)).join("")}</div></section>`;
 }
 
-/** The whole board as html. d: data/paper.json, live: data/paper_live.json, desk: data/desk_account.json; each may be null. */
-export function boardHtml({ d = null, live = null, desk = null } = {}) {
+/** The whole board as html. d: data/paper.json, live: data/paper_live.json, desk: data/desk_account.json, extra:
+ *  data/desk_extra.json; each may be null. The extra depot belongs to our account's build but to none of its sums. */
+export function boardHtml({ d = null, live = null, desk = null, extra = null } = {}) {
   const ours = desk && deskOverview(desk), alpaca = alpacaOverview(d, live);
   const two = [ours, alpaca].filter(Boolean).length, w = two === 2 ? 6 : 12;
   const over = two ? `<div class="grid pb-over">${ours ? overviewTile({ ...ours, key: "ours", title: "Our account", href: "#/paper/desk", w, c: 1, filled: true }) : ""}${alpaca ? overviewTile({ ...alpaca, key: "alpaca", title: "Alpaca", href: "#/paper/positions", w, c: two === 2 ? 7 : 1, filled: !ours }) : ""}</div>` : "";
-  return `${leadHtml({ d, desk, ours, alpaca })}${over}${desk ? deskSection(desk) : ""}${d || alpaca ? alpacaSection(d, live, two > 0) : ""}<section class="pb-sec pb-tests"></section>`;
+  return `${leadHtml({ d, desk, ours, alpaca })}${over}${desk ? deskSection(desk) : ""}${desk || extra ? extraSection(extra) : ""}${d || alpaca ? alpacaSection(d, live, two > 0) : ""}<section class="pb-sec pb-tests"></section>`;
 }
 
 export function initPaperBoard() {
@@ -281,7 +284,7 @@ export function initPaperBoard() {
     path: "#/paper",
     title: "Paper",
     async render(root) {
-      const load = async () => { const [d, live, desk] = await Promise.all([loadPaper().catch(() => null), loadPaperLive(), loadDeskAccount(), loadKinds()]); return { d, live, desk }; };
+      const load = async () => { const [d, live, desk, extra] = await Promise.all([loadPaper().catch(() => null), loadPaperLive(), loadDeskAccount(), loadDeskExtra(), loadKinds()]); return { d, live, desk, extra }; };
       const parts = (x) => [x.d, x.live, x.desk].filter(Boolean).length;
       const draw = async (x) => {
         root.innerHTML = boardHtml(x);

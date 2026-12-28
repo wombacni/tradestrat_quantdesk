@@ -30,6 +30,7 @@ import { initCompare } from "./compare.js";
 import { initBook } from "./book-view.js";
 import { initDeskAccount } from "./desk-account-view.js";
 import { initDeskTrade } from "./desk-account-trade.js";
+import { initDeskExtra } from "./desk-extra.js";
 
 initInfo();
 initShell();
@@ -59,6 +60,7 @@ initPaperBoard();
 initCompare();
 initDeskTrade();
 initDeskAccount();
+initDeskExtra();
 initPaperViews(); // before the book view, which takes every other #/paper/<x>
 initBook();
 startRouter();
