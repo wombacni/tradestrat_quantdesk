@@ -179,7 +179,7 @@ def main() -> None:
         for top in (1, 2, 3):
             x, lg = book(mk, 12, 12, top, a, b, 0, january=True, **k)
             print(f"January, {name}, best {top}: 10,000 became {10_000 * x.iloc[-1]:,.0f}; largest loss {(x / x.cummax()).min() - 1:.0%}", [" ".join(z[1]) for z in lg] if top == 1 else "")
-    for k, (s, e) in span.items():
+    for s, e in span.values():
         if e <= s:
             continue
         print(f"\nBEST ONE, 12 months, by starting month, {s.year} to {e.year}: money from 10,000")

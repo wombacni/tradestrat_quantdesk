@@ -12,7 +12,8 @@ dev_start: 2001-01-01
 dev_end: 2021-12-31
 locked_start: 2022-01-03
 locked_end: 2026-12-11
-replication: ["ext/intl_stocks"]
+replication:
+  - {name: five_foreign_indices, dataset: "ext/intl_stocks", start: 2009-01-01, end: 2026-12-11, reason: "indices the picture does not show; description only, survivors only"}
 benchmark: "SPY with dividends"
 factors: []
 headline: grid_average
