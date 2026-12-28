@@ -1,0 +1,20 @@
+id: mo_sectors_abroad
+department: momentum
+title: The strongest sectors inside each foreign country
+thesis: In each of about 20 developed markets hold the best three of eleven sectors against all sectors at equal weight; average over the countries.
+who_pays: Investors who take news of an industry in slowly, analysts and funds bound to index weights.
+source: >-
+  Giannikos, Ji, "Industry momentum at the end of the 20th century", 2007, read in full by the scout, not by the lead: developed markets outside the US 1971 to 2000, winners 0.49% a month over their
+  market (t 6.4), winners less losers 0.54 (t 4.4), before costs (https://ijbe.fcu.edu.tw/past_issues/NO.6-1/pdf/vol_6-1-3.pdf).
+nearest: [mom_rot_sectors, search_etf_allocation, same_month_stocks]
+new: Sector returns inside other countries, dead companies included; the store has them for the US only.
+data: >-
+  Not in the store. Jensen, Kelly, Pedersen offer eleven sectors for all countries, no account seen, CC BY-NC 4.0 (page read 28 Dec 2026; rules on automated access not stated). About 40 KB a country
+  (size of the US file), start unknown; the US sector file begins in July 1999. Nobody here has read it. Smallest effect about 2 points a year, a judgement: 8% noise a country, a quarter
+  of it shared, 1999 to 2021. Expected after 2000: 1 to 2 before costs (scout's judgement). Eleven sectors are too few for a question about concentration.
+status: rejected
+decision: >-
+  No download now: eleven sectors cannot answer a question about concentration, and the smallest effect (about 2) is at the upper end of what is expected (1 to 2). It may return as a
+  question about sector strength abroad, with the start of the data and the terms on automated reading settled first.
+kb:
+date: 2026-12-28

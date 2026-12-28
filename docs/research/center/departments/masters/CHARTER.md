@@ -11,6 +11,9 @@ idea that belongs to another department gets a card with that department's name.
 
 ## Current direction
 
+**Owner's word, 28 December 2026 (goes before the points below):** he is looking for strategies with a high return. More swing is accepted if the return pays for it; swing alone is no reason to reject an idea. The first card must be a rule that seeks a high return, stated in money a year with its largest loss
+beside the index. His paper books are not a subject of the department's research unless he asks. For coins Binance is the first source.
+
 1. **One investor or house at a time.** What is documented (letters, papers, books, talks, court and fund filings), what is legend, what can be written as a rule, what record is
    audited. Begin with those who published rules and results: AQR, Man AHL and Winton, Capital Fund Management, Ed Thorp, Robert Carver, Andreas Clenow, Wesley Gray, Ernest Chan.
    Firms like Renaissance publish next to nothing: say so and do not fill the gap with stories.

@@ -1,0 +1,31 @@
+# Settings of docs/research/next-level/prereg/ml_setting_persistence.md. A measurement, no strategy.
+end: 2021-12-31
+lookbacks: [1, 3, 6, 9, 12, 18, 24]      # months
+published: 12
+choice_months: 120                       # months of past net returns the choice looks at
+vol_months: {window: 36, least: 24}
+cut: 0.25                                # daily returns of countries and futures are cut at this size either way
+rs: {share: 0.6666666667, least_members: 6}
+costs_bps: {default: 5, fx: 2, bond: 2, double: 2}
+margin: 0.05                             # smallest gain worth having, Sharpe units
+middle: 0.025
+error: {lag_weights: [0.6666666667, 0.3333333333], multiplier: 1.73}
+data:
+  industries: ext/french/clean/49_industry_portfolios_daily__vw_returns_daily.parquet
+  tbill: ext/french/clean/f-f_research_data_factors_daily__factors_daily.parquet
+  countries: ext/jkp/clean/all_countries_mkt_daily_vw_cap.parquet
+  factors: ext/jkp/clean/usa_all_factors_daily_vw_cap.parquet
+  futures: ext/futures_proxies/clean/carver_multiple.parquet
+countries: {from: 1986-01-01, least_stocks: 20, list: [aus, aut, bel, can, che, deu, dnk, esp, fin, fra, gbr, hkg, irl, ita, jpn, nld, nor, nzl, prt, sgp, swe]}
+factors: {from: 1950-01-01}
+futures:
+  farm: [OJ, SOYOIL, SUGAR11, COTTON2, COCOA, OATIES, SOYMEAL, LIVECOW, CORN, WHEAT, LEANHOG, FEEDCOW, CANOLA, SOYBEAN, RICE, REDWHEAT, MILK]
+  metals: [SILVER, PLAT, GOLD, PALLAD, COPPER]
+  energy: [HEATOIL, GASOILINE, GASOIL, CRUDE_W, BRENT_W, GAS_US]
+  fx: [CAD, CHF, GBP, JPY, AUD, MXP, BRE, ZAR, EUR]
+  bond: [US20, US10, US5, GILT, EURIBOR, CAD10]
+  shares: [SP500, FTSE100, HANG, IBEX, FTSE250, NASDAQ]
+units:
+  RS: {industries: [industries], countries: [countries], factors: [factors], futures_commodities: [farm, metals, energy], futures_fx: [fx]}
+  TS: {industries: [industries], countries: [countries], factors: [factors], futures_farm: [farm], futures_metals: [metals], futures_energy: [energy], futures_fx: [fx], futures_bond: [bond], futures_shares: [shares]}
+families: [industries, countries, factors, futures]

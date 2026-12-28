@@ -1,0 +1,10 @@
+trend as on record (00:00 part): turnover 30 times the money a year (long side 13), long 0.11, short 0.13, deviation 16.3%, largest single position, median day 1.1%, 99th percentile 3%
+size fixed at entry, winners run: turnover 23 times the money a year (long side 11), long 0.15, short 0.13, deviation 16.0%, largest single position, median day 1.8%, 99th percentile 6%
+size fixed at entry against record, equal deviation: correlation 0.89, deviation of the difference 7.6% a year, smallest lead visible in 3.83 years (one-sided 5%, 80% power) 9.7% a year
+log change of a coin's 30-day deviation over the next 30 days, median coin-day (last value uses prices to the end of 2024)
+      after a strong rise     n after a strong fall n fall   all
+2021                 +7%  4353                -24%   1673   -9%
+2022                -10%  1021                 -4%   5053  -12%
+2023                +10%  3334                 +2%   3026   -6%
+2024                 +2%  2242                 -3%   2435   -6%
+funding a year, mean over coins and days, by year: all {2021: 0.265, 2022: -0.053, 2023: 0.008, 2024: 0.126} | coins in an upward trend {2021: 0.245, 2022: -0.076, 2023: -0.149, 2024: 0.111}

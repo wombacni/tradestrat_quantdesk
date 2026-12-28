@@ -1,0 +1,22 @@
+id: cr_america_refined
+department: crypto
+title: A refined form of the book on American demand between coins (volume share alone, without the price gap)
+thesis: >-
+  The only refinement the diagnosis suggests is to drop the price gap and rank coins on the change of their volume share at Coinbase alone. The lead does not propose it: no reason found explains the fade, so it
+  would be a new setting chosen on the years that show it.
+who_pays: >-
+  Meant to be sellers who meet large American buyers that do not finish in a day. That they still pay is not shown: the ranking power of the whole score was 0.003 in 2026.
+source: >-
+  Own diagnosis, scripts/research/center/crypto/what_faded.py. Anastasopoulos and others, "Order flow and cryptocurrency returns", version of November 2024, excerpt (read by the scout): American order flow adds nothing once
+  world order flow is known (82 coins, 2018 to June 2022).
+nearest: [coin_premia]
+new: Nothing but the setting. Filed so that nobody proposes it again without a reason.
+data: >-
+  No unread sample exists. Coinbase and Kraken are read for April 2021 to December 2026; before that there are about nine months with 20 coins, which could only show that the effect once existed. Months to come:
+  on the error of the daily rank correlation (0.0083 over 3.7 years), one year shows 0.040, four years 0.020, and the 0.012 of 2025 and 2026 would take about eleven years.
+status: rejected
+decision: >-
+  Rejected as a test on the past (head, 28 December 2026): no reason found explains the fade, no unread sample can judge a new form, and the volume share alone did worse than the
+  unchanged rule in 2025 and 2026 (0.41 against 1.07). Its successor is the forward plan `coin_america_forward`.
+kb:
+date: 2026-12-28

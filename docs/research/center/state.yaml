@@ -1,11 +1,39 @@
-# Written by scripts/research_center.py (start, stage, close). The head of research changes
-# `parallel` and `queue` by hand. Guide: docs/research/center/README.md
-parallel: 2
+# Written by scripts/research_center.py (start, stage, close). The head of research
+# changes `parallel` and `queue` by hand. Guide: docs/research/center/README.md
+parallel: 3
 queue:
+- crypto
 - momentum
 - masters
-- crypto
 - events_flow
 - models
 - cross_asset
-rounds: []
+rounds:
+- id: momentum-r01
+  department: momentum
+  stage: closed
+  started: '2026-12-28T18:06:56+00:00'
+  outcome: not_decidable
+  feedback: The best three S&P 500 stocks led the index over nearly every span to 2021, with losses up to 71%, but
+    twenty years cannot rule out luck; next a buyable form of industry strength, no more looks at these years.
+  closed: '2026-12-28T20:09:09+00:00'
+- id: models-r01
+  department: models
+  stage: closed
+  started: '2026-12-28T18:06:56+00:00'
+  outcome: useful_negative
+  feedback: Inside a group of markets the average of all look-backs is as good as last decade's best; fresh against
+    old estimates stays open; next a rule that seeks a high return among mid-sized and small stocks.
+  closed: '2026-12-28T20:16:54+00:00'
+- id: crypto-r01
+  department: crypto
+  stage: ideas_review
+  started: '2026-12-28T19:37:11+00:00'
+- id: masters-r01
+  department: masters
+  stage: scouting
+  started: '2026-12-28T20:09:21+00:00'
+- id: events_flow-r01
+  department: events_flow
+  stage: scouting
+  started: '2026-12-28T20:20:53+00:00'

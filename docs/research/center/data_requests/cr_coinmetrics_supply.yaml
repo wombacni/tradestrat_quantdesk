@@ -1,0 +1,18 @@
+id: cr_coinmetrics_supply
+department: crypto
+source: Coin Metrics, community data (API, and GitHub coinmetrics/data)
+url: https://community-api.coinmetrics.io/v4/
+terms: >
+  CC BY-NC 4.0 (LICENSE of github.com/coinmetrics/data, read 28 December 2026); no account, no key. The former terms page now
+  redirects to the vendor's product page, so no further terms were read. Non-commercial: the owner decides whether research
+  for own-account trading is allowed under it (already open since crypto_archive.md).
+size_gb: 0.2   # GitHub states 0.17 GB for the whole repository; two metrics by API would be less
+needed_for: [crypto-r01]  # size and supply of coins; no card yet
+point_in_time: >
+  No. History before 2021 carries completion times of February 2021; later rows about 3 to 5 hours after the day ended, later
+  revisions not known. Supply is project-reported. May describe, not prove, before 2021.
+dead_names: partly; 69 of 864 assets with CapMrktEstUSD ended before 2026; SplyCur only 139 assets, many coins missing
+second_source: CapMrktEstUSD and SplyCur against each other on the overlap; public supply figures of a sample of coins by hand
+status: owner
+decision: waits for the owner (data engineer, not decided by the head)
+date: 2026-12-28

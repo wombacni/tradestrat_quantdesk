@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 54 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 67 | n/a |
+| Pre-registered follow-up tests | 55 | 0 |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 68 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **286** | **0** |
+| **All entries** | **288** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,9 +40,9 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 116 |
+| Why it did not pass (main reason) | Tests, of 117 |
 |---|---|
-| a simpler rule does as well (`no_better_than_simpler`) | 28 |
+| a simpler rule does as well (`no_better_than_simpler`) | 29 |
 | no edge before costs (`no_gross_edge`) | 18 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | the sample cannot decide (`low_power`) | 13 |
@@ -110,6 +110,7 @@ Each lesson names the entries that support it. They are the desk's own evidence,
    when the whole design is redone each year; `dual_momentum_etf` -0.29 becomes -0.61
    (`corrections.md`, "How to read the momentum records"). The S&P 500 momentum book keeps up with SPY only on its own
    rebalance day, rank 3 of 21 (`audit_rebalance_day_luck`).
+   These figures compare with settings picked in hindsight: they show that hindsight flatters, not that a yearly choice loses (lesson 39 has the fair comparison).
 3. **Most of what looked like skill was market exposure.** The core book's excess return is 69% SPY
    (`x_core_hedged_residual`); the momentum books carry a market beta of 1.2 to 1.3 and a momentum beta of 0.56 and
    0.67 (`next-level/audit/AUDIT.md`, section 3). A deflated Sharpe near 1 does not mean skill: it tests against
@@ -225,6 +226,15 @@ From the second attempt with networks (28 Dec 2026):
     6 to 11 points more of the coming breaks than the checklist, and just as many more where no break came: they name common shapes more often.
     Equal precision of first calls did not catch it. And half of the charts the owner judged were the checklist's own calls with its name on them.
     Count finds at moments without the event as well, and deal the charts of both sides without a name.
+
+From the first round of the research center (28 Dec 2026):
+
+37. **"Since year X" needs all first years.** `mo_narrow_or_wide` first read "the lead was made by 2005": level with SPY from 2006, 10.8% a year each. 2006 was the least favourable of sixteen first years; from 2010 it was 20.5% against 14.9%. A cut found after the yearly
+    table was seen deserves distrust whether it speaks for a rule or against it. Show every first year, and the spans without the best one.
+38. **Compute the expected effect for the contrast that is tested.** The same round took its expectation from the top tenth of stocks against the top three tenths and used it for the best three of 16 countries against the best five. The books were nearly the same: 0.9 points to expect, not 1.5, with 1.2 to 1.7 visible.
+39. **Hold all sensible settings before you choose one.** In `ml_setting_persistence` the look-back that was best over ten years was a little better than a typical one, but holding all seven was worth twice as much: choice minus average -0.05 Sharpe (-0.11 to +0.01), a gain of 0.05 ruled out inside a group of
+    markets. For all groups in one book the question is open, and so is whether a fresh choice beats an old one. A measure of how long rankings last cannot answer this: it said "choosing pays" with one bad setting and nothing gained.
+40. **A plan's data rules are steps in an order.** "Weekend rows are dropped" was read in two ways (before or after returns are computed) and moved the result by more than the tolerance. Let the checker write down his readings before the freeze.
 
 ### Drawdown rules: what the records say
 
@@ -367,7 +377,7 @@ Counts:
 <!-- KB:family_counts -->
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
-| Momentum (stocks and funds ranked on past return) | 3 | 16 | 8 | 1 | 10 | 1 | 39 |
+| Momentum (stocks and funds ranked on past return) | 3 | 16 | 9 | 1 | 10 | 1 | 40 |
 | Trend (long or cash on an asset's own trend) | 1 | 7 | 4 | 1 | 2 |  | 15 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 8 |  | 7 |  | 23 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
@@ -388,7 +398,7 @@ Counts:
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
 | Machine learning |  | 6 | 1 |  | 2 |  | 9 |
-| Method: the bar, power, evidence strength |  | 1 | 10 |  |  |  | 11 |
+| Method: the bar, power, evidence strength |  | 2 | 10 |  |  |  | 12 |
 <!-- /KB -->
 
 Headline figures are Sharpe ratios above T-bills, net of costs, at tradable timing, unless the cell says otherwise;
@@ -429,6 +439,7 @@ sentences, intervals and sources are in the data file.
 | `reruns_wave1` | Reruns on better data, wave 1: did missing dead names flatter four momentum records | pre-registered test | Three records unchanged (mom_rot_ndx100, mom_rot_sp500, mom_div: +0.5, +0.0 and -0.4 points a year). ndx_leaders open: better under the main delistin… | The claim that missing dead names flattered the record is falsified for all four, only in the windows tested.… | not a failure (measurement or open) |
 | `europe_momentum_oos` | Europe, published size-by-momentum portfolios: did the winners among smaller companies be… | pre-registered test | 2.00 [-4.40, 8.40] points a year, winners less own size group, second size fifth, before costs, 2022-01 to 2026-10 | NOT SHOWN: not shown, consistent with a smaller effect or none. By the plan the share-book form of the area i… | the sample cannot decide |
 | `best_stock` | Buy the best S&P 500 stocks of the past months and hold them for months (the picture "10K… | pre-registered test | 1.05 t of the monthly log lead of the claim book over SPY, 2015 to 2026 | Not shown, Tier C. The picture is the luckiest of twelve starting months. The half-year form with three names… | the sample cannot decide |
+| `mo_narrow_or_wide` | The three strongest of the winners against the whole group of winners, in stocks, US indu… | exploratory | 3.10 [0.90, 5.30] points a year, best three less the strongest third, US industries 1927 to 2021, after costs | Screened, no tier. The lead of the three strongest stocks holds over most spans and is not proven: twenty yea… | the sample cannot decide |
 
 Considered and never tested: Short-term momentum (high-turnover winners) and reversal-timed entry (`idea_b17`: reserve); 52-week high (`idea_b10`: reject); Sector-neutral vs industry momentum; factor momentum (`idea_b13`: reject); Frog in the pan / trend clarity (`idea_b15`: reject); All-time-high entry, wide trailing stop, single stocks (`idea_x3c`: reject); Long winners among coins (`idea_t23`: reject); Beta-targeted momentum (index exposure added when the winners are low-beta) (`idea_hb_beta_target`: withdrawn by all fi…); Momentum when it is paid (winners in favourable market states, the index otherw… (`idea_hb_state_momentum`: reject); Day and night momentum (ranking on the past intraday return) (`idea_hb_day_night`: reserve); Momentum in European and German mid caps (own book or a Europe momentum fund) (`idea_hr_europe_momentum`: Own share book clos…).
 
@@ -726,4 +737,5 @@ Considered and never tested: Machine-learning composites of published signals (`
 | `x_r2_check` | Rule R2 (split repair) checked against the checked US panel (exploratory data check) | exploratory | 0.08 largest direct effect on a headline, points of return a year | No verdict of the six tests (learned_weights_v2, ath_trend, path_shape, reversal_lowturn, slope_rank, trend_f… | not a failure (measurement or open) |
 | `search_literature` | Strategy search, literature: 45 published ideas read, five screened | exploratory | No candidate. No second key beats the plain trend filter: each keeps the money invested longer, earns a little more and loses more in falls (abroad 1… | Screened, in-sample; no tier. No candidate; LT01 to LT45 stay as a ranked list | a simpler rule does as well |
 | `reruns_wave2` | Reruns on better data, wave 2: two sector rules with the dead names, and the reused-ticke… | pre-registered test | Both sector rules open (-0.6 and -1.0 points a year under the main delisting table, flattered under flat_30). earn_reaction unchanged, fault 0.02 poi… | No tier change. Open point 11 is measured: small for earn_reaction, above the stated 0.5 points for pre_annou… | not a failure (measurement or open) |
+| `ml_setting_persistence` | Does choosing a rule's look-back from past data beat holding all look-backs at once | pre-registered test | -0.05 [-0.11, 0.01] Sharpe ratio, yearly choice minus average of all settings, net, mean over groups held alone | Take the average, inside a group of markets: a gain of 0.05 Sharpe or more from choosing is ruled out on aver… | a simpler rule does as well |
 <!-- /KB -->

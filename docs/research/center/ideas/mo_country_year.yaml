@@ -1,0 +1,27 @@
+id: mo_country_year
+department: momentum
+title: Last year's five best stock markets, held for a year, 1872 to 2020
+thesis: >-
+  Once a year buy the five of up to 16 countries whose shares rose most in dollars, equal weight, against all countries at equal weight. One decision a year.
+who_pays: Investors who keep their money at home or at index weights and follow a foreign rise late. The slower money crosses borders, the longer it lasts; it should fade with cheap funds.
+source: >-
+  Geczy, Samonov, "Two centuries of value and momentum 1800-2014", slides 2017, read in full by the lead: country shares, average of 13 countries, best less worst 8.1% a year with months 12 to 2;
+  no error, no holding time (https://knowledge.wharton.upenn.edu/wp-content/uploads/2017-11-03-two-centuries-of-value-and-momentum-everywhere-2.pdf).
+  Andreu and others 2011 (as in mo_narrow_or_wide): 12 months watched, 12 held, three against three of 16 countries 1970 to 2009, 0.34% a month, t 1.43.
+  Balvers, Wu 2002 working paper, excerpt by the scout: same form 1980 to 1999, 2.8% a year, t 0.76 (https://www.aof.org.hk/uploads/publication/298/ub_full_0_2_37_wp200211_text.pdf).
+  Jorda and others, "The rate of return on everything", 2017 working paper, excerpt, opened by the lead: share returns compare end-of-year prices; US from Shiller.
+nearest: [search_etf_allocation, xs_premia, ind_trend, idea_x1_04]
+new: A century nobody here has read (1872 to 1969), and a horizon for which the scout found no published figure before 1970. The nearest, EA25, ranked 18 funds every month from 1996.
+data: >-
+  ext/long_history jst_annual, 9 countries in 1872, 16 from 1900; no test has used it. Smallest effect: 1.4 points a year over the equal weight, 2.0 if winners are 1.4 times
+  as noisy as random countries. Expected: 1.4 to 2.0 points (half of best less worst in the two papers at this horizon, for the best three; the best five should be a little lower), so the power is about one half to four fifths.
+  Traps: Shiller's US prices are monthly averages, which makes momentum out of nothing; take the French market from 1927 and leave the US out before. Other old series are not
+  proven to be year-end either. Closed exchanges are interpolated (flagged, drop). The year's return is known only at the close at which the book is bought. War and
+  capital controls: proof of an effect, not of money anybody could have made.
+status: rejected
+decision: >-
+  The effect to expect is taken from two estimates that are themselves indistinct from zero (t 1.43 and 0.76), power is about one half, the fill is the closing price that gives the
+  signal, and part of the old prices are averages. Above all no outcome would change what the desk does: country funds were dropped (EA25) and published country momentum in large
+  markets faded after 2005. Reopen with a clean monthly source before 1970.
+kb:
+date: 2026-12-28

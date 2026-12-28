@@ -1,0 +1,15 @@
+2021-24 unchanged: rank correlation, error over one year 0.0160, seen at 80% power in 1, 2, 3 years [np.float64(0.04), np.float64(0.028), np.float64(0.023)] | money: deviation 11.7%, error over one year 11.5%, seen in 1, 2, 3, 5 years ['29%', '20%', '17%', '13%']
+2021-24 share alone: rank correlation, error over one year 0.0180, seen at 80% power in 1, 2, 3 years [np.float64(0.045), np.float64(0.032), np.float64(0.026)] | money: deviation 13.0%, error over one year 12.6%, seen in 1, 2, 3, 5 years ['31%', '22%', '18%', '14%']
+2021-24 difference: rank correlation, error over one year 0.0122, seen at 80% power in 1, 2, 3 years [np.float64(0.03), np.float64(0.021), np.float64(0.018)] | money: deviation 8.4%, error over one year 8.5%, seen in 1, 2, 3, 5 years ['21%', '15%', '12%', '9%']
+   correlation of the two books 0.77 of the two daily rank correlations 0.68
+2025-26 unchanged: rank correlation, error over one year 0.0149, seen at 80% power in 1, 2, 3 years [np.float64(0.037), np.float64(0.026), np.float64(0.021)] | money: deviation 12.1%, error over one year 11.3%, seen in 1, 2, 3, 5 years ['28%', '20%', '16%', '13%']
+2025-26 share alone: rank correlation, error over one year 0.0162, seen at 80% power in 1, 2, 3 years [np.float64(0.04), np.float64(0.028), np.float64(0.023)] | money: deviation 14.0%, error over one year 13.9%, seen in 1, 2, 3, 5 years ['35%', '24%', '20%', '15%']
+2025-26 difference: rank correlation, error over one year 0.0118, seen at 80% power in 1, 2, 3 years [np.float64(0.029), np.float64(0.021), np.float64(0.017)] | money: deviation 9.3%, error over one year 8.5%, seen in 1, 2, 3, 5 years ['21%', '15%', '12%', '9%']
+   correlation of the two books 0.76 of the two daily rank correlations 0.68
+years to see a true rank correlation of 0.005 at 80% power: 55.2
+years to see a true rank correlation of 0.01 at 80% power: 13.8
+years to see a true rank correlation of 0.012 at 80% power: 9.6
+years to see a true rank correlation of 0.015 at 80% power: 6.1
+years to see a true rank correlation of 0.02 at 80% power: 3.5
+years to see a true rank correlation of 0.03 at 80% power: 1.5
+years to see a true rank correlation of 0.039 at 80% power: 0.9

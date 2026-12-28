@@ -11211,3 +11211,108 @@ entries:
   - docs/research/next-level/results/crypto_engine2_models/recheck/early.csv
   - docs/research/next-level/prereg/crypto_engine2_models.md
   - docs/research/next-level/registry.csv
+
+- id: mo_narrow_or_wide
+  title: The three strongest of the winners against the whole group of winners, in stocks, US industries and country markets
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-28'
+  family: momentum
+  asset_class: US large-cap stocks, US industry portfolios, developed country markets
+  horizon: 1 to 6 months
+  idea: Buy only the best three of the strongest slice (tenth of the S&P 500, third of 49 US industries, third of 24 country markets) instead of the whole slice; 5,000 random books of 1 to 20 names
+    from the same slice show what holding few does by itself.
+  reason: The most extreme winners may stay too cheap because investors avoid a book that hangs on a few names. The papers read show no such pay among countries.
+  idea_source: 'Question of the department charter, changed by the head of research at gate 1. Daniel, Moskowitz, version of 2014 (table 1); Andreu, Swinkels, Tjong-A-Tjoe 2011 (tables 2, 4, 6)'
+  data: S&P 500 members as loaded by best_stock (stock_join and us_panel); ext/french 49 industries; ext/jkp country and world markets
+  period: Stocks June 2001 to 2021, industries 1927 to 2021, countries 1987 to 2021
+  data_read:
+  - S&P 500 members daily (stock_join and us_panel) | 2000-07 to 2021-12-31 | screen, seen data
+  - ext/french 49 industries monthly | 1926-07 to 2021-12-31 | screen; best 1 to 5 against the market were known
+  - ext/jkp, 24 developed country markets, developed region and world, monthly | 1985-12 to 2021-12-31 | screen
+  result: 'After costs, a year: stocks in six parts 15.1% against 11.3% for the slice and 8.7% for SPY (lead over the slice 5.2 points, -0.5 to 10.9, t 1.79; over SPY 8.0, -0.6 to 16.7, t 1.82; smallest visible 7.2 and 11.0). Of sixteen first years from 2002 to 2017, all to 2021, the three lead the slice from all and SPY from
+    fourteen by 1.2 to 8.5 points; from 2006 and 2008 level. Industries 16.8, 14.5, 10.2% (lead over the slice 3.1, 0.9 to 5.3, t 2.75; over the market 7.2, t 4.38), mixed since 2000: ahead from nearly every first year, but since 2006 only because of 2020. Countries 11.7, 10.7, 8.8% (1.6 over the slice, t 1.16), behind slice and world
+    from every first year since 2003. Largest losses 71, 73, 68%. The slice with borrowed money at the same swing comes within 0.5 to 1.6 points (t below 0.7). Order inside the slice: joined score 3.34 against 1.645 fixed before, industries alone pass, stocks and countries alone do not. Random threes cost 0.6 points of growth a year against the slice
+    in six parts (0.45 to 0.61 by random numbers), 1.2 with one start, industries 0.4, countries 0.2, as arithmetic says.'
+  headline:
+    metric: points a year, best three less the strongest third, US industries 1927 to 2021, after costs
+    value: 3.1
+    lo: 0.9
+    hi: 5.3
+  benchmark: The whole slice, random books from it, and the index (SPY, US market, world with the US)
+  verdict: 'Screened, no tier. The lead of the three strongest stocks holds over most spans and is not proven: twenty years are too few and half of the early members have no price. Industries proven over 94 years but carried by 2020 since 2006 and not buyable; countries faded since about 2003'
+  plain: "The three strongest S&P 500 stocks earned more than the index over most spans from 2001 to 2021, with losses of up to 71% on the way. Twenty years are too few to rule out luck."
+  failure_class: low_power
+  locked_read: none; 2022 on not opened by this screen
+  trials: 57
+  reopen_if: Prices of the companies that left the S&P 500 before 2016 (they show whether the early lead is an artefact; only the owner can buy them), or many years to come.
+  notes: 'Not blind; the stock setting was the best of its column in best_stock, with 2015 to 2026 in view, so the later lead is no independent evidence. To 2015 the priced members ran at least 1.5 points a year ahead of all members. A first version of this entry read the lead as faded from one cut at 2006, the least favourable of sixteen; corrected at the result review. Seven false days (splits and spin-offs without a row in the delisted set) were mended after the first run, which raised the stock result from 14.4 to 15.1% a year; best_stock carries
+    the same days. Its loss table for dead stocks is all but empty, without effect here. JKP "developed" does not contain the US. Industries and countries are baskets nobody can buy. Recomputed by a second agent with own code: 15.14, 16.80, 11.71%, joined 3.38; the world index was put in after that. Closest
+    entries: best_stock, mom_div, ndx_leaders, mom_rot_sectors.'
+  config: config/research/mo_narrow_or_wide.yaml
+  links:
+    result: docs/research/center/departments/momentum/rounds/momentum-r01.md
+    code: scripts/research/center/momentum
+  sources:
+  - docs/research/center/departments/momentum/rounds/momentum-r01.md
+  - docs/research/center/departments/momentum/notes/momentum-r01_quant.md
+  - docs/research/center/departments/momentum/notes/momentum-r01_skeptic_result.md
+  - docs/research/center/departments/momentum/notes/momentum-r01_checker.md
+
+- id: ml_setting_persistence
+  title: Does choosing a rule's look-back from past data beat holding all look-backs at once
+  family: method
+  group: followups
+  status: preregistered
+  asset_class: US industries, countries, US factors, futures (published portfolios and contracts)
+  horizon: months
+  period: 1926-07 to 2021-12, choices from 1941 on
+  tested_on: '2026-12-28'
+  idea: >-
+    Two rules (relative strength, own trend) with seven look-backs from 1 to 24 months in 14 groups of markets. Each year take the look-back that was best over the last ten years, or hold all seven in equal parts. Beside it: a fresh choice
+    against the choice made ten years earlier.
+  idea_source: >-
+    Head of research, 28 Dec 2026, from the owner's preference for settings that are estimated anew. Etienne et al. 2025 (arXiv 2510.23150), Levy and Lopes 2021 (arXiv 2106.08420), both read in parts; Vojtko and Padysak 2019 (Quantpedia).
+  reason: >-
+    A choice can beat the average only if the ranking of the settings lasts by more than the smoothing the choice gives up. The desk's own figures compared choosing with a setting picked in hindsight.
+  data: ext/french (49 industries, T-bill), ext/jkp (21 country markets, 153 US factors), ext/futures_proxies (49 futures markets)
+  data_read:
+  - ext/french, ext/jkp, ext/futures_proxies | 1926-07-01 to 2021-12-31 | development, read once by this test; not blind, trend had been read on most of them
+  locked_read: none; nothing after 2021 was read
+  benchmark: the average of all seven settings of the same rule on the same markets and months
+  no_record: "A comparison of two ways to set a rule, without a strategy of its own."
+  headline:
+    metric: Sharpe ratio, yearly choice minus average of all settings, net, mean over groups held alone
+    value: -0.053
+    lo: -0.113
+    hi: 0.007
+  plain: >-
+    For a rule's look-back, hold all settings at once instead of picking the best of the past ten years: within a group of markets picking brought no gain worth having. Whether fresh estimates beat old ones stays open.
+  result: >-
+    Yearly choice minus average: -0.053 Sharpe (-0.113 to 0.007), second version -0.041 (-0.098 to 0.016); at double cost -0.043 (-0.098 to 0.011). About half a point a year at a swing of 10%. Fresh choice minus ten-year-old choice:
+    +0.018 (-0.061 to 0.097), second version +0.036 (-0.021 to 0.092). The choice came out 0.05 better than a typical single setting (-0.005 to 0.104), but holding all seven was worth 0.10. The leave-out estimates lie between -0.064 and -0.041.
+    All groups in one book, looked at afterwards: choice +0.03 (-0.06 to 0.12), largest loss 18% against 25% for the average.
+  verdict: >-
+    Take the average, inside a group of markets: a gain of 0.05 Sharpe or more from choosing is ruled out on average over the groups. Not shown that choosing is worse. Not shown that a fresh choice beats an old one, and up to 0.10 stays
+    possible. Open for all groups held together. No tier (measurement).
+  failure_class: no_better_than_simpler
+  trials: 33
+  reopen_if: >-
+    A test of the joint book of all groups would be a new question with its own plan. Other settings (volatility windows, weights between rules), faster ways of choosing, or years after 2021.
+  notes: >-
+    Two readings of one sentence of the plan (futures rows on Sundays dropped before or after computing returns) move the figures by more than the plan's tolerance, not the verdict; the second version's order is the better one. An end of the
+    interval may miss in up to 13% instead of 5% if all groups share one ranking. Without the five worst of 81 years the difference is about zero. Lesson 2 of the knowledge base compares with hindsight; the inventory of 18 comparisons is
+    on the round page. Closest entries: trend_restart, x_rs_smid_map, mom_rot_ndx100, x_rebuilt_books.
+  config: config/research/ml_setting_persistence.yaml
+  links:
+    prereg: docs/research/next-level/prereg/ml_setting_persistence.md
+    result: docs/research/next-level/results/ml_setting_persistence/RESULT.md
+    code: scripts/research/center/models/persistence
+  sources:
+  - docs/research/next-level/results/ml_setting_persistence/RESULT.md
+  - docs/research/next-level/results/ml_setting_persistence/result.json
+  - docs/research/next-level/prereg/ml_setting_persistence.md
+  - docs/research/center/departments/models/rounds/models-r01.md
+  - docs/research/center/departments/models/notes/models-r01_skeptic_result.md
+  - docs/research/center/departments/models/notes/models-r01_checker.md
+  - docs/research/next-level/registry.csv

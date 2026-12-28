@@ -12,7 +12,8 @@
 ## Current direction
 
 1. **Slow falls and fast falls.** The filter helped in one kind and not in the other. What tells them apart early enough, on falls in many countries and older decades, which nobody used to choose a setting?
-2. **Positions of others:** CFTC reports for stocks, bonds, gold, oil and currencies (1986 on) were never used as a signal except for Bitcoin. Release dates are in the data.
+2. **Positions of others:** CFTC reports (1986 on, release dates in the data). Corrected by the head on 28 December 2026: they are **not** untouched. Crowded speculators on five funds gave nothing
+   (`P12` in `search/areas/pressure.md`), hedging pressure on 57 futures faded after 2012 (`x_futures_eight_signals`), Bitcoin was dropped (`co18`). Only a mechanism that differs from all three is new.
 3. **What belongs beside a momentum book?** Judge a partner by what it does on that book's worst months, at the same total risk, against plain T-bills and 60/40.
 
 ## Data

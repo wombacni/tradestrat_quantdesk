@@ -1,0 +1,41 @@
+id: coin_america_fade
+title: What faded in the book on American coin demand
+family: long_short_premia
+group: exploratory
+status: exploratory
+asset_class: crypto perpetuals, dead coins included
+horizon: 1 to 20 days
+period: 2021-04-01 to 2024-12-31; the parts in 2025 and 2026 from older output
+tested_on: '2026-12-28'
+idea: Split the score of `America` (parent coin_premia) into price gap and volume share, and look by year, size of coin, side, horizon and exchange at which part stopped ranking the coins, and why.
+idea_source: Owner's question of 28 Dec 2026, whether the book can be refined
+reason: A refinement is only honest if a reason explains the fade; else it is another setting picked on known years.
+data: ext/coinbase_daily, ext/coinbase_daily_full and ext/kraken_daily cut at 2024-12-31, ext/crypto_archive (Binance spot and perpetuals)
+data_read:
+- ext/coinbase_daily, ext/kraken_daily, Binance perpetuals | 2021-04-01 to 2024-12-31 | diagnosis of a rule on record, not blind
+- the same without Kraken | 2025-01-01 to 2026-12-21 | no new look; why_weaker.py of coin_premia run again unchanged to have its output on file
+locked_read: none new; 2025 and 2026 were read by coin_premia
+benchmark: a rank correlation of zero with the next five days, after market and volatility
+plain: American buyers' higher price for a coin has hardly told winners from losers since 2022, and their rising share of trading stopped doing so in 2025. Nothing we checked explains why.
+result: >-
+  Rank correlation with the next five days by year 2021 to 2024. Price gap 0.046, 0.002, 0.017, 0.004 (all 0.015, t 1.9). Volume share 0.054, 0.024, 0.049, 0.028 (all 0.038, t 4.0), no fall in these years that can be told
+  from chance (t -0.4). In 2025 and 2026, from older output: volume share 0.005 (t 0.4), price gap 0.015 (t 1.4), whole score 0.012 (t 1.1). The volume share alone as a book made 5.8% a year with a largest loss of 21%
+  (Sharpe 0.41) there, against 12.9% and 11% (1.07) for the unchanged rule. Larger half of the coins 0.050, smaller 0.022 (to 2024). Long and short side faded alike. Kraken 0.014 (t 1.8). No return of a changed rule was computed.
+verdict: >-
+  Exploratory, no tier. Shown: the volume share ranked coins to 2024. Not shown: that it still does, that the price gap did after 2021, that the whole score fell inside 2021 to 2024 (t -1.1), or any reason. Funds from January
+  2024, a narrower gap, new coins at Coinbase and funding in disguise do not explain it. No refined form: the one the older years suggest did worse in 2025 and 2026.
+failure_class: decay
+trials: 11
+reopen_if: Only days to come can judge; the plan coin_america_forward fixes how (first look after 2027, last after 2030).
+notes: >-
+  Oversight: the first version of this diagnosis and the head's answer said that nothing was known of the parts after 2024. It was on record: us_share in results/coin_premia/result.json, and the parts in the output of
+  why_weaker.py. About 70 slopes over time were looked at; the strongest (coins at Coinbase before April 2021, t -2.9) is what so many looks can give by chance. The figures of coin_premia were reproduced first.
+sources:
+- docs/research/center/departments/crypto/rounds/crypto-r01.md
+- docs/research/center/departments/crypto/notes/crypto-r01_what_faded.txt
+- docs/research/center/departments/crypto/notes/crypto-r01_what_faded_checks.txt
+- docs/research/center/departments/crypto/notes/crypto-r01_why_weaker.txt
+- scripts/research/center/crypto/trials.csv
+links:
+  code: scripts/research/center/crypto/what_faded.py
+  result: docs/research/center/departments/crypto/rounds/crypto-r01.md

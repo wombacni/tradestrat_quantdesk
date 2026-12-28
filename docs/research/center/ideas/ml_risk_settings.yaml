@@ -1,0 +1,19 @@
+id: ml_risk_settings
+department: models
+title: Re-estimate the risk settings, not the return settings
+thesis: >
+  Volatility lasts and is measured well, so if yearly re-estimation helps anywhere it should be in the window that sizes positions, not in the look-back that picks them. Compare a fixed window, a
+  yearly choice, and the average of all windows by the error of next month's volatility forecast. Expected benefit: steadier risk, not more return.
+who_pays: Nobody; a question of method.
+source: Bollerslev, Hood, Huss, Pedersen 2018, Risk Everywhere, RFS 31(7), https://econpapers.repec.org/RePEc:oup:rfinst:v:31:y:2018:i:7:p:2729-2773 (abstract only; estimating on all markets together forecasts better than ignoring their likeness)
+nearest: [risk_layer, trend_toolkit, search_portfolio]
+new: The desk used volatility sizing with fixed windows; it never compared ways of choosing the window. The judge is the forecast error, not a return.
+data: >
+  ext/french 49 industries daily 1926 to 2021, ext/futures_proxies 80 markets to 2021. Smallest gap in forecast loss seen at 80%: 0.022 and 0.017 (r01_power_risk.py), equal to a steady volatility error of 9 to
+  10%. Expected gap between a chosen and a sensible fixed window: under 0.01 (lead's estimate from sampling error, about 1 divided by 2.9 times the half-life in days). It can tell very short from
+  long windows, which is known, and not choice from fixed. Largest gain in money: small.
+status: rejected
+decision: >-
+  It could only show that very short windows are worse than long ones, which is known; the difference between a choice and a sensible fixed window is below what the sample sees.
+kb:
+date: 2026-12-28

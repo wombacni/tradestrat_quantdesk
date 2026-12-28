@@ -1,0 +1,23 @@
+id: cr_trend_held_size
+department: crypto
+title: Coin trend with the size fixed at entry, so that winners grow instead of being cut as they get wilder
+thesis: >-
+  The trend book on record sizes every coin by its volatility again each day. If coins get wilder while they rise, this sells winners on the way up. Fix the money at the change of the trend's sign and let it run.
+  Contrast: this against the book on record, same coins, same signs, same volatility of the book.
+who_pays: >-
+  As for the trend itself: late buyers and shorts closed by force. For the difference nobody in particular; it is a shape of the payoff, more from few large moves.
+source: >-
+  Zarattini, Pagani, Barbon, "Catching Crypto Trends", 2025, https://concretumgroup.com/wp-content/uploads/2026/02/Catching-Crypto-Trends.pdf, read in full by the scout: says that cutting less after entry helps, shows
+  no figure.
+nearest: [coin_neutral, crypto_trend, LT36]
+new: The sizing after entry, not the signal. No earlier test held the size of a coin position.
+data: >-
+  Perpetual panel 2021 to 2024, not blind; 2025 and 2026 spent for trend. Measured without looking at returns: correlation of the two books 0.89, deviation of the difference 7.6% a year, so 3.8 years show a lead of
+  9.7% a year at 80% power, all years on record about 6.4%. The book earns about 11% a year in all. No published figure for this contrast; a lead of that size is not credible.
+  The premise is weak too: after strong rises the median coin's volatility changed by +7, -10, +10, +2% in 2021 to 2024. The lead advises against a test.
+status: rejected
+decision: >-
+  The smallest visible lead (9.7 points a year) is almost the whole return of the book, no published figure exists for the contrast, and its premise (coins get wilder while they
+  rise) does not hold in the desk's own data.
+kb:
+date: 2026-12-28
