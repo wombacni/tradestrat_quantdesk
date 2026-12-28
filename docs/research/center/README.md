@@ -101,6 +101,8 @@ Both: lag 1, or a price seen before 15:40 New York time; costs at once and twice
 the index beside it; result in money, largest loss and years, not only a Sharpe ratio. Where a rule has settings, a form that re-estimates them
 from past data only is tried beside the fixed one (owner's preference), and beside both the average of all sensible settings (`ml_setting_persistence`).
 
+**Largest loss (owner, 28 December 2026: at most 30% is too strict):** a rule that seeks a high return is not stopped for a largest loss below 50%. The loss is always stated beside the return.
+
 **Locked years are the scarcest thing the desk has.** The head alone orders a read, when the candidate survived the skeptic and the recomputation, the plan
 is frozen and pushed, and the sample can decide the claim. What is spent stands in [`locked_reads.csv`](../next-level/locked_reads.csv). Coins of 2025 and 2026
 are spent for the families named there. Where nothing is unseen, the judge is months to come: write the rule down, frozen, and let it run on.
