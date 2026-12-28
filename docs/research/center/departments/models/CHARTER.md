@@ -33,4 +33,4 @@ Gu, Kelly and Xiu; Jensen, Kelly, Malamud and Pedersen (costs in learning); DeMi
 
 ## Owner's word on `ml_coin_week_rank` (28 December 2026)
 
-He wants the week-ahead ranking of coins studied further although step 1 missed its gate ("zu knapp an der Hürde"). Second version by protocol amendment A13: one change (one margin for the whole account), then one read of 2025 and 2026. The verdict of the first version stays as it is.
+He wants the week-ahead ranking of coins studied further although step 1 missed its gate ("zu knapp an der Hürde"). Second version by protocol amendment A13: one change (fixed stakes, fully paid, nothing shared, no leverage: his words of 29 December), then one read of 2025 and 2026. The verdict of the first version stays as it is.

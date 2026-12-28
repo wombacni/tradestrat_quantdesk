@@ -103,6 +103,8 @@ from past data only is tried beside the fixed one (owner's preference), and besi
 
 **Largest loss (owner, 28 December 2026: at most 30% is too strict):** a rule that seeks a high return is not stopped for a largest loss below 50%. The loss is always stated beside the return.
 
+**How the owner would hold a position (29 December 2026):** a fixed stake for each position, fully paid, not shared with other positions, no leverage. This is the main form of every strategy unless he asks for another; what a loan would add is arithmetic beside it.
+
 **Locked years are the scarcest thing the desk has.** The head alone orders a read, when the candidate survived the skeptic and the recomputation, the plan
 is frozen and pushed, and the sample can decide the claim. What is spent stands in [`locked_reads.csv`](../next-level/locked_reads.csv). Coins of 2025 and 2026
 are spent for the families named there. Where nothing is unseen, the judge is months to come: write the rule down, frozen, and let it run on.
