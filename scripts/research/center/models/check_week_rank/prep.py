@@ -1,6 +1,7 @@
 """Inputs of the recomputation: scores, perpetual arrays (unfilled and filled), published spreads.
 
-Named imports only (make_grid, usual_takes, neutral, ranks, Perp, readings.outer, spread). Writes to scratch.
+Named imports only (make_grid, usual_takes, neutral, ranks, Perp, readings.outer, spread).
+Writes to scratch.
 """
 
 import json
@@ -8,7 +9,6 @@ import json
 import numpy as np
 import pandas as pd
 from common import DEV, FC, HOLES, SCRATCH
-
 from crypto_base import readings as rd
 from crypto_base import tables
 from tests_crypto_models import evaluate as ev
@@ -18,7 +18,8 @@ SCRATCH.mkdir(parents=True, exist_ok=True)
 
 
 def holes(um_close, um_trades, spot_close, spot_trades, um_asset, spot_asset, um_times, spot_times):
-    """(um column, first um row, row after the last, spot column, first spot row) of every filled span."""
+    """(um column, first um row, row after the last, spot column, first spot row) of every
+    filled span."""
     out, found = [], []
     for start, hours in HOLES:
         a = um_times.get_loc(pd.Timestamp(start))
@@ -28,8 +29,11 @@ def holes(um_close, um_trades, spot_close, spot_trades, um_asset, spot_asset, um
         cols = np.flatnonzero(~t[:, a:b].any(axis=1) & t[:, a - 1] & t[:, b])
         n = 0
         for c in cols:
-            js = [j for j in np.flatnonzero(spot_asset == um_asset[c])
-                  if (spot_trades[j, sa - 1:sa + hours] > 0).all()]
+            js = [
+                j
+                for j in np.flatnonzero(spot_asset == um_asset[c])
+                if (spot_trades[j, sa - 1 : sa + hours] > 0).all()
+            ]
             if len(js) != 1:
                 raise SystemExit(f"hole: {len(js)} spot series for um column {c}")
             out.append((int(c), a, b, int(js[0]), sa))
@@ -43,7 +47,7 @@ def apply_fill(spec, um, spot):
     for c, a, b, j, sa in spec:
         k = float(um["close"][c, a - 1]) / float(spot["close"][j, sa - 1])
         for name in ("open", "high", "low", "close"):
-            um[name][c, a:b] = spot[name][j, sa:sa + (b - a)].astype(np.float64) * k
+            um[name][c, a:b] = spot[name][j, sa : sa + (b - a)].astype(np.float64) * k
         um["hs"][c, a:b] = um["hs"][c, a - 1]
         um["trades"][c, a:b] = 1.0
 
@@ -74,7 +78,8 @@ def main():
         if sched == "yearly":
             mixes["M1"] = ranks[1]
 
-    # ---- published spreads: unfilled tables, 00:00, neutral over step 1, fifths among perp outcomes
+    # ---- published spreads: unfilled tables, 00:00, neutral over step 1, fifths among perp
+    # outcomes
     out_um = rd.Outcomes(w.um, "middle")
     perp = ft.Perp(w, g.rows)
     f_tab = out_um.fills.forward(out_um.form.offset, 168, out_um.paid_from)
@@ -94,17 +99,31 @@ def main():
             s = ev.spread(g, km, np.where(use_p, flat, np.nan), e, use_p)
             x = pd.Series(s.x, index=g.times[km])
             row[name] = float(np.nanmean(x) * 1e4)
-            row[name + "_years"] = {int(y): float(v.mean() * 1e4) for y, v in x.groupby(x.index.year)}
+            row[name + "_years"] = {
+                int(y): float(v.mean() * 1e4) for y, v in x.groupby(x.index.year)
+            }
             row["decisions"] = int(x.notna().sum())
         published[sched] = row
     print("published", json.dumps(published, indent=1))
     (SCRATCH / "published.json").write_text(json.dumps(published))
 
-    np.savez(SCRATCH / "grid.npz", times=g.times[k].to_numpy(), use=use, vol=g.vol[k], beta=g.beta[k],
-             mix_yearly=mixes["yearly"], mix_monthly=mixes["monthly"], rank_m1=mixes["M1"],
-             f_perp_mid=f_perp[km], mid=np.searchsorted(k, km),
-             spot_names=np.array(w.spot.names), spot_asset=w.spot.asset,
-             um_names=np.array(w.um.names), um_asset=w.um.asset, assets=np.array(w.assets))
+    np.savez(
+        SCRATCH / "grid.npz",
+        times=g.times[k].to_numpy(),
+        use=use,
+        vol=g.vol[k],
+        beta=g.beta[k],
+        mix_yearly=mixes["yearly"],
+        mix_monthly=mixes["monthly"],
+        rank_m1=mixes["M1"],
+        f_perp_mid=f_perp[km],
+        mid=np.searchsorted(k, km),
+        spot_names=np.array(w.spot.names),
+        spot_asset=w.spot.asset,
+        um_names=np.array(w.um.names),
+        um_asset=w.um.asset,
+        assets=np.array(w.assets),
+    )
 
     # takes for any subset of coins are rebuilt from vol and beta: check that this is usual_takes
     mine = ft.ranks(g.vol[k], use)
@@ -114,17 +133,36 @@ def main():
 
     # ---- perpetual arrays of the trimmed world, from 1 Nov 2021 on
     first = w.um.times.get_loc(pd.Timestamp("2021-11-01 00:00"))
-    um = {n: np.ascontiguousarray(getattr(w.um, n).T).astype(np.float32)
-          for n in ("open", "high", "low", "close", "quote", "trades", "hs", "funding")}
-    spot = {n: np.ascontiguousarray(getattr(w.spot, n).T) for n in ("open", "high", "low", "close", "trades")}
-    spec, found = holes(um["close"], um["trades"], spot["close"], spot["trades"], w.um.asset,
-                        w.spot.asset, w.um.times, w.spot.times)
+    um = {
+        n: np.ascontiguousarray(getattr(w.um, n).T).astype(np.float32)
+        for n in ("open", "high", "low", "close", "quote", "trades", "hs", "funding")
+    }
+    spot = {
+        n: np.ascontiguousarray(getattr(w.spot, n).T)
+        for n in ("open", "high", "low", "close", "trades")
+    }
+    spec, found = holes(
+        um["close"],
+        um["trades"],
+        spot["close"],
+        spot["trades"],
+        w.um.asset,
+        w.spot.asset,
+        w.um.times,
+        w.spot.times,
+    )
     print("filled contracts per span", found)
-    np.savez(SCRATCH / "um_unfilled.npz", times=w.um.times[first:].to_numpy(),
-             **{n: a[:, first:] for n, a in um.items()})
+    np.savez(
+        SCRATCH / "um_unfilled.npz",
+        times=w.um.times[first:].to_numpy(),
+        **{n: a[:, first:] for n, a in um.items()},
+    )
     apply_fill(spec, um, spot)
-    np.savez(SCRATCH / "um_filled.npz", times=w.um.times[first:].to_numpy(),
-             **{n: a[:, first:] for n, a in um.items()})
+    np.savez(
+        SCRATCH / "um_filled.npz",
+        times=w.um.times[first:].to_numpy(),
+        **{n: a[:, first:] for n, a in um.items()},
+    )
     del um
 
     # ---- a store with filled close and half-spread for crypto_panel (all 395 contracts)
@@ -132,13 +170,24 @@ def main():
     cu, cs = coins[coins.market == "um"], coins[coins.market == "spot"]
     assets = sorted(coins["asset"].unique())
     code = {a: n for n, a in enumerate(assets)}
-    raw_um = {n: np.load(DEV / f"um_60/{n}.npy").astype(np.float32)
-              for n in ("open", "high", "low", "close", "trades", "hs")}
-    raw_spot = {n: np.load(DEV / f"spot_60/{n}.npy", mmap_mode="r")
-                for n in ("open", "high", "low", "close", "trades")}
-    spec2, found2 = holes(raw_um["close"], raw_um["trades"], raw_spot["close"], raw_spot["trades"],
-                          np.array([code[a] for a in cu.asset]), np.array([code[a] for a in cs.asset]),
-                          w.um.times, w.spot.times)
+    raw_um = {
+        n: np.load(DEV / f"um_60/{n}.npy").astype(np.float32)
+        for n in ("open", "high", "low", "close", "trades", "hs")
+    }
+    raw_spot = {
+        n: np.load(DEV / f"spot_60/{n}.npy", mmap_mode="r")
+        for n in ("open", "high", "low", "close", "trades")
+    }
+    spec2, found2 = holes(
+        raw_um["close"],
+        raw_um["trades"],
+        raw_spot["close"],
+        raw_spot["trades"],
+        np.array([code[a] for a in cu.asset]),
+        np.array([code[a] for a in cs.asset]),
+        w.um.times,
+        w.spot.times,
+    )
     print("filled contracts per span, raw tables", found2)
     apply_fill(spec2, raw_um, raw_spot)
     fake = SCRATCH / "store_filled/nl_results/crypto_base/dev"

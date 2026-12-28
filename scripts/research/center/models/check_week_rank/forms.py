@@ -1,15 +1,15 @@
-"""The book forms of the plan, each through the checker's engine. ``forms.py main`` runs the named block."""
+"""The book forms of the plan, each through the checker's engine. ``forms.py main`` runs the
+named block."""
 
 import json
 import sys
 
+import crypto_signals as cs
 import numpy as np
 import pandas as pd
 from common import HOURS, SCRATCH
 from engine import Market, metrics, run
 from select_coins import Data
-
-import crypto_signals as cs
 from tests_crypto_models.features import ranks
 
 
@@ -18,10 +18,11 @@ def single(picks, hour):
 
 
 def largest_mask(data) -> np.ndarray:
-    """Of step 4 the 60 with the highest median dollar volume in the 30 spans of 24 hours that end at h."""
+    """Of step 4 the 60 with the highest median dollar volume in the 30 spans of 24 hours that
+    end at h."""
     q = np.where(data.traded, np.nan_to_num(data.um["quote"]), 0.0).astype(float)
     c = np.cumsum(q, axis=1)
-    day = c - np.pad(c, ((0, 0), (24, 0)))[:, :c.shape[1]]
+    day = c - np.pad(c, ((0, 0), (24, 0)))[:, : c.shape[1]]
     out = np.zeros(data.step4.shape, dtype=bool)
     for n, r in enumerate(data.row):
         js = np.flatnonzero(data.step4[n])
@@ -31,7 +32,8 @@ def largest_mask(data) -> np.ndarray:
 
 
 def eight_signals(data) -> np.ndarray:
-    """(8, decisions, spot coins): the sister's signals on the panel of each hour, her filter opened."""
+    """(8, decisions, spot coins): the sister's signals on the panel of each hour, her filter
+    opened."""
     old = dict(cs.U)
     cs.U.update(top=10**9, least_usd_day=-1, least_days=0)
     out = np.full((8, *data.step4.shape), np.nan)
@@ -63,20 +65,28 @@ def main(block: str) -> None:
     at00 = data.dec.hour == 0
     forms = {}
     if block == "main":
-        forms = {"3 main": dict(picks=picks), "4 main 10bp": dict(picks=picks, fee_bp=10),
-                 "5 main 10bp 2hs": dict(picks=picks, fee_bp=10, hs_mult=2)}
+        forms = {
+            "3 main": dict(picks=picks),
+            "4 main 10bp": dict(picks=picks, fee_bp=10),
+            "5 main 10bp 2hs": dict(picks=picks, fee_bp=10, hs_mult=2),
+        }
         np.save(SCRATCH / "final.npy", final)
     elif block == "safe":
-        forms = {"6 safe": dict(picks=picks, cap=True, forced=True, scale=True),
-                 "7 cap alone": dict(picks=picks, cap=True), "8 forced alone": dict(picks=picks, forced=True)}
+        forms = {
+            "6 safe": dict(picks=picks, cap=True, forced=True, scale=True),
+            "7 cap alone": dict(picks=picks, cap=True),
+            "8 forced alone": dict(picks=picks, forced=True),
+        }
     elif block == "rest":
         S = eight_signals(data)
         r = [np.nan_to_num(ranks(S[s], data.step4)) for s in range(8)]
         rest = data.final(data.g["mix_yearly"], data.step4, r)
         known_mix = np.where(data.step4, sum(x.astype(float) for x in r) / 8, np.nan)
         known = data.final(known_mix, data.step4)
-        forms = {"17 rest": dict(picks=data.fifths(rest, data.step4)),
-                 "18 known": dict(picks=data.fifths(known, data.step4))}
+        forms = {
+            "17 rest": dict(picks=data.fifths(rest, data.step4)),
+            "18 known": dict(picks=data.fifths(known, data.step4)),
+        }
         np.save(SCRATCH / "rest_score.npy", rest)
     elif block == "hours":
         for n, h in enumerate(HOURS):
@@ -100,7 +110,9 @@ def main(block: str) -> None:
         out[name] = metrics(res["daily"]) | res["extra"]
         series[name] = res["daily"]
         if name.startswith(("19", "26")) or name == "10 hour 00":
-            out[name]["sharpe_to_29dec"] = metrics(res["daily"], b=pd.Timestamp("2024-12-29"))["sharpe"]
+            out[name]["sharpe_to_29dec"] = metrics(res["daily"], b=pd.Timestamp("2024-12-29"))[
+                "sharpe"
+            ]
         if res["contrib"] is not None:
             res["contrib"].columns = data.g["um_names"]
             res["contrib"].to_parquet(SCRATCH / "contrib_main.parquet")

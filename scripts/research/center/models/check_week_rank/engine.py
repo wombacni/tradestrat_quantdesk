@@ -18,11 +18,12 @@ class Market:
         self.high = um["high"].astype(float)
         self.low = um["low"].astype(float)
         close = pd.DataFrame(np.where(self.traded, um["close"], np.nan).T.astype(float))
-        self.close = close.ffill().to_numpy().T                        # last close carried
+        self.close = close.ffill().to_numpy().T  # last close carried
         self.hs = um["hs"].astype(float)
         self.funding = um["funding"].astype(float)
-        self.last = np.where(self.traded.any(axis=1),
-                             self.T - 1 - np.argmax(self.traded[:, ::-1], axis=1), -1)
+        self.last = np.where(
+            self.traded.any(axis=1), self.T - 1 - np.argmax(self.traded[:, ::-1], axis=1), -1
+        )
         day = (self.times - HOUR).normalize()
         self.t0 = self.times.get_loc(pd.Timestamp("2022-01-01 00:00"))
         self.days = pd.date_range("2022-01-01", "2024-12-31", freq="D")
@@ -37,7 +38,7 @@ def new_entry(n0, p0, du, price):
     n1 = n0 + du
     n1 = np.where(np.abs(n1) <= 1e-9 * (np.abs(n0) + np.abs(du)), 0.0, n1)
     grown = (np.sign(n1) == np.sign(n0)) & (np.abs(n1) > np.abs(n0))
-    flipped = (np.sign(n1) != np.sign(n0))
+    flipped = np.sign(n1) != np.sign(n0)
     with np.errstate(invalid="ignore", divide="ignore"):
         avg = (np.abs(n0) * p0 + (np.abs(n1) - np.abs(n0)) * price) / np.abs(n1)
     p1 = np.where(grown, avg, p0)
@@ -46,9 +47,18 @@ def new_entry(n0, p0, du, price):
     return n1, np.where(du == 0, p0, p1)
 
 
-def run(mk: Market, picks: dict, frac: float = 1 / 42, fee_bp: float = 5.0, hs_mult: float = 1.0,
-        delay: int = 0, cap: bool = False, forced: bool = False, scale: bool = False,
-        parts_of: bool = False) -> dict:
+def run(
+    mk: Market,
+    picks: dict,
+    frac: float = 1 / 42,
+    fee_bp: float = 5.0,
+    hs_mult: float = 1.0,
+    delay: int = 0,
+    cap: bool = False,
+    forced: bool = False,
+    scale: bool = False,
+    parts_of: bool = False,
+) -> dict:
     """``picks``: decision time -> (best contracts, worst contracts)."""
     n, fee = mk.n, fee_bp * 1e-4
     units, entry, last_price = np.zeros(n), np.zeros(n), np.zeros(n)
@@ -83,7 +93,12 @@ def run(mk: Market, picks: dict, frac: float = 1 / 42, fee_bp: float = 5.0, hs_m
             m_low = allowed
             m_top = np.maximum(m_top - cut / len(top), 0.0)
         pending.setdefault(t + 2 + delay, []).append(
-            {"idx": np.concatenate([top, low]), "money": np.concatenate([m_top, -m_low]), "e": equity})
+            {
+                "idx": np.concatenate([top, low]),
+                "money": np.concatenate([m_top, -m_low]),
+                "e": equity,
+            }
+        )
 
     decide(mk.t0)
     for t in range(mk.t0 + 1, mk.T):
@@ -134,7 +149,8 @@ def run(mk: Market, picks: dict, frac: float = 1 / 42, fee_bp: float = 5.0, hs_m
             limit = 0.9 * new_parts[0]["e"]
 
             def margin(k):
-                n1, p1 = new_entry(units, entry, du_out + k * du_in, price)
+                # called at once, within this pass of the loop
+                n1, p1 = new_entry(units, entry, du_out + k * du_in, price)  # noqa: B023
                 return 0.4 * float(np.sum(np.abs(n1) * p1))
 
             if margin(1.0) > limit:
@@ -165,7 +181,7 @@ def run(mk: Market, picks: dict, frac: float = 1 / 42, fee_bp: float = 5.0, hs_m
                 units = units + du
                 units[np.abs(units) < 1e-15] = 0.0
             for p in new_parts:
-                got = p["idx"][p["units"] != 0]                # a part the cap left at nothing takes no coin
+                got = p["idx"][p["units"] != 0]  # a part the cap left at nothing takes no coin
                 last_price[got] = mk.open[got, t]
         living.extend(new_parts)
         held = units != 0
@@ -178,12 +194,21 @@ def run(mk: Market, picks: dict, frac: float = 1 / 42, fee_bp: float = 5.0, hs_m
             for c in np.flatnonzero(short | long_):
                 x = entry[c] * (1.4 if units[c] < 0 else 0.6)
                 pnl[c] += units[c] * (x - close[c])
-                recent = (mk.high[c, t] >= 1.36 * last_price[c]) if units[c] < 0 else (
-                    mk.low[c, t] <= 0.64 * last_price[c])
-                closings.append({"time": str(mk.times[t]), "contract": int(c), "short": bool(units[c] < 0),
-                                 "lost": float(0.4 * abs(units[c]) * entry[c] / equity),
-                                 "also_from_last_price": bool(recent),
-                                 "judged": bool(mk.days[d] >= JUDGE[0])})
+                recent = (
+                    (mk.high[c, t] >= 1.36 * last_price[c])
+                    if units[c] < 0
+                    else (mk.low[c, t] <= 0.64 * last_price[c])
+                )
+                closings.append(
+                    {
+                        "time": str(mk.times[t]),
+                        "contract": int(c),
+                        "short": bool(units[c] < 0),
+                        "lost": float(0.4 * abs(units[c]) * entry[c] / equity),
+                        "also_from_last_price": bool(recent),
+                        "judged": bool(mk.days[d] >= JUDGE[0]),
+                    }
+                )
                 units[c] = entry[c] = 0.0
                 for p in living:
                     p["units"][p["idx"] == c] = 0.0
@@ -217,14 +242,17 @@ def run(mk: Market, picks: dict, frac: float = 1 / 42, fee_bp: float = 5.0, hs_m
     extra = {}
     if safe:
         j = [c for c in closings if c["judged"]]
-        extra = {"closings": len(closings), "closings_judged": len(j),
-                 "closings_short_judged": sum(c["short"] for c in j),
-                 "money_lost_judged_sum_of_equity": float(sum(c["lost"] for c in j)),
-                 "closings_judged_not_from_last_price": sum(not c["also_from_last_price"] for c in j),
-                 "scaled_days": len(scaled_days),
-                 "margin_share_max": float(max(margin_share)) if margin_share else None,
-                 "margin_share_mean": float(np.mean(margin_share)) if margin_share else None,
-                 "largest_short": largest_short}
+        extra = {
+            "closings": len(closings),
+            "closings_judged": len(j),
+            "closings_short_judged": sum(c["short"] for c in j),
+            "money_lost_judged_sum_of_equity": float(sum(c["lost"] for c in j)),
+            "closings_judged_not_from_last_price": sum(not c["also_from_last_price"] for c in j),
+            "scaled_days": len(scaled_days),
+            "margin_share_max": float(max(margin_share)) if margin_share else None,
+            "margin_share_mean": float(np.mean(margin_share)) if margin_share else None,
+            "largest_short": largest_short,
+        }
     contrib = pd.DataFrame(contrib / eq_start[:, None], index=index) if parts_of else None
     return {"daily": out, "contrib": contrib, "extra": extra}
 
@@ -239,11 +267,18 @@ def metrics(daily: pd.DataFrame, a=JUDGE[0], b=JUDGE[1]) -> dict:
         return float(v.mean() / v.std() * 365**0.5)
 
     eq = np.r_[1.0, np.cumprod(1 + r.to_numpy())]
-    out = {"days": len(r), "ret": float(r.mean() * 365), "vol": float(r.std() * 365**0.5), "sharpe": sr(r),
-           "loss": float((1 - eq / np.maximum.accumulate(eq)).max()),
-           "before_costs": float(x["gross"].mean() * 365), "cost": float(x["cost"].mean() * 365),
-           "funding": float(x["fund"].mean() * 365), "traded_day": float(x["traded"].mean()),
-           "t_nw10": float(mean_t(r.to_numpy(), 10)["t"])}
+    out = {
+        "days": len(r),
+        "ret": float(r.mean() * 365),
+        "vol": float(r.std() * 365**0.5),
+        "sharpe": sr(r),
+        "loss": float((1 - eq / np.maximum.accumulate(eq)).max()),
+        "before_costs": float(x["gross"].mean() * 365),
+        "cost": float(x["cost"].mean() * 365),
+        "funding": float(x["fund"].mean() * 365),
+        "traded_day": float(x["traded"].mean()),
+        "t_nw10": float(mean_t(r.to_numpy(), 10)["t"]),
+    }
     for y, v in r.groupby(r.index.year):
         out[f"sharpe_{y}"] = sr(v)
         out[f"ret_{y}"] = float(v.mean() * 365)
