@@ -1,0 +1,36 @@
+id: cr_delisting_short
+department: crypto
+title: Short the perpetual of a coin that Binance has announced it will take off its spot market
+thesis: >-
+  When Binance announces that a coin leaves its spot market, holders there must sell, move the coin or be converted later. Rule: on the first 00:00 UTC that lies at least 24 hours after the notice, sell the coin's
+  perpetual (Binance, else Bybit) short and buy the same money of Bitcoin's perpetual; close after six days, or a day before the contract itself is settled if that comes first. Fixed small size a coin,
+  a cap on each notice. One form, nothing tuned.
+who_pays: >-
+  Holders on Binance who cannot or will not take the coin to another exchange, and market makers who withdraw. They still pay because the date is set by the exchange, not by them. It stays open because a short in a dying
+  coin can be squeezed, funding turns against the short, and there is room for little money only.
+source: >-
+  Coinsight (sells announcement data), "Exchange announcement study", https://getcoinsight.com/en/research/exchange-announcement-study, excerpt, checked by the lead: 99 coins in 26 notices, August 2022 to December 2026;
+  median move from three minutes after the notice -7.8% in an hour, -16.3% in 24 hours (quartiles -26.7 and -3.9; -15.9 against Bitcoin; 22% rose, 2% rose by more than half), -34.8% in seven days, the last only for
+  coins that still traded. No fees, spread or funding; spot first; no means. No academic study found.
+nearest: [co26, co14, coin_neutral]
+new: >-
+  co26 (delistings) was listed and never screened, because the notices were not in the store. co14 bought new listings. The young perpetuals sold short (0.31, plan of coin_neutral) are the opposite end of a coin's life. New:
+  the event, the forced seller, and a hand-made table of the notices.
+data: >-
+  Prices, funding and spreads are in ext/crypto_archive and ext/bybit_perps; the hour of each notice is missing (request cr_delisting_notices). Coins with a living perpetual: 13 to 2024 (11 of them in 2024), at most 74 in
+  2025 and 2026, counted from file names without opening a file. So development cannot decide it; it needs one read of 2025 and 2026, which no rule on delistings has read here (prices of those years were read for trend and
+  rankings: not blind for the falling market, therefore the hedge).
+  Smallest visible effect (one-sided 5%, 80% power), assuming 74 coins in 20 notices and a correlation of 0.3 inside a notice: 10% a coin if the six-day deviation is 25%, 14% if it is 35% (measured on the 13 events: 19% in
+  five days, most 36%).
+  Expected for exactly this window: the two medians of the source imply about -22% from hour 24 to day 7, but they come from different sets of coins, so nobody has measured it. Half of it, 11%, is my planning
+  figure: power 88% or 64%. Funding took 1.4% (median) and 12.8% (most) from shorts in the last 16 days of nine known events; at 8% after funding the power is 66% or 42%.
+  In money, by assumption and not by any test: 37 coins a year at 5% of the money each. At -11% a coin 20 points a year, less about 6 for funding (mean of the nine events 3.3%, over 16 days) and 1.3 for costs at 10 bp and
+  the spread, so about 13. Largest loss to plan for 15 to 25%: six coins of one notice that each rise by half cost 15%.
+status: approved
+decision: >-
+  Approved as a pre-registered test (head, 28 December 2026): a payer who is forced by a date, a mechanism nobody here has tested, years no delisting rule has read. Conditions: the
+  claim is the lead over similar small coins shorted on the same day, not only over Bitcoin, because small coins as a group fell in 2025 and 2026; the notice table is complete by the
+  coins that vanished from the archive and is closed before any price of an event is opened; the unit of evidence is the notice, not the coin; squeezes and funding are in the
+  headline. The one read of 2025 and 2026 is ordered separately, after freeze and push.
+kb:
+date: 2026-12-28

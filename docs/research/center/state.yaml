@@ -19,5 +19,5 @@ rounds:
   started: '2026-12-28T18:06:56+00:00'
 - id: crypto-r01
   department: crypto
-  stage: scouting
+  stage: testing
   started: '2026-12-28T19:37:11+00:00'

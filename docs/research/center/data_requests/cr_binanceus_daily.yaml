@@ -1,0 +1,22 @@
+id: cr_binanceus_daily
+department: crypto
+source: Binance.US (BAM Trading Services Inc.), historical market data download
+url: https://www.binance.us/institutions/market-history
+terms: >
+  Read 28 December 2026. The page offers "Candlestick, Trade, and AggTrade data for all pairs available for download" with a
+  programmatic recipe; commercial uses it lists (trading services using its quotes, data feeds, paid sites) need written consent;
+  "All use of Historical Market Data is subject to Binance.US' Terms of Use". Only the introduction of those terms could be read
+  (they speak of agreeing by creating an account); the full PDF answered 403. The owner must read them and decide.
+size_gb: 0.1
+  # upper bound, not measured on the source: at most 407 pairs x 87 months x 1.7 kB (mean of 26,929 Binance daily zips of the same form)
+needed_for: [crypto-r01]  # crypto-r01, second American venue for the demand signal; no card yet
+point_in_time: >
+  Bars of closed days, files added the following day; whether files were later replaced is not known. Volume of the
+  day is known after 00:00 UTC.
+dead_names: yes, delisted pairs are in the listing (172 USD and 235 USDT symbols); completeness up to delisting not tested
+second_source: Binance global daily files in ext/crypto_archive (price gap small), Coinbase store for volume on a sample
+status: owner
+decision: waits for the owner (data engineer, not decided by the head)
+date: 2026-12-28
+  # before loading: a sample file request answered 403 (storage host behind the listing); volume on middle coins unmeasured;
+  # USD pairs thin or absent from mid-2023 (from memory, check first)
