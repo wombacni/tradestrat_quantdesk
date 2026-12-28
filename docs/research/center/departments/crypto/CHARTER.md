@@ -11,6 +11,18 @@
 
 ## Current direction
 
+**First task of round 1 (head, 28 December 2026; a wish of the owner passed on by another session):** can the book on American demand between coins (`America` of `coin_premia`) be refined, and does the refined form hold?
+
+- Start from what is known: 1.57 in development, 1.07 in 2025 and 2026 (p 0.055, not shown), 0.81 at 10 bp a side, 0.20 without the ten best days, and a score whose ranking power fell from 0.070 (2021) to 0.003 (2026).
+  Find out first **what faded** (the price gap or the volume share, which coins, long or short side), before anything is tuned.
+- 2025 and 2026 are spent for demand by region, and the desk has looked at them again since (a split by rising and falling months, reported by the other session, in no result file: to be redone and counted before it is used).
+  A form that looks better there proves nothing. Look first for something unread: another American exchange, or months to come.
+- What "good" means is fixed in the plan before any figure. Every variant counts.
+- The owner looks for a high return and accepts swing. State the result in money and largest loss, at the fee he can really get.
+- A new book in the own paper account is **not** part of the round. It needs the owner's yes to the head after the verdict.
+
+Then:
+
 1. **What makes the coin trend pay and when does it stop:** breadth, market state, funding, size of coins. The aim is an understanding that could end the rule in time, not a better past.
 2. **Turnover and fills.** Models rank coins a day ahead and lose to costs. Slower books, bands and patient orders, with an honest model of missed fills.
 3. **Forces that are only in coins:** listings, forced closings, expiries, token unlocks. Data and terms first.

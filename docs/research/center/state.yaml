@@ -2,9 +2,9 @@
 # changes `parallel` and `queue` by hand. Guide: docs/research/center/README.md
 parallel: 2
 queue:
+- crypto
 - momentum
 - masters
-- crypto
 - events_flow
 - models
 - cross_asset
