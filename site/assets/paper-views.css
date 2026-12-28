@@ -11,6 +11,7 @@
 .pv-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
 .tb td:has(> .pv-link) { padding-top: 0; padding-bottom: 0; }
 .pv-books td, .pv-net td { height: 44px; }
+.tb .pv-link { font-family: var(--sans); letter-spacing: 0; }
 .pv-bm { margin-right: 6px; font-family: var(--sans); font-size: 12px; }
 .tb .pv-split { font-family: var(--sans); font-size: 12.5px; letter-spacing: 0; }
 .rs-card .tagb { margin-left: 8px; }
@@ -58,34 +59,42 @@
 .pv-hibar i { display: block; height: 100%; border-radius: 2px; background: var(--sec); }
 .tb tr.pv-held { --tb-bg: var(--press); background: var(--press); }
 
-/* a phone: ticker with name and the main figures, nothing sideways; the other columns show from 760 px */
-@media (max-width: 759px) {
+/* a phone: nothing sideways. What a wider table shows in further columns stands below the figure it belongs to
+   (`fold` in paper-view.js); those columns show from 1080 px, below which the widest tables have no room either. */
+.pv-sub { display: none; }
+@media (max-width: 1079px) {
+  .pv-books :is(th, td):is(:nth-child(4), :nth-child(6)),
+  .pv-sf :is(th, td):is(:nth-child(5), :nth-child(6), :nth-child(7)),
   .pv-held-t :is(th, td):is(:nth-child(3), :nth-child(5), :nth-child(6)),
   .pv-open :is(th, td):nth-child(3),
   .pv-net :is(th, td):nth-child(4),
   .pv-cross :is(th, td):is(:nth-child(2), :nth-child(3)),
-  .pv-fills-t :is(th, td):is(:nth-child(3), :nth-child(7), :nth-child(8)),
+  .pv-fills-t :is(th, td):is(:nth-child(3), :nth-child(4), :nth-child(7), :nth-child(8)),
   .pv-broker :is(th, td):is(:nth-child(2), :nth-child(7), :nth-child(8)),
   .pv-orders :is(th, td):is(:nth-child(6), :nth-child(7)),
+  .pv-mc :is(th, td):is(:nth-child(4), :nth-child(5)),
   .pv-hold :is(th, td):nth-child(4),
-  .pv-bfills :is(th, td):nth-child(5),
+  .pv-bfills :is(th, td):is(:nth-child(3), :nth-child(5)),
   .pv-leaders :is(th, td):is(:nth-child(4), :nth-child(5)) { display: none; }
-  .pv-tab .tb .tk-nm, .pv-book .tb .tk-nm { max-width: 96px; }
-  .pv-tab .tb.pv-held-t .tk-nm { max-width: 136px; }
+  .pv-sub { display: block; font: 400 12px/16px var(--sans); letter-spacing: 0; color: var(--sec); white-space: normal; }
+  .pv-sub:empty { display: none; }
+  .pv-link + .pv-sub { margin-top: -10px; padding-bottom: 8px; }
+}
+@media (max-width: 759px) {
+  .pv-tab .tb .tk-nm, .pv-book .tb .tk-nm { max-width: min(38vw, 180px); }
+  .pv-tab .tb.pv-net .tk-nm { max-width: 32vw; }
+  .pv-tab .tb:is(.pv-fills-t, .pv-broker, .pv-orders) .tk-nm { max-width: 30vw; }
   .pv-tab .tb :is(th, td), .pv-book .tb :is(th, td) { padding-left: 4px; padding-right: 4px; }
-  .pv-tab .tb th, .pv-book .tb th { white-space: normal; }
+  .pv-tab .tb tr > :last-child, .pv-book .tb tr > :last-child { padding-right: 0; }
+  .pv-tab .tb tr > :first-child, .pv-book .tb tr > :first-child { padding-left: 0; }
+  .pv-tab .tb th, .pv-book .tb th, .pv-ibs td:last-child { white-space: normal; }
 }
 
 /* the account during the day (paper-live.js) */
 .pl-plot { flex: none; height: clamp(180px, 28dvh, 260px); min-height: 0; margin-top: 6px; }
 .pl-h { margin: 22px 0 10px; font-size: 15px; font-weight: 600; }
-.pl-usd { display: block; font-size: 12px; opacity: .8; }
 .pl-spark { display: block; }
 .pl-spark polyline { fill: none; stroke: var(--sec); stroke-width: 1.6; stroke-linejoin: round; }
 .pl-spark.up polyline { stroke: var(--up); }
 .pl-spark.down polyline { stroke: var(--down); }
 .pl-spark line { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; }
-@media (max-width: 759px) {
-  .pl-now-t :is(th, td):is(:nth-child(5), :nth-child(6), :nth-child(7)) { display: none; }
-  .pl-now-t .pl-spark { width: 64px; }
-}

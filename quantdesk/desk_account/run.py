@@ -147,7 +147,8 @@ def view_book(e: Engine, k: str) -> dict:
         base = entry["price"] if opened or not old else old
         groups = [g for g, x in b.parts.items() if s in x]
         rows.append({
-            "symbol": s.removesuffix("USDT") if s.endswith("USDT") else s, "name": None,
+            "symbol": s.removesuffix("USDT"), "name": None,
+            "kind": "coin" if s.endswith("USDT") else "stock",
             "side": "long" if q > 0 else "short", "qty": _r(abs(q), 8),
             "entry": _r(entry["price"], 10),
             "entry_date": entry["date"], "price": _r(p, 10), "before": _r(old, 10),

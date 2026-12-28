@@ -234,6 +234,7 @@ def test_the_site_file_has_the_agreed_form():
         assert {"market", "asof", "next", "waiting", "trades", "course"} <= set(b)
         assert all(p["side"] == ("long" if p["value"] > 0 else "short") for p in b["positions"])
     own = d["books"][2]["positions"][0]
+    assert own["kind"] == "coin" and d["books"][0]["positions"][0]["kind"] == "stock"
     assert own["today_usd"] == pytest.approx(own["pnl_usd"])      # opened today: from the entry
 
 

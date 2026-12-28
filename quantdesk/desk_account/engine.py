@@ -247,8 +247,8 @@ class Engine:
                     self._refuse(o, "no price for this symbol")
                     continue
             if quote is None:
-                self.waiting.append({"time": o["time"], "symbol": o["symbol"], "side": o["side"],
-                                     "usd": o["usd"], "why": "waits for the market to open"})
+                self.waiting.append({**{f: o[f] for f in ("time", "symbol", "kind", "side", "usd")},
+                                     "why": "waits for the market to open"})
                 continue
             seen.add(o["id"])
             self._book_own(k, cfg, b, o, symbol, quote, is_coin)

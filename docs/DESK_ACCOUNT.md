@@ -58,9 +58,9 @@ Shares are decimals (0.0123 = 1.23%), money is US dollars, times are ISO in UTC,
             bench_ret, daily: [[date, value]], bench: [[date, value]], course: [[time, value]],
             next: { date, what } | null,                          // the next decision of the rule
             costs, funding, n_trades,                             // since the start; funding: received (+) or paid (-)
-            positions: [{ symbol, name, side: "long" | "short", qty, entry, entry_date, price, before, value, weight,   // value is negative for a short; weight = value / equity of the book
+            positions: [{ symbol, name, kind: "stock" | "coin", side: "long" | "short", qty, entry, entry_date, price, before, value, weight,   // value is negative for a short; weight = value / equity of the book
                           today, today_usd, pnl, pnl_usd, group, course: [[time, price]] }],                            // today, pnl: from the owner's side (a falling short is +)
             trades: [{ time, symbol, name, side: "buy" | "sell", qty, price, value, cost, why }],                       // newest first
-            waiting: [{ time, symbol, side, usd, why }] }],       // own trades that wait for the market to open
+            waiting: [{ time, symbol, kind, side, usd, why }] }],       // own trades that wait for the market to open
   notes: [text, ...] }
 ```
