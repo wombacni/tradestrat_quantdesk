@@ -1,0 +1,8 @@
+openings 1895495 by exchange and code {('A', 'O'): 4784, ('A', 'Q'): 31, ('N', 'O'): 1140053, ('N', 'Q'): 179, ('P', 'O'): 12, ('P', 'Q'): 54, ('Q', 'O'): 101595, ('Q', 'Q'): 5, ('T', 'O'): 647672, ('T', 'Q'): 47, ('V', 'O'): 250, ('Z', 'O'): 813}
+closings 1896439 {('A', '6'): 4918, ('N', '6'): 1140911, ('P', '6'): 3, ('P', 'M'): 1, ('Q', '6'): 96684, ('Q', 'M'): 1, ('T', '6'): 652858, ('V', '6'): 251, ('Z', '6'): 812}
+days with an O print of a second exchange 164939 second over half of the largest 104564 {'A': 78, 'N': 88, 'P': 7, 'Q': 52051, 'T': 52323, 'V': 3, 'Z': 14}
+same exchange sends O and Q: days 255817 price differs 0 size differs 0 years {('A', 2020): 4, ('A', 2021): 481, ('N', 2020): 870, ('N', 2021): 152855, ('Q', 2021): 101593, ('T', 2021): 14}
+opening against the cross, days without a gap: 91894 {'>0.5 bp': 0, '>5 bp': 0, '>20 bp': 0, '>50 bp': 0}
+days on which only one of the two shows a gap: 0
+closing against the cross: 114156 over 0.5 bp 0
+closing against the raw daily close, %: {'equal': {'NYSE': 99.22, 'Nasdaq': 97.63, 'other': 83.68}, 'over1': {'NYSE': 0.02, 'Nasdaq': 0.0, 'other': 0.63}}

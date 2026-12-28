@@ -34,6 +34,8 @@ def counts(m: pd.DataFrame) -> list[str]:
         left &= ~b
     out.append(f"left {int(left.sum())}; of them results known by 9:20 {int((left & m.res_known).sum())}, Rule 201 {int((left & m.rule201).sum())}, dividend of the day {int((left & (m['div'] > 0)).sum())}, "
                f"price before 9:27 {(left & m.pre_927.notna()).sum() / left.sum():.0%}")
+    t = gl.tied(sorted(m.label.unique()))
+    out.append(f"stock-days that no filing and no calendar row can reach: {(left & ~m.label.isin(t)).sum() / left.sum():.2%}")
     days = pd.DatetimeIndex(sorted(m.date[~m.early].unique()))
     yrs = len(days) / 252
     for seen in ("927", "920"):

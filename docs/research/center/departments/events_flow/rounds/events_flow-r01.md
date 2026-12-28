@@ -143,4 +143,12 @@ Card 2 was not recomputed by a checker: it neither looked good nor is it a test.
 
 **A fault of ours.** The data check of the scouting stage stored one signed figure it was told not to compute (fault 4 above). I had not noticed it when I reported "no return of an event" at gate 1.
 
+**The real auctions, before any return** (28 December 2026, 5.47 million prints, 1,903 names, 2017 to 2021). Three of my rules did not survive the data, all found by the team before a return existed:
+
+1. *"Sound" = half of its own minute's volume.* The minute bars count a Nasdaq auction twice, so the rule would have thrown out 91% of the true Nasdaq auctions (data engineer). With "or" it would have let the feared NYSE fault through (quant, on made-up markets).
+2. *Listing exchange = sender of the official close of the evening before.* Wrong on 17% of order days (data engineer). Now simply: the largest opening print of the day of any exchange. On Nasdaq-100 names it equals the independent cross on 91,894 of 91,894 days without a gap.
+3. *Dropping days on which a later minute trades far more than the auction.* That looks past our entry and could choose the outcome: 3 bp for every 100 bp these cases are worse (skeptic, second look). They stay in the verdict.
+
+The bar "at most 2% unsound NYSE prints" was missed (2.6%). It measured later trading, not false prints: on Nasdaq names, where the print is proven true, it is 4.3%. Two other tests stand in its place, chosen after the miss: the exchange's own label equals the print on 6,336 of 6,336 order days from November 2020, and a print far under the stock's usual size occurs on 0.03%. **The head decides whether that is enough.**
+
 **Loader for the auctions:** `scripts/research/center/events_flow/auctions_pull.py`, tested on made-up answers; the head has it run outside the laptop. Data sheet (draft): [`alpaca_auctions.md`](../../../../next-level/data/alpaca_auctions.md).

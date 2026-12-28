@@ -146,42 +146,69 @@ def premarket(labels, cut=None) -> pd.DataFrame:
     return r
 
 
-def filings(labels, cut=None) -> pd.DataFrame:
-    """8-K filings by label with the time of acceptance in New York and whether they carry results (item 2.02)."""
-    raw = g.store() / "ext/sec_fundamentals/raw"
-    out = []
-    for p in sorted(glob.glob(str(raw / "ZipLime__sec-8k-events/data/items/*.parquet"))):
-        out.append(pd.read_parquet(p, columns=["accession_no", "cik", "item_code", "is_amendment", "accepted_at", "filing_date"],
-                                   filters=[("filing_date", ">=", (g.START - pd.Timedelta(days=60)).date()), ("filing_date", "<=", g.END.date())]))
-    n = pd.concat(out, ignore_index=True)
-    n = n[~n.is_amendment.astype(bool)]
-    n["acc"] = pd.to_datetime(n.accepted_at, utc=True).dt.tz_convert(NY).dt.tz_localize(None)
-    n = n[n.acc < end(cut)]
-    n["cik"] = n.cik.astype(str).str.zfill(10)
-    n = n.assign(res=n.item_code == "2.02").groupby(["accession_no", "cik"], as_index=False).agg(acc=("acc", "min"), res=("res", "max"))
+RAW = "ext/sec_fundamentals/raw"
+
+
+def company_numbers(labels) -> pd.DataFrame:
+    """label, cik: from the membership lists; for labels they do not hold, the security master by ticker."""
     m = pd.read_parquet(g.store() / "ext/us_smid_universe/clean/membership.parquet", columns=["label", "cik"]).dropna()
     m = m.assign(cik=m.cik.astype(str).str.zfill(10)).drop_duplicates()
-    issuers = glob.glob(str(raw / "ZipLime__security-master/data/issuers/*.parquet"))
+    issuers = glob.glob(str(g.store() / RAW / "ZipLime__security-master/data/issuers/*.parquet"))
     if issuers:
         i = pd.read_parquet(issuers[0], columns=["cik", "primary_ticker"]).rename(columns={"primary_ticker": "label"})
         i["cik"] = i.cik.astype(str).str.zfill(10)
         m = pd.concat([m, i[i.label.isin(set(labels) - set(m.label))][["label", "cik"]]])
-    r = n.merge(m[m.label.isin(set(labels))], on="cik")[["label", "acc", "res"]]
+    return m[m.label.isin(set(labels))].drop_duplicates()
+
+
+def new_york(t: pd.Series) -> pd.Series:
+    return pd.to_datetime(t, utc=True).dt.tz_convert(NY).dt.tz_localize(None).astype("datetime64[ns]")
+
+
+def filings(labels, cut=None) -> pd.DataFrame:
+    """8-K filings (no amendments) by label with the time of acceptance in New York and whether they carry results (item 2.02)."""
+    out = []
+    for p in sorted(glob.glob(str(g.store() / RAW / "ZipLime__sec-8k-events/data/items/*.parquet"))):
+        out.append(pd.read_parquet(p, columns=["accession_no", "cik", "item_code", "is_amendment", "accepted_at", "filing_date"],
+                                   filters=[("filing_date", ">=", (g.START - pd.Timedelta(days=60)).date()), ("filing_date", "<=", g.END.date())]))
+    n = pd.concat(out, ignore_index=True)
+    n = n[~n.is_amendment.astype(bool)]
+    n["acc"] = new_york(n.accepted_at)
+    n = n[n.acc < end(cut)]
+    n["cik"] = n.cik.astype(str).str.zfill(10)
+    n = n.assign(res=n.item_code == "2.02").groupby(["accession_no", "cik"], as_index=False).agg(acc=("acc", "min"), res=("res", "max"))
+    r = n.merge(company_numbers(labels), on="cik")[["label", "acc", "res"]]
     g.before_end(r.acc)
     return r
 
 
-def results_calendar(labels, cut=None) -> pd.DataFrame:
-    """Days on which a results release falls before the opening (or after the close before): the date is announced ahead."""
-    f = sorted((g.store() / "ext/sec_fundamentals/raw/ZipLime__earnings-calendar/data").rglob("*.parquet"))[0]
-    e = pd.read_parquet(f, columns=["ticker", "first_tradeable_session", "session"])
-    e["date"] = pd.to_datetime(e.first_tradeable_session)
-    e = e[(e.date <= end(cut).normalize()) & (e.date < g.LIM) & e.session.isin(["pre_market", "after_close"]) & e.ticker.isin(set(labels))]
-    return e.rename(columns={"ticker": "label"})[["label", "date"]].drop_duplicates()
+def results_calendar(labels, cut=None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """The earnings calendar, tied to the stocks by company number and by ticker, both (point 7): (label, acc, res) = releases with their hour of
+    announcement; (label, date) = releases \"before the open\" of a day, whatever their hour: the date is announced ahead."""
+    f = sorted((g.store() / RAW / "ZipLime__earnings-calendar/data").rglob("*.parquet"))[0]
+    e = pd.read_parquet(f, columns=["cik", "ticker", "form", "announced_at", "first_tradeable_session", "session"])
+    e = e[~e.form.astype(str).str.endswith("/A")]
+    e["acc"], e["date"], e["cik"] = new_york(e.announced_at), pd.to_datetime(e.first_tradeable_session).astype("datetime64[ns]"), e.cik.astype(str).str.zfill(10)
+    e = e[(e.date >= g.START - pd.Timedelta(days=60)) & (e.date < g.LIM + pd.Timedelta(days=5)) & (e.acc < g.LIM)]
+    n = pd.DataFrame([(lab, s, a, b) for lab in labels for s, a, b in {(lab, pd.Timestamp("2016-01-01"), pd.Timestamp.max), *names_of(lab)}], columns=["label", "ticker", "a", "b"])
+    t = e.merge(n, on="ticker")
+    t = t[(t.date >= t.a) & (t.date < t.b)]
+    e = pd.concat([t, e.merge(company_numbers(labels), on="cik")])
+    told = e[e.acc < end(cut)][["label", "acc"]].drop_duplicates().assign(res=True)
+    ahead = e[(e.session == "pre_market") & (e.date <= end(cut).normalize()) & (e.date < g.LIM)][["label", "date"]].drop_duplicates()
+    return told, ahead
+
+
+def tied(labels) -> set[str]:
+    """Labels that a filing or a calendar row can reach."""
+    f = sorted((g.store() / RAW / "ZipLime__earnings-calendar/data").rglob("*.parquet"))[0]
+    known = set(pd.read_parquet(f, columns=["ticker"]).ticker.dropna())
+    return set(company_numbers(labels).label) | {lab for lab in labels if lab in known or any(s in known for s, _, _ in names_of(lab))}
 
 
 def flags_of_filings(f: pd.DataFrame, cal: pd.DataFrame, days: pd.DatetimeIndex) -> pd.DataFrame:
-    """Per label and day: res_known (item 2.02 accepted from 16:00 of the session before to 9:20, or a calendar entry), other_8k (another 8-K in
+    """Per label and day: res_known (item 2.02 accepted from 16:00 of the session before to 9:20, of an 8-K or of the calendar, or a calendar
+    entry before the open of the day), other_8k (another 8-K in
     the same hours), res_late (item 2.02 after 9:20 and before 16:00 of the day itself; known only afterwards)."""
     f = f[f.acc <= days[-1] + CLOSE]
     i = (days + KNOWN).searchsorted(f.acc, side="left")             # first session whose 9:20 is not before the acceptance
@@ -224,15 +251,9 @@ def evening_of(lab: str, days, P: dict, ev: np.ndarray, dv: pd.Series, cal: pd.D
     if false is not None:
         k = cal.get_indexer([pd.Timestamp(false)])[0]
         d = cal.searchsorted(days)
-        r["false_window"] = (d > k) & (d <= k + g.CFG["signal"]["atr_sessions"] + 1) if k >= 0 else False
+        r["false_window"] = (d >= k) & (d <= k + g.CFG["signal"]["atr_sessions"]) if k >= 0 else False
     assert len(r) == n
     return r
-
-
-def exchanges(labels) -> pd.Series:
-    """Latest listing exchange in the security master (as in the data note)."""
-    e = pd.read_csv(g.store() / "nl_results/center/ef_r01/exchange.csv", index_col=0).iloc[:, 0]
-    return e.reindex(labels).fillna("unknown")
 
 
 def morning(cut=None, only: pd.DatetimeIndex | None = None, first: pd.Timestamp = g.START) -> pd.DataFrame:
@@ -252,9 +273,9 @@ def morning(cut=None, only: pd.DatetimeIndex | None = None, first: pd.Timestamp 
     parts = [evening_of(lab, pd.DatetimeIndex(np.sort(q.to_numpy())), P, ev.get(lab, none), dv.get(lab, nodiv), cal) for lab, q in m.groupby("label").date]
     r = pd.concat(parts, ignore_index=True).merge(m, on=["date", "label"])
     r["early"] = r.date.map(s.early_close).astype(bool)
-    r["master"] = r.label.map(exchanges(labels))
     r = r.merge(premarket(labels, cut), on=["date", "label"], how="left")
-    f = flags_of_filings(filings(labels, cut), results_calendar(labels, cut), cal[cal <= end(cut)])
+    told, ahead = results_calendar(labels, cut)
+    f = flags_of_filings(pd.concat([filings(labels, cut), told], ignore_index=True), ahead, cal[cal <= end(cut)])
     r = r.merge(f, on=["label", "date"], how="left")
     for c in ("res_known", "other_8k", "res_late"):
         r[c] = r[c].notna()
@@ -264,20 +285,32 @@ def morning(cut=None, only: pd.DatetimeIndex | None = None, first: pd.Timestamp 
 
 # ================================================================== auctions and what comes after the opening
 
+def _raw(columns, filters=None) -> pd.DataFrame:
+    out = [pd.read_parquet(f, columns=columns, filters=filters) for f in sorted((g.store() / "ext/alpaca_auctions/raw").glob("*.parquet"))]
+    p = pd.concat([x for x in out if len(x)], ignore_index=True).drop_duplicates()
+    p["date"] = pd.to_datetime(p.date).astype("datetime64[ns]")
+    g.before_end(p.date)
+    return p
+
+
 def prints(side: str) -> pd.DataFrame:
     """Raw auction prints of one side with an official or an ordinary auction code, minute of the day in New York. The closing side needs the freeze."""
-    codes = g.CFG["false_prices"]["official_condition"] if side == "o" else g.BLD["prints"]["closing_condition"]
-    out = []
-    for f in sorted((g.store() / "ext/alpaca_auctions/raw").glob("*.parquet")):
-        p = pd.read_parquet(f, columns=["label", "date", "side", "t", "x", "p", "s", "c"], filters=[("side", "==", side), ("c", "in", codes)])
-        if side == "c":
-            g.guard(p.label) if len(p) else None
-        p["date"] = pd.to_datetime(p.date)
-        g.before_end(p.date)
-        t = pd.to_datetime(p.t, utc=True).dt.tz_convert(NY)
-        p["min"] = np.where(t.dt.date == p.date.dt.date, t.dt.hour * 60 + t.dt.minute, 10_000)     # a stamp of another day never fills
-        out.append(p.drop(columns="t"))
-    return pd.concat(out, ignore_index=True).drop_duplicates()
+    codes = [str(c) for c in g.CFG["false_prices"]["official_opening" if side == "o" else "official_close"]]
+    if side == "c":
+        g.guard(_raw(["label", "date"]).label)
+    p = _raw(["label", "date", "side", "t", "x", "p", "s", "c"], [("side", "==", side), ("c", "in", codes)])
+    t = pd.to_datetime(p.t, utc=True, format="ISO8601").dt.tz_convert(NY)
+    m = t.dt.hour * 60 + t.dt.minute
+    last = g.minute(g.CFG["fill"]["latest_opening"])
+    m = m.where((m != last) | (t.dt.second == 0), last + .5)                                       # 15:30:01 is after 15:30
+    p["min"] = m.where(t.dt.tz_localize(None).dt.normalize() == p.date, 10_000)                    # a stamp of another day never fills
+    return p.drop(columns="t")
+
+
+def answered(m: pd.DataFrame) -> np.ndarray:
+    """Is there any auction row for this label and day? Without one the service gave no answer (point 11)."""
+    k = _raw(["label", "date"])
+    return pd.MultiIndex.from_frame(m[["label", "date"]]).isin(pd.MultiIndex.from_frame(k))
 
 
 def _bars(label, year, lo, hi, cols):
@@ -298,20 +331,20 @@ def volumes(b: pd.DataFrame, q: pd.DataFrame) -> pd.DataFrame:
     r = q.merge(b[["date", "m", "volume"]].rename(columns={"m": "o_min", "volume": "own_vol"}), on=["date", "o_min"], how="left")
     lo, hi = g.BLD["prints"]["late_minutes"]
     e = b[(b.m >= lo) & (b.m <= hi)].groupby("date").volume.max()
-    r["big_vol"] = r.date.map(e)
-    r["big_own"] = (r.own_vol >= r.big_vol).fillna(False)
+    r["big_vol"] = r.date.map(e).astype(float)
+    r["big_own"] = ((r.own_vol >= r.big_vol) & r.o_min.between(lo, hi)).fillna(False)
     return r
 
 
 def later_prices(b: pd.DataFrame, q: pd.DataFrame) -> pd.DataFrame:
-    """Prices around and after the auction: low and high from one minute before to one after, average price of its minute, open of the first bar
-    at least two minutes later. q: date, o_min."""
+    """Low and high of the auction's minute and the one before (repair ii), average price of its minute, open of the first bar at least two minutes
+    later. q: date, o_min."""
     q = q[["date", "o_min"]].reset_index(drop=True)
     j = b.merge(q, on="date")
-    near = j[(j.m - j.o_min).abs() <= 1].groupby("date").agg(lo3=("low", "min"), hi3=("high", "max"))
+    near = j[(j.m == j.o_min) | (j.m == j.o_min - 1)].groupby("date").agg(lo2=("low", "min"), hi2=("high", "max"))
     own = j[j.m == j.o_min].set_index("date").vwap
     nxt = j[(j.m >= j.o_min + g.BLD["second_bar_after"]) & (j.m < 960)].sort_values("m").drop_duplicates("date").set_index("date").open
-    return q.assign(lo3=q.date.map(near.lo3), hi3=q.date.map(near.hi3), vwap=q.date.map(own).astype(float), second=q.date.map(nxt))
+    return q.assign(lo2=q.date.map(near.lo2), hi2=q.date.map(near.hi2), vwap=q.date.map(own).astype(float), second=q.date.map(nxt))
 
 
 def _after(job):
@@ -384,11 +417,109 @@ def crosses() -> pd.DataFrame:
     return c.assign(label=c.ticker.replace({"MYL": "VTRS"}), cross=c.open_cross)[["label", "date", "cross"]].dropna()
 
 
+def _own_minutes(job):
+    """Low and high of the print's own minute and the one before. Bars after the print's minute are never loaded: one read per year and minute."""
+    label, q = job
+    out = []
+    for (y, om), z in q.groupby([q.date.dt.year, "o_min"]):
+        b = _bars(label, y, om - 1, om, ["low", "high"])
+        n = b[b.date.isin(z.date)].groupby("date").agg(lo2=("low", "min"), hi2=("high", "max"))
+        out.append(z.assign(lo2=z.date.map(n.lo2), hi2=z.date.map(n.hi2), label=label))
+    return pd.concat(out, ignore_index=True)
+
+
+def own_minutes(x: pd.DataFrame) -> pd.DataFrame:
+    """lo2, hi2 for the rows of x (label, date, o_min): what repair (ii) can see without a minute after the print."""
+    jobs = [(lab, q[["date", "o_min"]].astype({"o_min": int})) for lab, q in x[x.o_min.notna()].groupby("label")]
+    if len(jobs) > 40:
+        with ProcessPoolExecutor(PROCS, initializer=_env, initargs=(os.environ["QUANTDESK_STORE"],)) as ex:
+            r = list(ex.map(_own_minutes, jobs, chunksize=8))
+    else:
+        r = list(map(_own_minutes, jobs))
+    return x[["label", "date"]].merge(pd.concat(r, ignore_index=True), on=["label", "date"], how="left")[["lo2", "hi2"]]
+
+
+def closes_apart(m: pd.DataFrame) -> np.ndarray:
+    """For each row: how far official close and raw daily close of the session BEFORE lie apart (unsigned share; NaN if one is missing). This is known
+    the evening before. The closes themselves do not leave this function, so it may run before the freeze (repair iv, half D-1)."""
+    key, cal = ["label", "date"], sessions().index
+    nxt = pd.Series(cal[1:], index=cal[:-1])
+    p = _raw([*key, "side", "x", "p", "s", "c"], [("side", "==", "c")]).assign(min=0)
+    c = pr.official(p, "c", p[key].drop_duplicates())
+    out = []
+    for lab, q in c.groupby("label"):
+        f = g.store() / "ext/alpaca_daily/bars/raw" / f"{ticker_to_file(lab)}.parquet"
+        if f.exists():
+            d = pd.read_parquet(f, columns=["ts", "close"], filters=[("ts", "<", g.LIM)])
+            v = q.date.map(pd.Series(d.close.to_numpy(), index=d.ts.dt.normalize()))
+            out.append(pd.DataFrame({"label": lab, "date": q.date.map(nxt), "apart": (q.close / v - 1).abs()}))
+    r = pd.concat(out).dropna(subset=["date"])
+    return m[key].merge(r, on=key, how="left").apart.to_numpy()
+
+
+def night_steps(m: pd.DataFrame) -> pd.DataFrame:
+    """Openings of the other sources against the close before: raw daily bars, the panel, and the second vendor (daily store). No price after an
+    opening leaves the function: of the day itself only the opening is taken."""
+    labels, days = sorted(m.label.unique()), pd.DatetimeIndex(sorted(m.date.unique()))
+    P = panel(("open", "close"), labels)
+    prev = P["close"].ffill(limit=5).shift(1)
+    gap = (P["open"] / prev - 1).stack().rename("gap_panel").rename_axis(["date", "label"]).reset_index()
+    from quantdesk import store as qs
+
+    out = []
+    for lab in labels:
+        f = g.store() / "ext/alpaca_daily/bars/raw" / f"{ticker_to_file(lab)}.parquet"
+        if f.exists():
+            d = pd.read_parquet(f, columns=["ts", "open", "close"], filters=[("ts", "<", g.LIM)])
+            q = pd.DataFrame({"raw_open": d.open.to_numpy(), "raw_before": d.close.shift(1).to_numpy()}, index=pd.DatetimeIndex(d.ts.dt.normalize()))
+            s = qs.read_daily_one(lab, corrected=False) if "@" not in lab else pd.DataFrame()
+            s = s[s.index < g.LIM] if len(s) else s
+            q["gap_second"] = (s.open / s.close.shift(1) - 1).reindex(q.index) if len(s) else np.nan
+            out.append(q[q.index.isin(days)].rename_axis("date").reset_index().assign(label=lab))
+    r = pd.concat(out, ignore_index=True)
+    g.before_end(r.date)
+    return m[["label", "date"]].merge(r, on=["label", "date"], how="left").merge(gap, on=["label", "date"], how="left")[["raw_open", "raw_before", "gap_second", "gap_panel"]]
+
+
+def splits(labels) -> pd.DataFrame:
+    """label, date, factor = new shares for one old, from the event list of the minute bars and the action list."""
+    e = pd.read_parquet(g.store() / "ext/alpaca_minutes/events.parquet", columns=["ticker", "date", "kind", "factor"])
+    e = e[(e.kind == "split") & e.ticker.isin(set(labels))].rename(columns={"ticker": "label"})[["label", "date", "factor"]]
+    a = pd.read_parquet(g.store() / "ext/alpaca_daily/corporate_actions.parquet", columns=["type", "symbol", "ex_date", "new_rate", "old_rate"])
+    a = a[a.type.isin(["forward_splits", "reverse_splits"]) & (a.new_rate > 0) & (a.old_rate > 0)]
+    a["date"], a["factor"] = pd.to_datetime(a.ex_date, errors="coerce"), a.new_rate / a.old_rate
+    n = pd.DataFrame([(lab, s, x, y) for lab in labels for s, x, y in names_of(lab)], columns=["label", "symbol", "a", "b"])
+    a = a.merge(n, on="symbol")
+    r = pd.concat([e, a[(a.date >= a.a) & (a.date < a.b)][["label", "date", "factor"]]]).dropna()
+    r = r[(r.date < g.LIM) & (r.factor > 0)].astype({"date": "datetime64[ns]"})
+    return r.drop_duplicates(["label", "date"]).sort_values(["label", "date"], ignore_index=True)
+
+
+def official_openings(m: pd.DataFrame) -> pd.DataFrame:
+    """Official opening of each row of m, with the stock's usual size, taken from all days of the prints, also those outside the lists."""
+    p = prints("o")
+    p = p[p.label.isin(set(m.label))]
+    every = pr.official(p, "o", p[["label", "date"]].drop_duplicates())
+    u = pr.usual_size(every, splits(sorted(m.label.unique())))
+    o = m[["label", "date"]].merge(every, on=["label", "date"], how="left").merge(u, on=["label", "date"], how="left")
+    return o.assign(lex=o.lex.fillna("none"))
+
+
 def openings(m: pd.DataFrame) -> pd.DataFrame:
-    """Morning table with the official opening, volumes around it and the cross; no price after the opening. For the checks before the freeze."""
-    o = pr.official(prints("o"), "o", m[["label", "date", "master"]])
+    """Morning table with the official opening, volumes of the first minutes and the cross; no price after the print's own minute. For the checks
+    before the freeze."""
+    o = official_openings(m)
     x = m.merge(o, on=["label", "date"], how="left").merge(around(o, prices=False), on=["label", "date"], how="left")
+    x["no_data"], x["big_own"] = ~answered(m), x.big_own.fillna(False).astype(bool)
     return x.merge(crosses(), on=["label", "date"], how="left")
+
+
+def ends_of(x: pd.DataFrame, pay: pd.DataFrame, cal: pd.DatetimeIndex) -> pd.DataFrame:
+    """Sessions left to the last trade of the company (0 = last day) and the reason of the end; companies that trade on after 2021 have none (point 25)."""
+    e = pay.drop_duplicates("label").set_index("label")
+    left = cal.searchsorted(x.label.map(e["last"]).fillna(pd.Timestamp("2100-01-01"))) - cal.searchsorted(x.date)
+    known = x.label.isin(e.index).to_numpy() & (left >= 0)
+    return x.assign(end_left=np.where(known, left, np.inf), end_reason=x.label.map(e.reason).where(known, "none").astype(str))
 
 
 def market_table(m: pd.DataFrame) -> pd.DataFrame:
@@ -396,20 +527,26 @@ def market_table(m: pd.DataFrame) -> pd.DataFrame:
     import gap_orders as od
 
     g.guard(m.label)
-    listed = m[["label", "date", "master"]]
-    o = pr.official(prints("o"), "o", listed)
-    c = pr.official(prints("c"), "c", listed.assign(lex=o.set_index(["label", "date"]).lex.reindex(pd.MultiIndex.from_frame(listed[["label", "date"]])).to_numpy()))
-    labels = sorted(m.label.unique())
-    x = m.assign(base=od.base_price(m)).merge(o, on=["label", "date"], how="left").merge(c[["label", "date", "close", "c_size"]], on=["label", "date"], how="left")
-    x = x.merge(around(o, prices=True), on=["label", "date"], how="left")
-    d = raw_daily(labels).merge(c[["label", "date", "close"]], on=["label", "date"], how="left").sort_values(["label", "date"])
-    d["apart_before"] = (d.close / d.raw_close - 1).abs().groupby(d.label).shift(1)
+    key = ["label", "date"]
+    labels, cal = sorted(m.label.unique()), sessions().index
+    o = official_openings(m)                                                                      # one side after the other: memory
+    c = pr.official(prints("c"), "c", m[key])
+    x = m.assign(base=od.base_price(m)).merge(o, on=key, how="left").merge(c, on=key, how="left")
+    x = x.merge(around(o, prices=True), on=key, how="left")
+    d = raw_daily(labels).sort_values(key)
+    before = d.assign(date=d.date.map(pd.Series(cal[1:], index=cal[:-1]))).rename(columns={"raw_close": "raw_before"})[[*key, "raw_before"]]
+    y = c.assign(date=c.date.map(pd.Series(cal[1:], index=cal[:-1]))).rename(columns={"close": "close_before"})[[*key, "close_before"]]
     gap, level, pay = panel_steps(labels)
-    x = x.merge(d.drop(columns="close"), on=["label", "date"], how="left").merge(gap, on=["label", "date"], how="left")
+    x = x.merge(d, on=key, how="left").merge(before.dropna(subset=["date"]), on=key, how="left").merge(y.dropna(subset=["date"]), on=key, how="left").merge(gap, on=key, how="left")
+    x["apart_before"] = (x.close_before / x.raw_before - 1).abs()
+    x["no_data"] = ~answered(m) & x.raw_close.notna().to_numpy()                                  # it traded, and the service has nothing
+    x["close_from"] = np.where(x.close.notna(), "code " + x.c_code.fillna("").astype(str), np.where(x.raw_close.notna(), "raw daily close", "none"))
+    x["close"] = x.close.fillna(x.raw_close)
     cr = crosses() if (g.store() / "ext/databento/crosses.parquet").exists() else pd.DataFrame({"label": [], "date": pd.to_datetime([]), "cross": []})
-    x = x.merge(cr.astype({"label": x.label.dtype}), on=["label", "date"], how="left")
+    x = x.merge(cr.astype({"label": x.label.dtype}), on=key, how="left")
     x["big_own"] = x.big_own.fillna(False).astype(bool)
-    return pr.exits(x.reset_index(drop=True), o, c, level, pay)
+    assert len(x) == len(m)
+    return pr.exits(ends_of(x.reset_index(drop=True), pay, cal), o, c, level, pay)
 
 
 def spy() -> pd.DataFrame:

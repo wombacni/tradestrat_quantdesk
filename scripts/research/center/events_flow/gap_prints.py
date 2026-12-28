@@ -1,5 +1,5 @@
 # ruff: noqa: E501
-"""Part 2: the official print of the listing exchange, soundness, the four repairs, the exit where a closing auction is missing.
+"""Part 2: the official print of the day, its usual size, the four repairs, the exit where a closing auction is missing.
 
 Raw prints as auctions_pull.py stores them: label, date, side (o, c), t (time), x (exchange), p, s, c (condition). `min` = minute of the day, New York.
 """
@@ -12,67 +12,75 @@ P = g.BLD["prints"]
 
 
 def official(prints: pd.DataFrame, side: str, listed: pd.DataFrame) -> pd.DataFrame:
-    """One row per label and date: the official print of the listing exchange.
+    """One row per label and date of `listed`: the official print of the day (points 9 and 10).
 
-    listed: label, date, master (exchange in the security master, or 'unknown'). The listing exchange of the day is the one that sent the
-    official opening (Q); where none or several sent it, the security master; where that does not know, the exchange of the last day before
-    with one official opening. Its Q print counts, else its O print; of two of a kind the larger. A column `lex` in `listed` settles the
-    exchange beforehand (the closing side takes it from the opening of the day)."""
-    codes = g.CFG["false_prices"]["official_condition"] if side == "o" else P["closing_condition"]
-    first = g.CFG["false_prices"]["official_condition"][0]
-    x = prints.assign(ex=prints.x.map(P["exchange_of_code"]).fillna(prints.x))
-    lead = x[(x.side == "o") & (x.c == first) & (x.p > 0)][["label", "date", "ex"]].drop_duplicates()
-    n = lead.groupby(["label", "date"]).ex.agg(["size", "first"]).reset_index()
-    d = listed.merge(n, on=["label", "date"], how="left").sort_values(["label", "date"], ignore_index=True)
-    single = d["first"].where(d["size"] == 1)
-    before = single.groupby(d.label).ffill()
-    master = d.master.where(d.master.isin(set(P["exchange_of_code"].values())))          # the master knows today's listing: OTC or TXSE says nothing for 2017
-    if "lex" not in d:
-        d["lex"] = single.fillna(master).fillna(before).fillna(d["first"])
-    q = x[(x.side == side) & x.c.isin(codes) & (x.p > 0)].merge(d[["label", "date", "lex"]], on=["label", "date"])
-    q = q[q.ex == q.lex]
-    q = q.assign(order=q.c.map({c: i for i, c in enumerate(codes)})).sort_values(["label", "date", "order", "s", "min"], ascending=[True, True, True, False, True])
-    q = q.drop_duplicates(["label", "date"])[["label", "date", "p", "s", "min", "c"]]
-    n = {"p": "open", "s": "o_size", "min": "o_min", "c": "o_code"} if side == "o" else {"p": "close", "s": "c_size", "min": "c_min", "c": "c_code"}
-    r = d[["label", "date", "lex"]].merge(q.rename(columns=n), on=["label", "date"], how="left")
-    r["lex"] = r.lex.fillna("unknown")
-    return r
+    The largest print of any exchange with the first code (O; for the close 6); only if there is none, with the second (Q; M). Equal sizes: the
+    earlier. For the opening `lex` = the exchange that sent it, the listing exchange of the day; it sorts cases, no order depends on it. If that
+    print came after 15:30 there is no opening."""
+    f = g.CFG["false_prices"]
+    codes = [str(c) for c in (f["official_opening"] if side == "o" else f["official_close"])]
+    q = prints[(prints.side == side) & prints.c.isin(codes) & (prints.p > 0)]
+    q = q.assign(order=q.c.map({c: i for i, c in enumerate(codes)}), lex=q.x.map(P["exchange_of_code"]).fillna(q.x))
+    q = q.sort_values(["label", "date", "order", "s", "min"], ascending=[True, True, True, False, True]).drop_duplicates(["label", "date"])
+    if side == "o":
+        q = q[q["min"] <= g.minute(g.CFG["fill"]["latest_opening"])]
+    n = {"p": "open", "s": "o_size", "min": "o_min", "c": "o_code", "lex": "lex"} if side == "o" else {"p": "close", "s": "c_size", "min": "c_min", "c": "c_code"}
+    r = listed[["label", "date"]].merge(q[["label", "date", *n]].rename(columns=n), on=["label", "date"], how="left")
+    return r.assign(lex=r.lex.fillna("none")) if side == "o" else r
 
 
-def sound(x: pd.DataFrame, rule: str | None = None) -> np.ndarray:
-    """Is the opening print an auction? At least half of its own minute's volume, or a quarter of the largest minute from 9:30 to 9:44.
-    A print whose own minute has no bar cannot be shown to be sound."""
-    s, rule = g.CFG["false_prices"]["sound"], rule or P["sound_rule"]
-    size = x.o_size.to_numpy(float)
+def usual_size(opens: pd.DataFrame, splits: pd.DataFrame) -> pd.DataFrame:
+    """Adds `usual`: median size of the stock's last 20 official opening prints before the day (at least 10), in shares of the day.
+
+    opens: one row a label and day with an official opening (label, date, o_size), all days of the prints, not only those of the test.
+    splits: label, date, factor = new shares for one old; a print before a split counts factor times."""
+    u = g.CFG["false_prices"]["usual_print"]
+    o = opens[opens.o_size.notna()].sort_values(["label", "date"], ignore_index=True)
+    cum = np.ones(len(o))
+    where = o.groupby("label").indices
+    for lab, q in splits.groupby("label"):
+        i = where.get(lab)
+        if i is not None:
+            days = o.date.to_numpy()[i]
+            for d, f in zip(q.date.to_numpy(), q.factor.to_numpy(float), strict=True):
+                cum[i] *= np.where(days >= d, f, 1.)
+    v = pd.Series(o.o_size.to_numpy(float) / cum).groupby(o.label)
+    before = v.transform(lambda z: z.rolling(u["last"], min_periods=u["least"]).median().shift(1))
+    return o[["label", "date"]].assign(usual=before.to_numpy() * cum)
+
+
+def small(x: pd.DataFrame) -> np.ndarray:
+    """Repair (i): the opening print is under a quarter of the stock's usual one. Known at the auction. Fewer than ten earlier prints: not applied."""
     with np.errstate(invalid="ignore"):
-        own = size >= s["share_of_own_minute"] * x.own_vol.to_numpy(float)
-        big = size >= s["share_of_largest_minute"] * x.big_vol.to_numpy(float)
-    return {"or": own | big, "and": own & big, "largest": big}[rule] & (x.own_vol > 0).to_numpy()
+        return x.o_size.to_numpy(float) < g.CFG["false_prices"]["least_share_of_usual_print"] * x.usual.to_numpy(float)
 
 
-def firmest(x: pd.DataFrame) -> np.ndarray:
-    """The official print is itself the largest of the first 15 minutes: its minute is the largest one and it holds at least half of it."""
-    return (x.big_own.to_numpy(bool)) & (x.o_size >= g.CFG["false_prices"]["sound"]["share_of_own_minute"] * x.own_vol).to_numpy()
+def later_volume(x: pd.DataFrame) -> np.ndarray:
+    """A description, never a repair: a later minute up to 9:44 is the largest and the print is under a quarter of it. It looks past the entry."""
+    with np.errstate(invalid="ignore"):
+        return ~x.big_own.to_numpy(bool) & (x.o_size.to_numpy(float) < g.CFG["false_prices"]["shown_later_volume"]["share_of_largest_minute"] * x.big_vol.to_numpy(float))
 
 
-def repairs(x: pd.DataFrame, rule: str | None = None) -> dict[str, np.ndarray]:
-    """The four repairs of section 4 in their order. A comparison with a missing value takes nothing out."""
+def repairs(x: pd.DataFrame) -> dict[str, np.ndarray]:
+    """Days without auction data (point 11), then the four repairs of section 4 in their order. A comparison with a missing value takes nothing out."""
     f = g.CFG["false_prices"]
     tol = f["outside_minute_range_bp"] / g.BP
     o = x.open.to_numpy(float)
     there = np.isfinite(o)
     with np.errstate(invalid="ignore"):
-        outside = (o < x.lo3.to_numpy(float) * (1 - tol)) | (o > x.hi3.to_numpy(float) * (1 + tol))
-        step = np.abs(x.raw_open.to_numpy(float) / x.base.to_numpy(float) - 1 - x.p_gap.to_numpy(float)) > f["overnight_step_points"] / 100
+        outside = (o < x.lo2.to_numpy(float) * (1 - tol)) | (o > x.hi2.to_numpy(float) * (1 + tol))
+        before = np.where(np.isfinite(x.raw_before.to_numpy(float)), x.raw_before.to_numpy(float) - x["div"].to_numpy(float), x.base.to_numpy(float))
+        step = np.abs(x.raw_open.to_numpy(float) / before - 1 - x.p_gap.to_numpy(float)) > f["overnight_step_points"] / 100
         apart = np.abs(x.close.to_numpy(float) / x.raw_close.to_numpy(float) - 1) > f["close_apart"]
         if "D-1" in P["close_apart_days"]:
             apart |= x.apart_before.to_numpy(float) > f["close_apart"]
-    return {"unsound print": there & ~sound(x, rule), "outside the range of its minutes": there & outside,
+    return {"no auction data": x.no_data.to_numpy(bool), "print under a quarter of the usual one": there & small(x), "outside the range of its minute and the one before": there & outside,
             "raw step and panel step apart": there & step, "official close and daily close apart": there & apart}
 
 
 def exits(x: pd.DataFrame, opens: pd.DataFrame, closes: pd.DataFrame, level: pd.DataFrame, last_pay: pd.DataFrame) -> pd.DataFrame:
-    """Step 10: exit = official close of the day; else the next official auction, else the last payment of the panel. Adds exit, exit_late.
+    """Step 10: exit = close of the day (M, else 6, else the raw daily close: already in `close`); without any trading the next official auction of
+    either kind, else the last payment of the panel. Adds exit, exit_late.
 
     level: label, date, f = panel level over traded price (holds splits and dividends of the night); last_pay: label, last (date), price, paid."""
     x = x.assign(exit=x.close, exit_late=False)

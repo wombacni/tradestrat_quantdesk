@@ -11,6 +11,24 @@ Until the evening of 28 December a section stood here that kept a second session
 - Stop only processes you started; the laptop (M1 Max, 32 GB) may be shared.
 - The owner's marks in the store (`nl_results/crypto_engine2/mark*/`) are for recognition only and are opened only through the stage's own gated functions.
 
+## The research center, night of 28 to 29 December 2026
+
+The owner sleeps and has asked the head to go on alone; no question to him before the morning. Two departments at a time from now on (his word). State of the rounds: `research/center/state.yaml`; every round page ends with the head's feedback.
+
+| Round | State |
+|---|---|
+| `momentum-r01` | closed, not decidable: the best three S&P 500 stocks led over nearly every span to 2021 (15.1% against 8.7% a year, largest loss 71%), luck not excluded |
+| `models-r01` | closed: hold all look-backs instead of picking last decade's best (`ml_setting_persistence`) |
+| `masters-r01` | closed without a test: no published rule of a known investor still promises a high return |
+| `crypto-r01` | `America` cannot be refined on the past, a market filter on it is no use, its forward plan is frozen (looks after 2027 and 2030); `cr_fall_goes_on`, step 1 not passed (2024 lost money), under check; 2025 and 2026 stay closed for it |
+| `models-r02` | `ml_coin_week_rank`, step 1: 40% a year and -24% in the main form, 14.6% with forced closing of single shorts; gate missed (hurdles 2, 3, 5, 9), under check. **The owner wants it studied further:** version 2 with one margin for the account, then one read of 2025 and 2026, ordered by the head after the freeze |
+| `events_flow-r01` | short after bad results dropped; `ef_gap_auction` (opening auction against overnight gaps) waits for the check of the auction prints, then freeze and one run on 2017 to 2021 |
+
+**The owner's words of that day that bind the center** (handbook, sections 4 to 8): new, profitable strategies first, high return, swing accepted, a largest loss up to 50% stops nothing (the number is the head's); his paper books are no subject unless he asks; Binance first for coins; sites that count use as consent may be read; at least 30 GB free on the laptop; usage limit read once an hour;
+work on without questions unless it is grave: paid data, accounts, accepted terms, paper books, real money. He decided against rewriting the test plan (cross-validation in blocks, spread holdout years): only a small table by market phase for candidates that reach the last test.
+
+**Outside the repository:** `quantdesk-private` holds a one-off job "Alpaca auctions" (28 December, done; it can load 2022 on if a read is ordered: the dates are fixed in `auctions_pull.py`). The fourth simulated book "Coin demand from America" runs since 28 December (built by the other session, `docs/DESK_ACCOUNT.md`).
+
 ## The answer
 
 - **No strategy has passed the desk's bar, and none is proposed as a source of extra return.** The one thing that held in many

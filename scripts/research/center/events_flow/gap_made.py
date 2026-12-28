@@ -20,12 +20,13 @@ def calendar() -> pd.DatetimeIndex:
     return d[~((d.month == 12) & (d.day >= 24)) & ~((d.month == 7) & (d.day <= 4)) & ~((d.month == 11) & (d.day >= 23) & (d.day <= 28))]
 
 
-def market(seed: int, edge: float | str = 0., false_nyse: float = 0., thin: bool = False, false_nasdaq: float = 0., fall_after_gaps: float = 0.,
+def market(seed: int, edge: float | str = 0., false_nyse: float = 0., usual_size: bool = False, false_nasdaq: float = 0., later_bad: float = 0., fall_after_gaps: float = 0.,
            swing: float = 1.0, days: int | None = None) -> pd.DataFrame:
     """edge: gain in bp planted on every order day in the direction of the order, or 'cost' = exactly its cost (net lead zero).
-    false_nyse: share of NYSE order days whose official opening is wrong, with mean zero, printed by a small early trade; thin: in a minute that
-    holds little else. false_nasdaq: the same on Nasdaq-100 names, with a normal size, the cross being right. fall_after_gaps: after a day on
-    which a list opens lower as a whole, it falls on by so many ATR; swing: how much of the day's market move an order stock takes."""
+    false_nyse: share of NYSE order days whose official opening is wrong, with mean zero, and small beside the stock's usual one; usual_size: such
+    prints have a normal size instead (nothing in the plan can see them). false_nasdaq: wrong prints on Nasdaq-100 names, the cross being right.
+    later_bad: on so many of the order days that end badly for us a later minute is by far the largest (prices as before). fall_after_gaps: after a
+    day on which a list opens lower as a whole, it falls on by so many ATR; swing: how much of the day's market move an order stock takes."""
     r = np.random.default_rng([g.CFG["seed"], seed])
     wrong = np.random.default_rng([g.CFG["seed"], seed, 1])               # false prints have draws of their own: the same seed without them is the same market
     D = calendar()[:days]
@@ -74,10 +75,13 @@ def market(seed: int, edge: float | str = 0., false_nyse: float = 0., thin: bool
     move = move + order * side * plant / g.BP
     part = .35 * move + f(.12) * atr
     # the opening print and its minutes
-    size = np.round(turn * np.exp(f(.6)) * .008 / true) + 100
-    own = np.round(size * (1 + np.exp(f(.7) - 1.6)))
-    big = np.maximum(own, np.round(own * np.exp(f(.7) - .9)))
-    lo3, hi3 = true * (1 - np.abs(f(.10)) * atr), true * (1 + np.abs(f(.10)) * atr)
+    usual = np.round(turn * .008 / last) + 100
+    size = np.round(usual * np.exp(f(.4)))
+    # the minute bars count a Nasdaq auction twice; how often a later minute is larger, and the print small beside it, as in notes/events_flow-r01_soundness.txt
+    nas = (lex == "NASDAQ")[None, :]
+    own = np.round(size * (np.where(nas, 2, 1) + np.exp(f(.7) - 1.6)))
+    big = np.maximum(own, np.round(own * np.exp(f(1.) * np.where(nas, 1.39, 1.07) - np.where(nas, 1.83, .94))))
+    lo2, hi2 = true * (1 - np.abs(f(.10)) * atr), true * (1 + np.abs(f(.10)) * atr)
     vwap = true * (1 + f(.05) * atr + .10 * part)
     opening = true.copy()
     err = wrong.standard_t(3, (nd, ns)) * np.array([BAD[k] for k in grp])[None, :] / 1.7 / g.BP
@@ -85,17 +89,21 @@ def market(seed: int, edge: float | str = 0., false_nyse: float = 0., thin: bool
     if false_nyse:
         was = (lex == "NYSE")[None, :] & (wrong.random((nd, ns)) < false_nyse)
         opening = np.where(was, np.round(true * (1 + err), 2), opening)
-        little = np.round(np.exp(wrong.normal(7.5, .8, (nd, ns))))
-        size = np.where(was, np.minimum(little, big * .05), size)
-        own = np.where(was, np.round(size * 1.3) + 1 if thin else np.round(size * 4) + 1, own)
-        big = np.where(was, np.maximum(big, own * 5), big)
-        lo3, hi3 = np.where(was, np.minimum(lo3, opening), lo3), np.where(was, np.maximum(hi3, opening), hi3)
+        little = np.maximum(np.round(usual * np.exp(wrong.uniform(np.log(.005), np.log(.2), (nd, ns)))), 1)
+        if not usual_size:
+            size = np.where(was, little, size)
+            own = np.where(was, np.round(size * 4) + 1, own)                  # a busy first minute; the auction itself minutes later
+            big = np.where(was, np.maximum(big, own * 5), big)
+        lo2, hi2 = np.where(was, np.minimum(lo2, opening), lo2), np.where(was, np.maximum(hi2, opening), hi2)
     odd = r.random((nd, ns)) < .005                                       # days on which the independent source differs a little by itself
     cross = np.where(odd, np.round(true * (1 + 1e-3 * r.standard_normal((nd, ns))), 2), true)
     if false_nasdaq:
         was |= ndx[None, :] & (wrong.random((nd, ns)) < false_nasdaq)
         opening = np.where(was & ndx[None, :], np.round(true * (1 + err), 2), opening)
-        lo3, hi3 = np.minimum(lo3, opening), np.maximum(hi3, opening)
+        lo2, hi2 = np.minimum(lo2, opening), np.maximum(hi2, opening)
+    if later_bad:
+        bad = order & (side * move < -.8 * atr) & (wrong.random((nd, ns)) < later_bad)
+        big = np.where(bad, own * 12, big)
     close = np.round(true * (1 + move), 2)
     n = nd * ns
     di, li = np.repeat(np.arange(nd), ns), np.tile(np.arange(ns), nd)
@@ -107,12 +115,12 @@ def market(seed: int, edge: float | str = 0., false_nyse: float = 0., thin: bool
         "atr": flat(atr), "turn": flat(turn), "event": no, "false_window": no, "early": no, "rule201": r.random(n) < .002,
         "pre_927": flat(np.where(seen, last * (1 + pre * atr), np.nan)), "age_927": flat(np.where(seen, r.exponential(18, (nd, ns)), np.nan)),
         "pre_920": flat(np.where(seen, last * (1 + (pre + f(.05)) * atr), np.nan)), "age_920": flat(np.where(seen, r.exponential(18, (nd, ns)), np.nan)),
-        "res_known": r.random(n) < .012, "other_8k": r.random(n) < .02, "master": pd.Categorical.from_codes(pd.Categorical(lex).codes[li], pd.Categorical(lex).categories),
-        "open": flat(opening), "o_min": np.full(n, 570), "o_size": flat(size), "own_vol": flat(own), "big_vol": flat(big), "big_own": flat(own >= big, bool), "lo3": flat(lo3), "hi3": flat(hi3),
+        "res_known": r.random(n) < .012, "other_8k": r.random(n) < .02, "lex": pd.Categorical.from_codes(pd.Categorical(lex).codes[li], pd.Categorical(lex).categories),
+        "open": flat(opening), "o_min": np.full(n, 570), "o_size": flat(size), "usual": flat(usual), "own_vol": flat(own), "big_vol": flat(big), "big_own": flat(own >= big, bool), "lo2": flat(lo2), "hi2": flat(hi2),
         "vwap": flat(vwap), "second": flat(np.round(true * (1 + part), 2)), "close": flat(close), "exit": flat(close), "exit_late": no,
+        "raw_before": flat(last), "no_data": no, "end_left": np.full(n, np.inf), "end_reason": pd.Categorical.from_codes(np.zeros(n, np.int8), ["none"]),
         "raw_open": flat(opening), "raw_close": flat(close), "p_gap": flat(true / last - 1), "apart_before": zero,
         "cross": flat(np.where(ndx[None, :] & (D >= pd.Timestamp(g.BLD["cross_from"]))[:, None], cross, np.nan)), "res_late": r.random(n) < .001, "true": flat(true), "was_false": flat(was, bool)})
-    x["lex"] = x.master
     return x
 
 

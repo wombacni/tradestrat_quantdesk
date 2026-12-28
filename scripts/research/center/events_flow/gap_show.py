@@ -72,10 +72,18 @@ def section7(t: dict) -> pd.DataFrame:
     add("size", "sent with ten places a side", c.sent)
     add("late opening", "opened after 9:30", c.o_min > 570)
     add("exit", "no closing auction that day", c.exit_late)
+    last = (c.end_left <= g.BLD["last_sessions"]).to_numpy()
+    for r in sorted(set(c.end_reason[last].astype(str))):
+        add(f"last {g.BLD['last_sessions']} sessions of a company, by reason of the end", r, last & (c.end_reason.astype(str) == r).to_numpy())
+    add(f"last {g.BLD['last_sessions']} sessions of a company, by reason of the end", "all other cases", ~last)
     nyse = lex == "NYSE"
-    f = gc.pr.firmest(c)
-    add("NYSE", "print is the largest of 15 minutes", nyse & f)
-    add("NYSE", "the rest", nyse & ~f)
+    later, new = gc.pr.later_volume(c), d >= pd.Timestamp(g.BLD["nyse_label_from"])
+    add("NYSE", "before November 2020", nyse & ~new)
+    add("NYSE", "from November 2020 (the exchange's own label equals the print)", nyse & new)
+    add("NYSE", "days on which more is traded later", nyse & later)
+    add("NYSE", "the rest", nyse & ~later)
+    add("more traded later (known only after the entry)", "main figure without these days", ~later)
+    add("more traded later (known only after the entry)", "these days alone", later)
     R.append(row("controls", "pessimistic price", gc.pessimistic(t), n))
     # orders by the price at 9:20, and the evening form: runs of their own
     R.append(row("orders", "by the price at 9:20", gc.test(x, "920")["cases"], n))
@@ -106,6 +114,8 @@ def evening_form(t: dict) -> pd.DataFrame:
 def counts(t: dict) -> pd.DataFrame:
     """Orders, fills, orders without a place, and the gaps nobody could see at 9:27. Counts only."""
     x, o, c = t["x"], t["orders"], t["cases"]
+    none = x.no_data.to_numpy(bool)[o.xi.to_numpy(int)]
+    missing, o = o[none], o[~none]
     yrs = len(t["days"]) / 252
     rows = []
     for s, name in ((g.LONG, "long"), (g.SHORT, "short")):
@@ -113,7 +123,7 @@ def counts(t: dict) -> pd.DataFrame:
         hit = f.drop_duplicates(["di", "xi"])
         gap = x[(-s * x.gap >= g.RUNGS[0]) & ~x.res_known]
         seen = gap.index.isin(q.xi)
-        r = {"leg": name, "orders a year": len(q) / yrs, "stocks filled a year": len(hit) / yrs, "share of orders filled": len(hit) / max(len(q), 1), "days a year with a fill": f.di.nunique() / yrs,
+        r = {"leg": name, "orders a year": len(q) / yrs, "orders on days without auction data, in all": int((missing.side == s).sum()), "stocks filled a year": len(hit) / yrs, "share of orders filled": len(hit) / max(len(q), 1), "days a year with a fill": f.di.nunique() / yrs,
              "not sent for lack of places": 1 - q.sent.mean(), "gaps from the first limit, a year": len(gap) / yrs, "of them with an order at 9:27": seen.mean()}
         r |= {f"of them with an order, {g.LISTS[k]}": seen[(gap.grp == k).to_numpy()].mean() for k in g.LISTS}
         rows.append(r)
@@ -130,27 +140,28 @@ def names(t: dict) -> dict:
 
 def accounts(t: dict, spy: pd.DataFrame | None = None, rf: np.ndarray | None = None) -> tuple[pd.DataFrame, dict]:
     """The account at the three sizes; beside it twenty orders a side, SPY against the net exposure, half the size, SPY, and equal weight of the lists."""
-    c, days, x = t["cases"], t["days"], t["x"]
+    c, days, x, cal = t["cases"], t["days"], t["x"], t["calendar"]
     rows, paths = [], {}
-    day = spy.day.reindex(days).fillna(0).to_numpy() if spy is not None else None
+    run = lambda size, n=None, h=None: acc.on_calendar(acc.run(c, days, size, n, h), cal, size)
+    day = spy.day.reindex(cal).fillna(0).to_numpy() if spy is not None else None
 
     def add(name, a, size, col="net"):
         f = acc.describe(a, col, rf)
         rows.append({"form": name, "cost": {"net": "once", "net_2x": "twice", "gross": "none"}[col], **{k: v for k, v in f.items() if k != "by year"}, **{str(k): v for k, v in f["by year"].items()}})
 
     for size in g.CFG["account"]["sizes_usd"]:
-        a = paths[size] = acc.run(c, days, size)
+        a = paths[size] = run(size)
         for col in ("net", "net_2x", "gross"):
             add(f"{size} dollars", a, size, col)
         rows[-3] |= acc.turnover(a, t["orders"], size) | {"cost multiple at which nothing is left": acc.break_even(a, c, days, size)}
     s0 = g.CFG["account"]["sizes_usd"][0]
-    add("twenty orders a side", acc.run(c, days, s0, g.CFG["account"]["shown_orders_a_side"]), s0)
+    add("twenty orders a side", run(s0, g.CFG["account"]["shown_orders_a_side"]), s0)
     if day is not None:
-        add("SPY against the net exposure", acc.run(c, days, s0, hedge=day), s0)
+        add("SPY against the net exposure", run(s0, h=spy.day.reindex(days).fillna(0).to_numpy()), s0)
     half = paths[s0] * .5
     half["n_pos"] = paths[s0].n_pos
     add("the same book at half the size", half, s0)
-    ew = pd.Series((x.close / x.open - 1).to_numpy()).groupby(x.di.to_numpy()).mean().reindex(range(len(days))).fillna(0).to_numpy()
-    for name, r in [("equal weight of the lists, open to close", ew), *([("SPY, open to close", day), ("SPY, held", spy.whole.reindex(days).fillna(0).to_numpy())] if spy is not None else [])]:
-        add(name, pd.DataFrame({"net": r, "n_pos": 1}, index=days), s0)
+    ew = pd.Series((x.close / x.open - 1).to_numpy()).groupby(x.di.to_numpy()).mean().set_axis(days).reindex(cal).fillna(0).to_numpy()
+    for name, r in [("equal weight of the lists, open to close", ew), *([("SPY, open to close", day), ("SPY, held", spy.whole.reindex(cal).fillna(0).to_numpy())] if spy is not None else [])]:
+        add(name, pd.DataFrame({"net": r, "n_pos": 1}, index=cal), s0)
     return pd.DataFrame(rows), paths

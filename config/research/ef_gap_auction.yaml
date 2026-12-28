@@ -38,10 +38,12 @@ test:
   best_days_out: 10
   list_gap_atr: 0.5                      # days on which the list gaps (down for purchases, up for short sales): its cases are left out in condition 3
 false_prices:
-  official_condition: [Q, O]             # listing exchange; to be confirmed in the service's public list
-  sound: {share_of_own_minute: 0.5, share_of_largest_minute: 0.25, both_needed: true}
-  most_unsound_nyse: 0.02
-  outside_minute_range_bp: 10
+  official_opening: [O, Q]               # largest print of any exchange, O first
+  official_close: ["6", M]                # the same for the close
+  least_share_of_usual_print: 0.25       # median size of the last 20 official opening prints, at least 10
+  usual_print: {last: 20, least: 10}
+  shown_later_volume: {share_of_largest_minute: 0.25, until: "09:44"}   # description only: it looks past the entry
+  outside_minute_range_bp: 10            # own minute and the one before
   overnight_step_points: 3
   close_apart: 0.01
   independent_price_most_drop_bp: 3

@@ -72,6 +72,8 @@ one to eight minutes later. The daily open is the first eligible trade on the co
 cases and from Alpaca staff forum answers that another exchange's opening print can set it; no official rule text was found).
 "Late print" here = the large print is after the first bar, at least 5 times its volume and at least 1% of the day's.
 
+**Contains a price after the opening; not to be used for the expectation of ef_gap_auction, named in its plan.**
+
 - Share of days with a late print: 500 NYSE 6% of all, **27%** of days with daily open 1 ATR down, **41%** at 2 ATR; 400/600 NYSE 4%,
   **20%**, **38%**; 400/600 Nasdaq 1.4%, 1.2%, 2.5%.
 - Daily open minus large-print vwap on late days, gap 1 ATR, bp (p5 / p25 / median / mean / p75 / p95): 500 NYSE -138 / -31 / 5 / 9 / 45 / 163;
@@ -82,6 +84,8 @@ cases and from Alpaca staff forum answers that another exchange's opening print 
 - A second vendor (the daily store, 73% of member-days) equals the daily open on 91 to 97% of days and against the Nasdaq cross errs the
   same (mean +2 bp at cross 1 ATR). On NYSE late days it sides with the daily open, not with the large print: same construction, so it is
   **not** an independent check of the auction. No NYSE official opening price is in the store.
+
+**Contains a price after the opening; not to be used for the expectation of ef_gap_auction, named in its plan.**
 
 ### What to use
 

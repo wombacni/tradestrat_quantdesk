@@ -84,3 +84,25 @@ In the main figure these are 4% of the days: a rebound of 100 bp with a third le
 **Verdict: stands with these limits.** The rule is honest and tradable as timed. It must not be frozen before faults 1 to 4 are settled: as written, a true edge of the expected size passes 11 times in 100, and a false NYSE print of a few percent of days could imitate it.
 
 My scripts are not in the repository (scratch folder of the session: `sk.py`, `sk2.py`, `sk3.py`, `sk4.py`).
+
+## Second look
+
+28 December 2026, on section 4 and points 9 to 14 and 22, with the loaded auctions. Read: sizes, times, volumes, and prices of prints of the same auction. No price after the print's minute (C throughout; `sk5.py`, scratch folder).
+
+**1. The rule does not choose in our favour.** Same exchange, different prices on one order day: Nasdaq 0 of 26,803 (4,180 days are sent as T and Q, same price), NYSE 18 of 44,421, median 20 bp apart. On order days too the print equals the Databento cross: **0 of 8,821 differ.** So the FALSE PRICE control on the Nasdaq-100 is already known to pass.
+
+**2. My fault 3 did not come true, but the reading offered is not the proof.** Nasdaq is no ruler for the NYSE: 2.6% against 4.3% could hide a false 1%, because true auctions differ in size between the two. The condition also never tests a small print whose own minute is the largest. Two better tests:
+- *The NYSE's own "official open" (code Q) from November 2020:* equal on **6,336 of 6,336** order days, among them all 127 that the rule calls unsound. The data sheet's "not independently confirmed" is too modest here. But Q carries the same time stamp as O, so it is the exchange's label, not a second source.
+- *Print against the stock's own usual opening print:* under a quarter of it on **0.03%** of NYSE order days (Nasdaq 0.07%), and 0.02% also pass repair (i). By my earlier table that is worth under 0.1 bp.
+
+Left open: a wrong price of normal size inside its minute's range, 2017 to October 2020. Nothing points to one; 1% of them would make about 0.8 bp.
+
+**3. The bar.** "Not above the Nasdaq share" is a lower bar, chosen after the miss, and weak evidence. Honest wording: the 2% bar was missed and measured the wrong thing; the two tests above replace it. They too were chosen after the miss, but either could have failed.
+
+**4. New, must fix: repair (i) looks past the entry.** It throws a case out when a **later** minute trades over four times the print. On all 2,305 unsound order days the largest minute comes after the print, at the median at 9:37; the day's volume is 1.9 (NYSE) and 2.4 times (Nasdaq) the usual, against 1.3 and 1.4 for sound days. 134 Nasdaq and 127 NYSE ones are proven true prints.
+So the verdict would rest on cases sorted by what happened after the fill, probably without those where the move went on (S). About 3% go out: for every 100 bp they are worse than the rest, the lead gains about 3 bp, half the hurdle. The group "firmest" has the same fault (89% of the cases outside it have a larger minute later), so it flatters the lead and cannot serve as a control.
+*Settles it:* the verdict on cases **with** the unsound ones in; without them only beside it.
+
+**Small:** the status line still says the auctions are not loaded; `most_unsound_nyse: 0.02` still stands in the settings.
+
+**Verdict: do not freeze until point 4 is changed. With that change, freeze:** I know of nothing else that stops it.

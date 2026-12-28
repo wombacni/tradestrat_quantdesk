@@ -126,7 +126,7 @@ def main():
     turn = usd.assign(turn=turn)[["date", "label", "turn"]]
     x = x.merge(pre, on=["date", "label"], how="left").merge(turn, on=["date", "label"], how="left")
     gap = x.pre_last / x.prevc - 1
-    want = (x.turn >= 5e6) & (gap.abs() >= .75 * .75 * x.atr_rel) & (gap.abs() <= .40)
+    want = (x.turn >= 5e6) & (x.atr_rel >= .01) & (gap.abs() >= .75 * .75 * x.atr_rel) & (gap.abs() <= .40)
     od = x[want].copy()
     od = od.merge(listing, on=["label", "date"], how="left")
     od["listing"] = od.listing.fillna(od.label.map(master)).fillna("?")

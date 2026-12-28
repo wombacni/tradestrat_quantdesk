@@ -21,9 +21,11 @@ CELLS = {
     "gain equal to the cost": {"edge": "cost"},
     "10 bp": {"edge": 10.},
     "13.5 bp": {"edge": 13.5},
-    "false NYSE 5%, busy minute": {"false_nyse": .05},
-    "false NYSE 5%, thin minute": {"false_nyse": .05, "thin": True},
-    "false NYSE 5%, thin minute, gain equal to the cost": {"false_nyse": .05, "thin": True, "edge": "cost"},
+    "false NYSE 5%, small prints": {"false_nyse": .05},
+    "false NYSE 5%, small prints, gain equal to the cost": {"false_nyse": .05, "edge": "cost"},
+    "false NYSE 1%, prints of usual size": {"false_nyse": .01, "usual_size": True},
+    "later volume goes with bad outcomes": {"later_bad": .3},
+    "later volume goes with bad outcomes, gain equal to the cost": {"later_bad": .3, "edge": "cost"},
     "false Nasdaq 5%": {"false_nasdaq": .05},
     "false Nasdaq 20%": {"false_nasdaq": .20},
     "market falls after gaps": {"fall_after_gaps": .8},
@@ -42,18 +44,15 @@ def one(job) -> dict:
     every = t["every"][t["every"]["lead"].notna()]
     r = {"cell": cell, "seed": seed, "verdict": j["verdict"], "lead": b["before cost"]["mean"], "net": b["net"]["mean"], "error": b["net"]["error"], "p": b["net"]["p"],
          "long": j["legs"]["long"]["before cost"]["mean"], "short": j["legs"]["short"]["before cost"]["mean"], "without repairs": st.mean(every, "lead", n),
-         "without gap days": st.mean(t["cases"], "lead", n, ~t["cases"].whole), "account": j["account"]["return a year"], "drop": j["cross"]["drop"], "cross false": j["cross"]["false"], "nyse false": j["nyse"]["false"],
+         "without gap days": st.mean(t["cases"], "lead", n, ~t["cases"].whole), "account": j["account"]["return a year"], "drop": j["cross"]["drop"], "cross false": j["cross"]["false"], "old rule": j["lead without days on which more is traded later"],
          "orders": len(t["orders"]) / n * 252, "filled": len(t["cases"].drop_duplicates(["di", "xi"])) / n * 252, **{f"met {k}": v for k, v in j["conditions"]["met"].items()}}
     if kw.get("false_nyse"):
         q = t["x"].iloc[t["orders"].xi.to_numpy(int)]
         q = q[(q.lex.astype(str) == "NYSE").to_numpy()]
-        for rule in ("or", "and", "largest"):
-            bad = ~pr.sound(q, rule)
-            r[f"unsound, {rule}"] = float(bad.mean())
-            r[f"found, {rule}"] = float(bad[q.was_false].mean())
-            r[f"lead, {rule}"] = r["lead"] if rule == g.BLD["prints"]["sound_rule"] else st.mean(gc.test(x, rule=rule)["cases"], "lead", n)
-    if kw.get("false_nyse") or kw.get("false_nasdaq"):              # the same market without the false prints
-        same = {k: v for k, v in kw.items() if not k.startswith("false") and k != "thin"}
+        bad = pr.small(q)
+        r["found among NYSE order days"], r["found of the false prints"] = float(bad.mean()), float(bad[q.was_false].mean())
+    if kw.get("false_nyse") or kw.get("false_nasdaq") or kw.get("later_bad"):              # the same market without the false prints
+        same = {k: v for k, v in kw.items() if not k.startswith("false") and k not in ("usual_size", "later_bad")}
         r["lead, true prices"] = st.mean(gc.test(md.market(seed, **same))["cases"], "lead", n)
     return r
 
@@ -77,12 +76,12 @@ def table(folder) -> str:
             return f"{d[c].mean():.1f} (error {d[c].std() / np.sqrt(len(d)):.1f})"
 
         s = f"{cell}: {len(d)} markets; lead before cost {m('lead')}, long {d.long.mean():.1f}, short {d.short.mean():.1f}, without repairs {m('without repairs')}, net {m('net')}; error stated {d.error.mean():.2f}, spread over the markets {d.net.std():.2f}; " \
-            f"p at most 0.05 with a gain {share((d.p <= .05) & (d.net > 0))}; WORTH A READ {share(v == 'WORTH A READ')}; verdicts {(v.value_counts(normalize=True) * 100).round(1).to_dict()}; FALSE PRICE by the cross {share(d['cross false'])}, by the NYSE rule {share(d['nyse false'])}; drop to the cross {m('drop')}; " \
+            f"p at most 0.05 with a gain {share((d.p <= .05) & (d.net > 0))}; WORTH A READ {share(v == 'WORTH A READ')}; verdicts {(v.value_counts(normalize=True) * 100).round(1).to_dict()}; FALSE PRICE by the cross {share(d['cross false'])}; drop to the cross {m('drop')}; " \
             f"without gap days {m('without gap days')}; account {d.account.mean():.1%} a year; met " + ", ".join(f"{k}: {d[f'met {k}'].mean():.0%}" for k in range(1, 6))
-        for c in [c for c in d if c.startswith(("unsound", "found"))]:
+        for c in [c for c in d if c.startswith("found")]:
             s += f"; {c} {d[c].mean():.1%}"
         if "lead, true prices" in d:
-            for c in ["without repairs", *[c for c in d if c.startswith("lead, ") and c != "lead, true prices"]]:
+            for c in ("without repairs", "lead", "old rule"):
                 e = d[c] - d["lead, true prices"]
                 s += f"; {c} less the same market with true prices {e.mean():.1f} (error {e.std() / np.sqrt(len(e)):.1f})"
         out.append(s)

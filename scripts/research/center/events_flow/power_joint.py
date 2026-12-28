@@ -24,7 +24,9 @@ def build():
         lim=o.prevc*(1+o.s*k*o.atr_rel); lim=np.where(o.s<0,np.floor(lim*100+1e-6),np.ceil(lim*100-1e-6))/100
         o[f"f{k}"]=(o.s*(o.d_open-lim)>=.0099); o["w"]+=o[f"f{k}"]*.25
     return x,o
+ONLY=sys.argv[1] if len(sys.argv)>1 else None   # e.g. NASDAQ: orders of this listing exchange alone
 x,o=build(); yy=x.date.nunique()/252
+if ONLY: o=o[o.ex==ONLY].copy(); o['rk']=o.m.abs().groupby([o.date,o.s]).rank(ascending=False,method='first'); print('ONLY',ONLY)
 print("orders a year",{int(k):round(v/yy) for k,v in o.groupby("s").size().items()},"; stocks filled",{int(k):round(v/yy) for k,v in o[o.w>0].groupby("s").size().items()},"; account turned, ten a side",{int(k):round(v/yy/10) for k,v in o[o.rk<=10].groupby("s").w.sum().items()})
 rng=np.random.default_rng(7)
 D=pd.DatetimeIndex(sorted(x.date.unique())); L=pd.Index(sorted(x.label.unique()))
@@ -69,8 +71,9 @@ def joint(gross,rt,n=1000):
         sg=rng.choice([-1,1],len(D))[di]; noise=draw(True)*rt*dis*atr*rng.choice([-1,1],len(D))[di]
         v=-s*noise+gross; raw=-s*(noise+M*sg*atr)+gross; r=both(v-cost,w); q=r[~np.isnan(r)]; a=rk<=10
         acc=np.sum((raw-cost)[a]*w[a]); dy=D.year.to_numpy(); m=q.mean(); se_=q.std()/np.sqrt(len(q))
-        t=[m/se_>=1.645, acc>0, np.nanmean(r[dy!=2020])>0, np.sort(q)[:-10].mean()>0, np.nanmean(both(v,w,ex=="NYSE"))>0 and np.nanmean(both(v,w,ex=="NASDAQ"))>0, np.nanmean(both(v-cost,w,~big))>0]
+        t=[m/se_>=1.645, acc>0, np.nanmean(r[dy!=2020])>0, np.sort(q)[:-10].mean()>0, (ONLY is not None) or (np.nanmean(both(v,w,ex=="NYSE"))>0 and np.nanmean(both(v,w,ex=="NASDAQ"))>0), np.nanmean(both(v-cost,w,~big))>0]
         c[:6]+=t; c[6]+=all(t); c[7]+=all(t) and np.nanmean(both(v-2*cost,w))>0; ac.append(acc/1e4/10/years*100)
     print(f"true lead before cost {gross}: account {np.mean(ac):.1f}% a year (error {np.std(ac):.1f}); pass %: "+", ".join(f"{a} {b/n*100:.0f}" for a,b in zip(names,c)))
 rr=R["same day"]; rt=np.where(s<0,rr[-1],rr[1])
+r0=np.mean([se(both(-s*draw(True)*rt*dis*atr*rng.choice([-1,1],len(D))[di],w)) for _ in range(40)]); print("error of both legs",round(float(r0),2))
 for g in (0,7.5,10,13.5,17,22): joint(g,rt)

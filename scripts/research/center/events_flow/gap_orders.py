@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 MORNING = ["date", "label", "grp", "ndx", "days_old", "last", "div", "atr", "turn", "event", "false_window", "early", "rule201",
-           "pre_927", "age_927", "pre_920", "age_920", "res_known", "other_8k", "master"]
+           "pre_927", "age_927", "pre_920", "age_920", "res_known", "other_8k"]
 
 
 def reasons(m: pd.DataFrame) -> dict[str, np.ndarray]:
@@ -21,6 +21,7 @@ def reasons(m: pd.DataFrame) -> dict[str, np.ndarray]:
         "no last close, range or turnover": ~((m["last"] > 0) & (m.atr > 0) & (m.turn > 0)).to_numpy(),
         "last close too old": (m.days_old > b["most_days_since_last_close"]).to_numpy(),
         "last close under 5 dollars": (m["last"] < u["least_last_close_usd"]).to_numpy(),
+        "range under 1% of the last close": (m.atr < g.CFG["signal"]["least_atr"] - 1e-12).to_numpy(),
         "turnover under 5 million": (m.turn < u["least_median_turnover_usd"]).to_numpy(),
         "ex-day of a split, spin-off, special dividend or new share": m.event.to_numpy(bool),
         "false day of the panel in the window": m.false_window.to_numpy(bool),
@@ -35,6 +36,12 @@ def eligible(m: pd.DataFrame) -> np.ndarray:
 def base_price(m: pd.DataFrame) -> np.ndarray:
     """The last close from which gaps and limits are measured: less an ordinary dividend of the day."""
     return m["last"].to_numpy(float) - m["div"].fillna(0).to_numpy(float)
+
+
+def too_far(m: pd.DataFrame, seen: str = "927") -> np.ndarray:
+    """Over 40% away before the opening: no order, and no like stock either (point 14)."""
+    with np.errstate(invalid="ignore"):
+        return np.abs(m[f"pre_{seen}"].to_numpy(float) / base_price(m) - 1) > g.CFG["signal"]["largest_move_seen"] + 1e-9
 
 
 def limits(base, atr, side) -> np.ndarray:

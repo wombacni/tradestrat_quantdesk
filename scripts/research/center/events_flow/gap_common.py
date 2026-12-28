@@ -89,9 +89,9 @@ def require_freeze() -> dict:
 
 
 def guard(labels) -> str:
-    """'made' if every label is made up, 'real' after a check of the freeze, else NotFrozen."""
+    """'made' if every label is made up (an empty table holds nothing to protect), 'real' after a check of the freeze, else NotFrozen."""
     names = labels.cat.categories if isinstance(labels, pd.Series) and isinstance(labels.dtype, pd.CategoricalDtype) else pd.unique(pd.Series(labels))
-    if len(names) and all(str(v).startswith(BLD["made_prefix"]) for v in names):
+    if all(str(v).startswith(BLD["made_prefix"]) for v in names):
         return "made"
     require_freeze()
     return "real"

@@ -44,6 +44,12 @@ def run(c: pd.DataFrame, days: pd.DatetimeIndex, size: float, orders_a_side: int
     return pd.DataFrame(cols, index=days)
 
 
+def on_calendar(a: pd.DataFrame, calendar: pd.DatetimeIndex, size: float) -> pd.DataFrame:
+    """All sessions: on early closes the account rests (return 0)."""
+    r = a.drop(columns="account").reindex(calendar).fillna(0.)
+    return r.assign(account=a.account.reindex(calendar).ffill().fillna(size))
+
+
 def path(r) -> np.ndarray:
     return np.cumprod(1 + np.asarray(r, float))
 

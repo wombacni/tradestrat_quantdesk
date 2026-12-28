@@ -26,9 +26,10 @@ import pandas as pd
 
 DAY = pd.Timestamp("2018-06-05")
 PLAIN = {"date": DAY, "grp": 1, "ndx": False, "days_old": 1, "last": 100., "div": 0., "atr": .02, "turn": 1e9, "event": False, "false_window": False, "early": False, "rule201": False,
-         "pre_927": np.nan, "age_927": 3., "pre_920": np.nan, "age_920": 3., "res_known": False, "other_8k": False, "master": "NYSE",
-         "open": 100., "o_min": 570, "o_size": 1e4, "own_vol": 1.2e4, "big_vol": 1.2e4, "big_own": True, "close": 100., "exit_late": False, "raw_open": np.nan, "raw_close": np.nan, "p_gap": np.nan,
-         "apart_before": 0., "cross": np.nan, "lex": "NYSE", "res_late": False, "lo3": np.nan, "hi3": np.nan, "vwap": np.nan, "second": np.nan, "exit": np.nan}
+         "pre_927": np.nan, "age_927": 3., "pre_920": np.nan, "age_920": 3., "res_known": False, "other_8k": False,
+         "open": 100., "o_min": 570, "o_size": 1e4, "usual": 1e4, "own_vol": 1.2e4, "big_vol": 1.2e4, "big_own": True, "close": 100., "exit_late": False, "raw_open": np.nan, "raw_close": np.nan, "p_gap": np.nan,
+         "apart_before": 0., "cross": np.nan, "lex": "NYSE", "res_late": False, "lo2": np.nan, "hi2": np.nan, "vwap": np.nan, "second": np.nan, "exit": np.nan,
+         "raw_before": np.nan, "no_data": False, "end_left": np.inf, "end_reason": "none"}
 
 
 def table(*rows) -> pd.DataFrame:
@@ -37,7 +38,7 @@ def table(*rows) -> pd.DataFrame:
     for i, r in enumerate(rows):
         q = PLAIN | {"label": f"MU.{i:03d}"} | r
         q["exit"] = q["exit"] if np.isfinite(q["exit"]) else q["close"]
-        for k, v in (("lo3", q["open"] * .999), ("hi3", q["open"] * 1.001), ("vwap", q["open"]), ("second", q["open"]), ("raw_open", q["open"]), ("raw_close", q["close"]),
+        for k, v in (("lo2", q["open"] * .999), ("hi2", q["open"] * 1.001), ("vwap", q["open"]), ("second", q["open"]), ("raw_open", q["open"]), ("raw_close", q["close"]),
                      ("p_gap", q["open"] / (q["last"] - q["div"]) - 1)):
             q[k] = q[k] if np.isfinite(q[k]) else v
         out.append(q)
@@ -70,9 +71,10 @@ def test_who_gets_an_order():
     # an order from 0.5625 ATR = 1.125% on: 98.87 is 1.13% down, 98.88 is 1.12%
     x = table({"pre_927": 98.87}, {"pre_927": 98.88}, {"pre_927": 101.13}, {"pre_927": 101.12}, {}, {"pre_927": 98., "last": 4.99, "event": False}, {"pre_927": 98., "turn": 4.9e6},
               {"pre_927": 98., "event": True}, {"pre_927": 98., "false_window": True}, {"pre_927": 98., "early": True}, {"pre_927": 98., "days_old": 6}, {"pre_927": 98., "res_known": True},
-              {"pre_927": 102., "rule201": True}, {"pre_927": 98., "rule201": True}, {"pre_927": 59.9, "atr": .1}, {"pre_927": 60.0, "atr": .1})
+              {"pre_927": 102., "rule201": True}, {"pre_927": 98., "rule201": True}, {"pre_927": 59.9, "atr": .1}, {"pre_927": 60.0, "atr": .1},
+              {"pre_927": 98., "atr": .0099}, {"pre_927": 98., "atr": .01})
     o = od.orders(x)
-    assert dict(zip(o.label, o.side, strict=True)) == {"MU.000": 1, "MU.002": -1, "MU.013": 1, "MU.015": 1}
+    assert dict(zip(o.label, o.side, strict=True)) == {"MU.000": 1, "MU.002": -1, "MU.013": 1, "MU.015": 1, "MU.017": 1}                    # 1% of range is enough, 0.99% is not
 
 
 def test_dividend():
@@ -91,7 +93,7 @@ def test_more_than_ten_and_ties():
     assert len(q) == 13 and q.sent.sum() == 10 and q["rank"]["MU.b07"] == 1 and q["rank"]["MU.b00"] == 2                # the farthest, then alphabetical
     assert not q.sent[["MU.b10", "MU.b11", "MU.b12"]].any() and o[o.side == -1].sent.all()
     # the claim counts all thirteen, the account ten
-    x.loc[x.label.str.startswith("MU.b"), ["open", "raw_open", "lo3", "hi3", "p_gap", "vwap", "second"]] = [98.2, 98.2, 98., 98.4, -.018, 98.2, 98.2]
+    x.loc[x.label.str.startswith("MU.b"), ["open", "raw_open", "lo2", "hi2", "p_gap", "vwap", "second"]] = [98.2, 98.2, 98., 98.4, -.018, 98.2, 98.2]
     t = gc.test(x)
     assert t["cases"].label.nunique() == 13
     assert acc.run(t["cases"], t["days"], 25000).n_pos.iloc[0] == 10 and acc.run(t["cases"], t["days"], 25000, 20).n_pos.iloc[0] == 13
@@ -123,6 +125,14 @@ def test_evening_values():
     P["low"][30], P["low"][32] = 45., 45.01                                                    # exactly 10% under, and a cent more
     P = {k: pd.DataFrame({"MU.a": v}, index=cal[:n]) for k, v in P.items()}
     ev, dv = np.array([cal[36]], "datetime64[ns]"), pd.Series([.5], index=[cal[35]])
+    old = g.BLD["universe"]["false_days"]
+    g.BLD["universe"]["false_days"] = {"MU.a": cal[20]}
+    try:
+        w = gl.evening_of("MU.a", pd.DatetimeIndex(cal[[19, 20, 21, 34, 35]]), P, np.array([], "datetime64[ns]"), pd.Series(dtype=float), cal).false_window
+        big = gl.evening_of("MU.a", pd.DatetimeIndex(cal[[25, 26]]), P, np.array([], "datetime64[ns]"), pd.Series([2.5, 2.49], index=cal[[25, 26]]), cal).event
+    finally:
+        g.BLD["universe"]["false_days"] = old
+    assert w.tolist() == [False, True, True, True, False] and big.tolist() == [True, False]                       # that day and 14 after; a dividend of 5% counts as special
     d = pd.DatetimeIndex(cal[[12, 13, 14, 19, 20, 29, 31, 33, 35, 36, 37, 45]])
     r = gl.evening_of("MU.a", d, P, ev, dv, cal).set_index("date")
     assert np.isnan(r.atr[cal[13]]) and np.isnan(r.turn[cal[19]]) and r.turn[cal[20]] == 5e6                      # the first range needs a close before it: 14 ranges after 15 sessions
@@ -141,32 +151,52 @@ def prints(*rows):
 
 
 def test_official_print():
+    """Points 9 and 10: the largest O of any exchange, only without one the largest Q; who sent it lists the stock that day. The close: 6, else M."""
     d1, d2 = "2018-06-04", "2018-06-05"
-    p = prints(("MU.a", d1, "o", "N", "Q", 10., 500, 570), ("MU.a", d1, "o", "P", "O", 9., 9000, 570), ("MU.a", d1, "o", "N", "O", 9.5, 9000, 570),   # Q before O, the listing exchange alone
-               ("MU.b", d1, "o", "N", "O", 11., 300, 571), ("MU.b", d1, "o", "P", "O", 12., 900, 570),                                               # no Q: O of the exchange in the master
-               ("MU.c", d1, "o", "Q", "Q", 20., 100, 570), ("MU.c", d1, "o", "Q", "Q", 21., 900, 575),                                               # two of a kind: the larger
-               ("MU.d", d1, "o", "Q", "Q", 30., 100, 570), ("MU.d", d2, "o", "Q", "O", 31., 100, 570), ("MU.d", d2, "o", "P", "O", 32., 900, 570),    # unknown: exchange of the day before
-               ("MU.e", d1, "o", "Q", "Q", 40., 900, 570), ("MU.e", d1, "o", "N", "Q", 41., 100, 570),                                               # two exchanges: the master decides
-               ("MU.f", d1, "o", "P", "O", 50., 900, 570),                                                                                          # another exchange alone: no opening
-               ("MU.a", d1, "c", "N", "M", 10.5, 500, 960), ("MU.a", d1, "c", "N", "6", 10.6, 900, 960), ("MU.c", d1, "c", "Q", "6", 22., 100, 960))
-    listed = pd.DataFrame([("MU.a", d1, "NASDAQ"), ("MU.b", d1, "NYSE"), ("MU.c", d1, "NASDAQ"), ("MU.d", d1, "unknown"), ("MU.d", d2, "TXSE"), ("MU.e", d1, "NYSE"), ("MU.f", d1, "NYSE")], columns=["label", "date", "master"])
-    listed["date"] = pd.to_datetime(listed.date)
-    o = pr.official(p, "o", listed).set_index(["label", "date"])
-    v = lambda a, d=d1: (o.open[(a, pd.Timestamp(d))], o.lex[(a, pd.Timestamp(d))])
-    assert v("MU.a") == (10., "NYSE") and v("MU.b") == (11., "NYSE") and v("MU.c") == (21., "NASDAQ") and v("MU.d", d2) == (31., "NASDAQ") and v("MU.e") == (41., "NYSE")
-    assert np.isnan(v("MU.f")[0])
-    c = pr.official(p, "c", listed).set_index(["label", "date"]).close
-    assert c[("MU.a", pd.Timestamp(d1))] == 10.5 and c[("MU.c", pd.Timestamp(d1))] == 22. and np.isnan(c[("MU.b", pd.Timestamp(d1))])
+    p = prints(("MU.a", d1, "o", "N", "O", 10., 500, 570), ("MU.a", d1, "o", "P", "O", 9., 100, 570), ("MU.a", d1, "o", "P", "Q", 9.5, 9000, 570),   # O before Q, however large the Q
+               ("MU.b", d1, "o", "P", "Q", 11., 10, 570), ("MU.b", d1, "o", "T", "Q", 12., 900, 571),                                                # no O: the larger Q, the second Nasdaq letter
+               ("MU.c", d1, "o", "Q", "O", 20., 100, 570), ("MU.c", d1, "o", "Q", "O", 21., 900, 575),                                               # two of a kind: the larger
+               ("MU.d", d1, "o", "N", "O", 30., 100, 570), ("MU.d", d2, "o", "Q", "O", 31., 100, 570),                                               # moved from one exchange to the other over night
+               ("MU.e", d1, "o", "N", "O", 40., 100, 570), ("MU.e", d1, "o", "N", "O", 41., 900, 930.5),                                             # the largest came after 15:30: none
+               ("MU.f", d1, "o", "N", "O", 50., 900, 930), ("MU.g", d1, "o", "V", "O", 60., 900, 570), ("MU.h", d1, "o", "N", "X", 70., 900, 570),
+               ("MU.a", d1, "c", "N", "6", 10.5, 500, 960), ("MU.a", d1, "c", "P", "M", 10.6, 900, 960), ("MU.c", d1, "c", "P", "M", 22., 100, 960), ("MU.c", d1, "c", "Q", "M", 23., 200, 960))
+    li = pd.DataFrame([(a, pd.Timestamp(d)) for a, d in (("MU.a", d1), ("MU.b", d1), ("MU.c", d1), ("MU.d", d1), ("MU.d", d2), ("MU.e", d1), ("MU.f", d1), ("MU.g", d1), ("MU.h", d1))], columns=["label", "date"])
+    o = pr.official(p, "o", li)
+    assert o.open.fillna(-1).tolist() == [10., 12., 21., 30., 31., -1, 50., 60., -1]
+    assert o.lex.tolist() == ["NYSE", "NASDAQ", "NASDAQ", "NYSE", "NASDAQ", "none", "NYSE", "V", "none"]
+    assert pr.official(p, "c", li).close.fillna(-1).tolist() == [10.5, -1, 23.] + [-1] * 6
 
 
-def test_soundness_and_repairs():
-    x = table({}, {"o_size": 300, "own_vol": 1e4, "big_vol": 1e5}, {"o_size": 3e4, "own_vol": 1e5, "big_vol": 1.1e5}, {"o_size": 300, "own_vol": 400, "big_vol": 1e5}, {"own_vol": np.nan},
-              {"lo3": 100.11, "hi3": 101.}, {"lo3": 100.09, "hi3": 101.}, {"p_gap": .031}, {"p_gap": .029}, {"close": 101.2, "raw_close": 100.}, {"close": 100.9, "raw_close": 100.}, {"apart_before": .02})
-    assert pr.sound(x, "or").tolist() == [True, False, True, True, False] + [True] * 7                             # row 3, a small print alone in a thin minute, passes the rule of the plan
-    assert pr.sound(x, "largest").tolist() == [True, False, True, False, False] + [True] * 7
+def test_usual_size():
+    """Median of the last 20 official prints before the day, at least 10, in shares of the day: a split two for one doubles what stood before it."""
+    d = pd.bdate_range("2018-01-01", periods=40)
+    o = pd.DataFrame({"label": "MU.a", "date": d, "o_size": [100.] * 9 + [300.] + [200.] * 20 + [1e6] * 10})
+    v = pr.usual_size(o, pd.DataFrame({"label": [], "date": pd.to_datetime([]), "factor": []})).usual.tolist()
+    assert np.isnan(v[:10]).all() and v[10] == 100 and v[30] == 200 and v[39] == 200                     # the day itself never counts; 39: twenty days of which nine are large
+    w = pr.usual_size(o, pd.DataFrame({"label": ["MU.a"], "date": [d[12]], "factor": [2.]})).usual.tolist()
+    assert w[11] == 100 and w[12] == 200 and w[30] == 200                                                # 100 old shares are 200 new ones
+
+
+def test_repairs():
+    x = table({"o_size": 2500}, {"o_size": 2499}, {"o_size": 1, "usual": np.nan},                        # (i) a quarter is enough; without ten earlier prints not applied
+              {"lo2": 100.11, "hi2": 101.}, {"lo2": 100.09, "hi2": 101.},                                # (ii) more than 10 bp outside
+              {"p_gap": .031}, {"p_gap": .029}, {"close": 101.2, "raw_close": 100.}, {"close": 100.9, "raw_close": 100.}, {"apart_before": .02},
+              {"no_data": True, "open": np.nan, "o_size": np.nan},
+              {"o_size": 1e4, "own_vol": 1.1e4, "big_vol": 1e6, "big_own": False},                       # a hundred times as much a minute later: a description, the case stays in
+              {"o_size": 1e4, "own_vol": 1e6, "big_vol": 1e6, "big_own": True})
+    assert np.flatnonzero(pr.small(x)).tolist() == [1] and np.flatnonzero(pr.later_volume(x)).tolist() == [11]
     m = gc.market(x)
-    assert m.attrs["repairs"] == {"unsound print": 2, "outside the range of its minutes": 1, "raw step and panel step apart": 1, "official close and daily close apart": 2}
-    assert np.flatnonzero(~m.ok).tolist() == [1, 4, 5, 7, 9, 11]
+    assert m.attrs["repairs"] == {"no auction data": 1, "print under a quarter of the usual one": 1, "outside the range of its minute and the one before": 1, "raw step and panel step apart": 1,
+                                  "official close and daily close apart": 2}
+    assert np.flatnonzero(~m.ok).tolist() == [1, 3, 5, 7, 9, 10]
+
+
+def test_nothing_after_the_print_chooses():
+    """Repairs (i) to (iii) do not move when everything after the print's own minute is another day's."""
+    x = md.market(5, days=60)
+    z = md.noise(x, 3, [*od.MORNING, "open", "o_size", "usual", "lo2", "hi2", "raw_open", "raw_before", "p_gap", "no_data", "apart_before", "lex", "o_min"])
+    a, b = pr.repairs(x.assign(base=od.base_price(x))), pr.repairs(z.assign(base=od.base_price(x)))
+    assert [k for k in a if (a[k] != b[k]).any()] == ["official close and daily close apart"]
 
 
 def test_late_minutes():
@@ -174,8 +204,9 @@ def test_late_minutes():
     b = pd.DataFrame({"date": DAY, "m": [570, 575, 586, 587, 588, 590], "open": [1., 1, 9.9, 10, 10.2, 10.4], "high": [1., 1, 10, 10.1, 10.3, 10.5], "low": [1., 1, 9.8, 9.9, 10.1, 10.3], "vwap": [1., 1, 9.9, 10.02, 10.2, 10.4],
                       "volume": [5, 8, 1, 900, 30, 20]})
     q = pd.DataFrame({"date": [DAY], "o_min": [587]})
+    assert gl.volumes(b, q.assign(o_min=575)).big_own.item() and not gl.volumes(b, q.assign(o_min=570)).big_own.item()     # the largest of 9:30 to 9:44
     v, p = gl.volumes(b, q).iloc[0], gl.later_prices(b, q).iloc[0]
-    assert (v.own_vol, v.big_vol, v.big_own) == (900, 8, True) and (p.lo3, p.hi3, p.vwap, p.second) == (9.8, 10.3, 10.02, 10.4)
+    assert (v.own_vol, v.big_vol, v.big_own) == (900, 8, False) and (p.lo2, p.hi2, p.vwap, p.second) == (9.8, 10.1, 10.02, 10.4)                            # not the 10.3 of the minute after
 
 
 # ================================================================== by hand: fills, exits, lead
@@ -211,6 +242,10 @@ def test_yardstick_rules():
     x = table({"pre_927": 96., "open": 97., "close": 97.}, *crowd(19, close=101.), *far, {"label": "MU.res", "res_known": True, "close": 200., "raw_close": 200.}, *crowd(30, grp=2, close=150.))
     t = gc.test(x)
     near(t["yard"]["ru"][ld.key([0], [1])[0]], (19 * .5 + 6 * 2) / 25, 1e-9)
+    # over 40% away before the opening, yet opened at the last close: no order and no like stock; one without a pre-market trade is one
+    odd = [{"label": f"MU.odd{i}", "pre_927": 150., "close": 120., "raw_close": 120.} for i in range(5)]
+    x = table({"pre_927": 96., "open": 97., "close": 97.}, *crowd(20, close=101.), *odd)
+    near(gc.test(x)["yard"]["ru"][ld.key([0], [1])[0]], .5, 1e-9)
     x = table({"pre_927": 96., "open": 97., "close": 97.}, *crowd(20, close=101.), *far)
     near(gc.test(x)["yard"]["ru"][ld.key([0], [1])[0]], .5, 1e-9)
 
@@ -225,6 +260,30 @@ def test_exit_without_closing_auction():
     pay = pd.DataFrame({"label": ["MU.002"], "last": [DAY], "price": [96.], "paid": [-.5]})
     r = pr.exits(x, opens, closes, level, pay)
     assert r.exit.tolist() == [97., 96., 48., 100.] and r.exit_late.tolist() == [True, True, True, False]
+
+
+def test_no_auction_data_is_out_and_counted():
+    t = run_cases({"pre_927": 98., "open": 98.4}, {"pre_927": 97., "open": np.nan, "no_data": True}, {"pre_927": 97., "open": np.nan})
+    n = sh.counts(t).set_index("figure")["long"]
+    assert t["x"].attrs["repairs"]["no auction data"] == 1 and t["cases"].label.unique().tolist() == ["MU.000"]
+    assert n["orders on days without auction data, in all"] == 1 and n["share of orders filled"] == .5                    # no auction held: an order that stayed open; no data: no order
+
+
+def test_last_sessions_of_a_company():
+    cal = pd.bdate_range("2018-01-01", periods=100)
+    x = pd.DataFrame({"label": ["MU.a", "MU.a", "MU.a", "MU.b"], "date": [cal[29], cal[30], cal[90], cal[90]]})
+    r = gl.ends_of(x, pd.DataFrame({"label": ["MU.a"], "last": [cal[90]], "reason": ["cash_merger"]}), cal)
+    assert r.end_left.tolist() == [61, 60, 0, np.inf] and r.end_reason.tolist() == ["cash_merger"] * 3 + ["none"]
+    t = run_cases({"pre_927": 98., "open": 98.4, "end_left": 60, "end_reason": "distress"}, {"pre_927": 98., "open": 98.4, "end_left": 61, "end_reason": "distress"})
+    s = sh.section7(t)
+    s = s[s.group.str.startswith("last 60")].set_index("cut").cases
+    assert s["distress"] == 1 and s["all other cases"] == 1
+
+
+def test_account_rests_on_early_closes():
+    a, b = table({"pre_927": 98., "open": 97.9, "close": 99.9}, *crowd()), table({"early": True, "pre_927": 98., "open": 97.9}, *crowd(early=True)).assign(date=DAY + pd.Timedelta(days=1))
+    p = gc.judge(gc.test(pd.concat([a, b], ignore_index=True)))["path"]
+    assert len(p) == 2 and p.net.iloc[0] > 0 and p.net.iloc[1] == 0 and p.account.iloc[1] == p.account.iloc[0]
 
 
 def test_costs():
@@ -386,14 +445,18 @@ def build_store(root: Path, cut=None, seed: int = 5, touch_early: bool = False) 
                 P[k].loc[d, a] = v
             x = "Q" if i % 3 == 0 else "N"
             ts = lambda m: (d + pd.Timedelta(minutes=m, seconds=1)).tz_localize("America/New_York").tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%S.%fZ")
-            auc += [(a, a, d.date().isoformat(), "o", ts(m0), x, o, size, "Q", ""), (a, a, d.date().isoformat(), "o", ts(570), "P", o * 1.01, 100, "O", ""), (a, a, d.date().isoformat(), "c", ts(960), x, c, 20000, "M", "")]
+            i6 = "6" if i % 7 else "M"                                                            # some names with M alone
+            rows3 = [(a, a, d.date().isoformat(), "o", ts(m0), x, o, size, "O" if i % 7 else "Q", ""), (a, a, d.date().isoformat(), "o", ts(570), "P", o * 1.01, 100, "O" if i % 7 else "Q", ""), (a, a, d.date().isoformat(), "c", ts(960), x, c, 20000, i6, ""), (a, a, d.date().isoformat(), "c", ts(960), "P", c * 1.02, 100, i6, "")]
+            if i == 4:
+                rows3 = rows3[:2]                                                                         # no closing print: the raw daily close counts
+            auc += rows3 if not (i == 5 and d == days[40]) else []                                       # one day without any answer of the service
             last = c
             if r.random() < .05:
                 t = d + pd.Timedelta(minutes=int(r.integers(400, 1200)))
                 fil.append((f"{a}{d.date()}", str(1000 + i), "2.02" if r.random() < .6 else "8.01", False, (t if not after(t) else t + pd.Timedelta(hours=9)).tz_localize("America/New_York").tz_convert("UTC"), d.date()))
             if r.random() < .02:
                 e = d if not (cut is not None and d > cut.normalize()) else d + pd.Timedelta(days=1)
-                cal.append((a, e.date(), "pre_market"))
+                cal.append((str(1000 + i) if i % 2 else "0", a if i % 2 == 0 else "ZZ", "8-K", (e + pd.Timedelta(hours=11)).tz_localize("UTC"), e.date(), "pre_market"))
         bars = pd.DataFrame(bars, columns=["ts", "open", "high", "low", "close", "volume", "trades", "vwap"]).sort_values("ts")
         w(bars, f"ext/alpaca_minutes/bars/{gl.ticker_to_file(a)}/2017.parquet")
         w(pd.DataFrame(raw, columns=["ts", "open", "high", "low", "close", "volume"]), f"ext/alpaca_daily/bars/raw/{gl.ticker_to_file(a)}.parquet")
@@ -405,10 +468,10 @@ def build_store(root: Path, cut=None, seed: int = 5, touch_early: bool = False) 
         (root / "ext/us_panel").mkdir(parents=True, exist_ok=True)
         v.to_parquet(root / f"ext/us_panel/{k}.parquet")
     w(pd.DataFrame(auc, columns=["label", "symbol", "date", "side", "t", "x", "p", "s", "c", "extra"]), "ext/alpaca_auctions/raw/u.parquet")
-    w(pd.DataFrame(acts, columns=["type", "symbol", "source_symbol", "ex_date", "rate", "special"]), "ext/alpaca_daily/corporate_actions.parquet")
-    w(pd.DataFrame({"ticker": ["X"], "date": [days[0]], "kind": ["split"]}), "ext/alpaca_minutes/events.parquet")
+    w(pd.DataFrame(acts, columns=["type", "symbol", "source_symbol", "ex_date", "rate", "special"]).assign(new_rate=lambda v: np.where(v.type == "forward_splits", 2., np.nan), old_rate=1.), "ext/alpaca_daily/corporate_actions.parquet")
+    w(pd.DataFrame({"ticker": ["X"], "date": [days[0]], "kind": ["split"], "factor": [2.]}), "ext/alpaca_minutes/events.parquet")
     w(pd.DataFrame(fil, columns=["accession_no", "cik", "item_code", "is_amendment", "accepted_at", "filing_date"]), "ext/sec_fundamentals/raw/ZipLime__sec-8k-events/data/items/a.parquet")
-    w(pd.DataFrame(cal, columns=["ticker", "first_tradeable_session", "session"]), "ext/sec_fundamentals/raw/ZipLime__earnings-calendar/data/a.parquet")
+    w(pd.DataFrame(cal, columns=["cik", "ticker", "form", "announced_at", "first_tradeable_session", "session"]), "ext/sec_fundamentals/raw/ZipLime__earnings-calendar/data/a.parquet")
     w(pd.DataFrame({"label": labs, "cik": [1000 + i for i in range(N_LAB)]}), "ext/us_smid_universe/clean/membership.parquet")
     w(pd.DataFrame({"label": ["MU.000"], "last": [days[-1]], "price": [1.], "reason": ["cash_merger"], "paid": [0.]}), "ext/us_panel/ends.parquet")
     q = pd.DataFrame(auc, columns=["label", "symbol", "date", "side", "t", "x", "p", "s", "c", "extra"])
@@ -416,7 +479,7 @@ def build_store(root: Path, cut=None, seed: int = 5, touch_early: bool = False) 
     w(pd.DataFrame({"date": pd.to_datetime(q.date) + pd.DateOffset(years=2), "ticker": q.label, "open_cross": q.p * np.where(np.arange(len(q)) == 0, 1.01, 1), "open_size": 1., "close_cross": 1., "close_size": 1.,
                     "official": True, "split_factor": 1., "segment": 0}), "ext/databento/crosses.parquet")
     (root / "nl_results/center/ef_r01").mkdir(parents=True, exist_ok=True)
-    pd.Series({a: "unknown" for a in labs}).to_csv(root / "nl_results/center/ef_r01/exchange.csv")
+    pd.Series({a: "NASDAQ" if i % 3 == 0 else "NYSE" for i, a in enumerate(labs)}).to_csv(root / "nl_results/center/ef_r01/exchange.csv")
 
 
 @contextlib.contextmanager
@@ -444,7 +507,9 @@ def test_store_whole_path():
         print("     cases", len(c), "repairs", t["x"].attrs["repairs"], "exchange", c.lex.value_counts().to_dict(), "minute", sorted(set(c.o_min)))
         assert len(c) > 100 and (c.lex.isin(["NYSE", "NASDAQ"])).all() and set(c.o_min) == {570, 573}
         a = pd.read_parquet(root / "ext/alpaca_auctions/raw/u.parquet")
-        q = a[a.c == "Q"].assign(date=lambda v: pd.to_datetime(v.date)).set_index(["label", "date"]).p
+        q = a[(a.side == "o") & (a.x != "P")].assign(date=lambda v: pd.to_datetime(v.date)).set_index(["label", "date"]).p
+        assert x.no_data.sum() == 1 and (x[x.label == "MU.004"].close_from == "raw daily close").all() and x[x.label != "MU.004"].close_from.str.startswith("code").mean() > .99
+        assert x.end_left.min() == 0 and set(x.end_reason) == {"none", "cash_merger"}
         assert (c.px.to_numpy() == q.reindex(pd.MultiIndex.from_frame(c[["label", "date"]])).to_numpy()).all()
         price = pd.read_parquet(root / "ext/us_panel/price.parquet")
         days = list(price.index)
@@ -462,8 +527,12 @@ def test_store_whole_path():
 
 
 def test_checks_before_the_freeze():
-    """The three checks read opening prints, sizes and the cross, and never a closing print or a later price."""
-    old_from, old_read, seen = g.BLD["cross_from"], pd.read_parquet, []
+    """The three checks read opening prints, sizes and the cross, of the closing prints only sender, size and code, and never a closing or a later price, but for the unsigned distance of the closes of the day before."""
+    old_from, old_read, old_bars, seen, read = g.BLD["cross_from"], pd.read_parquet, gl._bars, [], []
+
+    def bars_of(label, year, lo, hi, cols):
+        read.append((label, year, lo, hi, cols))
+        return old_bars(label, year, lo, hi, cols)
 
     def spy(path, *a, **k):
         q = old_read(path, *a, **k)
@@ -474,15 +543,19 @@ def test_checks_before_the_freeze():
         c = old_read(root / "ext/databento/crosses.parquet")
         c["date"] = c.date - pd.DateOffset(years=2)                                                      # the made-up sessions lie in 2017
         c.to_parquet(root / "ext/databento/crosses.parquet", index=False)
-        g.BLD["cross_from"], pd.read_parquet = "2017-01-01", spy
+        g.BLD["cross_from"], pd.read_parquet, gl._bars = "2017-01-01", spy, bars_of
         try:
             m = gl.morning()
             seen.clear()
             r = gr.checks(m, root / "nl_results/center" / g.ID)
         finally:
-            g.BLD["cross_from"], pd.read_parquet = old_from, old_read
-        assert r["Nasdaq-100 days without a gap"] > 200 and r["within half a bp of the cross"] >= 1 - 1.5 / r["Nasdaq-100 days without a gap"] and r["unsound on the NYSE"] == 0 and r["NYSE may be frozen"]
-        assert seen and all("alpaca_daily" not in p and "us_panel" not in p and s in (False, {"o"}) for p, _, s in seen), seen
+            g.BLD["cross_from"], pd.read_parquet, gl._bars = old_from, old_read, old_bars
+        assert r["Nasdaq-100 days without a gap"] > 200 and r["of them more than half a bp from the cross"] <= 1 and r["print under a quarter of the usual one, order days"]["NYSE"] == 0
+        bars = [b for b in read if b[4] != ["volume"]]
+        assert bars and all(lo >= hi - 1 for _, _, lo, hi, _ in bars) and max(hi for _, _, _, hi, c in read if c == ["volume"]) == 584         # prices: the print's minute and the one before; sizes: to 9:44
+        assert not any("high" in c or "low" in c for _, c, _ in seen)
+        lost = pd.read_csv(root / "nl_results/center" / g.ID / "check_repairs.csv").set_index("step")["order days"]
+        assert lost["left"] == lost.sum() / 2 or lost["left"] == r["order days"] - lost.drop("left").sum()
         assert len(gr.hand_list(root / "nl_results/center" / g.ID)) == 0
 
 
@@ -492,7 +565,7 @@ def test_look_ahead():
     with made_store():
         o = od.orders(gl.morning())
         full = {d: o[o.date == d][SHOW].sort_values("label", ignore_index=True) for d in pick}
-    assert sum(map(len, full.values())) > 15
+    assert sum(map(len, full.values())) > 12
     changed = 0
     for d in pick:
         cut = d + pd.Timedelta("9:27:00")
@@ -543,11 +616,23 @@ def test_markets():
     assert np.abs(gross(fall) - gross(none)).mean() < 1.5                                                            # the fall of the whole market is no lead
 
 
-def test_thin_minute_is_not_found():
-    """The known weakness of the plan's rule (question 2): a small early print alone in a thin minute counts as sound. The other two readings find it."""
-    t = gc.test(md.market(1, false_nyse=.05, thin=True))
-    q = t["x"][t["x"].was_false]
-    assert pr.sound(q, "or").mean() > .99 and pr.sound(q, "and").mean() < .01 and pr.sound(q, "largest").mean() < .01
+def test_false_nyse_prints():
+    """Prints of a small size on 5% of NYSE days are found, and the repaired lead is that of the same market with true prices. Those of a usual size
+    are not: the plan says so."""
+    x = gc.market(md.market(1, false_nyse=.05))
+    assert pr.small(x[x.was_false]).all() and pr.small(x[~x.was_false]).mean() < .002
+    v, d, e = paired(range(1, 9), {}, {"false_nyse": .05})
+    assert np.mean(e) > 2 and abs(np.mean(d)) < 1.
+    x = gc.market(md.market(1, false_nyse=.05, usual_size=True))
+    assert pr.small(x[x.was_false]).mean() < .002
+
+
+def test_later_volume_does_not_flatter():
+    """Large later minutes go with bad outcomes: dropping those days would lift the lead, the program keeps them and the lead stays."""
+    for s in range(1, 5):
+        a, b = gc.judge(gc.test(md.market(s))), gc.judge(gc.test(md.market(s, later_bad=.3)))
+        near(a["legs"]["both legs"]["net"]["mean"], b["legs"]["both legs"]["net"]["mean"])
+        assert a["verdict"] == b["verdict"] and b["lead without days on which more is traded later"] > b["legs"]["both legs"]["before cost"]["mean"] + 5
 
 
 def test_section7_table():
@@ -563,7 +648,7 @@ def test_section7_table():
 if __name__ == "__main__":
     part = sys.argv[1] if len(sys.argv) > 1 else ""
     tests = {k: f for k, f in list(globals().items()) if k.startswith("test_")}
-    big = {"test_market_orders_ignore_noise", "test_markets", "test_thin_minute_is_not_found", "test_section7_table"}
+    big = {"test_market_orders_ignore_noise", "test_markets", "test_false_nyse_prints", "test_later_volume_does_not_flatter", "test_section7_table"}
     files = {"test_store_whole_path", "test_checks_before_the_freeze", "test_look_ahead"}
     chosen = {"hand": set(tests) - big - files, "store": files, "markets": big}.get(part, set(tests))
     bad = 0

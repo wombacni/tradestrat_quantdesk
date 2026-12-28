@@ -30,7 +30,7 @@ falsified_if:
 ---
 # ef_gap_auction: the other side of the opening auction
 
-**Status: DRAFT, second form after the skeptic's attack, 28 December 2026, not frozen.** The auction prices are not loaded yet.
+**Status: DRAFT, third form, 28 December 2026, not frozen.** After two attacks of the skeptic, the readings of checker and quant, and the check of the loaded auctions. Not joined with any later price.
 
 **Plainly.** Some people must sell at the open after a bad night, others must buy after a good one. They want the open, not the price. We offer to take the other side at a price fixed beforehand, inside the opening auction, where nobody pays a spread, and leave in the closing auction of the same day. Does that pay after costs?
 
@@ -38,6 +38,7 @@ falsified_if:
 
 - (a) **Not blind.** The desk has seen many figures of these years from 9:31 and 10:01 on. And one table of the data check (`t1_ndx_cross.csv` in the store) holds the first minute's close less the cross for Nasdaq-100 names that opened far under their last close: a signed first-minute return of the long leg, about 1,373 cases at one ATR. It should not have been computed. The data engineer
   and the skeptic saw it; the note leaves it out. The lead has not opened it; the expected 13.5 bp comes from the paper and was written before he knew of the table.
+  A second slip: while building the program the quant counted the volumes of the first minutes after 9:30 on real order days; no price and no return. A third, noticed late: the note `data` compares the average price of the first minutes with the opening on gap days ("8 to 14 bp too dear", quoted in section 4). That is a hint at the first minute of the long leg, and the lead had read it before he wrote down his expectation.
 - (b) A program at 9:27 recognises only about half of the gaps; the test uses these alone.
 - (c) The cost of an order in the opening auction is an assumption; no history can measure it.
 
@@ -86,21 +87,30 @@ There is no spread, but **our order moves the price**. What is known: a closing-
 
 **Why this is the main danger.** Fill condition and entry price are the same number. A print that is wrong by chance passes the limit more often when it errs in our favour and is then "bought cheaply". With made-up errors of the size seen on late NYSE openings the skeptic finds: 5% wrong prints on NYSE order days make 5 bp (S&P 500) and 13 bp (400, 600) out of nothing, about 4 bp in the main figure.
 
-**The official opening** is chosen by what its code means, not by which code fits best: the print of the **listing exchange of that day** with the condition "market center official open" (Q); if the exchange sent none, its "opening print" (O); two of a kind: the larger. (Meaning of the codes from memory; to be confirmed in the service's public list of conditions before the load is read.)
+**The official opening = the largest print of the day with the code O ("market center opening trade"), sent by any exchange; if there is none, with the code Q ("market center official open").** The exchange that sent it is the listing exchange of the day. Meaning of the codes read in the public lists ([data sheet](../data/alpaca_auctions.md)).
+Why O and not Q first, as the first forms said: Q is sent by the listing exchange only from the end of 2020 on; before, the only Q prints come from other exchanges and are ten shares large. Where the same exchange sends both, price and size are the same on all 255,817 days.
 
-**Three checks before any return; their figures are written here at the freeze:**
+**Three checks before any return, done 28 December 2026** ([sizes and minutes](../../center/departments/events_flow/notes/events_flow-r01_soundness.txt), [the final rule](../../center/departments/events_flow/notes/events_flow-r01_final_print.txt), `auctions_sound.py`, `auctions_final.py`, `auctions_check*.py`; no opening against any later price):
 
-1. **Nasdaq-100, days without a gap only** (opening within half an ATR): the rule above gives the Databento cross on at least 99% of days, within half a bp. The gap days are kept for the control below and not looked at here.
-2. **NYSE and all others: is the print an auction?** For every order day: size of the official print against the volume of its own minute and against the largest minute from 9:30 to 9:44. **Sound** = at least half of its own minute's volume **and** at least a quarter of the largest minute. Everything else is **unsound**. (The first form said "or"; made-up markets showed that a small early print alone in a thin minute then passes and leaves 2.9 bp of false gain.)
-3. The share of unsound prints among order days, by exchange and list. **If it is over 2% on the NYSE, the plan is not frozen for NYSE names** until the cause is known.
+1. **Nasdaq-100, days without a gap, against the Databento cross: 0 of 91,894 days differ by more than half a bp** (upper 95% bound 0.003%). There is no day on which only one of the two shows a gap. False prints on 5% of days would have shown on about 4,600. So the rare fault that the control after the run would find only in 45 of 100 cases has hardly any room on Nasdaq names.
+2. **NYSE: is the print an auction?** A second exchange sends an opening print over half as large as the NYSE's on 88 of 1.14 million days; the print is never before 9:30, inside the price range of its own minute on 99.99%, under 100 shares on 0.04% (order days: none).
+   On the days of the known fault (a small first bar, the large minute later) it is not the early small trade: on 85% of such order days its minute **is** the late large one.
+3. **The exchange's own label and the usual size.** From November 2020 the NYSE also sends its official open (Q): on order days it equals the print in 6,336 of 6,336 cases. Before, only the size speaks: the print is under a quarter of the stock's own usual opening print on 0.03% of order days.
 
-**Repairs, in this order, each counted:** (i) unsound prints out; (ii) official opening more than 10 bp outside the low-high range of the minute bars from one minute before to one minute after its time stamp: out; (iii) overnight step of raw prices and panel more than 3 points apart: out; (iv) official close and raw daily close more than 1% apart: out.
+**What stays open:** a wrong NYSE price of normal size before November 2020. One per cent of such prints would make about 0.8 bp in the main figure (skeptic).
+
+**A bar that was missed, said openly.** The draft wanted at most 2% "unsound" NYSE prints, measured as "the print's minute is not the largest from 9:30 to 9:44 and the print is under a quarter of it". The NYSE has **2.6%** on order days. On Nasdaq names, where the print is proven true, it is 4.3%: the measure counts days on which more is traded later, not false prints. The bar is therefore not lowered but given up as a wrong measure,
+and the two tests under point 3 stand in its place. They were chosen after the figure was seen; the head decides.
+The measure must not be used as a repair either: on every one of these days the larger volume comes **after** our entry, so dropping them could choose the outcome (3% of cases that are 100 bp worse than the rest would add 3 bp). They stay in the verdict and are shown apart.
+
+**Repairs, in this order, each counted; none uses anything after the print's own minute except (iv), which compares two sources of the close:** (i) print under a quarter of the median size of the stock's last 20 official opening prints (split-adjusted, at least 10 of them): out; (ii) price more than 10 bp outside the low-high range of the bar of its own minute and of the minute before: out; (iii) overnight step of raw prices and
+panel more than 3 points apart: out; (iv) official close and raw daily close more than 1% apart: out.
 **The verdict is given on the repaired cases;** without repairs beside it. Every case over 40% either way is looked at by hand before any return is computed.
 
 **Controls after the run:**
 
-- **Independent price.** On Nasdaq-100 names from May 2018, **before any repair**, the whole test runs twice on the same orders: official opening, and Databento cross for fill and price. If the net lead of both legs is more than 3 bp lower with the cross: **FALSE PRICE.** This covers only 14.5% of the filled stock-days; it says nothing about the NYSE.
-- **NYSE by soundness.** Lead of the unsound cases beside the sound ones; lead of NYSE cases whose official print is itself the largest of the first 15 minutes beside the rest. If the lead before cost on NYSE names stands only outside that firmest group, i.e. is zero or below inside it: **FALSE PRICE** for the NYSE, and the main claim is judged as failed.
+- **Independent price.** On Nasdaq-100 names from May 2018, before any repair, the whole test runs twice on the same orders: official opening, and Databento cross for fill and price. If the net lead of both legs is more than 3 bp lower with the cross: **FALSE PRICE.** On all 8,821 order days with both the two prices are equal, so this can no longer be expected; it checks the program.
+- **NYSE:** no independent price exists. Shown: lead before cost on NYSE names before and from November 2020; days on which more is traded later (the 2.6% above) beside the rest; the main figure without them.
 - **Pessimistic price:** fill only if official opening and the average price of the auction's minute are both better than the limit, at the worse of the two. A lower bound, about 8 to 14 bp too dear by the data note; shown, no condition.
 - **What the next minute takes back.** Every result is split: official opening to the open of the second minute bar after it, and from there to the close.
 
@@ -131,6 +141,8 @@ There is no spread, but **our order moves the price**. What is known: a closing-
 
 The finished program on 300 made-up markets of its own finds 15 at 10 bp and **49 at 13.5**, and at a true net lead of zero a false "worth a read" in 4.5 of 100. The lower figures are the ones to quote.
 
+**At the expected size this test is a coin toss: 49 in 100.** The first lines of the result page say so whatever comes out, with the net lead, its 95% interval and what the verdict refutes. If the lead lies above zero but misses p 0.05, the page says: "The estimate is x bp (from a to b). A true lead of the expected size would have been missed in about half of all such tests; this result neither shows nor refutes it." No second form is run on these years for that reason.
+
 So **a STOP does not refute the idea at the size I expect; it refutes about 20 bp and more.** The yearly mean of the unhedged account has an error of 4.5 points over these five years: its figure is a description, only its sign is a condition.
 
 **If the head orders the read** (2022-01-03 to 2026-12-24, once, by an `rc-checker`): CONFIRMED if the net lead passes p 0.05, no FALSE PRICE, and the account ends above zero; AGAINST at zero or below; else NOT SHOWN. Its error is assumed to be that of development; it is counted from pre-market and opening data of those years before the read, without returns. Tier B at most: no replication set exists.
@@ -149,8 +161,8 @@ filled against unfilled orders (what got away); share of orders that could not b
 
 ## 8. Before the run
 
-Code on made-up auctions first (`scripts/research/center/events_flow/gap_*.py`): no effect (must find nothing), a planted return of 10 bp, false openings with mean zero planted on 5% of NYSE order days (the soundness check must find them, and the lead of the repaired cases must be zero), a planted false opening on Nasdaq names (must come out as FALSE PRICE), a market that falls all day after gaps (the lead must find nothing), a dividend, a split, a late opening, a missing auction, a print at the limit, more than ten
-orders. Look-ahead: all data after 9:27 replaced by noise must leave every order unchanged. Then the three checks of section 4 on the loaded auctions, their figures written here; the head reads the plan and freezes it; only then the auctions are joined with prices.
+Code on made-up auctions first (`scripts/research/center/events_flow/gap_*.py`): no effect (must find nothing), a planted return of 10 bp, false openings with mean zero planted on 5% of NYSE order days (repair (i) must find the small ones, and the lead of the repaired cases must be zero), large later volume that goes with bad outcomes (must not flatter the lead), a planted false opening on Nasdaq names (must come out as FALSE PRICE), a market that falls all day after gaps (the lead must find nothing), a dividend, a split, a late opening, a missing auction, a print at the limit, more than ten
+orders. Look-ahead: all data after 9:27 replaced by noise must leave every order unchanged. The three checks of section 4 on the loaded auctions are done and written there. The head reads the plan and freezes it; only then the auctions are joined with prices.
 
 Settings: `config/research/ef_gap_auction.yaml`. **Not tested:** real fills, partial fills, refusal of an order by the broker, the time between 9:27:00 and 9:28:00 for a program, stocks outside the lists.
 
@@ -171,10 +183,10 @@ Answers to the skeptic, the checker ([40 questions](../../center/departments/eve
 8. The cut to ten: by distance in ATR, ties alphabetical, after all exclusions known at 9:27. What a repair takes out later leaves its place empty.
 
 **The prints**
-9. **Listing exchange of the day = the exchange that sent the official close (code M) on D-1;** none: the security master. The official opening is the Q print of that exchange, else its O print; prints of other exchanges never count. Two of a kind: the larger size. After 15:30: none.
-10. Official close: code M of the same exchange, else 6, else the raw daily close; the larger size. (Codes M and 6 to be confirmed with Q and O.) No trading at all: the next official auction of either kind, else the panel's last payment.
+9. **Official opening = the largest O print of the day of any exchange, else the largest Q print; listing exchange of the day = the exchange that sent it** (N = NYSE; T and Q = Nasdaq; others). It serves only to sort cases, no order depends on it. After 15:30: none. (The rule "exchange of the M print of D-1" named a wrong exchange on 17% of order days.)
+10. Official close: the largest print with code 6 ("market center closing trade") of any exchange, else the largest M, else the raw daily close. No trading at all: the next official auction of either kind, else the panel's last payment.
 11. A day for which the service gave no answer ("no auction data": six companies in December 2021, and units without a row) is out for cases and like stocks and counted; it is not "no auction held".
-12. Repair (i) as in section 4, on the row that was chosen; a minute without a bar: unsound. (ii) bars one minute before to one after. (iii) raw daily bars against the panel, opening over the close before. (iv) on D-1 **and** D. All four also clean the like stocks.
+12. Repair (i) as in section 4; fewer than 10 earlier opening prints: the repair is not applied. (ii) the bar of the print's minute and the one before; none of the two exists: not applied, counted. (iii) raw daily bars against the panel, opening over the close before. (iv) on D-1 **and** D. All four also clean the like stocks.
 13. By hand: an opening over 40% is taken out only if a second source shows a fault of the data, without looking at a later price; each decision with its reason in the file.
 
 **Lead**
@@ -188,7 +200,7 @@ Answers to the skeptic, the checker ([40 questions](../../center/departments/eve
 19. Condition 3: the list is **down for purchases, up for short sales**; median over all stocks of the list that pass steps 1 to 3; the cases of that list and side are taken out, not the day.
 20. Condition 4: exchanges by point 9. Condition 5: final equity above the start, repaired cases only.
 21. FALSE PRICE, independent source: the same orders, only days with both prices, only the case's opening is exchanged; official less cross in the mean net lead of both legs over 3 bp. (By the made-up markets this finds false prints on 20% of days in 95 of 100, on 5% of days in 45.)
-22. FALSE PRICE, NYSE: "firmest" = the print's minute is the largest from 9:30 to 9:44 and the print holds at least half of it. It applies if the lead before cost on all NYSE cases is above zero and inside the firmest group zero or below.
+22. No verdict FALSE PRICE for the NYSE; condition 4 (above zero before cost on NYSE and on Nasdaq names, each alone) stays.
 
 **Account**
 23. A place = a tenth of the equity of the evening before; whole shares at the limit price; q from the place at that equity. No interest. Hedge with SPY (shown only): 7 bp.

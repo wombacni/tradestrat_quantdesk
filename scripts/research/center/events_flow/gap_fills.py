@@ -8,8 +8,8 @@ import gap_common as g
 import numpy as np
 import pandas as pd
 
-AFTER = ["open", "o_min", "o_size", "lex", "own_vol", "big_vol", "big_own", "lo3", "hi3", "vwap", "second", "close", "exit", "exit_late",
-         "raw_open", "raw_close", "p_gap", "apart_before", "cross", "ok", "res_late"]
+AFTER = ["open", "o_min", "o_size", "lex", "own_vol", "big_vol", "big_own", "usual", "lo2", "hi2", "vwap", "second", "close", "exit", "exit_late",
+         "raw_open", "raw_close", "p_gap", "apart_before", "cross", "ok", "res_late", "end_left", "end_reason"]
 
 
 def filled(limit, side, price):

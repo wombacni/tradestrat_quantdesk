@@ -1,11 +1,60 @@
-# events_flow-r01: the program of `ef_gap_auction`, proved on made-up data
+# events_flow-r01: the program of `ef_gap_auction`
 
-28 December 2026, quant. **No auction was read and no return of a real stock after an opening was computed.** Real data was used up to 9:27 of the day (orders and their
-counts), with one exception named below. Code: `scripts/research/center/events_flow/gap_*.py`; settings: the plan's `config/research/ef_gap_auction.yaml` and, for every
-reading of mine, `config/research/ef_gap_auction_build.yaml`.
+28 December 2026, quant. **No return of a real stock after an opening was computed.** Code: `scripts/research/center/events_flow/gap_*.py`; settings: the plan's `config/research/ef_gap_auction.yaml` and
+`config/research/ef_gap_auction_build.yaml` (readings of section 9, with the number of the point). This part holds for the last text of the plan; the two parts below it are history.
 
-**My own slip.** To see how often question 2 matters I counted *volumes* of the first minutes (9:30 to 9:44) on the plan's order days from `ef_r01/day.parquet`. No price and no
-return, but later than the 9:27 my order allowed.
+**My own slips.** (1) First pass: volumes of 9:30 to 9:44 counted on order days when only data to 9:27 was allowed; no price. Since allowed for the description.
+
+## The checks on the real auctions (`gap_run.py checks`, 163 seconds)
+
+Order set of the plan, February 2017 to 2021: **55,928 order days** (purchases 5,598 a year, median 9 a day, most 690; short sales 5,879, 14, 598; ten a side: 1,910 and 2,212). Fills were not counted.
+
+- Nasdaq-100 against the cross, days without a gap, eligible stocks: 0 of 75,042 differ by more than half a bp.
+- Repairs, each after the one before:
+
+| | Order days | NYSE | Nasdaq | 2017 / 18 / 19 / 20 / 21 |
+|---|---|---|---|---|
+| no auction data | 0 | | | |
+| no opening auction by 15:30 | 10 | | | 1 / 6 / 0 / 3 / 0 |
+| (i) print under a quarter of the usual one | 11 | 5 | 6 | 2 / 2 / 1 / 2 / 4 |
+| (ii) outside its own minute and the one before | 2 | 2 | 0 | 0 / 0 / 1 / 1 / 0 |
+| (iii) raw step and panel step apart | 16 | 14 | 2 | 1 / 1 / 0 / 10 / 4 |
+| (iv) closes of the day before apart | 16 | 13 | 1 | 0 / 0 / 0 / 16 / 0 |
+| left | 55,873 | 34,988 | 20,838 | 6,536 / 8,650 / 8,476 / 19,803 / 12,408 |
+
+  (iv) for the close of the day itself is not counted: it lies after the entry. (i) could not be applied on 33 order days (fewer than ten earlier prints), (ii) on 2.
+- Description, more traded later: NYSE 1.97% of order days (2.6 / 2.5 / 2.2 / 1.3 / 2.2 by year), Nasdaq 3.09%. The 2.6% and 4.3% of the plan are from a wider set (with results of the night and turnover under 5 million).
+- **Repair (iii), all 16 looked at (`check_steps.csv`).** Ten: the raw daily close of the evening before is wrong and the panel's price is right; the case is good and lost for nothing, known the evening before.
+  HR on 12 and 13 October 2021: the *panel's* price of the evening before is 3 to 4% off (official and raw close agree), so the order is false. MRK 3 June 2021 and IBM 4 November 2021: raw and panel step differ by 4.5 points with no
+  event in the lists on that day (a spin-off by its look), so the order is false. GAP 7 April 2020 and OPI 26 October 2018: the same pattern, cause not found. So (iii) is needed. One path to the outcome exists in it: where the sources dispute an event, `us_panel.decide` takes the smaller close-to-close move, which uses the
+  close of the day. That can touch at most the last four cases.
+- **Openings over 40%:** 50 on all eligible stock-days, four of them order days: OII, OXY, WPX (9 March 2020) and PEB (9 November 2020), `over40.csv` in the store, columns verdict, second_source and reason empty. The raw first trade is far from the auction on
+  OII, WPX and PEB (10, 16 and 24 points nearer to the last close), because the NYSE opened them at 9:33, 9:52 and 9:41; their prints are three to ten times the usual size. The second vendor shows the first trade, not the auction. No fault of the data is shown.
+
+## Made-up markets on the last text
+
+MARKETS
+
+## Tests
+
+TESTS
+- Hand cases for every point of section 9 that touches the code: M, 6 and raw daily close; largest O of any exchange, Q only without an O; 15:30:01; a day without auction data; 1% of range; a stock over 40% away is no like stock; a dividend of 5%;
+  the false days with 14 sessions; the usual size with a split; the last 60 sessions of a company; early closes in the account.
+- Repairs (i) to (iii) do not move when everything after the print's own minute is replaced by noise.
+- **Look-ahead.** Made-up store: everything after 9:27 of a day replaced by noise, five days, orders equal to the last digit, and a changed price before 9:27 does change them. Real store: eight days rebuilt from data cut at 9:27, equal to the full table.
+- **Stop.** `gap_run.py run` stops without the head's freeze; one real label among made-up ones stops every join; a freeze record alone is not enough, settings and code must be those of the frozen commit.
+- The freeze tool parses the plan. Nothing was frozen.
+
+## How to run
+
+1. `over40.csv` gets `keep` or `out` with a reason in every row, otherwise the run refuses. 2. The head freezes, with the plan, both settings files and `gap_*.py` committed. 3. `gap_run.py run`, once.
+Expected 5 to 10 minutes: morning table 70 seconds, checks 163 seconds with it, tables 5 seconds on a made-up market of real size; the later minute prices are not measured.
+**Not proved:** the closing prints and the join of the real data (they need the freeze), memory of that join.
+On NYSE names a false print of normal size before November 2020 cannot be seen by anything here.
+
+---
+
+# History, first pass (void where the plan was changed)
 
 ## To settle before the freeze
 
@@ -97,3 +146,18 @@ The made-up markets are mine: orders, fills and errors are fitted to the plan's 
 market of real size); reading the auctions and the minutes after the opening is not measured, I expect 5 to 10 minutes in all.
 
 **Not proved:** the readers on the real auction files (never opened), memory with all prints loaded, the version code of 43 GB of minute bars.
+
+# Second pass, 28 December, night: the code brought to section 9 of the plan
+
+**Found while testing the reader (counts and sizes only, no price loaded): the codes Q and M exist only from December 2020.** Before that the service sends O (opening print) and 6 (closing print) alone.
+In 2021 M comes from more than one exchange on 94% of stock-days (Arca and the second Nasdaq letter send tiny ones). So point 9 as written ("the exchange that sent M on D-1, else the security master") rests on today's
+security master for four of five years. Code 6 comes from one exchange on 98% of days in 2018 to 2020. Work in progress; see below.
+
+**Point 9 as written loses the vanished companies.** `gap_reader.py`, order days known by 9:27 (55,928), openings only as "there or not":
+
+| Listing exchange from | Order days with an official opening | Companies that ended later (8,966 order days) | the others |
+|---|---|---|---|
+| M on D-1, else security master (point 9, coded now) | 76% (2017) to 94% (2021) | **16.5%** | 95.8% |
+| M on D-1, else 6 on D-1, else security master | 99.9% every year | **99.9%** | 99.9% |
+
+The security master holds no exchange of these years for most dead companies. One switch, `prints.listing_codes: [M, "6"]`. Frozen as written, the test would be one of survivors.
