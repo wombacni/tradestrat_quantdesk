@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **The extra depot in full (28 Dec 2026):** "Coin demand from America" can be followed like the other books: price, entry and profit of every position in per cent and dollars, its trades, closed and open result, and the bar of positions in profit and at a loss. Between two closed days each position is estimated at Binance's spot price of now, marked with the time. Only on the private site.
 - **An extra depot for "Coin demand from America" (28 Dec 2026):** the Paper page gets a separate simulated depot of 10,000 dollars for the rule that compares Coinbase with Binance, apart from the three books of our account. Unproven, its signal has faded, and its figures are one day behind. Its prices stay in the owner's private repository. It begins on the day set in `config/coin_demand.yaml`. `docs/DESK_ACCOUNT.md`, "The extra depot".
 - **Own trades are booked within minutes (28 Dec 2026):** the site builds in about a third of the time, because finished statistics are remembered and market data are fetched beside the builds; a sent trade shows as waiting at once.
 - **In profit or at a loss (28 Dec 2026):** the overview of our paper account and of each of its books has a slim bar with the share of its positions above and below their entry.

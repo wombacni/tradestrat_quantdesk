@@ -56,7 +56,7 @@ its sums**. Rule unchanged, Binance's prices. It is a candidate to watch, not a 
 
 | Part | Where |
 |---|---|
-| Settings, and the day it begins (`start`, a placeholder until it goes live) | `config/coin_demand.yaml` |
+| Settings, and the day it begins (`start`) | `config/coin_demand.yaml` |
 | Code: `fetch.py`, `tables.py`, `rule.py`, `book.py`, `run.py`, `publish.py` | `quantdesk/coin_demand/` |
 | Tables of prices, state, figures | `coin_demand/` in the private repository, nowhere else |
 | Daily run | `deploy/private/coin-demand.yml`, installed in the private repository ([HOSTING.md](HOSTING.md), "The extra depot") |
@@ -65,7 +65,7 @@ its sums**. Rule unchanged, Binance's prices. It is a candidate to watch, not a 
 | File for the site, page | `site/data/desk_extra.json` (not committed), `#/paper/extra` |
 
 **A day.** Binance's archive publishes a day in pieces between about 08:00 and 11:40 UTC of the next day. The run takes the hourly bars of every coin, 5-minute bars and the premium index of the larger ones, and Coinbase's daily candles, and writes one file
-`days/<date>.csv`, once and for good. A day waits until every coin that traded to the end of the day before has its file (60 hours at most, then the coin counts as gone). Decision at 00:00 UTC, fill at 01:00 UTC, value at 24:00 UTC. So the figures on the page are 12 to 37 hours old.
+`days/<date>.csv`, once and for good. A day waits until every coin that traded to the end of the day before has its file (60 hours at most, then the coin counts as gone). Decision at 00:00 UTC, fill at 01:00 UTC, value at 24:00 UTC. So closed days are 12 to 37 hours old on the page.
 
 **The course is worked out anew from the files each time.** A missed day is made up later with the same figures. The run stops, and writes nothing, if a position of an earlier day comes out differently or `start` is changed.
 
@@ -81,22 +81,29 @@ fewer days. (4) New coins need a spot pair. (5) The first position is bought in 
 **Proof (28 December 2026).** On the decisions of 1 to 24 December the depot's code, from its own files, holds the same coins as the research code: correlation 0.99998, largest difference 0.0026 of the money. Both differences come from two pairs of coins whose gap to Coinbase is equal to the eighth
 digit: the research panel kept prices as float32. With the same rounding the largest difference is 1e-14.
 
-**What the site may know.** `publish.py` takes `book.json` only, key by key, and refuses the file if it holds anything else. Shares and dollars of a position are those set at the last fill (dollars = share x the depot's money), so no price, volume, funding rate, quantity or return of a coin can be worked out from it, also not from two days.
+**What the site shows.** Owner's decision of 28 December 2026: he follows this depot like the other books, with price, entry and profit of every position. Entry and profit mean the same as there, because the same ledger keeps them: the average price paid since the position was
+opened or turned, and the price against it, before costs and funding. As positions are added to on many days, the entry moves. Result = closed parts + open positions + funding - costs.
+
+**Only on the private site.** `book.json` holds prices of Binance, which may not be passed on. `publish.py` takes this one file, key by key, refuses it if anything else is in it, and refuses everything unless `PUBLIC_SITE` is `off`. The log names counts only.
+
+**Trades.** Some 45 a day, because every position is brought to its share each day. Listed are the newest 300 that the rule decided itself (its share changed) and that are worth a dollar or more, about 27 a day; the others only follow prices and stand added up beside their day (`small`). All are paid for and counted.
+
+**The value of now.** Between two days of the archive every build of the site values each position at the spot price of `data-api.binance.vision`, Binance's public address for market data. The page then shows value, profit and "today" (since the end of the last closed day) as estimated, with the time.
+A coin without a spot price keeps its last one and says so; below half of the money nothing is estimated and the last day stands. Funding and costs since then are not in it, nor the trades of 01:00 UTC of the running day. Nothing is decided or booked from it, and the next closed day replaces it.
+
+`desk_extra.json` has the form of a book of `desk_account.json` below, at the end of the last closed day. Fields of its own:
 
 ```
-desk_extra.json: { schema: 1, id, name, generated, start, status: "waiting" | "running", initial,        // waiting: nothing more
+{ schema: 2, id, name, generated, start, status: "waiting" | "running", initial,        // waiting: nothing more
   through, asof, filled,                        // last day, its end, time of the last fill
-  equity, ret, before, last_day, last_day_usd, long, short_, daily: [[date, value]],
-  costs, funding, funding_provisional, corrections: [[month, dollars]], n_trades,
-  positions: [{ symbol, side, weight, value, change }] }                // change: of the share, against the day before
+  today, today_usd, before,                     // the last day; before: the day before it
+  realised, open_result, funding_provisional, corrections: [[month, dollars]],
+  positions: [{ ..., share }],                  // share: set by the rule at the last fill; weight: value / equity
+                                                // prices and quantities are of one coin, also for contracts of a thousand
+  small: [[date, number, dollars, cost]],
+  estimate: { time, live, equity, ret, today, today_usd, long, short_,                  // may be missing; live: share of the money with a price of now
+              positions: [{ price, value, today, today_usd, pnl, pnl_usd } | null] } }  // in the order of positions; null: no price of now
 ```
-
-`positions.json` lies beside it for the valuation during the day: signed quantities, last archive prices, the money, and the shares decided at the end of the last day. It holds prices: never copy it to the site, a log or a cache.
-
-**The value of now.** Between two days of the archive every build of the site values the positions of the last day at the spot prices of
-`data-api.binance.vision`, Binance's public address for market data (`quantdesk/coin_demand/publish.py`). `estimate` holds the value, the return, the time and
-`live`, the share of the money in coins that have a spot price; the others keep their last price, and below one half nothing is shown. Nothing is decided or booked
-from it, and the next closed day replaces it.
 
 ## `desk_account.json` (schema 1)
 

@@ -115,14 +115,13 @@ run after this change the stock pages say that the prices are still to come.
 
 ### The extra depot
 
-Its tables hold prices of Binance and Coinbase, which may not be passed on. They lie only in `coin_demand/` of the private repository, which only the owner can open, and are pulled there by a workflow of that repository. What it does and why: [DESK_ACCOUNT.md](DESK_ACCOUNT.md), "The extra depot".
+Its files hold prices of Binance and Coinbase, which may not be passed on. They lie only in `coin_demand/` of the private repository, which only the owner can open, and are pulled there by a workflow of that repository. What it does and why: [DESK_ACCOUNT.md](DESK_ACCOUNT.md), "The extra depot".
 
 | File in `coin_demand/` | Holds | Goes to the site |
 |---|---|---|
 | `days/<date>.csv`, `funding/<month>.csv` | Prices, volumes, half-spreads, funding. Written once | never; `pages.yml` does not even check them out |
 | `state.json` | What the next day has to know of each coin, the first position, a check of the last one | never |
-| `book.json` | The depot's figures, without a price | yes, by `quantdesk/coin_demand/publish.py`, only while `PUBLIC_SITE` is `off` |
-| `positions.json` | Quantities and last prices, for a later valuation | never; it is checked out, but must not be copied or printed |
+| `book.json` | The depot: value, positions with price, entry and profit, trades | the private site only, by `quantdesk/coin_demand/publish.py`, which refuses unless `PUBLIC_SITE` is `off`. Never a log, a cache or a public build |
 
 - **Install it:** copy `deploy/private/coin-demand.yml` to `.github/workflows/coin-demand.yml` of the private repository. It needs no secret: it writes with that repository's own token and reads the code of `main` here. Change it here first. Whoever can push to `main` here decides what runs there.
 - **Size:** about 32 KB a day, 12 MB a year of text; some 6 MB a year in git, state included.
@@ -182,7 +181,7 @@ Only for new tests and for data that is downloaded or bought. Nothing on the sit
   first remove the secret, then run a build, check that withheld records show statistics only, then change the variable.
 - Never read, print or copy keys, tokens or secrets. If one is missing, say its name and ask the owner.
 - Never make the private repository public, and never add a workflow to it that publishes anything (no page, artifact or cache).
-- Never copy a table of `coin_demand/`, or `positions.json`, to this repository, the site, a log or a cache.
+- Nothing of `coin_demand/` goes to this repository, a log, an artifact, a cache or a public build. `book.json` goes to the private site through `publish.py`, the tables nowhere.
 - Do not weaken the withholding rule because the private site shows the data: it decides what is public.
 
 ## Set up once (done on 24 Dec 2026; kept for a rebuild)
