@@ -91,7 +91,12 @@ desk_extra.json: { schema: 1, id, name, generated, start, status: "waiting" | "r
   positions: [{ symbol, side, weight, value, change }] }                // change: of the share, against the day before
 ```
 
-`positions.json` lies beside it for a later valuation during the day: signed quantities, last archive prices, the money, and the shares decided at the end of the last day. It holds prices: never copy it to the site, a log or a cache.
+`positions.json` lies beside it for the valuation during the day: signed quantities, last archive prices, the money, and the shares decided at the end of the last day. It holds prices: never copy it to the site, a log or a cache.
+
+**The value of now.** Between two days of the archive every build of the site values the positions of the last day at the spot prices of
+`data-api.binance.vision`, Binance's public address for market data (`quantdesk/coin_demand/publish.py`). `estimate` holds the value, the return, the time and
+`live`, the share of the money in coins that have a spot price; the others keep their last price, and below one half nothing is shown. Nothing is decided or booked
+from it, and the next closed day replaces it.
 
 ## `desk_account.json` (schema 1)
 

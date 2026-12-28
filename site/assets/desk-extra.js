@@ -28,6 +28,8 @@ export function stateOf(d, now = Date.now()) {
   if (d.status !== "running") return d.start ? `It begins on ${dLong(d.start)}. The first figures come the day after.` : "It has not begun yet.";
   return now - Date.parse(d.asof) > LATE ? `New figures are late. These are from the end of ${dLong(d.through)}.` : "";
 }
+/** The value of now, worked out between two days of the archive, or null when it is missing or older than the closed day. */
+export const nowOf = (d) => (isNum(d?.estimate?.equity) && d.estimate.time > d.asof ? d.estimate : null);
 /** The funding of the running month and the last correction, in one or two sentences. */
 export function fundingText(d) {
   const [month, usd] = (d.corrections || []).at(-1) || [];
@@ -41,6 +43,7 @@ export const TEXT = {
   rule: "Buys the coins that Americans begin to trade more and pay more for, and sells short the others. Both sides are about equally large, so the market as a whole should not matter. It compares Coinbase with Binance once a day.",
   proof: "This rule is not proven. In 2025 and 2026 the test gave a Sharpe ratio of 1.07 after costs. That was not enough to rule out luck.",
   faded: "Its signal has faded. Until 2023 the ranking of the coins said something about the next days. In 2026 it said almost nothing. A fair expectation is little or no gain.",
+  now: "Between two days the positions are valued about every 30 minutes at the spot prices of Binance. Coins that are not traded there without a futures contract keep their last price. Nothing is decided from it, and the next closed day replaces it.",
   behind: "The figures are one day behind. Binance publishes the prices of a day around noon UTC of the next day.",
 };
 const DIFFERENT = [
@@ -57,7 +60,7 @@ export function extraSection(d) {
   const stat = (k, v) => `<div><dt>${esc(k)}</dt><dd class="mono ${tone(v)}">${fSgnPct(v, 2)}</dd></div>`;
   const body = !run ? `<p class="pb-none">${esc(said)}</p>` : `<div class="da-top"><p class="da-eq mono">${fUsd(d.equity)}</p><dl>${stat("Last day", d.last_day)}${stat(`Since ${dShort(d.start)}`, d.ret)}</dl></div>
       ${c.value.length > 2 ? viz((w, h) => courseLine(w, h, c.value, { base: 0, label: "Extra depot since the start" }), "da-line") : '<div class="da-line"></div>'}
-      <p class="da-split"><span>Long <b class="mono">${fUsd(d.long)}</b></span><span>Short <b class="mono">${fUsd(d.short_)}</b></span><span>${d.positions.length} coins</span></p>`;
+      <p class="da-split">${nowOf(d) ? `<span>Now about <b class="mono">${fUsd(nowOf(d).equity)}</b></span>` : ""}<span>Long <b class="mono">${fUsd(d.long)}</b></span><span>Short <b class="mono">${fUsd(d.short_)}</b></span><span>${d.positions.length} coins</span></p>`;
   const label = run ? `Extra depot, paper money, end of ${dShort(d.through)}: ${fUsd(d.equity)}, last day ${fSgnPct(d.last_day, 2)}, ${fSgnPct(d.ret, 2)} since the start` : `Extra depot: ${said}`;
   return `<section class="pb-sec dx" aria-labelledby="pb-extra"><header class="pb-h"><h2 id="pb-extra">Extra depot</h2><p>${esc(`${TEXT.apart} The rule is not proven, and the figures are one day behind.${run && said ? ` ${said}` : ""}`)}</p></header>
     <div class="grid">${tile({ key: "desk-extra", title: "Coin demand from America", href: extraHref(), label, size: "wide", at: [1, 1], phone: [2, run ? 3 : 2], cls: "da-over dx-tile", right: run ? `<span class="mono">end of ${dShort(d.through)}</span>` : "", body }).replace(/--w:\d+;--h:\d+/, `--w:12;--h:${run ? 3 : 2}`)}</div></section>`;
@@ -68,9 +71,10 @@ const line = (t) => `<p class="pv-line">${esc(t)}</p>`;
 const facts = (rows) => `<dl class="pv-facts">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
 
 function overview(box, d, signal) {
-  const c = courseOf(d), said = stateOf(d), n = (side) => d.positions.filter((p) => p.side === side).length;
+  const now = nowOf(d), c = courseOf(d), said = stateOf(d), n = (side) => d.positions.filter((p) => p.side === side).length;
   box.innerHTML = `${said ? `<p class="pv-line dk-note">${esc(said)}</p>` : ""}${figStrip("dx-f", [
-    { k: "Value", v: fUsd(d.equity), s: `started with ${fUsd(d.initial)}` },
+    { k: `Value, end of ${dShort(d.through)}`, v: fUsd(d.equity), s: `started with ${fUsd(d.initial)}` },
+    ...(now ? [{ k: "Now, estimated", v: fUsd(now.equity), s: `${esc(whenText(now.time))}, ${Math.round(now.live * 100)}% of the money at prices of now` }] : []),
     { k: "Last day", v: fSgnPct(d.last_day, 2), klass: tone(d.last_day), s: `${fUsdSg(d.last_day_usd)} on ${dShort(d.through)}` },
     { k: "Since the start", v: fSgnPct(d.ret, 2), klass: tone(d.ret), s: `${fUsdSg(d.equity - d.initial)} since ${dShort(d.start)}` },
     { k: "Long", v: fUsd(d.long), s: `${n("long")} coins` }, { k: "Short", v: fUsd(d.short_), s: `${n("short")} coins` },
@@ -78,7 +82,7 @@ function overview(box, d, signal) {
   ], "k3")}
     ${card("What to expect", line(TEXT.proof) + line(TEXT.faded))}
     <section class="rs-card dk-course"><div class="dk-chart"></div>${line("Nothing before the start is filled in. The rule aims at no market exposure, so there is no benchmark.")}</section>
-    ${card("The depot", facts([["Money", esc(TEXT.apart)], ["Rule", esc(TEXT.rule)], ["Figures of", `${esc(whenText(d.asof))}. ${esc(TEXT.behind)}`], ["Trades", d.n_trades.toLocaleString("en-US")], ["Funding", `${received(d.funding)}, of it provisional: ${received(d.funding_provisional)}. ${esc(fundingText(d))}`]]), { cls: "dk-rule" })}`;
+    ${card("The depot", facts([["Money", esc(TEXT.apart)], ["Rule", esc(TEXT.rule)], ["Figures of", `${esc(whenText(d.asof))}. ${esc(TEXT.behind)}`], ...(now ? [["Estimate", esc(TEXT.now)]] : []), ["Trades", d.n_trades.toLocaleString("en-US")], ["Funding", `${received(d.funding)}, of it provisional: ${received(d.funding_provisional)}. ${esc(fundingText(d))}`]]), { cls: "dk-rule" })}`;
   returnChart($(".dk-chart", box), { x: c.dates, signal, label: "Return since the start", none: "The chart appears after the second day.", lines: [{ name: "Extra depot", values: c.value, color: "var(--text)", width: 2 }] });
 }
 

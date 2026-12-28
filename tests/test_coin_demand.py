@@ -2,6 +2,7 @@
 late runs, corrected funding, and what may leave the private repository. All numbers made up."""
 
 import copy
+import datetime as dt
 import functools
 import io
 import json
@@ -500,5 +501,48 @@ def test_the_public_repository_holds_no_table():
 
 def test_nothing_reads_the_live_interface():
     for f in (ROOT / "quantdesk/coin_demand").glob("*.py"):
-        assert "fapi" not in f.read_text() and "api.binance" not in f.read_text()
+        text = f.read_text()
+        if f.name == "publish.py":      # its public address for market data, for the estimate only
+            text = text.replace(publish.SPOT, "").replace("data-api.binance.vision", "")
+        assert "fapi" not in text and "api.binance" not in text
     assert "fapi" not in json.dumps(CFG["fetch"])
+
+
+HELD = {"asof": GOOD["asof"], "positions": [
+    {"base": "A", "unit": 1.0, "qty": 40.0, "price": 125.0},
+    {"base": "PEPE", "unit": 1000.0, "qty": -500.0, "price": 8.0},
+    {"base": "NOSPOT", "unit": 1.0, "qty": -10.0, "price": 100.0}]}
+
+
+def test_the_value_of_now_is_an_estimate_from_what_has_a_price():
+    now = dt.datetime(2026, 3, 2, 14, 7, tzinfo=dt.UTC)
+    spot = {"AUSDT": 126.0, "PEPEUSDT": 0.00784}
+    e = publish.estimate(GOOD, HELD, lambda: spot, now)
+    # 40 x 1 up, 500 x 0.16 up on the short side; the coin without a pair stands still
+    assert e == {"equity": 10130.5, "ret": 0.01305, "time": "2026-03-02T14:07:00Z", "live": 0.9}
+    other = {**spot, "PEPEUSDT": 7.84}                     # another coin of that name: left alone
+    assert publish.estimate(GOOD, HELD, lambda: other, now)["live"] == 0.5
+    assert publish.estimate(GOOD, HELD, lambda: {"PEPEUSDT": 0.00784}, now) is None   # below half
+
+    def never():
+        raise AssertionError("asked for prices")
+
+    assert publish.estimate(GOOD, {**HELD, "asof": "2026-02-01T00:00:00Z"}, never, now) is None
+    assert publish.estimate({"status": "waiting"}, HELD, never, now) is None
+
+
+def test_without_prices_the_closed_day_stands_and_no_price_gets_out(tmp_path, capsys):
+    private, out = tmp_path / "private", tmp_path / "out"
+    (private / "coin_demand").mkdir(parents=True)
+    (private / "coin_demand/book.json").write_text(json.dumps(GOOD))
+    (private / "coin_demand/positions.json").write_text(json.dumps(HELD))
+
+    def down():
+        raise OSError("no answer")
+
+    assert "without an estimate" in publish.take(private, out, down)
+    assert json.loads((out / "desk_extra.json").read_text()) == GOOD
+    said = publish.take(private, out, lambda: {"AUSDT": 126.0, "PEPEUSDT": 0.00784})
+    text = (out / "desk_extra.json").read_text()
+    assert "with an estimate" in said and set(json.loads(text)) == set(GOOD) | {"estimate"}
+    assert not any(x in text + said for x in ("125.0", "126.0", "0.00784", "qty"))
