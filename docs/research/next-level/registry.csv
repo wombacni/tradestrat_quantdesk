@@ -6387,3 +6387,131 @@ timestamp,team,candidate,hypothesis_id,params,dataset,period,purpose,result_shar
 2026-12-28T11:19:09Z,lead session 28 Dec 2026,x_futures_eight_signals,books,"{""book"": ""trend+neutral7 (half each) band 0.5""}",ext/futures_proxies,2013-01-01:2021-12-31,dev,0.4216,net
 2026-12-28T11:19:09Z,lead session 28 Dec 2026,x_futures_eight_signals,books,"{""book"": ""all8 band 0""}",ext/futures_proxies,2013-01-01:2021-12-31,dev,0.3395,net
 2026-12-28T11:19:09Z,lead session 28 Dec 2026,x_futures_eight_signals,books,"{""book"": ""all8 band 0.5""}",ext/futures_proxies,2013-01-01:2021-12-31,dev,0.3182,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""BTC"", ""cost_x"": 0, ""variant"": ""always""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,1.110000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""BTC"", ""cost_x"": 0, ""variant"": ""rich""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.940000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""BTC"", ""cost_x"": 0, ""variant"": ""trend_off""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,1.000000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""BTC"", ""cost_x"": 0, ""variant"": ""cheap_buy""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.810000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""ETH"", ""cost_x"": 0, ""variant"": ""always""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.350000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""ETH"", ""cost_x"": 0, ""variant"": ""rich""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.360000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""ETH"", ""cost_x"": 0, ""variant"": ""trend_off""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.330000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""ETH"", ""cost_x"": 0, ""variant"": ""cheap_buy""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.220000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""both"", ""cost_x"": 0, ""variant"": ""always""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.770000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""both"", ""cost_x"": 0, ""variant"": ""rich""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.700000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""both"", ""cost_x"": 0, ""variant"": ""trend_off""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.710000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""both"", ""cost_x"": 0, ""variant"": ""cheap_buy""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.570000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""BTC"", ""cost_x"": 1, ""variant"": ""always""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.640000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""BTC"", ""cost_x"": 1, ""variant"": ""rich""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.510000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""BTC"", ""cost_x"": 1, ""variant"": ""trend_off""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.550000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""BTC"", ""cost_x"": 1, ""variant"": ""cheap_buy""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.270000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""ETH"", ""cost_x"": 1, ""variant"": ""always""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,-0.040000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""ETH"", ""cost_x"": 1, ""variant"": ""rich""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,-0.030000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""ETH"", ""cost_x"": 1, ""variant"": ""trend_off""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,-0.050000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""ETH"", ""cost_x"": 1, ""variant"": ""cheap_buy""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,-0.340000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""both"", ""cost_x"": 1, ""variant"": ""always""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.310000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""both"", ""cost_x"": 1, ""variant"": ""rich""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.270000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""both"", ""cost_x"": 1, ""variant"": ""trend_off""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.260000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""both"", ""cost_x"": 1, ""variant"": ""cheap_buy""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,-0.010000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""BTC"", ""cost_x"": 2, ""variant"": ""always""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.200000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""BTC"", ""cost_x"": 2, ""variant"": ""rich""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.100000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""BTC"", ""cost_x"": 2, ""variant"": ""trend_off""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,0.130000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""BTC"", ""cost_x"": 2, ""variant"": ""cheap_buy""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,-0.250000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""ETH"", ""cost_x"": 2, ""variant"": ""always""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,-0.420000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""ETH"", ""cost_x"": 2, ""variant"": ""rich""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,-0.400000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""ETH"", ""cost_x"": 2, ""variant"": ""trend_off""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,-0.420000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""ETH"", ""cost_x"": 2, ""variant"": ""cheap_buy""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,-0.890000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""both"", ""cost_x"": 2, ""variant"": ""always""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,-0.130000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""both"", ""cost_x"": 2, ""variant"": ""rich""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,-0.150000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""both"", ""cost_x"": 2, ""variant"": ""trend_off""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,-0.160000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_variance,short variance,"{""coin"": ""both"", ""cost_x"": 2, ""variant"": ""cheap_buy""}",ext/deribit_dvol,2021-03-25:2024-12-31,dev,-0.580000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 1, ""days"": 3, ""enter"": 0.1}",ext/bybit_perps,2021-01-02:2024-12-31,dev,-2.692000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 2, ""days"": 3, ""enter"": 0.1}",ext/bybit_perps,2021-01-02:2024-12-31,dev,-9.486000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 1, ""days"": 3, ""enter"": 0.15}",ext/bybit_perps,2021-01-02:2024-12-31,dev,-0.697000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 2, ""days"": 3, ""enter"": 0.15}",ext/bybit_perps,2021-01-02:2024-12-31,dev,-6.093000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 1, ""days"": 3, ""enter"": 0.3}",ext/bybit_perps,2021-01-02:2024-12-31,dev,2.837000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 2, ""days"": 3, ""enter"": 0.3}",ext/bybit_perps,2021-01-02:2024-12-31,dev,-1.728000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 1, ""days"": 7, ""enter"": 0.1}",ext/bybit_perps,2021-01-02:2024-12-31,dev,0.546000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 2, ""days"": 7, ""enter"": 0.1}",ext/bybit_perps,2021-01-02:2024-12-31,dev,-2.797000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 1, ""days"": 7, ""enter"": 0.15}",ext/bybit_perps,2021-01-02:2024-12-31,dev,2.411000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 2, ""days"": 7, ""enter"": 0.15}",ext/bybit_perps,2021-01-02:2024-12-31,dev,-1.781000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 1, ""days"": 7, ""enter"": 0.3}",ext/bybit_perps,2021-01-02:2024-12-31,dev,3.963000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 2, ""days"": 7, ""enter"": 0.3}",ext/bybit_perps,2021-01-02:2024-12-31,dev,1.541000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 1, ""days"": 14, ""enter"": 0.1}",ext/bybit_perps,2021-01-02:2024-12-31,dev,1.748000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 2, ""days"": 14, ""enter"": 0.1}",ext/bybit_perps,2021-01-02:2024-12-31,dev,-0.723000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 1, ""days"": 14, ""enter"": 0.15}",ext/bybit_perps,2021-01-02:2024-12-31,dev,2.790000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 2, ""days"": 14, ""enter"": 0.15}",ext/bybit_perps,2021-01-02:2024-12-31,dev,0.643000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 1, ""days"": 14, ""enter"": 0.3}",ext/bybit_perps,2021-01-02:2024-12-31,dev,3.867000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,Binance against Bybit,"{""cost_x"": 2, ""days"": 14, ""enter"": 0.3}",ext/bybit_perps,2021-01-02:2024-12-31,dev,2.360000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 7, ""enter"": 0.15, ""probe"": ""base""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,2.111000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 7, ""enter"": 0.15, ""probe"": ""double fee""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,-1.030000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 7, ""enter"": 0.15, ""probe"": ""one more day late""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,1.886000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 7, ""enter"": 0.15, ""probe"": ""maker 2 bp""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,4.144000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 7, ""enter"": 0.15, ""probe"": ""over 20m a day""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,1.989000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 7, ""enter"": 0.15, ""probe"": ""over 50m a day""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,1.149000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 7, ""enter"": 0.3, ""probe"": ""base""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,3.801000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 7, ""enter"": 0.3, ""probe"": ""double fee""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,1.999000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 7, ""enter"": 0.3, ""probe"": ""one more day late""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,3.478000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 7, ""enter"": 0.3, ""probe"": ""maker 2 bp""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,4.859000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 7, ""enter"": 0.3, ""probe"": ""over 20m a day""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,2.736000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 7, ""enter"": 0.3, ""probe"": ""over 50m a day""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,1.957000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 14, ""enter"": 0.3, ""probe"": ""base""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,3.737000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 14, ""enter"": 0.3, ""probe"": ""double fee""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,2.622000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 14, ""enter"": 0.3, ""probe"": ""one more day late""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,3.972000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 14, ""enter"": 0.3, ""probe"": ""maker 2 bp""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,4.384000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 14, ""enter"": 0.3, ""probe"": ""over 20m a day""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,3.001000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,x_coin_venues,probe,"{""days"": 14, ""enter"": 0.3, ""probe"": ""over 50m a day""}",ext/bybit_perps,2021-01-02:2024-12-31,dev,2.254000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,engine of three legs,"{""book"": ""engine""}",ext/crypto_archive; ext/bybit_perps,2021-01-02:2024-12-31,dev,1.982000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,engine of three legs,"{""book"": ""double costs""}",ext/crypto_archive; ext/bybit_perps,2021-01-02:2024-12-31,dev,1.232000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,engine of three legs,"{""book"": ""a day later""}",ext/crypto_archive; ext/bybit_perps,2021-01-02:2024-12-31,dev,1.901000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,engine of three legs,"{""book"": ""only between exchanges""}",ext/crypto_archive; ext/bybit_perps,2021-01-02:2024-12-31,dev,0.943000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,engine of three legs,"{""book"": ""only spot against perpetual""}",ext/crypto_archive; ext/bybit_perps,2021-01-02:2024-12-31,dev,4.103000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,engine of three legs,"{""book"": ""enter 5%""}",ext/crypto_archive; ext/bybit_perps,2021-01-02:2024-12-31,dev,1.679000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,engine of three legs,"{""book"": ""enter 20%""}",ext/crypto_archive; ext/bybit_perps,2021-01-02:2024-12-31,dev,3.293000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,engine of three legs,"{""book"": ""signal 7""}",ext/crypto_archive; ext/bybit_perps,2021-01-02:2024-12-31,dev,0.860000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,engine of three legs,"{""book"": ""signal 28""}",ext/crypto_archive; ext/bybit_perps,2021-01-02:2024-12-31,dev,3.233000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,engine of three legs,"{""book"": ""hold 14""}",ext/crypto_archive; ext/bybit_perps,2021-01-02:2024-12-31,dev,3.296000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,engine of three legs,"{""book"": ""hold 60""}",ext/crypto_archive; ext/bybit_perps,2021-01-02:2024-12-31,dev,1.450000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,engine of three legs,"{""book"": ""between, double""}",ext/crypto_archive; ext/bybit_perps,2021-01-02:2024-12-31,dev,-0.463000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions,"{""score"": ""kr_premium"", ""speed"": ""daily""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,0.180000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions,"{""score"": ""kr_premium"", ""speed"": ""slow""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,0.510000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions,"{""score"": ""kr_share"", ""speed"": ""daily""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,-0.230000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions,"{""score"": ""kr_share"", ""speed"": ""slow""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,-0.330000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions,"{""score"": ""us_premium"", ""speed"": ""daily""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,0.590000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions,"{""score"": ""us_premium"", ""speed"": ""slow""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,0.920000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions,"{""score"": ""us_share"", ""speed"": ""daily""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,1.360000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions,"{""score"": ""us_share"", ""speed"": ""slow""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,1.570000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions,"{""score"": ""ALL4"", ""speed"": ""daily""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,1.290000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions,"{""score"": ""ALL4"", ""speed"": ""slow""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,1.350000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,older signals on the same coins,"{""score"": ""funding""}",ext/crypto_archive,2021-04-01:2024-12-29,dev,1.200000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,older signals on the same coins,"{""score"": ""mom""}",ext/crypto_archive,2021-04-01:2024-12-29,dev,0.220000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,older signals on the same coins,"{""score"": ""lowvol""}",ext/crypto_archive,2021-04-01:2024-12-29,dev,-0.020000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,older signals on the same coins,"{""score"": ""max""}",ext/crypto_archive,2021-04-01:2024-12-29,dev,-0.500000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,older signals on the same coins,"{""score"": ""crowd""}",ext/crypto_archive,2021-04-01:2024-12-29,dev,0.210000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,older signals on the same coins,"{""score"": ""top""}",ext/crypto_archive,2021-04-01:2024-12-29,dev,0.100000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,older signals on the same coins,"{""score"": ""oi""}",ext/crypto_archive,2021-04-01:2024-12-29,dev,-0.460000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,older signals on the same coins,"{""score"": ""flow""}",ext/crypto_archive,2021-04-01:2024-12-29,dev,1.010000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,older signals on the same coins,"{""score"": ""ALL8""}",ext/crypto_archive,2021-04-01:2024-12-29,dev,1.000000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,older signals on the same coins,"{""score"": ""rev1""}",ext/crypto_archive,2021-04-01:2024-12-29,dev,-0.600000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,older signals on the same coins,"{""score"": ""mom7""}",ext/crypto_archive,2021-04-01:2024-12-29,dev,-0.190000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,older signals on the same coins,"{""score"": ""volume_jump""}",ext/crypto_archive,2021-04-01:2024-12-29,dev,-0.350000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions probe,"{""probe"": ""a day later"", ""score"": ""ALL4""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,1.160000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions probe,"{""probe"": ""top 30 coins"", ""score"": ""ALL4""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,1.280000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions probe,"{""probe"": ""coins 31-60"", ""score"": ""ALL4""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,1.090000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions probe,"{""probe"": ""moves capped at 15%"", ""score"": ""ALL4""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,1.980000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions probe,"{""probe"": ""without Bitcoin, Ether"", ""score"": ""ALL4""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,1.350000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions probe,"{""probe"": ""without best 10 days"", ""score"": ""ALL4""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,0.870000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions probe,"{""probe"": ""a day later"", ""score"": ""us_share""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,1.550000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions probe,"{""probe"": ""top 30 coins"", ""score"": ""us_share""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,0.430000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions probe,"{""probe"": ""coins 31-60"", ""score"": ""us_share""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,0.900000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions probe,"{""probe"": ""moves capped at 15%"", ""score"": ""us_share""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,1.610000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions probe,"{""probe"": ""without Bitcoin, Ether"", ""score"": ""us_share""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,1.620000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,regions probe,"{""probe"": ""without best 10 days"", ""score"": ""us_share""}",ext/upbit_daily; ext/coinbase_daily,2021-04-01:2024-12-29,dev,0.990000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,final books,"{""book"": ""regions""}",as the plan,2021-04-01:2024-12-29,dev,1.232000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,final books,"{""book"": ""America""}",as the plan,2021-04-01:2024-12-29,dev,1.568000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,final books,"{""book"": ""Korea""}",as the plan,2021-04-01:2024-12-29,dev,0.067000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,final books,"{""book"": ""us_share""}",as the plan,2021-04-01:2024-12-29,dev,1.366000,net
+2026-12-28T12:50:29Z,lead session 28 Dec 2026,coin_premia,final books,"{""book"": ""carry""}",as the plan,2021-04-01:2024-12-29,dev,3.161000,net
+2026-12-28T13:03:21Z,lead session 28 Dec 2026,coin_premia,final books,"{""book"": ""regions""}",as the plan,2025-01-01:2026-12-21,locked,0.614000,net
+2026-12-28T13:03:21Z,lead session 28 Dec 2026,coin_premia,final books,"{""book"": ""America""}",as the plan,2025-01-01:2026-12-21,locked,1.071000,net
+2026-12-28T13:03:21Z,lead session 28 Dec 2026,coin_premia,final books,"{""book"": ""Korea""}",as the plan,2025-01-01:2026-12-21,locked,-0.670000,net
+2026-12-28T13:03:21Z,lead session 28 Dec 2026,coin_premia,final books,"{""book"": ""us_share""}",as the plan,2025-01-01:2026-12-21,locked,0.413000,net
+2026-12-28T13:03:21Z,lead session 28 Dec 2026,coin_premia,final books,"{""book"": ""carry""}",as the plan,2025-01-01:2026-12-21,locked,-1.077000,net

@@ -1,0 +1,79 @@
+# Two premia on coins that need no view on the market (second search of 28 Dec 2026, on the owner's request of that day).
+# Written BEFORE any return was computed. Nearest entries: co01 (spot against perpetual on one exchange), co32 (dated
+# futures), VO01 to VO11 (volatility of US shares), idea_w2_01. New here: implied volatility of coins; funding between exchanges.
+periods:
+  dev: ["2021-03-24", "2024-12-31"]
+  locked: ["2025-01-01", "2026-12-24"]     # not downloaded for these two sources before a frozen plan
+variance:
+  reason: >
+    Holders of coins and miners buy options against crashes, private buyers buy calls as lottery tickets; whoever sells
+    variance carries the crash (Bollerslev, Tauchen, Zhou 2009; Carr, Wu 2009 for shares; Alexander, Imeraj 2021 for Bitcoin).
+  source: Deribit DVOL (30-day implied volatility, built like the VIX), hourly closes of the perpetuals on Binance
+  form: >
+    each day one thirtieth of a 30-day short variance position, held to its end; marked every day at the DVOL of the day for
+    the days left (flat curve, an approximation); realised variance from daily returns at 00:00 UTC
+  days: 30
+  cost_vol_points: 2.5                     # fee 0.3, half-spread 0.8, daily hedge at 6 bp about 0.9, wings 0.5; double: 5
+  size: vega proportional to 1 / DVOL      # equal risk in calm and wild times
+  variants:                                # all are shown; the first is the headline
+    always: sold every day
+    rich: only when DVOL of the day before is above the forecast of realised volatility (mean of 1, 7, 30 days) plus cost
+    trend_off: only when the coin's 7-day move the day before is above minus one weekly deviation
+    cheap_buy: rich, and bought (same cost) when DVOL is below the forecast less cost
+venues:
+  reason: >
+    Funding is set by the traders of each exchange; money moves slowly between them, because margin is posted twice and an
+    exchange can fail. The holder of both sides is paid for that.
+  source: Binance and Bybit, funding of 8 hours (4 or 1 for some coins), closes of the perpetuals at 00:00 UTC
+  form: >
+    long the perpetual with the lower funding, short the same coin on the other exchange, equal dollars; gains are funding
+    received less paid plus the change of the price gap
+  fee_bp_side: 5
+  half_spread_bp: {binance: 1.5, bybit: 2.0}   # assumption; four sides a round trip, about 27 bp; double shown
+  universe: {least_usd_day: 5000000, median_days: 30}   # on both exchanges
+  signal_days: 7                           # mean difference of funding, known at 00:00, traded a day later (lag 1)
+  enter_apr: 0.15                          # difference a year at which a pair is opened
+  exit_apr: 0.03
+  most_a_coin: 0.10                        # of the money in the book; money: one dollar of margin for one dollar long and one short
+  grid: {signal_days: [3, 7, 14], enter_apr: [0.10, 0.15, 0.30]}
+regions:                                   # written before any price of the two exchanges was fetched, 28 Dec 2026
+  reason: >
+    Korean private traders can hardly move money in or out, so their excitement shows as a price above the rest of the world
+    and as volume; it fades later (Makarov, Schoar 2020). Large American buyers trade on Coinbase; what they pay above the
+    world price is demand that is not finished in a day. Each is measured coin against coin, so the won, the dollar and the
+    tether drop out.
+  source: Upbit (KRW pairs) and Coinbase (USD pairs), daily candles of 00:00 UTC, against the perpetual on Binance
+  signals:                                 # signs fixed
+    kr_premium: minus the coin's price gap on Upbit less the median gap of the day, mean of 7 days
+    kr_share: minus the log of Upbit's volume over Binance's, 7 days against the 60 days before
+    us_premium: plus the coin's price gap on Coinbase less the median gap of the day, mean of 3 days
+    us_share: plus the log of Coinbase's volume over Binance's, 7 days against the 60 days before
+  book: as `crypto` in neutral.yaml (60 most traded perpetuals, no net money, no net beta, 5 bp and half-spread, funding);
+    a coin without a pair on that exchange gets no score
+  least_names: 20
+  headline: equal weight of the four
+engine:                                    # written before its first run, 28 Dec 2026; after the look at `venues`
+  reason: as `venues`, plus the demand for borrowed coins (co01); one book takes the best paid pair of each coin
+  legs: spot on Binance (long only), perpetual on Binance, perpetual on Bybit
+  choose: >
+    each day, for each coin, the pair with the highest expected gain a year on its money: mean funding of `signal_days`,
+    short leg less long leg, less the round trip spread over `hold_days`; an open pair is swapped only for one that is
+    better by its own closing cost too, and closed when its funding falls below `exit_apr`
+  signal_days: 14
+  hold_days: 30                            # over which a round trip is written off when choosing
+  enter_net_apr: 0.10                      # expected gain a year on the money, after that, over T-bills
+  exit_apr: 0.03
+  money: {spot_leg: 1.0, perp_leg: 0.3333}  # dollars of capital for a dollar of the leg (perpetuals at three times)
+  most_a_coin: 0.10                        # of the capital
+  fee_bp: {spot: 10, binance: 5, bybit: 5.5}
+  bybit_spread_over_binance: 1.33          # assumption, times the measured half-spread of Binance
+  idle: T-bill rate; margin and spot earn nothing
+final:                                     # as they go into the plan `coin_premia` (28 Dec 2026, before any 2025 figure of them)
+  regions: {score: equal weight of the four signals, rate: 0.2, band: 0.5, sizing: as `final` in neutral.yaml (15% volatility)}
+  carry:
+    pairs: spot on Binance long, perpetual on Binance short
+    settings: as `engine`
+    spot_half_spread_over_perp: 1.1        # measured median 1.01 in 2021 to 2024, 1.11 in 2024
+check_kraken:                              # fixed on 28 Dec 2026 before the read had printed its verdicts; description, no claim
+  question: does the demand of dollar buyers show on a second exchange, Kraken, with the unchanged rule of `America`?
+  source: ext/crypto, Kraken daily bars (USD pairs)
