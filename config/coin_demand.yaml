@@ -5,7 +5,7 @@
 
 # The UTC day the depot goes live. It buys the position the rule holds at 00:00 UTC of that day, at 01:00 UTC. A day before
 # the last one of the tables is refused, and so is a change once the depot has begun. Null: the tables are kept, no depot.
-start: "2026-12-29"
+start: "2026-12-28"
 
 name: "Coin demand from America"
 initial: 10000
