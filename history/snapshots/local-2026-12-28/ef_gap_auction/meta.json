@@ -1,0 +1,20 @@
+{
+ "command": "python scripts/research_record.py ef_gap_auction",
+ "data_source": "ext/alpaca_auctions (official opening and closing auctions), ext/alpaca_minutes (pre-market prices), ext/alpaca_daily, ext/us_panel, ext/databento crosses (second source), ext/sec_fundamentals (results)",
+ "run_date": "2026-12-28",
+ "universe": "US stocks, S&P 1500 and Nasdaq-100 members of the day, dead companies included",
+ "candidate": "ef_gap_auction",
+ "known_biases": [
+  "Up to 1.7 times the account for some hours of the day. Fully paid it is half of the return and half of the loss: -6.1% a year, largest loss 29%.",
+  "The cost of an order in the opening auction is assumed (7.3 bp a round trip); the lead is not above zero without it either."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/ef_gap_auction.md",
+ "result": "docs/research/next-level/results/ef_gap_auction/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

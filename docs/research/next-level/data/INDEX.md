@@ -37,6 +37,7 @@ Verdict: *good* = passed the section 7 checks, use as described; *limits* = usab
 | [sec_13f](sec_13f.md) | 13F institutional holdings | 2013 to 2026 | limits: stale by 45 days, third-party build | same |
 | [us_smid_universe](us_smid_universe.md) | Russell 1000 and 2000, S&P 400 and 600 members by quarter | 2015-12 to 2026-06 | limits: quarter ends, reconstructed before 2019-09, local use | same |
 | [alpaca_daily](alpaca_daily.md) | daily bars of 5,620 US names, dead ones included | 2016 to 2026-12 | limits: flagged closes, personal use, no delisting returns | same |
+| [alpaca_auctions](alpaca_auctions.md) | official opening and closing auction prices of S&P 1500 and Nasdaq-100 members | 2017-01-03 to 2021-12-31 | limits: personal use, never in git; no second source for the NYSE; six names lack December 2021 | loaded and checked |
 | [us_panel](us_panel.md) | **checked panel of the two above: returns, members, delisting returns by reason; the way to read them** | 2016 to 2026-12 | ready, limits in the sheet | same |
 | [de_midcaps](de_midcaps.md) | MDAX and SDAX members as of date, daily bars where free | see sheet, bars to 2026-12 | **do not use for any test** while dead names lack prices | same |
 | [index_changes_zenodo](index_changes_zenodo.md) | index constituent changes | to early 2023 | usable with limits (owner's ruling, 24 Dec 2026): checked from 2007 only; local use only | none |

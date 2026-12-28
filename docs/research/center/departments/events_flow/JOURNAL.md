@@ -2,18 +2,18 @@
 
 ## Resume here
 
-Round `events_flow-r01`, 28 Dec 2026, stage `testing`. Round page: `rounds/events_flow-r01.md`.
-- **Card 2 `ef_results_fall_short`: finished, dropped** by the hurdle fixed before the run. Result and skeptic on the round page, entry `entries/ef_results_fall_short.yaml`, card `tested`.
-- **Card 1 `ef_gap_auction`: plan, code and checks of the prints are ready; waiting for the head to read and freeze.** No return of an event was computed.
-  - Plan: `docs/research/next-level/prereg/ef_gap_auction.md` (the freeze tool parses it). Settings: `config/research/ef_gap_auction.yaml`, `ef_gap_auction_build.yaml`. Code: `scripts/research/center/events_flow/gap_*.py`, 35 tests, note `notes/events_flow-r01_gap_build.md`.
-  - Checks: `gap_run.py checks` done, results in the store `nl_results/center/ef_gap_auction/`; `over40.csv` has a verdict for all 50 rows (keep).
-  - The head decides: the missed 2% bar (plan, section 4). Odds 48 to 49 of 100 at the expected size.
-  - **Next after the freeze:** `gap_run.py run` once (quant), result page with the coin-toss sentence first, skeptic on the result, checker recomputes from the plan alone.
+Round `events_flow-r01` is handed in for `result_review` (29 Dec 2026). Nothing runs. Round page: `rounds/events_flow-r01.md`.
+- `ef_results_fall_short`: dropped, entered by the head.
+- `ef_gap_auction`: AGAINST. Result page `docs/research/next-level/results/ef_gap_auction/RESULT.md`, draft entry `entries/ef_gap_auction.yaml`, draft record `entries/ef_gap_auction_record.yaml.txt`, daily series in the store. 2022 on not opened.
+- For the head: entry, record, `config/datasets.yaml` for `alpaca_auctions`, register rows, feedback on the round page.
+- Next round: see "What the next round should do" on the round page.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 29 Dec 2026, lead: ef_gap_auction run once, attacked, recomputed; result page, entry, record draft written; round handed in.
+- 28 Dec 2026, 23:18 UTC, head: ef_gap_auction frozen; lead: run ordered from the quant.
 - 28 Dec 2026, lead: readings answered (section 9), auctions checked, rules of the official print and of soundness replaced twice on the evidence of sizes, plan section 4 rewritten.
 - 28 Dec 2026, lead: plan of card 1 written, attacked, repaired; expected money corrected from 15% to about 7% a year; one signed figure of the data check named.
 - 28 Dec 2026, lead: card 2 run, attacked, dropped, entry drafted; loader of the auctions checked and handed to the head.

@@ -55,6 +55,16 @@ records:
     caveats:
       - "Three collapses of 2022 carry nearly all of the gain; without them 1.7% a year."
       - "2024 lost money, which ended the test. 2020, 2021, 2025 and 2026 were not opened for this rule."
+  ef_gap_auction:
+    name: "Orders in the opening auction against an overnight move"
+    files: [center/ef_gap_auction/daily_plan.csv]
+    columns: {ret: net, ret_2x: net_2x, ret_gross: gross}
+    split: ["2017-02-01", "2021-12-31", null, null]
+    check: [-1.06, null]
+    benchmark: SPY
+    caveats:
+      - "Up to 1.7 times the account for some hours of the day. Fully paid it is half of the return and half of the loss: -6.1% a year, largest loss 29%."
+      - "The cost of an order in the opening auction is assumed (7.3 bp a round trip); the lead is not above zero without it either."
   ml_coin_week_rank:
     name: "Coins ranked a week ahead, long and short"
     maker: coin_week

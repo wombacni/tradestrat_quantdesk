@@ -10,8 +10,8 @@
 
 ## Current direction
 
-**Round 1 (head, 28 December 2026; owner's word: focus on finding new, profitable strategies, high return, swing accepted).** A rule of **many short, independent bets** in mid-sized and small US stocks: something happens (a filing, a burst of volume, a gap), the price goes on or comes back over hours to a few days, and thousands
-of cases decide whether it pays after costs. Slow books of few names cannot be decided with the years at hand; this can. Minute bars and daily bars of S&P 400 and 600 members with dead names run from 2016, and **2022 on is unread** for them. His paper books are no subject.
+**After round 1 (head, 29 December 2026):** the owner looks for new, profitable strategies with a high return, swing accepted. The opening of large and mid-sized US stocks is closed in every form (`ef_gap_auction`, `ef_results_fall_short`). Next are **forced sellers over weeks** (point 2 below), with the smallest effect the sample can show written down first,
+the scatter taken from the event's own kind of cases. Minute and daily bars of S&P 400 and 600 members with dead names run from 2016; 2022 on is unread for them. His paper books are no subject.
 
 Then:
 

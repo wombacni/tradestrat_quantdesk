@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Orders in the opening auction against an overnight move (29 Dec 2026):** no gain before costs and a loss in every year from 2017 to 2021 (-12.2% a year in the plan's form, -6.1% fully paid); 2022 on stays unread. `docs/research/next-level/results/ef_gap_auction/RESULT.md`.
 - **Coins ranked a week ahead by learning models (29 Dec 2026):** long the best fifth, short the worst made 40.3% a year with a largest loss of 24% in 2022 to 2024, on paper and at 1.85 times the money; with forced closing of single shorts 14.6%. Most of it is a set of signals that failed later. Four of nine hurdles missed; a version with fully paid positions follows on the owner's wish. `docs/research/next-level/results/ml_coin_week_rank/RESULT.md`.
 - **Shorting coins after a deep fall (29 Dec 2026):** 7.0% a year after costs in 2022 to 2024 with a largest loss of 10%, but three collapses of 2022 made nearly all of it and 2024 lost 4.7%; stopped as fixed beforehand, 2025 and 2026 stay unread. `docs/research/next-level/results/cr_fall_goes_on/RESULT.md`.
 - **Shorting stocks after a crash on results, with an order the short-sale rule allows (28 Dec 2026):** 31 bp a signal were left after costs in 2017 to 2021 instead of 65, because the stocks that fell most got away; below the hurdle of 50 fixed beforehand, dropped. `docs/research/center/departments/events_flow/rounds/events_flow-r01.md`.

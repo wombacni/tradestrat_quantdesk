@@ -53,6 +53,7 @@ def saved(spec: dict) -> pd.DataFrame:
 
 def _part(path: Path, spec: dict) -> pd.DataFrame:
     d = pd.read_csv(path) if path.suffix == ".csv" else pd.read_parquet(path)
+    d = d.rename(columns=spec.get("columns", {}))
     pick = spec.get("pick")
     if isinstance(pick, dict):
         if pick.get("cell") == "average" and "average" not in set(d["cell"]):

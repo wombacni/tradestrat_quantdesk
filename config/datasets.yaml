@@ -16,6 +16,8 @@ datasets:
     files: ["ext/sec_fundamentals/raw/ZipLime__company-fundamentals/**/*.parquet"]
   alpaca_minutes:
     files: ["ext/alpaca_minutes/bars/*/*.parquet", "ext/alpaca_minutes/*.parquet"]
+  alpaca_auctions:             # opening and closing auctions 2017 to 2021 (events_flow-r01)
+    files: ["ext/alpaca_auctions/raw/*.parquet"]
   databento:
     files: ["ext/databento/**/*.parquet"]
   us_stocks_delisted:
