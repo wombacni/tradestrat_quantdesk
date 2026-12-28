@@ -2,6 +2,7 @@
 import { initInfo } from "./util.js";
 import { initShell } from "./shell.js";
 import { startRouter } from "./router.js";
+import { initFresh } from "./fresh.js";
 import { initSwipe } from "./swipe.js";
 import { initTickers } from "./tickers.js";
 import { initDesk } from "./desk.js";
@@ -59,3 +60,4 @@ initDeskAccount();
 initPaperViews(); // before the book view, which takes every other #/paper/<x>
 initBook();
 startRouter();
+initFresh();

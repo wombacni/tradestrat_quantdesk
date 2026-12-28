@@ -804,3 +804,8 @@ as far as both are seen. `ask` is for picking several in a row: a small button i
 
 **Tables on a phone.** `table({ fold })` in `lab-kit.js` puts the lesser columns in small type under the main ones, so
 that nothing scrolls sideways; wider screens show every column as before.
+
+## New figures on an open page
+
+`site/assets/fresh.js` asks every four minutes, and when the reader comes back to the tab, for `desk_account.json` (else `market.json`). When its `generated` has changed, the board on screen is drawn again where it stands (`router.refresh`), the others when they are next
+shown, and an open view of the paper accounts keeps its place and tab. It waits while a finger moves, a key is pressed, something is typed or selected, and does nothing in a hidden tab. Other open views keep their figures until they are opened again.

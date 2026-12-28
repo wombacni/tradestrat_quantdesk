@@ -14,6 +14,9 @@ export const getJSON = (p) => (cache[p] ??= fetch(p, { cache: "no-cache" })
   })
   .catch((e) => { delete cache[p]; throw e; }));
 
+/** Ask for everything again from now on (fresh.js). */
+export const forgetJSON = () => { for (const p of Object.keys(cache)) delete cache[p]; };
+
 export const pct = (v, d = 1) => (v == null ? "–" : `${(v * 100).toFixed(d)}%`);
 export const sgnPct = (v, d = 1) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(d)}%`);
 export const num = (v, d = 2) => (v == null ? "–" : v.toFixed(d));

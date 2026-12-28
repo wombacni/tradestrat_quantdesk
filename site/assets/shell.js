@@ -35,7 +35,7 @@ export function setNav(id) {
 }
 
 /** The time of the newest data; "Synthetic data" stays in sight under it. */
-async function initWhen() {
+export async function initWhen() {
   const el = $("#when");
   let m;
   try { m = await loadMarket(); } catch { el.textContent = "No data"; return; }

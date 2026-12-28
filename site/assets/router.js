@@ -204,10 +204,10 @@ function showBoard(id, animate) {
 }
 const stagger = (root) => root.querySelectorAll(".tile, .lead").forEach((el, i) => el.style.setProperty("--i", Math.min(i, 14)));
 
-async function renderBoard(id) {
+async function renderBoard(id, { keep = false } = {}) {
   const b = boards.get(id);
   b.done = true;
-  b.root.innerHTML = "";
+  if (!keep) b.root.innerHTML = ""; // drawn again with new figures, the old ones stay until the new are there
   try {
     await b.def.render(b.root);
     mountViz(b.root);
@@ -216,6 +216,27 @@ async function renderBoard(id) {
     console.error(e);
     b.root.innerHTML = failed("Could not load this board.");
   }
+}
+
+/** New data are there (fresh.js): the board on screen is drawn again where it stands, the others when they are
+    next shown. An open view of the paper accounts too, at its place; any other view keeps its figures until it
+    is opened again, so that nothing the reader set there is lost. */
+export async function refresh() {
+  const y = scrollY;
+  boards.forEach((b, id) => {
+    if (!b.root || id === S.b) return;
+    b.done = false;
+    delete b.wrap.dataset.drawn;
+  });
+  const b = boards.get(S.b);
+  if (b?.root) {
+    b.root.style.minHeight = `${b.root.offsetHeight}px`;
+    await renderBoard(S.b, { keep: true });
+    b.root.style.minHeight = "";
+    if (scrollY !== y) scrollTo(0, y);
+  }
+  const top = S.s[S.s.length - 1];
+  if (top && current?.hash === top && /^#\/paper\/(?!compare|desk\/trade)/.test(top)) renderView(top, { keep: true, title: document.getElementById("ptitle")?.textContent || "" });
 }
 
 // ------------------------------------------------------------------ views
@@ -236,7 +257,8 @@ function stopView() {
   current = null;
 }
 
-function renderView(hash, { dir = 0, title = "", growing = false } = {}) {
+function renderView(hash, { dir = 0, title = "", growing = false, keep = false } = {}) {
+  const stay = keep ? panelScroll() : 0;
   stopView();
   const found = findView(hash);
   const el = panelContent({ dir, canBack: S.s.length > 1, title });
@@ -260,7 +282,7 @@ function renderView(hash, { dir = 0, title = "", growing = false } = {}) {
     },
     missing: (message) => { if (here()) missing(message); },
   };
-  const back = dir < 0 ? depthScroll[S.s.length] : 0;
+  const back = keep ? stay : dir < 0 ? depthScroll[S.s.length] : 0;
   const fail = (e) => {
     if (ctrl.signal.aborted) return;
     console.error(e);

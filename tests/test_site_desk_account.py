@@ -72,7 +72,8 @@ def test_the_back_end_reads_what_the_form_sends(tmp_path, symbol, kind, side, us
     assert q["title"] == [f"Desk trade: {side} {name} {amount}"]
     assert q["body"] == [f"symbol: {name}\nkind: {kind}\nside: {side}\nusd: {amount}"]
     order = parse_order(q["body"][0], "7", "2026-12-28T10:00:00Z")
-    assert [order[k] for k in ("symbol", "kind", "side", "usd")] == [name, kind, side, amount]
+    kept = name.replace(".", "-") if kind == "stock" else name       # one name for a share class
+    assert [order[k] for k in ("symbol", "kind", "side", "usd")] == [kept, kind, side, amount]
 
 
 def test_a_wrong_entry_says_why(tmp_path):
