@@ -1,0 +1,95 @@
+diff -ru a/config/research/crypto_engine2_stage2.yaml b/config/research/crypto_engine2_stage2.yaml
+--- a/config/research/crypto_engine2_stage2.yaml	2026-12-28 02:52:26
++++ b/config/research/crypto_engine2_stage2.yaml	2026-12-28 02:52:26
+@@ -29,7 +29,7 @@
+ 
+ tests:
+   forecast: [D1, D2, D3, D4, Z, P]
+-  money: [M1, M2, M3, M4]
++  money: [M1, M2, M4]                          # M3 went after the noise check: under momentum it led its pauses
+ won: {points: 0.03, years: 4, classes: 2, busiest: 3}
+ 
+ # The owner's second round of marks (tier i). Fixed before his file is read.
+diff -ru a/docs/research/next-level/prereg/crypto_engine2.md b/docs/research/next-level/prereg/crypto_engine2.md
+--- a/docs/research/next-level/prereg/crypto_engine2.md	2026-12-28 02:52:26
++++ b/docs/research/next-level/prereg/crypto_engine2.md	2026-12-28 02:52:26
+@@ -34,7 +34,7 @@
+   - "symmetrical triangles do so (his model case): not shown if neither D3 nor D4 is won"
+   - "strong zones turn the price: not shown if Z is not won"
+   - "buyers' pressure inside a pattern tells the side: not shown if P is not won"
+-  - "it pays: not shown if none of M1 to M4 passes"
++  - "it pays: not shown if none of M1, M2 and M4 passes"
+ ---
+ # crypto_engine2, stage 2: what may a reading aid say?
+ 
+@@ -119,7 +119,7 @@
+ - *Described beside, without a verdict:* the mirror image (after a rise), the rival reading (strong, loud coins with a pattern fall whichever way they came), each family, the share of breaks.
+ - *Left out of the draft:* a model on the context, wedges against their slope, and the owner's own eye. The last because his marks are used for no forecast (ruling).
+ 
+-## 5. Tier (iii): does it pay? Four tests, fixed here
++## 5. Tier (iii): does it pay? Three tests, fixed here
+ 
+ Held 10 bars, long only, against the other coins of the size class.
+ 
+@@ -127,9 +127,10 @@
+ |---|---|---|
+ | **M1** | bought at the upward break of a continuation pattern after a strong, loud *rise* | a plain close above the highest price of 20 bars, no such signal within three bars |
+ | **M2** | bought at the upward break of a pattern the books expect upward, gauge above zero | the same |
+-| **M3** | *left out:* a coin with a continuation pattern after a strong, loud *fall* is sold for 20 bars and its class held instead. The only way to trade his example without selling short. Two round trips | the same for its nearest pauses without a pattern |
+ | **M4** | bought when the price comes down to a strong zone | the same at the random levels |
+ 
++*M3, leaving coins out after a loud fall, was dropped after the noise check (section 7).*
++
+ - **Both readings:** against the class (e1) and net of the market (eb). For each: above zero after costs, *and* above the comparison before costs. So trading less, or in cheaper coins, is no gain (lesson 24). The largest of the four p counts.
+ - A test that holds goes to its **book** and passes only if that book pays: section 6.
+ 
+@@ -138,9 +139,9 @@
+ - **Unit:** the week. It counts with its cases, at most ten.
+ - **p:** the larger of two. Weeks drawn anew in blocks of four, 10,000 times, cases and comparisons together. And a placebo: the word "pattern" dealt among an event and its pauses; else the cases dealt among themselves; for money a random coin of the same class at the same moment.
+ - Below 100 cases or 30 weeks, in the cases or in a comparison: p = 1, still counted.
+-- **One false-discovery set at 10% over all ten tests.** A money test must be in the set of the four as well, so that a find about shapes cannot let it in.
++- **One false-discovery set at 10% over all nine tests.** A money test must be in the set of the three as well, so that a find about shapes cannot let it in.
+ - **Won, tier (ii):** in the set; at least three points above *each* comparison; the sign of the quoted one (D: pauses; Z: random levels; P: the usual share) in four of five years, in two of three size classes, and without the three weeks that hold most cases.
+-- **Passes, tier (iii):** in both sets; the same signs, also without the best year and against coins of like volatility; ahead of the comparison after costs too. Then the book, long only, live signals at equal weight, a twentieth each at most (M3: all coins without those left out, against all coins, both after costs):
++- **Passes, tier (iii):** in both sets; the same signs, also without the best year and against coins of like volatility; ahead of the comparison after costs too. Then the book, long only, live signals at equal weight, a twentieth each at most:
+   daily gain over the same size classes with a 95% interval above zero, and alpha with t of at least 2 on four simple books, before and after costs. Beside it: return a year in money, at double costs, largest loss, share of the best month.
+ - Other words: *in the set, not steady*; *pattern without a tradable gain*; *too few cases*; *open*. "Open" is reported as "not shown", with the smallest effect that would have been seen.
+ 
+@@ -154,7 +155,7 @@
+ | 40 without an effect | nothing leads to anything |
+ | the same 40, dear spreads | half of the coins cost 60 bp a side, all four times as much after a wide bar, when plain breaks come |
+ | 12 with momentum | prices go on by themselves in the direction of the last 30 bars (six markets) or 60 (six). After an impulse everything goes on, **pattern or not** |
+-| 5 for each planted effect | D1: 8 points; Z: about 5 points above the levels beside the zone; P: 12 points between the thirds; M1 to M3 together and M4 alone: 100 bp after every signal. Planted into the prices while the market is read |
++| 5 for each planted effect | D1: 8 points; Z: about 5 points above the levels beside the zone; P: 12 points between the thirds; M1 and M2 together and M4 alone: 100 bp after every signal. Planted into the prices while the market is read |
+ | curves of power | effects of many sizes put into the outcomes of the 40, five times each |
+ 
+ **Rules, fixed before it ran. It fails, and nothing is frozen or run, if**
+@@ -231,7 +232,6 @@
+ | P | not looked at. `crypto_engine`: breaks after net buying against net selling -10 bp, p 0.45 |
+ | M1 | breaks with a strong, loud rise: +45 bp (± 38) before, +18 (± 38) after costs, 996 trades |
+ | M2 | not looked at. The parent: no gain on breaks of clean patterns |
+-| M3 | sold after a strong, loud fall and a break downward: -16 bp (± 18) before costs, 598 trades |
+ | M4 | not looked at |
+ 
+ Small differences to the figures above are expected: Bitcoin's months without fees are out, weeks are capped at ten cases, and the pauses are drawn more densely.
+@@ -247,7 +247,7 @@
+ 
+ **Size and time, measured.** Counting all cases on real data: 3 minutes with eight processes, 4.9 GB in the largest one. The run reads the coins' bars three times (real, dealt twice): about 10 to 15 minutes, an estimate. The noise check took 3 hours 25 minutes with other work on the machine (8 processes, 2.9 GB in the largest).
+ 
+-**Trials.** Ten tests, register purpose `dev`, one row each and one for each book. Line `crypto`, parent `crypto_engine`.
++**Trials.** Nine tests, register purpose `dev`, one row each and one for each book. Line `crypto`, parent `crypto_engine`.
+ **Code.** `scripts/nl/tests_crypto_engine2/run_engine2.py` and the modules it names; numbers: `config/research/crypto_engine2_stage2.yaml`. The run refuses without a frozen plan, a complete and passed noise check of the same code and settings, the data version above, the marks, and an empty result folder.
+ 
+ ## Rulings, 27 December 2026, by the lead
+diff -ru a/scripts/nl/tests_crypto_engine2/noise2.py b/scripts/nl/tests_crypto_engine2/noise2.py
+--- a/scripts/nl/tests_crypto_engine2/noise2.py	2026-12-28 02:52:26
++++ b/scripts/nl/tests_crypto_engine2/noise2.py	2026-12-28 02:52:26
+@@ -30,7 +30,7 @@
+ from .stage2 import CAL, MONEY, TESTS, code_state
+ 
+ KINDS = tuple(CAL["markets"])
+-AIM = {"go_on": "D1", "zone": "Z", "pressure": "P", "money": MONEY[:3], "support": "M4"}
++AIM = {"go_on": "D1", "zone": "Z", "pressure": "P", "money": ("M1", "M2"), "support": "M4"}
+ # a push at a zone would move the break of a pattern seen before it: these are read apart
+ ZONES_ONLY = ("zone", "support")
+ CURVE = {"go_on": ("D1", "D2", "D3", "D4"), "go_on_down": ("D1", "D2", "D3", "D4"),
