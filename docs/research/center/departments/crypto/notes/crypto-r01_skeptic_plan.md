@@ -146,3 +146,47 @@ By the words, 2021 and 2024 would have had no verdict. State "coins with a candl
 - Right (C): 5.4% (1.9) on 66 coin-days, 9.3% with the five collapses, seven of 12, 21 points (a median). Error 4.4 to 4.6%, seen from 11.5 to 12%; a true 10% found in 67 to 70, 5% in 28 to 29, 2% in 11 of 100 cases. The box says 4.4 to 4.5%, 11%, 70, 27, 11: within rounding.
 - **Too kind (C):** "about ten years" to see 5% with new notices alone holds only if the yardstick were known exactly (8.6 years). With its error of 1.5% it takes about 20 years, with 1.9% about 80. More notices do not make the yardstick better.
 - The conclusion stands: not to be frozen.
+
+# Market filter, plan
+
+28 December 2026, before the screen's first figure. Script `skeptic/filter_plan.py`, days to 31 December 2024. **C** computed, **R** read. I computed sizes, betas, costs and deviations of the parent's positions and the dates of the states; **no return of a filtered book, of a side that is cut, or of a bet with its sign.**
+
+## Must fix
+
+**1. The filter raises the risk; the owner asked for less.** (C) `America` holds on average 0.41 long and 0.41 short, net about zero. Cutting half of one side opens a net position of 0.20 in coins that swing 91% a year: about 17 points of deviation a year, against about 12 for the parent. If the two are unrelated the main form swings about 21%, not 12, and at equal volatility only about 58% of
+the demand book is left. *Mend:* "The filter does not lower the risk of the book: it swaps a book without a market position for one with a bet of about 0.2 of the money; deviation and largest loss in plain size stand first in the table."
+
+**2. TREND BET swallows nearly everything, NOT DECIDED is nearly out of reach.** (R, C) After NO USE the main form is always ahead of 1, and an interval that includes zero is what a small sample gives anyway. From the deviations above a lead of about 1.2 in the Sharpe ratio is the smallest seen at 80% power (over 3.75 years; about 22 points a year in plain size). So a missing proof would be printed as a finding.
+"Over 2 means over both" also leaves open what holds if the lead beats one bet and not the other. *Mend:* "A TREND BET WITH ANOTHER NAME: the interval of the lead over 1 lies above zero and the lead over at least one of the two bets is zero or below. NOT DECIDED: everything else." Power is to be computed on the difference of the two series **each at the same volatility**, as the lead is one of Sharpe ratios.
+
+**3. "The filter must lose if the choice works" is not exact.** (C) The formula holds before costs. With costs:
+- The filter saves half the trading of the side in the way, 0.8 points a year at 5 bp (1.4 at 10, 3.3 at 25); parent plus bet pays that and the bet's own 0.2 to 0.4 (0.4 to 0.6; 0.9 to 1.5). So the filter starts **about 1.1 points a year ahead** at 5 bp, 1.9 at 10, 4.4 at 25, without any market skill.
+- The beta of the cut side is 0.94, not one: a small error against the filter in both states.
+- *Mend:* "The arithmetic holds before costs and at a beta of one (measured 0.94); the comparison with 2 is shown before costs as well, and a lead over 2 that exists only after costs counts as saved trading, not as a use of the filter. Parent and bet are traded as one position a coin."
+
+**4. The bet is defined wrongly by a small piece.** (R) "The filter's net position" contains the parent's own net position (0.018 on average, 0.12 at most), which parent plus bet would hold twice. *Mend:* "The bet is the filter's net position less the parent's."
+
+**5. The 90% intervals are too narrow.** (C) State A had 13 phases to 2024, four of them of six days or fewer, so about nine real ones; the bootstrap treats the span as some 23 blocks. On made-up differences with these phases the interval holds the true value in 84 of 100 cases, in 76 if each phase has its own drift (20 points a year). Blocks of 180 days are no better (81, 73). *Mend:*
+"The percentiles are widened on made-up series with the phases of state A until the interval holds the true value in 90 of 100 cases; that is done before the first figure." And: "A phase shorter than ten days belongs to the one before it", else "without the best phase" depends on flickers.
+
+**6. State E can look ahead, by a table that lies ready.** (R) `returns()` runs from the fill of the day to the fill of the next, and `books.parquet`, `market`, is shifted a day forward. *Mend:* "E is built from returns close to close up to 00:00 of the day of the decision, over the coins that were in the universe the day before."
+
+**7. Two comparisons decide nothing, and one is empty.** (R) A book held smaller by one constant ratio has the parent's Sharpe ratio, and at equal volatility it **is** the parent: comparison 3 can only speak in plain size about money and largest loss. Comparison 4, what the owner could simply do instead, stands in no reading: BETTER could be printed while half and half is better. *Mend:* "BETTER also needs a Sharpe ratio above that of comparison 4;
+comparison 3 is shown in plain size only."
+
+## Small print two programmers would do differently
+
+- Equal averages count as falling; days without a Bitcoin close keep the last state.
+- The spot table in the store (`coin_premia/dev/spot_close.parquet`) begins on 2 June 2020, not in August 2017: read the archive's own files. Its labels fit: a row is the close of 00:00 of that date (gap to the perpetual 0.05%, a day off 1.4%).
+- "The middle" is the median of the twenty leads, each over its own bets, not the lead of a median book.
+- D in the middle cuts both sides: its net bet is zero while the book is smaller; "its own 2" is then the full parent.
+- Coin trend on record: mean of four parts, at 5 bp only; the 10 and 25 bp columns need it rebuilt or left empty.
+- "In points" (BETTER, last condition): plain size.
+
+## Attacks that failed
+
+- **State and fill:** closes of 00:00 known at the decision, filled at 01:00, no look-ahead in A to D.
+- **Cutting the finished positions** instead of the scores is clean and leaves the parent as recorded.
+- **Funding** follows the same formula as price, if the mean coin's is charged coin by coin.
+
+**Verdict: run after repairs 1 to 7. Expect NOT DECIDED or NO USE; BETTER needs a lead larger than almost any honest rule has.**

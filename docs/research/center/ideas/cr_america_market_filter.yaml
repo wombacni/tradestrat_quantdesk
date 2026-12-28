@@ -1,0 +1,21 @@
+id: cr_america_market_filter
+department: crypto
+title: Less long in a falling market and less short in a rising one, on the book of American coin demand
+thesis: >-
+  The owner's idea. The finished positions of `America` stay; while Bitcoin's 20-day EMA is below its 200-day EMA the longs are cut to a share m, while it is above the shorts are. Falls and rises of coins last for months, so
+  the side that fights the market should lose less.
+who_pays: >-
+  For the market part the payers of any trend rule: late sellers and late buyers. For the book itself nothing new. Cutting the longs also cuts what they gain over other coins.
+source: The owner, 28 December 2026, from looking at Bitcoin's chart; no publication read
+nearest: [coin_premia, coin_neutral, crypto_trend, crypto_map]
+new: >-
+  No test has put a market state on a book that is long and short in coins. crypto_map (family R) and crypto_trend used states on coins held long. The coin trend (coin_neutral) already trades the same information.
+data: >-
+  Panel of perpetuals, Coinbase candles, Bitcoin spot from Binance. April 2021 to December 2024 decides; 2025 and 2026 are seen data for this book and decide nothing. The evidence is the number of market phases, a handful;
+  smallest visible lead on the round page.
+status: tested
+decision: >-
+  Approved on the owner's wish and run on 28 December 2026: no use. None of the 36 forms has a better ratio of return to risk than the unchanged book, in either period; the largest
+  loss more than doubled in the main form. A view on the market stands better beside the book than inside it.
+kb: coin_america_market_filter
+date: 2026-12-28

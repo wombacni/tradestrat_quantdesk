@@ -1,0 +1,187 @@
+cr_america_market_filter, 2025-01-01 to 2026-12-21: SEEN DATA, DECIDES NOTHING
+parent without a filter at 5 bp: Sharpe 1.07, on record 1.07
+parent without a filter at 10 bp: Sharpe 0.81, on record 0.81
+Bitcoin on Binance from 2017-08-18 to 2026-12-24, longest hole 0 days; universe 60 coins a day
+
+The 36 forms: percent a year; 'vol 1' = scaled to the parent's volatility; leads are differences of Sharpe ratios (over 3 the same as over 1, a smaller book has the same ratio); points a year less 1 and less 2 in plain size
+                      return    vol  Sharpe   loss  turnover  return, vol 1  loss, vol 1  over 1 parent  over 2 mean coin  over 2 Bitcoin  over 4 half trend  points less 1 parent  points less 2 mean coin  points less 2 Bitcoin
+A 0% keep, m 0.75      11.98  14.57    0.82  -9.90     55.22           9.90        -8.18          -0.25              0.08           -0.24              -0.53                 -0.92                     0.40                  -2.79
+A 0% keep, m 0.5       11.05  21.42    0.52 -14.50     48.29           6.21        -8.15          -0.56              0.07           -0.43              -0.83                 -1.85                     0.80                  -5.58
+A 0% keep, m 0.25      10.11  29.74    0.34 -26.26     41.39           4.09       -10.63          -0.73              0.06           -0.49              -1.01                 -2.79                     1.20                  -8.35
+A 0% keep, m 0.0        9.17  38.60    0.24 -38.97     34.52           2.86       -12.15          -0.83              0.05           -0.50              -1.11                 -3.73                     1.62                 -11.13
+A 3% keep, m 0.75      10.17  14.38    0.71  -9.90     55.08           8.52        -8.29          -0.36              0.14           -0.29              -0.64                 -2.73                     1.42                  -3.60
+A 3% keep, m 0.5        7.43  21.21    0.35 -14.77     47.92           4.22        -8.39          -0.72              0.15           -0.49              -1.00                 -5.47                     2.84                  -7.19
+A 3% keep, m 0.25       4.69  29.56    0.16 -28.00     40.80           1.91       -11.40          -0.91              0.15           -0.54              -1.19                 -8.21                     4.26                 -10.77
+A 3% keep, m 0.0        1.95  38.45    0.05 -41.27     33.68           0.61       -12.92          -1.02              0.14           -0.55              -1.30                -10.95                     5.70                 -14.35
+A 3% neutral, m 0.75   14.06  14.33    0.98  -9.90     55.79          11.81        -8.32          -0.09              0.21           -0.21              -0.37                  1.16                     2.35                  -2.35
+A 3% neutral, m 0.5    15.20  20.66    0.74 -13.90     49.36           8.86        -8.10          -0.34              0.26           -0.42              -0.61                  2.30                     4.69                  -4.70
+A 3% neutral, m 0.25   16.34  28.46    0.57 -17.92     42.97           6.91        -7.58          -0.50              0.27           -0.51              -0.78                  3.44                     7.04                  -7.04
+A 3% neutral, m 0.0    17.48  36.79    0.48 -27.24     36.59           5.72        -8.91          -0.60              0.27           -0.54              -0.88                  4.58                     9.40                  -9.38
+A 4% keep, m 0.75      12.55  14.43    0.87  -9.90     54.98          10.48        -8.26          -0.20              0.12           -0.24              -0.48                 -0.35                     1.07                  -2.77
+A 4% keep, m 0.5       12.20  21.26    0.57 -16.63     47.66           6.91        -9.42          -0.50              0.13           -0.44              -0.78                 -0.70                     2.14                  -5.53
+A 4% keep, m 0.25      11.84  29.60    0.40 -24.03     40.35           4.82        -9.77          -0.67              0.13           -0.51              -0.95                 -1.06                     3.22                  -8.28
+A 4% keep, m 0.0       11.48  38.48    0.30 -32.12     33.04           3.59       -10.05          -0.77              0.12           -0.53              -1.05                 -1.42                     4.31                 -11.02
+A 4% neutral, m 0.75   12.38  14.25    0.87 -11.21     56.16          10.46        -9.47          -0.20              0.21           -0.26              -0.48                 -0.52                     2.49                  -3.23
+A 4% neutral, m 0.5    11.84  20.37    0.58 -14.83     50.20           7.00        -8.76          -0.49              0.27           -0.48              -0.77                 -1.06                     4.98                  -6.46
+A 4% neutral, m 0.25   11.30  27.95    0.40 -18.92     44.27           4.87        -8.15          -0.67              0.28           -0.58              -0.95                 -1.60                     7.47                  -9.68
+A 4% neutral, m 0.0    10.75  36.08    0.30 -28.75     38.36           3.59        -9.59          -0.77              0.28           -0.61              -1.05                 -2.15                     9.97                 -12.90
+A 5% keep, m 0.75      11.11  14.41    0.77 -11.38     55.01           9.28        -9.51          -0.30              0.10           -0.28              -0.58                 -1.79                     0.79                  -3.45
+A 5% keep, m 0.5        9.31  21.24    0.44 -19.85     47.68           5.28       -11.26          -0.63              0.10           -0.49              -0.91                 -3.59                     1.58                  -6.88
+A 5% keep, m 0.25       7.51  29.58    0.25 -28.85     40.35           3.06       -11.74          -0.82              0.09           -0.55              -1.10                 -5.39                     2.38                 -10.31
+A 5% keep, m 0.0        5.71  38.47    0.15 -38.55     33.03           1.79       -12.06          -0.92              0.09           -0.57              -1.20                 -7.19                     3.19                 -13.72
+A 5% neutral, m 0.75   12.50  14.17    0.88 -12.33     56.53          10.62       -10.48          -0.19              0.22           -0.24              -0.47                 -0.40                     2.57                  -2.88
+A 5% neutral, m 0.5    12.08  20.17    0.60 -17.74     50.83           7.21       -10.59          -0.47              0.28           -0.45              -0.75                 -0.82                     5.14                  -5.75
+A 5% neutral, m 0.25   11.66  27.63    0.42 -23.34     45.20           5.08       -10.17          -0.65              0.29           -0.54              -0.93                 -1.24                     7.72                  -8.62
+A 5% neutral, m 0.0    11.24  35.64    0.32 -30.19     39.58           3.80       -10.20          -0.76              0.29           -0.57              -1.04                 -1.66                    10.30                 -11.49
+B 0% keep, m 0.5       16.81  21.03    0.80 -17.24     50.98           9.62        -9.87          -0.27              0.30           -0.52              -0.55                  3.91                     5.49                  -6.50
+B 4% keep, m 0.5        9.93  21.41    0.46 -16.41     47.98           5.58        -9.23          -0.61              0.14           -0.58              -0.89                 -2.97                     2.47                  -8.65
+C 0% keep, m 0.5       10.94  21.21    0.52 -16.62     47.66           6.21        -9.44          -0.56              0.12           -0.46              -0.83                 -1.96                     1.88                  -6.15
+C 4% keep, m 0.5        4.07  21.14    0.19 -27.16     47.53           2.32       -15.46          -0.88              0.09           -0.60              -1.16                 -8.83                     1.76                  -9.75
+D 0% keep, m 0.5       10.80  19.78    0.55 -13.98     47.69           6.58        -8.51          -0.53              0.10           -0.50              -0.80                 -2.09                     1.18                  -7.05
+D 4% keep, m 0.5        6.21  19.80    0.31 -18.00     47.51           3.78       -10.94          -0.76              0.08           -0.51              -1.04                 -6.69                     1.16                  -7.54
+E 0% keep, m 0.5       15.49  21.47    0.72 -24.12     48.04           8.69       -13.52          -0.35              0.08           -0.56              -0.63                  2.59                     0.67                  -7.23
+E 4% keep, m 0.5       17.44  21.52    0.81 -22.49     47.67           9.76       -12.58          -0.26              0.11           -0.46              -0.54                  4.54                     1.15                  -5.08
+
+Middle of the 36 (each column by itself) and the best by Sharpe ratio (A 3% neutral, m 0.75)
+        return    vol  Sharpe   loss  turnover  return, vol 1  loss, vol 1  over 1 parent  over 2 mean coin  over 2 Bitcoin  over 4 half trend  points less 1 parent  points less 2 mean coin  points less 2 Bitcoin
+middle   11.27  21.33    0.50 -17.96     47.66           5.96        -9.68          -0.58              0.13           -0.50              -0.85                 -1.63                     2.48                  -7.12
+best     14.06  14.33    0.98  -9.90     55.79          11.81        -8.32          -0.09              0.21           -0.21              -0.37                  1.16                     2.35                  -2.35
+
+Main form and its comparisons
+                            return    vol  Sharpe   loss  turnover  return, vol 1  loss, vol 1
+main form A 4% keep, m 0.5   12.20  21.26    0.57 -16.63     47.66           6.91        -9.42
+1 parent                     12.90  12.04    1.07 -10.56     62.44          12.90       -10.56
+2 mean coin                  10.05  22.77    0.44 -14.30     65.62           5.32        -7.56
+2 Bitcoin                    17.73  17.48    1.01 -16.34     64.07          12.21       -11.26
+3 smaller                     9.67   9.03    1.07  -7.92     46.81            NaN          NaN
+4 half trend                 11.88   8.79    1.35  -7.94       NaN          16.26       -10.87
+
+Leads of the main form in Sharpe ratio, with 90% interval (both arms times 1.58, from made-up series with these phases, 17% noise and 20% drift of a phase a year); before costs: without fees and spread
+              lead   low  high  before costs  points a year  points before costs
+1 parent     -0.50 -2.20  1.12         -0.69          -0.70                -1.66
+2 mean coin   0.13 -0.28  0.56          0.09           2.14                 0.95
+2 Bitcoin    -0.44 -1.44  0.49         -0.53          -5.53                -6.58
+3 smaller    -0.50 -2.20  1.12           NaN           2.53                  NaN
+4 half trend -0.78 -2.52  1.04           NaN           0.32                  NaN
+
+Main form by market phase, points
+                 from          to    state  days  less 1 parent  less 2 mean coin  less 2 Bitcoin  less 1 parent, vol 1  less 2 mean coin, vol 1  less 2 Bitcoin, vol 1
+A 4% keep                                                                                                                                                              
+1          2025-01-01  2025-11-16   rising   320         -12.06             -0.81          -13.21                -17.40                     0.03                 -10.60
+2          2025-11-17  2026-09-04  falling   292           9.50              4.13            3.54                  7.56                     2.35                   1.89
+3          2026-09-05  2026-11-17   rising    74          -5.02             -1.61            1.04                 -4.25                    -0.92                   0.93
+4          2026-11-18  2026-12-21  falling    34           6.19              2.51           -2.29                  2.28                     1.67                  -2.68
+
+All phases; without the best; without the two best
+                           all  without the best  without the two best
+less 1 parent            -1.39            -10.89                -17.08
+less 2 mean coin          4.23              0.10                 -2.42
+less 2 Bitcoin          -10.91            -14.45                -15.49
+less 1 parent, vol 1    -11.82            -19.38                -21.65
+less 2 mean coin, vol 1   3.14              0.79                 -0.88
+less 2 Bitcoin, vol 1   -10.46            -12.35                -13.28
+
+By year, points
+      main form A 4% keep, m 0.5  1 parent  2 mean coin  2 Bitcoin  3 smaller  4 half trend
+2025                        14.4      21.4         12.9       23.9       16.0           9.5
+2026                         9.7       4.1          6.9       11.1        3.1          13.9
+
+Points a month in rising and falling months of the mean coin
+                main form A 4% keep, m 0.5  1 parent  2 mean coin  2 Bitcoin  3 smaller  4 half trend  months
+mean coin fell                        1.28      1.79         0.86       2.31       1.34          1.43      16
+mean coin rose                        0.45     -0.39         0.76      -0.24      -0.29          0.06       8
+
+Fees a side (the half-spread comes on top; the coin trend is on record at 5 bp only)
+                                  return %  Sharpe  main form ahead by
+5 bp  main form A 4% keep, m 0.5     12.20    0.57                0.00
+      1 parent                       12.90    1.07               -0.50
+      2 mean coin                    10.05    0.44                0.13
+      2 Bitcoin                      17.73    1.01               -0.44
+      3 smaller                       9.67    1.07               -0.50
+      4 half trend                   11.88    1.35               -0.78
+10 bp main form A 4% keep, m 0.5      9.81    0.46                0.00
+      1 parent                        9.78    0.81               -0.35
+      2 mean coin                     6.77    0.30                0.16
+      2 Bitcoin                      14.52    0.83               -0.37
+      3 smaller                       7.33    0.81               -0.35
+25 bp main form A 4% keep, m 0.5      2.66    0.13                0.00
+      1 parent                        0.41    0.03                0.09
+      2 mean coin                    -3.07   -0.13                0.26
+      2 Bitcoin                       4.91    0.28               -0.16
+      3 smaller                       0.31    0.03                0.09
+
+Average net and gross money, share of the money
+                             net  net, rising  net, falling  gross
+main form A 4% keep, m 0.5 -0.00         0.22         -0.27   0.74
+1 parent                   -0.01        -0.01         -0.01   0.99
+2 mean coin                -0.00         0.22         -0.27   1.06
+2 Bitcoin                  -0.00         0.22         -0.27   1.21
+3 smaller                  -0.01        -0.01         -0.01   0.74
+
+State a day later: Sharpe 0.46; ahead of 1 parent -0.61, 2 mean coin +0.12, 2 Bitcoin -0.47, 3 smaller -0.61, 4 half trend -0.89
+
+Turns of state A 0% keep: days since, and percent from, the highest or lowest close since the change before
+          day       to  days since the turn  distance
+0  2025-03-22  falling                   59     -21.0
+1  2025-03-25   rising                    2       4.0
+2  2025-03-30  falling                    5      -6.0
+3  2025-04-24   rising                   15      23.0
+4  2025-11-08  falling                   32     -17.0
+5  2026-08-28   rising                   58      37.0
+6  2026-11-14  falling                   53     -21.0
+middle: {'falling': {'days since the turn': 42.5, 'distance': -19.0}, 'rising': {'days since the turn': 15.0, 'distance': 23.0}}
+
+Bitcoin alone (Bitstamp), state A 0% keep: the 28 days after a day in each state; overlapping windows
+          days  phases  share of days that went the state's way  mean next 28 days  middle next 28 days
+rising   360.0     4.0                                    0.403             -0.035               -0.024
+falling  333.0     4.0                                    0.432              0.000                0.010
+all      693.0     8.0                                    0.417             -0.018               -0.005
+
+Turns of state A 4% keep: days since, and percent from, the highest or lowest close since the change before
+          day       to  days since the turn  distance
+0  2025-11-17  falling                   41     -24.0
+1  2026-09-05   rising                   66      36.0
+2  2026-11-18  falling                   57     -25.0
+middle: {'falling': {'days since the turn': 49.0, 'distance': -24.5}, 'rising': {'days since the turn': 66.0, 'distance': 36.0}}
+
+Bitcoin alone (Bitstamp), state A 4% keep: the 28 days after a day in each state; overlapping windows
+          days  phases  share of days that went the state's way  mean next 28 days  middle next 28 days
+rising   394.0     2.0                                    0.419             -0.026               -0.019
+falling  299.0     2.0                                    0.435             -0.008                0.010
+all      693.0     4.0                                    0.426             -0.018               -0.005
+
+Every crossing of EMA 20 and EMA 200 on Bitcoin, 2017 to 2026-12-24 (Bitstamp to February 2018, then Binance); bands with KEEP
+           day       to  days to the next turned back in 30 days             3%  3% days later  3% price, %             4%  4% days later  4% price, %             5%  5% days later  5% price, %
+0   2018-03-18  falling              48.0                     no           seen            8.0          8.2           seen            9.0          4.0           seen           10.0         -0.4
+1   2018-05-05   rising              11.0                    yes        avoided            NaN          NaN        avoided            NaN          NaN        avoided            NaN          NaN
+2   2018-05-16  falling             331.0                     no  there already            NaN          NaN  there already            NaN          NaN  there already            NaN          NaN
+3   2019-04-12   rising             179.0                     no           seen            5.0          3.1           seen            7.0          4.8           seen            8.0          4.8
+4   2019-10-08  falling              24.0                    yes           seen           10.0         -1.5           seen           15.0         -2.1           seen           17.0         -9.5
+5   2019-11-01   rising              19.0                    yes           seen            6.0          2.2        avoided            NaN          NaN        avoided            NaN          NaN
+6   2019-11-20  falling              61.0                     no           seen            4.0        -10.1  there already            NaN          NaN  there already            NaN          NaN
+7   2020-01-20   rising              53.0                     no           seen            9.0          7.7           seen           10.0          6.9           seen           11.0          9.3
+8   2020-03-13  falling              53.0                     no           seen            1.0         16.2           seen            1.0         16.2           seen            1.0         16.2
+9   2020-05-05   rising             391.0                     no           seen            3.0         12.6           seen            3.0         12.6           seen            4.0         10.5
+10  2021-05-31  falling              69.0                     no           seen            4.0         10.1           seen            6.0         -0.4           seen            7.0          0.4
+11  2021-08-08   rising             135.0                     no           seen            3.0          2.3           seen            4.0          2.1           seen            5.0         -0.4
+12  2021-12-21  falling               6.0                    yes        avoided            NaN          NaN        avoided            NaN          NaN        avoided            NaN          NaN
+13  2021-12-27   rising               2.0                    yes        avoided            NaN          NaN        avoided            NaN          NaN        avoided            NaN          NaN
+14  2021-12-29  falling             395.0                     no           seen            8.0         -8.6           seen            9.0         -9.4           seen           10.0        -12.6
+15  2023-01-28   rising             213.0                     no           seen            5.0          2.9           seen            6.0          1.8           seen            8.0          1.1
+16  2023-08-29  falling               2.0                    yes        avoided            NaN          NaN        avoided            NaN          NaN        avoided            NaN          NaN
+17  2023-08-31   rising               1.0                    yes        avoided            NaN          NaN        avoided            NaN          NaN        avoided            NaN          NaN
+18  2023-09-01  falling              36.0                     no           seen           12.0         -0.4          never            NaN          NaN          never            NaN          NaN
+19  2023-10-07   rising             335.0                     no           seen           15.0          7.1  there already            NaN          NaN  there already            NaN          NaN
+20  2024-09-06  falling              15.0                    yes        avoided            NaN          NaN        avoided            NaN          NaN        avoided            NaN          NaN
+21  2024-09-21   rising             182.0                     no  there already            NaN          NaN  there already            NaN          NaN  there already            NaN          NaN
+22  2025-03-22  falling               3.0                    yes        avoided            NaN          NaN        avoided            NaN          NaN        avoided            NaN          NaN
+23  2025-03-25   rising               5.0                    yes        avoided            NaN          NaN        avoided            NaN          NaN        avoided            NaN          NaN
+24  2025-03-30  falling              25.0                    yes           seen           12.0         -3.7        avoided            NaN          NaN        avoided            NaN          NaN
+25  2025-04-24   rising             198.0                     no           seen            3.0          1.0  there already            NaN          NaN  there already            NaN          NaN
+26  2025-11-08  falling             293.0                     no           seen            8.0         -7.5           seen            9.0         -8.8           seen           10.0        -10.8
+27  2026-08-28   rising              78.0                     no           seen            6.0         -3.6           seen            8.0         -0.7           seen           10.0          0.1
+28  2026-11-14  falling               NaN                     no           seen            3.0         -5.0           seen            4.0         -4.9           seen            5.0         -7.7
+29 crossings, 11 turned back within 30 days, 18 did not
+   band 3%: avoided 8 of 11; of the 18 real turns seen later 16, there already 2, never 0; middle delay 5 days, middle price 7.3% away from the crossing (either way)
+   band 4%: avoided 10 of 11; of the 18 real turns seen later 12, there already 5, never 1; middle delay 6 days, middle price 4.9% away from the crossing (either way)
+   band 5%: avoided 10 of 11; of the 18 real turns seen later 12, there already 5, never 1; middle delay 8 days, middle price 6.2% away from the crossing (either way)

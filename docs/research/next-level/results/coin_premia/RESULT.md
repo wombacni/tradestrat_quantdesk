@@ -27,6 +27,7 @@
 - Over the next day 0.022 (t 4.8) became 0.001; over 20 days 0.061 became -0.002. Most of the fall came before the read: 2024 already had a third of 2021.
 - **Where the money of 2025-26 came from:** the short side made 34% a year, the long side lost 21%, in a market where the mean coin lost 69% a year (sum of daily returns). Sharpe ratio 3.0 on days the mean coin fell, -0.6 on days it rose; in 2021-24 2.6 and 1.0. Beta was zero (-0.01).
 - **Chance:** 60 random scores as slow as the real one, on the same coins, reached the result before funding and costs in 5% of the trials in 2025-26, in none in 2021-24.
+- **Which part faded, and what does not explain it:** [`crypto-r01`](../../../center/departments/crypto/rounds/crypto-r01.md) (`coin_america_fade`). The volume share alone, described in the plan but left out of this page until 28 December: 0.41 in the read, 5.8% a year, largest loss -21%. A market filter on the book was no use (`coin_america_market_filter`).
 - Read together: probably a real effect of 2021 to 2023 that is mostly gone. The fair expectation below is lowered to **0 to 0.6**.
 
 ## What stands behind `America` (description, rule unchanged)

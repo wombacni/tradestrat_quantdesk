@@ -4,11 +4,10 @@
 
 **Rule since gate 1 (head, 28 December 2026):** robots.txt and terms come before the first request to any site. Where use counts as consent, no request at all without the owner. Coinbase and Gemini were cleared by the owner on 28 December 2026 (private research, nothing committed). Not cleared: Binance.US (one refused request in this round), crypto.news (terms count access as consent; pages opened by the data engineer before that was noticed), all others.
 
-Round `crypto-r01`, stage `testing`, 28 December 2026. Gate 1: `cr_delisting_short` approved as a pre-registered test with the head's conditions a to h (card, and round page "Conditions of the test"); the two other cards rejected.
-**Prices of events in 2025 and 2026 stay closed until the head orders the read in writing.**
-Done: notices, events, power, skeptic on both plans. **`cr_delisting_short` is not put forward for the freeze: the read cannot decide it** (round page, "The skeptic"; box at the top of the draft plan). `coin_america_forward` is repaired (`docs/research/next-level/prereg/coin_america_forward.md`, `scripts/research/center/crypto/forward_ic.py`, `forward_fetch.py`).
-Draft entry `entries/coin_america_fade.yaml`. No event price was opened, no `rc-quant` was started.
-Next: the head decides on the delisting card and freezes the forward plan. If he wants the delisting read all the same: skeptic's points 1 to 6 first, then `rc-quant` with made-up events.
+Round `crypto-r01`, stage `testing`, 28 December 2026. Closed inside the round: `cr_delisting_short` rejected; `coin_america_forward` frozen (do not touch plan, settings, `forward_ic.py`, `forward_fetch.py`).
+**Done:** screen `cr_america_market_filter`: NO USE, recomputed (round page, entry `entries/coin_america_market_filter.yaml`). Card `cr_fall_goes_on` written, status `proposed`.
+Nothing runs. **Prices of 2025 and 2026 stay closed for `cr_fall_goes_on`; no return of a new form (2020, 2021, other depths, holds, the 18 sub-books) before the head approves.**
+Next, if approved: plan as a pre-registration, `rc-skeptic`, `rc-quant` with made-up markets, freeze and read by the head's order.
 
 ## Log
 
@@ -20,3 +19,5 @@ Newest first: date and time, who, what was done, where the files are, what comes
 - 28 Dec 2026, lead: gate 1 answered; list of ended spot pairs cut from the archive (names and dates only); collection of notices begun.
 - 28 Dec 2026, lead: parts of `America` in 2025 and 2026 found on record and entered; both plans drafted.
 - 28 Dec 2026, lead: skeptic's attack taken; delisting plan withdrawn before the freeze, forward plan repaired; report to the head.
+- 28 Dec 2026, lead: head's second decision; figures for `cr_fall_goes_on` begun; screen of the market filter planned.
+- 28 Dec 2026, lead: market filter run, recomputed and written down; card `cr_fall_goes_on` handed to the head.
