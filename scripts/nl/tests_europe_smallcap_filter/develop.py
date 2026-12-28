@@ -75,11 +75,12 @@ def figures(fund, whole, cash, form, a, z, bps=UNIT):
 def main():
     lines, dropped = series()
     print("dropped prints", {k: len(v) for k, v in dropped.items()})
-    rows, falls, known = [], [], {}
+    rows, falls, known = [], [], []
     for line, (fund, signal, cash) in lines.items():
-        if id(signal) not in known:  # the funds share one signal
-            known[id(signal)] = {f: rules.parts(signal, f) for f in FORMS}
-        shares = known[id(signal)]
+        shares = next((s for held, s in known if held is signal), None)  # one shared signal
+        if shares is None:
+            shares = {f: rules.parts(signal, f) for f in FORMS}
+            known.append((signal, shares))
         spans = [("2008", "2021"), ("2010", "2021"), ("2010", "2015"), ("2016", "2021")]
         if line.startswith("recon"):
             spans = [("2000", "2021"), ("2000", "2009"), *spans]

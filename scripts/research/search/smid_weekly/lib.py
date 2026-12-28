@@ -276,10 +276,12 @@ _BENCH: dict = {}
 
 def universe_book(d: Data, weeks: int, start: int) -> pd.Series:
     """Equal weight of all eligible stocks through the same machine, no cost."""
-    key = (id(d), weeks, start)
-    if key not in _BENCH:
-        _BENCH[key] = d.book(lambda t: d.ok[t].astype(float), weeks, start)["gross"].mean(axis=1)
-    return _BENCH[key]
+    for held, w, s, book in _BENCH.setdefault("books", []):  # the object itself is kept: no address as a key
+        if held is d and w == weeks and s == start:
+            return book
+    book = d.book(lambda t: d.ok[t].astype(float), weeks, start)["gross"].mean(axis=1)
+    _BENCH["books"].append((d, weeks, start, book))
+    return book
 
 
 def screen(d: Data, idea: str, variant: str, pick, weeks: int, start: int,
