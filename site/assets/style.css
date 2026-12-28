@@ -67,11 +67,12 @@ svg text.t { fill: var(--text); }
 .end { margin-left: auto; min-width: 0; }
 .when { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 12px; color: var(--sec); white-space: nowrap; }
 .nav { position: fixed; z-index: 20; left: 50%; bottom: calc(12px + var(--sb)); transform: translateX(-50%); width: min(420px, calc(100vw - 32px)); display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px; border-radius: 27px;
-  background: color-mix(in srgb, var(--raised) 86%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3); }
-.nav a { position: relative; z-index: 1; display: grid; place-items: center; height: 46px; border-radius: 23px; font-size: 14px; font-weight: 540; color: var(--sec); transition: color .2s; user-select: none; -webkit-user-select: none; }
-.nav a[aria-current="page"] { color: var(--bg); }
-.nav i { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: 23px; background: var(--text); transform: translateX(calc(var(--at, 0) * 100%)); transition: transform .36s var(--ease); }
-.sliding .nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--raised); } /* no blur over moving boards (swipe.js) */
+  background: var(--raised); } /* solid: a blur would have to go while boards move behind it, and the bar would flicker */
+.nav a { position: relative; display: grid; place-items: center; height: 46px; border-radius: 23px; font-size: 14px; font-weight: 540; color: var(--sec); transition: color .2s; user-select: none; -webkit-user-select: none; }
+.nav i { position: absolute; z-index: 1; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: 23px; background: var(--text); transform: translateX(calc(var(--at, 0) * 100%)); transition: transform .36s var(--ease); overflow: hidden; pointer-events: none; }
+/* the mark carries the names once more in its own ink and holds them in place while it moves: each letter changes colour where the edge passes */
+.nav i b { display: grid; grid-template-columns: repeat(4, 1fr); width: 400%; height: 100%; font-size: 14px; font-weight: 540; font-style: normal; color: var(--bg); transform: translateX(calc(var(--at, 0) * -25%)); transition: inherit; }
+.nav i span { display: grid; place-items: center; }
 .sliding .nav i { transition: none; }
 @media (max-width: 759px) { .w-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (min-width: 760px) { .w-short { display: none; } }
@@ -81,7 +82,7 @@ svg text.t { fill: var(--text); }
   .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
   .brand { justify-self: start; }
   .end { justify-self: end; }
-  .nav { position: relative; left: auto; bottom: auto; transform: none; width: 392px; background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 22px; }
+  .nav { position: relative; left: auto; bottom: auto; transform: none; width: 392px; background: var(--surface); border-radius: 22px; }
   .nav a { height: 36px; border-radius: 18px; }
   .nav i { border-radius: 18px; }
 }
