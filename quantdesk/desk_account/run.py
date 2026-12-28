@@ -1,10 +1,11 @@
 """``python -m quantdesk.desk_account.run --out site/data [--record]``: the desk account's run.
 
 Loads the last state, brings the books to now, writes ``desk_account.json`` for the site and keeps
-the state in ``data/cache``; ``--record`` (the close run) also writes it to ``history/desk/``,
-which is committed, without the day's course of prices (the repository is public). A lost cache
-costs nothing but that course: the next run makes up what is missing from the record. Simulated
-money: no broker is called with an order. The log names counts only.
+the state in ``data/desk_account``; ``--record`` (the close run) also writes it to
+``history/desk/``, which is committed, without prices (the repository is public). After a lost
+cache the next run makes up what is missing from the record; own trades since then are booked
+again at the price of that run. Simulated money: no broker is called with an order. The log names
+counts only.
 """
 
 from __future__ import annotations
@@ -29,8 +30,8 @@ log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "config" / "desk_account.yaml"
 RECORD = ROOT / "history" / "desk"
-CACHE = ROOT / "data" / "cache" / "desk_state"       # not in git, kept by GitHub's own cache
-COIN_BARS = ROOT / "data" / "cache" / "desk_coins"
+CACHE = ROOT / "data" / "desk_account" / "state"     # not in git, kept by GitHub's own cache
+COIN_BARS = ROOT / "data" / "desk_account" / "coins"
 ORDER_FIELDS = ("id", "time", "symbol", "kind", "side", "usd")
 SHOWN_TRADES = 300
 
@@ -58,7 +59,7 @@ def save_state(state: State, folder: Path, public: bool = False) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     d = state.dump()
     if public:
-        d |= {"prices": {}, "course": {}}
+        d |= {"prices": {}, "course": {}, "refs": {}, "last": {}}
     trades = d.pop("trades")
     with open(folder / "trades.csv", "w", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
@@ -86,6 +87,8 @@ def parse_order(text: str, number: str, time: str) -> dict:
     kind, side, usd = (got.get(k, "").lower() for k in ("kind", "side", "usd"))
     if not re.fullmatch(r"[A-Z0-9][A-Z0-9.\-]{0,14}", symbol):
         raise ValueError("the symbol is missing or not a ticker")
+    if kind == "stock":
+        symbol = paper.from_alpaca(symbol)                 # BRK.B and BRK-B are one share
     if kind not in ("stock", "coin"):
         raise ValueError("kind must be stock or coin")
     if side not in ("buy", "sell", "close"):
@@ -143,7 +146,7 @@ def view_book(e: Engine, k: str) -> dict:
     for s, q in b.net().items():
         side, p = (1 if q > 0 else -1), prices[s]
         old, entry = e.price(k, s, cutoff(daily[-1][0])), b.entry[s]
-        opened = entry["date"] > daily[-1][0]
+        opened = utc(entry["time"]) > cutoff(daily[-1][0])
         base = entry["price"] if opened or not old else old
         groups = [g for g, x in b.parts.items() if s in x]
         rows.append({
@@ -197,6 +200,8 @@ def view(e: Engine) -> dict:
     days = sorted({d for b in books for d, _ in b["daily"]})
     by = [dict(map(tuple, b["daily"])) for b in books]
     daily = [[d, round(sum(x[d] for x in by), 2)] for d in days if all(d in x for x in by)]
+    e.notes += [f"Own trade in {x['symbol']} not booked: {x['why']}." for x in e.state.refused
+                if e.now - utc(x["time"]) < pd.Timedelta(days=3)]
     times = sorted(set.intersection(*(set(t for t, _ in b["course"]) for b in books))
                    if books else set())
     now = [dict(map(tuple, b["course"])) for b in books]
@@ -232,6 +237,9 @@ def main(argv: list[str] | None = None) -> int:
     e = Engine(cfg, None if args.fresh else load_state(), Stocks(now=now),
                Coins(cache=COIN_BARS, now=now), orders=load_orders(), members=sp500, now=now)
     state = e.run()
+    save_state(state, CACHE)                               # first of all: what was booked is kept
+    if args.record:
+        save_state(state, RECORD, public=True)
     data = view(e)
     if not data["books"]:
         print("::warning::desk account: no book could be brought to now")
@@ -239,9 +247,6 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     paper.jdump(out / "desk_account.json", data)
-    save_state(state, CACHE)
-    if args.record:
-        save_state(state, RECORD, public=True)
     print("desk account: " + ", ".join(f"{b['short']} {len(b['positions'])} positions, "
                                        f"{b['n_trades']} trades" for b in data["books"])
           + "".join(f"; {n}" for n in data["notes"]))

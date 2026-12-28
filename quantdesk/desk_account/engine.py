@@ -52,6 +52,7 @@ class State:
     bench0: dict[str, float] = field(default_factory=dict)
     trades: list[dict] = field(default_factory=list)
     refused: list[dict] = field(default_factory=list)       # own trades that could not be booked
+    last: dict[str, list] = field(default_factory=dict)     # held symbol -> [time, last price]
     updated: str = ""
 
     def dump(self) -> dict:
@@ -77,6 +78,15 @@ class Engine:
         self.closes = pd.DataFrame()
         self.notes: list[str] = []
         self.on = {k: b for k, b in cfg["books"].items() if b["active"]}
+        self.waiting: list[dict] = []
+        self._live: dict[str, float] = {}
+        done = {k: d[-1][0] for k, d in self.state.daily.items() if d}
+        self.since = min((cutoff(done[k]) if k in done else self.begin(k) for k in self.on),
+                         default=self.start)               # prices are needed from here on
+
+    def begin(self, k: str) -> pd.Timestamp:
+        """A book added later has a ``start`` of its own in the settings."""
+        return cutoff(self.cfg["books"][k].get("start", self.cfg["start"]))
 
     # ------------------------------------------------------------------ prices of stocks
     def stock_close(self, symbol: str, at: pd.Timestamp) -> float:
@@ -88,6 +98,15 @@ class Engine:
         if not days:
             raise KeyError(f"no close of {symbol} by {at}")
         return float(c.loc[days[-1]])
+
+    def has_close(self, day) -> bool:
+        """Is the close of ``day`` there? The daily bar comes some 20 minutes after the bell; a
+        day is not booked before. A session that never got a bar holds nothing up for long."""
+        day = pd.Timestamp(day)
+        if not calendar.is_session("XNYS", day.date()) or self.now > cutoff(day) + 3 * DAY:
+            return True
+        c = self.closes["SPY"].dropna() if "SPY" in self.closes else pd.Series(dtype=float)
+        return day in c.index
 
     def load_closes(self, symbols: set[str]) -> None:
         first = (self.start - 12 * DAY).tz_convert(ET).strftime("%Y-%m-%d")
@@ -105,11 +124,23 @@ class Engine:
                 for k, b in self.state.books.items():
                     if self.on.get(k, {}).get("kind") != "coins":
                         b.rescale(s, now / value)
-        for s in {s for k, b in self.state.books.items() for s in b.net()
-                  if self.on.get(k, {}).get("kind") != "coins" and s in self.closes}:
-            c = self.closes[s].dropna()
+                    if self.cfg["books"][k]["benchmark"] == s and self.state.bench0.get(k):
+                        self.state.bench0[k] *= now / value
+        self.keep_refs()
+
+    def keep_refs(self) -> None:
+        """The closes to compare with next time: of what is held now, and of the benchmark. The
+        ones of a stock that was sold go, or its next position would be restated by old news."""
+        held = {s for k, b in self.state.books.items() for s in b.net()
+                if self.on.get(k, {}).get("kind") != "coins" and not s.endswith("USDT")}
+        new = {}
+        for s in {"SPY", *held}:
+            c = self.closes[s].dropna() if s in self.closes else pd.Series(dtype=float)
             if len(c):
-                self.state.refs[s] = [str(c.index[-1].date()), float(c.iloc[-1])]
+                new[s] = [str(c.index[-1].date()), float(c.iloc[-1])]
+            elif s in self.state.refs:
+                new[s] = self.state.refs[s]
+        self.state.refs = new
 
     # ------------------------------------------------------------------ the books
     def book(self, k: str) -> Book:
@@ -121,13 +152,39 @@ class Engine:
         self.state.trades += rows
 
     def price(self, k: str, symbol: str, at: pd.Timestamp) -> float:
-        kind = self.cfg["books"][k]["kind"]
-        if kind == "coins" or (kind == "own" and symbol.endswith("USDT")):
-            p = self.coins.price_at(symbol, at.floor("h"), self.start)
-            if p is None:
-                raise KeyError(f"no price of {symbol} at {at}")
-            return p
-        return self.stock_close(symbol, at)
+        """The price at a time. What is held but no longer quoted keeps its last known price."""
+        if symbol.endswith("USDT"):
+            p = self.coins.price_at(symbol, at.floor("h"), self.since)
+        else:
+            try:
+                p = self.stock_close(symbol, at)
+            except KeyError:
+                p = None
+        if p is None and symbol in self.book(k).net() and (
+                symbol.endswith("USDT") or "SPY" in self.closes):
+            p = (self.state.last.get(symbol) or [None, self.book(k).entry[symbol]["price"]])[1]
+        if p is None:
+            raise KeyError(f"no price of {symbol} at {at}")
+        return p
+
+    def retire(self, k: str) -> None:
+        """A holding without a price for five days is closed at its last one (delisted, merged)."""
+        b = self.book(k)
+        for s in b.net():
+            if s.endswith("USDT"):
+                quoted = s in self.coins.tickers()
+            else:
+                quoted = "SPY" not in self.closes or (
+                    s in self.closes and self.closes[s].dropna().size > 0
+                    and self.closes[s].dropna().index[-1] >= self.closes["SPY"].dropna().index[-1])
+            known = self.state.last.get(s)
+            if quoted or not known or self.now - utc(known[0]) < 5 * DAY:
+                continue
+            targets = {p: {x: q for x, q in part.items() if x != s}
+                       for p, part in b.parts.items() if s in part}
+            self.log_trades(b.rebalance(targets, {**{x: self.latest(k, x) for x in b.net()},
+                                                  s: known[1]}, iso(self.now), 0.0,
+                                        "no longer traded, closed at the last price"))
 
     def value_at(self, k: str, at: pd.Timestamp) -> float:
         b = self.book(k)
@@ -139,16 +196,16 @@ class Engine:
         rate = cfg["cost_bp"] / 1e4
         if k not in self.state.done:
             each = b.cash / len(cfg["first_picks"]) * (1 - rate)
-            prices = {s: self.stock_close(s, self.start)
+            prices = {s: self.stock_close(s, self.begin(k))
                       for p in cfg["first_picks"].values() for s in p}
             targets = {part: {s: each / len(names) / prices[s] for s in names}
                        for part, names in cfg["first_picks"].items()}
-            self.log_trades(b.rebalance(targets, prices, iso(self.start), rate, "start"))
+            self.log_trades(b.rebalance(targets, prices, iso(self.begin(k)), rate, "start"))
             self.state.done[k] = max(cfg["first_picks"])
         while True:
             month = pd.Period(self.state.done[k], "M") + 1
             signal, fill = month_sessions(month)
-            if cutoff(fill) > until:
+            if cutoff(fill) > until or not self.has_close(fill):
                 return
             names = self.rank(signal, cfg)
             part, old = str(month), str(month - cfg["hold_months"])
@@ -180,7 +237,7 @@ class Engine:
         rate = (cfg["cost_bp"] + cfg["half_spread_bp"]) / 1e4
         first = k not in self.state.done
         if first:
-            at = (self.start - HOUR).floor("6h")
+            at = (self.begin(k) - HOUR).floor("6h")
             todo = [at - 6 * HOUR * i for i in range(4)][::-1]
         else:
             last = utc(self.state.done[k])
@@ -194,7 +251,7 @@ class Engine:
         close, usd = self.coins.six_hours(symbols, todo[0].normalize() - need * DAY)
         if first:
             shares = {f"h{t.hour:02d}": coin_rule.decide(close, usd, t, cfg) for t in todo}
-            self._to(k, shares, self.start, rate, "start", b.cash)
+            self._to(k, shares, self.begin(k), rate, "start", b.cash)
             self.state.done[k] = iso(todo[-1])
             return self._pay_funding(k, until)
         for t in todo:
@@ -207,9 +264,13 @@ class Engine:
     def _to(self, k: str, shares: dict, at: pd.Timestamp, rate: float, why: str,
             money: float | None) -> None:
         cfg, b = self.cfg["books"][k], self.book(k)
-        held = {s for p in shares for s in b.parts.get(p, {})}
-        prices = {s: self.price(k, s, at)
-                  for s in {*b.net(), *held, *(s for x in shares.values() for s in x)}}
+        prices = {}
+        for s in {*b.net(), *(s for p in shares for s in b.parts.get(p, {})),
+                  *(s for x in shares.values() for s in x)}:
+            try:
+                prices[s] = self.price(k, s, at)
+            except KeyError:                    # a new coin without an hourly price: left out
+                shares = {p: {c: w for c, w in x.items() if c != s} for p, x in shares.items()}
         money = b.value(prices) if money is None else money
         targets = {p: {s: w * money / 4 / prices[s] for s, w in x.items()}
                    for p, x in shares.items()}
@@ -218,11 +279,11 @@ class Engine:
     def _pay_funding(self, k: str, until: pd.Timestamp) -> None:
         """Funding of the held coins paid after the last booking and up to ``until``."""
         b, key = self.book(k), f"{k}:funding"
-        since = utc(self.state.done.get(key, iso(self.start)))
+        since = utc(self.state.done.get(key, iso(self.begin(k))))
         due = []
         for s in b.net():
             if s.endswith("USDT"):
-                f = self.coins.funding(s)
+                f = self.coins.funding(s, since)
                 due += [(t, s, r) for t, r in f[(f.index > since) & (f.index <= until)].items()]
         for t, s, r in sorted(due):
             b.pay_funding(s, r, self.price(k, s, t))
@@ -281,15 +342,14 @@ class Engine:
         self.log_trades(b.rebalance({"own": part}, prices, iso(self.now), rate, "own trade"))
 
     def _refuse(self, o: dict, why: str) -> None:
-        self.state.refused.append({"time": o["time"], "symbol": o["symbol"], "why": why})
-        self.notes.append(f"Own trade in {o['symbol']} not booked: {why}.")
+        self.state.refused.append({"time": iso(self.now), "symbol": o["symbol"], "why": why})
 
     # ------------------------------------------------------------------ values
     def latest(self, k: str, symbol: str) -> float:
         if symbol.endswith("USDT") and self.cfg["books"][k]["kind"] != "stocks":
             x = self.coins.tickers().get(symbol)
             return x["last"] if x else self.price(k, symbol, self.now)
-        return self._live.get(symbol) or self.stock_close(symbol, self.now)
+        return self._live.get(symbol) or self.price(k, symbol, self.now)
 
     def bench(self, k: str, at: pd.Timestamp | None) -> float | None:
         name = self.cfg["books"][k]["benchmark"]
@@ -298,7 +358,7 @@ class Engine:
         if name == "BTC":
             if at is None:
                 return self.coins.tickers()["BTCUSDT"]["last"]
-            return self.coins.price_at("BTCUSDT", at.floor("h"), self.start)
+            return self.coins.price_at("BTCUSDT", at.floor("h"), self.since)
         return (self._live.get(name) if at is None else None) or self.stock_close(
             name, at or self.now)
 
@@ -307,10 +367,12 @@ class Engine:
         rows = self.state.daily.setdefault(k, [])
         initial = float(self.cfg["books"][k]["initial"])
         if not rows:
-            self.state.bench0[k] = self.bench(k, self.start)
-            rows.append([self.cfg["start"], initial, initial if self.state.bench0[k] else None])
+            self.state.bench0[k] = self.bench(k, self.begin(k))
+            rows.append([self.cfg["books"][k].get("start", self.cfg["start"]), initial,
+                         initial if self.state.bench0[k] else None])
         day = pd.Timestamp(rows[-1][0]) + DAY
-        while cutoff(day) <= self.now:
+        stocks = self.cfg["books"][k]["kind"] != "coins"
+        while cutoff(day) <= self.now and not (stocks and not self.has_close(day)):
             self.advance(k, cutoff(day))
             base = self.bench(k, cutoff(day))
             rows.append([str(day.date()), round(self.value_at(k, cutoff(day)), 4),
@@ -324,48 +386,56 @@ class Engine:
     def advance(self, k: str, until: pd.Timestamp) -> None:
         kind = self.cfg["books"][k]["type"]
         if kind == "own":
-            if self.book(k).net():
-                self._pay_funding(k, until)
+            self._pay_funding(k, until)         # also when empty: the clock must move on
         else:
             getattr(self, kind)(k, until)
 
+    def load_stocks(self) -> None:
+        """All stock prices of the run. When the source fails the stock books wait, not the rest."""
+        picks = {s for b in self.on.values() for p in b.get("first_picks", {}).values() for s in p}
+        held = {s for b in self.state.books.values() for s in b.net() if not s.endswith("USDT")}
+        seen = set(self.state.done.get("own", "").split(","))
+        own = {o["symbol"] for o in self.orders if o["kind"] == "stock" and o["id"] not in seen}
+        want = {"SPY", *held, *own, *(picks if "best_three" not in self.state.done else ())}
+        try:
+            self.load_closes(want)
+            self._live = self.stocks.live(sorted(want)) if self.stocks.is_open() else {}
+        except Exception as exc:
+            log.warning("no stock prices: %s", type(exc).__name__)
+            self.closes = pd.DataFrame()
+            self.notes.append("Stock prices could not be read in this run.")
+
     def run(self) -> State:
         """Bring every book to ``now``. A book that fails keeps its state and says so."""
-        picks = {s for b in self.on.values() for p in b.get("first_picks", {}).values() for s in p}
-        held = {s for k, b in self.state.books.items() for s in b.net() if not s.endswith("USDT")}
-        own = {o["symbol"] for o in self.orders if o["kind"] == "stock"}
-        want = {"SPY", *held, *own, *(picks if "best_three" not in self.state.done else ())}
-        self.load_closes(want)
-        self._live = self.stocks.live(sorted(want)) if self.stocks.is_open() else {}
-        self.waiting: list[dict] = []
+        self.load_stocks()
         self.follow_dividends()
         for k in self.on:
-            kept = copy.deepcopy(self.state) if k in self.state.books else None
+            kept = copy.deepcopy(self.state)
             try:
-                self.advance(k, self.start)
+                self.advance(k, self.begin(k))
                 self.record_days(k)
                 if self.on[k]["type"] == "own":
                     self.own(k)
+                self.retire(k)
                 self._note_now(k)
             except Exception as exc:
                 log.warning("book %s not brought to now: %s", k, exc)
                 self.notes.append(f"{self.on[k]['short']}: not updated in this run.")
                 self._undo(k, kept)
-        self.follow_dividends()
+        self.keep_refs()
         self.state.updated = iso(self.now)
         return self.state
 
-    def _undo(self, k: str, kept: State | None) -> None:
+    def _undo(self, k: str, kept: State) -> None:
         new = self.state
-        new.trades = [t for t in new.trades if t["book"] != k] + (
-            [t for t in kept.trades if t["book"] == k] if kept else [])
+        new.trades, new.refused = kept.trades, kept.refused       # books run one after the other
         for name in ("books", "daily", "course", "bench0"):
             getattr(new, name).pop(k, None)
-            if kept and k in getattr(kept, name):
+            if k in getattr(kept, name):
                 getattr(new, name)[k] = getattr(kept, name)[k]
         for key in (k, f"{k}:funding"):
             new.done.pop(key, None)
-            if kept and key in kept.done:
+            if key in kept.done:
                 new.done[key] = kept.done[key]
 
     def _note_now(self, k: str) -> None:
@@ -375,6 +445,8 @@ class Engine:
         if not course or course[-1][0] != t:
             course.append([t, round(b.value(prices), 2)])
         for s, p in prices.items():
+            if s in self.coins.tickers() if s.endswith("USDT") else s in self.closes:
+                self.state.last[s] = [t, p]
             rows = self.state.prices.setdefault(s, [])
             if not rows or rows[-1][0] != t:
                 rows.append([t, p])

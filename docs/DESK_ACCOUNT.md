@@ -29,14 +29,15 @@ he makes himself, valued again about every 30 minutes. Simulated money only; no 
 
 `python -m quantdesk.desk_account.run --out site/data` in `pages.yml`, step "Run the desk account": with every build, every 30 minutes day and night (weekdays 06:07 to 21:37 UTC with the market data, at other hours and on weekends alone, `coins=true`; `scripts/market_clock.py`).
 
-1. Load the newer of the last state (`data/cache/desk_state`, kept by GitHub's cache, not public) and the record (`history/desk/`, committed by the close run).
-2. Make up, in order and at the prices of their own time, all decisions, funding payments and daily values since then. **A late or missed run changes nothing.** Coins are decided on bars that ended by the hour and filled at the close of the hour after; stocks are ranked at the last close of a month and filled at the next.
+1. Load the newer of the last state (`data/desk_account`, a cache of GitHub, not public) and the record (`history/desk/`, committed by the close run).
+2. Make up, in order and at the prices of their own time, all decisions, funding payments and daily values since then. **A late or missed run changes nothing** (own trades excepted: they are booked at the price of the run that takes them, and after a lost cache once more). Coins are decided on bars that ended by the hour and filled at the close of the hour after; stocks are ranked at the last close of a month and filled at the next.
 3. Value everything at the latest price; while the NYSE is closed stocks stand at their last close.
 4. A day's value is taken at the NYSE close (16:00 New York without a session), also on weekends.
 
-A book that fails keeps its state, the others go on, and the page says so. Nothing decided once is computed again.
+A day is booked only once its closing prices are there, some 20 minutes after the bell. A book that fails keeps its state, the others go on, and the page says so. Nothing decided once is computed again. A holding that is no longer quoted keeps its last
+price and is closed at it after five days. Bitget keeps about 60 days of hourly prices: a pause longer than that cannot be made up.
 
-**Add or take off a book:** a block in `config/desk_account.yaml`; `active: false` stops and hides one, its record stays. A new rule is a method of `engine.Engine` named like its `type`, with a test.
+**Add or take off a book:** a block in `config/desk_account.yaml`; `active: false` stops and hides one, its record stays. A book added later needs a `start` of its own. A new rule is a method of `engine.Engine` named like its `type`, with a test.
 
 ## Own trades
 

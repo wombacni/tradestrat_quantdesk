@@ -68,7 +68,7 @@ class Book:
         if abs(want) < 1e-12:
             self.entry.pop(s, None)
         elif have * want <= 0:                                  # opened or turned
-            self.entry[s] = {"price": price, "date": time[:10]}
+            self.entry[s] = {"price": price, "date": time[:10], "time": time}
         elif abs(want) > abs(have):                             # added to: the average price
             e = self.entry[s]
             e["price"] = (e["price"] * abs(have) + price * (abs(want) - abs(have))) / abs(want)

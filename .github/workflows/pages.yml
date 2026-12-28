@@ -204,7 +204,16 @@ jobs:
 
       # our own simulated account (quantdesk/desk_account, docs/DESK_ACCOUNT.md): brings its books from
       # the last run to now, day and night because coins never close. The Alpaca keys only read
-      # prices. The state lies in data/cache; the close run also writes history/desk (committed).
+      # prices. The state lies in data/desk_account; the close run also writes history/desk (committed).
+      # The state goes into a cache of its own, saved right after the step: the cache above is only
+      # saved when the whole job succeeds, and a lost state would book own trades a second time.
+      - name: Load the desk account's state
+        if: steps.fetch.outputs.noop != 'true' && vars.PUBLIC_SITE == 'off'
+        uses: actions/cache/restore@v4
+        with:
+          path: data/desk_account
+          key: desk-account-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: desk-account-
       - name: Run the desk account
         id: desk
         if: steps.fetch.outputs.noop != 'true' && vars.PUBLIC_SITE == 'off'
@@ -218,6 +227,12 @@ jobs:
           EXTRA=""
           if [[ "$MODE" == "close" ]]; then EXTRA="--record"; fi
           python -m quantdesk.desk_account.run --out site/data $EXTRA
+      - name: Keep the desk account's state
+        if: always() && steps.desk.outcome != 'skipped' && hashFiles('data/desk_account/state/state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/desk_account
+          key: desk-account-${{ github.run_id }}-${{ github.run_attempt }}
 
       # the paper account during the day (quantdesk/paper_live.py): value, positions and their
       # course, read from Alpaca with every build, about every 30 minutes. It only reads. The file

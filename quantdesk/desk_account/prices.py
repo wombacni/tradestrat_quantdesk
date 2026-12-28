@@ -78,15 +78,18 @@ class Coins:
         self.now = utc(now or paper.now_utc())
         self.cache = cache
         self.http = http or requests.Session()
+        self.dead = False                       # no answer once: the rest of the run does not wait
         self._tickers: dict[str, dict] | None = None
         self._hours: dict[str, pd.Series] = {}
         self._six: dict[str, pd.DataFrame] = {}
         self._funding: dict[str, pd.Series] = {}
 
     def get(self, path: str):
-        for k in range(5):
+        for k in range(4):
+            if self.dead:
+                break
             try:
-                r = self.http.get(self.URL + path, timeout=25, headers={"User-Agent": "quantdesk"})
+                r = self.http.get(self.URL + path, timeout=15, headers={"User-Agent": "quantdesk"})
                 if r.status_code == 200 and str(r.json().get("code")) == "00000":
                     return r.json()["data"]
                 if r.status_code == 400:
@@ -94,6 +97,7 @@ class Coins:
             except (OSError, ValueError):
                 pass
             time.sleep(1.5 * (k + 1))
+        self.dead = True
         raise ConnectionError(f"bitget did not answer: {path.split('?')[0]}")
 
     def tickers(self) -> dict[str, dict]:
@@ -161,23 +165,28 @@ class Coins:
                 pd.DataFrame({s: d.usd for s, d in got.items()}).sort_index())
 
     def hours(self, symbol: str, start: pd.Timestamp) -> pd.Series:
-        """Hourly closes by the hour's end."""
-        have = self._hours.get(symbol)
-        if have is None or not len(have) or have.index[0] > start + pd.Timedelta(hours=2):
-            have = self._bars(symbol, "1H", pd.Timedelta(hours=1), start - 2 * DAY).close
-            self._hours[symbol] = have
-        return have
+        """Hourly closes by the hour's end, loaded once a run. Bitget keeps about 60 days."""
+        if symbol not in self._hours:
+            self._hours[symbol] = self._bars(symbol, "1H", pd.Timedelta(hours=1),
+                                             start - 2 * DAY).close
+        return self._hours[symbol]
 
     def price_at(self, symbol: str, at: pd.Timestamp, start: pd.Timestamp) -> float | None:
         """Close of the hour that ends at ``at``; the last one before if the coin did not trade."""
         h = self.hours(symbol, start).loc[:at]
         return float(h.iloc[-1]) if len(h) else None
 
-    def funding(self, symbol: str) -> pd.Series:
-        """Funding rates by the time they are paid, the last hundred."""
+    def funding(self, symbol: str, since: pd.Timestamp) -> pd.Series:
+        """Funding rates by the time they are paid, back to ``since`` (hundred a page)."""
         if symbol not in self._funding:
-            rows = self.get(f"history-fund-rate?symbol={symbol}&{self.KIND}&pageSize=100")
-            f = pd.Series({pd.Timestamp(int(r["fundingTime"]), unit="ms", tz="UTC").round("s"):
-                           float(r["fundingRate"]) for r in rows}, dtype=float)
-            self._funding[symbol] = f.sort_index()
+            rates: dict[pd.Timestamp, float] = {}
+            for page in range(1, 41):
+                rows = self.get(f"history-fund-rate?symbol={symbol}&{self.KIND}&pageSize=100"
+                                f"&pageNo={page}")
+                for x in rows:
+                    t = pd.Timestamp(int(x["fundingTime"]), unit="ms", tz="UTC").round("s")
+                    rates[t] = float(x["fundingRate"])
+                if len(rows) < 100 or min(rates) <= since:
+                    break
+            self._funding[symbol] = pd.Series(rates, dtype=float).sort_index()
         return self._funding[symbol]

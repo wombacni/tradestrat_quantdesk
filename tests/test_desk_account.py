@@ -122,7 +122,7 @@ class Coins:
         assert at <= self.now, "a price of the future was asked for"
         return float(self.h[s].loc[:at].iloc[-1]) if s in self.COINS else None
 
-    def funding(self, s):
+    def funding(self, s, since):
         ix = self.h.index[self.h.index.hour % 8 == 0]
         return pd.Series(0.0001, ix).loc[:self.now]
 
@@ -183,6 +183,85 @@ def test_a_book_that_fails_keeps_its_state_and_the_others_go_on(monkeypatch):
     assert e.state.books["coin_trend"].cash == before.books["coin_trend"].cash
     assert len(e.state.daily["best_three"]) == len(before.daily["best_three"]) + 1
     assert any("Coin trend" in n for n in e.notes)
+
+
+# ------------------------------------------------------------------ found in review, 28 Dec 2026
+def test_a_day_is_not_booked_before_its_closing_price_is_there():
+    early = go("2026-12-23 21:07").state                  # seven minutes after the bell
+    assert [d[0] for d in early.daily["best_three"]] == ["2026-12-22"]
+    later = go("2026-12-23 21:45", early).state
+    assert later.daily == go("2026-12-23 23:07").state.daily
+    fill = go("2027-01-04 21:07").state
+    assert "2026-12" not in fill.books["best_three"].parts
+
+
+def test_an_empty_own_book_owes_no_funding():
+    empty = go("2026-12-28 15:07").state
+    o = [order(1, "BTC", "coin", "buy", "5000")]
+    bought = go("2026-12-28 17:07", empty, o).state
+    assert go("2026-12-28 17:37", bought, o).state.books["own"].funding == 0
+    assert go("2026-12-29 00:37", bought, o).state.books["own"].funding == pytest.approx(-0.5,
+                                                                                         rel=0.2)
+
+
+def test_a_stock_bought_again_is_not_restated_by_old_news(monkeypatch):
+    o = [order(1, "SPY", "stock", "buy"), order(2, "SPY", "stock", "close"),
+         order(3, "SPY", "stock", "buy")]
+    a = go("2026-12-28 15:07", None, o[:1]).state
+    b = go("2026-12-28 15:37", a, o[:2]).state
+    make = Stocks.__init__
+
+    def split(self, *args):
+        make(self, *args)
+        self.all["SPY"] /= 2                              # two for one, all closes restated
+
+    monkeypatch.setattr(Stocks, "__init__", split)
+    c = go("2026-12-29 15:07", b, o, {"SPY": 50.0})
+    assert c.state.books["own"].net()["SPY"] == pytest.approx(1000 / 50)
+    plain = b.daily["best_three"][-1][2]
+    assert c.state.daily["best_three"][-1][2] == pytest.approx(plain, rel=0.1)   # the benchmark
+
+
+def test_a_coin_that_disappears_does_not_stop_the_book(monkeypatch):
+    before = go("2026-12-28 16:07").state
+    gone = next(s for s in before.books["coin_trend"].net())
+    monkeypatch.setattr(Coins, "COINS", [c for c in Coins.COINS if c != gone])
+    soon = go("2026-12-29 16:07", before)
+    assert not soon.notes and soon.state.daily["coin_trend"][-1][0] == "2026-12-28"
+    late = go("2027-01-05 16:07", soon.state)
+    assert gone not in late.state.books["coin_trend"].net() and not late.notes
+
+
+def test_one_dead_source_leaves_the_other_books_alone(monkeypatch):
+    before = go("2026-12-28 16:07").state
+
+    def broken(*_):
+        raise ConnectionError("no answer")
+
+    monkeypatch.setattr(Stocks, "daily", broken)
+    e = go("2026-12-29 16:07", before)
+    assert e.state.daily["coin_trend"][-1][0] == "2026-12-28"
+    assert e.state.daily["best_three"] == before.daily["best_three"]
+    assert e.state.books["best_three"].net() == before.books["best_three"].net()
+    d = run.view(e)
+    assert "coin_trend" in [b["id"] for b in d["books"]]
+
+
+def test_the_public_record_holds_no_prices_and_is_enough_to_go_on(tmp_path):
+    a = go("2026-12-28 21:45").state
+    run.save_state(a, tmp_path, public=True)
+    d = json.loads((tmp_path / "state.json").read_text())
+    assert not d["prices"] and not d["course"] and not d["refs"] and not d["last"]
+    b = go("2026-12-30 21:45", run.load_state((tmp_path,))).state
+    c = go("2026-12-30 21:45", a).state
+    for k in ("best_three", "coin_trend"):
+        assert b.books[k].cash == pytest.approx(c.books[k].cash)
+        assert [x[1] for x in b.daily[k]] == pytest.approx([x[1] for x in c.daily[k]])
+
+
+def test_a_share_class_has_one_name():
+    text = "symbol: BRK.B\nkind: stock\nside: buy\nusd: 100"
+    assert run.parse_order(text, "5", "2026-12-28T10:00:00Z")["symbol"] == "BRK-B"
 
 
 # ------------------------------------------------------------------ own trades
