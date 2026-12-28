@@ -155,6 +155,7 @@ catalogue lists the stage 2 plan as "drafted, not frozen". The round has been ma
 | The nightly check task is paused; proposals wait in `.claude/nightly/INBOX.md` of the main checkout until the owner says ship | owner's setting | owner |
 | Flaws of stage 2: D3 could not have passed (too few shuffled cases); the frozen plan's status line still says "Not frozen" | `CRYPTO_ENGINE2.md`, note on D3 and remark 1 | lead |
 | Model stage: finish the noise check, freeze, run, write the result and the knowledge-base entry | `MODELS_READY.md` | lead |
+| Second session, 28 December: `coin_neutral` read once, coins of 2025 and 2026 are spent. Coin trend long and short is the best open candidate (0.81 in the read, not proven). Shall it run on paper, and at which fee can the owner trade perpetuals? | [`coin_neutral/RESULT.md`](research/next-level/results/coin_neutral/RESULT.md) | owner |
 | Older parked points (drawdown rules, two-part book, stop rules of paper books and others) | `WORKPLAN.md`, "Open points" | owner |
 
 ## Lessons that matter next

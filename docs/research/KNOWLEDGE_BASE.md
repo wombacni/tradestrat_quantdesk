@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 49 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 63 | n/a |
+| Pre-registered follow-up tests | 50 | 0 |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 64 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **277** | **0** |
+| **All entries** | **279** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,13 +40,13 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 111 |
+| Why it did not pass (main reason) | Tests, of 112 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 27 |
 | no edge before costs (`no_gross_edge`) | 18 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
-| the sample cannot decide (`low_power`) | 10 |
+| the sample cannot decide (`low_power`) | 11 |
 | costs take it (`costs`) | 9 |
 | faded after the first sample (`decay`) | 8 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
@@ -197,6 +197,13 @@ From the read of the European fund (28 Dec 2026):
     2020, a fall of weeks, did not help in 2022, a slow slide with rallies. Before a timing rule is trusted, ask for a pass on
     unseen falls of both kinds, fast and slow, and a gain over the same average exposure held all the time.
 
+From the two books on coin perpetuals (28 Dec 2026):
+
+31. **Probes on the same years cannot say whether an effect lasts.** The neutral book of `coin_neutral` passed every one on 2021 to 2024 (other hours, more
+    liquid coins, a placebo, one signal left out at a time, a second person's code) and had -0.27 in 2025 and 2026. They test the code and the
+    settings. The simple trend book looked worse in development and held: prefer the rule that also works in years and markets it was not built on.
+32. **Decide at several hours of the day.** The same trend rule had 0.63 decided once a day and 0.88 as four parts six hours apart: the luck of the hour averages out.
+
 ### Drawdown rules: what the records say
 
 The owner's current focus is a momentum strategy with high returns and rules that limit the damage in downturns.
@@ -339,7 +346,7 @@ Counts:
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
 | Momentum (stocks and funds ranked on past return) | 3 | 15 | 8 | 1 | 10 | 1 | 38 |
-| Trend (long or cash on an asset's own trend) | 1 | 6 | 4 | 1 | 2 |  | 14 |
+| Trend (long or cash on an asset's own trend) | 1 | 7 | 4 | 1 | 2 |  | 15 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 8 |  | 7 |  | 23 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
 | Pairs and relative value | 2 | 2 |  |  |  | 2 | 6 |
@@ -354,7 +361,7 @@ Counts:
 | Diversified premia books |  | 4 |  |  |  |  | 4 |
 | Combining strategies | 2 |  | 7 | 2 | 1 |  | 12 |
 | Long and short premia across assets |  | 1 | 1 |  | 1 |  | 3 |
-| Carry |  |  | 2 |  | 3 |  | 5 |
+| Carry |  |  | 3 |  | 3 |  | 6 |
 | Stock selection on fundamentals and published signals |  | 7 | 4 | 1 | 21 |  | 33 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
@@ -418,6 +425,7 @@ Considered and never tested: Short-term momentum (high-turnover winners) and rev
 | `search_crypto_other` | Strategy search, coins outside the crypto programme: 35 ideas, 20 screened | exploratory | One candidate, as risk reduction only: co09 b made 101% a year with a largest loss of 45% against 104% and 88% for half Bitcoin, half Ether (t 3.3),… | Screened, in-sample; no tier. co09 b kept as a loss limiter; it rests on two falls (2018 and 2022) | the return is the benchmark's |
 | `trend_toolkit` | Trend and turning-point toolkit: 53 tools for leaving large falls early, one setting each… | exploratory | 1.38 [-0.23, 3.18] gain of the picked form against the same average share held, points a year | In-sample; no tier. The evidence picks a family (trend over a few weeks to half a year) and not a tool. Choic… | chosen with hindsight |
 | `europe_smallcap_filter` | A real European small-company fund behind three market filters, one read from 2022: did t… | pre-registered test | -1.20 [-6.70, 4.40] points a year, present filter less the same average share held, after 25 bp, 2022-01 to 2026-11 | Primary (present filter) AGAINST: it insured next to nothing, or cost more than twice the bearable price. Sec… | a simpler rule does as well |
+| `coin_neutral` | Two books on coin perpetuals: eight signals between coins, long and short, and trend long… | pre-registered test | 0.81 [-0.61, 2.01] Sharpe ratio of the trend book on the locked years, after costs and funding | Neutral book: against. Trend book: not shown on two years, but it held nine tenths of its development figure;… | the sample cannot decide |
 
 Considered and never tested: Hold managed-futures ETFs (DBMF, KMLM, CTA) as a sleeve (`idea_t02`: reserve); Breadth of the Nasdaq-100 members as a dial for index exposure (`idea_hb_breadth_dial`: reject as a rule).
 
@@ -625,6 +633,7 @@ Considered and never tested: Country-only composite (value + momentum + yield, 1
 |---|---|---|---|---|---|
 | `x_fx_carry` | Currency carry (G10 rates and currency funds) (review team E) | exploratory | G10 3 long 3 short on reference rates: Sharpe 0.35 (-0.08 to 0.79) from 2002-07, 0.18 from 2010. Six currency ETFs, 2 against 2: -0.28, alpha t -2.7. | not worth it | the sample cannot decide |
 | `x_treasury_curve_carry` | Treasury curve carry: hold IEF only when the curve slopes up (review team E) | exploratory | IEF when the curve is upward: Sharpe 0.52, against 0.56 for holding IEF. | not worth it | the return is the benchmark's |
+| `x_futures_eight_signals` | Eight published signals on 57 futures held together: carry, momentum, basis momentum, ske… | exploratory | Half and half 1.10 net in 2000 to 2012 and 0.42 (t 1.2) in 2013 to 2021. The seven neutral signals 0.71 and 0.00, before costs 0.93 and 0.28; trend 0… | Screened, no tier. Dropped; the premia between markets faded, trend is what is left | faded after the first sample |
 
 Considered and never tested: Carry (slope) plus trend on Treasury duration (IEF/TLT versus bills) (`idea_t04`: reserve); Currency carry and dollar carry through ETFs (`idea_t05`: reject); Commodity term-structure carry, and roll-optimised ETFs (`idea_t06`: reject).
 

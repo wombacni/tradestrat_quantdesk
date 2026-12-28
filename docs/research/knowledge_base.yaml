@@ -10600,3 +10600,87 @@ entries:
   - docs/research/next-level/prereg/europe_smallcap_filter.md
   - docs/research/next-level/locked_reads.csv
   - docs/research/next-level/registry.csv
+
+- id: coin_neutral
+  title: 'Two books on coin perpetuals: eight signals between coins, long and short, and trend long and short'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-28'
+  family: trend
+  asset_class: crypto perpetuals, dead coins included
+  horizon: days to weeks
+  idea: Do the signals that rank coins pay when the weak coins are sold short on perpetuals with funding charged (funding, momentum, low
+    volatility, lottery, crowding, top traders, open interest, flow, equal weight, no net money or beta), and does the mean sign of five
+    trend horizons, long and short over 60 coins, pay beside it.
+  reason: Borrowers pay funding, buyers overpay for lottery coins, late traders follow moves; earlier desk tests held coins long only.
+  idea_source: 'Owner''s request of 28 Dec 2026; from memory: Liu, Tsyvinski, Wu 2022; Moskowitz, Ooi, Pedersen 2012; Koijen et al. 2018; Bali,
+    Cakici, Whitelaw 2011; own parents crypto_map and crypto_models.'
+  data: ext/crypto_archive (Binance USD-margined perpetuals, hourly and 5-minute bars, funding, positioning)
+  period: 2021-03-01 to 2024-12-29 development, 2025-01-01 to 2026-12-21 read once
+  data_read:
+  - ext/crypto_archive perpetuals | 2020-01-01 to 2024-12-31 | development, not blind
+  - ext/crypto_archive perpetuals | 2025-01-01 to 2026-12-24 | locked, one read on 2026-12-28
+  - ext/crypto_archive spot coins | 2018-04 to 2020-12 | the frozen trend rule, after the read
+  - ext/futures_proxies, 57 markets | 1980 to 2021 | the frozen trend rule, after the read
+  result: 'Read: neutral -0.27 (development 1.69), against. Trend 0.81 (development 0.92), p 0.14, not shown. Both 0.37 (1.70), p 0.33, not shown.
+    Trees in the score -0.82. The trend rule unchanged on spot coins 2018 to 2020: 1.58, t 2.2; 2018 to 2026 in a row 1.12, t 2.9, largest
+    loss 17%, eight of nine years positive. Alpha over Bitcoin and its own trend 7.9% a year, t 1.65. On 57 futures 1.02 before and 0.11 after
+    costs. At 25 bp a side about 0.25 is left. Beside the 15:40 reversal and the premia book, one third each, 1.09 against 0.67 without it
+    (July 2019 to 2026; parts picked because they held).'
+  headline:
+    metric: Sharpe ratio of the trend book on the locked years, after costs and funding
+    value: 0.81
+    lo: -0.61
+    hi: 2.01
+  benchmark: zero after costs; Bitcoin and the same trend rule on Bitcoin alone for the alpha
+  verdict: 'Neutral book: against. Trend book: not shown on two years, but it held nine tenths of its development figure; Tier C by the protocol,
+    the best open candidate of the coin work'
+  failure_class: low_power
+  locked_read: 2025-01-01 to 2026-12-24, read once on 2026-12-28; nothing left unread in this archive
+  trials: 85
+  reopen_if: 'Trend: months after December 2026 on paper, or an exchange fee of about 5 bp a side confirmed for the owner. Neutral: not on this data.'
+  notes: 'Development recomputed by a second agent (1.73, 0.91, 1.72). It found that positioning data covered 2% of coin-days in 2021, and a
+    jump rule that would have hidden real moves; both were settled before the freeze. All probes of the neutral book on 2021 to 2024 had been good:
+    they test the code and the settings, not whether the effect lasts. Closest entries: crypto_map, crypto_models, crypto_trend_slow.'
+  config: config/research/neutral.yaml
+  links:
+    prereg: docs/research/next-level/prereg/coin_neutral.md
+    result: docs/research/next-level/results/coin_neutral/RESULT.md
+    code: scripts/research/neutral
+  sources:
+  - docs/research/next-level/results/coin_neutral/RESULT.md
+  - docs/research/next-level/results/coin_neutral/result.json
+  - docs/research/next-level/prereg/coin_neutral.md
+
+- id: x_futures_eight_signals
+  title: 'Eight published signals on 57 futures held together: carry, momentum, basis momentum, skewness, value, season, hedging pressure, trend'
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-28'
+  family: carry
+  asset_class: futures on stocks, bonds, currencies and commodities
+  horizon: weeks to months
+  idea: Seven market-neutral signals within asset classes at equal weight, and trend, half and half, weekly tranches with a trading band.
+  reason: Hedgers and index investors pay for taking the other side; many weak signals together need less from each.
+  idea_source: 'From memory: Koijen et al. 2018; Asness, Moskowitz, Pedersen 2013; Boons, Prado 2019; Fernandez-Perez et al. 2018; Keloharju et al.
+    2016; Basu, Miffre 2013; Moskowitz, Ooi, Pedersen 2012'
+  data: ext/futures_proxies (contracts and CFTC positions)
+  period: 1980 to 2012 built on, 2013 to 2021 looked at once
+  data_read:
+  - ext/futures_proxies, 57 markets and CFTC legacy report | 1980-01 to 2021-12-31 | screen
+  result: 'Half and half 1.10 net in 2000 to 2012 and 0.42 (t 1.2) in 2013 to 2021. The seven neutral signals 0.71 and 0.00, before costs 0.93 and 0.28;
+    trend 0.94 and 0.45. Basis momentum 0.53, -0.28 and 0.22 in the three periods.'
+  benchmark: zero above T-bills
+  verdict: Screened, no tier. Dropped; the premia between markets faded, trend is what is left
+  failure_class: decay
+  locked_read: none; 2022 to September 2025 unopened by this rule
+  trials: 54
+  reopen_if: Costs well below one tick a side, or a reason why the premia between markets should return.
+  notes: 'Bond costs were set to one tick plus fee after the first look; with a flat 2 bp the neutral book is 0.1 lower. Closest entries: xs_premia,
+    x_futures_premia_check, line_futures_trend_carry.'
+  config: config/research/neutral.yaml
+  links:
+    result: docs/research/notes/futures_eight_signals.md
+    code: scripts/research/neutral
+  sources:
+  - docs/research/notes/futures_eight_signals.md
