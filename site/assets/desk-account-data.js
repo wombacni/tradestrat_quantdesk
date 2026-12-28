@@ -67,6 +67,28 @@ export const tradesOf = (x) => (x.books || [x]).flatMap((b) => (b.trades || []).
   .sort((p, q) => String(q.time).localeCompare(String(p.time)));
 export const waitingOf = (x) => (x.books || [x]).flatMap((b) => (b.waiting || []).map((t) => ({ ...t, book: b })));
 
+/** How many open positions of a book, or of all books of the account, stand above and below their entry: { up, down, flat, n, upUsd, downUsd }, null without any.
+ *  Less than a hundredth of a percent either way is neither. */
+export function winLoss(x) {
+  const out = { up: 0, down: 0, flat: 0, n: 0, upUsd: 0, downUsd: 0 };
+  for (const p of positionsOf(x)) {
+    if (!isNum(p.pnl)) continue;
+    const k = p.pnl >= 5e-5 ? "up" : p.pnl <= -5e-5 ? "down" : "flat";
+    out[k]++; out.n++;
+    if (k !== "flat") out[`${k}Usd`] += p.pnl_usd || 0;
+  }
+  return out.n ? out : null;
+}
+/** Shares of a whole in full percent that add up to 100: the largest remainders are rounded up. */
+export function wholePercents(parts) {
+  const sum = parts.reduce((a, v) => a + v, 0);
+  if (!sum) return parts.map(() => 0);
+  const exact = parts.map((v) => (v / sum) * 100), out = exact.map(Math.floor);
+  const order = exact.map((v, i) => [v - out[i], i]).sort((a, b) => b[0] - a[0]);
+  for (let k = 0, left = 100 - out.reduce((a, v) => a + v, 0); k < left; k++) out[order[k][1]]++;
+  return out;
+}
+
 /** Return against the benchmark over the same days, or null. */
 export const aheadOf = (b) => (isNum(b.ret) && isNum(b.bench_ret) ? b.ret - b.bench_ret : null);
 

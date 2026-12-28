@@ -126,3 +126,15 @@ def test_a_symbol_nobody_knows_brings_up_what_was_meant(tmp_path):
        ["Bitcoin", "coin"]]
         .map((a) => D.guesses(...a).map((g) => g.symbol)))""")
     assert got == [["NVDA"], ["NVDA"], ["MSFT"], ["NVDA"], [], [], [], [], ["BTC"]]
+
+
+def test_the_bar_counts_positions_above_and_below_their_entry(tmp_path):
+    book = {"positions": [{"pnl": 0.02, "pnl_usd": 20}, {"pnl": 0.00006, "pnl_usd": 0.1},
+                          {"pnl": -0.01, "pnl_usd": -5}, {"pnl": 0, "pnl_usd": 0}, {"pnl": None}]}
+    got = data(tmp_path, f"""[D.winLoss({json.dumps(book)}), D.winLoss({{ positions: [] }}),
+      D.wholePercents([1, 1, 1]), D.wholePercents([27, 23, 0]), D.wholePercents([0, 0, 0])]""")
+    assert got[0] == {"up": 2, "down": 1, "flat": 1, "n": 4, "upUsd": 20.1, "downUsd": -5}
+    assert got[1] is None
+    both = data(tmp_path, f"D.winLoss({json.dumps({'books': [book, book]})})")
+    assert (both["n"], both["up"], both["downUsd"]) == (8, 4, -10)
+    assert got[2] == [34, 33, 33] and got[3] == [54, 46, 0] and got[4] == [0, 0, 0]

@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **In profit or at a loss (28 Dec 2026):** the overview of our paper account and of each of its books has a slim bar with the share of its positions above and below their entry.
 - **Checks before a merge run side by side (28 Dec 2026):** the same tests on several machines at once instead of one after the other, and a new push ends the checks of the state before.
 - **Choosing a setting or holding all of them (28 Dec 2026):** a rule's look-back picked each year from the last ten years did not beat holding all seven look-backs at once in 14 groups of markets from 1941 to 2021 (-0.05 Sharpe, -0.11 to +0.01); a gain worth having is ruled out inside a group. Whether fresh estimates beat old ones stays open. `docs/research/next-level/results/ml_setting_persistence/RESULT.md`.
 - **Research center, first result (28 Dec 2026):** the three strongest S&P 500 stocks made 15.1% a year against 8.7% for the index from June 2001 to 2021 and led over nearly every span, with a loss of up to 71% on the way; twenty years cannot rule out luck. The strongest three of 49 US industries led for decades, since 2006 only because of 2020; country markets faded. What holding few names costs by itself is measured. `docs/research/center/departments/momentum/rounds/momentum-r01.md`.

@@ -113,6 +113,24 @@ details[open] > .dk-sum .ic { transform: rotate(180deg); }
 .dk-find { flex: 1 1 140px; min-width: 0; height: 44px; padding: 0 14px; border-radius: 22px; background: var(--press); font-size: 16px; -webkit-appearance: none; appearance: none; }
 .dk-find::placeholder { color: var(--sec); }
 .dk-more { display: block; margin-top: 10px; }
+.dk-wl { margin: 2px 2px 4px; }
+.dk-wl p { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; font-size: 13px; color: var(--sec); }
+.dk-wl b { font-size: 15px; font-weight: 560; }
+.dk-wl p > span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 7px; }
+.dk-wl .wl-up b { color: var(--up); }
+.dk-wl .wl-down b { color: var(--down); }
+.dk-wl .wl-down { justify-content: flex-end; text-align: right; }
+.dk-wl small { font-size: 12px; white-space: nowrap; }
+.dk-wlb { display: flex; gap: 3px; height: 10px; }
+.dk-wlb i { min-width: 5px; border-radius: 3px; background: var(--faint); transform-origin: left; animation: dk-wl .6s var(--ease) both; }
+.dk-wlb i.up { background: var(--up); }
+.dk-wlb i.down { background: var(--down); transform-origin: right; }
+.dk-wlb i:first-child { border-radius: 5px 3px 3px 5px; }
+.dk-wlb i:last-child { border-radius: 3px 5px 5px 3px; }
+.dk-wlb i:only-child { border-radius: 5px; }
+.dk-wl p.dk-wlf { margin: 6px 0 0; font-size: 12px; justify-content: center; }
+@keyframes dk-wl { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .dk-wlb i { animation: none; } }
 .dk-note { margin: 0; }
 .dk-note + .dk-note { margin-top: -6px; }
 .dk-act { display: flex; }

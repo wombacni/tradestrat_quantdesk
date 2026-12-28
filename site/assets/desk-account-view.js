@@ -10,7 +10,7 @@ import { PAPER_TAG, tone } from "./paper-data.js";
 import { courseLine } from "./charts-paper.js";
 import {
   AFTERWARDS, deskHref, tradeHref, fUsd, fUsdSg, whenText, asofOf, bookOf, splitOf, positionsOf, tradesOf, waitingOf, aheadOf,
-  sinceStart, duringToday, onOneAxis, kindOf, kindInNames, loadKinds, roomOf, nameFor, nextText,
+  winLoss, wholePercents, sinceStart, duringToday, onOneAxis, kindOf, kindInNames, loadKinds, roomOf, nameFor, nextText,
 } from "./desk-account-data.js";
 import { tabbed, segHtml, bindSeg, positionHead, positionRow, tradeRow, tradeDay, waitingRow, listBox, returnChart } from "./desk-account-kit.js";
 
@@ -86,7 +86,7 @@ function bookRow(b) {
 
 function accountOverview(box, d, signal) {
   const next = d.books.filter((b) => b.next);
-  box.innerHTML = `${figures(d, "dk-f")}${runNotes(d)}
+  box.innerHTML = `${figures(d, "dk-f")}${winBar(d)}${runNotes(d)}
     ${card("Books", `<div class="list">${d.books.map(bookRow).join("")}</div>`, { meta: `since the start · prices of ${whenText(asofOf(d))}` })}
     ${chartHtml()}
     <div class="pv-two">${next.length ? card("Next decisions", dl(next.map((b) => [esc(b.short), nextWord(b)])), { cls: "dk-rule" }) : ""}
@@ -102,6 +102,18 @@ function splitBar(b) {
     <p class="dk-key">${rows.map(([k, l, v]) => `<span><i class="${k}"></i>${l} <b class="mono">${fUsd(v)}</b></span>`).join("")}</p>`;
 }
 
+/** One slim bar: how many positions stand above their entry and how many below. */
+function winBar(x) {
+  const w = winLoss(x);
+  if (!w) return "";
+  const [up, down, flat] = wholePercents([w.up, w.down, w.flat]);
+  const side = (k, n, pct, usd, word) => `<span class="wl-${k}"><b class="mono">${pct}%</b><span>${n} ${word}${n ? ` <small class="mono">${fUsdSg(usd)}</small>` : ""}</span></span>`;
+  const seg = (k, n) => (n ? `<i class="${k}" style="flex:${n}"></i>` : "");
+  return `<section class="dk-wl" role="img" aria-label="${w.up} of ${w.n} positions in profit, ${up}%, ${esc(fUsdSg(w.upUsd))}; ${w.down} at a loss, ${down}%, ${esc(fUsdSg(w.downUsd))}${w.flat ? `; ${w.flat} unchanged` : ""}">
+    <p>${side("up", w.up, up, w.upUsd, "in profit")}${side("down", w.down, down, w.downUsd, "at a loss")}</p>
+    <div class="dk-wlb">${seg("up", w.up)}${seg("flat", w.flat)}${seg("down", w.down)}</div>${w.flat ? `<p class="dk-wlf">${w.flat} unchanged, ${flat}%</p>` : ""}</section>`;
+}
+
 const waitingCard = (x) => {
   const list = waitingOf(x);
   return list.length ? card("Waiting", `<ul class="dk-list">${list.map(waitingRow).join("")}</ul>`, { meta: "filled at the next price" }) : "";
@@ -111,7 +123,7 @@ function bookOverview(box, b, d, signal) {
   const own = b.kind === "own", empty = own && !(b.positions || []).length && !(b.trades || []).length;
   box.innerHTML = `${own ? `<div class="dk-act">${addBtn()}</div>` : ""}${waitingCard(b)}
     ${empty ? `<section class="rs-card">${none("No trades yet. The first one is filled at the first price after you send it.")}</section>` : ""}
-    ${figures(b, "dk-f")}${runNotes(d)}
+    ${figures(b, "dk-f")}${winBar(b)}${runNotes(d)}
     ${empty ? "" : chartHtml()}
     <div class="pv-two">${empty ? "" : card("Money", splitBar(b), { meta: "simulated" })}
     ${card("The book", dl([
