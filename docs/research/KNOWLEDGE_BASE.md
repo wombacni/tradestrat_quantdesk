@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 50 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 64 | n/a |
+| Pre-registered follow-up tests | 51 | 0 |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 66 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **279** | **0** |
+| **All entries** | **282** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,13 +40,13 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 112 |
+| Why it did not pass (main reason) | Tests, of 113 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 27 |
 | no edge before costs (`no_gross_edge`) | 18 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
+| the sample cannot decide (`low_power`) | 12 |
 | not a failure (measurement or open) (`none`) | 12 |
-| the sample cannot decide (`low_power`) | 11 |
 | costs take it (`costs`) | 9 |
 | faded after the first sample (`decay`) | 8 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
@@ -203,6 +203,9 @@ From the two books on coin perpetuals (28 Dec 2026):
     liquid coins, a placebo, one signal left out at a time, a second person's code) and had -0.27 in 2025 and 2026. They test the code and the
     settings. The simple trend book looked worse in development and held: prefer the rule that also works in years and markets it was not built on.
 32. **Decide at several hours of the day.** The same trend rule had 0.63 decided once a day and 0.88 as four parts six hours apart: the luck of the hour averages out.
+33. **Look for the signal in data the others do not use.** Of twelve signals between coins, the eight from Binance alone failed together in 2025 and 2026; the two from
+    another exchange with other customers (Coinbase) held, and the same rule on Kraken did too. A second source of the same thesis is a better check than more probes on the first.
+34. **A high Sharpe ratio on carry says little about the years ahead.** Spot against perpetual had 3.2 in development, nearly all of it in one hot year, and lost against T-bills in the read.
 
 ### Drawdown rules: what the records say
 
@@ -356,12 +359,12 @@ Counts:
 | Sessions: overnight, last half hour, intraday momentum |  | 3 | 3 |  | 5 |  | 11 |
 | Calendar and flow effects |  | 5 | 6 |  | 13 |  | 24 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
-| Volatility premium (option selling, VIX roll) |  |  | 5 |  | 8 |  | 13 |
+| Volatility premium (option selling, VIX roll) |  |  | 6 |  | 8 |  | 14 |
 | Risk rules: stops, volatility sizing, leverage |  | 2 | 1 | 1 | 4 |  | 8 |
 | Diversified premia books |  | 4 |  |  |  |  | 4 |
 | Combining strategies | 2 |  | 7 | 2 | 1 |  | 12 |
-| Long and short premia across assets |  | 1 | 1 |  | 1 |  | 3 |
-| Carry |  |  | 3 |  | 3 |  | 6 |
+| Long and short premia across assets |  | 2 | 1 |  | 1 |  | 4 |
+| Carry |  |  | 4 |  | 3 |  | 7 |
 | Stock selection on fundamentals and published signals |  | 7 | 4 | 1 | 21 |  | 33 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
@@ -577,6 +580,7 @@ Considered and never tested: Long equity index ETF around month-end (and the set
 | `x_protective_put_index` | Buying protective puts (PPUT index) (review team E2) | exploratory | Gross Sharpe 0.65 (0.19 to 1.09), after haircut 0.63, against SPY 0.58; beta 0.65; alpha +1.6% a year (t 0.7); alpha 2018-21 +5.0% (t 1.0); alpha 201… | no hidden winner | the return is the benchmark's |
 | `x_variance_risk_premium` | Implied minus realised variance over time (review team E) | exploratory | VIX squared minus next-21-day realised variance: 116 variance points in 1993-2007 (t 6.9), 83 in 2013-2017 (t 4.1), 0.1 in 2018-2021 (t 0.0); the med… | supports not pursuing option selling for alpha | faded after the first sample |
 | `x_vix_roll_futures` | VIX futures roll (short volatility) (review team E, E2) | exploratory | E (VIXY, conditional): net Sharpe 0.74 (0.22 to 1.29), gross 0.80, double cost 0.67, alpha +0.25% a year (t 0.4), 2018-2021 0.38, max loss -4.2%, wor… | not worth it, more firmly on real contracts; no pre-registered test proposed | the return is the benchmark's |
+| `x_coin_variance` | Selling 30-day variance on Bitcoin and Ether | exploratory | Implied volatility above later realised by 10.3 points on Bitcoin and 6.8 on Ether. Sharpe before costs 1.11 and 0.35; after 2.5 points of cost 0.64… | Screened, no tier. Dropped; the premium is real and mostly eaten by costs, the tail is large | costs take it |
 
 Considered and never tested: Short-volatility carry with VIX ETPs, filtered by term structure (and VRP) (`idea_w2_01`: reserve); Term-structure spread: short front-month vs long mid-term VIX exposure (`idea_w2_03`: reserve); Timed long volatility as a hedge or diversifier (`idea_w2_02`: reject); Option-writing ETFs as a way to get the variance premium (`idea_x4_16`: reject); Free options-implied timing signals (SKEW, put-call, VIX9D/VIX, VVIX) (`idea_w2_15`: reject); Variance risk premium as a predictor of equity returns (SPY in/out) (`idea_w2_04`: reject); Shorting both sides of leveraged/inverse ETF pairs (decay harvest) (`idea_w2_12`: reject); Dealer gamma and dark-pool indices (SqueezeMetrics GEX, DIX) (`idea_w2_16`: reject).
 
@@ -624,6 +628,7 @@ Considered and never tested: Stacked book (index exposure through futures or a 2
 |---|---|---|---|---|---|
 | `xs_premia` | Market-neutral value, momentum and yield on 40 ETFs | pre-registered test | -0.42 [-1.19, 0.50] excess Sharpe (locked) | Tier C; criteria missed: 2, 3, 4, 5, 6, 7, 8; falsifier 2 met (negative development mean), falsifier 1 not met | no edge before costs |
 | `x_futures_premia_check` | Value, momentum and yield on futures (desk record quoted by the scan) (review team G, E) | exploratory | G: Sharpe 0.38, 0.15 at double cost, 1990 to March 2024. E: the same replication faded to 0.12 after October 2012. | G: fund futures trend plus carry, expect a diversifier. E: futures carry worth a test only after buying data,… | not a failure (measurement or open) |
+| `coin_premia` | American and Korean demand between coins (Coinbase, Upbit), and spot against perpetual en… | pre-registered test | 1.07 [-0.19, 2.35] Sharpe ratio of the America book on the locked years, after costs and funding | America: not shown by a narrow margin, but two thirds of the development figure held, a second exchange and a… | the sample cannot decide |
 
 Considered and never tested: Country-only composite (value + momentum + yield, 19 country ETFs) (`idea_x1_04`: reject).
 
@@ -634,6 +639,7 @@ Considered and never tested: Country-only composite (value + momentum + yield, 1
 | `x_fx_carry` | Currency carry (G10 rates and currency funds) (review team E) | exploratory | G10 3 long 3 short on reference rates: Sharpe 0.35 (-0.08 to 0.79) from 2002-07, 0.18 from 2010. Six currency ETFs, 2 against 2: -0.28, alpha t -2.7. | not worth it | the sample cannot decide |
 | `x_treasury_curve_carry` | Treasury curve carry: hold IEF only when the curve slopes up (review team E) | exploratory | IEF when the curve is upward: Sharpe 0.52, against 0.56 for holding IEF. | not worth it | the return is the benchmark's |
 | `x_futures_eight_signals` | Eight published signals on 57 futures held together: carry, momentum, basis momentum, ske… | exploratory | Half and half 1.10 net in 2000 to 2012 and 0.42 (t 1.2) in 2013 to 2021. The seven neutral signals 0.71 and 0.00, before costs 0.93 and 0.28; trend 0… | Screened, no tier. Dropped; the premia between markets faded, trend is what is left | faded after the first sample |
+| `x_coin_venues` | Funding between Binance and Bybit, long the cheaper perpetual and short the dearer | exploratory | Entry at 30%, 7 days: Sharpe 4.0 and 4.0% a year on the money, 10.8% in 2021, 0.7%, 0.5% and 4.1% after. At double costs 1.5. Lower entry thresholds… | Screened, no tier. Shelved; nearly nothing in calm years, below T-bills on the margin in three of four years | faded after the first sample |
 
 Considered and never tested: Carry (slope) plus trend on Treasury duration (IEF/TLT versus bills) (`idea_t04`: reserve); Currency carry and dollar carry through ETFs (`idea_t05`: reject); Commodity term-structure carry, and roll-optimised ETFs (`idea_t06`: reject).
 

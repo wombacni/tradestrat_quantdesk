@@ -156,6 +156,7 @@ catalogue lists the stage 2 plan as "drafted, not frozen". The round has been ma
 | Flaws of stage 2: D3 could not have passed (too few shuffled cases); the frozen plan's status line still says "Not frozen" | `CRYPTO_ENGINE2.md`, note on D3 and remark 1 | lead |
 | Model stage: finish the noise check, freeze, run, write the result and the knowledge-base entry | `MODELS_READY.md` | lead |
 | Second session, 28 December: `coin_neutral` read once, coins of 2025 and 2026 are spent. **The owner calls the coin trend long and short his "first success, kept under observation"** (0.81 in the read, not proven, Tier C). He can trade perpetuals. Open: at which fee, and whether it shall run as a paper book (needs his explicit yes). Rule unchanged from 22 December 2026 on | [`coin_neutral/RESULT.md`](research/next-level/results/coin_neutral/RESULT.md) | owner |
+| Second session, 28 December: `coin_premia` read once, Coinbase, Upbit and Binance spot of 2025 and 2026 are spent. American demand between coins held (1.07, p 0.055, not shown; Kraken agrees with 0.72) and does not move with the coin trend: second candidate to watch. Spot against perpetual failed. Open: the owner's fee (10 bp a side is about the limit), and whether either shall run as a paper book | [`coin_premia/RESULT.md`](research/next-level/results/coin_premia/RESULT.md) | owner |
 | Older parked points (drawdown rules, two-part book, stop rules of paper books and others) | `WORKPLAN.md`, "Open points" | owner |
 
 ## Lessons that matter next

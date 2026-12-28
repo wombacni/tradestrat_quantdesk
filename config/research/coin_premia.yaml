@@ -74,3 +74,6 @@ final:                                     # as they go into the plan `coin_prem
     pairs: spot on Binance long, perpetual on Binance short
     settings: as `engine`
     spot_half_spread_over_perp: 1.1        # measured median 1.01 in 2021 to 2024, 1.11 in 2024
+check_kraken:                              # fixed on 28 Dec 2026 before the read had printed its verdicts; description, no claim
+  question: does the demand of dollar buyers show on a second exchange, Kraken, with the unchanged rule of `America`?
+  source: ext/crypto, Kraken daily bars (USD pairs)

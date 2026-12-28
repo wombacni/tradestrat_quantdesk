@@ -1,0 +1,64 @@
+# American demand between coins held in the read, spot against perpetual did not
+
+28 December 2026. Plan: [`coin_premia.md`](../../prereg/coin_premia.md), frozen and pushed before the read (commit `534ae34b`). Perpetuals on Binance; candles of Coinbase and Upbit. After costs and funding.
+
+## The answer
+
+| Book | Development Apr 2021-24 | **Read, January 2025 to December 2026** | 95% interval | p | Verdict |
+|---|---|---|---|---|---|
+| `America`: more long the coins Americans begin to trade and pay up for, short the others | 1.57 | **1.07** (12.9% a year, largest loss -11%) | -0.19 to 2.35 | 0.055 | **NOT SHOWN**, narrowly |
+| `regions`: the same with two Korean signals | 1.23 | 0.61 (6.9%, -12%) | -0.69 to 1.95 | 0.19 | **NOT SHOWN** |
+| `carry`: buy the coin, sell its perpetual, only when paid well | 3.16 | **-1.08** (-1.8% a year against T-bills) | -2.41 to 0.39 | 0.90 | **AGAINST** |
+| Described: Korea alone | 0.07 | -0.67 | -1.83 to 0.59 | | |
+
+- **`America` kept two thirds of its Sharpe ratio on unseen years.** It missed the bar for the first of three claims (0.017) and also a plain 0.05. By year: 2025 +21.4%, 2026 +4.1%.
+- **It is no older signal in disguise:** correlation with eight older signals between -0.2 and 0.2; after taking them out 1.39 (t 2.2). With the coin trend -0.05.
+- **Carry is gone.** In 2026 only 3% of the capital found a pair that paid enough. The desk's older test and a published study had pointed that way.
+- **Korea does not work**; its signals pulled `regions` down.
+
+## What stands behind `America` (description, rule unchanged)
+
+| Check | 2021-24 | **2025-26** | All |
+|---|---|---|---|
+| Coinbase, as read (all coins fetched for the read) | 1.69 | **1.07** | 1.48 (t 3.7) |
+| **The same rule on Kraken**, fixed before the verdicts were seen | 0.77 | **0.72** | 0.75 (t 1.8) |
+| Recomputed by a second agent's own code from the plan | 1.58 | **1.11** (1.05 when sized before slowing) | |
+| Fee 2, **10**, 25 bp a side | 1.82, 1.48, 0.83 | 1.23, **0.81, 0.03** | 1.62, 1.25, 0.55 |
+| Filled a day later | 1.59 | 0.95 | 1.37 |
+| 30 largest coins | 1.44 | 0.65 | 1.15 |
+| Moves of a coin capped at 15% a day | 2.01 | 0.77 | 1.58 |
+
+Coinbase and Kraken books correlate 0.35. In the read, without the ten best days 0.20 is left. The all-years column contains the years `America` was picked on.
+
+## Beside the coin trend (description, not a claim of the plan)
+
+| Half and half | Sharpe | Return a year | Largest loss |
+|---|---|---|---|
+| 2021-24 | 1.71 | 16.1% | -10% |
+| **2025-26**, both rules fixed before | **1.35** (-0.05 to 2.73) | 11.9% | -8% |
+| April 2021 to December 2026 | 1.59 (0.79 to 2.34) | 14.6% | -10% |
+
+Every year was positive (2024: 4.2%). The pair was put together after both reads had been seen, because both had held: it flatters.
+
+**A fair expectation for `America` is 0.5 to 1.0 at exchange fees of 5 to 10 bp and nothing at 25 bp.**
+
+## Faults on the way
+
+- **Figures were seen too early.** The first run stopped at coins with Chinese names. A description script of mine then printed preliminary figures for 2025 and 2026 (carry -1.08, America 0.72 with coins still missing) before the frozen script had finished. After that only the name encoding was mended and the
+  missing coins fetched; rules, thresholds and settings are those of the freeze.
+- **A hole in the perpetuals** (27 February to 1 March and 2 to 3 April 2022, about 48 coins, found by the second agent) flattered carry in 2022: marked only when both sides traded, development is 4.8% a year instead of 5.3%, and 2022 -0.1% instead of 1.8%. No such hole in 2025 and 2026.
+- "Before costs" of `carry` in the plan (5.01) also leaves out the T-bill interest given up.
+- **The second agent got other figures for `regions`:** 1.02 in development and 1.15 in the read (0.94 when sized first), against 1.23 and 0.61. The plan did not say in which order size and slow trading apply, nor what happens to coins that leave the universe. A book that moves this much with such details is not firm. `America` moved little.
+
+## Looked at and left out before the plan
+
+| Idea | Result after costs, 2021-24 |
+|---|---|
+| Selling 30-day variance on Bitcoin and Ether (Deribit index) | 0.31, Bitcoin alone 0.64; before costs 0.77. Worst day 16 standard deviations. Dropped |
+| Funding between Binance and Bybit perpetuals | up to 4.0, but +0.7% and +0.5% in 2022 and 2023, 4.1% in 2024 on the money. Shelved; the read above speaks against it |
+
+## Limits
+
+- No tier: Tier C by the protocol. A candidate to watch, not a proof. Coinbase and Upbit are read to 24 December 2026; only months to come can test the rule again.
+- Upbit serves living pairs only. Coinbase also serves delisted ones.
+- Short positions in small coins, forced closing, exchange failure, taxes, larger orders and access from Germany are not modelled.

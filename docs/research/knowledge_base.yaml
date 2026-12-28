@@ -10684,3 +10684,111 @@ entries:
     code: scripts/research/neutral
   sources:
   - docs/research/notes/futures_eight_signals.md
+
+- id: coin_premia
+  title: 'American and Korean demand between coins (Coinbase, Upbit), and spot against perpetual entered only when well paid'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-28'
+  family: long_short_premia
+  asset_class: crypto perpetuals, dead coins included
+  horizon: days to weeks
+  idea: Long the coins whose volume share and price gap on Coinbase rise, short the others, no net money or beta; the reverse for Korea; and long spot,
+    short perpetual only while the funding pays.
+  reason: Large American buyers do not finish in a day; Korean private buyers overpay behind capital controls; borrowers pay funding.
+  idea_source: 'Owner''s request of 28 Dec 2026; from memory: Makarov, Schoar 2020; Schmeling, Schrimpf, Todorov (BIS WP 1087); own parent co01.'
+  data: ext/coinbase_daily_full, ext/upbit_daily_full, ext/crypto_archive (Binance spot and perpetuals), ext/crypto (Kraken) for the check
+  period: 2021-04-01 to 2024-12-29 development, 2025-01-01 to 2026-12-21 read once
+  data_read:
+  - ext/coinbase_daily, ext/upbit_daily | 2021-01-01 to 2024-12-31 | development
+  - ext/coinbase_daily_full, ext/upbit_daily_full, Binance spot daily | 2025-01-01 to 2026-12-24 | locked, one read on 2026-12-28
+  - ext/crypto Kraken daily | 2021-01 to 2026-12-21 | the unchanged America rule, after the read
+  result: 'Read: America 1.07 (development 1.57), p 0.055, not shown, narrowly. With Korea 0.61 (1.23), not shown. Carry -1.08, -1.8% a year against
+    T-bills (3.16), against. Korea alone -0.67. America on Kraken 0.77 in 2021 to 2024 and 0.72 in 2025 and 2026. At 10 bp a side 0.81 and at 25 bp
+    0.03 in the read. Correlation with the coin trend -0.05; half and half with it 1.35 in 2025 and 2026 (put together after both reads).'
+  headline:
+    metric: Sharpe ratio of the America book on the locked years, after costs and funding
+    value: 1.07
+    lo: -0.19
+    hi: 2.35
+  benchmark: zero after costs for the books between coins; T-bills for carry
+  verdict: 'America: not shown by a narrow margin, but two thirds of the development figure held, a second exchange and a second person''s code agree;
+    Tier C, open candidate. Carry: against. Korea: no sign.'
+  failure_class: low_power
+  locked_read: 2025-01-01 to 2026-12-24, read once on 2026-12-28; the first run stopped at a technical fault and preliminary figures were seen
+  trials: 56
+  reopen_if: 'America: months after December 2026, at 10 bp a side or less. Carry: when funding pays more than T-bills plus 10 points again.'
+  notes: 'America was picked on the development years from four signals fixed before. The plan did not state the order of sizing and slow trading; the
+    regions book depends on it, America hardly. A hole in the perpetuals on 27 Feb to 1 Mar 2022 flattered carry. Closest entries: crypto_map B1,
+    coin_neutral, crypto_models.'
+  config: config/research/coin_premia.yaml
+  links:
+    prereg: docs/research/next-level/prereg/coin_premia.md
+    result: docs/research/next-level/results/coin_premia/RESULT.md
+    code: scripts/research/coin_premia
+  sources:
+  - docs/research/next-level/results/coin_premia/RESULT.md
+  - docs/research/next-level/results/coin_premia/result.json
+  - docs/research/next-level/prereg/coin_premia.md
+
+- id: x_coin_variance
+  title: Selling 30-day variance on Bitcoin and Ether
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-28'
+  family: volatility_premium
+  asset_class: options on Bitcoin and Ether
+  horizon: 30 days, sold in daily parts
+  idea: Sell a thirtieth of a 30-day variance position each day at the Deribit volatility index, always, when rich, or outside falls.
+  reason: Holders insure against crashes and private buyers buy lottery calls; the seller carries the crash.
+  idea_source: 'From memory: Carr, Wu 2009; Bollerslev, Tauchen, Zhou 2009; Alexander, Imeraj 2021'
+  data: ext/deribit_dvol (daily index), closes of Binance perpetuals
+  period: 2021-03-25 to 2024-12-31
+  data_read:
+  - ext/deribit_dvol | 2021-03-24 to 2024-12-31 | screen
+  result: 'Implied volatility above later realised by 10.3 points on Bitcoin and 6.8 on Ether. Sharpe before costs 1.11 and 0.35; after 2.5 points of
+    cost 0.64 and -0.04, both together 0.31 (t 0.7). Conditions made it worse. Worst day 16 standard deviations.'
+  benchmark: zero
+  verdict: Screened, no tier. Dropped; the premium is real and mostly eaten by costs, the tail is large
+  failure_class: costs
+  locked_read: none; the index from 2025 on was not fetched
+  trials: 36
+  reopen_if: Option quotes that show a cost well below 2.5 volatility points.
+  notes: 'Marked with a flat curve at the index, an approximation; costs are assumed, not measured. Closest entries: idea_w2_01, idea_x4_16.'
+  config: config/research/coin_premia.yaml
+  links:
+    result: docs/research/next-level/results/coin_premia/RESULT.md
+    code: scripts/research/coin_premia/variance_screen.py
+  sources:
+  - docs/research/next-level/results/coin_premia/RESULT.md
+
+- id: x_coin_venues
+  title: Funding between Binance and Bybit, long the cheaper perpetual and short the dearer
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-28'
+  family: carry
+  asset_class: crypto perpetuals on two exchanges
+  horizon: days to weeks
+  idea: Hold both sides of a coin on two exchanges while the funding differs by more than 10, 15 or 30% a year.
+  reason: Margin has to be posted twice and an exchange can fail, so differences last.
+  idea_source: Own idea after co01
+  data: ext/bybit_perps (daily closes, funding), ext/crypto_archive
+  period: 2021-01-02 to 2024-12-31
+  data_read:
+  - ext/bybit_perps | 2021-01-01 to 2024-12-31 | screen
+  result: 'Entry at 30%, 7 days: Sharpe 4.0 and 4.0% a year on the money, 10.8% in 2021, 0.7%, 0.5% and 4.1% after. At double costs 1.5. Lower entry
+    thresholds lose after 2021.'
+  benchmark: zero on the margin, no T-bill interest on it
+  verdict: Screened, no tier. Shelved; nearly nothing in calm years, below T-bills on the margin in three of four years
+  failure_class: decay
+  locked_read: none; Bybit from 2025 on was not fetched
+  trials: 36
+  reopen_if: Funding rises again, or a third exchange with other customers is added (Hyperliquid; its fetch was stopped, 5 coins).
+  notes: 'Payments of both exchanges line up; dead coins are served by Bybit; a day of delay costs little. Closest entries: coin_premia, co01.'
+  config: config/research/coin_premia.yaml
+  links:
+    result: docs/research/next-level/results/coin_premia/RESULT.md
+    code: scripts/research/coin_premia/venues_screen.py
+  sources:
+  - docs/research/next-level/results/coin_premia/RESULT.md

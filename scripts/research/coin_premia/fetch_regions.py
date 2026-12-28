@@ -14,6 +14,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -44,7 +45,7 @@ def get(url: str) -> list:
 def upbit(coin: str, a: pd.Timestamp, b: pd.Timestamp) -> pd.DataFrame:
     rows, end = [], b
     while end > a:
-        page = get(f"https://api.upbit.com/v1/candles/days?market=KRW-{coin}&count=200&to={end:%Y-%m-%dT%H:%M:%S}Z")
+        page = get(f"https://api.upbit.com/v1/candles/days?market=KRW-{urllib.parse.quote(coin)}&count=200&to={end:%Y-%m-%dT%H:%M:%S}Z")
         rows += [(x["candle_date_time_utc"], x["trade_price"], x["candle_acc_trade_price"]) for x in page]
         if len(page) < 200:
             break
@@ -56,7 +57,7 @@ def coinbase(coin: str, a: pd.Timestamp, b: pd.Timestamp) -> pd.DataFrame:
     rows, t = [], a
     while t < b:
         e = min(t + 299 * DAY, b - DAY)
-        page = get(f"https://api.exchange.coinbase.com/products/{coin}-USD/candles?granularity=86400"
+        page = get(f"https://api.exchange.coinbase.com/products/{urllib.parse.quote(coin)}-USD/candles?granularity=86400"
                    f"&start={t:%Y-%m-%d}T00:00:00Z&end={e:%Y-%m-%d}T00:00:00Z")
         rows += [(pd.Timestamp(x[0], unit="s"), x[4], x[4] * x[5]) for x in page]
         t = e + DAY
@@ -86,6 +87,8 @@ def main() -> None:
     fetch = {"upbit": upbit, "coinbase": coinbase}[where]
 
     def one(coin: str) -> tuple[str, int]:
+        if full and (out / f"{coin}.parquet").exists():               # after a technical stop: files are written whole
+            return coin, len(pd.read_parquet(out / f"{coin}.parquet"))
         d = fetch(coin, a, b)
         if d.empty:
             return coin, 0
