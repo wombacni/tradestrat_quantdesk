@@ -1,0 +1,37 @@
+id: mo_narrow_or_wide
+department: momentum
+title: Does holding only the three strongest earn more than holding the strongest third, and for which risk
+thesis: >-
+  Same ranking, same dates, two books: the best three, and the best third they belong to. The difference is the pay for narrowness, free of market and of the
+  momentum premium itself. Measured in three places and joined into one figure. Beside it for both books: market beta, volatility, skewness, worst fall, share of
+  one region or sector, and the difference after beta. Three variants, one per place, no choice among them: (1) countries, ranked by last year's return, held a year,
+  1872 to 1986; (2) 24 developed markets, ranked by months 12 to 2, held a month, 1987 to 2021; (3) 49 US industries, same rule, 1927 to 2014.
+who_pays: >-
+  For the strength itself: savers and funds who keep to home or to their benchmark weights and move late. For narrowness, if it is paid at all: investors who refuse
+  a book that hangs on a few holdings, so that the extreme winners stay too cheap. The papers read do not show such a pay among countries; this is the weak point.
+source: >-
+  Daniel, Moskowitz, "Momentum crashes", working version of August 2014, excerpt, table 1 opened by the lead: US stocks 1927 to 2013, excess return of tenths 8, 9, 10
+  is 10.4, 11.3, 15.3% a year, volatility 19.0, 20.3, 23.7% (https://business.columbia.edu/sites/default/files-efs/pubfiles/4607/mom11.pdf).
+  Andreu, Swinkels, Tjong-A-Tjoe, "Can exchange traded funds be used to exploit country and industry momentum?", 2011, tables 2, 4 and 6 checked by the lead, scout read in full: winners less losers
+  6/6 months, one country 0.73% a month, three countries 0.74% (https://www.efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2011-Braga/papers/0166.pdf).
+nearest: [best_stock, mom_div, ndx_leaders, search_etf_allocation]
+new: >-
+  Another question, not another setting. best_stock set the best 1 to 5 against the market, so the pay for strength and the pay for narrowness were mixed; nobody set the
+  narrow book against the wider slice it is cut from. Two of the three places have never been ranked here.
+data: >-
+  (1) ext/long_history jst_annual: no test has used it. (2) ext/jkp country markets with dead companies: used here for market filters only, never ranked; but
+  18 US-listed country funds were ranked for 1996 to 2021 (EA25), so 1987 to 1995 and the markets without a fund are fresh, the rest is a cleaner second look. (3) French
+  industries: best 1 to 5 against the market are known; against the best third unread; not blind, therefore also reported without it.
+  Smallest difference at 80% power, one-sided 5%, from the noise of baskets drawn at random (scripts/research/center/momentum/power_r01.py): joined 1.2 to 1.7 points a
+  year, without the US industries 1.4 to 1.9; each place alone 1.6 to 3.4. The upper ends assume that chosen winners are 1.4 times as noisy as random ones, a factor
+  taken from the published t of the best three industries. Expected: 3.0 points if the slope of US stocks 1927 to 2013 held everywhere (tenth 10 against the mean of 8 to
+  10), 1.5 if half is left, about zero if countries behave as in Andreu. So it can find or exclude about 1.5 points, not less.
+status: approved
+decision: >-
+  Approved in changed form only (head, 28 December 2026). As written the headline cannot be decided: with 9 to 16 countries the best third is 4 or 5 names, so best three against best
+  third is hardly a contrast. With the card's own yardstick (the slope of US stock tenths, half left) the joined effect to expect is 0.9 points a year, not 1.5, against 1.2 to 1.7
+  that can be seen; without the yearly countries 1.3 against 1.7 to 2.4. The yearly country place is dropped. New main question: what does holding few cost and risk, measured on many
+  random books drawn from the same strongest slice, and where does the real best-three book lie among them. The mean difference is reported beside it with its smallest visible
+  effect.
+kb:
+date: 2026-12-28

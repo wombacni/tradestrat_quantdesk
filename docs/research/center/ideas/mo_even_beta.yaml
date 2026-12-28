@@ -1,0 +1,20 @@
+id: mo_even_beta
+department: momentum
+title: Winners held at an even market exposure instead of an even amount
+thesis: >-
+  Winners bought after a rising market are high-beta stocks, winners bought after a falling one are low-beta stocks. A fixed amount therefore holds most market risk when a long rise ends.
+  Divide the amount by the beta known at purchase, at most 100%.
+who_pays: Nobody. It is a way to size, not a premium; the gain could only be a smaller loss at the same average amount.
+source: >-
+  Daniel, Moskowitz, version of August 2014, excerpt, table 4 panel A opened by the lead: beta of the winner tenth 1.31 when the past 24 months rose, 0.87 (falling months) when they fell.
+  They also report that hedging by betas known in advance did not improve the long and short book.
+nearest: [idea_hb_beta_target, risk_layer, turning_point_lev]
+new: idea_hb_beta_target wanted to add index exposure when winners are calm and was withdrawn; this one only takes away. Close to volatility sizing, which failed here five times.
+data: >-
+  French daily tenths, US 1926 to 2021, returns read before. The claim is a smaller loss in falls of 20% or more: there are nine since 1926 at month ends, so eight of nine must agree
+  (sign test p 0.02), and only a rule that helps in about nine falls out of ten would pass at 80% power.
+status: rejected
+decision: >-
+  No payer, nine falls, and close to the volatility sizing that failed here five times. Kept so that nobody proposes it again without a new reason.
+kb:
+date: 2026-12-28

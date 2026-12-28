@@ -11,9 +11,9 @@ queue:
 rounds:
 - id: momentum-r01
   department: momentum
-  stage: scouting
+  stage: testing
   started: '2026-12-28T18:06:56+00:00'
 - id: models-r01
   department: models
-  stage: scouting
+  stage: testing
   started: '2026-12-28T18:06:56+00:00'
