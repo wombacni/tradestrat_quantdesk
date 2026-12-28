@@ -8,8 +8,9 @@ in the git history of this file. Its realism rule is now in `CLAUDE.md` and `doc
 
 Direction and reasons: `docs/research/department-review-2026-12/DECISION.md`. Protocol:
 `docs/research/next-level/PROTOCOL.md`. Owner preferences: pre-register first and wait for the owner's approval
-before any backtest of a new idea; delegate execution to cheaper models, review with the strongest; the owner
-approves merges.
+before any backtest of a new idea; delegate execution to cheaper models, review with the strongest; merges need no
+extra approval once the lead has checked them and the checks are green (owner, 23 December 2026); changes to the
+paper books and purchases of data stay with the owner.
 
 ## How to resume (for a fresh session)
 
