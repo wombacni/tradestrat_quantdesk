@@ -12,6 +12,7 @@ import {
   stateOf, closesOf, returnsOf, tone, allSeries, gapOf, investedOf, allFills, accountOf, usd, heldOf, openOf,
 } from "./paper-data.js";
 import { tickerHtml, namedHtml, nameOf } from "./tickers.js";
+import { liveHtml, mountLive } from "./paper-live.js";
 
 const TABS = [["performance", "Performance"], ["shortfall", "Shortfall"], ["positions", "Positions"], ["fills", "Fills"]];
 const PENDING = "First close pending";
@@ -111,12 +112,13 @@ function shortfall(box, d) {
 }
 
 // ------------------------------------------------------------------ positions: the account, then the targets
-function positions(box, d) {
+function positions(box, d, signal) {
   const a = accountOf(d), h = heldOf(d), byId = new Map(d.books.map((b) => [b.id, b]));
   const bookName = (k) => (byId.has(k) ? bookLabel(byId.get(k)) : k);
   const held = h?.rows || [], waiting = openOf(d);
   if (!a.net.length && !held.length && !waiting.length && !a.crossed.length && !a.unallocated.length && a.equity == null) {
-    box.innerHTML = none(stateOf(d) === "waiting" ? PENDING : "No account positions yet.");
+    box.innerHTML = liveHtml(d) || none(stateOf(d) === "waiting" ? PENDING : "No account positions yet.");
+    mountLive(box, d, signal);
     return;
   }
   const over = new Set(a.overlap.map((o) => o.symbol));
@@ -161,7 +163,10 @@ function positions(box, d) {
     head: ["Symbol", "Bought", "Sold", "Crossed", "Net to market"],
     rows: a.crossed.map((c) => ({ cells: [namedHtml(c.symbol), thousands(c.buy), thousands(c.sell), thousands(c.crossed), thousands(c.net)] })),
   }), { meta: "last close" });
-  box.innerHTML = `${figs}${un}${inAccount}${unfilled}${targets}${crossedNow}${crossed}`;
+  const live = liveHtml(d);
+  const official = live && figs ? '<h3 class="pl-h">Official record of the last close</h3>' : "";
+  box.innerHTML = `${live}${official}${figs}${un}${inAccount}${unfilled}${targets}${crossedNow}${crossed}`;
+  mountLive(box, d, signal);
 }
 
 // ------------------------------------------------------------------ fills

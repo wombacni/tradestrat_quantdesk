@@ -75,3 +75,17 @@
   .pv-tab .tb :is(th, td), .pv-book .tb :is(th, td) { padding-left: 4px; padding-right: 4px; }
   .pv-tab .tb th, .pv-book .tb th { white-space: normal; }
 }
+
+/* the account during the day (paper-live.js) */
+.pl-plot { flex: none; height: clamp(180px, 28dvh, 260px); min-height: 0; margin-top: 6px; }
+.pl-h { margin: 22px 0 10px; font-size: 15px; font-weight: 600; }
+.pl-usd { display: block; font-size: 12px; opacity: .8; }
+.pl-spark { display: block; }
+.pl-spark polyline { fill: none; stroke: var(--sec); stroke-width: 1.6; stroke-linejoin: round; }
+.pl-spark.up polyline { stroke: var(--up); }
+.pl-spark.down polyline { stroke: var(--down); }
+.pl-spark line { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; }
+@media (max-width: 759px) {
+  .pl-now-t :is(th, td):is(:nth-child(5), :nth-child(6), :nth-child(7)) { display: none; }
+  .pl-now-t .pl-spark { width: 64px; }
+}

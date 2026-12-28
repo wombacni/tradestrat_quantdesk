@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **The paper account during the day (28 Dec 2026):** the Paper board and the positions page show the Alpaca account as it stands, with the day's course of the account and of every position, new about every 30 minutes. Reading only; the six books and their rules are unchanged.
 - **Selling volatility on coins at real trade prices, one read of 2025 and 2026 (28 Dec 2026):** SOL, XRP and BNB 0.02, Bitcoin and Ether -0.06 after costs. The premium of 2021 to 2024 was gone, and small coins paid no more than large ones. `docs/research/next-level/results/coin_options/RESULT.md`.
 - **"Last year's best S&P 500 stock every January" tested (28 Dec 2026):** the picture's 5 million is right as arithmetic (5.58 million rebuilt), but the same rule started in April left 893 of 10,000 dollars; the claim is not shown (t 1.05). Best three of the past half year held for half a year: 19.0% a year since 2001 against 8.9% for SPY, with a largest loss of 71%, not proven. `docs/research/next-level/results/best_stock/RESULT.md`.
 - Volatility on coins (28 Dec 2026): selling hedged 30-day straddles on Bitcoin and Ether at a measured cost had a Sharpe ratio of 0.83 in 2021 to 2024 (t 1.8), below the bar set for it, so 2025 and 2026 stay closed; list of further ideas and why most cannot be tested with free data in `docs/research/notes/volatility_scout.md`.

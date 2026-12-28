@@ -13,6 +13,8 @@ const optional = (p) => getJSON(DATA + p).catch(() => null);
 export const loadHistory = (ticker) => optional(`market/${safeFile(ticker)}.json`);
 export const loadLab = () => optional("lab.json");
 export const loadPaper = () => optional("paper.json");
+/** The paper account during the day (quantdesk/paper_live.py), or null. */
+export const loadPaperLive = () => optional("paper_live.json");
 /** The index of the stock radar, or null when this build has none (or one of another schema). */
 export const loadRadar = () => optional("radar/index.json").then((d) => (d && d.schema === 1 && d.sectors?.length ? d : null));
 

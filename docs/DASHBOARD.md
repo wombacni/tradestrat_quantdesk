@@ -644,6 +644,20 @@ when all are positive; null with a `note` when it is already non-positive at the
 **`data_notes`**: array of strings the page should show as small print (assumed benchmark,
 synthetic benchmark, missing columns).
 
+## Paper account during the day: `paper_live.json` (schema 1)
+
+Written by `python -m quantdesk.paper_live --out site/data` with every build of the private site, about every 30 minutes from
+06:07 to 21:37 UTC (the market clock starts the runs), so a price on the page is at most about 35 to 40 minutes old. It only
+reads from Alpaca: `/v2/account`, `/v2/positions`, `/v2/account/portfolio/history` (15-minute points of the session) and 30-minute
+bars of the held stocks from the free IEX feed; four requests a run against a limit of 200 a minute. Nothing of it goes to
+`history/`, nothing is decided by it, and the log names counts only. Without keys, on a public site or after a failure
+the file is missing and the page shows the record of the last close.
+
+`{ schema, generated, open, feed, every_minutes, session, equity, before, today, today_usd, cash, course: [[time, value]],
+positions: [{ symbol, qty, price, before, value, today, today_usd, since_entry, since_entry_usd, course: [[time, price]] }], notes }`;
+`before` is the close before, `today` a share, times are UTC. Shown on the Paper board ("Account") and in `#/paper/positions`
+(`site/assets/paper-live.js`).
+
 ## Paper book: `paper.json` (schema version 2)
 
 A forward paper-trading book for six frozen research results, generation 2 from 2026-12-22 (the
