@@ -49,6 +49,50 @@ browser (ten minutes at most, in case "Create" was never tapped), then as taken,
 (`site/assets/desk-account-sent.js`; without a login, at most once a minute). `orders_done` in the data says which trades a build has booked or
 refused. While something is on its way an open page asks for new figures every 45 seconds.
 
+## The extra depot: Coin demand from America
+
+Owner's decision of 28 December 2026: a fourth paper book for the frozen book `America` of plan [`coin_premia`](research/next-level/prereg/coin_premia.md), with 10,000 dollars of its own, **apart from the account above and in none of
+its sums**. Rule unchanged, Binance's prices. It is a candidate to watch, not a proof: 1.07 in 2025 and 2026 did not show it, and its signal has faded ([result](research/next-level/results/coin_premia/RESULT.md)).
+
+| Part | Where |
+|---|---|
+| Settings, and the day it begins (`start`, a placeholder until it goes live) | `config/coin_demand.yaml` |
+| Code: `fetch.py`, `tables.py`, `rule.py`, `book.py`, `run.py`, `publish.py` | `quantdesk/coin_demand/` |
+| Tables of prices, state, figures | `coin_demand/` in the private repository, nowhere else |
+| Daily run | `deploy/private/coin-demand.yml`, installed in the private repository ([HOSTING.md](HOSTING.md), "The extra depot") |
+| First tables, and the proof against the research code | `scripts/coin_demand_seed.py` |
+| Tests | `tests/test_coin_demand.py` |
+| File for the site, page | `site/data/desk_extra.json` (not committed), `#/paper/extra` |
+
+**A day.** Binance's archive publishes a day in pieces between about 08:00 and 11:40 UTC of the next day. The run takes the hourly bars of every coin, 5-minute bars and the premium index of the larger ones, and Coinbase's daily candles, and writes one file
+`days/<date>.csv`, once and for good. A day waits until every coin that traded to the end of the day before has its file (60 hours at most, then the coin counts as gone). Decision at 00:00 UTC, fill at 01:00 UTC, value at 24:00 UTC. So the figures on the page are 12 to 37 hours old.
+
+**The course is worked out anew from the files each time.** A missed day is made up later with the same figures. The run stops, and writes nothing, if a position of an earlier day comes out differently or `start` is changed.
+
+**Which coins.** Every perpetual against tether is kept, because the rule ranks the 60 largest by the median volume of 30 days and a coin must have its history when it gets there. Coins with 8 million dollars a day (or as a 30-day median within the last days) also get fill price, half-spread and
+funding. A hole of more than five days, or a jump beyond threefold after a pause, starts a new coin (`X#2`); a dead coin is closed at its last price. Metals, shares, stable and wrapped coins are left out as in the tested set; a perpetual seen for the first time counts only if the coin also has a spot pair at Binance.
+
+**Funding.** The archive has it only by the month, early in the next one. Until then the depot is charged what the exchange's formula gives on the premium index; on 537 payments of November 2026 the mean error was 0.2 to 0.6 bp and the correlation 0.98 or more (`funding/<month>.csv` then replaces it). The size
+of each month's correction is kept in `corrections` and named on the page.
+
+**What differs from the test.** (1) The test held every position at its share of the money and charged nothing for bringing it back there after prices had moved; here these small daily trades are paid for, 5 bp and the half-spread. (2) Provisional funding within the month. (3) The half-spread of a coin that has just grown rests on
+fewer days. (4) New coins need a spot pair. (5) The first position is bought in one go on the day it begins.
+
+**Proof (28 December 2026).** On the decisions of 1 to 24 December the depot's code, from its own files, holds the same coins as the research code: correlation 0.99998, largest difference 0.0026 of the money. Both differences come from two pairs of coins whose gap to Coinbase is equal to the eighth
+digit: the research panel kept prices as float32. With the same rounding the largest difference is 1e-14.
+
+**What the site may know.** `publish.py` takes `book.json` only, key by key, and refuses the file if it holds anything else. Shares and dollars of a position are those set at the last fill (dollars = share x the depot's money), so no price, volume, funding rate, quantity or return of a coin can be worked out from it, also not from two days.
+
+```
+desk_extra.json: { schema: 1, id, name, generated, start, status: "waiting" | "running", initial,        // waiting: nothing more
+  through, asof, filled,                        // last day, its end, time of the last fill
+  equity, ret, before, last_day, last_day_usd, long, short_, daily: [[date, value]],
+  costs, funding, funding_provisional, corrections: [[month, dollars]], n_trades,
+  positions: [{ symbol, side, weight, value, change }] }                // change: of the share, against the day before
+```
+
+`positions.json` lies beside it for a later valuation during the day: signed quantities, last archive prices, the money, and the shares decided at the end of the last day. It holds prices: never copy it to the site, a log or a cache.
+
 ## `desk_account.json` (schema 1)
 
 Shares are decimals (0.0123 = 1.23%), money is US dollars, times are ISO in UTC, dates are `YYYY-MM-DD`. A missing figure is `null`, never 0.

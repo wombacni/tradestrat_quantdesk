@@ -13,7 +13,8 @@ and shows everything in full; the code repository stays public; the site runs wi
 | | `desk-trade.yml`: takes an own trade of the desk account from an issue the owner opened ([DESK_ACCOUNT.md](DESK_ACCOUNT.md), "Own trades"). Paper money | an issue |
 | | `ci.yml`: lint, tests, synthetic build; `data-smoke.yml`: test of the data sources, by hand | pull request, push |
 | **Cloudflare Pages** | The only copy of the site. **Cloudflare Access** lets only the owner in (login with GitHub). The address is in the log of the step "Deploy to Cloudflare Pages"; the project name is the variable `CLOUDFLARE_PAGES_PROJECT` | upload by `pages.yml` |
-| **Private repository** `wombacni/quantdesk-private` | Daily files of the research records that cannot be public ("Private data" below). No code, no workflow | read by `pages.yml` |
+| **Private repository** `wombacni/quantdesk-private` | Daily files of the research records that cannot be public ("Private data" below), and the tables of the extra depot. No code | read by `pages.yml` |
+| | `coin-demand.yml`, its only workflow (source: `deploy/private/coin-demand.yml` here): pulls the coins' day and works the extra depot out ("The extra depot" below) | its own crons, 08:23 to 15:23 UTC, by hand |
 | **The laptop** | Research only: new tests on the local store (`data/store/`, [DATA.md](DATA.md)), the purchased minute bars, and the daily files of new records for the private repository | by hand |
 
 GitHub Pages is switched off (`PUBLIC_SITE` = `off`, site unpublished). Everything committed to the public repository
@@ -112,6 +113,22 @@ The radar's daily bars are those its own build has downloaded after the close. T
 cache, as the prices of the live strategies are), never in the `market-cache` branch, which is public. Until the first close
 run after this change the stock pages say that the prices are still to come.
 
+### The extra depot
+
+Its tables hold prices of Binance and Coinbase, which may not be passed on. They lie only in `coin_demand/` of the private repository, which only the owner can open, and are pulled there by a workflow of that repository. What it does and why: [DESK_ACCOUNT.md](DESK_ACCOUNT.md), "The extra depot".
+
+| File in `coin_demand/` | Holds | Goes to the site |
+|---|---|---|
+| `days/<date>.csv`, `funding/<month>.csv` | Prices, volumes, half-spreads, funding. Written once | never; `pages.yml` does not even check them out |
+| `state.json` | What the next day has to know of each coin, the first position, a check of the last one | never |
+| `book.json` | The depot's figures, without a price | yes, by `quantdesk/coin_demand/publish.py`, only while `PUBLIC_SITE` is `off` |
+| `positions.json` | Quantities and last prices, for a later valuation | never; it is checked out, but must not be copied or printed |
+
+- **Install it:** copy `deploy/private/coin-demand.yml` to `.github/workflows/coin-demand.yml` of the private repository. It needs no secret: it writes with that repository's own token and reads the code of `main` here. Change it here first. Whoever can push to `main` here decides what runs there.
+- **Size:** about 32 KB a day, 12 MB a year of text; some 6 MB a year in git, state included.
+- **Minutes:** six short starts a day around the archive's hours. One without a new day ends in seconds and counts as one minute; the one that takes the day needs about four. Together about 14 a day or 430 a month, at most about 900. Free accounts have 2,000 a month for private repositories (GitHub's figure, from memory).
+- **When it fails** GitHub sends a mail; days that are missing are made up by the next run. If the tables end four days ago the run is red. If the archive says stop (403, 418, 429, 451) the run stops: do not work around it. Binance's live interface refuses GitHub's servers and is never used.
+
 **How a record gets there.** Set `QUANTDESK_PRIVATE_REPO` to the local clone before the record is written; `report.write_record`,
 which every writer uses (`quantdesk/evidence.py`, `scripts/nl/bench/record.py`), then writes both folders. For records already
 written: `python scripts/private_overlay_build.py`. It finds every withheld record by rule, takes the daily path from the saved
@@ -164,7 +181,8 @@ Only for new tests and for data that is downloaded or bought. Nothing on the sit
 - Never set `PUBLIC_SITE` to anything but `off` while `PRIVATE_DATA_KEY` exists. If the owner wants a public site again:
   first remove the secret, then run a build, check that withheld records show statistics only, then change the variable.
 - Never read, print or copy keys, tokens or secrets. If one is missing, say its name and ask the owner.
-- Never make the private repository public, and never add a workflow to it that publishes anything.
+- Never make the private repository public, and never add a workflow to it that publishes anything (no page, artifact or cache).
+- Never copy a table of `coin_demand/`, or `positions.json`, to this repository, the site, a log or a cache.
 - Do not weaken the withholding rule because the private site shows the data: it decides what is public.
 
 ## Set up once (done on 24 Dec 2026; kept for a rebuild)

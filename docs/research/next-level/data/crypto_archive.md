@@ -31,6 +31,7 @@ v1.1 of 21 Dec 2026 and the [FAQ](https://data.binance.vision/faq.html) of the s
   without advertising (FAQ 15).
 - Automated download, FAQ 8: "Yes, subject to the posted download protocols, script guidelines and technical
   access limits." No numeric limit for the archive was found. The script stops on HTTP 403, 418, 429 or 451.
+- 28 Dec 2026: the owner has the working tables of the extra depot (`docs/DESK_ACCOUNT.md`) kept in his private repository, which only he can open; nothing of them is passed on, the site shows only the depot's own figures.
 - An AI provider may see the data only as a processor that does not keep it or train on it (4.6, FAQ 13).
   **The owner checks the training setting of the AI account before a session reads prices.**
 - The general Binance Terms of Use also apply (1.2) and were not read. Whether the owner's country may use the
