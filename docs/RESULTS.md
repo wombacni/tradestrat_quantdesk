@@ -31,7 +31,7 @@ So for a new result:
    It is the first thing the site shows. No tier, test statistic or name of a criterion in it.
 3. Write the strategy record, so that the result also stands in the leaderboard, return and risk, the correlation, the
    pipeline, "New ideas" and the log with its figures: add the test's saved daily series to `config/research_records.yaml`,
-   a line of advice to `config/audit_verdicts.yaml`, then `python scripts/research_record.py <id>` (it refuses a series
+   a line of advice to `config/audit_verdicts.yaml` and a plain description to `site/assets/strategy-notes.js` (tab "Method"), then `python scripts/research_record.py <id>` (it refuses a series
    that does not give the published figures) and `python -m quantdesk.lab record`. Commit and push the private clone
    first ([HOSTING.md](HOSTING.md)). A test without daily returns of its own says why in the field `no_record` instead.
 4. `python scripts/knowledge_base.py check` (it fails when step 3 was left out), then `render`, and `pytest -q tests/test_findings.py tests/test_knowledge_base.py`.
