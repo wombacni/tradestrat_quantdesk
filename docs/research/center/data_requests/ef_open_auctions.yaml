@@ -10,9 +10,11 @@ needed_for: [ef_gap_auction]
 point_in_time: the auction price is public at the moment of the auction; whether later corrections are in the history is not known and to be checked against the Databento crosses
 dead_names: expected as for the daily bars of the same service (symbol with an as-of date); to be checked on a sample
 second_source: Databento opening crosses of the Nasdaq-100, 94,140 stock-days in the store; for the NYSE only the largest print of the first 15 minutes
-status: approved
+status: loaded
 decision: >-
   Approved (owner, 28 December 2026, in chat): the historical opening and closing auctions of US stocks since 2017 may be read through his existing Alpaca access. Market data only,
   no order address; the key is taken from the environment as the desk's loader does and is never printed or written anywhere. Development years 2017 to 2021 first, into the new
   folder ext/alpaca_auctions; 2022 on into a folder of its own and only when the head orders the read. Never committed.
 date: 2026-12-28
+# loaded 28 December 2026 on a runner of the owner's private repository: 846 of 851 units, 5,472,736 prints, 1,903 names, 3 January 2017 to 31 December 2021, 88 MB
+# missing: December 2021 of RAVN, UFS, MDP, DSPG, HRC, KSU (the service answered with a row outside the asked dates; the loader stopped by its own rule)
