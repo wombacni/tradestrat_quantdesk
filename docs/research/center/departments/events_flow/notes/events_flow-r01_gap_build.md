@@ -1,6 +1,16 @@
 # events_flow-r01: the program of `ef_gap_auction`
 
-28 December 2026, quant. **No return of a real stock after an opening was computed.** Code: `scripts/research/center/events_flow/gap_*.py`; settings: the plan's `config/research/ef_gap_auction.yaml` and
+**State: run, once, 29 December 2026, 0:21 to 0:23, on the frozen commit ffd6b09d3e (freeze 2026-12-28T23:18:33Z). Figures unchecked; the result page is the lead's.**
+
+- `gap_run.py run`: 147 seconds, no fault, verdict of the program AGAINST, 82 looks in `trials.csv`. Largest memory 4.35 GB, a little over the desk's 4 GB.
+- Data: `alpaca_auctions@12e9afe7`, `alpaca_daily@57e2efb8`, `us_panel@0d9b2563`, `databento@21ad374a`, `alpaca_minutes@9d5da84d`. Openings over 40%: all 50 kept by the lead.
+- Written by the program: `docs/research/next-level/results/ef_gap_auction/` (`result.json`, `cuts.csv`, `counts.csv`, `account.csv`, `versions.json`). In the store, `nl_results/center/ef_gap_auction/`: `market.parquet`, `daily.csv`.
+- `paid_gap.py` (after the run): the account fully paid, `account_fully_paid.csv`; in the store `cases.parquet`, `daily_fully_paid.csv`, `daily_plan.csv` (ret, ret_2x, ret_gross, exposure, net_exposure, n_pos, rf). It rebuilds the cases from the
+  run's market table and stops unless net lead and account come out as in `result.json` (they do). Recomputed with the smaller place, not halved: cost falls with the place, more money is lost to whole shares. It does not carry the name `gap_paid.py`,
+  because the frozen program refuses to work beside a `gap_*.py` that was not frozen.
+- **Fault in a label:** the Sharpe ratio "above T-bills" in `result.json` has no T-bill taken off (-0.98); `account.csv` has the right one (-1.06). No verdict hangs on it; the frozen file was not touched.
+
+28 December 2026, quant. Before the run no return of a real stock after an opening was computed. Code: `scripts/research/center/events_flow/gap_*.py`; settings: the plan's `config/research/ef_gap_auction.yaml` and
 `config/research/ef_gap_auction_build.yaml` (readings of section 9, with the number of the point). This part holds for the last text of the plan; the two parts below it are history.
 
 **My own slips.** (1) First pass: volumes of 9:30 to 9:44 counted on order days when only data to 9:27 was allowed; no price. Since allowed for the description.

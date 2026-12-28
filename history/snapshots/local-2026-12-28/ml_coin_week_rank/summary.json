@@ -1,0 +1,51 @@
+{
+ "id": "ml_coin_week_rank",
+ "name": "Coins ranked a week ahead, long and short",
+ "verdict": "inconclusive",
+ "verdict_text": "A learned ranking of coins, long the best and short the worst, made 40% a year in 2022 to 2024 (largest loss 24%). Most of it was a set of signals that failed later; the new part had faded by 2024. The 95% range is above zero, but the deflated Sharpe is below 0.95, and its return beyond the market is not significant (t below 2).",
+ "metric": "sharpe",
+ "point": 1.4037427563448581,
+ "lo": 0.37904878061492636,
+ "hi": 2.4400867993453064,
+ "double_cost": 1.1132008765019474,
+ "deflated_sharpe": 0.6555824662330321,
+ "n_trials": 28,
+ "period": [
+  "2022-01-10",
+  "2024-12-31"
+ ],
+ "source": "ext/crypto_archive (Binance spot and USD-margined perpetuals, hourly bars, funding, half-spreads, positioning), stored forecasts of crypto_models",
+ "run_date": "2026-12-28",
+ "universe": "crypto perpetuals",
+ "benchmark": null,
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+  "Half to two thirds of the gain is a set of eight signals that failed in 2025 and 2026; the new part had faded by 2024.",
+  "Positions of 1.85 times the money without forced closing. With a margin for each coin 14.6% a year were left of 40.3%.",
+  "The capital behind the perpetuals is counted at the T-bill rate, so the Sharpe ratio is that of the positions."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 1.4037427563448581,
+ "total_sharpe": 1.54703019034629,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "machine_learning",
+ "result_doc": "docs/research/next-level/results/ml_coin_week_rank/RESULT.md",
+ "audit": {
+  "date": "2026-12-29",
+  "verdict": "hold",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: a high return on paper, but most of it comes from signals that failed later and single shorts squeeze hard; a version with fully paid positions is tested on later years before anything else."
+ }
+}

@@ -1,0 +1,11 @@
+# Draft for config/research_records.yaml (the head enters it). Series: $QUANTDESK_STORE/nl_results/center/ef_gap_auction/daily_plan.csv
+# columns: date, ret (net), ret_2x, ret_gross, exposure, net_exposure, n_pos, rf. The fully paid form is daily_fully_paid_halved.csv (half of every column).
+  ef_gap_auction:
+    name: "Orders in the opening auction against an overnight move"
+    files: [center/ef_gap_auction/daily_plan.csv]   # columns ret, ret_2x, ret_gross have to be read as net, net_2x, gross
+    split: ["2017-02-01", "2021-12-31", null, null]
+    check: [-1.06, null]                            # Sharpe ratio above T-bills, plan's form, net
+    benchmark: SPY
+    caveats:
+      - "Up to 1.7 times the account for some hours of the day; fully paid it is half of the return and half of the loss."
+      - "The cost of an order in the opening auction is assumed (7.3 bp a round trip); the lead is not above zero without it either."

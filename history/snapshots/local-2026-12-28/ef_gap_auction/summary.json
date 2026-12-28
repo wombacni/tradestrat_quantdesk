@@ -1,0 +1,50 @@
+{
+ "id": "ef_gap_auction",
+ "name": "Orders in the opening auction against an overnight move",
+ "verdict": "loses",
+ "verdict_text": "Taking the other side of traders who must act at the open earned nothing before costs and lost money in every year from 2017 to 2021. It earned less than T-bills after costs.",
+ "metric": "sharpe",
+ "point": -1.0638810251484445,
+ "lo": -1.8581837481265069,
+ "hi": -0.26059542912158185,
+ "double_cost": -1.5905223186530106,
+ "deflated_sharpe": 0.007278049438491312,
+ "n_trials": 1,
+ "period": [
+  "2017-02-01",
+  "2021-12-31"
+ ],
+ "source": "ext/alpaca_auctions (official opening and closing auctions), ext/alpaca_minutes (pre-market prices), ext/alpaca_daily, ext/us_panel, ext/databento crosses (second source), ext/sec_fundamentals (results)",
+ "run_date": "2026-12-28",
+ "universe": "US stocks, S&P 1500 and Nasdaq-100 members of the day, dead companies included",
+ "benchmark": "SPY",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+  "Up to 1.7 times the account for some hours of the day. Fully paid it is half of the return and half of the loss: -6.1% a year, largest loss 29%.",
+  "The cost of an order in the opening auction is assumed (7.3 bp a round trip); the lead is not above zero without it either."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": -1.0638810251484445,
+ "total_sharpe": -0.9770659297738781,
+ "alpha_ann": -0.1302761384846594,
+ "alpha_t": -2.3514464314056074,
+ "beta": -0.016713323298389114,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "sessions",
+ "result_doc": "docs/research/next-level/results/ef_gap_auction/RESULT.md",
+ "audit": {
+  "date": "2026-12-29",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: it lost in every year from 2017 to 2021 and earned nothing before costs."
+ }
+}

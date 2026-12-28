@@ -64,3 +64,5 @@ Every year was positive (3.5% in the second half of 2019, 7.5% in 2022). From 20
 - Coins of 2025 and 2026 are now read. Only months to come can test this rule again.
 - One exchange. Forced closing, exchange failure, taxes and larger orders are not modelled. Whether the owner may trade perpetuals was not checked.
 - The development figures were recomputed by a second agent with own code (1.73, 0.91, 1.72); the read itself was not.
+
+**Open point, 29 December 2026:** by its file names the archive's funding ends with November 2026, while prices go on to 24 December. Funding is probably missing in the last three weeks of this read (about 21 of 720 days). Not checked, so that these days are not opened for it; the effect should be small.

@@ -133,6 +133,30 @@ export const NOTES = {
     why: "New money from one region reaches prices there first and the rest of the market a little later.",
     risks: "The signal hardly ranks the coins any more, the later gain came from the short side in a falling market, and it needs very low fees.",
   },
+  ef_gap_auction: {
+    summary: "Buys stocks that open far lower than they closed and sells short those that open far higher, inside the opening auction, and is out again the same evening.",
+    steps: [
+      "At 9:27 New York time it looks for stocks that moved far overnight without having reported results.",
+      "Orders count only in the opening auction: a purchase 0.75 to 1.5 usual daily ranges under the last close, a short sale as far over it.",
+      "Whatever fills is closed in the closing auction of the same day.",
+      "Up to ten places a side, a tenth of the account each.",
+      "Full result: docs/research/next-level/results/ef_gap_auction/RESULT.md.",
+    ],
+    why: "Whoever has to trade at the open takes any price, so the open might overshoot and come back during the day.",
+    risks: "It did not come back. A few large moves went on all day and made the loss.",
+  },
+  ml_coin_week_rank: {
+    summary: "Three learning models rank coins by how they should do over the next week. The best fifth is bought, the worst fifth sold short.",
+    steps: [
+      "Every four hours a small part of the money goes into the new best and worst fifth and stays there for seven days.",
+      "The ranking is freed of the mere preference for calm coins or for coins that move with the market.",
+      "As much money long as short, on Binance perpetuals.",
+      "Costs are 5 bp a side plus the measured half-spread; funding is paid and received.",
+      "Full result: docs/research/next-level/results/ml_coin_week_rank/RESULT.md.",
+    ],
+    why: "Crowded and stretched coins tend to do worse in the week after, and their holders are slow to leave.",
+    risks: "Much of the gain rests on signals that failed in 2025 and 2026. A coin sold short can double within days.",
+  },
   cr_fall_goes_on: {
     summary: "Sells a coin short after it has fallen a fifth or a third against the other coins within three days, and buys five similar coins for the same money.",
     steps: [

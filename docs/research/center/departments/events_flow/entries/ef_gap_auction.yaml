@@ -1,0 +1,48 @@
+id: ef_gap_auction
+title: Orders in the opening auction against an overnight move, closed in the closing auction
+family: sessions
+group: followups
+status: preregistered
+asset_class: US stocks, S&P 1500 and Nasdaq-100 members of the day, dead companies included
+horizon: hours, from auction to auction
+period: 2017-02-01 to 2021-12-31 (development); later years not opened
+tested_on: '2026-12-28'
+idea: >-
+  At 9:27 a program places limit orders on the open in stocks whose pre-market price has moved far without results: purchases 0.75, 1, 1.25 and 1.5 daily ranges under the last close, short sales as far over it. Fills are closed in the closing auction of the same day.
+  Main figure: lead of both legs over like stocks without a gap, each day counting once, after cost.
+idea_source: Department events_flow, round events_flow-r01; Della Corte, Kosowski and Wang 2015 (working paper, excerpt), Berkman and others 2012 (abstract)
+reason: Who must trade at the open wants the open, not the price; an order inside the auction pays no spread. All earlier rules on these stocks sent market orders after the opening.
+data: ext/alpaca_auctions (official opening and closing auctions), ext/alpaca_minutes (pre-market prices), ext/alpaca_daily, ext/us_panel, ext/databento crosses (second source), ext/sec_fundamentals (results)
+data_read:
+- ext/alpaca_auctions, ext/alpaca_minutes, ext/alpaca_daily, ext/us_panel, members of the day | 2017-02-01 to 2021-12-31 | development, run once after the freeze; not blind from 9:31 on
+- the same | 2022-01-03 to 2026-12-24 | not opened; the auctions of these years are not loaded
+locked_read: none; all five conditions for a read were missed
+benchmark: like stocks without a gap on the same day, from auction to auction; SPY beside it (18.2% a year, largest loss 34%)
+headline:
+  metric: lead of both legs over like stocks after cost, bp a day (95% interval)
+  value: -13.4
+  lo: -24.7
+  hi: -2.2
+plain: Taking the other side of traders who must act at the open earned nothing before costs and lost money in every year from 2017 to 2021.
+result: >-
+  Net lead -13.4 bp a day (-24.7 to -2.2), before cost -6.1 (-17.4 to +5.2), at twice the cost -20.7. Purchases -36.3 net, short sales +3.4 (t 0.5). By year -8, -25, -10, -18, -6. Account of 25,000 dollars, ten places a side of a tenth: -12.2% a year, largest loss 50%; half the
+  size, fully paid: -6.1%, 29%. From the auction to the second minute +0.6 (error 2.3). S&P 500 and Nasdaq-100 +7.0 before cost, S&P 400 +15.8, S&P 600 -57.8. 43,953 filled orders on 1,210 days. The Nasdaq-100 part is identical with the Databento cross.
+verdict: >-
+  AGAINST by the frozen plan; Tier C. All five conditions for a read missed. Excludes a lead above about 5 bp before cost for orders chosen at 9:27, against a cost of 7.3. Before cost it is zero, not a proven loss. It does not show that openings never overshoot, nor refute the paper.
+failure_class: no_gross_edge
+trials: 1
+reopen_if: Order imbalance messages or quotes before 9:28 that tell which gaps come back, on years nobody has read; not another limit, list, leg or direction on 2017 to 2021.
+notes: >-
+  One form, no choice among settings; 83 rows of figures in the department's log, about 60 of them cuts and 40 further looks by the skeptic. The error was 5.8 bp instead of the 3.6 planned (stand-ins swing less than gap stocks), so the true odds at 13.5 bp were about 29 in 100, not 48. Recomputed by a second agent with own
+  code: -13.1, the same verdict on every condition. Dropping days with heavy trading after the auction, as the first draft wanted, would have flattered the lead by 5 bp. Closest entries: night_day, search_intraday; NC01, IS02 and IN07 of the strategy search.
+sources:
+- docs/research/next-level/results/ef_gap_auction/RESULT.md
+- docs/research/next-level/results/ef_gap_auction/result.json
+- docs/research/next-level/prereg/ef_gap_auction.md
+- docs/research/center/departments/events_flow/notes/events_flow-r01_gap_checker.md
+- docs/research/center/departments/events_flow/notes/events_flow-r01_skeptic_gap_result.md
+links:
+  code: scripts/research/center/events_flow/gap_run.py
+  config: config/research/ef_gap_auction.yaml
+  prereg: docs/research/next-level/prereg/ef_gap_auction.md
+  result: docs/research/next-level/results/ef_gap_auction/RESULT.md

@@ -15,11 +15,11 @@ new: >-
 data: >-
   Stored forecasts 2022 to 2024; for 2025 and 2026 the raw files are in the store, the inputs must be built (no download). Edge 12.6 bp a day (yearly fits, on perpetuals, after funding), cost 2.4; at 2024's strength 10.2. Expected 28 to 37% a year after costs if it lasts, 14% at half, zero if it
   fades like coin_neutral; largest loss 13 to 32% by arithmetic, more in truth. About 0.32 of capital traded a day, 15 to 27 coins a side. 723 days show 31% a year or more (Sharpe 1.8). 2025 and 2026 are read for other coin rules, not for these forecasts: not blind.
-status: approved
+status: tested
 decision: >-
   Approved as a pre-registered test in two steps (head, 28 December 2026): the week-ahead ranking of crypto_models, long the best and short the worst fifth on Binance perpetuals, a
   seventh of the book a day, yearly fits as main form. An edge of about four to five times its cost in published figures and many bets a day; against it stands the neutral book of
   coin_neutral, which failed in 2025 and 2026 and shares about a quarter of the ranking. Step 1 is the book on 2022 to 2024 from stored forecasts; step 2, one read of 2025 and 2026,
   only if step 1 clears hurdles fixed beforehand and the gap between 2.1 by arithmetic and 0.55 to 0.71 of the related trees is explained.
-kb:
+kb: ml_coin_week_rank
 date: 2026-12-28

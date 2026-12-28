@@ -1,0 +1,58 @@
+id: ml_coin_week_rank
+title: "Coins ranked a week ahead by three learners, long the best fifth and short the worst on perpetuals"
+family: machine_learning
+group: followups
+status: preregistered
+asset_class: crypto perpetuals
+horizon: one week, in 42 overlapping parts
+period: 2022-01 to 2024-12
+tested_on: '2026-12-28'
+idea: >-
+  The stored week-ahead forecasts of crypto_models (ridge, trees and a network, equal parts), made neutral to volatility and beta. Every four hours one 42nd of the money goes long into the best fifth and short into the worst fifth of
+  all coins with a Binance perpetual, held seven days.
+idea_source: >-
+  Head of research, 28 Dec 2026, from crypto_models (a ranking judged long-only on spot); the department moved from the 24-hour to the week-ahead ranking because the first hardly pays its trading. Closest source: Pang and Wang 2026 (arXiv 2611.01951), against.
+reason: >-
+  Most of the ranking lies in the coins to avoid, which a long-only book cannot earn. Who pays: holders of crowded and stretched coins; no forced trader could be named.
+data: ext/crypto_archive (Binance spot and USD-margined perpetuals, hourly bars, funding, half-spreads, positioning), stored forecasts of crypto_models
+data_read:
+- "ext/crypto_archive, spot and perpetuals | 2022-01-01 to 2024-12-31 | development, one run; not blind, read by crypto_map, crypto_models, coin_neutral and coin_premia"
+- "the same | 2025-01-01 to 2026-12-24 | not opened by this test"
+locked_read: none; the gate for a read was not met
+benchmark: zero after costs; beside it Bitcoin (42.0% a year, largest loss 67%), the coin trend (15.5%, 14%) and SPY (10.7%, 23%)
+headline:
+  metric: Sharpe ratio, main form, net, 2022 to 2024
+  value: 1.38
+  lo: 0.47
+  hi: 2.37
+plain: >-
+  A learned ranking of coins, long the best and short the worst, made 40% a year in 2022 to 2024 (largest loss 24%). Most of it was a set of signals that failed later; the new part had faded by 2024.
+result: >-
+  Main form, positions of 1.85 times the money: 40.3% a year, largest loss 23.8%, Sharpe ratio 1.38 (0.47 to 2.37); 53%, 50% and 18% by year. With a margin for each coin and a cap on shorts: 14.6%, 25.5%, 0.53. Without the eight signals of
+  coin_neutral: 12.8%, 0.64, and -17% in 2024. Missed: safe form (14.6% of 15% asked), 2024 alone (0.71 of 0.8), the part beyond the failed book (32% of 50%), and one condition of the error check. No error, leak or false price was found. The
+  learned mix is not shown to beat the plain mean of the eight signals (+10 points a year, -11 to +30). 11 of the 40 points were funding, most of it from squeezes in a few coins in autumn 2023.
+verdict: >-
+  SUSPECT by the frozen plan (four of nine hurdles missed); without the error check, and by a second person's figures, STOP. No read of 2025 and 2026. "Not enough shown", not "nothing there": all misses lie within chance.
+failure_class: no_better_than_simpler
+trials: 28
+reopen_if: >-
+  A second version (ml_coin_week_rank_v2, fixed stakes) was asked for by the owner on 28 Dec 2026 and has its own plan. Beyond it: a ranking whose part outside the known signals does not fade.
+notes: >-
+  The condition that made it SUSPECT was weak: our forecasts against the trees of coin_neutral in her construction, 0.51 Sharpe apart with a chance error of 0.66; a second person's code gave 0.49, below the limit of 0.5. Volatility was 29%, not the 17.6%
+  expected from monthly means of overlapping weeks. Two holes in the archive (26 Feb and 1 Apr 2022, 48 and 49 perpetuals) were found and filled from spot; they move coin_neutral by at most 0.01.
+config: config/research/ml_coin_week_rank.yaml
+links:
+  prereg: docs/research/next-level/prereg/ml_coin_week_rank.md
+  result: docs/research/next-level/results/ml_coin_week_rank/RESULT.md
+  code: scripts/research/center/models/week_rank
+sources:
+- docs/research/next-level/results/ml_coin_week_rank/RESULT.md
+- docs/research/next-level/results/ml_coin_week_rank/result.json
+- docs/research/next-level/results/ml_coin_week_rank/forms.csv
+- docs/research/next-level/results/ml_coin_week_rank/hurdles.csv
+- docs/research/next-level/prereg/ml_coin_week_rank.md
+- docs/research/center/departments/models/rounds/models-r02.md
+- docs/research/center/departments/models/notes/models-r02_skeptic_plan.md
+- docs/research/center/departments/models/notes/models-r02_skeptic_result.md
+- docs/research/center/departments/models/notes/models-r02_checker.md
+- docs/research/next-level/registry.csv

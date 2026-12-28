@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 56 | 0 |
+| Pre-registered follow-up tests | 58 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 71 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **292** | **0** |
+| **All entries** | **294** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,10 +40,10 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 118 |
+| Why it did not pass (main reason) | Tests, of 120 |
 |---|---|
-| a simpler rule does as well (`no_better_than_simpler`) | 29 |
-| no edge before costs (`no_gross_edge`) | 18 |
+| a simpler rule does as well (`no_better_than_simpler`) | 30 |
+| no edge before costs (`no_gross_edge`) | 19 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | the sample cannot decide (`low_power`) | 14 |
 | not a failure (measurement or open) (`none`) | 12 |
@@ -237,6 +237,8 @@ From the first round of the research center (28 Dec 2026):
 40. **A plan's data rules are steps in an order.** "Weekend rows are dropped" was read in two ways (before or after returns are computed) and moved the result by more than the tolerance. Let the checker write down his readings before the freeze.
 41. **Cut a first sight by year and by single case before it becomes a card.** `cr_fall_goes_on` rested on 5.6% in four days after deep falls of coins. Counted once a fall, with clean partners and all costs it was 2.7%, three collapses of 2022 carried it, and 2024 lost money.
 42. **Power measured on real outcomes must be centred within each year.** In the same test a script that centred over three years showed the skeptic where the last year lay before the plan was frozen. The head then set the bar himself, without knowing the figure.
+43. **Take the scatter from the event's own kind of cases.** `ef_gap_auction` planned with calm stand-ins: 3.6 bp of error, 48 chances in 100. Gap stocks gave 5.8 bp and about 29 in 100. Without such cases multiply the error by 1.5 to 2 and say so.
+44. **Ask of every exclusion when it is known.** Three reasonable-looking repairs of the same test looked past the entry; dropping days with heavy trading after the auction would have added 5 bp to the result.
 
 ### Drawdown rules: what the records say
 
@@ -387,7 +389,7 @@ Counts:
 | Swing, breakout and pullback setups | 6 | 3 | 2 |  |  | 1 | 12 |
 | Sector-relative stock rules | 5 | 2 |  |  |  |  | 7 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
-| Sessions: overnight, last half hour, intraday momentum |  | 3 | 3 |  | 5 |  | 11 |
+| Sessions: overnight, last half hour, intraday momentum |  | 4 | 3 |  | 5 |  | 12 |
 | Calendar and flow effects |  | 5 | 6 |  | 13 |  | 24 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
 | Volatility premium (option selling, VIX roll) |  | 1 | 7 |  | 8 |  | 16 |
@@ -399,7 +401,7 @@ Counts:
 | Stock selection on fundamentals and published signals |  | 7 | 5 | 1 | 21 |  | 34 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
-| Machine learning |  | 6 | 1 |  | 2 |  | 9 |
+| Machine learning |  | 7 | 1 |  | 2 |  | 10 |
 | Method: the bar, power, evidence strength |  | 2 | 10 |  |  |  | 12 |
 <!-- /KB -->
 
@@ -557,6 +559,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `x_overnight_only` | Holding only overnight (review team F) | exploratory | 2010-2021, gross a year overnight/intraday: SPY 10.0%/5.4%, QQQ 14.2%/6.6%, IWM 14.6%/-0.3%. Net Sharpe at 2 bp a side: SPY -0.06, QQQ 0.30, IWM 0.30… | no research line | costs take it |
 | `x_intraday_momentum_us` | Intraday momentum on SPY and QQQ (last half hour) (review team F) | exploratory | First half hour signal: SPY -0.6 bp a trade gross, QQQ +0.7 bp; net Sharpe -1.21 and -0.56. Rest-of-day signal: 1.0 and 1.7 bp gross (t 1.2 and 1.6). | nothing | no edge before costs |
 | `x_dax_last_half_hour` | DAX last-half-hour momentum (review team F) | exploratory | Rest-of-day signal: 2.6 bp gross (t 4.8). Net Sharpe filled one minute later: 0.83 [0.10, 1.55] at 1.5 points, 0.51 without 2020, -0.07 at 3 points;… | at most one pre-registered test, only if the owner will trade futures | costs take it |
+| `ef_gap_auction` | Orders in the opening auction against an overnight move, closed in the closing auction | pre-registered test | -13.40 [-24.70, -2.20] lead of both legs over like stocks after cost, bp a day (95% interval) | AGAINST by the frozen plan; Tier C. All five conditions for a read missed. Excludes a lead above about 5 bp b… | no edge before costs |
 
 Considered and never tested: Overnight versus intraday part of the reversal (overnight drift) (`idea_a2`: reject); Trade the last 30 minutes in the direction of the day (`idea_t15`: reject); End-of-day momentum from hedging and leveraged-ETF rebalancing flows (`idea_w2_11`: reject); Buy at the close, sell at the open (index ETFs, or a stock long-short) (`idea_t16`: reject); Day-end reversal, closing-order imbalance, last half hour (`idea_a6`: reject).
 
@@ -725,6 +728,7 @@ Considered and never tested: Commodity producer shares against the commodity (GD
 | `path_shape` | A small learned model on the shape of the past year's price path | pre-registered test | 0.01 [-0.03, 0.04] locked mean monthly rank correlation, learned minus 12-1 momentum | Tier C. Falsifier 4 (abroad) met, by a hair over the whole period; the stop (1) and the locked falsifiers 2 a… | no edge before costs |
 | `trend_factor` | Trend factor on moving averages of 3 to 1,000 days among S&P 500 members | pre-registered test | -0.01 [-0.03, 0.01] locked mean monthly rank correlation of the forecast | Tier C. Falsifiers 1, 2 and 3 met, 4 and 5 not. Criteria failed: 2, 3, 4; 6, 8, 9 not shown. Confirmatory p 0… | no edge before costs |
 | `crypto_engine2_models` | Chart engine, second version, model stage: does a neural network see patterns better than… | pre-registered test | -37.70 [-44.50, -31.00] points of agreement with the owner's eye, network less checklist, 220 charts of his second round (R1) | Exploratory, no tier. The checklist stays the recogniser; the network names nothing by itself. R5 and R6 (ear… | a simpler rule does as well |
+| `ml_coin_week_rank` | Coins ranked a week ahead by three learners, long the best fifth and short the worst on p… | pre-registered test | 1.38 [0.47, 2.37] Sharpe ratio, main form, net, 2022 to 2024 | SUSPECT by the frozen plan (four of nine hurdles missed); without the error check, and by a second person's f… | a simpler rule does as well |
 
 Considered and never tested: Machine-learning composites of published signals (`idea_w4_13`: reject); Learned weights on the dashboard's price and volume metrics (ridge towards equa… (`idea_hr_learned_weights`: tested on 23 Dec 20…).
 

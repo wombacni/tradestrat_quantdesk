@@ -1,0 +1,12 @@
+figure,long,short
+orders a year,5597.971,5879.111
+"orders on days without auction data, in all",0.0,0.0
+stocks filled a year,2318.482,1938.225
+share of orders filled,0.414,0.33
+days a year with a fill,221.834,232.094
+not sent for lack of places,0.659,0.624
+"gaps from the first limit, a year",5028.098,4161.489
+of them with an order at 9:27,0.476,0.477
+"of them with an order, S&P 500 and Nasdaq-100",0.657,0.637
+"of them with an order, S&P 400",0.326,0.337
+"of them with an order, S&P 600",0.29,0.327

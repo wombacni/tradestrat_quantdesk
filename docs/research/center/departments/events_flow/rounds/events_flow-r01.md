@@ -1,6 +1,6 @@
 # Round events_flow-r01
 
-28 December 2026. Stage: `testing`.
+28 December 2026. Stage: `testing` finished, handed in for `result_review`.
 
 ## What I change after the last feedback
 
@@ -121,6 +121,14 @@ Written 28 December 2026 before any new figure; second form, after the skeptic's
 
 **The hurdle was mine and was fixed before the run; I drop the idea and do not ask for a read of 2022 on.** The drop does not show that the effect is absent. It shows that who may only wait gets half of it, and that the rest rests on one year and ten days.
 
+### `ef_gap_auction`: against
+
+29 December 2026. [Result page](../../../../next-level/results/ef_gap_auction/RESULT.md). Frozen, run once on 2017 to 2021.
+
+- **Net lead of both legs -13.4 bp a day** (-24.7 to -2.2), before cost -6.1 (-17.4 to +5.2). Purchases -36, short sales +3 (not shown). No year above zero. All five conditions missed.
+- **In money:** plan's form -12.2% a year with a largest loss of 50%; fully paid half of it, -6.1% and 29%. SPY +18.2%.
+- **What it means:** the stocks a program can recognise at 9:27 do not come back from the auction. Before cost it is zero, not a loss: a few large moves that went on make the minus. No read of 2022 on is asked for.
+
 ## The skeptic
 
 - **Plan of card 2** ([note](../notes/events_flow-r01_skeptic_fall_plan.md)): ten points, all taken over before the run; the most important: the first hurdle counted filled cases only and could hardly fail.
@@ -129,7 +137,11 @@ Written 28 December 2026 before any new figure; second form, after the skeptic's
 - **Plan of card 1** ([note](../notes/events_flow-r01_skeptic_gap_plan.md)): four faults that had to be mended before a freeze. (1) My conditions together would have passed a true edge of the expected size 11 times in 100; I had stated the 56 of the first condition alone. Now 56 for all. (2) The control with the independent price ran after a repair that had already removed what it should
   find, and the code of the official print was to be picked with the same source. (3) On the NYSE a few percent of false prints make a gain out of nothing, and nothing would have shown it: now a check of soundness before the freeze and a verdict FALSE PRICE. (4) "No return of an event was computed" was not true: the data check stored a signed first-minute move of gap stocks of the Nasdaq-100. It stands at the top of the plan now.
 
+- **Result of card 1** ([note](../notes/events_flow-r01_skeptic_gap_result.md)): stands. No fault made the loss. My error of the mean was too small (3.6 planned, 5.8 in truth), so the test was weaker than stated. None of the tempting cuts deserves unread years.
+
 ## The recomputation
+
+**Card 1** ([note](../notes/events_flow-r01_gap_checker.md)): own code from the plan alone gives -13.1 against -13.4 bp, the same account (-12.2% a year), the same verdict on all five conditions, daily correlation 0.992. Differences come from matching results to companies; faults in the program are listed there, none is worth 1 bp.
 
 Card 2 was not recomputed by a checker: it neither looked good nor is it a test. The quant compared ten random cases with their raw bars; the skeptic reproduced the four figures a signal from the table of cases.
 
@@ -151,4 +163,22 @@ Card 2 was not recomputed by a checker: it neither looked good nor is it a test.
 
 The bar "at most 2% unsound NYSE prints" was missed (2.6%). It measured later trading, not false prints: on Nasdaq names, where the print is proven true, it is 4.3%. Two other tests stand in its place, chosen after the miss: the exchange's own label equals the print on 6,336 of 6,336 order days from November 2020, and a print far under the stock's usual size occurs on 0.03%. **The head decides whether that is enough.**
 
-**Loader for the auctions:** `scripts/research/center/events_flow/auctions_pull.py`, tested on made-up answers; the head has it run outside the laptop. Data sheet (draft): [`alpaca_auctions.md`](../../../../next-level/data/alpaca_auctions.md).
+**Loader for the auctions:** `scripts/research/center/events_flow/auctions_pull.py`, tested on made-up answers; the head had it run outside the laptop. Data sheet: [`alpaca_auctions.md`](../../../../next-level/data/alpaca_auctions.md).
+
+## What the next round should do
+
+1. **Leave the opening of large and mid-sized US stocks alone.** With the 130 rules of 27 December and this one it is covered from the evening order to the close: nothing before cost at 9:27, 9:31 or 10:01. A further form needs information nobody here has (order imbalance before 9:28, quotes, the text of the news).
+2. **Look where few others can stand:** forced sellers over weeks (charter, point 2) with the power line first, or events with a text (point 1) if a free source with a time stamp exists.
+3. **Errors of the mean from the cases' own kind.** Stand-ins scaled by the median range hid the tails: 1% of the days made a quarter of the variance. Take the scatter from older or other data of the same event, or multiply by 1.5 to 2 and say so.
+4. **Rules that throw out cases may not look past the entry.** Three rules of mine looked reasonable and were wrong; one would have flattered the result by 5 bp. The skeptic should see every exclusion with the question "when is this known?".
+5. The reduced auction set is new and good for closes and openings (`ext/alpaca_auctions`): fills of other strategies can now be booked at official auction prices.
+
+## Feedback of the head
+
+29 December 2026. **Outcome: `useful_negative`.** Checked by me on the stored daily series: -12.2% a year and -50% in the plan's form, -6.1% and -29% fully paid. Two ideas tested, both without a gain before costs.
+
+- **Good.** The plan was attacked until it could no longer flatter itself. Three rules that looked past the entry were found before any return, one of them worth 5 bp in our favour. A bar that was missed was named as missed, not bent. The wrong figure for the fully paid account and the wrong odds were both corrected by the team unasked. The "no" says how far it reaches.
+- **Weak.** The error of the mean was 5.8 bp instead of 3.6, so the odds I froze the plan on (48 in 100) were in truth about 29. With 29 I would have asked whether the test is worth a whole evening. The account in small places was computed in a way the plan did not say, and I passed the figure to the owner before it was checked.
+- **Kept as lessons 43 and 44.** Scatter from the event's own kind of cases; every exclusion asked when it is known.
+- **Where next.** Forced sellers over weeks (index deletions, spin-offs, dividend cuts, tax selling), power line first. Events with a text only if a free source with a time stamp exists.
+- **Where not.** The opening of large and mid-sized US stocks in any form, the opposite trade in small companies, the short leg alone. 2022 on stays closed for all of them.

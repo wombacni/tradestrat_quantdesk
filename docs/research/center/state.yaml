@@ -43,9 +43,17 @@ rounds:
   closed: '2026-12-28T20:37:22+00:00'
 - id: events_flow-r01
   department: events_flow
-  stage: testing
+  stage: closed
   started: '2026-12-28T20:20:53+00:00'
+  outcome: useful_negative
+  feedback: 'Shorting after bad results and orders in the opening auction against overnight moves: neither earned
+    anything before costs.'
+  closed: '2026-12-28T23:39:35+00:00'
 - id: models-r02
   department: models
   stage: testing
   started: '2026-12-28T20:37:22+00:00'
+- id: cross_asset-r01
+  department: cross_asset
+  stage: scouting
+  started: '2026-12-28T23:41:56+00:00'

@@ -55,6 +55,28 @@ records:
     caveats:
       - "Three collapses of 2022 carry nearly all of the gain; without them 1.7% a year."
       - "2024 lost money, which ended the test. 2020, 2021, 2025 and 2026 were not opened for this rule."
+  ef_gap_auction:
+    name: "Orders in the opening auction against an overnight move"
+    files: [center/ef_gap_auction/daily_plan.csv]
+    columns: {ret: net, ret_2x: net_2x, ret_gross: gross}
+    split: ["2017-02-01", "2021-12-31", null, null]
+    check: [-1.06, null]
+    benchmark: SPY
+    caveats:
+      - "Up to 1.7 times the account for some hours of the day. Fully paid it is half of the return and half of the loss: -6.1% a year, largest loss 29%."
+      - "The cost of an order in the opening auction is assumed (7.3 bp a round trip); the lead is not above zero without it either."
+  ml_coin_week_rank:
+    name: "Coins ranked a week ahead, long and short"
+    maker: coin_week
+    files: [center/ml_coin_week_rank/daily.parquet]
+    form: main
+    split: ["2022-01-08", "2024-12-31", null, null]
+    check: [1.38, null]
+    benchmark: null
+    caveats:
+      - "Half to two thirds of the gain is a set of eight signals that failed in 2025 and 2026; the new part had faded by 2024."
+      - "Positions of 1.85 times the money without forced closing. With a margin for each coin 14.6% a year were left of 40.3%."
+      - "The capital behind the perpetuals is counted at the T-bill rate, so the Sharpe ratio is that of the positions."
   # --- 22 December 2026: the programme and its follow-ups
   multi_premium: {name: "Diversified premium portfolio: six ideas in one book", files: [multi_premium/dev/daily_grid.parquet, multi_premium/locked/daily_grid.parquet], pick: {cell: average}, check: [1.09, 0.78]}
   crypto_trend: {name: "Bitcoin and Ether only in an uptrend", files: [crypto_trend/trend_daily.parquet, crypto_trend/locked/trend_daily.parquet], pick: average, calendar: true, check: [1.57, 0.54], benchmark: null}
