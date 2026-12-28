@@ -1,0 +1,5 @@
+results, open 10% or more down: a year 198 by group {1: 38.0, 2: 47.0, 3: 113.0} by year {2017: 182, 2018: 239, 2019: 281, 2020: 142, 2021: 122}
+days a year 98 most on a day 10 share on 10 busiest 0.08 slots of 5 used 0.75
+unsigned day range high to low, median % 10.9
+gap down 1 ATR no results, by exchange a year {'CBOE': 2.0, 'NASDAQ': 789.0, 'NYSE': 1464.0, 'OTC': 10.0, 'TXSE': 9.0, 'unknown': 449.0} by year {2017: 1583, 2018: 1533, 2019: 1807, 2020: 6791, 2021: 1559} median gap % 3.9
+gap up 1 ATR no results, by exchange a year {'CBOE': 1.0, 'NASDAQ': 526.0, 'NYSE': 948.0, 'OTC': 9.0, 'TXSE': 6.0, 'unknown': 407.0} by year {2017: 1712, 2018: 1330, 2019: 1240, 2020: 3495, 2021: 1466} median gap % 4.1

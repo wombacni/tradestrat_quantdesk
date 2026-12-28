@@ -1,0 +1,16 @@
+id: ef_night_winners
+department: events_flow
+title: Hold overnight only what has risen overnight (closing auction in, opening auction out)
+thesis: Stocks whose return of the last month came at night go on earning it at night. Bought in the closing auction, sold in the opening auction, 20 names every night.
+who_pays: Buyers who want the stock at the open whatever the price (attention, private investors).
+source: >
+  Lou, Polk, Skouras 2019 (excerpt; best tenth about 9 bp a night 1993 to 2013, nearly half of the long-short figure gone with a midquote open); Elm Wealth 2022 (blog; from 60% to 10-15% a year long-short after 2013);
+  two overnight funds closed in 2023 (press excerpts).
+nearest: [night_day, x_overnight_only, IN05]
+new: Ranking on past nights instead of momentum, in mid-sized and small companies; the reopening condition written into night_day.
+data: us_panel, S&P 400 and 600, 2017 to 2021 daily opens, 2022 on unread; easily visible (about 1 to 2 bp a night). Expected 2 to 4 bp a night against at least 4 of cost for two auctions.
+status: rejected
+decision: >-
+  2 to 4 bp expected against at least 4 of cost; night against day is on record here and two funds built on it have closed.
+kb:
+date: 2026-12-28

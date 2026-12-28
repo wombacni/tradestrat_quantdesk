@@ -1,0 +1,28 @@
+id: ef_gap_auction
+department: events_flow
+title: Take the other side of the opening auction (limit on the open against a gap without news, out in the closing auction)
+thesis: >
+  Whoever must trade at the open pays for it. The evening before, or before 9:25, a buy limit "on the open" lies one average daily range (ATR, 14 days) under the last close of every S&P 500, 400 and 600 stock
+  without results since that close, and a short-sale limit "on the open" one range over it. What fills, fills at the auction price; everything is closed in the closing auction of the same day. No spread is paid, no position is held overnight.
+who_pays: >
+  Holders and funds that sell at the open whatever the price after a bad night, and private buyers who chase a rise at the open. They keep paying because they want the open, not the price. Fast traders take most
+  of it within a minute; an on-open order stands in the same auction as theirs.
+source: >
+  Della Corte, Kosowski, Wang, Market Closure and Short-Term Reversal, working paper Nov 2015 (cicfconf.org, excerpt; tables checked by the lead), S&P 500, 2011 to 2014, long and short, before costs: signal at 9:25 and
+  fill at 9:30 0.31% a day, signal at 9:30 and fill at 9:31 0.11%, at 9:45 0.04%. All stocks 2.03% a day to 2006, 1.05% from 2007 to 2014. Berkman and others 2012 (abstract). Brown, The quote not taken (excerpt): +22 bp from the opening auction to the close, 2014 to 2022,
+  other signal. Against: Chan 2012 (blog, his own version dead after 2008); QuantRocket (blog, bought a minute after the open: lost); Bogousslavsky 2016 (excerpt, opening prints of small stocks fake reversals).
+nearest: [NC01, IS02, IS04, IN07, P05, night_day]
+new: >
+  The order. All six bought at 9:31, 9:36 or 10:01 with a market order; none could see what lies between the auction and the first minute, where the paper finds two thirds. The limit is the signal, so nothing is known too early.
+  Why the known deaths do not apply: no spread, not the first minute after the open but the auction itself, and a long leg of its own.
+data: >
+  day.parquet of ef_r01 (members of the day, dead names in), February 2017 to 2021; read by others only from 9:31 on. 2022 to 2026 unread. A year, no results: 2,724 cases down on 233 days, 1,897 up on 234 days; half of the falls lie in 2020.
+  Needs the official opening price of the NYSE (request ef_open_auctions): on 20% to 27% of the gap days the store's open is an early small print. Smallest visible effect (2.8 errors, days weighted equally): long 14.5 bp,
+  short 14.7, both legs together about 10 bp a case. Expected, judgement: 15 bp long, 12 short (0 to 30); cost 7.
+status: needs_data
+decision: >-
+  Approved in substance (head, 28 December 2026): a new mechanism, because the order takes part in the auction instead of paying the spread, about 4,600 cases on 233 days a year, a
+  payer in a hurry, and unread years from 2022. NC01 speaks for the short side: rises without a filing, bought at 10:01, lost 48 bp in three sessions. Waits for official opening
+  prices; whether the owner's Alpaca access may be used for them is his decision. The plan and the code are prepared meanwhile, no return is computed before the data are there.
+kb:
+date: 2026-12-28

@@ -1,0 +1,23 @@
+id: ef_results_fall_short
+department: events_flow
+title: Sell short what has fallen a tenth on bad results, with an order the short-sale rule allows
+thesis: >
+  A stock that is down 10% or more at 10:00 on the morning after results goes on falling to the close. Sell it short with a resting limit one cent over the last price, valid ten minutes, and buy it back in the closing auction. At most five at a time.
+who_pays: >
+  Holders who sell through the day because funds decide slowly and work large orders. Short sellers, who would close the gap at once, may not hit the bid after a fall of 10% (Rule 201 of Regulation SHO, that day and the next). The rule stands, so the cause stands.
+source: >
+  The desk's own IS02 C and P05 short (27 December 2026, 2017 to 2021, development, chosen after the first look). Rule 201: summary of the SEC's own question page and FINRA notice 10-48 in a search result, not opened.
+  Alpaca, margin and short selling (page read through the fetch tool): no borrow fee for easy-to-borrow stocks; nothing said about Rule 201.
+nearest: [IS02, P05, NC10, earn_react_intraday]
+new: >
+  Not a new signal, said openly: the strongest one of the whole area, dropped only because its fill at 10:01 was not allowed. New is the order (waiting over the bid, filled only if a later bar trades through it), so the minute bars can
+  say how much of the gain is lost when the price has to come to the seller; and 2022 to 2026, which nobody has read.
+data: >
+  Minute bars and 8-K item 2.02, members of the day. Seen, before costs, 10:01 to the close: 72 bp (t 3.6, 107 a year, over USD 20M traded a day), by year 151, 54, 80, 13, 47; the wider set from 9:31 80 bp over like stocks, 56 of it left at 10:01 (161 a year).
+  2022 to 2026 unread: about 530 to 800 cases, smallest visible effect 50 to 40 bp (one-sided 5%, 80%, from the error of 20 bp seen on 525 cases). Expected after a cut by half for the choice: 30 to 40 bp; cost about 7. So one read decides only if most of the seen effect is real.
+status: approved
+decision: >-
+  Approved as a screen of the fill only, 2017 to 2021 (head, 28 December 2026): how much of the 72 bp seen is left when the order has to wait over the bid. One form as written. The
+  signal was chosen after a first look, so this screen can stop the idea and cannot confirm it. A read of 2022 on is a separate decision.
+kb:
+date: 2026-12-28

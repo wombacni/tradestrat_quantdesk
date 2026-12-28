@@ -1,0 +1,15 @@
+id: ef_open_auctions
+department: events_flow
+source: Alpaca market data, historical auctions (opening and closing auction prices by exchange, consolidated tape)
+url: https://docs.alpaca.markets/reference/stockauctions
+terms: >
+  The data service the desk already uses for its daily and minute bars, quotes and, every day, for the auction prints of the paper book (quantdesk/paper.py, `auctions`). It needs the owner's existing free account and key, so by section 6 the decision may be
+  his; terms as noted in docs/DATA.md for the other Alpaca sets (personal use, never published). Reference page seen in a search summary on 28 December 2026, terms not read again.
+size_gb: 0.5   # guess, not measured: about 1,500 stocks, 2017 to 2021; event days only would be a small part. A sample page first.
+needed_for: [ef_gap_auction]
+point_in_time: the auction price is public at the moment of the auction; whether later corrections are in the history is not known and to be checked against the Databento crosses
+dead_names: expected as for the daily bars of the same service (symbol with an as-of date); to be checked on a sample
+second_source: Databento opening crosses of the Nasdaq-100, 94,140 stock-days in the store; for the NYSE only the largest print of the first 15 minutes
+status: requested
+decision:
+date: 2026-12-28
