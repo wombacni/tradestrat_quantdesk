@@ -147,7 +147,7 @@ def test_a_fault_in_the_catalogue_does_not_cost_the_tests(tmp_path, monkeypatch)
 
 @pytest.mark.skipif(NODE is None, reason="needs Node")
 def test_the_rules_of_the_list(site, tmp_path):
-    for name in ("findings-data.js", "util.js", "icons.js"):
+    for name in ("findings-data.js", "util.js", "icons.js", "gesture.js"):
         shutil.copy(ASSETS / name, tmp_path / name)
     (tmp_path / "package.json").write_text('{"type": "module"}')
     (tmp_path / "t.js").write_text(f"""
