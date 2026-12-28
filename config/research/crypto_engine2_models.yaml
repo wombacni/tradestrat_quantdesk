@@ -1,0 +1,106 @@
+# crypto_engine2_models: numbers of the plan docs/research/next-level/prereg/crypto_engine2_models.md, the model stage of the
+# second chart engine. Detector, context, event, pause, costs and readings are those of crypto_engine2 (its files are read and
+# never changed). Every number here was set before any result of a test year, from the definitions or from made-up charts.
+id: crypto_engine2_models
+parent: crypto_engine2
+seed: 20261228
+dev_end: "2024-12-31"
+train_end: "2021-12-31"                 # nothing later is read before the plan is frozen
+test_years: [2022, 2023, 2024]
+
+# ------------------------------------------------------------------------------------------ A. recognition
+windows:                                # what a network sees: the last 384 bars, at three bar sizes
+  steps: 96                             # bars of a scale
+  scales: [1, 2, 4]                     # bars put together
+  unit: 8.0                             # prices less the last close, in so many usual ranges
+  clip: 6.0
+  usual_volume: 50
+pictures:                               # what the recogniser sees: the chart, drawn
+  bars: [32, 64, 128]
+  columns: 64
+  rows: 64
+labels:
+  stride: {h4: 3, d1: 1}                # every so many bars get a label, and every bar that closes beyond the
+  poke: 2.0                             # three before (only these can break a pattern), with this weight
+  next: 20                              # "will be complete within so many bars"
+  second: 0.15                          # part of the label that goes to the second reading
+  narrow: 0.5                           # part of the label a borderline shape gets; the rest is "nothing"
+  more_draws: 3                         # the coins' own bars dealt again so often more: the checklist reads them alike
+  thin: {first: 10, draws: 9, step: {h4: 15, d1: 5}, some: {h4: 5, d1: 2}}     # and so often with few bars of each chart
+  rejected: 1.5                         # weight of a window whose only shapes the checklist rejected
+recognition:
+  coins: even                           # networks learn on coins with an even number; all others are held out
+  keep_away: 200                        # bars on either side of a chart he has marked, in both rounds
+  held_back: 0.15                       # the end of the training time: stopping, temperature, operating point
+  gap: 144                              # bars between the two: 120 of a pattern, 20 of the target, 4 to spare
+  seeds: [1, 2]
+  margin: 0.9                           # it may speak on dealt charts at nine tenths of the checklist's rate
+  heads: {kind: 1.0, stage: 0.5, next: 1.0}
+  grades: {grade: 4.0, quality: 2.0}    # targets beside: the checklist's word on each of the ten families
+  fit: {epochs: 5, batch: 256, rate: 0.002, weight_decay: 0.02, warm: 300}
+  nets:
+    picture: {stem: 24, width: [32, 48, 64, 96], more: 1, dropout: 0.2, embedding: 256}
+    tcn: {width: 64, dilations: [1, 2, 4, 8, 16, 32], kernel: 5, dropout: 0.1, embedding: 256}     # first form
+    patch: {width: 128, layers: 4, heads: 4, patch: 4, dropout: 0.1, embedding: 256}               # first form
+  tuned: {rate: 0.0001, epochs: 15, folds: 3}           # the variant shown half A of his first round
+  simple: {strengths: [0.01, 0.1, 1.0], trees: [60, 150], leaves: 15, rate: 0.08, least_leaf: 60}
+  early: {least_lead: 5, look_back: 60, comes_within: 40, quiet: 10}
+  same: {noise: 0.1, warp: 0.1, shift: 1, coarser: 2, windows: 1500}
+random_charts: {walks: 60, bars: 1200, step: 4}         # fresh ones, of the noise check
+
+# ------------------------------------------------------------------------------------------ B. forecast
+events:
+  step: 3
+  quiet: 20
+  tests: [complete, way, goes_on]       # forming shapes; the last stage before the break; the break itself
+  most_bars: 0.5                        # "completes": breaks, still clean, within this share of its length ...
+  least_bars: 6                         # ... or within so many bars, if that is more
+  gap: 144                              # bars between the training rows and the test year
+  held_back: 0.15                       # end of every training window: settings, stopping, calibration
+  dealt_draws: 1
+  walks: 40
+models:
+  names: [regression, trees, network]
+  regression: {strengths: [0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 1.0]}
+  trees: {counts: [20, 60, 150], leaves: [4, 8], rate: 0.05, least_leaf: 100, ridge: 5.0}
+  network: {seeds: [1, 2, 3, 4, 5], epochs: 15, patience: 4, batch: 256, rate: 0.001, near: 32,
+            near_bars: 32, weight_decay: 0.05, width: 64, dropout: 0.3, augment: {noise: 0.05, warp: 0.1}}
+won:
+  gain: 0.0018                          # log loss: what a hit share of 53 instead of 50 of 100 is worth
+  points: 0.03                          # top tenth by confidence: hits above the figure of geometry
+  years: 2                              # of three
+  classes: 2                            # of three
+least: {cases: 100, months: 20}
+draws: 10000
+fdr: 0.10
+
+# ------------------------------------------------------------------------------------------ C. money
+money:
+  top: 0.10
+  hold: 10
+  tests:
+    P1: {event: way, side: 1, words: "bought at the last stage before the break, where the model is surest of a rise"}
+    P2: {event: goes_on, side: 1, words: "bought at an upward break, where the model is surest that it goes on"}
+    P3: {event: complete, side: 1, words: "bought while forming, where the model is surest that it will break upward"}
+
+# ------------------------------------------------------------------------------------------ recognition claims
+claims:
+  borderline: left out                  # his "borderline" charts are neither right nor wrong
+  R1: {points: 0.05}                    # agreement with his eye above the checklist's by at least so much
+  R2: {area: 0.60}                      # telling his "real" from his "not" where the checklist is silent
+  R3: {points: 0.05}
+  R5: {points: 0.05, precision: 0.02}
+  R6: {model: trees, points: 0.05, precision: 0.02}     # the same for trees on the checklist's own figures
+
+# ------------------------------------------------------------------------------------------ E. noise check
+calibration:
+  coins: 100
+  start: "2019-03-01"
+  end: "2024-12-31"
+  draws: 2000
+  seeds: [1, 2]                         # networks a fit; five in the run
+  markets: {noise: 20, momentum: 3, figures: 3, bars: 3, completes: 3}
+  planted: {figures: 0.20, bars: 0.20, completes: 0.20}      # shares moved: 70 instead of 50 of 100
+  limit_p: 0.08
+  limit_markets: 0.15
+  least_found: 2                        # of 3 markets with an effect the figures hold

@@ -5,6 +5,31 @@ development of each strategy stays visible over time. Results only: never prices
 series of a single instrument, or anything else from which market data could be rebuilt
 (the repo is public). Raw data stays in `data/store/` (git-ignored).
 
+## How a result gets onto the site
+
+The site builds itself from committed files with every push to `main` (`.github/workflows/pages.yml`). Nothing is copied
+by hand. Three sources, each with its place under Research:
+
+| What you commit | What the site shows | Built by |
+|---|---|---|
+| An entry in `docs/research/knowledge_base.yaml` | **Every** test, measurement and research line: the tile "Latest results", the list "All tests" (`#/research/tests`) with search and filters, and a page of its own (`#/research/t/<id>`): what was tested, data and period, the verdict in plain words, the figures against the comparison, how far to trust it, links to the full result, the plan and the code | `quantdesk/findings.py` -> `site/data/findings.json`, `findings/<id>.json` |
+| A record folder `history/snapshots/<run>/<strategy_id>/` (below) | In addition a strategy page with curves, risk and robustness, and a row in the leaderboard | `quantdesk/lab.py` -> `lab.json`, `lab/<id>.json` |
+| A row in the table of the strategy search (`research/lines/high_return/search/CATALOGUE.md`) or a page under `docs/` | "All tests", parts "Strategy search" and "Documents" | `quantdesk/findings.py` -> `findings-search.json`, `findings-documents.json` |
+
+So for a new result:
+
+1. Write the result page (`docs/research/next-level/results/<id>/`).
+2. Add the entry in the knowledge base with a `plain` sentence: what came out, for an investor who is not a statistician.
+   It is the first thing the site shows. No tier, test statistic or name of a criterion in it.
+3. `python scripts/knowledge_base.py check`, then `render`, and `pytest -q tests/test_findings.py tests/test_knowledge_base.py`.
+4. Merge to `main`. The next build shows it at the top of "Latest results". A folder without an entry fails the tests; it
+   cannot stay invisible unnoticed.
+
+The site's word for the outcome follows from `status` and `failure_class` (`outcome()` in `quantdesk/findings.py`):
+*Not decidable* for `low_power` and `not_testable`, *Measurement* for `none`, *Not tested* for ideas, *Running* for
+`in_progress`, *Passed* only where the verdict says so, and *No gain shown* for every other reason. The data files hold
+statistics and sentences from committed pages only, never a series.
+
 ## Folder layout
 
 ```

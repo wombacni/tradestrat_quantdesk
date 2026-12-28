@@ -1,0 +1,58 @@
+test,against,markets,made_up_mean,made_up_least,made_up_most,real_coins
+complete: regression,over base,20,0.0217357,0.0159101,0.0269908,0.0210643
+complete: regression,over shape,20,-0.00182,-0.00489523,0.0034974,-0.00470651
+complete: regression,over bare,20,-0.00349164,-0.00707838,-0.000460391,-0.00240822
+complete: regression,over pause,20,0.028602,0.0167552,0.0471746,0.0162995
+complete: regression,over both,20,-0.00224904,-0.00576459,0.00117927,-0.000609478
+complete: trees,over base,20,0.0241443,0.0170617,0.0328114,0.0214989
+complete: trees,over shape,20,-0.00063769,-0.00647221,0.00767251,-0.00383337
+complete: trees,over bare,20,-0.00315918,-0.00807437,0.00608226,-0.00134365
+complete: trees,over pause,20,0.0311293,0.0210336,0.0416238,0.0251905
+complete: trees,over both,20,-0.0019298,-0.00600264,0.00700843,0.000466444
+complete: network,over base,20,0.032144,0.0212699,0.0389229,0.0303955
+complete: network,over shape,20,-0.0017871,-0.00925289,0.00701445,-0.00433953
+complete: network,over bare,20,-0.00383273,-0.00621048,0.000643861,-0.00098875
+complete: network,over pause,20,0.0492005,0.0299092,0.0682638,0.038111
+complete: network,over both,20,-0.00212719,-0.00668883,0.00507398,0.000432687
+way: regression,over base,20,-0.00261419,-0.00647743,0.000135483,-0.00155222
+way: regression,over shape,20,-0.00108332,-0.00490233,0.00212857,-0.00244665
+way: regression,over bare,20,-0.000628992,-0.00273193,0.00139567,-0.00173102
+way: regression,over pause,20,0.000702045,-0.00382498,0.00896609,0.000439194
+way: regression,over both,20,0.00040372,-0.00316165,0.00653635,-0.00179154
+way: trees,over base,20,-0.00273369,-0.00909155,0.00119743,-0.00523347
+way: trees,over shape,20,-0.000271423,-0.00803446,0.00439527,-0.00636106
+way: trees,over bare,20,-0.000505068,-0.00349114,0.00241057,-0.00413663
+way: trees,over pause,20,-0.000244689,-0.00514381,0.00284492,-0.0044295
+way: trees,over both,20,0.000179255,-0.00327259,0.00389732,-0.00441323
+way: network,over base,20,-0.00245482,-0.0064887,0.00066888,-0.00324733
+way: network,over shape,20,-0.00095598,-0.00410523,0.000909464,-0.00404391
+way: network,over bare,20,-0.000425866,-0.0030693,0.00100361,-0.00266106
+way: network,over pause,20,-3.72353e-05,-0.00441363,0.00422308,-0.00385812
+way: network,over both,20,0.000111277,-0.00313518,0.00282136,-0.00257004
+goes_on: regression,over base,20,-0.00241995,-0.00620837,0.000353159,-0.00139763
+goes_on: regression,over shape,20,1.2819e-05,-0.00291765,0.00231231,-0.000698533
+goes_on: regression,over bare,20,-0.000376226,-0.00163452,0.000664148,0.00161231
+goes_on: regression,over pause,20,0.00216811,-0.00273054,0.0125493,0.0042401
+goes_on: regression,over both,20,0.000566426,-0.00267036,0.0035664,0.00319755
+goes_on: trees,over base,20,-0.00333751,-0.00813109,-0.000436189,-0.00191275
+goes_on: trees,over shape,20,0.000911951,-0.00289408,0.00498804,-0.000840924
+goes_on: trees,over bare,20,-9.61563e-05,-0.00378778,0.00203056,0.00198473
+goes_on: trees,over pause,20,0.000804235,-0.0043395,0.00554459,0.00364695
+goes_on: trees,over both,20,0.000668369,-0.00372023,0.003503,0.00335732
+goes_on: network,over base,20,-0.00284779,-0.00828657,0.000619467,-0.00153073
+goes_on: network,over shape,20,-0.000290503,-0.0044281,0.00284045,-0.000390958
+goes_on: network,over bare,20,-0.000199481,-0.00216765,0.00109937,0.000769791
+goes_on: network,over pause,20,-0.000465233,-0.00350285,0.00231525,0.0011722
+goes_on: network,over both,20,0.000202895,-0.0018017,0.0023668,0.00119841
+complete: network over the simple ones,over regression,20,0.0104083,0.00515852,0.0156223,0.00933114
+complete: network over the simple ones,over trees,20,0.00799965,0.00169278,0.0164631,0.00889655
+complete: network over the simple ones,"over regression, beyond the shape",20,-0.000341087,-0.00335647,0.00309138,0.00141947
+complete: network over the simple ones,"over trees, beyond the shape",20,-0.00067355,-0.0100111,0.00351615,0.000354901
+way: network over the simple ones,over regression,20,0.000159362,-0.00180759,0.00293945,-0.00169511
+way: network over the simple ones,over trees,20,0.000278869,-0.0024291,0.00550158,0.00198615
+way: network over the simple ones,"over regression, beyond the shape",20,0.000203126,-0.00242047,0.00276391,-0.000930044
+way: network over the simple ones,"over trees, beyond the shape",20,7.92028e-05,-0.0018648,0.00319852,0.00147556
+goes_on: network over the simple ones,over regression,20,-0.000427841,-0.00280881,0.00142461,-0.000133098
+goes_on: network over the simple ones,over trees,20,0.000489727,-0.00216067,0.002131,0.000382017
+goes_on: network over the simple ones,"over regression, beyond the shape",20,0.000176745,-0.00186111,0.00131506,-0.000842516
+goes_on: network over the simple ones,"over trees, beyond the shape",20,-0.000103325,-0.00223314,0.00162013,-0.00121493
