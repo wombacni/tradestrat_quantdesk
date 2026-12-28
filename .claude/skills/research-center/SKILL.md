@@ -39,7 +39,7 @@ Then write "Feedback of the head" on the round page: verdict, what was good, wha
 
 ## 4. Watch the limit; it does not slow you down
 
-Read the plan's usage (tool `get_usage` of the session tools; load it with ToolSearch) and enter it: `usage <percent> <reset time> --weekly <percent>`. Again about every ten minutes: `$PY scripts/research_center.py wait 10` in the background wakes you. Without that tool, say so to the owner, let everybody save at each stage, and go on.
+Read the plan's usage (tool `get_usage` of the session tools; load it with ToolSearch) and enter it: `usage <percent> <reset time> --weekly <percent>`. Again when a stage ends, otherwise about once an hour (`$PY scripts/research_center.py wait 60` in the background wakes you); every ten to fifteen minutes only above 70% or with less than 90 minutes left by the forecast. Do not report a reading to the owner unless it changes something. Without that tool, say so to the owner, let everybody save at each stage, and go on.
 Never plan less research because of the figure. It only tells you when to save.
 
 **Save**, when the tool says SAVE NOW or the owner pauses: `signal save`; message every lead: finish the running step, write the journal, stop; wait for their reports a few minutes, not longer; read each "Resume here" (could a stranger go on from it?); commit and push the branch. Then `wait --until <reset plus two minutes>` in the background and a line to the owner. Awake again: new reading, `signal go`, resume every open round. At the end of the week's limit do the same and tell him the date. The laptop must stay awake: ask for it if a tool allows.
