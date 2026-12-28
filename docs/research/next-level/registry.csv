@@ -6775,3 +6775,10 @@ timestamp,team,candidate,hypothesis_id,params,dataset,period,purpose,result_shar
 2026-12-28T13:57:02Z,lead session 28 Dec 2026,best_stock,"best three 6, 6 with market filter","{""book"": ""filter 100""}",stock_join sp500; us_panel,2015-01-01:2026-12-11,robustness,0.440000,net
 2026-12-28T13:57:02Z,lead session 28 Dec 2026,best_stock,"best three 6, 6 with market filter","{""book"": ""filter 300""}",stock_join sp500; us_panel,2001-01-01:2014-12-31,robustness,0.590000,net
 2026-12-28T13:57:02Z,lead session 28 Dec 2026,best_stock,"best three 6, 6 with market filter","{""book"": ""filter 300""}",stock_join sp500; us_panel,2015-01-01:2026-12-11,robustness,0.700000,net
+2026-12-28T14:11:18Z,lead session 28 Dec 2026,coin_options,short straddle at the bid,"{""book"": ""small""}",ext/deribit_option_trades,2025-01-01:2026-12-24,locked,0.020000,net
+2026-12-28T14:11:18Z,lead session 28 Dec 2026,coin_options,short straddle at the bid,"{""book"": ""large""}",ext/deribit_option_trades,2025-01-01:2026-12-24,locked,-0.060000,net
+2026-12-28T14:11:18Z,lead session 28 Dec 2026,coin_options,short straddle at the bid,"{""book"": ""SOL""}",ext/deribit_option_trades,2025-01-01:2026-12-24,locked,-0.180000,net
+2026-12-28T14:11:18Z,lead session 28 Dec 2026,coin_options,short straddle at the bid,"{""book"": ""XRP""}",ext/deribit_option_trades,2025-01-01:2026-12-24,locked,0.000000,net
+2026-12-28T14:11:18Z,lead session 28 Dec 2026,coin_options,short straddle at the bid,"{""book"": ""BNB""}",ext/deribit_option_trades,2025-01-01:2026-12-24,locked,0.540000,net
+2026-12-28T14:11:18Z,lead session 28 Dec 2026,coin_options,short straddle at the bid,"{""book"": ""BTC""}",ext/deribit_option_trades,2025-01-01:2026-12-24,locked,0.290000,net
+2026-12-28T14:11:18Z,lead session 28 Dec 2026,coin_options,short straddle at the bid,"{""book"": ""ETH""}",ext/deribit_option_trades,2025-01-01:2026-12-24,locked,-0.540000,net
