@@ -9,6 +9,8 @@ made-up store in the form of the real one, then one whole run. About two minutes
 from __future__ import annotations
 
 import copy
+import functools
+import itertools
 import json
 import os
 import sys
@@ -209,6 +211,19 @@ def test_forced_closing_at_36_per_cent_of_the_mean_entry_price():
     assert end(m, [order(2, [A], [B])], margin=0.4)[0].counts["forced"] == 0
     m.high[4, B] = 99
     assert end(m, [order(2, [A], [B])], margin=0.4)[0].counts["forced"] == 1
+
+
+def test_a_closing_owed_to_an_old_entry_price_is_named():
+    # short at 10, renewed at 13 after a day: the mean entry stays 10, so 13.60 closes it; from 13
+    # it would have taken 17.68
+    m = tiny()
+    level(m, B, 20, 13.0)
+    m.high[40, B] = 13.60
+    b, _ = end(m, [order(2, [A], [B]), order(26, [A], [B])], margin=0.4, fee=0.0)
+    assert [(x[0], x[1], x[3]) for x in b.forced] == [(40, B, False)]
+    m.high[40, B] = 17.68
+    b, _ = end(m, [order(2, [A], [B]), order(26, [A], [B])], margin=0.4, fee=0.0)
+    assert [x[3] for x in b.forced] == [True]
 
 
 def test_after_a_forced_closing_all_living_parts_lose_the_coin_and_later_ones_may_take_it():
@@ -589,19 +604,43 @@ def test_the_real_branch_writes_its_rows_and_files_once(whole, tmp_path, monkeyp
     with pytest.raises(SystemExit):
         wr.main(["--real"])                                    # it happens once
     wr.main(["--real", "--again", "a fault that was mended"])  # both sets of rows are kept
-    assert len(pd.read_csv(trials)) == 56
+    t = pd.read_csv(trials)
+    assert len(t) == 56 and t["note"].str.contains("a fault that was mended").sum() == 28
+    for folder, name in ((out, "result.json"), (tmp_path / CFG["out"], "daily.parquet")):
+        assert (folder / name).exists() and (folder / "run_1" / name).exists()
+
+
+def test_a_real_run_leaves_a_row_before_it_computes(tmp_path, monkeypatch):
+    trials = tmp_path / "trials.csv"
+    trials.write_text(wr.TRIALS.read_text().splitlines()[0] + "\n")
+    monkeypatch.setattr(wr, "TRIALS", trials)
+    monkeypatch.setattr(wr, "gate", lambda: {"commit": "c" * 40})
+
+    def dies():
+        raise RuntimeError("half way")
+    monkeypatch.setattr(wi, "unfilled", dies)
+    with pytest.raises(RuntimeError):
+        wr.measure(CFG, tmp_path / "work")
+    assert len(pd.read_csv(trials)) == 1
+    with pytest.raises(SystemExit):                            # not a second time in silence
+        wr.measure(CFG, tmp_path / "work")
+    with pytest.raises(RuntimeError):
+        wr.measure(CFG, tmp_path / "work", again="the reason")
+    t = pd.read_csv(trials)
+    assert len(t) == 2 and "the reason" in t["note"].iloc[1] and "run 2" in t["note"].iloc[1]
 
 
 def test_all_nine_met_is_go_and_every_single_miss_is_named(whole):
     res = whole[0]
     cfg = agreeing(res)
     h = wf.hurdles(res, cfg)
-    assert wf.verdict(h) == {"verdict": "GO", "missed": [],
-                             "said": "all nine met: the head decides on the read"}
+    judge = functools.partial(wf.verdict, gate=cfg["gate"])
+    assert judge(h) == {"verdict": "GO", "missed": [],
+                        "said": "all nine met: the head decides on the read"}
     # one figure at a time goes below its hurdle
     spoil = {
-        1: lambda r: r["forms"]["main, 10 bp"].update(sharpe=1.19),
-        2: lambda r: r["forms"]["safe form"].update(largest_loss=0.31),
+        1: lambda r: r["forms"]["main, 10 bp"].update(sharpe=0.89),
+        2: lambda r: r["forms"]["safe form"].update(largest_loss=0.51),
         3: lambda r: r["forms"]["main"].update(sharpe_2024=0.79),
         4: lambda r: r["forms"]["60 largest"].update(sharpe=0.79),
         5: lambda r: r["beyond"].update(t=1.99),
@@ -612,25 +651,42 @@ def test_all_nine_met_is_go_and_every_single_miss_is_named(whole):
     for number, change in spoil.items():
         bad = copy.deepcopy(res)
         change(bad)
-        v = wf.verdict(wf.hurdles(bad, cfg))
+        v = judge(wf.hurdles(bad, cfg))
         assert v["missed"] == [number]
-        assert v["verdict"] == ("SUSPECT" if number == 9 else "STOP")
+        word = {9: "SUSPECT", 1: "STOP", 2: "STOP", 5: "STOP", 6: "STOP"}.get(number, "GO")
+        assert v["verdict"] == word
+        assert word != "GO" or f"warning: hurdle {number} " in v["said"]
+    # of 3, 4, 7 and 8 one may be missed, never two
+    for a, b in itertools.combinations((3, 4, 7, 8), 2):
+        bad = copy.deepcopy(res)
+        spoil[a](bad)
+        spoil[b](bad)
+        v = judge(wf.hurdles(bad, cfg))
+        assert v["verdict"] == "STOP" and v["missed"] == [a, b]
+    # a loss of 50% passes, less than 15% a year does not
+    bad = copy.deepcopy(res)
+    bad["forms"]["safe form"].update({"largest_loss": 0.50, "return": 0.15})
+    assert judge(wf.hurdles(bad, cfg))["verdict"] == "GO"
+    bad["forms"]["safe form"].update({"return": 0.149})
+    assert judge(wf.hurdles(bad, cfg))["missed"] == [2]
+    with pytest.raises(ValueError):
+        wf.verdict(h, {"must": [1, 2, 5, 6], "others": [3, 4, 7, 8], "others_missed_at_most": 1})
     # a figure that is missing is a miss, and 9 comes first
     bad = copy.deepcopy(res)
     bad["ranking_by_year"] = {}
     bad["checks"]["published"]["yearly"]["spread"] = np.nan
-    v = wf.verdict(wf.hurdles(bad, cfg))
+    v = judge(wf.hurdles(bad, cfg))
     assert v["verdict"] == "SUSPECT" and v["missed"] == [8, 9]
     # a main form that loses: no share of it counts as met
     bad = copy.deepcopy(res)
     bad["forms"]["main"].update({"return": -0.1, "before_costs": -0.05, "sharpe": -0.5})
-    assert {1, 5, 6, 9} <= set(wf.verdict(wf.hurdles(bad, cfg))["missed"])
+    assert {1, 5, 6, 9} <= set(judge(wf.hurdles(bad, cfg))["missed"])
     # condition 3 of hurdle 9 is asked only if C is far above D
     bad = copy.deepcopy(res)
     bad["checks"]["ranking"]["p"] = 0.5
-    assert wf.verdict(wf.hurdles(bad, cfg))["missed"] == [9]
+    assert judge(wf.hurdles(bad, cfg))["missed"] == [9]
     bad["ladder"]["steps"]["forecasts (C to D)"] = 0.5
-    assert wf.verdict(wf.hurdles(bad, cfg))["verdict"] == "GO"
+    assert judge(wf.hurdles(bad, cfg))["verdict"] == "GO"
 
 
 def test_figures_by_hand():

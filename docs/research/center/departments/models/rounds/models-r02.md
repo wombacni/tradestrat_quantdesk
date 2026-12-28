@@ -1,13 +1,13 @@
 # models-r02: learned ranking of coins, long the best and short the worst on perpetuals
 
-Stage: `testing`, step 1, plan being written (28 December 2026). **No return of a new book has been computed.** Every performance figure below is published in this repository, quoted from a source, or arithmetic from those (marked).
+Stage: `testing`, step 1: plan, code and leak test done, waits for the freeze (28 December 2026). **No return of a new book has been computed.** Every performance figure below is published in this repository, quoted from a source, or arithmetic from those (marked).
 
 ## What I change after the last feedback
 
 1. **A rule that asks for money, not a measurement.** Every card gives edge, cost, return a year and largest loss, also after a fade.
 2. **The arithmetic came before the idea.** It moved me away from the exact lead I was given: the 24-hour ranking barely pays its trading, the week-ahead ranking of the same run does.
 3. **Sources read in full where possible:** one in full, one without its appendices, one without its charts. Three of six; the rest is marked.
-4. **Data rules as ordered steps and the checker's readings before the freeze:** planned for the next stage, not done yet.
+4. **Data rules as ordered steps, and the checker's readings before the freeze:** done. He found 25 places that could be read in two ways, one of which would have made the leak test fail by its own wording.
 
 ## The first question: what is the ranking worth for each unit traded, and what does trading cost?
 
@@ -65,7 +65,7 @@ Agreement of the rankings on the same coins and days, volatility and beta taken 
 
 ## Sources read
 
-Notes: `notes/models-r02_sources.md` (scout). I opened none of them myself.
+Notes: `notes/models-r02_sources.md` (scout; my own reading at the end). After gate 1 I read the closest one, Pang and Wang, myself: which coins take part matters more than the forecast (forecasts agree by 0.99, the weekly return falls from 3.9% to 0.9%). Hence everything in the plan is fixed at the decision hour.
 
 | Source | Read | What it gives |
 |---|---|---|
@@ -112,7 +112,37 @@ Arithmetic from the published spread on perpetuals and its interval, yearly fits
 
 ## Plan of each screen
 
-None yet. It is written after the head's decision, before any figure of the book.
+No screen, a test: [`prereg/ml_coin_week_rank.md`](../../../../next-level/prereg/ml_coin_week_rank.md), settings `config/research/ml_coin_week_rank.yaml`, code `scripts/research/center/models/week_rank/`.
+
+- **Rule:** the week-ahead mix, yearly fits, decided every four hours, one 42nd of the money a side in each part, held seven days, all netted. 28 named forms, one main form.
+- **Nine hurdles** before a read is asked for. The head changed the gate on 28 December, before any figure: 1 (now 1.3 and 0.9), 2 (now 15% a year, largest loss up to 50%, on the owner's word), 5, 6 and 9 must be met, of 3, 4, 7 and 8 at most one may be missed.
+  A book as good as the published spread promises (true Sharpe ratio 2.1) clears it in 70 to 75% of cases (before: about half), one of 1.0 in 9 to 16%, one of 0 in at most 0.3% (`r02_joint.py`).
+- **The gap** to the related trees is taken apart in a ladder of five books. The rest beyond the eight failed signals must carry at least half of the return.
+- **Leak test on real data, passed before the freeze:** with all tables from 8 January 2024 on replaced by noise, ridge, trees and the five stored networks give the stored forecasts of the first days of January.
+
+## The skeptic
+
+`notes/models-r02_skeptic_plan.md`. First verdict: stands after named repairs, ten points. The heaviest:
+1. *My check against a leak could not see one:* a forecast that had seen the week keeps 86% when filled a day late. Replaced by the leak test.
+2. *The "rest" was not the rest:* a tilt to momentum of 0.20 stayed in. Now the eight signals are taken out one by one.
+3. *Two holes nobody had named:* 48 perpetuals without bars for 72 hours from 26 February 2022, 49 for 48 hours from 1 April. I confirmed them. Filled from spot. **They also lie under `coin_neutral` and every other book on these tables.**
+4. *The safe form could not be funded.* Rewritten as one position a coin.
+5. *The table of chances left out the hurdles that bind.* The joint chance is printed.
+
+Second look, on the third version, code and leak test: **freeze after four small lines**, all worked in: a real run leaves a row before it computes; a repeat carries its reason and overwrites nothing; two sentences say what the cap and part (c) of the leak test do not do. His seven hand cases of the engine came out as worked out beforehand.
+*His warning:* a short that is renewed after a rise keeps its old entry price and is closed sooner, so forced closing may cost more than the 10 points a year in the table of chances.
+
+## Size of step 2, on paper
+
+From the quant; nothing built, no file of 2025 or later opened.
+
+| | |
+|---|---|
+| Read | 11.4 GB zipped, already in the store, no download |
+| Written | about 1.5 GB, and 1.4 GB of scratch |
+| Memory | 3 to 4 GB in the lean way, 9 to 10 in the old one |
+| Hours | tables 0.5 to 1 (a guess), the two yearly fits 1.5 to 2 (scaled from past fits) |
+| To be written | a loader that may open 2025 and 2026 under an entered read; the token swaps after 2024 |
 
 ## Feedback of the head
 

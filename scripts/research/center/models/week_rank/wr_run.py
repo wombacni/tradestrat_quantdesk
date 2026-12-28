@@ -6,8 +6,9 @@
 
 --made-up writes a store of its own into the folder and walks the same path on it; nothing of it
 reaches the repository. --real stops unless the plan is frozen as it stands and settings and code
-are those of the frozen commit. It runs once. The rows of the register and of trials.csv are written
-after the computation and before any figure is printed or saved.
+are those of the frozen commit. It runs once. A row "run started" goes into trials.csv before the
+first figure is computed, the rows of the 28 forms before any figure is printed or saved. A repeat
+needs --again; its reason stands in every row, and the files of the run before are set aside.
 """
 
 from __future__ import annotations
@@ -75,6 +76,30 @@ def gate() -> dict | None:
     return None if mu.is_made_up() else st.require_go()
 
 
+def started(row: dict, again: str | None) -> None:
+    """A real run leaves its row before it computes anything, also if it dies later."""
+    mark = f"run started: {st.ID}"
+    with TRIALS.open(newline="") as f:
+        before = sum(x["params"] == mark for x in csv.DictReader(f))
+    if before and not again:
+        raise SystemExit(f"{before} real run(s) started before (--again <reason> to repeat)")
+    with TRIALS.open("a", newline="") as f:
+        csv.writer(f, lineterminator="\n").writerow(
+            [pd.Timestamp.now().strftime("%Y-%m-%d %H:%M:%S"), ROUND, "quant", st.ID, mark, DATASET,
+             "2022-01-01 to 2024-12-31", "dev", "none",
+             f"code {row['commit'][:10]}; run {before + 1}; {again or 'first run'}"])
+
+
+def set_aside(folder: Path) -> None:
+    """Move the files of an earlier run into a folder of their own; nothing is written over."""
+    old = [p for p in folder.glob("*") if p.is_file()] if folder.exists() else []
+    if old:
+        n = 1 + sum(p.is_dir() and p.name.startswith("run_") for p in folder.glob("*"))
+        (folder / f"run_{n}").mkdir()
+        for p in old:
+            p.rename(folder / f"run_{n}" / p.name)
+
+
 def rules(cfg: dict, **more) -> we.Rules:
     r = {"parts": len(cfg["hours"]) * cfg["hold_days"], "hold": 24 * cfg["hold_days"],
          "wait": 1 + cfg["fill_after_hours"], "fee": cfg["fee_bp"] / 1e4,
@@ -93,9 +118,11 @@ def safe_rules(cfg: dict, cap: bool, closing: bool) -> we.Rules:
 
 
 # --------------------------------------------------------------------------------- everything
-def measure(cfg: dict, work: Path, say=print) -> tuple[dict, dict]:
+def measure(cfg: dict, work: Path, say=print, again: str | None = None) -> tuple[dict, dict]:
     """(result, daily series by form). ``work``: a new scratch folder in the store."""
-    gate()
+    row = gate()
+    if row is not None:
+        started(row, again)
     a, z = cfg["evaluate"]["start"], cfg["evaluate"]["end"]
     sis = cfg["sister"]
     start = pd.Timestamp("2021-12-31 01:00")
@@ -150,6 +177,10 @@ def measure(cfg: dict, work: Path, say=print) -> tuple[dict, dict]:
         res.setdefault("safe", {})[name] = {
             "forced_closings": len(b.forced), "money_lost_in_them": float(sum(
                 x[2] / b.equity[(b.days <= (m.times[x[0]] - wi.HOUR)).sum()] for x in b.forced)),
+            "closings_owed_to_an_old_entry_price": sum(not x[3] for x in b.forced),
+            "money_lost_in_those": float(sum(
+                x[2] / b.equity[(b.days <= (m.times[x[0]] - wi.HOUR)).sum()]
+                for x in b.forced if not x[3])),
             "days_scaled": len(set(b.scaled)), "margin_mean": float(b.margins[on, 0].mean()),
             "margin_largest": float(b.margins[on, 1].max()),
             "largest_short": float(b.short[on].max()), "counts": b.counts}
@@ -211,7 +242,7 @@ def measure(cfg: dict, work: Path, say=print) -> tuple[dict, dict]:
     res["coins_a_decision"] = {int(y): {"step 4": float(r.n), "a side": float(r.side)}
                                for y, r in sizes.iterrows()}
     res["hurdles"] = wf.hurdles(res, cfg)
-    res["verdict"] = wf.verdict(res["hurdles"])
+    res["verdict"] = wf.verdict(res["hurdles"], cfg["gate"])
     say("done")
     return res, frames
 
@@ -287,6 +318,9 @@ def register(res: dict, cfg: dict, row: dict) -> None:
 
     rows, span = rows_of(res), (cfg["evaluate"]["start"], cfg["evaluate"]["end"])
     own = {"code": row["commit"][:10], "plan": row["sha256"][:10]}
+    if res.get("again"):
+        own["again"] = res["again"]
+        rows = [(n, name, x, f"{note}; again: {res['again']}") for n, name, x, note in rows]
     registry.record_many([(RunInfo(TEAM, st.ID, f"form {n}", "dev", {"form": name, **own}),
                            res["dataset"], span, x, note) for n, name, x, note in rows])
     today = pd.Timestamp.now().strftime("%Y-%m-%d")
@@ -339,6 +373,10 @@ def files_read(cfg: dict) -> dict[str, str]:
 def tell(res: dict) -> None:
     v = res["verdict"]
     print(f"{res['data']} | {v['verdict']}: {v['said']} | missed {v['missed'] or 'none'}")
+    for name in ("main", "safe form", "rest book"):
+        x = res["forms"][name]
+        print(f"  {name}: {x['return']:.1%} a year, largest loss {x['largest_loss']:.1%}, "
+              f"Sharpe ratio {x['sharpe']:.2f}, volatility {x['volatility']:.1%}")
     for h in res["hurdles"]:
         print(f"  {h['hurdle']} {'yes' if h['met'] else 'NO '} {h['name']}: " + "; ".join(
             f"{c['what']} {c['value']:.3f} ({c['needed']})" for c in h["conditions"]))
@@ -385,7 +423,7 @@ def main(argv: list[str] | None = None) -> dict:
         series = a.made_up / "series"
         say("made-up store written")
     try:
-        res, frames = measure(cfg, series / "work", say)
+        res, frames = measure(cfg, series / "work", say, a.again)
     finally:
         shutil.rmtree(series / "work", ignore_errors=True)
     res |= {"id": st.ID, "data": "real, 2022 to 2024" if a.real else "MADE UP", "files": files,
@@ -394,6 +432,8 @@ def main(argv: list[str] | None = None) -> dict:
     if a.real:
         res["frozen"] = {k: row[k] for k in ("sha256", "commit", "time") if k in row}
         register(res, cfg, row)
+        for folder in (OUT, series):
+            set_aside(folder)
     save(res, frames, cfg, OUT if a.real else a.made_up / "results", series)
     tell(res)
     say("written")

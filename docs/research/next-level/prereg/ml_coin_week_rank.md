@@ -25,13 +25,13 @@ lag: 1
 ppy: 365
 max_tier: B
 falsified_if:
-  - "step 1: STOP, no read, if one of the nine hurdles of section 7 is not met"
+  - "step 1: STOP, no read, if hurdle 1, 2, 5, 6 or 9 of section 7 is not met, or two or more of 3, 4, 7 and 8"
   - "step 2, if ordered: AGAINST if the net Sharpe ratio is zero or below"
   - "step 2: NOT SHOWN unless the one-sided p is at most 0.05 with and without 10 and 11 October 2025, the safe form is above zero, and the rest book keeps at least half of the main form's return"
 ---
 # ml_coin_week_rank: does the week-ahead ranking of coins pay, long and short?
 
-**Status.** DRAFT of 28 December 2026, third version, after the skeptic's attack and the checker's readings, before any return of this book was computed. Step 1 is the book on 2022 to 2024 from forecasts that already exist. Step 2 is one read of 2025 and 2026; only the head orders it, and nothing is built for those years before.
+**Status.** Written on 28 December 2026, after the skeptic's attack, the checker's readings and the head's change of the gate, before any return of this book was computed; for its freeze see `frozen.csv`. Step 1 is the book on 2022 to 2024 from forecasts that already exist. Step 2 is one read of 2025 and 2026; only the head orders it, and nothing is built for those years before.
 
 **Plainly.** Three learners ranked coins by their next week. The best fifth beat the worst fifth, but nobody has held both sides. Does that make money after fees, spreads and funding, and is it more than the book that has already failed?
 
@@ -69,7 +69,7 @@ Tables: `nl_results/crypto_base/dev`, hourly, a row is the bar that ENDS at its 
 **A single hour alone** has seven parts of E / 7 each side, else the same.
 
 **Safe form** (hurdle 2): the main form as an exchange would hold it, one net position a coin, each on its own margin.
-- *Cap:* if after the fill the net short in a coin (all parts then alive, so without the one that leaves at this fill; longs taken off; at the closes of h) would lie above 4% of E, it sells only what is left to 4%, and the part's long side is reduced by the same money, evenly. A short of 4% that triples costs 8% of equity.
+- *Cap:* if after the fill the net short in a coin (all parts then alive, so without the one that leaves at this fill; longs taken off; at the closes of h) would lie above 4% of E, it sells only what is left to 4%, and the part's long side is reduced by the same money, evenly. The cap limits what a new part sells, not the net short itself: when a long part leaves or the price rises, the short lies above it (up to 5.2% of equity at standing prices, skeptic). A short of 4% that triples costs 8% of equity; that is an example, not a ceiling. The largest short is printed.
 - *Mean entry price* of the net position: an increase averages in the fill price; a decrease leaves it; a change of side starts at the fill price.
 - *Forced closing:* the margin is 40% of the position's value at its mean entry price. If the high of an hour after the fill lies 36% or more above the entry price of a net short, or the low 36% or more below that of a net long, the position is closed as if at 40% against the entry price: the whole margin is lost, no further fee. The hour of the fill counts. No funding is paid at the end of that hour. All living parts lose the coin, and so does a part decided before the closing and not yet filled; parts decided later may take it again.
 - *Free cash* (only where cap and forced closing are both on): if the margins after a fill would pass 90% of E at h, the new part is scaled down on both sides until they do not. Days on which this happens are counted. The largest and mean share of equity bound in margins are shown.
@@ -100,7 +100,8 @@ The arithmetic (12.6 bp a day of edge, 2.4 of cost, volatility 17.6% from the in
 **Leak test, before the freeze, no return.** `crypto_models` was checked with ridge and trees of one month at 00:00 only. Therefore: every price, volume, spread, funding rate and positioning value of bars that end after 8 January 2024, 00:00 is replaced by noise and the inputs are built again. Then
 (a) the yearly fits of January 2024 of ridge and trees (168 hours), made again on the noisy tables, give the stored forecasts of the 43 decisions from 1 January to 8 January, 00:00, all six hours, exactly; (b) the stored networks of January 2024, five seeds, give theirs from the noisy inputs, largest difference 0.0001;
 (c) network seed 1 is fitted again once on the clean and once on the noisy tables: both agree equally well with the stored forecasts of these days (rank correlations within 0.02 of each other); (d) the last outcome each of the three January fits may see is known at least 24 hours before its first decision. **If any fails, nothing is frozen.**
-*Run on 28 December 2026, passed:* (a) largest difference 0 on 6,369 forecasts; (b) 0.00000009; (c) the fits on noisy and on clean tables are the same, both 0.835 against the stored one (a network repeats on this chip only up to rounding); (d) 26 hours in each of the three years.
+*Run on 28 December 2026, passed:* (a) largest difference 0 on 6,369 forecasts; (b) 0.00000009; (c) the fits on noisy and on clean tables are the same, both 0.835 against the stored one; (d) 26 hours in each of the three years.
+*What it carries:* (a) and (b) are sharp. (c) shows that the fitting code uses nothing after the cut; that the stored network is its product rests on 0.835 against 0.69 for a start moved by rounding. The week 1 to 8 January is guarded by (d) alone. All nine stored yearly fits equal the forecast file the book reads (skeptic).
 
 **Hurdle 9, "no error found", yes only if all hold:**
 1. *Code:* the published spreads (88.03 and 106.69 bp a week) come out within 1.0 bp, and D0 gives 0.55 and 0.71 within 0.02. *Published spread:* as `describe.py`, column `spread_on_perpetuals`: decisions of 00:00, unfilled tables, neutral over the coins of step 1, fifths among those with an outcome on the perpetual, its return from fill to fill seven days later less funding, less beta times the mean, its own random order of ties.
@@ -142,16 +143,20 @@ Beside them, from the main form's own positions, no further form: long and short
 
 ## 6. Figures given for every form
 
-Return a year, volatility, Sharpe ratio (daily, root of 365), largest loss on daily equity, before costs, cost and funding a year, traded a day, 2022, 2023, 2024, Newey-West t (10 lags). For the main form also a 95% interval of the Sharpe ratio (blocks of four weeks, 10,000 draws). Beside: Bitcoin, the `trend` book of `coin_neutral` and SPY (its trading days, root of 252) over the same days. "Before costs" is before fee and half-spread and after funding.
+Return a year, beside it always the largest loss on daily equity (also in the first table of the result, and also where it passes), volatility, Sharpe ratio (daily, root of 365), before costs, cost and funding a year, traded a day, 2022, 2023, 2024, Newey-West t (10 lags). For the main form also a 95% interval of the Sharpe ratio (blocks of four weeks, 10,000 draws). Beside: Bitcoin, the `trend` book of `coin_neutral` and SPY (its trading days, root of 252) over the same days. "Before costs" is before fee and half-spread and after funding.
 **Ranking by year:** mean over all decisions of the six hours of the rank correlation, over the coins of step 4, of the final score with the perpetual's return from fill to fill seven days later, less funding, less beta times the mean of these coins; decisions from 1 January 2022, years by the time of the decision.
 
-## 7. The nine hurdles for step 2: all must be met
+## 7. The nine hurdles for step 2, and the gate
+
+**Must be met, all of them: 1, 2, 5, 6 and 9. Of 3, 4, 7 and 8 at most one may be missed;** a miss is named in the first lines of the result and carried into the read as a warning.
+*Set by the head of research on 28 December 2026, before any return of the book existed.* The first gate asked for all nine, with 1.6 and 1.2 in hurdle 1 and 20% a year in hurdle 2. Reason for the change: coins of 2025 and 2026 are read by many rules already, so a read costs little and a false stop much; strictness belongs where a false result would pass, in 5, 6, 9 and the read itself.
+The largest loss in hurdle 2 went from 30% to 50% the same evening, on the owner's word that 30% is too strict; the number 50 is the head's.
 
 | | Hurdle (net, 2022 to 2024, main form unless named) | Why this number |
 |---|---|---|
-| 1 | Sharpe ratio at least **1.6** at 5 bp and **1.2** at 10 bp | Locked years of the desk's programme kept 73% (median). With 1.6 the read has an even chance to confirm. 5 bp more cost about 0.33 |
-| 2 | Safe form: at least **20% a year**, largest loss at most **30%** | the owner wants a high return; a swing beyond this is not paid by it |
-| 3 | 2024 alone: Sharpe ratio at least **0.8** | half of hurdle 1; the published spread was lowest in the last year |
+| 1 | Sharpe ratio at least **1.3** at 5 bp and **0.9** at 10 bp | Locked years of the desk's programme kept 73% (median). With 1.3 the read confirms in 38 of 100 cases, with 1.6 in 50. 5 bp more cost about 0.33 |
+| 2 | Safe form: at least **15% a year**, largest loss at most **50%** | the owner wants a high return and accepts a large swing for it |
+| 3 | 2024 alone: Sharpe ratio at least **0.8** | the published spread was lowest in the last year |
 | 4 | 60 largest perpetuals: at least **0.8** | otherwise it lives in coins where squeezes and thin books decide |
 | 5 | Beyond the failed book and the trend: regression constant with t at least **2.0** and at least **half** of the main form's return; the rest book has at least **half** of the main form's return and a Sharpe ratio of at least **0.8** | what is left has to carry the result |
 | 6 | Return above zero without the ten best days; at least **half** left without the three best coins | lesson 27; Pang and Wang's one coin |
@@ -161,23 +166,24 @@ Return a year, volatility, Sharpe ratio (daily, root of 365), largest loss on da
 
 *At least half* of a return of zero or less counts as missed. *Three best coins:* the coins (a coin's contracts together) whose positions, long and short, added most to the net return over all years are left out of the sum, nothing is put in their place. *Ten best days:* the ten highest daily net returns are left out.
 
-**How often a true edge would fail** (random numbers; 20% volatility; the skeptic's assumed links between the books; forced closing taken to cost 10 points a year; hurdles 1 to 5, 7 and 8 together, 6 and 9 taken as met; `r02_joint.py`):
+**How often a true edge clears the gate** (random numbers; 20% volatility; the skeptic's assumed links between the books; forced closing taken to cost 10 points a year; 6 and 9 taken as met; `r02_joint.py`):
 
 | True Sharpe ratio on these years | 0 | 1.0 | 1.6 | 2.1 | 2.5 |
 |---|---|---|---|---|---|
-| **Clears all of them** | 0% | 5 to 8% | **about 26%** | **about 50%** | 63% |
+| **Clears the gate** | 0.1 to 0.3% | 9 to 16% | **40 to 48%** | **70 to 75%** | 84 to 86% |
 | The read confirms, if 73% lasts (first condition of section 9 alone) | 5% | 27% | 50% | 69% | 82% |
 
-**An edge as good as the published spread promises (2.1) is stopped every second time.** That is the price of nine gates before locked years; a stop therefore does not say that the ranking is worthless, only that it does not earn a read. The 10 bp figure and the ten best days hardly ever decide.
-The mean of the book is nearly known (12.6 less 2.4 bp a day); step 1 asks above all for its volatility, the cost of forced closing, and the overlap with the book that failed. Hurdle 2 needs a main form of roughly 30 to 34% a year.
+The first gate would have let 0, 5 to 8, 25 to 29, 48 to 51 and 62 to 64% through. A main form that is good only through the failed book, its rest worth nothing, clears the new gate in at most 3 of 100 cases. The limit of 50% on the loss hardly ever decides in this simulation, whose weeks are milder than those of coins.
+**A stop does not say that the ranking is worthless, only that it does not earn a read.** The mean of the book is nearly known (12.6 less 2.4 bp a day); step 1 asks above all for its volatility, the cost of forced closing, and the overlap with the book that failed. Hurdle 2 needs a main form of roughly 27% a year.
+*If forced closing decides,* the result says how much of it comes from old entry prices: the closings, and the money lost in them, that would not have happened from the price of the coin's last new part.
 
 ## 8. Verdicts of step 1, in this order
 
 1. **SUSPECT:** hurdle 9 missed, whatever the others say. Stop; the cause is looked for; the other misses are listed.
-2. **STOP:** any other hurdle missed. The entry says which, in money. No second version on these years; the read stays closed.
-3. **GO:** all nine met. The head decides on the read.
+2. **STOP:** the gate of section 7 is not met. The entry says which hurdle, in money. No second version on these years; the read stays closed.
+3. **GO:** the gate is met, with a warning if one of 3, 4, 7 and 8 is missed. The head decides on the read.
 
-No hurdle is moved after the first figure. A fault in the code is mended, the run repeated, both rows kept.
+No hurdle and no gate is moved after the first figure. A fault in the code is mended, the run repeated with the reason in its rows, rows and files of both runs kept. Every real run leaves a row before it computes anything.
 
 ## 9. Step 2, if ordered
 

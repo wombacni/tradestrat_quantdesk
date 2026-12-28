@@ -310,15 +310,23 @@ def hurdles(r: dict, cfg: dict) -> list[dict]:
     return out
 
 
-def verdict(h: list[dict]) -> dict:
-    """Section 8, in its order."""
+def verdict(h: list[dict], gate: dict) -> dict:
+    """Section 8, in its order. ``gate``: hurdles that must be met, the others, and how many of the
+    others may be missed."""
     missed = [x["hurdle"] for x in h if not x["met"]]
     if len(h) != 9:
         raise ValueError(f"{len(h)} hurdles, the plan has nine")
+    if sorted(gate["must"] + gate["others"]) != list(range(1, 10)):
+        raise ValueError("the gate does not name each hurdle once")
+    must = [x for x in missed if x in gate["must"]]
+    others = [x for x in missed if x in gate["others"]]
     if 9 in missed:
         word, said = "SUSPECT", "hurdle 9 missed: the cause is looked for, nothing else is said"
-    elif missed:
+    elif must or len(others) > gate["others_missed_at_most"]:
         word, said = "STOP", "no read; no second version on these years"
+    elif others:
+        word = "GO"
+        said = f"with a warning: hurdle {others[0]} missed; the head decides on the read"
     else:
         word, said = "GO", "all nine met: the head decides on the read"
     return {"verdict": word, "said": said, "missed": missed}

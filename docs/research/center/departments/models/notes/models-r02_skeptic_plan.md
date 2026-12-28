@@ -89,3 +89,68 @@ Nor is the gap "explained" by four yes: nothing asks the steps A to E to add up.
 **For the head (judged).** The mean of the 00:00 book is nearly known (12.6 less 2.4 bp a day, about 37% a year). Hurdle 1 therefore asks mainly for the volatility: 1.6 is met up to 23% a year. Step 1 is a test of risk, funding of the form and overlap with the failed book, not of the edge.
 
 **Stands with these limits**, once 1 to 6 are in the text.
+
+---
+
+# Second look, before the freeze
+
+28 December 2026, third version of the plan, code in `week_rank/` read against it. **Verdict: FREEZE AFTER four small lines** (two in the code, two in the text, below). No repair broke anything that moves a figure.
+*Measured* = `skeptic/r02_second_look.py` (forecasts against forecasts; sizes with every price standing still) and hand cases in the scratch folder. No return of the ranking was computed. I did not run D0 (her trees, 0.55 and 0.71) on real tables: the code's gate keeps outcomes behind the freeze, and going round it was not mine to decide.
+
+## Before the freeze
+
+1. **`wr_run.measure`, after `gate()`: on the real store write a row "run started" (time, commit) to `trials.csv` first.** Today rows are written only after everything is computed. `measure(...)` called from Python after the freeze gives all figures and leaves no row; a run that dies half way leaves none either. So a second run *can* happen unseen.
+2. **`--again`: the reason goes into the register rows, and the first run's files stay.** Now the reason stands only in `result.json`, and `save` writes over the first run's `result.json`, tables and series. The plan promises "both rows kept"; the rows are, what they meant is not.
+3. **Safe form, sentence on the cap:** it limits what a new part sells, not the net short. When a long part leaves, or the price rises, the short lies above 4%. *Measured* at standing prices: up to 4.7%, 5.2%, 4.5% of equity (2022, 2023, 2024), above 4.4% on 5% of days in 2022 and 2023. "A short of 4% that triples costs 8%" is an example, not a ceiling. The printed largest short shows the truth.
+4. **Leak test (c), say what it shows:** see below.
+
+## The ten points
+
+| | | Why |
+|---|---|---|
+| 1 leak | met | a test that can fail, run, passed; condition 4 now says "fills" |
+| 2 rest | met | eight separate ranks, over step 4; the limits are stated; `ws.eight` opens only her filter |
+| 3 holes | met | 48 and 49 contracts (my 39 and 37 counted only coins then in step 4); `filled` touches these spans alone |
+| 4 safe form | met | one net position a coin; line 3 above is wording |
+| 5 chances | met | run again: 24 to 28% at 1.6, 48 to 51% at 2.1. They rest on 10 points a year for forced closing, see "judged" below |
+| 6 tolerance | met | part by part, 0.5 bp; the ladder prints its steps |
+| 7 step 2 | met | p, p without the two days, safe form, rest at half |
+| 8 order | met | SUSPECT first, in text and in `wf.verdict` |
+| 9 readings | met | each has one answer in the plan |
+| 10 clock | met | her books marked hourly, whole weeks |
+
+## Does the leak test carry?
+
+**Yes, for what decides; (c) is worth something else than the plan says.**
+- (a) and (b) are sharp. The last compared decision is 8 January, 00:00, directly at the noise: an input that looks ahead by one hour shows there.
+- (c) "noisy = clean" proves that the *fitting code* does not use anything after 8 January. That the *stored* network came out of that code rests on the 0.835. This is good evidence, better than the quant claims: a start moved by a ten millionth already falls to 0.69, other seeds to 0.40 to 0.66. A network trained on other rows would hardly come nearer than the nudged one (judged; one nudge).
+- **Blind spot:** the noise begins a week after the first decision. A fit that saw outcomes of 1 to 8 January would pass (a), (b) and (c). Only (d) guards against it. (d) is reckoned a second time from the trades, for all three years: 26 hours. Enough, but say so.
+- **A link was missing, now closed** (*measured*): the test looked at the stored fits, the book reads `forecasts.npz`. All nine (ridge, trees, mean of five networks; 2022, 2023, 2024) equal the file, difference 0.
+
+*Sentence that would satisfy me:* "(c) shows that the fitting code uses nothing after the cut; that the stored network is its product rests on 0.835 against 0.69 for a start moved by rounding. The week 1 to 8 January is guarded by (d) alone."
+
+## The engine against the text
+
+Read line by line; no line does something else than the 13 steps or the safe form. Hand cases of my own, all as worked out beforehand:
+
+| Case | Expected | Engine |
+|---|---|---|
+| Long 0.050 in one part, short 0.045 in another; the long part leaves at 12.50 | change of side, entry 12.50, closed at 17.00, not at 16.99; equity 0.900 | the same |
+| The same while net long 0.005 (entry 10), low of 6.40 | both parts end at 6.00; 1.0925 | the same |
+| Short renewed at 13 after entry at 10 | units fall, entry stays 10, closed at 13.60; 0.6462 | the same |
+| Short renewed at 8 after entry at 10 | entry 9.333, closed at 12.693; 0.440 | the same |
+| Part with room for 1.5% of a 5% short | short 1.5%, two longs of 0.75% | the same |
+| New part that *lowers* the margins while they are above the limit | not scaled | the same |
+| Coin without trade at the exit and at the new fill | old piece out at the next trade, new one not entered | the same |
+
+- *Judged, for the head:* case 3 is the costly one. A short renewed at 13 is thrown out 4.6% higher. Forced closing may cost more than the 10 points in the table of chances; then fewer true edges pass hurdle 2. That is a property of the form, not a fault.
+- `ct.inputs` gives her trees in single precision, `crypto_learn.py` in double: forecasts of four months compared, difference 0. D0 will not miss by that.
+
+## The gate
+
+- **Before the freeze:** `--real` and `measure` ask `require_frozen`, and there is no row for this plan. Nothing prints a figure. The parts behind it (`wf.published`, `wf.week_later`, `we.run`) have no gate of their own and could be called by hand; that takes intent, not a slip. The sentence "books and outcomes exist only ... under a frozen plan" is a rule, not a lock.
+- **After it:** the command runs once (result file, register, series in the store). The way round it is line 1.
+- A mended fault needs a new code commit frozen under the same text; `prereg.freeze` allows it and leaves a second row in `frozen.csv`. Good.
+- The hash of `forecasts.npz` is recorded, not compared with a fixed one. Hurdle 9.1 would notice another file. No condition of mine.
+
+**Stands. FREEZE AFTER lines 1 to 4.**

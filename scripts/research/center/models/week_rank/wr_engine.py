@@ -107,7 +107,8 @@ class Book:
     margins: np.ndarray                 # margins over equity, day's mean and largest (days x 2)
     counts: dict = field(default_factory=dict)
     scaled: list = field(default_factory=list)      # days on which free cash cut a part
-    forced: list = field(default_factory=list)      # (row, coin, money lost)
+    # (row, coin, money lost, would the price of the coin's last new part have closed it too)
+    forced: list = field(default_factory=list)
     deals: pd.DataFrame | None = None   # every piece of a part from its fill to its end
     money: dict = field(default_factory=dict)       # order -> money meant for each side
 
@@ -196,6 +197,7 @@ def run(m: Market, orders: list[Order], r: Rules, first: int | None = None) -> B
     end_of = m.last
     parts, waiting, deals = [], [], []
     q, entry, equity = np.zeros((2, n)), np.zeros(n), 1.0
+    fresh = np.zeros(n)                 # price of the last new part in a coin; described only
 
     def leave(p: Part, go: np.ndarray, k: int, price: np.ndarray, why: str) -> None:
         """The marked coins of a part end at ``price`` in row k."""
@@ -252,6 +254,7 @@ def run(m: Market, orders: list[Order], r: Rules, first: int | None = None) -> B
                         units = units * s
                 if len(c) and units.any():
                     parts.append(Part(w.number, c, units, price[c], k, k + r.hold))
+                    fresh[c] = price[c]
             waiting = [w for w in waiting if w.fill != k]
             new = held(parts, n)
             change = new.sum(axis=0) - q.sum(axis=0)
@@ -281,7 +284,10 @@ def run(m: Market, orders: list[Order], r: Rules, first: int | None = None) -> B
                     b.counts["dropped before the fill"] += int(lost.sum())
                     w.money = np.where(lost, 0.0, w.money)
                 for c in np.flatnonzero(hit):
-                    b.forced.append((k, int(c), float(r.margin * abs(net[c]) * entry[c])))
+                    also = (m.high[k, c] >= (1 + r.close_at) * fresh[c] if net[c] < 0
+                            else m.low[k, c] <= (1 - r.close_at) * fresh[c])
+                    b.forced.append((k, int(c), float(r.margin * abs(net[c]) * entry[c]),
+                                     bool(also)))
                 b.counts["forced"] += int(hit.sum())
                 q = np.where(hit, 0.0, q)
                 entry = np.where(hit, 0.0, entry)
