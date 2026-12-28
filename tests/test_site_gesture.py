@@ -131,8 +131,9 @@ def test_a_flight_that_takes_over_goes_on_where_the_old_one_is(tmp_path):
 def test_the_mark_of_the_navigation_carries_the_same_names_in_the_same_order():
     page = (ASSETS.parent / "index.html").read_text(encoding="utf-8")
     nav = re.search(r'<nav class="nav".*?</nav>', page, re.S)[0]
-    assert re.findall(r"<span>(\w+)</span>", nav) == re.findall(r'data-board="\w+">(\w+)</a>', nav)
+    names = re.findall(r'data-board="\w+">(\w+)</a>', nav)
+    assert len(names) == 4 and re.findall(r"<span>(\w+)</span>", nav) == names
     swipe = (ASSETS / "swipe.js").read_text(encoding="utf-8")
     settled = swipe[swipe.index("  settled() {"):]
-    # Safari: the inline place is dropped and read back before transitions return, or the mark jumps back
+    # Safari: the place is taken over before transitions return, or the mark jumps back
     assert settled.index("getBoundingClientRect") < settled.index('classList.remove("sliding")')
