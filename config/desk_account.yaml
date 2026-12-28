@@ -1,0 +1,67 @@
+# The desk account: our own simulated paper account (docs/DESK_ACCOUNT.md). Owner's request of 28 Dec 2026.
+# A book is added or taken off here: `active: false` stops a book from trading and hides it, its record stays.
+start: "2026-12-22"            # the close at which the Alpaca books of generation 2 began too
+every_minutes: 30
+cutoff: "16:00 New York"       # a day's value; on early closes the real close; also on weekends, for the coins
+
+books:
+  best_three:
+    active: true
+    kind: stocks
+    type: best_three
+    name: "Best three S&P 500 stocks of the past half year"
+    short: "Best three"
+    rule: "Buys the three S&P 500 stocks with the best past half year and holds them for half a year. The money is in six parts; one part is chosen anew each month."
+    benchmark: SPY
+    initial: 10000
+    # rule of docs/research/next-level/results/best_stock/RESULT.md: watch 6 months, hold 6, three names, all starting months
+    watch_months: 6
+    hold_months: 6
+    names: 3
+    cost_bp: 5
+    # what the six parts held at the start, by the research code (signal at the last close of the month named)
+    first_picks:
+      "2026-06": [SNDK, MU, INTC]
+      "2026-07": [DELL, MRVL, HPE]
+      "2026-08": [DELL, MRNA, MRVL]
+      "2026-09": [MRNA, DELL, MU]
+      "2026-10": [MRNA, CRWD, CRL]
+      "2026-11": [MRNA, CRL, REGN]
+  coin_trend:
+    active: true
+    kind: coins
+    type: coin_trend
+    name: "Coin trend, long and short"
+    short: "Coin trend"
+    rule: "Long in coins that rise over 7 to 112 days, short in coins that fall, among the 60 most traded. A quarter of the book is decided at 00, 06, 12 and 18 UTC."
+    benchmark: BTC
+    initial: 10000
+    # rule `trend` of docs/research/next-level/prereg/coin_neutral.md, unchanged. Different: prices, volumes and funding come from
+    # Bitget, because Binance and Bybit refuse GitHub's servers; the least volume is lower because Bitget trades less.
+    hours: [0, 6, 12, 18]
+    days: [7, 14, 28, 56, 112]
+    top: 60
+    median_days: 30
+    least_days: 60
+    least_usd_day: 2000000
+    vol_target: 0.15
+    vol_span: 60
+    vol_least: 40
+    most_gross: 3.0
+    cost_bp: 6                 # Bitget's fee for an order at the market
+    half_spread_bp: 2          # assumed; own trades pay the real spread
+    least_trade_usd: 2         # smaller changes wait for the next decision
+    candidates: 160            # coins looked at, by volume of the last day
+    not_coins: [USDCUSDT, FDUSDUSDT, USDEUSDT, USD1USDT, EURUSDT, PAXGUSDT, XAUTUSDT, XAUUSDT, XAGUSDT, BTCDOMUSDT]
+  own:
+    active: true
+    kind: own
+    type: own
+    name: "Own trades"
+    short: "Own trades"
+    rule: "Trades the owner enters himself. Filled at the first price after they arrive; stocks wait for the market to open."
+    benchmark: null
+    initial: 10000
+    cost_bp: 5                 # stocks; coins pay 6 bp and the real spread
+    coin_cost_bp: 6
+    most_gross: 1.0            # positions together at most the money of the book

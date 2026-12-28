@@ -600,13 +600,15 @@ def main(argv=None) -> int:
     ap.add_argument("--cache", default=None, help="cache dir (default from the config)")
     ap.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT"),
                     help="file that receives noop=true|false")
+    ap.add_argument("--always", action="store_true",
+                    help="never report noop: something else in this run is due")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
     install_log_redaction()
     src = cfgmod.load(args.config)
     cache = Cache(args.cache or src["cache"]["dir"])
     plan = refresh(src, cache, build_adapters(src), pd.Timestamp.now(tz="UTC"), args.mode)
-    noop = plan.noop and args.mode == "intraday"
+    noop = plan.noop and args.mode == "intraday" and not args.always
     print(f"mode={args.mode} noop={str(noop).lower()} td_credits={plan.td_credits}")
     if args.github_output:
         with open(args.github_output, "a") as fh:

@@ -29,7 +29,17 @@ def test_paper_time_follows_dst_early_closes_and_holidays():
     assert paper_at(date(2027, 7, 1)) == ["19:38"]        # 15:38 EDT
     assert paper_at(date(2026, 11, 27)) == ["17:38"]      # 13:00 close after Thanksgiving
     assert paper_at(date(2026, 12, 25)) == []
-    assert mc.events(date(2026, 12, 26)) == []            # Saturday
+
+
+def test_the_desk_account_runs_every_half_hour_of_the_week():
+    for day in (date(2026, 12, 26), date(2027, 1, 3)):                  # Saturday, Sunday
+        assert {e.name for e in mc.events(day)} == {"coins"} and len(mc.events(day)) == 48
+    monday = mc.events(date(2027, 1, 4))
+    timed = [e for e in monday if e.name in ("refresh", "coins", "close")]
+    assert len(timed) == 48                                             # one gives way to the close
+    assert all(b.at - a.at <= pd.Timedelta(minutes=40)
+               for a, b in zip(timed, timed[1:], strict=False))
+    assert {e.at.hour for e in monday if e.name == "coins"} == {0, 1, 2, 3, 4, 5, 22, 23}
 
 
 def test_close_run_follows_the_nyse_close():
@@ -53,10 +63,11 @@ class Sim:
     """A fake clock: sleeping moves the time, starts are logged with their minute."""
 
     def __init__(self, begin):
-        self.now, self.log, self.since = ts(begin), [], None
+        self.now, self.log, self.times, self.since = ts(begin), [], [], None
 
     def start(self, name, since=None):
         self.log.append((self.now.strftime("%H:%M"), name))
+        self.times.append(self.now)
         self.since = since
 
     def go(self, since=None):
@@ -70,22 +81,25 @@ class Sim:
 @pytest.mark.parametrize("first", ["05:50", "05:20", "03:05", "04:43"])
 @pytest.mark.parametrize("gap", [0, 70])          # seconds until the next clock is up
 def test_a_day_of_clocks_covers_every_event_once(first, gap):
-    """From Monday to Friday, handovers and nights included."""
+    """From Monday to the end of Sunday, handovers and nights included; the clock never stops."""
     log, begin, since, jobs = [], f"2027-01-04 {first}", None, 0
-    for _ in range(60):
+    while ts(begin) < ts("2027-01-11 00:00"):
         jobs += 1
         sim = Sim(begin).go(since)
-        log += [x for x in sim.log if x[1] != "chain"]
+        log += [(*x, t) for x, t in zip(sim.log, sim.times, strict=True)
+                if x[1] != "chain" and t < ts("2027-01-11 00:00")]
         assert sim.now - ts(begin) <= mc.RUN_FOR
-        if not sim.log or sim.log[-1][1] != "chain":
-            break
+        assert sim.log[-1][1] == "chain"
         since = sim.since
         begin = (sim.now + pd.Timedelta(seconds=gap)).strftime("%Y-%m-%d %H:%M:%S")
-    paper = [t for t, n in log if n == "paper"]
-    assert len(paper) == 5 and all("20:38" <= t <= "20:40" for t in paper)
-    assert log[-1] == ("21:45", "close") and len([1 for _, n in log if n == "close"]) == 5
-    assert len([1 for _, n in log if n == "refresh"]) == 5 * 31
-    assert jobs <= 24                        # about one job per 5 hours, never a rapid chain
+    def of(name):
+        return [t for t, n, _ in log if n == name]
+
+    assert len(of("paper")) == 5 and all("20:38" <= t <= "20:40" for t in of("paper"))
+    assert of("close") == ["21:45"] * 5 and len(of("refresh")) == 5 * 31
+    skipped = sum(1 for h in range(6) for m in ("07", "37") if f"{h:02d}:{m}" < first)
+    assert len(of("coins")) == 5 * 16 + 2 * 48 - skipped
+    assert jobs <= 36                        # about one job per 5 hours, never a rapid chain
 
 
 @pytest.mark.parametrize("begin,first", [
