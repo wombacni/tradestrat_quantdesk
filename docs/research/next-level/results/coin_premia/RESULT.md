@@ -1,4 +1,4 @@
-# American demand between coins held in the read, spot against perpetual did not
+# American demand between coins earned money in the read but no longer ranks the coins; spot against perpetual failed
 
 28 December 2026. Plan: [`coin_premia.md`](../../prereg/coin_premia.md), frozen and pushed before the read (commit `534ae34b`). Perpetuals on Binance; candles of Coinbase and Upbit. After costs and funding.
 
@@ -11,10 +11,23 @@
 | `carry`: buy the coin, sell its perpetual, only when paid well | 3.16 | **-1.08** (-1.8% a year against T-bills) | -2.41 to 0.39 | 0.90 | **AGAINST** |
 | Described: Korea alone | 0.07 | -0.67 | -1.83 to 0.59 | | |
 
-- **`America` kept two thirds of its Sharpe ratio on unseen years.** It missed the bar for the first of three claims (0.017) and also a plain 0.05. By year: 2025 +21.4%, 2026 +4.1%.
+- **`America` kept two thirds of its Sharpe ratio on unseen years, but not its power to rank (next section).** It missed the bar for the first of three claims (0.017) and also a plain 0.05. By year: 2025 +21.4%, 2026 +4.1%.
 - **It is no older signal in disguise:** correlation with eight older signals between -0.2 and 0.2; after taking them out 1.39 (t 2.2). With the coin trend -0.05.
 - **Carry is gone.** In 2026 only 3% of the capital found a pair that paid enough. The desk's older test and a published study had pointed that way.
 - **Korea does not work**; its signals pulled `regions` down.
+
+## Why `America` earned less: the signal faded (added later on 28 December, `why_weaker.py`)
+
+**This corrects the first reading of this page, which said that the book had held.** The book is built to rank coins after taking out market and volatility. Rank correlation of its score with the next five days:
+
+| 2021 | 2022 | 2023 | 2024 | **2025** | **2026** | 2021-24 | **2025-26** |
+|---|---|---|---|---|---|---|---|
+| 0.070 | 0.024 | 0.050 | 0.022 | **0.021** | **0.003** | 0.039 (t 4.7) | **0.012 (t 1.1)** |
+
+- Over the next day 0.022 (t 4.8) became 0.001; over 20 days 0.061 became -0.002. Most of the fall came before the read: 2024 already had a third of 2021.
+- **Where the money of 2025-26 came from:** the short side made 34% a year, the long side lost 21%, in a market where the mean coin lost 69% a year (sum of daily returns). Sharpe ratio 3.0 on days the mean coin fell, -0.6 on days it rose; in 2021-24 2.6 and 1.0. Beta was zero (-0.01).
+- **Chance:** 60 random scores as slow as the real one, on the same coins, reached the result before funding and costs in 5% of the trials in 2025-26, in none in 2021-24.
+- Read together: probably a real effect of 2021 to 2023 that is mostly gone. The fair expectation below is lowered to **0 to 0.6**.
 
 ## What stands behind `America` (description, rule unchanged)
 
@@ -54,7 +67,7 @@ Each further basis point costs the trend 0.25% and America 0.55% of the money a 
 
 Every year was positive (2024: 4.2%). The pair was put together after both reads had been seen, because both had held: it flatters.
 
-**A fair expectation for `America` is 0.5 to 1.0 at exchange fees of 5 to 10 bp and nothing at 25 bp.**
+**A fair expectation for `America` is 0 to 0.6 at exchange fees of 5 to 10 bp and nothing at 25 bp** (first written as 0.5 to 1.0, before the look at the ranking).
 
 ## Faults on the way
 

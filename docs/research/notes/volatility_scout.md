@@ -23,8 +23,8 @@ A 30-day straddle at the money, a thirtieth sold each day, hedged once a day wit
 
 | Idea | State |
 |---|---|
-| Options on smaller coins (SOL, XRP, BNB): fewer professionals, spreads 4 to 8 times those of Bitcoin | No usable history: Deribit's public trades go back to about November 2024, Binance's files cover May to October 2023. Only a record of quotes from now on would help |
-| Prediction markets (Kalshi, Polymarket): longshots too dear; temperature markets against a weather forecast; coin contracts against option prices | The best fit for "calculable, few large players". **Not tested.** Using Kalshi's interface counts as accepting its developer agreement, which was not read (the agent and the lead had made a few dozen test calls before that was noticed). The German gambling authority said on 13 August 2026, by a press report, that taking part from Germany is not allowed and may be punishable |
+| Options on smaller coins (SOL, XRP, BNB): fewer professionals, spreads 4 to 8 times those of Bitcoin | No usable history: Deribit's public trades go back to about November 2024, Binance's files cover May to October 2023. Later the same day: plan `coin_options` tests them on Deribit's trades of 2025 and 2026 |
+| Prediction markets (Kalshi, Polymarket): longshots too dear; temperature markets against a weather forecast; coin contracts against option prices | The best fit for "calculable, few large players". **Not tested, and not possible with Kalshi's interface:** its developer agreement (v1.1, read on 28 December) allows members' own trading only and forbids collecting or storing data for anything else. The agent and the lead had made a few dozen test calls before it was read; the samples were deleted. The German gambling authority said on 13 August 2026, by a press report, that taking part from Germany is not allowed and may be punishable |
 | Weekend and very short options | Needs quotes; the free Tardis files are used up for about 30 days |
 | Warrants, turbos, certificates | The margin is the issuer's; a buyer pays it |
 | Options against perpetuals, parity, calendars | 1 to 2 points of spread and fast arbitrage |

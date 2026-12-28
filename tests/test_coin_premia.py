@@ -96,3 +96,20 @@ def test_locked_years_need_the_plan_and_the_entry(monkeypatch, tmp_path):
     monkeypatch.setenv("QUANTDESK_STORE", str(tmp_path))
     r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
     assert "open" in r.stdout and r.returncode == 1 and "locked" in r.stderr
+
+
+def test_short_straddle_earns_the_gap_and_uses_no_later_data(mods, monkeypatch):
+    for m in ("read", "options_read", "straddle_screen", "variance_screen"):
+        sys.modules.pop(m, None)
+    o = importlib.import_module("options_read")
+    ix = pd.date_range("2023-01-01", periods=400)
+    rng = np.random.default_rng(0)
+    px = pd.Series(100 * np.exp(np.cumsum(rng.normal(0, 0.5 / 365**0.5, 400))), ix)
+    q = pd.DataFrame({"bid": 0.6, "mid": 0.6}, ix)
+    a = o.book(q, px, px * 0)
+    # sold at 60, moves of 50 a year: vega of 0.1 / 0.6 for each month of holding, ten points
+    assert abs(a.gross.mean() * 365 - 0.1 / 0.6 * 0.10 * 365 / 30) < 0.12
+    b = o.book(q.iloc[:200], px.iloc[:200], px.iloc[:200] * 0)
+    np.testing.assert_allclose(a.gross.iloc[:199], b.gross.iloc[:199], atol=1e-12)
+    for m in ("read", "options_read", "straddle_screen", "variance_screen"):
+        sys.modules.pop(m, None)

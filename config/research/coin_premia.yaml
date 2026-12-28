@@ -88,3 +88,14 @@ straddle:                                  # written 28 Dec 2026 after `variance
   variants: {always: headline, rich: as in `variance`}
   stress: {half_spread_points: [0.4, 0.8, 1.2]}
   next: the index from 2025 on is unread; it is opened only with a frozen plan and only if the headline is above 0.8 with t above 2
+option_trades:                             # plan `coin_options`; written before any option trade of 2025 or 2026 was fetched, 28 Dec 2026
+  source: Deribit public trade history (price, implied volatility, side that started the trade)
+  groups: {small: [SOL, XRP, BNB], large: [BTC, ETH]}
+  window_hours: {small: 12, large: 2}      # trades before 00:00 UTC that count for the day
+  tenor_days: [20, 45]
+  near_the_money: {small: 0.08, large: 0.05}   # strike against index
+  least_trades: 2                          # sold only on days with at least so many trades started by a seller
+  sold_at: median implied volatility of trades started by a seller (the bid); marked at the median of all trades, last one kept up to 10 days
+  position: a thirtieth of a 30-day straddle at the money each day, held to its end, hedged daily at 00:00 with the perpetual on Binance, funding paid and received
+  fees: {option: 0.0003, option_cap: 0.125, delivery: 0.00015, hedge_bp: 5}
+  size: vega proportional to 1 / volatility; coins of a group at equal weight
