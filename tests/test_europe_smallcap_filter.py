@@ -19,7 +19,7 @@ if str(NL) not in sys.path:
 from bench import guard, prereg, registry  # noqa: E402
 from tests_europe_smallcap_filter import claims, funds, rules, run  # noqa: E402
 
-ALL = ("present", "trend", *rules.OWNER, *rules.DESK)
+ALL = ("present", "trend", *rules.OWNER, *rules.DESK, *rules.TOOLKIT)
 
 
 def market(n=2600, seed=3, first="2010-01-04") -> pd.Series:
@@ -32,7 +32,7 @@ def market(n=2600, seed=3, first="2010-01-04") -> pd.Series:
 @pytest.mark.parametrize("form", ALL)
 def test_no_form_looks_ahead(form):
     """Cut at t and at t+50: the shares held up to t are the same, and so is t+1's decision base."""
-    r = market()
+    r = pd.DataFrame({"market": market(), "cash": 0.0001})
     whole = rules.exposure(r, form)
     assert 0.02 < (whole < 1).mean() < 0.98
     for t in (700, 1333, 2100):
@@ -40,7 +40,7 @@ def test_no_form_looks_ahead(form):
         pd.testing.assert_series_equal(short, longer.iloc[:t], check_freq=False)
         pd.testing.assert_series_equal(short, whole.iloc[:t], check_freq=False)
         later = r.copy()  # other returns from day t-1 on
-        later.iloc[t - 1 :] = -0.05
+        later.iloc[t - 1 :, 0] = -0.05
         changed = rules.exposure(later, form)
         pd.testing.assert_series_equal(changed.iloc[: t + 1], whole.iloc[: t + 1])
 
@@ -141,22 +141,68 @@ def test_every_development_request_ends_in_2021(monkeypatch, tmp_path):
 
 # ------------------------------------------------------------------------------- the claims
 def test_the_readings():
-    def m(ratio, behind, held=-0.30):
-        return {"held_loss": held, "ratio": ratio, "behind": behind}
+    def m(ratio, behind, held=-0.30, share=0.8, growth=0.05, loss=-0.1):
+        return {
+            "held_loss": held, "ratio": ratio, "behind": behind, "share": share,
+            "growth": growth, "loss": loss, "mix_growth": 0.04, "mix_loss": -0.15,
+        }  # fmt: skip
 
     assert claims.reading(m(0.6, 2.0)) == claims.reading(m(0.6, -3.0)) == "PASS"
     assert claims.reading(m(0.7, 2.0)) == claims.reading(m(0.6, 3.0)) == "NOT SHOWN"
     assert claims.reading(m(0.95, 0.0)) == claims.reading(m(0.5, 6.0)) == "AGAINST"
     assert claims.reading(m(0.2, 0.0, held=-0.15)) == "NOT SHOWN"
+    # under 60% invested: only a form better than that share held, on both counts, passes
+    assert claims.reading(m(0.4, 1.0, share=0.5)) == "PASS"
+    assert claims.reading(m(0.4, 1.0, share=0.5, growth=0.03)) == claims.LESS
+    assert claims.reading(m(0.4, 1.0, share=0.5, loss=-0.16)) == claims.LESS
+    assert claims.reading(m(0.4, 1.0, share=0.6, growth=0.03)) == "PASS"
+    assert claims.reading(m(0.95, 1.0, share=0.5, growth=0.03)) == "AGAINST"
+
+
+def test_the_same_share_by_hand():
+    days = pd.bdate_range("2022-01-03", periods=4)
+    held, cash = pd.Series([0.1, -0.2, 0.1, 0.0], days), pd.Series(0.01, days)
+    share = pd.Series([1.0, 0, 0, 1], days)
+    m = claims.measure(held, rules.book(held, cash, share, 0), cash, share, years=1)
+    assert m["share"] == 0.5 and m["loss"] == 0
+    assert m["mix_loss"] == pytest.approx(0.5 * -0.2 + 0.5 * 0.01)
+    assert claims.beats_mix(m)
+
+
+def test_the_toolkit_is_called_and_not_copied():
+    """Same share as the toolkit's own call; Page-Hinkley again in a plain loop."""
+    r = market(1500)
+    s = pd.DataFrame({"market": r, "cash": 0.0001})
+    d = rules.frame((1 + r).cumprod(), ret=r.to_numpy(), rf=0.0001)
+    for form in ("page_hinkley", "kalman"):
+        pd.testing.assert_series_equal(
+            rules.exposure(s, form), rules.trend_toolkit.exposure(form, d), check_names=False
+        )
+    x = (np.log1p(r) - np.log1p(0.0001)).to_numpy()
+    held, inside, up, down, total, n = np.ones(len(x) + 2), 1.0, 0.0, 0.0, 0.0, 0
+    top, weight = 0.0, 0.0
+    for t, v in enumerate(x):
+        vol = max((top / weight) ** 0.5, 1e-4) if t else max(abs(x[0]), 1e-4)
+        z = float(np.clip(v / vol, -8, 8))
+        top, weight = top * (1 - 2 / 61) + v * v, weight * (1 - 2 / 61) + 1
+        n, total = n + 1, total + z
+        z -= max(total / n, 0) if inside else min(total / n, 0)
+        up, down = max(0, up + z - 0.1), max(0, down - z - 0.1)
+        if down > 11.92 or up > 11.92:
+            inside, up, down, total, n = float(up > 11.92), 0.0, 0.0, 0.0, 0
+        held[t + 2] = inside
+    np.testing.assert_allclose(rules.exposure(s, "page_hinkley"), held[: len(x)])
+    with pytest.raises(ValueError, match="cash return"):
+        rules.exposure(r, "kalman")
 
 
 def test_power_tells_a_filter_from_luck():
-    r = market(2600)
+    r = market(2600) + 0.003 * np.sin(np.arange(2600) / 130)  # trends a crossing must catch
     pool = pd.DataFrame({"fund": r, "market": r, "cash": 0.0}, r.index)
     out = claims.power(pool, ("ema_10_50",), sims=20)
     good, luck = out["ema_10_50", "as measured"], out["ema_10_50", "worthless"]
     assert good["median ratio"] < luck["median ratio"]
-    assert sum(good[k] for k in ("PASS", "NOT SHOWN", "AGAINST")) == pytest.approx(1)
+    assert sum(good[k] for k in claims.READINGS) == pytest.approx(1)
 
 
 # ----------------------------------------------------------------------------- the one read
@@ -180,7 +226,7 @@ def desk(tmp_path, monkeypatch):
     monkeypatch.setattr(run, "unchanged_since", lambda commit: None)
     monkeypatch.setattr(funds, "check_files", lambda: None)
     monkeypatch.setattr(run, "preflight", lambda: None)
-    monkeypatch.setattr(run, "warm", lambda r: r[run.SIGNAL])
+    monkeypatch.setattr(run, "signals", lambda r: 2 * (run.made_up()[1],))
     asked = []
 
     def fetch(start, end):
@@ -220,8 +266,9 @@ def test_the_read_happens_once_and_writes_statistics_only(desk):
     text = (run.results_dir() / "RESULT.md").read_text()
     assert out["period"] == ["2022-01-03", "2026-11-30"] and out["complete"]
     assert f"**{out['forms']['present']['reading']}** (primary claim" in text
-    assert list(out["forms"]) == ["present", "ema_10_50", "partial"]
-    assert list(registry.read()["purpose"]) == ["locked", "locked", "robustness"]
+    assert list(out["forms"]) == [*run.FORMS.values(), *funds.CFG["beside"]]
+    assert list(run.FORMS.values()) == ["present", "page_hinkley", "kalman"]
+    assert list(registry.read()["purpose"]) == 3 * ["locked"] + 4 * ["robustness"]
 
     def longest(x):
         if isinstance(x, dict | list):
@@ -234,6 +281,18 @@ def test_the_read_happens_once_and_writes_statistics_only(desk):
     (run.results_dir() / "result.json").unlink()
     with pytest.raises(guard.GuardError, match="already read"):
         run.main(["--stage", "run", "--reader", "somebody else"])
+
+
+def test_the_words_for_the_three_claims():
+    def say(a, b, c):
+        forms = zip(run.FORMS.values(), (a, b, c), strict=True)
+        return "\n".join(run.sentences({f: {"reading": x} for f, x in forms}))
+
+    text = say("NOT SHOWN", "AGAINST", "PASS")
+    assert text.startswith("**NOT SHOWN** (primary claim")
+    assert "The form chosen with hindsight passed." in text
+    assert "chosen with hindsight" not in say("PASS", "PASS", "NOT SHOWN")
+    assert "because little was held" in say("NOT SHOWN", claims.LESS, "NOT SHOWN")
 
 
 def test_code_that_is_not_in_the_frozen_commit_is_refused():
@@ -251,5 +310,9 @@ def test_the_plan_the_settings_and_the_code_say_the_same():
     assert cfg["selection"]["owner"]["band"] == rules.BAND
     assert tuple(cfg["selection"]["owner"]["pairs"]) == rules.OWNER
     assert tuple(cfg["selection"]["desk"]) == rules.DESK
+    assert all((ROOT / name).exists() for name in run.CODE)
+    assert set(rules.TOOLKIT) == {"page_hinkley", "kalman", "vote"} & set(run.ALL)
+    kit = rules.trend_toolkit.SETTINGS["tools"]
+    assert kit["page_hinkley"]["params"] == {"shift": 0.2, "arl": 504, "vol": 60}
     text = pre.path.read_text()
     assert all(one["isin"] in text for one in cfg["funds"].values())

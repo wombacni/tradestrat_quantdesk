@@ -11,36 +11,35 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from tests_europe_smallcap_filter import funds, rules  # noqa: E402
 from tests_europe_smallcap_filter.claims import boot, months  # noqa: E402
-from tests_europe_smallcap_filter.select_form import EPISODES, episode  # noqa: E402
+from tests_europe_smallcap_filter.select_form import EPISODES, episode, lib  # noqa: E402
 
 CFG = funds.CFG
 UNIT, DOUBLE = CFG["costs"]["unit"], CFG["costs"]["double"]
-FORMS = ("present", "ema_10_50", "partial", "trend")
+FORMS = (*CFG["forms"].values(), *CFG["beside"])
 
 
 def series():
-    """{line: (fund, market signal, cash)} in daily euro returns. The signal of the real funds has
-    the published market in front of the fund's first day, as its 12-month warm-up."""
+    """{line: (fund, signal frame, cash)} in daily euro returns. The signal of the real funds has
+    the published market and overnight rate in front of their first day, from February 1999."""
     table, dropped = funds.development()
     pub = funds.published(funds.DEV_END)
     r = table.pct_change(fill_method=None)
-    market = r[CFG["signal"]].dropna()
-    signal = pd.concat([pub["market"][pub.index < market.index[0]], market])
+    signal = funds.signal(r)
     out = {
         t: (r[t].dropna(), signal, r[CFG["cash"]].dropna())
         for t in CFG["funds"]
         if t != CFG["cash"]
     }
-    charge = 0.003 / 252
-    out["reconstructed"] = (pub["small"] - charge, pub["market"], pub["cash"])
-    out["reconstructed market"] = (pub["market"] - 0.001 / 252, pub["market"], pub["cash"])
+    both, charge = pub[["market", "cash"]], 0.003 / 252
+    out["reconstructed"] = (pub["small"] - charge, both, pub["cash"])
+    out["reconstructed market"] = (pub["market"] - 0.001 / 252, both, pub["cash"])
     return out, dropped
 
 
-def figures(fund, signal, cash, form, a, z, bps=UNIT):
+def figures(fund, whole, cash, form, a, z, bps=UNIT):
     b = fund.loc[a:z]
     c = cash.reindex(b.index).fillna(0.0)
-    p = rules.parts(signal, form).reindex(b.index).ffill()
+    p = whole.reindex(b.index).ffill()
     e = p.mean(axis=1)
     net, years = rules.book(b, c, e, bps), rules.years(b.index)
     const = e.mean() * b + (1 - e.mean()) * c
@@ -76,8 +75,11 @@ def figures(fund, signal, cash, form, a, z, bps=UNIT):
 def main():
     lines, dropped = series()
     print("dropped prints", {k: len(v) for k, v in dropped.items()})
-    rows, falls = [], []
+    rows, falls, known = [], [], {}
     for line, (fund, signal, cash) in lines.items():
+        if id(signal) not in known:  # the funds share one signal
+            known[id(signal)] = {f: rules.parts(signal, f) for f in FORMS}
+        shares = known[id(signal)]
         spans = [("2008", "2021"), ("2010", "2021"), ("2010", "2015"), ("2016", "2021")]
         if line.startswith("recon"):
             spans = [("2000", "2021"), ("2000", "2009"), *spans]
@@ -110,18 +112,18 @@ def main():
                             "span": f"{a}-{z}",
                             "form": form,
                             "bps": bps,
-                            **figures(fund, signal, cash, form, a, z, bps)[0],
+                            **figures(fund, shares[form], cash, form, a, z, bps)[0],
                         }
                     )
         if line in (CFG["fund"], "reconstructed"):
             for form in FORMS:
-                e = rules.exposure(signal, form)
+                e = shares[form].mean(axis=1)
                 net = rules.book(
                     fund, cash.reindex(fund.index).fillna(0.0), e.reindex(fund.index).ffill(), UNIT
                 )
                 for tag, (a, z) in EPISODES.items():
                     if fund.index[0] < pd.Timestamp(a):
-                        x = episode(signal, e, a, z)
+                        x = episode(signal["market"], e, a, z)
                         out = e.loc[x["high"] : z]
                         back = out.index[(out > out.cummin()) & (out.cummin() < 1)]
                         q = net[(net.index > x["high"]) & (net.index <= x["low"])]
@@ -132,6 +134,7 @@ def main():
                                 "form": form,
                                 "episode": tag,
                                 **x,
+                                "share_at_high": e.loc[x["high"]],
                                 "least_share": out.min(),
                                 "first_back": back[0] if len(back) else pd.NaT,
                                 "fund_to_low": (1 + f).prod() - 1,
@@ -140,6 +143,14 @@ def main():
                                 "book_window": (1 + net.loc[a:z]).prod() - 1,
                             }
                         )
+    m = lib.market()  # the US market, for the crash of 1987 (no European fund is that old)
+    us = m.rename(columns={"mkt": "market", "rf": "cash"})
+    for form in FORMS:
+        e = rules.exposure(us, form)
+        for tag, (a, z) in EPISODES.items():
+            x = episode(us["market"], e, a, z)
+            high = e.loc[x["high"]]
+            falls.append({"line": "US", "form": form, "episode": tag, **x, "share_at_high": high})
     d, g = pd.DataFrame(rows), pd.DataFrame(falls)
     d.to_csv(HERE / "development.csv", index=False, float_format="%.4f")
     g.to_csv(

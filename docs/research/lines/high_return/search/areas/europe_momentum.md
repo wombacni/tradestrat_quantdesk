@@ -243,7 +243,8 @@ variants; a new test needs months after October 2026 or data of single companies
 ## Real funds and the filter: development figures (28 December 2026)
 
 Ordered by the owner for the pre-registered test `europe_smallcap_filter`. **To 31 December 2021 only; nothing later was fetched.** Euro, after 25 basis points per unit moved (double: 50), signal of the close before, traded at the close.
-Code and full tables: `scripts/nl/tests_europe_smallcap_filter/` (`select_form.py`, `develop.py`, `power.py`; `selection.csv`, `selection_falls.csv`, `development.csv`, `development_falls.csv`, `power.json`). Data sheet: `next-level/data/eu_funds.md`.
+Code and full tables: `scripts/nl/tests_europe_smallcap_filter/` (`select_form.py`, `develop.py`, `power.py`; `selection.csv`, `selection_falls.csv`, `development.csv`, `development_falls.csv`, `power.json`, `signals.json`).
+**Amended the same night:** the owner called the averages "only an example". The test now claims the present filter (primary), `page_hinkley` (second) and `kalman` (third, named with hindsight), both from the [trend toolkit](../../trend_toolkit/RESULTS.md); the averages and `partial` are only described beside them. Data sheet: `next-level/data/eu_funds.md`.
 Growth here is per calendar year; section 3 above counted 252 days a year on a series with 261, which made its figures 0.3 to 0.4 points too low (small fund 2010-21: 11.5% there, 11.9% here). At the old cost and day count the old figures come out again exactly.
 
 **In short**
@@ -251,7 +252,8 @@ Growth here is per calendar year; section 3 above counted 252 days a year on a s
 1. **The real fund did what the reconstructed one did.** 12.5% a year and -41% from 2010 to 2021, against 11.9% and -41%.
 2. **The owner is right about speed.** The present filter began to sell on 13 March 2020, with the market already 30% down. His daily crossing would have sold on 28 February, at 13%.
 3. **He pays for it in rising markets.** On the real fund from 2010 to 2021 his filter halved the largest loss (-22% against -41%) and cost **6.6 points a year**; the present one cost 3.2 and saved almost nothing (-39%).
-4. **No form is shown to earn more than another at the same share of money invested.** Not the owner's, not one of the desk's five.
+4. **No form is shown to earn more than another at the same share of money invested.** Not the owner's, not one of the desk's five, not the toolkit's.
+5. **`page_hinkley` looks best on the real fund (9.7% a year, -15%, from 2010) and that is mostly luck:** the same rule fed by a second fund on the same index made 6.2%. `kalman` made 5.4% and -29%.
 
 ### Real fund against the reconstructed one
 
@@ -294,7 +296,19 @@ What it asks is not whether the market has fallen *for* twelve months, but wheth
 | **Europe 2020** | 19 Feb to 18 Mar 2020, -35% | **13 Mar at -30%**; 20 Mar at -32%, after the low | 17 Apr | **28 Feb at -13%**, not back by the end of April |
 | **US 1987** | 25 Aug to 4 Dec 1987, -33% | **21 Oct at -23%**, two sessions after the crash; 30 Oct at -26% | | **15 Oct at -10%**, two sessions before it |
 
-In February to April 2020 the fund lost 19%, with the present filter 27%, with the owner's 7%. One day decided much in 1987: the next slower pair (20/100) sold on 20 October at -29%.
+The toolkit's two forms, same falls (day of the sale, fall of the market by then):
+
+| Fall | Present: first sale | **`page_hinkley`** | **`kalman`** | 10/50 |
+|---|---|---|---|---|
+| Europe 2000-03 (published, -56%) | 21 Dec 2000, -14% | **10 Sep 2001, -32%** | 25 Sep 2000, -6% | 25 Sep 2000, -6% |
+| Europe 2007-09 (published, -57%) | 7 Jan 2008, -12% | already out at the high | 7 Aug 2007, -7% | 30 Jul 2007, -6% |
+| Europe 2011 (-23%) | 5 Aug, -15% | already out at the high; back 14 Oct | 17 Jun, -5% | 8 Jun, -5% |
+| Europe 2015-16 (-26%) | 15 Jan 2016, -20% | 25 Aug 2015, -13% | 24 Aug 2015, -17% | 10 Jun 2015, -5% |
+| Europe late 2018 (-15%) | 15 Oct, -7% | already out (since February) | 7 Sep, -4% | 6 Sep, -4% |
+| **Europe 2020 (-35%)** | 13 Mar, -30% | **28 Feb, -13%; back 30 Mar** | **28 Feb, -13%;** not back by the end of April | 28 Feb, -13%; not back |
+| US 1987 (-33%) | 21 Oct, -23% | 16 Oct, -15%, one session before the crash | 19 Oct, -29%, at its close | 15 Oct, -10% |
+
+In February to April 2020 the fund lost 19%; with the present filter 27%, with 10/50 and `kalman` 7%, with `page_hinkley` it gained 7%. "Already out at the high" is not speed: the rule had sold earlier, for another reason, and the market had gone on rising without it.
 
 ### The owner's daily filter: four pairs
 
@@ -348,29 +362,47 @@ Same data, rule and cost, in quarters:
 
 `quick_back` was not eligible. **Chosen: `partial`, by a tenth of a point: not shown better in development.** The faster way back did not help.
 
-### The three forms on the real fund
+### All seven forms on the real fund
 
-Run once, after the choice. Growth a year, largest loss, exits a year:
+Each run once, after it was chosen. Growth a year, largest loss, at 25 basis points a unit:
 
-| | 2008-2021 | 2010-2021 | 2010-2015 | 2016-2021 | *Reconstructed 2000-2021* |
-|---|---|---|---|---|---|
-| Fund held | 9.5%, -55% | 12.5%, -41% | 15.7%, -28% | 9.4%, -41% | 8.0%, -65% |
-| Present | 8.7%, -39%, 1.2 | 9.3%, -39%, 1.0 | 15.6%, -26% | 3.3%, -39% | 10.4%, -39% |
-| **Owner's 10/50** | 7.5%, **-22%**, 2.2 | **5.9%, -22%**, 2.3 | 6.5%, -22% | 5.4%, -15% | **10.7%, -21%** |
-| `partial` | 6.6%, -39%, 0.9 | 7.2%, -39%, 0.8 | 14.2%, -23% | 0.6%, -39% | 8.8%, -39% |
-| *Plain 10-month trend, for comparison* | 9.1%, -28% | 8.5%, -28% | 11.4%, -15% | 5.7%, -28% | 10.6%, -28% |
+| | 2008-2021 | **2010-2021** | Invested, exits a year | The same share held all the time | Form less that share, points a year (95%) | Double cost | *Reconstructed 2000-2021* |
+|---|---|---|---|---|---|---|---|
+| Fund held | 9.5%, -55% | **12.5%, -41%** | | | | | 8.0%, -65% |
+| Present (primary claim) | 8.7%, -39% | **9.3%, -39%** | 88%, 1.0 | 11.0%, -37% | -1.7 (-4.8 to 1.3) | 8.8% | 10.4%, -39% |
+| `page_hinkley` (second) | 10.4%, -15% | **9.7%, -15%** | **51%**, 0.4 | 6.5%, -23% | +3.2 (-2.1 to 8.9) | 9.5% | **7.6%, -40%** |
+| `kalman` (third) | 7.3%, -29% | **5.4%, -29%** | 77%, 1.8 | 9.7%, -33% | -4.1 (-9.7 to 1.8) | 4.5% | 12.2%, -27% |
+| beside: owner's 10/50 | 7.5%, -22% | **5.9%, -22%** | 71%, 2.3 | 9.0%, -31% | -3.0 (-8.6 to 2.8) | 4.7% | 10.7%, -21% |
+| beside: `partial` | 6.6%, -39% | **7.2%, -39%** | 81%, 0.8 | 10.2%, -35% | -2.8 (-6.8 to 0.6) | 6.8% | 8.8%, -39% |
+| beside: `vote` | 7.0%, -24% | **5.8%, -24%** | 76%, 1.6 | 9.6%, -33% | -3.7 (-9.2 to 2.0) | 5.0% | 11.4%, -18% |
+| beside: 10-month rule | 9.1%, -28% | **8.5%, -28%** | 75%, 0.8 | 9.4%, -33% | -1.1 (-5.1 to 2.8) | 8.1% | 10.6%, -28% |
 
-- Against the same average share, 2010-21: present -1.7 points a year (-4.8 to 1.3), owner's -3.0 (-8.6 to 2.8), `partial` -2.8 (-6.8 to 0.6). Every range includes zero.
-- Owner's form by year where it hurt: 2010 +8% (fund +30%), 2014 -8% (+6%), 2015 +13% (+25%), 2019 +12% (+33%). Where it helped: 2008 0% (-45%), 2018 -5% (-16%). Double cost: 4.7% a year from 2010.
-- On the broad market fund the owner's form made nothing at all from 2010 to 2021 (-0.1% a year, held 8.3%).
-- **The owner's measure** (return of holding, two thirds of its loss): on the real fund nothing meets it, in no period. On the reconstructed fund from 2000 the present filter and the owner's both do.
+- **Every range includes zero.** From 2010 no form grew as fast as the fund held; only `page_hinkley` was better than its own share held all the time.
+- **The owner's measure** (return of holding, two thirds of its loss) is met on the real fund by `page_hinkley` from 2008, by nothing from 2010.
+- On the broad market fund 10/50, `kalman` and `vote` made nothing from 2010 to 2021 (-0.1%, 0.2%, 0.8% a year; held 8.3%).
+
+**The same rule on equal signals.** The same small-company fund, 2010 to 2021, behind three measurements of the same European market (monthly correlation 0.98 to 0.999):
+
+| Signal from | Present | `page_hinkley` | `kalman` | 10/50 | `vote` | 10-month rule |
+|---|---|---|---|---|---|---|
+| Xtrackers MSCI Europe (used) | 9.3%, -39% | **9.7%, -15%** | 5.4%, -29% | 5.9%, -22% | 5.8%, -24% | 8.5%, -28% |
+| iShares MSCI Europe | 9.3%, -39% | **6.2%, -18%** | 5.3%, -34% | 5.8%, -22% | 6.5%, -24% | 8.8%, -28% |
+| Published market | 9.4%, -39% | **4.3%, -39%** | 6.8%, -30% | 6.1%, -22% | 7.7%, -20% | 7.6%, -29% |
+
+`page_hinkley` made five exits in 14 years (May 2010, June 2013, August 2015, February 2018, February 2020). A sum that just passes its limit on one series and just misses it on the other gives another history. **Its good figure on the real fund is the lucky end of 4 to 10% a year.**
 
 ### Chance of a pass in the test
 
-Pass: largest loss at most two thirds of the fund's and growth at most 2.5 points a year behind it. The three forms, in this order: present, owner's, `partial`. If the years are like 2000 to 2021: 41%, 60%, 44%. If like 2010 to 2021: 5%, 8%, 6%. If the filter is worthless: 9%, 15%, 15% (years like 2000 to 2021).
+Pass: largest loss at most two thirds of the fund's and growth at most 2.5 points a year behind it; in brackets: met with under 60% invested and no better than that share held ("passed by holding less").
+
+| | Present | `page_hinkley` | `kalman` |
+|---|---|---|---|
+| Years like 2000 to 2021 | 39% | 42% (13%) | 62% (2%) |
+| Years like 2010 to 2021 | 7% | 30% (5%) | 11% |
+| Worthless, years like 2000 to 2021 | 7% | 11% (9%) | 10% (2%) |
 
 ### Limits
 
-- Many looks: ten forms and a yardstick on other data, four forms on the European lines. World markets fall together, so the 27 countries hold Europe's own falls too: **no independent confirmation**.
-- Costs are assumptions; the spread of these funds was not measured. Every sale can trigger tax; not counted. The owner's form needs a look every day and about 5 order days a year.
+- Many looks: ten forms and a yardstick on other data (the toolkit: 53 tools on 30 markets), seven forms on the European lines and three signals. World markets fall together, so the 27 countries hold Europe's own falls too: **no independent confirmation**.
+- Costs are assumptions; the spread of these funds was not measured. Every sale can trigger tax; not counted. The daily forms need a look every day and give 1 to 5 order days a year.
 - The first figures of 2009 of the Xtrackers fund rest on repaired prices (data sheet). Not rebuilt by a second person.

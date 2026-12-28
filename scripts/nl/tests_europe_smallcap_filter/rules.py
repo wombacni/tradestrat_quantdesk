@@ -2,7 +2,9 @@
 share of the book held on each day. Decided on the close of t-1, traded at the close of t, earning
 from t+1. ``present`` is ``pf_stagger`` S1 (areas/portfolio.md): out while the index is down over
 252 and over 21 sessions, a quarter of the book each on sessions 5, 10, 15 and last of the month.
-``ema_a_b`` is the owner's form: the whole book, daily, exponential means with a band.
+``ema_a_b`` is the owner's example: the whole book, daily, exponential means with a band.
+``page_hinkley``, ``kalman`` and ``vote`` are the trend toolkit's functions, called and not copied:
+the whole book, daily. They need the cash return too, so the signal may be a frame (market, cash).
 
 Every form is a set of equal parts that are either in (1) or out (0)."""
 
@@ -10,9 +12,12 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import trend_toolkit
+from trend_toolkit.common import frame
 
 SLOW, FAST, DAYS, BAND = 252, 21, (5, 10, 15, 0), 0.005
 DESK = ("mix", "partial", "confirmed", "quick_back", "volatility")
+TOOLKIT = ("page_hinkley", "kalman", "vote")
 OWNER = ("ema_10_50", "ema_20_100", "ema_50_200", "ema_1_100")
 
 
@@ -104,10 +109,23 @@ def quick_back(r: pd.Series) -> list[pd.Series]:
     return held
 
 
-def parts(r: pd.Series, form: str = "present", days=DAYS) -> pd.DataFrame:
-    """The equal parts of the book, one column each, 1 in and 0 out."""
-    if r.isna().any():
+def toolkit(r: pd.Series, cash: pd.Series, form: str) -> pd.Series:
+    """Share held by a form of ``scripts/nl/trend_toolkit``: known at t-1, traded at t."""
+    d = frame((1 + r).cumprod(), ret=r.to_numpy(), rf=cash.to_numpy())
+    return trend_toolkit.exposure(form, d)
+
+
+def parts(signal, form: str = "present", days=DAYS) -> pd.DataFrame:
+    """The equal parts of the book, one column each, 1 in and 0 out. ``signal``: the index's daily
+    returns, or a frame with ``market`` and ``cash``."""
+    whole = isinstance(signal, pd.DataFrame)
+    r = signal["market"] if whole else signal
+    if r.isna().any() or (whole and signal["cash"].isna().any()):
         raise ValueError("the signal index has holes")
+    if form in TOOLKIT:
+        if not whole:
+            raise ValueError(f"{form} needs the cash return beside the index")
+        return toolkit(r, signal["cash"], form).to_frame()
     if form.startswith("ema_"):
         return ema_cross(r, *(int(x) for x in form.split("_")[1:])).to_frame()
     if form == "present":
@@ -125,8 +143,8 @@ def parts(r: pd.Series, form: str = "present", days=DAYS) -> pd.DataFrame:
     return pd.concat(out, axis=1, keys=range(len(out)))
 
 
-def exposure(r: pd.Series, form: str = "present", days=DAYS) -> pd.Series:
-    return parts(r, form, days).mean(axis=1)
+def exposure(signal, form: str = "present", days=DAYS) -> pd.Series:
+    return parts(signal, form, days).mean(axis=1)
 
 
 def spells(part: pd.DataFrame, fund: pd.Series, cash: pd.Series) -> pd.DataFrame:

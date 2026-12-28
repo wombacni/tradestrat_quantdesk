@@ -33,15 +33,23 @@ claim:                       # the same for every form; fixed from the developme
   against_ratio: 0.90        # AGAINST: largest loss above nine tenths of the held fund's (nothing insured) OR ...
   against_margin: 5.0        # ... growth more than twice the margin behind
   least_fall: 0.20           # a held fund that never lost 20% was no test of an insurance: NOT SHOWN
-power: {sims: 2000, block_months: 24, months: 59, warm_up_months: 14, seed: 59}
+  least_share: 0.60          # added 28 December 2026 on the lead's ruling, before any figure of the second and third form on a European fund:
+                             # a PASS with less than 60% of the judged years invested reads PASSED BY HOLDING LESS, unless the form also had
+                             # at least the growth AND a smaller largest loss than the same fund held at the form's own average share
+power: {sims: 2000, block_months: 24, months: 59, warm_up_months: 72, seed: 59}
 
-forms: {primary: present, second: ema_10_50, third: partial}   # second and third as the block "selection" chose them
+forms: {primary: present, second: page_hinkley, third: kalman}   # the lead's rulings of 28 December 2026 after the trend toolkit (plan, section 4)
+beside: [ema_10_50, partial, vote, trend]   # described, no verdict: owner's example, desk's change, toolkit's ensemble, plain 10-month rule
+toolkit: config/research/trend_toolkit.yaml # settings of page_hinkley, kalman and vote; the toolkit's own functions are called
 bootstrap: {runs: 5000, seed: 1}   # whole months, blocks of 1 and 3, the wider range
 development:                 # what --stage check must find again: growth a year and largest loss in %, 25 bp a unit
-  "2008-2021": {held: [9.5, -55.4], present: [8.7, -38.8], ema_10_50: [7.5, -22.0], partial: [6.6, -38.8]}
-  "2010-2021": {held: [12.5, -41.2], present: [9.3, -38.8], ema_10_50: [5.9, -22.0], partial: [7.2, -38.8]}
+  "2008-2021": {held: [9.5, -55.4], present: [8.7, -38.8], page_hinkley: [10.4, -14.6], kalman: [7.3, -29.0], ema_10_50: [7.5, -22.0], partial: [6.6, -38.8], vote: [7.0, -24.1], trend: [9.1, -28.2]}
+  "2010-2021": {held: [12.5, -41.2], present: [9.3, -38.8], page_hinkley: [9.7, -14.6], kalman: [5.4, -29.0], ema_10_50: [5.9, -22.0], partial: [7.2, -38.8], vote: [5.8, -24.1], trend: [8.5, -28.2]}
+sister_signal: EUNK.DE       # the same claims with a second fund on the same index as signal: secondary, no pass rule
 
-selection:                   # how the second and the third form are chosen: fixed before any candidate was computed
+# HISTORY. The block below chose ema_10_50 and partial in the first draft of this plan. The owner then called the averages "only an example" and
+# the lead replaced them as claims by the toolkit's forms. Both stay in the test, described beside it.
+selection:                   # how the second and the third form were chosen in the first draft: fixed before any candidate was computed
   data: "27 national indices (gates_abroad.local_set, daily, local money) and the US market (published, daily, July 1926 on, T-bill), all cut at 2021-12-31; no European fund"
   form: "signal of the close before, traded at the close, 25 bp per unit moved (the cost of this test)"
   measures:

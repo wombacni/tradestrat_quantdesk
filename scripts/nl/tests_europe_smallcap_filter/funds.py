@@ -147,5 +147,16 @@ def published(end) -> pd.DataFrame:
     return d
 
 
+def signal(r: pd.DataFrame, sister: str | None = None) -> pd.DataFrame:
+    """What the filters read: the European market fund and the money fund, with the published market
+    and the overnight rate in front of their first day (from February 1999: the counting forms start
+    there). ``r``: daily returns of the fund table; ``sister``: another fund on the same index, from
+    its first day on."""
+    market = r[CFG["signal"]] if sister is None else r[sister].fillna(r[CFG["signal"]])
+    now = pd.concat([market, r[CFG["cash"]]], axis=1, keys=["market", "cash"]).dropna()
+    before = published(DEV_END)[["market", "cash"]]
+    return pd.concat([before[before.index < now.index[0]], now])
+
+
 def development() -> tuple[pd.DataFrame, dict]:
     return repaired(raw(store() / "eu_funds" / "dev", DEV_END), dollars(DEV_END))
