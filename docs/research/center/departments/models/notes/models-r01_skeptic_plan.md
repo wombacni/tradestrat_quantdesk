@@ -210,3 +210,94 @@ I rebuilt it and had to guess at each of these.
 Faults 1 (shape), 3 (family rule), 5 (closing price) and 6 (hurdle) are repaired. Fault 2 is repaired but for a sentence (7 above). Fault 4 is answered by E, which does not hold (3 above). Fault 7 is mostly repaired, the rest is in 6 above.
 
 Scripts: `gain2.py`, `real2.py` in the same scratch folder as above.
+
+# Last look before the freeze (fresh skeptic)
+
+28 Dec 2026. Earlier notes in this file were not read before the end. Demeaned and made-up data only.
+
+**How I would build it, written from plan and config before opening the code.** Union calendar per unit, carried index, present = more than 5 returns in 25 rows, all judged at the row before the last row of the month. Choice for year y: sum of net months December y-11 to
+November y-1, held from the fill of December y-1 to that of December y. Average = mean of the seven positions, own turnover on the netted weights. Old choice of y = choice of y-10. D and K over the years with a choice, F over the years with both, each with its own volatility.
+Choices the text leaves open and I would have had to make: does the average enter from cash on the first day of D, or run on from before? The same for the single settings in K and for the choice in F. Must a member be present at the start of the look-back, or only have a carried price there?
+What is a missing month of a unit worth (zero, or left out)? What is "the last 120" if a month in between is empty?
+
+Scripts: `/private/tmp/claude-501/s/348917095205/scratchpad/models_skeptic2/` (`own.py`, `compare.py`, `rebuild.py`, `presence.py`, `ftest.py`, `ftest2.py`, `pricesF.py`, `reg.py`). Computed unless marked "read" or "suspected".
+
+## Findings, worst first
+
+**A. The one real run stops before its result. MUST FIX before the freeze.** `run.py`, `register()`, calls `data_version.current(...)` for `french`, `jkp` and `futures_proxies`. None of the three is in `config/datasets.yaml` (`quantdesk/data_version.py` line 67 raises KeyError).
+Checked: `register()` called unpatched on the made-up result of `constant_020`: `KeyError: 'french is not in datasets.yaml'`. On `--real` this comes after everything is computed and before a figure is printed, saved or registered. So nothing leaks and a second start is not blocked, but the
+run "once" would be a crash, and a repair in `run.py` after the freeze needs an amendment. The dress rehearsal could not see it: `test_dress_rehearsal_of_the_real_run` replaces `data_version.current` by a stub (lesson 23 of the knowledge base).
+To settle: enter the three datasets, record their versions (read: `quantdesk/data_version.py` says a test fails when a code in the register was never recorded), then call the unpatched `register()` once on a made-up result with QUANTDESK_NL_ROOT set to a scratch folder. `current()` also writes a checksum cache into the store.
+
+**B. The text leaves open who has a look-back return. MUST FIX, one sentence.** `books.monthly` sets the price to NaN where the member is not present, and `raw_weights` divides two such prices: a member must be present at BOTH ends of the look-back. The text demands presence "for the signal" at the row before the fill and otherwise says that the
+index carries its last value; my first reading was presence at the recent end only. Months whose gross return differs on random prices with the real gaps: RS industries 61, RS countries 151, RS factors 71, RS commodities 175, TS industries 37, TS countries 139, TS factors 49, other units 0.
+Effect in 16 random-price worlds: D moves by 0.002 on average and 0.006 at most, F by 0.003 and 0.010; F passed the agreement limit of 0.01 in 1 of 16. A second version written from the text can therefore fail section 6 for no fault. To settle: say "present at the row before both fill days".
+
+**C. Text and code, minor.**
+1. History "from the first month in which all seven settings have a return": the code starts after the LAST month without one (`build`). No unit has such a gap, so no figure changes.
+2. Where the average, the single settings and the yearly choice come from: "entry is from cash" does not say when. Code: average and singles run on from the start of the history, the choice enters at the start of D, the old choice at the start of F while the yearly choice runs on. Average entering at the start of D instead: D moves by less than 0.0001.
+3. "Last 36 returns, at least 24, in which it was present": the code takes the last 36 months and asks for 24 filled ones, not the last 36 filled ones. Read.
+4. Section 3 says "a fresh choice is worth more" in 6 to 7% of random-price worlds; `prices.csv` has 5.2 to 6.4%.
+5. F rests on 417 unit-years from 1951 on, 57% of them industries and factors; the text gives share and years for D only.
+6. `--series` is checked only after the result is saved; a wrong folder loses the series and the run cannot be repeated. Read.
+7. Section 5: no difference found by reading. 33 register rows, as counted in the text. The table of chances, the misses and "at most 5.6%" agree with `chances.csv`.
+
+## Point 1, the books
+Own build of all 14 units from daily prices by section 1, on random prices with the real calendars and gaps: same first month in every unit, largest difference of a weight 1.5e-13, of a monthly gross return 7e-15 (with the reading of B that the code takes). Timing of choice, cost and volatility is as written.
+
+## Point 2, the measure
+Own version from the text, written before `measure.py` was opened, same monthly books, seed 1, cost once:
+
+| Case | | own | repository | difference | error own | error repository | difference |
+|---|---|---|---|---|---|---|---|
+| constant_020 | D | 0.119728 | 0.119728 | below 1e-15 | 0.032448 | 0.032448 | below 1e-12 |
+| | F | 0.013255 | 0.013255 | below 1e-15 | 0.039966 | 0.039966 | below 1e-12 |
+| | K | 0.179963 | 0.179963 | below 1e-15 | 0.031490 | 0.031490 | below 1e-12 |
+| ten_years_030 | D | 0.115448 | 0.115448 | below 1e-15 | 0.036265 | 0.036265 | below 1e-12 |
+| | F | 0.206741 | 0.206741 | below 1e-15 | 0.041929 | 0.041929 | below 1e-12 |
+| | K | 0.176303 | 0.176303 | below 1e-15 | 0.033916 | 0.033916 | below 1e-12 |
+
+D without industries / countries / factors / futures / one-month setting: 0.1151, 0.1232, 0.1204, 0.1189, 0.1018 and 0.1123, 0.1098, 0.1097, 0.1365, 0.1033, both versions alike to 1e-15. F without each part, everything at double cost and all picks agree too. Turnover of choice and average from the weights: largest difference 1e-13. **The attack fails.**
+
+## Point 3, F
+Planted worlds, 1,000 each; standard error of the mean 0.001 to 0.0016.
+
+| Age does not matter | mean F | lower end above 0 |
+|---|---|---|
+| no spread, level 0.3 | -0.0002 | 5.4% |
+| constant ranking 0.30, own / one for all / held fixed | +0.003 / +0.002 / +0.001 | 5.2 / 6.6 / 4.1% |
+| the same, level 0.9 to 0.2 in 1985 / -0.1 to 0.9 / +1.0 and -0.4 by decade | +0.001 / +0.003 / +0.002 | 6.2 / 6.0 / 6.1% |
+| no spread, level +1.0 and -0.4 by decade | -0.0025 | 3.5% |
+| constant 0.30, risk doubles every second decade | -0.002 | 3.9% |
+| only cost ranks the settings, cost once / five times | -0.002 / +0.004 | 6.1 / 7.0% |
+| spread 0.30 that ends in 1985 | +0.002 | 6.3% |
+| constant 0.30, noise halves / doubles in 1985 / falls slowly | **+0.016** / -0.008 / +0.011 | **9.4** / 2.5 / 7.3% |
+| settings' own volatility 0.7 to 1.6, level rises / falls in 1985 / changes by decade | +0.013 / +0.015 / -0.036 | 4.8 / 8.4 / 0.1% |
+
+Random prices, 220 worlds each, error of the mean 0.003: constant drift +0.004 (5.0%), drift by decade -0.007 (1.4%), drift ending in 1985 -0.008 (3.6%), volatility by decade -0.007 (3.2%), with drift +0.001 (5.0%).
+Two channels can lift F without age: noisier early data, and settings of unlike volatility under a changing level. Neither exists here in that size: noise between settings before 1985 against later is 0.84 to 1.04 (I planted 2), the volatilities of the settings of a unit lie within 9% of each other (I planted a factor of 2.3). Second moments only.
+**F is what it claims; the attack fails.**
+What F hides (minor, one sentence for the result page): a ranking that changes once. One break in 1990 at a spread of 0.30: mean F +0.07, shown in 42%; one break in 1970: +0.04, 20%. New every 10 or 20 years: 92 and 95%; every 5 years 47%. "Not shown" is no evidence against a single lasting change.
+
+## Point 4, the gate (by reading)
+No call in the folder reaches undemeaned books before the freeze: `run.py --real` meets `require_go` first, `books_of(None)` and `real_units(frozen=True)` meet it again; made-up cases put a random sign on every year or use random prices; `shape_of_data` returns calendars, volatility and correlations; the tests replace `_load` by made-up prices
+and freeze in a temporary folder; exceptions name months and units, no returns; saved files hold planted worlds only. Three ways around it, all deliberate, none likely by accident:
+1. `books.build_units(books._load(cfg), cfg)` typed by hand.
+2. A blind unit still carries the real weights: next month's drifted holdings minus this month's position, summed, is the undemeaned return. No code does this. The docstring "is removed before the function returns" promises more than it keeps.
+3. QUANTDESK_NL_ROOT set to a folder in which someone has frozen a copy of the plan: `require_frozen` reads plan and freeze there, the code check looks here. `rehearse.py` sets that variable only for a plan that is frozen already.
+**The gate holds against accident.**
+
+## Verdict
+**Stands with these limits:** design, measure and gate hold. A and B are repairs of minutes and change no figure of the plan.
+
+Former last line: do not freeze, because the real run would stop with a KeyError in `register()` (french, jkp and futures_proxies are missing in `config/datasets.yaml`) and the text does not say that a member must be present at both ends of the look-back
+
+## Repairs checked
+Checked on the working copy (plan hash e552023dd0ae, uncommitted): only the repairs, no real mean built, `--real` never called.
+- **A is repaired.** Computed: the unpatched `register()` on a made-up result (random prices with drift) with the hashes of the five real files and QUANTDESK_NL_ROOT in the scratch folder wrote 33 rows, counted as 33 trials. Nothing is written into the store. JSON, tables and the 14 series files were written from the same result with numpy errors raised. The 17 tests pass.
+- **Lines only the real run reaches (read).** `books_of(None)` builds both sets through the gate; `long_share` is walked by the random-price cases (9 entries); `res["frozen"]` takes columns that `frozen.csv` has; `res["files"]` is set before `register`; `--series` is now looked at before anything is computed. No fault found.
+- **B and the other sentences agree with the code:** presence at both ends, 36 months with 24 filled ones, entries from cash, start of the history, 5 to 6%, 417 and 557 unit-years, what F hides.
+- Minor, no obstacle: the "one corrected run" of section 6 is refused by `stop_if_done` as the code stands (result and register rows exist). The amendment must then name that line too. The first run is not touched by it.
+- The freeze must name the commit that holds these repairs; `require_go` refuses otherwise.
+
+freeze

@@ -8,7 +8,8 @@ object that answers one question: what turnover does a given path of holdings ca
 ends at the fill of m; its position was bought at the fill of m-1, and that trade is charged to m.
 
 THE GATE. `real_units(cfg)` is the only way to books on real prices. Without `frozen=True` every setting's series is
-demeaned and what would betray a direction (share of time long) is removed before the function returns. With `frozen=True`
+demeaned and the share of time long is removed before the function returns; the positions stay inside `trades`, because
+turnover needs them, so this guards against accident and not against intent. With `frozen=True`
 the plan must be frozen with its present text, and config and code must equal the frozen commit.
 """
 from __future__ import annotations

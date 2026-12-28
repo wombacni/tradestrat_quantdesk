@@ -1,9 +1,11 @@
 # ruff: noqa: E501
 """ml_setting_persistence, part 4: one path from monthly books to the finished result.
 
-    P=/Users/wombacni/Documents/tradestrat_quantdesk/.venv/bin/python
-    $P scripts/research/center/models/persistence/run.py --made-up <case>     # cases: --list
-    $P scripts/research/center/models/persistence/run.py --real [--series <folder of the store>]
+    python scripts/research/center/models/persistence/run.py --made-up <case> [--out <folder>]     # cases: --list
+    python scripts/research/center/models/persistence/run.py --real [--series <new folder of the store>]
+
+Made-up output goes to --out, else to the folder in ML_PERSISTENCE_OUT, else to one under the system's temporary folder. The
+real result always goes to the results folder of the repository.
 
 --real stops unless the plan is frozen as it stands and config and code equal the frozen commit. It runs once: an existing
 result or an existing register row of this test stops it. The register rows are written after the computation and before any
@@ -12,7 +14,10 @@ figure is printed or saved, so that no figure exists without its row.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
+import tempfile
 import time
 from pathlib import Path
 
@@ -23,7 +28,6 @@ import numpy as np
 import pandas as pd
 
 OUT = books.ROOT / "docs" / "research" / "next-level" / "results" / books.ID
-MADE = Path("/private/tmp/claude-501/s/348917095205/scratchpad/ml_persistence")
 TEAM = "research center, models (quant)"
 PLANTED = {
     # the ones the plan names
@@ -42,6 +46,11 @@ WALK = {  # case -> (seed found by trying, verdict, wording that must occur)
     "hangs_on_family": (2, 3, "undecided, hangs on industries |"), "average_hangs": (15, 3, "undecided, hangs on futures |"),
     "hangs_on_one_month": (1, 3, "undecided, hangs on the one-month setting |"), "fresh_hangs": (20, 3, "question: shown, but hangs on futures")}
 PRICES = {"prices_free": (0.0, 0.0), "prices_cost": (0.0, None), "prices_drift_free": (0.4, 0.0), "prices_drift_cost": (0.4, None)}
+
+
+def made_up_folder(given: Path | None = None) -> Path:
+    """Where made-up output goes: the argument, else ML_PERSISTENCE_OUT, else a folder under the temporary folder."""
+    return Path(given or os.environ.get("ML_PERSISTENCE_OUT") or Path(tempfile.gettempdir()) / "ml_persistence")
 
 
 def books_of(case: str | None, cfg: dict, seed: int | None):
@@ -82,13 +91,23 @@ def tables(res: dict) -> dict[str, pd.DataFrame]:
             "agreement": pd.DataFrame(agree), "years": pd.DataFrame(res["cost once"]["by_year"])}
 
 
+def files_read(cfg: dict) -> dict[str, str]:
+    """SHA-256 of each file the books are built from. Read only: `quantdesk.data_version` knows none of these datasets and
+    would write a cache into the store."""
+    store = Path(os.environ["QUANTDESK_STORE"])
+    out = {}
+    for name in cfg["data"].values():
+        with (store / name).open("rb") as f:
+            out[name] = hashlib.file_digest(f, "sha256").hexdigest()
+    return out
+
+
 def register(res: dict, cfg: dict, row: dict) -> None:
     """33 rows: D and F, whole and without each of five parts, and K, at both costs; one for each of the seven blocks of section 5."""
     from bench import registry
     from bench.engine import RunInfo
 
-    from quantdesk import data_version
-    data = "ext/french, ext/jkp, ext/futures_proxies [" + " ".join(data_version.current(d, None).code for d in ("french", "jkp", "futures_proxies")) + "]"
+    data = "; ".join(f"{name} [sha256 {code[:8]}]" for name, code in res["files"].items())
     period = ("1926-07-01", cfg["end"])
     out = []
 
@@ -113,11 +132,18 @@ def stop_if_done() -> None:
         raise SystemExit(f"{books.ID} has a result or register rows already: the real run happens once")
 
 
-def monthly_series(cfg, units, worlds, folder: Path) -> None:
-    """Monthly net series of the compared books, only into the store: they come from licensed sources."""
+def series_folder(folder: Path) -> Path:
+    """Looked at before anything is computed: a wrong folder must not cost the one run."""
     folder = folder.resolve()
     if books.ROOT in folder.parents or "store" not in folder.parts:
         raise SystemExit("--series must be a folder of the store")
+    if folder.exists():
+        raise SystemExit(f"--series must be a new folder: {folder} exists")
+    return folder
+
+
+def monthly_series(cfg, units, worlds, folder: Path) -> None:
+    """Monthly net series of the compared books, only into the store: they come from licensed sources."""
     folder.mkdir(parents=True, exist_ok=False)
     _, kept = measure.primary(units, worlds, cfg)
     for u, p in zip(units, kept, strict=True):
@@ -132,7 +158,10 @@ def main() -> None:
     what.add_argument("--list", action="store_true")
     ap.add_argument("--seed", type=int)
     ap.add_argument("--series", type=Path)
+    ap.add_argument("--out", type=Path, help="folder for made-up output")
     a = ap.parse_args()
+    if a.real and a.out:
+        ap.error("--out is for made-up data; the real result has its fixed place")
     if a.list:
         print(*PLANTED, *PRICES)
         return
@@ -140,11 +169,14 @@ def main() -> None:
     if a.real:
         row = books.require_go()
         stop_if_done()
+        a.series = series_folder(a.series) if a.series else None
+        files = files_read(cfg)
     (units, worlds), long_only = books_of(None if a.real else a.made_up, cfg, a.seed)
     res = measure.report(units, worlds, cfg, long_only)
     res["data"] = "real, development years to " + str(cfg["end"]) if a.real else f"MADE UP: {a.made_up}"
     if a.real:
         res["frozen"] = {k: row[k] for k in ("sha256", "commit", "time")}
+        res["files"] = files
     said = "; ".join([res["verdict"]["text"], *res["verdict"]["said"]]) + " | second question: " + res["second_question"]["text"]
     if a.made_up in WALK and a.seed is None:
         _, number, *words = WALK[a.made_up]
@@ -153,7 +185,7 @@ def main() -> None:
     text = json.dumps(res, indent=1, allow_nan=False)
     if a.real:
         register(res, cfg, row)
-    out = OUT if a.real else MADE / a.made_up
+    out = OUT if a.real else made_up_folder(a.out) / a.made_up
     out.mkdir(parents=True, exist_ok=True)
     (out / "result.json").write_text(text + "\n")
     for name, t in tables(res).items():

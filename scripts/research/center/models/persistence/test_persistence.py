@@ -1,7 +1,7 @@
 # ruff: noqa: E501
 """Tests of ml_setting_persistence on made-up data only; no store needed.
 
-    /Users/wombacni/Documents/tradestrat_quantdesk/.venv/bin/python -m pytest -q scripts/research/center/models/persistence
+    python -m pytest -q scripts/research/center/models/persistence
 """
 from __future__ import annotations
 
@@ -342,11 +342,12 @@ def test_gate(desk):
 
 def test_dress_rehearsal_of_the_real_run(desk, monkeypatch, capsys):
     from bench import prereg, registry
-
-    from quantdesk import data_version
     out = desk / "result"
+    for name in CFG["data"].values():
+        (desk / "store" / name).parent.mkdir(parents=True, exist_ok=True)
+        (desk / "store" / name).write_text(name)
+    monkeypatch.setenv("QUANTDESK_STORE", str(desk / "store"))
     monkeypatch.setattr(run, "OUT", out)
-    monkeypatch.setattr(data_version, "current", lambda d, _: type("V", (), {"code": f"{d}@test"}))
     monkeypatch.setattr(sys, "argv", ["run.py", "--real", "--series", str(desk.parent / "store" / "ml")])
     with pytest.raises(books.NotFrozen):
         run.main()

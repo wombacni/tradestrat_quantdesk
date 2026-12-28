@@ -125,6 +125,8 @@ Two attacks on the plan, `notes/models-r01_skeptic_plan.md`.
 
 - *First: falls.* The measure of persistence sees how unequal settings are, not what a choice gains: with one poor setting it said "choosing pays" in 99% of worlds with no gain. Six further faults (family rule without effect, wrong one-month wording, choice at its own fill price, a hurdle taken as known, and others). All repaired.
 - *Second: stands after named repairs.* "Choosing pays" appeared without skill when rules lose money (59% at a rule Sharpe of -0.30, now 5%); the two sides carried different risk; the question "yearly or once" had a wrong error (replaced by F); wording; eleven gaps in the text. All repaired; he asked for no third attack if the final table includes rules that earn nothing and the error rates hold. They do, with the limit stated in the plan (5 to 14% for D when all groups share one ranking).
+- *A fresh skeptic on the final code (ordered by the head):* own rebuild of books and measures agrees to the last digit shown; the attack on F fails; the gate holds against accident. Two faults: the real run would have stopped in `register()` because three datasets have no version entry (the rehearsal had replaced that call), and the text did not say that a member must be present
+  at both ends of the look-back. Both repaired, with six minor points. F hides a ranking that changes only once; the plan and the result page say so.
 
 ## The recomputation
 
@@ -132,6 +134,11 @@ None.
 
 ## What the next round should do
 
-Depends on the decision.
+The owner looks for strategies with a high return and accepts swing for it. So round 2 brings **rules that seek return**, each stated in money a year with its largest loss beside the index; no further measurement. The answer of this round enters only as the way settings are set (average, or a yearly choice). Directions to scout, none tested, none promised:
+
+1. **Exposure to a growth index between zero and two, decided by a small model.** Two or three inputs with a reason (own trend, volatility, breadth), chosen for growth of money after financing and costs, not for a forecast. Beside it: the index, and the same average exposure held all the time.
+   Nearest: `turning_point_lev` (growth undecided; its record names a weekly decision as the one open change, on markets nobody has read), `dip_overlay`. The index years are read many times, so it needs other markets or the older decades.
+2. **A narrow book of the strongest coins, all trend speeds at once, long and in cash** (LT07 on the untested list: the 20 largest coins, breakouts; prior medium). High return, high swing. Nearest: `crypto_trend_slow`, the `trend` half of `coin_neutral`. To be agreed with the crypto department, so that nobody counts the same trials.
+3. **Three to ten stocks picked by three to five signals with a reason each**, mid and small companies included, equal weights first and learned weights only beside them. Nearest: `best_stock` (one signal; 19.0% a year against 8.9%, largest loss 71%, one of 100 variants), `learned_weights_v2` (wide book, failed). Weak point: dead companies only from 2016. The number of names belongs to `momentum`.
 
 ## Feedback of the head

@@ -16,15 +16,15 @@ from __future__ import annotations
 import sys
 import time
 from multiprocessing import Pool
-from pathlib import Path
 
 import books
 import madeup
 import measure
 import numpy as np
 import pandas as pd
+import run
 
-OUT = Path("/private/tmp/claude-501/s/348917095205/scratchpad/ml_persistence/chances")
+OUT = run.made_up_folder() / "chances"      # set ML_PERSISTENCE_OUT to choose the folder
 STATE: dict = {}
 
 
