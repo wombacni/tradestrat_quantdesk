@@ -1,0 +1,46 @@
+# The extra depot "Coin demand from America" (docs/DESK_ACCOUNT.md, "The extra depot"). Simulated money only.
+# Owner's decisions of 28 Dec 2026: 10,000 dollars of its own, apart from the three books of config/desk_account.yaml,
+# rule unchanged, Binance's prices. The tables lie in the owner's private repository; only the depot's own file reaches the site,
+# and only while the site is private.
+
+# The UTC day the depot goes live. It buys the position the rule holds at 00:00 UTC of that day, at 01:00 UTC. A day before
+# the last one of the tables is refused, and so is a change once the depot has begun. Null: the tables are kept, no depot.
+start: "2026-12-28"
+
+name: "Coin demand from America"
+initial: 10000
+
+rule:                          # book `America` of docs/research/next-level/prereg/coin_premia.md, frozen
+  top: 60
+  median_days: 30
+  least_days: 60
+  least_usd_day: 10000000
+  least_names: 20
+  rate: 0.2
+  band: 0.5
+  vol_target: 0.15
+  vol_span: 60
+  vol_least: 40
+  most_gross: 3.0
+  fee_bp: 5                    # a side, plus the measured half-spread
+  missing_half_spread_bp: 20   # charged where none is known, as in the test
+
+tables:                        # one text file a day
+  wide_usd_day: 8000000        # coins this large also get a fill price, the half-spread and funding
+  wide_keeps_days: 5           # and keep them for some days after they shrink
+  hole_days: 5                 # a longer hole in trading starts a new coin
+  jump: 3                      # so does a move beyond threefold after a pause
+  spread_days: 30
+  spread_floor_bp: 0.5
+  not_coins: [BTCDOM, DEFI, FOOTBALL, BLUEBIRD, DOTECO, ALL, RWUSD, KGST, U]
+  new_every_hours: 4           # funding interval of a coin whose first monthly file is still to come
+
+fetch:
+  archive: https://data.binance.vision/data
+  listing: https://s3-ap-northeast-1.amazonaws.com/data.binance.vision
+  coinbase: https://api.exchange.coinbase.com
+  workers: 6
+  archive_per_second: 15
+  coinbase_per_second: 5
+  wait_hours: 60               # so long after a day's end its missing files are waited for
+  most_days: 12                # made up in one run; the rest follows in the next

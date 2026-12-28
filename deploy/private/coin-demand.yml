@@ -1,0 +1,97 @@
+# Source of .github/workflows/coin-demand.yml in the PRIVATE repository wombacni/quantdesk-private (docs/HOSTING.md,
+# "The extra depot"). It does not run here. Change it here first, then copy it over by hand.
+#
+# Pulls the days that are missing from Binance's public archive and from Coinbase into coin_demand/, works the extra
+# depot out and commits both here. It publishes nothing: no artifact, no page, no cache, and the log names counts only.
+# The code is that of the public repository's main branch. No secret is needed.
+#
+# The archive gets a new day once a day, in pieces between about 08:00 and 11:40 UTC. The runs around that end after
+# a few seconds when there is nothing new; the last one is a backup. A day that was missed is made up later with the
+# same result.
+name: Coin demand
+
+on:
+  schedule:
+    - cron: "23 8,9,10,11 * * *"
+    - cron: "53 11 * * *"
+    - cron: "23 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write            # commits coin_demand/ to this repository, nothing else
+
+concurrency:
+  group: coin-demand
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45      # twelve missed days at most are made up in one run
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: private
+
+      - name: Is there a new day?
+        id: look
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          last=$(ls private/coin_demand/days | tail -1)
+          next=$(date -u -d "${last%.csv} +1 day" +%F)
+          file="https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-$next.zip"
+          if [[ "$EVENT" == "workflow_dispatch" ]]; then go=true
+          elif [[ ! "$next" < "$(date -u +%F)" ]]; then go=false
+          elif curl -sfIo /dev/null --max-time 30 "$file"; then go=true
+          else go=false
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          echo "next day $next, start: $go"
+
+      - name: Check out the code
+        if: steps.look.outputs.go == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: wombacni/tradestrat_quantdesk
+          ref: main
+          path: code
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: steps.look.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+      - name: Install the locked packages
+        if: steps.look.outputs.go == 'true'
+        working-directory: code
+        env:
+          UV_PYTHON_DOWNLOADS: never
+        run: |
+          for i in 1 2 3; do pip install -q uv==0.13.5 && break || sleep 10; done
+          uv sync --locked
+
+      - name: Pull the missing days and work the depot out
+        if: steps.look.outputs.go == 'true'
+        working-directory: code
+        run: .venv/bin/python -m quantdesk.coin_demand.run --folder "$GITHUB_WORKSPACE/private/coin_demand"
+
+      - name: Keep them here
+        if: steps.look.outputs.go == 'true'
+        working-directory: private
+        run: |
+          git add coin_demand
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git config user.name "quantdesk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "coin demand: tables through $(ls coin_demand/days | tail -1 | cut -c1-10)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          exit 1
+
+      # red, so that the owner gets a mail
+      - name: Say so when the tables are late
+        if: always()
+        run: |
+          last=$(ls private/coin_demand/days | tail -1)
+          if [[ "${last%.csv}" < "$(date -u -d '4 days ago' +%F)" ]]; then
+            echo "::error::the tables end on ${last%.csv}"; exit 1
+          fi

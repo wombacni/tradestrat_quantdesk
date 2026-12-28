@@ -6,6 +6,7 @@ import { $, $$, esc, isNum, card } from "./lab-kit.js";
 import { icon } from "./icons.js";
 import { loadDeskAccount } from "./market-data.js";
 import { loadNames, nameOf } from "./tickers.js";
+import { rememberSent } from "./desk-account-sent.js";
 import { PAPER_TAG } from "./paper-data.js";
 import {
   SIDES, KINDS, cleanSymbol, cleanUsd, problemsOf, issueUrl, ownBook, waitingOf, kindOf, loadKinds, kindInNames, roomOf, nameFor, fUsd, guesses,
@@ -93,6 +94,8 @@ function mount(el, t, d, ctx) {
       return;
     }
     $(".dt-done", el).hidden = false;
+    const x = now();
+    rememberSent({ symbol: cleanSymbol(x.symbol, x.kind), kind: x.kind, side: x.side, usd: x.side === "close" ? "all" : String(cleanUsd(x.usd)) });
   };
 
   send.addEventListener("click", press, { signal });

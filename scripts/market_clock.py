@@ -5,7 +5,7 @@ misses the 15:50 ET cutoff for market-on-close orders. Runs started by `workflow
 within seconds. So one job stays up all week (it hands over to a new
 job every 5 hours), and dispatches each event at its minute:
 
-- the data refresh (pages.yml, refresh=true) at :07 and :37 from 06:07 to 21:37 UTC
+- the data refresh (market-data.yml, then the build) at :07 and :37 from 06:07 to 21:37 UTC
 - the paper trade job (paper.yml) 22 minutes before the NYSE close, early closes included
 - nights and weekends every 30 minutes, at the same minutes, the desk account alone (pages.yml,
   coins=true): coins never close, and that run fetches no other market data
@@ -34,7 +34,7 @@ PAPER_BEFORE_CLOSE = pd.Timedelta(minutes=22)    # 15:38 ET
 CLOSE_AFTER = pd.Timedelta(minutes=45)
 PAPER_LATEST = pd.Timedelta(minutes=14)          # later than this the window (12 min) is missed
 COMMANDS = {
-    "refresh": ["workflow", "run", "pages.yml", "-f", "refresh=true"],
+    "refresh": ["workflow", "run", "market-data.yml"],            # starts the build itself
     "coins": ["workflow", "run", "pages.yml", "-f", "coins=true"],
     "close": ["workflow", "run", "pages.yml", "-f", "close=true"],
     "paper": ["workflow", "run", "paper.yml", "-f", "dry_run=false"],

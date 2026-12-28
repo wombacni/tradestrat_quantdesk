@@ -85,8 +85,8 @@ function parse(hash) {
   if (a === "s") return { redirect: b ? `#/research/s/${parts.slice(1).map(enc).join("/")}` : "#/research" };
   if (a === "history") return { redirect: "#/research/log" };
   if (BOARDS.includes(a) && parts.length === 1) return { board: a };
-  // a book has one page: anything behind its id leads there (our own account has tabs and books of its own)
-  if (a === "paper" && b !== "compare" && b !== "desk" && parts.length > 2) return { redirect: `#/paper/${enc(b)}` };
+  // a book has one page: anything behind its id leads there (our own account and the extra depot have tabs)
+  if (a === "paper" && !["compare", "desk", "extra"].includes(b) && parts.length > 2) return { redirect: `#/paper/${enc(b)}` };
   if (findView(hash)) return { view: hash, board: BOARDS.includes(a) ? a : "desk" };
   return null;
 }

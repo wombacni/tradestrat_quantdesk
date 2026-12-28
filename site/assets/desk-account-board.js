@@ -6,7 +6,7 @@ import { esc, isNum, fSgnPct, dShort } from "./lab-kit.js";
 import { icon } from "./icons.js";
 import { tone } from "./paper-data.js";
 import { bookMini, courseLine } from "./charts-paper.js";
-import { deskHref, tradeHref, fUsd, whenText, asofOf, splitOf, positionsOf, waitingOf, sinceStart, duringToday, nextText, nameFor, AFTERWARDS } from "./desk-account-data.js";
+import { deskHref, tradeHref, fUsd, whenText, asofOf, splitOf, positionsOf, waitingOf, sinceStart, duringToday, nextText, nameFor } from "./desk-account-data.js";
 
 const put = (html, w, h) => html.replace(/--w:\d+;--h:\d+/, `--w:${w};--h:${h}`);
 
@@ -74,6 +74,6 @@ export function deskSection(d) {
   const tiles = d.books.map((b, i) => bookTile(b, 1 + (i % per) * w, 1 + Math.floor(i / per) * 4, w));
   const left = per - (n % per); // the positions take what the last row leaves
   tiles.push(positionsTile(d, 1 + (n % per) * w, 1 + Math.floor(n / per) * 4, left * w));
-  return `<section class="pb-sec" aria-labelledby="pb-ours"><header class="pb-h"><h2 id="pb-ours">Our account</h2><p>${esc([AFTERWARDS, ...(d.notes || [])].join(" "))}</p><a class="pill dk-add" href="${tradeHref()}">${icon("plus", 16)}Add a trade</a></header>
+  return `<section class="pb-sec" aria-labelledby="pb-ours"><header class="pb-h"><h2 id="pb-ours">Our account</h2>${d.notes?.length ? `<p>${esc(d.notes.join(" "))}</p>` : ""}<a class="pill dk-add" href="${tradeHref()}">${icon("plus", 16)}Add a trade</a></header>
     <div class="grid">${tiles.join("")}</div></section>`;
 }

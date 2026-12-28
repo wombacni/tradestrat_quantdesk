@@ -2,7 +2,7 @@ name: Data smoke test
 
 # Manual only. Calls each data source once for a handful of symbols (at most 24 Twelve Data
 # credits) and records what the free plan serves in history/data_quality/smoke-<date>.json.
-# The schedule in pages.yml relies on this result (config/data_sources.yaml `plans`).
+# The schedule in market-data.yml relies on this result (config/data_sources.yaml `plans`).
 on:
   workflow_dispatch:
 

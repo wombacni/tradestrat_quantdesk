@@ -1,0 +1,60 @@
+name: Market data
+
+# Fetches fresh market data into the committed cache (orphan branch `market-cache`, docs/DATA_LAYER.md)
+# and then starts the site's build. On its own, because it takes about four minutes (the free plan of
+# Twelve Data allows a few prices a minute) and the build runs one at a time: an own trade of the
+# desk account must not wait behind it. The market clock (market-clock.yml) starts it at :07 and :37
+# from 06 to 21 UTC on trading days; the cron is a backup. The run after the close fetches in
+# pages.yml, because its record needs the final prices in the same run.
+on:
+  schedule:
+    - cron: "7,37 6-21 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write            # push the market-cache branch
+  actions: write             # start the site's build
+
+concurrency:
+  group: market-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: ./.github/actions/setup
+
+      # it does not exist before the first run
+      - name: Restore market cache
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: market-cache
+          path: history/market_cache
+
+      # The ONLY step here that sees the data secrets, as in pages.yml.
+      - name: Fetch market data
+        env:
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          mkdir -p history/market_cache
+          python -m quantdesk.feeds.run --mode intraday --always
+
+      - name: Save market cache
+        run: bash scripts/save_market_cache.sh
+
+      # also after a failed fetch: the desk account wants its half-hourly run whatever the feeds do
+      - name: Start the site's build
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash scripts/start_build.sh

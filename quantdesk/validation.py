@@ -39,7 +39,7 @@ import pandas as pd
 import yaml
 from scipy.stats import kurtosis, norm, skew
 
-from . import metrics
+from . import metrics, stats_cache
 
 log = logging.getLogger("quantdesk.validation")
 
@@ -475,9 +475,16 @@ def sharpe_ci(returns: pd.Series | np.ndarray, *, n_boot: int = 2000,
     Percentile interval over ``n_boot`` resamples. ``block_length`` is the mean block length in
     trading days (1 = i.i.d. bootstrap); ``"auto"``/None uses :func:`auto_block_length`.
     Returns the point estimate, CI bounds, the bootstrap standard error and the bootstrap
-    probability that the Sharpe is <= 0.
+    probability that the Sharpe is <= 0. A site build remembers results (``stats_cache``).
     """
     x = np.asarray(pd.Series(returns).dropna(), dtype=float)
+    return stats_cache.remembered(
+        x, (n_boot, block_length, ci, seed, periods_per_year, chunk),
+        lambda: _sharpe_ci(x, n_boot, block_length, ci, seed, periods_per_year, chunk))
+
+
+def _sharpe_ci(x: np.ndarray, n_boot: int, block_length: float | str | None, ci: float,
+               seed: int, periods_per_year: int, chunk: int) -> dict:
     n = len(x)
     auto = block_length in (None, "auto")
     out = {"sharpe": annual_sharpe(x, periods_per_year), "lo": None, "hi": None, "ci": ci,
