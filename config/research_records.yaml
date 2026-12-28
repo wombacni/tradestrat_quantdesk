@@ -45,6 +45,16 @@ records:
     benchmark: null
     caveats:
       - "Only 2025 and 2026, read once: earlier trades of small coins do not exist. The size is scaled to 15% volatility afterwards."
+  cr_fall_goes_on:
+    name: "Shorting coins after a deep fall"
+    files: [center/crypto/falls/record_step1.parquet]
+    split: ["2022-01-02", "2025-01-01", null, null]   # a day is dated by its end; the last one is 31 December 2024
+    calendar: true
+    check: [0.74, null]
+    benchmark: null
+    caveats:
+      - "Three collapses of 2022 carry nearly all of the gain; without them 1.7% a year."
+      - "2024 lost money, which ended the test. 2020, 2021, 2025 and 2026 were not opened for this rule."
   # --- 22 December 2026: the programme and its follow-ups
   multi_premium: {name: "Diversified premium portfolio: six ideas in one book", files: [multi_premium/dev/daily_grid.parquet, multi_premium/locked/daily_grid.parquet], pick: {cell: average}, check: [1.09, 0.78]}
   crypto_trend: {name: "Bitcoin and Ether only in an uptrend", files: [crypto_trend/trend_daily.parquet, crypto_trend/locked/trend_daily.parquet], pick: average, calendar: true, check: [1.57, 0.54], benchmark: null}

@@ -184,6 +184,11 @@ run, because its name did not match the 5-minute table; it is in now.
 "more than 30% in two days" was a logarithm, 26% in ordinary per cent.
 The checker's readings of the plan ([note](../notes/crypto-r01_fall_readings.md)) are answered in its section 9. He also found that the table called depth holds an imbalance and no dollars, that the archive has holes in February and April 2022, and that funding files end with November 2026.
 
+## Result of `cr_fall_goes_on`: stopped in development
+
+**+7.0% a year after costs from 2022 to 2024, largest loss -10.1%; 2024 alone -4.7%, and that condition ended the test.** Six of seven conditions held. Three collapses of 2022 carry the gain; without them 1.7% a year is left. It refutes the size first seen, not half of it.
+Everything on the result page: [`cr_fall_goes_on`](../../../../next-level/results/cr_fall_goes_on/RESULT.md). Recomputed by the checker: all 1,684 entries the same. The skeptic found no fault and put the leak on the page. 2020, 2021, 2025 and 2026 were not opened.
+
 ## The skeptic
 
 Full note: [`crypto-r01_skeptic_plan.md`](../notes/crypto-r01_skeptic_plan.md).
@@ -196,11 +201,36 @@ Also on the way: Binance closes the perpetual mostly four to seven days after th
 
 ## The recomputation
 
-None: nothing was run that needs one. The figures of `coin_premia` to 2024 were reproduced twice (`what_faded_checks.py`, `forward_ic.py`), and 2,771 stored candles of December 2024 equal a new download exactly.
+`rc-checker`, own code: the market filter's main form and both bets ([check](../notes/crypto-r01_market_filter_check.txt)) and step 1 of `cr_fall_goes_on` ([check](../notes/crypto-r01_falls_check.txt)) agree in every figure. The figures of `coin_premia` to 2024 were reproduced twice, and 2,771 stored candles of December 2024 equal a new download exactly.
 
 ## What the next round should do
 
-A hint, not a card: deep falls in small coins go on. It was seen in a skeptic's check, on 66 to 82 coin-days, among several cuts; the coin map had something like it on record (K2, the day's worst three small coins -45 bp the next day, -62 bp in three, one of them left the set). It would need its own card with a payer, and counting of how many such falls
-2025 and 2026 hold.
+**What this round leaves**
+
+| Question | Answer |
+|---|---|
+| Can `America` be refined? | No. Forward plan `coin_america_forward`, first look after 31 December 2027 |
+| Does a market filter help it? | No, none of 36 forms |
+| Short after a delisting notice | Not decidable; rejected before a locked price was opened |
+| Size of the coin trend fixed at entry | Rejected, not decidable |
+| Short after a deep fall | Stopped in development |
+
+**Not again:** a filter on 2022 to 2024 for deep falls; `America` in any new form on days to 2026; the delisting short. Nine falls after such notices, seen after the result, lost 4.9 points in 2024: that speaks against it as well.
+
+**Where to look next, in my order**
+1. **The coin trend, the one thing that held.** The charter's question is open: when does it pay and when does it stop? It earns by letting shorts and longs run for weeks. This round's short holds were hit by rebounds: a quarter of the entries were stopped.
+2. **Buyers of the dip are visible in the positions** (accounts long to short double within two days, open interest falls after). As a state for the trend's own short side this is unread; it needs a reason for the sign and a card that counts this round's looks.
+3. Coins of 2025 and 2026 were not opened for deep falls and stay closed for them.
+
+**For the way of working:** ask for years and for single cases before a first sight becomes a card. The first sight here counted days twice, left out notices and was not shown by year. Second: whoever tries out power on real outcomes must centre them within each year, or he sees the result.
 
 ## Feedback of the head
+
+29 December 2026. **Outcome: `useful_negative`.** Five questions about coins, five answers, no new strategy. Each no is worth having: the owner knows that `America` is not to be refined, that a market filter makes it riskier, and that falls of small coins do not pay outside of a few collapses.
+
+- **Good.** "No" in the first sentence where a yes was hoped for. The skeptic's placebo turned the delisting idea into the right question before a locked year was opened. The team put the case that hurt its own idea (BNX, -60%) into the figures, reported its leak at once, and wrote the condition on 2024 before anybody knew it. The market filter was answered with the comparison that matters to the owner:
+  the same bet beside the book.
+- **Weak.** The first sight of the fall was believed too long: it counted days twice, left out the falls after notices and had never been cut by year. One table of years and single cases on the card would have saved half of the evening. Two access rules were broken early on (Gemini, crypto.news); later they were kept.
+- **Kept as lessons 41 and 42.** Years and single cases before a first sight becomes a card. Whoever measures power on real outcomes centres them within each year.
+- **Where next.** The coin trend, the one thing that held: when does it pay, and can its state be seen in time? Its months of 2025 and 2026 are read; what can judge is other exchanges' older coins and the days to come. A new idea first, if there is one with many bets and a payer; the trend second.
+- **Where not.** Filters on falls, notices or stops on 2022 to 2024. Any new form of `America` before 2028.

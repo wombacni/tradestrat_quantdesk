@@ -20,7 +20,7 @@ The owner sleeps and has asked the head to go on alone; no question to him befor
 | `momentum-r01` | closed, not decidable: the best three S&P 500 stocks led over nearly every span to 2021 (15.1% against 8.7% a year, largest loss 71%), luck not excluded |
 | `models-r01` | closed: hold all look-backs instead of picking last decade's best (`ml_setting_persistence`) |
 | `masters-r01` | closed without a test: no published rule of a known investor still promises a high return |
-| `crypto-r01` | `America` cannot be refined on the past, a market filter on it is no use, its forward plan is frozen (looks after 2027 and 2030); `cr_fall_goes_on`, step 1 not passed (2024 lost money), under check; 2025 and 2026 stay closed for it |
+| `crypto-r01` | `America` cannot be refined on the past, a market filter on it is no use, its forward plan is frozen (looks after 2027 and 2030); `cr_fall_goes_on` stopped in development (2024 lost money, three collapses made the gain); **closed 29 December** |
 | `models-r02` | `ml_coin_week_rank`, step 1: 40% a year and -24% in the main form, 14.6% with forced closing of single shorts; gate missed (hurdles 2, 3, 5, 9), under check. **The owner wants it studied further:** version 2 with fixed stakes, fully paid, no leverage, no shared margin (his words), then one read of 2025 and 2026, ordered by the head after the freeze |
 | `events_flow-r01` | short after bad results dropped; `ef_gap_auction` (opening auction against overnight gaps) waits for the check of the auction prints, then freeze and one run on 2017 to 2021 |
 

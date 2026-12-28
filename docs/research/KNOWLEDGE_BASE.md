@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 55 | 0 |
+| Pre-registered follow-up tests | 56 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 71 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **291** | **0** |
+| **All entries** | **292** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,12 +40,12 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 117 |
+| Why it did not pass (main reason) | Tests, of 118 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 29 |
 | no edge before costs (`no_gross_edge`) | 18 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
-| the sample cannot decide (`low_power`) | 13 |
+| the sample cannot decide (`low_power`) | 14 |
 | not a failure (measurement or open) (`none`) | 12 |
 | costs take it (`costs`) | 9 |
 | faded after the first sample (`decay`) | 9 |
@@ -235,6 +235,8 @@ From the first round of the research center (28 Dec 2026):
 39. **Hold all sensible settings before you choose one.** In `ml_setting_persistence` the look-back that was best over ten years was a little better than a typical one, but holding all seven was worth twice as much: choice minus average -0.05 Sharpe (-0.11 to +0.01), a gain of 0.05 ruled out inside a group of
     markets. For all groups in one book the question is open, and so is whether a fresh choice beats an old one. A measure of how long rankings last cannot answer this: it said "choosing pays" with one bad setting and nothing gained.
 40. **A plan's data rules are steps in an order.** "Weekend rows are dropped" was read in two ways (before or after returns are computed) and moved the result by more than the tolerance. Let the checker write down his readings before the freeze.
+41. **Cut a first sight by year and by single case before it becomes a card.** `cr_fall_goes_on` rested on 5.6% in four days after deep falls of coins. Counted once a fall, with clean partners and all costs it was 2.7%, three collapses of 2022 carried it, and 2024 lost money.
+42. **Power measured on real outcomes must be centred within each year.** In the same test a script that centred over three years showed the skeptic where the last year lay before the plan was frozen. The head then set the bar himself, without knowing the figure.
 
 ### Drawdown rules: what the records say
 
@@ -392,7 +394,7 @@ Counts:
 | Risk rules: stops, volatility sizing, leverage |  | 2 | 1 | 1 | 4 |  | 8 |
 | Diversified premia books |  | 4 |  |  |  |  | 4 |
 | Combining strategies | 2 |  | 7 | 2 | 1 |  | 12 |
-| Long and short premia across assets |  | 2 | 3 |  | 1 |  | 6 |
+| Long and short premia across assets |  | 3 | 3 |  | 1 |  | 7 |
 | Carry |  |  | 4 |  | 3 |  | 7 |
 | Stock selection on fundamentals and published signals |  | 7 | 5 | 1 | 21 |  | 34 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
@@ -664,6 +666,7 @@ Considered and never tested: Stacked book (index exposure through futures or a 2
 | `coin_premia` | American and Korean demand between coins (Coinbase, Upbit), and spot against perpetual en… | pre-registered test | 1.07 [-0.19, 2.35] Sharpe ratio of the America book on the locked years, after costs and funding | America: not shown by a narrow margin, and the signal faded: rank correlation with the next five days 0.070 i… | the sample cannot decide |
 | `coin_america_fade` | What faded in the book on American coin demand | exploratory | Rank correlation with the next five days by year 2021 to 2024. Price gap 0.046, 0.002, 0.017, 0.004 (all 0.015, t 1.9). Volume share 0.054, 0.024, 0.… | Exploratory, no tier. Shown: the volume share ranked coins to 2024. Not shown: that it still does, that the p… | faded after the first sample |
 | `coin_america_market_filter` | Less long in a falling market, less short in a rising one, on the book of American coin d… | exploratory | 2021 to 2024 after 5 bp, main form (EMA 20/200, 4% band, half size): 24.4% a year with a largest loss of 21.9% against 20.2% and 9.4% unchanged; Shar… | Exploratory, no tier. NO USE by the reading fixed beforehand: no form beats the unchanged book for its risk,… | a simpler rule does as well |
+| `cr_fall_goes_on` | Shorting a coin after a deep fall, against five coins like it | pre-registered test | 0.74 [-0.13, 1.68] Sharpe ratio of the main form on 2022 to 2024 after costs (90% interval of the mean over the deviation) | Stopped in development: one of seven conditions fixed beforehand failed, 2024 alone above zero. Refutes the s… | the sample cannot decide |
 
 Considered and never tested: Country-only composite (value + momentum + yield, 19 country ETFs) (`idea_x1_04`: reject).
 

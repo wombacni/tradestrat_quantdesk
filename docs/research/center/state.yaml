@@ -27,8 +27,12 @@ rounds:
   closed: '2026-12-28T20:16:54+00:00'
 - id: crypto-r01
   department: crypto
-  stage: testing
+  stage: closed
   started: '2026-12-28T19:37:11+00:00'
+  outcome: useful_negative
+  feedback: 'Five questions about coins, no new strategy: America not to be refined, a market filter no use, falls
+    of small coins paid only in three collapses.'
+  closed: '2026-12-28T23:12:21+00:00'
 - id: masters-r01
   department: masters
   stage: closed

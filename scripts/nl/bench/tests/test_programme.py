@@ -21,7 +21,10 @@ NAMES = ["AAA", "BBB", "CCC"]
 # starts earlier than the bench's default of five years: both are fitted from January 2020 and
 # judged from January 2022. Their files are frozen; a new plan of this kind says ``headline:
 # grid_average`` (its grid is empty, so there is nothing to choose) and needs no line here.
-OWN_WALK = {"crypto_engine": 2.0, "crypto_models": 2.0}
+# ml_coin_week_rank judges from January 2022 on forecasts fitted earlier (its file, too, was frozen
+# and run before this list was looked at), so on made-up data its second and third year are judged.
+OWN_WALK = {"crypto_engine": 2.0, "crypto_models": 2.0, "ml_coin_week_rank": 1.0}
+JUDGED = {"ml_coin_week_rank": ["2023", "2024"]}
 
 
 @pytest.fixture
@@ -138,7 +141,8 @@ def test_the_whole_path_of_every_candidate(programme, name):
     head = validate.headline(pre, grid, min_train_years=OWN_WALK.get(
         name, validate.MIN_TRAIN_YEARS))
     if name in OWN_WALK:
-        assert [f["test"][0][:4] for f in head.folds] == ["2022", "2023", "2024"]
+        judged = JUDGED.get(name, ["2022", "2023", "2024"])
+        assert [f["test"][0][:4] for f in head.folds] == judged
     locked = run(guard.locked_panel(name, digest, load(pre), "reader"), pre, "locked")
     sets = {}
     for one in pre.replication:

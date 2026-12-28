@@ -1,0 +1,37 @@
+{
+ "id": "cr_fall_goes_on",
+ "step": "step1",
+ "period": [
+  "2022-01-01",
+  "2024-12-31"
+ ],
+ "result": "stopped in development",
+ "return_year": 0.0695,
+ "deviation": 0.0938,
+ "sharpe": 0.74,
+ "largest_loss": -0.1014,
+ "p_draws": 0.085,
+ "years": {
+  "2022": 0.14,
+  "2023": 0.1162,
+  "2024": -0.0474
+ },
+ "conditions": {
+  "net mean above zero at a one-sided p of at most 0.10": true,
+  "largest loss at most 50%": true,
+  "above zero without LUNA, FTT, SRM, ANC, RAY": true,
+  "above zero without the three best cases": true,
+  "2024 alone above zero": false,
+  "at least 12 of 18 settings above zero": true,
+  "stress line above zero": true
+ },
+ "freeze_commit": "ba01f21c3745869c3eb06c285b5bea4bd5fb0018",
+ "not_opened": [
+  "2020 and 2021",
+  "2025 and 2026"
+ ],
+ "recomputed": {
+  "return_year": 0.0695,
+  "largest_loss": -0.1014
+ }
+}
