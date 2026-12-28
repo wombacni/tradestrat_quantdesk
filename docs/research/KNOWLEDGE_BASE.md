@@ -26,11 +26,11 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
 | Pre-registered follow-up tests | 47 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 62 | n/a |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 63 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **274** | **0** |
+| **All entries** | **275** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -331,7 +331,7 @@ Counts:
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
 | Momentum (stocks and funds ranked on past return) | 3 | 15 | 8 | 1 | 10 | 1 | 38 |
-| Trend (long or cash on an asset's own trend) | 1 | 5 | 3 | 1 | 2 |  | 12 |
+| Trend (long or cash on an asset's own trend) | 1 | 5 | 4 | 1 | 2 |  | 13 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 8 |  | 7 |  | 23 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
 | Pairs and relative value | 2 | 2 |  |  |  | 2 | 6 |
@@ -408,6 +408,7 @@ Considered and never tested: Short-term momentum (high-turnover winners) and rev
 | `crypto_trend_slow` | Bitcoin and Ether trend without the two fastest channels, second version of crypto_trend | pre-registered test | 0.57 [-0.50, 1.46] excess Sharpe (locked) | Tier C (cap B). Criteria missed: 5 (locked 0.57 against 1.58) and 6 (replication t 0.64); 8 and 9 not shown.… | faded after the first sample |
 | `search_etf_allocation` | Strategy search, funds: 57 allocation and rotation ideas | exploratory | No candidate left. EA36 looked best (13.1% a year, Sharpe 0.76, funds 2008 to 2021), but it was the best of 45 neighbouring settings; the middle one… | Screened, in-sample; no tier. No candidate; EA34, EA52, EA03, EA12, EA21 and EA26 kept as interesting | chosen with hindsight |
 | `search_crypto_other` | Strategy search, coins outside the crypto programme: 35 ideas, 20 screened | exploratory | One candidate, as risk reduction only: co09 b made 101% a year with a largest loss of 45% against 104% and 88% for half Bitcoin, half Ether (t 3.3),… | Screened, in-sample; no tier. co09 b kept as a loss limiter; it rests on two falls (2018 and 2022) | the return is the benchmark's |
+| `trend_toolkit` | Trend and turning-point toolkit: 53 tools for leaving large falls early, one setting each… | exploratory | 1.38 [-0.23, 3.18] gain of the picked form against the same average share held, points a year | In-sample; no tier. The evidence picks a family (trend over a few weeks to half a year) and not a tool. Choic… | chosen with hindsight |
 
 Considered and never tested: Hold managed-futures ETFs (DBMF, KMLM, CTA) as a sleeve (`idea_t02`: reserve); Breadth of the Nasdaq-100 members as a dial for index exposure (`idea_hb_breadth_dial`: reject as a rule).
 

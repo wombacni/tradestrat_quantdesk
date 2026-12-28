@@ -1,0 +1,1441 @@
+tool,both,growth,loss,market
+ten_month,0.1780,0.2460,0.5340,US market
+sma_200,0.4260,0.5180,0.7020,US market
+sma_50_200,0.0960,0.1860,0.3300,US market
+ema_10_50,0.2800,0.3180,0.7660,US market
+ema_20_100,0.1500,0.2040,0.5280,US market
+ema_50_200,0.1340,0.2820,0.2840,US market
+macd,0.0040,0.0060,0.4820,US market
+kama,0.0600,0.0660,0.6580,US market
+vidya,0.3980,0.4840,0.6960,US market
+frama,0.0040,0.0040,0.5940,US market
+hma,0.0260,0.0300,0.6100,US market
+zlema,0.0040,0.0060,0.4960,US market
+tsmom_12,0.1820,0.2900,0.4540,US market
+tsmom_multi,0.1480,0.1480,0.9380,US market
+present,0.2160,0.5460,0.3300,US market
+turn_blend,0.1060,0.1120,0.8820,US market
+turn_dyn,0.2200,0.4160,0.4180,US market
+donchian,0.0700,0.0700,0.9680,US market
+donchian_ens,0.0620,0.0620,1.0000,US market
+bollinger,0.0000,0.0020,0.4280,US market
+slope_t,0.1920,0.3800,0.3900,US market
+efficiency,0.0000,0.0540,0.0000,US market
+vol_target,0.0620,0.1520,0.3120,US market
+vol_inverse,0.0880,0.0980,0.7740,US market
+semi_vol,0.1040,0.1920,0.4120,US market
+vol_shock,0.0900,0.3560,0.1500,US market
+hmm2,0.0320,0.0400,0.5620,US market
+jump_model,0.1560,0.1720,0.7200,US market
+cusum,0.1140,0.1580,0.6300,US market
+page_hinkley,0.1660,0.2060,0.6980,US market
+bocpd,0.1140,0.1940,0.3720,US market
+kalman,0.4620,0.7160,0.5820,US market
+hp_filter,0.1060,0.2420,0.2520,US market
+l1_filter,0.0860,0.1220,0.4300,US market
+filter_rule,0.1660,0.3500,0.3320,US market
+high52,0.4020,0.4200,0.8780,US market
+grossman_zhou,0.1720,0.1840,0.7960,US market
+divergence,0.0000,0.0020,0.0000,US market
+parabolic,0.0000,0.0000,0.0000,US market
+range_bands,0.0000,0.0000,0.0000,US market
+logit,0.0060,0.1460,0.0160,US market
+speeds,0.2740,0.2840,0.8480,US market
+speeds_crash,0.2020,0.2080,0.9060,US market
+turn_126_21,0.0660,0.1580,0.2560,US market
+turn_daily,0.1380,0.5060,0.1660,US market
+present_crash,0.2540,0.3200,0.6520,US market
+two_key,0.3480,0.5420,0.5480,US market
+vote,0.4420,0.4980,0.7620,US market
+ten_month,0.2860,0.3780,0.5480,Japan
+sma_200,0.2680,0.3940,0.4400,Japan
+sma_50_200,0.2560,0.3920,0.4460,Japan
+ema_10_50,0.2340,0.3400,0.5120,Japan
+ema_20_100,0.3460,0.4860,0.5420,Japan
+ema_50_200,0.2800,0.4620,0.3940,Japan
+macd,0.0500,0.0620,0.4400,Japan
+kama,0.0700,0.1040,0.4580,Japan
+vidya,0.5600,0.6840,0.7200,Japan
+frama,0.0080,0.0140,0.1320,Japan
+hma,0.0180,0.0400,0.2460,Japan
+zlema,0.0660,0.1040,0.3900,Japan
+tsmom_12,0.2640,0.3880,0.4780,Japan
+tsmom_multi,0.2340,0.2560,0.7860,Japan
+present,0.2080,0.5760,0.2680,Japan
+turn_blend,0.2040,0.2400,0.6920,Japan
+turn_dyn,0.0620,0.1480,0.2000,Japan
+donchian,0.2640,0.2660,0.9280,Japan
+donchian_ens,0.1820,0.1820,0.9900,Japan
+bollinger,0.1180,0.1660,0.5260,Japan
+slope_t,0.4720,0.6740,0.6200,Japan
+efficiency,0.0000,0.0000,0.0000,Japan
+vol_target,0.0380,0.2020,0.1380,Japan
+vol_inverse,0.0920,0.1260,0.5620,Japan
+semi_vol,0.0740,0.2440,0.2560,Japan
+vol_shock,0.0260,0.2080,0.0480,Japan
+hmm2,0.0360,0.0480,0.3120,Japan
+jump_model,0.4380,0.5560,0.6460,Japan
+cusum,0.4020,0.4400,0.7860,Japan
+page_hinkley,0.2360,0.2740,0.6460,Japan
+bocpd,0.2440,0.4200,0.4060,Japan
+kalman,0.4280,0.6740,0.5260,Japan
+hp_filter,0.1480,0.3460,0.2680,Japan
+l1_filter,0.2180,0.3220,0.4200,Japan
+filter_rule,0.0180,0.1660,0.0380,Japan
+high52,0.1380,0.1760,0.4760,Japan
+grossman_zhou,0.1520,0.1940,0.5940,Japan
+divergence,0.0000,0.0460,0.0000,Japan
+parabolic,0.0000,0.0200,0.0000,Japan
+range_bands,0.0000,0.0000,0.0000,Japan
+logit,0.0000,0.0020,0.0000,Japan
+speeds,0.3140,0.3660,0.7300,Japan
+speeds_crash,0.1960,0.2320,0.6300,Japan
+turn_126_21,0.1440,0.2840,0.2780,Japan
+turn_daily,0.0220,0.1640,0.0620,Japan
+present_crash,0.1440,0.2680,0.3160,Japan
+two_key,0.1880,0.3520,0.3520,Japan
+vote,0.4820,0.6340,0.6260,Japan
+ten_month,0.3580,0.5360,0.4720,Canada
+sma_200,0.4260,0.5840,0.5920,Canada
+sma_50_200,0.3200,0.5980,0.3700,Canada
+ema_10_50,0.8680,0.8840,0.9600,Canada
+ema_20_100,0.5360,0.6360,0.7400,Canada
+ema_50_200,0.2480,0.5220,0.3100,Canada
+macd,0.1260,0.1440,0.6420,Canada
+kama,0.4480,0.4720,0.8640,Canada
+vidya,0.6920,0.7520,0.8480,Canada
+frama,0.0780,0.1220,0.4800,Canada
+hma,0.4520,0.4580,0.9400,Canada
+zlema,0.4300,0.4540,0.8500,Canada
+tsmom_12,0.4020,0.5360,0.6000,Canada
+tsmom_multi,0.6580,0.6620,0.9900,Canada
+present,0.2620,0.6900,0.2920,Canada
+turn_blend,0.3620,0.3920,0.8100,Canada
+turn_dyn,0.2420,0.3080,0.5040,Canada
+donchian,0.5340,0.5340,0.9960,Canada
+donchian_ens,0.3720,0.3720,1.0000,Canada
+bollinger,0.5900,0.5920,0.9780,Canada
+slope_t,0.0060,0.0640,0.0420,Canada
+efficiency,0.0000,0.7460,0.0000,Canada
+vol_target,0.1300,0.2620,0.2740,Canada
+vol_inverse,0.1120,0.1640,0.4080,Canada
+semi_vol,0.1680,0.2760,0.3460,Canada
+vol_shock,0.0180,0.1600,0.0540,Canada
+hmm2,0.1360,0.1740,0.4560,Canada
+jump_model,0.2040,0.3280,0.3900,Canada
+cusum,0.2400,0.2720,0.7320,Canada
+page_hinkley,0.7100,0.7400,0.9280,Canada
+bocpd,0.3620,0.5780,0.4980,Canada
+kalman,0.8180,0.8640,0.9100,Canada
+hp_filter,0.3540,0.6760,0.4280,Canada
+l1_filter,0.2160,0.3780,0.3720,Canada
+filter_rule,0.6640,0.8980,0.7020,Canada
+high52,0.3880,0.4480,0.7480,Canada
+grossman_zhou,0.4460,0.4720,0.8260,Canada
+divergence,0.0020,0.1800,0.0040,Canada
+parabolic,0.0180,0.5380,0.0180,Canada
+range_bands,0.0000,0.0000,0.0000,Canada
+logit,0.0020,0.3920,0.0020,Canada
+speeds,0.6520,0.6920,0.8940,Canada
+speeds_crash,0.5740,0.5860,0.9580,Canada
+turn_126_21,0.1580,0.5540,0.2100,Canada
+turn_daily,0.4160,0.8220,0.4460,Canada
+present_crash,0.2440,0.3980,0.3900,Canada
+two_key,0.3620,0.6420,0.4260,Canada
+vote,0.8320,0.8740,0.9400,Canada
+ten_month,0.0420,0.1380,0.2260,Britain
+sma_200,0.0520,0.1040,0.2220,Britain
+sma_50_200,0.0260,0.1020,0.0940,Britain
+ema_10_50,0.0080,0.0140,0.1340,Britain
+ema_20_100,0.1300,0.2200,0.3540,Britain
+ema_50_200,0.0720,0.2120,0.1660,Britain
+macd,0.0240,0.0320,0.2560,Britain
+kama,0.0400,0.0600,0.3340,Britain
+vidya,0.0600,0.1120,0.2540,Britain
+frama,0.0040,0.0060,0.1400,Britain
+hma,0.0200,0.0400,0.2860,Britain
+zlema,0.0000,0.0020,0.0480,Britain
+tsmom_12,0.1000,0.1840,0.2560,Britain
+tsmom_multi,0.0460,0.0500,0.7340,Britain
+present,0.0900,0.3120,0.1400,Britain
+turn_blend,0.0580,0.0780,0.3400,Britain
+turn_dyn,0.0420,0.1720,0.1460,Britain
+donchian,0.0640,0.0680,0.7780,Britain
+donchian_ens,0.0340,0.0340,0.9100,Britain
+bollinger,0.1080,0.1220,0.6400,Britain
+slope_t,0.0660,0.3100,0.0980,Britain
+efficiency,0.0000,0.3880,0.0000,Britain
+vol_target,0.0280,0.1720,0.0860,Britain
+vol_inverse,0.0360,0.0640,0.2460,Britain
+semi_vol,0.0700,0.2160,0.2000,Britain
+vol_shock,0.0040,0.0660,0.0200,Britain
+hmm2,0.0500,0.1240,0.1480,Britain
+jump_model,0.3360,0.4540,0.5780,Britain
+cusum,0.2820,0.2920,0.9080,Britain
+page_hinkley,0.3340,0.3340,0.9320,Britain
+bocpd,0.0180,0.0540,0.1440,Britain
+kalman,0.3300,0.5200,0.4980,Britain
+hp_filter,0.0140,0.0860,0.0320,Britain
+l1_filter,0.0520,0.1060,0.1920,Britain
+filter_rule,0.2000,0.3800,0.3260,Britain
+high52,0.0720,0.1460,0.2420,Britain
+grossman_zhou,0.0920,0.1180,0.4900,Britain
+divergence,0.0060,0.5460,0.0060,Britain
+parabolic,0.0920,0.8960,0.0920,Britain
+range_bands,0.0280,0.4860,0.0300,Britain
+logit,0.0000,0.1760,0.0000,Britain
+speeds,0.0780,0.1200,0.4000,Britain
+speeds_crash,0.0420,0.0680,0.3520,Britain
+turn_126_21,0.0860,0.2420,0.2080,Britain
+turn_daily,0.0200,0.1540,0.0380,Britain
+present_crash,0.0400,0.1220,0.1480,Britain
+two_key,0.0300,0.0820,0.0900,Britain
+vote,0.1500,0.2580,0.3680,Britain
+ten_month,0.1240,0.3340,0.2360,Australia
+sma_200,0.3260,0.4680,0.5500,Australia
+sma_50_200,0.0600,0.2960,0.1040,Australia
+ema_10_50,0.2780,0.4280,0.5240,Australia
+ema_20_100,0.1840,0.4020,0.3600,Australia
+ema_50_200,0.0440,0.2100,0.1060,Australia
+macd,0.1460,0.1540,0.7400,Australia
+kama,0.6380,0.6440,0.9680,Australia
+vidya,0.3580,0.4920,0.6080,Australia
+frama,0.1180,0.2920,0.2980,Australia
+hma,0.2680,0.2780,0.8780,Australia
+zlema,0.4540,0.4660,0.9020,Australia
+tsmom_12,0.1500,0.3600,0.3600,Australia
+tsmom_multi,0.3460,0.3520,0.9660,Australia
+present,0.0640,0.2480,0.1180,Australia
+turn_blend,0.0680,0.1400,0.2680,Australia
+turn_dyn,0.0000,0.0360,0.0580,Australia
+donchian,0.3920,0.3920,0.9680,Australia
+donchian_ens,0.2440,0.2440,0.9980,Australia
+bollinger,0.4260,0.4400,0.9140,Australia
+slope_t,0.0400,0.1580,0.1080,Australia
+efficiency,0.0000,0.5880,0.0000,Australia
+vol_target,0.1860,0.3960,0.3520,Australia
+vol_inverse,0.2340,0.2840,0.7000,Australia
+semi_vol,0.4100,0.4900,0.7120,Australia
+vol_shock,0.0400,0.4020,0.0760,Australia
+hmm2,0.3640,0.6440,0.4200,Australia
+jump_model,0.0300,0.0520,0.1920,Australia
+cusum,0.2200,0.2800,0.5880,Australia
+page_hinkley,0.6300,0.6680,0.8960,Australia
+bocpd,0.4400,0.7840,0.5140,Australia
+kalman,0.5700,0.6140,0.8420,Australia
+hp_filter,0.0840,0.3360,0.1200,Australia
+l1_filter,0.0740,0.2180,0.1780,Australia
+filter_rule,0.2000,0.5500,0.2720,Australia
+high52,0.2680,0.3960,0.5500,Australia
+grossman_zhou,0.3740,0.4100,0.8280,Australia
+divergence,0.0220,0.3640,0.0460,Australia
+parabolic,0.2520,0.6520,0.2520,Australia
+range_bands,0.0000,0.0100,0.0000,Australia
+logit,0.0000,0.0360,0.0000,Australia
+speeds,0.2640,0.3980,0.5220,Australia
+speeds_crash,0.3880,0.4080,0.8860,Australia
+turn_126_21,0.1600,0.5940,0.1960,Australia
+turn_daily,0.0600,0.2980,0.1060,Australia
+present_crash,0.1620,0.3620,0.3360,Australia
+two_key,0.1900,0.5780,0.2780,Australia
+vote,0.4140,0.6040,0.5960,Australia
+ten_month,0.2440,0.2800,0.6300,Nasdaq-100
+sma_200,0.1380,0.1720,0.4740,Nasdaq-100
+sma_50_200,0.2740,0.3260,0.5460,Nasdaq-100
+ema_10_50,0.0760,0.0900,0.4400,Nasdaq-100
+ema_20_100,0.2120,0.2460,0.6040,Nasdaq-100
+ema_50_200,0.3880,0.5280,0.5520,Nasdaq-100
+macd,0.0000,0.0000,0.0660,Nasdaq-100
+kama,0.0760,0.0820,0.7340,Nasdaq-100
+vidya,0.1420,0.1700,0.4440,Nasdaq-100
+frama,0.0000,0.0000,0.1120,Nasdaq-100
+hma,0.0180,0.0200,0.6300,Nasdaq-100
+zlema,0.0580,0.0640,0.7160,Nasdaq-100
+tsmom_12,0.2540,0.3600,0.4700,Nasdaq-100
+tsmom_multi,0.1000,0.1000,0.8660,Nasdaq-100
+present,0.2160,0.6280,0.2740,Nasdaq-100
+turn_blend,0.1760,0.1780,0.8860,Nasdaq-100
+turn_dyn,0.1920,0.4300,0.3380,Nasdaq-100
+donchian,0.0240,0.0240,0.7480,Nasdaq-100
+donchian_ens,0.0280,0.0280,0.9800,Nasdaq-100
+bollinger,0.0660,0.0680,0.7360,Nasdaq-100
+slope_t,0.3480,0.4940,0.5680,Nasdaq-100
+efficiency,0.0000,0.0680,0.0000,Nasdaq-100
+vol_target,0.3080,0.3420,0.7840,Nasdaq-100
+vol_inverse,0.2580,0.2600,0.9860,Nasdaq-100
+semi_vol,0.2840,0.3020,0.9020,Nasdaq-100
+vol_shock,0.1660,0.3740,0.2700,Nasdaq-100
+hmm2,0.3440,0.3900,0.7560,Nasdaq-100
+jump_model,0.1880,0.2040,0.6380,Nasdaq-100
+cusum,0.0120,0.0160,0.2900,Nasdaq-100
+page_hinkley,0.0120,0.0300,0.2220,Nasdaq-100
+bocpd,0.0020,0.0060,0.0280,Nasdaq-100
+kalman,0.4540,0.5040,0.7840,Nasdaq-100
+hp_filter,0.1600,0.2900,0.2960,Nasdaq-100
+l1_filter,0.1060,0.1640,0.3900,Nasdaq-100
+filter_rule,0.1240,0.2360,0.2640,Nasdaq-100
+high52,0.0800,0.0840,0.5920,Nasdaq-100
+grossman_zhou,0.2480,0.2500,0.9180,Nasdaq-100
+divergence,0.0060,0.1100,0.0080,Nasdaq-100
+parabolic,0.0000,0.0280,0.0000,Nasdaq-100
+range_bands,0.0000,0.0620,0.0000,Nasdaq-100
+logit,0.0000,0.0080,0.0000,Nasdaq-100
+speeds,0.1960,0.2120,0.7540,Nasdaq-100
+speeds_crash,0.0820,0.0860,0.7000,Nasdaq-100
+turn_126_21,0.2880,0.4300,0.4900,Nasdaq-100
+turn_daily,0.3060,0.5620,0.3860,Nasdaq-100
+present_crash,0.1940,0.2360,0.5100,Nasdaq-100
+two_key,0.2420,0.3020,0.5200,Nasdaq-100
+vote,0.1500,0.1820,0.5060,Nasdaq-100
+ten_month,0.0120,0.0260,0.1820,US small caps
+sma_200,0.0460,0.0700,0.2300,US small caps
+sma_50_200,0.0000,0.0060,0.0120,US small caps
+ema_10_50,0.2540,0.2760,0.7600,US small caps
+ema_20_100,0.0520,0.0780,0.3120,US small caps
+ema_50_200,0.0880,0.1300,0.2800,US small caps
+macd,0.0660,0.0800,0.5180,US small caps
+kama,0.3760,0.3940,0.8320,US small caps
+vidya,0.0700,0.0980,0.3640,US small caps
+frama,0.0460,0.0780,0.2560,US small caps
+hma,0.1460,0.1680,0.5240,US small caps
+zlema,0.2420,0.2740,0.6720,US small caps
+tsmom_12,0.1660,0.1880,0.5960,US small caps
+tsmom_multi,0.1320,0.1340,0.8080,US small caps
+present,0.2000,0.3840,0.3460,US small caps
+turn_blend,0.0940,0.0980,0.6840,US small caps
+turn_dyn,0.1600,0.2980,0.3860,US small caps
+donchian,0.1080,0.1100,0.8780,US small caps
+donchian_ens,0.0620,0.0620,0.9400,US small caps
+bollinger,0.0680,0.0760,0.5040,US small caps
+slope_t,0.0520,0.1040,0.1600,US small caps
+efficiency,0.0080,0.9240,0.0080,US small caps
+vol_target,0.1320,0.1600,0.6160,US small caps
+vol_inverse,0.0960,0.0960,0.9340,US small caps
+semi_vol,0.1480,0.1640,0.6920,US small caps
+vol_shock,0.1540,0.3780,0.2300,US small caps
+hmm2,0.0160,0.0180,0.3620,US small caps
+jump_model,0.1760,0.2840,0.3060,US small caps
+cusum,0.1620,0.1720,0.5760,US small caps
+page_hinkley,0.2680,0.3100,0.6240,US small caps
+bocpd,0.1400,0.2820,0.3000,US small caps
+kalman,0.4060,0.4800,0.6320,US small caps
+hp_filter,0.0000,0.0060,0.0060,US small caps
+l1_filter,0.0120,0.0220,0.1120,US small caps
+filter_rule,0.0600,0.1980,0.1720,US small caps
+high52,0.0800,0.0840,0.5620,US small caps
+grossman_zhou,0.0420,0.0540,0.4820,US small caps
+divergence,0.0000,0.0800,0.0000,US small caps
+parabolic,0.0000,0.0840,0.0000,US small caps
+range_bands,0.0000,0.2140,0.0000,US small caps
+logit,0.0000,0.3180,0.0000,US small caps
+speeds,0.1460,0.1640,0.7080,US small caps
+speeds_crash,0.1360,0.1400,0.8120,US small caps
+turn_126_21,0.0120,0.0620,0.0740,US small caps
+turn_daily,0.1000,0.3200,0.1540,US small caps
+present_crash,0.0960,0.1380,0.3760,US small caps
+two_key,0.1120,0.1980,0.3460,US small caps
+vote,0.1160,0.1680,0.4260,US small caps
+ten_month,0.1120,0.2800,0.2520,Hong Kong
+sma_200,0.1720,0.3820,0.2520,Hong Kong
+sma_50_200,0.1480,0.3460,0.2340,Hong Kong
+ema_10_50,0.4800,0.5520,0.7600,Hong Kong
+ema_20_100,0.1160,0.2260,0.2240,Hong Kong
+ema_50_200,0.0960,0.3080,0.1540,Hong Kong
+macd,0.1400,0.1900,0.5040,Hong Kong
+kama,0.0980,0.1620,0.4200,Hong Kong
+vidya,0.2820,0.4080,0.5000,Hong Kong
+frama,0.0940,0.1340,0.4000,Hong Kong
+hma,0.1200,0.1960,0.4180,Hong Kong
+zlema,0.1820,0.2640,0.5060,Hong Kong
+tsmom_12,0.1460,0.2700,0.2940,Hong Kong
+tsmom_multi,0.2620,0.3040,0.7580,Hong Kong
+present,0.0360,0.3400,0.0640,Hong Kong
+turn_blend,0.1120,0.1880,0.4000,Hong Kong
+turn_dyn,0.0000,0.0080,0.0000,Hong Kong
+donchian,0.3880,0.3900,0.9800,Hong Kong
+donchian_ens,0.2300,0.2300,0.9740,Hong Kong
+bollinger,0.1220,0.1640,0.4920,Hong Kong
+slope_t,0.2520,0.5700,0.3440,Hong Kong
+efficiency,0.0000,0.0000,0.0000,Hong Kong
+vol_target,0.0800,0.4700,0.1400,Hong Kong
+vol_inverse,0.0940,0.2420,0.2620,Hong Kong
+semi_vol,0.1380,0.5460,0.2100,Hong Kong
+vol_shock,0.0000,0.0660,0.0000,Hong Kong
+hmm2,0.0200,0.1280,0.0460,Hong Kong
+jump_model,0.0660,0.1740,0.1980,Hong Kong
+cusum,0.0980,0.1400,0.4300,Hong Kong
+page_hinkley,0.1260,0.1780,0.4140,Hong Kong
+bocpd,0.0980,0.2620,0.1540,Hong Kong
+kalman,0.4060,0.6200,0.5380,Hong Kong
+hp_filter,0.1120,0.4120,0.1320,Hong Kong
+l1_filter,0.0700,0.1880,0.1560,Hong Kong
+filter_rule,0.2200,0.5320,0.2980,Hong Kong
+high52,0.2960,0.3200,0.7640,Hong Kong
+grossman_zhou,0.2920,0.3300,0.7520,Hong Kong
+divergence,0.0060,0.5160,0.0100,Hong Kong
+parabolic,0.0000,0.4960,0.0000,Hong Kong
+range_bands,0.0000,0.1160,0.0000,Hong Kong
+logit,0.0000,0.0000,0.0000,Hong Kong
+speeds,0.3560,0.4720,0.6220,Hong Kong
+speeds_crash,0.3220,0.4000,0.6440,Hong Kong
+turn_126_21,0.0620,0.3840,0.0900,Hong Kong
+turn_daily,0.0700,0.4040,0.0960,Hong Kong
+present_crash,0.0600,0.2560,0.1120,Hong Kong
+two_key,0.2240,0.4780,0.3120,Hong Kong
+vote,0.1700,0.3200,0.3420,Hong Kong
+ten_month,0.3760,0.5200,0.5620,Germany
+sma_200,0.4820,0.5780,0.6940,Germany
+sma_50_200,0.2080,0.4400,0.3000,Germany
+ema_10_50,0.2120,0.2560,0.4640,Germany
+ema_20_100,0.2300,0.3320,0.4900,Germany
+ema_50_200,0.1780,0.3800,0.2780,Germany
+macd,0.0140,0.0420,0.1760,Germany
+kama,0.2680,0.3660,0.5480,Germany
+vidya,0.3240,0.3920,0.6640,Germany
+frama,0.0000,0.0160,0.0440,Germany
+hma,0.2000,0.2580,0.5420,Germany
+zlema,0.0800,0.1580,0.2920,Germany
+tsmom_12,0.3120,0.4380,0.4880,Germany
+tsmom_multi,0.3480,0.3580,0.8840,Germany
+present,0.2780,0.5720,0.3580,Germany
+turn_blend,0.2940,0.3560,0.6520,Germany
+turn_dyn,0.1340,0.3560,0.2100,Germany
+donchian,0.1700,0.1780,0.7560,Germany
+donchian_ens,0.2120,0.2120,0.9860,Germany
+bollinger,0.1540,0.1680,0.7280,Germany
+slope_t,0.3220,0.5960,0.3980,Germany
+efficiency,0.0000,0.0200,0.0000,Germany
+vol_target,0.0220,0.2840,0.0680,Germany
+vol_inverse,0.1580,0.2340,0.4940,Germany
+semi_vol,0.0780,0.3540,0.1640,Germany
+vol_shock,0.0480,0.3760,0.0780,Germany
+hmm2,0.1180,0.2120,0.3180,Germany
+jump_model,0.3480,0.4520,0.5640,Germany
+cusum,0.0860,0.1020,0.6260,Germany
+page_hinkley,0.7280,0.7400,0.9680,Germany
+bocpd,0.3200,0.5040,0.4260,Germany
+kalman,0.4600,0.5920,0.6480,Germany
+hp_filter,0.2860,0.6100,0.3400,Germany
+l1_filter,0.3800,0.6340,0.4620,Germany
+filter_rule,0.1740,0.3820,0.2940,Germany
+high52,0.4200,0.4720,0.7440,Germany
+grossman_zhou,0.3020,0.3280,0.7300,Germany
+divergence,0.0000,0.1920,0.0000,Germany
+parabolic,0.0020,0.5480,0.0020,Germany
+range_bands,0.0000,0.4760,0.0000,Germany
+logit,0.0000,0.0160,0.0000,Germany
+speeds,0.2500,0.3080,0.5780,Germany
+speeds_crash,0.2500,0.2960,0.6220,Germany
+turn_126_21,0.3700,0.7000,0.4360,Germany
+turn_daily,0.0380,0.1860,0.0820,Germany
+present_crash,0.3060,0.4760,0.4580,Germany
+two_key,0.3100,0.4740,0.4700,Germany
+vote,0.3160,0.4280,0.5600,Germany
+ten_month,0.6000,0.6380,0.8580,Singapore
+sma_200,0.6320,0.7140,0.7880,Singapore
+sma_50_200,0.6060,0.6980,0.7920,Singapore
+ema_10_50,0.8200,0.8840,0.9000,Singapore
+ema_20_100,0.7040,0.7760,0.8440,Singapore
+ema_50_200,0.3400,0.4800,0.5100,Singapore
+macd,0.4580,0.5120,0.8120,Singapore
+kama,0.7240,0.7680,0.8980,Singapore
+vidya,0.7660,0.8380,0.8520,Singapore
+frama,0.7320,0.7640,0.9340,Singapore
+hma,0.3560,0.4720,0.6180,Singapore
+zlema,0.3540,0.4700,0.5980,Singapore
+tsmom_12,0.4020,0.4460,0.7700,Singapore
+tsmom_multi,0.5820,0.5960,0.9380,Singapore
+present,0.6160,0.8440,0.6640,Singapore
+turn_blend,0.5180,0.5440,0.8800,Singapore
+turn_dyn,0.5220,0.7320,0.6140,Singapore
+donchian,0.7120,0.7180,0.9780,Singapore
+donchian_ens,0.6480,0.6480,1.0000,Singapore
+bollinger,0.6420,0.7240,0.8200,Singapore
+slope_t,0.3420,0.4520,0.5600,Singapore
+efficiency,0.0000,0.5320,0.0000,Singapore
+vol_target,0.0200,0.3220,0.0600,Singapore
+vol_inverse,0.1040,0.2820,0.3140,Singapore
+semi_vol,0.0640,0.4540,0.1200,Singapore
+vol_shock,0.0280,0.3820,0.0380,Singapore
+hmm2,0.0160,0.1760,0.0440,Singapore
+jump_model,0.5800,0.6080,0.8660,Singapore
+cusum,0.7580,0.7800,0.9620,Singapore
+page_hinkley,0.6520,0.7240,0.8380,Singapore
+bocpd,0.4040,0.6900,0.4660,Singapore
+kalman,0.6160,0.8180,0.6600,Singapore
+hp_filter,0.4220,0.6940,0.4960,Singapore
+l1_filter,0.3740,0.5380,0.5400,Singapore
+filter_rule,0.4220,0.7600,0.4600,Singapore
+high52,0.3840,0.4220,0.7460,Singapore
+grossman_zhou,0.3900,0.4400,0.7600,Singapore
+divergence,0.0000,0.0080,0.0000,Singapore
+parabolic,0.0000,0.0040,0.0000,Singapore
+range_bands,0.0000,0.0300,0.0000,Singapore
+logit,0.0000,0.1180,0.0000,Singapore
+speeds,0.7100,0.7480,0.9140,Singapore
+speeds_crash,0.5720,0.6000,0.8760,Singapore
+turn_126_21,0.5600,0.8400,0.6000,Singapore
+turn_daily,0.2580,0.5280,0.2980,Singapore
+present_crash,0.5440,0.6960,0.6820,Singapore
+two_key,0.6860,0.8500,0.7500,Singapore
+vote,0.6920,0.7900,0.8160,Singapore
+ten_month,0.4860,0.5960,0.6900,France
+sma_200,0.3460,0.4560,0.5840,France
+sma_50_200,0.2780,0.5520,0.3560,France
+ema_10_50,0.1340,0.1740,0.4280,France
+ema_20_100,0.5980,0.6760,0.7820,France
+ema_50_200,0.1700,0.3600,0.2480,France
+macd,0.0020,0.0060,0.1020,France
+kama,0.0840,0.0940,0.4760,France
+vidya,0.2140,0.3020,0.4180,France
+frama,0.0000,0.0000,0.0080,France
+hma,0.0380,0.0540,0.3700,France
+zlema,0.0060,0.0220,0.1380,France
+tsmom_12,0.4220,0.5560,0.5900,France
+tsmom_multi,0.2020,0.2140,0.8440,France
+present,0.2940,0.6460,0.3400,France
+turn_blend,0.2600,0.3120,0.6360,France
+turn_dyn,0.0760,0.1060,0.2380,France
+donchian,0.0320,0.0340,0.5080,France
+donchian_ens,0.0660,0.0660,0.8880,France
+bollinger,0.1580,0.1580,0.7040,France
+slope_t,0.3440,0.5800,0.4480,France
+efficiency,0.0000,0.0020,0.0000,France
+vol_target,0.0180,0.2460,0.0400,France
+vol_inverse,0.0200,0.0520,0.1180,France
+semi_vol,0.0300,0.2120,0.0840,France
+vol_shock,0.0080,0.2260,0.0100,France
+hmm2,0.0620,0.1800,0.1280,France
+jump_model,0.2420,0.3580,0.4280,France
+cusum,0.2120,0.2200,0.8020,France
+page_hinkley,0.5440,0.5780,0.8960,France
+bocpd,0.0440,0.1240,0.1980,France
+kalman,0.4600,0.5920,0.6160,France
+hp_filter,0.1580,0.3980,0.1940,France
+l1_filter,0.3840,0.5260,0.5920,France
+filter_rule,0.0820,0.3940,0.1160,France
+high52,0.3800,0.4460,0.6660,France
+grossman_zhou,0.2520,0.2920,0.6560,France
+divergence,0.0100,0.3580,0.0120,France
+parabolic,0.0000,0.2860,0.0000,France
+range_bands,0.0000,0.5220,0.0000,France
+logit,0.0040,0.1320,0.0080,France
+speeds,0.3000,0.3480,0.6680,France
+speeds_crash,0.3300,0.3620,0.7580,France
+turn_126_21,0.4020,0.6660,0.4900,France
+turn_daily,0.0740,0.2280,0.1380,France
+present_crash,0.3680,0.6300,0.4820,France
+two_key,0.5820,0.7760,0.6600,France
+vote,0.5920,0.6940,0.7700,France
+ten_month,0.2500,0.3760,0.4280,Switzerland
+sma_200,0.1320,0.2260,0.2800,Switzerland
+sma_50_200,0.2240,0.4300,0.2960,Switzerland
+ema_10_50,0.1040,0.1340,0.4280,Switzerland
+ema_20_100,0.1100,0.1780,0.2760,Switzerland
+ema_50_200,0.1880,0.4100,0.2520,Switzerland
+macd,0.0000,0.0000,0.0280,Switzerland
+kama,0.0660,0.0760,0.4720,Switzerland
+vidya,0.1240,0.1880,0.2860,Switzerland
+frama,0.0000,0.0000,0.0260,Switzerland
+hma,0.0060,0.0080,0.2480,Switzerland
+zlema,0.0060,0.0060,0.2400,Switzerland
+tsmom_12,0.1780,0.3260,0.2980,Switzerland
+tsmom_multi,0.0480,0.0520,0.5360,Switzerland
+present,0.2240,0.5960,0.2600,Switzerland
+turn_blend,0.1620,0.1780,0.5940,Switzerland
+turn_dyn,0.1240,0.3320,0.1720,Switzerland
+donchian,0.0020,0.0020,0.2000,Switzerland
+donchian_ens,0.0180,0.0180,0.6760,Switzerland
+bollinger,0.0280,0.0280,0.4320,Switzerland
+slope_t,0.2980,0.6380,0.3760,Switzerland
+efficiency,0.0000,0.0000,0.0000,Switzerland
+vol_target,0.0500,0.1900,0.1160,Switzerland
+vol_inverse,0.0680,0.1100,0.3780,Switzerland
+semi_vol,0.0420,0.1380,0.1520,Switzerland
+vol_shock,0.0060,0.0520,0.0120,Switzerland
+hmm2,0.0480,0.0980,0.1840,Switzerland
+jump_model,0.0460,0.1100,0.1940,Switzerland
+cusum,0.1100,0.1300,0.4820,Switzerland
+page_hinkley,0.2280,0.2860,0.6040,Switzerland
+bocpd,0.1220,0.2360,0.2220,Switzerland
+kalman,0.1500,0.2180,0.2820,Switzerland
+hp_filter,0.3140,0.7260,0.3360,Switzerland
+l1_filter,0.4240,0.6140,0.5180,Switzerland
+filter_rule,0.3280,0.8520,0.3480,Switzerland
+high52,0.3580,0.3960,0.6900,Switzerland
+grossman_zhou,0.1260,0.1620,0.4720,Switzerland
+divergence,0.0000,0.0720,0.0020,Switzerland
+parabolic,0.0180,0.2500,0.0300,Switzerland
+range_bands,0.0000,0.1620,0.0000,Switzerland
+logit,0.0040,0.0220,0.0080,Switzerland
+speeds,0.1800,0.2020,0.5740,Switzerland
+speeds_crash,0.1300,0.1440,0.5100,Switzerland
+turn_126_21,0.2280,0.4360,0.3380,Switzerland
+turn_daily,0.0040,0.0640,0.0240,Switzerland
+present_crash,0.1980,0.3560,0.3180,Switzerland
+two_key,0.1300,0.2600,0.2800,Switzerland
+vote,0.2100,0.2980,0.4180,Switzerland
+ten_month,0.6180,0.7140,0.7460,Belgium
+sma_200,0.4460,0.5300,0.6600,Belgium
+sma_50_200,0.5220,0.7000,0.6080,Belgium
+ema_10_50,0.3460,0.3720,0.7200,Belgium
+ema_20_100,0.4840,0.5260,0.7580,Belgium
+ema_50_200,0.2480,0.4040,0.3680,Belgium
+macd,0.0220,0.0320,0.1880,Belgium
+kama,0.2140,0.2820,0.5840,Belgium
+vidya,0.4040,0.4700,0.6320,Belgium
+frama,0.0900,0.1140,0.4280,Belgium
+hma,0.3080,0.3340,0.7720,Belgium
+zlema,0.0480,0.0760,0.3500,Belgium
+tsmom_12,0.4100,0.4960,0.6200,Belgium
+tsmom_multi,0.2780,0.2820,0.8180,Belgium
+present,0.5440,0.8100,0.5840,Belgium
+turn_blend,0.4460,0.4680,0.7960,Belgium
+turn_dyn,0.3960,0.4800,0.5820,Belgium
+donchian,0.2820,0.2820,0.9060,Belgium
+donchian_ens,0.2040,0.2060,0.9380,Belgium
+bollinger,0.0600,0.0800,0.4640,Belgium
+slope_t,0.6140,0.7460,0.7200,Belgium
+efficiency,0.0000,0.0020,0.0000,Belgium
+vol_target,0.3200,0.4160,0.6000,Belgium
+vol_inverse,0.2980,0.3120,0.8120,Belgium
+semi_vol,0.3100,0.3620,0.6760,Belgium
+vol_shock,0.0560,0.1840,0.1180,Belgium
+hmm2,0.2700,0.3040,0.6260,Belgium
+jump_model,0.4880,0.5600,0.7160,Belgium
+cusum,0.3320,0.3460,0.7820,Belgium
+page_hinkley,0.4360,0.4640,0.7620,Belgium
+bocpd,0.3480,0.4560,0.5420,Belgium
+kalman,0.5580,0.6760,0.7040,Belgium
+hp_filter,0.4080,0.6620,0.4500,Belgium
+l1_filter,0.4060,0.5420,0.5040,Belgium
+filter_rule,0.2100,0.5340,0.2920,Belgium
+high52,0.2880,0.3380,0.5820,Belgium
+grossman_zhou,0.2680,0.3100,0.6500,Belgium
+divergence,0.0000,0.0020,0.0000,Belgium
+parabolic,0.0000,0.3740,0.0000,Belgium
+range_bands,0.0020,0.3740,0.0020,Belgium
+logit,0.0000,0.1220,0.0000,Belgium
+speeds,0.4040,0.4460,0.7280,Belgium
+speeds_crash,0.3780,0.4000,0.8120,Belgium
+turn_126_21,0.5760,0.8280,0.5940,Belgium
+turn_daily,0.3840,0.6000,0.5140,Belgium
+present_crash,0.4720,0.5500,0.6820,Belgium
+two_key,0.3440,0.4840,0.4780,Belgium
+vote,0.4980,0.5620,0.7640,Belgium
+ten_month,0.6800,0.7680,0.8320,Indonesia
+sma_200,0.5700,0.7740,0.6500,Indonesia
+sma_50_200,0.6240,0.8220,0.7160,Indonesia
+ema_10_50,0.9520,0.9600,0.9840,Indonesia
+ema_20_100,0.7580,0.8240,0.8800,Indonesia
+ema_50_200,0.4940,0.7400,0.5860,Indonesia
+macd,0.3500,0.4880,0.6120,Indonesia
+kama,0.9420,0.9520,0.9880,Indonesia
+vidya,0.4780,0.6860,0.5780,Indonesia
+frama,0.6920,0.8040,0.8080,Indonesia
+hma,0.9540,0.9740,0.9700,Indonesia
+zlema,0.9840,0.9840,1.0000,Indonesia
+tsmom_12,0.3880,0.4880,0.6580,Indonesia
+tsmom_multi,0.7960,0.7980,0.9880,Indonesia
+present,0.5460,0.9520,0.5580,Indonesia
+turn_blend,0.8180,0.8320,0.9800,Indonesia
+turn_dyn,0.7640,0.7920,0.9480,Indonesia
+donchian,0.9280,0.9280,0.9980,Indonesia
+donchian_ens,0.8000,0.8000,1.0000,Indonesia
+bollinger,0.9100,0.9100,1.0000,Indonesia
+slope_t,0.3580,0.5780,0.4960,Indonesia
+efficiency,0.0000,0.2120,0.0000,Indonesia
+vol_target,0.3040,0.8080,0.3480,Indonesia
+vol_inverse,0.6820,0.7720,0.8640,Indonesia
+semi_vol,0.6360,0.9180,0.6860,Indonesia
+vol_shock,0.2580,0.9260,0.2600,Indonesia
+hmm2,0.2260,0.3740,0.4580,Indonesia
+jump_model,0.4740,0.5740,0.7300,Indonesia
+cusum,0.5740,0.5900,0.9120,Indonesia
+page_hinkley,0.5300,0.7140,0.6860,Indonesia
+bocpd,0.8880,0.9760,0.9000,Indonesia
+kalman,0.9860,0.9920,0.9920,Indonesia
+hp_filter,0.3660,0.7100,0.4300,Indonesia
+l1_filter,0.6520,0.8120,0.7520,Indonesia
+filter_rule,0.5180,0.7440,0.6160,Indonesia
+high52,0.6240,0.6360,0.9500,Indonesia
+grossman_zhou,0.6620,0.6740,0.9620,Indonesia
+divergence,0.0000,0.0100,0.0000,Indonesia
+parabolic,0.0000,0.6020,0.0000,Indonesia
+range_bands,0.0000,0.0000,0.0000,Indonesia
+logit,0.0420,0.2880,0.0520,Indonesia
+speeds,0.8600,0.8740,0.9720,Indonesia
+speeds_crash,0.9100,0.9220,0.9800,Indonesia
+turn_126_21,0.7040,0.9480,0.7240,Indonesia
+turn_daily,0.3240,0.9680,0.3280,Indonesia
+present_crash,0.6800,0.9460,0.6900,Indonesia
+two_key,0.7180,0.8280,0.8160,Indonesia
+vote,0.8020,0.8760,0.8800,Indonesia
+ten_month,0.2860,0.3860,0.5640,Mexico
+sma_200,0.1940,0.3060,0.3640,Mexico
+sma_50_200,0.1200,0.2080,0.3060,Mexico
+ema_10_50,0.4240,0.4560,0.8100,Mexico
+ema_20_100,0.1180,0.1700,0.4040,Mexico
+ema_50_200,0.0960,0.1680,0.3140,Mexico
+macd,0.0720,0.1100,0.3620,Mexico
+kama,0.3720,0.4040,0.7440,Mexico
+vidya,0.2000,0.2500,0.5380,Mexico
+frama,0.2960,0.3120,0.8040,Mexico
+hma,0.5520,0.6480,0.7460,Mexico
+zlema,0.5960,0.6220,0.8880,Mexico
+tsmom_12,0.2280,0.2540,0.6100,Mexico
+tsmom_multi,0.3140,0.3320,0.8520,Mexico
+present,0.4620,0.6360,0.6560,Mexico
+turn_blend,0.3720,0.3920,0.8540,Mexico
+turn_dyn,0.1920,0.2100,0.7800,Mexico
+donchian,0.2300,0.2360,0.9300,Mexico
+donchian_ens,0.2380,0.2380,0.9880,Mexico
+bollinger,0.3680,0.3920,0.8020,Mexico
+slope_t,0.1300,0.2580,0.2940,Mexico
+efficiency,0.0000,0.0000,0.0000,Mexico
+vol_target,0.0400,0.5300,0.0680,Mexico
+vol_inverse,0.0960,0.2020,0.2460,Mexico
+semi_vol,0.0320,0.4740,0.0740,Mexico
+vol_shock,0.2060,0.7580,0.2080,Mexico
+hmm2,0.0440,0.0980,0.1660,Mexico
+jump_model,0.0640,0.1360,0.2220,Mexico
+cusum,0.2800,0.3060,0.7240,Mexico
+page_hinkley,0.5600,0.5840,0.8740,Mexico
+bocpd,0.1640,0.2360,0.3740,Mexico
+kalman,0.4740,0.5040,0.8180,Mexico
+hp_filter,0.1800,0.3400,0.3380,Mexico
+l1_filter,0.1320,0.1960,0.3500,Mexico
+filter_rule,0.0600,0.2040,0.1600,Mexico
+high52,0.3220,0.3360,0.7640,Mexico
+grossman_zhou,0.1540,0.1620,0.8000,Mexico
+divergence,0.0000,0.0820,0.0000,Mexico
+parabolic,0.0000,0.3140,0.0000,Mexico
+range_bands,0.0020,0.5400,0.0020,Mexico
+logit,0.0020,0.2820,0.0020,Mexico
+speeds,0.2700,0.2900,0.7440,Mexico
+speeds_crash,0.2780,0.2980,0.7720,Mexico
+turn_126_21,0.1340,0.2500,0.3080,Mexico
+turn_daily,0.0380,0.1340,0.1600,Mexico
+present_crash,0.3320,0.4540,0.5780,Mexico
+two_key,0.0880,0.1380,0.3260,Mexico
+vote,0.1040,0.1320,0.3700,Mexico
+ten_month,0.6240,0.6780,0.8080,Netherlands
+sma_200,0.3340,0.3820,0.6040,Netherlands
+sma_50_200,0.3120,0.5220,0.3960,Netherlands
+ema_10_50,0.1700,0.1960,0.6200,Netherlands
+ema_20_100,0.5560,0.5940,0.8100,Netherlands
+ema_50_200,0.3660,0.5420,0.4680,Netherlands
+macd,0.0360,0.0460,0.3760,Netherlands
+kama,0.2140,0.2380,0.6760,Netherlands
+vidya,0.3620,0.3860,0.7480,Netherlands
+frama,0.0040,0.0160,0.1060,Netherlands
+hma,0.0560,0.0980,0.3060,Netherlands
+zlema,0.0140,0.0320,0.2500,Netherlands
+tsmom_12,0.5300,0.6100,0.6920,Netherlands
+tsmom_multi,0.3120,0.3180,0.8400,Netherlands
+present,0.4980,0.6900,0.5900,Netherlands
+turn_blend,0.3780,0.4060,0.7760,Netherlands
+turn_dyn,0.4320,0.5620,0.5880,Netherlands
+donchian,0.1440,0.1460,0.8120,Netherlands
+donchian_ens,0.1720,0.1720,0.9740,Netherlands
+bollinger,0.0560,0.0700,0.4580,Netherlands
+slope_t,0.5980,0.6880,0.7260,Netherlands
+efficiency,0.0000,0.0320,0.0000,Netherlands
+vol_target,0.1140,0.2580,0.3640,Netherlands
+vol_inverse,0.1120,0.1520,0.5800,Netherlands
+semi_vol,0.1380,0.2580,0.4500,Netherlands
+vol_shock,0.0120,0.1240,0.0420,Netherlands
+hmm2,0.1200,0.1540,0.6080,Netherlands
+jump_model,0.3560,0.3820,0.7660,Netherlands
+cusum,0.2560,0.2620,0.8340,Netherlands
+page_hinkley,0.1080,0.1340,0.3520,Netherlands
+bocpd,0.2680,0.3480,0.5360,Netherlands
+kalman,0.5000,0.5580,0.7260,Netherlands
+hp_filter,0.3800,0.5760,0.4620,Netherlands
+l1_filter,0.2760,0.4160,0.4380,Netherlands
+filter_rule,0.4640,0.6640,0.5660,Netherlands
+high52,0.3840,0.4080,0.7540,Netherlands
+grossman_zhou,0.3940,0.4140,0.8300,Netherlands
+divergence,0.0000,0.0120,0.0000,Netherlands
+parabolic,0.0000,0.2800,0.0000,Netherlands
+range_bands,0.0000,0.0320,0.0000,Netherlands
+logit,0.0200,0.5220,0.0320,Netherlands
+speeds,0.4280,0.4500,0.8540,Netherlands
+speeds_crash,0.3520,0.3620,0.8600,Netherlands
+turn_126_21,0.5240,0.7600,0.5880,Netherlands
+turn_daily,0.4660,0.7060,0.5240,Netherlands
+present_crash,0.4540,0.5360,0.6960,Netherlands
+two_key,0.6420,0.7000,0.8060,Netherlands
+vote,0.5020,0.5460,0.7480,Netherlands
+ten_month,0.2800,0.3500,0.5440,Austria
+sma_200,0.2940,0.3600,0.5440,Austria
+sma_50_200,0.0960,0.1640,0.2420,Austria
+ema_10_50,0.7340,0.8080,0.8180,Austria
+ema_20_100,0.4460,0.5160,0.6920,Austria
+ema_50_200,0.2160,0.3060,0.4480,Austria
+macd,0.0360,0.0760,0.3120,Austria
+kama,0.5940,0.6180,0.8340,Austria
+vidya,0.4640,0.4980,0.7500,Austria
+frama,0.1920,0.2560,0.5840,Austria
+hma,0.5560,0.5700,0.8960,Austria
+zlema,0.4520,0.4860,0.7900,Austria
+tsmom_12,0.3860,0.4240,0.7420,Austria
+tsmom_multi,0.5140,0.5260,0.8680,Austria
+present,0.4840,0.7340,0.5280,Austria
+turn_blend,0.3580,0.4100,0.6540,Austria
+turn_dyn,0.3520,0.5700,0.4240,Austria
+donchian,0.5660,0.5700,0.9300,Austria
+donchian_ens,0.4200,0.4200,0.9920,Austria
+bollinger,0.3420,0.3760,0.6800,Austria
+slope_t,0.0660,0.1420,0.1880,Austria
+efficiency,0.0000,0.0700,0.0000,Austria
+vol_target,0.2500,0.4500,0.3900,Austria
+vol_inverse,0.3680,0.4120,0.7120,Austria
+semi_vol,0.2880,0.4520,0.4920,Austria
+vol_shock,0.2120,0.5560,0.2380,Austria
+hmm2,0.2260,0.3360,0.4620,Austria
+jump_model,0.2780,0.3920,0.4720,Austria
+cusum,0.2640,0.2840,0.6920,Austria
+page_hinkley,0.4560,0.4860,0.7840,Austria
+bocpd,0.4440,0.5940,0.5700,Austria
+kalman,0.6040,0.6720,0.7440,Austria
+hp_filter,0.0580,0.1160,0.1620,Austria
+l1_filter,0.2840,0.3500,0.5400,Austria
+filter_rule,0.2960,0.6340,0.3580,Austria
+high52,0.3020,0.3220,0.7200,Austria
+grossman_zhou,0.3000,0.3340,0.7460,Austria
+divergence,0.0000,0.0140,0.0000,Austria
+parabolic,0.0000,0.3180,0.0000,Austria
+range_bands,0.0000,0.0600,0.0000,Austria
+logit,0.0140,0.1440,0.0300,Austria
+speeds,0.4300,0.4620,0.7520,Austria
+speeds_crash,0.4300,0.4560,0.7780,Austria
+turn_126_21,0.3280,0.5520,0.4000,Austria
+turn_daily,0.4520,0.7080,0.5080,Austria
+present_crash,0.4040,0.5380,0.5440,Austria
+two_key,0.5660,0.6700,0.6980,Austria
+vote,0.5420,0.6020,0.7300,Austria
+ten_month,0.3020,0.4300,0.4760,Spain
+sma_200,0.3080,0.4540,0.4760,Spain
+sma_50_200,0.2320,0.4980,0.3080,Spain
+ema_10_50,0.1580,0.3000,0.3660,Spain
+ema_20_100,0.1160,0.2280,0.2400,Spain
+ema_50_200,0.3100,0.5440,0.4040,Spain
+macd,0.0100,0.0520,0.0700,Spain
+kama,0.1340,0.2380,0.3720,Spain
+vidya,0.4160,0.4980,0.6380,Spain
+frama,0.0000,0.0060,0.0060,Spain
+hma,0.3720,0.4860,0.6140,Spain
+zlema,0.1300,0.2380,0.3420,Spain
+tsmom_12,0.4080,0.5200,0.5960,Spain
+tsmom_multi,0.1780,0.2260,0.6080,Spain
+present,0.2560,0.5720,0.3240,Spain
+turn_blend,0.3240,0.4020,0.6540,Spain
+turn_dyn,0.2180,0.4280,0.3460,Spain
+donchian,0.2420,0.2520,0.7860,Spain
+donchian_ens,0.2380,0.2460,0.8680,Spain
+bollinger,0.2200,0.2900,0.5260,Spain
+slope_t,0.3860,0.6640,0.4540,Spain
+efficiency,0.0000,0.0900,0.0000,Spain
+vol_target,0.0100,0.1300,0.0240,Spain
+vol_inverse,0.0220,0.1060,0.1340,Spain
+semi_vol,0.0180,0.1660,0.0420,Spain
+vol_shock,0.0000,0.0440,0.0000,Spain
+hmm2,0.0800,0.1240,0.2600,Spain
+jump_model,0.0740,0.1620,0.2620,Spain
+cusum,0.1260,0.1760,0.4480,Spain
+page_hinkley,0.2240,0.2440,0.6880,Spain
+bocpd,0.0880,0.2160,0.2060,Spain
+kalman,0.2340,0.3680,0.3880,Spain
+hp_filter,0.0800,0.2820,0.1320,Spain
+l1_filter,0.1400,0.2800,0.2720,Spain
+filter_rule,0.0460,0.2520,0.0860,Spain
+high52,0.2140,0.2740,0.4520,Spain
+grossman_zhou,0.2160,0.2840,0.5500,Spain
+divergence,0.0100,0.1500,0.0200,Spain
+parabolic,0.0020,0.4180,0.0020,Spain
+range_bands,0.0040,0.3140,0.0040,Spain
+logit,0.0000,0.1060,0.0000,Spain
+speeds,0.2820,0.4000,0.5560,Spain
+speeds_crash,0.3320,0.3960,0.6680,Spain
+turn_126_21,0.1700,0.4120,0.2300,Spain
+turn_daily,0.1280,0.3600,0.1820,Spain
+present_crash,0.2260,0.4180,0.3940,Spain
+two_key,0.0560,0.1880,0.1400,Spain
+vote,0.2580,0.3760,0.4060,Spain
+ten_month,0.4020,0.5460,0.5680,Israel
+sma_200,0.4080,0.5280,0.5840,Israel
+sma_50_200,0.2200,0.3300,0.4840,Israel
+ema_10_50,0.2460,0.2660,0.6580,Israel
+ema_20_100,0.1580,0.2180,0.3440,Israel
+ema_50_200,0.2840,0.4760,0.4100,Israel
+macd,0.1700,0.2000,0.6820,Israel
+kama,0.2420,0.2700,0.7040,Israel
+vidya,0.7560,0.8140,0.8740,Israel
+frama,0.0840,0.1040,0.5440,Israel
+hma,0.4140,0.4640,0.7880,Israel
+zlema,0.2700,0.3140,0.6860,Israel
+tsmom_12,0.2060,0.3020,0.4420,Israel
+tsmom_multi,0.6000,0.6040,0.9840,Israel
+present,0.2560,0.5060,0.3160,Israel
+turn_blend,0.2100,0.2700,0.5940,Israel
+turn_dyn,0.1260,0.1920,0.4060,Israel
+donchian,0.4060,0.4140,0.9260,Israel
+donchian_ens,0.1880,0.1880,0.9800,Israel
+bollinger,0.4460,0.4780,0.7920,Israel
+slope_t,0.2700,0.3680,0.5520,Israel
+efficiency,0.0000,0.1080,0.0000,Israel
+vol_target,0.0000,0.2920,0.0000,Israel
+vol_inverse,0.0680,0.2820,0.1400,Israel
+semi_vol,0.0140,0.3380,0.0340,Israel
+vol_shock,0.0020,0.2120,0.0040,Israel
+hmm2,0.0140,0.0520,0.0620,Israel
+jump_model,0.1460,0.2640,0.2980,Israel
+cusum,0.1780,0.1940,0.6740,Israel
+page_hinkley,0.2100,0.2200,0.7360,Israel
+bocpd,0.4400,0.5920,0.5860,Israel
+kalman,0.3960,0.5940,0.5160,Israel
+hp_filter,0.1520,0.2600,0.3220,Israel
+l1_filter,0.1260,0.1920,0.2680,Israel
+filter_rule,0.1280,0.2320,0.3020,Israel
+high52,0.3940,0.4100,0.8300,Israel
+grossman_zhou,0.3280,0.3740,0.7040,Israel
+divergence,0.0080,0.2100,0.0180,Israel
+parabolic,0.0000,0.0080,0.0000,Israel
+range_bands,0.0040,0.3320,0.0040,Israel
+logit,0.0000,0.0660,0.0000,Israel
+speeds,0.4320,0.4960,0.6820,Israel
+speeds_crash,0.5540,0.5800,0.8440,Israel
+turn_126_21,0.2480,0.4540,0.3300,Israel
+turn_daily,0.2760,0.6900,0.2900,Israel
+present_crash,0.2600,0.4820,0.3620,Israel
+two_key,0.1600,0.2740,0.2660,Israel
+vote,0.3740,0.5280,0.5160,Israel
+ten_month,0.8160,0.8500,0.9320,Malaysia
+sma_200,0.8100,0.8480,0.9220,Malaysia
+sma_50_200,0.6580,0.7100,0.8500,Malaysia
+ema_10_50,0.8480,0.8520,0.9720,Malaysia
+ema_20_100,0.7500,0.7740,0.9180,Malaysia
+ema_50_200,0.6860,0.7360,0.8540,Malaysia
+macd,0.1380,0.3660,0.2500,Malaysia
+kama,0.9440,0.9820,0.9540,Malaysia
+vidya,0.6800,0.7280,0.8340,Malaysia
+frama,0.9040,0.9460,0.9440,Malaysia
+hma,0.9020,0.9340,0.9480,Malaysia
+zlema,0.9120,0.9520,0.9440,Malaysia
+tsmom_12,0.6120,0.6360,0.8800,Malaysia
+tsmom_multi,0.7860,0.7860,0.9920,Malaysia
+present,0.7940,0.9100,0.8300,Malaysia
+turn_blend,0.7760,0.7840,0.9780,Malaysia
+turn_dyn,0.7900,0.7940,0.9880,Malaysia
+donchian,0.9080,0.9080,0.9960,Malaysia
+donchian_ens,0.7840,0.7840,1.0000,Malaysia
+bollinger,0.9640,0.9660,0.9960,Malaysia
+slope_t,0.7100,0.7680,0.8740,Malaysia
+efficiency,0.0240,0.2660,0.0240,Malaysia
+vol_target,0.1160,0.4900,0.1800,Malaysia
+vol_inverse,0.3620,0.5760,0.5060,Malaysia
+semi_vol,0.1480,0.5740,0.2280,Malaysia
+vol_shock,0.0120,0.2340,0.0180,Malaysia
+hmm2,0.4960,0.7220,0.5880,Malaysia
+jump_model,0.5180,0.7080,0.6480,Malaysia
+cusum,0.4280,0.4360,0.9040,Malaysia
+page_hinkley,0.8180,0.8580,0.9180,Malaysia
+bocpd,0.9000,0.9540,0.9240,Malaysia
+kalman,0.9060,0.9140,0.9860,Malaysia
+hp_filter,0.7860,0.8920,0.8520,Malaysia
+l1_filter,0.6660,0.7580,0.8120,Malaysia
+filter_rule,0.3980,0.8660,0.4120,Malaysia
+high52,0.6660,0.6800,0.9400,Malaysia
+grossman_zhou,0.7140,0.7260,0.9560,Malaysia
+divergence,0.0000,0.0720,0.0000,Malaysia
+parabolic,0.0000,0.0040,0.0000,Malaysia
+range_bands,0.0000,0.0040,0.0000,Malaysia
+logit,0.0000,0.3960,0.0000,Malaysia
+speeds,0.9020,0.9020,0.9900,Malaysia
+speeds_crash,0.8100,0.8200,0.9520,Malaysia
+turn_126_21,0.8580,0.9740,0.8620,Malaysia
+turn_daily,0.8340,0.9380,0.8500,Malaysia
+present_crash,0.6280,0.7720,0.6880,Malaysia
+two_key,0.7440,0.8180,0.8320,Malaysia
+vote,0.7380,0.7640,0.9060,Malaysia
+ten_month,0.2640,0.5060,0.3800,Brazil
+sma_200,0.3960,0.5480,0.5600,Brazil
+sma_50_200,0.1860,0.4020,0.2760,Brazil
+ema_10_50,0.8100,0.9140,0.8620,Brazil
+ema_20_100,0.5580,0.7380,0.6500,Brazil
+ema_50_200,0.2520,0.5220,0.2880,Brazil
+macd,0.3660,0.6620,0.4660,Brazil
+kama,0.9340,0.9700,0.9520,Brazil
+vidya,0.5460,0.7580,0.6260,Brazil
+frama,0.1640,0.5060,0.2240,Brazil
+hma,0.8460,0.9080,0.9080,Brazil
+zlema,0.9640,0.9840,0.9760,Brazil
+tsmom_12,0.6140,0.7920,0.6920,Brazil
+tsmom_multi,0.7660,0.7680,0.9840,Brazil
+present,0.3760,0.9280,0.3820,Brazil
+turn_blend,0.7860,0.8540,0.8840,Brazil
+turn_dyn,0.3820,0.7060,0.4560,Brazil
+donchian,0.8320,0.8400,0.9740,Brazil
+donchian_ens,0.7700,0.7700,1.0000,Brazil
+bollinger,0.9340,0.9620,0.9620,Brazil
+slope_t,0.3160,0.6960,0.3720,Brazil
+efficiency,0.0000,0.2740,0.0000,Brazil
+vol_target,0.0000,0.5120,0.0000,Brazil
+vol_inverse,0.0440,0.4980,0.0620,Brazil
+semi_vol,0.0100,0.5660,0.0120,Brazil
+vol_shock,0.0080,0.5920,0.0080,Brazil
+hmm2,0.1420,0.6740,0.1540,Brazil
+jump_model,0.4420,0.5940,0.6200,Brazil
+cusum,0.4780,0.5160,0.8180,Brazil
+page_hinkley,0.7220,0.8240,0.8200,Brazil
+bocpd,0.6120,0.8360,0.6780,Brazil
+kalman,0.6880,0.8180,0.7740,Brazil
+hp_filter,0.1000,0.3640,0.1360,Brazil
+l1_filter,0.3540,0.6040,0.4560,Brazil
+filter_rule,0.6320,0.8080,0.7080,Brazil
+high52,0.7680,0.7760,0.9680,Brazil
+grossman_zhou,0.6160,0.6200,0.9680,Brazil
+divergence,0.0000,0.7900,0.0000,Brazil
+parabolic,0.0000,0.0600,0.0000,Brazil
+range_bands,0.0020,0.0860,0.0020,Brazil
+logit,0.0080,0.9600,0.0080,Brazil
+speeds,0.6940,0.7940,0.8080,Brazil
+speeds_crash,0.8620,0.8700,0.9640,Brazil
+turn_126_21,0.3640,0.8640,0.3740,Brazil
+turn_daily,0.3300,0.8800,0.3420,Brazil
+present_crash,0.6840,0.9780,0.6900,Brazil
+two_key,0.5100,0.7460,0.5900,Brazil
+vote,0.6260,0.7560,0.7220,Brazil
+ten_month,0.1400,0.2320,0.3080,South Korea
+sma_200,0.3400,0.4800,0.4760,South Korea
+sma_50_200,0.1800,0.2800,0.3360,South Korea
+ema_10_50,0.3040,0.4140,0.4680,South Korea
+ema_20_100,0.1560,0.2840,0.3380,South Korea
+ema_50_200,0.0980,0.2080,0.2120,South Korea
+macd,0.0280,0.0760,0.1160,South Korea
+kama,0.0060,0.0220,0.0740,South Korea
+vidya,0.3300,0.4920,0.4420,South Korea
+frama,0.0240,0.0600,0.1420,South Korea
+hma,0.0980,0.1500,0.3640,South Korea
+zlema,0.3860,0.4460,0.7600,South Korea
+tsmom_12,0.1700,0.3540,0.2740,South Korea
+tsmom_multi,0.2380,0.2760,0.6800,South Korea
+present,0.0320,0.2060,0.0780,South Korea
+turn_blend,0.1460,0.1920,0.4760,South Korea
+turn_dyn,0.0440,0.0920,0.2000,South Korea
+donchian,0.1220,0.1340,0.7380,South Korea
+donchian_ens,0.1660,0.1680,0.8480,South Korea
+bollinger,0.3260,0.3640,0.6780,South Korea
+slope_t,0.2620,0.4940,0.3520,South Korea
+efficiency,0.0000,0.1380,0.0000,South Korea
+vol_target,0.0000,0.1560,0.0000,South Korea
+vol_inverse,0.0040,0.4220,0.0040,South Korea
+semi_vol,0.0000,0.0980,0.0000,South Korea
+vol_shock,0.0000,0.3780,0.0000,South Korea
+hmm2,0.0160,0.1340,0.0360,South Korea
+jump_model,0.0360,0.1460,0.0600,South Korea
+cusum,0.0160,0.0540,0.1100,South Korea
+page_hinkley,0.1360,0.1800,0.3820,South Korea
+bocpd,0.0120,0.0540,0.0240,South Korea
+kalman,0.2660,0.4420,0.3680,South Korea
+hp_filter,0.0320,0.1080,0.0920,South Korea
+l1_filter,0.0880,0.1780,0.2220,South Korea
+filter_rule,0.0000,0.0080,0.0060,South Korea
+high52,0.3640,0.3980,0.7460,South Korea
+grossman_zhou,0.1860,0.2180,0.5540,South Korea
+divergence,0.0080,0.4800,0.0080,South Korea
+parabolic,0.0000,0.1840,0.0000,South Korea
+range_bands,0.0000,0.0000,0.0000,South Korea
+logit,0.0000,0.0560,0.0000,South Korea
+speeds,0.1860,0.2540,0.5180,South Korea
+speeds_crash,0.1680,0.2320,0.4980,South Korea
+turn_126_21,0.0760,0.2400,0.1540,South Korea
+turn_daily,0.0980,0.5300,0.1120,South Korea
+present_crash,0.0160,0.1240,0.0460,South Korea
+two_key,0.1660,0.3400,0.2460,South Korea
+vote,0.2440,0.3880,0.3780,South Korea
+ten_month,0.7000,0.8520,0.7620,Italy
+sma_200,0.8720,0.9080,0.9280,Italy
+sma_50_200,0.5360,0.7520,0.6020,Italy
+ema_10_50,0.2940,0.4500,0.4320,Italy
+ema_20_100,0.4280,0.6040,0.5360,Italy
+ema_50_200,0.5720,0.7860,0.6260,Italy
+macd,0.1000,0.3480,0.1700,Italy
+kama,0.2880,0.4500,0.4460,Italy
+vidya,0.7080,0.7940,0.7940,Italy
+frama,0.1320,0.4820,0.1760,Italy
+hma,0.6240,0.7180,0.7680,Italy
+zlema,0.1660,0.3780,0.2800,Italy
+tsmom_12,0.5700,0.7440,0.6420,Italy
+tsmom_multi,0.6220,0.6620,0.8780,Italy
+present,0.4420,0.7820,0.4800,Italy
+turn_blend,0.4480,0.5840,0.6400,Italy
+turn_dyn,0.3900,0.6000,0.4900,Italy
+donchian,0.4700,0.5040,0.7940,Italy
+donchian_ens,0.5980,0.6020,0.9820,Italy
+bollinger,0.0760,0.2120,0.1700,Italy
+slope_t,0.2940,0.5180,0.3660,Italy
+efficiency,0.0000,0.5560,0.0000,Italy
+vol_target,0.0200,0.4480,0.0260,Italy
+vol_inverse,0.1180,0.4440,0.1720,Italy
+semi_vol,0.0140,0.4120,0.0260,Italy
+vol_shock,0.0080,0.5200,0.0080,Italy
+hmm2,0.0960,0.2380,0.1800,Italy
+jump_model,0.0260,0.1600,0.0520,Italy
+cusum,0.7800,0.7840,0.9620,Italy
+page_hinkley,0.8220,0.8500,0.9300,Italy
+bocpd,0.1740,0.4640,0.2260,Italy
+kalman,0.5620,0.7140,0.6600,Italy
+hp_filter,0.6100,0.9080,0.6200,Italy
+l1_filter,0.3600,0.6720,0.3840,Italy
+filter_rule,0.5200,0.8900,0.5360,Italy
+high52,0.6400,0.6880,0.8180,Italy
+grossman_zhou,0.5880,0.6560,0.8060,Italy
+divergence,0.0000,0.2760,0.0000,Italy
+parabolic,0.0000,0.2280,0.0000,Italy
+range_bands,0.0000,0.4840,0.0020,Italy
+logit,0.0100,0.3480,0.0100,Italy
+speeds,0.5200,0.6260,0.7020,Italy
+speeds_crash,0.5960,0.6780,0.7800,Italy
+turn_126_21,0.4720,0.8200,0.5120,Italy
+turn_daily,0.2240,0.6300,0.2620,Italy
+present_crash,0.6000,0.8120,0.6700,Italy
+two_key,0.3200,0.5640,0.3840,Italy
+vote,0.5600,0.6900,0.6720,Italy
+ten_month,0.2480,0.3500,0.4380,India
+sma_200,0.2100,0.2900,0.4000,India
+sma_50_200,0.1680,0.2920,0.3200,India
+ema_10_50,0.3760,0.4640,0.6200,India
+ema_20_100,0.2260,0.3300,0.4180,India
+ema_50_200,0.1720,0.3560,0.2620,India
+macd,0.0220,0.0360,0.4380,India
+kama,0.3500,0.3800,0.7920,India
+vidya,0.1520,0.2420,0.3260,India
+frama,0.1580,0.2180,0.5440,India
+hma,0.1780,0.1920,0.7400,India
+zlema,0.3040,0.3260,0.8120,India
+tsmom_12,0.3000,0.4100,0.5700,India
+tsmom_multi,0.4640,0.4660,0.9600,India
+present,0.1780,0.5560,0.2100,India
+turn_blend,0.2040,0.3040,0.4740,India
+turn_dyn,0.0240,0.2060,0.0420,India
+donchian,0.2880,0.2980,0.8140,India
+donchian_ens,0.2460,0.2460,0.9940,India
+bollinger,0.0700,0.1140,0.2980,India
+slope_t,0.1980,0.4120,0.3160,India
+efficiency,0.0000,0.2200,0.0000,India
+vol_target,0.0180,0.3480,0.0260,India
+vol_inverse,0.1640,0.4440,0.2360,India
+semi_vol,0.0840,0.3980,0.1300,India
+vol_shock,0.0240,0.9000,0.0240,India
+hmm2,0.1920,0.3380,0.3480,India
+jump_model,0.1500,0.2020,0.4460,India
+cusum,0.2620,0.2720,0.8780,India
+page_hinkley,0.4120,0.4160,0.9380,India
+bocpd,0.1280,0.2480,0.2100,India
+kalman,0.2400,0.3320,0.4740,India
+hp_filter,0.1440,0.2880,0.2300,India
+l1_filter,0.1900,0.2880,0.3300,India
+filter_rule,0.0720,0.1600,0.2240,India
+high52,0.2600,0.2740,0.7860,India
+grossman_zhou,0.2940,0.3000,0.8520,India
+divergence,0.0000,0.0080,0.0020,India
+parabolic,0.0000,0.3960,0.0000,India
+range_bands,0.0060,0.4160,0.0060,India
+logit,0.0000,0.0740,0.0000,India
+speeds,0.3440,0.3820,0.7060,India
+speeds_crash,0.3940,0.4580,0.6960,India
+turn_126_21,0.2040,0.4400,0.2620,India
+turn_daily,0.2840,0.7200,0.3080,India
+present_crash,0.2700,0.7600,0.2960,India
+two_key,0.1520,0.2820,0.2840,India
+vote,0.1720,0.2440,0.3840,India
+ten_month,0.3980,0.4560,0.7480,Taiwan
+sma_200,0.4720,0.5280,0.7140,Taiwan
+sma_50_200,0.2240,0.3000,0.5040,Taiwan
+ema_10_50,0.6600,0.6800,0.8540,Taiwan
+ema_20_100,0.6120,0.6300,0.8760,Taiwan
+ema_50_200,0.2660,0.3460,0.5120,Taiwan
+macd,0.0360,0.1120,0.1860,Taiwan
+kama,0.3740,0.4580,0.6020,Taiwan
+vidya,0.4480,0.5100,0.7340,Taiwan
+frama,0.0300,0.1000,0.1600,Taiwan
+hma,0.0420,0.1100,0.1940,Taiwan
+zlema,0.1180,0.2020,0.3860,Taiwan
+tsmom_12,0.1640,0.2400,0.3800,Taiwan
+tsmom_multi,0.3700,0.3960,0.8060,Taiwan
+present,0.3040,0.5780,0.4160,Taiwan
+turn_blend,0.3920,0.4160,0.8700,Taiwan
+turn_dyn,0.0860,0.1060,0.5940,Taiwan
+donchian,0.4840,0.4860,0.9480,Taiwan
+donchian_ens,0.2940,0.2960,0.9620,Taiwan
+bollinger,0.5140,0.5240,0.9060,Taiwan
+slope_t,0.1820,0.3200,0.3080,Taiwan
+efficiency,0.0000,0.1940,0.0000,Taiwan
+vol_target,0.0000,0.2400,0.0000,Taiwan
+vol_inverse,0.0560,0.3060,0.0840,Taiwan
+semi_vol,0.0000,0.3720,0.0000,Taiwan
+vol_shock,0.0040,0.2920,0.0060,Taiwan
+hmm2,0.1300,0.2400,0.2580,Taiwan
+jump_model,0.1560,0.2680,0.3240,Taiwan
+cusum,0.0760,0.1120,0.3200,Taiwan
+page_hinkley,0.1900,0.2780,0.4460,Taiwan
+bocpd,0.1620,0.2480,0.3620,Taiwan
+kalman,0.5520,0.6800,0.6760,Taiwan
+hp_filter,0.2740,0.4040,0.4680,Taiwan
+l1_filter,0.2000,0.2700,0.4400,Taiwan
+filter_rule,0.3820,0.5020,0.5480,Taiwan
+high52,0.2800,0.2940,0.7320,Taiwan
+grossman_zhou,0.3460,0.3760,0.7920,Taiwan
+divergence,0.0020,0.3460,0.0020,Taiwan
+parabolic,0.0040,0.6860,0.0040,Taiwan
+range_bands,0.0000,0.0080,0.0000,Taiwan
+logit,0.0000,0.0380,0.0000,Taiwan
+speeds,0.4600,0.4840,0.8580,Taiwan
+speeds_crash,0.3600,0.3940,0.7620,Taiwan
+turn_126_21,0.5140,0.7000,0.6140,Taiwan
+turn_daily,0.3900,0.7480,0.4280,Taiwan
+present_crash,0.2120,0.4240,0.3380,Taiwan
+two_key,0.6200,0.7000,0.7720,Taiwan
+vote,0.6560,0.6760,0.8840,Taiwan
+ten_month,0.5160,0.8020,0.5620,China
+sma_200,0.6020,0.8600,0.6420,China
+sma_50_200,0.4420,0.7100,0.4940,China
+ema_10_50,0.7500,0.9220,0.7780,China
+ema_20_100,0.6680,0.8580,0.7140,China
+ema_50_200,0.2900,0.6780,0.3220,China
+macd,0.4900,0.8020,0.5680,China
+kama,0.2960,0.4780,0.4900,China
+vidya,0.5300,0.7660,0.5860,China
+frama,0.2840,0.5920,0.3720,China
+hma,0.1560,0.3320,0.3580,China
+zlema,0.3120,0.7020,0.3820,China
+tsmom_12,0.2780,0.6980,0.3120,China
+tsmom_multi,0.8340,0.8820,0.9340,China
+present,0.0480,0.6120,0.0540,China
+turn_blend,0.4280,0.6620,0.5580,China
+turn_dyn,0.1220,0.2880,0.2780,China
+donchian,0.8460,0.8540,0.9680,China
+donchian_ens,0.8740,0.8740,1.0000,China
+bollinger,0.7060,0.7820,0.8440,China
+slope_t,0.1880,0.5380,0.2320,China
+efficiency,0.0000,0.0000,0.0000,China
+vol_target,0.0640,0.6100,0.0800,China
+vol_inverse,0.3360,0.6740,0.4100,China
+semi_vol,0.1560,0.7440,0.1820,China
+vol_shock,0.1760,0.8080,0.1860,China
+hmm2,0.2400,0.5120,0.3240,China
+jump_model,0.7040,0.8760,0.7700,China
+cusum,0.6480,0.8140,0.7340,China
+page_hinkley,0.6220,0.6480,0.8980,China
+bocpd,0.6120,0.8880,0.6340,China
+kalman,0.5680,0.9340,0.5740,China
+hp_filter,0.4520,0.8300,0.4820,China
+l1_filter,0.6520,0.8240,0.7300,China
+filter_rule,0.4380,0.6760,0.5600,China
+high52,0.7340,0.7860,0.8780,China
+grossman_zhou,0.8340,0.8440,0.9800,China
+divergence,0.0000,0.1380,0.0000,China
+parabolic,0.0060,0.4560,0.0060,China
+range_bands,0.0000,0.1080,0.0000,China
+logit,0.0000,0.0980,0.0000,China
+speeds,0.6420,0.8140,0.7300,China
+speeds_crash,0.7680,0.8220,0.8980,China
+turn_126_21,0.2260,0.7580,0.2500,China
+turn_daily,0.1020,0.7700,0.1020,China
+present_crash,0.4740,0.7480,0.5420,China
+two_key,0.5560,0.8800,0.5880,China
+vote,0.7960,0.9100,0.8220,China
+ten_month,0.2300,0.4140,0.4120,Turkey
+sma_200,0.2260,0.3520,0.4040,Turkey
+sma_50_200,0.2760,0.5260,0.4080,Turkey
+ema_10_50,0.4260,0.4780,0.6940,Turkey
+ema_20_100,0.1580,0.2740,0.3580,Turkey
+ema_50_200,0.1440,0.3280,0.2720,Turkey
+macd,0.3820,0.5320,0.6100,Turkey
+kama,0.5860,0.6800,0.7720,Turkey
+vidya,0.4060,0.5340,0.6060,Turkey
+frama,0.0880,0.2180,0.2240,Turkey
+hma,0.4520,0.5920,0.6560,Turkey
+zlema,0.4260,0.4720,0.8020,Turkey
+tsmom_12,0.2100,0.3720,0.4260,Turkey
+tsmom_multi,0.4540,0.4740,0.8660,Turkey
+present,0.1500,0.5460,0.1780,Turkey
+turn_blend,0.3180,0.4260,0.5600,Turkey
+turn_dyn,0.0060,0.0100,0.2880,Turkey
+donchian,0.4000,0.4000,0.9820,Turkey
+donchian_ens,0.4400,0.4400,1.0000,Turkey
+bollinger,0.2800,0.3460,0.5980,Turkey
+slope_t,0.1560,0.4820,0.2440,Turkey
+efficiency,0.0000,0.4640,0.0000,Turkey
+vol_target,0.0040,0.7920,0.0040,Turkey
+vol_inverse,0.1600,0.8980,0.1600,Turkey
+semi_vol,0.0020,0.8060,0.0020,Turkey
+vol_shock,0.0080,0.5280,0.0080,Turkey
+hmm2,0.1160,0.7200,0.1260,Turkey
+jump_model,0.0860,0.2160,0.2020,Turkey
+cusum,0.2820,0.3880,0.5660,Turkey
+page_hinkley,0.0760,0.1160,0.3840,Turkey
+bocpd,0.0180,0.0860,0.0640,Turkey
+kalman,0.4580,0.5640,0.6160,Turkey
+hp_filter,0.1200,0.3480,0.1900,Turkey
+l1_filter,0.2360,0.3700,0.4160,Turkey
+filter_rule,0.3900,0.6200,0.5240,Turkey
+high52,0.1840,0.2000,0.6900,Turkey
+grossman_zhou,0.2820,0.3020,0.8100,Turkey
+divergence,0.0320,0.6960,0.0340,Turkey
+parabolic,0.0060,0.5020,0.0060,Turkey
+range_bands,0.0000,0.2460,0.0020,Turkey
+logit,0.0020,0.0700,0.0080,Turkey
+speeds,0.3160,0.3800,0.6780,Turkey
+speeds_crash,0.3640,0.4180,0.7580,Turkey
+turn_126_21,0.2540,0.6540,0.2740,Turkey
+turn_daily,0.1480,0.5680,0.1660,Turkey
+present_crash,0.2020,0.6040,0.2300,Turkey
+two_key,0.2740,0.4380,0.4180,Turkey
+vote,0.3080,0.4340,0.5340,Turkey
+ten_month,0.2900,0.3760,0.4400,New Zealand
+sma_200,0.4660,0.5360,0.6120,New Zealand
+sma_50_200,0.3960,0.4840,0.5340,New Zealand
+ema_10_50,0.5080,0.5240,0.8600,New Zealand
+ema_20_100,0.1740,0.2580,0.2920,New Zealand
+ema_50_200,0.3800,0.5840,0.4420,New Zealand
+macd,0.0500,0.0540,0.6900,New Zealand
+kama,0.4420,0.4540,0.8800,New Zealand
+vidya,0.5160,0.5920,0.6820,New Zealand
+frama,0.2480,0.2580,0.8260,New Zealand
+hma,0.4060,0.4080,0.9180,New Zealand
+zlema,0.3240,0.3280,0.8960,New Zealand
+tsmom_12,0.2820,0.4100,0.4180,New Zealand
+tsmom_multi,0.3580,0.3580,0.8700,New Zealand
+present,0.4120,0.6300,0.4480,New Zealand
+turn_blend,0.3440,0.3800,0.6220,New Zealand
+turn_dyn,0.4120,0.6300,0.4480,New Zealand
+donchian,0.3020,0.3040,0.9360,New Zealand
+donchian_ens,0.1600,0.1600,0.9620,New Zealand
+bollinger,0.4020,0.4060,0.9360,New Zealand
+slope_t,0.4980,0.6860,0.5700,New Zealand
+efficiency,0.0020,0.3720,0.0020,New Zealand
+vol_target,0.2320,0.3880,0.4400,New Zealand
+vol_inverse,0.2980,0.3140,0.7760,New Zealand
+semi_vol,0.3580,0.4540,0.6320,New Zealand
+vol_shock,0.4200,0.8440,0.4340,New Zealand
+hmm2,0.5560,0.5840,0.8080,New Zealand
+jump_model,0.1560,0.2100,0.3400,New Zealand
+cusum,0.1300,0.1520,0.4240,New Zealand
+page_hinkley,0.1360,0.1460,0.5960,New Zealand
+bocpd,0.6180,0.8660,0.6400,New Zealand
+kalman,0.4720,0.6100,0.5700,New Zealand
+hp_filter,0.4060,0.5020,0.5360,New Zealand
+l1_filter,0.1540,0.2120,0.3020,New Zealand
+filter_rule,0.0960,0.1980,0.2240,New Zealand
+high52,0.1440,0.2180,0.2800,New Zealand
+grossman_zhou,0.3440,0.4120,0.5460,New Zealand
+divergence,0.0280,0.1980,0.0740,New Zealand
+parabolic,0.0000,0.0800,0.0000,New Zealand
+range_bands,0.0000,0.0000,0.0000,New Zealand
+logit,0.0160,0.3020,0.0580,New Zealand
+speeds,0.4320,0.4620,0.7080,New Zealand
+speeds_crash,0.4720,0.4920,0.8260,New Zealand
+turn_126_21,0.4180,0.5760,0.4840,New Zealand
+turn_daily,0.4140,0.8840,0.4180,New Zealand
+present_crash,0.6120,0.7460,0.6860,New Zealand
+two_key,0.1300,0.2560,0.2000,New Zealand
+vote,0.4060,0.5340,0.5280,New Zealand
+ten_month,0.2640,0.2840,0.5640,Norway
+sma_200,0.3000,0.3120,0.6160,Norway
+sma_50_200,0.1600,0.2080,0.3020,Norway
+ema_10_50,0.2580,0.2600,0.7240,Norway
+ema_20_100,0.3200,0.3380,0.6740,Norway
+ema_50_200,0.1140,0.1580,0.2680,Norway
+macd,0.0020,0.0360,0.0820,Norway
+kama,0.2460,0.2480,0.6760,Norway
+vidya,0.3360,0.3440,0.6220,Norway
+frama,0.0000,0.0040,0.0180,Norway
+hma,0.0780,0.1120,0.4340,Norway
+zlema,0.0620,0.1240,0.3320,Norway
+tsmom_12,0.3100,0.3320,0.5640,Norway
+tsmom_multi,0.2080,0.2100,0.7300,Norway
+present,0.3540,0.4060,0.4800,Norway
+turn_blend,0.2260,0.2340,0.6160,Norway
+turn_dyn,0.4300,0.5000,0.4940,Norway
+donchian,0.2300,0.2300,0.7700,Norway
+donchian_ens,0.0840,0.0840,0.8300,Norway
+bollinger,0.2500,0.2520,0.8840,Norway
+slope_t,0.3140,0.3620,0.4300,Norway
+efficiency,0.0000,0.2480,0.0000,Norway
+vol_target,0.1800,0.3780,0.2940,Norway
+vol_inverse,0.3120,0.3280,0.6100,Norway
+semi_vol,0.2440,0.3640,0.4320,Norway
+vol_shock,0.2400,0.5740,0.2700,Norway
+hmm2,0.2260,0.2780,0.4660,Norway
+jump_model,0.0780,0.1360,0.1780,Norway
+cusum,0.1080,0.1080,0.8360,Norway
+page_hinkley,0.2000,0.2020,0.8540,Norway
+bocpd,0.2820,0.3720,0.4420,Norway
+kalman,0.4160,0.4300,0.6820,Norway
+hp_filter,0.3400,0.4660,0.4080,Norway
+l1_filter,0.2480,0.2900,0.4920,Norway
+filter_rule,0.1340,0.4000,0.2420,Norway
+high52,0.1860,0.2020,0.5620,Norway
+grossman_zhou,0.2180,0.2260,0.5660,Norway
+divergence,0.0000,0.2160,0.0000,Norway
+parabolic,0.0000,1.0000,0.0000,Norway
+range_bands,0.0000,0.2720,0.0000,Norway
+logit,0.0000,0.2800,0.0000,Norway
+speeds,0.2780,0.2940,0.6620,Norway
+speeds_crash,0.3240,0.3260,0.7420,Norway
+turn_126_21,0.4680,0.5200,0.5720,Norway
+turn_daily,0.1660,0.2660,0.2680,Norway
+present_crash,0.3860,0.4360,0.5040,Norway
+two_key,0.3040,0.3420,0.5320,Norway
+vote,0.4020,0.4100,0.7120,Norway
+ten_month,0.0300,0.0400,0.1520,Sweden
+sma_200,0.0220,0.0300,0.1160,Sweden
+sma_50_200,0.0380,0.0660,0.1280,Sweden
+ema_10_50,0.0000,0.0020,0.0780,Sweden
+ema_20_100,0.0020,0.0040,0.0340,Sweden
+ema_50_200,0.0020,0.0040,0.0040,Sweden
+macd,0.0040,0.0060,0.0280,Sweden
+kama,0.0000,0.0000,0.1560,Sweden
+vidya,0.0060,0.0140,0.1160,Sweden
+frama,0.0000,0.0020,0.0400,Sweden
+hma,0.0160,0.0240,0.2540,Sweden
+zlema,0.0280,0.0360,0.1480,Sweden
+tsmom_12,0.0000,0.0020,0.0280,Sweden
+tsmom_multi,0.0000,0.0000,0.1780,Sweden
+present,0.0000,0.0040,0.0060,Sweden
+turn_blend,0.0000,0.0000,0.0180,Sweden
+turn_dyn,0.0000,0.0100,0.0020,Sweden
+donchian,0.0000,0.0000,0.1520,Sweden
+donchian_ens,0.0000,0.0000,0.3980,Sweden
+bollinger,0.0080,0.0120,0.2600,Sweden
+slope_t,0.0140,0.1220,0.0260,Sweden
+efficiency,0.0000,0.1260,0.0000,Sweden
+vol_target,0.0000,0.0020,0.0000,Sweden
+vol_inverse,0.0000,0.0000,0.0200,Sweden
+semi_vol,0.0000,0.0020,0.0000,Sweden
+vol_shock,0.0100,0.0760,0.0160,Sweden
+hmm2,0.0020,0.0100,0.0200,Sweden
+jump_model,0.0000,0.0060,0.0120,Sweden
+cusum,0.0000,0.0000,0.0040,Sweden
+page_hinkley,0.0100,0.0320,0.0640,Sweden
+bocpd,0.0120,0.0700,0.0240,Sweden
+kalman,0.0000,0.0040,0.0440,Sweden
+hp_filter,0.0040,0.0220,0.0080,Sweden
+l1_filter,0.0320,0.0480,0.1380,Sweden
+filter_rule,0.0140,0.0460,0.0600,Sweden
+high52,0.0020,0.0080,0.0560,Sweden
+grossman_zhou,0.0000,0.0000,0.0000,Sweden
+divergence,0.0200,0.2280,0.0280,Sweden
+parabolic,0.0000,0.2680,0.0000,Sweden
+range_bands,0.0000,0.0340,0.0000,Sweden
+logit,0.0000,0.0420,0.0000,Sweden
+speeds,0.0020,0.0020,0.0760,Sweden
+speeds_crash,0.0020,0.0020,0.1080,Sweden
+turn_126_21,0.0060,0.0280,0.0600,Sweden
+turn_daily,0.0020,0.0020,0.0100,Sweden
+present_crash,0.0020,0.0120,0.0240,Sweden
+two_key,0.0000,0.0000,0.0000,Sweden
+vote,0.0040,0.0080,0.0540,Sweden

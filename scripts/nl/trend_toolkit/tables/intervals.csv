@@ -1,0 +1,769 @@
+tool,measure,kind,est,lo,hi,sim_lo,sim_hi,windows
+ten_month,score,alone,0.4414,0.3596,0.5224,0.3132,0.5695,24
+sma_200,score,alone,0.5301,0.4631,0.5986,0.4241,0.6360,24
+sma_50_200,score,alone,0.3866,0.2975,0.4768,0.2472,0.5261,24
+ema_10_50,score,alone,0.6175,0.5655,0.6636,0.5407,0.6942,24
+ema_20_100,score,alone,0.5046,0.4357,0.5664,0.4022,0.6070,24
+ema_50_200,score,alone,0.3612,0.2829,0.4431,0.2356,0.4867,24
+macd,score,alone,0.6100,0.5638,0.6577,0.5366,0.6835,24
+kama,score,alone,0.6740,0.6359,0.7123,0.6139,0.7341,24
+vidya,score,alone,0.5905,0.5419,0.6399,0.5133,0.6676,24
+frama,score,alone,0.5892,0.5426,0.6342,0.5167,0.6617,24
+hma,score,alone,0.6532,0.6074,0.6967,0.5831,0.7232,24
+zlema,score,alone,0.6998,0.6541,0.7474,0.6264,0.7731,24
+tsmom_12,score,alone,0.4722,0.3822,0.5647,0.3285,0.6160,24
+tsmom_multi,score,alone,0.5966,0.5424,0.6524,0.5101,0.6831,24
+present,score,alone,0.2578,0.1947,0.3247,0.1550,0.3607,24
+turn_blend,score,alone,0.4536,0.3893,0.5156,0.3541,0.5531,24
+turn_dyn,score,alone,0.3626,0.2913,0.4320,0.2517,0.4734,24
+donchian,score,alone,0.8115,0.7791,0.8443,0.7598,0.8632,24
+donchian_ens,score,alone,0.6945,0.6587,0.7301,0.6384,0.7506,24
+bollinger,score,alone,0.7088,0.6684,0.7486,0.6463,0.7713,24
+slope_t,score,alone,0.2956,0.2043,0.3936,0.1477,0.4436,24
+efficiency,score,alone,0.0688,0.0340,0.1104,0.0084,0.1293,24
+vol_target,score,alone,0.2012,0.1536,0.2537,0.1219,0.2805,24
+vol_inverse,score,alone,0.3477,0.2886,0.4125,0.2498,0.4455,24
+semi_vol,score,alone,0.2456,0.1985,0.2974,0.1673,0.3238,24
+vol_shock,score,alone,0.2155,0.1528,0.2811,0.1150,0.3160,24
+hmm2,score,alone,0.4172,0.3399,0.5014,0.2900,0.5444,24
+jump_model,score,alone,0.5317,0.4322,0.6312,0.3756,0.6878,24
+cusum,score,alone,0.6308,0.5510,0.7095,0.5066,0.7550,24
+page_hinkley,score,alone,0.6405,0.5705,0.7035,0.5359,0.7450,24
+bocpd,score,alone,0.5228,0.4571,0.5905,0.4182,0.6273,24
+kalman,score,alone,0.5951,0.5435,0.6483,0.5128,0.6774,24
+hp_filter,score,alone,0.3366,0.2574,0.4177,0.2110,0.4622,24
+l1_filter,score,alone,0.4568,0.3803,0.5316,0.3382,0.5754,24
+filter_rule,score,alone,0.4531,0.4130,0.4934,0.3897,0.5164,24
+high52,score,alone,0.6065,0.5547,0.6593,0.5241,0.6889,24
+grossman_zhou,score,alone,0.4588,0.4121,0.5080,0.3837,0.5338,24
+divergence,score,alone,0.1697,0.1076,0.2431,0.0618,0.2775,24
+parabolic,score,alone,0.0910,0.0368,0.1589,-0.0056,0.1876,24
+range_bands,score,alone,0.0674,0.0491,0.0862,0.0382,0.0965,24
+logit,score,alone,0.0595,0.0385,0.0822,0.0253,0.0937,24
+speeds,score,alone,0.4960,0.4377,0.5541,0.4046,0.5874,24
+speeds_crash,score,alone,0.5758,0.5407,0.6142,0.5184,0.6332,24
+turn_126_21,score,alone,0.2932,0.2338,0.3537,0.1986,0.3878,24
+turn_daily,score,alone,0.2664,0.2053,0.3323,0.1670,0.3658,24
+present_crash,score,alone,0.4050,0.3552,0.4550,0.3266,0.4833,24
+two_key,score,alone,0.4184,0.3562,0.4768,0.3236,0.5132,24
+vote,score,alone,0.5613,0.5001,0.6231,0.4650,0.6577,24
+ten_month,score,minus present,0.1836,0.1302,0.2328,0.1049,0.2622,24
+sma_200,score,minus present,0.2722,0.2202,0.3189,0.1968,0.3477,24
+sma_50_200,score,minus present,0.1288,0.0643,0.1879,0.0339,0.2238,24
+ema_10_50,score,minus present,0.3596,0.3145,0.4024,0.2920,0.4273,24
+ema_20_100,score,minus present,0.2468,0.2015,0.2854,0.1819,0.3117,24
+ema_50_200,score,minus present,0.1033,0.0475,0.1493,0.0251,0.1816,24
+macd,score,minus present,0.3522,0.2634,0.4410,0.2150,0.4894,24
+kama,score,minus present,0.4162,0.3513,0.4808,0.3161,0.5163,24
+vidya,score,minus present,0.3326,0.2934,0.3684,0.2748,0.3904,24
+frama,score,minus present,0.3313,0.2450,0.4126,0.2015,0.4612,24
+hma,score,minus present,0.3953,0.3270,0.4644,0.2891,0.5016,24
+zlema,score,minus present,0.4419,0.3616,0.5264,0.3155,0.5684,24
+tsmom_12,score,minus present,0.2144,0.1775,0.2522,0.1564,0.2724,24
+tsmom_multi,score,minus present,0.3388,0.3049,0.3719,0.2867,0.3908,24
+present,score,minus present,0.0000,0.0000,0.0000,-0.0000,0.0000,24
+turn_blend,score,minus present,0.1958,0.1689,0.2187,0.1571,0.2344,24
+turn_dyn,score,minus present,0.1047,0.0658,0.1459,0.0428,0.1666,24
+donchian,score,minus present,0.5536,0.4968,0.6051,0.4700,0.6373,24
+donchian_ens,score,minus present,0.4366,0.3924,0.4744,0.3734,0.4998,24
+bollinger,score,minus present,0.4510,0.3804,0.5185,0.3449,0.5570,24
+slope_t,score,minus present,0.0378,-0.0471,0.1053,-0.0800,0.1556,24
+efficiency,score,minus present,-0.1890,-0.2516,-0.1268,-0.2848,-0.0932,24
+vol_target,score,minus present,-0.0567,-0.1474,0.0343,-0.1969,0.0836,24
+vol_inverse,score,minus present,0.0898,-0.0056,0.1881,-0.0587,0.2384,24
+semi_vol,score,minus present,-0.0123,-0.1014,0.0775,-0.1502,0.1257,24
+vol_shock,score,minus present,-0.0423,-0.1535,0.0698,-0.2154,0.1307,24
+hmm2,score,minus present,0.1594,0.0465,0.2774,-0.0188,0.3375,24
+jump_model,score,minus present,0.2739,0.1788,0.3761,0.1226,0.4251,24
+cusum,score,minus present,0.3730,0.3108,0.4341,0.2783,0.4677,24
+page_hinkley,score,minus present,0.3826,0.3239,0.4383,0.2945,0.4707,24
+bocpd,score,minus present,0.2649,0.1954,0.3384,0.1553,0.3745,24
+kalman,score,minus present,0.3373,0.2855,0.3865,0.2592,0.4153,24
+hp_filter,score,minus present,0.0787,0.0216,0.1339,-0.0069,0.1644,24
+l1_filter,score,minus present,0.1990,0.1503,0.2434,0.1275,0.2705,24
+filter_rule,score,minus present,0.1952,0.1280,0.2594,0.0944,0.2960,24
+high52,score,minus present,0.3487,0.2916,0.3975,0.2659,0.4314,24
+grossman_zhou,score,minus present,0.2009,0.1342,0.2567,0.1063,0.2955,24
+divergence,score,minus present,-0.0882,-0.2049,0.0363,-0.2747,0.0984,24
+parabolic,score,minus present,-0.1668,-0.2749,-0.0492,-0.3414,0.0077,24
+range_bands,score,minus present,-0.1905,-0.2593,-0.1296,-0.2897,-0.0912,24
+logit,score,minus present,-0.1983,-0.2658,-0.1378,-0.2968,-0.0999,24
+speeds,score,minus present,0.2381,0.1956,0.2717,0.1789,0.2973,24
+speeds_crash,score,minus present,0.3180,0.2622,0.3664,0.2368,0.3991,24
+turn_126_21,score,minus present,0.0354,-0.0264,0.0873,-0.0527,0.1234,24
+turn_daily,score,minus present,0.0086,-0.0266,0.0427,-0.0450,0.0622,24
+present_crash,score,minus present,0.1471,0.0920,0.2100,0.0558,0.2384,24
+two_key,score,minus present,0.1605,0.1205,0.2012,0.0988,0.2223,24
+vote,score,minus present,0.3035,0.2630,0.3391,0.2449,0.3621,24
+ten_month,avoided,alone,0.4301,0.3400,0.5244,0.2853,0.5749,24
+sma_200,avoided,alone,0.5287,0.4518,0.6079,0.4062,0.6513,24
+sma_50_200,avoided,alone,0.3800,0.2846,0.4810,0.2246,0.5353,24
+ema_10_50,avoided,alone,0.6082,0.5281,0.6779,0.4898,0.7266,24
+ema_20_100,avoided,alone,0.4947,0.4253,0.5605,0.3883,0.6011,24
+ema_50_200,avoided,alone,0.3561,0.2661,0.4499,0.2112,0.5010,24
+macd,avoided,alone,0.5977,0.5335,0.6643,0.4949,0.7005,24
+kama,avoided,alone,0.6732,0.6047,0.7421,0.5651,0.7813,24
+vidya,avoided,alone,0.5876,0.5265,0.6474,0.4917,0.6834,24
+frama,avoided,alone,0.5591,0.4845,0.6313,0.4440,0.6743,24
+hma,avoided,alone,0.6440,0.5688,0.7194,0.5249,0.7631,24
+zlema,avoided,alone,0.7108,0.6312,0.7868,0.5887,0.8329,24
+tsmom_12,avoided,alone,0.4741,0.3725,0.5818,0.3095,0.6386,24
+tsmom_multi,avoided,alone,0.5895,0.5184,0.6619,0.4760,0.7030,24
+present,avoided,alone,0.2613,0.1918,0.3364,0.1468,0.3758,24
+turn_blend,avoided,alone,0.4527,0.3812,0.5244,0.3395,0.5659,24
+turn_dyn,avoided,alone,0.3608,0.2873,0.4340,0.2454,0.4762,24
+donchian,avoided,alone,0.8031,0.7495,0.8545,0.7200,0.8861,24
+donchian_ens,avoided,alone,0.6905,0.6376,0.7429,0.6078,0.7732,24
+bollinger,avoided,alone,0.7112,0.6435,0.7765,0.6061,0.8164,24
+slope_t,avoided,alone,0.2961,0.1920,0.4072,0.1267,0.4655,24
+efficiency,avoided,alone,0.0669,0.0125,0.1305,-0.0268,0.1606,24
+vol_target,avoided,alone,0.1907,0.1408,0.2479,0.1069,0.2745,24
+vol_inverse,avoided,alone,0.3349,0.2688,0.4082,0.2258,0.4440,24
+semi_vol,avoided,alone,0.2307,0.1793,0.2889,0.1450,0.3164,24
+vol_shock,avoided,alone,0.2000,0.1271,0.2759,0.0831,0.3169,24
+hmm2,avoided,alone,0.4012,0.3201,0.4922,0.2654,0.5370,24
+jump_model,avoided,alone,0.5227,0.4096,0.6313,0.3483,0.6972,24
+cusum,avoided,alone,0.6266,0.5369,0.7122,0.4888,0.7645,24
+page_hinkley,avoided,alone,0.6367,0.5496,0.7165,0.5049,0.7685,24
+bocpd,avoided,alone,0.5246,0.4320,0.6190,0.3780,0.6713,24
+kalman,avoided,alone,0.5907,0.5200,0.6629,0.4784,0.7031,24
+hp_filter,avoided,alone,0.3218,0.2316,0.4176,0.1752,0.4684,24
+l1_filter,avoided,alone,0.4611,0.3803,0.5445,0.3324,0.5898,24
+filter_rule,avoided,alone,0.4169,0.3570,0.4776,0.3218,0.5120,24
+high52,avoided,alone,0.5743,0.5089,0.6360,0.4740,0.6746,24
+grossman_zhou,avoided,alone,0.4324,0.3776,0.4898,0.3434,0.5213,24
+divergence,avoided,alone,0.1795,0.1123,0.2661,0.0566,0.3024,24
+parabolic,avoided,alone,0.0779,0.0270,0.1396,-0.0114,0.1673,24
+range_bands,avoided,alone,0.0582,0.0339,0.0848,0.0181,0.0982,24
+logit,avoided,alone,0.0495,0.0222,0.0779,0.0056,0.0934,24
+speeds,avoided,alone,0.4884,0.4251,0.5534,0.3881,0.5888,24
+speeds_crash,avoided,alone,0.5590,0.5171,0.6055,0.4895,0.6286,24
+turn_126_21,avoided,alone,0.2941,0.2237,0.3659,0.1821,0.4062,24
+turn_daily,avoided,alone,0.2455,0.1656,0.3341,0.1124,0.3786,24
+present_crash,avoided,alone,0.3927,0.3344,0.4520,0.3008,0.4847,24
+two_key,avoided,alone,0.4183,0.3500,0.4854,0.3114,0.5251,24
+vote,avoided,alone,0.5589,0.4854,0.6357,0.4411,0.6768,24
+ten_month,avoided,minus present,0.1688,0.1161,0.2219,0.0854,0.2522,24
+sma_200,avoided,minus present,0.2674,0.2002,0.3299,0.1654,0.3694,24
+sma_50_200,avoided,minus present,0.1186,0.0529,0.1845,0.0153,0.2219,24
+ema_10_50,avoided,minus present,0.3469,0.2805,0.4151,0.2417,0.4521,24
+ema_20_100,avoided,minus present,0.2334,0.1831,0.2797,0.1571,0.3097,24
+ema_50_200,avoided,minus present,0.0948,0.0344,0.1507,0.0036,0.1859,24
+macd,avoided,minus present,0.3364,0.2374,0.4344,0.1820,0.4908,24
+kama,avoided,minus present,0.4119,0.3343,0.4964,0.2841,0.5397,24
+vidya,avoided,minus present,0.3262,0.2761,0.3770,0.2468,0.4056,24
+frama,avoided,minus present,0.2978,0.2033,0.3893,0.1516,0.4440,24
+hma,avoided,minus present,0.3827,0.3052,0.4627,0.2587,0.5067,24
+zlema,avoided,minus present,0.4494,0.3504,0.5510,0.2924,0.6064,24
+tsmom_12,avoided,minus present,0.2127,0.1646,0.2616,0.1359,0.2895,24
+tsmom_multi,avoided,minus present,0.3281,0.2840,0.3724,0.2583,0.3980,24
+present,avoided,minus present,0.0000,0.0000,0.0000,-0.0000,0.0000,24
+turn_blend,avoided,minus present,0.1913,0.1583,0.2230,0.1407,0.2420,24
+turn_dyn,avoided,minus present,0.0995,0.0625,0.1387,0.0398,0.1592,24
+donchian,avoided,minus present,0.5417,0.4796,0.6026,0.4457,0.6378,24
+donchian_ens,avoided,minus present,0.4292,0.3787,0.4761,0.3527,0.5057,24
+bollinger,avoided,minus present,0.4499,0.3640,0.5372,0.3134,0.5864,24
+slope_t,avoided,minus present,0.0348,-0.0601,0.1179,-0.1066,0.1762,24
+efficiency,avoided,minus present,-0.1945,-0.2677,-0.1171,-0.3127,-0.0762,24
+vol_target,avoided,minus present,-0.0706,-0.1632,0.0211,-0.2164,0.0751,24
+vol_inverse,avoided,minus present,0.0736,-0.0201,0.1699,-0.0754,0.2225,24
+semi_vol,avoided,minus present,-0.0306,-0.1196,0.0598,-0.1716,0.1104,24
+vol_shock,avoided,minus present,-0.0613,-0.1806,0.0573,-0.2489,0.1262,24
+hmm2,avoided,minus present,0.1399,0.0256,0.2584,-0.0430,0.3227,24
+jump_model,avoided,minus present,0.2614,0.1570,0.3697,0.0954,0.4274,24
+cusum,avoided,minus present,0.3653,0.2976,0.4341,0.2578,0.4728,24
+page_hinkley,avoided,minus present,0.3754,0.2958,0.4574,0.2490,0.5018,24
+bocpd,avoided,minus present,0.2633,0.1730,0.3629,0.1145,0.4121,24
+kalman,avoided,minus present,0.3294,0.2718,0.3858,0.2400,0.4188,24
+hp_filter,avoided,minus present,0.0605,0.0008,0.1230,-0.0357,0.1567,24
+l1_filter,avoided,minus present,0.1997,0.1515,0.2463,0.1252,0.2742,24
+filter_rule,avoided,minus present,0.1555,0.0795,0.2286,0.0380,0.2730,24
+high52,avoided,minus present,0.3130,0.2490,0.3717,0.2169,0.4090,24
+grossman_zhou,avoided,minus present,0.1710,0.1018,0.2320,0.0690,0.2731,24
+divergence,avoided,minus present,-0.0818,-0.2051,0.0532,-0.2860,0.1224,24
+parabolic,avoided,minus present,-0.1834,-0.2940,-0.0644,-0.3628,-0.0040,24
+range_bands,avoided,minus present,-0.2032,-0.2797,-0.1343,-0.3174,-0.0889,24
+logit,avoided,minus present,-0.2118,-0.2900,-0.1389,-0.3304,-0.0932,24
+speeds,avoided,minus present,0.2271,0.1815,0.2675,0.1593,0.2949,24
+speeds_crash,avoided,minus present,0.2977,0.2386,0.3513,0.2094,0.3860,24
+turn_126_21,avoided,minus present,0.0328,-0.0297,0.0877,-0.0589,0.1245,24
+turn_daily,avoided,minus present,-0.0158,-0.0678,0.0382,-0.0993,0.0676,24
+present_crash,avoided,minus present,0.1314,0.0726,0.1955,0.0348,0.2280,24
+two_key,avoided,minus present,0.1569,0.1075,0.2096,0.0766,0.2373,24
+vote,avoided,minus present,0.2976,0.2453,0.3475,0.2172,0.3781,24
+ten_month,fast,alone,0.2296,0.1607,0.3035,0.1165,0.3427,22
+sma_200,fast,alone,0.3391,0.2711,0.4075,0.2308,0.4474,22
+sma_50_200,fast,alone,0.1580,0.0894,0.2359,0.0422,0.2739,22
+ema_10_50,fast,alone,0.5051,0.4271,0.5800,0.3846,0.6257,22
+ema_20_100,fast,alone,0.3556,0.2815,0.4280,0.2389,0.4723,22
+ema_50_200,fast,alone,0.1593,0.0892,0.2413,0.0390,0.2796,22
+macd,fast,alone,0.6185,0.5544,0.6880,0.5120,0.7251,22
+kama,fast,alone,0.6457,0.5580,0.7328,0.5080,0.7834,22
+vidya,fast,alone,0.4597,0.3988,0.5228,0.3609,0.5584,22
+frama,fast,alone,0.5610,0.4796,0.6393,0.4339,0.6880,22
+hma,fast,alone,0.6204,0.5372,0.7032,0.4885,0.7522,22
+zlema,fast,alone,0.7373,0.6586,0.8134,0.6151,0.8595,22
+tsmom_12,fast,alone,0.3314,0.2196,0.4592,0.1406,0.5222,22
+tsmom_multi,fast,alone,0.4982,0.4249,0.5776,0.3760,0.6203,22
+present,fast,alone,0.1702,0.0932,0.2642,0.0345,0.3059,22
+turn_blend,fast,alone,0.3670,0.2890,0.4556,0.2347,0.4994,22
+turn_dyn,fast,alone,0.2733,0.1907,0.3607,0.1381,0.4085,22
+donchian,fast,alone,0.7361,0.6724,0.7917,0.6416,0.8305,22
+donchian_ens,fast,alone,0.5931,0.5399,0.6447,0.5102,0.6761,22
+bollinger,fast,alone,0.6425,0.5555,0.7218,0.5109,0.7742,22
+slope_t,fast,alone,0.1219,0.0492,0.2088,-0.0054,0.2492,22
+efficiency,fast,alone,0.0497,0.0083,0.0996,-0.0234,0.1229,22
+vol_target,fast,alone,0.2079,0.1452,0.2764,0.1035,0.3124,22
+vol_inverse,fast,alone,0.3458,0.2687,0.4270,0.2203,0.4713,22
+semi_vol,fast,alone,0.2350,0.1749,0.2984,0.1369,0.3330,22
+vol_shock,fast,alone,0.2309,0.1633,0.3018,0.1202,0.3416,22
+hmm2,fast,alone,0.4223,0.3067,0.5436,0.2351,0.6094,22
+jump_model,fast,alone,0.3800,0.2601,0.5090,0.1840,0.5760,22
+cusum,fast,alone,0.4986,0.3970,0.6018,0.3363,0.6610,22
+page_hinkley,fast,alone,0.5203,0.4341,0.6050,0.3838,0.6568,22
+bocpd,fast,alone,0.4370,0.3341,0.5405,0.2733,0.6006,22
+kalman,fast,alone,0.4892,0.4284,0.5579,0.3858,0.5927,22
+hp_filter,fast,alone,0.1368,0.0772,0.2045,0.0359,0.2377,22
+l1_filter,fast,alone,0.2387,0.1668,0.3144,0.1213,0.3562,22
+filter_rule,fast,alone,0.3639,0.3175,0.4109,0.2894,0.4383,22
+high52,fast,alone,0.4600,0.3945,0.5312,0.3520,0.5681,22
+grossman_zhou,fast,alone,0.3520,0.2937,0.4212,0.2516,0.4524,22
+divergence,fast,alone,0.2523,0.1707,0.3474,0.1109,0.3937,22
+parabolic,fast,alone,0.1170,0.0461,0.2012,-0.0068,0.2408,22
+range_bands,fast,alone,0.0424,0.0252,0.0603,0.0147,0.0701,22
+logit,fast,alone,0.0829,0.0124,0.1837,-0.0543,0.2201,22
+speeds,fast,alone,0.3489,0.2929,0.4059,0.2585,0.4393,22
+speeds_crash,fast,alone,0.4643,0.4225,0.5061,0.3980,0.5306,22
+turn_126_21,fast,alone,0.1296,0.0846,0.1754,0.0575,0.2018,22
+turn_daily,fast,alone,0.1404,0.0800,0.2017,0.0443,0.2364,22
+present_crash,fast,alone,0.3697,0.3027,0.4431,0.2590,0.4805,22
+two_key,fast,alone,0.2696,0.2085,0.3336,0.1703,0.3688,22
+vote,fast,alone,0.3916,0.3223,0.4648,0.2784,0.5047,22
+ten_month,fast,minus present,0.0594,-0.0025,0.1155,-0.0313,0.1501,22
+sma_200,fast,minus present,0.1689,0.0814,0.2470,0.0418,0.2960,22
+sma_50_200,fast,minus present,-0.0121,-0.0878,0.0536,-0.1208,0.0966,22
+ema_10_50,fast,minus present,0.3350,0.2549,0.4159,0.2120,0.4580,22
+ema_20_100,fast,minus present,0.1854,0.1178,0.2494,0.0845,0.2863,22
+ema_50_200,fast,minus present,-0.0109,-0.0882,0.0593,-0.1243,0.1026,22
+macd,fast,minus present,0.4484,0.3232,0.5684,0.2622,0.6345,22
+kama,fast,minus present,0.4755,0.3751,0.5775,0.3204,0.6306,22
+vidya,fast,minus present,0.2895,0.2201,0.3548,0.1869,0.3921,22
+frama,fast,minus present,0.3908,0.2844,0.4947,0.2317,0.5499,22
+hma,fast,minus present,0.4502,0.3469,0.5542,0.2926,0.6078,22
+zlema,fast,minus present,0.5671,0.4606,0.6692,0.4075,0.7267,22
+tsmom_12,fast,minus present,0.1612,0.1068,0.2258,0.0705,0.2519,22
+tsmom_multi,fast,minus present,0.3280,0.2777,0.3777,0.2523,0.4037,22
+present,fast,minus present,0.0000,0.0000,0.0000,-0.0000,0.0000,22
+turn_blend,fast,minus present,0.1969,0.1558,0.2376,0.1343,0.2594,22
+turn_dyn,fast,minus present,0.1032,0.0280,0.1749,-0.0078,0.2141,22
+donchian,fast,minus present,0.5659,0.4811,0.6474,0.4394,0.6924,22
+donchian_ens,fast,minus present,0.4230,0.3564,0.4830,0.3269,0.5191,22
+bollinger,fast,minus present,0.4723,0.3769,0.5663,0.3273,0.6174,22
+slope_t,fast,minus present,-0.0483,-0.1542,0.0444,-0.2009,0.1044,22
+efficiency,fast,minus present,-0.1205,-0.2020,-0.0472,-0.2395,-0.0014,22
+vol_target,fast,minus present,0.0378,-0.0901,0.1512,-0.1465,0.2220,22
+vol_inverse,fast,minus present,0.1756,0.0396,0.2982,-0.0201,0.3713,22
+semi_vol,fast,minus present,0.0648,-0.0611,0.1735,-0.1138,0.2434,22
+vol_shock,fast,minus present,0.0607,-0.0804,0.1864,-0.1421,0.2636,22
+hmm2,fast,minus present,0.2521,0.0718,0.4166,-0.0093,0.5135,22
+jump_model,fast,minus present,0.2098,0.0573,0.3578,-0.0199,0.4395,22
+cusum,fast,minus present,0.3285,0.2507,0.4029,0.2115,0.4455,22
+page_hinkley,fast,minus present,0.3501,0.2538,0.4455,0.2034,0.4968,22
+bocpd,fast,minus present,0.2668,0.1616,0.3751,0.1038,0.4298,22
+kalman,fast,minus present,0.3191,0.2562,0.3845,0.2221,0.4161,22
+hp_filter,fast,minus present,-0.0333,-0.0945,0.0203,-0.1213,0.0546,22
+l1_filter,fast,minus present,0.0685,0.0042,0.1277,-0.0263,0.1634,22
+filter_rule,fast,minus present,0.1937,0.1023,0.2749,0.0624,0.3250,22
+high52,fast,minus present,0.2898,0.1878,0.3779,0.1453,0.4344,22
+grossman_zhou,fast,minus present,0.1818,0.0815,0.2660,0.0402,0.3234,22
+divergence,fast,minus present,0.0821,-0.0656,0.2311,-0.1440,0.3083,22
+parabolic,fast,minus present,-0.0531,-0.1891,0.0834,-0.2622,0.1560,22
+range_bands,fast,minus present,-0.1278,-0.2240,-0.0502,-0.2609,0.0054,22
+logit,fast,minus present,-0.0873,-0.1713,-0.0139,-0.2068,0.0323,22
+speeds,fast,minus present,0.1787,0.1175,0.2315,0.0916,0.2658,22
+speeds_crash,fast,minus present,0.2941,0.2143,0.3640,0.1801,0.4082,22
+turn_126_21,fast,minus present,-0.0405,-0.1135,0.0188,-0.1423,0.0613,22
+turn_daily,fast,minus present,-0.0298,-0.0985,0.0256,-0.1254,0.0658,22
+present_crash,fast,minus present,0.1996,0.1387,0.2647,0.1030,0.2961,22
+two_key,fast,minus present,0.0994,0.0257,0.1652,-0.0074,0.2062,22
+vote,fast,minus present,0.2214,0.1571,0.2849,0.1235,0.3193,22
+ten_month,slow,alone,0.5590,0.4701,0.6419,0.4249,0.6930,20
+sma_200,slow,alone,0.6195,0.5401,0.7000,0.4959,0.7430,20
+sma_50_200,slow,alone,0.5655,0.4923,0.6427,0.4472,0.6838,20
+ema_10_50,slow,alone,0.6022,0.4858,0.7081,0.4277,0.7767,20
+ema_20_100,slow,alone,0.5372,0.4318,0.6244,0.3858,0.6887,20
+ema_50_200,slow,alone,0.5080,0.4357,0.5830,0.3926,0.6234,20
+macd,slow,alone,0.5847,0.5132,0.6597,0.4694,0.7001,20
+kama,slow,alone,0.6158,0.5360,0.6884,0.4973,0.7342,20
+vidya,slow,alone,0.6323,0.5487,0.7100,0.5067,0.7579,20
+frama,slow,alone,0.5836,0.5136,0.6555,0.4722,0.6950,20
+hma,slow,alone,0.6429,0.5755,0.7146,0.5334,0.7524,20
+zlema,slow,alone,0.6227,0.5401,0.7028,0.4948,0.7505,20
+tsmom_12,slow,alone,0.6151,0.5011,0.7247,0.4398,0.7904,20
+tsmom_multi,slow,alone,0.6582,0.5653,0.7472,0.5155,0.8009,20
+present,slow,alone,0.3453,0.2875,0.4025,0.2546,0.4359,20
+turn_blend,slow,alone,0.5279,0.4546,0.5999,0.4139,0.6420,20
+turn_dyn,slow,alone,0.4210,0.3613,0.4793,0.3283,0.5137,20
+donchian,slow,alone,0.8322,0.7648,0.8959,0.7291,0.9353,20
+donchian_ens,slow,alone,0.7517,0.6894,0.8121,0.6541,0.8492,20
+bollinger,slow,alone,0.6636,0.5543,0.7559,0.5048,0.8223,20
+slope_t,slow,alone,0.4735,0.3871,0.5639,0.3348,0.6121,20
+efficiency,slow,alone,0.0422,-0.0055,0.1085,-0.0490,0.1334,20
+vol_target,slow,alone,0.1346,0.0939,0.1778,0.0689,0.2004,20
+vol_inverse,slow,alone,0.2562,0.1937,0.3191,0.1579,0.3545,20
+semi_vol,slow,alone,0.1655,0.1189,0.2138,0.0911,0.2400,20
+vol_shock,slow,alone,0.1337,0.0688,0.1979,0.0322,0.2352,20
+hmm2,slow,alone,0.2952,0.2147,0.3759,0.1680,0.4225,20
+jump_model,slow,alone,0.5360,0.4491,0.6296,0.3938,0.6783,20
+cusum,slow,alone,0.7248,0.6188,0.8184,0.5679,0.8817,20
+page_hinkley,slow,alone,0.7201,0.6366,0.7980,0.5931,0.8471,20
+bocpd,slow,alone,0.5120,0.4055,0.6166,0.3464,0.6775,20
+kalman,slow,alone,0.6149,0.4872,0.7274,0.4275,0.8023,20
+hp_filter,slow,alone,0.4308,0.3288,0.5255,0.2765,0.5850,20
+l1_filter,slow,alone,0.6095,0.5336,0.6860,0.4909,0.7280,20
+filter_rule,slow,alone,0.4054,0.3374,0.4697,0.3021,0.5088,20
+high52,slow,alone,0.5797,0.4762,0.6735,0.4255,0.7340,20
+grossman_zhou,slow,alone,0.4583,0.3902,0.5245,0.3528,0.5639,20
+divergence,slow,alone,0.0948,0.0702,0.1199,0.0560,0.1336,20
+parabolic,slow,alone,0.0092,-0.0015,0.0238,-0.0110,0.0293,20
+range_bands,slow,alone,0.1025,0.0664,0.1464,0.0399,0.1651,20
+logit,slow,alone,0.0689,0.0280,0.1127,0.0023,0.1354,20
+speeds,slow,alone,0.5596,0.4805,0.6327,0.4407,0.6785,20
+speeds_crash,slow,alone,0.5773,0.5176,0.6391,0.4822,0.6724,20
+turn_126_21,slow,alone,0.4056,0.3115,0.4906,0.2659,0.5453,20
+turn_daily,slow,alone,0.3478,0.2747,0.4308,0.2249,0.4708,20
+present_crash,slow,alone,0.3846,0.3240,0.4417,0.2919,0.4772,20
+two_key,slow,alone,0.4061,0.2951,0.4934,0.2503,0.5619,20
+vote,slow,alone,0.6141,0.5020,0.7145,0.4485,0.7797,20
+ten_month,slow,minus present,0.2137,0.1585,0.2661,0.1285,0.2990,20
+sma_200,slow,minus present,0.2742,0.2234,0.3265,0.1926,0.3558,20
+sma_50_200,slow,minus present,0.2203,0.1653,0.2767,0.1314,0.3091,20
+ema_10_50,slow,minus present,0.2570,0.1799,0.3235,0.1432,0.3708,20
+ema_20_100,slow,minus present,0.1920,0.1159,0.2521,0.0826,0.3013,20
+ema_50_200,slow,minus present,0.1628,0.1237,0.2053,0.0975,0.2280,20
+macd,slow,minus present,0.2395,0.1597,0.3183,0.1133,0.3657,20
+kama,slow,minus present,0.2705,0.2146,0.3273,0.1809,0.3602,20
+vidya,slow,minus present,0.2870,0.2339,0.3403,0.2027,0.3714,20
+frama,slow,minus present,0.2384,0.1674,0.3104,0.1239,0.3528,20
+hma,slow,minus present,0.2977,0.2489,0.3490,0.2185,0.3769,20
+zlema,slow,minus present,0.2774,0.2204,0.3305,0.1901,0.3648,20
+tsmom_12,slow,minus present,0.2698,0.1958,0.3440,0.1521,0.3876,20
+tsmom_multi,slow,minus present,0.3130,0.2585,0.3713,0.2242,0.4017,20
+present,slow,minus present,0.0000,0.0000,0.0000,-0.0000,0.0000,20
+turn_blend,slow,minus present,0.1827,0.1550,0.2078,0.1401,0.2253,20
+turn_dyn,slow,minus present,0.0757,0.0429,0.1133,0.0191,0.1324,20
+donchian,slow,minus present,0.4869,0.4486,0.5318,0.4204,0.5535,20
+donchian_ens,slow,minus present,0.4064,0.3706,0.4442,0.3478,0.4650,20
+bollinger,slow,minus present,0.3183,0.2315,0.3956,0.1880,0.4486,20
+slope_t,slow,minus present,0.1282,0.0577,0.1940,0.0202,0.2362,20
+efficiency,slow,minus present,-0.3031,-0.3686,-0.2332,-0.4109,-0.1952,20
+vol_target,slow,minus present,-0.2106,-0.2641,-0.1581,-0.2955,-0.1258,20
+vol_inverse,slow,minus present,-0.0891,-0.1456,-0.0367,-0.1757,-0.0025,20
+semi_vol,slow,minus present,-0.1797,-0.2304,-0.1320,-0.2589,-0.1005,20
+vol_shock,slow,minus present,-0.2115,-0.2904,-0.1302,-0.3396,-0.0834,20
+hmm2,slow,minus present,-0.0500,-0.1272,0.0308,-0.1762,0.0762,20
+jump_model,slow,minus present,0.1908,0.1064,0.2804,0.0513,0.3303,20
+cusum,slow,minus present,0.3795,0.3020,0.4539,0.2584,0.5006,20
+page_hinkley,slow,minus present,0.3749,0.2999,0.4527,0.2540,0.4957,20
+bocpd,slow,minus present,0.1667,0.0970,0.2349,0.0568,0.2766,20
+kalman,slow,minus present,0.2696,0.1765,0.3495,0.1321,0.4071,20
+hp_filter,slow,minus present,0.0855,0.0118,0.1563,-0.0295,0.2005,20
+l1_filter,slow,minus present,0.2642,0.2134,0.3171,0.1818,0.3466,20
+filter_rule,slow,minus present,0.0602,-0.0079,0.1264,-0.0470,0.1673,20
+high52,slow,minus present,0.2345,0.1633,0.2996,0.1265,0.3424,20
+grossman_zhou,slow,minus present,0.1131,0.0672,0.1602,0.0395,0.1867,20
+divergence,slow,minus present,-0.2504,-0.3094,-0.1913,-0.3447,-0.1562,20
+parabolic,slow,minus present,-0.3361,-0.3925,-0.2793,-0.4266,-0.2456,20
+range_bands,slow,minus present,-0.2428,-0.3186,-0.1606,-0.3689,-0.1166,20
+logit,slow,minus present,-0.2764,-0.3498,-0.2039,-0.3925,-0.1602,20
+speeds,slow,minus present,0.2144,0.1681,0.2575,0.1437,0.2850,20
+speeds_crash,slow,minus present,0.2321,0.1985,0.2674,0.1777,0.2865,20
+turn_126_21,slow,minus present,0.0603,-0.0061,0.1198,-0.0386,0.1593,20
+turn_daily,slow,minus present,0.0026,-0.0511,0.0583,-0.0848,0.0899,20
+present_crash,slow,minus present,0.0393,-0.0004,0.0876,-0.0313,0.1100,20
+two_key,slow,minus present,0.0608,-0.0207,0.1187,-0.0515,0.1732,20
+vote,slow,minus present,0.2688,0.1913,0.3374,0.1526,0.3851,20
+ten_month,beyond_share,alone,0.1293,0.0417,0.2174,-0.0083,0.2670,24
+sma_200,beyond_share,alone,0.2278,0.1490,0.3054,0.1043,0.3512,24
+sma_50_200,beyond_share,alone,0.0789,-0.0154,0.1739,-0.0692,0.2270,24
+ema_10_50,beyond_share,alone,0.2691,0.1909,0.3381,0.1539,0.3844,24
+ema_20_100,beyond_share,alone,0.1895,0.1174,0.2559,0.0809,0.2981,24
+ema_50_200,beyond_share,alone,0.0893,0.0003,0.1791,-0.0501,0.2286,24
+macd,beyond_share,alone,0.0942,0.0279,0.1606,-0.0097,0.1980,24
+kama,beyond_share,alone,0.2787,0.2103,0.3489,0.1700,0.3875,24
+vidya,beyond_share,alone,0.2793,0.2152,0.3407,0.1806,0.3780,24
+frama,beyond_share,alone,0.1515,0.0800,0.2174,0.0450,0.2581,24
+hma,beyond_share,alone,0.2330,0.1614,0.3054,0.1203,0.3458,24
+zlema,beyond_share,alone,0.2327,0.1555,0.3073,0.1142,0.3511,24
+tsmom_12,beyond_share,alone,0.1366,0.0355,0.2393,-0.0231,0.2963,24
+tsmom_multi,beyond_share,alone,0.2108,0.1407,0.2789,0.1014,0.3201,24
+present,beyond_share,alone,0.1123,0.0426,0.1872,-0.0017,0.2262,24
+turn_blend,beyond_share,alone,0.1209,0.0502,0.1894,0.0115,0.2304,24
+turn_dyn,beyond_share,alone,0.1090,0.0339,0.1865,-0.0095,0.2275,24
+donchian,beyond_share,alone,0.2319,0.1823,0.2804,0.1552,0.3087,24
+donchian_ens,beyond_share,alone,0.2006,0.1498,0.2473,0.1244,0.2768,24
+bollinger,beyond_share,alone,0.2329,0.1664,0.2978,0.1304,0.3355,24
+slope_t,beyond_share,alone,0.0162,-0.0832,0.1208,-0.1432,0.1757,24
+efficiency,beyond_share,alone,0.0525,-0.0015,0.1170,-0.0406,0.1456,24
+vol_target,beyond_share,alone,0.0498,-0.0025,0.1085,-0.0376,0.1372,24
+vol_inverse,beyond_share,alone,0.1058,0.0375,0.1807,-0.0064,0.2179,24
+semi_vol,beyond_share,alone,0.0787,0.0253,0.1378,-0.0091,0.1664,24
+vol_shock,beyond_share,alone,0.1219,0.0475,0.1968,0.0047,0.2391,24
+hmm2,beyond_share,alone,0.1566,0.0703,0.2521,0.0140,0.2991,24
+jump_model,beyond_share,alone,0.1423,0.0299,0.2494,-0.0287,0.3133,24
+cusum,beyond_share,alone,0.1010,0.0090,0.1897,-0.0407,0.2427,24
+page_hinkley,beyond_share,alone,0.1447,0.0588,0.2261,0.0148,0.2746,24
+bocpd,beyond_share,alone,0.2681,0.1779,0.3596,0.1252,0.4110,24
+kalman,beyond_share,alone,0.2979,0.2276,0.3690,0.1876,0.4082,24
+hp_filter,beyond_share,alone,0.0912,0.0027,0.1838,-0.0503,0.2327,24
+l1_filter,beyond_share,alone,0.1352,0.0540,0.2141,0.0103,0.2601,24
+filter_rule,beyond_share,alone,0.2101,0.1520,0.2687,0.1189,0.3013,24
+high52,beyond_share,alone,0.1927,0.1229,0.2598,0.0868,0.2987,24
+grossman_zhou,beyond_share,alone,0.1288,0.0728,0.1878,0.0386,0.2190,24
+divergence,beyond_share,alone,-0.0610,-0.1301,0.0289,-0.1860,0.0640,24
+parabolic,beyond_share,alone,0.0399,-0.0125,0.1049,-0.0526,0.1324,24
+range_bands,beyond_share,alone,-0.0745,-0.0980,-0.0487,-0.1132,-0.0359,24
+logit,beyond_share,alone,-0.0058,-0.0324,0.0217,-0.0482,0.0366,24
+speeds,beyond_share,alone,0.1835,0.1199,0.2451,0.0856,0.2815,24
+speeds_crash,beyond_share,alone,0.2306,0.1880,0.2745,0.1632,0.2979,24
+turn_126_21,beyond_share,alone,0.1155,0.0460,0.1864,0.0057,0.2253,24
+turn_daily,beyond_share,alone,0.0916,0.0117,0.1791,-0.0385,0.2218,24
+present_crash,beyond_share,alone,0.1977,0.1387,0.2578,0.1046,0.2908,24
+two_key,beyond_share,alone,0.1994,0.1274,0.2687,0.0891,0.3097,24
+vote,beyond_share,alone,0.2469,0.1717,0.3229,0.1285,0.3653,24
+ten_month,beyond_share,minus present,0.0171,-0.0343,0.0688,-0.0636,0.0978,24
+sma_200,beyond_share,minus present,0.1155,0.0468,0.1811,0.0111,0.2199,24
+sma_50_200,beyond_share,minus present,-0.0334,-0.0969,0.0309,-0.1334,0.0666,24
+ema_10_50,beyond_share,minus present,0.1569,0.0914,0.2245,0.0524,0.2614,24
+ema_20_100,beyond_share,minus present,0.0773,0.0255,0.1267,-0.0018,0.1563,24
+ema_50_200,beyond_share,minus present,-0.0230,-0.0827,0.0323,-0.1126,0.0666,24
+macd,beyond_share,minus present,-0.0181,-0.1195,0.0824,-0.1780,0.1418,24
+kama,beyond_share,minus present,0.1665,0.0862,0.2530,0.0359,0.2971,24
+vidya,beyond_share,minus present,0.1670,0.1143,0.2192,0.0847,0.2493,24
+frama,beyond_share,minus present,0.0392,-0.0551,0.1288,-0.1071,0.1855,24
+hma,beyond_share,minus present,0.1208,0.0438,0.2012,-0.0038,0.2453,24
+zlema,beyond_share,minus present,0.1204,0.0191,0.2262,-0.0427,0.2835,24
+tsmom_12,beyond_share,minus present,0.0244,-0.0230,0.0720,-0.0500,0.0987,24
+tsmom_multi,beyond_share,minus present,0.0985,0.0545,0.1434,0.0290,0.1680,24
+present,beyond_share,minus present,0.0000,0.0000,0.0000,-0.0000,0.0000,24
+turn_blend,beyond_share,minus present,0.0087,-0.0231,0.0403,-0.0409,0.0582,24
+turn_dyn,beyond_share,minus present,-0.0033,-0.0413,0.0375,-0.0649,0.0584,24
+donchian,beyond_share,minus present,0.1197,0.0550,0.1839,0.0187,0.2207,24
+donchian_ens,beyond_share,minus present,0.0883,0.0365,0.1382,0.0090,0.1677,24
+bollinger,beyond_share,minus present,0.1207,0.0316,0.2097,-0.0192,0.2606,24
+slope_t,beyond_share,minus present,-0.0960,-0.1907,-0.0157,-0.2341,0.0420,24
+efficiency,beyond_share,minus present,-0.0598,-0.1331,0.0151,-0.1763,0.0568,24
+vol_target,beyond_share,minus present,-0.0625,-0.1581,0.0311,-0.2107,0.0857,24
+vol_inverse,beyond_share,minus present,-0.0065,-0.1037,0.0926,-0.1604,0.1474,24
+semi_vol,beyond_share,minus present,-0.0336,-0.1249,0.0579,-0.1768,0.1096,24
+vol_shock,beyond_share,minus present,0.0096,-0.1106,0.1277,-0.1783,0.1976,24
+hmm2,beyond_share,minus present,0.0443,-0.0731,0.1663,-0.1432,0.2318,24
+jump_model,beyond_share,minus present,0.0301,-0.0744,0.1358,-0.1350,0.1951,24
+cusum,beyond_share,minus present,-0.0112,-0.0833,0.0664,-0.1286,0.1061,24
+page_hinkley,beyond_share,minus present,0.0325,-0.0454,0.1159,-0.0940,0.1590,24
+bocpd,beyond_share,minus present,0.1558,0.0654,0.2525,0.0095,0.3021,24
+kalman,beyond_share,minus present,0.1857,0.1272,0.2432,0.0948,0.2765,24
+hp_filter,beyond_share,minus present,-0.0210,-0.0805,0.0426,-0.1168,0.0747,24
+l1_filter,beyond_share,minus present,0.0230,-0.0252,0.0699,-0.0514,0.0973,24
+filter_rule,beyond_share,minus present,0.0979,0.0218,0.1696,-0.0178,0.2135,24
+high52,beyond_share,minus present,0.0805,0.0182,0.1447,-0.0185,0.1794,24
+grossman_zhou,beyond_share,minus present,0.0166,-0.0521,0.0796,-0.0860,0.1191,24
+divergence,beyond_share,minus present,-0.1733,-0.3028,-0.0308,-0.3853,0.0388,24
+parabolic,beyond_share,minus present,-0.0724,-0.1849,0.0481,-0.2552,0.1105,24
+range_bands,beyond_share,minus present,-0.1868,-0.2641,-0.1176,-0.3010,-0.0726,24
+logit,beyond_share,minus present,-0.1181,-0.1961,-0.0477,-0.2346,-0.0015,24
+speeds,beyond_share,minus present,0.0713,0.0253,0.1128,0.0034,0.1391,24
+speeds_crash,beyond_share,minus present,0.1183,0.0579,0.1736,0.0274,0.2092,24
+turn_126_21,beyond_share,minus present,0.0033,-0.0588,0.0590,-0.0882,0.0947,24
+turn_daily,beyond_share,minus present,-0.0206,-0.0724,0.0324,-0.1034,0.0621,24
+present_crash,beyond_share,minus present,0.0854,0.0257,0.1490,-0.0125,0.1833,24
+two_key,beyond_share,minus present,0.0871,0.0373,0.1428,0.0049,0.1694,24
+vote,beyond_share,minus present,0.1346,0.0795,0.1877,0.0504,0.2188,24
+ten_month,gain,alone,0.6668,-1.5569,3.1063,-2.7938,4.1274,32
+sma_200,gain,alone,0.7077,-1.4115,3.2327,-2.7811,4.1966,32
+sma_50_200,gain,alone,0.3985,-1.8797,2.5903,-2.9236,3.7205,32
+ema_10_50,gain,alone,0.9449,-1.4580,3.8190,-3.0166,4.9063,32
+ema_20_100,gain,alone,0.5383,-1.5784,3.0773,-2.9605,4.0370,32
+ema_50_200,gain,alone,0.2205,-2.1300,2.3283,-3.1402,3.5813,32
+macd,gain,alone,-1.6786,-2.9932,-0.2102,-3.7562,0.3990,32
+kama,gain,alone,0.5752,-1.3110,2.6830,-2.4144,3.5647,32
+vidya,gain,alone,0.8249,-1.2534,3.3426,-2.6160,4.2658,32
+frama,gain,alone,-1.7518,-2.6540,-0.7309,-3.1911,-0.3126,32
+hma,gain,alone,0.1114,-1.4469,1.7799,-2.2975,2.5204,32
+zlema,gain,alone,0.5019,-0.8808,1.9557,-1.6129,2.6168,32
+tsmom_12,gain,alone,0.5518,-1.1610,2.3036,-2.0425,3.1461,32
+tsmom_multi,gain,alone,0.3691,-1.2475,2.2397,-2.2174,2.9556,32
+present,gain,alone,0.9369,-0.6942,2.5871,-1.5132,3.3871,32
+turn_blend,gain,alone,0.1319,-1.3978,1.6514,-2.1622,2.4261,32
+turn_dyn,gain,alone,-0.2041,-1.1932,0.7566,-1.6679,1.2597,32
+donchian,gain,alone,0.7548,-1.0328,2.8449,-2.1191,3.6287,32
+donchian_ens,gain,alone,-0.0757,-1.3171,1.3633,-2.0582,1.9068,32
+bollinger,gain,alone,0.3586,-1.2790,2.0902,-2.1554,2.8725,32
+slope_t,gain,alone,0.7300,-0.9824,2.2654,-1.7242,3.1842,32
+efficiency,gain,alone,-0.9465,-1.5557,-0.4342,-1.7814,-0.1116,32
+vol_target,gain,alone,-0.4832,-1.1848,0.2464,-1.5585,0.5921,32
+vol_inverse,gain,alone,-0.8888,-1.7126,0.0442,-2.1986,0.4211,32
+semi_vol,gain,alone,-0.3662,-1.0179,0.3500,-1.3945,0.6620,32
+vol_shock,gain,alone,-0.5921,-1.6654,0.5229,-2.2298,1.0455,32
+hmm2,gain,alone,-1.4797,-2.7843,-0.1589,-3.4508,0.4914,32
+jump_model,gain,alone,-0.1017,-1.9948,1.7317,-2.8866,2.6831,32
+cusum,gain,alone,0.3184,-0.8918,1.7288,-1.6315,2.2683,32
+page_hinkley,gain,alone,1.3766,-0.2280,3.1780,-1.1949,3.9481,32
+bocpd,gain,alone,0.2059,-1.3517,1.9446,-2.2591,2.6709,32
+kalman,gain,alone,1.9004,-0.4510,4.7580,-2.0011,5.8019,32
+hp_filter,gain,alone,0.2611,-1.9150,2.5882,-3.0945,3.6168,32
+l1_filter,gain,alone,0.1722,-2.1016,2.7258,-3.4128,3.7571,32
+filter_rule,gain,alone,0.5650,-1.0787,2.2490,-1.9250,3.0550,32
+high52,gain,alone,0.2720,-1.3799,1.9404,-2.2175,2.7615,32
+grossman_zhou,gain,alone,-0.2297,-1.4945,1.0174,-2.1326,1.6732,32
+divergence,gain,alone,-0.6036,-1.9947,0.6192,-2.5437,1.3364,32
+parabolic,gain,alone,-0.2576,-0.5796,0.0609,-0.7288,0.2137,32
+range_bands,gain,alone,-1.0041,-1.7164,-0.4387,-1.9664,-0.0418,32
+logit,gain,alone,-1.0890,-2.0426,-0.3416,-2.3811,0.2031,32
+speeds,gain,alone,0.5929,-1.4112,2.8441,-2.5774,3.7632,32
+speeds_crash,gain,alone,0.3806,-1.2767,2.2655,-2.2820,3.0433,32
+turn_126_21,gain,alone,0.7707,-0.9311,2.7365,-1.9784,3.5197,32
+turn_daily,gain,alone,0.5423,-1.1755,2.5424,-2.2322,3.3169,32
+present_crash,gain,alone,0.3987,-0.8142,1.6840,-1.4691,2.2665,32
+two_key,gain,alone,0.6196,-1.5052,3.1854,-2.8815,4.1206,32
+vote,gain,alone,1.1800,-0.9308,3.7722,-2.3587,4.7187,32
+ten_month,gain,minus present,-0.2702,-1.1976,0.7884,-1.8015,1.2611,32
+sma_200,gain,minus present,-0.2292,-1.5431,1.1248,-2.2655,1.8071,32
+sma_50_200,gain,minus present,-0.5385,-1.4754,0.4216,-1.9804,0.9034,32
+ema_10_50,gain,minus present,0.0079,-1.5718,1.6347,-2.4261,2.4419,32
+ema_20_100,gain,minus present,-0.3987,-1.5886,0.8716,-2.2811,1.4837,32
+ema_50_200,gain,minus present,-0.7164,-1.6070,0.1456,-2.0504,0.6176,32
+macd,gain,minus present,-2.6155,-4.5966,0.0081,-6.1686,0.9376,32
+kama,gain,minus present,-0.3618,-1.8530,1.2877,-2.7380,2.0144,32
+vidya,gain,minus present,-0.1120,-1.3741,1.2220,-2.0908,1.8668,32
+frama,gain,minus present,-2.6888,-4.2485,-0.7079,-5.3984,0.0209,32
+hma,gain,minus present,-0.8255,-2.0471,0.6119,-2.8302,1.1791,32
+zlema,gain,minus present,-0.4350,-1.7631,1.1320,-2.6480,1.7780,32
+tsmom_12,gain,minus present,-0.3851,-1.3001,0.5588,-1.7949,1.0247,32
+tsmom_multi,gain,minus present,-0.5678,-1.3976,0.4406,-1.9681,0.8324,32
+present,gain,minus present,0.0000,0.0000,0.0000,-0.0000,0.0000,32
+turn_blend,gain,minus present,-0.8050,-1.4232,-0.2166,-1.7218,0.1118,32
+turn_dyn,gain,minus present,-1.1411,-2.0403,-0.2674,-2.4944,0.2123,32
+donchian,gain,minus present,-0.1822,-1.1874,0.9441,-1.7881,1.4237,32
+donchian_ens,gain,minus present,-1.0126,-1.7838,0.0165,-2.4011,0.3759,32
+bollinger,gain,minus present,-0.5784,-1.6847,0.6750,-2.3818,1.2250,32
+slope_t,gain,minus present,-0.2069,-1.1382,0.6931,-1.6100,1.1961,32
+efficiency,gain,minus present,-1.8834,-4.0136,0.1148,-4.9987,1.2319,32
+vol_target,gain,minus present,-1.4201,-2.9026,-0.0364,-3.5913,0.7510,32
+vol_inverse,gain,minus present,-1.8257,-3.4839,-0.2086,-4.3057,0.6543,32
+semi_vol,gain,minus present,-1.3032,-2.7107,0.0802,-3.4072,0.8009,32
+vol_shock,gain,minus present,-1.5291,-3.3622,0.6472,-4.5897,1.5316,32
+hmm2,gain,minus present,-2.4166,-4.2738,-0.5042,-5.2863,0.4530,32
+jump_model,gain,minus present,-1.0387,-1.7499,-0.2813,-2.1513,0.0739,32
+cusum,gain,minus present,-0.6186,-1.2740,0.2850,-1.8191,0.5819,32
+page_hinkley,gain,minus present,0.4396,-1.3197,2.9533,-2.9101,3.7894,32
+bocpd,gain,minus present,-0.7311,-2.0194,1.0835,-3.1462,1.6841,32
+kalman,gain,minus present,0.9635,-0.3564,2.4143,-1.1401,3.0671,32
+hp_filter,gain,minus present,-0.6758,-1.6907,0.4177,-2.2835,0.9318,32
+l1_filter,gain,minus present,-0.7648,-1.8141,0.4896,-2.5460,1.0164,32
+filter_rule,gain,minus present,-0.3720,-2.0857,1.6098,-3.2009,2.4570,32
+high52,gain,minus present,-0.6649,-1.9111,0.5873,-2.5604,1.2305,32
+grossman_zhou,gain,minus present,-1.1666,-2.1097,-0.2164,-2.6084,0.2752,32
+divergence,gain,minus present,-1.5406,-4.4972,1.2511,-5.8877,2.8065,32
+parabolic,gain,minus present,-1.1945,-3.0315,0.5735,-3.9272,1.5382,32
+range_bands,gain,minus present,-1.9411,-4.1087,-0.0945,-4.9980,1.1159,32
+logit,gain,minus present,-2.0259,-4.4534,0.1677,-5.5363,1.4844,32
+speeds,gain,minus present,-0.3440,-1.1687,0.4480,-1.5786,0.8905,32
+speeds_crash,gain,minus present,-0.5563,-1.3978,0.2938,-1.8506,0.7380,32
+turn_126_21,gain,minus present,-0.1663,-1.0285,0.6623,-1.4570,1.1244,32
+turn_daily,gain,minus present,-0.3946,-1.0547,0.3151,-1.4305,0.6412,32
+present_crash,gain,minus present,-0.5382,-1.4364,0.4549,-1.9728,0.8964,32
+two_key,gain,minus present,-0.3174,-1.4120,0.8933,-2.0900,1.4553,32
+vote,gain,minus present,0.2431,-0.9533,1.5567,-1.6691,2.1552,32
+ten_month,lead,alone,-0.1640,-3.2681,3.3989,-4.9435,4.6154,32
+sma_200,lead,alone,-0.0934,-3.1250,3.7000,-4.9747,4.7880,32
+sma_50_200,lead,alone,-0.5564,-3.7457,2.7399,-5.1428,4.0301,32
+ema_10_50,lead,alone,-0.0481,-3.3608,4.0904,-5.3796,5.2833,32
+ema_20_100,lead,alone,-0.3260,-3.3607,3.4500,-5.2383,4.5863,32
+ema_50_200,lead,alone,-0.5251,-3.5749,2.4658,-4.8277,3.7775,32
+macd,lead,alone,-3.6943,-5.7867,-1.4077,-6.8218,-0.5667,32
+kama,lead,alone,-0.7602,-3.6504,2.6535,-5.2670,3.7467,32
+vidya,lead,alone,0.0282,-2.9205,3.7873,-4.7856,4.8420,32
+frama,lead,alone,-3.2268,-4.6844,-1.4013,-5.5796,-0.8741,32
+hma,lead,alone,-1.3411,-3.8554,1.6199,-5.2506,2.5683,32
+zlema,lead,alone,-1.3321,-3.7743,1.4431,-5.0614,2.3973,32
+tsmom_12,lead,alone,-0.4491,-2.8161,2.1620,-3.9678,3.0696,32
+tsmom_multi,lead,alone,-0.6027,-3.1265,2.5450,-4.6629,3.4575,32
+present,lead,alone,0.7556,-1.4238,3.1836,-2.5077,4.0189,32
+turn_blend,lead,alone,-0.7212,-3.1751,1.9420,-4.3573,2.9149,32
+turn_dyn,lead,alone,-0.8891,-2.6939,1.0225,-3.5294,1.7511,32
+donchian,lead,alone,-1.3728,-4.4669,2.4479,-6.3195,3.5739,32
+donchian_ens,lead,alone,-1.6096,-4.1933,1.4869,-5.6762,2.4570,32
+bollinger,lead,alone,-1.4369,-4.1055,1.7669,-5.6300,2.7562,32
+slope_t,lead,alone,-0.1742,-2.5663,2.0957,-3.4922,3.1438,32
+efficiency,lead,alone,-0.8587,-1.3798,-0.3925,-1.5642,-0.1532,32
+vol_target,lead,alone,-0.4453,-1.3504,0.6139,-1.8400,0.9495,32
+vol_inverse,lead,alone,-1.1185,-2.2267,0.1978,-2.8475,0.6104,32
+semi_vol,lead,alone,-0.3294,-1.2676,0.8700,-1.8599,1.2011,32
+vol_shock,lead,alone,-0.4380,-1.5314,0.7309,-2.0578,1.1818,32
+hmm2,lead,alone,-1.9082,-3.4081,-0.2344,-4.1668,0.3504,32
+jump_model,lead,alone,-1.2028,-4.0894,1.9403,-5.4730,3.0673,32
+cusum,lead,alone,-1.8200,-4.5428,1.3849,-6.0454,2.4053,32
+page_hinkley,lead,alone,-0.5745,-3.3366,2.5157,-4.7578,3.6089,32
+bocpd,lead,alone,-0.3570,-2.2973,2.1111,-3.5292,2.8152,32
+kalman,lead,alone,1.1564,-2.0776,5.1700,-4.0390,6.3519,32
+hp_filter,lead,alone,-0.3604,-3.2637,2.8621,-4.7311,4.0102,32
+l1_filter,lead,alone,-0.8664,-4.1489,2.8564,-5.8619,4.1291,32
+filter_rule,lead,alone,0.0119,-2.0970,2.3840,-3.1880,3.2118,32
+high52,lead,alone,-0.8745,-3.4177,2.0013,-4.7406,2.9916,32
+grossman_zhou,lead,alone,-0.8251,-2.8237,1.4665,-3.8778,2.2275,32
+divergence,lead,alone,-1.8383,-2.9569,-0.8120,-3.3825,-0.2941,32
+parabolic,lead,alone,-0.3815,-0.7041,-0.0340,-0.8552,0.0923,32
+range_bands,lead,alone,-1.7571,-2.3837,-1.2248,-2.5871,-0.9270,32
+logit,lead,alone,-1.2294,-1.8873,-0.7186,-2.0772,-0.3815,32
+speeds,lead,alone,-0.0943,-2.9643,3.3502,-4.5917,4.4031,32
+speeds_crash,lead,alone,-0.3760,-2.8720,2.7304,-4.3841,3.6322,32
+turn_126_21,lead,alone,0.4846,-1.9016,3.3112,-3.2614,4.2306,32
+turn_daily,lead,alone,0.2539,-1.8703,2.8992,-3.1567,3.6645,32
+present_crash,lead,alone,0.1722,-1.4715,2.2204,-2.4674,2.8118,32
+two_key,lead,alone,0.1747,-2.6530,3.6904,-4.4042,4.7537,32
+vote,lead,alone,0.3446,-2.7135,4.1639,-4.6104,5.2996,32
+ten_month,lead,minus present,-0.9196,-2.1327,0.4748,-2.9106,1.0713,32
+sma_200,lead,minus present,-0.8489,-2.3984,0.8192,-3.3089,1.6110,32
+sma_50_200,lead,minus present,-1.3119,-2.5374,-0.0602,-3.1912,0.5673,32
+ema_10_50,lead,minus present,-0.8037,-2.5834,1.1744,-3.6736,2.0662,32
+ema_20_100,lead,minus present,-1.0816,-2.5150,0.5394,-3.4168,1.2537,32
+ema_50_200,lead,minus present,-1.2807,-2.3287,-0.4638,-2.7315,0.1701,32
+macd,lead,minus present,-4.4498,-6.3782,-2.1385,-7.6720,-1.2276,32
+kama,lead,minus present,-1.5158,-3.2385,0.2093,-4.1432,1.1116,32
+vidya,lead,minus present,-0.7274,-2.1703,0.9207,-3.0880,1.6333,32
+frama,lead,minus present,-3.9824,-5.2766,-2.3145,-6.2281,-1.7367,32
+hma,lead,minus present,-2.0967,-3.4236,-0.7057,-4.1674,-0.0261,32
+zlema,lead,minus present,-2.0877,-3.5159,-0.5843,-4.3000,0.1247,32
+tsmom_12,lead,minus present,-1.2047,-1.7927,-0.4947,-2.1859,-0.2235,32
+tsmom_multi,lead,minus present,-1.3583,-2.3362,-0.2614,-2.9472,0.2306,32
+present,lead,minus present,0.0000,0.0000,0.0000,-0.0000,0.0000,32
+turn_blend,lead,minus present,-1.4768,-2.0011,-0.8378,-2.3678,-0.5858,32
+turn_dyn,lead,minus present,-1.6447,-2.4494,-0.8768,-2.8413,-0.4481,32
+donchian,lead,minus present,-2.1284,-3.5765,-0.4775,-4.4962,0.2394,32
+donchian_ens,lead,minus present,-2.3652,-3.5296,-1.1949,-4.1360,-0.5944,32
+bollinger,lead,minus present,-2.1924,-3.4169,-0.8432,-4.1434,-0.2415,32
+slope_t,lead,minus present,-0.9298,-1.6262,-0.2661,-1.9607,0.1012,32
+efficiency,lead,minus present,-1.6142,-4.5367,0.9624,-5.8017,2.5732,32
+vol_target,lead,minus present,-1.2009,-2.7066,0.2115,-3.4160,1.0142,32
+vol_inverse,lead,minus present,-1.8741,-3.2557,-0.4754,-3.9891,0.2409,32
+semi_vol,lead,minus present,-1.0850,-2.4655,0.2992,-3.1823,1.0124,32
+vol_shock,lead,minus present,-1.1936,-3.3398,1.3025,-4.7474,2.3603,32
+hmm2,lead,minus present,-2.6638,-4.2164,-1.0023,-5.0927,-0.2349,32
+jump_model,lead,minus present,-1.9584,-2.9732,-0.9242,-3.5272,-0.3897,32
+cusum,lead,minus present,-2.5756,-3.7411,-1.3353,-4.3848,-0.7664,32
+page_hinkley,lead,minus present,-1.3300,-3.4582,0.8943,-4.6077,1.9476,32
+bocpd,lead,minus present,-1.1126,-2.3324,0.6108,-3.4062,1.1810,32
+kalman,lead,minus present,0.4009,-1.1139,2.1931,-2.1249,2.9266,32
+hp_filter,lead,minus present,-1.1160,-2.2253,0.1281,-2.9145,0.6825,32
+l1_filter,lead,minus present,-1.6220,-3.0666,0.0453,-3.9900,0.7461,32
+filter_rule,lead,minus present,-0.7437,-2.4491,1.1953,-3.5242,2.0369,32
+high52,lead,minus present,-1.6301,-2.7506,-0.3017,-3.4962,0.2361,32
+grossman_zhou,lead,minus present,-1.5807,-2.2218,-0.8821,-2.5947,-0.5668,32
+divergence,lead,minus present,-2.5939,-5.8272,0.2759,-7.2619,2.0742,32
+parabolic,lead,minus present,-1.1371,-3.7011,1.0743,-4.7973,2.5231,32
+range_bands,lead,minus present,-2.5126,-5.1451,-0.3931,-6.1734,1.1481,32
+logit,lead,minus present,-1.9849,-5.0115,0.5631,-6.2624,2.2925,32
+speeds,lead,minus present,-0.8499,-1.8584,0.2985,-2.4887,0.7889,32
+speeds_crash,lead,minus present,-1.1315,-2.0160,-0.1697,-2.5442,0.2811,32
+turn_126_21,lead,minus present,-0.2710,-1.1407,0.5866,-1.5973,1.0554,32
+turn_daily,lead,minus present,-0.5017,-1.1548,0.2108,-1.5509,0.5475,32
+present_crash,lead,minus present,-0.5834,-1.3752,0.3503,-1.8920,0.7252,32
+two_key,lead,minus present,-0.5809,-1.7643,0.7914,-2.5356,1.3739,32
+vote,lead,minus present,-0.4110,-1.8589,1.2641,-2.7977,1.9757,32
+ten_month,false_cost,alone,3.8958,2.9212,4.8570,2.3531,5.4385,32
+sma_200,false_cost,alone,4.6641,3.6258,5.6143,3.1061,6.2221,32
+sma_50_200,false_cost,alone,3.6861,2.6563,4.9202,1.8645,5.5076,32
+ema_10_50,false_cost,alone,6.3338,5.3412,7.2246,4.8468,7.8208,32
+ema_20_100,false_cost,alone,4.5607,3.5845,5.4367,3.0887,6.0327,32
+ema_50_200,false_cost,alone,3.1846,2.0219,4.5700,1.1486,5.2206,32
+macd,false_cost,alone,17.5057,15.6858,19.4739,14.5152,20.4962,32
+kama,false_cost,alone,10.9973,10.1228,11.7294,9.7277,12.2670,32
+vidya,false_cost,alone,5.4364,4.4858,6.2727,4.0300,6.8428,32
+frama,false_cost,alone,15.6218,13.3607,17.8946,12.0567,19.1869,32
+hma,false_cost,alone,12.0611,11.1113,12.9076,10.6471,13.4751,32
+zlema,false_cost,alone,10.3118,9.5786,10.9643,9.2118,11.4117,32
+tsmom_12,false_cost,alone,4.4815,3.4964,5.3888,2.9699,5.9930,32
+tsmom_multi,false_cost,alone,8.5447,7.6779,9.2612,7.2982,9.7912,32
+present,false_cost,alone,3.3730,2.3909,4.2584,1.8907,4.8554,32
+turn_blend,false_cost,alone,5.3123,4.6288,5.9778,4.2520,6.3725,32
+turn_dyn,false_cost,alone,4.9935,4.1949,5.6069,3.8702,6.1169,32
+donchian,false_cost,alone,9.1125,8.1996,9.7553,7.8607,10.3643,32
+donchian_ens,false_cost,alone,9.2692,8.4325,9.9828,8.0491,10.4893,32
+bollinger,false_cost,alone,8.7123,7.7063,9.5119,7.2790,10.1456,32
+slope_t,false_cost,alone,2.3508,1.4632,3.4756,0.7356,3.9661,32
+efficiency,false_cost,alone,1.7297,1.0427,2.5304,0.5428,2.9167,32
+vol_target,false_cost,alone,1.8904,1.4331,2.4019,1.1257,2.6550,32
+vol_inverse,false_cost,alone,4.8284,3.8692,5.8646,3.2504,6.4064,32
+semi_vol,false_cost,alone,2.3012,1.8355,2.7596,1.5800,3.0224,32
+vol_shock,false_cost,alone,4.1146,2.5203,5.9314,1.4191,6.8100,32
+hmm2,false_cost,alone,8.4910,6.3242,11.1132,4.7237,12.2583,32
+jump_model,false_cost,alone,4.0313,2.9425,5.1849,2.2561,5.8064,32
+cusum,false_cost,alone,4.2349,3.1305,5.1938,2.5910,5.8789,32
+page_hinkley,false_cost,alone,4.7567,3.4525,6.1454,2.6269,6.8865,32
+bocpd,false_cost,alone,5.6614,5.1030,6.1061,4.8647,6.4580,32
+kalman,false_cost,alone,4.5767,3.7832,5.3720,3.3176,5.8358,32
+hp_filter,false_cost,alone,3.3353,2.4489,4.4331,1.7467,4.9240,32
+l1_filter,false_cost,alone,4.7406,3.7237,5.8448,3.0537,6.4274,32
+filter_rule,false_cost,alone,5.7099,4.3138,7.1966,3.4280,7.9918,32
+high52,false_cost,alone,4.5199,3.4215,5.3967,2.9574,6.0824,32
+grossman_zhou,false_cost,alone,4.3853,3.6689,5.1628,3.2008,5.5699,32
+divergence,false_cost,alone,5.3325,4.3120,6.4684,3.6344,7.0305,32
+parabolic,false_cost,alone,1.1405,0.7895,1.5736,0.5188,1.7621,32
+range_bands,false_cost,alone,5.0050,4.3516,5.6614,3.9705,6.0396,32
+logit,false_cost,alone,2.6746,1.6940,3.8655,0.9119,4.4374,32
+speeds,false_cost,alone,4.5386,3.7448,5.2553,3.3396,5.7375,32
+speeds_crash,false_cost,alone,5.4213,4.4861,6.4896,3.8353,7.0073,32
+turn_126_21,false_cost,alone,3.9617,3.3835,4.4950,3.0816,4.8418,32
+turn_daily,false_cost,alone,5.3800,3.9742,6.5002,3.3629,7.3971,32
+present_crash,false_cost,alone,5.3114,3.8043,6.9170,2.8639,7.7589,32
+two_key,false_cost,alone,4.3224,3.6829,4.9692,3.2998,5.3450,32
+vote,false_cost,alone,4.2914,3.3781,5.1157,2.9088,5.6740,32
+ten_month,false_cost,minus present,0.5228,-0.8906,1.8100,-1.5194,2.5650,32
+sma_200,false_cost,minus present,1.2910,-0.3431,2.8681,-1.1312,3.7133,32
+sma_50_200,false_cost,minus present,0.3130,-1.0719,1.5423,-1.6626,2.2887,32
+ema_10_50,false_cost,minus present,2.9608,1.5125,4.3343,0.8407,5.0808,32
+ema_20_100,false_cost,minus present,1.1877,-0.3870,2.6764,-1.1309,3.5062,32
+ema_50_200,false_cost,minus present,-0.1884,-1.4449,0.9172,-1.9858,1.6089,32
+macd,false_cost,minus present,14.1326,12.4248,16.0195,11.4054,16.8599,32
+kama,false_cost,minus present,7.6243,6.5359,8.6176,6.0432,9.2054,32
+vidya,false_cost,minus present,2.0633,0.6314,3.3790,-0.0085,4.1352,32
+frama,false_cost,minus present,12.2488,10.4350,14.0276,9.5568,14.9407,32
+hma,false_cost,minus present,8.6880,7.8504,9.4253,7.5055,9.8706,32
+zlema,false_cost,minus present,6.9387,6.1643,7.7247,5.7534,8.1240,32
+tsmom_12,false_cost,minus present,1.1084,-0.0819,2.0755,-0.5278,2.7447,32
+tsmom_multi,false_cost,minus present,5.1717,4.1790,6.0758,3.7435,6.5998,32
+present,false_cost,minus present,0.0000,0.0000,0.0000,-0.0000,0.0000,32
+turn_blend,false_cost,minus present,1.9392,1.1220,2.7277,0.7200,3.1584,32
+turn_dyn,false_cost,minus present,1.6205,1.0176,2.3681,0.5975,2.6435,32
+donchian,false_cost,minus present,5.7394,4.5386,6.7667,4.0603,7.4185,32
+donchian_ens,false_cost,minus present,5.8962,4.9563,6.7497,4.5380,7.2544,32
+bollinger,false_cost,minus present,5.3393,4.2337,6.2386,3.8262,6.8524,32
+slope_t,false_cost,minus present,-1.0222,-2.0953,-0.1140,-2.5349,0.4905,32
+efficiency,false_cost,minus present,-1.6433,-2.3941,-0.9462,-2.7388,-0.5478,32
+vol_target,false_cost,minus present,-1.4826,-2.2445,-0.6316,-2.7029,-0.2624,32
+vol_inverse,false_cost,minus present,1.4553,0.5746,2.4428,0.0525,2.8582,32
+semi_vol,false_cost,minus present,-1.0718,-1.8545,-0.2415,-2.2927,0.1490,32
+vol_shock,false_cost,minus present,0.7415,-0.5460,2.2070,-1.3353,2.8183,32
+hmm2,false_cost,minus present,5.1180,3.1821,7.4771,1.8637,8.3722,32
+jump_model,false_cost,minus present,0.6582,-0.8657,2.1517,-1.6171,2.9336,32
+cusum,false_cost,minus present,0.8619,-0.9274,2.6274,-1.8379,3.5617,32
+page_hinkley,false_cost,minus present,1.3837,-0.7557,3.6888,-1.9990,4.7664,32
+bocpd,false_cost,minus present,2.2883,1.4971,3.0348,1.1206,3.4561,32
+kalman,false_cost,minus present,1.2037,-0.1384,2.5212,-0.8068,3.2141,32
+hp_filter,false_cost,minus present,-0.0377,-1.2308,0.9762,-1.7170,1.6415,32
+l1_filter,false_cost,minus present,1.3675,-0.0809,2.6641,-0.7119,3.4469,32
+filter_rule,false_cost,minus present,2.3368,0.7521,3.7908,0.0416,4.6320,32
+high52,false_cost,minus present,1.1469,-0.3820,2.5516,-1.0551,3.3488,32
+grossman_zhou,false_cost,minus present,1.0123,-0.1315,2.1185,-0.6769,2.7014,32
+divergence,false_cost,minus present,1.9594,0.6875,3.7216,-0.3459,4.2648,32
+parabolic,false_cost,minus present,-2.2326,-3.2803,-0.9489,-4.0081,-0.4570,32
+range_bands,false_cost,minus present,1.6320,0.9374,2.4591,0.4794,2.7846,32
+logit,false_cost,minus present,-0.6984,-1.7307,0.2229,-2.1732,0.7763,32
+speeds,false_cost,minus present,1.1655,-0.0082,2.2377,-0.5255,2.8566,32
+speeds_crash,false_cost,minus present,2.0483,0.7964,3.3021,0.1608,3.9357,32
+turn_126_21,false_cost,minus present,0.5886,-0.0511,1.2930,-0.4362,1.6135,32
+turn_daily,false_cost,minus present,2.0069,1.3868,2.5879,1.1051,2.9088,32
+present_crash,false_cost,minus present,1.9384,1.0197,3.1233,0.3415,3.5352,32
+two_key,false_cost,minus present,0.9494,-0.1003,1.9885,-0.6264,2.5251,32
+vote,false_cost,minus present,0.9184,-0.6021,2.3495,-1.3006,3.1374,32

@@ -9796,6 +9796,56 @@ entries:
   - docs/research/lines/high_return/search/areas/de_stocks.md
   - scripts/research/search/de_stocks/trials.csv
 
+- id: trend_toolkit
+  title: 'Trend and turning-point toolkit: 53 tools for leaving large falls early, one setting each, on 30 stock markets'
+  group: exploratory
+  status: exploratory
+  tested_on: '2026-12-28'
+  family: trend
+  asset_class: stock indices of 28 countries, Nasdaq-100, US small companies; Bitcoin beside them
+  horizon: weeks to months
+  idea: 'A faster market filter than the present one (out when down over 12 months and 1 month): moving averages (EMA 10/50, 20/100, 50/200,
+    adaptive, lag-free), return signs over several horizons, channels, volatility triggers and targeting, hidden Markov and jump models,
+    CUSUM and Bayesian change points, one-sided Kalman, Hodrick-Prescott and L1 filters, drawdown rules, divergence, a learned
+    classifier, and seven ensembles. The aim: stay in through ordinary setbacks, be out for a large part of falls of 20% and more.'
+  reason: The present filter acts late; the owner finds a 12-month condition pointless because most corrections are shorter.
+  idea_source: Owner's order of 28 Dec 2026; survey of the literature with every source marked page, abstract or memory
+  data: ext/french daily market, ext/index_daily (27 national indices, Nasdaq-100, Russell 2000), ext/crypto bitstamp daily
+  period: 1928 to 2021; Bitcoin 2013 to 2024
+  data_read:
+  - ext/french daily US market and ext/index_daily, 29 indices | to 2021-12-31 | in-sample, 48 tools that can be chosen and five beside
+  - ext/crypto bitstamp Bitcoin | 2013 to 2024-12-31 | beside the rest
+  result: 'Medium-speed trend tools avoid 50% to 65% of falls of 20% and more, the present filter 26% (17% of fast falls, no more than
+    holding its average share); 33 tools are better there beyond chance (max-t over all). No tool earns more at the same exposure beyond
+    chance, and none grew faster than holding from 2010 on. Every second exit is a false alarm; about 60% of the first half year of the
+    rebound is missed. The frozen rule picks page_hinkley (64% avoided, invested 49% of the time, gain +1.4 points a year, -0.2 to 3.2),
+    a narrow pass that changes without Europe or without 2007-09; its score also rewards holding little. Best on most measures but named
+    after the outcome: kalman (59% avoided, +1.9, -0.5 to 4.8). No gain on random walks or shuffled history. Warnings of a reversal
+    (divergence, steep rises) and volatility rules added nothing.'
+  headline:
+    metric: gain of the picked form against the same average share held, points a year
+    value: 1.38
+    lo: -0.23
+    hi: 3.18
+  benchmark: The same index held at the tool's average share; the present filter; the 10-month rule; holding
+  verdict: In-sample; no tier. The evidence picks a family (trend over a few weeks to half a year) and not a tool. Choice between the
+    rule's pick and kalman is the lead's
+  failure_class: selection
+  locked_read: none
+  trials: 301
+  reopen_if: The pre-registered test on European small-company funds (europe_smallcap_filter) adopts one form; or a large fall in years
+    nobody has read.
+  notes: 'Closest entries: search_portfolio (present filter, 10-month rule), turning_point_lev, risk_layer, ind_trend, idea_w2_08.
+    About 24 independent calendar windows hold all 291 large falls.'
+  links:
+    result: docs/research/lines/high_return/trend_toolkit/RESULTS.md
+    code: scripts/nl/trend_toolkit
+  sources:
+  - docs/research/lines/high_return/trend_toolkit/RESULTS.md
+  - docs/research/lines/high_return/trend_toolkit/PROTOCOL.md
+  - docs/research/lines/high_return/trend_toolkit/SURVEY.md
+  - scripts/nl/trend_toolkit/trials.csv
+
 - id: crypto_engine2_stage1
   title: 'Chart engine, second version, stage 1: does it recognise what a chart reader would accept'
   group: exploratory
