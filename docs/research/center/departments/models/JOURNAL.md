@@ -2,16 +2,20 @@
 
 ## Resume here
 
-Round `models-r02`, stage `scouting` **finished on 28 December 2026, waits for the head's decision on the cards. Nobody is running.**
-- Page `rounds/models-r02.md`, cards `ml_coin_week_rank` (advice: test), `ml_coin_day_rank` and `ml_smid_rank_ls` (advice: reject), scout's notes `notes/models-r02_sources.md`.
-- Code `scripts/research/center/models/r02_arithmetic.py`, `r02_speeds.py`, `r02_overlap.py` (needs the panel of `scripts/research/neutral/crypto_panel.py`, deleted, build it again into a scratch folder); tables in the store `nl_results/center/ml_coin_rank_ls/` (25 MB).
-- **Disk (owner, 28 December): 50 GB stay free.** Reuse the stored fits of `crypto_models`, copy nothing, delete only own scratch files, ask the head before a run that writes more than 5 GB.
-- No return of the new book before he approves. Then: plan first, skeptic on it, checker's readings, and only then the book on 2022 to 2024.
+Round `models-r02`, stage `testing`, **step 1: plan repaired after the skeptic's ten points; checker writes his readings, quant builds on made-up data** (28 December 2026). `ml_coin_week_rank` approved, the other two cards rejected.
+- Done: closest source read (arXiv 2611.01951), plan and settings drafted, hurdles simulated (`r02_hurdles.py`). Skeptic writes `notes/models-r02_skeptic_plan.md`.
+- Order: plan `docs/research/next-level/prereg/ml_coin_week_rank.md`, settings `config/research/ml_coin_week_rank.yaml`; code by `rc-quant`, tried on made-up data only; `rc-skeptic` on the plan; `rc-checker` writes his readings; plan answers them; report to the head, who commits and freezes. Only then the book on 2022 to 2024.
+- **No return of the book before the freeze. Nothing is built for 2025 or 2026 before the head orders it**: only state its size.
+- Disk: at least 30 GB stay free (head's last word); ask before a run that writes more than 5 GB. Say nothing to `crypto`; if the worst fifth is mostly coins after a deep fall, report it to the head as a finding.
+- Every brief carries the access sentence of the round page word for word.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-28, models-r02, skeptic and lead: verdict "stands after named repairs", ten points, all repaired in the text (`notes/models-r02_skeptic_plan.md`); joint chance of the hurdles in `r02_joint.py`.
+- 2026-12-28, models-r02, lead: plan `ml_coin_week_rank` drafted; skeptic started.
+- 2026-12-28, models-r02, lead: gate 1 passed; page and journal set to `testing`.
 - 2026-12-28, models-r02, lead: speeds of the 24-hour ranking, round page, three cards, trial rows. Reported to the head.
 - 2026-12-28, models-r02, lead: arithmetic of turnover, cost, funding, coverage and overlap with the eight signals; scout's notes received.
 - 2026-12-28, skeptic and checker on the result, result page, draft entry, card, round page. Handed in.

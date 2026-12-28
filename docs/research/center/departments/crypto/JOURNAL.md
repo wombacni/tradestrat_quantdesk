@@ -2,12 +2,15 @@
 
 ## Resume here
 
-**Rule since gate 1 (head, 28 December 2026):** robots.txt and terms come before the first request to any site. Where use counts as consent, no request at all without the owner. Coinbase and Gemini were cleared by the owner on 28 December 2026 (private research, nothing committed). Not cleared: Binance.US (one refused request in this round), crypto.news (terms count access as consent; pages opened by the data engineer before that was noticed), all others.
+**Sites (head and owner, 28 December 2026):** robots.txt and terms come before the first request to any site. Sites whose terms count use as consent may be read and their free data used; name the site in the notes. What they forbid to programs is not done; one refusal ends the site (Binance.US, Bitstamp); no accounts, keys, paywalls. Binance is the first source.
+At least 30 GB stay free on the laptop; tell the head before writing more than 5 GB.
 
 Round `crypto-r01`, stage `testing`, 28 December 2026. Closed inside the round: `cr_delisting_short` rejected; `coin_america_forward` frozen (do not touch plan, settings, `forward_ic.py`, `forward_fetch.py`).
-**Done:** screen `cr_america_market_filter`: NO USE, recomputed (round page, entry `entries/coin_america_market_filter.yaml`). Card `cr_fall_goes_on` written, status `proposed`.
-Nothing runs. **Prices of 2025 and 2026 stay closed for `cr_fall_goes_on`; no return of a new form (2020, 2021, other depths, holds, the 18 sub-books) before the head approves.**
-Next, if approved: plan as a pre-registration, `rc-skeptic`, `rc-quant` with made-up markets, freeze and read by the head's order.
+**Now:** head's decisions on `cr_fall_goes_on` (28 December 2026, late): odds accepted, one claim, step 1 with p at most 0.10 by fortnight draws, two conditions put back to their wording before the skeptic's leak. Plan and settings changed; `rc-quant` changes `falls/` and runs the worlds again (rows in `nl_results/center/crypto/falls/worlds/`). The lead has read all six files.
+Next: his report, odds into section 8 of the plan (marked @@ODDS@@), `--compare` and counts, short report, the head commits and freezes. **No return of the rule for any year before the freeze.**
+A leak to keep in mind: the skeptic saw how the rule's 2024 mean lies against its mean of 2022 to 2024 (a faulty script); direction not passed on, in `trials.csv`.
+Done: screen `cr_america_market_filter`: NO USE, recomputed (round page, entry `entries/coin_america_market_filter.yaml`). Card `cr_fall_goes_on` written, status `proposed`.
+**Prices of 2025 and 2026 stay closed for `cr_fall_goes_on` until the head's written order.**
 
 ## Log
 
@@ -21,3 +24,4 @@ Newest first: date and time, who, what was done, where the files are, what comes
 - 28 Dec 2026, lead: skeptic's attack taken; delisting plan withdrawn before the freeze, forward plan repaired; report to the head.
 - 28 Dec 2026, lead: head's second decision; figures for `cr_fall_goes_on` begun; screen of the market filter planned.
 - 28 Dec 2026, lead: market filter run, recomputed and written down; card `cr_fall_goes_on` handed to the head.
+- 28 Dec 2026, lead: plan repaired and read against the checker's list; code written, tests on made-up markets still running; interim report to the head.

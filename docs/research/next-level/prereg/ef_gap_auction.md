@@ -16,14 +16,13 @@ replication: []
 benchmark: "like stocks without a gap on the same day, from auction to auction; SPY beside it"
 factors: []
 headline: grid_average
-grid: {rung_atr: [0.75, 1.0, 1.25, 1.5]}
+grid: {}
 costs: {bps: 3.5, borrow_bps: 0, financing_spread: 0.0}
 cash: zero
 sizing: "ten places a side of a tenth of the account, a quarter of a place at each of four limits"
 lag: 0
 ppy: 252
 max_tier: B
-unit: day
 falsified_if:
   - "AGAINST if the net lead of both legs over like stocks is zero or below in development"
   - "STOP without a read unless the net lead passes a one-sided p of 0.05 and the other conditions of section 5 hold"
@@ -51,7 +50,7 @@ Nearest: `NC01`, `IS02`, `IS04`, `IN07`, `P05` (all bought or sold at 9:31, 9:36
 
 **The evening before (D-1, after the close).** Known: last official close, ATR (mean true range of the 14 sessions to D-1, in percent of the last close), lists, ex-days.
 
-1. In are members of the day; last close from 5 dollars; median turnover of 20 sessions from 5 million dollars.
+1. In are members of the day; last close from 5 dollars; median turnover of 20 sessions from 5 million dollars; **ATR from 1% of the last close** (a company with an agreed takeover hardly moves: a tiny step would count as a large gap there).
 2. Out: ex-day of a split, spin-off, special dividend or new share on D; sessions whose ATR window holds a listed false day of the panel (note `data`, section 5) or a split without repair; early-close days. An ordinary dividend with ex-day D is taken off the last close.
 3. Four limits a side: last close times (1 - k x ATR) for a purchase, (1 + k x ATR) for a short sale, k = 0.75, 1, 1.25, 1.5; rounded to the cent away from the last close.
 4. Short side out where Rule 201 is in force on D: the stock traded 10% or more under its previous close during D-1.
@@ -61,7 +60,7 @@ Nearest: `NC01`, `IS02`, `IS04`, `IN07`, `P05` (all bought or sold at 9:31, 9:36
 7. **When there are too many:** ranked by distance in ATR, largest first, at most ten stocks a side. **Why not decided the evening before, as the head asked:** one limit one ATR away fills on about 0.7% of all stock-days a side. Forty orders sent blind would fill once in four days; 1,500 stocks times a tenth of the account cannot be reserved. The price at 9:27 is seen
    before the auction, the order is in before the 9:28 cut-off, and nothing of the opening is used.
    **The desk's lag rule:** the lag-1 form is every order of steps 1 to 4, decided the evening before for all stocks of the lists. No account can place it, but it can be computed honestly, and it stands beside the main figure under that name (one more counted look, no verdict from it).
-8. Size: a tenth of the account a stock, a quarter of it at each limit, whole shares rounded down (no fraction may enter an auction). Buying power needed: ten places a side = twice the account, the ordinary margin; none is held overnight. Not checked: how the broker reserves buying power for four limits a stock, and whether its rule on day trades below 25,000 dollars has gone.
+8. Size: a tenth of the account a stock, a quarter of it at each limit, whole shares rounded down (no fraction may enter an auction). Buying power needed: ten places a side = twice the account, the ordinary margin; none is held overnight. Not known: how the broker counts four unfilled limits a stock against the buying power; it rejects orders that would put the account into a margin deficit.
 
 **The auction.** 9. A limit is filled if the official opening price of the listing exchange is better than the limit by at least one cent; price = the official opening. **A print exactly at the limit is no fill** (others stand before us). The hour of the auction does not matter: a stock opened late at 9:47 fills then.
    No opening auction by 15:30, or none at all: no fill. A halt before the opening: the order waits for the opening auction; a reopening auction after a halt is not used.
@@ -75,6 +74,9 @@ There is no spread, but **our order moves the price**. What is known: a closing-
 
 - **Charged per filled case, in the claim and in the account:** the larger of 7 bp and 1 bp of fees + 37.5 x root(q) + 12.5 x root(q); q = the **whole place** in percent of the median daily turnover. The 37.5 is three times the closing figure and **my assumption** (the opening auction is six to ten times smaller; a square-root law gives 2.4 to 3.2).
 - **The place of the claim is 2,500 dollars, an account of 25,000.** That gives 7.3 bp as a mean of days. At 100,000 dollars (place 10,000) it is about 9 bp, in the S&P 600 14 to 30; at 10,000 dollars the floor. All three are shown; the claim is judged at 25,000. "How much money can this carry" is an answer of the test, not a condition.
+- **Day trades below 25,000 dollars.** Every filled order here is a day trade. The old American rule allowed an account under 25,000 dollars three of them in five business days: the account of 10,000 dollars, with about 34 filled stocks a week in the ten places a side, could not have run this rule at all. FINRA has replaced that rule by an intraday margin from 4 June 2026, with time for
+  brokers until 20 October 2027 ([notice 26-10](https://www.finra.org/rules-guidance/notices/26-10)); Alpaca says that it switched on 4 June 2026 and lowered the minimum for four times intraday buying power from 25,000 to 2,000 dollars ([its page](https://alpaca.markets/blog/finra-retires-the-pdt-rule-introducing-alpacas-new-intraday-margin-framework/), both read 28 December 2026 through a summarising tool).
+  **So the figures at 10,000 dollars for 2017 to 2021 are arithmetic: possible under today's rules, forbidden then.** Another broker may still apply the old rule until October 2027.
 - **Twice the cost** = twice the charged amount, floor and fee included. Shown beside every main figure. It is no condition for the read, because my own expectation (13.5 before cost) does not reach it (14.6): if the test ends between once and twice, the page says **"does not survive twice the assumed cost"**, and by protocol section 6 no tier above C is possible.
 - **The figure to look at is the cost at which the lead is zero.** Real fills can only be measured with real orders; the simulated account cannot do it.
 - Borrowing: no fee assumed; unproven, as no history of borrowable stocks exists. Shown apart: S&P 500, Nasdaq-100 and 400 with a price from 10 dollars.
@@ -89,7 +91,7 @@ There is no spread, but **our order moves the price**. What is known: a closing-
 **Three checks before any return; their figures are written here at the freeze:**
 
 1. **Nasdaq-100, days without a gap only** (opening within half an ATR): the rule above gives the Databento cross on at least 99% of days, within half a bp. The gap days are kept for the control below and not looked at here.
-2. **NYSE and all others: is the print an auction?** For every order day: size of the official print against the volume of its own minute and against the largest minute from 9:30 to 9:44. **Sound** = at least half of its own minute's volume, or at least a quarter of the largest minute. Everything else is **unsound** (the known fault, a small early trade, is unsound by this rule).
+2. **NYSE and all others: is the print an auction?** For every order day: size of the official print against the volume of its own minute and against the largest minute from 9:30 to 9:44. **Sound** = at least half of its own minute's volume **and** at least a quarter of the largest minute. Everything else is **unsound**. (The first form said "or"; made-up markets showed that a small early print alone in a thin minute then passes and leaves 2.9 bp of false gain.)
 3. The share of unsound prints among order days, by exchange and list. **If it is over 2% on the NYSE, the plan is not frozen for NYSE names** until the cause is known.
 
 **Repairs, in this order, each counted:** (i) unsound prints out; (ii) official opening more than 10 bp outside the low-high range of the minute bars from one minute before to one minute after its time stamp: out; (iii) overnight step of raw prices and panel more than 3 points apart: out; (iv) official close and raw daily close more than 1% apart: out.
@@ -120,12 +122,14 @@ There is no spread, but **our order moves the price**. What is known: a closing-
 4. above zero before cost on NYSE and on Nasdaq names, each alone (listing exchange of the day; others and unknown count in the main figure only);
 5. the account of 25,000 dollars above zero after cost.
 
-**What the sample can show.** Errors from stand-in stocks: both legs 3.6 bp (3.4 to 4.1 by the skeptic's three ways), long 5.5, short 4.4. Chance of passing **all five** conditions, simulated with the plan's own order days and planted leads ([output](../../center/departments/events_flow/notes/events_flow-r01_power_joint.txt)):
+**What the sample can show.** Errors from stand-in stocks: both legs 3.6 bp (3.4 to 4.1 by the skeptic's three ways), long 5.5, short 4.4. Chance of passing **all five** conditions, simulated with the plan's own order days and planted leads ([output](../../center/departments/events_flow/notes/events_flow-r01_power_joint.txt); `scripts/research/center/events_flow/power_joint.py` rebuilds everything from the store):
 
 | true lead before cost, bp | 0 | 7.5 (cost only) | 10 | **13.5 (my expectation)** | 17 | 22 |
 |---|---|---|---|---|---|---|
-| passes all, of 100 | 0 | 5 | 19 | **56** | 88 | 99 |
-| account of 25,000 dollars, a year | -8% | 0% | 3% | 7% | 11% | 16% |
+| passes all, of 100 | 0 | 4 | 20 | **54** | 89 | 99 |
+| account of 25,000 dollars, a year | -8% | 0% | 3% | 7% | 10% | 16% |
+
+The finished program on 300 made-up markets of its own finds 15 at 10 bp and **49 at 13.5**, and at a true net lead of zero a false "worth a read" in 4.5 of 100. The lower figures are the ones to quote.
 
 So **a STOP does not refute the idea at the size I expect; it refutes about 20 bp and more.** The yearly mean of the unhedged account has an error of 4.5 points over these five years: its figure is a description, only its sign is a condition.
 
@@ -136,7 +140,7 @@ So **a STOP does not refute the idea at the size I expect; it refutes about 20 b
 Account of 25,000 dollars (10,000 and 100,000 beside it), ten places a side, step 7, **not hedged**: the net exposure is 18% of the account on average and over 40% on one day in ten. Shown: return a year, volatility, largest loss, worst single day with its number of positions, days without an order and without a fill, times the account is turned, share of the money lost to
 whole shares (at 10,000 dollars about 85% is placed), each year; at base and twice the cost; before cost; SPY and its open-to-close return beside it. Beside it, chosen from never: twenty orders a side with the same size of a place; the same account with SPY sold or bought against the net exposure at the opening.
 
-**Expected, corrected downwards.** Gate 1 said 15% a year. That counted every gap, also those nobody could have seen at 9:27. With ten orders a side the account is turned 56 times long and 60 times short: **about 7% a year**, volatility 8% to 12%, largest loss 10% to 15%; about 5% at 100,000 dollars; if there is no edge, 8% a year is lost.
+**Expected, corrected downwards.** Gate 1 said 15% a year. That counted every gap, also those nobody could have seen at 9:27. With ten orders a side the account is turned 52 times long and 54 times short: **about 7% a year**, volatility 8% to 12%, largest loss 10% to 15%; about 5% at 100,000 dollars; if there is no edge, 8% a year is lost.
 
 ## 7. Shown always, chosen from never
 
@@ -150,10 +154,45 @@ orders. Look-ahead: all data after 9:27 replaced by noise must leave every order
 
 Settings: `config/research/ef_gap_auction.yaml`. **Not tested:** real fills, partial fills, refusal of an order by the broker, the time between 9:27:00 and 9:28:00 for a program, stocks outside the lists.
 
-## 9. Answers to the questions of the skeptic (two coders must read alike)
+## 9. Readings, fixed before the freeze
 
-1. Average over the limits: one mean over the day's filled orders (section 5). 2. FALSE PRICE: more than 3 bp lower, both legs together. 3. Judged: the repaired cases. 4. Listing exchange of the day, from the auctions themselves (the exchange that sent the official opening), else the security master. 5. Ten best days: by the net lead of both legs; for the
-lead only, not for the account. 6. Like stocks: before the cut to ten; stocks with results are not among them. 7. Last pre-market trade: any age and size since 4:00 of that morning; age shown. 8. Results: 8-K item 2.02 by its acceptance time up to 9:20; a calendar entry "before the open" without such a filing counts as known (the date is announced ahead). 9. A stock in two lists: the larger list
-(S&P 500 and Nasdaq-100 before 400 before 600). 10. Twice the cost: of the whole charged amount. 11. No closing auction: the return to the exit, also over the night, enters the day of the entry.
+Answers to the skeptic, the checker ([40 questions](../../center/departments/events_flow/notes/events_flow-r01_gap_readings.md)) and the quant ([25 questions](../../center/departments/events_flow/notes/events_flow-r01_gap_build.md)). Where a point is not named, the reading written there as "I would take" by the checker holds; where he and the program differ, this list decides.
 
-Attack: [skeptic's note](../../center/departments/events_flow/notes/events_flow-r01_skeptic_gap_plan.md). Not taken over: a hedge in the main account (it would double the orders of a small account; shown beside it).
+**Stocks and the evening**
+1. Three lists: S&P 500 with Nasdaq-100, 400, 600; a stock in two counts in the larger. Share classes are two stocks. Early-close days are out altogether.
+2. Last close = the panel's `price` of D-1 (raw daily close, repaired), at most five calendar days old. An ordinary dividend of ex-day D is taken off for every use of it. A dividend of 5% or more counts as special.
+3. ATR = mean of the 14 true ranges to D-1 on the panel's scaled prices over the scaled close of D-1; all 14 needed. Median turnover: all 20 sessions needed.
+4. False days: the seven of note `data`, JWN 2018-03-26, WYN 2018-06-01, GRUB 2021-06-15, and the 14 sessions after each. The panel's `suspect` flag is not used.
+5. Rule 201: low of D-1 at or under 90% of the close before, on scaled prices.
+
+**The morning**
+6. Last pre-market trade: close of the last minute bar stamped 4:00 to 9:26, any age and size.
+7. Results known: 8-K with item 2.02 (no amendments), `accepted_at` turned from UTC to New York, from 16:00 of D-1 to 9:20 of D; or a calendar row announced in that window, or "before the open" of D without regard to its hour. Filing to stock by company number and by ticker, both; stocks without a match count as without results, their share is stated.
+8. The cut to ten: by distance in ATR, ties alphabetical, after all exclusions known at 9:27. What a repair takes out later leaves its place empty.
+
+**The prints**
+9. **Listing exchange of the day = the exchange that sent the official close (code M) on D-1;** none: the security master. The official opening is the Q print of that exchange, else its O print; prints of other exchanges never count. Two of a kind: the larger size. After 15:30: none.
+10. Official close: code M of the same exchange, else 6, else the raw daily close; the larger size. (Codes M and 6 to be confirmed with Q and O.) No trading at all: the next official auction of either kind, else the panel's last payment.
+11. A day for which the service gave no answer ("no auction data": six companies in December 2021, and units without a row) is out for cases and like stocks and counted; it is not "no auction held".
+12. Repair (i) as in section 4, on the row that was chosen; a minute without a bar: unsound. (ii) bars one minute before to one after. (iii) raw daily bars against the panel, opening over the close before. (iv) on D-1 **and** D. All four also clean the like stocks.
+13. By hand: an opening over 40% is taken out only if a second source shows a fault of the data, without looking at a later price; each decision with its reason in the file.
+
+**Lead**
+14. Like stocks pass steps 1 to 3 of section 2, had no order wanted before the cut (a stock without a pre-market trade is one of them, one over 40% away is not), no results known, both auctions, and an opening within half an ATR. Fewer than 20: the last condition falls, the others stay. They bear no cost.
+15. Cost = the larger of 7 and (1 + 50 x root(q)).
+16. One mean over all filled orders of a leg on a day; no average of four series. A day without a fill is not in the series; lags count its observations; Bartlett weights, no correction; normal p.
+17. Each limit alone, and the lag-1 form (with stocks that had results in the night, no cut), use the like stocks of the main form.
+
+**Conditions**
+18. Condition 2: two separate figures. Ten best days by the net lead of both legs.
+19. Condition 3: the list is **down for purchases, up for short sales**; median over all stocks of the list that pass steps 1 to 3; the cases of that list and side are taken out, not the day.
+20. Condition 4: exchanges by point 9. Condition 5: final equity above the start, repaired cases only.
+21. FALSE PRICE, independent source: the same orders, only days with both prices, only the case's opening is exchanged; official less cross in the mean net lead of both legs over 3 bp. (By the made-up markets this finds false prints on 20% of days in 95 of 100, on 5% of days in 45.)
+22. FALSE PRICE, NYSE: "firmest" = the print's minute is the largest from 9:30 to 9:44 and the print holds at least half of it. It applies if the lead before cost on all NYSE cases is above zero and inside the firmest group zero or below.
+
+**Account**
+23. A place = a tenth of the equity of the evening before; whole shares at the limit price; q from the place at that equity. No interest. Hedge with SPY (shown only): 7 bp.
+24. Second bar after the auction: the first bar stamped at least two minutes after the auction's minute. Pessimistic price: the minute's `vwap` from the raw bar file.
+25. Shown apart in addition: the last 60 sessions of a company, by the reason of its end. A day on which a takeover is announced is no overnight move that comes back; it stays in, because nobody sorts it out by rule at 9:27.
+
+Not taken over from the skeptic: a hedge in the main account (it would double the orders of a small account; shown beside it).

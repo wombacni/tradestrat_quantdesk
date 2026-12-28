@@ -1,6 +1,6 @@
 # ruff: noqa  (tests of the one-off loader; made-up answers, made-up key, temporary store, no network)
 """Run: python auctions_test.py. Every case starts the loader's real ``main()`` in its own process, through the desk's provider and the
-vendor's client; only ``requests.Session.request`` is replaced. Also tests auctions_check.py on made-up data."""
+vendor's client; only ``requests.Session.request`` is replaced. auctions_check.py: auctions_check_test.py."""
 import json
 import os
 import shutil
@@ -224,36 +224,9 @@ def main():
                            stdin=subprocess.DEVNULL, env={k: v for k, v in os.environ.items() if not k.startswith("ALPACA")})
         assert r.returncode == 1 and "Terminal" in r.stdout and "Traceback" not in r.stderr, r.stdout + r.stderr
         print("real command line without key:", r.stdout.strip())
-
-        check_test(fresh("check"))
     finally:
         shutil.rmtree(tmp)
     print("ALL TESTS PASSED")
-
-
-def check_test(s):
-    """auctions_check.py against made-up crosses: exchange Q, condition O must come out as the official opening print."""
-    days = pd.bdate_range("2019-01-02", periods=5)
-    (s / "ext/databento").mkdir(parents=True)
-    cx = pd.DataFrame({"date": days, "ticker": "AAPL", "open_cross": 10.0, "open_size": 500.0, "close_cross": 10.5, "close_size": 900.0,
-                       "official": True, "split_factor": 1.0, "segment": 0})
-    cx.to_parquet(s / "ext/databento/crosses.parquet")
-    (s / "ext/alpaca_auctions/raw").mkdir(parents=True)
-    pr = []
-    for d in days.strftime("%Y-%m-%d"):
-        for lab in ("AAPL", "IBM"):
-            pr += [(lab, d, "o", "Q", 10.0, 500.0, "O"), (lab, d, "o", "P", 10.03, 7.0, "Q"), (lab, d, "c", "Q", 10.5, 900.0, "6")]
-    pd.DataFrame(pr, columns=["label", "date", "side", "x", "p", "s", "c"]).to_parquet(s / "ext/alpaca_auctions/raw/a.parquet")
-    (s / "nl_results/center/ef_r01").mkdir(parents=True)
-    pd.DataFrame({"date": days, "label": "IBM", "big_vwap": 10.03}).to_parquet(s / "nl_results/center/ef_r01/day.parquet")
-    pd.Series({"IBM": "NYSE", "AAPL": "NASDAQ"}).to_csv(s / "nl_results/center/ef_r01/exchange.csv")
-    r = subprocess.run([sys.executable, str(HERE / "auctions_check.py")], capture_output=True, text=True, env={**os.environ, "QUANTDESK_STORE": str(s)})
-    assert r.returncode == 0 and "Fertig" in r.stdout, r.stdout + r.stderr
-    t = pd.read_csv(s / "ext/alpaca_auctions/check.csv")
-    nd = t[t.reference == "Nasdaq-100 opening cross"].iloc[0]
-    ny = t[t.reference == "NYSE, largest minute 9:30-9:44"].iloc[0]
-    assert (nd.x, nd.c, nd["equal %"]) == ("Q", "O", 100.0) and (ny.x, ny.c) == ("P", "Q")
-    print("auctions_check.py on made-up data: right print found")
 
 
 if __name__ == "__main__":

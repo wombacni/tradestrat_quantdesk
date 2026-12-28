@@ -59,9 +59,8 @@ def main():
     print("ndx member-days", len(x), "with official open cross", x.open_cross.notna().sum(), "labels missing in crosses", sorted(x[x.official.isna()].label.unique())[:12])
     x = x[x.open_cross.notna()]
     x["d_vs"] = x.d_open
-    src = {"a daily open": "d_open", "b first bar open": "f_open", "c first bar low": "f_low", "c first bar close": "f_close", "big bar vwap": "big_vwap", "max(daily open, first bar close)": None}
-    x["mx"] = np.maximum(x.d_open, x.f_close)
-    src["max(daily open, first bar close)"] = "mx"
+    # removed 28 Dec 2026: every column that set a price of a later moment (first bar low and close, minute vwap) against the cross
+    src = {"a daily open": "d_open", "b first bar open": "f_open"}
     rows = []
     for n, col in src.items():
         rows.append(stats(x[col], x.open_cross, n + " | all"))
@@ -134,24 +133,6 @@ def main():
                              "daily open = big bar open%": round(((z.d_open / z.big_open - 1).abs() < 5e-6).mean() * 100, 1)})
     show(rows, "first minute by index and exchange", "t1_first_minute.csv")
 
-    # when the big print comes after the first bar: which of the two does the daily open follow
-    y = s[(s.ex == "NYSE") & (s.big_m > s.f_m) & s.gapok]
-    print("\nNYSE days where the largest of the first 15 minutes is after the first bar:", len(y))
-    show([stats(y.d_open, y.f_open, "daily vs 1st bar open"), stats(y.d_open, y.big_open, "daily vs big-bar open"), stats(y.d_open, y.big_vwap, "daily vs big-bar vwap"),
-          stats(y.f_open, y.big_vwap, "1st bar open vs big-bar vwap")], "NYSE late opening")
-    rows = []
-    for gn, y in (("NYSE 400/600", s[(s.grp > 1) & (s.ex == "NYSE")]), ("NASDAQ 400/600", s[(s.grp > 1) & (s.ex == "NASDAQ")])):
-        for k in (1, 2):
-            y2 = y[y.gapok]
-            a = y2.d_open <= limit(y2, k)
-            for other in ("f_open", "f_close", "big_vwap"):
-                b = y2[other] <= limit(y2, k)
-                rows.append({"set": gn, "k": k, "vs": other, "daily fills": int(a.sum()), "daily yes other no": int((a & ~b).sum()), "other yes daily no": int((~a & b).sum())})
-            z = y2[a]
-            for other in ("f_close", "big_vwap"):
-                st = stats(z.d_open, z[other], f"{gn} k={k}: daily open vs {other}")
-                print(st)
-    show(rows, "fill decision agreement", "t1_smid_fills.csv")
     # close
     rows = []
     for g, gn in ((2, "400"), (3, "600")):

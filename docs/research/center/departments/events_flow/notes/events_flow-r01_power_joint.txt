@@ -1,9 +1,10 @@
-range ratio against stand-ins of the same list and day: median form {-1: 1.28, 1: 1.28}  mean form {-1: 1.53, 1: 1.51}  power script {-1: 1.6, 1: 1.43}
+orders a year {-1: 5739, 1: 5982} ; stocks filled {-1: 2424, 1: 2009} ; account turned, ten a side {-1: 52, 1: 54}
+range ratio against stand-ins of the same list and day: median form {-1: 1.28, 1: 1.28}  mean form {-1: 1.52, 1: 1.51}  power script {-1: 1.6, 1: 1.44}
 cost of a place of 2,500 dollars, mean of fills 7.2 ; of 10,000 8.7 ; fills on days when the list gaps 0.4
 the same as mean of days 7.3
-true lead before cost 0: account -7.8% a year (error 4.5); pass %: p 0.05 0, account over 0 4, without 2020 1, without 10 best days 0, NYSE and Nasdaq before cost 28, without days the list gaps 3, ALL 0, ALL and over 0 at twice the cost 0
-true lead before cost 7.5: account 0.1% a year (error 4.3); pass %: p 0.05 5, account over 0 51, without 2020 52, without 10 best days 9, NYSE and Nasdaq before cost 89, without days the list gaps 49, ALL 5, ALL and over 0 at twice the cost 2
-true lead before cost 10: account 3.2% a year (error 4.1); pass %: p 0.05 20, account over 0 78, without 2020 83, without 10 best days 31, NYSE and Nasdaq before cost 97, without days the list gaps 80, ALL 19, ALL and over 0 at twice the cost 8
-true lead before cost 13.5: account 6.8% a year (error 4.4); pass %: p 0.05 58, account over 0 94, without 2020 98, without 10 best days 72, NYSE and Nasdaq before cost 99, without days the list gaps 96, ALL 56, ALL and over 0 at twice the cost 38
-true lead before cost 17: account 10.7% a year (error 4.5); pass %: p 0.05 88, account over 0 99, without 2020 100, without 10 best days 96, NYSE and Nasdaq before cost 100, without days the list gaps 100, ALL 88, ALL and over 0 at twice the cost 76
-true lead before cost 22: account 16.1% a year (error 4.3); pass %: p 0.05 99, account over 0 100, without 2020 100, without 10 best days 100, NYSE and Nasdaq before cost 100, without days the list gaps 100, ALL 99, ALL and over 0 at twice the cost 98
+true lead before cost 0: account -7.7% a year (error 4.5); pass %: p 0.05 0, account over 0 4, without 2020 1, without 10 best days 0, NYSE and Nasdaq before cost 26, without days the list gaps 2, ALL 0, ALL and over 0 at twice the cost 0
+true lead before cost 7.5: account 0.3% a year (error 4.3); pass %: p 0.05 5, account over 0 51, without 2020 52, without 10 best days 9, NYSE and Nasdaq before cost 91, without days the list gaps 53, ALL 4, ALL and over 0 at twice the cost 1
+true lead before cost 10: account 3.0% a year (error 4.5); pass %: p 0.05 21, account over 0 76, without 2020 79, without 10 best days 30, NYSE and Nasdaq before cost 95, without days the list gaps 76, ALL 20, ALL and over 0 at twice the cost 8
+true lead before cost 13.5: account 6.6% a year (error 4.6); pass %: p 0.05 55, account over 0 92, without 2020 97, without 10 best days 69, NYSE and Nasdaq before cost 99, without days the list gaps 95, ALL 54, ALL and over 0 at twice the cost 37
+true lead before cost 17: account 10.3% a year (error 4.2); pass %: p 0.05 89, account over 0 99, without 2020 100, without 10 best days 95, NYSE and Nasdaq before cost 100, without days the list gaps 100, ALL 89, ALL and over 0 at twice the cost 77
+true lead before cost 22: account 15.6% a year (error 4.4); pass %: p 0.05 99, account over 0 100, without 2020 100, without 10 best days 100, NYSE and Nasdaq before cost 100, without days the list gaps 100, ALL 99, ALL and over 0 at twice the cost 99

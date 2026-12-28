@@ -1,6 +1,6 @@
 # models-r02: learned ranking of coins, long the best and short the worst on perpetuals
 
-Stage: scouting done, 28 December 2026; waits for the head's decision. **No return of a new book has been computed.** Every performance figure below is published in this repository, quoted from a source, or arithmetic from those (marked).
+Stage: `testing`, step 1, plan being written (28 December 2026). **No return of a new book has been computed.** Every performance figure below is published in this repository, quoted from a source, or arithmetic from those (marked).
 
 ## What I change after the last feedback
 
@@ -89,6 +89,11 @@ Notes: `notes/models-r02_sources.md` (scout). I opened none of them myself.
 | `ml_smid_rank_ls` | Learned ranking of S&P 400 and 600 stocks, long and short, 2022 on unread | do not run: edge about half its cost |
 
 Dropped without a card: 4-hour ranking (published spread of the trees 9.9 bp on spot; its long side alone trades 0.8 of the book at each decision, so both sides cost about 11 bp at 6.8 a side); learned weights on futures (few bets, and the owner closed that line); the week-ahead ranking with the eight signals taken out (a choice made because they failed in 2025 and 2026).
+
+**Decision of the head (gate 1, 28 December 2026):** `ml_coin_week_rank` approved as a pre-registered test in two steps, yearly fits as the main form, monthly fits described only. The other two rejected. Before the freeze: the closest source read by the lead himself, the gap between 2.1 (arithmetic) and 0.55 to 0.71
+(related trees) thought through beforehand, hurdles for step 2 fixed, skeptic, checker's readings. Step 2, the read of 2025 and 2026, is the head's to order; nothing is built for those years before.
+*In every brief from now on, word for word (owner's new word, evening of 28 December):* "Read robots.txt and the terms in a step of their own before any other request to a site; what they forbid to programs is not done, one refusal ends the whole site, no accounts, keys or paywalls."
+Sites that count use as consent may now be read, with their name in the notes. The breach reported above happened under the earlier rule and stays reported.
 
 ## What the week-ahead book could make, and what two years can show
 

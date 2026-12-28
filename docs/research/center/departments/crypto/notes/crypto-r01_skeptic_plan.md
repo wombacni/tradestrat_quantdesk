@@ -190,3 +190,70 @@ comparison 3 is shown in plain size only."
 - **Funding** follows the same formula as price, if the mean coin's is charged coin by coin.
 
 **Verdict: run after repairs 1 to 7. Expect NOT DECIDED or NO USE; BETTER needs a lead larger than almost any honest rule has.**
+
+# `cr_fall_goes_on`, plan
+
+28 December 2026, before the freeze. Scripts `skeptic/fall_plan.py`, `fall_plan_power.py`, `fall_beta.py`, `fall_count.py`, `seen_cell_stop.py`; days to 31 December 2024. **C** computed, **R** read, **S** suspected.
+
+## A breach of my limits, first
+
+**I saw one relative figure about 2024 that I should not have seen.** I built the plan's cases of 2022 to 2024 and centred each setting over all three years. Drawing from 2024 alone then showed how the mean of 2024 lies against the three-year mean of this rule. It says nothing about the level (that was taken out), but it is a piece of the development result, and it touches the condition "2024 alone".
+The program now centres within each year too, and the figures below come from that version. **I keep direction and size out of this note so that the author of the plan does not learn them; the head can have them.** I therefore give no advice on the 2024 condition. Whoever judges step 1 must know that one reader of the plan had this figure.
+
+## To be counted
+
+- Development of this rule: one leak, 2024 against 2022 to 2024 (above).
+- Seen cell again (over 26% in two days, four days on, 79 cases): stop at 20% with the five sold at the stop, 8.2%; without the collapses 4.8%.
+- Betas, deviations and counts of the new cells; made-up effects on centred outcomes. The centred outcomes also show that the five collapses did better than the rest, known from the seen cell.
+
+## Must fix
+
+**1. The second claim is the first one again.** (R) The money is the pair after costs; "the net lead of a case" is the same pair after costs, averaged over days with cases instead of all days. It cannot fail in any other way than by weighting. *Mend:* "There is one claim, the money of the pair. Beside it, without a verdict: the short leg alone, the pair against Bitcoin, and the lead before costs."
+
+**2. Step 1 stops a true effect about every second time, and half an effect nearly always.** (C) Made-up effect a case on centred outcomes, falls drawn whole within their year:
+
+| True net effect a case | 0 | 0.9% | 1.8% | 2.7% | 4.5% |
+|---|---|---|---|---|---|
+| All conditions of step 1 (stress line left out) | 2 | 9 | 23 | 52 | 88 |
+| The same without "lower end of the interval above zero" | 6 | 18 | 40 | 69 | 94 |
+| The read, SHOWN | 6 | 25 | 62 | 91 | 100 |
+| Step 1 and read | 0 | 2 | 14 | 47 | 88 |
+
+- The interval is the condition that kills: it alone stops 18 of 100 at 2.7%; no other alone stops more than 1. Largest loss, 12 of 18 and the three best cases decide nothing by themselves.
+- The plan says that these years "prove nothing" and then asks them for a proof. *Mend:* "Step 1 asks for net money above zero; the interval is shown." Or keep it and write: "a true effect of the seen size is stopped in development in about half of all cases, half of it in nine of ten."
+- Limits: falls are spread at random in their year, so clusters are missing; the "without the five" line is too strict here, because the centring puts their gain on the others' account.
+
+**3. A "case" is one setting's entry, not one event.** (C) 1,640 cases in the 18 settings are 220 falls in three years; a fall fills 6 settings in the middle and 18 at most, and two settings move together at 0.72. "Without the three best cases" takes out three of 1,640. At 2.7% it holds in 96 of 100, by whole falls in 76. *Mend:* "Best case means best fall: all entries of one coin, in all settings, less than nine days apart. The number of falls is
+printed beside every number of cases."
+
+**4. A halt can hide the worst loss.** (R) A jump beyond threefold after a pause starts a new life, and a contract that ends is closed at its last price. A short held through a halt after which the coin trades at four times the price would be booked as unchanged. To 2024 one such entry exists (BNX, a new unit). *Mend:* "A case held when a new life begins is stopped there and listed; it is closed at the first price
+after the pause, unless Binance announced a new unit, and the notice is named."
+
+**5. Section 8 has no power for the claim that is judged.** (C) For the daily book with about 76 cases a year in a setting: deviation about 11% a year, error of the yearly gain about 7 points; expected 21% or 7%, SHOWN in 91 or 25 of 100 cases, 6 without any effect. That is without a day on which everything falls at once. *Mend:* put these in, with step 1 before them: **47 and 2 of 100 from here to SHOWN.**
+
+## Should fix
+
+- **When is a case new?** (R, C) Section 3: no *case* in the five days before; section 5: "five quiet days"; `fall_card.py`: not down that far on *any* of the five. The difference is small (595 against 588 entries in the six kinds of fall), but one must be named, and whether a skipped case (cap, too few candidates) starts the five days.
+- **Step 2 hardly warns.** (S, from the deviations) A true loss of 2.7% a case would end the test in about 36 of 100 cases, no effect in 16, the full effect in 5. Say so, or let it only be shown.
+- **Stress line by clock hours.** A fall that straddles the full hour is missed; use any 60 minutes of 5-minute bars. In 2022 to 2024 one single hour qualifies (11 May 2022, 12:00), so in step 1 the line tests one day.
+- **The stop at 20% was picked** as the best of three on the seen cell (8.7 against 7.6 and 7.0%). Say so in section 1.
+- **The card's figure with a stop counts the five for all four days**, the plan sells them at the stop: 8.2 instead of 8.6% on the same bars, 4.8 instead of 5.4% without the collapses. The long leg earned 4.9% to the stop and 6.9% in four days in the stopped cases.
+- **"No open case themselves"**: in this setting or in any?
+- **Impact** on the order of one setting (about 560 dollars) or on all settings' orders of that moment (up to 10,000)? It must be the sum.
+- **Case on day six and exit on day six** fall on the same fill: does the old one still count for the 60%?
+
+## Attacks that failed
+
+- **Look-ahead:** none found in case, median, traded value, matches or spread. The stop is paid at the worse of two prices.
+- **Neutral:** (C) while held, beta to the mean coin 1.01 against 0.94 of the five (0.92 and 0.98 without the collapses); the mean coin explains nothing of the pair's variance. Before the fall 0.99 and 1.12. The fallen coin is 1.6 to 1.9 times as wild, so the pair is a bet on that one coin, which is the idea.
+- **Equal money** is therefore right. Sizing by volatility would open a market position.
+- **Stop asymmetry:** 0.4 to 0.6 points, see above; not what carries the seen figure.
+- **Caps:** they drop 97 of about 1,740 entries. On a day when everything falls the median falls too; the most entries in one setting were 13 on one day, of which three are taken, by size. The order by traded value is known then.
+- **Fewer than five candidates** never happened.
+
+**Verdict: freeze after 1 to 5, and only if the head accepts 47 and 2 of 100, or drops the interval from step 1.**
+
+## Corrections to my first reading
+
+- "Fell over 30%" and "20 to 30%" in the table of `cr_delisting_short` are log returns: 26% and 18 to 26% in ordinary per cent. The same holds for the falls of the 12 events and the gap of 21 points.
+- In the forced-closing figures one case was missing (BNX, -60%, name mismatch); the lead's figures include it.

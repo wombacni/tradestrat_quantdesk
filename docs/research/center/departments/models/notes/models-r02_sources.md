@@ -113,3 +113,16 @@ ADL (S6): on 10 October 2025 winning shorts were closed, unevenly, within about 
 2. Fix the universe and forecast coverage by what was known at formation; delisting and token swaps booked as a holder would live them.
 3. Charge funding, and show the result by year and by leg; an expectation above about 0.5 to 0.8 net is not supported by anything read here (judgement, not a figure from a source).
 4. Fix the band or speed before the run, or walk it forward.
+
+---
+
+# Read by the lead, 28 December 2026, evening
+
+Access: robots.txt of arxiv.org allows /html (delay 15 s); info.arxiv.org has no robots.txt (404); its policy index and "Robots Beware" forbid indiscriminate downloading and do not count use as consent. One paper read.
+
+**Pang and Wang 2026 (S1), text to the end and appendix D, through the fetch tool, which answers from the text and does not show it whole.** The closest source: a learned weekly ranking of coins, best less worst fifth.
+- Forecasts on common coins agree by 0.99 before and after the corrections; equal weighted on each version's own coins the weekly gross return goes from 3.90% to 0.86% (section 7.3). **Which coins take part matters more than the forecast.** Hence steps 1, 4 and 7 of the plan: everything fixed at the decision, a missing price never removes a coin.
+- Two positions in one coin cost 347 and 555 points in a week (table 7); the same coin left out lifts the Sharpe ratio from 0.01 to 1.21. Hence the cap, forced closing, and the result without three coins.
+- 100 largest coins: 2.50% a week gross (t 3.3) without that coin, 1.00% with it. Held four weeks instead of one: no alpha.
+- Last trading dates end a position mechanically; the authors have no notice dates either.
+- To June 2022, spot, no funding, no borrowing cost. Unreviewed.

@@ -1,0 +1,36 @@
+# Readings and technical settings of the code of `ef_gap_auction` (scripts/research/center/events_flow/gap_*.py), beside the plan's own
+# settings in ef_gap_auction.yaml. Every key is one place where the plan can be read in two ways or is silent; the questions with their
+# numbers stand in docs/research/center/departments/events_flow/notes/events_flow-r01_gap_build.md. Written before any return of an event.
+made_prefix: "MU."                       # labels of made-up markets; every other label needs the freeze of the head
+prints:
+  exchange_of_code: {N: NYSE, Q: NASDAQ, T: NASDAQ, A: AMEX, P: ARCA, Z: CBOE}   # from memory, to be confirmed
+  closing_condition: [M, "6"]            # Q1: market center official close, else closing print; from memory
+  sound_rule: and                        # Q2: `or` as the plan writes it; `and`; `largest` = a quarter of the largest minute alone
+  late_minutes: [570, 584]               # 9:30 to 9:44
+  repair_like_stocks: true               # Q3: the four repairs also clean the like stocks
+  close_apart_days: [D, D-1]             # Q4: official close against raw daily close, on the day and the day before
+universe:
+  least_turnover_sessions: 20            # Q5: sessions needed for the median turnover (the counts used 10)
+  most_days_since_last_close: 5          # Q6: calendar days, as in the counts of the data note
+  special_dividend_from: 0.05            # Q15: the feed marks few special dividends; from 5% of the last close a dividend counts as one: out
+  # Note `data`, section 5: days on which the panel is false or a bad print stands in the daily bars. The 14 sessions after are out.
+  false_days: {WRK: 2016-05-16, EBIX: 2016-08-02, RRD: 2016-10-03, TGNA: 2017-06-01, SRC: 2018-06-01, ARNC: 2020-04-01, AAN: 2020-12-01,
+               WYN: 2018-06-01, GRUB: 2021-06-15, JWN: 2018-03-26}
+  new_share_days: {WYN: 2018-06-01, GRUB: 2021-06-15}   # in no list of events
+lead:
+  cases_need_results_known_only: true    # results filed after 9:20 stay among the cases (plan, step 6)
+  evening_form_with_results: true        # Q7: the lag-1 form is steps 1 to 4 only, so stocks with results of the night are in
+  days_without_fill: out                 # Q8: `out` = no day in the series; `zero` = a day with 0
+nyse_false_price_needs_positive_lead: true   # Q9
+condition3_unit: case                    # Q10: `case` = the cases of that list and side; `day` = the whole day
+account:
+  compounding: true                      # Q11: a place is a tenth of the account of the evening before
+  spy_hedge_cost_bp: 7                   # Q12: shown form only
+second_bar_after: 2                      # Q13: first bar stamped at least two minutes after the minute of the auction
+tie_break: label                         # Q14: equal distance in ATR: alphabetical
+opening_share: 0.05                      # plan, section 3: place over 5% of the opening volume, a description
+price_shown_from: 10
+newey_west_on: days_with_a_fill
+pre_age_minutes: [2, 10, 60]
+list_moved_atr: 1.0
+cross_from: 2018-05-01

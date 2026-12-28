@@ -31,13 +31,10 @@ Source minus cross, bp. "cross" / "source" = which of the two selects the gap da
 | daily open | source, 2 ATR | 255 | 0 | 0.0 | -32 | 0 | 7 | 41 | 45% | 19% | 7.8% |
 | first bar open | all | 94,140 | 0 | -0.1 | -16 | 0 | 0 | 16 | 27% | 7.3% | 1.3% |
 | first bar open | source, 1 ATR | 1,386 | 0 | -2.3 | -34 | -2 | 4 | 32 | 42% | 18% | 6.3% |
-| first bar low | all | 94,140 | -21 | -30 | -93 | -41 | -6 | 0 | 77% | 51% | 19% |
-| first bar low | source, 1 ATR | 2,226 | -63 | -86 | -249 | -114 | -29 | -2 | 93% | 83% | 59% |
-| first bar close | all | 94,140 | 0 | -0.2 | -65 | -21 | 20 | 65 | 84% | 51% | 17% |
-| first bar close | source, 1 ATR | 1,477 | -26 | -32 | -192 | -79 | 17 | 112 | 94% | 77% | 51% |
+| (first bar low and close) | removed 28 Dec: they related the opening to a later price; do not use | | | | | | | | | |
 
 Fill decision at k = 1 (cross says 1,373): daily open says 1,404, 65 false, 34 missed (k = 2: 254 / 255 / 5 / 4). First bar low says
-2,226 (853 false): never use a low. All first bars are at 9:30.
+2,226 (853 false). All first bars are at 9:30.
 **The lean that could fake an edge is small for Nasdaq:** when the daily open selects the day it is 3 to 5 bp *under* the cross on average
 at 0.5 and 1 ATR (buy too cheap), 0 at 2 ATR. Median 0 everywhere.
 

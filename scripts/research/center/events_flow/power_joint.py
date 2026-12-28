@@ -1,9 +1,31 @@
 
 # ruff: noqa
-"""Chance of passing ALL conditions of the plan ef_gap_auction (after the code of the skeptic, his sk4.py; needs his x.pkl and o.pkl).
+"""Chance of passing ALL conditions of the plan ef_gap_auction (after the code of the skeptic, his sk4.py).
 Stand-ins only: residuals of the SAME names on a common earlier/later day without a gap (keeps co-movement). Planted edge. To 2021."""
-import sys, numpy as np, pandas as pd
-S=sys.argv[1] if len(sys.argv)>1 else "/private/tmp/claude-501/s/348917095205/scratchpad"; x=pd.read_pickle(S+"/x.pkl"); o=pd.read_pickle(S+"/o.pkl"); K=(.75,1.,1.25,1.5)
+import contextlib, io, os, sys
+from pathlib import Path
+import numpy as np, pandas as pd
+sys.path.insert(0, str(Path(__file__).parent)); os.chdir(Path(__file__).resolve().parents[4])
+from data_counts_lib import cases_base, OUT
+K=(.75,1.,1.25,1.5)
+def build():
+    """Eligible stock-days x (stand-ins: signed move only where the opening gap is under half an ATR) and the orders o of the plan. Rebuilt from the store on every run."""
+    with contextlib.redirect_stdout(io.StringIO()): d,x,_=cases_base()
+    assert x.date.max()<=pd.Timestamp("2021-12-31")
+    x=x.merge(pd.read_parquet(OUT/"pre.parquet",columns=["date","label","pre_last"]),on=["date","label"],how="left")
+    x["ex"]=x.label.map(pd.read_csv(OUT/"exchange.csv",index_col=0).iloc[:,0]).fillna("unknown")
+    dd=d.sort_values(["label","date"]).copy(); dd["turn"]=(dd.d_close*dd.d_volume).groupby(dd.label).transform(lambda v:v.rolling(20,min_periods=10).median().shift(1))
+    x=x.merge(dd[["date","label","turn"]],on=["date","label"],how="left"); x=x[(x.turn>=5e6)&(x.atr_rel>=.01)].copy()
+    x["g"]=(x.d_open/x.prevc-1)/x.atr_rel; x["m"]=(x.pre_last/x.prevc-1)/x.atr_rel; x["rng2"]=(np.log(x.d_high/x.d_low)/x.atr_rel)**2
+    x["ra"]=(x.d_close/x.d_open-1)/x.atr_rel; x.loc[x.g.abs()>=.5,"ra"]=np.nan      # event stocks: the signed move is thrown away
+    o=x[(x.m.abs()>=.5625)&((x.pre_last/x.prevc-1).abs()<=.4)].copy(); o["ra"]=np.nan; o["s"]=np.sign(o.m).astype(int)
+    o["rk"]=o.m.abs().groupby([o.date,o.s]).rank(ascending=False,method="first"); o["w"]=0.
+    for k in K:
+        lim=o.prevc*(1+o.s*k*o.atr_rel); lim=np.where(o.s<0,np.floor(lim*100+1e-6),np.ceil(lim*100-1e-6))/100
+        o[f"f{k}"]=(o.s*(o.d_open-lim)>=.0099); o["w"]+=o[f"f{k}"]*.25
+    return x,o
+x,o=build(); yy=x.date.nunique()/252
+print("orders a year",{int(k):round(v/yy) for k,v in o.groupby("s").size().items()},"; stocks filled",{int(k):round(v/yy) for k,v in o[o.w>0].groupby("s").size().items()},"; account turned, ten a side",{int(k):round(v/yy/10) for k,v in o[o.rk<=10].groupby("s").w.sum().items()})
 rng=np.random.default_rng(7)
 D=pd.DatetimeIndex(sorted(x.date.unique())); L=pd.Index(sorted(x.label.unique()))
 x["di"]=D.get_indexer(x.date); x["li"]=L.get_indexer(x.label)
@@ -33,16 +55,6 @@ def both(v,ww,mask=None):
 import warnings; warnings.filterwarnings("ignore")
 def se(r): r=r[~np.isnan(r)]; return r.std()/np.sqrt(len(r))
 R={"power script":{-1:1.6,1:1.43},"same day":{int(k):float(np.sqrt((q.rng2/q.b0).median())) for k,q in f.groupby("s")},"same day, mean":{int(k):float(np.sqrt((q.rng2/q.b1).mean())) for k,q in f.groupby("s")}}
-for nm,rr in {}.items():
-    rt=np.where(s<0,rr[-1],rr[1])
-    for bl in(False,True):
-        for beta in ((0,) if not bl else (0,.3)):
-            e=[]
-            for _ in range(40):
-                sg=rng.choice([-1,1],len(D))[di]
-                v=s*-1*(draw(bl)*rt*dis+beta*M*sg)*atr
-                e.append((se(daymean(v,w,s==-1)),se(daymean(v,w,s==1)),se(both(v,w)),se(both(v,w*(rk<=10),rk<=10))))
-            e=np.mean(e,0); print(f"error bp [{nm}] {'same names, common day (co-movement kept)' if bl else 'independent'} beta mismatch {beta}: long {e[0]:.1f} short {e[1]:.1f} both {e[2]:.1f} both cap10 {e[3]:.1f} -> power at 6.5: {__import__('scipy.stats',fromlist=['norm']).norm.sf(1.645-6.5/e[2])*100:.0f}  at 10: {__import__('scipy.stats',fromlist=['norm']).norm.sf(1.645-10/e[2])*100:.0f}")
 years=len(D)/252
 place=2500.   # a tenth of 25,000 dollars
 q_=place/f.turn.to_numpy()*100; cost=np.maximum(7,1+50*np.sqrt(q_)); cost100=np.maximum(7,1+50*np.sqrt(1e4/f.turn.to_numpy()*100))

@@ -4,9 +4,11 @@
 
 Round `events_flow-r01`, 28 Dec 2026, stage `testing`. Round page: `rounds/events_flow-r01.md`.
 - **Card 2 `ef_results_fall_short`: finished, dropped** by the hurdle fixed before the run. Result and skeptic on the round page, entry `entries/ef_results_fall_short.yaml`, card `tested`.
-- **Card 1 `ef_gap_auction`:** plan in its second form after the skeptic: `docs/research/next-level/prereg/ef_gap_auction.md`, settings `config/research/ef_gap_auction.yaml`, handed to the head. **No return of an event before he has read and frozen it.**
-- **Auctions:** the head has `auctions_pull.py` run outside the laptop and brings the result to `ext/alpaca_auctions`. Do not change that file until then.
-- **Next:** (1) `rc-quant` builds `gap_*.py` on made-up auctions (section 8 of the plan); (2) when the auctions are there: the three checks of section 4 (`auctions_check.py` has to be adapted: code by meaning, Nasdaq-100 days without a gap only, soundness on the NYSE), figures into the plan; (3) the head freezes; (4) run, skeptic, checker.
+- **Card 1 `ef_gap_auction`:** the head accepts the plan in substance; freeze after the three checks of the prints. **No return of an event before.**
+  - Code on made-up auctions built and tested: `scripts/research/center/events_flow/gap_*.py`, note `notes/events_flow-r01_gap_build.md` (25 open questions). Finding: the soundness rule of section 4 with "or" lets the known NYSE fault through; "and" finds it.
+  - The checker's readings: `notes/events_flow-r01_gap_readings.md` (40 questions). Both lists are answered in section 9 of the plan (25 points; soundness now "and"; new: ATR from 1%). **Next step: the quant brings the code to section 9** (listing exchange = exchange of the M print of D-1; least_atr; no-auction-data days; last 60 sessions of a company).
+  - Auctions are in `ext/alpaca_auctions` (846 of 851 units; six companies miss December 2021). rc-data: condition codes from the public list, `auctions_check.py` by section 4, data sheet.
+  - `power_joint.py` rebuilds everything from the store (54 of 100 at the expected edge; the program of the quant says 49). `unit: day` is out of the header. Day-trading rule stands in section 3.
 
 ## Log
 

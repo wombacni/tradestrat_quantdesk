@@ -1,0 +1,42 @@
+# Settings of the plan cr_fall_goes_on (docs/research/next-level/prereg/cr_fall_goes_on.md). Written before any return of the rule was computed.
+universe:
+  contracts: Binance USD-margined perpetuals against USDT; no indices, stable coins, shares, metals (NOT in crypto_raw.py and the exclusions of crypto_archive.yaml)
+  no_cases_in: [BTC, ETH]              # nor among the matched coins; they do count for the median coin
+  least_daily_bars: 60                 # days with volume above zero
+  least_median_usd_day: 1000000        # 30 days that end where the fall begins
+  traded_hours_before: 6               # volume above zero in each of them
+fall:                                  # (1 + own return) / (1 + return of the median coin) - 1, to 00:00 UTC
+  days: [1, 2, 3]
+  depth: [0.20, 0.30]
+  quiet_days_before: 5                 # no earlier case (not: deep day) of the same length and depth for this coin
+hold_days: [2, 4, 6]                   # 3 x 2 x 3 = 18 settings, equal parts; the average is the main form
+fill_hours_after: 1                    # close of the hourly bar that ends at 01:00 UTC
+matched:
+  number: 5
+  not_fallen_more_than: 0.10           # against the median coin over 1, 2 and 3 days
+  features: [log median traded value, log deviation of daily returns]     # both 30 days that end where the fall begins
+  distance: Euclidean, each feature over its deviation among the candidates
+stop: {at_rise: 0.20, bars: 5min}
+forced_closing: {margin_share: 0.5, at_rise: 0.45}
+stress: {mean_coin_falls: 0.15, within: one full hour to the next}  # every open short closed at the earlier close, the five sold at the later
+account:
+  usd: [100000, 10000]                 # the first is the headline
+  case_share: 0.10                     # of a setting's money, short, and the same long in the five
+  most_new_cases_a_day: 3              # the largest median traded value first
+  most_open_share: 0.60                # short money: six cases
+  shown_multiple: 2                    # arithmetic
+costs:
+  fee_bp_side: 5
+  shown_fee_bp_side: [5, 10, 25]
+  spread: larger of the median of 30 ended days and of the last 12 ended 5-minute bars, before each trade
+  spread_multiples: [1, 2]
+  impact: 0.01 x order / (2 x dollars within 1% on that side); where the book is not in the archive 36000 dollars (the least seen at such a fill)
+  no_spread_estimate_bp: 20
+collapses: [LUNA, FTT, SRM, ANC, RAY]  # left out in one line of the table only
+evidence: {newey_west_lags: 14, bootstrap_block_days: 14, draws: 10000, seed: 20261228}
+periods:
+  development: ["2022-01-01", "2024-12-31"]
+  first_check: ["2020-04-01", "2021-12-31"]
+  locked: ["2025-01-01", "2026-11-30"]  # last decision 23 November 2026; funding files end with November
+fall_joins_entries_days: 9             # entries of one coin less than nine days apart are one fall (shown only)
+step1_p: 0.10                          # one-sided, share of the fortnight draws with a mean of zero or below

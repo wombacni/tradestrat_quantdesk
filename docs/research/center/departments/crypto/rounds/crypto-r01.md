@@ -180,6 +180,10 @@ Run after the plan was final, 2021 to 2024 saved before the seen years were comp
 The hint below became a card: [`cr_fall_goes_on`](../../../ideas/cr_fall_goes_on.yaml), figures in [`crypto-r01_fall_card.txt`](../notes/crypto-r01_fall_card.txt) (`fall_card.py`). Returns were used only for cells the skeptic had already seen. On the way a fault: one case, the largest loss of all (-60%, second life of the symbol BNX), was missing from the skeptic's forced-closing figures and from my first
 run, because its name did not match the 5-minute table; it is in now.
 
+**Approved as a test** (head, 28 December 2026). Plan: [`cr_fall_goes_on`](../../../../next-level/prereg/cr_fall_goes_on.md). Two corrections to the card: with the stop at 20% and the five sold with it the seen cell gives 8.2 and 4.8%, not 8.7 and 5.2; and "35 or 12% a year" counted one setting only, the average of the 18 gives 19 or 6% on the same size. A third to the delisting section above:
+"more than 30% in two days" was a logarithm, 26% in ordinary per cent.
+The checker's readings of the plan ([note](../notes/crypto-r01_fall_readings.md)) are answered in its section 9. He also found that the table called depth holds an imbalance and no dollars, that the archive has holes in February and April 2022, and that funding files end with November 2026.
+
 ## The skeptic
 
 Full note: [`crypto-r01_skeptic_plan.md`](../notes/crypto-r01_skeptic_plan.md).
