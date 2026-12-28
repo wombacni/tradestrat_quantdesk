@@ -1,0 +1,64 @@
+{
+ "id": "tech_momentum",
+ "name": "Momentum with agreeing monthly, weekly and daily trends",
+ "verdict": "no_edge",
+ "verdict_text": "Stocks whose monthly, weekly and daily trends agree did not beat plain momentum, nor the index with a trend filter. Positive, but the 95% range includes zero: luck explains it as well.",
+ "metric": "sharpe",
+ "point": 0.40335343815546437,
+ "lo": -0.07890706515571508,
+ "hi": 0.8821063652895551,
+ "double_cost": 0.3863792144771402,
+ "deflated_sharpe": 0.08043612165866026,
+ "n_trials": 324,
+ "period": [
+  "2005-01-03",
+  "2018-12-31"
+ ],
+ "source": "Local store, daily bars of S&P 500 members as of each date; ext/intl_stocks (members of FTSE 100, DAX, CAC 40, Nikkei 225, S&P/TSX 60, survivors only)",
+ "run_date": "2026-12-22",
+ "universe": "US large-cap stocks",
+ "benchmark": "SPY",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.40335343815546437,
+ "total_sharpe": 0.4740263088471978,
+ "alpha_ann": 0.016170014620632233,
+ "alpha_t": 0.5784816769345031,
+ "beta": 0.7217779883411635,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "momentum",
+ "result_doc": "docs/research/next-level/results/tech_momentum/RESULT.md",
+ "holdout": {
+  "period": [
+   "2019-01-02",
+   "2026-12-11"
+  ],
+  "point": 0.28609678891420864,
+  "lo": -0.2970281465633265,
+  "hi": 0.87736994164681,
+  "double_cost": 0.2713890470092291,
+  "excess_sharpe": 0.28609678891420864,
+  "total_sharpe": 0.4145255004232634,
+  "alpha_ann": -0.045688595548488684,
+  "alpha_t": -0.9261909386964365,
+  "beta": 0.8012964834480708,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: it did not beat plain momentum, nor the index with a trend filter."
+ }
+}

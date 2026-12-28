@@ -5,14 +5,15 @@ import { loadLab, loadManifest, loadRuns, loadChangelog, logRows, resultRows } f
 import { linesChart, legendToggles } from "./charts.js";
 import { svg, line, text, circle, ticks } from "./viz.js";
 import { failed } from "./tiles.js";
+import { loadFindings, outcomeTag } from "./findings-data.js";
 import { swipeTabs, tabDeck } from "./swipe-tabs.js";
 import { reveal } from "./reveal.js";
 
 const REPO = "https://github.com/wombacni/tradestrat_quantdesk";
 export const TABS = [["results", "Results"], ["entries", "Research log"], ["builds", "Live builds"], ["changes", "Site changes"]];
 const RANGES = [["252", "1Y"], ["756", "3Y"], ["1260", "5Y"], ["all", "All"]];
-const RESULTS_INFO = "One entry each time a strategy's research result is new or changed: the headline figure as it was measured then (Sharpe ratio, or information ratio when measured against SPY) and its test result. Entries marked superseded were measured the old way and have since been corrected. Weak results are kept on purpose.";
-const LOG_INFO = "One entry each time a strategy's result is new or changed, newest first: the headline figure as it was measured then (before to after) and its test result. Entries marked superseded were measured the old way and have since been corrected. Weak results are kept on purpose.";
+const RESULTS_INFO = "Every test of the desk, newest first. A strategy has an entry each time its result is new or changed: the headline figure as it was measured then (Sharpe ratio, or information ratio when measured against SPY) and its test result. Entries marked superseded were measured the old way and have since been corrected. Weak results are kept on purpose.";
+const LOG_INFO = "Every test of the desk, newest first. A strategy has an entry each time its result is new or changed: the headline figure as it was measured then (before to after) and its test result. Entries marked superseded were measured the old way and have since been corrected. Weak results are kept on purpose.";
 const RUNS_INFO = "Recorded after each daily close run: the total-return Sharpe ratio (no T-bill rate taken off) of each strategy's backtest in that build, so you can see how strategies and their parameters evolve over time.";
 const CHANGES_INFO = "Every commit to the repository. Tags show what changed; config and strategy changes alter results.";
 const growthInfo = (bm) => `Each strategy replayed over this build's data, after costs, rebased to 1 at the start of the range. Dashed: S&amp;P 500 (${esc(bm)}). This is a simulation on the same data the strategy was designed on, not an out-of-sample test: use the leaderboard to judge a strategy.`;
@@ -20,6 +21,7 @@ const growthInfo = (bm) => `Each strategy replayed over this build's data, after
 const VSHORT = { pass: "Passed", inconclusive: "Not proven", no_edge: "No edge", lags_benchmark: "Trails the benchmark", loses: "Loses after costs" };
 const sg2 = (v) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}`);
 const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const testLink = (l) => `<a class="rv-link" href="#/research/t/${encodeURIComponent(l.id)}"><span class="rv-two">${esc(l.name)}</span></a>`;
 const link = (id, name) => `<a class="rv-link" href="#/research/s/${encodeURIComponent(id)}">${esc(shortName(name))}</a>`;
 
 /** The headline of the History page. */
@@ -27,8 +29,9 @@ export const headline = (rows, commits) => (rows.length ? count(rows.length, "re
 
 // ------------------------------------------------------------------ results over time
 /** `ids`: the strategies that have a page. */
-export function resultsHtml(rows, ids) {
-  const list = rows.length ? `<div class="list rv-rows">${rows.map((h, i) => `<div class="lrow rv-res ${capCls(i, 8)}" data-grp="rv-res"><div class="rv-main"><div class="rv-nm">${ids.has(h.id) ? link(h.id, h.name) : esc(shortName(h.name))}</div><div class="rv-sub">${fmtDate(h.date)} · ${h.old ? `<span class="tagb">superseded</span>` : `<span class="rv-v ${esc(h.verdict)}">${esc(VSHORT[h.verdict] || h.verdict)}</span>`}</div></div><div class="n mono">${sg2(h.point)}<small>${sg2(h.lo)} to ${sg2(h.hi)}</small></div></div>`).join("")}</div>${more("rv-res", rows.length, 8)}` : none("No research results recorded yet.");
+export function resultsHtml(rows, ids, found = null) {
+  const row = (h, i) => (h.test ? `<div class="lrow rv-res ${capCls(i, 8)}" data-grp="rv-res"><div class="rv-main"><div class="rv-nm">${testLink(h)}</div><div class="rv-sub">${fmtDate(h.date)}</div></div>${outcomeTag(found, h.outcome)}</div>` : `<div class="lrow rv-res ${capCls(i, 8)}" data-grp="rv-res"><div class="rv-main"><div class="rv-nm">${ids.has(h.id) ? link(h.id, h.name) : esc(shortName(h.name))}</div><div class="rv-sub">${fmtDate(h.date)} · ${h.old ? `<span class="tagb">superseded</span>` : `<span class="rv-v ${esc(h.verdict)}">${h.hope ? "Interesting, not proven" : esc(VSHORT[h.verdict] || h.verdict)}</span>`}</div></div><div class="n mono">${sg2(h.point)}<small>${sg2(h.lo)} to ${sg2(h.hi)}</small></div></div>`);
+  const list = rows.length ? `<div class="list rv-rows">${rows.map(row).join("")}</div>${more("rv-res", rows.length, 8)}` : none("No research results recorded yet.");
   return card("Research results over time", list, { meta: `${rows.length} entries`, info: RESULTS_INFO });
 }
 
@@ -144,9 +147,11 @@ function drawResults(box, rows, records, signal) {
 }
 
 // ------------------------------------------------------------------ the research log
-export function entriesHtml(rows, lab) {
+export function entriesHtml(rows, lab, found = null) {
   const names = Object.fromEntries((lab?.strategies || []).map((s) => [s.id, s]));
   const item = (l, k) => {
+    if (l.test) return `<div class="lrow rv-lg ${capCls(k, 8, 5)}" data-grp="rv-log"><div class="rv-main">${testLink(l)}</div>
+      <div class="rv-mline"><span class="rv-d mono">${dShort(l.date)}<small>${l.date.slice(0, 4)}</small></span><span class="rv-tag">${outcomeTag(found, l.outcome)}</span></div></div>`;
     const s = names[l.id], isIr = l.metric === "information_ratio", f = (v) => (isIr ? fSg(v) : fNum(v));
     const what = isIr ? "info. ratio" : sharpeName(!l.superseded && isExcess(s));
     const name = s ? shortName(s.name) : l.id;
@@ -155,7 +160,7 @@ export function entriesHtml(rows, lab) {
     return `<div class="lrow rv-lg ${capCls(k, 8, 5)} ${l.superseded ? "old" : ""}" data-grp="rv-log">
       <div class="rv-main"><a class="rv-link" href="#/research/s/${encodeURIComponent(l.id)}"><span class="rv-two">${esc(name)}</span></a></div>
       <span class="n rv-fig"><span class="mono">${isNum(l.prev) ? `${f(l.prev)} → ${f(l.point)}` : f(l.point)}</span><small>${what}${l.first ? " · first" : ""}</small></span>
-      <div class="rv-mline"><span class="rv-d mono">${dShort(l.date)}<small>${l.date.slice(0, 4)}</small></span><span class="rv-tag">${l.superseded ? `<span class="tagb">superseded</span>` : pill(l.verdict)}</span>${note}</div></div>`;
+      <div class="rv-mline"><span class="rv-d mono">${dShort(l.date)}<small>${l.date.slice(0, 4)}</small></span><span class="rv-tag">${l.superseded ? `<span class="tagb">superseded</span>` : l.hope ? outcomeTag(found, "promising") : pill(l.verdict)}</span>${note}</div></div>`;
   };
   const body = rows.length ? `<div class="list rv-rows">${rows.map(item).join("")}</div>${more("rv-log", rows.length, 8, { phone: 5 })}` : none("Nothing recorded yet.");
   return card("Research log", body, { meta: `${rows.length} entries`, info: LOG_INFO });
@@ -238,11 +243,11 @@ export function changesHtml(commits) {
 // ------------------------------------------------------------------ the view
 async function open(el, { tab }, ctx) {
   ctx.setHead({ title: "Log" });
-  const [lab, manifest, hist, commits] = await Promise.all([loadLab().catch(() => null), loadManifest().catch(() => null), loadRuns().catch(() => []), loadChangelog().catch(() => [])]);
+  const [found, lab, manifest, hist, commits] = await Promise.all([loadFindings(), loadLab().catch(() => null), loadManifest().catch(() => null), loadRuns().catch(() => []), loadChangelog().catch(() => [])]);
   if (ctx.signal.aborted) return;
   if (!lab && !manifest && !commits.length) { el.innerHTML = failed("No research results in this build yet."); return; }
   const data = lab || { strategies: [] };
-  const rows = resultRows(data), log = logRows(data);
+  const rows = resultRows(data, found), log = logRows(data, found);
   const ids = new Set([...(manifest?.strategies || []), ...(data.strategies || [])].map((s) => s.id));
   const records = Object.fromEntries((data.strategies || []).map((s) => [s.id, s]));
   // both marks on a wide screen; a phone's head has room for the one that concerns the open part
@@ -264,9 +269,9 @@ async function open(el, { tab }, ctx) {
   // each part is drawn once and kept, so that its neighbour can come in under a finger
   const deck = tabDeck(body, TABS.map(([k]) => k), (box, part, signal) => {
     if (part === "results") {
-      box.innerHTML = `${chartCard(rows)}${resultsHtml(rows, ids)}`;
+      box.innerHTML = `${chartCard(rows)}${resultsHtml(rows, ids, found)}`;
       drawResults(box, rows, records, signal);
-    } else if (part === "entries") box.innerHTML = entriesHtml(log, data);
+    } else if (part === "entries") box.innerHTML = entriesHtml(log, data, found);
     else if (part === "builds") drawBuilds(box, manifest, hist, signal);
     else box.innerHTML = changesHtml(commits);
   }, { signal: ctx.signal });

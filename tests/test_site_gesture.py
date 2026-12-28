@@ -109,3 +109,31 @@ def test_every_swiped_bar_is_wired():
     marked = (marked - {"radar-data.js"}) | {"sector-view.js", "sectors-view.js"}
     for name in marked:
         assert "swipeTabs(" in (ASSETS / name).read_text(), name
+
+
+@needs_node
+def test_a_flight_that_takes_over_goes_on_where_the_old_one_is(tmp_path):
+    """However late the first picture comes: the new flight is timed from when it was asked."""
+    got = js(
+        tmp_path,
+        """const el = { animate: () => ({ startTime: null, cancel() {} }) };
+        const parts = [{ el, pose: (x) => ({ x }) }];
+        const a = g.fly(parts, g.spring(200, 0, -0.5), null, 1000), s = a.now(1060);
+        const b = g.fly(parts, g.spring(s.x, 0, s.v), null, 1060);
+        const out = [a.now(1000).x, ...[1060, 1090, 1150].map((t) => a.now(t).x - b.now(t).x)];
+        a.stop(); b.stop();
+        return out;""",
+    )
+    assert got[0] == 200
+    assert all(abs(d) < 0.01 for d in got[1:])
+
+
+def test_the_mark_of_the_navigation_carries_the_same_names_in_the_same_order():
+    page = (ASSETS.parent / "index.html").read_text(encoding="utf-8")
+    nav = re.search(r'<nav class="nav".*?</nav>', page, re.S)[0]
+    names = re.findall(r'data-board="\w+">(\w+)</a>', nav)
+    assert len(names) == 4 and re.findall(r"<span>(\w+)</span>", nav) == names
+    swipe = (ASSETS / "swipe.js").read_text(encoding="utf-8")
+    settled = swipe[swipe.index("  settled() {"):]
+    # Safari: the place is taken over before transitions return, or the mark jumps back
+    assert settled.index("getBoundingClientRect") < settled.index('classList.remove("sliding")')

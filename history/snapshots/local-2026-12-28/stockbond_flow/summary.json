@@ -1,0 +1,64 @@
+{
+ "id": "stockbond_flow",
+ "name": "Trading ahead of 60/40 rebalancing",
+ "verdict": "no_edge",
+ "verdict_text": "Trading ahead of the funds that rebalance to 60/40 was too weak after costs. Positive, but the 95% range includes zero: luck explains it as well.",
+ "metric": "sharpe",
+ "point": 0.14594132653855568,
+ "lo": -0.24459086704399008,
+ "hi": 0.5085991538517309,
+ "double_cost": -0.10363244587510861,
+ "deflated_sharpe": 0.05093276709164908,
+ "n_trials": 50,
+ "period": [
+  "2002-08-01",
+  "2023-03-17"
+ ],
+ "source": "ext/etf_daily (SPY, IEF, TLT); ext/futures_proxies (FTSE100, GILT, DAX, BUND, TOPIX, JGB)",
+ "run_date": "2026-12-22",
+ "universe": "US equity and Treasury ETFs, long-short",
+ "benchmark": "SPY",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.14594132653855568,
+ "total_sharpe": 0.28418042606670363,
+ "alpha_ann": 0.0023762955736237965,
+ "alpha_t": 0.14154378605758547,
+ "beta": 0.11466759926907938,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "calendar",
+ "result_doc": "docs/research/next-level/results/stockbond_flow/RESULT.md",
+ "holdout": {
+  "period": [
+   "2023-03-20",
+   "2026-12-18"
+  ],
+  "point": -0.046297947134174684,
+  "lo": -1.0815786681961093,
+  "hi": 0.9054483965098304,
+  "double_cost": -0.4493474567113817,
+  "excess_sharpe": -0.046297947134174684,
+  "total_sharpe": 0.8766251805367334,
+  "alpha_ann": -0.0015052056160751932,
+  "alpha_t": -0.06040121492557287,
+  "beta": -0.005707862763615365,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: too weak after costs, with nothing left since 2023."
+ }
+}

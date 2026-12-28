@@ -1,0 +1,64 @@
+{
+ "id": "index_reversal_live",
+ "name": "Index reversal before the close, fixed average of rules",
+ "verdict": "inconclusive",
+ "verdict_text": "Buying index funds near the day's low made money, but not provably more than the market gave; ten days carry the profit, and on the German index it lost. The 95% range is above zero, but the deflated Sharpe is below 0.95, and its return beyond the market is not significant (t below 2).",
+ "metric": "sharpe",
+ "point": 0.7456155924697071,
+ "lo": 0.15807273159533447,
+ "hi": 1.3786152466059245,
+ "double_cost": 0.6355526521115255,
+ "deflated_sharpe": 0.2462573118247779,
+ "n_trials": 85,
+ "period": [
+  "2016-01-04",
+  "2021-12-31"
+ ],
+ "source": "data/store 1-minute bars of SPY and QQQ and daily closes; ^VIX; ext/etf_daily (MDY, IJR, RSP, VTI); ^GDAXI 1-minute bars",
+ "run_date": "2026-12-22",
+ "universe": "US index ETFs",
+ "benchmark": "SPY",
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.7456155924697071,
+ "total_sharpe": 0.8982678488555128,
+ "alpha_ann": 0.016276531490898798,
+ "alpha_t": 0.6889484880250634,
+ "beta": 0.18326353580090546,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on prices seen at 15:40 New York, filled at the close.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "index_reversal",
+ "result_doc": "docs/research/next-level/results/index_reversal_live/RESULT.md",
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.5928438428872211,
+  "lo": 0.1327315257959592,
+  "hi": 1.0448886585189265,
+  "double_cost": 0.49477026659461965,
+  "excess_sharpe": 0.5928438428872211,
+  "total_sharpe": 1.01773389761335,
+  "alpha_ann": 0.034426155214870205,
+  "alpha_t": 1.3008710370566208,
+  "beta": 0.3225451684645619,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "hold",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: the rule behind it made money, but ten days carry the profit and it lost on the German index."
+ }
+}

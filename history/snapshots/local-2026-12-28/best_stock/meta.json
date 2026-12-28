@@ -1,0 +1,20 @@
+{
+ "command": "python scripts/research_record.py best_stock",
+ "data_source": "stock_join sp500 with us_panel where it has no price; SPY; abroad ext/intl_stocks, ext/french",
+ "run_date": "2026-12-28",
+ "universe": "US large-cap stocks",
+ "candidate": "best_stock",
+ "known_biases": [
+  "Not the claim that was tested: the best three over half a year were picked from 100 variants after all of them had been seen.",
+  "The largest loss was 71%. Many companies that left the index before 2015 are missing, which flatters the early years."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/best_stock.md",
+ "result": "docs/research/next-level/results/best_stock/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

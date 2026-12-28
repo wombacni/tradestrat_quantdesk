@@ -1,0 +1,66 @@
+{
+ "id": "best_stock",
+ "name": "Best three S&P 500 stocks of the past half year",
+ "verdict": "inconclusive",
+ "verdict_text": "Buying last year's best S&P 500 stock is not shown to beat the index; the famous picture is the luckiest of twelve starting months. The best three of the past half year look better, but fell by up to 71%. The 95% range is above zero, but the deflated Sharpe is below 0.95, and its return beyond the market is not significant (t below 2), and its parameters were chosen on the same years.",
+ "metric": "sharpe",
+ "point": 0.5603786598099483,
+ "lo": 0.12533036876451617,
+ "hi": 1.0094684054094065,
+ "double_cost": 0.5542290786536636,
+ "deflated_sharpe": 0.4075816599015515,
+ "n_trials": 206,
+ "period": [
+  "2001-06-04",
+  "2021-12-31"
+ ],
+ "source": "stock_join sp500 with us_panel where it has no price; SPY; abroad ext/intl_stocks, ext/french",
+ "run_date": "2026-12-28",
+ "universe": "US large-cap stocks",
+ "benchmark": "SPY",
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "Chosen on the years shown.",
+  "Not the claim that was tested: the best three over half a year were picked from 100 variants after all of them had been seen.",
+  "The largest loss was 71%. Many companies that left the index before 2015 are missing, which flatters the early years."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.5603786598099483,
+ "total_sharpe": 0.6009488836509116,
+ "alpha_ann": 0.06345482501836365,
+ "alpha_t": 1.572238650951734,
+ "beta": 1.2239133273599083,
+ "in_sample": true,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "frozen_in_sample",
+ "out_of_sample": "Chosen on the years shown.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "momentum",
+ "result_doc": "docs/research/next-level/results/best_stock/RESULT.md",
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": 0.8368587078119335,
+  "lo": 0.07325962445569063,
+  "hi": 1.6460484743628006,
+  "double_cost": 0.8329568109925098,
+  "excess_sharpe": 0.8368587078119335,
+  "total_sharpe": 0.9213036652611858,
+  "alpha_ann": 0.28421019054630303,
+  "alpha_t": 1.8371049449721573,
+  "beta": 1.7120423170509298,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-28",
+  "verdict": "hold",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: the best three of half a year led the index but were picked from 100 variants and fell by up to 71%, so watch them on paper only."
+ }
+}

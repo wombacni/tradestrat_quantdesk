@@ -1,7 +1,9 @@
 // New ideas, December 2026: the pre-registered ideas and the follow-ups.
 // A table on a wide screen, short rows with the rest in the explanation sheet on a phone.
 import { registerView } from "./router.js";
-import { esc, more, capCls, disclose } from "./lab-kit.js";
+import { esc, more, capCls, disclose, card, fNum, fmtDate, VLABEL } from "./lab-kit.js";
+import { loadLab, newestOf } from "./lab-data.js";
+import { loadFindings } from "./findings-data.js";
 import { icon } from "./icons.js";
 import { PROGRAMME, FOLLOWUPS, REPORT } from "./programme-2026-12.js";
 
@@ -32,9 +34,18 @@ export function ideasHtml() {
     <a class="pill rv-report" href="${REPORT}" target="_blank" rel="noopener">Report (PDF)${icon("external", 14)}</a>`;
 }
 
-function open(el, _params, ctx) {
-  ctx.setHead({ title: "New ideas, December 2026" });
-  el.innerHTML = ideasHtml();
+/** Every strategy with a figure before and later, newest first; filled from the records, never by hand. */
+export function newestHtml(list) {
+  if (!list.length) return "";
+  const rows = list.map((r, i) => `<div class="lrow rv-res ${capCls(i, 8)}" data-grp="rv-new"><div class="rv-main"><div class="rv-nm"><a class="rv-link" href="#/research/s/${encodeURIComponent(r.id)}"><span class="rv-two">${esc(r.name)}</span></a></div><div class="rv-sub">${fmtDate(r.date)} · ${r.hope ? "Interesting, not proven" : esc(VLABEL[r.verdict] || r.verdict)}</div></div><div class="n mono">${fNum(r.dev)} → ${fNum(r.later)}<small>before → later</small></div></div>`).join("");
+  return card("Tested last", `<div class="list rv-rows">${rows}</div>${more("rv-new", list.length, 8)}`, { meta: `${list.length} strategies`, info: "The Sharpe ratio above T-bills, after costs, in the years a rule was built on and in the years after. A weak second figure is the usual fate of a good first one." });
+}
+
+async function open(el, _params, ctx) {
+  ctx.setHead({ title: "New ideas" });
+  const [lab, found] = await Promise.all([loadLab().catch(() => null), loadFindings()]);
+  if (ctx.signal.aborted) return;
+  el.innerHTML = `${newestHtml(newestOf(lab, found))}<h3 class="rv-h3">The programme of December 2026</h3>${ideasHtml()}`;
 }
 
 export function initIdeas() {

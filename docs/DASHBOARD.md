@@ -93,7 +93,9 @@ above. Below 1080 px the board switch floats at the bottom; from 1080 px it sits
 
 **Swipe between boards** (`swipe.js`). On a board page a finger moving sideways drags the board, with its
 neighbour in the order of the navigation coming in beside it (left: next, right: previous; no wrap-around). A board
-away from the middle is slightly smaller and dimmer, and the mark in the navigation runs along with the finger. The
+away from the middle is slightly smaller and dimmer, and the mark in the navigation runs along with the finger. It
+carries the names once more in its own ink, held in place, so each letter changes colour where its edge passes; the bar
+itself is solid and looks the same at rest and in motion. The
 direction is fixed after 8 px: sideways is at least 1.2 times as far across as up or down, anything else stays the
 browser's scroll. On release the board changes, exactly as a tap on the navigation would, when it was dragged 22%
 of the screen width or flicked (0.3 px/ms from 24 px on); otherwise, or when flicked back, it springs back. At the
@@ -132,10 +134,10 @@ the authority.
 | `#/research` | **Research**: headline (all tests of the knowledge base) and facts; full backtests; latest results; pipeline; strategies by credibility; closest to passing; return and risk; correlation; new ideas; audit; log |
 | `#/research/list[/<result, audit or stage>[/<value>]]` | leaderboard |
 | `#/research/s/<id>[/<tab>[/<sub>]]` | one strategy: `overview`, `returns`, `risk`, `robustness`, `trades`, `history`, `method`, `live/<perf, signals, setup, research, returns>` |
-| `#/research/log[/<entries, builds or changes>]` | log: results, research log, live builds, site changes |
+| `#/research/log[/<entries, builds or changes>]` | log: results and research log (every test of the knowledge base; those with a record with their figure), live builds, site changes |
 | `#/research/tests[/<search or documents>]` | **All tests**: every entry of the knowledge base newest first, the strategy search, the documents; search and filters |
 | `#/research/t/<id>`, `#/research/c/<key>` | one test, one idea of the strategy search |
-| `#/research/map`, `#/research/correlation`, `#/research/ideas` | return and risk, correlation matrix, New ideas December 2026 |
+| `#/research/map`, `#/research/correlation`, `#/research/ideas` | return and risk, correlation matrix, New ideas: the strategies tested last, filled from the records, and the programme of December 2026 |
 | `#/paper` | **Paper**: the books; before the first close the account split and one tile per book, afterwards all books in one tile, one tile per book, account, fills, model against account, money at work, positions |
 | `#/paper/<performance, shortfall, positions or fills>` | the paper book as a whole, four tabs |
 | `#/paper/compare[/<1y or ytd>[/<id,id,... or none>]]` | **Compare strategies**: up to six tested strategies, see below |

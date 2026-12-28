@@ -135,6 +135,20 @@ def expected_ids(root: Path = ROOT) -> dict[str, str]:
     return need
 
 
+def without_record(entries: list[dict], root: Path = ROOT) -> list[str]:
+    """A pre-registered test has a strategy record, or says in ``no_record`` why it cannot have one:
+    without either it would be missing from the leaderboard, the map and the correlation unseen."""
+    have = {p.parent.name for p in (root / "history/snapshots").glob("*/*/summary.json")}
+    out = []
+    for e in entries:
+        i, why = e.get("id", "?"), str(e.get("no_record") or "").strip()
+        if i in have and why:
+            out.append(f"{i}: has a record, so 'no_record' must go")
+        elif e.get("status") == "preregistered" and i not in have and not why:
+            out.append(f"{i}: no strategy record (scripts/research_record.py) and no 'no_record'")
+    return out
+
+
 def _interesting(e: dict) -> list[str]:
     """What a machine can check of the conditions for ``interesting`` (KNOWLEDGE_BASE.md, 2)."""
     if "interesting" not in e:
@@ -180,6 +194,7 @@ def problems(entries: list[dict], root: Path = ROOT) -> list[str]:
                 out.append(f"{i}: path must be relative to the repository: {p}")
             elif not (root / p).exists():
                 out.append(f"{i}: path does not exist: {p}")
+    out += without_record(entries, root)
     have = {e.get("id") for e in entries}
     for need, folder in expected_ids(root).items():
         if need not in have:

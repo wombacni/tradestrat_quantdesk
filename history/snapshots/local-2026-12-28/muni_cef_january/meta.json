@@ -1,0 +1,19 @@
+{
+ "command": "python scripts/research_record.py muni_cef_january",
+ "data_source": "data/store/daily (closed-end funds and MUB) with a distribution overlay in ext/muni_cef",
+ "run_date": "2026-12-22",
+ "universe": "municipal bond closed-end funds",
+ "candidate": "muni_cef_january",
+ "known_biases": [
+  "See the result page."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/muni_cef_january.md",
+ "result": "docs/research/next-level/results/muni_cef_january/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

@@ -15,6 +15,7 @@ export const EDGE = 20; // px at either side left to the browser's own back and 
 const RECENT = 80; // ms of the finger's path that make its speed
 export const CARRY = 200; // ms at the release speed: that far on lies the point which decides
 export const SHARE = 0.22; // of the width: beyond it the next page comes
+const AHEAD = 16; // ms: the first picture of a flight that takes over is seen a frame later, so it starts from there
 const RESPONSE = 0.36; // s, how quickly the spring answers
 
 let hand = 0, handAt = -1e9; // fingers on the screen, and when the last one left it
@@ -90,19 +91,22 @@ export function perFrame(fn) {
 
 /**
  * Carries `parts` along a spring as browser animations: [{ el, pose(x) }], pose gives the keyframe at x.
- * now(ms) is where it is, `ms` after this task began (calculated, nothing is measured; the browser's clock stands
- * still during a task while the picture moves on); stop() ends it without calling `done`.
+ * now(t) is where it is at the moment `t` of performance.now(): calculated from its start, for the browser's own
+ * reading stands still during a task while the picture moves on. stop() ends it without calling `done`. `since` is the
+ * moment the spring began: with the one given to now() a new flight takes over from an old one without a jump, however
+ * long the work between them and the first picture take.
  */
-export function fly(parts, s, done) {
+export function fly(parts, s, done, since = null) {
   const n = Math.max(2, Math.ceil(s.ms / 16));
   const xs = Array.from({ length: n + 1 }, (_, k) => (k === n ? s.to : s.at((k / n) * s.ms).x));
   const runs = parts.map(({ el, pose }) => el.animate(xs.map(pose), { duration: s.ms, easing: "linear", fill: "both" }));
+  if (since != null) runs.forEach((a) => { a.startTime = since; });
   let over = false, timer = 0;
   const stop = () => { if (over) return false; over = true; clearTimeout(timer); runs.forEach((a) => a.cancel()); return true; };
   const end = () => { if (stop()) done?.(); };
   runs[0].onfinish = end;
   timer = setTimeout(end, s.ms + 200); // a page in the background never reports the end
-  return { now: (ms = 0) => s.at(Math.min(s.ms, (Number(runs[0].currentTime) || 0) + ms)), stop, end };
+  return { now: (t = performance.now()) => s.at(Math.max(0, Math.min(s.ms, runs[0].startTime == null ? 0 : t - runs[0].startTime))), stop, end };
 }
 
 const wear = (el, pose) => Object.assign(el.style, pose);
@@ -147,23 +151,23 @@ export function pager(h) {
     r = null;
     h.settled?.();
   }
-  function run(to, v) {
+  function run(to, v, since) {
     r.goal = to;
     r.anim?.stop();
-    r.anim = fly(parts(), spring(r.x, to, v), () => { r.anim = null; if (r.due) commit(); else rest(); });
+    r.anim = fly(parts(), spring(r.x, to, v), () => { r.anim = null; if (r.due) commit(); else rest(); }, since);
   }
   /** The switch itself, two frames after the release: the pages are already on their way when the page works. */
   function commit() {
     const { side, at } = r.due;
     clearTimeout(r.due.timer);
     r.due = null;
-    const { anim, goal } = r, t = performance.now();
+    const { anim, goal } = r;
     r.anim = null;
     bare(r.cur);
     if (r.by) bare(r.by.el);
     const old = h.commit(side);
     if (!r) { anim?.stop(); return; } // the page has gone
-    const s = anim?.now(performance.now() - t) || { x: goal, v: 0 };
+    const t = performance.now() + AHEAD, s = anim?.now(t) || { x: goal, v: 0 };
     anim?.stop();
     r.cur = h.current();
     if (!r.cur) { r = null; h.settled?.(); return; }
@@ -172,7 +176,7 @@ export function pager(h) {
     r.by = old;
     lift(r.cur);
     if (old) lift(old.el, old.y);
-    if (at) run(0, s.v);
+    if (at) run(0, s.v, t);
   }
   return {
     get busy() { return !!r; },
