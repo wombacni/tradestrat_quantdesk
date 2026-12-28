@@ -2,14 +2,15 @@
 
 ## Resume here
 
-Round `momentum-r01`, stage `scouting` finished on 28 Dec 2026. **Waiting for the head's decision on five cards** (`ideas/mo_*.yaml`; order and reasons in `rounds/momentum-r01.md`).
-Done: both scouts (`notes/momentum-r01_*.md`), key tables opened by the lead, power figures (`scripts/research/center/momentum/power_r01.py`). Nothing runs. No return of a rule was looked at, `trials.csv` does not exist yet.
-Next, after approval: write the plan of the screen on the round page (ranking, dates, lag of one day where daily files exist, costs, what drops it), have `rc-skeptic` attack it, then `rc-quant`.
-To settle in the plan: which old country series are year-end prices; US from French since 1927; how the three places are joined; noise of chosen winners.
+Round `momentum-r01`, stage `testing`. **The plan of `mo_narrow_or_wide` waits for the head's reading.** It is the second version, repaired after the skeptic (`rounds/momentum-r01.md`, "Plan of each screen", "The skeptic", "What the lead changed after it");
+settings in `config/research/mo_narrow_or_wide.yaml`, card in `ideas/`. No return of the three places was computed, nothing runs.
+Next, after his word: brief `rc-quant` (code to `scripts/research/center/momentum/`, checks of section 8 first, then the figures), then `rc-skeptic` on the result, `rc-checker` with own code, draft entry, report.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-28 night, lead: skeptic returned 14 points, plan repaired, sent to the head.
+- 2026-12-28 night, lead: gate 1 answered; card rewritten, settings and plan written, skeptic briefed.
 - 2026-12-28 evening, lead: scouts read, sources checked, power computed, five cards and the round page written.
 - 2026-12-28 evening, lead: round opened, scouts briefed.

@@ -1,0 +1,67 @@
+# What it costs and risks to hold only a few of the winners. Screen of the research center, round momentum-r01.
+# Plan: docs/research/center/departments/momentum/rounds/momentum-r01.md. Written before any return was computed.
+end: "2021-12-31"                       # cut in the loader; later years stay closed
+draws: 5000
+seed: 20261228
+number_rule: a name draws a uniform number when it enters the slice and keeps it until it leaves; a book holds the N highest
+horizons_years: [1, 3, 5, 10]
+places:
+  stocks:
+    data: S&P 500 members as loaded by scripts/research/best_stock/run.py
+    first: "2001-01-01"
+    apart: [["2001-01-01", "2015-12-31"], ["2016-01-01", "2021-12-31"]]
+    watch_months: 6
+    skip_months: 0
+    hold_months: 6                      # six starts, one set of random numbers for all; books: one start, and six parts left alone (headline)
+    lag_days: 1
+    slice: 0.10
+    names: [1, 3, 5, 10, 20]
+    cost_bp_side: 5
+    index: SPY                          # context, 2016 to 2021 only
+    cost_multiples: [0, 1, 2]
+  industries:
+    data: ext/french 49_industry_portfolios vw_returns_monthly
+    first: "1927-07-01"
+    apart: [["1963-07-01", "2021-12-31"]]
+    watch_months: 12
+    skip_months: 1
+    hold_months: 1
+    slice: 0.3333
+    names: [1, 3, 5]
+    cost_bp_side: 10
+    index: French Mkt-RF plus RF
+  countries:
+    data: ext/jkp all_countries_mkt_monthly_vw_cap, excess of the T-bill; the bill (French RF) is added back
+    first: "1987-01-01"
+    members: [usa, can, gbr, deu, fra, ita, esp, prt, nld, bel, che, aut, swe, nor, dnk, fin, irl, grc, aus, nzl, jpn, hkg, sgp, isr]
+    min_shares: 10                      # on the signal date
+    watch_months: 12
+    skip_months: 1
+    hold_months: 1
+    slice: 0.3333
+    names: [1, 3]
+    cost_bp_side: 10
+    index: ext/jkp all_regions_mkt_monthly_vw_cap, developed   # for beta and worst falls only
+reading:
+  growth_cost_points: 0.5
+  unlucky_tenth_less_money: 0.20
+  largest_loss_deeper_points: 5
+  arithmetic_within_share: 0.25
+  score_on: mean yearly return          # growth percentile beside it
+  joined_score: 1.645
+  single_place_score: 2.13
+  tell_head_below_percentile: 20        # real six parts, mean return, 2001-2021 and 2016-2021
+checks:
+  redraw_every_date: true
+  slice_fifth: {stocks: 0.20}
+  double_cost: [stocks]
+  without_best_name: true               # real and random books alike
+sector_groups:                          # 49 industries, eight groups
+  consumer_goods: [Agric, Food, Soda, Beer, Smoke, Toys, Books, Hshld, Clths, Autos, Txtls]
+  shops_and_services: [Fun, PerSv, BusSv, Whlsl, Rtail, Meals, Trans]
+  health: [Hlth, MedEq, Drugs]
+  materials_and_building: [Chems, Rubbr, BldMt, Cnstr, Steel, Paper, Boxes, FabPr]
+  machines_and_defence: [Mach, ElcEq, Aero, Ships, Guns, LabEq]
+  mining_energy_utilities: [Gold, Mines, Coal, Oil, Util]
+  technology_and_telephone: [Telcm, Hardw, Softw, Chips]
+  finance_and_other: [Banks, Insur, RlEst, Fin, Other]
