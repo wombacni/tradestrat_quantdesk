@@ -292,7 +292,7 @@ function follow(ev) {
     const open = ({ el }) => { const tabs = tabsOf(barOf(el)), i = at(tabs); return i >= 0 && !!tabs[i + side]; };
     const next = g.views.find(open);
     if (g.chart && (!next || ev.timeStamp - g.t0 >= HOLD)) { g = null; return; } // the chart's
-    if (g.chart) g.chart.dispatchEvent(new Event("touchcancel")); // it puts its crosshair away; does not bubble
+    if (g.chart) g.chart.dispatchEvent(new PointerEvent("pointercancel")); // it puts its crosshair away; does not bubble
     g.e ||= next || g.views[g.views.length - 1]; // at the very end the outermost resists
     g.across = true;
     g.x0 = t.clientX; // from here on one to one
