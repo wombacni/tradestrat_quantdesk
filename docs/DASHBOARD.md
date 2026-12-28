@@ -129,7 +129,7 @@ the authority.
 | `#/markets/sectors[/outliers]` | the eleven sectors, or the outliers of the whole market |
 | `#/markets/sector/<ETF or market>[/<unusual, leaders, laggards, largest>[/<1d, 1w, 1m, 3m, 1y>]]` | one sector or the whole market |
 | `#/markets/stock/<ticker>[/<span>]` | one stock |
-| `#/research` | **Research**: headline and facts; test results; latest results; pipeline; strategies by credibility; closest to passing; return and risk; correlation; new ideas; audit; log |
+| `#/research` | **Research**: headline (all tests of the knowledge base) and facts; full backtests; latest results; pipeline; strategies by credibility; closest to passing; return and risk; correlation; new ideas; audit; log |
 | `#/research/list[/<result, audit or stage>[/<value>]]` | leaderboard |
 | `#/research/s/<id>[/<tab>[/<sub>]]` | one strategy: `overview`, `returns`, `risk`, `robustness`, `trades`, `history`, `method`, `live/<perf, signals, setup, research, returns>` |
 | `#/research/log[/<entries, builds or changes>]` | log: results, research log, live builds, site changes |

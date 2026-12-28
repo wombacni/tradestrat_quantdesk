@@ -232,7 +232,7 @@ function fails(s) {
 
 function resultsTile() {
   return tile({
-    key: "results", title: "Test results", size: "half", phone: [2, 2], at: [1, 9], cls: "high", href: "#/research/list/result",
+    key: "results", title: "Full backtests", size: "half", phone: [2, 2], at: [1, 9], cls: "high", href: "#/research/list/result",
     right: '<span class="d-r mono"></span>', body: waiting,
   });
 }
@@ -255,7 +255,7 @@ function fillResults(el, records) {
   }).join("")).join("");
   el.querySelector(".d-fill").innerHTML = `<div class="stack${shown.length > 4 ? " d-five" : ""}"><div class="units" aria-hidden="true">${units}</div>` +
     `<div class="legend">${shown.map((v) => `<span><i style="background:${VCOLOR[v]}"></i>${VLABEL[v]}<b>${count[v]}</b></span>`).join("")}</div></div>`;
-  el.querySelector("a.tt").setAttribute("aria-label", `Test results: ${count.pass} of ${records.length} passed, ${VORDER.slice(1).map((v) => `${VLABEL[v]} ${count[v]}`).join(", ")}`);
+  el.querySelector("a.tt").setAttribute("aria-label", `Strategies with a full backtest: ${count.pass} of ${records.length} passed, ${VORDER.slice(1).map((v) => `${VLABEL[v]} ${count[v]}`).join(", ")}`);
 }
 
 /** Open records (not closed by the audit, tradable, not passed), fewest missed checks first; ties keep file order. */

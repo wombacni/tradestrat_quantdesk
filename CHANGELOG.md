@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Research counts every test (28 Dec 2026):** the headline of the Research page names all tests of the knowledge base and opens their list; before it named only the strategies with a full backtest, which now have their own tile "Full backtests".
 - **The site under the finger (28 Dec 2026):** swipe left and right between the tabs of a view; close a view by pulling it down from anywhere when it is at its top; boards, tabs and views follow the finger and carry its speed on; a tap in a chart that changes something further down glides there, with a way back; long names and wide tables no longer make a phone scroll sideways. A page that stays open takes over new figures by itself.
 - **Our own paper account (28 Dec 2026):** the Paper page now has two accounts, Alpaca and a simulated one of our own with a book each for the best three S&P 500 stocks of the past half year, the coin trend and the owner's own trades (10,000 dollars each, from 22 December like Alpaca), valued anew every 30 minutes, day and night. Own trades are entered on the page. `docs/DESK_ACCOUNT.md`.
 - **The paper account during the day (28 Dec 2026):** the Paper board and the positions page show the Alpaca account as it stands, with the day's course of the account and of every position, new about every 30 minutes. Reading only; the six books and their rules are unchanged.
