@@ -1,0 +1,47 @@
+# The daily panel built from the bought prices (docs/research/next-level/data/sharadar.md). Specification in words:
+# docs/research/center/departments/momentum/notes/momentum-r03_panel_spec.md. Written before the panel was built; never edit a table, add one under a new name.
+first: "1997-12-31"
+last: "2021-12-31"                     # the reader filters here; nothing later is loaded
+category_starts: "Domestic Common"     # today's label (the vendor keeps no history of it); S&P 500 members of another kind come in with common = false
+company: {key: CIK in secfilings, else: permaticker}
+# added after the first build (lead, 29 December 2026): units are no shares. A line is a unit when the vendor files it
+# under `category` and its symbol ends as `symbol` says or a `action` row names it as the unit (contraticker)
+units: {category: Domestic Common Stock Secondary Class, symbol: 'U\d*$', action: spacunitseparation}
+primary:                               # one line a company: the class most traded so far
+  decided: last session of a month, in force from the next session to the last session of the next month (the signal day itself uses the fresh decision)
+  sessions: 63
+  at_least: 21                         # traded sessions; fewer: whatever there is
+  tie: lower permaticker
+marks:                                 # bits
+  jump: {bit: 1, up: 1.0, down: -0.5}            # the day's return is at least this large either way; known at that close
+  spike: {bit: 2, back_up: 0.9, back_down: -0.45}   # a jump that came back the next session; known one session LATER (column known_on)
+  huge: {bit: 4, up: 3.0}                         # a rise above 300%; known at that close
+  no_volume: {bit: 8}                             # nobody traded: no fill
+  otc: {bit: 16}                                  # off the exchanges that day (exchangefrom, exchangeto): no purchase
+exchanges: [NYSE, NASDAQ, NYSEMKT, NYSEARCA, BATS, IEX, TXSE]
+ending:
+  action_days: [-15, 60]               # an action belongs to the end of a series in this window (days)
+  payment_range: 0.30                  # a payment further than this from the last close as traded is not believed
+  tables:                              # the return on the session after the last price, for a holder
+    sharadar_reason_v1:                # headline; model: by_reason_v1 of config/us_panel.yaml
+      paid: known                      # cash a share, and shares at the buyer's close of the last day, over the last close as traded
+      deal_terms_unknown: 0.0          # taken over or merged, payment missing or not believed
+      bankruptcy: -0.55                # after the last price on file, which is mostly already a price of cents over the counter
+      regulatory: -0.55                # Shumway and Warther 1999
+      voluntary: -0.30                 # went dark; unknown, so Shumway 1997
+      deal_pattern: 0.0                # no action on file, ten last closes within 3%
+      good_standing: 0.0               # no action, last price from 5 dollars and at least half its half-year high
+      distress: -0.55                  # no action, below 1 dollar or down 70% in half a year
+      unknown: -0.30
+    sharadar_strict_v1: {paid: known, deal_terms_unknown: 0.0, bankruptcy: -1.0, regulatory: -1.0, voluntary: -1.0, deal_pattern: 0.0, good_standing: -0.30, distress: -1.0, unknown: -1.0}
+    last_price: {paid: 0.0, deal_terms_unknown: 0.0, bankruptcy: 0.0, regulatory: 0.0, voluntary: 0.0, deal_pattern: 0.0, good_standing: 0.0, distress: 0.0, unknown: 0.0}
+  leaves_exchange:                     # only for the comparison with CRSP, which ends a share when it leaves the exchange
+    first_otc_close_within: 10         # sessions, with volume
+    else_nyse_nysemkt: -0.30
+    else_nasdaq: -0.55
+check_french:                          # fixed before the first run
+  spans: [["1998-02", "2002-12"], ["2003-01", "2008-12"], ["2009-01", "2015-12"], ["2016-01", "2021-12"]]
+  passes: 0.10                         # points a month, mean gap either way, in each of the first three spans, at step S3
+  steps: [S0 as quality.py, S1 endings booked, S2 exchange of the day, S3 as French chooses (trading on an exchange at the end of June, no REIT)]
+  clip_month: 10.0
+check_rsp: {first: "2003-05-01", passes_gap_points_a_year: 0.5, passes_daily_correlation: 0.995, fee_points: 0.40}

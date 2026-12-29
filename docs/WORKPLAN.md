@@ -56,7 +56,9 @@ backtest of a new idea without an approved pre-registration.
 - **The chart engine:** whether it is also tested on US daily shares (`docs/HANDOVER.md`, "Open points"). Both rounds of marks are in;
   no further round is to be asked for now.
 - **Data:** the largest gap is US stocks with dead companies before 2016 (`docs/research/lines/high_return/search/DATA_SCOUT.md`). The free way
-  needs an account of his, the other one costs USD 499 a year.
+  needs an account of his, the other one costs USD 499 a year. Its free sample was loaded and checked on 29 December 2026 and speaks for it
+  (`docs/research/next-level/data/sharadar_sample.md`). **Bought and loaded the same day**
+  (`docs/research/next-level/data/sharadar.md`). Its check found some 120 days in 83 companies on which `us_panel` is probably wrong by more than 10%: for the next check of the data layer. In the same check: the return of Honeywell on 29 June 2026 differs by three points and has to be looked up.
 - Whether to revise the `suspect` flag of the US panel on five days: 12 Aug 2019 and 9, 12, 16 and 18 March 2020.
   The panel marks almost every close of those days as doubtful, and they look like real market moves.
 - An account for Nasdaq Data Link (free Quandl WIKI prices, dead names to 2018:
