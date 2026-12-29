@@ -71,5 +71,13 @@ rounds:
   closed: '2026-12-29T02:27:58+00:00'
 - id: momentum-r02
   department: momentum
-  stage: scouting
+  stage: closed
   started: '2026-12-29T02:28:52+00:00'
+  outcome: not_decidable
+  feedback: Five forms of buyable strength, industries first; none can be decided with the data at hand, the expected
+    lead is 0 to 2 points.
+  closed: '2026-12-29T02:48:27+00:00'
+- id: events_flow-r02
+  department: events_flow
+  stage: scouting
+  started: '2026-12-29T02:48:27+00:00'

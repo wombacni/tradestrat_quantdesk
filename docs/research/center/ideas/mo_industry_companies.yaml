@@ -1,0 +1,23 @@
+id: mo_industry_companies
+department: momentum
+title: The five strongest US industries, last month included, held through the three most traded companies of each
+thesis: >-
+  Each month rank 49 US industries by the mean rank over 1, 3, 6, 9 and 12 months, last month included; buy the three most traded companies of each of the best five in 15 equal, fully paid parts. The index is the yardstick.
+who_pays: >-
+  Holders who take in news of an industry slowly. The desk's own record since 2005 shows no sign that they still pay.
+source: >-
+  Moskowitz, Grinblatt 1999, table III, read in full by the scout in a third party's copy: best three of 20 industries, 1963 to 1995, about 4.9 points a year over a stand-in for the equal mix, 1.5 with the last month left out; before costs.
+  After 2000 the one-month form is about zero ("Factor Momentum", working paper 2018, excerpt).
+nearest: [short_term_mix, mo_narrow_or_wide, mom_rot_sectors, search_etf_allocation, "SW07"]
+new: >-
+  The mean over all look-backs, and few large companies of an industry. Not new is the core: short_term_mix held large companies of last month's strong industries and made 7.9% against 10.8% for all companies equally (2011 to 2018) and 10.7% against 13.2% (2019 to 2026).
+data: >-
+  us_panel with dead names, July 2016 to 2021 (large companies read often). Cases: 21 to 37 new industries a year (2016: 31, 37, 31, 31, 21, 2021: 29). The 15 companies carry about 0.75 of what the published baskets do beyond the market (error about 0.08), funds about 0.5.
+  Spread against the market 10% a year, error 5.3 points with 5.5 years, 3.9 with 2022 to 2026 added; 80 of 100 samples show 13 and 10 points.
+  Chance: 17 of 100 at the source's size (3.7 points after the step), 10 at half; 24 and 12 with the later years. On the published baskets since 1927 it is 97 and 56 against the equal mix, but only 45 and 19 for 2000 to 2021.
+  Money: I expect the index (about 10% a year) plus 0 to 1.5 points before costs of 0.6 (1.2 at double cost); largest loss 50 to 65% beside 50 to 55% for the index. Dropped if the baskets show nothing over the equal mix from most first years since 1990; all first years 1927 to 2017 planned.
+status: rejected
+decision: >-
+  Head, 29 December 2026: my own preference, and it falls: 24 chances in 100 at full size with every year there is, an expected lead of 0 to 1.5 points before costs, and short_term_mix has nearly walked it (last month's strong industries: 7.9 and 10.7% a year against 11.1 and 15.6% of SPY).
+kb:
+date: 2026-12-29

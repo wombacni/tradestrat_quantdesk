@@ -1,0 +1,25 @@
+id: mo_sectors_after_2000
+department: momentum
+title: Do strong sectors still lead since 2000, in 19 countries nobody here has looked at
+thesis: >-
+  Every month, inside each country, hold the best three of its sectors by the mean rank over 1, 3, 6, 9 and 12 months, last month included, against all its sectors in equal parts; average over the countries.
+  News of an industry reaches prices slowly. This asks only whether the ranking is still alive after 2000; it cannot be bought in this form.
+who_pays: >-
+  Holders who take in news of an industry slowly, and funds tied to index weights. Weak: the authors of "Factor Momentum" find the US one-month form gone since about 2000, so the payer may have stopped paying.
+source: >-
+  Size: Giannikos, Ji 2007 (read in full in round 1): winners 0.49% a month over their own market, 1971 to 2000, about 3 points a year over an equal mix by the round-1 scout's halving. After 2000: Arnott, Clements, Kalesnik, Linnainmaa,
+  "Factor Momentum", working paper 2018, excerpt (US, about zero from 2000 to 2016). No figure for the long side abroad after 2000 was found.
+nearest: [mo_sectors_abroad, mom_rot_sectors, short_term_mix, search_etf_allocation]
+new: >-
+  Returns of sectors inside foreign countries, read by nobody here. mo_sectors_abroad was rejected as a question about concentration, with the note that it may return as a question about sector strength. Its open points are answered: codes dated as of
+  each day, dead companies in, no bar in robots.txt, licence CC BY-NC.
+data: >-
+  Needs a request: 35 small monthly files of Jensen, Kelly, Pedersen (eleven sectors, from about July 1999, a sector needs ten companies). Company counts in the store let 19 countries fill eight sectors in most years, ten developed and nine emerging.
+  Cases: 12 months a year, July 2000 to 2021, about 57 picks a month; one shared world factor, so far fewer than they look. Error 1.2 to 1.6 points a year; 80 of 100 samples show 2.9 to 3.9 points.
+  Chance to see it: 61 to 81 of 100 at the source's 3 points, 25 to 35 at half, 16 to 21 at one point. I expect 0 to 2 points before costs. Money: nothing directly. In European sector funds perhaps the index plus 0 to 1 a year, largest loss 55 to 65%;
+  those funds alone could not prove it, and no free price history with clear storing rights was found. Dropped if the lead is below 1.5 points or gone without its best year. The plan holds a table of all first years 2000 to 2017, with and without the best year.
+status: rejected
+decision: >-
+  Head, 29 December 2026: the only card on unread data, but it asks whether an effect is alive and not for a strategy; by the lead's own odds 1 in 30 that something one can buy follows. Taken up again only if a buyable form with enough cases exists.
+kb:
+date: 2026-12-29

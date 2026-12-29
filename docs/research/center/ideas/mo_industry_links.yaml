@@ -1,0 +1,21 @@
+id: mo_industry_links
+department: momentum
+title: Industries whose linked industries were strong last month, learned from past data only
+thesis: >-
+  For each of 30 US industries forecast next month from last month's returns of all 30 (lasso, all data up to then); hold the six best forecasts in equal parts against all 30.
+who_pays: >-
+  Holders who watch one industry and miss news from its suppliers and customers. The authors propose it; nobody has shown it after costs.
+source: >-
+  Rapach, Strauss, Tu, Zhou, working paper 2015, excerpt: best three less worst three 9.2% a year, 1985 to 2014 (t 3.1), before costs. No long side, no costs, no comparison with plain one-month strength given. A replication reports about 3.5% (search excerpt only).
+nearest: [idea_w4_12, ca_slow_links, short_term_mix, x_published_single_signals]
+new: >-
+  Links between industries learned from returns; no record here has them. The learned layer sits on the one-month effect, which looks gone since 2000.
+data: >-
+  30 published industries since 1926. The authors begin in 1960, so 1927 to 1959 is untouched by them: 33 years, 12 months each, 76% of the picks replaced a month in the plain one-month form. Long side guessed as half of the gap: 4.6 points, 1.75 by the replication.
+  Chance on 1927 to 1959: 84 of 100 at 4.6, about 26 at 1.75; since 2015 error 4 points, blind. Old years cannot say whether it is alive.
+  Money: funds carry about half of an industry's lead: the index plus 0 to 1 before costs of 0.9; largest loss as the index or worse. Dropped if it does not beat plain one-month strength before costs.
+status: rejected
+decision: >-
+  Head, 29 December 2026: can only be judged on 1927 to 1959; blind on the years that matter, and the expected lead is eaten by costs.
+kb:
+date: 2026-12-29

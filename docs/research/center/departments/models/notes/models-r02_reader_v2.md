@@ -18,6 +18,8 @@ makes this second person the reader of section 5, so it is by design; the head s
 | by 01:29:40 | | tables: 602 spot coins, 692 perpetuals (hourly); holes: 0 hours, 0 contracts; jumps beyond threefold: 0 on spot, 0 on perpetuals |
 | by 01:33:05 | | five-minute bars: 589 spot coins, 678 perpetuals. One numpy warning ("mean of empty slice"). No STOP. Largest memory so far 2.7 GB. Comparison with the sister's panel, quality counts and fits still to come |
 | by 01:36:04 | | tables cut to 2026-12-01 00:00; against the sister's panel 99.9952% of the coin-days in both are equal (equal 334,846; funding 16; only theirs 1; only ours 1); coins of the forecast file: 468 as before, 124 new, 692 perpetuals; quality counts over their limit: 0. Both STOP gates passed; inputs and fits are running |
+| about 01:40 | | the first program broke off at the first network fit: chip memory, 3.3 GB allowed by the code, 90 MB more asked. Exit code 1, no STOP, no forecast file, no hash, no outcome. Head's word: journal, log, 01:43 UTC |
+| 02:38:28 | as before, new log `forecasts_2.log`, through `models/r02_v2_start.py --read forecasts --again "chip memory: ..."` (commit 3ba2a33b; read it: it sets `v2_fits.CHIP_GB` to 8 in memory and calls `v2_run.main`, nothing else; frozen files unchanged against a37442dd) | process 56430; "3.3 GB in the frozen code, 8.0 GB for this start", tables and both gates as before, no error by 02:39:28. Not waited for |
 
 I committed nothing. The row in `locked_reads.csv` was committed by others at 01:28:08 (9256c600). The start row the program wrote into `trials.csv` is not committed yet.
 The second program has not been started; it waits for the head's commit of the hash.

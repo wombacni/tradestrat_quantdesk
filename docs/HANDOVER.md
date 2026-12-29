@@ -25,9 +25,13 @@ The owner sleeps and has asked the head to go on alone; no question to him befor
 | `events_flow-r01` | short after bad results dropped; `ef_gap_auction` (opening auction against overnight gaps) frozen at `ffd6b09d`, run once on 2017 to 2021: loses before and after costs (net -13.4 bp a day, all five conditions missed; -12% a year in the plan's form, -6.1% fully paid). Attacked and recomputed; 2022 on stays closed; **closed 29 December** |
 | `cross_asset-r01` | seven ideas for a rule across markets that earns, none decidable; best was shorting coins newly listed in Korea (99 separate cases, a coin toss); **closed 29 December**. Review of the first cycle: `research/center/CYCLES.md` |
 | `crypto-r02` | five cards; one goes to a pre-registered test: shorting a new Binance perpetual from day 2 to 9 against the ten most traded (`cr_new_perp_short`). Read once: +0.14% a case after costs, largest loss 59%, NOT SHOWN; **closed 29 December**. `cr_climax_short` withdrawn before any figure: costs take four fifths |
+| `momentum-r02` | strength one can buy, above all industries: five cards, none decidable, no test; **closed 29 December**, the department rests |
+| `events_flow-r02` | started 29 December: who is forced to sell over weeks (index deletions, spin-offs, dividend cuts and the like), cases counted first |
 
 **The owner's words of that day that bind the center** (handbook, sections 4 to 8): new, profitable strategies first, high return, swing accepted, a largest loss up to 50% stops nothing (the number is the head's); fixed stakes, no leverage, no shared margin as the main form; his paper books are no subject unless he asks; Binance first for coins; sites that count use as consent may be read; at least 30 GB free on the laptop; usage limit read once an hour;
 work on without questions unless it is grave: paid data, accounts, accepted terms, paper books, real money. He decided against rewriting the test plan (cross-validation in blocks, spread holdout years): only a small table by market phase for candidates that reach the last test.
+
+**Open for the owner:** (1) Yahoo: a scout read its terms on 29 December and reports that they forbid automated collection without permission; the site's daily build and part of the store use Yahoo prices (`docs/DATA.md`). Keep, ask, or change the source. (2) Coin Metrics' free data are for non-commercial use: may private research for his own trading use them (`cr_dilution`)?
 
 **Outside the repository:** `quantdesk-private` holds a one-off job "Alpaca auctions" (28 December, done; it can load 2022 on if a read is ordered: the dates are fixed in `auctions_pull.py`). The fourth simulated book "Coin demand from America" runs since 28 December (built by the other session, `docs/DESK_ACCOUNT.md`).
 
