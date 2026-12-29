@@ -121,3 +121,11 @@ rounds:
   feedback: The confirmed coin ranking runs on as a simulated depot; looks after 2027 and 2028 are frozen, the yearly
     fit starts by itself.
   closed: '2026-12-29T10:10:40+00:00'
+- id: crypto-r04
+  department: crypto
+  stage: scouting
+  started: '2026-12-29T11:39:50+00:00'
+- id: masters-r03
+  department: masters
+  stage: scouting
+  started: '2026-12-29T11:39:50+00:00'

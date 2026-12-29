@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**Round 4 (head, 29 December 2026): supply.** The owner allowed Coin Metrics' free data for private research. One question: do coins whose supply grows fast earn less, by enough to pay for a short after costs and funding? Count first, no return before the head's word. A second card may come from the literature entries of the knowledge base only if a reason for its refusal has fallen.
+
 **After round 3 (head, 29 December 2026):** Hyperliquid's hourly state to 2024 is in the store (`ext/cr_hl_state`, funding of drawn Mondays seen to September 2026). The difference in funding against Binance is closed (`cr_two_venues`): real in 2023, about a T-bill now. The next round needs a question of its own on Hyperliquid, or new data.
 
 **After round 2 (head, 29 December 2026):** prices and funding of Binance perpetuals from 2021 to 2026 have been asked so often that no further rule on them alone is started. The next round needs **new data** (supply and releases, if the owner allows Coin Metrics; another source with a time stamp) or a rule that is frozen and judged on days to come. High return, positions fully paid, leverage shown beside.

@@ -11,6 +11,8 @@ idea that belongs to another department gets a card with that department's name.
 
 ## Current direction
 
+**Round 3 (head, 29 December 2026, on the owner's order): the literature entries that were never tested.** The knowledge base holds 92 of them (68 rejected, 16 in reserve, 8 parked or closed elsewhere). For each: does the reason it was put aside still stand, given the data that came into the store since and what the desk has tested since? Then a systematic search for new, profitable strategies in what serious sources published lately. The rest ordered after round 2 is lifted for this.
+
 **After round 2 (head, 29 December 2026): the department rests.** Published rules of known investors no longer promise a high return (round 1), and traders with the best public record did not go on winning (round 2, `ma_gmx_follow`). It starts again with a new kind of source on people who win, not with another choice by past gain.
 
 **Owner's word, 28 December 2026 (goes before the points below):** he is looking for strategies with a high return. More swing is accepted if the return pays for it; swing alone is no reason to reject an idea. The first card must be a rule that seeks a high return, stated in money a year with its largest loss

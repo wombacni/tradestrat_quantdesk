@@ -13,5 +13,5 @@ data: >-
   48 of 100, half in 19, and only a part of the coins has such a date. A slow book needs a Sharpe ratio of 1.27. Return at the source's size about 20% a year, a guess. Dropped if the supply figures jump with the vendor's method and not with releases.
 status: needs_data
 decision: >-
-  Head, 29 December 2026: the only source with a release history asks for the owner's word (request cr_coinmetrics_supply). Nothing before that.
+  Head, 29 December 2026: the owner allowed Coin Metrics' data the same day, the request is approved. First the counts without any return: does market value over price show known releases, for how many coins with a perpetual, by year. Only then a decision on a test.
 date: 2026-12-29
