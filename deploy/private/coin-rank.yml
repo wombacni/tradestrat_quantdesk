@@ -1,0 +1,149 @@
+# Source of .github/workflows/coin-rank.yml in the PRIVATE repository wombacni/quantdesk-private (docs/COIN_RANK_DEPOT.md).
+# It does not run here. Change it here first, then copy it over by hand.
+#
+# Takes the days that are missing from Binance's public archive, makes the decisions of the coin ranking with the kept
+# models, works the depot out and commits coin_rank/ here. The day files (prices of all coins, about 1 MB each) are
+# assets of the releases coin-rank-<year> of this private repository: never make one of them, or the repository, public.
+# Nothing else is published: no artifact, no page, no cache, and the log names counts only. The code is that of the
+# public repository's main branch. No secret is needed; it uses this repository's own token.
+#
+# The archive gets a new day once a day, in pieces between about 02:00 and 11:40 UTC of the next. A start without a new
+# day ends after some seconds. A day that was missed is made up later with the same result.
+name: Coin ranking
+
+on:
+  schedule:
+    - cron: "11 12 * * *"
+    - cron: "41 14 * * *"
+    - cron: "11 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write            # commits coin_rank/ and adds day files to the releases of this repository, nothing else
+
+concurrency:
+  group: coin-rank
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  day:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: private
+          sparse-checkout: coin_rank
+
+      - name: Is there something to do?
+        id: look
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          cd private/coin_rank
+          last=$(tail -n 1 tables.csv | cut -d, -f1)
+          next=$(date -u -d "$last +1 day" +%F)
+          file="https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-$next.zip"
+          # a new model file is something to do as well: the depot may be waiting for it
+          year=$(date -u +%Y); waits=false
+          if grep -q '"awaits_models": true' book.json && [[ -f "models/$year/states.npz" ]]; then waits=true; fi
+          if [[ "$EVENT" == "workflow_dispatch" || "$waits" == true ]]; then go=true
+          elif [[ ! "$next" < "$(date -u +%F)" ]]; then go=false
+          elif curl -sfIo /dev/null --max-time 30 "$file"; then go=true
+          else go=false
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          echo "last=$last" >> "$GITHUB_OUTPUT"
+          echo "next day $next, start: $go"
+
+      - name: Check out the code
+        if: steps.look.outputs.go == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: wombacni/tradestrat_quantdesk
+          ref: main
+          path: code
+          persist-credentials: false
+          sparse-checkout: |
+            quantdesk
+            config
+            scripts
+      - uses: actions/setup-python@v5
+        if: steps.look.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+      - name: Install the locked packages, and torch for the processor alone
+        if: steps.look.outputs.go == 'true'
+        working-directory: code
+        env:
+          UV_PYTHON_DOWNLOADS: never
+        run: |
+          for i in 1 2 3; do pip install -q uv==0.13.5 && break || sleep 10; done
+          uv sync -q --locked
+          uv pip install -q torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Fetch the day files that are needed
+        if: steps.look.outputs.go == 'true'
+        working-directory: code
+        env:
+          LAST: ${{ steps.look.outputs.last }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/tables"
+          from=$(.venv/bin/python -m quantdesk.coin_rank.run --folder "$GITHUB_WORKSPACE/private/coin_rank" --needed "$LAST")
+          for year in $(seq "${from:0:4}" "${LAST:0:4}"); do
+            gh release view "coin-rank-$year" --json assets --jq '.assets[].name' | while read -r name; do
+              day="${name%.npz}"
+              if [[ ! "$day" < "$from" && ! "$day" > "$LAST" ]]; then echo "$name"; fi
+            done | xargs -r -P 8 -I{} gh release download "coin-rank-$year" --pattern {} --dir "$RUNNER_TEMP/tables" --clobber
+          done
+          echo "day files: $(ls "$RUNNER_TEMP/tables" | wc -l), $(du -sm "$RUNNER_TEMP/tables" | cut -f1) MB"
+
+      - name: Take the missing days, decide, work the depot out
+        if: steps.look.outputs.go == 'true'
+        working-directory: code
+        run: >
+          .venv/bin/python -m quantdesk.coin_rank.run
+          --folder "$GITHUB_WORKSPACE/private/coin_rank" --tables "$RUNNER_TEMP/tables"
+
+      # first the files, then the commit that holds their sums: a file without a sum is made again
+      - name: Keep the new day files
+        if: steps.look.outputs.go == 'true'
+        run: |
+          while read -r f; do
+            [[ -n "$f" ]] || continue
+            tag="coin-rank-$(basename "$f" | cut -c1-4)"
+            gh release view "$tag" > /dev/null 2>&1 || gh release create "$tag" --title "$tag" \
+              --notes "Day files of the coin ranking. Prices of Binance: never public."
+            kept=false
+            for i in 1 2 3; do gh release upload "$tag" "$f" --clobber && kept=true && break; sleep 10; done
+            $kept || exit 1
+          done < "$RUNNER_TEMP/tables/new.txt"
+
+      - name: Keep the rest here
+        if: steps.look.outputs.go == 'true'
+        working-directory: private
+        run: |
+          git add coin_rank
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git config user.name "quantdesk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "coin ranking: tables through $(tail -n 1 coin_rank/tables.csv | cut -d, -f1)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          exit 1
+
+      # red, so that the owner gets a mail
+      - name: Say so when the tables are late or the models are missing
+        if: always()
+        run: |
+          cd private/coin_rank
+          last=$(tail -n 1 tables.csv | cut -d, -f1)
+          if [[ "$last" < "$(date -u -d '4 days ago' +%F)" ]]; then
+            echo "::error::the tables end on $last"; exit 1
+          fi
+          if grep -q '"awaits_models": true' book.json && [[ "$(date -u +%d)" > "05" ]]; then
+            echo "::error::the depot makes no decisions: the models of the year are missing or fail a check"; exit 1
+          fi
