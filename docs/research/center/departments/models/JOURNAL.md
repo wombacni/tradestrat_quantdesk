@@ -18,7 +18,7 @@ Round `models-r02`, stage `testing` (29 December 2026, night; the owner sleeps, 
 
 **2026-12-29 01:20 UTC, ORDER OF THE HEAD OF RESEARCH: the one read of `ml_coin_week_rank_v2`.** The plan is frozen (commit a37442ddc2, plan 8af1a6e80c1a). The check on 2022 to 2024 stands: 18.4% a year against 15% asked, no fault in the engine. The second person's own code agrees by all three measures of the plan (daily correlation 1.000000, return within 0.0000001 points, the same 47 of 47 positions lost).
 I order one read of 1 January 2025 to 30 November 2026 by `rc-checker` a8e383c, who had no part in step 1, the plan or the programs, exactly by section 5 of the plan. He changes nothing, repairs nothing and brings every STOP to me. The verdict is the word the program prints.
-*Correction of the head, 01:40 UTC, while the first program ran:* the reader wrote nothing of step 1 or of the programs, but his readings before the freeze (no figures in them) shaped the plan's table of settled points. "No part in the plan" was too much. The order stands; the result page says it.
+*Correction of the head, 01:35 UTC, while the first program ran:* the reader wrote nothing of step 1 or of the programs, but his readings before the freeze (no figures in them) shaped the plan's table of settled points. "No part in the plan" was too much. The order stands; the result page says it.
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
