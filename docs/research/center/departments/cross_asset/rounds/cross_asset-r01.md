@@ -48,9 +48,50 @@ published rule unchanged and judge it on Bithumb alone, on cases Upbit did not l
 coins that jumped as far without such news; funding hour by hour; fixed stake, several arrivals in a week settled; scatter from like cases or enlarged; each exclusion with the time it is known; years and single cases in the first table; few gates, each with its cost in power. Development to 31 December 2024; 2025 and 2026 only after the freeze by the head's written order.
 3. The other six cards are rejected.
 
+## The count for the first card (29 December 2026)
+
+Bithumb itself may not be used: its terms allow no copying without consent and `feed.bithumb.com` answered 403 on the first request. The dates are those of Bithumb's notices as TickListing lists them, checked against three open collections. [Note and data sheet](../notes/cross_asset-r01_bithumb_dates.md), code `bithumb_dates.py`, own recount `r01_recount.py`. Dates only, no price.
+
+| Year | first won market, perpetual at least 30 days old | days | of these also new at Upbit within a week | **left for the judge** | what the list covers |
+|---|---|---|---|---|---|
+| 2020 | 3 | 3 | 0 | 3 | all year |
+| 2021 | 9 | 8 | 0 | 9 | to 24 August |
+| 2022, 2023 | - | - | - | - | nothing |
+| 2024 | 23 | 17 | 0 | 23 | from 28 May |
+| 2025 | 43 | 41 | 9 | 34 | all year |
+| 2026 | 39 | 34 | 9 | 30 | to 24 December |
+| **Sum** | **117** | **103** | **18** | **99 on 89 days** | |
+
+To the end of 2024: 35. In 2025 and 2026: 64, of them 24 after 15 June 2026. My recount from file names alone finds 104 clear cases and 38 on the border of 30 days. 103 and 14 of them are the 117; the one it had too many is RAY, whose old perpetual had ended in 2022 and whose new one began three weeks after the listing. I also looked through the 150 coins without a perpetual for other names of the same coin and found no missed case.
+
+**Power.** Scatter of one trade 15%, from the source's own average win, average loss and share of wins (13.2%, 16.6%, two in three): cases of the same kind, with its stop. One-sided 5%.
+
+| Cases | Error | Visible at 80% | Power at 2.8% | at 1.4% |
+|---|---|---|---|---|
+| the judge's 99 (89 days) | 1.6 to 1.7 | 4.0 to 4.2 | 51 to 55 in 100 | 21 to 22 |
+| all 117 (103 days) | 1.5 to 1.6 | 3.7 to 3.9 | 56 to 60 | 23 to 24 |
+| 2025 and 2026 alone, 64 | 2.0 to 2.1 | 4.9 to 5.2 | 38 to 41 | 17 to 18 |
+| to 2024, 35 | 2.7 to 2.8 | 6.7 to 7.1 | 25 to 27 | 12 to 13 |
+
+Needed for 80 in 100: about 180 separate cases at 2.8%, about 710 at 1.4%. (The lower figure of each pair assumes that one listing in ten has no red day and is not traded.)
+
+**Lead's reading: close.** The judge as ordered (Bithumb without Upbit's cases of the week) has 99, one under the line drawn before the count. 117 is the figure without that condition, and it is not the judge. The nearness does not matter: with either, a true edge of the published size would be found about every second time, and half of it one time in five.
+The hole from September 2021 to May 2024 perhaps hides 50 to 80 cases, a guess of the data engineer; no source we may use fills it, and the source itself calls those years flat. No plan was written, no price joined.
+
+**A fault of mine.** The approved request named two collections. My brief to the data engineer also allowed "another open, licensed one", and nearly all dates come from such a third one, TickListing. Its page allows own research, its terms (read by me afterwards) forbid to "copy the service" and say nothing on storing. The head has not approved it; until he does the folder `ext/ca_listing_dates` (64 KB) is not to be used for anything else.
+
 ## What the next round should do
 
-- If the head approves step 1 of `ca_korea_arrival`: `rc-data` reads Bithumb's terms and counts cases. Nothing else before that figure.
-- If he does not: this question has been searched widely (57 fund rotations, 45 published ideas, five scouts now). Another search of papers for links between funds is unlikely to bring more; a new data set would.
+- This question has been searched widely (57 fund rotations, 45 published ideas, five scouts now). Another search of papers for links between funds is unlikely to bring more; a new data set would.
+
+- `ca_korea_arrival` reopens only with a licensed list of Korean listings that also covers September 2021 to May 2024 and brings the judge to about 180 separate cases. At about 30 a year, waiting alone takes until about 2029.
 
 ## Feedback of the head
+
+29 December 2026. **Outcome: `not_decidable`.** Seven cards, none can be expected to beat the index and be decided with the data at hand. No return of any rule was computed, so no year was spent.
+
+- **Good.** Power stood on every card before hope. The count came before the plan and ended the idea for the price of an hour. The team recounted with own code, and advised against its own best card although one more case would have carried it over my line.
+- **Weak.** The brief to `rc-data` allowed a source I had not approved. It turned out usable, but an approval names its sources. Six of seven cards could have been dropped at the desk: their own sources expected nothing.
+- **The line of 100** was set before the count and stands. It is not the one missing case that decides: at 99 as at 117 the test would be a coin toss.
+- **Where next.** Only with new data, or a mechanism with several hundred cases. The Korea rule can be written down and judged on days to come if the owner wants a slow test.
+- **Where not.** More papers on links between funds, bond auctions, country funds on holidays, flows into leveraged funds, shares that live on Bitcoin.

@@ -3,7 +3,8 @@
 No request goes to any Bithumb address (403 on 29 December 2026; its terms also bar copying
 without consent). The dates are notice dates from open collections.
 
-    python bithumb_dates.py load    # once; writes ext/ca_listing_dates/{dates.parquet,provenance.jsonl}
+    python bithumb_dates.py load    # once; writes dates.parquet and provenance.jsonl to
+                                    # ext/ca_listing_dates/
     python bithumb_dates.py count   # reads only the store
 """
 
@@ -42,6 +43,10 @@ ALIAS = {
 }
 # same symbol, another asset: (coin, perpetual name) pairs that must not be matched
 NOT_SAME = {("LUNA", "LUNA"): "2022-05-28"}  # from this day LUNA is the new chain (perp LUNA2)
+
+# not a first won market, found by hand: ACE has traded at Bithumb since 18 December 2023; the
+# collection entry of 11 December 2026 is the restart after a halt (etnews 20261123000091)
+FALSE_FIRST = [("ACE", "2026-12-11")]
 
 
 def fetch(url, log):
@@ -199,7 +204,7 @@ def load():
 
 
 def perps():
-    """Stretches of days with at least one trade, per USDT perpetual. Reads time and trade count only.
+    """Stretches of days with a trade, per USDT perpetual. Reads time and trade count only.
 
     A symbol can be used a second time (LIT) and the archive can go on with empty bars after a
     delisting, so a stretch ends at a week without trades.
@@ -234,7 +239,7 @@ def state(coin, day, perp):
     names = {coin, *ALIAS.get(coin, [])}
     if coin == "LUNA":
         names = {"LUNA2"} if day >= pd.Timestamp(NOT_SAME["LUNA", "LUNA"]) else {"LUNA"}
-    # the symbol itself first; 1000X and 1000000X only when there is no plain one (BOB is not 1000000BOB)
+    # the symbol itself first; a 1000X name only without a plain one (BOB is not 1000000BOB)
     exact = [n for n in perp if n in names] or [n for n in perp if base(n) in names]
     hits = [
         (first, name)
@@ -256,6 +261,8 @@ def firsts(d):
     # no quote given: kept as won unless the title names the bitcoin market only
     won = b["quote"].str.contains("KRW") | (b["quote"].eq("") & ~b.title.str.contains("BTC 마켓"))
     ev = b[new & won].sort_values(["first_day_utc", "source"]).drop_duplicates("coin").copy()
+    for coin, day in FALSE_FIRST:
+        ev = ev[~(ev.coin.eq(coin) & ev.first_day_utc.eq(day))]
     old = b[~new | ~won]
     seen = []
     for r in ev.itertuples():
@@ -340,6 +347,8 @@ def count():
     print("\nearlier notices:", ev[ev.earlier != ""][["coin", "first_day_utc", "earlier"]].values)
     old = ev[ev.state == "old"].sort_values("day")
     old = old[["first_day_utc", "coin", "perp", "age", "source", "upbit_any", "title"]]
+    other_day = d[(d.venue == "bithumb") & (d.first_day_utc != d.first_day_kst)]
+    print("\nnotice on another day in Korea than in UTC:", len(other_day), "rows")
     if "--list" in sys.argv:
         print(old.to_string(index=False))
 

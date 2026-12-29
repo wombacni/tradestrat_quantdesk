@@ -10,7 +10,14 @@ needed_for: [ca_korea_arrival]
 point_in_time: Time of the notice and of the first trade in UTC. For exchanges read from market lists the time is that of the first trade, not of the notice.
 dead_names: 619 delistings are in the first collection; completeness is not stated. Coins that left Bithumb would be missing if dates came from today's market list.
 second_source: First daily won bar in ext/upbit_daily_full for Upbit; ten cases read by hand from the exchanges' notices.
-status: approved
+status: loaded
 decision: >-
   Head, 29 December 2026: dates only, about 10 MB. The two collections may be loaded under their licences. Bithumb's own pages and public interface only after its robots.txt and terms have been read and do not bar programs or private storage; one refusal ends the site. No price is kept.
+  Afterwards, same day: TickListing was used although I had not named it. Accepted: its site offers the list for own work and research, robots.txt allows the path, only dates are stored. Private use only, never in the repository or on the site.
 date: 2026-12-29
+loaded: >-
+  rc-data, 29 December 2026: ext/ca_listing_dates (64 KB, dates only). Bithumb itself NOT used: its service terms bar copying without
+  consent and feed.bithumb.com answered 403; do not ask that site again. Source for Bithumb is TickListing's keyless announcement
+  list (ticklisting.com; own work and research, not commercial), checked against the collections named above and web3coverage.
+  No Bithumb notice from September 2021 to May 2024. Sheet and count:
+  departments/cross_asset/notes/cross_asset-r01_bithumb_dates.md

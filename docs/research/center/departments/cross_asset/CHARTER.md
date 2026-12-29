@@ -11,8 +11,7 @@
 
 ## Current direction
 
-**Round 1 (head, 29 December 2026).** The owner looks for **new, profitable strategies with a high return**; swing accepted, a largest loss up to 50% stops nothing, positions fully paid (a form with leverage may stand beside it where it adds return). So this round looks for a rule across markets that **earns**, not for one more way to lose less.
-Look first where the desk has not looked: other mechanisms between markets (one market leads another, forced or slow money moving between countries, sectors, bonds, commodities and coins), with a payer that can be named and many bets. The points below stand behind that; point 1 is taken up only if it makes a rule that earns. His paper books are no subject.
+**After round 1 (head, 29 December 2026):** the department rests until there is new data or a mechanism with several hundred separate cases. Papers on links between funds are searched out (seven cards, none decidable). The owner looks for new, profitable strategies with a high return, fully paid; the points below only when they make a rule that earns.
 
 1. **Slow falls and fast falls.** The filter helped in one kind and not in the other. What tells them apart early enough, on falls in many countries and older decades, which nobody used to choose a setting?
 2. **Positions of others:** CFTC reports (1986 on, release dates in the data). Corrected by the head on 28 December 2026: they are **not** untouched. Crowded speculators on five funds gave nothing

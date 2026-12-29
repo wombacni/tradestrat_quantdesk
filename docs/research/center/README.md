@@ -85,6 +85,8 @@ A clean "no" is worth as much as a find. Nobody is praised for a high figure, on
    settings" is not new; other data, another market, years nobody read, another mechanism are.
 3. The head repeats the search himself before he approves. A family with three failures of one kind needs a reason why that kind does not apply.
 4. Rejected ideas keep their card with the reason, so that nobody proposes them again.
+5. **Count first** (after cycle 1). Every card carries the number of separate cases by year, counted in the store without a return, and the chance in 100 to see the effect at the source's size and at half of it. Under 50 in 100 at full size
+   the card needs a reason why it is worth a test all the same. Papers are read in depth only for ideas that pass this.
 
 ## 5. Two kinds of test
 
