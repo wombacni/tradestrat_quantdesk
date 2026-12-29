@@ -1,7 +1,7 @@
 # The depot "Coins ranked a week ahead"
 
 Owner's decisions of 29 December 2026: the confirmed coin ranking ([plan](research/next-level/prereg/ml_coin_week_rank_v2.md), [result](research/next-level/results/ml_coin_week_rank_v2/RESULT.md)), rule unchanged, as a second extra depot beside [Coin demand from America](DESK_ACCOUNT.md).
-**10,000 dollars of its own, simulated, in none of the other sums. No broker, no order, no key.** It starts on 30 December 2026, 00:00 UTC, with the positions the rule would hold at that hour. New models come every January by themselves. It is a rule to watch, not a proof.
+**10,000 dollars of its own, simulated, in none of the other sums. No broker, no order, no key.** It starts on 29 December 2026, 00:00 UTC, with the positions the rule would hold at that hour. *Set back by a day on the owner's wish, in the evening of 29 December, before any purchase:* the rule, the models and the data to 28 December that choose the coins were fixed, so nothing was picked, but the prices of the first 17 hours were past when the day was set. The frozen plan of the looks still names 30 December as the first purchase; it judges days from 8 January 2027 on and not this depot. New models come every January by themselves. It is a rule to watch, not a proof.
 
 | Part | Where |
 |---|---|
@@ -62,7 +62,7 @@ The models of 2026 are those of the test: fitted again on 29 December 2026 they 
 
 ## What differs from the test
 
-1. **The first purchase is made in one go.** The rule would have filled up over seven days. Here the 42 decisions from 23 December, 04:00, to 30 December, 00:00, are worked out as if it had run, and at 01:00 UTC on 30 December the net position of all of them is bought. *Units:* each part gets E/84 a side in equal dollars **at the price of that hour**, not the units of its own earlier fill. Each part leaves at its own end, the oldest four hours later. A coin whose stake would have been used up before is not bought; one without a trade in that hour is left out and named in `state.json`. Nothing earned or lost before the start is counted or worked out.
+1. **The first purchase is made in one go.** The rule would have filled up over seven days. Here the 42 decisions from 22 December, 04:00, to 29 December, 00:00, are worked out as if it had run, and at 01:00 UTC on 29 December the net position of all of them is bought. *Units:* each part gets E/84 a side in equal dollars **at the price of that hour**, not the units of its own earlier fill. Each part leaves at its own end, the oldest four hours later. A coin whose stake would have been used up before is not bought; one without a trade in that hour is left out and named in `state.json`. Nothing earned or lost before the start is counted or worked out.
    Rehearsed for 9 November 2026 it cost 6.4 bp of the money.
 2. **Funding of the running month** is an estimate until the month's file is out (on the first of the next month, about 08:30 UTC). The exchange's formula is applied to its premium index, minute by minute; on 1,878 payments of November 2026 the mean error was 0.04 bp. What it cannot know is a change of the hours between two payments within the month.
    In the book the estimate is corrected later and the size of the correction shown. In the inputs a decision once made is not made again. **With the models of 2026, on 126 decisions of November, 112 of 1,924 places in the fifths come out differently, one in 17;** the days of a book that starts empty then differ by 2.7 bp on average and 5.4 at most (20 days, same prices). That is a difference from the test, not a fault: the funding of a payment to come was not known there either, but that of past ones was exact.
@@ -109,4 +109,4 @@ The code runs from `main`. Once, on the laptop; `D` is `data/store/nl_results/ce
 3. `cp deploy/private/coin-rank.yml $P/.github/workflows/`; commit and push.
 4. The day files (175 files, 6 July to 27 December 2026, 128 MB), from the folder `$D/tables`:
    `gh release create coin-rank-2026 -R wombacni/quantdesk-private --title coin-rank-2026 --notes "Day files of the coin ranking. Prices of Binance: never public." $(tail -n +2 $P/coin_rank/tables.csv | cut -d, -f1 | sed 's/$/.npz/')`
-5. Start "Coin ranking" by hand. The first run takes the days that are missing, makes the decisions from 23 December on (some minutes) and ends with `depot: waiting` until the table of 29 December is there; from then on the page shows what is bought.
+5. Start "Coin ranking" by hand. The first run takes the days that are missing, makes the decisions from 22 December on (some minutes) and ends with `depot: waiting` until the table of 28 December is there; from then on the page shows what is bought.
