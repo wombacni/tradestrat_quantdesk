@@ -133,6 +133,18 @@ export const NOTES = {
     why: "New money from one region reaches prices there first and the rest of the market a little later.",
     risks: "The signal hardly ranks the coins any more, the later gain came from the short side in a falling market, and it needs very low fees.",
   },
+  ml_coin_week_rank_v2: {
+    summary: "Three learning models rank coins by how they should do over the next week. The best fifth is bought, the worst fifth sold short, every position paid in full.",
+    steps: [
+      "Six times a day a small part of the money goes into the new best and worst fifth and stays there for seven days.",
+      "As much money long as short, one net position a coin, nothing borrowed.",
+      "Every position stands on its own stake. When a coin sold short nearly doubles, that stake is lost and no more.",
+      "The rule was fixed before 2025 and 2026 were opened, and read once.",
+      "Full result: docs/research/next-level/results/ml_coin_week_rank_v2/RESULT.md.",
+    ],
+    why: "Crowded and stretched coins tend to do worse in the week after, and their holders are slow to leave.",
+    risks: "Few coins carry the gain, the ranking faded at the end of 2026, and the book needs new coins that fall. Expect far less than the past shows.",
+  },
   cr_new_perp_short: {
     summary: "Sells a coin short in the week after it can be traded as a perpetual for the first time, and buys the ten most traded coins for the same money.",
     steps: [

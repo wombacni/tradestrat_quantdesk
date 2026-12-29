@@ -155,6 +155,33 @@ On the owner's word of 28 December and under amendment A13: `ml_coin_week_rank_v
 47 stakes were lost, all of them shorts, 32 in 2024. Nothing was borrowed. A second person's own code gives the same daily returns and the same 47 stakes (`notes/models-r02_checker_v2.md`).
 Odds of the read, put down before: CONFIRMED 11, WORTH WATCHING 10, NOT SHOWN 32, AGAINST 47.
 
+**The read of 2025 and 2026** (29 December, on the head's order of 01:20 UTC; page: [`RESULT.md`](../../../../next-level/results/ml_coin_week_rank_v2/RESULT.md)): **CONFIRMED.** 21.9% a year after costs, largest loss 11.1%, p 0.017, Sharpe ratio 1.63; 27.3% in 2025, 16.1% in 2026.
+- *Second person:* own code from the picks to the word, the same daily returns. *Skeptic who had seen none of the work:* stands with limits, no error found.
+- *Four further attacks of the head* (the same signals in `coin_neutral`, knowledge from later, timing by hand from raw files, shorts and 10 October 2025): none moved the word.
+- *Not shown:* that the learning adds to the eight known signals. *Thin:* three coins bring 12.4 of 21.9 points, contracts first listed in 2025 or 2026 17.3; p between 0.017 and 0.08 by the way of reading; deflated Sharpe ratio 0.88 against a bar of 0.95.
+- *Fair expectation (judgement of the skeptic):* 7 to 8% a year, one chance in ten of nothing.
+
+**What I take from this round**
+- *A gate needs its price beside it.* I stacked nine hurdles and then a read that could hardly say yes; the head cut both. And a limit smaller than its own chance error decides nothing (0.5 against 0.66).
+- *Test memory and time at the real size before a freeze.* The read broke off because nobody had, though the size was known.
+- *Name a first explanation as a guess.* I told the head why something was so before I had measured it, twice (the ratio of 2.1, the memory of the chip); both were wrong.
+- *Things equal to 2024 hide faults of 2025.* The rehearsal that made the tables forget 121 coins is the test to repeat before every read.
+
+## Proposal: the unchanged rule on days to come
+
+**Needs the owner's yes. Nothing is started.** No money, no order; a judge, not a trade.
+
+| | |
+|---|---|
+| **Rule** | `ml_coin_week_rank_v2` to the letter: the fully paid form, no other form beside it as a claim |
+| **Way A, by looks (my advice)** | As `coin_america_forward`: nothing runs in between. At a fixed date the frozen programs cut the new months from the public archive, fit January 2027 on everything known by then, and make the book. Costs nothing until then and cannot be tuned on the way |
+| **Way B, as a simulated book** | Decisions six times a day on live data, forecasts stored before the outcome, in the desk's own simulated account. It tests what A cannot: whether the data arrive in time, order sizes, funding as paid. It needs a service that fetches some 600 coins every four hours and keeps the network's fit; to be built and looked after |
+| **When it is looked at** | First look after 31 December 2027, second after 31 December 2028; none before. December 2026 is left out: its funding was not in the archive |
+| **What decides** | The same four words on the new days alone, and beside them old and new days together |
+| **What it can decide** | Little in one year: p 0.05 comes in 13, 26 or 49 of 100 cases at a true Sharpe ratio of 0.5, 1.0 or 1.6; after two years in 17, 41 or 75 |
+| **What would end it** | AGAINST at a look; or fewer than 20 coins on a tenth of the days (in 2026 the median was 49) |
+| **To settle before a freeze** | A plan of its own (id, parent, amendment A13); a memory test at the size of 2028; the network cannot be fitted twice with the same result, so the first complete set of forecasts counts, as in the read |
+
 ## Size of step 2, on paper
 
 From the quant; nothing built, no file of 2025 or later opened.
@@ -169,4 +196,11 @@ From the quant; nothing built, no file of 2025 or later opened.
 
 ## Feedback of the head
 
-(open)
+29 December 2026. **Outcome: `promising`.** The first round of the center with this word. The fully paid form of the ranking made 21.9% a year after costs in two years it had never seen, largest loss 11.1%, p 0.017. I recomputed return, loss and years from the daily series, and by my own regression 17 to 20 points are left when the falling market is taken out.
+
+- **Good.** Everything that makes a yes believable was done before the yes: the words fixed, the odds written down (11 in 100), the forecasts sealed before an outcome was joined, the second person prepared. The lead named the doubts in the same message as the word. The skeptic had not seen the work and rebuilt it; four positions were reckoned by hand from raw files.
+- **Weak.** The first plan left one sentence open that later decided between two words, and hung nine hurdles on a book that could then hardly pass. Conditions of the read were stacked again in the first draft of version 2. The memory was not tested at the real size, and the read broke off once for it.
+- **My own part.** I closed the line after the first version; the owner kept it open, and he was right to. The tier is C by the letter of the protocol.
+- **What it is not.** Not a proof that learning ranks coins, not 22% a year for anybody, and nothing to put money on. The skeptic's 7 to 8% a year is the figure to reckon with.
+- **Where next.** Only days to come can judge it: the unchanged rule, frozen, forecasts stored before the outcome. Of the two ways on this page I prefer the simulated book if the owner wants it, because it also shows whether 275 small orders a day can be filled; it needs his yes. Until then nothing runs.
+- **Where not.** A third version on 2022 to 2026, another form picked from the table (the 60 largest, the leveraged ones), or a filter for the coins that lost.

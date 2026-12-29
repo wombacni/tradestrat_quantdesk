@@ -1,12 +1,20 @@
 """Hand cases for the second person's engine (plain script: python test_ck_engine.py)."""
+
 import numpy as np
 from ck_engine import Book, Data, Rules, book, halve
 
 
 def flat(rows, coins, price=100.0):
     a = np.full((rows, coins), price)
-    return Data(a.copy(), a.copy(), a.copy(), a.copy(), np.ones((rows, coins), bool),
-                np.full((rows, coins), 0.001), np.zeros((rows, coins)))
+    return Data(
+        a.copy(),
+        a.copy(),
+        a.copy(),
+        a.copy(),
+        np.ones((rows, coins), bool),
+        np.full((rows, coins), 0.001),
+        np.zeros((rows, coins)),
+    )
 
 
 def close(a, b, tol=1e-9):
@@ -39,7 +47,8 @@ money = 1.0 / 84
 close(hours[-1][1], 1.0 - 4 * money * (0.0005 + 0.001), 1e-12)
 assert not b.q.any() and not b.lost and b.largest_error < 1e-12
 
-# a short is closed at (2 + f) / 1.05 times its entry: 190.4 holds, 190.5 does not; only the stake goes
+# a short is closed at (2 + f) / 1.05 times its entry: 190.4 holds, 190.5 does not; only the
+# stake goes
 for high, gone in ((190.47, False), (190.48, True)):
     data = flat(60, 2)
     data.high[10, 1] = high
@@ -51,7 +60,8 @@ for high, gone in ((190.47, False), (190.48, True)):
         close(hours[-1][1], 1.0 - cost - money, 1e-12)
         assert b.lost[0][:3] == (1, 10, "short") and b.largest_error < 1e-12
 
-# a long is never closed by a price, and a lost coin is taken from the part decided before and not yet filled
+# a long is never closed by a price, and a lost coin is taken from the part decided before and not
+# yet filled
 data = flat(60, 2)
 data.open[5, 1] = 300.0
 b = Book(data, {0: (np.array([0]), np.array([1])), 4: (np.array([0]), np.array([1]))}, Rules())
@@ -73,9 +83,15 @@ assert b.funding_capped == 1 and b.largest_error < 1e-12
 data = flat(60, 2)
 b = Book(data, {0: (np.array([0]), np.array([1])), 4: (np.array([1]), np.array([0]))}, Rules())
 days, hours = b.run(0, midnight(60))
-assert np.all(np.abs(b.q) < 1e-6) and b.largest_error < 1e-12   # E at the second decision is a cost smaller
+assert (
+    np.all(np.abs(b.q) < 1e-6) and b.largest_error < 1e-12
+)  # E at the second decision is a cost smaller
 # and held apart, the dearer way keeps four stakes
-b = Book(data, {0: (np.array([0]), np.array([1])), 4: (np.array([1]), np.array([0]))}, Rules(netted=False))
+b = Book(
+    data,
+    {0: (np.array([0]), np.array([1])), 4: (np.array([1]), np.array([0]))},
+    Rules(netted=False),
+)
 days, hours = b.run(0, midnight(60))
 assert int((b.q != 0).sum()) == 4 and b.largest_error < 1e-12
 

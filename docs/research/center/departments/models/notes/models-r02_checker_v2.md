@@ -129,3 +129,72 @@ Differences, all in described figures, each traced to a definition; no daily ser
 
 Not rebuilt: the closings owed to an old entry price (lead: 40 of 47), the t-values and the interval, and the no-fault test against the first version's main form (lead:
 largest difference 1.2e-11), which is a form this check was not to run.
+
+## The read
+
+29 December 2026, after the read was run once. I ran it, so the headline figures were known to me: this is a second program, not a blind one. Taken as given: the
+forecast file (hash 6cf3ecf7..., checked) and the joined tables through `v2_tables.load`. Own code: `ck_read_common.py`, `ck_read_picks.py` (steps 1 to 5),
+`ck_read_run.py` with `ck_engine.py` (two lines of bookkeeping added by coin and by side; no calculation changed). Written before `v2_books` was run for comparison.
+
+Steps 1 to 5: eligibility computed from the tables equals the forecast rows exactly (333,126 rows, 0 only in the file, 0 only own);
+4,194 decisions, 327,172 coins of step 4, no empty part, 15.19 coins a side on the long side.
+
+| Figure | stakes | at 10 bp | stress | cap | dearer way |
+|---|---|---|---|---|---|
+| return a year | 21.92% | 19.23% | 21.83% | 19.51% | 18.94% |
+| volatility | 13.45% | 13.45% | 13.35% | 12.60% | 13.96% |
+| Sharpe ratio | 1.6292 | 1.4297 | 1.6347 | 1.5490 | 1.3570 |
+| largest loss | 11.11% | 11.68% | 10.66% | 10.12% | 11.04% |
+| 2025: return / Sharpe / loss | 27.32% / 2.06 / 8.16% | 24.73% / 1.87 / 8.30% | 26.67% / 2.01 / 8.31% | 27.33% / 2.07 / 8.16% | 23.53% / 1.68 / 9.80% |
+| 2026: return / Sharpe / loss | 16.12% / 1.18 / 11.11% | 13.34% / 0.97 / 11.68% | 16.64% / 1.24 / 10.66% | 11.14% / 0.94 / 10.12% | 14.02% / 1.01 / 11.04% |
+| t / one-sided p | 2.1246 / 0.01681 | 1.8644 / 0.03113 | 2.1324 / 0.01649 | 2.0160 / 0.02190 | 1.7571 / 0.03945 |
+| without 10 and 11 October 2025 | 20.26% | 17.58% | 20.17% | 17.85% | 17.22% |
+| without the three best coins | 9.51% | 6.90% | 9.57% | 8.76% | 6.67% |
+| before costs / cost / funding paid | 25.53% / 3.61% / -0.59% | 25.53% / 6.30% / -0.59% | 25.44% / 3.61% / -0.61% | 23.04% / 3.53% / -0.35% | 25.82% / 6.89% / -0.79% |
+| before costs while net long / net short | -27.73% / 53.26% | -27.73% / 53.26% | -27.71% / 53.15% | -29.74% / 52.78% | -31.46% / 57.29% |
+| stakes lost (all short); positions opened | 15; 2815 | 15; 2815 | 20; 2819 | 15; 2803 | 296; 130785 |
+| money lost over day-start equity, sum | 5.12% | 5.11% | 7.50% | 5.10% | 6.91% |
+| days with a scaled part; free money below zero | 281; 0 | 283; 0 | 284; 0 | 230; 0 | 230; 0 |
+| stakes over equity, mean / largest | 0.952 / 1.023 | 0.952 / 1.023 | 0.952 / 1.023 | 0.911 / 1.014 | 0.995 / 1.052 |
+| ledger: largest error | 1.2e-14 | 1.2e-14 | 2.5e-14 | 9.3e-15 | 1.7e-14 |
+
+**Word by the plan's order: CONFIRMED** (above zero at 5 bp; p at most 0.05; above zero without the two days). t: Bartlett weights, 10 lags, no small-sample factor, normal tail.
+
+### Comparison with the read (made after the table above; nothing in it was changed)
+
+`ck_read_compare.py` (picks: `v2_books.steps` and `scores`; series: the store's `read/series/daily.parquet`), `ck_read_cap.py` (cause of the one gap).
+
+| Measure, stakes form | own / read | Agrees |
+|---|---|---|
+| picks, perpetual, coins of step 1 and step 4, all 4,194 decisions | identical | yes |
+| daily correlation; largest daily gap | 1.000000000000; 6e-12 | yes |
+| return a year | 21.9154% / 21.9154% | yes |
+| positions lost | 15 / 15 (9 in 2025, 6 in 2026). The read stores no list of them; with daily series equal to 2e-11 no other closing is possible | yes |
+| word | CONFIRMED / CONFIRMED | yes |
+
+Also equal: 2025 and 2026, volatility, Sharpe ratio, largest loss, cost, without the two days (20.26%), without the three best coins (9.51%), at 10 bp (19.23%), stress (21.83%),
+dearer way (18.94%), each with a daily correlation of 1.000000000000.
+
+**Rest book** (own regression; signals by the formulas of `crypto_signals.signals` on the daily panels of `v2_books.Panels`, so the panels are not rebuilt): picks identical on all
+decisions; return 11.0683% / 11.0683%, daily correlation 1.000000000000.
+
+**Ties.** With the drawing the plan fixes (same seed, same table) no decision has other picks. In 4 decisions two scores at the edge of a fifth lie within 0.00001, so that another
+drawing could have decided there. The final score differs by more than 0.0001 in 8 decisions (largest 0.016): two coins whose volatility is equal to 2 parts in a million swap
+ranks (log returns in single precision in the imported code, in double precision here). No pick changes.
+
+| Difference | own | read | Cause | Who is right |
+|---|---|---|---|---|
+| cap, return a year (110 days apart, at most 0.01% a day) | 19.5135% | 19.5150% | I worked the cap out at the fill, on the parts then alive and the coins that then trade; the read at the decision h, on the parts that will outlive the fill and all coins of the new part (`wr_engine.sized`, as in the first version). Run with that timing my engine gives the read's series to 6e-12 (19.5150%) | the read: sizes are fixed at h, mine used what is known only at the fill. Described form, no gate. The check of 2022 to 2024 agreed because the two came to the same there |
+| one-sided p | 0.01681 (t 2.1246) | 0.01705 (t 2.1231) | the read's t divides the variance by n - 1 (own t x sqrt(691/692) equals it) and takes p from a t distribution with 691 degrees of freedom | the read: the plan names `bench.stats.mean_t`. No bearing on the word |
+| long and short side before costs | -27.73% / 53.26% by the side of the net position | -29.13% / 54.65% by the side of the parts | two ways of splitting; both add up to 25.53% | the plan says "both sides" and no more; the page should say "long and short parts" |
+| money in lost stakes, over the equity | 5.12% | 5.115% | worth after the fill for a position changed in that hour (as in 2022 to 2024) | as before |
+
+Not rebuilt: known part, 60 largest, the two forms with leverage, closings owed to an old entry price, rank correlation by quarter, the figures beside (Bitcoin, coin trend, SPY),
+and the tables and forecasts themselves (taken as given).
+
+**Ruff.** The folder is clean (`ruff check` and `ruff format --check`). Line breaks, docstrings, one renamed variable, two `strict=True`, unused imports; no calculation changed.
+Run again afterwards: the check of 2022 to 2024 gives an identical `figures.json` and identical picks (stakes 18.3704456%, 47 lost) and the same agreement with the lead's series; the
+rebuild of the read gives the same figures and picks. `ck_engine.py` got, for the read, bookkeeping by coin and by side; with it the figures of 2022 to 2024 are unchanged.
+
+Rows for trials.csv (second program, no new variant): "second person's rebuild of the read, own engine", forms stakes, at 10 bp, stress, cap, dearer way, rest book,
+8 January 2025 to 30 November 2026: return 0.219154, 0.192336, 0.218283, 0.195135, 0.189376, 0.110683; Sharpe 1.6292, 1.4297, 1.6347, 1.5490, 1.3570, 1.0101.

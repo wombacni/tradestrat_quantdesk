@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 59 | 0 |
+| Pre-registered follow-up tests | 60 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 71 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **295** | **0** |
+| **All entries** | **296** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,13 +40,13 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 121 |
+| Why it did not pass (main reason) | Tests, of 122 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 30 |
 | no edge before costs (`no_gross_edge`) | 19 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | the sample cannot decide (`low_power`) | 15 |
-| not a failure (measurement or open) (`none`) | 12 |
+| not a failure (measurement or open) (`none`) | 13 |
 | costs take it (`costs`) | 9 |
 | faded after the first sample (`decay`) | 9 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
@@ -243,6 +243,8 @@ From the first round of the research center (28 Dec 2026):
 46. **For a short, the median and the share of wins say nothing about money.** `cr_new_perp_short` won 64 times in 100 with a median of +9.8% and earned nothing: the gain is bounded, the loss is the stake.
 47. **Ask whether the years that judge hold the same kind of case.** In that test known coins were half of the development and 14 of 270 in the read.
 48. **Test memory and running time at the real size before the freeze,** on made-up numbers. The read of `ml_coin_week_rank_v2` broke off once because a limit in frozen code was 0.1 GB too low.
+49. **The way of holding decides as much as the signal.** The same eight signals lost 4.5% a year in `coin_neutral`, renewed daily, and made 5.9% in `ml_coin_week_rank_v2`, held seven days in parts; more than half of the difference was costs. Ask for both before a signal is called dead.
+50. **Count the chance to pass all conditions together before the freeze.** Stacked gates would have let an unchanged strategy pass in 14 of 100 cases; one claim with four words made it 60. The read then said yes.
 
 ### Drawdown rules: what the records say
 
@@ -405,7 +407,7 @@ Counts:
 | Stock selection on fundamentals and published signals |  | 7 | 5 | 1 | 21 |  | 34 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  |  |  |  | 13 |  | 13 |
-| Machine learning |  | 7 | 1 |  | 2 |  | 10 |
+| Machine learning |  | 8 | 1 |  | 2 |  | 11 |
 | Method: the bar, power, evidence strength |  | 2 | 10 |  |  |  | 12 |
 <!-- /KB -->
 
@@ -734,6 +736,7 @@ Considered and never tested: Commodity producer shares against the commodity (GD
 | `trend_factor` | Trend factor on moving averages of 3 to 1,000 days among S&P 500 members | pre-registered test | -0.01 [-0.03, 0.01] locked mean monthly rank correlation of the forecast | Tier C. Falsifiers 1, 2 and 3 met, 4 and 5 not. Criteria failed: 2, 3, 4; 6, 8, 9 not shown. Confirmatory p 0… | no edge before costs |
 | `crypto_engine2_models` | Chart engine, second version, model stage: does a neural network see patterns better than… | pre-registered test | -37.70 [-44.50, -31.00] points of agreement with the owner's eye, network less checklist, 220 charts of his second round (R1) | Exploratory, no tier. The checklist stays the recogniser; the network names nothing by itself. R5 and R6 (ear… | a simpler rule does as well |
 | `ml_coin_week_rank` | Coins ranked a week ahead by three learners, long the best fifth and short the worst on p… | pre-registered test | 1.38 [0.47, 2.37] Sharpe ratio, main form, net, 2022 to 2024 | SUSPECT by the frozen plan (four of nine hurdles missed); without the error check, and by a second person's f… | a simpler rule does as well |
+| `ml_coin_week_rank_v2` | Coins ranked a week ahead, long and short with fixed, fully paid stakes: the one read of… | pre-registered test | 1.63 [0.33, 2.94] Sharpe ratio of the fully paid book on the locked years, net | CONFIRMED by the frozen plan, Tier C, a thin yes: the form made money after costs in years it had not seen. N… | not a failure (measurement or open) |
 
 Considered and never tested: Machine-learning composites of published signals (`idea_w4_13`: reject); Learned weights on the dashboard's price and volume metrics (ridge towards equa… (`idea_hr_learned_weights`: tested on 23 Dec 20…).
 

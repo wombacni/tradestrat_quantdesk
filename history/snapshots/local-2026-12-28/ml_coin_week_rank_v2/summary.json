@@ -1,0 +1,67 @@
+{
+ "id": "ml_coin_week_rank_v2",
+ "name": "Coins ranked a week ahead, fully paid",
+ "verdict": "inconclusive",
+ "verdict_text": "A learned coin ranking, long and short without a loan, made 22% a year in 2025 and 2026 (largest loss 11%), on paper. Thin: few coins carry it, the learning itself is not shown. Expect far less. The 95% range is above zero, but the deflated Sharpe is below 0.95, and its return beyond the market is not significant (t below 2).",
+ "metric": "sharpe",
+ "point": 1.2877136403941254,
+ "lo": 0.3585507240994865,
+ "hi": 2.282226122086455,
+ "double_cost": 1.000021542980594,
+ "deflated_sharpe": 0.6954014526741854,
+ "n_trials": 14,
+ "period": [
+  "2022-01-10",
+  "2024-12-31"
+ ],
+ "source": "ext/crypto_archive (Binance spot and USD-margined perpetuals, hourly and 5-minute bars, funding, positioning), forecasts by the code of crypto_models",
+ "run_date": "2026-12-29",
+ "universe": "crypto perpetuals",
+ "benchmark": null,
+ "stage": "research",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+  "A thin yes: a fair expectation is 7 to 8% a year, with one chance in ten that nothing is there.",
+  "Three coins bring more than half of the gain of 2025 and 2026, and new contracts most of it. It is not shown that the learning adds to eight known signals.",
+  "About 275 small orders a day: a book for a program. The capital behind the positions is counted at the T-bill rate."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 1.2877136403941254,
+ "total_sharpe": 1.5751081192015084,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "machine_learning",
+ "result_doc": "docs/research/next-level/results/ml_coin_week_rank_v2/RESULT.md",
+ "holdout": {
+  "period": [
+   "2025-01-08",
+   "2026-11-30"
+  ],
+  "point": 1.6056325231650197,
+  "lo": 0.1329023597042977,
+  "hi": 3.051495741865521,
+  "double_cost": 1.341331667803017,
+  "excess_sharpe": 1.6056325231650197,
+  "total_sharpe": 1.8947140102166578,
+  "alpha_ann": null,
+  "alpha_t": null,
+  "beta": null,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-29",
+  "verdict": "hold",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: it made money in two years it had not seen, but few coins carry it and the learning is not shown to matter. Only days to come can judge it further; no money on it."
+ }
+}

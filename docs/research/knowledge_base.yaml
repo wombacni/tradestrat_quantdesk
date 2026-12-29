@@ -11648,3 +11648,63 @@ entries:
     code: scripts/research/center/crypto/newperp
     prereg: docs/research/next-level/prereg/cr_new_perp_short.md
     result: docs/research/next-level/results/cr_new_perp_short/RESULT.md
+
+- id: ml_coin_week_rank_v2
+  title: "Coins ranked a week ahead, long and short with fixed, fully paid stakes: the one read of 2025 and 2026"
+  family: machine_learning
+  group: followups
+  status: preregistered
+  asset_class: crypto perpetuals
+  horizon: one week, in 42 overlapping parts
+  period: 2025-01 to 2026-11
+  tested_on: '2026-12-29'
+  idea: >-
+    Second version of ml_coin_week_rank with one change: every position is paid in full from its own fixed stake, nothing borrowed or shared, one net position a coin. The same ranking (ridge, trees, network, yearly fits), best fifth long,
+    worst fifth short, six decisions a day, seven days held.
+  idea_source: >-
+    Owner, 28 Dec 2026, after the first version had been stopped ("I want to look into the strategy further all the same, that is too close to the hurdle"), with his way of holding a position; amendment A13. It overrides the first plan's "the read stays closed" openly.
+  reason: >-
+    Most of the ranking lies in coins to avoid, which only a short side can earn. Who pays: holders of crowded and stretched coins; no forced trader could be named.
+  data: ext/crypto_archive (Binance spot and USD-margined perpetuals, hourly and 5-minute bars, funding, positioning), forecasts by the code of crypto_models
+  data_read:
+  - "ext/crypto_archive | 2022-01-01 to 2024-12-31 | check of the engine on seen years"
+  - "ext/crypto_archive | 2025-01-01 to 2026-11-30 | locked, read once on 29 Dec 2026 by the second person; the same coins and days had been read by coin_neutral, coin_premia, coin_options and cr_new_perp_short"
+  - "ext/crypto_archive | 2026-12-01 to 2026-12-24 | not used by this test: funding files end with November"
+  locked_read: 2025-01-01 to 2026-11-30, read once on 29 Dec 2026
+  benchmark: zero after costs; beside it Bitcoin (-16.4% a year), the coin trend (10.1%) and SPY (14.2%) on the same days
+  headline:
+    metric: Sharpe ratio of the fully paid book on the locked years, net
+    value: 1.63
+    lo: 0.33
+    hi: 2.94
+  plain: >-
+    A learned coin ranking, long and short without a loan, made 22% a year in 2025 and 2026 (largest loss 11%), on paper. Thin: few coins carry it, the learning itself is not shown. Expect far less.
+  result: >-
+    Read: 21.9% a year after costs, largest loss 11.1%, one-sided p 0.017; 27.3% in 2025, 16.1% in 2026; 20.3% without 10 and 11 October 2025, 19.2% at 10 bp a side, 9.5% without the three best coins; contracts first listed in 2025 or 2026 bring 17.3 of the 21.9 points (in 2022 to 2024 it was alike). Check on 2022 to 2024: 18.4%, 10.0%, Sharpe ratio 1.26.
+    About 2 points came from falling coins; with the average coin taken out p is 0.030, with Bitcoin as well by weeks 0.081. Without the eight signals of coin_neutral 11.1% (p about 0.11), these signals alone 5.9%. Deflated Sharpe ratio 0.88 over 40 trials of the line.
+    Leverage of two: 23.0% with a margin for each coin (161 positions lost), 49.7% with one shared margin and no forced closing.
+  verdict: >-
+    CONFIRMED by the frozen plan, Tier C, a thin yes: the form made money after costs in years it had not seen. Not shown that the learned models add to the known signals. No other data repeats it. No money on it; the unchanged rule may be judged only by days to come.
+  failure_class: none
+  trials: 14
+  reopen_if: >-
+    Days to come with the unchanged rule (new fit in January 2027), or a second exchange. No third version on 2022 to 2026.
+  notes: >-
+    A second person's own code gives the same word, picks and daily returns; four positions reckoned by hand from the raw files agree to the cent; a skeptic who had not seen the work found no error and set the fair expectation at 7 to 8% a year with one chance in ten of nothing. The first program of the read broke off once for lack of chip memory;
+    the allowance was raised from outside the frozen code on the head's word, before any outcome. The reader's readings had shaped the plan's table of settled points. In 2026 the median decision had 49 coins, 102 in 2025. The same eight signals lost in coin_neutral mainly through costs and the way of holding. About 275 orders a day: a book for a program, and for more than 10,000 dollars.
+  config: config/research/ml_coin_week_rank_v2.yaml
+  links:
+    prereg: docs/research/next-level/prereg/ml_coin_week_rank_v2.md
+    result: docs/research/next-level/results/ml_coin_week_rank_v2/RESULT.md
+    code: scripts/research/center/models/week_rank_v2
+  sources:
+  - docs/research/next-level/results/ml_coin_week_rank_v2/RESULT.md
+  - docs/research/next-level/results/ml_coin_week_rank_v2/read/result.json
+  - docs/research/next-level/results/ml_coin_week_rank_v2/read/forms.csv
+  - docs/research/next-level/results/ml_coin_week_rank_v2/check/result.json
+  - docs/research/next-level/prereg/ml_coin_week_rank_v2.md
+  - docs/research/center/departments/models/rounds/models-r02.md
+  - docs/research/center/departments/models/notes/models-r02_skeptic_result_v2.md
+  - docs/research/center/departments/models/notes/models-r02_checker_v2.md
+  - docs/research/center/departments/models/notes/models-r02_reader_v2.md
+  - docs/research/next-level/registry.csv

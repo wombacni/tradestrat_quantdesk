@@ -1,0 +1,21 @@
+{
+ "command": "python scripts/research_record.py ml_coin_week_rank_v2",
+ "data_source": "ext/crypto_archive (Binance spot and USD-margined perpetuals, hourly and 5-minute bars, funding, positioning), forecasts by the code of crypto_models",
+ "run_date": "2026-12-29",
+ "universe": "crypto perpetuals",
+ "candidate": "ml_coin_week_rank_v2",
+ "known_biases": [
+  "A thin yes: a fair expectation is 7 to 8% a year, with one chance in ten that nothing is there.",
+  "Three coins bring more than half of the gain of 2025 and 2026, and new contracts most of it. It is not shown that the learning adds to eight known signals.",
+  "About 275 small orders a day: a book for a program. The capital behind the positions is counted at the T-bill rate."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/ml_coin_week_rank_v2.md",
+ "result": "docs/research/next-level/results/ml_coin_week_rank_v2/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

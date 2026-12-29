@@ -51,8 +51,12 @@ rounds:
   closed: '2026-12-28T23:39:35+00:00'
 - id: models-r02
   department: models
-  stage: testing
+  stage: closed
   started: '2026-12-28T20:37:22+00:00'
+  outcome: promising
+  feedback: The week-ahead coin ranking, fully paid, made 21.9% a year after costs in 2025 and 2026, unseen before;
+    a thin yes, to be judged further only by days to come.
+  closed: '2026-12-29T04:54:08+00:00'
 - id: cross_asset-r01
   department: cross_asset
   stage: closed
