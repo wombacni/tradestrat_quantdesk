@@ -80,7 +80,9 @@ def entry(**kw):
     ({"status": "in_progress", "failure_class": "none"}, "running"),
     ({"status": "idea", "failure_class": "not_tested"}, "untested"),
     ({"status": "removed", "failure_class": "none"}, "untested"),
-    ({"verdict": "Passed: Tier A", "failure_class": "none"}, "passed"),
+    # the word comes from config/passed.yaml, not from what a verdict sentence says
+    ({"verdict": "Passed: Tier A", "failure_class": "none"}, "measured"),
+    ({"id": "coin_neutral", "failure_class": "low_power"}, "passed"),
 ])
 def test_outcome(kw, expected):
     assert findings.outcome(entry(**kw)) == expected

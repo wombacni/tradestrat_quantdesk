@@ -1,7 +1,7 @@
 # Work plan: from 22 Dec 2026 (after the department review)
 
 last_update: 2026-12-28
-status: no test has passed the desk's bar. The crypto programme (three tests), the open strategy search and stage 2 of the second chart engine are finished; the engine's model stage is pending; the portfolio proposal waits for the owner. Read "How to resume" and `docs/HANDOVER.md` first
+status: four strategies are Passed since 29 Dec 2026, worth a live paper trade, not proven (`config/passed.yaml`); none has reached Tier A. The crypto programme (three tests), the open strategy search and stage 2 of the second chart engine are finished; the engine's model stage is pending; the portfolio proposal waits for the owner. Read "How to resume" and `docs/HANDOVER.md` first
 
 The plan of 21 Dec 2026 (realism rule, sector and VIX research, data layer, paper generation 2) is complete; it is
 in the git history of this file. Its realism rule is now in `CLAUDE.md` and `docs/RESULTS.md`.
@@ -26,7 +26,7 @@ backtest of a new idea without an approved pre-registration.
 
 ### Where things stand on 27 Dec 2026
 
-**Finished.** No strategy has passed the bar.
+**Finished.** No strategy had passed the bar of that day (Tier A).
 
 - The strategy batch of 23 and 24 Dec (waves 1 to 4): `docs/research/lines/high_return/BATCH_RESULT.md`, `RESUME.md`.
 - The data work of 24 Dec: checks before the price store, data versions, the checked US stock panel

@@ -20,33 +20,46 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 ## 1. The state in numbers
 
 <!-- KB:counts -->
-| Kind of entry | Count | Passed the bar |
+| Kind of entry | Count | Passed |
 |---|---|---|
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
-| Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 61 | 0 |
+| Pre-registered ideas, December programme | 13 | 1 |
+| Pre-registered follow-up tests | 61 | 3 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 72 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **298** | **0** |
+| **All entries** | **298** | **4** |
 <!-- /KB -->
 
-No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
-works": the bar rarely passes an edge of modest size (section 3, lesson 8), and several results are open rather than
+**Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
+A17; the list and its sources: `config/passed.yaml`). It does not mean proven: an edge was found on all the data tested,
+and live results have to confirm it.
+
+<!-- KB:passed -->
+| Passed | What | Weak points | Paper trade |
+|---|---|---|---|
+| `ml_coin_week_rank_v2` | Coins ranked a week ahead, long and short with fixed, fully paid stakes: the one read of 2025 and 2026 | Three coins brought more than half of the gain of 2025 and 2026, and coins first listed in those years most of it. The ranking of the coins got weaker over 2025 and 2026. It is not shown that the learning adds anything to eight simple known signals. Tested on one exchange only. No other data repeats it. Largest loss 11%. A fair expectation is 7 to 8% a year, not the 22% of the test. | A simulated depot of its own starts on 30 December 2026. |
+| `coin_neutral` | Two books on coin perpetuals: eight signals between coins, long and short, and trend long and short. The trend book only | Two later years are too short to rule out luck: 2025 lost 2%, 2026 gained 24%. On 57 futures markets the same rule kept almost nothing after costs. It is not shown to be more than the trend of Bitcoin. At fees of 25 hundredths of a percent a side little is left. It needs the low fees of an exchange. Largest loss 16% in 2025 and 2026. | Runs in our simulated account since 22 December 2026, with prices of another exchange. |
+| `coin_premia` | American and Korean demand between coins (Coinbase, Upbit), and spot against perpetual entered only when well paid. The book of American demand only | The signal has faded: it ranked the coins well in 2021 and hardly at all in 2026. The gain of 2025 and 2026 came from bets on falling coins in a falling market. Without its ten best days little of the later gain is left. At fees of 25 hundredths of a percent a side nothing is left. Largest loss 11% in 2025 and 2026. A fair expectation is little or no gain. | Runs in a simulated depot of its own since 28 December 2026. |
+| `multi_premium` | Six frozen premium sleeves in one book | The lead over a plain mix of 60% stocks and 40% bonds is too small to rule out luck. It earned less money than the S&P 500 and than that mix in both periods. The gain is a calmer ride. The later years were partly known when the rule was written. Without gold the later years fall behind the plain mix. Largest loss 10%. About 240 orders a month, some of them short sales and coins. | none |
+<!-- /KB -->
+
+No test has reached Tier A, the measure of strong proof (`next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
+works": Tier A rarely passes an edge of modest size (section 3, lesson 8), and several results are open rather than
 dead. The entries say which.
 
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 123 |
+| Why it did not pass (main reason) | Tests, of 119 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 30 |
 | no edge before costs (`no_gross_edge`) | 20 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
-| the sample cannot decide (`low_power`) | 15 |
-| not a failure (measurement or open) (`none`) | 13 |
+| the sample cannot decide (`low_power`) | 12 |
+| not a failure (measurement or open) (`none`) | 12 |
 | costs take it (`costs`) | 9 |
 | faded after the first sample (`decay`) | 9 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
@@ -86,7 +99,11 @@ it looked at is no longer unseen for that idea. `evidence`: a research line that
 ran no backtest. `idea`: considered from the literature, never tested. `removed`: an early strategy that left no
 record.
 
-**Interesting, not proven (`interesting`).** Not a pass and no advice to trade. An entry gets the field only when all three hold:
+**Passed.** Not a field of the entry: the word stands in `config/passed.yaml` alone, with weak points and sources, and the site, the tables here
+and the tests read it there. A test that may meet P1 to P6 of amendment A17 is entered there, as Passed or with the reason why not; `tests/test_passed.py`
+fails when it is forgotten. A Passed test has no field `interesting`.
+
+**Interesting, not proven (`interesting`).** Not Passed and no advice to trade. An entry gets the field only when all three hold:
 (1) after costs it was ahead of its yardstick in the years it was built on and in the years after; (2) none of its own
 pre-registered falsifiers was met; (3) nothing known explains the gain away: it has not faded, does not hang on one
 episode, does not live on a price nobody gets, and a simpler rule does not do the same, so only the short sample is
@@ -474,7 +491,7 @@ Considered and never tested: Short-term momentum (high-turnover winners) and rev
 | `search_crypto_other` | Strategy search, coins outside the crypto programme: 35 ideas, 20 screened | exploratory | One candidate, as risk reduction only: co09 b made 101% a year with a largest loss of 45% against 104% and 88% for half Bitcoin, half Ether (t 3.3),… | Screened, in-sample; no tier. co09 b kept as a loss limiter; it rests on two falls (2018 and 2022) | the return is the benchmark's |
 | `trend_toolkit` | Trend and turning-point toolkit: 53 tools for leaving large falls early, one setting each… | exploratory | 1.38 [-0.23, 3.18] gain of the picked form against the same average share held, points a year | In-sample; no tier. The evidence picks a family (trend over a few weeks to half a year) and not a tool. Choic… | chosen with hindsight |
 | `europe_smallcap_filter` | A real European small-company fund behind three market filters, one read from 2022: did t… | pre-registered test | -1.20 [-6.70, 4.40] points a year, present filter less the same average share held, after 25 bp, 2022-01 to 2026-11 | Primary (present filter) AGAINST: it insured next to nothing, or cost more than twice the bearable price. Sec… | a simpler rule does as well |
-| `coin_neutral` | Two books on coin perpetuals: eight signals between coins, long and short, and trend long… | pre-registered test | 0.81 [-0.61, 2.01] Sharpe ratio of the trend book on the locked years, after costs and funding | Neutral book: against. Trend book: not shown on two years, but it held nine tenths of its development figure;… | the sample cannot decide |
+| `coin_neutral` | Two books on coin perpetuals: eight signals between coins, long and short, and trend long… | pre-registered test | 0.81 [-0.61, 2.01] Sharpe ratio of the trend book on the locked years, after costs and funding | Neutral book: against. Trend book: not shown on two years, but it held nine tenths of its development figure;… | passed |
 
 Considered and never tested: Hold managed-futures ETFs (DBMF, KMLM, CTA) as a sleeve (`idea_t02`: reserve); Breadth of the Nasdaq-100 members as a dial for index exposure (`idea_hb_breadth_dial`: reject as a rule).
 
@@ -649,7 +666,7 @@ Considered and never tested: Volatility-managed / volatility-targeted equity exp
 
 | Id | What | Kind | Headline | Verdict | Main reason |
 |---|---|---|---|---|---|
-| `multi_premium` | Six frozen premium sleeves in one book | pre-registered test | 0.78 [0.19, 1.42] excess Sharpe (locked) | Tier C; criteria missed: 3 (adds something) and, under ruling C23, 6; neither falsifier met. RESULT.md states… | the sample cannot decide |
+| `multi_premium` | Six frozen premium sleeves in one book | pre-registered test | 0.78 [0.19, 1.42] excess Sharpe (locked) | Tier C; criteria missed: 3 (adds something) and, under ruling C23, 6; neither falsifier met. RESULT.md states… | passed |
 | `rb_core` | Inverse-volatility core of stocks, Treasuries, gold, commodities | pre-registered test | 0.65 [0.03, 1.32] excess Sharpe (locked) | Tier C; criteria missed: 3, 4; falsifier 1 met (not above 60/40 in both older samples); criteria alone give T… | the return is the benchmark's |
 | `tech_energy_barbell` | Technology and energy, 50/50, reset once a year | pre-registered test | 0.10 [-0.27, 0.52] excess Sharpe minus SPY's (locked) | Tier C (capped at B: not blind). Criteria 2, 3 and 4 missed (interval includes zero; alpha t 0.54 against SPY… | chosen with hindsight |
 | `ndx_gold_mix` | Nasdaq-100 and gold, 50/50, reset once a year, plain and at 1.3 times | pre-registered test | 0.13 [-0.27, 0.53] excess Sharpe minus QQQ's (locked) | Tier B (capped at B: not blind), unproven. Criterion 3 missed (alpha t 1.52 against QQQ, needed 2.0); 9 not s… | the sample cannot decide |
@@ -678,7 +695,7 @@ Considered and never tested: Stacked book (index exposure through futures or a 2
 |---|---|---|---|---|---|
 | `xs_premia` | Market-neutral value, momentum and yield on 40 ETFs | pre-registered test | -0.42 [-1.19, 0.50] excess Sharpe (locked) | Tier C; criteria missed: 2, 3, 4, 5, 6, 7, 8; falsifier 2 met (negative development mean), falsifier 1 not met | no edge before costs |
 | `x_futures_premia_check` | Value, momentum and yield on futures (desk record quoted by the scan) (review team G, E) | exploratory | G: Sharpe 0.38, 0.15 at double cost, 1990 to March 2024. E: the same replication faded to 0.12 after October 2012. | G: fund futures trend plus carry, expect a diversifier. E: futures carry worth a test only after buying data,… | not a failure (measurement or open) |
-| `coin_premia` | American and Korean demand between coins (Coinbase, Upbit), and spot against perpetual en… | pre-registered test | 1.07 [-0.19, 2.35] Sharpe ratio of the America book on the locked years, after costs and funding | America: not shown by a narrow margin, and the signal faded: rank correlation with the next five days 0.070 i… | the sample cannot decide |
+| `coin_premia` | American and Korean demand between coins (Coinbase, Upbit), and spot against perpetual en… | pre-registered test | 1.07 [-0.19, 2.35] Sharpe ratio of the America book on the locked years, after costs and funding | America: not shown by a narrow margin, and the signal faded: rank correlation with the next five days 0.070 i… | passed |
 | `coin_america_fade` | What faded in the book on American coin demand | exploratory | Rank correlation with the next five days by year 2021 to 2024. Price gap 0.046, 0.002, 0.017, 0.004 (all 0.015, t 1.9). Volume share 0.054, 0.024, 0.… | Exploratory, no tier. Shown: the volume share ranked coins to 2024. Not shown: that it still does, that the p… | faded after the first sample |
 | `coin_america_market_filter` | Less long in a falling market, less short in a rising one, on the book of American coin d… | exploratory | 2021 to 2024 after 5 bp, main form (EMA 20/200, 4% band, half size): 24.4% a year with a largest loss of 21.9% against 20.2% and 9.4% unchanged; Shar… | Exploratory, no tier. NO USE by the reading fixed beforehand: no form beats the unchanged book for its risk,… | a simpler rule does as well |
 | `cr_fall_goes_on` | Shorting a coin after a deep fall, against five coins like it | pre-registered test | 0.74 [-0.13, 1.68] Sharpe ratio of the main form on 2022 to 2024 after costs (90% interval of the mean over the deviation) | Stopped in development: one of seven conditions fixed beforehand failed, 2024 alone above zero. Refutes the s… | the sample cannot decide |
@@ -746,7 +763,7 @@ Considered and never tested: Commodity producer shares against the commodity (GD
 | `trend_factor` | Trend factor on moving averages of 3 to 1,000 days among S&P 500 members | pre-registered test | -0.01 [-0.03, 0.01] locked mean monthly rank correlation of the forecast | Tier C. Falsifiers 1, 2 and 3 met, 4 and 5 not. Criteria failed: 2, 3, 4; 6, 8, 9 not shown. Confirmatory p 0… | no edge before costs |
 | `crypto_engine2_models` | Chart engine, second version, model stage: does a neural network see patterns better than… | pre-registered test | -37.70 [-44.50, -31.00] points of agreement with the owner's eye, network less checklist, 220 charts of his second round (R1) | Exploratory, no tier. The checklist stays the recogniser; the network names nothing by itself. R5 and R6 (ear… | a simpler rule does as well |
 | `ml_coin_week_rank` | Coins ranked a week ahead by three learners, long the best fifth and short the worst on p… | pre-registered test | 1.38 [0.47, 2.37] Sharpe ratio, main form, net, 2022 to 2024 | SUSPECT by the frozen plan (four of nine hurdles missed); without the error check, and by a second person's f… | a simpler rule does as well |
-| `ml_coin_week_rank_v2` | Coins ranked a week ahead, long and short with fixed, fully paid stakes: the one read of… | pre-registered test | 1.63 [0.33, 2.94] Sharpe ratio of the fully paid book on the locked years, net | CONFIRMED by the frozen plan, Tier C, a thin yes: the form made money after costs in years it had not seen. N… | not a failure (measurement or open) |
+| `ml_coin_week_rank_v2` | Coins ranked a week ahead, long and short with fixed, fully paid stakes: the one read of… | pre-registered test | 1.63 [0.33, 2.94] Sharpe ratio of the fully paid book on the locked years, net | CONFIRMED by the frozen plan, Tier C, a thin yes: the form made money after costs in years it had not seen. N… | passed |
 
 Considered and never tested: Machine-learning composites of published signals (`idea_w4_13`: reject); Learned weights on the dashboard's price and volume metrics (ridge towards equa… (`idea_hr_learned_weights`: tested on 23 Dec 20…).
 

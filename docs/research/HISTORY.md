@@ -222,6 +222,11 @@ timeline
   nothing that pays ([`lines/crypto/PROGRAMME.md`](lines/crypto/PROGRAMME.md), section 13). The owner asked for better recognition of
   patterns; a second engine was built and measured on recognition alone.
 
+## 29 December
+
+- The owner changed what "Passed" means: worth a live paper trade, not proven (amendment A17 of the protocol). Four strategies are Passed (`config/passed.yaml`); Tier A stays as the
+  measure of strong proof and nobody has reached it.
+
 ## Open decisions
 
 The list as of 22 Dec. The current one is in [`../WORKPLAN.md`](../WORKPLAN.md), "How to resume". Details of the old

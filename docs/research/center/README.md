@@ -62,13 +62,19 @@ with "Resume here") and `rounds/<round>.md` (what one round did, and the head's 
 
 A round may close after `ideas_review` when nothing deserves a test. That is a proper result, not a failure.
 
+### Passed
+
+What the center aims at is a strategy that is **Passed**, worth a live paper trade: conditions P1 to P6 of the protocol's amendment A17 (owner, 29 December 2026). They stand
+before the results now. When a test meets them, the head enters it in `config/passed.yaml` with its weak points and proposes a depot; starting one needs the owner's yes.
+Passed is not proven. The words of the frozen plan and the tier are given as before.
+
 ### Feedback, and what it changes
 
 The head closes a round with one of five outcomes (`promising`, `useful_negative`, `not_decidable`, `repeat`, `weak_work`), one sentence in
 `state.yaml` and a paragraph on the round page: what was good, what was not, where to look next and where not to.
 The lead of the next round begins its page with **"What I change after the last feedback"**; the head sends back a page without it.
 
-- `promising`: the next round follows that find (second market, later years, forward test), nothing else.
+- `promising`: a find worth following, Passed or on the way there; the next round follows that find (second market, later years, forward test), nothing else.
 - Two rounds in a row without `promising`: the head rewrites "Current direction" in the charter.
 - Three in a row: the department gets another question or is merged with another. The owner is told.
 - `repeat` or `weak_work`: the fault is named in the charter so that the next lead cannot miss it.
@@ -97,7 +103,7 @@ A clean "no" is worth as much as a find. Nobody is praised for a high figure, on
 | Years | development only: US and EU stocks and funds to 31 Dec 2021, coins to 31 Dec 2024 | development, then **one** read of locked years if the head orders it |
 | Counted in | `scripts/research/center/<department>/trials.csv`, one row a look | [`registry.csv`](../next-level/registry.csv), written by the bench |
 | Entry in the knowledge base | one per screened idea or group, `exploratory` | `preregistered`, one per test |
-| May say | "worth a test" or "dropped" | shown, not shown, against |
+| May say | "worth a test" or "dropped" | shown, not shown, against; Passed only by A17, never from a screen |
 
 Both: lag 1, or a price seen before 15:40 New York time; costs at once and twice; dead companies where the data has them; the simple rule and
 the index beside it; result in money, largest loss and years, not only a Sharpe ratio. Where a rule has settings, a form that re-estimates them

@@ -68,7 +68,7 @@ grey (owner, 22 Dec 2026): its criterion tile when the criterion fires, otherwis
 |---|---|---|
 | Desk | biggest move, at 2x a normal day or more | Nasdaq 100 in the row of index tiles |
 | Markets | signals, when there is one | against a normal day |
-| Research | test results, when a strategy has passed | closest to passing |
+| Research | test results, when a strategy has passed | strongest not passed |
 | Paper | no criterion | account |
 
 A filled tile gives the colour variables new values for itself (`style.css`), so its drawings follow; there
@@ -120,7 +120,7 @@ the authority.
 
 | Address | Shows |
 |---|---|
-| `#/` | **Desk**: headline of the day; S&P 500, Nasdaq 100, Dow (fund DIA), Russell 2000 (fund IWM), VIX, US 10-year; Nasdaq 100 with expected range; biggest move; rotation; exchanges; paper book; test results; closest to passing |
+| `#/` | **Desk**: headline of the day; S&P 500, Nasdaq 100, Dow (fund DIA), Russell 2000 (fund IWM), VIX, US 10-year; Nasdaq 100 with expected range; biggest move; rotation; exchanges; paper book; test results; the Passed strategies (while there is none, the closest ones) |
 | `#/markets` | **Markets**: how many moved unusually; against a normal day; WTI, Brent, gold, EUR/USD, DAX, Nikkei; sectors; rotation; unusual stocks; Nasdaq 100 range; volatility; signals; backdrop; trading hours |
 | `#/markets/<ticker or yield key>` | one market |
 | `#/markets/list[/<tab>[/<period>]]` | market list: tabs `top`, `equities`, `commodities`, `rates`, `fx`, `sectors` |
@@ -131,7 +131,7 @@ the authority.
 | `#/markets/sectors[/outliers]` | the eleven sectors, or the outliers of the whole market |
 | `#/markets/sector/<ETF or market>[/<unusual, leaders, laggards, largest>[/<1d, 1w, 1m, 3m, 1y>]]` | one sector or the whole market |
 | `#/markets/stock/<ticker>[/<span>]` | one stock |
-| `#/research` | **Research**: headline (all tests of the knowledge base) and facts; full backtests; latest results; pipeline; strategies by credibility; closest to passing; return and risk; correlation; new ideas; audit; log |
+| `#/research` | **Research**: headline (all tests of the knowledge base) and facts; full backtests; latest results; pipeline; strategies by credibility; strongest not passed; return and risk; correlation; new ideas; audit; log |
 | `#/research/list[/<result, audit or stage>[/<value>]]` | leaderboard |
 | `#/research/s/<id>[/<tab>[/<sub>]]` | one strategy: `overview`, `returns`, `risk`, `robustness`, `trades`, `history`, `method`, `live/<perf, signals, setup, research, returns>` |
 | `#/research/log[/<entries, builds or changes>]` | log: results and research log (every test of the knowledge base; those with a record with their figure), live builds, site changes |
@@ -446,7 +446,8 @@ Written by `quantdesk/lab.py` and `quantdesk/tearsheet.py`. Conventions that hol
 | `correlation` | object | `{ids: [string], names: [string], matrix: [[number or null]], overlap_days: [[int]], min_overlap_days: 60, basis: string}`. Correlation of the headline-period daily returns on the dates both strategies have a return; the diagonal is 1; `null` where fewer than `min_overlap_days` days overlap. Rows and columns follow `ids` (alphabetical). |
 | `risk_return` | object | `{points: [...], reference_period: [start, end]}`. Each point: `id`, `name`, `kind` (`strategy` or `reference`; the references are `SPY` and `QQQ` over `reference_period`, the union of the strategies' headline periods, and are absent when no benchmark prices were loaded), `oos_cagr`, `oos_vol_ann`, `oos_sharpe`, `oos_sharpe_excess` (may be null), `oos_max_drawdown`, `start`, `end`, `n_days`. Plot volatility on x, CAGR on y. |
 | `stage_counts` | object | `{idea, research, candidate, paper, live, retired: int}` |
-| `verdict_counts` | object | `{pass, inconclusive, no_edge, lags_benchmark, loses: int}` |
+| `verdict_counts` | object | `{pass, inconclusive, no_edge, lags_benchmark, loses: int}`, counting the word shown (`verdict` below) |
+| `passed_note` | string | what "Passed" means, shown small and once on a page (`config/passed.yaml`; also in `findings.json` and `compare.json`) |
 | `total_trials` | int | sum of `n_trials` over the strategies; shared research pools count several times |
 | `trials_counted_once` | int or null | settings tried with each research programme counted once (`config/audit_verdicts.yaml`); the Research board shows this one |
 | `log` | array | the research log, every row of `history/lab_log.csv`, oldest first: `{date, id, metric, point, lo, hi, double_cost (number or null), verdict, source, note}` |
@@ -472,6 +473,9 @@ Added by the build:
 | `run` | string | name of the run folder the shown record comes from |
 | `runs` | array | every run of this id, oldest first: `{run, run_date, point, lo, hi, verdict, is_latest, metric, lag, sharpe_basis ("total" for old runs), correction}` |
 | `n_runs` | int | `runs.length` |
+| `verdict`, `measured` | string | `verdict` is `pass` for a strategy of `config/passed.yaml`, in the row, its latest run and the tearsheet; `measured` is always the mechanical result of the record. `history` and `log` keep the mechanical one |
+| `passed` | object or null | `{since, part, weak: [string], paper (string or null), note}`: which book of the test is meant, its weak points, its paper trade |
+| `not_passed` | string or null | why a strategy is not Passed, one sentence |
 | `history` | array | this strategy's rows of the research log: `{date, point, lo, hi, double_cost, verdict, note}` |
 | `last_change` | object or null | the last log row: `{date, note, verdict, previous_verdict (may be null), verdict_changed (bool), point, previous_point (may be null)}` |
 | `benchmark_id` | string | benchmark actually used (`benchmark` or `SPY` by default) |

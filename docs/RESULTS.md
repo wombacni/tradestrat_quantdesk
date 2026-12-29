@@ -42,8 +42,14 @@ The site's word for the outcome follows from `status` and `failure_class` (`outc
 *Interesting, not proven* where the entry has the field `interesting` (three conditions,
 `research/KNOWLEDGE_BASE.md`, section 2), *Not decidable* for `low_power` and `not_testable`, *Faded or too costly* for
 `decay` and `costs`, *Measurement* for `none`, *Not tested* for ideas, *Running* for
-`in_progress`, *Passed* only where the verdict says so, and *No gain shown* for every other reason. The data files hold
+`in_progress`, *Passed* only for the strategies of `config/passed.yaml`, and *No gain shown* for every other reason. The data files hold
 statistics and sentences from committed pages only, never a series.
+
+**"Passed"** means worth a live paper trade: conditions P1 to P6 of the protocol's amendment A17. It does not mean proven;
+live results have to confirm it. The word is given in `config/passed.yaml` and nowhere else, with the weak points and a
+source for each answer. A new record that meets P2 to P4 (`python -m quantdesk.passed` shows it) must be named there, as
+Passed or with the reason why not, else `tests/test_passed.py` fails. In `lab.json` such a row has `verdict: "pass"`; what
+the numbers alone say (rule 9 below) stays beside it as `measured`, and the record itself is not changed.
 
 ## Folder layout
 
@@ -273,7 +279,8 @@ the curves at zero and double cost.
    - `inconclusive`: the interval is above zero but a check fails: positive at double cost,
      deflated Sharpe 0.95 or more, alpha t 2 or more, holdout metric above zero, tradable,
      parameters not chosen on the headline years.
-   - `pass`: every check is met. It is a statement about past data, not proof.
+   - `pass`: every check is met. It is a statement about past data, not proof, and not the site's word "Passed", which
+     follows from `config/passed.yaml` (above). This mechanical verdict is the evidence behind the word.
 10. **Deflated Sharpe**: the lower of two readings, one with the spread of the tried settings'
     Sharpe ratios, one with the spread that estimates without any skill would have. `n_trials`
     counts every setting looked at. It tests against zero, not against the market.
