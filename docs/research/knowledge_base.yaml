@@ -3437,7 +3437,6 @@ entries:
     shown (no blind re-implementation). B rests on the reader''s judgement of criterion 1 and on criterion 6 in its easy
     form (mean excess return t 2.0); read strictly it is C. No falsifier met.'
   plain: "Half Nasdaq-100 and half gold, reset once a year, lost far less in bad times than the index and earned a little less. A better return for the risk is possible, not proven."
-  interesting: "Half Nasdaq-100, half gold gave slightly more return per unit of risk than the index in both periods, with a much smaller largest loss. Missing: a lead that chance cannot explain; the return itself was lower."
   failure_class: low_power
   locked_read: yes, once (23 Dec 2026), with both replication sets; not blind (public fund histories, QQQ and GLD read by
     earlier work)
@@ -11079,7 +11078,6 @@ entries:
   benchmark: SPY with dividends; equal weight of the members abroad
   verdict: 'Not shown, Tier C. The picture is the luckiest of twelve starting months. The half-year form with three names is worth watching, not proven.'
   plain: "Buying last year's best S&P 500 stock is not shown to beat the index; the famous picture is the luckiest of twelve starting months. The best three of the past half year look better, but fell by up to 71%."
-  interesting: "The best three stocks of the past half year made 19.0% a year against 8.9% for the index since 2001, and led in recent years too. Missing: proof beyond luck; it was one of 100 variants and once fell 71%."
   failure_class: low_power
   locked_read: 2022-01-03 to 2026-12-11, read on 2026-12-28, not blind
   trials: 206

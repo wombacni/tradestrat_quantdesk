@@ -7,12 +7,14 @@
 # P2 earned after costs in the years it was built on and in the later years kept apart, the later Sharpe ratio at least half
 # P3 later years: Sharpe ratio at least 0.75, and at least 0.5 at double costs
 # P4 beat its yardstick in both: alpha above zero, Sharpe ratio not below the benchmark's (T-bills for a book with as much long as short)
-# P5 on every further set of data it, or the same rule in another form, earned after costs and did not fall behind the yardstick
+# P5 on every further set of data from the market it trades (other years, another exchange or source for the same kind of asset)
+#    it earned after costs and did not fall behind the yardstick; other markets decide nothing, but worse results there are a
+#    weak point (wording of 29 December 2026 after the owner's objection; the first one stands in A17)
 # P6 tradable as tested, recomputed or repeated without an open error, no refuting condition written beforehand was met
 #
 # P2 to P4 are read from the records. tests/test_passed.py fails when an entry stops meeting them, and when a record that
 # meets them (or does not hold the figures to tell) stands in neither list. See them all: python -m quantdesk.passed
-note: "Passed does not mean proven. It means an edge was found on all the data tested, good enough to try with live prices. Live results have to confirm it."
+note: "Passed does not mean proven. It means an edge was found on all the data tested in the market it trades, good enough to try with live prices. Live results have to confirm it."
 
 rule:
   kept: 0.5                       # P2: later Sharpe ratio over the earlier one
@@ -38,7 +40,7 @@ passed:
     since: 2026-12-29
     yardstick: "T-bills. The book is long and short but not always in equal parts; its frozen plan names zero after costs as the yardstick, and that is used. Over Bitcoin and its trend alpha was 7.9% a year, within chance."
     P1: {why: "Frozen plan with a reason. Meant is the book `trend`; the book of eight signals in the same test failed.", source: docs/research/next-level/prereg/coin_neutral.md}
-    P5: {why: "Unchanged rule on spot coins 2018 to 2020: Sharpe ratio 1.58. On 57 futures markets 1980 to 2021: 0.11 after costs, still above zero.", source: docs/research/next-level/results/coin_neutral/RESULT.md}
+    P5: {why: "Unchanged rule on spot coins 2018 to 2020: Sharpe ratio 1.58. Other markets, deciding nothing: 0.11 after costs on 57 futures 1980 to 2021.", source: docs/research/next-level/results/coin_neutral/RESULT.md}
     P6: {why: "Development recomputed by a second agent (0.91 for 0.92). The later years were not recomputed by a second person. Read NOT SHOWN, the line for AGAINST was not met.", source: docs/research/next-level/results/coin_neutral/RESULT.md}
     weak:
       - "Two later years are too short to rule out luck: 2025 lost 2%, 2026 gained 24%."
@@ -52,7 +54,7 @@ passed:
     since: 2026-12-29
     yardstick: "T-bills: no net money and no market exposure"
     P1: {why: "Frozen plan with a reason. Meant is the book `America`; the book with Korea and the one of spot against perpetual in the same test are other rules.", source: docs/research/next-level/prereg/coin_premia.md}
-    P5: {why: "Same rule on Kraken: Sharpe ratio 0.77 in 2021 to 2024 and 0.72 in 2025 and 2026. Korea alone lost (-0.67), but it is another rule: it sells what Koreans buy.", source: docs/research/next-level/results/coin_premia/RESULT.md}
+    P5: {why: "Same rule with the prices of Kraken: Sharpe ratio 0.77 in 2021 to 2024 and 0.72 in 2025 and 2026. Korea alone lost (-0.67), but it is another rule: it sells what Koreans buy.", source: docs/research/next-level/results/coin_premia/RESULT.md}
     P6: {why: "Recomputed by a second agent from the plan (1.58 and 1.11). Read NOT SHOWN, the line for AGAINST was not met.", source: docs/research/next-level/results/coin_premia/RESULT.md}
     weak:
       - "The signal has faded: it ranked the coins well in 2021 and hardly at all in 2026."
@@ -74,18 +76,39 @@ passed:
       - "Without gold the later years fall behind the plain mix."
       - "Largest loss 10%. About 240 orders a month, some of them short sales and coins."
     paper: null
+  best_stock:
+    part: "Best three of the past half year, held half a year"
+    since: 2026-12-29
+    yardstick: "SPY with dividends"
+    P1: {why: "A written rule with a reason (strong stocks go on leading): six months watched, six held, three names, every starting month. Not the claim of its frozen plan (twelve months, one to three names), which read NOT SHOWN.", source: docs/research/next-level/results/best_stock/RESULT.md}
+    P5: {why: "The S&P 500 since 2001 is in P2; the desk holds no further data of this market. Other markets, deciding nothing: the half-year form was never run abroad by name, short windows trailed there from 2009 to 2014, and its twelve-month form trailed in Toronto (12% against 14% a year).", source: docs/research/next-level/results/best_stock/RESULT.md}
+    P6: {why: "Repeated to 2021 in mo_narrow_or_wide and recomputed there by a second agent's own code (15.14% a year). Seven false days of the record are not mended on its page; the repeat mended them and the figure rose from 14.4 to 15.1%, so the known error makes the record look worse, not better. The years from 2022 of this form were not recomputed. The line for AGAINST was not met.", source: docs/research/center/departments/momentum/notes/momentum-r01_checker.md}
+    weak:
+      - "Largest loss 71%."
+      - "One of 100 variants, picked after all of them had been seen, the later years included."
+      - "A few names carry the lead: without NVIDIA 21% a year since 2015 instead of 28%."
+      - "Many companies that left the index before 2016 have no price, which flatters the early years."
+      - "Abroad short windows trailed from 2009 to 2014, and the longer form trailed in Toronto."
+      - "The years from 2022 were not checked by a second person."
+    paper: "Runs in our simulated account since 22 December 2026."
+  ndx_gold_mix:
+    since: 2026-12-29
+    yardstick: "The Nasdaq-100 fund QQQ"
+    P1: {why: "Frozen plan with a reason: two assets that move apart, reset once a year, half and half without a loan.", source: docs/research/next-level/prereg/ndx_gold_mix.md}
+    P5: {why: "Nasdaq and gold 1971 to 2004: Sharpe ratio 0.37 against 0.32 for the Nasdaq series. Another market, deciding nothing: the broad US market and gold, 0.01 below the index.", source: docs/research/next-level/results/ndx_gold_mix/RESULT.md}
+    P6: {why: "The reader recomputed development outside the engine, exactly; the later years were not recomputed and no blind rebuild exists. Whole shares give the same figure. None of the four falsifiers was met.", source: docs/research/next-level/results/ndx_gold_mix/RESULT.md}
+    weak:
+      - "The lead for the risk taken is small and within luck."
+      - "It earned less money than the Nasdaq-100 in both periods: 18% against 21% a year since 2019. The gain is a smaller fall."
+      - "The long lead comes from the 1970s. From 1975 to 2004 the mix was behind the Nasdaq."
+      - "With the broad US market instead of the Nasdaq there was no lead."
+      - "The later years were publicly known when the rule was chosen."
+      - "Largest loss 34% since 2004, 48% in the years before."
+    paper: null
 
 # Records that meet P2 to P4, or whose record does not hold every figure for P4, and are not Passed. The others miss P2, P3 or
 # P4 in their own figures and need no line here; the last two are named because they were candidates.
 not_passed:
-  best_stock:
-    missed: [P5]
-    why: "The half-year form was not tested by name on other markets, and the same rule over a year fell behind there in one of six: Toronto, best three 12% a year against 14%. Short windows trailed abroad in 2009 to 2014."
-    source: docs/research/next-level/results/best_stock/RESULT.md
-  ndx_gold_mix:
-    missed: [P5]
-    why: "In the long set of the US market and gold its Sharpe ratio was 0.01 below the index, and from 1975 on it was behind the Nasdaq series."
-    source: docs/research/next-level/results/ndx_gold_mix/RESULT.md
   tech_energy_barbell:
     missed: [P6]
     why: "The third condition written beforehand to refute it was met: the pair was not special among all pairs."
@@ -103,10 +126,10 @@ not_passed:
     why: "A measurement of when the Nasdaq-100 momentum book is filled, not a strategy of its own."
     source: docs/research/next-level/results/mom_fill/RESULT.md
   meanrev_etf_opt_1540:
-    missed: [P4, P5]
-    why: "Its Sharpe ratio was below that of SPY in 2016 to 2021, and the same idea had the wrong sign on the German index."
-    source: docs/research/next-level/results/index_reversal_live/RESULT.md
+    missed: [P4]
+    why: "Its Sharpe ratio was below that of SPY in 2016 to 2021, 0.80 against 0.92."
+    source: history/snapshots/local-2026-12-22/meanrev_etf_opt_1540/meta.json
   ndx_leaders:
-    missed: [P4, P5]
-    why: "Its Sharpe ratio was 0.02 below that of the Nasdaq-100 fund in the later years, and it trailed the index among S&P 500 members."
+    missed: [P4]
+    why: "Its Sharpe ratio was 0.02 below that of the Nasdaq-100 fund in the later years."
     source: docs/research/next-level/results/ndx_leaders/RESULT.md

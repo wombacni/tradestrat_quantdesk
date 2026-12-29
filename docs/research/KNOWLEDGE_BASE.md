@@ -25,16 +25,16 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 61 | 3 |
+| Pre-registered follow-up tests | 61 | 5 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 72 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **298** | **4** |
+| **All entries** | **298** | **6** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
-A17; the list and its sources: `config/passed.yaml`). It does not mean proven: an edge was found on all the data tested,
+A17; the list and its sources: `config/passed.yaml`). It does not mean proven: an edge was found on all the data tested in the market it trades,
 and live results have to confirm it.
 
 <!-- KB:passed -->
@@ -44,6 +44,8 @@ and live results have to confirm it.
 | `coin_neutral` | Two books on coin perpetuals: eight signals between coins, long and short, and trend long and short. The trend book only | Two later years are too short to rule out luck: 2025 lost 2%, 2026 gained 24%. On 57 futures markets the same rule kept almost nothing after costs. It is not shown to be more than the trend of Bitcoin. At fees of 25 hundredths of a percent a side little is left. It needs the low fees of an exchange. Largest loss 16% in 2025 and 2026. | Runs in our simulated account since 22 December 2026, with prices of another exchange. |
 | `coin_premia` | American and Korean demand between coins (Coinbase, Upbit), and spot against perpetual entered only when well paid. The book of American demand only | The signal has faded: it ranked the coins well in 2021 and hardly at all in 2026. The gain of 2025 and 2026 came from bets on falling coins in a falling market. Without its ten best days little of the later gain is left. At fees of 25 hundredths of a percent a side nothing is left. Largest loss 11% in 2025 and 2026. A fair expectation is little or no gain. | Runs in a simulated depot of its own since 28 December 2026. |
 | `multi_premium` | Six frozen premium sleeves in one book | The lead over a plain mix of 60% stocks and 40% bonds is too small to rule out luck. It earned less money than the S&P 500 and than that mix in both periods. The gain is a calmer ride. The later years were partly known when the rule was written. Without gold the later years fall behind the plain mix. Largest loss 10%. About 240 orders a month, some of them short sales and coins. | none |
+| `best_stock` | Buy the best S&P 500 stocks of the past months and hold them for months (the picture "10K became 5.14M"). Best three of the past half year, held half a year | Largest loss 71%. One of 100 variants, picked after all of them had been seen, the later years included. A few names carry the lead: without NVIDIA 21% a year since 2015 instead of 28%. Many companies that left the index before 2016 have no price, which flatters the early years. Abroad short windows trailed from 2009 to 2014, and the longer form trailed in Toronto. The years from 2022 were not checked by a second person. | Runs in our simulated account since 22 December 2026. |
+| `ndx_gold_mix` | Nasdaq-100 and gold, 50/50, reset once a year, plain and at 1.3 times | The lead for the risk taken is small and within luck. It earned less money than the Nasdaq-100 in both periods: 18% against 21% a year since 2019. The gain is a smaller fall. The long lead comes from the 1970s. From 1975 to 2004 the mix was behind the Nasdaq. With the broad US market instead of the Nasdaq there was no lead. The later years were publicly known when the rule was chosen. Largest loss 34% since 2004, 48% in the years before. | none |
 <!-- /KB -->
 
 No test has reached Tier A, the measure of strong proof (`next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -53,13 +55,13 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 119 |
+| Why it did not pass (main reason) | Tests, of 117 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 30 |
 | no edge before costs (`no_gross_edge`) | 20 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
-| the sample cannot decide (`low_power`) | 12 |
 | not a failure (measurement or open) (`none`) | 12 |
+| the sample cannot decide (`low_power`) | 10 |
 | costs take it (`costs`) | 9 |
 | faded after the first sample (`decay`) | 9 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
@@ -470,7 +472,7 @@ sentences, intervals and sources are in the data file.
 | `ndx_leaders_d1` | Rerun of ndx_leaders on data with the dead names | pre-registered test | 1.57 [-0.44, 3.69] points a year, mean net return with the dead names minus without | Open by the reading rule: better under by_reason_v1 (within chance), unchanged under flat_30 and strict_v1. N… | not a failure (measurement or open) |
 | `reruns_wave1` | Reruns on better data, wave 1: did missing dead names flatter four momentum records | pre-registered test | Three records unchanged (mom_rot_ndx100, mom_rot_sp500, mom_div: +0.5, +0.0 and -0.4 points a year). ndx_leaders open: better under the main delistin… | The claim that missing dead names flattered the record is falsified for all four, only in the windows tested.… | not a failure (measurement or open) |
 | `europe_momentum_oos` | Europe, published size-by-momentum portfolios: did the winners among smaller companies be… | pre-registered test | 2.00 [-4.40, 8.40] points a year, winners less own size group, second size fifth, before costs, 2022-01 to 2026-10 | NOT SHOWN: not shown, consistent with a smaller effect or none. By the plan the share-book form of the area i… | the sample cannot decide |
-| `best_stock` | Buy the best S&P 500 stocks of the past months and hold them for months (the picture "10K… | pre-registered test | 1.05 t of the monthly log lead of the claim book over SPY, 2015 to 2026 | Not shown, Tier C. The picture is the luckiest of twelve starting months. The half-year form with three names… | the sample cannot decide |
+| `best_stock` | Buy the best S&P 500 stocks of the past months and hold them for months (the picture "10K… | pre-registered test | 1.05 t of the monthly log lead of the claim book over SPY, 2015 to 2026 | Not shown, Tier C. The picture is the luckiest of twelve starting months. The half-year form with three names… | passed |
 | `mo_narrow_or_wide` | The three strongest of the winners against the whole group of winners, in stocks, US indu… | exploratory | 3.10 [0.90, 5.30] points a year, best three less the strongest third, US industries 1927 to 2021, after costs | Screened, no tier. The lead of the three strongest stocks holds over most spans and is not proven: twenty yea… | the sample cannot decide |
 
 Considered and never tested: Short-term momentum (high-turnover winners) and reversal-timed entry (`idea_b17`: reserve); 52-week high (`idea_b10`: reject); Sector-neutral vs industry momentum; factor momentum (`idea_b13`: reject); Frog in the pan / trend clarity (`idea_b15`: reject); All-time-high entry, wide trailing stop, single stocks (`idea_x3c`: reject); Long winners among coins (`idea_t23`: reject); Beta-targeted momentum (index exposure added when the winners are low-beta) (`idea_hb_beta_target`: withdrawn by all fi…); Momentum when it is paid (winners in favourable market states, the index otherw… (`idea_hb_state_momentum`: reject); Day and night momentum (ranking on the past intraday return) (`idea_hb_day_night`: reserve); Momentum in European and German mid caps (own book or a Europe momentum fund) (`idea_hr_europe_momentum`: Own share book clos…).
@@ -669,7 +671,7 @@ Considered and never tested: Volatility-managed / volatility-targeted equity exp
 | `multi_premium` | Six frozen premium sleeves in one book | pre-registered test | 0.78 [0.19, 1.42] excess Sharpe (locked) | Tier C; criteria missed: 3 (adds something) and, under ruling C23, 6; neither falsifier met. RESULT.md states… | passed |
 | `rb_core` | Inverse-volatility core of stocks, Treasuries, gold, commodities | pre-registered test | 0.65 [0.03, 1.32] excess Sharpe (locked) | Tier C; criteria missed: 3, 4; falsifier 1 met (not above 60/40 in both older samples); criteria alone give T… | the return is the benchmark's |
 | `tech_energy_barbell` | Technology and energy, 50/50, reset once a year | pre-registered test | 0.10 [-0.27, 0.52] excess Sharpe minus SPY's (locked) | Tier C (capped at B: not blind). Criteria 2, 3 and 4 missed (interval includes zero; alpha t 0.54 against SPY… | chosen with hindsight |
-| `ndx_gold_mix` | Nasdaq-100 and gold, 50/50, reset once a year, plain and at 1.3 times | pre-registered test | 0.13 [-0.27, 0.53] excess Sharpe minus QQQ's (locked) | Tier B (capped at B: not blind), unproven. Criterion 3 missed (alpha t 1.52 against QQQ, needed 2.0); 9 not s… | the sample cannot decide |
+| `ndx_gold_mix` | Nasdaq-100 and gold, 50/50, reset once a year, plain and at 1.3 times | pre-registered test | 0.13 [-0.27, 0.53] excess Sharpe minus QQQ's (locked) | Tier B (capped at B: not blind), unproven. Criterion 3 missed (alpha t 1.52 against QQQ, needed 2.0); 9 not s… | passed |
 
 ### Combining strategies
 

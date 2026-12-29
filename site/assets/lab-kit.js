@@ -36,7 +36,7 @@ export const thousands = (n) => (isNum(n) ? Math.round(n).toLocaleString("en-US"
 export const VLABEL = { pass: "Passed", inconclusive: "Not proven", no_edge: "No edge", lags_benchmark: "Trails benchmark", loses: "Loses" };
 export const VORDER = ["pass", "inconclusive", "no_edge", "lags_benchmark", "loses"];
 export const VEXPLAIN = {
-  pass: "Passed: good enough to try with live prices. It earned after costs in the years it was built on and in the later ones, beat its yardstick in both, held on all other data it was tested on and can be traded as tested. That is not proof: live results have to confirm it.",
+  pass: "Passed: good enough to try with live prices. It earned after costs in the years it was built on and in the later ones, beat its yardstick in both, held on further data from the market it trades and can be traded as tested. That is not proof: live results have to confirm it.",
   inconclusive: "Not proven: the 95% range is above zero, but at least one other check fails.",
   no_edge: "No edge: the 95% range includes zero (or a change does not beat the unchanged strategy by more than luck).",
   lags_benchmark: "Trails benchmark: nothing is left beyond the market, or it did worse than its benchmark or than the unchanged strategy.",

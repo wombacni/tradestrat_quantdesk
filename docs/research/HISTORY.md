@@ -224,7 +224,7 @@ timeline
 
 ## 29 December
 
-- The owner changed what "Passed" means: worth a live paper trade, not proven (amendment A17 of the protocol). Four strategies are Passed (`config/passed.yaml`); Tier A stays as the
+- The owner changed what "Passed" means: worth a live paper trade, not proven (amendment A17 of the protocol), and the same day that only the market a strategy trades counts for it. Six strategies are Passed (`config/passed.yaml`); Tier A stays as the
   measure of strong proof and nobody has reached it.
 
 ## Open decisions

@@ -108,6 +108,7 @@ def test_the_protocol_holds_the_figures_of_the_rule():
     text = (ROOT / "docs/research/next-level/PROTOCOL.md").read_text()
     a17 = text[text.index("**A17,"):]
     assert "at least 0.75" in a17 and "at least 0.5 at double costs" in a17
+    assert "from the market it trades" in a17 and "asked for every market" in a17  # new and old P5
     assert LISTS["rule"] == {"kept": 0.5, "later_sharpe": 0.75, "later_sharpe_double_cost": 0.5}
     assert yaml.safe_load(passed.CONFIG.read_text())["note"] == passed.note()
 

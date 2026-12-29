@@ -269,7 +269,7 @@ const plainName = (s) => String(s.name).split("·").pop().trim().replace(/ membe
 
 /** The strategies that are Passed; while there is none, the open ones that miss the fewest checks. */
 function pickRecords(records) {
-  const good = records.filter((s) => s.verdict === "pass").slice(0, 5);
+  const good = records.filter((s) => s.verdict === "pass").slice(0, 6);
   return good.length ? good : closest(records);
 }
 
