@@ -55,5 +55,5 @@ rounds:
   started: '2026-12-28T20:37:22+00:00'
 - id: cross_asset-r01
   department: cross_asset
-  stage: scouting
+  stage: testing
   started: '2026-12-28T23:41:56+00:00'

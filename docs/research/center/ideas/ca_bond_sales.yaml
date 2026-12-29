@@ -1,0 +1,28 @@
+id: ca_bond_sales
+department: cross_asset
+title: Long government bonds after the treasury's own sale, held on top of the index; first the check in Japan
+thesis: >-
+  Dealers press long bonds before a known auction to make room and let them recover after it. The desk found it in the US (ev20, 2009 to 2021). Use: hold the index all the time and add long Treasuries of the same size from the
+  close of the 30-year auction to month end (with a loan or a future), or, fully paid, switch from the index into them for that stretch (ev35). Before any use the cause is tested where the dates differ: Japan's own 10- and 30-year auctions,
+  five sessions after against five before, away from month end.
+who_pays: The treasury, which must sell on a fixed day whatever the price, and index-bound funds that buy at month end. Dealers' room is limited, so the discount can stay.
+source: >-
+  Lou, Yan, Zhang 2013 (draft, in part): US 10 years 1980 to 2008, 24 bp of price between five days after and before (t 1.8). Against, and heavy: Somogyi, Wallen, Xu 2025 (in part): no fall of yields after local auctions in Germany and France,
+  Britain or Japan, 1992 to 2025, and none in the US after 2010; Beetsma et al. 2016 (in part): Germany 10 years 1.5 bp of yield, not significant; ECB working paper 2927: Italy and France almost flat from 2015; a blog
+  on US futures 2010 to 2026: the cycle in notes goes without the month-end days. No study of 30-year bonds outside the US found.
+nearest: [tsy_eom, idea_t10, search_events]
+new: >-
+  Auction dates of another country, never loaded. ev20's look abroad used the second half of the month, not the auctions. Follows the open next step of ev20.
+data: >-
+  Computed bond returns in ext/jgb_mof (30 years from 1999), ext/bund_curve; US auctions in ext/calendars. Missing: Japan's auction dates (one file of the Ministry of Finance, open licence, request ca_jgb_auctions). Britain, France
+  and Italy refuse programs; Germany shows a notice to be confirmed.
+  Smallest visible difference (after less before) at an assumed twelve auctions a year: Japan 30 years 34 to 50 bp of price (2009 to 2021), 10 years 11 to 17 bp. A US-sized effect would be seen, half of it at 30 years in 25 to 43 of 100
+  cases. The US claim itself cannot be decided by its unread stretch (auction to the sixth-last session, 2022 to 2026, 60 auctions): 91 to 137 bp visible, 21 to 42 expected.
+  Money: in sample the US window made 11.7% a year over T-bills (Sharpe 1.05, of which 0.4 to 0.8 survives the count of looks); I expect 4 to 5 points a year on top of the index in the borrowed form and 1 to 2 in the fully paid
+  switch, largest loss about that of the index (34%; more if stocks and bonds fall together as in 2022).
+  Dropped if Japan's pooled difference is not above zero with t 1.65; a pass alone would not make the US rule proven.
+status: rejected
+decision: >-
+  Head, 29 December 2026: one to two points a year fully paid is far from what the owner looks for, the literature finds nothing after local auctions abroad, and a pass in Japan would not show the US rule.
+kb:
+date: 2026-12-29

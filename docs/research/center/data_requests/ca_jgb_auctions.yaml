@@ -1,0 +1,14 @@
+id: ca_jgb_auctions
+department: cross_asset
+source: Ministry of Finance, Japan, historical auction results of government bonds
+url: https://www.mof.go.jp/english/policy/jgbs/auction/past_auction_results/index.html
+terms: Public Data License 1.0 unless stated otherwise, source to be named; no robots.txt; nothing on automated access. Page read on 29 December 2026, file not opened.
+size_gb: 0.001
+needed_for: [ca_bond_sales]
+point_in_time: Auction day; the results come out the same day in Tokyo. Calendars published beforehand are online from 2023 only, so for earlier years "known beforehand" rests on the fixed pattern.
+dead_names: does not apply
+second_source: Tables in the ministry's yearly debt management report.
+status: refused
+decision: >-
+  Head, 29 December 2026: its idea is rejected; no result would change.
+date: 2026-12-29

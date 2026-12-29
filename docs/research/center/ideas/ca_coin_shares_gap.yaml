@@ -1,0 +1,20 @@
+id: ca_coin_shares_gap
+department: cross_asset
+title: Shares that live on Bitcoin (Strategy, miners, Coinbase) against Bitcoin itself, when they run ahead of it
+thesis: >-
+  People who can hold shares but not coins pay up for coin shares on hot days. When such a share has moved far more than its usual share of Bitcoin's move, sell it and hold Bitcoin against it for one to five days, and the reverse after it fell too far.
+  Price at 15:40, closing auction.
+who_pays: Buyers bound to a share account who want coins now; index funds and lenders limit the other side.
+source: My own reasoning. Two searches found no study of it; Mourey, Shahrour, Soiman 2025 (search summary) report weekend falls of Bitcoin before weak Mondays, stronger from May 2022.
+nearest: [co11, pairs_range, pairs_coint]
+new: The two markets of one asset, a coin and a share. All pairs here were share against share. The list of untested ground called it a trap because the history before 2022 is short; that still holds.
+data: >-
+  Minute bars of MSTR, MARA, COIN, HOOD, CLSK only. RIOT and all other miners, the dead ones too, are missing, and these five are in the store because they entered an index later, after rising: a long side would be flattered by hindsight.
+  Before 2022: MARA from October 2017, MSTR as a coin share from August 2020, too little to build on. 2022 to 2026 are about 1,250 days, unread for this question. Assuming (not measured) 2.5% daily scatter of the hedged book, 18 to 26 bp a
+  day would be visible, about 45 to 65% a year. Nobody claims that much. No basis for an expected figure; pairs of shares failed here five times.
+  Money: unknown; a short in such a share can double against the holder in weeks (plan for 50%). **Not decidable, and needs new data.**
+status: rejected
+decision: >-
+  Head, 29 December 2026: a handful of shares with one history, dead miners missing, no size of the effect known; the sample cannot decide it.
+kb:
+date: 2026-12-29

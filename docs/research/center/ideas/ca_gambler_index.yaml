@@ -1,0 +1,20 @@
+id: ca_gambler_index
+department: cross_asset
+title: Less of the index after money has poured into doubled funds, more after it has poured into inverse ones
+thesis: >-
+  Private speculators in funds with a loan are wrong about the next month. Each month: growth in the number of shares of QLD, SSO, DDM less that of QID, SDS, DXD, surprise part only; high means half of the index next month, low means one and a half.
+who_pays: Private speculators who create demand for doubled funds after moves.
+source: >-
+  Davies, "Speculation sentiment" (draft 2020, main text; journal version 2022): S&P 500 0.8 to 1.3% lower next month for each standard deviation, 2006 to 2016, 0.45 to 1.08 from 2010, before costs. Brown, Davies, Ringgenberg (draft 2017, in
+  part): the same idea ACROSS markets fails, 0.19% a month in funds without a loan, not significant. Murray, Sammon 2026 (excerpt): such flows do not predict returns; the 21-day sign stays, weakly.
+nearest: [VO05, VO03, HO11, turning_point_lev]
+new: Money flows into funds, which the desk has never used; a state seen among gamblers and paid in the index.
+data: >-
+  Not in the store. ProShares publishes a daily file, but its terms ask for written permission to copy: owner's decision. BlackRock forbids programs, Direxion refused. 2017 to 2026 appear in no source we read. One bet a month: 2017 to 2021 would
+  show 1.4 to 2.1% a month for each standard deviation, 0.5 to 1.0 can be expected: power 14 to 55%.
+  Money: 2 to 5 points a year beside the index by the older figures, largest loss about 40 to 50% in the form that goes to one and a half. **Not decidable**, and it is a timing rule on one index.
+status: rejected
+decision: >-
+  Head, 29 December 2026: it cannot be decided with the years at hand, and it is a switch on the index with a loss of up to 50% for two to five points.
+kb:
+date: 2026-12-29

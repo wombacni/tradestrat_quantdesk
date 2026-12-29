@@ -1,0 +1,17 @@
+id: ca_forced_leverage_payback
+department: cross_asset
+title: Take the other side after leveraged gas, silver, miner and volatility funds had to trade at the close
+thesis: Such funds must buy after a rise and sell after a fall, every day, at the close. Where they are large the price is pushed too far; whoever takes the other side at the close is paid back over the next days.
+who_pays: Holders of leveraged and inverse funds.
+source: >-
+  Brogger 2021 (thesis chapter, main tables): in VIX futures 2010 to 2017 the push on an average day is half the quoted spread and gone within 24 hours. Todorov 2019/20 (in part): price pressure in gas, silver and VIX, no payback over days tested.
+  Barbon et al. 2021 (in part): a third of the push in single shares is gone by 10:00 the next day. Ivanov, Lenkey 2018 (abstract): investors' own flows cancel most of it. No study of a payback over two to five days found.
+nearest: [idea_w2_11, IN09, idea_w2_12]
+new: Commodity, volatility and miner funds instead of stock indices, and days instead of the last half hour.
+data: >-
+  The large funds of those years died in 2020 (UGAZ, DGAZ, USLV, TVIX) or were cut from three to two times; neither their prices nor their assets are in the store, no free page found. What is left after costs is about a tenth of a day's noise.
+status: rejected
+decision: >-
+  Head, 29 December 2026: nothing is expected by the sources themselves; carded so that nobody proposes it again.
+kb:
+date: 2026-12-29
