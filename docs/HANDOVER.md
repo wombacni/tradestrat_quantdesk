@@ -42,7 +42,7 @@ work on without questions unless it is grave: paid data, accounts, accepted term
 ## The answer
 
 - **Six strategies are Passed, worth a live paper trade; none is proven** (29 December, the owner's new meaning of the word: [`PROTOCOL.md`](research/next-level/PROTOCOL.md), amendment A17; list, weak points and sources: `config/passed.yaml`): `ml_coin_week_rank_v2`, the trend book of `coin_neutral`,
-  the America book of `coin_premia`, `multi_premium`, the half-year form of `best_stock`, `ndx_gold_mix`. All but `multi_premium` and `ndx_gold_mix` run or start as simulated depots; one for these two needs the owner's yes.
+  the America book of `coin_premia`, `multi_premium`, the half-year form of `best_stock`, `ndx_gold_mix`. All but `multi_premium` and `ndx_gold_mix` run or start as simulated depots. The owner decided against a depot for `multi_premium` (29 December); one for `ndx_gold_mix` needs his yes.
   Only the market a strategy trades counts for the word; the last two came in when the owner corrected condition P5 that way.
 - **No strategy has reached Tier A**, the measure of strong proof. The one thing that held in many
   markets is a market trend filter as *loss reduction*; on a European small-company fund it did not hold in the locked years.
