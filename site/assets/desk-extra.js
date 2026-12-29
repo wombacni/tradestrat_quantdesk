@@ -124,8 +124,9 @@ export const DEPOTS = {
     different: [
       "The test began with nothing and filled over seven days. The depot bought all its positions at once when it started.",
       "The test filled orders of any size. At 10,000 dollars about half of the orders are smaller than the exchange takes. Together they are about a fifth of the money traded, so a real account of this size would come out differently.",
-      "The test used the models of 2025 and 2026. Those of 2027 are fitted at the turn of the year and have not been tried.",
+      "The models of 2026 are the ones of the test. Those of 2027 are fitted at the turn of the year and have not been tried.",
       PROVISIONAL,
+      "The ranking uses funding too. With the provisional figures about one place in 17 in the best and worst fifth comes out differently, and a decision is not made again when the final figures are there.",
       "The depot is only worked out from prices. It says nothing about orders that are not filled or about an exchange that fails.",
     ],
     waiting: (start) => `Starts on ${longMonth(start)}. Closed days appear about a day later.`,
