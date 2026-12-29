@@ -101,4 +101,18 @@ What the plan work changed against the card:
 **`cr_climax_short`: no plan, advice to reject** ([arithmetic](../notes/crypto-r02_climax_arithmetic.md)). My card took the size from a table that counts at most ten cases of a week. Counted case by case, as an account pays, it is 36 bp and not 60; costs in the hour of the fill are 29 bp, the error by week is 32 bp and not 19.
 Chance to pass 7 of 100 at that size and 30 at the largest figure on record. The skeptic agrees and knows no fair form. The warning not to buy in such an hour stands.
 
+**Proposed lesson for the knowledge base:** *Weigh a figure on record the way an account pays it before it becomes a card.* `cr_climax_short` rested on -60 bp from a cell that averages by week and counts at most ten cases of a week; counted case by case, as equal stakes pay, the same table said -36 bp, against costs of 29.
+
+**The head's second word, 29 December 2026:** climax rejected; `cr_new_perp_short` goes on with his reason written into section 7 of the plan; four words for the read.
+**A fault of the brief:** `crypto-r01` had settled that binance.com itself is not opened (its terms gave no text). My brief to the squeeze scout named only its robots.txt, and he read one announcement there (S14, funding of one contract). Nothing rests on it; the site stays closed.
+
+## Ready for the freeze, 29 December 2026
+
+Plan, settings, list of names and program stand; exact commands, times and memory in the [quant's note](../notes/crypto-r02_quant_build.md); the checker's 42 readings are answered in section 10 of the plan ([readings](../notes/crypto-r02_newperp_readings.md)); the skeptic's last look is on top of [his note](../notes/crypto-r02_skeptic_plan.md).
+- **282 cases** in 2021 to 2024 by two finders; no price, funding rate or half-spread differs from the desk's tables. Thirteen figures worked out by hand agree with the program.
+- **Chance of the words** (stopped, CONFIRMED, WORTH WATCHING): 7, 42, 12 at the size on record, 29, 13, 7 at half, 60, 2, 2 at just the costs ([table](../notes/crypto-r02_words.txt)).
+- **Real size tried on made-up files:** `build read` 1.5 GB and one minute, `step2` 0.9 GB and six seconds.
+- **Sights before the freeze:** the quant read one page of the first dry run, which had made-up prices but kept each contract's average funding; mended and logged. No result of the rule was seen by anybody.
+- **Slip outside the department:** at 02:42 a failed command let `ruff --fix` run over the whole repository for 25 seconds. Seven tracked files changed their form, two of them in `models/check_week_rank_v2/`; the quant looked at the differences and put the committed state back.
+
 ## Feedback of the head

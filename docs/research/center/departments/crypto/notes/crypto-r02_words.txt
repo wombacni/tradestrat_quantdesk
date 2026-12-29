@@ -1,0 +1,9 @@
+chance in 100 of CONFIRMED, WORTH WATCHING, AGAINST, NOT SHOWN: the read alone | step 1 passed and then the word (rest: stopped)
+scatter 1.0, before costs 3.90%, net +3.52%: 45, 13, 7, 35 | 42, 12, 6, 33, stopped 7
+scatter 1.0, before costs 1.95%, net +1.57%: 18, 10, 26, 45 | 13, 7, 18, 32, stopped 29
+scatter 1.0, before costs 0.38%, net +0.00%: 6, 5, 50, 39 | 2, 2, 20, 16, stopped 60
+scatter 1.25, before costs 3.90%, net +3.52%: 34, 14, 12, 40 | 32, 13, 11, 37, stopped 7
+scatter 1.25, before costs 1.95%, net +1.57%: 15, 9, 30, 46 | 11, 6, 21, 33, stopped 29
+scatter 1.25, before costs 0.38%, net +0.00%: 6, 5, 48, 40 | 2, 2, 19, 16, stopped 60
+2025: 230 names, five places miss 52 (45 to 58); more if listings come in bunches
+2026: 41 names, five places miss 1 (0 to 2); more if listings come in bunches

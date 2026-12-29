@@ -1,5 +1,71 @@
 # Skeptic, crypto-r02: `cr_new_perp_short` before the freeze, and the page on `cr_climax_short`
 
+## Last look, 29 December 2026
+
+**Repairs confirmed. Freeze.** Seen: plan `2d8863fc`, `build.py` `806ed844`, `book.py` `71cecfce`, `report.py` `f9cf633b`. Faults 1 to 7 below are mended. (C)
+- **Locks, played through again (`r02_locks.py`):** refused are a rule changed after step 1 and frozen anew, a program changed alone, a row with a wrong sum or commit, a changed `book.py` with or without a note, a mended `build.py` without a committed note, changed again after it, or after step 2 has left a file. Open is only the read with everything in order, or with `build.py` mended and its committed note.
+- **Real tables of 2021 to 2024 (`r02_real_tables.py`):** `Run` and `outcome` refuse before anything is computed.
+- **The figures worked out on paper still agree** (`r02_last_look.py`), and section 6a says what the code does.
+- **One thing to know, no reason to wait:** if the program alone must be mended after the freeze and *before* step 1, `prereg.freeze` throws the reason away because the plan's text is the same, and the gate then refuses everything. It errs on the safe side. Way out: add a dated line to the plan as well, then freeze.
+
+*Below: the last look as written before these repairs.*
+
+**Verdict: freeze after these repairs.** 1 to 4 before the freeze, 5 to 7 are lines on a page or in the text. The rule itself is programmed as the plan says; I found no wrong figure. What is wrong lies in the locks and in what is still open afterwards.
+**C** computed or tried, **R** read, **S** suspected. Seen: `newperp/` as of 02:38 (with `dry.py` and the refusal when files differ). Own programs: `skeptic/r02_last_look.py` (cases worked out on paper), `r02_locks.py` (the freeze played through in a small repository of its own). No real outcome, nothing of 2025 or later was opened; I did not start `dry` and did not look at a page of it.
+
+### Faults by weight
+
+**1. After step 1 the rule can be changed and read without a new step 1. (C)**
+`build.py` 114 to 119 (`passed`) only asks whether a `step1.json` says passed; 122 to 123 (`entered`) only whether some row of `locked_reads.csv` names the plan. I played it through: frozen, step 1 passed, holding time in the plan and `book.py` changed, frozen again "with any reason", a row with a wrong sum entered: `read OPEN`. So whoever has seen 2021 to 2024 can still choose the rule for 2025 and 2026.
+*Repair:* `step1.json` keeps the last frozen row (`sha256` and `commit`); `passed` is true only if both equal the last frozen row now; `entered` only if `hash` and `commit` of the row do so too. In the plan: *"After step 1 has been run, neither plan nor program is amended. A change is a new plan."*
+
+**2. A fault met during the read cannot be mended, and nobody has said what then happens. (C)**
+Once the row is entered, `prereg.freeze` refuses another commit (`its locked data has been read`), and `gate` refuses a changed program. If `build read` stops at an odd file of 2025, the only way on is round the lock, decided with the files open. `dry` tries step 1 on files to 2024 only.
+*Repair, in the plan:* *"If the program stops before a figure of the read has been printed, only what stopped it may be mended, in `build.py` alone. The head writes fault, change and commit on the round page before the next start, and the result says so. After a figure was printed nothing is changed; a fault found then is reported beside the result with both figures."* The gate needs a way for exactly this: accept a changed `build.py` if a committed note names its sum.
+
+**3. Real outcomes of 2021 to 2024 can be seen now, without a freeze. (R, C)**
+The tables of `build dev` lie in the store since 02:39 and hold real prices. `read_tables("dev")` asks no lock (`build.py` 361), nor does `report.Run` (line 88). `Run(read_tables("dev"), period("dev")).claim` is the result. I did not do it. A slip in a test or a notebook is enough. (The desk's own tables always allowed it to somebody who writes his own program; no lock helps there.)
+*Repair:* `market()` marks its tables as real, `dry` marks its own as made up, and `Run.__init__` asks `gate` for real ones.
+
+**4. The dry run keeps the level of the funding. (R)**
+`dry.py` 46 deals each contract's own funding rates again over its own stamps. Their mean stays, and the page prints "funding" as a part of the mean result. For contracts listed late in 2024 the week of the case is a large part of their stamps. That is a weak sight of one part of the outcome.
+*Repair:* give each payment a random sign, or take out the contract's mean first. If a dry page has already been read, log it in `trials.csv` as seen: average funding of the contracts, not of the weeks.
+
+**5. The page gives a name to a result that is none. (C)**
+`report.py` 290 and 312 to 313: with AGAINST the page still prints "how it may be named: a short on new perpetuals".
+*Repair:* only for CONFIRMED and WORTH WATCHING; else "no find, no name".
+
+**6. A promise the page does not keep. (R)**
+Plan, section 6, WORTH WATCHING: "It is no proof and the page says so." No such words in `report.py`. The same for step 1 ("a pass is no evidence") and for section 8 ("its figure is not the claim").
+*Repair:* three fixed sentences in `page` and `write`.
+
+**7. Sentences of the plan. (R)**
+- Section 1: read by other rules "never for coins in their first 60 days". Wrong for the book of spot against perpetual in `coin_premia`, which asks for a median of 30 days only. Write **30 days**; that still covers the week of the rule.
+- Section 3, pause: "closed at the first traded price after it, **whatever it is**" against section 10 (at or beyond the level it is a forced closing). Section 10 goes first, but cut the three words and add "see section 10".
+- Section 7, money: 3.6% there, 3.5% in the table above.
+
+### Still open to whoever runs or reads it
+
+- **Whether the read is ordered at all.** "On the head's written order" lets him look at the size of step 1 first. Add: *"If both conditions hold, the read is ordered. If the head does not, he gives a reason that does not lie in the figures of step 1."*
+- **What follows a word.** Only WORTH WATCHING has a next step. Add: *"CONFIRMED: recomputation by the checker, then to the owner. NOT SHOWN and AGAINST: closed; no other version is tried on these years."*
+- **Which figure counts if the checker's differs.** Add: *"If his word is another one, the weaker word stands until the difference is explained."*
+- **"Once"** hangs on a file in the store. Whoever deletes `step1.json` or points `QUANTDESK_STORE` elsewhere runs it again unseen. Low weight, since nobody does it by mistake. Cheap: refuse also when the page of the step lies in `notes/` or the register has its row.
+
+### Checked and sound
+
+- **Thirteen figures worked out on paper agree with the program (C):** a case with entry 200, exit 150, funding of both signs, one of the ten up 10% and paying (net 25.6353%); twice the costs; 10 bp and twice the spread; the short alone; a level lowered to 171.43 by 20 points of funding paid, touched at 171.44, not at 171.42; the whole stake booked, entry costs only, a payment at the end of the hour not charged to the ten; a pause with payments in it.
+- **Read line by line:** signs, no payment at the fill and one at the exit, ten sold in the next bar, holes before pauses, end after five days, costs once a side, "before costs" with funding, D1, D2, error with G/(G-1) and p with G-1 (recomputed), the order of the four words, both comparisons, order and places of the account, loan at (1.5 + f) / 1.05, crash hour.
+- **Later knowledge (R):** cases, ten and account use nothing after 00:00 of the decision. Comparison 2 looks up to 45 days ahead, as the plan says, and touches only the name.
+- **Files of 2025 (C):** refused before opening without freeze, step 1 and row; December 2026 always. A changed or new file in the program folder is refused.
+- **The quant's 48 tests pass here.** Names in Chinese letters print without fault.
+- **Not checked:** `build read` and step 2 on real files, and the count of 282 cases by my own program (I had 284 with the earlier list of names).
+
+**Stands with these limits:** the chance to pass stays at 42 of 100 at the size on record and 13 at half of it.
+
+---
+
+*What follows is the first attack, on the plan as it was before the repairs. Its points 1 to 11 are answered in the plan.*
+
 29 December 2026. **C** computed by me, **R** read, **S** suspected or from memory.
 Scripts in `scripts/research/center/crypto/skeptic/`: `r02_names.py`, `r02_counts.py`, `r02_errors.py`, `r02_funding.py`, `r02_climax.py`.
 

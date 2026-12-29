@@ -1,0 +1,21 @@
+# Settings of the plan cr_new_perp_short (docs/research/next-level/prereg/cr_new_perp_short.md). Written before any return of the rule was computed.
+names: {file: scripts/research/center/crypto/newperp/names.csv, source_sha256: cc452af7283fe1ff}   # first 16 signs; the run stops if the list differs
+case:
+  full_day_at_most_after_days: 3
+  least_usd_first_full_day: 10000000
+  fill_hours_after: 1
+  hold_hours: 168
+hedge: {coins: 10, median_days: 30, least_days: 60}
+forced_closing: {margin_paid_in_full: 1.0, margin_with_loan: 0.5, maintenance: 0.05, maintenance_shown: 0.10, bars: 5min, lost: whole margin}   # at entry x (1 + margin + funding) / (1 + maintenance)
+hole: {of_the_ten_missing: 3}
+end_without_trade_days: 5
+costs: {fee_bp_side: 5, spread_floor_bp: 1, spread_unknown_bp: 10, spread_of_the_ten_bp: 1, impact_share: 0.01, least_book_usd: 48000, stressed: {fee_bp_side: 10, spread_multiple: 2}}
+account: {usd: 25000, stake_usd: 2500, most_at_once: 5, stakes_from_gains: false}
+comparison:
+  same_coin_days_later: 28
+  old_coin: {least_days: 60, days_away: 45, both_sides: true, traded_hours: 24, volume_factor: 2.0, move_points: 0.05}
+stress_hour_fall: 0.15
+evidence: {cluster: week, confirmed_p: 0.05, watching_p: 0.10, watching_without_best: 3}
+periods:
+  development: ["2021-01-01", "2024-12-31"]     # decision from the first, exit at the latest at the end of the last
+  locked: ["2025-01-01", "2026-11-30"]          # last decision 23 November 2026
