@@ -3,7 +3,8 @@
 A one-person quant research desk. **Its goal is to find trading strategies that beat the market, and to test them
 so thoroughly that a good result can be trusted with money.**
 
-**Where it stands (27 Dec 2026): no strategy has passed the desk's own bar yet.** 108 tests have a finished
+**Where it stands (29 Dec 2026): four strategies are Passed, which means worth a live paper trade, not proven**
+([`config/passed.yaml`](config/passed.yaml)). None has reached Tier A, the desk's measure of strong proof. 108 tests (27 Dec) have a finished
 record and every one of them is published here with its figures, including the ones that failed. That is the point
 of the method: a desk that shows its misses is a desk whose first pass will mean something. The closest candidates
 are a Nasdaq-100 momentum book, an index reversal rule and a diversified premia book; the table
@@ -16,7 +17,8 @@ it and uploads it to Cloudflare Pages behind a login; the public GitHub Pages co
 | | | As of |
 |---|---|---|
 | Tests with a finished record | **108**: 31 strategies, 18 overlay tests, 13 pre-registered ideas, 46 follow-up tests and reruns | 27 Dec 2026 |
-| Passed the desk's bar (Tier A) | **0** | 27 Dec 2026 |
+| Passed: worth a live paper trade, not proven ([rule A17](docs/research/next-level/PROTOCOL.md)) | **4** | 29 Dec 2026 |
+| Reached Tier A, strong proof | **0** | 29 Dec 2026 |
 | Entries in the knowledge base | **272**, with 61 exploratory ones (eight of them hold about 300 screened ideas) and 92 ideas considered and not tested | 27 Dec 2026 |
 | Configurations counted as trials | about 5,000 in the older records; 6,229 rows in the trial register since, and 3,455 logged looks of the strategy search | 27 Dec 2026 |
 | Best return-seeking candidate | Nasdaq-100 momentum: Sharpe 0.82, market beta 1.31, largest loss -45%, alpha t 0.86 against QQQ plus the momentum factor (whole record, unlevered) | 11 Dec 2026 |
@@ -121,7 +123,7 @@ flowchart LR
     VERDICT --> KB["Knowledge-base entry"]
     OWNER -->|no| KB
     EVID -->|not decidable| KB
-    VERDICT -->|Tier A| PAPER["Paper account"]
+    VERDICT -->|"Passed, and the owner's yes"| PAPER["Paper trade"]
 ```
 
 The method in short:
@@ -134,8 +136,9 @@ The method in short:
   deflated Sharpe ratio uses the count.
 - **Locked periods are read once,** by someone who did not develop the rule, and a second agent rebuilds the rule
   from the text alone.
-- **A stated bar.** Nine criteria for "worth a live paper test" (Tier A), fixed before the tests
-  ([`PROTOCOL.md`](docs/research/next-level/PROTOCOL.md), section 6). It was calibrated on simulated strategies: it
+- **A stated bar.** Six conditions make a strategy "Passed", worth a live paper trade (written on 29 Dec 2026 with the
+  results known; [`PROTOCOL.md`](docs/research/next-level/PROTOCOL.md), amendment A17). Nine criteria, fixed before the tests
+  (section 6), measure how strong the proof is; Tier A meets them all. That bar was calibrated on simulated strategies: it
   does not pass noise, and it passes a truly good strategy with a Sharpe of 0.5 about one time in six. So "did not
   pass" often means "not shown", and the knowledge base says which.
 - **Nothing is deleted.** A failed idea keeps its record and gets an entry that says what would reopen it.

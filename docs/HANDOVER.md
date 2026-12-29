@@ -41,7 +41,9 @@ work on without questions unless it is grave: paid data, accounts, accepted term
 
 ## The answer
 
-- **No strategy has passed the desk's bar, and none is proposed as a source of extra return.** (29 December: `ml_coin_week_rank_v2` was confirmed on two unseen years by its own plan, but stays Tier C; the bar as a whole is not passed.) The one thing that held in many
+- **Four strategies are Passed, worth a live paper trade; none is proven** (29 December, the owner's new meaning of the word: [`PROTOCOL.md`](research/next-level/PROTOCOL.md), amendment A17; list, weak points and sources: `config/passed.yaml`): `ml_coin_week_rank_v2`, the trend book of `coin_neutral`,
+  the America book of `coin_premia`, `multi_premium`. The first three run or start as simulated depots; a depot for the fourth needs the owner's yes. `best_stock` missed one condition (it fell behind in Toronto).
+- **No strategy has reached Tier A**, the measure of strong proof. The one thing that held in many
   markets is a market trend filter as *loss reduction*; on a European small-company fund it did not hold in the locked years.
 - **Six paper books and the site run without anyone** ([`HOSTING.md`](HOSTING.md)). No paper book changes without the owner's explicit yes.
 - **The chart engine's model stage has run (28 December):** none of its 15 forecast and money tests is shown, and the checklist stays the recogniser ([result](research/next-level/results/crypto_engine2_models/CRYPTO_ENGINE2_MODELS.md)).

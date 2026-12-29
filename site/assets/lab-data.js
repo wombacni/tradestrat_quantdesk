@@ -28,16 +28,17 @@ export function closestOf(strats) {
   return (same.length ? same : open).map((s) => ({ s, fails: checksOf(s).filter((c) => !c.ok), n: checksOf(s).length })).sort((a, b) => a.fails.length - b.fails.length);
 }
 
-/** Nothing is called proven: a pass only means every check is met on past data. `strats` without overlays. */
+/** Nothing is called proven: Passed means worth a live paper trade. `strats` without overlays. */
 export function headlineOf(strats, nVar) {
   const n = strats.length, pass = strats.filter((s) => s.verdict === "pass").length;
   if (!n) return { h1: "No strategy has been tested on the large data set yet.", lede: "" };
-  const h1 = pass === 0 ? `${n} strategies tested after costs, none has passed.` : `${pass} of ${n} strategies meet every check on past data, after costs.`;
+  const h1 = pass === 0 ? `${n} strategies tested after costs, none has passed.` : `${n} strategies tested after costs, ${pass} passed.`;
   const best = closestOf(strats)[0];
   const parts = ["No strategy is proven."];
   if (best) parts.push(best.fails.length
-    ? `Closest: ${shortName(best.s.name)}. ${best.fails.length} of ${best.n} checks fall short: ${best.fails.map((c) => c.text).join("; ")}.`
-    : `Closest: ${shortName(best.s.name)}. ${best.s.verdict_text || ""}`);
+    ? `Strongest not passed: ${shortName(best.s.name)}. ${best.fails.length} of ${best.n} checks of the proof fall short: ${best.fails.map((c) => c.text).join("; ")}.`
+    : `Strongest not passed: ${shortName(best.s.name)}. ${best.s.verdict_text || ""}`);
+  if (best?.s.not_passed) parts.push(`Why it did not pass: ${best.s.not_passed}`);
   if (nVar) parts.push(`${nVar} VIX overlay tests on existing strategies are listed separately.`);
   return { h1, lede: parts.join(" ") };
 }
@@ -119,6 +120,8 @@ export function testRows(lab, found) {
   return (found?.tests || []).filter((t) => t.date && TONE[t.outcome] && !known.has(t.id))
     .map((t) => ({ test: true, id: t.id, date: t.date, name: t.title, outcome: t.outcome, verdict: TONE[t.outcome], point: null, lo: null, hi: null, prev: null, first: true, note: t.plain, superseded: false, old: false }));
 }
+/** Strategies that are Passed today: the log says so for every entry that still counts, whatever the numbers alone said. */
+const passedIds = (lab) => new Set((lab?.strategies || []).filter((s) => s.passed).map((s) => s.id));
 /** Strategies the knowledge base calls interesting though unproven: their rows say so instead of the mechanical result. */
 const promising = (found) => new Set((found?.tests || []).filter((t) => t.outcome === "promising").map((t) => t.id));
 const newestFirst = (rows) => rows.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)); // stable inside a day
@@ -131,13 +134,17 @@ export function logRows(lab, found = null) {
   const log = lab?.log || [], names = Object.fromEntries((lab?.strategies || []).map((s) => [s.id, s]));
   // entries from before a record's correction were measured differently: no arrow across that line
   const old = (l) => { const s = names[l.id]; return !!(s?.correction && s.run_date && l.date < s.run_date); };
-  const last = {}, hope = promising(found);
-  return newestFirst(log.map((l) => { const p = last[l.id]; last[l.id] = l; return { ...l, superseded: old(l), hope: hope.has(l.id) && !old(l), prev: p && old(p) === old(l) ? p.point : null, first: !p }; }).reverse().concat(testRows(lab, found)));
+  const last = {}, hope = promising(found), good = passedIds(lab);
+  return newestFirst(log.map((l) => { const p = last[l.id]; last[l.id] = l; return { ...l, verdict: good.has(l.id) && !old(l) ? "pass" : l.verdict, superseded: old(l), hope: hope.has(l.id) && !old(l), prev: p && old(p) === old(l) ? p.point : null, first: !p }; }).reverse().concat(testRows(lab, found)));
 }
 /** Every row of every record's history, newest first (for the log). */
 export function resultRows(lab, found = null) {
   const hope = promising(found);
-  return newestFirst((lab?.strategies || []).flatMap((s) => (s.history || []).map((h) => ({ ...h, id: s.id, name: s.name, metric: s.metric, hope: hope.has(s.id), old: !!(s.correction && s.run_date && h.date < s.run_date) })))
+  const row = (s, h) => {
+    const old = !!(s.correction && s.run_date && h.date < s.run_date);
+    return { ...h, id: s.id, name: s.name, metric: s.metric, verdict: s.passed && !old ? "pass" : h.verdict, hope: hope.has(s.id), old };
+  };
+  return newestFirst((lab?.strategies || []).flatMap((s) => (s.history || []).map((h) => row(s, h)))
     .concat(testRows(lab, found)));
 }
 

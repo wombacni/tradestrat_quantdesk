@@ -37,14 +37,12 @@ def test_ids_are_unique():
     assert len(ids) == len(set(ids))
 
 
-def test_no_test_is_recorded_as_passed_without_saying_so_everywhere():
-    # A pass changes the README, the history and the decision record as well. Make it deliberate.
-    passed = [
-        e["id"]
-        for e in ENTRIES
-        if "tier a" in e["verdict"].lower() or e["verdict"].lower().startswith("passed")
-    ]
-    assert passed == [], f"update README.md, docs/research/HISTORY.md and this test for: {passed}"
+def test_passed_is_said_in_one_place_only():
+    """config/passed.yaml gives the word (tests/test_passed.py); Tier A would be a second bar."""
+    said = [e["id"] for e in ENTRIES
+            if "tier a" in e["verdict"].lower() or e["verdict"].lower().startswith("passed")]
+    assert said == [], f"put them into config/passed.yaml instead: {said}"
+    assert kb.passed_ids() <= {e["id"] for e in ENTRIES}
 
 
 def test_the_page_tables_match_the_data_file():
@@ -82,6 +80,7 @@ def test_interesting_is_only_for_results_that_lack_nothing_but_months():
     for bad in ({"interesting": " "}, {"status": "exploratory"}, {"failure_class": "decay"},
                 {"headline": {"value": -0.1}}, {"headline": None}):
         assert len(kb._interesting(good | bad)) == 1, bad
+    assert len(kb._interesting(good | {"id": "coin_neutral"})) == 1  # Passed is the word above it
 
 
 def test_a_test_without_a_record_says_why(tmp_path):

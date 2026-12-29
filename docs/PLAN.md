@@ -17,7 +17,8 @@ _Last updated: 27 Dec 2026 (status after the crypto programme and the strategy s
 
 **Find trading strategies that beat the market, and test them thoroughly enough that a good result can be
 trusted.** Otherwise one could hold the market and do nothing. The careful method below is the means to that end.
-As of 27 Dec 2026 no strategy has passed the desk's own bar; the closest candidates and what each has and has not
+As of 29 Dec 2026 four strategies are Passed, worth a live paper trade but not proven (`config/passed.yaml`), and none has
+reached Tier A; the closest candidates and what each has and has not
 shown are in the README and in the decision record (sections 2 and 9).
 
 Because the current focus is a return-seeking momentum strategy, two things are always reported side by side and

@@ -23,6 +23,8 @@ from pathlib import Path
 
 import yaml
 
+from . import passed
+
 log = logging.getLogger("quantdesk.findings")
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -129,15 +131,14 @@ def newest_date(text) -> str | None:
 
 
 def outcome(entry: dict) -> str:
-    """One of OUTCOMES, from the entry's status and its main reason. A pass is recognised as
-    ``tests/test_knowledge_base.py`` recognises it."""
+    """One of OUTCOMES, from the entry's status and its main reason. Which tests are Passed
+    stands in ``config/passed.yaml`` and nowhere else."""
     status, reason = entry["status"], entry["failure_class"]
-    verdict = str(entry.get("verdict") or "").lower()
     if status == "in_progress":
         return "running"
     if status == "idea" or (status == "removed" and reason == "none"):
         return "untested"
-    if verdict.startswith("passed") or "tier a" in verdict:
+    if entry.get("id") in passed.entries():
         return "passed"
     if reason == "none":
         return "measured"
@@ -164,6 +165,9 @@ def limits(entry: dict) -> list[str]:
                    "It can suggest something, not confirm it.")
     elif status == "evidence":
         out.append("A reading of published evidence and of the available data, no test of its own.")
+    if entry.get("id") in passed.entries():
+        out.append("The rule behind the word Passed was written on 29 December 2026, "
+                   "after these results were known.")
     if entry["failure_class"] == "low_power":
         out.append("The data is too short or too noisy to decide. "
                    "Not shown does not mean that there is nothing.")
@@ -202,7 +206,10 @@ def tests(entries: list[dict], records: dict[str, str], kb, root: Path = ROOT) -
         h = e.get("headline") or {}
         links = [[LINK_LABELS.get(k, _cap(k)), url(p, root)]
                  for k in LINK_LABELS for p in [(e.get("links") or {}).get(k)] if p]
+        word = passed.for_site(e["id"])
         why = "" if reason in ("none", "not_tested") else _cap(kb.FAILURE_CLASSES[reason])
+        if word:    # not a reason against it, but which book of the test is meant
+            why = word["part"] or ""
         rows.append({
             "id": e["id"],
             "title": _title(e["title"]),
@@ -213,6 +220,7 @@ def tests(entries: list[dict], records: dict[str, str], kb, root: Path = ROOT) -
             # the owner's sentence, else the record's, else the verdict as the desk wrote it
             "plain": _sentence(e.get("plain") or records.get(e["id"]) or e["verdict"]),
             "interesting": e.get("interesting"),
+            "passed": word,
             "verdict": _sentence(e["verdict"]),
             "family": e["family"],
             "asset": _cap(str(e["asset_class"])),
@@ -386,6 +394,7 @@ def build(root: Path = ROOT) -> tuple[dict, list[dict]]:
         "last": max((r["date"] for r in rows if r["date"]), default=None),
         "outcomes": OUTCOMES,
         "counts": {k: count.get(k, 0) for k in OUTCOMES},
+        "passed_note": passed.note(),
         "families": {k: v.split(" (")[0].split(":")[0] for k, v in kb.FAMILIES.items()},
         "tests": [{k: r[k] for k in INDEX_FIELDS} for r in rows],
     }

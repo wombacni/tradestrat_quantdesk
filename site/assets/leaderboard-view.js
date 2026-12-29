@@ -131,6 +131,7 @@ async function open(el, params, ctx) {
 
   el.innerHTML = `<div class="lb">
     ${strats.length ? `<div class="lb-top"><span class="lb-count" aria-live="polite"></span>${infoBtn("lb-legend", "How to read this table")}<div class="info" id="lb-legend">${legendHtml()}</div></div>
+    ${strats.some((r) => r.s.passed) ? `<p class="lb-word">${esc(lab.passed_note)}</p>` : ""}
     <div class="lb-tools">
       <div class="lb-by"><div class="seg lb-dims" role="group" aria-label="Filter by">${Object.entries(DIMS).map(([k, d]) => `<button type="button" data-dim="${k}" aria-pressed="false"><span>${d[3]}</span></button>`).join("")}</div>${infoBtn("lb-pipe", "Research pipeline")}<div class="info" id="lb-pipe"><p>${PIPELINE_EXPLAIN}</p></div></div>
       <div class="pills lb-pills" role="group"></div>

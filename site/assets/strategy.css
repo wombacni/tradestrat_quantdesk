@@ -11,6 +11,9 @@
 .sv-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .sv-ptags { display: contents; }
 .sv-lede { font-size: 15px; line-height: 1.45; max-width: 75ch; }
+.sv-pass { display: flex; flex-direction: column; gap: 4px; max-width: 75ch; }
+.sv-pass ul { display: flex; flex-direction: column; gap: 6px; padding-left: 16px; font-size: 13px; line-height: 1.45; }
+.sv-pass ul + p { margin-top: 8px; }
 .sv-pre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sv-note { font-size: 14px; line-height: 1.45; color: var(--sec); background: var(--raised); border-radius: var(--r-in); padding: 10px 14px; }
 .sv-note .clamp-btn { min-height: 44px; margin-bottom: -10px; }

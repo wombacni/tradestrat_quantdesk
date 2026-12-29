@@ -27,10 +27,11 @@ export function render(root, t) {
     <div class="sd-run-n">${clamp(`${esc(cap(basis(r)))}, ${timing(r)}.${r.correction ? ` ${esc(r.correction)}` : ""}`)}</div></div>`;
   // log entries from before a correction were measured differently: marked, and no arrow across that line
   const old = (h) => !!(info.correction && info.run_date && h.date < info.run_date);
+  const word = (h) => (info.passed ? "pass" : h.verdict);
   const entry = (h, i) => {
     const prev = log[i + 1], m = h.metric || info.metric;
     const arrow = prev && old(prev) === old(h);
-    return `<div class="sd-lg ${capCls(i, 10, 5)}${old(h) ? " old" : ""}" data-grp="sd-hlog"><span class="sd-lg-d">${dShort(h.date)}<small>${yr(h.date)}</small></span><div class="sd-lg-b">${clamp(esc(h.note || "–"), { lines: 2, cls: "sd-note" })}</div><span class="sd-lg-r"><span class="n">${arrow ? `${fig(prev.point, m)} → ${fig(h.point, m)}` : fig(h.point, m)}</span><small>${old(h) ? "superseded" : esc(VLABEL[h.verdict] || h.verdict)}</small></span></div>`;
+    return `<div class="sd-lg ${capCls(i, 10, 5)}${old(h) ? " old" : ""}" data-grp="sd-hlog"><span class="sd-lg-d">${dShort(h.date)}<small>${yr(h.date)}</small></span><div class="sd-lg-b">${clamp(esc(h.note || "–"), { lines: 2, cls: "sd-note" })}</div><span class="sd-lg-r"><span class="n">${arrow ? `${fig(prev.point, m)} → ${fig(h.point, m)}` : fig(h.point, m)}</span><small>${old(h) ? "superseded" : esc(VLABEL[word(h)] || h.verdict)}</small></span></div>`;
   };
   root.innerHTML = `<div class="sd-tab">
     ${card("Runs", runs.length ? `<div>${runs.slice().reverse().map(runRow).join("")}</div>` : none("No runs recorded."), { meta: `${runs.length} ${runs.length === 1 ? "run" : "runs"}`, info: `Each run of the research on this strategy, newest first: the headline figure of that run (dot) with its 95% range (line) against zero, how it was measured and when it was traded. Only the latest run counts.${runs.length ? `<p>${esc(sentence)}</p>` : ""}` })}

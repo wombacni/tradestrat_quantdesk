@@ -80,7 +80,7 @@ function correctionLine(info) {
   const name = (m, excess) => (m === "information_ratio" ? "information ratio" : sharpeName(excess));
   const fig = (v, m) => (m === "information_ratio" ? fSg(v) : fNum(v));
   const was = name(m0, s.sharpe_basis === "excess"), now = name(info.metric, isExcess(info));
-  const test = s.verdict && s.verdict !== info.verdict ? ` Test result then: ${VLABEL[s.verdict] || s.verdict}.` : "";
+  const test = s.verdict && s.verdict !== info.measured ? ` Test result then: ${VLABEL[s.verdict] || s.verdict}.` : "";
   return `<b>Corrected on ${when}.</b> ${fig(s.point, m0)}${was === now ? "" : ` (${was})`} became ${fig(info.point, info.metric)} (${now}).${esc(test)} ${esc(info.correction)}`;
 }
 
@@ -144,6 +144,15 @@ function tagsOf(info, bm) {
     info.tradable === false ? tag("not tradable") : "",
     bm?.synthetic ? tag("synthetic benchmark") : "",
   ].filter(Boolean);
+}
+
+/** Beside "Passed": what the word means, and one step away the weak points and what the numbers alone say. */
+function passedHtml(info) {
+  const p = info.passed;
+  if (!p) return "";
+  const alone = info.measured && info.measured !== "pass" ? `By the stricter checks of the proof alone: ${VLABEL[info.measured]}.` : "";
+  return `<div class="sv-pass"><p class="sv-foot">${esc(p.note)}</p>
+    ${disclose("Weak points", `<ul>${[...p.weak, alone].filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${p.paper ? `<p class="sv-foot">${esc(p.paper)}</p>` : ""}`)}</div>`;
 }
 
 /** The headline figure of the record with its 95% range drawn against zero. */
@@ -243,7 +252,7 @@ function frame(el, t, { id, rest, rows, live }, ctx) {
   const corr = correctionLine(info), upper = upperLine(info);
   const foots = [
     corr ? disclose(`<span class="note">${info.supersedes && isNum(info.supersedes.point) ? "Corrected on" : "New record,"} ${dLong(info.run_date)}</span>`, `<p class="sv-foot">${corr}</p>`) : "",
-    disclose("Notes", `${upper ? `<p class="sv-foot">${upper}</p>` : ""}<p class="sv-foot sv-pnote"></p>`),
+    disclose("Notes", `${info.not_passed ? `<p class="sv-foot"><b>Not passed.</b> ${esc(info.not_passed)}</p>` : ""}${upper ? `<p class="sv-foot">${upper}</p>` : ""}<p class="sv-foot sv-pnote"></p>`),
   ].join("");
   const base = baseBlock(info);
   const explain = keyFigures(t, t.periods?.[headline] || {}, headline, bmName).find((x) => (info.metric === "information_ratio" ? x.k === "Information ratio" : x.k.startsWith("Sharpe")))?.info;
@@ -254,6 +263,7 @@ function frame(el, t, { id, rest, rows, live }, ctx) {
       <p class="sv-name${title === name ? " sv-phone" : ""}">${esc(name)}</p>
       <div class="sv-chips"><span class="sv-phone sv-ptags">${tags.join("")}</span>${auditTag(info.audit)}</div>
       ${info.verdict_text ? clamp(esc(info.verdict_text), { cls: "sv-lede" }) : ""}
+      ${passedHtml(info)}
       ${paper ? `<p class="sv-foot">The paper account does not trade this rule but its 15:40 form: <a class="sv-link" href="#/research/s/meanrev_etf_opt_1540">see that record</a>.</p>` : ""}
       <div class="sv-wide">${facts.list(uni.length > 40 ? tip(uni, `<span class="sv-uni">${esc(uni)}</span>`, { title: "Universe", cls: "sv-unib" }) : esc(uni))}</div>
       <div class="sv-line"><p>${facts.line}</p>${disclose("Details", facts.list(esc(uni)))}</div>

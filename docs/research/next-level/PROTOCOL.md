@@ -64,6 +64,8 @@ performance was looked at gets a row, failures and bugs included. No register ro
 
 ## 6. The bar (fixed now)
 
+> Since 29 December 2026 amendment A17 says when a strategy is worth a live paper trade ("Passed"). The criteria and tiers below stay as the measure of how strong the proof is.
+
 **Tier A, "promising, worth a live paper test"**, needs all of:
 
 1. An economic reason and published evidence that is older than our test, or an equally strong prior.
@@ -178,3 +180,16 @@ frozen rules whose records beat or narrowly trailed their benchmark are run agai
 (6) *Data.* The dataset text of every row holds the version codes of the data read; the run stops if the store no longer holds them.
 (7) *Knowledge base.* Each rerun gets its own note in the parent's line, whatever it finds (A12).
 The bar (criteria 1 to 9 and the tiers) is unchanged.
+
+**A17, 29 Dec 2026, on the owner's decision of that day. "Passed" means worth a live paper trade.** His words: "ich würde gerne die Hürden etwas umbauen bzw. umschreiben, denn für mich gilt eine Strategie als passed wenn die Testergebnisse so gut waren, dass es sich lohnt diese als Live Paper trade aufzunehmen. Klar sind dann langzeit live Ergebnisse nicht vorhanden, aber die werden dann ja aufgesetzt. [...] Du kannst auch irgendwo klein notieren dass Passed nicht heißt, dass sie bewiesen profitabel ist aber dass auf allen getesteten Daten ein Edge gefunden wurde und dies jetzt an live Daten bestätigt werden muss."
+A strategy is **Passed** when all six hold, the same for every strategy:
+(P1) it is a strategy with a written rule and a reason, not a measurement and not a variant of a record that is listed beside it (the `__ov_` overlays are none);
+(P2) it earned after costs in the years it was built on and in the later years kept apart: Sharpe ratio above T-bills over zero in both, the later one at least half of the earlier;
+(P3) it was strong enough in the later years to be worth the effort: Sharpe ratio at least 0.75, and at least 0.5 at double costs;
+(P4) it beat its yardstick in both: return beyond the benchmark (alpha) above zero and a Sharpe ratio not below the benchmark's; a book with as much long as short has T-bills as its yardstick;
+(P5) on every further set of data on which the rule, or the same rule in another form, was tested, it earned after costs and did not fall behind the yardstick;
+(P6) it can be traded as tested, was recomputed or repeated without an open error, and no condition written beforehand that refutes it has been met.
+*Weak points* do not undo the word and always stand beside it: later years known when the rule was chosen, a fading signal, few names or days that carry it, the largest loss.
+*What it replaces:* Tier A as the meaning of "worth a live paper test", nothing else. *What stays:* criteria 1 to 9 and the tiers, as a measure of how strong the proof is; the words of frozen plans (CONFIRMED, NOT SHOWN, AGAINST) and every verdict already printed. No strategy has reached Tier A. Passed is no order to start a depot: that needs the owner's yes each time. "Proven" is used for nothing before live results.
+*Said openly:* this rule was written after the results were known. The 0.75 in P3 was chosen with the table of all records in view (of 81 strategy records without the overlays 39 meet P2, and 13 of these reach 0.75), so the rule sorts what is there and is no test of it. From now on it stands before the results.
+*Where:* `config/passed.yaml` is the only place that gives the word, with the source of every answer to P1, P5 and P6 and the reason for each candidate that did not pass; P2 to P4 are read from the records and checked by `tests/test_passed.py`. All records at a glance: `python -m quantdesk.passed`.
