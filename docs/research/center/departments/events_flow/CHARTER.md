@@ -10,8 +10,7 @@
 
 ## Current direction
 
-**After round 1 (head, 29 December 2026):** the owner looks for new, profitable strategies with a high return, swing accepted. The opening of large and mid-sized US stocks is closed in every form (`ef_gap_auction`, `ef_results_fall_short`). Next are **forced sellers over weeks** (point 2 below), with the smallest effect the sample can show written down first,
-the scatter taken from the event's own kind of cases. Minute and daily bars of S&P 400 and 600 members with dead names run from 2016; 2022 on is unread for them. His paper books are no subject.
+**After round 2 (head, 29 December 2026): the department rests.** The opening of the day and dated events of US shares to 2021 are closed: costs take what the sources still find, or the cases are too few. It starts again when a source with the text of news, the terms of lock-ups or quotes is there. The owner looks for new, profitable strategies with a high return, fully paid; his paper books are no subject.
 
 Then:
 

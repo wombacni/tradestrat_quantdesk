@@ -1,0 +1,22 @@
+id: ef_october_losers
+department: events_flow
+title: Large losers of the year bought when the mutual funds have closed their tax year
+thesis: >-
+  At the end of October buy large US companies that lost ground over the year, hold to the end of January, then the index again.
+who_pays: >-
+  US mutual funds must settle gains and losses by 31 October and sell losers before it, private holders by 31 December. The law of 1986 repeats it every year.
+source: >-
+  Bank of America, as quoted in the press (search excerpts): losers of 10% or more beat the S&P 500 by 1.45 (2019 report) to 1.9 points (2023 report) from November to January since 1986, in 70% of the years. A vendor's figure.
+  Against: Gibson, Safieddine and Titman 2000 (excerpt) find a November rebound only in the first year of the full rule; Johnston and Paul 2005 (excerpt) only in its first week.
+nearest: ["ev16", "ev40", "US19", loser_eom, mo_winners_not_january]
+new: >-
+  The desk tested December and January only, never the funds' own date. The years are not blind: published loser portfolios have been read by many momentum tests, but not by this window.
+data: >-
+  One case a year, 35 from 1987 to 2021. Largest companies, lowest strength fifth, against the market, three months: scatter 6.2%, error 1.05%. Chance in 100 at 1.9 points 57, at half 23; after 0.2 of cost 49; from 2000 on alone 39.
+  Money: the index plus 0 to 2 points a year, one trade; largest loss as the index or somewhat worse (about 55%). Single companies with the dead ones exist only from 2016, so the proof would rest on portfolios nobody can buy.
+  Dropped if the lead is under 1.5 points or sits in the years of the vendor's sample before 2000 only.
+status: rejected
+decision: >-
+  Head, 29 December 2026: one trade a year for at most two points; before 2016 only portfolios nobody can buy could prove it.
+kb:
+date: 2026-12-29

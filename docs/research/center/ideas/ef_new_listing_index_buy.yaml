@@ -1,0 +1,20 @@
+id: ef_new_listing_index_buy
+department: events_flow
+title: New listings in the two weeks before the index funds must buy them
+thesis: >-
+  Four times a year the Russell indexes take in companies listed since the last date. Buy them ten sessions before that day, sell at its close.
+who_pays: >-
+  Index funds, which buy at one closing auction whatever the price.
+source: >-
+  Micheli and Neuman 2020, arXiv 2006.07456 (read: rules of the index and all of section 5): quarterly newcomers 2004 to 2018 move no differently from other members in most years, "no compelling evidence" that funds crowd in then.
+nearest: ["ev15", "ev24", "ev54", "ev38", idea_w4_06]
+new: >-
+  Forced buying of new listings on the quarterly days; the desk looked at additions to the S&P 500 and the Nasdaq-100 and at June only.
+data: >-
+  626 cases, but 23 dates from March 2016 to September 2021, two to 68 names each. Scatter of a case 16.3%, error 1.03% with a date as one case. Chance in 100 at 2% (assumed): 62, at half 25; after 0.8% of cost 32.
+  The one study of exactly this finds nothing, so I expect 0 before costs and about -3% a year after them. Dropped by the evidence.
+status: rejected
+decision: >-
+  Head, 29 December 2026: 23 dates, and the one study of exactly this finds no clear effect.
+kb:
+date: 2026-12-29

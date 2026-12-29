@@ -1,0 +1,14 @@
+line 5: cases 444 companies 390 months 62 five fullest months {'2020-03': 159, '2019-08': 23, '2021-12': 23, '2018-12': 21, '2019-07': 13}
+  spread a round trip, median and mean 0.0 0.0104 | dollars a day, median, million 10.2
+  stand-in line 6, all, 20 sessions: cases 517, months 61, scatter 26%, error 1.07%, chance at 3%: 87, at 1.5%: 40; fell 30% or more against the index: 7%
+  stand-in line 6, all, 60 sessions: cases 490, months 58, scatter 54%, error 2.54%, chance at 3%: 32, at 1.5%: 15; fell 30% or more against the index: 13%
+  stand-in line 6, without February to April 2020, 20 sessions: cases 314, months 58, scatter 19%, error 1.28%, chance at 3%: 76, at 1.5%: 32; fell 30% or more against the index: 3%
+  stand-in line 6, without February to April 2020, 60 sessions: cases 288, months 55, scatter 36%, error 1.97%, chance at 3%: 45, at 1.5%: 19; fell 30% or more against the index: 14%
+  stand-in line 7.5, all, 20 sessions: cases 627, months 59, scatter 24%, error 1.06%, chance at 3%: 88, at 1.5%: 41; fell 30% or more against the index: 5%
+  stand-in line 7.5, all, 60 sessions: cases 597, months 58, scatter 54%, error 1.92%, chance at 3%: 47, at 1.5%: 19; fell 30% or more against the index: 12%
+  stand-in line 7.5, without February to April 2020, 20 sessions: cases 389, months 56, scatter 18%, error 1.35%, chance at 3%: 72, at 1.5%: 30; fell 30% or more against the index: 3%
+  stand-in line 7.5, without February to April 2020, 60 sessions: cases 359, months 55, scatter 41%, error 2.45%, chance at 3%: 34, at 1.5%: 15; fell 30% or more against the index: 14%
+  stand-in line 9, all, 20 sessions: cases 754, months 64, scatter 23%, error 0.70%, chance at 3%: 100, at 1.5%: 69; fell 30% or more against the index: 6%
+  stand-in line 9, all, 60 sessions: cases 719, months 62, scatter 45%, error 1.51%, chance at 3%: 63, at 1.5%: 26; fell 30% or more against the index: 15%
+  stand-in line 9, without February to April 2020, 20 sessions: cases 461, months 61, scatter 18%, error 1.03%, chance at 3%: 90, at 1.5%: 43; fell 30% or more against the index: 3%
+  stand-in line 9, without February to April 2020, 60 sessions: cases 426, months 59, scatter 29%, error 1.71%, chance at 3%: 54, at 1.5%: 22; fell 30% or more against the index: 14%

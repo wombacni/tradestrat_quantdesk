@@ -1,0 +1,28 @@
+== Listings (first bar) that reach an index within 165 days, spin-offs and renames known to the feed out
+  all first bars: {2016: 163, 2017: 204, 2018: 189, 2019: 152, 2020: 182, 2021: 147}
+  in an index within 165 days: {2016: 90, 2017: 99, 2018: 113, 2019: 94, 2020: 136, 2021: 144} of them named as spin-off or rename: 37
+  day 180 inside the data, price from 5 dollars, 5 million a day: {2016: 9, 2017: 40, 2018: 35, 2019: 36, 2020: 30, 2021: 92} weeks: 133
+  the same with 20 million a day: {2016: 1, 2017: 10, 2018: 8, 2019: 16, 2020: 13, 2021: 31}
+  median price move of a day is not shown; median dollar volume a day (million): 13.3
+lock-up end, 5 sessions before to 1 after (short)              cases   252 clusters  130 | scatter of a case  10.5% | error  0.73% (from 0.57% to 0.93%) | 80 of 100 see  1.8% | at 1.5%: 66, half 27; at 3.0%: 99, half 66
+  the same, 20 million a day                                   cases    84 clusters   62 | scatter of a case   8.7% | error  1.00% (from 0.78% to 1.40%) | 80 of 100 see  2.5% | at 1.5%: 44, half 18; at 3.0%: 91, half 44
+lock-up over, bought 1 session after, 20 sessions (long)       cases   250 clusters  128 | scatter of a case  15.7% | error  0.98% (from 0.83% to 1.15%) | 80 of 100 see  2.4% | at 2.0%: 65, half 27; at 3.0%: 92, half 45
+lock-up over, bought 1 session after, 60 sessions (long)       cases   237 clusters  122 | scatter of a case  27.3% | error  1.82% (from 1.68% to 1.91%) | 80 of 100 see  4.5% | at 3.0%: 50, half 21; at 5.0%: 86, half 39
+  a short over 7 sessions in the stand-in windows, share that rose against the index by 20, 30, 50, 100%: ['2.11%', '0.86%', '0.33%', '0.13%'] worst 147%
+  over 20 sessions: ['7.84%', '3.52%', '0.96%', '0.00%'] worst 86%
+
+== New listings bought by the index funds at a quarter end (last ten sessions before the change)
+  cases by date: {'2016-03': 2, '2016-06': 22, '2016-09': 18, '2016-12': 38, '2017-03': 11, '2017-06': 32, '2017-09': 20, '2017-12': 20, '2018-03': 25, '2018-06': 27, '2018-09': 38, '2018-12': 25, '2019-03': 6, '2019-06': 27, '2019-09': 32, '2019-12': 25, '2020-03': 12, '2020-06': 12, '2020-09': 41, '2020-12': 41, '2021-03': 39, '2021-06': 45, '2021-09': 68}
+new listings, ten sessions, clusters = dates                   cases   626 clusters   23 | scatter of a case  16.3% | error  1.03% (from 0.73% to 1.23%) | 80 of 100 see  2.6% | at 2.0%: 62, half 25; at 4.0%: 99, half 62
+
+== Stocks that fall through 5 dollars after a year above it (fund house rules, margin rules)
+  cases by year: {2016: 23, 2017: 44, 2018: 61, 2019: 71, 2020: 192, 2021: 53} weeks: 141 in March 2020: 159
+  first close under 6, 20 sessions from the day after          cases   517 clusters   61 | scatter of a case  26.1% | error  1.07% (from 1.07% to 1.07%) | 80 of 100 see  2.7% | at 3.0%: 87, half 40; at 5.0%: 100, half 75
+  first close under 6, 60 sessions from the day after          cases   490 clusters   58 | scatter of a case  54.1% | error  2.54% (from 2.54% to 2.54%) | 80 of 100 see  6.3% | at 3.0%: 32, half 15; at 5.0%: 63, half 25
+  first close under 7.5, 20 sessions from the day after        cases   627 clusters   59 | scatter of a case  24.4% | error  1.06% (from 1.06% to 1.06%) | 80 of 100 see  2.6% | at 3.0%: 88, half 41; at 5.0%: 100, half 76
+  first close under 7.5, 60 sessions from the day after        cases   597 clusters   58 | scatter of a case  53.8% | error  1.92% (from 1.92% to 1.92%) | 80 of 100 see  4.8% | at 3.0%: 47, half 19; at 5.0%: 83, half 37
+  first close under 9, 20 sessions from the day after          cases   754 clusters   64 | scatter of a case  23.5% | error  0.70% (from 0.70% to 0.70%) | 80 of 100 see  1.7% | at 3.0%: 100, half 69; at 5.0%: 100, half 97
+  first close under 9, 60 sessions from the day after          cases   719 clusters   62 | scatter of a case  44.7% | error  1.51% (from 1.51% to 1.51%) | 80 of 100 see  3.8% | at 3.0%: 63, half 26; at 5.0%: 95, half 50
+
+== Companies that leave the Russell 2000 at the end of June and are in no other list, still traded
+  year: (all, from 1 million a day, median dollars a day in million): {2016: (61, 27, 0.85), 2017: (119, 52, 0.86), 2018: (133, 72, 1.21), 2019: (131, 48, 0.56), 2020: (122, 66, 1.19), 2021: (271, 152, 1.09)}

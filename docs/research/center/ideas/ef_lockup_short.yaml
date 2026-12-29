@@ -1,0 +1,25 @@
+id: ef_lockup_short
+department: events_flow
+title: Short young listings in the days in which the lock-up of the old owners ends
+thesis: >-
+  Sell short at the close six sessions before day 180 after the first trading day, buy back at the close one session after it. Stocks that are in a US index by then, from 5 dollars and 5 million dollars a day.
+  Each short fully covered by its own stake of a tenth of the account.
+who_pays: >-
+  Founders, staff and venture funds may not sell for 180 days; funds near the end of their life must hand out money. The day is known half a year ahead. It goes on because lending the share is dear just then.
+source: >-
+  Field and Hanka 2001, Journal of Finance (abstract as quoted by a search): -1.5% in three days, 1,948 agreements, permanent. A bachelor thesis (Rotterdam, US 2000 to 2020, search excerpt): -0.94% in the five days before, called too small to be earned.
+  A management-science study (excerpt): lending fees above 15% a year, highest at the lock-up's end, for the most overpriced listings. Rafols 2024 (Aalto, 2,428 US issuers 2003 to 2022, abstract quoted by a search): still negative, size not seen.
+nearest: ["ev30", cr_dilution]
+new: >-
+  ev30 was listed and never screened because listing days existed for survivors only. alpaca_daily now has the first bar of vanished companies. No return of these days has been read.
+data: >-
+  242 cases in 133 weeks: 2016 9, 2017 40, 2018 35, 2019 36, 2020 30, 2021 92. Scatter of a case 10.5%, error of the mean 0.73% (same companies, other weeks, each year's mean out).
+  Chance in 100 before costs at 1.5%: 66, at half 27; at the newer 0.94%: 36. After about 0.9% of cost (spread 0.5% median, 1.0% mean, estimated from daily bars; loan of the share about 0.2 to 0.4%) 0.6% is left: 21 of 100, and nothing is left of the newer size.
+  How often it doubles: 0.13% of seven-session stand-ins, 2.1% rose more than 20% against the index, worst +147%.
+  Money at a tenth each: 46 cases a year, about 3% a year if the old size were still true, 0 at the newer one, swing about 8% a year, largest loss 10 to 20%; the index beside it made far more in these years, but the short needs little of its cash.
+  Known weakness: real lock-up terms (staged and early releases, common in 2020 and 2021) are not in the store; whether the share could be borrowed is not known. Dropped if less than 1% is left before costs.
+status: rejected
+decision: >-
+  Head, 29 December 2026: a seller who is truly bound, but the spread and the borrowed share cost about as much as the newer studies still find; 21 chances in 100 after costs at the old size, none at the new one. Reopen with real lock-up terms and quotes.
+kb:
+date: 2026-12-29

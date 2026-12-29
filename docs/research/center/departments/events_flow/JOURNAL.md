@@ -2,16 +2,17 @@
 
 ## Resume here
 
-Round `events_flow-r01` is handed in for `result_review` (29 Dec 2026). Nothing runs. Round page: `rounds/events_flow-r01.md`.
-- `ef_results_fall_short`: dropped, entered by the head.
-- `ef_gap_auction`: AGAINST. Result page `docs/research/next-level/results/ef_gap_auction/RESULT.md`, draft entry `entries/ef_gap_auction.yaml`, draft record `entries/ef_gap_auction_record.yaml.txt`, daily series in the store. 2022 on not opened.
-- For the head: entry, record, `config/datasets.yaml` for `alpaca_auctions`, register rows, feedback on the round page.
-- Next round: see "What the next round should do" on the round page.
+Round `events_flow-r02` is handed in for `ideas_review` (29 Dec 2026). Nothing runs, no member was started. Page: `rounds/events_flow-r02.md`.
+- Five cards: `ef_lockup_short`, `ef_october_losers`, `ef_five_dollar_line`, `ef_big_holder_sale`, `ef_new_listing_index_buy`. Advice: test none, close the round.
+- Counts: `scripts/research/center/events_flow/r02_count.py` to `r02_count4.py`, outputs `notes/events_flow-r02_count*.txt`. No return of a rule was computed; no row in `trials.csv`.
+- Next: the head's decision. If he approves a card, write the plan of the screen on the round page first.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 29 Dec 2026, lead: counts done, five cards and round page written, round handed in; two sites closed (Aalto, Melbourne).
+- 29 Dec 2026, 02:49 UTC, lead: round 2 opened (forced sellers over weeks); memory read before any count.
 - 29 Dec 2026, lead: ef_gap_auction run once, attacked, recomputed; result page, entry, record draft written; round handed in.
 - 28 Dec 2026, 23:18 UTC, head: ef_gap_auction frozen; lead: run ordered from the quant.
 - 28 Dec 2026, lead: readings answered (section 9), auctions checked, rules of the official print and of soundness replaced twice on the evidence of sizes, plan section 4 rewritten.

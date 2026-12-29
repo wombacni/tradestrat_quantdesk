@@ -11,6 +11,9 @@ idea that belongs to another department gets a card with that department's name.
 
 ## Current direction
 
+**Round 2 (head, 29 December 2026): successful traders whose trades are public.** On some exchanges for perpetuals that run on a blockchain every position and fill of every address is public. That is a kind of data the desk has never touched (no hit in its memory for copying, wallets or on-chain trades), with very many cases. The question: do those who won go on winning, and is anything left for somebody who follows them later, after costs?
+Addresses stay addresses: nobody tries to find out who stands behind one. No account, no key, no wallet; robots.txt and terms first.
+
 **Owner's word, 28 December 2026 (goes before the points below):** he is looking for strategies with a high return. More swing is accepted if the return pays for it; swing alone is no reason to reject an idea. The first card must be a rule that seeks a high return, stated in money a year with its largest loss
 beside the index. His paper books are not a subject of the department's research unless he asks. For coins Binance is the first source.
 

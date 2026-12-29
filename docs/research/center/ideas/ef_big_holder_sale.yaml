@@ -1,0 +1,21 @@
+id: ef_big_holder_sale
+department: events_flow
+title: Stocks after a holder of more than a tenth has sold a large block
+thesis: >-
+  After a filing that shows a sale of at least three days of usual volume and 20 million dollars by a holder of more than a tenth, buy at the next close and hold 20 sessions; seen apart: the holder is out for good.
+who_pays: >-
+  Buyout and venture funds that must hand money back to their investors; the block goes at a discount to whoever takes it.
+source: >-
+  Jenkinson, Jones and Rauch, Long Goodbyes (excerpts): US buyout listings 1995 to 2014; the funds do not time their sales well for their investors. No figure for the price after the sale was found.
+nearest: ["ev02", "ev56", search_holdings]
+new: >-
+  The desk tested insiders' purchases and routine sellers, never the sales of large outside holders.
+data: >-
+  204 sales in 128 stocks: 2016 27, 2017 38, 2018 33, 2019 24, 2020 34, 2021 48; the seller is out in only 38. Scatter of a case over 20 sessions 12.6%, error 0.96%.
+  Chance in 100 at 2% (assumed): 67, at half 27; for the 38 last sales 40 and 17. Money at a tenth each: 37 a year, 1 to 2% before 0.4% of cost is 2 to 6% a year with idle cash in between, largest loss 25 to 35% (judgement).
+  Dropped by the count for the last sale, by the missing source for the rest.
+status: rejected
+decision: >-
+  Head, 29 December 2026: no source gives a size; the clean cases, a holder who is fully out, are 38.
+kb:
+date: 2026-12-29

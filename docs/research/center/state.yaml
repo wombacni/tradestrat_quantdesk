@@ -79,5 +79,13 @@ rounds:
   closed: '2026-12-29T02:48:27+00:00'
 - id: events_flow-r02
   department: events_flow
-  stage: scouting
+  stage: closed
   started: '2026-12-29T02:48:27+00:00'
+  outcome: not_decidable
+  feedback: Five forced sellers over weeks, counted first; costs take what the sources still find or the cases are
+    too few.
+  closed: '2026-12-29T02:59:30+00:00'
+- id: masters-r02
+  department: masters
+  stage: scouting
+  started: '2026-12-29T02:59:30+00:00'
