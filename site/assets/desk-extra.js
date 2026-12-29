@@ -124,6 +124,7 @@ export const DEPOTS = {
     ],
     different: [
       "The test began with nothing and filled over seven days. The depot bought all its positions at once when it started.",
+      "The start was set back to 29 December 2026 in the evening of that day. The rule chose the coins from data up to 28 December, but the first hours were already past.",
       "The test filled orders of any size. At 10,000 dollars about half of the orders are smaller than the exchange takes. Together they are about a fifth of the money traded, so a real account of this size would come out differently.",
       "The models of 2026 are the ones of the test. Those of 2027 are fitted at the turn of the year and have not been tried.",
       PROVISIONAL,
