@@ -65,3 +65,12 @@ At the fair expectation (7 to 8% a year) the likeliest end is AGAINST. **Two yea
 - *Rehearse against the real server, not only the made-up one.* The replaced files could not have been invented by a test.
 - *Equal is worth checking for.* We had written that a network cannot be fitted twice alike; nobody had tried it with the same program.
 - *A comparison needs its edge named.* The tables of the read lack one funding stamp in their last hour; the test on made-up files found it, not the reading of the code.
+
+## Feedback of the head
+
+29 December 2026. **Outcome: `promising`** (the find of `models-r02` goes on; nothing new is claimed). Models of 2026 equal to those of the test bit for bit, a January fit that needs nobody, a plan of the looks frozen before the first judged day.
+
+- **Good.** The rehearsal on the real file lists found the 858 replaced files that would have stopped the fit on 1 January. The table of chances says plainly that the likeliest end at a fair expectation is AGAINST. A sentence of ours was corrected: on one machine the same program does repeat a network.
+- **Weak.** A shared file was changed after the depot had taken its sum; the depot's lock caught it before the merge.
+- **Where next.** Nothing until the fit of January. The program of the look has to be written and committed before 31 December 2027.
+- **Where not.** Any change of the rule because of what the depot shows.
