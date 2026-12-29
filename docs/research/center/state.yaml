@@ -107,5 +107,5 @@ rounds:
   closed: '2026-12-29T06:46:14+00:00'
 - id: crypto-r03
   department: crypto
-  stage: scouting
+  stage: testing
   started: '2026-12-29T06:46:52+00:00'

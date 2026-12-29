@@ -6,7 +6,7 @@ terms: >
   As read for ca_hl_accounts on 29 December 2026: registry page "No AWS account required", no robots.txt on registry or bucket (404), no licence named for these tables. So private use only, nothing of them is published, only counts and statistics.
   NOT the exchange's own buckets where the reader pays. Before this request only names, sizes, the list of tables and the list of fields were read.
 steps: >
-  (a) asset_ctxs, 20 May 2023 to 31 December 2024 ONLY: 592 daily files, 4.24 GB as sent (largest 16 MB). Fields used: time, coin, funding, open_interest, day_ntl_vlm, premium, oracle_px, mark_px, mid_px, impact_bid_px, impact_ask_px (all but prev_day_px). Read into memory
+  (a) asset_ctxs, 20 May 2023 to 31 December 2024 ONLY: 592 daily files, 4.54 GB as sent (largest 13 MB). Fields used: time, coin, funding, open_interest, day_ntl_vlm, premium, oracle_px, mark_px, mid_px, impact_bid_px, impact_ask_px (all but prev_day_px). Read into memory
   day by day, one connection, a pause between files; kept: one row a coin and hour (state at the full hour; mean over the hour of premium and of the gap between the two impact prices; lowest and highest mark price). The impact prices are what an order of a fixed size would have
   got on both sides, so they give the cost of trading for every hour without the order book. A date check in the program refuses any file of 2025 or later before it is opened.
   (b) order book as the check of (a): one drawn hour in each of four half-years (May to December 2023, 2024), all coins of that hour, about 5 to 90 MB each, at most 0.3 GB; kept: half-spread and depth by coin and hour.
@@ -18,7 +18,9 @@ second_source: >
   funding of BTC, ETH, ATOM, DYDX, MATIC to 2024 from the exchange's interface (ext/hyperliquid_perps, fetched 28 December 2026) hour by hour; its daily closes of 158 coins; marks against Binance bars in ext/crypto_archive
 store: ext/cr_hl_state (new folder), data sheet docs/research/next-level/data/cr_hl_state.md
 handling: 2025 and 2026 stay closed and are not opened. No account data in these tables.
-status: approved
+result: >
+  29 December 2026: loaded, ext/cr_hl_state, 592 days, 4.54 GB read, 154 MB kept, four hours of the order book (112 MB read). Sheet docs/research/next-level/data/cr_hl_state.md. 301 hours missing between 11 August and 15 December 2024.
+status: loaded
 decision: >-
-  Head, 29 December 2026: (a) and (b) as asked, 20 May 2023 to 31 December 2024 only. The same open archive as ca_hl_accounts, access checked there: no account, nothing against programs or a private copy; no licence named for the tables, so no row of them is published. The program refuses files dated 2025 or later. Data sheet with the checks of protocol section 7 before the first use.
+  Head, 29 December 2026: (a) and (b) as asked, 20 May 2023 to 31 December 2024 only. The same open archive as ca_hl_accounts, access checked there: no account, nothing against programs or a private copy; no licence named for the tables, so no row of them is published. The program refuses files dated 2025 or later. Data sheet with the checks of protocol section 7 before the first use. Widened 2026-12-29 07:56 UTC: the funding column alone of one drawn day a week from January 2025 to November 2026, for one look at the size of the gap.
 date: 2026-12-29
