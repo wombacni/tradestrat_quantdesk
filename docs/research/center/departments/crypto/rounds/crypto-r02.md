@@ -89,4 +89,16 @@ Money by arithmetic from the size on record, fully paid; no rule was computed. C
 | 4 | [`cr_perp_share`](../../../ideas/cr_perp_share.yaml) | weak | daily, 60 coins | 54; 23 | 33%; 15% | about 50% | 1 in 15 |
 | 5 | [`cr_dilution`](../../../ideas/cr_dilution.yaml) | holders of the diluted coin | needs data | not known | about 20%, guessed | not known | needs data first |
 
+## Plans, before any figure
+
+**`cr_new_perp_short`:** [plan](../../../../next-level/prereg/cr_new_perp_short.md), attacked by the skeptic ([note](../notes/crypto-r02_skeptic_plan.md)) and repaired. Not frozen, no code yet.
+What the plan work changed against the card:
+- **The chance to pass is 43 of 100 at the full size and 13 at half**, not 83 and 36. The card had added both periods; development may now only stop. And the judged crowd is new: of 272 names in 2025 and 2026 only 12 were known on spot in an earlier month, so the wilder half of the cases is judged ([table](../notes/crypto-r02_power.txt), [levels](../notes/crypto-r02_power_level.txt)).
+- **The form "known coins" cannot be judged;** all new perpetuals carry the claim.
+- **The short alone is not the main form:** on record the known coins rose by 0.8% in that week and only lagged the others.
+- A forced closing costs the whole stake.
+
+**`cr_climax_short`: no plan, advice to reject** ([arithmetic](../notes/crypto-r02_climax_arithmetic.md)). My card took the size from a table that counts at most ten cases of a week. Counted case by case, as an account pays, it is 36 bp and not 60; costs in the hour of the fill are 29 bp, the error by week is 32 bp and not 19.
+Chance to pass 7 of 100 at that size and 30 at the largest figure on record. The skeptic agrees and knows no fair form. The warning not to buy in such an hour stands.
+
 ## Feedback of the head

@@ -1,0 +1,25 @@
+NEW PERPETUALS: net a case; development stops at net mean <= 0 (D1), without its three best cases <= 0 (D2), less the same coins four weeks later <= 0 (D3); read: one-sided 5% by week (R1), above zero without the three best (R2); 265 cases
+true gross     net |  D1   D1+D2   D1+D3   all D | R1 alone  R1+R2 | D1 and read   all D and read
+     3.90%   3.57% |    97     94     93     91     55     55     53     50
+     1.95%   1.62% |    80     71     71     65     20     20     16     13
+     0.33%   0.00% |    50     40     40     33      6      6      3      2
+     0.00%  -0.33% |    43     33     34     28      5      5      2      1
+  the later cases scatter 1.25 times as far: R1 at the full size 41
+  the later cases scatter 1.5 times as far: R1 at the full size 33
+
+CLIMAX: development stops at net mean <= 0; read one-sided 5% by week, as many cases as in 2023 and 2024
+  every case the same stake  gross 0.36%, net +0.07%: development 60, read 11, both 7
+  every case the same stake  gross 0.54%, net +0.25%: development 78, read 21, both 17
+  every case the same stake  gross 0.73%, net +0.44%: development 91, read 32, both 30
+  every case the same stake  gross 0.18%, net -0.11%: development 36, read 4, both 1
+  every case the same stake  gross 0.27%, net -0.02%: development 50, read 7, both 3
+  first ten of a week        gross 0.36%, net +0.07%: development 60, read 7, both 4
+  first ten of a week        gross 0.54%, net +0.25%: development 77, read 17, both 13
+  first ten of a week        gross 0.73%, net +0.44%: development 90, read 28, both 25
+  first ten of a week        gross 0.18%, net -0.11%: development 35, read 3, both 1
+  first ten of a week        gross 0.27%, net -0.02%: development 50, read 4, both 3
+  first two of a day         gross 0.36%, net +0.07%: development 59, read 10, both 6
+  first two of a day         gross 0.54%, net +0.25%: development 78, read 17, both 14
+  first two of a day         gross 0.73%, net +0.44%: development 92, read 31, both 28
+  first two of a day         gross 0.18%, net -0.11%: development 36, read 3, both 1
+  first two of a day         gross 0.27%, net -0.02%: development 49, read 6, both 3

@@ -5,7 +5,7 @@
 **Sites (head and owner, 28 December 2026):** robots.txt and terms come before the first request to any site. Sites whose terms count use as consent may be read and their free data used; name the site in the notes. What they forbid to programs is not done; one refusal ends the site (Binance.US, Bitstamp); no accounts, keys, paywalls. Binance is the first source.
 At least 30 GB stay free on the laptop; tell the head before writing more than 5 GB.
 
-**Round `crypto-r02`, stage scouting (new lead, 29 December 2026).** Page `rounds/crypto-r02.md` holds the raw ideas. **Scouting finished, handed to the head.** Page with three counts, five cards (`cr_new_perp_short`, `cr_climax_short`, `cr_rise_turns`, `cr_perp_share`, `cr_dilution`), scout notes `crypto-r02_squeeze.md` and `crypto-r02_dilution.md`. Nobody runs. No figure of a rule exists. **Next: wait for the head's answer; then the plan of the approved card (stage testing), before any figure.** First cut there: years and single cases.
+**Round `crypto-r02`, stage testing.** Plan 1 (`prereg/cr_new_perp_short.md`, `config/research/cr_new_perp_short.yaml`, `newperp/names.py`, `names.csv`) written, attacked, repaired; chance to pass 43 of 100 at full size, 13 at half. Climax: no plan, advice to reject (`notes/crypto-r02_climax_arithmetic.md`). **Waits for the head:** does he want plan 1 with that chance? **If yes:** checker writes his readings of the plan, `rc-quant` builds `newperp/` on made-up markets, then freeze by the head, then step 1. **No result of the rule on real data before the freeze.** Nobody runs.
 
 Round `crypto-r01`: all tests are finished, 29 December 2026; closed by the head.
 Open for the head: entries (`entries/cr_fall_goes_on.yaml`), card to `tested`, strategy record (path `nl_results/center/crypto/falls/record_step1.parquet`, Sharpe 0.74), registry rows (`scripts/research/center/crypto/registry_rows_cr_fall_goes_on.csv`), index row of `coin_delistings.md`.
@@ -16,6 +16,7 @@ Frozen and running on: `coin_america_forward` (do not touch plan, settings, `for
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 29 Dec 2026, lead (r02): plan 1 written and repaired after the skeptic; climax stopped by arithmetic; report to the head.
 - 29 Dec 2026, lead (r02): memory searched, three counts, two scouts, five cards, report to the head.
 - 28 Dec 2026, lead: handbook, charter, plans, results, data sheets and code of `coin_premia` and `coin_neutral` read; twenty searches; page opened; members briefed.
 - 28 Dec 2026, lead: members reported; diagnosis of `America` run on days to 31 December 2024.

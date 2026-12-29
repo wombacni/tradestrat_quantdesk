@@ -1,0 +1,38 @@
+NEW PERPETUALS by year and kind
+ kind  known  new
+y               
+2021     34   15
+2022     14    7
+2023     58   36
+2024     34   90
+  hedged, all                                    n   288  deviation  29.6%  error alone 1.74%, by week 1.94%
+  hedged, known                                  n   140  deviation  30.2%  error alone 2.55%, by week 2.47%
+  hedged, new                                    n   148  deviation  29.2%  error alone 2.40%, by week 3.07%
+  plain, all                                     n   288  deviation  30.5%  error alone 1.80%, by week 1.94%
+  plain, known                                   n   140  deviation  31.1%  error alone 2.63%, by week 2.70%
+  plain, new                                     n   148  deviation  29.9%  error alone 2.46%, by week 2.80%
+  placebo, all                                   n   260  deviation  21.1%  error alone 1.31%, by week 1.46%
+  placebo, known                                 n   135  deviation  18.9%  error alone 1.63%, by week 1.80%
+  placebo, new                                   n   125  deviation  23.2%  error alone 2.08%, by week 2.32%
+  less_placebo, all                              n   260  deviation  35.8%  error alone 2.22%, by week 2.50%
+  less_placebo, known                            n   135  deviation  35.9%  error alone 3.09%, by week 3.19%
+  less_placebo, new                              n   125  deviation  35.9%  error alone 3.21%, by week 3.70%
+second comparison: a like day of an old coin found for 282 of 288 | the first full day's dollars, median 135,363,696
+  hedged, all, 2023 and 2024                     n   218  deviation  29.9%  error alone 2.02%, by week 2.35%
+
+CLIMAX by year {2021: 221, 2022: 458, 2023: 1116, 2024: 1127}
+  stop 25%, hedged                               n  2921  deviation  11.2%  error alone 0.21%, by week 0.32%
+  stop 25%, plain                                n  2921  deviation  12.3%  error alone 0.23%, by week 0.41%
+  first 10 a week                                n  1549  deviation  11.9%  error alone 0.30%, by week 0.33%
+     by year {2021: 206, 2022: 344, 2023: 504, 2024: 496}
+  first 2 a day                                  n  1655  deviation  11.5%  error alone 0.28%, by week 0.32%
+     by year {2021: 194, 2022: 328, 2023: 575, 2024: 559}
+  first 3 a day                                  n  2078  deviation  11.3%  error alone 0.25%, by week 0.29%
+     by year {2021: 211, 2022: 384, 2023: 757, 2024: 727}
+  cases a week: median 10.0 95 of 100 41.75 | weights of the map (at most ten a week): 1550 of 2922
+new perpetuals, charged half-spread at the fill: n 265, median 4.4, mean 5.1, 95 of 100 10.3 bp
+new perpetuals, gap of the hour of the fill (mean of twelve 5-minute bars): n 265, median 4.7, mean 5.3, 95 of 100 10.5 bp
+new perpetuals: buyers' orders within 1% of the price at the fill, 42 of 288 cases with a stored book: 5 of 100 60,177, median 141,274 dollars, least 48,359
+climax, charged half-spread at the fill: n 2922, median 2.3, mean 2.8, 95 of 100 6.6 bp
+climax, gap of the hour of the fill (mean of twelve 5-minute bars): n 2921, median 2.9, mean 3.3, 95 of 100 6.3 bp
+climax: buyers' orders within 1% of the price at the fill, 769 of 2922 cases with a stored book: 5 of 100 126,064, median 381,132 dollars, least 29,629
