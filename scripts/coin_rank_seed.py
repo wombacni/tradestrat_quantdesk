@@ -3,6 +3,10 @@ depot's own code, day by day, from the raw files as the archive had them.
 
     python scripts/coin_rank_seed.py days OUT FIRST LAST     day files <date>.npz
     python scripts/coin_rank_seed.py funding OUT MONTH ...   true funding of ended months
+    python scripts/coin_rank_seed.py premium TO TABLES FIRST LAST     premium index, by day
+    python scripts/coin_rank_seed.py estimate OUT TO FUNDING FIRST LAST     estimated funding into
+                                                             the day files of a month without a file
+    python scripts/coin_rank_seed.py lay OUT FOLDER MARKET   the folder of the private repository
 
 OUT must lie outside this repository: these are prices of Binance. Prints counts only.
 """
@@ -12,7 +16,7 @@ from __future__ import annotations
 import os
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -23,7 +27,7 @@ sys.path.insert(0, str(ROOT))
 from quantdesk.coin_demand import fetch as cd_fetch  # noqa: E402
 from quantdesk.coin_demand.tables import provisional  # noqa: E402
 from quantdesk.coin_rank import day as dy  # noqa: E402
-from quantdesk.coin_rank import months, pull  # noqa: E402
+from quantdesk.coin_rank import decide, months, pull, run, window  # noqa: E402
 from quantdesk.coin_rank.frozen import ca, vt  # noqa: E402
 
 STORE = Path(os.environ["QUANTDESK_STORE"])
@@ -71,10 +75,8 @@ def load(kind: str, paths: list[str]) -> dict:
 
 
 def one_symbol(job):
-    (market, symbol), paths, known, days, estimate = job
+    (market, symbol), paths, known, days = job
     got = {k: load(k, v) for k, v in paths.items()}
-    if estimate:
-        got["rates"] |= estimate_rates(symbol, estimate, known.get("every"))
     past, rows, after, nan = {}, [], [], np.full(dy.PAST, np.nan)
     for d in days:
         g = dy.Got(got.get("hour", {}).get(d), got.get("five", {}).get(d),
@@ -87,19 +89,6 @@ def one_symbol(job):
             past[n] = np.r_[past.get(n, nan)[1:], v]
     on = {d: got["five"].get(d) for d in days} if (market, symbol) == ("spot", "BTCUSDT") else None
     return market, symbol, rows, after, on
-
-
-def estimate_rates(symbol: str, folder: str, every: int | None) -> dict:
-    """The estimate from the premium index for the days of ``folder`` (<date>/<symbol>.zip or a
-    month's file <month>/<symbol>.zip)."""
-    out = {}
-    for p in sorted(Path(folder).glob(f"*/{symbol}.zip")):
-        f = cd_fetch.bars(p.read_bytes(), 5, traded=False)
-        for d, g in by_day(f, f.index).items():
-            grid = pd.date_range(d + pd.Timedelta(minutes=5), d + dy.DAY, freq="5min")
-            out[d] = provisional(g.reindex(grid),
-                                 every or pull.CFG["tables"]["new_every_hours"])
-    return out
 
 
 def known_before(first: pd.Timestamp) -> dict:
@@ -138,14 +127,10 @@ def known_before(first: pd.Timestamp) -> dict:
     return out
 
 
-def build(out: Path, first: pd.Timestamp, last: pd.Timestamp, estimate: str | None = None,
-          every: dict | None = None) -> None:
+def build(out: Path, first: pd.Timestamp, last: pd.Timestamp) -> None:
     began, days = time.time(), list(pd.date_range(first, last))
     known, have = known_before(first), files(first - dy.DAY, last)
-    for s, h in (every or {}).items():
-        if s in known["um"]:
-            known["um"][s]["every"] = h
-    jobs = [((m, s), have.get((m, s), {}), k, days, estimate if m == "um" else None)
+    jobs = [((m, s), have.get((m, s), {}), k, days)
             for m in known for s, k in known[m].items()
             if "left_out" not in k and (m, s) in have]
     rows = [{m: [] for m in known} for _ in days]
@@ -176,6 +161,77 @@ def funding(out: Path, month: str) -> None:
     print(f"{month}: {len(got)} contracts")
 
 
+# ------------------------------------------------------------- funding of a month without its file
+def premium(to: Path, tables: Path, first: pd.Timestamp, last: pd.Timestamp) -> None:
+    """The premium index of every contract that traded on a day, kept as it came."""
+    web = cd_fetch.Web(pull.CFG["fetch"]["archive_per_second"])
+    for d in pd.date_range(first, last):
+        t, folder = dy.read(tables, d), to / f"{d:%Y-%m-%d}"
+        folder.mkdir(parents=True, exist_ok=True)
+        names = [s for s in dict.fromkeys(n.split("/")[0] for n in t.names["um"])
+                 if s in t.known["um"] and not (folder / f"{s}.zip").exists()]
+
+        def one(s, d=d, folder=folder):
+            b = web.get(f"{pull.CFG['fetch']['archive']}/"
+                        f"{pull.key('um', 'premiumIndexKlines', s, '5m', d)}")
+            if b:
+                (folder / f"{s}.zip").write_bytes(b)
+            return b is not None
+        with ThreadPoolExecutor(pull.CFG["fetch"]["workers"]) as pool:
+            print(f"{d.date()}: {sum(pool.map(one, names))} of {len(names)}", flush=True)
+
+
+def estimate(out: Path, to: Path, funding: Path, first: pd.Timestamp, last: pd.Timestamp,
+             into: Path | None = None) -> None:
+    """The day files once more with the estimate of funding, as a live run would have had it."""
+    every = {}
+    for m in months.there(funding):
+        if m < f"{first:%Y-%m}":
+            month = months.read(funding, m)
+            every |= {s: int(e) for s, e in zip(month.symbols, month.every, strict=True) if e}
+    k, on = dy.FIELDS["um"].index("funding"), dy.FIELDS["um"].index("trades")
+    for d in pd.date_range(first, last):
+        t, n = dy.read(out, d), 0
+        grid = pd.date_range(d + pd.Timedelta(minutes=5), d + dy.DAY, freq="5min")
+        for i, name in enumerate(t.names["um"]):
+            s = name.split("/")[0]
+            f, x = to / f"{d:%Y-%m-%d}/{s}.zip", np.zeros(24, np.float32)
+            if f.exists():
+                got = provisional(cd_fetch.bars(f.read_bytes(), 5, traded=False).reindex(grid),
+                                  every.get(s, pull.CFG["tables"]["new_every_hours"]))
+                for h, r in got.items():
+                    x[h - 1] = r
+                n += 1
+            life = t.known["um"].get(s, {})
+            if life.get("name") == name and pd.Timestamp(life["first"]) > d:
+                x[: int(np.argmax(t.x["um"][on, i] > 0))] = 0
+            t.x["um"][k, i] = x
+            if s in t.known["um"]:
+                t.known["um"][s] |= {"premiumIndexKlines": f.exists()}
+        if into is None:
+            (out / f"{d:%Y-%m-%d}.npz").unlink()
+        dy.write(into or out, t)
+        print(f"{d.date()}: {n} contracts", flush=True)
+
+
+def lay(tables: Path, folder: Path, market: Path) -> None:
+    """``coin_rank/`` of the private repository: sums of the day files, the past year of the market
+    columns up to the first decision, the start. The day files to upload are those with a sum."""
+    first = decide.first_decision().normalize()
+    f = window.read_market(market)
+    for d in pd.date_range(f.index[-1], first - dy.DAY):
+        p = window.inputs(window.Window(tables, folder / "funding", d), f)
+        f = pd.concat([f, p.market])
+    window.write_market(folder / "market.csv", f.loc[first - pd.Timedelta(days=400):])
+    old = min(first - (window.CFG["tables"]["window_days"] + 5) * dy.DAY, first)
+    files = [tables / f"{d:%Y-%m-%d}.npz" for d in dy.days_there(tables) if d >= old]
+    (folder / "tables.csv").unlink(missing_ok=True)
+    run.sign(folder, files)
+    run.jdump(folder / "state.json", {"start": str(pull.CFG["start"])})
+    print(f"market columns to {f.index[-1]}; {len(files)} day files from {files[0].stem} to "
+          f"{files[-1].stem}, {sum(x.stat().st_size for x in files) / 1e6:.0f} MB")
+
+
 def outside(path: str) -> Path:
     p = Path(path).resolve()
     if p.is_relative_to(ROOT) or p.is_relative_to(STORE.parents[1] / "docs"):
@@ -184,12 +240,19 @@ def outside(path: str) -> Path:
 
 
 def main() -> None:
-    what, where = sys.argv[1], outside(sys.argv[2])
+    what, where, more = sys.argv[1], outside(sys.argv[2]), sys.argv[3:]
     if what == "days":
-        build(where, *(pd.Timestamp(x) for x in sys.argv[3:5]))
-    else:
-        for m in sys.argv[3:]:
+        build(where, *(pd.Timestamp(x) for x in more))
+    elif what == "funding":
+        for m in more:
             funding(where, m)
+    elif what == "premium":
+        premium(where, outside(more[0]), *(pd.Timestamp(x) for x in more[1:]))
+    elif what == "estimate":
+        estimate(where, outside(more[0]), outside(more[1]), *(pd.Timestamp(x) for x in more[2:4]),
+                 *(outside(x) for x in more[4:]))
+    elif what == "lay":
+        lay(where, *(outside(x) for x in more))
 
 
 if __name__ == "__main__":

@@ -226,6 +226,15 @@ def test_the_sum_of_every_day_file_stands_in_git(tmp_path, monkeypatch):
         run.trusted(folder, tables)
 
 
+def test_an_hour_in_which_many_contracts_are_silent_is_named():
+    a, b, k = a_day(START - DAY), a_day(START), dy.FIELDS["um"].index("trades")
+    b.x["um"][k, :19, 5] = 0
+    b.x["um"][k, :22, 7:9] = 0
+    b.x["um"][k, :25, 11] = 0
+    b.x["spot"][dy.FIELDS["spot"].index("trades"), :10, 11] = 0
+    assert dy.holes(b, a, 20) == ["2026-12-30T07", "2026-12-30T08"]
+
+
 def test_which_contracts_are_looked_at():
     now, bases = pd.Timestamp("2027-02-01"), {"XRP", "XRPB", "ADA", "ADAUP"}
     assert pull.judge("ADAUSDT", "spot", bases, now) is None

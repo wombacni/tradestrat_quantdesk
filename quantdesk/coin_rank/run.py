@@ -157,8 +157,25 @@ def same_past(state: dict, d: book.Depot, known: list[str]) -> None:
         n: float(u) for n, u in zip(names, units, strict=True) if u}}
 
 
-def compute(folder: Path, now: pd.Timestamp, stopped: str | None) -> dict:
+def holes(folder: Path, tables: Path) -> list[str]:
+    """Hours since the start in which 20 or more contracts were silent at once, by the day files
+    that are here. They are named, not filled (docs/COIN_RANK_DEPOT.md)."""
+    old, days = load(folder / "state.json"), dy.days_there(tables)
+    found = set(old.get("silent_hours", []))
+    seen = pd.Timestamp(old.get("silent_hours_to", f"{book.START - DAY:%Y-%m-%d}"))
+    least = frozen.v2.config()["read"]["hole"]["least_contracts"]
+    for d in (d for d in days if d > seen and d - DAY in days):
+        new = dy.holes(dy.read(tables, d), dy.read(tables, d - DAY), least)
+        if new:
+            log.warning("::warning::%d hours with %d or more silent contracts", len(new), least)
+        found |= set(new)
+    return sorted(found)
+
+
+def compute(folder: Path, now: pd.Timestamp, stopped: str | None, silent: tuple = ()) -> dict:
     state = load(folder / "state.json")
+    if silent:
+        state["silent_hours"], state["silent_hours_to"] = silent
     if state.get("start") != str(CFG["start"]):
         raise SystemExit("the start in the settings is not the one the depot was laid out for")
     d = book.work_out(folder)
@@ -235,7 +252,7 @@ def main(argv: list[str] | None = None) -> int:
     if stopped:
         print(f"::warning::no further decisions: {stopped}")
     print(f"days with prices kept: {keep_prices(a.folder, a.tables, last)}")
-    b = compute(a.folder, now, stopped)
+    b = compute(a.folder, now, stopped, (holes(a.folder, a.tables), f"{last:%Y-%m-%d}"))
     print(f"depot: {b['status']}" + (f", through {b['through']}, {len(b['positions'])} positions"
                                      if b["status"] == "running" else "")
           + f", {time.time() - began:.0f} s")

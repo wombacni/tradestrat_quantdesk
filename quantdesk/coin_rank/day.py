@@ -244,3 +244,24 @@ def past_spreads(folder: Path, day: pd.Timestamp) -> dict[str, dict[str, np.ndar
                 for n, v in zip(f[f"{m}_names"], f[f"{m}_hs_day"], strict=True):
                     out[m].setdefault(str(n), np.full(PAST, np.nan))[i] = v
     return out
+
+
+def holes(d: Day, before: Day, least: int) -> list[str]:
+    """Hours in which at least ``least`` perpetuals are silent that traded in the day before them,
+    while their coin trades on spot. The read fills such an hour from spot when the contracts trade
+    again later; on the day nobody knows that, so here it is only named."""
+    on = {}
+    for m in FIELDS:
+        have = [{n: t.x[m][FIELDS[m].index("trades"), i] > 0 for i, n in enumerate(t.names[m])}
+                for t in (before, d)]
+        on[m] = {n: np.r_[have[0].get(n, np.zeros(24, bool)), x] for n, x in have[1].items()}
+    spot = {}
+    for v in d.known["spot"].values():
+        if v.get("name") in on["spot"]:
+            spot[v["asset"]] = on["spot"][v["name"]]
+    count = np.zeros(24, dtype=int)
+    for v in d.known["um"].values():
+        x, y = on["um"].get(v.get("name")), spot.get(v.get("asset"))
+        if x is not None and y is not None:
+            count += [not x[24 + h] and x[h:24 + h].any() and y[24 + h] for h in range(24)]
+    return [f"{d.day + h * H:%Y-%m-%dT%H}" for h in np.flatnonzero(count >= least)]
