@@ -133,7 +133,7 @@ def crsp(x: pd.DataFrame, t: pd.DataFrame) -> None:
     o["crsp"], o["firms crsp"] = theirs, n
     o["firms here"] = r.groupby(level=1).count()
     o = o.loc["1998-02":"2021-12"]
-    print(f"\nC. AGAINST CRSP (French, portfolios formed on size): mean return of all shares with equal weight, a month")
+    print("\nC. AGAINST CRSP (French, portfolios formed on size): mean return of all shares with equal weight, a month")
     for a, b in (("1998", "2002"), ("2003", "2008"), ("2009", "2015"), ("2016", "2021")):
         q = o.loc[a:b]
         print(f"   {a} to {b}: correlation {q['all'].corr(q.crsp):.4f} (from 1 dollar {q['from 1 dollar'].corr(q.crsp):.4f}); mean gap a month "

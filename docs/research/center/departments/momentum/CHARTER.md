@@ -13,6 +13,8 @@
 
 ## Current direction
 
+**Round 3 (head, 29 December 2026): the bought data.** The rest is lifted: US prices from 1998 with the vanished companies are in the store (`docs/research/next-level/data/sharadar.md`). First a panel that can be trusted, then the frozen best three of the S&P 500 on it (standing rule: retest on better data), then one plan for concentrated momentum in smaller companies on 1999 to 2015, years this desk has never read there.
+
 **Owner's word, 28 December 2026 (goes before the points below):** he is looking for strategies with a high return. More swing is accepted if the return pays for it; swing alone is no reason to reject an idea.
 From round 2 on, the first card must be a rule that seeks a high return, stated in money a year with its largest loss beside the index. Measurements of risk alone come second.
 His paper books are not a subject of the department's research or criticism unless he asks.
