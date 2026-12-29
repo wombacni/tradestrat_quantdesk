@@ -16,6 +16,9 @@ terms_text: >
   copyrights in and to any content, code, data, or other materials" used through site or interface, and use gives no rights in them. That bars
   neither reading nor a private copy; it is one more reason why no row is ever published or passed on.
   Before the approval only the list of field names (schema) and robots.txt were asked of the endpoint, no row.
+condition_both_steps: >
+  Head, 29 December 2026, from section 4.1: nothing leaves the store. No row, no table by account and no chart of single accounts goes into the
+  repository or onto the site, only finished statistics over many accounts. Holds for step 1 and for step 2.
 limits_step_1: only days before 1 January 2026; no totals over an account's life, because they contain 2026; addresses replaced by running numbers in memory, the key is not kept
 size_gb: 0.05   # step 1; step 2 is sized from step 1, guess 2 to 4 raw, under 1 as Parquet
 needed_for: [ma_gmx_follow]
@@ -25,6 +28,11 @@ steps: >
   address begins with one fixed pair of hex digits, about 1 in 256 of all, all years. Only counts, sizes and scatter centred
   within each month are printed; no mean, no ranking against later results. Step 2, a request of its own decision: PositionChange
   of all accounts (opening, adding, closing, liquidation with price, size, gain, fees).
+step_1b_asked: >
+  Asked 29 December 2026, NOT approved yet. Step 1 sent 5 MB (658 accounts, 3,663 account-days, 17,859 position changes). It cannot say how much a
+  follower's book swings, how long positions are held and what following costs. Asked: PositionChange with market, side, size, price, type, for
+  1 in 32 of the accounts (eight pairs of digits), before 2026, about 45 MB, to be set against Binance hourly prices to the end of 2024 in the store. Printed: holding times, turnover,
+  coins, overlap, and the scatter of the book of RANDOMLY drawn busy accounts, centred within each month. No mean, no choice by past gain.
 point_in_time: every row carries the time of its block; the chain cannot be changed later. The index is rebuilt now and then, rules of the index may change
 dead_names: yes. Every account that ever traded on version 2 (from August 2023) is in, also those that lost everything
 second_source: the events of the same contracts on Arbitrum through the SQD Portal (another firm); prices against Binance bars in the store
