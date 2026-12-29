@@ -3,7 +3,7 @@
 # 10,000 dollars of its own, starts at once with the positions the rule would hold, new models every January by themselves.
 # The numbers of the rule are NOT here: they are read from config/research/ml_coin_week_rank_v2.yaml and its parents, frozen.
 
-start: "2026-12-30"            # 00:00 UTC: the last of the 42 decisions of the first purchase, bought at 01:00 UTC
+start: "2026-12-29"            # 00:00 UTC: the last of the 42 decisions of the first purchase, bought at 01:00 UTC
 name: "Coins ranked a week ahead"
 initial: 10000
 

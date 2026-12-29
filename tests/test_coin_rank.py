@@ -16,7 +16,17 @@ from quantdesk.coin_rank import book, decide, engine, frozen, months, pull, run,
 from quantdesk.coin_rank import day as dy
 from quantdesk.coin_rank.frozen import states, ve, we
 
-H, DAY, START = dy.H, dy.DAY, book.START
+H, DAY = dy.H, dy.DAY
+START = pd.Timestamp("2026-12-30")           # of these tests: two days before the models change
+
+
+@pytest.fixture(autouse=True, scope="module")
+def own_start():
+    """The tests run over the turn of the year, whatever day the settings name."""
+    with pytest.MonkeyPatch.context() as m:
+        m.setattr(book, "START", START)
+        m.setitem(run.CFG, "start", f"{START:%Y-%m-%d}")
+        yield
 R = frozen.rules()
 INPUTS = json.loads((frozen.MODELS / "week_rank_states/inputs.json").read_text())
 
