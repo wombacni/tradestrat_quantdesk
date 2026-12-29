@@ -26,7 +26,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  GH_TOKEN: ${{ github.token }}
   GH_REPO: ${{ github.repository }}
 
 jobs:
@@ -36,6 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main            # the newest state, also for a run that waited behind another or is run again
           path: private
           sparse-checkout: coin_rank
 
@@ -90,6 +90,7 @@ jobs:
         if: steps.look.outputs.go == 'true'
         working-directory: code
         env:
+          GH_TOKEN: ${{ github.token }}      # only the two steps that touch the release see it
           LAST: ${{ steps.look.outputs.last }}
         run: |
           mkdir -p "$RUNNER_TEMP/tables"
@@ -118,6 +119,8 @@ jobs:
       # first the files, then the commit that holds their sums: a file without a sum is made again
       - name: Keep the new day files
         if: steps.look.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           while read -r f; do
             [[ -n "$f" ]] || continue
