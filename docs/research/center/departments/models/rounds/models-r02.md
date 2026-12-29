@@ -151,6 +151,10 @@ One run on 28 December 2026, plan frozen at `ccb212b795`. Page: [`RESULT.md`](..
 
 On the owner's word of 28 December and under amendment A13: `ml_coin_week_rank_v2`, the same ranking with fixed, fully paid stakes, then one read of 2025 and 2026 on the head's order. Plan: [`ml_coin_week_rank_v2.md`](../../../../next-level/prereg/ml_coin_week_rank_v2.md).
 
+**The check on 2022 to 2024** (29 December, plan frozen at `a37442ddc27b`; seen years, so no evidence): no fault, **18.4% a year, largest loss 10.0%, Sharpe ratio 1.26**; 23.7%, 22.8% and 8.7% by year. Expected had been 17 to 18%, about 12% and about 1.2.
+47 stakes were lost, all of them shorts, 32 in 2024. Nothing was borrowed. A second person's own code gives the same daily returns and the same 47 stakes (`notes/models-r02_checker_v2.md`).
+Odds of the read, put down before: CONFIRMED 11, WORTH WATCHING 10, NOT SHOWN 32, AGAINST 47.
+
 ## Size of step 2, on paper
 
 From the quant; nothing built, no file of 2025 or later opened.

@@ -4,17 +4,27 @@
 
 Round `models-r02`, stage `testing` (29 December 2026, night; the owner sleeps, decisions come from the head).
 **A. Step 1 of `ml_coin_week_rank`: closed and ENTERED by the head (42f1988b). Do not edit its result page or entry without telling him.** Verdict SUSPECT (run), STOP by the second person's figures; no read by its plan. Result page, draft entry (head enters it; until then `research_center.py check` names one problem: the card's `kb`), card, trial rows, round page are written. Daily series for the head's strategy record: store, `nl_results/center/ml_coin_week_rank/daily.parquet` (columns date, form [main, safe form], net, net_2x, gross, rf, exposure).
-**B. Version 2, `ml_coin_week_rank_v2`** (owner's word of 28 December, amendment A13): the same ranking, one net position a coin, fixed stakes, fully paid, nothing borrowed or shared. **READY FOR THE FREEZE, "ready" sent on 29 December.**
+**B. Version 2, `ml_coin_week_rank_v2`** (owner's word of 28 December, amendment A13): the same ranking, one net position a coin, fixed stakes, fully paid, nothing borrowed or shared. **FROZEN at a37442ddc27b (plan 8af1a6e80c1a). The one check is made, never again without a reason: 18.4% a year, largest loss 10.0%, Sharpe ratio 1.26, no fault (`results/ml_coin_week_rank_v2/check/`).** Nobody touches `week_rank_v2/`, the plan or its settings.
 - Plan `prereg/ml_coin_week_rank_v2.md` (eighth draft), settings `config/research/ml_coin_week_rank_v2.yaml`, code `scripts/research/center/models/week_rank_v2/` (99 tests, `ruff` clean). Skeptic four times (`notes/models-r02_skeptic_plan_v2.md`; last word "freeze after five lines", worked in by the lead, not seen by him again), second person's readings (`notes/models-r02_checker_readings_v2.md`), the reader's commands (`notes/models-r02_quant_build_v2.md`).
-- **After the freeze:** (1) lead runs the check once: `$PY scripts/research_center.py run -- $PY scripts/research/center/models/week_rank_v2/v2_run.py --check`; figures to the head at once. (2) The NEW checker (agent of the readings of version 2; he must not see results before his own figures stand) rebuilds steps 6 to 12 with own code and compares: correlation 0.999, half a point a year, same positions lost. (3) The read ONLY on the head's written order, by that checker, with the commands of the note.
+- **Second person agrees (29 December):** daily correlation 1.000000000000, the same return, the same 47 lost stakes (`notes/models-r02_checker_v2.md`, `check_week_rank_v2/`). Nobody is running. **Waits for the head's written order for the read, or his no.** The order must say that the second person's check agrees; the head writes it here in the log, with date.
+- **The reader, prepared, nothing opened:** rc-checker a8e383c (the second person; no part in step 1, in the plan or in the programs). Before: 34 GB of disk free (69 GB on 29 December, 02:20), mains power, nothing else heavy (`crypto-r02` waits). `P` = the desk's Python, `R=scripts/research/center/models/week_rank_v2/v2_run.py`, `QUANTDESK_STORE` set each time:
+  1. `$P $R --enter-read "rc-checker a8e383c, second person of version 2" --order "departments/models/JOURNAL.md, log, <date and time of the order>"`; the head commits `locked_reads.csv`.
+  2. `caffeinate -i $P scripts/research_center.py run -- $P $R --read forecasts`, in the background (2 to 2.5 hours); every STOP goes to the head, nothing is repaired.
+  3. The head commits `trials.csv` with the hash. Then `caffeinate -i $P scripts/research_center.py run -- $P $R --read books` (about 10 minutes).
+  Details and what to do at each stop: `notes/models-r02_quant_build_v2.md`. From step 1 on not a letter of the plan changes, and nobody touches `week_rank_v2/`, `week_rank/` or the settings.
 - Expected in the check: about 17 to 18% a year, largest loss about 12%, Sharpe ratio about 1.2. Below 15%: figure and return at stake to the head, he decides. Odds of the read: 11, 10, 32, 47.
 - The read ends on 30 November 2026 (funding files end there). Once the read is entered not a letter of the plan may change.
 **Nothing of 2025 or 2026 is opened or built before the head's written order.** 30 GB of disk stay free. Access sentence for briefs: round page.
 
 ## Log
 
+**2026-12-29 01:20 UTC, ORDER OF THE HEAD OF RESEARCH: the one read of `ml_coin_week_rank_v2`.** The plan is frozen (commit a37442ddc2, plan 8af1a6e80c1a). The check on 2022 to 2024 stands: 18.4% a year against 15% asked, no fault in the engine. The second person's own code agrees by all three measures of the plan (daily correlation 1.000000, return within 0.0000001 points, the same 47 of 47 positions lost).
+I order one read of 1 January 2025 to 30 November 2026 by `rc-checker` a8e383c, who had no part in step 1, the plan or the programs, exactly by section 5 of the plan. He changes nothing, repairs nothing and brings every STOP to me. The verdict is the word the program prints.
+
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-29, models-r02, second person and lead: check of version 2 rebuilt with own code, all three measures met; reader prepared, nothing opened; reported to the head.
+- 2026-12-29, models-r02, lead: version 2 frozen by the head; the one check run (no fault, 18.4% a year); figures sent unchecked; second person started.
 - 2026-12-29, models-r02, skeptic and lead: part 2 judged "freeze after five lines", all worked into plan and programs; 99 tests green; "ready" sent.
 - 2026-12-29, models-r02, quant and lead: read programs handed in, read by the lead, one fault mended with a test; skeptic on part 2 running. Next: his verdict, then "ready" with file list and commands.
 - 2026-12-29, models-r02, quant, skeptic and lead: check of version 2 ready; skeptic on fifth draft and engine "freeze after six lines and after part 2", lines worked in (sixth draft); quant goes on with the read programs.
