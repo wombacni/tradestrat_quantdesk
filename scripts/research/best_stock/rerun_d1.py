@@ -7,7 +7,7 @@ Plan (frozen): docs/research/next-level/prereg/best_stock_d1.md. Settings: confi
     P="python scripts/research_center.py run -- python scripts/research/best_stock/rerun_d1.py --work <scratch>"
     $P check 1 ... $P check 7        section 7 of the plan, each on its own
     $P old                           B and B mended against the record (A)
-    $P new --released <commit>       C and C cut, once; refuses unless the head's commit, the plan and the data are the ones named
+    $P new --released <commit>       C and C cut, once; refuses unless the head has entered this commit in prereg/released.csv, and code, plan and data are the ones named
 
 Path C on real prices is closed until then: `load_new` hands out a place that refuses every return. Only statistics are printed.
 """
@@ -436,6 +436,16 @@ def doubtful(c: Place) -> int:
     return bad
 
 
+def turned(got: dict, k: str) -> list[str]:
+    """Spans in which C's lead over SPY in figure `k` has another sign at the half spread of the time than at the deciding cost."""
+    a, b = ({n: got["C", n, "record", c] for n in CFG["spans"]} for c in (RATE, "period"))
+    return [n for n in CFG["spans"] if np.sign(a[n][k] - a[n][f"SPY {k}"]) != np.sign(b[n][k] - b[n][f"SPY {k}"])]
+
+
+BESIDE = ("Beside the word: with an error of 4.2 points a year, -1.0 or lower comes in 41 of 100 cases without any flattery, and 'flattered' in 2, 4, 7, 11, 15 of 100 at a true 0, -1, -2, -3, -4. "
+          "The other side: when 2 points were flattered, 'no sign of flattery' or better comes in 41 of 100 cases, -1.0 or lower in 59.")
+
+
 # ---------------------------------------------------------------- all tables of `new`
 def report(b: Place, bm: Place, c: Place, cut: Place, later: dict, reg: Register, extra=None) -> dict:
     """Everything the plan lists for C. The words and the conditions come from unrounded figures."""
@@ -446,8 +456,8 @@ def report(b: Place, bm: Place, c: Place, cut: Place, later: dict, reg: Register
     beside = [cells(n, p.name, "record", "5 bp", figures(span(p.record(), n), p.spy, p.rf)) for n in old for p in (b, bm)]
     print("\nB and B mended beside them (register rows of `old`)")
     show(HEAD, beside)
-    turned = [n for n in every if (got["C", n, "record", five]["return"] > got["C", n, "record", five]["SPY return"]) != (got["C", n, "record", "period"]["return"] > got["C", n, "record", "period"]["SPY return"])]
-    print("Spans in which the half spread of the time turns the sign of the lead over SPY:", turned or "none")
+    for k, text in (("return", "in return a year"), ("sharpe", "in Sharpe ratio, on which P4 and P5 rest")):
+        print(f"Spans in which the half spread of the time turns the sign of the lead over SPY {text}:", turned(got, k) or "none")
     gap = pd.concat([c.spy, b.spy], axis=1).loc["2001-06-04":].dropna()
     print(f"SPY of the two sources from June 2001: largest daily gap {pct((gap.iloc[:, 0] - gap.iloc[:, 1]).abs().max(), 3)} points, return a year {pct(figures(gap.iloc[:, 0], c.spy, c.rf)['return'], 3)} and {pct(figures(gap.iloc[:, 1], c.spy, c.rf)['return'], 3)}")
 
@@ -457,7 +467,7 @@ def report(b: Place, bm: Place, c: Place, cut: Place, later: dict, reg: Register
     says = word(e["d"], e["lo"], e["hi"])
     step = CFG["words"]["step"]
     print(f"\n**d = {pct(e['d'], 2)} points a year ({pct(e['lo'], 2)} to {pct(e['hi'], 2)}): {says}.** The claim that the figure was flattered is {'falsified' if e['lo'] > -step else 'not falsified'} (whole interval above {pct(-step)}: {'yes' if e['lo'] > -step else 'no'}).")
-    print("Beside the word: with an error of 4.2 points a year, -1.0 or lower comes in 41 of 100 cases without any flattery, and 'flattered' in 2, 4, 7, 11, 15 of 100 at a true 0, -1, -2, -3, -4.")
+    print(BESIDE)
     p4, p5 = (got["C", CFG["roles"][k], "record", five] for k in ("P4", "P5"))
     ok = conditions(p4, p5, later)
     print("\n## Conditions of Passed, C, record form, 5 bp")
@@ -485,7 +495,8 @@ def report(b: Place, bm: Place, c: Place, cut: Place, later: dict, reg: Register
         lead = (np.log1p(x) - np.log1p(c.spy.reindex(x.index))).groupby(x.index.year).sum()
         z = x[x.index.year != lead.idxmax()]
         f, g = figures(x, c.spy, c.rf), figures(z, c.spy, c.rf)
-        reg.figure(c, f"{y} to {END.year}", "record", RATE, f)
+        if f"{y} to {END.year}" not in CFG["spans"]:                               # 2015 to 2021 has its row in the big table
+            reg.figure(c, f"{y} to {END.year}", "record", RATE, f)
         reg.figure(c, f"{y} to {END.year} without {lead.idxmax()}", "record", RATE, g)
         body.append([y, pct(f["return"]), pct(f["SPY return"]), f"{f['sharpe']:.2f}", f"{f['SPY sharpe']:.2f}", int(lead.idxmax()), pct(g["return"]), pct(g["SPY return"]), f"{g['sharpe']:.2f}", f"{g['SPY sharpe']:.2f}"])
     show(["First year", "C", "SPY", "Sharpe ratio", "SPY", "without", "C", "SPY", "Sharpe ratio", "SPY"], body)
@@ -856,52 +867,74 @@ def old(work: Path) -> bool:
 
 
 # ---------------------------------------------------------------- the lock before C
-def released(commit: str | None, root: Path = ROOT) -> str:
-    """The head's commit: every file of the run must equal it, the plan must be the frozen one. Raises SystemExit otherwise."""
+def released(commit: str | None, root: Path | None = None) -> str:
+    """The head's word. All of it must hold, else SystemExit: the commit is on this branch; the committed table CFG["released"] names it for this id in its
+    latest row (a save is no release, and a line that is not committed is none); every file of the run equals it; the plan is the frozen one."""
+    root = root or ROOT
     if not commit:
         raise SystemExit("REFUSED: path C is closed. It needs --released with the commit the head has released.")
 
     def git(*a: str) -> subprocess.CompletedProcess:
         return subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True)
 
-    full = git("rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}")
-    if full.returncode or len(commit) < 7:
+    def full(c: str) -> str:
+        x = git("rev-parse", "--verify", "--quiet", f"{c}^{{commit}}")
+        return x.stdout.strip() if len(c) >= 7 and x.returncode == 0 else ""
+
+    want = full(commit)
+    if not want:
         raise SystemExit(f"REFUSED: {commit!r} is no commit of this repository (at least seven characters).")
-    if git("merge-base", "--is-ancestor", full.stdout.strip(), "HEAD").returncode:
+    if git("merge-base", "--is-ancestor", want, "HEAD").returncode:
         raise SystemExit("REFUSED: the released commit is not part of the branch that is checked out.")
+    marks = git("show", f"HEAD:{CFG['released']}")
+    rows = [r for r in csv.DictReader(marks.stdout.splitlines()) if r.get("id") == CFG["id"]] if marks.returncode == 0 else []
+    if not rows or not (rows[-1].get("by") or "").strip() or full(rows[-1].get("commit") or "") != want:
+        raise SystemExit(f"REFUSED: the head has not released {want[:12]}: no such line for {CFG['id']} in the committed {CFG['released']}.")
     for f in CFG["code"]:
-        there, here = git("rev-parse", "--verify", "--quiet", f"{commit}:{f}"), git("hash-object", f)
+        there, here = git("rev-parse", "--verify", "--quiet", f"{want}:{f}"), git("hash-object", f)
         if there.returncode or here.returncode or there.stdout != here.stdout:
-            raise SystemExit(f"REFUSED: {f} differs from the released commit {commit[:12]}, or is not in it.")
+            raise SystemExit(f"REFUSED: {f} differs from the released commit {want[:12]}, or is not in it.")
     from bench import prereg
 
-    pre, row = prereg.require_frozen(CFG["id"])
+    try:
+        pre, row = prereg.require_frozen(CFG["id"])
+    except prereg.PreregError as exc:
+        raise SystemExit(f"REFUSED: {exc}") from exc
     if pre.sha256 != CFG["plan_sha256"] or row["sha256"] != CFG["plan_sha256"]:
         raise SystemExit("REFUSED: the frozen plan is not the one named in the settings.")
-    return full.stdout.strip()
+    return want
+
+
+def labels() -> tuple:
+    """What the tables of C need beside prices: the symbol of a line and the table of endings."""
+    import panel
+
+    sym = pd.read_parquet(panel.store() / "panel/lines.parquet").set_index("sec").symbol
+    return lambda n: str(sym.loc[int(n)]), pd.read_parquet(panel.store() / "panel/ends.parquet")
 
 
 def new(work: Path, commit: str | None) -> bool:
     head = released(commit)
-    versions()
     out = store() / CFG["folders"]["new"]
+    if (out / "finished.json").exists():
+        raise SystemExit(f"REFUSED: {out} holds a finished run. Path C is opened once.")
     if out.exists():
-        raise SystemExit(f"REFUSED: {out} exists, path C was opened before. It is opened once.")
-    import panel
-
+        raise SystemExit(f"REFUSED: {out} exists: path C was opened and did not finish. The head decides.")
+    versions()
     b, bm = load_old()
     c = load_new(released=True)
-    if (bad := doubtful(c)) or sum(map(len, picks(c.mk).values())) != CFG["checks"]["endings"]["picks"]:
-        raise SystemExit(f"STOPPED: {bad} picks with a doubtful day, or other picks than counted. No return was computed.")
-    out.mkdir(parents=True)
     cut = cut_to(c, b)
-    ends = pd.read_parquet(panel.store() / "panel/ends.parquet")
-    sym = pd.read_parquet(panel.store() / "panel/lines.parquet").set_index("sec").symbol
+    bad = doubtful(c), doubtful(cut)                                              # section 3.5 of the plan, for both paths, before any return
+    if any(bad) or sum(map(len, picks(c.mk).values())) != CFG["checks"]["endings"]["picks"]:
+        raise SystemExit(f"STOPPED: picks with a doubtful day, C {bad[0]}, C cut {bad[1]}, or other picks than counted. No return was computed.")
+    symbol, ends = labels()
+    out.mkdir(parents=True)                                                       # from here on C counts as opened
     reg = Register(work / "rows.csv", CFG["plan_sha256"])
     print(f"# best_stock_d1, path C, code {head[:12]}, plan {CFG['plan_sha256'][:12]}, panel {CFG['panel']['meta_sha256_12']}")
-    res = report(b, bm, c, cut, recorded()["later"], reg, {"symbol": lambda n: str(sym.loc[int(n)]), "other_table": other_table(ends)})
     pd.DataFrame({"C": c.record(), "C 10 bp": c.record(CFG["costs"]["side"][1]), "C cut": cut.record(), "SPY": c.spy.reindex(c.record().index), "bill": c.rf.reindex(c.record().index)}).to_parquet(out / "new_daily.parquet")
+    res = report(b, bm, c, cut, recorded()["later"], reg, {"symbol": symbol, "other_table": other_table(ends)})
     (work / "new.json").write_text(json.dumps(res | {"code": head}, indent=1, default=str))
+    (out / "finished.json").write_text(json.dumps({"code": head, "plan": CFG["plan_sha256"], "rows": res["rows"]}))
     return True
 
 

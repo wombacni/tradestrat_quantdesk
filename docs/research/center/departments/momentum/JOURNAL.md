@@ -2,35 +2,31 @@
 
 ## Resume here
 
-**Saved 29 December 2026, 19:12, for ANOTHER SESSION. Stage `testing` of `best_stock_d1` (FROZEN, plan 4d9c89a79cb0, commit 9134ee0812; P5 judged by January 1999 to May 2001 alone). `mo_small_leaders` rejected at the count. No member goes on; all agents of the old session are out of reach, start new ones.**
+**29 December 2026, 19:25. Stage `testing` of `best_stock_d1` (FROZEN, plan 4d9c89a79cb0, commit 9134ee0812; P5 judged by January 1999 to May 2001 alone). This session goes on with the round; the other session only starts other teams. `mo_small_leaders` rejected at the count.**
 
-**PATH C AND C CUT WERE NOT RUN on real prices, in no form.** Nobody knows a return of the rule on the new data. They stay closed until the head has read and committed the code and given his word.
+**Step 1 is finished and handed to the head. PATH C AND C CUT WERE NOT RUN on real prices, in no form. STOP until his word.** Nothing runs.
 
-| File of the rerun | State |
+| File | State |
 |---|---|
-| `config/research/best_stock_d1.yaml` | written, in the save commit 3a300452, **which is no release of path C** |
-| `scripts/research/best_stock/rerun_d1.py` (`check 1` to `7`, `old`, `new --released <commit>`) | written, in the save commit 3a300452, **which is no release of path C**. Read by the lead to about line 385 (loaders, C cut, figures, words, conditions): no fault found. **Not yet read:** register, reports, the refusal of `new`, checks |
-| `tests/test_best_stock_d1.py` | **does NOT exist**, to be written; the refusal of `new` was never tried |
-| `notes/momentum-r03_rerun.md` | complete to this point, with the readings chosen and two checks that failed first and why (check 1: an extra demand of the quant's own, 1.7e-9 against 1e-9, was taken out; the head should look at it) |
-| Logs, `old.json`, `rows.csv` (24 rows, for the head to enter in `registry.csv`) | `data/store/nl_results/best_stock_d1/logs/`, daily series of B beside it |
+| `scripts/research/best_stock/rerun_d1.py` | final, sha256 31f083f2afd5, read in full by the lead |
+| `config/research/best_stock_d1.yaml` | final, 3a2887e10bbf |
+| `tests/test_best_stock_d1.py` | 29 tests, green without a store, 1a9bb076cbbd |
+| `notes/momentum-r03_rerun.md` | complete: lock, checks, B against A, readings |
+| Logs, `rows.csv` (24 rows, for the head to enter in `registry.csv`), daily series of B | store `nl_results/best_stock_d1/` |
 
-**The seven checks, all PASSED:** (1) loader against B's code on one made-up market: gap 3e-16, 99 planted endings of -55% booked in full. (2) 54 known payments and 1 missing among 849 picks, gap 0. (3) 1,000 markets without order: d +0.04 point on average, -1.0 or lower in 40 of 100 (table 41), "flattered" 2.9 (table 2). (4) 400 markets with a planted loss: "flattered" in 67 of 100 (needed 60).
-(5) destroyed days change no choice: 0 of 283 month ends on the panel. (6) 849 of 849 picks, hash, first days. (7) whole path on made-up prices; the figures in its log mean nothing. 127 register rows in all, limit 130. **After the checks the script was changed once more** (the reader now stops at a day after 2021), so the checks are to be run again on the final code; each takes under a minute.
+All uncommitted. If a byte of script or settings changes, tests, checks and `old` run again. **All seven checks passed on this code; B repeats A exactly** (5,179 of 5,179 days).
 
-**B repeats A exactly:** 5,179 of 5,179 days alike with the saved record. Record form, 5 bp:
-
-| | B | B mended | SPY |
+| Record form, 5 bp: a year; Sharpe ratio; largest loss | B | B mended | SPY |
 |---|---|---|---|
-| June 2001 to 2014, a year; Sharpe ratio; largest loss | 12.16%; 0.473; -71.5% | **12.99%**; 0.497; -71.5% | 5.66%; 0.301; -55.2% |
+| June 2001 to 2014 | 12.16%; 0.473; -71.5% | **12.99%**; 0.497; -71.5% | 5.66%; 0.301; -55.2% |
 | June 2001 to 2021 | 14.77%; 0.560; -71.5% | 15.33%; 0.577; -71.5% | 8.70%; 0.464; -55.2% |
 
-So d of the plan is C less 12.99% (not less the printed 12.2%). The mended days are worth 0.83 point, not the "about 1.0" of the plan, which came from the depot form (1.04). The plan's text stays.
+d of the plan is C less 12.99%. The mended days are worth 0.83 point, not the "about 1.0" of the plan (that came from the depot form, 1.04).
 
 **Next, exactly:**
-1. New `rc-quant`: finish the test file (loader, text keys, planted ending, refusal of `new`, edges of the words, first days), run the tests, ruff and the seven checks and `old` once more on the final code, complete the note.
-2. New lead reads the rest of the script and reports to the head: checks, B against A, files. **STOP there.**
-3. The head reads, commits, freezes the code commit and gives his word. Only then `new --released <commit>`, once.
-4. `rc-checker` recomputes from the plan with own code, `rc-skeptic` attacks the result; then result page, entry, `passed.yaml` by the head.
+1. The head reads and commits the code, then in a SECOND commit the line `best_stock_d1,<that commit>,<time>,head` in `next-level/prereg/released.csv` (columns `id,commit,time,by`). Without it `new` refuses; the save commit 3a300452 is refused.
+2. After his word: `new --released <commit>` once, under `research_center.py run --`. It stops before any return if a pick of C or C cut falls on a doubtful day.
+3. `rc-checker` recomputes from the plan with own code (not reading the script first), `rc-skeptic` attacks the result; then result page, entry, and by the head `passed.yaml` and the record.
 
 **Third start, 29 December 2026 (night): stage `scouting` finished, handed in.** Nothing runs, no return computed. Checker: repaired panel agrees on every row (so it is released by the head's word). Draft plan `next-level/prereg/best_stock_d1.md` written, attacked (`notes/momentum-r03_skeptic_plan.md`), repaired, front matter valid. Card `ideas/mo_small_leaders.yaml` with the advice not to test. Round page complete.
 **Next, exactly:** the head decides P5 (lead proposes (b), the 29 new months alone), freezes the plan and pushes; then rc-quant writes `config/research/best_stock_d1.yaml` and `scripts/research/best_stock/rerun_d1.py`, runs the seven checks of section 7, then B and B mended against A, report to the lead, then C once; rc-skeptic on the result, rc-checker recomputes from the text. Everything below is the state of the second save and history.
@@ -92,6 +88,8 @@ Nothing. All members have handed in. No return of any rule was computed.
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-29 19:25, lead of r03: rerun ready for the head: lock, 29 tests, seven checks on the final code, B repeats A; C not run.
+- 2026-12-29 19:20, quant (momentum-r03): rerun_d1 final: lock with the head's mark, tests, seven checks passed, B repeats A. Path C not run. Hashes and next step in `notes/momentum-r03_rerun.md`.
 - 2026-12-29 19:12, lead of r03: SAVE for another session. Rerun: code written, seven checks passed, B repeats A exactly; C not run; test file and note open.
 - 2026-12-29 night, lead of r03: panel compared again (agrees), plan of the rerun drafted, attacked and repaired, card and round page written; handed in.
 - 2026-12-29, quant (momentum-r03): `r03_count_rerun.py` repeated on the repaired panel, no figure moved; section 5 added to `notes/momentum-r03_count_rerun.md` (errors of C less B from the half years before each month end: 4.2 to 5.3 points a year for June 2001 to 2014). No later return of a pick computed.

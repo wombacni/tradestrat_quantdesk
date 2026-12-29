@@ -43,6 +43,7 @@ datasets:
   C cut: "as best_stock_d1_new, only the member months the old source could rank [panel meta.json 38930961ddc7] [daily@705ab3f5] [us_stocks_delisted@720612c3] [us_panel@0d9b2563]; T-bill [rates@31550498]"
 rows_at_most: 130
 folders: {old: nl_results/best_stock_d1, new: ext/sharadar/results/best_stock_d1}
+released: docs/research/next-level/prereg/released.csv         # the head's own mark (id, commit, time, by); only a committed line counts, the latest of this id
 code:                                    # `new` runs only if every one of these files equals the released commit
   - scripts/research/best_stock/rerun_d1.py
   - scripts/research/best_stock/run.py

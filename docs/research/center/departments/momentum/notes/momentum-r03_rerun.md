@@ -1,39 +1,49 @@
 # momentum-r03: the rerun best_stock_d1, checks and path B
 
-Quant, 29 December 2026, 19:15. **SAVE in the middle of the work. Path C and C cut were NOT run on real prices, in any form.** On the panel only picks, marks and the one booked step of an ending were read (checks 2, 5, 6).
-Nothing runs. Code and settings as they stand were committed by the coordinating side as a save (3a300452); that is no release of path C, and I committed nothing. Plan: `next-level/prereg/best_stock_d1.md` (4d9c89a79cb0), panel 38930961ddc7.
+Quant, 29 December 2026. **Ready for the head's reading. Path C and C cut were NOT run on real prices, in any form,** not as a count either (C cut). On the panel only C's picks, their marks and the one booked step of an ending were read (checks 2, 5, 6).
+I committed nothing. Plan: `next-level/prereg/best_stock_d1.md` (4d9c89a79cb0), panel 38930961ddc7.
 
-## State of the files
+## Final state
 
-| File | State |
+All runs below: 29 December 2026, 19:17:16 to 19:18:42 CET, on exactly these files (hashes equal before and after):
+
+| File | sha256 |
 |---|---|
-| `config/research/best_stock_d1.yaml` | written, used by every run below |
-| `scripts/research/best_stock/rerun_d1.py` | written, ruff clean; commands `check 1..7`, `old`, `new --released <commit>` |
-| `tests/test_best_stock_d1.py` | **DOES NOT EXIST.** Still to write: loader, text keys, planted ending, refusal of `new`, words and conditions at their edges, first day of each span. Must run without the store (`run.py` asks for `QUANTDESK_STORE` on import) |
-| Refusal of `new` | written (`released`, `Place.open`), **never tried** |
-| `new` on made-up prices | runs to the last table (check 7) |
+| `scripts/research/best_stock/rerun_d1.py` | 31f083f2afd547bbc644202bbbb8296976fb710b708c1f69b206e75e01bfdf04 |
+| `config/research/best_stock_d1.yaml` | 3a2887e10bbff574e9a02e70fc493648007edae747c8d4786772722e9e0f7a7a |
+| `tests/test_best_stock_d1.py` | 1a9bb076cbbd536ad4d76042c98524e36ddb5ea3b2758c15868a4cd4ffde10a8 |
 
-Logs, statistics only: store `nl_results/best_stock_d1/logs/` (`check1..7.log`, `old.log`, `old.json`). Register rows of `old`, 24: store `nl_results/best_stock_d1/rows.csv`, **not entered in registry.csv** (the head decides). Daily series of B: `nl_results/best_stock_d1/old_daily.parquet`. The tables in `check7.log` are MADE-UP prices, no figure there means anything.
+29 tests green without a store (made-up data, 15 s); ruff clean. **If a byte of script or settings changes, everything runs again.**
+Logs, statistics only: store `nl_results/best_stock_d1/logs/`. Register rows of `old`: `nl_results/best_stock_d1/rows.csv`, 24, no doubles, **not entered in registry.csv** (the head decides). Daily series of B: `old_daily.parquet` there. The tables in `check7.log` are MADE-UP prices.
 
-## The seven checks
+## The lock before C
+
+`new --released <commit>` goes on only if all of this holds:
+1. The commit is on the checked-out branch.
+2. **The head's own mark:** the committed `docs/research/next-level/prereg/released.csv` (columns `id,commit,time,by`) names this commit for `best_stock_d1` in its latest row of that id. A line that is not committed does not count. **The file does not exist; I did not create it.** The commit column of `frozen.csv` cannot serve: it names the commit of the plan, made before the code.
+3. Every file under `code` in the settings equals that commit; the frozen plan is the one named.
+4. No earlier run: a finished one is refused, and one that broke off too (then the head decides).
+Then, before the result folder is made and before any return: data versions, panel hash, 849 picks, and no doubtful day at the picks of **C and of C cut** (section 3.5).
+
+Tried in the real folder, with an empty store: no commit, the save 3a300452, the present HEAD, an unknown commit: all refused. The tests do the same in a repository of their own and run `new` to its last file on made-up prices. The lock cannot tell who wrote the line; it guards against a slip, not against intent.
+**To release:** commit the code, then commit the line `best_stock_d1,<that commit>,<time>,head` in a second commit.
+
+## The seven checks, final code
 
 | | Result | Figure |
 |---|---|---|
-| 1 | passed | largest daily gap to B's code 3.0e-16 (allowed 1e-9); 99 planted endings of -55% booked in full, 28 of them in held picks |
+| 1 | passed | largest daily gap to B's code 3.0e-16 (allowed 1e-9); 99 planted endings of -55% booked in full, 28 of them in held picks. Beside it: 1.7e-9 with returns stored short |
 | 2 | passed | 849 picks, 54 known payments, 1 missing, no other reason; largest gap to `ends.parquet` 0 |
 | 3 | passed | 1,000 markets: d +0.04 points on average (allowed 0.5); -1.0 or lower in 40.2 of 100 (table 41); "flattered" in 2.9 (table 2); allowed 4 either way |
 | 4 | passed | 400 markets: "flattered" in 67.2 of 100 (needed 60) |
 | 5 | passed | no choice moved: made-up 0 of 283 and 0 of 24 through the loader, panel 0 of 283 |
 | 6 | passed | 849 of 849 picks as counted, no doubtful day; first days C 5 January 1999, C cut and B 4 June 2001 |
-| 7 | passed | whole path in 28 s; 103 register rows and 24 of `old` = 127 (at most 130) |
+| 7 | passed | whole path in 29 s; 102 register rows and 24 of `old` = 126 (at most 130) |
 
-**Not one of them was run by the code exactly as it stands.** After all of them `_until` was changed (reads the date column whatever the file calls its index, stops at a day after 2021); checks 2, 5 and 6 read SPY through it. Checks 3 and 4 are older still: they ran before `picks`, `report` and the made-up market of checks 1, 5 and 7 were mended; their own function `one_market` was not touched. Only `old` ran on the present code. **Repeat all seven (about 2 minutes together).**
+**Why the 1.7e-9 stands beside check 1 and not in it:** the plan asks whether C's loader equals B's code, and it does to 3e-16; the 1.7e-9 is the panel's own rounding (returns kept in four bytes), which no loader can undo, and the demand on it had been mine, not the plan's. The skeptic had found under 1e-9 on another made-up market.
 
-**Two checks failed first, and why:**
-- **Check 1.** I had also demanded 1e-9 with returns stored short (float32), as the panel stores them: 1.7e-9 a day. The loader is exact; the rounding is the panel's. I took this demand, which was my own and is not in the plan, out of the criterion and print it beside. **The head should look at this.** The skeptic had found under 1e-9. Also, none of the first planted endings hit a held pick; more were planted.
-- **Check 2.** 846 picks instead of 849: my code left out the last month end (December 2021, no fill any more), the count has it. Code mended.
-
-Check 7 stopped once at the table of calendar years (B has no 1999); mended.
+**What failed on the way:** check 1 at that demand of mine; check 2 with 846 picks (my code left out December 2021, which has no fill any more; mended); check 7 at the table of years (mended). The new tests found one double register row (first year 2015 is the span 2015 to 2021; now one row).
+**Changed after the save, on the lead's reading:** the stop for doubtful days also for C cut; the turn of the lead at the dearer cost shown in return and in Sharpe ratio; the other half of the plan's sentence beside the word. `old` and the picks came out unchanged.
 
 ## B against A: B repeats A
 
@@ -76,6 +86,5 @@ Depot form, 10,000 to 2021: B 158,774 and mended 181,419; r01 had 159,084 and 18
 
 ## Next, exactly
 
-1. Write the test file, try the refusal of `new`, `ruff` and tests.
-2. Run the seven checks again on the final code. Run `old` again only if its code changes (it appends 24 rows to `rows.csv` of its `--work` folder).
-3. Head reads and commits the code; then once: `rerun_d1.py --work <folder> new --released <commit>`. It refuses if `ext/sharadar/results/best_stock_d1/` exists.
+1. The head reads and commits the code, then commits his line in `released.csv`.
+2. Once: `python scripts/research_center.py run -- python scripts/research/best_stock/rerun_d1.py --work <folder> new --released <commit>` (about a minute or two; daily series and `finished.json` go to `ext/sharadar/results/best_stock_d1/`, `new.json` and the rows to `<folder>`).
