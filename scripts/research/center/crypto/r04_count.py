@@ -11,7 +11,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[4]
 sys.path[:0] = [str(ROOT / "scripts/research/neutral"), str(Path(__file__).parent)]
 from crypto_signals import load  # noqa: E402
-from r04_releases import D, PRIVATE, supply  # noqa: E402
+from r04_releases import PRIVATE, D, supply  # noqa: E402
 
 END = "2024-12-31"
 PANEL = D.parents[1] / "nl_results/coin_neutral/panel/h00"

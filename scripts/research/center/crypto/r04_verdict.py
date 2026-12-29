@@ -8,7 +8,7 @@ import pandas as pd
 
 sys.path[:0] = [str(Path(__file__).parent)]
 from r04_count import D, panel  # noqa: E402
-from r04_releases import N, PRIVATE, supply  # noqa: E402
+from r04_releases import PRIVATE, N, supply  # noqa: E402
 
 S, _ = supply()
 m = pd.read_csv(D / "ticker_map.csv")
