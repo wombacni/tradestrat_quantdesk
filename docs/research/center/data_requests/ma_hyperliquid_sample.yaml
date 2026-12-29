@@ -17,7 +17,8 @@ steps: >
 point_in_time: fills carry their time; the history of gain is computed by the exchange today, whether it is ever revised is not stated
 dead_names: yes through (a), because addresses are drawn from a day in the past; not through any list of today
 second_source: the two sources against each other for the same address and hours
-status: owner
+status: refused
 decision: >-
+  No longer needed (head, 29 December 2026): the same data lie in Amazon's open archive (ca_hl_accounts), and the idea is closed. Before that:
   Head, 29 December 2026: the archive (SQD) excludes commercial use on its free tier. Whether research for his own trading is that, is the question the owner already has open for Coin Metrics (cr_coinmetrics_supply). Nothing is loaded before his answer; the exchange's own interface alone would only show addresses of today.
 date: 2026-12-29

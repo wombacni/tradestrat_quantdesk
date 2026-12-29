@@ -1,0 +1,240 @@
+{
+ "id": "ma_gmx_follow",
+ "word": "AGAINST",
+ "frozen": {
+  "sha256": "00d733ac4beda2dededa40e9b21959d6de8f2b660a7b3e46d991caffbba07335",
+  "commit": "7e7e3604738bc477b620443fb72d327e0e1310a8"
+ },
+ "step_a": {
+  "gate": 0.005,
+  "best": 50,
+  "best less the rest": 0.005480257641331415,
+  "error of the gap": 0.0043567345124122,
+  "the same without the account that adds most": 0.004178059162015453,
+  "lead of the best": -0.005101218820365279,
+  "lead of the rest": -0.010581476461696694,
+  "mean rank correlation": 0.0013136841471378937,
+  "error of the rank correlation": 0.019353333465140773,
+  "without the costs of both sides": 8.360749334133712e-05,
+  "lead of a month by fifths of the score": {
+   "net": {
+    "lowest fifth": -0.007902182526363285,
+    "second": -0.015086053144128902,
+    "third": -0.016424788132635,
+    "fourth": -0.005881606689628753,
+    "best fifth": -0.006167634121330009
+   },
+   "without costs": {
+    "lowest fifth": -0.0024062992941028204,
+    "second": -0.009477850090043044,
+    "third": -0.010890961006838869,
+    "fourth": 0.00022206652708736929,
+    "best fifth": -0.0009463773417005235
+   }
+  },
+  "best fifth less middle three": 0.006296515200800878,
+  "error of that": 0.002829949809958559,
+  "best fifth above the middle three": true
+ },
+ "step_b": {
+  "main": {
+   "a year": 0.23327733480630108,
+   "largest loss": -0.2294179293651948,
+   "swing": 0.2508354241825092,
+   "lead": {
+    "weeks": 61,
+    "year": 0.02774030396663812,
+    "error": 0.09988811440117319,
+    "t": 0.2777137613713159,
+    "p": 0.3910933979000208
+   },
+   "money at work": 0.46440169807577675,
+   "most money at work": 0.8589509272890655,
+   "orders a day": 16.790393013100438,
+   "turnover a year": 207.07232425986797,
+   "cost a year": 0.14332629515312945,
+   "days invested": 1.0,
+   "left out for lack of room": 202
+  },
+  "beside": {
+   "the book's usual weights, no costs": {
+    "a year": 0.2428027117565415,
+    "largest loss": -0.17587312911947686,
+    "swing": 0.22342785228761367
+   },
+   "bitcoin, same money at work": {
+    "a year": 0.38298084796340415,
+    "largest loss": -0.20678344840350193,
+    "swing": 0.25159187773804786
+   },
+   "simple trend book, no costs": {
+    "a year": 0.29103573598040305,
+    "largest loss": -0.2357933421154106,
+    "swing": 0.2536429566082204,
+    "lead of the book over it": {
+     "weeks": 61,
+     "year": -0.026129110234182903,
+     "error": 0.2643028809377626,
+     "t": -0.09886048211610572,
+     "p": 0.5392107015213621
+    }
+   }
+  },
+  "gate": 0.022848613838372743,
+  "sharpe above T-bills": {
+   "sharpe": 0.7265504376378276,
+   "lo": -1.0595946297338141,
+   "hi": 2.3835388238435606
+  }
+ },
+ "read": {
+  "main": {
+   "a year": -0.3295063040648228,
+   "largest loss": -0.7466408589809472,
+   "swing": 0.20568775092597533,
+   "lead": {
+    "weeks": 99,
+    "year": -0.2855675607419435,
+    "error": 0.0859708153243154,
+    "t": -3.3216802663167893,
+    "p": 0.9993708490632578
+   },
+   "money at work": 0.5190694704585649,
+   "most money at work": 0.9491575090722119,
+   "orders a day": 21.951359084406295,
+   "turnover a year": 208.04458630946152,
+   "cost a year": 0.1560045222407986,
+   "days invested": 1.0,
+   "left out for lack of room": 373
+  },
+  "with a loan": {
+   "a year": -0.5095190099862994,
+   "largest loss": -1.188367037479021,
+   "swing": 0.3825854059398187,
+   "lead": {
+    "weeks": 99,
+    "year": -0.41208146178833827,
+    "error": 0.162151114937466,
+    "t": -2.541342142157077,
+    "p": 0.9936944354195315
+   },
+   "money at work": 0.8195222598510703,
+   "most money at work": 1.8983150181444237,
+   "orders a day": 18.487839771101573,
+   "turnover a year": 320.7939377372152,
+   "cost a year": 0.24188077755701837,
+   "days invested": 0.7453505007153076,
+   "left out for lack of room": 373,
+   "closed by force": "2026-06-05"
+  },
+  "beside": {
+   "the book's usual weights, no costs": {
+    "a year": -0.06062436221767404,
+    "largest loss": -0.295499652958387,
+    "swing": 0.15283367742979126
+   },
+   "bitcoin, same money at work": {
+    "a year": -0.07227148424756343,
+    "largest loss": -0.40662219556079604,
+    "swing": 0.22479686603248433
+   },
+   "simple trend book, no costs": {
+    "a year": 0.16864243287638386,
+    "largest loss": -0.27530477933634656,
+    "swing": 0.2795762700450566,
+    "lead of the book over it": {
+     "weeks": 99,
+     "year": -0.5981519218994762,
+     "error": 0.21669740004310487,
+     "t": -2.760309638142836,
+     "p": 0.9965532635360543
+    }
+   }
+  },
+  "stretches": {
+   "2025": {
+    "days": 365,
+    "money": -0.2838081325938973,
+    "largest loss": -0.40246991525818254,
+    "lead": -0.12828201133829226,
+    "usual weights": -0.15552612125560508,
+    "bitcoin": 0.0165711106861776,
+    "money at work": 0.570101574319066
+   },
+   "2026": {
+    "days": 334,
+    "money": -0.3472190086151743,
+    "largest loss": -0.4175661906302645,
+    "lead": -0.386645323870357,
+    "usual weights": 0.03942631525518274,
+    "bitcoin": -0.1549759531219223,
+    "money at work": 0.4633008539643045
+   },
+   "2025 first half": {
+    "days": 181,
+    "money": -0.1527576289486904,
+    "largest loss": -0.28700207095506136,
+    "lead": -0.04250634199091349,
+    "usual weights": -0.1102512869577769,
+    "bitcoin": 0.12348157394098164,
+    "money at work": 0.5568442905493517
+   },
+   "2025 second half": {
+    "days": 184,
+    "money": -0.13105050364520693,
+    "largest loss": -0.23247091796597247,
+    "lead": -0.08577566934737874,
+    "usual weights": -0.045274834297828186,
+    "bitcoin": -0.10691046325480402,
+    "money at work": 0.5831427067229699
+   },
+   "2026 first half": {
+    "days": 181,
+    "money": -0.21176720073993055,
+    "largest loss": -0.27267716734823577,
+    "lead": -0.25067075518775606,
+    "usual weights": 0.038903554447825485,
+    "bitcoin": -0.15590976397378345,
+    "money at work": 0.48625846129390377
+   },
+   "2026 second half": {
+    "days": 153,
+    "money": -0.1354518078752437,
+    "largest loss": -0.1843823397468409,
+    "lead": -0.13597456868260094,
+    "usual weights": 0.0005227608073572615,
+    "bitcoin": 0.0009338108518611027,
+    "money at work": 0.4361418544436675
+   }
+  },
+  "sharpe above T-bills": {
+   "sharpe": -1.7947977355762244,
+   "lo": -3.142924199685279,
+   "hi": -0.43858767441526547
+  },
+  "lead 95%": [
+   -0.456,
+   -0.115
+  ],
+  "lead before costs": -0.13
+ },
+ "described after the word": {
+  "gap of the fifty, points a month, 2025 and 2026": -0.98,
+  "95%": [
+   -1.64,
+   -0.32
+  ],
+  "all 38 months": -0.38,
+  "95% of all": [
+   -0.95,
+   0.2
+  ],
+  "fifty dealt at random, lead a year in the read": -0.179,
+  "books of 100 that beat the chosen": 93
+ },
+ "tables": [
+  "step_a.json",
+  "step_b.json",
+  "read.json"
+ ]
+}

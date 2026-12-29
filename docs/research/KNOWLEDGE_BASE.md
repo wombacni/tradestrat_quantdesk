@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 60 | 0 |
+| Pre-registered follow-up tests | 61 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 72 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **297** | **0** |
+| **All entries** | **298** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,10 +40,10 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 122 |
+| Why it did not pass (main reason) | Tests, of 123 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 30 |
-| no edge before costs (`no_gross_edge`) | 19 |
+| no edge before costs (`no_gross_edge`) | 20 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | the sample cannot decide (`low_power`) | 15 |
 | not a failure (measurement or open) (`none`) | 13 |
@@ -246,6 +246,9 @@ From the first round of the research center (28 Dec 2026):
 49. **The way of holding decides as much as the signal.** The same eight signals lost 4.5% a year in `coin_neutral`, renewed daily, and made 5.9% in `ml_coin_week_rank_v2`, held seven days in parts; more than half of the difference was costs. Ask for both before a signal is called dead.
 50. **Count the chance to pass all conditions together before the freeze.** Stacked gates would have let an unchanged strategy pass in 14 of 100 cases; one claim with four words made it 60. The read then said yes.
 51. **Compare an event with others of its kind in the same hours, not only with the same one on other days.** Coins of football clubs rose 0.75% before a match, and as much where no match was played (`ca_club_coins`). A condition without an error named beside it is no condition.
+52. **A gate that compares the chosen with the rest also passes when the rest is bad.** In `ma_gmx_follow` the fifty best lost money and passed because the others lost more. Ask for a gain of the chosen themselves as well.
+53. **Try every gate on made-up worlds before the freeze, also on one in which few hold all the skill.** A rank correlation over all accounts would have stopped a true 20% a year in 15 of 40 such worlds.
+54. **A list of past winners is no reason to follow them.** Fifty accounts with the best record, chosen from all accounts with the losers included, lost a third of the account a year for the follower.
 
 ### Drawdown rules: what the records say
 
@@ -407,7 +410,7 @@ Counts:
 | Carry |  |  | 4 |  | 3 |  | 7 |
 | Stock selection on fundamentals and published signals |  | 7 | 5 | 1 | 21 |  | 34 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
-| Credit, income and other premia |  |  |  |  | 13 |  | 13 |
+| Credit, income and other premia |  | 1 |  |  | 13 |  | 14 |
 | Machine learning |  | 8 | 1 |  | 2 |  | 11 |
 | Method: the bar, power, evidence strength |  | 2 | 10 |  |  |  | 12 |
 <!-- /KB -->
@@ -723,6 +726,10 @@ Considered and never tested: Country value or long-term reversal alone (CAPE, 5-
 Considered and never tested: Merger arbitrage, closed-end fund discounts, SPACs (`idea_w4_07`: reserve).
 
 ### Credit, income and other premia
+
+| Id | What | Kind | Headline | Verdict | Main reason |
+|---|---|---|---|---|---|
+| `ma_gmx_follow` | Following each month the 50 accounts with the best record on GMX, a few minutes later at… | pre-registered test | -28.60 [-45.60, -11.50] lead over the book's usual positions in the read, per cent of the account a year after costs (95% interval, whole weeks) | AGAINST by the frozen plan; Tier C. A true lead of zero or more is ruled out. Shown is that following does no… | no edge before costs |
 
 Considered and never tested: Commodity producer shares against the commodity (GDX/GLD, XLE/oil) (`idea_x4_19`: reject); Emerging-market sovereign bonds in US dollars (EMB, PCY) (`idea_x4_07`: reserve); Short-duration and low-risk credit, including AAA CLOs (`idea_x4_06`: reject); Currency and commodity value through ETFs (`idea_x4_22`: reject); Catastrophe bond ETF (ticker ILS) (`idea_x4_17`: reserve); Fallen angels (ANGL, FALN) (`idea_x4_05`: reserve); Time gold (GLD) with real yields or the dollar (`idea_t25`: reject); Preferred stock (PFF, PFXF) (`idea_x4_14`: reject); Timing credit spreads or credit factors (`idea_x4_08`: reject); Reversion of ETF premiums and discounts (`idea_x4_20`: reject); Convertibles and convertible arbitrage by ETF (`idea_x4_15`: reject); Tax-exempt municipal spread (`idea_x4_18`: reject); ETF flow pressure and reversal (`idea_w2_13`: reject).
 

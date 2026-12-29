@@ -44,7 +44,7 @@ step_1b_asked: >
 point_in_time: every row carries the time of its block; the chain cannot be changed later. The index is rebuilt now and then, rules of the index may change
 dead_names: yes. Every account that ever traded on version 2 (from August 2023) is in, also those that lost everything
 second_source: the events of the same contracts on Arbitrum through the SQD Portal (another firm); prices against Binance bars in the store
-status: loaded   # step 2, August 2023 to December 2024, 29 December 2026; 2025 and 2026 only after the head's written order of the read
+status: loaded   # step 2 to December 2024 and, on the head's order of the read, to November 2026; 29 December 2026
 decision: >-
   Head, 29 December 2026: step 1 only, about 50 MB, into scratch. Checked: the documentation publishes the endpoint for querying, no key, no limit named. I could not read the terms themselves (the page shows no text to a program), so this rests on the lead's reading; the exact place of that text is added here before the first request. Addresses are cut to a private number at once, none goes into the repository. Step 2 is decided on the count. Later the same night: the head read sections 4 and 7 of the terms at the address above; the approval stands. Because of 4.1 no row and no table by account leaves the store. STEP 2 approved, 29 December 2026: position changes of all accounts to 31 December 2024 only (about 60% of the 4.6 million rows), into ext/ma_gmx_accounts, one request at a time with the pause, stop at the first refusal. Rows of 2025 and 2026 are loaded after my written order of the read. Ordered 2026-12-29 06:08 UTC: rows to 30 November 2026.
 date: 2026-12-29

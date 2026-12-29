@@ -1,0 +1,47 @@
+id: ma_gmx_follow
+title: Following each month the 50 accounts with the best record on GMX, a few minutes later at Binance
+family: other_premia
+group: followups
+status: preregistered
+asset_class: crypto perpetuals, all accounts of GMX version 2 including those that lost everything
+horizon: from the account's entry until it has halved the position, at most 30 days
+period: 2023-10-01 to 2024-12-31 (steps A and B); 2025-01-01 to 2026-11-30 (the read)
+tested_on: '2026-12-29'
+idea: >-
+  On an exchange that runs on a blockchain every trade of every account is public. Each month score the accounts that usually hold for 12 hours or more by what a follower would have earned beyond their usual positions in the two, four and six months before, and follow the best 50 with a fixed, fully paid stake of 1,250 dollars each at Binance,
+  in at the first 5-minute close at least 60 seconds later.
+idea_source: Zhai 2026 (arXiv 2608.04373), rankings of Hyperliquid wallets last from ten days to the next ten; Barber, Lee, Liu, Odean 2014, a few day traders go on winning. Against it a study of 2018 on a social trading platform
+reason: If a few traders time coins better than others and go on doing so, somebody who sees their trades within a minute can share the later part of the move; late traders at Binance pay.
+data: ext/ma_gmx_accounts (5.59 million position changes, 176,102 accounts, private numbers, losers included); ext/crypto_archive (Binance USD-margined perpetuals, 5-minute bars, funding)
+data_read:
+- ext/ma_gmx_accounts with ext/crypto_archive | 2023-08-01 to 2024-12-31 | development, each step once after the freeze; 1 in 32 accounts left out because seen before
+- ext/ma_gmx_accounts with ext/crypto_archive | 2025-01-01 to 2026-11-30 | the one locked read, 29 December 2026; afterwards two further looks without a verdict (gap by month, books dealt at random)
+locked_read: 2025-01-01 to 2026-11-30, once, 29 December 2026 (locked_reads.csv)
+benchmark: the book's own usual positions, the same coins at the mean net position of the 28 days before, without costs
+headline:
+  value: -28.6
+  lo: -45.6
+  hi: -11.5
+  metric: lead over the book's usual positions in the read, per cent of the account a year after costs (95% interval, whole weeks)
+plain: Copying the 50 traders with the best record on one crypto exchange lost a third of the account a year in 2025 and 2026. A good record did not carry over, and copying costs came on top.
+result: >-
+  Read: -33.0% of 25,000 dollars a year after costs, largest loss 74.7%, fully paid; lead -28.6% a year (error 8.6, t -3.32, 99 weeks), before costs -13.0% (-30 to +4). With a loan closed by force on 5 June 2026. Usual positions alone -6.1%, bitcoin with the same money at work -7.2%. 2025 -28.4%, 2026 to November -34.7%. An hour later -30.6%.
+  Development: +23.3% a year, largest loss 22.9%, but the usual positions alone +24.3% and bitcoin +38.3%; lead +2.8% (error 10). The fifty best less the other accounts: +0.55 points a month to 2024, -0.98 after, -0.38 over all 38 months (-0.95 to +0.20). Fifty accounts dealt at random led by -21% and -18% a year.
+verdict: >-
+  AGAINST by the frozen plan; Tier C. A true lead of zero or more is ruled out. Shown is that following does not pay, not that earlier winners lose afterwards: before costs the lead cannot be told from zero.
+failure_class: no_gross_edge
+trials: 34
+config: config/research/ma_gmx_follow.yaml
+reopen_if: >-
+  Another exchange with all accounts in the data, the losers included, and a reason why skill should last there; or months from December 2026 on. Other look-backs, holding times or numbers of accounts on GMX to November 2026 are no new test, and neither is a trade against the followed accounts.
+notes: >-
+  Two gates were passed by a hair in development; made-up accounts without skill pass both in 4 to 14 of 100. The first gate was changed twice before any figure: a rank correlation over all accounts misses skill held by few. Read by the checker, rebuilt by him with own code, every day equal; the skeptic found no error. Not tested: accounts that hold
+  under 12 hours, copying on GMX itself, copying sizes. Closest entries: coin_neutral (Binance's ratio of large accounts as one of eight signals), ma_event_favourites (card only).
+sources:
+- docs/research/next-level/results/ma_gmx_follow/RESULT.md
+- docs/research/next-level/results/ma_gmx_follow/result.json
+- docs/research/next-level/prereg/ma_gmx_follow.md
+links:
+  code: scripts/research/center/masters/follow
+  prereg: docs/research/next-level/prereg/ma_gmx_follow.md
+  result: docs/research/next-level/results/ma_gmx_follow/RESULT.md

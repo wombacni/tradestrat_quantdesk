@@ -10,8 +10,8 @@ data: >
   Fills of all addresses only since 2 October 2025 and only through SQD, whose free tier excludes commercial use and is meant for small evaluation. Hyperliquid's own files are paid by the reader (account needed), leaderboard and vault pages are closed to programs.
   Not counted. A follower's return could be judged on little more than a year.
 stop: The owner says no to SQD, or ma_gmx_follow finds that winners do not go on winning.
-status: needs_data
+status: rejected
 decision: >-
-  Head, 29 December 2026: waits for the owner's word on non-commercial data and for the result of ma_gmx_follow.
+  Head, 29 December 2026: closed with ma_gmx_follow: past winners did not go on winning on GMX, following lost 33% a year. On Hyperliquid itself the one study finds an edge of 2 to 3 bp within ten seconds, far below the cost of following. Reopen only with a reason why skill should last there.
 kb:
 date: 2026-12-29

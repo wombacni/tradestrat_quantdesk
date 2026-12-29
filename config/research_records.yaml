@@ -55,6 +55,17 @@ records:
     caveats:
       - "Three collapses of 2022 carry nearly all of the gain; without them 1.7% a year."
       - "2024 lost money, which ended the test. 2020, 2021, 2025 and 2026 were not opened for this rule."
+  ma_gmx_follow:
+    name: "Following the best traders of GMX at Binance"
+    files: [ma_gmx_follow/record_daily.csv]
+    split: ["2023-10-01", "2024-12-31", "2025-01-01", "2026-11-30"]
+    calendar: true
+    check: [0.73, -1.79]                            # Sharpe ratio above T-bills, net
+    benchmark: null
+    caveats:
+      - "The gain to the end of 2024 was the rise of the coins: the same coins in the usual proportions made as much without the choice of traders."
+      - "In 2025 and 2026 the account stood 75% below its top, fully paid; with a loan it would have been closed by force."
+      - "The stakes are fixed and not adjusted to gains and losses, so keeping all places full would have taken fresh money."
   ml_coin_week_rank_v2:
     name: "Coins ranked a week ahead, fully paid"
     maker: coin_week

@@ -31,7 +31,7 @@ plan_would_need: >-
   (6) COMPARE with: the same ranking by ALL accounts by head (is it winners, or just the crowd's side?), with past return and funding of the coin (winners hold what has risen), and with the frozen ranking of ml_coin_week_rank_v2 on the same days. Random labels of winner and loser, a few hundred draws, give the p.
   (7) POWER: 57 separate weeks by the end of December 2026. Count the chance to pass all conditions together (lesson 50); one claim, not several.
   (8) TIME: 457 days in 1.1 GB, a day's file 190,000 to 420,000 rows; accounts by days as a sparse table fits in 4 GB, to be tested at full size (lesson 48).
-status: needs_data
+status: rejected
 decision: >-
-  Head, 29 December 2026: step 1 of its data is approved. The idea falls if ma_gmx_follow shows that winners do not go on winning. All its months are locked for coins: any return only on my written order.
+  Head, 29 December 2026: closed with ma_gmx_follow: it rests on winners going on winning, and they did not. The holdings stay for another question, with its own card and count.
 date: 2026-12-29
