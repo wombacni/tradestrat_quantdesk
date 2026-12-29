@@ -93,10 +93,12 @@ A coin without a spot price keeps its last one and says so; below half of the mo
 
 **The day of the start.** What the rule buys is known at 00:00 UTC, the price of 01:00 only a day later. Until then the page shows the positions with the price of 00:00 as a provisional entry and says so (`through` lies before `start`). Nothing of it is kept: with the first closed day the purchase is worked out anew.
 
-`desk_extra.json` has the form of a book of `desk_account.json` below, at the end of the last closed day. Fields of its own:
+`desk_extra.json` is `{ schema: 3, depots: [...] }`, one entry for each extra depot, `coin_demand` first, then `coin_rank` ("Coins ranked a week ahead"). `publish.py` takes each from `<id>/book.json` of the private repository, sets `id` to the folder's name and leaves out a depot whose file is missing or refused. Each entry has the form of a book of `desk_account.json` below, at the end of the last closed day. Fields of its own:
 
 ```
 { schema: 2, id, name, generated, start, status: "waiting" | "running", initial,        // waiting: nothing more
+  coins_ranked, stakes_lost, below_minimum, models, awaits_models,                       // coin_rank only, each may be missing:
+                                                                                        // numbers, a share 0..1, a day, true/false
   through, asof, filled,                        // last day, its end, time of the last fill
   today, today_usd, before,                     // the last day; before: the day before it
   realised, open_result, funding_provisional, corrections: [[month, dollars]],

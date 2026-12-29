@@ -182,3 +182,5 @@ details[open] > .dk-sum .ic { transform: rotate(180deg); }
 .dt-done { padding: 12px 14px; border-radius: var(--r-in); background: var(--raised); font-size: 13.5px; line-height: 1.45; }
 @media (min-width: 760px) { .dt { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 32px; } }
 @media (min-width: 1080px) { .dt { grid-template-columns: minmax(0, 520px) minmax(0, 360px); justify-content: center; gap: 48px; } }
+
+.dx-note { flex: none; margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--sec); text-wrap: pretty; }

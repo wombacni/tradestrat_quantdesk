@@ -515,6 +515,12 @@ def test_the_tables_never_go_into_this_repository():
 
 
 # ------------------------------------------------------------------ the door to the site
+def depots(out):
+    d = json.loads((out / "desk_extra.json").read_text())
+    assert d["schema"] == 3 and set(d) == {"schema", "depots"}
+    return {x["id"]: x for x in d["depots"]}
+
+
 def position(symbol, side, qty, price, entry):
     sign = 1 if side == "long" else -1
     return {"symbol": symbol, "kind": "coin", "side": side, "qty": qty, "entry": entry,
@@ -555,7 +561,7 @@ def test_only_the_agreed_form_passes(tmp_path):
         return [p.name for p in out.glob("*")] if out.exists() else []
 
     assert take(GOOD) == ["desk_extra.json"]
-    assert json.loads((out / "desk_extra.json").read_text()) == GOOD
+    assert depots(out) == {"coin_demand": {**GOOD, "id": "coin_demand"}}
     p, t = GOOD["positions"][0], GOOD["trades"][0]
     for bad in ({**GOOD, "volume": 123.456}, {**GOOD, "schema": 1}, {**GOOD, "status": "x"},
                 {**GOOD, "positions": [{**p, "volume": 123.456}]},
@@ -637,6 +643,49 @@ def test_the_estimate_comes_on_top_and_the_log_names_counts_only(tmp_path):
     (private / "coin_demand/book.json").write_text(json.dumps(GOOD))
     assert "without an estimate" in publish.take(private, out, down)
     said = publish.take(private, out, lambda: {"AUSDT": 126.0, "PEPEUSDT": 0.00784})
-    d = json.loads((out / "desk_extra.json").read_text())
-    assert {k: v for k, v in d.items() if k != "estimate"} == GOOD and len(d["estimate"]) == 9
-    assert said == "extra depot: running, 3 positions, with an estimate of now"
+    d = depots(out)["coin_demand"]
+    assert {k: v for k, v in d.items() if k != "estimate"} == {**GOOD, "id": "coin_demand"}
+    assert len(d["estimate"]) == 9
+    assert said.splitlines()[0] == ("extra depot coin_demand: running, 3 positions, "
+                                    "with an estimate of now")
+
+
+RANK = {"coins_ranked": 102, "stakes_lost": 3, "below_minimum": 0.31, "models": "2027-01-02",
+        "awaits_models": True}
+
+
+def test_each_depot_comes_alone_or_with_the_other(tmp_path):
+    private, out = tmp_path / "private", tmp_path / "out"
+    for name in publish.DEPOTS:
+        (private / name).mkdir(parents=True)
+    a, b = (private / name / "book.json" for name in publish.DEPOTS)
+    waiting = {k: GOOD[k] for k in publish.WAITING} | {"status": "waiting", "start": "2026-12-30"}
+    asked = []
+
+    def prices():
+        asked.append(1)
+        return {"AUSDT": 126.0, "PEPEUSDT": 0.00784}
+
+    a.write_text(json.dumps(GOOD))
+    b.write_text(json.dumps({**GOOD, **RANK}))
+    publish.take(private, out, prices)
+    assert list(depots(out)) == ["coin_demand", "coin_rank"] and len(asked) == 1
+    assert {k: depots(out)["coin_rank"][k] for k in RANK} == RANK
+    b.write_text(json.dumps(waiting))
+    publish.take(private, out, down)
+    assert depots(out)["coin_rank"]["status"] == "waiting"
+    # one refused or missing leaves the other
+    for bad in ({**GOOD, "volume": 123.456}, {**GOOD, "coins_ranked": "123.456"},
+                {**GOOD, "models": "123.456"}, {**GOOD, "awaits_models": "123.456"}):
+        b.write_text(json.dumps(bad))
+        said = publish.take(private, out, down)
+        assert list(depots(out)) == ["coin_demand"] and "coin_rank refused" in said
+        assert "123.456" not in said
+    b.write_text(json.dumps(waiting))
+    a.unlink()
+    assert "coin_demand: no file" in publish.take(private, out, down)
+    assert list(depots(out)) == ["coin_rank"]
+    # the further figures belong to the coin ranking alone
+    assert publish.problem({**GOOD, **RANK}) and not publish.problem({**GOOD, **RANK}, "coin_rank")
+    assert "may be published" in publish.take(private, out, down, public=True)
+    assert not list(out.glob("*"))
