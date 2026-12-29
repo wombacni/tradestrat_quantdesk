@@ -53,6 +53,8 @@ Team: rc-data, rc-checker, rc-quant for counts, rc-skeptic for the note of part 
 4. rc-quant counts for part 3 (scatter centred within each year, no mean printed). Leaning, not decided: no S&P 500 member, NYSE, Nasdaq or AMEX, from 5 dollars and 2 million dollars a day (Nasdaq volume divided), held six months in six parts to save cost. Expect a chance well under 50 in 100: published lead of small winners over their own size about 3 to 4 points a year since 1994, and it must be computed for few names, not for a fifth.
 5. Card `ideas/mo_<id>.yaml`, round page finished, report to the head.
 
+**Word of the head, 29 December 2026, on the save:** the reading of exchange moves dated after 2021 (names and dates, no price) is confirmed; no price or return after 2021 before my order. The limit of 0.995 against RSP stands as written: say in the panel's note why 0.994 came out before anything is repaired for it, and do not move the limit. Then the four small repairs, then the note of part 2 to me.
+
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
