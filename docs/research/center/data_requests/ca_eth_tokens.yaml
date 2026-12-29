@@ -16,5 +16,5 @@ dead_names: yes, every contract that ever moved. Coins that live on their own ch
 second_source: totals of a few contracts against their published supply; the logs table of the same bucket is not independent
 status: requested
 decision: >-
-  Head, 29 December 2026: waits. It would stand in for Coin Metrics if the owner says no there; decided after his answer.
+  Head, 29 December 2026: waits. The owner allowed Coin Metrics the same day, so the cheaper source is counted first (cr_coinmetrics_supply); this one only if that fails for a reason the chain would mend.
 date: 2026-12-29
