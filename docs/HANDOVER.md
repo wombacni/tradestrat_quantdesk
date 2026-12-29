@@ -2,7 +2,7 @@
 
 For a new session without memory of the last three days. Read `CLAUDE.md` first, then this page, then what it points to.
 
-**A new research center session begins with [`HANDOVER_RESEARCH_CENTER.md`](HANDOVER_RESEARCH_CENTER.md)** (29 December 2026, evening): the open round, the coin depot that waits for its first purchase, the next steps.
+**A new research center session begins with [`HANDOVER_RESEARCH_CENTER.md`](HANDOVER_RESEARCH_CENTER.md)** (29 December 2026, evening): the coin depot that waits for its first purchase, the talk about the teams, the next steps.
 
 ## Two sessions at once: the engine session finished on 28 December (evening)
 
@@ -19,7 +19,7 @@ The owner sleeps and has asked the head to go on alone; no question to him befor
 
 | Round | State |
 |---|---|
-| `momentum-r01` | closed, not decidable: the best three S&P 500 stocks led over nearly every span to 2021 (15.1% against 8.7% a year, largest loss 71%), luck not excluded |
+| `momentum-r01` | closed, not decidable: the best three S&P 500 stocks led over nearly every span to 2021 (15.1% against 8.7% a year, largest loss 71%), luck not excluded; **the lead is gone on full data, see `momentum-r03`** |
 | `models-r01` | closed: hold all look-backs instead of picking last decade's best (`ml_setting_persistence`) |
 | `masters-r01` | closed without a test: no published rule of a known investor still promises a high return |
 | `crypto-r01` | `America` cannot be refined on the past, a market filter on it is no use, its forward plan is frozen (looks after 2027 and 2030); `cr_fall_goes_on` stopped in development (2024 lost money, three collapses made the gain); **closed 29 December** |
@@ -38,7 +38,7 @@ The owner sleeps and has asked the head to go on alone; no question to him befor
 | `cross_asset-r03` | perpetuals on shares, gold and currencies, open at weekends: new ground, two-hour bars loaded and unread (`ext/ca_nonstock_perps`); betting against weekend moves (`ca_weekend_giveback`) stopped at the cost (0.47 or 0.51% a round trip, line 0.5%), no gain looked at; **closed 29 December**, look again from July 2027 |
 | `crypto-r05` | against the crowd of small accounts on Hyperliquid, every account counted (`cr_crowd_heads`): measurable and new, but the days there are show even 22% a year in only 32 of 100 cases; unread; **closed 29 December**. Review of the third cycle: `research/center/CYCLES.md` |
 | `models-r04` | can the confirmed coin ranking be widened? Not with other exchanges (too few coins), and not with the days it leaves a coin out: `ml_coin_week_rank_unranked` **stopped** in 2022 to 2024 (-9.0% a year, largest loss 42%), later years unread. The depot's fair expectation goes to about 6.5% a year; **the rule needs 25 coins, not 20** (31 to 35 in late December), plan of the looks amended; **closed 29 December** |
-| `momentum-r03` | **OPEN, stage testing.** The bought US prices from 1998 (`research/next-level/data/sharadar.md`): panel built, recounted, released; concentrated momentum in smaller companies rejected at the count; the rerun of the best three (`best_stock_d1`) is frozen, its program begun, nothing read on the new data. Next steps: [`HANDOVER_RESEARCH_CENTER.md`](HANDOVER_RESEARCH_CENTER.md) |
+| `momentum-r03` | the bought US prices from 1998: panel built and recounted; **the best three of the past half year were flattered by missing companies** (`best_stock_d1`): 3.1 instead of 13.0% a year from June 2001 to 2014, 8.8 against 8.7% for SPY to 2021, largest loss 75%; **no longer Passed**; smaller companies rejected at the count; **closed 29 December** |
 
 **The owner's words of that day that bind the center** (handbook, sections 4 to 8): new, profitable strategies first, high return, swing accepted, a largest loss up to 50% stops nothing (the number is the head's); fixed stakes, no leverage, no shared margin as the main form; his paper books are no subject unless he asks; Binance first for coins; sites that count use as consent may be read; at least 30 GB free on the laptop; usage limit read once an hour;
 work on without questions unless it is grave: paid data, accounts, accepted terms, paper books, real money. He decided against rewriting the test plan (cross-validation in blocks, spread holdout years): only a small table by market phase for candidates that reach the last test.
@@ -53,8 +53,8 @@ work on without questions unless it is grave: paid data, accounts, accepted term
 
 ## The answer
 
-- **Six strategies are Passed, worth a live paper trade; none is proven** (29 December, the owner's new meaning of the word: [`PROTOCOL.md`](research/next-level/PROTOCOL.md), amendment A17; list, weak points and sources: `config/passed.yaml`): `ml_coin_week_rank_v2`, the trend book of `coin_neutral`,
-  the America book of `coin_premia`, `multi_premium`, the half-year form of `best_stock`, `ndx_gold_mix`. All but `multi_premium` and `ndx_gold_mix` run or start as simulated depots. The owner decided against a depot for `multi_premium` (29 December); one for `ndx_gold_mix` needs his yes.
+- **Five strategies are Passed, worth a live paper trade; none is proven** (29 December, the owner's new meaning of the word: [`PROTOCOL.md`](research/next-level/PROTOCOL.md), amendment A17; list, weak points and sources: `config/passed.yaml`): `ml_coin_week_rank_v2`, the trend book of `coin_neutral`,
+  the America book of `coin_premia`, `multi_premium`, `ndx_gold_mix` (`best_stock` lost the word on 29 December: `best_stock_d1`). All but `multi_premium` and `ndx_gold_mix` run or start as simulated depots. The owner decided against a depot for `multi_premium` (29 December); one for `ndx_gold_mix` needs his yes.
   Only the market a strategy trades counts for the word; the last two came in when the owner corrected condition P5 that way.
 - **No strategy has reached Tier A**, the measure of strong proof. The one thing that held in many
   markets is a market trend filter as *loss reduction*; on a European small-company fund it did not hold in the locked years.
@@ -185,7 +185,7 @@ catalogue lists the stage 2 plan as "drafted, not frozen". The round has been ma
 | Second session, 28 December: `coin_neutral` read once, coins of 2025 and 2026 are spent. **The owner calls the coin trend long and short his "first success, kept under observation"** (0.81 in the read, not proven, Tier C). He can trade perpetuals. Open: at which fee, and whether it shall run as a paper book (needs his explicit yes). Rule unchanged from 22 December 2026 on | [`coin_neutral/RESULT.md`](research/next-level/results/coin_neutral/RESULT.md) | owner |
 | Second session, 28 December: `coin_premia` read once, Coinbase, Upbit and Binance spot of 2025 and 2026 are spent. American demand between coins made 1.07 (p 0.055, not shown), but its score hardly ranks the coins any more (0.070 in 2021, 0.003 in 2026): a weak candidate. Spot against perpetual failed. Fees looked up: 4.5 to 6 bp a side at the common exchanges, 20 to 25 at two simple products (table in the result). Open: which exchange the owner uses, and whether either shall run as a paper book | [`coin_premia/RESULT.md`](research/next-level/results/coin_premia/RESULT.md) | owner |
 | **Our own paper account** runs since 28 December 2026 beside Alpaca, books from 22 December: best three stocks of the past half year, coin trend, the owner's own trades (his yes of 28 December). Both rules are unproven (Tier C); only the months to come count. Outside platforms are not needed: Binance and Bybit refuse GitHub's servers, eToro could not be confirmed as demo money, Interactive Brokers needs a running gateway | [`DESK_ACCOUNT.md`](DESK_ACCOUNT.md) | none |
-| `best_stock`: best three S&P 500 stocks of the past half year held for half a year led in every starting month since 2015 (t 1.84 over 2001 to 2026, largest loss 71%, picked among 100 cells): worth watching, not proven | [`best_stock/RESULT.md`](research/next-level/results/best_stock/RESULT.md) | owner |
+| `best_stock`: best three S&P 500 stocks of the past half year: on full data only the index's money from June 2001 to 2021, largest loss 75%; its depot runs on until the owner decides | [`best_stock_d1/RESULT.md`](research/next-level/results/best_stock_d1/RESULT.md) | owner |
 | Selling volatility on coins is closed: nothing left in 2025 and 2026 on real trades (`coin_options`). Prediction markets: Kalshi's agreement forbids collecting data; other sources not looked at | [`coin_options/RESULT.md`](research/next-level/results/coin_options/RESULT.md), [`notes/volatility_scout.md`](research/notes/volatility_scout.md) | none |
 | Older parked points (drawdown rules, two-part book, stop rules of paper books and others) | `WORKPLAN.md`, "Open points" | owner |
 

@@ -2,92 +2,21 @@
 
 ## Resume here
 
-**29 December 2026, 19:25. Stage `testing` of `best_stock_d1` (FROZEN, plan 4d9c89a79cb0, commit 9134ee0812; P5 judged by January 1999 to May 2001 alone). This session goes on with the round; the other session only starts other teams. `mo_small_leaders` rejected at the count.**
+**29 December 2026, evening: round `momentum-r03` finished and handed in for `result_review`. Nothing runs, nothing is committed by the department.**
 
-**Step 1 is finished and handed to the head. PATH C AND C CUT WERE NOT RUN on real prices, in no form. STOP until his word.** Nothing runs.
+- **Panel** `ext/sharadar/panel/` (1998 to 2021, meta 38930961ddc7): built, repaired, rebuilt by a second person row by row, released by the head. Read it with `scripts/research/sharadar/panel.py` `load`. Missed on record: daily correlation with RSP 0.994 instead of 0.995, the fund's closing price. Leave out `unit` lines; a share that leaves the exchange is sold at its first price over the counter.
+- **`best_stock_d1`**: frozen, run ONCE, recomputed, attacked. Flattered: 3.1% a year instead of 13.0 (12.2 on record) for June 2001 to 2014; P4 missed. Result `next-level/results/best_stock_d1/`, entry `entries/best_stock_d1.yaml`, drafts for record, `passed.yaml`, old pages and lesson 59 in `entries/best_stock_d1_record.yaml.txt`. Rows for the register: store `ext/sharadar/results/best_stock_d1/logs/rows.csv` (102; the 24 of the old path are entered).
+- **`mo_small_leaders`**: rejected at the count.
 
-| File | State |
-|---|---|
-| `scripts/research/best_stock/rerun_d1.py` | final, sha256 31f083f2afd5, read in full by the lead |
-| `config/research/best_stock_d1.yaml` | final, 3a2887e10bbf |
-| `tests/test_best_stock_d1.py` | 29 tests, green without a store, 1a9bb076cbbd |
-| `notes/momentum-r03_rerun.md` | complete: lock, checks, B against A, readings |
-| Logs, `rows.csv` (24 rows, for the head to enter in `registry.csv`), daily series of B | store `nl_results/best_stock_d1/` |
-
-All uncommitted. If a byte of script or settings changes, tests, checks and `old` run again. **All seven checks passed on this code; B repeats A exactly** (5,179 of 5,179 days).
-
-| Record form, 5 bp: a year; Sharpe ratio; largest loss | B | B mended | SPY |
-|---|---|---|---|
-| June 2001 to 2014 | 12.16%; 0.473; -71.5% | **12.99%**; 0.497; -71.5% | 5.66%; 0.301; -55.2% |
-| June 2001 to 2021 | 14.77%; 0.560; -71.5% | 15.33%; 0.577; -71.5% | 8.70%; 0.464; -55.2% |
-
-d of the plan is C less 12.99%. The mended days are worth 0.83 point, not the "about 1.0" of the plan (that came from the depot form, 1.04).
-
-**Next, exactly:**
-1. The head reads and commits the code, then in a SECOND commit the line `best_stock_d1,<that commit>,<time>,head` in `next-level/prereg/released.csv` (columns `id,commit,time,by`). Without it `new` refuses; the save commit 3a300452 is refused.
-2. After his word: `new --released <commit>` once, under `research_center.py run --`. It stops before any return if a pick of C or C cut falls on a doubtful day.
-3. `rc-checker` recomputes from the plan with own code (not reading the script first), `rc-skeptic` attacks the result; then result page, entry, and by the head `passed.yaml` and the record.
-
-**Third start, 29 December 2026 (night): stage `scouting` finished, handed in.** Nothing runs, no return computed. Checker: repaired panel agrees on every row (so it is released by the head's word). Draft plan `next-level/prereg/best_stock_d1.md` written, attacked (`notes/momentum-r03_skeptic_plan.md`), repaired, front matter valid. Card `ideas/mo_small_leaders.yaml` with the advice not to test. Round page complete.
-**Next, exactly:** the head decides P5 (lead proposes (b), the 29 new months alone), freezes the plan and pushes; then rc-quant writes `config/research/best_stock_d1.yaml` and `scripts/research/best_stock/rerun_d1.py`, runs the seven checks of section 7, then B and B mended against A, report to the lead, then C once; rc-skeptic on the result, rc-checker recomputes from the text. Everything below is the state of the second save and history.
-
-**Saved a second time on 29 December 2026: the laptop is switched off again. Nothing runs, no member is active, no return of any rule was computed. Files since commit 407f7c35 are not committed (the head does that).**
-
-### The head's order for `momentum-r03`, stage `scouting` (copied, the conversation may be gone)
-
-The owner bought data for exactly this and wants a strategy with a high return. Paths, for the lead and in full to every member: working folder `/Users/wombacni/Documents/tradestrat_quantdesk/.claude/worktrees/vigilant-lichterman-aab310`; Python `/Users/wombacni/Documents/tradestrat_quantdesk/.venv/bin/python`; `QUANTDESK_STORE=/Users/wombacni/Documents/tradestrat_quantdesk/data/store`; scratch: the session's folder, subfolder `momentum-r03`.
-Read first: `next-level/data/sharadar.md`, `us_panel.md`; `results/best_stock/RESULT.md` with its plan; `mo_narrow_or_wide` and the pages of r01 and r02 with the feedback; `lines/high_return/search/areas/smid_weekly.md` (SW14); PROTOCOL.md A17 (and A16 for reruns); lessons 1 to 58.
-
-**Licence, binding for everybody:** programs print statistics only. No table of prices, no history of a security, no bulk file goes into a context, a note, git or the site. A single company may be named with a return where a check needs it. Everything derived day by day stays in `ext/sharadar/`.
-
-**Part 1, the panel** (rc-data builds, rc-checker recounts from the text with own code). `ext/sharadar/panel/`, US common shares, 1998-01 to 2021-12 for now: one line a company (permaticker; share class by a written rule), total return, price as traded, dollars traded, member of the S&P 500 on the day, kind of ending and what it paid. Endings booked by their reason from `actions` (cash or shares as paid; bankruptcy and regulatory delisting as a loss on the cautious side, `by_reason_v1` as the model, all assumptions in one table). Days that double or halve and come back, and rises above 300%: marked, no signal and no fill on them. Volume zero means no fill. Tests: no look-ahead in membership and class; French's equal-weighted averages again with endings booked: does the gap of +0.1 to +0.3 points a month in 1998 to 2015 close? Also the S&P 500 members weighted equally against a published equal-weight figure. Of 2022 on nothing is loaded into the panel yet.
-
-**Part 2, best three on better data** (standing rule: rerun of a frozen rule, no new choice). The half-year form exactly as it runs in the depot and stands in `config/passed.yaml` (best three of the past half year, held half a year, all starting months), S&P 500 members with all vanished ones, from 1999 to 2015, where the old test had about half to four fifths of the members, and to 2021 as a comparison with the known figure. Write the note of the rerun first (what is rerun, on what, which figures are shown, what would change the word Passed: P1 to P6), have rc-skeptic read it, and **SEND IT TO THE HEAD BEFORE A RETURN IS COMPUTED.** His guess: the old 12.2% a year for 2001 to 2014 was flattered; a clean answer in either direction is wanted. The depot itself is the owner's and is not touched.
-
-**Part 3, one card for new ground, count only:** strong momentum in companies below the S&P 500, held in few names, fully paid. Reason: published momentum is larger in smaller companies, professionals are kept out by size, the owner can hold small stakes. Against it: r02 found mid-sized winners undecidable to 2021; SW14 c gave +3.2 points in 2017 to 2021 from one year; momentum broke down in 2009; published figures are before costs and rest on the smallest shares; the short side is out.
-Write down: the size class by dollars traded known on the day (above about 2 million dollars a day at the prices of the time, below the large ones), number of names, holding time, ranking window: ONE form chosen for a reason from published work, not a grid; the average of sensible windows beside it if need be. Costs by size and period; the years to 2002 need their own cost. Count cases and give the chance in 100 to see the lead at the published size and at half of it, against an equal-weighted index of the same class and against the S&P 500 in money. How 1999 to 2015 would be split between a part that may stop and a part that decides, and what 2016 to 2021 and the closed years from 2022 can still say. Published portfolios of these years (French, momentum by size) are known: say what is therefore not blind.
-**No return of any rule, no mean of a ranking, before the head's word.**
-
-Team: rc-data, rc-checker, rc-quant for counts, rc-skeptic for the note of part 2, at most one rc-scout (robots.txt and terms by one member first). Heavy computations through `research_center.py run --`; at least 30 GB stay free. Commit nothing. The turn ends with a report: the panel's checks, the note of part 2 ready for the head's yes, the card of part 3 with its numbers and odds.
-
-### Done
-
-| What | Where | State |
-|---|---|---|
-| Specification, assumptions | `notes/momentum-r03_panel_spec.md`, `config/research/sharadar_panel.yaml` (block `units` new) | complete |
-| **Panel** `ext/sharadar/panel/` | 25 year files, `lines` (with `unit`), `ends`, `checks.json`, `meta.json` (38930961ddc7) | **new and whole**: all four repairs in, swapped in one go, rows of every year equal the count in `meta.json` |
-| Code and test | `scripts/research/sharadar/panel.py`, `panel_check.py`, `panel_rsp.py`, `panel_volume.py`, `tests/test_sharadar_panel.py` | 9 tests green, ruff clean |
-| Notes on the panel | `notes/momentum-r03_panel.md`, `notes/momentum-r03_panel_check.md` | builder's complete; checker's is on the panel BEFORE the repairs |
-| Access, costs, size | `notes/momentum-r03_access.md`, `notes/momentum-r03_costs_and_size.md` | complete |
-| Counts for part 2 | `notes/momentum-r03_count_rerun.md`, `scripts/research/center/momentum/r03_count_rerun.py` | complete, but run on the panel before the repairs (4cf283364088): repeat once, 15 seconds |
-| Counts for part 3 | `notes/momentum-r03_count.md`, `r03_count.py`, `r03_wide.py`, `config/research/mo_small_leaders_count.yaml` | complete, on the repaired panel; **not yet read against by the lead** |
-| Round page | `rounds/momentum-r03.md` | **half written**: feedback section and pointers only |
-
-**Part 1.** French at S3 passes (-0.09, -0.01, -0.06 points a month). **RSP misses the limit: 0.994 against 0.995; the limit stays. Missed because of the yardstick:** the fund's closing price bounces and is undone the next day (lag-1 autocorrelation of the difference -0.45; correlation over 21 days 0.9998; without the bounce 0.9995). The same equal weight from the desk's other prices agrees with the panel at 0.99993 and misses against RSP too (0.9925); SPY itself reaches only 0.992 against its own total-return index. Fee, calendar of index changes and rebalancing day move it by 0.0002 at most.
-**Whether the panel is released is the head's decision.** Exchange moves after 2021 (names and dates) are confirmed by him.
-Known limits: `unit` finds the 668 units, takes at least one other unit with them and misses about 8. Nasdaq's double-counted volume: the files do not settle whether Sharadar adjusted it (a step only in 2001, inside the Nasdaq collapse; lines that moved to the NYSE speak against a large extra count). The class of part 3 to 2003 hangs on this: with the divisor 120 to 230 names a month fall out.
-
-**Part 2, counts.** The old source ranked 48 to 55% of the members in 2000 to 2005, 85% in 2015, 99% from 2019; the panel nearly all. Same picks: 298 of 558 to 2015, 209 of 216 after. 262 of 267 new picks had no price in the old source, none differs by membership. No mark and no day without volume at any new pick; 55 picks end while held, all takeovers.
-
-**Part 3, counts** (form: outside the S&P 500, from 2 million dollars a day and below the members' median, top tenth by 6 months without its most volatile third, 5 names a month, six parts, held 6 months). **Not decidable:** 16 points a year needed against the class and 20 against SPY over 1999 to 2021 (80 of 100); chance to see the lead 24 in 100 at the size of 1980 to 1998 (6.9 points), 11 at half; 9 at the size of these years (2.8), 6 at half; no lead at all shows in 5. Splitting makes it worse (at most 13.5 in 100 pass both parts). 2022 on would need 29 points a year.
-
-### What was running
-
-Nothing. All members have handed in. No return of any rule was computed.
-
-### Next step, exactly
-
-1. Repeat `r03_count_rerun.py` on the repaired panel; `rc-checker` compares the repaired panel on what the repairs touch (`primary`, `ends`, S3).
-2. **Lead writes the note of part 2 as a draft plan `docs/research/next-level/prereg/best_stock_d1.md`: NOT BEGUN, no file exists.** A16 asks for a frozen file; model `reruns_wave1.md`, front matter by `scripts/nl/bench/prereg.py` (with `side_reads`). Thoughts, not decisions: two forms, the record's (`mean_book`, mean of six starts; 12.2% and P2 to P4 come from it) and the depot's (six parts left alone; 15.1% June 2001 to 2021 in r01); the record's form decides. Path A the old figure, B the old code on the old data today (also with the seven days mended), C the panel's prices and members, and C cut to the names B could price (separates missing companies from other source). C less B on the same days, bootstrap of whole months; words fixed beforehand (flattered, not flattered, not separable from chance). 5 bp a side as frozen, double, and the period's cost beside it before 2001. Table of all first years; 1999 to May 2001 shown apart. A share that leaves the exchange or ends: written rule needed (first price over the counter; `ends.parquet`). The open points of the frozen rule stand in the count note. For P5 the head decides BEFORE the figures whether 1999 to 2015 is one further set or the new years alone. 2022 on is not touched.
-3. `rc-skeptic` attacks it, lead repairs, **then to the head at once; no return before his yes. Do not wait for part 3.**
-4. Lead checks the count of part 3 (error, mapping of the published size, cost), writes the card `ideas/mo_<id>.yaml` with the odds above and, as it stands, the advice not to test; finishes the round page; reports.
-
-**Word of the head, 29 December 2026, second save:** the panel is RELEASED for part 2 once the checker has compared the repaired state. The miss against RSP stays on record as missed; the reason is the fund's closing price, shown by two independent figures (0.99993 against the desk's other prices, 0.9998 over 21 days). Part 3: read the count against, then the card with your advice; at 9 to 24 chances in 100 I expect "not decidable" and no plan.
+**Next step:** the head reviews. For the next lead: `rounds/momentum-r03.md`, "What the next round should do" (inventory of the records that stand on the survivor list, `multi_premium` through `mom_div` first). Not again: another form or span of the best three; strong names below the S&P 500; the years from 2022 for either.
+**Licence, for everybody:** programs print statistics only; no table of prices, no history of a security, no list of picks with returns; daily files only under `ext/sharadar/`.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-29 evening, lead of r03: result recomputed (agrees) and attacked (stands with limits); result page, entry, drafts, round page written; handed in.
+- 2026-12-29 19:35, lead of r03: path C run once; headline to the head; checker and skeptic started.
 - 2026-12-29 19:25, lead of r03: rerun ready for the head: lock, 29 tests, seven checks on the final code, B repeats A; C not run.
 - 2026-12-29 19:20, quant (momentum-r03): rerun_d1 final: lock with the head's mark, tests, seven checks passed, B repeats A. Path C not run. Hashes and next step in `notes/momentum-r03_rerun.md`.
 - 2026-12-29 19:12, lead of r03: SAVE for another session. Rerun: code written, seven checks passed, B repeats A exactly; C not run; test file and note open.

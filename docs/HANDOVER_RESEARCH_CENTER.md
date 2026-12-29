@@ -8,10 +8,9 @@ For a new head of research (`/research-center`) without memory of the old sessio
 
 | Old session | New session |
 |---|---|
-| section 1, round `momentum-r03` to its close, with its files (`departments/momentum/`, `best_stock_d1`, `scripts/research/best_stock/`, `ext/sharadar/panel/`, the entry `best_stock` in `config/passed.yaml`) | the talk about the teams (section 4), new rounds of all other departments |
-| section 2, the coin depot until its first purchase | everything after that |
+| section 2, the coin depot until its first purchase | the talk about the teams (section 4), all new rounds, `momentum` included |
 
-- The new session starts nothing in `momentum` and does not touch these files. Sections 1 and 2 are there so that it could take over **if the owner says that the old session is gone**, or if `momentum-r03` stands still in `state.yaml` with no sign of life for a day.
+- Section 2 is described so that the new session could take over if the owner says that the old one is gone.
 - Work in a worktree and on a branch of your own. Files both append to (`state.yaml`, `trials.csv`, `registry.csv`, `frozen.csv`, `knowledge_base.yaml`, `CHANGELOG.md`, `HANDOVER.md`): whoever merges second takes `main` in first, keeps both sides' lines and runs `knowledge_base.py render`.
 - The laptop is shared: four heavy computations over both sessions, always through `research_center.py run --`; end only processes you started.
 
@@ -22,25 +21,16 @@ For a new head of research (`/research-center`) without memory of the old sessio
 3. `MAIN=/Users/wombacni/Documents/tradestrat_quantdesk`, `PY=$MAIN/.venv/bin/python`, `QUANTDESK_STORE=$MAIN/data/store` (exported in every call). Then `$PY scripts/research_center.py check`, `signal go`, `status`.
 4. The agents of the old session cannot be reached from yours.
 
-## 1. With the old session: the rerun of the best three (`momentum-r03`, stage `testing`)
+## 1. Done: the rerun of the best three, and what it leaves
 
-**Question:** what is left of the half-year best three of the S&P 500 (12.2% a year for June 2001 to 2014) when the vanished companies have prices? Bought data: [`sharadar.md`](research/next-level/data/sharadar.md); checked panel in `ext/sharadar/panel/`, released by the head.
+`momentum-r03` is closed (29 December, evening). With every S&P 500 member priced the best three of the past half year made 3.1 instead of 13.0% a year from June 2001 to 2014 and only the index's money to 2021, with a largest loss of 75% ([result](research/next-level/results/best_stock_d1/RESULT.md)). It is no longer Passed. **Whether its depot runs on is the owner's decision; he has been asked.**
 
-- **Plan frozen:** [`best_stock_d1.md`](research/next-level/prereg/best_stock_d1.md), sha256 `4d9c89a79cb0`, commit `9134ee0812`. The text does not change any more.
-- **The program is written** (`config/research/best_stock_d1.yaml`, `scripts/research/best_stock/rerun_d1.py`), **not yet read by a head, and its test file is missing.** All seven checks passed; the script was changed once more afterwards, so they run again on the final code. Logs and 24 register rows: `nl_results/best_stock_d1/logs/` in the store.
-- **The old path repeats the record on all 5,179 days.** With the seven false days mended it made 12.99% a year from June 2001 to 2014 (printed: 12.2%), SPY 5.66%. The new figure is compared with 12.99%.
-- **No return on the new data exists.** Paths C and C cut have not been run, by nobody.
+**The best next job for the new session:** the old store is close to a list of survivors, and other records stand on it.
+1. An inventory by reading only: every record on S&P 500 or Nasdaq-100 members with years before 2016, its first year, its share of missing members, whether it buys or sells the extremes of a ranking. `multi_premium` first: it is Passed and holds up to a fifth `mom_div`. List to start from: entry `best_stock_d1` in the knowledge base.
+2. Then frozen reruns on `ext/sharadar/panel` (loader `scripts/research/sharadar/panel.py`, model `best_stock_d1`) for those that led or narrowly trailed their benchmark: the owner's standing rule.
+3. No other form of the best three. Programs print no picks by name.
 
-Order of the next steps:
-1. A new `rc-quant` finishes `tests/test_best_stock_d1.py` (above all: `new` refuses without a released commit) and the note, then runs tests, checks and `old` once more on the final code; a new lead reads the rest of the script.
-2. **Stop. The head reads the code, commits it and freezes the code commit** (`PYTHONPATH=scripts/nl:. $PY -c "from bench import prereg; print(prereg.freeze('best_stock_d1','<commit>'))"`).
-3. C and C cut once (`rerun_d1.py new --released <commit>`); `rc-checker` recomputes with own code from the plan; `rc-skeptic` attacks the result.
-4. New figures into the record, `config/passed.yaml`, the knowledge base, the site; close the round.
-
-**"Passed" may be lost.** P5 is judged on January 1999 to May 2001 alone, because the owner's rule (A17) says "every further set of data". A truly better rule keeps the word in only 36 of 100 cases. The owner was told on 29 December and offered a least length for all strategies; he answered that both the book and the S&P 500 will have done badly around the dot-com crash, and asked for no change. **So the rule stays as written.** What counts is the comparison with SPY in the same months, beside a Sharpe ratio above zero. The span holds the last year of the boom as well as the first of the crash.
-His depot "best three" runs on whatever comes out; it changes only on his explicit yes.
-
-Part 3 of the round is finished: strong momentum in smaller companies (`mo_small_leaders`) rejected at the count, 9 to 24 chances in 100.
+`momentum` is free for the new session from now on.
 
 ## 2. With the old session: the coin depot waits for Binance
 
@@ -54,16 +44,16 @@ Part 3 of the round is finished: strong momentum in smaller companies (`mo_small
 
 ## 3. State of the center
 
-- All rounds but `momentum-r03` are closed; all other departments rest. Review of cycle 3: [`CYCLES.md`](research/center/CYCLES.md): the desk is short of years, not of ideas.
+- All rounds are closed, all departments rest. Review of cycle 3: [`CYCLES.md`](research/center/CYCLES.md): the desk is short of years, not of ideas.
 - **Before a round starts, fill the line of the table in `CYCLES.md` for its ground:** swing, years, the smallest lead that shows in 80 of 100 cases. Below 50 chances in 100 at the source's size the ground waits.
 - **What the bought data still allow** (head's judgement, no order): momentum forms on large and middle-sized companies over 1999 to 2021. Accounts and market values are not in the plan he pays for. Years from 2022 stay closed without a frozen plan and the head's written order.
-- One confirmed result (the coin ranking), six strategies Passed (`config/passed.yaml`).
+- One confirmed result (the coin ranking), five strategies Passed (`config/passed.yaml`).
 
 ## 4. The owner wants to look at the teams (his word, 29 December, evening)
 
-**"Ich werde aber mit dem anderen Research center auch prüfen wollen, ob wir leicht andere Teams aufstellen sollten."** This is a talk with him, not an order to rebuild: bring facts and one proposal, change charters, roles or `state.yaml` only after his yes. Section 1 goes on beside it.
+**"Ich werde aber mit dem anderen Research center auch prüfen wollen, ob wir leicht andere Teams aufstellen sollten."** This is a talk with him, not an order to rebuild: bring facts and one proposal, change charters, roles or `state.yaml` only after his yes. The inventory of section 1 can begin beside it.
 
-**What the six departments brought in 19 closed rounds:**
+**What the six departments brought in 20 closed rounds:**
 
 | Department | Rounds closed | Outcome |
 |---|---|---|
@@ -71,7 +61,7 @@ Part 3 of the round is finished: strong momentum in smaller companies (`mo_small
 | `crypto` | 5 | three clean noes, two not decidable |
 | `cross_asset` | 3 | one clean no, two not decidable; found new data (Hyperliquid accounts, share contracts) |
 | `masters` | 3 | two clean noes, one not decidable (the literature list, now walked) |
-| `momentum` | 2, one open | two not decidable, for lack of years; now has the bought data |
+| `momentum` | 3 | two not decidable for lack of years, one clean no on the bought data (the best three) |
 | `events_flow` | 2 | one clean no, one not decidable |
 
 **What the old head saw (judgement, to be questioned):**

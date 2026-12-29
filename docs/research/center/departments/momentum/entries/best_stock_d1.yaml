@@ -1,0 +1,45 @@
+- id: best_stock_d1
+  title: Rerun of the best three S&P 500 stocks of the past half year on data with the companies that vanished
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-29'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: 6 months
+  idea: 'Same rule, better data: rank the S&P 500 members by the past six months, buy the best three, hold six months, all six starting months, now with a price for every member since 1999.'
+  reason: Half of the members of 2001 and a fifth of those of 2014 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar/panel (prices, members, endings), SPY from the same source, T-bill; old path as best_stock
+  period: 1999-01-05 to 2021-12-31
+  data_read:
+  - ext/sharadar/panel, S&P 500 members | 1999-01-05 to 2001-05-31 | rerun, years never read for this rule
+  - ext/sharadar/panel, S&P 500 members | 2001-06-04 to 2021-12-31 | rerun, not blind (the rule was read on the old data)
+  result: 'June 2001 to 2014, a year after costs: 3.1% with all companies against 13.0% on the old data mended (12.2% on record) and 5.7% for SPY; difference -9.9 points (-18.1 to -2.3). Cut to the companies the old data had, the new data gives 13.0%: the gap is the missing companies. June 2001 to 2021: 8.8% against 8.7% for SPY,
+    Sharpe 0.39 against 0.46 (difference -0.07, -0.35 to 0.19), largest loss 75% against 55%, made good in December 2016. January 1999 to May 2001: 35.6% against 2.0%, 70% of 1999 from two shares. 1999 to 2021 11.4% against 8.0%, without 1999 7.0% against 7.5%. The Sharpe ratio trails SPY from every first year 2000 to 2017.'
+  headline:
+    metric: points a year, June 2001 to 2014, all companies less the old data mended
+    value: -9.93
+    lo: -18.13
+    hi: -2.32
+  benchmark: SPY with dividends; the same rule on the old data
+  verdict: 'Flattered. Condition P4 of Passed is missed (Sharpe ratio 0.392 against 0.464, June 2001 to 2021), so best_stock loses the word. Not shown to be worse than SPY: the same money at a larger risk. P2 and P5 met. The later years (2022 on, 0.84 on record) are untouched and now carry the rule alone; it was chosen with them in view.'
+  plain: "With the companies that vanished, the best three S&P 500 stocks of the past half year only matched the index fund from June 2001 to 2021: 8.8% against 8.7% a year, with a fall of 75% on the way, the fund 55%."
+  no_record: "A rerun of an existing strategy on better data; its figures go into the record of best_stock, which is written anew."
+  failure_class: data_or_cost_assumption
+  locked_read: none; 2022 on not opened
+  trials: 1
+  reopen_if: Months after December 2026. Not another form of the rule on the same years.
+  notes: 'The 10 points are what happened to three names at a time, not the size of the bias in general; a rough estimate from many names is about 4 points a year for this rule. 99% of the members the old source could rank in 2000 to 2014 were still listed at the end of 2021, about one in ten of the others. Rules that buy or sell the extremes of a ranking are hit, the middle hardly.
+    Other records on S&P 500 members before 2016 stand on the same or partly mended data: mo_narrow_or_wide, slope_rank, ath_trend, trend_factor, mom_div, tech_momentum, learned_weights, short_term_mix, turnover_continuation, reversal_lowturn, loser_eom. reruns_wave1 covers years from 2016 only. Recomputed by a second person with own code (3.07 and 8.84%, all picks alike). One counted trial (A16), 126 register rows.
+    Parent: best_stock.'
+  config: config/research/best_stock_d1.yaml
+  links:
+    prereg: docs/research/next-level/prereg/best_stock_d1.md
+    result: docs/research/next-level/results/best_stock_d1/RESULT.md
+    code: scripts/research/best_stock/rerun_d1.py
+  sources:
+  - docs/research/next-level/results/best_stock_d1/RESULT.md
+  - docs/research/next-level/results/best_stock_d1/result.json
+  - docs/research/next-level/prereg/best_stock_d1.md
+  - docs/research/center/departments/momentum/notes/momentum-r03_rerun_check.md
+  - docs/research/center/departments/momentum/notes/momentum-r03_skeptic_result.md

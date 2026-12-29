@@ -150,6 +150,17 @@ def best_three(spec: dict) -> pd.DataFrame:
     return pd.DataFrame(r).assign(exposure=1.0)
 
 
+def best_three_full(spec: dict) -> pd.DataFrame:
+    """Years to 2021 from the rerun on full data (best_stock_d1, run once), later years as best_three."""
+    a, b, c, _ = map(pd.Timestamp, spec["split"])
+    path = store() / "ext/sharadar/results/best_stock_d1/new_daily.parquet"
+    x = pd.read_parquet(path).loc[a:b]
+    gross = (1 + x["C"]) ** 2 / (1 + x["C 10 bp"]) - 1  # not saved; from the two costs, to 1e-7
+    new = pd.DataFrame({"net": x["C"], "net_2x": x["C 10 bp"], "gross": gross, "exposure": 1.0})
+    old = best_three({**spec, "split": ["2001-01-01", *spec["split"][1:]]})
+    return pd.concat([new, old.loc[c:]])
+
+
 def coin_week(spec: dict) -> pd.DataFrame:
     """The saved days of one form of the week-ahead ranking; net is the positions' return alone."""
     d = pd.read_parquet(store() / "nl_results" / spec["files"][0])
@@ -157,7 +168,8 @@ def coin_week(spec: dict) -> pd.DataFrame:
     return d[["net", "net_2x", "gross", "exposure"]]
 
 
-MAKERS = {f.__name__: f for f in (coin_trend, coin_america, coin_straddles, best_three, coin_week)}
+MAKERS = {f.__name__: f for f in (coin_trend, coin_america, coin_straddles, best_three,
+                                  best_three_full, coin_week)}
 MARGIN = {"coin_trend", "coin_america", "coin_straddles", "coin_week"}
 
 
@@ -277,6 +289,8 @@ def write(sid: str, spec: dict, entry: dict, run: str, out: Path = SNAP) -> Path
         "daily_file": False, "family": entry["family"],
         "result_doc": entry["links"].get("result"),
     }
+    if spec.get("correction"):
+        summary["correction"] = spec["correction"]
     if later:
         summary["holdout"] = {**later, "read_count": 1}
     advice = evidence.audit_verdict(sid)
@@ -317,7 +331,8 @@ def main(argv: list[str] | None = None) -> None:
             print(sid, "gives the published figures again:", [round(s, 2) for s in seen],
                   "sessions", [len(p) for p in parts])
             continue
-        if any(SNAP.glob(f"*/{sid}/summary.json")):
+        anew = "run" in spec and not (SNAP / spec["run"] / sid).exists()  # corrected: a new run
+        if any(SNAP.glob(f"*/{sid}/summary.json")) and not (anew and spec.get("correction")):
             print(sid, "has a record already")
             continue
         print(write(sid, spec, entries[sid], spec.get("run", cfg["run"])).relative_to(ROOT))

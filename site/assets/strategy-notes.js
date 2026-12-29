@@ -222,10 +222,10 @@ export const NOTES = {
       "Members of the index on the day of the signal, ranked by total return over six months.",
       "Decided at the last close of a month, bought at the next close, not touched for six months. All six starting months are averaged.",
       "Costs are 5 bp a side. A stock that disappears is paid its last price less a loss for the way it ended.",
-      "Full result: docs/research/next-level/results/best_stock/RESULT.md.",
+      "Full results: docs/research/next-level/results/best_stock/RESULT.md, and with the vanished companies best_stock_d1/RESULT.md.",
     ],
     why: "Strong stocks tend to stay strong for some months; three names keep that effect undiluted.",
-    risks: "Three names can lose most of their value together: the largest loss was 71%. The form was picked from 100 variants, and many companies that left the index before 2016 are missing.",
+    risks: "Three names can lose most of their value together: the largest loss was 75%. The form was picked from 100 variants. With the companies that vanished it only matched the index from 2001 to 2021.",
   },
   coin_options: {
     summary: "Sells 30-day straddles on SOL, XRP and BNB every day at the price sellers really got, and hedges the price move once a day.",
