@@ -13,6 +13,13 @@ point_in_time: >
   revisions not known. Supply is project-reported. May describe, not prove, before 2021.
 dead_names: partly; 69 of 864 assets with CapMrktEstUSD ended before 2026; SplyCur only 139 assets, many coins missing
 second_source: CapMrktEstUSD and SplyCur against each other on the overlap; public supply figures of a sample of coins by hand
-status: owner
-decision: waits for the owner (data engineer, not decided by the head)
-date: 2026-12-28
+status: loaded
+loaded: >-
+  29 December 2026, into data/store/ext/cr_coinmetrics/ (55 MB): daily series of 754 assets to 31 December 2024 (market value, price,
+  SplyCur, activity measures), the files as of eight half-year ends 2021 to 2024 (from public forks of coinmetrics/data, because the
+  repository's own history was cut in March 2026), assets the free data dropped, and a map to Binance perpetuals. Verdict: limits
+  (docs/research/next-level/data/cr_coinmetrics.md).
+decision: >-
+  Owner, 29 December 2026: data for non-commercial use may be used for this private research. Head, same day: approved, at most 0.3 GB, into the local store only; nothing of it is published or committed.
+  First the counts that decide whether market value over price shows releases at all; supply before 2021 may describe, not prove.
+date: 2026-12-29

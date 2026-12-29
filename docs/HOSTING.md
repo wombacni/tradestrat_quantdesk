@@ -19,7 +19,8 @@ and shows everything in full; the code repository stays public; the site runs wi
 | **The laptop** | Research only: new tests on the local store (`data/store/`, [DATA.md](DATA.md)), the purchased minute bars, and the daily files of new records for the private repository | by hand |
 
 GitHub Pages is switched off (`PUBLIC_SITE` = `off`, site unpublished). Everything committed to the public repository
-stays public, also `history/` and the branch `market-cache`.
+stays public, also `history/` and the branch `market-cache`. Both hold price series; the owner knows and
+leaves it so for now ([DATA_LAYER.md](DATA_LAYER.md), "Price series that are public").
 
 ## The market clock: what starts when
 

@@ -56,6 +56,24 @@ the next source. Owner options: confirm with TD, upgrade, or flip the switch.
 5. A free **FRED API key** (`FRED_API_KEY`) unlocks daily-close cross-checks for S&P 500, Nasdaq 100,
    Nikkei, VIX, oil and US yields. Strongly recommended. Without it these checks are skipped, not failed.
 
+### Price series that are public (noted 29 December 2026, for the next clean-up or check)
+
+The site is private, the repository is not. These price series can be read by anyone:
+
+| Where | What | Written by |
+|---|---|---|
+| branch `market-cache`, `daily/yahoo/` and `daily/twelvedata/` | daily bars, 43 and 27 symbols, the longest looked at from August 2020; one commit, replaced each time | `scripts/save_market_cache.sh`, called by `market-data.yml` (about every half hour on trading days) and the close run of `pages.yml` |
+| the same branch, `quotes/`, `deviations/`, `radar/` | last quotes, comparisons of the sources, sector radar | the same |
+| `main`, `history/intraday/QQQ.csv.gz` and `_GDAXI.csv.gz` | 5-minute bars from Yahoo since 18 and 21 September 2026 | `load_intraday_store(save=True)` in `quantdesk/data.py`, committed by the close run |
+
+**Owner's decision, 29 December 2026: both stay as they are.** Nobody changes this without his word. What a later clean-up has to know:
+
+- The site build restores the cache from the branch, and the opening-range records need the 5-minute bars, because Yahoo serves only about 60 days of them. Move first, delete after.
+- The natural place is `quantdesk-private`. The build's key there is read only; writing needs a second key, which the owner has to allow.
+- Deleting the files on `main` leaves their older states in the git history. Rewriting that history is advised against: the frozen test plans name commits by their hash.
+- The terms of Twelve Data and Yahoo on showing or passing on data: the licence flag above, and the scout's reading of 29 December (`docs/HANDOVER.md`).
+- Any check of the data layer should list again what is public: `git ls-tree -r origin/market-cache` and `git ls-files history`.
+
 ## 1. Source matrix
 
 Canonical IDs stay the current `config/market.yaml` keys, so the site does not change. The matrix lives

@@ -1,0 +1,8 @@
+AdrActCnt    liquid perpetuals with it, mean a day {2021: 39, 2022: 41, 2023: 41, 2024: 43}
+   ended by 2024 among them: 10 | 2024: 1INCH, AAVE, ADA, ALGO, ALPHA, ANT, BAL, BAT, BCH, BTC, COMP, CRV, DASH, DGB, DOGE, EOS, ETC, ETH, GAS, KNC, LDO, LINK, LPT, LTC, MANA, MKR, NEO, OMG, PERP, POWR, QNT, REN, SNT, SNX, SUSHI, TRX, UMA, UNI, XEM, XLM, XRP, XVG, YFI, ZEC, ZRX
+TxTfrCnt     liquid perpetuals with it, mean a day {2021: 40, 2022: 42, 2023: 42, 2024: 44}
+TxCnt        liquid perpetuals with it, mean a day {2021: 40, 2022: 42, 2023: 42, 2024: 45}
+FeeTotNtv    liquid perpetuals with it, mean a day {2021: 16, 2022: 16, 2023: 15, 2024: 16}
+IssTotNtv    liquid perpetuals with it, mean a day {2021: 37, 2022: 39, 2023: 39, 2024: 42}
+SplyCur      liquid perpetuals with it, mean a day {2021: 38, 2022: 40, 2023: 40, 2024: 42}
+FlowInExUSD  liquid perpetuals with it, mean a day {2021: 2, 2022: 2, 2023: 2, 2024: 2}

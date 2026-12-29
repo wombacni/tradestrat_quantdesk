@@ -11,6 +11,8 @@ idea that belongs to another department gets a card with that department's name.
 
 ## Current direction
 
+**After round 3 (head, 29 December 2026): the department rests.** The 92 untested literature entries are walked: 61 covered by later tests, 27 stand, four need data (table: `notes/masters-r03_literature_entries.md`). Insider purchases in small companies stopped at the cost of trading (0.80% a round trip against a bar of 0.6%, four fifths of it assumed). Do not walk the list again. Before any scout starts, one member reads robots.txt and terms and hands over a list of allowed sites.
+
 **After round 2 (head, 29 December 2026): the department rests.** Published rules of known investors no longer promise a high return (round 1), and traders with the best public record did not go on winning (round 2, `ma_gmx_follow`). It starts again with a new kind of source on people who win, not with another choice by past gain.
 
 **Owner's word, 28 December 2026 (goes before the points below):** he is looking for strategies with a high return. More swing is accepted if the return pays for it; swing alone is no reason to reject an idea. The first card must be a rule that seeks a high return, stated in money a year with its largest loss

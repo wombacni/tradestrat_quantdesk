@@ -1,0 +1,22 @@
+id: ma_evening_results
+department: masters
+title: Buy in the evening after strong results, sell at ten the next morning
+thesis: >-
+  Results are filed between 16:00 and 17:30 New York time. If the last price before 18:00 stands at least two usual daily ranges above the close, buy from 18:01 with a limit order in the evening session, sell at 10:01 the next morning. At most ten positions of a tenth, fully paid.
+  OUTSIDE THE HEAD'S FORM for this round (orders by 15:50, held for days). Shown because it is the only old find with enough cases, unread years and one missing number that could be measured.
+who_pays: Those who sell into the rise in a thin evening market, and those who can only trade in the morning. It ends when more people trade in the evening; 2021 may already show that.
+source: >-
+  The desk's own screen of 27 December 2026 (area news_clock, NC09 D), chosen after a first look among 85. No paper read. From memory: work on the time after the close finds that quotes take in results within minutes, which speaks against it.
+nearest: [earn_react_intraday, ef_gap_auction, night_day, idea_hr_earnings_small]
+new: >-
+  No new idea: the open next step of NC09 D, which no team took up. The tested entries start at the open or later. Searched: evening, after-hours, after the close, overnight, extended.
+data: >-
+  ext/alpaca_minutes and 8-K times. On record (2017 to 2021, up one daily range, no new computation): 219 cases a year; bought at the high of the first minute 43 bp after costs (t 2.9), by year 78, 63, 62, 27, -30; at the highest price of three minutes 26 bp. All of it comes from moves over two daily ranges, also seen afterwards.
+  2022 to 2026 unread. With as many cases there, chance in 100 at 43 bp 90, at half 43; at 26 bp 55, half 23. These are flattered: the form was picked on the same years.
+  CORRECTED 29 December: this card first said that evening quotes were missing. They were measured on 27 December (news_clock.md, last section); see the decision.
+  Money on record: 11% a year for the account, largest loss 13%, last year -1%. Only a program can do it, at midnight German time.
+status: rejected
+decision: >-
+  Head, 29 December 2026: known before. The missing number was measured on 27 December (news_clock.md, last section): 66 of 240 trades had no two-sided quote and carried the gain; the 174 with one kept 3 bp after half the spread. Dropped as a trade then, and dropped now.
+kb:
+date: 2026-12-29

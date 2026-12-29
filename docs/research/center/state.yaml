@@ -121,3 +121,27 @@ rounds:
   feedback: The confirmed coin ranking runs on as a simulated depot; looks after 2027 and 2028 are frozen, the yearly
     fit starts by itself.
   closed: '2026-12-29T10:10:40+00:00'
+- id: crypto-r04
+  department: crypto
+  stage: closed
+  started: '2026-12-29T11:39:50+00:00'
+  outcome: not_decidable
+  feedback: 'Growing supply: the free figure''s large steps are mostly no releases, and what plain dilution brings
+    is too small to be seen; no test, no return looked at.'
+  closed: '2026-12-29T12:15:06+00:00'
+- id: masters-r03
+  department: masters
+  stage: closed
+  started: '2026-12-29T11:39:50+00:00'
+  outcome: not_decidable
+  feedback: Of 92 untested literature ideas 61 are answered by later tests and 27 stand; the one reopened, insider
+    purchases in small companies, stopped at the cost of trading before any return was looked at.
+  closed: '2026-12-29T12:14:20+00:00'
+- id: cross_asset-r03
+  department: cross_asset
+  stage: scouting
+  started: '2026-12-29T12:14:20+00:00'
+- id: models-r04
+  department: models
+  stage: scouting
+  started: '2026-12-29T12:15:06+00:00'

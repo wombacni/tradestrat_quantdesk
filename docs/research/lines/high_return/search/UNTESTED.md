@@ -183,7 +183,7 @@ One loose end from `holdings`, not a new search: `HO11 b` (stocks sold by funds 
 |---|---|
 | `ext/de_midcaps` prices, `ext/intl_stocks` | survivors only; dead German and foreign names missing |
 | `ext/cef_daily`, `ext/muni_cef` | living funds only (542 gone) |
-| `ext/us_stocks_delisted` (DoltHub) | unnamed origin, serious faults, not approved |
+| `ext/us_stocks_delisted` (DoltHub) | unnamed origin, serious faults; released for local research by the owner on 22 December, but no dead names before 2018 |
 | Cash mergers from `alpaca_minutes/corporate_actions` | the terms appear for deals that closed: choosing them looks ahead; broken deals absent |
 | Dividend payment dates (`ev60`) | `payable_date` is filled only from late 2019 (checked: 5 rows 2016, none 2017-18) |
 | ETF holdings (`nport`) | from 2019Q3: two years before the lock |

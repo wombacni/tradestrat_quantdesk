@@ -14,7 +14,7 @@ needed_for: [ca_float_growth]
 point_in_time: time of the block; the chain does not change. The folder of a day is written the same day by the list of tables
 dead_names: yes, every contract that ever moved. Coins that live on their own chain (Solana, Avalanche, Sui and others) are missing, perhaps half of all perpetuals (from memory)
 second_source: totals of a few contracts against their published supply; the logs table of the same bucket is not independent
-status: requested
+status: refused
 decision: >-
-  Head, 29 December 2026: waits. It would stand in for Coin Metrics if the owner says no there; decided after his answer.
+  Head, 29 December 2026: its idea is rejected.
 date: 2026-12-29

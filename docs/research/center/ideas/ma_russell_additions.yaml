@@ -1,0 +1,15 @@
+id: ma_russell_additions
+department: masters
+title: Shares about to enter the Russell 2000, against other small companies, for the twenty sessions before
+thesis: Buy the names on the preliminary list, sell at the close of the day they enter, against a fund on the index.
+who_pays: Index funds that must buy at one close whatever the price.
+source: Greenwood and Sammon 2025, Journal of Finance (excerpt only), 2.35% over the twenty sessions before in the 2010s, before costs, change not significant. Twice a year from 2026.
+nearest: [idea_w4_06, search_events, ef_new_listing_index_buy]
+new: All additions from below, not only new listings. Searched additions, reconstitution, Russell, index addition, preliminary.
+data: >-
+  173, 179, 152, 181 and 230 names in the Junes of 2017 to 2021, but five dates. Scatter of one date's basket 9.2% (same names, other weeks). Five dates see 10%, eleven see 7%. Chance in 100 at 2.35% 14, after costs 9. The preliminary lists are not in the store; using the final ones looks ahead.
+status: rejected
+decision: >-
+  Head, 29 December 2026: five dates to 2021; the sample sees 10%, 2.35% is published.
+kb:
+date: 2026-12-29

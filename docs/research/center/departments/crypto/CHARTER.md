@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**After round 4 (head, 29 December 2026): the department rests.** Supply at Coin Metrics is answered (`cr_dilution`, `ca_float_growth` rejected): large steps are mostly no releases, and plain dilution is too small to be seen. Three rounds without a find, so no fourth of the same kind: it starts again with a question of its own on new data or by the owner's wish. Whether the confirmed ranking holds on coins of a second exchange is asked by `models`.
+
 **After round 3 (head, 29 December 2026):** Hyperliquid's hourly state to 2024 is in the store (`ext/cr_hl_state`, funding of drawn Mondays seen to September 2026). The difference in funding against Binance is closed (`cr_two_venues`): real in 2023, about a T-bill now. The next round needs a question of its own on Hyperliquid, or new data.
 
 **After round 2 (head, 29 December 2026):** prices and funding of Binance perpetuals from 2021 to 2026 have been asked so often that no further rule on them alone is started. The next round needs **new data** (supply and releases, if the owner allows Coin Metrics; another source with a time stamp) or a rule that is frozen and judged on days to come. High return, positions fully paid, leverage shown beside.

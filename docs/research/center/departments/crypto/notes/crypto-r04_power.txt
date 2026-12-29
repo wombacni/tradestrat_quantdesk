@@ -1,0 +1,39 @@
+
+A event, supply up 10% in seven days
+  cases by year {2021: 61, 2022: 61, 2023: 53, 2024: 76}, coins 135, weeks 135, days of 5 or more at once 0%
+  age in days, case and mates: 524, 566; dollars a day, millions 44, 38
+  cost of both legs 0.31% (mean 0.32); funding over 28 days: short leg mean +1.01%, long leg -0.91%; by year short {2021: 2.67, 2022: -0.63, 2023: 1.14, 2024: 0.91}
+  scatter of a case 35%; error of the mean 3.16 points; seen in 80 of 100: 7.9 points a case
+  supply grows on in the 28 days held, more than the mates': mean -0.6% (single cases cut at 50%), median 0.0%: what a price that falls one for one with supply would bring
+  that size is seen in 3 of 100, after cost 3; in 23 months more like 2024 alone: 4.85% 34, half 14, that size 3 (after cost)
+  chance in 100 at 4.85% a case 46, at half 19; after cost 42 and 16
+  whole book, half short half long, all paid: 4.85% a case would be 30% a year before funding, half of it 14%; swing of one cohort a year 64%
+
+B ranked, supply up 10% in 91 days
+  cases by year {2021: 1020, 2022: 1013, 2023: 956, 2024: 1564}, coins 159, weeks 192, days of 5 or more at once 100%
+  age in days, case and mates: 522, 565; dollars a day, millions 42, 38
+  cost of both legs 0.31% (mean 0.31); funding over 28 days: short leg mean +0.56%, long leg -0.57%; by year short {2021: 1.0, 2022: -0.57, 2023: 0.54, 2024: 1.0}
+  scatter of a case 30%; error of the mean 1.27 points; seen in 80 of 100: 3.2 points a case
+  supply grows on in the 28 days held, more than the mates': mean 1.3% (single cases cut at 50%), median 1.0%: what a price that falls one for one with supply would bring
+  that size is seen in 27 of 100, after cost 20; in 23 months more like 2024 alone: 4.85% 82, half 33, that size 14 (after cost)
+  chance in 100 at 4.85% a case 99, at half 60; after cost 97 and 51
+  whole book, half short half long, all paid: 4.85% a case would be 30% a year before funding, half of it 14%; swing of one cohort a year 20%
+
+B2 fastest fifth, at least 2%
+  cases by year {2021: 833, 2022: 1333, 2023: 1651, 2024: 2188}, coins 182, weeks 192, days of 5 or more at once 100%
+  age in days, case and mates: 640, 702; dollars a day, millions 37, 35
+  cost of both legs 0.31% (mean 0.32); funding over 28 days: short leg mean +0.42%, long leg -0.50%; by year short {2021: 0.97, 2022: -0.54, 2023: 0.2, 2024: 0.96}
+  scatter of a case 29%; error of the mean 1.23 points; seen in 80 of 100: 3.1 points a case
+  supply grows on in the 28 days held, more than the mates': mean 1.0% (single cases cut at 50%), median 0.9%: what a price that falls one for one with supply would bring
+  that size is seen in 20 of 100, after cost 14; in 23 months more like 2024 alone: 4.85% 84, half 34, that size 11 (after cost)
+  chance in 100 at 4.85% a case 99, at half 63; after cost 98 and 53
+  whole book, half short half long, all paid: 4.85% a case would be 30% a year before funding, half of it 14%; swing of one cohort a year 19%
+
+How a choice lasts (supply only): coins up 10% or more in 91 days, their growth in the next 91 days
+  2021: chosen, median 11.0%, again 10% or more 53%, exactly zero 15% | standing still: 10% or more next 10%, exactly zero 61%
+  2022: chosen, median 9.3%, again 10% or more 46%, exactly zero 13% | standing still: 10% or more next 9%, exactly zero 60%
+  2023: chosen, median 6.6%, again 10% or more 37%, exactly zero 15% | standing still: 10% or more next 7%, exactly zero 59%
+  2024: chosen, median 9.7%, again 10% or more 49%, exactly zero 9% | standing still: 10% or more next 6%, exactly zero 57%
+  rank of 28-day growth against that 28 days later: 0.57
+  rank of 91-day growth against known signals (60 largest) and age, dollars (all): {'funding': 0.03, 'mom': -0.04, 'lowvol': -0.1, 'max': -0.07, 'crowd': -0.08, 'top': 0.05, 'oi': -0.01, 'flow': -0.05, 'age': -0.23, 'dollars': 0.07}
+  any eligible coin 90% higher at some close within 28 days: {2021: '6.7%', 2022: '1.9%', 2023: '3.2%', 2024: '5.1%'}

@@ -2,12 +2,12 @@
 
 ## Resume here
 
-Round `masters-r02`, 29 December 2026: **handed in, stage `result_review`.** Test `ma_gmx_follow`, frozen at 7e7e360473, read once: **AGAINST** (-33.0% a year, largest loss 74.7%, lead -28.6%, t -3.32). Checker and skeptic: the word stands.
-Files: `next-level/results/ma_gmx_follow/RESULT.md` and `result.json`, page `rounds/masters-r02.md`, draft entry `entries/ma_gmx_follow.yaml`, drafts for record, advice and site note `entries/ma_gmx_follow_record.yaml.txt`, series `nl_results/ma_gmx_follow/record_daily.csv` in the store, notes `notes/masters-r02_*`, further looks `scripts/research/center/masters/trials.csv`.
-Next: the head enters, renders, writes the record, closes. Nothing runs. No other setting on GMX, no trade against the followed accounts.
-Scratch: /private/tmp/claude-501/s/348917095205/scratchpad/ma2.
-Closed: stats-data.hyperliquid.xyz (403); app.hyperliquid.xyz /leaderboard/, /vaults/, explorer pages (robots.txt); Hyperliquid's Amazon files (reader pays); SQD until the owner has answered.
-Not to use from round 1: sec.gov (refuses us), storage.pardot.com, cfainstitute.org, aqr.com, Kalshi and Polymarket interfaces.
+Round `masters-r03`, 29 December 2026. Order: judge the 92 literature entries, then new ground.
+Stage `testing`, **step 1 done and checked: 0.80% a round trip (checker 0.81%) against a bar of 0.6%. Missed.** 78% of the sides are uncovered; other readings of the assumption give 0.54 to 1.04%. Results on the round page; notes `masters-r03_cost.md`, `masters-r03_check_cost.md`; code `r03_cost.py`, `check_cost.py`. Nothing runs.
+Next: the head closes the round. Step 2 (draft plan) was not begun.
+**Lesson of this round: read an area page to its end.** The last section of `news_clock.md` had already answered what a card asked.
+Scratch: /private/tmp/claude-501/s/348917095205/scratchpad/masters-r03.
+Round 2 is closed (`ma_gmx_follow` AGAINST). Closed sites: stats-data.hyperliquid.xyz, app.hyperliquid.xyz, sec.gov, storage.pardot.com, cfainstitute.org, aqr.com, Kalshi, Polymarket, and the lists of `cross_asset-r02` and `events_flow-r02`.
 
 ## Log
 
@@ -15,6 +15,10 @@ Not to use from round 1: sec.gov (refuses us), storage.pardot.com, cfainstitute.
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 29 Dec 2026, lead: step 1 finished, quant and checker agree, bar missed; report to the head.
+- 29 Dec 2026, lead: fault corrected (evening quotes had been measured on 27 December), plan of step 1 written, quant started.
+- 29 Dec 2026, lead: 92 entries judged, two scouts in, counts done, five cards written; report to the head.
+- 29 Dec 2026, lead: `masters-r03` opened, 92 entries and the area pages read, two scouts started.
 - 29 Dec 2026 07:15 UTC, lead: checker and skeptic on the read in, result page, entry, record series, card and page written; handed in.
 - 29 Dec 2026 07:02 UTC, lead: rows of 2025 and 2026 loaded and checked, read done once by the checker; reported unchecked.
 - 29 Dec 2026 06:11 UTC, lead: checker and skeptic on A and B in; round page written; report to the head: the read is due.

@@ -1,0 +1,17 @@
+id: ma_offering_short
+department: masters
+title: Short, or avoid, small companies that have just sold their own shares overnight
+thesis: Short a small company from the close after it has placed new shares directly or overnight, held for months; or leave such companies out of a small-company book.
+who_pays: Buyers of a share whose company needs cash (17% of the sellers earn a profit) and will sell again.
+source: >-
+  Huang and Qian 2024 (excerpts): 2,589 deals 2008 to 2021, -14.3% against the market in the year after, before costs and loan fees. Against: a study in JFQA 2022 (excerpt): outside the shares that are hard to borrow the fall is small and not significant.
+nearest: [search_us_stocks, cr_dilution, ef_lockup_short]
+new: The deal itself, not the yearly share count (US36, ev19). Searched dilution, share count, outside money, direct offering, secondary, offering.
+data: >-
+  The filings that name such deals (424B) are not in the store and sec.gov is closed to us. Stand-in: an 8-K with items 1.01 and 8.01 and a fall of 5% that day: 276 cases (6, 36, 48, 48, 87, 51 from late 2016 to 2021), scatter over 120 sessions 84%, error 5.3%. Chance in 100 at 7% in half a year 38, half 16; after costs 29 and 11. Loan fees unknown.
+  As an avoid list: US36 found that companies which raise little money did not lead in the Russell 2000. A short of this kind can double (lesson 46).
+status: rejected
+decision: >-
+  Head, 29 December 2026: 29 chances in 100 at full size, the fee for borrowing such shares is unknown, and one that doubles hurts more than the average earns.
+kb:
+date: 2026-12-29

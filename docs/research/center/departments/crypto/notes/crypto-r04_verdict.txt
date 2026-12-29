@@ -1,0 +1,31 @@
+sure and likely releases with a count, share of the tokens in S after 30 days
+ seen  missed (<20%)  no figure  partly  seen (60%+)
+date                                               
+2021              0          0       0            1
+2022              1          0       3            0
+2023              2          1       2            2
+2024              1          1       0            5 
+ {'missed (<20%)': 'APE APE HFT STRK', 'no figure': 'OP ID', 'partly': 'SAND SAND AXS SAND DYDX', 'seen (60%+)': 'SOL BLUR APT AVAX ARB PYTH ALT TIA'}
+
+36 steps drawn by lot, causes by year
+ cause  emission  recount  release  swap  unknown
+day                                             
+2021          0        0        0     1        8
+2022          0        1        1     0        7
+2023          0        1        2     1        5
+2024          1        0        2     1        5
+steps of 50% or more:          coin         day  size_pct    cause confidence
+1   1INCHUSDT  2021-03-03        50  unknown        NaN
+2     KNCUSDT  2021-06-23        80     swap     likely
+3     OGNUSDT  2021-06-30        50  unknown        NaN
+6     SRMUSDT  2021-09-25       170  unknown        NaN
+17  ALPHAUSDT  2022-11-24        60  unknown        NaN
+18    GTCUSDT  2023-01-04       300  recount     likely
+22   GALAUSDT  2023-05-20       220     swap     likely
+28  CYBERUSDT  2024-04-30        90  unknown        NaN
+30   AEVOUSDT  2024-05-25       190     swap   doubtful
+31    KSMUSDT  2024-06-11        70  unknown        NaN
+32    XAIUSDT  2024-08-01        90  release   doubtful
+
+ranked choice (up 10% in 91 days), share of cases in which ONE day makes half or more of the growth: {2021: '59%', 2022: '54%', 2023: '58%', 2024: '56%'} all 56%
+cases a week that grew without any day above 5%: {2021: 7.9, 2022: 6.3, 2023: 5.0, 2024: 9.3} | all cases a week: {2021: 26.2, 2022: 19.5, 2023: 18.4, 2024: 32.4}
