@@ -3,8 +3,8 @@
 One request at a time, half a second apart, stop at the first refusal; a second start goes on with
 the first month that is missing. An address becomes a number by a keyed hash at once and is never
 written; the key lies in the store, so that later months get the same numbers. Accounts looked at
-in step 1 (addresses 0x30 to 0x37) are left out. Months from 2025 on are refused: they need the
-head's written order, and a changed line here.
+in step 1 (addresses 0x30 to 0x37) are left out. Months from 2025 on were opened on the
+head's order of 29 December 2026 (journal of masters, line 22, commit 569e5d25).
 """
 
 import hashlib
@@ -21,7 +21,7 @@ import pandas as pd
 
 URL = "https://gmx-io-628c7d7.dedicated.hyperindex.xyz/v1/graphql"
 CHAIN = 42161
-FIRST, LAST = "2023-08", "2024-12"
+FIRST, LAST = "2023-08", "2026-11"
 FIELDS = (
     "id account block timestamp market isLong type sizeDeltaUsd sizeInUsd "
     "executionPrice sizeDeltaInTokens"
