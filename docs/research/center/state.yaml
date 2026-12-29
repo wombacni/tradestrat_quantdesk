@@ -147,8 +147,12 @@ rounds:
   closed: '2026-12-29T13:36:59+00:00'
 - id: models-r04
   department: models
-  stage: testing
+  stage: closed
   started: '2026-12-29T12:15:06+00:00'
+  outcome: useful_negative
+  feedback: 'The confirmed coin ranking cannot be widened: other exchanges have too few coins, and on the days it
+    leaves a coin out its signals lost 9% a year in 2022 to 2024; later years unread.'
+  closed: '2026-12-29T14:24:07+00:00'
 - id: crypto-r05
   department: crypto
   stage: closed

@@ -181,6 +181,17 @@ export const NOTES = {
     why: "Whoever has to trade at the open takes any price, so the open might overshoot and come back during the day.",
     risks: "It did not come back. A few large moves went on all day and made the loss.",
   },
+  ml_coin_week_rank_unranked: {
+    summary: "Ranks coins on Binance on the days when our confirmed coin ranking leaves them out, buys the best fifth and sells the worst fifth short.",
+    steps: [
+      "Every four hours: take the perpetual contracts that trade at least 5 million dollars a day but were not in the confirmed ranking in the past seven days.",
+      "Rank them by eight simple signals with equal weight, such as funding, past return and calmness.",
+      "Buy the best fifth, sell the worst fifth short, each position fully paid, and hold for seven days.",
+      "Full result: docs/research/next-level/results/ml_coin_week_rank_unranked/RESULT.md.",
+    ],
+    why: "If the signals can tell good coins from bad, they should also do so when a coin trades little on the spot market.",
+    risks: "They could not in 2022 to 2024: the coins sold short rose, and 45 of these positions were lost because the price about doubled.",
+  },
   ml_coin_week_rank: {
     summary: "Three learning models rank coins by how they should do over the next week. The best fifth is bought, the worst fifth sold short.",
     steps: [

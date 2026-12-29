@@ -33,7 +33,8 @@ passed:
       - "The ranking of the coins got weaker over 2025 and 2026."
       - "It is not shown that the learning adds anything to eight simple known signals."
       - "Tested on one exchange only. No other data repeats it."
-      - "Largest loss 11%. A fair expectation is 7 to 8% a year, not the 22% of the test."
+      - "Largest loss 11%. A fair expectation is 6 to 7% a year, not the 22% of the test."
+      - "Its simple signals lost 9% a year from 2022 to 2024 on the days when the rule leaves a coin out. It needs at least 25 coins to choose from and had 31 to 35 in December 2026."
     paper: "A simulated depot of its own starts on 30 December 2026."
   coin_neutral:
     part: "The trend book only"

@@ -10,7 +10,7 @@
 
 ## Current direction
 
-**Round 4 (head, 29 December 2026): the confirmed rule on coins it has never seen.** `ml_coin_week_rank_v2` was tested on one exchange only, and only 31 to 35 coins qualify now. Does the same rule, unchanged, rank coins that have a perpetual elsewhere and none on Binance? A yes would be the first repetition on other data and would widen the choice. Count first; no third version on Binance's 2022 to 2026.
+**After round 4 (head, 29 December 2026): the confirmed rule is not widened.** Other exchanges have too few coins (`ml_coin_week_rank_elsewhere`), and on the days when the rule leaves a coin out its eight signals lost 9% a year in 2022 to 2024 (`ml_coin_week_rank_unranked`, stopped, later years unread). The rule needs 25 coins for a decision. What remains here: the January fit, the count of coins against 25, and the program of the first look before 31 December 2027.
 
 **Owner's word, 28 December 2026 (goes before the points below):** he is looking for strategies with a high return. More swing is accepted if the return pays for it; swing alone is no reason to reject an idea.
 The measurement of round 1 is finished as planned. From round 2 on, the first card must be a rule that seeks a high return, stated in money a year with its largest loss beside the index.

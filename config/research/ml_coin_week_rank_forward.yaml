@@ -13,7 +13,7 @@ made_between_days_after_the_period: [10, 90]
 other_source: {contracts: 20, draw: 20270101}
 against_the_tables_of_the_read: {cells: 0.0001, coins: 0.02}
 watch: {fee_bp: 10, least_sharpe: 0.6306, without_best_coins: 3}
-enough_data: {least_coins: 20, share_of_decisions: 0.9}
+enough_data: {least_coins: 25, share_of_decisions: 0.9}
 archive_ends_least_days: 358
 depot_shows_the_rule: {daily_correlation: 0.98, return_points: 0.02, same_coins_a_side: 0.95}   # no gate
 models: nl_results/center/ml_coin_week_rank_v2/models                  # one file a year, first complete set

@@ -76,6 +76,8 @@ The models of 2026 are those of the test: fitted again on 29 December 2026 they 
 8. **Free money below zero** in more than five cases, or by more than 1% of the money, is noted in `state.json` (`free_money_below_zero`), as step 8 of the plan wants it said.
 9. **Orders below the exchange's smallest** (5 dollars, ETH 20, BTC 50; a third party's table) are filled and counted (`below_minimum`), as in the test. In the rehearsal of 9 to 30 November, at 10,000 dollars: 137 orders a day, the middle one 12 dollars, **39% of them below the smallest, 12% of the money**; about 12 a day below one dollar, which the page adds up (`small`). Amounts are kept unrounded; only what is shown is rounded to a cent.
 
+10. **It takes 25 coins, not 20.** The plans say "nothing with fewer than 20 coins"; the frozen function also asks for five in each fifth (`least_group` in `config/research/crypto_base.yaml`), which takes 25. The read ran on the same function, so test and depot agree. In late December 2026 there were 31 to 35 coins; below 25 a part stays empty for its seven days and the depot empties within a week.
+
 *As in the test:* a token swap or a new unit of a price after a pause starts a new coin; without a pause it is a move and is booked.
 
 ## The proof (29 December 2026)

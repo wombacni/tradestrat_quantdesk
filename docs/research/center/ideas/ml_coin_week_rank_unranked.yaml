@@ -16,8 +16,8 @@ data: >-
   At 10 million: 51 to 57, 63 to 90, 36 to 53. Swing about 10 to 11% a year for 100 to 130 coins, by their scatter to 2024 (2025 and 2026 may be wilder). Chance in 100 to see 22, 15, 7.5% a year in 2025 and 2026 alone: about 86, 59, 24. It cannot tell 7.5% from zero reliably.
   Against it: the eight signals alone made only 5.9% a year in the parent's read (not shown). Same weeks and signals, so the days move partly with the book already read. The learned models cannot be built for coins without spot. 241 contracts new since December 2025 are missing in the archive's list. Not blind: the market's course and the fate of shorts on new contracts are known.
   Odds of the lead: yes 20, not shown 50, against 30 of 100.
-status: approved
+status: tested
 decision: >-
   Head, 29 December 2026: approved as a pre-registered test in two steps. I fixed that Binance's 2022 to 2026 is not asked again so that nobody fits a third version; coins the rule never ranked are other cases, and nothing is fitted. 2022 to 2024 may only stop it, 2025 and 2026 are read once by my written order. The weeks are the same as the parent's, so a yes repeats the rule on other coins and not in other times, and the text has to say so. Confirmed the same day after the skeptic's correction: these are the same exchange's coins on days when the rule left them out (two thirds of the coin-days belong to coins it ranked on other days), not coins it never ranked. My order covers this, because no return of these coin-weeks was read for this rule; it makes a yes weaker, and the first lines of the result say it.
-kb:
+kb: ml_coin_week_rank_unranked
 date: 2026-12-29

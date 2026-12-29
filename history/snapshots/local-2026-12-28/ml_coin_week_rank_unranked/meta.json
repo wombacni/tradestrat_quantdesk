@@ -1,0 +1,21 @@
+{
+ "command": "python scripts/research_record.py ml_coin_week_rank_unranked",
+ "data_source": "ext/crypto_archive (Binance USD-margined perpetuals, hourly bars, funding, half-spreads, positioning)",
+ "run_date": "2026-12-29",
+ "universe": "crypto perpetuals",
+ "candidate": "ml_coin_week_rank_unranked",
+ "known_biases": [
+  "Stopped after 2022 to 2024. The years 2025 and 2026 were not opened.",
+  "The loss lies within chance; it does not show that the opposite positions would earn.",
+  "It uses the eight simple signals, not the learned rule of the running depot."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/ml_coin_week_rank_unranked.md",
+ "result": "docs/research/next-level/results/ml_coin_week_rank_unranked/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

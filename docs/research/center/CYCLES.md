@@ -3,9 +3,9 @@
 One section per cycle, newest first, written by the head of research after six closed rounds: what was learned, which finds go on, which directions
 change and why, what the owner has to decide.
 
-## Cycle 3: 29 December 2026, six rounds
+## Cycle 3: 29 December 2026, seven rounds
 
-**No new strategy, and no locked year spent.** One round put the confirmed ranking on days to come, five ended at a count. One test runs (`models-r04`: the eight signals on the coins the ranking leaves out).
+**No new strategy, and no locked year spent.** One round put the confirmed ranking on days to come, five ended at a count, one test stopped in its development years.
 
 | Round | Question | Answer |
 |---|---|---|
@@ -15,6 +15,7 @@ change and why, what the owner has to decide.
 | `crypto-r04` | Short coins whose supply grows fast? | The figures show few true releases, the effect is too small to be seen |
 | `cross_asset-r03` | Share contracts that trade at weekends? | New ground, too thin and too dear today |
 | `crypto-r05` | Against the crowd of small accounts? | Measurable and new, 15 months are too short |
+| `models-r04` | Can the confirmed ranking be widened to more coins? | No: other exchanges have too few, and on the days left out its signals lost 9% a year |
 
 **What the cycle taught**
 
@@ -29,7 +30,8 @@ change and why, what the owner has to decide.
 
 2. **Cost of trading is measured first and closes most doors:** insiders in small companies 0.8% a round trip, share contracts on a Sunday 0.5%.
 3. **New data have been free but young.** Three finds of this day (accounts, share contracts, supply) wait for years to come.
-4. **A bar is worth nothing if one picks the reading that passes.** Twice the figure fell on both sides of the line by two honest readings; both were closed.
+4. **The one yes became a little smaller.** Its signals do not work where the rule does not look. From the depot we expect about 6.5% a year.
+5. **A bar is worth nothing if one picks the reading that passes.** Twice the figure fell on both sides of the line by two honest readings; both were closed.
 
 **What changes**
 

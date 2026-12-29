@@ -1,6 +1,6 @@
 # models-r04: the confirmed coin rule on coins that Binance does not have
 
-Stage: `testing`. Opened on 29 December 2026. **Up to the section "Results" no return of a rule on these coins has been computed or looked at.**
+Stage: `result_review`, handed in 29 December 2026. Opened on 29 December 2026. **Up to the section "Results" no return of a rule on these coins has been computed or looked at.**
 
 ## What I change after the last feedback
 
@@ -82,8 +82,34 @@ So what can still be asked lies at the same exchange, with all eight signals and
 
 `rc-checker`, own code, before he opened our figures (`notes/models-r04_checker.md`): **the counts agree**, apart from one day at 2 million, once age and size run on through a renamed contract. In his own first reading 100 days instead of 120 have 20 coins at 1 million. He demanded the word "stored source" and found the 241 contracts missing in our list.
 
+## Results
+
+**`ml_coin_week_rank_unranked`: STOPPED after step 1** ([result page](../../../../next-level/results/ml_coin_week_rank_unranked/RESULT.md)). -9.0% a year after costs in 2022 to 2024, largest loss 42.2%, fully paid; -0.5% without 2022. The plan asked for more than zero in both. -4.2% before costs. The shorts lost. The read is not made.
+The eight signals made about 15% a year in the same years on the coins the rule did rank. A repetition on other coin-days, the only one we could make, failed.
+
+**The skeptic** attacked the plan, not the result (not asked for after a stop). **The recomputation of step 1:** same coins at all 492,652 places, daily correlation 0.9999999, same word (`notes/models-r04_checker_step1.md`).
+
+**Found on the way, and it concerns the running depot:** the rule opens nothing with fewer than **25** coins, not 20 as our plans say. The frozen function also asks for five in each fifth, and the depot picks with the same function (`quantdesk/coin_rank/decide.py`). Only 31 to 35 coins qualified lately. The plan of the looks calls a look undecidable when fewer than 20 coins stand at a tenth of the decisions; it is frozen and does not know the 25.
+
+## Lessons
+
+- *A count by day is not a count by name.* "Never ranked" was read off a daily table; counting names would have shown it in a minute. The skeptic did.
+- *Read the test output before saying "green".* I told the skeptic so too early and had to take it back.
+- *Ask the function, not the sentence.* The floor of 25 stood in the code through four plans.
+
 ## What the next round should do
 
-Nothing on other exchanges, unless a list of all contracts of a large exchange, ended ones included, becomes free to use. For the depot: its choice cannot be widened with coins from elsewhere.
+1. **No further look for the rule on more coins**, neither at other exchanges nor on the days left out, unless a list of all contracts of a large exchange, ended ones included, becomes free to use.
+2. **For the depot:** its choice is not widened. By the plan we expect about 6.5% a year of it instead of 7.5%. The number of coins against 25 should stand beside it.
+3. January: the fit of 1 January 2027 runs by itself; the program of the look is still to be written (`models-r03`).
 
 ## Feedback of the head
+
+**29 December 2026, `useful_negative`.** STOPPED, as the frozen plan says: -9.0% a year in 2022 to 2024, largest loss 42.2%, -0.5% without 2022. No unread year was touched. The confirmed rule cannot be widened, neither with coins of other exchanges nor with the days it leaves out.
+
+- **Good.** The team corrected the sentence my approval rested on, before the freeze and at the top of the plan. What a yes, a no and a stop would mean for the depot stood there beforehand, so nobody can argue about it now. The second person agreed at every one of 492,652 places.
+- **The most useful find is beside the question:** the rule needs 25 coins and not 20. I tried the frozen function at its edge: 24 coins give nothing, 25 give five a side (`least_group: 5`). The plan of the looks is amended before its first judged day, the depot's page and its description on the site say it, and the count belongs beside the depot.
+- **What I take from the result.** The same eight signals made about 15% a year on the coins the rule ranked and lost on the days it did not, in the same three years. Either they need coins with real trade on the spot market, or their record on just those coins flatters them, because they were found there. The second reading is the one that costs us something: the depot's fair expectation goes to about 6.5% a year.
+- **My part in it.** I approved "coins the rule never ranked" on a count by day without asking for a count by name.
+- **Where not to look:** any other cut of this list, 2024 alone, new contracts alone, one side alone.
+- **Where next:** the department keeps the January fit and the program of the first look, which has to stand before 31 December 2027. No round on coins before that.
