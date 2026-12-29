@@ -1,0 +1,28 @@
+
+== 2025-12-15: rows 198,684, accounts 66,594, markets 214, all at 2025-12-15 08:00:00.082000+00:00
+1. long against short by market, gap as share of both: median 0.0e+00 largest 1.4e-16 markets over 1 in 10,000: 0 {}
+3. account-markets with a fill after the snapshot 20,202, accounts 4,691: position before = snapshot in 99.9604%; held, has a row and equal 17,996; flat and no row 2,198
+   not equal 8 of them without a row 0 with a row 8 by kind {'hip3': 4, 'perp': 4} seconds after the snapshot, median 30.0
+   by market: {('HYPE', True, True): 2, ('SOL', True, True): 2, ('flx:GOLD', True, True): 2, ('hyna:HYPE', True, True): 2}
+4. first position + all fills = position after the last fill, file order: 100.00% of account-markets; of those with one fill a millisecond: 100.000% of 16,181
+5. sign of the position before a closing: 'Close Long' above zero 100.0000% 'Close Short' below zero 100.0000%
+   rows with zero funding rate 0 rows with size zero 0 smallest holdings in the table: share under one unit 0.29
+
+== 2026-06-15: rows 292,226, accounts 105,174, markets 316, all at 2026-06-15 08:00:00.043000+00:00
+1. long against short by market, gap as share of both: median 1.3e-17 largest 1.9e-16 markets over 1 in 10,000: 0 {}
+3. account-markets with a fill after the snapshot 39,431, accounts 8,665: position before = snapshot in 99.9341%; held, has a row and equal 34,678; flat and no row 4,727
+   not equal 26 of them without a row 19 with a row 7 by kind {'hip3': 22, 'perp': 4} seconds after the snapshot, median 550.6
+   by market: {('flx:CRCL', False, False): 3, ('vntl:ENERGY', False, False): 3, ('vntl:MAG7', False, False): 3, ('xyz:GBP', False, False): 3, ('BTC', True, True): 2, ('HYPE', True, True): 2, ('flx:COIN', False, False): 2, ('km:EUR', False, False): 2}
+4. first position + all fills = position after the last fill, file order: 100.00% of account-markets; of those with one fill a millisecond: 100.000% of 31,398
+5. sign of the position before a closing: 'Close Long' above zero 100.0000% 'Close Short' below zero 100.0000%
+   rows with zero funding rate 0 rows with size zero 0 smallest holdings in the table: share under one unit 0.34
+
+== 2026-11-15: rows 384,783, accounts 125,730, markets 347, all at 2026-11-15 08:00:00.072000+00:00
+1. long against short by market, gap as share of both: median 1.2e-17 largest 1.5e-16 markets over 1 in 10,000: 0 {}
+2. both sides added, against the stated open interest: markets 179 median gap 0.0e+00 largest 2.2e-16 in ours only ['io:AAPL', 'io:ANTH', 'io:CRCL', 'io:DRAM'] in theirs only 0
+3. account-markets with a fill after the snapshot 41,799, accounts 10,103: position before = snapshot in 99.9043%; held, has a row and equal 36,038; flat and no row 5,721
+   not equal 40 of them without a row 36 with a row 4 by kind {'hip3': 38, 'perp': 2} seconds after the snapshot, median 1037.6
+   by market: {('xyz:EUR', False, False): 18, ('xyz:JPY', False, False): 13, ('xyz:GBP', False, False): 5, ('HYPE', True, True): 2, ('para:SMH', True, True): 2}
+4. first position + all fills = position after the last fill, file order: 100.00% of account-markets; of those with one fill a millisecond: 100.000% of 31,350
+5. sign of the position before a closing: 'Close Long' above zero 100.0000% 'Close Short' below zero 100.0000%
+   rows with zero funding rate 0 rows with size zero 0 smallest holdings in the table: share under one unit 0.33

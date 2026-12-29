@@ -10,7 +10,9 @@ point_in_time: >
 dead_names: does not apply to matches; club coins that ended are in the Binance archive
 second_source: not found. football-data.co.uk bars programs. Kick-off times of 50 matches by hand from the clubs' or leagues' pages, each site's terms first
 gaps: domestic cups of Italy, Portugal and Brazil probably missing (not verified, folder pages may not be read); which seasons carry times is seen only after loading
-status: approved
+loaded_note: >
+  29 December 2026, ext/ca_football, 15 MB, by git clone of the six named repositories (the way their pages name). Sheet docs/research/next-level/data/ca_football.md. Time zone settled, national cups of three countries missing.
+status: loaded
 decision: >-
   Head, 29 December 2026: all of it, 20 MB. Checked: public domain by the licence files. The time zone of the kick-off is not stated on the pages and has to be settled before the first use.
 date: 2026-12-29

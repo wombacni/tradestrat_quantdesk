@@ -11,11 +11,12 @@ source: >-
 nearest: ["none in the knowledge base (searched: fan token, football, match, attention)", search_crypto_other]
 new: a calendar of public dates nobody here has used, with a class of coins the coin work never looked at on its own
 data: >-
-  Prices in the store: ten club coins with hourly bars, first days December 2020 to December 2021, median 0.9 to 2.3 million dollars a day. Matches from request ca_football, not counted: at about 50 a club and season some 1,800 to the end of 2024 (an estimate: about 350 in 2021, 480 a year after) and 950 in 2025 and 2026.
-  Scatter of 48 hours 5.8 to 11.9%, mean 8.3%; clubs move together (correlation 0.66), so about 360 separate blocks to 2024. Error 0.37 points, visible 0.9% before costs to 2024, 0.75% with all years. Costs about 0.3% for the round trip (fee 0.2, spread assumed). At 0.7% gross 59 of 100 to 2024, at 0.4% 28.
-  Money: 0.4% net a match, five places of a fifth of the account, some 450 matches a year would be about 35% a year; the known drift of these coins is down, largest loss 40 to 60%. The fall after kick-off itself cannot be sold short in history: of the ten only SANTOS and ASR have a perpetual, since October 2024 and May 2025.
+  SIZE UNKNOWN: no source gives one. Counted 29 December 2026: 1,781 matches to the end of 2024 with a tradable coin on Binance spot, ten clubs (311, 458, 513, 499), in 179 weeks; 327 of them in Europe's cups. Clock settled (sheet ca_football).
+  Scatter of the 48 hours before kick-off 8.6%, error by weeks 0.39 points: the smallest effect seen in 80 of 100 is 0.97% before costs, for European matches alone 1.8%; against the other clubs' coins 0.75%, which cannot be traded as no other club can be sold short.
+  Costs measured: half-spread 2 to 11 bp (3 to 4 in 2024), with 10 bp fee a side 31 bp for the round trip. So a gain of about 0.7% net a match is the least this sample can show. Thin: in the hour of entry and of exit the middle case trades 41,000 and 49,000 dollars, a tenth of cases under 10,000; a stake of 5,000 is then half of the hour.
+  Not in the count: national cups of France, Portugal, Brazil. 2025 and 2026 not opened. The fall after kick-off cannot be sold short in history: only SANTOS and ASR have a perpetual, since October 2024 and May 2025.
   Dropped at once if the coin does not do better in these two days than the same coin on days without a match.
-status: needs_data
+status: approved
 decision: >-
-  Head, 29 December 2026: cheap and open: count the matches and the coins first, development to 2024. The run-up before a match is the lead's own inference, so the card says size unknown until a source gives one.
+  Head, 29 December 2026: one screen in one form, no variants, development 2021 to 2024, fixed on the round page before it runs. Nothing after it unless the net mean is above zero with an error that leaves room for it at a stake the thin trading can bear.
 date: 2026-12-29

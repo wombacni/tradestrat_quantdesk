@@ -13,10 +13,12 @@ new: >-
   Every fill of every account, free and without an account at Amazon, which nobody here knew: it lifts the obstacle of ma_hl_follow. Not a copy of single accounts within the hour, but a ranking of coins held a week, the way of holding that saved the one find of the center. Not coin_neutral: that had the exchange's
   long/short ratio over all accounts, this one tells winners from losers.
 data: >-
-  Request ca_hl_accounts. Fills since 25 May 2025, so after 60 days of record decisions from late July 2025: about 23 weeks in 2025, 52 in 2026, some 150 to 200 coins (from memory), roughly 10,000 coin-weeks, but only about 75 separate weeks.
-  Scatter of a book like it 13.4% a year (ml_coin_week_rank_v2, fully paid; random rankings give 4.6%). With 1.3 years: error 11.8 points, visible at 80 in 100: 29% a year. Chance at 20% a year 52, at 10% 21. So it decides only a large effect now; a year more brings the visible size to about 22%.
-  All these months are locked for coins. No development on them is asked: rule frozen, code tried on GMX and made-up accounts, one read.
-  Money: size unknown; at the size of the one find 20% a year with a largest loss of 11 to 25%. Dropped if ma_gmx_follow finds that winners do not go on winning, or if step 1 shows that a few market makers hold most of the net position.
+  Request ca_hl_accounts, step 1 done. One hourly table shows every holding of every account; one picture a day since 27 September 2025 is 5.3 GB.
+  50,000 accounts hold 1,000 dollars or more (November 2026; 29,000 in December 2025), 64 to 70 of 100 of them hold something a month later, 46 to 51 of 100 such holdings are still there on the same side. About 180 coins, 112 to 123 with at least 50 such holders.
+  Concentrated: the ten largest holders have 60 to 64% of a coin's money, the largest account 23 to 26% of its side. So accounts must count by head or with a cap, not by money; otherwise the signal is two or three accounts.
+  Separate weeks: 57 with daily pictures alone and a record of 60 days, 75 if the fills since May 2025 are used to go back. Scatter of a book like it 13.4% a year (ml_coin_week_rank_v2): visible in 80 of 100 32% a year with 57 weeks, 28% with 75; chance at 20% a year 47 and 56, at 10% 19 and 23. Only a large effect can be decided now.
+  All these months are locked for coins. No development on them is asked: rule frozen, code tried on GMX and made-up accounts, one read. Size unknown; at the size of the one find 20% a year with a largest loss of 11 to 25%.
+  Dropped if ma_gmx_follow finds that winners do not go on winning.
 status: needs_data
 decision: >-
   Head, 29 December 2026: step 1 of its data is approved. The idea falls if ma_gmx_follow shows that winners do not go on winning. All its months are locked for coins: any return only on my written order.
