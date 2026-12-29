@@ -2,10 +2,11 @@
 
 ## Resume here
 
-`cross_asset-r03`, stage `scouting`, is **handed in for the review of ideas** (29 Dec 2026). Nothing runs.
-Page `rounds/cross_asset-r03.md`; notes `cross_asset-r03_access`, `_facts`, `_markets.csv`, `_literature`, `_count`, `_power`; cards `ca_weekend_giveback` (first), `ca_foreign_night`, `ca_perp_carry_home`, `ca_night_bids`; request `ca_nonstock_perps`, field `asked_now`.
-Waits for the head: cards, request A and B, whether the 403 of Binance's listing host is a refusal. No price joined, no gain computed on our data.
-Next after approval: `rc-data` loads A (first one name), then B; no price read; costs decide whether a plan is written.
+`cross_asset-r03`, stage `testing`, **step B handed in** (29 Dec 2026). Nothing runs.
+Bars (part A) in `ext/ca_nonstock_perps`, closed, sheet written. Costs of 12 weekends measured and recomputed: 0.472% (quant) or 0.513% (checker's reading of one sentence) against the line of 0.5%, mostly charge for what could not be measured; 63% of the Sunday windows unmeasured. Page section "Step B: result".
+Waits for the head: reading of the fee sentence; close, or go on with busy contracts only (2,000 trades from Saturday to Sunday 18:00, three a side).
+Trades of the 24 windows lie in scratch `cross_asset-r03/fills` until he has answered, then they are deleted.
+Next if it goes on: plan of step C by the head's seven points (his answer to gate 1: stale quote, control from Sunday 21:00, fully paid stakes, list as known on Sunday, chance to pass all, paper's weekends apart, looks at weekends to come), tried on made-up weekends, `rc-skeptic`, then his freeze. No gain before his written order.
 
 Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for any gain, locked; key in `~/.config/quantdesk/ca_hl_accounts.key`.
 
@@ -13,6 +14,8 @@ Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for an
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 29 Dec 2026, lead of round 3: costs measured, recomputed, handed in. Next: head.
+- 29 Dec 2026, lead of round 3: gate 1 answered, step A started. Next: cost plan.
 - 29 Dec 2026, lead of round 3: facts, literature, counts, chances, four cards, handed in. Next: head's answer.
 - 29 Dec 2026, lead of round 3: handbook, lessons, feedback read, memory searched, page opened. Next: access check.
 - 29 Dec 2026, lead of round 2: daily holdings loaded and checked, round handed in. Next: head's feedback.

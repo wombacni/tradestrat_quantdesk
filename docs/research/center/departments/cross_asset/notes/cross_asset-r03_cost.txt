@@ -1,0 +1,237 @@
+PART 1. MADE-UP TRADES (r03_cost.py trial, 29 December 2026)
+
+Made-up trades, 400 contract-windows a case. Per cent a side. By reading: truth, mean measured, miss (share measured) [miss without the rule 'never below the small order's cost']
+
+half 0.05%, quiet
+  small   line: 0.050 0.050 +0.000 (100%)  before: 0.050 0.050 +0.000 (100%)  larger: +0.000
+  1000    line: 0.050 0.050 +0.000 (100%) [+0.000]  before: 0.050 0.050 +0.000 (100%) [+0.000]  larger: +0.000
+  2500    line: 0.050 0.050 +0.000 (100%) [+0.000]  before: 0.050 0.050 +0.000 (100%) [+0.000]  larger: +0.000
+
+half 0.30%, quiet
+  small   line: 0.300 0.301 +0.001 (100%)  before: 0.300 0.301 +0.001 (100%)  larger: +0.001
+  1000    line: 0.300 0.301 +0.001 (100%) [+0.001]  before: 0.300 0.301 +0.001 (100%) [+0.001]  larger: +0.001
+  2500    line: 0.300 0.301 +0.001 (100%) [+0.001]  before: 0.300 0.301 +0.001 (100%) [+0.001]  larger: +0.001
+
+0.05%, price drifts 3% in the window
+  small   line: 0.050 0.050 +0.000 (100%)  before: 0.050 0.050 -0.000 (100%)  larger: +0.000
+  1000    line: 0.050 0.050 +0.000 (100%) [+0.000]  before: 0.050 0.051 +0.001 (100%) [+0.000]  larger: +0.001
+  2500    line: 0.050 0.050 +0.000 (100%) [+0.000]  before: 0.050 0.052 +0.002 (100%) [+0.000]  larger: +0.002
+
+0.30%, price drifts 3%
+  small   line: 0.300 0.301 +0.001 (100%)  before: 0.300 0.301 +0.001 (100%)  larger: +0.001
+  1000    line: 0.300 0.301 +0.001 (100%) [+0.001]  before: 0.300 0.302 +0.002 (100%) [+0.001]  larger: +0.002
+  2500    line: 0.300 0.301 +0.001 (100%) [+0.001]  before: 0.300 0.303 +0.003 (100%) [+0.001]  larger: +0.003
+
+0.05%, drift 3%, 70% are buyers
+  small   line: 0.050 0.050 +0.000 (100%)  before: 0.050 0.054 +0.004 (100%)  larger: +0.004
+  1000    line: 0.050 0.050 +0.000 (100%) [+0.000]  before: 0.050 0.056 +0.006 (100%) [+0.004]  larger: +0.006
+  2500    line: 0.050 0.050 +0.000 (100%) [+0.000]  before: 0.050 0.057 +0.007 (100%) [+0.004]  larger: +0.007
+
+0.05%, ten jumps of 0.5%
+  small   line: 0.050 0.050 -0.000 (100%)  before: 0.050 0.050 -0.000 (100%)  larger: -0.000
+  1000    line: 0.050 0.054 +0.004 (100%) [-0.001]  before: 0.050 0.056 +0.006 (100%) [-0.001]  larger: +0.006
+  2500    line: 0.050 0.056 +0.006 (100%) [-0.002]  before: 0.050 0.061 +0.011 (100%) [-0.003]  larger: +0.011  MISS over a fifth
+
+0.30%, ten jumps of 0.5%
+  small   line: 0.300 0.301 +0.001 (100%)  before: 0.300 0.301 +0.001 (100%)  larger: +0.001
+  1000    line: 0.300 0.306 +0.006 (100%) [+0.002]  before: 0.300 0.309 +0.009 (100%) [+0.002]  larger: +0.009
+  2500    line: 0.300 0.309 +0.009 (100%) [+0.001]  before: 0.300 0.312 +0.012 (100%) [-0.002]  larger: +0.012
+
+0.05%, random swing 2%
+  small   line: 0.050 0.050 +0.000 (100%)  before: 0.050 0.050 -0.000 (100%)  larger: +0.000
+  1000    line: 0.050 0.056 +0.006 (100%) [+0.001]  before: 0.050 0.060 +0.010 (100%) [+0.001]  larger: +0.010  MISS over a fifth
+  2500    line: 0.050 0.058 +0.008 (100%) [-0.001]  before: 0.050 0.065 +0.015 (100%) [-0.000]  larger: +0.015  MISS over a fifth
+
+0.05%, size costs, no push
+  small   line: 0.057 0.057 +0.000 (100%)  before: 0.057 0.057 +0.000 (100%)  larger: +0.000
+  1000    line: 0.072 0.072 +0.000 (100%) [+0.000]  before: 0.072 0.072 +0.000 (100%) [+0.000]  larger: +0.000
+  2500    line: 0.115 0.115 +0.000 (100%) [+0.000]  before: 0.115 0.115 +0.000 (100%) [+0.000]  larger: +0.000
+
+0.05%, size costs and pushes twice that
+  small   line: 0.057 0.050 -0.007 (100%)  before: 0.057 0.057 -0.000 (100%)  larger: -0.000
+  1000    line: 0.072 0.052 -0.021 (100%) [-0.023]  before: 0.072 0.072 -0.001 (100%) [-0.001]  larger: -0.001
+  2500    line: 0.115 0.053 -0.062 (100%) [-0.066]  before: 0.115 0.114 -0.002 (100%) [-0.002]  larger: -0.002
+
+0.30%, size costs and pushes twice that
+  small   line: 0.324 0.301 -0.023 (100%)  before: 0.324 0.324 +0.001 (100%)  larger: +0.001
+  1000    line: 0.374 0.308 -0.066 (100%) [-0.073]  before: 0.374 0.375 +0.000 (100%) [-0.001]  larger: +0.000
+  2500    line: 0.517 0.315 -0.202 (100%) [-0.214]  before: 0.517 0.518 +0.001 (100%) [+0.001]  larger: +0.001
+
+0.10%, push, sides in runs, swing 1%
+  small   line: 0.107 0.100 -0.007 (100%)  before: 0.107 0.125 +0.018 (100%)  larger: +0.018
+  1000    line: 0.122 0.105 -0.018 (100%) [-0.023]  before: 0.122 0.141 +0.019 (100%) [+0.016]  larger: +0.019
+  2500    line: 0.165 0.109 -0.056 (100%) [-0.063]  before: 0.165 0.181 +0.016 (100%) [+0.016]  larger: +0.016
+
+thin: 12 a side, 0.15%, swing 1%
+  small   line: 0.162 0.155 -0.007 (2%)  before: 0.162 0.153 -0.009 (30%)  larger: -0.007
+  1000    line: 0.189 0.189 -0.000 (1%) [-0.005]  before: 0.191 0.196 +0.005 (10%) [-0.011]  larger: +0.005
+  2500    line: never measured  before: 0.258 0.226 -0.032 (3%) [-0.032]  larger: -0.032  MISS over 0.03
+
+thinner: 5 a side, 0.25%, swing 1%
+  small   line: never measured  before: never measured
+  1000    line: never measured  before: never measured
+  2500    line: never measured  before: never measured
+
+Charging rule on a mixed set (quiet, pushing, thin, thinner cases, 20 windows without a trade counted with the thinner truth)
+  line   0.05%, size costs, no push                 truth 0.115  charged 0.115  {'measured': 400}
+  line   0.05%, size costs and pushes twice that    truth 0.115  charged 0.053  {'measured': 400}
+  line   0.30%, size costs and pushes twice that    truth 0.517  charged 0.315  {'measured': 400}
+  line   0.10%, push, sides in runs, swing 1%       truth 0.165  charged 0.109  {'measured': 400}
+  line   thin: 12 a side, 0.15%, swing 1%           truth 0.257  charged 0.311  {'nothing': 392, 'size_missing': 8}
+  line   thinner: 5 a side, 0.25%, swing 1%         truth 0.412  charged 0.314  {'nothing': 400}
+  line   no trades                                  truth 0.400  charged 0.314  {'nothing': 20}
+  before 0.05%, size costs, no push                 truth 0.115  charged 0.115  {'measured': 400}
+  before 0.05%, size costs and pushes twice that    truth 0.115  charged 0.114  {'measured': 400}
+  before 0.30%, size costs and pushes twice that    truth 0.517  charged 0.518  {'measured': 400}
+  before 0.10%, push, sides in runs, swing 1%       truth 0.165  charged 0.181  {'measured': 400}
+  before thin: 12 a side, 0.15%, swing 1%           truth 0.257  charged 0.446  {'nothing': 280, 'size_missing': 109, 'measured': 11}
+  before thinner: 5 a side, 0.25%, swing 1%         truth 0.412  charged 0.525  {'nothing': 400}
+  before no trades                                  truth 0.400  charged 0.525  {'nothing': 20}
+  fee mode, no trades: {'not_measured_dear': 20} others, low fee plus a front-end's: {'low': 400}
+
+Orders in several rows give the same figures as the same orders in one row: True
+
+
+PART 2. REAL TRADES (r03_cost.py real, one run, 29 December 2026). Costs only.
+
+The deciding line is the one with 0.50% a side where not measured, because more than a third is not measured.
+
+US shares of xyz: 86, without a file of bars: 1 ['xyz:SNAP']
+
+Windows: first and last trade, minutes of 120 with a trade
+  2025-12-07 sunday   12-07 20:00 to 12-07 21:59  120
+  2025-12-07 opening  12-08 16:00 to 12-08 17:59  120
+  2026-01-11 sunday   01-11 20:00 to 01-11 21:59  120
+  2026-01-11 opening  01-12 16:00 to 01-12 17:59  120
+  2026-02-08 sunday   02-08 20:00 to 02-08 21:59  120
+  2026-02-08 opening  02-09 16:00 to 02-09 17:59  120
+  2026-03-29 sunday   03-29 20:00 to 03-29 21:59  120
+  2026-03-29 opening  03-30 14:00 to 03-30 15:59  120
+  2026-04-19 sunday   04-19 20:00 to 04-19 21:59  120
+  2026-04-19 opening  04-20 14:00 to 04-20 15:59  120
+  2026-05-31 sunday   05-31 20:00 to 05-31 21:59  120
+  2026-05-31 opening  06-01 14:00 to 06-01 15:59  120
+  2026-06-14 sunday   06-14 20:00 to 06-14 21:59  120
+  2026-06-14 opening  06-15 14:00 to 06-15 15:59  120
+  2026-07-12 sunday   07-12 20:00 to 07-12 21:59  120
+  2026-07-12 opening  07-13 14:00 to 07-13 15:59  120
+  2026-08-02 sunday   08-02 20:00 to 08-02 21:59  120
+  2026-08-02 opening  08-03 14:00 to 08-03 15:59  120
+  2026-09-06 sunday   09-06 20:00 to 09-06 21:59  120
+  2026-09-06 opening  09-08 14:00 to 09-08 15:59  120
+  2026-10-04 sunday   10-04 20:00 to 10-04 21:59  120
+  2026-10-04 opening  10-05 14:00 to 10-05 15:59  120
+  2026-11-29 sunday   11-29 20:00 to 11-29 21:59  120
+  2026-11-29 opening  11-30 16:00 to 11-30 17:59  120
+
+Per cent of the stake. Mean round trip                                                 line    before
+DECIDES: 2,500 dollars, contracts then 12 weekends             0.198     0.211
+  the same, 0.50% a side where not measured                    0.470     0.472
+  share of contract-windows not measured, per cent            41.056    39.009
+  more than a third not measured: True. Figure: 0.472%, limit 0.50%: not above
+
+Beside it
+1,000 dollars                                                  0.193     0.204
+dearer fee for every contract                                  0.350     0.363
+last six weekends                                              0.197     0.211
+all contracts, without the floor of 50 trades                  0.200     0.213
+  the same, 0.50% a side where not measured                    0.474     0.476
+third with fewest trades of the weekend                        0.331     0.341
+third with middle trades of the weekend                        0.185     0.196
+third with most trades of the weekend                          0.085     0.103
+
+By window, a side, without fee, mean of weekends
+sunday, 1000 dollars                                           0.125     0.122
+sunday, 2500 dollars                                           0.127     0.124
+opening, 1000 dollars                                          0.039     0.054
+opening, 2500 dollars                                          0.043     0.059
+
+Measured, size missing, nothing (contract-windows of the list, 2,500 dollars)
+  line   sunday    measured 163 size_missing 94 nothing 207
+  line   opening   measured 384 size_missing 44 nothing 36
+  before sunday    measured 173 size_missing 110 nothing 181
+  before opening   measured 393 size_missing 45 nothing 26
+
+Fee held, contract-windows: {'low': 857, 'dear': 48, 'not_measured_dear': 23}
+  read otherwise by the middle rate below 0.03%: 22
+
+What the figure is made of, both windows, 2,500 dollars, points of a per cent
+  the plan's charge
+    line    measured 0.036, charge 0.134, fee 0.028 = 0.198
+    before  measured 0.064, charge 0.119, fee 0.028 = 0.211
+  0.50% a side where not measured
+    line    measured 0.027, charge 0.415, fee 0.028 = 0.470
+    before  measured 0.052, charge 0.392, fee 0.028 = 0.472
+
+By weekend: contracts in the list, without the floor, not measured %, round trip %
+  line
+    2025-12-07    8   8   37.5  0.128
+    2026-01-11   15  15   56.7  0.214
+    2026-02-08   20  20   50.0  0.225
+    2026-03-29   21  21   50.0  0.259
+    2026-04-19   23  24   26.1  0.165
+    2026-05-31   35  35   38.6  0.199
+    2026-06-14   40  40   28.7  0.173
+    2026-07-12   51  51   42.2  0.220
+    2026-08-02   56  56   33.9  0.184
+    2026-09-06   63  63   47.6  0.189
+    2026-10-04   65  66   49.2  0.234
+    2026-11-29   67  68   37.3  0.184
+  before
+    2025-12-07    8   8   37.5  0.148
+    2026-01-11   15  15   56.7  0.235
+    2026-02-08   20  20   47.5  0.233
+    2026-03-29   21  21   38.1  0.244
+    2026-04-19   23  24   23.9  0.185
+    2026-05-31   35  35   37.1  0.218
+    2026-06-14   40  40   27.5  0.212
+    2026-07-12   51  51   38.2  0.248
+    2026-08-02   56  56   33.0  0.197
+    2026-09-06   63  63   45.2  0.190
+    2026-10-04   65  66   48.5  0.238
+    2026-11-29   67  68   36.6  0.182
+
+Spread over contracts and weekends, 10th, 50th, 90th percentile: line [0.031, 0.138, 0.449] before [0.043, 0.137, 0.45]
+
+
+PART 3. ARITHMETIC ON THE SAVED TABLE cross_asset-r03_cost.csv, after the run: the by-lines in the deciding form
+(0.50% a side where not measured), and what stands behind the figure. No trades read again.
+['weekend', 'contract', 'window', 'listed', 'trades_weekend', 'orders', 'small_buys', 'small_sells', 'fee_mode', 'n1000_line', 'state1000_line', 'cost1000_line', 'stress1000_line', 'n1000_before', 'state1000_before', 'cost1000_before', 'stress1000_before', 'n2500_line', 'state2500_line', 'cost2500_line', 'stress2500_line', 'n2500_before', 'state2500_before', 'cost2500_before', 'stress2500_before', 'small_line', 'small_before'] 934
+
+ line deciding form by weekend {'2025-12-07': 0.403, '2026-01-11': 0.604, '2026-02-08': 0.547, '2026-03-29': 0.551, '2026-04-19': 0.341, '2026-05-31': 0.451, '2026-06-14': 0.355, '2026-07-12': 0.484, '2026-08-02': 0.403, '2026-09-06': 0.53, '2026-10-04': 0.551, '2026-11-29': 0.422}
+  mean 0.470 error over weekends 0.025 weekends above 0.5: 5
+  last six 0.458; 1000 dollars 0.418; dearer fee 0.622; contracts pooled 0.469
+  thirds, fewest to most [0.747, 0.479, 0.202]
+  not measured by window {'opening': 0.172, 'sunday': 0.649} last six 0.406
+  missing where the plan charge is above 0.50: 0 max 0.497
+  measured contracts a side
+           0.50   0.75   0.90
+window                      
+opening  0.016  0.030  0.052
+sunday   0.011  0.022  0.042
+  charged where nothing sunday [0.25]
+  charged where nothing opening [0.25]
+  both windows measured: 162 of 464, round trip mean 0.061 (weekends)
+  small cost zero: 43 of 685
+
+ before deciding form by weekend {'2025-12-07': 0.42, '2026-01-11': 0.617, '2026-02-08': 0.543, '2026-03-29': 0.466, '2026-04-19': 0.349, '2026-05-31': 0.462, '2026-06-14': 0.381, '2026-07-12': 0.484, '2026-08-02': 0.424, '2026-09-06': 0.527, '2026-10-04': 0.557, '2026-11-29': 0.431}
+  mean 0.472 error over weekends 0.023 weekends above 0.5: 4
+  last six 0.467; 1000 dollars 0.413; dearer fee 0.623; contracts pooled 0.473
+  thirds, fewest to most [0.73, 0.486, 0.216]
+  not measured by window {'opening': 0.153, 'sunday': 0.627} last six 0.39
+  missing where the plan charge is above 0.50: 0 max 0.488
+  measured contracts a side
+           0.50   0.75   0.90
+window                      
+opening  0.032  0.059  0.098
+sunday   0.017  0.035  0.068
+  charged where nothing sunday [0.25]
+  charged where nothing opening [0.25]
+  both windows measured: 171 of 464, round trip mean 0.085 (weekends)
+  small cost zero: 27 of 721
+                   count  min    50%      max
+fee_mode                                     
+dear                48.0  7.0  483.5   2956.0
+low                857.0  1.0  328.0  30991.0
+not_measured_dear   23.0  0.0    2.0     11.0
+windows of 0 orders {'opening': 0, 'sunday': 1}

@@ -1,0 +1,38 @@
+# Step B of round cross_asset-r03: what a small trade costs in share perpetuals of Hyperliquid's operator xyz.
+# Plan: docs/research/center/departments/cross_asset/rounds/cross_asset-r03.md, "Step B". Used by
+# scripts/research/center/cross_asset/r03_cost.py. Nothing here was chosen after a look at a cost.
+cost:
+  venue: "hl:xyz"
+  kind: us_share
+  min_age_days: 14          # first bar, counted to the ranking (Sunday 18:00 UTC)
+  min_trades: 50            # Saturday 00:00 to Sunday 18:00
+  small_usd: 1000           # orders strictly below
+  stakes: [1000, 2500]      # band: half to twice the stake, both ends in
+  max_gap_seconds: 300      # other side's order before and after, each
+  min_side: 5               # small orders of each side with a gap
+  min_stake: 5              # orders in the band with a gap, both sides together, at least one of each
+  size_missing_pct: 75
+  nothing_pct: 90
+  nothing_floor: 0.0025     # a side
+  stress_side: 0.0050       # a side, if more than a third is not measured
+  stress_share: 0.3333333333
+  fee_low: 0.00009
+  fee_high: 0.00090
+  fee_cut: 0.00030          # the plan's middle rate; now only counted beside the next line
+  fee_top_cut: 0.00010      # highest rate below: the low fee (cheap mode never above 0.009%, data sheet, part B)
+  fee_min_usd: 100          # orders from which the rate is read
+  close_above: 0.0050       # mean round trip that closes the card
+  sunday_hour: 20
+  weekends:                 # Sunday, closing day, first hour (UTC) of the opening window
+    - ["2025-12-07", "2025-12-08", 16]
+    - ["2026-01-11", "2026-01-12", 16]
+    - ["2026-02-08", "2026-02-09", 16]
+    - ["2026-03-29", "2026-03-30", 14]
+    - ["2026-04-19", "2026-04-20", 14]
+    - ["2026-05-31", "2026-06-01", 14]
+    - ["2026-06-14", "2026-06-15", 14]
+    - ["2026-07-12", "2026-07-13", 14]
+    - ["2026-08-02", "2026-08-03", 14]
+    - ["2026-09-06", "2026-09-08", 14]
+    - ["2026-10-04", "2026-10-05", 14]
+    - ["2026-11-29", "2026-11-30", 16]

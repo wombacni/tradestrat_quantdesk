@@ -26,8 +26,9 @@ stop: >-
   Before any gain: fewer than 40 weekends with ten contracts that trade in both hours, or a measured round trip above 0.5%. After the read: net mean not above zero one-sided at 5%; no gain without 23 November 2026 and the best three weekends; the same rule begun on Sunday 21:00, when the share trades at home, earns as much (then it is noise of the quotes); losing at double cost; Binance on the same weekends not above zero
   before costs. The weekend with Nvidia +31% stays in.
 held_by: Ten orders on Sunday between 21:00 and 24:00 German time, ten on Monday afternoon; can be done by hand, easier by program on the server. Hyperliquid would be a new account for real money; not needed for a simulated depot.
-status: approved
+status: rejected
 decision: >-
-  Head, 29 December 2026: approved in steps. First the bars are loaded and stay unread, and the cost of trading on twelve Sundays is measured. Above 0.5% a round trip the card is closed without a look at a gain. Below it one plan with one form, attacked, frozen, then one read by my written order; the frozen rule goes on in weekends to come, which alone can say whether it lasts.
+  Head, 29 December 2026: closed at the cost, no gain looked at, all weekends stay unread. The plan's figure is 0.47 or 0.51% a round trip by two readings of one sentence, my line was 0.5%; four fifths of it is a charge for contracts too thin to measure on a Sunday. The narrower list of busy contracts (0.33%) would keep about 15% a year
+  at the source's full size, which nobody here believes, and lose at half of it. A test that can only say yes to the unbelievable is not worth the only weekends there are. Look again from July 2027: the market grew from 8 to 67 contracts in a year, so costs should fall and twice as many weekends will lie there.
 kb:
 date: 2026-12-29

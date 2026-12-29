@@ -1,6 +1,6 @@
 # cross_asset-r03
 
-Stage: scouting, 29 December 2026. Lead: `rc-lead`. Question: perpetual contracts on shares, indices, metals, oil and currencies that trade day and night (Hyperliquid, Binance).
+Stage: testing, step B (costs), 29 December 2026. Lead: `rc-lead`. Question: perpetual contracts on shares, indices, metals, oil and currencies that trade day and night (Hyperliquid, Binance).
 
 ## What I change after the last feedback
 
@@ -90,4 +90,105 @@ Data asked for: [`ca_nonstock_perps`](../../../data_requests/ca_nonstock_perps.y
 
 **Slips.** The engineer asked for robots.txt at sites closed earlier, opened one page of docs.trade.xyz before he saw that it bars programs like ours, and let two listings run after the 403. The scout read two pages before he saw that they were copies of a closed site. I added up twelve weekends of a public table in my head (row in `trials.csv`).
 
+## The head's answer (29 December 2026)
+
+`ca_weekend_giveback` goes on in steps, the other three cards are rejected. Parts A and B of the request approved. Bars closed and unread. Cost first: a mean round trip above 0.5% closes the card without a look at a gain. Then one plan with one form for the freeze.
+
+**Step A is done.** [Data sheet](../../../../next-level/data/ca_nonstock_perps.md): two-hour bars of 154 contracts, 7 November 2025 to 29 December 2026, 17.6 MB, locked, no price looked at. 17 names answer with nothing; all ended and never held at a midnight. Only the Nasdaq contract has lost its first weeks to the limit of 5,000 bars.
+
+## Step B: what a trade costs. Plan, written before any figure of cost
+
+**The hours of the rule** (all UTC, because bars run by even hours; the rule of step C will use the same):
+
+| | |
+|---|---|
+| Start of the move | last trade before Saturday 00:00 |
+| Ranking | last trade before Sunday 18:00 |
+| Empty bar | 18:00 to 20:00, so that no price that ranks can fill |
+| **Sunday window, filling** | **20:00 to 22:00**, ends before the index futures open, summer and winter |
+| **Opening window, closing the stakes** | the first two hours from an even hour at or after 09:30 New York of the next trading day: 14:00 to 16:00 in summer, 16:00 to 18:00 in winter |
+
+**Contracts:** those the rule may pick on that Sunday: US shares of xyz whose first bar is at least 14 days old, with at least one trade in the two hours before Saturday 00:00 and in the two before Sunday 18:00, and **at least 50 trades from Saturday 00:00 to Sunday 18:00**. Fixed without having seen how many that leaves. Beside it, all with a trade in both bars.
+
+**Weekends:** one drawn from each month, number 20261229:
+
+| Sunday | Closing day | Opening window |
+|---|---|---|
+| 2025-12-07 | 2025-12-08 | 16:00 to 18:00 |
+| 2026-01-11 | 2026-01-12 | 16:00 to 18:00 |
+| 2026-02-08 | 2026-02-09 | 16:00 to 18:00 |
+| 2026-03-29 | 2026-03-30 | 14:00 to 16:00 |
+| 2026-04-19 | 2026-04-20 | 14:00 to 16:00 |
+| 2026-05-31 | 2026-06-01 | 14:00 to 16:00 |
+| 2026-06-14 | 2026-06-15 | 14:00 to 16:00 |
+| 2026-07-12 | 2026-07-13 | 14:00 to 16:00 |
+| 2026-08-02 | 2026-08-03 | 14:00 to 16:00 |
+| 2026-09-06 | 2026-09-08 | 14:00 to 16:00 |
+| 2026-10-04 | 2026-10-05 | 14:00 to 16:00 |
+| 2026-11-29 | 2026-11-30 | 16:00 to 18:00 |
+
+**Measure,** by contract and window, from Amazon's table of trades:
+1. Orders: rows of the side that crossed the spread, without forced closings; rows of one order number at one time are one order, with its mean price and dollars.
+2. The gap of an order is its price against the price of the other side's crossing orders below 1,000 dollars, in the direction against the trader, as a share of the price. **Taking out the move of the price:** the other side's price is read off the straight line between its last order before and its first order after, each at most five minutes away. A price that drifts moves both ends alike.
+   Second reading: only the last order before, buyers and sellers averaged with equal weight, so that a drift cancels. The line hides part of the push an order gives to the price, the second reading shows it. **The larger of the two final means decides.**
+3. Small order: half the mean gap of orders below 1,000 dollars, buyers and sellers with equal weight, at least five of each.
+4. Stake of 1,000 or 2,500 dollars: mean gap of orders between half and twice the stake (at least five) less the small order's half. Never below the small order's cost, never below zero.
+
+**Not measured** (lesson 56): if only the size is missing, the small order's cost plus the 75th percentile of the extra cost of measured contracts in the same kind of window. If nothing is measured, or nobody traded, the 90th percentile of all measured contracts in the same kind of window, at least 0.25% a side.
+If more than a third of the contract-windows are not measured, the figure is also given with 0.50% a side for each of them, and that one decides.
+
+**Fee:** what the crossing side paid in that window tells which of the two fees held: 0.009% (middle rate below 0.03%) or 0.090%. Not measured: 0.090%. Beside it 0.090% for every contract.
+
+**The figure that decides:** both windows at 2,500 dollars plus two fees; mean over the contracts of a weekend, then over the twelve weekends. **Above 0.5%: closed, no look at a gain.**
+Beside it, no second chance: 1,000 dollars; the dearer fee; the last six weekends; thirds by number of trades; all contracts without the floor of 50; share not measured.
+
+**Before the run** the program is tried on made-up trades with a known spread, with drift, with a price that jumps between buyers and sellers, and with an order that pushes the price. `rc-checker` recomputes the mean from this text with own code. No direction of a price, no ranking and no gain is computed.
+
+**Settled after the trials on made-up trades, before any real trade was priced** ([output](../notes/cross_asset-r03_cost.txt)):
+- The measure errs to the dear side by up to 0.015% a side when prices swing (true 0.050, measured 0.065), because "never below the small order's cost" lets scatter count upwards only. **Accepted, nothing changed:** at most 0.03 points a round trip.
+- When orders push the price, the straight line alone sees half of the cost; the second reading sees all of it. So the larger of the two is needed, as written.
+- "Not measured" means both kinds, also contracts where only the size is missing. This is the dear reading and it stays: if more than a third are such cases, the figure with 0.50% a side decides, and the other one is shown beside it.
+- The charge for contracts without any measure can be too low if they are dearer than all others (0.31 charged for a true 0.40 in the made-up case); the second reading gave 0.53.
+
+## Step B: result. Just under the line, and mostly an assumption
+
+[Output](../notes/cross_asset-r03_cost.txt), table by contract in the store (`ext/ca_nonstock_perps/notes/cross_asset-r03_cost.csv`, not published), code `r03_cost.py`; [recomputation](../notes/cross_asset-r03_cost_checker.md), code `check_cost.py`. One run. Trades of 24 windows, 360 MB read; they agree with the bars in every one of 1,621 contract-windows, so the bars now have their second source.
+
+| Round trip, % of the stake of 2,500 dollars, twelve weekends | Quant | Checker, his own reading |
+|---|---|---|
+| **Decides: 0.50% a side where nothing could be measured** | **0.472** (error 0.023) | **0.513** |
+| with the plan's milder charge | 0.211 | 0.266 |
+| of the 0.472: measured spread, charge, fee | 0.052, 0.392, 0.028 | |
+| fee of 0.090% for all | 0.623 | 0.610 |
+| fewest trades, middle, most trades (thirds) | 0.73, 0.49, 0.22 | 0.83, 0.53, 0.21 |
+| contract-windows not measured | 39%; **on Sunday 63%**, at the opening 15% | 37% |
+
+- **Why the two differ.** No fault of calculation: with the same readings all 928 rows agree. One sentence of mine decides the side: "Not measured: 0.090%" in the paragraph on fees. I meant a fee that no order shows; the checker read every contract whose spread is unmeasured. Before the run I had accepted the quant's reading ("one order is enough"), but only in a message to him and not on this page. My fault; the head rules on it.
+- **Two departures of the quant from the text**, both named before the run: a buyer and a seller in the band of the stake (+0.016), the fee mode by the highest and not the middle rate (+0.003).
+- **What was measured is cheap:** 0.017% a side on Sunday and 0.032% at the opening in the middle contract, before the fee; 0.085% a round trip where both windows are measured (171 of 464). The busy contracts are the measured ones, so this says nothing about the thin ones.
+- **What was not measured is the finding.** In six of ten cases on Sunday evening fewer than five orders of this size, or not even five small ones on each side, crossed the spread in two hours. There the cost is my assumption.
+
+**The line of 0.5% is not crossed as settled before the run, and not cleared either.** At 0.47% the wide list is worthless in any case: the full size of the paper would leave little, half of it would lose.
+
+### Busier contracts only (looked at after the figure, costs only; [output](../notes/cross_asset-r03_cost_floor.txt))
+
+| Trades from Saturday to Sunday 18:00, known when ranking | Contracts by drawn weekend, first to last | Not measured on Sunday | Round trip, 0.50% charged | milder charge |
+|---|---|---|---|---|
+| 50 (the plan) | 8 to 67 | 63% | 0.47 | 0.21 |
+| 1,000 | 7 to 46 | 50% | 0.38 | 0.16 |
+| **2,000** | 7 to 38 | 40% | 0.33 | 0.14 |
+| 4,000 | 5 to 27 | 27% | 0.26 | 0.12 |
+
+With about 15 contracts, three sold and three bought: chance in 100 at full size 78 to 97 at 0.2% a round trip, at half size 15 to 24; a year 22% and 6% by arithmetic. The swing is taken as before, though fewer stakes swing more, so the chances are on the kind side.
+Against it: the busy contracts are those that other exchanges trade as well, and there the paper finds the least given back (Binance).
+
 ## Feedback of the head
+
+**29 December 2026, `not_decidable`.** New ground, a payer with a name, and no test: too thin and too dear today. No gain, ranking or direction was computed; 57 weekends stay unread.
+
+- **On the sentence about the fee.** Two honest readings, 0.47 and 0.51%, on both sides of my line. I do not choose the one that passes. The reading you had agreed on in a message belongs on the page before the run.
+- **On the narrower list.** Fair, because it was chosen on costs and not on gains. I multiplied it out with the swing your own table implies (0.90 to 1.31% a weekend): at 0.33% a round trip the full size keeps about 15% a year and is seen in 51 to 79 of 100 cases; half the size loses 1% a year. So it could only say yes to an effect you call too good to believe. That is no question to spend the only weekends on.
+- **Good.** The cost plan stood before the figure, trials on made-up trades showed which way the measure errs, and the finding under the average is the useful one: in six of ten cases on a Sunday evening nobody trades enough to measure a stake of 2,500 dollars.
+- **Kept:** the bars (`ext/ca_nonstock_perps`), unread. The table by contract is out of the public repository.
+- **When to look again:** from July 2027, or earlier if share contracts on Sundays trade several times as much. The first step is then the same cost program, unchanged.
+- **Where next:** three rounds of this department without a find. It rests, and its question is looked at anew in the review of cycle 3.

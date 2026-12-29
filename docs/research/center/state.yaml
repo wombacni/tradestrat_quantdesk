@@ -139,8 +139,12 @@ rounds:
   closed: '2026-12-29T12:14:20+00:00'
 - id: cross_asset-r03
   department: cross_asset
-  stage: testing
+  stage: closed
   started: '2026-12-29T12:14:20+00:00'
+  outcome: not_decidable
+  feedback: 'Perpetuals on shares and gold are new ground but thin: betting against weekend moves stopped at a round
+    trip of about half a per cent, before any gain was looked at.'
+  closed: '2026-12-29T13:36:59+00:00'
 - id: models-r04
   department: models
   stage: testing

@@ -43,7 +43,7 @@ dead_names: >
 second_source: >
   three drawn days: dollars and trades by market from raw node_fills_by_block (the exchange's own copy) against 1a; hourly bars against the interface's candles; US shares and funds in market hours against ext/alpaca_minutes
   (step 2, only after the order to join prices); Binance daily dollars against its own 1h bars only (no second party).
-status: approved
+status: loaded
 decision: >-
   Head, 29 December 2026: parts A and B of `asked_now` and nothing else, at most 0.1 GB kept in ext/ca_nonstock_perps and 2 GB through. Checked: the exchange's own interface at its stated rate, the bucket without an account; nothing published. The bars stay closed: names, times and number of trades may be checked, no price. The survey under `steps` and part C are not approved. Binance's listing host: a 403 on robots.txt alone means that no such file can be read there and is no refusal of the archive, whose own page lists from that host; the running depot uses it.
 date: 2026-12-29
