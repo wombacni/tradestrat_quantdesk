@@ -151,7 +151,7 @@ def best_three(spec: dict) -> pd.DataFrame:
 
 
 def best_three_full(spec: dict) -> pd.DataFrame:
-    """Years to 2021 from the rerun on full data (best_stock_d1, run once), later years as best_three."""
+    """To 2021 the rerun on full data (best_stock_d1, run once), later years as best_three."""
     a, b, c, _ = map(pd.Timestamp, spec["split"])
     path = store() / "ext/sharadar/results/best_stock_d1/new_daily.parquet"
     x = pd.read_parquet(path).loc[a:b]
