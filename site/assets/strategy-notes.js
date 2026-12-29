@@ -139,7 +139,7 @@ export const NOTES = {
       "Six times a day a small part of the money goes into the new best and worst fifth and stays there for seven days.",
       "As much money long as short, one net position a coin, nothing borrowed.",
       "Every position stands on its own stake. When a coin sold short nearly doubles, that stake is lost and no more.",
-      "The rule was fixed before 2025 and 2026 were opened, and read once.",
+      "The rule was fixed before 2025 and 2026 were opened for it. Other coin rules had seen those years before.",
       "Full result: docs/research/next-level/results/ml_coin_week_rank_v2/RESULT.md.",
     ],
     why: "Crowded and stretched coins tend to do worse in the week after, and their holders are slow to leave.",
