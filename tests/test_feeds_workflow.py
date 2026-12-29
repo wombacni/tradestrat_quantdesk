@@ -172,7 +172,8 @@ def test_only_the_file_of_the_extra_depot_reaches_the_private_site():
     # the tables of prices never come onto the public repository's runner
     assert checkout["sparse-checkout-cone-mode"] is False
     assert checkout["sparse-checkout"].split() == [
-        "/*", "!/coin_demand/*", "/coin_demand/book.json"]
+        "/*", "!/coin_demand/*", "/coin_demand/book.json",
+        "!/coin_rank/*", "/coin_rank/book.json"]
     take = steps[names.index("Take the extra depot's figures")]
     assert names.index("Check out the private overlay") < names.index(take["name"])
     assert names.index(take["name"]) < names.index("Deploy to Cloudflare Pages")

@@ -185,16 +185,18 @@ def test_the_extra_depot_says_what_is_missing_late_or_provisional(tmp_path):
       X.stateOf({d}, {at('2026-03-05T12:00Z')}),
       X.stateOf({d}, {at('2026-03-06T12:00Z')}), X.fundingText({d}), X.courseOf({d}).value.at(-1),
       X.extraRoute(['paper', 'extra']), X.extraRoute(['paper', 'extra', 'nothing']),
-      X.extraSection({d}), X.extraSection(null), X.extraRoute(['paper', 'extra', 'trades']),
+      X.extraSection({{coin_demand: {d}}}), X.extraSection(null),
+      X.extraRoute(['paper', 'extra', 'trades']),
       X.smallText({d}, '2026-03-03'), X.smallText({d}, '2026-03-02')]""")
-    assert got[0] == "The extra depot has no figures in this build."
+    assert got[0] == "This depot has no figures in this build."
     assert got[1] == "It has not begun yet." and got[2].startswith("It begins on 1 Mar")
     assert got[3] == "" and got[4].startswith("New figures are late.")
     assert "provisional" in got[5] and "−$1.25 for February 2026" in got[5]
-    assert got[6] == pytest.approx(0.01) and got[7] == {"tab": "overview"} and got[8] is None
-    assert "$10,100" in got[9] and "not proven" in got[9] and "end of 3 Mar" in got[9]
+    assert got[6] == pytest.approx(0.01) and got[8] is None
+    assert got[7] == {"id": "coin_demand", "tab": "overview"}
+    assert "$10,100" in got[9] and "Neither rule is proven" in got[9] and "end of 3 Mar" in got[9]
     assert "estimated" not in got[9].split("</header>")[1]
-    assert "no figures" in got[10] and got[11] == {"tab": "trades"}
+    assert got[10].count("no figures") >= 2 and got[11] == {"id": "coin_demand", "tab": "trades"}
     assert got[12] == "and 12 small trades back to the shares: $80.50, cost $0.05"
     assert got[13] == ""
 
@@ -203,7 +205,7 @@ def test_the_extra_depot_shows_the_prices_of_now_as_an_estimate(tmp_path):
     d = json.dumps(depot(estimate=NOW))
     old = json.dumps(depot(estimate={**NOW, "time": "2026-03-03T23:00:00Z"}))
     x, c, tile, stale, closed = extra(tmp_path, f"""[X.asBook({d}), X.courseOf({d}),
-      X.extraSection({d}), X.asBook({old}), X.asBook({json.dumps(depot())})]""")
+      X.extraSection({{"coin_demand": {d}}}), X.asBook({old}), X.asBook({json.dumps(depot())})]""")
     assert (x["equity"], x["before"], x["today_usd"], x["asof"]) == (10150, 10100, 50, NOW["time"])
     a, b = x["positions"]
     assert (a["price"], a["before"], a["pnl_usd"], a["entry"]) == (103, 102, 150, 100)
@@ -213,6 +215,48 @@ def test_the_extra_depot_shows_the_prices_of_now_as_an_estimate(tmp_path):
     assert c["now"] and c["dates"][-1] == "2026-03-04" and c["value"][-1] == 0.015
     assert "estimated, " in tile and "$10,150" in tile
     assert stale["equity"] == closed["equity"] == 10100 and closed["today_usd"] == 20
+
+
+def test_two_depots_each_with_its_words_and_address(tmp_path):
+    waiting = {"schema": 2, "id": "coin_rank", "status": "waiting", "start": "2026-12-30",
+               "initial": 10000}
+    got = extra(tmp_path, f"""await import('./market-data.js').then((M) => {{
+      const old = {json.dumps(depot(id="america"))};
+      const both = M.extraDepots({{ schema: 3, depots: [{{ ...old, id: 'coin_demand' }},
+        {json.dumps(waiting)}] }});
+      return [Object.keys(M.extraDepots(old)), M.extraDepots(null), Object.keys(both),
+        M.extraDepots({{ schema: 9 }}), X.stateOf(both.coin_rank), X.extraSection(both),
+        X.extraRoute(['paper', 'extra', 'coin_rank']),
+        X.extraRoute(['paper', 'extra', 'coin_rank', 'rules']),
+        X.extraRoute(['paper', 'extra', 'trades', 'rules']), X.extraHref('trades', 'coin_rank'),
+        X.moreFacts({{ coins_ranked: 102, stakes_lost: 0, below_minimum: 0.31 }}),
+        X.moreFacts({{}})];
+    }})""")
+    assert got[0] == ["coin_demand"] and got[1] is None and got[3] is None
+    assert got[2] == ["coin_demand", "coin_rank"]
+    assert got[4] == "Starts on 30 December 2026. Closed days appear about a day later."
+    page = got[5]
+    assert page.index("Coin demand from America") < page.index("Coins ranked a week ahead")
+    assert "#/paper/extra/coin_rank" in page and "Starts on 30 December 2026" in page
+    assert got[6] == {"id": "coin_rank", "tab": "overview"}
+    assert got[7] == {"id": "coin_rank", "tab": "rules"} and got[8] is None
+    assert got[9] == "#/paper/extra/coin_rank/trades"
+    assert [k for k, _ in got[10]] == ["Coins ranked", "Stakes lost", "Too small"]
+    assert got[11] == []
+
+
+def test_the_coin_ranking_buys_at_once_and_says_when_it_awaits_its_models(tmp_path):
+    ranked = {**depot(), "id": "coin_rank"}
+    first = {**ranked, "start": "2026-03-04"}           # through lies before the start
+    cases = json.dumps([ranked, {**ranked, "awaits_models": True}])
+    got = extra(tmp_path, f"""[{cases}.map((d) => [X.DEPOTS.coin_rank.notes(d),
+        X.stateOf(d, Date.parse('2026-03-30T00:00Z'))]),
+      X.isFirst({json.dumps(first)}), X.DEPOTS.coin_rank.first({json.dumps(first)})]""")
+    (usual, late), (waits, stands) = got[0]
+    assert usual == [] and late.startswith("New figures are late.")
+    # a depot that stands because it awaits its models is not called late
+    assert waits[0].startswith("The models for 2027 are being fitted") and stands == ""
+    assert got[1] is True and "bought on 4 Mar" in got[2] and "provisional" in got[2]
 
 
 def test_the_bar_counts_positions_above_and_below_their_entry(tmp_path):

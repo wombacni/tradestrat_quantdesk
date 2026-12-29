@@ -1,4 +1,4 @@
-// The Paper board: first both accounts side by side, then our own account (desk-account-board.js), the extra depot
+// The Paper board: first both accounts side by side, then our own account (desk-account-board.js), the extra depots
 // (desk-extra.js), then Alpaca.
 // layout() decides which Alpaca tiles exist and where they stand (order of the list: order on the phone); the
 // rest draws them. All figures and words come from paper-data.js and desk-account-data.js. Paper money only.
@@ -271,7 +271,7 @@ function alpacaSection(d, live, filled) {
 }
 
 /** The whole board as html. d: data/paper.json, live: data/paper_live.json, desk: data/desk_account.json, extra:
- *  data/desk_extra.json; each may be null. The extra depot belongs to our account's build but to none of its sums. */
+ *  data/desk_extra.json by depot id; each may be null. The extra depots belong to our account's build but to none of its sums. */
 export function boardHtml({ d = null, live = null, desk = null, extra = null } = {}) {
   const ours = desk && deskOverview(desk), alpaca = alpacaOverview(d, live);
   const two = [ours, alpaca].filter(Boolean).length, w = two === 2 ? 6 : 12;

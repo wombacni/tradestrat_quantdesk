@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **A second extra depot on the Paper page, "Coins ranked a week ahead":** 10,000 simulated dollars of its own for the coin ranking, below "Coin demand from America", with the same pages and in none of the other sums. It starts on 30 December 2026. Only on the private site.
 - **Following the best traders of a crypto exchange (29 Dec 2026):** copying each month the 50 accounts with the best record on GMX lost 33% of the account a year in 2025 and 2026, largest loss 75%. A good record did not carry over; the 23% a year of the time before was the rise of the coins. `docs/research/next-level/results/ma_gmx_follow/RESULT.md`.
 - **Football club coins before a match (29 Dec 2026):** +0.75% a match after costs on 1,781 matches, but coins of clubs that were not playing rose as much in the same hours; closed after one look. `docs/research/center/departments/cross_asset/rounds/cross_asset-r02.md`.
 - **First confirmed result of the research center (29 Dec 2026):** the week-ahead coin ranking, held fully paid without a loan, made 21.9% a year after costs in 2025 and 2026, years it had never seen (largest loss 11.1%, p 0.017), recomputed by a second agent and attacked by a fresh one. A thin yes: few coins carry it, the learning itself is not shown, a fair expectation is 7 to 8% a year. `docs/research/next-level/results/ml_coin_week_rank_v2/RESULT.md`.
