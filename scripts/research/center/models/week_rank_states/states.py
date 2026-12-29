@@ -25,7 +25,7 @@ WHAT GOES IN, row by row (one row: a coin at a decision; float32; ``m`` rows):
 WHAT COMES OUT: for each row the forecast for 168 hours of M0, M1 and M2 (mean of the five seeds),
 float32. Steps 1 to 5 of the rule (ranks, their mean, neutral, fifths) begin from there.
 
-    s = load(path)
+    s = load(path, year, sha256)             # the first word of sum.txt beside the file
     z = s.forecasts(x, hours, days)          # {"M0": ..., "M1": ..., "M2": ...}
     z = s.over_tape(x, tape, rows)           # the same from the raw bars of a ``models.Tape``
 
@@ -128,6 +128,16 @@ def write(path: Path, header: dict, arrays: dict[str, np.ndarray]) -> str:
     np.savez(part, header=text, sum=content_sum(text, arrays), **arrays)
     part.replace(path)
     return file_sum(path)
+
+
+def write_sum(path: Path) -> str:
+    """``sum.txt`` beside the file, written last: whoever finds it finds a complete file. Its first
+    word is the sha256; the depot does not decide without it."""
+    total, out = file_sum(path), Path(path).with_name("sum.txt")
+    part = out.with_suffix(".part")
+    part.write_text(f"{total}  {Path(path).name}\n")
+    part.replace(out)
+    return total
 
 
 # ------------------------------------------------------------------------------------ loading

@@ -1,0 +1,19 @@
+# Settings of docs/research/next-level/prereg/ml_coin_week_rank_forward.md, part of that plan. The rule is config/research/ml_coin_week_rank_v2.yaml, unchanged.
+id: ml_coin_week_rank_forward
+parent: ml_coin_week_rank_v2
+form: stakes
+decisions_from: "2027-01-01 00:00"
+judged_from: "2027-01-08"                 # the 42 parts are full; parts decided before 2027 are in no judged book
+looks:                                    # joint one-sided 5%, bounds in the ratio of the root of 2 (r03_looks.py)
+  first: {to: "2027-12-31", t: 2.373}
+  last: {to: "2028-12-31", t: 1.678}
+newey_west_days: 10
+left_out: []
+made_between_days_after_the_period: [10, 90]
+other_source: {contracts: 20, draw: 20270101}
+against_the_tables_of_the_read: {cells: 0.0001, coins: 0.02}
+watch: {fee_bp: 10, least_sharpe: 0.6306, without_best_coins: 3}
+enough_data: {least_coins: 20, share_of_decisions: 0.9}
+archive_ends_least_days: 358
+depot_shows_the_rule: {daily_correlation: 0.98, return_points: 0.02, same_coins_a_side: 0.95}   # no gate
+models: nl_results/center/ml_coin_week_rank_v2/models                  # one file a year, first complete set

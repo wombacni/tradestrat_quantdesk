@@ -2,16 +2,15 @@
 
 ## Resume here
 
-Round `models-r02`, stage `testing` (29 December 2026, night; the owner sleeps, decisions come from the head).
-**A. Step 1 of `ml_coin_week_rank`: closed and ENTERED by the head (42f1988b). Do not edit its result page or entry without telling him.** Verdict SUSPECT (run), STOP by the second person's figures; no read by its plan. Result page, draft entry (head enters it; until then `research_center.py check` names one problem: the card's `kb`), card, trial rows, round page are written. Daily series for the head's strategy record: store, `nl_results/center/ml_coin_week_rank/daily.parquet` (columns date, form [main, safe form], net, net_2x, gross, rf, exposure).
-**B. Version 2, `ml_coin_week_rank_v2`** (owner's word of 28 December, amendment A13): the same ranking, one net position a coin, fixed stakes, fully paid, nothing borrowed or shared. **FROZEN at a37442ddc27b (plan 8af1a6e80c1a). The one check is made, never again without a reason: 18.4% a year, largest loss 10.0%, Sharpe ratio 1.26, no fault (`results/ml_coin_week_rank_v2/check/`).** Nobody touches `week_rank_v2/`, the plan or its settings.
-- Plan `prereg/ml_coin_week_rank_v2.md` (eighth draft), settings `config/research/ml_coin_week_rank_v2.yaml`, code `scripts/research/center/models/week_rank_v2/` (99 tests, `ruff` clean). Skeptic four times (`notes/models-r02_skeptic_plan_v2.md`; last word "freeze after five lines", worked in by the lead, not seen by him again), second person's readings (`notes/models-r02_checker_readings_v2.md`), the reader's commands (`notes/models-r02_quant_build_v2.md`).
-- **Second person agrees (29 December):** daily correlation 1.000000000000, the same return, the same 47 lost stakes (`notes/models-r02_checker_v2.md`, `check_week_rank_v2/`). Nobody is running. **Waits for the head's written order for the read, or his no.** The order must say that the second person's check agrees; the head writes it here in the log, with date.
-- **THE READ IS MADE (29 December, 05:23 local): CONFIRMED.** Stakes form 21.9% a year, p 0.017, largest loss 11.1%, Sharpe ratio 1.63 (`results/ml_coin_week_rank_v2/read/`). Neither program is run again without a fault and the head's word.
-- **Second person agrees; fresh skeptic: stands with limits;** four further attacks of the head answered, none moved the word (`notes/models-r02_checker_v2.md`, `notes/models-r02_skeptic_result_v2.md`).
-- **HANDED IN on 29 December:** result page `results/ml_coin_week_rank_v2/RESULT.md`, draft entry `entries/ml_coin_week_rank_v2.yaml`, daily series `nl_results/center/ml_coin_week_rank_v2/daily_check_and_read.parquet` (date, part, form, net, net_2x, gross, rf, exposure), round page with lessons and the proposal for days to come. **Waits for the head's verdict and feedback; the proposal waits for the owner's yes. Nobody is running.**
-  **Nobody touches the plan, the settings, `week_rank_v2/`, `week_rank/` or the starter. No new form, no choice among the forms.**
-**Files of 2025 and 2026 are opened by the two frozen programs only.** 30 GB of disk stay free. Access sentence for briefs: round page.
+Round `models-r03` (29 December 2026): the confirmed ranking on days to come. Page `rounds/models-r03.md`. Order of work by the head: models of 2026, January program, plan of the looks; all before 31 December.
+**1. Models of 2026: DONE,** equal to the read's bit for bit. `$QUANTDESK_STORE/nl_results/center/ml_coin_week_rank_v2/models/2026/` (`states.npz`, `made.json`, `sum.txt`), sha256 e784415cca03; row in `trials.csv`.
+**2. January program: DONE, not committed, not installed.** `scripts/research/center/models/week_rank_states/`: `january.py` (outer, wakes), `new_year.py` (`--load`, `--fit`), `fit_states.py`, `states.py`, 22 tests. Rehearsed: made-up exchange whole way, real lists without loading, dry run from a shell, memory at the size of 2028. The head commits, tests the start through macOS, installs. The first wake in December hands over the models of 2026, because they lie there complete.
+**3. Plan of the looks.** `prereg/ml_coin_week_rank_forward.md`, `config/research/ml_coin_week_rank_forward.yaml`; the skeptic's eight lines are in. Waits for the head's freeze before 1 January 2027.
+**4. List of what a live run cannot know:** `notes/models-r03_what_live_cannot_know.md`.
+**Next step:** the head's freeze of the plan and his commit; then nothing runs here until 1 January. If a STOP comes: `models/<year>/stop.json` and `log.txt`, then `january.py --code <commit> --again "<reason>"`. **Still to be written in 2027:** the program of the look (plan, section 7).
+**Nobody touches** `week_rank/`, `week_rank_v2/`, the starter, the plans and settings of `ml_coin_week_rank` and `_v2`, or the worktree of the depot. No outcome after 30 November 2026 is looked at. 30 GB of disk stay free.
+
+*Round `models-r02` is closed (`promising`); its result pages, notes and log rows stand below and in `rounds/models-r02.md`.*
 
 ## Log
 
@@ -26,6 +25,7 @@ The allowance says how much memory may be used, not what is computed. It is the 
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-29, models-r03, lead and skeptic: file of the kept models, proof on 2024, January program walked through, plan of the looks attacked and repaired; models of 2026 made again, equal to the read's; handed in.
 - 2026-12-29, models-r02, skeptic and lead: four attacks answered, page, entry and round finished; handed in.
 - 2026-12-29, models-r02, second person, skeptic and lead: read rebuilt and attacked, page, entry, series and proposal written; four further attacks of the head running.
 - 2026-12-29, models-r02, reader: second program run once, word CONFIRMED; figures sent unchecked to the head. Second person's rebuild and a fresh skeptic next.
