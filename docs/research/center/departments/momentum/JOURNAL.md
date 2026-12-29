@@ -8,10 +8,10 @@
 
 | File of the rerun | State |
 |---|---|
-| `config/research/best_stock_d1.yaml` | written, uncommitted |
-| `scripts/research/best_stock/rerun_d1.py` (`check 1` to `7`, `old`, `new --released <commit>`) | written, uncommitted. Read by the lead to about line 385 (loaders, C cut, figures, words, conditions): no fault found. **Not yet read:** register, reports, the refusal of `new`, checks |
-| `tests/test_best_stock_d1.py` | see the quant's note; at 19:10 it did NOT exist |
-| `notes/momentum-r03_rerun.md` | a stub at 19:10; the quant was told to write down what he has |
+| `config/research/best_stock_d1.yaml` | written, in the save commit 3a300452, **which is no release of path C** |
+| `scripts/research/best_stock/rerun_d1.py` (`check 1` to `7`, `old`, `new --released <commit>`) | written, in the save commit 3a300452, **which is no release of path C**. Read by the lead to about line 385 (loaders, C cut, figures, words, conditions): no fault found. **Not yet read:** register, reports, the refusal of `new`, checks |
+| `tests/test_best_stock_d1.py` | **does NOT exist**, to be written; the refusal of `new` was never tried |
+| `notes/momentum-r03_rerun.md` | complete to this point, with the readings chosen and two checks that failed first and why (check 1: an extra demand of the quant's own, 1.7e-9 against 1e-9, was taken out; the head should look at it) |
 | Logs, `old.json`, `rows.csv` (24 rows, for the head to enter in `registry.csv`) | `data/store/nl_results/best_stock_d1/logs/`, daily series of B beside it |
 
 **The seven checks, all PASSED:** (1) loader against B's code on one made-up market: gap 3e-16, 99 planted endings of -55% booked in full. (2) 54 known payments and 1 missing among 849 picks, gap 0. (3) 1,000 markets without order: d +0.04 point on average, -1.0 or lower in 40 of 100 (table 41), "flattered" 2.9 (table 2). (4) 400 markets with a planted loss: "flattered" in 67 of 100 (needed 60).

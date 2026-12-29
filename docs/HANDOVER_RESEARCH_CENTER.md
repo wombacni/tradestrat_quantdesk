@@ -1,15 +1,28 @@
 # Handover to the next research center session (29 December 2026, evening)
 
-For a new head of research (`/research-center`) without memory of the old session. The old session has stopped: its agents have ended, its timers are off, it starts nothing more. Older rounds, the owner's words that bind the center and the state of the desk: [`HANDOVER.md`](HANDOVER.md).
+For a new head of research (`/research-center`) without memory of the old session. Older rounds, the owner's words that bind the center and the state of the desk: [`HANDOVER.md`](HANDOVER.md).
+
+## Who does what (owner, 29 December, evening)
+
+**The old session finishes what runs; the new session only starts new teams.** So two sessions work for a while, and that is wanted: the rule "another session runs the center, stop" does not apply here.
+
+| Old session | New session |
+|---|---|
+| section 1, round `momentum-r03` to its close, with its files (`departments/momentum/`, `best_stock_d1`, `scripts/research/best_stock/`, `ext/sharadar/panel/`, the entry `best_stock` in `config/passed.yaml`) | the talk about the teams (section 4), new rounds of all other departments |
+| section 2, the coin depot until its first purchase | everything after that |
+
+- The new session starts nothing in `momentum` and does not touch these files. Sections 1 and 2 are there so that it could take over **if the owner says that the old session is gone**, or if `momentum-r03` stands still in `state.yaml` with no sign of life for a day.
+- Work in a worktree and on a branch of your own. Files both append to (`state.yaml`, `trials.csv`, `registry.csv`, `frozen.csv`, `knowledge_base.yaml`, `CHANGELOG.md`, `HANDOVER.md`): whoever merges second takes `main` in first, keeps both sides' lines and runs `knowledge_base.py render`.
+- The laptop is shared: four heavy computations over both sessions, always through `research_center.py run --`; end only processes you started.
 
 ## Set up, five minutes
 
-1. Read `CLAUDE.md`, this page, the handbook [`research/center/README.md`](research/center/README.md), then `departments/momentum/JOURNAL.md`, "Resume here".
+1. Read `CLAUDE.md`, this page, the handbook [`research/center/README.md`](research/center/README.md), then section 4 below.
 2. Work in a worktree of your own, on a new branch from `origin/main`. The old one (`.claude/worktrees/vigilant-lichterman-aab310`, branch of the same name) is pushed and holds nothing that is not on `main` once the pull request with this page is merged; if it is not merged yet, start from `origin/claude/vigilant-lichterman-aab310`.
 3. `MAIN=/Users/wombacni/Documents/tradestrat_quantdesk`, `PY=$MAIN/.venv/bin/python`, `QUANTDESK_STORE=$MAIN/data/store` (exported in every call). Then `$PY scripts/research_center.py check`, `signal go`, `status`.
-4. The agents of the old session cannot be reached. Start a new `rc-lead` that resumes from the journal.
+4. The agents of the old session cannot be reached from yours.
 
-## 1. First job: the rerun of the best three (`momentum-r03`, stage `testing`)
+## 1. With the old session: the rerun of the best three (`momentum-r03`, stage `testing`)
 
 **Question:** what is left of the half-year best three of the S&P 500 (12.2% a year for June 2001 to 2014) when the vanished companies have prices? Bought data: [`sharadar.md`](research/next-level/data/sharadar.md); checked panel in `ext/sharadar/panel/`, released by the head.
 
@@ -29,7 +42,7 @@ His depot "best three" runs on whatever comes out; it changes only on his explic
 
 Part 3 of the round is finished: strong momentum in smaller companies (`mo_small_leaders`) rejected at the count, 9 to 24 chances in 100.
 
-## 2. Second job: the coin depot waits for Binance
+## 2. With the old session: the coin depot waits for Binance
 
 "Coins ranked a week ahead" ([`COIN_RANK_DEPOT.md`](COIN_RANK_DEPOT.md)) was set back to start on **29 December 2026** on the owner's wish; code, settings and the private state are changed and merged. It has not bought yet: at 18:07 UTC Binance's archive still lacked 45 contracts of 28 December, UNI and TRUMP among them, which the rule ranks. **The lock is right and is not worked around.**
 
@@ -48,7 +61,7 @@ Part 3 of the round is finished: strong momentum in smaller companies (`mo_small
 
 ## 4. The owner wants to look at the teams (his word, 29 December, evening)
 
-**"Ich werde aber mit dem anderen Research center auch prüfen wollen, ob wir leicht andere Teams aufstellen sollten."** This is a talk with him, not an order to rebuild: bring facts and one proposal, change charters, roles or `state.yaml` only after his yes. The first job (section 1) need not wait for it.
+**"Ich werde aber mit dem anderen Research center auch prüfen wollen, ob wir leicht andere Teams aufstellen sollten."** This is a talk with him, not an order to rebuild: bring facts and one proposal, change charters, roles or `state.yaml` only after his yes. Section 1 goes on beside it.
 
 **What the six departments brought in 19 closed rounds:**
 
