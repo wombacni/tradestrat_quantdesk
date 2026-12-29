@@ -219,7 +219,7 @@ def test_the_extra_depot_shows_the_prices_of_now_as_an_estimate(tmp_path):
 
 def test_two_depots_each_with_its_words_and_address(tmp_path):
     waiting = {"schema": 2, "id": "coin_rank", "status": "waiting", "start": "2026-12-30",
-               "initial": 25000}
+               "initial": 10000}
     got = extra(tmp_path, f"""await import('./market-data.js').then((M) => {{
       const old = {json.dumps(depot(id="america"))};
       const both = M.extraDepots({{ schema: 3, depots: [{{ ...old, id: 'coin_demand' }},

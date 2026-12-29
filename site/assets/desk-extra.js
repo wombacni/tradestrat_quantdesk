@@ -110,7 +110,7 @@ export const DEPOTS = {
   },
   coin_rank: {
     title: "Coins ranked a week ahead",
-    money: "Simulated money, 25,000 dollars of its own, in none of the other sums.",
+    money: "Simulated money, 10,000 dollars of its own, in none of the other sums.",
     rule: "Three learning models rank coins by how they should do over the next week. The depot buys the best fifth and sells short the worst fifth. Every position is fully paid, nothing is borrowed.",
     source: "Prices, trading and funding of Binance.",
     decides: "Six times a day, every four hours from 00:00 UTC, trades an hour later",
@@ -123,7 +123,7 @@ export const DEPOTS = {
     ],
     different: [
       "The test began with nothing and filled over seven days. The depot bought all its positions at once when it started.",
-      "The test filled orders of any size. At 25,000 dollars about 3 of 10 orders are smaller than the exchange takes. Together they are about 5% of the money traded.",
+      "The test filled orders of any size. At 10,000 dollars about half of the orders are smaller than the exchange takes. Together they are about a fifth of the money traded, so a real account of this size would come out differently.",
       "The test used the models of 2025 and 2026. Those of 2027 are fitted at the turn of the year and have not been tried.",
       PROVISIONAL,
       "The depot is only worked out from prices. It says nothing about orders that are not filled or about an exchange that fails.",
